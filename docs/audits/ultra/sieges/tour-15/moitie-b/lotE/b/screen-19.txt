@@ -1,0 +1,8 @@
+Écran 19 (900x1509)
+texte « Gotowe » @ 133,609
+texte « Mój-pierwszy-bit-pętla-klub-20261209-184714.wav, kopia jest też w Muzyka › BenStudio. » @ 450,687
+texte « −8,2 LUFS zintegrowane · szczyt −1,1 dBTP » @ 262,736
+texte « WAV, 48 kHz, 24 bit · 16 s » @ 182,769
+texte « Cel: Klub · −8 LUFS » @ 155,802
+texte « Zobacz moje pliki » @ 625,888
+texte « OK » @ 790,888

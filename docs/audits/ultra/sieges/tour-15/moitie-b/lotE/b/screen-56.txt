@@ -1,0 +1,38 @@
+Écran 56 (900x1509)
+dessin @ 450,81
+icône ✕ @ 834,153
+texte « Gotowe do udostępnienia? » @ 242,153
+bouton « ↓ Niżej » @ 741,153
+texte « Zapisano w Muzyka › BenStudio:
+⁨Mój-pierwszy-bit-pętla-klub-20261209-184849.flac⁩ » @ 450,237
+champ « Nazwa » contenu « Mój pierwszy bit » @ 450,334
+icône ✕ @ 834,341
+texte « 0:16 » @ 66,421
+texte « część w pętli » @ 182,426
+bouton ▶ «  Słuchaj » @ 778,456
+texte « Głośność: −16,0, dość cicho » @ 352,454
+texte « szczegóły » @ 573,490
+bouton « ? » @ 653,489
+texte « Długość pętli » @ 94,544
+bouton « 4 » @ 66,595
+bouton « 8 » [sélectionné] @ 150,595
+bouton « 16 » @ 234,595
+bouton « 32 » @ 320,595
+interrupteur « Zmień też nazwę utworu » [non coché] @ 450,685
+bouton « Streaming » @ 312,775
+bouton « Klub » @ 446,775
+bouton « Auto (styl) » @ 583,775
+bouton « Apple Music » [sélectionné] @ 759,775
+texte « Głośność docelowa » @ 128,775
+bouton « Wył. » @ 78,856
+bouton « ? » @ 156,856
+image (i dans un rond) @ 45,927
+texte « Nie ma jeszcze utworu: twoja część wyjdzie jako pętla (8 taktów). » @ 472,925
+bouton « Edytuj utwór » @ 177,990
+bouton (clap de cinéma) «   Wideo do social mediów · 30 s » @ 450,1080
+bouton « M4A · do udostępniania » @ 176,1188
+bouton « WAV · maks. jakość » @ 460,1188
+bouton « FLAC (bezstratny, lekki) » [sélectionné] @ 177,1269
+bouton (trois points reliés) «   Udostępnij » @ 450,1365
+bouton (dossier) « Moje pliki Znajdź i udostępnij: M4A, WAV, wideo, .zip » › @ 428,1467
+bouton « ? » @ 848,1467

@@ -1,0 +1,49 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône « C maat 17/24 » ▾ @ 249,114
+bouton « ? » @ 543,114
+bouton « Akkoorden van het nummer A, B, C C  Am  Am  Am  Am  Am  Am  Am Tik om de akkoorden van het hele nummer te wijzigen. » @ 294,240
+icône ▶ @ 78,387
+texte « A 8 maten » @ 192,387
+icône − [désactivé] @ 306,387
+icône + @ 438,387
+icône ⋮ @ 510,387
+texte « × 1 » @ 372,387
+icône ▶ @ 78,483
+texte « B 8 maten » @ 192,483
+icône − [désactivé] @ 306,483
+icône + @ 438,483
+icône ⋮ @ 510,483
+texte « × 1 » @ 372,483
+icône ▶ @ 78,579
+texte « C 8 maten » @ 192,579
+icône − [désactivé] @ 306,579
+icône + @ 438,579
+icône ⋮ @ 510,579
+texte « × 1 » @ 372,579
+texte « Toevoegen: » @ 100,648
+bouton « + A » @ 96,711
+bouton « + B » @ 212,711
+bouton « + C » @ 329,711
+bouton « + Nieuw deel (kopie van C) » @ 216,792
+bouton « + Nieuw leeg deel » @ 170,873
+texte « − / + : herhalingen. Grijs: vaste duur (aangeraden of Live) of maar 1 keer. » [coupé] @ 294,937
+bouton (boussole) « Gids  · Haal dingen weg om het verlangen op te bouwen 57 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

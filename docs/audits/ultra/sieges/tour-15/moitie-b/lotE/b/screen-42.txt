@@ -1,0 +1,7 @@
+Écran 42 (900x1509)
+texte « Udostępnij plik · Mój-pierwszy-bit-pętla-klub-20261209-184714.wav · 2 » @ 450,575
+bouton « WhatsApp » @ 450,658
+bouton « Messages » @ 450,730
+bouton « Gmail » @ 450,802
+bouton « Drive » @ 450,874
+bouton « Files » @ 450,946

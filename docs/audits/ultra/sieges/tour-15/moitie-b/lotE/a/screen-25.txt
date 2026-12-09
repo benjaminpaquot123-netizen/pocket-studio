@@ -1,0 +1,64 @@
+Écran 25 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Acid-loop » @ 87,186
+bouton « Synth » ⋮ @ 244,186
+icône ♪ « Geluid » @ 389,186
+bouton + «  Spoor » [coupé] @ 514,186
+image → @ 577,187
+icône « Deel: A » ▾ @ 71,264
+bouton « Klavier » [sélectionné] @ 78,354
+bouton « Noten » @ 203,354
+icône (poubelle et traits) «  Wissen » [désactivé] @ 497,354
+bouton ● «  Mijn melodie opnemen » @ 175,447
+icône (chronomètre) «  1 » @ 387,447
+bouton « ? » @ 548,447
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » @ 294,543
+icône − @ 350,660
+icône + @ 510,660
+texte « Octaaf 4 » @ 430,660
+titre « KLAVIER » @ 130,660
+bouton « ? » @ 197,660
+bouton « C » @ 60,820
+bouton @ 77,776
+bouton @ 96,820
+bouton @ 113,776
+bouton @ 132,820
+bouton @ 168,820
+bouton @ 185,776
+bouton @ 204,820
+bouton @ 221,776
+bouton @ 240,820
+bouton @ 257,776
+bouton @ 276,820
+bouton « C » @ 312,820
+bouton @ 329,776
+bouton @ 348,820
+bouton @ 365,776
+bouton @ 384,820
+bouton @ 420,820
+bouton @ 437,776
+bouton @ 456,820
+bouton @ 473,776
+bouton @ 492,820
+bouton @ 509,776
+bouton @ 528,820
+bouton (boussole) « Gids  · Voeg een melodie toe 33 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

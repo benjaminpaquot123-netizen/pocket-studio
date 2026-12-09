@@ -1,0 +1,612 @@
+#0 SIEGE lang=nl device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.6 simule_s=2.4 jvm_s=19.9 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE cb4d7be58f | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 1008
+#1 DOIGT welcome_empty « Vanaf nul beginnen »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 44ec569e63 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 779
+#2 DOIGT mode_card_simple « Eenvoudig »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5e062261d5 | project=p-96ee1667 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 70 922
+#3 DOIGT step_0 « Vakje 1 »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c7c1bca40f | project=p-96ee1667 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 325 922
+#4 DOIGT step_4 « Vakje 5 »
+#5 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f9c01866c8 | project=p-96ee1667 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 364 276
+#5 DOIGT pad_2 « Snare »
+#6 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 90cdd4e2d1 | project=p-96ee1667 no tuto
+#6 SON Son : le pad « Snare » sonne.
+#6 LAYOUT CONTRAST « Snare » 3.86:1 (needs 4.5:1, 14 sp)
+#6 > glisse 294 800 294 400
+#6 DOIGT rien
+#7 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4c7a1a0b69 | project=p-96ee1667 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 325 539
+#7 DOIGT step_4 « Vakje 5 »
+#8 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE ef575e6903 | project=p-96ee1667 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#8 > touche 325 618
+#8 DOIGT step_12 « Vakje 13 »
+#9 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a52bceef21 | project=p-96ee1667 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 169 454
+#9 DOIGT fold_Pas « VAKJES: SNARE »
+#10 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6b1b7b9c33 | project=p-96ee1667 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 473 455
+#10 DOIGT all_pads « Alle pads »
+#11 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 0b1732c199 | project=p-96ee1667 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 190 454
+#11 DOIGT fold_Pas « VAKJES: ALLE PADS »
+#12 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1d77be8133 | project=p-96ee1667 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CUT « Open hi-hat » ellipsized (« … »)
+#12 LAYOUT CONTRAST « VAKJES: ALLE PADS » 4.24:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « ? » 3.97:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT TARGET « Kick, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick 2, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Snare 2, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Clap, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hi-hat, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Open hi-hat, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Lage tom, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Midtom, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Hoge tom, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Rim, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 1 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 2 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 3 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 4 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 5 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 6 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 7 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 8 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 9 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 10 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 11 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 12 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 13 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 14 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 15 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Koebel, Vakje 16 » 15 x 22 dp (touch 48 x 48)
+#12 > touche 163 699
+#12 DOIGT cell_5_0 « Hi-hat, Vakje 1 »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c7f2d3a5ec | project=p-96ee1667 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 211 699
+#13 DOIGT cell_5_2 « Hi-hat, Vakje 3 »
+#14 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7fbc4ddc7c | project=p-96ee1667 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 260 699
+#14 DOIGT cell_5_4 « Hi-hat, Vakje 5 »
+#15 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c53986a3cf | project=p-96ee1667 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 310 699
+#15 DOIGT cell_5_6 « Hi-hat, Vakje 7 »
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5ceacc9595 | project=p-96ee1667 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 260 663
+#16 DOIGT cell_4_4 « Clap, Vakje 5 »
+#17 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1c5b736693 | project=p-96ee1667 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 460 663
+#17 DOIGT cell_4_12 « Clap, Vakje 13 »
+#18 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a53dcf8b29 | project=p-96ee1667 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 54 1158
+#18 DOIGT tab_simple_Morceau « Mijn nummer »
+#19 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 78c9b39693 | project=p-96ee1667 no tuto
+#19 SON Son : rien ne joue.
+#19 > glisse 294 850 294 350
+#19 DOIGT add_part_new_empty « + Nieuw leeg deel »
+#20 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8a51991db2 | project=p-96ee1667 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « MIJN SPOREN » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (66 x 4 dp)
+#20 > touche 294 990
+#20 DOIGT guide_bar « Gids »
+#21 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ed73b63148 | project=p-96ee1667 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « OM TE BEGINNEN » 4.30:1 (needs 4.5:1, 12 sp)
+#21 > touche 294 843
+#21 DOIGT guide_open_acid « Instelling bekijken: Een Acid 303-lijn g »
+#22 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE a5df89b779 | project=p-96ee1667 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT OVERLAP « Geluid van: Acid 303 » over the touchable « Blad sluiten » (221 x 28 dp)
+#22 LAYOUT OVERLAP « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » over the touchable « Blad sluiten » (277 x 36 dp)
+#22 LAYOUT OVERLAP « Sluiten » over the touchable « Blad sluiten » (48 x 20 dp)
+#22 LAYOUT OVERLAP « Klassiekers » over the touchable « Blad sluiten » (90 x 24 dp)
+#22 LAYOUT OVERLAP « Basis-acid » over the touchable « Blad sluiten » (73 x 17 dp)
+#22 LAYOUT OVERLAP « Helder » over the touchable « Blad sluiten » (40 x 16 dp)
+#22 LAYOUT OVERLAP « Squelchy » over the touchable « Blad sluiten » (63 x 17 dp)
+#22 LAYOUT OVERLAP « Helder · scherp » over the touchable « Blad sluiten » (92 x 16 dp)
+#22 LAYOUT OVERLAP « Da Funk » over the touchable « Blad sluiten » (54 x 17 dp)
+#22 LAYOUT OVERLAP « Hol » over the touchable « Blad sluiten » (20 x 16 dp)
+#22 LAYOUT OVERLAP « Willekeurig » over the touchable « Blad sluiten » (79 x 20 dp)
+#22 LAYOUT OVERLAP « Bewaar dit geluid » over the touchable « Blad sluiten » (119 x 20 dp)
+#22 LAYOUT OVERLAP « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » over the touchable « Blad sluiten » (317 x 36 dp)
+#22 LAYOUT CONTRAST « Helder » 3.54:1 (needs 4.5:1, 12 sp)
+#22 > touche 509 660
+#22 DOIGT acid_sound_close « Sluiten »
+#23 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 018cddca37 | project=p-96ee1667 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 294 489
+#23 DOIGT acid_generate « Schrijf een lijn voor me »
+#24 ROUTE acid/tab_simple_Clavier | MODE simple | EMPREINTE 018cddca37 | project=p-96ee1667 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 223 183
+#24 DOIGT track_0 « Synth »
+#25 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0bbae58ac4 | project=p-96ee1667 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT TARGET « C 4 C Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « D 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « E 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « F 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « G 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « A 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « B 4 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « C 5 C Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « D 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « E 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « F 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « G 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « A 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « B 5 Afspelen » 21 x 150 dp (touch 48 x 150)
+#25 LAYOUT TARGET « C# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « D# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « F# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « G# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « A# 4 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « C# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « D# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « F# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « G# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 LAYOUT TARGET « A# 5 Afspelen » 15 x 91 dp (touch 48 x 91)
+#25 > touche 203 354
+#25 DOIGT mode_notes « Noten »
+#26 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a1b2817d11 | project=p-96ee1667 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 294 990
+#26 DOIGT guide_bar « Gids »
+#27 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3851338bc9 | project=p-96ee1667 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « ↗ » 2.34:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « De noten schrijven » 2.64:1 (needs 4.5:1, 14 sp)
+#27 > touche 294 492
+#27 DOIGT guide_bar « Gids »
+#28 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a1b2817d11 | project=p-96ee1667 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 294 900 294 400
+#28 DOIGT dans:synth « Bas als schaduw »
+#29 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e01f86fef5 | project=p-96ee1667 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT TARGET « E5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « D#5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « D5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « C#5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « C5 C5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « B4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « A#4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « A4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « G#4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « G4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « F#4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « F4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « E4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 LAYOUT TARGET « D#4 Afspelen » 36 x 20 dp (touch 48 x 48)
+#29 > touche 140 658
+#29 DOIGT rien
+#30 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c1229544bb | project=p-96ee1667 no tuto
+#30 SON Son : 1 note du synthé.
+#30 > touche 250 538
+#30 DOIGT rien
+#31 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b3fc2f3bce | project=p-96ee1667 no tuto
+#31 SON Son : 1 note du synthé.
+#31 > touche 360 808
+#31 DOIGT rien
+#32 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 720deb1c2a | project=p-96ee1667 no tuto
+#32 SON Son : 1 note du synthé.
+#32 > touche 470 748
+#32 DOIGT rien
+#33 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 40a82013bf | project=p-96ee1667 no tuto
+#33 SON Son : 1 note du synthé.
+#33 > touche 514 186
+#33 DOIGT track_add «  Spoor »
+#34 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8830bf8390 | project=p-96ee1667 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Acid 303 » 1.40:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Melodie » 1.28:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Akkoorden » 1.58:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Aangehouden akkoorden voor de sfeer » 1.43:1 (needs 4.5:1, 12 sp)
+#34 LAYOUT CONTRAST « De lage noten onder de drums » 1.42:1 (needs 4.5:1, 12 sp)
+#34 LAYOUT CONTRAST « 808-bas » 1.48:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « De trapbas die van noot naar noot glijdt » 4.08:1 (needs 4.5:1, 12 sp)
+#34 LAYOUT CONTRAST « Arpeggio » 1.36:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Houd een akkoord vast: de noten één voor één » 1.37:1 (needs 4.5:1, 12 sp)
+#34 > touche 294 197
+#34 DOIGT track_add_write «   Schrijf een melodie voor me »
+#35 ROUTE dialogue:notice_close | MODE simple | EMPREINTE 1fe06a071f | project=p-96ee1667 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT TARGET « D#6 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « D6 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « C#6 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « C6 C6 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « B5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « A#5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « A5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « G#5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « G5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « F#5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 LAYOUT TARGET « F5 Afspelen » 36 x 20 dp (touch 48 x 48)
+#35 > touche 484 1206
+#35 DOIGT notice_close « Begrepen »
+#36 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d5e6b77af9 | project=p-96ee1667 no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 500 186 100 186
+#36 DOIGT track_sound_1 « Klank van Melodie wijzigen »
+#37 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8bd00a96b2 | project=p-96ee1667 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 492 186
+#37 DOIGT track_add «  Spoor »
+#38 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8830bf8390 | project=p-96ee1667 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « Akkoorden » 1.42:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « Aangehouden akkoorden voor de sfeer » 1.58:1 (needs 4.5:1, 12 sp)
+#38 LAYOUT CONTRAST « Bas » 1.63:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « De lage noten onder de drums » 1.82:1 (needs 4.5:1, 12 sp)
+#38 LAYOUT CONTRAST « 808-bas » 1.42:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « Houd een akkoord vast: de noten één voor één » 1.51:1 (needs 4.5:1, 12 sp)
+#38 > touche 294 656
+#38 DOIGT track_add_chords « Akkoorden »
+#39 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1946ef68c8 | project=p-96ee1667 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 122 421
+#39 DOIGT chord_mode « Akkoorden »
+#40 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d4f1839a38 | project=p-96ee1667 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 140 808
+#40 DOIGT rien
+#41 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 41b686301e | project=p-96ee1667 no tuto
+#41 SON Son : 3 notes du synthé.
+#41 > touche 330 748
+#41 DOIGT rien
+#42 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 22424d4043 | project=p-96ee1667 no tuto
+#42 SON Son : 3 notes du synthé.
+#42 > glisse 500 186 100 186
+#42 DOIGT track_sound_2 « Klank van Akkoorden wijzigen »
+#43 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8b5c226560 | project=p-96ee1667 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 492 186
+#43 DOIGT track_add «  Spoor »
+#44 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE 8830bf8390 | project=p-96ee1667 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « Aangehouden akkoorden voor de sfeer » 4.08:1 (needs 4.5:1, 12 sp)
+#44 LAYOUT CONTRAST « De lage noten onder de drums » 4.09:1 (needs 4.5:1, 12 sp)
+#44 > touche 294 755
+#44 DOIGT track_add_bass « Bas »
+#45 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 47affec54b | project=p-96ee1667 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « Geluid » 4.04:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT TARGET « A3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « G#3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « G3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « F#3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « F3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « E3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « D#3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « D3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « C#3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « C3 C3 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « B2 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « A#2 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « A2 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « G#2 Afspelen » 36 x 20 dp (touch 48 x 48)
+#45 > touche 140 808
+#45 DOIGT rien
+#46 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3324134477 | project=p-96ee1667 no tuto
+#46 SON Son : 1 note du synthé.
+#46 > touche 250 808
+#46 DOIGT rien
+#47 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 08e4990c87 | project=p-96ee1667 no tuto
+#47 SON Son : 1 note du synthé.
+#47 > touche 360 658
+#47 DOIGT rien
+#48 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 9c53ed8b84 | project=p-96ee1667 no tuto
+#48 SON Son : 1 note du synthé.
+#48 > touche 470 598
+#48 DOIGT rien
+#49 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0cdcbef418 | project=p-96ee1667 no tuto
+#49 SON Son : 1 note du synthé.
+#49 > touche 54 1158
+#49 DOIGT tab_simple_Morceau « Mijn nummer »
+#50 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE c27ee68b9a | project=p-96ee1667 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 294 850 294 250
+#50 DOIGT simple_track_inst:3 « Bas »
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c15a8a39e2 | project=p-96ee1667 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 96 711
+#51 DOIGT add_part_0 « + A »
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 502705dec9 | project=p-96ee1667 no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « + A » 4.18:1 (needs 4.5:1, 14 sp)
+#52 > touche 333 711
+#52 DOIGT add_part_new_copy « + Nieuw deel (kopie van A) »
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d0f178f038 | project=p-96ee1667 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « Tik op een deel om de lengte in te stellen; ▶ speelt het nummer vanaf daar. » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (77 x 4 dp)
+#53 LAYOUT OVERLAP « Tik op een deel om de lengte in te stellen; ▶ speelt het nummer vanaf daar. » over the touchable « Afspelen vanaf een deel » (101 x 4 dp)
+#53 LAYOUT OVERLAP « Tik op een deel om de lengte in te stellen; ▶ speelt het nummer vanaf daar. » over the touchable « Het scherm labelen » (20 x 4 dp)
+#53 > touche 215 792
+#53 DOIGT add_part_new_copy « + Nieuw deel (kopie van B) »
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0f7cca6679 | project=p-96ee1667 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CUT «  · Haal dingen weg om het verlangen op te bouwen » ellipsized (« … »)
+#54 > touche 216 792
+#54 DOIGT add_part_new_copy « + Nieuw deel (kopie van C) »
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d191c22ab1 | project=p-96ee1667 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « C  Am  Am  Am  Am  Am  Am  Am » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (67 x 4 dp)
+#55 LAYOUT OVERLAP « C  Am  Am  Am  Am  Am  Am  Am » over the touchable « Afspelen vanaf een deel » (110 x 4 dp)
+#55 > touche 216 792
+#55 DOIGT add_part_new_copy « + Nieuw deel (kopie van D) »
+#56 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 539f6e72a7 | project=p-96ee1667 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 330 792
+#56 DOIGT add_part_new_copy « + Nieuw deel (kopie van E) »
+#57 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 881d221a7a | project=p-96ee1667 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 214 873
+#57 DOIGT add_part_new_copy « + Nieuw deel (kopie van F) »
+#58 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c9469e02ed | project=p-96ee1667 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 216 873
+#58 DOIGT add_part_new_copy « + Nieuw deel (kopie van G) »
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 02a374c7ec | project=p-96ee1667 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 306 1062
+#59 DOIGT thumb_play « Nummer afspelen »
+#60 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 580d6647f5 | project=p-96ee1667 no tuto
+#60 SON Son : le morceau joue (partie « A »).
+#60 > attends 20
+#61 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE eee1002a86 | project=p-96ee1667 no tuto
+#61 SON Son : le morceau joue (partie « B »).
+#61 LAYOUT OVERLAP « 8 maten  ·  hierna » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (21 x 4 dp)
+#61 LAYOUT OVERLAP « 8 maten  ·  hierna » over the touchable « Afspelen vanaf een deel » (41 x 4 dp)
+#61 > touche 414 1158
+#61 DOIGT tab_simple_Mix « Mix »
+#62 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 70a292b7a0 | project=p-96ee1667 no tuto
+#62 SON Son : le morceau joue (partie « B »).
+#62 LAYOUT CONTRAST « Acid 303 » 4.36:1 (needs 4.5:1, 11 sp)
+#62 > touche 306 1062
+#62 DOIGT thumb_play « Stoppen »
+#63 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a543885614 | project=p-96ee1667 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 534 1158
+#63 DOIGT tab_simple_Envoyer « Delen »
+#64 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 30048ace72 | project=p-96ee1667 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 453 183
+#64 DOIGT share_more_below « Verder omlaag »
+#65 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 0410870041 | project=p-96ee1667 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (55 x 4 dp)
+#65 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Afspelen vanaf een deel » (101 x 4 dp)
+#65 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Het scherm labelen » (18 x 4 dp)
+#65 LAYOUT CONTRAST « Alles klaar: geen vergeten solo, geen gedempt spoor. » 1.52:1 (needs 4.5:1, 14 sp)
+#65 > touche 536 828
+#65 DOIGT help_Mijn bestanden « Wat is ‘Mijn bestanden’? »
+#65 AIDE help_Mijn
+#66 ROUTE dialogue:« Mijn bestanden » | MODE simple | EMPREINTE 189f394d2b | project=p-96ee1667 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Terugvinden en delen: M4A, WAV, video, .zip
+Geluiden staan in Muziek › BenStudio, video's in Films › BenStudio, .zip-bestanden in Documenten › BenStudio, op dit apparaat. Nieuwste eerst. » 4.33:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « Begrepen » 1.34:1 (needs 4.5:1, 14 sp)
+#66 > touche 484 753
+#66 DOIGT #4440 « Begrepen »
+#67 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 0410870041 | project=p-96ee1667 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 294 717
+#67 DOIGT share_go «   Delen »
+#68 ROUTE dialogue:share_progress | MODE simple | EMPREINTE b25ed69d27 | project=p-96ee1667 no tuto
+#68 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#68 LAYOUT CONTRAST « Annuleren » 1.34:1 (needs 4.5:1, 14 sp)
+#68 > attends 10
+#69 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 7aaded7292 | project=p-96ee1667 no tuto
+#69 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#69 > attends 10
+#69 PARTAGE Mijn-nummer-20261209-184855.m4a
+#70 ROUTE dialogue:« Mijn nummer delen · Mijn-numme » | MODE simple | EMPREINTE 6565c1d79f | project=p-96ee1667 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 294 831
+#70 DOIGT vue « Files »
+#71 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE bfcebdd2fc | project=p-96ee1667 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « Duur: 2 min 8 s » 2.29:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « M4A-bestand: licht, speelt op elk apparaat. » 1.97:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « Mijn bestanden bekijken » 1.35:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « OK » 1.36:1 (needs 4.5:1, 14 sp)
+#71 > touche 508 789
+#71 DOIGT share_bilan_ok « OK »
+#72 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4802677915 | project=p-96ee1667 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Auto (stijl) » over the touchable « Tempo: 120 tellen per minuut Tempo wijzi » (69 x 4 dp)
+#72 LAYOUT OVERLAP « Uit » over the touchable « Afspelen vanaf een deel » (19 x 4 dp)
+#72 LAYOUT OVERLAP « ? » over the touchable « Afspelen vanaf een deel » (7 x 4 dp)
+#72 LAYOUT CONTRAST « Auto (stijl) » 1.63:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « Uit » 2.26:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « ? » 1.62:1 (needs 4.5:1, 12 sp)

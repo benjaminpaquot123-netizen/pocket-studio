@@ -1,0 +1,252 @@
+Écran 17 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Deel: A » ▾ @ 71,180
+bouton « Kit: Klassiek » ▾ @ 121,249
+texte « Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen. » [coupé] @ 403,251
+bouton ● «  Mijn pads opnemen » @ 128,341
+icône (chronomètre) «  1 » @ 293,341
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » @ 459,341
+bouton « Alle pads » [sélectionné] @ 473,455
+titre « VAKJES: ALLE PADS » @ 190,454
+bouton « ? » @ 317,454
+bouton [sélectionné] @ 163,519
+bouton @ 187,519
+bouton @ 211,519
+bouton @ 235,519
+bouton [sélectionné] @ 260,519
+bouton @ 285,519
+bouton @ 310,519
+bouton @ 335,519
+bouton @ 360,519
+bouton @ 385,519
+bouton @ 410,519
+bouton @ 435,519
+bouton @ 460,519
+bouton @ 485,519
+bouton @ 510,519
+bouton @ 535,519
+texte « Kick » @ 96,520
+bouton @ 163,555
+bouton @ 187,555
+bouton @ 211,555
+bouton @ 235,555
+bouton @ 260,555
+bouton @ 285,555
+bouton @ 310,555
+bouton @ 335,555
+bouton @ 360,555
+bouton @ 385,555
+bouton @ 410,555
+bouton @ 435,555
+bouton @ 460,555
+bouton @ 485,555
+bouton @ 510,555
+bouton @ 535,555
+texte « Kick 2 » @ 96,556
+bouton @ 163,591
+bouton @ 187,591
+bouton @ 211,591
+bouton @ 235,591
+bouton [sélectionné] @ 260,591
+bouton @ 285,591
+bouton @ 310,591
+bouton @ 335,591
+bouton @ 360,591
+bouton @ 385,591
+bouton @ 410,591
+bouton @ 435,591
+bouton [sélectionné] @ 460,591
+bouton @ 485,591
+bouton @ 510,591
+bouton @ 535,591
+texte « Snare » @ 96,592
+bouton @ 163,627
+bouton @ 187,627
+bouton @ 211,627
+bouton @ 235,627
+bouton @ 260,627
+bouton @ 285,627
+bouton @ 310,627
+bouton @ 335,627
+bouton @ 360,627
+bouton @ 385,627
+bouton @ 410,627
+bouton @ 435,627
+bouton @ 460,627
+bouton @ 485,627
+bouton @ 510,627
+bouton @ 535,627
+texte « Snare 2 » @ 96,628
+bouton @ 163,663
+bouton @ 187,663
+bouton @ 211,663
+bouton @ 235,663
+bouton [sélectionné] @ 260,663
+bouton @ 285,663
+bouton @ 310,663
+bouton @ 335,663
+bouton @ 360,663
+bouton @ 385,663
+bouton @ 410,663
+bouton @ 435,663
+bouton @ 460,663
+bouton @ 485,663
+bouton @ 510,663
+bouton @ 535,663
+texte « Clap » @ 96,664
+bouton [sélectionné] @ 163,699
+bouton @ 187,699
+bouton [sélectionné] @ 211,699
+bouton @ 235,699
+bouton [sélectionné] @ 260,699
+bouton @ 285,699
+bouton [sélectionné] @ 310,699
+bouton @ 335,699
+bouton @ 360,699
+bouton @ 385,699
+bouton @ 410,699
+bouton @ 435,699
+bouton @ 460,699
+bouton @ 485,699
+bouton @ 510,699
+bouton @ 535,699
+texte « Hi-hat » @ 96,700
+bouton @ 163,735
+bouton @ 187,735
+bouton @ 211,735
+bouton @ 235,735
+bouton @ 260,735
+bouton @ 285,735
+bouton @ 310,735
+bouton @ 335,735
+bouton @ 360,735
+bouton @ 385,735
+bouton @ 410,735
+bouton @ 435,735
+bouton @ 460,735
+bouton @ 485,735
+bouton @ 510,735
+bouton @ 535,735
+texte « Open hi-hat » @ 96,736
+bouton @ 163,771
+bouton @ 187,771
+bouton @ 211,771
+bouton @ 235,771
+bouton @ 260,771
+bouton @ 285,771
+bouton @ 310,771
+bouton @ 335,771
+bouton @ 360,771
+bouton @ 385,771
+bouton @ 410,771
+bouton @ 435,771
+bouton @ 460,771
+bouton @ 485,771
+bouton @ 510,771
+bouton @ 535,771
+texte « Lage tom » @ 96,772
+bouton @ 163,807
+bouton @ 187,807
+bouton @ 211,807
+bouton @ 235,807
+bouton @ 260,807
+bouton @ 285,807
+bouton @ 310,807
+bouton @ 335,807
+bouton @ 360,807
+bouton @ 385,807
+bouton @ 410,807
+bouton @ 435,807
+bouton @ 460,807
+bouton @ 485,807
+bouton @ 510,807
+bouton @ 535,807
+texte « Midtom » @ 96,808
+bouton @ 163,843
+bouton @ 187,843
+bouton @ 211,843
+bouton @ 235,843
+bouton @ 260,843
+bouton @ 285,843
+bouton @ 310,843
+bouton @ 335,843
+bouton @ 360,843
+bouton @ 385,843
+bouton @ 410,843
+bouton @ 435,843
+bouton @ 460,843
+bouton @ 485,843
+bouton @ 510,843
+bouton @ 535,843
+texte « Hoge tom » @ 96,844
+bouton @ 163,879
+bouton @ 187,879
+bouton @ 211,879
+bouton @ 235,879
+bouton @ 260,879
+bouton @ 285,879
+bouton @ 310,879
+bouton @ 335,879
+bouton @ 360,879
+bouton @ 385,879
+bouton @ 410,879
+bouton @ 435,879
+bouton @ 460,879
+bouton @ 485,879
+bouton @ 510,879
+bouton @ 535,879
+texte « Rim » @ 96,880
+bouton @ 163,915
+bouton @ 187,915
+bouton @ 211,915
+bouton @ 235,915
+bouton @ 260,915
+bouton @ 285,915
+bouton @ 310,915
+bouton @ 335,915
+bouton @ 360,915
+bouton @ 385,915
+bouton @ 410,915
+bouton @ 435,915
+bouton @ 460,915
+bouton @ 485,915
+bouton @ 510,915
+bouton @ 535,915
+texte « Koebel » @ 96,916
+bouton [coupé] @ 163,944
+bouton [coupé] @ 187,944
+bouton [coupé] @ 211,944
+bouton [coupé] @ 235,944
+bouton [coupé] @ 260,944
+bouton [coupé] @ 285,944
+bouton [coupé] @ 310,944
+bouton [coupé] @ 335,944
+bouton [coupé] @ 360,944
+bouton [coupé] @ 385,944
+bouton [coupé] @ 410,944
+bouton [coupé] @ 435,944
+bouton [coupé] @ 460,944
+bouton [coupé] @ 485,944
+bouton [coupé] @ 510,944
+bouton [coupé] @ 535,944
+texte « Bekken » [coupé] @ 96,947
+bouton (boussole) « Gids  · Voeg een bas toe 24 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

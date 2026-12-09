@@ -1,0 +1,18 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+session/tab_simple_Morceau
+tab_simple_Morceau
+dialogue:acid_sound_sheet
+acid/tab_simple_Clavier
+synth/tab_simple_Clavier
+tab_simple_Clavier
+dialogue:track_add_sheet
+dialogue:notice_close
+simple_tracks/tab_simple_Morceau
+simple_mix/tab_simple_Mix
+share_sheet/tab_simple_Envoyer
+dialogue:« Mijn bestanden »
+dialogue:share_progress
+dialogue:« Mijn nummer delen · Mijn-numme »
+dialogue:share_bilan

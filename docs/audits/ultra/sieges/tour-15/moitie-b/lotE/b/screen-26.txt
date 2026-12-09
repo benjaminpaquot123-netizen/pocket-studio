@@ -1,0 +1,4 @@
+Écran 26 (900x1509)
+texte « Głośność docelowa » @ 235,598
+texte « Głośność docelowa w LUFS: bliżej 0 znaczy głośniej. Jeden cel na projekt, ten sam w Miksie i przy udostępnianiu. Auto (−9 LUFS, głośność twojego stylu) i Club (−8 LUFS) mierzy się na najgłośniejszym fragmencie; Streaming (−14 LUFS, Spotify i YouTube), Apple Music (−16) i Wolny na całym utworze. Gdyby dźwięk miał się zgnieść, aplikacja zatrzyma się wcześniej i ci to powie. » @ 450,736
+texte « Jasne » @ 784,898

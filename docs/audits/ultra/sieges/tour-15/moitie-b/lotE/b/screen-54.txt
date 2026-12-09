@@ -1,0 +1,55 @@
+Écran 54 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Ukryj szczegóły » [coupé] @ 136,168
+texte « — LUFS · TP −24,4 dBTP » @ 169,222
+texte « Teraz — · przez 3 s — · od ▶ −28,6 LUFS » @ 229,256
+bouton « ? » @ 437,256
+texte « Głośność docelowa » @ 140,312
+bouton « ? » @ 259,311
+bouton « Auto (styl) · −9 LUFS » @ 172,381
+bouton « Klub · −8 LUFS » [sélectionné] @ 412,381
+bouton « Streaming · −14 LUFS » @ 655,381
+bouton « Apple Music · −16 LUFS » @ 187,462
+bouton « Wolny » @ 398,462
+bouton « Wył. » @ 512,462
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » @ 450,537
+bouton « Zaawansowane: master pro Pułap −1,0 dB · atak i zwolnienie · bas w mono · odsłuch A/B · odniesienie » ⌄ @ 450,613
+bouton « Efekty Brak » ⌄ @ 450,700
+bouton « Analizator widma » @ 156,786
+titre « POGŁOS I ECHO » @ 168,906
+bouton « ? » @ 273,906
+texte « Wspólne dla wszystkich kanałów: ile każdy kanał tu wysyła, ustawiasz w jego efektach. Echo podąża za tempem. » @ 450,967
+texte « Pogłos » @ 77,1021
+texte « Rozmiar » @ 212,1063
+texte « 60% » @ 407,1063
+texte « Tłumienie » @ 638,1063
+texte « 50% » @ 833,1063
+curseur [état « 60% », à 60 %, poignée @ 274,1114] @ 237,1114
+curseur [état « 50% », à 50 %, poignée @ 663,1114] @ 663,1114
+texte « Szerokość » @ 205,1170
+texte « 100% » @ 400,1171
+texte « Pre-delay » @ 630,1170
+texte « 20 ms » @ 825,1171
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

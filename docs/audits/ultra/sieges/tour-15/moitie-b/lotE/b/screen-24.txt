@@ -1,0 +1,59 @@
+Écran 24 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+bouton « ? » @ 160,195
+icône (étincelles) «  Efekty pada » @ 774,196
+texte « Głośności » @ 87,196
+texte « Przesuń fader, żeby zmienić głośność; dotknij nazwy ścieżki, żeby zobaczyć jej efekty i krzywe. » @ 450,250
+texte « Perkusja » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 57,418
+bouton (casque) [état « wył. »] @ 111,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0,0 » @ 84,740
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 177,418
+bouton (casque) [état « wył. »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0,0 » @ 204,740
+texte « Syntezator » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 297,418
+bouton (casque) [état « wył. »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0,0 » @ 324,740
+texte « Remix » @ 444,335
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 417,418
+bouton (casque) [état « wył. »] @ 471,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,509] @ 444,589
+texte « +0,0 » @ 444,740
+image (courbe) @ 60,852
+texte « Krzywe i efekty » @ 183,838
+texte « Jeszcze nic się nie rusza: otwórz filtr, podnieś głośność… » @ 355,869
+bouton « Automatyzuj » @ 243,931
+bouton « Co gra » @ 657,931
+bouton ● « Nagraj » @ 781,1066
+titre « KRZYWE » @ 373,1066
+bouton « ? » @ 199,1066
+texte « Spraw, żeby ustawienie ruszało się samo: wybierz je, potem narysuj krzywą (palcem albo linią w dwóch dotknięciach). » @ 450,1141
+bouton + «  Automatyzuj ustawienie » [coupé] @ 223,1182
+bouton (vagues) «  Co gra » [coupé] @ 503,1182
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

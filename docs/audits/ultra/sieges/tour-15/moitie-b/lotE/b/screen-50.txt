@@ -1,0 +1,48 @@
+Écran 50 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « FLAC: dokładnie ta sama jakość co WAV, dużo mniejszy (często o połowę). » @ 381,162
+texte « Głośność docelowa » @ 140,210
+bouton « ? » @ 259,209
+bouton « Streaming · −14 LUFS » [désactivé] @ 176,273
+bouton « Klub · −8 LUFS » [désactivé, sélectionné] @ 419,273
+bouton « Auto (styl) · −9 LUFS » [désactivé] @ 658,273
+bouton « Wył. » [désactivé] @ 90,354
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » @ 450,423
+texte « Fade-out » @ 87,477
+bouton « Brak » [désactivé, sélectionné] @ 90,540
+bouton « Krótko (3 s) » [désactivé] @ 231,540
+bouton « Długo (8 s) » [désactivé] @ 406,540
+bouton « Zaawansowane Ścieżka po ścieżce · FLAC · 48 kHz · 24 bit » ⌃ @ 450,625
+bouton « ? » @ 317,696
+bouton « Ścieżka po ścieżce » [désactivé] @ 164,711
+bouton « FLAC (bezstratny, lekki) » [désactivé, sélectionné] @ 495,711
+bouton « Bez limitera (do masteringu) » [désactivé] @ 211,792
+texte « W M4A i FLAC limiter zostaje włączony: bez niego szczyty byłyby ucięte. Wybierz WAV, żeby się bez niego obejść. » @ 450,867
+bouton « Plik końcowy 48 kHz · 24 bit » ⌄ @ 428,943
+bouton « ? » @ 836,943
+texte « Tworzę dźwięk · 17% » @ 147,1008
+dessin « Tworzę dźwięk · 17% » [à 16 %] @ 450,1047
+bouton « Anuluj » @ 450,1107
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

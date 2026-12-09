@@ -1,0 +1,56 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Synth » [coupé] @ 54,186
+bouton « Melodie » ⋮ @ 179,186
+icône ♪ « Geluid » @ 336,186
+bouton + «  Spoor » @ 492,186
+image ← @ 10,187
+icône « Deel: A » ▾ @ 71,264
+texte « − » @ 141,340
+texte « + » @ 311,340
+bouton « 1/16 » @ 471,340
+bouton « 1/8 » [coupé, sélectionné] @ 535,340
+texte « Loop » @ 65,340
+texte « 8 maten » @ 226,340
+texte «   Noot » @ 391,340
+texte « In de maat 50% » [coupé] @ 489,421
+bouton « Akkoorden » @ 122,421
+bouton « Bas als schaduw » @ 317,421
+texte « mt » @ 69,478
+bouton « 1 » @ 321,490
+dessin « D#6 » @ 69,538
+dessin « D6 » @ 69,568
+dessin « C#6 » @ 69,598
+texte « C6 » @ 69,628
+dessin « B5 » @ 69,658
+dessin « A#5 » @ 69,688
+dessin « A5 » @ 69,718
+dessin « G#5 » @ 69,748
+dessin « G5 » @ 69,778
+dessin « F#5 » @ 69,808
+dessin « F5 » @ 69,838
+dessin « E5 » @ 69,868
+dessin « D#5 » @ 69,898
+dessin « D5 » @ 69,928
+dessin « C#5 » [coupé] @ 69,948
+dessin « Notenraster: 40 noten » [coupé] @ 321,738
+bouton (boussole) « Gids  · Maak een tweede deel 42 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

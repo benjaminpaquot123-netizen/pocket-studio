@@ -1,0 +1,66 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône « A maat 1/64 » ▾ @ 242,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,148
+texte « C 8 maten » [coupé] @ 192,148
+icône ▶ @ 78,207
+texte « D 8 maten » @ 192,207
+icône − [désactivé] @ 306,207
+icône + @ 438,207
+icône ⋮ @ 510,207
+texte « × 1 » @ 372,207
+icône ▶ @ 78,303
+texte « E 8 maten » @ 192,303
+icône − [désactivé] @ 306,303
+icône + @ 438,303
+icône ⋮ @ 510,303
+texte « × 1 » @ 372,303
+icône ▶ @ 78,399
+texte « F 8 maten » @ 192,399
+icône − [désactivé] @ 306,399
+icône + @ 438,399
+icône ⋮ @ 510,399
+texte « × 1 » @ 372,399
+icône ▶ @ 78,495
+texte « G 8 maten » @ 192,495
+icône − [désactivé] @ 306,495
+icône + @ 438,495
+icône ⋮ @ 510,495
+texte « × 1 » @ 372,495
+icône ▶ @ 78,591
+texte « H 8 maten » @ 192,591
+icône − [désactivé] @ 306,591
+icône + @ 438,591
+icône ⋮ @ 510,591
+texte « × 1 » @ 372,591
+texte « Toevoegen: » @ 100,660
+bouton « + A » @ 96,723
+bouton « + B » @ 212,723
+bouton « + C » @ 329,723
+bouton « + D » @ 446,723
+bouton « + E » @ 95,804
+bouton « + F » @ 209,804
+bouton « + G » @ 325,804
+bouton « + H » @ 443,804
+bouton « + Nieuw deel (kopie van A) » @ 216,885
+bouton « + Nieuw leeg deel » [coupé] @ 170,942
+bouton (boussole) « Gids  · Haal dingen weg om het verlangen op te bouwen 57 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ■ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

@@ -1,0 +1,57 @@
+Écran 52 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+curseur [coupé, état « 1/8 », à 33 %, poignée @ 172,158] @ 237,158
+curseur [coupé, état « 40% », à 40 %, poignée @ 625,158] @ 663,158
+texte « Ping-pong » @ 205,209
+texte « 100% » @ 400,209
+texte « Barwa tonu » @ 623,209
+texte « 4,8 kHz » @ 818,209
+curseur [état « 100% », à 100 %, poignée @ 426,260] @ 237,260
+curseur [état « 4,8 kHz », à 60 %, poignée @ 700,260] @ 663,260
+titre « INNE PLIKI » @ 120,377
+bouton (touches de piano) « Utwórz plik MIDI z nutami » › @ 450,449
+texte « Co » @ 56,518
+bouton « Cały utwór » @ 122,581
+bouton « Część w pętli » [sélectionné] @ 304,581
+texte « Bieżąca część, grana przez 8 taktów. » @ 212,642
+texte « Długość pętli » @ 106,683
+bouton « 1 takt » @ 93,746
+bouton « 2 » @ 189,746
+bouton « 4 » @ 270,746
+bouton « 8 » [sélectionné] @ 351,746
+bouton « 16 » @ 432,746
+texte « Format » @ 77,816
+bouton « ? » @ 133,815
+bouton « M4A · do udostępniania » @ 188,885
+bouton « WAV · maks. jakość » @ 469,885
+texte « FLAC: dokładnie ta sama jakość co WAV, dużo mniejszy (często o połowę). » @ 381,946
+texte « Głośność docelowa » @ 140,994
+bouton « ? » @ 259,993
+bouton « Streaming · −14 LUFS » @ 176,1057
+bouton « Klub · −8 LUFS » [sélectionné] @ 419,1057
+bouton « Auto (styl) · −9 LUFS » @ 658,1057
+bouton « Wył. » @ 90,1138
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » [coupé] @ 450,1182
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

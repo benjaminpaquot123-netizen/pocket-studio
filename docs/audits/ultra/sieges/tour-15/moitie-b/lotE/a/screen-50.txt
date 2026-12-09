@@ -1,0 +1,44 @@
+Écran 50 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+titre « MIJN SPOREN » [coupé] @ 137,159
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 294,213
+bouton « Drums Klank wijzigen » › @ 219,294
+bouton ▶ @ 435,294
+icône (curseurs) @ 510,294
+bouton « Acid 303 Klank wijzigen » › @ 219,404
+bouton ▶ @ 435,404
+icône (curseurs) @ 510,404
+bouton « Synth Klank wijzigen » › @ 219,514
+bouton ▶ @ 435,514
+icône (curseurs) @ 510,514
+bouton « Melodie Klank wijzigen » › @ 219,624
+bouton ▶ @ 435,624
+icône (curseurs) @ 510,624
+bouton « Akkoorden Klank wijzigen » › @ 219,734
+bouton ▶ @ 435,734
+icône (curseurs) @ 510,734
+bouton « Bas Klank wijzigen » › @ 219,844
+bouton ▶ @ 435,844
+icône (curseurs) @ 510,844
+titre « HET NUMMER » [coupé] @ 157,953
+texte « ? » [coupé] @ 251,953
+bouton (boussole) « Gids  · Maak een tweede deel 48 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

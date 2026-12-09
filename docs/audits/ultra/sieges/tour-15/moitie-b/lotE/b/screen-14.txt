@@ -1,0 +1,4 @@
+Écran 14 (900x1509)
+texte « Odczuwana głośność (LUFS) » @ 314,658
+texte « Głośność odczuwana przez ucho, mierzona tak jak w Spotify czy YouTube. Około −14: poziom streamingu; bliżej 0: głośniej. » @ 450,736
+texte « Jasne » @ 784,838

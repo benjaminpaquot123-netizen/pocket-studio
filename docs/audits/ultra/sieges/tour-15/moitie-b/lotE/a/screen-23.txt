@@ -1,0 +1,40 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Acid-loop » [sélectionné] @ 87,183
+bouton « Synth » @ 223,183
+bouton + «  Spoor » @ 367,183
+icône « Deel: A » ▾ @ 71,258
+texte « Acid 303 De piepende bas van acid house. Tik op ‘Schrijf een lijn voor me’ en tik dan op een vakje om de noot te veranderen. » @ 294,360
+bouton (étincelles) « Schrijf een lijn voor me » @ 294,489
+texte « Aantal noten » @ 269,561
+texte « 80% » @ 521,561
+curseur [état « 80% », à 80 %, poignée @ 441,627] @ 294,627
+titre « BASLIJN · GRONDTOON C » @ 242,762
+bouton « ? » @ 373,762
+bouton « C D E » [sélectionné] @ 494,762
+bouton « 1 maat » [sélectionné] @ 172,846
+bouton « 2 » @ 274,846
+bouton « 3 » @ 355,846
+bouton « 4 » @ 436,846
+texte « Lengte » @ 74,846
+bouton « 8 » @ 78,918
+bouton (boussole) « Gids  · Voeg een melodie toe 33 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

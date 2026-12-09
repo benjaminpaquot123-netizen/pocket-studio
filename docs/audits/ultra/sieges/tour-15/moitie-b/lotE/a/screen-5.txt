@@ -1,0 +1,55 @@
+Écran 5 (588x1278)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Deel: A » ▾ @ 71,180
+bouton « Kick » @ 84,276
+bouton « Kick 2 » @ 224,276
+bouton « Snare » @ 364,276
+bouton « Snare 2 » @ 504,276
+bouton « Clap » @ 84,366
+bouton « Hi-hat » @ 224,366
+bouton « Open hi-hat » @ 364,366
+bouton « Lage tom » @ 504,366
+bouton « Midtom » @ 84,456
+bouton « Hoge tom » @ 224,456
+bouton « Rim » @ 364,456
+bouton « Koebel » @ 504,456
+bouton « Bekken » @ 84,546
+bouton « Shaker » @ 224,546
+bouton « Conga » @ 364,546
+bouton « Zap » @ 504,546
+bouton « Kit: Klassiek » ▾ @ 121,635
+texte « Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen. » @ 403,634
+bouton ● «  Mijn pads opnemen » @ 128,729
+icône (chronomètre) «  1 » @ 293,729
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 459,729
+titre « VAKJES: KICK » @ 159,842
+bouton « ? » @ 255,842
+bouton « Alle pads » @ 473,843
+bouton « 1 » [coupé, état « slag, kracht 100 % »] @ 70,922
+bouton [coupé, état « leeg »] @ 133,922
+bouton [coupé, état « leeg »] @ 197,922
+bouton [coupé, état « leeg »] @ 261,922
+bouton « 2 » [coupé, état « slag, kracht 100 % »] @ 325,922
+bouton [coupé, état « leeg »] @ 389,922
+bouton [coupé, état « leeg »] @ 453,922
+bouton [coupé, état « leeg »] @ 517,922
+bouton (boussole) « Gids  · Voeg een bas toe 13 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan maken » @ 80,1062
+image ↷ @ 196,1052
+bouton ▶ « het nummer » @ 306,1062
+texte « 120 Tempo » @ 423,1062
+icône ⋮ « Meer » @ 526,1062
+onglet (lignes et note) « Mijn nummer » @ 54,1158
+onglet (quatre carrés) « Ritme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

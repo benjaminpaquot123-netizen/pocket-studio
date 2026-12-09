@@ -1,0 +1,49 @@
+Écran 48 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+bouton « Wył. » @ 90,188
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » @ 450,257
+texte « Fade-out » @ 87,311
+bouton « Brak » [sélectionné] @ 90,374
+bouton « Krótko (3 s) » @ 231,374
+bouton « Długo (8 s) » @ 406,374
+bouton « Zaawansowane Ścieżka po ścieżce · FLAC · 48 kHz · 24 bit » ⌃ @ 450,459
+bouton « Ścieżka po ścieżce » @ 164,545
+bouton « ? » @ 317,530
+bouton « FLAC (bezstratny, lekki) » @ 495,545
+bouton « Bez limitera (do masteringu) » @ 211,626
+bouton « Plik końcowy 48 kHz · 24 bit » ⌄ @ 428,711
+bouton « ? » @ 836,711
+bouton « Utwórz plik: 8 taktów » @ 450,797
+texte « Zapisano w Muzyka › BenStudio: Mój-pierwszy-bit-pętla-klub-20261209-184714.wav » @ 433,858
+texte « ✓ Gotowe do udostępnienia » @ 186,899
+texte « Długość: 16 s » @ 103,930
+texte « Poziom: na celu (Klub) » @ 145,960
+texte « Szczyt: poniżej limitu, bez przesterowania » @ 235,990
+texte « WAV, 48 kHz, 24 bit » @ 132,1020
+texte « −8,2 LUFS zintegrowane · szczyt −1,1 dBTP » @ 238,1067
+bouton « ? » @ 456,1067
+texte « Cel: Klub · −8 LUFS » @ 131,1114
+bouton « Udostępnij » [coupé] @ 450,1165
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

@@ -1,0 +1,50 @@
+Écran 51 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « ? » [coupé] @ 133,146
+bouton « M4A · do udostępniania » @ 188,197
+bouton « WAV · maks. jakość » @ 469,197
+texte « FLAC: dokładnie ta sama jakość co WAV, dużo mniejszy (często o połowę). » @ 381,258
+bouton « ? » @ 259,305
+texte « Głośność docelowa » @ 140,306
+bouton « Streaming · −14 LUFS » @ 176,369
+bouton « Klub · −8 LUFS » [sélectionné] @ 419,369
+bouton « Auto (styl) · −9 LUFS » @ 658,369
+bouton « Wył. » @ 90,450
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » @ 450,519
+texte « Fade-out » @ 87,573
+bouton « Brak » [sélectionné] @ 90,636
+bouton « Krótko (3 s) » @ 231,636
+bouton « Długo (8 s) » @ 406,636
+bouton « Zaawansowane Ścieżka po ścieżce · FLAC · 48 kHz · 24 bit » ⌃ @ 450,721
+bouton « ? » @ 317,792
+bouton « Ścieżka po ścieżce » @ 164,807
+bouton « FLAC (bezstratny, lekki) » [sélectionné] @ 495,807
+bouton « Bez limitera (do masteringu) » [désactivé] @ 211,888
+texte « W M4A i FLAC limiter zostaje włączony: bez niego szczyty byłyby ucięte. Wybierz WAV, żeby się bez niego obejść. » @ 450,963
+bouton « Plik końcowy 48 kHz · 24 bit » ⌄ @ 428,1039
+bouton « ? » @ 836,1039
+bouton « Utwórz plik: 8 taktów » @ 450,1125
+texte « Zapisano w Muzyka › BenStudio: Mój-pierwszy-bit-pętla-klub-20261209-184849.flac » [coupé] @ 434,1179
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

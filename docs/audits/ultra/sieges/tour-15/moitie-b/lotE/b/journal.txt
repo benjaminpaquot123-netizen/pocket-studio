@@ -1,0 +1,317 @@
+#0 SIEGE lang=pl device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.4 simule_s=2.4 jvm_s=19.9 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE a7b2c011f3 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 294
+#1 DOIGT launch_continue « Kontynuuj »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 763f9a1288 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 773 1293
+#2 DOIGT thumb_share « Udostępnij mój utwór »
+#2 DIALOGUE 0.8 s
+#3 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE ec5c461bef | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Gotowe do udostępnienia? » over the touchable « Zamknij arkusz » (282 x 28 dp)
+#3 LAYOUT OVERLAP « Nazwa » over the touchable « Zamknij arkusz » (42 x 18 dp)
+#3 LAYOUT OVERLAP « 0:16 » over the touchable « Zamknij arkusz » (48 x 27 dp)
+#3 LAYOUT OVERLAP « część w pętli » over the touchable « Zamknij arkusz » (86 x 20 dp)
+#3 LAYOUT OVERLAP «  Słuchaj » over the touchable « Zamknij arkusz » (55 x 20 dp)
+#3 LAYOUT OVERLAP « Długość pętli » over the touchable « Zamknij arkusz » (86 x 20 dp)
+#3 LAYOUT OVERLAP « 4 » over the touchable « Zamknij arkusz » (9 x 20 dp)
+#3 LAYOUT OVERLAP « 8 » over the touchable « Zamknij arkusz » (9 x 20 dp)
+#3 LAYOUT OVERLAP « 16 » over the touchable « Zamknij arkusz » (15 x 20 dp)
+#3 LAYOUT OVERLAP « 32 » over the touchable « Zamknij arkusz » (17 x 20 dp)
+#3 LAYOUT OVERLAP « Zmień też nazwę utworu » over the touchable « Zamknij arkusz » (161 x 20 dp)
+#3 LAYOUT OVERLAP « Głośność docelowa » over the touchable « Zamknij arkusz » (130 x 20 dp)
+#3 LAYOUT OVERLAP « Streaming » over the touchable « Zamknij arkusz » (70 x 20 dp)
+#3 LAYOUT OVERLAP « Klub » over the touchable « Zamknij arkusz » (32 x 20 dp)
+#3 LAYOUT OVERLAP « Auto (styl) » over the touchable « Zamknij arkusz » (72 x 20 dp)
+#3 LAYOUT OVERLAP « Wył. » over the touchable « Zamknij arkusz » (31 x 20 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « Zamknij arkusz » (7 x 15 dp)
+#3 LAYOUT OVERLAP « Nie ma jeszcze utworu: twoja część wyjdzie jako pętla (8 taktów). » over the touchable « Zamknij arkusz » (436 x 20 dp)
+#3 LAYOUT OVERLAP « Edytuj utwór » over the touchable « Zamknij arkusz » (87 x 20 dp)
+#3 LAYOUT OVERLAP «   Wideo do social mediów · 30 s » over the touchable « Zamknij arkusz » (78 x 20 dp)
+#3 LAYOUT OVERLAP « Inne pliki » over the touchable « Zamknij arkusz » (61 x 20 dp)
+#3 LAYOUT OVERLAP « Ścieżka po ścieżce, MIDI, FLAC… w Miksie » over the touchable « Zamknij arkusz » (259 x 18 dp)
+#3 LAYOUT OVERLAP « Udostępnij utwór (.zip) » over the touchable « Zamknij arkusz » (155 x 20 dp)
+#3 LAYOUT OVERLAP « Na inne urządzenie albo jako kopia zapasowa » over the touchable « Zamknij arkusz » (278 x 18 dp)
+#3 LAYOUT OVERLAP « M4A · do udostępniania » over the touchable « Zamknij arkusz » (163 x 20 dp)
+#3 LAYOUT OVERLAP « WAV · maks. jakość » over the touchable « Zamknij arkusz » (134 x 20 dp)
+#3 LAYOUT OVERLAP «   Udostępnij » over the touchable « Zamknij arkusz » (93 x 24 dp)
+#3 LAYOUT OVERLAP « Moje pliki » over the touchable « Zamknij arkusz » (65 x 20 dp)
+#3 LAYOUT OVERLAP « Znajdź i udostępnij: M4A, WAV, wideo, .zip » over the touchable « Zamknij arkusz » (258 x 18 dp)
+#3 > touche 312 751
+#3 DOIGT share_target_STREAMING « Streaming »
+#3 DIALOGUE 0.4 s
+#4 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 0bba49fbb5 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « Głośność: −14,0, jak muzyka w streamingu (−14 LUFS, poziom Spotify i YouTube) » over the touchable « Zamknij arkusz » (429 x 36 dp)
+#4 LAYOUT OVERLAP « szczegóły » over the touchable « Zamknij arkusz » (56 x 9 dp)
+#4 > touche 450 1365
+#4 DOIGT share_go «   Udostępnij »
+#4 DIALOGUE 0.6 s
+#5 ROUTE dialogue:share_progress | MODE pro | EMPREINTE d96c0bfb17 | project=projet-1 no tuto
+#5 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#5 LAYOUT CONTRAST « Anuluj » 2.53:1 (needs 4.5:1, 14 sp)
+#5 > attends 20
+#5 PARTAGE Mój-pierwszy-bit-pętla-streaming-20261209-184642.m4a
+#5 DIALOGUE 2.8 s
+#6 ROUTE dialogue:« Udostępnij mój utwór · Mój-pie » | MODE pro | EMPREINTE 2db9949891 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > retour
+#6 RETOUR
+#6 DIALOGUE 0.3 s
+#7 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE ce2bc33174 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « M4A, 48 kHz, 256 kb/s · 16 s » 4.14:1 (needs 4.5:1, 13 sp)
+#7 > touche 790 888
+#7 DOIGT share_bilan_ok « OK »
+#7 DIALOGUE 0.2 s
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5efc94217d | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 773 1293
+#8 DOIGT thumb_share « Udostępnij mój utwór »
+#8 DIALOGUE 0.4 s
+#9 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE df3529e3f6 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « ↓ Niżej » over the touchable « Zamknij arkusz » (35 x 17 dp)
+#9 LAYOUT OVERLAP « Zapisano w Muzyka › BenStudio:
+⁨Mój-pierwszy-bit-pętla-streaming-20261209-184642.m4a⁩ » over the touchable « Zamknij arkusz » (389 x 40 dp)
+#9 > touche 446 835
+#9 DOIGT share_target_CLUB « Klub »
+#9 DIALOGUE 0.3 s
+#10 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7a1a9e38df | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « Głośność: −8,0, głośno, jak muzyka klubowa » over the touchable « Zamknij arkusz » (268 x 18 dp)
+#10 > touche 573 445
+#10 DOIGT share_details « szczegóły »
+#10 DIALOGUE 0.2 s
+#11 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 03df467ca1 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « ukryj » over the touchable « Zamknij arkusz » (24 x 9 dp)
+#11 LAYOUT OVERLAP « −8,0 LUFS · szczyt — dBTP » over the touchable « Zamknij arkusz » (159 x 14 dp)
+#11 > touche 797 751
+#11 DOIGT help_Głośność docelowa « Co to jest „Głośność docelowa”? »
+#11 AIDE help_G
+#11 DIALOGUE 0.3 s
+#12 ROUTE dialogue:« Głośność docelowa » | MODE pro | EMPREINTE faa8a2385f | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 777 838
+#12 DOIGT #1460 « Jasne »
+#12 DIALOGUE 0.2 s
+#13 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 03df467ca1 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 653 444
+#13 DOIGT help_Odczuwana głośność (LUFS) « Co to jest „Odczuwana głośność (LUFS)”? »
+#13 AIDE help_Odczuwana
+#13 DIALOGUE 0.3 s
+#14 ROUTE dialogue:« Odczuwana głośność (LUFS) » | MODE pro | EMPREINTE 97b725ee87 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 784 838
+#14 DOIGT #1474 « Jasne »
+#14 DIALOGUE 0.2 s
+#15 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 03df467ca1 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 460 1269
+#15 DOIGT share_format_Wav « WAV · maks. jakość »
+#15 DIALOGUE 0.2 s
+#16 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 0b01b2334b | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 450 1365
+#16 DOIGT share_go «   Udostępnij »
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:share_progress | MODE pro | EMPREINTE e499878e2f | project=projet-1 no tuto
+#17 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#17 > attends 20
+#17 PARTAGE Mój-pierwszy-bit-pętla-klub-20261209-184714.wav
+#17 DIALOGUE 1.3 s
+#18 ROUTE dialogue:« Udostępnij mój utwór · Mój-pie » | MODE pro | EMPREINTE 6c0f76b59c | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > retour
+#18 RETOUR
+#18 DIALOGUE 0.2 s
+#19 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 79086e87a3 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « WAV, 48 kHz, 24 bit · 16 s » 4.14:1 (needs 4.5:1, 13 sp)
+#19 > touche 625 888
+#19 DOIGT share_bilan_files « Zobacz moje pliki »
+#19 DIALOGUE 0.3 s
+#20 ROUTE dialogue:my_exports | MODE pro | EMPREINTE b050b6fd91 | project=projet-1 no tuto
+#20 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#20 LAYOUT CONTRAST « Udostępnij » 3.10:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « 9 gru 2026, 18:46 · 2,9 MB » 2.42:1 (needs 4.5:1, 13 sp)
+#20 LAYOUT CONTRAST « Udostępnij » 1.40:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « Zamknij » 1.99:1 (needs 4.5:1, 14 sp)
+#20 > touche 759 811
+#20 DOIGT my_export_send « Udostępnij »
+#20 PARTAGE 1
+#20 DIALOGUE 0.3 s
+#21 ROUTE dialogue:« Udostępnij plik · Mój-pierwszy » | MODE pro | EMPREINTE 12a4c07bbc | project=projet-1 no tuto
+#21 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#21 > touche 450 874
+#21 DOIGT vue « Drive »
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 3136faa0bb | project=projet-1 no tuto
+#22 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#22 > touche 774 925
+#22 DOIGT my_exports_close « Zamknij »
+#22 DIALOGUE 0.2 s
+#23 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5efc94217d | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 451 1389
+#23 DOIGT tab_Mix « Miks »
+#24 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d5a04312f9 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#24 > glisse 450 1100 450 400
+#24 DOIGT rien
+#25 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 34b700bc42 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT OVERLAP « Krzywe i efekty » over the touchable « Tempo: 120 BPM Zmień tempo » (29 x 4 dp)
+#25 > touche 259 1064
+#25 DOIGT help_Głośność docelowa « Co to jest „Głośność docelowa”? »
+#25 AIDE help_G
+#26 ROUTE dialogue:« Głośność docelowa » | MODE pro | EMPREINTE f68cab838b | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 784 898
+#26 DOIGT #2242 « Jasne »
+#27 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 34b700bc42 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 109 995
+#27 DOIGT loudness_details « Szczegóły »
+#28 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c09780ba2d | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « Ukryj szczegóły » 3.90:1 (needs 4.5:1, 13 sp)
+#28 > touche 440 1293
+#28 DOIGT thumb_play « Graj utwór »
+#29 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 478a410a50 | project=projet-1 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT OVERLAP « Krzywe i efekty » over the touchable « Graj od części » (84 x 4 dp)
+#29 > glisse 450 1000 450 500
+#29 DOIGT rien
+#30 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3ba6af73e9 | project=projet-1 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > attends 10
+#31 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3ba6af73e9 | project=projet-1 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 440 1293
+#31 DOIGT thumb_play « Stop »
+#32 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d879d0f79f | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 123 1293
+#32 DOIGT thumb_undo « Cofnij »
+#33 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 774e51c329 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 281 1293
+#33 DOIGT thumb_redo « Ponów »
+#34 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d75fbd715d | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 281 1293
+#34 DOIGT thumb_redo « Ponów »
+#35 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d879d0f79f | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 123 1293
+#35 DOIGT thumb_undo « Cofnij »
+#36 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 774e51c329 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 281 1293
+#36 DOIGT thumb_redo « Ponów »
+#37 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d75fbd715d | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 281 1293
+#37 DOIGT thumb_redo « Ponów »
+#38 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d879d0f79f | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 815 1389
+#38 DOIGT tab_Plus « Więcej »
+#39 ROUTE plus/tab_Plus | MODE pro | EMPREINTE ebe604ebd5 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 450 420
+#39 DOIGT plus_files « Moje pliki »
+#40 ROUTE dialogue:my_exports | MODE pro | EMPREINTE b050b6fd91 | project=projet-1 no tuto
+#40 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#40 LAYOUT CONTRAST « Mój-pierwszy-bit-pętla-streaming-20261209-184642.m4a » 4.18:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « Zamknij » 1.39:1 (needs 4.5:1, 14 sp)
+#40 > touche 325 713
+#40 DOIGT rien (texte « Mój-pierwszy-bit-pętla-klub-20261209-184 »)
+#41 ROUTE dialogue:my_exports | MODE pro | EMPREINTE b050b6fd91 | project=projet-1 no tuto
+#41 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#41 > touche 759 727
+#41 DOIGT my_export_send « Udostępnij »
+#41 PARTAGE 2
+#42 ROUTE dialogue:« Udostępnij plik · Mój-pierwszy » | MODE pro | EMPREINTE c528414642 | project=projet-1 no tuto
+#42 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#42 > touche 450 658
+#42 DOIGT vue « WhatsApp »
+#43 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 52f3b0ebd3 | project=projet-1 no tuto
+#43 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#43 > touche 774 925
+#43 DOIGT my_exports_close « Zamknij »
+#44 ROUTE plus/tab_Plus | MODE pro | EMPREINTE ebe604ebd5 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 773 1293
+#44 DOIGT thumb_share « Udostępnij mój utwór »
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE dfab097c1f | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « Zapisano w Muzyka › BenStudio:
+⁨Mój-pierwszy-bit-pętla-klub-20261209-184714.wav⁩ » over the touchable « Zamknij arkusz » (345 x 40 dp)
+#45 > touche 428 1050
+#45 DOIGT share_other « Inne pliki »
+#45 DIALOGUE 0.4 s
+#46 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6c40b4c969 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 450 1147
+#46 DOIGT export_advanced « Zaawansowane »
+#47 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0f0e8bb66a | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « Ścieżka po ścieżce · FLAC · 48 kHz · 24 bit » 3.83:1 (needs 4.5:1, 13 sp)
+#47 > glisse 450 1100 450 400
+#47 DOIGT rien
+#48 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 00beda5a0d | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 495 545
+#48 DOIGT export_format_Flac « FLAC (bezstratny, lekki) »
+#49 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e0ea9ab0de | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 450 863
+#49 DOIGT export « Utwórz plik: 8 taktów »
+#50 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3f11a3b7ca | project=projet-1 no tuto
+#50 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#50 > attends 20
+#51 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 300382d98e | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 450 400 450 1100
+#51 DOIGT rien
+#52 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eca4ae5726 | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 450 300 450 1150
+#52 DOIGT rien
+#53 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE c028613d25 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » over the touchable « Tempo: 120 BPM Zmień tempo » (63 x 4 dp)
+#53 LAYOUT OVERLAP « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » over the touchable « Podpisz ekran » (19 x 4 dp)
+#53 > glisse 450 300 450 700
+#53 DOIGT master_effects « Efekty »
+#54 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 429ff6f1b6 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 187 462
+#54 DOIGT loudness_target_APPLE « Apple Music · −16 LUFS »
+#55 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 426451e9e5 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 773 1293
+#55 DOIGT thumb_share « Udostępnij mój utwór »
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 588f346eac | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Zapisano w Muzyka › BenStudio:
+⁨Mój-pierwszy-bit-pętla-klub-20261209-184849.flac⁩ » over the touchable « Zamknij arkusz » (346 x 40 dp)
+#56 LAYOUT OVERLAP « Głośność: −16,0, dość cicho » over the touchable « Zamknij arkusz » (169 x 18 dp)
+#56 LAYOUT OVERLAP « Apple Music » over the touchable « Zamknij arkusz » (85 x 20 dp)
+#56 LAYOUT OVERLAP « FLAC (bezstratny, lekki) » over the touchable « Zamknij arkusz » (163 x 20 dp)
+#56 > touche 428 1467
+#56 DOIGT share_my_exports « Moje pliki »
+#56 DIALOGUE 0.3 s
+#57 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 249bd41574 | project=projet-1 no tuto
+#57 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).

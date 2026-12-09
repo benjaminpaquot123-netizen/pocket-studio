@@ -1,0 +1,2 @@
+route=dialogue:« Udostępnij plik · Mój-pierwszy »
+nouvelle=1

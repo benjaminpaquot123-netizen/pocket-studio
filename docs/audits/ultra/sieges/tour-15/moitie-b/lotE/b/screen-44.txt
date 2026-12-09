@@ -1,0 +1,34 @@
+Écran 44 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+bouton (maison) « Start Kontynuuj, nowy utwór, Remix… » › @ 450,210
+bouton (dossier ouvert) « Moje projekty Otwieraj, twórz, duplikuj, udostępniaj utwór » › @ 450,315
+bouton (dossier) « Moje pliki Znajdź i udostępnij: M4A, WAV, wideo, .zip » › @ 450,420
+bouton (? dans un rond) « Pomoc Szybkie wprowadzenie, Przewodnik, słowniczek » › @ 450,525
+bouton (drapeau) « Mój pierwszy utwór, z Przewodnikiem Pierwsze karty, od stylu do udostępnienia » › @ 450,630
+bouton (livre ouvert) « Słowa muzyki do posłuchania Każde słowo z przykładem dźwiękowym » › @ 450,735
+bouton (roue dentée) « Ustawienia Język, motyw, rozmiar, dźwięk, tryb prosty » › @ 450,840
+bouton (interrupteur) « Przełącz na tryb prosty Pięć zakładek: Mój utwór, Rytm, Klawiatura, Miks, Udostępnij » › @ 450,945
+bouton (touches de piano) « Klawiatura MIDI Podłącz klawiaturę, naucz gałki » › @ 450,1050
+bouton (chronomètre) « Opóźnienie Zmierz opóźnienie mikrofonu, żeby nagrania były w rytmie » › [coupé] @ 450,1146
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

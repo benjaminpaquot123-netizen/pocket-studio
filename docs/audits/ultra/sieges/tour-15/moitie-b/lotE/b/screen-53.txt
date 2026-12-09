@@ -1,0 +1,58 @@
+Écran 53 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » [coupé] @ 450,160
+bouton « Zaawansowane: master pro Pułap −1,0 dB · atak i zwolnienie · bas w mono · odsłuch A/B · odniesienie » ⌄ @ 450,225
+bouton « Efekty Brak » ⌄ @ 450,312
+bouton « Analizator widma » @ 156,398
+titre « POGŁOS I ECHO » @ 168,518
+bouton « ? » @ 273,518
+texte « Wspólne dla wszystkich kanałów: ile każdy kanał tu wysyła, ustawiasz w jego efektach. Echo podąża za tempem. » @ 450,579
+texte « Pogłos » @ 77,633
+texte « Rozmiar » @ 212,675
+texte « 60% » @ 407,675
+texte « Tłumienie » @ 638,675
+texte « 50% » @ 833,675
+curseur [état « 60% », à 60 %, poignée @ 274,726] @ 237,726
+curseur [état « 50% », à 50 %, poignée @ 663,726] @ 663,726
+texte « Szerokość » @ 205,783
+texte « 100% » @ 400,783
+texte « Pre-delay » @ 630,783
+texte « 20 ms » @ 825,783
+curseur [état « 100% », à 100 %, poignée @ 426,834] @ 237,834
+curseur [état « 20 ms », à 10 %, poignée @ 511,834] @ 663,834
+texte « Echo » @ 67,897
+texte « Czas » @ 219,939
+texte « 1/8 » @ 414,939
+texte « Feedback » @ 638,939
+texte « 40% » @ 833,939
+curseur [état « 1/8 », à 33 %, poignée @ 172,990] @ 237,990
+curseur [état « 40% », à 40 %, poignée @ 625,990] @ 663,990
+texte « Ping-pong » @ 205,1047
+texte « 100% » @ 400,1047
+texte « Barwa tonu » @ 623,1047
+texte « 4,8 kHz » @ 818,1047
+curseur [état « 100% », à 100 %, poignée @ 426,1098] @ 237,1098
+curseur [état « 4,8 kHz », à 60 %, poignée @ 700,1098] @ 663,1098
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

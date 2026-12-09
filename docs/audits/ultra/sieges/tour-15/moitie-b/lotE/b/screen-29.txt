@@ -1,0 +1,50 @@
+Écran 29 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ■ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A w pętli takt 1/1 » [désactivé] @ 232,114
+bouton « ? » @ 855,114
+image (courbe) @ 60,164
+texte « Krzywe i efekty » [coupé] @ 183,156
+texte « Jeszcze nic się nie rusza: otwórz filtr, podnieś głośność… » @ 355,181
+bouton « Automatyzuj » @ 243,243
+bouton « Co gra » @ 657,243
+titre « KRZYWE » @ 373,378
+bouton « ? » @ 199,378
+bouton ● « Nagraj » @ 781,378
+texte « Spraw, żeby ustawienie ruszało się samo: wybierz je, potem narysuj krzywą (palcem albo linią w dwóch dotknięciach). » @ 450,453
+bouton + «  Automatyzuj ustawienie » @ 223,528
+bouton (vagues) «  Co gra » @ 503,528
+texte « Jeszcze nic się nie rusza. Pomysł: filtr pada otwierający się przez 8 taktów. » @ 385,589
+titre « WYJŚCIE GŁÓWNE » @ 182,687
+bouton « ? » @ 300,687
+texte « Głośność −28,6 LUFS · cel: Klub · −8 LUFS » @ 450,733
+texte « Głośność główna » @ 416,806
+texte « 0,0 dB » @ 824,806
+curseur [état « 0,0 dB », à 80 %, poignée @ 691,872] @ 450,872
+texte « Brak przesteru: wszystko gra. » @ 450,933
+texte « Ukryj szczegóły » @ 136,995
+texte « −28,6 LUFS · TP −24,4 dBTP » @ 190,1055
+texte « Teraz −28,2 · przez 3 s −28,6 · od ▶ −28,6 LUFS » @ 263,1089
+bouton « ? » @ 506,1089
+texte « Głośność docelowa » @ 140,1145
+bouton « ? » @ 259,1144
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ■ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

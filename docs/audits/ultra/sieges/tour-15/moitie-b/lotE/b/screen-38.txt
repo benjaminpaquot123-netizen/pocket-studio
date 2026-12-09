@@ -1,0 +1,48 @@
+Écran 38 (900x1509)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « ta część » @ 855,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+titre « WYJŚCIE GŁÓWNE » @ 182,199
+bouton « ? » @ 300,199
+texte « Głośność: — · cel: Klub · −8 LUFS » @ 450,245
+texte « Głośność główna » @ 416,318
+texte « 0,0 dB » @ 824,318
+curseur [état « 0,0 dB », à 80 %, poignée @ 691,384] @ 450,384
+texte « Brak przesteru: wszystko gra. » @ 450,445
+texte « Ukryj szczegóły » @ 136,507
+texte « — LUFS · TP −24,4 dBTP » @ 169,567
+texte « Teraz — · przez 3 s — · od ▶ −28,6 LUFS » @ 229,601
+bouton « ? » @ 437,601
+texte « Głośność docelowa » @ 140,657
+bouton « ? » @ 259,656
+bouton « Auto (styl) · −9 LUFS » @ 172,726
+bouton « Klub · −8 LUFS » [sélectionné] @ 412,726
+bouton « Streaming · −14 LUFS » @ 655,726
+bouton « Apple Music · −16 LUFS » @ 187,807
+bouton « Wolny » @ 398,807
+bouton « Wył. » @ 512,807
+texte « Głośno, jak w klubie (−8 LUFS), mierzone na najgłośniejszym fragmencie. Wyjście łagodnie rośnie, by tam dojść; eksport zbliża się, jak tylko może, nie zgniatając dźwięku. » @ 450,882
+bouton « Zaawansowane: master pro Pułap −1,0 dB · atak i zwolnienie · bas w mono · odsłuch A/B · odniesienie » ⌄ @ 450,958
+bouton « Efekty Brak » ⌄ @ 450,1045
+bouton « Analizator widma » @ 156,1131
+bouton (boussole) « Przewodnik  · Dodaj melodię 31 % » ⌃ [état « zwinięte »] @ 450,1221
+icône ↶ « Cofnij » @ 123,1293
+icône ↷ « Ponów » [désactivé] @ 281,1293
+bouton ▶ « utwór » @ 440,1293
+texte « 120 Tempo » @ 604,1293
+icône (trois points reliés) « Udostępnij » @ 773,1293
+onglet (ligne brisée et points) « Struktura » @ 85,1389
+onglet (touches de piano) « Dźwięki » @ 268,1389
+onglet (curseurs) « Miks » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Więcej » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Zanotuj » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Tryb uwag » @ 318,1479

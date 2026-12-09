@@ -1,0 +1,12 @@
+launch
+rhythm/tab_Sons
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Udostępnij mój utwór · Mój-pie »
+dialogue:share_bilan
+dialogue:« Głośność docelowa »
+dialogue:« Odczuwana głośność (LUFS) »
+dialogue:my_exports
+dialogue:« Udostępnij plik · Mój-pierwszy »
+mixer/tab_Mix
+plus/tab_Plus

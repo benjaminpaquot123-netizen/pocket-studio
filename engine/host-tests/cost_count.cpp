@@ -13,6 +13,7 @@
 #include "Synth.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -179,7 +180,17 @@ int silentStrips() {
 
 }  // namespace
 
-extern "C" void __sanitizer_cov_trace_pc() { ++g_blocks; }
+// The engine's command time share (Engine.cpp, kCommandTimeShare) reads steady_clock::now; under
+// load the real clock cut a different number of commands per callback and the song's count moved
+// (lot K3, 6 runs in 20 under 4 busy loops). CMakeLists.txt wraps that call at link time to this
+// virtual clock, one nanosecond per block counted since start, so the cut follows the work only.
+static uint64_t g_ticks = 0;
+
+extern "C" std::chrono::steady_clock::time_point __wrap__ZNSt6chrono3_V212steady_clock3nowEv() {
+    return std::chrono::steady_clock::time_point(std::chrono::nanoseconds(int64_t(g_ticks)));
+}
+
+extern "C" void __sanitizer_cov_trace_pc() { ++g_blocks; ++g_ticks; }
 
 int main() {
     struct Budget {

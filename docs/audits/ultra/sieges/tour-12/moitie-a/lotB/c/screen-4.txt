@@ -1,0 +1,40 @@
+Écran 4 (900x1509)
+dessin @ 450,36
+texte « Som de: Synth » @ 141,95
+texte « Fechar » @ 822,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 301,129
+icône ← @ 60,195
+texte « Baixos » @ 486,195
+bouton (vagues) (dents de scie) « Baixo redondo Serra · sustentado » @ 234,286
+bouton (vagues) (zigzag) « Baixo sub Triângulo · sustentado » @ 666,286
+bouton (vagues) (dents de scie) « Baixo reese Serra · sustentado » @ 234,385
+bouton (vagues) (dents de scie) « Reese moderno Serra · 5 vozes · sustentado » @ 666,385
+bouton (vagues) (dents de scie) « Baixo wobble Serra · sustentado » @ 234,484
+bouton (vagues) (dents de scie) « Baixo que fala Serra · sustentado » @ 666,484
+bouton (vagues) (dents de scie) « Baixo growl Serra · 3 vozes · sustentado » @ 234,583
+bouton (vagues) (dents de scie) « Reese DnB Serra · 3 vozes · sustentado » @ 666,583
+bouton (vagues) (créneaux) « Baixo riddim Quadrada · sustentado » @ 234,682
+bouton (vagues) (dents de scie) « Baixo neuro Serra · 3 vozes · sustentado » @ 666,682
+bouton (vagues) (zigzag) « Sub puro Triângulo · sustentado » @ 234,781
+bouton (vagues) (dents de scie) « Baixo rolante Serra · sustentado » @ 666,781
+bouton (vagues) (dents de scie) « Baixo pluck Serra · curto » @ 234,880
+bouton (vagues) (zigzag) « 808 de synth Triângulo · sustentado » @ 666,880
+bouton (vagues) (zigzag) « Donk Triângulo · curto » @ 234,979
+bouton (vagues) (zigzag) « Sub quente Triângulo · sustentado » @ 666,979
+bouton (dé) « Aleatório » @ 234,1071
+bouton ★ « Guardar este som » @ 666,1071
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 366,1132
+titre « INSTRUMENTOS REAIS » @ 158,1173
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 450,1224
+bouton (touches de piano) « Piano de cauda Para baixar: 11 MB » @ 234,1311
+icône ▶ @ 396,1311
+bouton (touches de piano) « Piano de concerto Para baixar: 16 MB » @ 666,1311
+icône ▶ @ 828,1311
+bouton (vagues) « Cordas Para baixar: 9 MB » @ 234,1419
+icône ▶ @ 396,1419
+bouton (vagues) « Cordas pizzicato Para baixar: 2 MB » @ 666,1419
+icône ▶ @ 828,1419
+bouton (mégaphone) « Metais Para baixar: 6 MB » [coupé] @ 234,1494
+icône ▶ [coupé] @ 396,1503
+bouton (souffle) « Madeiras Para baixar: 7 MB » [coupé] @ 666,1494
+icône ▶ [coupé] @ 828,1503

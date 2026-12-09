@@ -1,0 +1,77 @@
+Écran 24 (900x1509)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » @ 76,186
+onglet « Acid 303 Loop ácido » @ 230,186
+onglet « Voz Microfone » @ 397,186
+onglet « Remix Separar » @ 549,186
+bouton « Supersaw » ⋮ @ 718,186
+icône ♪ « Som » [coupé] @ 850,186
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton (vagues) (zigzag) « Sub puro Triângulo · sustentado » [coupé] @ 243,308
+bouton (vagues) (dents de scie) « Baixo rolante Serra · sustentado » [coupé] @ 657,308
+bouton (vagues) (dents de scie) « Baixo pluck Serra · curto » @ 243,401
+bouton (vagues) (zigzag) « 808 de synth Triângulo · sustentado » @ 657,401
+bouton (vagues) (zigzag) « Donk Triângulo · curto » @ 243,500
+bouton (vagues) (zigzag) « Sub quente Triângulo · sustentado » @ 657,500
+bouton (dé) « Aleatório » @ 243,592
+bouton ★ « Guardar este som » @ 657,592
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 384,653
+titre « AJUSTES DO SOM » @ 158,748
+texte « Forma de onda » @ 117,793
+bouton (dents de scie) « Serra » [sélectionné] @ 107,856
+bouton (créneaux) « Quadrada » @ 270,856
+bouton (zigzag) « Triângulo » @ 454,856
+image (touches de piano) @ 22,945
+icône − @ 611,945
+icône + @ 768,945
+texte « Oitava 3 » @ 689,945
+icône ⌄ @ 840,945
+texte «   Teclado » @ 313,945
+bouton « Dó » @ 54,1071
+bouton @ 84,1036
+bouton @ 115,1071
+bouton @ 145,1036
+bouton @ 176,1071
+bouton @ 237,1071
+bouton @ 267,1036
+bouton @ 298,1071
+bouton @ 328,1036
+bouton @ 359,1071
+bouton @ 389,1036
+bouton @ 420,1071
+bouton « Dó » @ 481,1071
+bouton @ 510,1036
+bouton @ 542,1071
+bouton @ 571,1036
+bouton @ 603,1071
+bouton @ 664,1071
+bouton @ 693,1036
+bouton @ 725,1071
+bouton @ 754,1036
+bouton @ 786,1071
+bouton @ 815,1036
+bouton @ 846,1071
+bouton (boussole) « Guia  · Adicione uma melodia 23 % » ⌃ [état « recolhido »] @ 450,1221
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 120 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

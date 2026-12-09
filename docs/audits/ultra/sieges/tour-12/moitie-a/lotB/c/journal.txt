@@ -1,0 +1,295 @@
+#0 SIEGE lang=pt-BR device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.6 simule_s=2.4 jvm_s=23.1 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE f72db3044e | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 294
+#1 DOIGT launch_continue « Continuar »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7eb795a663 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 676 183
+#2 DOIGT track_0 « Synth »
+#3 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d9725bdb41 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 825 186
+#3 DOIGT track_sound_0 « Trocar o som de Synth »
+#4 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE edd994504b | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « Som de: Synth » over the touchable « Fechar planilha » (155 x 28 dp)
+#4 LAYOUT OVERLAP « Toque num som: ele substitui o desta faixa na música inteira. » over the touchable « Fechar planilha » (368 x 18 dp)
+#4 LAYOUT OVERLAP « Fechar » over the touchable « Fechar planilha » (46 x 20 dp)
+#4 LAYOUT OVERLAP « Baixos » over the touchable « Fechar planilha » (52 x 24 dp)
+#4 LAYOUT OVERLAP « Baixo redondo » over the touchable « Fechar planilha » (97 x 17 dp)
+#4 LAYOUT OVERLAP « Serra · sustentado » over the touchable « Fechar planilha » (110 x 16 dp)
+#4 LAYOUT OVERLAP « Baixo sub » over the touchable « Fechar planilha » (66 x 17 dp)
+#4 LAYOUT OVERLAP « Triângulo · sustentado » over the touchable « Fechar planilha » (134 x 16 dp)
+#4 LAYOUT OVERLAP « Baixo reese » over the touchable « Fechar planilha » (78 x 17 dp)
+#4 LAYOUT OVERLAP « Reese moderno » over the touchable « Fechar planilha » (105 x 17 dp)
+#4 LAYOUT OVERLAP « Serra · 5 vozes · sustentado » over the touchable « Fechar planilha » (166 x 16 dp)
+#4 LAYOUT OVERLAP « Baixo wobble » over the touchable « Fechar planilha » (91 x 17 dp)
+#4 LAYOUT OVERLAP « Baixo que fala » over the touchable « Fechar planilha » (95 x 17 dp)
+#4 LAYOUT OVERLAP « Baixo growl » over the touchable « Fechar planilha » (79 x 17 dp)
+#4 LAYOUT OVERLAP « Serra · 3 vozes · sustentado » over the touchable « Fechar planilha » (167 x 16 dp)
+#4 LAYOUT OVERLAP « Reese DnB » over the touchable « Fechar planilha » (72 x 17 dp)
+#4 LAYOUT OVERLAP « Baixo riddim » over the touchable « Fechar planilha » (84 x 17 dp)
+#4 LAYOUT OVERLAP « Quadrada · sustentado » over the touchable « Fechar planilha » (135 x 16 dp)
+#4 LAYOUT OVERLAP « Baixo neuro » over the touchable « Fechar planilha » (80 x 17 dp)
+#4 LAYOUT OVERLAP « Sub puro » over the touchable « Fechar planilha » (61 x 17 dp)
+#4 LAYOUT OVERLAP « Baixo rolante » over the touchable « Fechar planilha » (88 x 17 dp)
+#4 LAYOUT OVERLAP « Baixo pluck » over the touchable « Fechar planilha » (78 x 17 dp)
+#4 LAYOUT OVERLAP « Serra · curto » over the touchable « Fechar planilha » (74 x 16 dp)
+#4 LAYOUT OVERLAP « 808 de synth » over the touchable « Fechar planilha » (88 x 17 dp)
+#4 LAYOUT OVERLAP « Donk » over the touchable « Fechar planilha » (35 x 17 dp)
+#4 LAYOUT OVERLAP « Triângulo · curto » over the touchable « Fechar planilha » (99 x 16 dp)
+#4 LAYOUT OVERLAP « Sub quente » over the touchable « Fechar planilha » (77 x 17 dp)
+#4 LAYOUT OVERLAP « Aleatório » over the touchable « Fechar planilha » (63 x 20 dp)
+#4 LAYOUT OVERLAP « Guardar este som » over the touchable « Fechar planilha » (121 x 20 dp)
+#4 LAYOUT OVERLAP « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » over the touchable « Fechar planilha » (455 x 18 dp)
+#4 LAYOUT OVERLAP « INSTRUMENTOS REAIS » over the touchable « Fechar planilha » (156 x 16 dp)
+#4 LAYOUT OVERLAP « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » over the touchable « Fechar planilha » (564 x 36 dp)
+#4 LAYOUT OVERLAP « Piano de cauda » over the touchable « Fechar planilha » (103 x 17 dp)
+#4 LAYOUT OVERLAP « Para baixar: 11 MB » over the touchable « Fechar planilha » (107 x 16 dp)
+#4 LAYOUT OVERLAP « Piano de concerto » over the touchable « Fechar planilha » (122 x 17 dp)
+#4 LAYOUT OVERLAP « Para baixar: 16 MB » over the touchable « Fechar planilha » (109 x 16 dp)
+#4 LAYOUT OVERLAP « Cordas » over the touchable « Fechar planilha » (48 x 17 dp)
+#4 LAYOUT OVERLAP « Para baixar: 9 MB » over the touchable « Fechar planilha » (104 x 16 dp)
+#4 LAYOUT OVERLAP « Cordas pizzicato » over the touchable « Fechar planilha » (114 x 17 dp)
+#4 LAYOUT OVERLAP « Para baixar: 2 MB » over the touchable « Fechar planilha » (103 x 16 dp)
+#4 LAYOUT OVERLAP « Metais » over the touchable « Fechar planilha » (45 x 5 dp)
+#4 LAYOUT OVERLAP « Madeiras » over the touchable « Fechar planilha » (63 x 5 dp)
+#4 > touche 60 195
+#4 DOIGT synth_sounds_back
+#4 DIALOGUE 0.5 s
+#5 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 191e3059fe | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Buscar um som (caixa, conga, sirene…) » over the touchable « Fechar planilha » (299 x 24 dp)
+#5 LAYOUT OVERLAP « 16 sons » over the touchable « Fechar planilha » (45 x 18 dp)
+#5 LAYOUT OVERLAP « Leads » over the touchable « Fechar planilha » (47 x 24 dp)
+#5 LAYOUT OVERLAP « 6 sons » over the touchable « Fechar planilha » (40 x 18 dp)
+#5 LAYOUT OVERLAP « Pads » over the touchable « Fechar planilha » (38 x 24 dp)
+#5 LAYOUT OVERLAP « 4 sons » over the touchable « Fechar planilha » (40 x 18 dp)
+#5 LAYOUT OVERLAP « Pluck » over the touchable « Fechar planilha » (43 x 24 dp)
+#5 LAYOUT OVERLAP « Teclas » over the touchable « Fechar planilha » (50 x 24 dp)
+#5 LAYOUT OVERLAP « 2 sons » over the touchable « Fechar planilha » (40 x 18 dp)
+#5 LAYOUT OVERLAP « Efeitos » over the touchable « Fechar planilha » (53 x 24 dp)
+#5 LAYOUT OVERLAP « Toque em ☆ num som para achá-lo em “Favoritos”. » over the touchable « Fechar planilha » (311 x 18 dp)
+#5 LAYOUT OVERLAP « Metais » over the touchable « Fechar planilha » (45 x 17 dp)
+#5 LAYOUT OVERLAP « Para baixar: 6 MB » over the touchable « Fechar planilha » (104 x 16 dp)
+#5 LAYOUT OVERLAP « Madeiras » over the touchable « Fechar planilha » (63 x 17 dp)
+#5 LAYOUT OVERLAP « Para baixar: 7 MB » over the touchable « Fechar planilha » (102 x 16 dp)
+#5 LAYOUT OVERLAP « Harpa » over the touchable « Fechar planilha » (41 x 17 dp)
+#5 LAYOUT OVERLAP « Para baixar: 4 MB » over the touchable « Fechar planilha » (104 x 13 dp)
+#5 LAYOUT OVERLAP « Baixo 808 » over the touchable « Fechar planilha » (68 x 17 dp)
+#5 LAYOUT OVERLAP « Desliza de uma nota para outra, nada para baixar » over the touchable « Fechar planilha » (219 x 21 dp)
+#5 > touche 450 397
+#5 DOIGT synth_sounds_folder_Leads « Leads »
+#5 DIALOGUE 0.3 s
+#6 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 3b1d2aabad | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « Lead » over the touchable « Fechar planilha » (33 x 17 dp)
+#6 LAYOUT OVERLAP « Lead quadrado » over the touchable « Fechar planilha » (101 x 17 dp)
+#6 LAYOUT OVERLAP « Lead acid » over the touchable « Fechar planilha » (65 x 17 dp)
+#6 LAYOUT OVERLAP « Supersaw » over the touchable « Fechar planilha » (68 x 17 dp)
+#6 LAYOUT OVERLAP « Serra · 7 vozes · sustentado » over the touchable « Fechar planilha » (165 x 16 dp)
+#6 LAYOUT OVERLAP « Lead trance » over the touchable « Fechar planilha » (79 x 17 dp)
+#6 LAYOUT OVERLAP « Serra · 4 vozes · sustentado » over the touchable « Fechar planilha » (167 x 16 dp)
+#6 LAYOUT OVERLAP « Hoover » over the touchable « Fechar planilha » (49 x 17 dp)
+#6 LAYOUT OVERLAP « Para baixar: 4 MB » over the touchable « Fechar planilha » (104 x 16 dp)
+#6 LAYOUT OVERLAP « Desliza de uma nota para outra, nada para baixar » over the touchable « Fechar planilha » (219 x 32 dp)
+#6 LAYOUT OVERLAP « Gravações: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domínio público), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Fechar planilha » (560 x 36 dp)
+#6 > touche 666 602
+#6 DOIGT synth_sounds_19 « Supersaw »
+#6 DIALOGUE 0.6 s
+#7 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 571826964c | project=projet-1 no tuto
+#7 SON Son : 1 note du synthé.
+#7 LAYOUT OVERLAP « Minha primeira batida » over « Som novo: Supersaw » (139 x 11 dp)
+#7 LAYOUT OVERLAP « Minha primeira batida » over « Cancelar » (4 x 11 dp)
+#7 LAYOUT OVERLAP « Salvo » over « Som novo: Supersaw » (34 x 9 dp)
+#7 LAYOUT OVERLAP « Minha primeira batida » over the touchable « Fechar » (172 x 19 dp)
+#7 LAYOUT OVERLAP « Salvo » over the touchable « Fechar » (34 x 18 dp)
+#7 LAYOUT CONTRAST « Cancelar » 3.63:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT LABEL « done_bar » touchable without text nor description
+#7 > touche 690 186
+#7 DOIGT track_0 « Supersaw »
+#8 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE a3f2058933 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 552 843
+#8 DOIGT track_delete « Excluir (dá para desfazer) »
+#9 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d160396184 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « Minha primeira batida » over « Faixa “Supersaw” excluída. » (116 x 19 dp)
+#9 LAYOUT OVERLAP « Salvo » over « Faixa “Supersaw” excluída. » (34 x 18 dp)
+#9 > touche 118 1293
+#9 DOIGT thumb_undo « Desfazer »
+#10 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 901793b64c | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 718 186
+#10 DOIGT track_0 « Supersaw »
+#11 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE f84674997a | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 552 411
+#11 DOIGT track_menu_settings « Ajustar o som (filtro, envelope…) »
+#12 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 42940569ba | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « AJUSTES DO SOM » 3.66:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « Quadrada » 3.66:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « Triângulo » 3.66:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 10,4 kHz » 3.33:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 10% » 3.33:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 20% » 3.38:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 4 ms » 3.38:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 254 ms » 3.47:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 30% » 3.47:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT LABEL « knob_8 » long press without text nor description
+#12 LAYOUT LABEL « knob_9 » long press without text nor description
+#12 LAYOUT LABEL « knob_10 » long press without text nor description
+#12 LAYOUT LABEL « knob_15 » long press without text nor description
+#12 LAYOUT LABEL « knob_18 » long press without text nor description
+#12 LAYOUT LABEL « knob_2 » long press without text nor description
+#12 > glisse 389 594 220 594
+#12 DOIGT dans:synth « Corte »
+#13 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1cee685819 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 237 1100
+#13 DOIGT float_key_65 « Fá 3 »
+#14 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5871cf4b0f | project=projet-1 no tuto
+#14 SON Son : 1 note du synthé.
+#14 > glisse 506 594 700 594
+#14 DOIGT dans:synth « Ressonância »
+#15 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6307933960 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 158 855
+#15 DOIGT fold_Réglages du son « AJUSTES DO SOM »
+#16 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6307933960 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « AJUSTES DO SOM » 4.31:1 (needs 4.5:1, 12 sp)
+#16 > touche 266 855
+#16 DOIGT fold_Réglages du son « AJUSTES DO SOM »
+#17 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6307933960 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « AJUSTES DO SOM » 4.25:1 (needs 4.5:1, 12 sp)
+#17 RIEN NE CHANGE (3 écrans identiques)
+#17 > touche 718 186
+#17 DOIGT track_0 « Supersaw »
+#18 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE f84674997a | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 602 411
+#18 DOIGT track_menu_settings « Ajustar o som (filtro, envelope…) »
+#19 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b2444e640f | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « 515 Hz » 3.33:1 (needs 4.5:1, 14 sp)
+#19 LAYOUT CONTRAST « 58% » 3.33:1 (needs 4.5:1, 14 sp)
+#19 > touche 237 1100
+#19 DOIGT float_key_65 « Fá 3 »
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cd2652ffe0 | project=projet-1 no tuto
+#20 SON Son : 1 note du synthé.
+#20 > glisse 583 846 780 846
+#20 DOIGT dans:synth « Espessura (detune) »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE db43981d7d | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 158 360
+#21 DOIGT fold_Réglages du son « AJUSTES DO SOM »
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7af9a4fc2c | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CUT « Forma de onda » drawn past its parent's edge (down, 8 dp shown of 20)
+#22 LAYOUT CONTRAST « Forma de onda » 1.24:1 (needs 4.5:1, 14 sp)
+#22 > touche 158 360
+#22 DOIGT fold_Réglages du son « AJUSTES DO SOM »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE db43981d7d | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « AJUSTES DO SOM » 4.24:1 (needs 4.5:1, 12 sp)
+#23 > glisse 450 400 450 800
+#23 DOIGT rien
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0a799d7360 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 657 592
+#24 DOIGT synth_sounds_save « Guardar este som »
+#24 DIALOGUE 0.4 s
+#25 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 28d8317510 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Guardar » 1.59:1 (needs 4.5:1, 14 sp)
+#25 > retour
+#25 RETOUR
+#25 DIALOGUE 0.3 s
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0a799d7360 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 657 592
+#26 DOIGT synth_sounds_save « Guardar este som »
+#26 DIALOGUE 0.3 s
+#27 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 28d8317510 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 798 743
+#27 DOIGT name_clear
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 87eb0eb14e | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > ecris Serra Escura
+#28 DIALOGUE 0.2 s
+#29 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 8db0048574 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 450 736
+#29 DOIGT synth_sounds_name_field « Nome do som »
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 87eb0eb14e | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > ecris Serra Escura
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 14a5fee54a | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 774 857
+#31 DOIGT synth_sounds_name_ok « Guardar »
+#31 DIALOGUE 0.3 s
+#32 ROUTE dialogue:notice_close | MODE pro | EMPREINTE 77610417eb | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT LABEL « knob_5 » long press without text nor description
+#32 LAYOUT LABEL « knob_24 » long press without text nor description
+#32 LAYOUT LABEL « knob_25 » long press without text nor description
+#32 LAYOUT LABEL « knob_23 » long press without text nor description
+#32 > touche 639 1437
+#32 DOIGT notice_close « Entendi »
+#32 DIALOGUE 0.2 s
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bb7155745c | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 830 186
+#33 DOIGT track_sound_0 « Trocar o som de Supersaw »
+#34 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE dbaf56b64a | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « Favoritos » over the touchable « Fechar planilha » (73 x 24 dp)
+#34 LAYOUT OVERLAP « Serra Escura » over the touchable « Fechar planilha » (86 x 17 dp)
+#34 LAYOUT OVERLAP « Serra · 7 vozes · sustentado » over the touchable « Fechar planilha » (94 x 32 dp)
+#34 LAYOUT OVERLAP « Já está nos favoritos » over the touchable « Fechar planilha » (143 x 20 dp)
+#34 LAYOUT OVERLAP « Renomear “Serra Escura” » over the touchable « Fechar planilha » (175 x 20 dp)
+#34 LAYOUT CONTRAST « Serra · 7 vozes · sustentado » 4.10:1 (needs 4.5:1, 12 sp)
+#34 > touche 822 467
+#34 DOIGT sound_chooser_close « Fechar »
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bb7155745c | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 118 1293
+#35 DOIGT thumb_undo « Desfazer »
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0c16a48182 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 810 186
+#36 DOIGT track_sound_0 « Trocar o som de Supersaw »
+#37 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 9fd5ba8dfa | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « Para baixar: 6 MB » over the touchable « Fechar planilha » (104 x 13 dp)
+#37 LAYOUT OVERLAP « Para baixar: 7 MB » over the touchable « Fechar planilha » (102 x 13 dp)
+#37 > touche 60 195
+#37 DOIGT synth_sounds_back
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 06dbd23147 | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « Favoritos » over the touchable « Fechar planilha » (72 x 24 dp)
+#38 LAYOUT OVERLAP « 1 som » over the touchable « Fechar planilha » (34 x 18 dp)
+#38 > touche 822 108
+#38 DOIGT sound_chooser_close « Fechar »
+#38 DIALOGUE 0.2 s
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0c16a48182 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 272 1293
+#39 DOIGT thumb_redo « Refazer »
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bb7155745c | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > fin
+#40 BENCH-VERDICT ok where=seat.fin
+#40 FIN : fin

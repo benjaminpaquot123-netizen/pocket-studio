@@ -1,0 +1,11 @@
+welcome
+mode_step
+dialogue:wizard
+dialogue:?
+tab_simple_Morceau
+dialogue:record_choice
+audio_tracks
+?
+simple_tracks/tab_simple_Morceau
+audio_track_0
+simple_mix/tab_simple_Mix

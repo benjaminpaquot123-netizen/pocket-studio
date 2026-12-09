@@ -1,0 +1,26 @@
+Écran 4 (588x1278)
+texte « Mach mir einen Track » @ 195,35
+icône ✕ @ 546,48
+texte « Schritt 1: Wähl einen Stil » @ 133,69
+texte « Ändern » @ 415,120
+texte « Dieser Song wird im Modus Pro sein. » @ 191,120
+texte « Wähl einen Stil: Ich baue die Drums und dann die Teile des Songs. Du kannst alles ändern. Tippe auf eine Karte, um ihre Beschreibung zu lesen, ▶ zum Anhören. » @ 294,210
+bouton (éclair) « Techno 10 Stile » ⌄ [état « geschlossen »] @ 294,315
+bouton (disque) « House 9 Stile » ⌄ [état « geschlossen »] @ 294,411
+bouton (enceinte) « Bass Music 7 Stile » ⌄ [état « geschlossen »] @ 294,507
+bouton (micro) « Hip-Hop 7 Stile » ⌄ [état « geschlossen »] @ 294,603
+bouton ♪ « Andere 4 Stile » ⌄ [état « geschlossen »] @ 294,699
+titre « GELADENE PACKS » @ 179,804
+bouton « ? » @ 295,804
+texte « Löschen » @ 483,874
+texte « Acid techno · 2 Sounds » @ 231,874
+texte « Löschen » @ 483,958
+texte « Afro house · 3 Sounds » @ 231,958
+texte « Afrobeats · 2 Sounds » @ 231,1042
+texte « Löschen » @ 483,1042
+texte « Löschen » @ 483,1126
+texte « Akai MPC60 · 1 Sounds » @ 231,1126
+texte « Löschen » @ 483,1210
+texte « Amapiano · 2 Sounds » @ 231,1210
+texte « Boom bap · 1 Sounds » [coupé] @ 231,1277
+texte « Löschen » [coupé] @ 483,1271

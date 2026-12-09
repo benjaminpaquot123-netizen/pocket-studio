@@ -1,0 +1,18 @@
+Écran 2 (588x1278)
+icône ← @ 54,48
+texte « Neuer Song » @ 330,48
+texte « Name des Songs: Mein Projekt 1  ✎ » @ 294,132
+bouton (chapeau de diplômé) « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » → @ 294,273
+bouton (éclair) « Mach mir einen Track Wähle einen Stil: Die App macht den Track, der Guide hilft dir beim Fertigstellen. » → @ 294,468
+image ♪ @ 81,648
+texte « Ein Stil mit einem Tipp » @ 317,618
+texte « Tippe auf einen Stil: ein ganzer Song, fertig zum Anhören. » @ 343,669
+bouton « Techno » @ 104,753
+bouton « House » @ 236,753
+bouton « Trap » @ 353,753
+bouton « Pop » @ 457,753
+bouton « Lo-Fi Hip-Hop » @ 138,837
+bouton « Dubstep » @ 314,837
+bouton (crayon) « Ich fange bei null an Noch keine Noten: Ein Schlagzeug und ein Synthesizer warten auf deine Noten. » → @ 294,1002
+texte « Stil des leeren Songs: Ohne Stil ▾ » [coupé] @ 214,1138
+bouton « ↓ 2 weitere » @ 462,1212

@@ -1,0 +1,148 @@
+#0 SIEGE lang=hi device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.9 simule_s=2.4 jvm_s=22.2 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 50e168d43d | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 426
+#1 DOIGT welcome_guided « मेरे लिए एक ट्रैक बनाओ »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 01be51311d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 794
+#2 DOIGT mode_card_simple « सिंपल »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE b201bd0c03 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « डिलीट करो » 4.30:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « डिलीट करो » 4.44:1 (needs 4.5:1, 14 sp)
+#3 > touche 294 715
+#3 DOIGT wizard_family_Hip-hop « Hip-hop »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 1557e167ae | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 300 860
+#4 DOIGT wizard_style_trap « Trap »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 27aaaf6d74 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 322 1012
+#5 DOIGT wizard_style_choose_trap « यह स्टाइल चुनो और आगे बढ़ो »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE c5dc5ba391 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « पूरा » 4.44:1 (needs 4.5:1, 16 sp)
+#6 > touche 165 416
+#6 DOIGT wizard_length_short « छोटा »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE e0aed52d49 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « छोटा » 4.44:1 (needs 4.5:1, 16 sp)
+#7 > touche 294 229
+#7 DOIGT wizard_create_now « सुझाए गए चुनावों के साथ अभी बनाओ »
+#8 ROUTE dialogue:? | MODE simple | EMPREINTE 6a8cb41c98 | project=p-af2f3dc8 no tuto
+#8 SON Son : rien ne joue.
+#8 > attends 5
+#9 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 184dca6a21 | project=p-af2f3dc8 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « शुरुआत के लिए » 4.30:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT CONTRAST « सेटिंग दिखाओ » 2.03:1 (needs 4.5:1, 12 sp)
+#9 > touche 471 42
+#9 DOIGT top_record
+#10 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 3e498eefe2 | project=p-af2f3dc8 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST «   कीबोर्ड पर एक धुन » 2.40:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST «   काउंट-इन: 1 बार » 1.82:1 (needs 4.5:1, 14 sp)
+#10 > touche 294 490
+#10 DOIGT record_choice_mic «   माइक: तुम्हारी आवाज़, गिटार, कोई वाद्य »
+#11 ROUTE audio_tracks | MODE simple | EMPREINTE c39985746c | project=p-af2f3dc8 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > attends 6
+#12 ROUTE audio_tracks | MODE simple | EMPREINTE fa28c7b4d3 | project=p-af2f3dc8 no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 > touche 294 753
+#12 DOIGT audio_stop « रोको और रखो »
+#13 ROUTE audio_tracks | MODE simple | EMPREINTE d3696c3fa7 | project=p-af2f3dc8 no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 294 850 294 400
+#13 DOIGT rien
+#14 ROUTE audio_tracks | MODE simple | EMPREINTE 9969e76eb7 | project=p-af2f3dc8 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 288 1062
+#14 DOIGT thumb_play « गाना बजाओ »
+#15 ROUTE ? | MODE simple | EMPREINTE d78c86b19c | project=p-af2f3dc8 no tuto
+#15 SON Son : le morceau joue (partie « A »).
+#15 > attends 3
+#16 ROUTE ? | MODE simple | EMPREINTE 07893689b3 | project=p-af2f3dc8 no tuto
+#16 SON Son : le morceau joue (partie « A »).
+#16 > retour
+#16 RETOUR
+#17 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 5ec287b549 | project=p-af2f3dc8 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 384 916
+#17 DOIGT simple_alone_audio:0 « “ऑडियो 1” को अकेले, बार-बार सुनो »
+#18 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE cc4528834a | project=p-af2f3dc8 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 72 1062
+#18 DOIGT thumb_undo « आख़िरी काम वापस लो »
+#19 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE a9695ad16d | project=p-af2f3dc8 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 198 914
+#19 DOIGT simple_track_audio:0 « ऑडियो 1 »
+#20 ROUTE audio_tracks | MODE simple | EMPREINTE f073559c65 | project=p-af2f3dc8 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 180 1062
+#20 DOIGT thumb_redo « फिर से करो »
+#21 ROUTE audio_tracks | MODE simple | EMPREINTE 30cc69fdd4 | project=p-af2f3dc8 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > touche 294 552
+#21 DOIGT audio_record_0 «  नया टेक »
+#22 ROUTE audio_track_0 | MODE simple | EMPREINTE a40b4b584f | project=p-af2f3dc8 no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 > attends 4
+#23 ROUTE audio_track_0 | MODE simple | EMPREINTE 4ecc18c7a8 | project=p-af2f3dc8 no tuto
+#23 SON Son : le morceau joue (partie « C »).
+#23 > retour
+#23 RETOUR
+#24 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 8d2bb6bd69 | project=p-af2f3dc8 no tuto
+#24 SON Son : le morceau joue (partie « C »).
+#24 > touche 168 916
+#24 DOIGT simple_track_audio:0 « ऑडियो 1 »
+#25 ROUTE audio_track_0 | MODE simple | EMPREINTE e663695119 | project=p-af2f3dc8 no tuto
+#25 SON Son : le morceau joue (partie « C »).
+#25 > touche 294 627
+#25 DOIGT audio_stop « रोको और रखो »
+#26 ROUTE audio_tracks | MODE simple | EMPREINTE 374d647f30 | project=p-af2f3dc8 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 294 850 294 350
+#26 DOIGT audio_import_0 « साउंड फ़ाइल »
+#27 ROUTE audio_tracks | MODE simple | EMPREINTE d7305345be | project=p-af2f3dc8 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 462 544
+#27 DOIGT audio_alone_0 « “ऑडियो 1” को अकेले, बार-बार सुनो »
+#28 ROUTE audio_tracks | MODE simple | EMPREINTE 968ffb3d45 | project=p-af2f3dc8 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 492 544
+#28 DOIGT audio_alone_0 « रोको »
+#29 ROUTE audio_tracks | MODE simple | EMPREINTE d7305345be | project=p-af2f3dc8 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 288 1062
+#29 DOIGT thumb_play « गाना बजाओ »
+#30 ROUTE ? | MODE simple | EMPREINTE bf15612b37 | project=p-af2f3dc8 no tuto
+#30 SON Son : le morceau joue (partie « A »).
+#30 > attends 10
+#31 ROUTE ? | MODE simple | EMPREINTE b5c5bd12ca | project=p-af2f3dc8 no tuto
+#31 SON Son : le morceau joue (partie « C »).
+#31 > touche 414 1158
+#31 DOIGT tab_simple_Mix « मिक्स »
+#32 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 20535c6052 | project=p-af2f3dc8 no tuto
+#32 SON Son : le morceau joue (partie « C »).
+#32 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
+#32 > touche 546 685
+#32 DOIGT mix_more_right « बाकी ट्रैक्स देखो »
+#33 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 109d4c1fb6 | project=p-af2f3dc8 no tuto
+#33 SON Son : le morceau joue (partie « C »).
+#33 LAYOUT CONTRAST « सामान्य » 1.28:1 (needs 4.5:1, 12 sp)
+#33 LAYOUT CONTRAST « ऑडियो 1 » 4.42:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « आउटपुट » 4.26:1 (needs 4.5:1, 13 sp)
+#33 > touche 288 1062
+#33 DOIGT thumb_play « रोको »
+#34 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 0fb51799a4 | project=p-af2f3dc8 no tuto
+#34 SON Son : rien ne joue.
+#34 > fin
+#34 BENCH-VERDICT ok where=seat.fin
+#34 FIN : fin

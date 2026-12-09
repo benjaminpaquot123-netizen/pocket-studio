@@ -1,0 +1,15 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+tab_Structure
+tab_Sons
+dialogue:sound_chooser
+dialogue:scene_menu
+timeline_screen/tab_Structure
+session/tab_Structure
+dialogue:part_sheet
+synth/tab_Sons
+dialogue:mode_switch
+synth/tab_simple_Clavier
+simple_tracks/tab_simple_Morceau

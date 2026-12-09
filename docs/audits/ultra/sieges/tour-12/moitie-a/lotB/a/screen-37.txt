@@ -1,0 +1,21 @@
+Écran 37 (588x1278)
+dessin @ 294,36
+texte « Sound von: Melodie » @ 183,93
+texte « Schließen » @ 493,120
+texte « Tippe auf einen Sound: Er ersetzt den Sound dieser Spur im ganzen Song. » @ 223,141
+icône ← @ 60,219
+texte « Melodien » @ 330,219
+bouton (éclair) (dents de scie) « Melodie Hell · gehalten » @ 294,310
+bouton (éclair) (créneaux) « Rechteck-Melodie Hohl · gehalten » @ 294,409
+bouton (éclair) (dents de scie) « Acid-Melodie Hell · gehalten » @ 294,508
+bouton (éclair) (dents de scie) « Supersaw Hell · dick » [sélectionné] @ 294,607
+bouton (éclair) (dents de scie) « Trance-Melodie Hell · dick » @ 294,706
+bouton (éclair) (dents de scie) « Hoover Hell · dick » @ 294,805
+bouton (dé) « Zufällig » @ 156,903
+bouton ★ « Diesen Sound behalten » @ 432,903
+texte « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » @ 294,984
+titre « ECHTE INSTRUMENTE » @ 154,1038
+texte « Note für Note aufgenommen. Nur einmal herunterladen (WLAN empfohlen); bis dahin spielt die Spur einen Synth-Sound. » @ 294,1102
+bouton (touches de piano) « Flügel Herunterzuladen: 11 MB » @ 294,1203
+icône ▶ @ 516,1203
+bouton (touches de piano) « Konzertflügel Herunterzuladen: 16 MB » [coupé] @ 294,1270

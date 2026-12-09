@@ -1,0 +1,44 @@
+Écran 28 (588x1278)
+icône (dossier ouvert) ✓ « Deep House Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 1/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 440,114
+bouton « ? » @ 543,114
+onglet « Timeline » @ 91,186
+onglet « Teile » [sélectionné] @ 206,186
+titre « DER SONG » @ 140,279
+bouton « ? » @ 217,279
+texte « Tippe auf einen Teil, um seine Länge einzustellen; ▶ spielt den Song ab dort. » @ 294,340
+texte « Plan: Intro → Build-up → Drop → Ende » @ 234,394
+texte « 28 Takte · 0:56 » @ 294,433
+bouton « Song-Akkorde A · Intro, C · Drop, F · Ende Fm  Fm  B  B  Fm  Fm  B  B E · Build-up Fm  Fm  B  B Tippe, um die Akkorde des ganzen Songs zu ändern. » @ 294,617
+icône ▶ @ 78,797
+texte « A · Intro 8 Takte » @ 192,797
+icône − [désactivé] @ 306,797
+icône + @ 438,797
+icône ⋮ @ 510,797
+texte « × 1 » @ 372,797
+icône ▶ @ 78,893
+texte « E · Build-up 4 Takte » @ 330,893
+texte « × 1 » [coupé] @ 372,944
+icône − [désactivé, coupé] @ 306,947
+icône + [coupé] @ 438,947
+icône ⋮ [coupé] @ 510,947
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 27 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

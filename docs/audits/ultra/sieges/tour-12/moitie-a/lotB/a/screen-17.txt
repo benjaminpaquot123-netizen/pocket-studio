@@ -1,0 +1,77 @@
+Écran 17 (588x1278)
+icône (dossier ouvert) ✓ « Deep House Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « Intro Takt 7/28 » ▾ @ 218,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+bouton « Stabs Stab 1 · Sélection House » [coupé] @ 101,186
+bouton « Lead Supersaw » ⋮ @ 279,186
+icône ♪ « Sound » @ 441,186
+bouton « Gegenstimme Pluck » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+texte « Teil: A · Intro » @ 85,249
+texte « Der Song läuft: Tippe auf das Raster und dieser Teil bleibt im Loop unter deinen Fingern. » @ 294,291
+bouton « Tastatur » [sélectionné] @ 85,378
+bouton « Noten » @ 216,378
+icône (poubelle et traits) «  Leeren » [désactivé] @ 500,378
+bouton ● «  Meine Melodie aufnehmen » @ 175,471
+icône (chronomètre) «  1 » @ 387,471
+icône (horloge et flèche) [désactivé] @ 479,471
+bouton « ? » @ 548,471
+icône − @ 347,588
+icône + @ 510,588
+texte « Oktave 4 » @ 428,588
+titre « TASTATUR » @ 140,588
+bouton « ? » @ 217,588
+bouton « Akkorde » @ 109,672
+bouton « Akkord-Pads » @ 277,672
+bouton « 2 Oktaven » [sélectionné] @ 118,756
+bouton « 1 Oktave » @ 270,756
+bouton « Tonleiter » @ 417,756
+bouton « C » [coupé] @ 60,879
+dessin « C# 4 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 77,872
+bouton [coupé] @ 96,879
+bouton @ 113,872
+dessin « E 4 » [désactivé, coupé, état « Außerhalb der Tonleiter des Songs »] @ 132,879
+bouton [coupé] @ 168,879
+dessin « F# 4 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 185,872
+bouton [coupé] @ 204,879
+bouton @ 221,872
+dessin « A 4 » [désactivé, coupé, état « Außerhalb der Tonleiter des Songs »] @ 240,879
+bouton @ 257,872
+dessin « H 4 » [désactivé, coupé, état « Außerhalb der Tonleiter des Songs »] @ 276,879
+bouton « C » [coupé] @ 312,879
+dessin « C# 5 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 329,872
+bouton [coupé] @ 348,879
+bouton @ 365,872
+dessin « E 5 » [désactivé, coupé, état « Außerhalb der Tonleiter des Songs »] @ 384,879
+bouton [coupé] @ 420,879
+dessin « F# 5 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 437,872
+bouton [coupé] @ 456,879
+bouton @ 473,872
+dessin « A 5 » [désactivé, coupé, état « Außerhalb der Tonleiter des Songs »] @ 492,879
+bouton @ 509,872
+dessin « H 5 » [désactivé, coupé, état « Außerhalb der Tonleiter des Songs »] @ 528,879
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 27 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ■ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+bouton ✓ @ 294,42
+texte « Abbrechen » @ 489,42
+texte « Neuer Sound: Supersaw » @ 242,42
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

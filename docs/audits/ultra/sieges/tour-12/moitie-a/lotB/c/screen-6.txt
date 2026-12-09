@@ -1,0 +1,34 @@
+Écran 6 (900x1509)
+dessin @ 450,253
+texte « Som de: Synth » @ 141,312
+texte « Fechar » @ 822,325
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 301,346
+icône ← @ 60,412
+texte « Leads » @ 486,412
+bouton (éclair) (dents de scie) « Lead Serra · sustentado » @ 234,503
+bouton (éclair) (créneaux) « Lead quadrado Quadrada · sustentado » @ 666,503
+bouton (éclair) (dents de scie) « Lead acid Serra · sustentado » @ 234,602
+bouton (éclair) (dents de scie) « Supersaw Serra · 7 vozes · sustentado » @ 666,602
+bouton (éclair) (dents de scie) « Lead trance Serra · 4 vozes · sustentado » @ 234,701
+bouton (éclair) (dents de scie) « Hoover Serra · 7 vozes · sustentado » @ 666,701
+bouton (dé) « Aleatório » @ 234,793
+bouton ★ « Guardar este som » @ 666,793
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 366,854
+titre « INSTRUMENTOS REAIS » @ 158,895
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 450,946
+bouton (touches de piano) « Piano de cauda Para baixar: 11 MB » @ 234,1033
+icône ▶ @ 396,1033
+bouton (touches de piano) « Piano de concerto Para baixar: 16 MB » @ 666,1033
+icône ▶ @ 828,1033
+bouton (vagues) « Cordas Para baixar: 9 MB » @ 234,1141
+icône ▶ @ 396,1141
+bouton (vagues) « Cordas pizzicato Para baixar: 2 MB » @ 666,1141
+icône ▶ @ 828,1141
+bouton (mégaphone) « Metais Para baixar: 6 MB » @ 234,1249
+icône ▶ @ 396,1249
+bouton (souffle) « Madeiras Para baixar: 7 MB » @ 666,1249
+icône ▶ @ 828,1249
+bouton ♪ « Harpa Para baixar: 4 MB » @ 234,1357
+icône ▶ @ 396,1357
+bouton (barres de son) « Baixo 808 Desliza de uma nota para outra, nada para baixar » @ 666,1358
+texte « Gravações: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domínio público), VS Chamber Orchestra (Versilian Studios, CC0). » @ 450,1446

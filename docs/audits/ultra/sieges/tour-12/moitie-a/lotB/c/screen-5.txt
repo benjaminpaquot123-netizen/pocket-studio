@@ -1,0 +1,33 @@
+Écran 5 (900x1509)
+dessin @ 450,36
+texte « Som de: Synth » @ 141,95
+texte « Fechar » @ 822,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 301,129
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 450,201
+bouton (vagues) « Baixos 16 sons » › @ 450,298
+bouton (éclair) « Leads 6 sons » › @ 450,397
+bouton (nuage) « Pads 4 sons » › @ 450,496
+bouton (points épars) « Pluck 4 sons » › @ 450,595
+bouton (touches de piano) « Teclas 2 sons » › @ 450,694
+bouton (étincelles) « Efeitos 2 sons » › @ 450,793
+texte « Toque em ☆ num som para achá-lo em “Favoritos”. » @ 258,862
+bouton (dé) « Aleatório » @ 234,924
+bouton ★ « Guardar este som » @ 666,924
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 366,985
+titre « INSTRUMENTOS REAIS » @ 158,1026
+texte « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » @ 450,1077
+bouton (touches de piano) « Piano de cauda Para baixar: 11 MB » @ 234,1164
+icône ▶ @ 396,1164
+bouton (touches de piano) « Piano de concerto Para baixar: 16 MB » @ 666,1164
+icône ▶ @ 828,1164
+bouton (vagues) « Cordas Para baixar: 9 MB » @ 234,1272
+icône ▶ @ 396,1272
+bouton (vagues) « Cordas pizzicato Para baixar: 2 MB » @ 666,1272
+icône ▶ @ 828,1272
+bouton (mégaphone) « Metais Para baixar: 6 MB » @ 234,1380
+icône ▶ @ 396,1380
+bouton (souffle) « Madeiras Para baixar: 7 MB » @ 666,1380
+icône ▶ @ 828,1380
+bouton ♪ « Harpa Para baixar: 4 MB » [coupé] @ 234,1474
+icône ▶ [coupé] @ 396,1483
+bouton (barres de son) « Baixo 808 Desliza de uma nota para outra, nada para baixar » [coupé] @ 666,1474

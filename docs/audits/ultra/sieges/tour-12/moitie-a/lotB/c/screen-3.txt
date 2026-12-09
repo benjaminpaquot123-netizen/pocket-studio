@@ -1,0 +1,79 @@
+Écran 3 (900x1509)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ [désactivé] @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [coupé] @ 78,186
+onglet « Acid 303 Loop ácido » @ 224,186
+onglet « Voz Microfone » @ 391,186
+onglet « Remix Separar » @ 543,186
+bouton « Synth » ⋮ @ 690,186
+icône ♪ « Som » @ 825,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Teclado » [sélectionné] @ 83,324
+bouton « Notas » @ 213,324
+icône (poubelle et traits) «  Limpar » [désactivé] @ 811,324
+bouton ● «  Gravar minha melodia » @ 192,417
+icône (chronomètre) «  1 » @ 422,417
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé] @ 652,417
+bouton « ? » @ 860,417
+icône − @ 665,534
+icône + @ 822,534
+texte « Oitava 3 » @ 743,534
+titre « TECLADO » @ 135,534
+bouton « ? » @ 207,534
+bouton « Acordes » @ 109,618
+bouton « Pads de acordes » @ 295,618
+bouton « 2 oitavas » [sélectionné] @ 113,702
+bouton « 1 oitava » @ 256,702
+bouton « Escala » @ 386,702
+bouton « Dó » @ 71,892
+bouton @ 100,837
+bouton @ 129,892
+bouton @ 158,837
+bouton @ 187,892
+bouton @ 245,892
+bouton @ 274,837
+bouton @ 303,892
+bouton @ 333,837
+bouton @ 361,892
+bouton @ 391,837
+bouton @ 419,892
+bouton « Dó » @ 477,892
+bouton @ 508,837
+bouton @ 535,892
+bouton @ 566,837
+bouton @ 593,892
+bouton @ 651,892
+bouton @ 682,837
+bouton @ 709,892
+bouton @ 741,837
+bouton @ 767,892
+bouton @ 799,837
+bouton @ 825,892
+texte « Bend » @ 81,1083
+curseur [état « 0,0 semitom », à 50 %, poignée @ 493,1083] @ 493,1083
+texte « Mod. » @ 81,1155
+curseur [état « 0% », à 0 %, poignée @ 135,1155] @ 493,1155
+bouton (boussole) « Guia  · Adicione uma melodia 23 % » ⌃ [état « recolhido »] @ 450,1221
+icône ↶ « Desfazer » [désactivé] @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 120 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

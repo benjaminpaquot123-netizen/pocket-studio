@@ -1,0 +1,6 @@
+Écran 34 (588x1278)
+texte « Modus dieses Songs » @ 227,327
+texte « Dein Song ändert sich nicht: nur die Bildschirme und Wörter ändern sich. Er behält den gewählten Modus. » @ 294,423
+bouton « Einfach Zum Einstieg: 5 Tabs, große Knöpfe und Alltagswörter. » @ 294,585
+bouton « Pro Gerade aktiv Für mehr: alle Werkzeuge, Struktur, Sounds, Mix und Live. » @ 294,798
+texte « Schließen » @ 469,951

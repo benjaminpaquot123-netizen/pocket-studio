@@ -1,0 +1,10 @@
+Écran 19 (588x1278)
+texte « Teil zum Bearbeiten » @ 292,111
+texte « A · Intro » @ 299,168
+texte « B · Groove » @ 299,240
+texte « C · Drop » @ 299,312
+texte « D · Break » @ 299,384
+icône ✓ « E · Build-up » @ 299,456
+texte « F · Ende » @ 299,528
+icône + « Neuer leerer Teil » @ 299,602
+icône (crayon) « Umbenennen » @ 299,674

@@ -1,0 +1,63 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « Deep House Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « C » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 4/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 440,114
+bouton « ? » @ 543,114
+bouton « Stabs Stab 1 · Sélection House » [coupé] @ 101,186
+bouton « Lead Supersaw » ⋮ @ 279,186
+icône ♪ « Sound » @ 441,186
+bouton « Gegenstimme Pluck » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+image (flèches en boucle) @ 30,249
+texte « Teil: C · Drop » @ 115,249
+texte « Er läuft im Loop, während du ihn bearbeitest. ⟳ Loop oben bringt den Song zurück. » @ 294,291
+bouton « ✏ Zeichnen » [coupé, sélectionné] @ 128,342
+bouton « ⬚ Auswählen » [coupé] @ 317,342
+bouton « Alle zeigen » [coupé] @ 482,342
+texte « − » @ 141,418
+texte « + » @ 304,418
+bouton « 1/16 » @ 464,418
+bouton « 1/8 » [coupé, sélectionné] @ 532,418
+texte « Loop » @ 65,418
+texte « 8 Takte » @ 223,418
+texte «   Note » @ 384,418
+bouton « Akkorde » @ 109,499
+bouton « Ghost-Bass » @ 264,499
+texte « Im Takt 50 % » @ 438,499
+texte « 100 % » [coupé] @ 536,499
+texte « Takt » @ 69,556
+bouton « 1 » @ 321,568
+dessin « E5 » @ 69,616
+dessin « E♭5 » @ 69,646
+dessin « D5 » @ 69,676
+dessin « D♭5 » @ 69,706
+texte « C5 » @ 69,736
+dessin « H4 » @ 69,766
+dessin « B4 » @ 69,796
+dessin « A4 » @ 69,826
+dessin « A♭4 » @ 69,856
+dessin « G4 » @ 69,886
+dessin « G♭4 » @ 69,916
+dessin « F4 » [coupé] @ 69,942
+dessin « Notenraster: 8 Noten » [coupé] @ 321,777
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 27 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

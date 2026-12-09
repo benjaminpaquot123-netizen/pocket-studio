@@ -1,0 +1,53 @@
+Écran 14 (588x1278)
+icône (dossier ouvert) ✓ « Deep House Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « Intro Takt 4/28 » ▾ @ 218,114
+bouton (flèches en boucle) [état « aus »] @ 462,114
+bouton « ? » @ 543,114
+bouton « Stabs Stab 1 · Sélection House » [coupé] @ 119,183
+bouton « Lead Voix 1 · Voix découpées » @ 346,183
+bouton « Gegenstimme Pluck » [coupé] @ 521,183
+image ← @ 10,184
+image → @ 577,184
+texte « Teil: A · Intro » @ 85,243
+texte « Der Song läuft: Tippe auf das Raster und dieser Teil bleibt im Loop unter deinen Fingern. » @ 294,285
+bouton « Kick 1 » @ 84,378
+bouton « Kick 2 » @ 224,378
+bouton « Snare » @ 364,378
+bouton « Snare 2 » @ 504,378
+bouton « Clap 1 FX » @ 84,468
+bouton « Hi-Hat 2 L 30 » @ 224,468
+bouton « Offene Hi-Hat R 30 » @ 364,468
+bouton « Tiefes Tom » @ 504,468
+bouton « Mittleres Tom R 45 » @ 84,558
+bouton « Hohes Tom » @ 224,558
+bouton « Conga R 50 » @ 364,558
+bouton « Cowbell » @ 504,558
+bouton « Becken FX R 40 » @ 84,648
+bouton « Shaker L 50 » @ 224,648
+bouton « Conga » @ 364,648
+bouton « Zap » @ 504,648
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. L 30, R 45: Der Klang des Pads liegt links oder rechts. FX: Das Pad hat eigene Effekte. » @ 399,763
+bouton « Kit: Eigenes » ▾ @ 117,764
+bouton ● «  Meine Pads aufnehmen » @ 202,879
+icône (chronomètre) «  1 » @ 442,879
+icône (horloge et flèche) [désactivé] @ 534,879
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 27 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » [désactivé] @ 73,1062
+icône ↷ « Wiederholen » [désactivé] @ 195,1062
+bouton ■ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône (trois points reliés) « Teilen » @ 523,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

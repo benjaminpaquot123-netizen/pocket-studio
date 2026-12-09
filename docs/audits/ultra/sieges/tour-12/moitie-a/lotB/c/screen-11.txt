@@ -1,0 +1,10 @@
+Écran 11 (900x1509)
+texte « Ficha da faixa (camadas, histórico) » @ 602,267
+texte « Trocar o som » @ 602,339
+texte « Ajustar o som (filtro, envelope…) » @ 602,411
+texte « Renomear » @ 602,483
+texte « Cor » @ 602,555
+texte « Duplicar » @ 602,627
+texte « Limpar na parte A » [désactivé] @ 602,699
+texte « Congelar a faixa (renderização de áudio, menos CPU) » @ 602,771
+texte « Excluir (dá para desfazer) » @ 602,843

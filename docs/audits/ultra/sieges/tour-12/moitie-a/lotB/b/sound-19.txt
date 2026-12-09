@@ -1,0 +1,2 @@
+Son : la musique du projet joue en boucle.
+Un petit message s'affiche quelques secondes en bas de l'écran : « पूर्ववत: ऑडियो ट्रैक ».

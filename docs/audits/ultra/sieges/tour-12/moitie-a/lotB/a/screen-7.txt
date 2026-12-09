@@ -1,0 +1,20 @@
+Écran 7 (588x1278)
+texte « Mach mir einen Track » @ 195,35
+icône ✕ @ 546,48
+texte « Schritt 2 von 12 · Deep House » @ 158,69
+texte « Ändern » @ 415,120
+texte « Dieser Song wird im Modus Pro sein. » @ 191,120
+bouton « Sofort mit den empfohlenen Optionen erstellen » @ 294,228
+titre « LÄNGE DES SONGS » @ 164,324
+texte « Kurz etwa 1 Min. » @ 165,415
+texte « Komplett etwa 3 Min. 10 » [sélectionné] @ 423,415
+texte « Der ganze Song, mit Teilen, die wiederkommen, wie ein echter Track. » @ 294,516
+texte « Welche Stimmung für die Melodie? Ich wähle die passende Tonleiter und Akkorde und sperre die Tastatur auf diese Tonleiter: Falsche Töne sind unmöglich, keine Musiktheorie nötig. » @ 294,645
+titre « DIE ECHTEN SOUNDS DES STILS » @ 231,765
+texte « Damit es wirklich nach Deep House klingt: Roland TR-909, Sélection House, Voix découpées, Deep house (8,3 MB). „Mach mir einen Track“ nimmt seine Sounds daraus. » @ 294,855
+bouton « Sounds des Stils laden » @ 294,963
+texte « Tippe auf eine Stimmung, um sie zu hören: ihre vier Akkorde, gespielt über dem Beat des Stils. » @ 294,1068
+choix « Dunkel / episch Moll-Akkorde: geheimnisvoll, intensiv oder etwas traurig. » [coupé] @ 294,1147
+icône ▶ [coupé] @ 78,1167
+bouton « Zurück » @ 151,1224
+bouton « Weiter » @ 436,1224

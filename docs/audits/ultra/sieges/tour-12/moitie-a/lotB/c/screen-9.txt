@@ -1,0 +1,79 @@
+Écran 9 (900x1509)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » @ 76,183
+onglet « Acid 303 Loop ácido » @ 230,183
+onglet « Voz Microfone » @ 397,183
+onglet « Remix Separar » @ 549,183
+bouton + «  Faixa » @ 704,183
+texte « Parte: A » @ 61,243
+bouton « Teclado » [sélectionné] @ 83,318
+bouton « Notas » @ 213,318
+icône (poubelle et traits) «  Limpar » [désactivé] @ 811,318
+bouton ● «  Gravar minha melodia » @ 192,411
+icône (chronomètre) «  1 » @ 422,411
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé] @ 652,411
+bouton « ? » @ 860,411
+icône − @ 665,528
+icône + @ 822,528
+texte « Oitava 3 » @ 743,528
+titre « TECLADO » @ 135,528
+bouton « ? » @ 207,528
+bouton « Acordes » @ 109,612
+bouton « Pads de acordes » @ 295,612
+bouton « 2 oitavas » [sélectionné] @ 113,696
+bouton « 1 oitava » @ 256,696
+bouton « Escala » @ 386,696
+bouton « Dó » @ 71,886
+bouton @ 100,831
+bouton @ 129,886
+bouton @ 158,831
+bouton @ 187,886
+bouton @ 245,886
+bouton @ 274,831
+bouton @ 303,886
+bouton @ 333,831
+bouton @ 361,886
+bouton @ 391,831
+bouton @ 419,886
+bouton « Dó » @ 477,886
+bouton @ 508,831
+bouton @ 535,886
+bouton @ 566,831
+bouton @ 593,886
+bouton @ 651,886
+bouton @ 682,831
+bouton @ 709,886
+bouton @ 741,831
+bouton @ 767,886
+bouton @ 799,831
+bouton @ 825,886
+curseur [état « 0,0 semitom », à 50 %, poignée @ 493,1077] @ 493,1077
+texte « Bend » @ 81,1077
+curseur [état « 0% », à 0 %, poignée @ 135,1149] @ 493,1149
+texte « Mod. » @ 81,1149
+bouton (boussole) « Guia  · Adicione uma melodia 23 % » ⌃ [état « recolhido »] @ 450,1221
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 120 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+bouton ✓ @ 234,42
+texte « Faixa “Supersaw” excluída. » @ 192,42
+texte « Cancelar » @ 379,42
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

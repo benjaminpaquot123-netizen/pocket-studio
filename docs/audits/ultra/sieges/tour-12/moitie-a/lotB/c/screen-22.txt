@@ -1,0 +1,86 @@
+Écran 22 (900x1509)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » @ 76,186
+onglet « Acid 303 Loop ácido » @ 230,186
+onglet « Voz Microfone » @ 397,186
+onglet « Remix Separar » @ 549,186
+bouton « Supersaw » ⋮ @ 718,186
+icône ♪ « Som » [coupé] @ 850,186
+image → @ 889,187
+texte « Parte: A » @ 61,249
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » [coupé] @ 384,274
+titre « AJUSTES DO SOM » @ 158,360
+texte « Forma de onda » [coupé] @ 117,396
+titre « EFEITOS » @ 130,462
+bouton « ? » @ 197,462
+texte « Efeitos no lugar: 0 de 8 » @ 160,511
+texte « Nenhum por enquanto: adicione um efeito ou toque num clima pronto. » @ 358,545
+bouton + «   Adicionar um efeito » @ 450,601
+texte « Climas prontos » @ 120,674
+bouton « ? » @ 220,673
+bouton « Para: Lead » [sélectionné] @ 121,743
+bouton ★ « Favoritos » @ 293,743
+bouton « Ambiência » @ 465,743
+bouton « Cor » @ 597,743
+bouton « Sujeira » @ 709,743
+bouton « Movimento » [coupé] @ 818,743
+bouton « Acid » @ 154,827
+bouton « Techno » @ 274,827
+bouton « DnB » @ 392,827
+bouton « Dubstep » @ 514,827
+bouton « House » @ 649,827
+bouton « Lo-fi » @ 765,827
+texte « Estilo: » @ 69,827
+image (touches de piano) @ 22,945
+icône − @ 611,945
+icône + @ 768,945
+texte « Oitava 3 » @ 689,945
+icône ⌄ @ 840,945
+texte «   Teclado » @ 313,945
+bouton « Dó » @ 54,1071
+bouton @ 84,1036
+bouton @ 115,1071
+bouton @ 145,1036
+bouton @ 176,1071
+bouton @ 237,1071
+bouton @ 267,1036
+bouton @ 298,1071
+bouton @ 328,1036
+bouton @ 359,1071
+bouton @ 389,1036
+bouton @ 420,1071
+bouton « Dó » @ 481,1071
+bouton @ 510,1036
+bouton @ 542,1071
+bouton @ 571,1036
+bouton @ 603,1071
+bouton @ 664,1071
+bouton @ 693,1036
+bouton @ 725,1071
+bouton @ 754,1036
+bouton @ 786,1071
+bouton @ 815,1036
+bouton @ 846,1071
+bouton (boussole) « Guia  · Adicione uma melodia 23 % » ⌃ [état « recolhido »] @ 450,1221
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 120 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-15/moitie-b/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-15/moitie-b/lotE/b (seat b, lot E; lang pl, device tablet8, font 100, mode pro, options -, mission exports, budget 150 gestures).
+Profile (id t15-Eb): confirmé, exporte dans tous les formats. Act as this person (habits, patience, vocabulary).
+Mission exports; its 3 goals (ids, the bench checks them): spotify (un fichier « streaming »), club (un fichier « club »), retrouve (retrouvés dans Mes exports).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P096 | « Fort, comme en club (N LUFS)… La sortie monte doucement pour y arriver ; l'export s'en approche autant qu'il peut sans écraser le son. »
+  - id=P104 | « C'est prêt : [fichier], une copie est aussi dans Musique › BenStudio. »
+  - id=P105 | « Mes exports : retrouver et renvoyer un fichier »
+Your report docs/audits/ultra/sieges/tour-15/moitie-b/lotE/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

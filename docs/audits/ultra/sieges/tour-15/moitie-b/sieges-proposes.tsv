@@ -1,0 +1,10 @@
+# Tour 15, moitié B (lots D à F) : mêmes sièges que le tour 12 moitié B (fiche du chef, 2026-12-09), code testé ec08163f2 (v26). fabrique-sieges.py ne choisit rien.
+lot	siege	lang	device	font	mode	options	mission	gestes	profil	promesse	niveau
+D	a	zh-CN	phone	100	simple	-	tuto-facile	250	curieux, ne lit presque rien	P063 ; P059 ; P061	0
+D	b	es	phone	130	simple	-	remix-voix	150	enlève la voix d une chanson et rejoue dessus	P005 ; P040 ; P120	1
+D	c	it	phone	100	pro	-	boucle-imposee	150	confirmé, recopie une boucle donnée	P021 ; P022 ; P058	3
+E	a	nl	phone	100	simple	-	projet-vide	150	part d un projet vide	P022 ; P099 ; P104	2
+E	b	pl	tablet8	100	pro	-	exports	150	confirmé, exporte dans tous les formats	P096 ; P104 ; P105	3
+E	c	tr	phone	100	simple	-	padlive	150	joue en direct sur les pads	P006 ; P066 ; P067	2
+F	a	id	phone	100	pro	-	defi	150	pro, relève le défi	P008 ; P064	4
+F	b	fr	phone	100	pro	-	tuto-pro	250	producteur pro, fait le tuto Pro pour juger	P056 ; P059 ; P061	4

@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-15/moitie-b/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-15/moitie-b/lotF/a (seat a, lot F; lang id, device phone, font 100, mode pro, options -, mission defi, budget 150 gestures).
+Profile (id t15-Fa): pro, relève le défi. Act as this person (habits, patience, vocabulary).
+Mission defi; its 3 goals (ids, the bench checks them): ouvert (un défi est ouvert), tente (une tentative faite), compris (tu sais quel pad taper et quand).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P008 | « Défis : écoute un rythme, refais-le sur les pads, gagne des étoiles. »
+  - id=P064 | « « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi. »
+Your report docs/audits/ultra/sieges/tour-15/moitie-b/lotF/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

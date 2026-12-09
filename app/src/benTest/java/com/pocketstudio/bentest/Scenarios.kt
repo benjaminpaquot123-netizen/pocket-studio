@@ -56,6 +56,10 @@ class Scenarios(
     private val texte: (String) -> String? = { null },
     /** The font size (sp) of the node tagged [tag] ([InAppDriver.taillePolice]); null: no such node, no text. */
     private val taillePolice: (String) -> Float? = { null },
+    /** Every text on screen, a node's place, a box ticked ([InAppDriver.textes], [InAppDriver.bornes], [InAppDriver.coche]). */
+    private val textes: () -> List<String> = { emptyList() },
+    private val bornes: (String) -> androidx.compose.ui.geometry.Rect? = { null },
+    private val coche: (String) -> Boolean? = { null },
 ) {
     private val e = EssaiEclair(j, sonde, appli, carnet, captures, ecouteMs, ecran)
     private val t = ToutTester(j, sonde, appli, carnet, captures, ecouteMs, ecran)
@@ -67,6 +71,7 @@ class Scenarios(
         auStudio = { auStudio() }, auChoix = { e.allerAuChoix() }, jouer = { e.lancerLecture() }, arreter = { e.arreter() },
         retour = { appli.retour() }, orienter = { appli.orienter(it) },
         deleguer = { id, g -> (travail(Scenario(id, "", NIVEAU_MESURE, 0, geste = g)) ?: error("geste inconnu : $g"))() },
+        textes = textes, bornes = bornes, coche = coche, saisir = saisir, projet = { appli.projet() },
     )
 
     /** Each scenario's work (its gestures and its oracle), by its id. */
@@ -2609,6 +2614,8 @@ data class ProjetVu(
     val mesuresAvant: List<Int> = emptyList(),
     /** The song's length in seconds, played once from the start (0: not read). */
     val dureeS: Double = 0.0,
+    /** Pad Live's set (its packs, pads and takes) as plain text, so a change to it shows (empty: not read). */
+    val padLive: String = "",
 ) {
     data class Disque(
         val nom: String, val parties: Int, val effets: List<List<String>>,

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.Tour5AppProof4Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:40:57.239Z" hostname="vm" time="0.498">
+  <properties/>
+  <testcase name="theSongStartedInItsMiddleCountsOn" classname="com.pocketstudio.app.human.Tour5AppProof4Test" time="0.088"/>
+  <testcase name="theChallengesDotsNameTheirPad" classname="com.pocketstudio.app.human.Tour5AppProof4Test" time="0.06"/>
+  <testcase name="theStreamingTargetIsMeasuredOnTheWholeExportedFile" classname="com.pocketstudio.app.human.Tour5AppProof4Test" time="0.044"/>
+  <testcase name="theSimpleShareReportSaysTheLevelOnce" classname="com.pocketstudio.app.human.Tour5AppProof4Test" time="0.045"/>
+  <testcase name="theSongsColumnMutedInTheLiveMutesItsChannel" classname="com.pocketstudio.app.human.Tour5AppProof4Test" time="0.07"/>
+  <testcase name="aFourBarMelodyInAOneBarSceneLengthensEachPartOnIt" classname="com.pocketstudio.app.human.Tour5AppProof4Test" time="0.038"/>
+  <testcase name="myExportsGivesEachFileItsTime" classname="com.pocketstudio.app.human.Tour5AppProof4Test" time="0.148"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

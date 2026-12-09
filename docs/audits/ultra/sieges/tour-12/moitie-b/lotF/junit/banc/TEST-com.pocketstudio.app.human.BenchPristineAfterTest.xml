@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchPristineAfterTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:32:14.013Z" hostname="vm" time="0.101">
+  <properties/>
+  <testcase name="aBenchTestThatLeavesSomethingIsRedItselfAndPutsItBack" classname="com.pocketstudio.app.human.BenchPristineAfterTest" time="0.023"/>
+  <testcase name="aBenchTestThatLeavesNothingIsGreen" classname="com.pocketstudio.app.human.BenchPristineAfterTest" time="0.019"/>
+  <testcase name="putBackEndsAClosingSaveWaitingForTheMainThread" classname="com.pocketstudio.app.human.BenchPristineAfterTest" time="0.029"/>
+  <testcase name="aClosingSaveWaitingForTheMainThreadIsLetEndNotNamed" classname="com.pocketstudio.app.human.BenchPristineAfterTest" time="0.026"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

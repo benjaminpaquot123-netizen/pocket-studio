@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchShortSeatTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:35:41.551Z" hostname="vm" time="0.082">
+  <properties/>
+  <testcase name="aReplayedTouchOnAMovedButtonAimsAtItsTag" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.044"/>
+  <testcase name="aHalfDrawnTargetIsAimedAtInItsDrawnPart" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.001"/>
+  <testcase name="aChapterPastTheCourseIsRefusedWithItsCount" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.025"/>
+  <testcase name="aTouchOnATagDrawnInsideTheTargetIsOnTheTarget" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.0"/>
+  <testcase name="aScreenThatSticksAgainHasNoDiffNow" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.0"/>
+  <testcase name="theReplayGivesTheSeatBackWhenTheScreenNoLongerSticks" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.0"/>
+  <testcase name="aWrongTutoAmeneeIsSaidAndLeftOut" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.002"/>
+  <testcase name="aContainerTagWithManyButtonsIsNotReaimed" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.001"/>
+  <testcase name="anUntaggedButtonThatMovedGivesTheSeatBack" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.0"/>
+  <testcase name="aReplayWithNoBoundIsFaithfulWhenTheOriginIsPlayedOut" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.0"/>
+  <testcase name="handBackIsAnOption" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.002"/>
+  <testcase name="aTutoAmeneeNamesItsStyleAndChapter" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.0"/>
+  <testcase name="aSeatGivenBackEarlySaysTheLineAndIsNoFaithfulReplay" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.0"/>
+  <testcase name="aScreenWhoseWordsOnlyMovedIsTheOriginsForAReplayHandingBack" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.003"/>
+  <testcase name="theAuditScreensReadAreTestResources" classname="com.pocketstudio.app.human.BenchShortSeatTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

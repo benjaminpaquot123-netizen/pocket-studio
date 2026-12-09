@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchProjectsListTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T16:32:14.256Z" hostname="vm" time="0.798">
+  <properties/>
+  <testcase name="theProjectsListIsReadAndShownWithoutTheBench" classname="com.pocketstudio.app.human.BenchProjectsListTest" time="0.794"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

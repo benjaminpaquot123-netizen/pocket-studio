@@ -1,0 +1,46 @@
+Écran 12 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+image ▾ @ 0,0
+bouton « Kick FX » @ 84,282
+bouton « Kick 2 » @ 224,282
+bouton « Caisse FX » @ 364,282
+bouton « Caisse 2 » @ 504,282
+bouton « Clap » [coupé] @ 84,345
+bouton « Charley G 30 » [coupé] @ 224,345
+bouton « Charley ouvert D 30 » [coupé] @ 364,345
+bouton « Tom grave » [coupé] @ 504,345
+icône (liste) « Chapitres » @ 444,408
+texte « Le tempo et la tonalité Chapitre 1/17 · Étape 3/3 · Pro » @ 207,408
+icône ⌄ @ 531,408
+texte « À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa » : le Fa grave de la Sub (44 Hz) tombe là où les sound systems sonnent le mieux. Ici, « Y aller » ouvre la fiche Tonalité ; hors du tuto, elle se règle sous le piano roll de chaque piste, dans « Gamme et accords ». » @ 294,597
+texte « ▸ Pourquoi ? » @ 294,747
+bouton (doigt qui touche) « Y aller Tonalité du morceau » @ 294,811
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

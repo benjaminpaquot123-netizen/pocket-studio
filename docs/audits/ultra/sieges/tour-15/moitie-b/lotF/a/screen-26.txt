@@ -1,0 +1,6 @@
+Écran 26 (588x1278)
+texte « Pesta » @ 351,222
+texte « Techno » @ 351,294
+texte « Trap » @ 351,366
+texte « House » @ 351,438
+texte « Drum & bass » @ 351,510

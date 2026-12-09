@@ -1,0 +1,2 @@
+route=dialogue:padlive_pack_fete
+nouvelle=0

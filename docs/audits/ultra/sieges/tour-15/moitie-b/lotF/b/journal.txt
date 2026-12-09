@@ -1,1 +1,267 @@
 #0 SIEGE lang=fr device=phone font=100 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=6.8 simule_s=2.4 jvm_s=15.1 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 08e5bd9dc0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 485 1164
+#1 DOIGT scroll_hint « ↓ 4 autres »
+#2 ROUTE launch | MODE pro | EMPREINTE 60935829dc | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1100 294 400
+#2 DOIGT launch_challenges « Défis : écoute un rythme, refais-le sur  »
+#3 ROUTE launch | MODE pro | EMPREINTE ce39602e85 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 922
+#3 DOIGT launch_learn « J'apprends »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE fa761dae79 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1073
+#4 DOIGT mode_card_pro « Pro »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE c127b1ae50 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 294 1150 294 250
+#5 DOIGT tuto_style_house « House »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 6bd804ab98 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 883
+#6 DOIGT tuto_style_dnb « Drum & bass »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE d0c96da4d2 | project=p-61831221 tuto=dnb/Pro active=true step=ref done=0 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT TARGET « ▸ Pourquoi ? » 364 x 20 dp (touch 364 x 48)
+#7 > touche 294 894
+#7 DOIGT tuto_listen «  Écouter l'exemple »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE a24a5c2074 | project=p-61831221 tuto=dnb/Pro active=true step=ref done=0 chapters=- playing=false
+#8 SON Son : l'exemple du tuto joue (encore 7 s).
+#8 > touche 493 978
+#8 DOIGT tuto_next « Suivant  »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 85a2948344 | project=p-61831221 tuto=dnb/Pro active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 73 114
+#9 DOIGT top_tempo « Tempo : 120 BPM »
+#10 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 5cd6c1b681 | project=p-61831221 tuto=dnb/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « Tempo » over the touchable « Fermer la feuille » (73 x 28 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « Fermer la feuille » (7 x 15 dp)
+#10 LAYOUT OVERLAP « Fermer » over the touchable « Fermer la feuille » (48 x 20 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « Fermer la feuille » (86 x 53 dp)
+#10 LAYOUT OVERLAP «  BPM » over the touchable « Fermer la feuille » (39 x 24 dp)
+#10 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer la feuille » (104 x 20 dp)
+#10 LAYOUT OVERLAP « 70 » over the touchable « Fermer la feuille » (21 x 19 dp)
+#10 LAYOUT OVERLAP « 90 » over the touchable « Fermer la feuille » (21 x 19 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « Fermer la feuille » (32 x 19 dp)
+#10 LAYOUT OVERLAP « 140 » over the touchable « Fermer la feuille » (32 x 19 dp)
+#10 LAYOUT OVERLAP « 174 » over the touchable « Fermer la feuille » (32 x 19 dp)
+#10 LAYOUT OVERLAP « ½ » over the touchable « Fermer la feuille » (14 x 24 dp)
+#10 LAYOUT OVERLAP « ×2 » over the touchable « Fermer la feuille » (21 x 24 dp)
+#10 LAYOUT OVERLAP « 1 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 2 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 3 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 4 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 5 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 6 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 7 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 8 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 9 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 0 » over the touchable « Fermer la feuille » (14 x 27 dp)
+#10 LAYOUT OVERLAP « OK » over the touchable « Fermer la feuille » (33 x 27 dp)
+#10 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer la feuille » (128 x 24 dp)
+#10 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer la feuille » (254 x 18 dp)
+#10 > touche 460 678
+#10 DOIGT tempo_preset_174 « 174 »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE c21c391254 | project=p-61831221 tuto=dnb/Pro active=true step=tempo done=2 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 451 975
+#11 DOIGT tuto_next_big « Étape suivante  »
+#12 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 4afe7fa706 | project=p-61831221 tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Charley ouvert » 2.19:1 (needs 4.5:1, 14 sp)
+#12 > touche 294 811
+#12 DOIGT tuto_do « Y aller »
+#13 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE bdd02f2ca8 | project=p-61831221 tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Tonalité du morceau » over the touchable « Fermer la feuille » (215 x 28 dp)
+#13 LAYOUT OVERLAP « Tonalité du morceau : aucune » over the touchable « Fermer la feuille » (195 x 20 dp)
+#13 LAYOUT OVERLAP « Gamme » over the touchable « Fermer la feuille » (52 x 20 dp)
+#13 LAYOUT OVERLAP « Majeure » over the touchable « Fermer la feuille » (61 x 24 dp)
+#13 LAYOUT OVERLAP « Mineure » over the touchable « Fermer la feuille » (62 x 24 dp)
+#13 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer la feuille » (68 x 24 dp)
+#13 LAYOUT OVERLAP « Penta mineure » over the touchable « Fermer la feuille » (108 x 24 dp)
+#13 LAYOUT OVERLAP « Penta majeure » over the touchable « Fermer la feuille » (108 x 24 dp)
+#13 LAYOUT OVERLAP « Blues » over the touchable « Fermer la feuille » (42 x 24 dp)
+#13 LAYOUT OVERLAP « Phrygienne » over the touchable « Fermer la feuille » (85 x 24 dp)
+#13 LAYOUT OVERLAP « Mineure harmonique » over the touchable « Fermer la feuille » (156 x 24 dp)
+#13 LAYOUT OVERLAP « Tonique » over the touchable « Fermer la feuille » (55 x 20 dp)
+#13 LAYOUT OVERLAP « Do » over the touchable « Fermer la feuille » (21 x 24 dp)
+#13 LAYOUT OVERLAP « Do♯ » over the touchable « Fermer la feuille » (29 x 24 dp)
+#13 LAYOUT OVERLAP « Ré » over the touchable « Fermer la feuille » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Mi♭ » over the touchable « Fermer la feuille » (24 x 24 dp)
+#13 LAYOUT OVERLAP « Mi » over the touchable « Fermer la feuille » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Fa » over the touchable « Fermer la feuille » (18 x 24 dp)
+#13 LAYOUT OVERLAP « Fa♯ » over the touchable « Fermer la feuille » (26 x 24 dp)
+#13 LAYOUT OVERLAP « Sol » over the touchable « Fermer la feuille » (23 x 24 dp)
+#13 LAYOUT OVERLAP « La♭ » over the touchable « Fermer la feuille » (23 x 24 dp)
+#13 LAYOUT OVERLAP « La » over the touchable « Fermer la feuille » (18 x 24 dp)
+#13 LAYOUT OVERLAP « Si♭ » over the touchable « Fermer la feuille » (19 x 24 dp)
+#13 LAYOUT OVERLAP « Si » over the touchable « Fermer la feuille » (14 x 24 dp)
+#13 LAYOUT OVERLAP « Réussi ! La couleur du morceau est choisie. » over the touchable « Fermer la feuille » (273 x 48 dp)
+#13 LAYOUT OVERLAP « Revenir au tuto » over the touchable « Fermer la feuille » (106 x 20 dp)
+#13 > touche 258 465
+#13 DOIGT tuto_scale_Minor « Mineure »
+#14 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 6c5eaa712e | project=p-61831221 tuto=dnb/Pro active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Mineure » over the touchable « Fermer la feuille » (64 x 24 dp)
+#14 > touche 65 921
+#14 DOIGT tuto_root_5 « Fa »
+#15 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE d52a889e54 | project=p-61831221 tuto=dnb/Pro active=true step=key done=3 chapters=1 playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Tonalité du morceau : Fa · Mineure » over the touchable « Fermer la feuille » (227 x 20 dp)
+#15 > touche 294 1203
+#15 DOIGT tuto_key_continue « Revenir au tuto »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 2057b808a3 | project=p-61831221 tuto=dnb/Pro active=true step=key done=3 chapters=1 playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 449 978
+#16 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE df1438b321 | project=p-61831221 tuto=dnb/Pro active=true step=ready done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 294 894
+#17 DOIGT tuto_mark «   J'ai compris »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 5ef2a3217d | project=p-61831221 tuto=dnb/Pro active=true step=kick_hear done=4 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 493 978
+#18 DOIGT tuto_next « Suivant  »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE e14d59e0a2 | project=p-61831221 tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « 1 » 3.95:1 (needs 4.5:1, 12 sp)
+#19 > touche 70 387
+#19 DOIGT step_0 « Pas 1 »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE f6bb3aaafe | project=p-61831221 tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 197 467
+#20 DOIGT step_10 « Pas 11 »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 83bee3d549 | project=p-61831221 tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 294 726
+#21 DOIGT tuto_text_more « Lire la suite »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 1d4fbc96b4 | project=p-61831221 tuto=dnb/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 294 813
+#22 DOIGT tuto_need «   Passer à 2 mesures »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE ce63213c9e | project=p-61831221 tuto=dnb/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 457 978
+#23 DOIGT tuto_next_big « Étape suivante  »
+#24 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 7bd98f37fe | project=p-61831221 tuto=dnb/Pro active=true step=kick_sound done=6 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 294 813
+#24 DOIGT tuto_mark «   J'ai compris »
+#25 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE fa7b068fde | project=p-61831221 tuto=dnb/Pro active=true step=kick_sound done=7 chapters=1,2 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CUT «  Écouter mon morceau » ellipsized (« … »)
+#25 > touche 493 975
+#25 DOIGT tuto_next_big « Chapitre suivant  »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE d1e54b9a2a | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « Caisse · Encore 4 cases en pointillé ici » 1.73:1 (needs 3.0:1, 14 sp)
+#26 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#26 > touche 325 370
+#26 DOIGT step_4 « Pas 5 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 53c1c327f2 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « Caisse · Encore 3 cases en pointillé ici » 1.73:1 (needs 3.0:1, 14 sp)
+#27 > touche 325 449
+#27 DOIGT step_12 « Pas 13 »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 63d37df1a0 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « Caisse · Encore 2 cases en pointillé ici » 1.73:1 (needs 3.0:1, 14 sp)
+#28 > touche 517 370
+#28 DOIGT step_7 « Pas 8 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE d3711907dd | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Caisse · Encore 1 case en pointillé ici » 1.73:1 (needs 3.0:1, 14 sp)
+#29 > touche 133 448
+#29 DOIGT step_9 « Pas 10 »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE d32c380821 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Caisse » 1.73:1 (needs 3.0:1, 14 sp)
+#30 > touche 410 240
+#30 DOIGT tuto_bar_go « Mesure 2 · 5 cases → »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE cc25618322 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Caisse · Encore 5 cases en pointillé ici » 2.34:1 (needs 3.0:1, 14 sp)
+#31 > touche 197 306
+#31 DOIGT step_18 « Pas 3 »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE f41a5b8409 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Caisse · Encore 4 cases en pointillé ici » 2.34:1 (needs 3.0:1, 14 sp)
+#32 > touche 325 306
+#32 DOIGT step_20 « Pas 5 »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 44ecff8a7d | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « Caisse · Encore 3 cases en pointillé ici » 2.34:1 (needs 3.0:1, 14 sp)
+#33 > touche 517 306
+#33 DOIGT step_23 « Pas 8 »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 88337aea19 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Caisse · Encore 2 cases en pointillé ici » 2.34:1 (needs 3.0:1, 14 sp)
+#34 LAYOUT CONTRAST « 4 » 3.06:1 (needs 4.5:1, 12 sp)
+#34 > touche 325 385
+#34 DOIGT step_28 « Pas 13 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE c2d988f3a2 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « Caisse · Encore 1 case en pointillé ici » 2.34:1 (needs 3.0:1, 14 sp)
+#35 > touche 453 385
+#35 DOIGT step_30 « Pas 15 »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 6d318342af | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Caisse » 2.13:1 (needs 3.0:1, 14 sp)
+#36 > appui-long 197 306
+#36 DOIGT step_18 « Pas 3 »
+#37 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8a582e0a03 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 359 204
+#37 DOIGT roll_force_2 « Doux »
+#38 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE ad88b75040 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 534 126
+#38 DOIGT roll_close
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 05c4d6992d | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > appui-long 517 306
+#39 DOIGT step_23 « Pas 8 »
+#40 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 149ed331bc | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 359 204
+#40 DOIGT roll_force_2 « Doux »
+#41 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 210d43d70d | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 534 126
+#41 DOIGT roll_close
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 46a72baeda | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > appui-long 453 385
+#42 DOIGT step_30 « Pas 15 »
+#43 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE c0af0f3d17 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 359 204
+#43 DOIGT roll_force_2 « Doux »
+#44 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 369ac0d89e | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 534 126
+#44 DOIGT roll_close
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 6651122ec5 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 294 813
+#45 DOIGT tuto_do «   Y aller »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE bebb6810f3 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « Caisse » 2.91:1 (needs 3.0:1, 14 sp)
+#46 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#46 > glisse 294 350 294 650
+#46 DOIGT rien
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 837f86fb68 | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « ? » 4.28:1 (needs 4.5:1, 12 sp)
+#47 > touche 285 345
+#47 DOIGT drum_page_0 « 1 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 8b9df7fe8b | project=p-61831221 tuto=dnb/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#48 SON Son : rien ne joue.

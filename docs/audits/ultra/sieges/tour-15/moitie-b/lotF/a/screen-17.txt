@@ -1,0 +1,106 @@
+Écran 17 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) @ 318,135
+bouton ★ « Tantangan » @ 503,135
+bouton « ? » @ 403,135
+bouton @ 123,220
+texte « loop » @ 129,207
+dessin « Pengaturan pad, pad A1 » @ 140,199
+texte « Drum » @ 109,235
+bouton @ 220,220
+texte « loop » @ 226,207
+dessin « Pengaturan pad, pad A2 » @ 237,199
+texte « Bass » @ 203,235
+bouton @ 317,220
+texte « loop » @ 323,207
+dessin « Pengaturan pad, pad A3 » @ 334,199
+texte « Stab » @ 300,235
+bouton @ 414,220
+texte « pukul » @ 419,205
+dessin « Pengaturan pad, pad A4 » @ 431,199
+texte « Impact » @ 405,235
+bouton ▶ @ 488,220
+bouton @ 123,295
+dessin « Pengaturan pad, pad A5 » @ 140,274
+texte « loop » @ 129,282
+texte « Sub drop » @ 121,310
+bouton @ 220,295
+dessin « Pengaturan pad, pad A6 » @ 237,274
+texte « loop » @ 226,282
+texte « Lagu 4 birama » @ 220,312
+bouton @ 317,295
+texte « + » @ 318,296
+bouton @ 414,295
+texte « + » @ 415,296
+bouton ▶ @ 488,295
+bouton @ 123,370
+dessin « Pengaturan pad, pad A9 » @ 140,349
+texte « pukul » @ 128,355
+texte « Laser » @ 109,385
+bouton @ 220,370
+dessin « Pengaturan pad, pad A10 » @ 237,349
+texte « pukul » @ 225,355
+texte « Build-up » @ 217,385
+bouton @ 317,370
+dessin « Pengaturan pad, pad A11 » @ 334,349
+texte « pukul » @ 322,355
+texte « Impact » @ 308,385
+bouton @ 414,370
+dessin « Pengaturan pad, pad A12 » @ 431,349
+texte « pukul » @ 419,355
+texte « Laser tiga kali » @ 414,387
+bouton ▶ @ 488,370
+bouton @ 123,445
+texte « pukul » @ 128,430
+dessin « Pengaturan pad, pad A13 » @ 140,424
+texte « Sengatan listrik » @ 123,462
+bouton @ 220,445
+texte « pukul » @ 225,430
+dessin « Pengaturan pad, pad A14 » @ 237,424
+texte « Turun » @ 207,460
+bouton @ 317,445
+texte « pukul » @ 322,430
+dessin « Pengaturan pad, pad A15 » @ 334,424
+texte « “Level up!” » @ 316,461
+bouton @ 414,445
+texte « tahan » @ 419,429
+dessin « Pengaturan pad, pad A16 » @ 431,424
+texte « Sirene » @ 403,460
+bouton ▶ @ 488,445
+icône ↶ «  Batal » @ 509,525
+texte « Pad dari paket Techno » @ 239,525
+icône ✕ @ 516,627
+bouton « ? » @ 458,627
+texte « Tantangan 2 · Ping-pong » @ 236,627
+texte « Coba sekali lagi! 1 dari 4. Sedikit terlalu lambat. » @ 294,690
+texte « Ulangi: ketukan 2 (A5), ketukan 3 (A2), ketukan 4 (A5) » @ 294,747
+bouton ★ « 1 » ★ ★ @ 76,825
+bouton ☆ « 2 » ☆ ☆ @ 163,825
+bouton ☆ « 3 » ☆ ☆ @ 250,825
+bouton ☆ « 4 » ☆ ☆ @ 337,825
+bouton ☆ « 5 » ☆ ☆ @ 424,825
+bouton ☆ « 6 » ☆ ☆ @ 511,825
+dessin « Ritme · pukulan: 4 · tepat: 1 » @ 318,903
+dessin « Tempo: 120 BPM » @ 52,903
+image ☆ ☆ ☆ @ 294,972
+bouton ↻ « Main lagi » @ 162,1047
+bouton → « Tantangan berikutnya » @ 426,1047
+bouton ■ « Stop semua » @ 66,1159
+bouton « Rekam yang aku mainkan » @ 220,1152
+bouton ⋯ « Lainnya » @ 476,1152
+bouton « ? » @ 348,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

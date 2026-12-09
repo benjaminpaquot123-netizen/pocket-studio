@@ -1,0 +1,64 @@
+Écran 47 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+image ▾ @ 0,0
+titre « PAS : CAISSE » @ 155,260
+bouton « ? » @ 247,260
+bouton « Tous les pads » @ 450,261
+texte « ◀ » @ 204,345
+bouton « 1 » @ 285,345
+bouton « 2 » [sélectionné] @ 366,345
+texte « ▶ » [désactivé] @ 447,345
+texte « Mesure » @ 79,346
+bouton « ? » @ 137,345
+bouton « Suivre » @ 99,426
+texte « Mesure 2/2 » @ 112,494
+texte « Caisse » @ 93,523
+bouton « 1 » [état « vide »] @ 70,593
+bouton [état « vide »] @ 133,593
+bouton [état « coup, force 20 % »] @ 197,594
+bouton [état « vide »] @ 261,594
+bouton « 2 » [état « coup, force 100 % »] @ 325,594
+bouton [état « vide »] @ 389,594
+bouton [état « vide »] @ 453,594
+bouton [état « coup, force 20 % »] @ 517,594
+bouton « 3 » [état « vide »] @ 70,672
+bouton [état « vide »] @ 133,672
+bouton [état « vide »] @ 197,673
+bouton [état « vide »] @ 261,673
+bouton « 4 » [état « coup, force 100 % »] @ 325,673
+bouton [état « vide »] @ 389,673
+bouton [état « coup, force 20 % »] @ 453,673
+bouton [état « vide »] @ 517,673
+bouton « Coups » [sélectionné] @ 100,758
+bouton « Roulements » @ 249,758
+bouton « Place » @ 394,758
+bouton « Hauteur » [coupé] @ 499,758
+icône (liste) « Chapitres » @ 444,879
+texte « La caisse claire Chapitre 3/17 · Étape 1/1 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « Il reste à adoucir les coups des cases 8, 10 : appui long sur chacun, puis « Doux ». Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

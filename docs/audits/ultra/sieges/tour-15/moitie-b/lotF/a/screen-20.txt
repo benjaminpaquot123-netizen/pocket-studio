@@ -1,0 +1,4 @@
+Écran 20 (588x1278)
+texte « Tantangan » @ 128,528
+texte « Aplikasi memainkan ritme pendek di pad “pukul” halaman ini: dengarkan, lalu ulangi. Kamu dapat sampai 3 bintang sesuai ketepatanmu. » @ 294,621
+texte « Oke, paham » @ 472,738

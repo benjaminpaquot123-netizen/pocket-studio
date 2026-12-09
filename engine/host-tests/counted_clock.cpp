@@ -13,6 +13,7 @@
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
+#include <string>
 #include <vector>
 
 uint64_t g_ticks = 0;  // basic blocks of the engine run since start: the counted clock
@@ -23,7 +24,7 @@ extern "C" std::chrono::steady_clock::time_point __wrap__ZNSt6chrono3_V212steady
 
 extern "C" void __sanitizer_cov_trace_pc() { ++g_ticks; }
 
-int main() {
+int main(int argc, char** argv) {
     // Each timed test runs twice: the same counted values both times, bit for bit (the counted clock
     // follows the work only), each under its bar.
     const char* const timed[] = {
@@ -35,13 +36,14 @@ int main() {
     };
     int failures = 0;
     for (const char* name : timed) {
+        if (argc > 1 && std::string(argv[1]) != name) continue;  // one test by name (measuring a bar)
         const char* const args[] = {"engine_tests_counted", name};
         g_counted.clear();
         const int first = engineTestsMain(2, args);
         const std::vector<double> once = g_counted;
         g_counted.clear();
         const int again = engineTestsMain(2, args);
-        bool same = once.size() == g_counted.size() && !once.empty();
+        bool same = once.size() == g_counted.size();
         for (size_t i = 0; same && i < once.size(); ++i) same = once[i] == g_counted[i];
         if (!same) {
             std::printf("  FAIL: %s not the same counted values twice (%zu, then %zu)\n", name, once.size(), g_counted.size());

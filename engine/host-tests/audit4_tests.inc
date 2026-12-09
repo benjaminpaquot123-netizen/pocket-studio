@@ -176,7 +176,7 @@ void testWorstCaseAtEveryBufferAndRate() {
             const moteur17::Load load = moteur17::worstCaseLive(true, true, true, false, block, rate, 10);
             std::printf("  worst case at %d Hz, %4d-frame buffers: mean %.1f %%, p99 %.1f %%, worst %.1f %% of the buffer's time\n", rate, block,
                         load.mean * 100, load.p99 * 100, load.worst * 100);
-            CHECK_COST(load.mean, 1e30);  // was < 0.25 timed
+            CHECK_COST(load.mean, 0.127420);  // the heaviest case counted; was < 0.25 timed
         }
     }
 }

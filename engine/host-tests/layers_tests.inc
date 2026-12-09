@@ -461,13 +461,13 @@ void testLayersCpuBudget() {
 #else
     // The heaviest synth on every layer: its voices' cost (6 own + 3 x 6) and 24 strips more, no more
     // (past a phone's budget: the app's CPU warning says so; a layer is meant for a sub, an attack, some air).
-    CHECK_COST(synth, 1e30);  // was < (1 + 3 kLayerVoices / 6) x 1.45 timed
+    CHECK_COST(synth, 3.242824);  // was < (1 + 3 kLayerVoices / 6) x 1.45 timed
     // The usual layers: a small share beside their track (the 808 and Plaits are light).
     // (Measured on a loaded 4-core host: 808 x1.24..1.28, mixed x1.32..1.35, Plaits x1.80..2.04, synth
     // x4.4..4.9: bounds with some room.)
-    CHECK_COST(sub808, 1e30);  // was < 1.4 timed
-    CHECK_COST(usual, 1e30);  // was < 1.6 timed
-    CHECK_COST(plaits, 1e30);  // was < 2.4 timed
+    CHECK_COST(sub808, 1.671873);  // was < 1.4 timed
+    CHECK_COST(usual, 1.627223);  // was < 1.6 timed
+    CHECK_COST(plaits, 1.525930);  // was < 2.4 timed
 #endif
 }
 

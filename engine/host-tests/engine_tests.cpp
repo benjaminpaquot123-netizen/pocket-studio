@@ -104,7 +104,9 @@ bool g_updateReferences = false;
 // same work reads the same time on every machine and under any load, and the cost bounds below are
 // judged there. In this normal build the timings are printed, indicative only.
 #if defined(PS_COUNTED_CLOCK)
-double threadSeconds() { return static_cast<double>(g_ticks) * 1e-9; }
+// One "second" is 2^30 blocks: a power of two, so every reading and every difference of two readings
+// is exact in a double, the same bits wherever the count started (1e-9 rounded differently).
+double threadSeconds() { return static_cast<double>(g_ticks) / 1073741824.0; }
 // Every counted cost, in the order measured: cost_count runs the tests twice and compares them.
 std::vector<double> g_counted;
 // A cost bound: 1.4x the count measured with GCC 13 (twice the work goes over it).
@@ -112,7 +114,7 @@ std::vector<double> g_counted;
     do {                                                                                               \
         const double counted_ = static_cast<double>(value), bar_ = 1.4 * (measured);                   \
         g_counted.push_back(counted_);                                                                 \
-        std::printf("  cost counted, %s: %.6f (bar %.6f)%s\n", #value, counted_, bar_, counted_ < bar_ ? "" : "  FAIL"); \
+        std::printf("  cost counted, %s: %.9g (bar %.9g)%s\n", #value, counted_, bar_, counted_ < bar_ ? "" : "  FAIL"); \
         CHECK(counted_ < bar_);                                                                        \
     } while (0)
 // A relation between costs (a ratio, an order), judged on the counted work.
@@ -478,7 +480,7 @@ void testRoundTripAnalysisIsFast() {
     CHECK(plainLag == delay);
     CHECK(r.confidence > 20.0);
     // The speed claim: the analysis's counted work (cost_count), not a ratio of two clock readings.
-    CHECK_COST(best, 1e30);
+    CHECK_COST(best, 3.293126);
 }
 
 // Full path through Engine::process: speaker -> simulated room (delay + noise) -> microphone.
@@ -827,7 +829,7 @@ void testFullKitCpuBudget() {
 #if defined(__SANITIZE_ADDRESS__)
     (void)load;  // sanitizer builds are several times slower: timing is meaningless there
 #else
-    CHECK_COST(load, 1e30);  // was load < 0.10 timed: leaves a large margin for a phone and for synths/effects
+    CHECK_COST(load, 0.052812);  // was load < 0.10 timed: leaves a large margin for a phone and for synths/effects
 #endif
     bool finite = true;
     float peak = 0.0f;
@@ -1080,7 +1082,7 @@ void testAcidCpuBudget() {
     const double load = seconds / (64 * 6000.0 / kRate);
     std::printf("  acid voice: %.1f %% of real time on this machine\n", load * 100.0);
 #if !defined(__SANITIZE_ADDRESS__)
-    CHECK_COST(load, 1e30);  // was load < 0.05 timed
+    CHECK_COST(load, 0.002817);  // was load < 0.05 timed
 #endif
 }
 
@@ -1319,7 +1321,7 @@ void testSynthVoiceStealingAndCpu() {
     CHECK(finite);
     CHECK(peak < 4.0f);  // a loud 8-note cluster; the engine's master soft clip tames it
 #if !defined(__SANITIZE_ADDRESS__)
-    CHECK_COST(load, 1e30);  // was load < 0.15 timed
+    CHECK_COST(load, 0.003811);  // was load < 0.15 timed
 #endif
 }
 
@@ -1526,7 +1528,7 @@ void testSynthUnison() {
     }
     std::printf("  unison 8 voices x 7 saws: %.1f %% of real time on this machine\n", best * 100.0);
 #if !defined(__SANITIZE_ADDRESS__)
-    CHECK_COST(best, 1e30);  // was best < 0.25 timed
+    CHECK_COST(best, 0.005915);  // was best < 0.25 timed
 #endif
 }
 
@@ -4878,8 +4880,8 @@ void testEightInsertsCpuWorstCase() {
     (void)project;
     (void)everything;  // sanitizer builds are several times slower: timing is meaningless there
 #else
-    CHECK_COST(project, 1e30);        // a full project, every slot taken by a heavy effect
-    CHECK_COST(everything, 1e30);     // every strip: the cost grows in step with the effects, nothing worse
+    CHECK_COST(project, 0.102871);        // a full project, every slot taken by a heavy effect
+    CHECK_COST(everything, 0.254900);     // every strip: the cost grows in step with the effects, nothing worse
 #endif
     // The engine reports its load (the app's warning): far more with heavy effects than without.
     auto loadOf = [&](bool effects) {
@@ -4896,7 +4898,7 @@ void testEightInsertsCpuWorstCase() {
     const float idle = loadOf(false), loaded = loadOf(true);
     std::printf("  engine load: %.1f %% without effects, %.1f %% with 40 heavy ones\n", idle * 100.0, loaded * 100.0);
     CHECK_COUNTED(idle > 0.0f);
-    CHECK_COST(idle, 1e30);
+    CHECK_COST(idle, 0.024847);
     CHECK_COUNTED(loaded > idle * 1.5f);  // the engine's own clock: counted under cost_count
 }
 
@@ -5481,7 +5483,7 @@ void testPlaitsVoices() {
         if (!finite || pk < 1e-3f || pk > 3.0f || load > 0.12) std::printf("  model %d: peak %.3f load %.0f %% finite %d\n", model, pk, load * 100, finite);
         CHECK(finite && pk > 1e-3f && pk < 3.0f);
 #if !defined(__SANITIZE_ADDRESS__)
-        CHECK_COST(load, 1e30);  // was load < 0.12 timed: heavy models are capped in voices: any model stays cheap here
+        CHECK_COST(load, 0.000321);  // the heaviest model counted; was load < 0.12 timed: heavy models are capped in voices: any model stays cheap here
 #endif
         plaits.allNotesOff();
         std::vector<float> flush(kRate, 0.0f);

@@ -315,3 +315,6 @@
 #56 DIALOGUE 0.3 s
 #57 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 249bd41574 | project=projet-1 no tuto
 #57 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 > fin
+#57 BENCH-VERDICT ok where=seat.fin
+#57 FIN : fin

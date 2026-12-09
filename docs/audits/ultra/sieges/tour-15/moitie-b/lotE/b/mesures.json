@@ -1,0 +1,47 @@
+{
+  "siege": "b",
+  "niveau": "3",
+  "options": {
+    "lang": "pl",
+    "device": "tablet8",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "150",
+    "mission": "exports",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 52,
+    "images": 1,
+    "gestes_premier_son": 4,
+    "gestes_premier_partage": 4,
+    "touchers_a_vide": 6,
+    "touchers_desactives": 0,
+    "retours": 2,
+    "retours_immediats": 2,
+    "ecrans": 57,
+    "ecrans_revisites": 19,
+    "defilements_sans_toucher": 2,
+    "appels_aide": 3,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 58,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.4,
+      "simule": 2.4,
+      "jvm": 19.9,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "exports",
+  "resultat": "reussie",
+  "pourquoi": "Spotify (−14,0 LUFS) : Mój-pierwszy-bit-pętla-streaming-20261209-184642.m4a; club (−9,0 LUFS) : Mój-pierwszy-bit-pętla-klub-20261209-184714.wav — Mój-pierwszy-bit-pętla-klub-20261209-184714.wav −8,2 LUFS, crête −1,2 dBTP; Mój-pierwszy-bit-pętla-streaming-20261209-184642.m4a −14,2 LUFS, crête −2,2 dBTP"
+}

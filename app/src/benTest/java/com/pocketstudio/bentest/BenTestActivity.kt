@@ -377,7 +377,9 @@ internal fun RecetteEcran(
 ) {
     val p = parties[index]
     // Lot H, H2: the robot's controls are not Benjamin's to answer: the next one is the next he judges.
-    val c = Recette.prochain(p.filterNot { RecetteRobot.automatique(it) }, notes)
+    // A robot's control it could not judge (grey, or never run) can still be answered by hand, on Benjamin's choice.
+    var aLaMain by remember(index) { mutableStateOf(false) }
+    val c = Recette.prochain(p.filterNot { RecetteRobot.automatique(it) }, notes) ?: if (aLaMain) Recette.prochain(p, notes) else null
     val auRobot = p.count { RecetteRobot.automatique(it) && it.id !in notes }
     Text("Recette · partie ${index + 1} sur ${parties.size}", style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_recette_titre"))
     if (c == null) {
@@ -387,6 +389,9 @@ internal fun RecetteEcran(
             "Partie finie pour toi : ${Recette.faits(p, notes)} sur ${p.size}. Le robot doit encore jouer ${pluriel(auRobot, "contrôle")} : « Lancer la recette par le robot » au menu.",
             color = Neon.Acid, modifier = Modifier.testTag("bentest_recette_attend_robot"),
         )
+        if (auRobot > 0) OutlinedButton(onClick = { aLaMain = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_recette_a_la_main")) {
+            Text("Les répondre moi-même")
+        }
         if (index + 1 < parties.size) Button(onClick = { ouvrir(index + 1) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_recette_suivante")) {
             Text("Commencer la partie ${index + 2}")
         }

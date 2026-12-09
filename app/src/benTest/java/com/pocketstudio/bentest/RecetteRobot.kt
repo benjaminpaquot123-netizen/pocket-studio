@@ -10,6 +10,9 @@ object RecetteRobot {
     /** The pack « Tout tester » and the recette card start. */
     const val PAQUET = "recette"
 
+    /** How the robot's answers start in the recette's logbook (a hand answer never does). */
+    const val ROBOT = "robot : "
+
     private const val PREFIXE_ID = "t10_rec_"
     private const val PLUS = "unde=tab_Plus,top_more,thumb_more"
     private const val PARTAGER = "unde=top_share,thumb_share"
@@ -29,7 +32,7 @@ object RecetteRobot {
         "SEA-65" to "studio;$PLUS;tap=plus_files;vu=my_exports;tapsi=my_exports_close",
         "LP-68" to "studio;$PLUS;tap=plus_mode;vu=mode_switch;tapsi=mode_switch_close;pasvu=mode_switch",
         "SEA-64" to "studio;$PARTAGER;vu=share_sheet;tap=share_listen;sonne;arreter;tapsi=share_close",
-        "LP-62" to "studio;$PLUS;unde=plus_Midi;vuexp=^(midi_import|import_midi)$",
+        "LP-62" to "studio;$PLUS;unde=tool_Midi;vuexp=^(midi_import|import_midi)$",
     )
 
     /** The scenario id of control [id]. */
@@ -78,9 +81,11 @@ object RecetteRobot {
 
     /**
      * Copies the robot's lights on the recette's scenarios into the recette's logbook: green = OK, red = not OK (with the
-     * reason), grey = nothing (Benjamin keeps the control). The last light of each step counts.
+     * reason), grey = nothing (Benjamin keeps the control). The last light of each step counts. [lines] are this run's
+     * only (the caller drops the older ones); an answer Benjamin gave by hand is never overwritten by the robot.
      */
     fun reporter(lines: List<Carnet.Ligne>, recette: Recette.Carnet) {
+        val deja = recette.lire()
         val dernier = LinkedHashMap<String, Pair<Feu, String>>()
         for (l in lines) {
             if (l.kind != Carnet.FEU) continue
@@ -89,10 +94,12 @@ object RecetteRobot {
             dernier[id] = feu to l.text.substringAfter(';', "")
         }
         for ((id, v) in dernier) {
+            val avant = deja[id]
+            if (avant != null && !avant.texte.startsWith(ROBOT)) continue
             val (feu, why) = v
             when (feu) {
-                Feu.VERT -> recette.noter(id, Recette.Reponse.OUI, "robot : ${why.ifBlank { "vérifié" }}")
-                Feu.ROUGE -> recette.noter(id, Recette.Reponse.NON, "robot : ${why.ifBlank { "raté" }}")
+                Feu.VERT -> recette.noter(id, Recette.Reponse.OUI, "$ROBOT${why.ifBlank { "vérifié" }}")
+                Feu.ROUGE -> recette.noter(id, Recette.Reponse.NON, "$ROBOT${why.ifBlank { "raté" }}")
                 else -> {}
             }
         }

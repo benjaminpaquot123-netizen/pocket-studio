@@ -1,6 +1,7 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -231,7 +232,8 @@ class LotHBenTestTest {
         val parties = Recette.parties()
         val p1 = parties[0]
         val notes = p1.filterNot { RecetteRobot.automatique(it) }.associate { it.id to Recette.Note(Recette.Reponse.OUI) }
-        compose.setContent { RecetteEcran(0, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) }
+        // In a column as on the menu: bare, the buttons would lie on each other and the touch land on the top one.
+        compose.setContent { Column { RecetteEcran(0, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) } }
         compose.onNodeWithTag("bentest_recette_attend_robot").assertTextContains("Le robot doit encore jouer", substring = true)
         compose.onNodeWithTag("bentest_recette_partie_finie").assertDoesNotExist()
         // Review fix: a control the robot could not judge can be answered by hand.

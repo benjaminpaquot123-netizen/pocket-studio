@@ -300,6 +300,7 @@ object Robot {
                 raisonPlantage = { since -> derniereSortie(app, since) },
             )
             Garde.installer(app, shots)
+            val debut = c.lines().size
             runCatching {
                 passage.run { e ->
                     Garde.etape(e.name, e.maxMs)
@@ -309,7 +310,7 @@ object Robot {
                 }
             }.onFailure { c.add(Carnet.NOTE, "robot", "arrêt : $it") }
             // Lot H, H2: the recette's controls the robot judged get its answer (green OK, red not OK).
-            if (which == TOUT || which == SCENARIOS) runCatching { RecetteRobot.reporter(c.lines(), recette(app)) }
+            if (which == TOUT || which == SCENARIOS) runCatching { RecetteRobot.reporter(c.lines().drop(debut), recette(app)) }
             if (bulle) runCatching { main.run { SettingsStore.update(app) { it.copy(retoursMode = true) } } }
             if (passage.finished()) bulleFile.delete()
             Garde.etape(null)

@@ -1,0 +1,110 @@
+package com.pocketstudio.bentest
+
+import androidx.compose.ui.geometry.Rect
+import com.pocketstudio.app.journey.Journey
+import com.pocketstudio.app.journey.JourneyDriver
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.File
+
+/**
+ * v26 run (107 recipes, 61 not measured): a sheet left open blocked every recipe after it (V26-01), a recipe
+ * without a measure was counted « réussi » (V26-02), and the CPU guard's cut was counted « raté » (V26-03).
+ */
+class RecettesV26Test {
+    @get:Rule
+    val tmp = TemporaryFolder()
+
+    /** A screen of [tags]; touching a close button removes it and its sheet. */
+    private class Ecran(vararg shown: String, val closes: Map<String, String>) : JourneyDriver {
+        val tags = shown.toMutableSet()
+        override fun count(tag: String, merged: Boolean) = if (tag in tags) 1 else 0
+        override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
+        override fun scrollTo(tag: String) = Unit
+        override fun click(tag: String) {
+            closes[tag]?.let { tags -= it; tags -= tag }
+        }
+        override fun idle(ms: Long) = Unit
+        override fun tags(pattern: Regex) = tags.filter { pattern.matches(it) }
+    }
+
+    /** V26-01: the sound library (from DIALOG-16), « Changer le son » (from LP-29) and the share report (SEA-57) are closed. */
+    @Test
+    fun feuillesLaisseesParV26SontFermees() {
+        val cas = mapOf("library" to "library_close", "padlive_pick" to "padlive_pick_close", "share_bilan" to "share_bilan_ok")
+        for ((feuille, bouton) in cas) {
+            val ecran = Ecran(feuille, bouton, "launch", closes = mapOf(bouton to feuille))
+            var retours = 0
+            val premiere = Remise.fermerFeuilles(Journey(ecran)) { retours++ }
+            assertEquals(feuille, premiere)
+            assertFalse("$feuille still open: ${ecran.tags}", feuille in ecran.tags)
+            assertEquals("$feuille closed by its own button, not « retour »", 0, retours)
+        }
+    }
+
+    private fun passage(carnet: Carnet, work: (Carnet) -> String) =
+        Passage(carnet, listOf(Etape("SEA-83", "recette", 60_000) { work(carnet) }), compteur = true)
+
+    private fun compteur(carnet: Carnet) = carnet.lines().filter { it.kind == Carnet.NOTE && it.text.startsWith("Test ") }.map { it.text }
+
+    /** V26-02: a recipe that measured nothing (the recipe's grey) is never « réussi ». */
+    @Test
+    fun recetteSansMesureNestJamaisReussie() {
+        val carnet = Carnet(File(tmp.root, "c.tsv"))
+        passage(carnet) { c ->
+            c.add(Carnet.FEU, "", "${Feu.GRIS.mot};« style:techno » non mesuré : pas de son")
+            c.add(Carnet.NOTE, "", "${ToutTester.NON_MESURE};« style:techno » non mesuré : pas de son")
+            "${Scenarios.NON_MESURE} : « style:techno » non mesuré : pas de son"
+        }.run()
+        assertEquals(listOf("Test 1 sur 1 : ${Scenarios.NON_MESURE}"), compteur(carnet))
+    }
+
+    /** V26-02: a grey light alone (no « non mesuré » text) is no success either; a measured green stays « réussi ». */
+    @Test
+    fun feuGrisSeulNestPasReussiEtVertReste() {
+        val gris = Carnet(File(tmp.root, "g.tsv"))
+        passage(gris) { c -> c.add(Carnet.FEU, "", "${Feu.GRIS.mot};rien lu"); "fait" }.run()
+        assertEquals(listOf("Test 1 sur 1 : ${Scenarios.NON_MESURE}"), compteur(gris))
+        val vert = Carnet(File(tmp.root, "v.tsv"))
+        passage(vert) { c -> c.add(Carnet.FEU, "", "${Feu.VERT.mot};pire bloc vrai 12 %"); "fait" }.run()
+        assertEquals(listOf("Test 1 sur 1 : réussi"), compteur(vert))
+    }
+
+    /** V26-03: the CPU guard's cut (« pire bloc vrai 92 % » on Structure) has its own line and is never « raté ». */
+    @Test
+    fun coupureDeLaGardeSurSaPropreLigne() {
+        val carnet = Carnet(File(tmp.root, "c.tsv"))
+        val why = "« style:techno » : pire bloc vrai 92 %"
+        val p = passage(carnet) { c ->
+            c.add(Carnet.FEU, "", "${Feu.ORANGE.mot};pire bloc vrai 92 %")
+            c.add(Carnet.FEU, "", "${Feu.ROUGE.mot};$why [écran : tab_Structure]")
+            throw IllegalStateException(why)
+        }
+        p.run()
+        val lines = carnet.lines()
+        assertTrue(lines.toString(), lines.any { it.kind == Carnet.NOTE && it.text == "${Feux.GARDE} : $why" })
+        assertEquals(listOf("Test 1 sur 1 : ${Feux.GARDE}"), compteur(carnet))
+        assertFalse(lines.toString(), lines.any { it.kind == Carnet.ECHEC })
+        assertNotEquals(Feu.ROUGE, Rapport.feux(lines, p.etapes)["SEA-83"])
+        assertEquals(0, Rapport.bilan(lines, p.etapes).ratees)
+    }
+
+    /** V26-03: a real dropout stays the app's red, guard or not. */
+    @Test
+    fun unVraiDecrochageResteRate() {
+        val carnet = Carnet(File(tmp.root, "c.tsv"))
+        val why = "« style:techno » : 3 décrochages, pire bloc vrai 92 %"
+        val p = passage(carnet) { c ->
+            c.add(Carnet.FEU, "", "${Feu.ROUGE.mot};$why")
+            throw IllegalStateException(why)
+        }
+        p.run()
+        assertEquals(listOf("Test 1 sur 1 : raté"), compteur(carnet))
+        assertEquals(1, Rapport.bilan(carnet.lines(), p.etapes).ratees)
+    }
+}

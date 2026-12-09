@@ -15,6 +15,9 @@ enum class Feu(val mot: String) {
 
 /** The plan's thresholds (starting values, set again after the first full run). */
 object Feux {
+    /** V26-03: what the logbook calls a recipe cut by the CPU guard (its own line, never « raté »). */
+    const val GARDE = "coupé par la garde"
+
     fun decrochages(n: Int): Feu = when {
         n <= 0 -> Feu.VERT
         n <= 2 -> Feu.ORANGE

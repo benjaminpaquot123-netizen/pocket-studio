@@ -238,6 +238,8 @@ class ScenariosTour10(
                         // doing (a stray touch), grey, and the project noted at « memoprojet » is put back.
                         else if (voulu && arg == REMISE) {
                             val remis = instantane0?.let { s -> runCatching { remettre(s) }.getOrDefault(false) } == true
+                            // A recipe that pressed undo checks the undo itself: a project not back is the app's fault.
+                            if (recette.contains(";unde=")) throw Rouge("l'annulation ne remet pas le projet comme avant${if (remis) " (remis par le robot)" else ""}")
                             throw Gris("le projet n'est pas revenu comme avant${if (remis) " : il est remis" else " et ne peut pas être remis ici"}")
                         } else throw Rouge(if (voulu) "le projet a changé : ${projet().toString().take(160)}" else "le projet n'a pas changé")
                     }

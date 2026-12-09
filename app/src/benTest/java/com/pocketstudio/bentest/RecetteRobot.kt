@@ -183,7 +183,12 @@ object RecetteRobot {
         Regex("@(\\d+)$").find(arg)?.let { return it.groupValues[1].toLong() }
         return when (nom) {
             "pause", "charge", "tampon" -> arg.toLongOrNull() ?: defaut
-            "studio", "choix", "simple" -> 3 * toucher
+            "studio", "choix" -> 3 * toucher
+            // The studio, then three waits of a touch (« top_mode », the Simple card, its tab).
+            "simple" -> 3 * toucher + 3 * defaut
+            // Each ▶ of [EssaiEclair.PLAY] waits for the transport, then the sound gets as long again.
+            "jouer" -> (EssaiEclair.PLAY.size + 1) * DEMARRAGE_MS
+            "arreter" -> 5_000
             "tap", "unde", "long" -> toucher
             "tapsi" -> ScenariosTour10.TAPSI_MS + toucher
             "retour" -> ScenariosTour10.PAUSE_MS
@@ -195,6 +200,9 @@ object RecetteRobot {
             else -> defaut
         }
     }
+
+    /** [EssaiEclair]'s wait for the engine to start playing. */
+    private const val DEMARRAGE_MS = 10_000L
 
     /** A gesture of [Scenarios] played inside a recipe (« scen=… », a pad of « cretes=… »). */
     private const val SCEN_MS = 60_000L

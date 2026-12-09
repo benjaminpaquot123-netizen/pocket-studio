@@ -99,8 +99,11 @@ class V19BenTestTest {
 
     @Test
     fun everyScreenTagARecipeTouchesOrLooksForIsInTodaysApp() {
-        val ops = setOf("tap", "tapsi", "unde", "vu", "pasvu", "memo", "change", "egal")
+        val ops = setOf("tap", "tapsi", "unde", "vu", "pasvu", "memo", "change", "egal", "long", "pos", "fixe", "coche", "pascoche")
+        // « texte=tag~words », « saisir=tag~value », « grissi=tag~words »: the tag is before the « ~ ».
+        val withText = setOf("texte", "saisir", "grissi")
         val named = scenarios.flatMap { s -> recipeOps(s).filter { it.first in ops }.flatMap { (_, a) -> a.split(',').map { s.id to it.replace(Regex("@\\d+$"), "") } } } +
+            scenarios.flatMap { s -> recipeOps(s).filter { it.first in withText }.map { s.id to it.second.substringBefore('~').replace(Regex("@\\d+$"), "") } } +
             scenarios.flatMap { s -> recipeOps(s).filter { it.first == "vuexp" || it.first == "pasvuexp" }.map { s.id to it.second.removePrefix("^") }.filter { (_, t) -> Regex("^[a-z][A-Za-z0-9_]*_$").matches(t) } }
         assertTrue("the recipes name tags", named.size > 100)
         val gone = named.filter { !inApp(it.second) }.distinct()

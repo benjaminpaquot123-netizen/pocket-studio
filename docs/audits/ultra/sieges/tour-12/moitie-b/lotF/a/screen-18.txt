@@ -1,0 +1,104 @@
+Écran 18 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) @ 318,135
+bouton ★ « Tantangan » @ 503,135
+bouton « ? » @ 403,135
+bouton @ 77,267
+dessin « Pengaturan pad, pad A1 » @ 100,214
+texte « loop » @ 98,207
+texte « Loop kick » @ 77,325
+bouton @ 205,267
+dessin « Pengaturan pad, pad A2 » @ 228,214
+texte « pukul » @ 221,207
+texte « Clap » @ 179,325
+bouton @ 333,267
+dessin « Pengaturan pad, pad A3 » @ 356,214
+texte « loop » @ 354,207
+texte « Loop Acid 303 » @ 333,310
+bouton @ 461,267
+dessin « Pengaturan pad, pad A4 » @ 484,214
+texte « loop » @ 482,207
+texte « Loop bass » @ 461,310
+bouton ▶ @ 550,267
+bouton @ 77,436
+dessin « Pengaturan pad, pad A5 » @ 100,383
+texte « pukul » @ 93,376
+texte « Klakson » @ 69,494
+bouton @ 205,436
+dessin « Pengaturan pad, pad A6 » @ 228,383
+texte « pukul » @ 221,376
+texte « Laser » @ 185,494
+bouton @ 333,436
+dessin « Pengaturan pad, pad A7 » @ 356,383
+texte « pukul » @ 349,376
+texte « Sirene » @ 318,494
+bouton @ 461,436
+dessin « Pengaturan pad, pad A8 » @ 484,383
+texte « pukul » @ 477,376
+texte « Teriakan “Go go go!” » @ 461,464
+bouton ▶ @ 550,436
+bouton @ 77,605
+dessin « Pengaturan pad, pad A9 » @ 100,552
+texte « pukul » @ 93,545
+texte « Kick » @ 51,663
+bouton @ 205,605
+dessin « Pengaturan pad, pad A10 » @ 228,552
+texte « pukul » @ 221,545
+texte « Snare » @ 186,663
+bouton @ 333,605
+dessin « Pengaturan pad, pad A11 » @ 356,552
+texte « pukul » @ 349,545
+texte « Hi-hat » @ 316,663
+bouton @ 461,605
+dessin « Pengaturan pad, pad A12 » @ 484,552
+texte « pukul » @ 477,545
+texte « Hi-hat terbuka » @ 461,648
+bouton ▶ @ 550,605
+bouton @ 77,774
+dessin « Pengaturan pad, pad A13 » @ 100,721
+texte « pukul » @ 93,714
+texte « Build-up » @ 72,832
+bouton @ 205,774
+dessin « Pengaturan pad, pad A14 » @ 228,721
+texte « pukul » @ 221,714
+texte « Impact » @ 191,832
+bouton @ 333,774
+dessin « Pengaturan pad, pad A15 » @ 356,721
+texte « pukul » @ 349,714
+texte « Turun » @ 314,832
+bouton @ 461,774
+dessin « Pengaturan pad, pad A16 » @ 484,721
+texte « pukul » @ 477,714
+texte « “Go!” » @ 441,832
+bouton ▶ @ 550,774
+bouton « ? » @ 138,974
+texte « EFEK LIVE » @ 67,974
+texte « Tekan dan tahan » @ 490,974
+bouton @ 106,1053
+texte « Filter » @ 106,1042
+texte « rendah ↔ tinggi » @ 106,1068
+bouton @ 294,1053
+texte « Echo » @ 294,1041
+texte « saat keluar » @ 294,1068
+bouton @ 482,1053
+texte « Roll » @ 482,1041
+texte « 1/16 » @ 482,1068
+bouton ■ « Stop semua » @ 66,1159
+bouton « Rekam yang aku mainkan » @ 220,1152
+bouton ⋯ « Lainnya » @ 476,1152
+bouton « ? » @ 348,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

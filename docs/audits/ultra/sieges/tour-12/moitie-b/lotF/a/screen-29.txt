@@ -1,0 +1,97 @@
+Écran 29 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) @ 318,135
+bouton ★ « Tantangan » @ 503,135
+bouton « ? » @ 403,135
+bouton @ 209,199
+texte « Drum » @ 209,196
+dessin « Pengaturan pad, pad A1 » @ 214,192
+bouton @ 249,199
+texte « Bass » @ 249,196
+dessin « Pengaturan pad, pad A2 » @ 254,192
+bouton @ 289,199
+texte « Stab » @ 289,196
+dessin « Pengaturan pad, pad A3 » @ 294,192
+bouton @ 329,199
+texte « Impact » @ 329,196
+dessin « Pengaturan pad, pad A4 » @ 334,192
+bouton ▶ @ 374,199
+bouton @ 209,232
+texte « Sub drop » @ 209,229
+dessin « Pengaturan pad, pad A5 » @ 214,225
+bouton @ 249,232
+texte « Lagu 4 birama » @ 249,229
+dessin « Pengaturan pad, pad A6 » @ 254,225
+bouton @ 289,232
+texte « + » @ 289,232
+bouton @ 329,232
+texte « + » @ 329,232
+bouton ▶ @ 374,232
+bouton @ 209,265
+texte « Laser » @ 209,262
+dessin « Pengaturan pad, pad A9 » @ 214,258
+bouton @ 249,265
+texte « Build-up » @ 249,262
+dessin « Pengaturan pad, pad A10 » @ 254,258
+bouton @ 289,265
+texte « Impact » @ 289,262
+dessin « Pengaturan pad, pad A11 » @ 294,258
+bouton @ 329,265
+texte « Laser tiga kali » @ 329,262
+dessin « Pengaturan pad, pad A12 » @ 334,258
+bouton ▶ @ 374,265
+bouton @ 209,298
+texte « Sengatan listrik » @ 209,295
+dessin « Pengaturan pad, pad A13 » @ 214,291
+bouton @ 249,298
+texte « Turun » @ 249,295
+dessin « Pengaturan pad, pad A14 » @ 254,291
+bouton @ 289,298
+texte « “Level up!” » @ 289,295
+dessin « Pengaturan pad, pad A15 » @ 294,291
+bouton @ 329,298
+texte « Sirene » @ 329,295
+dessin « Pengaturan pad, pad A16 » @ 334,291
+bouton ▶ @ 374,298
+icône ↶ «  Batal » @ 509,357
+texte « Pad dari paket Techno » @ 239,357
+icône ✕ @ 516,459
+texte « Tantangan 2 · Ping-pong » @ 236,459
+bouton « ? » @ 458,459
+texte « Coba sekali lagi! 1 dari 4. Sedikit terlalu lambat. » @ 294,522
+texte « Ulangi: ketukan 2 (A9), ketukan 3 (A4), ketukan 4 (A9) » @ 294,579
+bouton ★ « 1 » ★ ★ @ 76,657
+bouton ☆ « 2 » ☆ ☆ @ 163,657
+bouton ☆ « 3 » ☆ ☆ @ 250,657
+bouton ☆ « 4 » ☆ ☆ @ 337,657
+bouton ☆ « 5 » ☆ ☆ @ 424,657
+bouton ☆ « 6 » ☆ ☆ @ 511,657
+dessin « Tempo: 120 BPM » @ 52,735
+dessin « Ritme · pukulan: 4 · tepat: 1 » @ 318,735
+image ☆ ☆ ☆ @ 294,804
+bouton ↻ « Main lagi » @ 162,879
+bouton → « Tantangan berikutnya » @ 426,879
+bouton ↶ « Urungkan » @ 107,981
+bouton (quatre carrés) « Blok » @ 294,981
+bouton (curseurs) « Efek » @ 481,981
+bouton (cotillons) « Pad besar » @ 140,1062
+bouton (trois points reliés) « Bagikan » @ 395,1062
+bouton « ? » @ 548,1062
+bouton ■ « Stop semua » @ 66,1159
+bouton « Rekam yang aku mainkan » @ 260,1152
+bouton ⌃ « Tutup » @ 488,1152
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

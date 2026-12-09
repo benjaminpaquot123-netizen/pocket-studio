@@ -1,0 +1,29 @@
+Écran 38 (588x1278)
+icône ✕ @ 534,126
+texte « Coup 3 » @ 258,126
+texte « Force » @ 47,204
+bouton « Fort » [sélectionné] @ 133,204
+bouton « Moyen » @ 243,204
+bouton « Doux » @ 359,204
+texte « Décalage du coup 3 » @ 261,261
+texte « +0 ms » @ 537,261
+curseur [état « +0 ms », à 50 %, poignée @ 294,318] @ 294,318
+bouton « ×1 » [sélectionné] @ 177,396
+bouton « ×2 » @ 258,396
+bouton « ×3 » @ 341,396
+bouton « ×4 » @ 425,396
+bouton « ×6 » @ 508,396
+texte « Roulement » @ 73,396
+bouton « ×8 » @ 56,468
+texte « Triolet » @ 51,525
+bouton « 3 sur 2 cases » @ 111,582
+bouton « 6 sur le temps » @ 306,582
+bouton « ↗ Montant » [désactivé] @ 96,660
+bouton « Égal » [désactivé, sélectionné] @ 227,660
+bouton « ↘ Descendant » [désactivé] @ 376,660
+texte « Tout le temps en ×2 (rafale de 1/32) » @ 217,738
+texte « Chance de jouer » @ 102,816
+bouton « 100 % » [sélectionné] @ 254,816
+bouton « 75 % » @ 367,816
+bouton « 50 % » @ 475,816
+bouton « 25 % » @ 69,888

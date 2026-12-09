@@ -1,0 +1,584 @@
+#0 SIEGE lang=id device=phone font=100 mode=pro theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=7.0 simule_s=2.4 jvm_s=15.3 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 296ca70b89 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 1110
+#1 DOIGT rien
+#2 ROUTE launch | MODE pro | EMPREINTE 296ca70b89 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 900 294 400
+#2 DOIGT launch_remix « Remix »
+#3 ROUTE launch | MODE pro | EMPREINTE 4f443dcbcb | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 701
+#3 DOIGT launch_challenges « Tantangan: dengarkan ritme, mainkan lagi »
+#4 ROUTE padlive | MODE pro | EMPREINTE 3038488701 | project=p-e868cb13 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « A » over « 124 » (11 x 16 dp)
+#4 LAYOUT OVERLAP « A » over « BPM » (11 x 4 dp)
+#4 LAYOUT OVERLAP « 124 » over « A » (12 x 8 dp)
+#4 LAYOUT OVERLAP « 124 » over the touchable « Halaman A · kosong » (32 x 18 dp)
+#4 LAYOUT OVERLAP « ? » over the touchable « Tantangan: ulangi ritme ini » (9 x 24 dp)
+#4 LAYOUT OVERLAP « 124 » over the touchable « Bagian sekarang: A. Sentuh untuk ganti b » (37 x 24 dp)
+#4 LAYOUT OVERLAP « BPM » over the touchable « Bagian sekarang: A. Sentuh untuk ganti b » (29 x 12 dp)
+#4 LAYOUT OVERLAP « REC » over the touchable « Putar bagian ini Putar bagian ini » (26 x 16 dp)
+#4 LAYOUT OVERLAP « A » over the touchable « Tempo: 124 BPM Ubah tempo » (12 x 22 dp)
+#4 LAYOUT OVERLAP « B » over the touchable « Tempo: 124 BPM Ubah tempo » (11 x 22 dp)
+#4 LAYOUT OVERLAP « Tantangan » over the touchable « Beri label layar » (31 x 7 dp)
+#4 LAYOUT OVERLAP « + » over the touchable « Hitungan masuk: 1 birama » (17 x 32 dp)
+#4 LAYOUT OVERLAP « Menyiapkan pad siap main… » over the touchable « Step 1 Tambah atau hapus kosong » (38 x 6 dp)
+#4 LAYOUT OVERLAP « Menyiapkan pad siap main… » over the touchable « Step 2 Tambah atau hapus kosong » (38 x 6 dp)
+#4 LAYOUT OVERLAP « Menyiapkan pad siap main… » over the touchable « Step 3 Tambah atau hapus kosong » (39 x 6 dp)
+#4 LAYOUT OVERLAP « Menyiapkan pad siap main… » over the touchable « Step 4 Tambah atau hapus kosong » (39 x 6 dp)
+#4 LAYOUT OVERLAP « Menyiapkan pad siap main… » over the touchable « Step 5 Tambah atau hapus kosong » (3 x 6 dp)
+#4 LAYOUT OVERLAP « Tantangan » over the touchable « Buka Panduan diciutkan » (72 x 20 dp)
+#4 LAYOUT OVERLAP « ? » over the touchable « Buka Panduan diciutkan » (7 x 15 dp)
+#4 LAYOUT OVERLAP « Pad tantangan sedang disiapkan… » over the touchable « Urungkan » (53 x 20 dp)
+#4 LAYOUT OVERLAP « Pad tantangan sedang disiapkan… » over the touchable « Ulangi » (56 x 20 dp)
+#4 LAYOUT OVERLAP « Pad tantangan sedang disiapkan… » over the touchable « Putar lagu Putar lagu » (56 x 20 dp)
+#4 LAYOUT OVERLAP « Pad tantangan sedang disiapkan… » over the touchable « Tempo: 124 BPM Ubah tempo » (15 x 20 dp)
+#4 LAYOUT CONTRAST « 124 » 2.13:1 (needs 3.0:1, 16 sp)
+#4 LAYOUT CONTRAST « Lainnya » 2.06:1 (needs 4.5:1, 13 sp)
+#4 > attends 5
+#5 ROUTE padlive | MODE pro | EMPREINTE 248bc795bb | project=p-e868cb13 no tuto
+#5 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#5 LAYOUT OVERLAP « Kick » over « pukul » (27 x 9 dp)
+#5 LAYOUT OVERLAP « Snare » over « pukul » (28 x 9 dp)
+#5 LAYOUT OVERLAP « Clap » over « pukul » (27 x 14 dp)
+#5 LAYOUT OVERLAP « Hi-hat » over « pukul » (35 x 14 dp)
+#5 LAYOUT OVERLAP « Hi-hat terbuka » over « pukul » (34 x 16 dp)
+#5 LAYOUT OVERLAP « 124 » over « Giliranku! » (19 x 19 dp)
+#5 LAYOUT OVERLAP « Kick » over the touchable « Klakson, pukul, siap, pad A5 » (31 x 17 dp)
+#5 LAYOUT OVERLAP « Kick » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (29 x 9 dp)
+#5 LAYOUT OVERLAP « Snare » over the touchable « Sirene, pukul, siap, pad A7 » (38 x 17 dp)
+#5 LAYOUT OVERLAP « Snare » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (38 x 9 dp)
+#5 LAYOUT OVERLAP « Clap » over the touchable « Kick, pukul, siap, pad A9 » (32 x 17 dp)
+#5 LAYOUT OVERLAP « Clap » over the touchable « Pengaturan pad, pad A9 Pengaturan pad » (29 x 17 dp)
+#5 LAYOUT OVERLAP « Hi-hat » over the touchable « Snare, pukul, siap, pad A10 » (44 x 17 dp)
+#5 LAYOUT OVERLAP « Hi-hat » over the touchable « Pengaturan pad, pad A10 Pengaturan pad » (43 x 17 dp)
+#5 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Hi-hat, pukul, siap, pad A11 » (44 x 26 dp)
+#5 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (44 x 19 dp)
+#5 LAYOUT OVERLAP « 124 » over the touchable « Halaman A » (32 x 18 dp)
+#5 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A1 Pengaturan pad » (28 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A2 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A3 Pengaturan pad » (28 x 15 dp)
+#5 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A4 Pengaturan pad » (28 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A6 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A8 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A9 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A10 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A12 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A13 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A14 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A15 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A16 Pengaturan pad » (35 x 15 dp)
+#5 LAYOUT OVERLAP « Dengarkan ritmenya, lalu mainkan lagi di pad. » over the touchable « Hitungan masuk: 1 birama » (58 x 6 dp)
+#5 LAYOUT OVERLAP « Dengar » over the touchable « Ulangi » (50 x 20 dp)
+#5 LAYOUT OVERLAP « Giliranku! » over the touchable « Tempo: 124 BPM Ubah tempo » (37 x 20 dp)
+#5 LAYOUT OVERLAP « Giliranku! » over the touchable « Bagikan laguku » (13 x 20 dp)
+#5 LAYOUT CONTRAST « Kick » 3.68:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « ? » 1.28:1 (needs 4.5:1, 12 sp)
+#5 LAYOUT TARGET « Pengaturan pad, pad A1 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A2 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A3 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A4 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A5 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A6 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A7 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A8 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A9 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A10 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A11 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A12 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 47 x 19 dp (touch 48 x 48)
+#5 > touche 162 1047
+#5 DOIGT padlive_challenge_listen « Dengar »
+#6 ROUTE padlive | MODE pro | EMPREINTE b2d5a160de | project=p-e868cb13 no tuto
+#6 SON Son : l'exemple du tuto joue (encore 2 s) ; défi « Boum boum » (exemple en cours) : pulsation ~120 BPM.
+#6 LAYOUT OVERLAP « Dengarkan baik-baik… lihat pad yang menyala. » over the touchable « Hitungan masuk: 1 birama » (58 x 6 dp)
+#6 LAYOUT OVERLAP « Giliranku! » over the touchable « Putar lagu Putar lagu » (46 x 20 dp)
+#6 LAYOUT OVERLAP « Giliranku! » over the touchable « Tempo: 124 BPM Ubah tempo » (5 x 20 dp)
+#6 > attends 3
+#7 ROUTE padlive | MODE pro | EMPREINTE c67a489fa4 | project=p-e868cb13 no tuto
+#7 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#7 LAYOUT OVERLAP « 124 » over « Selesai » (11 x 19 dp)
+#7 LAYOUT OVERLAP « Dengar lagi » over the touchable « Ulangi » (56 x 20 dp)
+#7 LAYOUT OVERLAP « Selesai » over the touchable « Tempo: 124 BPM Ubah tempo » (29 x 20 dp)
+#7 LAYOUT OVERLAP « Selesai » over the touchable « Bagikan laguku » (5 x 20 dp)
+#7 > touche 426 1047
+#7 DOIGT désactivé padlive_challenge_finish « Selesai »
+#8 ROUTE padlive | MODE pro | EMPREINTE c67a489fa4 | project=p-e868cb13 no tuto
+#8 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#8 > tape 205 235 4 500
+#8 DOIGT padlive_pad_1 « Clap, pukul, siap, pad A2, ketuk sekaran »
+#9 ROUTE padlive | MODE pro | EMPREINTE 6c5344852a | project=p-e868cb13 no tuto
+#9 SON Son : défi « Boum boum » : pulsation ~120 BPM ; le pad live 2 (« Clap ») a joué 4 fois.
+#9 LAYOUT CUT « Tantangan berikutnya » ellipsized (« … »)
+#9 LAYOUT OVERLAP « Kick » over « pukul » (27 x 16 dp)
+#9 LAYOUT OVERLAP « Snare » over « pukul » (28 x 16 dp)
+#9 LAYOUT OVERLAP « Hi-hat terbuka » over « Sirene » (18 x 8 dp)
+#9 LAYOUT OVERLAP « Hi-hat terbuka » over « pukul » (34 x 9 dp)
+#9 LAYOUT OVERLAP « 124 » over « Tantangan berikutnya » (27 x 19 dp)
+#9 LAYOUT OVERLAP « Kick » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (29 x 17 dp)
+#9 LAYOUT OVERLAP « Snare » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (38 x 17 dp)
+#9 LAYOUT OVERLAP « Clap » over the touchable « Klakson, pukul, siap, pad A5 » (32 x 4 dp)
+#9 LAYOUT OVERLAP « Clap » over the touchable « Kick, pukul, siap, pad A9 » (32 x 5 dp)
+#9 LAYOUT OVERLAP « Clap » over the touchable « Pengaturan pad, pad A9 Pengaturan pad » (29 x 5 dp)
+#9 LAYOUT OVERLAP « Hi-hat » over the touchable « Laser, pukul, siap, pad A6 » (44 x 4 dp)
+#9 LAYOUT OVERLAP « Hi-hat » over the touchable « Snare, pukul, siap, pad A10 » (44 x 5 dp)
+#9 LAYOUT OVERLAP « Hi-hat » over the touchable « Pengaturan pad, pad A10 Pengaturan pad » (43 x 5 dp)
+#9 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Sirene, pukul, siap, pad A7 » (44 x 12 dp)
+#9 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Hi-hat, pukul, siap, pad A11 » (44 x 13 dp)
+#9 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (44 x 13 dp)
+#9 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A1 Pengaturan pad » (28 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A2 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A3 Pengaturan pad » (28 x 16 dp)
+#9 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A4 Pengaturan pad » (28 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A6 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A8 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A9 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A10 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A12 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A13 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A14 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A15 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A16 Pengaturan pad » (35 x 16 dp)
+#9 LAYOUT OVERLAP « Main lagi » over the touchable « Ulangi » (56 x 20 dp)
+#9 LAYOUT OVERLAP « Tantangan berikutnya » over the touchable « Tempo: 124 BPM Ubah tempo » (64 x 20 dp)
+#9 LAYOUT OVERLAP « Tantangan berikutnya » over the touchable « Bagikan laguku » (35 x 20 dp)
+#9 LAYOUT TARGET « Pengaturan pad, pad A1 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A2 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A3 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A4 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A5 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A6 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A7 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A8 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A9 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A10 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A11 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A12 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 47 x 22 dp (touch 48 x 48)
+#9 > touche 426 1047
+#9 DOIGT padlive_challenge_next « Tantangan berikutnya »
+#10 ROUTE padlive | MODE pro | EMPREINTE 0a7f0a4a23 | project=p-e868cb13 no tuto
+#10 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#10 > touche 162 1047
+#10 DOIGT padlive_challenge_listen « Dengar »
+#11 ROUTE padlive | MODE pro | EMPREINTE 90583ff9e8 | project=p-e868cb13 no tuto
+#11 SON Son : l'exemple du tuto joue (encore 2 s) ; défi « Ping-pong » (exemple en cours) : pulsation ~120 BPM.
+#11 > attends 1
+#12 ROUTE padlive | MODE pro | EMPREINTE a9ea452b0d | project=p-e868cb13 no tuto
+#12 SON Son : l'exemple du tuto joue (encore 1 s) ; défi « Ping-pong » (exemple en cours) : pulsation ~120 BPM.
+#12 > attends 2
+#13 ROUTE padlive | MODE pro | EMPREINTE a211e5f985 | project=p-e868cb13 no tuto
+#13 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#13 > touche 205 235
+#13 DOIGT padlive_pad_1 « Clap, pukul, siap, pad A2, ketuk sekaran »
+#14 ROUTE padlive | MODE pro | EMPREINTE ef2684ba8b | project=p-e868cb13 no tuto
+#14 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 2 (« Clap ») a joué une fois.
+#14 LAYOUT OVERLAP « Kick » over the touchable « Klakson, pukul, siap, pad A5, ketuk seka » (31 x 17 dp)
+#14 > touche 77 339
+#14 DOIGT padlive_pad_4 « Klakson, pukul, siap, pad A5, ketuk seka »
+#15 ROUTE padlive | MODE pro | EMPREINTE 9ba6039730 | project=p-e868cb13 no tuto
+#15 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 5 (« Klaxon ») a joué une fois.
+#15 > touche 205 235
+#15 DOIGT padlive_pad_1 « Clap, pukul, siap, pad A2, ketuk sekaran »
+#16 ROUTE padlive | MODE pro | EMPREINTE 05fc287a52 | project=p-e868cb13 no tuto
+#16 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 2 (« Clap ») a joué une fois.
+#16 > touche 77 339
+#16 DOIGT padlive_pad_4 « Klakson, pukul, siap, pad A5, ketuk seka »
+#17 ROUTE padlive | MODE pro | EMPREINTE e95e7415e5 | project=p-e868cb13 no tuto
+#17 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 5 (« Klaxon ») a joué une fois.
+#17 LAYOUT OVERLAP « Kick » over « pukul » (25 x 4 dp)
+#17 LAYOUT OVERLAP « Snare » over « pukul » (26 x 4 dp)
+#17 LAYOUT OVERLAP « Clap » over « pukul » (25 x 8 dp)
+#17 LAYOUT OVERLAP « Hi-hat » over « pukul » (35 x 8 dp)
+#17 LAYOUT OVERLAP « Hi-hat terbuka » over « pukul » (32 x 16 dp)
+#17 LAYOUT OVERLAP « Hi-hat terbuka » over « Hi-hat » (16 x 5 dp)
+#17 LAYOUT OVERLAP « Snare » over the touchable « Sirene, pukul, siap, pad A7 » (36 x 17 dp)
+#17 LAYOUT OVERLAP « Clap » over the touchable « Pengaturan pad, pad A9 Pengaturan pad » (25 x 6 dp)
+#17 LAYOUT OVERLAP « Hi-hat » over the touchable « Pengaturan pad, pad A10 Pengaturan pad » (42 x 6 dp)
+#17 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Hi-hat, pukul, siap, pad A11 » (42 x 33 dp)
+#17 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (42 x 14 dp)
+#17 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A1 Pengaturan pad » (28 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A2 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A3 Pengaturan pad » (28 x 14 dp)
+#17 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A4 Pengaturan pad » (28 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A6 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A8 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A9 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A10 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A12 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A13 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A14 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A15 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A16 Pengaturan pad » (35 x 14 dp)
+#17 LAYOUT OVERLAP « Ulangi: ketukan 2 (A5), ketukan 3 (A2), ketukan 4 (A5) » over the touchable « Hitungan masuk: 1 birama » (58 x 34 dp)
+#17 LAYOUT CONTRAST « Kick » 2.74:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « Snare » 3.74:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « Hi-hat » 3.73:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT CONTRAST « Ulangi: ketukan 2 (A5), ketukan 3 (A2), ketukan 4 (A5) » 3.42:1 (needs 4.5:1, 14 sp)
+#17 LAYOUT TARGET « Pengaturan pad, pad A1 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A2 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A3 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A4 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A5 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A6 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A7 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A8 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A9 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A10 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A11 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A12 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 45 x 18 dp (touch 48 x 48)
+#17 > touche 516 627
+#17 DOIGT padlive_challenge_close
+#18 ROUTE padlive | MODE pro | EMPREINTE d6547b18c0 | project=p-e868cb13 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « Kick » over « Loop kick » (31 x 16 dp)
+#18 LAYOUT OVERLAP « Snare » over « Loop Acid 303 » (29 x 17 dp)
+#18 LAYOUT OVERLAP « 124 » over « Roll » (9 x 15 dp)
+#18 LAYOUT OVERLAP « 124 » over « 1/16 » (9 x 9 dp)
+#18 LAYOUT OVERLAP « Kick » over the touchable « Loop kick, loop, siap, pad A1 » (31 x 17 dp)
+#18 LAYOUT OVERLAP « Snare » over the touchable « Loop Acid 303, loop, siap, pad A3 » (38 x 17 dp)
+#18 LAYOUT OVERLAP « Clap » over the touchable « Klakson, pukul, siap, pad A5 » (32 x 17 dp)
+#18 LAYOUT OVERLAP « Clap » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (29 x 6 dp)
+#18 LAYOUT OVERLAP « Hi-hat » over the touchable « Laser, pukul, siap, pad A6 » (44 x 17 dp)
+#18 LAYOUT OVERLAP « Hi-hat » over the touchable « Pengaturan pad, pad A6 Pengaturan pad » (43 x 6 dp)
+#18 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Sirene, pukul, siap, pad A7 » (44 x 33 dp)
+#18 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (44 x 14 dp)
+#18 LAYOUT OVERLAP « 124 » over the touchable « Roll · 1/16 » (19 x 24 dp)
+#18 LAYOUT OVERLAP « EFEK LIVE » over the touchable « Buka Panduan diciutkan » (65 x 18 dp)
+#18 LAYOUT OVERLAP « Tekan dan tahan » over the touchable « Buka Panduan diciutkan » (106 x 18 dp)
+#18 LAYOUT OVERLAP « Filter » over the touchable « Urungkan » (36 x 20 dp)
+#18 LAYOUT OVERLAP « rendah ↔ tinggi » over the touchable « Urungkan » (55 x 15 dp)
+#18 LAYOUT OVERLAP « rendah ↔ tinggi » over the touchable « Ulangi » (26 x 15 dp)
+#18 LAYOUT OVERLAP « Echo » over the touchable « Putar lagu Putar lagu » (17 x 20 dp)
+#18 LAYOUT OVERLAP « saat keluar » over the touchable « Putar lagu Putar lagu » (54 x 16 dp)
+#18 LAYOUT OVERLAP « Roll » over the touchable « Tempo: 124 BPM Ubah tempo » (26 x 20 dp)
+#18 LAYOUT OVERLAP « 1/16 » over the touchable « Tempo: 124 BPM Ubah tempo » (26 x 16 dp)
+#18 LAYOUT CONTRAST « Hi-hat terbuka » 3.88:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « ? » 2.48:1 (needs 3.0:1, 16 sp)
+#18 > touche 476 1152
+#18 DOIGT padlive_more « Lainnya »
+#19 ROUTE padlive | MODE pro | EMPREINTE fcb0a07126 | project=p-e868cb13 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Kick » over « pukul » (27 x 11 dp)
+#19 LAYOUT OVERLAP « Snare » over « pukul » (28 x 11 dp)
+#19 LAYOUT OVERLAP « Clap » over « Klakson » (32 x 12 dp)
+#19 LAYOUT OVERLAP « Hi-hat » over « Laser » (15 x 12 dp)
+#19 LAYOUT OVERLAP « Hi-hat terbuka » over « Sirene » (18 x 20 dp)
+#19 LAYOUT OVERLAP « ? » over « Turun » (7 x 15 dp)
+#19 LAYOUT OVERLAP « 124 » over « Bagikan » (27 x 14 dp)
+#19 LAYOUT OVERLAP « Kick » over the touchable « Klakson, pukul, siap, pad A5 » (31 x 15 dp)
+#19 LAYOUT OVERLAP « Kick » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (29 x 15 dp)
+#19 LAYOUT OVERLAP « Snare » over the touchable « Sirene, pukul, siap, pad A7 » (38 x 15 dp)
+#19 LAYOUT OVERLAP « Snare » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (38 x 15 dp)
+#19 LAYOUT OVERLAP « Clap » over the touchable « Klakson, pukul, siap, pad A5 » (32 x 16 dp)
+#19 LAYOUT OVERLAP « Hi-hat » over the touchable « Laser, pukul, siap, pad A6 » (44 x 16 dp)
+#19 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Sirene, pukul, siap, pad A7 » (44 x 24 dp)
+#19 LAYOUT OVERLAP « ? » over the touchable « Turun · pengereman » (7 x 15 dp)
+#19 LAYOUT OVERLAP « Bagikan » over the touchable « Apa itu “Lainnya”? » (13 x 10 dp)
+#19 LAYOUT OVERLAP « Roll » over the touchable « Hitungan masuk: 1 birama » (26 x 20 dp)
+#19 LAYOUT OVERLAP « 1/16 » over the touchable « Hitungan masuk: 1 birama » (26 x 8 dp)
+#19 LAYOUT OVERLAP « Build-up » over the touchable « Tutup » (53 x 20 dp)
+#19 LAYOUT OVERLAP « Turun » over the touchable « Tutup » (19 x 20 dp)
+#19 LAYOUT OVERLAP « Turun » over the touchable « Apa itu “Step”? » (19 x 20 dp)
+#19 LAYOUT OVERLAP « Urungkan » over the touchable « Buka Panduan diciutkan » (63 x 18 dp)
+#19 LAYOUT OVERLAP « Blok » over the touchable « Buka Panduan diciutkan » (28 x 18 dp)
+#19 LAYOUT OVERLAP « Efek » over the touchable « Buka Panduan diciutkan » (28 x 18 dp)
+#19 LAYOUT OVERLAP « Pad besar » over the touchable « Ulangi » (44 x 18 dp)
+#19 LAYOUT OVERLAP « Bagikan » over the touchable « Tempo: 124 BPM Ubah tempo » (51 x 18 dp)
+#19 LAYOUT OVERLAP « ? » over the touchable « Bagikan laguku » (7 x 15 dp)
+#19 LAYOUT CONTRAST « Bagikan » 2.04:1 (needs 4.5:1, 11 sp)
+#19 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 47 x 23 dp (touch 48 x 48)
+#19 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 47 x 23 dp (touch 48 x 48)
+#19 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 47 x 23 dp (touch 48 x 48)
+#19 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 47 x 23 dp (touch 48 x 48)
+#19 > touche 403 135
+#19 DOIGT help_Halaman dan paket « Apa itu “Halaman dan paket”? »
+#19 AIDE help_Halaman
+#20 ROUTE dialogue:« Halaman dan paket » | MODE pro | EMPREINTE 8e4b766b0d | project=p-e868cb13 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 472 768
+#20 DOIGT #2204 « Oke, paham »
+#21 ROUTE padlive | MODE pro | EMPREINTE fcb0a07126 | project=p-e868cb13 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 318 135
+#21 DOIGT padlive_pack « Paket: Pesta »
+#22 ROUTE dialogue:padlive_pack_fete | MODE pro | EMPREINTE b5e429e9a3 | project=p-e868cb13 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 351 294
+#22 DOIGT padlive_pack_techno « Techno »
+#23 ROUTE padlive | MODE pro | EMPREINTE 1be266abee | project=p-e868cb13 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « Drum » over the touchable « Halaman A » (18 x 8 dp)
+#23 LAYOUT OVERLAP « Drum » over the touchable « Halaman B · kosong » (18 x 8 dp)
+#23 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A2 Pengaturan pad » (28 x 15 dp)
+#23 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A4 Pengaturan pad » (35 x 15 dp)
+#23 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (28 x 15 dp)
+#23 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A6 Pengaturan pad » (28 x 15 dp)
+#23 LAYOUT OVERLAP « tahan » over the touchable « Pengaturan pad, pad A16 Pengaturan pad » (36 x 15 dp)
+#23 LAYOUT CONTRAST « Drum » 1.78:1 (needs 3.0:1, 14 sp)
+#23 LAYOUT CONTRAST « Urungkan » 2.67:1 (needs 4.5:1, 11 sp)
+#23 > touche 503 135
+#23 DOIGT padlive_challenge_open « Tantangan: ulangi ritme ini »
+#24 ROUTE padlive | MODE pro | EMPREINTE 3b307165e4 | project=p-e868cb13 no tuto
+#24 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#24 LAYOUT CUT « loop » ellipsized (« … »)
+#24 LAYOUT CUT « Drum » ellipsized (« … »)
+#24 LAYOUT CUT « Bass » ellipsized (« … »)
+#24 LAYOUT CUT « Stab » ellipsized (« … »)
+#24 LAYOUT CUT « pukul » ellipsized (« … »)
+#24 LAYOUT CUT « Impact » ellipsized (« … »)
+#24 LAYOUT CUT « Sub drop » ellipsized (« … »)
+#24 LAYOUT CUT « Lagu 4 birama » ellipsized (« … »)
+#24 LAYOUT CUT « + » lines cut (taller than its box) + drawn past its parent's edge (down, 19 dp shown of 32)
+#24 LAYOUT CUT « Laser » ellipsized (« … »)
+#24 LAYOUT CUT « Build-up » ellipsized (« … »)
+#24 LAYOUT CUT « Laser tiga kali » ellipsized (« … »)
+#24 LAYOUT CUT « Sengatan listrik » ellipsized (« … »)
+#24 LAYOUT CUT « Turun » ellipsized (« … »)
+#24 LAYOUT CUT « “Level up!” » ellipsized (« … »)
+#24 LAYOUT CUT « tahan » ellipsized (« … »)
+#24 LAYOUT CUT « Sirene » ellipsized (« … »)
+#24 LAYOUT OVERLAP « Dengar » over the touchable « Tutup » (50 x 18 dp)
+#24 LAYOUT OVERLAP « Dengar » over the touchable « Apa itu “Step”? » (7 x 18 dp)
+#24 LAYOUT OVERLAP « Dengar » floats over the touchable « STEP: KICK Tutup » (139 x 29 dp)
+#24 LAYOUT OVERLAP « Dengar » floats over the touchable « Apa itu “Step”? ? » (29 x 29 dp)
+#24 LAYOUT OVERLAP « Giliranku! » floats over the touchable « Semua pad » (109 x 32 dp)
+#24 LAYOUT TARGET « Drum, loop, siap, pad A1 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A1 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Bass, loop, siap, pad A2 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A2 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Stab, loop, siap, pad A3 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A3 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Impact, pukul, siap, pad A4 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A4 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Mulai baris 1 tepat di birama Mulai baris » 26 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Sub drop, loop, siap, pad A5 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A5 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Lagu 4 birama, loop, siap, pad A6 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A6 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « kosong, pad A7 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « kosong, pad A8 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Mulai baris 2 tepat di birama Mulai baris » 26 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Laser, pukul, siap, pad A9 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A9 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Build-up, pukul, siap, pad A10 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A10 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Impact, pukul, siap, pad A11 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A11 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Laser tiga kali, pukul, siap, pad A12 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A12 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Mulai baris 3 tepat di birama Mulai baris » 26 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Sengatan listrik, pukul, siap, pad A13 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Turun, pukul, siap, pad A14 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « “Level up!”, pukul, siap, pad A15 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Sirene, tahan, siap, pad A16 » 25 x 19 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 15 x 6 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Mulai baris 4 tepat di birama Mulai baris » 26 x 19 dp (touch 48 x 48)
+#24 > touche 426 879
+#24 DOIGT padlive_challenge_go « Giliranku! »
+#25 ROUTE padlive | MODE pro | EMPREINTE e2d54871af | project=p-e868cb13 no tuto
+#25 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#25 LAYOUT OVERLAP « ? » over « Dengar lagi » (7 x 11 dp)
+#25 LAYOUT OVERLAP « Dengar lagi » over the touchable « Tutup » (78 x 18 dp)
+#25 LAYOUT OVERLAP « Dengar lagi » over the touchable « Apa itu “Step”? » (21 x 18 dp)
+#25 LAYOUT OVERLAP « Dengar lagi » floats over the touchable « STEP: KICK Tutup » (139 x 29 dp)
+#25 LAYOUT OVERLAP « Dengar lagi » floats over the touchable « Apa itu “Step”? ? » (29 x 29 dp)
+#25 LAYOUT OVERLAP « Selesai » floats over the touchable « Semua pad » (109 x 32 dp)
+#25 LAYOUT TARGET « Impact, pukul, siap, pad A4, ketuk sekarang » 25 x 19 dp (touch 48 x 48)
+#25 > touche 344 203
+#25 DOIGT padlive_pad_3 « Impact, pukul, siap, pad A4, ketuk sekar »
+#26 ROUTE padlive | MODE pro | EMPREINTE 32a60222fc | project=p-e868cb13 no tuto
+#26 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 4 (« Impact ») a joué une fois.
+#26 LAYOUT TARGET « Laser, pukul, siap, pad A9, ketuk sekarang » 25 x 19 dp (touch 48 x 48)
+#26 > touche 194 285
+#26 DOIGT padlive_pad_8 « Laser, pukul, siap, pad A9, ketuk sekara »
+#27 ROUTE padlive | MODE pro | EMPREINTE 383a6e2a41 | project=p-e868cb13 no tuto
+#27 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 9 (« Laser ») a joué une fois.
+#27 > touche 344 203
+#27 DOIGT padlive_pad_3 « Impact, pukul, siap, pad A4, ketuk sekar »
+#28 ROUTE padlive | MODE pro | EMPREINTE f9b4fe6a80 | project=p-e868cb13 no tuto
+#28 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 4 (« Impact ») a joué une fois.
+#28 > touche 194 285
+#28 DOIGT padlive_pad_8 « Laser, pukul, siap, pad A9, ketuk sekara »
+#29 ROUTE padlive | MODE pro | EMPREINTE 2dac67fc5e | project=p-e868cb13 no tuto
+#29 SON Son : défi « Ping-pong » : pulsation ~120 BPM ; le pad live 9 (« Laser ») a joué une fois.
+#29 LAYOUT CUT « + » lines cut (taller than its box) + drawn past its parent's edge (down, 14 dp shown of 32)
+#29 LAYOUT OVERLAP « ? » over « Main lagi » (2 x 11 dp)
+#29 LAYOUT OVERLAP « Main lagi » over the touchable « Tutup » (62 x 18 dp)
+#29 LAYOUT OVERLAP « Main lagi » over the touchable « Apa itu “Step”? » (13 x 18 dp)
+#29 LAYOUT OVERLAP « Main lagi » floats over the touchable « STEP: KICK Tutup » (139 x 29 dp)
+#29 LAYOUT OVERLAP « Main lagi » floats over the touchable « Apa itu “Step”? ? » (29 x 29 dp)
+#29 LAYOUT OVERLAP « Tantangan berikutnya » floats over the touchable « Semua pad » (109 x 32 dp)
+#29 LAYOUT CONTRAST « + » 2.63:1 (needs 3.0:1, 26 sp)
+#29 LAYOUT CONTRAST « Ulangi: ketukan 2 (A9), ketukan 3 (A4), ketukan 4 (A9) » 3.42:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT TARGET « Drum, loop, siap, pad A1 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A1 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Bass, loop, siap, pad A2 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A2 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Stab, loop, siap, pad A3 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A3 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Impact, pukul, siap, pad A4 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A4 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Mulai baris 1 tepat di birama Mulai baris » 26 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Sub drop, loop, siap, pad A5 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A5 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Lagu 4 birama, loop, siap, pad A6 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A6 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « kosong, pad A7 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « kosong, pad A8 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Mulai baris 2 tepat di birama Mulai baris » 26 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Laser, pukul, siap, pad A9 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A9 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Build-up, pukul, siap, pad A10 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A10 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Impact, pukul, siap, pad A11 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A11 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Laser tiga kali, pukul, siap, pad A12 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A12 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Mulai baris 3 tepat di birama Mulai baris » 26 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Sengatan listrik, pukul, siap, pad A13 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Turun, pukul, siap, pad A14 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « “Level up!”, pukul, siap, pad A15 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Sirene, tahan, siap, pad A16 » 19 x 14 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 11 x 5 dp (touch 48 x 48)
+#29 LAYOUT TARGET « Mulai baris 4 tepat di birama Mulai baris » 26 x 14 dp (touch 48 x 48)
+#29 > touche 509 387
+#29 DOIGT padlive_pack_undo «  Batal »
+#30 ROUTE padlive | MODE pro | EMPREINTE e551ab54a6 | project=p-e868cb13 no tuto
+#30 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#30 LAYOUT CUT « Loop kick » ellipsized (« … »)
+#30 LAYOUT CUT « Loop Acid 303 » ellipsized (« … »)
+#30 LAYOUT CUT « Loop bass » ellipsized (« … »)
+#30 LAYOUT CUT « Klakson » ellipsized (« … »)
+#30 LAYOUT CUT « Teriakan “Go go go!” » ellipsized (« … »)
+#30 LAYOUT CUT « Hi-hat terbuka » ellipsized (« … »)
+#30 LAYOUT OVERLAP « Snare » over « Hi-hat terbuka » (25 x 12 dp)
+#30 LAYOUT OVERLAP « loop » over « Loop kick » (11 x 3 dp)
+#30 LAYOUT OVERLAP « loop » over « Loop Acid 303 » (11 x 3 dp)
+#30 LAYOUT OVERLAP « loop » over « Loop bass » (11 x 3 dp)
+#30 LAYOUT OVERLAP « Snare » over the touchable « Hi-hat terbuka, pukul, siap, pad A12 » (34 x 17 dp)
+#30 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Turun, pukul, siap, pad A15 » (5 x 4 dp)
+#30 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « “Go!”, pukul, siap, pad A16 » (38 x 4 dp)
+#30 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A1 Pengaturan pad » (11 x 5 dp)
+#30 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A3 Pengaturan pad » (11 x 5 dp)
+#30 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A4 Pengaturan pad » (11 x 5 dp)
+#30 LAYOUT CONTRAST « Clap » 2.60:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « Hi-hat » 2.60:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « Hi-hat terbuka » 2.60:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT TARGET « Pengaturan pad, pad A1 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A2 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A3 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A4 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A5 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A6 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A7 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A8 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A9 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A10 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A11 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A12 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 23 x 9 dp (touch 48 x 48)
+#30 > touche 162 879
+#30 DOIGT padlive_challenge_again « Main lagi »
+#31 ROUTE padlive | MODE pro | EMPREINTE 188729e8e0 | project=p-e868cb13 no tuto
+#31 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#31 LAYOUT OVERLAP « Snare » over « pukul » (7 x 10 dp)
+#31 LAYOUT OVERLAP « Hi-hat » over « Impact » (27 x 12 dp)
+#31 LAYOUT OVERLAP « Hi-hat terbuka » over « pukul » (13 x 7 dp)
+#31 LAYOUT OVERLAP « Hi-hat terbuka » over « “Go!” » (21 x 12 dp)
+#31 LAYOUT OVERLAP « Snare » over the touchable « Hi-hat, pukul, siap, pad A11 » (5 x 14 dp)
+#31 LAYOUT OVERLAP « Snare » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (5 x 11 dp)
+#31 LAYOUT OVERLAP « Snare » over the touchable « Hi-hat terbuka, pukul, siap, pad A12 » (27 x 14 dp)
+#31 LAYOUT OVERLAP « Snare » over the touchable « Pengaturan pad, pad A12 Pengaturan pad » (9 x 11 dp)
+#31 LAYOUT OVERLAP « Hi-hat » over the touchable « Impact, pukul, siap, pad A14 » (41 x 16 dp)
+#31 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « Turun, pukul, siap, pad A15 » (11 x 24 dp)
+#31 LAYOUT OVERLAP « Hi-hat terbuka » over the touchable « “Go!”, pukul, siap, pad A16 » (33 x 24 dp)
+#31 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A1 Pengaturan pad » (16 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A2 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A3 Pengaturan pad » (16 x 7 dp)
+#31 LAYOUT OVERLAP « loop » over the touchable « Pengaturan pad, pad A4 Pengaturan pad » (16 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A5 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A6 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A7 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A8 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A9 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A10 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A11 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A12 Pengaturan pad » (14 x 7 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A13 Pengaturan pad » (14 x 6 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A14 Pengaturan pad » (14 x 6 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A15 Pengaturan pad » (14 x 6 dp)
+#31 LAYOUT OVERLAP « pukul » over the touchable « Pengaturan pad, pad A16 Pengaturan pad » (14 x 6 dp)
+#31 LAYOUT TARGET « Pengaturan pad, pad A1 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A2 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A3 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A4 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A5 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A6 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A7 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A8 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A9 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A10 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A11 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A12 Pengaturan pad » 27 x 11 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A13 Pengaturan pad » 27 x 10 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A14 Pengaturan pad » 27 x 10 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A15 Pengaturan pad » 27 x 10 dp (touch 48 x 48)
+#31 LAYOUT TARGET « Pengaturan pad, pad A16 Pengaturan pad » 27 x 10 dp (touch 48 x 48)
+#31 > touche 488 1152
+#31 DOIGT padlive_more « Tutup »
+#32 ROUTE padlive | MODE pro | EMPREINTE 551f075760 | project=p-e868cb13 no tuto
+#32 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#32 > touche 476 1152
+#32 DOIGT padlive_more « Lainnya »
+#33 ROUTE padlive | MODE pro | EMPREINTE 188729e8e0 | project=p-e868cb13 no tuto
+#33 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#33 > touche 458 489
+#33 DOIGT help_Tantangan « Apa itu “Tantangan”? »
+#33 AIDE help_Tantangan
+#34 ROUTE dialogue:« Tantangan » | MODE pro | EMPREINTE 6b377e1ed4 | project=p-e868cb13 no tuto
+#34 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#34 > touche 472 738
+#34 DOIGT #2401 « Oke, paham »
+#35 ROUTE padlive | MODE pro | EMPREINTE 188729e8e0 | project=p-e868cb13 no tuto
+#35 SON Son : défi « Ping-pong » : pulsation ~120 BPM.
+#35 > touche 250 657
+#35 DOIGT padlive_challenge_level_3 « Tantangan 3 · Derap kuda · bintang: 0 da »
+#36 ROUTE padlive | MODE pro | EMPREINTE fa1e3280a2 | project=p-e868cb13 no tuto
+#36 SON Son : défi « Le galop » : pulsation ~120 BPM.
+#36 > fin
+#36 BENCH-VERDICT ok where=seat.fin
+#36 FIN : fin

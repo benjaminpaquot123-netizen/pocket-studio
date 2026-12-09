@@ -1,0 +1,61 @@
+Écran 4 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) [désactivé] @ 318,135
+bouton ★ « Tantangan » @ 503,135
+bouton « ? » @ 403,135
+bouton @ 77,266
+texte « + » @ 77,267
+bouton @ 205,266
+texte « + » @ 205,267
+bouton @ 333,266
+texte « + » @ 333,267
+bouton @ 461,266
+texte « + » @ 461,267
+bouton @ 77,433
+texte « + » @ 77,434
+bouton @ 205,433
+texte « + » @ 205,434
+bouton @ 333,433
+texte « + » @ 333,434
+bouton @ 461,433
+texte « + » @ 461,434
+bouton @ 77,600
+texte « + » @ 77,601
+bouton @ 205,600
+texte « + » @ 205,601
+bouton @ 333,600
+texte « + » @ 333,601
+bouton @ 461,600
+texte « + » @ 461,601
+bouton @ 77,767
+texte « + » @ 77,768
+bouton @ 205,767
+texte « + » @ 205,768
+bouton @ 333,767
+texte « + » @ 333,768
+bouton @ 461,767
+texte « + » @ 461,768
+texte « Menyiapkan pad siap main… » @ 159,912
+icône ✕ @ 516,993
+texte « Tantangan » @ 236,993
+bouton « ? » @ 458,993
+texte « Pad tantangan sedang disiapkan… » @ 294,1056
+bouton ■ « Stop semua » @ 66,1159
+bouton « Rekam yang aku mainkan » @ 220,1152
+bouton ⋯ « Lainnya » @ 476,1152
+bouton « ? » @ 348,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

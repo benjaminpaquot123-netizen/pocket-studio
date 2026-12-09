@@ -1,0 +1,45 @@
+Écran 24 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 450,224
+bouton « ? » @ 137,286
+texte « ◀ » [désactivé] @ 204,286
+bouton « 1 » [sélectionné] @ 285,286
+bouton « 2 » @ 366,286
+texte « ▶ » @ 447,286
+texte « Mesure » @ 79,287
+icône (liste) « Chapitres » @ 444,390
+texte « Le kick Chapitre 2/17 · Étape 4/4 · Pro » @ 207,390
+icône ⌄ @ 531,390
+texte « Ton kick est déjà court et sec : c'est celui du kit « Drum & bass », chargé d'office (« Kit : Drum & bass », sous les pads). « Montre-moi » fait entendre un kick long, puis le tien : le long bave sur la basse. Pour changer le son d'un pad : appui long sur le pad. » @ 294,561
+texte « ▸ Pourquoi ? » @ 294,693
+bouton ✓ «   J'ai compris » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 174 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

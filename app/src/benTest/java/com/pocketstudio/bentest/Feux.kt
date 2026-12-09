@@ -15,6 +15,37 @@ enum class Feu(val mot: String) {
 
 /** The plan's thresholds (starting values, set again after the first full run). */
 object Feux {
+    /** V26-03: what the logbook calls a recipe cut by the CPU guard (its own line, never « raté »). */
+    const val GARDE = "coupé par la garde"
+
+    /** « « geste » : pire bloc vrai 92 % [écran : …] »: a recipe stopped by a delegated light that only says the CPU. */
+    private val COUPURE = Regex("^« [^»]+ » : ([^\\[]*)")
+
+    /** V26-03: [text] is the CPU guard's cut (worst block or longest gap only); a dropout, a NaN or an alert stays the app's red. */
+    fun coupeParGarde(text: String): Boolean {
+        val dit = COUPURE.find(text.trim())?.groupValues?.get(1) ?: return false
+        return cpuSeul(dit)
+    }
+
+    /** [why] (« geste » : prefix and [écran…] suffix allowed) only says the worst block or the longest gap. */
+    fun cpuSeul(why: String): Boolean {
+        val dit = why.trim().replaceFirst(Regex("^« [^»]+ » : "), "").substringBefore('[')
+        // ", " only: the gap is written with a decimal comma (« 3,2 blocs »).
+        val parts = dit.split(Regex(",\\s+")).map { it.trim() }.filter { it.isNotEmpty() }
+        return parts.isNotEmpty() && parts.all { p ->
+            // Over 150 % the worst block is the app's red (style's own threshold), never the guard's.
+            p.startsWith("plus long écart") || Regex("^pire bloc vrai ([0-9]+)").find(p)?.groupValues?.get(1)?.toIntOrNull()?.let { it <= 150 } == true
+        }
+    }
+
+    /** V26-03: a red or orange light [text] (« mot;why ») that is the guard's cut, written grey with [GARDE]; else null. */
+    fun garde(text: String): String? {
+        val mot = text.substringBefore(';')
+        val why = text.substringAfter(';', "")
+        if (mot != Feu.ROUGE.mot && mot != Feu.ORANGE.mot || !coupeParGarde(why)) return null
+        return "${Feu.GRIS.mot};$GARDE : $why"
+    }
+
     fun decrochages(n: Int): Feu = when {
         n <= 0 -> Feu.VERT
         n <= 2 -> Feu.ORANGE

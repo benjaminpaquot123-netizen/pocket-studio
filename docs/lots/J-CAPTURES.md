@@ -149,3 +149,11 @@ Chaque capture réenregistrée vient d'un lot déjà entré. 87 enregistrements 
 ## Sorties sans référence (normal, non commitées)
 
 c02_voice_row.png (C02VoiceTrackTest) et c2/pastille_* (bentest/PastilleTest) s'écrivent dans build/outputs, sans capture de référence.
+
+## Vérification et relecture
+
+- verifyRoborazzi sur les classes réenregistrées : 1668 tests, 9 rouges, tous attendus : les 3 défauts pack ci-dessus, les 3 tour9_l6 instables et les 3 sorties sans référence (c02_voice_row, 2 × PastilleTest).
+- Relecture neuve de 10 captures : aucune pastille « REC · Noter » et aucun défaut grave. Petits points, tous présents avant comme après :
+  - sur padlive_small et compact_padlive, la taille des noms de pads varie d'un pad à l'autre ;
+  - sur compact_padlive, « Enregistrer ce que je joue » est plus petit que ses voisins, et un vide sépare la grille des effets ;
+  - sur hi_mixer, le sous-titre de la carte d'automation finit par « ... ».

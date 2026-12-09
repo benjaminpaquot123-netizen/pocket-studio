@@ -57,6 +57,8 @@ object Ecoute {
         val tamponBlocs: Float = 0f,
         val secondes: List<Seconde>,
         val alertes: List<Alerte>,
+        /** Lot sondes (S1 to S6): the engine's probes over this listen; null when the robot read none. */
+        val sondes: Sondes? = null,
     ) {
         /** The loudest short-term level heard (LUFS), null when the engine gave none. */
         fun lufsMax(): Float? = secondes.map { it.lufs }.filter { it.isFinite() }.maxOrNull()
@@ -167,7 +169,148 @@ object Ecoute {
         tamponBlocs = reads.lastOrNull { it.tamponBlocs > 0f }?.tamponBlocs ?: 0f,
         secondes = secondes(reads),
         alertes = alertes(reads),
+        sondes = sondes(reads),
     )
+
+    /** Lot sondes, S6: the probes' lines are only indicative (contract v27); they never turn a light red. */
+    const val INDICATIF_V27 = "indicatif v27"
+    private const val LOURD_MAX = 0.01f
+
+    /** S4: the output stream as the robot read it. */
+    data class Flux(
+        val exclusif: Boolean,
+        val mmap: Boolean,
+        val bloc: Int,
+        val tampon: Int,
+        val tamponDepart: Int,
+        val tamponMax: Int,
+        val frequence: Int,
+        val sortie: String,
+        val reouvertures: Int,
+        val xruns: Int,
+    ) {
+        fun text() = listOf(
+            if (exclusif) "exclusif" else "partagé",
+            if (mmap) "MMAP" else "sans MMAP",
+            "bloc $bloc",
+            "tampon $tampon (départ $tamponDepart, plus grand lu $tamponMax)",
+            "$frequence Hz",
+            "sortie $sortie",
+            "réouvertures $reouvertures",
+        ).joinToString(", ")
+    }
+
+    /** S5: the phone's state (null: unknown). */
+    data class Telephone(val chaleur: Appli.Chaleur?, val batteriePct: Int?, val enCharge: Boolean?, val economie: Boolean?) {
+        fun text() = listOfNotNull(
+            chaleur?.text(),
+            batteriePct?.let { "batterie $it %" },
+            enCharge?.let { "en charge " + if (it) "oui" else "non" },
+            economie?.let { "économie d'énergie " + if (it) "oui" else "non" },
+        ).joinToString(", ").ifEmpty { "inconnu" }
+    }
+
+    /** One reading of the probes: the cumulated time-share bins (S1), the window's worst block and its CPU time (S2), its block sizes (S3). */
+    data class Sondage(
+        val ms: Long,
+        val parts: List<Long>,
+        val pire: Float,
+        val pireCpu: Float,
+        val framesMin: Int,
+        val framesMax: Int,
+        val flux: Flux,
+        val telephone: Telephone?,
+    )
+
+    /** A listen's probes: [debut] is the reading before it, [fin] its last one. */
+    data class Sondes(
+        val parts: List<Long>,
+        val pire: Float,
+        val pireCpu: Float,
+        val framesMin: Int,
+        val framesMax: Int,
+        val debut: Sondage,
+        val fin: Sondage,
+    ) {
+        /** The share of blocks at 50 % of their time or more. */
+        fun lourds(): Float = parts.sum().let { all -> if (all <= 0L) 0f else parts.drop(2).sum().toFloat() / all }
+
+        fun orange(): String? = lourds().takeIf { it > LOURD_MAX }?.let {
+            String.format(Locale.ROOT, "%s : %.1f %% des blocs à 50 %% de leur temps ou plus (au plus 1 %%)", INDICATIF_V27, it * 100)
+        }
+
+        /** The buffer grew while no dropout was counted: the dropout count is wrong. */
+        fun compteFaux(): Boolean = fin.flux.tamponMax > fin.flux.tamponDepart && fin.flux.xruns - debut.flux.xruns <= 0
+
+        fun reouverture(): Boolean = fin.flux.reouvertures > debut.flux.reouvertures
+
+        fun lignes(): List<String> = buildList {
+            val all = parts.sum().coerceAtLeast(1L)
+            add("Part de temps des blocs : " + BINS.indices.joinToString(", ") { i ->
+                "${BINS[i]} ${parts.getOrElse(i) { 0L }} (${pct(parts.getOrElse(i) { 0L }.toFloat() / all)})"
+            })
+            add("Pire bloc ${pct(pire)}" + (if (pireCpu >= 0f) ", temps processeur ${pct(pireCpu)}" else "") + ", blocs de $framesMin à $framesMax trames")
+            orange()?.let { add(it) }
+            add("Flux au début : ${debut.flux.text()}")
+            add("Flux à la fin : ${fin.flux.text()}")
+            add("Téléphone au début : ${debut.telephone?.text() ?: "inconnu"}")
+            add("Téléphone à la fin : ${fin.telephone?.text() ?: "inconnu"}")
+            if (compteFaux()) add("Compte faux : le tampon a grandi (${fin.flux.tamponDepart} → ${fin.flux.tamponMax}) sans coupure comptée")
+            if (reouverture()) add("Flux rouvert pendant l'écoute : coupures non jugées")
+        }
+
+        /** The logbook's line (one per listen), its text without « ; ». */
+        fun ligne(): String = String.format(Locale.ROOT, "%s;lourds=%.4f;compteFaux=%d;reouverture=%d;texte=", SONDES, lourds(), if (compteFaux()) 1 else 0, if (reouverture()) 1 else 0) +
+            lignes().joinToString(" | ").replace(';', ',')
+    }
+
+    const val SONDES = "sondes"
+    val BINS = listOf("< 25 %", "< 50 %", "< 70 %", "< 100 %", "< 150 %", "≥ 150 %")
+
+    /**
+     * The robot's probe readings (at most 4 a second), kept for the listens' bilans; [publier] writes each listen's line
+     * in the logbook (set by the real app, null in tests).
+     */
+    object Registre {
+        private const val MAX = 4 * 60 * 30
+        private val notes = ArrayList<Sondage>()
+
+        @Volatile
+        var publier: ((Sondes) -> Unit)? = null
+
+        fun noter(s: Sondage) = synchronized(notes) {
+            notes += s
+            if (notes.size > MAX) notes.subList(0, notes.size - MAX).clear()
+        }
+
+        fun oublier() = synchronized(notes) { notes.clear() }
+
+        /** Whether to read the probes now: never more than 4 times a second. */
+        fun aLire(now: Long, last: Long): Boolean = last <= 0L || now - last >= 250L
+
+        fun prises(): List<Sondage> = synchronized(notes) { notes.toList() }
+    }
+
+    /** The listen's probes: from the last reading before its first read to its last read's. */
+    private fun sondes(reads: List<Lu>): Sondes? {
+        if (reads.isEmpty()) return null
+        val all = Registre.prises()
+        val debut = all.lastOrNull { it.ms < reads.first().ms - 100 } ?: return null
+        val fin = all.lastOrNull { it.ms <= reads.last().ms && it.ms > debut.ms } ?: return null
+        val window = all.filter { it.ms > debut.ms && it.ms <= fin.ms }
+        val worst = window.maxByOrNull { it.pire } ?: fin
+        val s = Sondes(
+            parts = fin.parts.indices.map { (fin.parts[it] - debut.parts.getOrElse(it) { 0L }).coerceAtLeast(0L) },
+            pire = worst.pire,
+            pireCpu = worst.pireCpu,
+            framesMin = window.filter { it.framesMin > 0 }.minOfOrNull { it.framesMin } ?: 0,
+            framesMax = window.maxOfOrNull { it.framesMax } ?: 0,
+            debut = debut,
+            fin = fin,
+        )
+        Registre.publier?.let { p -> runCatching { p(s) } }
+        return s
+    }
 
     fun fmt(v: Float) = String.format(Locale.ROOT, "%.2f", v)
     /** One decimal, French comma. */

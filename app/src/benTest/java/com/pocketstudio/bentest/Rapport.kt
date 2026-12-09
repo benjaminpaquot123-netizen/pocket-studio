@@ -47,7 +47,7 @@ object Rapport {
             else -> if (faussee(lines, e.name)) Feu.GRIS else lumieres(lines, e.name).let { l ->
                 // R2-bis: a CPU-only orange the recipe kept (V26-03b) never hides a grey (unmeasured) end.
                 val gris = l.any { it.first == Feu.GRIS }
-                Feu.pire(l.filterNot { gris && it.first == Feu.ORANGE && Feux.chargeSeule(it.second) }.map { it.first })
+                Feu.pire(l.filterNot { gris && it.first == Feu.ORANGE && (Feux.chargeSeule(it.second) || it.second.startsWith(Ecoute.INDICATIF_V27)) }.map { it.first })
             }
         }
     }
@@ -69,12 +69,48 @@ object Rapport {
         return lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
     }
 
-    /** [step]'s lights since it last began, with their reasons. */
+    /** [step]'s lights since it last began, with their reasons (lot sondes: plus the probes' indicative orange). */
     private fun lumieres(lines: List<Carnet.Ligne>, step: String): List<Pair<Feu, String>> {
         val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceAtLeast(0)
         return lines.drop(from).filter { it.step == step && it.kind == Carnet.FEU }.mapNotNull { l ->
             val (mot, why) = l.text.split(';', limit = 2).let { it[0] to it.getOrElse(1) { "" } }
             Feu.of(mot)?.let { it to why }
+        } + sondes(lines, step).mapNotNull { orangeSondes(it.text)?.let { why -> Feu.ORANGE to why } }
+    }
+
+    /**
+     * Lot sondes: [step]'s probe lines since it last began. The robot writes them in its own logbook with no step's
+     * name: such a line belongs to the step of the reading just before it.
+     */
+    private fun sondes(lines: List<Carnet.Ligne>, step: String): List<Carnet.Ligne> {
+        val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
+        if (from < 0) return emptyList()
+        var owner = step
+        return lines.drop(from).filter { l ->
+            val probe = l.kind == Carnet.MESURE && l.text.startsWith(Ecoute.SONDES + ";")
+            if (!probe && l.step.isNotEmpty()) owner = l.step
+            probe && (l.step == step || (l.step.isEmpty() && owner == step))
+        }
+    }
+
+    private fun champ(text: String, key: String): String? =
+        text.split(';').firstOrNull { it.startsWith("$key=") }?.substringAfter('=')
+
+    private fun orangeSondes(text: String): String? {
+        val lourds = champ(text, "lourds")?.toFloatOrNull() ?: return null
+        return if (lourds > 0.01f) String.format(Locale.ROOT, "%s : %.1f %% des blocs lourds", Ecoute.INDICATIF_V27, lourds * 100) else null
+    }
+
+    /** « ## Sondes du moteur »: each step's probe lines, as the robot wrote them. */
+    private fun sectionSondes(lines: List<Carnet.Ligne>, etapes: List<Etape>): String = buildString {
+        etapes.forEach { e ->
+            sondes(lines, e.name).forEach { l ->
+                if (isEmpty()) appendLine("## Sondes du moteur")
+                appendLine()
+                appendLine("### ${e.label}")
+                orangeSondes(l.text)?.let { appendLine("- \uD83D\uDFE0 $it") }
+                champ(l.text, "texte")?.split(" | ")?.forEach { appendLine("- $it") }
+            }
         }
     }
 
@@ -214,6 +250,7 @@ object Rapport {
         }
         QuestionsOreille.section(lines, etapes).takeIf { it.isNotEmpty() }?.let { appendLine(); append(it) }
         EcouteMicro.section(lines).takeIf { it.isNotEmpty() }?.let { appendLine(); append(it) }
+        sectionSondes(lines, etapes).takeIf { it.isNotEmpty() }?.let { appendLine(); append(it) }
         val notes = lines.filter { it.kind == Carnet.NOTE }
         if (notes.isNotEmpty()) {
             appendLine()

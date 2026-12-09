@@ -86,3 +86,4 @@
 - [ ] 2026-12-08 compiler et envoyer la BenStudio Test v24 dès que 100 % des défauts des lots en cours sont corrigés (CI du paquet verte)
 - [ ] 2026-12-09 corriger les 2 ratés du rapport v24 (images lentes ; latence remise à après tous les scénarios, Benjamin 2026-12-09, travail gardé sur eq/lot-f-latence 25e83694 ; Sons/Mix/Live) et rendre BenStudio Test autonome (retour au menu sans tout recommencer, contrôles et scénarios joués par le robot)
 - [ ] 2026-12-09 : quand le robot BenStudio Test est fini (lot H2), faire auditer la méthode du robot par Fable (effort élevé), en moins de 15 minutes (réduit par Benjamin, 2026-12-09), pour prouver qu'elle marchera sans 36 allers-retours de débogage.
+- [ ] 2026-12-09 : après le rapport complet de Benjamin sur tous les scénarios et les corrections, écrire les prochains scénarios ciblés sur ce rapport (les 9 supprimés ne reviennent pas).

@@ -207,7 +207,11 @@ object MoteurSeul {
         val guet = micro?.let { cache.mkdirs(); Guet(it.rate, cache, nom, maxExtraits = 0) }
         val ecoute = if (micro != null && guet != null) scope.async(io) { runCatching { micro.ecouter(secondes * 1000L) { x, n -> guet.ajouter(x, n) } } } else null
         val lus = mutableListOf<Sonde.Lecture>()
-        val avant = moteur.lire().xruns
+        val debut = moteur.lire()
+        val avant = debut.xruns
+        // The engine's non-finite flag sticks for the whole process: only a flag that turns on during this
+        // song counts. Already on at its start (an earlier song or screen), nothing can be said: it stays on.
+        val nonFiniAvant = debut.nonFinite
         var prochaine = maintenant() + LECTURE_MS
         val swaps0 = moteur.swaps()
         var envoyees = 0
@@ -229,9 +233,13 @@ object MoteurSeul {
                 is Ligne.Pose -> moteur.poser(l.genre, l.index, l.id)
                 is Ligne.Instrument -> moteur.instrument(l.a)
                 Ligne.Stems -> moteur.stems()
-                is Ligne.Cmd -> while (!moteur.envoyer(l.type, l.value, l.a, l.b)) {
-                    if (maintenant() >= fin) break
-                    patienter(maintenant() + 2)
+                is Ligne.Cmd -> {
+                    var partie = moteur.envoyer(l.type, l.value, l.a, l.b)
+                    while (!partie && maintenant() < fin) {
+                        patienter(maintenant() + 2)
+                        partie = moteur.envoyer(l.type, l.value, l.a, l.b)
+                    }
+                    if (!partie) break
                 }
                 is Ligne.AttendreMs -> { cible = maxOf(cible, maintenant()) + l.ms; patienter(minOf(cible, fin)) }
                 is Ligne.AttendreSwaps -> while (moteur.swaps() - swaps0 < l.n && maintenant() < fin) patienter(maintenant() + 20)
@@ -241,7 +249,7 @@ object MoteurSeul {
         }
         patienter(fin)
         runCatching { moteur.arreter() }
-        ecoute?.await()
+        val ecouteOk = ecoute?.await()?.isSuccess == true
         guet?.finir()
         val latence = runCatching { withContext(io) { moteur.latence() } }.getOrNull()
         val jouees = lus.ifEmpty { listOf(moteur.lire()) }
@@ -250,8 +258,8 @@ object MoteurSeul {
             xruns = (jouees.maxOf { it.xruns } - avant).coerceAtLeast(0),
             pireBloc = jouees.maxOf { maxOf(it.cpuWorst, it.cpu) },
             charge = jouees.map { it.cpu }.average().toFloat(),
-            crete = jouees.maxOf { it.peak }, nonFini = jouees.any { it.nonFinite },
-            latenceMs = latence, trous = guet?.anomalies?.count { it.kind == "trou" },
+            crete = jouees.maxOf { it.peak }, nonFini = nonFiniAvant || jouees.any { it.nonFinite },
+            latenceMs = latence, trous = if (ecouteOk) guet?.anomalies?.count { it.kind == "trou" } else null,
             secondes = lus.size * LECTURE_MS / 1000.0,
         )
     }
@@ -292,7 +300,28 @@ object MoteurNatif : MoteurSeul.Moteur {
         post.invoke(NativeEngine, type, value, a, b) as Boolean
 
     override fun swaps() = NativeEngine.sceneSwaps()
-    override fun lire() = NativeSonde.lire()
+    private val sante = FloatArray(NativeEngine.HEALTH)
+    private var vuA = 0L
+
+    /**
+     * The engine's own meters, never NativeSonde's: no screen fills the app's health journal here, and the
+     * app's Metrics peak can be stale. The peak is the stream's own (loudest since the last read). The worst
+     * block and gap come from the health meters; if the app's health poll also runs, it takes part of their
+     * window, so its fresh samples are folded in too (the max of both readers covers every callback).
+     */
+    override fun lire(): Sonde.Lecture {
+        if (!NativeEngine.isAvailable) return Sonde.Lecture(0, 0f, 0f, false, false, false)
+        val s = NativeEngine.streamInfo()
+        val ok = runCatching { NativeEngine.healthMeters(sante) }.isSuccess
+        val app = runCatching { com.pocketstudio.app.report.HealthMonitor.samples.snapshot().filter { it.atMs > vuA } }.getOrDefault(emptyList())
+        app.maxOfOrNull { it.atMs }?.let { vuA = it }
+        return Sonde.Lecture(
+            s.xruns, NativeEngine.cpuLoadNow(), s.peak, s.nonFinite, s.running, playing = NativeEngine.currentStep() >= 0,
+            cpuWorst = maxOf(if (ok) sante[4] else 0f, app.maxOfOrNull { it.cpuWorst } ?: 0f),
+            gapWorst = maxOf(if (ok) sante[5] else 0f, app.maxOfOrNull { it.gapWorst } ?: 0f),
+            burst = s.framesPerBurst, buffer = s.bufferSize, rate = s.sampleRate,
+        )
+    }
 
     override fun arreter() {
         NativeEngine.stopTransport()

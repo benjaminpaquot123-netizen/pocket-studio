@@ -62,7 +62,11 @@ class MoteurSeulTest {
     }
 
     /** A made-up engine and clock: [attendre] moves the clock, the engine counts what it gets. */
-    private class Faux(val xrunsParLecture: Int = 0, val crete: Float = 0.5f, val cpu: Float = 0.2f) : MoteurSeul.Moteur {
+    private class Faux(
+        val xrunsParLecture: Int = 0, val crete: Float = 0.5f, val cpu: Float = 0.2f,
+        /** When set, the reading number n (from 1) instead of the fixed one. */
+        val lecture: ((Int) -> Sonde.Lecture)? = null,
+    ) : MoteurSeul.Moteur {
         var t = 0L
         val recues = ArrayList<Int>()
         var demarre = 0; var arrete = 0; var libere = 0; var lectures = 0
@@ -74,7 +78,10 @@ class MoteurSeulTest {
         override fun stems() { recues += -4 }
         override fun envoyer(type: Int, value: Float, a: Int, b: Int): Boolean { recues += type; return true }
         override fun swaps() = (t / 2000).toInt()
-        override fun lire(): Sonde.Lecture { lectures++; return Sonde.Lecture(xrunsParLecture * lectures, cpu, crete, false, true, true, cpuWorst = cpu * 2) }
+        override fun lire(): Sonde.Lecture {
+            lectures++
+            return lecture?.invoke(lectures) ?: Sonde.Lecture(xrunsParLecture * lectures, cpu, crete, false, true, true, cpuWorst = cpu * 2)
+        }
         override fun arreter() { arrete++ }
         override fun liberer() { libere++ }
         override fun latence() = 42.0
@@ -122,6 +129,69 @@ class MoteurSeulTest {
             compose.onNodeWithTag("moteur_seul_${r.morceau}_6").assertTextContains("micro non autorisé", substring = true)
             assertEquals(Feu.ROUGE, r.feu)
         }
+    }
+
+    private fun jouer(moteur: Faux, micro: Micro? = null, secondes: Int = 4) = runBlocking {
+        MoteurSeul.jouer(
+            "techno", MoteurSeul.morceau("techno"), moteur, micro, tmp.newFolder(),
+            maintenant = { moteur.t }, attendre = { moteur.t += it }, io = Dispatchers.Unconfined, secondes = secondes,
+        )
+    }
+
+    @Test
+    fun ms2_theNumbersAreTheEnginesWorstAndOnlyThisSongs() {
+        // Reading 1 is the song's start: 5 dropouts already, the rest of the process's. One spike mid-song.
+        val moteur = Faux(lecture = { n ->
+            val pic = n == 6
+            Sonde.Lecture(5 + n / 4, if (pic) 0.4f else 0.3f, if (pic) 0.98f else 0.2f, n >= 8, true, true, cpuWorst = if (pic) 1.7f else 0.5f)
+        })
+        val r = jouer(moteur)
+        assertEquals(1.7f, r.pireBloc, 1e-6f)
+        assertEquals(0.98f, r.crete, 1e-6f)
+        assertTrue("non-finite turned on mid-song", r.nonFini)
+        val dernier = 5 + moteur.lectures / 4
+        assertEquals(dernier - 5, r.xruns)
+        assertTrue(r.charge in 0.3f..0.4f)
+    }
+
+    @Test
+    fun ms2_aCleanSongStaysCleanAndNonFiniteAlreadyOnIsNotHidden() {
+        val propre = jouer(Faux(lecture = { Sonde.Lecture(2, 0.2f, 0.3f, false, true, true, cpuWorst = 0.4f) }))
+        assertEquals(0, propre.xruns)
+        assertTrue(!propre.nonFini)
+        assertEquals(0.4f, propre.pireBloc, 1e-6f)
+        // Sticky for the whole process: already on at the start, it cannot be read as clean.
+        val colle = jouer(Faux(lecture = { Sonde.Lecture(0, 0.2f, 0.3f, true, true, true) }))
+        assertTrue(colle.nonFini)
+    }
+
+    @Test
+    fun ms2_aMicrophoneThatFailsShowsNoGapCountNotZero() {
+        val enPanne = object : Micro {
+            override val rate = 48_000
+            override fun autorise() = true
+            override fun ecouter(ms: Long, avant: () -> Unit, recevoir: (FloatArray, Int) -> Unit) = error("no microphone")
+        }
+        val r = jouer(Faux(), enPanne)
+        assertNull(r.trous)
+        assertEquals(Feu.GRIS, r.feuTrous)
+    }
+
+    @Test
+    fun ms1_aCommandTheQueueNeverTakesIsNotCounted() {
+        val plein = object : MoteurSeul.Moteur by Faux() {
+            var t = 0L
+            override fun envoyer(type: Int, value: Float, a: Int, b: Int) = false
+        }
+        val r = runBlocking {
+            MoteurSeul.jouer(
+                "techno", MoteurSeul.morceau("techno"), plein, null, tmp.newFolder(),
+                maintenant = { plein.t }, attendre = { plein.t += it }, io = Dispatchers.Unconfined, secondes = 1,
+            )
+        }
+        val avantLaPremiere = MoteurSeul.morceau("techno").takeWhile { it !is MoteurSeul.Ligne.Cmd }
+            .count { it !is MoteurSeul.Ligne.AttendreMs && it !is MoteurSeul.Ligne.AttendreSwaps }
+        assertEquals(avantLaPremiere, r.commandes)
     }
 
     @Test

@@ -1,0 +1,6 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+timeline_screen/tab_Structure
+rhythm/tab_Sons

@@ -1,0 +1,5 @@
+launch
+rhythm/tab_Sons
+synth/tab_Sons
+dialogue:sound_chooser
+dialogue:track_menu_sheet

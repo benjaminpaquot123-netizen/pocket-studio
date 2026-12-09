@@ -1,0 +1,58 @@
+#0 SIEGE lang=de device=phone font=100 mode=pro theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.9 simule_s=2.4 jvm_s=23.0 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 34110f7ae2 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 499
+#1 DOIGT launch_new « Neuer Song »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 21cfe7603c | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 468
+#2 DOIGT starter_wizard « Mach mir einen Track »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 8976180700 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1022
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE e0ebff3127 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « Löschen » 4.24:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Löschen » 4.44:1 (needs 4.5:1, 14 sp)
+#4 > touche 294 411
+#4 DOIGT wizard_family_House « House »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE 190962718d | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Klassischer House, geboren in Chicago: ein fröhliches Piano, eine Kick auf jedem Schlag und ein „Tss“ zwischen den Schlägen. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: MK & Dom Dolla – Rhyme Dust (2023) » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#5 LAYOUT CUT « Der House der großen Clubs von heute: ein trockener, rollender Beat, ein eingängiger Bass, kaum Akkorde. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: John Summit & Hayla – Where You Are (2023) » ellipsized (« … »)
+#5 LAYOUT CUT « Acid von heute, 1987 in Chicago geboren: die kleine Zaubermaschine, die TB-303, lässt eine kreisende Basslinie „quietschen“ und aufgehen, über einer harten 909-Kick. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Charlotte de Witte – Doppler (2020) » ellipsized (« … »)
+#5 LAYOUT CUT « Der englische „2-Step“ der späten 90er: eine Bassdrum, die Schläge auslässt, swingende Hi-Hats, eine jazzige Orgel und Vocal-Schnipsel. Der Name kommt von einem Club in New York. » ellipsized (« … »)
+#5 > touche 294 702
+#5 DOIGT wizard_style_deep_house « Deep House »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE e3e809aafb | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 322 870
+#6 DOIGT wizard_style_choose_deep_house « Diesen Stil wählen und weiter »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE 1fdcce4b7f | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « Komplett » 4.44:1 (needs 4.5:1, 16 sp)
+#7 > touche 294 228
+#7 DOIGT wizard_create_now « Sofort mit den empfohlenen Optionen erst »
+#8 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 537615822d | project=p-48f35b17 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT TARGET « Ton von Drums Drums stummschalten an » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Spur Drums solo hören aus » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Ton von Bass Bass stummschalten an » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Spur Bass solo hören aus » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Ton von Stabs Stabs stummschalten an » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Spur Stabs solo hören aus » 40 x 22 dp (touch 48 x 48)
+#8 > touche 174 1158
+#8 DOIGT tab_Sons « Sounds »
+#9 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a0a8611966 | project=p-48f35b17 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « 808 1 · Sélection House » ellipsized (« … »)
+#9 > touche 294 990
+#9 DOIGT guide_bar « Guide »

@@ -1,0 +1,61 @@
+Écran 4 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 टेम्पो » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « पैक… » ▾ [désactivé] @ 347,135
+bouton ★ « चुनौती » @ 532,135
+bouton « ? » @ 461,135
+bouton @ 77,268
+texte « + » @ 77,268
+bouton @ 205,268
+texte « + » @ 205,268
+bouton @ 333,268
+texte « + » @ 333,268
+bouton @ 461,268
+texte « + » @ 461,268
+bouton @ 77,438
+texte « + » @ 77,438
+bouton @ 205,438
+texte « + » @ 205,438
+bouton @ 333,438
+texte « + » @ 333,438
+bouton @ 461,438
+texte « + » @ 461,438
+bouton @ 77,608
+texte « + » @ 77,608
+bouton @ 205,608
+texte « + » @ 205,608
+bouton @ 333,608
+texte « + » @ 333,608
+bouton @ 461,608
+texte « + » @ 461,608
+bouton @ 77,778
+texte « + » @ 77,778
+bouton @ 205,778
+texte « + » @ 205,778
+bouton @ 333,778
+texte « + » @ 333,778
+bouton @ 461,778
+texte « + » @ 461,778
+texte « बजाने को तैयार पैड्स बन रहे हैं… » @ 144,927
+bouton « ? » @ 458,1008
+icône ✕ @ 516,1008
+texte « चुनौती » @ 236,1008
+texte « चुनौती के पैड आ रहे हैं… » @ 294,1071
+bouton ■ « सब रोको » @ 66,1167
+bouton « जो बजा रहा हूँ, रिकॉर्ड करो » @ 247,1167
+bouton ⋯ « और » @ 503,1167
+bouton « ? » @ 402,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

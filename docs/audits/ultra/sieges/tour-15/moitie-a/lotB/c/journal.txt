@@ -1,0 +1,123 @@
+#0 SIEGE lang=pt-BR device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.6 simule_s=2.4 jvm_s=22.3 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE f72db3044e | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 805 1395
+#1 DOIGT scroll_hint « ↓ mais 2 »
+#2 ROUTE launch | MODE pro | EMPREINTE a92ab762f4 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 450 1300 450 700
+#2 DOIGT launch_voice « Gravar minha voz ou violão »
+#3 ROUTE launch | MODE pro | EMPREINTE ef01c61c3c | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 450 100
+#3 DOIGT launch_continue « Continuar »
+#4 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7eb795a663 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 676 183
+#4 DOIGT track_0 « Synth »
+#5 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d9725bdb41 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 825 186
+#5 DOIGT track_sound_0 « Trocar o som de Synth »
+#6 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE edd994504b | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « Som de: Synth » over the touchable « Fechar planilha » (155 x 28 dp)
+#6 LAYOUT OVERLAP « Toque num som: ele substitui o desta faixa na música inteira. » over the touchable « Fechar planilha » (368 x 18 dp)
+#6 LAYOUT OVERLAP « Fechar » over the touchable « Fechar planilha » (46 x 20 dp)
+#6 LAYOUT OVERLAP « Baixos » over the touchable « Fechar planilha » (52 x 24 dp)
+#6 LAYOUT OVERLAP « Baixo redondo » over the touchable « Fechar planilha » (97 x 17 dp)
+#6 LAYOUT OVERLAP « Serra · sustentado » over the touchable « Fechar planilha » (110 x 16 dp)
+#6 LAYOUT OVERLAP « Baixo sub » over the touchable « Fechar planilha » (66 x 17 dp)
+#6 LAYOUT OVERLAP « Triângulo · sustentado » over the touchable « Fechar planilha » (134 x 16 dp)
+#6 LAYOUT OVERLAP « Baixo reese » over the touchable « Fechar planilha » (78 x 17 dp)
+#6 LAYOUT OVERLAP « Reese moderno » over the touchable « Fechar planilha » (105 x 17 dp)
+#6 LAYOUT OVERLAP « Serra · 5 vozes · sustentado » over the touchable « Fechar planilha » (166 x 16 dp)
+#6 LAYOUT OVERLAP « Baixo wobble » over the touchable « Fechar planilha » (91 x 17 dp)
+#6 LAYOUT OVERLAP « Baixo que fala » over the touchable « Fechar planilha » (95 x 17 dp)
+#6 LAYOUT OVERLAP « Baixo growl » over the touchable « Fechar planilha » (79 x 17 dp)
+#6 LAYOUT OVERLAP « Serra · 3 vozes · sustentado » over the touchable « Fechar planilha » (167 x 16 dp)
+#6 LAYOUT OVERLAP « Reese DnB » over the touchable « Fechar planilha » (72 x 17 dp)
+#6 LAYOUT OVERLAP « Baixo riddim » over the touchable « Fechar planilha » (84 x 17 dp)
+#6 LAYOUT OVERLAP « Quadrada · sustentado » over the touchable « Fechar planilha » (135 x 16 dp)
+#6 LAYOUT OVERLAP « Baixo neuro » over the touchable « Fechar planilha » (80 x 17 dp)
+#6 LAYOUT OVERLAP « Sub puro » over the touchable « Fechar planilha » (61 x 17 dp)
+#6 LAYOUT OVERLAP « Baixo rolante » over the touchable « Fechar planilha » (88 x 17 dp)
+#6 LAYOUT OVERLAP « Baixo pluck » over the touchable « Fechar planilha » (78 x 17 dp)
+#6 LAYOUT OVERLAP « Serra · curto » over the touchable « Fechar planilha » (74 x 16 dp)
+#6 LAYOUT OVERLAP « 808 de synth » over the touchable « Fechar planilha » (88 x 17 dp)
+#6 LAYOUT OVERLAP « Donk » over the touchable « Fechar planilha » (35 x 17 dp)
+#6 LAYOUT OVERLAP « Triângulo · curto » over the touchable « Fechar planilha » (99 x 16 dp)
+#6 LAYOUT OVERLAP « Sub quente » over the touchable « Fechar planilha » (77 x 17 dp)
+#6 LAYOUT OVERLAP « Aleatório » over the touchable « Fechar planilha » (63 x 20 dp)
+#6 LAYOUT OVERLAP « Guardar este som » over the touchable « Fechar planilha » (121 x 20 dp)
+#6 LAYOUT OVERLAP « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » over the touchable « Fechar planilha » (455 x 18 dp)
+#6 LAYOUT OVERLAP « INSTRUMENTOS REAIS » over the touchable « Fechar planilha » (156 x 16 dp)
+#6 LAYOUT OVERLAP « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » over the touchable « Fechar planilha » (564 x 36 dp)
+#6 LAYOUT OVERLAP « Piano de cauda » over the touchable « Fechar planilha » (103 x 17 dp)
+#6 LAYOUT OVERLAP « Para baixar: 11 MB » over the touchable « Fechar planilha » (107 x 16 dp)
+#6 LAYOUT OVERLAP « Piano de concerto » over the touchable « Fechar planilha » (122 x 17 dp)
+#6 LAYOUT OVERLAP « Para baixar: 16 MB » over the touchable « Fechar planilha » (109 x 16 dp)
+#6 LAYOUT OVERLAP « Cordas » over the touchable « Fechar planilha » (48 x 17 dp)
+#6 LAYOUT OVERLAP « Para baixar: 9 MB » over the touchable « Fechar planilha » (104 x 16 dp)
+#6 LAYOUT OVERLAP « Cordas pizzicato » over the touchable « Fechar planilha » (114 x 17 dp)
+#6 LAYOUT OVERLAP « Para baixar: 2 MB » over the touchable « Fechar planilha » (103 x 16 dp)
+#6 LAYOUT OVERLAP « Metais » over the touchable « Fechar planilha » (45 x 5 dp)
+#6 LAYOUT OVERLAP « Madeiras » over the touchable « Fechar planilha » (63 x 5 dp)
+#6 > touche 60 195
+#6 DOIGT synth_sounds_back
+#6 DIALOGUE 0.6 s
+#7 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 191e3059fe | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Buscar um som (caixa, conga, sirene…) » over the touchable « Fechar planilha » (299 x 24 dp)
+#7 LAYOUT OVERLAP « 16 sons » over the touchable « Fechar planilha » (45 x 18 dp)
+#7 LAYOUT OVERLAP « Leads » over the touchable « Fechar planilha » (47 x 24 dp)
+#7 LAYOUT OVERLAP « 6 sons » over the touchable « Fechar planilha » (40 x 18 dp)
+#7 LAYOUT OVERLAP « Pads » over the touchable « Fechar planilha » (38 x 24 dp)
+#7 LAYOUT OVERLAP « 4 sons » over the touchable « Fechar planilha » (40 x 18 dp)
+#7 LAYOUT OVERLAP « Pluck » over the touchable « Fechar planilha » (43 x 24 dp)
+#7 LAYOUT OVERLAP « Teclas » over the touchable « Fechar planilha » (50 x 24 dp)
+#7 LAYOUT OVERLAP « 2 sons » over the touchable « Fechar planilha » (40 x 18 dp)
+#7 LAYOUT OVERLAP « Efeitos » over the touchable « Fechar planilha » (53 x 24 dp)
+#7 LAYOUT OVERLAP « Toque em ☆ num som para achá-lo em “Favoritos”. » over the touchable « Fechar planilha » (311 x 18 dp)
+#7 LAYOUT OVERLAP « Metais » over the touchable « Fechar planilha » (45 x 17 dp)
+#7 LAYOUT OVERLAP « Para baixar: 6 MB » over the touchable « Fechar planilha » (104 x 16 dp)
+#7 LAYOUT OVERLAP « Madeiras » over the touchable « Fechar planilha » (63 x 17 dp)
+#7 LAYOUT OVERLAP « Para baixar: 7 MB » over the touchable « Fechar planilha » (102 x 16 dp)
+#7 LAYOUT OVERLAP « Harpa » over the touchable « Fechar planilha » (41 x 17 dp)
+#7 LAYOUT OVERLAP « Para baixar: 4 MB » over the touchable « Fechar planilha » (104 x 13 dp)
+#7 LAYOUT OVERLAP « Baixo 808 » over the touchable « Fechar planilha » (68 x 17 dp)
+#7 LAYOUT OVERLAP « Desliza de uma nota para outra, nada para baixar » over the touchable « Fechar planilha » (219 x 21 dp)
+#7 > touche 450 397
+#7 DOIGT synth_sounds_folder_Leads « Leads »
+#7 DIALOGUE 0.5 s
+#8 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 3b1d2aabad | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « Lead » over the touchable « Fechar planilha » (33 x 17 dp)
+#8 LAYOUT OVERLAP « Lead quadrado » over the touchable « Fechar planilha » (101 x 17 dp)
+#8 LAYOUT OVERLAP « Lead acid » over the touchable « Fechar planilha » (65 x 17 dp)
+#8 LAYOUT OVERLAP « Supersaw » over the touchable « Fechar planilha » (68 x 17 dp)
+#8 LAYOUT OVERLAP « Serra · 7 vozes · sustentado » over the touchable « Fechar planilha » (165 x 16 dp)
+#8 LAYOUT OVERLAP « Lead trance » over the touchable « Fechar planilha » (79 x 17 dp)
+#8 LAYOUT OVERLAP « Serra · 4 vozes · sustentado » over the touchable « Fechar planilha » (167 x 16 dp)
+#8 LAYOUT OVERLAP « Hoover » over the touchable « Fechar planilha » (49 x 17 dp)
+#8 LAYOUT OVERLAP « Para baixar: 4 MB » over the touchable « Fechar planilha » (104 x 16 dp)
+#8 LAYOUT OVERLAP « Desliza de uma nota para outra, nada para baixar » over the touchable « Fechar planilha » (219 x 32 dp)
+#8 LAYOUT OVERLAP « Gravações: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domínio público), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Fechar planilha » (560 x 36 dp)
+#8 > touche 666 602
+#8 DOIGT synth_sounds_19 « Supersaw »
+#8 DIALOGUE 0.5 s
+#9 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 571826964c | project=projet-1 no tuto
+#9 SON Son : 1 note du synthé.
+#9 LAYOUT OVERLAP « Minha primeira batida » over « Som novo: Supersaw » (139 x 11 dp)
+#9 LAYOUT OVERLAP « Minha primeira batida » over « Cancelar » (4 x 11 dp)
+#9 LAYOUT OVERLAP « Salvo » over « Som novo: Supersaw » (34 x 9 dp)
+#9 LAYOUT OVERLAP « Minha primeira batida » over the touchable « Fechar » (172 x 19 dp)
+#9 LAYOUT OVERLAP « Salvo » over the touchable « Fechar » (34 x 18 dp)
+#9 LAYOUT CONTRAST « Cancelar » 3.63:1 (needs 4.5:1, 14 sp)
+#9 LAYOUT LABEL « done_bar » touchable without text nor description
+#9 > touche 741 186
+#9 DOIGT track_0 « Supersaw »
+#10 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE a3f2058933 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.

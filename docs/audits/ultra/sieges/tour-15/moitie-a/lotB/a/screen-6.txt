@@ -1,0 +1,17 @@
+Écran 6 (588x1278)
+texte « Mach mir einen Track » @ 195,35
+icône ✕ @ 546,48
+texte « Schritt 1: Wähl einen Stil » @ 133,69
+texte « Ändern » @ 415,120
+texte « Dieser Song wird im Modus Pro sein. » @ 191,120
+texte « Wähl einen Stil: Ich baue die Drums und dann die Teile des Songs. Du kannst alles ändern. Tippe auf eine Karte, um ihre Beschreibung zu lesen, ▶ zum Anhören. » @ 294,210
+bouton (éclair) « Techno 10 Stile » ⌄ [état « geschlossen »] @ 294,315
+bouton (disque) « House 9 Stile » ⌃ [état « offen »] @ 294,411
+bouton « House 122 BPM Klassischer House, geboren in Chicago: ein fröhliches Piano, eine Kick auf jedem Schlag und ein „Tss“ zwischen den Schlägen. Zur Orientierung: MK & Dom Dolla – Rhyme Dust (2023) » @ 294,540
+icône ▶ @ 57,510
+bouton ✓ « Deep House House · 120 BPM Sanfter, warmer House: weiches E-Piano, runder Bass, Sonnenuntergangsstimmung. Zur Orientierung: • Ben Böhmer – Beyond Beliefs (2019) • Lane 8 – Brightest Lights (2020) • Mr. Fingers – Can You Feel It (1986) • Kerri Chandler – Bar A Thym (2005) • Pepe Braddock – Deep Burnt (1999) • Mr. Fingers – Mystery of Love (1985) » @ 294,880
+icône ▶ @ 57,672
+bouton ▶ «  Erstellen und anhören » @ 322,786
+bouton « Diesen Stil wählen und weiter » @ 322,870
+bouton ✓ « Tech House House · 126 BPM Der House der großen Clubs von heute: ein trockener, rollender Beat, ein eingängiger Bass, kaum Akkorde. Zur Orientierung: John Summit & Hayla – Where You Are (2023) » [coupé] @ 294,1212
+icône ▶ @ 57,1191

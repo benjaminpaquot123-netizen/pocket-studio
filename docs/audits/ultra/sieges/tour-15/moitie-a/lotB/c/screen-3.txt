@@ -1,0 +1,15 @@
+Écran 3 (900x1509)
+bouton ✓ « Continuar Pro Minha primeira batida Loop de 1 comp. Salvo agora mesmo » → @ 450,100
+bouton (étincelles) « Nova música Um estilo com um toque, ou “Faça uma música pra mim”. » → @ 450,291
+bouton (dossier ouvert) « Meus projetos Abrir outra música, copiar ou renomear. » → @ 450,447
+bouton (quatre vagues) « Remix Separação das faixas: bateria, baixo, voz e o resto. » → @ 450,603
+bouton (grille de pads) « Pad Live NOVO Pads prontos para tocar, seus sons, efeitos live. Já sai som na hora. » → @ 450,763
+bouton ★ ★ ★ « Desafios Ouça um ritmo, repita nos pads: ganhe estrelas. » → @ 450,924
+bouton (micro) « Gravar minha voz ou violão O microfone grava por cima da sua música, bem no ritmo. » → @ 450,1080
+bouton (chapeau de diplômé) « Estou aprendendo Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » → @ 450,1240
+icône (drapeau) « Minha primeira música, com o Guia » @ 328,1371
+icône (casque) « Ouvir uma demo » @ 669,1371
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

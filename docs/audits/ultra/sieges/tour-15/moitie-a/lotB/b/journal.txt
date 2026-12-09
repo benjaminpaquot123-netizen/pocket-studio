@@ -1,0 +1,56 @@
+#0 SIEGE lang=hi device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.6 simule_s=2.4 jvm_s=22.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 50e168d43d | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 501 1164
+#1 DOIGT scroll_hint « ↓ 4 और »
+#2 ROUTE welcome | MODE simple | EMPREINTE 176d94d8ad | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 400
+#2 DOIGT welcome_remix « गाने से आवाज़ अलग करो »
+#3 ROUTE welcome | MODE simple | EMPREINTE 720f240bcd | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1054
+#3 DOIGT launch_challenges « चुनौतियाँ: एक रिदम सुनो, पैड पर दोहराओ,  »
+#4 ROUTE padlive | MODE simple | EMPREINTE 69f68ecc03 | project=p-b8e66768 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « पैक… » ellipsized (« … »)
+#4 LAYOUT OVERLAP « 124 » over « A » (12 x 16 dp)
+#4 LAYOUT OVERLAP « ? » over « चुनौती » (9 x 3 dp)
+#4 LAYOUT OVERLAP « ? » over the touchable « खाली, पैड A14 » (7 x 7 dp)
+#4 LAYOUT OVERLAP « 124 » over the touchable « पेज A · खाली » (32 x 19 dp)
+#4 LAYOUT OVERLAP « ? » over the touchable « चुनौती: यह रिदम दोबारा बजाओ » (9 x 24 dp)
+#4 LAYOUT OVERLAP « 124 » over the touchable « सिंपल मोड। मोड बदलने के लिए छुओ। मोड बदल » (38 x 24 dp)
+#4 LAYOUT OVERLAP « टेम्पो » over the touchable « सिंपल मोड। मोड बदलने के लिए छुओ। मोड बदल » (21 x 16 dp)
+#4 LAYOUT OVERLAP « REC » over the touchable « यह पार्ट बजाओ यह पार्ट बजाओ » (26 x 16 dp)
+#4 LAYOUT OVERLAP « A » over the touchable « टेम्पो: 124 थाप प्रति मिनट टेम्पो बदलो » (12 x 24 dp)
+#4 LAYOUT OVERLAP « B » over the touchable « टेम्पो: 124 थाप प्रति मिनट टेम्पो बदलो » (11 x 24 dp)
+#4 LAYOUT OVERLAP « चुनौती » over the touchable « स्क्रीन पर लेबल लगाओ » (29 x 15 dp)
+#4 LAYOUT OVERLAP « + » over the touchable « काउंट-इन: 1 बार » (11 x 17 dp)
+#4 LAYOUT OVERLAP « बजाने को तैयार पैड्स बन रहे हैं… » over the touchable « स्टेप 1 लगाओ या हटाओ खाली » (38 x 20 dp)
+#4 LAYOUT OVERLAP « बजाने को तैयार पैड्स बन रहे हैं… » over the touchable « स्टेप 2 लगाओ या हटाओ खाली » (38 x 20 dp)
+#4 LAYOUT OVERLAP « बजाने को तैयार पैड्स बन रहे हैं… » over the touchable « स्टेप 3 लगाओ या हटाओ खाली » (39 x 20 dp)
+#4 LAYOUT OVERLAP « बजाने को तैयार पैड्स बन रहे हैं… » over the touchable « स्टेप 4 लगाओ या हटाओ खाली » (25 x 20 dp)
+#4 LAYOUT OVERLAP « चुनौती » over the touchable « गाइड खोलो समेटा हुआ » (35 x 20 dp)
+#4 LAYOUT OVERLAP « ? » over the touchable « गाइड खोलो समेटा हुआ » (7 x 15 dp)
+#4 LAYOUT OVERLAP « चुनौती के पैड आ रहे हैं… » over the touchable « आख़िरी काम वापस लो » (52 x 20 dp)
+#4 LAYOUT OVERLAP « चुनौती के पैड आ रहे हैं… » over the touchable « फिर से करो » (56 x 20 dp)
+#4 > touche 51 45
+#4 DOIGT padlive_back
+#5 ROUTE launch | MODE simple | EMPREINTE 9f5a62b19f | project=p-b8e66768 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 294 505
+#5 DOIGT launch_new « नया गाना »
+#6 ROUTE dialogue:new_project | MODE simple | EMPREINTE cfb6eb65ba | project=p-b8e66768 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 353 677
+#6 DOIGT one_touch_trap « Trap »
+#7 ROUTE dialogue:mode_step | MODE simple | EMPREINTE 797265fc75 | project=p-b8e66768 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 294 824
+#7 DOIGT mode_card_simple « सिंपल »
+#8 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 574f53fe8d | project=p-64acc3aa no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 > touche 471 42
+#8 DOIGT top_record

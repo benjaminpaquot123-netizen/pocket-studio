@@ -1,0 +1,6 @@
+welcome
+padlive
+launch
+dialogue:new_project
+dialogue:mode_step
+simple_tracks/tab_simple_Morceau

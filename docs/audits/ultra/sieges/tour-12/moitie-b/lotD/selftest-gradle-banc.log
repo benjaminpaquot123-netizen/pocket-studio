@@ -1,0 +1,90 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33133 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+Starting a Gradle Daemon, 1 stopped Daemon could not be reused, use --status for details
+Calculating task graph as no cached configuration is available for tasks: :app:testDebugUnitTest --tests com.pocketstudio.app.human.Bench* --tests com.pocketstudio.app.human.Tour*AppProof*Test --rerun
+> Task :app:preBuild UP-TO-DATE
+> Task :project-model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :engine:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig FROM-CACHE
+> Task :engine:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources FROM-CACHE
+> Task :engine:processDebugNavigationResources FROM-CACHE
+> Task :separation:preBuild UP-TO-DATE
+> Task :separation:preDebugBuild UP-TO-DATE
+> Task :separation:processDebugNavigationResources FROM-CACHE
+> Task :ui-components:preBuild UP-TO-DATE
+> Task :ui-components:preDebugBuild UP-TO-DATE
+> Task :ui-components:processDebugNavigationResources FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
+> Task :engine:generateDebugResources FROM-CACHE
+> Task :engine:packageDebugResources FROM-CACHE
+> Task :project-model:processResources
+> Task :engine:javaPreCompileDebug FROM-CACHE
+> Task :separation:generateDebugResources FROM-CACHE
+> Task :separation:packageDebugResources FROM-CACHE
+> Task :separation:parseDebugLocalResources FROM-CACHE
+> Task :separation:generateDebugRFile FROM-CACHE
+> Task :engine:parseDebugLocalResources FROM-CACHE
+> Task :engine:generateDebugRFile FROM-CACHE
+> Task :separation:compileDebugKotlin FROM-CACHE
+> Task :separation:javaPreCompileDebug FROM-CACHE
+> Task :separation:compileDebugJavaWithJavac NO-SOURCE
+> Task :engine:compileDebugKotlin FROM-CACHE
+> Task :engine:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:processDebugNavigationResources FROM-CACHE
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :app:generateDebugRFile FROM-CACHE
+> Task :ui-components:generateDebugResources FROM-CACHE
+> Task :engine:bundleLibCompileToJarDebug
+> Task :separation:bundleLibCompileToJarDebug
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :ui-components:javaPreCompileDebug FROM-CACHE
+> Task :separation:writeDebugAarMetadata
+> Task :engine:writeDebugAarMetadata
+> Task :ui-components:writeDebugAarMetadata
+> Task :ui-components:packageDebugResources FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :ui-components:parseDebugLocalResources FROM-CACHE
+> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :ui-components:generateDebugRFile FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :engine:extractDeepLinksDebug FROM-CACHE
+> Task :engine:processDebugManifest FROM-CACHE
+> Task :separation:extractDeepLinksDebug FROM-CACHE
+> Task :separation:processDebugManifest FROM-CACHE
+> Task :ui-components:extractDeepLinksDebug FROM-CACHE
+> Task :ui-components:processDebugManifest FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :engine:mapDebugSourceSetPaths
+> Task :engine:compileDebugLibraryResources FROM-CACHE
+> Task :app:mergeDebugResources FROM-CACHE
+> Task :separation:mapDebugSourceSetPaths
+> Task :ui-components:mapDebugSourceSetPaths
+> Task :separation:compileDebugLibraryResources FROM-CACHE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :ui-components:compileDebugLibraryResources FROM-CACHE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :engine:generateDebugAssets UP-TO-DATE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :engine:mergeDebugAssets
+> Task :separation:generateDebugAssets UP-TO-DATE
+> Task :separation:mergeDebugAssets
+> Task :ui-components:generateDebugAssets UP-TO-DATE
+> Task :ui-components:mergeDebugAssets
+> Task :app:defaultSounds
+> Task :app:processDebugResources FROM-CACHE
+> Task :engine:bundleLibRuntimeToJarDebug
+> Task :engine:processDebugJavaRes
+> Task :separation:bundleLibRuntimeToJarDebug
+> Task :separation:processDebugJavaRes
+> Task :app:mergeDebugAssets
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:mergeDebugUnitTestManifest
+> Task :app:processDebugUnitTestManifest
+> Task :app:generateDebugUnitTestConfig
+> Task :project-model:compileKotlin

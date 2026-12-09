@@ -1,0 +1,130 @@
+tampon : ce tampon est celui d'un autre lot (lot: /tmp/tmpycsdz2rx) : relance scripts/bench/selftest.sh /tmp/tmpycsdz2rx/autre-lot
+tampon : les start.txt des sièges de /tmp/tmpycsdz2rx ont changé depuis le selftest (le tampon couvre exactement les start.txt présents quand il a tourné ; présents maintenant : z ) : laisse seulement les start.txt des sièges à jouer (mets les autres de côté hors du dépôt), PUIS relance scripts/bench/selftest.sh /tmp/tmpycsdz2rx
+tampon : le code a changé depuis le selftest (commit ou fichiers hors docs/) : relance scripts/bench/selftest.sh /tmp/tmpycsdz2rx
+ultra bench scripts: OK
+cas des scripts : verts
+.................................................................../home/user/fx-int/scripts/bench/test_portail3.py:1014: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/fx-int/scripts/bench/juge-paires-nommees.tsv'>
+  raw = open(os.path.join(root, "scripts", "bench", "juge-paires-nommees.tsv"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....................
+----------------------------------------------------------------------
+Ran 88 tests in 11.501s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.213s
+
+OK
+...................ss..........................................
+----------------------------------------------------------------------
+Ran 63 tests in 14.945s
+
+OK (skipped=2)
+........................................................s.......
+----------------------------------------------------------------------
+Ran 64 tests in 11.168s
+
+OK (skipped=1)
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.318s
+
+OK
+../home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcgr6tc6g/vert/docs/audits/ultra/portail/2026-12-09-tour-9-a/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcgr6tc6g/vert/docs/audits/ultra/portail/2026-12-09-tour-9-b/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcgr6tc6g/vert/docs/audits/ultra/portail/2026-12-09-tour-9-c/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_fo56x8r/rouge/docs/audits/ultra/portail/2026-12-09-tour-9-a/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpm43wtuzt/juge/docs/audits/ultra/portail/2026-12-09-tour-9-a/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpm43wtuzt/juge/docs/audits/ultra/portail/2026-12-09-tour-9-b/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpm43wtuzt/juge/docs/audits/ultra/portail/2026-12-09-tour-9-c/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/verifie-chantier.py:496: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpm43wtuzt/juge/docs/audits/ultra/portail/2026-12-09-tour-9-p/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................
+----------------------------------------------------------------------
+Ran 21 tests in 27.076s
+
+OK
+/home/user/fx-int/scripts/bench/test_live_bench_report.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp7fnahs1d/log/pop.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.csv"), "w").write("\n".join([HEADER] + rows([-14.0] * 10, -14.0)) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/test_live_bench_report.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp7fnahs1d/log/pop.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.txt"), "w").write("")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/test_live_bench_report.py:35: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp7fnahs1d/log/pop.lead.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.lead.csv"), "w").write("\n".join([HEADER] + rows([-90.0] * 2 + [-26.0] * 8, -26.0)) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/test_live_bench_report.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/fx-int/scripts/live-bench.sh' mode='r' encoding='utf-8'>
+  text = open(os.path.join(ROOT, "scripts", "live-bench.sh"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/test_live_bench_report.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp7fnahs1d/report.md' mode='r' encoding='utf-8'>
+  return open(out, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/fx-int/scripts/bench/test_live_bench_report.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp11u_uhkm/log/pop.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.csv"), "w").write("\n".join([HEADER] + rows([-14.0] * 10, -14.0)) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/test_live_bench_report.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp11u_uhkm/log/pop.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.txt"), "w").write("")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/fx-int/scripts/bench/test_live_bench_report.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp11u_uhkm/report.md' mode='r' encoding='utf-8'>
+  return open(out, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 2 tests in 0.062s
+
+OK
+test_seat_exports: OK (Spotify and club files measured, unreadable files refused)
+test_audit_emulator: OK (install over the previous APK, notifications asked by the app, battery, bmgr, crash fails)
+vert  portal merges and traces after the freeze pass
+vert  a package's own merges are not checked
+vert  a hand merge on the integration is refused
+vert  a package head holding the hand merge is refused
+vert  a head from before the hand merge passes
+vert  a head from before the freeze passes
+vert  on a shallow CI checkout, --fetch finds the hand merge
+vert  with --fetch, an integration branch gone from origin is a warning
+vert  an integration branch missing on origin is refused
+garde-integration : 0 rouge(s)
+vert  two open lots on one file: refused
+vert  a branch named abandoned is not an open lot
+vert  the file of an abandoned lot is free
+vert  without the list, b is open again
+vert  a branch with no commit for 30 days is not an open lot
+vert  with 60 days asked, it is open
+vert  the branch asked by --branche always counts
+lots-ouverts : 0 rouge(s)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.188s
+
+OK
+...../home/user/fx-int/scripts/bench/verifie-chantier.py:320: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/fx-int/docs/audits/ultra/retours-benjamin.md' mode='r' encoding='utf-8'>
+  for line in open(path, encoding="utf-8", errors="replace").read().splitlines():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+vert  local release without a dated request: refused
+vert  local release with a request a month old: refused
+vert  local release with an open dated request: passes
+vert  CI release without any request: passes
+vert  GitHub Actions release without any request: passes
+test_release_demandee : 0 ROUGE

@@ -42,6 +42,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.getOrNull
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -244,8 +248,18 @@ fun GuidePanel(
     // (Tour7GuideTargetInPanelTest); the panels' heights do not tell them apart (a 360 dp phone gets 264 dp, the 8-inch
     // tablet at 130 % 261 dp).
     val actionsApart = height != null && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= ACTIONS_APART_FROM_WIDTH
+    // Tour 12, T12-19 (ar: « ↓ La suite » scrolled the card while the page above went on, cut by the panel): the line
+    // stands for the page's rest too, and shows it first. Read on the panel's own layout and after each touch.
+    val view = androidx.compose.ui.platform.LocalView.current
+    val panelTop = remember { floatArrayOf(Float.NaN) }
+    var pageMore by remember { mutableStateOf(false) }
     androidx.compose.ui.layout.Layout(
-        modifier = (if (height != null) modifier.fillMaxWidth() else modifier).background(Neon.Background).guideEdge(beat, Neon.Cyan).testTag("guide_panel"),
+        modifier = (if (height != null) modifier.fillMaxWidth() else modifier).background(Neon.Background).guideEdge(beat, Neon.Cyan)
+            .onGloballyPositioned { // Lying down the panel stands beside the page: nothing of it goes on under the panel.
+                panelTop[0] = if (height != null) it.boundsInRoot().top else Float.NaN
+                pageMore = pageGoingOn(view, panelTop[0]) != null
+            }
+            .testTag("guide_panel"),
         content = {
         GuideBar(ui, open = true, toggle = actions.toggle)
         // Another card shown (decided, picked in the plan): back to the top, where the card is.
@@ -270,11 +284,20 @@ fun GuidePanel(
         }
         // A line of its own under the card, never over it (a sign drawn over the card's edge took the touches meant for
         // the buttons under it); the panel is that line higher while it shows: the card keeps its room.
-        if (scroll.canScrollForward) {
+        if (scroll.canScrollForward || pageMore) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             MoreBelow {
-                // Most of a panel's height further: what was cut at the edge comes up whole, the last line read stays in sight.
-                scope.launch { scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE) }
+                scope.launch {
+                    // The page first (most of its height in sight further), then the card: most of a panel's height
+                    // further, what was cut at the edge comes up whole, the last line read stays in sight.
+                    val page = pageGoingOn(view, panelTop[0])
+                    val byPage = page?.config?.getOrNull(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)?.action
+                    if (page == null || byPage?.invoke(0f, page.boundsInRoot.height * MORE_BELOW_SHARE) != true) {
+                        scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE)
+                    }
+                    kotlinx.coroutines.delay(MORE_BELOW_SETTLE_MS)
+                    pageMore = pageGoingOn(view, panelTop[0]) != null
+                }
             }
         }
         if (shown != null && actionsApart) {
@@ -318,6 +341,37 @@ private const val ACTIONS_APART_FROM_WIDTH = 440
 
 /** How much of the panel's height « ↓ La suite » scrolls. */
 private const val MORE_BELOW_SHARE = 0.7f
+
+/** How long « ↓ La suite » lets the page's scroll settle before it reads whether more is left (ms). */
+private const val MORE_BELOW_SETTLE_MS = 450L
+
+/**
+ * T12-19: the page's own vertical scroll above the Guide's panel (its biggest), when it goes on below; null else, or
+ * when [panelTop] is unknown (the panel lying down beside the page). Read in the window's semantics, the way TalkBack
+ * reaches every screen's scroll: the panel does not know the screens' own scroll states.
+ */
+private fun pageGoingOn(view: android.view.View, panelTop: Float): androidx.compose.ui.semantics.SemanticsNode? {
+    if (panelTop.isNaN()) return null
+    val root = (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode ?: return null
+    var best: androidx.compose.ui.semantics.SemanticsNode? = null
+    var bestArea = 0f
+    fun walk(node: androidx.compose.ui.semantics.SemanticsNode) {
+        val config = node.config
+        if (config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == "guide_panel") return
+        val bounds = node.boundsInRoot
+        if (bounds.top >= panelTop) return
+        val range = config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)
+        if (range != null && config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) != null &&
+            range.value() < range.maxValue() - 1f && bounds.height > 0f && bounds.width * bounds.height > bestArea
+        ) {
+            best = node
+            bestArea = bounds.width * bounds.height
+        }
+        node.children.forEach { walk(it) }
+    }
+    walk(root)
+    return best
+}
 
 /** The height of the line « ↓ La suite ». */
 private val MORE_BELOW_HEIGHT = 40.dp

@@ -90,7 +90,13 @@ object MoteurSeul {
         fun latence(): Double?
         /** The engine's six cumulative callback time-share bins ([Ecoute.BINS]), null when it cannot say. */
         fun parts(): LongArray? = null
+        /** The audio mode obtained ([modeDe]), null when the engine cannot say. */
+        fun modeAudio(): String? = null
     }
+
+    /** The audio mode in words: « AAudio exclusif, MMAP oui ». */
+    fun modeDe(aaudio: Boolean, exclusif: Boolean, mmap: Boolean): String = ""
+
 
     /** One song's numbers; [trous] null: the microphone did not listen. */
     data class Resultat(
@@ -103,6 +109,10 @@ object MoteurSeul {
         /** The kick's level alone (peak and RMS on hits, dB): the engine has no kick-only meter yet, so null. */
         val kickCrete: Float? = null, val kickRms: Float? = null,
         val long: Boolean = false,
+        /** The commands of the whole song (its reference), 0 when not known. */
+        val total: Int = 0,
+        /** The audio mode obtained, null: unknown. */
+        val mode: String? = null,
     ) {
         val feuCoupures get() = Feux.decrochages(xruns)
         val feuPireBloc get() = Feux.blocVrai(pireBloc)

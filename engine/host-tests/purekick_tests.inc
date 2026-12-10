@@ -68,10 +68,10 @@ void periodRange(const std::vector<float>& x, double& lo, double& hi) {
     }
 }
 
-// How long the attack's high « tac » lasts (ms): from the hit to the last half-period shorter
+// How long the attack's high « tac » lasts (ms): from the hit to the end of the last half-period shorter
 // than that of twice the tune.
 double attackMs(const std::vector<float>& x, float tune) {
-    double last = 0.0, prev = -1.0;
+    double last = 0.0, prev = 0.0;  // the sine starts at the hit, rising from zero
     for (int i = 1; i < kSecond / 10; ++i) {
         if ((x[i - 1] < 0.0f) != (x[i] < 0.0f)) {
             const double at = i - 1 + x[i - 1] / (x[i - 1] - x[i]);

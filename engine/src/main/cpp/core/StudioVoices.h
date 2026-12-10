@@ -267,7 +267,28 @@ struct StudioKick {
         fastCoef = decayCoef(hard ? 0.030f : 0.014f, sampleRate);
         slowCoef = decayCoef(hard ? 0.09f : 0.06f, sampleRate);
     }
+    // Version 1 (Settings::version, « le kick pur », lot KICK-1): one sine, phase-continuous, whose
+    // pitch falls from about five times the tune to the tune along a single exponential (time
+    // constant kPureDropSeconds: within a hertz of the tune by 30 ms, where v0's slow stage still
+    // swept 61 -> 49 Hz over the next 150 ms, « le son bizarre »), held 30 ms at full level, then
+    // falling to -40 dB at `decay`. No noise layer (v0's beater was 4 x band-passed noise into the
+    // clip: the fizz over 8 kHz), no step in the waveform (v0 added half the body for the first
+    // half of its fast stage, then dropped it), a symmetric clip (no DC), and a retrigger that
+    // lets the ringing hit fade out over 3 ms instead of cutting it (v0 restarted the phase and
+    // the level at once: a click on every hit that falls into the previous one's tail).
+    static constexpr float kPureDropSeconds = 0.003f;
+    static constexpr float kPureHoldSeconds = 0.03f;
+    static constexpr float kPureTailSeconds = 0.003f;
+    float pureHz = 0.0f, pureDrop = 0.0f, pureDropCoef = 0.99f, pureEnv = 0.0f, pureCoef = 0.999f;
+    int pureHold = 0;
+    float tailPhase = 0.0f, tailHz = 0.0f, tailAmp = 0.0f, tailStep = 0.0f;
+    bool pure(const Settings& s) const { return !hard && s.version >= 0.5f; }
+
     void hit(int sampleRate, const Settings& s, float velocity) {
+        if (pure(s)) {
+            hitPure(sampleRate, s, velocity);
+            return;
+        }
         configure(sampleRate, s);
         phase = 0.0f;
         fast = slow = 1.0f;
@@ -275,8 +296,51 @@ struct StudioKick {
         subAmp = velocity * std::clamp(s.sub, 0.0f, 1.0f);
         clickEnv = velocity * std::clamp(s.click, 0.0f, 1.0f);
     }
+    void hitPure(int sampleRate, const Settings& s, float velocity) {
+        const float sr = static_cast<float>(sampleRate);
+        // The ringing hit carries on at its own pitch and fades out under the new one.
+        tailAmp = pureEnv * amp;
+        tailPhase = phase;
+        tailHz = pureHz + pureDrop;
+        tailStep = tailAmp / (kPureTailSeconds * sr);
+        const float tune = std::clamp(s.tune, 30.0f, 120.0f);
+        phase = 0.0f;
+        pureHz = tune;
+        // Where the drop starts: 3.5 to 6.5 x the tune with the click (the « tac » of the attack).
+        pureDrop = tune * (2.5f + 3.0f * std::clamp(s.click, 0.0f, 1.0f));
+        pureDropCoef = decayCoef(kPureDropSeconds, sampleRate);
+        pureHold = static_cast<int>(kPureHoldSeconds * sr);
+        pureCoef = decayTo40dB(std::max(std::clamp(s.decay, 0.08f, 1.2f) - kPureHoldSeconds, 0.04f), sampleRate);
+        pureEnv = 1.0f;
+        amp = velocity * (1.0f + 0.5f * std::clamp(s.sub, 0.0f, 1.0f)) / 1.5f;
+        subAmp = clickEnv = 0.0f;
+    }
+    float processPure(int sampleRate, const Settings& s) {
+        const float sr = static_cast<float>(sampleRate);
+        float x = 0.0f;
+        if (tailAmp > 0.0f) {
+            tailPhase += tailHz / sr;
+            if (tailPhase >= 1.0f) tailPhase -= 1.0f;
+            x += sineOf(tailPhase) * tailAmp;
+            tailAmp = std::max(tailAmp - tailStep, 0.0f);
+        }
+        if (pureEnv > 1e-5f) {
+            phase += (pureHz + pureDrop) / sr;
+            if (phase >= 1.0f) phase -= 1.0f;
+            pureDrop *= pureDropCoef;
+            x += sineOf(phase) * pureEnv * amp;
+            if (pureHold > 0) --pureHold;
+            else pureEnv *= pureCoef;
+        }
+        // A symmetric clip: the drive squares the body off (louder, denser), no DC, no even
+        // harmonic step; normalised as v0 (a full hit peaks at 1.23 before the kit level, 0.82 after: -1.7 dBTP).
+        const float g = 1.0f + 3.0f * std::clamp(s.drive, 0.0f, 1.0f);
+        return std::tanh(g * x) / std::tanh(g) * 1.24f;
+    }
     bool sounding() const { return amp > 1e-5f || subAmp > 1e-5f || clickEnv > 1e-5f; }
+    bool soundingPure() const { return (pureEnv > 1e-5f && amp > 1e-5f) || tailAmp > 0.0f; }
     float process(int sampleRate, const Settings& s) {
+        if (pure(s)) return soundingPure() ? processPure(sampleRate, s) : 0.0f;
         if (!sounding()) return 0.0f;
         const float tune = std::clamp(s.tune, 30.0f, 120.0f);
         // Two stages: 3 x the tune gone in ~15 ms, a quarter above it gone in ~60 ms.

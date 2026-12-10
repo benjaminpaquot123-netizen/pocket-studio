@@ -3556,6 +3556,15 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                             val meters = rhythmVm.meters.collectAsStateWithLifecycle()
                             val loudness = rhythmVm.loudness.collectAsStateWithLifecycle()
                             val export by rhythmVm.export.collectAsStateWithLifecycle()
+                            // SHARE-1 (replaces tour 9 T19's tick before the menu): the files Mix's « Partager » opened Android's
+                            // menu with; « Prêt à partager ? » is done once an app is picked there, a cancelled menu leaves it open.
+                            var mixShared by remember { mutableStateOf<List<java.io.File>?>(null) }
+                            LaunchedEffect(Unit) {
+                                com.pocketstudio.app.export.ShareSent.picked.collect { picked ->
+                                    val files = mixShared
+                                    if (picked && files != null) { mixShared = null; rhythmVm.shareReady(files, "Mix") }
+                                }
+                            }
                             LaunchedEffect(Unit) {
                                 lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { rhythmVm.pollMeters() }
                             }
@@ -3579,9 +3588,11 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                     export = rhythmVm::exportWav,
                                     cancelExport = rhythmVm::cancelExport,
                                     share = {
-                                        // Tour 9 (T19): Mix's « Partager » on its file is a share too (the tuto's last step ticks).
-                                        rhythmVm.shareReady(export.files, "Mix")
-                                        if (!WavExporter.share(context, export.files)) com.pocketstudio.app.report.AppLog.add("Partage (Mix) : le menu de partage n'a pas pu s'ouvrir")
+                                        // Tour 9 (T19): Mix's « Partager » on its file is a share too (the tuto's last step ticks once an
+                                        // app is picked, SHARE-1, above).
+                                        val files = export.files
+                                        if (!WavExporter.share(context, files)) com.pocketstudio.app.report.AppLog.add("Partage (Mix) : le menu de partage n'a pas pu s'ouvrir")
+                                        else mixShared = files
                                     },
                                     setExportWhat = rhythmVm::setExportWhat,
                                     setExportFormat = rhythmVm::setExportFormat,

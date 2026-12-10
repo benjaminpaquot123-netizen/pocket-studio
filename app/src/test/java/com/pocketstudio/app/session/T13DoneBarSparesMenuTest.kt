@@ -9,6 +9,8 @@ import com.pocketstudio.model.i18n.Lang
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
+import org.junit.After
+import com.pocketstudio.app.ui.doneBarMs
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,6 +30,14 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
 class T13DoneBarSparesMenuTest : HumanTester("t13-done-bar-menu") {
+    // Lot BARRE-1, DIALOG-79: the line now goes after 2.5 s, and closing the part sheet here (a bench touch settles a
+    // second) takes longer than that; these gestures keep the six seconds the line had, its own time is Barre1DoneBarQuickTest's.
+    @Before
+    fun theLineStaysForTheGestures() { doneBarMs = 6000L }
+
+    @After
+    fun theLineBack() { doneBarMs = 2500L }
+
     @Before
     fun notOnTheBench() = assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())
 

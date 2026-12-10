@@ -111,8 +111,14 @@ internal class AppHarness(val compose: AndroidComposeTestRule<ActivityScenarioRu
     fun awaitGuide(timeoutMs: Long = 20_000) {
         val end = System.currentTimeMillis() + timeoutMs
         fun loaded(): Boolean {
-            if (compose.onAllNodesWithTag("guide_bar", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) return true
-            return compose.onAllNodesWithTag("guide_bar_step", useUnmergedTree = true).fetchSemanticsNodes().any { n ->
+            val bars = compose.onAllNodesWithTag("guide_bar", useUnmergedTree = true).fetchSemanticsNodes()
+            if (bars.isEmpty()) return true
+            val steps = compose.onAllNodesWithTag("guide_bar_step", useUnmergedTree = true).fetchSemanticsNodes()
+            // GUIDE-4: the Guide folded in the thumb's bar (its pill) has no step line: its name says the step once loaded.
+            if (steps.isEmpty()) return bars.any { n ->
+                n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription) { emptyList() }.any { " · " in it }
+            }
+            return steps.any { n ->
                 n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.any { it.text.isNotBlank() }
             }
         }

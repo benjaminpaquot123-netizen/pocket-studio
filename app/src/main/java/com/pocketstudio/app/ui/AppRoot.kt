@@ -2911,7 +2911,9 @@ fun AppRoot() {
                 val guideConfig = LocalConfiguration.current
                 // Tour 12, T12-18 (fr, it, nl, 130 %: the pads' last row cut by the Guide's bar, the notes' grid under it): on a
                 // phone the pads' page and the notes' grid take the screen's height, so the folded Guide is the pill there too.
+                // GUIDE-4 garde: at 200 % (de: « Rückgängig », « Wiederholen ») the thumb's bar has no room for the pill.
                 val pageTakesGuideLine = guideConfig.smallestScreenWidthDp < 600 &&
+                    guideConfig.screenWidthDp / guideConfig.fontScale >= PILL_ROOM_DP &&
                     ((simple && tab == AppTab.Rythme) || (tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown))
                 val guideInThumb = thumbBarUp && (pageTakesGuideLine ||
                     (guideConfig.screenHeightDp < GUIDE_PILL_BELOW_DP && guideConfig.screenWidthDp >= GUIDE_PILL_FROM_WIDTH_DP))
@@ -5322,6 +5324,8 @@ internal const val KEYS_PAGE_THUMB_BAR_DP = 700
 internal const val GUIDE_PILL_BELOW_DP = 760
 /** Narrower, the thumb's bar has no room for the Guide's pill (a 411 dp phone at 130 % is 316 dp wide). */
 internal const val GUIDE_PILL_FROM_WIDTH_DP = 400
+/** GUIDE-4: the thumb's bar's width, in letters' dp (its width over the font's scale), that holds the Guide's pill too. */
+private const val PILL_ROOM_DP = 240f
 
 /** Which named ▶ shows ■ (tour 5, chantier 4): [part] « ▶ cette partie », [song] « ▶ le morceau ». */
 internal data class NamedPlays(val part: Boolean, val song: Boolean)

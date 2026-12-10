@@ -23,27 +23,57 @@ class KickChoicesLibraryTest {
 
     private fun options(styleId: String?) = soundCategories(Role.Kick, styleId, installed).flatMap { it.options }
 
-    /** K3-1: « Je cherche un kick dans n'importe quel style : jamais de 808. » */
+    private fun suggestable(ref: SoundRef, styleId: String?) = when (ref) {
+        is SoundRef.Kit -> !KickChoices.kitVoiceIs808(styleId, ref.voice)
+        is SoundRef.Pack -> !KickChoices.is808(ref.sound) && !KickChoices.refused(styleId, ref.packId, ref.sound.file)
+        else -> true
+    }
+
+    /**
+     * K3-1 and K3-2 (rewritten fiche): « Dans un tuto ou une suggestion de style : jamais de 808 comme kick. »
+     * The kick the style suggests (the first one offered, the assistant's default) is never an 808 nor a kick
+     * Benjamin refused, whatever packs are downloaded; the library keeps them, after the others, to pick by hand.
+     * Replaces no808IsEverOfferedAsAKick and refusedKicksAreNotOffered (first KICK-3 fiche: kept out of the library).
+     */
     @Test
-    fun no808IsEverOfferedAsAKick() {
+    fun theSuggestedKickIsNeverAn808NorARefusedOne() {
+        // Without the chosen file's pack: the suggestion falls back on the other packs.
+        val partial = installed.map { m -> m.copy(sounds = m.sounds.filter { s -> KickChoices.TUTO.values.none { it == "${m.id}:${s.file}" } }) }
+        for (packs in listOf(installed, partial)) for (id in StarterWizard.STYLES.map { it.id } + listOf<String?>(null)) {
+            val categories = soundCategories(Role.Kick, id, packs)
+            assertTrue("$id: ${categories.first().options.first()}", suggestable(categories.first().options.first().ref, id))
+            // Within each shelf, the suggestable kicks come before the others.
+            for (c in categories) {
+                val flags = c.options.map { suggestable(it.ref, id) }
+                assertEquals("$id ${c.id}", flags.sortedDescending(), flags)
+            }
+        }
+    }
+
+    /** The library keeps the pack 808s and the refused kicks (Benjamin: « la librairie garde tout »). */
+    @Test
+    fun theLibraryKeepsPack808sAndRefusedKicks() {
+        for ((id, refused) in KickChoices.REFUSED) {
+            val packs = options(id).map { it.ref }.filterIsInstance<SoundRef.Pack>().map { "${it.packId}:${it.sound.file}" }
+            assertTrue("$id: $packs", packs.containsAll(refused))
+        }
         for (id in StarterWizard.STYLES.map { it.id } + listOf<String?>(null)) {
-            val refs = options(id).map { it.ref }
-            // The second kick's pad is the 808 in a style with an 808 (elsewhere a plain kick, industrial techno's own).
-            val has808Pad = id in com.pocketstudio.model.StudioDrums.BASS_808
-            assertTrue("$id: ${refs.filterIsInstance<SoundRef.Kit>()}", !has808Pad || refs.none { it is SoundRef.Kit && it.voice == KickChoices.KIT_808_VOICE })
-            assertTrue("$id", refs.filterIsInstance<SoundRef.Pack>().none { KickChoices.is808(it.sound) })
+            assertTrue("$id", options(id).map { it.ref }.filterIsInstance<SoundRef.Pack>().any { KickChoices.is808(it.sound) })
         }
         // The 808's own line keeps its 808s.
         val trap = soundCategories(Role.Bass808, "trap", installed).flatMap { it.options }
         assertTrue(trap.any { val r = it.ref; r is SoundRef.Pack && r.sound.kind == "808" })
     }
 
-    /** K3-2: the refused kicks are no longer offered for their style. */
+    /**
+     * K3-5: « Je parcours les kicks de la librairie : aucune 808 fabriquée par l'appli. » The 808 pad of a style
+     * with an 808 (« Kick 2 » turned 808) is never on a kick shelf, « Autres sons du kit » included.
+     */
     @Test
-    fun refusedKicksAreNotOffered() {
-        for ((id, refused) in KickChoices.REFUSED) {
-            val packs = options(id).map { it.ref }.filterIsInstance<SoundRef.Pack>().map { "${it.packId}:${it.sound.file}" }
-            assertTrue("$id: $packs", packs.none { it in refused })
+    fun noAppMade808IsOnAKickShelf() {
+        for (id in StarterWizard.STYLES.map { it.id } + listOf<String?>(null)) {
+            val kits = libraryChoices(Role.Kick.id, installed, id).flatMap { it.options }.map { it.ref }.filterIsInstance<SoundRef.Kit>()
+            assertTrue("$id: $kits", kits.none { KickChoices.kitVoiceIs808(id, it.voice) })
         }
     }
 

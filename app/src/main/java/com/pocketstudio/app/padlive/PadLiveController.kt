@@ -124,9 +124,21 @@ class PadLiveController(private val vm: RhythmViewModel) {
         toggle(pad, velocity)
     }
 
-    /** V26-17: Pad Live's ▶. */
+    /**
+     * V26-17: Pad Live's ▶. Nothing playing (no pad, no transport), the scene alone may be silent
+     * (the home « Live » project has none): ▶ also launches the first row of the page shown that
+     * holds a loop, on the bar line of the playback it starts. Pads already playing (or ■): as before.
+     */
     fun play() {
+        val starts = !vm.transport.value.playing && vm.padsSoundingNow().isEmpty()
         vm.togglePlay()
+        if (!starts) return
+        val page = vm.project.value.padLive.shownPage
+        val pads = vm.project.value.live
+        val row = (0 until PadLive.ROWS).firstOrNull { r ->
+            (0 until PadLive.ROW_SIZE).any { pads.at(PadLive.pad(page, r * PadLive.ROW_SIZE + it))?.oneShot == false }
+        } ?: return
+        launchRow(page, row)
     }
 
     /** The engine's pads: 0 off, 1 waiting for its line, 2 playing (without an engine: as [RhythmViewModel.padsSoundingNow] says, playing). */

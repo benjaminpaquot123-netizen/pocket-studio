@@ -277,21 +277,14 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1115 rouge (Quick checks (seconds)) ; juge 166 (avant 166) ; captures non lues
-  - tête : 992aa55c · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1115 : Quick checks (seconds) : rouge
-  - CI 1115 : Sound benches (song, ${{ matrix.styles }}) : sauté
-  - CI 1115 : Sound benches (live listening, real projects, soak) : sauté
-  - CI 1115 : Separation tests (Linux) : sauté
-  - CI 1115 : Engine tests (sanitizers) : sauté
-  - CI 1115 : Emulator smoke test : sauté
-  - CI 1115 : Unit tests (shard ${{ matrix.shard }}/6) : sauté
-  - CI 1115 : Release APK (unsigned) : sauté
-  - CI 1115 : Engine tests (Linux) : sauté
-  - CI 1115 : Build, unit tests, screenshots : sauté
-  - CI 1115 : Publish APK : sauté
+- 2026-12-10 · paquet 9 : CI 1116 rouge (Unit tests (shard 3/6), Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 49 périmées
+  - tête : 903bc036 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1116 : Unit tests (shard 3/6) : rouge
+  - CI 1116 : Unit tests (shard 2/6) : rouge
+  - CI 1116 : Build, unit tests, screenshots : rouge
+  - CI 1116 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures non lues (travail « Build, unit tests, screenshots »)
+  - captures 49 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

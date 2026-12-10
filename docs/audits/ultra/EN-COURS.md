@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 12 h 5x** : CI paquet 5 (1107, 9be25dcd) ROUGE : F02TutoKitWholeTest.theWholeTechnoKitLandsAndIsSaidTechno (pad du kick hors du kit) et Lot6VmTutoKitNameTest.theRumblesPadKeepsItsNameAfterTheKit (« Kick studio » au lieu de « Kick ») : suite du kick tuto de KICK-3. Relance des jobs rouges lancée ; les deux classes entrent dans garde-classes.txt.
+
 > **2026-12-10 12 h 20** : KICK-4 ouvert (session_014RxrDJQ79Bs6fp96UVrrei, eq/kick-4 depuis eq/paquet-5 : K4-1 kicks trop forts, K4-2 dnb kick_02 coupé, K4-3 sel_hard cassé, K4-4 mode hard sans montée ; StudioVoices.h, Sampler, DrumKit, StudioDrums.kt, KickChoices.kt, SoundLibraryViewModel.kt, tests et banc kick-dry). SON-2 archivé (5,89 $, paquet 4 entré). Au travail : GUIDE-4, KICK-4.
 
 > **2026-12-10 12 h 17** : P5 fini 9be25dcd (intégration 72a9c983 + sons-1 + kick-3, pré-vol vert) ; CI paquet 5 lancée ; P5 archivée (1,60 $). Au travail : GUIDE-4 seule.
@@ -237,10 +239,14 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1105 verte ; juge 166 (avant 166) ; captures 24 périmées
-  - tête : f4be3021 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-10 · paquet 9 : CI 1107 rouge (Unit tests (shard 1/6), Unit tests (shard 3/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 33 périmées
+  - tête : 9be25dcd · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1107 : Unit tests (shard 1/6) : rouge
+  - CI 1107 : Unit tests (shard 3/6) : rouge
+  - CI 1107 : Build, unit tests, screenshots : rouge
+  - CI 1107 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 24 périmées (travail « Build, unit tests, screenshots »)
+  - captures 33 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

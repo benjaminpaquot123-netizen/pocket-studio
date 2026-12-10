@@ -46,5 +46,13 @@ class TrackNameUniqueTest {
         p = p.addTrack()!!
         val n = names(p)
         assertEquals(n.toString(), n.size, n.toSet().size)
+        assertTrue(n.toString(), n.all { Regex("""Piste \d+""").matches(it) || !it.startsWith("Piste") })
+    }
+
+    @Test
+    fun aCopyKeepsANumberThatIsPartOfTheName() {
+        val p = Project().addTrack("Basse 808")!!
+        val copy = p.duplicateTrack(p.instrumentTracks.single { it.name == "Basse 808" }.id)!!
+        assertTrue(names(copy).toString(), "Basse 808 2" in names(copy))
     }
 }

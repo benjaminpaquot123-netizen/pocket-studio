@@ -245,6 +245,7 @@ void DrumKit::setKind(int voice, int kind) {
     activeFrames_[idx] = 0;
     p.bass.env = p.bass.envTarget = p.bass.clickEnv = 0.0f;
     p.kick.amp = p.kick.subAmp = p.kick.clickEnv = 0.0f;
+    p.kick.pureEnv = p.kick.tailAmp = 0.0f;
     p.rumble.env = 0.0f;
     // The recorded kick's settings too: a pad switched to it never keeps another style's file or gain.
     p.sample = SampleKick{};
@@ -389,6 +390,8 @@ float DrumKit::renderStudio(int voice, int kind, bool trig, float v) {
         case KickStudio:
         case KickHard:
             if (trig) p.kick.hit(sampleRate_, p.settings, v);
+            // The pure kick (version 1) takes the pad's Gain, as the recorded kick it replaces did.
+            if (p.kick.pure(p.settings)) return p.kick.process(sampleRate_, p.settings) * p.sample.gain;
             return p.kick.process(sampleRate_, p.settings);
         case RumbleVoice:
             if (trig) p.rumble.hit(sampleRate_, p.settings, v);

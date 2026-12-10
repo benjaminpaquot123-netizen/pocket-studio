@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 12 h 20** : KICK-4 ouvert (session_014RxrDJQ79Bs6fp96UVrrei, eq/kick-4 depuis eq/paquet-5 : K4-1 kicks trop forts, K4-2 dnb kick_02 coupé, K4-3 sel_hard cassé, K4-4 mode hard sans montée ; StudioVoices.h, Sampler, DrumKit, StudioDrums.kt, KickChoices.kt, SoundLibraryViewModel.kt, tests et banc kick-dry). SON-2 archivé (5,89 $, paquet 4 entré). Au travail : GUIDE-4, KICK-4.
+
 > **2026-12-10 12 h 17** : P5 fini 9be25dcd (intégration 72a9c983 + sons-1 + kick-3, pré-vol vert) ; CI paquet 5 lancée ; P5 archivée (1,60 $). Au travail : GUIDE-4 seule.
 
 > **2026-12-10 11 h 51** : MS-4 fini partiel f1229919 (MS28-05, MS28-06 faits ; INST-1 bloqué : cause Spotlight.kt SpotNode.reveal), gardé jusqu'au paquet 6. GUIDE-4 ouvert (session_014RxrDK8Lthc4bQ4yNfixjk, eq/lot-guide-4 depuis eq/lot-guide-3 : T12-18, T12-19, SHARE-1 reste, INST-1 ; AppRoot.kt, GuidePanel.kt, GuideNav.kt, Spotlight.kt). Paquet 6 : MS-3→MS-4, GUIDE-3→GUIDE-4. Au travail : P5, GUIDE-4.

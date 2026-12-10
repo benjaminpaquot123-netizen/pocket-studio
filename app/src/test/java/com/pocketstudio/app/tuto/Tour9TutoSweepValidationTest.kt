@@ -183,9 +183,15 @@ internal object TutoSweepNuance {
     /** Words putting the nuance off to a later step (BAL7-04, deep_house « fort ou doux, ce sera juste après »). */
     private val laterRe = Regex("""juste après|plus tard|à l'étape suivante""", RegexOption.IGNORE_CASE)
 
+    /**
+     * Words about the sound, not the strength (BAL7-01..03): Tour10L6VelocityTest's timbre list, plus disco lead_do
+     * « descend doucement » (Tour9TutoSoftNotesTest: « no nuance asked »).
+     */
+    private val timbre = setOf("liquid_dnb/bass_do", "afro_house/kick_do", "disco/lead_do")
+
     /** [laterVelocity]: a later step of the course checks the velocities; [step]: « style/stepId ». */
     fun severity(text: String, laterVelocity: Boolean, step: String = ""): String? = when {
-        !velocityRe.containsMatchIn(text) -> null
+        !velocityRe.containsMatchIn(text) || step in timbre -> null
         laterVelocity && laterRe.containsMatchIn(text) -> null
         laterVelocity -> "finition"
         else -> "grave"

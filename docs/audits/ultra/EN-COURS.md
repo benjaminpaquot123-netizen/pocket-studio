@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 17 h 1x** : GUIDE-4 fini c97f40b24 (eq/paquet-6, Tour6GuideCoversTest sans saut) ; CI paquet 6 relancée. BANC-INST-3 fini c6fb2435e (paquet 7). Ouverture COQUILLE-2 (AppRoot/Components : T12-33, reste SHARE-1 Mix, groupes L32 de TRI-BASE) refusée par le contrôle automatique : en attente. Au travail : BANC-INST-2.
+
 > **2026-12-10 16 h 50** : CI 1112 (paquet 6, d92458bb4) rouge : Tour6GuideCoversTest saute un test (assume hors KNOWN_SKIPS) : vrai rouge, renvoyé à GUIDE-4 ; ClosingWhilePlayingTest réparé par GUIDE-3.
 
 > **2026-12-10 15 h 40** : CI 1110 rouge téléphone simulé deux fois (ClosingWhilePlayingTest « the audio stream runs after close 0 ») : vrai rouge, renvoyé à GUIDE-3 (T12-71, 78e09a8da) ; AppContractsTest réparé par MS-4 (eaedb9c9b), CI relancée sur eq/paquet-6.

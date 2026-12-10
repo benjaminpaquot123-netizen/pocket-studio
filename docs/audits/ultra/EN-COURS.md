@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 08 h 27** : tri Moteur seul fini 3e850215 (1,12 $, archivé, rangé) : rapport reçu vide, le bouton ne met pas ses chiffres dans le rapport envoyé (MS-01 bloquant) ; MS-02 à 04. Ouvert : lot MS-2 (session_014RxrDKX1QF7RRReBnJwLdG, eq/lot-ms2, app/src/benTest/** seulement). Au travail : SON-1, MS-2. Puis BenStudio Test v28 au go de Benjamin.
+
 > **2026-12-10 08 h 25** : Benjamin envoie le rapport « Moteur seul » (lien Drive hors dépôt) et ordonne : « ne reste jamais sans rien faire 2 discussions ». Ouverts depuis 8b8f3960d : tri Moteur seul (session_014RxrDJciAeNpdC7QMj88X1, eq/tri-moteur-seul, docs/audits/ultra/tri-moteur-seul/ seulement) et lot SON-1 (session_014RxrDMP6x2SqwHpqFwKzTs, eq/lot-son-1 : V26-10, V26-15, V26-17, T12-05, T12-71 ; Engine/Mixer/Effects/Sequencer, PadLiveController, LibraryScreen). File : guide, coquille, synthé-sons, tuto 1 (tri v26 § 2).
 
 > **2026-12-10 08 h 10** : BenStudio Test v27 compilée en local (bd0b74782 sur eq/bentest-v27 = intégration cd3b1fec3 + numéro 27 et changelog ; tests bentest verts, check-apk OK) et envoyée à Benjamin. Tous les scénarios gardés (100 au robot) pour vérifier la réparation du robot. Suivant : rapport v27, puis le chantier du kick.

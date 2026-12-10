@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-10 ~21 h 00 : TRI-COULOIRS fini 5d77694e (216 cochés, 107 restants, 25 lots faits ; 4,86 $ > 2 $ : balayage unique, pas de changement de taille), fusionné et archivé. Ouvert : PADLIVE-1 (session_014RxrDMurPPtB5Z6R4gfgPs, eq/lot-padlive-1 depuis df080569c : F44-F46, 13 défauts). Au travail : BALAYAGE-P7, PADLIVE-1.
+
 - 2026-12-10 ~20 h 50 : COQUILLE-4 fini 8b180430 (SEA-76 fait ; SEA-77, SEA-19 déjà faits) → paquet 9 avec BANC-INST-5 4426566c ; gardé jusqu'à sa CI. SEA-18 déjà fait (REMIX-3). Ouvert : BALAYAGE-P7 (session_014RxrDLtzGpFjneszQpkdLw, eq/balayage-p7 = 659118b87, mesure tuto-sweep → lots neufs). Au travail : TRI-COULOIRS (session_014RxrDMRqQoi3uzQ2ULj1rU), BALAYAGE-P7. CI paquet 7 en cours.
 
 - 2026-12-10 ~20 h 45 : BIBLIO-1 fini sans commit (6 déjà faits, 7/7 tests verts ; 0,93 $), archivé. EXPORT-1 et BIBLIO-1 : FILE-COULOIRS périmée ; lot TRI-COULOIRS (lecteur-trieur) ouvert pour cocher ce qui est déjà prouvé avant tout nouveau lot F.

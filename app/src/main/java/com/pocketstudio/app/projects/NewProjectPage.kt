@@ -145,11 +145,13 @@ internal fun NewProjectPage(
             // Lot ACCUEIL-1, SEA-77: first on the page, so a large font keeps them in view as it opens (they were under
             // « J'apprends » and « Fais-moi un morceau », below the fold).
             OneTouchStyles(quick, busy, Modifier.scrollHintItem(hint)) { pending = START_QUICK + it }
+            // Paquet 9 red (Tour7Guide2LookTest#pro130): « Fais-moi un morceau » right under the styles, so a large font
+            // keeps it in view too (the styles first had pushed it below the fold).
+            BigChoice(Icons.Filled.Bolt, tr("Fais-moi un morceau"), tr("Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir."),
+                Neon.Cyan, !busy, "starter_wizard", Modifier.scrollHintItem(hint)) { pending = START_WIZARD }
             NameField(name, !busy, Modifier.scrollHintItem(hint)) { name = it }
             BigChoice(Icons.Filled.School, tr("J'apprends"), tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."),
                 Neon.Acid, !busy, "start_learn", Modifier.scrollHintItem(hint)) { pending = START_LEARN }
-            BigChoice(Icons.Filled.Bolt, tr("Fais-moi un morceau"), tr("Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir."),
-                Neon.Cyan, !busy, "starter_wizard", Modifier.scrollHintItem(hint)) { pending = START_WIZARD }
             BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie et un synthé attendent les tiennes."),
                 Neon.TextSecondary, !busy, "start_empty", Modifier.scrollHintItem(hint)) {
                 if (actions.createEmpty != null) pending = START_EMPTY + emptyStyle.orEmpty()

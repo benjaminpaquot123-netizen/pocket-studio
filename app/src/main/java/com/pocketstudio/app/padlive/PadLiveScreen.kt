@@ -817,7 +817,11 @@ private fun PadLivePad(
  * (audit ultra round 1, n° 7), never the whole top (LP-51: the top of a pad plays it).
  */
 internal fun padCorner(w: androidx.compose.ui.unit.Dp, h: androidx.compose.ui.unit.Dp): Pair<androidx.compose.ui.unit.Dp, androidx.compose.ui.unit.Dp> =
-    minOf(28.dp, w * 0.3f) to minOf(28.dp, h * 0.3f)
+    // At least 24 dp seen (a small pad, the challenge open: 24 × 22 dp before, ScreenScanTest TARGET), never over half the pad.
+    corner(w) to corner(h)
+
+private fun corner(side: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp =
+    minOf(28.dp, side * 0.3f).coerceAtLeast(minOf(24.dp, side * 0.5f))
 
 /** A pad's mode in one small word (the mockup's « boucle », « coup », « tenir »). */
 internal fun modeWord(mode: PadMode): String = when (mode) {

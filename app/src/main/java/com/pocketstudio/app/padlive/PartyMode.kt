@@ -206,7 +206,12 @@ fun PartyScreen(
             }
             // LP-42 (F45-B): with the big pads too, cut everything and hold an effect (the same buttons
             // as Pad Live's, so the same hands find them); the pads keep the rest of the screen.
-            Row(Modifier.fillMaxWidth().testTag("padlive_party_tools"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Each button writes its word and what it does (« Écho · en sortie »): no « ? » needed (Help.kt, lot coquille4).
+            Row(
+                Modifier.fillMaxWidth()
+                    .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("padlive_party_stop_all", "padlive_fx_party_echo", "padlive_fx_party_brake", "padlive_fx_party_stutter")) }
+                    .testTag("padlive_party_tools"),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StopAllButton(actions.stopAll, tag = "padlive_party_stop_all")
                 HeldEffect(tr("Écho"), tr("en sortie"), "party_echo", Modifier.weight(1f), hold = actions.echo)
                 HeldEffect(tr("Chute"), tr("freinage"), "party_brake", Modifier.weight(1f), hold = actions.brake)

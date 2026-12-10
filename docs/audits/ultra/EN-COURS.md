@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 51** : MS-4 fini partiel f1229919 (MS28-05, MS28-06 faits ; INST-1 bloqué : cause Spotlight.kt SpotNode.reveal), gardé jusqu'au paquet 6. GUIDE-4 ouvert (session_014RxrDK8Lthc4bQ4yNfixjk, eq/lot-guide-4 depuis eq/lot-guide-3 : T12-18, T12-19, SHARE-1 reste, INST-1 ; AppRoot.kt, GuidePanel.kt, GuideNav.kt, Spotlight.kt). Paquet 6 : MS-3→MS-4, GUIDE-3→GUIDE-4. Au travail : P5, GUIDE-4.
+
 > **2026-12-10 11 h 49** : GUIDE-3 fini 5ec9ddb4 (T12-71 fait ; SHARE-1 partiel : reste « Partager » de Mix dans AppRoot.kt ; remplace Tour9ShareReadyMarkedTest ×2, Tour9LongShareTest.aThirtySecondShareStillOpensItsMenuAndTicksTheStep, BenchTour1Test.theLiveMetersRead), gardé jusqu'au paquet 6. P5 ouvert (session_014RxrDNMvY9rzdL4S33GMs4) : eq/paquet-5 = intégration b02f3b3b4 + SONS-1 2b1d99f0 (avec COQUILLE-1) + KICK-3 dfddde75. Paquet 6 : MS-3, MS-4, GUIDE-3. Suivant : GUIDE-4 (AppRoot.kt, GuidePanel.kt : T12-18, T12-19, reste SHARE-1). Au travail : MS-4, P5.
 
 > **2026-12-10 11 h 5x** : paquet 4 entré (CI 1105 verte sur f4be30219 : SON-2, KICK-1/2, GUIDE-1/2). GUIDE-2 archivé. Paquet 5 à venir : COQUILLE-1 464f036e, SONS-1 2b1d99f0, MS-3 b957f740, KICK-3 dfddde75, puis MS-4, GUIDE-3.

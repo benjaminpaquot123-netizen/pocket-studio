@@ -52,13 +52,25 @@ class MoteurSeulTest {
         assertEquals(listOf("techno", "acid_techno", "pop"), MoteurSeulMorceaux.NOMS)
     }
 
+    /**
+     * MS29-01: the songs play the app's own sounds (a default sound named by its sha, or a built-in kit voice), the
+     * same ones reference.tsv lists; never a made-up stand-in.
+     */
     @Test
-    fun theSoundsMadeOnThePhoneAreTheLinuxOnes() {
+    fun ms29_01_theSongsPlayTheAppsRealSounds() {
         val sha = reference.filter { it[0] == "sound" }.associate { it[1] to it[2] }
         val sons = MoteurSeulMorceaux.NOMS.flatMap { MoteurSeul.morceau(it) }.filterIsInstance<MoteurSeul.Ligne.Son>()
-            .associateBy { "syn_${it.graine}_${it.images}" }
-        assertEquals(sha.keys, sons.keys)
-        for ((cle, s) in sons) assertEquals(cle, sha[cle], MoteurSeulSons.sha256(MoteurSeulSons.synth(s.graine, s.images, s.canaux)))
+        assertEquals(sha.keys, sons.map { it.fichier }.toSet())
+        assertTrue(sons.none { it.fichier.startsWith("syn_") })
+        val gradle = File("build.gradle.kts").readText()
+        val defauts = gradle.substringAfter("// default-sounds:begin").substringBefore("// default-sounds:end")
+            .lines().mapNotNull { Regex("""([0-9a-f]{64})""").find(it)?.value }
+        for (s in sons) when (s.genre) {
+            "flac" -> assertEquals(s.fichier, 1, defauts.count { it.startsWith(s.cle) })
+            "kit" -> assertTrue(s.fichier, s.cle.toInt() in 0..15)
+            else -> error("unknown sound ${s.fichier}")
+        }
+        for (s in sons) assertTrue(s.fichier, s.images > 0 && s.canaux in 1..2)
     }
 
     /** A made-up engine and clock: [attendre] moves the clock, the engine counts what it gets. */

@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 08 h 25** : Benjamin envoie le rapport « Moteur seul » (lien Drive hors dépôt) et ordonne : « ne reste jamais sans rien faire 2 discussions ». Ouverts depuis 8b8f3960d : tri Moteur seul (session_014RxrDJciAeNpdC7QMj88X1, eq/tri-moteur-seul, docs/audits/ultra/tri-moteur-seul/ seulement) et lot SON-1 (session_014RxrDMP6x2SqwHpqFwKzTs, eq/lot-son-1 : V26-10, V26-15, V26-17, T12-05, T12-71 ; Engine/Mixer/Effects/Sequencer, PadLiveController, LibraryScreen). File : guide, coquille, synthé-sons, tuto 1 (tri v26 § 2).
+
 > **2026-12-10 08 h 10** : BenStudio Test v27 compilée en local (bd0b74782 sur eq/bentest-v27 = intégration cd3b1fec3 + numéro 27 et changelog ; tests bentest verts, check-apk OK) et envoyée à Benjamin. Tous les scénarios gardés (100 au robot) pour vérifier la réparation du robot. Suivant : rapport v27, puis le chantier du kick.
 > **2026-12-10 01 h 5x** : paquet 2 ENTRÉ (CI 1102 verte sur 8d71aa75d ; 12 captures périmées, avertissement). Pré-vol P2 vert (550 + 1527 + 89 + 458 tests, compilations). Coûts : R2-bis 4,20 $, sondes 8,88 $, K4 11,72 $, P2 3,09 $ ; archivés. Aucune discussion ouverte : file du chef vide jusqu'au go v27 de Benjamin.
 

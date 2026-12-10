@@ -32,7 +32,7 @@ object RecetteRobot {
         "SEA-65" to "studio;memoprojet;$PLUS;tap=plus_files;vu=my_exports;tapsi=my_exports_close;egalprojet=remise",
         "SEA-64" to "studio;memoprojet;$PARTAGER;vu=share_sheet;tap=share_listen;sonne;arreter;tapsi=share_close;egalprojet=remise",
         "LP-62" to "studio;$PLUS;unde=tool_Midi;vuexp=^(midi_import|import_midi)$",
-        "SEA-72" to "simple;choix;tap=launch_new;tap=start_empty;tapsi=guide_bar;vu=guide_card_start.bassline@30000;pasvu=guide_card_status;tap=guide_open_acid;vu=acid_generate@15000;retour;vuexp=^guide_card_status$|^guide_card_(?!start\\.bassline)",
+        "SEA-72" to "simple;choix;tap=launch_new;tap=start_empty;tapsi=mode_card_simple;tapsi=tab_simple_Rythme;vu=step_0@10000;tap=step_0;tap=step_8;tapsi=guide_bar;vu=guide_card_start.bassline@30000;pasvu=guide_card_status;tap=guide_open_acid;vu=acid_generate@15000;tapsi=acid_sound_close;retour;tapsi=guide_bar;vuexp=^guide_card_status$|^guide_card_(?!start\\.bassline)",
         "SEA-83" to "scen=style:techno;jouer;sonne;long=top_projects;vu=rename_project_bar@5000;saisir=rename_project_field~Mon titre;retour;vu=top_bar;vu=rename_project_bar;texte=rename_project_field~Mon titre;sonne",
         "TUTOB-31" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_1;vu=tuto_kit@15000;lit=kit Techno;tap=tuto_kit_download;pasvu=tuto_kit@180000;tapsi=tuto_do;texte=kit_chip~^Techno",
         "DIALOG-07" to "scen=style:techno;tap=tab_Sons;tap=track_effects;vu=effects_card@5000;lit=Effets en place : 0 sur;paslit=Pompe;projet=^(?!.*PUMP)",

@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.LibraryMusic
@@ -584,6 +585,8 @@ class SimpleTracksActions(
     val holdAlone: () -> (() -> Unit) = { {} },
     /** « Supprimer la piste » of a track (its song key), undoable. */
     val delete: (String) -> Unit = {},
+    /** Lot BARRE-1, DIALOG-69: « Renommer » of an instrument's track (its song key, the new name); null: not offered. */
+    val rename: ((String, String) -> Unit)? = null,
 ) {
     companion object {
         /** [com.pocketstudio.app.rhythm.AloneListen.from] of a sound heard alone from « Mes pistes ». */
@@ -714,6 +717,28 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
                 Icon(Icons.Filled.GraphicEq, contentDescription = null)
                 // Lot C02, CMA-87: a microphone recording opens its track (its takes), it has no sound to change.
                 Text("  " + if (t.key.startsWith("audio:")) tr("Ouvrir la piste") else tr("Changer le son"))
+            }
+            // Lot BARRE-1, DIALOG-69: an instrument's track is renamed from its sheet too (the Batterie keeps its name).
+            val rename = actions.rename
+            if (rename != null && t.key.startsWith("inst:")) {
+                var asking by remember(t.key) { mutableStateOf(false) }
+                TextButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("simple_track_rename")) {
+                    Icon(Icons.Filled.Edit, contentDescription = null)
+                    Text("  " + tr("Renommer"))
+                }
+                if (asking) {
+                    // In the sheet itself, under its button (a dialog over the sheet would stack two windows).
+                    var name by remember(t.key) { mutableStateOf(t.name) }
+                    val done = { if (name.isNotBlank()) { asking = false; rename(t.key, name.trim()) } }
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        NameField(name, { name = it }, 24, tr("Nom"), modifier = Modifier.weight(1f).testTag("simple_track_name_field"), onDone = done)
+                        TextButton(
+                            onClick = done,
+                            enabled = name.isNotBlank(),
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("simple_track_rename_ok"),
+                        ) { Text(tr("OK")) }
+                    }
+                }
             }
             // Owner (2026-11-04, « J'aimerais supprimer le synthé »): last, in red, away from the rest; Annuler brings it back.
             if (t.deletable) {

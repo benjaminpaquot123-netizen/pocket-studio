@@ -252,7 +252,11 @@ fun GuidePanel(
     // stands for the page's rest too, and shows it first. Read every so often while the panel is open (the page scrolls
     // under a finger or changes without the panel moving), and right after each touch.
     val view = androidx.compose.ui.platform.LocalView.current
+    // The panel is the line « ↓ La suite » higher while it shows: its top is read as if the line showed, or a scroll
+    // just above the panel would count as cut once the line goes and not once it shows (the line came and went, nl 130 %).
     val panelTop = remember { floatArrayOf(Float.NaN) }
+    val signShown = remember { booleanArrayOf(false) }
+    val signPx = with(androidx.compose.ui.platform.LocalDensity.current) { MORE_BELOW_HEIGHT.toPx() }
     var pageMore by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         while (true) {
@@ -264,7 +268,7 @@ fun GuidePanel(
     androidx.compose.ui.layout.Layout(
         modifier = (if (height != null) modifier.fillMaxWidth() else modifier).background(Neon.Background).guideEdge(beat, Neon.Cyan)
             .onGloballyPositioned { // Lying down the panel stands beside the page: nothing of it goes on under the panel.
-                panelTop[0] = if (height != null) it.boundsInRoot().top else Float.NaN
+                panelTop[0] = if (height != null) it.boundsInRoot().top - (if (signShown[0]) 0f else signPx) else Float.NaN
             }
             .testTag("guide_panel"),
         content = {
@@ -291,7 +295,8 @@ fun GuidePanel(
         }
         // A line of its own under the card, never over it (a sign drawn over the card's edge took the touches meant for
         // the buttons under it); the panel is that line higher while it shows: the card keeps its room.
-        if (scroll.canScrollForward || pageMore) {
+        signShown[0] = scroll.canScrollForward || pageMore
+        if (signShown[0]) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             MoreBelow {
                 scope.launch {

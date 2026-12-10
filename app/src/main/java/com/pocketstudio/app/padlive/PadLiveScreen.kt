@@ -693,6 +693,7 @@ private fun PadLivePad(
     cue: Boolean = false,
 ) {
     val haptics = LocalHapticFeedback.current
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val light = rememberPadLight()
     val color = if (clip != null) padColor ?: livePadColor(clip.name, pad % PadLive.PAGE_SIZE) else Neon.Surface
     val shape = RoundedCornerShape(14.dp)
@@ -719,7 +720,7 @@ private fun PadLivePad(
                 progress = if (loops) ({ clock.position(pad, beats) }) else null,
                 veil = veil && state == 2, corner = 14.dp, touchable = clip != null, level = level,
             )
-            .pointerInput(pad) {
+            .pointerInput(pad, rtl) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     if (!has) {
@@ -730,7 +731,9 @@ private fun PadLivePad(
                     // clickable there got the 48 dp touch room of its own and reached the pad's middle.
                     // LP-51 (F45-B): only that small button; the rest of the top plays the pad, word included.
                     val corner = padCorner(size.width.toDp(), size.height.toDp())
-                    if (down.position.x <= corner.first.toPx() && down.position.y <= corner.second.toPx()) {
+                    // Fresh review: the button is drawn at the start, top right in Arabic; the touch reads the same side.
+                    val inCorner = if (rtl) down.position.x >= size.width - corner.first.toPx() else down.position.x <= corner.first.toPx()
+                    if (inCorner && down.position.y <= corner.second.toPx()) {
                         if (waitForUpOrCancellation() != null) settingsNow()
                         return@awaitEachGesture
                     }

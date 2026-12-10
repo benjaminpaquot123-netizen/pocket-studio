@@ -1052,6 +1052,21 @@ JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_setCpuProbe(JNI
     host().engine().setCpuProbe(on == JNI_TRUE);
 }
 
+// Turns the kick meter on or off (lane 0 alone, over each hit; the bentest "Moteur seul" only).
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_setKickMeter(JNIEnv*, jobject, jboolean on) {
+    host().engine().setKickMeter(on == JNI_TRUE);
+}
+
+// Fills `out` (3 doubles) with the kick's peak since the last call (linear, then zeroed), and the
+// cumulative sum of squares and frame count over its hits. Atomics only.
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_kickMeter(JNIEnv* env, jobject, jdoubleArray out) {
+    auto& e = host().engine();
+    const auto m = e.kickMeter();
+    jdouble values[3] = {static_cast<jdouble>(e.takeKickPeak()), m.sumSquares, static_cast<jdouble>(m.frames)};
+    const int n = std::min(3, static_cast<int>(env->GetArrayLength(out)));
+    if (n > 0) env->SetDoubleArrayRegion(out, 0, n, values);
+}
+
 // Fills `out` (16 ints) with how many times each drum lane has fired, for pad lights.
 JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_laneTriggers(JNIEnv* env, jobject, jintArray out) {
     jint values[ps::Engine::kLanes];

@@ -1097,6 +1097,32 @@ void Engine::triggerPad(int lane, float velocity, int offset, float pan, float p
     startHit(hit, hit.at);
 }
 
+void Engine::measureKick(const float* left, const float* right, int numFrames) {
+    // A new hit of lane 0 (this block or since the last measure) opens its window from this block on.
+    const uint32_t hits = laneTriggers_[0].load(std::memory_order_relaxed);
+    if (hits != kickSeen_) {
+        kickSeen_ = hits;
+        kickWindow_ = static_cast<int>(sampleRate_ * kKickWindowMs / 1000);
+    }
+    if (kickWindow_ <= 0) return;
+    const int n = std::min(numFrames, kickWindow_);
+    kickWindow_ -= n;
+    float peak = 0.0f;
+    double sum = 0.0;
+    for (int i = 0; i < n; ++i) {
+        const float l = left[i], r = right[i];
+        peak = std::max(peak, std::max(std::fabs(l), std::fabs(r)));
+        sum += 0.5 * (static_cast<double>(l) * l + static_cast<double>(r) * r);
+    }
+    kickSum_ += sum;
+    kickCount_ += static_cast<uint64_t>(n);
+    kickSumSquares_.store(kickSum_, std::memory_order_relaxed);
+    kickFrames_.store(kickCount_, std::memory_order_release);
+    float seen = kickPeak_.load(std::memory_order_relaxed);
+    while (peak > seen && !kickPeak_.compare_exchange_weak(seen, peak, std::memory_order_relaxed)) {
+    }
+}
+
 void Engine::renderPads(float* const* lefts, float* const* rights, int numFrames) {
     if (deferredCount_ == 0) {
         drums_.render(lefts, rights, numFrames);
@@ -1570,7 +1596,24 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         std::fill(padLeft[keyPad_], padLeft[keyPad_] + numFrames, 0.0f);
         std::fill(padRight[keyPad_], padRight[keyPad_] + numFrames, 0.0f);
     }
+    // MS28-05: the kick meter wants lane 0 alone; without a strip or a key of its own, it is rendered
+    // apart here, then added to the drums (only while the meter is on: off, the sound stays bit for bit).
+    const bool kickMeter = kickMeterOn_.load(std::memory_order_relaxed);
+    const bool kickApart = kickMeter && !padStrip_[0] && keyPad_ != 0;
+    if (kickApart) {
+        padLeft[0] = (*padL_)[0].data();
+        padRight[0] = (*padR_)[0].data();
+        std::fill(padLeft[0], padLeft[0] + numFrames, 0.0f);
+        std::fill(padRight[0], padRight[0] + numFrames, 0.0f);
+    }
     renderPads(padLeft, padRight, numFrames);
+    if (kickMeter) measureKick(padLeft[0], padRight[0], numFrames);
+    if (kickApart) {
+        for (int i = 0; i < numFrames; ++i) {
+            drums[i] += padLeft[0][i];
+            drumsR[i] += padRight[0][i];
+        }
+    }
     if (keyApart) {
         for (int i = 0; i < numFrames; ++i) {
             drums[i] += padLeft[keyPad_][i];

@@ -109,7 +109,8 @@ class MoteurSeul2Test {
         val v = r.verdict()
         assertTrue(v, v.startsWith("À REVOIR"))
         assertTrue(v, v.contains("2 coupures"))
-        assertTrue(v, v.contains("< 100 %"))
+        // MS28-07 replaces « < 100 % » (this test before): the band now says what it is and what is needed.
+        assertTrue(v, v.contains("entre 70 et 100 %, il faut ≤ 50 %"))
         assertTrue(v, v.contains("192 → 384"))
     }
 

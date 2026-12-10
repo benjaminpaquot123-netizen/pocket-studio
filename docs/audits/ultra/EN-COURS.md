@@ -1,5 +1,20 @@
 # En cours
 
+> **2026-12-10 10 h 4x** : GUIDE-2 fini 879e17780 (T12-04, T12-05, V26-12 ; GUIDE-1+2 : 13,09 $), gardé jusqu'à la CI du paquet 4. GUIDE-3 ouvert : session_014RxrDNst6HUppUDkvPHTkz, eq/lot-guide-3 (T12-19, T12-18 partie GuidePanel, T12-71, SHARE-1 partage annulé). Paquet 3 : CI 1103 rouge (T4BarPagesInSightTest), relance en cours.
+
+> **2026-12-10 10 h 2x** : tri des kicks de Benjamin rangé (kick-tri/CHOIX.md) ; chantier KICK-3 confié à session_014RxrDJdDBSoC9DydGeNUwU, branche eq/kick-3 depuis eq/kick-1 6272c59d. Fichiers interdits : ceux de SONS-1, MS-3, GUIDE-2.
+
+> **2026-12-10 10 h 11** : COQUILLE-1 fini 464f036e (eq/lot-coquille-1 ; 7,74 $ ; V26-13 déjà fait, V26-19, T12-29, T12-76 faits ; T12-70 bloqué AppRoot → SONS-1 ; T12-71 bloqué RhythmViewModel/Sequencer.h → après GUIDE-2) ; ira au paquet 4, archivé après sa CI. Ouvert : SONS-1 (session_014RxrDJhLjUpqCaaynGWc6X, eq/lot-sons-1 depuis eq/lot-coquille-1 : SoundShelfBrowser.kt, AppRoot.kt (padlive_pick, SonsHeader), SessionScreen.kt ; V26-16, T12-34, V26-18, T12-70). Au travail : GUIDE-2, MS-3, SONS-1. Suivants : T12-18/19 (GuidePanel, GuideNav, AppRoot) et T12-71 après GUIDE-2.
+> **2026-12-10 10 h 05** : tri v28 fini 2485288cb (1,42 $, archivé ; reste sur eq/tri-moteur-seul-v28, jamais fusionné) : chiffres arrivés, 0 coupure, mais 99e centile > 50 % (pop pire bloc 92 %) ; kick v1 absent de la v28 ; MS28-01 à 08. Ouvert : lot MS-3 (session_014RxrDKhQiyqXgyM83oP6o1, eq/lot-ms3 : MoteurSeul*.kt, Robot.kt, Rapport.kt ; MS28-03/04/07/08). MS28-01 = chantier son après une passe longue ; MS28-02 = kick dans la prochaine BenStudio Test.
+> **2026-12-10 09 h 57** : KICK-2 fini 6272c59d (eq/kick-1) : page privée de 79 kicks (65 propres, 14 suspects : 4 trop forts à sec deep_house/gabber/liquid_dnb/afrobeats, 6 kicks studio v0 + kit v0 clic à l'attaque, 1 clic à la refrappe, 808 phonk décalée DC, 3 kicks de pack fin coupée net) ouverte à Benjamin ; on attend ses choix. Tuto Techno Pro : 0 alerte en direct.
+> **2026-12-10 09 h 54** : rapport Moteur seul v28 reçu de Benjamin (lien Drive hors dépôt). Tri ouvert : session_014RxrDKXEnwmrFots7mj8kx (eq/tri-moteur-seul-v28, docs/audits/ultra/tri-moteur-seul-v28/ seulement). Au travail : COQUILLE-1, KICK-2, GUIDE-2, tri v28 ; CI 1103 paquet 3.
+> **2026-12-10 09 h 53** : P3 pré-vol PRÊT sur eq/paquet-3 786fc437a (550 + 1527 + 89 + 451 tests, compilation, garde-integration). CI 1103 lancée (run 48508726138), attente ci-attente.sh.
+> **2026-12-10 09 h 49** : GUIDE-1 fini 178d9ca3 (eq/lot-guide-1 ; 5,40 $ ; T12-05 guide vert ; V26-12 déjà fait côté appli, raté = recette robot SEA-72 ; T12-04 bloqué ShareSheet/RhythmViewModel ; T12-18, T12-19 bloqués AppRoot.kt). Même discussion (103 k) reprend GUIDE-2 : T12-04, câblage T12-05 (RhythmViewModel), V26-12 recette SEA-72, test guide_card_status à l'écran. T12-18, T12-19 : lot après COQUILLE-1 (AppRoot). Au travail : COQUILLE-1, KICK-2, GUIDE-2 ; P3 pré-vol.
+> **2026-12-10** : BenStudio Test v28 envoyée à Benjamin (b06470bd9 sur eq/bentest-v28, 451 tests verts, check-apk OK ; CI GitHub après).
+> **2026-12-10 09 h 34** : KICK-1 fini 8b158e19 (eq/kick-1 ; 13,72 $ ; kick pur StudioKick v1 : note stable 49–55 Hz, attaque 3 ms, plus de saut ni de replié > 8 kHz ; host-tests et :project-model:test verts ; 4 MP3 envoyés à Benjamin). Restes : acid techno garde le kick de son pack (StarterWizard / liste des packs, lot suivant) ; deux frappes à < 3 ms écrasent le fondu (mineur). Ira au paquet 4 avec SON-2. COQUILLE-1 ouvert (session_014RxrDM6wbopZaqUiPwQCEj, eq/lot-coquille-1 : V26-13, V26-19, T12-29, T12-70, T12-76, T12-71). Au travail : P3, GUIDE-1, COQUILLE-1.
+
+> **2026-12-10 09 h 23** : SON-2 fini f244c276 (eq/lot-son-2 ; 5,89 $ ; V26-17 corrigé, V26-15 déjà fait, T12-05 mix/partage déjà d'accord ; partie guide de T12-05 → GUIDE-1 ; T12-71 bloqué → lot coquille, AppRoot.kt) ; ira dans le paquet 4, archivé après sa CI. GUIDE-1 ouvert (session_014RxrDNKNz2rBVaXNWt5Tbv, eq/lot-guide-1 : V26-12, T12-04, T12-18, T12-19, T12-05 guide). Au travail : KICK-1, P3, GUIDE-1.
+
 > **2026-12-10 09 h 05** : MS-2 fini 60fd91a3 (eq/lot-ms2, 5,18 $, gardé jusqu'à la CI du paquet) ; paquet 3 assemblé eq/paquet-3 786fc437a ; pré-vol confié au lot P3 (session_014RxrDLoenZCc5Nmup1fpjC). SON-1 archivé (5,21 $). Au travail : KICK-1, SON-2, P3.
 
 > **2026-12-10 08 h 39** : SON-1 bloqué cfa02d5be (3,52 $) : V26-10 non reproduit sur Linux (p99 17 à 26 %, pire bloc 53 à 59 % au seul chargement du projet, 0 craquement) : le pic du téléphone vient sans doute de l'écran, à confirmer par MS-2 puis v28 ; V26-15 déjà fait côté écran (V26LibraryTouchHeardTest) ; V26-17, T12-05, T12-71 hors liste. Ouvert : SON-2 (session_014RxrDLFqN2YfbXr211HPEE, eq/lot-son-2 depuis eq/lot-son-1 : PadLiveRoute, PadLiveController, RhythmViewModel, SongTimeline, SoundLibraryViewModel, MasterLoudness, Loudness, TargetReach). SON-1 s'archive dès qu'il est au repos. Au travail : MS-2, KICK-1, SON-2.
@@ -196,11 +211,11 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-09 · paquet 9 : CI 1098 verte ; juge 166 (avant 166) ; captures 11 périmées
-- 2026-12-09 · paquet v26 : CI 1099 rouge (Engine tests Linux, master_cpu_budget 145 > 130) puis verte à la relance ; juge 166 (avant 166) ; captures 13 périmées ; entré. Tour 12 moitié A finie (e4423dea, archivée), rapport au tri.
-- 2026-12-09 · paquet 1 : CI 1101 verte ; juge 166 (avant 166) ; captures 13 périmées ; entré (a3afafafa).
-- 2026-12-10 · paquet 2 : CI 1102 verte ; juge 166 (avant 166) ; captures 12 périmées ; entré (288d0bb37).
-  - tête : 8d71aa75 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-10 · paquet 9 : CI 1103 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 12 périmées
+  - tête : 786fc437 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1103 : Unit tests (shard 2/6) : rouge
+  - CI 1103 : Build, unit tests, screenshots : rouge
+  - CI 1103 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 12 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

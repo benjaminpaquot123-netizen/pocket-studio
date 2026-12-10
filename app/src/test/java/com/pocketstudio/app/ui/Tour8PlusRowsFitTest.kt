@@ -54,8 +54,9 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
 
     @OptIn(kotlinx.coroutines.DelicateCoroutinesApi::class)
     private fun busy(ms: Long) = repeat(80) {
-        kotlinx.coroutines.GlobalScope.launch(if (it < 16) kotlinx.coroutines.Dispatchers.Default else kotlinx.coroutines.Dispatchers.IO) { Thread.sleep(ms) }
+        busyJobs += kotlinx.coroutines.GlobalScope.launch(if (it < 16) kotlinx.coroutines.Dispatchers.Default else kotlinx.coroutines.Dispatchers.IO) { Thread.sleep(ms) }
     }
+    private val busyJobs = mutableListOf<kotlinx.coroutines.Job>()
 
     private fun nodes(match: (String) -> Boolean): List<SemanticsNode> =
         compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tag") { n ->
@@ -75,7 +76,9 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
             if (t == "wizard_create_now" && slow) busy(4_000)
             if (reachTag(t) != null) tap(t)
         }
-        waitFor("the song's tabs") { centerOf("thumb_more") != null }
+        // The song's ⋮ shows under the wizard while it still makes the song; touched then, the song, once made, comes
+        // on its own page over Plus (CI 1108). The song made first: the wizard gone.
+        waitFor("the song's tabs") { centerOf("thumb_more") != null && centerOf("wizard_create_now") == null }
     }
 
     private fun plus(lang: Lang, font: Int, device: String, layout: String) {
@@ -115,8 +118,13 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
     // Lot banc-inst-2 (CI 1108, german130 « the Plus page never came »): the song's ⋮ is on the screen while the wizard
     // still makes the song; touched then, Plus opens and the song, once made, comes on its own page over it.
     @Test fun theSongIsMadeBeforeItsMoreIsTouched() {
-        openSong(Lang.DE, 130, "phone360", slow = true)
-        assertNull("the wizard still makes the song: ⋮ touched now, its page comes over Plus\n" + screenLines().joinToString("\n"), centerOf("wizard_create_now"))
+        try {
+            openSong(Lang.DE, 130, "phone360", slow = true)
+            assertNull("the wizard still makes the song: ⋮ touched now, its page comes over Plus\n" + screenLines().joinToString("\n"), centerOf("wizard_create_now"))
+        } finally {
+            // The busy threads done before the next test (its pristine check counts them).
+            kotlinx.coroutines.runBlocking { busyJobs.forEach { it.join() } }
+        }
     }
 
     @Test fun french100() = plus(Lang.FR, 100, "phone360", COMPACT)

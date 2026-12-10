@@ -1,5 +1,16 @@
 # En cours
 
+> **2026-12-10 10 h 51** : MS-3 fini b957f740 (MS28-03/04/07/08 ; 5,63 $), gardé jusqu'à la CI du paquet 5 (avec COQUILLE-1, SONS-1). MS-4 ouvert : session_014RxrDLQw49THTvTmdhA3nU, eq/lot-ms4 (MS28-05, MS28-06, INST-1 T4BarPagesInSightTest).
+
+> **2026-12-10 10 h 50** : P4 ouvert (session_014RxrDNbX6BRVdNqH98qd3H) : eq/paquet-4 = intégration a7a47c011 + SON-2 f244c276 + KICK-1/2 6272c59d + GUIDE-1/2 879e1778, pré-vol. COQUILLE-1 et SONS-1 iront au paquet 5. CI 1104 tourne sur l'intégration a7a47c011.
+
+> **2026-12-10 10 h 5x** : paquet 3 entré (CI 1103 verte à la relance sur 786fc437a ; T4BarPagesInSightTest instable, ligne dans INSTABLES.md). MS-2 et P3 archivés.
+
+> **2026-12-10 10 h 4x** : GUIDE-2 fini 879e17780 (T12-04, T12-05, V26-12 ; GUIDE-1+2 : 13,09 $), gardé jusqu'à la CI du paquet 4. GUIDE-3 ouvert : session_014RxrDNst6HUppUDkvPHTkz, eq/lot-guide-3 (T12-19, T12-18 partie GuidePanel, T12-71, SHARE-1 partage annulé). Paquet 3 : CI 1103 rouge (T4BarPagesInSightTest), relance en cours.
+
+> **2026-12-10 10 h 2x** : tri des kicks de Benjamin rangé (kick-tri/CHOIX.md) ; chantier KICK-3 confié à session_014RxrDJdDBSoC9DydGeNUwU, branche eq/kick-3 depuis eq/kick-1 6272c59d. Fichiers interdits : ceux de SONS-1, MS-3, GUIDE-2.
+
+> **2026-12-10 10 h 11** : COQUILLE-1 fini 464f036e (eq/lot-coquille-1 ; 7,74 $ ; V26-13 déjà fait, V26-19, T12-29, T12-76 faits ; T12-70 bloqué AppRoot → SONS-1 ; T12-71 bloqué RhythmViewModel/Sequencer.h → après GUIDE-2) ; ira au paquet 4, archivé après sa CI. Ouvert : SONS-1 (session_014RxrDJhLjUpqCaaynGWc6X, eq/lot-sons-1 depuis eq/lot-coquille-1 : SoundShelfBrowser.kt, AppRoot.kt (padlive_pick, SonsHeader), SessionScreen.kt ; V26-16, T12-34, V26-18, T12-70). Au travail : GUIDE-2, MS-3, SONS-1. Suivants : T12-18/19 (GuidePanel, GuideNav, AppRoot) et T12-71 après GUIDE-2.
 > **2026-12-10 10 h 05** : tri v28 fini 2485288cb (1,42 $, archivé ; reste sur eq/tri-moteur-seul-v28, jamais fusionné) : chiffres arrivés, 0 coupure, mais 99e centile > 50 % (pop pire bloc 92 %) ; kick v1 absent de la v28 ; MS28-01 à 08. Ouvert : lot MS-3 (session_014RxrDKhQiyqXgyM83oP6o1, eq/lot-ms3 : MoteurSeul*.kt, Robot.kt, Rapport.kt ; MS28-03/04/07/08). MS28-01 = chantier son après une passe longue ; MS28-02 = kick dans la prochaine BenStudio Test.
 > **2026-12-10 09 h 57** : KICK-2 fini 6272c59d (eq/kick-1) : page privée de 79 kicks (65 propres, 14 suspects : 4 trop forts à sec deep_house/gabber/liquid_dnb/afrobeats, 6 kicks studio v0 + kit v0 clic à l'attaque, 1 clic à la refrappe, 808 phonk décalée DC, 3 kicks de pack fin coupée net) ouverte à Benjamin ; on attend ses choix. Tuto Techno Pro : 0 alerte en direct.
 > **2026-12-10 09 h 54** : rapport Moteur seul v28 reçu de Benjamin (lien Drive hors dépôt). Tri ouvert : session_014RxrDKXEnwmrFots7mj8kx (eq/tri-moteur-seul-v28, docs/audits/ultra/tri-moteur-seul-v28/ seulement). Au travail : COQUILLE-1, KICK-2, GUIDE-2, tri v28 ; CI 1103 paquet 3.
@@ -206,11 +217,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-09 · paquet 9 : CI 1098 verte ; juge 166 (avant 166) ; captures 11 périmées
-- 2026-12-09 · paquet v26 : CI 1099 rouge (Engine tests Linux, master_cpu_budget 145 > 130) puis verte à la relance ; juge 166 (avant 166) ; captures 13 périmées ; entré. Tour 12 moitié A finie (e4423dea, archivée), rapport au tri.
-- 2026-12-09 · paquet 1 : CI 1101 verte ; juge 166 (avant 166) ; captures 13 périmées ; entré (a3afafafa).
-- 2026-12-10 · paquet 2 : CI 1102 verte ; juge 166 (avant 166) ; captures 12 périmées ; entré (288d0bb37).
-  - tête : 8d71aa75 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-10 · paquet 9 : CI 1103 verte ; juge 166 (avant 166) ; captures 12 périmées
+  - tête : 786fc437 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 12 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

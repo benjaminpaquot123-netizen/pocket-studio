@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 0x** : GUIDE-3 bloqué (hors liste) puis fiche réécrite : T12-71 + SHARE-1 seulement, fichiers RhythmViewModel.kt + ShareSongUi.kt (AppRoot interdit). Suivant après SONS-1 : lot AppRoot T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*).
+
 > **2026-12-10 10 h 51** : MS-3 fini b957f740 (MS28-03/04/07/08 ; 5,63 $), gardé jusqu'à la CI du paquet 5 (avec COQUILLE-1, SONS-1). MS-4 ouvert : session_014RxrDLQw49THTvTmdhA3nU, eq/lot-ms4 (MS28-05, MS28-06, INST-1 T4BarPagesInSightTest).
 
 > **2026-12-10 10 h 50** : P4 ouvert (session_014RxrDNbX6BRVdNqH98qd3H) : eq/paquet-4 = intégration a7a47c011 + SON-2 f244c276 + KICK-1/2 6272c59d + GUIDE-1/2 879e1778, pré-vol. COQUILLE-1 et SONS-1 iront au paquet 5. CI 1104 tourne sur l'intégration a7a47c011.

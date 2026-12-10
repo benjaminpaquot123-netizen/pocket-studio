@@ -42,8 +42,9 @@ fun MoteurSeulEcran(etat: MoteurSeul.Etat, retour: () -> Unit) {
     ) {
         Text("Moteur seul", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("moteur_seul_titre"))
         Text(
-            "${etat.total} morceaux fixes de ${MoteurSeul.SECONDES} s, joués droit dans le moteur, sans aucun écran de l'appli.",
-            color = Neon.TextSecondary,
+            if (etat.long) "Les 3 morceaux fixes en boucle pendant ${etat.total * MoteurSeul.SECONDES / 60} min, joués droit dans le moteur, sans aucun écran de l'appli."
+            else "${etat.total} morceaux fixes de ${MoteurSeul.SECONDES} s, joués droit dans le moteur, sans aucun écran de l'appli.",
+            color = Neon.TextSecondary, modifier = Modifier.testTag("moteur_seul_duree"),
         )
         if (etat.enCours) {
             Text(
@@ -61,7 +62,7 @@ fun MoteurSeulEcran(etat: MoteurSeul.Etat, retour: () -> Unit) {
         }
         etat.resultats.forEach { r -> Carte(r, etat.avant[r.morceau]) }
         if (!etat.enCours) {
-            Text("Une ligne par morceau est ajoutée au rapport de ce téléphone.", color = Neon.TextSecondary, modifier = Modifier.testTag("moteur_seul_rapport"))
+            Text("Les résultats sont gardés sur ce téléphone. Touchez Générer le rapport puis envoyez-le.", color = Neon.TextSecondary, modifier = Modifier.testTag("moteur_seul_rapport"))
             Button(onClick = retour, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("moteur_seul_retour")) { Text("Retour au menu") }
         }
     }

@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-10 ~22 h 25 : PADLIVE-1 fini 65744e9aa (eq/lot-padlive-1 ; faits LP-14, 38, 52, 58, 51, 42 ; déjà faits LP-29, 43, 54, 49, 56, LP-10 messages, LP-50 noms ; bloqués LP-10 nom de piste (RhythmViewModel/DefaultNames) et LP-50 TalkBack (Windows.kt) + « Gaguejo » restes.json ; 8,05 $) → paquet 10, gardé jusqu'à sa CI. Paquet 9 = COQUILLE-4 + BANC-INST-5 + ECOUTE-V29 (tête 133899597), pré-vol en cours. Ouvert : ACID-ASSIST-1 (session_014RxrDMKXeQ6nxs659cazko, eq/lot-acid-assist-1 depuis b333c51ec : CMA-27, SONS-01, LP-63, LP-64, DIALOG-113, DIALOG-118). Au travail : TUTO-NUANCE, ACID-ASSIST-1.
+
 - 2026-12-10 ~22 h 15 : ECOUTE-V29 fini 9d90bb4a (eq/ecoute-v29 ; MS29-01 vrais sons dans Moteur seul, MS29-04 version = versionName, MS29-06 en-tête tsv ; avant-après techno/acid/pop envoyés à Benjamin ; 18,44 $) → paquet 9 (3e lot), gardé jusqu'à sa CI. Ouvert : TUTO-NUANCE (session_014RxrDKTAy1nCRu8iQaEbMH, eq/lot-tuto-nuance depuis a2ff6323f : BAL7-01..06). Coûts archivés : COQUILLE-2 5,03 $, BANC-INST-4 2,39 $, BARRE-1 6,26 $. Au travail : PADLIVE-1, TUTO-NUANCE.
 
 - 2026-12-10 ~21 h 55 : paquet 8 ENTRÉ (CI 1121 verte sur 5c111cb6c ; juge 166/166 ; 48 captures périmées, avertissement comme les paquets d'avant) : COQUILLE-2, BANC-INST-4, BARRE-1 archivés. ECOUTE-V29 : cause MS29-01 = sons de remplacement de Moteur seul (moteur sain), MP3 envoyés à Benjamin ; fiche réécrite (correction MS29-01/04/06, même discussion). Suivant : paquet 9 (COQUILLE-4 8b180430 + BANC-INST-5 4426566c).

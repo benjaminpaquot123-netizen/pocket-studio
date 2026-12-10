@@ -3,6 +3,7 @@ package com.pocketstudio.app.nav
 import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.junit.After
 import org.junit.Assert.assertFalse
@@ -21,7 +22,7 @@ import org.robolectric.annotation.Config
  *   second row of tiles cut, the others behind it. The panel now folds when the user goes to another screen himself
  *   (the Guide's own « Voir le réglage » keeps its rules);
  * - seat F a #23: the open panel cut its own buttons at its lower edge, with no sign that more waited below. Where
- *   its card is cut, « ↓ La suite » shows and brings the rest up;
+ *   the page or the card goes on below, « ↓ La suite » shows; it brings the page's rest up first (T12-19), then the card's;
  * - seat F b #10 and the 130 % seats: on the keys' page of a short screen the Guide's bar took the keys' last room
  *   (16 dp of keys in view on a 360 x 780 phone at 130 %). There the bar gives its line to the keys, as the thumb's
  *   bar already does.
@@ -146,39 +147,69 @@ class Tour6GuideCoversTest {
         assertTrue("the Guide is still on screen after its own « Voir le réglage »", shell.has("guide_bar") || shell.has("guide_panel") || shell.has("guide_spot"))
     }
 
-    /** Seat F a #23: the open panel's card cut at its lower edge says so, and a touch brings the rest. */
-    private fun theCutCardSaysMoreWaits(simple: Boolean, scale: Float) {
-        start(simple, scale)
+    /** The page's own vertical scroll above the open panel (the biggest one), as « value of max ». */
+    private fun pageScroll(): androidx.compose.ui.semantics.SemanticsNode? {
+        val panel = shell.bounds("guide_panel") ?: return null
+        return shell.nodes().filter {
+            it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) != null &&
+                !Tour6Shell.within(it, setOf("guide_panel")) && it.boundsInRoot.top < panel.top && it.boundsInRoot.height > 0f
+        }.maxByOrNull { it.boundsInRoot.width * it.boundsInRoot.height }
+    }
+
+    private fun range(node: androidx.compose.ui.semantics.SemanticsNode): Pair<Float, Float> =
+        node.config[androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange].let { it.value() to it.maxValue() }
+
+    /**
+     * Tour 12, T12-19 (ar: « ↓ La suite » scrolled the Guide's card, not the page; replaces this test's earlier rule,
+     * theOpenGuidesCutCardSaysMoreWaits*: « a touch brings the card's rest up »). Seat F a #23 still holds: while the page
+     * or the card goes on below, « ↓ La suite » shows, whole, in the panel. A touch shows the page's rest first, then the
+     * card's; at both ends it goes.
+     */
+    private fun moreBelowShowsThePagesRest(
+        simple: Boolean, scale: Float, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.Lang.FR,
+        /** This case's page is known to go on under the panel: it must, or the test proves nothing. */
+        pageCut: Boolean = false,
+    ) {
+        h.start(simple = simple, scale = scale, lang = lang)
+        h.awaitGuide()
+        assertTrue("the Guide has read the song", shell.reached { !h.vm.guide.ui.value.loading })
+        shell.idle(300)
         openGuide()
         val panel = shell.bounds("guide_panel")!!
-        val shellTags = setOf("guide_panel")
-        val cut = shell.touchables().filter { Tour6Shell.within(it, shellTags) && Tour6Shell.tagOf(it) != "guide_bar" && Tour6Shell.tagOf(it) != "guide_more_below" }
-            .filter { Tour6Shell.whole(it).bottom > panel.bottom + 1f }
-        org.junit.Assume.assumeTrue("the card is taller than the panel here", cut.isNotEmpty())
-        assertTrue(
-            "the Guide's panel cuts its own buttons (${cut.joinToString { Tour6Shell.name(it) }}) and nothing says more waits below",
-            shell.has("guide_more_below"),
-        )
-        // The sign is whole and inside the panel.
+        val page = pageScroll()
+        val goesOn = page != null && range(page).let { it.first < it.second - 1f }
+        if (pageCut) assertTrue("this page was cut by the open panel: the case no longer reads « ↓ La suite »", goesOn)
+        org.junit.Assume.assumeTrue("the page goes on under the panel here", goesOn)
+        assertTrue("the page goes on under the Guide's panel and nothing says so", shell.has("guide_more_below"))
         val sign = shell.bounds("guide_more_below")!!
         assertTrue("« La suite » at $sign is not inside the panel $panel", sign.bottom <= panel.bottom + 1f && sign.top >= panel.top)
-        // A touch on it brings the rest up, to the end; then it goes.
-        var touches = 0
-        while (shell.has("guide_more_below") && touches < 40) {
+        val before = range(page!!).first
+        shell.tap("guide_more_below")
+        shell.idle(600)
+        val after = pageScroll()?.let { range(it).first } ?: before
+        assertTrue("« ↓ La suite » did not show the page's rest: the page stayed at $before (it went to $after)", after > before + 1f)
+        // Touch after touch: the page to its end, then the card; then the sign goes.
+        var touches = 1
+        while (shell.has("guide_more_below") && touches < 60) {
             shell.tap("guide_more_below")
             shell.idle(600)
             touches++
         }
         assertFalse("« La suite » still shows after $touches touches", shell.has("guide_more_below"))
-        val last = shell.touchables().filter { Tour6Shell.within(it, shellTags) }.maxByOrNull { Tour6Shell.whole(it).bottom }!!
-        assertTrue("the card's last button ${Tour6Shell.name(last)} is still cut", Tour6Shell.whole(last).bottom <= panel.bottom + 1f)
+        pageScroll()?.let { val (v, max) = range(it); assertTrue("the page stopped at $v of $max", v >= max - 1f) }
+        val last = shell.touchables().filter { Tour6Shell.within(it, setOf("guide_panel")) }.maxByOrNull { Tour6Shell.whole(it).bottom }!!
+        assertTrue("the card's last button ${Tour6Shell.name(last)} is still cut", Tour6Shell.whole(last).bottom <= shell.bounds("guide_panel")!!.bottom + 1f)
     }
 
-    @Test fun theOpenGuidesCutCardSaysMoreWaitsInSimple() = theCutCardSaysMoreWaits(simple = true, scale = 1f)
+    @Test fun moreBelowShowsThePagesRestInSimple() = moreBelowShowsThePagesRest(simple = true, scale = 1f, pageCut = true)
 
-    @Test fun theOpenGuidesCutCardSaysMoreWaitsInPro() = theCutCardSaysMoreWaits(simple = false, scale = 1f)
+    @Test fun moreBelowShowsThePagesRestInPro() = moreBelowShowsThePagesRest(simple = false, scale = 1f)
 
-    @Test fun theOpenGuidesCutCardSaysMoreWaitsWithBigText() = theCutCardSaysMoreWaits(simple = true, scale = 1.3f)
+    @Test fun moreBelowShowsThePagesRestWithBigText() = moreBelowShowsThePagesRest(simple = true, scale = 1.3f, pageCut = true)
+
+    @Test fun moreBelowShowsThePagesRestInArabic() = moreBelowShowsThePagesRest(simple = true, scale = 1.3f, lang = com.pocketstudio.model.i18n.Lang.AR, pageCut = true)
+
+    @Test fun moreBelowShowsThePagesRestInDutch() = moreBelowShowsThePagesRest(simple = false, scale = 1.3f, lang = com.pocketstudio.model.i18n.Lang.NL)
 
     /** Seat F b #10 and the 130 % seats: on a short screen the Guide's bar does not sit on the keys. */
     @Test

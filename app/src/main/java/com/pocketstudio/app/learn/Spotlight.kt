@@ -226,6 +226,9 @@ internal class SpotNode(
                     // below) taller than the page left it where it was, its first row half under « Partie : A » and in the
                     // page's fading top: then the control itself, whole, under the fade (its top first when it is taller).
                     val fade = with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { REVEAL_TOP.toPx() }
+                    // INST-1 (MS-4, T4BarPagesInSightTest): a room asked taller than the page was left as it stood, so
+                    // where the view ended hung on where the page started. The head named above (the bar pages) first.
+                    if (above > 0f) bringIntoView { Rect(0f, -above - fade, width, -above + 1f) }
                     bringIntoView { Rect(0f, -above - fade, width, height + below) }
                     bringIntoView { Rect(0f, -fade, width, height) }
                     // Tour 5, chantier 4 (TutoBigFontTest): with the phone's font very big there is no room for both; what is

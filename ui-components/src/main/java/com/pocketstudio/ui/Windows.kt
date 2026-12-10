@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.findViewTreeLifecycleOwner
@@ -132,11 +131,11 @@ fun ScaledBottomSheet(
     androidx.activity.compose.BackHandler { onDismissRequest() }
     // Lot RESTES-PADLIVE (LP-50): TalkBack names the scrim that closes the sheet with Material's own words, in the
     // phone's language. Material builds the sheet's window on LocalView's context, so the sheet gets a stand-in view
-    // whose context answers that one text in the app's language (« Fechar painel »); the content gets the app's back.
-    val appContext = LocalContext.current
+    // whose context answers that one text in the app's language (« Fechar painel »). Inside, the content keeps the
+    // sheet window's own view (menus and keyboard insets follow the sheet).
     val appView = LocalView.current
-    val closeName = com.pocketstudio.model.i18n.tr("Fermer le panneau")
-    val sheetView = remember(appView, closeName) { CloseNameView(appView, closeName) }
+    // The name is read when TalkBack's text is built, so a language change does not rebuild the sheet's window.
+    val sheetView = remember(appView) { CloseNameView(appView) { com.pocketstudio.model.i18n.tr("Fermer le panneau") } }
     CompositionLocalProvider(LocalView provides sheetView) {
         ModalBottomSheet(
             onDismissRequest = onDismissRequest,
@@ -147,16 +146,14 @@ fun ScaledBottomSheet(
             // controls; ours is drawn at the top of the sheet, named, and the whole sheet still drags.
             dragHandle = null,
         ) {
-            CompositionLocalProvider(LocalContext provides appContext, LocalView provides appView) {
-                RescaledWindow {
-                    Column(Modifier.fillMaxWidth()) {
-                        SheetHandle(Modifier.align(Alignment.CenterHorizontally))
-                        header?.invoke(this)
-                        if (scrolls) {
-                            Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()), content = content)
-                        } else {
-                            content()
-                        }
+            RescaledWindow {
+                Column(Modifier.fillMaxWidth()) {
+                    SheetHandle(Modifier.align(Alignment.CenterHorizontally))
+                    header?.invoke(this)
+                    if (scrolls) {
+                        Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()), content = content)
+                    } else {
+                        content()
                     }
                 }
             }
@@ -168,7 +165,7 @@ fun ScaledBottomSheet(
  * A detached view standing for [host] when Material opens a sheet's window: same root (secure flag, window
  * parameters) and same lifecycle, view-model and saved-state owners, but its context is a [CloseNameContext].
  */
-private class CloseNameView(host: android.view.View, closeName: String) :
+private class CloseNameView(host: android.view.View, closeName: () -> String) :
     android.view.View(CloseNameContext(host.context, closeName)) {
     private val hostRoot = host.rootView
 
@@ -185,10 +182,13 @@ private class CloseNameView(host: android.view.View, closeName: String) :
  * [base], except for the texts Material reads to name a sheet's scrim (« Close sheet »): [closeName]. Every other
  * resource is [base]'s own.
  */
-private class CloseNameContext(base: Context, private val closeName: String) : ContextWrapper(base) {
+private class CloseNameContext(base: Context, private val closeName: () -> String) : ContextWrapper(base) {
     @Suppress("DEPRECATION")
     private val res = object : Resources(base.resources.assets, base.resources.displayMetrics, base.resources.configuration) {
-        override fun getString(id: Int): String = if (id in CLOSE_IDS) closeName else base.resources.getString(id)
+        override fun getString(id: Int): String = if (id in CLOSE_IDS) closeName() else base.resources.getString(id)
+        // Live, not the copy taken at creation: rotation, dark mode and font size follow while the sheet is open.
+        override fun getConfiguration(): Configuration = base.resources.configuration
+        override fun getDisplayMetrics(): android.util.DisplayMetrics = base.resources.displayMetrics
     }
 
     override fun getResources(): Resources = res

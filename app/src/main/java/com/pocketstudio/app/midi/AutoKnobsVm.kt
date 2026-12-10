@@ -480,11 +480,12 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
         _hint.value = k.hint(device = _hint.value?.device)
     }
 
-    /** « Apprendre » of a fader or a button ([control] null: cancel). */
     /** The MIDI page's table shows [screen]'s knobs. */
     fun pickLegend(screen: KnobScreen) {
         _legendScreen.value = screen
     }
+
+    /** « Apprendre » of a fader or a button ([control] null: cancel). */
 
     fun learnControl(control: Control?) {
         knobs?.learningControl = control

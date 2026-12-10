@@ -28,7 +28,9 @@ class KickChoicesLibraryTest {
     fun no808IsEverOfferedAsAKick() {
         for (id in StarterWizard.STYLES.map { it.id } + listOf<String?>(null)) {
             val refs = options(id).map { it.ref }
-            assertTrue("$id: ${refs.filterIsInstance<SoundRef.Kit>()}", refs.none { it is SoundRef.Kit && it.voice == KickChoices.KIT_808_VOICE })
+            // The second kick's pad is the 808 in a style with an 808 (elsewhere a plain kick, industrial techno's own).
+            val has808Pad = id in com.pocketstudio.model.StudioDrums.BASS_808
+            assertTrue("$id: ${refs.filterIsInstance<SoundRef.Kit>()}", !has808Pad || refs.none { it is SoundRef.Kit && it.voice == KickChoices.KIT_808_VOICE })
             assertTrue("$id", refs.filterIsInstance<SoundRef.Pack>().none { KickChoices.is808(it.sound) })
         }
         // The 808's own line keeps its 808s.
@@ -50,7 +52,8 @@ class KickChoicesLibraryTest {
     fun theChosenKickComesFirst() {
         for ((id, ref) in KickChoices.TUTO) {
             val first = options(id).first().ref
-            if (ref == KickChoices.STUDIO) assertEquals(id, SoundRef.Kit(0), first)
+            val voice = StarterWizard.style(id)!!.lines.first { it.role == Role.Kick }.voice ?: 0
+            if (ref == KickChoices.STUDIO) assertEquals(id, SoundRef.Kit(voice), first)
             else assertEquals(id, ref, (first as SoundRef.Pack).let { "${it.packId}:${it.sound.file}" })
         }
     }

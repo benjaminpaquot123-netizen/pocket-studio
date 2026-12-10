@@ -31,9 +31,8 @@ class LibraryChoicesTest {
     fun withoutPacksTheKitsOtherSoundsAreOffered() {
         val categories = libraryChoices("kick", emptyList(), styleId = null)
         assertEquals(listOf(KIT_CATEGORY, KIT_OTHER_CATEGORY), categories.map { it.id })
-        // Lot KICK-3 (K3-1) replaces « Kick and Kick 2 »: Kick 2 is the 808's pad, never a kick; then the 14
-        // other voices of the kit (a tom, a rim… can make a kick).
-        assertEquals(1, categories[0].options.size)
+        // Kick and Kick 2, then the 14 other voices of the kit (a tom, a rim… can make a kick).
+        assertEquals(2, categories[0].options.size)
         assertEquals(DrumKitInfo.names.size - 2, categories[1].options.size)
         assertTrue(categories[1].options.none { (it.ref as SoundRef.Kit).voice in StarterWizard.Role.Kick.builtIn })
     }

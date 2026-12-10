@@ -1,9 +1,11 @@
 package com.pocketstudio.model.tuto
 
+import com.pocketstudio.model.KickChoices
 import com.pocketstudio.model.PackEntry
 import com.pocketstudio.model.PackManifest
 import com.pocketstudio.model.PackSound
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.StarterWizard.Role
 
 /**
  * The style's drum kit for the tutorial (owner: every tutorial starts on its style's box of sounds):
@@ -16,7 +18,9 @@ object TutoKit {
     /** The packs of the catalogue [index] that [target]'s drum lines are taken from (none: the built-in kit is the style's). */
     fun packs(target: TutoTarget, index: List<PackEntry>): List<PackEntry> {
         val style = target.style
-        val ids = (style.lines.filter { it.voice == null }.mapNotNull { style.kit[it.role] } + style.id).distinct()
+        // Lot KICK-3: the kick line comes from Benjamin's choice ([KickChoices.TUTO]), not from the style's kick machine.
+        val ids = (style.lines.filter { it.voice == null && it.role != Role.Kick }.mapNotNull { style.kit[it.role] } +
+            listOfNotNull(KickChoices.tutoPack(style.id)?.substringBefore(':')) + style.id).distinct()
         // An instrument (it has a preview to hear) is no drum kit.
         return ids.mapNotNull { id -> index.firstOrNull { it.id == id } }.filter { it.preview.isEmpty() }
     }
@@ -35,6 +39,14 @@ object TutoKit {
         val style = target.style
         val out = LinkedHashMap<Int, Pair<String, PackSound>>()
         for (line in style.lines) {
+            // Lot KICK-3: the kick Benjamin chose for the style's tutorial, on the pad its line plays (industrial
+            // techno's is « Kick 2 »); its studio kick keeps the kit's pad.
+            if (line.role == Role.Kick) {
+                val ref = KickChoices.tutoPack(style.id) ?: continue
+                val chosen = com.pocketstudio.model.PackRefs.resolve(ref, installed) ?: continue
+                out[line.voice ?: line.role.lane] = chosen.packId to chosen.sound
+                continue
+            }
             if (line.voice != null) continue
             val kind = line.role.packKind
             val from = listOfNotNull(style.kit[line.role], style.id).distinct()

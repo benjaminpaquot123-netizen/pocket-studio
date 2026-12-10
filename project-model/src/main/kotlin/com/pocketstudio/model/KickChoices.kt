@@ -12,10 +12,13 @@ object KickChoices {
     const val STUDIO: String = "studio"
 
     /**
-     * The kit voice that is the 808's pad (« Kick 2 », lane 1): a style with an 808 turns it into its 808, so it is
-     * never offered for the kick line.
+     * The kit voice that is the 808's pad (« Kick 2 », lane 1): a style with an 808 ([StudioDrums.BASS_808]) turns it
+     * into its 808, so there it is never offered for the kick line; elsewhere it stays a plain second kick.
      */
     val KIT_808_VOICE: Int = StarterWizard.Role.Bass808.lane
+
+    /** True when [styleId]'s kit voice [voice] is its 808 (never a kick). */
+    fun kitVoiceIs808(styleId: String?, voice: Int): Boolean = voice == KIT_808_VOICE && styleId in StudioDrums.BASS_808
 
     /** Each style's tutorial kick: [STUDIO], or the pack file "pack:file" Benjamin chose. */
     val TUTO: Map<String, String> = mapOf(

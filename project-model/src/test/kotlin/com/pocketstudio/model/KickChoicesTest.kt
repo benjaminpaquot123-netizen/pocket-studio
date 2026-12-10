@@ -28,7 +28,8 @@ class KickChoicesTest {
         assertEquals(StarterWizard.STYLES.map { it.id }.toSet(), KickChoices.TUTO.keys)
         for (style in StarterWizard.STYLES) {
             val t = TutoTarget.of(style.id) ?: continue
-            val pad = TutoKit.sounds(t, installed(style.id))[StarterWizard.Role.Kick.lane]
+            val lane = style.lines.firstOrNull { it.role == StarterWizard.Role.Kick }?.voice ?: StarterWizard.Role.Kick.lane
+            val pad = TutoKit.sounds(t, installed(style.id))[lane]
             val want = KickChoices.tutoPack(style.id)
             if (want == null) assertNull("${style.id}: studio kick expected, got $pad", pad)
             else assertEquals(style.id, want, pad?.let { "${it.first}:${it.second.file}" })

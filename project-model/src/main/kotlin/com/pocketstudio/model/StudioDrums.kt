@@ -148,12 +148,13 @@ object StudioDrums {
      * Lot KICK-STYLES: deep house, gabber, afrobeats and liquid drum & bass take it louder (their kick lifted
      * the mix 2.3 to 2.8 dB, under 4): the studio, hard or kit kick stayed under their bass and chords.
      * Lot KICK-1: acid techno and deep house play the pure kick instead ([PURE_KICK]).
+     * Lot KICK-3 (K3-2): detroit's free kick was refused by Benjamin (n°4): detroit plays its studio kick.
      */
     val FREE_KICKS: Map<String, FreeKick> = run {
         val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }
         val sdb = { g: Float -> FreeKick(PadVoice.FREE_SDBKIT, 43f, g) }
         mapOf(
-            "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
+            "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
             "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f), "jump_up" to x0x(1f),
             "gabber" to x0x(1.3f), "afrobeats" to x0x(1.3f), "liquid_dnb" to x0x(1.4f),
         )

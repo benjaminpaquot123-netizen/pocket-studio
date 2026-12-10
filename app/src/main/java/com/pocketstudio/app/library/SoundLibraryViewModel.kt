@@ -23,6 +23,7 @@ import com.pocketstudio.model.PackIndex
 import com.pocketstudio.model.WizardAcid
 import com.pocketstudio.model.automatedAcidKnobs
 import com.pocketstudio.model.PackManifest
+import com.pocketstudio.model.KickChoices
 import com.pocketstudio.model.PackSound
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
@@ -229,16 +230,20 @@ internal fun soundCategoriesOf(role: Role, style: StarterWizard.Style?, installe
     val label = tr(SoundPacks.KIND_LABELS[role.packKind] ?: role.title)
     // The kit voice the style asks for this line (a shaker, a cowbell) is offered first.
     val voice = style?.lines?.firstOrNull { it.role == role }?.voice
-    val voices = (listOfNotNull(voice) + role.builtIn).distinct()
+    // Lot KICK-3 (K3-1): the 808's pad (« Kick 2 » of a style with an 808) is never offered as a kick.
+    val voices = (listOfNotNull(voice) + role.builtIn).distinct().filter { role != Role.Kick || !KickChoices.kitVoiceIs808(styleId, it) }
     val kit = SoundCategory(KIT_CATEGORY, tr("Sons intégrés"), voices.map { SoundOption(SoundRef.Kit(it), DrumKitInfo.names[it]) })
     val packs = installed.mapNotNull { m ->
-        val sounds = m.ofKind(role.packKind)
+        // Lot KICK-3 (K3-1, K3-2): no 808, and none of the kicks Benjamin refused for this style.
+        val sounds = m.ofKind(role.packKind).filter { role != Role.Kick || (!KickChoices.is808(it) && !KickChoices.refused(styleId, m.id, it.file)) }
         if (sounds.isEmpty()) null
         else SoundCategory(PACK_PREFIX + m.id, "$label · ${m.name}", sounds.map { SoundOption(SoundRef.Pack(m.id, it), "${it.name} · ${m.name}") })
     }
+    // Lot KICK-3 (K3-3): the kick Benjamin chose for the style comes first: its studio kick (the kit), or that pack file.
+    val tuto = if (role == Role.Kick && style != null) KickChoices.TUTO[style.id] else null
     val machine = style?.kit?.get(role)
     // Format v2 (a): the very file the style names for this line ("pack:sound"), first, when its pack is downloaded.
-    val named = style?.kitSounds?.get(role)?.let { com.pocketstudio.model.PackRefs.resolve(it, installed) }
+    val named = (tuto ?: style?.kitSounds?.get(role))?.let { com.pocketstudio.model.PackRefs.resolve(it, installed) }
     if (named != null) {
         // A named file of another kind (a loop named for the hat): its pack offers nothing for this line, the usual order then.
         val pack = packs.firstOrNull { it.id == PACK_PREFIX + named.packId }
@@ -249,7 +254,7 @@ internal fun soundCategoriesOf(role: Role, style: StarterWizard.Style?, installe
     val own = packs.filter { it.id == PACK_PREFIX + styleId } - first.toSet()
     // A line that asks for its own kit voice (the afro house shaker, the congas) keeps it even with
     // the style's pack downloaded: the pack's hats would not be the sound the style announces.
-    if (voice != null) return listOf(kit) + first + own + (packs - own.toSet() - first.toSet())
+    if (voice != null || tuto == KickChoices.STUDIO) return listOf(kit) + first + own + (packs - own.toSet() - first.toSet())
     return first + own + kit + (packs - own.toSet() - first.toSet())
 }
 

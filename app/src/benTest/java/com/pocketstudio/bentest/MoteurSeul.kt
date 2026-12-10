@@ -37,7 +37,14 @@ object MoteurSeul {
 
     /** One line of a .pslive file (ps_live.cpp's format). */
     sealed class Ligne {
-        data class Son(val id: Int, val canaux: Int, val rate: Int, val images: Int, val graine: Int) : Ligne()
+        /**
+         * MS29-01: sound [id], one of the app's own: [genre] « flac » (a default sound, [cle] its sha256's first 16 hex
+         * digits) or « kit » (built-in kit voice [cle]), cut or padded to [images] frames.
+         */
+        data class Son(val id: Int, val canaux: Int, val rate: Int, val genre: String, val cle: String, val images: Int) : Ligne() {
+            /** Its name in the .pslive file and reference.tsv. */
+            val fichier get() = "${genre}_${cle}_$images"
+        }
         /** PAD, AUDIOCLIP or TRACKSAMPLE [index] gets sound [id] (0: none). */
         data class Pose(val genre: String, val index: Int, val id: Int) : Ligne()
         data class Instrument(val a: Int) : Ligne()
@@ -47,7 +54,7 @@ object MoteurSeul {
         data class AttendreSwaps(val n: Int) : Ligne()
     }
 
-    private val SAMPLE = Regex("""^SAMPLE (\d+) (\d+) (\d+) samples/syn_(\d+)_(\d+)\.f32$""")
+    private val SAMPLE = Regex("""^SAMPLE (\d+) (\d+) (\d+) samples/(flac|kit)_([0-9a-f]{16}|\d+)_(\d+)\.f32$""")
     private val IGNOREES = setOf("PSCMD", "RATE", "META", "SONG", "SECTION")
 
     fun lire(texte: String): List<Ligne> = texte.lineSequence().mapNotNull { brut ->
@@ -55,7 +62,7 @@ object MoteurSeul {
         if (l.isEmpty() || l.startsWith("#")) return@mapNotNull null
         val p = l.split(Regex("\\s+"))
         when (p[0]) {
-            "SAMPLE" -> SAMPLE.matchEntire(l)?.groupValues?.let { g -> Ligne.Son(g[1].toInt(), g[2].toInt(), g[3].toInt(), g[5].toInt(), g[4].toInt()) }
+            "SAMPLE" -> SAMPLE.matchEntire(l)?.groupValues?.let { g -> Ligne.Son(g[1].toInt(), g[2].toInt(), g[3].toInt(), g[4], g[5], g[6].toInt()) }
                 ?: error("bad SAMPLE line: $l")
             "PAD", "AUDIOCLIP", "TRACKSAMPLE" -> Ligne.Pose(p[0], p[1].toInt(), p[2].toInt())
             "INSTRUMENT" -> Ligne.Instrument(p[1].toInt())
@@ -77,6 +84,8 @@ object MoteurSeul {
     interface Moteur {
         fun disponible(): Boolean
         fun demarrer(): Boolean
+        /** MS29-01: sound [son]'s samples, interleaved, [Ligne.Son.images] frames (tests: silence). */
+        suspend fun charger(son: Ligne.Son): FloatArray = FloatArray(son.images * son.canaux)
         /** Sound [id] made from [data] (kept until [liberer]). */
         fun son(id: Int, data: FloatArray, canaux: Int, rate: Int)
         fun poser(genre: String, index: Int, id: Int)
@@ -218,6 +227,7 @@ object MoteurSeul {
     fun lancer(context: Context, scope: CoroutineScope, version: String, long: Boolean = false) {
         if (job?.isActive == true) return
         val app = context.applicationContext
+        MoteurNatif.contexte = app
         relance = { lancer(app, scope, version, long = true) }
         val micro = MicroReel(app).takeIf { it.autorise() }
         job = scope.launch {
@@ -289,6 +299,8 @@ object MoteurSeul {
         nom: String, lignes: List<Ligne>, moteur: Moteur, micro: Micro?, cache: File,
         maintenant: () -> Long, attendre: suspend (Long) -> Unit, io: CoroutineDispatcher, secondes: Int = SECONDES,
     ): Resultat = coroutineScopeOf { scope ->
+        // The sounds are read before the clock starts: decoding them never eats into the song's time.
+        val charges = lignes.filterIsInstance<Ligne.Son>().associate { it.id to moteur.charger(it) }
         val depart = maintenant()
         val fin = depart + secondes * 1000L
         // MS28-03: the song goes to its last command (as its reference counts them); only a stuck swap stops it here.
@@ -321,7 +333,7 @@ object MoteurSeul {
         for (l in lignes) {
             if (maintenant() >= limite) break
             when (l) {
-                is Ligne.Son -> moteur.son(l.id, MoteurSeulSons.synth(l.graine, l.images, l.canaux), l.canaux, l.rate)
+                is Ligne.Son -> moteur.son(l.id, charges.getValue(l.id), l.canaux, l.rate)
                 is Ligne.Pose -> moteur.poser(l.genre, l.index, l.id)
                 is Ligne.Instrument -> moteur.instrument(l.a)
                 Ligne.Stems -> moteur.stems()
@@ -451,6 +463,18 @@ object MoteurNatif : MoteurSeul.Moteur {
         NativeEngine.kickMeter(kickLu)
         kickLu.copyOf()
     }.getOrNull()
+
+    /** Set by [MoteurSeul.lancer]: where the app's sounds are read from. */
+    @Volatile var contexte: Context? = null
+
+    override suspend fun charger(son: MoteurSeul.Ligne.Son): FloatArray {
+        val ctx = contexte ?: error("no context")
+        val brut = when (son.genre) {
+            "flac" -> withContext(Dispatchers.IO) { MoteurSeulSons.defaut(ctx, son.cle, son.canaux) }
+            else -> MoteurSeulSons.kit(son.cle.toInt())
+        }
+        return MoteurSeulSons.ajuste(brut, son.images, son.canaux)
+    }
 
     override fun son(id: Int, data: FloatArray, canaux: Int, rate: Int) {
         NativeSample.create(data, canaux, rate)?.let { sons.put(id, it)?.close() }

@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 10 h 51** : MS-3 fini b957f740 (MS28-03/04/07/08 ; 5,63 $), gardé jusqu'à la CI du paquet 5 (avec COQUILLE-1, SONS-1). MS-4 ouvert : session_014RxrDLQw49THTvTmdhA3nU, eq/lot-ms4 (MS28-05, MS28-06, INST-1 T4BarPagesInSightTest).
+
 > **2026-12-10 10 h 50** : P4 ouvert (session_014RxrDNbX6BRVdNqH98qd3H) : eq/paquet-4 = intégration a7a47c011 + SON-2 f244c276 + KICK-1/2 6272c59d + GUIDE-1/2 879e1778, pré-vol. COQUILLE-1 et SONS-1 iront au paquet 5. CI 1104 tourne sur l'intégration a7a47c011.
 
 > **2026-12-10 10 h 5x** : paquet 3 entré (CI 1103 verte à la relance sur 786fc437a ; T4BarPagesInSightTest instable, ligne dans INSTABLES.md). MS-2 et P3 archivés.

@@ -1,5 +1,17 @@
 # En cours
 
+> **2026-12-10 20 h 05** : COQUILLE-3 fini fda4ca1e (eq/lot-coquille-3 ; DIALOG-69 branché ; SEA-48 déjà fait ; SEA-19 noms bloqué : cause session/SongChords.kt:188, TracksBar/DefaultNames ; % du Guide : GuideViewModel.kt) → paquet 9, gardé jusqu'à sa CI. Ouvert : BANC-INST-5 (session_014RxrDMKD3WF4tJMtU25STz, eq/lot-banc-inst-5 : T4GhostLongPressMenuTest seul). En file : SEA-19 reste (SongChords, TracksBar, GuideViewModel). Au travail : ACCUEIL-1, BANC-INST-5, SYNTH-1 (rouge paquet 7).
+
+> **2026-12-10 19 h 5x** : relance CI 1116 (paquet 7) : T4GhostLongPressMenuTest vert (instable, INSTABLES ; lot banc BANC-INST-5 en file), Tour6TutoFlechesRollTest#houseBassAfterTheCopyTheRollShowsTheNextNoteAt130 rouge encore = vrai rouge, renvoyé à SYNTH-1 (session_014RxrDKtsHhnevjszDZBPDn, 125 k) : merge eq/paquet-7 dans eq/lot-synth-1, correction, puis paquet 7 refait. Au travail : ACCUEIL-1, COQUILLE-3, SYNTH-1 (rouge).
+
+> **2026-12-10 19 h 44** : BARRE-1 fini 271412acb (eq/lot-barre-1 ; 6,26 $ ; DIALOG-79 2,5 s et DIALOG-69 côté interface faits ; LP-68, DIALOG-18, SEA-26, LP-61, LP-77, SEA-30 déjà faits ; reste DIALOG-69 branchement AppRoot) → paquet 8 complet : COQUILLE-2 7b77c598a + BANC-INST-4 fca21603b + BARRE-1 271412acb. Ouvert : COQUILLE-3 (session_014RxrDNaHg5u538eHjnRX2E, eq/lot-coquille-3 b1df2f781 = BARRE-1 + COQUILLE-2 : DIALOG-69 branchement, SEA-48, SEA-19 reste ; AppRoot, RhythmScreen, GuidePanel) → paquet 9. Au travail : ACCUEIL-1, COQUILLE-3.
+
+> **2026-12-10 19 h 38** : BANC-INST-4 fini fca21603b (eq/lot-banc-inst-4 ; CutF20bThumbTest, même cure que BANC-INST-3, 100/100 sous charge ; 2,39 $) → paquet 8, gardé jusqu'à sa CI. Ouvert : ACCUEIL-1 (session_014RxrDMt4EnAAxPKuLiTjAJ, eq/lot-accueil-1 : F07 ; ProjectsScreen, ProjectsViewModel, LaunchChoice, Welcome, NewProjectPage). Paquet 7 : relance de la CI 1116 en cours. Au travail : BARRE-1, ACCUEIL-1.
+
+> **2026-12-10 19 h 1x** : COQUILLE-2 fini 7b77c598a (eq/lot-coquille-2 ; T12-33 et DIALOG-01 faits ; INST-2 cause 1 tenté ; CMA-80, SEA-03/04/38/40/87, SEA-19 octave, DIALOG-80, SHARE-1 Mix déjà faits ; restes SEA-48 RhythmScreen, SEA-19 noms/Guide GuidePanel) → paquet 8, gardé jusqu'à sa CI. Ouvert : BARRE-1 (session_014RxrDLqNjbG4ZK6zxHHYkY, eq/lot-barre-1 : F08 + SEA-30 + durée DIALOG-79 ; AppSpaces, ModeChoice, PlayStrip, TopBar, ThumbBar, Spaces, DoneBar). Au travail : BANC-INST-4, BARRE-1.
+
+> **2026-12-10 18 h 35** : autorisation permanente de Benjamin (toujours 2 discussions au travail) ; fusion à la main 7b54208ff pardonnée (aa54e5fbd). Ouverts : COQUILLE-2 (session_014RxrDK5H5d2dwzycMQtPte, eq/lot-coquille-2 : AppRoot/Components/Spotlight, T12-33, reste SHARE-1, INST-2 cause 1, L32) et BANC-INST-4 (session_014RxrDKANRxoxvX2mxPiPmo, eq/lot-banc-inst-4 : CutF20bThumbTest seul). Paquet 7 (eq/paquet-7 903bc0369) en CI. Go BenStudio Test v29 donné : après l'entrée du paquet 7.
+
 > **2026-12-10 18 h 0x** : paquet 6 ENTRÉ (CI 1113 verte à la relance, c97f40b24) : MS-3 (5,63 $), MS-4 (9,89 $, ligne DECISIONS), GUIDE-3 (7,14 $), GUIDE-4 (10,17 $), P6 (1,46 $) ; discussions archivées. CutF20bThumbTest#cma03_overviewOpensFromItsLine instable (INSTABLES.md) → lot banc à ouvrir. Paquet 7 : SYNTH-1 17063ba60, BANC-INST-2 a43d75ea, BANC-INST-3 c6fb2435e. Ouvertures de discussions refusées par le contrôle automatique : demande d'autorisation à Benjamin.
 
 > **2026-12-10 17 h 3x** : BANC-INST-2 cause 2 faite a43d75ea (Tour8PlusRowsFitTest#german130, 380/380 sous charge), gardé pour le paquet 7. Cause 1 (T4BarPagesInSightTest#barChoiceWholeAt130) dans l'appli : AppRoot.kt LaunchedEffect(tutoReveal) l. 2224/2337/2546 + learn/Spotlight.kt reveal : un reveal relancé avec la même liste ne remet pas drum_pages sous le fondu ; rouge sûr = settle() avant performClick sur tuto_need dans play() → à ajouter à COQUILLE-2 (en attente d'autorisation d'ouverture). Au travail : aucune.
@@ -273,21 +285,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1115 rouge (Quick checks (seconds)) ; juge 166 (avant 166) ; captures non lues
-  - tête : 992aa55c · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1115 : Quick checks (seconds) : rouge
-  - CI 1115 : Sound benches (song, ${{ matrix.styles }}) : sauté
-  - CI 1115 : Sound benches (live listening, real projects, soak) : sauté
-  - CI 1115 : Separation tests (Linux) : sauté
-  - CI 1115 : Engine tests (sanitizers) : sauté
-  - CI 1115 : Emulator smoke test : sauté
-  - CI 1115 : Unit tests (shard ${{ matrix.shard }}/6) : sauté
-  - CI 1115 : Release APK (unsigned) : sauté
-  - CI 1115 : Engine tests (Linux) : sauté
-  - CI 1115 : Build, unit tests, screenshots : sauté
-  - CI 1115 : Publish APK : sauté
+- 2026-12-10 · paquet 9 : CI 1116 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 49 périmées
+  - tête : 903bc036 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1116 : Unit tests (shard 2/6) : rouge
+  - CI 1116 : Build, unit tests, screenshots : rouge
+  - CI 1116 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures non lues (travail « Build, unit tests, screenshots »)
+  - captures 49 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

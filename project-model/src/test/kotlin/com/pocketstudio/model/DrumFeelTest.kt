@@ -134,6 +134,21 @@ class DrumFeelTest {
     }
 
     @Test
+    fun dryKicksNoLouderThanTheCleanOnes() {
+        // Lot KICK-4 (K4-1): played alone, no kick may peak over 0 dBTP (kick-dry bench, the clean kicks
+        // sit from -6 to -0.4). Measured peaks: the x0x free kick at gain 0.851 peaks at -1.401 dBTP,
+        // the pure studio kick at gain 1 at -1.708 dBTP; a peak scales with its gain.
+        fun db(g: Float) = 20 * kotlin.math.log10(g.toDouble())
+        for ((id, free) in StudioDrums.FREE_KICKS) {
+            if (free.sample != PadVoice.FREE_X0XPROC1) continue
+            val peak = db(free.gain / 0.851f) - 1.401
+            assertTrue("$id $peak", peak <= 0.0)
+        }
+        val deep = db(StudioDrums.DEEP_PURE_GAIN) - 1.708
+        assertTrue("deep_house $deep", deep <= 0.0)
+    }
+
+    @Test
     fun theStudioVoicesOnTheirPads() {
         // Lot KICK-STYLES: the kick lifted these mixes by less than 4 dB; they now play the free kick, louder.
         for (id in listOf("afrobeats", "gabber", "liquid_dnb")) assertTrue(id, id in StudioDrums.FREE_KICKS)

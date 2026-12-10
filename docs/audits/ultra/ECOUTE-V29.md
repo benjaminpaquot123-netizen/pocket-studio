@@ -87,3 +87,8 @@ selon le rôle (kick grave qui descend, caisse courte, charleston bref, nappe ac
 `scripts/bench/moteur-seul.sh` : identique à la nouvelle référence. Tests : MoteurSeulTest
 13/13, MoteurSeul2Test, 3Test, 4Test verts. Écoute avant-après : page Artifact privée
 (url dans le message au chef).
+
+Relecture neuve : rien de grave. Restes mineurs (non corrigés) : aucun test JVM ne compare
+les octets des sons chargés sur téléphone à ceux de Linux ; `defaut` ne vérifie pas le taux
+d'échantillonnage décodé ; renommage du cache non vérifié ; un son absent arrête la passe
+avec un message (pas de plantage).

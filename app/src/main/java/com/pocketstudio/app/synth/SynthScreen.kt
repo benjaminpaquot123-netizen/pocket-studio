@@ -290,7 +290,9 @@ fun SynthScreen(
             // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
             tabletUpright -> if (maxHeight - 480.dp >= 300.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
             // Audit ultra round 12, T12-18: a phone's 380 dp at most, never taller than the page's box (130 % with the
-            // Guide's bar under it: about 220 dp), the roll's tools row a short scroll above it.
+            // Guide's bar under it: about 220 dp), the roll's tools row a short scroll above it. Not during the tutorial:
+            // its panel brings the roll up and frames the dotted notes in 380 dp (Tour6TutoFlechesRollTest, 130 %).
+            com.pocketstudio.app.tuto.TutoHints.active -> 380.dp
             else -> minOf(380.dp, maxHeight - 48.dp).coerceAtLeast(160.dp)
         }
         // A wide tablet held upright: a wider keyboard (three octaves, like lying down).

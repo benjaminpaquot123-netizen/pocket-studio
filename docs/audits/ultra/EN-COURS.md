@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 19 h 44** : BARRE-1 fini 271412acb (eq/lot-barre-1 ; 6,26 $ ; DIALOG-79 2,5 s et DIALOG-69 côté interface faits ; LP-68, DIALOG-18, SEA-26, LP-61, LP-77, SEA-30 déjà faits ; reste DIALOG-69 branchement AppRoot) → paquet 8 complet : COQUILLE-2 7b77c598a + BANC-INST-4 fca21603b + BARRE-1 271412acb. Ouvert : COQUILLE-3 (session_014RxrDNaHg5u538eHjnRX2E, eq/lot-coquille-3 b1df2f781 = BARRE-1 + COQUILLE-2 : DIALOG-69 branchement, SEA-48, SEA-19 reste ; AppRoot, RhythmScreen, GuidePanel) → paquet 9. Au travail : ACCUEIL-1, COQUILLE-3.
+
 > **2026-12-10 19 h 38** : BANC-INST-4 fini fca21603b (eq/lot-banc-inst-4 ; CutF20bThumbTest, même cure que BANC-INST-3, 100/100 sous charge ; 2,39 $) → paquet 8, gardé jusqu'à sa CI. Ouvert : ACCUEIL-1 (session_014RxrDMt4EnAAxPKuLiTjAJ, eq/lot-accueil-1 : F07 ; ProjectsScreen, ProjectsViewModel, LaunchChoice, Welcome, NewProjectPage). Paquet 7 : relance de la CI 1116 en cours. Au travail : BARRE-1, ACCUEIL-1.
 
 > **2026-12-10 19 h 1x** : COQUILLE-2 fini 7b77c598a (eq/lot-coquille-2 ; T12-33 et DIALOG-01 faits ; INST-2 cause 1 tenté ; CMA-80, SEA-03/04/38/40/87, SEA-19 octave, DIALOG-80, SHARE-1 Mix déjà faits ; restes SEA-48 RhythmScreen, SEA-19 noms/Guide GuidePanel) → paquet 8, gardé jusqu'à sa CI. Ouvert : BARRE-1 (session_014RxrDLqNjbG4ZK6zxHHYkY, eq/lot-barre-1 : F08 + SEA-30 + durée DIALOG-79 ; AppSpaces, ModeChoice, PlayStrip, TopBar, ThumbBar, Spaces, DoneBar). Au travail : BANC-INST-4, BARRE-1.

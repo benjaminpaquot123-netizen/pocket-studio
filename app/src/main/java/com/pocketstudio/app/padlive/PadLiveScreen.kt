@@ -727,7 +727,7 @@ private fun PadLivePad(
                         if (waitForUpOrCancellation() != null) emptyNow()
                         return@awaitEachGesture
                     }
-                    // The settings button (top left) is read here, from the pad's own touch: a small
+                    // The settings button (top start: left, or right in RTL) is read here, from the pad's own touch: a small
                     // clickable there got the 48 dp touch room of its own and reached the pad's middle.
                     // LP-51 (F45-B): only that small button; the rest of the top plays the pad, word included.
                     val corner = padCorner(size.width.toDp(), size.height.toDp())

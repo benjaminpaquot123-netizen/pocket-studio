@@ -2,6 +2,9 @@ package com.pocketstudio.app.guide
 
 import android.os.Looper
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -81,5 +84,35 @@ class V26GuideAcidCardTest {
         await("acid shown") { shown("acid_generate") || shown("acid_sound_sheet") }
         val st = GuideAnalyzer.analyze(h.vm.project.value, simple = true).cards.first { it.card.id == "start.bassline" }.status
         assertTrue("ticked once made: $st", st.done || st == GuideStatus.DONE_ELSEWHERE)
+    }
+
+    /** The guide's card tags on screen (a card's own and its tick's). */
+    private fun cards(): List<String> = compose.onAllNodes(
+        SemanticsMatcher("guide card") { it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("guide_card_") == true },
+    ).fetchSemanticsNodes().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
+
+    /** Review note of V26-12: the tick is read on the screen too, back in the guide once the line is made. */
+    @Test
+    fun backInTheGuideTheAcidStepShowsTickedOnScreen() {
+        val empty = Project(name = "À la main")
+        h.start(simple = true) { session.edit { empty.copy(drums = empty.drums.toggle(0, 0).toggle(0, 8)) } }
+        await("first analysis") { !h.vm.guide.ui.value.loading && h.vm.guide.ui.value.next != null }
+        tap("guide_bar")
+        await("acid card") { shown("guide_card_start.bassline") }
+        tap("guide_open_acid")
+        await("line made") { GuideStart.bassline(h.vm.project.value) }
+        await("acid shown") { shown("acid_generate") || shown("acid_sound_sheet") }
+        if (shown("acid_sound_close")) tap("acid_sound_close")
+        compose.activity.onBackPressedDispatcher.onBackPressed()
+        compose.waitForIdle()
+        if (!shown("guide_card_status") && shown("guide_bar")) tap("guide_bar")
+        val end = System.currentTimeMillis() + 20_000
+        while (System.currentTimeMillis() < end && cards().let { it.isEmpty() || "guide_card_start.bassline" in it && "guide_card_status" !in it }) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+            compose.waitForIdle()
+        }
+        val cards = cards()
+        assertTrue("the acid step ticked on screen, or the guide moved past it: $cards", "guide_card_status" in cards || cards.none { it == "guide_card_start.bassline" })
+        if ("guide_card_start.bassline" in cards) assertTrue("ticked on its card: $cards", "guide_card_status" in cards)
     }
 }

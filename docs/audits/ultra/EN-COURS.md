@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 12** : P4 fini f4be30219 (pré-vol vert ; 1,18 $), archivé. CI paquet 4 lancée sur eq/paquet-4 f4be30219. Au travail : KICK-3, MS-4, GUIDE-3 (3 ; GUIDE-4 attend la descente à 2).
+
 > **2026-12-10 11 h 1x** : Benjamin : retour à 2 discussions. Aucune ouverture tant que 2 ou plus travaillent (KICK-3, MS-4, GUIDE-3, P4 en cours) ; GUIDE-4 attend.
 
 > **2026-12-10 11 h 0x** : SONS-1 fini 2b1d99f0 (V26-16, V26-18, T12-70 faits ; T12-34 déjà fait), gardé jusqu'au paquet 5. AppRoot.kt libre. Suivant (à la fin de P4) : GUIDE-4, discussion neuve, AppRoot.kt + GuidePanel.kt + GuideNav : T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*). Au travail : KICK-3, MS-4, GUIDE-3, P4.

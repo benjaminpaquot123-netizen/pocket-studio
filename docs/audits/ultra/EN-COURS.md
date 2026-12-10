@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-10 ~21 h 20 : TRI-V29 session_014RxrDL9LBqwtzkFDdj4oVj fini b5a7a0efe (eq/tri-moteur-seul-v29, non fusionnée comme v28), 1,08 $, archivée. Verdict MS29-01..06 : kick v1 présent, 0 coupure/NaN/trou, acid techno OK, techno idem, pop 92→106 %, AAudio partagé (MS29-03), étiquette « v26 » (MS29-04). File : MS29-01 écoute Techno/Pop au banc + avant-après, MS29-03, MS29-04. Coûts archivés : SYNTH-1 12,34 $, BANC-INST-2 8,80 $, BANC-INST-3 4,86 $.
+
 - 2026-12-10 ~21 h 30 : rapport Moteur seul v29 (3 min) reçu de Benjamin (lien Drive hors dépôt, noté dans le message du chef seulement). Retour : Techno et Pop « dégueulasses à entendre ». File : PRIORITÉ au prochain siège libre, tri v29 + écoute Techno/Pop au banc en direct (eq/tri-moteur-seul-v29). Paquet 8 (COQUILLE-2, BANC-INST-4, BARRE-1) en pré-vol sur 5c111cb6c.
 
 - 2026-12-10 ~21 h 10 : paquet 7 ENTRÉ (CI 1118 verte sur 659118b87, juge 166/166, captures 48 périmées comme avant) : SYNTH-1, BANC-INST-2, BANC-INST-3 ; discussions archivées. Suivant : paquet 8 (COQUILLE-2 7b77c598a, BANC-INST-4 fca21603b, BARRE-1 271412acb) sur la nouvelle intégration, pré-vol puis CI.

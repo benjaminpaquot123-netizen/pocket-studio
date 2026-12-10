@@ -1997,3 +1997,4 @@
 - 2026-12-10 : BenStudio Test v29 compilée en local depuis eq/paquet-7 659118b87 (pré-vol vert, sans attendre la CI GitHub, consigne de Benjamin), versionCode 29, check-apk OK, envoyée. Retour arrière : v28.
 
 - 2026-12-10 : FILE-COULOIRS périmée (EXPORT-1 et BIBLIO-1 revenus « déjà fait », 2,22 $ pour rien) → un lot lecteur-trieur balaie les cases non cochées et prouve par test avant d'ouvrir un nouveau lot F. Retour arrière : reprendre les lots F dans l'ordre.
+- 2026-12-10 : tri v29 ouvert en 3e discussion (question directe de Benjamin sur le rapport Moteur seul) ; lots SYNTH-1 (12,34 $), BANC-INST-2 (8,80 $), BANC-INST-3 (4,86 $) au-dessus de 2 $ : prochains lots banc limités à 6-8 défauts. Retour arrière : taille normale si le coût redescend.

@@ -195,7 +195,8 @@ object StudioDrums {
     fun rumbleVoice(style: Style, harmony: Harmony): PadVoice = PadVoice(
         PadVoice.RUMBLE,
         mapOf(
-            PadVoice.TUNE to kickHz(harmony.root), PadVoice.DECAY to (60f / style.bpm.toFloat() * 1.2f).coerceIn(0.3f, 0.9f),
+            PadVoice.TUNE to if (style.id in PURE_KICK) pureKickHz(harmony) else kickHz(harmony.root),
+            PadVoice.DECAY to (60f / style.bpm.toFloat() * 1.2f).coerceIn(0.3f, 0.9f),
             PadVoice.DRIVE to 0.4f, PadVoice.TONE to 0.35f,
         ),
     ).sanitized()

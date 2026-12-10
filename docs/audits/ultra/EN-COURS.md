@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 49** : GUIDE-3 fini 5ec9ddb4 (T12-71 fait ; SHARE-1 partiel : reste « Partager » de Mix dans AppRoot.kt ; remplace Tour9ShareReadyMarkedTest ×2, Tour9LongShareTest.aThirtySecondShareStillOpensItsMenuAndTicksTheStep, BenchTour1Test.theLiveMetersRead), gardé jusqu'au paquet 6. P5 ouvert (session_014RxrDNMvY9rzdL4S33GMs4) : eq/paquet-5 = intégration b02f3b3b4 + SONS-1 2b1d99f0 (avec COQUILLE-1) + KICK-3 dfddde75. Paquet 6 : MS-3, MS-4, GUIDE-3. Suivant : GUIDE-4 (AppRoot.kt, GuidePanel.kt : T12-18, T12-19, reste SHARE-1). Au travail : MS-4, P5.
+
 > **2026-12-10 11 h 5x** : paquet 4 entré (CI 1105 verte sur f4be30219 : SON-2, KICK-1/2, GUIDE-1/2). GUIDE-2 archivé. Paquet 5 à venir : COQUILLE-1 464f036e, SONS-1 2b1d99f0, MS-3 b957f740, KICK-3 dfddde75, puis MS-4, GUIDE-3.
 
 > **2026-12-10 11 h 38** : KICK-3 fini dfddde75 (eq/kick-3 ; K3-1..5 faits, K3-5 déjà fait ; page « Kicks après tri » envoyée à Benjamin ; KICK-1→3 : ~21,84 $), gardé jusqu'au paquet 5. Laissés pour plus tard : kicks trop forts à sec (deep house, gabber, liquid, afrobeats), dnb kick_02 coupé, sel_hard cassure, FX du n°2 (guide/), mode « hard » sans montée 1 ms. Au travail : MS-4, GUIDE-3 (2) ; GUIDE-4 attend.

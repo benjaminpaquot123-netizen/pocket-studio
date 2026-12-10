@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 08 h 30** : Benjamin : « Enclenche le chantier kick aussi même si ça fait une troisième discussion ». Ouvert : KICK-1 (session_014RxrDJdDBSoC9DydGeNUwU, eq/kick-1 : DrumKit.*, StudioVoices.h, FreeKicks.*, DriveShaper.h, StyleRecipes.kt ; techno, deep/tech house, acid_techno ; MP3 avant-après par Artifact). Au travail : SON-1, MS-2, KICK-1.
+
 > **2026-12-10 08 h 27** : tri Moteur seul fini 3e850215 (1,12 $, archivé, rangé) : rapport reçu vide, le bouton ne met pas ses chiffres dans le rapport envoyé (MS-01 bloquant) ; MS-02 à 04. Ouvert : lot MS-2 (session_014RxrDKX1QF7RRReBnJwLdG, eq/lot-ms2, app/src/benTest/** seulement). Au travail : SON-1, MS-2. Puis BenStudio Test v28 au go de Benjamin.
 
 > **2026-12-10 08 h 25** : Benjamin envoie le rapport « Moteur seul » (lien Drive hors dépôt) et ordonne : « ne reste jamais sans rien faire 2 discussions ». Ouverts depuis 8b8f3960d : tri Moteur seul (session_014RxrDJciAeNpdC7QMj88X1, eq/tri-moteur-seul, docs/audits/ultra/tri-moteur-seul/ seulement) et lot SON-1 (session_014RxrDMP6x2SqwHpqFwKzTs, eq/lot-son-1 : V26-10, V26-15, V26-17, T12-05, T12-71 ; Engine/Mixer/Effects/Sequencer, PadLiveController, LibraryScreen). File : guide, coquille, synthé-sons, tuto 1 (tri v26 § 2).

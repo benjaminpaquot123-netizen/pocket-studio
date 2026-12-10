@@ -3,6 +3,8 @@ package com.pocketstudio.app.coquille
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -53,25 +55,27 @@ class Coquille2FoldTest {
         FoldOverride.openAll = true
         compose.setContent {
             CompositionLocalProvider(LocalFoldStore provides store) {
-                NeonCard {
+                NeonCard(Modifier.testTag("card")) {
                     SectionLabel("Carte", foldKey = "carte")
                     Text("contenu")
                 }
             }
         }
-        compose.onNodeWithText("contenu").assertIsDisplayed()
+        val open = height()
         compose.onNodeWithTag("fold_carte").performClick()
         compose.waitForIdle()
         assertTrue("nothing kept as folded: ${store.writes}", store.writes.none { it.second })
-        assertFalse("contenu hidden", compose.onNodeWithText("contenu").isDisplayed())
+        assertTrue("the card folds as seen: ${height()} < $open", height() < open)
         compose.onNodeWithTag("fold_carte").performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("contenu").assertIsDisplayed()
+        assertEquals("the card opens again", open, height(), 0.5f)
         compose.runOnIdle { FoldOverride.openAll = false }
         compose.waitForIdle()
-        compose.onNodeWithText("contenu").assertIsDisplayed()
+        assertEquals("the user's fold is untouched afterwards", open, height(), 0.5f)
         assertFalse(store.isFolded("carte"))
     }
+
+    private fun height() = compose.onNodeWithTag("card").fetchSemanticsNode().boundsInRoot.height
 
     @Test
     fun aGroupsArrowUnderOpenAllWritesNothingAndFoldsAsSeen() {

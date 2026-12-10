@@ -116,12 +116,23 @@ fun Project.viewOfTrack(id: Int): Project {
     )
 }
 
-/** A new track (or null when all eight exist), with a free id, a fresh mixer channel and the next colour. */
+/**
+ * T12-76 (« Deux pistes n'ont jamais le même nom »): [base] when no instrument track has it, else « base 2 »,
+ * « base 3 »… (the base cut so the whole stays within [InstrumentTrack.MAX_NAME]).
+ */
+fun Project.freeTrackName(base: String, numbered: Boolean = false): String {
+    val taken = instrumentTracks.map { it.name }.toSet()
+    val whole = base.take(InstrumentTrack.MAX_NAME)
+    if (!numbered && whole !in taken) return whole
+    return generateSequence(2) { it + 1 }.map { n -> "${base.take(InstrumentTrack.MAX_NAME - " $n".length).trimEnd()} $n" }.first { it !in taken }
+}
+
+/** A new track (or null when all eight exist), with a free id, a fresh mixer channel, the next colour and a name no other track has. */
 fun Project.addTrack(name: String? = null, engine: Int = 0): Project? {
     val id = (1 until InstrumentTrack.MAX).firstOrNull { free -> tracks.none { it.id == free } } ?: return null
     val color = (0 until InstrumentTrack.COLORS).firstOrNull { c -> instrumentTracks.none { it.color == c } } ?: (id % InstrumentTrack.COLORS)
     val steps = maxOf(synthNotes.steps, tracks.maxOfOrNull { it.notes.steps } ?: 16)
-    val track = InstrumentTrack(id, name ?: "Piste ${instrumentTracks.size + 1}", color, engine, notes = NoteClip(steps = steps))
+    val track = InstrumentTrack(id, freeTrackName(name ?: "Piste ${instrumentTracks.size + 1}"), color, engine, notes = NoteClip(steps = steps))
     val ch = InstrumentTrack.mixerChannel(id)
     return copy(
         tracks = (tracks + track).sortedBy { it.id },
@@ -203,7 +214,8 @@ fun Project.duplicateTrack(id: Int): Project? {
     val source = track(id)
     val added = addTrack() ?: return null
     val newId = added.tracks.map { it.id }.first { n -> tracks.none { it.id == n } }
-    val copy = source.copy(id = newId, name = "${source.name.take(InstrumentTrack.MAX_NAME - 2)} 2", color = added.track(newId).color)
+    // T12-76: the copy of « Basse » is « Basse 2 », the next one « Basse 3 » (never a second « Basse 2 »).
+    val copy = source.copy(id = newId, name = freeTrackName(source.name.replace(Regex(""" \d+$"""), "").ifBlank { source.name }, numbered = true), color = added.track(newId).color)
     val from = InstrumentTrack.mixerChannel(id)
     val to = InstrumentTrack.mixerChannel(newId)
     return added.withTrack(copy).copy(

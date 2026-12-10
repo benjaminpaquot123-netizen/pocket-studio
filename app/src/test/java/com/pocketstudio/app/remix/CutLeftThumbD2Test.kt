@@ -147,4 +147,27 @@ class CutLeftThumbD2Test : HumanTester("decoupe2") {
         for (t in listOf("cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
             assertTrue("$t cut once the message left (${where(*all, "cut_to_live")})", drawnEntire(t))
     }
+
+    /** PROBE (BANC-INST-3, temporary): CI 1109's order, the song's « Cortar » aimed at while « remix_pick_thumb »'s
+     * second separation still runs, touched once it ends (the page moves under the aim meanwhile). */
+    @Test
+    fun probeOpenCut() {
+        assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
+        begin(seat())
+        amenee("remix", File(out, "journal.txt"))
+        tap("remix_download_thumb")
+        runCatching { tap("remix_model_ask_ok") }
+        repeat(80) { if (SeparationJob.state.value is SeparationState.Done) return@repeat; act("attends 1") }
+        runCatching { tap("remix_pick_thumb") }
+        println("SONDE after pick state=${SeparationJob.state.value::class.simpleName} busy=${SeparationJob.state.value.busy}")
+        val id = StemStore.list(app).first().id
+        val aim = reachTag("cut_song_$id") ?: error("no cut_song_$id while busy")
+        println("SONDE aim while busy=${SeparationJob.state.value.busy} at $aim")
+        repeat(80) { if (!SeparationJob.state.value.busy) return@repeat; act("attends 1") }
+        println("SONDE now busy=${SeparationJob.state.value.busy} cut_song at ${reachTag("cut_song_$id")}")
+        act("touche ${aim.first} ${aim.second}")
+        repeat(20) { act("attends 1") }
+        val hint = compose.onAllNodes(androidx.compose.ui.test.hasText("Coloca Inicio y Fin", substring = true)).fetchSemanticsNodes().firstOrNull()
+        assertTrue("no « Coloca Inicio y Fin » on:\n" + screenLines().joinToString("\n"), hint != null)
+    }
 }

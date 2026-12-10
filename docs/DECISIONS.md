@@ -1998,3 +1998,4 @@
 
 - 2026-12-10 : FILE-COULOIRS périmée (EXPORT-1 et BIBLIO-1 revenus « déjà fait », 2,22 $ pour rien) → un lot lecteur-trieur balaie les cases non cochées et prouve par test avant d'ouvrir un nouveau lot F. Retour arrière : reprendre les lots F dans l'ordre.
 - 2026-12-10 : tri v29 ouvert en 3e discussion (question directe de Benjamin sur le rapport Moteur seul) ; lots SYNTH-1 (12,34 $), BANC-INST-2 (8,80 $), BANC-INST-3 (4,86 $) au-dessus de 2 $ : prochains lots banc limités à 6-8 défauts. Retour arrière : taille normale si le coût redescend.
+- 2026-12-10 : ECOUTE-V29 a coûté 18,44 $ (diagnostic + correction + 3 avant-après dans une discussion) ; COQUILLE-2 5,03 $, BARRE-1 6,26 $, BANC-INST-4 2,39 $. Choix : les lots d'écoute séparent désormais diagnostic et correction (une discussion neuve chacun), lots de code plafonnés à 6-8 défauts. Retour arrière : revenir aux lots pleins si le coût moyen repasse sous 2 $.

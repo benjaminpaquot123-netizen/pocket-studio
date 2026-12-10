@@ -141,11 +141,12 @@ class BenTestActivity : ComponentActivity() {
         Robot.start(application)
     }
 
-    /** « v26 abc1234 »: the build's number and its short commit, for « Moteur seul »'s report lines. */
+    /** « 0.9.129 abc1234 »: the app's versionName and its short commit, for « Moteur seul »'s report lines (MS29-04). */
     private fun versionMoteurSeul(): String {
         val id = resources.getIdentifier("bentest_commit", "string", packageName)
-        val commit = if (id != 0) getString(id).take(7) else ""
-        return listOf("v${BenTestVersion.NUMERO}", commit).filter { it.isNotBlank() }.joinToString(" ")
+        val commit = if (id != 0) getString(id) else ""
+        val nom = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull()
+        return MoteurSeul.version(nom, commit)
     }
 
     private fun send() {

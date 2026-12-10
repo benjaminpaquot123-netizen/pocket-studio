@@ -119,6 +119,10 @@ internal fun subOf(m: PackManifest, file: String, name: String): String? = when 
     else -> SoundCharacter.of(m.id, file)
 }
 
+/** The folder a live pad's sound chooser opens on: sounds to hear at once, not a list of folders' names. */
+fun liveStartFolder(shelves: List<SoundShelf>): String? =
+    (shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 } ?: shelves.firstOrNull())?.id
+
 /**
  * The folders of a sound chooser, built from the categories its caller already lists (in their
  * order: the line's kit voice, the style's machine and own pack, the kit, the other packs): the

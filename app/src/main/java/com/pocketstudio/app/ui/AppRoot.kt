@@ -5536,7 +5536,7 @@ private fun LivePadSoundPick(
                         shelves, kind, recents = recents, favorites = favorites, playing = previewing, tag = "padlive_pick",
                         chosen = current, chosenNote = tr("✓ Sur le pad maintenant"),
                         // Sounds to hear at once, not a list of folders' names.
-                        start = (shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 } ?: shelves.firstOrNull())?.id, stateKey = "padlive_pick_$kind",
+                        start = com.pocketstudio.app.library.liveStartFolder(shelves), stateKey = "padlive_pick_$kind",
                         use = tr("Poser"),
                         mine = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) },
                     ),

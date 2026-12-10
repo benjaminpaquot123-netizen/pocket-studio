@@ -2025,8 +2025,9 @@ fun AppRoot() {
             tracks = fp.instrumentTracks.filter { !((tutoHidesFirst || fp.firstTrackDeleted) && it.id == 0) },
             selected = selected,
             select = { id -> rhythmVm.selectTrack(id); go(AppTab.Synthe) },
-            add = rhythmVm::addTrack,
-            addKind = rhythmVm::addTrackOf,
+            // Lot SONS-1, T12-70: a track added from the drums is shown, its chip selected (as a chip touched).
+            add = { val p = rhythmVm.project.value; rhythmVm.addTrack(); if (rhythmVm.project.value !== p) go(AppTab.Synthe) },
+            addKind = { kind, write -> val p = rhythmVm.project.value; rhythmVm.addTrackOf(kind, write); if (rhythmVm.project.value !== p) go(AppTab.Synthe) },
             rename = rhythmVm::renameTrack,
             setColor = rhythmVm::setTrackColor,
             duplicate = rhythmVm::duplicateTrack,
@@ -5536,7 +5537,7 @@ private fun LivePadSoundPick(
                         shelves, kind, recents = recents, favorites = favorites, playing = previewing, tag = "padlive_pick",
                         chosen = current, chosenNote = tr("✓ Sur le pad maintenant"),
                         // Sounds to hear at once, not a list of folders' names.
-                        start = (shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 } ?: shelves.firstOrNull())?.id, stateKey = "padlive_pick_$kind",
+                        start = com.pocketstudio.app.library.liveStartFolder(shelves), stateKey = "padlive_pick_$kind", live = true,
                         use = tr("Poser"),
                         mine = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) },
                     ),

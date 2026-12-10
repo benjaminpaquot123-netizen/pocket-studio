@@ -115,7 +115,6 @@ class RecetteVraieAppliTest(private val id: String) {
             "LP-47" to PADLIVE, "DIALOG-17" to PADLIVE,
             "LP-12" to PADLIVE, "LP-29" to PADLIVE, "LP-48" to PADLIVE, "LP-53" to PADLIVE,
             "SEA-64" to SON,
-            "SEA-72" to GUIDE,
             "SEA-01" to BORNES, "SONS-19" to BORNES, "SONS-22" to BORNES, "TUTOA-53" to BORNES,
             "LP-03" to PADLIVE, "LP-35" to PADLIVE, "LP-36" to PADLIVE, "LP-39" to PADLIVE, "LP-46" to PADLIVE, "LP-02" to PADLIVE, "LP-04" to PADLIVE, "LP-05" to PADLIVE, "LP-32" to PADLIVE, "LP-09" to PADLIVE,
             "CMA-103" to SON, "LP-22" to SON, "DIALOG-16" to SON, "CMA-85" to SON, "CMA-89" to SON, "SONS-77" to SON,

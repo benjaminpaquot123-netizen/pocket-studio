@@ -10207,6 +10207,28 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _playFrom.value = playFromChosen.takeIf { it in project.value.song.indices } ?: 0
         playFromByEditing = false
         togglePlay()
+        // T12-71: no song yet and « À la fin : arrêter » (the song's loop off): the part open plays once, then stops,
+        // as a song does at its end; never a loop without end.
+        val p = project.value
+        if (p.song.isEmpty() && !p.songLoops && _transport.value.playing && NativeEngine.isAvailable) endAloneAfterOnePass(p.sceneSteps(p.scene))
+    }
+
+    private var aloneEndWatch: kotlinx.coroutines.Job? = null
+
+    /** Arms the end of the scene playing alone after [steps] steps: the engine stops on that bar line, the app follows. */
+    private fun endAloneAfterOnePass(steps: Int) {
+        aloneEndWatch?.cancel()
+        val seen = NativeEngine.sceneSwaps()
+        NativeEngine.armSongEnd(steps)
+        aloneEndWatch = viewModelScope.launch {
+            while (_transport.value.playing) {
+                if (NativeEngine.sceneSwaps() != seen) {
+                    songEnded()
+                    return@launch
+                }
+                kotlinx.coroutines.delay(40)
+            }
+        }
     }
 
     /** Tests: the count-in (bars) the last start played, engine or not. */
@@ -12270,9 +12292,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 // « Annuler » touched at the very end: no share menu opens after the window closed.
                 if (share && exportCancelled) AppLog.add("Partage : annulé à la fin, menu de partage non ouvert")
                 if (share && !exportCancelled) {
-                    // Tour 9 (T19, blocker): the file is made for sharing: « Prêt à partager ? » (and the tuto's last step)
-                    // is done now, not only once the share sheet's collector opened Android's menu (it may never run).
-                    shareReady(done.toList(), "export")
+                    // SHARE-1 (replaces tour 9 T19's tick here): « Prêt à partager ? » (and the tuto's last step) is done
+                    // once an app is picked in Android's share menu (ShareSongProgress), never by the export alone.
                     if (!_shareRequests.trySend(done.toList()).isSuccess) AppLog.add("Partage : fichiers non transmis au menu de partage")
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {

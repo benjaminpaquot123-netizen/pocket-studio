@@ -19,6 +19,7 @@ import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoTarget
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -34,7 +35,8 @@ import java.time.Duration
  * Tour 9 (T19, blocker, seat e, Pro, de, phone360 130 %, M4A): the share made the M4A, yet the tuto's last step « Partage
  * ton morceau » never ticked (no « Bravo »): only the share sheet's collector marked the Guide's « Prêt à partager ? », and
  * nothing did when that collector did not take the files (the sheet not composed, Android's menu that could not open).
- * A share-intended export that ends with its files marks it itself.
+ * SHARE-1 replaces that rule: a cancelled share must not tick it, so the export alone (no share menu, no app picked)
+ * leaves « Prêt à partager ? » and the tuto's « share » step open; the share sheet ticks it once an app is picked.
  */
 @RunWith(RobolectricTestRunner::class)
 class Tour9ShareReadyMarkedTest {
@@ -81,15 +83,15 @@ class Tour9ShareReadyMarkedTest {
         idle()
         assertNull("no error", vm.export.value.error)
         val project = vm.project.value
-        assertEquals("$format: the Guide's « Prêt à partager ? » done once the file is made", GuideStatus.DONE, project.guide.statusOf(TutoChecks.SHARED_CARD))
+        assertTrue("$format: the Guide's « Prêt à partager ? » still open with no app picked", project.guide.statusOf(TutoChecks.SHARED_CARD) != GuideStatus.DONE)
         val target = TutoTarget.of("techno")!!
         val share = TutoCourse.of("techno")!!.chapters.flatMap { it.steps }.single { it.id == "share" }
-        assertTrue("$format: the tuto's « share » step ticks", TutoChecks.done(share, project, target))
+        assertFalse("$format: the tuto's « share » step not ticked by the export alone", TutoChecks.done(share, project, target))
     }
 
     @Test
-    fun anM4aShareMarksTheShareStepEvenWithNoSheet() = shareWithNoSheet(ExportFormat.M4a)
+    fun anM4aExportAloneLeavesTheShareStepOpen() = shareWithNoSheet(ExportFormat.M4a)
 
     @Test
-    fun aWavShareMarksTheShareStepEvenWithNoSheet() = shareWithNoSheet(ExportFormat.Wav)
+    fun aWavExportAloneLeavesTheShareStepOpen() = shareWithNoSheet(ExportFormat.Wav)
 }

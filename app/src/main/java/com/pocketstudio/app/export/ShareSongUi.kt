@@ -54,13 +54,10 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
     LaunchedEffect(rhythmVm, lifecycle) {
         shareWhileShown(lifecycle, rhythmVm.shareRequests) { files ->
             com.pocketstudio.app.report.AppLog.add("Partage : ${files.size} fichier(s) reçus par la fenêtre de partage")
-            // The song is exported and the share sheet is open: the last step of the card is done (the export marked it
-            // already once its files were made, tour 9 T19; marking twice changes nothing).
+            // The song is exported: Android's share sheet opens (the Guide's card is ticked once an app is picked, below).
             val opened = WavExporter.share(context, files, tr("Partager mon morceau"))
             if (!opened) com.pocketstudio.app.report.AppLog.add("Partage : le menu de partage d'Android n'a pas pu s'ouvrir")
             if (opened) {
-                // G5: the Guide's « Prêt à partager ? » is decided (« C'est partagé »).
-                rhythmVm.guide.markDone("share.ready", "keep")
                 // Remix testers (Mehdi): the share ended with no word from the app; the file is said ready, and where its copy is,
                 // and (audit ultra round 1) its loudness, peak, format, length and target, seen when the share menu closes.
                 val now = rhythmVm.export.value
@@ -69,6 +66,11 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
                 returned = false
             }
         }
+    }
+    // G5, SHARE-1: the Guide's « Prêt à partager ? » is decided (« C'est partagé ») only once an app was picked in the
+    // share menu this window opened; a menu closed with no app picked (cancelled) leaves it open.
+    LaunchedEffect(picked, names) {
+        if (picked && names.isNotEmpty()) rhythmVm.guide.markDone("share.ready", "keep")
     }
     // Chantier 1 (G2, recette tel-03: « bloqué » after the share): « C'est prêt » leads to the file's place.
     var files by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }

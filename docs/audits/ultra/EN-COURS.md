@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 13 h 45** : KICK-4 fini 46bc5aa9 (eq/kick-4, 10,15 $) : K4-1, K4-2, K4-4 faits ; K4-3 partiel (sel_hard : filtre de pad, hors liste) ; banc kick-dry 75 propres / 2 suspects (808_33, sel_hard). Restes en file : filtre de pad sel_hard ; InstallSample hors budget du temps (Engine.cpp) ; compensation WizardMix (kicks 2,6 à 3,2 dB plus bas dans les morceaux). Entre dans le paquet 7 (base eq/paquet-5 9be25dcd). Discussion gardée jusqu'à son paquet.
+
 > **2026-12-10 13 h 4x** : SYNTH-1 ouvert (session_014RxrDKtsHhnevjszDZBPDn, eq/lot-synth-1 depuis eq/lot-guide-4 : SynthScreen.kt, PianoRoll.kt ; T12-18 reste, T12-31, T12-32, T12-33, T12-73). Paquet 6 : MS-4 + GUIDE-4 → SYNTH-1. Au travail : KICK-4, SYNTH-1.
 
 > **2026-12-10 13 h 4x** : KICK-3b fini e4c39efc (choix de Benjamin gardé : le kick tuto techno reste « Kick studio », hors du kit ; phrases des deux tests réécrites, anciens tests cités ; garde transverse, project-model, garde-classes verts). eq/paquet-5 avancé à e4c39efc, CI paquet 5 relancée. Au travail : KICK-4.

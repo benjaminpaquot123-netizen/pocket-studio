@@ -158,12 +158,12 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/export/ExportCheck.kt`
 - `app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt`
 - `app/src/main/java/com/pocketstudio/app/export/ExportService.kt`
-- [ ] SEA-61 (grave) : Quand je partage depuis le haut, le fichier a la longueur et le format réglés dans Mix.
-- [ ] SEA-65 (grave) : Quand j'ouvre Mes exports après avoir exporté, mes fichiers sont là (ou « aucun fichier » s'il n'y en a pas).
-- [ ] DIALOG-65 (grave) : Quand je partage mon morceau, mon projet garde son nom et le chapitre du tuto ne se dit pas fini à tort.
-- [ ] CMA-91 (gêne) : La liste des pistes muettes cite toutes celles que j'ai coupées.
-- [ ] CMA-65 (gêne) : Quand j'exporte tout le morceau, mon fondu « Aucun » est gardé.
-- [ ] SEA-54 (gêne) : Quand j'exporte une boucle d'une mesure, elle est prête en quelques secondes.
+- [x] SEA-61 (grave) : Quand je partage depuis le haut, le fichier a la longueur et le format réglés dans Mix.
+- [x] SEA-65 (grave) : Quand j'ouvre Mes exports après avoir exporté, mes fichiers sont là (ou « aucun fichier » s'il n'y en a pas).
+- [x] DIALOG-65 (grave) : Quand je partage mon morceau, mon projet garde son nom et le chapitre du tuto ne se dit pas fini à tort.
+- [x] CMA-91 (gêne) : La liste des pistes muettes cite toutes celles que j'ai coupées.
+- [x] CMA-65 (gêne) : Quand j'exporte tout le morceau, mon fondu « Aucun » est gardé.
+- [x] SEA-54 (gêne) : Quand j'exporte une boucle d'une mesure, elle est prête en quelques secondes.
 
 ### F10 · BIBLIO 1 · Bibliothèque de sons : LibraryScreen.kt (2 graves, 4 gênes)
 Couloir : BIBLIO

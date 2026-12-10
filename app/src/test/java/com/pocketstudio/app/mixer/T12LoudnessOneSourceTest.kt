@@ -23,6 +23,7 @@ class T12LoudnessOneSourceTest {
                 val p = p0.copy(mixer = LoudnessTargets.choose(p0.mixer, choice, -9.6f))
                 val one = LoudnessTargets.of(p, course)
                 assertEquals("mix, $style in $course, $choice", one, mixShows(p, course))
+                // Share reads LoudnessTargets.of itself today: this line guards a future copy of the target, the mix line is the proof.
                 assertEquals("share, $style in $course, $choice", one?.toDouble(), shareExportLufs(p, course))
             }
         }

@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 15 h 40** : CI 1110 rouge téléphone simulé deux fois (ClosingWhilePlayingTest « the audio stream runs after close 0 ») : vrai rouge, renvoyé à GUIDE-3 (T12-71, 78e09a8da) ; AppContractsTest réparé par MS-4 (eaedb9c9b), CI relancée sur eq/paquet-6.
+
 > **2026-12-10 15 h 20** : CI 1110 (paquet 6, 16911f826) ROUGE : AppContractsTest#everyEngineFunctionIsUsedByTheApp (kickMeter appelé seulement depuis benTest) → renvoyé à MS-4 (session_014RxrDLQw49THTvTmdhA3nU, 141 k) ; Emulator smoke ClosingWhilePlayingTest « the audio stream runs after close 0 » : jobs rouges relancés (attente). AppContractsTest ajouté à garde-classes.
 
 > **2026-12-10 15 h 05** : CI 1109 (intégration b2213afe) verte à la relance : CutLeftThumbD2Test#d3a instable (INSTABLES, garde-classes). P6 archivé (1,46 $), CI 1110 du paquet 6 en cours. BANC-INST-3 ouvert (eq/lot-banc-inst-3, CutLeftThumbD2Test.kt seul) → paquet 7. Au travail : BANC-INST-2, BANC-INST-3.

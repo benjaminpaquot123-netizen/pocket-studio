@@ -1985,3 +1985,4 @@
 - 2026-12-10 : les 808 « du style », fabriquées par l'appli, ne sont pas des kicks (c'est une basse longue) : elles sortent de toute liste de kicks, librairie comprise ; les 808 de pack restent dans la librairie. Leur rôle de basse (trap, drill, phonk) sera jugé par Benjamin sur la page par style. Retour arrière : revenir au commit d'avant KICK-3.
 - 2026-12-10 : GUIDE-1+2 ont coûté 13,09 $ (> 2 $) dans une seule discussion : désormais une discussion neuve par lot, jamais deux lots enchaînés dans la même.
 - 2026-12-10 : MS-3 a coûté 5,63 $ (> 2 $) pour 4 défauts bentest : coût surtout dans garde-transverse et selftest complets ; on garde des lots de 3 à 4 défauts.
+- 2026-12-10 : retour à 2 discussions de travail (demande de Benjamin) ; descente sans couper les lots en cours. Retour arrière : sur sa demande.

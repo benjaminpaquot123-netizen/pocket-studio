@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 1x** : Benjamin : retour à 2 discussions. Aucune ouverture tant que 2 ou plus travaillent (KICK-3, MS-4, GUIDE-3, P4 en cours) ; GUIDE-4 attend.
+
 > **2026-12-10 11 h 0x** : SONS-1 fini 2b1d99f0 (V26-16, V26-18, T12-70 faits ; T12-34 déjà fait), gardé jusqu'au paquet 5. AppRoot.kt libre. Suivant (à la fin de P4) : GUIDE-4, discussion neuve, AppRoot.kt + GuidePanel.kt + GuideNav : T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*). Au travail : KICK-3, MS-4, GUIDE-3, P4.
 
 > **2026-12-10 11 h 0x** : GUIDE-3 bloqué (hors liste) puis fiche réécrite : T12-71 + SHARE-1 seulement, fichiers RhythmViewModel.kt + ShareSongUi.kt (AppRoot interdit). Suivant après SONS-1 : lot AppRoot T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*).

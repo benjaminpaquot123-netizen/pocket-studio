@@ -35,7 +35,7 @@ internal fun nomMorceau(nom: String) = when (nom) {
 
 /** « Moteur seul »'s screen: the songs playing, then each song's lights, and « version d'avant → cette version ». */
 @Composable
-fun MoteurSeulEcran(etat: MoteurSeul.Etat, retour: () -> Unit) {
+fun MoteurSeulEcran(etat: MoteurSeul.Etat, long: () -> Unit = MoteurSeul::relancerLong, retour: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(Neon.Background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -46,6 +46,12 @@ fun MoteurSeulEcran(etat: MoteurSeul.Etat, retour: () -> Unit) {
             else "${etat.total} morceaux fixes, chacun joué jusqu'au bout (${MoteurSeul.SECONDES} s au moins), droit dans le moteur, sans aucun écran de l'appli.",
             color = Neon.TextSecondary, modifier = Modifier.testTag("moteur_seul_duree"),
         )
+        // MS28-06: the long pass starts from here, near the top, so it shows without scrolling.
+        if (!etat.enCours) {
+            Button(onClick = long, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("moteur_seul_long")) {
+                Text("Passe longue : 12 × ${MoteurSeul.SECONDES} s par morceau (~${MoteurSeul.NOMS_LONG.size * MoteurSeul.SECONDES / 60} min)")
+            }
+        }
         if (etat.enCours) {
             Text(
                 "Morceau ${etat.numero} sur ${etat.total} : ${etat.morceau?.let(::nomMorceau) ?: ""}. Pose le téléphone, ne touche à rien.",

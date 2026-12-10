@@ -7,15 +7,17 @@ ni `app/src/benTest/.../MoteurSeul*.kt` (`git diff --stat 659118b87 HEAD` vide).
 ## En une phrase pour Benjamin
 
 Dans « Moteur seul », tous les vrais sons (kick, batterie, échantillons) sont remplacés
-par un son de test (un bourdon avec du souffle, à une hauteur tirée au hasard) : c'est ça
+par un son de test (un bourdon avec du souffle, à une hauteur qui n'a rien à voir avec le morceau) : c'est ça
 qui sonne mal, pas le moteur ; avec les vrais sons, les mêmes morceaux sonnent propre.
 
 ## Cause
 
 `MoteurSeul.kt` (ligne 311) charge chaque ligne SAMPLE du fichier figé avec
 `MoteurSeulSons.synth(graine, images, canaux)` : un triangle qui décroît, plus 30 % de
-bruit blanc, de période `60 + (sid*53) % 400` échantillons. Ce son est posé sur chaque pad
-(ligne 449, `setPadSample`), le pad 0 (kick) compris, et sur chaque TRACKSAMPLE.
+bruit blanc, de période fixe `60 + (sid*53) % 400` échantillons (hauteur tirée de l'id,
+sans lien avec la tonalité). Ce son est posé sur chaque pad qui a un son (ligne 449,
+`setPadSample`), le pad 0 (kick) compris, et sur chaque TRACKSAMPLE rempli (techno 0 et 1,
+pop 0 et 1 ; aucun en acid). Les autres lignes PAD valent 0 (voix du moteur).
 Le banc Linux (`moteur-seul.py synth`) fait le même son, donc le banc l'entend aussi :
 ce n'est pas le banc qui trompe, c'est le contenu des morceaux.
 
@@ -54,7 +56,10 @@ trois « ok », 0 alerte. Mêmes commandes à deux près (10668 contre 10670 pou
 
 Fichiers : `app/src/benTest/java/com/pocketstudio/bentest/MoteurSeulSons.kt`,
 `scripts/bench/moteur-seul.py` (synth), `engine/bench/data/moteur-seul/reference.tsv`,
-`MoteurSeulMorceaux.kt` (régénéré par `scripts/bench/moteur-seul.sh embed`).
+`MoteurSeulMorceaux.kt` (régénéré par `scripts/bench/moteur-seul.sh embed`),
+`app/src/test/java/com/pocketstudio/bentest/MoteurSeulTest.kt` (sha256 de chaque son).
+Pour la piste « pads au kit du moteur » : aussi les trois `.pslive` de
+`engine/bench/data/moteur-seul` (lignes PAD et TRACKSAMPLE) et `freeze()` de `moteur-seul.py`.
 Pistes : laisser les pads au kit du moteur (sample 0) ; ou fabriquer un remplaçant
 selon le rôle (kick grave qui descend, caisse courte, charleston bref, nappe accordée).
 

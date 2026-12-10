@@ -12,6 +12,8 @@ Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèl
 - 2026-12-09 17 h 45 : paquet v26 (v25 + lot R) entré (CI 1099 verte à la relance). Prochaine étape : CI complète sur la tête de l'intégration, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).
 - 2026-12-09 17 h 0x : paquet v25 entré (CI 1098 verte). Prochaine étape : CI du paquet v26 (v25 + lot R), entrée, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).
 - 2026-12-09 01 h xx : paquet v24b entré (lot E, DIALOG-80 ; CI 1096 verte). Prochaine étape : BenStudio Test v24 chez Benjamin ; attendre son rapport complet (tests et scénarios), puis D1/D2 et les lots du rapport.
+> **2026-12-10 21 h 1x** : paquet 7 entré (CI 1118 verte, 659118b87) : SYNTH-1, BANC-INST-2, BANC-INST-3. BenStudio Test v29 envoyée. Suivant : paquet 8 (COQUILLE-2, BANC-INST-4, BARRE-1), puis paquet 9 (COQUILLE-4, BANC-INST-5).
+
 > **2026-12-10 18 h 0x** : paquet 6 entré (CI 1113 verte) : MS-3, MS-4, GUIDE-3, GUIDE-4. Suivant : paquet 7 (SYNTH-1, BANC-INST-2, BANC-INST-3), puis CI complète de l'intégration et « go » de Benjamin pour BenStudio Test v29.
 
 > **2026-12-10 14 h 5x** : paquet 5 entré (CI 1108 verte, e4c39efc) : tri des kicks de Benjamin (808 retirées, verts gardés, kick du tuto par style), sons (SONS-1), coquilles (COQUILLE-1). KICK-4 abandonné sur l'écoute de Benjamin. Suivant : paquet 6 (MS-4, GUIDE-4, SYNTH-1).

@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-10 ~21 h 10 : paquet 7 ENTRÉ (CI 1118 verte sur 659118b87, juge 166/166, captures 48 périmées comme avant) : SYNTH-1, BANC-INST-2, BANC-INST-3 ; discussions archivées. Suivant : paquet 8 (COQUILLE-2 7b77c598a, BANC-INST-4 fca21603b, BARRE-1 271412acb) sur la nouvelle intégration, pré-vol puis CI.
+
 - 2026-12-10 ~21 h 00 : TRI-COULOIRS fini 5d77694e (216 cochés, 107 restants, 25 lots faits ; 4,86 $ > 2 $ : balayage unique, pas de changement de taille), fusionné et archivé. Ouvert : PADLIVE-1 (session_014RxrDMurPPtB5Z6R4gfgPs, eq/lot-padlive-1 depuis df080569c : F44-F46, 13 défauts). Au travail : BALAYAGE-P7, PADLIVE-1.
 
 - 2026-12-10 ~20 h 50 : COQUILLE-4 fini 8b180430 (SEA-76 fait ; SEA-77, SEA-19 déjà faits) → paquet 9 avec BANC-INST-5 4426566c ; gardé jusqu'à sa CI. SEA-18 déjà fait (REMIX-3). Ouvert : BALAYAGE-P7 (session_014RxrDLtzGpFjneszQpkdLw, eq/balayage-p7 = 659118b87, mesure tuto-sweep → lots neufs). Au travail : TRI-COULOIRS (session_014RxrDMRqQoi3uzQ2ULj1rU), BALAYAGE-P7. CI paquet 7 en cours.
@@ -297,13 +299,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1116 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 49 périmées
-  - tête : 903bc036 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1116 : Unit tests (shard 2/6) : rouge
-  - CI 1116 : Build, unit tests, screenshots : rouge
-  - CI 1116 : Publish APK : sauté
+- 2026-12-10 · paquet 9 : CI 1118 verte ; juge 166 (avant 166) ; captures 48 périmées
+  - tête : 659118b8 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 49 périmées (travail « Build, unit tests, screenshots »)
+  - captures 48 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

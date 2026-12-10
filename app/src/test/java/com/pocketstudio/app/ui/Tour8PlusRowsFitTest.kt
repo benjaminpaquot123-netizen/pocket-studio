@@ -8,8 +8,10 @@ import com.pocketstudio.app.human.BenchWindows
 import com.pocketstudio.app.human.HumanTester
 import com.pocketstudio.app.human.SeatOptions
 import com.pocketstudio.model.i18n.Lang
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -50,20 +52,37 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
         }
     }
 
+    @OptIn(kotlinx.coroutines.DelicateCoroutinesApi::class)
+    private fun busy(ms: Long) = repeat(80) {
+        busyJobs += kotlinx.coroutines.GlobalScope.launch(if (it < 16) kotlinx.coroutines.Dispatchers.Default else kotlinx.coroutines.Dispatchers.IO) { Thread.sleep(ms) }
+    }
+    private val busyJobs = mutableListOf<kotlinx.coroutines.Job>()
+
     private fun nodes(match: (String) -> Boolean): List<SemanticsNode> =
         compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tag") { n ->
             n.config.getOrElseNullable(SemanticsProperties.TestTag) { null }?.let(match) == true
         }, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
 
-    private fun plus(lang: Lang, font: Int, device: String, layout: String) {
+    /**
+     * A new song made from the wizard, its tabs there. [slow]: the phone busy while the song is made (every background
+     * thread taken for 4 s once « create » is touched), as a loaded CI machine is.
+     */
+    private fun openSong(lang: Lang, font: Int, device: String, slow: Boolean = false) {
         begin(SeatOptions(lang = lang, device = device, font = font, simple = true))
         waitFor("the home's choices") { centerOf("welcome_guided") != null || centerOf("launch_new") != null }
         if (centerOf("welcome_guided") != null) tap("welcome_guided") else { tap("launch_new"); tap("starter_wizard") }
         if (centerOf("mode_card_simple") != null) tap("mode_card_simple")
         for (t in listOf("wizard_family_Techno", "wizard_style_techno", "wizard_style_choose_techno", "wizard_create_now")) {
-            if (reachTag(t) != null) tap(t)
+            if (t == "wizard_create_now" && slow) busy(4_000)
+            if (reachTag(t) != null) tap(t) else assertTrue("the wizard's « $t » never came\n" + screenLines().joinToString("\n"), t != "wizard_create_now")
         }
-        waitFor("the song's tabs") { centerOf("thumb_more") != null }
+        // The song's ⋮ shows under the wizard while it still makes the song; touched then, the song, once made, comes
+        // on its own page over Plus (CI 1108). The song made first: the wizard gone.
+        waitFor("the song's tabs") { centerOf("thumb_more") != null && nodes { it == "wizard" }.isEmpty() }
+    }
+
+    private fun plus(lang: Lang, font: Int, device: String, layout: String) {
+        openSong(lang, font, device)
         tap("thumb_more")
         waitFor("the Plus page") { nodes { it == "plus_mine" }.isNotEmpty() }
         act("attends 1")
@@ -94,6 +113,21 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
         }
         // Then the choice itself: full tiles where they all stand above the fold, compact ones (or the list) where not.
         assertEquals("$lang $device $font %: the Plus page's tiles\n" + screenLines().joinToString("\n"), listOf(layout), shown)
+    }
+
+    // Lot banc-inst-2 (CI 1108, german130 « the Plus page never came »): the song's ⋮ is on the screen while the wizard
+    // still makes the song; touched then, Plus opens and the song, once made, comes on its own page over it.
+    @Test fun theSongIsMadeBeforeItsMoreIsTouched() {
+        try {
+            openSong(Lang.DE, 130, "phone360", slow = true)
+            assertNull("the wizard still makes the song: ⋮ touched now, its page comes over Plus\n" + screenLines().joinToString("\n"), centerOf("wizard"))
+        } finally {
+            // The busy threads done before the next test (its pristine check counts them).
+            kotlinx.coroutines.runBlocking { busyJobs.forEach { it.join() } }
+            // And the app's work they held back done too (saving the song…), not left to the next test's start.
+            val until = System.currentTimeMillis() + 15_000
+            while (System.currentTimeMillis() < until && (com.pocketstudio.app.human.BenchPristine.queuedWork() > 0 || com.pocketstudio.app.human.BenchPristine.appThreads().isNotEmpty())) act("attends 0.5")
+        }
     }
 
     @Test fun french100() = plus(Lang.FR, 100, "phone360", COMPACT)

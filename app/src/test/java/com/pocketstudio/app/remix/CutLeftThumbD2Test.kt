@@ -90,13 +90,26 @@ class CutLeftThumbD2Test : HumanTester("decoupe2") {
         }
         val id = StemStore.list(app).first().id
         tap("cut_song_$id")
-        // The cut screen is looked at once it is really there, its instruction in (bounded, on what is shown).
-        repeat(40) { if (cutReady()) return@repeat; act("attends 1") }
-        assertTrue("the cut screen did not open from cut_song_$id:\n" + screenLines().joinToString("\n"), cutReady())
+        // The cut screen is looked at once it is really there and settled (bounded, on what is shown): its
+        // instruction in, and the span's « Fin » bar drawn at the same place on two looks in a row (its arrival
+        // effects, the first cuts and the view, have placed it).
+        var last: String? = null
+        repeat(40) {
+            val now = cutPlace()
+            if (now != null && now == last) return@repeat
+            last = now
+            act("attends 1")
+        }
+        assertTrue("the cut screen did not open and settle from cut_song_$id:\n" + screenLines().joinToString("\n"),
+            cutPlace() != null && cutPlace() == last)
     }
 
-    private fun cutReady() = node("cut_screen") != null && !SeparationJob.state.value.busy &&
-        compose.onAllNodes(androidx.compose.ui.test.hasText("Coloca Inicio y Fin", substring = true)).fetchSemanticsNodes().isNotEmpty()
+    /** Where the span's « Fin » bar is drawn while the cut screen shows its instruction, else null. */
+    private fun cutPlace(): String? {
+        if (node("cut_screen") == null) return null
+        if (compose.onAllNodes(androidx.compose.ui.test.hasText("Coloca Inicio y Fin", substring = true)).fetchSemanticsNodes().isEmpty()) return null
+        return BenchWindows.drawnBounds(node("cut_span_end") ?: return null, app.resources.displayMetrics).toString()
+    }
 
     /** #20: in « Frases », Voz / Batería / Bajo / Resto each within the left thumb where they are. */
     @Test

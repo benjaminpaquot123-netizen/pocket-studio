@@ -147,7 +147,7 @@ object MoteurSeul {
                     c[2], c[3].toInt(), c[4].toInt(), c[5].toFloat() / 100f, c[6].toFloat() / 100f,
                     Math.pow(10.0, c[7].toDouble() / 20.0).toFloat(), c[8] == "1", c[9].toDoubleOrNull(), c[10].toIntOrNull(), c[11].toDouble(),
                     // Lines of the versions before stop at column 11: their new numbers read as not measured.
-                    mediane = c.getOrNull(12)?.toIntOrNull(), p99 = c.getOrNull(13)?.toIntOrNull(),
+                    mediane = c.getOrNull(12)?.toIntOrNull()?.takeIf { it in Ecoute.BINS.indices }, p99 = c.getOrNull(13)?.toIntOrNull()?.takeIf { it in Ecoute.BINS.indices },
                     tamponDepart = c.getOrNull(14)?.toIntOrNull() ?: 0, tamponFin = c.getOrNull(15)?.toIntOrNull() ?: 0,
                     kickCrete = c.getOrNull(16)?.toFloatOrNull(), kickRms = c.getOrNull(17)?.toFloatOrNull(), long = c.getOrNull(18) == "long",
                 )

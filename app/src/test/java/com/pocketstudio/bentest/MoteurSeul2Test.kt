@@ -130,7 +130,14 @@ class MoteurSeul2Test {
     fun ms01_theReportStartsWithOneVerdictLinePerSongThenTheTable() {
         val rapport = tmp.root.resolve("rapport.tsv")
         passer(Faux(), rapport, "v26")
-        passer(Faux(lecture = { n -> Sonde.Lecture(n / 3, 0.2f, 0.5f, false, true, true, cpuWorst = 0.3f, buffer = 192) }), rapport, "v27")
+        passer(
+            Faux(
+                lecture = { n -> Sonde.Lecture(n / 3, 0.2f, 0.5f, false, true, true, cpuWorst = 0.3f, buffer = 192) },
+                // Bins keep growing across the pass, so every song has its own load measured.
+                parts = { n -> longArrayOf(50L * n, 5L * n, 0, 0, 0, 0) },
+            ),
+            rapport, "v27",
+        )
         val md = MoteurSeul.markdown(rapport.readText())!!
         val lignes = md.lines()
         assertEquals("# Moteur seul", lignes[0])
@@ -138,6 +145,11 @@ class MoteurSeul2Test {
         val verdicts = lignes.filter { it.startsWith("- ") }.take(3)
         assertEquals(listOf("techno", "acid_techno", "pop"), verdicts.map { it.removePrefix("- ").substringBefore(" :") })
         assertTrue(verdicts.toString(), verdicts.all { it.contains("À REVOIR") && it.contains("coupure") })
+        assertTrue(verdicts.toString(), verdicts.none { it.contains("non mesurée") })
+        assertTrue(md, md.lines().count { it.startsWith("| ") && it.contains("< 50 %") } >= 3)
+        // A damaged line with an out-of-range bin never breaks the report.
+        rapport.appendText(rapport.readLines().last().split("\t").toMutableList().also { it[12] = "9"; it[13] = "9" }.joinToString("\t") + "\n")
+        assertTrue(MoteurSeul.markdown(rapport.readText())!!.startsWith("# Moteur seul"))
         assertTrue(md, md.indexOf("- techno") < md.indexOf("| Morceau"))
         listOf("Coupures", "Charge médiane", "Charge 99 %", "Pire bloc", "Tampon", "Kick").forEach { assertTrue(it, md.contains(it)) }
         assertTrue(md, md.contains("non mesuré"))

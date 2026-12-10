@@ -993,6 +993,11 @@ private fun LengthChoice(ui: WizardUi, style: StarterWizard.Style, actions: Wiza
                 }
             }
         }
+        // The club wording stays where it is true (intro, build, drop: the club form's short song), over its parts.
+        if (chosen == Length.Short && style.form == StarterWizard.SongForm.Club) {
+            Text(tr("Une intro, la montée et le moment fort : de quoi faire une vidéo ou essayer vite."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        }
         Text(
             when (chosen) {
                 // ACID-ASSIST-1, DIALOG-118: « Court » names the very parts the short song will have, in the user's

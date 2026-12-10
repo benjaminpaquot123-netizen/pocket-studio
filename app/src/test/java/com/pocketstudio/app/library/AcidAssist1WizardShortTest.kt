@@ -47,4 +47,7 @@ class AcidAssist1WizardShortTest {
 
     @Test
     fun aShortPopSongAnnouncesItsOwnPartsInIndonesian() = announcesTheShortSong(Lang.ID, "pop")
+
+    @Test
+    fun aShortClubSongAnnouncesItsOwnParts() = announcesTheShortSong(Lang.FR, "techno")
 }

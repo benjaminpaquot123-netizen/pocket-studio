@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 14 h 0x** : CI 1108 (paquet 5, e4c39efc) rouge sur un seul test : Tour8PlusRowsFitTest#german130 (« the Plus page never came », 72 s) ; relance des jobs rouges lancée ; classe ajoutée à garde-classes.txt.
+
 > **2026-12-10 13 h 45** : KICK-4 fini 46bc5aa9 (eq/kick-4, 10,15 $) : K4-1, K4-2, K4-4 faits ; K4-3 partiel (sel_hard : filtre de pad, hors liste) ; banc kick-dry 75 propres / 2 suspects (808_33, sel_hard). Restes en file : filtre de pad sel_hard ; InstallSample hors budget du temps (Engine.cpp) ; compensation WizardMix (kicks 2,6 à 3,2 dB plus bas dans les morceaux). Entre dans le paquet 7 (base eq/paquet-5 9be25dcd). Discussion gardée jusqu'à son paquet.
 
 > **2026-12-10 13 h 4x** : SYNTH-1 ouvert (session_014RxrDKtsHhnevjszDZBPDn, eq/lot-synth-1 depuis eq/lot-guide-4 : SynthScreen.kt, PianoRoll.kt ; T12-18 reste, T12-31, T12-32, T12-33, T12-73). Paquet 6 : MS-4 + GUIDE-4 → SYNTH-1. Au travail : KICK-4, SYNTH-1.
@@ -249,14 +251,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1107 rouge (Unit tests (shard 1/6), Unit tests (shard 3/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 33 périmées
-  - tête : 9be25dcd · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1107 : Unit tests (shard 1/6) : rouge
-  - CI 1107 : Unit tests (shard 3/6) : rouge
-  - CI 1107 : Build, unit tests, screenshots : rouge
-  - CI 1107 : Publish APK : sauté
+- 2026-12-10 · paquet 9 : CI 1108 rouge (Unit tests (shard 5/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 34 périmées
+  - tête : e4c39efc · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1108 : Unit tests (shard 5/6) : rouge
+  - CI 1108 : Build, unit tests, screenshots : rouge
+  - CI 1108 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 33 périmées (travail « Build, unit tests, screenshots »)
+  - captures 34 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

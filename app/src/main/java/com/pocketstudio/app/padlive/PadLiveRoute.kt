@@ -129,7 +129,7 @@ fun PadLiveRoute(
             ui,
             PadLiveActions(
                 back = close,
-                togglePlay = vm::togglePlay,
+                togglePlay = vm.padLive::play,
                 nudgeTempo = vm::nudgeTempo,
                 openTempo = { tempoOpen = true },
                 touch = vm.padLive::touch,

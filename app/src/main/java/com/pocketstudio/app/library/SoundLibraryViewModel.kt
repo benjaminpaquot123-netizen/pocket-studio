@@ -290,6 +290,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     private var previewJob: Job? = null
 
     private val player = PcmPlayer { _playing.value = null }
+    /** Tests (V26-15): what the phone's player is handed for a preview, in its place (true: it plays). */
+    internal var playForTest: ((Pcm, Boolean) -> Boolean)? = null
     /** Kit voices already rendered (internal: tests put a sound there as if heard before). */
     internal val kitCache = HashMap<Int, Pcm>()
     private val cancelled = HashMap<String, AtomicBoolean>()
@@ -532,7 +534,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             // A line tried with the beat (a drum line, the 303) goes round until stopped, to compare in time.
-            if (player.play(pcm, loop = loops(ref))) _playing.value = ref
+            if (playForTest?.invoke(pcm, loops(ref)) ?: player.play(pcm, loop = loops(ref))) _playing.value = ref
             else AppLog.add("Le téléphone a refusé de jouer l'extrait (${pcm.frames} images)")
         }
         previewJob = job

@@ -809,7 +809,9 @@ private fun ModeSwitch(
 ) {
     // Audit ultra round 12, T12-32 (seat Ba: « Leeren » emptied 8 notes, nothing asked): « Vider » still empties at once
     // (ClearTrackTest), then gives its place to « Annuler » a few seconds, for that very track.
-    var undo by remember { mutableStateOf<Pair<Int, NoteClip>?>(null) }
+    // Kept with the track and the scene it came from; offered only while that track there is still empty (new notes
+    // drawn, another scene shown: no « Annuler » that would write over them).
+    var undo by remember { mutableStateOf<Triple<Int, String, NoteClip>?>(null) }
     LaunchedEffect(undo) { if (undo != null) { kotlinx.coroutines.delay(UNDO_CLEAR_MS); undo = null } }
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         FilterChip(selected = !showNotes, onClick = { onChange(false) }, label = { Text(tr("Clavier")) }, colors = chipColors(),
@@ -819,11 +821,13 @@ private fun ModeSwitch(
         // Empties this track in the scene shown, in one touch (Annuler brings it back): to take the
         // synth out of a copied scene, or start again after trying sounds.
         val clear = tracks?.clear
-        val back = undo?.takeIf { it.first == tracks?.selected && notes != null }
+        val back = undo?.takeIf {
+            it.first == tracks?.selected && it.second == tracks?.scene && notes != null && notes.clip.notes.isEmpty()
+        }
         if (clear != null && back != null && notes != null) {
             if (fill) androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
             TextButton(
-                onClick = { notes.actions.replaceClip(back.second, null); undo = null },
+                onClick = { notes.actions.replaceClip(back.third, null); undo = null },
                 modifier = Modifier.testTag("track_clear_undo"),
             ) {
                 Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -833,7 +837,7 @@ private fun ModeSwitch(
             if (fill) androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
             TextButton(
                 onClick = {
-                    notes?.clip?.takeIf { it.notes.isNotEmpty() }?.let { undo = tracks.selected to it }
+                    notes?.clip?.takeIf { it.notes.isNotEmpty() }?.let { undo = Triple(tracks.selected, tracks.scene, it) }
                     clear(tracks.selected)
                 },
                 enabled = tracks.hasNotes(tracks.selected),

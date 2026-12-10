@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-10 ~21 h 30 : rapport Moteur seul v29 (3 min) reçu de Benjamin (lien Drive hors dépôt, noté dans le message du chef seulement). Retour : Techno et Pop « dégueulasses à entendre ». File : PRIORITÉ au prochain siège libre, tri v29 + écoute Techno/Pop au banc en direct (eq/tri-moteur-seul-v29). Paquet 8 (COQUILLE-2, BANC-INST-4, BARRE-1) en pré-vol sur 5c111cb6c.
+
 - 2026-12-10 ~21 h 10 : paquet 7 ENTRÉ (CI 1118 verte sur 659118b87, juge 166/166, captures 48 périmées comme avant) : SYNTH-1, BANC-INST-2, BANC-INST-3 ; discussions archivées. Suivant : paquet 8 (COQUILLE-2 7b77c598a, BANC-INST-4 fca21603b, BARRE-1 271412acb) sur la nouvelle intégration, pré-vol puis CI.
 
 - 2026-12-10 ~21 h 00 : TRI-COULOIRS fini 5d77694e (216 cochés, 107 restants, 25 lots faits ; 4,86 $ > 2 $ : balayage unique, pas de changement de taille), fusionné et archivé. Ouvert : PADLIVE-1 (session_014RxrDMurPPtB5Z6R4gfgPs, eq/lot-padlive-1 depuis df080569c : F44-F46, 13 défauts). Au travail : BALAYAGE-P7, PADLIVE-1.

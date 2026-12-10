@@ -75,8 +75,10 @@ class Lot6VmTutoKitNameTest {
         assertEquals(true, ok)
         assertTrue(vm.project.value.drums.lanes[lane].sample != null)
         assertEquals("the pad the step names « Rumble »", "Rumble", padName(vm.project.value, lane))
-        // A pad the step names by the kit's name keeps the kit's name (the step renames it, tutoPadNames). Tour 9, F132:
-        // a kit's own sound shows its pad's word only (« Kick », not « Techno · Kick »), as the kit's other pads do.
-        assertEquals(tr("Kick"), padName(vm.project.value, 0))
+        // KICK-3b, K3-3 (Benjamin's choice, CHOIX.md n°1): the techno tuto's kick is the studio kick, so its pad keeps the
+        // studio voice's name. Replaces the old tr("Kick") (Tour 9, F132: a kit's own sound on the kick's pad); F132 still
+        // holds for the kit's other pads: none shows « Techno · ».
+        assertEquals(tr("Kick studio"), padName(vm.project.value, 0))
+        assertTrue((0 until vm.project.value.drums.lanes.size).none { padName(vm.project.value, it).startsWith("Techno ·") })
     }
 }

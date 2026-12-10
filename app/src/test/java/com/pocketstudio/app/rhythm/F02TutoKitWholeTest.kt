@@ -70,7 +70,9 @@ class F02TutoKitWholeTest {
             pack("sel_techno", "Sélection techno", "bass", "clap", "snare", "stab"),
         )
         val sounds = tutoKitNamed(target, TutoKit.sounds(target, installed))
-        assertTrue("the kick's pad is in the kit (${sounds.keys})", 0 in sounds)
+        // KICK-3b, K3-3 (Benjamin's choice, CHOIX.md n°1): the techno tuto's kick is the studio kick. Replaces the old
+        // « the kick's pad is in the kit » (0 in sounds): the kit brings every other pad, the kick's pad keeps the studio voice.
+        assertTrue("the kick's pad keeps the studio kick, out of the kit (${sounds.keys})", 0 !in sounds)
         var ok: Boolean? = null
         vm.loadTutoKit(sounds) { ok = it }
         val until = System.currentTimeMillis() + 20_000
@@ -83,7 +85,8 @@ class F02TutoKitWholeTest {
         val p = vm.project.value
         val loaded = p.drums.lanes.withIndex().filter { it.value.sample != null }.map { it.index }.toSet()
         assertEquals("every pad the kit names has its sound", sounds.keys, loaded)
-        assertTrue("the kick's pad leaves the studio kick (${p.drums.lanes[0].sample?.name})", p.padVoices[0] == null)
+        // Replaces the old « the kick's pad leaves the studio kick » (padVoices[0] == null), K3-3.
+        assertEquals("the kick's pad keeps the studio kick (${p.drums.lanes[0].sample?.name})", com.pocketstudio.model.PadVoice.KICK_STUDIO, p.padVoices[0]?.kind)
         assertNotEquals("the kit is not « Perso »", tr("Perso"), kitName(p))
         assertEquals(tr("Techno"), kitName(p))
     }

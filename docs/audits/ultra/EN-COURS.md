@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 0x** : SONS-1 fini 2b1d99f0 (V26-16, V26-18, T12-70 faits ; T12-34 déjà fait), gardé jusqu'au paquet 5. AppRoot.kt libre. Suivant (à la fin de P4) : GUIDE-4, discussion neuve, AppRoot.kt + GuidePanel.kt + GuideNav : T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*). Au travail : KICK-3, MS-4, GUIDE-3, P4.
+
 > **2026-12-10 11 h 0x** : GUIDE-3 bloqué (hors liste) puis fiche réécrite : T12-71 + SHARE-1 seulement, fichiers RhythmViewModel.kt + ShareSongUi.kt (AppRoot interdit). Suivant après SONS-1 : lot AppRoot T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*).
 
 > **2026-12-10 10 h 51** : MS-3 fini b957f740 (MS28-03/04/07/08 ; 5,63 $), gardé jusqu'à la CI du paquet 5 (avec COQUILLE-1, SONS-1). MS-4 ouvert : session_014RxrDLQw49THTvTmdhA3nU, eq/lot-ms4 (MS28-05, MS28-06, INST-1 T4BarPagesInSightTest).

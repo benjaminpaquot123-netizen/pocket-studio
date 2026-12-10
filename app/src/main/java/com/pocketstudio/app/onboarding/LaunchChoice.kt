@@ -295,6 +295,8 @@ class LaunchActions(
      * Lot ACCUEIL-1, SEA-76: « Reprendre le tuto », the tutorial under way taken up in its project (its id). Null:
      * [learn], where the course under way is taken up where it was left.
      */
+    // Fresh review (lot ACCUEIL-1): AppRoot does not wire this yet, so the card falls back to
+    // [learn]; opening the course of that project directly needs AppRoot (outside this lot).
     val resumeTuto: ((String) -> Unit)? = null,
 )
 

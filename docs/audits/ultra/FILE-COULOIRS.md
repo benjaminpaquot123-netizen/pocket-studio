@@ -54,12 +54,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/RenameProjectBar.kt`
 - `app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt`
 - `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`
-- [ ] TUTOB-22 (bloquant) : Quand je touche Montre-moi sur l'étape acide, je vois l'écran de la 303 s'ouvrir et la ligne s'écrire, puis l'étape se valide. _(reste de L01-TUTO)_
-- [ ] SEA-72 (grave) : Quand le tuto me dit de générer la ligne Acid, le bouton nommé existe et l'étape ne se coche qu'une fois la ligne générée. _(reste de L01-TUTO)_
-- [ ] SEA-83 (grave) : Quand je fais Retour avec le clavier ouvert sur le nom, seul le clavier se ferme : je reste dans le projet, la musique et le nom tapé restent.
-- [ ] LP-28 (grave) : Quand je touche la flèche retour de Pad Live, je reviens à l'accueil d'où je venais, et le retour du téléphone marche ensuite.
-- [ ] TUTOB-31 (gêne) : Quand le tuto me propose un kit, je vois le même nom de kit sur le bouton Kit.
-- [ ] GRILLE-PAD (gêne) : Quand la consigne du tuto nomme un pad, la grille s'ouvre sur ce pad. _(sans identifiant, phrase reformulée depuis docs/lots/L29-TUTO-3.md)_
+- [x] TUTOB-22 (bloquant) : Quand je touche Montre-moi sur l'étape acide, je vois l'écran de la 303 s'ouvrir et la ligne s'écrire, puis l'étape se valide. _(reste de L01-TUTO)_ (preuve : F01AcidRouteTest)
+- [x] SEA-72 (grave) : Quand le tuto me dit de générer la ligne Acid, le bouton nommé existe et l'étape ne se coche qu'une fois la ligne générée. _(reste de L01-TUTO)_ (preuve : F01AcidRouteTest)
+- [x] SEA-83 (grave) : Quand je fais Retour avec le clavier ouvert sur le nom, seul le clavier se ferme : je reste dans le projet, la musique et le nom tapé restent. (preuve : F01TypingBackTest)
+- [x] LP-28 (grave) : Quand je touche la flèche retour de Pad Live, je reviens à l'accueil d'où je venais, et le retour du téléphone marche ensuite. (preuve : F01PadLiveBackTest)
+- [x] TUTOB-31 (gêne) : Quand le tuto me propose un kit, je vois le même nom de kit sur le bouton Kit. (preuve : F01TutoKitNameTest)
+- [x] GRILLE-PAD (gêne) : Quand la consigne du tuto nomme un pad, la grille s'ouvre sur ce pad. _(sans identifiant, phrase reformulée depuis docs/lots/L29-TUTO-3.md)_ (preuve : F01TutoGridPadTest)
+
+Reste : 0
 
 ### F02 · COQUILLE 2 · Coquille (AppRoot) : AppRoot.kt (2 graves, 4 gênes)
 Couloir : COQUILLE
@@ -68,24 +70,28 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/guide/TrackSheet.kt`
 - `app/src/main/java/com/pocketstudio/app/guide/GuideNav.kt`
 - `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`
-- [ ] TUTOA-21 (grave) : Quand je télécharge le kit du tuto, je vois la progression jusqu'au bout puis le nouveau kit, ou un message si ça échoue.
-- [ ] TUTOA-47 (grave) : Quand le guide me fait changer le son de la mélodie, il ouvre la feuille de la piste Mélodie et mon choix va sur elle.
-- [ ] TUTOA-61 (gêne) : Quand je lance un tuto alors qu'un autre est en cours, l'appli me prévient et me dit quel projet a un tuto. _(reste : le Toast au lancement)_
-- [ ] TUTOB-57 (gêne) : Quand je touche Montre-moi, je vois le doigt aller sur le bon réglage ou bouton. _(reste : tutoPlace)_
-- [ ] DIALOG-07 (gêne) : Quand j'ouvre la boîte d'effets d'une piste, elle est vide tant que je n'ai rien posé (aucune « Pompe » ajoutée d'office). _(reste)_
-- [ ] TUTOA-24 (gêne) : Quand le chapitre 2 annonce un kit, j'ai le kit entier annoncé, pas quatre pads seulement. _(reste : RhythmViewModel.loadTutoKit)_
+- [x] TUTOA-21 (grave) : Quand je télécharge le kit du tuto, je vois la progression jusqu'au bout puis le nouveau kit, ou un message si ça échoue. (preuve : F02KitProgressToTheEndTest)
+- [x] TUTOA-47 (grave) : Quand le guide me fait changer le son de la mélodie, il ouvre la feuille de la piste Mélodie et mon choix va sur elle. (preuve : F02MelodySoundTest)
+- [x] TUTOA-61 (gêne) : Quand je lance un tuto alors qu'un autre est en cours, l'appli me prévient et me dit quel projet a un tuto. _(reste : le Toast au lancement)_ (preuve : F02TutoUnderWayToastTest)
+- [x] TUTOB-57 (gêne) : Quand je touche Montre-moi, je vois le doigt aller sur le bon réglage ou bouton. _(reste : tutoPlace)_ (preuve : F02ShowMeFingerPlaceTest)
+- [x] DIALOG-07 (gêne) : Quand j'ouvre la boîte d'effets d'une piste, elle est vide tant que je n'ai rien posé (aucune « Pompe » ajoutée d'office). _(reste)_ (preuve : F02EffectsBoxEmptyTest)
+- [x] TUTOA-24 (gêne) : Quand le chapitre 2 annonce un kit, j'ai le kit entier annoncé, pas quatre pads seulement. _(reste : RhythmViewModel.loadTutoKit)_ (preuve : F02TutoKitWholeTest)
+
+Reste : 0
 
 ### F03 · COQUILLE 3 · Coquille (AppRoot) : AppRoot.kt (6 gênes)
 Couloir : COQUILLE
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
-- [ ] LP-33 (gêne) : Quand je reviens vers Pad Live, je retrouve Pad Live, pas le studio.
-- [ ] CMA-58 (gêne) : Quand je touche « Aller au Build-up », l'en-tête montre le Build-up.
-- [ ] CMA-80 (gêne) : Quand je fais Retour depuis Réglages, je reviens sur l'écran d'où je venais.
-- [ ] DIALOG-46 (gêne) : Quand j'ouvre Mes projets depuis le studio puis touche ←, je reviens dans mon morceau et la musique ne s'arrête pas sans le dire.
-- [ ] DIALOG-80 (gêne) : Quand j'ai choisi une ambiance joyeuse, la gamme annoncée et le clavier vont avec.
-- [ ] SEA-03 (gêne) : Quand je crée une partie en copiant B, le message dit « copie de la partie B ».
+- [x] LP-33 (gêne) : Quand je reviens vers Pad Live, je retrouve Pad Live, pas le studio. (preuve : C08CoquilleTest)
+- [x] CMA-58 (gêne) : Quand je touche « Aller au Build-up », l'en-tête montre le Build-up. (preuve : C07CoquilleBackTest)
+- [x] CMA-80 (gêne) : Quand je fais Retour depuis Réglages, je reviens sur l'écran d'où je venais. (preuve : C07CoquilleBackTest)
+- [x] DIALOG-46 (gêne) : Quand j'ouvre Mes projets depuis le studio puis touche ←, je reviens dans mon morceau et la musique ne s'arrête pas sans le dire. (preuve : C07CoquilleBackTest)
+- [x] DIALOG-80 (gêne) : Quand j'ai choisi une ambiance joyeuse, la gamme annoncée et le clavier vont avec. (preuve : ScaleWordTest)
+- [x] SEA-03 (gêne) : Quand je crée une partie en copiant B, le message dit « copie de la partie B ». (preuve : C08CoquilleTest)
+
+Reste : 0
 
 ### F04 · COQUILLE 4 · Coquille (AppRoot) : AppRoot.kt (6 gênes)
 Couloir : COQUILLE
@@ -93,16 +99,20 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
 - [ ] SEA-04 (gêne) : Quand un bandeau de confirmation apparaît, il ne cache pas les blocs ni le bas du contenu et disparaît seul ou au changement d'onglet.
 - [ ] SEA-19 (gêne) : Quand je regarde mes pistes, leurs noms sont ceux de ma chanson, l'octave affichée correspond aux touches et le pourcentage du Guide ne bouge pas tout seul.
-- [ ] SEA-38 (gêne) : Quand je choisis un nouveau son pour la mélodie, je l'entends tout de suite.
-- [ ] SEA-40 (gêne) : Quand je veux écouter la batterie seule en boucle, le bouton est à portée du pouce et répond.
+- [x] SEA-38 (gêne) : Quand je choisis un nouveau son pour la mélodie, je l'entends tout de suite. (preuve : SeaRNewSoundHeardTest)
+- [x] SEA-40 (gêne) : Quand je veux écouter la batterie seule en boucle, le bouton est à portée du pouce et répond. (preuve : C09ShellTest)
 - [ ] SEA-52 (gêne) : Quand le téléphone est déplié, la Timeline prend la place gagnée : plus de morceau ou des pistes plus hautes, sans transport en double ni bande vide.
-- [ ] SEA-87 (gêne) : Quand je vois « G 30 », « D 45 », « FX » sur les pads, une aide me dit ce que ça veut dire.
+- [x] SEA-87 (gêne) : Quand je vois « G 30 », « D 45 », « FX » sur les pads, une aide me dit ce que ça veut dire. (preuve : SeaRPadBadgesHelpTest)
+
+Reste : 3
 
 ### F05 · COQUILLE 5 · Coquille (AppRoot) : AppRoot.kt (1 gêne)
 Couloir : COQUILLE
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
-- [ ] SONS-87 (gêne) : Quand je touche Retour sur la feuille des pas, elle se ferme et je reste dans le Rythme.
+- [x] SONS-87 (gêne) : Quand je touche Retour sur la feuille des pas, elle se ferme et je reste dans le Rythme. (preuve : DropdownBackFirstTest)
+
+Reste : 0
 
 ### F06 · TUTO 1 · Tuto : TutoPanel.kt (2 graves, 4 gênes)
 Couloir : TUTO
@@ -113,12 +123,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoCourse.kt`
 - `app/src/main/java/com/pocketstudio/app/tuto/TutoReadability.kt`
-- [ ] CMA-47 (grave) : Dans l'étape des courbes, le tuto parle de parties qui existent et valide quand j'ai dessiné la courbe.
-- [ ] SONS-49 (grave) : Quand le tuto demande un Am7 en mesure 3, les pointillés forment un Am7 et mon Am7 compte. _(tenté par L01-TUTO ; reste TutoKind.kt)_
-- [ ] TUTOA-11 (gêne) : Quand un chapitre me dit « Bravo », je le vois coché dans la liste des chapitres, ou on me dit quelle écoute manque. _(tenté par L28-TUTO-2, à constater)_
+- [x] CMA-47 (grave) : Dans l'étape des courbes, le tuto parle de parties qui existent et valide quand j'ai dessiné la courbe. (preuve : F06CurveModeTest)
+- [x] SONS-49 (grave) : Quand le tuto demande un Am7 en mesure 3, les pointillés forment un Am7 et mon Am7 compte. _(tenté par L01-TUTO ; reste TutoKind.kt)_ (preuve : F06Am7VoicingTest)
+- [x] TUTOA-11 (gêne) : Quand un chapitre me dit « Bravo », je le vois coché dans la liste des chapitres, ou on me dit quelle écoute manque. _(tenté par L28-TUTO-2, à constater)_ (preuve : L28Tuto2ChapterListTest)
 - [ ] TUTOB-32 (gêne) : Quand je choisis un style à 132 BPM, je vois mon projet à 132. _(voulu (FAR_TEMPO) : à confirmer puis fermer)_
-- [ ] SONS-83 (gêne) : Quand le tuto me dit combien de cases il reste, je lis ce texte sans qu'un bandeau le cache. _(tenté par L28-TUTO-2, à constater)_
-- [ ] TUTOA-16 (gêne) : Quand la carte du kit ou une bannière s'affiche, je vois le bouton de téléchargement, « Plus tard » et la carte du dessous en entier.
+- [x] SONS-83 (gêne) : Quand le tuto me dit combien de cases il reste, je lis ce texte sans qu'un bandeau le cache. _(tenté par L28-TUTO-2, à constater)_ (preuve : L28Tuto2GridCountTest)
+- [x] TUTOA-16 (gêne) : Quand la carte du kit ou une bannière s'affiche, je vois le bouton de téléchargement, « Plus tard » et la carte du dessous en entier. (preuve : F06KitWholeTest)
+
+Reste : 1
 
 ### F07 · ACCUEIL 1 · Accueil et projets : LaunchChoice.kt (1 grave, 5 gênes)
 Couloir : ACCUEIL
@@ -128,12 +140,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/onboarding/LaunchChoice.kt`
 - `app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt`
 - `app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt`
-- [ ] DIALOG-47 (grave) : Quand j'ouvre Mes projets, tous mes projets y sont, y compris celui que l'accueil dit sauvegardé.
-- [ ] SEA-18 (gêne) : Quand une séparation Remix tourne, je vois sa progression sur l'accueil et sur Mon morceau, et je la retrouve en un toucher.
-- [ ] SEA-28 (gêne) : Quand j'ai déjà un projet, « Écouter une démo » reste visible sur l'accueil.
+- [x] DIALOG-47 (grave) : Quand j'ouvre Mes projets, tous mes projets y sont, y compris celui que l'accueil dit sauvegardé. (preuve : F07KeptStarterTest)
+- [x] SEA-18 (gêne) : Quand une séparation Remix tourne, je vois sa progression sur l'accueil et sur Mon morceau, et je la retrouve en un toucher. (preuve : SeparationProgressLinkTest)
+- [x] SEA-28 (gêne) : Quand j'ai déjà un projet, « Écouter une démo » reste visible sur l'accueil. (preuve : F07HomeTest)
 - [ ] SEA-75 (gêne) : Quand j'ouvre l'accueil, la carte « Continuer » montre le nom de mon projet, sa phrase d'aide entière, et rien n'est caché sous la barre du bas.
 - [ ] SEA-76 (gêne) : Quand j'ai un tuto en cours, l'accueil me propose « Reprendre le tuto : chapitre N ».
 - [ ] SEA-77 (gêne) : Quand je touche « un style en une touche », le morceau se crée et joue sans quatre écrans de choix.
+
+Reste : 3
 
 ### F08 · BARRE 1 · Barre du haut et lecture : AppSpaces.kt (3 graves, 3 gênes)
 Couloir : BARRE
@@ -143,11 +157,13 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
 - [ ] LP-68 (grave) : Quand j'ouvre Plus, la liste commence en haut et changer de mode demande une confirmation.
-- [ ] DIALOG-18 (grave) : Quand l'appli me demande « Simple ou Pro ? », je touche l'une ou l'autre carte du pouce, téléphone tenu d'une main.
-- [ ] SEA-26 (grave) : Quand j'enlève la boucle ou que je touche Lecture pour écouter mon morceau, j'entends tout le morceau, pas l'intro en boucle.
+- [x] DIALOG-18 (grave) : Quand l'appli me demande « Simple ou Pro ? », je touche l'une ou l'autre carte du pouce, téléphone tenu d'une main. (preuve : F08ModeStepThumbWideTest)
+- [x] SEA-26 (grave) : Quand j'enlève la boucle ou que je touche Lecture pour écouter mon morceau, j'entends tout le morceau, pas l'intro en boucle. (preuve : SelfLoopEndsAtStopTest)
 - [ ] DIALOG-69 (gêne) : Quand j'ouvre les réglages d'une piste en Simple, j'y trouve « Renommer ».
-- [ ] LP-61 (gêne) : Quand j'ouvre Plus ou Mes projets, je trouve « Mes exports » tout de suite.
+- [x] LP-61 (gêne) : Quand j'ouvre Plus ou Mes projets, je trouve « Mes exports » tout de suite. (preuve : F07MyExportsTest)
 - [ ] LP-77 (gêne) : Quand j'ouvre le guide de ma chanson depuis Plus, je vois le texte du guide.
+
+Reste : 3
 
 ### F09 · EXPORT 1 · Export et partage : ShareSheet.kt (3 graves, 3 gênes)
 Couloir : EXPORT
@@ -165,6 +181,8 @@ Fichiers :
 - [x] CMA-65 (gêne) : Quand j'exporte tout le morceau, mon fondu « Aucun » est gardé.
 - [x] SEA-54 (gêne) : Quand j'exporte une boucle d'une mesure, elle est prête en quelques secondes.
 
+Reste : 0
+
 ### F10 · BIBLIO 1 · Bibliothèque de sons : LibraryScreen.kt (2 graves, 4 gênes)
 Couloir : BIBLIO
 Fichiers :
@@ -179,17 +197,21 @@ Fichiers :
 - [x] DIALOG-78 (gêne) : Quand je cherche « keman » dans les sons du synthé, je trouve les cordes.
 - [x] DIALOG-81 (gêne) : Quand je choisis un son en mode Simple, les noms sont en mots de tous les jours, sans jargon.
 
+Reste : 0
+
 ### F11 · ASSISTANT 1 · Assistant de départ : WizardScreen.kt (2 graves, 4 gênes)
 Couloir : ASSISTANT
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt`
-- [ ] DIALOG-123 (grave) : Quand je cherche Techno dans l'assistant d'une main, la liste descend et je peux l'ouvrir.
-- [ ] DIALOG-125 (grave) : Quand je crée un morceau après le téléchargement des sons du style, il utilise ces sons (pas de « n'ont pas pu être lus »).
+- [x] DIALOG-123 (grave) : Quand je cherche Techno dans l'assistant d'une main, la liste descend et je peux l'ouvrir. (preuve : F11WizardTest)
+- [x] DIALOG-125 (grave) : Quand je crée un morceau après le téléchargement des sons du style, il utilise ces sons (pas de « n'ont pas pu être lus »). (preuve : Dialog125DownloadedStyleSoundsTest)
 - [ ] DIALOG-113 (gêne) : Quand je vois les 16 cases de rythme dans l'assistant, je peux les toucher, ou un texte dit que c'est un aperçu.
-- [ ] DIALOG-114 (gêne) : Quand je touche Retour à l'étape 5 de l'assistant, je reviens à l'étape 4.
+- [x] DIALOG-114 (gêne) : Quand je touche Retour à l'étape 5 de l'assistant, je reviens à l'étape 4. (preuve : F11WizardTest)
 - [ ] DIALOG-118 (gêne) : Quand je choisis la forme « Court », le morceau créé a exactement les parties annoncées, nommées dans ma langue.
-- [ ] DIALOG-120 (gêne) : Quand les sons du style se téléchargent, je vois l'avancement ou une erreur, avec un bouton Annuler.
+- [x] DIALOG-120 (gêne) : Quand les sons du style se téléchargent, je vois l'avancement ou une erreur, avec un bouton Annuler. (preuve : F11WizardTest)
+
+Reste : 2
 
 ### F12 · LIVE 1 · Live : LiveScreen.kt (3 graves, 1 gêne)
 Couloir : LIVE
@@ -197,10 +219,12 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/live/LiveScreen.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/Live.kt`
 - `app/src/main/java/com/pocketstudio/app/live/LiveCellMenu.kt`
-- [ ] CMA-102 (grave) : Quand je lance un bout de voix depuis le Live, je l'entends.
-- [ ] LP-16 (grave) : Quand je lance une case Remix, seule ma case passe à « joue » ; les cases vides restent « vide » et la colonne n'est pas coupée d'office.
-- [ ] LP-22 (grave) : Quand je touche « Annuler » sur ma prise du Live, l'appli me demande confirmation avant d'effacer la piste Pads live.
-- [ ] CMA-103 (gêne) : Quand je lance REC, la grille ne bouge pas et le pad sous mon doigt se lance.
+- [x] CMA-102 (grave) : Quand je lance un bout de voix depuis le Live, je l'entends. (preuve : F12LiveTest)
+- [x] LP-16 (grave) : Quand je lance une case Remix, seule ma case passe à « joue » ; les cases vides restent « vide » et la colonne n'est pas coupée d'office. (preuve : F12LiveTest)
+- [x] LP-22 (grave) : Quand je touche « Annuler » sur ma prise du Live, l'appli me demande confirmation avant d'effacer la piste Pads live. (preuve : F12LiveTest)
+- [x] CMA-103 (gêne) : Quand je lance REC, la grille ne bouge pas et le pad sous mon doigt se lance. (preuve : F12DLiveTest)
+
+Reste : 0
 
 ### F13 · MIXEUR 1 · Mix : AutomationCard.kt (2 graves, 4 gênes)
 Couloir : MIXEUR
@@ -208,12 +232,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt`
 - `app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt`
 - `app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt`
-- [ ] SEA-60 (grave) : Quand je viens d'exporter sans rien changer, je vois « Prêt à partager » et Annuler ne défait pas le choix de cible fait avant l'export.
-- [ ] CMA-75 (grave) : Un petit glissé sur un curseur du Mix simple le règle d'un pas, sans zone morte ni saut.
-- [ ] CMA-49 (gêne) : Quand je glisse vers le haut sur la courbe, la page défile sans changer la courbe.
-- [ ] CMA-54 (gêne) : Pendant la lecture, « Montrer le réglage » montre le Cutoff qui suit la courbe.
+- [x] SEA-60 (grave) : Quand je viens d'exporter sans rien changer, je vois « Prêt à partager » et Annuler ne défait pas le choix de cible fait avant l'export. (preuve : ExportFreshTargetKeptTest)
+- [x] CMA-75 (grave) : Un petit glissé sur un curseur du Mix simple le règle d'un pas, sans zone morte ni saut. (preuve : F13SimpleFaderStepTest)
+- [x] CMA-49 (gêne) : Quand je glisse vers le haut sur la courbe, la page défile sans changer la courbe. (preuve : F13CurveScrollTest)
+- [x] CMA-54 (gêne) : Pendant la lecture, « Montrer le réglage » montre le Cutoff qui suit la courbe. (preuve : C06PlayedCutoffTest)
 - [ ] CMA-62 (gêne) : La courbe de la partie Break montre ses 8 mesures.
-- [ ] DIALOG-02 (gêne) : Quand je choisis une courbe à automatiser, la piste et le réglage portent les mêmes noms que dans le tuto (ex. « Acid 303 » › « Cutoff »).
+- [x] DIALOG-02 (gêne) : Quand je choisis une courbe à automatiser, la piste et le réglage portent les mêmes noms que dans le tuto (ex. « Acid 303 » › « Cutoff »). (preuve : F13PickerNamesTest)
+
+Reste : 1
 
 ### F14 · MORCEAU 1 · Morceau, parties, timeline : SessionScreen.kt (5 graves, 1 gêne)
 Couloir : MORCEAU
@@ -223,12 +249,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/session/TimelineScreen.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt`
 - `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt`
-- [ ] SEA-01 (grave) : Quand j'ajoute une partie avec un bouton « + », la liste ne saute pas : le bouton suivant reste sous mon doigt et j'ajoute toutes les parties dans l'ordre sans glisser.
-- [ ] SEA-05 (grave) : Quand la lecture tourne sur un bloc, « Stop » l'arrête et « Lecture » repart, même après un déplacement de bloc.
-- [ ] DIALOG-71 (grave) : Quand j'applique une suite d'accords au morceau, la carte des accords montre la nouvelle suite.
-- [ ] LP-60 (grave) : Quand j'ai enregistré une prise de pads, son clip dans Structure montre la forme d'onde et sa case du Live n'est pas vide.
-- [ ] DIALOG-34 (grave) : Quand j'ajoute une partie, le morceau garde toutes ses parties d'avant dans le même ordre.
-- [ ] DIALOG-37 (gêne) : Quand je change la longueur d'une partie, le champ fait la même chose pour chaque partie et rien n'apparaît sans explication.
+- [x] SEA-01 (grave) : Quand j'ajoute une partie avec un bouton « + », la liste ne saute pas : le bouton suivant reste sous mon doigt et j'ajoute toutes les parties dans l'ordre sans glisser. (preuve : F14AddPartsInARowTest)
+- [x] SEA-05 (grave) : Quand la lecture tourne sur un bloc, « Stop » l'arrête et « Lecture » repart, même après un déplacement de bloc. (preuve : F14StopAfterSceneMoveTest)
+- [x] DIALOG-71 (grave) : Quand j'applique une suite d'accords au morceau, la carte des accords montre la nouvelle suite. (preuve : C04ChordCardShowsNewSuiteTest)
+- [x] LP-60 (grave) : Quand j'ai enregistré une prise de pads, son clip dans Structure montre la forme d'onde et sa case du Live n'est pas vide. (preuve : LotALp60Test)
+- [x] DIALOG-34 (grave) : Quand j'ajoute une partie, le morceau garde toutes ses parties d'avant dans le même ordre. (preuve : F14NewPartKeepsTheSongTest)
+- [x] DIALOG-37 (gêne) : Quand je change la longueur d'une partie, le champ fait la même chose pour chaque partie et rien n'apparaît sans explication. (preuve : F14TypedLengthTest)
+
+Reste : 0
 
 ### F15 · PADLIVE 1 · Pads live : Challenge.kt (3 graves, 3 gênes)
 Couloir : PADLIVE
@@ -238,12 +266,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt`
 - `app/src/main/java/com/pocketstudio/app/padlive/PadLiveController.kt`
 - `app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt`
-- [ ] LP-46 (grave) : Quand je change de pack, un bouton Annuler visible me rend mes pads d'avant.
-- [ ] LP-39 (grave) : Quand je touche Annuler dans Pad Live juste après une prise, l'appli me dit ce qui sera effacé et me demande confirmation.
-- [ ] LP-36 (grave) : Quand j'arme l'enregistrement et tape un pad, la prise démarre (ou un mot me dit d'appuyer sur Jouer).
-- [ ] LP-03 (gêne) : Quand le pack ajoute les pads qui manquaient au défi, le défi démarre sans que je doive le fermer et le rouvrir.
-- [ ] LP-35 (gêne) : Quand je rate un défi, je vois quel pad ou quel moment était faux.
-- [ ] LP-41 (gêne) : Quand c'est mon tour dans un défi, le pad à taper s'allume ou un repère avance au rythme.
+- [x] LP-46 (grave) : Quand je change de pack, un bouton Annuler visible me rend mes pads d'avant. (preuve : F15PackUndoTest)
+- [x] LP-39 (grave) : Quand je touche Annuler dans Pad Live juste après une prise, l'appli me dit ce qui sera effacé et me demande confirmation. (preuve : F15TakeUndoConfirmTest)
+- [x] LP-36 (grave) : Quand j'arme l'enregistrement et tape un pad, la prise démarre (ou un mot me dit d'appuyer sur Jouer). (preuve : F15TakeHintTest)
+- [x] LP-03 (gêne) : Quand le pack ajoute les pads qui manquaient au défi, le défi démarre sans que je doive le fermer et le rouvrir. (preuve : F15ChallengePackTest)
+- [x] LP-35 (gêne) : Quand je rate un défi, je vois quel pad ou quel moment était faux. (preuve : F15bMissedHitTest)
+- [x] LP-41 (gêne) : Quand c'est mon tour dans un défi, le pad à taper s'allume ou un repère avance au rythme. (preuve : F15bYourTurnCueTest)
+
+Reste : 0
 
 ### F16 · ACID-MIDI 1 · Acid et MIDI : AcidScreen.kt (2 graves, 4 gênes)
 Couloir : ACID-MIDI
@@ -254,12 +284,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/midi/ControllerLegend.kt`
 - `app/src/main/java/com/pocketstudio/app/midi/KnobPages.kt`
 - `app/src/main/java/com/pocketstudio/app/midi/MidiViewModel.kt`
-- [ ] SONS-21 (grave) : Quand la tonalité du morceau est F ou A, la 303 part de cette note et « Génère » donne des notes de cette tonalité.
-- [ ] LP-62 (grave) : Quand je veux importer un fichier MIDI, je trouve un bouton « Importer un MIDI ».
+- [x] SONS-21 (grave) : Quand la tonalité du morceau est F ou A, la 303 part de cette note et « Génère » donne des notes de cette tonalité. (preuve : LotASons21Test)
+- [x] LP-62 (grave) : Quand je veux importer un fichier MIDI, je trouve un bouton « Importer un MIDI ». (preuve : F16MidiImportTest)
 - [ ] CMA-27 (gêne) : Quand je touche une case de la 303, sa note change.
 - [ ] SONS-01 (gêne) : Quand le tuto me demande un B♭ (ou Si♭), je vois exactement ce nom sur la touche du clavier de la 303.
 - [ ] LP-63 (gêne) : Quand je change le réglage du bouton 1, le tableau de la page MIDI montre le nouveau réglage.
 - [ ] LP-64 (gêne) : Quand mon appareil ne gère pas le MIDI, la page le dit clairement une seule fois et les réglages MIDI sont grisés.
+
+Reste : 4
 
 ### F17 · SYNTH 1 · Piano roll, synthé, enregistrement : PianoRoll.kt (6 graves)
 Couloir : SYNTH
@@ -268,12 +300,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`
 - `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt`
 - `app/src/main/java/com/pocketstudio/app/synth/ScaleKeys.kt`
-- [ ] CMA-39 (grave) : Ma mélodie enregistrée joue le son que j'ai choisi pour la mélodie (Marimba), pas un piano.
-- [ ] SONS-15 (grave) : Quand je tire le bord droit d'une note, elle s'allonge au lieu de se déplacer.
-- [ ] SONS-33 (grave) : Quand je glisse en mode Draw, une note de la longueur du glissé se pose et sonne.
-- [ ] SONS-44 (grave) : Quand je colle 5 notes, j'en ai 5 de plus et aucune note n'est effacée sans prévenir.
-- [ ] SONS-64 (grave) : Quand je tire une note longue sur la cible pointillée, la note s'allonge au lieu de faire défiler, et une note courte ne suffit pas.
+- [x] CMA-39 (grave) : Ma mélodie enregistrée joue le son que j'ai choisi pour la mélodie (Marimba), pas un piano. (preuve : LotACma39Test)
+- [x] SONS-15 (grave) : Quand je tire le bord droit d'une note, elle s'allonge au lieu de se déplacer. (preuve : F17RollGesturesTest)
+- [x] SONS-33 (grave) : Quand je glisse en mode Draw, une note de la longueur du glissé se pose et sonne. (preuve : F17RollGesturesTest)
+- [x] SONS-44 (grave) : Quand je colle 5 notes, j'en ai 5 de plus et aucune note n'est effacée sans prévenir. (preuve : F17RollGesturesTest)
+- [x] SONS-64 (grave) : Quand je tire une note longue sur la cible pointillée, la note s'allonge au lieu de faire défiler, et une note courte ne suffit pas. (preuve : P01CLongNoteLengthTest)
 - [ ] SONS-38 (grave) : Quand je veux une tonalité (ex. la mineur, A dorien), je trouve où la régler, la gamme est surlignée et les accords la suivent ; le tuto me dit où c'est.
+
+Reste : 1
 
 ### F18 · SYNTH 2 · Piano roll, synthé, enregistrement : RecordBar.kt (2 graves, 4 gênes)
 Couloir : SYNTH
@@ -285,35 +319,41 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/synth/ChordPads.kt`
 - `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt`
 - `app/src/main/java/com/pocketstudio/app/synth/FloatingKeyboard.kt`
-- [ ] SONS-48 (grave) : Quand j'enregistre ma mélodie et que je joue des touches, mes notes sont gardées ; le bouton ne bouge pas sous mon doigt et le clavier reste visible avec le bouton d'enregistrement.
-- [ ] DIALOG-101 (grave) : Quand j'ajoute une piste mélodie « dans la tonalité du morceau », ma gamme ne change pas.
-- [ ] SONS-56 (gêne) : Pendant une prise, je peux annuler ce que je viens de jouer.
-- [ ] SONS-77 (gêne) : Quand j'annule une prise micro, aucune piste vide ne reste.
-- [ ] SONS-29 (gêne) : Quand le tuto montre l'accord pointillé de la mesure 2, il est au même temps qu'en mesure 1 et mon toucher ne pose pas d'accord parasite.
+- [x] SONS-48 (grave) : Quand j'enregistre ma mélodie et que je joue des touches, mes notes sont gardées ; le bouton ne bouge pas sous mon doigt et le clavier reste visible avec le bouton d'enregistrement. (preuve : F18MelodyTakeTest)
+- [x] DIALOG-101 (grave) : Quand j'ajoute une piste mélodie « dans la tonalité du morceau », ma gamme ne change pas. (preuve : C01KeyKeptTest)
+- [x] SONS-56 (gêne) : Pendant une prise, je peux annuler ce que je viens de jouer. (preuve : C01UndoLastNoteTest)
+- [x] SONS-77 (gêne) : Quand j'annule une prise micro, aucune piste vide ne reste. (preuve : C01MicCancelTest)
+- [x] SONS-29 (gêne) : Quand le tuto montre l'accord pointillé de la mesure 2, il est au même temps qu'en mesure 1 et mon toucher ne pose pas d'accord parasite. (preuve : Sons29NoStrayChordTest)
 - [ ] SONS-28 (gêne) : Quand je lis l'étiquette d'octave, elle correspond aux touches affichées.
+
+Reste : 1
 
 ### F19 · PISTES 1 · Pistes audio : AudioTracksScreen.kt (1 grave, 5 gênes)
 Couloir : PISTES
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt`
-- [ ] DIALOG-131 (grave) : Quand j'enregistre ma mélodie, aucune demande de notifications ne coupe la prise et la piste garde le son choisi.
-- [ ] CMA-85 (gêne) : Quand je choisis une prise, elle ne se lance pas toute seule et les boutons ne changent pas de place.
-- [ ] CMA-86 (gêne) : Quand je touche la piste « Voix », c'est son écran qui s'ouvre.
-- [ ] CMA-87 (gêne) : Mes deux pistes de voix ont des noms différents et « Changer le son » n'est pas proposé pour un enregistrement micro.
-- [ ] CMA-89 (gêne) : Quand je touche le bouton d'enregistrement, l'enregistrement démarre (la page ne bouge pas sous mon doigt).
-- [ ] CMA-92 (gêne) : Quand je choisis une prise pendant la lecture du morceau entier, la lecture continue sur tout le morceau.
+- [x] DIALOG-131 (grave) : Quand j'enregistre ma mélodie, aucune demande de notifications ne coupe la prise et la piste garde le son choisi. (preuve : C02MelodySoundTest)
+- [x] CMA-85 (gêne) : Quand je choisis une prise, elle ne se lance pas toute seule et les boutons ne changent pas de place. (preuve : F19TakePickerTest)
+- [x] CMA-86 (gêne) : Quand je touche la piste « Voix », c'est son écran qui s'ouvre. (preuve : C02ShownTrackTest)
+- [x] CMA-87 (gêne) : Mes deux pistes de voix ont des noms différents et « Changer le son » n'est pas proposé pour un enregistrement micro. (preuve : C02VoiceTrackTest)
+- [x] CMA-89 (gêne) : Quand je touche le bouton d'enregistrement, l'enregistrement démarre (la page ne bouge pas sous mon doigt). (preuve : Cma89RecordStaysPutTest)
+- [x] CMA-92 (gêne) : Quand je choisis une prise pendant la lecture du morceau entier, la lecture continue sur tout le morceau. (preuve : Cma92TakeKeepsSongTest)
+
+Reste : 0
 
 ### F20 · DECOUPE 1 · Découpe : CutScreen.kt (2 graves, 4 gênes)
 Couloir : DECOUPE
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/History.kt`
-- [ ] CMA-04 (grave) : Quand je tire la fin du bout, seule la fin bouge et « Écouter le bout » annonce la nouvelle durée.
-- [ ] CMA-13 (grave) : Quand j'annule sur Découper, seul mon dernier réglage du bout est annulé, pas l'import de la chanson.
-- [ ] CMA-03 (gêne) : Quand je découpe d'une main (pouce gauche), j'atteins les outils, les poignées, les morceaux, la minicarte et « + » sans faire défiler.
-- [ ] CMA-05 (gêne) : Quand j'envoie un bout sur les pads, le message « … est sur le pad live 1 » part seul sans pousser ni couvrir les boutons.
-- [ ] CMA-06 (gêne) : Quand j'envoie un bout sur une piste, les puces Voix/Batterie restent et les 4 boutons d'envoi gardent leur nom.
-- [ ] CMA-10 (gêne) : Quand j'ai choisi des morceaux, je vois comment en retirer un (bouton « Retirer » ou retoucher le morceau).
+- [x] CMA-04 (grave) : Quand je tire la fin du bout, seule la fin bouge et « Écouter le bout » annonce la nouvelle durée. (preuve : CutF20bSpanEndTest)
+- [x] CMA-13 (grave) : Quand j'annule sur Découper, seul mon dernier réglage du bout est annulé, pas l'import de la chanson. (preuve : CutUndoKeepsSongTest)
+- [x] CMA-03 (gêne) : Quand je découpe d'une main (pouce gauche), j'atteins les outils, les poignées, les morceaux, la minicarte et « + » sans faire défiler. (preuve : CutF20bThumbTest)
+- [x] CMA-05 (gêne) : Quand j'envoie un bout sur les pads, le message « … est sur le pad live 1 » part seul sans pousser ni couvrir les boutons. (preuve : CutStaleMessageTest)
+- [x] CMA-06 (gêne) : Quand j'envoie un bout sur une piste, les puces Voix/Batterie restent et les 4 boutons d'envoi gardent leur nom. (preuve : CutF20bSendKeepsTest)
+- [x] CMA-10 (gêne) : Quand j'ai choisi des morceaux, je vois comment en retirer un (bouton « Retirer » ou retoucher le morceau). (preuve : Cma10UnchooseTest)
+
+Reste : 0
 
 ### F21 · REMIX 1 · Remix : RemixFromHome.kt (2 graves, 4 gênes)
 Couloir : REMIX

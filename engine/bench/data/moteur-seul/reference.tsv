@@ -1,7 +1,7 @@
 # « Moteur seul » reference: scripts/bench/moteur-seul.sh --update. Numbers only, no audio.
 # song	commands	swaps	step	level_db
 techno	10788	2	343	-11.77
-acid_techno	7411	1	358	-11.01
+acid_techno	9882	2	358	-11.15
 pop	17940	3	301	-11.24
 # sound	sha256 (float32 little-endian, interleaved)
 sound	flac_31524268743a2095_13135	4d3e5f6383e0f5f42822b37dddd6ad71f83decfdca129f07b6a4c48076324425

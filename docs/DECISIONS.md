@@ -1986,3 +1986,4 @@
 - 2026-12-10 : GUIDE-1+2 ont coûté 13,09 $ (> 2 $) dans une seule discussion : désormais une discussion neuve par lot, jamais deux lots enchaînés dans la même.
 - 2026-12-10 : MS-3 a coûté 5,63 $ (> 2 $) pour 4 défauts bentest : coût surtout dans garde-transverse et selftest complets ; on garde des lots de 3 à 4 défauts.
 - 2026-12-10 : retour à 2 discussions de travail (demande de Benjamin) ; descente sans couper les lots en cours. Retour arrière : sur sa demande.
+- 2026-12-10 : coût KICK-1→3 21,84 $ (> 2 $, chantier son à écoutes multiples) : les prochains lots kick restent à 4-5 points, une discussion neuve chacun.

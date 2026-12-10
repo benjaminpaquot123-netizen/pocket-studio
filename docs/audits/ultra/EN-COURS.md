@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 38** : KICK-3 fini dfddde75 (eq/kick-3 ; K3-1..5 faits, K3-5 déjà fait ; page « Kicks après tri » envoyée à Benjamin ; KICK-1→3 : ~21,84 $), gardé jusqu'au paquet 5. Laissés pour plus tard : kicks trop forts à sec (deep house, gabber, liquid, afrobeats), dnb kick_02 coupé, sel_hard cassure, FX du n°2 (guide/), mode « hard » sans montée 1 ms. Au travail : MS-4, GUIDE-3 (2) ; GUIDE-4 attend.
+
 > **2026-12-10 11 h 12** : P4 fini f4be30219 (pré-vol vert ; 1,18 $), archivé. CI paquet 4 lancée sur eq/paquet-4 f4be30219. Au travail : KICK-3, MS-4, GUIDE-3 (3 ; GUIDE-4 attend la descente à 2).
 
 > **2026-12-10 11 h 1x** : Benjamin : retour à 2 discussions. Aucune ouverture tant que 2 ou plus travaillent (KICK-3, MS-4, GUIDE-3, P4 en cours) ; GUIDE-4 attend.

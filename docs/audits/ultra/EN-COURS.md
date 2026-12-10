@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 19 h 5x** : relance CI 1116 (paquet 7) : T4GhostLongPressMenuTest vert (instable, INSTABLES ; lot banc BANC-INST-5 en file), Tour6TutoFlechesRollTest#houseBassAfterTheCopyTheRollShowsTheNextNoteAt130 rouge encore = vrai rouge, renvoyé à SYNTH-1 (session_014RxrDKtsHhnevjszDZBPDn, 125 k) : merge eq/paquet-7 dans eq/lot-synth-1, correction, puis paquet 7 refait. Au travail : ACCUEIL-1, COQUILLE-3, SYNTH-1 (rouge).
+
 > **2026-12-10 19 h 44** : BARRE-1 fini 271412acb (eq/lot-barre-1 ; 6,26 $ ; DIALOG-79 2,5 s et DIALOG-69 côté interface faits ; LP-68, DIALOG-18, SEA-26, LP-61, LP-77, SEA-30 déjà faits ; reste DIALOG-69 branchement AppRoot) → paquet 8 complet : COQUILLE-2 7b77c598a + BANC-INST-4 fca21603b + BARRE-1 271412acb. Ouvert : COQUILLE-3 (session_014RxrDNaHg5u538eHjnRX2E, eq/lot-coquille-3 b1df2f781 = BARRE-1 + COQUILLE-2 : DIALOG-69 branchement, SEA-48, SEA-19 reste ; AppRoot, RhythmScreen, GuidePanel) → paquet 9. Au travail : ACCUEIL-1, COQUILLE-3.
 
 > **2026-12-10 19 h 38** : BANC-INST-4 fini fca21603b (eq/lot-banc-inst-4 ; CutF20bThumbTest, même cure que BANC-INST-3, 100/100 sous charge ; 2,39 $) → paquet 8, gardé jusqu'à sa CI. Ouvert : ACCUEIL-1 (session_014RxrDMt4EnAAxPKuLiTjAJ, eq/lot-accueil-1 : F07 ; ProjectsScreen, ProjectsViewModel, LaunchChoice, Welcome, NewProjectPage). Paquet 7 : relance de la CI 1116 en cours. Au travail : BARRE-1, ACCUEIL-1.
@@ -281,9 +283,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1116 rouge (Unit tests (shard 3/6), Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 49 périmées
+- 2026-12-10 · paquet 9 : CI 1116 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 49 périmées
   - tête : 903bc036 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1116 : Unit tests (shard 3/6) : rouge
   - CI 1116 : Unit tests (shard 2/6) : rouge
   - CI 1116 : Build, unit tests, screenshots : rouge
   - CI 1116 : Publish APK : sauté

@@ -467,6 +467,23 @@ public:
     uint64_t loadBin(int i) const { return load_.bin(i); }
     CallbackLoad::Probe takeProbe() { return load_.takeProbe(); }
     void setCpuProbe(bool on) { cpuProbe_.store(on, std::memory_order_relaxed); }
+    // MS28-05 (Moteur seul): the kick lane (pad 1, lane 0) measured alone, on its hits only (the
+    // kKickWindowMs after each one), once setKickMeter(true): the bentest only, off by default (the sound
+    // stays bit for bit). Cumulative sum of squares (mean of both sides) and its frames; the peak since
+    // the last take. Any thread, one reader for the take.
+    struct KickMeter {
+        double sumSquares = 0.0;
+        uint64_t frames = 0;
+    };
+    static constexpr int kKickWindowMs = 150;
+    void setKickMeter(bool on) { kickMeterOn_.store(on, std::memory_order_relaxed); }
+    KickMeter kickMeter() const {
+        KickMeter m;
+        m.frames = kickFrames_.load(std::memory_order_acquire);
+        m.sumSquares = kickSumSquares_.load(std::memory_order_relaxed);
+        return m;
+    }
+    float takeKickPeak() { return kickPeak_.exchange(0.0f, std::memory_order_relaxed); }
     // The audio track whose microphone is sent back (SetMonitor), -1 none: cut again by prepare()
     // when the output reopens. Any thread.
     int monitorTrack() const { return monitorHeard_.load(std::memory_order_relaxed); }
@@ -934,6 +951,16 @@ private:
     std::atomic<bool> nonFinite_{false};
     std::atomic<uint64_t> callbacks_{0};
     std::atomic<bool> cpuProbe_{false};
+    // MS28-05: the kick meter (setKickMeter). The audio thread is the only writer of the atomics.
+    std::atomic<bool> kickMeterOn_{false};
+    std::atomic<double> kickSumSquares_{0.0};
+    std::atomic<uint64_t> kickFrames_{0};
+    std::atomic<float> kickPeak_{0.0f};
+    double kickSum_ = 0.0;      // audio thread's own copies of the two cumulative values
+    uint64_t kickCount_ = 0;
+    uint32_t kickSeen_ = 0;     // laneTriggers_[0] at the last measure
+    int kickWindow_ = 0;        // frames left in the window of the last hit
+    void measureKick(const float* left, const float* right, int numFrames);
     CallbackLoad load_;  // written by the audio thread at the end of each callback
     std::atomic<uint64_t> frames_{0};
     std::atomic<float> peak_{0.0f};

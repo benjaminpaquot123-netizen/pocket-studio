@@ -108,7 +108,7 @@ class Tour9LongShareTest {
     }
 
     @Test
-    fun aThirtySecondShareStillOpensItsMenuAndTicksTheStep() {
+    fun aThirtySecondShareStillOpensItsMenuAndTicksTheStepOnceAnAppIsPicked() {
         h.start(simple = false, build = {
             session.edit { StudioDrums.withDnbKit(TutoTarget.of("jump_up")!!.song.copy(name = "Mon projet 1")) }
         })
@@ -137,6 +137,10 @@ class Tour9LongShareTest {
         assertEquals("one share menu once the 30 s song is made: $got (${h.vm.export.value})", 1, got.size)
         assertTrue(got.single(), got.single().endsWith(".m4a"))
         assertEquals("one song made", 1, engine.renders)
-        assertEquals("« Prêt à partager ? » done", GuideStatus.DONE, h.vm.project.value.guide.statusOf(TutoChecks.SHARED_CARD))
+        // SHARE-1 (replaces T19's tick at the export's end): the card is done once an app is picked in the menu.
+        assertTrue("« Prêt à partager ? » still open while no app is picked", h.vm.project.value.guide.statusOf(TutoChecks.SHARED_CARD) != GuideStatus.DONE)
+        ShareSent.picked()
+        pass(1_000)
+        assertEquals("« Prêt à partager ? » done once an app is picked", GuideStatus.DONE, h.vm.project.value.guide.statusOf(TutoChecks.SHARED_CARD))
     }
 }

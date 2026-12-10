@@ -81,7 +81,7 @@ class T4BarPagesInSightTest {
         return " [pages ${b("drum_pages")}, panel ${b("tuto_panel")}, cells ${cells.map { "$it:" + b("step_$it") }}, line ${b("tuto_grid_line")}, spots ${com.pocketstudio.app.learn.SpotChecks.log}, step_0 ${b("step_0")}, h ${compose.onRoot().fetchSemanticsNode().size.height}]"
     }
 
-    private fun play(simple: Boolean, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.Lang.FR, scale: Float = 1f) {
+    private fun play(simple: Boolean, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.Lang.FR, scale: Float = 1f, settled: Boolean = true) {
         com.pocketstudio.app.learn.SpotChecks.log = mutableListOf()
         val target = TutoTarget.of("jump_up")!!
         h.start(simple = simple, lang = lang, scale = scale, build = {
@@ -89,6 +89,9 @@ class T4BarPagesInSightTest {
             PrefsTutoStore(h.app).save(projectId, TutoProgress("jump_up", TutoLevel.Pro, current = "snare_do"))
         })
         await("panel") { has("tuto_need") }
+        // INST-1 (MS-4): the page settled before the touch, as a user's finger finds it; the reveal must not depend on
+        // where the page stood (a settled start left the bar choice under the panel at 130 % and in Dutch).
+        if (settled) settle()
         compose.onNodeWithTag("tuto_need").performClick()
         await("2 bars, the grid") { h.vm.project.value.drums.steps == 32 && has("step_0") && has("drum_pages") }
         settle()
@@ -126,6 +129,15 @@ class T4BarPagesInSightTest {
     @Test
     @Config(qualifiers = "w360dp-h780dp-port-hdpi", fontScale = 1.3f)
     fun barChoiceWholeInDutch() = play(simple = false, lang = com.pocketstudio.model.i18n.Lang.NL)
+
+    /** INST-1: the touch right as the panel shows (the page still moving): the same view in the end. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi", fontScale = 1.3f)
+    fun barChoiceWholeAt130TouchedAtOnce() = play(simple = false, settled = false)
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi", fontScale = 1.3f)
+    fun barChoiceWholeInDutchTouchedAtOnce() = play(simple = false, lang = com.pocketstudio.model.i18n.Lang.NL, settled = false)
 
     @Test
     @Config(qualifiers = "w360dp-h780dp-port-hdpi", fontScale = 2f)

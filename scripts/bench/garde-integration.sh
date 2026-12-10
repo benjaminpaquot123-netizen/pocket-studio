@@ -64,7 +64,8 @@ a1d6517d089818e618c641deeb83c69d68abcc62
 af065c25c969e96c384207d27d685128a3128a4d
 631d1934faa1433402f15bc69a847ce9781aa7f2
 0b0951272280b6c829f4f868819382c7121b6da2
-f4af580de5c697fff7ff2e399345726067a28dc0"
+f4af580de5c697fff7ff2e399345726067a28dc0
+7b54208ff8334b9997d92123fb55228ffbc053ce"
 bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
 if [ -n "$bad" ]; then
   kept=""

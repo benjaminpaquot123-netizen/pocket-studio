@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 00 h 1x** : K4 FINI 7035e458 (17 tests chronométrés au compteur, 20/20 sous charge, 808 tient à 1,802, déterminisme bit à bit ; coût 10,80 $). Paquet 2 assemblé par le chef : eq/paquet-2 8d71aa75d = K4 + sondes 45c0a165 + intégration cacaaaa9 (r2bis déjà dans K4). Pré-vol confié à P2 session_014RxrDLFTJ9XLkKUFqFDvNw ; CI après son « fini ».
+
 > **2026-12-09 23 h 3x** : paquet 1 ENTRÉ (CI 1101 verte sur dcb3ecf60 ; 13 captures périmées, avertissement, paquet sans écran) : R2 (9,89 $), Moteur seul (13,82 $), K3 (4,41 $), P1 (1,58 $), archivés ; « tenté ». Au travail : K4 (tête du paquet 2 = r2bis + sondes 45c0a165 + K4). Sondes fini, archivée à l'entrée du paquet 2.
 > **2026-12-09 23 h 31** : Sondes fini e812eb09 (S1-S6, relecture : 2 fautes corrigées rouge→vert ; limites : sonde CPU jamais éteinte, coupures à flux rouvert non grisées, sondes non rattachées à l'étape, course probeWorst/probeCpu). Conflit de logique r2bis × Moteur seul (Feux.pireBloc retiré, MoteurSeul.kt l'appelait) : correction d'assemblage du chef 45c0a165 sur eq/lot-sondes (blocVrai). Coût sondes 8,88 $.
 > **2026-12-09 23 h 27** : K4 bloqué (lien de cost_count : budget 808 de K3 tombait). Fiche réécrite : cible comptée à part dans engine/host-tests/CMakeLists.txt, cost_count inchangé, déterminisme au bit près (K4-3) ; K4 fusionne d'abord eq/lot-sondes (seul autre lot sur CMakeLists, déjà poussé) et devient la tête du paquet 2.

@@ -64,3 +64,26 @@ Pistes : laisser les pads au kit du moteur (sample 0) ; ou fabriquer un remplaç
 selon le rôle (kick grave qui descend, caisse courte, charleston bref, nappe accordée).
 
 Écoute avant-après : page Artifact privée (url dans le message au chef), aucun audio dans git.
+
+## Correction (suite du lot, 2026-12-10)
+
+- MS29-01 fait (2d813af7 rouge, 7dc04a15 vert) : Moteur seul charge les vrais sons de
+  l'appli. Chaque son des commandes figées est un son par défaut de l'appli (désigné par
+  les 16 premiers chiffres de son sha256) ou une voix du kit du moteur (rendue sur le
+  téléphone comme dans la bibliothèque de sons). Le son de remplacement (triangle + bruit)
+  n'existe plus. Kick inchangé. Aucun audio ni nom de pack dans git.
+- Commandes régénérées par `scripts/bench/moteur-seul.py` : les quatre sons de l'acid jamais
+  posés sur un pad sont retirés ; le son 26 de la pop, inconnu au gel, reçoit à la main la
+  première nappe par défaut (flac 849a64dbf97ec107).
+- MS29-04 et MS29-06 faits (f1b24541 rouge, 00c85c13 vert) : la version vient du versionName
+  de l'appli ; l'entête du tableau nomme ses 21 colonnes, sans doublon.
+
+| Morceau | Niveau avant | Niveau après | Alertes (40 s, live) |
+|---|---|---|---|
+| Techno | -20,2 dB | -11,8 dB | 0 |
+| Acid techno | -23,2 dB | -11,0 dB | 0 |
+| Pop | -17,0 dB | -11,2 dB | 0 |
+
+`scripts/bench/moteur-seul.sh` : identique à la nouvelle référence. Tests : MoteurSeulTest
+13/13, MoteurSeul2Test, 3Test, 4Test verts. Écoute avant-après : page Artifact privée
+(url dans le message au chef).

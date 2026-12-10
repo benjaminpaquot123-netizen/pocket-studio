@@ -180,9 +180,13 @@ class Tour9TutoSweepValidationTest {
 internal object TutoSweepNuance {
     private val velocityRe = Regex("""vélocité|doux|douce|plus fort|accent|nuance""", RegexOption.IGNORE_CASE)
 
+    /** Words putting the nuance off to a later step (BAL7-04, deep_house « fort ou doux, ce sera juste après »). */
+    private val laterRe = Regex("""juste après|plus tard|à l'étape suivante""", RegexOption.IGNORE_CASE)
+
     /** [laterVelocity]: a later step of the course checks the velocities. */
     fun severity(text: String, laterVelocity: Boolean): String? = when {
         !velocityRe.containsMatchIn(text) -> null
+        laterVelocity && laterRe.containsMatchIn(text) -> null
         laterVelocity -> "finition"
         else -> "grave"
     }

@@ -29,6 +29,30 @@ object StudioDrums {
     /** Soft kicks without a click (docs/hits/house.md: amapiano, deep, afro). */
     private val SOFT_KICK = setOf("deep_house", "afro_house", "amapiano")
 
+    /**
+     * Lot KICK-1 (Benjamin: « un kick bien pur qui tape très fort, pour de la deep / techno pure »): these
+     * styles play the studio kick's version 1, a pure sine that drops at once from 3.5 to 6.5 times its note
+     * to it (a 3 ms « tac », no noise, no slow sweep) and holds 30 ms before its tail, tuned within 45 to
+     * 55 Hz ([pureKickHz]). Deep house keeps it softer (less click) and louder, as its free kick was.
+     */
+    val PURE_KICK = setOf("techno", "tech_house", "deep_house", "acid_techno")
+
+    /** Deep house's pure kick: its free kick's peak (1.35 x the x0x's full scale) from the studio kick's 0.82. */
+    const val DEEP_PURE_GAIN = 1.65f
+
+    /**
+     * The pure kick's note: the first of the key's root, fifth, minor or major third, sixths, fourth, sevenths
+     * or second that is in [harmony]'s scale and has an octave within 45 to 55 Hz (F# to A); else 49 Hz.
+     */
+    fun pureKickHz(harmony: Harmony): Float {
+        for (offset in listOf(0, 7, 3, 4, 8, 9, 5, 10, 11, 2, 1, 6)) {
+            val pc = Math.floorMod(harmony.root + offset, 12)
+            if (!harmony.inScale(pc)) continue
+            (1..4).map { hz(12 * it + pc) }.firstOrNull { it in 45.0..55.0 }?.let { return it.toFloat() }
+        }
+        return 49f
+    }
+
     /** The 808's pad: the second kick's (Role.Bass808). */
     val LANE_808: Int get() = Role.Bass808.lane
 
@@ -90,6 +114,14 @@ object StudioDrums {
         val tune = kickHz(harmony.root)
         FREE_KICKS[style.id]?.let { free -> return freeKick(free, harmony.root) }
         return when {
+            style.id in PURE_KICK -> PadVoice(
+                PadVoice.KICK_STUDIO,
+                if (style.id == "deep_house") {
+                    mapOf(PadVoice.TUNE to pureKickHz(harmony), PadVoice.VERSION to 1f, PadVoice.CLICK to 0.25f, PadVoice.GAIN to DEEP_PURE_GAIN)
+                } else {
+                    mapOf(PadVoice.TUNE to pureKickHz(harmony), PadVoice.VERSION to 1f)
+                },
+            )
             style.id in HARD_KICK -> PadVoice(
                 PadVoice.KICK_HARD,
                 mapOf(PadVoice.TUNE to tune, PadVoice.DRIVE to if (style.id == "gabber" || style.id == "acidcore") 0.9f else 0.7f),
@@ -115,14 +147,15 @@ object StudioDrums {
      * 2026-12-01, after the before/after MP3s); bd_ada stays in the engine, unused by the styles.
      * Lot KICK-STYLES: deep house, gabber, afrobeats and liquid drum & bass take it louder (their kick lifted
      * the mix 2.3 to 2.8 dB, under 4): the studio, hard or kit kick stayed under their bass and chords.
+     * Lot KICK-1: acid techno and deep house play the pure kick instead ([PURE_KICK]).
      */
     val FREE_KICKS: Map<String, FreeKick> = run {
         val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }
         val sdb = { g: Float -> FreeKick(PadVoice.FREE_SDBKIT, 43f, g) }
         mapOf(
-            "acid_techno" to x0x(0.767f), "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
+            "detroit" to sdb(0.767f), "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
             "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f), "jump_up" to x0x(1f),
-            "deep_house" to x0x(1.35f), "gabber" to x0x(1.3f), "afrobeats" to x0x(1.3f), "liquid_dnb" to x0x(1.4f),
+            "gabber" to x0x(1.3f), "afrobeats" to x0x(1.3f), "liquid_dnb" to x0x(1.4f),
         )
     }
     private const val RETRO_FREE_GAIN = 0.944f

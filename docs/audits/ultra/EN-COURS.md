@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 10 h 5x** : paquet 3 entré (CI 1103 verte à la relance sur 786fc437a ; T4BarPagesInSightTest instable, ligne dans INSTABLES.md). MS-2 et P3 archivés.
+
 > **2026-12-10 10 h 4x** : GUIDE-2 fini 879e17780 (T12-04, T12-05, V26-12 ; GUIDE-1+2 : 13,09 $), gardé jusqu'à la CI du paquet 4. GUIDE-3 ouvert : session_014RxrDNst6HUppUDkvPHTkz, eq/lot-guide-3 (T12-19, T12-18 partie GuidePanel, T12-71, SHARE-1 partage annulé). Paquet 3 : CI 1103 rouge (T4BarPagesInSightTest), relance en cours.
 
 > **2026-12-10 10 h 2x** : tri des kicks de Benjamin rangé (kick-tri/CHOIX.md) ; chantier KICK-3 confié à session_014RxrDJdDBSoC9DydGeNUwU, branche eq/kick-3 depuis eq/kick-1 6272c59d. Fichiers interdits : ceux de SONS-1, MS-3, GUIDE-2.
@@ -211,11 +213,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1103 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 12 périmées
+- 2026-12-10 · paquet 9 : CI 1103 verte ; juge 166 (avant 166) ; captures 12 périmées
   - tête : 786fc437 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1103 : Unit tests (shard 2/6) : rouge
-  - CI 1103 : Build, unit tests, screenshots : rouge
-  - CI 1103 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 12 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

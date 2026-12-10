@@ -584,6 +584,8 @@ class SimpleTracksActions(
     val holdAlone: () -> (() -> Unit) = { {} },
     /** « Supprimer la piste » of a track (its song key), undoable. */
     val delete: (String) -> Unit = {},
+    /** Lot BARRE-1, DIALOG-69: « Renommer » of an instrument's track (its song key, the new name); null: not offered. */
+    val rename: ((String, String) -> Unit)? = null,
 ) {
     companion object {
         /** [com.pocketstudio.app.rhythm.AloneListen.from] of a sound heard alone from « Mes pistes ». */

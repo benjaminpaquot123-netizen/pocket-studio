@@ -307,8 +307,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1118 verte ; juge 166 (avant 166) ; captures 48 périmées
-  - tête : 659118b8 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-10 · paquet 8 : CI 1121 verte ; juge 166 (avant 166) ; captures 48 périmées
+  - tête : 5c111cb6 · entré a94080ba3
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 48 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

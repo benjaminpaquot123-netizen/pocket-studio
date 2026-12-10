@@ -143,7 +143,9 @@ class DrumFeelTest {
         // Benjamin, 2026-12-01, after the before/after MP3s: minimal and jungle keep their studio kick.
         assertTrue("minimal" !in StudioDrums.FREE_KICKS)
         assertTrue("jungle" !in StudioDrums.FREE_KICKS)
-        assertEquals(9, StudioDrums.FREE_KICKS.size)
+        // Lot KICK-3 (K3-2, replaces the count of 9): Benjamin refused detroit's free kick (n°4), detroit plays its studio kick.
+        assertTrue("detroit" !in StudioDrums.FREE_KICKS)
+        assertEquals(8, StudioDrums.FREE_KICKS.size)
         assertEquals(1f, WizardMix.kickTrimDb(style("afrobeats")), 1e-6f)
         assertEquals(0f, WizardMix.kickTrimDb(style("reggaeton")), 1e-6f)
         for ((s, p) in songs) {

@@ -169,7 +169,27 @@ data class LaunchUi(
     val missionsActive: Boolean = false,
     /** Lot 1: false with no project at all (the last one deleted): no « Continuer ». */
     val hasProject: Boolean = true,
+    /** Lot ACCUEIL-1, SEA-76: a tutorial under way, offered as « Reprendre le tuto » with its chapter; null: none. */
+    val tuto: LaunchTuto? = null,
 )
+
+/** A tutorial under way as the home offers it: in [projectId], at [chapter] (from 1) of [chapters], titled [title]. */
+data class LaunchTuto(val projectId: String, val chapter: Int, val chapters: Int, val title: String)
+
+/**
+ * SEA-76: the course to offer on the home among [underWay] (most recent first), the [current] project's first, at
+ * its first chapter with a step left (Pro's listening steps aside, as [com.pocketstudio.app.tuto.TutoResume.finished]).
+ */
+fun launchTuto(underWay: List<com.pocketstudio.app.tuto.TutoResume.UnderWay>, current: String): LaunchTuto? {
+    val u = underWay.firstOrNull { it.projectId == current } ?: underWay.firstOrNull() ?: return null
+    val pr = u.progress
+    val chapters = com.pocketstudio.model.tuto.TutoCourse.of(pr.style)?.chaptersFor(pr.level).orEmpty()
+    val at = chapters.indexOfFirst { c ->
+        c.steps.any { st -> st.id !in pr.done && !(pr.level == com.pocketstudio.model.tuto.TutoLevel.Pro && st.listening) }
+    }
+    if (at < 0) return null
+    return LaunchTuto(u.projectId, at + 1, chapters.size, chapters[at].titleFor(pr.level))
+}
 
 /** [p] as « Continuer » shows it; [info]: its entry in the projects' list (its last save), when read. */
 fun launchUi(p: Project, info: ProjectInfo?, now: Long, simple: Boolean, missionsActive: Boolean): LaunchUi {
@@ -232,7 +252,12 @@ internal fun LaunchChooser(
     // (the global one) is the next song's, not this one's.
     val context = androidx.compose.ui.platform.LocalContext.current
     val projectSimple = com.pocketstudio.app.settings.ProjectModes.of(context, vm.projectId) ?: simple
-    LaunchChoice(true, launchUi(project, list.projects.firstOrNull { it.id == vm.projectId }, now, projectSimple, firstSong).copy(hasProject = hasProject), actions, inline = true)
+    // Lot ACCUEIL-1, SEA-76: a tutorial under way in one of the projects, offered with its chapter.
+    val tuto = androidx.compose.runtime.remember(list.projects, vm.projectId) {
+        val store = com.pocketstudio.app.tuto.PrefsTutoStore(context)
+        launchTuto(com.pocketstudio.app.tuto.TutoResume.underWay(list.projects, store::load), vm.projectId)
+    }
+    LaunchChoice(true, launchUi(project, list.projects.firstOrNull { it.id == vm.projectId }, now, projectSimple, firstSong).copy(hasProject = hasProject, tuto = tuto), actions, inline = true)
 }
 
 /** The choices; nothing in the project changes nor plays until one is made. */
@@ -266,6 +291,11 @@ class LaunchActions(
      * Null: « Nouveau morceau » opened on its demos (see [com.pocketstudio.app.projects.DemoShortcut]).
      */
     val demo: (() -> Unit)? = null,
+    /**
+     * Lot ACCUEIL-1, SEA-76: « Reprendre le tuto », the tutorial under way taken up in its project (its id). Null:
+     * [learn], where the course under way is taken up where it was left.
+     */
+    val resumeTuto: ((String) -> Unit)? = null,
 )
 
 /**
@@ -331,17 +361,17 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
                     // No project left (lot 1): nothing to continue, a new song first.
                     Text(tr("Aucun morceau pour l'instant : commence le premier."), style = MaterialTheme.typography.bodyLarge,
                         color = Neon.TextSecondary, modifier = Modifier.testTag("launch_no_project"))
-                    OtherChoices(actions, hint)
+                    OtherChoices(actions, hint, ui.tuto)
                 } else if (wide) {
                     // Tour 11, G-2: the big card no longer stretches to the cards beside it (its words were centred far
                     // below the screen, an empty card lying down): as tall as its words, on top, beside the first cards.
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Top) {
                         ContinueCard(ui, actions.resume, Modifier.weight(1.15f).heightIn(min = 172.dp).scrollHintItem(hint))
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { OtherChoices(actions, hint) }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { OtherChoices(actions, hint, ui.tuto) }
                     }
                 } else {
                     ContinueCard(ui, actions.resume, Modifier.fillMaxWidth().scrollHintItem(hint))
-                    OtherChoices(actions, hint)
+                    OtherChoices(actions, hint, ui.tuto)
                 }
                 // Lot F07, SEA-28: the demo stays one touch away once a project exists (the first launch's « Écouter une
                 // démo »), a link beside the Guide's so the home keeps its cards. Without its own action: « Nouveau
@@ -414,7 +444,7 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
 
 /** The choices under « Continuer », each one counted by the list's « ↓ n autres » ([hint]). */
 @Composable
-private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.ScrollHintState) {
+private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.ScrollHintState, tuto: LaunchTuto? = null) {
     @Composable fun Counted(card: @Composable () -> Unit) = Box(Modifier.scrollHintItem(hint)) { card() }
     Counted {
         Choice(
@@ -447,6 +477,17 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
             Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"), tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
                 Neon.Cyan, voice, "launch_voice",
+            )
+        }
+    }
+    // Lot ACCUEIL-1, SEA-76: the tutorial under way, by its chapter, beside « J'apprends ».
+    val resume = tuto?.let { t -> actions.resumeTuto?.let { r -> { r(t.projectId) } } ?: actions.learn }
+    if (tuto != null && resume != null) {
+        Counted {
+            Choice(
+                Icons.Filled.School, tr("Reprendre le tuto"),
+                tr("Chapitre %1\$d/%2\$d · %3\$s", tuto.chapter, tuto.chapters, tr(tuto.title)),
+                Neon.Acid, resume, "launch_tuto_resume",
             )
         }
     }

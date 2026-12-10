@@ -106,13 +106,12 @@ class V26GuideAcidCardTest {
         compose.activity.onBackPressedDispatcher.onBackPressed()
         compose.waitForIdle()
         if (!shown("guide_card_status") && shown("guide_bar")) tap("guide_bar")
-        val end = System.currentTimeMillis() + 20_000
-        while (System.currentTimeMillis() < end && cards().let { it.isEmpty() || "guide_card_start.bassline" in it && "guide_card_status" !in it }) {
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
-            compose.waitForIdle()
-        }
-        val cards = cards()
-        assertTrue("the acid step ticked on screen, or the guide moved past it: $cards", "guide_card_status" in cards || cards.none { it == "guide_card_start.bassline" })
-        if ("guide_card_start.bassline" in cards) assertTrue("ticked on its card: $cards", "guide_card_status" in cards)
+        await("the guide moves past the acid step") { cards().isNotEmpty() && "guide_card_start.bassline" !in cards() }
+        // The step done, the guide shows the next one: the acid step is read back from « Où on en est ».
+        tap("guide_where_toggle")
+        if (!shown("guide_item_start.bassline")) tap("guide_stage_-1")
+        tap("guide_item_start.bassline")
+        await("the acid step again") { "guide_card_start.bassline" in cards() }
+        assertTrue("the acid step ticked on screen: ${cards()}", "guide_card_status" in cards())
     }
 }

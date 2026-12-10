@@ -93,6 +93,6 @@ class RecetteSea72Test {
         val avant = "simple;choix;tap=launch_new;tap=start_empty;tapsi=guide_bar;vu=guide_card_start.bassline@3000;" +
             "pasvu=guide_card_status;tap=guide_open_acid;vu=acid_generate@3000;retour"
         val feu = jouer(avant)
-        assertTrue("the old recipe should fail on an empty song: $feu", feu.startsWith("rouge") || feu.startsWith("gris"))
+        assertTrue("the old recipe should fail on an empty song: $feu", feu.startsWith("rouge"))
     }
 }

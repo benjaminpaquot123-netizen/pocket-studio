@@ -385,7 +385,8 @@ class GuideViewModel(
             // (« share.remix »): both tick with it, so « Tout est fait » can come once every card is settled.
             val cards = if (cardId == SHARE_READY) listOf(cardId to optionId, READY to "", SHARE_REMIX to "keep") else listOf(cardId to optionId)
             cards.fold(p) { q, (id, option) ->
-                if (q.guide.statusOf(id).settled) q
+                // A card put off (« Plus tard ») stays put off: the share only answers cards still open.
+                if (q.guide.statusOf(id).let { it.settled || id != cardId && it == GuideStatus.LATER }) q
                 else q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
             }
         }

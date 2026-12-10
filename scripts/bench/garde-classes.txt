@@ -19,3 +19,5 @@ com.pocketstudio.app.remix.CutLeftThumbD2Test
 com.pocketstudio.app.AppContractsTest
 com.pocketstudio.app.nav.Tour6GuideCoversTest
 com.pocketstudio.app.remix.CutF20bThumbTest
+com.pocketstudio.app.tuto.Tour6TutoFlechesRollTest
+com.pocketstudio.app.tuto.T4GhostLongPressMenuTest

@@ -2909,7 +2909,12 @@ fun AppRoot() {
                 // Tour 5, chantier 4 (G6): a wide but short screen (the Tab A11 upright at 130 %) folds the Guide's line into a
                 // pill at the thumb's bar's end: its 48 dp go to the page (the second row of steps above the fold).
                 val guideConfig = LocalConfiguration.current
-                val guideInThumb = thumbBarUp && guideConfig.screenHeightDp < GUIDE_PILL_BELOW_DP && guideConfig.screenWidthDp >= GUIDE_PILL_FROM_WIDTH_DP
+                // Tour 12, T12-18 (fr, it, nl, 130 %: the pads' last row cut by the Guide's bar, the notes' grid under it): on a
+                // phone the pads' page and the notes' grid take the screen's height, so the folded Guide is the pill there too.
+                val pageTakesGuideLine = guideConfig.smallestScreenWidthDp < 600 &&
+                    ((simple && tab == AppTab.Rythme) || (tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown))
+                val guideInThumb = thumbBarUp && (pageTakesGuideLine ||
+                    (guideConfig.screenHeightDp < GUIDE_PILL_BELOW_DP && guideConfig.screenWidthDp >= GUIDE_PILL_FROM_WIDTH_DP))
                 val guidePill = guideShown && !guideSide && !guideOpen && guideInThumb
                 if (guideShown && !guideSide && !guidePill) {
                     val guideUi by guideVm.ui.collectAsStateWithLifecycle()

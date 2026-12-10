@@ -151,7 +151,7 @@ class Tour9TutoSweepValidationTest {
                         if (o.before != null && added.size in 1 until n) r("finition", "montre-moi-court", "« Montre-moi » pose ${added.size} sur $n demandés et l'étape est cochée : « $text »")
                     }
                     // Velocity spoken of, not checked.
-                    val sev = TutoSweepNuance.severity(text, later.any { it.check.startsWith("velocity") })
+                    val sev = TutoSweepNuance.severity(text, later.any { it.check.startsWith("velocity") }, "$style/${s.id}")
                     if (o.before != null && sev != null) {
                         fun plain(c: Change) = velocityOf(c.old) ?: if (c.new is Hit) 1f else 0.85f
                         val moved = changes.filter { it.new != null && velocityOf(it.new) != plain(it) }
@@ -183,8 +183,8 @@ internal object TutoSweepNuance {
     /** Words putting the nuance off to a later step (BAL7-04, deep_house « fort ou doux, ce sera juste après »). */
     private val laterRe = Regex("""juste après|plus tard|à l'étape suivante""", RegexOption.IGNORE_CASE)
 
-    /** [laterVelocity]: a later step of the course checks the velocities. */
-    fun severity(text: String, laterVelocity: Boolean): String? = when {
+    /** [laterVelocity]: a later step of the course checks the velocities; [step]: « style/stepId ». */
+    fun severity(text: String, laterVelocity: Boolean, step: String = ""): String? = when {
         !velocityRe.containsMatchIn(text) -> null
         laterVelocity && laterRe.containsMatchIn(text) -> null
         laterVelocity -> "finition"

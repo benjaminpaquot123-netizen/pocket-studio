@@ -74,11 +74,11 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
         if (centerOf("mode_card_simple") != null) tap("mode_card_simple")
         for (t in listOf("wizard_family_Techno", "wizard_style_techno", "wizard_style_choose_techno", "wizard_create_now")) {
             if (t == "wizard_create_now" && slow) busy(4_000)
-            if (reachTag(t) != null) tap(t)
+            if (reachTag(t) != null) tap(t) else assertTrue("the wizard's « $t » never came\n" + screenLines().joinToString("\n"), t != "wizard_create_now")
         }
         // The song's ⋮ shows under the wizard while it still makes the song; touched then, the song, once made, comes
         // on its own page over Plus (CI 1108). The song made first: the wizard gone.
-        waitFor("the song's tabs") { centerOf("thumb_more") != null && centerOf("wizard_create_now") == null }
+        waitFor("the song's tabs") { centerOf("thumb_more") != null && nodes { it == "wizard" }.isEmpty() }
     }
 
     private fun plus(lang: Lang, font: Int, device: String, layout: String) {
@@ -120,10 +120,13 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
     @Test fun theSongIsMadeBeforeItsMoreIsTouched() {
         try {
             openSong(Lang.DE, 130, "phone360", slow = true)
-            assertNull("the wizard still makes the song: ⋮ touched now, its page comes over Plus\n" + screenLines().joinToString("\n"), centerOf("wizard_create_now"))
+            assertNull("the wizard still makes the song: ⋮ touched now, its page comes over Plus\n" + screenLines().joinToString("\n"), centerOf("wizard"))
         } finally {
             // The busy threads done before the next test (its pristine check counts them).
             kotlinx.coroutines.runBlocking { busyJobs.forEach { it.join() } }
+            // And the app's work they held back done too (saving the song…), not left to the next test's start.
+            val until = System.currentTimeMillis() + 15_000
+            while (System.currentTimeMillis() < until && (com.pocketstudio.app.human.BenchPristine.queuedWork() > 0 || com.pocketstudio.app.human.BenchPristine.appThreads().isNotEmpty())) act("attends 0.5")
         }
     }
 

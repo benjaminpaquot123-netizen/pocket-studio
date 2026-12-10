@@ -1,4 +1,4 @@
-BenStudio Test v26 : on ne refait pas ce qui marche. Karadoc : « On tombe sur le fric, comme ça, du premier coup ! On s'est même pas fait un cor au pied ! »
-- Les 5 contrôles réussis en v25 sont rangés.
-- Il en reste 129, dont 107 joués par le robot.
-- Les 7 ratés de la v25 sont toujours là, pour revoir s'ils passent.
+BenStudio Test v28 : le moteur parle enfin. Guenièvre : « Je rêve ou je vous ai cloué le bec ? »
+- « Moteur seul » arrive maintenant dans le rapport, en haut, avec un verdict clair.
+- Nouveau bouton « Moteur seul long » : 24 minutes d'écoute sans l'écran.
+- À la fin, l'écran te dit quoi faire : Générer le rapport, puis l'envoyer.

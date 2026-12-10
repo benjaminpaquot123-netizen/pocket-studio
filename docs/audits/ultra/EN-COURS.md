@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-10 ~21 h 55 : paquet 8 ENTRÉ (CI 1121 verte sur 5c111cb6c ; juge 166/166 ; 48 captures périmées, avertissement comme les paquets d'avant) : COQUILLE-2, BANC-INST-4, BARRE-1 archivés. ECOUTE-V29 : cause MS29-01 = sons de remplacement de Moteur seul (moteur sain), MP3 envoyés à Benjamin ; fiche réécrite (correction MS29-01/04/06, même discussion). Suivant : paquet 9 (COQUILLE-4 8b180430 + BANC-INST-5 4426566c).
+
 - 2026-12-10 ~21 h 35 : BALAYAGE-P7 fini b56fb2329 (docs seuls, fusionné 599d91346), 3,27 $, archivé : 0 bloqué, 3 graves = faux positifs connus (velocite-non-verifiee), 36 gênes ; lots TUTO-NUANCE (BAL7-01..06), TUTO-REPRISE+TEXTE (BAL7-07..15) en file. Paquet 8 : pré-vol vert, CI lancée sur eq/paquet-8 5c111cb6c. Ouvert : ECOUTE-V29 (MS29-01, eq/ecoute-v29, Techno/Pop au banc, MP3 en page privée).
 
 - 2026-12-10 ~21 h 20 : TRI-V29 session_014RxrDL9LBqwtzkFDdj4oVj fini b5a7a0efe (eq/tri-moteur-seul-v29, non fusionnée comme v28), 1,08 $, archivée. Verdict MS29-01..06 : kick v1 présent, 0 coupure/NaN/trou, acid techno OK, techno idem, pop 92→106 %, AAudio partagé (MS29-03), étiquette « v26 » (MS29-04). File : MS29-01 écoute Techno/Pop au banc + avant-après, MS29-03, MS29-04. Coûts archivés : SYNTH-1 12,34 $, BANC-INST-2 8,80 $, BANC-INST-3 4,86 $.

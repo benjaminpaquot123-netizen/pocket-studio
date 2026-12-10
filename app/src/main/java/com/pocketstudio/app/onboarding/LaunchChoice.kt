@@ -486,7 +486,7 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
         Counted {
             Choice(
                 Icons.Filled.School, tr("Reprendre le tuto"),
-                tr("Chapitre %1\$d/%2\$d · %3\$s", tuto.chapter, tuto.chapters, tr(tuto.title)),
+                tr("Chapitre %1\$d/%2\$d · %3\$s", tuto.chapter, tuto.chapters, com.pocketstudio.app.tuto.tutoText(tuto.title)),
                 Neon.Acid, resume, "launch_tuto_resume",
             )
         }

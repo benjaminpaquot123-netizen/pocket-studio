@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 14 h 1x** : Benjamin : « c'était mieux avant » → KICK-4 abandonné (eq/kick-4 jamais fusionné), discussion archivée, sort du paquet 7. Restes KICK-4 (filtre sel_hard, budget InstallSample, compensation WizardMix) retirés de la file. Règle : aucun kick validé retouché sans page avant-après validée.
+
 > **2026-12-10 14 h 0x** : CI 1108 (paquet 5, e4c39efc) rouge sur un seul test : Tour8PlusRowsFitTest#german130 (« the Plus page never came », 72 s) ; relance des jobs rouges lancée ; classe ajoutée à garde-classes.txt.
 
 > **2026-12-10 13 h 45** : KICK-4 fini 46bc5aa9 (eq/kick-4, 10,15 $) : K4-1, K4-2, K4-4 faits ; K4-3 partiel (sel_hard : filtre de pad, hors liste) ; banc kick-dry 75 propres / 2 suspects (808_33, sel_hard). Restes en file : filtre de pad sel_hard ; InstallSample hors budget du temps (Engine.cpp) ; compensation WizardMix (kicks 2,6 à 3,2 dB plus bas dans les morceaux). Entre dans le paquet 7 (base eq/paquet-5 9be25dcd). Discussion gardée jusqu'à son paquet.

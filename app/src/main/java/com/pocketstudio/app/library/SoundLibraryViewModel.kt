@@ -233,9 +233,13 @@ internal fun soundCategoriesOf(role: Role, style: StarterWizard.Style?, installe
     // Lot KICK-3 (K3-1): the 808's pad (« Kick 2 » of a style with an 808) is never offered as a kick.
     val voices = (listOfNotNull(voice) + role.builtIn).distinct().filter { role != Role.Kick || !KickChoices.kitVoiceIs808(styleId, it) }
     val kit = SoundCategory(KIT_CATEGORY, tr("Sons intégrés"), voices.map { SoundOption(SoundRef.Kit(it), DrumKitInfo.names[it]) })
+    // Lot KICK-3 (K3-1, K3-2): the library keeps every pack kick, but an 808 or a kick Benjamin refused for this
+    // style is never the one the style suggests: they come after the others, in their shelf and among the shelves.
+    fun aside(packId: String, sound: PackSound) =
+        role == Role.Kick && (KickChoices.is808(sound) || KickChoices.refused(styleId, packId, sound.file))
+    fun SoundCategory.aside() = options.all { val r = it.ref; r is SoundRef.Pack && aside(r.packId, r.sound) }
     val packs = installed.mapNotNull { m ->
-        // Lot KICK-3 (K3-1, K3-2): no 808, and none of the kicks Benjamin refused for this style.
-        val sounds = m.ofKind(role.packKind).filter { role != Role.Kick || (!KickChoices.is808(it) && !KickChoices.refused(styleId, m.id, it.file)) }
+        val sounds = m.ofKind(role.packKind).sortedBy { aside(m.id, it) }
         if (sounds.isEmpty()) null
         else SoundCategory(PACK_PREFIX + m.id, "$label · ${m.name}", sounds.map { SoundOption(SoundRef.Pack(m.id, it), "${it.name} · ${m.name}") })
     }
@@ -248,14 +252,15 @@ internal fun soundCategoriesOf(role: Role, style: StarterWizard.Style?, installe
         // A named file of another kind (a loop named for the hat): its pack offers nothing for this line, the usual order then.
         val pack = packs.firstOrNull { it.id == PACK_PREFIX + named.packId }
         val chosen = pack?.options?.firstOrNull { (it.ref as SoundRef.Pack).sound == named.sound }
-        if (pack != null && chosen != null) return listOf(pack.copy(options = listOf(chosen) + (pack.options - chosen))) + listOf(kit) + (packs - pack)
+        if (pack != null && chosen != null) return (listOf(pack.copy(options = listOf(chosen) + (pack.options - chosen))) + listOf(kit) + (packs - pack)).sortedBy { it.aside() }
     }
     val first = packs.filter { it.id == PACK_PREFIX + machine }
     val own = packs.filter { it.id == PACK_PREFIX + styleId } - first.toSet()
     // A line that asks for its own kit voice (the afro house shaker, the congas) keeps it even with
     // the style's pack downloaded: the pack's hats would not be the sound the style announces.
-    if (voice != null || tuto == KickChoices.STUDIO) return listOf(kit) + first + own + (packs - own.toSet() - first.toSet())
-    return first + own + kit + (packs - own.toSet() - first.toSet())
+    val ordered = if (voice != null || tuto == KickChoices.STUDIO) listOf(kit) + first + own + (packs - own.toSet() - first.toSet())
+    else first + own + kit + (packs - own.toSet() - first.toSet())
+    return ordered.sortedBy { it.aside() }
 }
 
 /** Every category of a kind of sound for the library: the built-in kit's voices when the kit has that kind, then each pack. */

@@ -4,8 +4,9 @@ package com.pocketstudio.model
  * Lot KICK-3: Benjamin's sort of the kicks, style by style (docs/audits/ultra/kick-tri/CHOIX.md, the numbers of
  * the « Kicks par style » page). It decides three things:
  * - the kick each style's tutorial (and a new project's pad) starts on ([tuto]);
- * - the kicks never offered for a style ([refused]);
- * - no 808 is ever offered as a kick ([is808], [KIT_808_VOICE]): the 808 stays on its own line.
+ * - the kicks never suggested for a style ([refused]): the library keeps them, after the others;
+ * - no 808 is ever a tutorial or suggested kick ([is808]): pack 808s stay in the library, after the others, and the
+ *   808 the app makes for a style ([KIT_808_VOICE]) is never on a kick shelf; the 808 stays on its own line.
  */
 object KickChoices {
     /** The style's studio kick (the built-in kit's kick, shaped for the style). */
@@ -61,7 +62,7 @@ object KickChoices {
         "pop" to "pop:kick_02.flac",
     )
 
-    /** The pack kicks Benjamin refused for a style ("pack:file"): never offered there. */
+    /** The pack kicks Benjamin refused for a style ("pack:file"): never suggested there. */
     val REFUSED: Map<String, Set<String>> = mapOf(
         "acidcore" to setOf("gabber:kick_02.flac"),
         "reggaeton" to setOf("reggaeton:kick_01.flac"),
@@ -75,6 +76,6 @@ object KickChoices {
     fun refused(styleId: String?, packId: String, file: String): Boolean =
         styleId != null && REFUSED[styleId]?.contains("$packId:$file") == true
 
-    /** True for an 808 sound (its kind, or « 808 » in its file name): never offered as a kick. */
+    /** True for an 808 sound (its kind, or « 808 » in its file name): never a suggested kick. */
     fun is808(sound: PackSound): Boolean = sound.kind == "808" || "808" in sound.file.lowercase()
 }

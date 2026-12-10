@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 13 h 4x** : SYNTH-1 ouvert (session_014RxrDKtsHhnevjszDZBPDn, eq/lot-synth-1 depuis eq/lot-guide-4 : SynthScreen.kt, PianoRoll.kt ; T12-18 reste, T12-31, T12-32, T12-33, T12-73). Paquet 6 : MS-4 + GUIDE-4 → SYNTH-1. Au travail : KICK-4, SYNTH-1.
+
 > **2026-12-10 13 h 4x** : KICK-3b fini e4c39efc (choix de Benjamin gardé : le kick tuto techno reste « Kick studio », hors du kit ; phrases des deux tests réécrites, anciens tests cités ; garde transverse, project-model, garde-classes verts). eq/paquet-5 avancé à e4c39efc, CI paquet 5 relancée. Au travail : KICK-4.
 
 > **2026-12-10 13 h 20** : GUIDE-4 fini b232e18f2 (eq/lot-guide-4 : SHARE-1, INST-1 20/20, T12-18 pads, T12-19 qui remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits* ; garde transverse et self-test verts), gardé jusqu'au paquet 6 (MS-4 f1229919 + GUIDE-4, après l'entrée du paquet 5). Reste T12-18 « grille des notes à 130 % » : rollHeight dans SynthScreen.kt → lot SYNTH-1 en file (discussion neuve). Mineur : mixShared oublié à la rotation. Au travail : KICK-4, KICK-3b.

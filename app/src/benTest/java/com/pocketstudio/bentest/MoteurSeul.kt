@@ -96,8 +96,8 @@ object MoteurSeul {
         val crete: Float, val nonFini: Boolean, val latenceMs: Double?, val trous: Int?, val secondes: Double,
     ) {
         val feuCoupures get() = Feux.decrochages(xruns)
-        val feuPireBloc get() = Feux.pireBloc(pireBloc)
-        val feuCharge get() = Feux.pireBloc(charge)
+        val feuPireBloc get() = Feux.blocVrai(pireBloc)
+        val feuCharge get() = Feux.blocVrai(charge)
         val feuCrete get() = if (crete <= 1f) Feu.VERT else if (crete <= 1.122f) Feu.ORANGE else Feu.ROUGE
         val feuNonFini get() = if (nonFini) Feu.ROUGE else Feu.VERT
         val feuLatence get() = latenceMs?.let { Feux.latence(it) } ?: Feu.GRIS

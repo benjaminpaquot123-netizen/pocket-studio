@@ -461,6 +461,12 @@ public:
     // starts over the first one's frames (a callback started late). See CallbackLoad.
     float takeWorstBlock() { return load_.takeWorstBlock(); }
     float takeWorstGap() { return load_.takeWorstGap(); }
+    // The robot's probes (lot sondes, see CallbackLoad): cumulative time-share bins, and since the last
+    // take the worst block with its thread CPU time (measured only once setCpuProbe(true): two
+    // clock_gettime per callback) and the numFrames range. Any thread, one reader for the take.
+    uint64_t loadBin(int i) const { return load_.bin(i); }
+    CallbackLoad::Probe takeProbe() { return load_.takeProbe(); }
+    void setCpuProbe(bool on) { cpuProbe_.store(on, std::memory_order_relaxed); }
     // The audio track whose microphone is sent back (SetMonitor), -1 none: cut again by prepare()
     // when the output reopens. Any thread.
     int monitorTrack() const { return monitorHeard_.load(std::memory_order_relaxed); }
@@ -927,6 +933,7 @@ private:
     std::atomic<bool> playing_{false};
     std::atomic<bool> nonFinite_{false};
     std::atomic<uint64_t> callbacks_{0};
+    std::atomic<bool> cpuProbe_{false};
     CallbackLoad load_;  // written by the audio thread at the end of each callback
     std::atomic<uint64_t> frames_{0};
     std::atomic<float> peak_{0.0f};

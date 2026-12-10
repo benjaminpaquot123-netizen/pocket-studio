@@ -77,10 +77,15 @@ class ToutTesterTest {
 
     // --- The lights ---------------------------------------------------------------------------------
 
+    /** Lot R2-bis: the dead 50/80 % worst-block light is gone (blocVrai, 70/150 %, is the one the robot reads). */
+    @Test
+    fun theDeadWorstBlockLightIsGone() {
+        assertTrue(Feux::class.java.declaredMethods.none { it.name == "pireBloc" })
+    }
+
     @Test
     fun theLightsFollowThePlansThresholds() {
         assertEquals(listOf(Feu.VERT, Feu.ORANGE, Feu.ORANGE, Feu.ROUGE), listOf(0, 1, 2, 3).map(Feux::decrochages))
-        assertEquals(listOf(Feu.VERT, Feu.ORANGE, Feu.ORANGE, Feu.ROUGE), listOf(0.49f, 0.5f, 0.8f, 0.81f).map(Feux::pireBloc))
         assertEquals(listOf(Feu.VERT, Feu.ORANGE, Feu.ROUGE), listOf(44.5, 70.0, 70.1).map(Feux::latence))
         assertEquals(listOf(Feu.VERT, Feu.ORANGE, Feu.ORANGE, Feu.ROUGE), listOf(0.049, 0.05, 0.15, 0.16).map(Feux::imagesLentes))
         assertEquals(Feu.VERT, Feux.export(true, 0.05, -1.2, 7.0, 9.0).first)

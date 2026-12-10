@@ -743,7 +743,7 @@ void testKitV3CpuBudget() {
     }
     std::printf("  full kit v3 with studio voices and rolls: %.1f %% of real time on this machine\n", load * 100.0);
 #if !defined(__SANITIZE_ADDRESS__)
-    CHECK_TIMING(load < 0.10);
+    CHECK_COST(load, 0.056263);  // was < 0.10 timed
 #endif
     CHECK(allFinite(out));
     CHECK(!engine.hasNonFinite());

@@ -543,6 +543,20 @@ object NativeEngine {
      */
     external fun healthMeters(out: FloatArray)
 
+    /**
+     * The bentest robot's probes (lot sondes; its one reader, at most 4 times a second): writes into
+     * [out] (size [PROBES]) the six cumulative callback time-share bins (< 25, < 50, < 70, < 100,
+     * < 150, >= 150 %; a read zeroes nothing), then, since the last call, the worst block, its thread
+     * CPU share (-1: not measured, see [setCpuProbe]), the smallest and largest numFrames (0: none).
+     */
+    external fun callbackProbes(out: DoubleArray)
+
+    /** Measures each callback's thread CPU time (two clock reads a callback): the bentest robot only. */
+    external fun setCpuProbe(on: Boolean)
+
+    /** Size of [callbackProbes]'s array. */
+    const val PROBES = 10
+
     /** Plays a pad right now (live). */
     fun triggerPad(lane: Int, velocity: Float) = post(CMD_TRIGGER_PAD, velocity, lane)
 
@@ -1294,6 +1308,11 @@ data class StreamInfo(
     val nonFinite: Boolean = false,
     /** Times the output stream was reopened after Android closed it (headphones, Bluetooth, reroute). */
     val restarts: Int = 0,
+    /** The buffer set when the output opened and the largest seen since (the underrun tuning grows it). */
+    val startBufferSize: Int = 0,
+    val maxBufferSize: Int = 0,
+    /** The output device's id (0: unknown). */
+    val deviceId: Int = 0,
 ) {
     companion object {
         fun fromArray(v: DoubleArray) = StreamInfo(
@@ -1312,6 +1331,9 @@ data class StreamInfo(
             peak = v[12].toFloat(),
             nonFinite = v[13] > 0.5,
             restarts = v.getOrElse(14) { 0.0 }.toInt(),
+            startBufferSize = v.getOrElse(15) { 0.0 }.toInt(),
+            maxBufferSize = v.getOrElse(16) { 0.0 }.toInt(),
+            deviceId = v.getOrElse(17) { 0.0 }.toInt(),
         )
     }
 }

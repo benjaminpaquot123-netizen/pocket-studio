@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 01 h 5x** : paquet 2 ENTRÉ (CI 1102 verte sur 8d71aa75d ; 12 captures périmées, avertissement). Pré-vol P2 vert (550 + 1527 + 89 + 458 tests, compilations). Coûts : R2-bis 4,20 $, sondes 8,88 $, K4 11,72 $, P2 3,09 $ ; archivés. Aucune discussion ouverte : file du chef vide jusqu'au go v27 de Benjamin.
+
 > **2026-12-10 00 h 1x** : K4 FINI 7035e458 (17 tests chronométrés au compteur, 20/20 sous charge, 808 tient à 1,802, déterminisme bit à bit ; coût 10,80 $). Paquet 2 assemblé par le chef : eq/paquet-2 8d71aa75d = K4 + sondes 45c0a165 + intégration cacaaaa9 (r2bis déjà dans K4). Pré-vol confié à P2 session_014RxrDLFTJ9XLkKUFqFDvNw ; CI après son « fini ».
 
 > **2026-12-09 23 h 3x** : paquet 1 ENTRÉ (CI 1101 verte sur dcb3ecf60 ; 13 captures périmées, avertissement, paquet sans écran) : R2 (9,89 $), Moteur seul (13,82 $), K3 (4,41 $), P1 (1,58 $), archivés ; « tenté ». Au travail : K4 (tête du paquet 2 = r2bis + sondes 45c0a165 + K4). Sondes fini, archivée à l'entrée du paquet 2.

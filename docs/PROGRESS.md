@@ -5,6 +5,7 @@ REPRISE 2026-12-07 (Benjamin : « Reprise total »). 2026-12-08 10 h 05 : paquet
 Audit de reprise (2026-12-06 soir) : `docs/audits/ultra/AUDIT-REPRISE-2026-12-06.md`. À lire avant d'ouvrir L31-CI : L31-CI élargi (test de vitesse moteur, shards), pré-vol « textes » dans chaque fiche, lot AppRoot tôt, fichiers chauds regroupés en vague 2, pas de vague 3 hors textes.
 Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèle ». Avant d'ouvrir : L31-CI élargi seul, puis un lot de tri qui redécoupe FILE-PRIORITE.md en dix couloirs de fichiers (section 8 de l'audit) ; mettre « dix » dans CLAUDE.md à la place de « trois ».
 
+- 2026-12-10 01 h 5x : paquet 2 (r2bis, sondes, K4) entré (CI 1102 verte). Prochaine étape : demander à Benjamin le go de la BenStudio Test v27 (rien sans lui), puis le chantier du kick.
 - 2026-12-09 23 h 3x : paquet 1 (R2, Moteur seul, K3) entré (CI 1101 verte). Prochaine étape : K4 fini, pré-vol puis CI du paquet 2 (r2bis + sondes + K4), entrée ; ensuite v27 seulement sur le go de Benjamin, puis le chantier du kick.
 - 2026-12-09 17 h 45 : paquet v26 (v25 + lot R) entré (CI 1099 verte à la relance). Prochaine étape : CI complète sur la tête de l'intégration, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).
 - 2026-12-09 17 h 0x : paquet v25 entré (CI 1098 verte). Prochaine étape : CI du paquet v26 (v25 + lot R), entrée, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).

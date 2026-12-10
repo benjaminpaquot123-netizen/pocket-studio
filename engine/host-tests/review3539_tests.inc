@@ -60,7 +60,7 @@ void testClearZonesIsCheap() {
         m.collectGarbage();
     }
     std::printf("  ClearZones over 512 zones: %.1f us\n", best * 1e6);
-    CHECK_TIMING(best < 50e-6);
+    CHECK_COST(best, 1.912e-06);  // was < 50 us timed
     if (shared->release()) delete shared;
 }
 
@@ -234,7 +234,7 @@ void testEightMultizoneTracks() {
     std::printf("  eight multizone tracks, %d stereo voices: %.2f %% of real time (budget 20 %%), rms at the end %.3f\n",
                 voices, 100.0 * load, rms(left, 0, left.size()));
     CHECK(rms(left, 0, left.size()) > 0.05);  // still all playing
-    CHECK_TIMING(load < 0.20 * kSlowBuild);
+    CHECK_COST(load, 0.122235);  // was < 0.20 timed
     // The engine's zones hold the last references (freed with it).
     for (auto* r : recordings) {
         if (r->release()) delete r;

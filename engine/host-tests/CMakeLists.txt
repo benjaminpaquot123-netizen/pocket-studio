@@ -92,6 +92,21 @@ if(NOT CMAKE_CXX_FLAGS MATCHES "-fsanitize=")
     target_link_options(cost_count PRIVATE -Wl,--wrap=_ZNSt6chrono3_V212steady_clock3nowEv)
     add_test(NAME cost_count COMMAND cost_count)
     add_custom_command(TARGET cost_count POST_BUILD COMMAND cost_count VERBATIM)
+    # Lot K4 (2026-12-09): engine_tests' timed checks judged on the counted clock (counted_clock.cpp).
+    # The test file goes in a library linked after the counted objects, so that the counted copies of
+    # the inline functions are kept; its main is pulled from the library.
+    add_library(engine_tests_counted_main STATIC counted_clock.cpp)
+    target_link_libraries(engine_tests_counted_main PRIVATE ps_core)
+    target_compile_options(engine_tests_counted_main PRIVATE -Wall -Wextra -Werror)
+    target_compile_definitions(engine_tests_counted_main PRIVATE
+        PS_REFERENCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/reference"
+        PS_SAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../app/src/test/resources/real-projects/brouillon-jumpup/samples"
+        PS_OUTPUT_DIR="${CMAKE_CURRENT_BINARY_DIR}/renders")
+    add_executable(engine_tests_counted $<TARGET_OBJECTS:ps_core_counted>)
+    set_target_properties(engine_tests_counted PROPERTIES LINKER_LANGUAGE CXX)
+    target_link_libraries(engine_tests_counted PRIVATE engine_tests_counted_main ps_core)
+    target_link_options(engine_tests_counted PRIVATE -Wl,--wrap=_ZNSt6chrono3_V212steady_clock3nowEv)
+    add_test(NAME engine_tests_counted COMMAND engine_tests_counted)
     add_executable(moteur_v21_loadburst $<TARGET_OBJECTS:ps_core_counted> moteur_v21_loadburst.cpp)
     target_compile_definitions(moteur_v21_loadburst PRIVATE PS_COUNTED_CLOCK=1)
     # The engine's steady_clock::now() reads the counted work (moteur_v21_loadburst.cpp).
@@ -103,3 +118,10 @@ target_link_libraries(moteur_v21_loadburst PRIVATE ps_core)
 target_compile_options(moteur_v21_loadburst PRIVATE -Wall -Wextra -Werror -O2)
 add_test(NAME moteur_v21_loadburst COMMAND moteur_v21_loadburst)
 add_custom_command(TARGET moteur_v21_loadburst POST_BUILD COMMAND moteur_v21_loadburst VERBATIM)
+
+# Lot sondes (2026-12-09): the callback's probes (time-share bins, frames range, CPU time), run after build.
+add_executable(callback_probes callback_probes.cpp)
+target_link_libraries(callback_probes PRIVATE ps_core)
+target_compile_options(callback_probes PRIVATE -Wall -Wextra -Werror -O2)
+add_test(NAME callback_probes COMMAND callback_probes)
+add_custom_command(TARGET callback_probes POST_BUILD COMMAND callback_probes VERBATIM)

@@ -111,6 +111,7 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
     const int bursts = OutputOpenPolicy::burstsAtOpen(tunedBursts_, bufferBursts_, latencyTest);
     if (!latencyTest) tunedBursts_ = bursts;
     output_->setBufferSizeInFrames(output_->getFramesPerBurst() * bursts);
+    startBuffer_ = maxBuffer_ = output_->getBufferSizeInFrames();
     output_->setPerformanceHintEnabled(true);
     outputOpenedMs_ = steadyNowMs();
     LOGI("output: rate=%d burst=%d buffer=%d api=%s sharing=%s mmap=%d attempts=%d", output_->getSampleRate(),
@@ -616,6 +617,10 @@ StreamInfo AudioHost::info() {
         }
     }
     tunedXruns_ = lastXruns_;
+    maxBuffer_ = std::max(maxBuffer_, info.bufferSize);
+    info.startBufferSize = startBuffer_;
+    info.maxBufferSize = maxBuffer_;
+    info.deviceId = output_->getDeviceId();
     auto latency = output_->calculateLatencyMillis();
     info.outputLatencyMs = latency ? latency.value() : -1.0;
     std::lock_guard<std::mutex> last(infoLock_);

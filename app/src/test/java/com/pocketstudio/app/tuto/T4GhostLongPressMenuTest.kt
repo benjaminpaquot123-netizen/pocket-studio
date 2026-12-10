@@ -57,7 +57,7 @@ class T4GhostLongPressMenuTest {
 
     private fun settle(times: Int = 30) = repeat(times) { idle(100); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
 
-    private fun ghost(level: TutoLevel, simple: Boolean) {
+    private fun ghost(level: TutoLevel, simple: Boolean, lateLook: Boolean = false) {
         val target = TutoTarget.of("techno")!!
         h.start(simple = simple, build = {
             session.edit { target.blank() }
@@ -79,12 +79,18 @@ class T4GhostLongPressMenuTest {
         assertTrue("no hit put", h.vm.project.value.drums.lanes[lane].hits[ghost] != null)
         // The menu is there at once, and still there once the tutorial has seen the hit (seconds later).
         assertTrue("the force menu did not open on the first long press", has("roll_menu"))
+        // Probe (BANC-INST-5): the tutorial's look runs on a real thread; on a busy runner the test's clock ran past the
+        // sheet's window before that look's tick came back.
+        if (lateLook) { idle(2_000); Thread.sleep(1_000) }
         settle(40)
         assertTrue("the force menu closed by itself after the first long press (step ${TutoHints.ticked} ticks)", has("roll_menu"))
     }
 
     @Test
     fun ghostMenuOpensFirstTimePro() = ghost(TutoLevel.Pro, simple = false)
+
+    @Test
+    fun probeLateLook() = ghost(TutoLevel.values().first(), simple = false, lateLook = true)
 
     @Test
     fun ghostMenuOpensFirstTimeBeginner() = ghost(TutoLevel.values().first(), simple = false)

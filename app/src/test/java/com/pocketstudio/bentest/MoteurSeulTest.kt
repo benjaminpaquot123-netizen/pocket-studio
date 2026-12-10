@@ -223,6 +223,29 @@ class MoteurSeulTest {
     }
 
     @Test
+    fun ms29_06_theHeaderNamesEachColumnOfTheLinesWithNoDuplicate() {
+        val r = MoteurSeul.Resultat("techno", 10, 0, 0.1f, 0.05f, 0.5f, false, null, null, 40.0, long = true, total = 12, mode = "exclusif")
+        val noms = MoteurSeul.Resultat.ENTETE.removePrefix("# ").split("\t")
+        assertEquals(r.ligne("2026-12-10 10:00", "v").split("\t").size, noms.size)
+        assertEquals(noms.size, noms.toSet().size)
+        // A report started by an older version keeps its lines but gets the header of today's columns.
+        val rapport = tmp.root.resolve("ancien.tsv")
+        rapport.writeText("# date\tversion\tsong\nancienne\tligne\n")
+        passer(Faux(), rapport, "v29", secondes = 2)
+        val lignes = rapport.readLines()
+        assertEquals(MoteurSeul.Resultat.ENTETE, lignes[0])
+        assertEquals("ancienne\tligne", lignes[1])
+        assertEquals(1, lignes.count { it.startsWith("#") })
+    }
+
+    @Test
+    fun ms29_04_theReportSaysTheAppVersionName() {
+        assertEquals("0.9.129 abc1234", MoteurSeul.version("0.9.129", "abc1234def"))
+        assertEquals("0.9.129", MoteurSeul.version("0.9.129", ""))
+        assertEquals("?", MoteurSeul.version(null, ""))
+    }
+
+    @Test
     fun whilePlayingTheScreenSaysWhichSongAndHasNoBackButton() {
         val e = MoteurSeul.Etat(visible = true, enCours = true, morceau = "pop", numero = 3, total = 3, version = "v26")
         compose.setContent { MoteurSeulEcran(e) {} }

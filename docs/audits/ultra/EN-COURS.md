@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 15 h 05** : CI 1109 (intégration b2213afe) verte à la relance : CutLeftThumbD2Test#d3a instable (INSTABLES, garde-classes). P6 archivé (1,46 $), CI 1110 du paquet 6 en cours. BANC-INST-3 ouvert (eq/lot-banc-inst-3, CutLeftThumbD2Test.kt seul) → paquet 7. Au travail : BANC-INST-2, BANC-INST-3.
+
 > **2026-12-10 14 h 58** : SYNTH-1 fini 17063ba60 (T12-18, T12-31, T12-32, T12-73 ; T12-33 bloqué : cause Components.kt/AppRoot, foldToggle sous FoldOverride.openAll ne doit pas écrire « replié »), gardé jusqu'au paquet 7 ; coût 10,16 $. BANC-INST-2 ouvert (session_014RxrDNy8MpZfG6v4Wgb3WJ, eq/lot-banc-inst-2 : T4BarPagesInSightTest#barChoiceWholeAt130, Tour8PlusRowsFitTest#german130). Paquet 7 : SYNTH-1 (+ BANC-INST-2). Au travail : P6, BANC-INST-2.
 
 > **2026-12-10 14 h 41** : P6 ouvert (session_014RxrDNw7KiXqSFYQPeTfwT) : eq/paquet-6 = intégration b2213afe8 + eq/lot-ms4 f1229919 + eq/lot-guide-4 b232e18f2. SYNTH-1 en self-test (17063ba6) : paquet 7. Au travail : SYNTH-1, P6.
@@ -259,13 +261,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1109 rouge (Unit tests (shard 6/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 35 périmées
+- 2026-12-10 · paquet 9 : CI 1109 verte ; juge 166 (avant 166) ; captures 34 périmées
   - tête : b2213afe · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1109 : Unit tests (shard 6/6) : rouge
-  - CI 1109 : Build, unit tests, screenshots : rouge
-  - CI 1109 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 35 périmées (travail « Build, unit tests, screenshots »)
+  - captures 34 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

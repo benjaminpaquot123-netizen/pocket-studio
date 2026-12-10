@@ -11,3 +11,4 @@
 *.KeyActionsGestureTest
 *.KeyActionsGuideOpenTest
 *.RecetteRepriseTest
+com.pocketstudio.app.tuto.T4BarPagesInSightTest

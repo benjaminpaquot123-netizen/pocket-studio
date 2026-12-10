@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 13 h 20** : GUIDE-4 fini b232e18f2 (eq/lot-guide-4 : SHARE-1, INST-1 20/20, T12-18 pads, T12-19 qui remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits* ; garde transverse et self-test verts), gardé jusqu'au paquet 6 (MS-4 f1229919 + GUIDE-4, après l'entrée du paquet 5). Reste T12-18 « grille des notes à 130 % » : rollHeight dans SynthScreen.kt → lot SYNTH-1 en file (discussion neuve). Mineur : mixShared oublié à la rotation. Au travail : KICK-4, KICK-3b.
+
 > **2026-12-10 13 h 1x** : relance CI 1107 encore rouge sur les deux mêmes tests : vrai rouge. Correction KICK-3b renvoyée à la discussion KICK-3 (session_014RxrDJdDBSoC9DydGeNUwU, 136 k) sur eq/kick-3 ; P5 se refait après. Au travail : GUIDE-4, KICK-4, KICK-3b.
 
 > **2026-12-10 12 h 5x** : CI paquet 5 (1107, 9be25dcd) ROUGE : F02TutoKitWholeTest.theWholeTechnoKitLandsAndIsSaidTechno (pad du kick hors du kit) et Lot6VmTutoKitNameTest.theRumblesPadKeepsItsNameAfterTheKit (« Kick studio » au lieu de « Kick ») : suite du kick tuto de KICK-3. Relance des jobs rouges lancée ; les deux classes entrent dans garde-classes.txt.

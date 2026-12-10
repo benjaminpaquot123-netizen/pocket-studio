@@ -182,6 +182,8 @@ class GuideViewModel(
      */
     private val language = MutableStateFlow(com.pocketstudio.model.i18n.I18n.lang)
     private val measuring = MutableStateFlow(false)
+    /** T12-05: bumped when the course's style changes, so that the analysis runs again. */
+    private val courseTicks = MutableStateFlow(0)
     /** One measure at a time: a balance asked for while one runs waits for it (G4 review). */
     private val measureLock = kotlinx.coroutines.sync.Mutex()
     /**
@@ -207,7 +209,7 @@ class GuideViewModel(
     private fun start() {
         job = scope.launch {
             // The language is not read below: [tr] reads the one in use. It is here so that a change of it runs this again.
-            combine(session.project, simple, measuring, language) { p, s, m, _ -> Triple(p, s, m) }.debounce(debounceMs).collectLatest { (p, s, busy) ->
+            combine(session.project, simple, measuring, language, courseTicks) { p, s, m, _, _ -> Triple(p, s, m) }.debounce(debounceMs).collectLatest { (p, s, busy) ->
                 if (p.style != null && p.guide.seen.isEmpty()) {
                     // An assistant's song the Guide sees for the first time: what each chain is now, quietly (not an undo step).
                     session.editQuietly { GuideActions.withBaseline(it) }
@@ -378,9 +380,20 @@ class GuideViewModel(
      */
     fun markDone(cardId: String, optionId: String = "") {
         session.editQuietly { p ->
-            if (p.guide.statusOf(cardId).settled) p
-            else p.copy(guide = p.guide.withStatus(cardId, GuideStatus.DONE, clock(), optionId))
+            val now = clock()
+            // T12-04 (tri v25, seat Aa): a song shared was ready (« start.ready ») and its remix question is answered
+            // (« share.remix »): both tick with it, so « Tout est fait » can come once every card is settled.
+            val cards = if (cardId == SHARE_READY) listOf(cardId to optionId, READY to "", SHARE_REMIX to "keep") else listOf(cardId to optionId)
+            cards.fold(p) { q, (id, option) ->
+                if (q.guide.statusOf(id).settled) q
+                else q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
+            }
         }
+    }
+
+    /** T12-05: the course's style changed: the analysis runs again at once (its loudness target follows). */
+    fun courseStyleChanged() {
+        courseTicks.value++
     }
 
     /** G5 review: card [cardId] put off quietly (its panel folded on it), unless already decided or put off. */
@@ -538,6 +551,10 @@ class GuideViewModel(
 
         /** « Ton morceau est prêt » (G5): the first card of a song just made. */
         const val READY = com.pocketstudio.model.guide.GuideStart.READY
+        /** The card a successful share ticks (ShareSongUi; TutoChecks.SHARED_CARD). */
+        const val SHARE_READY = "share.ready"
+        /** « Et un remix ? », answered « garder » by a share (T12-04). */
+        const val SHARE_REMIX = "share.remix"
         /** F56, CMA-63: the card of a solo left on. */
         const val SOLO = "alert.mix.solo"
 

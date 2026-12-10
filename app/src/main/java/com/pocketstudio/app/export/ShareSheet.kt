@@ -514,6 +514,13 @@ fun ShareSheetContent(
             }
             // C9: the file the last export made, and its folder, right under the title (no need to look for it).
             ui.done?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("share_done")) }
+            // T12-04 (tri v25, seat Aa): a warning (a muted track, a solo, nothing to hear…) is read before « Partager »: right
+            // under the title, whole in sight when the page opens, not behind « ↓ La suite » under the name, the loop and the target.
+            // « Pas encore de morceau » alone is no warning: it says how the loop leaves, and stays by its length (SharePathTest).
+            val warnings = ui.checks.filter { it !is ShareCheck.NoSong }
+            if (warnings.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("share_checks")) {
+                ui.checks.forEach { check -> CheckRow(check, ui, actions, simple) }
+            }
             // « Partager » renames the project too (a default « Mon projet 3 » becomes the name typed): the label says so.
             // Lot 6, U16 (seat F a #66): otherwise the label is « Nom » alone (it read « Nom du morceau envoyé », « already
             // sent? », after a share closed without sending); the line under it says the project keeps its name.
@@ -645,7 +652,8 @@ fun ShareSheetContent(
             // said, « se règle dans Mix », and only once set there). The same setting as Mix's. Pro keeps it above the checks.
             // Tour 7 lot 5 D3: the same plain target chips in both modes (Pro's LUFS stay in Mix and under « détails »).
             if (!simple || ui.checks.isEmpty()) ui.target?.let { SimpleTargetPicker(it, actions.chooseTarget, enabled = !ui.running) }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = (if (ui.checks.isEmpty()) Modifier.layoutId(WHOLE_LINE) else Modifier).testTag("share_checks")) {
+            // No warning: « Tout est prêt » (or the loop's note) after the target (Tour6ExportsTargetInSightTest); warnings are up top (T12-04).
+            if (warnings.isEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = (if (ui.checks.isEmpty()) Modifier.layoutId(WHOLE_LINE) else Modifier).testTag("share_checks")) {
                 if (ui.checks.isEmpty()) {
                     CheckLine(Icons.Filled.CheckCircle, Neon.Acid, tr("Tout est prêt : aucun solo oublié, aucune piste coupée."), "share_check_ok", merged = true)
                 }

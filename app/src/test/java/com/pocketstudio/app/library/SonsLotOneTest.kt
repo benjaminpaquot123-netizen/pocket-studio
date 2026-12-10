@@ -56,7 +56,7 @@ class SonsLotOneTest {
         compose.setContent {
             PocketStudioTheme {
                 ShelfBrowser(
-                    ShelfBrowserUi(shelves, "stab", tag = "padlive_pick", start = liveStartFolder(shelves), stateKey = "padlive_pick_stab"),
+                    ShelfBrowserUi(shelves, "stab", tag = "padlive_pick", start = liveStartFolder(shelves), stateKey = "padlive_pick_stab", live = true),
                     ShelfBrowserActions(preview = {}, choose = {}),
                 )
             }
@@ -69,6 +69,26 @@ class SonsLotOneTest {
         compose.onNodeWithTag("padlive_pick_folder_Techno").assertDoesNotExist()
     }
 
+    /** V26-16 (fresh review): a folder the user opened himself stays when the packs come in. */
+    @Test
+    fun aFolderOpenedByHandStays() {
+        val installed = listOf(pack("techno", "Techno", "stab"))
+        var shelves by mutableStateOf(shelvesOf(libraryChoices("stab", emptyList(), null), emptyList(), null, party = true))
+        compose.setContent {
+            PocketStudioTheme {
+                ShelfBrowser(
+                    ShelfBrowserUi(shelves, "stab", tag = "padlive_pick", start = liveStartFolder(shelves), stateKey = "padlive_pick_stab", live = true),
+                    ShelfBrowserActions(preview = {}, choose = {}),
+                )
+            }
+        }
+        compose.onNodeWithTag("padlive_pick_folder_${PartySounds.FAMILY}").performClick()
+        compose.waitForIdle()
+        shelves = shelvesOf(libraryChoices("stab", installed, null), installed, null, party = true)
+        compose.waitForIdle()
+        compose.onNodeWithText("stab 1", substring = true).assertDoesNotExist()
+    }
+
     /** V26-18: every sound of a live pad's chooser has its own « Écouter » button (the preview, no new path). */
     @Test
     fun eachSoundCanBeHeardBeforeItIsPlaced() {
@@ -79,7 +99,7 @@ class SonsLotOneTest {
         compose.setContent {
             PocketStudioTheme {
                 ShelfBrowser(
-                    ShelfBrowserUi(shelves, "kick", tag = "padlive_pick", start = "Techno", use = "Poser"),
+                    ShelfBrowserUi(shelves, "kick", tag = "padlive_pick", start = "Techno", use = "Poser", live = true),
                     ShelfBrowserActions(preview = { heard += it }, choose = { placed += it }),
                 )
             }

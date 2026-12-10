@@ -110,6 +110,7 @@ class BenTestActivity : ComponentActivity() {
                             )
                         },
                         startMoteurSeul = { MoteurSeul.lancer(this@BenTestActivity, lifecycleScope, versionMoteurSeul()) },
+                        startMoteurSeulLong = { MoteurSeul.lancer(this@BenTestActivity, lifecycleScope, versionMoteurSeul(), long = true) },
                         resume = { Robot.start(application) },
                         answer = Robot::answer,
                         reset = { Robot.reset(this) },
@@ -187,6 +188,8 @@ class BenTestActions(
     val startMicro: () -> Unit = {},
     /** « Moteur seul »: 3 fixed songs straight into the engine, no app screen. */
     val startMoteurSeul: () -> Unit = {},
+    /** MS-03: the three songs looped for 24 min (the sound stop criterion). */
+    val startMoteurSeulLong: () -> Unit = {},
     /** « Reprendre »: the run the logbook holds. */
     val resume: () -> Unit = {},
     val answer: (Boolean) -> Unit = {},
@@ -486,6 +489,7 @@ private fun Accueil(
                 AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
                 AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
                 AutreTest("Moteur seul", "3 morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
+                AutreTest("Moteur seul long", "Les 3 morceaux en boucle pendant 24 min, droit dans le moteur.", "bentest_moteur_seul_long", actions.startMoteurSeulLong)
                 AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
                 AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
             }

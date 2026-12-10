@@ -440,10 +440,15 @@ object Robot {
         val steps = runCatching { etapes(context, passage) }.getOrDefault(emptyList())
         // V2: a report sent before the run's end says how far it went.
         val about = about(context) + listOfNotNull(Progression.de(lines, steps).partiel()?.let { "Rapport" to it })
+        fun rapportMd() = Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS)
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
-            part("rapport.md") { Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS) }
+            // MS-01: « Moteur seul » leaves its lines on the phone; they head the report, and alone when nothing else ran.
+            val moteurSeul = File(context.filesDir, MoteurSeul.RAPPORT).takeIf { it.isFile }?.let { f -> runCatching { f.readText() }.getOrNull() }
+            val enTete = moteurSeul?.let { t -> runCatching { MoteurSeul.markdown(t) }.getOrNull() }
+            part("rapport.md") { if (enTete != null && lines.isEmpty()) enTete else if (enTete == null) rapportMd() else enTete + "\n" + runCatching { rapportMd() }.getOrElse { "illisible : $it" } }
+            moteurSeul?.let { t -> part("moteur-seul.tsv") { t } }
             part("mesures.json") { Rapport.json(lines, about) }
             if (passage == SCENARIOS) {
                 part("scenarios.json") { Scenarios.json(lines, about) }

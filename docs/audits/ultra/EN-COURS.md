@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 14 h 58** : SYNTH-1 fini 17063ba60 (T12-18, T12-31, T12-32, T12-73 ; T12-33 bloqué : cause Components.kt/AppRoot, foldToggle sous FoldOverride.openAll ne doit pas écrire « replié »), gardé jusqu'au paquet 7 ; coût 10,16 $. BANC-INST-2 ouvert (session_014RxrDNy8MpZfG6v4Wgb3WJ, eq/lot-banc-inst-2 : T4BarPagesInSightTest#barChoiceWholeAt130, Tour8PlusRowsFitTest#german130). Paquet 7 : SYNTH-1 (+ BANC-INST-2). Au travail : P6, BANC-INST-2.
+
 > **2026-12-10 14 h 41** : P6 ouvert (session_014RxrDNw7KiXqSFYQPeTfwT) : eq/paquet-6 = intégration b2213afe8 + eq/lot-ms4 f1229919 + eq/lot-guide-4 b232e18f2. SYNTH-1 en self-test (17063ba6) : paquet 7. Au travail : SYNTH-1, P6.
 
 > **2026-12-10 14 h 5x** : paquet 5 ENTRÉ (CI 1108 verte à la relance, e4c39efc) : SONS-1 (9,53 $), COQUILLE-1 (7,74 $), KICK-3 + KICK-3b (43,41 $, ligne DECISIONS) ; trois discussions archivées. Tour8PlusRowsFitTest#german130 instable (INSTABLES.md) → lot banc. Suivant : P6 = intégration + MS-4 f1229919 + GUIDE-4 b232e18f2 (+ SYNTH-1 à sa fin). Au travail : SYNTH-1.

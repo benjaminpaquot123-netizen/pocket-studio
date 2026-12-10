@@ -1977,3 +1977,4 @@
 - 2026-12-10 : SON-1 à 3,52 $ (> 2 $) pour une mesure sans correction : le lot suivant d'une zone non reproduite sur Linux attend la mesure du téléphone (MS-2, v28) au lieu de chercher à l'aveugle. Retour arrière : aucun.
 
 - 2026-12-10 : MS-2 (5,18 $) et SON-1 (5,21 $) au-dessus de 2 $ : fiches limitées à 4 défauts et lecture d'arrivée courte ; le pré-vol de paquet part dans une discussion à part (garde 3 discussions au travail). Retour arrière : lots de 6 si les coûts redescendent.
+- 2026-12-10 : BenStudio Test v28 compilée depuis eq/paquet-3 (intégration + MS-2) après les contrôles internes, sans attendre la CI GitHub (consigne de Benjamin, notée dans CLAUDE.md). Retour arrière : revenir à la CI verte si une version part avec un rouge que la CI aurait vu.

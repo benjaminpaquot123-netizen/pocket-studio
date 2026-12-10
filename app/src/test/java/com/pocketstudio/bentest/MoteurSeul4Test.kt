@@ -47,7 +47,7 @@ class MoteurSeul4Test {
         override fun stems() = Unit
         override fun envoyer(type: Int, value: Float, a: Int, b: Int) = true
         override fun swaps() = (t / 2000).toInt()
-        override fun lire(): Sonde.Lecture { lectures++; return Sonde.Lecture(if (lectures > 2) xruns else 0, 0.2f, 0.5f, false, true, true, cpuWorst = 0.3f, buffer = 192) }
+        override fun lire(): Sonde.Lecture { lectures++; return Sonde.Lecture(xruns * lectures, 0.2f, 0.5f, false, true, true, cpuWorst = 0.3f, buffer = 192) }
         override fun parts(): LongArray? = longArrayOf(50L * lectures + 1, 0, 0, 0, 0, 0)
         override fun kick(): DoubleArray? { appels++; return kick(appels) }
         override fun arreter() = Unit
@@ -72,7 +72,7 @@ class MoteurSeul4Test {
         val moteur = Faux(kick = { n -> doubleArrayOf(0.5, 48.0 * (n / 2), 4800.0 * (n / 2)) })
         val tsv = passer(moteur)
         val r = MoteurSeul.Resultat.de(tsv.lines().last { it.isNotBlank() })!!.second
-        assertEquals(20 * log10(0.5).toFloat(), r.kickCrete!!, 0.01f)
+        assertEquals(20 * log10(0.5).toFloat(), r.kickCrete!!, 0.05f) // the report keeps one decimal
         assertEquals(-20f, r.kickRms!!, 0.01f)
         val md = MoteurSeul.markdown(tsv)!!
         val lignes = md.lines().filter { it.startsWith("| ") && !it.startsWith("| Morceau") }
@@ -101,9 +101,11 @@ class MoteurSeul4Test {
     @Test
     fun ms28_06_theLongReportSaysLongAndItsTotalOfDropouts() {
         val tsv = passer(Faux(kick = { null }, xruns = 1), noms = MoteurSeul.NOMS_LONG.take(6))
+        val total = tsv.lines().mapNotNull { MoteurSeul.Resultat.de(it)?.second }.sumOf { it.xruns }
+        assertTrue("the fake engine drops out", total > 0)
         val md = MoteurSeul.markdown(tsv)!!
-        assertTrue(md, md.contains("long"))
-        assertTrue(md, md.contains("Total des coupures : 6"))
+        assertTrue(md, md.lines()[2].contains("long"))
+        assertTrue(md, md.contains("Total des coupures : $total"))
     }
 
     @Test

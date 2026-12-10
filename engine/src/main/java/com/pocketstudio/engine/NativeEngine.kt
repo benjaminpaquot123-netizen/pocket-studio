@@ -557,6 +557,15 @@ object NativeEngine {
     /** Size of [callbackProbes]'s array. */
     const val PROBES = 10
 
+    /** Measures the kick (lane 0 alone) over each of its hits: the bentest "Moteur seul" only. */
+    external fun setKickMeter(on: Boolean)
+
+    /**
+     * Writes into [out] (size 3) the kick's linear peak since the last call (then zeroed), the
+     * cumulative sum of squares and the cumulative frame count over its hits (see [setKickMeter]).
+     */
+    external fun kickMeter(out: DoubleArray)
+
     /** Plays a pad right now (live). */
     fun triggerPad(lane: Int, velocity: Float) = post(CMD_TRIGGER_PAD, velocity, lane)
 

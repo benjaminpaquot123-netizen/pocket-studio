@@ -22,6 +22,7 @@ import java.util.Base64
 import java.util.Date
 import java.util.Locale
 import java.util.zip.GZIPInputStream
+import kotlin.math.log10
 
 /**
  * « Moteur seul » (docs/audits/ultra PLAN.md, step 3): three fixed songs ([MoteurSeulMorceaux], the same
@@ -93,6 +94,11 @@ object MoteurSeul {
         fun parts(): LongArray? = null
         /** The audio mode obtained ([modeDe]), null when the engine cannot say. */
         fun modeAudio(): String? = null
+        /**
+         * MS28-05: the kick meter (lane 0 alone, over its hits): its linear peak since the last call (then zeroed), the
+         * cumulative sum of squares and frame count. Null when the engine cannot say.
+         */
+        fun kick(): DoubleArray? = null
     }
 
     /** The audio mode in words: « AAudio exclusif, MMAP oui ». */
@@ -114,7 +120,7 @@ object MoteurSeul {
         val mediane: Int? = null, val p99: Int? = null,
         /** The stream's buffer (frames) at the song's start and end, 0 when not measured. */
         val tamponDepart: Int = 0, val tamponFin: Int = 0,
-        /** The kick's level alone (peak and RMS on hits, dB): the engine has no kick-only meter yet, so null. */
+        /** MS28-05: the kick's level alone (peak and RMS over its hits, dB); -Infinity: no hit; null: the engine cannot say. */
         val kickCrete: Float? = null, val kickRms: Float? = null,
         val long: Boolean = false,
         /** The commands of the whole song (its reference), 0 when not known. */
@@ -187,6 +193,11 @@ object MoteurSeul {
     val etat: StateFlow<Etat> = _etat.asStateFlow()
     private var job: Job? = null
 
+    /** MS28-06: the long pass, started again from the « Moteur seul » screen with what [lancer] was last given. */
+    private var relance: (() -> Unit)? = null
+
+    fun relancerLong() { relance?.invoke() }
+
     /** « Moteur seul long » (DECISIONS 2026-12-09, the sound stop criterion): the three songs looped, 12 × 40 s each, 24 min. */
     val NOMS_LONG: List<String> = List(12) { MoteurSeulMorceaux.NOMS }.flatten()
 
@@ -194,6 +205,7 @@ object MoteurSeul {
     fun lancer(context: Context, scope: CoroutineScope, version: String, long: Boolean = false) {
         if (job?.isActive == true) return
         val app = context.applicationContext
+        relance = { lancer(app, scope, version, long = true) }
         val micro = MicroReel(app).takeIf { it.autorise() }
         job = scope.launch {
             passage(
@@ -272,6 +284,8 @@ object MoteurSeul {
         val ecoute = if (micro != null && guet != null) scope.async(io) { runCatching { micro.ecouter(secondes * 1000L) { x, n -> guet.ajouter(x, n) } } } else null
         val lus = mutableListOf<Sonde.Lecture>()
         val parts0 = runCatching { moteur.parts() }.getOrNull()
+        // Taking the meter now zeroes its peak: what it gives at the end is this song's alone.
+        val kick0 = runCatching { moteur.kick() }.getOrNull()
         val debut = moteur.lire()
         val avant = debut.xruns
         // The engine's non-finite flag sticks for the whole process: only a flag that turns on during this
@@ -314,6 +328,7 @@ object MoteurSeul {
         }
         patienter(fin)
         val parts1 = runCatching { moteur.parts() }.getOrNull()
+        val kick1 = runCatching { moteur.kick() }.getOrNull()
         runCatching { moteur.arreter() }
         val ecouteOk = ecoute?.await()?.isSuccess == true
         guet?.finir()
@@ -330,7 +345,16 @@ object MoteurSeul {
             mediane = centile(parts0, parts1, 0.5), p99 = centile(parts0, parts1, 0.99),
             tamponDepart = debut.buffer, tamponFin = jouees.last().buffer,
             total = commandes(lignes), mode = runCatching { moteur.modeAudio() }.getOrNull(),
-        )
+        ).let { r -> niveauKick(kick0, kick1)?.let { (c, rms) -> r.copy(kickCrete = c, kickRms = rms) } ?: r }
+    }
+
+    /** MS28-05: the kick's peak and RMS (dB) between two meter reads; -Infinity both when it never hit; null when unknown. */
+    fun niveauKick(avant: DoubleArray?, apres: DoubleArray?): Pair<Float, Float>? {
+        if (avant == null || apres == null || avant.size < 3 || apres.size < 3) return null
+        val images = apres[2] - avant[2]
+        val somme = apres[1] - avant[1]
+        if (images <= 0.0 || somme <= 0.0 || apres[0] <= 0.0) return Float.NEGATIVE_INFINITY to Float.NEGATIVE_INFINITY
+        return (20 * log10(apres[0])).toFloat() to (10 * log10(somme / images)).toFloat()
     }
 
     /** The [Ecoute.BINS] index holding the [q] quantile of the callbacks counted between [avant] and [apres]; null when none. */
@@ -374,13 +398,16 @@ object MoteurSeul {
                 appendLine("- $nom : ${tout.verdict()}")
             }
             appendLine()
-            appendLine("Kick (crête et RMS sur les coups) : $non, le moteur ne donne pas encore le niveau du kick seul.")
+            if (dernier.any { it.long }) appendLine("Total des coupures : ${dernier.sumOf { it.xruns }}.").also { appendLine() }
+            appendLine("Kick : crête et RMS du kick seul, mesurées sur ses coups.")
             appendLine()
             appendLine("| Morceau | Coupures | Charge médiane | Charge 99 % | Pire bloc | Tampon départ → fin | Kick | Mode audio | Feu |")
             appendLine("|---|---|---|---|---|---|---|---|---|")
             for (r in dernier) {
                 val tampon = if (r.tamponDepart > 0 && r.tamponFin > 0) "${r.tamponDepart} → ${r.tamponFin}" else non
-                val kick = r.kickCrete?.let { c -> "${Feux.fmt(c.toDouble())} dB / ${r.kickRms?.let { Feux.fmt(it.toDouble()) } ?: "-"} dB" } ?: non
+                val kick = r.kickCrete?.let { c ->
+                    if (c.isInfinite()) "aucun coup" else "${Feux.fmt(c.toDouble())} dB / ${r.kickRms?.takeIf { it.isFinite() }?.let { Feux.fmt(it.toDouble()) } ?: "-"} dB"
+                } ?: non
                 appendLine(
                     "| ${r.morceau} | ${r.xruns} | ${r.mediane?.let { Ecoute.BINS[it] } ?: non} | ${r.p99?.let { Ecoute.BINS[it] } ?: non} | " +
                         "${Ecoute.pct(r.pireBloc)} | $tampon | $kick | ${r.mode ?: "inconnu"} | ${r.verdict()} |",
@@ -402,7 +429,15 @@ object MoteurNatif : MoteurSeul.Moteur {
 
     override fun disponible() = NativeEngine.isAvailable
     /** The two private entries found (else nothing would reach the engine) and the stream started. */
-    override fun demarrer() = runCatching { post; instr; NativeEngine.start() }.getOrDefault(false)
+    override fun demarrer() = runCatching { post; instr; NativeEngine.setKickMeter(true); NativeEngine.start() }.getOrDefault(false)
+
+    private val kickLu = DoubleArray(3)
+
+    override fun kick(): DoubleArray? = runCatching {
+        if (!NativeEngine.isAvailable) return null
+        NativeEngine.kickMeter(kickLu)
+        kickLu.copyOf()
+    }.getOrNull()
 
     override fun son(id: Int, data: FloatArray, canaux: Int, rate: Int) {
         NativeSample.create(data, canaux, rate)?.let { sons.put(id, it)?.close() }
@@ -463,6 +498,7 @@ object MoteurNatif : MoteurSeul.Moteur {
     }
 
     override fun liberer() {
+        runCatching { NativeEngine.setKickMeter(false) }
         sons.values.forEach { runCatching { it.close() } }
         sons.clear()
     }

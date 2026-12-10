@@ -195,4 +195,25 @@ class Tour9ShareEveryEntryTest {
         val got = menus()
         assertEquals("Mix's « Partager »: one share menu with the file: $got (${h.vm.export.value})", 1, got.size)
     }
+
+    /**
+     * SHARE-1 (Mix's own « Partager »): « J'annule le partage depuis Mix : l'étape Partager n'est pas cochée ; je choisis
+     * une appli : elle l'est. » Replaces Mix's tick before the menu (tour 9 T19's shareReady(…, "Mix")).
+     */
+    @Test
+    fun mixsOwnShareTicksTheStepOnlyOnceAnAppIsPicked() {
+        startOnMix()
+        NativeEngine.sink = engine
+        h.vm.exportWav()
+        waitExport()
+        menus()
+        tap("share")
+        pass(1000)
+        assertEquals("Mix's « Partager »: one share menu", 1, menus().size)
+        assertTrue("« Prêt à partager ? » ticked although no app was picked (menu cancelled)",
+            !h.vm.project.value.guide.statusOf("share.ready").settled)
+        ShareSent.picked()
+        pass(1000)
+        assertTrue("« Prêt à partager ? » not ticked once an app was picked", h.vm.project.value.guide.statusOf("share.ready").settled)
+    }
 }

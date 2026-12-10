@@ -1995,3 +1995,5 @@
 - 2026-12-10 : BANC-INST-4 a coûté 2,39 $ (> 2 $) pour un seul test : les lots banc d'un test instable restent d'un seul test (la mesure sous charge est le coût), pas de changement de taille ; retour arrière : grouper deux tests instables par lot banc.
 - 2026-12-10 : BANC-INST-5 a coûté 2,61 $ (> 2 $) pour un seul test instable ; les lots banc restent à un test, mais la fiche donne désormais la cause probable (horloge simulée) pour raccourcir la recherche. Retour arrière : fiche sans piste.
 - 2026-12-10 : BenStudio Test v29 compilée en local depuis eq/paquet-7 659118b87 (pré-vol vert, sans attendre la CI GitHub, consigne de Benjamin), versionCode 29, check-apk OK, envoyée. Retour arrière : v28.
+
+- 2026-12-10 : FILE-COULOIRS périmée (EXPORT-1 et BIBLIO-1 revenus « déjà fait », 2,22 $ pour rien) → un lot lecteur-trieur balaie les cases non cochées et prouve par test avant d'ouvrir un nouveau lot F. Retour arrière : reprendre les lots F dans l'ordre.

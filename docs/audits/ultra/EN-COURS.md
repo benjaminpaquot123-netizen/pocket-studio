@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-10 ~20 h 45 : BIBLIO-1 fini sans commit (6 déjà faits, 7/7 tests verts ; 0,93 $), archivé. EXPORT-1 et BIBLIO-1 : FILE-COULOIRS périmée ; lot TRI-COULOIRS (lecteur-trieur) ouvert pour cocher ce qui est déjà prouvé avant tout nouveau lot F.
+
 > **2026-12-10 20 h 3x** : pré-vol paquet 7 (659118b87) VERT (garde-transverse, :project-model:test, garde-classes) → BenStudio Test v29 en compilation locale ; CI du paquet 7 lancée. EXPORT-1 fini sans commit (F09 : 6 déjà faits, tests en preuve) → archivé. Ouvert : BIBLIO-1 (F10 ; eq/lot-biblio-1 ; LibraryScreen, SoundShelfBrowser, SoundLibraryViewModel, SoundBrowser). Au travail : COQUILLE-4, BIBLIO-1.
 
 > **2026-12-10 20 h 2x** : BANC-INST-5 fini 4426566c (eq/lot-banc-inst-5 ; T4GhostLongPressMenuTest : coche attendue en temps réel, horloge ≤ 1 s ; 200/200 sous charge ; 2,61 $) → paquet 9, gardé jusqu'à sa CI. Ouvert : EXPORT-1 (F09 ; eq/lot-export-1 ; ShareSheet, MyExports, ShareSongUi, ExportCheck, ExportOptions, ExportService). Au travail : COQUILLE-4, EXPORT-1.

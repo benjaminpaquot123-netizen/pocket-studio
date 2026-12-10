@@ -172,12 +172,12 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt`
 - `app/src/main/java/com/pocketstudio/app/library/SoundLibraryViewModel.kt`
 - `app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt`
-- [ ] DIALOG-16 (grave) : Quand je touche un son de la bibliothèque, je l'entends tout de suite et la liste ne saute pas.
-- [ ] DIALOG-17 (grave) : Quand je pose un son de la liste Fête sur un pad, le pad le joue (pas de « Ce son n'a pas pu être lu »).
-- [ ] DIALOG-15 (gêne) : Quand je glisse sur les onglets de familles de sons, la liste défile sans changer d'onglet.
-- [ ] DIALOG-14 (gêne) : Quand j'ouvre un dossier de sons en grande police ou sur tablette, chaque nom de son se lit sans être coupé au milieu d'un mot.
-- [ ] DIALOG-78 (gêne) : Quand je cherche « keman » dans les sons du synthé, je trouve les cordes.
-- [ ] DIALOG-81 (gêne) : Quand je choisis un son en mode Simple, les noms sont en mots de tous les jours, sans jargon.
+- [x] DIALOG-16 (grave) : Quand je touche un son de la bibliothèque, je l'entends tout de suite et la liste ne saute pas.
+- [x] DIALOG-17 (grave) : Quand je pose un son de la liste Fête sur un pad, le pad le joue (pas de « Ce son n'a pas pu être lu »).
+- [x] DIALOG-15 (gêne) : Quand je glisse sur les onglets de familles de sons, la liste défile sans changer d'onglet.
+- [x] DIALOG-14 (gêne) : Quand j'ouvre un dossier de sons en grande police ou sur tablette, chaque nom de son se lit sans être coupé au milieu d'un mot.
+- [x] DIALOG-78 (gêne) : Quand je cherche « keman » dans les sons du synthé, je trouve les cordes.
+- [x] DIALOG-81 (gêne) : Quand je choisis un son en mode Simple, les noms sont en mots de tous les jours, sans jargon.
 
 ### F11 · ASSISTANT 1 · Assistant de départ : WizardScreen.kt (2 graves, 4 gênes)
 Couloir : ASSISTANT

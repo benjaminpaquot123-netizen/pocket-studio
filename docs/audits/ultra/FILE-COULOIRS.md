@@ -363,23 +363,27 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt`
 - `app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt`
 - `app/src/main/java/com/pocketstudio/app/remix/SeparationJob.kt`
-- [ ] CMA-08 (grave) : Quand je reviens du Remix après avoir posé 2 bouts dans la chanson, je ne lis pas « Ta chanson est vide ».
+- [x] CMA-08 (grave) : Quand je reviens du Remix après avoir posé 2 bouts dans la chanson, je ne lis pas « Ta chanson est vide ». (preuve : F21SongNotEmptyAfterRemixTest)
 - [ ] DIALOG-73 (grave) : Quand je touche « Annuler » dans l'import d'une chanson, rien n'est ajouté et je reste là où j'étais.
-- [ ] CMA-09 (gêne) : Depuis Ma chanson, je vois un bouton qui me ramène au Remix en cours.
-- [ ] DIALOG-52 (gêne) : Quand je choisis où mettre ma chanson, le choix recommandé est à portée du pouce.
-- [ ] DIALOG-53 (gêne) : Quand j'annule la séparation, elle s'arrête tout de suite et l'écran dit « annulé ».
+- [x] CMA-09 (gêne) : Depuis Ma chanson, je vois un bouton qui me ramène au Remix en cours. (preuve : F53cBackToRemixTest)
+- [x] DIALOG-52 (gêne) : Quand je choisis où mettre ma chanson, le choix recommandé est à portée du pouce. (preuve : F21RecommendedAtThumbTest)
+- [x] DIALOG-53 (gêne) : Quand j'annule la séparation, elle s'arrête tout de suite et l'écran dit « annulé ». (preuve : F21CancelSaysCancelledTest)
 - [ ] DIALOG-55 (gêne) : Quand je veux réutiliser une chanson déjà séparée, le bouton « Utiliser cette chanson » est à portée du pouce.
+
+Reste : 2
 
 ### F22 · RYTHME 1 · Rythme : RhythmScreen.kt (2 graves, 4 gênes)
 Couloir : RYTHME
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt`
 - [ ] DIALOG-58 (grave) : Quand je pose un Roll ×4 sur un coup de charley existant, il est accepté.
-- [ ] TUTOA-53 (grave) : Quand je touche une case de la 2e rangée, la grille ne saute pas et j'allume bien cette case.
+- [x] TUTOA-53 (grave) : Quand je touche une case de la 2e rangée, la grille ne saute pas et j'allume bien cette case. (preuve : F22GridStillTest)
 - [ ] SONS-18 (gêne) : Quand je glisse le doigt sur la grille des pas, les cases se remplissent, et le lecteur d'écran dit le nom et l'état de chaque case.
-- [ ] SONS-19 (gêne) : Quand je joue un pad pendant la lecture, la grille ne bouge pas sous mon doigt.
-- [ ] SONS-22 (gêne) : Quand je choisis la caisse, la grille des pas reste en place et visible au-dessus du Guide.
+- [x] SONS-19 (gêne) : Quand je joue un pad pendant la lecture, la grille ne bouge pas sous mon doigt. (preuve : F22GridStillTest)
+- [x] SONS-22 (gêne) : Quand je choisis la caisse, la grille des pas reste en place et visible au-dessus du Guide. (preuve : F22GridStillTest)
 - [ ] SONS-79 (gêne) : Quand le bandeau « C'est fait : garder ce son / annuler » a servi, il part seul et ne cache pas les cases.
+
+Reste : 3
 
 ### F23 · TUTO 2 · Tuto : TutoKind.kt (2 gênes)
 Couloir : TUTO
@@ -388,8 +392,10 @@ Fichiers :
 - `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoCourse.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt`
 - `project-model/src/main/resources/tutos/detroit.json`
-- [ ] TUTOB-66 (gêne) : Quand l'étape me demande des coups, je vois combien et où, et elle ne se valide pas dès le premier. _(reste : pointillés de variation (TutoKind))_
-- [ ] TUTOB-33 (gêne) : Quand je finis une partie, le message dit les instruments qui jouent vraiment. _(reste A (tutos/detroit.json))_
+- [x] TUTOB-66 (gêne) : Quand l'étape me demande des coups, je vois combien et où, et elle ne se valide pas dès le premier. _(reste : pointillés de variation (TutoKind))_ (preuve : L30Tuto2HowManyHitsTest)
+- [x] TUTOB-33 (gêne) : Quand je finis une partie, le message dit les instruments qui jouent vraiment. _(reste A (tutos/detroit.json))_ (preuve : L30TutoPartSaysWhatPlaysTest)
+
+Reste : 0
 
 ### F24 · ACCUEIL 2 · Accueil et projets : LaunchChoice.kt (6 gênes)
 Couloir : ACCUEIL
@@ -398,12 +404,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/projects/CurrentProject.kt`
 - `app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt`
 - `app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt`
-- [ ] SEA-78 (gêne) : Quand je cherche un jeu sur l'accueil, je vois une carte Défis avec son icône.
-- [ ] SEA-80 (gêne) : Quand je touche Continuer, je reviens sur la piste et la vue où j'étais.
-- [ ] DIALOG-109 (gêne) : Quand je choisis « enregistrer ma voix » à l'accueil, je peux enregistrer un couplet entier sans construire la structure avant.
-- [ ] DIALOG-30 (gêne) : Quand je choisis Pro pour un nouveau morceau abandonné, la carte « Continuer » de mon ancien projet garde son mode.
-- [ ] DIALOG-31 (gêne) : Quand j'écoute une démo puis quitte la liste, la démo s'arrête.
-- [ ] DIALOG-32 (gêne) : Quand je crée un deuxième morceau, l'appli ne me redemande pas « Simple ou Pro ? ».
+- [x] SEA-78 (gêne) : Quand je cherche un jeu sur l'accueil, je vois une carte Défis avec son icône. (preuve : F24HomeTest)
+- [x] SEA-80 (gêne) : Quand je touche Continuer, je reviens sur la piste et la vue où j'étais. (preuve : C04ContinueKeepsTabTest)
+- [x] DIALOG-109 (gêne) : Quand je choisis « enregistrer ma voix » à l'accueil, je peux enregistrer un couplet entier sans construire la structure avant. (preuve : F24HomeTest)
+- [x] DIALOG-30 (gêne) : Quand je choisis Pro pour un nouveau morceau abandonné, la carte « Continuer » de mon ancien projet garde son mode. (preuve : F24HomeTest)
+- [x] DIALOG-31 (gêne) : Quand j'écoute une démo puis quitte la liste, la démo s'arrête. (preuve : F25NewSongTest)
+- [x] DIALOG-32 (gêne) : Quand je crée un deuxième morceau, l'appli ne me redemande pas « Simple ou Pro ? ». (preuve : F25NewSongTest)
+
+Reste : 0
 
 ### F25 · ACCUEIL 3 · Accueil et projets : ProjectsScreen.kt (3 gênes)
 Couloir : ACCUEIL
@@ -411,9 +419,11 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt`
 - `app/src/main/java/com/pocketstudio/app/projects/ProjectsScreen.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/NameField.kt`
-- [ ] DIALOG-33 (gêne) : Quand je touche une démo dans « Nouveau morceau », elle s'ouvre (pas seulement l'écoute).
-- [ ] DIALOG-42 (gêne) : Quand je supprime un projet depuis mon projet, je reviens à un écran logique (Mes projets), pas à l'accueil.
+- [x] DIALOG-33 (gêne) : Quand je touche une démo dans « Nouveau morceau », elle s'ouvre (pas seulement l'écoute). (preuve : F25NewSongTest)
+- [x] DIALOG-42 (gêne) : Quand je supprime un projet depuis mon projet, je reviens à un écran logique (Mes projets), pas à l'accueil. (preuve : F25NewSongTest)
 - [ ] DIALOG-43 (gêne) : Quand j'ouvre « Renommer » depuis Mes projets, je peux taper le nom tout de suite.
+
+Reste : 1
 
 ### F26 · BARRE 2 · Barre du haut et lecture : ModeChoice.kt (6 gênes)
 Couloir : BARRE
@@ -427,7 +437,9 @@ Fichiers :
 - [ ] DIALOG-25 (gêne) : Quand je passe d'un mode à l'autre, la progression du même projet affiche le même pourcentage.
 - [ ] DIALOG-41 (gêne) : Quand je touche « Jouer à partir d'ici » pendant la lecture, la lecture saute à cette partie (ou l'écran dit qu'elle attend la fin de la partie).
 - [ ] SEA-24 (gêne) : Quand le morceau arrive à la fin, la lecture s'arrête ou reprend au début, le compteur ne dépasse jamais la dernière mesure.
-- [ ] SEA-31 (gêne) : Quand j'ouvre le choix de partie ou de position, chaque partie a un repère visuel (lettre, couleur) et la liste se comprend sans tout lire.
+- [x] SEA-31 (gêne) : Quand j'ouvre le choix de partie ou de position, chaque partie a un repère visuel (lettre, couleur) et la liste se comprend sans tout lire. (preuve : F38BPartMarkTest)
+
+Reste : 5
 
 ### F27 · BARRE 3 · Barre du haut et lecture : TempoSheet.kt (6 gênes)
 Couloir : BARRE
@@ -436,24 +448,28 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/TempoSheet.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
-- [ ] SEA-32 (gêne) : Quand je touche « écouter juste avant le premier grand moment », la lecture part juste avant ce moment, pas de l'intro.
+- [x] SEA-32 (gêne) : Quand je touche « écouter juste avant le premier grand moment », la lecture part juste avant ce moment, pas de l'intro. (preuve : SeaRListenBeforeDropTest)
 - [ ] DIALOG-92 (gêne) : Quand je tape 112 sur le pavé du tempo, la feuille ne bouge pas entre deux chiffres.
-- [ ] DIALOG-93 (gêne) : Quand je glisse sur la feuille Tempo, elle défile sans taper de chiffre.
+- [x] DIALOG-93 (gêne) : Quand je glisse sur la feuille Tempo, elle défile sans taper de chiffre. (preuve : TempoSheetSwipeScrollsTest)
 - [ ] DIALOG-94 (gêne) : Quand le tuto est ouvert, je peux lire les textes de la feuille Tempo.
 - [ ] DIALOG-98 (gêne) : Quand j'ouvre le menu « Plus » d'une main, j'atteins « Remix » du pouce.
 - [ ] CMA-43 (gêne) : Quand j'annule, l'écran ne bouge pas et la grille reste où elle était.
+
+Reste : 4
 
 ### F28 · BARRE 4 · Barre du haut et lecture : TopBar.kt (6 gênes)
 Couloir : BARRE
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
-- [ ] CMA-45 (gêne) : Quand j'annule en Mode simple, un petit message me dit ce qui a été annulé.
+- [x] CMA-45 (gêne) : Quand j'annule en Mode simple, un petit message me dit ce qui a été annulé. (preuve : C04UndoSaysWhatTest)
 - [ ] DIALOG-100 (gêne) : Quand je touche « Aide » dans le menu ⋮ pendant le tuto, une aide s'ouvre.
 - [ ] DIALOG-59 (gêne) : Quand j'ouvre le menu d'une partie (« A ▾ »), je peux la renommer de là, ou « Montre-moi » me mène à l'endroit.
 - [ ] DIALOG-61 (gêne) : Quand une étape du tuto demande le Drop, l'écran est sur le Drop.
 - [ ] SEA-25 (gêne) : Quand le morceau joue, le compteur du haut avance avec la lecture.
 - [ ] SEA-42 (gêne) : Quand je veux ouvrir Mes projets depuis un morceau, un bouton à portée du pouce m'y emmène.
+
+Reste : 5
 
 ### F29 · BARRE 5 · Barre du haut et lecture : TopBar.kt (2 gênes)
 Couloir : BARRE
@@ -462,18 +478,22 @@ Fichiers :
 - [ ] SEA-47 (gêne) : Quand j'annule deux fois de suite, mon deuxième appui annule encore : « Rétablir » ne prend pas la place d'« Annuler ».
 - [ ] SONS-73 (gêne) : Quand je touche REC, les choix (micro, clavier, pads) sont toujours dans le même ordre.
 
+Reste : 2
+
 ### F30 · EXPORT 2 · Export et partage : ShareSheet.kt (6 gênes)
 Couloir : EXPORT
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/export/MyExports.kt`
 - `app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt`
 - `app/src/main/java/com/pocketstudio/app/export/ExportService.kt`
-- [ ] DIALOG-26 (gêne) : Quand je renvoie un fichier depuis « Mes exports », la feuille de partage et l'envoi portent le nom du fichier, pas « · 1 » ou « · 2 ».
-- [ ] SEA-57 (gêne) : Quand j'ouvre Mes exports, je vois quelle version est à jour et laquelle date d'avant un changement.
-- [ ] SEA-58 (gêne) : Quand je regarde Mes exports, chaque fichier affiche sa vraie taille.
-- [ ] DIALOG-66 (gêne) : Quand j'ouvre Partager pendant qu'un export tourne, l'appli me dit qu'il est en cours et ne lance pas un second export.
-- [ ] SEA-14 (gêne) : Quand j'ouvre l'onglet Envoyer, il s'ouvre en haut avec son titre visible.
-- [ ] SEA-16 (gêne) : Quand j'ouvre Envoyer (Simple ou Pro, grande police), « Autres fichiers », son « ? » et « Envoyer le projet » se lisent en entier, sans être recouverts par les pastilles M4A/WAV.
+- [x] DIALOG-26 (gêne) : Quand je renvoie un fichier depuis « Mes exports », la feuille de partage et l'envoi portent le nom du fichier, pas « · 1 » ou « · 2 ». (preuve : F30ShareNameTest)
+- [x] SEA-57 (gêne) : Quand j'ouvre Mes exports, je vois quelle version est à jour et laquelle date d'avant un changement. (preuve : F30VersionsTest)
+- [x] SEA-58 (gêne) : Quand je regarde Mes exports, chaque fichier affiche sa vraie taille. (preuve : F30SizeTest)
+- [x] DIALOG-66 (gêne) : Quand j'ouvre Partager pendant qu'un export tourne, l'appli me dit qu'il est en cours et ne lance pas un second export. (preuve : F30ShareRunningTest)
+- [x] SEA-14 (gêne) : Quand j'ouvre l'onglet Envoyer, il s'ouvre en haut avec son titre visible. (preuve : F31bShareTabTest)
+- [x] SEA-16 (gêne) : Quand j'ouvre Envoyer (Simple ou Pro, grande police), « Autres fichiers », son « ? » et « Envoyer le projet » se lisent en entier, sans être recouverts par les pastilles M4A/WAV. (preuve : F31bShareTabTest)
+
+Reste : 0
 
 ### F31 · EXPORT 3 · Export et partage : ShareSheet.kt (6 gênes)
 Couloir : EXPORT
@@ -482,12 +502,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt`
 - `app/src/main/java/com/pocketstudio/app/export/ExportReport.kt`
 - `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt`
-- [ ] SEA-63 (gêne) : Quand je renomme mon morceau depuis Envoyer, le champ et OK sont à portée du pouce et Retour ne perd pas le nom tapé sans prévenir.
-- [ ] SEA-64 (gêne) : Quand je touche n'importe où sur le bouton Écouter de l'onglet Envoyer, le morceau joue.
-- [ ] SEA-66 (gêne) : Quand je passe de Simple à Pro, le format choisi (M4A) reste le même.
-- [ ] SEA-67 (gêne) : Quand je choisis une cible de volume (Club, Streaming…), le texte et le niveau affichés correspondent à cette cible, en Simple comme en Pro.
-- [ ] SEA-70 (gêne) : Quand je suis en Simple sur Envoyer, je peux faire défiler jusqu'à « Mes exports ».
-- [ ] DIALOG-104 (gêne) : Quand je crée la vidéo, je vois un pourcentage et une phrase complète jusqu'à la fin.
+- [x] SEA-63 (gêne) : Quand je renomme mon morceau depuis Envoyer, le champ et OK sont à portée du pouce et Retour ne perd pas le nom tapé sans prévenir. (preuve : F31RenameBackTest)
+- [x] SEA-64 (gêne) : Quand je touche n'importe où sur le bouton Écouter de l'onglet Envoyer, le morceau joue. (preuve : F31ListenTest)
+- [x] SEA-66 (gêne) : Quand je passe de Simple à Pro, le format choisi (M4A) reste le même. (preuve : F31ShareFormatTest)
+- [x] SEA-67 (gêne) : Quand je choisis une cible de volume (Club, Streaming…), le texte et le niveau affichés correspondent à cette cible, en Simple comme en Pro. (preuve : F31TargetTest)
+- [x] SEA-70 (gêne) : Quand je suis en Simple sur Envoyer, je peux faire défiler jusqu'à « Mes exports ». (preuve : F31bShareTabTest)
+- [x] DIALOG-104 (gêne) : Quand je crée la vidéo, je vois un pourcentage et une phrase complète jusqu'à la fin. (preuve : F31bVideoProgressTest)
+
+Reste : 0
 
 ### F32 · BIBLIO 2 · Bibliothèque de sons : SoundBrowser.kt (6 gênes)
 Couloir : BIBLIO
@@ -496,19 +518,23 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/PackCatalog.kt`
 - `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt`
-- [ ] DIALOG-82 (gêne) : Quand je garde un son sous un nouveau nom, la puce de la piste montre ce nom-là.
+- [x] DIALOG-82 (gêne) : Quand je garde un son sous un nouveau nom, la puce de la piste montre ce nom-là. (preuve : C05KeptNameChipTest)
 - [ ] DIALOG-83 (gêne) : Quand je touche un son gardé, mes réglages non sauvés ne sont pas écrasés sans me demander.
 - [ ] DIALOG-84 (gêne) : Quand l'appli dit « touche ☆ sur un son », je vois une ☆ sur chaque tuile.
 - [ ] DIALOG-90 (gêne) : Quand le nom de son que je tape est déjà pris, l'appli propose de remplacer et garde mon nom tapé.
 - [ ] DIALOG-12 (gêne) : Quand je cherche un son avec le mot courant de ma langue (ex. « alkış » en turc), je trouve le son (ici le clap).
 - [ ] DIALOG-13 (gêne) : Quand je tape un mot sans ses lettres spéciales (ex. « cirpma » pour « çırpma »), la recherche trouve quand même le son.
 
+Reste : 5
+
 ### F33 · BIBLIO 3 · Bibliothèque de sons : SoundLibrary.kt (1 gêne)
 Couloir : BIBLIO
 Fichiers :
 - `project-model/src/main/kotlin/com/pocketstudio/model/SoundLibrary.kt`
 - `project-model/src/main/resources/i18n/*/model.json`
-- [ ] CMA-99 (gêne) : Les pads gardent le même nom en Mode simple et en Pro.
+- [x] CMA-99 (gêne) : Les pads gardent le même nom en Mode simple et en Pro. (preuve : EverydayPadWordsTest)
+
+Reste : 0
 
 ### F34 · ASSISTANT 2 · Assistant de départ : WizardScreen.kt (2 gênes, 1 détail)
 Couloir : ASSISTANT
@@ -520,6 +546,8 @@ Fichiers :
 - [ ] LP-78 (gêne) : Quand l'assistant annonce un kit 909 et des effets, je les retrouve dans mon morceau.
 - [ ] DIALOG-124 (détail) : Quand l'appli est en arabe, les flèches suivent la lecture de droite à gauche et les virgules sont arabes.
 
+Reste : 3
+
 ### F35 · MIXEUR 2 · Mix : MixerScreen.kt (6 gênes)
 Couloir : MIXEUR
 Fichiers :
@@ -527,12 +555,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt`
 - `app/src/main/java/com/pocketstudio/app/mixer/EffectsPanel.kt`
 - `app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt`
-- [ ] CMA-50 (gêne) : Dans le Mix, quand je touche le nom d'une piste, ses effets et courbes s'ouvrent. _(reste : le nom « 808 808 » doublé)_
-- [ ] CMA-60 (gêne) : Avec un compresseur fort et la musique en lecture, la réduction de gain bouge.
+- [x] CMA-50 (gêne) : Dans le Mix, quand je touche le nom d'une piste, ses effets et courbes s'ouvrent. _(reste : le nom « 808 808 » doublé)_ (preuve : F35MixTest)
+- [x] CMA-60 (gêne) : Avec un compresseur fort et la musique en lecture, la réduction de gain bouge. (preuve : F35MixTest)
 - [ ] CMA-71 (gêne) : Le tuto me fait régler le volume cible là où il se trouve, et le chapitre se coche quand je l'ai réglé.
 - [ ] CMA-52 (gêne) : Pendant le tuto, « Automatiser » et les puces de volume cible (Club) restent au-dessus du panneau et répondent.
-- [ ] SEA-53 (gêne) : Quand j'ouvre l'onglet Mix en Pro, la page s'ouvre en haut sur les tranches de volume.
+- [x] SEA-53 (gêne) : Quand j'ouvre l'onglet Mix en Pro, la page s'ouvre en haut sur les tranches de volume. (preuve : F35MixTest)
 - [ ] SEA-56 (gêne) : Quand j'exporte en MIDI, la confirmation apparaît tout de suite là où je regarde.
+
+Reste : 3
 
 ### F36 · MIXEUR 3 · Mix : SimpleMix.kt (6 gênes)
 Couloir : MIXEUR
@@ -542,12 +572,14 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/mixer/EffectsBox.kt`
 - `app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt`
 - `app/src/main/java/com/pocketstudio/app/mixer/Console.kt`
-- [ ] SEA-86 (gêne) : Quand je cherche l'export MIDI dans Mix › Exporter, je le vois sans deviner « Avancé » ni faire défiler.
-- [ ] DIALOG-05 (gêne) : Quand je garde le doigt sur une ambiance, morceau arrêté, j'entends l'ambiance pendant l'appui.
+- [x] SEA-86 (gêne) : Quand je cherche l'export MIDI dans Mix › Exporter, je le vois sans deviner « Avancé » ni faire défiler. (preuve : F36ExportMidiTest)
+- [x] DIALOG-05 (gêne) : Quand je garde le doigt sur une ambiance, morceau arrêté, j'entends l'ambiance pendant l'appui. (preuve : C05AuditionPlaysTest)
 - [ ] DIALOG-06 (gêne) : Quand j'ouvre les effets depuis Pad Live, le titre nomme Pad Live (ou sa piste), pas « Remix ».
-- [ ] CMA-38 (gêne) : Dans le Mix du Mode simple, je vois toutes mes pistes, Acid 303 comprise.
+- [x] CMA-38 (gêne) : Dans le Mix du Mode simple, je vois toutes mes pistes, Acid 303 comprise. (preuve : C05SimpleMixAcidTest)
 - [ ] SONS-17 (gêne) : Quand la police est grande (130 à 200 %), je lis les noms des pistes du Mix sans coupure au milieu d'un mot.
 - [ ] SONS-54 (gêne) : Quand le morceau a une piste Acid 303 et une piste Voix, je les retrouve sous ces noms dans Mon morceau et dans le Mix.
+
+Reste : 3
 
 ### F37 · MIXEUR 4 · Mix : WhatPlays.kt (1 gêne)
 Couloir : MIXEUR
@@ -555,41 +587,49 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/mixer/WhatPlays.kt`
 - [ ] DIALOG-111 (gêne) : Quand j'ouvre « Ce qui joue », une piste muette ou une courbe d'une autre partie est signalée comme ne jouant pas ici.
 
+Reste : 1
+
 ### F38 · MORCEAU 2 · Morceau, parties, timeline : PartSheet.kt (6 gênes)
 Couloir : MORCEAU
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt`
 - `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
 - `ui-components/src/main/java/com/pocketstudio/ui/Adaptive.kt`
-- [ ] DIALOG-38 (gêne) : Quand je duplique une partie, un message parle de cette copie (et dit si elle est liée), sans toast périmé qui cache le bouton.
-- [ ] DIALOG-39 (gêne) : Quand je touche « Éditer toutes les parties », un éditeur s'ouvre sur les parties ensemble.
-- [ ] DIALOG-40 (gêne) : Quand je renomme une partie en italien, le champ montre son nom actuel dans ma langue (« Ritornello »), pas « Refrain ».
-- [ ] SEA-08 (gêne) : Quand je choisis une portée dans la feuille d'une partie, la feuille reste ouverte pour que je choisisse l'action ou la longueur.
-- [ ] CMA-84 (gêne) : En paysage, l'écran du projet utilise toute la place et « Enregistrer » est visible.
-- [ ] DIALOG-140 (gêne) : Quand je lis l'aide « Morceau » en Simple, elle décrit ce que je vois (et « Ce qui joue » montre qui joue où).
+- [x] DIALOG-38 (gêne) : Quand je duplique une partie, un message parle de cette copie (et dit si elle est liée), sans toast périmé qui cache le bouton. (preuve : F38CopySaidTest)
+- [x] DIALOG-39 (gêne) : Quand je touche « Éditer toutes les parties », un éditeur s'ouvre sur les parties ensemble. (preuve : F38BSessionEditAllTest)
+- [x] DIALOG-40 (gêne) : Quand je renomme une partie en italien, le champ montre son nom actuel dans ma langue (« Ritornello »), pas « Refrain ». (preuve : PartNameFieldLanguageTest)
+- [x] SEA-08 (gêne) : Quand je choisis une portée dans la feuille d'une partie, la feuille reste ouverte pour que je choisisse l'action ou la longueur. (preuve : F38PartSheetStaysTest)
+- [x] CMA-84 (gêne) : En paysage, l'écran du projet utilise toute la place et « Enregistrer » est visible. (preuve : C06LandscapeRecordTest)
+- [x] DIALOG-140 (gêne) : Quand je lis l'aide « Morceau » en Simple, elle décrit ce que je vois (et « Ce qui joue » montre qui joue où). (preuve : F38BSongHelpTest)
+
+Reste : 0
 
 ### F39 · MORCEAU 3 · Morceau, parties, timeline : SessionScreen.kt (6 gênes)
 Couloir : MORCEAU
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
-- [ ] DIALOG-62 (gêne) : Quand je renomme une partie qui revient plusieurs fois, l'appli me prévient que toutes ses occurrences changent (ou ne renomme que celle-ci).
-- [ ] SEA-02 (gêne) : Quand j'ajoute ma première partie dans « Parties », je reste sur « Parties » pour enchaîner la suivante.
+- [x] DIALOG-62 (gêne) : Quand je renomme une partie qui revient plusieurs fois, l'appli me prévient que toutes ses occurrences changent (ou ne renomme que celle-ci). (preuve : F39PartsTest)
+- [x] SEA-02 (gêne) : Quand j'ajoute ma première partie dans « Parties », je reste sur « Parties » pour enchaîner la suivante. (preuve : C08CoquilleTest)
 - [ ] SEA-07 (gêne) : Quand je regarde la liste des parties (grande police ou tablette), chaque nom de partie tient sur une ligne lisible.
-- [ ] SEA-10 (gêne) : Quand j'ouvre la structure, je vois intro, couplet et refrain d'un coup d'œil sans six écrans de défilement.
-- [ ] SEA-11 (gêne) : Quand « une fois de plus » est grisé, une phrase me dit pourquoi.
+- [x] SEA-10 (gêne) : Quand j'ouvre la structure, je vois intro, couplet et refrain d'un coup d'œil sans six écrans de défilement. (preuve : F39PartsTest)
+- [x] SEA-11 (gêne) : Quand « une fois de plus » est grisé, une phrase me dit pourquoi. (preuve : F39PartsTest)
 - [ ] SEA-12 (gêne) : Quand je compte les parties, le même nombre s'affiche sur tous les écrans.
+
+Reste : 2
 
 ### F40 · MORCEAU 4 · Morceau, parties, timeline : SessionScreen.kt (6 gênes)
 Couloir : MORCEAU
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
 - `app/src/main/java/com/pocketstudio/app/session/PartSheet.kt`
-- [ ] SEA-15 (gêne) : Quand je touche le « + » à côté d'une partie, je comprends qu'il ajoute une répétition (ou il ajoute une partie).
-- [ ] SEA-17 (gêne) : Quand je touche la flèche d'une carte, elle s'ouvre et sa flèche montre l'état ouvert.
-- [ ] SEA-20 (gêne) : Quand une partie est jouée une fois, la liste et sa fiche disent le même nombre de lectures.
-- [ ] SEA-23 (gêne) : Quand le morceau joue, l'étiquette « en lecture » suit la partie qui joue vraiment.
-- [ ] SEA-33 (gêne) : Quand je fais un appui long sur une partie à ajouter, les options s'ouvrent au lieu d'ajouter la partie.
-- [ ] SEA-34 (gêne) : Quand je veux allonger la dernière partie (Fin), son bouton est visible et répond sans faire défiler.
+- [x] SEA-15 (gêne) : Quand je touche le « + » à côté d'une partie, je comprends qu'il ajoute une répétition (ou il ajoute une partie). (preuve : F40SongTest)
+- [x] SEA-17 (gêne) : Quand je touche la flèche d'une carte, elle s'ouvre et sa flèche montre l'état ouvert. (preuve : F40SongTest)
+- [x] SEA-20 (gêne) : Quand une partie est jouée une fois, la liste et sa fiche disent le même nombre de lectures. (preuve : F40SongTest)
+- [x] SEA-23 (gêne) : Quand le morceau joue, l'étiquette « en lecture » suit la partie qui joue vraiment. (preuve : F40SongTest)
+- [x] SEA-33 (gêne) : Quand je fais un appui long sur une partie à ajouter, les options s'ouvrent au lieu d'ajouter la partie. (preuve : F41SongTest)
+- [x] SEA-34 (gêne) : Quand je veux allonger la dernière partie (Fin), son bouton est visible et répond sans faire défiler. (preuve : F41LastPartAbovePanelTest)
+
+Reste : 0
 
 ### F41 · MORCEAU 5 · Morceau, parties, timeline : SessionScreen.kt (6 gênes)
 Couloir : MORCEAU

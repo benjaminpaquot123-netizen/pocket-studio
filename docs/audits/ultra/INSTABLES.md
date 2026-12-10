@@ -24,3 +24,4 @@ Un test de ce registre qui retombe se relance ; il ne devient jamais un « vrai 
 - 2026-12-09, lot K3, RÉGLÉ `charge_silent_strips_stay_in_budget` : verdict déplacé dans `cost_count.cpp` (« silent heavy strips », compté, déterministe) ; le chrono de `charge_tests.inc` n'est plus qu'indicatif.
 - 2026-12-09, lot K3, RÉGLÉ `drive_effects_cpu` (master_tests.inc) : verdict déplacé dans `cost_count.cpp` (« distortion insert », « saturation insert », comptés). `master_cpu_budget` : déjà indicatif depuis K2 (déjà fait).
 - 2026-12-10, CI 1103 (paquet 3), `com.pocketstudio.app.tuto.T4BarPagesInSightTest#barChoiceWholeAt130` : rouge (première barre sous « Partie » ou dans le fondu, 291 contre 251+42), verte à la relance. Lot banc à ouvrir dès qu'une zone tuto est libre.
+- 2026-12-10, CI 1108 (paquet 5), `com.pocketstudio.app.ui.Tour8PlusRowsFitTest#german130` : rouge (« the Plus page never came », 72 s), verte à la relance. Lot banc à ouvrir.

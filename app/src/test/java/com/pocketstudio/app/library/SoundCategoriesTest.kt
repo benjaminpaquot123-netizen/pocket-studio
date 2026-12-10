@@ -22,11 +22,18 @@ class SoundCategoriesTest {
         }
     }
 
+    /**
+     * Lot KICK-3 (K3-3) replaces the old « afro house's kick takes its pack first »: Benjamin chose afro house's
+     * studio kick, so the kit comes first for its kick; a line without a kit voice whose style has no such choice
+     * (dnb's kick, a pack file) still takes the pack first.
+     */
     @Test
     fun aLineWithoutAKitVoiceStillTakesThePackFirst() {
         val installed = listOf(packFor(afro))
         val kick = afro.lines.first { it.voice == null && it.role.id == "kick" }
-        assertEquals("pack:" + afro.id, soundCategories(kick.role, afro.id, installed).first().id)
+        assertEquals(KIT_CATEGORY, soundCategories(kick.role, afro.id, installed).first().id)
+        val dnb = StarterWizard.style("dnb")!!
+        assertEquals("pack:" + dnb.id, soundCategories(kick.role, dnb.id, listOf(packFor(dnb))).first().id)
     }
 
     @Test

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
@@ -55,6 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -118,6 +120,13 @@ internal fun subOf(m: PackManifest, file: String, name: String): String? = when 
     "Bruitages", "Acoustique" -> SoundShelves.groupOfName(name)
     else -> SoundCharacter.of(m.id, file)
 }
+
+/**
+ * The folder a live pad's sound chooser opens on: the chosen family's sounds, to hear at once.
+ * Lot SONS-1, V26-16: never « Fête » (a klaxon for « Stabs »); no sound of that family yet: the folders.
+ */
+fun liveStartFolder(shelves: List<SoundShelf>): String? =
+    shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 }?.id
 
 /**
  * The folders of a sound chooser, built from the categories its caller already lists (in their
@@ -223,6 +232,11 @@ class ShelfBrowserUi(
     val use: String = "",
     /** A touch chooses the sound (and plays it) instead of only playing it: the assistant's lines. */
     val pickOnTap: Boolean = false,
+    /**
+     * Lot SONS-1 (V26-16, V26-18), a live pad's chooser: each sound has its own « Écouter » button, and a
+     * [start] known later (the packs read after opening) is followed while the user has not moved nor searched.
+     */
+    val live: Boolean = false,
     /** « Ma bibliothèque »: its sounds (null: not offered here) and what to show inside it. */
     val mine: List<SoundOption>? = null,
     val mineContent: (@Composable () -> Unit)? = null,
@@ -320,6 +334,13 @@ private const val PAGE = 30
 fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Modifier = Modifier) {
     var at by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
     var query by rememberSaveable(ui.stateKey) { mutableStateOf("") }
+    // Lot SONS-1, V26-16 (a live pad's chooser only): a start that comes later (the packs read after opening) is
+    // followed while the folder shown is still the first one and nothing is searched; a folder the user opened stays.
+    var opened by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
+    if (ui.live && ui.start.orEmpty() != opened) {
+        if (at == opened && query.isBlank()) at = ui.start.orEmpty()
+        opened = ui.start.orEmpty()
+    }
     androidx.compose.runtime.LaunchedEffect(ui.searchAsked) {
         ui.searchAsked?.let { query = it.take(60); at = "" }
     }
@@ -473,6 +494,15 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
             wave = option.wave,
             trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Lot SONS-1, V26-18: each sound heard before it is placed (the preview, as a touch on the tile).
+                    if (ui.live && !ui.pickOnTap) {
+                        // Its name says what it does (« Écouter »): no « ? » to add (ScreenScanTest census, HELP; as ShareSheet's « La suite »).
+                        IconButton(onClick = { actions.preview(option) }, modifier = Modifier.testTag("${tag}_listen_$i")
+                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("${tag}_listen_$i")) }) {
+                            Icon(if (playing) Icons.Filled.GraphicEq else Icons.Filled.PlayArrow, contentDescription = tr("Écouter"),
+                                tint = if (playing) look.color else Neon.TextSecondary)
+                        }
+                    }
                     if (key != null) {
                         val fav = key in favorites
                         IconButton(onClick = { actions.toggleFavorite(option) }, modifier = Modifier.testTag("${tag}_fav_$i")) {

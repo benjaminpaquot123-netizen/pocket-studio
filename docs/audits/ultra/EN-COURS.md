@@ -1,5 +1,6 @@
 # En cours
 
+> **2026-12-10 10 h 05** : tri v28 fini 2485288cb (1,42 $, archivé ; reste sur eq/tri-moteur-seul-v28, jamais fusionné) : chiffres arrivés, 0 coupure, mais 99e centile > 50 % (pop pire bloc 92 %) ; kick v1 absent de la v28 ; MS28-01 à 08. Ouvert : lot MS-3 (session_014RxrDKhQiyqXgyM83oP6o1, eq/lot-ms3 : MoteurSeul*.kt, Robot.kt, Rapport.kt ; MS28-03/04/07/08). MS28-01 = chantier son après une passe longue ; MS28-02 = kick dans la prochaine BenStudio Test.
 > **2026-12-10 09 h 57** : KICK-2 fini 6272c59d (eq/kick-1) : page privée de 79 kicks (65 propres, 14 suspects : 4 trop forts à sec deep_house/gabber/liquid_dnb/afrobeats, 6 kicks studio v0 + kit v0 clic à l'attaque, 1 clic à la refrappe, 808 phonk décalée DC, 3 kicks de pack fin coupée net) ouverte à Benjamin ; on attend ses choix. Tuto Techno Pro : 0 alerte en direct.
 > **2026-12-10 09 h 54** : rapport Moteur seul v28 reçu de Benjamin (lien Drive hors dépôt). Tri ouvert : session_014RxrDKXEnwmrFots7mj8kx (eq/tri-moteur-seul-v28, docs/audits/ultra/tri-moteur-seul-v28/ seulement). Au travail : COQUILLE-1, KICK-2, GUIDE-2, tri v28 ; CI 1103 paquet 3.
 > **2026-12-10 09 h 53** : P3 pré-vol PRÊT sur eq/paquet-3 786fc437a (550 + 1527 + 89 + 451 tests, compilation, garde-integration). CI 1103 lancée (run 48508726138), attente ci-attente.sh.

@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 09 h 05** : MS-2 fini 60fd91a3 (eq/lot-ms2, 5,18 $, gardé jusqu'à la CI du paquet) ; paquet 3 assemblé eq/paquet-3 786fc437a ; pré-vol confié au lot P3 (session_014RxrDLoenZCc5Nmup1fpjC). SON-1 archivé (5,21 $). Au travail : KICK-1, SON-2, P3.
+
 > **2026-12-10 08 h 39** : SON-1 bloqué cfa02d5be (3,52 $) : V26-10 non reproduit sur Linux (p99 17 à 26 %, pire bloc 53 à 59 % au seul chargement du projet, 0 craquement) : le pic du téléphone vient sans doute de l'écran, à confirmer par MS-2 puis v28 ; V26-15 déjà fait côté écran (V26LibraryTouchHeardTest) ; V26-17, T12-05, T12-71 hors liste. Ouvert : SON-2 (session_014RxrDLFqN2YfbXr211HPEE, eq/lot-son-2 depuis eq/lot-son-1 : PadLiveRoute, PadLiveController, RhythmViewModel, SongTimeline, SoundLibraryViewModel, MasterLoudness, Loudness, TargetReach). SON-1 s'archive dès qu'il est au repos. Au travail : MS-2, KICK-1, SON-2.
 
 > **2026-12-10 08 h 30** : Benjamin : « Enclenche le chantier kick aussi même si ça fait une troisième discussion ». Ouvert : KICK-1 (session_014RxrDJdDBSoC9DydGeNUwU, eq/kick-1 : DrumKit.*, StudioVoices.h, FreeKicks.*, DriveShaper.h, StyleRecipes.kt ; techno, deep/tech house, acid_techno ; MP3 avant-après par Artifact). Au travail : SON-1, MS-2, KICK-1.

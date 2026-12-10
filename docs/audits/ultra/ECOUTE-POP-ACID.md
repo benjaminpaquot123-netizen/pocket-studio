@@ -52,3 +52,10 @@ première nappe par défaut, comme au lot V29. Techno et acid techno inchangées
   sont à mettre à jour ; deux tests rouges sinon (`ms28_03_*`). Non touché.
 
 Écoute avant-après : page Artifact privée (url dans le message au chef).
+
+## Relecture neuve
+
+Sous-agent neuf sur e414b39c..9fe8ae7a : rien de grave. Les quatre tests de PopListenTest
+tombent sur l'ancienne recette ; StyleRecipes.kt identique au générateur ; seul le bloc
+pop de bass.json change ; aucun audio, lien, pack ni vendeur. Note : une glisse `/` dans
+la basse compterait comme une note (la pop n'en a pas).

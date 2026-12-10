@@ -1,5 +1,6 @@
 # En cours
 
+> **2026-12-10 09 h 54** : rapport Moteur seul v28 reçu de Benjamin (lien Drive hors dépôt). Tri ouvert : session_014RxrDKXEnwmrFots7mj8kx (eq/tri-moteur-seul-v28, docs/audits/ultra/tri-moteur-seul-v28/ seulement). Au travail : COQUILLE-1, KICK-2, GUIDE-2, tri v28 ; CI 1103 paquet 3.
 > **2026-12-10 09 h 53** : P3 pré-vol PRÊT sur eq/paquet-3 786fc437a (550 + 1527 + 89 + 451 tests, compilation, garde-integration). CI 1103 lancée (run 48508726138), attente ci-attente.sh.
 > **2026-12-10 09 h 49** : GUIDE-1 fini 178d9ca3 (eq/lot-guide-1 ; 5,40 $ ; T12-05 guide vert ; V26-12 déjà fait côté appli, raté = recette robot SEA-72 ; T12-04 bloqué ShareSheet/RhythmViewModel ; T12-18, T12-19 bloqués AppRoot.kt). Même discussion (103 k) reprend GUIDE-2 : T12-04, câblage T12-05 (RhythmViewModel), V26-12 recette SEA-72, test guide_card_status à l'écran. T12-18, T12-19 : lot après COQUILLE-1 (AppRoot). Au travail : COQUILLE-1, KICK-2, GUIDE-2 ; P3 pré-vol.
 > **2026-12-10** : BenStudio Test v28 envoyée à Benjamin (b06470bd9 sur eq/bentest-v28, 451 tests verts, check-apk OK ; CI GitHub après).

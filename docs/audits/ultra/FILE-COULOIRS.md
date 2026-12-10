@@ -8,6 +8,8 @@ Compteur : 63 lots, 323 lignes (311 défauts de FILE-PRIORITE hors P01, plus 11 
 
 Balayage du 2026-12-10 (lot TRI-COULOIRS, preuves par tests ciblés verts) : 216 cochés (204 par ce balayage, 12 déjà cochés par F09 et F10), 107 restants. Lots entièrement faits (25) : F01, F02, F03, F05, F09, F10, F12, F14, F15, F19, F20, F23, F24, F30, F31, F33, F38, F40, F43, F50, F51, F52, F53, F57, F60. Lots ouverts (restants) : F04 (3), F06 (1), F07 (3), F08 (3), F11 (2), F13 (1), F16 (4), F17 (1), F18 (1), F21 (2), F22 (3), F25 (1), F26 (5), F27 (4), F28 (5), F29 (2), F32 (5), F34 (3), F35 (3), F36 (3), F37 (1), F39 (2), F41 (1), F42 (1), F44 (3), F45 (6), F46 (4), F47 (2), F48 (2), F49 (1), F54 (1), F55 (3), F56 (4), F58 (4), F59 (1), F61 (6), F62 (6), F63 (4).
 
+Attention : une case cochée = test ciblé vert du lot qui a corrigé (niveau logique ou composant), pas un constat de testeur. Relecture neuve de 5 cases tirées au hasard : 1 preuve complète (SEA-05), 4 partielles (CMA-84 : place en paysage non mesurée ; SONS-83 : texte présent, pas sa visibilité ; LP-46 : annulation simulée ; TUTOB-31 : carte du tuto non lue). Ces cases restent « tenté » jusqu'au constat.
+
 ## Règles
 
 1. Ordre : on prend le premier lot de la liste dont le couloir est libre (aucun autre lot du même couloir ouvert). F01 et F02 (AppRoot) d'abord, juste après P01 ; puis F06 à F22, le premier lot de chaque couloir, qui porte ses graves (les graves de P02 à P09 y sont regroupés par fichier) ; puis les gênes ; les détails à la fin (seulement les traductions P69 à P73, et quatre détails de Pads live).

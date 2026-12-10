@@ -28,6 +28,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
@@ -117,7 +123,7 @@ fun MidiScreen(
             }
             MidiFileCard(actions)
             // ACID-ASSIST-1, LP-64: without MIDI, said once above, the MIDI settings below are greyed and do not answer.
-            NoMidiGreyed(ui.available) { controller?.invoke() }
+            NoMidiGreyed(ui.available, "midi_greyed_controller") { controller?.invoke() }
             NeonCard {
                 SectionLabel(tr("Horloge"))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -139,7 +145,7 @@ fun MidiScreen(
                 }
             }
             // The automatic knobs first (phase 39): MIDI learn is for whoever wants more.
-            NoMidiGreyed(ui.available) { autoKnobs?.invoke() }
+            NoMidiGreyed(ui.available, "midi_greyed_knobs") { autoKnobs?.invoke() }
             LearnCard(learn, ui.available)
         }
     }
@@ -176,13 +182,31 @@ private fun MidiFileCard(actions: MidiActions) {
     }
 }
 
-/** ACID-ASSIST-1, LP-64: [content] as it is with MIDI, else faded and deaf to touches (nothing there can work). */
+/**
+ * ACID-ASSIST-1, LP-64: [content] as it is with MIDI, else faded and deaf: no touch reaches it, TalkBack and the keyboard
+ * do not see its controls (the page above says why once), and a vertical drag started on it still scrolls the page,
+ * handed to the parent scroll through nested scroll.
+ */
 @Composable
-private fun NoMidiGreyed(available: Boolean, content: @Composable () -> Unit) {
+private fun NoMidiGreyed(available: Boolean, tag: String, content: @Composable () -> Unit) {
     if (available) { content(); return }
-    Box(Modifier.alpha(0.38f).pointerInput(Unit) {
-        awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } }
-    }) { content() }
+    val dispatcher = remember { NestedScrollDispatcher() }
+    val connection = remember { object : NestedScrollConnection {} }
+    Box(
+        Modifier.testTag(tag).alpha(0.38f).nestedScroll(connection, dispatcher).pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) {
+                    awaitPointerEvent(PointerEventPass.Initial).changes.forEach { change ->
+                        val dy = change.position.y - change.previousPosition.y
+                        if (change.pressed && change.previousPressed && dy != 0f) {
+                            dispatcher.dispatchPostScroll(Offset.Zero, Offset(0f, dy), NestedScrollSource.UserInput)
+                        }
+                        change.consume()
+                    }
+                }
+            }
+        },
+    ) { Box(Modifier.clearAndSetSemantics { }) { content() } }
 }
 
 @Composable

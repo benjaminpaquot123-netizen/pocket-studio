@@ -55,9 +55,9 @@ class AcidAssist1MidiTest {
         compose.onNodeWithTag("midi_follow").performScrollTo().assertIsNotEnabled()
         compose.onNodeWithTag("midi_send_clock").performScrollTo().assertIsNotEnabled()
         compose.onNodeWithTag("midi_learn_add").performScrollTo().assertIsNotEnabled()
-        // Touch does nothing, and TalkBack or a keyboard cannot reach them either (review: semantic clicks).
-        compose.onNodeWithTag("t_controller", useUnmergedTree = true).assertDoesNotExist()
-        compose.onNodeWithTag("t_knobs", useUnmergedTree = true).assertDoesNotExist()
+        // Touch does nothing, and TalkBack (the merged tree) cannot reach them either (review: semantic clicks).
+        compose.onNodeWithTag("t_controller").assertDoesNotExist()
+        compose.onNodeWithTag("t_knobs").assertDoesNotExist()
         compose.onNodeWithTag("midi_greyed_controller").performScrollTo().performTouchInput { click() }
         compose.onNodeWithTag("midi_greyed_knobs").performScrollTo().performTouchInput { click() }
         assertEquals("the controller's and the knobs' settings must not answer without MIDI", 0, touched)

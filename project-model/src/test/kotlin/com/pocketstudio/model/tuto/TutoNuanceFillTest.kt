@@ -40,7 +40,10 @@ class TutoNuanceFillTest {
                 val o = TutoPlay.play(s, p, target, level)
                 p = o.project
                 val before = o.before
-                if (s.check != "fill" || o.end != End.Done || before == null) continue
+                if (s.check != "fill") continue
+                // The stricter count must never refuse the demo's own gesture (fresh review): every fill still ticks.
+                if (o.end != End.Done) { bad += "$style $level ${s.id}: « Montre-moi » ne la coche plus (${o.end})"; continue }
+                if (before == null) continue
                 val added = o.project.allScenes.flatMapIndexed { i, sc ->
                     sc.drums.lanes.flatMapIndexed { l, lane ->
                         val old = before.allScenes.getOrNull(i)?.drums?.lanes?.getOrNull(l)?.hits.orEmpty()

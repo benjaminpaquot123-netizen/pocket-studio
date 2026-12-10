@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 13 h 1x** : relance CI 1107 encore rouge sur les deux mêmes tests : vrai rouge. Correction KICK-3b renvoyée à la discussion KICK-3 (session_014RxrDJdDBSoC9DydGeNUwU, 136 k) sur eq/kick-3 ; P5 se refait après. Au travail : GUIDE-4, KICK-4, KICK-3b.
+
 > **2026-12-10 12 h 5x** : CI paquet 5 (1107, 9be25dcd) ROUGE : F02TutoKitWholeTest.theWholeTechnoKitLandsAndIsSaidTechno (pad du kick hors du kit) et Lot6VmTutoKitNameTest.theRumblesPadKeepsItsNameAfterTheKit (« Kick studio » au lieu de « Kick ») : suite du kick tuto de KICK-3. Relance des jobs rouges lancée ; les deux classes entrent dans garde-classes.txt.
 
 > **2026-12-10 12 h 20** : KICK-4 ouvert (session_014RxrDJQ79Bs6fp96UVrrei, eq/kick-4 depuis eq/paquet-5 : K4-1 kicks trop forts, K4-2 dnb kick_02 coupé, K4-3 sel_hard cassé, K4-4 mode hard sans montée ; StudioVoices.h, Sampler, DrumKit, StudioDrums.kt, KickChoices.kt, SoundLibraryViewModel.kt, tests et banc kick-dry). SON-2 archivé (5,89 $, paquet 4 entré). Au travail : GUIDE-4, KICK-4.

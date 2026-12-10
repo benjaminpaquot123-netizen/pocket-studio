@@ -1,5 +1,6 @@
 # En cours
 
+> **2026-12-10 08 h 10** : BenStudio Test v27 compilée en local (bd0b74782 sur eq/bentest-v27 = intégration cd3b1fec3 + numéro 27 et changelog ; tests bentest verts, check-apk OK) et envoyée à Benjamin. Tous les scénarios gardés (100 au robot) pour vérifier la réparation du robot. Suivant : rapport v27, puis le chantier du kick.
 > **2026-12-10 01 h 5x** : paquet 2 ENTRÉ (CI 1102 verte sur 8d71aa75d ; 12 captures périmées, avertissement). Pré-vol P2 vert (550 + 1527 + 89 + 458 tests, compilations). Coûts : R2-bis 4,20 $, sondes 8,88 $, K4 11,72 $, P2 3,09 $ ; archivés. Aucune discussion ouverte : file du chef vide jusqu'au go v27 de Benjamin.
 
 > **2026-12-10 00 h 1x** : K4 FINI 7035e458 (17 tests chronométrés au compteur, 20/20 sous charge, 808 tient à 1,802, déterminisme bit à bit ; coût 10,80 $). Paquet 2 assemblé par le chef : eq/paquet-2 8d71aa75d = K4 + sondes 45c0a165 + intégration cacaaaa9 (r2bis déjà dans K4). Pré-vol confié à P2 session_014RxrDLFTJ9XLkKUFqFDvNw ; CI après son « fini ».

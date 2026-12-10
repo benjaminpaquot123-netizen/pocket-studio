@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 18 h 35** : autorisation permanente de Benjamin (toujours 2 discussions au travail) ; fusion à la main 7b54208ff pardonnée (aa54e5fbd). Ouverts : COQUILLE-2 (session_014RxrDK5H5d2dwzycMQtPte, eq/lot-coquille-2 : AppRoot/Components/Spotlight, T12-33, reste SHARE-1, INST-2 cause 1, L32) et BANC-INST-4 (session_014RxrDKANRxoxvX2mxPiPmo, eq/lot-banc-inst-4 : CutF20bThumbTest seul). Paquet 7 (eq/paquet-7 903bc0369) en CI. Go BenStudio Test v29 donné : après l'entrée du paquet 7.
+
 > **2026-12-10 18 h 0x** : paquet 6 ENTRÉ (CI 1113 verte à la relance, c97f40b24) : MS-3 (5,63 $), MS-4 (9,89 $, ligne DECISIONS), GUIDE-3 (7,14 $), GUIDE-4 (10,17 $), P6 (1,46 $) ; discussions archivées. CutF20bThumbTest#cma03_overviewOpensFromItsLine instable (INSTABLES.md) → lot banc à ouvrir. Paquet 7 : SYNTH-1 17063ba60, BANC-INST-2 a43d75ea, BANC-INST-3 c6fb2435e. Ouvertures de discussions refusées par le contrôle automatique : demande d'autorisation à Benjamin.
 
 > **2026-12-10 17 h 3x** : BANC-INST-2 cause 2 faite a43d75ea (Tour8PlusRowsFitTest#german130, 380/380 sous charge), gardé pour le paquet 7. Cause 1 (T4BarPagesInSightTest#barChoiceWholeAt130) dans l'appli : AppRoot.kt LaunchedEffect(tutoReveal) l. 2224/2337/2546 + learn/Spotlight.kt reveal : un reveal relancé avec la même liste ne remet pas drum_pages sous le fondu ; rouge sûr = settle() avant performClick sur tuto_need dans play() → à ajouter à COQUILLE-2 (en attente d'autorisation d'ouverture). Au travail : aucune.

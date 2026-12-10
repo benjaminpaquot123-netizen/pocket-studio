@@ -43,6 +43,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -288,7 +289,9 @@ fun SynthScreen(
             // Audit ultra round 2, n° 27 (seat B c, a foldable opened: 300 dp of grid, about 450 px of 1243): … when both
             // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
             tabletUpright -> if (maxHeight - 480.dp >= 300.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
-            else -> 380.dp
+            // Audit ultra round 12, T12-18: a phone's 380 dp at most, never taller than the page's box (130 % with the
+            // Guide's bar under it: about 220 dp), the roll's tools row a short scroll above it.
+            else -> minOf(380.dp, maxHeight - 48.dp).coerceAtLeast(160.dp)
         }
         // A wide tablet held upright: a wider keyboard (three octaves, like lying down).
         val wide = maxWidth >= com.pocketstudio.ui.TWO_PANES_FROM
@@ -316,7 +319,7 @@ fun SynthScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 tracks?.takeIf { it.showBar }?.let { TrackBar(it) }
-                ModeSwitch(showNotes, tracks, onChange = pickMode)
+                ModeSwitch(showNotes, tracks, notes = notes, onChange = pickMode)
                 // Testers (lot « tuto 5 »): the track's sound was four screens under the notes, nothing said it was there.
                 // Tour 6, seats Bb-7/Bb-8 (H5, H7): a tutorial step on the track's sound brings this button into view by itself.
                 androidx.compose.runtime.DisposableEffect(Unit) {
@@ -413,7 +416,7 @@ fun SynthScreen(
                     // Lot 2 review: the switch at its own width, the free room after it (filling the whole
                     // row, it squeezed the others to nothing; weighted to what they left, on a small phone
                     // lying down that was nothing, and « Notes » could not be touched).
-                    if (notes != null) ModeSwitch(showNotes, tracks, Modifier, fill = false, onChange = pickMode)
+                    if (notes != null) ModeSwitch(showNotes, tracks, Modifier, fill = false, notes = notes, onChange = pickMode)
                     if (tall && !chordPads) KeyLayoutChips(keyLayout, setKeyLayout, wideOctaves = landOctaves)
                     Box(Modifier.weight(1f))
                     ChordChip(chordKeys) { chordKeys = it }
@@ -484,9 +487,9 @@ fun SynthScreen(
                         chordPads = chordPads, onChordPads = { chordPads = it },
                         keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = true, keysAbove = true,
                         onHarmony = notes?.actions?.setHarmony)
-                    if (notes != null) ModeSwitch(showNotes, tracks, onChange = pickMode)
+                    if (notes != null) ModeSwitch(showNotes, tracks, notes = notes, onChange = pickMode)
                 } else {
-                if (notes != null) ModeSwitch(showNotes, tracks, onChange = pickMode)
+                if (notes != null) ModeSwitch(showNotes, tracks, notes = notes, onChange = pickMode)
                 record?.invoke(false)
                 KeyboardCard(octave, octaves = uprightOctaves, height = if (tabletUpright) 190.dp else 150.dp, actions = actions, harmony = harmony, chordKeys = chordKeys,
                     onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
@@ -728,6 +731,9 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
 }
 
 /** The track's sound on the synth screen ([SoundArea]), as a spot. */
+/** How long « Annuler » stays in « Vider »'s place (T12-32). */
+internal const val UNDO_CLEAR_MS = 8_000L
+
 const val SOUND_AREA_SPOT = "sound_area"
 
 /** The keyboard that follows besides its keys: its handle, its title row and its paddings. */
@@ -797,8 +803,14 @@ private fun ModeSwitch(
     showNotes: Boolean, tracks: TracksUi?, modifier: Modifier = Modifier.fillMaxWidth(),
     /** « Vider » pushed to the row's end (false: right after the chips, the row's other controls after it). */
     fill: Boolean = true,
+    /** The notes shown (the selected track's, in the scene shown): what « Annuler » puts back after « Vider ». */
+    notes: NotesUi? = null,
     onChange: (Boolean) -> Unit,
 ) {
+    // Audit ultra round 12, T12-32 (seat Ba: « Leeren » emptied 8 notes, nothing asked): « Vider » still empties at once
+    // (ClearTrackTest), then gives its place to « Annuler » a few seconds, for that very track.
+    var undo by remember { mutableStateOf<Pair<Int, NoteClip>?>(null) }
+    LaunchedEffect(undo) { if (undo != null) { kotlinx.coroutines.delay(UNDO_CLEAR_MS); undo = null } }
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         FilterChip(selected = !showNotes, onClick = { onChange(false) }, label = { Text(tr("Clavier")) }, colors = chipColors(),
             modifier = Modifier.testTag("mode_keyboard"))
@@ -807,10 +819,24 @@ private fun ModeSwitch(
         // Empties this track in the scene shown, in one touch (Annuler brings it back): to take the
         // synth out of a copied scene, or start again after trying sounds.
         val clear = tracks?.clear
-        if (clear != null) {
+        val back = undo?.takeIf { it.first == tracks?.selected && notes != null }
+        if (clear != null && back != null && notes != null) {
             if (fill) androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
             TextButton(
-                onClick = { clear(tracks.selected) }, enabled = tracks.hasNotes(tracks.selected),
+                onClick = { notes.actions.replaceClip(back.second, null); undo = null },
+                modifier = Modifier.testTag("track_clear_undo"),
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, modifier = Modifier.size(18.dp))
+                com.pocketstudio.ui.WholeWordsText(" " + tr("Annuler"), maxLines = 1, minScale = 0.5f)
+            }
+        } else if (clear != null) {
+            if (fill) androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+            TextButton(
+                onClick = {
+                    notes?.clip?.takeIf { it.notes.isNotEmpty() }?.let { undo = tracks.selected to it }
+                    clear(tracks.selected)
+                },
+                enabled = tracks.hasNotes(tracks.selected),
                 modifier = Modifier.testTag("track_clear_button")
                     .semantics { contentDescription = tr("Vider cette piste dans la partie %s", tracks.scene) },
             ) {

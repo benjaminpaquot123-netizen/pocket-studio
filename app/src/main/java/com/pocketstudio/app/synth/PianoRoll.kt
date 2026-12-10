@@ -351,6 +351,15 @@ fun PianoRoll(
     // from the chords' track shown before); once per track shown, so the user's own « Accords » on it stays.
     val bassTrack = trackName?.let { com.pocketstudio.model.TrackRoles.isBassName(it) } == true
     var singleFor by rememberSaveable { mutableStateOf<String?>(null) }
+    // Audit ultra round 12, T12-73 (seat Dc: « Accords » differed from track to track): one « Accords » for the bass
+    // tracks, one for the others, each kept while the other kind is shown: leaving a bass gives the chords back.
+    // (Not during the tutorial: its steps set « Accords » themselves.)
+    var chordsOther by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var kindShown by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    if (kindShown != bassTrack) {
+        if (kindShown != null && hints.isEmpty()) { val left = chordMode; chordMode = chordsOther ?: false; chordsOther = left }
+        kindShown = bassTrack
+    }
     bassSingleNotes(bassTrack, trackName, singleFor, tutoOn = hints.isNotEmpty())?.let { (consumed, single) ->
         singleFor = consumed
         if (single) chordMode = false
@@ -897,6 +906,13 @@ private fun Grid(
         if (p.count { it in usual - 14..usual } * 2 >= p.size) null
         else (if (p.last() - p.first() <= 12) p.last() + 2 else p[p.size / 2] + 7).coerceIn(low, high)
     }
+    // Audit ultra round 12, T12-31 (seat Ab: the roll's top note cut): a line kept in the usual rows whose highest
+    // notes pass their top opens one row above its highest note, when the whole line fits the rows in sight.
+    val usualTop = clip.notes.takeIf { takeTop == null && it.isNotEmpty() }?.let { n ->
+        val top = n.maxOf { it.pitch } + 1
+        val usual = if (bassTrack) BASS_TOP else 76
+        top.takeIf { it > usual && it - n.minOf { m -> m.pitch } < (height / rowHeight).toInt() }?.coerceAtMost(high)
+    }
     val step = com.pocketstudio.app.tuto.TutoHints.step
     var placedFor by rememberSaveable { mutableStateOf<String?>(null) }
     var placed by remember { mutableStateOf(false) }
@@ -963,7 +979,7 @@ private fun Grid(
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
                 }
                 placedEarly = if (steady == null) vScroll.value else null
-            } else vScroll.scrollTo(((high - (hintTop ?: takeTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
+            } else vScroll.scrollTo(((high - (hintTop ?: takeTop ?: usualTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
         }
         if (key != null) placedFor = key
         placed = true

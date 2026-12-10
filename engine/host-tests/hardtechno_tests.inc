@@ -65,7 +65,7 @@ void testEngineReportsItsWorstBlock() {
     }
     const float worst = engine.takeWorstBlock(), gap = engine.takeWorstGap();
     std::printf("  engine: worst block %.3f (measured outside %.3f), smoothed %.3f, worst gap %.2f\n", worst, outside, engine.cpuLoad(), gap);
-    CHECK(worst > 0.0f);
+    CHECK_COUNTED(worst > 0.0f);
     CHECK_COUNTED(worst <= outside * 1.01 + 1e-4);  // inside process(): never more than its whole call
     CHECK_COUNTED(worst >= engine.cpuLoad());              // the worst is at least the average
     CHECK(gap > 0.0f);

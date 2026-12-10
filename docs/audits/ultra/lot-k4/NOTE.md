@@ -37,5 +37,14 @@ deux passages donnent les mêmes valeurs au bit près (0 écart sur les 17 tests
   mesurent leur propre classe.
 - K4-2 : mutation 808 (chaque échantillon calculé deux fois dans DrumKit) → cost_count 808 à
   2,815 M blocs/s, barre 2,523 : rouge. Sans mutation : 1,802.
-- Sous charge (4 `yes` + 5 passages côte à côte) : voir le commit de fin (20/20).
+- Sous charge : 20/20 verts (voir plus bas).
 - Durée : environ 4 min pour engine_tests_counted (17 tests × 2) sur 4 cœurs.
+
+## Après la relecture
+- Corrigé : un nom de la liste qui ne correspond à aucun test échoue (plus de passe muette) ; les
+  échecs sont remis à zéro à chaque test ; un nom inconnu ou une option dit « rien de jugé ici » ;
+  commentaires remis d'aplomb.
+- Gardé tel quel : `idle > 0` et `worst > 0` restent jugés en compté seulement (la garde refuse toute
+  durée lue et jugée au mur, même un signe) ; en build normal et sous ASan, ils s'impriment.
+- Sous charge (4 `yes` + 4 passages côte à côte, 4 cœurs) : 20/20 verts. `./scripts/host-tests.sh`
+  entier : vert (35 « ALL PASSED », la cible comptée verte). Garde verte.

@@ -4897,7 +4897,7 @@ void testEightInsertsCpuWorstCase() {
     };
     const float idle = loadOf(false), loaded = loadOf(true);
     std::printf("  engine load: %.1f %% without effects, %.1f %% with 40 heavy ones\n", idle * 100.0, loaded * 100.0);
-    CHECK(idle > 0.0f);
+    CHECK_COUNTED(idle > 0.0f);
     CHECK_COST(idle, 0.024847);
     CHECK_COUNTED(loaded > idle * 1.5f);  // the engine's own clock: counted under engine_tests_counted
 }

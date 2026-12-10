@@ -78,7 +78,11 @@ class T12ClearTrackUndoTest {
     fun annulerGoesAfterAWhile() {
         show()
         compose.onNodeWithTag("track_clear_button").performClick()
-        compose.mainClock.advanceTimeBy(UNDO_CLEAR_MS + 100)
+        compose.onNodeWithTag("track_clear_undo").assertExists()
+        compose.mainClock.autoAdvance = false
+        repeat(((UNDO_CLEAR_MS + 1_000) / 500).toInt()) { compose.mainClock.advanceTimeBy(500) }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
         compose.onNodeWithTag("track_clear_undo").assertDoesNotExist()
     }
 }

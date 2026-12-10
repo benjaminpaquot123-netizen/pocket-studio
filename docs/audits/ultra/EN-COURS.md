@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 10 h 50** : P4 ouvert (session_014RxrDNbX6BRVdNqH98qd3H) : eq/paquet-4 = intégration a7a47c011 + SON-2 f244c276 + KICK-1/2 6272c59d + GUIDE-1/2 879e1778, pré-vol. COQUILLE-1 et SONS-1 iront au paquet 5. CI 1104 tourne sur l'intégration a7a47c011.
+
 > **2026-12-10 10 h 5x** : paquet 3 entré (CI 1103 verte à la relance sur 786fc437a ; T4BarPagesInSightTest instable, ligne dans INSTABLES.md). MS-2 et P3 archivés.
 
 > **2026-12-10 10 h 4x** : GUIDE-2 fini 879e17780 (T12-04, T12-05, V26-12 ; GUIDE-1+2 : 13,09 $), gardé jusqu'à la CI du paquet 4. GUIDE-3 ouvert : session_014RxrDNst6HUppUDkvPHTkz, eq/lot-guide-3 (T12-19, T12-18 partie GuidePanel, T12-71, SHARE-1 partage annulé). Paquet 3 : CI 1103 rouge (T4BarPagesInSightTest), relance en cours.

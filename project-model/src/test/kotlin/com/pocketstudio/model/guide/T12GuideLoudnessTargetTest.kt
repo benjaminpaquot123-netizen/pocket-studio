@@ -1,9 +1,12 @@
 package com.pocketstudio.model.guide
 
+import com.pocketstudio.model.LoudnessTarget
 import com.pocketstudio.model.LoudnessTargets
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.TargetChoice
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 
 /**
@@ -13,7 +16,7 @@ import org.junit.Test
  */
 class T12GuideLoudnessTargetTest {
     private fun target(p: Project, courseStyle: String? = null): Float? =
-        GuideFacts.of(p).list.first { it.id == "master.headroom" }.values.getOrNull(1)
+        GuideFacts.of(p, courseStyle).list.first { it.id == "master.headroom" }.values.getOrNull(1)
 
     @Test
     fun anAppleTargetIsTheOneTheGuideAnnounces() {
@@ -26,5 +29,14 @@ class T12GuideLoudnessTargetTest {
     fun aFreeTargetIsTheOneTheGuideAnnounces() {
         val p = Project(name = "Libre").let { it.copy(mixer = LoudnessTargets.choose(it.mixer, TargetChoice.FREE, -11f)) }
         assertEquals(-11f, target(p)!!, 0.01f)
+    }
+
+    @Test
+    fun aSongWithoutStyleTakesTheCourseStyleAsTheMixDoes() {
+        val p = Project(name = "Cours").let { it.copy(mixer = it.mixer.copy(target = LoudnessTarget.CLUB)) }
+        val style = StarterWizard.STYLES.map { it.id }.firstOrNull { LoudnessTargets.of(p, it) != LoudnessTargets.of(p, null) }
+        assertNotNull("a style whose club target differs", style)
+        assertEquals(LoudnessTargets.of(p, style)!!, target(p, style)!!, 0.01f)
+        assertEquals(LoudnessTargets.of(p, style)!!, GuideAnalyzer.analyze(p, courseStyle = style).facts.first { it.id == "master.headroom" }.values[1], 0.01f)
     }
 }

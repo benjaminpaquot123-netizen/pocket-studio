@@ -91,8 +91,11 @@ data class GuideReport(
  */
 object GuideAnalyzer {
     /** The report on [project] (its [Project.guide] state), the Mode simple's cards only when [simple]; [now]: for « te revoilà ». */
-    fun analyze(project: Project, simple: Boolean = false, now: Long = 0L, parcours: GuideParcours = GuideLibrary.forProject(project)): GuideReport {
-        val facts = GuideFacts.of(project)
+    fun analyze(
+        project: Project, simple: Boolean = false, now: Long = 0L, parcours: GuideParcours = GuideLibrary.forProject(project),
+        courseStyle: String? = null,
+    ): GuideReport {
+        val facts = GuideFacts.of(project, courseStyle)
         val state = project.guide
         val alerts = facts.list.filter { it.severity == GuideSeverity.ALERT }.mapNotNull { f ->
             val base = GuideLibrary.alert(f.id) ?: return@mapNotNull null
@@ -168,7 +171,7 @@ object GuideAnalyzer {
  * The facts of a project and the detectors the cards ask about ([holds]). Built once per
  * analysis; [list] in a fixed order (the alerts first).
  */
-class GuideFacts private constructor(val project: Project, val song: GuideSong) {
+class GuideFacts private constructor(val project: Project, val song: GuideSong, private val courseStyle: String? = null) {
     val tracks: List<GuideTrack> get() = song.tracks
     private val byRole: Map<String, List<GuideTrack>> = song.tracks.groupBy { it.role }
     private val predicates = HashMap<String, Boolean>()
@@ -350,7 +353,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         movement(peaks)
 
         // The master.
-        val lufs = LoudnessTargets.lufs(p.mixer.target, p.style, p.mixVersion)
+        // T12-05: the one target the mix and the share read (a pro target, the course's style).
+        val lufs = LoudnessTargets.of(p, courseStyle)
         predicates["master"] = p.mixer.target != LoudnessTarget.OFF && p.mixer.masterDb <= 0.5f && p.mixer.master.any { it.effect != EffectType.NONE }
         fact(
             "master.headroom", if (p.mixer.target == LoudnessTarget.OFF && p.mixer.masterDb > 0f) GuideSeverity.WARN else GuideSeverity.INFO,
@@ -569,7 +573,7 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         )
         val ROLE_DETECTORS = setOf("has", "fx", "colour", "changed", "layered", "peaks", "start", "start_changed")
 
-        fun of(project: Project): GuideFacts = GuideFacts(project, GuideSong(project)).also { it.build() }
+        fun of(project: Project, courseStyle: String? = null): GuideFacts = GuideFacts(project, GuideSong(project), courseStyle).also { it.build() }
 
         /** [i] cuts the lows: a high-pass filter, or the parametric EQ's low cut. */
         fun isLowCut(i: Insert): Boolean =

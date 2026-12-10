@@ -160,6 +160,8 @@ class GuideViewModel(
      * choice did, said a moment with « Annuler » beside it (the app's « Fait : … »), never a line more in the panel.
      */
     private val said: (String) -> Unit = {},
+    /** T12-05: the course's style, which sets a song without one's loudness target (as the mix and the share read it). */
+    private val courseStyle: () -> String? = { null },
 ) {
     private val _ui = MutableStateFlow(GuideUi())
     val ui: StateFlow<GuideUi> = _ui.asStateFlow()
@@ -216,9 +218,9 @@ class GuideViewModel(
                 val lang = com.pocketstudio.model.i18n.I18n.lang
                 // F56, CMA-63: a solo is someone listening on purpose: its card waits for the end of the plan.
                 val read = soloWaits(p, now)
-                val r = withContext(worker) { GuideAnalyzer.analyze(read, s, now) }
+                val r = withContext(worker) { GuideAnalyzer.analyze(read, s, now, courseStyle = courseStyle()) }
                 // The Mode simple folds the other stages under « Aller plus loin »: they come from the whole parcours.
-                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(read, false, now) } else null
+                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(read, false, now, courseStyle = courseStyle()) } else null
                 // The song's sound signature once (a JSON of the whole song, G5 review): both checks read it.
                 val (fresh, levels) = withContext(worker) {
                     val m = p.guide.measures

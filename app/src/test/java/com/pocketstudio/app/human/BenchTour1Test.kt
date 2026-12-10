@@ -251,8 +251,11 @@ class BenchTour1Test : HumanTester("tour-1") {
     fun theLiveMetersRead() {
         begin(SeatOptions(simple = false))
         tap("launch_continue")
-        tap("thumb_play")
         val vm = rhythm()!!
+        // T12-71 (replaces this test's endless « ▶ le morceau » with no song): « À la fin : recommencer », so the part
+        // loops while the meters are read; with « s'arrêter » it would play once and stop.
+        vm.setSongLoops(true)
+        tap("thumb_play")
         assertTrue(vm.transport.value.playing)
         val loud = vm.loudness.value[NativeEngine.LOUDNESS_SHORT_TERM]
         val drums = vm.meters.value[0]

@@ -182,9 +182,11 @@ void testStudioKickV0Unchanged() {
         w += static_cast<double>(x[i]) * static_cast<double>(i % 97);
     }
     std::printf("  v0 fingerprint: energy %.6f weighted %.6f\n", e, w);
-    // Recorded on the code before lot KICK-1; relative, so a compiler's last-bit rounding passes.
-    CHECK(std::fabs(e / 3401.742201 - 1.0) < 1e-5);
-    CHECK(std::fabs(w / -29522.406247 - 1.0) < 1e-4);
+    // Recorded after lot KICK-3 (K3-4: the beater's 1 ms rise and the 3 ms tail on a re-hit; before
+    // it, energy 3401.742201, weighted -29522.406247: 0.05 % of the energy moved, the same kick;
+    // kick3_same_character holds its pitch and tail). Relative, so a last-bit rounding passes.
+    CHECK(std::fabs(e / 3400.147627 - 1.0) < 1e-5);
+    CHECK(std::fabs(w / -29536.017056 - 1.0) < 1e-4);
 }
 
 }  // namespace purekick_tests

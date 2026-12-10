@@ -136,11 +136,14 @@ class DrumFeelTest {
     @Test
     fun theStudioVoicesOnTheirPads() {
         // Lot KICK-STYLES: the kick lifted these mixes by less than 4 dB; they now play the free kick, louder.
-        for (id in listOf("afrobeats", "deep_house", "gabber", "liquid_dnb")) assertTrue(id, id in StudioDrums.FREE_KICKS)
+        for (id in listOf("afrobeats", "gabber", "liquid_dnb")) assertTrue(id, id in StudioDrums.FREE_KICKS)
+        // Lot KICK-1 (replaces deep house's and acid techno's free kick above): the pure studio kick.
+        assertEquals(setOf("techno", "tech_house", "deep_house", "acid_techno"), StudioDrums.PURE_KICK)
+        for (id in StudioDrums.PURE_KICK) assertTrue(id, id !in StudioDrums.FREE_KICKS)
         // Benjamin, 2026-12-01, after the before/after MP3s: minimal and jungle keep their studio kick.
         assertTrue("minimal" !in StudioDrums.FREE_KICKS)
         assertTrue("jungle" !in StudioDrums.FREE_KICKS)
-        assertEquals(11, StudioDrums.FREE_KICKS.size)
+        assertEquals(9, StudioDrums.FREE_KICKS.size)
         assertEquals(1f, WizardMix.kickTrimDb(style("afrobeats")), 1e-6f)
         assertEquals(0f, WizardMix.kickTrimDb(style("reggaeton")), 1e-6f)
         for ((s, p) in songs) {
@@ -158,13 +161,23 @@ class DrumFeelTest {
                     // Never tuned under the band's floor: a slower tail rings on into the next steps.
                     assertTrue("${s.id} $pitch", free.tailHz * Math.pow(2.0, pitch / 12.0) >= 43.0 - 1e-3)
                 }
+                // Lot KICK-1: version 1, within 45 to 55 Hz on a note of the key; deep house softer and louder.
+                s.id in StudioDrums.PURE_KICK -> {
+                    assertEquals(s.id, PadVoice.KICK_STUDIO, kick?.kind)
+                    assertEquals(s.id, 1f, kick?.param(PadVoice.VERSION))
+                    val hz = kick!!.param(PadVoice.TUNE)!!
+                    assertTrue("${s.id} $hz", hz in 45f..55f)
+                    val pc = Math.floorMod(Math.round(12 * kotlin.math.ln(hz / 440.0) / kotlin.math.ln(2.0) + 69).toInt(), 12)
+                    assertTrue("${s.id} $pc", p.harmony.inScale(pc))
+                    if (s.id == "deep_house") assertEquals(StudioDrums.DEEP_PURE_GAIN, kick.param(PadVoice.GAIN))
+                }
                 s.id in StudioDrums.HARD_KICK -> assertEquals(s.id, PadVoice.KICK_HARD, kick?.kind)
                 // Final audit (report 12): the 808 styles' kick in the 808's key too.
                 s.family in setOf("House", "Techno") || s.id in StudioDrums.BASS_808 -> assertEquals(s.id, PadVoice.KICK_STUDIO, kick?.kind)
                 else -> assertNull(s.id, kick)
             }
-            // Tuned to the key (its root, else its fifth) between 43 and 66 Hz.
-            kick?.param(PadVoice.TUNE)?.let { hz ->
+            // Tuned to the key (its root, else its fifth) between 43 and 66 Hz; the pure kick above has its own rule.
+            kick?.takeIf { s.id !in StudioDrums.PURE_KICK }?.param(PadVoice.TUNE)?.let { hz ->
                 assertTrue("${s.id} $hz", hz in 43f..66f)
                 val pc = Math.floorMod(Math.round(12 * kotlin.math.ln(hz / 440.0) / kotlin.math.ln(2.0) + 69).toInt(), 12)
                 assertTrue("${s.id} $pc", pc == Math.floorMod(p.harmony.root, 12) || pc == Math.floorMod(p.harmony.root + 7, 12))
@@ -254,5 +267,19 @@ class DrumFeelTest {
         val dark = StarterWizard.build(s, lines, StarterWizard.Mood.Dark, emptyMap())
         val happy = StarterWizard.build(s, lines, StarterWizard.Mood.Happy, emptyMap())
         assertTrue(dark.allScenes[2].drums != happy.allScenes[2].drums)
+    }
+
+    @Test
+    fun thePureKickSitsOnANoteOfTheKeyNear49Hz() {
+        // G: its root (49.0 Hz); A: its root (55.0); F minor: its minor third G# (51.9); F major: its third A (55.0).
+        assertEquals(49.0f, StudioDrums.pureKickHz(Harmony(7, Scale.Minor)), 0.05f)
+        assertEquals(55.0f, StudioDrums.pureKickHz(Harmony(9, Scale.Minor)), 0.05f)
+        assertEquals(51.9f, StudioDrums.pureKickHz(Harmony(5, Scale.Minor)), 0.05f)
+        assertEquals(55.0f, StudioDrums.pureKickHz(Harmony(5, Scale.Major)), 0.05f)
+        for (root in 0..11) for (scale in Scale.entries) {
+            val h = Harmony(root, scale)
+            val hz = StudioDrums.pureKickHz(h)
+            assertTrue("$root $scale $hz", hz in 45f..55f)
+        }
     }
 }

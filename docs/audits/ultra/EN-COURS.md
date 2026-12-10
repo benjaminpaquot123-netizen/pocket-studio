@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 11 h 5x** : paquet 4 entré (CI 1105 verte sur f4be30219 : SON-2, KICK-1/2, GUIDE-1/2). GUIDE-2 archivé. Paquet 5 à venir : COQUILLE-1 464f036e, SONS-1 2b1d99f0, MS-3 b957f740, KICK-3 dfddde75, puis MS-4, GUIDE-3.
+
 > **2026-12-10 11 h 38** : KICK-3 fini dfddde75 (eq/kick-3 ; K3-1..5 faits, K3-5 déjà fait ; page « Kicks après tri » envoyée à Benjamin ; KICK-1→3 : ~21,84 $), gardé jusqu'au paquet 5. Laissés pour plus tard : kicks trop forts à sec (deep house, gabber, liquid, afrobeats), dnb kick_02 coupé, sel_hard cassure, FX du n°2 (guide/), mode « hard » sans montée 1 ms. Au travail : MS-4, GUIDE-3 (2) ; GUIDE-4 attend.
 
 > **2026-12-10 11 h 12** : P4 fini f4be30219 (pré-vol vert ; 1,18 $), archivé. CI paquet 4 lancée sur eq/paquet-4 f4be30219. Au travail : KICK-3, MS-4, GUIDE-3 (3 ; GUIDE-4 attend la descente à 2).
@@ -227,10 +229,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1104 verte ; juge 166 (avant 166) ; captures 12 périmées
-  - tête : a7a47c01 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-10 · paquet 9 : CI 1105 verte ; juge 166 (avant 166) ; captures 24 périmées
+  - tête : f4be3021 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 12 périmées (travail « Build, unit tests, screenshots »)
+  - captures 24 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

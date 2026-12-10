@@ -115,13 +115,13 @@ class RecetteVraieAppliTest(private val id: String) {
             "LP-47" to PADLIVE, "DIALOG-17" to PADLIVE,
             "LP-12" to PADLIVE, "LP-29" to PADLIVE, "LP-48" to PADLIVE, "LP-53" to PADLIVE,
             "SEA-64" to SON,
-            "SEA-72" to GUIDE,
             "SEA-01" to BORNES, "SONS-19" to BORNES, "SONS-22" to BORNES, "TUTOA-53" to BORNES,
             "LP-03" to PADLIVE, "LP-35" to PADLIVE, "LP-36" to PADLIVE, "LP-39" to PADLIVE, "LP-46" to PADLIVE, "LP-02" to PADLIVE, "LP-04" to PADLIVE, "LP-05" to PADLIVE, "LP-32" to PADLIVE, "LP-09" to PADLIVE,
             "CMA-103" to SON, "LP-22" to SON, "DIALOG-16" to SON, "CMA-85" to SON, "CMA-89" to SON, "SONS-77" to SON,
             "DIALOG-78" to WIZ, "DIALOG-02" to WIZ, "DIALOG-104" to WIZ, "CMA-99" to WIZ, "DIALOG-73" to WIZ,
             "TUTOB-47" to TUTO, "CMA-31" to TUTO, "SONS-29" to TUTO,
             "DIALOG-120" to GUIDE, "DIALOG-125" to GUIDE,
+            "SEA-72" to VIDE,
             "SONS-21" to PROJET, "SONS-33" to PROJET, "SONS-44" to PROJET, "SONS-42" to PROJET, "SONS-43" to PROJET, "SONS-53" to PROJET, "CMA-39" to PROJET,
             "CMA-04" to REMIX, "CMA-05" to REMIX, "CMA-06" to REMIX, "CMA-13" to REMIX, "CMA-08" to REMIX, "CMA-11" to REMIX, "CMA-14" to REMIX,
             "CMA-10" to REMIX, "CMA-16" to REMIX, "CMA-17" to REMIX, "DIALOG-53" to REMIX, "DIALOG-57" to REMIX, "DIALOG-54" to REMIX,
@@ -132,6 +132,7 @@ class RecetteVraieAppliTest(private val id: String) {
         private const val SON = "it listens to or records the engine's real output"
         private const val GUIDE = "the guided-song cards and the style packs need the downloaded packs"
         private const val BORNES = "the node's window bounds read empty under Robolectric (« pos »/« fixe »)"
+        private const val VIDE = "« start_empty » rebuilds the activity, which the harness does not follow (played by RecetteSea72Test)"
         private const val REMIX = "the remix screen needs a downloaded song, absent here"
         private const val PROJET = "it reads notes of a song the test's empty project does not have (piano roll, acid line)"
 

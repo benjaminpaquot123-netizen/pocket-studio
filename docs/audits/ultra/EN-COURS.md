@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 10 h 4x** : GUIDE-2 fini 879e17780 (T12-04, T12-05, V26-12 ; GUIDE-1+2 : 13,09 $), gardé jusqu'à la CI du paquet 4. GUIDE-3 ouvert : session_014RxrDNst6HUppUDkvPHTkz, eq/lot-guide-3 (T12-19, T12-18 partie GuidePanel, T12-71, SHARE-1 partage annulé). Paquet 3 : CI 1103 rouge (T4BarPagesInSightTest), relance en cours.
+
 > **2026-12-10 10 h 2x** : tri des kicks de Benjamin rangé (kick-tri/CHOIX.md) ; chantier KICK-3 confié à session_014RxrDJdDBSoC9DydGeNUwU, branche eq/kick-3 depuis eq/kick-1 6272c59d. Fichiers interdits : ceux de SONS-1, MS-3, GUIDE-2.
 
 > **2026-12-10 10 h 11** : COQUILLE-1 fini 464f036e (eq/lot-coquille-1 ; 7,74 $ ; V26-13 déjà fait, V26-19, T12-29, T12-76 faits ; T12-70 bloqué AppRoot → SONS-1 ; T12-71 bloqué RhythmViewModel/Sequencer.h → après GUIDE-2) ; ira au paquet 4, archivé après sa CI. Ouvert : SONS-1 (session_014RxrDJhLjUpqCaaynGWc6X, eq/lot-sons-1 depuis eq/lot-coquille-1 : SoundShelfBrowser.kt, AppRoot.kt (padlive_pick, SonsHeader), SessionScreen.kt ; V26-16, T12-34, V26-18, T12-70). Au travail : GUIDE-2, MS-3, SONS-1. Suivants : T12-18/19 (GuidePanel, GuideNav, AppRoot) et T12-71 après GUIDE-2.

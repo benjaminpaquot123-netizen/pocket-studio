@@ -78,6 +78,28 @@ class PadLive1PartyTakeTest {
         assertTrue("the settings' button plays nothing", done.isEmpty())
     }
 
+    /** Fresh review: right to left (Arabic), the settings' button seen top right opens them; the mode's word, top left, plays. */
+    @Test
+    fun theSettingsButtonFollowsRightToLeft() {
+        val done = ArrayList<String>()
+        compose.setContent {
+            PocketStudioTheme {
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
+                    PadLiveScreen(ui(), PadLiveActions(touch = { pad, down -> done += "touch $pad ${if (down) "down" else "up"}" }), clockOf = { -1 }, still = true)
+                }
+            }
+        }
+        compose.onNodeWithTag("padlive_pad_1").performTouchInput { down(Offset(14.dp.toPx(), 8.dp.toPx())); up() }
+        compose.waitForIdle()
+        assertEquals("the mode's word (top left in RTL) plays", listOf("touch 1 down", "touch 1 up"), done)
+        compose.onNodeWithTag("padlive_settings").assertDoesNotExist()
+        done.clear()
+        compose.onNodeWithTag("padlive_pad_1").performTouchInput { down(Offset(width - 12.dp.toPx(), 12.dp.toPx())); up() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_settings").assertExists()
+        assertTrue("the settings' button plays nothing", done.isEmpty())
+    }
+
     /** LP-42: on the big pads, « Tout couper » and held effects (Écho, Chute, Bégaie). */
     @Test
     fun theBigPadsCutEverythingAndHoldEffects() {

@@ -129,11 +129,17 @@ class PadLive1ReachTest {
 
     /** The challenge keeps a visible part with its close button (the pads' floor must not squeeze it to nothing). */
     private fun challengeInSight() {
-        val frame = dp("padlive_challenge")
-        val close = dp("padlive_challenge_close")
-        val screen = root()
-        assertTrue("the challenge in sight (${frame.height} dp)", frame.height >= 40f)
-        assertTrue("its close button on screen ($close in $screen)", close.top >= screen.top && close.bottom <= screen.bottom + 0.5f)
+        // Fresh review: the clipped bounds (what the scroll's window shows), not the frame's own size.
+        val frame = seen("padlive_challenge")
+        val close = seen("padlive_challenge_close")
+        assertTrue("the challenge in sight (${frame.height} dp seen)", frame.height >= 40f)
+        assertTrue("its close button seen whole (${close.height} dp)", close.height >= 47f)
+    }
+
+    /** What is seen of [tag], in dp: its bounds clipped by every parent (a scroll's window included). */
+    private fun seen(tag: String): androidx.compose.ui.geometry.Rect {
+        val b = (node(tag) ?: error("no $tag")).boundsInRoot
+        return androidx.compose.ui.geometry.Rect(b.left / density, b.top / density, b.right / density, b.bottom / density)
     }
 
     // Fresh review: with very big text the pads' floor took all the room and the challenge (its close button too) vanished.

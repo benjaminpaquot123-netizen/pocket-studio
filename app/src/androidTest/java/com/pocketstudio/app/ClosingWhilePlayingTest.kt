@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -16,6 +17,7 @@ import androidx.test.rule.GrantPermissionRule
 import com.pocketstudio.app.RealUse.log
 import com.pocketstudio.app.RealUse.waitFor
 import com.pocketstudio.app.journey.Journey
+import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.engine.NativeEngine
 import org.junit.After
@@ -90,6 +92,9 @@ class ClosingWhilePlayingTest {
                     }
                 }
                 j.awaitAny("space_bar", "space_rail", timeoutMs = 20_000)
+                // T12-71: a song without a timeline set to stop plays its part once, then stops. This test
+                // closes the app while the music plays, so the song is set to start over: it plays on.
+                scenario.onActivity { ViewModelProvider(it)[RhythmViewModel::class.java].setSongLoops(true) }
                 j.tap(if (j.exists("thumb_play")) "thumb_play" else "top_song")
                 waitFor("the transport", 10) { NativeEngine.currentStep() >= 0 }
                 j.tap("tab_Live")

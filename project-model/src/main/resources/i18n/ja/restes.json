@@ -64,5 +64,6 @@
   "%d passages": "%dパッセージ",
   "1 partie différente": "異なるパート1つ",
   "%d parties différentes": "異なるパート%d個",
-  "« Partager » renomme « %s » en « %s ».": "「共有」で「%s」を「%s」に名前変更します。"
+  "« Partager » renomme « %s » en « %s ».": "「共有」で「%s」を「%s」に名前変更します。",
+  "Fermer le panneau": "パネルを閉じる"
 }

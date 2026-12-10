@@ -64,5 +64,6 @@
   "%d passages": "%d 个段落",
   "1 partie différente": "1 个不同部分",
   "%d parties différentes": "%d 个不同部分",
-  "« Partager » renomme « %s » en « %s ».": "“分享”会将“%s”重命名为“%s”。"
+  "« Partager » renomme « %s » en « %s ».": "“分享”会将“%s”重命名为“%s”。",
+  "Fermer le panneau": "关闭面板"
 }

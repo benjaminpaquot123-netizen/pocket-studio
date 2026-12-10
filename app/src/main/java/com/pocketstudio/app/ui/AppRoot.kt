@@ -4231,7 +4231,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         controller = {
                                             val knobSettings by knobsVm.settings.collectAsStateWithLifecycle()
                                             val learningControl by knobsVm.learningControl.collectAsStateWithLifecycle()
-                                            var legendScreen by rememberSaveable { mutableStateOf(com.pocketstudio.app.midi.KnobScreen.Rythme) }
+                                            val legendScreen by knobsVm.legendScreen.collectAsStateWithLifecycle()
                                             val name = midi.controller?.name
                                             val rows = remember(legendScreen, project, knobSettings, midi.controller) { knobsVm.legend(legendScreen) }
                                             com.pocketstudio.app.midi.ControllerCard(
@@ -4241,7 +4241,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                                     learningPads = midi.learningPads, learningControl = learningControl,
                                                 ),
                                                 com.pocketstudio.app.midi.ControllerCardActions(
-                                                    pickScreen = { legendScreen = it },
+                                                    pickScreen = knobsVm::pickLegend,
                                                     setLegend = knobsVm::setLegend,
                                                     learnPads = { on -> if (on) { padsHeard.clear(); midiVm.learnPads(true) } else finishPads() },
                                                     learnControl = knobsVm::learnControl,

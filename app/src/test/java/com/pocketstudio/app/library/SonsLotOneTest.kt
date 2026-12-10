@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.sounds.SoundBrowser
@@ -50,23 +51,22 @@ class SonsLotOneTest {
     /** V26-16: the packs read after the chooser opened: it moves to the family's sounds instead of staying put. */
     @Test
     fun theStartFollowsThePacksReadAfterOpening() {
-        val installed = listOf(pack("techno", "Techno", "kick"))
-        var shelves by mutableStateOf(shelvesOf(libraryChoices("kick", emptyList(), null), emptyList(), null, party = true))
+        val installed = listOf(pack("techno", "Techno", "stab"))
+        var shelves by mutableStateOf(shelvesOf(libraryChoices("stab", emptyList(), null), emptyList(), null, party = true))
         compose.setContent {
             PocketStudioTheme {
                 ShelfBrowser(
-                    ShelfBrowserUi(shelves, "kick", tag = "padlive_pick", start = liveStartFolder(shelves), stateKey = "padlive_pick_kick"),
+                    ShelfBrowserUi(shelves, "stab", tag = "padlive_pick", start = liveStartFolder(shelves), stateKey = "padlive_pick_stab"),
                     ShelfBrowserActions(preview = {}, choose = {}),
                 )
             }
         }
-        shelves = shelvesOf(libraryChoices("kick", installed, null), installed, null, party = true)
+        shelves = shelvesOf(libraryChoices("stab", installed, null), installed, null, party = true)
         compose.waitForIdle()
-        val start = liveStartFolder(shelves)
-        assertNotEquals(PartySounds.FAMILY, start)
-        // Its sounds shown, not the folders' list.
-        compose.onNodeWithTag("padlive_pick_0").assertExists()
-        compose.onNodeWithTag("padlive_pick_folder_$start").assertDoesNotExist()
+        assertEquals("Techno", liveStartFolder(shelves))
+        // The family's sounds shown (the stabs), not the folders' list nor « Fête ».
+        compose.onNodeWithText("stab 1", substring = true).assertExists()
+        compose.onNodeWithTag("padlive_pick_folder_Techno").assertDoesNotExist()
     }
 
     /** V26-18: every sound of a live pad's chooser has its own « Écouter » button (the preview, no new path). */
@@ -84,7 +84,7 @@ class SonsLotOneTest {
                 )
             }
         }
-        compose.onNodeWithTag("padlive_pick_listen_0").performScrollTo().performClick()
+        compose.onNodeWithTag("padlive_pick_sound_listen_0").performClick()
         compose.waitForIdle()
         assertEquals(1, heard.size)
         assertEquals(0, placed.size)

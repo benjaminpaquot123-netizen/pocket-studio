@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
@@ -119,9 +120,12 @@ internal fun subOf(m: PackManifest, file: String, name: String): String? = when 
     else -> SoundCharacter.of(m.id, file)
 }
 
-/** The folder a live pad's sound chooser opens on: sounds to hear at once, not a list of folders' names. */
+/**
+ * The folder a live pad's sound chooser opens on: the chosen family's sounds, to hear at once.
+ * Lot SONS-1, V26-16: never « Fête » (a klaxon for « Stabs »); no sound of that family yet: the folders.
+ */
 fun liveStartFolder(shelves: List<SoundShelf>): String? =
-    (shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 } ?: shelves.firstOrNull())?.id
+    shelves.firstOrNull { it.id != com.pocketstudio.model.PartySounds.FAMILY && it.count > 0 }?.id
 
 /**
  * The folders of a sound chooser, built from the categories its caller already lists (in their
@@ -323,6 +327,13 @@ private const val PAGE = 30
 @Composable
 fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Modifier = Modifier) {
     var at by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
+    // Lot SONS-1, V26-16: a start that comes later (the packs read after opening) is followed while the
+    // folder shown is still the first one; a folder the user opened stays.
+    var opened by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
+    if (ui.start.orEmpty() != opened) {
+        if (at == opened) at = ui.start.orEmpty()
+        opened = ui.start.orEmpty()
+    }
     var query by rememberSaveable(ui.stateKey) { mutableStateOf("") }
     androidx.compose.runtime.LaunchedEffect(ui.searchAsked) {
         ui.searchAsked?.let { query = it.take(60); at = "" }
@@ -477,6 +488,13 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
             wave = option.wave,
             trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Lot SONS-1, V26-18: each sound heard before it is placed (the preview, as a touch on the tile).
+                    if (!ui.pickOnTap) {
+                        IconButton(onClick = { actions.preview(option) }, modifier = Modifier.testTag("${tag}_listen_$i")) {
+                            Icon(if (playing) Icons.Filled.GraphicEq else Icons.Filled.PlayArrow, contentDescription = tr("Écouter"),
+                                tint = if (playing) look.color else Neon.TextSecondary)
+                        }
+                    }
                     if (key != null) {
                         val fav = key in favorites
                         IconButton(onClick = { actions.toggleFavorite(option) }, modifier = Modifier.testTag("${tag}_fav_$i")) {

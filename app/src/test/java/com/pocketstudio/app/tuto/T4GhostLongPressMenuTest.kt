@@ -98,6 +98,8 @@ class T4GhostLongPressMenuTest {
         if (ticks) awaitTutoTick(ticksBefore)
         settle(40)
         assertTrue("the force menu closed by itself after the first long press (step ${TutoHints.ticked} ticks)", has("roll_menu"))
+        // In Pro nothing ticks on the hit alone (so the sheet's one-tick window is never at stake there).
+        if (!ticks) assertTrue("Pro ticked on the hit alone (step ${TutoHints.ticked} ticks)", TutoHints.ticked == ticksBefore)
     }
 
     @Test

@@ -1978,3 +1978,4 @@
 
 - 2026-12-10 : MS-2 (5,18 $) et SON-1 (5,21 $) au-dessus de 2 $ : fiches limitées à 4 défauts et lecture d'arrivée courte ; le pré-vol de paquet part dans une discussion à part (garde 3 discussions au travail). Retour arrière : lots de 6 si les coûts redescendent.
 - 2026-12-10 : BenStudio Test v28 compilée depuis eq/paquet-3 (intégration + MS-2) après les contrôles internes, sans attendre la CI GitHub (consigne de Benjamin, notée dans CLAUDE.md). Retour arrière : revenir à la CI verte si une version part avec un rouge que la CI aurait vu.
+- 2026-12-10 : KICK-1 a coûté 13,72 $ (> 2 $) : chantier de mesure + 4 rendus audio ; les prochains chantiers son se coupent en mesure seule puis réglage (deux lots). Retour arrière : un seul lot si le coût retombe.

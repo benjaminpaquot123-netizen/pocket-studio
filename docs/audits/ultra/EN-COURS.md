@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 09 h 34** : KICK-1 fini 8b158e19 (eq/kick-1 ; 13,72 $ ; kick pur StudioKick v1 : note stable 49–55 Hz, attaque 3 ms, plus de saut ni de replié > 8 kHz ; host-tests et :project-model:test verts ; 4 MP3 envoyés à Benjamin). Restes : acid techno garde le kick de son pack (StarterWizard / liste des packs, lot suivant) ; deux frappes à < 3 ms écrasent le fondu (mineur). Ira au paquet 4 avec SON-2. COQUILLE-1 ouvert (session_014RxrDM6wbopZaqUiPwQCEj, eq/lot-coquille-1 : V26-13, V26-19, T12-29, T12-70, T12-76, T12-71). Au travail : P3, GUIDE-1, COQUILLE-1.
+
 > **2026-12-10 09 h 23** : SON-2 fini f244c276 (eq/lot-son-2 ; 5,89 $ ; V26-17 corrigé, V26-15 déjà fait, T12-05 mix/partage déjà d'accord ; partie guide de T12-05 → GUIDE-1 ; T12-71 bloqué → lot coquille, AppRoot.kt) ; ira dans le paquet 4, archivé après sa CI. GUIDE-1 ouvert (session_014RxrDNKNz2rBVaXNWt5Tbv, eq/lot-guide-1 : V26-12, T12-04, T12-18, T12-19, T12-05 guide). Au travail : KICK-1, P3, GUIDE-1.
 
 > **2026-12-10 09 h 05** : MS-2 fini 60fd91a3 (eq/lot-ms2, 5,18 $, gardé jusqu'à la CI du paquet) ; paquet 3 assemblé eq/paquet-3 786fc437a ; pré-vol confié au lot P3 (session_014RxrDLoenZCc5Nmup1fpjC). SON-1 archivé (5,21 $). Au travail : KICK-1, SON-2, P3.

@@ -88,6 +88,24 @@ class T12EmptySongEndsTest {
     }
 
     @Test
+    fun aPartPickedDuringThePassPlaysOnItsBarLineWithoutStopping() {
+        val engine = Engine()
+        val vm = emptySong(loops = false, engine)
+        vm.newScene()
+        val other = vm.project.value.scene
+        vm.selectScene(0)
+        idle(50)
+        vm.toggleWholeSong()
+        idle(100)
+        assertTrue("an end armed", synchronized(engine.endsArmed) { engine.endsArmed.isNotEmpty() })
+        vm.selectScene(other)
+        idle(50)
+        engine.endHere() // the engine swaps to the part picked on that bar line (the end was replaced by the swap)
+        idle(200)
+        assertTrue("the part picked plays: the pass's end was dropped", vm.transport.value.playing)
+    }
+
+    @Test
     fun anEmptySongSetToStartOverLoops() {
         val engine = Engine()
         val vm = emptySong(loops = true, engine)

@@ -70,7 +70,8 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
     // G5, SHARE-1: the Guide's « Prêt à partager ? » is decided (« C'est partagé ») only once an app was picked in the
     // share menu this window opened; a menu closed with no app picked (cancelled) leaves it open.
     LaunchedEffect(picked, names) {
-        if (picked && names.isNotEmpty()) rhythmVm.guide.markDone("share.ready", "keep")
+        // The flow itself, not the collected state: that can still hold an earlier share's pick for one frame.
+        if (picked && ShareSent.picked.value && names.isNotEmpty()) rhythmVm.guide.markDone("share.ready", "keep")
     }
     // Chantier 1 (G2, recette tel-03: « bloqué » after the share): « C'est prêt » leads to the file's place.
     var files by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }

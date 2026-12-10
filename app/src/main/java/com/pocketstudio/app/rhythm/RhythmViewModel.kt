@@ -1015,7 +1015,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal fun launchLiveRow(first: Int, count: Int, starting: List<Int>, stopping: List<Int>) {
         if (starting.isEmpty() && stopping.isEmpty()) return
         val starts = !_transport.value.playing && starting.isNotEmpty() && padsSoundingNow().isEmpty()
-        if (NativeEngine.isAvailable) NativeEngine.launchClipRow(first, count)
+        dropAloneEnd(); if (NativeEngine.isAvailable) NativeEngine.launchClipRow(first, count)
         stopping.forEach { livePadTapped(it) }
         starting.forEach { livePadTapped(it, bar = true) }
         if (starts) watchPadsAlone()
@@ -4062,7 +4062,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         _sessionUi.value = SessionUi()
         // The scene playing goes on by itself: song curves and song clips wait for the song.
-        if (NativeEngine.isAvailable) NativeEngine.leaveSong()
+        dropAloneEnd(); if (NativeEngine.isAvailable) NativeEngine.leaveSong()
     }
 
     /** Plays the song from its first part (or stops it); « ⟳ Partie » goes off (the song was asked for). */
@@ -4207,7 +4207,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * bar). A song [part] plays without its muted tracks.
      */
     private fun stageScene(index: Int, afterSteps: Int, part: SongPart? = null, restartsSong: Boolean = false, songStep: Int = 0) {
-        NativeEngine.setStaging(true)
+        dropAloneEnd(); NativeEngine.setStaging(true)
         pushPart(project.value, index, part)
         NativeEngine.setStaging(false)
         // A scene alone (not a song part) plays outside the song.
@@ -5186,7 +5186,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (!_transport.value.playing) return  // the song just ended
             ui = _sessionUi.value
         }
-        if (NativeEngine.isAvailable) NativeEngine.leaveSong()
+        dropAloneEnd(); if (NativeEngine.isAvailable) NativeEngine.leaveSong()
         _sessionUi.value = SessionUi()
         // The part playing as the engine plays it (exact starts): what the grid and a take go on from.
         val part = project.value.song.getOrNull(ui.songIndex)
@@ -5984,7 +5984,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (lost.isNotEmpty()) _notice.value = lost.joinToString(" ")
         if (NativeEngine.isAvailable) {
             // The song is written: from here the grid plays on its own again (its curves wait for the song).
-            if (_transport.value.playing) NativeEngine.leaveSong()
+            if (_transport.value.playing) { dropAloneEnd(); NativeEngine.leaveSong() }
             pushAutomation()
         }
         val first = if (performanceAppend) before.song.size else 0
@@ -10215,6 +10215,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     private var aloneEndWatch: kotlinx.coroutines.Job? = null
 
+    /** The one pass's end is dropped by any other engine swap (a part picked, a Live row, a stop): its count is no end. */
+    private fun dropAloneEnd() { aloneEndWatch?.cancel(); aloneEndWatch = null }
+
     /** Arms the end of the scene playing alone after [steps] steps: the engine stops on that bar line, the app follows. */
     private fun endAloneAfterOnePass(steps: Int) {
         aloneEndWatch?.cancel()
@@ -10263,7 +10266,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * switch), the first step being song step [songStep] ([NativeEngine.OUTSIDE_SONG]: a scene on its own).
      */
     private fun toggleTransport(countInBars: Int? = null, songStep: Int = NativeEngine.OUTSIDE_SONG) {
-        val t = _transport.value
+        dropAloneEnd(); val t = _transport.value
         val playing = !t.playing
         stopAllArmed = false
         if (!playing) {

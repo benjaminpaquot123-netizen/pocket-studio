@@ -438,8 +438,10 @@ object Robot {
         val lines = runCatching { c.lines() }.getOrDefault(emptyList())
         val passage = passage(context)
         val steps = runCatching { etapes(context, passage) }.getOrDefault(emptyList())
-        // V2: a report sent before the run's end says how far it went.
-        val about = about(context) + listOfNotNull(Progression.de(lines, steps).partiel()?.let { "Rapport" to it })
+        // V2: a report sent before the run's end says how far it went. MS28-08: not after a « Moteur seul » run alone
+        // (no robot line at all), where « 0 joué sur 5 » would read as a run that failed.
+        val moteurSeulSeul = lines.isEmpty() && File(context.filesDir, MoteurSeul.RAPPORT).isFile
+        val about = about(context) + listOfNotNull(Progression.de(lines, steps).partiel()?.takeUnless { moteurSeulSeul }?.let { "Rapport" to it })
         fun rapportMd() = Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS)
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.

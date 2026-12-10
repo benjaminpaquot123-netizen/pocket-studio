@@ -1,6 +1,7 @@
 package com.pocketstudio.bentest
 
 import android.content.Context
+import com.pocketstudio.app.report.Journal
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.NativeSample
 import kotlinx.coroutines.CoroutineDispatcher
@@ -95,7 +96,14 @@ object MoteurSeul {
     }
 
     /** The audio mode in words: « AAudio exclusif, MMAP oui ». */
-    fun modeDe(aaudio: Boolean, exclusif: Boolean, mmap: Boolean): String = ""
+    fun modeDe(aaudio: Boolean, exclusif: Boolean, mmap: Boolean): String =
+        (if (aaudio) "AAudio" else "OpenSL ES") + " " + (if (exclusif) "exclusif" else "partagé") + ", MMAP " + (if (mmap) "oui" else "non")
+
+    /** MS28-03: a song plays to its end, at least [SECONDES] s, but never more than [PLAFOND] times that (a stuck swap). */
+    const val PLAFOND = 3
+
+    /** MS28-07: what each [Ecoute.BINS] band of the 99th percentile means, in words. */
+    private val BANDES = listOf("sous 25 %", "entre 25 et 50 %", "entre 50 et 70 %", "entre 70 et 100 %", "entre 100 et 150 %", "de 150 % ou plus")
 
 
     /** One song's numbers; [trous] null: the microphone did not listen. */
@@ -128,16 +136,18 @@ object MoteurSeul {
             date, version, morceau, commandes, xruns, Feux.fmt(pireBloc * 100.0), Feux.fmt(charge * 100.0), Feux.fmt(Ecoute.db(crete).toDouble()),
             if (nonFini) 1 else 0, latenceMs?.let { Feux.fmt(it) } ?: "-", trous?.toString() ?: "-", Feux.fmt(secondes),
             mediane ?: "-", p99 ?: "-", tamponDepart, tamponFin, kickCrete?.let { Feux.fmt(it.toDouble()) } ?: "-",
-            kickRms?.let { Feux.fmt(it.toDouble()) } ?: "-", if (long) "long" else "court",
+            kickRms?.let { Feux.fmt(it.toDouble()) } ?: "-", if (long) "long" else "court", total, mode ?: "-",
         ).joinToString("\t")
 
         /** « OK » with no dropout, a 99th percentile of at most 50 % and the same buffer at the end; else « À REVOIR » and why. */
         fun verdict(): String {
             val pourquoi = buildList {
+                // MS28-03: a song cut before its end is said first, with how far it went.
+                if (total > 0 && commandes < total) add("morceau coupé à ${Math.round(commandes * 100.0 / total)} %")
                 if (xruns > 0) add("$xruns coupure" + if (xruns > 1) "s" else "")
                 when {
                     p99 == null -> add("charge non mesurée")
-                    p99 > 1 -> add("charge 99 % ${Ecoute.BINS[p99]}")
+                    p99 > 1 -> add("charge 99 % ${BANDES[p99]}, il faut ≤ 50 %")
                 }
                 when {
                     tamponDepart <= 0 || tamponFin <= 0 -> add("tampon non mesuré")
@@ -149,7 +159,7 @@ object MoteurSeul {
 
         companion object {
             const val ENTETE = "# date\tversion\tsong\tcommands\txruns\tworst_block_pct\tmean_load_pct\tpeak_db\tnon_finite\tlatency_ms\tmic_gaps\tseconds" +
-                "\tload_median_bin\tload_p99_bin\tbuffer_start\tbuffer_end\tkick_peak_db\tkick_rms_db\tmode"
+                "\tload_median_bin\tload_p99_bin\tbuffer_start\tbuffer_end\tkick_peak_db\tkick_rms_db\tmode\ttotal_commands\taudio_mode"
 
             fun de(ligne: String): Pair<String, Resultat>? = runCatching {
                 val c = ligne.split("\t")
@@ -160,6 +170,7 @@ object MoteurSeul {
                     mediane = c.getOrNull(12)?.toIntOrNull()?.takeIf { it in Ecoute.BINS.indices }, p99 = c.getOrNull(13)?.toIntOrNull()?.takeIf { it in Ecoute.BINS.indices },
                     tamponDepart = c.getOrNull(14)?.toIntOrNull() ?: 0, tamponFin = c.getOrNull(15)?.toIntOrNull() ?: 0,
                     kickCrete = c.getOrNull(16)?.toFloatOrNull(), kickRms = c.getOrNull(17)?.toFloatOrNull(), long = c.getOrNull(18) == "long",
+                    total = c.getOrNull(19)?.toIntOrNull() ?: 0, mode = c.getOrNull(20)?.takeIf { it.isNotBlank() && it != "-" },
                 )
             }.getOrNull()
         }
@@ -207,7 +218,9 @@ object MoteurSeul {
         val (versionAvant, avant) = precedents(rapport, version)
         val long = noms.size > MoteurSeulMorceaux.NOMS.size
         _etat.value = Etat(visible = true, enCours = true, total = noms.size, version = version, versionAvant = versionAvant, avant = avant, long = long)
+        Journal.action("Moteur seul : début (${noms.size} morceaux, version $version)")
         if (!moteur.disponible() || !moteur.demarrer()) {
+            Journal.action("Moteur seul : fin, le moteur n'a pas démarré")
             _etat.value = _etat.value.copy(enCours = false, erreur = "Le moteur n'a pas démarré : rien n'a été joué.")
             return
         }
@@ -232,6 +245,7 @@ object MoteurSeul {
         } finally {
             runCatching { moteur.arreter() }
             runCatching { moteur.liberer() }
+            runCatching { Journal.action("Moteur seul : fin (${faits.size}/${noms.size} morceaux" + (_etat.value.erreur?.let { ", $it" } ?: "") + ")") }
             _etat.value = _etat.value.copy(enCours = false, morceau = null)
         }
     }
@@ -250,7 +264,10 @@ object MoteurSeul {
         nom: String, lignes: List<Ligne>, moteur: Moteur, micro: Micro?, cache: File,
         maintenant: () -> Long, attendre: suspend (Long) -> Unit, io: CoroutineDispatcher, secondes: Int = SECONDES,
     ): Resultat = coroutineScopeOf { scope ->
-        val fin = maintenant() + secondes * 1000L
+        val depart = maintenant()
+        val fin = depart + secondes * 1000L
+        // MS28-03: the song goes to its last command (as its reference counts them); only a stuck swap stops it here.
+        val limite = depart + secondes * 1000L * PLAFOND
         val guet = micro?.let { cache.mkdirs(); Guet(it.rate, cache, nom, maxExtraits = 0) }
         val ecoute = if (micro != null && guet != null) scope.async(io) { runCatching { micro.ecouter(secondes * 1000L) { x, n -> guet.ajouter(x, n) } } } else null
         val lus = mutableListOf<Sonde.Lecture>()
@@ -275,7 +292,7 @@ object MoteurSeul {
 
         var cible = maintenant()
         for (l in lignes) {
-            if (maintenant() >= fin) break
+            if (maintenant() >= limite) break
             when (l) {
                 is Ligne.Son -> moteur.son(l.id, MoteurSeulSons.synth(l.graine, l.images, l.canaux), l.canaux, l.rate)
                 is Ligne.Pose -> moteur.poser(l.genre, l.index, l.id)
@@ -283,14 +300,14 @@ object MoteurSeul {
                 Ligne.Stems -> moteur.stems()
                 is Ligne.Cmd -> {
                     var partie = moteur.envoyer(l.type, l.value, l.a, l.b)
-                    while (!partie && maintenant() < fin) {
+                    while (!partie && maintenant() < limite) {
                         patienter(maintenant() + 2)
                         partie = moteur.envoyer(l.type, l.value, l.a, l.b)
                     }
                     if (!partie) break
                 }
-                is Ligne.AttendreMs -> { cible = maxOf(cible, maintenant()) + l.ms; patienter(minOf(cible, fin)) }
-                is Ligne.AttendreSwaps -> while (moteur.swaps() - swaps0 < l.n && maintenant() < fin) patienter(maintenant() + 20)
+                is Ligne.AttendreMs -> { cible = maxOf(cible, maintenant()) + l.ms; patienter(minOf(cible, limite)) }
+                is Ligne.AttendreSwaps -> while (moteur.swaps() - swaps0 < l.n && maintenant() < limite) patienter(maintenant() + 20)
             }
             if (l !is Ligne.AttendreMs && l !is Ligne.AttendreSwaps) envoyees++
             if (envoyees % 64 == 0 && maintenant() >= prochaine) patienter(maintenant())
@@ -312,6 +329,7 @@ object MoteurSeul {
             secondes = lus.size * LECTURE_MS / 1000.0,
             mediane = centile(parts0, parts1, 0.5), p99 = centile(parts0, parts1, 0.99),
             tamponDepart = debut.buffer, tamponFin = jouees.last().buffer,
+            total = commandes(lignes), mode = runCatching { moteur.modeAudio() }.getOrNull(),
         )
     }
 
@@ -349,20 +367,23 @@ object MoteurSeul {
                 val tout = rs.first().copy(
                     xruns = rs.sumOf { it.xruns }, p99 = if (rs.any { it.p99 == null }) null else rs.maxOf { it.p99 ?: 0 },
                     tamponDepart = rs.first().tamponDepart, tamponFin = if (rs.any { it.tamponFin <= 0 }) 0 else rs.last().tamponFin,
+                    // MS28-03: the shortest play of the song says how far it was cut.
+                    commandes = rs.minByOrNull { if (it.total > 0) it.commandes.toDouble() / it.total else 1.0 }!!.commandes,
+                    total = rs.minByOrNull { if (it.total > 0) it.commandes.toDouble() / it.total else 1.0 }!!.total,
                 )
                 appendLine("- $nom : ${tout.verdict()}")
             }
             appendLine()
             appendLine("Kick (crête et RMS sur les coups) : $non, le moteur ne donne pas encore le niveau du kick seul.")
             appendLine()
-            appendLine("| Morceau | Coupures | Charge médiane | Charge 99 % | Pire bloc | Tampon départ → fin | Kick | Feu |")
-            appendLine("|---|---|---|---|---|---|---|---|")
+            appendLine("| Morceau | Coupures | Charge médiane | Charge 99 % | Pire bloc | Tampon départ → fin | Kick | Mode audio | Feu |")
+            appendLine("|---|---|---|---|---|---|---|---|---|")
             for (r in dernier) {
                 val tampon = if (r.tamponDepart > 0 && r.tamponFin > 0) "${r.tamponDepart} → ${r.tamponFin}" else non
                 val kick = r.kickCrete?.let { c -> "${Feux.fmt(c.toDouble())} dB / ${r.kickRms?.let { Feux.fmt(it.toDouble()) } ?: "-"} dB" } ?: non
                 appendLine(
                     "| ${r.morceau} | ${r.xruns} | ${r.mediane?.let { Ecoute.BINS[it] } ?: non} | ${r.p99?.let { Ecoute.BINS[it] } ?: non} | " +
-                        "${Ecoute.pct(r.pireBloc)} | $tampon | $kick | ${r.verdict()} |",
+                        "${Ecoute.pct(r.pireBloc)} | $tampon | $kick | ${r.mode ?: "inconnu"} | ${r.verdict()} |",
                 )
             }
             appendLine()
@@ -406,6 +427,13 @@ object MoteurNatif : MoteurSeul.Moteur {
         post.invoke(NativeEngine, type, value, a, b) as Boolean
 
     override fun swaps() = NativeEngine.sceneSwaps()
+
+    /** MS28-04: the stream as the phone opened it (read only, the engine is not touched). */
+    override fun modeAudio(): String? = runCatching {
+        if (!NativeEngine.isAvailable) return null
+        val s = NativeEngine.streamInfo()
+        MoteurSeul.modeDe(s.aaudio, s.exclusive, s.mmap)
+    }.getOrNull()
     private val sante = FloatArray(NativeEngine.HEALTH)
     private var vuA = 0L
 

@@ -42,8 +42,8 @@ fun MoteurSeulEcran(etat: MoteurSeul.Etat, retour: () -> Unit) {
     ) {
         Text("Moteur seul", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("moteur_seul_titre"))
         Text(
-            if (etat.long) "Les 3 morceaux fixes en boucle pendant ${etat.total * MoteurSeul.SECONDES / 60} min, joués droit dans le moteur, sans aucun écran de l'appli."
-            else "${etat.total} morceaux fixes de ${MoteurSeul.SECONDES} s, joués droit dans le moteur, sans aucun écran de l'appli.",
+            if (etat.long) "Les 3 morceaux fixes en boucle, ${etat.total * MoteurSeul.SECONDES / 60} min au moins, chacun joué jusqu'au bout, droit dans le moteur, sans aucun écran de l'appli."
+            else "${etat.total} morceaux fixes, chacun joué jusqu'au bout (${MoteurSeul.SECONDES} s au moins), droit dans le moteur, sans aucun écran de l'appli.",
             color = Neon.TextSecondary, modifier = Modifier.testTag("moteur_seul_duree"),
         )
         if (etat.enCours) {

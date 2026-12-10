@@ -158,8 +158,7 @@ void Sampler::install(int slot, Sample* sample) {
         // replaced after a tempo change keeps its place in the bar), fading in under the old one.
         if (was.loop && sample) {
             Voice v;
-            const EndShape end = analyzeEnd(sample, sampleRate_);
-            shape(v, sample, params_[slot], was.velocity, was.hitPitch, &end);
+            shape(v, sample, params_[slot], was.velocity, was.hitPitch, nullptr);  // a loop ignores the end shape
             const double span = was.hi - was.lo;
             double phase = span > 0.0 ? (was.pos - was.lo) / span : 0.0;
             phase = std::clamp(phase, 0.0, 1.0);
@@ -235,13 +234,18 @@ Sampler::EndShape Sampler::analyzeEnd(const Sample* s, int sampleRate) {
     std::array<float, kWindows> lv{};
     const int n = static_cast<int>((frames + w - 1) / w);
     float peak = 0.0f;
+    // Runs in the audio callback (InstallSample): first channel, one frame in kStride, so a
+    // 16-pad kit stays far under a callback's budget.
+    constexpr int64_t kStride = 4;
+    const auto rms = [&](int64_t a, int64_t b) {
+        float sum = 0.0f;
+        int64_t count = 0;
+        for (int64_t f = a; f < b; f += kStride, ++count) sum += d[f * ch] * d[f * ch];
+        return count > 0 ? std::sqrt(sum / static_cast<float>(count)) : 0.0f;
+    };
     for (int i = 0; i < n; ++i) {
         const int64_t a = i * w, b = std::min(frames, a + w);
-        double sum = 0.0;
-        for (int64_t f = a; f < b; ++f) {
-            for (int c = 0; c < ch; ++c) sum += static_cast<double>(d[f * ch + c]) * d[f * ch + c];
-        }
-        lv[static_cast<size_t>(i)] = static_cast<float>(std::sqrt(sum / static_cast<double>((b - a) * ch)));
+        lv[static_cast<size_t>(i)] = rms(a, b);
         peak = std::max(peak, lv[static_cast<size_t>(i)]);
     }
     if (peak <= 0.0f) return e;
@@ -260,7 +264,8 @@ Sampler::EndShape Sampler::analyzeEnd(const Sample* s, int sampleRate) {
         return e;
     }
     // A file that stops while it still rings: a fade long enough to reach -50 dB smoothly.
-    const float last = lv[static_cast<size_t>(n - 1)];
+    // The last full window before the end (a partial one can hold a single frame near zero).
+    const float last = rms(frames - w, frames);
     const float fade = halfWindow * last / quiet;
     if (fade > 0.03f) e.fade = fade;
     return e;
@@ -298,7 +303,9 @@ void Sampler::shape(Voice& v, const Sample* s, const PadParams& p, float velocit
     if (!p.loop && !p.releaseChosen)
         v.releaseFrames = std::max(v.releaseFrames, std::min(0.03f * sr, 0.25f * static_cast<float>(v.length)));
     // Lot KICK-4 (K4-2, K4-3): a file cut while it rings louder fades out longer, to -50 dB (a quarter at most).
-    if (ends && end->fade > 0.0f)
+    // Only when the region reaches the file's end or its cut (a user trim keeps its own end).
+    const bool reachesEnd = ends && hi >= (end->cut > 0 ? std::min(frames, static_cast<double>(end->cut)) : frames) - 1.0;
+    if (reachesEnd && end->fade > 0.0f)
         v.releaseFrames = std::max(v.releaseFrames, std::min(end->fade * sr / static_cast<float>(std::fabs(v.step)),
                                                              0.25f * static_cast<float>(v.length)));
 }

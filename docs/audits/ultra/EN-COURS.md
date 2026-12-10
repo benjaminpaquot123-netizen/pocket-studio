@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 20 h 05** : COQUILLE-3 fini fda4ca1e (eq/lot-coquille-3 ; DIALOG-69 branché ; SEA-48 déjà fait ; SEA-19 noms bloqué : cause session/SongChords.kt:188, TracksBar/DefaultNames ; % du Guide : GuideViewModel.kt) → paquet 9, gardé jusqu'à sa CI. Ouvert : BANC-INST-5 (session_014RxrDMKD3WF4tJMtU25STz, eq/lot-banc-inst-5 : T4GhostLongPressMenuTest seul). En file : SEA-19 reste (SongChords, TracksBar, GuideViewModel). Au travail : ACCUEIL-1, BANC-INST-5, SYNTH-1 (rouge paquet 7).
+
 > **2026-12-10 19 h 5x** : relance CI 1116 (paquet 7) : T4GhostLongPressMenuTest vert (instable, INSTABLES ; lot banc BANC-INST-5 en file), Tour6TutoFlechesRollTest#houseBassAfterTheCopyTheRollShowsTheNextNoteAt130 rouge encore = vrai rouge, renvoyé à SYNTH-1 (session_014RxrDKtsHhnevjszDZBPDn, 125 k) : merge eq/paquet-7 dans eq/lot-synth-1, correction, puis paquet 7 refait. Au travail : ACCUEIL-1, COQUILLE-3, SYNTH-1 (rouge).
 
 > **2026-12-10 19 h 44** : BARRE-1 fini 271412acb (eq/lot-barre-1 ; 6,26 $ ; DIALOG-79 2,5 s et DIALOG-69 côté interface faits ; LP-68, DIALOG-18, SEA-26, LP-61, LP-77, SEA-30 déjà faits ; reste DIALOG-69 branchement AppRoot) → paquet 8 complet : COQUILLE-2 7b77c598a + BANC-INST-4 fca21603b + BARRE-1 271412acb. Ouvert : COQUILLE-3 (session_014RxrDNaHg5u538eHjnRX2E, eq/lot-coquille-3 b1df2f781 = BARRE-1 + COQUILLE-2 : DIALOG-69 branchement, SEA-48, SEA-19 reste ; AppRoot, RhythmScreen, GuidePanel) → paquet 9. Au travail : ACCUEIL-1, COQUILLE-3.

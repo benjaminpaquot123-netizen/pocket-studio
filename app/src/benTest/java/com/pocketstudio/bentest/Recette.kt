@@ -5,7 +5,7 @@ import java.io.FileOutputStream
 
 /** BenStudio Test's number: the title and the changelog's first line both read it (lot C « BenStudio Test final »). */
 object BenTestVersion {
-    const val NUMERO = 26
+    const val NUMERO = 27
     const val TITRE = "BenStudio Test v$NUMERO"
 }
 

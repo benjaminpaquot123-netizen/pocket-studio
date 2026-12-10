@@ -1,4 +1,5 @@
-BenStudio Test v26 : on ne refait pas ce qui marche. Karadoc : « On tombe sur le fric, comme ça, du premier coup ! On s'est même pas fait un cor au pied ! »
-- Les 5 contrôles réussis en v25 sont rangés.
-- Il en reste 129, dont 107 joués par le robot.
-- Les 7 ratés de la v25 sont toujours là, pour revoir s'ils passent.
+BenStudio Test v27 : le robot rejoue tout. Léodagan : « J'ai toujours eu du bol avec l'aléatoire, moi. »
+- Le robot ferme les fenêtres restées ouvertes : il mesure enfin tout le passage.
+- Ce qu'il n'a pas pu mesurer s'écrit « non mesuré », plus jamais « réussi ».
+- Les 7 scénarios cassés de la v26 sont retirés : il en reste 100 au robot.
+- Nouveau : « Moteur seul », pour écouter le son sans l'écran.

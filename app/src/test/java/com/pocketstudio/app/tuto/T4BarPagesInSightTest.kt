@@ -89,6 +89,9 @@ class T4BarPagesInSightTest {
             PrefsTutoStore(h.app).save(projectId, TutoProgress("jump_up", TutoLevel.Pro, current = "snare_do"))
         })
         await("panel") { has("tuto_need") }
+        // INST-1 (MS-4): the page settled before the touch, as a user's finger finds it; the reveal must not depend on
+        // where the page stood (a settled start left the bar choice under the panel at 130 % and in Dutch).
+        settle()
         compose.onNodeWithTag("tuto_need").performClick()
         await("2 bars, the grid") { h.vm.project.value.drums.steps == 32 && has("step_0") && has("drum_pages") }
         settle()

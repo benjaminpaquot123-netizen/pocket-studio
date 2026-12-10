@@ -29,11 +29,13 @@ import org.robolectric.annotation.GraphicsMode
 class Tour9DoneBarGoesTest : HumanTester("t9-done-bar") {
     // Lot BARRE-1, DIALOG-79: the line now goes after 2.5 s, and closing the part sheet here (a bench touch settles a
     // second) takes longer than that; these gestures keep the six seconds the line had, its own time is Barre1DoneBarQuickTest's.
+    private var appLine = 0L
+
     @Before
-    fun theLineStaysForTheGestures() { doneBarMs = 6000L }
+    fun theLineStaysForTheGestures() { appLine = doneBarMs; doneBarMs = 6000L }
 
     @After
-    fun theLineBack() { doneBarMs = 2500L }
+    fun theLineBack() { doneBarMs = appLine }
 
     @Before
     fun notOnTheBench() = assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())

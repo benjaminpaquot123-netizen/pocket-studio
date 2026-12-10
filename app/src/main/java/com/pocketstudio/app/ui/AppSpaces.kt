@@ -721,18 +721,19 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
             // Lot BARRE-1, DIALOG-69: an instrument's track is renamed from its sheet too (the Batterie keeps its name).
             val rename = actions.rename
             if (rename != null && t.key.startsWith("inst:")) {
-                var asking by remember { mutableStateOf(false) }
+                var asking by remember(t.key) { mutableStateOf(false) }
                 TextButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("simple_track_rename")) {
                     Icon(Icons.Filled.Edit, contentDescription = null)
                     Text("  " + tr("Renommer"))
                 }
                 if (asking) {
                     // In the sheet itself, under its button (a dialog over the sheet would stack two windows).
-                    var name by remember { mutableStateOf(t.name) }
+                    var name by remember(t.key) { mutableStateOf(t.name) }
+                    val done = { if (name.isNotBlank()) { asking = false; rename(t.key, name.trim()) } }
                     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        NameField(name, { name = it }, 24, tr("Nom"), modifier = Modifier.weight(1f).testTag("simple_track_name_field"))
+                        NameField(name, { name = it }, 24, tr("Nom"), modifier = Modifier.weight(1f).testTag("simple_track_name_field"), onDone = done)
                         TextButton(
-                            onClick = { asking = false; rename(t.key, name.trim()) },
+                            onClick = done,
                             enabled = name.isNotBlank(),
                             modifier = Modifier.heightIn(min = 48.dp).testTag("simple_track_rename_ok"),
                         ) { Text(tr("OK")) }

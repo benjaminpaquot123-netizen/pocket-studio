@@ -94,4 +94,4 @@
 - [ ] 2026-12-09 : tour 15 de testeurs IA : les mêmes 16 sièges que le tour 12 sur la v26, plus 12 sièges en roue libre (débutant, moyen, pro), Remix en priorité. État : moitiés A et B en cours, lot libre après K2.
 - [x] 2026-12-09 : plan Fable pour déboguer plus vite, expliqué à Benjamin dès qu'il est fini.
 - [x] 2026-12-10 : BenStudio Test v28 (rapport « Moteur seul » qui arrive enfin, bouton « Moteur seul long ») envoyée dans la conversation vers 10 h 15, sans attendre GitHub. · tenu le 2026-12-10 (v28 envoyée, b06470bd9 sur eq/bentest-v28 : 451 tests verts, APK signée et vérifiée).
-- [ ] 2026-12-10 : 3 kicks par style passés en revue sur une page (un MP3 par kick, sec, numérotés, regroupés par style ; Benjamin : « 3 kicks par style, pas plus ») pour que Benjamin dise lesquels sont bons. État : lot KICK-2 en cours.
+- [x] 2026-12-10 : 3 kicks par style passés en revue sur une page (un MP3 par kick, sec, numérotés, regroupés par style ; Benjamin : « 3 kicks par style, pas plus ») pour que Benjamin dise lesquels sont bons. · tenu le 2026-12-10 (page privée envoyée, lot KICK-2 6272c59d : 79 kicks, 65 propres, 14 suspects).

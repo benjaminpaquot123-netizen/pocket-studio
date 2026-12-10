@@ -165,7 +165,11 @@ class Tour6GuideCoversTest {
      * or the card goes on below, « ↓ La suite » shows, whole, in the panel. A touch shows the page's rest first, then the
      * card's; at both ends it goes.
      */
-    private fun moreBelowShowsThePagesRest(simple: Boolean, scale: Float, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.Lang.FR) {
+    private fun moreBelowShowsThePagesRest(
+        simple: Boolean, scale: Float, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.Lang.FR,
+        /** This case's page is known to go on under the panel: it must, or the test proves nothing. */
+        pageCut: Boolean = false,
+    ) {
         h.start(simple = simple, scale = scale, lang = lang)
         h.awaitGuide()
         assertTrue("the Guide has read the song", shell.reached { !h.vm.guide.ui.value.loading })
@@ -173,7 +177,9 @@ class Tour6GuideCoversTest {
         openGuide()
         val panel = shell.bounds("guide_panel")!!
         val page = pageScroll()
-        org.junit.Assume.assumeTrue("the page goes on under the panel here", page != null && range(page).let { it.first < it.second - 1f })
+        val goesOn = page != null && range(page).let { it.first < it.second - 1f }
+        if (pageCut) assertTrue("this page was cut by the open panel: the case no longer reads « ↓ La suite »", goesOn)
+        org.junit.Assume.assumeTrue("the page goes on under the panel here", goesOn)
         assertTrue("the page goes on under the Guide's panel and nothing says so", shell.has("guide_more_below"))
         val sign = shell.bounds("guide_more_below")!!
         assertTrue("« La suite » at $sign is not inside the panel $panel", sign.bottom <= panel.bottom + 1f && sign.top >= panel.top)
@@ -195,13 +201,13 @@ class Tour6GuideCoversTest {
         assertTrue("the card's last button ${Tour6Shell.name(last)} is still cut", Tour6Shell.whole(last).bottom <= shell.bounds("guide_panel")!!.bottom + 1f)
     }
 
-    @Test fun moreBelowShowsThePagesRestInSimple() = moreBelowShowsThePagesRest(simple = true, scale = 1f)
+    @Test fun moreBelowShowsThePagesRestInSimple() = moreBelowShowsThePagesRest(simple = true, scale = 1f, pageCut = true)
 
     @Test fun moreBelowShowsThePagesRestInPro() = moreBelowShowsThePagesRest(simple = false, scale = 1f)
 
-    @Test fun moreBelowShowsThePagesRestWithBigText() = moreBelowShowsThePagesRest(simple = true, scale = 1.3f)
+    @Test fun moreBelowShowsThePagesRestWithBigText() = moreBelowShowsThePagesRest(simple = true, scale = 1.3f, pageCut = true)
 
-    @Test fun moreBelowShowsThePagesRestInArabic() = moreBelowShowsThePagesRest(simple = true, scale = 1.3f, lang = com.pocketstudio.model.i18n.Lang.AR)
+    @Test fun moreBelowShowsThePagesRestInArabic() = moreBelowShowsThePagesRest(simple = true, scale = 1.3f, lang = com.pocketstudio.model.i18n.Lang.AR, pageCut = true)
 
     @Test fun moreBelowShowsThePagesRestInDutch() = moreBelowShowsThePagesRest(simple = false, scale = 1.3f, lang = com.pocketstudio.model.i18n.Lang.NL)
 

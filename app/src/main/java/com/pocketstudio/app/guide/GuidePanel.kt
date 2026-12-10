@@ -249,15 +249,22 @@ fun GuidePanel(
     // tablet at 130 % 261 dp).
     val actionsApart = height != null && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= ACTIONS_APART_FROM_WIDTH
     // Tour 12, T12-19 (ar: « ↓ La suite » scrolled the card while the page above went on, cut by the panel): the line
-    // stands for the page's rest too, and shows it first. Read on the panel's own layout and after each touch.
+    // stands for the page's rest too, and shows it first. Read every so often while the panel is open (the page scrolls
+    // under a finger or changes without the panel moving), and right after each touch.
     val view = androidx.compose.ui.platform.LocalView.current
     val panelTop = remember { floatArrayOf(Float.NaN) }
     var pageMore by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            val more = pageGoingOn(view, panelTop[0]) != null
+            if (more != pageMore) pageMore = more
+            kotlinx.coroutines.delay(PAGE_READ_MS)
+        }
+    }
     androidx.compose.ui.layout.Layout(
         modifier = (if (height != null) modifier.fillMaxWidth() else modifier).background(Neon.Background).guideEdge(beat, Neon.Cyan)
             .onGloballyPositioned { // Lying down the panel stands beside the page: nothing of it goes on under the panel.
                 panelTop[0] = if (height != null) it.boundsInRoot().top else Float.NaN
-                pageMore = pageGoingOn(view, panelTop[0]) != null
             }
             .testTag("guide_panel"),
         content = {
@@ -342,6 +349,9 @@ private const val ACTIONS_APART_FROM_WIDTH = 440
 /** How much of the panel's height « ↓ La suite » scrolls. */
 private const val MORE_BELOW_SHARE = 0.7f
 
+/** How often the open panel reads whether the page above goes on under it (ms). */
+private const val PAGE_READ_MS = 400L
+
 /** How long « ↓ La suite » lets the page's scroll settle before it reads whether more is left (ms). */
 private const val MORE_BELOW_SETTLE_MS = 450L
 
@@ -360,9 +370,11 @@ private fun pageGoingOn(view: android.view.View, panelTop: Float): androidx.comp
         if (config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == "guide_panel") return
         val bounds = node.boundsInRoot
         if (bounds.top >= panelTop) return
+        // Only a scroll the panel cuts (it reaches the panel's top): not a card shown whole above it.
         val range = config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)
         if (range != null && config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) != null &&
-            range.value() < range.maxValue() - 1f && bounds.height > 0f && bounds.width * bounds.height > bestArea
+            range.value() < range.maxValue() - 1f && bounds.height > 0f && bounds.bottom >= panelTop - 2f &&
+            bounds.width * bounds.height > bestArea
         ) {
             best = node
             bestArea = bounds.width * bounds.height

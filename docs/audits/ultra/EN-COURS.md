@@ -1,5 +1,6 @@
 # En cours
 
+> **2026-12-10 09 h 49** : GUIDE-1 fini 178d9ca3 (eq/lot-guide-1 ; 5,40 $ ; T12-05 guide vert ; V26-12 déjà fait côté appli, raté = recette robot SEA-72 ; T12-04 bloqué ShareSheet/RhythmViewModel ; T12-18, T12-19 bloqués AppRoot.kt). Même discussion (103 k) reprend GUIDE-2 : T12-04, câblage T12-05 (RhythmViewModel), V26-12 recette SEA-72, test guide_card_status à l'écran. T12-18, T12-19 : lot après COQUILLE-1 (AppRoot). Au travail : COQUILLE-1, KICK-2, GUIDE-2 ; P3 pré-vol.
 > **2026-12-10** : BenStudio Test v28 envoyée à Benjamin (b06470bd9 sur eq/bentest-v28, 451 tests verts, check-apk OK ; CI GitHub après).
 > **2026-12-10 09 h 34** : KICK-1 fini 8b158e19 (eq/kick-1 ; 13,72 $ ; kick pur StudioKick v1 : note stable 49–55 Hz, attaque 3 ms, plus de saut ni de replié > 8 kHz ; host-tests et :project-model:test verts ; 4 MP3 envoyés à Benjamin). Restes : acid techno garde le kick de son pack (StarterWizard / liste des packs, lot suivant) ; deux frappes à < 3 ms écrasent le fondu (mineur). Ira au paquet 4 avec SON-2. COQUILLE-1 ouvert (session_014RxrDM6wbopZaqUiPwQCEj, eq/lot-coquille-1 : V26-13, V26-19, T12-29, T12-70, T12-76, T12-71). Au travail : P3, GUIDE-1, COQUILLE-1.
 

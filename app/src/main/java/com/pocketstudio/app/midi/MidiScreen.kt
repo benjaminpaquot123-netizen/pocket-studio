@@ -27,6 +27,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.ui.MonoStyle
@@ -113,7 +116,8 @@ fun MidiScreen(
                 )
             }
             MidiFileCard(actions)
-            controller?.invoke()
+            // ACID-ASSIST-1, LP-64: without MIDI, said once above, the MIDI settings below are greyed and do not answer.
+            NoMidiGreyed(ui.available) { controller?.invoke() }
             NeonCard {
                 SectionLabel(tr("Horloge"))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -122,7 +126,7 @@ fun MidiScreen(
                         Text(tr("Tempo, départ et arrêt viennent de l'autre machine (boîte à rythmes, ordinateur…)."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
-                    Switch(checked = ui.followClock, onCheckedChange = actions.setFollowClock, modifier = Modifier.testTag("midi_follow").named(tr("Suivre l'horloge MIDI")))
+                    Switch(checked = ui.followClock, onCheckedChange = actions.setFollowClock, enabled = ui.available, modifier = Modifier.testTag("midi_follow").named(tr("Suivre l'horloge MIDI")))
                 }
                 ui.clockBpm?.let { Text(tr("Tempo reçu : %.1f BPM", it), style = MonoStyle, color = Neon.Cyan) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -131,12 +135,12 @@ fun MidiScreen(
                         Text(tr("L'appareil branché suit ton tempo, ton départ et ton arrêt."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
-                    Switch(checked = ui.sendClock, onCheckedChange = actions.setSendClock, modifier = Modifier.testTag("midi_send_clock").named(tr("Envoyer l'horloge MIDI")))
+                    Switch(checked = ui.sendClock, onCheckedChange = actions.setSendClock, enabled = ui.available, modifier = Modifier.testTag("midi_send_clock").named(tr("Envoyer l'horloge MIDI")))
                 }
             }
             // The automatic knobs first (phase 39): MIDI learn is for whoever wants more.
-            autoKnobs?.invoke()
-            LearnCard(learn)
+            NoMidiGreyed(ui.available) { autoKnobs?.invoke() }
+            LearnCard(learn, ui.available)
         }
     }
 }
@@ -172,8 +176,17 @@ private fun MidiFileCard(actions: MidiActions) {
     }
 }
 
+/** ACID-ASSIST-1, LP-64: [content] as it is with MIDI, else faded and deaf to touches (nothing there can work). */
 @Composable
-private fun LearnCard(learn: LearnUi) {
+private fun NoMidiGreyed(available: Boolean, content: @Composable () -> Unit) {
+    if (available) { content(); return }
+    Box(Modifier.alpha(0.38f).pointerInput(Unit) {
+        awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } }
+    }) { content() }
+}
+
+@Composable
+private fun LearnCard(learn: LearnUi, available: Boolean = true) {
     NeonCard(modifier = Modifier.testTag("midi_learn")) {
         SectionLabel(tr("Boutons du contrôleur (MIDI learn)"), help = Glossary.MIDI_LEARN)
         Text(
@@ -193,7 +206,7 @@ private fun LearnCard(learn: LearnUi) {
         } else {
             var open by remember { mutableStateOf(false) }
             Box {
-                OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().testTag("midi_learn_add")) { Text(tr("Associer un bouton")) }
+                OutlinedButton(onClick = { open = true }, enabled = available, modifier = Modifier.fillMaxWidth().testTag("midi_learn_add")) { Text(tr("Associer un bouton")) }
                 ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                     learn.targets.forEach { (label, key) ->
                         DropdownMenuItem(text = { Text(label) }, onClick = { open = false; learn.learn(key) })

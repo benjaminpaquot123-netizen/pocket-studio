@@ -995,7 +995,10 @@ private fun LengthChoice(ui: WizardUi, style: StarterWizard.Style, actions: Wiza
         }
         Text(
             when (chosen) {
-                Length.Short -> tr("Une intro, la montée et le moment fort : de quoi faire une vidéo ou essayer vite.")
+                // ACID-ASSIST-1, DIALOG-118: « Court » names the very parts the short song will have, in the user's
+                // language (the same summary as the song card), not one fixed club wording that rap or pop forms lack.
+                Length.Short -> ui.copy(short = true, medium = false)
+                    .let { u -> tr("Le morceau : %s", songSummary(u.style ?: style, u.plan)) }
                 Length.Medium -> tr("Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.")
                 Length.Full -> tr("Le morceau entier, avec ses parties qui reviennent, comme un vrai titre.")
             },

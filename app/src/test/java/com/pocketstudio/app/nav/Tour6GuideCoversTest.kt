@@ -152,7 +152,8 @@ class Tour6GuideCoversTest {
         val panel = shell.bounds("guide_panel")?.let { if (top != null) it.copy(top = top) else it } ?: return null
         return shell.nodes().filter {
             it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) != null &&
-                !Tour6Shell.within(it, setOf("guide_panel")) && it.boundsInRoot.top < panel.top && it.boundsInRoot.height > 0f
+                !Tour6Shell.within(it, setOf("guide_panel")) && it.boundsInRoot.top < panel.top && it.boundsInRoot.height > 0f &&
+                it.boundsInRoot.bottom >= panel.top - 2f // As the app reads it: a scroll the panel cuts, not one whole above it.
         }.maxByOrNull { it.boundsInRoot.width * it.boundsInRoot.height }
     }
 

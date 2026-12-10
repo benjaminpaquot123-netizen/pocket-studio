@@ -148,8 +148,8 @@ class Tour6GuideCoversTest {
     }
 
     /** The page's own vertical scroll above the open panel (the biggest one), as « value of max ». */
-    private fun pageScroll(): androidx.compose.ui.semantics.SemanticsNode? {
-        val panel = shell.bounds("guide_panel") ?: return null
+    private fun pageScroll(top: Float? = null): androidx.compose.ui.semantics.SemanticsNode? {
+        val panel = shell.bounds("guide_panel")?.let { if (top != null) it.copy(top = top) else it } ?: return null
         return shell.nodes().filter {
             it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) != null &&
                 !Tour6Shell.within(it, setOf("guide_panel")) && it.boundsInRoot.top < panel.top && it.boundsInRoot.height > 0f
@@ -179,24 +179,31 @@ class Tour6GuideCoversTest {
         val page = pageScroll()
         val goesOn = page != null && range(page).let { it.first < it.second - 1f }
         if (pageCut) assertTrue("this page was cut by the open panel: the case no longer reads « ↓ La suite »", goesOn)
-        org.junit.Assume.assumeTrue("the page goes on under the panel here", goesOn)
-        assertTrue("the page goes on under the Guide's panel and nothing says so", shell.has("guide_more_below"))
-        val sign = shell.bounds("guide_more_below")!!
-        assertTrue("« La suite » at $sign is not inside the panel $panel", sign.bottom <= panel.bottom + 1f && sign.top >= panel.top)
-        val before = range(page!!).first
-        shell.tap("guide_more_below")
-        shell.idle(600)
-        val after = pageScroll()?.let { range(it).first } ?: before
-        assertTrue("« ↓ La suite » did not show the page's rest: the page stayed at $before (it went to $after)", after > before + 1f)
+        // No skip (CI 1112): a page whole above the panel still checks the card's side of the rule below.
+        var touches = 0
+        if (goesOn) {
+            assertTrue("the page goes on under the Guide's panel and nothing says so", shell.has("guide_more_below"))
+            val sign = shell.bounds("guide_more_below")!!
+            assertTrue("« La suite » at $sign is not inside the panel $panel", sign.bottom <= panel.bottom + 1f && sign.top >= panel.top)
+            val before = range(page!!).first
+            shell.tap("guide_more_below")
+            shell.idle(600)
+            val after = pageScroll()?.let { range(it).first } ?: before
+            assertTrue("« ↓ La suite » did not show the page's rest: the page stayed at $before (it went to $after)", after > before + 1f)
+            touches = 1
+        }
         // Touch after touch: the page to its end, then the card; then the sign goes.
-        var touches = 1
         while (shell.has("guide_more_below") && touches < 60) {
+            val sign = shell.bounds("guide_more_below")!!
+            assertTrue("« La suite » at $sign is not inside the panel", sign.bottom <= shell.bounds("guide_panel")!!.bottom + 1f && sign.top >= shell.bounds("guide_panel")!!.top)
             shell.tap("guide_more_below")
             shell.idle(600)
             touches++
         }
         assertFalse("« La suite » still shows after $touches touches", shell.has("guide_more_below"))
-        pageScroll()?.let { val (v, max) = range(it); assertTrue("the page stopped at $v of $max", v >= max - 1f) }
+        // Read against the panel's top with « La suite » in it: the panel is that line lower once it goes, and what
+        // then shows whole just above it was under the panel, not the page's rest cut by it.
+        pageScroll(panel.top)?.let { val (v, max) = range(it); assertTrue("the page stopped at $v of $max", v >= max - 1f) }
         val last = shell.touchables().filter { Tour6Shell.within(it, setOf("guide_panel")) }.maxByOrNull { Tour6Shell.whole(it).bottom }!!
         assertTrue("the card's last button ${Tour6Shell.name(last)} is still cut", Tour6Shell.whole(last).bottom <= shell.bounds("guide_panel")!!.bottom + 1f)
     }

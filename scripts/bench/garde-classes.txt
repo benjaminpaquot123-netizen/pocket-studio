@@ -15,3 +15,4 @@ com.pocketstudio.app.tuto.T4BarPagesInSightTest
 com.pocketstudio.app.rhythm.F02TutoKitWholeTest
 com.pocketstudio.app.rhythm.Lot6VmTutoKitNameTest
 com.pocketstudio.app.ui.Tour8PlusRowsFitTest
+com.pocketstudio.app.remix.CutLeftThumbD2Test

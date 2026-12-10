@@ -283,6 +283,7 @@ struct StudioKick {
     int pureHold = 0;
     float tailPhase = 0.0f, tailHz = 0.0f, tailAmp = 0.0f, tailStep = 0.0f;
     bool pure(const Settings& s) const { return !hard && s.version >= 0.5f; }
+    int attackLeft = 0, attackLength = 1;  // v0: the beater's 1 ms rise (lot KICK-3)
 
     void hit(int sampleRate, const Settings& s, float velocity) {
         if (pure(s)) {
@@ -290,6 +291,17 @@ struct StudioKick {
             return;
         }
         configure(sampleRate, s);
+        if (!hard) {
+            // Lot KICK-3 (K3-4): the ringing hit carries on at its own pitch and fades out over 3 ms
+            // under the new one (v0 restarted the phase and the level at once: a click on a re-hit),
+            // and the beater rises over 1 ms (it started at full level on the first sample: a « tic »).
+            const float tune = std::clamp(s.tune, 30.0f, 120.0f);
+            tailAmp = amp + subAmp;
+            tailPhase = phase;
+            tailHz = tune * (1.0f + 3.0f * fast + 0.25f * slow);
+            tailStep = tailAmp / (kPureTailSeconds * static_cast<float>(sampleRate));
+            attackLeft = attackLength = std::max(1, sampleRate / 1000);
+        }
         phase = 0.0f;
         fast = slow = 1.0f;
         amp = velocity;
@@ -337,7 +349,7 @@ struct StudioKick {
         const float g = 1.0f + 3.0f * std::clamp(s.drive, 0.0f, 1.0f);
         return std::tanh(g * x) / std::tanh(g) * 1.24f;
     }
-    bool sounding() const { return amp > 1e-5f || subAmp > 1e-5f || clickEnv > 1e-5f; }
+    bool sounding() const { return amp > 1e-5f || subAmp > 1e-5f || clickEnv > 1e-5f || tailAmp > 0.0f; }
     bool soundingPure() const { return (pureEnv > 1e-5f && amp > 1e-5f) || tailAmp > 0.0f; }
     float process(int sampleRate, const Settings& s) {
         if (pure(s)) return soundingPure() ? processPure(sampleRate, s) : 0.0f;
@@ -362,8 +374,19 @@ struct StudioKick {
         noise ^= noise << 5;
         const float n = static_cast<float>(noise) * (2.0f / 4294967296.0f) - 1.0f;
         // The attack: 6 ms of band-passed noise (the beater) plus the body's own first half-cycle.
-        const float click = (clickBand.band(n) * 4.0f + (fast > 0.5f ? 0.5f * body : 0.0f)) * clickEnv;
+        float click = (clickBand.band(n) * 4.0f + (fast > 0.5f ? 0.5f * body : 0.0f)) * clickEnv;
         clickEnv *= 0.9965f;  // 6 ms
+        if (attackLeft > 0) {
+            click *= 1.0f - static_cast<float>(attackLeft) / static_cast<float>(attackLength);
+            --attackLeft;
+        }
+        float tail = 0.0f;
+        if (tailAmp > 0.0f) {
+            tailPhase += tailHz / static_cast<float>(sampleRate);
+            if (tailPhase >= 1.0f) tailPhase -= 1.0f;
+            tail = sineOf(tailPhase) * tailAmp;
+            tailAmp = std::max(tailAmp - tailStep, 0.0f);
+        }
         const float drive = std::clamp(s.drive, 0.0f, 1.0f);
         if (hard) {
             // Into the clip hard: a square-ish « doof », then a low-pass takes the fizz off; the
@@ -372,7 +395,7 @@ struct StudioKick {
             return hardLp.low(std::tanh(x)) * 0.9f + click * 0.4f;
         }
         // The click goes into the clip with the body: the peak stays bounded (a dense kick).
-        return softClip((body + sub) * 0.8f + click * 0.5f, drive) * 0.9f;
+        return softClip((body + sub + tail) * 0.8f + click * 0.5f, drive) * 0.9f;
     }
 };
 

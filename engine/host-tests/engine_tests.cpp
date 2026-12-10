@@ -8296,6 +8296,7 @@ void testCommandBudgetPerCallback() {
 #include "rev128_tests.inc"
 #include "lp53_tests.inc"
 #include "purekick_tests.inc"
+#include "kick3_tests.inc"
 
 #if defined(PS_COUNTED_CLOCK)
 // counted_clock.cpp includes this file and runs the timed tests by name on its counted clock.
@@ -8332,6 +8333,7 @@ int main(int argc, char** argv) {
         PS_REV128_TESTS
         PS_LP53_TESTS
         PS_PUREKICK_TESTS
+        PS_KICK3_TESTS
         {"spsc_queue", testSpscQueue},
         {"pad_strips", testPadStrips},
         {"spsc_float_ring", testSpscFloatRing},

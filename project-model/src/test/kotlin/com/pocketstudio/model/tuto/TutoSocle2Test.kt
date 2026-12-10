@@ -156,7 +156,8 @@ class TutoSocle2Test {
         val tr909 = PackManifest("tr909", "TR-909", sounds = listOf(PackSound("oh.wav", "open_hat", "909 OH")))
         assertEquals(listOf("tr909"), TutoKit.missing(t, index, listOf(techno)).map { it.id })
         val sounds = TutoKit.sounds(t, listOf(techno, tr909))
-        assertEquals("techno" to "k.wav", sounds.getValue(0).let { it.first to it.second.file })
+        // Lot KICK-3 (K3-3) replaces « pad 0 takes techno's k.wav »: Benjamin chose techno's studio kick.
+        assertFalse(0 in sounds)
         assertEquals("tr909" to "oh.wav", sounds.getValue(6).let { it.first to it.second.file })
         assertEquals("techno" to "h.wav", sounds.getValue(5).let { it.first to it.second.file })
         // Without its packs: nothing (the built-in kit); a catalogue without them: no offer.

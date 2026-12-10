@@ -3,6 +3,7 @@ package com.pocketstudio.model.tuto
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Project
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -69,7 +70,9 @@ class L28Tuto2Test {
         val tr909 = com.pocketstudio.model.PackManifest("tr909", "TR-909", sounds = listOf("kick", "snare", "clap", "hat", "open_hat", "perc").map { com.pocketstudio.model.PackSound("9$it.wav", it, it) })
         val sel = com.pocketstudio.model.PackManifest("sel_techno", "Sel", sounds = listOf("clap", "snare").map { com.pocketstudio.model.PackSound("s$it.wav", it, it) })
         val sounds = TutoKit.sounds(t, listOf(techno, tr909, sel))
-        assertEquals("kick.wav", sounds.getValue(0).second.file)
-        assertTrue("only ${sounds.keys} pads from the kit", sounds.size >= 6)
+        // Lot KICK-3 (K3-3) replaces « pad 0 takes techno's kick.wav »: Benjamin chose techno's studio kick, so the
+        // kick pad stays the kit's and the pack covers every other pad.
+        assertFalse(0 in sounds)
+        assertTrue("only ${sounds.keys} pads from the kit", sounds.size >= 5)
     }
 }

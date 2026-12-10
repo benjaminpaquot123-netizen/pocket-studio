@@ -165,7 +165,7 @@ object MoteurSeul {
 
         companion object {
             const val ENTETE = "# date\tversion\tsong\tcommands\txruns\tworst_block_pct\tmean_load_pct\tpeak_db\tnon_finite\tlatency_ms\tmic_gaps\tseconds" +
-                "\tload_median_bin\tload_p99_bin\tbuffer_start\tbuffer_end\tkick_peak_db\tkick_rms_db\tmode\ttotal_commands\taudio_mode"
+                "\tload_median_bin\tload_p99_bin\tbuffer_start\tbuffer_end\tkick_peak_db\tkick_rms_db\tlength\ttotal_commands\taudio_mode"
 
             fun de(ligne: String): Pair<String, Resultat>? = runCatching {
                 val c = ligne.split("\t")
@@ -202,6 +202,19 @@ object MoteurSeul {
     val NOMS_LONG: List<String> = List(12) { MoteurSeulMorceaux.NOMS }.flatten()
 
     /** The button: the three songs ([long]: looped for 24 min), then the screen of lights. Main thread. */
+    /** MS29-04: the report's version is the app's own versionName (and its short commit), never a number typed by hand. */
+    fun version(versionName: String?, commit: String): String =
+        listOf(versionName?.takeIf { it.isNotBlank() } ?: "?", commit.take(7)).filter { it.isNotBlank() }.joinToString(" ")
+
+    /** MS29-06: the report starts with today's header; one started by an older version gets it in place of its own. */
+    internal fun entete(rapport: File) {
+        if (!rapport.exists()) { rapport.writeText(Resultat.ENTETE + "\n"); return }
+        val lignes = rapport.readLines()
+        if (lignes.firstOrNull() == Resultat.ENTETE) return
+        val donnees = lignes.filter { it.isNotBlank() && !it.startsWith("#") }
+        rapport.writeText((listOf(Resultat.ENTETE) + donnees).joinToString("\n", postfix = "\n"))
+    }
+
     fun lancer(context: Context, scope: CoroutineScope, version: String, long: Boolean = false) {
         if (job?.isActive == true) return
         val app = context.applicationContext
@@ -245,7 +258,7 @@ object MoteurSeul {
                 faits += r
                 runCatching {
                     rapport.parentFile?.mkdirs()
-                    if (!rapport.exists()) rapport.writeText(Resultat.ENTETE + "\n")
+                    entete(rapport)
                     rapport.appendText(r.ligne(date, version) + "\n")
                 }
                 _etat.value = _etat.value.copy(resultats = faits.toList())

@@ -209,11 +209,11 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-09 · paquet 9 : CI 1098 verte ; juge 166 (avant 166) ; captures 11 périmées
-- 2026-12-09 · paquet v26 : CI 1099 rouge (Engine tests Linux, master_cpu_budget 145 > 130) puis verte à la relance ; juge 166 (avant 166) ; captures 13 périmées ; entré. Tour 12 moitié A finie (e4423dea, archivée), rapport au tri.
-- 2026-12-09 · paquet 1 : CI 1101 verte ; juge 166 (avant 166) ; captures 13 périmées ; entré (a3afafafa).
-- 2026-12-10 · paquet 2 : CI 1102 verte ; juge 166 (avant 166) ; captures 12 périmées ; entré (288d0bb37).
-  - tête : 8d71aa75 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-10 · paquet 9 : CI 1103 rouge (Unit tests (shard 2/6), Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 12 périmées
+  - tête : 786fc437 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1103 : Unit tests (shard 2/6) : rouge
+  - CI 1103 : Build, unit tests, screenshots : rouge
+  - CI 1103 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 12 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

@@ -2216,13 +2216,16 @@ fun AppRoot() {
     // Round 2, n° 25 (seat B c): the track's menu sent to its sound's settings: brought into view and ringed.
     LaunchedEffect(soundSettingsAsked) { if (soundSettingsAsked > 0) tutoSpot = listOf(SYNTH_SETTINGS_SPOT, com.pocketstudio.app.synth.SOUND_AREA_SPOT) }
     // Testers (lot « tuto 3 »): the step's control brought into view, ringed or not (its screen may take a few frames).
-    var tutoReveal by remember { mutableStateOf<List<String>?>(null) }
+    // INST-2 (cause 1): each ask is its own key. A reveal asked again with the same list while the first one still ran
+    // was equal to it, so the effect never restarted and drum_pages stayed where it was, under the fade.
+    var tutoReveal by remember { mutableStateOf<RevealAsk?>(null) }
     // n° 20: the place of the step last brought into view, where « Montre-moi »'s finger goes.
     // F02 (TUTOB-57): stamped with its step; another step's place is never the finger's (notes, effects, key steps
     // bring nothing into view and kept the former step's place).
     var tutoPlace by remember { mutableStateOf<Pair<String?, List<String>>>(null to emptyList()) }
     LaunchedEffect(tutoReveal) {
-        val ids = tutoReveal ?: return@LaunchedEffect
+        val ask = tutoReveal ?: return@LaunchedEffect
+        val ids = ask.ids
         tutoPlace = tuto.ui.value?.current?.id to ids
         // Tour 9, series 4 (T3, jump_up « Drop 2 »): a reveal asked for the screen shown that only started once the
         // user had gone to another one (« Créer la piste » opening the keyboard) looked there for the song's buttons.
@@ -2234,7 +2237,8 @@ fun AppRoot() {
             reveal.join()
             left.cancel()
         }
-        tutoReveal = null
+        // A newer ask set before this one's end is kept.
+        if (tutoReveal === ask) tutoReveal = null
     }
     if (tutoKeySheet) {
         val keyProject by rhythmVm.project.collectAsStateWithLifecycle()
@@ -2294,7 +2298,7 @@ fun AppRoot() {
         com.pocketstudio.app.tuto.TutoHints.strip = place?.strip
         // Tour 6, seats Bb-7/Bb-8 (H5, H7): a step on the track's sound while its notes page shows: « Régler le son de la
         // piste ↓ », at the top of that page (scrolled away to the grid), brought into view by itself.
-        if (place?.knobs?.isNotEmpty() == true && com.pocketstudio.app.tuto.TutoHints.soundButtonInSight) tutoReveal = listOf(com.pocketstudio.app.synth.SOUND_BUTTON_SPOT)
+        if (place?.knobs?.isNotEmpty() == true && com.pocketstudio.app.tuto.TutoHints.soundButtonInSight) tutoReveal = RevealAsk(listOf(com.pocketstudio.app.synth.SOUND_BUTTON_SPOT))
     }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.step = tutoUi?.current?.id }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.swing = tuto.swingAim() }
@@ -2334,7 +2338,7 @@ fun AppRoot() {
     LaunchedEffect(tutoUi?.current?.id) {
         val open = tuto.place()?.open ?: return@LaunchedEffect
         val g = com.pocketstudio.app.guide.GuideNav.go(open, rhythmVm.project.value, SettingsStore.state.value.simpleMode)
-        if (g is com.pocketstudio.app.guide.GuideGo.Tab && g.tab == tab && g.spots.isNotEmpty()) tutoReveal = tutoPlaceFor(g.spots, tutoUi?.current?.check)
+        if (g is com.pocketstudio.app.guide.GuideGo.Tab && g.tab == tab && g.spots.isNotEmpty()) tutoReveal = tutoPlaceFor(g.spots, tutoUi?.current?.check)?.let(::RevealAsk)
     }
     LaunchedEffect(tutoUi?.demo != null) { com.pocketstudio.app.tuto.TutoHints.demo = tutoUi?.demo != null }
     // The send a step asks for, dotted in the effects box (« Je le fais » opens the right one).
@@ -2527,7 +2531,7 @@ fun AppRoot() {
                     com.pocketstudio.app.tuto.TutoHints.knobs = g.knobs.toSet()
                     go(AppTab.Synthe)
                     val ids = g.knobs.map { "synth_knob_$it" } + SYNTH_SETTINGS_SPOT
-                    if (g.spot) tutoSpot = ids else tutoReveal = ids
+                    if (g.spot) tutoSpot = ids else tutoReveal = RevealAsk(ids)
                 }
                 // The fader of the track the step names: the Mode simple's « Mix », else the console's strip with its
                 // name (testers, lot « tuto 4 »: the first strip, the drums', was ringed for the « Accords »).
@@ -2535,7 +2539,7 @@ fun AppRoot() {
                     com.pocketstudio.app.tuto.TutoHints.strip = g.strip
                     go(AppTab.Mixeur)
                     val ids = listOf(if (simpleNow) "mix_strip_${g.strip}" else "console_strip_${g.strip}")
-                    if (g.spot) tutoSpot = ids else tutoReveal = ids
+                    if (g.spot) tutoSpot = ids else tutoReveal = RevealAsk(ids)
                 }
                 g.open != null -> {
                     // F01 (TUTOB-22): the 303's step opens its screen (the line written there), not only its sounds.
@@ -2543,7 +2547,7 @@ fun AppRoot() {
                     // No card to close (owner: « Le Guide t'attend… » + « Compris » each time): a ring that goes by itself.
                     val lit = tutoPlaceFor(guideSpot, tuto.ui.value?.current?.check)
                     guideSpot = null
-                    if (g.spot) tutoSpot = lit else tutoReveal = lit
+                    if (g.spot) tutoSpot = lit else tutoReveal = lit?.let(::RevealAsk)
                 }
             }
         }
@@ -5125,10 +5129,11 @@ internal fun SoundChooserSheet(vm: RhythmViewModel, track: Int, close: () -> Uni
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(tr("Son de : %s", name), style = MaterialTheme.typography.titleLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, modifier = Modifier.testTag("sound_chooser_title"))
-                    Text(tr("Touche un son : il remplace celui de cette piste dans tout le morceau."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
                 TextButton(onClick = close, modifier = Modifier.testTag("sound_chooser_close")) { Text(tr("Fermer")) }
             }
+            // DIALOG-01: the description under « Fermer », across the sheet, never wrapped against the button.
+            Text(tr("Touche un son : il remplace celui de cette piste dans tout le morceau."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             com.pocketstudio.app.sounds.SoundBrowser(trackSoundBrowser(vm, project, favorites, afterPick = close, track = fullProject.tracks.firstOrNull { it.id == track }))
             real?.let { com.pocketstudio.app.instruments.RealInstruments(it) }
             com.pocketstudio.app.library.MySoundsOnKeys(vm, track, close)
@@ -5169,10 +5174,11 @@ internal fun AcidSoundSheet(vm: RhythmViewModel, close: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(tr("Son de : %s", tr("Acid 303")), style = MaterialTheme.typography.titleLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                    Text(tr("Touche un son : il remplace celui de cette piste dans tout le morceau."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
                 TextButton(onClick = close, modifier = Modifier.testTag("acid_sound_close")) { Text(tr("Fermer")) }
             }
+            // DIALOG-01: the description under « Fermer », across the sheet, never wrapped against the button.
+            Text(tr("Touche un son : il remplace celui de cette piste dans tout le morceau."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             com.pocketstudio.app.sounds.SoundBrowser(acidSoundBrowser(vm, project, favorites, afterPick = close))
         }
     }
@@ -5590,3 +5596,6 @@ private fun LivePadSoundPick(
         }
     }
 }
+
+/** A reveal of the tuto's step: compared by identity, so the same list asked twice is two asks. */
+private class RevealAsk(val ids: List<String>)

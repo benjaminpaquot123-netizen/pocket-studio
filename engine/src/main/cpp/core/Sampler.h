@@ -117,19 +117,32 @@ private:
     };
     static constexpr int kFadeFrames = 96;  // 2 ms: no click when a hit is cut
 
+    // Lot KICK-4 (K4-2, K4-3): how a one-shot's file ends. `cut` (source frames, -1: none) is where a
+    // still-ringing sound drops at once by 24 dB or more into near silence (a cut inside the file);
+    // `fade` (seconds) is the fade that takes its last level down to -50 dB of its peak without a
+    // « tac » (0: the file already ends quietly enough).
+    struct EndShape {
+        int64_t cut = -1;
+        float fade = 0.0f;
+    };
+    // Audio thread (install()): no allocation, files of up to 2.5 s (longer ones are left alone).
+    static EndShape analyzeEnd(const Sample* s, int sampleRate);
+
     void retire(Sample* s);
     // Lets `s` go once neither the pad's voice nor its tail plays it any more.
     void releaseWhenSilent(int slot, Sample* s);
     void releaseSilentHeld(int slot);
     const Sample* pick(int slot, float velocity);
     // Region, speed and envelope of the slot's settings on `s` for a hit (position left alone).
-    void shape(Voice& v, const Sample* s, const PadParams& p, float velocity, float pitch) const;
+    void shape(Voice& v, const Sample* s, const PadParams& p, float velocity, float pitch,
+               const EndShape* end = nullptr) const;
     void start(int slot, float velocity, float pan, float pitch);
     void fadeOut(int slot);
     void renderVoice(Voice& v, float* left, float* right, int from, int to);
 
     int sampleRate_ = 48000;
     std::array<Sample*, kSlots> slots_{};
+    std::array<EndShape, kSlots> ends_{};  // of slots_[slot]
     std::array<PadParams, kSlots> params_{};
     std::array<Voice, kSlots> voices_{};
     std::array<Voice, kSlots> tails_{};  // previous hit, fading out

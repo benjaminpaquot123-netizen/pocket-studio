@@ -1,6 +1,7 @@
 #include "Sampler.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 #include "Pan.h"
@@ -157,7 +158,8 @@ void Sampler::install(int slot, Sample* sample) {
         // replaced after a tempo change keeps its place in the bar), fading in under the old one.
         if (was.loop && sample) {
             Voice v;
-            shape(v, sample, params_[slot], was.velocity, was.hitPitch);
+            const EndShape end = analyzeEnd(sample, sampleRate_);
+            shape(v, sample, params_[slot], was.velocity, was.hitPitch, &end);
             const double span = was.hi - was.lo;
             double phase = span > 0.0 ? (was.pos - was.lo) / span : 0.0;
             phase = std::clamp(phase, 0.0, 1.0);
@@ -170,6 +172,7 @@ void Sampler::install(int slot, Sample* sample) {
         }
     }
     slots_[slot] = sample;
+    ends_[slot] = analyzeEnd(sample, sampleRate_);
     // The old sound is let go once its tail no longer plays it (end of render()).
     if (old && tail.sample == old) held_[slot] = old;
     else retire(old);
@@ -220,10 +223,57 @@ void Sampler::fadeOut(int slot) {
     voices_[slot] = Voice{};
 }
 
-void Sampler::shape(Voice& v, const Sample* s, const PadParams& p, float velocity, float pitch) const {
+Sampler::EndShape Sampler::analyzeEnd(const Sample* s, int sampleRate) {
+    EndShape e;
+    if (!s || !s->data() || sampleRate <= 0) return e;
+    constexpr int kWindows = 512;
+    const int64_t w = std::max(1, sampleRate / 200);  // 5 ms
+    const int64_t frames = s->frames();
+    if (frames < 4 * w || frames > kWindows * w) return e;
+    const int ch = s->channels();
+    const float* d = s->data();
+    std::array<float, kWindows> lv{};
+    const int n = static_cast<int>((frames + w - 1) / w);
+    float peak = 0.0f;
+    for (int i = 0; i < n; ++i) {
+        const int64_t a = i * w, b = std::min(frames, a + w);
+        double sum = 0.0;
+        for (int64_t f = a; f < b; ++f) {
+            for (int c = 0; c < ch; ++c) sum += static_cast<double>(d[f * ch + c]) * d[f * ch + c];
+        }
+        lv[static_cast<size_t>(i)] = static_cast<float>(std::sqrt(sum / static_cast<double>((b - a) * ch)));
+        peak = std::max(peak, lv[static_cast<size_t>(i)]);
+    }
+    if (peak <= 0.0f) return e;
+    const float ringing = peak * 0.005623f;  // -45 dB
+    const float quiet = peak * 0.003162f;    // -50 dB
+    const float halfWindow = 0.0025f;        // seconds
+    // A cut inside the file: a ringing window, the next 24 dB under it, nothing over -50 dB after.
+    for (int i = 4; i + 1 < n; ++i) {
+        const float l = lv[static_cast<size_t>(i)];
+        if (l <= ringing || lv[static_cast<size_t>(i + 1)] >= l * 0.0631f) continue;
+        float after = 0.0f;
+        for (int j = i + 1; j < n; ++j) after = std::max(after, lv[static_cast<size_t>(j)]);
+        if (after >= quiet) continue;
+        e.cut = (i + 1) * w;
+        e.fade = halfWindow * l / quiet;
+        return e;
+    }
+    // A file that stops while it still rings: a fade long enough to reach -50 dB smoothly.
+    const float last = lv[static_cast<size_t>(n - 1)];
+    const float fade = halfWindow * last / quiet;
+    if (fade > 0.03f) e.fade = fade;
+    return e;
+}
+
+void Sampler::shape(Voice& v, const Sample* s, const PadParams& p, float velocity, float pitch,
+                    const EndShape* end) const {
     const double frames = static_cast<double>(s->frames());
     double lo = std::floor(std::min(p.start, p.end) * frames);
     double hi = std::floor(std::max(p.start, p.end) * frames);
+    // Lot KICK-4: a one-shot played forward stops before a cut inside its file.
+    const bool ends = end && !p.loop && !p.releaseChosen && !p.reverse;
+    if (ends && end->cut > 0 && static_cast<double>(end->cut) > lo) hi = std::min(hi, static_cast<double>(end->cut));
     if (hi - lo < 1.0) hi = std::min(frames, lo + 1.0);
     const double rate = std::pow(2.0, std::clamp(p.pitch + pitch, -36.0f, 36.0f) / 12.0);
     v.sample = s;
@@ -247,6 +297,10 @@ void Sampler::shape(Voice& v, const Sample* s, const PadParams& p, float velocit
     // a release the user chose (Pad Live « Fin ») is kept as it is.
     if (!p.loop && !p.releaseChosen)
         v.releaseFrames = std::max(v.releaseFrames, std::min(0.03f * sr, 0.25f * static_cast<float>(v.length)));
+    // Lot KICK-4 (K4-2, K4-3): a file cut while it rings louder fades out longer, to -50 dB (a quarter at most).
+    if (ends && end->fade > 0.0f)
+        v.releaseFrames = std::max(v.releaseFrames, std::min(end->fade * sr / static_cast<float>(std::fabs(v.step)),
+                                                             0.25f * static_cast<float>(v.length)));
 }
 
 void Sampler::start(int slot, float velocity, float pan, float pitch) {
@@ -255,7 +309,7 @@ void Sampler::start(int slot, float velocity, float pan, float pitch) {
     const Sample* sound = pick(slot, velocity);
     if (!sound) return;
     Voice v;
-    shape(v, sound, p, velocity, pitch);
+    shape(v, sound, p, velocity, pitch, sound == slots_[slot] ? &ends_[slot] : nullptr);
     v.pos = p.reverse ? v.hi - 1.0 : v.lo;
     panGains(pan, v.gainL, v.gainR);
     voices_[slot] = v;

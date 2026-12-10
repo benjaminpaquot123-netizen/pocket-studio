@@ -300,8 +300,9 @@ struct StudioKick {
             tailPhase = phase;
             tailHz = tune * (1.0f + 3.0f * fast + 0.25f * slow);
             tailStep = tailAmp / (kPureTailSeconds * static_cast<float>(sampleRate));
-            attackLeft = attackLength = std::max(1, sampleRate / 1000);
         }
+        // Lot KICK-4 (K4-4): the hard kick's beater rises over the same 1 ms as the other modes.
+        attackLeft = attackLength = std::max(1, sampleRate / 1000);
         phase = 0.0f;
         fast = slow = 1.0f;
         amp = velocity;

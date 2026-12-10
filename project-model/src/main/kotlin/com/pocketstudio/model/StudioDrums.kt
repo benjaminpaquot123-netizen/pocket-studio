@@ -37,8 +37,11 @@ object StudioDrums {
      */
     val PURE_KICK = setOf("techno", "tech_house", "deep_house", "acid_techno")
 
-    /** Deep house's pure kick: its free kick's peak (1.35 x the x0x's full scale) from the studio kick's 0.82. */
-    const val DEEP_PURE_GAIN = 1.65f
+    /**
+     * Deep house's pure kick, louder than the studio kick's 0.82. Lot KICK-4 (K4-1): 1.65 peaked at +2.6 dBTP
+     * played alone; 1.15 puts it at -0.5, the top of the clean kicks' band.
+     */
+    const val DEEP_PURE_GAIN = 1.15f
 
     /**
      * The pure kick's note: the first of the key's root, fifth, minor or major third, sixths, fourth, sevenths
@@ -149,6 +152,8 @@ object StudioDrums {
      * the mix 2.3 to 2.8 dB, under 4): the studio, hard or kit kick stayed under their bass and chords.
      * Lot KICK-1: acid techno and deep house play the pure kick instead ([PURE_KICK]).
      * Lot KICK-3 (K3-2): detroit's free kick was refused by Benjamin (n°4): detroit plays its studio kick.
+     * Lot KICK-4 (K4-1): gabber, afrobeats and liquid drum & bass peaked at +2.3 to +2.9 dBTP played alone;
+     * 0.94 puts them at -0.5, the top of the clean kicks' band.
      */
     val FREE_KICKS: Map<String, FreeKick> = run {
         val x0x = { g: Float -> FreeKick(PadVoice.FREE_X0XPROC1, 66f, g) }
@@ -156,7 +161,7 @@ object StudioDrums {
         mapOf(
             "dnb" to x0x(0.822f), "dubstep" to x0x(0.724f),
             "retro_techno" to sdb(RETRO_FREE_GAIN), "trance" to x0x(0.851f), "jump_up" to x0x(1f),
-            "gabber" to x0x(1.3f), "afrobeats" to x0x(1.3f), "liquid_dnb" to x0x(1.4f),
+            "gabber" to x0x(0.94f), "afrobeats" to x0x(0.94f), "liquid_dnb" to x0x(0.94f),
         )
     }
     private const val RETRO_FREE_GAIN = 0.944f

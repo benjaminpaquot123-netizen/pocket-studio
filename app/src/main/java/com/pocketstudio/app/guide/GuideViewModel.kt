@@ -160,6 +160,8 @@ class GuideViewModel(
      * choice did, said a moment with « Annuler » beside it (the app's « Fait : … »), never a line more in the panel.
      */
     private val said: (String) -> Unit = {},
+    /** T12-05: the course's style, which sets a song without one's loudness target (as the mix and the share read it). */
+    private val courseStyle: () -> String? = { null },
 ) {
     private val _ui = MutableStateFlow(GuideUi())
     val ui: StateFlow<GuideUi> = _ui.asStateFlow()
@@ -180,6 +182,8 @@ class GuideViewModel(
      */
     private val language = MutableStateFlow(com.pocketstudio.model.i18n.I18n.lang)
     private val measuring = MutableStateFlow(false)
+    /** T12-05: bumped when the course's style changes, so that the analysis runs again. */
+    private val courseTicks = MutableStateFlow(0)
     /** One measure at a time: a balance asked for while one runs waits for it (G4 review). */
     private val measureLock = kotlinx.coroutines.sync.Mutex()
     /**
@@ -205,7 +209,7 @@ class GuideViewModel(
     private fun start() {
         job = scope.launch {
             // The language is not read below: [tr] reads the one in use. It is here so that a change of it runs this again.
-            combine(session.project, simple, measuring, language) { p, s, m, _ -> Triple(p, s, m) }.debounce(debounceMs).collectLatest { (p, s, busy) ->
+            combine(session.project, simple, measuring, language, courseTicks) { p, s, m, _, _ -> Triple(p, s, m) }.debounce(debounceMs).collectLatest { (p, s, busy) ->
                 if (p.style != null && p.guide.seen.isEmpty()) {
                     // An assistant's song the Guide sees for the first time: what each chain is now, quietly (not an undo step).
                     session.editQuietly { GuideActions.withBaseline(it) }
@@ -216,9 +220,9 @@ class GuideViewModel(
                 val lang = com.pocketstudio.model.i18n.I18n.lang
                 // F56, CMA-63: a solo is someone listening on purpose: its card waits for the end of the plan.
                 val read = soloWaits(p, now)
-                val r = withContext(worker) { GuideAnalyzer.analyze(read, s, now) }
+                val r = withContext(worker) { GuideAnalyzer.analyze(read, s, now, courseStyle = courseStyle()) }
                 // The Mode simple folds the other stages under « Aller plus loin »: they come from the whole parcours.
-                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(read, false, now) } else null
+                val full = if (s) withContext(worker) { GuideAnalyzer.analyze(read, false, now, courseStyle = courseStyle()) } else null
                 // The song's sound signature once (a JSON of the whole song, G5 review): both checks read it.
                 val (fresh, levels) = withContext(worker) {
                     val m = p.guide.measures
@@ -376,9 +380,21 @@ class GuideViewModel(
      */
     fun markDone(cardId: String, optionId: String = "") {
         session.editQuietly { p ->
-            if (p.guide.statusOf(cardId).settled) p
-            else p.copy(guide = p.guide.withStatus(cardId, GuideStatus.DONE, clock(), optionId))
+            val now = clock()
+            // T12-04 (tri v25, seat Aa): a song shared was ready (« start.ready ») and its remix question is answered
+            // (« share.remix »): both tick with it, so « Tout est fait » can come once every card is settled.
+            val cards = if (cardId == SHARE_READY) listOf(cardId to optionId, READY to "", SHARE_REMIX to "keep") else listOf(cardId to optionId)
+            cards.fold(p) { q, (id, option) ->
+                // A card put off (« Plus tard ») stays put off: the share only answers cards still open.
+                if (q.guide.statusOf(id).let { it.settled || id != cardId && it == GuideStatus.LATER }) q
+                else q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
+            }
         }
+    }
+
+    /** T12-05: the course's style changed: the analysis runs again at once (its loudness target follows). */
+    fun courseStyleChanged() {
+        courseTicks.value++
     }
 
     /** G5 review: card [cardId] put off quietly (its panel folded on it), unless already decided or put off. */
@@ -536,6 +552,10 @@ class GuideViewModel(
 
         /** « Ton morceau est prêt » (G5): the first card of a song just made. */
         const val READY = com.pocketstudio.model.guide.GuideStart.READY
+        /** The card a successful share ticks (ShareSongUi; TutoChecks.SHARED_CARD). */
+        const val SHARE_READY = "share.ready"
+        /** « Et un remix ? », answered « garder » by a share (T12-04). */
+        const val SHARE_REMIX = "share.remix"
         /** F56, CMA-63: the card of a solo left on. */
         const val SOLO = "alert.mix.solo"
 

@@ -1,5 +1,29 @@
 # En cours
 
+> **2026-12-10 11 h 51** : MS-4 fini partiel f1229919 (MS28-05, MS28-06 faits ; INST-1 bloqué : cause Spotlight.kt SpotNode.reveal), gardé jusqu'au paquet 6. GUIDE-4 ouvert (session_014RxrDK8Lthc4bQ4yNfixjk, eq/lot-guide-4 depuis eq/lot-guide-3 : T12-18, T12-19, SHARE-1 reste, INST-1 ; AppRoot.kt, GuidePanel.kt, GuideNav.kt, Spotlight.kt). Paquet 6 : MS-3→MS-4, GUIDE-3→GUIDE-4. Au travail : P5, GUIDE-4.
+
+> **2026-12-10 11 h 49** : GUIDE-3 fini 5ec9ddb4 (T12-71 fait ; SHARE-1 partiel : reste « Partager » de Mix dans AppRoot.kt ; remplace Tour9ShareReadyMarkedTest ×2, Tour9LongShareTest.aThirtySecondShareStillOpensItsMenuAndTicksTheStep, BenchTour1Test.theLiveMetersRead), gardé jusqu'au paquet 6. P5 ouvert (session_014RxrDNMvY9rzdL4S33GMs4) : eq/paquet-5 = intégration b02f3b3b4 + SONS-1 2b1d99f0 (avec COQUILLE-1) + KICK-3 dfddde75. Paquet 6 : MS-3, MS-4, GUIDE-3. Suivant : GUIDE-4 (AppRoot.kt, GuidePanel.kt : T12-18, T12-19, reste SHARE-1). Au travail : MS-4, P5.
+
+> **2026-12-10 11 h 5x** : paquet 4 entré (CI 1105 verte sur f4be30219 : SON-2, KICK-1/2, GUIDE-1/2). GUIDE-2 archivé. Paquet 5 à venir : COQUILLE-1 464f036e, SONS-1 2b1d99f0, MS-3 b957f740, KICK-3 dfddde75, puis MS-4, GUIDE-3.
+
+> **2026-12-10 11 h 38** : KICK-3 fini dfddde75 (eq/kick-3 ; K3-1..5 faits, K3-5 déjà fait ; page « Kicks après tri » envoyée à Benjamin ; KICK-1→3 : ~21,84 $), gardé jusqu'au paquet 5. Laissés pour plus tard : kicks trop forts à sec (deep house, gabber, liquid, afrobeats), dnb kick_02 coupé, sel_hard cassure, FX du n°2 (guide/), mode « hard » sans montée 1 ms. Au travail : MS-4, GUIDE-3 (2) ; GUIDE-4 attend.
+
+> **2026-12-10 11 h 12** : P4 fini f4be30219 (pré-vol vert ; 1,18 $), archivé. CI paquet 4 lancée sur eq/paquet-4 f4be30219. Au travail : KICK-3, MS-4, GUIDE-3 (3 ; GUIDE-4 attend la descente à 2).
+
+> **2026-12-10 11 h 1x** : Benjamin : retour à 2 discussions. Aucune ouverture tant que 2 ou plus travaillent (KICK-3, MS-4, GUIDE-3, P4 en cours) ; GUIDE-4 attend.
+
+> **2026-12-10 11 h 0x** : SONS-1 fini 2b1d99f0 (V26-16, V26-18, T12-70 faits ; T12-34 déjà fait), gardé jusqu'au paquet 5. AppRoot.kt libre. Suivant (à la fin de P4) : GUIDE-4, discussion neuve, AppRoot.kt + GuidePanel.kt + GuideNav : T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*). Au travail : KICK-3, MS-4, GUIDE-3, P4.
+
+> **2026-12-10 11 h 0x** : GUIDE-3 bloqué (hors liste) puis fiche réécrite : T12-71 + SHARE-1 seulement, fichiers RhythmViewModel.kt + ShareSongUi.kt (AppRoot interdit). Suivant après SONS-1 : lot AppRoot T12-18, T12-19 (remplace Tour6GuideCoversTest.theCutCardSaysMoreWaits*).
+
+> **2026-12-10 10 h 51** : MS-3 fini b957f740 (MS28-03/04/07/08 ; 5,63 $), gardé jusqu'à la CI du paquet 5 (avec COQUILLE-1, SONS-1). MS-4 ouvert : session_014RxrDLQw49THTvTmdhA3nU, eq/lot-ms4 (MS28-05, MS28-06, INST-1 T4BarPagesInSightTest).
+
+> **2026-12-10 10 h 50** : P4 ouvert (session_014RxrDNbX6BRVdNqH98qd3H) : eq/paquet-4 = intégration a7a47c011 + SON-2 f244c276 + KICK-1/2 6272c59d + GUIDE-1/2 879e1778, pré-vol. COQUILLE-1 et SONS-1 iront au paquet 5. CI 1104 tourne sur l'intégration a7a47c011.
+
+> **2026-12-10 10 h 5x** : paquet 3 entré (CI 1103 verte à la relance sur 786fc437a ; T4BarPagesInSightTest instable, ligne dans INSTABLES.md). MS-2 et P3 archivés.
+
+> **2026-12-10 10 h 4x** : GUIDE-2 fini 879e17780 (T12-04, T12-05, V26-12 ; GUIDE-1+2 : 13,09 $), gardé jusqu'à la CI du paquet 4. GUIDE-3 ouvert : session_014RxrDNst6HUppUDkvPHTkz, eq/lot-guide-3 (T12-19, T12-18 partie GuidePanel, T12-71, SHARE-1 partage annulé). Paquet 3 : CI 1103 rouge (T4BarPagesInSightTest), relance en cours.
+
 > **2026-12-10 10 h 2x** : tri des kicks de Benjamin rangé (kick-tri/CHOIX.md) ; chantier KICK-3 confié à session_014RxrDJdDBSoC9DydGeNUwU, branche eq/kick-3 depuis eq/kick-1 6272c59d. Fichiers interdits : ceux de SONS-1, MS-3, GUIDE-2.
 
 > **2026-12-10 10 h 11** : COQUILLE-1 fini 464f036e (eq/lot-coquille-1 ; 7,74 $ ; V26-13 déjà fait, V26-19, T12-29, T12-76 faits ; T12-70 bloqué AppRoot → SONS-1 ; T12-71 bloqué RhythmViewModel/Sequencer.h → après GUIDE-2) ; ira au paquet 4, archivé après sa CI. Ouvert : SONS-1 (session_014RxrDJhLjUpqCaaynGWc6X, eq/lot-sons-1 depuis eq/lot-coquille-1 : SoundShelfBrowser.kt, AppRoot.kt (padlive_pick, SonsHeader), SessionScreen.kt ; V26-16, T12-34, V26-18, T12-70). Au travail : GUIDE-2, MS-3, SONS-1. Suivants : T12-18/19 (GuidePanel, GuideNav, AppRoot) et T12-71 après GUIDE-2.
@@ -209,13 +233,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-09 · paquet 9 : CI 1098 verte ; juge 166 (avant 166) ; captures 11 périmées
-- 2026-12-09 · paquet v26 : CI 1099 rouge (Engine tests Linux, master_cpu_budget 145 > 130) puis verte à la relance ; juge 166 (avant 166) ; captures 13 périmées ; entré. Tour 12 moitié A finie (e4423dea, archivée), rapport au tri.
-- 2026-12-09 · paquet 1 : CI 1101 verte ; juge 166 (avant 166) ; captures 13 périmées ; entré (a3afafafa).
-- 2026-12-10 · paquet 2 : CI 1102 verte ; juge 166 (avant 166) ; captures 12 périmées ; entré (288d0bb37).
-  - tête : 8d71aa75 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-10 · paquet 9 : CI 1105 verte ; juge 166 (avant 166) ; captures 24 périmées
+  - tête : f4be3021 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 12 périmées (travail « Build, unit tests, screenshots »)
+  - captures 24 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

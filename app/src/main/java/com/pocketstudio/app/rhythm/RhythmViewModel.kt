@@ -628,7 +628,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * thread); its buttons edit through the session, one undo step each, then [afterGuideEdit].
      * Made when its panel first asks for it.
      */
-    val guide: com.pocketstudio.app.guide.GuideViewModel by lazy {
+    private val guideMade = lazy {
         com.pocketstudio.app.guide.GuideViewModel(
             session, viewModelScope, onEdited = ::afterGuideEdit, measurer = ::measureGuide,
             pauseMusic = { if (transport.value.playing) togglePlay() },
@@ -636,8 +636,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             playing = { transport.value.playing },
             // n° 25: what a Guide's choice did, in « Fait : … » with « Annuler ».
             said = { _done.value = it },
+            // T12-05: the course's style sets the target of a song without one, in the Guide as in the mix and the share.
+            courseStyle = { courseStyleNow },
         )
     }
+    // Declared after its delegate (a property delegate is read when the object is built).
+    val guide: com.pocketstudio.app.guide.GuideViewModel by guideMade
 
     /** « Tuto de A à Z »'s « Montre-moi »: [transform] as one undo step, what plays following as after a Guide's edit. */
     fun tutoEdit(transform: Project.() -> Project) {
@@ -11450,6 +11454,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (courseStyle == style) return
         courseStyle = style
         if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
+        // T12-05: the Guide's target follows at once (only a Guide already made: it reads the style when it starts).
+        if (guideMade.isInitialized()) guide.courseStyleChanged()
     }
 
     private fun loudnessLufs(p: Project): Float? {

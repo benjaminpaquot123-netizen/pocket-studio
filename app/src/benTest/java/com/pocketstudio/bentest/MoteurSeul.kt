@@ -88,12 +88,21 @@ object MoteurSeul {
         fun liberer()
         /** Round-trip latency (ms), null when not measured. */
         fun latence(): Double?
+        /** The engine's six cumulative callback time-share bins ([Ecoute.BINS]), null when it cannot say. */
+        fun parts(): LongArray? = null
     }
 
     /** One song's numbers; [trous] null: the microphone did not listen. */
     data class Resultat(
         val morceau: String, val commandes: Int, val xruns: Int, val pireBloc: Float, val charge: Float,
         val crete: Float, val nonFini: Boolean, val latenceMs: Double?, val trous: Int?, val secondes: Double,
+        /** Callback load median and 99th percentile as [Ecoute.BINS] indexes, null when not measured. */
+        val mediane: Int? = null, val p99: Int? = null,
+        /** The stream's buffer (frames) at the song's start and end, 0 when not measured. */
+        val tamponDepart: Int = 0, val tamponFin: Int = 0,
+        /** The kick's level alone (peak and RMS on hits, dB): the engine has no kick-only meter yet, so null. */
+        val kickCrete: Float? = null, val kickRms: Float? = null,
+        val long: Boolean = false,
     ) {
         val feuCoupures get() = Feux.decrochages(xruns)
         val feuPireBloc get() = Feux.blocVrai(pireBloc)
@@ -108,16 +117,39 @@ object MoteurSeul {
         fun ligne(date: String, version: String): String = listOf(
             date, version, morceau, commandes, xruns, Feux.fmt(pireBloc * 100.0), Feux.fmt(charge * 100.0), Feux.fmt(Ecoute.db(crete).toDouble()),
             if (nonFini) 1 else 0, latenceMs?.let { Feux.fmt(it) } ?: "-", trous?.toString() ?: "-", Feux.fmt(secondes),
+            mediane ?: "-", p99 ?: "-", tamponDepart, tamponFin, kickCrete?.let { Feux.fmt(it.toDouble()) } ?: "-",
+            kickRms?.let { Feux.fmt(it.toDouble()) } ?: "-", if (long) "long" else "court",
         ).joinToString("\t")
 
+        /** « OK » with no dropout, a 99th percentile of at most 50 % and the same buffer at the end; else « À REVOIR » and why. */
+        fun verdict(): String {
+            val pourquoi = buildList {
+                if (xruns > 0) add("$xruns coupure" + if (xruns > 1) "s" else "")
+                when {
+                    p99 == null -> add("charge non mesurée")
+                    p99 > 1 -> add("charge 99 % ${Ecoute.BINS[p99]}")
+                }
+                when {
+                    tamponDepart <= 0 || tamponFin <= 0 -> add("tampon non mesuré")
+                    tamponFin != tamponDepart -> add("tampon $tamponDepart → $tamponFin")
+                }
+            }
+            return if (pourquoi.isEmpty()) "OK" else "À REVOIR (" + pourquoi.joinToString(", ") + ")"
+        }
+
         companion object {
-            const val ENTETE = "# date\tversion\tsong\tcommands\txruns\tworst_block_pct\tmean_load_pct\tpeak_db\tnon_finite\tlatency_ms\tmic_gaps\tseconds"
+            const val ENTETE = "# date\tversion\tsong\tcommands\txruns\tworst_block_pct\tmean_load_pct\tpeak_db\tnon_finite\tlatency_ms\tmic_gaps\tseconds" +
+                "\tload_median_bin\tload_p99_bin\tbuffer_start\tbuffer_end\tkick_peak_db\tkick_rms_db\tmode"
 
             fun de(ligne: String): Pair<String, Resultat>? = runCatching {
                 val c = ligne.split("\t")
                 c[1] to Resultat(
                     c[2], c[3].toInt(), c[4].toInt(), c[5].toFloat() / 100f, c[6].toFloat() / 100f,
                     Math.pow(10.0, c[7].toDouble() / 20.0).toFloat(), c[8] == "1", c[9].toDoubleOrNull(), c[10].toIntOrNull(), c[11].toDouble(),
+                    // Lines of the versions before stop at column 11: their new numbers read as not measured.
+                    mediane = c.getOrNull(12)?.toIntOrNull()?.takeIf { it in Ecoute.BINS.indices }, p99 = c.getOrNull(13)?.toIntOrNull()?.takeIf { it in Ecoute.BINS.indices },
+                    tamponDepart = c.getOrNull(14)?.toIntOrNull() ?: 0, tamponFin = c.getOrNull(15)?.toIntOrNull() ?: 0,
+                    kickCrete = c.getOrNull(16)?.toFloatOrNull(), kickRms = c.getOrNull(17)?.toFloatOrNull(), long = c.getOrNull(18) == "long",
                 )
             }.getOrNull()
         }
@@ -127,15 +159,18 @@ object MoteurSeul {
     data class Etat(
         val visible: Boolean = false, val enCours: Boolean = false, val morceau: String? = null, val numero: Int = 0, val total: Int = 0,
         val resultats: List<Resultat> = emptyList(), val avant: Map<String, Resultat> = emptyMap(),
-        val versionAvant: String? = null, val version: String = "", val erreur: String? = null,
+        val versionAvant: String? = null, val version: String = "", val erreur: String? = null, val long: Boolean = false,
     )
 
     private val _etat = MutableStateFlow(Etat())
     val etat: StateFlow<Etat> = _etat.asStateFlow()
     private var job: Job? = null
 
-    /** The button: the three songs, then the screen of lights. Main thread. */
-    fun lancer(context: Context, scope: CoroutineScope, version: String) {
+    /** « Moteur seul long » (DECISIONS 2026-12-09, the sound stop criterion): the three songs looped, 12 × 40 s each, 24 min. */
+    val NOMS_LONG: List<String> = List(12) { MoteurSeulMorceaux.NOMS }.flatten()
+
+    /** The button: the three songs ([long]: looped for 24 min), then the screen of lights. Main thread. */
+    fun lancer(context: Context, scope: CoroutineScope, version: String, long: Boolean = false) {
         if (job?.isActive == true) return
         val app = context.applicationContext
         val micro = MicroReel(app).takeIf { it.autorise() }
@@ -143,6 +178,7 @@ object MoteurSeul {
             passage(
                 MoteurNatif, micro, File(app.filesDir, RAPPORT), File(app.cacheDir, "moteur-seul"), version,
                 maintenant = { System.nanoTime() / 1_000_000 }, attendre = { delay(it) }, io = Dispatchers.IO,
+                noms = if (long) NOMS_LONG else MoteurSeulMorceaux.NOMS,
             )
         }
     }
@@ -159,7 +195,8 @@ object MoteurSeul {
         noms: List<String> = MoteurSeulMorceaux.NOMS, secondes: Int = SECONDES,
     ) {
         val (versionAvant, avant) = precedents(rapport, version)
-        _etat.value = Etat(visible = true, enCours = true, total = noms.size, version = version, versionAvant = versionAvant, avant = avant)
+        val long = noms.size > MoteurSeulMorceaux.NOMS.size
+        _etat.value = Etat(visible = true, enCours = true, total = noms.size, version = version, versionAvant = versionAvant, avant = avant, long = long)
         if (!moteur.disponible() || !moteur.demarrer()) {
             _etat.value = _etat.value.copy(enCours = false, erreur = "Le moteur n'a pas démarré : rien n'a été joué.")
             return
@@ -169,7 +206,7 @@ object MoteurSeul {
         try {
             noms.forEachIndexed { i, nom ->
                 _etat.value = _etat.value.copy(morceau = nom, numero = i + 1)
-                val r = jouer(nom, morceau(nom), moteur, micro, cache, maintenant, attendre, io, secondes)
+                val r = jouer(nom, morceau(nom), moteur, micro, cache, maintenant, attendre, io, secondes).copy(long = long)
                 faits += r
                 runCatching {
                     rapport.parentFile?.mkdirs()
@@ -207,6 +244,7 @@ object MoteurSeul {
         val guet = micro?.let { cache.mkdirs(); Guet(it.rate, cache, nom, maxExtraits = 0) }
         val ecoute = if (micro != null && guet != null) scope.async(io) { runCatching { micro.ecouter(secondes * 1000L) { x, n -> guet.ajouter(x, n) } } } else null
         val lus = mutableListOf<Sonde.Lecture>()
+        val parts0 = runCatching { moteur.parts() }.getOrNull()
         val debut = moteur.lire()
         val avant = debut.xruns
         // The engine's non-finite flag sticks for the whole process: only a flag that turns on during this
@@ -248,6 +286,7 @@ object MoteurSeul {
             if (envoyees % 64 == 0 && maintenant() >= prochaine) patienter(maintenant())
         }
         patienter(fin)
+        val parts1 = runCatching { moteur.parts() }.getOrNull()
         runCatching { moteur.arreter() }
         val ecouteOk = ecoute?.await()?.isSuccess == true
         guet?.finir()
@@ -261,7 +300,64 @@ object MoteurSeul {
             crete = jouees.maxOf { it.peak }, nonFini = nonFiniAvant || jouees.any { it.nonFinite },
             latenceMs = latence, trous = if (ecouteOk) guet?.anomalies?.count { it.kind == "trou" } else null,
             secondes = lus.size * LECTURE_MS / 1000.0,
+            mediane = centile(parts0, parts1, 0.5), p99 = centile(parts0, parts1, 0.99),
+            tamponDepart = debut.buffer, tamponFin = jouees.last().buffer,
         )
+    }
+
+    /** The [Ecoute.BINS] index holding the [q] quantile of the callbacks counted between [avant] and [apres]; null when none. */
+    fun centile(avant: LongArray?, apres: LongArray?, q: Double): Int? {
+        if (avant == null || apres == null || apres.size < Ecoute.BINS.size || avant.size < Ecoute.BINS.size) return null
+        val d = Ecoute.BINS.indices.map { (apres[it] - avant[it]).coerceAtLeast(0) }
+        val total = d.sum()
+        if (total <= 0) return null
+        var cumul = 0L
+        d.forEachIndexed { i, n -> cumul += n; if (cumul >= q * total) return i }
+        return d.lastIndex
+    }
+
+    /**
+     * MS-01: the head of the shared report (« Générer le rapport »): one verdict line per song of the last pass, then
+     * its table. Null when [tsv] holds no line.
+     */
+    fun markdown(tsv: String): String? {
+        val lignes = tsv.lines().filter { it.isNotBlank() && !it.startsWith("#") }
+        val lus = lignes.mapNotNull { l -> Resultat.de(l)?.let { Triple(l.substringBefore("\t"), it.first, it.second) } }
+        if (lus.isEmpty()) return null
+        val (date, version, _) = lus.last()
+        val dernier = lus.filter { it.first == date && it.second == version }.map { it.third }
+        val parMorceau = dernier.groupBy { it.morceau }
+        val non = "non mesuré"
+        return buildString {
+            appendLine("# Moteur seul")
+            appendLine()
+            appendLine("Dernier passage : $date, version $version" + (if (dernier.any { it.long }) ", long (${dernier.size} × $SECONDES s)" else "") + ".")
+            appendLine()
+            for ((nom, rs) in parMorceau) {
+                // The long run plays each song several times: its dropouts add up, its worst 99th percentile counts,
+                // its buffer goes from the first start to the last end.
+                val tout = rs.first().copy(
+                    xruns = rs.sumOf { it.xruns }, p99 = if (rs.any { it.p99 == null }) null else rs.maxOf { it.p99 ?: 0 },
+                    tamponDepart = rs.first().tamponDepart, tamponFin = if (rs.any { it.tamponFin <= 0 }) 0 else rs.last().tamponFin,
+                )
+                appendLine("- $nom : ${tout.verdict()}")
+            }
+            appendLine()
+            appendLine("Kick (crête et RMS sur les coups) : $non, le moteur ne donne pas encore le niveau du kick seul.")
+            appendLine()
+            appendLine("| Morceau | Coupures | Charge médiane | Charge 99 % | Pire bloc | Tampon départ → fin | Kick | Feu |")
+            appendLine("|---|---|---|---|---|---|---|---|")
+            for (r in dernier) {
+                val tampon = if (r.tamponDepart > 0 && r.tamponFin > 0) "${r.tamponDepart} → ${r.tamponFin}" else non
+                val kick = r.kickCrete?.let { c -> "${Feux.fmt(c.toDouble())} dB / ${r.kickRms?.let { Feux.fmt(it.toDouble()) } ?: "-"} dB" } ?: non
+                appendLine(
+                    "| ${r.morceau} | ${r.xruns} | ${r.mediane?.let { Ecoute.BINS[it] } ?: non} | ${r.p99?.let { Ecoute.BINS[it] } ?: non} | " +
+                        "${Ecoute.pct(r.pireBloc)} | $tampon | $kick | ${r.verdict()} |",
+                )
+            }
+            appendLine()
+            appendLine("Toutes les lignes, toutes versions : moteur-seul.tsv.")
+        }
     }
 
     private suspend fun <T> coroutineScopeOf(block: suspend (CoroutineScope) -> T): T = kotlinx.coroutines.coroutineScope { block(this) }
@@ -332,6 +428,15 @@ object MoteurNatif : MoteurSeul.Moteur {
         sons.values.forEach { runCatching { it.close() } }
         sons.clear()
     }
+
+    private val probes = DoubleArray(NativeEngine.PROBES)
+
+    /** The callback load bins only (cumulative, a read zeroes nothing); the probes' worst block is left to the robot. */
+    override fun parts(): LongArray? = runCatching {
+        if (!NativeEngine.isAvailable) return null
+        NativeEngine.callbackProbes(probes)
+        LongArray(Ecoute.BINS.size) { probes[it].toLong() }
+    }.getOrNull()
 
     override fun latence(): Double? {
         if (NativeEngine.startLatencyTest() != com.pocketstudio.engine.LatencyStart.Ok) return null

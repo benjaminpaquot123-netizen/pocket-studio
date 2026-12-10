@@ -902,13 +902,15 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val name = (if (piece > 0) tr("Bout %d", piece) + " · " else "") + ui.title(part.scene)
+    // COQUILLE-1 (T12-29): a new part (its brick unnamed) read only « N »: « N · Partie 14 » says it is a part.
+    val name = (if (piece > 0) tr("Bout %d", piece) + " · " else "") + ui.title(part.scene) +
+        (if (ui.label(part.scene).isBlank()) " · " + tr("Partie %d", part.scene + 1) else "")
     val nameWidth = androidx.compose.runtime.remember(name, density, measurer) { with(density) {
         measurer.measure(name, androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false).size.width.toDp()
     } }
     // ▶ (48), the column's padding (14), the three buttons (3 × 48) and a little air.
     // F40 (SEA-15): a repeated part's count (« × 2 ») sits between − and +.
-    val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - (if (part.bars == null) REPEATS_WIDTH else 0.dp) - 4.dp
+    val stacked = nameWidth > maxWidth - 48.dp - 14.dp - 144.dp - (if (part.bars == null) REPEATS_WIDTH else BARS_WIDTH) - 4.dp
     val lengthStep = com.pocketstudio.app.tuto.TutoHints.active && com.pocketstudio.app.tuto.TutoHints.partLength
     // C2-D5 (v23): the playing part's fill reads the step when drawn, in a layer of its own: each step redraws the
     // fill alone, not the row's texts and buttons (nor the song card around them).
@@ -1092,6 +1094,9 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
 /** F40 (SEA-15): the room the repeats count takes between − and +. */
 private val REPEATS_WIDTH = 40.dp
 
+/** COQUILLE-1 (V26-19): the room a part of its own length's bars (« 16 mes. ») take between − and +. */
+private val BARS_WIDTH = 64.dp
+
 @Composable
 private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActions, open: () -> Unit) {
     if (part.bars != null) {
@@ -1099,6 +1104,12 @@ private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActio
         val less = part.lengthStep(bars, -1)
         val more = part.lengthStep(bars, +1)
         IconButton(onClick = { less?.let { actions.partIntent(i, it) } }, enabled = less != null) { Icon(Icons.Filled.Remove, contentDescription = tr("Une mesure de moins")) }
+        // COQUILLE-1 (V26-19): « + » beside a Drop, a Break or a Montée had nothing to say what it counts: its bars do.
+        Text(
+            barsLabel(bars).replace(' ', '\u00A0'), style = MonoStyle, color = Neon.TextPrimary, maxLines = 1, softWrap = false,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.width(BARS_WIDTH).testTag("part_bars_$i"),
+        )
         IconButton(onClick = { more?.let { actions.partIntent(i, it) } }, enabled = more != null) { Icon(Icons.Filled.Add, contentDescription = tr("Une mesure de plus")) }
     } else {
         IconButton(onClick = { actions.setRepeats(i, part.repeats - 1) }, enabled = part.repeats > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Une fois de moins")) }

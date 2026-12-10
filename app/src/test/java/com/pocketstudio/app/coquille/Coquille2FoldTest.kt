@@ -64,7 +64,7 @@ class Coquille2FoldTest {
         val open = height()
         compose.onNodeWithTag("fold_carte").performClick()
         compose.waitForIdle()
-        assertTrue("nothing kept as folded: ${store.writes}", store.writes.none { it.second })
+        assertEquals("no write while all is open", emptyList<Pair<String, Boolean>>(), store.writes)
         assertTrue("the card folds as seen: ${height()} < $open", height() < open)
         compose.onNodeWithTag("fold_carte").performClick()
         compose.waitForIdle()
@@ -89,7 +89,7 @@ class Coquille2FoldTest {
         compose.onNodeWithText("dedans").assertIsDisplayed()
         compose.onNodeWithTag("fold_groupe").performClick()
         compose.waitForIdle()
-        assertEquals("no write while all is open", emptyList<Pair<String, Boolean>>(), store.writes.filter { it.second })
+        assertEquals("no write while all is open", emptyList<Pair<String, Boolean>>(), store.writes)
         assertFalse("dedans hidden", compose.onNodeWithText("dedans").isDisplayed())
         compose.runOnIdle { FoldOverride.openAll = false }
         compose.waitForIdle()

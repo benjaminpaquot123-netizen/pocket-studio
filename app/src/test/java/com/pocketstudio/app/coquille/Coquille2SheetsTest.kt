@@ -3,7 +3,7 @@ package com.pocketstudio.app.coquille
 import android.app.Application
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.ui.AcidSoundSheet
@@ -37,7 +37,7 @@ class Coquille2SheetsTest {
 
     private fun descriptionUnder(close: String) {
         val button = compose.onNodeWithTag(close, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-        val text = compose.onNodeWithText("Touche un son", substring = true, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val text = compose.onAllNodesWithText("Touche un son", substring = true, useUnmergedTree = true)[0].fetchSemanticsNode().boundsInRoot
         assertTrue("the description ($text) starts under « Fermer » ($button)", text.top >= button.bottom)
     }
 

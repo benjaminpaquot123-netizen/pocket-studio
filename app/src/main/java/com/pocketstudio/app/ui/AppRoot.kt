@@ -2224,7 +2224,8 @@ fun AppRoot() {
     // bring nothing into view and kept the former step's place).
     var tutoPlace by remember { mutableStateOf<Pair<String?, List<String>>>(null to emptyList()) }
     LaunchedEffect(tutoReveal) {
-        val ids = tutoReveal?.ids ?: return@LaunchedEffect
+        val ask = tutoReveal ?: return@LaunchedEffect
+        val ids = ask.ids
         tutoPlace = tuto.ui.value?.current?.id to ids
         // Tour 9, series 4 (T3, jump_up « Drop 2 »): a reveal asked for the screen shown that only started once the
         // user had gone to another one (« Créer la piste » opening the keyboard) looked there for the song's buttons.
@@ -2236,7 +2237,8 @@ fun AppRoot() {
             reveal.join()
             left.cancel()
         }
-        tutoReveal = null
+        // A newer ask set before this one's end is kept.
+        if (tutoReveal === ask) tutoReveal = null
     }
     if (tutoKeySheet) {
         val keyProject by rhythmVm.project.collectAsStateWithLifecycle()

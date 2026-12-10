@@ -124,6 +124,11 @@ class PadLiveController(private val vm: RhythmViewModel) {
         toggle(pad, velocity)
     }
 
+    /** V26-17: Pad Live's ▶. */
+    fun play() {
+        vm.togglePlay()
+    }
+
     /** The engine's pads: 0 off, 1 waiting for its line, 2 playing (without an engine: as [RhythmViewModel.padsSoundingNow] says, playing). */
     private fun padStates(): IntArray {
         if (!NativeEngine.isNative) {

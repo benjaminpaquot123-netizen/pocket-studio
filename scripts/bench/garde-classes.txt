@@ -17,3 +17,4 @@ com.pocketstudio.app.rhythm.Lot6VmTutoKitNameTest
 com.pocketstudio.app.ui.Tour8PlusRowsFitTest
 com.pocketstudio.app.remix.CutLeftThumbD2Test
 com.pocketstudio.app.AppContractsTest
+com.pocketstudio.app.nav.Tour6GuideCoversTest

@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 16 h 50** : CI 1112 (paquet 6, d92458bb4) rouge : Tour6GuideCoversTest saute un test (assume hors KNOWN_SKIPS) : vrai rouge, renvoyé à GUIDE-4 ; ClosingWhilePlayingTest réparé par GUIDE-3.
+
 > **2026-12-10 15 h 40** : CI 1110 rouge téléphone simulé deux fois (ClosingWhilePlayingTest « the audio stream runs after close 0 ») : vrai rouge, renvoyé à GUIDE-3 (T12-71, 78e09a8da) ; AppContractsTest réparé par MS-4 (eaedb9c9b), CI relancée sur eq/paquet-6.
 
 > **2026-12-10 15 h 20** : CI 1110 (paquet 6, 16911f826) ROUGE : AppContractsTest#everyEngineFunctionIsUsedByTheApp (kickMeter appelé seulement depuis benTest) → renvoyé à MS-4 (session_014RxrDLQw49THTvTmdhA3nU, 141 k) ; Emulator smoke ClosingWhilePlayingTest « the audio stream runs after close 0 » : jobs rouges relancés (attente). AppContractsTest ajouté à garde-classes.
@@ -265,12 +267,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 9 : CI 1110 rouge (Unit tests (shard 4/6), Emulator smoke test, Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 47 périmées
-  - tête : 16911f82 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1110 : Unit tests (shard 4/6) : rouge
-  - CI 1110 : Emulator smoke test : rouge
-  - CI 1110 : Build, unit tests, screenshots : rouge
-  - CI 1110 : Publish APK : sauté
+- 2026-12-10 · paquet 9 : CI 1112 rouge (Build, unit tests, screenshots) ; juge 166 (avant 166) ; captures 47 périmées
+  - tête : d92458bb · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1112 : Build, unit tests, screenshots : rouge
+  - CI 1112 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 47 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

@@ -1,5 +1,7 @@
 # En cours
 
+> **2026-12-10 19 h 1x** : COQUILLE-2 fini 7b77c598a (eq/lot-coquille-2 ; T12-33 et DIALOG-01 faits ; INST-2 cause 1 tenté ; CMA-80, SEA-03/04/38/40/87, SEA-19 octave, DIALOG-80, SHARE-1 Mix déjà faits ; restes SEA-48 RhythmScreen, SEA-19 noms/Guide GuidePanel) → paquet 8, gardé jusqu'à sa CI. Ouvert : BARRE-1 (session_014RxrDLqNjbG4ZK6zxHHYkY, eq/lot-barre-1 : F08 + SEA-30 + durée DIALOG-79 ; AppSpaces, ModeChoice, PlayStrip, TopBar, ThumbBar, Spaces, DoneBar). Au travail : BANC-INST-4, BARRE-1.
+
 > **2026-12-10 18 h 35** : autorisation permanente de Benjamin (toujours 2 discussions au travail) ; fusion à la main 7b54208ff pardonnée (aa54e5fbd). Ouverts : COQUILLE-2 (session_014RxrDK5H5d2dwzycMQtPte, eq/lot-coquille-2 : AppRoot/Components/Spotlight, T12-33, reste SHARE-1, INST-2 cause 1, L32) et BANC-INST-4 (session_014RxrDKANRxoxvX2mxPiPmo, eq/lot-banc-inst-4 : CutF20bThumbTest seul). Paquet 7 (eq/paquet-7 903bc0369) en CI. Go BenStudio Test v29 donné : après l'entrée du paquet 7.
 
 > **2026-12-10 18 h 0x** : paquet 6 ENTRÉ (CI 1113 verte à la relance, c97f40b24) : MS-3 (5,63 $), MS-4 (9,89 $, ligne DECISIONS), GUIDE-3 (7,14 $), GUIDE-4 (10,17 $), P6 (1,46 $) ; discussions archivées. CutF20bThumbTest#cma03_overviewOpensFromItsLine instable (INSTABLES.md) → lot banc à ouvrir. Paquet 7 : SYNTH-1 17063ba60, BANC-INST-2 a43d75ea, BANC-INST-3 c6fb2435e. Ouvertures de discussions refusées par le contrôle automatique : demande d'autorisation à Benjamin.

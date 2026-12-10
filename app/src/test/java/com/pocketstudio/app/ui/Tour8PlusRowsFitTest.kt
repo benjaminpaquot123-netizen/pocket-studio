@@ -8,6 +8,7 @@ import com.pocketstudio.app.human.BenchWindows
 import com.pocketstudio.app.human.HumanTester
 import com.pocketstudio.app.human.SeatOptions
 import com.pocketstudio.model.i18n.Lang
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -51,18 +52,27 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
         }
     }
 
+    @OptIn(kotlinx.coroutines.DelicateCoroutinesApi::class)
+    private fun busy(ms: Long) = repeat(80) {
+        kotlinx.coroutines.GlobalScope.launch(if (it < 16) kotlinx.coroutines.Dispatchers.Default else kotlinx.coroutines.Dispatchers.IO) { Thread.sleep(ms) }
+    }
+
     private fun nodes(match: (String) -> Boolean): List<SemanticsNode> =
         compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tag") { n ->
             n.config.getOrElseNullable(SemanticsProperties.TestTag) { null }?.let(match) == true
         }, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
 
-    /** A new song made from the wizard, its tabs there. */
-    private fun openSong(lang: Lang, font: Int, device: String) {
+    /**
+     * A new song made from the wizard, its tabs there. [slow]: the phone busy while the song is made (every background
+     * thread taken for 4 s once « create » is touched), as a loaded CI machine is.
+     */
+    private fun openSong(lang: Lang, font: Int, device: String, slow: Boolean = false) {
         begin(SeatOptions(lang = lang, device = device, font = font, simple = true))
         waitFor("the home's choices") { centerOf("welcome_guided") != null || centerOf("launch_new") != null }
         if (centerOf("welcome_guided") != null) tap("welcome_guided") else { tap("launch_new"); tap("starter_wizard") }
         if (centerOf("mode_card_simple") != null) tap("mode_card_simple")
         for (t in listOf("wizard_family_Techno", "wizard_style_techno", "wizard_style_choose_techno", "wizard_create_now")) {
+            if (t == "wizard_create_now" && slow) busy(4_000)
             if (reachTag(t) != null) tap(t)
         }
         waitFor("the song's tabs") { centerOf("thumb_more") != null }
@@ -105,7 +115,7 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
     // Lot banc-inst-2 (CI 1108, german130 « the Plus page never came »): the song's ⋮ is on the screen while the wizard
     // still makes the song; touched then, Plus opens and the song, once made, comes on its own page over it.
     @Test fun theSongIsMadeBeforeItsMoreIsTouched() {
-        openSong(Lang.DE, 130, "phone360")
+        openSong(Lang.DE, 130, "phone360", slow = true)
         assertNull("the wizard still makes the song: ⋮ touched now, its page comes over Plus\n" + screenLines().joinToString("\n"), centerOf("wizard_create_now"))
     }
 

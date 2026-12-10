@@ -1,5 +1,7 @@
 # En cours
 
+- 2026-12-11 ~00 h 45 bis : ECOUTE-POP-ACID bloquée par son mode auto (fichiers hors fiche d'ouverture refusés même après fiche réécrite) ; 13,54 $, archivée ; rouge AcidTechnoIntroTest poussé (e9476abd). Ouvert : ECOUTE-ACID-2 (session_014RxrDMMdeMmzbCW4KR17Yr, même branche : EPA-03 + référence MoteurSeul3Test). Au travail : BANC-INST-6, ECOUTE-ACID-2.
+
 - 2026-12-11 ~00 h 45 : ECOUTE-POP-ACID fini ad8667e9 (EPA-01 kick pop seul, EPA-02 mélodie neuve ; MP3 pop v30 envoyé, ajouté à la même page d'écoute) ; renvoyé à la même discussion avec une fiche réécrite : MoteurSeul3Test (référence pop, 2 rouges ms28_03) + EPA-03 (acid dans les 40 premières secondes, StarterWizard bloc acid_techno). Paquet 9 : pré-vol VERT sur 6d0954917, CI lancée.
 
 - 2026-12-10 ~23 h 35 : RESTES-PADLIVE fini 3f0a2672 (LP-10, LP-50, LP-63 faits ; reste : légende MIDI non gardée si Android tue l'appli) → paquet 11, gardée jusqu'à sa CI. COQUILLE-4 fini 42655fb6 (paquet 9 : carte « Fais-moi un morceau » remontée) → paquet 9 refait (6d0954917), pré-vol en cours. Ouvert : BANC-INST-6 (session_014RxrDL7hDcLcya6AjEePPw, eq/lot-banc-inst-6 : ScreenScanTest census / PackStore). Au travail : ECOUTE-POP-ACID, BANC-INST-6.

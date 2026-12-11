@@ -3044,6 +3044,14 @@ fun AppRoot() {
                     // As the top bar's: no undo during a take (or while it is written).
                     val thumbUndoable = !thumbRecording && thumbTake == null && !thumbSaving && !thumbPerformance.running
                     val thumbLoopPart by rhythmVm.loopPart.collectAsStateWithLifecycle()
+                    // COQUILLE-6, SEA-42 (Pro): « Morceaux » at the thumb, at the bar's start as the top bar's folder is at
+                    // its start; the other buttons keep their places (a « Morceaux » at the end slid the tempo under them).
+                    Row(
+                        Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.06f)).padding(start = if (simple) 0.dp else 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                    if (!simple) ThumbProjectsButton { projectsNewOnly = false; showProjects = true }
+                    Box(Modifier.weight(1f)) {
                     ThumbBar(
                         ThumbBarUi(
                             playing = thumbTransport.playing, canUndo = thumbUndo && thumbUndoable, canRedo = thumbRedo && thumbUndoable,
@@ -3063,15 +3071,13 @@ fun AppRoot() {
                             more = simpleMore,
                             share = shareSong,
                         ),
-                        // COQUILLE-6, SEA-42 (Pro): « Morceaux » at the thumb, as the Mode simple's « ⋯ » has it.
-                        guide = if (!guidePill && simple) null else { m ->
-                            if (!simple) ThumbProjectsButton { projectsNewOnly = false; showProjects = true }
-                            if (guidePill) {
-                                val guideUi by guideVm.ui.collectAsStateWithLifecycle()
-                                com.pocketstudio.app.guide.GuidePill(guideUi, guideActions.toggle, m)
-                            }
+                        guide = if (!guidePill) null else { m ->
+                            val guideUi by guideVm.ui.collectAsStateWithLifecycle()
+                            com.pocketstudio.app.guide.GuidePill(guideUi, guideActions.toggle, m)
                         },
                     )
+                    }
+                    }
                 }
                 // Phase 36: the five spaces (or the Mode simple's four tabs); lying down, the rail on the side.
                 if (!landscape && !liveImmersive && !showTimeline && !showLivePads) SpaceBar(navEntries)

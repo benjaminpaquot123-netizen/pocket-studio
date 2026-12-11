@@ -687,9 +687,9 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt`
 - [x] LP-09 (gêne) : Quand je touche « Fin » de l'enregistrement du set, la lecture s'arrête aussi. (preuve : F44FinStopsPlayTest)
 - [x] LP-12 (gêne) : Quand j'ouvre Pad Live, aucun pad ne joue tout seul. (preuve : F44PadLiveOpenGuardTest)
-- [ ] LP-14 (gêne) : Quand je tiens le téléphone d'une main, j'atteins les pads et le tempo sans zone vide au milieu.
-- [ ] LP-29 (gêne) : Quand je touche un pad vide « + », on me propose des sons à écouter, pas une longue liste de texte.
-- [ ] LP-38 (gêne) : Quand je veux ralentir pour un défi, je vois le tempo dans le cadre du défi et je peux le baisser vite.
+- [x] LP-14 (gêne) : Quand je tiens le téléphone d'une main, j'atteins les pads et le tempo sans zone vide au milieu. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-29 (gêne) : Quand je touche un pad vide « + », on me propose des sons à écouter, pas une longue liste de texte. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-38 (gêne) : Quand je veux ralentir pour un défi, je vois le tempo dans le cadre du défi et je peux le baisser vite. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
 - [x] LP-48 (gêne) : Quand je touche Jouer en haut de Pad Live, je comprends ce qui va jouer (pads seuls ou musique du projet). (preuve : F44PlaySaysWhatTest)
 
 Reste : 3
@@ -701,12 +701,12 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/padlive/PadModes.kt`
 - `app/src/main/java/com/pocketstudio/app/padlive/PartyMode.kt`
 - `app/src/main/java/com/pocketstudio/app/padlive/PerfShare.kt`
-- [ ] LP-52 (gêne) : Quand je joue en paysage, « Tout couper » est visible, entier et à portée de pouce sans ouvrir « Plus ».
-- [ ] LP-58 (gêne) : Quand je regarde les pads (texte agrandi ou défi ouvert), je lis le nom de chaque pad en entier.
-- [ ] LP-51 (gêne) : Quand je touche le haut d'un pad, il joue son son comme le reste du pad.
-- [ ] LP-42 (gêne) : Quand je suis en mode grands pads, je peux tout couper et garder les effets.
-- [ ] LP-43 (gêne) : Quand des boucles jouent en mode Fête, le bouton montre Stop et ne rajoute pas la musique du projet.
-- [ ] LP-54 (gêne) : Quand j'écoute ma prise gardée, son bandeau reste visible ou l'écran dit où la retrouver.
+- [x] LP-52 (gêne) : Quand je joue en paysage, « Tout couper » est visible, entier et à portée de pouce sans ouvrir « Plus ». (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-58 (gêne) : Quand je regarde les pads (texte agrandi ou défi ouvert), je lis le nom de chaque pad en entier. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-51 (gêne) : Quand je touche le haut d'un pad, il joue son son comme le reste du pad. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-42 (gêne) : Quand je suis en mode grands pads, je peux tout couper et garder les effets. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-43 (gêne) : Quand des boucles jouent en mode Fête, le bouton montre Stop et ne rajoute pas la musique du projet. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-54 (gêne) : Quand j'écoute ma prise gardée, son bandeau reste visible ou l'écran dit où la retrouver. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
 
 Reste : 6
 
@@ -720,10 +720,10 @@ Fichiers :
 - `project-model/src/main/resources/i18n/pt-BR/padlive.json`
 - `app/src/main/java/com/pocketstudio/app/padlive/PadLiveA11y.kt`
 - [x] LP-53 (gêne) : Quand une boucle joue déjà et que je touche un autre pad boucle, il attend la mesure suivante avec un anneau pâle. (preuve : lp53_tests)
-- [ ] LP-49 (détail) : Quand l'appli est en indonésien, le message de prise dit « rekamanmu », sans anglais mélangé.
-- [ ] LP-56 (détail) : Quand l'appli est en indonésien, les mesures s'appellent « birama » partout.
-- [ ] LP-10 (détail) : Quand l'appli est en japonais, la piste « Pads live » et les messages de prise sont traduits et naturels.
-- [ ] LP-50 (détail) : Quand l'appli est en portugais, TalkBack dit « Fechar painel » et les effets ont un seul nom naturel.
+- [x] LP-49 (détail) : Quand l'appli est en indonésien, le message de prise dit « rekamanmu », sans anglais mélangé. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-56 (détail) : Quand l'appli est en indonésien, les mesures s'appellent « birama » partout. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-10 (détail) : Quand l'appli est en japonais, la piste « Pads live » et les messages de prise sont traduits et naturels. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
+- [x] LP-50 (détail) : Quand l'appli est en portugais, TalkBack dit « Fechar painel » et les effets ont un seul nom naturel. (preuve : déjà fait, lot PADLIVE-2, 22 tests verts sur c547ae1f)
 
 Reste : 4
 

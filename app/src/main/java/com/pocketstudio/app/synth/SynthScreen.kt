@@ -719,10 +719,30 @@ private fun ChordChip(on: Boolean, onChange: (Boolean) -> Unit) {
 private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: SoundBrowserUi?) {
     NeonCard {
         SectionLabel(tr("Sons prêts à jouer"), foldKey = "Sons prêts à jouer")
-        if (browser != null) SoundBrowser(browser)
+        if (browser != null) SoundBrowser(steadyFamily(browser))
         // Chips go to a second line rather than squeeze (« Pluck » cut in two on a narrow screen).
         else androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { PresetChips(patch, actions) }
     }
+}
+
+/**
+ * SYNTH-6 (SONS-35): a slider moved makes the sound none of the presets: the browser then stays on the family it
+ * showed (it opened the track's, changed height, and the sliders under it jumped away from the finger).
+ */
+@Composable
+private fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
+    // Keyed by the track's family: another track starts afresh (never the folder left open for the previous one).
+    val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(1) } // a plain box: written while composing, read alone
+    val preset = ui.sounds.firstOrNull { it.name == ui.current }
+    if (preset != null) last[0] = preset.category
+    val keep = last[0]
+    if (ui.current != null && (preset != null || ui.favorites.any { it.name == ui.current })) return ui
+    if (keep == null || keep == ui.family) return ui
+    return SoundBrowserUi(
+        ui.categories, ui.sounds, ui.favorites, ui.current, ui.pick, ui.pickFavorite, ui.deleteFavorite, ui.random, ui.save,
+        ui.tag, ui.describe, ui.extras, family = keep, saveNamed = ui.saveNamed, nextName = ui.nextName, keptAs = ui.keptAs,
+        rename = ui.rename,
+    )
 }
 
 /** The track's sound on the synth screen ([SoundArea]), as a spot. */

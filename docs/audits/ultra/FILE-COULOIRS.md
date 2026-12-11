@@ -8,6 +8,8 @@ Compteur : 63 lots, 323 lignes (311 défauts de FILE-PRIORITE hors P01, plus 11 
 
 Balayage du 2026-12-10 (lot TRI-COULOIRS, preuves par tests ciblés verts) : 216 cochés (204 par ce balayage, 12 déjà cochés par F09 et F10), 107 restants. Lots entièrement faits (25) : F01, F02, F03, F05, F09, F10, F12, F14, F15, F19, F20, F23, F24, F30, F31, F33, F38, F40, F43, F50, F51, F52, F53, F57, F60. Lots ouverts (restants) : F04 (3), F06 (1), F07 (3), F08 (3), F11 (2), F13 (1), F16 (4), F17 (1), F18 (1), F21 (2), F22 (3), F25 (1), F26 (5), F27 (4), F28 (5), F29 (2), F32 (5), F34 (3), F35 (3), F36 (3), F37 (1), F39 (2), F41 (1), F42 (1), F44 (3), F45 (6), F46 (4), F47 (2), F48 (2), F49 (1), F54 (1), F55 (3), F56 (4), F58 (4), F59 (1), F61 (6), F62 (6), F63 (4).
 
+Balayage du 2026-12-11 (lot TRI-COULOIRS-2, tests ciblés verts sur l'intégration 2c74b22e) : 249 cochés (20 de plus ; 229 déjà cochés à l’arrivée), 43 en attente (preuve verte seulement sur la tête d'un lot fini pas encore entré : paquet-13, MORCEAU-7, RYTHME-3, COQUILLE-5, TUTO-7, GUIDE-1, TEXTES, ACCUEIL-ASSISTANT-1), 31 vraiment restants (3 dans ACID-REMIX-1 ouvert, 19 bloqués hors couloir, 5 à faire ou à prouver sans test, 4 prouvés en partie seulement). Relecture neuve de 10 coches : 6 justes, 4 partielles (DIALOG-94, SEA-77, SEA-75, SONS-01), décochées. Les lignes « Reste : N » des lots datent du 2026-12-10 ; les cases font foi.
+
 Attention : une case cochée = test ciblé vert du lot qui a corrigé (niveau logique ou composant), pas un constat de testeur. Relecture neuve de 5 cases tirées au hasard : 1 preuve complète (SEA-05), 4 partielles (CMA-84 : place en paysage non mesurée ; SONS-83 : texte présent, pas sa visibilité ; LP-46 : annulation simulée ; TUTOB-31 : carte du tuto non lue). Ces cases restent « tenté » jusqu'au constat.
 
 ## Règles
@@ -101,11 +103,11 @@ Reste : 0
 Couloir : COQUILLE
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt`
-- [ ] SEA-04 (gêne) : Quand un bandeau de confirmation apparaît, il ne cache pas les blocs ni le bas du contenu et disparaît seul ou au changement d'onglet.
-- [ ] SEA-19 (gêne) : Quand je regarde mes pistes, leurs noms sont ceux de ma chanson, l'octave affichée correspond aux touches et le pourcentage du Guide ne bouge pas tout seul.
+- [x] SEA-04 (gêne) : Quand un bandeau de confirmation apparaît, il ne cache pas les blocs ni le bas du contenu et disparaît seul ou au changement d'onglet. (preuve : C09ShellTest, 2026-12-11)
+- [x] SEA-19 (gêne) : Quand je regarde mes pistes, leurs noms sont ceux de ma chanson, l'octave affichée correspond aux touches et le pourcentage du Guide ne bouge pas tout seul. (preuve : Coquille4TrackNamesTest, SeaROctaveKeysTest, Coquille4GuidePercentTest, 2026-12-11)
 - [x] SEA-38 (gêne) : Quand je choisis un nouveau son pour la mélodie, je l'entends tout de suite. (preuve : SeaRNewSoundHeardTest)
 - [x] SEA-40 (gêne) : Quand je veux écouter la batterie seule en boucle, le bouton est à portée du pouce et répond. (preuve : C09ShellTest)
-- [ ] SEA-52 (gêne) : Quand le téléphone est déplié, la Timeline prend la place gagnée : plus de morceau ou des pistes plus hautes, sans transport en double ni bande vide.
+- [ ] SEA-52 (gêne) : Quand le téléphone est déplié, la Timeline prend la place gagnée : plus de morceau ou des pistes plus hautes, sans transport en double ni bande vide. (bloqué : TimelineScreen.kt:320 hors couloir ; correction prête sur eq/l33-f04 00ed4518, fichier tenu par MORCEAU-7)
 - [x] SEA-87 (gêne) : Quand je vois « G 30 », « D 45 », « FX » sur les pads, une aide me dit ce que ça veut dire. (preuve : SeaRPadBadgesHelpTest)
 
 Reste : 3
@@ -130,7 +132,7 @@ Fichiers :
 - [x] CMA-47 (grave) : Dans l'étape des courbes, le tuto parle de parties qui existent et valide quand j'ai dessiné la courbe. (preuve : F06CurveModeTest)
 - [x] SONS-49 (grave) : Quand le tuto demande un Am7 en mesure 3, les pointillés forment un Am7 et mon Am7 compte. _(tenté par L01-TUTO ; reste TutoKind.kt)_ (preuve : F06Am7VoicingTest)
 - [x] TUTOA-11 (gêne) : Quand un chapitre me dit « Bravo », je le vois coché dans la liste des chapitres, ou on me dit quelle écoute manque. _(tenté par L28-TUTO-2, à constater)_ (preuve : L28Tuto2ChapterListTest)
-- [ ] TUTOB-32 (gêne) : Quand je choisis un style à 132 BPM, je vois mon projet à 132. _(voulu (FAR_TEMPO) : à confirmer puis fermer)_
+- [ ] TUTOB-32 (gêne) : Quand je choisis un style à 132 BPM, je vois mon projet à 132. _(voulu (FAR_TEMPO) : à confirmer puis fermer)_ (en attente : lot TUTO-7, Tuto7Tutob32TempoTest)
 - [x] SONS-83 (gêne) : Quand le tuto me dit combien de cases il reste, je lis ce texte sans qu'un bandeau le cache. _(tenté par L28-TUTO-2, à constater)_ (preuve : L28Tuto2GridCountTest)
 - [x] TUTOA-16 (gêne) : Quand la carte du kit ou une bannière s'affiche, je vois le bouton de téléchargement, « Plus tard » et la carte du dessous en entier. (preuve : F06KitWholeTest)
 
@@ -147,9 +149,9 @@ Fichiers :
 - [x] DIALOG-47 (grave) : Quand j'ouvre Mes projets, tous mes projets y sont, y compris celui que l'accueil dit sauvegardé. (preuve : F07KeptStarterTest)
 - [x] SEA-18 (gêne) : Quand une séparation Remix tourne, je vois sa progression sur l'accueil et sur Mon morceau, et je la retrouve en un toucher. (preuve : SeparationProgressLinkTest)
 - [x] SEA-28 (gêne) : Quand j'ai déjà un projet, « Écouter une démo » reste visible sur l'accueil. (preuve : F07HomeTest)
-- [ ] SEA-75 (gêne) : Quand j'ouvre l'accueil, la carte « Continuer » montre le nom de mon projet, sa phrase d'aide entière, et rien n'est caché sous la barre du bas.
-- [ ] SEA-76 (gêne) : Quand j'ai un tuto en cours, l'accueil me propose « Reprendre le tuto : chapitre N ».
-- [ ] SEA-77 (gêne) : Quand je touche « un style en une touche », le morceau se crée et joue sans quatre écrans de choix.
+- [ ] SEA-75 (gêne) : Quand j'ouvre l'accueil, la carte « Continuer » montre le nom de mon projet, sa phrase d'aide entière, et rien n'est caché sous la barre du bas. (partiel : Accueil1HomeLayoutTest, F07HomeTest ; manque « rien sous la vraie barre du bas »)
+- [x] SEA-76 (gêne) : Quand j'ai un tuto en cours, l'accueil me propose « Reprendre le tuto : chapitre N ». (preuve : Accueil1HomeTest, Coquille4ResumeTutoTest, 2026-12-11)
+- [ ] SEA-77 (gêne) : Quand je touche « un style en une touche », le morceau se crée et joue sans quatre écrans de choix. (partiel : Accueil1OneTouchTest ; manque « le morceau joue » et le parcours du premier lancement)
 
 Reste : 3
 
@@ -160,12 +162,12 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/ModeChoice.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
-- [ ] LP-68 (grave) : Quand j'ouvre Plus, la liste commence en haut et changer de mode demande une confirmation.
+- [x] LP-68 (grave) : Quand j'ouvre Plus, la liste commence en haut et changer de mode demande une confirmation. (preuve : F08PlusOpensAtTopTest, 2026-12-11)
 - [x] DIALOG-18 (grave) : Quand l'appli me demande « Simple ou Pro ? », je touche l'une ou l'autre carte du pouce, téléphone tenu d'une main. (preuve : F08ModeStepThumbWideTest)
 - [x] SEA-26 (grave) : Quand j'enlève la boucle ou que je touche Lecture pour écouter mon morceau, j'entends tout le morceau, pas l'intro en boucle. (preuve : SelfLoopEndsAtStopTest)
-- [ ] DIALOG-69 (gêne) : Quand j'ouvre les réglages d'une piste en Simple, j'y trouve « Renommer ».
+- [x] DIALOG-69 (gêne) : Quand j'ouvre les réglages d'une piste en Simple, j'y trouve « Renommer ». (preuve : Barre1SimpleTrackRenameTest, Coquille3RenameTest, 2026-12-11)
 - [x] LP-61 (gêne) : Quand j'ouvre Plus ou Mes projets, je trouve « Mes exports » tout de suite. (preuve : F07MyExportsTest)
-- [ ] LP-77 (gêne) : Quand j'ouvre le guide de ma chanson depuis Plus, je vois le texte du guide.
+- [x] LP-77 (gêne) : Quand j'ouvre le guide de ma chanson depuis Plus, je vois le texte du guide. (preuve : Barre1GuideTextTest, 2026-12-11)
 
 Reste : 3
 
@@ -210,9 +212,9 @@ Fichiers :
 - `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt`
 - [x] DIALOG-123 (grave) : Quand je cherche Techno dans l'assistant d'une main, la liste descend et je peux l'ouvrir. (preuve : F11WizardTest)
 - [x] DIALOG-125 (grave) : Quand je crée un morceau après le téléchargement des sons du style, il utilise ces sons (pas de « n'ont pas pu être lus »). (preuve : Dialog125DownloadedStyleSoundsTest)
-- [ ] DIALOG-113 (gêne) : Quand je vois les 16 cases de rythme dans l'assistant, je peux les toucher, ou un texte dit que c'est un aperçu.
+- [ ] DIALOG-113 (gêne) : Quand je vois les 16 cases de rythme dans l'assistant, je peux les toucher, ou un texte dit que c'est un aperçu. (bloqué : WizardScreen.kt:600 PatternPreview (aussi :441, :787), clé neuve en 14 langues ; fichier tenu par ACCUEIL-ASSISTANT-1)
 - [x] DIALOG-114 (gêne) : Quand je touche Retour à l'étape 5 de l'assistant, je reviens à l'étape 4. (preuve : F11WizardTest)
-- [ ] DIALOG-118 (gêne) : Quand je choisis la forme « Court », le morceau créé a exactement les parties annoncées, nommées dans ma langue.
+- [x] DIALOG-118 (gêne) : Quand je choisis la forme « Court », le morceau créé a exactement les parties annoncées, nommées dans ma langue. (preuve : AcidAssist1WizardShortTest, 2026-12-11)
 - [x] DIALOG-120 (gêne) : Quand les sons du style se téléchargent, je vois l'avancement ou une erreur, avec un bouton Annuler. (preuve : F11WizardTest)
 
 Reste : 2
@@ -240,7 +242,7 @@ Fichiers :
 - [x] CMA-75 (grave) : Un petit glissé sur un curseur du Mix simple le règle d'un pas, sans zone morte ni saut. (preuve : F13SimpleFaderStepTest)
 - [x] CMA-49 (gêne) : Quand je glisse vers le haut sur la courbe, la page défile sans changer la courbe. (preuve : F13CurveScrollTest)
 - [x] CMA-54 (gêne) : Pendant la lecture, « Montrer le réglage » montre le Cutoff qui suit la courbe. (preuve : C06PlayedCutoffTest)
-- [ ] CMA-62 (gêne) : La courbe de la partie Break montre ses 8 mesures.
+- [ ] CMA-62 (gêne) : La courbe de la partie Break montre ses 8 mesures. (bloqué : project-model/.../Automation.kt:312 (STEPS = 64) et engine/src/main/cpp/core/Engine.h:348 (kSteps = 64))
 - [x] DIALOG-02 (gêne) : Quand je choisis une courbe à automatiser, la piste et le réglage portent les mêmes noms que dans le tuto (ex. « Acid 303 » › « Cutoff »). (preuve : F13PickerNamesTest)
 
 Reste : 1
@@ -290,10 +292,10 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/midi/MidiViewModel.kt`
 - [x] SONS-21 (grave) : Quand la tonalité du morceau est F ou A, la 303 part de cette note et « Génère » donne des notes de cette tonalité. (preuve : LotASons21Test)
 - [x] LP-62 (grave) : Quand je veux importer un fichier MIDI, je trouve un bouton « Importer un MIDI ». (preuve : F16MidiImportTest)
-- [ ] CMA-27 (gêne) : Quand je touche une case de la 303, sa note change.
-- [ ] SONS-01 (gêne) : Quand le tuto me demande un B♭ (ou Si♭), je vois exactement ce nom sur la touche du clavier de la 303.
-- [ ] LP-63 (gêne) : Quand je change le réglage du bouton 1, le tableau de la page MIDI montre le nouveau réglage.
-- [ ] LP-64 (gêne) : Quand mon appareil ne gère pas le MIDI, la page le dit clairement une seule fois et les réglages MIDI sont grisés.
+- [ ] CMA-27 (gêne) : Quand je touche une case de la 303, sa note change. (lot ouvert : ACID-REMIX-1)
+- [ ] SONS-01 (gêne) : Quand le tuto me demande un B♭ (ou Si♭), je vois exactement ce nom sur la touche du clavier de la 303. (partiel : AcidAssist1NoteNameTest ; seuls deux textes de tuto_techno.json sont vérifiés, pas acid_techno, jungle, drill)
+- [x] LP-63 (gêne) : Quand je change le réglage du bouton 1, le tableau de la page MIDI montre le nouveau réglage. (preuve : RestesPadliveKnobLegendTest, 2026-12-11)
+- [x] LP-64 (gêne) : Quand mon appareil ne gère pas le MIDI, la page le dit clairement une seule fois et les réglages MIDI sont grisés. (preuve : AcidAssist1MidiTest, 2026-12-11)
 
 Reste : 4
 
@@ -309,7 +311,7 @@ Fichiers :
 - [x] SONS-33 (grave) : Quand je glisse en mode Draw, une note de la longueur du glissé se pose et sonne. (preuve : F17RollGesturesTest)
 - [x] SONS-44 (grave) : Quand je colle 5 notes, j'en ai 5 de plus et aucune note n'est effacée sans prévenir. (preuve : F17RollGesturesTest)
 - [x] SONS-64 (grave) : Quand je tire une note longue sur la cible pointillée, la note s'allonge au lieu de faire défiler, et une note courte ne suffit pas. (preuve : P01CLongNoteLengthTest)
-- [ ] SONS-38 (grave) : Quand je veux une tonalité (ex. la mineur, A dorien), je trouve où la régler, la gamme est surlignée et les accords la suivent ; le tuto me dit où c'est.
+- [ ] SONS-38 (grave) : Quand je veux une tonalité (ex. la mineur, A dorien), je trouve où la régler, la gamme est surlignée et les accords la suivent ; le tuto me dit où c'est. (en attente : écran vert sur l'intégration (F17ScaleKeyTest) ; tuto : lot TUTO-7, Tuto7Sons38KeyStepSaysWhereTest)
 
 Reste : 1
 
@@ -328,7 +330,7 @@ Fichiers :
 - [x] SONS-56 (gêne) : Pendant une prise, je peux annuler ce que je viens de jouer. (preuve : C01UndoLastNoteTest)
 - [x] SONS-77 (gêne) : Quand j'annule une prise micro, aucune piste vide ne reste. (preuve : C01MicCancelTest)
 - [x] SONS-29 (gêne) : Quand le tuto montre l'accord pointillé de la mesure 2, il est au même temps qu'en mesure 1 et mon toucher ne pose pas d'accord parasite. (preuve : Sons29NoStrayChordTest)
-- [ ] SONS-28 (gêne) : Quand je lis l'étiquette d'octave, elle correspond aux touches affichées.
+- [ ] SONS-28 (gêne) : Quand je lis l'étiquette d'octave, elle correspond aux touches affichées. (en attente : lot paquet-13, Synth6OctaveTest)
 
 Reste : 1
 
@@ -368,11 +370,11 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt`
 - `app/src/main/java/com/pocketstudio/app/remix/SeparationJob.kt`
 - [x] CMA-08 (grave) : Quand je reviens du Remix après avoir posé 2 bouts dans la chanson, je ne lis pas « Ta chanson est vide ». (preuve : F21SongNotEmptyAfterRemixTest)
-- [ ] DIALOG-73 (grave) : Quand je touche « Annuler » dans l'import d'une chanson, rien n'est ajouté et je reste là où j'étais.
+- [ ] DIALOG-73 (grave) : Quand je touche « Annuler » dans l'import d'une chanson, rien n'est ajouté et je reste là où j'étais. (lot ouvert : ACID-REMIX-1)
 - [x] CMA-09 (gêne) : Depuis Ma chanson, je vois un bouton qui me ramène au Remix en cours. (preuve : F53cBackToRemixTest)
 - [x] DIALOG-52 (gêne) : Quand je choisis où mettre ma chanson, le choix recommandé est à portée du pouce. (preuve : F21RecommendedAtThumbTest)
 - [x] DIALOG-53 (gêne) : Quand j'annule la séparation, elle s'arrête tout de suite et l'écran dit « annulé ». (preuve : F21CancelSaysCancelledTest)
-- [ ] DIALOG-55 (gêne) : Quand je veux réutiliser une chanson déjà séparée, le bouton « Utiliser cette chanson » est à portée du pouce.
+- [ ] DIALOG-55 (gêne) : Quand je veux réutiliser une chanson déjà séparée, le bouton « Utiliser cette chanson » est à portée du pouce. (lot ouvert : ACID-REMIX-1)
 
 Reste : 2
 
@@ -380,12 +382,12 @@ Reste : 2
 Couloir : RYTHME
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt`
-- [ ] DIALOG-58 (grave) : Quand je pose un Roll ×4 sur un coup de charley existant, il est accepté.
+- [ ] DIALOG-58 (grave) : Quand je pose un Roll ×4 sur un coup de charley existant, il est accepté. (en attente : lot TUTO-7, Tuto7Dialog58RollOnLastHatTest)
 - [x] TUTOA-53 (grave) : Quand je touche une case de la 2e rangée, la grille ne saute pas et j'allume bien cette case. (preuve : F22GridStillTest)
-- [ ] SONS-18 (gêne) : Quand je glisse le doigt sur la grille des pas, les cases se remplissent, et le lecteur d'écran dit le nom et l'état de chaque case.
+- [ ] SONS-18 (gêne) : Quand je glisse le doigt sur la grille des pas, les cases se remplissent, et le lecteur d'écran dit le nom et l'état de chaque case. (en attente : lot RYTHME-3, Rythme3Sons18Test)
 - [x] SONS-19 (gêne) : Quand je joue un pad pendant la lecture, la grille ne bouge pas sous mon doigt. (preuve : F22GridStillTest)
 - [x] SONS-22 (gêne) : Quand je choisis la caisse, la grille des pas reste en place et visible au-dessus du Guide. (preuve : F22GridStillTest)
-- [ ] SONS-79 (gêne) : Quand le bandeau « C'est fait : garder ce son / annuler » a servi, il part seul et ne cache pas les cases.
+- [ ] SONS-79 (gêne) : Quand le bandeau « C'est fait : garder ce son / annuler » a servi, il part seul et ne cache pas les cases. (en attente : lot RYTHME-3, Rythme3Sons79Test)
 
 Reste : 3
 
@@ -425,7 +427,7 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/NameField.kt`
 - [x] DIALOG-33 (gêne) : Quand je touche une démo dans « Nouveau morceau », elle s'ouvre (pas seulement l'écoute). (preuve : F25NewSongTest)
 - [x] DIALOG-42 (gêne) : Quand je supprime un projet depuis mon projet, je reviens à un écran logique (Mes projets), pas à l'accueil. (preuve : F25NewSongTest)
-- [ ] DIALOG-43 (gêne) : Quand j'ouvre « Renommer » depuis Mes projets, je peux taper le nom tout de suite.
+- [ ] DIALOG-43 (gêne) : Quand j'ouvre « Renommer » depuis Mes projets, je peux taper le nom tout de suite. (en attente : lot ACCUEIL-ASSISTANT-1, AccueilAssistant1RenameTest)
 
 Reste : 1
 
@@ -436,11 +438,11 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt`
-- [ ] DIALOG-19 (gêne) : Quand j'utilise TalkBack au début, j'entends « Retour », « Fermer », « Écouter ce style » et le nom de la poignée du panneau.
-- [ ] DIALOG-24 (gêne) : Quand je passe de Simple à Pro, chaque piste garde le même nom.
-- [ ] DIALOG-25 (gêne) : Quand je passe d'un mode à l'autre, la progression du même projet affiche le même pourcentage.
-- [ ] DIALOG-41 (gêne) : Quand je touche « Jouer à partir d'ici » pendant la lecture, la lecture saute à cette partie (ou l'écran dit qu'elle attend la fin de la partie).
-- [ ] SEA-24 (gêne) : Quand le morceau arrive à la fin, la lecture s'arrête ou reprend au début, le compteur ne dépasse jamais la dernière mesure.
+- [ ] DIALOG-19 (gêne) : Quand j'utilise TalkBack au début, j'entends « Retour », « Fermer », « Écouter ce style » et le nom de la poignée du panneau. (bloqué : vert en partie (Barre5TalkBackNamesTest) ; reste WizardScreen.kt:355 « Écouter ce style » et FloatingKeyboard.kt:103 (poignée))
+- [ ] DIALOG-24 (gêne) : Quand je passe de Simple à Pro, chaque piste garde le même nom. (à faire : DefaultNames.kt:128 et I18n.kt:240 : aucun test, voir lots suivants)
+- [ ] DIALOG-25 (gêne) : Quand je passe d'un mode à l'autre, la progression du même projet affiche le même pourcentage. (à faire : GuideAnalyzer.kt:75 et GuideViewModel.kt:462 : aucun test, voir lots suivants)
+- [x] DIALOG-41 (gêne) : Quand je touche « Jouer à partir d'ici » pendant la lecture, la lecture saute à cette partie (ou l'écran dit qu'elle attend la fin de la partie). (preuve : Barre5PlayPositionTest, 2026-12-11)
+- [x] SEA-24 (gêne) : Quand le morceau arrive à la fin, la lecture s'arrête ou reprend au début, le compteur ne dépasse jamais la dernière mesure. (preuve : Barre5PlayPositionTest, 2026-12-11)
 - [x] SEA-31 (gêne) : Quand j'ouvre le choix de partie ou de position, chaque partie a un repère visuel (lettre, couleur) et la liste se comprend sans tout lire. (preuve : F38BPartMarkTest)
 
 Reste : 5
@@ -453,11 +455,11 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/ThumbBar.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
 - [x] SEA-32 (gêne) : Quand je touche « écouter juste avant le premier grand moment », la lecture part juste avant ce moment, pas de l'intro. (preuve : SeaRListenBeforeDropTest)
-- [ ] DIALOG-92 (gêne) : Quand je tape 112 sur le pavé du tempo, la feuille ne bouge pas entre deux chiffres.
+- [x] DIALOG-92 (gêne) : Quand je tape 112 sur le pavé du tempo, la feuille ne bouge pas entre deux chiffres. (preuve : Barre5TempoSheetTest, 2026-12-11)
 - [x] DIALOG-93 (gêne) : Quand je glisse sur la feuille Tempo, elle défile sans taper de chiffre. (preuve : TempoSheetSwipeScrollsTest)
-- [ ] DIALOG-94 (gêne) : Quand le tuto est ouvert, je peux lire les textes de la feuille Tempo.
-- [ ] DIALOG-98 (gêne) : Quand j'ouvre le menu « Plus » d'une main, j'atteins « Remix » du pouce.
-- [ ] CMA-43 (gêne) : Quand j'annule, l'écran ne bouge pas et la grille reste où elle était.
+- [ ] DIALOG-94 (gêne) : Quand le tuto est ouvert, je peux lire les textes de la feuille Tempo. (partiel : Barre5TempoSheetTest ; manque le vrai panneau du tuto (le test le remplace par une boîte))
+- [x] DIALOG-98 (gêne) : Quand j'ouvre le menu « Plus » d'une main, j'atteins « Remix » du pouce. (preuve : Barre5RemixThumbTest, 2026-12-11)
+- [x] CMA-43 (gêne) : Quand j'annule, l'écran ne bouge pas et la grille reste où elle était. (preuve : Barre5UndoKeepsPlaceTest, 2026-12-11)
 
 Reste : 4
 
@@ -467,11 +469,11 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
 - `app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt`
 - [x] CMA-45 (gêne) : Quand j'annule en Mode simple, un petit message me dit ce qui a été annulé. (preuve : C04UndoSaysWhatTest)
-- [ ] DIALOG-100 (gêne) : Quand je touche « Aide » dans le menu ⋮ pendant le tuto, une aide s'ouvre.
-- [ ] DIALOG-59 (gêne) : Quand j'ouvre le menu d'une partie (« A ▾ »), je peux la renommer de là, ou « Montre-moi » me mène à l'endroit.
-- [ ] DIALOG-61 (gêne) : Quand une étape du tuto demande le Drop, l'écran est sur le Drop.
-- [ ] SEA-25 (gêne) : Quand le morceau joue, le compteur du haut avance avec la lecture.
-- [ ] SEA-42 (gêne) : Quand je veux ouvrir Mes projets depuis un morceau, un bouton à portée du pouce m'y emmène.
+- [x] DIALOG-100 (gêne) : Quand je touche « Aide » dans le menu ⋮ pendant le tuto, une aide s'ouvre. (preuve : Barre4HelpInTutoTest, 2026-12-11)
+- [x] DIALOG-59 (gêne) : Quand j'ouvre le menu d'une partie (« A ▾ »), je peux la renommer de là, ou « Montre-moi » me mène à l'endroit. (preuve : Tour9RenameFromChipTest, 2026-12-11)
+- [ ] DIALOG-61 (gêne) : Quand une étape du tuto demande le Drop, l'écran est sur le Drop. (bloqué : TutoController.kt:300 ; correction sur eq/l33-t01 fe17a28af, tuto tenu par TUTO-7)
+- [x] SEA-25 (gêne) : Quand le morceau joue, le compteur du haut avance avec la lecture. (preuve : Barre4PlayStripFollowsTest, 2026-12-11)
+- [ ] SEA-42 (gêne) : Quand je veux ouvrir Mes projets depuis un morceau, un bouton à portée du pouce m'y emmène. (bloqué : Simple vert (Barre4ProjectsAtThumbTest) ; Pro : AppRoot.kt:2990, fichier tenu par COQUILLE-5)
 
 Reste : 5
 
@@ -479,8 +481,8 @@ Reste : 5
 Couloir : BARRE
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/ui/TopBar.kt`
-- [ ] SEA-47 (gêne) : Quand j'annule deux fois de suite, mon deuxième appui annule encore : « Rétablir » ne prend pas la place d'« Annuler ».
-- [ ] SONS-73 (gêne) : Quand je touche REC, les choix (micro, clavier, pads) sont toujours dans le même ordre.
+- [x] SEA-47 (gêne) : Quand j'annule deux fois de suite, mon deuxième appui annule encore : « Rétablir » ne prend pas la place d'« Annuler ». (preuve : Barre4UndoPlaceTest, 2026-12-11)
+- [ ] SONS-73 (gêne) : Quand je touche REC, les choix (micro, clavier, pads) sont toujours dans le même ordre. (à faire : RecordChoice.kt:59-64, aucun test)
 
 Reste : 2
 
@@ -523,11 +525,11 @@ Fichiers :
 - `project-model/src/main/kotlin/com/pocketstudio/model/PackCatalog.kt`
 - `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt`
 - [x] DIALOG-82 (gêne) : Quand je garde un son sous un nouveau nom, la puce de la piste montre ce nom-là. (preuve : C05KeptNameChipTest)
-- [ ] DIALOG-83 (gêne) : Quand je touche un son gardé, mes réglages non sauvés ne sont pas écrasés sans me demander.
-- [ ] DIALOG-84 (gêne) : Quand l'appli dit « touche ☆ sur un son », je vois une ☆ sur chaque tuile.
-- [ ] DIALOG-90 (gêne) : Quand le nom de son que je tape est déjà pris, l'appli propose de remplacer et garde mon nom tapé.
-- [ ] DIALOG-12 (gêne) : Quand je cherche un son avec le mot courant de ma langue (ex. « alkış » en turc), je trouve le son (ici le clap).
-- [ ] DIALOG-13 (gêne) : Quand je tape un mot sans ses lettres spéciales (ex. « cirpma » pour « çırpma »), la recherche trouve quand même le son.
+- [ ] DIALOG-83 (gêne) : Quand je touche un son gardé, mes réglages non sauvés ne sont pas écrasés sans me demander. (bloqué : I18n.kt:92 (AREAS) et RhythmViewModel.kt:1543, fichier tenu par COQUILLE-5)
+- [ ] DIALOG-84 (gêne) : Quand l'appli dit « touche ☆ sur un son », je vois une ☆ sur chaque tuile. (en attente : lot paquet-13, Biblio2StarHintTest)
+- [ ] DIALOG-90 (gêne) : Quand le nom de son que je tape est déjà pris, l'appli propose de remplacer et garde mon nom tapé. (bloqué : I18n.kt:92 (AREAS) et RhythmViewModel.kt:1589, fichier tenu par COQUILLE-5)
+- [ ] DIALOG-12 (gêne) : Quand je cherche un son avec le mot courant de ma langue (ex. « alkış » en turc), je trouve le son (ici le clap). (en attente : lot paquet-13, Biblio2SearchTest)
+- [ ] DIALOG-13 (gêne) : Quand je tape un mot sans ses lettres spéciales (ex. « cirpma » pour « çırpma »), la recherche trouve quand même le son. (en attente : lot paquet-13, Biblio2SearchTest)
 
 Reste : 5
 
@@ -546,9 +548,9 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt`
 - `project-model/src/main/kotlin/com/pocketstudio/model/i18n/Reading.kt`
-- [ ] DIALOG-126 (gêne) : Quand l'assistant crée le morceau, les pistes et parties portent les noms qu'il annonçait (« Nappe / Accords », une seule ligne « Refrain »).
-- [ ] LP-78 (gêne) : Quand l'assistant annonce un kit 909 et des effets, je les retrouve dans mon morceau.
-- [ ] DIALOG-124 (détail) : Quand l'appli est en arabe, les flèches suivent la lecture de droite à gauche et les virgules sont arabes.
+- [ ] DIALOG-126 (gêne) : Quand l'assistant crée le morceau, les pistes et parties portent les noms qu'il annonçait (« Nappe / Accords », une seule ligne « Refrain »). (en attente : lot ACCUEIL-ASSISTANT-1, F34WizardTest ; reste DrumArrangement.kt:170)
+- [ ] LP-78 (gêne) : Quand l'assistant annonce un kit 909 et des effets, je les retrouve dans mon morceau. (en attente : lot ACCUEIL-ASSISTANT-1, F34WizardTest (effets) ; reste kick 909 StyleRecipes.kt:769)
+- [ ] DIALOG-124 (détail) : Quand l'appli est en arabe, les flèches suivent la lecture de droite à gauche et les virgules sont arabes. (en attente : lot ACCUEIL-ASSISTANT-1, F34WizardTest)
 
 Reste : 3
 
@@ -561,10 +563,10 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt`
 - [x] CMA-50 (gêne) : Dans le Mix, quand je touche le nom d'une piste, ses effets et courbes s'ouvrent. _(reste : le nom « 808 808 » doublé)_ (preuve : F35MixTest)
 - [x] CMA-60 (gêne) : Avec un compresseur fort et la musique en lecture, la réduction de gain bouge. (preuve : F35MixTest)
-- [ ] CMA-71 (gêne) : Le tuto me fait régler le volume cible là où il se trouve, et le chapitre se coche quand je l'ai réglé.
-- [ ] CMA-52 (gêne) : Pendant le tuto, « Automatiser » et les puces de volume cible (Club) restent au-dessus du panneau et répondent.
+- [ ] CMA-71 (gêne) : Le tuto me fait régler le volume cible là où il se trouve, et le chapitre se coche quand je l'ai réglé. (en attente : lot TUTO-7, Tuto7Cma71LoudnessStepTest)
+- [ ] CMA-52 (gêne) : Pendant le tuto, « Automatiser » et les puces de volume cible (Club) restent au-dessus du panneau et répondent. (en attente : lot TUTO-7, Tuto7Cma52MixAbovePanelTest)
 - [x] SEA-53 (gêne) : Quand j'ouvre l'onglet Mix en Pro, la page s'ouvre en haut sur les tranches de volume. (preuve : F35MixTest)
-- [ ] SEA-56 (gêne) : Quand j'exporte en MIDI, la confirmation apparaît tout de suite là où je regarde.
+- [ ] SEA-56 (gêne) : Quand j'exporte en MIDI, la confirmation apparaît tout de suite là où je regarde. (en attente : lot paquet-13, F35MidiExportConfirmTest)
 
 Reste : 3
 
@@ -578,10 +580,10 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/mixer/Console.kt`
 - [x] SEA-86 (gêne) : Quand je cherche l'export MIDI dans Mix › Exporter, je le vois sans deviner « Avancé » ni faire défiler. (preuve : F36ExportMidiTest)
 - [x] DIALOG-05 (gêne) : Quand je garde le doigt sur une ambiance, morceau arrêté, j'entends l'ambiance pendant l'appui. (preuve : C05AuditionPlaysTest)
-- [ ] DIALOG-06 (gêne) : Quand j'ouvre les effets depuis Pad Live, le titre nomme Pad Live (ou sa piste), pas « Remix ».
+- [x] DIALOG-06 (gêne) : Quand j'ouvre les effets depuis Pad Live, le titre nomme Pad Live (ou sa piste), pas « Remix ». (preuve : Tour6PadLiveEffectsTitleTest, 2026-12-11)
 - [x] CMA-38 (gêne) : Dans le Mix du Mode simple, je vois toutes mes pistes, Acid 303 comprise. (preuve : C05SimpleMixAcidTest)
-- [ ] SONS-17 (gêne) : Quand la police est grande (130 à 200 %), je lis les noms des pistes du Mix sans coupure au milieu d'un mot.
-- [ ] SONS-54 (gêne) : Quand le morceau a une piste Acid 303 et une piste Voix, je les retrouve sous ces noms dans Mon morceau et dans le Mix.
+- [ ] SONS-17 (gêne) : Quand la police est grande (130 à 200 %), je lis les noms des pistes du Mix sans coupure au milieu d'un mot. (en attente : lot paquet-13, F36StripNamesBigFontTest)
+- [ ] SONS-54 (gêne) : Quand le morceau a une piste Acid 303 et une piste Voix, je les retrouve sous ces noms dans Mon morceau et dans le Mix. (en attente : Mix : lot paquet-13, F36AcidAndVoiceNamesTest ; Mon morceau : SessionScreen.kt:281, carte remplie par l'appelant, fichier tenu par MORCEAU-7)
 
 Reste : 3
 
@@ -589,7 +591,7 @@ Reste : 3
 Couloir : MIXEUR
 Fichiers :
 - `app/src/main/java/com/pocketstudio/app/mixer/WhatPlays.kt`
-- [ ] DIALOG-111 (gêne) : Quand j'ouvre « Ce qui joue », une piste muette ou une courbe d'une autre partie est signalée comme ne jouant pas ici.
+- [ ] DIALOG-111 (gêne) : Quand j'ouvre « Ce qui joue », une piste muette ou une courbe d'une autre partie est signalée comme ne jouant pas ici. (en attente : lot paquet-13, F37WhatPlaysSilentTest)
 
 Reste : 1
 
@@ -614,10 +616,10 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
 - [x] DIALOG-62 (gêne) : Quand je renomme une partie qui revient plusieurs fois, l'appli me prévient que toutes ses occurrences changent (ou ne renomme que celle-ci). (preuve : F39PartsTest)
 - [x] SEA-02 (gêne) : Quand j'ajoute ma première partie dans « Parties », je reste sur « Parties » pour enchaîner la suivante. (preuve : C08CoquilleTest)
-- [ ] SEA-07 (gêne) : Quand je regarde la liste des parties (grande police ou tablette), chaque nom de partie tient sur une ligne lisible.
+- [ ] SEA-07 (gêne) : Quand je regarde la liste des parties (grande police ou tablette), chaque nom de partie tient sur une ligne lisible. (en attente : lot MORCEAU-7, Morceau7PartNamesTest)
 - [x] SEA-10 (gêne) : Quand j'ouvre la structure, je vois intro, couplet et refrain d'un coup d'œil sans six écrans de défilement. (preuve : F39PartsTest)
 - [x] SEA-11 (gêne) : Quand « une fois de plus » est grisé, une phrase me dit pourquoi. (preuve : F39PartsTest)
-- [ ] SEA-12 (gêne) : Quand je compte les parties, le même nombre s'affiche sur tous les écrans.
+- [ ] SEA-12 (gêne) : Quand je compte les parties, le même nombre s'affiche sur tous les écrans. (en attente : lots MORCEAU-7 Morceau7PartCountTest et GUIDE-1 Guide1PartCountTest ; reste SongVersionsSheet.kt:57 et :102, GuideViewModel.kt:541, SongChords.kt:255)
 
 Reste : 2
 
@@ -647,7 +649,7 @@ Fichiers :
 - [x] TUTOB-54 (gêne) : Quand je fais une copie de Drop, la nouvelle partie est bien une copie de Drop. (preuve : F41BCopyOfDropTest)
 - [x] SEA-50 (gêne) : Quand je fais un appui long sur une partie de la Timeline, j'ai la même fiche que dans Parties, avec Renommer, et « Insérer après » grisé dit pourquoi. (preuve : F41BTimelineTest)
 - [x] SEA-51 (gêne) : Quand je touche « Voir tout le morceau », tout le morceau tient à l'écran jusqu'à la dernière mesure et les noms de parties se lisent. (preuve : F41BTimelineTest)
-- [ ] DIALOG-35 (gêne) : Quand j'ajoute une nouvelle partie vide, elle a un nom lisible, elle est vraiment vide, la boucle ne s'allume pas et l'éditeur passe dessus.
+- [ ] DIALOG-35 (gêne) : Quand j'ajoute une nouvelle partie vide, elle a un nom lisible, elle est vraiment vide, la boucle ne s'allume pas et l'éditeur passe dessus. (en attente : lot COQUILLE-5, Coquille5NewEmptyPartTest)
 
 Reste : 1
 
@@ -656,7 +658,7 @@ Couloir : MORCEAU
 Fichiers :
 - `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt`
 - `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt`
-- [ ] SEA-13 (gêne) : Quand j'ajoute la partie Montée (Build-up), elle entre avec la longueur que dit la consigne, pas 1 mesure.
+- [ ] SEA-13 (gêne) : Quand j'ajoute la partie Montée (Build-up), elle entre avec la longueur que dit la consigne, pas 1 mesure. (en attente : lot MORCEAU-7, Morceau7BuildUpLengthTest)
 
 Reste : 1
 
@@ -734,8 +736,8 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`
 - [x] CMA-31 (gêne) : Quand je touche une note en pointillé au bord de la grille, c'est elle qui se pose, pas une fausse note à côté. (preuve : F47DottedEdgeTest)
 - [x] SONS-14 (gêne) : Quand je fais glisser sur la grille du piano roll vers le haut de l'écran, je peux remonter jusqu'aux outils sans viser la marge. (preuve : F47RollScrollTest)
-- [ ] SONS-37 (gêne) : Quand je vois In time, Legato, Humanize ou Coller, une aide ou une étiquette me dit ce qu'ils font.
-- [ ] SONS-40 (gêne) : Quand j'ouvre la grille des notes (tablette, téléphone, basse), je vois assez de rangées pour voir ma mélodie, même en « Tout voir ».
+- [ ] SONS-37 (gêne) : Quand je vois In time, Legato, Humanize ou Coller, une aide ou une étiquette me dit ce qu'ils font. (en attente : In time : lot paquet-13, Synth6RollHelpTest ; reste Legato en/synth.json:129 et Humanize en/synth.json:107)
+- [ ] SONS-40 (gêne) : Quand j'ouvre la grille des notes (tablette, téléphone, basse), je vois assez de rangées pour voir ma mélodie, même en « Tout voir ». (en attente : lot paquet-13, Synth6RollTest)
 - [x] SONS-42 (gêne) : Quand je suis à la mesure 2, la barre d'édition parle de la mesure 2. (preuve : F47PasteTest)
 - [x] SONS-43 (gêne) : Quand je colle, les notes vont là où la règle le montre, sans se poser par-dessus les notes existantes. (preuve : F47PasteTest)
 
@@ -750,8 +752,8 @@ Fichiers :
 - [x] TUTOB-47 (gêne) : Quand le tuto me dit de toucher une note, je vois le cadre jaune sur cette note. (preuve : Tuto1ChordBottomLitTest)
 - [x] CMA-29 (gêne) : Le bandeau « Nouveau son : … » part seul et ne cache ni le clavier ni « Mes fichiers ». (preuve : C09ShellTest)
 - [x] CMA-37 (gêne) : Après un glissé vertical, l'en-tête « Mélodie · Mesure » et ses puces restent visibles. (preuve : F48HeaderAfterSwipeTest)
-- [ ] SONS-32 (gêne) : Quand je touche Retour dans le synthé (éditeur de son ou Notes), je reviens d'un cran à la vue de la piste, puis à l'écran d'avant, sans quitter le projet d'un coup.
-- [ ] SONS-35 (gêne) : Quand je bouge un curseur du son, la liste reste à sa place et le curseur reste sous mon doigt.
+- [ ] SONS-32 (gêne) : Quand je touche Retour dans le synthé (éditeur de son ou Notes), je reviens d'un cran à la vue de la piste, puis à l'écran d'avant, sans quitter le projet d'un coup. (en attente : lots paquet-13 Synth6BackTest et COQUILLE-5 Coquille5BackFromNotesTest)
+- [ ] SONS-35 (gêne) : Quand je bouge un curseur du son, la liste reste à sa place et le curseur reste sous mon doigt. (en attente : lot paquet-13, Synth6SliderStaysTest ; reste famille SynthScreen.kt:737)
 
 Reste : 2
 
@@ -764,7 +766,7 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt`
 - [x] SONS-36 (gêne) : Quand j'ouvre les réglages du son (petit téléphone ou pliable), je vois les curseurs sur une bonne hauteur sans que le clavier se rouvre seul. (preuve : F49SettingsRoomSmallPhoneTest, F49SettingsRoomFoldableTest)
 - [x] SONS-51 (gêne) : Quand ma prise est finie, le bandeau « 4 mesures » disparaît et dit la même chose en Simple et en Pro. (preuve : TakeLoopLineTest)
-- [ ] DIALOG-103 (gêne) : Quand j'ouvre les réglages d'une piste sur un pliable, je vois un seul transport et l'éditeur en entier.
+- [ ] DIALOG-103 (gêne) : Quand j'ouvre les réglages d'une piste sur un pliable, je vois un seul transport et l'éditeur en entier. (en attente : lot COQUILLE-5, Coquille5FoldSettingsTest)
 - [x] SONS-47 (gêne) : Quand je change le son d'une piste mélodique, le choix s'ouvre sur les sons de cette famille, pas sur les basses. (preuve : TrackSoundFamilyTest)
 
 Reste : 1
@@ -835,7 +837,7 @@ Fichiers :
 - [x] TUTOA-13 (gêne) : Quand le tuto me parle d'une mesure, je vois le choix des mesures en entier, pas caché sous l'en-tête « Partie ». (preuve : T4BarPagesInSightTest)
 - [x] TUTOA-17 (gêne) : Quand je regarde les pads, je lis chaque nom en entier, les pastilles FX et R ne le couvrent pas. (preuve : T4PadNamesClearOfFxTest)
 - [x] TUTOA-57 (gêne) : Quand je fais un appui long sur une case pointillée, le menu de force s'ouvre du premier coup. (preuve : T4GhostLongPressMenuTest)
-- [ ] TUTOB-34 (gêne) : Quand je lis l'étape des coups à effacer, je vois une seule consigne qui dit ce qu'il y a à faire. _(reste : RhythmScreen)_
+- [ ] TUTOB-34 (gêne) : Quand je lis l'étape des coups à effacer, je vois une seule consigne qui dit ce qu'il y a à faire. _(reste : RhythmScreen)_ (en attente : lot RYTHME-3, Rythme3Tutob34Test ; reste mineur RhythmScreen.kt:1146)
 
 Reste : 1
 
@@ -846,10 +848,10 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt`
 - `app/src/main/java/com/pocketstudio/app/guide/GuideChecks.kt`
 - [x] CMA-53 (gêne) : Pendant la lecture, l'analyseur montre la courbe Graves · Médiums · Aigus. (preuve : F55AnalyserShownTest)
-- [ ] SEA-22 (gêne) : Quand le Guide est ouvert sur Mon morceau ou Structure, la liste des parties et ses boutons restent visibles et touchables.
-- [ ] SEA-39 (gêne) : Quand le Guide ou la carte du tuto est ouvert sur Mix, les curseurs et le bouton « Annuler » de la fabrication restent visibles.
+- [ ] SEA-22 (gêne) : Quand le Guide est ouvert sur Mon morceau ou Structure, la liste des parties et ses boutons restent visibles et touchables. (bloqué : AppRoot.kt:2946 (guidePanelHeightDp), fichier tenu par COQUILLE-5)
+- [ ] SEA-39 (gêne) : Quand le Guide ou la carte du tuto est ouvert sur Mix, les curseurs et le bouton « Annuler » de la fabrication restent visibles. (bloqué : AppRoot.kt:5365 (guidePanelHeightDp), fichier tenu par COQUILLE-5)
 - [x] TUTOA-44 (gêne) : Quand le guide me demande d'arranger les parties, il me montre comment au lieu de me dire de passer. (preuve : F57GuideArrangeHowTest)
-- [ ] TUTOA-45 (gêne) : Quand le guide me donne une gamme, elle va avec les accords et les touches affichés.
+- [ ] TUTOA-45 (gêne) : Quand le guide me donne une gamme, elle va avec les accords et les touches affichés. (à faire : SongGuide.kt:85 et SoundGlossary.kt:83, aucun test)
 - [x] TUTOB-37 (gêne) : Quand je quitte le tuto, je ne vois pas un deuxième guide s'ouvrir. _(non reproduit par L30-TUTO-3 : rejouer d'abord)_ (preuve : L30Tuto3QuitKeepsOneGuideTest)
 
 Reste : 3
@@ -865,11 +867,11 @@ Fichiers :
 - `app/src/main/java/com/pocketstudio/app/settings/LanguagePicker.kt`
 - `app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt`
 - [x] CMA-63 (gêne) : Un solo voulu n'est pas marqué « À corriger » et ne fait pas reculer le Guide. (preuve : F56WantedSoloTest)
-- [ ] DIALOG-137 (gêne) : Quand j'ouvre l'aide « Pages et packs », elle parle des boutons que je vois.
-- [ ] DIALOG-09 (gêne) : Quand je touche « ▶ Écouter un exemple » dans une aide, l'exemple joue tout de suite et le bouton montre qu'il joue.
-- [ ] LP-71 (gêne) : Quand l'appli est en hindi, la Recette et « Quoi de neuf » sont en hindi.
+- [ ] DIALOG-137 (gêne) : Quand j'ouvre l'aide « Pages et packs », elle parle des boutons que je vois. (bloqué : ScreenHelp.kt:17 ; traductions it/ja/ko/nl/pl/tr/zh-CN interdites tant que TEXTES n'est pas entré)
+- [ ] DIALOG-09 (gêne) : Quand je touche « ▶ Écouter un exemple » dans une aide, l'exemple joue tout de suite et le bouton montre qu'il joue. (en attente : en partie : lot GUIDE-1, Guide1ExampleTest)
+- [ ] LP-71 (gêne) : Quand l'appli est en hindi, la Recette et « Quoi de neuf » sont en hindi. (bloqué : RecetteModel.kt:46 et :49 lisent recette.json et changelog.txt hors tr() : décision à prendre)
 - [x] DIALOG-10 (gêne) : Quand je change de langue, toute l'interface passe dans la nouvelle langue, barre du guide comprise. (preuve : F56GuideLanguageTest)
-- [ ] LP-72 (gêne) : Quand j'ouvre le choix de la langue, la langue de mon téléphone est en haut.
+- [x] LP-72 (gêne) : Quand j'ouvre le choix de la langue, la langue de mon téléphone est en haut. (preuve : LanguageListPhoneOnTopTest, 2026-12-11)
 
 Reste : 4
 
@@ -894,10 +896,10 @@ Fichiers :
 - `project-model/src/main/resources/i18n/ar/mots_simples.json`
 - [x] LP-07 (gêne) : Quand j'utilise l'assistant en arabe, tout est en arabe et un même son porte un seul nom. (preuve : F58ArabicWizardTest)
 - [x] SEA-29 (gêne) : Quand l'appli est en hindi en mode Simple, les mots sont de l'hindi courant, sans anglais translittéré ni jargon. (preuve : F58HindiSimpleTest)
-- [ ] CMA-97 (gêne) : L'aide sur les pads décrit le bouton tel qu'il est à l'écran.
-- [ ] CMA-96 (gêne) : En Mode simple, l'aide ne cite que des boutons du Mode simple.
-- [ ] DIALOG-116 (détail) : Quand l'assistant est en arabe, un bouton de son dit un nom puis une courte description, sans mot répété.
-- [ ] SONS-23 (détail) : En arabe, le bouton de boucle est écrit en arabe (« تكرار »), pas « Loop ».
+- [ ] CMA-97 (gêne) : L'aide sur les pads décrit le bouton tel qu'il est à l'écran. (bloqué : LivePadsCard.kt:127 ; version prête sur eq/l33-aide eab7072ed)
+- [ ] CMA-96 (gêne) : En Mode simple, l'aide ne cite que des boutons du Mode simple. (bloqué : help/Glossary.kt:17 ; version prête sur eq/l33-aide a4bda9317)
+- [ ] DIALOG-116 (détail) : Quand l'assistant est en arabe, un bouton de son dit un nom puis une courte description, sans mot répété. (bloqué : WizardScreen.kt:1056 et SoundLooks.kt:146, clé « Analogique » partagée avec instruments/PlaitsPanel.kt:43)
+- [ ] SONS-23 (détail) : En arabe, le bouton de boucle est écrit en arabe (« تكرار »), pas « Loop ». (texte présent : ar/mots_simples.json:7 « تكرار » ; aucun test, à prouver)
 
 Reste : 4
 
@@ -906,7 +908,7 @@ Couloir : C0
 Fichiers :
 - `project-model/src/main/resources/i18n/ar/plurals.json`
 - `project-model/src/main/resources/i18n/pl/plurals.json`
-- [ ] TUTOB-34 (gêne) : Quand je lis l'étape des coups à effacer, je vois une seule consigne qui dit ce qu'il y a à faire. _(reste : pluriels ar et pl de TUTOB-34)_
+- [ ] TUTOB-34 (gêne) : Quand je lis l'étape des coups à effacer, je vois une seule consigne qui dit ce qu'il y a à faire. _(reste : pluriels ar et pl de TUTOB-34)_ (bloqué : ar/plurals.json et pl/plurals.json : aucun test des pluriels ; pl interdit tant que TEXTES n'est pas entré)
 
 Reste : 1
 
@@ -933,12 +935,12 @@ Fichiers :
 - `project-model/src/main/resources/i18n/ja/`
 - `project-model/src/main/resources/i18n/ko/`
 - `project-model/src/main/resources/i18n/nl/`
-- [ ] SONS-26 (détail) : En italien, je lis « sul pad 3 », jamais « su il pad ».
-- [ ] SONS-65 (détail) : En italien, le titre du tuto se comprend et tutoie comme ailleurs.
-- [ ] SEA-55 (détail) : Quand l'appli est en japonais, les termes de l'export et de TalkBack sont justes et cohérents.
-- [ ] LP-65 (détail) : Quand l'appli est en coréen, l'apprentissage des boutons porte le même nom partout.
-- [ ] SEA-27 (détail) : Quand l'appli est en néerlandais, les phrases sont naturelles et « mineur » est dit comme l'écran qui l'explique.
-- [ ] SONS-85 (détail) : En néerlandais, les étiquettes sont claires et entières (pas « Delen » pour deux choses).
+- [ ] SONS-26 (détail) : En italien, je lis « sul pad 3 », jamais « su il pad ». (en attente : lot TEXTES, F61TextsTest)
+- [ ] SONS-65 (détail) : En italien, le titre du tuto se comprend et tutoie comme ailleurs. (en attente : lot TEXTES, F61TextsTest)
+- [ ] SEA-55 (détail) : Quand l'appli est en japonais, les termes de l'export et de TalkBack sont justes et cohérents. (en attente : lot TEXTES, F61TextsTest ; reste Fréquence ja : ExportOptions.kt:145 et StudioScreen.kt:116)
+- [ ] LP-65 (détail) : Quand l'appli est en coréen, l'apprentissage des boutons porte le même nom partout. (en attente : lot TEXTES, F61TextsTest)
+- [ ] SEA-27 (détail) : Quand l'appli est en néerlandais, les phrases sont naturelles et « mineur » est dit comme l'écran qui l'explique. (en attente : lot TEXTES, F61TextsTest)
+- [ ] SONS-85 (détail) : En néerlandais, les étiquettes sont claires et entières (pas « Delen » pour deux choses). (bloqué : TopBar.kt:565, clé « Partager » partagée avec le tuto ; nl interdit tant que TEXTES n'est pas entré)
 
 Reste : 6
 
@@ -946,12 +948,12 @@ Reste : 6
 Couloir : TEXTES
 Fichiers :
 - `project-model/src/main/resources/i18n/pl/`
-- [ ] CMA-95 (détail) : L'aide « Odpal » se lit en polonais correct et emploie le mot du bouton.
-- [ ] DIALOG-108 (détail) : Quand l'appli est en polonais, les noms de sons sont traduits partout de la même façon (pas de « Clap », « Build-up » laissés).
-- [ ] LP-19 (détail) : Quand j'enregistre dans le Live en polonais, la consigne est en mots entiers, sans abréviation.
-- [ ] LP-69 (détail) : Quand l'appli est en polonais, je lis « 5 zakładek ».
-- [ ] SONS-25 (détail) : En polonais, la phrase du pad est juste et d'un seul tenant (« Dla pada 1 … co 16 kroków »).
-- [ ] SONS-68 (détail) : Quand je lis l'aide des roulements, elle annonce les mêmes choix que l'outil (×2, ×3, ×4).
+- [ ] CMA-95 (détail) : L'aide « Odpal » se lit en polonais correct et emploie le mot du bouton. (en attente : lot TEXTES, F62PolishWordsTest)
+- [ ] DIALOG-108 (détail) : Quand l'appli est en polonais, les noms de sons sont traduits partout de la même façon (pas de « Clap », « Build-up » laissés). (bloqué : pl/f57.json:5, pl/guide.json:36, pl/home.json:47 (« Build-up » laissé) ; pl interdit tant que TEXTES n'est pas entré)
+- [ ] LP-19 (détail) : Quand j'enregistre dans le Live en polonais, la consigne est en mots entiers, sans abréviation. (en attente : lot TEXTES, F62PolishWordsTest)
+- [ ] LP-69 (détail) : Quand l'appli est en polonais, je lis « 5 zakładek ». (en attente : lot TEXTES, F62PolishWordsTest)
+- [ ] SONS-25 (détail) : En polonais, la phrase du pad est juste et d'un seul tenant (« Dla pada 1 … co 16 kroków »). (en attente : lot TEXTES, F62PolishWordsTest)
+- [ ] SONS-68 (détail) : Quand je lis l'aide des roulements, elle annonce les mêmes choix que l'outil (×2, ×3, ×4). (bloqué : RhythmScreen.kt:1309, fichier tenu par RYTHME-3)
 
 Reste : 6
 
@@ -960,10 +962,10 @@ Couloir : TEXTES
 Fichiers :
 - `project-model/src/main/resources/i18n/tr/`
 - `project-model/src/main/resources/i18n/zh-CN/`
-- [ ] DIALOG-23 (détail) : Quand l'appli est en turc, la carte Pro dit « Canlı » comme sa description, pas « Live ».
-- [ ] LP-17 (détail) : Quand les pads se préparent, le texte dit « en préparation » et non « pads prêts » au-dessus de pads vides.
-- [ ] SEA-46 (détail) : Quand l'appli est en turc, les titres sont naturels (« Oraya git », « Burası »), sans « ayar » mal placé.
-- [ ] SONS-34 (détail) : En chinois, le réglage d'unisson dit « 声部 », pas « 复音 ».
+- [ ] DIALOG-23 (détail) : Quand l'appli est en turc, la carte Pro dit « Canlı » comme sa description, pas « Live ». (en attente : lot TEXTES, F63TextsTest)
+- [ ] LP-17 (détail) : Quand les pads se préparent, le texte dit « en préparation » et non « pads prêts » au-dessus de pads vides. (en attente : lot TEXTES, F63TextsTest)
+- [ ] SEA-46 (détail) : Quand l'appli est en turc, les titres sont naturels (« Oraya git », « Burası »), sans « ayar » mal placé. (en attente : lot TEXTES, F63TextsTest)
+- [ ] SONS-34 (détail) : En chinois, le réglage d'unisson dit « 声部 », pas « 复音 ». (en attente : lot TEXTES, F63TextsTest (chineseUnisonCountsVoices))
 
 Reste : 4
 
@@ -1191,6 +1193,91 @@ Ces parties d'un défaut touchent un fichier d'un autre couloir : elles ne sont 
 | LP-19 | F62 | `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt` | SYNTH |
 | SONS-68 | F62 | `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt` | RYTHME |
 | LP-17 | F63 | `app/src/main/java/com/pocketstudio/app/session/LivePadsCard.kt` | MORCEAU |
+
+## Bloqués hors couloir (2026-12-11)
+
+Défauts bloqués rapportés par les lots (EN-COURS.md et docs/lots/*.md), avec l'endroit exact et la raison.
+
+| Défaut | Fichier:ligne | Raison |
+|---|---|---|
+| SEA-52 | `A/timeline/TimelineScreen.kt:320` | correction prête sur eq/l33-f04 00ed4518 ; fichier tenu par MORCEAU-7 |
+| DIALOG-61 | `A/tuto/TutoController.kt:300` | correction sur eq/l33-t01 fe17a28af ; le tuto est tenu par TUTO-7 |
+| SEA-42 (Pro) | `A/ui/AppRoot.kt:2990` | fichier tenu par COQUILLE-5 |
+| SEA-22 | `A/ui/AppRoot.kt:2946` (guidePanelHeightDp) | fichier tenu par COQUILLE-5 |
+| SEA-39 | `A/ui/AppRoot.kt:5365` (guidePanelHeightDp) | fichier tenu par COQUILLE-5 |
+| DIALOG-19 (reste) | `A/library/WizardScreen.kt:355` (« Écouter ce style ») ; `A/synth/FloatingKeyboard.kt:103` (poignée) | WizardScreen tenu par ACCUEIL-ASSISTANT-1 |
+| DIALOG-113 | `A/library/WizardScreen.kt:600` (PatternPreview, aussi :441 et :787) | clé neuve en 14 langues ; fichier tenu par ACCUEIL-ASSISTANT-1 |
+| DIALOG-116 | `A/library/WizardScreen.kt:1056` ; `A/sounds/SoundLooks.kt:146` | clé « Analogique » partagée avec `A/instruments/PlaitsPanel.kt:43` |
+| DIALOG-126 (reste) | `M/model/DrumArrangement.kt:170` | hors couloir d'ACCUEIL-ASSISTANT-1 |
+| LP-78 (kick 909) | `M/model/StyleRecipes.kt:769` | hors couloir d'ACCUEIL-ASSISTANT-1 |
+| DIALOG-83 | `M/model/i18n/I18n.kt:92` (AREAS) ; `A/rhythm/RhythmViewModel.kt:1543` | RhythmViewModel tenu par COQUILLE-5 |
+| DIALOG-90 | `M/model/i18n/I18n.kt:92` (AREAS) ; `A/rhythm/RhythmViewModel.kt:1589` | RhythmViewModel tenu par COQUILLE-5 |
+| CMA-62 | `M/model/Automation.kt:312` (STEPS = 64) ; `engine/src/main/cpp/core/Engine.h:348` (kSteps = 64) | touche le moteur : hors couloir du lot qui l'avait |
+| SONS-54 (Mon morceau) | `A/session/SessionScreen.kt:281` | la carte est remplie par l'appelant ; fichier tenu par MORCEAU-7 |
+| SONS-37 (reste) | `M/i18n/en/synth.json:129` (Legato) ; `M/i18n/en/synth.json:107` (Humanize) | hors couloir de paquet-13 |
+| SONS-35 (famille) | `A/synth/SynthScreen.kt:737` | fichier tenu par paquet-13 |
+| SEA-12 (reste) | `A/record/SongVersionsSheet.kt:57` et `:102` ; `A/guide/GuideViewModel.kt:541` ; `A/session/SongChords.kt:255` | GuideViewModel tenu par GUIDE-1 |
+| SONS-85 | `A/ui/TopBar.kt:565` | clé « Partager » partagée avec le tuto ; nl interdit tant que TEXTES n'est pas entré |
+| SEA-55 (Fréquence ja) | `A/export/ExportOptions.kt:145` ; `A/studio/StudioScreen.kt:116` | ja interdit tant que TEXTES n'est pas entré |
+| DIALOG-108 | `M/i18n/pl/f57.json:5`, `M/i18n/pl/guide.json:36`, `M/i18n/pl/home.json:47` | pl interdit tant que TEXTES n'est pas entré |
+| TUTOB-34 (pluriels) | `M/i18n/ar/plurals.json`, `M/i18n/pl/plurals.json` (clé du compte « à effacer ») | pl interdit tant que TEXTES n'est pas entré |
+| SONS-68 | `A/rhythm/RhythmScreen.kt:1309` | fichier tenu par RYTHME-3 |
+| TUTOB-34 (reste mineur) | `A/rhythm/RhythmScreen.kt:1146` | fichier tenu par RYTHME-3 |
+| TUTO-7 (3 mineurs) | `M/model/tuto/TutoKind.kt:886` (DrumFill) | rapportés par TUTO-7 ; tuto tenu par TUTO-7 |
+| COQUILLE-5 (restes) | `A/library/SoundShelfBrowser.kt:368` ; `PianoRollFoldableTest:62` | fichiers tenus par paquet-13 |
+| TUTOA-45 | `A/library/SongGuide.kt:85` ; `M/model/learn/SoundGlossary.kt:83` | hors couloir de GUIDE-1 |
+| DIALOG-137 | `A/help/ScreenHelp.kt:17` | traductions it/ja/ko/nl/pl/tr/zh-CN interdites tant que TEXTES n'est pas entré |
+| CMA-96 | `A/help/Glossary.kt:17` | version prête sur eq/l33-aide a4bda9317 |
+| CMA-97 | `A/session/LivePadsCard.kt:127` | version prête sur eq/l33-aide eab7072ed |
+| LP-71 | `A/recette/RecetteModel.kt:46` et `:49` | recette.json et changelog.txt lus hors tr() : décision à prendre |
+
+`A/` = `app/src/main/java/com/pocketstudio/app/`, `M/` = `project-model/src/main/` (kotlin/com/pocketstudio pour `M/model`, resources pour `M/i18n`).
+
+## Lots suivants (2026-12-11, du plus grave au plus léger)
+
+Aucun fichier en commun avec paquet-13, MORCEAU-7, RYTHME-3, COQUILLE-5, TUTO-7, GUIDE-1, TEXTES, ACCUEIL-ASSISTANT-1, ACID-REMIX-1 ni les dossiers i18n it/ja/ko/nl/pl/tr/zh-CN. Première étape de chaque lot : le test rouge de chaque défaut.
+
+### S1 · MODELE-NOMS (5 gênes)
+Défauts : DIALOG-24, DIALOG-25 (partie analyse), CMA-62, DIALOG-126 (reste), LP-78 (kick 909).
+Fichiers :
+- `project-model/src/main/kotlin/com/pocketstudio/model/DefaultNames.kt` (:128)
+- `project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt` (:240 seulement)
+- `project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideAnalyzer.kt` (:75)
+- `project-model/src/main/kotlin/com/pocketstudio/model/Automation.kt` (:312)
+- `engine/src/main/cpp/core/Engine.h` (:348)
+- `project-model/src/main/kotlin/com/pocketstudio/model/DrumArrangement.kt` (:170)
+- `project-model/src/main/kotlin/com/pocketstudio/model/StyleRecipes.kt` (:769)
+Note : DIALOG-25 garde une part dans GuideViewModel.kt:462 (GUIDE-1) ; si le test rouge l'exige, « bloqué ».
+
+### S2 · AIDE-ECRANS (5 gênes)
+Défauts : TUTOA-45, DIALOG-137 (français seulement), CMA-96, CMA-97, LP-71.
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/library/SongGuide.kt`
+- `project-model/src/main/kotlin/com/pocketstudio/model/learn/SoundGlossary.kt`
+- `app/src/main/java/com/pocketstudio/app/help/ScreenHelp.kt`
+- `app/src/main/java/com/pocketstudio/app/help/Glossary.kt`
+- `app/src/main/java/com/pocketstudio/app/session/LivePadsCard.kt`
+- `app/src/main/java/com/pocketstudio/app/recette/RecetteModel.kt`
+Reprendre d'abord eq/l33-aide (a4bda9317, eab7072ed).
+
+### S3 · ENREG-ARABE (4 gênes, 3 détails)
+Défauts : SONS-73, SEA-12 (reste hors GuideViewModel), DIALOG-19 (poignée), SONS-37 (Legato, Humanize), SONS-23 (test à écrire), DIALOG-116, TUTOB-34 (pluriels ar).
+Fichiers :
+- `app/src/main/java/com/pocketstudio/app/record/RecordChoice.kt`
+- `app/src/main/java/com/pocketstudio/app/record/SongVersionsSheet.kt`
+- `app/src/main/java/com/pocketstudio/app/session/SongChords.kt`
+- `app/src/main/java/com/pocketstudio/app/synth/FloatingKeyboard.kt`
+- `project-model/src/main/resources/i18n/en/synth.json`
+- `project-model/src/main/resources/i18n/ar/mots_simples.json`
+- `project-model/src/main/resources/i18n/ar/plurals.json`
+- `app/src/main/java/com/pocketstudio/app/sounds/SoundLooks.kt`
+Note : DIALOG-116 garde une part dans WizardScreen.kt:1056 (ACCUEIL-ASSISTANT-1) ; la clé partagée se sépare dans SoundLooks.kt seulement.
+
+### S4 · PREUVES (4 gênes, tests seulement)
+Défauts : SEA-75 (barre du bas), SEA-77 (le morceau joue, premier lancement), DIALOG-94 (vrai panneau du tuto), SONS-01 (tous les tutos qui nomment une touche de la 303).
+Fichiers : nouveaux tests seulement, sous `app/src/test/java/com/pocketstudio/app/home/`, `app/src/test/java/com/pocketstudio/app/ui/` et `project-model/src/test/kotlin/com/pocketstudio/model/tuto/` ; un test rouge = « bloqué » au chef avec fichier:ligne, sans corriger.
+
+Après l'entrée des lots en attente : un lot TEXTES-2 (SONS-85, SEA-55 Fréquence ja, DIALOG-108, TUTOB-34 pluriels pl, DIALOG-137 traductions) et un lot COQUILLE-6 (SEA-22, SEA-39, SEA-42 Pro, DIALOG-83, DIALOG-90).
 
 ## Défauts sans fichier trouvé
 

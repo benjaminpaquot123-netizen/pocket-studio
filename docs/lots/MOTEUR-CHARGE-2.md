@@ -76,4 +76,7 @@ hors grille : basses et nappes comptent comme attaques) ; il est utile sur une p
 ## Tests de fin
 - `./scripts/host-tests.sh` : vert.
 - `charge-comptee.sh` : voir le tableau.
-- `scripts/live-bench.sh` sur les sept styles : voir le message de fin.
+- `scripts/live-bench.sh` sur les sept styles (jump up, dnb, dubstep, house, trance, techno, pop) : 7/7 sans alerte.
+- `scripts/bench/selftest.sh` : vert (384 verts, 0 rouge, 0 en quarantaine).
+- Relecture neuve (sous-agent) : rien de grave (pas d'allocation, de verrou, de log ni de JNI dans le callback).
+- Avant/après audio : page Artifact privée https://claude.ai/artifact/CTLKh9CTGEqGGw5oDD7Zgk (MP3 hors git).

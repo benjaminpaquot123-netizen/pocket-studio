@@ -682,3 +682,4 @@
 - 2026-12-11 : paquet 14 ENTRÉ (CI 1131 verte sur 4fc89a0d, juge 166, 113 captures périmées) : MORCEAU-7 (7,68 $), RYTHME-3 (5,07 $), COQUILLE-5 (≈12,69 $) « tentés », discussions archivées. Paquet 15 (8c6d29af) en CI.
 - 2026-12-11 : CI 1132 du paquet 15 rouge (garde-integration : fusions « Merge lot » du paquet 14 vues par la base commune) ; intégration refusionnée dans eq/paquet-15 (060a17f8), CI relancée. Coûts définitifs paquet 14 : MORCEAU-7 7,68 $, RYTHME-3 6,92 $, COQUILLE-5 13,80 $.
 - 2026-12-11 10:45 : paquet 15 archivé ; coûts TUTO-7 6,23 $, GUIDE-1 5,24 $, TEXTES-IT-PL-TR 5,15 $ (tous > 2 $, voir DECISIONS). Suivant : paquet 16 (ACCUEIL-ASSISTANT-1, ACID-REMIX-1, RESTES-1).
+- 2026-12-11 : FABLE-AUDIO-FULL, session_014RxrDKDF4i7hc7KDHr4r9i, eq/fable-audio-full, engine/src/main/cpp/android/**, rapport Moteur seul, docs/audits/ultra/AUDIO-FULL.md : en cours.

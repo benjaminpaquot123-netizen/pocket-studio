@@ -23,6 +23,9 @@ import com.pocketstudio.model.track
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+/** [settled] cards out of [applicable], in %. */
+internal fun percentOf(applicable: Int, settled: Int): Int = if (applicable == 0) 0 else (100f * settled / applicable).roundToInt()
+
 /** How much a fact matters: [ALERT] comes before every card (a mistake to fix), [WARN] a card will deal with it, [INFO] just so. */
 enum class GuideSeverity { INFO, WARN, ALERT }
 
@@ -70,9 +73,14 @@ data class GuideReport(
     val summary: List<String>,
     val sheets: List<GuideSheet>,
     val simple: Boolean,
+    /** DIALOG-25: the Mode simple's report also says the whole parcours' %, so both modes show one figure. */
+    private val wholePercent: Int? = null,
 ) {
-    /** How far the song is: the cards settled (decided, ticked or passed over) out of [applicable], the same count as « Étape n/N » and [toDecide]. */
-    val percent: Int get() = if (applicable == 0) 0 else (100f * (applicable - toDecide) / applicable).roundToInt()
+    /**
+     * How far the song is: the cards settled (decided, ticked or passed over) out of [applicable], the same count as
+     * « Étape n/N » and [toDecide]; in the Mode simple, over the whole parcours (DIALOG-25: the same % in both modes).
+     */
+    val percent: Int get() = wholePercent ?: percentOf(applicable, applicable - toDecide)
 
     /** The cards still to decide (applicable, not settled). */
     val toDecide: Int get() = cards.count { it.applicable && !it.settled }
@@ -115,7 +123,10 @@ object GuideAnalyzer {
         val done = applicable.count { it.status.done }
         val header = header(project, facts, applicable, next, simple)
         val summary = summary(project, state, applicable, next, simple, now)
-        return GuideReport(parcours, facts.list, alerts, cards, next, done, applicable.size, header, summary, GuideSheets.of(project, facts, parcours, simple), simple)
+        // DIALOG-25: the Mode simple's % counts the whole parcours, as the Mode pro does.
+        val whole = if (!simple) null else parcours.cardsFor(false).map { c -> statusOf(c, facts, state) }.filter { it.applicable }
+            .let { all -> percentOf(all.size, all.count { it.settled }) }
+        return GuideReport(parcours, facts.list, alerts, cards, next, done, applicable.size, header, summary, GuideSheets.of(project, facts, parcours, simple), simple, whole)
     }
 
     private fun statusOf(c: GuideCard, facts: GuideFacts, state: GuideState): GuideCardStatus {

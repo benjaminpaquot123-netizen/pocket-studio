@@ -38,3 +38,14 @@ Consigne de Benjamin : tout trier, ne rien répartir avant son feu vert.
 - G3 ❌ où le robot ne trouve pas l'écran attendu (robot ou appli, à rejouer d'abord) : TUTOA-21, TUTOA-24, TUTOA-16 (carte tuto_kit absente), DIALOG-120, DIALOG-125 (wizard_style_packs absent), DIALOG-17 (padlive_settings), DIALOG-54 (remix_project), CMA-16 (vignettes Remix).
 - G4 ❌ qui ressemblent à de vrais bugs : DIALOG-16 (son de la bibliothèque muet 3 s), SONS-44 (coller 5 notes : 1 seule), CMA-89 (piste audio qui saute de 374 px au toucher REC), CMA-103 (REC du Live : aucune case « joue »), CMA-47 (texte du tuto des courbes).
 - G5 Affichage du compteur « Tout tester » mélangé avec celui de la recette : Benjamin a lu « 31 sur 5, partie 2 sur 5 » et s'est perdu ; un seul compteur clair à faire.
+
+## H. Pistes « voie audio rapide » (recherche du 2026-12-11, sources : guide Oboe basse latence, AOSP AAudio/MMAP)
+Déjà en place : Oboe, LowLatency, Exclusive demandé (avec nouvel essai), MMAP activé si supporté, float, rappel de données, double tampon, ADPF (setPerformanceHintEnabled), setSustainedPerformanceMode, service au premier plan, dispense d'économie d'énergie.
+À essayer côté appli :
+- H1 Usage::Game au lieu de Usage::Media (Google : optimisations de latence liées à cet usage).
+- H2 Ouvrir à la fréquence native du téléphone plutôt que 48 kHz imposé avec conversion (une conversion sort de la voie rapide).
+- H3 Vérifier le tampon et la rafale réellement obtenus et les écrire dans le rapport (déjà en partie : 192×2).
+À essayer côté Benjamin (Xiaomi) :
+- H4 Couper Dolby Atmos et les effets sonores du téléphone (un effet global ferme souvent la voie rapide).
+- H5 BenStudio : batterie « Aucune restriction », démarrage auto, cadenas dans les récents, ajout à Game Turbo.
+- H6 Casque filaire ou haut-parleur, jamais Bluetooth pour mesurer.

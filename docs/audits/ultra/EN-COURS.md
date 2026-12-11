@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 PREUVES-1 fini b6730cf1 (SEA-75, SEA-77, DIALOG-94 déjà faits avec preuves ; SONS-01 bloqué acidcore.json:128 contre AcidScreen.kt:87, test @Ignore Preuves1AcidKeyNamesTest à déclarer dans KNOWN_IGNORED au paquet) ; MODELE-NOMS-1 ouvert (DIALOG-24, DIALOG-25 analyse, CMA-62, DIALOG-126 reste, SONS-01 ; LP-78 écarté : kick validé).
 - 2026-12-11 RESTES-1 fini 0c3b2b83d (CMA-97 fait, TUTOA-45 déjà fait, DIALOG-126b bloqué : SessionScreen/Scenes/GuideSong/WizardMix), attend paquet 16 ; PREUVES-1 ouvert (SEA-75, SEA-77, DIALOG-94, SONS-01, tests seulement).
 - 2026-12-11 07:06 : TRI-COULOIRS-2 archivé, coût 6,78 $ (au-dessus de 2 $, déjà couvert par la ligne DECISIONS du 2026-12-11 sur la taille des lots).
 - 2026-12-11 07:05 : TRI-COULOIRS-2 fini 8bce2cf4a et entré (docs seuls) : 249 cochées, 43 en attente, 31 restantes ; lots suivants S1-S4 dans FILE-COULOIRS. ENREG-ARABE-1 ouvert (S3, eq/lot-enreg-arabe-1). S1 et S2 attendent RESTES-1 (mêmes fichiers).

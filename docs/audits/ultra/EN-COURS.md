@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 : coûts paquet 12 : MOTEUR-1 8,91 $, BARRE-4 4,93 $, BARRE-5 4,27 $ (au-dessus de 2 $, ligne DECISIONS).
 - 2026-12-11 : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5) entré, CI 1128 verte sur 09fab8ce1 (captures 64 périmées) ; lots archivés.
 - 2026-12-11 : PADLIVE-2 fini sans commit (13 défauts F44-F46 déjà faits, 22 tests verts sur c547ae1f, 1,22 $), archivé ; F44-F46 cochés. GUIDE-1 ouvert (eq/lot-guide-1).
 - 2026-12-11 05 h 35 : TUTO-7 fini 4fde0113 (paquet 15) : DIALOG-58 fait (Tuto7Dialog58RollOnLastHatTest) ; CMA-71, CMA-52, SONS-38 (tuto), TUTOB-32 déjà faits (tests Tuto7*) ; tuto-sweep 0 bloqué 0 grave ; 3 mineurs latents TutoKind.kt DrumFill. Ouvert : TEXTES-IT-PL-TR (eq/lot-textes-it-pl-tr) : F61, F62, F63 (sauf ja/padlive.json, pris par PADLIVE-2).

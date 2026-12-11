@@ -58,9 +58,19 @@ fun versionRows(p: Project, now: Long = System.currentTimeMillis()): List<Versio
     )
 }
 
-/** A song's size on « Versions du morceau »: its parts, then its bars (« 3 parties · 12 mes. »). */
-internal fun versionSizeWords(song: List<com.pocketstudio.model.SongPart>, bars: Int): String =
-    com.pocketstudio.model.i18n.trCount(song.size, "1 partie", "%d parties") + " · " + com.pocketstudio.model.i18n.trCount(bars, "1 mes.", "%d mes.")
+/**
+ * A song's size on « Versions du morceau »: its parts, then its bars (« 3 parties · 12 mes. »). SEA-12: counted
+ * as the share sheet counts them (CS-8): « 19 passages · 9 parties différentes » when parts come back, so every
+ * screen gives the same number of parts (the same words as the timeline's songCountWords, MORCEAU-7).
+ */
+internal fun versionSizeWords(song: List<com.pocketstudio.model.SongPart>, bars: Int): String {
+    val parts = song.map { it.scene }.distinct().size
+    val count = if (song.size > parts) {
+        com.pocketstudio.model.i18n.trCount(song.size, "1 passage", "%d passages") + " · " +
+            com.pocketstudio.model.i18n.trCount(parts, "1 partie différente", "%d parties différentes")
+    } else com.pocketstudio.model.i18n.trCount(parts, "1 partie", "%d parties")
+    return count + " · " + com.pocketstudio.model.i18n.trCount(bars, "1 mes.", "%d mes.")
+}
 
 class SongVersionsActions(
     val restore: (Int) -> Unit = {},

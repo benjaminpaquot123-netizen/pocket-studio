@@ -148,7 +148,7 @@ object SoundLooks {
      * name (DIALOG-116, Arabic « باص تناظري تناظري »; the key « Analogique » stays the Plaits panel's).
      */
     fun describe(patch: PlaitsPatch): String =
-        com.pocketstudio.model.SoundLibrary.PLAITS.firstOrNull { it.sound == patch }?.let { describe(tr(it.name), patch) } ?: hint(patch)
+        com.pocketstudio.model.SoundLibrary.PLAITS.firstOrNull { it.sound == patch }?.name?.let { describe(tr(it), patch) } ?: hint(patch)
 
     private fun hint(patch: PlaitsPatch) = PLAITS_HINTS.getOrNull(patch.model).orEmpty()
 
@@ -162,7 +162,7 @@ object SoundLooks {
         line = line.dropWhile { bare(it) in said }
         val trimmed = line.dropLastWhile { bare(it) in said }
         if (trimmed.size == 1) line = trimmed
-        return line.joinToString(" ").replaceFirstChar { it.uppercase() }
+        return line.joinToString(" ").replaceFirstChar { it.uppercase() }.ifBlank { hint(patch) }
     }
 
     private fun words(text: String) = text.split(' ').filter { it.isNotBlank() }

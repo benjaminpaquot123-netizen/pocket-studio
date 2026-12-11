@@ -17,9 +17,13 @@ object ScreenHelp {
         tr("Touche un pad pour lancer son son, retouche-le pour l'arrêter. Tout reste calé sur le temps."),
     )
     // --- Pad Live ---
+    /**
+     * AIDE-SYNTH-1, DIALOG-137: names the buttons on screen (the pack button shows the style's name, « Annuler » only
+     * shows under the pads after a swap). Text it replaces (translated in ultra3z5.json): « Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi. »
+     */
     val PADLIVE_PAGES: Help get() = Help(
         tr("Pages et packs"),
-        tr("Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi."),
+        tr("Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi."),
     )
     val PADLIVE_EFFECTS: Help get() = Help(
         tr("Jouer les effets live"),

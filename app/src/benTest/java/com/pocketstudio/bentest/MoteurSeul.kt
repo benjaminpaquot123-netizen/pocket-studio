@@ -416,11 +416,15 @@ object MoteurSeul {
      * MS-01: the head of the shared report (« Générer le rapport »): one verdict line per song of the last pass, then
      * its table. Null when [tsv] holds no line.
      */
-    /** v32: the audio lines of the app's own log (stub). */
-    fun journalAudio(lignes: Sequence<String>, max: Int = 200): List<String> = emptyList()
+    private val AUDIO = Regex("audio|oboe|mmap", RegexOption.IGNORE_CASE)
 
-    /** v32: the log lines as diagnostic `key=value` lines (stub). */
-    fun lignesJournal(journal: List<String>): List<String> = emptyList()
+    /** v32: the audio lines of the app's own log, the last [max] of them. */
+    fun journalAudio(lignes: Sequence<String>, max: Int = 200): List<String> =
+        lignes.map { it.trim() }.filter { it.isNotEmpty() && AUDIO.containsMatchIn(it) }.toList().takeLast(max)
+
+    /** v32: the log lines as diagnostic `key=value` lines ([sortieAudio] reads them back). */
+    fun lignesJournal(journal: List<String>): List<String> =
+        listOf("log.count=${journal.size}") + journal.mapIndexed { i, l -> "log.${i + 1}=$l" }
 
     /** AUDIO-FULL: where a pass leaves the engine's audio diagnostic, next to its lines. */
     fun audioDe(rapport: File) = File(rapport.parentFile, "audio.txt")
@@ -464,6 +468,14 @@ object MoteurSeul {
                 "le téléphone interdit le MMAP (aaudio.mmap_policy = 1). $constructeur"
             else -> "inconnue : le téléphone ne dit pas sa règle MMAP pour cette sortie ($sortie)."
         }
+        // v32: a trial with 13 fields also says what it asked and the system's own result code.
+        fun complet(e: List<String>) = e.size >= 13
+        fun code(e: List<String>) = "${e[7]} (${e[8]})"
+        fun demande(e: List<String>) = listOf(
+            partage(e[9]), e[10], if (e[11] == "auto") "fréquence du téléphone" else "${e[11]} Hz",
+            if (e[12] == "obligatoire") "MMAP obligatoire" else "MMAP au choix",
+        ).joinToString(", ")
+        val journal = brut.filter { it.startsWith("log.") && !it.startsWith("log.count=") }.map { it.substringAfter('=') }
         val autorisees = sorties.entries.filter { (t, _) -> v["policy.$t"] == "2" || v["policy.$t"] == "3" }.map { it.value }.distinct()
         fun ouiNon(b: Boolean) = if (b) "oui" else "non"
         return buildString {
@@ -487,18 +499,48 @@ object MoteurSeul {
                 appendLine()
                 appendLine("Réglages essayés (flux ouverts puis refermés, rien n'est joué) :")
                 appendLine()
-                appendLine("| Réglage | MMAP | Mode | Basse latence | Bloc | Fréquence |")
-                appendLine("|---|---|---|---|---|---|")
+                val plus = essais.any { complet(it.second) }
+                appendLine("| Réglage | MMAP | Mode | Basse latence | Bloc | Fréquence |" + if (plus) " Demandé | Format obtenu | Code système |" else "")
+                appendLine("|---|---|---|---|---|---|" + if (plus) "---|---|---|" else "")
                 for ((nom, e) in essais) {
-                    if (e[1] == "failed") appendLine("| $nom | refusé | - | - | - | - |")
-                    else appendLine("| $nom | ${ouiNon(e[0] == "1")} | ${partage(e[1])} | ${ouiNon(e[2] == "lowlatency")} | ${e[3]} | ${e[4]} |")
+                    val refuse = e[1] == "failed"
+                    val fin = when {
+                        !plus -> ""
+                        !complet(e) -> " - | - | - |"
+                        else -> " ${demande(e)} | ${if (refuse) "-" else "${e[5]} (matériel ${e[6]})"} | ${code(e)} |"
+                    }
+                    if (refuse) appendLine("| $nom | refusé | - | - | - | - |$fin")
+                    else appendLine("| $nom | ${ouiNon(e[0] == "1")} | ${partage(e[1])} | ${ouiNon(e[2] == "lowlatency")} | ${e[3]} | ${e[4]} |$fin")
+                }
+                appendLine()
+                for ((nom, e) in essais.filter { complet(it.second) && it.second[12] == "obligatoire" }) {
+                    appendLine(
+                        if (e[0] == "1") "MMAP obligatoire : le système accepte « $nom » (${partage(e[1])}), code ${code(e)}."
+                        else "MMAP obligatoire : le système refuse « $nom », code ${code(e)}.",
+                    )
+                }
+                val obtenus = essais.filter { it.second[0] == "1" }
+                val (exclusifs, partages) = obtenus.partition { it.second[1] == "exclusive" }
+                if (exclusifs.isNotEmpty()) appendLine("Essais qui obtiennent MMAP exclusif : ${exclusifs.joinToString(", ") { it.first }}.")
+                if (partages.isNotEmpty()) appendLine("Essais qui obtiennent le MMAP sans l'exclusif : ${partages.joinToString(", ") { it.first }}.")
+                if (obtenus.isEmpty()) appendLine("Aucun essai n'obtient le MMAP.")
+            }
+            if (v.containsKey("log.count")) {
+                appendLine()
+                if (journal.isEmpty()) appendLine("Journal audio de l'appli pendant les essais : aucune ligne.")
+                else {
+                    appendLine("Journal audio de l'appli pendant les essais (${journal.size} lignes) :")
+                    appendLine()
+                    appendLine("```")
+                    journal.forEach { appendLine(it) }
+                    appendLine("```")
                 }
             }
             appendLine()
             appendLine("Détail brut :")
             appendLine()
             appendLine("```")
-            brut.filterNot { it.startsWith("probe.") }.forEach { appendLine(it) }
+            brut.filterNot { it.startsWith("probe.") || it.startsWith("log.") }.forEach { appendLine(it) }
             appendLine("```")
         }
     }
@@ -616,9 +658,22 @@ object MoteurNatif : MoteurSeul.Moteur {
     /** AUDIO-FULL: the native diagnostic (engine library, JniBridge.cpp), plus what only Java can read. */
     private external fun nativeAudioDiagnostic(probe: Boolean): String?
 
+    /** v32: the app's own audio log lines since [debut] (an app may read its own lines, no permission). */
+    private fun journalDepuis(debut: String): List<String> = runCatching {
+        val p = ProcessBuilder("logcat", "-d", "-v", "threadtime", "--pid=" + android.os.Process.myPid(), "-T", debut)
+            .redirectErrorStream(true).start()
+        try {
+            p.inputStream.bufferedReader().useLines { MoteurSeul.journalAudio(it) }
+        } finally {
+            p.destroy()
+        }
+    }.getOrDefault(emptyList())
+
     override fun diagnosticAudio(): String? = runCatching {
         if (!NativeEngine.isAvailable) return null
-        val natif = nativeAudioDiagnostic(true) ?: return null
+        val debut = java.text.SimpleDateFormat("MM-dd HH:mm:ss.SSS", java.util.Locale.US).format(java.util.Date())
+        val seul = nativeAudioDiagnostic(true) ?: return null
+        val natif = seul.trimEnd() + "\n" + MoteurSeul.lignesJournal(journalDepuis(debut)).joinToString("\n")
         val ctx = contexte ?: return natif
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
         val id = natif.lineSequence().firstOrNull { it.startsWith("got.device=") }?.substringAfter('=')?.toIntOrNull()

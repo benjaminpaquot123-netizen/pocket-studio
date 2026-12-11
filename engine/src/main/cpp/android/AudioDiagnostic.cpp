@@ -81,6 +81,37 @@ struct Probe {
     oboe::Usage usage;
     oboe::SharingMode sharing;
     oboe::SampleRateConversionQuality src;
+    bool forceMmap = false;  // v32: MMAP mandatory, no fallback to the ordinary path
+};
+
+// v32: while alive, AAudio must open an MMAP stream or fail (policy 3, always), so the system's own
+// error comes back instead of a silent fallback. Process-wide, so held only around one open and
+// restored at once. The setter is not in the NDK headers this builds against: looked up at run time.
+class MandatoryMmap {
+public:
+    MandatoryMmap() {
+        lib_ = dlopen("libaaudio.so", RTLD_NOW);
+        if (lib_ == nullptr) return;
+        set_ = reinterpret_cast<int32_t (*)(int32_t)>(dlsym(lib_, "AAudio_setMMapPolicy"));
+        const auto get = reinterpret_cast<int32_t (*)()>(dlsym(lib_, "AAudio_getMMapPolicy"));
+        if (set_ == nullptr) return;
+        if (get != nullptr) before_ = get();
+        active_ = set_(kAlways) == 0;
+    }
+    ~MandatoryMmap() {
+        if (active_) set_(before_);
+        if (lib_ != nullptr) dlclose(lib_);
+    }
+    MandatoryMmap(const MandatoryMmap&) = delete;
+    MandatoryMmap& operator=(const MandatoryMmap&) = delete;
+    bool active() const { return active_; }
+
+private:
+    static constexpr int32_t kAlways = 3;
+    void* lib_ = nullptr;
+    int32_t (*set_)(int32_t) = nullptr;
+    int32_t before_ = 0;  // unspecified: the phone's own rule
+    bool active_ = false;
 };
 
 constexpr Probe kProbes[] = {
@@ -92,8 +123,15 @@ constexpr Probe kProbes[] = {
     {"i16-48000-media", oboe::AudioFormat::I16, 48000, oboe::Usage::Media, oboe::SharingMode::Exclusive, oboe::SampleRateConversionQuality::None},
     {"i16-auto-media", oboe::AudioFormat::I16, 0, oboe::Usage::Media, oboe::SharingMode::Exclusive, oboe::SampleRateConversionQuality::None},
     {"i32-auto-media", oboe::AudioFormat::I32, 0, oboe::Usage::Media, oboe::SharingMode::Exclusive, oboe::SampleRateConversionQuality::None},
+    {"i24-auto-media", oboe::AudioFormat::I24, 0, oboe::Usage::Media, oboe::SharingMode::Exclusive, oboe::SampleRateConversionQuality::None},
+    {"i24-48000-media", oboe::AudioFormat::I24, 48000, oboe::Usage::Media, oboe::SharingMode::Exclusive, oboe::SampleRateConversionQuality::None},
+    {"mmap-obligatoire-float-48000", oboe::AudioFormat::Float, 48000, oboe::Usage::Media, oboe::SharingMode::Exclusive, oboe::SampleRateConversionQuality::None, true},
+    {"mmap-obligatoire-i24-auto", oboe::AudioFormat::I24, 0, oboe::Usage::Media, oboe::SharingMode::Exclusive, oboe::SampleRateConversionQuality::None, true},
+    {"mmap-obligatoire-partage", oboe::AudioFormat::Float, 0, oboe::Usage::Media, oboe::SharingMode::Shared, oboe::SampleRateConversionQuality::None, true},
 };
 
+// One line per trial: mmap,sharing,perf,burst,rate,format,hw_format,code,text, then what was asked:
+// sharing,format,rate,mmap. `code` and `text` are the system's own result of the open (0, OK).
 void probe(std::string& out, const Probe& p) {
     static SilentCallback silent;
     oboe::AudioStreamBuilder builder;
@@ -107,17 +145,34 @@ void probe(std::string& out, const Probe& p) {
         ->setContentType(oboe::ContentType::Music)
         ->setDataCallback(&silent);
     if (p.rate > 0) builder.setSampleRate(p.rate);
-    std::shared_ptr<oboe::AudioStream> stream;
+    if (p.forceMmap) builder.setAudioApi(oboe::AudioApi::AAudio);
     const std::string key = std::string("probe.") + p.name;
-    if (builder.openStream(stream) != oboe::Result::OK || !stream) {
-        line(out, key.c_str(), "0,failed,none,0,0");
+    const std::string asked = std::string(",") + sharingText(p.sharing) + "," + formatText(p.format) + "," +
+                              (p.rate > 0 ? std::to_string(p.rate) : std::string("auto")) + "," +
+                              (p.forceMmap ? "obligatoire" : "auto");
+    std::shared_ptr<oboe::AudioStream> stream;
+    oboe::Result result;
+    if (p.forceMmap) {
+        MandatoryMmap mandatory;
+        if (!mandatory.active()) {
+            line(out, key.c_str(), "0,failed,none,0,0,none,none,0,MMAP obligatoire indisponible" + asked);
+            return;
+        }
+        result = builder.openStream(stream);
+    } else {
+        result = builder.openStream(stream);
+    }
+    const std::string code = std::to_string(static_cast<int>(result)) + "," + oboe::convertToText(result);
+    if (result != oboe::Result::OK || !stream) {
+        line(out, key.c_str(), "0,failed,none,0,0,none,none," + code + asked);
         return;
     }
-    char text[96];
-    std::snprintf(text, sizeof(text), "%d,%s,%s,%d,%d", oboe::OboeExtensions::isMMapUsed(stream.get()) ? 1 : 0,
+    char text[128];
+    std::snprintf(text, sizeof(text), "%d,%s,%s,%d,%d,%s,%s,", oboe::OboeExtensions::isMMapUsed(stream.get()) ? 1 : 0,
                   sharingText(stream->getSharingMode()), perfText(stream->getPerformanceMode()),
-                  stream->getFramesPerBurst(), stream->getSampleRate());
-    line(out, key.c_str(), text);
+                  stream->getFramesPerBurst(), stream->getSampleRate(), formatText(stream->getFormat()),
+                  formatText(stream->getHardwareFormat()));
+    line(out, key.c_str(), text + code + asked);
     stream->close();
 }
 

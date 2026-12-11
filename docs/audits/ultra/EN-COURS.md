@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 07:06 : TRI-COULOIRS-2 archivé, coût 6,78 $ (au-dessus de 2 $, déjà couvert par la ligne DECISIONS du 2026-12-11 sur la taille des lots).
 - 2026-12-11 07:05 : TRI-COULOIRS-2 fini 8bce2cf4a et entré (docs seuls) : 249 cochées, 43 en attente, 31 restantes ; lots suivants S1-S4 dans FILE-COULOIRS. ENREG-ARABE-1 ouvert (S3, eq/lot-enreg-arabe-1). S1 et S2 attendent RESTES-1 (mêmes fichiers).
 - 2026-12-11 06:55 : coûts paquet 13 : BIBLIO-2 4,14 $, SYNTH-6 10,35 $, MIXEUR-1 8,03 $. Paquet 14 (MORCEAU-7, RYTHME-3, COQUILLE-5) en pré-vol.
 - 2026-12-11 06:50 : paquet 13 entré (CI 1129 verte sur d1a6f7144 : BIBLIO-2, SYNTH-6, MIXEUR-1) ; sessions archivées.

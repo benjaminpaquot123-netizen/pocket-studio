@@ -162,8 +162,22 @@ fun whatPlaysGroups(p: Project, scene: Int?, strips: List<StripInfo>, onlyCh: In
             Where.Lane(i), false, "act_lane_$i", elsewhere = true,
         )
     }.groupBy({ it.first }, { it.second })
-    val anySolo = channels.any { it.solo }
-    fun silent(ch: Int): Boolean = channels.getOrNull(ch)?.let { it.mute || (anySolo && !it.solo) } ?: false
+    // The engine's rule (Mixer.cpp updateTargets): a pad is heard through the drums' strip, a
+    // soloed pad keeps the drums' strip on; the master and the buses are never « muted » here.
+    val anyPadSolo = channels.indices.any { Mixer.isPad(it) && channels[it].solo }
+    val anySolo = anyPadSolo || channels.indices.any { !Mixer.isPad(it) && it != Mixer.MASTER && channels[it].solo }
+    val drums = channels.getOrNull(0)
+    fun silent(ch: Int): Boolean {
+        if (ch == Mixer.MASTER || ch < 0) return false
+        val s = channels.getOrNull(ch) ?: return false
+        if (s.mute) return true
+        return when {
+            Mixer.isPad(ch) -> drums?.mute == true ||
+                !(if (anyPadSolo) s.solo || drums?.solo == true else !anySolo || drums?.solo == true)
+            ch == 0 -> anySolo && !s.solo && !anyPadSolo
+            else -> anySolo && !s.solo
+        }
+    }
     val byCh = acts.groupBy { it.ch }
     return (byCh.keys + elsewhere.keys).distinct().mapNotNull { ch ->
         val list = byCh[ch].orEmpty()

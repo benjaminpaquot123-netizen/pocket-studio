@@ -756,11 +756,13 @@ internal fun ExportCard(
                     if (midiFile != null || export.error != null) { kotlinx.coroutines.delay(60); midiSeen.bringIntoView() }
                 }
                 Column(Modifier.bringIntoViewRequester(midiSeen), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    if (midiFile != null) {
-                        exportSavedLines(export).forEach {
-                            Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Acid, modifier = Modifier.testTag("export_midi_done"))
-                        }
-                    } else export.error?.let { Text(it, color = Neon.RedText, style = MaterialTheme.typography.bodySmall) }
+                    // A failed export says so first (an older success must not hide it).
+                    export.error?.let { Text(it, color = Neon.RedText, style = MaterialTheme.typography.bodySmall) }
+                        ?: if (midiFile != null) {
+                            exportSavedLines(export).forEach {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Acid, modifier = Modifier.testTag("export_midi_done"))
+                            }
+                        } else Unit
                 }
             }
         }

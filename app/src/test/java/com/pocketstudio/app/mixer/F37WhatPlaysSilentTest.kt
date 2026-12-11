@@ -18,6 +18,9 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import com.pocketstudio.model.Mixer
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -49,5 +52,23 @@ class F37WhatPlaysSilentTest {
         compose.onNodeWithTag("what_plays_muted_$ch").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("act_lane_$index").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(tr("Joue seulement dans : %s.", Scene.NAMES[3]), substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    /** The engine's solo rule: a soloed pad keeps the drums heard; the master is never « muted ». */
+    @Test
+    fun aSoloedPadLeavesTheDrumsAndTheMasterHeard() {
+        val base = WhatPlaysTest.wizard("jump_up")
+        val pad = Mixer.padChannel(0)
+        val channels = base.mixer.channels.mapIndexed { i, c -> if (i == pad) c.copy(solo = true) else c }
+        val p = base.copy(mixer = base.mixer.copy(channels = channels))
+        val groups = whatPlaysGroups(p, 0, mixerStrips(p))
+        assertTrue(groups.any { it.ch == 0 })
+        assertFalse(groups.single { it.ch == 0 }.muted)
+        groups.firstOrNull { it.ch == Mixer.MASTER }?.let { assertFalse(it.muted) }
+        // In part 3, where it plays, the curve is not listed as playing elsewhere.
+        val lane = AutomationLane(AutoTarget(AutoTarget.VOLUME, 0), mode = AutomationLane.PER_SCENE,
+            sceneValues = mapOf(3 to List(16) { it / 15f }))
+        val q = base.copy(automation = base.automation + lane)
+        assertTrue(whatPlaysGroups(q, 3, mixerStrips(q)).flatMap { it.rows }.none { it.elsewhere })
     }
 }

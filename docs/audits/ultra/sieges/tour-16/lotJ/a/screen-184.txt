@@ -1,0 +1,36 @@
+Écran 184 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 150  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » [désactivé] @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+titre « LE MORCEAU » @ 154,279
+bouton « ? » @ 245,279
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » [coupé] @ 294,335
+texte « Construis tes parties Chapitre 8/14 · Étape 5/8 · 2/2 · Pro » @ 207,405
+icône (liste) « Chapitres » @ 444,405
+icône ⌄ @ 531,405
+image (coupe) @ 57,549
+texte « Bravo, c'est réussi ! » @ 192,495
+texte « Partie « Montée » créée (copie du Groove) : sans Kick, Rumble, Charley ouvert, Rim, Cymbale, Mélodie. Dedans : Clap, Charley, Accords. Son pad « Clap » accélère mesure après mesure. » @ 319,564
+icône ← « Précédent » @ 60,975
+bouton ▶ «  Écouter ton résultat » @ 181,975
+bouton ▶ «  Écouter l'exemple » @ 337,975
+bouton → « Étape suivante  » @ 493,975
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 150 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

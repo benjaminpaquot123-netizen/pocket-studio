@@ -1,0 +1,53 @@
+Écran 29 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 150  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Voix Micro » @ 215,183
+onglet « Remix Séparer » @ 345,183
+bouton + «  Piste » @ 493,183
+image → @ 577,184
+bouton « Kick FX » @ 84,282
+bouton « Kick 2 » @ 224,282
+bouton « Caisse » @ 364,282
+bouton « Rumble FX » @ 504,282
+bouton « Clap » @ 84,372
+bouton « Charley G 30 » @ 224,372
+bouton « Charley ouvert D 30 » @ 364,372
+bouton « Tom grave » @ 504,372
+bouton « Tom médium D 45 » @ 84,462
+bouton « Tom aigu » @ 224,462
+bouton « Rim FX D 50 » @ 364,462
+bouton « Cowbell » @ 504,462
+bouton « Cymbale D 40 » @ 84,552
+bouton « Shaker G 50 » @ 224,552
+bouton « Conga » @ 364,552
+bouton « Zap » @ 504,552
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. G 30, D 45 : le son du pad est placé à gauche ou à droite. FX : le pad a ses propres effets. » @ 423,681
+bouton « Kit : Hard techno » ▾ @ 141,681
+bouton ● «  Enregistrer mes pads » [coupé] @ 202,802
+icône (chronomètre) «  1 » [coupé] @ 442,802
+icône (horloge et flèche) [désactivé, coupé] @ 534,805
+icône (liste) « Chapitres » @ 444,879
+texte « Le tempo et la tonalité Chapitre 1/14 · Fait · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône (coupe) « Bravo, chapitre fini ! » @ 176,978
+icône « Chapitre suivant » → @ 449,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 150 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,47 @@
+Écran 106 (588x1278)
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+bouton « 1. Distortion » [coupé] @ 150,158
+icône ⏻ [coupé] @ 312,161
+icône ⌃ [désactivé, coupé] @ 384,161
+icône ⌄ [coupé] @ 456,161
+icône ✕ [coupé] @ 528,161
+bouton « 2. Multiband OTT » @ 294,217
+icône ⏻ @ 312,289
+icône ⌃ @ 384,289
+icône ⌄ @ 456,289
+icône ✕ @ 528,289
+bouton « 3. Parametric EQ » @ 294,367
+icône ⏻ @ 312,439
+icône ⌃ @ 384,439
+icône ⌄ [désactivé] @ 456,439
+icône ✕ @ 528,439
+bouton + «   Add an effect » @ 294,517
+texte « Ready-made vibes » @ 120,590
+bouton « ? » @ 237,589
+bouton « For: Bass » [sélectionné] @ 96,659
+bouton ★ « Favourites » @ 268,659
+bouton « Ambience » @ 444,659
+bouton « Colour » [coupé] @ 547,659
+bouton « Acid » @ 134,743
+bouton « Techno » @ 254,743
+bouton « DnB » @ 372,743
+bouton « Dubstep » @ 494,743
+texte « Style: » @ 50,743
+bouton « Fat bass » @ 91,827
+bouton « Growl » @ 223,827
+bouton « Dubstep wob » @ 379,827
+bouton « DnB reese » @ 100,899
+bouton « EDM pump » @ 266,899
+bouton « Pump » @ 410,899
+bouton « Crunchy » @ 92,971
+bouton « Distortion » @ 244,971
+bouton « No effect » @ 400,971
+texte « Tap a vibe to try it: you can always go back with Undo. » @ 294,1046
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 294,1112
+bouton « ? » @ 221,1172
+texte « XY pad, up-down: » @ 107,1172
+bouton « Space » [sélectionné] @ 80,1242
+bouton « Dirt » @ 189,1242
+bouton « Motion » @ 301,1242

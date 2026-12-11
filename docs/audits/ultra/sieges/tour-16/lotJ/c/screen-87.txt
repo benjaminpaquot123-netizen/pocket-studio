@@ -1,0 +1,56 @@
+Écran 87 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Vocals Microphone » [coupé] @ 80,186
+onglet « Remix Split » @ 207,186
+bouton « Bass Wobble » ⋮ @ 352,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A » @ 55,249
+bouton « Chords » @ 104,321
+bouton « Ghost bass » @ 252,321
+texte « In time 50% » @ 418,321
+texte « 100% » [coupé] @ 523,321
+bouton « Bass · bar 1/8 2 more dotted notes, further on → Tap here » @ 294,402
+texte « bar » @ 69,459
+bouton « 1 » @ 321,471
+dessin « F3 » [coupé] @ 69,511
+dessin « E3 » @ 69,529
+dessin « E♭3 » @ 69,552
+dessin « D3 » @ 69,575
+dessin « D♭3 » @ 69,598
+texte « C3 » @ 69,621
+dessin « B2 » @ 69,644
+dessin « B♭2 » @ 69,667
+dessin « A2 » @ 69,690
+dessin « A♭2 » @ 69,713
+dessin « G2 » @ 69,736
+dessin « G♭2 » @ 69,759
+dessin « F2 » @ 69,782
+dessin « E2 » @ 69,805
+dessin « E♭2 » [coupé] @ 69,824
+dessin « Note grid: 3 notes » [coupé] @ 321,667
+icône (liste) « Chapters » @ 447,879
+texte « The bass Chapter 5/17 · Step 2/2 · 2/2 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Example skipped without listening. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

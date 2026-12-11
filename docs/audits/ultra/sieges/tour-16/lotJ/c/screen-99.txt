@@ -1,0 +1,55 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « ? » @ 148,195
+icône (étincelles) «  Pad effects » @ 465,196
+texte « Volumes » @ 81,196
+texte « Slide a fader for the volume; tap a track's name for its effects and curves. » @ 294,250
+texte « Drums » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 57,418
+bouton (casque) [état « off »] @ 111,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0.0 » @ 84,740
+icône (étincelles) « 3 » @ 84,778
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 177,418
+bouton (casque) [état « off »] @ 231,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0.0 » @ 204,740
+texte « Bass » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 297,418
+bouton (casque) [état « off »] @ 351,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0.0 » @ 324,740
+icône (étincelles) « 3 » @ 324,778
+texte « Sub » @ 444,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 417,418
+bouton (casque) [état « off »] @ 471,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 444,509] @ 444,589
+texte « +0.0 » @ 444,740
+texte « Remix » [coupé] @ 517,335
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 517,418
+bouton › @ 546,544
+icône (liste) « Chapters » @ 447,879
+texte « The bass sound Chapter 6/17 · Step 3/3 · Pro » @ 210,879
+icône ⌃ @ 531,879
+icône « Your turn: in Mix, put the “Pump” effect on the Sub track, then on the Bass track: they duck at each kick (sidechain). It's mostly the Sub that fights the kick in the low end. Read » ⌃ @ 294,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

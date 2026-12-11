@@ -1,0 +1,63 @@
+Écran 6 (588x1278)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Partie : A » ▾ @ 82,180
+bouton « Kick » @ 84,276
+bouton « Kick 2 » @ 224,276
+bouton « Caisse » @ 364,276
+bouton « Caisse 2 » @ 504,276
+bouton « Clap » @ 84,366
+bouton « Charley » @ 224,366
+bouton « Charley ouvert » @ 364,366
+bouton « Tom grave » @ 504,366
+bouton « Tom médium » @ 84,456
+bouton « Tom aigu » @ 224,456
+bouton « Rim » @ 364,456
+bouton « Cowbell » @ 504,456
+bouton « Cymbale » @ 84,546
+bouton « Shaker » @ 224,546
+bouton « Conga » @ 364,546
+bouton « Zap » @ 504,546
+bouton « Kit : Classique » ▾ @ 130,635
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 412,634
+bouton ● «  Enregistrer mes pads » @ 202,723
+icône (chronomètre) «  1 » @ 442,723
+icône (horloge et flèche) [désactivé] @ 534,723
+titre « PAS : KICK » @ 143,830
+bouton « ? » @ 222,830
+bouton « Tous les pads » @ 450,831
+bouton « 1 » [état « coup, force 100 % »] @ 70,914
+bouton [état « vide »] @ 133,914
+bouton [état « vide »] @ 197,915
+bouton [état « vide »] @ 261,915
+bouton « 2 » [état « coup, force 100 % »] @ 325,915
+bouton [état « vide »] @ 389,915
+bouton [état « vide »] @ 453,915
+bouton [état « vide »] @ 517,915
+bouton « 3 » [état « coup, force 100 % »] @ 70,992
+bouton [état « vide »] @ 133,992
+bouton [état « vide »] @ 197,992
+bouton [état « vide »] @ 261,992
+bouton « 4 » [état « coup, force 100 % »] @ 325,992
+bouton [état « vide »] @ 389,992
+bouton [état « vide »] @ 453,992
+bouton [état « vide »] @ 517,992
+icône ↶ « Annuler » [désactivé] @ 52,1062
+image ↷ @ 139,1052
+bouton ▶ « le morceau » @ 235,1062
+texte « 120 Tempo » @ 337,1062
+icône ⋮ « Plus » @ 431,1062
+icône (boussole) « Guide 23 % » [état « replié »] @ 527,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,64 @@
+Écran 140 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Bass Synth » [coupé] @ 26,186
+bouton « Sub Pure » @ 86,186
+bouton « Chords Pad » @ 200,186
+bouton « Melody FM bell » ⋮ @ 349,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A · Groove » @ 102,249
+dessin « E♭6 » [coupé] @ 69,285
+dessin « D6 » @ 69,305
+dessin « D♭6 » [coupé] @ 69,326
+dessin « Note grid: 12 notes » [coupé] @ 321,306
+texte « Understanding parts Chapter 10/17 · Step 5/7 · Pro » @ 210,384
+icône (liste) « Chapters » @ 447,384
+icône ⌄ @ 531,384
+texte « Listen to the Break: the drums stop, the pad and the bell come back. » @ 294,483
+texte « Energy » @ 55,540
+texte « Intro » @ 58,633
+texte « 16 » @ 58,657
+texte « Build-up » @ 147,633
+texte « 8 » @ 147,657
+texte « Drop » @ 273,633
+texte « 32 » @ 274,657
+texte « Break » @ 386,633
+texte « 8 » @ 386,657
+texte « Build-up » @ 471,633
+texte « 8 » @ 471,657
+texte « Drop 2 » @ 97,702
+texte « 32 » @ 97,726
+texte « End » @ 199,702
+texte « 8 » @ 199,726
+texte « Each number: the part's length in bars. » @ 197,763
+texte «  Intro » @ 60,763
+texte «  Build-up » @ 157,763
+texte «  Drop » @ 255,763
+texte «  Break » @ 342,763
+texte «  Drop 2 » @ 437,763
+texte «  End » @ 522,763
+texte « ▸ Why? » @ 294,801
+bouton ■ «  Stop listening » @ 294,894
+icône ← «  Previous » @ 101,978
+icône « Next  » → @ 508,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

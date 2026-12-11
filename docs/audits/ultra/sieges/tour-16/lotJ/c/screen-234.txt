@@ -1,0 +1,49 @@
+Écran 234 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+icône « Build-up bar 17/112 » ▾ @ 227,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Filter Cutoff » [coupé] @ 114,154
+texte « Clear » [coupé] @ 404,155
+icône (poubelle) [coupé] @ 498,152
+texte « Opens (bright) or closes (muffled) the sound: the filter sweep. » @ 402,215
+bouton (curseurs) «  Show the setting » @ 192,301
+bouton « Loop » @ 104,382
+bouton « Per part » @ 229,382
+bouton « Song » [sélectionné] @ 354,382
+bouton « 1 point per bar » [sélectionné] @ 151,463
+bouton « 1 point per beat (¼ bar) » @ 195,544
+texte « One value per bar over the whole song (112 bars); it glides from point to point. » @ 294,616
+bouton (pinceau) « Draw » [sélectionné] @ 117,688
+bouton (courbe) « Line » @ 248,688
+bouton (carré en pointillé) « Zone » @ 379,688
+texte « Smooth » @ 112,766
+icône (loupe −) @ 216,766
+icône (loupe +) @ 316,766
+texte « ×2 » @ 266,766
+icône ← [désactivé, coupé] @ 90,822
+icône → [coupé] @ 288,822
+icône (liste) « Chapters » @ 447,879
+texte « Effects Chapter 14/17 · Step 3/3 · Pro » @ 210,879
+icône ⌃ @ 531,879
+texte « Your turn: automate the filter “Cutoff” of the “Chords” track on the Build-up: “Automate a setting”, “Chords”, “Filter (sweep)”, then “Song”, and draw a curve rising from the start to the end of the Build-up. » @ 294,978
+icône (doigt qui touche) «  I'll do it » @ 494,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

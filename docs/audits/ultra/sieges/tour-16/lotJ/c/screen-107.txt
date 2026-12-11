@@ -1,0 +1,40 @@
+Écran 107 (588x1278)
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+bouton « 1. Distortion » [coupé] @ 150,158
+icône ⏻ [coupé] @ 312,161
+icône ⌃ [désactivé, coupé] @ 384,161
+icône ⌄ [coupé] @ 456,161
+icône ✕ [coupé] @ 528,161
+bouton « 2. Multiband OTT » @ 294,217
+icône ⏻ @ 312,289
+icône ⌃ @ 384,289
+icône ⌄ @ 456,289
+icône ✕ @ 528,289
+bouton « 3. Parametric EQ » @ 294,367
+icône ⏻ @ 312,439
+icône ⌃ @ 384,439
+icône ⌄ [désactivé] @ 456,439
+icône ✕ @ 528,439
+bouton ✕ «   Close the effects list » @ 294,517
+texte « Tap the effects you want: they are added one after another, in order. » @ 294,586
+texte « Distortion & colour » @ 120,637
+bouton + « Equaliser » @ 109,697
+bouton + « Saturation » @ 293,697
+bouton + « Bitcrusher » @ 114,772
+bouton + « Parametric EQ » @ 322,772
+bouton + « Old vinyl » @ 105,847
+bouton + « Walkie-talkie » @ 300,847
+bouton + « Distortion » @ 111,922
+bouton + « Audible bass » @ 311,922
+texte « Filters & movement » @ 122,982
+bouton + « Chorus » @ 98,1042
+bouton + « Filter » @ 243,1042
+bouton + « Flanger » @ 390,1042
+bouton + « Phaser » @ 96,1117
+bouton + « Tremolo » @ 257,1117
+bouton + « Wah-wah » @ 431,1117
+bouton + « Auto-pan » @ 109,1192
+bouton + « Wobble » @ 279,1192
+texte « Space » @ 56,1252

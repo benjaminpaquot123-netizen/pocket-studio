@@ -1,0 +1,43 @@
+Écran 109 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 179,48
+texte « Well done, you did it! » @ 314,48
+— dessous —
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+icône ⏻ @ 312,189
+icône ⌃ @ 384,189
+icône ⌄ [désactivé] @ 456,189
+icône ✕ @ 528,189
+bouton « 4. Pump » [sélectionné] @ 150,189
+texte « Depth » @ 269,246
+texte « 70% » @ 539,246
+curseur [état « 70% », à 70 %, poignée @ 399,297] @ 294,297
+texte « Release » @ 254,348
+texte « 135 ms » @ 524,348
+curseur [état « 135 ms », à 40 %, poignée @ 241,399] @ 294,399
+texte « Trigger » @ 271,450
+texte « Kick » @ 541,450
+curseur [état « Kick », à 0 %, poignée @ 30,501] @ 294,501
+texte « Reacts to » @ 220,552
+texte « The grid's hits » @ 490,552
+curseur [état « The grid's hits », à 0 %, poignée @ 30,603] @ 294,603
+bouton ✕ «   Close the effects list » @ 294,681
+texte « Tap the effects you want: they are added one after another, in order. » @ 294,750
+texte « Distortion & colour » @ 120,801
+bouton + « Equaliser » @ 109,861
+bouton + « Saturation » @ 293,861
+bouton + « Bitcrusher » @ 114,936
+bouton + « Parametric EQ » @ 322,936
+bouton + « Old vinyl » @ 105,1011
+bouton + « Walkie-talkie » @ 300,1011
+bouton + « Distortion » @ 111,1086
+bouton + « Audible bass » @ 311,1086
+texte « Filters & movement » @ 122,1146
+bouton + « Chorus » @ 98,1206
+bouton + « Filter » @ 243,1206
+bouton + « Flanger » @ 390,1206
+bouton + « Phaser » [coupé] @ 96,1267
+bouton + « Tremolo » [coupé] @ 257,1267
+bouton + « Wah-wah » [coupé] @ 431,1267

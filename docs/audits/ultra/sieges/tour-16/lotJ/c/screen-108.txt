@@ -1,0 +1,37 @@
+Écran 108 (588x1278)
+dessin @ 294,36
+texte « Bass » @ 255,108
+texte « Close » @ 516,108
+bouton + « Bitcrusher » @ 114,184
+bouton + « Parametric EQ » @ 322,184
+bouton + « Old vinyl » @ 105,259
+bouton + « Walkie-talkie » @ 300,259
+bouton + « Distortion » @ 111,334
+bouton + « Audible bass » @ 311,334
+texte « Filters & movement » @ 122,394
+bouton + « Chorus » @ 98,454
+bouton + « Filter » @ 243,454
+bouton + « Flanger » @ 390,454
+bouton + « Phaser » @ 96,529
+bouton + « Tremolo » @ 257,529
+bouton + « Wah-wah » @ 431,529
+bouton + « Auto-pan » @ 109,604
+bouton + « Wobble » @ 279,604
+texte « Space » @ 56,664
+bouton + « Widener » @ 103,724
+bouton + « Echo » @ 254,724
+bouton + « Ping-pong echo » @ 445,724
+bouton + « Reverb » @ 96,799
+texte « Dynamics » @ 76,859
+bouton + « Compressor » @ 123,919
+bouton + « Pump » @ 298,919
+bouton + « Noise gate » @ 465,919
+bouton + « Multiband OTT » @ 137,994
+bouton + « Soft clipper » @ 354,994
+texte « Creative » @ 67,1054
+bouton + « Robot » @ 91,1114
+bouton + « Chopper » @ 247,1114
+bouton + « Frequency shifter » @ 150,1189
+bouton + « Tape stop » @ 372,1189
+bouton « ? » [coupé] @ 237,1259
+texte « Ready-made vibes » @ 120,1262

@@ -1,0 +1,40 @@
+Écran 100 (588x1278)
+dessin @ 294,36
+texte « Sub » @ 255,108
+texte « Close » @ 516,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 253,258
+texte « +0.0 dB » @ 523,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  What's playing » @ 156,559
+bouton (courbe) «  Curves » @ 432,559
+texte « Effects » @ 59,625
+texte « Effects in place: 0 of 8 » @ 138,670
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 254,704
+bouton + «   Add an effect » @ 294,760
+texte « Ready-made vibes » @ 120,833
+bouton « ? » @ 237,832
+bouton « For: Sub » [sélectionné] @ 91,902
+bouton ★ « Favourites » @ 258,902
+bouton « Ambience » @ 434,902
+bouton « Colour » [coupé] @ 542,902
+bouton « Acid » @ 134,986
+bouton « Techno » @ 254,986
+bouton « DnB » @ 372,986
+bouton « Dubstep » @ 494,986
+texte « Style: » @ 50,986
+bouton « Fat bass » @ 91,1070
+bouton « Growl » @ 223,1070
+bouton « Dubstep wob » @ 379,1070
+bouton « DnB reese » @ 100,1142
+bouton « EDM pump » @ 266,1142
+bouton « Pump » @ 410,1142
+bouton « Crunchy » @ 92,1214
+bouton « Distortion » @ 244,1214
+bouton « No effect » [sélectionné] @ 400,1214
+texte « The sound as it is: no more effects, macros at rest. » [coupé] @ 294,1270

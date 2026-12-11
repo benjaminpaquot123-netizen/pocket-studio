@@ -1,0 +1,45 @@
+Écran 231 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 150  BPM » @ 73,114
+icône « Drop mes. 33/128 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Pour : Mélodie » [coupé] @ 123,153
+bouton « Sur 2 mesures. » [coupé, sélectionné] @ 304,158
+bouton « Sur toute la partie · 8 mes. » @ 212,230
+texte « La même courbe à chaque tour de boucle (32 pas). » @ 288,288
+bouton (pinceau) « Dessiner » [sélectionné] @ 136,347
+bouton (courbe) « Ligne » @ 293,347
+texte « Lisser » @ 417,347
+icône (loupe −) [désactivé] @ 90,425
+icône (loupe +) @ 190,425
+texte « ×1 » @ 140,425
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » @ 294,524
+texte « 18,0 kHz » @ 94,598
+texte « 849 Hz » @ 97,688
+texte « 40 Hz » @ 103,779
+texte « mesure » [coupé] @ 93,824
+texte « 1 » [coupé] @ 145,823
+texte « 2 » [coupé] @ 345,823
+icône (liste) « Chapitres » @ 444,879
+texte « Les effets Chapitre 11/14 · Étape 2/2 · 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : automatise la « Coupure » de la piste « Mélodie » sur le Drop : une courbe qui monte jusqu'au milieu puis redescend. Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 150 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

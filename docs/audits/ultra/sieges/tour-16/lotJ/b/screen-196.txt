@@ -1,0 +1,56 @@
+Écran 196 (588x1278)
+icône (dossier ouvert) ✓ « मेरा प्रोजेक्ट 1 सेव हो गया » @ 186,42
+texte « प्रो » @ 399,42
+icône ● @ 471,42
+bouton ▶ « यह पार्ट » @ 543,42
+bouton « 140  BPM » @ 73,126
+icône « मुखड़ा बार 5/120 » ▾ @ 218,126
+bouton (flèches en boucle) [état « ऑफ़ »] @ 462,126
+bouton « ? » @ 543,126
+image (courbe) @ 0,0
+texte « आवाज़ » @ 66,220
+bouton « ? » @ 117,219
+icône (étincelles) «  पैड इफ़ेक्ट्स » @ 474,220
+texte « आवाज़ के लिए फ़ेडर स्लाइड करो; इफ़ेक्ट्स और कर्व्स के लिए ट्रैक के नाम पर टैप करो। » @ 294,274
+texte « ड्रम्स » @ 84,359
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 57,442
+bouton (casque) [état « ऑफ़ »] @ 111,442
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 96,493] @ 84,493
+texte « Acid 303 » @ 204,359
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 177,442
+bouton (casque) [état « ऑफ़ »] @ 231,442
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 216,493] @ 204,493
+texte « 808 » @ 324,359
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 297,442
+bouton (casque) [état « ऑफ़ »] @ 351,442
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 336,493] @ 324,493
+texte « कॉर्ड्स » @ 444,359
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 417,442
+bouton (casque) [état « ऑफ़ »] @ 471,442
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 456,493] @ 444,493
+texte « मेलोडी » [coupé] @ 517,359
+bouton (haut-parleur et ondes) [coupé, allumé, état « ऑन »] @ 517,442
+icône (liste) « अध्याय » @ 459,554
+texte « इफ़ेक्ट्स अध्याय 13/16 · स्टेप 1/2 · प्रो » @ 222,554
+icône ⌄ @ 531,554
+texte « तुम्हारी बारी: मिक्स में “कॉर्ड्स” ट्रैक का नाम दबाओ, फिर “Reverb और Echo” में “Reverb सेंड” बढ़ाओ। “Clap” पैड के चैनल पर भी यही करो। » @ 294,671
+texte « ▸ क्यों? » @ 294,749
+bouton (doigt qui touche) «   मैं करूँगा » @ 294,813
+bouton ▶ «  उदाहरण सुनो » @ 154,897
+bouton (œil) «  मुझे दिखाओ » @ 433,897
+icône ← «  पिछला » @ 84,978
+icône « अगला  » → @ 505,978
+icône ↶ « पूर्ववत करो » @ 72,1062
+icône ↷ « फिर से करो » [désactivé] @ 180,1062
+bouton ▶ « गाना » @ 288,1062
+texte « 140 टेम्पो » @ 402,1062
+icône (trois points reliés) « शेयर करो » @ 516,1062
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » @ 174,1158
+onglet (curseurs) « मिक्स » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

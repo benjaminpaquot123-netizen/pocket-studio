@@ -1,0 +1,35 @@
+Écran 154 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 185,48
+texte « Bravo, c'est réussi ! » @ 314,48
+— dessous —
+texte « Effets · Mélodie » @ 184,60
+texte « Effets en place : 1 sur 8 » @ 169,123
+bouton « 1. Distorsion » [sélectionné] @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ [désactivé] @ 429,252
+icône ✕ @ 501,252
+texte « Pousse le son dans le rouge : chaud (overdrive), baveux (fuzz), tranchant (écrêtage) ou métallique (repliement). » @ 294,334
+texte « Drive » @ 266,390
+texte « 45 % » @ 509,390
+curseur [état « 45 % », à 45 %, poignée @ 271,441] @ 294,441
+texte « Tonalité » @ 254,492
+texte « 5,2 kHz » @ 497,492
+curseur [état « 5,2 kHz », à 60 %, poignée @ 338,543] @ 294,543
+texte « Type » @ 245,594
+texte « Overdrive » @ 488,594
+curseur [état « Overdrive », à 0 %, poignée @ 72,645] @ 294,645
+texte « Mélange » @ 259,696
+texte « 100 % » @ 502,696
+curseur [état « 100 % », à 100 %, poignée @ 516,747] @ 294,747
+bouton ✕ «   Fermer la liste des effets » @ 294,825
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,894
+texte « Distorsion & couleur » @ 156,945
+bouton + « Égaliseur » @ 136,1005
+bouton + « Saturation » @ 320,1005
+bouton + « Bitcrusher » @ 141,1080
+bouton + « EQ paramétrique » @ 362,1080
+bouton + « Vieux vinyle » [coupé] @ 150,1132
+bouton + « Talkie-walkie » [coupé] @ 365,1132
+texte « Fermer » @ 482,1206

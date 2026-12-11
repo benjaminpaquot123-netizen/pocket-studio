@@ -1,0 +1,5 @@
+Écran 128 (588x1278)
+texte « Part to edit » @ 261,111
+icône ✓ « A » @ 308,168
+icône + « New empty part » @ 308,242
+icône (crayon) « Rename » @ 308,314

@@ -1,0 +1,1207 @@
+#0 SIEGE lang=hi device=phone font=100 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.3 simule_s=2.4 jvm_s=22.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 6ce41afee9 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 501 1164
+#1 DOIGT scroll_hint « ↓ 4 और »
+#2 ROUTE launch | MODE pro | EMPREINTE 4ccbf8e931 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1100 294 500
+#2 DOIGT launch_challenges « चुनौतियाँ: एक रिदम सुनो, पैड पर दोहराओ,  »
+#3 ROUTE launch | MODE pro | EMPREINTE 76a7ba4e26 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1007
+#3 DOIGT launch_learn « मैं सीख रहा हूँ »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 6a9cfd1b78 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1038
+#4 DOIGT mode_card_pro « प्रो »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE bbe942ee6c | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 294 1150 294 300
+#5 DOIGT tuto_style_house « House »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 79b763ff31 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 294 1150 294 300
+#6 DOIGT tuto_style_dubstep « Dubstep »
+#7 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE a396959673 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 294 1150 294 300
+#7 DOIGT tuto_style_liquid_dnb « Liquid DnB »
+#8 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE d7833280f0 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 294 739
+#8 DOIGT tuto_style_trap « Trap »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE dee27cf3c6 | project=p-81c9fbcc tuto=trap/Pro active=true step=ref done=0 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « ▸ क्यों? » 364 x 21 dp (touch 364 x 48)
+#9 > touche 294 894
+#9 DOIGT tuto_listen «  उदाहरण सुनो »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 64e44e6501 | project=p-81c9fbcc tuto=trap/Pro active=true step=ref done=0 chapters=- playing=false
+#10 SON Son : l'exemple du tuto joue (encore 7 s).
+#10 > attends 8
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE e3047cfbbc | project=p-81c9fbcc tuto=trap/Pro active=true step=ref done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 505 978
+#11 DOIGT tuto_next « अगला  »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE ad2b6b343c | project=p-81c9fbcc tuto=trap/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 73 126
+#12 DOIGT top_tempo « टेम्पो: 120 BPM »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE bb295c0f37 | project=p-81c9fbcc tuto=trap/Pro active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « टेम्पो » over the touchable « पैनल बंद करें » (39 x 31 dp)
+#13 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (7 x 15 dp)
+#13 LAYOUT OVERLAP « बंद करो » over the touchable « पैनल बंद करें » (41 x 20 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « पैनल बंद करें » (86 x 53 dp)
+#13 LAYOUT OVERLAP «  BPM » over the touchable « पैनल बंद करें » (39 x 24 dp)
+#13 LAYOUT OVERLAP « 40 और 300 के बीच » over the touchable « पैनल बंद करें » (111 x 20 dp)
+#13 LAYOUT OVERLAP « 70 » over the touchable « पैनल बंद करें » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 90 » over the touchable « पैनल बंद करें » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 140 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 174 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#13 LAYOUT OVERLAP « ½ » over the touchable « पैनल बंद करें » (14 x 24 dp)
+#13 LAYOUT OVERLAP « ×2 » over the touchable « पैनल बंद करें » (21 x 24 dp)
+#13 LAYOUT OVERLAP « 1 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 2 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 3 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 4 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 5 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 6 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 7 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 8 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 9 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 0 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#13 LAYOUT OVERLAP « OK » over the touchable « पैनल बंद करें » (33 x 27 dp)
+#13 LAYOUT OVERLAP « बीट पर टैप करो » over the touchable « पैनल बंद करें » (97 x 24 dp)
+#13 LAYOUT OVERLAP « हर बीट पर यहाँ टैप करो: टेम्पो साथ चलेगा। » over the touchable « पैनल बंद करें » (196 x 18 dp)
+#13 > touche 355 678
+#13 DOIGT tempo_preset_140 « 140 »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE 7c4adaaa7c | project=p-81c9fbcc tuto=trap/Pro active=true step=tempo done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 > touche 419 978
+#14 DOIGT tuto_next_big « अगला स्टेप  »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 34544f88e3 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 294 811
+#15 DOIGT tuto_do « मैं करूँगा »
+#16 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE a193d97c0b | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « गाने की स्केल » over the touchable « पैनल बंद करें » (112 x 31 dp)
+#16 LAYOUT OVERLAP « गाने की key: कोई नहीं » over the touchable « पैनल बंद करें » (116 x 20 dp)
+#16 LAYOUT OVERLAP « स्केल » over the touchable « पैनल बंद करें » (28 x 20 dp)
+#16 LAYOUT OVERLAP « मेजर » over the touchable « पैनल बंद करें » (28 x 24 dp)
+#16 LAYOUT OVERLAP « माइनर » over the touchable « पैनल बंद करें » (36 x 24 dp)
+#16 LAYOUT OVERLAP « Dorian » over the touchable « पैनल बंद करें » (49 x 24 dp)
+#16 LAYOUT OVERLAP « माइनर पेंटा » over the touchable « पैनल बंद करें » (62 x 24 dp)
+#16 LAYOUT OVERLAP « मेजर पेंटा » over the touchable « पैनल बंद करें » (54 x 24 dp)
+#16 LAYOUT OVERLAP « Blues » over the touchable « पैनल बंद करें » (42 x 24 dp)
+#16 LAYOUT OVERLAP « Phrygian » over the touchable « पैनल बंद करें » (66 x 24 dp)
+#16 LAYOUT OVERLAP « हार्मोनिक माइनर » over the touchable « पैनल बंद करें » (91 x 24 dp)
+#16 LAYOUT OVERLAP « Key » over the touchable « पैनल बंद करें » (25 x 20 dp)
+#16 LAYOUT OVERLAP « C » over the touchable « पैनल बंद करें » (12 x 24 dp)
+#16 LAYOUT OVERLAP « C♯ » over the touchable « पैनल बंद करें » (21 x 24 dp)
+#16 LAYOUT OVERLAP « D » over the touchable « पैनल बंद करें » (11 x 24 dp)
+#16 LAYOUT OVERLAP « E♭ » over the touchable « पैनल बंद करें » (15 x 24 dp)
+#16 LAYOUT OVERLAP « E » over the touchable « पैनल बंद करें » (9 x 24 dp)
+#16 LAYOUT OVERLAP « F » over the touchable « पैनल बंद करें » (9 x 24 dp)
+#16 LAYOUT OVERLAP « F♯ » over the touchable « पैनल बंद करें » (18 x 24 dp)
+#16 LAYOUT OVERLAP « G » over the touchable « पैनल बंद करें » (12 x 24 dp)
+#16 LAYOUT OVERLAP « A♭ » over the touchable « पैनल बंद करें » (17 x 24 dp)
+#16 LAYOUT OVERLAP « A » over the touchable « पैनल बंद करें » (11 x 24 dp)
+#16 LAYOUT OVERLAP « B♭ » over the touchable « पैनल बंद करें » (16 x 24 dp)
+#16 LAYOUT OVERLAP « B » over the touchable « पैनल बंद करें » (11 x 24 dp)
+#16 LAYOUT OVERLAP « हो गया! गाने का रंग चुन लिया गया। » over the touchable « पैनल बंद करें » (217 x 24 dp)
+#16 LAYOUT OVERLAP « ट्यूटोरियल पर वापस जाओ » over the touchable « पैनल बंद करें » (144 x 20 dp)
+#16 > touche 74 663
+#16 DOIGT tuto_scale_Major « मेजर »
+#17 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 80a56881a7 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « मेजर » over the touchable « पैनल बंद करें » (31 x 24 dp)
+#17 > touche 505 957
+#17 DOIGT tuto_root_5 « F »
+#18 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 6ebc05f722 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « गाने की key: F · मेजर » over the touchable « पैनल बंद करें » (118 x 20 dp)
+#18 > touche 514 456
+#18 DOIGT tuto_key_close « बंद करो »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE 474ab23576 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT CUT « तुम्हारी बारी: key को F माइनर पर सेट करो, स्केल “माइनर”, टॉनिक “F”। इससे 808 F2 पर बजता है, 44 Hz: काँपने लायक गहरा, और इतना ऊँचा कि saturation उसे फ़ोन पर सुनाई दे। “मैं करूँगा” “गाने की स्केल” शीट खोलता है। » ellipsized (« … »)
+#19 > touche 294 978
+#19 DOIGT tuto_folded_text « तुम्हारी बारी: key को F माइनर पर सेट करो »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 34544f88e3 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 294 811
+#20 DOIGT tuto_do « मैं करूँगा »
+#21 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE eacd140912 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 191 663
+#21 DOIGT tuto_scale_Minor « माइनर »
+#22 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 0814e6ea52 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT OVERLAP « माइनर » over the touchable « पैनल बंद करें » (41 x 24 dp)
+#22 > attends 2
+#23 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 0814e6ea52 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=2 chapters=- playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 505 957
+#23 DOIGT tuto_root_5 « F »
+#24 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 1a7711c997 | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=3 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT OVERLAP « गाने की key: F · माइनर » over the touchable « पैनल बंद करें » (125 x 20 dp)
+#24 > touche 514 456
+#24 DOIGT tuto_key_close « बंद करो »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE b36761bebd | project=p-81c9fbcc tuto=trap/Pro active=true step=key done=3 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 477 978
+#25 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE fbfaa23b4c | project=p-81c9fbcc tuto=trap/Pro active=true step=ready done=3 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 294 894
+#26 DOIGT tuto_mark «   समझ गया »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 47fbcc50a8 | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_hear done=4 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 294 894
+#27 DOIGT tuto_listen «  उदाहरण सुनो »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 59611e292e | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_hear done=4 chapters=1 playing=false
+#28 SON Son : l'exemple du tuto joue (encore 3 s).
+#28 > attends 6
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 59a4778dce | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_hear done=5 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 505 978
+#29 DOIGT tuto_next « अगला  »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE b2b75a580b | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « 1 » 3.95:1 (needs 4.5:1, 12 sp)
+#30 > touche 294 813
+#30 DOIGT tuto_do «   मैं करूँगा »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE ba0d4dc4e7 | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « 1 » 2.98:1 (needs 4.5:1, 12 sp)
+#31 > touche 70 413
+#31 DOIGT step_0 « स्टूडियो Kick, स्टेप 1 »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE da7b884083 | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « 1 » 4.22:1 (needs 4.5:1, 12 sp)
+#32 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#32 > touche 517 414
+#32 DOIGT step_7 « स्टूडियो Kick, स्टेप 8 »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 773278d3cc | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 197 493
+#33 DOIGT step_10 « स्टूडियो Kick, स्टेप 11 »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 94cd8d8a8c | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > retour
+#34 RETOUR
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE aaa11ae344 | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CUT «  अपना नतीजा सुनो » wider than its box (by 1.3 dp)
+#35 > retour
+#35 RETOUR
+#36 ROUTE launch | MODE pro | EMPREINTE 749e0e6970 | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 294 299
+#36 DOIGT launch_continue « आगे बढ़ो »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 43c0bc75a9 | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_do done=6 chapters=1 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 493 975
+#37 DOIGT tuto_next_big « अगला स्टेप  »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 4bd952b775 | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_808 done=6 chapters=1 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 294 894
+#38 DOIGT tuto_mark «   समझ गया »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE c91302bdaf | project=p-81c9fbcc tuto=trap/Pro active=true step=kick_808 done=7 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 432 978
+#39 DOIGT tuto_next_big « अगला अध्याय  »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE e3914dbe2d | project=p-81c9fbcc tuto=trap/Pro active=true step=clap_do done=7 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « 3 » 3.40:1 (needs 4.5:1, 12 sp)
+#40 > touche 294 813
+#40 DOIGT tuto_do «   मैं करूँगा »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 77d47d89d7 | project=p-81c9fbcc tuto=trap/Pro active=true step=clap_do done=7 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « 3 » 2.66:1 (needs 4.5:1, 12 sp)
+#41 > touche 70 492
+#41 DOIGT step_8 « Clap, स्टेप 9 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 47c44939a4 | project=p-81c9fbcc tuto=trap/Pro active=true step=clap_do done=8 chapters=1,2,3 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 477 978
+#42 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE c269c11c00 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « 1 » 3.59:1 (needs 4.5:1, 12 sp)
+#43 > touche 294 813
+#43 DOIGT tuto_need «   2 बार पर जाओ »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 4ebd3e77b1 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#44 SON Son : rien ne joue.
+#44 LAYOUT CUT « तुम्हारी बारी: “2 बार पर जाओ”, फिर “Hi-hat” पर डॉटेड खाने (“भरो 1/2” आठवें नोट्स लगाता है)। बार 1: खाना 13 दबाए रखो, “ट्रिपलेट” › “2 खानों में 3”, खाना 15 पर भी यही। बार 2: खाना 10, “रोल” ×3; खाने 13 से 16, हर एक ×2, “↗ ऊपर जाता” (बौछार चढ़ती है)। » ellipsized (« … »)
+#44 LAYOUT CONTRAST « 1 » 3.60:1 (needs 4.5:1, 12 sp)
+#44 > touche 70 566
+#44 DOIGT step_0 « Hi-hat, स्टेप 1 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE a75f085a2a | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 197 567
+#45 DOIGT step_2 « Hi-hat, स्टेप 3 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE cd48cddba0 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « 2 » 3.23:1 (needs 4.5:1, 12 sp)
+#46 > touche 325 567
+#46 DOIGT step_4 « Hi-hat, स्टेप 5 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 0f67e024fc | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 453 567
+#47 DOIGT step_6 « Hi-hat, स्टेप 7 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE f51a685b3c | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « 3 » 3.60:1 (needs 4.5:1, 12 sp)
+#48 > touche 70 645
+#48 DOIGT step_8 « Hi-hat, स्टेप 9 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 930bcdf92b | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 197 646
+#49 DOIGT step_10 « Hi-hat, स्टेप 11 »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE b1b2ddcf4a | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « 4 » 3.23:1 (needs 4.5:1, 12 sp)
+#50 > appui-long 325 646
+#50 DOIGT step_12 « Hi-hat, स्टेप 13 »
+#51 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 57a94a6bca | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 100 685
+#51 DOIGT roll_triplet « 2 खानों में 3 »
+#52 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE d84ed1d5f5 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 534 301
+#52 DOIGT roll_close
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE b29b129121 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 > appui-long 453 646
+#53 DOIGT step_14 « Hi-hat, स्टेप 15 »
+#54 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE ee74934243 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 100 685
+#54 DOIGT désactivé roll_ramp_1 « ↗ ऊपर जाता »
+#55 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE ee74934243 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 534 301
+#55 DOIGT rien
+#56 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE ee74934243 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#56 SON Son : rien ne joue.
+#56 RIEN NE CHANGE (3 écrans identiques)
+#56 > touche 100 616
+#56 DOIGT roll_triplet « 2 खानों में 3 »
+#57 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE bbc5b6c3ae | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 534 215
+#57 DOIGT roll_close
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 1049d55554 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#58 > touche 318 330
+#58 DOIGT drum_page_1 « 2 »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 1a5c10b033 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 70 497
+#59 DOIGT step_16 « Hi-hat, स्टेप 1 »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 47cdae448b | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 197 498
+#60 DOIGT step_18 « Hi-hat, स्टेप 3 »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE bda9200654 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#61 SON Son : rien ne joue.
+#61 > touche 325 498
+#61 DOIGT step_20 « Hi-hat, स्टेप 5 »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 6b7fb9aef9 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 453 498
+#62 DOIGT step_22 « Hi-hat, स्टेप 7 »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 4e071c6edb | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 517 498
+#63 DOIGT step_23 « Hi-hat, स्टेप 8 »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 61f39f97b3 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 70 576
+#64 DOIGT step_24 « Hi-hat, स्टेप 9 »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE df63de1ad4 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 197 577
+#65 DOIGT step_26 « Hi-hat, स्टेप 11 »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE d7fa39c6cb | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#66 SON Son : rien ne joue.
+#66 > appui-long 133 576
+#66 DOIGT step_25 « Hi-hat, स्टेप 10 »
+#67 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 2baaef4ec4 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 262 502
+#67 DOIGT roll_3 « ×3 »
+#68 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 73d6937506 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 526 215
+#68 DOIGT roll_close
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 71552bd1d8 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#69 SON Son : rien ne joue.
+#69 > appui-long 325 577
+#69 DOIGT step_28 « Hi-hat, स्टेप 13 »
+#70 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE ec91872b84 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 187 502
+#70 DOIGT roll_2 « ×2 »
+#71 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 693af31fa0 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 104 677
+#71 DOIGT roll_ramp_1 « ↗ ऊपर जाता »
+#72 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 5d89fc6180 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 534 215
+#72 DOIGT roll_close
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 95cde2e14b | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « ×2↗ » over « 4 » (8 x 4 dp)
+#73 > appui-long 389 577
+#73 DOIGT step_29 « Hi-hat, स्टेप 14 »
+#74 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE a71e493e09 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 187 502
+#74 DOIGT roll_2 « ×2 »
+#75 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE c4142f06f9 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 104 677
+#75 DOIGT roll_ramp_1 « ↗ ऊपर जाता »
+#76 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE cfeab0a8ba | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 534 215
+#76 DOIGT roll_close
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE 82e2d97ad5 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#77 SON Son : rien ne joue.
+#77 > appui-long 453 577
+#77 DOIGT step_30 « Hi-hat, स्टेप 15 »
+#78 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE a19bd9629d | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 187 502
+#78 DOIGT roll_2 « ×2 »
+#79 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 044a5d25ea | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 104 677
+#79 DOIGT roll_ramp_1 « ↗ ऊपर जाता »
+#80 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 3b98b2eefd | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 534 215
+#80 DOIGT roll_close
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE 810821c23d | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#81 SON Son : rien ne joue.
+#81 > appui-long 517 577
+#81 DOIGT step_31 « Hi-hat, स्टेप 16 »
+#82 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 20bfddee0b | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 187 502
+#82 DOIGT roll_2 « ×2 »
+#83 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 609214698c | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 104 677
+#83 DOIGT roll_ramp_1 « ↗ ऊपर जाता »
+#84 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 80552b1be3 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 534 215
+#84 DOIGT roll_close
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE 19702e20ef | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 531 522
+#85 DOIGT tuto_fold
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 915cf172f0 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#86 SON Son : rien ne joue.
+#86 > attends 2
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 915cf172f0 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#87 SON Son : rien ne joue.
+#87 > appui-long 453 577
+#87 DOIGT step_30 « Hi-hat, स्टेप 15 »
+#88 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 3b98b2eefd | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 534 215
+#88 DOIGT roll_close
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE 915cf172f0 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 294 978
+#89 DOIGT tuto_folded_text « रोल लगाना है, बार 2, खाने 15, 16: खाने क »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 19702e20ef | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 433 897
+#90 DOIGT tuto_show «  मुझे दिखाओ »
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE cd85637f98 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « रोको » 3.91:1 (needs 4.5:1, 14 sp)
+#91 > attends 8
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE a6be1fc306 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 237 330
+#92 DOIGT drum_page_0 « 1 »
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE f8ef33f3e7 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 318 330
+#93 DOIGT drum_page_1 « 2 »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE a6be1fc306 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#94 SON Son : rien ne joue.
+#94 > appui-long 517 577
+#94 DOIGT step_31 « Hi-hat, स्टेप 16 »
+#95 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 80552b1be3 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 106 485
+#95 DOIGT roll_1 « ×1 »
+#96 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 67eaaa7845 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 187 485
+#96 DOIGT roll_2 « ×2 »
+#97 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 80552b1be3 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 534 215
+#97 DOIGT roll_close
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE a6be1fc306 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 294 978
+#98 DOIGT tuto_folded_text « रोल लगाना है, बार 2, खाने 15, 16: खाने क »
+#99 ROUTE tab_Sons | MODE pro | EMPREINTE 19702e20ef | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 505 978
+#99 DOIGT tuto_next « अगला  »
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE 23746eeca3 | project=p-81c9fbcc tuto=trap/Pro active=true step=hat_rolls done=8 chapters=1,2,3 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 505 978
+#100 DOIGT tuto_next « अगला  »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE 54bfd06f1e | project=p-81c9fbcc tuto=trap/Pro active=true step=ohat_do done=8 chapters=1,2,3 playing=false
+#101 SON Son : rien ne joue.
+#101 LAYOUT CONTRAST « बार 2/2 » 2.00:1 (needs 4.5:1, 13 sp)
+#101 > touche 294 727
+#101 DOIGT tuto_text_more « आगे पढ़ो »
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE dc2cd3f20b | project=p-81c9fbcc tuto=trap/Pro active=true step=ohat_do done=8 chapters=1,2,3 playing=false
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « बार 2/2 » 2.52:1 (needs 4.5:1, 13 sp)
+#102 > touche 453 358
+#102 DOIGT step_22 « Open hi-hat, स्टेप 7 »
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE 7f0cc08b52 | project=p-81c9fbcc tuto=trap/Pro active=true step=ohat_do done=9 chapters=1,2,3 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT CONTRAST « बार 2/2 » 2.03:1 (needs 4.5:1, 13 sp)
+#103 > touche 490 978
+#103 DOIGT tuto_next_big « अगला स्टेप  »
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE b06e88bad2 | project=p-81c9fbcc tuto=trap/Pro active=true step=drums_hear done=9 chapters=1,2,3 playing=false
+#104 SON Son : rien ne joue.
+#104 LAYOUT CONTRAST « बार 2/2 » 1.93:1 (needs 4.5:1, 13 sp)
+#104 > touche 294 813
+#104 DOIGT tuto_play_mine «   अपना नतीजा सुनो »
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE ff4dad80a9 | project=p-81c9fbcc tuto=trap/Pro active=true step=drums_hear done=9 chapters=1,2,3 playing=true
+#105 SON Son : la musique du projet joue en boucle.
+#105 LAYOUT CONTRAST « हिट्स » 4.13:1 (needs 4.5:1, 14 sp)
+#105 LAYOUT CONTRAST « रोल्स » 4.14:1 (needs 4.5:1, 14 sp)
+#105 LAYOUT CONTRAST « पैन » 4.18:1 (needs 4.5:1, 14 sp)
+#105 LAYOUT CONTRAST « पिच » 4.21:1 (needs 4.5:1, 14 sp)
+#105 LAYOUT CONTRAST « वेलोसिटी » 4.22:1 (needs 4.5:1, 14 sp)
+#105 > attends 5
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE ff4dad80a9 | project=p-81c9fbcc tuto=trap/Pro active=true step=drums_hear done=9 chapters=1,2,3 playing=true
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 294 897
+#106 DOIGT tuto_listen «  उदाहरण सुनो »
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE fa486b792c | project=p-81c9fbcc tuto=trap/Pro active=true step=drums_hear done=9 chapters=1,2,3 playing=false
+#107 SON Son : l'exemple du tuto joue (encore 3 s).
+#107 > attends 8
+#108 ROUTE tab_Sons | MODE pro | EMPREINTE 3ac9a02ca4 | project=p-81c9fbcc tuto=trap/Pro active=true step=drums_hear done=10 chapters=1,2,3 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 505 978
+#108 DOIGT tuto_next « अगला  »
+#109 ROUTE tab_Sons | MODE pro | EMPREINTE 23bb9ce793 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_hear done=10 chapters=1,2,3 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 294 894
+#109 DOIGT tuto_listen «  उदाहरण सुनो »
+#110 ROUTE tab_Sons | MODE pro | EMPREINTE 720739cf80 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_hear done=10 chapters=1,2,3 playing=false
+#110 SON Son : l'exemple du tuto joue (encore 3 s).
+#110 > attends 8
+#111 ROUTE tab_Sons | MODE pro | EMPREINTE 0b1e44519d | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_hear done=11 chapters=1,2,3 playing=false
+#111 SON Son : rien ne joue.
+#111 LAYOUT CONTRAST « बार 2/2 » 2.47:1 (needs 4.5:1, 13 sp)
+#111 > touche 505 978
+#111 DOIGT tuto_next « अगला  »
+#112 ROUTE tab_Sons | MODE pro | EMPREINTE d12305afd5 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#112 SON Son : rien ne joue.
+#112 LAYOUT CONTRAST « बार 2/2 » 1.94:1 (needs 4.5:1, 13 sp)
+#112 > touche 294 813
+#112 DOIGT tuto_need «   808 ट्रैक बनाओ »
+#113 ROUTE tab_Sons | MODE pro | EMPREINTE ccdd826dc3 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#113 SON Son : rien ne joue.
+#113 LAYOUT CUT « तुम्हारी बारी: बेस ट्रैक बनाओ (एक “808 बेस” ट्रैक, piano roll में लिखा)। बार 1: 3 kicks पर F2। बार 2: स्टेप 27 का नोट F3 (स्टेप 31) के नीचे तक चलता है: एक-दूसरे पर चढ़े दो नोट्स एक ऑक्टेव ऊपर फिसलते हैं। “कॉपी”: बार 3 और 4 D♭ (VI) और E♭ (VII) पर उतरते हैं, ऑक्टेव glide समेत। » ellipsized (« … »)
+#113 LAYOUT TARGET « A1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « A♭1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « G1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « G♭1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « F1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « E1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « E♭1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « D1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 LAYOUT TARGET « D♭1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#113 > touche 294 426
+#113 DOIGT tuto_notes_left « 808 · बार 1/8 »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE ccdd826dc3 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#114 SON Son : rien ne joue.
+#114 LAYOUT CONTRAST « 808 · बार 1/8 » 3.98:1 (needs 4.5:1, 12 sp)
+#114 LAYOUT CONTRAST « → 7 डॉटेड नोट्स दबाने बाकी हैं » 4.18:1 (needs 4.5:1, 14 sp)
+#114 > glisse 69 560 69 800
+#114 DOIGT roll_key_33 « A1 »
+#115 ROUTE tab_Sons | MODE pro | EMPREINTE 1931b0b521 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#115 SON Son : 1 note du synthé.
+#115 LAYOUT CONTRAST « − » 3.79:1 (needs 4.5:1, 14 sp)
+#115 > glisse 294 700 294 380
+#115 DOIGT rien
+#116 ROUTE tab_Sons | MODE pro | EMPREINTE 979feffa72 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#116 SON Son : rien ne joue.
+#116 > glisse 200 570 200 800
+#116 DOIGT rien
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE 746edcadfd | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 294 660
+#117 DOIGT tuto_notes_left « 808 · बार 1/8 »
+#118 ROUTE tab_Sons | MODE pro | EMPREINTE 87765b746f | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#118 SON Son : rien ne joue.
+#118 LAYOUT TARGET « C2 C2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#118 LAYOUT TARGET « B1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#118 LAYOUT TARGET « B♭1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#118 LAYOUT TARGET « C1 C1 बजाओ » 36 x 20 dp (touch 48 x 48)
+#118 > glisse 300 460 300 760
+#118 DOIGT rien
+#119 ROUTE tab_Sons | MODE pro | EMPREINTE eacbb44c1c | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 531 879
+#119 DOIGT tuto_fold
+#120 ROUTE tab_Sons | MODE pro | EMPREINTE 60cf2bdd0b | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 294 894
+#120 DOIGT tuto_do «   मैं करूँगा »
+#121 ROUTE tab_Sons | MODE pro | EMPREINTE 87765b746f | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#121 SON Son : rien ne joue.
+#121 > attends 5
+#122 ROUTE tab_Sons | MODE pro | EMPREINTE 87765b746f | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 531 879
+#122 DOIGT tuto_fold
+#123 ROUTE tab_Sons | MODE pro | EMPREINTE 60cf2bdd0b | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#123 SON Son : rien ne joue.
+#123 > touche 505 978
+#123 DOIGT tuto_next « अगला  »
+#124 ROUTE tab_Sons | MODE pro | EMPREINTE f24ee34c66 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_do done=11 chapters=1,2,3 playing=false
+#124 SON Son : rien ne joue.
+#124 LAYOUT CUT « 808 के बिना तुम्हारे trap में लो नहीं: यही स्पीकर्स को कँपाता है। फिर भी छोड़ने के लिए “अगला” दोबारा छुओ। » ellipsized (« … »)
+#124 > touche 505 978
+#124 DOIGT tuto_next « अगला  »
+#125 ROUTE tab_Sons | MODE pro | EMPREINTE 2660f94b73 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=11 chapters=1,2,3 playing=false
+#125 SON Son : rien ne joue.
+#125 LAYOUT TARGET « G♭2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#125 LAYOUT TARGET « F2 बजाओ » 36 x 20 dp (touch 48 x 48)
+#125 > touche 294 813
+#125 DOIGT tuto_do «   मैं करूँगा »
+#126 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE c565e30eed | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=11 chapters=1,2,3 playing=false
+#126 SON Son : rien ne joue.
+#126 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#126 LAYOUT CONTRAST « लगे इफ़ेक्ट्स: 0 / 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#126 LAYOUT CONTRAST « “क्रंची” ये भी सेट करता है: » 3.63:1 (needs 4.5:1, 14 sp)
+#126 LAYOUT CONTRAST « 40% » 3.63:1 (needs 4.5:1, 14 sp)
+#126 LAYOUT CONTRAST « तैयार वाइब्स » 3.63:1 (needs 4.5:1, 14 sp)
+#126 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#126 LAYOUT CONTRAST « बंद करो » 3.63:1 (needs 4.5:1, 14 sp)
+#126 > touche 487 1206
+#126 DOIGT fx_close « बंद करो »
+#127 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4db3dacbc3 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=11 chapters=1,2,3 playing=false
+#127 SON Son : rien ne joue.
+#127 > touche 531 879
+#127 DOIGT tuto_fold
+#128 ROUTE tab_Mix | MODE pro | EMPREINTE c13647b037 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=11 chapters=1,2,3 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 324 359
+#128 DOIGT strip_more_2 « 808 »
+#129 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 724515b2b7 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=11 chapters=1,2,3 playing=false
+#129 SON Son : rien ne joue.
+#129 LAYOUT OVERLAP « 808 » over the touchable « पैनल बंद करें » (42 x 28 dp)
+#129 LAYOUT OVERLAP « चुप » over the touchable « पैनल बंद करें » (19 x 20 dp)
+#129 LAYOUT OVERLAP « सोलो » over the touchable « पैनल बंद करें » (29 x 20 dp)
+#129 LAYOUT OVERLAP « आवाज़ » over the touchable « पैनल बंद करें » (41 x 24 dp)
+#129 LAYOUT OVERLAP « +0.0 dB » over the touchable « पैनल बंद करें » (54 x 17 dp)
+#129 LAYOUT OVERLAP « पैन » over the touchable « पैनल बंद करें » (18 x 24 dp)
+#129 LAYOUT OVERLAP « सेंटर » over the touchable « पैनल बंद करें » (24 x 19 dp)
+#129 LAYOUT OVERLAP «  क्या बज रहा है » over the touchable « पैनल बंद करें » (67 x 20 dp)
+#129 LAYOUT OVERLAP «  कर्व्स » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#129 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « पैनल बंद करें » (45 x 20 dp)
+#129 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 0 / 8 » over the touchable « पैनल बंद करें » (106 x 20 dp)
+#129 LAYOUT OVERLAP «   इफ़ेक्ट जोड़ो » over the touchable « पैनल बंद करें » (73 x 20 dp)
+#129 LAYOUT OVERLAP « “क्रंची” ये भी सेट करता है: » over the touchable « पैनल बंद करें » (142 x 20 dp)
+#129 LAYOUT OVERLAP « गंदगी » over the touchable « पैनल बंद करें » (27 x 20 dp)
+#129 LAYOUT OVERLAP « 40% » over the touchable « पैनल बंद करें » (33 x 17 dp)
+#129 LAYOUT OVERLAP « तैयार वाइब्स » over the touchable « पैनल बंद करें » (67 x 20 dp)
+#129 LAYOUT OVERLAP « इसके लिए: 808 » over the touchable « पैनल बंद करें » (91 x 20 dp)
+#129 LAYOUT OVERLAP « फ़ेवरेट » over the touchable « पैनल बंद करें » (33 x 20 dp)
+#129 LAYOUT OVERLAP « माहौल » over the touchable « पैनल बंद करें » (36 x 20 dp)
+#129 LAYOUT OVERLAP « रंग » over the touchable « पैनल बंद करें » (15 x 20 dp)
+#129 LAYOUT OVERLAP « स्टाइल: » over the touchable « पैनल बंद करें » (33 x 18 dp)
+#129 LAYOUT OVERLAP « एसिड » over the touchable « पैनल बंद करें » (33 x 20 dp)
+#129 LAYOUT OVERLAP « Techno » over the touchable « पैनल बंद करें » (51 x 20 dp)
+#129 LAYOUT OVERLAP « DnB » over the touchable « पैनल बंद करें » (28 x 20 dp)
+#129 LAYOUT OVERLAP « Dubstep » over the touchable « पैनल बंद करें » (57 x 20 dp)
+#129 LAYOUT OVERLAP « मोटा बेस » over the touchable « पैनल बंद करें » (47 x 20 dp)
+#129 LAYOUT OVERLAP « Growl » over the touchable « पैनल बंद करें » (41 x 20 dp)
+#129 LAYOUT OVERLAP « Dubstep wob » over the touchable « पैनल बंद करें » (90 x 20 dp)
+#129 LAYOUT OVERLAP « DnB reese » over the touchable « पैनल बंद करें » (69 x 20 dp)
+#129 LAYOUT OVERLAP « EDM पंप » over the touchable « पैनल बंद करें » (52 x 20 dp)
+#129 LAYOUT OVERLAP « Pump » over the touchable « पैनल बंद करें » (40 x 20 dp)
+#129 LAYOUT OVERLAP « क्रंची » over the touchable « पैनल बंद करें » (26 x 20 dp)
+#129 > glisse 294 1000 294 500
+#129 DOIGT fx_category_favourites « फ़ेवरेट »
+#130 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1eaaf5b4ce | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=11 chapters=1,2,3 playing=false
+#130 SON Son : rien ne joue.
+#130 LAYOUT OVERLAP « डिस्टॉर्शन » over the touchable « पैनल बंद करें » (50 x 20 dp)
+#130 LAYOUT OVERLAP « कोई इफ़ेक्ट नहीं » over the touchable « पैनल बंद करें » (84 x 20 dp)
+#130 LAYOUT OVERLAP « धार देने के लिए बस थोड़ा grit। » over the touchable « पैनल बंद करें » (144 x 18 dp)
+#130 LAYOUT OVERLAP « सुनने के लिए किसी वाइब पर उँगली रखे रहो; छोड़ो तो तुम्हारा साउंड वापस। » over the touchable « पैनल बंद करें » (341 x 18 dp)
+#130 LAYOUT OVERLAP « XY पैड, ऊपर-नीचे: » over the touchable « पैनल बंद करें » (92 x 18 dp)
+#130 LAYOUT OVERLAP « स्पेस » over the touchable « पैनल बंद करें » (25 x 20 dp)
+#130 LAYOUT OVERLAP « गंदगी » over the touchable « पैनल बंद करें » (29 x 20 dp)
+#130 LAYOUT OVERLAP « मूवमेंट » over the touchable « पैनल बंद करें » (35 x 20 dp)
+#130 LAYOUT OVERLAP « ↑ दूर » over the touchable « पैनल बंद करें » (27 x 16 dp)
+#130 > touche 377 774
+#130 DOIGT fx_preset_pump « Pump »
+#131 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE d7322ecc66 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=12 chapters=1,2,3 playing=false
+#131 SON Son : rien ne joue.
+#131 LAYOUT OVERLAP « लगे इफ़ेक्ट्स: 1 / 8 » over the touchable « पैनल बंद करें » (103 x 20 dp)
+#131 LAYOUT OVERLAP « 1. Pump » over the touchable « पैनल बंद करें » (54 x 20 dp)
+#131 LAYOUT OVERLAP « हर Kick पर साउंड दबता है फिर ऊपर आता है: साँस लेता “house” इफ़ेक्ट। » over the touchable « पैनल बंद करें » (262 x 36 dp)
+#131 > retour
+#131 RETOUR
+#132 ROUTE tab_Mix | MODE pro | EMPREINTE 98bdd892d5 | project=p-81c9fbcc tuto=trap/Pro active=true step=bass_pump done=12 chapters=1,2,3 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 493 975
+#132 DOIGT tuto_next_big « अगला स्टेप  »
+#133 ROUTE tab_Mix | MODE pro | EMPREINTE 69fa3a7624 | project=p-81c9fbcc tuto=trap/Pro active=true step=pad_do done=12 chapters=1,2,3 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 294 813
+#133 DOIGT tuto_need «   कॉर्ड्स ट्रैक बनाओ »
+#134 ROUTE tab_Sons | MODE pro | EMPREINTE bdd228e67e | project=p-81c9fbcc tuto=trap/Pro active=true step=pad_do done=12 chapters=1,2,3 playing=false
+#134 SON Son : rien ne joue.
+#134 LAYOUT CUT « तुम्हारी बारी: कॉर्ड्स ट्रैक बनाओ (स्ट्रिंग्स)। बार 1: एक बार थमा F माइनर (“कॉर्ड्स” एक टच में triad लगाता है), फिर “कॉपी”: F माइनर, D♭ (VI) और E♭ (VII), स्केल के साथ-साथ। » ellipsized (« … »)
+#134 LAYOUT TARGET « D4 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « D♭4 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « C4 C4 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « B3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « B♭3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « A3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « A♭3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « G3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « G♭3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « F3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « E3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « E♭3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 LAYOUT TARGET « D3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#134 > touche 110 721
+#134 DOIGT rien
+#135 ROUTE tab_Sons | MODE pro | EMPREINTE 4444eb7cdd | project=p-81c9fbcc tuto=trap/Pro active=true step=pad_do done=13 chapters=1,2,3 playing=false
+#135 SON Son : 3 notes du synthé.
+#135 > touche 294 978
+#135 DOIGT tuto_next_folded « हो गया »
+#136 ROUTE tab_Sons | MODE pro | EMPREINTE 848164484a | project=p-81c9fbcc tuto=trap/Pro active=true step=pad_end done=13 chapters=1,2,3 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 487 336
+#136 DOIGT tuto_roll_copy « कॉपी »
+#137 ROUTE tab_Sons | MODE pro | EMPREINTE 198f30d4c7 | project=p-81c9fbcc tuto=trap/Pro active=true step=pad_end done=14 chapters=1,2,3,6 playing=false
+#137 SON Son : rien ne joue.
+#137 LAYOUT CUT « अगला अध्याय  » wider than its box (by 4.0 dp)
+#137 LAYOUT TARGET « D♭3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#137 > touche 493 975
+#137 DOIGT tuto_next_big « अगला अध्याय  »
+#138 ROUTE tab_Sons | MODE pro | EMPREINTE dd17faedd3 | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_hear done=14 chapters=1,2,3,6 playing=false
+#138 SON Son : rien ne joue.
+#138 LAYOUT TARGET « C3 C3 बजाओ » 36 x 20 dp (touch 48 x 48)
+#138 > touche 294 894
+#138 DOIGT tuto_listen «  उदाहरण सुनो »
+#139 ROUTE tab_Sons | MODE pro | EMPREINTE e109c5ad3a | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_hear done=14 chapters=1,2,3,6 playing=false
+#139 SON Son : l'exemple du tuto joue (encore 3 s).
+#139 > touche 505 978
+#139 DOIGT tuto_next « अगला  »
+#140 ROUTE tab_Sons | MODE pro | EMPREINTE 0555e84f34 | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_do done=15 chapters=1,2,3,6 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 294 813
+#140 DOIGT tuto_need «   मेलोडी ट्रैक बनाओ »
+#141 ROUTE tab_Sons | MODE pro | EMPREINTE 3e58b8aa04 | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_do done=15 chapters=1,2,3,6 playing=false
+#141 SON Son : rien ne joue.
+#141 LAYOUT CUT « तुम्हारी बारी: मेलोडी ट्रैक बनाओ (“Plucked बेस”) और उसके 2 बार लिखो: F, C, A♭, फिर F, A♭, C, E♭, लगभग हर बीट पर एक नोट, ख़ाली जगहों के साथ। “कॉपी”: ये D♭ और E♭ पर वैसी ही रहती है, जहाँ इसके नोट्स tensions बन जाते हैं (मेजर सेवंथ, नाइंथ): उदासी वाला पहलू। » ellipsized (« … »)
+#141 LAYOUT TARGET « G♭6 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « F6 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « E6 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « E♭6 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « D6 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « D♭6 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « C6 C6 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « B5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « B♭5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « A5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « A♭5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « G5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 LAYOUT TARGET « G♭5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#141 > touche 294 330
+#141 DOIGT tuto_notes_left « मेलोडी · बार 1/8 »
+#142 ROUTE tab_Sons | MODE pro | EMPREINTE 3e58b8aa04 | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_do done=15 chapters=1,2,3,6 playing=false
+#142 SON Son : rien ne joue.
+#142 > glisse 300 780 300 450
+#142 DOIGT rien
+#143 ROUTE tab_Sons | MODE pro | EMPREINTE fc2b6b5a2c | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_do done=15 chapters=1,2,3,6 playing=false
+#143 SON Son : rien ne joue.
+#143 LAYOUT TARGET « F5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « E5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « E♭5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « D5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « D♭5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « C5 C5 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « B4 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « B♭4 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « A4 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 LAYOUT TARGET « A♭4 बजाओ » 36 x 20 dp (touch 48 x 48)
+#143 > touche 531 879
+#143 DOIGT tuto_fold
+#144 ROUTE tab_Sons | MODE pro | EMPREINTE b012a5572a | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_do done=15 chapters=1,2,3,6 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 505 978
+#144 DOIGT tuto_next « अगला  »
+#145 ROUTE tab_Sons | MODE pro | EMPREINTE a24ffc3859 | project=p-81c9fbcc tuto=trap/Pro active=true step=lead_do done=15 chapters=1,2,3,6 playing=false
+#145 SON Son : rien ne joue.
+#145 LAYOUT CUT « मेलोडी के बिना तुम्हारी बीट किसी को याद नहीं रहेगी। फिर भी छोड़ने के लिए “अगला” दोबारा छुओ। » ellipsized (« … »)
+#145 > touche 505 978
+#145 DOIGT tuto_next « अगला  »
+#146 ROUTE tab_Sons | MODE pro | EMPREINTE ce1d54d9ba | project=p-81c9fbcc tuto=trap/Pro active=true step=groove_hear done=15 chapters=1,2,3,6 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 288 1062
+#146 DOIGT thumb_play « गाना बजाओ »
+#147 ROUTE tab_Sons | MODE pro | EMPREINTE 0b93b4d7ec | project=p-81c9fbcc tuto=trap/Pro active=true step=groove_hear done=15 chapters=1,2,3,6 playing=true
+#147 SON Son : la musique du projet joue en boucle.
+#147 > attends 4
+#148 ROUTE tab_Sons | MODE pro | EMPREINTE 39e9c9359f | project=p-81c9fbcc tuto=trap/Pro active=true step=groove_hear done=15 chapters=1,2,3,6 playing=true
+#148 SON Son : la musique du projet joue en boucle.
+#148 > touche 294 894
+#148 DOIGT tuto_listen «  उदाहरण सुनो »
+#149 ROUTE tab_Sons | MODE pro | EMPREINTE 4ef71c1650 | project=p-81c9fbcc tuto=trap/Pro active=true step=groove_hear done=15 chapters=1,2,3,6 playing=false
+#149 SON Son : l'exemple du tuto joue (encore 3 s).
+#149 > touche 505 978
+#149 DOIGT tuto_next « अगला  »
+#150 ROUTE tab_Sons | MODE pro | EMPREINTE b4af13bd88 | project=p-81c9fbcc tuto=trap/Pro active=true step=groove_name done=16 chapters=1,2,3,6 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 294 813
+#150 DOIGT tuto_need «   पार्ट का नाम “मुखड़ा” रखो »
+#151 ROUTE tab_Structure | MODE pro | EMPREINTE eb3fa626c7 | project=p-81c9fbcc tuto=trap/Pro active=true step=groove_name done=17 chapters=1,2,3,6,8 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 493 975
+#151 DOIGT tuto_next_big « अगला अध्याय  »
+#152 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE de5c3f314b | project=p-81c9fbcc tuto=trap/Pro active=true step=brick done=17 chapters=1,2,3,6,8 playing=false
+#152 SON Son : rien ne joue.
+#152 LAYOUT OVERLAP « हर संख्या: पार्ट की लंबाई, बार में। » over «  इंट्रो » (19 x 18 dp)
+#152 LAYOUT OVERLAP « हर संख्या: पार्ट की लंबाई, बार में। » over «  मुखड़ा » (33 x 18 dp)
+#152 LAYOUT OVERLAP « हर संख्या: पार्ट की लंबाई, बार में। » over «  अंतरा » (29 x 18 dp)
+#152 LAYOUT CONTRAST « 16 » 3.82:1 (needs 4.5:1, 12 sp)
+#152 LAYOUT CONTRAST « 2 » 3.56:1 (needs 4.5:1, 12 sp)
+#152 > touche 294 894
+#152 DOIGT tuto_mark «   समझ गया »
+#153 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 4e533ae174 | project=p-81c9fbcc tuto=trap/Pro active=true step=map_intro done=18 chapters=1,2,3,6,8 playing=false
+#153 SON Son : rien ne joue.
+#153 LAYOUT OVERLAP « हर संख्या: पार्ट की लंबाई, बार में। » over «  इंट्रो » (21 x 18 dp)
+#153 LAYOUT CONTRAST « इंट्रो » 4.15:1 (needs 4.5:1, 12 sp)
+#153 LAYOUT CONTRAST « 4 » 2.79:1 (needs 4.5:1, 12 sp)
+#153 > touche 294 894
+#153 DOIGT tuto_listen «  उदाहरण सुनो »
+#154 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 1525470c87 | project=p-81c9fbcc tuto=trap/Pro active=true step=map_intro done=18 chapters=1,2,3,6,8 playing=false
+#154 SON Son : l'exemple du tuto joue (encore 3 s).
+#154 > touche 505 978
+#154 DOIGT tuto_next « अगला  »
+#155 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 45e9d45052 | project=p-81c9fbcc tuto=trap/Pro active=true step=map_couplet done=19 chapters=1,2,3,6,8 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT OVERLAP « हर संख्या: पार्ट की लंबाई, बार में। » over «  अंतरा » (31 x 18 dp)
+#155 LAYOUT CONTRAST « अंतरा » 4.19:1 (needs 4.5:1, 12 sp)
+#155 LAYOUT CONTRAST « 30 » 2.81:1 (needs 4.5:1, 12 sp)
+#155 > touche 294 894
+#155 DOIGT tuto_listen «  उदाहरण सुनो »
+#156 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 6531c973bf | project=p-81c9fbcc tuto=trap/Pro active=true step=map_couplet done=19 chapters=1,2,3,6,8 playing=false
+#156 SON Son : l'exemple du tuto joue (encore 3 s).
+#156 > touche 505 978
+#156 DOIGT tuto_next « अगला  »
+#157 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 3a2b92d317 | project=p-81c9fbcc tuto=trap/Pro active=true step=map_refrain done=20 chapters=1,2,3,6,8 playing=false
+#157 SON Son : rien ne joue.
+#157 LAYOUT OVERLAP « इंट्रो » over « ऊर्जा » (17 x 10 dp)
+#157 LAYOUT CONTRAST « मुखड़ा » 3.09:1 (needs 4.5:1, 12 sp)
+#157 LAYOUT CONTRAST « 16 » 2.08:1 (needs 4.5:1, 12 sp)
+#157 > touche 294 894
+#157 DOIGT tuto_listen «  उदाहरण सुनो »
+#158 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 530d36afb9 | project=p-81c9fbcc tuto=trap/Pro active=true step=map_refrain done=20 chapters=1,2,3,6,8 playing=false
+#158 SON Son : l'exemple du tuto joue (encore 3 s).
+#158 > touche 505 978
+#158 DOIGT tuto_next « अगला  »
+#159 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 4e7dcc21f7 | project=p-81c9fbcc tuto=trap/Pro active=true step=map_bars done=21 chapters=1,2,3,6,8 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 294 894
+#159 DOIGT tuto_mark «   समझ गया »
+#160 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 68c506fea3 | project=p-81c9fbcc tuto=trap/Pro active=true step=map_bars done=22 chapters=1,2,3,6,8,9 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 432 978
+#160 DOIGT tuto_next_big « अगला अध्याय  »
+#161 ROUTE tab_Structure | MODE pro | EMPREINTE 6b9d1d5e02 | project=p-81c9fbcc tuto=trap/Pro active=true step=make_intro done=22 chapters=1,2,3,6,8,9 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 294 732
+#161 DOIGT tuto_need «   जो कम है वह जोड़ें »
+#162 ROUTE tab_Structure | MODE pro | EMPREINTE 5477e30c39 | project=p-81c9fbcc tuto=trap/Pro active=true step=make_intro done=25 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#162 SON Son : rien ne joue.
+#162 > touche 294 813
+#162 DOIGT tuto_need «   पार्ट “इंट्रो” बनाओ »
+#163 ROUTE tab_Structure | MODE pro | EMPREINTE 5cc580ba5d | project=p-81c9fbcc tuto=trap/Pro active=true step=make_intro done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 493 975
+#163 DOIGT tuto_next_big « अगला स्टेप  »
+#164 ROUTE tab_Structure | MODE pro | EMPREINTE 760b60fdee | project=p-81c9fbcc tuto=trap/Pro active=true step=make_couplet done=26 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 294 813
+#164 DOIGT tuto_need «   पार्ट “अंतरा” बनाओ »
+#165 ROUTE tab_Structure | MODE pro | EMPREINTE a73875e829 | project=p-81c9fbcc tuto=trap/Pro active=true step=make_couplet done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 493 975
+#165 DOIGT tuto_next_big « अगला स्टेप  »
+#166 ROUTE tab_Structure | MODE pro | EMPREINTE e2b4de68a8 | project=p-81c9fbcc tuto=trap/Pro active=true step=make_pre done=27 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 294 813
+#166 DOIGT tuto_need «   पार्ट “प्री-कोरस” बनाओ »
+#167 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE f611cdb987 | project=p-81c9fbcc tuto=trap/Pro active=true step=make_pre done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 493 975
+#167 DOIGT tuto_next_big « अगला अध्याय  »
+#168 ROUTE tab_Structure | MODE pro | EMPREINTE a5c54b49db | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#168 SON Son : rien ne joue.
+#168 > touche 305 438
+#168 DOIGT add_part_1 « + B · इंट्रो »
+#169 ROUTE tab_Structure | MODE pro | EMPREINTE 0251b2695f | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#169 SON Son : rien ne joue.
+#169 > touche 531 518
+#169 DOIGT tuto_fold
+#170 ROUTE tab_Structure | MODE pro | EMPREINTE 203cdb74b2 | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#170 SON Son : rien ne joue.
+#170 > touche 131 438
+#170 DOIGT add_part_0 « + A · मुखड़ा »
+#171 ROUTE tab_Structure | MODE pro | EMPREINTE 3b5540f9b8 | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#171 SON Son : rien ne joue.
+#171 > touche 127 519
+#171 DOIGT add_part_2 « + C · अंतरा »
+#172 ROUTE tab_Structure | MODE pro | EMPREINTE 6e4ef04113 | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 322 519
+#172 DOIGT add_part_3 « + D · प्री-कोरस »
+#173 ROUTE tab_Structure | MODE pro | EMPREINTE f04d966e4f | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#173 SON Son : rien ne joue.
+#173 LAYOUT CONTRAST « + C · अंतरा » 4.29:1 (needs 4.5:1, 14 sp)
+#173 > touche 131 438
+#173 DOIGT add_part_0 « + A · मुखड़ा »
+#174 ROUTE tab_Structure | MODE pro | EMPREINTE 786402e42e | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#174 SON Son : rien ne joue.
+#174 LAYOUT CONTRAST « + D · प्री-कोरस » 4.25:1 (needs 4.5:1, 14 sp)
+#174 > touche 127 519
+#174 DOIGT add_part_2 « + C · अंतरा »
+#175 ROUTE tab_Structure | MODE pro | EMPREINTE ed02c8375c | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#175 SON Son : rien ne joue.
+#175 LAYOUT CONTRAST « + A · मुखड़ा » 4.31:1 (needs 4.5:1, 14 sp)
+#175 > touche 322 519
+#175 DOIGT add_part_3 « + D · प्री-कोरस »
+#176 ROUTE tab_Structure | MODE pro | EMPREINTE c7373e1185 | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#176 SON Son : rien ne joue.
+#176 LAYOUT CONTRAST « + C · अंतरा » 4.38:1 (needs 4.5:1, 14 sp)
+#176 > touche 131 438
+#176 DOIGT add_part_0 « + A · मुखड़ा »
+#177 ROUTE tab_Structure | MODE pro | EMPREINTE aab7aa86df | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=28 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#177 SON Son : rien ne joue.
+#177 LAYOUT CONTRAST « + D · प्री-कोरस » 4.30:1 (needs 4.5:1, 14 sp)
+#177 > touche 305 438
+#177 DOIGT add_part_1 « + B · इंट्रो »
+#178 ROUTE tab_Structure | MODE pro | EMPREINTE 8b54f14bf5 | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#178 SON Son : rien ne joue.
+#178 LAYOUT CONTRAST « + A · मुखड़ा » 4.38:1 (needs 4.5:1, 14 sp)
+#178 > touche 531 879
+#178 DOIGT tuto_fold
+#179 ROUTE tab_Structure | MODE pro | EMPREINTE 171d223948 | project=p-81c9fbcc tuto=trap/Pro active=true step=song_order done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 493 975
+#179 DOIGT tuto_next_big « अगला स्टेप  »
+#180 ROUTE tab_Structure | MODE pro | EMPREINTE a33ead3a63 | project=p-81c9fbcc tuto=trap/Pro active=true step=song_phrases done=29 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#180 SON Son : rien ne joue.
+#180 > touche 294 813
+#180 DOIGT tuto_need «   सुझाई गई लंबाइयाँ दो »
+#181 ROUTE tab_Structure | MODE pro | EMPREINTE 4772c6b1be | project=p-81c9fbcc tuto=trap/Pro active=true step=song_phrases done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 432 978
+#181 DOIGT tuto_next_big « अगला अध्याय  »
+#182 ROUTE tab_Structure | MODE pro | EMPREINTE 6a17db7002 | project=p-81c9fbcc tuto=trap/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 294 813
+#182 DOIGT tuto_do «   मैं करूँगा »
+#183 ROUTE tab_Sons | MODE pro | EMPREINTE 755a936c3e | project=p-81c9fbcc tuto=trap/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#183 SON Son : rien ne joue.
+#183 LAYOUT CUT « तुम्हारी बारी: “प्री-कोरस” पार्ट में, आख़िरी बार, “Hi-hat” पैड: आख़िर से पहले के आख़िरी हिट पर उँगली दबाए रखो, फिर “रोल” ×4 “↗ ऊपर जाता”: एक बौछार जो मुखड़ा तक चढ़ती है। » ellipsized (« … »)
+#183 LAYOUT OVERLAP « ×2 » over « 4 » (8 x 4 dp)
+#183 > touche 531 879
+#183 DOIGT tuto_fold
+#184 ROUTE tab_Sons | MODE pro | EMPREINTE c105cd80f4 | project=p-81c9fbcc tuto=trap/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#184 SON Son : rien ne joue.
+#184 > touche 531 518
+#184 DOIGT tuto_fold
+#185 ROUTE tab_Sons | MODE pro | EMPREINTE 755a936c3e | project=p-81c9fbcc tuto=trap/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#185 SON Son : rien ne joue.
+#185 > appui-long 517 577
+#185 DOIGT step_31 « Hi-hat, स्टेप 16 »
+#186 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 489f231679 | project=p-81c9fbcc tuto=trap/Pro active=true step=fill done=30 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#186 SON Son : rien ne joue.
+#186 > touche 104 677
+#186 DOIGT roll_ramp_1 « ↗ ऊपर जाता »
+#187 ROUTE tab_Sons | MODE pro | EMPREINTE 8fe75a3fe7 | project=p-81c9fbcc tuto=trap/Pro active=true step=fill done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#187 SON Son : rien ne joue.
+#187 > retour
+#187 RETOUR
+#188 ROUTE tab_Sons | MODE pro | EMPREINTE 0adae04169 | project=p-81c9fbcc tuto=trap/Pro active=true step=fill done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#188 SON Son : rien ne joue.
+#188 > touche 493 975
+#188 DOIGT tuto_next_big « अगला स्टेप  »
+#189 ROUTE tab_Sons | MODE pro | EMPREINTE 7c82695b84 | project=p-81c9fbcc tuto=trap/Pro active=true step=crash done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#189 SON Son : rien ne joue.
+#189 > touche 294 813
+#189 DOIGT tuto_need «   पार्ट “मुखड़ा” में जाओ »
+#190 ROUTE tab_Sons | MODE pro | EMPREINTE 52622ab1a2 | project=p-81c9fbcc tuto=trap/Pro active=true step=crash done=31 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#190 SON Son : rien ne joue.
+#190 LAYOUT CUT « तुम्हारी बारी: “मुखड़ा” पार्ट में “Cymbal” पैड (बड़ा cymbal) पर सबसे पहले खाने में एक हिट लगाओ: मुखड़ा एक चमक के साथ आता है। » ellipsized (« … »)
+#190 > touche 70 497
+#190 DOIGT step_0 « Cymbal, स्टेप 1 »
+#191 ROUTE tab_Sons | MODE pro | EMPREINTE 824f9c006d | project=p-81c9fbcc tuto=trap/Pro active=true step=crash done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#191 SON Son : rien ne joue.
+#191 > touche 477 978
+#191 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#192 ROUTE tab_Sons | MODE pro | EMPREINTE 6f0b445317 | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 294 813
+#192 DOIGT tuto_do «   मैं करूँगा »
+#193 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 36b78846cc | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#193 SON Son : rien ne joue.
+#193 LAYOUT CONTRAST « न्यूट्रल » 3.63:1 (needs 4.5:1, 12 sp)
+#193 LAYOUT CONTRAST « 0 » 3.63:1 (needs 4.5:1, 12 sp)
+#193 LAYOUT CONTRAST « कॉमन Reverb और Echo » 3.63:1 (needs 4.5:1, 14 sp)
+#193 LAYOUT CONTRAST « 0% » 3.63:1 (needs 4.5:1, 14 sp)
+#193 > glisse 72 1089 260 1089
+#193 DOIGT send_5_0 « reverb सेंड »
+#194 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 92271cf741 | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#194 SON Son : rien ne joue.
+#194 LAYOUT CONTRAST « 39% » 3.63:1 (needs 4.5:1, 14 sp)
+#194 LAYOUT CONTRAST « echo सेंड » 2.04:1 (needs 4.5:1, 14 sp)
+#194 > retour
+#194 RETOUR
+#195 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b6cb7cefdd | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#195 SON Son : rien ne joue.
+#195 LAYOUT CUT « तुम्हारी बारी: मिक्स में “कॉर्ड्स” ट्रैक का नाम दबाओ, फिर “Reverb और Echo” में “Reverb सेंड” बढ़ाओ। “Clap” पैड के चैनल पर भी यही करो। » ellipsized (« … »)
+#195 > touche 531 879
+#195 DOIGT tuto_fold
+#196 ROUTE tab_Mix | MODE pro | EMPREINTE df094de2ca | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#196 SON Son : rien ne joue.
+#196 > touche 294 813
+#196 DOIGT tuto_do «   मैं करूँगा »
+#197 ROUTE dialogue:effects_box_20 | MODE pro | EMPREINTE 15f2bccdd4 | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=32 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#197 SON Son : rien ne joue.
+#197 > glisse 72 1089 230 1089
+#197 DOIGT send_20_0 « reverb सेंड »
+#198 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE f7659cf4c6 | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#198 SON Son : rien ne joue.
+#198 LAYOUT CONTRAST « 32% » 3.63:1 (needs 4.5:1, 14 sp)
+#198 > retour
+#198 RETOUR
+#199 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7929d3fe8e | project=p-81c9fbcc tuto=trap/Pro active=true step=reverb done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#199 SON Son : rien ne joue.
+#199 > touche 294 978
+#199 DOIGT tuto_next_folded « हो गया »
+#200 ROUTE tab_Mix | MODE pro | EMPREINTE 41e4bf2bae | project=p-81c9fbcc tuto=trap/Pro active=true step=delay done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#200 SON Son : rien ne joue.
+#200 > touche 294 813
+#200 DOIGT tuto_do «   मैं करूँगा »
+#201 ROUTE dialogue:effects_box_6 | MODE pro | EMPREINTE 87faa9a121 | project=p-81c9fbcc tuto=trap/Pro active=true step=delay done=33 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#201 SON Son : rien ne joue.
+#201 > glisse 72 1089 230 1089
+#201 DOIGT send_6_1 « echo सेंड »
+#202 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 6caa13ac48 | project=p-81c9fbcc tuto=trap/Pro active=true step=delay done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#202 SON Son : rien ne joue.
+#202 > retour
+#202 RETOUR
+#203 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f54dfffa0e | project=p-81c9fbcc tuto=trap/Pro active=true step=delay done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#203 SON Son : rien ne joue.
+#203 > touche 477 978
+#203 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#204 ROUTE tab_Mix | MODE pro | EMPREINTE 5cc142b6b3 | project=p-81c9fbcc tuto=trap/Pro active=true step=levels done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#204 SON Son : rien ne joue.
+#204 > touche 531 590
+#204 DOIGT tuto_fold
+#205 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3401be8f8d | project=p-81c9fbcc tuto=trap/Pro active=true step=levels done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#205 SON Son : rien ne joue.
+#205 > glisse 294 600 294 900
+#205 DOIGT rien
+#206 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 96f633f9aa | project=p-81c9fbcc tuto=trap/Pro active=true step=levels done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#206 SON Son : rien ne joue.
+#206 > glisse 444 533 444 600
+#206 DOIGT volume_5 « कॉर्ड्स की आवाज़ »
+#207 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ca2b9a960e | project=p-81c9fbcc tuto=trap/Pro active=true step=levels done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#207 SON Son : rien ne joue.
+#207 > glisse 294 500 120 500
+#207 DOIGT volume_2 « 808 की आवाज़ »
+#208 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0e7cca9b29 | project=p-81c9fbcc tuto=trap/Pro active=true step=levels done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#208 SON Son : rien ne joue.
+#208 LAYOUT CONTRAST « +0.0 » 4.22:1 (needs 4.5:1, 12 sp)
+#208 LAYOUT CONTRAST « रीमिक्स » 3.76:1 (needs 4.5:1, 13 sp)
+#208 LAYOUT CONTRAST « +0.0 » 1.74:1 (needs 4.5:1, 12 sp)
+#208 > glisse 402 533 402 580
+#208 DOIGT volume_6 « मेलोडी की आवाज़ »
+#209 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE e4f64a646d | project=p-81c9fbcc tuto=trap/Pro active=true step=levels done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#209 SON Son : rien ne joue.
+#209 > touche 294 978
+#209 DOIGT tuto_next_folded « हो गया »
+#210 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6a547260b4 | project=p-81c9fbcc tuto=trap/Pro active=true step=meters done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#210 SON Son : rien ne joue.
+#210 > touche 288 1062
+#210 DOIGT thumb_play « गाना बजाओ »
+#211 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4ec593000f | project=p-81c9fbcc tuto=trap/Pro active=true step=meters done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#211 SON Son : le morceau joue (partie « B »).
+#211 > touche 531 879
+#211 DOIGT tuto_fold
+#212 ROUTE tab_Mix | MODE pro | EMPREINTE 40ee98c86b | project=p-81c9fbcc tuto=trap/Pro active=true step=meters done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#212 SON Son : le morceau joue (partie « B »).
+#212 > touche 294 894
+#212 DOIGT tuto_mark «   समझ गया »
+#213 ROUTE tab_Mix | MODE pro | EMPREINTE ee3d2c6342 | project=p-81c9fbcc tuto=trap/Pro active=true step=meters done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#213 SON Son : le morceau joue (partie « B »).
+#213 > touche 432 978
+#213 DOIGT tuto_next_big « अगला अध्याय  »
+#214 ROUTE tab_Mix | MODE pro | EMPREINTE 06d200c6c3 | project=p-81c9fbcc tuto=trap/Pro active=true step=loudness done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#214 SON Son : le morceau joue (partie « A »).
+#214 > touche 294 813
+#214 DOIGT tuto_do «   मैं करूँगा »
+#215 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bc5a40b8e5 | project=p-81c9fbcc tuto=trap/Pro active=true step=loudness done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#215 SON Son : le morceau joue (partie « A »).
+#215 LAYOUT CUT « तुम्हारी बारी: “मास्टर आउटपुट” में “टारगेट लाउडनेस” को “ऑटो (स्टाइल)” पर रखो: ये trap गानों के वॉल्यूम का निशाना रखता है (लगभग −8.5 LUFS)। बिल्ट-इन limiter, हमेशा सबसे आख़िर में, साउंड को हद से बाहर जाने से रोकता है। » ellipsized (« … »)
+#215 LAYOUT CONTRAST « ऑटो (Trap) · −8.5 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#215 LAYOUT CONTRAST « क्लब · −8 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#215 LAYOUT CONTRAST « स्ट्रीमिंग · −14 LUFS » 3.70:1 (needs 4.5:1, 14 sp)
+#215 LAYOUT CONTRAST « Apple Music · −16 LUFS » 3.74:1 (needs 4.5:1, 14 sp)
+#215 LAYOUT CONTRAST « फ़्री » 3.74:1 (needs 4.5:1, 14 sp)
+#215 > touche 182 252
+#215 DOIGT loudness_target_AUTO « ऑटो (Trap) · −8.5 LUFS »
+#216 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7c327f870c | project=p-81c9fbcc tuto=trap/Pro active=true step=loudness done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#216 SON Son : le morceau joue (partie « A »).
+#216 > touche 477 978
+#216 DOIGT tuto_chapter_next_folded « अगला अध्याय »
+#217 ROUTE tab_Mix | MODE pro | EMPREINTE db84ef7429 | project=p-81c9fbcc tuto=trap/Pro active=true step=formats done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#217 SON Son : le morceau joue (partie « A »).
+#217 > touche 294 894
+#217 DOIGT tuto_mark «   समझ गया »
+#218 ROUTE tab_Mix | MODE pro | EMPREINTE 0e18615780 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#218 SON Son : le morceau joue (partie « A »).
+#218 > touche 294 894
+#218 DOIGT tuto_do «   मैं करूँगा »
+#218 DIALOGUE 0.4 s
+#219 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE f4986446b5 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#219 SON Son : le morceau joue (partie « A »).
+#219 LAYOUT OVERLAP « शेयर करने को तैयार? » over the touchable « पैनल बंद करें » (177 x 31 dp)
+#219 LAYOUT OVERLAP « ↓ नीचे और है » over the touchable « पैनल बंद करें » (58 x 17 dp)
+#219 LAYOUT OVERLAP « नाम » over the touchable « पैनल बंद करें » (18 x 18 dp)
+#219 LAYOUT OVERLAP « 3:26 » over the touchable « पैनल बंद करें » (48 x 27 dp)
+#219 LAYOUT OVERLAP « 9 हिस्से · 4 अलग पार्ट » over the touchable « पैनल बंद करें » (114 x 20 dp)
+#219 LAYOUT OVERLAP « आवाज़: −8.5, तुम्हारी शैली की सामान्य आवाज़ » over the touchable « पैनल बंद करें » (217 x 18 dp)
+#219 LAYOUT OVERLAP « डिटेल्स » over the touchable « पैनल बंद करें » (25 x 9 dp)
+#219 LAYOUT OVERLAP «  रोको » over the touchable « पैनल बंद करें » (29 x 20 dp)
+#219 LAYOUT OVERLAP « गाने का नाम “मेरा प्रोजेक्ट 1” ही रहता है। » over the touchable « पैनल बंद करें » (186 x 18 dp)
+#219 LAYOUT OVERLAP « टारगेट लाउडनेस » over the touchable « पैनल बंद करें » (83 x 20 dp)
+#219 LAYOUT OVERLAP « स्ट्रीमिंग » over the touchable « पैनल बंद करें » (40 x 20 dp)
+#219 LAYOUT OVERLAP « क्लब » over the touchable « पैनल बंद करें » (27 x 20 dp)
+#219 LAYOUT OVERLAP « ऑटो (स्टाइल) » over the touchable « पैनल बंद करें » (77 x 20 dp)
+#219 LAYOUT OVERLAP « ऑफ़ » over the touchable « पैनल बंद करें » (27 x 20 dp)
+#219 LAYOUT OVERLAP « सब तैयार: कोई Solo ऑन नहीं छूटा, कोई ट्रैक चुप नहीं। » over the touchable « पैनल बंद करें » (281 x 20 dp)
+#219 LAYOUT OVERLAP «   सोशल मीडिया के लिए वीडियो · 30 s » over the touchable « पैनल बंद करें » (174 x 20 dp)
+#219 LAYOUT OVERLAP « और फ़ाइलें » over the touchable « पैनल बंद करें » (59 x 20 dp)
+#219 LAYOUT OVERLAP « M4A · शेयर करने के लिए » over the touchable « पैनल बंद करें » (140 x 20 dp)
+#219 LAYOUT OVERLAP « WAV · मैक्स क्वालिटी » over the touchable « पैनल बंद करें » (122 x 20 dp)
+#219 LAYOUT OVERLAP «   शेयर करो » over the touchable « पैनल बंद करें » (67 x 24 dp)
+#219 LAYOUT OVERLAP « मेरी फ़ाइलें » over the touchable « पैनल बंद करें » (56 x 20 dp)
+#219 LAYOUT OVERLAP « ढूँढो और शेयर करो: M4A, WAV, वीडियो, .zip » over the touchable « पैनल बंद करें » (224 x 18 dp)
+#219 > touche 294 1134
+#219 DOIGT share_go «   शेयर करो »
+#219 DIALOGUE 0.3 s
+#220 ROUTE dialogue:share_progress | MODE pro | EMPREINTE da7b6c64c7 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#220 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#220 LAYOUT CONTRAST «   16% » 1.55:1 (needs 4.5:1, 14 sp)
+#220 LAYOUT CONTRAST « फिर भेजने के लिए ऐप चुनो। » 2.76:1 (needs 4.5:1, 13 sp)
+#220 > attends 20
+#220 DIALOGUE 5.3 s
+#221 ROUTE dialogue:share_progress | MODE pro | EMPREINTE d654c45bd8 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#221 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#221 LAYOUT CONTRAST «   100% » 1.55:1 (needs 4.5:1, 14 sp)
+#221 > attends 15
+#221 DIALOGUE 5.2 s
+#222 ROUTE dialogue:share_progress | MODE pro | EMPREINTE d654c45bd8 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#222 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#222 > attends 30
+#222 DIALOGUE 5.3 s
+#223 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 43f67a009a | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#223 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#223 > touche 486 749
+#223 DOIGT share_cancel « रद्द करो »
+#223 DIALOGUE 3.8 s
+#224 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d6a58084c3 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#224 SON Son : le morceau joue (partie « A »).
+#224 > touche 294 771
+#224 DOIGT export « गाने की फ़ाइल बनाओ »
+#225 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 26a2788a4c | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#225 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#225 > attends 25
+#226 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 20ebb64e5c | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#226 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#226 > touche 531 879
+#226 DOIGT tuto_fold
+#227 ROUTE tab_Mix | MODE pro | EMPREINTE a12c87389a | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#227 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#227 > touche 505 978
+#227 DOIGT tuto_next « अगला  »
+#228 ROUTE tab_Mix | MODE pro | EMPREINTE 9c35f261a6 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#228 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#228 > touche 505 978
+#228 DOIGT tuto_end_back «  स्टेप पर वापस जाओ »
+#229 ROUTE tab_Mix | MODE pro | EMPREINTE 9c3a6e9025 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#229 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#229 > touche 505 978
+#229 DOIGT tuto_next « अगला  »
+#230 ROUTE tab_Mix | MODE pro | EMPREINTE b97e1d278a | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#230 SON Son : le morceau joue (partie « C »).
+#230 > touche 294 895
+#230 DOIGT tuto_left_share « अध्याय 16/16 · अपना ट्रैक एक्सपोर्ट करो »
+#230 DIALOGUE 0.3 s
+#231 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 10d545503b | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#231 SON Son : le morceau joue (partie « C »).
+#231 LAYOUT OVERLAP « Music › BenStudio में सेव हुआ:
+⁨मेरा-प्रोजेक्ट-1-गाना-20261211-192620.m4a⁩ » over the touchable « पैनल बंद करें » (254 x 40 dp)
+#231 > touche 294 1134
+#231 DOIGT share_go «   शेयर करो »
+#231 DIALOGUE 0.3 s
+#232 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 8cf80cb398 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#232 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#232 > attends 30
+#232 DIALOGUE 5.3 s
+#233 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 43f67a009a | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#233 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#233 LAYOUT CONTRAST «   100% » 1.51:1 (needs 4.5:1, 14 sp)
+#233 > attends 30
+#233 DIALOGUE 5.3 s
+#234 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 1955d82298 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#234 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#234 > touche 486 749
+#234 DOIGT share_cancel « रद्द करो »
+#234 DIALOGUE 5.2 s
+#235 ROUTE tab_Mix | MODE pro | EMPREINTE 22bb3b8af5 | project=p-81c9fbcc tuto=trap/Pro active=true step=share done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#235 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#235 > fin
+#235 BENCH-VERDICT ok where=seat.fin
+#235 FIN : fin

@@ -1,0 +1,41 @@
+Écran 129 (588x1278)
+dessin @ 294,36
+texte « 808 » @ 253,108
+texte « बंद करो » @ 514,108
+bouton « चुप » @ 62,189
+bouton « सोलो » @ 159,189
+texte « आवाज़ » @ 253,258
+texte « +0.0 dB » @ 523,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « पैन » @ 37,400
+bouton « ? » @ 72,399
+texte « सेंटर » @ 546,399
+curseur [état « सेंटर », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  क्या बज रहा है » @ 156,559
+bouton (courbe) «  कर्व्स » @ 432,559
+texte « इफ़ेक्ट्स » @ 57,625
+texte « लगे इफ़ेक्ट्स: 0 / 8 » @ 104,670
+bouton + «   इफ़ेक्ट जोड़ो » @ 294,727
+texte « “क्रंची” ये भी सेट करता है: » @ 131,793
+texte « गंदगी » @ 269,826
+texte « 40% » @ 539,826
+curseur [état « 40% », à 40 %, poignée @ 241,880] @ 294,880
+bouton « ? » @ 147,952
+texte « तैयार वाइब्स » @ 75,953
+bouton « इसके लिए: 808 » [sélectionné] @ 117,1022
+bouton ★ « फ़ेवरेट » @ 280,1022
+bouton « माहौल » @ 402,1022
+bouton « रंग » @ 499,1022
+bouton « गंदगी » [coupé] @ 554,1022
+texte « स्टाइल: » @ 49,1106
+bouton « एसिड » @ 133,1106
+bouton « Techno » @ 254,1106
+bouton « DnB » @ 372,1106
+bouton « Dubstep » @ 494,1106
+bouton « मोटा बेस » @ 84,1190
+bouton « Growl » @ 209,1190
+bouton « Dubstep wob » @ 365,1190
+bouton « DnB reese » [coupé] @ 100,1258
+bouton « EDM पंप » [coupé] @ 250,1258
+bouton « Pump » [coupé] @ 377,1258
+bouton « क्रंची » [coupé, sélectionné] @ 485,1258

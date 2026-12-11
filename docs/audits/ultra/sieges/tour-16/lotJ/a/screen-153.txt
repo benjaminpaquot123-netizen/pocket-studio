@@ -1,0 +1,29 @@
+Écran 153 (588x1278)
+texte « Effets · Mélodie » @ 184,60
+texte « Effets en place : 0 sur 8 » @ 171,123
+bouton ✕ «   Fermer la liste des effets » @ 294,180
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,249
+texte « Distorsion & couleur » @ 156,300
+bouton + « Égaliseur » @ 136,360
+bouton + « Saturation » @ 320,360
+bouton + « Bitcrusher » @ 141,435
+bouton + « EQ paramétrique » @ 362,435
+bouton + « Vieux vinyle » @ 150,510
+bouton + « Talkie-walkie » @ 365,510
+bouton + « Distorsion » @ 141,585
+bouton + « Basse audible » @ 348,585
+texte « Filtres & mouvement » @ 156,645
+bouton + « Chorus » @ 125,705
+bouton + « Filtre » @ 270,705
+bouton + « Flanger » @ 417,705
+bouton + « Phaser » @ 123,780
+bouton + « Trémolo » @ 284,780
+bouton + « Wah-wah » @ 137,855
+bouton + « Auto-pan » @ 317,855
+bouton + « Wobble » @ 126,930
+texte « Espace » @ 89,990
+bouton + « Élargisseur » @ 146,1050
+bouton + « Écho » @ 312,1050
+bouton + « Écho ping-pong » [coupé] @ 170,1117
+bouton + « Réverbe » [coupé] @ 376,1117
+texte « Fermer » @ 482,1206

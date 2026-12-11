@@ -1,0 +1,47 @@
+Écran 144 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 150  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Remix Séparer » [coupé] @ 75,186
+bouton « Accords Hoover » @ 204,186
+bouton « Mélodie Supersaw » ⋮ @ 367,186
+icône ♪ « Son » @ 516,186
+image ← @ 10,187
+image → @ 577,187
+texte « Partie : A » @ 67,249
+bouton « Clavier » [coupé] @ 78,280
+bouton « Notes » [coupé, sélectionné] @ 203,280
+icône (poubelle et traits) «  Vider » [coupé] @ 508,283
+texte « Régler le son de la piste ↓ » @ 170,354
+bouton ● «  Enregistrer ma mélodie » [coupé] @ 175,439
+icône (chronomètre) «  1 » [coupé] @ 387,439
+bouton « ? » @ 548,447
+texte « Le lead Chapitre 5/14 · Étape 2/3 · Pro » @ 207,522
+icône (liste) « Chapitres » @ 444,522
+icône ⌄ @ 531,522
+texte « À toi : dans « Régler le son de la piste » de la Mélodie, monte « Épaisseur (désaccord) » d'au moins 15 : le lead devient un mur. » @ 294,639
+texte « Épaisseur (désaccord) : encore +15 » [coupé] @ 197,705
+icône « Lire la suite » ⌄ @ 294,741
+bouton (doigt qui touche) «   Y aller » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+icône ↷ « Rétablir » [désactivé] @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 150 Tempo » @ 407,1062
+icône (trois points reliés) « Partager » @ 519,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

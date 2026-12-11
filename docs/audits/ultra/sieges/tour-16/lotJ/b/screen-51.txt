@@ -1,0 +1,29 @@
+Écran 51 (588x1278)
+texte « हिट 13 » @ 262,301
+icône ✕ @ 534,301
+bouton « ज़ोरदार » [sélectionné] @ 167,379
+bouton « मीडियम » @ 285,379
+bouton « सॉफ़्ट » @ 396,379
+texte « वेलोसिटी » @ 63,379
+texte « हिट 13 का खिसकाव » @ 265,436
+texte « +0 ms » @ 537,436
+curseur [état « +0 ms », à 50 %, poignée @ 298,493] @ 298,493
+texte « रोल » @ 42,571
+bouton « ×1 » [sélectionné] @ 106,571
+bouton « ×2 » @ 187,571
+bouton « ×3 » @ 270,571
+bouton « ×4 » @ 354,571
+bouton « ×6 » @ 437,571
+bouton « ×8 » @ 520,571
+texte « ट्रिपलेट » @ 55,628
+bouton « 2 खानों में 3 » @ 100,685
+bouton « बीट पर 6 » @ 243,685
+bouton « ↗ ऊपर जाता » [désactivé] @ 104,763
+bouton « बराबर » [désactivé, sélectionné] @ 238,763
+bouton « ↘ नीचे जाता » [désactivé] @ 370,763
+texte « पूरी बीट ×2 पर (1/32 बर्स्ट) » @ 157,841
+bouton « 100% » [sélectionné] @ 207,919
+bouton « 75% » @ 315,919
+bouton « 50% » @ 418,919
+bouton « 25% » @ 521,919
+texte « बजने का चांस » @ 83,919

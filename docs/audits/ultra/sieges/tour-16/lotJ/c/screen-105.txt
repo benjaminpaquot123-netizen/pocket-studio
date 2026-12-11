@@ -1,0 +1,5 @@
+Écran 105 (588x1278)
+texte « Replace your effects? » @ 222,543
+texte « This ambience replaces the effects you set on this track. » @ 294,621
+texte « Cancel » @ 367,723
+texte « Replace » @ 492,723

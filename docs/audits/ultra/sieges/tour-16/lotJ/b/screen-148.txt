@@ -1,0 +1,52 @@
+Écran 148 (588x1278)
+icône (dossier ouvert) ✓ « मेरा प्रोजेक्ट 1 सेव हो गया » @ 147,42
+texte « प्रो » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ■ « यह पार्ट » @ 543,42
+bouton « 140  BPM » @ 73,126
+icône (flèches en boucle) « A लूप में बार 4/8 » [désactivé] @ 218,126
+bouton « ? » @ 543,126
+onglet « रीमिक्स अलग करो » [coupé] @ 36,210
+bouton « 808 » @ 104,210
+bouton « कॉर्ड्स स्ट्रिंग्स » @ 203,210
+bouton « मेलोडी Plucked बेस » ⋮ @ 354,210
+icône ♪ « साउंड » @ 512,210
+image ← @ 10,211
+image → @ 577,211
+texte « पार्ट: A » @ 48,273
+dessin « G5 » [coupé] @ 69,297
+dessin « G♭5 » @ 69,316
+dessin « F5 » @ 69,346
+dessin « E5 » @ 69,376
+dessin « E♭5 » @ 69,406
+dessin « D5 » @ 69,436
+dessin « D♭5 » @ 69,466
+texte « C5 » @ 69,496
+dessin « B4 » @ 69,526
+dessin « B♭4 » @ 69,556
+dessin « A4 » @ 69,586
+dessin « A♭4 » @ 69,615
+dessin « नोट ग्रिड: 0 नोट » [coupé] @ 321,462
+icône (liste) « अध्याय » @ 459,678
+texte « तुम्हारा पहला पार्ट: मुखड़ा अध्याय 8/16 · स्टेप 1/2 · प्रो » @ 222,678
+icône ⌄ @ 531,678
+texte « चरण बिना किए छोड़ा गया: यह अभी बाकी है, ट्यूटोरियल के अंत में इसकी याद दिलाई जाएगी। » @ 294,771
+texte « अपना लूप कुछ सेकंड सुनो, फिर उदाहरण। » @ 202,828
+bouton ▶ «  उदाहरण सुनो » @ 294,894
+icône ← «  पिछला » @ 84,978
+icône « अगला  » → @ 505,978
+icône ↶ « पूर्ववत करो » @ 72,1062
+icône ↷ « फिर से करो » [désactivé] @ 180,1062
+bouton ■ « गाना » @ 288,1062
+texte « 140 टेम्पो » @ 402,1062
+icône (trois points reliés) « शेयर करो » @ 516,1062
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

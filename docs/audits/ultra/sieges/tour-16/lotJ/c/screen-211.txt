@@ -1,0 +1,54 @@
+Écran 211 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 140  BPM » @ 73,114
+icône « Build-up bar 17/112 » ▾ @ 227,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Slide a fader for the volume; tap a track's name for its effects and curves. » [coupé] @ 294,165
+texte « Bass » [coupé] @ 46,244
+bouton (haut-parleur et ondes) [coupé, allumé, état « on »] @ 19,327
+bouton (casque) [état « off »] @ 51,327
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 42,379] @ 42,400
+texte « Sub » @ 144,244
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 117,327
+bouton (casque) [état « off »] @ 171,327
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 156,400] @ 144,400
+texte « Chords » @ 264,244
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 237,327
+bouton (casque) [état « off »] @ 291,327
+curseur [coupé, état « -4.9 dB », à 60 %, poignée @ 268,400] @ 264,400
+texte « Melody » @ 384,244
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 357,327
+bouton (casque) [état « off »] @ 411,327
+curseur [coupé, état « -4.9 dB », à 60 %, poignée @ 388,400] @ 384,400
+texte « Remix » @ 504,244
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 477,327
+bouton (casque) [état « off »] @ 531,327
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 516,400] @ 504,400
+icône (liste) « Chapters » @ 447,483
+texte « The mix Chapter 15/17 · Step 3/3 · Pro » @ 210,483
+icône ⌄ @ 531,483
+texte « Balancing guidelines: the Sub very present and right in the middle, the kick short, the snare and the clap wide, the wobble just below the drums, pad and bell far behind. Compare with the example song. » @ 294,636
+texte « ▸ Why? » @ 294,750
+bouton ✓ «   Got it » @ 294,813
+bouton ▶ «  Listen to the example » @ 294,897
+icône ← «  Previous » @ 101,978
+icône « Next  » → @ 508,978
+icône ↶ « Undo » @ 72,1062
+icône ↷ « Redo » [désactivé] @ 180,1062
+bouton ▶ « the song » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône (trois points reliés) « Share » @ 516,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

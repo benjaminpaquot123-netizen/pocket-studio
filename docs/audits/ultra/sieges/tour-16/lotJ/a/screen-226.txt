@@ -1,0 +1,10 @@
+Écran 226 (588x1278)
+texte « Que veux-tu faire bouger ? » @ 280,175
+bouton « Envoi réverbe Plus ou moins de réverbe : de l'espace, du lointain. » [coupé] @ 294,266
+bouton « Envoi écho Plus ou moins d'écho : des répétitions en rythme. » @ 294,359
+bouton « Distorsion Drive Pousse le son dans le rouge : chaud (overdrive), baveux (fuzz), tranchant (écrêtage) ou métallique (repliement). » @ 294,479
+bouton « Distorsion Tonalité Pousse le son dans le rouge : chaud (overdrive), baveux (fuzz), tranchant (écrêtage) ou métallique (repliement). » @ 294,626
+bouton « Distorsion Type Pousse le son dans le rouge : chaud (overdrive), baveux (fuzz), tranchant (écrêtage) ou métallique (repliement). » @ 294,773
+bouton « Distorsion Mélange Pousse le son dans le rouge : chaud (overdrive), baveux (fuzz), tranchant (écrêtage) ou métallique (repliement). » @ 294,920
+bouton « Place Le son va à gauche ou à droite. » [coupé] @ 294,1008
+texte « Fermer » @ 482,1091

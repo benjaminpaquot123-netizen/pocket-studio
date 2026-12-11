@@ -1,0 +1,1350 @@
+#0 SIEGE lang=en device=phone font=100 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.9 simule_s=2.4 jvm_s=22.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE f58523866b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 491 1164
+#1 DOIGT scroll_hint « ↓ 4 more »
+#2 ROUTE launch | MODE pro | EMPREINTE cb46de3b6e | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 400
+#2 DOIGT rien
+#3 ROUTE launch | MODE pro | EMPREINTE 4861d11e1b | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « Open another song, copy or rename it. » 4.12:1 (needs 4.5:1, 14 sp)
+#3 > touche 294 922
+#3 DOIGT launch_learn « I'm learning »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 795d27d067 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1037
+#4 DOIGT mode_card_pro « Pro »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 0823e34429 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 294 1150 294 250
+#5 DOIGT tuto_style_house « House »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE cc0337c719 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 1111
+#6 DOIGT tuto_style_dubstep « Dubstep »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE 83f40c82d6 | project=p-fa05905e tuto=dubstep/Pro active=true step=ref done=0 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « Cymbal » 1.76:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « Shaker » 2.43:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT TARGET « ▸ Why? » 364 x 20 dp (touch 364 x 48)
+#7 > touche 294 894
+#7 DOIGT tuto_listen «  Listen to the example »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 6a22b1f5cd | project=p-fa05905e tuto=dubstep/Pro active=true step=ref done=0 chapters=- playing=false
+#8 SON Son : l'exemple du tuto joue (encore 7 s).
+#8 > touche 508 978
+#8 DOIGT tuto_next « Next  »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 2060c9fd8f | project=p-fa05905e tuto=dubstep/Pro active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 73 114
+#9 DOIGT top_tempo « Tempo: 120 BPM »
+#10 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 164882150f | project=p-fa05905e tuto=dubstep/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « Tempo » over the touchable « Close panel » (73 x 28 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « Close panel » (7 x 15 dp)
+#10 LAYOUT OVERLAP « Close » over the touchable « Close panel » (39 x 20 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « Close panel » (86 x 53 dp)
+#10 LAYOUT OVERLAP «  BPM » over the touchable « Close panel » (39 x 24 dp)
+#10 LAYOUT OVERLAP « Between 40 and 300 » over the touchable « Close panel » (139 x 20 dp)
+#10 LAYOUT OVERLAP « 70 » over the touchable « Close panel » (21 x 19 dp)
+#10 LAYOUT OVERLAP « 90 » over the touchable « Close panel » (21 x 19 dp)
+#10 LAYOUT OVERLAP « 120 » over the touchable « Close panel » (32 x 19 dp)
+#10 LAYOUT OVERLAP « 140 » over the touchable « Close panel » (32 x 19 dp)
+#10 LAYOUT OVERLAP « 174 » over the touchable « Close panel » (32 x 19 dp)
+#10 LAYOUT OVERLAP « ½ » over the touchable « Close panel » (14 x 24 dp)
+#10 LAYOUT OVERLAP « ×2 » over the touchable « Close panel » (21 x 24 dp)
+#10 LAYOUT OVERLAP « 1 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 2 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 3 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 4 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 5 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 6 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 7 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 8 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 9 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « 0 » over the touchable « Close panel » (14 x 27 dp)
+#10 LAYOUT OVERLAP « OK » over the touchable « Close panel » (33 x 27 dp)
+#10 LAYOUT OVERLAP « Tap in time » over the touchable « Close panel » (84 x 24 dp)
+#10 LAYOUT OVERLAP « Tap here on each beat: the tempo follows. » over the touchable « Close panel » (253 x 18 dp)
+#10 > touche 460 678
+#10 DOIGT tempo_preset_174 « 174 »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE ed92671566 | project=p-fa05905e tuto=dubstep/Pro active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 72 1062
+#11 DOIGT thumb_undo « Undo »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE 294a8be212 | project=p-fa05905e tuto=dubstep/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 73 114
+#12 DOIGT top_tempo « Tempo: 120 BPM »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 164882150f | project=p-fa05905e tuto=dubstep/Pro active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 > touche 355 678
+#13 DOIGT tempo_preset_140 « 140 »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE bebfb0e060 | project=p-fa05905e tuto=dubstep/Pro active=true step=tempo done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 > touche 424 975
+#14 DOIGT tuto_next_big « Next step  »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 85a1dcdf6b | project=p-fa05905e tuto=dubstep/Pro active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 396 42
+#15 DOIGT top_scene « Current part: A. Tap to change part. »
+#16 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE d6891afc35 | project=p-fa05905e tuto=dubstep/Pro active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 > retour
+#16 RETOUR
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 85a1dcdf6b | project=p-fa05905e tuto=dubstep/Pro active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 294 805
+#17 DOIGT tuto_do « Take me there »
+#18 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 392389d9e1 | project=p-fa05905e tuto=dubstep/Pro active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « Song key » over the touchable « Close panel » (98 x 28 dp)
+#18 LAYOUT OVERLAP « Song key: none » over the touchable « Close panel » (102 x 20 dp)
+#18 LAYOUT OVERLAP « Scale » over the touchable « Close panel » (37 x 20 dp)
+#18 LAYOUT OVERLAP « Major » over the touchable « Close panel » (43 x 24 dp)
+#18 LAYOUT OVERLAP « Minor » over the touchable « Close panel » (43 x 24 dp)
+#18 LAYOUT OVERLAP « Dorian » over the touchable « Close panel » (49 x 24 dp)
+#18 LAYOUT OVERLAP « Minor penta » over the touchable « Close panel » (91 x 24 dp)
+#18 LAYOUT OVERLAP « Major penta » over the touchable « Close panel » (90 x 24 dp)
+#18 LAYOUT OVERLAP « Blues » over the touchable « Close panel » (42 x 24 dp)
+#18 LAYOUT OVERLAP « Phrygian » over the touchable « Close panel » (66 x 24 dp)
+#18 LAYOUT OVERLAP « Harmonic minor » over the touchable « Close panel » (120 x 24 dp)
+#18 LAYOUT OVERLAP « Key » over the touchable « Close panel » (25 x 20 dp)
+#18 LAYOUT OVERLAP « C » over the touchable « Close panel » (12 x 24 dp)
+#18 LAYOUT OVERLAP « C♯ » over the touchable « Close panel » (21 x 24 dp)
+#18 LAYOUT OVERLAP « D » over the touchable « Close panel » (11 x 24 dp)
+#18 LAYOUT OVERLAP « E♭ » over the touchable « Close panel » (15 x 24 dp)
+#18 LAYOUT OVERLAP « E » over the touchable « Close panel » (9 x 24 dp)
+#18 LAYOUT OVERLAP « F » over the touchable « Close panel » (9 x 24 dp)
+#18 LAYOUT OVERLAP « F♯ » over the touchable « Close panel » (18 x 24 dp)
+#18 LAYOUT OVERLAP « G » over the touchable « Close panel » (12 x 24 dp)
+#18 LAYOUT OVERLAP « A♭ » over the touchable « Close panel » (17 x 24 dp)
+#18 LAYOUT OVERLAP « A » over the touchable « Close panel » (11 x 24 dp)
+#18 LAYOUT OVERLAP « B♭ » over the touchable « Close panel » (16 x 24 dp)
+#18 LAYOUT OVERLAP « B » over the touchable « Close panel » (11 x 24 dp)
+#18 LAYOUT OVERLAP « Done! The song's colour is chosen. » over the touchable « Close panel » (275 x 24 dp)
+#18 LAYOUT OVERLAP « Back to the tutorial » over the touchable « Close panel » (132 x 20 dp)
+#18 > touche 104 825
+#18 DOIGT tuto_scale_Phrygian « Phrygian »
+#19 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 3b119bee1e | project=p-fa05905e tuto=dubstep/Pro active=true step=key done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Phrygian » over the touchable « Close panel » (71 x 24 dp)
+#19 > touche 418 957
+#19 DOIGT tuto_root_4 « E »
+#20 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE ec0742b39e | project=p-fa05905e tuto=dubstep/Pro active=true step=key done=3 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Song key: E · Phrygian » over the touchable « Close panel » (148 x 20 dp)
+#20 LAYOUT OVERLAP « E » over the touchable « Close panel » (10 x 24 dp)
+#20 > touche 294 1203
+#20 DOIGT tuto_key_continue « Back to the tutorial »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 2e632dd4a2 | project=p-fa05905e tuto=dubstep/Pro active=true step=key done=3 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 468 978
+#21 DOIGT tuto_chapter_next_folded « Next chapter »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 6dca60dd63 | project=p-fa05905e tuto=dubstep/Pro active=true step=ready done=3 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 294 894
+#22 DOIGT tuto_mark «   Got it »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 46912bbdb5 | project=p-fa05905e tuto=dubstep/Pro active=true step=kick_hear done=4 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 508 978
+#23 DOIGT tuto_next « Next  »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 7e308cdbfd | project=p-fa05905e tuto=dubstep/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 1 » 3.95:1 (needs 4.5:1, 12 sp)
+#24 > touche 294 720
+#24 DOIGT tuto_text_more « Read on »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 3974b80ba0 | project=p-fa05905e tuto=dubstep/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 70 381
+#25 DOIGT step_0 « Kick, Step 1 »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE f622fa0a9f | project=p-fa05905e tuto=dubstep/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 197 461
+#26 DOIGT step_10 « Kick, Step 11 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE c430ced501 | project=p-fa05905e tuto=dubstep/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 294 807
+#27 DOIGT tuto_need «   Switch to 2 bars »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 1d9a0e0f3a | project=p-fa05905e tuto=dubstep/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « All pads » 1.26:1 (needs 4.5:1, 14 sp)
+#28 > touche 453 555
+#28 DOIGT step_22 « Kick, Step 7 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE a41ac1d3e5 | project=p-fa05905e tuto=dubstep/Pro active=true step=kick_do done=6 chapters=1,2 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 468 978
+#29 DOIGT tuto_chapter_next_folded « Next chapter »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 2beff1560f | project=p-fa05905e tuto=dubstep/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « 3 » 3.44:1 (needs 4.5:1, 12 sp)
+#30 > retour
+#30 RETOUR
+#31 ROUTE launch | MODE pro | EMPREINTE 0cfd1fec1b | project=p-fa05905e tuto=dubstep/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 294 294
+#31 DOIGT launch_continue « Keep going »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 59ca34d369 | project=p-fa05905e tuto=dubstep/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Bar 2 · 1 cell → » 1.25:1 (needs 3.0:1, 14 sp)
+#32 > touche 70 384
+#32 DOIGT step_8 « Snare, Step 9 »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 7a0157d3aa | project=p-fa05905e tuto=dubstep/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#33 > glisse 294 300 294 520
+#33 DOIGT rien
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 81a7a57dea | project=p-fa05905e tuto=dubstep/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « 3 » 1.35:1 (needs 4.5:1, 12 sp)
+#34 > touche 447 361
+#34 DOIGT tuto_bar_go « Bar 2 · 1 cell → »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 46f62831e1 | project=p-fa05905e tuto=dubstep/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « Follow » 4.02:1 (needs 4.5:1, 14 sp)
+#35 > touche 70 499
+#35 DOIGT step_24 « Snare, Step 9 »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 39a786447c | project=p-fa05905e tuto=dubstep/Pro active=true step=snare_do done=7 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CUT «  Listen to the example » ellipsized (« … »)
+#36 > touche 493 975
+#36 DOIGT tuto_next_big « Next step  »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 0997f26937 | project=p-fa05905e tuto=dubstep/Pro active=true step=clap_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 70 499
+#37 DOIGT step_8 « Clap, Step 9 »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE fe3e9d4679 | project=p-fa05905e tuto=dubstep/Pro active=true step=clap_do done=7 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « Bar 1/2 » 3.95:1 (needs 4.5:1, 13 sp)
+#38 > touche 447 268
+#38 DOIGT tuto_bar_go « Bar 2 · 1 cell → »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE cdeef5de6b | project=p-fa05905e tuto=dubstep/Pro active=true step=clap_do done=7 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 70 499
+#39 DOIGT step_24 « Clap, Step 9 »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 23147a662f | project=p-fa05905e tuto=dubstep/Pro active=true step=clap_do done=8 chapters=1,2,3 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 493 975
+#40 DOIGT tuto_next_big « Next chapter  »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE c788f68f2c | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « 1 » 3.60:1 (needs 4.5:1, 12 sp)
+#41 > touche 70 420
+#41 DOIGT step_0 « Hi-hat, Step 1 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE eee71a0b8a | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 197 421
+#42 DOIGT step_2 « Hi-hat, Step 3 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 386e76876b | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « 2 » 3.23:1 (needs 4.5:1, 12 sp)
+#43 > touche 325 421
+#43 DOIGT step_4 « Hi-hat, Step 5 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE e094449ab0 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 453 421
+#44 DOIGT step_6 « Hi-hat, Step 7 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE c9f3069898 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 197 500
+#45 DOIGT step_10 « Hi-hat, Step 11 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 2220267b97 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « 4 » 3.27:1 (needs 4.5:1, 12 sp)
+#46 > touche 325 500
+#46 DOIGT step_12 « Hi-hat, Step 13 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 3117dd6902 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 453 500
+#47 DOIGT step_14 « Hi-hat, Step 15 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 1e1b51bba1 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 517 500
+#48 DOIGT step_15 « Hi-hat, Step 16 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 1a202cca2a | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 438 268
+#49 DOIGT tuto_bar_go « Bar 2 · 8 cells → »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 49ca579de5 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 70 420
+#50 DOIGT step_16 « Hi-hat, Step 1 »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE 51b5490d7c | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 197 421
+#51 DOIGT step_18 « Hi-hat, Step 3 »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 0844c87c27 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 325 421
+#52 DOIGT step_20 « Hi-hat, Step 5 »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 198253b6cc | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 453 421
+#53 DOIGT step_22 « Hi-hat, Step 7 »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE b27252bec6 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 197 500
+#54 DOIGT step_26 « Hi-hat, Step 11 »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE d95dadc2cc | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « 4 » 3.23:1 (needs 4.5:1, 12 sp)
+#55 > touche 325 500
+#55 DOIGT step_28 « Hi-hat, Step 13 »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE d817456e13 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 453 500
+#56 DOIGT step_30 « Hi-hat, Step 15 »
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE e56985d739 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 517 500
+#57 DOIGT step_31 « Hi-hat, Step 16 »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 3e3cdf78db | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#58 SON Son : rien ne joue.
+#58 > appui-long 70 420
+#58 DOIGT step_16 « Hi-hat, Step 1 »
+#59 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE b391093259 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 422 204
+#59 DOIGT roll_force_2 « Soft »
+#60 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8683d9eea4 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 534 126
+#60 DOIGT roll_close
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE a66ceea668 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#61 SON Son : rien ne joue.
+#61 > glisse 294 300 294 520
+#61 DOIGT rien
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE ef35b89c62 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 508 978
+#62 DOIGT tuto_next « Next  »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE e734f33b31 | project=p-fa05905e tuto=dubstep/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 508 978
+#63 DOIGT tuto_next « Next  »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 69cd32b92e | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 261 352
+#64 DOIGT step_3 « Rim, Step 4 »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 8c50093e16 | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 453 352
+#65 DOIGT step_6 « Rim, Step 7 »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 9e501bc451 | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 261 431
+#66 DOIGT step_11 « Rim, Step 12 »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 4548cffa2a | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 453 431
+#67 DOIGT step_14 « Rim, Step 15 »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 69d1dafcb2 | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 438 232
+#68 DOIGT tuto_bar_go « Bar 2 · 4 cells → »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 46cc4dd460 | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 261 352
+#69 DOIGT step_19 « Rim, Step 4 »
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 783481a298 | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 453 352
+#70 DOIGT step_22 « Rim, Step 7 »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE f9a0df8b2f | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 261 431
+#71 DOIGT step_27 « Rim, Step 12 »
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 869b5fc00b | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=8 chapters=1,2,3 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 453 431
+#72 DOIGT step_30 « Rim, Step 15 »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 9c49520c66 | project=p-fa05905e tuto=dubstep/Pro active=true step=perc_do done=9 chapters=1,2,3 playing=false
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « ⇠ » 4.36:1 (needs 4.5:1, 14 sp)
+#73 > touche 493 975
+#73 DOIGT tuto_next_big « Next step  »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE c421e5b6bf | project=p-fa05905e tuto=dubstep/Pro active=true step=swing done=9 chapters=1,2,3 playing=false
+#74 SON Son : rien ne joue.
+#74 > glisse 135 459 199 459
+#74 DOIGT dans:rhythm_swing « Swing »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE 34a4b81ff2 | project=p-fa05905e tuto=dubstep/Pro active=true step=swing done=9 chapters=1,2,3 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 502 459
+#75 DOIGT swing_plus « Swing +1 »
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE 3ecb8f3708 | project=p-fa05905e tuto=dubstep/Pro active=true step=swing done=9 chapters=1,2,3 playing=false
+#76 SON Son : rien ne joue.
+#76 > tape 502 459 6 400
+#76 DOIGT swing_plus « Swing +1 »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE 3e4c43c844 | project=p-fa05905e tuto=dubstep/Pro active=true step=swing done=10 chapters=1,2,3 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « + » 4.40:1 (needs 4.5:1, 16 sp)
+#77 > touche 493 975
+#77 DOIGT tuto_next_big « Next step  »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE b41cd34bda | project=p-fa05905e tuto=dubstep/Pro active=true step=drums_hear done=10 chapters=1,2,3 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « Metronome » 4.22:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « Count-in » 4.31:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « ? » 3.72:1 (needs 4.5:1, 12 sp)
+#78 > touche 294 813
+#78 DOIGT tuto_play_mine «   Listen to your result »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE bd127d9a7b | project=p-fa05905e tuto=dubstep/Pro active=true step=drums_hear done=10 chapters=1,2,3 playing=true
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT CONTRAST « ? » 3.60:1 (needs 4.5:1, 12 sp)
+#79 > touche 294 897
+#79 DOIGT tuto_listen «  Listen to the example »
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE 7057857de9 | project=p-fa05905e tuto=dubstep/Pro active=true step=drums_hear done=10 chapters=1,2,3 playing=false
+#80 SON Son : l'exemple du tuto joue (encore 3 s).
+#80 > touche 508 978
+#80 DOIGT tuto_next « Next  »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE 5112e3b1c5 | project=p-fa05905e tuto=dubstep/Pro active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#81 SON Son : l'exemple du tuto joue (encore 2 s).
+#81 > touche 493 975
+#81 DOIGT tuto_next_big « Next step  »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE a5f263aaba | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_hear done=11 chapters=1,2,3 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 508 978
+#82 DOIGT tuto_next « Next  »
+#83 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 680450abbc | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 294 807
+#83 DOIGT tuto_need «   Create the Bass track »
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 22ccef68a7 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#84 SON Son : rien ne joue.
+#84 LAYOUT TARGET « E3 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « E♭3 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « D3 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « D♭3 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « C3 C3 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « B2 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « B♭2 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « A2 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « A♭2 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « G2 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « G♭2 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « F2 Play » 36 x 15 dp (touch 48 x 48)
+#84 LAYOUT TARGET « E2 Play » 36 x 15 dp (touch 48 x 48)
+#84 > touche 210 805
+#84 DOIGT rien
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE c3c3a77d4b | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#85 SON Son : 1 note du synthé.
+#85 > touche 432 805
+#85 DOIGT rien
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 5e4a534fc4 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#86 SON Son : 1 note du synthé.
+#86 > touche 515 529
+#86 DOIGT rien
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE cfb1b16d97 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#87 SON Son : 1 note du synthé.
+#87 > touche 294 402
+#87 DOIGT tuto_notes_left « Bass · bar 1/8 »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE 8b4b4e1edc | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « 2 more dotted notes to tap » 4.18:1 (needs 4.5:1, 14 sp)
+#88 > touche 265 805
+#88 DOIGT rien
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE 4c825cce7e | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#89 SON Son : 1 note du synthé.
+#89 > touche 460 782
+#89 DOIGT rien
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 175c5af24c | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=12 chapters=1,2,3 playing=false
+#90 SON Son : 1 note du synthé.
+#90 > touche 485 408
+#90 DOIGT tuto_roll_copy « Copy »
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 28ce888c68 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_do done=13 chapters=1,2,3,5 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 468 978
+#91 DOIGT tuto_chapter_next_folded « Next chapter »
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 8ab1c0e4a4 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_knobs done=13 chapters=1,2,3,5 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 157 354
+#92 DOIGT synth_to_sound « Set the track's sound ↓ »
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE d52cd2d5cd | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_knobs done=13 chapters=1,2,3,5 playing=false
+#93 SON Son : rien ne joue.
+#93 LAYOUT LABEL « knob_9 » long press without text nor description
+#93 > glisse 270 306 380 306
+#93 DOIGT dans:tuto_knob_8 « Cutoff »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE 5174ab57df | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_knobs done=13 chapters=1,2,3,5 playing=false
+#94 SON Son : rien ne joue.
+#94 > glisse 270 438 380 438
+#94 DOIGT dans:tuto_knob_9 « Resonance »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 2fa0050484 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_knobs done=14 chapters=1,2,3,5 playing=false
+#95 SON Son : rien ne joue.
+#95 LAYOUT LABEL « knob_10 » long press without text nor description
+#95 LAYOUT LABEL « knob_15 » long press without text nor description
+#95 > touche 493 975
+#95 DOIGT tuto_next_big « Next step  »
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE 5efd3d7449 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_sub done=14 chapters=1,2,3,5 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 294 807
+#96 DOIGT tuto_need «   Copy the bass an octave lower »
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE abc234e9ec | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_sub done=15 chapters=1,2,3,5 playing=false
+#97 SON Son : rien ne joue.
+#97 LAYOUT TARGET « E♭2 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « D2 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « D♭2 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « C2 C2 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « B1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « B♭1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « A1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « A♭1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « G1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « G♭1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « F1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « E1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « E♭1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « D1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « D♭1 Play » 36 x 15 dp (touch 48 x 48)
+#97 LAYOUT TARGET « C1 C1 Play » 36 x 15 dp (touch 48 x 48)
+#97 > touche 493 975
+#97 DOIGT tuto_next_big « Next step  »
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE 12857bed91 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 294 1158
+#98 DOIGT tab_Mix « Mix »
+#99 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bf38c61e47 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#99 SON Son : rien ne joue.
+#99 LAYOUT CUT « Your turn: in Mix, put the “Pump” effect on the Sub track, then on the Bass track: they duck at each kick (sidechain). It's mostly the Sub that fights the kick in the low end. » ellipsized (« … »)
+#99 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#99 > touche 444 335
+#99 DOIGT strip_more_5 « Sub »
+#100 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f9ff9ebe2a | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP « Sub » over the touchable « Close panel » (42 x 28 dp)
+#100 LAYOUT OVERLAP « Muted » over the touchable « Close panel » (43 x 20 dp)
+#100 LAYOUT OVERLAP « Solo » over the touchable « Close panel » (31 x 20 dp)
+#100 LAYOUT OVERLAP « Volume » over the touchable « Close panel » (57 x 24 dp)
+#100 LAYOUT OVERLAP « +0.0 dB » over the touchable « Close panel » (54 x 17 dp)
+#100 LAYOUT OVERLAP « Pan » over the touchable « Close panel » (28 x 24 dp)
+#100 LAYOUT OVERLAP « Centre » over the touchable « Close panel » (45 x 17 dp)
+#100 LAYOUT OVERLAP «  What's playing » over the touchable « Close panel » (105 x 20 dp)
+#100 LAYOUT OVERLAP «  Curves » over the touchable « Close panel » (52 x 20 dp)
+#100 LAYOUT OVERLAP « Effects » over the touchable « Close panel » (47 x 20 dp)
+#100 LAYOUT OVERLAP « Effects in place: 0 of 8 » over the touchable « Close panel » (152 x 20 dp)
+#100 LAYOUT OVERLAP « None yet: add an effect, or tap a ready-made vibe. » over the touchable « Close panel » (306 x 18 dp)
+#100 LAYOUT OVERLAP «   Add an effect » over the touchable « Close panel » (97 x 20 dp)
+#100 LAYOUT OVERLAP « Ready-made vibes » over the touchable « Close panel » (127 x 20 dp)
+#100 LAYOUT OVERLAP « For: Sub » over the touchable « Close panel » (57 x 20 dp)
+#100 LAYOUT OVERLAP « Favourites » over the touchable « Close panel » (71 x 20 dp)
+#100 LAYOUT OVERLAP « Ambience » over the touchable « Close panel » (69 x 20 dp)
+#100 LAYOUT OVERLAP « Colour » over the touchable « Close panel » (13 x 20 dp)
+#100 LAYOUT OVERLAP « Style: » over the touchable « Close panel » (34 x 18 dp)
+#100 LAYOUT OVERLAP « Acid » over the touchable « Close panel » (31 x 20 dp)
+#100 LAYOUT OVERLAP « Techno » over the touchable « Close panel » (51 x 20 dp)
+#100 LAYOUT OVERLAP « DnB » over the touchable « Close panel » (28 x 20 dp)
+#100 LAYOUT OVERLAP « Dubstep » over the touchable « Close panel » (57 x 20 dp)
+#100 LAYOUT OVERLAP « Fat bass » over the touchable « Close panel » (57 x 20 dp)
+#100 LAYOUT OVERLAP « Growl » over the touchable « Close panel » (41 x 20 dp)
+#100 LAYOUT OVERLAP « Dubstep wob » over the touchable « Close panel » (90 x 20 dp)
+#100 LAYOUT OVERLAP « DnB reese » over the touchable « Close panel » (69 x 20 dp)
+#100 LAYOUT OVERLAP « EDM pump » over the touchable « Close panel » (74 x 20 dp)
+#100 LAYOUT OVERLAP « Pump » over the touchable « Close panel » (40 x 20 dp)
+#100 LAYOUT OVERLAP « Crunchy » over the touchable « Close panel » (58 x 20 dp)
+#100 LAYOUT OVERLAP « Distortion » over the touchable « Close panel » (68 x 20 dp)
+#100 LAYOUT OVERLAP « No effect » over the touchable « Close panel » (62 x 20 dp)
+#100 LAYOUT OVERLAP « The sound as it is: no more effects, macros at rest. » over the touchable « Close panel » (303 x 11 dp)
+#100 > touche 410 1142
+#100 DOIGT fx_preset_pump « Pump »
+#101 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 47114ea6af | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#101 SON Son : rien ne joue.
+#101 LAYOUT OVERLAP « Effects in place: 1 of 8 » over the touchable « Close panel » (149 x 20 dp)
+#101 LAYOUT OVERLAP « 1. Pump » over the touchable « Close panel » (54 x 20 dp)
+#101 > touche 516 108
+#101 DOIGT strip_sheet_close « Close »
+#102 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0dc22065fc | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#102 SON Son : rien ne joue.
+#102 > touche 324 335
+#102 DOIGT strip_more_2 « Bass »
+#103 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4f01339b25 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « Bass » over the touchable « Close panel » (51 x 28 dp)
+#103 LAYOUT OVERLAP « Effects in place: 3 of 8 » over the touchable « Close panel » (151 x 20 dp)
+#103 LAYOUT OVERLAP « 1. Distortion » over the touchable « Close panel » (82 x 20 dp)
+#103 LAYOUT OVERLAP « 2. Multiband OTT » over the touchable « Close panel » (119 x 20 dp)
+#103 LAYOUT OVERLAP « 3. Parametric EQ » over the touchable « Close panel » (114 x 20 dp)
+#103 LAYOUT OVERLAP « For: Bass » over the touchable « Close panel » (64 x 20 dp)
+#103 LAYOUT OVERLAP « Colour » over the touchable « Close panel » (7 x 20 dp)
+#103 > glisse 294 1000 294 400
+#103 DOIGT fx_bypass_2_2
+#104 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4ac68d3272 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#104 SON Son : rien ne joue.
+#104 LAYOUT OVERLAP « Tap a vibe to try it: you can always go back with Undo. » over the touchable « Close panel » (331 x 18 dp)
+#104 LAYOUT OVERLAP « Keep your finger on a vibe to hear it; let go and your sound comes back. » over the touchable « Close panel » (355 x 36 dp)
+#104 LAYOUT OVERLAP « XY pad, up-down: » over the touchable « Close panel » (110 x 18 dp)
+#104 LAYOUT OVERLAP « Space » over the touchable « Close panel » (43 x 20 dp)
+#104 LAYOUT OVERLAP « Dirt » over the touchable « Close panel » (25 x 20 dp)
+#104 LAYOUT OVERLAP « Motion » over the touchable « Close panel » (48 x 20 dp)
+#104 > touche 410 899
+#104 DOIGT fx_preset_pump « Pump »
+#105 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 898e0d2b17 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#105 SON Son : rien ne joue.
+#105 > touche 367 723
+#105 DOIGT fx_overwrite_cancel « Cancel »
+#106 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4ac68d3272 | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 294 517
+#106 DOIGT fx_add_2 «   Add an effect »
+#107 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a2e4e4351b | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#107 SON Son : rien ne joue.
+#107 LAYOUT OVERLAP «   Close the effects list » over the touchable « Close panel » (146 x 20 dp)
+#107 LAYOUT OVERLAP « Tap the effects you want: they are added one after another, in order. » over the touchable « Close panel » (356 x 36 dp)
+#107 LAYOUT OVERLAP « Distortion & colour » over the touchable « Close panel » (128 x 20 dp)
+#107 LAYOUT OVERLAP « Equaliser » over the touchable « Close panel » (64 x 20 dp)
+#107 LAYOUT OVERLAP « Saturation » over the touchable « Close panel » (71 x 20 dp)
+#107 LAYOUT OVERLAP « Bitcrusher » over the touchable « Close panel » (71 x 20 dp)
+#107 LAYOUT OVERLAP « Parametric EQ » over the touchable « Close panel » (97 x 20 dp)
+#107 LAYOUT OVERLAP « Old vinyl » over the touchable « Close panel » (60 x 20 dp)
+#107 LAYOUT OVERLAP « Walkie-talkie » over the touchable « Close panel » (90 x 20 dp)
+#107 LAYOUT OVERLAP « Audible bass » over the touchable « Close panel » (89 x 20 dp)
+#107 LAYOUT OVERLAP « Filters & movement » over the touchable « Close panel » (131 x 20 dp)
+#107 LAYOUT OVERLAP « Chorus » over the touchable « Close panel » (50 x 20 dp)
+#107 LAYOUT OVERLAP « Filter » over the touchable « Close panel » (35 x 20 dp)
+#107 LAYOUT OVERLAP « Flanger » over the touchable « Close panel » (51 x 20 dp)
+#107 LAYOUT OVERLAP « Phaser » over the touchable « Close panel » (48 x 20 dp)
+#107 LAYOUT OVERLAP « Tremolo » over the touchable « Close panel » (56 x 20 dp)
+#107 LAYOUT OVERLAP « Wah-wah » over the touchable « Close panel » (66 x 20 dp)
+#107 LAYOUT OVERLAP « Auto-pan » over the touchable « Close panel » (65 x 20 dp)
+#107 LAYOUT OVERLAP « Wobble » over the touchable « Close panel » (52 x 20 dp)
+#107 > glisse 294 1150 294 550
+#107 DOIGT rien
+#108 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4e393ee10e | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=15 chapters=1,2,3,5 playing=false
+#108 SON Son : rien ne joue.
+#108 LAYOUT OVERLAP « Widener » over the touchable « Close panel » (57 x 20 dp)
+#108 LAYOUT OVERLAP « Echo » over the touchable « Close panel » (34 x 20 dp)
+#108 LAYOUT OVERLAP « Ping-pong echo » over the touchable « Close panel » (110 x 20 dp)
+#108 LAYOUT OVERLAP « Reverb » over the touchable « Close panel » (47 x 20 dp)
+#108 LAYOUT OVERLAP « Dynamics » over the touchable « Close panel » (68 x 20 dp)
+#108 LAYOUT OVERLAP « Compressor » over the touchable « Close panel » (84 x 20 dp)
+#108 LAYOUT OVERLAP « Noise gate » over the touchable « Close panel » (73 x 20 dp)
+#108 LAYOUT OVERLAP « Multiband OTT » over the touchable « Close panel » (102 x 20 dp)
+#108 LAYOUT OVERLAP « Soft clipper » over the touchable « Close panel » (79 x 20 dp)
+#108 LAYOUT OVERLAP « Creative » over the touchable « Close panel » (56 x 20 dp)
+#108 LAYOUT OVERLAP « Robot » over the touchable « Close panel » (40 x 20 dp)
+#108 LAYOUT OVERLAP « Chopper » over the touchable « Close panel » (59 x 20 dp)
+#108 LAYOUT OVERLAP « Frequency shifter » over the touchable « Close panel » (119 x 20 dp)
+#108 LAYOUT OVERLAP « Tape stop » over the touchable « Close panel » (67 x 20 dp)
+#108 > touche 298 919
+#108 DOIGT fx_pick_2_PUMP « Pump »
+#109 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 214f4ca9bf | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=16 chapters=1,2,3,5,6 playing=false
+#109 SON Son : rien ne joue.
+#109 LAYOUT OVERLAP « 4. Pump » over the touchable « Close panel » (57 x 20 dp)
+#109 LAYOUT OVERLAP « Depth » over the touchable « Close panel » (39 x 20 dp)
+#109 LAYOUT OVERLAP « 70% » over the touchable « Close panel » (33 x 17 dp)
+#109 LAYOUT OVERLAP « Release » over the touchable « Close panel » (52 x 20 dp)
+#109 LAYOUT OVERLAP « 135 ms » over the touchable « Close panel » (53 x 17 dp)
+#109 LAYOUT OVERLAP « Trigger » over the touchable « Close panel » (48 x 20 dp)
+#109 LAYOUT OVERLAP « Kick » over the touchable « Close panel » (31 x 17 dp)
+#109 LAYOUT OVERLAP « Reacts to » over the touchable « Close panel » (62 x 20 dp)
+#109 LAYOUT OVERLAP « The grid's hits » over the touchable « Close panel » (99 x 17 dp)
+#109 LAYOUT OVERLAP « Phaser » over the touchable « Close panel » (48 x 8 dp)
+#109 LAYOUT OVERLAP « Tremolo » over the touchable « Close panel » (56 x 8 dp)
+#109 LAYOUT OVERLAP « Wah-wah » over the touchable « Close panel » (66 x 8 dp)
+#109 > touche 516 108
+#109 DOIGT strip_sheet_close « Close »
+#110 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3809ffa48e | project=p-fa05905e tuto=dubstep/Pro active=true step=bass_pump done=16 chapters=1,2,3,5,6 playing=false
+#110 SON Son : rien ne joue.
+#110 > touche 468 978
+#110 DOIGT tuto_chapter_next_folded « Next chapter »
+#111 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9f13cac4fe | project=p-fa05905e tuto=dubstep/Pro active=true step=pad_do done=16 chapters=1,2,3,5,6 playing=false
+#111 SON Son : rien ne joue.
+#111 > touche 294 978
+#111 DOIGT tuto_need_folded « Create the Chords track »
+#112 ROUTE tab_Sons | MODE pro | EMPREINTE 7d09e0109c | project=p-fa05905e tuto=dubstep/Pro active=true step=pad_do done=16 chapters=1,2,3,5,6 playing=false
+#112 SON Son : rien ne joue.
+#112 LAYOUT CUT « Your turn: create the Chords track (a pad with echo). “Chords” places the triad in one tap: E minor in bar 1, then “Copy to the next bars”: Em three times, then F (the Phrygian ♭II). » ellipsized (« … »)
+#112 LAYOUT TARGET « G♭4 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « F4 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « E4 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « E♭4 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « D4 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « D♭4 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « C4 C4 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « B3 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « B♭3 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « A3 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « A♭3 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « G3 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « G♭3 Play » 36 x 15 dp (touch 48 x 48)
+#112 LAYOUT TARGET « F3 Play » 36 x 15 dp (touch 48 x 48)
+#112 > touche 320 620
+#112 DOIGT rien
+#113 ROUTE tab_Sons | MODE pro | EMPREINTE dd2efb7fae | project=p-fa05905e tuto=dubstep/Pro active=true step=pad_do done=17 chapters=1,2,3,5,6 playing=false
+#113 SON Son : 3 notes du synthé.
+#113 LAYOUT TARGET « G4 Play » 36 x 15 dp (touch 48 x 48)
+#113 > touche 294 978
+#113 DOIGT tuto_next_folded « Passed »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE 04e0a0fe08 | project=p-fa05905e tuto=dubstep/Pro active=true step=pad_end done=17 chapters=1,2,3,5,6 playing=false
+#114 SON Son : rien ne joue.
+#114 LAYOUT CONTRAST « Pattern placed! “Copy” fills in the rest. » 2.79:1 (needs 4.5:1, 14 sp)
+#114 > touche 294 978
+#114 DOIGT tuto_need_folded « Copy to the next bars »
+#115 ROUTE tab_Sons | MODE pro | EMPREINTE 3d293875a5 | project=p-fa05905e tuto=dubstep/Pro active=true step=pad_end done=18 chapters=1,2,3,5,6,7 playing=false
+#115 SON Son : rien ne joue.
+#115 > touche 468 978
+#115 DOIGT tuto_chapter_next_folded « Next chapter »
+#116 ROUTE tab_Sons | MODE pro | EMPREINTE adf63e7618 | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_hear done=18 chapters=1,2,3,5,6,7 playing=false
+#116 SON Son : rien ne joue.
+#116 > touche 531 879
+#116 DOIGT tuto_fold
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE 8ae5a6c54b | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_hear done=18 chapters=1,2,3,5,6,7 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 294 894
+#117 DOIGT tuto_listen «  Listen to the example »
+#118 ROUTE tab_Sons | MODE pro | EMPREINTE 8234e93c17 | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_hear done=18 chapters=1,2,3,5,6,7 playing=false
+#118 SON Son : l'exemple du tuto joue (encore 3 s).
+#118 > touche 508 978
+#118 DOIGT tuto_next « Next  »
+#119 ROUTE tab_Sons | MODE pro | EMPREINTE cbe8f176de | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_do done=19 chapters=1,2,3,5,6,7 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 294 807
+#119 DOIGT tuto_need «   Create the Melody track »
+#120 ROUTE tab_Sons | MODE pro | EMPREINTE a5c250818c | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_do done=19 chapters=1,2,3,5,6,7 playing=false
+#120 SON Son : rien ne joue.
+#120 LAYOUT CUT « Your turn: create the Melody track (“FM bell”, “Dub echo” effect): 3 notes in bar 1, E, G and the grinding F, a bar of silence, then “Copy to the next bars”. » ellipsized (« … »)
+#120 LAYOUT CONTRAST « Sound » 4.04:1 (needs 4.5:1, 14 sp)
+#120 LAYOUT TARGET « D6 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « D♭6 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « C6 C6 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « B5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « B♭5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « A5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « A♭5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « G5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « G♭5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « F5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « E5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « E♭5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « D5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « D♭5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « C5 C5 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « B4 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « B♭4 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « A4 Play » 36 x 15 dp (touch 48 x 48)
+#120 LAYOUT TARGET « A♭4 Play » 36 x 15 dp (touch 48 x 48)
+#120 > touche 126 617
+#120 DOIGT rien
+#121 ROUTE tab_Sons | MODE pro | EMPREINTE ea46ad991e | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_do done=19 chapters=1,2,3,5,6,7 playing=false
+#121 SON Son : 1 note du synthé.
+#121 > touche 348 547
+#121 DOIGT rien
+#122 ROUTE tab_Sons | MODE pro | EMPREINTE 56edaea198 | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_do done=19 chapters=1,2,3,5,6,7 playing=false
+#122 SON Son : 1 note du synthé.
+#122 > touche 503 593
+#122 DOIGT rien
+#123 ROUTE tab_Sons | MODE pro | EMPREINTE 80a7c333a0 | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_do done=19 chapters=1,2,3,5,6,7 playing=false
+#123 SON Son : 1 note du synthé.
+#123 > touche 294 978
+#123 DOIGT tuto_need_folded « Copy to the next bars »
+#124 ROUTE tab_Sons | MODE pro | EMPREINTE 1031114b10 | project=p-fa05905e tuto=dubstep/Pro active=true step=lead_do done=20 chapters=1,2,3,5,6,7,8 playing=false
+#124 SON Son : rien ne joue.
+#124 > touche 468 978
+#124 DOIGT tuto_chapter_next_folded « Next chapter »
+#125 ROUTE tab_Sons | MODE pro | EMPREINTE 602abc9ad8 | project=p-fa05905e tuto=dubstep/Pro active=true step=groove_hear done=20 chapters=1,2,3,5,6,7,8 playing=false
+#125 SON Son : rien ne joue.
+#125 > touche 531 879
+#125 DOIGT tuto_listen «  Listen to the example »
+#126 ROUTE tab_Sons | MODE pro | EMPREINTE e729c86331 | project=p-fa05905e tuto=dubstep/Pro active=true step=groove_hear done=20 chapters=1,2,3,5,6,7,8 playing=false
+#126 SON Son : l'exemple du tuto joue (encore 3 s).
+#126 > touche 508 978
+#126 DOIGT tuto_next « Next  »
+#127 ROUTE tab_Sons | MODE pro | EMPREINTE 554231659a | project=p-fa05905e tuto=dubstep/Pro active=true step=groove_name done=21 chapters=1,2,3,5,6,7,8 playing=false
+#127 SON Son : rien ne joue.
+#127 > touche 396 42
+#127 DOIGT top_scene « Current part: A. Tap to change part. »
+#128 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE d6891afc35 | project=p-fa05905e tuto=dubstep/Pro active=true step=groove_name done=21 chapters=1,2,3,5,6,7,8 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 308 314
+#128 DOIGT scene_rename « Rename »
+#128 DIALOGUE 0.4 s
+#129 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE a2c8480eb8 | project=p-fa05905e tuto=dubstep/Pro active=true step=groove_name done=21 chapters=1,2,3,5,6,7,8 playing=false
+#129 SON Son : rien ne joue.
+#129 LAYOUT CONTRAST « Post-chorus » 1.38:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « Bridge » 1.38:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « Build-up » 2.40:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « Fake drop » 2.26:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « Drop » 2.56:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « End » 2.56:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT CONTRAST « Fill » 1.76:1 (needs 4.5:1, 14 sp)
+#129 > touche 97 606
+#129 DOIGT section_Groove « Groove »
+#129 DIALOGUE 0.2 s
+#130 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 77d9ec934c | project=p-fa05905e tuto=dubstep/Pro active=true step=groove_name done=21 chapters=1,2,3,5,6,7,8 playing=false
+#130 SON Son : rien ne joue.
+#130 > touche 508 929
+#130 DOIGT scene_name_ok « OK »
+#130 DIALOGUE 0.3 s
+#131 ROUTE tab_Sons | MODE pro | EMPREINTE 7242d0ad3b | project=p-fa05905e tuto=dubstep/Pro active=true step=groove_name done=22 chapters=1,2,3,5,6,7,8,9 playing=false
+#131 SON Son : rien ne joue.
+#131 > touche 493 975
+#131 DOIGT tuto_next_big « Next chapter  »
+#132 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE b88187123b | project=p-fa05905e tuto=dubstep/Pro active=true step=brick done=22 chapters=1,2,3,5,6,7,8,9 playing=false
+#132 SON Son : rien ne joue.
+#132 LAYOUT CONTRAST « 8 » 3.56:1 (needs 4.5:1, 12 sp)
+#132 LAYOUT CONTRAST « 32 » 3.82:1 (needs 4.5:1, 12 sp)
+#132 LAYOUT CONTRAST « 8 » 4.28:1 (needs 4.5:1, 12 sp)
+#132 > touche 294 894
+#132 DOIGT tuto_mark «   Got it »
+#133 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE c92d1b7e35 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_intro done=23 chapters=1,2,3,5,6,7,8,9 playing=false
+#133 SON Son : rien ne joue.
+#133 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Intro » (33 x 18 dp)
+#133 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Build-up » (56 x 18 dp)
+#133 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Drop » (33 x 18 dp)
+#133 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Break » (38 x 18 dp)
+#133 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#133 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#133 > touche 294 894
+#133 DOIGT tuto_listen «  Listen to the example »
+#134 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE ad37902f63 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_intro done=23 chapters=1,2,3,5,6,7,8,9 playing=false
+#134 SON Son : l'exemple du tuto joue (encore 3 s).
+#134 > touche 508 978
+#134 DOIGT tuto_next « Next  »
+#135 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 35dd7e2953 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_montee done=24 chapters=1,2,3,5,6,7,8,9 playing=false
+#135 SON Son : rien ne joue.
+#135 LAYOUT CONTRAST « Build-up » 2.75:1 (needs 4.5:1, 12 sp)
+#135 LAYOUT CONTRAST « 8 » 1.85:1 (needs 4.5:1, 12 sp)
+#135 > touche 294 894
+#135 DOIGT tuto_listen «  Listen to the example »
+#136 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE e679414c06 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_montee done=24 chapters=1,2,3,5,6,7,8,9 playing=false
+#136 SON Son : l'exemple du tuto joue (encore 3 s).
+#136 > touche 508 978
+#136 DOIGT tuto_next « Next  »
+#137 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 22b45b426b | project=p-fa05905e tuto=dubstep/Pro active=true step=map_drop done=25 chapters=1,2,3,5,6,7,8,9 playing=false
+#137 SON Son : rien ne joue.
+#137 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Intro » (31 x 18 dp)
+#137 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Drop » (34 x 18 dp)
+#137 LAYOUT CONTRAST « Drop » 3.09:1 (needs 4.5:1, 12 sp)
+#137 LAYOUT CONTRAST « 32 » 2.08:1 (needs 4.5:1, 12 sp)
+#137 > touche 294 894
+#137 DOIGT tuto_listen «  Listen to the example »
+#138 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE c34aede72e | project=p-fa05905e tuto=dubstep/Pro active=true step=map_drop done=25 chapters=1,2,3,5,6,7,8,9 playing=false
+#138 SON Son : l'exemple du tuto joue (encore 3 s).
+#138 > touche 508 978
+#138 DOIGT tuto_next « Next  »
+#139 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE d0b6704176 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_break done=26 chapters=1,2,3,5,6,7,8,9 playing=false
+#139 SON Son : rien ne joue.
+#139 LAYOUT OVERLAP « Each number: the part's length in bars. » over «  Break » (40 x 18 dp)
+#139 LAYOUT CONTRAST « Break » 3.78:1 (needs 4.5:1, 12 sp)
+#139 LAYOUT CONTRAST « 8 » 2.53:1 (needs 4.5:1, 12 sp)
+#139 > touche 294 894
+#139 DOIGT tuto_listen «  Listen to the example »
+#140 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 10b2fc9ac8 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_break done=26 chapters=1,2,3,5,6,7,8,9 playing=false
+#140 SON Son : l'exemple du tuto joue (encore 3 s).
+#140 > touche 508 978
+#140 DOIGT tuto_next « Next  »
+#141 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE ca44691eab | project=p-fa05905e tuto=dubstep/Pro active=true step=map_drop2 done=27 chapters=1,2,3,5,6,7,8,9 playing=false
+#141 SON Son : rien ne joue.
+#141 LAYOUT OVERLAP « Intro » over « Energy » (31 x 10 dp)
+#141 LAYOUT CONTRAST « Drop 2 » 4.19:1 (needs 4.5:1, 12 sp)
+#141 LAYOUT CONTRAST « 32 » 2.81:1 (needs 4.5:1, 12 sp)
+#141 > touche 294 894
+#141 DOIGT tuto_listen «  Listen to the example »
+#142 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 98149f8956 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_drop2 done=27 chapters=1,2,3,5,6,7,8,9 playing=false
+#142 SON Son : l'exemple du tuto joue (encore 3 s).
+#142 > touche 508 978
+#142 DOIGT tuto_next « Next  »
+#143 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE b51586d78e | project=p-fa05905e tuto=dubstep/Pro active=true step=map_phrases done=28 chapters=1,2,3,5,6,7,8,9 playing=false
+#143 SON Son : rien ne joue.
+#143 > touche 294 894
+#143 DOIGT tuto_mark «   Got it »
+#144 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 5cbf0d6d40 | project=p-fa05905e tuto=dubstep/Pro active=true step=map_phrases done=29 chapters=1,2,3,5,6,7,8,9,10 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 441 975
+#144 DOIGT tuto_next_big « Next chapter  »
+#145 ROUTE tab_Sons | MODE pro | EMPREINTE 4d2a593f46 | project=p-fa05905e tuto=dubstep/Pro active=true step=make_intro done=29 chapters=1,2,3,5,6,7,8,9,10 playing=false
+#145 SON Son : rien ne joue.
+#145 > touche 294 807
+#145 DOIGT tuto_need «   Create the “Intro” part »
+#146 ROUTE tab_Structure | MODE pro | EMPREINTE 3226b01c62 | project=p-fa05905e tuto=dubstep/Pro active=true step=make_intro done=30 chapters=1,2,3,5,6,7,8,9,10 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 493 975
+#146 DOIGT tuto_next_big « Next step  »
+#147 ROUTE tab_Structure | MODE pro | EMPREINTE 0bbe7f3413 | project=p-fa05905e tuto=dubstep/Pro active=true step=make_montee done=30 chapters=1,2,3,5,6,7,8,9,10 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 294 807
+#147 DOIGT tuto_need «   Create the “Build-up” part »
+#148 ROUTE tab_Structure | MODE pro | EMPREINTE 2e31af5001 | project=p-fa05905e tuto=dubstep/Pro active=true step=make_montee done=32 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 493 975
+#148 DOIGT tuto_next_big « Next step  »
+#149 ROUTE tab_Structure | MODE pro | EMPREINTE 0c49d7f6fb | project=p-fa05905e tuto=dubstep/Pro active=true step=make_drop done=32 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 294 807
+#149 DOIGT tuto_need «   Create the “Drop” part »
+#150 ROUTE tab_Structure | MODE pro | EMPREINTE 45634ee8e2 | project=p-fa05905e tuto=dubstep/Pro active=true step=make_drop done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 493 975
+#150 DOIGT tuto_next_big « Next step  »
+#151 ROUTE tab_Structure | MODE pro | EMPREINTE f29c5e17a1 | project=p-fa05905e tuto=dubstep/Pro active=true step=make_break done=33 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 294 807
+#151 DOIGT tuto_need «   Create the “Break” part »
+#152 ROUTE tab_Structure | MODE pro | EMPREINTE 8e28699c8a | project=p-fa05905e tuto=dubstep/Pro active=true step=make_break done=34 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 493 975
+#152 DOIGT tuto_next_big « Next step  »
+#153 ROUTE tab_Structure | MODE pro | EMPREINTE 7bb74b54cf | project=p-fa05905e tuto=dubstep/Pro active=true step=make_drop2 done=34 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 294 807
+#153 DOIGT tuto_need «   Create the “Drop 2” part »
+#154 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 6faf4e417e | project=p-fa05905e tuto=dubstep/Pro active=true step=make_drop2 done=35 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#154 SON Son : rien ne joue.
+#154 LAYOUT CONTRAST « Add: » 2.87:1 (needs 4.5:1, 14 sp)
+#154 > touche 493 975
+#154 DOIGT tuto_next_big « Next step  »
+#155 ROUTE tab_Structure | MODE pro | EMPREINTE 3a595583d5 | project=p-fa05905e tuto=dubstep/Pro active=true step=make_fin done=35 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#155 SON Son : rien ne joue.
+#155 > touche 294 807
+#155 DOIGT tuto_need «   Create the “End” part »
+#156 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE a31de5d9eb | project=p-fa05905e tuto=dubstep/Pro active=true step=make_fin done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#156 SON Son : rien ne joue.
+#156 > touche 493 975
+#156 DOIGT tuto_next_big « Next chapter  »
+#157 ROUTE tab_Structure | MODE pro | EMPREINTE b34c3b3fb0 | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 531 477
+#157 DOIGT tuto_fold
+#158 ROUTE tab_Structure | MODE pro | EMPREINTE 054254d1a8 | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#158 SON Son : rien ne joue.
+#158 LAYOUT CUT « Your turn: in “Structure”, under “Add”, tap in order the buttons ending in Intro, Build-up, Drop, Break, Build-up, Drop 2 and End (for example “+ B · Intro”). The lengths are not the right ones yet: the next step sets them. » ellipsized (« … »)
+#158 > touche 336 414
+#158 DOIGT add_part_1 « + B · Intro »
+#159 ROUTE tab_Structure | MODE pro | EMPREINTE f6136fcd9a | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 149 495
+#159 DOIGT add_part_2 « + C · Build-up »
+#160 ROUTE tab_Structure | MODE pro | EMPREINTE be084afc41 | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 352 495
+#160 DOIGT add_part_3 « + D · Drop »
+#161 ROUTE tab_Structure | MODE pro | EMPREINTE cdc85e0f74 | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#161 SON Son : rien ne joue.
+#161 LAYOUT CONTRAST « + C · Build-up » 4.23:1 (needs 4.5:1, 14 sp)
+#161 > touche 133 576
+#161 DOIGT add_part_4 « + E · Break »
+#162 ROUTE tab_Structure | MODE pro | EMPREINTE eb0b12f95d | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#162 SON Son : rien ne joue.
+#162 LAYOUT CONTRAST « + D · Drop » 4.29:1 (needs 4.5:1, 14 sp)
+#162 > touche 149 495
+#162 DOIGT add_part_2 « + C · Build-up »
+#163 ROUTE tab_Structure | MODE pro | EMPREINTE 407c00ee9f | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#163 SON Son : rien ne joue.
+#163 LAYOUT CONTRAST « + E · Break » 4.38:1 (needs 4.5:1, 14 sp)
+#163 > touche 328 576
+#163 DOIGT add_part_5 « + F · Drop 2 »
+#164 ROUTE tab_Structure | MODE pro | EMPREINTE a35a31fbd6 | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 125 657
+#164 DOIGT add_part_6 « + G · End »
+#165 ROUTE tab_Structure | MODE pro | EMPREINTE 7323b7b7ee | project=p-fa05905e tuto=dubstep/Pro active=true step=song_order done=37 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#165 SON Son : rien ne joue.
+#165 LAYOUT CONTRAST « + G · End » 4.07:1 (needs 4.5:1, 14 sp)
+#165 > touche 294 978
+#165 DOIGT tuto_next_folded « Passed »
+#166 ROUTE tab_Structure | MODE pro | EMPREINTE f223240308 | project=p-fa05905e tuto=dubstep/Pro active=true step=song_phrases done=37 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 294 978
+#166 DOIGT tuto_need_folded « Set the suggested lengths »
+#167 ROUTE tab_Structure | MODE pro | EMPREINTE 3988566af3 | project=p-fa05905e tuto=dubstep/Pro active=true step=song_phrases done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 468 978
+#167 DOIGT tuto_chapter_next_folded « Next chapter »
+#168 ROUTE tab_Structure | MODE pro | EMPREINTE 8342beca01 | project=p-fa05905e tuto=dubstep/Pro active=true step=fill done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#168 SON Son : rien ne joue.
+#168 > touche 531 879
+#168 DOIGT tuto_fold
+#169 ROUTE tab_Structure | MODE pro | EMPREINTE e466f9a833 | project=p-fa05905e tuto=dubstep/Pro active=true step=fill done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#169 SON Son : rien ne joue.
+#169 > touche 294 807
+#169 DOIGT tuto_need «   Go to the “Build-up” part »
+#170 ROUTE tab_Sons | MODE pro | EMPREINTE f6549d147b | project=p-fa05905e tuto=dubstep/Pro active=true step=fill done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#170 SON Son : rien ne joue.
+#170 LAYOUT CUT « Your turn: in the “Build-up” part, last bar, kick pad: hold the last hit before the last beat, then “Roll” ×3. » ellipsized (« … »)
+#170 > appui-long 261 634
+#170 DOIGT step_59 « Kick, Step 12 »
+#171 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 9060bc4da8 | project=p-fa05905e tuto=dubstep/Pro active=true step=fill done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#171 SON Son : rien ne joue.
+#171 > touche 271 523
+#171 DOIGT roll_3 « ×3 »
+#172 ROUTE tab_Sons | MODE pro | EMPREINTE 7462d2e9ed | project=p-fa05905e tuto=dubstep/Pro active=true step=fill done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 534 253
+#172 DOIGT rien
+#173 ROUTE tab_Sons | MODE pro | EMPREINTE 7462d2e9ed | project=p-fa05905e tuto=dubstep/Pro active=true step=fill done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#173 SON Son : rien ne joue.
+#173 > touche 294 978
+#173 DOIGT tuto_next_folded « Passed »
+#174 ROUTE tab_Sons | MODE pro | EMPREINTE 92333151f8 | project=p-fa05905e tuto=dubstep/Pro active=true step=gap done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 531 549
+#174 DOIGT tuto_fold
+#175 ROUTE tab_Sons | MODE pro | EMPREINTE cc752ba412 | project=p-fa05905e tuto=dubstep/Pro active=true step=gap done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#175 SON Son : rien ne joue.
+#175 LAYOUT CUT « Your turn: in the “Build-up” part, last bar, clear the hits on the last beat (tap each red cross): one beat of silence right before the Drop. » ellipsized (« … »)
+#175 > touche 325 464
+#175 DOIGT step_60 « Hi-hat, Step 13 »
+#176 ROUTE tab_Sons | MODE pro | EMPREINTE 275c95098d | project=p-fa05905e tuto=dubstep/Pro active=true step=gap done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#176 SON Son : rien ne joue.
+#176 > touche 453 464
+#176 DOIGT step_62 « Hi-hat, Step 15 »
+#177 ROUTE tab_Sons | MODE pro | EMPREINTE 251a390a09 | project=p-fa05905e tuto=dubstep/Pro active=true step=gap done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#177 SON Son : rien ne joue.
+#177 > touche 517 464
+#177 DOIGT step_63 « Hi-hat, Step 16 »
+#178 ROUTE tab_Sons | MODE pro | EMPREINTE 99d5b4216f | project=p-fa05905e tuto=dubstep/Pro active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#178 SON Son : rien ne joue.
+#178 > touche 294 978
+#178 DOIGT tuto_next_folded « Passed »
+#179 ROUTE tab_Sons | MODE pro | EMPREINTE 6e304e74df | project=p-fa05905e tuto=dubstep/Pro active=true step=variation done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 294 978
+#179 DOIGT tuto_need_folded « Go to the “Drop 2” part »
+#180 ROUTE tab_Sons | MODE pro | EMPREINTE 6414a7854f | project=p-fa05905e tuto=dubstep/Pro active=true step=variation done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#180 SON Son : rien ne joue.
+#180 LAYOUT CUT « Your turn: in the “Drop 2” part, add a hit on the percussion pad: Drop 2 no longer sounds quite like the Drop. » ellipsized (« … »)
+#180 > touche 517 634
+#180 DOIGT step_15 « Rim, Step 16 »
+#181 ROUTE tab_Sons | MODE pro | EMPREINTE 155ae17c8f | project=p-fa05905e tuto=dubstep/Pro active=true step=variation done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 468 978
+#181 DOIGT tuto_chapter_next_folded « Next chapter »
+#182 ROUTE tab_Sons | MODE pro | EMPREINTE 8a7b45f13c | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#182 SON Son : rien ne joue.
+#182 LAYOUT CUT « Your turn: in Mix, tap the “Chords” track's name, then in “Reverb and echo”, raise “Reverb send”. Do the same on the “Snare” pad's channel. In dubstep, the snare and the pad live in echo and reverb: that's the dub heritage. » ellipsized (« … »)
+#182 > touche 531 879
+#182 DOIGT tuto_fold
+#183 ROUTE tab_Sons | MODE pro | EMPREINTE 6edbe0d640 | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 294 807
+#183 DOIGT tuto_do «   Take me there »
+#184 ROUTE dialogue:effects_box_6 | MODE pro | EMPREINTE a1fa9a9d54 | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#184 SON Son : rien ne joue.
+#184 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#184 LAYOUT CONTRAST « Neutral » 3.63:1 (needs 4.5:1, 12 sp)
+#184 LAYOUT CONTRAST « 0 » 3.63:1 (needs 4.5:1, 12 sp)
+#184 LAYOUT CONTRAST « Shared reverb and echo » 3.63:1 (needs 4.5:1, 14 sp)
+#184 LAYOUT CONTRAST « 0% » 3.63:1 (needs 4.5:1, 14 sp)
+#184 LAYOUT CONTRAST « Close » 3.63:1 (needs 4.5:1, 14 sp)
+#184 > glisse 72 1089 250 1089
+#184 DOIGT send_6_0 « reverb send »
+#185 ROUTE dialogue:effects_box_6 | MODE pro | EMPREINTE 3a6c95ffd2 | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#185 SON Son : rien ne joue.
+#185 LAYOUT CONTRAST « 36% » 3.63:1 (needs 4.5:1, 14 sp)
+#185 > touche 489 1206
+#185 DOIGT fx_close « Close »
+#186 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4a1d964e52 | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#186 SON Son : rien ne joue.
+#186 > touche 465 196
+#186 DOIGT console_pads «  Pad effects »
+#187 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 2b4649647f | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#187 SON Son : rien ne joue.
+#187 LAYOUT OVERLAP « Pad effects » over the touchable « Close panel » (119 x 28 dp)
+#187 LAYOUT OVERLAP « Pad 1 · Kick » over the touchable « Close panel » (78 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 2 · Kick 2 » over the touchable « Close panel » (93 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 3 · Snare » over the touchable « Close panel » (89 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 4 · Snare 2 » over the touchable « Close panel » (102 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 5 · Clap » over the touchable « Close panel » (81 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 6 · Hi-hat » over the touchable « Close panel » (93 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 7 · Open hi-hat » over the touchable « Close panel » (130 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 8 · Low tom » over the touchable « Close panel » (108 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 9 · Mid tom » over the touchable « Close panel » (105 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 10 · High tom » over the touchable « Close panel » (119 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 11 · Rim » over the touchable « Close panel » (80 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 12 · Cowbell » over the touchable « Close panel » (112 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 13 · Cymbal » over the touchable « Close panel » (108 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 14 · Shaker » over the touchable « Close panel » (104 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 15 · Conga » over the touchable « Close panel » (101 x 20 dp)
+#187 LAYOUT OVERLAP « Pad 16 · Zap » over the touchable « Close panel » (82 x 20 dp)
+#187 LAYOUT OVERLAP « Effects · pad 1 (Kick) » over the touchable « Close panel » (137 x 20 dp)
+#187 LAYOUT OVERLAP « For: Kick » over the touchable « Close panel » (60 x 20 dp)
+#187 LAYOUT OVERLAP « Colour » over the touchable « Close panel » (10 x 20 dp)
+#187 LAYOUT OVERLAP « Punch » over the touchable « Close panel » (44 x 20 dp)
+#187 LAYOUT OVERLAP « Lo-Fi Tape » over the touchable « Close panel » (73 x 11 dp)
+#187 LAYOUT OVERLAP « Small room » over the touchable « Close panel » (77 x 11 dp)
+#187 LAYOUT OVERLAP « Rumble » over the touchable « Close panel » (52 x 11 dp)
+#187 > touche 116 261
+#187 DOIGT pad_fx_2 « Pad 3 · Snare »
+#188 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 22fcd10124 | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#188 SON Son : rien ne joue.
+#188 LAYOUT OVERLAP « Lo-Fi Tape » over the touchable « Close panel » (73 x 13 dp)
+#188 LAYOUT OVERLAP « Small room » over the touchable « Close panel » (77 x 13 dp)
+#188 LAYOUT OVERLAP « Rumble » over the touchable « Close panel » (52 x 13 dp)
+#188 LAYOUT OVERLAP « ↑ Distant » over the touchable « Close panel » (63 x 16 dp)
+#188 LAYOUT OVERLAP « ← Dark » over the touchable « Close panel » (45 x 16 dp)
+#188 LAYOUT OVERLAP « ↓ Dry » over the touchable « Close panel » (37 x 16 dp)
+#188 LAYOUT OVERLAP « Bright → » over the touchable « Close panel » (55 x 16 dp)
+#188 LAYOUT OVERLAP « Slide your finger to mangle the sound live. Double tap: back to the original sound. » over the touchable « Close panel » (328 x 36 dp)
+#188 LAYOUT OVERLAP « Colour » over the touchable « Close panel » (39 x 24 dp)
+#188 LAYOUT OVERLAP « Neutral » over the touchable « Close panel » (14 x 14 dp)
+#188 LAYOUT OVERLAP « Dirt » over the touchable « Close panel » (21 x 24 dp)
+#188 LAYOUT OVERLAP « 0 » over the touchable « Close panel » (7 x 14 dp)
+#188 LAYOUT OVERLAP « Motion » over the touchable « Close panel » (40 x 24 dp)
+#188 LAYOUT OVERLAP « Space » over the touchable « Close panel » (37 x 24 dp)
+#188 LAYOUT OVERLAP « Shared reverb and echo » over the touchable « Close panel » (161 x 20 dp)
+#188 LAYOUT OVERLAP « Chords ✓ · Snare: set it here » over the touchable « Close panel » (180 x 18 dp)
+#188 LAYOUT OVERLAP « reverb send » over the touchable « Close panel » (79 x 20 dp)
+#188 LAYOUT OVERLAP « 0% » over the touchable « Close panel » (23 x 17 dp)
+#188 > glisse 294 1000 294 500
+#188 DOIGT rien
+#189 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 0ccbdde5d2 | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#189 SON Son : rien ne joue.
+#189 LAYOUT OVERLAP « echo send » over the touchable « Close panel » (69 x 20 dp)
+#189 > glisse 39 1065 230 1065
+#189 DOIGT send_18_0 « reverb send »
+#190 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 11a43b8abb | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#190 SON Son : rien ne joue.
+#190 LAYOUT OVERLAP « Chords ✓ · Snare ✓ » over the touchable « Close panel » (124 x 18 dp)
+#190 LAYOUT OVERLAP « 34% » over the touchable « Close panel » (33 x 17 dp)
+#190 > touche 516 108
+#190 DOIGT pad_sheet_close « Close »
+#191 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8ebf76dcb6 | project=p-fa05905e tuto=dubstep/Pro active=true step=reverb done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#191 SON Son : rien ne joue.
+#191 > touche 294 978
+#191 DOIGT tuto_next_folded « Passed »
+#192 ROUTE tab_Mix | MODE pro | EMPREINTE 25b33093ab | project=p-fa05905e tuto=dubstep/Pro active=true step=delay done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 294 807
+#192 DOIGT tuto_do «   Take me there »
+#193 ROUTE dialogue:effects_box_18 | MODE pro | EMPREINTE ef10ee1699 | project=p-fa05905e tuto=dubstep/Pro active=true step=delay done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#193 SON Son : rien ne joue.
+#193 LAYOUT CONTRAST « 34% » 3.63:1 (needs 4.5:1, 14 sp)
+#193 > glisse 72 1089 250 1089
+#193 DOIGT send_18_1 « echo send »
+#194 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 47bc784f99 | project=p-fa05905e tuto=dubstep/Pro active=true step=delay done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#194 SON Son : rien ne joue.
+#194 > touche 489 1206
+#194 DOIGT fx_close « Close »
+#195 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 52b26186c8 | project=p-fa05905e tuto=dubstep/Pro active=true step=delay done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#195 SON Son : rien ne joue.
+#195 > touche 294 978
+#195 DOIGT tuto_next_folded « Passed »
+#196 ROUTE tab_Mix | MODE pro | EMPREINTE ece194e73b | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#196 SON Son : rien ne joue.
+#196 > touche 294 807
+#196 DOIGT tuto_need «   Go to the “Build-up” part »
+#197 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ec52ed40ac | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#197 SON Son : rien ne joue.
+#197 LAYOUT CUT « Your turn: automate the filter “Cutoff” of the “Chords” track on the Build-up: “Automate a setting”, “Chords”, “Filter (sweep)”, then “Song”, and draw a curve rising from the start to the end of the Build-up. » ellipsized (« … »)
+#197 > touche 195 402
+#197 DOIGT automation_add «  Automate a setting »
+#198 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE b0247f6cf4 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#198 SON Son : rien ne joue.
+#198 LAYOUT CONTRAST « Sub » 1.35:1 (needs 4.5:1, 14 sp)
+#198 LAYOUT CONTRAST « echo send » 3.64:1 (needs 4.5:1, 16 sp)
+#198 LAYOUT CONTRAST « More or less echo: repeats in time. » 3.62:1 (needs 4.5:1, 13 sp)
+#198 > touche 234 388
+#198 DOIGT pick_track_6 « Chords »
+#199 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE ac504905df | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#199 SON Son : rien ne joue.
+#199 > touche 294 670
+#199 DOIGT pick_filter_6 « Filter (sweep) »
+#200 ROUTE automation/tab_Mix | MODE pro | EMPREINTE a79df99555 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#200 SON Son : rien ne joue.
+#200 > touche 354 483
+#200 DOIGT auto_mode_0_2 « Song »
+#201 ROUTE automation/tab_Mix | MODE pro | EMPREINTE a4e8dcc04e | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#201 SON Son : rien ne joue.
+#201 > glisse 290 700 290 250
+#201 DOIGT rien (texte « One value per bar over the whole song (1 »)
+#202 ROUTE automation/tab_Mix | MODE pro | EMPREINTE e07421abe6 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#202 SON Son : rien ne joue.
+#202 > touche 531 879
+#202 DOIGT tuto_fold
+#203 ROUTE tab_Mix | MODE pro | EMPREINTE 6e35c086fd | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#203 SON Son : rien ne joue.
+#203 > touche 508 978
+#203 DOIGT tuto_next « Next  »
+#204 ROUTE tab_Mix | MODE pro | EMPREINTE e9adf43163 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#204 SON Son : rien ne joue.
+#204 > touche 508 978
+#204 DOIGT tuto_next « Next  »
+#205 ROUTE tab_Mix | MODE pro | EMPREINTE e2882ca62a | project=p-fa05905e tuto=dubstep/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#205 SON Son : rien ne joue.
+#205 > touche 294 807
+#205 DOIGT tuto_do «   Take me there »
+#206 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b1aece92a7 | project=p-fa05905e tuto=dubstep/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#206 SON Son : rien ne joue.
+#206 LAYOUT OVERLAP « Slide a fader for the volume; tap a track's name for its effects and curves. » over the touchable « Tempo: 140 BPM Change the tempo » (67 x 4 dp)
+#206 LAYOUT OVERLAP « Slide a fader for the volume; tap a track's name for its effects and curves. » over the touchable « Play from a part » (109 x 4 dp)
+#206 LAYOUT OVERLAP « Slide a fader for the volume; tap a track's name for its effects and curves. » over the touchable « Loop the part instead of playing the son » (48 x 4 dp)
+#206 LAYOUT OVERLAP « Slide a fader for the volume; tap a track's name for its effects and curves. » over the touchable « Label the screen » (11 x 4 dp)
+#206 LAYOUT CONTRAST « +0.0 » 3.33:1 (needs 4.5:1, 12 sp)
+#206 LAYOUT CONTRAST « 1 » 3.85:1 (needs 4.5:1, 12 sp)
+#206 > glisse 465 418 465 470
+#206 DOIGT volume_6 « Volume of Chords »
+#207 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 446a44c959 | project=p-fa05905e tuto=dubstep/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#207 SON Son : rien ne joue.
+#207 > touche 546 453
+#207 DOIGT console_more_right « Show the other tracks »
+#208 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 3bc14f0017 | project=p-fa05905e tuto=dubstep/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#208 SON Son : rien ne joue.
+#208 LAYOUT CONTRAST « Bass » 3.93:1 (needs 4.5:1, 13 sp)
+#208 LAYOUT CONTRAST « +0.0 » 3.39:1 (needs 4.5:1, 12 sp)
+#208 LAYOUT CONTRAST « 4 » 2.40:1 (needs 4.5:1, 12 sp)
+#208 > glisse 384 418 384 470
+#208 DOIGT volume_7 « Volume of Melody »
+#209 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f5c3186893 | project=p-fa05905e tuto=dubstep/Pro active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#209 SON Son : rien ne joue.
+#209 > touche 294 978
+#209 DOIGT tuto_next_folded « Passed »
+#210 ROUTE tab_Mix | MODE pro | EMPREINTE 0b0d1753d0 | project=p-fa05905e tuto=dubstep/Pro active=true step=meters done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#210 SON Son : rien ne joue.
+#210 > touche 294 894
+#210 DOIGT tuto_mark «   Got it »
+#211 ROUTE tab_Mix | MODE pro | EMPREINTE d9ca2127d6 | project=p-fa05905e tuto=dubstep/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#211 SON Son : rien ne joue.
+#211 > touche 294 813
+#211 DOIGT tuto_mark «   Got it »
+#212 ROUTE tab_Mix | MODE pro | EMPREINTE 1cbd0583b1 | project=p-fa05905e tuto=dubstep/Pro active=true step=buses done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15 playing=false
+#212 SON Son : rien ne joue.
+#212 > touche 493 975
+#212 DOIGT tuto_next_big « Next chapter  »
+#213 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE c5f5690496 | project=p-fa05905e tuto=dubstep/Pro active=true step=loudness done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15 playing=false
+#213 SON Son : rien ne joue.
+#213 LAYOUT OVERLAP « Target loudness » over the touchable « Tempo: 140 BPM Change the tempo » (63 x 4 dp)
+#213 LAYOUT OVERLAP « Target loudness » over the touchable « Play from a part » (37 x 4 dp)
+#213 > touche 150 309
+#213 DOIGT loudness_target_CLUB « Club · −7.5 LUFS »
+#214 ROUTE tuto_panel/tab_Mix | MODE pro | EMPREINTE cbffa929ea | project=p-fa05905e tuto=dubstep/Pro active=true step=loudness done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#214 SON Son : rien ne joue.
+#214 > touche 493 975
+#214 DOIGT tuto_next_big « Next chapter  »
+#215 ROUTE tab_Mix | MODE pro | EMPREINTE d2e74ba8c0 | project=p-fa05905e tuto=dubstep/Pro active=true step=formats done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#215 SON Son : rien ne joue.
+#215 > touche 294 894
+#215 DOIGT tuto_mark «   Got it »
+#216 ROUTE tab_Mix | MODE pro | EMPREINTE dc693d207a | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#216 SON Son : rien ne joue.
+#216 > touche 294 894
+#216 DOIGT tuto_do «   Take me there »
+#216 DIALOGUE 0.3 s
+#217 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE a5e3ff2e75 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#217 SON Son : rien ne joue.
+#217 LAYOUT OVERLAP « Ready to share? » over the touchable « Close panel » (169 x 28 dp)
+#217 LAYOUT OVERLAP « ↓ More below » over the touchable « Close panel » (77 x 17 dp)
+#217 LAYOUT OVERLAP « Name » over the touchable « Close panel » (36 x 18 dp)
+#217 LAYOUT OVERLAP « 3:12 » over the touchable « Close panel » (48 x 27 dp)
+#217 LAYOUT OVERLAP « 7 passages · 6 different parts » over the touchable « Close panel » (156 x 40 dp)
+#217 LAYOUT OVERLAP « Volume: −7.5, loud, like club music » over the touchable « Close panel » (207 x 18 dp)
+#217 LAYOUT OVERLAP « details » over the touchable « Close panel » (35 x 9 dp)
+#217 LAYOUT OVERLAP «  Listen » over the touchable « Close panel » (45 x 20 dp)
+#217 LAYOUT OVERLAP « The song keeps its name “My project 1”. » over the touchable « Close panel » (241 x 18 dp)
+#217 LAYOUT OVERLAP « Target loudness » over the touchable « Close panel » (106 x 20 dp)
+#217 LAYOUT OVERLAP « Streaming » over the touchable « Close panel » (70 x 20 dp)
+#217 LAYOUT OVERLAP « Club » over the touchable « Close panel » (32 x 20 dp)
+#217 LAYOUT OVERLAP « Auto (style) » over the touchable « Close panel » (80 x 20 dp)
+#217 LAYOUT OVERLAP « Off » over the touchable « Close panel » (21 x 20 dp)
+#217 LAYOUT OVERLAP « All set: no solo left on, no track muted. » over the touchable « Close panel » (254 x 20 dp)
+#217 LAYOUT OVERLAP «   Video for social media · 30 s » over the touchable « Close panel » (159 x 20 dp)
+#217 LAYOUT OVERLAP « More files » over the touchable « Close panel » (67 x 20 dp)
+#217 LAYOUT OVERLAP « M4A · for sharing » over the touchable « Close panel » (119 x 20 dp)
+#217 LAYOUT OVERLAP « WAV · max quality » over the touchable « Close panel » (123 x 20 dp)
+#217 LAYOUT OVERLAP «   Share » over the touchable « Close panel » (54 x 24 dp)
+#217 LAYOUT OVERLAP « My files » over the touchable « Close panel » (54 x 20 dp)
+#217 LAYOUT OVERLAP « Find and share: M4A, WAV, video, .zip » over the touchable « Close panel » (229 x 18 dp)
+#217 > touche 294 1134
+#217 DOIGT share_go «   Share »
+#217 DIALOGUE 0.3 s
+#218 ROUTE dialogue:share_progress | MODE pro | EMPREINTE b32d011e90 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#218 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#218 LAYOUT CONTRAST « Then pick the app to send it with. » 2.76:1 (needs 4.5:1, 13 sp)
+#218 LAYOUT CONTRAST « Cancel » 1.33:1 (needs 4.5:1, 14 sp)
+#218 > attends
+#218 DIALOGUE 5.2 s
+#219 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 0c8933da30 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#219 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#219 > attends
+#219 DIALOGUE 5.2 s
+#220 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 0c8933da30 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#220 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#220 > retour
+#220 RETOUR
+#220 DIALOGUE 5.2 s
+#221 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 56239574c7 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#221 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#221 LAYOUT OVERLAP « ? » over the touchable « Play from a part » (7 x 4 dp)
+#221 > attends
+#222 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5bbc5390d1 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#222 SON Son : rien ne joue.
+#222 > touche 531 879
+#222 DOIGT tuto_fold
+#223 ROUTE tab_Mix | MODE pro | EMPREINTE 3cb8a7ce06 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#223 SON Son : rien ne joue.
+#223 > touche 516 1062
+#223 DOIGT thumb_share « Share my song »
+#223 DIALOGUE 0.3 s
+#224 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE a5e3ff2e75 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#224 SON Son : rien ne joue.
+#224 > touche 522 163
+#224 DOIGT share_close
+#224 DIALOGUE 0.2 s
+#225 ROUTE tab_Mix | MODE pro | EMPREINTE 3cb8a7ce06 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#225 SON Son : rien ne joue.
+#225 > touche 531 879
+#225 DOIGT tuto_do «   Take me there »
+#225 DIALOGUE 0.3 s
+#226 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE a5e3ff2e75 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#226 SON Son : rien ne joue.
+#226 > touche 522 163
+#226 DOIGT share_close
+#226 DIALOGUE 0.2 s
+#227 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5bbc5390d1 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#227 SON Son : rien ne joue.
+#227 > touche 508 978
+#227 DOIGT tuto_folded_text « Your turn: export your song and share it »
+#228 ROUTE tab_Mix | MODE pro | EMPREINTE 3cb8a7ce06 | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#228 SON Son : rien ne joue.
+#228 > touche 508 978
+#228 DOIGT tuto_next « Next  »
+#229 ROUTE tab_Mix | MODE pro | EMPREINTE 2d425c576f | project=p-fa05905e tuto=dubstep/Pro active=true step=share done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#229 SON Son : rien ne joue.
+#229 > touche 294 811
+#229 DOIGT tuto_left_riser « Chapter 14/17 · Effects »
+#230 ROUTE tab_Mix | MODE pro | EMPREINTE d1f13999ba | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#230 SON Son : rien ne joue.
+#230 > touche 433 894
+#230 DOIGT tuto_show «  Show me »
+#231 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b956db542f | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#231 SON Son : rien ne joue.
+#231 LAYOUT CONTRAST « Stop » 3.91:1 (needs 4.5:1, 14 sp)
+#231 > attends
+#232 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4d2db4fded | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#232 SON Son : rien ne joue.
+#232 > attends
+#233 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 222012f470 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#233 SON Son : rien ne joue.
+#233 > glisse 290 700 290 200
+#233 DOIGT rien (texte « Opens (bright) or closes (muffled) the s »)
+#234 ROUTE automation/tab_Mix | MODE pro | EMPREINTE ad828e92e1 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#234 SON Son : rien ne joue.
+#234 LAYOUT OVERLAP « Filter Cutoff » over the touchable « Tempo: 140 BPM Change the tempo » (55 x 4 dp)
+#234 LAYOUT OVERLAP « Filter Cutoff » over the touchable « Play from a part » (18 x 4 dp)
+#234 > touche 494 978
+#234 DOIGT tuto_demo_do «  I'll do it »
+#235 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 222012f470 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#235 SON Son : rien ne joue.
+#235 LAYOUT CONTRAST « ? » 3.25:1 (needs 4.5:1, 12 sp)
+#235 LAYOUT CONTRAST « Record » 3.59:1 (needs 4.5:1, 14 sp)
+#235 LAYOUT CONTRAST « Make a setting move on its own: pick it, then draw its curve (with your finger, or a line in two taps). » 3.95:1 (needs 4.5:1, 13 sp)
+#235 LAYOUT CONTRAST «  What's playing » 3.99:1 (needs 4.5:1, 14 sp)
+#235 LAYOUT CONTRAST « New curve: draw it below. » 4.43:1 (needs 4.5:1, 14 sp)
+#235 LAYOUT CONTRAST « Chords » 4.21:1 (needs 4.5:1, 13 sp)
+#235 LAYOUT CONTRAST « Clear » 3.33:1 (needs 4.5:1, 14 sp)
+#235 LAYOUT CONTRAST « Opens (bright) or closes (muffled) the sound: the filter sweep. » 4.12:1 (needs 4.5:1, 13 sp)
+#235 LAYOUT CONTRAST «  Show the setting » 4.16:1 (needs 4.5:1, 14 sp)
+#235 > attends
+#236 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 222012f470 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#236 SON Son : rien ne joue.
+#236 > touche 500 978
+#236 DOIGT tuto_demo_do «  I'll do it »
+#237 ROUTE automation/tab_Mix | MODE pro | EMPREINTE d41081ad71 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#237 SON Son : rien ne joue.
+#237 LAYOUT CONTRAST « Loop » 4.16:1 (needs 4.5:1, 14 sp)
+#237 LAYOUT CONTRAST « Per part » 4.16:1 (needs 4.5:1, 14 sp)
+#237 > attends
+#238 ROUTE automation/tab_Mix | MODE pro | EMPREINTE d41081ad71 | project=p-fa05905e tuto=dubstep/Pro active=true step=riser done=48 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,15,16 playing=false
+#238 SON Son : rien ne joue.
+#238 > fin
+#238 BENCH-VERDICT ok where=seat.fin
+#238 FIN : fin

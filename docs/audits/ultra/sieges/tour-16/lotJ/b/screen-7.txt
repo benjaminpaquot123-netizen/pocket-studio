@@ -1,0 +1,15 @@
+Écran 7 (588x1278)
+icône ← @ 60,48
+texte « मैं सीख रहा हूँ » @ 190,48
+texte « पूरा ट्रैक तुम खुद बनाते हो, कदम दर कदम: मैं समझाता हूँ और जाँचता हूँ। » @ 294,135
+texte « अपनी स्टाइल चुनो » @ 108,204
+bouton → « Jump-up DnB 174 BPM » [coupé] @ 294,249
+bouton « Dubstep 140 BPM » → @ 294,323
+bouton « Minimal 128 BPM » → @ 294,437
+bouton « Gabber 175 BPM » → @ 294,551
+bouton « Afro house 122 BPM » → @ 294,665
+bouton « Speed garage 130 BPM » → @ 294,779
+bouton « Amapiano 112 BPM » → @ 294,893
+bouton « Disco / funk 116 BPM » → @ 294,1007
+bouton « Liquid DnB 174 BPM » → @ 294,1121
+bouton « Neurofunk 174 BPM » → [coupé] @ 294,1224

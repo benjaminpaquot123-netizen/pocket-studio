@@ -1,0 +1,43 @@
+Écran 101 (588x1278)
+dessin @ 294,36
+texte « Sub » @ 255,108
+texte « Close » @ 516,108
+bouton « Muted » @ 81,189
+bouton « Solo » @ 198,189
+texte « Volume » @ 253,258
+texte « +0.0 dB » @ 523,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centre » @ 530,399
+curseur [état « Centre », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  What's playing » @ 156,559
+bouton (courbe) «  Curves » @ 432,559
+texte « Effects » @ 59,625
+texte « Effects in place: 1 of 8 » @ 136,670
+icône ⏻ @ 312,727
+icône ⌃ [désactivé] @ 384,727
+icône ⌄ [désactivé] @ 456,727
+icône ✕ @ 528,727
+bouton « 1. Pump » @ 150,727
+bouton + «   Add an effect » @ 294,805
+texte « Ready-made vibes » @ 120,878
+bouton « ? » @ 237,877
+bouton « For: Sub » [sélectionné] @ 91,947
+bouton ★ « Favourites » @ 258,947
+bouton « Ambience » @ 434,947
+bouton « Colour » [coupé] @ 542,947
+bouton « Acid » @ 134,1031
+bouton « Techno » @ 254,1031
+bouton « DnB » @ 372,1031
+bouton « Dubstep » @ 494,1031
+texte « Style: » @ 50,1031
+bouton « Fat bass » @ 91,1115
+bouton « Growl » @ 223,1115
+bouton « Dubstep wob » @ 379,1115
+bouton « DnB reese » @ 100,1187
+bouton « EDM pump » @ 266,1187
+bouton « Pump » [sélectionné] @ 410,1187
+bouton « Crunchy » [coupé] @ 92,1256
+bouton « Distortion » [coupé] @ 244,1256
+bouton « No effect » [coupé] @ 400,1256

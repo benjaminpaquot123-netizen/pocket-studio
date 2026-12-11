@@ -1,0 +1,45 @@
+Écran 131 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 222,48
+texte « शाबाश, हो गया! » @ 314,48
+— dessous —
+dessin @ 294,36
+texte « 808 » @ 253,108
+texte « बंद करो » @ 514,108
+texte « लगे इफ़ेक्ट्स: 1 / 8 » @ 101,182
+bouton « 1. Pump » @ 150,239
+icône ⏻ @ 312,239
+icône ⌃ [désactivé] @ 384,239
+icône ⌄ [désactivé] @ 456,239
+icône ✕ @ 528,239
+bouton + «   इफ़ेक्ट जोड़ो » @ 294,317
+texte « तैयार वाइब्स » @ 75,402
+bouton « ? » @ 147,401
+bouton « इसके लिए: 808 » [sélectionné] @ 117,471
+bouton ★ « फ़ेवरेट » @ 280,471
+bouton « माहौल » @ 402,471
+bouton « रंग » @ 499,471
+bouton « गंदगी » [coupé] @ 554,471
+bouton « एसिड » @ 133,555
+bouton « Techno » @ 254,555
+bouton « DnB » @ 372,555
+bouton « Dubstep » @ 494,555
+texte « स्टाइल: » @ 49,555
+bouton « मोटा बेस » @ 84,639
+bouton « Growl » @ 209,639
+bouton « Dubstep wob » @ 365,639
+bouton « DnB reese » @ 100,711
+bouton « EDM पंप » @ 250,711
+bouton « Pump » [sélectionné] @ 377,711
+bouton « क्रंची » @ 485,711
+bouton « डिस्टॉर्शन » @ 86,783
+bouton « कोई इफ़ेक्ट नहीं » @ 245,783
+texte « हर Kick पर साउंड दबता है फिर ऊपर आता है: साँस लेता “house” इफ़ेक्ट। » @ 258,867
+icône ☆ @ 528,867
+texte « सुनने के लिए किसी वाइब पर उँगली रखे रहो; छोड़ो तो तुम्हारा साउंड वापस। » @ 280,928
+texte « XY पैड, ऊपर-नीचे: » @ 94,975
+bouton « ? » @ 194,975
+bouton « स्पेस » [sélectionné] @ 67,1045
+bouton « गंदगी » @ 166,1045
+bouton « मूवमेंट » @ 272,1045
+texte « ↑ दूर » @ 294,1105

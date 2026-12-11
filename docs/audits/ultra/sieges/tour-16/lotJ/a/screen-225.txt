@@ -1,0 +1,16 @@
+Écran 225 (588x1278)
+texte « Que veux-tu faire bouger ? » @ 280,175
+bouton « Batterie » [coupé] @ 122,223
+bouton « Mélodie » [sélectionné] @ 124,269
+bouton « Acid 303 » [coupé] @ 281,223
+bouton « Remix » @ 270,269
+bouton « Accords » [coupé] @ 443,223
+bouton « Réverbe et écho communs » @ 218,350
+texte « 2. Ce qui bouge sur « Mélodie » : » @ 216,419
+texte « Mélodie » @ 115,470
+bouton « Filtre (balayage) Ajoute un filtre à cette piste et fais-le s'ouvrir ou se fermer : l'effet qu'on entend le plus. » @ 294,551
+bouton « Volume Plus fort ou moins fort : fondus, entrées, coupures. » @ 294,671
+bouton « Envoi réverbe Plus ou moins de réverbe : de l'espace, du lointain. » @ 294,791
+bouton « Envoi écho Plus ou moins d'écho : des répétitions en rythme. » @ 294,897
+bouton « Distorsion Drive Pousse le son dans le rouge : chaud (overdrive), baveux (fuzz), tranchant (écrêtage) ou métallique (repliement). » [coupé] @ 294,983
+texte « Fermer » @ 482,1091

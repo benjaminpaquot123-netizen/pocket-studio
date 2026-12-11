@@ -1,0 +1,19 @@
+Écran 129 (588x1278)
+texte « Name part A » @ 144,336
+texte « Which part of the song is it? » @ 175,399
+bouton « Intro » @ 84,462
+bouton « Verse » @ 196,462
+bouton « Pre-chorus » @ 341,462
+bouton « Chorus » @ 98,534
+bouton « Post-chorus » @ 257,534
+bouton « Bridge » @ 413,534
+bouton « Groove » @ 97,606
+bouton « Build-up » @ 237,606
+bouton « Fake drop » @ 390,606
+bouton « Break » @ 90,678
+bouton « Drop » @ 202,678
+bouton « End » @ 304,678
+bouton « Fill » @ 398,678
+champ « Or another name 0/20 » contenu «  » @ 294,791
+texte « Cancel » @ 399,929
+texte « OK » @ 508,929

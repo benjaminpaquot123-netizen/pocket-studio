@@ -1,0 +1,34 @@
+Écran 149 (588x1278)
+texte « Effets · Mélodie » @ 184,60
+texte « Effets en place : 0 sur 8 » @ 171,123
+bouton + «   Ajouter un effet » @ 294,180
+texte « « Distorsion » règle aussi : » @ 188,246
+texte « Couleur » @ 224,279
+texte « Sombre 16 % » @ 467,279
+curseur [état « Sombre 16 % », à 42 %, poignée @ 258,333] @ 294,333
+texte « Saleté » @ 266,387
+texte « 90 % » @ 509,387
+curseur [état « 90 % », à 90 %, poignée @ 471,441] @ 294,441
+texte « Ambiances toutes prêtes » @ 179,514
+bouton « ? » @ 328,513
+bouton « Pour : Lead » [sélectionné] @ 133,583
+bouton ★ « Favoris » @ 299,583
+bouton « Ambiance » @ 458,583
+bouton « Acide » @ 172,667
+bouton « Techno » @ 298,667
+bouton « DnB » @ 416,667
+bouton « Dubstep » [coupé] @ 504,667
+texte « Style : » @ 80,667
+bouton « Lead qui crie » @ 141,751
+bouton « Large et vivant » @ 340,751
+bouton « Dub profond » @ 139,823
+bouton « Rêve » @ 286,823
+bouton « Distorsion » [sélectionné] @ 423,823
+bouton « Lointain » @ 117,895
+bouton « Sans effet » @ 269,895
+texte « Saturé et agressif, façon ampli poussé à fond. » @ 258,979
+icône ☆ @ 501,979
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,1054
+bouton « ? » @ 251,1113
+texte « Pad XY, haut-bas : » @ 136,1114
+texte « Fermer » @ 482,1206

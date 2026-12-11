@@ -1,0 +1,15 @@
+Écran 8 (588x1278)
+icône ← @ 60,48
+texte « मैं सीख रहा हूँ » @ 190,48
+texte « पूरा ट्रैक तुम खुद बनाते हो, कदम दर कदम: मैं समझाता हूँ और जाँचता हूँ। » @ 294,135
+texte « अपनी स्टाइल चुनो » @ 108,204
+bouton « Liquid DnB 174 BPM » → @ 294,286
+bouton « Neurofunk 174 BPM » → @ 294,397
+bouton « Jungle 165 BPM » → @ 294,511
+bouton « Riddim 140 BPM » → @ 294,625
+bouton « Trap 140 BPM » → @ 294,739
+bouton « Drill 142 BPM » → @ 294,853
+bouton « Phonk 130 BPM » → @ 294,967
+bouton « Boom bap 92 BPM » → @ 294,1081
+bouton « Grime 140 BPM » → @ 294,1195
+bouton « Jersey club 140 BPM » → [coupé] @ 294,1261

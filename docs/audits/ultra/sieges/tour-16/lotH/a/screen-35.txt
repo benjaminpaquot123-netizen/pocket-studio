@@ -1,0 +1,57 @@
+Écran 35 (588x1278)
+icône (dossier ouvert) ✓ « Mein Projekt 2 Gespeichert » @ 165,42
+bouton « Einfach » @ 375,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 122  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Teil: A » ▾ @ 67,180
+image ▾ @ 0,0
+bouton « Alle Pads » [coupé] @ 473,228
+texte « Takt » @ 64,301
+bouton « ? » @ 107,300
+texte « ◀ » @ 174,300
+bouton « 1 » @ 255,300
+bouton « 2 » [sélectionné] @ 336,300
+texte « ▶ » [désactivé] @ 417,300
+bouton « Folgen » @ 101,381
+texte « Takt 2/2 » @ 97,448
+texte « Studio-Kick · Noch 3 gestrichelte Kästchen hier » @ 298,492
+bouton « 1 » [état « Schlag, Stärke 100 % »] @ 70,575
+bouton [état « leer »] @ 133,575
+bouton [état « leer »] @ 197,576
+bouton [état « leer »] @ 261,576
+bouton « 2 » [état « Schlag, Stärke 100 % »] @ 325,576
+bouton [état « leer »] @ 389,576
+bouton [état « leer »] @ 453,576
+bouton [état « leer »] @ 517,576
+bouton « 3 » [état « leer, gestrichelt: antippen »] @ 70,654
+bouton [état « leer »] @ 133,654
+bouton [état « leer »] @ 197,655
+bouton [état « leer »] @ 261,655
+bouton « 4 » [état « leer, gestrichelt: antippen »] @ 325,655
+bouton [état « leer »] @ 389,655
+bouton [état « leer, gestrichelt: antippen »] @ 453,655
+bouton [état « leer »] @ 517,655
+texte « alles » @ 138,740
+texte « 1/2 » @ 214,740
+texte « 1/4 » @ 289,740
+texte « Füllen » @ 70,740
+icône (liste) « Kapitel » @ 456,879
+texte « Die Kick: die große Trommel Kapitel 2/15 · Schritt 2/2 · 2/2 · Einfach » @ 219,879
+icône ⌃ @ 531,879
+icône « Du bist dran: Tippe beim Pad „Studio-Kick“ auf die gestrichelten Kästchen der 2 Takte. Lesen » ⌃ @ 294,978
+icône ↶ « Rückgängig » @ 73,1062
+image ↷ @ 195,1052
+bouton ▶ « der Song » @ 309,1062
+texte « 122 Tempo » @ 416,1062
+icône ⋮ « Mehr » @ 523,1062
+onglet (lignes et note) « Mein Song » @ 54,1158
+onglet (quatre carrés) « Rhythmus » [sélectionné] @ 174,1158
+onglet (touches de piano) « Tastatur » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Teilen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

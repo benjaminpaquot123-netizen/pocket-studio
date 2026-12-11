@@ -1,0 +1,55 @@
+Écran 206 (588x1278)
+icône (dossier ouvert) ✓ « Mein Projekt 2 Gespeichert » @ 165,42
+bouton « Einfach » @ 375,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 122  Tempo » @ 83,114
+icône « Intro Takt 1/48 » ▾ @ 239,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,163
+texte « E · Break 8 Takte » [coupé] @ 192,163
+icône − [désactivé, coupé] @ 306,157
+texte « × 1 » [coupé] @ 372,149
+icône + [coupé] @ 438,157
+icône ⋮ [coupé] @ 510,157
+icône ▶ @ 78,237
+texte « C · Build-up 4 Takte » @ 330,237
+icône − [désactivé] @ 306,315
+texte « × 1 » @ 372,291
+icône + @ 438,315
+icône ⋮ @ 510,315
+icône ▶ @ 78,405
+texte « F · Drop 2 8 Takte » @ 192,405
+icône − [désactivé] @ 306,405
+icône + @ 438,405
+icône ⋮ @ 510,405
+texte « × 1 » @ 372,405
+icône ▶ @ 78,501
+texte « G · Ende 8 Takte » @ 192,501
+icône − [désactivé] @ 306,501
+icône + @ 438,501
+icône ⋮ @ 510,501
+texte « × 1 » @ 372,501
+icône (liste) « Kapitel » @ 456,591
+texte « Ordne deine Teile Kapitel 11/15 · Schritt 2/2 · 1/2 · Einfach » @ 219,591
+icône ⌄ @ 531,591
+texte « Du bist dran: Tippe auf „Empfohlene Längen setzen“. » @ 294,690
+texte « ▸ Warum? » @ 294,750
+bouton ⊕ «   Empfohlene Längen setzen » @ 294,813
+bouton (œil) «  Zeig's mir » @ 294,897
+icône ← «  Zurück » @ 92,978
+icône « Weiter  » → @ 499,978
+icône ↶ « Rückgängig » @ 73,1062
+image ↷ @ 195,1052
+bouton ▶ « der Song » @ 309,1062
+texte « 122 Tempo » @ 416,1062
+icône ⋮ « Mehr » @ 523,1062
+onglet (lignes et note) « Mein Song » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rhythmus » @ 174,1158
+onglet (touches de piano) « Tastatur » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Teilen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

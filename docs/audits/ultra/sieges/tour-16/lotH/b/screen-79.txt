@@ -1,0 +1,57 @@
+Écran 79 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 105  テンポ » @ 79,114
+bouton « ? » @ 543,114
+bouton « ベース アナログベース » @ 101,186
+bouton « コード アルペジオ » ⋮ @ 287,186
+icône ♪ « 音 » @ 428,186
+bouton «  トラック » + [coupé] @ 524,186
+image → @ 577,187
+icône « パート：A » ▾ @ 84,264
+bouton « ✏ 描く » [coupé, sélectionné] @ 101,304
+bouton « ⬚ 選択 » [coupé] @ 226,304
+bouton « すべて見る » [coupé] @ 368,304
+texte « − » [coupé] @ 534,307
+texte « − » @ 152,366
+texte « + » @ 301,366
+texte « ループ » @ 71,366
+texte « 8 小節 » @ 227,366
+texte «   ノート » @ 388,366
+bouton « 1/16 » @ 476,366
+bouton « 1/8 » [coupé, sélectionné] @ 538,366
+bouton « コード » [sélectionné] @ 98,447
+bouton « ベースの影 » @ 235,447
+texte « リズム補正 50% » @ 413,447
+texte « 100% » [coupé] @ 530,447
+bouton « コード · 小節 1/8 点線のノートはすべて置けたよ » @ 294,528
+texte « 小節 » @ 69,587
+bouton « 1 » @ 321,597
+dessin « E3 » @ 69,645
+dessin « E♭3 » @ 69,675
+dessin « D3 » @ 69,705
+dessin « D♭3 » @ 69,735
+texte « C3 » @ 69,765
+dessin « B2 » @ 69,795
+dessin « B♭2 » [coupé] @ 69,813
+dessin « ノートグリッド：3 ノート » [coupé] @ 321,723
+texte « コード チャプター 6/15 · ステップ 2/3 · 2/2 · かんたん » @ 207,871
+icône (liste) « チャプター » @ 444,871
+icône ⌃ @ 531,871
+icône (rond coché) « 成功 次のステップ » → @ 294,977
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 105 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

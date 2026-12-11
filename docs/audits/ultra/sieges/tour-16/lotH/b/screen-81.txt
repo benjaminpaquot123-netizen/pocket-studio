@@ -1,0 +1,49 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 105  テンポ » @ 79,114
+bouton « ? » @ 543,114
+bouton « ベース アナログベース » @ 101,186
+bouton « コード アルペジオ » ⋮ @ 287,186
+icône ♪ « 音 » @ 428,186
+bouton «  トラック » + [coupé] @ 524,186
+image → @ 577,187
+icône « パート：A » ▾ @ 84,264
+bouton « コード · 小節 1/8 点線のノートはすべて置けたよ » @ 294,336
+texte « 小節 » @ 69,395
+bouton « 1 » @ 321,405
+dessin « D♭3 » [coupé] @ 69,439
+texte « C3 » @ 69,455
+dessin « B2 » @ 69,485
+dessin « B♭2 » @ 69,515
+dessin « A2 » @ 69,545
+dessin « A♭2 » @ 69,575
+dessin « G2 » @ 69,605
+dessin « G♭2 » [coupé] @ 69,625
+dessin « ノートグリッド：24 ノート » [coupé] @ 321,534
+icône (liste) « チャプター » @ 444,679
+texte « コード チャプター 6/15 · 完了 · かんたん » @ 207,679
+icône ⌄ @ 531,679
+image (coupe) @ 57,797
+texte « よくできました、章クリア！ » @ 226,769
+texte « 今の曲を聴いてから、次の章へ進もう：「メロディ」。 » @ 319,812
+bouton ▶ «  自分の曲を聴く » @ 154,897
+bouton ▶ «  例を聴く » @ 433,897
+icône ← «  前へ » @ 77,978
+bouton « 次の章  » → @ 503,978
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 105 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

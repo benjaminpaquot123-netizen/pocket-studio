@@ -1,0 +1,37 @@
+Écran 205 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 2 » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « تصاعد المازورة 21/96 » ▾ @ 350,126
+bouton « 116  السرعة » @ 513,126
+bouton « ? » @ 45,126
+bouton (boîte, flèche vers le bas) « مشاركة الأغنية (‎.zip) لجهاز آخر أو كنسخة احتياطية » › [coupé] @ 315,196
+bouton « ? » [coupé] @ 51,186
+bouton « M4A · للمشاركة » [sélectionné] @ 466,332
+bouton « WAV · أعلى جودة » @ 263,332
+bouton (trois points reliés) «   مشاركة » @ 294,428
+bouton (dossier) « ملفاتي » › @ 315,530
+bouton « ? » @ 51,530
+texte « صدّر مقطوعتك الفصل 13/13 · الخطوة 1/1 · سهل » @ 366,620
+icône (liste) « الفصول » @ 129,620
+icône ⌄ @ 57,620
+texte « دورك: شارك مقطوعتك: التطبيق يصنع منها ملفًا صوتيًا. «M4A» يصنع ملفًا خفيفًا لأصدقائك، و«WAV» يحفظ جودة الاستوديو. » @ 294,740
+texte « ▸ لماذا؟ » @ 294,824
+bouton (doigt qui touche) «   سأفعلها » @ 294,890
+icône ← «  السابق » @ 506,974
+icône « التالي  » → @ 78,974
+icône ↶ « تراجع » @ 516,1060
+image ↷ @ 408,1046
+bouton ▶ « الأغنية » @ 300,1060
+texte « 116 السرعة » @ 186,1060
+icône ⋮ « المزيد » @ 72,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

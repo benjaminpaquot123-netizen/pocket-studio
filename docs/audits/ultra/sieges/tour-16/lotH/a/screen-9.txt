@@ -1,0 +1,15 @@
+Écran 9 (588x1278)
+icône ← @ 60,48
+texte « Ich lerne » @ 170,48
+texte « Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » @ 294,135
+texte « Tutorial Trance (Einfach) läuft im Song „Mein Projekt 1“. » @ 294,234
+texte « Ein anderer Stil oder eine andere Stufe startet in einem neuen Song: dieser wartet in deiner Song-Liste auf dich. » @ 294,310
+texte « Wähle deinen Stil » @ 126,402
+bouton « Techno 132 BPM » → @ 294,487
+bouton « Detroit Techno 126 BPM » → @ 294,601
+bouton « Acid Techno 138 BPM » → @ 294,715
+bouton « Hard Techno 150 BPM » → @ 294,829
+bouton « Industrial Techno 136 BPM » → @ 294,943
+bouton « Retro-Techno 128 BPM » → @ 294,1057
+bouton « Acidcore 185 BPM » → @ 294,1171
+bouton → « Trance 138 BPM » [coupé] @ 294,1249

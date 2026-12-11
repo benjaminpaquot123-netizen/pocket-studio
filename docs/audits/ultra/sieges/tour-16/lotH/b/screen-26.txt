@@ -1,0 +1,30 @@
+Écran 26 (588x1278)
+dessin @ 294,301
+texte « 曲のキー » @ 243,373
+texte « 閉じる » @ 513,373
+texte « 曲のキー：A · マイナー » @ 134,454
+texte « スケール » @ 66,514
+bouton « メジャー » @ 98,581
+bouton ✓ « マイナー » [sélectionné] @ 257,581
+bouton « ドリアン » @ 416,581
+bouton « マイナーペンタ » @ 135,662
+bouton « メジャーペンタ » @ 365,662
+bouton « ブルース » @ 98,743
+bouton « フリジアン » @ 269,743
+bouton « ハーモニックマイナー » @ 171,824
+texte « キー » @ 45,890
+bouton « C » @ 63,957
+bouton « C♯ » @ 153,957
+bouton « D » @ 244,957
+bouton « E♭ » @ 331,957
+bouton « E » @ 418,957
+bouton « F » @ 505,957
+bouton « F♯ » @ 64,1038
+bouton « G » @ 153,1038
+bouton « A♭ » @ 241,1038
+bouton ✓ « A » [sélectionné] @ 329,1038
+bouton « B♭ » @ 416,1038
+bouton « B » @ 503,1038
+image (rond coché) @ 58,1119
+texte « できました！曲の色が決まりました。 » @ 291,1119
+bouton « チュートリアルに戻る » @ 294,1203

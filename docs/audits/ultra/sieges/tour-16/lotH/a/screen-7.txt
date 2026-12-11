@@ -1,0 +1,13 @@
+Écran 7 (588x1278)
+bouton (quatre vagues) « Remix Spurtrennung: Schlagzeug, Bass, Gesang und der Rest. » → [coupé] @ 294,47
+bouton (grille de pads) « Pad Live NEU Spielbereite Pads, deine Sounds, Live-Effekte. Es klingt sofort. » → @ 294,188
+bouton ★ ★ ★ « Challenges Hör dir einen Rhythmus an, spiel ihn auf den Pads nach: gewinn Sterne. » → @ 294,368
+bouton (micro) « Meine Stimme oder Gitarre aufnehmen Das Mikro nimmt über deiner Musik auf, genau im Takt. » → @ 294,569
+bouton (chapeau de diplômé) « Tutorial fortsetzen Kapitel 1/13 · Tempo und Farbe des Tracks » → @ 294,755
+bouton (chapeau de diplômé) « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » → @ 294,935
+icône (drapeau) « Mein erster Song, mit dem Guide » @ 294,1081
+icône (casque) « Demo anhören » @ 294,1153
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

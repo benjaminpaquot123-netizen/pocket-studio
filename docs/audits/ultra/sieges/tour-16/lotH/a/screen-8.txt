@@ -1,0 +1,6 @@
+Écran 8 (588x1278)
+icône ← @ 54,155
+texte « Einfach oder Pro? » @ 330,155
+texte « Der Modus legt auch die Stufe des Tutorials fest. Du kannst den Modus jederzeit oben mit dem Umschalter ändern. » @ 294,263
+bouton « Einfach Deine letzte Wahl Zum Einstieg: 5 Tabs, große Knöpfe und Alltagswörter. Mit dem Tutorial Einfach » @ 294,827
+bouton « Pro Für mehr: alle Werkzeuge, Struktur, Sounds, Mix und Live. Mit dem Pro-Tutorial » @ 294,1055

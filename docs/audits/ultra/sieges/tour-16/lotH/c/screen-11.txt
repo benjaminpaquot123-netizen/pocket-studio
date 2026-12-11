@@ -1,0 +1,15 @@
+Écran 11 (588x1278)
+texte « أتعلّم » @ 458,48
+icône ← @ 528,48
+texte « تصنع المقطوعة كلها بنفسك، خطوة بخطوة: أنا أشرح وأتحقق. » @ 303,120
+texte « درس Amapiano (سهل) جارٍ في المقطوعة «مشروعي 1». » @ 310,192
+texte « أسلوب آخر أو مستوى آخر يبدأ في مقطوعة جديدة: ذلك الدرس ينتظرك في قائمة مقطوعاتك. » @ 294,246
+texte « اختر أسلوبك » @ 507,330
+bouton « Techno 132 BPM » → @ 294,418
+bouton « Detroit techno 126 BPM » → @ 294,532
+bouton « Acid techno 138 BPM » → @ 294,646
+bouton « Hard techno 150 BPM » → @ 294,760
+bouton « Techno صناعي 136 BPM » → @ 294,877
+bouton « Techno ريترو 128 BPM » → @ 294,997
+bouton « Acidcore 185 BPM » → @ 294,1114
+bouton « Trance 138 BPM » → [coupé] @ 294,1221

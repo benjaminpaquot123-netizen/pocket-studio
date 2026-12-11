@@ -1,0 +1,53 @@
+Écran 145 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 105  テンポ » @ 79,114
+icône « プレサビ 小節 17/88 » ▾ @ 237,114
+bouton « ? » @ 543,114
+icône « パート：D · プレサビ » ▾ @ 134,180
+image ▾ @ 0,0
+bouton « 全パッド » [coupé] @ 479,228
+texte « シンバル » @ 100,299
+bouton « 1 » [état « 空 »] @ 70,383
+bouton [état « 空 »] @ 133,383
+bouton [état « 空 »] @ 197,384
+bouton [état « 空 »] @ 261,384
+bouton « 2 » [état « 空 »] @ 325,384
+bouton [état « 空 »] @ 389,384
+bouton [état « 空 »] @ 453,384
+bouton [état « 空 »] @ 517,384
+bouton « 3 » [état « 空 »] @ 70,462
+bouton [état « 空 »] @ 133,462
+bouton [état « 空 »] @ 197,463
+bouton [état « 空 »] @ 261,463
+bouton « 4 » [état « 空 »] @ 325,463
+bouton [état « 空 »] @ 389,463
+bouton [état « 空 »] @ 453,463
+bouton [état « 空 »] @ 517,463
+texte « 埋める » @ 71,548
+texte « トランジション チャプター 12/15 · ステップ 2/2 · 1/2 · かんたん » @ 207,617
+icône (liste) « チャプター » @ 444,617
+icône ⌄ @ 531,617
+texte « あなたの番：「パートサビへ移動」をタップ。 » @ 273,705
+texte « ▸ なぜ？ » @ 294,747
+bouton ⊕ «   パート「サビ」へ移動 » @ 294,813
+bouton ▶ «  例を聴く » @ 154,897
+bouton (œil) «  見せて » @ 433,897
+icône ← «  前へ » @ 77,978
+icône « 次へ  » → @ 511,978
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 105 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » [sélectionné] @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

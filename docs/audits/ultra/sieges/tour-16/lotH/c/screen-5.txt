@@ -1,0 +1,15 @@
+Écran 5 (588x1278)
+texte « أتعلّم » @ 458,48
+icône ← @ 528,48
+texte « تصنع المقطوعة كلها بنفسك، خطوة بخطوة: أنا أشرح وأتحقق. » @ 303,120
+texte « اختر أسلوبك » @ 507,177
+bouton « Drum & bass 174 BPM » → [coupé] @ 294,224
+bouton « Jump-up DnB 174 BPM » → @ 294,297
+bouton « Dubstep 140 BPM » → @ 294,411
+bouton « Minimal 128 BPM » → @ 294,525
+bouton « Gabber 175 BPM » → @ 294,639
+bouton « Afro house 122 BPM » → @ 294,753
+bouton « Speed garage 130 BPM » → @ 294,867
+bouton « Amapiano 112 BPM » → @ 294,981
+bouton « Disco / funk 116 BPM » → @ 294,1095
+bouton « Liquid DnB 174 BPM » → @ 294,1209

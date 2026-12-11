@@ -1,0 +1,56 @@
+Écran 149 (588x1278)
+icône (dossier ouvert) ✓ « Mein Projekt 2 Gespeichert » @ 165,42
+bouton « Einfach » @ 375,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 122  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Bass Runder » [coupé] @ 65,186
+bouton « Akkorde Hoover » @ 184,186
+bouton « Melodie Arpeggio » ⋮ @ 344,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+icône « Teil: A » ▾ @ 67,264
+bouton « Melodie · Takt 1/8 Noch 6 gestrichelte Noten zu tippen » @ 294,336
+texte « Takt » @ 69,393
+bouton « 1 » @ 321,405
+texte « C5 » @ 69,448
+dessin « H4 » @ 69,468
+dessin « A♯4 » @ 69,488
+dessin « A4 » @ 69,508
+dessin « G♯4 » @ 69,528
+dessin « G4 » @ 69,548
+dessin « F♯4 » @ 69,568
+dessin « F4 » @ 69,588
+dessin « E4 » @ 69,608
+dessin « D♯4 » @ 69,628
+dessin « D4 » @ 69,648
+dessin « C♯4 » @ 69,668
+texte « C4 » @ 69,688
+dessin « H3 » @ 69,708
+dessin « A♯3 » @ 69,728
+dessin « A3 » @ 69,748
+dessin « G♯3 » @ 69,768
+dessin « G3 » @ 69,788
+dessin « F♯3 » @ 69,808
+dessin « F3 » [coupé] @ 69,824
+dessin « Notenraster: 2 Noten » [coupé] @ 321,634
+icône (liste) « Kapitel » @ 456,879
+texte « Der kleine Loop Kapitel 7/15 · Schritt 1/2 · 2/2 · Einfach » @ 219,879
+icône ⌃ @ 531,879
+icône « Du bist dran: Tippe auf „Melodie-Spur erstellen“, dann auf die 8 gestrichelten Noten in Takt 1. Lesen » ⌃ @ 294,978
+icône ↶ « Rückgängig » @ 73,1062
+image ↷ @ 195,1052
+bouton ▶ « der Song » @ 309,1062
+texte « 122 Tempo » @ 416,1062
+icône ⋮ « Mehr » @ 523,1062
+onglet (lignes et note) « Mein Song » @ 54,1158
+onglet (quatre carrés) « Rhythmus » @ 174,1158
+onglet (touches de piano) « Tastatur » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Teilen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

@@ -1,0 +1,22 @@
+Écran 41 (588x1278)
+icône ✕ @ 515,539
+texte « الضربة 12 » @ 248,539
+bouton « ناعم » @ 365,617
+bouton « متوسط » @ 262,617
+bouton « قوي » [sélectionné] @ 160,617
+texte « قوة الضربة » @ 63,617
+texte « +0 ms » @ 518,677
+texte « إزاحة الضربة 12 » @ 252,677
+curseur [état « +0 ms », à 50 %, poignée @ 284,737] @ 284,737
+bouton « ×8 » @ 512,815
+bouton « ×6 » @ 429,815
+bouton « ×4 » @ 346,815
+bouton « ×3 » @ 262,815
+bouton « ×2 » @ 179,815
+bouton « ×1 » [sélectionné] @ 98,815
+texte « رول » @ 34,815
+texte « ثلاثية » @ 41,875
+bouton « 3 على خانتين » @ 97,935
+bouton « ↘ هابط » [désactivé] @ 286,1013
+bouton « ثابت » [désactivé, sélectionné] @ 181,1013
+bouton « ↗ صاعد » [désactivé] @ 75,1013

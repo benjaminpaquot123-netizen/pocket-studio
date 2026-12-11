@@ -1,0 +1,22 @@
+Écran 44 (588x1278)
+icône ✕ @ 534,539
+texte « الضربة 16 » @ 267,539
+bouton « ناعم » @ 384,617
+bouton « متوسط » @ 281,617
+bouton « قوي » [sélectionné] @ 179,617
+texte « قوة الضربة » @ 82,617
+texte « +0 ms » @ 537,677
+texte « إزاحة الضربة 16 » @ 271,677
+curseur [état « +0 ms », à 50 %, poignée @ 303,737] @ 303,737
+bouton « ×8 » @ 531,815
+bouton « ×6 » @ 448,815
+bouton « ×4 » @ 365,815
+bouton « ×3 » @ 281,815
+bouton « ×2 » @ 198,815
+bouton « ×1 » [sélectionné] @ 117,815
+texte « رول » @ 53,815
+texte « ثلاثية » @ 60,875
+bouton « 3 على خانتين » [désactivé] @ 116,935
+bouton « ↘ هابط » [désactivé] @ 305,1013
+bouton « ثابت » [désactivé, sélectionné] @ 200,1013
+bouton « ↗ صاعد » [désactivé] @ 94,1013

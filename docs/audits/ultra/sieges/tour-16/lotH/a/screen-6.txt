@@ -1,0 +1,13 @@
+Écran 6 (588x1278)
+texte « Was willst du machen? » [coupé] @ 258,20
+bouton ✓ « Weiter Einfach Mein Projekt 1 Loop von 1 Takt Gespeichert gerade eben » → @ 294,176
+bouton (étincelles) « Neuer Song Ein Stil mit einem Tippen oder „Mach mir einen Track“. » → @ 294,381
+bouton (dossier ouvert) « Meine Projekte Einen anderen Song öffnen, kopieren oder umbenennen. » → @ 294,546
+bouton (quatre vagues) « Remix Spurtrennung: Schlagzeug, Bass, Gesang und der Rest. » → @ 294,711
+bouton (grille de pads) « Pad Live NEU Spielbereite Pads, deine Sounds, Live-Effekte. Es klingt sofort. » → @ 294,876
+bouton ★ ★ ★ « Challenges Hör dir einen Rhythmus an, spiel ihn auf den Pads nach: gewinn Sterne. » → @ 294,1056
+bouton (micro) → « Meine Stimme oder Gitarre aufnehmen Das Mikro nimmt über deiner Musik auf, genau im Takt. » [coupé] @ 294,1192
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

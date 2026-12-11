@@ -1395,7 +1395,6 @@
   "drums": [
    {
     "role": "kick",
-    "layers": ["kit:kick"],
     "pattern": "X...X...X...X...",
     "source": "pop",
     "tip_fr": "Grosse caisse sur chaque temps au refrain, comme la pop disco ; au couplet, seulement sur le 1 et le 3, avec un petit coup juste avant le 3 pour faire rebondir.",
@@ -1452,10 +1451,10 @@
    "happy": {
     "scale": "major",
     "degrees": [
-     0,
-     4,
      5,
-     3
+     3,
+     0,
+     4
     ]
    },
    "future": {
@@ -1486,14 +1485,14 @@
    "voice_lead": true
   },
   "bass": {
-   "pattern": "R---r-O-R---r-5-",
+   "pattern": "R-..r.O.R-..r.5.",
    "octave": 2,
    "sound": "pack:sel_pop:808|Basse ronde",
    "glide": false
   },
   "lead": {
    "type": "hook",
-   "pattern": "R-R-2-3---3-2---R-R-2-3---5-----3-3-5-6---5-3---2-3-2-R---------",
+   "pattern": "..5..5.3-.2--.R-..5..5.3-.2--.6-",
    "arp_rate": 0,
    "octave": 5,
    "sound": "Pluck",
@@ -1523,6 +1522,10 @@
    {
     "on": "chords",
     "reverb": 0.25
+   },
+   {
+    "on": "bass",
+    "insert": "PUMP"
    },
    {
     "on": "snare",

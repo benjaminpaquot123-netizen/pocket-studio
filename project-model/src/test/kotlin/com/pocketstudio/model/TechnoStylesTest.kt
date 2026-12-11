@@ -59,7 +59,8 @@ class TechnoStylesTest {
         // No percussion either: the 303 is alone between the 909 hits, and it carries the Break.
         assertFalse(s.lines.any { it.role == TR.Perc })
         val plan = StarterWizard.planFor(s, s.lines.map { it.role }.toSet(), emptySet(), acid = true)
-        assertEquals(setOf(1, 2, 3), plan.acid)
+        // EPA-03: the 303 now also rides the intro (scene 0); was setOf(1, 2, 3).
+        assertEquals(setOf(0, 1, 2, 3), plan.acid)
         // Its strip is treated (crunch and delay).
         val p = defaultSong(s)
         assertTrue(p.mixer.channels[1] != Channel().sanitized())

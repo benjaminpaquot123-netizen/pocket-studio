@@ -1242,7 +1242,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         "pop", "Pop", "Autres", 116.0,
         "La pop des radios d'aujourd'hui : un rythme simple qui donne envie de bouger, les quatre accords qu'on entend partout et une mélodie qu'on retient. Il ne manque plus que ta voix !",
         listOf(
-            Line(Role.Kick, "X...X...X...X...", "Grosse caisse sur chaque temps au refrain, comme la pop disco ; au couplet, seulement sur le 1 et le 3, avec un petit coup juste avant le 3 pour faire rebondir.", build = "X.....x.X.......", layers = listOf("kit:0")),
+            Line(Role.Kick, "X...X...X...X...", "Grosse caisse sur chaque temps au refrain, comme la pop disco ; au couplet, seulement sur le 1 et le 3, avec un petit coup juste avant le 3 pour faire rebondir.", build = "X.....x.X......."),
             Line(Role.Snare, "....X.......X...", "La caisse claire sous le clap : le coup qui claque sur 2 et 4."),
             Line(Role.Clap, "....X.......X...", "Le clap sur 2 et 4 : c'est là qu'on tape dans les mains."),
             Line(Role.Hat, "x.o.x.o.x.o.x.o.", "Un charley deux fois par temps, simple et régulier, pour tenir le tempo."),
@@ -1252,11 +1252,11 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         ),
         swing = 0.0,
         melody = Melody(
-            root = 4, mood = Mood.Happy, bassPattern = "R---r-O-R---r-5-",
+            root = 4, mood = Mood.Happy, bassPattern = "R-..r.O.R-..r.5.",
             bass = "Basse ronde", pad = "Hoover", lead = "Pluck",
-            progressions = mapOf(Mood.Dark to (Scale.Minor to listOf(0, 3, 5, 6)), Mood.Happy to (Scale.Major to listOf(0, 4, 5, 3)), Mood.Future to (Scale.Dorian to listOf(0, 4, 6, 3)), Mood.Dreamy to (Scale.Major to listOf(3, 0, 4, 5))),
+            progressions = mapOf(Mood.Dark to (Scale.Minor to listOf(0, 3, 5, 6)), Mood.Happy to (Scale.Major to listOf(5, 3, 0, 4)), Mood.Future to (Scale.Dorian to listOf(0, 4, 6, 3)), Mood.Dreamy to (Scale.Major to listOf(3, 0, 4, 5))),
             chordRhythm = "X-.X-.X--.X-.X-.", voicing = Voicing.Seventh, chordOctave = 3,
-            bassOctave = 2, leadPattern = "R-R-2-3---3-2---R-R-2-3---5-----3-3-5-6---5-3---2-3-2-R---------", arpRate = 24, leadOctave = 5,
+            bassOctave = 2, leadPattern = "..5..5.3-.2--.R-..5..5.3-.2--.6-", arpRate = 24, leadOctave = 5,
             packSounds = mapOf(Part.Bass to "sel_pop:808", Part.Pad to "sel_pop:stab"),
             parts = setOf(Part.Bass, Part.Pad, Part.Lead),
             tips = mapOf(Part.Bass to "Une basse ronde calée sur la grosse caisse, sur la note principale de chaque accord.", Part.Pad to "Le piano joue les quatre accords en petits coups qui sautillent : il laisse de la place pour la voix.", Part.Lead to "Une petite mélodie simple qui arrive au refrain : chante-la par-dessus, ou remplace-la par ta voix."),
@@ -1265,7 +1265,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         ),
         references = listOf("Sabrina Carpenter – Espresso (2024)", "Taylor Swift – Anti-Hero (2022)", "The Weeknd – Blinding Lights (2019)", "Dua Lipa – Don't Start Now (2019)", "Angèle – Balance ton quoi (2019)", "Ed Sheeran – Shape of You (2017)"),
         kit = mapOf(),
-        effects = listOf(StyleFx("pad", preset = "wide_alive"), StyleFx("pad", reverb = 0.25f), StyleFx("snare", reverb = 0.2f), StyleFx("lead", delay = 0.2f)),
+        effects = listOf(StyleFx("pad", preset = "wide_alive"), StyleFx("pad", reverb = 0.25f), StyleFx("bass", insert = "PUMP"), StyleFx("snare", reverb = 0.2f), StyleFx("lead", delay = 0.2f)),
         riser = true,
     ),
 )

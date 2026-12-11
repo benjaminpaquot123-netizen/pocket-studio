@@ -60,27 +60,27 @@ class MoteurSeul3Test {
     }
 
     private fun resultat(p99: Int?) = MoteurSeul.Resultat(
-        "pop", 18038, 0, 0.3f, 0.2f, 0.5f, false, 30.0, null, 40.0, mediane = 0, p99 = p99, tamponDepart = 192, tamponFin = 192, total = 18038,
+        "pop", 17940, 0, 0.3f, 0.2f, 0.5f, false, 30.0, null, 40.0, mediane = 0, p99 = p99, tamponDepart = 192, tamponFin = 192, total = 17940,
     )
 
     @Test
     fun ms28_03_popPlaysToTheEndOfItsReferenceEvenWhenItsSwapsComeLate() {
         // On the phone pop's 4th scene swap came after 40 s: it stopped at 13803 of 18038 commands.
         val r = jouer(Faux(msParSwap = 12_000))
-        assertEquals(18038, r.total)
-        assertEquals("every command of the reference sent", 18038, r.commandes)
+        assertEquals(17940, r.total)
+        assertEquals("every command of the reference sent", 17940, r.commandes)
         assertFalse(r.verdict(), r.verdict().contains("coupé"))
         assertTrue("played at least the 40 s asked: ${r.secondes}", r.secondes >= 39.0)
     }
 
     @Test
     fun ms28_03_aSongThatCannotEndSaysWhereItWasCut() {
-        // Swaps that never come: the song stops at its first swap wait (5765 of 18038), and says so.
+        // Swaps that never come: the song stops at its first swap wait (5714 of 17940), and says so.
         val r = jouer(Faux(msParSwap = 0), secondes = 2)
-        assertEquals(5765, r.commandes)
+        assertEquals(5714, r.commandes)
         assertTrue(r.verdict(), r.verdict().contains("morceau coupé à 32 %"))
         val (_, lu) = MoteurSeul.Resultat.de(r.ligne("2026-12-10 10:00", "v29"))!!
-        assertEquals(18038, lu.total)
+        assertEquals(17940, lu.total)
         val rapport = tmp.root.resolve("r.tsv")
         rapport.writeText(MoteurSeul.Resultat.ENTETE + "\n" + r.ligne("2026-12-10 10:00", "v29") + "\n")
         assertTrue(MoteurSeul.markdown(rapport.readText())!!.contains("- pop : À REVOIR (morceau coupé à 32 %"))

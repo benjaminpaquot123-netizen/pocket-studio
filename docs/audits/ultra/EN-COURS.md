@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 : GUIDE-1 fini e8cbadec4 (SEA-12 fait, DIALOG-09 partiel, LP-72 déjà fait ; bloqués hors liste : SEA-22/SEA-39 AppRoot.kt guidePanelHeightDp, TUTOA-45 SongGuide.kt/SoundGlossary.kt, DIALOG-137/CMA-96 Glossary.kt + langues, CMA-97 LivePadsCard.kt, LP-71 recette.json/changelog hors tr()) → paquet 15 ; GUIDE-2 à réécrire après entrée des paquets 13-15. ACCUEIL-ASSISTANT-1 ouvert (F07, F11, F25, F34 ; eq/lot-accueil-assistant-1).
 - 2026-12-11 : coûts paquet 12 : MOTEUR-1 8,91 $, BARRE-4 4,93 $, BARRE-5 4,27 $ (au-dessus de 2 $, ligne DECISIONS).
 - 2026-12-11 : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5) entré, CI 1128 verte sur 09fab8ce1 (captures 64 périmées) ; lots archivés.
 - 2026-12-11 : PADLIVE-2 fini sans commit (13 défauts F44-F46 déjà faits, 22 tests verts sur c547ae1f, 1,22 $), archivé ; F44-F46 cochés. GUIDE-1 ouvert (eq/lot-guide-1).

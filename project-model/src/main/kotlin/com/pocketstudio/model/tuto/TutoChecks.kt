@@ -1030,6 +1030,7 @@ object TutoChecks {
     /** Whether [step] is done in [p] ([baseline]: the [signature] when it began, for "changed:…"). */
     fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean {
         val kind = TutoKind.of(step.check)
+        if (kind is DrumFill) return kind.done(step, p, target, baseline) && fillCounted(step, p, target)
         if (kind !is Lane) return kind.done(step, p, target, baseline)
         // TUTOA-51: a line laid on a loop the course already made longer (« Passer à 2 mesures ») wants every bar of
         // that loop, so a one-bar loop holding the first bar right does not tick a step whose words count two.
@@ -1139,6 +1140,37 @@ object TutoChecks {
         val roles = step.target.split(',').map { it.trim() }.filter { it in DRUM_ROLES }
         return if (roles.isEmpty()) (0 until DrumPattern.PAD_COUNT).toSet() else roles.flatMap { lanesOf(it, target) }.toSet()
     }
+
+    /**
+     * A tom fill (no roll) holds, beside the hits its part's line already has in the fill's beat, as many new hits as
+     * its words count (BAL7-05 deep_house « les 2 cases encore vides », BAL7-06 reggaeton Pro « 2 cases à la suite »:
+     * one of the two ticked, the line's own hits making up the three). The smaller count of the two levels' words, since
+     * the check does not know the level; a roll, or words without a count, keep the fill's own rule.
+     */
+    private fun fillCounted(step: TutoStep, p: Project, target: TutoTarget): Boolean {
+        if (buildsIn(step, target) || listOfNotNull(step.text, step.textPro).any { "« Roulement »" in it }) return true
+        val asked = listOfNotNull(step.text, step.textPro).mapNotNull { FILL_COUNT.find(it)?.groupValues?.get(1)?.toIntOrNull() }.minOrNull() ?: return true
+        val part = partsOf(step).first()
+        val i = sceneLabelled(p, part).takeIf { it >= 0 } ?: return false
+        val d = sceneAt(p, i).drums
+        val beat = (p.stepsPerBar / 4).coerceAtLeast(1)
+        val end = d.steps - fillEnd(step, target)
+        val window = (end - beat) until end
+        val role = fillRole(step)
+        val all = lanesOf(role, target).flatMap { l -> d.lanes.getOrNull(l)?.hits?.keys.orEmpty() }.toSet()
+        // The line's hits count as the line's only when the line is laid (all its hits before the fill's beat there):
+        // reggaeton Facile never lays the timbales' line, its user's 3 cells are all new.
+        val line = target.line(role, part)?.let { StarterWizard.hits(it, d.steps).keys }.orEmpty()
+        val before = line.filter { it < window.first }
+        val lined = if (before.isNotEmpty() && before.all { it in all }) line else emptySet()
+        val want = asked.coerceAtMost(beat)
+        // The asked run's cells the line already holds count for the user (afrobeats « 3 cases à la suite » over a line cell),
+        // but a fill is never one new hit when two or more are asked (deep_house toms, reggaeton Pro).
+        val inRun = ((end - want) until end).count { it in lined }
+        return (all.filter { it in window } - lined).size >= maxOf(want - inRun, want.coerceAtMost(2))
+    }
+
+    private val FILL_COUNT = Regex("""(\d+) cases""")
 
     /** Whether the fill's pad is the one its part's build accelerates (the Montée's snare: a roll, not more hits, makes its fill). */
     internal fun buildsIn(step: TutoStep, target: TutoTarget): Boolean =

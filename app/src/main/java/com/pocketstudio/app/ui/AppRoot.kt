@@ -5042,7 +5042,8 @@ private fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean 
         if (shown && ((!lying && !chipSaysPart) || header.note != null)) {
             if (simple && !lying) PartHeader(
                 header, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
-                newPart = { vm.newSongPart(copy = true) },
+                // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
+                newPart = { vm.newSongPart(copy = !header.empty) },
             )
             else PartHeader(header)
         }

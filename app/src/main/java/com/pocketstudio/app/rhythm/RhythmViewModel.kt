@@ -3775,13 +3775,25 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val newPart: (Int) -> Int? = { k -> songIndexAfterInsert(k, place) }
         // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
         // at the end that nothing uses yet is dropped by any other step), then the scene shown before.
+        // Lot COQUILLE-5, DIALOG-35: an empty part gets a section name of its own (never a slot's old one, nor the
+        // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
+        val name = if (copy) null else freshPartName(p, target)
         fun made(q: Project): Project = (if (copy) q.copySceneTo(target) else q)
             .let { r -> if (first != null) r.insertSongPart(0, first) else r }
-            .switchScene(target).insertSongPart(place, target).switchScene(q.scene)
-        if (!_transport.value.playing || !NativeEngine.isAvailable || (!_followSong.value && songPlaying())) {
+            .switchScene(target).insertSongPart(place, target)
+            .let { r -> if (name != null) r.renameScene(target, name) else r }
+            .switchScene(q.scene)
+        val songOn = songPlaying()
+        if (!_transport.value.playing || !NativeEngine.isAvailable || songOn) {
             if (!_transport.value.playing || !NativeEngine.isAvailable) _sessionUi.value = SessionUi()
             session.edit { made(it).switchScene(target) }
             followExportPart(p.song, newPart)
+            // DIALOG-35: the song plays on and the editor goes onto the new part at once (no wait for the next bar,
+            // « ⟳ Partie » stays off): the screens stay on it until « Suivre » is on again.
+            if (songOn && following && _followSong.value) {
+                followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
+                _followSong.value = false
+            }
             followEditedScene(target)
             syncEngine()
             return
@@ -3791,6 +3803,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         followExportPart(p.song, newPart)
         if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
         selectScene(target)
+    }
+
+    /**
+     * DIALOG-35: the name a new empty part [target] takes: the first usual section no other part is called yet
+     * (« Couplet », « Refrain », « Pont »…), else the next « Couplet N ». Saved in French, shown translated.
+     */
+    private fun freshPartName(p: Project, target: Int): String {
+        val taken = p.allScenes.indices.filter { it != target }.mapTo(HashSet()) { p.allScenes[it].label }
+        val usual = listOf("Couplet", "Refrain", "Pont", "Break", "Drop", "Montée", "Groove", "Pré-refrain", "Post-refrain", "Intro")
+        return usual.firstOrNull { it !in taken } ?: generateSequence(2) { it + 1 }.map { "Couplet $it" }.first { it !in taken }
     }
 
     /** Scene [scene] played once at place [at] of the song (one undo step). */

@@ -1131,8 +1131,9 @@ private fun StepGrid(
                                 },
                             )
                             // Audit final (22): TalkBack says the step and what is on it.
+                            // Lot RYTHME-3, SONS-18: the pad's name too, as on « Tous les pads ».
                             .semantics(mergeDescendants = true) {
-                                contentDescription = tr("Pas %d", step % per + 1)
+                                contentDescription = DrumKitInfo.names[lane] + ", " + tr("Pas %d", step % per + 1)
                                 // Audit ultra round 1, n° 34 (seat B d): the tutorial's dotted cells said « vide » like the others.
                                 stateDescription = when {
                                     ownerHit != null -> tr("dans le triolet")
@@ -1986,6 +1987,8 @@ internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: 
                             .semantics {
                                 contentDescription = DrumKitInfo.names[lane] + ", " + tr("Pas %d", col + 1)
                                 selected = hit != null
+                                // Lot RYTHME-3, SONS-18: « vide » or the hit, said as on the pad's own grid.
+                                stateDescription = stepState(hit)
                             }
                             .testTag("cell_${lane}_$step"),
                     ) {

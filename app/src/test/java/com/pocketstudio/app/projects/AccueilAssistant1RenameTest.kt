@@ -31,6 +31,7 @@ class AccueilAssistant1RenameTest {
     @get:Rule val compose = createComposeRule()
 
     @Before fun fr() { I18n.lang = Lang.FR }
+    @org.junit.After fun leaveTouchMode() = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
 
     private fun frames() = repeat(6) {
         compose.mainClock.advanceTimeByFrame()

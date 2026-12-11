@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 : ACCUEIL-ASSISTANT-1 fini 0e2b6d3c0 (DIALOG-43, DIALOG-124, DIALOG-126 noms, LP-78 effets faits ; SEA-75/76/77, DIALOG-118 déjà faits ; bloqués : DIALOG-126b DrumArrangement.kt:170, LP-78 kick 909 StyleRecipes.kt:769, DIALOG-113 nouvelle clé 14 langues + SoundLibraryViewModel.kt) → paquet 16. TRI-COULOIRS-2 ouvert (lecteur-trieur, docs seulement ; eq/lot-tri-couloirs-2).
 - 2026-12-11 : TEXTES-IT-PL-TR fini ae62025eb (13 faits ou déjà faits ; bloqués : SONS-85 TopBar.kt:565 clé « Partager » partagée avec le tuto, DIALOG-108 pl/tuto*.json + plurals.json, SONS-68 clé française RhythmScreen.kt:1309) → paquet 15 avec TUTO-7 et GUIDE-1. ACID-REMIX-1 ouvert (F16, F21 ; eq/lot-acid-remix-1).
 - 2026-12-11 : GUIDE-1 fini e8cbadec4 (SEA-12 fait, DIALOG-09 partiel, LP-72 déjà fait ; bloqués hors liste : SEA-22/SEA-39 AppRoot.kt guidePanelHeightDp, TUTOA-45 SongGuide.kt/SoundGlossary.kt, DIALOG-137/CMA-96 Glossary.kt + langues, CMA-97 LivePadsCard.kt, LP-71 recette.json/changelog hors tr()) → paquet 15 ; GUIDE-2 à réécrire après entrée des paquets 13-15. ACCUEIL-ASSISTANT-1 ouvert (F07, F11, F25, F34 ; eq/lot-accueil-assistant-1).
 - 2026-12-11 : coûts paquet 12 : MOTEUR-1 8,91 $, BARRE-4 4,93 $, BARRE-5 4,27 $ (au-dessus de 2 $, ligne DECISIONS).

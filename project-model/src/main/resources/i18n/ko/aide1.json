@@ -1,0 +1,6 @@
+{
+  "Une boucle de batterie, de basse et de notes. Dans Mon morceau, chaque partie joue une brique (le refrain peut rejouer celle du couplet) ; changer une brique change toutes les parties qui la jouent.": "드럼, 베이스, 노트로 된 루프예요. “내 곡”에서 각 파트는 블록 하나를 연주해요(후렴이 벌스의 블록을 다시 연주할 수도 있어요). 블록을 바꾸면 그 블록을 연주하는 모든 파트가 바뀌어요.",
+  "Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi.": "Pad Live에는 A부터 D까지 16패드짜리 페이지가 4개 있어요. 글자를 터치해 페이지를 바꾸세요. 스타일 이름이 적힌 버튼(▾)은 보이는 페이지를 다른 스타일의 소리로 채워요. 바로 뒤에 패드 아래에 “취소”가 몇 초 동안 나타나 페이지를 되돌려요. “도전” 별은 도전을 시작해요.",
+  "Legato (notes liées)": "레가토(음 잇기)",
+  "Humaniser (temps moins raide)": "휴머나이즈(타이밍 풀기)"
+}

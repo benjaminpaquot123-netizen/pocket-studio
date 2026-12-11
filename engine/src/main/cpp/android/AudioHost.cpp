@@ -81,9 +81,9 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
             ->setSharingMode(want.exclusive ? oboe::SharingMode::Exclusive : oboe::SharingMode::Shared)
             ->setFormat(oboe::AudioFormat::Float)
             ->setChannelCount(kOutputChannels)
-            ->setSampleRate(kSampleRate)
-            ->setSampleRateConversionQuality(oboe::SampleRateConversionQuality::Medium)
-            ->setUsage(oboe::Usage::Media)
+            // V30: no forced rate (the phone's native rate keeps the fast path, no resampler) and
+            // Usage::Game, which Android routes on its low-latency path more readily than Media.
+            ->setUsage(oboe::Usage::Game)
             ->setContentType(oboe::ContentType::Music)
             ->setDataCallback(this)
             ->setErrorCallback(this);
@@ -150,7 +150,7 @@ bool AudioHost::openInputLocked() {
         ->setSharingMode(config.inputSharing)
         ->setFormat(oboe::AudioFormat::Float)
         ->setChannelCount(1)
-        ->setSampleRate(kSampleRate)
+        ->setSampleRate(output_ ? output_->getSampleRate() : kSampleRate)
         ->setSampleRateConversionQuality(oboe::SampleRateConversionQuality::Medium)
         ->setInputPreset(config.preset)
         ->setDataCallback(&inputCallback_)

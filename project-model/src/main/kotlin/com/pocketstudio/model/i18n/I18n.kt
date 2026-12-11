@@ -94,6 +94,8 @@ object I18n {
         "remixvoix",
         // Lot AIDE-SYNTH-1 (2026-12-11): new help and piano-roll texts.
         "aide1",
+        // Lot RESTES-4 (2026-12-11): the wizard grids' « Aperçu » caption.
+        "restes4",
         // Fin 8 (2026-11-02): mute / solo icons, « Piocher dans la chanson », the tuto demos.
         "fin8",
         "remixroute",

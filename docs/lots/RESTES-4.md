@@ -13,9 +13,8 @@ Branche `eq/lot-restes-4`, partie de `eq/lot-restes-3` (c479191c7), avec la fusi
 | TUTOB-34 | déjà fait | Restes4PluralsTest |
 | SEA-55 | déjà fait | Restes4Sea55RateTest |
 
-Bloqué : `I18n.kt:93`, ajouter `"restes4"` dans `I18n.AREAS` (fichier hors liste) ; d'ici là I18nCatalogTest est
-rouge (14 « no <lang> » pour WizardScreen.kt « Aperçu ») et la garde transverse dit « ROUGE langues », le reste VERT
-(14 classes, 550 tests).
+Fiche complétée par le chef : `"restes4"` ajouté dans `I18n.AREAS` (I18n.kt) ; I18nCatalogTest vert, garde transverse
+entière VERTE (14 classes, 550 tests, langues comprises).
 
 Relecture neuve : rien de grave ; corrigés : légende répétée dans le récap, lambda non mémorisée. Restent mineurs :
 fermer l'aide juste après ▶ avant recomposition peut laisser jouer l'exemple (pas de crochet « stop » dans Help.kt).

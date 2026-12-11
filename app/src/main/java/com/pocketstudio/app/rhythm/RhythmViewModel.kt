@@ -1610,15 +1610,25 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _keptAsk.value = null
         if (a.kind == "plaits") applyPlaitsFavorite(a.index, confirmed = true) else applySynthFavorite(a.index, confirmed = true)
     }
-    /** Track id → its sound as the user last tuned it by hand (a kept sound asks before it goes over it). */
-    private val tunedSynth = HashMap<Int, com.pocketstudio.model.SynthPatch>()
-    private val tunedPlaits = HashMap<Int, com.pocketstudio.model.PlaitsPatch>()
+    /**
+     * Track id → the sounds the user tuned by hand on it, newest last (a kept sound asks before it goes over one).
+     * COQUILLE-7 (rest a of COQUILLE-6): all of them, not only the last, so an undo that brings an earlier
+     * tuning back, or the tuning a kept sound went over, still asks.
+     */
+    private val tunedSynth = HashMap<Int, LinkedHashSet<com.pocketstudio.model.SynthPatch>>()
+    private val tunedPlaits = HashMap<Int, LinkedHashSet<com.pocketstudio.model.PlaitsPatch>>()
+    private fun <T> HashMap<Int, LinkedHashSet<T>>.tuned(id: Int, sound: T) {
+        val set = getOrPut(id) { LinkedHashSet() }
+        set.remove(sound)
+        set.add(sound)
+        while (set.size > TUNED_KEPT) set.remove(set.first())
+    }
     private fun tunedUnkept(id: Int, plaits: Boolean): Boolean {
         if (!hasTrack(id)) return false
         val t = project.value.track(id)
         if (t.instrument != null) return false
-        return if (plaits) tunedPlaits[id] == t.plaits && keptPlaitsName(id) == null
-        else tunedSynth[id] == t.synth && keptSynthName(id) == null
+        return if (plaits) tunedPlaits[id]?.contains(t.plaits) == true && keptPlaitsName(id) == null
+        else tunedSynth[id]?.contains(t.synth) == true && keptSynthName(id) == null
     }
     fun dismissKeptAsk() { _keptAsk.value = null }
 
@@ -1639,8 +1649,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             // Only the name the dialog offered to replace swaps; another taken name asks again.
             if (other == null || clean != c.name) { renameKept(c.kind, i, clean); return }
             fun <T> swap(l: List<NamedSound<T>>) = l.mapIndexed { k, s -> if (k == i) s.copy(name = clean) else s }.filterIndexed { k, _ -> k != other }
+            // COQUILLE-7 (rest b of COQUILLE-6): the replaced sound comes back with the notice's « Annuler ».
+            val before = _favorites.value
             editFavorites { when (c.kind) { "synth" -> it.copy(synth = swap(it.synth)); "plaits" -> it.copy(plaits = swap(it.plaits)); else -> it.copy(acid = swap(it.acid)) } }
             _notice.value = tr("Son renommé : « %s ».", clean)
+            favoritesBeforeDelete = before
             return
         }
         if (clean != c.name || list.none { it.name == clean }) {
@@ -1705,7 +1718,6 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // COQUILLE-6, DIALOG-83: the track's hand-tuned sound, not kept, is not lost without a word.
         if (!confirmed && tunedUnkept(track, plaits = false)) { _keptAsk.value = KeptAsk("synth", i, k.name); return }
         if (keptFxRefused(track, k.fx)) return
-        tunedSynth.remove(track)
         val key = "kept:" + System.nanoTime()
         applySynthPreset(k.sound, key, k.name, say = false, hear = true)
         putKeptFx(track, k.fx, key)
@@ -1717,7 +1729,6 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val k = _favorites.value.plaits.getOrNull(i) ?: return
         if (!confirmed && tunedUnkept(track, plaits = true)) { _keptAsk.value = KeptAsk("plaits", i, k.name); return }
         if (keptFxRefused(track, k.fx)) return
-        tunedPlaits.remove(track)
         val key = "kept:" + System.nanoTime()
         editTrack(key) { it.copy(plaits = k.sound.sanitized(), name = followingName(it.name, k.name)) }
         pushPlaits()
@@ -3356,7 +3367,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPlaitsModel(model: Int) {
         editTrack { it.copy(plaits = it.plaits.copy(model = model)) }
-        if (hasTrack(track)) tunedPlaits[track] = project.value.track(track).plaits
+        if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits)
         pushPlaits()
         if (NativeEngine.isAvailable && !_transport.value.playing) {
             viewModelScope.launch {
@@ -3368,7 +3379,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPlaitsParam(param: Int, value: Float) {
         editTrack("plaits-$param-$track") { it.copy(plaits = it.plaits.with(param, value)) }
-        if (hasTrack(track)) tunedPlaits[track] = project.value.track(track).plaits
+        if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits)
         if (NativeEngine.isAvailable) NativeEngine.setPlaitsParam(param, value.coerceIn(0f, 1f), track)
     }
 
@@ -9559,7 +9570,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun setSynthParam(index: Int, value: Float) {
         val id = track
         editTrack("synth-$index-$id", id) { it.copy(synth = it.synth.with(index, value)) }
-        if (hasTrack(id)) tunedSynth[id] = project.value.track(id).synth
+        if (hasTrack(id)) tunedSynth.tuned(id, project.value.track(id).synth)
         if (NativeEngine.isAvailable) NativeEngine.setSynthParam(index, project.value.track(id).synth.get(index), id)
     }
 
@@ -12585,6 +12596,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
+        /** Hand-tuned sounds remembered per track for the kept sounds' ask (COQUILLE-7). */
+        private const val TUNED_KEPT = 32
         /** [com.pocketstudio.app.export.SharePrefs]' key for the format chosen in « Partager » (its only one). */
         private const val SHARE_FORMAT_KEY = "format"
 

@@ -143,7 +143,31 @@ object SoundLooks {
         return "$colour · $second"
     }
 
-    fun describe(patch: PlaitsPatch): String = PlaitsPatch.MODELS.getOrNull(patch.model)?.let { tr(it) }.orEmpty()
+    /**
+     * The line under a Plaits sound: what its model does (its hint), not the model's name, which only repeated the sound's
+     * name (DIALOG-116, Arabic « باص تناظري تناظري »; the key « Analogique » stays the Plaits panel's).
+     */
+    fun describe(patch: PlaitsPatch): String =
+        com.pocketstudio.model.SoundLibrary.PLAITS.firstOrNull { it.sound == patch }?.let { describe(tr(it.name), patch) } ?: hint(patch)
+
+    private fun hint(patch: PlaitsPatch) = PLAITS_HINTS.getOrNull(patch.model).orEmpty()
+
+    /**
+     * The line under a named Plaits sound: its hint, less the name's words it starts with (« طبل كبير تناظري » under
+     * « طبل كبير » says « تناظري »), or ends with when one word is left (« Analog kick » under « Kick » says « Analog »).
+     */
+    fun describe(name: String, patch: PlaitsPatch): String {
+        val said = words(name).map(::bare).toSet()
+        var line = words(hint(patch))
+        line = line.dropWhile { bare(it) in said }
+        val trimmed = line.dropLastWhile { bare(it) in said }
+        if (trimmed.size == 1) line = trimmed
+        return line.joinToString(" ").replaceFirstChar { it.uppercase() }
+    }
+
+    private fun words(text: String) = text.split(' ').filter { it.isNotBlank() }
+
+    private fun bare(word: String) = word.trimEnd(',', '،').lowercase()
 
     fun describe(sound: AcidSound): String =
         waveWord(com.pocketstudio.ui.WaveShape.ofAcid(sound.waveform)) + if (sound.drive > 0.6f) " · " + tr("saturé") else if (sound.resonance > 0.75f) " · " + tr("piquant") else ""

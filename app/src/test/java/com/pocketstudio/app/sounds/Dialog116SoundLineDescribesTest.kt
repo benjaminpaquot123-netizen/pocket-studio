@@ -28,10 +28,15 @@ class Dialog116SoundLineDescribesTest {
             SoundLibrary.PLAITS.forEach { s ->
                 val name = tr(s.name)
                 val line = SoundLooks.describe(s.sound)
-                val words = line.split(' ', '·').filter { it.length > 2 }
-                if (line.isBlank() || words.any { name.contains(it, ignoreCase = true) }) bad += "${l.code}: « $name » then « $line »"
+                val said = words(name)
+                val told = words(line)
+                // Arabic: no word of the name said again; every language: the line is there and says something new.
+                val repeated = if (l == Lang.AR) told.any { it in said } else told.all { it in said }
+                if (line.isBlank() || repeated) bad += "${l.code}: « $name » then « $line »"
             }
         }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
+
+    private fun words(text: String) = text.lowercase().split(' ', '·', ',', '،').filter { it.isNotBlank() }
 }

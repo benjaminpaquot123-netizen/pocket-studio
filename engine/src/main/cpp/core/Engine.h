@@ -345,7 +345,7 @@ struct Automation {
     // one of its Plaits' (PlaitsSynth::Param). For both, ch is the track's mixer channel (trackChannel).
     enum Kind { Volume = 0, Pan = 1, Send = 2, InsertParam = 3, BusParam = 4, Acid = 5, Macro = 6, Live = 7, Synth = 8, Plaits = 9 };
     static constexpr int kLanes = 16;
-    static constexpr int kSteps = 64;
+    static constexpr int kSteps = 128;  // CMA-62: 8 bars of 16 steps (a Break of 8 bars)
     static constexpr int kSongBars = 256;
     static constexpr int kSongPoints = 4096;  // a point per beat: 1024 bars of 4/4 (AutomationLane.MAX_SONG_BEATS)
     enum Mode { Loop = 0, PerScene = 1, Song = 2 };

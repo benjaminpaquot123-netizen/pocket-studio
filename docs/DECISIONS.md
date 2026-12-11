@@ -2006,3 +2006,4 @@
 - 2026-12-11 : BenStudio Test v30 compilée en local depuis eq/bentest-v30 436356e94 (v29 659118b87 + Usage::Game et fréquence d'origine du téléphone, go de Benjamin), versionCode 30, check-apk OK, envoyée. Retour arrière : v29.
 - 2026-12-11 : coûts paquet 15 au-dessus de 2 $ (TUTO-7 6,23, GUIDE-1 5,24, TEXTES-IT-PL-TR 5,15) ; cause : lots de 7 à 9 défauts avec relecture et garde complètes ; la taille ne change pas (file presque vide, plus de nouveaux lots avant le go v29). Retour arrière : lots de 4 si la file repart.
 - 2026-12-11 : Fable sur une discussion neuve (FABLE-AUDIO-FULL) pour trouver comment obtenir le son direct (exclusif/MMAP) sur le Xiaomi. Raison : demande de Benjamin. Retour arrière : branche eq/fable-audio-full non fusionnée.
+- 2026-12-11 : go de Benjamin pour la BenStudio Test v31 = v30 + tout ce que FABLE-AUDIO-FULL aura codé ; compilée dès son pré-vol vert, testée par Moteur seul (3 min).

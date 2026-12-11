@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 12:00 : paquet 16b ENTRÉ (CI 1138 verte sur 5a331726d ; juge 166 ; 122 captures périmées, avertissement) : ACID-REMIX-1 (5,58 $), RESTES-1 (4,17 $), archivées. ACCUEIL-ASSISTANT-1 refait fec5a9486 (BenchTour4Test:181-186 remplacé par DIALOG-43). Suivant : paquet 17 (ENREG-ARABE-1, AIDE-RESTES-1, AIDE-SYNTH-1 bâti dessus), puis 18 (ACCUEIL-ASSISTANT-1, MODELE-NOMS-1, RESTES-2 bâti dessus), puis 19 (PREUVES-1, COQUILLE-6, RESTES-3), 20 (COQUILLE-7, RESTES-4).
 - 2026-12-11 10:35 : paquet 15 ENTRÉ (CI 1134 verte sur 060a17f8b ; juge 166 ; 121 captures périmées, avertissement) : TUTO-7, GUIDE-1, TEXTES-IT-PL-TR. Suivant : paquet 16 (ACCUEIL-ASSISTANT-1, ACID-REMIX-1, RESTES-1), puis paquet 17.
 - 2026-12-11 10:31 : RESTES-4 fini c5e5c54ef (DIALOG-09, DIALOG-113 faits ; I18n.AREAS « restes4 » ; garde transverse verte) → paquet 17. Plus aucune équipe au travail : file vide hors défauts v29 (go de Benjamin attendu).
 - 2026-12-11 10:25 : COQUILLE-7 fini 230523a22 (SEA-39, restes a et b faits ; SONS-68 déjà fait) → paquet 17. File presque vide (restes déjà faits dans des lots finis ; défauts v29 en attente du go de Benjamin) : pas de nouvelle ouverture. BenStudio Test v30 en compilation (eq/bentest-v30 = v29 659118b87 + Usage::Game et fréquence d'origine, go de Benjamin).

@@ -1465,7 +1465,7 @@ private fun TimelineGrid(
                 .spot("timeline_grid", tr("2 touches : ouvrir"))
                 .testTag("timeline_grid")
                 .semantics {
-                    contentDescription = tr("Ligne du temps : %1\$s, %2\$s", trCount(p.song.size, "1 partie", "%d parties"), trCount(ui.rows.size, "1 piste", "%d pistes"))
+                    contentDescription = tr("Ligne du temps : %1\$s, %2\$s", songCountWords(p.song), trCount(ui.rows.size, "1 piste", "%d pistes"))
                     // Audit final (22): each clip within TalkBack's reach (the grid is drawn, not made of nodes).
                     customActions = timelineActions(ui.rows.filter { Remix.stemOfKey(it.key) == null }, p.song.size, latestActions)
                 },
@@ -1997,4 +1997,17 @@ private fun TimelineScenePicker(title: String, p: Project, current: Int, onPick:
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler")) } },
     )
+}
+
+/**
+ * SEA-12 (MORCEAU-7): how many parts a song has, in the share sheet's words (CS-8): « 19 passages · 9 parties
+ * différentes » when parts come back, « 3 parties » otherwise, so every screen gives the same count.
+ */
+internal fun songCountWords(song: List<SongPart>): String {
+    val parts = song.map { it.scene }.distinct().size
+    return if (song.size > parts) {
+        trCount(song.size, "1 passage", "%d passages") + " · " + trCount(parts, "1 partie différente", "%d parties différentes")
+    } else {
+        trCount(parts, "1 partie", "%d parties")
+    }
 }

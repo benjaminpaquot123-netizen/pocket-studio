@@ -539,8 +539,19 @@ class GuideViewModel(
         /** « House du soir · 2:40 · 6 parties »: the song just made, in a line (as « Ton morceau est prêt » said it). */
         internal fun readyLine(p: Project): String = listOf(
             com.pocketstudio.model.DefaultNames.shown(p.name), GuideAnalyzer.duration(p),
-            trCount(p.song.size, "1 partie", "%d parties"),
+            songCount(p),
         ).filter { it.isNotBlank() }.joinToString(" · ")
+
+        /** Same words as the share sheet (SEA-12): repeated parts read as passages over different parts. */
+        private fun songCount(p: Project): String {
+            val parts = p.song.map { it.scene }.distinct().size
+            return if (p.song.size > parts) {
+                trCount(p.song.size, "1 passage", "%d passages") + " · " +
+                    trCount(parts, "1 partie différente", "%d parties différentes")
+            } else {
+                trCount(parts, "1 partie", "%d parties")
+            }
+        }
 
         /**
          * Tests (G6): the Guide's clock, moved days ahead without waiting (« Te revoilà »); null: the

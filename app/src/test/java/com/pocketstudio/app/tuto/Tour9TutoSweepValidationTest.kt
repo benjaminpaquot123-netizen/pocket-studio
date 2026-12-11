@@ -81,7 +81,6 @@ class Tour9TutoSweepValidationTest {
 
     private val numbers = mapOf("deux" to 2, "trois" to 3, "quatre" to 4, "cinq" to 5, "six" to 6, "sept" to 7, "huit" to 8)
     private val countRe = Regex("""(\d+|deux|trois|quatre|cinq|six|sept|huit) (cases|coups|notes|croix|accords)""")
-    private val velocityRe = Regex("""vélocité|doux|douce|plus fort|accent|nuance""", RegexOption.IGNORE_CASE)
 
     private fun claimed(text: String): Int? = countRe.findAll(text).mapNotNull { m -> m.groupValues[1].toIntOrNull() ?: numbers[m.groupValues[1]] }.maxOrNull()
 
@@ -152,11 +151,11 @@ class Tour9TutoSweepValidationTest {
                         if (o.before != null && added.size in 1 until n) r("finition", "montre-moi-court", "« Montre-moi » pose ${added.size} sur $n demandés et l'étape est cochée : « $text »")
                     }
                     // Velocity spoken of, not checked.
-                    if (o.before != null && velocityRe.containsMatchIn(text)) {
+                    val sev = TutoSweepNuance.severity(text, later.any { it.check.startsWith("velocity") }, "$style/${s.id}")
+                    if (o.before != null && sev != null) {
                         fun plain(c: Change) = velocityOf(c.old) ?: if (c.new is Hit) 1f else 0.85f
                         val moved = changes.filter { it.new != null && velocityOf(it.new) != plain(it) }
                         val flat = set(o.project, changes) { c -> if (c.new == null) null else withVelocity(c.new, plain(c)) }
-                        val sev = if (later.any { it.check.startsWith("velocity") }) "finition" else "grave"
                         if (moved.isEmpty() && changes.isNotEmpty()) r(sev, "velocite-non-verifiee", "la consigne parle de nuance, « Montre-moi » n'en change aucune et l'étape est cochée : « $text »")
                         else if (moved.isNotEmpty() && done(flat)) r(sev, "velocite-non-verifiee", "cochée avec les vélocités remises à leur valeur d'avant : « $text »")
                     }
@@ -174,5 +173,27 @@ class Tour9TutoSweepValidationTest {
             "sev\tfamille\ttuto\tniveau\tchapitre\tchapitre_id\tetape\tetape_id\tcheck\tce_que_voit_l_utilisateur\n" + rows.joinToString("\n") + "\n",
         )
         File(out, "validation-meta.txt").writeText("steps=$steps rows=${rows.size}\n")
+    }
+}
+
+/** The sweep's « velocite-non-verifiee » rule: the severity of a step whose words speak of nuance, null when they do not. */
+internal object TutoSweepNuance {
+    private val velocityRe = Regex("""vélocité|doux|douce|plus fort|accent|nuance""", RegexOption.IGNORE_CASE)
+
+    /** Words putting the nuance off to a later step (BAL7-04, deep_house « fort ou doux, ce sera juste après »). */
+    private val laterRe = Regex("""juste après|plus tard|à l'étape suivante""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Words about the sound, not the strength (BAL7-01..03): Tour10L6VelocityTest's timbre list, plus disco lead_do
+     * « descend doucement » (Tour9TutoSoftNotesTest: « no nuance asked »).
+     */
+    private val timbre = setOf("liquid_dnb/bass_do", "afro_house/kick_do", "disco/lead_do")
+
+    /** [laterVelocity]: a later step of the course checks the velocities; [step]: « style/stepId ». */
+    fun severity(text: String, laterVelocity: Boolean, step: String = ""): String? = when {
+        !velocityRe.containsMatchIn(text) || step in timbre -> null
+        laterVelocity && laterRe.containsMatchIn(text) -> null
+        laterVelocity -> "finition"
+        else -> "grave"
     }
 }

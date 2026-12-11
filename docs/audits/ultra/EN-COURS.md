@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 ~04 h 05 : paquet 10 ENTRÉ (CI 1126 verte sur bf098fb3d, juge 166/166, 56 captures périmées) : PADLIVE-1 (10,45 $, ligne DECISIONS déjà notée au-delà de 2 $), ACID-ASSIST-1 (8,90 $), TUTO-NUANCE (6,30 $) ; discussions archivées. SYNTH-6 fini efa0a6afe + recensement piano roll a24ffb101 (chef, SONS-40 : 28 touches au lieu de 20) → paquet 13 ; restes bloqués : SONS-32 AppRoot.kt:588/2054, SONS-37 Legato/Humaniser textes synth.json, SONS-38 tuto, DIALOG-103 AppRoot.kt:2434, SONS-35 famille SynthScreen.kt:737. Suivant : paquet 11. Au travail : MIXEUR-1.
 - 2026-12-11 ~03 h 31 : BIBLIO-2 fini 69ec47b5f (eq/lot-biblio-2, ~3,9 $ ; DIALOG-84, DIALOG-12, DIALOG-13 faits ; DIALOG-83 et DIALOG-90 bloqués : I18n.kt:92 AREAS + RhythmViewModel.kt:1543/1589 → couloir COQUILLE) → paquet 13. Ouverts : MIXEUR-1 (session_014RxrDKFspWh2SnZ5B1mVMd, eq/lot-mixeur-1 depuis 7fe73ce9c : F13, F35, F36, F37, 8 défauts) et SYNTH-6 (session_014RxrDJWXqmDBD86yNsAagd, eq/lot-synth-6 depuis 7fe73ce9c : F17, F18, F47, F48, F49, 7 défauts). Au travail : MIXEUR-1, SYNTH-6 ; paquet 10 en CI (bf098fb3d).
 - 2026-12-11 ~03 h 02 : BARRE-5 fini 65091093e (eq/lot-barre-5) → paquet 12 (avec MOTEUR-1, BARRE-4 ; plein). DIALOG-98 fait ; DIALOG-92, 94, CMA-43, DIALOG-41, SEA-24 déjà faits ; DIALOG-19 en partie (bloqué WizardScreen.kt:355 « Écouter ce style », FloatingKeyboard.kt:103 nom de la poignée). Pas d'ouverture : deux au travail (BIBLIO-2, PADLIVE-1 correction).
 - 2026-12-11 ~02 h 45 : paquet 10 (CI 1125, run 48685648511, 8cd6ddefe) rouge deux fois sur HumanPadLivePersonasTest#karimDj… (AssertionError) : vrai rouge, renvoyé à PADLIVE-1 (branche eq/lot-padlive-1b depuis la tête du paquet) ; classe ajoutée à garde-classes.txt.
@@ -332,10 +333,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-10 · paquet 8 : CI 1121 verte ; juge 166 (avant 166) ; captures 48 périmées
-  - tête : 5c111cb6 · entré a94080ba3
+- 2026-12-11 · paquet 9 : CI 1126 verte ; juge 166 (avant 166) ; captures 56 périmées
+  - tête : bf098fb3 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 48 périmées (travail « Build, unit tests, screenshots »)
+  - captures 56 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

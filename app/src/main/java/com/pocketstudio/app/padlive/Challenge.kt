@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
@@ -179,6 +181,12 @@ class ChallengeController(private val vm: RhythmViewModel) {
 
     val open: Boolean get() = _ui.value != ChallengeUi.Off
 
+    /** Lot F45, LP-38: [c] at the project's tempo as it is now (lowered from the challenge's frame), kept 80 to 120. */
+    private fun atProjectTempo(c: PadChallenge.Challenge): PadChallenge.Challenge {
+        val bpm = challengeBpm(vm.project.value.tempoBpm) ?: return c
+        return if (bpm == c.bpm) c else c.copy(bpm = bpm)
+    }
+
     /** The challenge shown (null: none). */
     private fun current(): PadChallenge.Challenge? = when (val u = _ui.value) {
         is ChallengeUi.Ready -> u.c
@@ -193,7 +201,7 @@ class ChallengeController(private val vm: RhythmViewModel) {
      * lit as it goes, then it is the player's turn.
      */
     fun listen() {
-        val c = current() ?: return
+        val c = current()?.let(::atProjectTempo) ?: return
         stopExample()
         taps.clear()
         if (vm.transport.value.playing) vm.togglePlay()
@@ -236,7 +244,8 @@ class ChallengeController(private val vm: RhythmViewModel) {
 
     /** « À toi » straight away (the example skipped or heard already). */
     fun yourTurn() {
-        val c = current() ?: return
+        // Lot F45, LP-38: not heard yet, the try is played at the tempo just chosen (a rhythm heard keeps the tempo heard).
+        val c = current()?.let { if (_ui.value is ChallengeUi.Listening || _ui.value is ChallengeUi.YourTurn) it else atProjectTempo(it) } ?: return
         stopExample()
         taps.clear()
         _ui.value = ChallengeUi.YourTurn(c, 0)
@@ -392,6 +401,8 @@ internal fun ChallengePanel(
     best: List<Int> = emptyList(),
     /** The tempo the screen shows (the project's), see [TempoLight]. */
     screenBpm: Double? = null,
+    /** Lot F45, LP-38: the tempo changed from the challenge's frame (null: no − / + there). */
+    nudgeTempo: ((Int) -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(16.dp)
     Column(
@@ -411,7 +422,7 @@ internal fun ChallengePanel(
                 c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
                 color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("padlive_challenge_title"),
             )
-            com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_CHALLENGE, about = listOf("padlive_challenge_listen", "padlive_challenge_go", "padlive_challenge_finish", "padlive_challenge_again", "padlive_challenge_next") + (1..PadChallenge.LEVELS.size).map { "padlive_challenge_level_$it" })
+            com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_CHALLENGE, about = listOf("padlive_challenge_slower", "padlive_challenge_faster", "padlive_challenge_listen", "padlive_challenge_go", "padlive_challenge_finish", "padlive_challenge_again", "padlive_challenge_next") + (1..PadChallenge.LEVELS.size).map { "padlive_challenge_level_$it" })
             IconButton(onClick = actions.close, modifier = Modifier.size(48.dp).testTag("padlive_challenge_close")) {
                 Icon(Icons.Filled.Close, contentDescription = tr("Fermer le défi"), tint = Neon.TextSecondary)
             }
@@ -466,7 +477,22 @@ internal fun ChallengePanel(
             // that stays (each hit where it falls in the bar, in its pad's colour), the tempo as a light beating, the
             // stars won big.
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                TempoLight(c.bpm, on = ui !is ChallengeUi.Done, screenBpm = screenBpm)
+                // Lot F45, LP-38: the challenge's tempo in its frame, and « − » / « + » by 5 to slow it down for a try (the
+                // number hid when the project's tempo was over 120, and the tempo was only at the top of the screen, by 1).
+                // Not yet heard (or scored), the next try plays at the project's tempo as it is now: that is the number shown.
+                // Only before a try (the score's frame keeps its height: the pads under it keep theirs).
+                val waiting = ui is ChallengeUi.Ready
+                val bpm = if (waiting) screenBpm?.let(::challengeBpm) ?: c.bpm else c.bpm
+                if (nudgeTempo != null && waiting) {
+                    // From the number shown (a project at 150 plays the challenge at 120: « − » gives 115, not 145).
+                    val from = Math.round(screenBpm ?: bpm).toInt()
+                    val to: (Int) -> Unit = { step -> nudgeTempo((bpm.toInt() + step).coerceIn(PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()) - from) }
+                    ChallengeTempoButton(Icons.Filled.Remove, tr("Moins vite"), "padlive_challenge_slower", bpm > PadChallenge.MIN_BPM) { to(-CHALLENGE_TEMPO_STEP) }
+                    TempoLight(bpm, on = true)
+                    ChallengeTempoButton(Icons.Filled.Add, tr("Plus vite"), "padlive_challenge_faster", bpm < PadChallenge.MAX_BPM) { to(CHALLENGE_TEMPO_STEP) }
+                } else {
+                    TempoLight(c.bpm, on = ui !is ChallengeUi.Done, screenBpm = screenBpm)
+                }
                 RhythmStrip(c, ui, pads, said, Modifier.weight(1f))
             }
             Stars(if (ui is ChallengeUi.Done) ui.result.stars else best.getOrElse(c.level - 1) { 0 }, big = ui is ChallengeUi.Done)
@@ -605,8 +631,22 @@ internal fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
         // project's tempo kept between 80 and 120 (PadChallenge.MAX_BPM, a child keeps up): slowed, its number would contradict
         // the tempo on screen. The number shows only when it is the screen's; the light beats what is played, TalkBack says it.
         if (screenBpm == null || screenBpm.toInt() == kotlin.math.round(bpm).toInt()) {
-            Text("♩ ${kotlin.math.round(bpm).toInt()}", style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1)
+            Text("♩ ${kotlin.math.round(bpm).toInt()}", style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1, modifier = Modifier.testTag("padlive_challenge_bpm"))
         }
+    }
+}
+
+/** Lot F45, LP-38: the step of the challenge's « − » / « + » (one touch to slow down a try that goes too fast). */
+internal const val CHALLENGE_TEMPO_STEP = 5
+
+/** The tempo a challenge plays at for a project at [tempoBpm] (as [PadChallenge.make]); null: no tempo. */
+internal fun challengeBpm(tempoBpm: Double): Double? =
+    tempoBpm.takeIf { it.isFinite() && it > 0 }?.let { Math.round(it).toDouble().coerceIn(PadChallenge.MIN_BPM, PadChallenge.MAX_BPM) }
+
+@Composable
+private fun ChallengeTempoButton(icon: androidx.compose.ui.graphics.vector.ImageVector, said: String, tag: String, enabled: Boolean, click: () -> Unit) {
+    IconButton(onClick = click, enabled = enabled, modifier = Modifier.size(48.dp).testTag(tag)) {
+        Icon(icon, contentDescription = said, tint = if (enabled) Neon.TextPrimary else Neon.TextSecondary.copy(alpha = 0.4f))
     }
 }
 

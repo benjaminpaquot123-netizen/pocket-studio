@@ -54,9 +54,13 @@ fun versionRows(p: Project, now: Long = System.currentTimeMillis()): List<Versio
     val time = versionTime(v.at, now)
     VersionRow(
         if (v.kind == SongVersion.RESTORE) tr("Mise de côté à %s", time) else tr("Avant la prise de %s", time),
-        com.pocketstudio.model.i18n.trCount(v.song.size, "1 partie", "%d parties") + " · " + com.pocketstudio.model.i18n.trCount(v.bars(p), "1 mes.", "%d mes."),
+        versionSizeWords(v.song, v.bars(p)),
     )
 }
+
+/** A song's size on « Versions du morceau »: its parts, then its bars (« 3 parties · 12 mes. »). */
+internal fun versionSizeWords(song: List<com.pocketstudio.model.SongPart>, bars: Int): String =
+    com.pocketstudio.model.i18n.trCount(song.size, "1 partie", "%d parties") + " · " + com.pocketstudio.model.i18n.trCount(bars, "1 mes.", "%d mes.")
 
 class SongVersionsActions(
     val restore: (Int) -> Unit = {},
@@ -99,7 +103,7 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
         ) {
             Column(Modifier.weight(1f)) {
                 Text(tr("Le morceau en cours"), style = MaterialTheme.typography.titleSmall)
-                Text(com.pocketstudio.model.i18n.trCount(p.song.size, "1 partie", "%d parties") + " · " + com.pocketstudio.model.i18n.trCount(p.songBars, "1 mes.", "%d mes."), style = MonoStyle, color = Neon.TextSecondary)
+                Text(versionSizeWords(p.song, p.songBars), style = MonoStyle, color = Neon.TextSecondary)
             }
         }
         if (rows.isEmpty()) {

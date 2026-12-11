@@ -1086,7 +1086,7 @@ internal fun notesRollHeight(maxHeight: androidx.compose.ui.unit.Dp, landscape: 
         // Audit ultra round 2, n° 27 (seat B c, a foldable opened: 300 dp of grid, about 450 px of 1243): … when both
         // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
         // SYNTH-6 (SONS-40, after L03): the keyboard under it only when the grid keeps 16 rows of 28 dp (300 dp left 10).
-        tabletUpright -> if (maxHeight - 480.dp >= 300.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
+        tabletUpright -> if (maxHeight - 480.dp >= 448.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
         // Audit ultra round 12, T12-18: a phone's 380 dp at most, never taller than the page's box (130 % with the
         // Guide's bar under it: about 220 dp), the roll's tools row a short scroll above it. Not during the tutorial:
         // its panel brings the roll up and frames the dotted notes in 380 dp (Tour6TutoFlechesRollTest, 130 %).
@@ -1094,5 +1094,5 @@ internal fun notesRollHeight(maxHeight: androidx.compose.ui.unit.Dp, landscape: 
         // SYNTH-6 (SONS-40, « rouleau très petit, notes hors vue »): a tall phone's grid grows with the screen (380 dp:
         // 19 rows, a bass's notes out of sight), 200 dp kept for the floating keyboard, 600 dp at most; still never
         // taller than the page's box (T12-18).
-        else -> minOf(380.dp, maxHeight - 48.dp).coerceAtLeast(160.dp)
+        else -> minOf((maxHeight - 200.dp).coerceIn(380.dp, 600.dp), maxHeight - 48.dp).coerceAtLeast(160.dp)
     }

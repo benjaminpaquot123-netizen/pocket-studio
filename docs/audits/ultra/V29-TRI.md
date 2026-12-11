@@ -51,3 +51,5 @@ Déjà en place : Oboe, LowLatency, Exclusive demandé (avec nouvel essai), MMAP
 - H6 Casque filaire ou haut-parleur, jamais Bluetooth pour mesurer.
 
 - 2026-12-11 10:51, v30 (436356e, Usage::Game, no forced rate): still « AAudio partagé, MMAP non », latency 83-85 ms unchanged. Worst block techno 86 %, acid 77 %, pop 107 %, 0 coupure (phone settings back to default after reinstall; v29 at default 21:05: 83/57/106 %, so v30 ≈ v29 at default; v29 with Xiaomi settings: 92/64/174 %, 1 coupure). To retest with Game Turbo and no battery restriction re-applied. Conclusion: this phone does not give exclusive/MMAP to the app whatever we ask; the remaining lever is the engine's own CPU cost (pop's worst block > 100 %). Waiting for Benjamin's go with the other v29 defects.
+
+- v30 avec réglages Xiaomi remis (batterie sans restriction, Game Turbo ajouté à la main, 2026-12-11 10:58) : toujours « AAudio partagé, MMAP non » ; pire bloc techno 88 %, acid 71 %, pop 96 %, 0 coupure. Même résultat qu'aux réglages par défaut : les réglages du téléphone ne débloquent pas le son direct. Levier restant : alléger le moteur (coût CPU), en attente du go de Benjamin.

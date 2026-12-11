@@ -65,17 +65,29 @@ fun RecordChoiceDialog(
                 val acidChoice: @Composable () -> Unit = {
                     if (acid != null) Choice(Icons.Filled.Tune, tr("Enregistrer ce que je joue sur la 303"), "record_choice_acid") { dismiss(); acid() }
                 }
-                when (first) {
-                    TakeSource.PADS -> listOf(padsChoice, micChoice, keysChoice)
-                    TakeSource.KEYS -> listOf(keysChoice, micChoice, padsChoice)
-                    TakeSource.ACID -> listOf(acidChoice, micChoice, keysChoice, padsChoice)
-                    else -> listOf(micChoice, keysChoice, padsChoice)
-                }.forEach { it() }
+                recordChoiceOrder(first, acid != null).forEach {
+                    when (it) {
+                        RecordChoiceItem.MIC -> micChoice()
+                        RecordChoiceItem.KEYS -> keysChoice()
+                        RecordChoiceItem.PADS -> padsChoice()
+                        RecordChoiceItem.ACID -> acidChoice()
+                    }
+                }
                 CountInChoice()
             }
         },
         confirmButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("record_choice_cancel")) { Text(tr("Annuler")) } },
     )
+}
+
+/** The choices of [RecordChoiceDialog], in the order shown. */
+enum class RecordChoiceItem { MIC, KEYS, PADS, ACID }
+
+internal fun recordChoiceOrder(first: TakeSource?, hasAcid: Boolean): List<RecordChoiceItem> = when (first) {
+    TakeSource.PADS -> listOf(RecordChoiceItem.PADS, RecordChoiceItem.MIC, RecordChoiceItem.KEYS)
+    TakeSource.KEYS -> listOf(RecordChoiceItem.KEYS, RecordChoiceItem.MIC, RecordChoiceItem.PADS)
+    TakeSource.ACID -> listOfNotNull(RecordChoiceItem.ACID.takeIf { hasAcid }, RecordChoiceItem.MIC, RecordChoiceItem.KEYS, RecordChoiceItem.PADS)
+    else -> listOf(RecordChoiceItem.MIC, RecordChoiceItem.KEYS, RecordChoiceItem.PADS)
 }
 
 @Composable

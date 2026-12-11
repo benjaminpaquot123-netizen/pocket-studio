@@ -296,7 +296,9 @@ internal fun shelfSearch(shelves: List<SoundShelf>, query: String): List<SoundOp
         val name = o.name.substringBefore(" · ")
         val pack = o.name.substringAfter(" · ", "")
         // Round 3, n° 33: as the app shows it, its everyday word too, accents not counted.
-        nameFound(q, name) || listOf(pack, tr(pack)).any { q in it.lowercase() } || describedAs(q, name)
+        // DIALOG-13 (lot BIBLIO-2): the pack's name folded too (« cirpma » finds « çırpma »).
+        val folded = com.pocketstudio.model.PackSearch.fold(q)
+        nameFound(q, name) || (folded.isNotEmpty() && listOf(pack, tr(pack)).any { folded in com.pocketstudio.model.PackSearch.fold(it) }) || describedAs(q, name)
     }
 }
 
@@ -391,7 +393,8 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { at = FAVORITES }
                         if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { at = MINE }
                         ui.shelves.forEach { s -> FolderRow(s.title, shelfTitle(s.title), s.count, "${ui.tag}_folder_${s.id}") { at = s.id } }
-                        if (favorites.isEmpty()) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
+                        // DIALOG-84 (lot BIBLIO-2): said only where the tiles have a ☆ (the ready-made synth sounds have none).
+                        if (favorites.isEmpty() && all.isNotEmpty()) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     else -> {

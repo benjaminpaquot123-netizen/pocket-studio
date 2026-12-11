@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 06:55 : coûts paquet 13 : BIBLIO-2 4,14 $, SYNTH-6 10,35 $, MIXEUR-1 8,03 $. Paquet 14 (MORCEAU-7, RYTHME-3, COQUILLE-5) en pré-vol.
 - 2026-12-11 06:50 : paquet 13 entré (CI 1129 verte sur d1a6f7144 : BIBLIO-2, SYNTH-6, MIXEUR-1) ; sessions archivées.
 - 2026-12-11 06:45 : ACID-REMIX-1 fini 11c3ff3cc (DIALOG-55, CMA-27 faits ; DIALOG-73, SONS-01, LP-63, LP-64 déjà faits ; CMA-27 remplace F040) → paquet 16. RESTES-1 ouvert (eq/lot-restes-1 : CMA-97 LivePadsCard.kt/ScreenHelp.kt, DIALOG-126b DrumArrangement.kt, TUTOA-45 SongGuide.kt/SoundGlossary.kt).
 - 2026-12-11 : ACCUEIL-ASSISTANT-1 fini 0e2b6d3c0 (DIALOG-43, DIALOG-124, DIALOG-126 noms, LP-78 effets faits ; SEA-75/76/77, DIALOG-118 déjà faits ; bloqués : DIALOG-126b DrumArrangement.kt:170, LP-78 kick 909 StyleRecipes.kt:769, DIALOG-113 nouvelle clé 14 langues + SoundLibraryViewModel.kt) → paquet 16. TRI-COULOIRS-2 ouvert (lecteur-trieur, docs seulement ; eq/lot-tri-couloirs-2).

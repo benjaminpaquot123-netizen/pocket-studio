@@ -1,5 +1,6 @@
 # En cours
 
+- ~02 h 16 : MOTEUR-1 fini e6095498 (eq/lot-moteur-1 : MS29-03 sortie Exclusive+LowLatency d'abord, repli partagé avec raison lisible ; MS29-02 rendu identique, callgrind -5,5 %) → paquet 11, gardé jusqu'à sa CI. Ouvert : BIBLIO-2 (session_014RxrDLpmWrbrQsJdbeLiXk, eq/lot-biblio-2 depuis 38178a6ed : F32 reste, DIALOG-83, 84, 90, 12, 13 ; SoundBrowser, SoundShelfBrowser, PackCatalog, LibraryScreen). Au travail : BARRE-4, BIBLIO-2.
 - ~01 h 40 : BANC-INST-6 fini 095a069c (eq/lot-banc-inst-6 : catalogue des packs épinglé dans AcidScreenshotTest ; reste hors fiche : d'autres écrans vont encore sur GitHub) → paquet 11, gardé jusqu'à sa CI. Pré-vol paquet 10 relancé (conteneur redémarré). Ouvert : BARRE-4 (session_014RxrDMthRaXfPFhKL7QrGW, eq/lot-barre-4 depuis c8ca1ecda : F28 + F29, TopBar.kt, PlayStrip.kt). Au travail : MOTEUR-1, BARRE-4.
 - ~01 h 25 : paquet 9 archivé (coûts : COQUILLE-4 6,81 $, BANC-INST-5 2,61 $, ECOUTE-V29 18,44 $, COQUILLE-3 4,38 $, ACCUEIL-1 5,48 $). Paquet 10 monté (eq/paquet-10 = 6055342d8 : PADLIVE-1, ACID-ASSIST-1, TUTO-NUANCE), pré-vol en cours.
 - 2026-12-11 ~01 h 20 : paquet 9 ENTRÉ (CI 1124 verte sur 6d0954917 ; juge 166 ; 52 captures périmées). Discussions du paquet archivées. Suivant : paquet 10 (PADLIVE-1 65744e9aa, ACID-ASSIST-1 5d384a21, TUTO-NUANCE 2c82656d) sur l'intégration, pré-vol, CI.

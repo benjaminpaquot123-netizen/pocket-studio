@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-16/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-16/lotH/a (seat a, lot H; lang de, device phone, font 100, mode simple, options -, mission tuto-facile, budget 250 gestures).
+Profile (id t16-Ha): Niveau 2, musicien allemand du dimanche : tuto Facile du style House jusqu'au bout. Pour le tuto, une hésitation est déjà un défaut. Promesses : pour chacune, oui ou non avec le numéro d'écran. Deux maladresses à faire (un mauvais bouton, un retour en arrière au mauvais moment) : note si l'appli t'aide à t'en sortir. Act as this person (habits, patience, vocabulary).
+Mission tuto-facile; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P055 | « Avant de commencer : ton kit est déjà celui de [style]… Tu n'as rien à régler. » (dans les 36 tutos)
+  - id=P059 | « Bravo, c'est réussi ! » / « Réussi » / « Fait » (le tuto dit que l'étape est bonne)
+  - id=P060 | « Écouter mon morceau » à la fin du tuto (ajouté au tour 3, n° 30, commit `b3ee0d6`)
+Your report docs/audits/ultra/sieges/tour-16/lotH/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

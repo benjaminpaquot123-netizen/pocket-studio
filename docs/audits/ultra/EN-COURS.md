@@ -1,5 +1,6 @@
 # En cours
 
+- ~01 h 25 : paquet 9 archivé (coûts : COQUILLE-4 6,81 $, BANC-INST-5 2,61 $, ECOUTE-V29 18,44 $, COQUILLE-3 4,38 $, ACCUEIL-1 5,48 $). Paquet 10 monté (eq/paquet-10 = 6055342d8 : PADLIVE-1, ACID-ASSIST-1, TUTO-NUANCE), pré-vol en cours.
 - 2026-12-11 ~01 h 20 : paquet 9 ENTRÉ (CI 1124 verte sur 6d0954917 ; juge 166 ; 52 captures périmées). Discussions du paquet archivées. Suivant : paquet 10 (PADLIVE-1 65744e9aa, ACID-ASSIST-1 5d384a21, TUTO-NUANCE 2c82656d) sur l'intégration, pré-vol, CI.
 
 - 2026-12-11 ~01 h 15 : ECOUTE-ACID-2 fini (b6e389fc + chef cb614c97b : TechnoStylesTest:62 suit la 303 dans l'intro, ancienne assertion setOf(1, 2, 3) citée) ; 3,24 $ ; MP3 acid techno v30 envoyé, ajouté à la même page d'écoute ; gardée jusqu'à la CI du paquet 11 (RESTES-PADLIVE + ECOUTE-POP-ACID + BANC-INST-6). Ouvert : MOTEUR-1 (session_014RxrDMFs8VX67iYEZJrcLj, eq/lot-moteur-1 depuis 64d15bac9 : MS29-03 AAudio exclusif, MS29-02 charge sans changer le rendu ; engine/src/main/cpp/core/, AudioHost). MS29-04/06 attendent (fichiers bentest pris par le paquet 11). Au travail : BANC-INST-6, MOTEUR-1.

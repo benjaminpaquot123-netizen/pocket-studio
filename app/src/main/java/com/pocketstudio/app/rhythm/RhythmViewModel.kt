@@ -1598,6 +1598,20 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         _notice.value = tr("Son renommé : « %s ».", clean)
     }
+    /** COQUILLE-6, DIALOG-83: a kept sound touched while the track's own tuning is not kept: asked before it goes on. */
+    data class KeptAsk(val kind: String, val index: Int, val name: String)
+    private val _keptAsk = MutableStateFlow<KeptAsk?>(null)
+    val keptAsk: StateFlow<KeptAsk?> = _keptAsk.asStateFlow()
+    fun confirmKeptAsk() {}
+    fun dismissKeptAsk() { _keptAsk.value = null }
+
+    /** COQUILLE-6, DIALOG-90: a name typed for a kept sound that another one has: « Remplacer » offered, the name kept. */
+    data class KeptNameClash(val kind: String, val name: String, val track: Int, val rename: Int?)
+    private val _keptNameClash = MutableStateFlow<KeptNameClash?>(null)
+    val keptNameClash: StateFlow<KeptNameClash?> = _keptNameClash.asStateFlow()
+    fun resolveKeptNameClash(name: String) {}
+    fun dismissKeptNameClash() { _keptNameClash.value = null }
+
     fun renameSynthFavorite(i: Int, name: String) = renameKept("synth", i, name)
     fun renamePlaitsFavorite(i: Int, name: String) = renameKept("plaits", i, name)
     fun renameAcidFavorite(i: Int, name: String) = renameKept("acid", i, name)

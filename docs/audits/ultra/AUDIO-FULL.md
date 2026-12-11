@@ -14,7 +14,7 @@ Rapport « Moteur seul » 0.22.31 afa5792, Xiaomi 2611FPNFAG, Android 17. Mon hy
 5. Raison exacte : pas encore connue. Android retombe en silence sur le chemin normal sans donner le code d'erreur à l'appli.
 6. Charge : 0 coupure sur les 3 morceaux ; pire bloc 94 % (techno), 71 % (acid techno), 94 % (pop) ; charge moyenne 41 %, 38 %, 54 % ; tampon pop 576 → 384.
 7. Retard mesuré : 86 ms, pour un tampon de 384 échantillons (8 ms) : presque tout le retard vient donc du téléphone après l'appli (traitements du son), pas de notre tampon.
-8. Prochaine astuce, côté Benjamin (gratuite) : couper les effets sonores du téléphone (Dolby Atmos, « Son Xiaomi », son spatial) dans Réglages › Son, puis refaire un passage. Piste plausible, pas prouvée : ces effets s'accrochent à la sortie normale et peuvent empêcher le chemin direct.
+8. Prochaine astuce, côté Benjamin (gratuite) : couper les effets sonores du téléphone (Dolby Atmos, « Son Xiaomi », son spatial) dans Réglages › Son, puis refaire un passage. Piste plausible, pas prouvée : ces effets s'accrochent à la sortie normale et peuvent empêcher le chemin direct. **Écartée (2026-12-11)** : Benjamin confirme que Dolby Atmos et le son Xiaomi étaient déjà coupés pendant le passage v31.
 9. Prochaine astuce, côté code (petit lot) : un essai de plus avec « MMAP obligatoire » (plus de repli silencieux, donc l'erreur du système remonte dans le rapport), un essai en 24 bits (le format matériel lu est i24), et la lecture des lignes de journal AAudio de l'appli pendant l'essai.
 10. Le casque filaire est écarté (interdit par le téléphone) ; une sortie USB reste une piste sérieuse (autorisée).
 

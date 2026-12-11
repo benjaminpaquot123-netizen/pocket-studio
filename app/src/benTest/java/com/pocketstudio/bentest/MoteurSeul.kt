@@ -278,6 +278,12 @@ object MoteurSeul {
                 }
                 _etat.value = _etat.value.copy(resultats = faits.toList())
             }
+            // AUDIO-FULL: after the songs (their measures are done), the stream still running: why MMAP or not.
+            val audio = runCatching { withContext(io) { moteur.diagnosticAudio() } }.getOrNull()
+            runCatching {
+                val f = audioDe(rapport)
+                if (audio.isNullOrBlank()) f.delete() else { f.parentFile?.mkdirs(); f.writeText(audio) }
+            }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -406,7 +412,80 @@ object MoteurSeul {
     fun audioDe(rapport: File) = File(rapport.parentFile, "audio.txt")
 
     /** AUDIO-FULL: the « Sortie audio » section of the report, from the engine's `key=value` diagnostic. */
-    fun sortieAudio(diagnostic: String): String? = null
+    fun sortieAudio(diagnostic: String): String? {
+        val brut = diagnostic.lines().map { it.trim() }.filter { it.isNotEmpty() && it.contains('=') }
+        if (brut.isEmpty()) return null
+        val v = brut.associate { it.substringBefore('=') to it.substringAfter('=') }
+        fun oui(cle: String) = v[cle] == "1"
+        fun partage(x: String?) = when (x) { "exclusive" -> "exclusif"; "shared" -> "partagé"; else -> "inconnu" }
+        fun reglage(p: String) = listOfNotNull(
+            when (v["$p.api"]) { "opensles" -> "OpenSL ES"; else -> "AAudio" } + " " + partage(v["$p.sharing"]),
+            if (v["$p.perf"] == "lowlatency") "basse latence" else "sans basse latence",
+            v["$p.rate"]?.let { "$it Hz" }, v["$p.format"], v["$p.channels"]?.let { "$it canaux" },
+        ).joinToString(", ")
+        val sorties = mapOf(
+            "2" to "haut-parleur", "3" to "casque filaire", "4" to "casque filaire", "8" to "Bluetooth", "11" to "USB",
+            "22" to "USB", "26" to "Bluetooth",
+        )
+        val type = v["device.type"]
+        val sortie = sorties[type] ?: type?.let { "type $it" } ?: "inconnue"
+        val essais = brut.filter { it.startsWith("probe.") }.map { it.substringBefore('=').removePrefix("probe.") to it.substringAfter('=').split(',') }
+            .filter { it.second.size >= 5 }
+        val mmap = oui("got.mmap")
+        val exclusif = v["got.sharing"] == "exclusive"
+        val regle = type?.let { v["policy.$it"] }
+        val prop = v["prop.aaudio.mmap_policy"]
+        val constructeur = "C'est un réglage du constructeur : l'appli ne peut pas le forcer."
+        val cause = when {
+            mmap && exclusif -> null
+            mmap -> "MMAP obtenu, exclusif refusé : le téléphone ne donne pas l'exclusif sur cette sortie, ou une autre appli le tient."
+            regle == "1" -> "le téléphone interdit le MMAP sur cette sortie ($sortie). $constructeur"
+            regle == "2" || regle == "3" -> "le téléphone autorise le MMAP sur cette sortie mais ne l'a pas donné avec nos réglages. " +
+                (essais.firstOrNull { it.second[0] == "1" }?.let { "Le réglage « ${it.first} » l'obtient." } ?: "Aucun des réglages essayés ne l'obtient.")
+            // Before Android 16 the rule is one system property; unset means never.
+            prop != null && v.keys.none { it.startsWith("policy.") } && (prop == "1" || prop == "0" || prop.isEmpty()) ->
+                "le téléphone interdit le MMAP (aaudio.mmap_policy = ${prop.ifEmpty { "vide" }}). $constructeur"
+            essais.any { it.second[0] == "1" } -> "nos réglages n'obtiennent pas le MMAP. Le réglage « ${essais.first { it.second[0] == "1" }.first} » l'obtient."
+            else -> "inconnue : le téléphone ne dit pas sa règle MMAP pour cette sortie ($sortie)."
+        }
+        val autorisees = sorties.entries.filter { (t, _) -> v["policy.$t"] == "2" || v["policy.$t"] == "3" }.map { it.value }.distinct()
+        fun ouiNon(b: Boolean) = if (b) "oui" else "non"
+        return buildString {
+            appendLine("## Sortie audio")
+            appendLine()
+            appendLine("Demandé : ${reglage("ask")}.")
+            appendLine(
+                "Obtenu : ${reglage("got")}, MMAP ${ouiNon(mmap)}" + (v["got.burst"]?.let { ", bloc $it" } ?: "") +
+                    (v["got.buffer"]?.let { ", tampon $it" } ?: "") + ".",
+            )
+            appendLine(if (cause == null) "Rien n'est refusé : MMAP et exclusif obtenus." else "Cause : $cause")
+            if (v["got.perf"] != "lowlatency") appendLine("Chemin rapide (FAST) refusé : le téléphone a donné une sortie ordinaire, plus lente.")
+            if (!mmap && autorisees.isNotEmpty()) appendLine("Sorties où le téléphone autorise le MMAP : ${autorisees.joinToString(", ")}.")
+            if (v.keys.any { it.startsWith("java.") }) {
+                appendLine(
+                    "Téléphone : fréquence native ${v["java.rate"] ?: "?"} Hz, bloc natif ${v["java.burst"] ?: "?"}, " +
+                        "basse latence annoncée ${ouiNon(oui("java.low_latency"))}, audio pro annoncé ${ouiNon(oui("java.pro"))}.",
+                )
+            }
+            if (essais.isNotEmpty()) {
+                appendLine()
+                appendLine("Réglages essayés (flux ouverts puis refermés, rien n'est joué) :")
+                appendLine()
+                appendLine("| Réglage | MMAP | Mode | Basse latence | Bloc | Fréquence |")
+                appendLine("|---|---|---|---|---|---|")
+                for ((nom, e) in essais) {
+                    if (e[1] == "failed") appendLine("| $nom | refusé | - | - | - | - |")
+                    else appendLine("| $nom | ${ouiNon(e[0] == "1")} | ${partage(e[1])} | ${ouiNon(e[2] == "lowlatency")} | ${e[3]} | ${e[4]} |")
+                }
+            }
+            appendLine()
+            appendLine("Détail brut :")
+            appendLine()
+            appendLine("```")
+            brut.filterNot { it.startsWith("probe.") }.forEach { appendLine(it) }
+            appendLine("```")
+        }
+    }
 
     fun markdown(tsv: String, audio: String? = null): String? {
         val lignes = tsv.lines().filter { it.isNotBlank() && !it.startsWith("#") }
@@ -451,6 +530,7 @@ object MoteurSeul {
             }
             appendLine()
             appendLine("Toutes les lignes, toutes versions : moteur-seul.tsv.")
+            audio?.let { a -> runCatching { sortieAudio(a) }.getOrNull() }?.let { appendLine(); append(it) }
         }
     }
 
@@ -517,6 +597,34 @@ object MoteurNatif : MoteurSeul.Moteur {
         val s = NativeEngine.streamInfo()
         MoteurSeul.modeDe(s.aaudio, s.exclusive, s.mmap)
     }.getOrNull()
+    /** AUDIO-FULL: the native diagnostic (engine library, JniBridge.cpp), plus what only Java can read. */
+    private external fun nativeAudioDiagnostic(probe: Boolean): String?
+
+    override fun diagnosticAudio(): String? = runCatching {
+        if (!NativeEngine.isAvailable) return null
+        val natif = nativeAudioDiagnostic(true) ?: return null
+        val ctx = contexte ?: return natif
+        val am = ctx.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+        val id = natif.lineSequence().firstOrNull { it.startsWith("got.device=") }?.substringAfter('=')?.toIntOrNull()
+        val sorties = runCatching { am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).toList() }.getOrDefault(emptyList())
+        // The stream's device when it names one; else the speaker when nothing else is plugged in.
+        val type = sorties.firstOrNull { it.id == id }?.type
+            ?: sorties.map { it.type }.filter { it in listOf(3, 4, 8, 11, 22, 26) }.firstOrNull()
+            ?: sorties.map { it.type }.firstOrNull { it == 2 }
+        buildString {
+            append(natif.trimEnd())
+            appendLine()
+            type?.let { appendLine("device.type=$it") }
+            appendLine("device.all=" + sorties.joinToString(",") { it.type.toString() })
+            am.getProperty(android.media.AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.let { appendLine("java.rate=$it") }
+            am.getProperty(android.media.AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)?.let { appendLine("java.burst=$it") }
+            val pm = ctx.packageManager
+            appendLine("java.low_latency=" + (if (pm.hasSystemFeature("android.hardware.audio.low_latency")) 1 else 0))
+            appendLine("java.pro=" + (if (pm.hasSystemFeature("android.hardware.audio.pro")) 1 else 0))
+            append("java.model=" + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE)
+        }
+    }.getOrNull()
+
     private val sante = FloatArray(NativeEngine.HEALTH)
     private var vuA = 0L
 

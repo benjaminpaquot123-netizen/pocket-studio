@@ -451,7 +451,7 @@ object Robot {
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
             // MS-01: « Moteur seul » leaves its lines on the phone; they head the report, and alone when nothing else ran.
             val moteurSeul = File(context.filesDir, MoteurSeul.RAPPORT).takeIf { it.isFile }?.let { f -> runCatching { f.readText() }.getOrNull() }
-            val enTete = moteurSeul?.let { t -> runCatching { MoteurSeul.markdown(t) }.getOrNull() }
+            val enTete = moteurSeul?.let { t -> runCatching { MoteurSeul.markdown(t, runCatching { MoteurSeul.audioDe(File(context.filesDir, MoteurSeul.RAPPORT)).takeIf { it.isFile }?.readText() }.getOrNull()) }.getOrNull() }
             part("rapport.md") { if (enTete != null && lines.isEmpty()) enTete else if (enTete == null) rapportMd() else enTete + "\n" + runCatching { rapportMd() }.getOrElse { "illisible : $it" } }
             moteurSeul?.let { t -> part("moteur-seul.tsv") { t } }
             part("mesures.json") { Rapport.json(lines, about) }

@@ -195,6 +195,10 @@ public:
         return static_cast<OutputOpenPolicy::Fallback>(outputFallback_.load(std::memory_order_relaxed));
     }
     const char* outputFallbackText() const { return OutputOpenPolicy::fallbackText(outputFallbackReason()); }
+    // AUDIO-FULL: what was asked of the output and what the phone gave, one key=value per line
+    // (AudioDiagnostic.cpp). withProbes also opens and closes a few never-started streams with
+    // other settings to see which one gets MMAP: about a second, never on the audio thread.
+    std::string outputDiagnostic(bool withProbes);
     Engine& engine() { return engine_; }
     // Output buffer in bursts: 2 = lowest latency, more = safer on busy phones. Applies at once.
     void setBufferBursts(int bursts);

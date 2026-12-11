@@ -1074,6 +1074,14 @@ JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_laneTriggers(JN
     env->SetIntArrayRegion(out, 0, ps::Engine::kLanes, values);
 }
 
+// AUDIO-FULL: bound to the test build's « Moteur seul » (app/src/benTest, MoteurNatif), not to
+// NativeEngine: only that report reads it.
+JNIEXPORT jstring JNICALL Java_com_pocketstudio_bentest_MoteurNatif_nativeAudioDiagnostic(JNIEnv* env, jobject,
+                                                                                         jboolean probes) {
+    const std::string text = host().outputDiagnostic(probes == JNI_TRUE);
+    return env->NewStringUTF(text.c_str());
+}
+
 // Layout must match NativeEngine.StreamInfo.fromArray.
 JNIEXPORT jdoubleArray JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeStreamInfo(JNIEnv* env, jobject) {
     auto& h = host();

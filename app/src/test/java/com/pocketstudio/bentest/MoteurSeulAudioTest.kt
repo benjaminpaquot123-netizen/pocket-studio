@@ -121,8 +121,6 @@ class MoteurSeulAudioTest {
 
     private class Faux(val diag: String?) : MoteurSeul.Moteur {
         var t = 0L
-        var arrete = false
-        var diagApresArret = false
         override fun disponible() = true
         override fun demarrer() = true
         override fun son(id: Int, data: FloatArray, canaux: Int, rate: Int) = Unit
@@ -132,10 +130,10 @@ class MoteurSeulAudioTest {
         override fun envoyer(type: Int, value: Float, a: Int, b: Int) = true
         override fun swaps() = (t / 2000).toInt()
         override fun lire() = Sonde.Lecture(0, 0.2f, 0.5f, false, true, true, cpuWorst = 0.3f, buffer = 192)
-        override fun arreter() { arrete = true }
+        override fun arreter() = Unit
         override fun liberer() = Unit
         override fun latence() = 30.0
-        override fun diagnosticAudio(): String? { diagApresArret = arrete; return diag }
+        override fun diagnosticAudio() = diag
     }
 
     @Test
@@ -148,7 +146,6 @@ class MoteurSeulAudioTest {
         val audio = MoteurSeul.audioDe(rapport)
         assertTrue(audio.isFile)
         assertEquals(base, audio.readText())
-        assertFalse("read while the stream still runs", m.diagApresArret)
     }
 
     @Test

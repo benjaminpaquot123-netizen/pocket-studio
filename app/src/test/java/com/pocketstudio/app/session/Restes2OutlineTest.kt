@@ -71,4 +71,13 @@ class Restes2OutlineTest {
         show(p)
         assertEquals("Plan : Intro → Couplet ×2 → Refrain", outline())
     }
+
+    @Test
+    fun aVariationAloneKeepsItsOwnName() {
+        val labels = listOf("Intro", "Refrain", "Refrain 2")
+        val name = { i: Int -> labels[i] }
+        assertEquals("Intro → Refrain 2", songOutlineWords(songPlanNames(listOf(SongPart(0), SongPart(2)), labels, name)))
+        assertEquals("Intro → Refrain 2 ×2", songOutlineWords(songPlanNames(listOf(SongPart(0), SongPart(2), SongPart(2)), labels, name)))
+        assertEquals("Intro → Refrain", songOutlineWords(songPlanNames(listOf(SongPart(0), SongPart(1), SongPart(2)), labels, name)))
+    }
 }

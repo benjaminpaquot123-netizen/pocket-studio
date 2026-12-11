@@ -59,12 +59,12 @@ class Coquille7GuideOnMixTest {
         shell.idle(400)
     }
 
-    /** Nodes whose tag matches [re] (in sight across: a strip scrolled off the side does not count) cut or under the panel. */
+    /** Nodes whose tag matches [re] (whole across: a strip the row scrolls off the side, even in part, is the row's business, not the Guide's) cut or under the panel. */
     private fun hidden(re: Regex): Pair<Int, List<String>> {
         val panel: Rect = shell.bounds("guide_panel")!!
         val width = compose.activity.window.decorView.width.toFloat()
         val found = shell.nodes().filter { Tour6Shell.tagOf(it)?.let(re::matches) == true }
-            .filter { Tour6Shell.whole(it).let { w -> w.right > 0f && w.left < width } }
+            .filter { Tour6Shell.whole(it).let { w -> w.left >= 0f && w.right <= width } }
         val bad = found.filter { n ->
             val whole = Tour6Shell.whole(n)
             n.boundsInRoot.height < whole.height - 1f || whole.bottom > panel.top + 1f

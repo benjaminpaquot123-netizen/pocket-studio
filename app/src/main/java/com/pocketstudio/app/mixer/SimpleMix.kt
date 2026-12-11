@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -201,8 +202,14 @@ fun SimpleMixScreen(
         meterPads(shownPads)
         onDispose { meterPads(emptySet()) }
     }
+    // COQUILLE-7, SEA-39: the Guide's panel (or the tutorial's card) opened under the Mix leaves the page shorter: the
+    // faders are brought back whole into view instead of staying cut under the panel.
+    val faders = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var shrunk by remember { mutableStateOf(0) }
+    var lastHeight by remember { mutableStateOf(0) }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp).testTag("simple_mix"),
+        Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height }
+            .verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp).testTag("simple_mix"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(
@@ -235,8 +242,18 @@ fun SimpleMixScreen(
             LocalAloneResumes provides (ui.listening?.resume == true), LocalHeadLook provides rememberHeadLook(heads),
         ) {
         val strips = rememberScrollState()
+        // SEA-39: the faders' band in the row (a strip's 6 dp padding, its head, 6 dp), a little room around it.
+        val headH = LocalHeadLook.current?.height ?: 40.dp
+        val density = LocalDensity.current
+        // Not while the tutorial runs: its own reveal brings in the control a step names (two requests cancel each other).
+        androidx.compose.runtime.LaunchedEffect(shrunk) {
+            if (shrunk > 0 && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
+                val top = (12.dp + headH - 4.dp).toPx()
+                faders.bringIntoView(androidx.compose.ui.geometry.Rect(0f, top, 1f, top + (FADER_H + 8.dp).toPx()))
+            }
+        }
         // The tab sits beside the strips, never over them: it covers no control and the row's own end stays faded.
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.bringIntoViewRequester(faders), verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.weight(1f).fadingEdges(strips).horizontalScroll(strips), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ui.tracks.forEach { t ->
                 val trackAlone = alone != null && alone == AloneTarget.ofSongKey(t.key)

@@ -261,6 +261,19 @@ fun MixerScreen(
         fallback = consoleFaderHeight(maxHeight, lying),
         probe = fitProbe(strips, channels, lanesOn, automation.lanes.movingCount()),
     ) { faderHeight, hint ->
+    // COQUILLE-7, SEA-39: the Guide's panel (or the tutorial's card) opened under the Mix leaves the page shorter: the
+    // console's faders (their band at the console's foot: the fader, its dB and effects under it) come back into view.
+    val shorter = androidx.compose.runtime.remember { ShorterPage() }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var pageShrinks by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(maxHeight) {
+        // While the sound is made, its « Annuler » comes into view instead (ExportCard, [pageShrinks]).
+        if (shorter.shrank(maxHeight)) pageShrinks++ else return@LaunchedEffect
+        if (!export.running && shorter.consoleHeight > 0 && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
+            val bottom = shorter.consoleHeight.toFloat()
+            consoleTop.bringIntoView(androidx.compose.ui.geometry.Rect(0f, bottom - (faderHeight + CONSOLE_BELOW_FADER).toPx(), 1f, bottom))
+        }
+    }
     // Tour 8 (mixer8): turned lying down, the page goes from one column to two; each pane's content moves there with
     // its state (a strip's open sheet, the console's scroll, the master's open « Effets ») instead of starting again.
     val firstNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
@@ -269,7 +282,8 @@ fun MixerScreen(
             strips, channels, meters, actions, lanesOn,
             openMoves = { ch -> overview(ch) },
             openCurves = { ch -> preferChannel(ch); scope.launch { automationCard.bringIntoView() } },
-            faderHeight = faderHeight, hint = hint, modifier = Modifier.bringIntoViewRequester(consoleTop),
+            faderHeight = faderHeight, hint = hint,
+            modifier = Modifier.bringIntoViewRequester(consoleTop).onSizeChanged { shorter.consoleHeight = it.height },
         )
         songTracks?.invoke()
         AutomationEntry(automation.lanes.movingCount(), show = { scope.launch { automationCard.bringIntoView() } }, overview = { overview(null) })
@@ -305,7 +319,7 @@ fun MixerScreen(
         }
         androidx.compose.foundation.layout.Box(Modifier.bringIntoViewRequester(busesCard)) { BusesCard(buses, actions) }
         ExportCard(export, actions, hasSong, Modifier.bringIntoViewRequester(exportCard),
-            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips, title = exportTitle)
+            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips, title = exportTitle, pageShrinks = pageShrinks)
     }
     val firstPane = androidx.compose.runtime.remember {
         androidx.compose.runtime.movableContentWithReceiverOf<androidx.compose.foundation.layout.ColumnScope> { firstNow.value(this) }
@@ -337,6 +351,18 @@ private fun fitProbe(strips: List<StripInfo>, channels: List<Channel>, lanesOn: 
         }
     }
 }
+
+/** SEA-39: the page's last height and the console's, read when the page gets shorter (no state: nothing to draw). */
+private class ShorterPage {
+    var consoleHeight = 0
+    private var last = Dp.Unspecified
+
+    /** True when [height] is lower than the last one handed. */
+    fun shrank(height: Dp): Boolean = (last != Dp.Unspecified && height < last).also { last = height }
+}
+
+/** What stands under a console's fader to the console's foot: its dB, the effects' badge, the paddings (with room). */
+private val CONSOLE_BELOW_FADER = 72.dp
 
 private val NO_METERS: () -> FloatArray = { FloatArray(0) }
 private val PROBE_ACTIONS = MixerActions()
@@ -734,6 +760,8 @@ internal fun ExportCard(
     stemSkips: List<String> = emptyList(),
     /** Tour 9, T35: the « Avancé » title, shown whole when a scroll to the card leaves it cut. */
     title: WholeTitle = androidx.compose.runtime.remember { WholeTitle() },
+    /** SEA-39: how many times the page got shorter (the Guide's panel opened): « Annuler » comes back into view. */
+    pageShrinks: Int = 0,
 ) {
     val chipColors = pillColors(Neon.Acid)
     NeonCard(modifier, accent = Neon.Acid) {
@@ -916,7 +944,8 @@ internal fun ExportCard(
                 val cancelSeen = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
                 val room = with(androidx.compose.ui.platform.LocalDensity.current) { 96.dp.toPx() }
                 var cancelSize by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
-                androidx.compose.runtime.LaunchedEffect(cancelSize.height > 0) {
+                // COQUILLE-7, SEA-39: and again when the Guide's panel (or the tutorial's card) opens under the page.
+                androidx.compose.runtime.LaunchedEffect(cancelSize.height > 0, pageShrinks) {
                     if (cancelSize.height > 0) cancelSeen.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, cancelSize.width.toFloat(), cancelSize.height + room))
                 }
                 OutlinedButton(

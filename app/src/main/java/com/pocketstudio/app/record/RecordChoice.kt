@@ -41,7 +41,8 @@ import com.pocketstudio.ui.WholeWordsText
  * microphone (a voice, a guitar, any instrument): it opened the keys when a guitar was meant, and the
  * microphone was only « Enregistrer ma voix » in ⋮. The count-in is chosen right there.
  * Round 2 (n° 21, seat B b, a guitarist on Rythme: the ● recorded the pads only): asked on every tab,
- * the tab's own source ([first]) on top, the microphone always offered; on the 303, its knobs ([acid]).
+ * the microphone always offered; on the 303, its knobs ([acid]). SONS-73: one fixed order on every tab
+ * (micro, clavier, pads, then the 303); [first] no longer reorders them.
  */
 @Composable
 fun RecordChoiceDialog(
@@ -65,18 +66,30 @@ fun RecordChoiceDialog(
                 val acidChoice: @Composable () -> Unit = {
                     if (acid != null) Choice(Icons.Filled.Tune, tr("Enregistrer ce que je joue sur la 303"), "record_choice_acid") { dismiss(); acid() }
                 }
-                when (first) {
-                    TakeSource.PADS -> listOf(padsChoice, micChoice, keysChoice)
-                    TakeSource.KEYS -> listOf(keysChoice, micChoice, padsChoice)
-                    TakeSource.ACID -> listOf(acidChoice, micChoice, keysChoice, padsChoice)
-                    else -> listOf(micChoice, keysChoice, padsChoice)
-                }.forEach { it() }
+                recordChoiceOrder(first, acid != null).forEach {
+                    when (it) {
+                        RecordChoiceItem.MIC -> micChoice()
+                        RecordChoiceItem.KEYS -> keysChoice()
+                        RecordChoiceItem.PADS -> padsChoice()
+                        RecordChoiceItem.ACID -> acidChoice()
+                    }
+                }
                 CountInChoice()
             }
         },
         confirmButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("record_choice_cancel")) { Text(tr("Annuler")) } },
     )
 }
+
+/** The choices of [RecordChoiceDialog], in the order shown. */
+enum class RecordChoiceItem { MIC, KEYS, PADS, ACID }
+
+/**
+ * SONS-73: always the same order (micro, clavier, pads), whatever the tab; the 303 last when offered.
+ * Replaces round 2 n° 21's « the tab's own source on top ».
+ */
+internal fun recordChoiceOrder(@Suppress("UNUSED_PARAMETER") first: TakeSource?, hasAcid: Boolean): List<RecordChoiceItem> =
+    listOfNotNull(RecordChoiceItem.MIC, RecordChoiceItem.KEYS, RecordChoiceItem.PADS, RecordChoiceItem.ACID.takeIf { hasAcid })
 
 @Composable
 private fun Choice(icon: ImageVector, label: String, tag: String, onClick: () -> Unit) {

@@ -133,6 +133,7 @@ std::string AudioHost::outputDiagnostic(bool withProbes) {
     line(out, "ask.format", "float");
     line(out, "ask.channels", 2);
     line(out, "ask.usage", "media");
+    bool holdsExclusive = false;
     {
         // The output's own facts under the lock; the probes after it (they touch no member and
         // would hold the lock for about a second).
@@ -152,7 +153,9 @@ std::string AudioHost::outputDiagnostic(bool withProbes) {
             line(out, "got.hw_channels", output_->getHardwareChannelCount());
             line(out, "got.device", output_->getDeviceId());
             line(out, "got.session", static_cast<int>(output_->getSessionId()));
-            line(out, "got.mmap", oboe::OboeExtensions::isMMapUsed(output_.get()) ? 1 : 0);
+            const bool mmap = oboe::OboeExtensions::isMMapUsed(output_.get());
+            line(out, "got.mmap", mmap ? 1 : 0);
+            holdsExclusive = mmap && output_->getSharingMode() == oboe::SharingMode::Exclusive;
             auto latency = output_->calculateLatencyMillis();
             line(out, "got.latency_ms", latency ? static_cast<int>(latency.value() + 0.5) : -1);
         } else {
@@ -167,8 +170,12 @@ std::string AudioHost::outputDiagnostic(bool withProbes) {
                              "ro.audio.spatializer_enabled", "ro.board.platform", "ro.soc.model", "ro.product.model"}) {
         property(out, name);
     }
-    if (withProbes) {
+    // Nothing is refused when the output already holds MMAP exclusive, and a second exclusive
+    // request on that endpoint could take it away from the running output: no probe then.
+    if (withProbes && !holdsExclusive) {
         for (const auto& p : kProbes) probe(out, p);
+    } else {
+        line(out, "probes", "skipped");
     }
     return out;
 }

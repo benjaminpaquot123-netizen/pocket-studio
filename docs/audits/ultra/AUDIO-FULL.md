@@ -51,16 +51,18 @@ Les pourcentages sont des estimations, pas des mesures.
 
 Aucun réglage du vrai flux de sortie n'a changé : rien ne justifie d'en changer un à l'aveugle, et les astuces 2 à 4 sont essayées sans risque par le diagnostic. Si un essai obtient le MMAP sur le téléphone, le rapport le nomme et ce réglage s'appliquera dans un lot suivant.
 
-- `engine/src/main/cpp/android/AudioDiagnostic.cpp` : `AudioHost::outputDiagnostic`. Écrit ce qui est demandé, ce qui est obtenu (partage, mode, fréquence, format, canaux, bloc, tampon, MMAP, retard annoncé), la règle MMAP du téléphone pour chaque sortie (haut-parleur, casque filaire, Bluetooth, USB), les propriétés système lisibles, puis ouvre et referme 8 flux d'essai jamais démarrés. Hors du thread audio ; rien sous `core/`.
+- `engine/src/main/cpp/android/AudioDiagnostic.cpp` : `AudioHost::outputDiagnostic`. Écrit ce qui est demandé, ce qui est obtenu (partage, mode, fréquence, format, canaux, bloc, tampon, MMAP, retard annoncé), la règle MMAP du téléphone pour chaque sortie (haut-parleur, casque filaire, Bluetooth, USB), les propriétés système lisibles, puis ouvre et referme 8 flux d'essai jamais démarrés (aucun essai si la sortie tient déjà le MMAP exclusif). Hors du thread audio ; rien sous `core/`.
 - `engine/src/main/cpp/android/JniBridge.cpp` : la fonction est reliée à la classe de BenStudio Test (`MoteurNatif`), pour ne pas toucher `NativeEngine.kt`.
 - `app/src/benTest/java/com/pocketstudio/bentest/MoteurSeul.kt` : la section « Sortie audio » du rapport (Demandé, Obtenu, Cause, sorties autorisées, téléphone, tableau des essais, détail brut). `Robot.kt` : une ligne pour la joindre au rapport.
-- `app/src/test/java/com/pocketstudio/bentest/MoteurSeulAudioTest.kt` : 13 tests.
+- `app/src/test/java/com/pocketstudio/bentest/MoteurSeulAudioTest.kt` : 16 tests.
 
 Les 8 essais : float 48000 (réglage actuel), float 48000 sans conversion, float fréquence libre, float fréquence libre en usage jeu, float fréquence libre en partagé, 16 bits 48000, 16 bits fréquence libre, 32 bits fréquence libre.
 
 ## Vérifications
 
-- Tests `MoteurSeul*` : 45 sur 45 verts.
+- Tests `MoteurSeul*` : 48 sur 48 verts.
+- `scripts/bench/garde-transverse.sh` : vert (14 classes, 550 tests), joué avant les trois retouches de la relecture.
+- Relecture neuve : rien de grave ; trois points durcis (pas d'essai quand la sortie tient déjà l'exclusif, une propriété vide n'est plus lue comme « interdit », pas de vieux diagnostic après un passage arrêté tôt).
 - `./scripts/host-tests.sh` : vert.
 - `./gradlew :engine:assembleDebug` : vert.
 - Pas vérifié : rien n'a tourné sur un vrai téléphone ; le code natif du diagnostic n'a aucun test automatique (il ne tourne que sur Android).

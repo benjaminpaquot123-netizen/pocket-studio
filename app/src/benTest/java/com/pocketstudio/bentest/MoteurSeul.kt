@@ -259,6 +259,8 @@ object MoteurSeul {
         val long = noms.size > MoteurSeulMorceaux.NOMS.size
         _etat.value = Etat(visible = true, enCours = true, total = noms.size, version = version, versionAvant = versionAvant, avant = avant, long = long)
         Journal.action("Moteur seul : début (${noms.size} morceaux, version $version)")
+        // AUDIO-FULL: a pass that stops early must not leave the diagnostic of an older pass.
+        runCatching { audioDe(rapport).delete() }
         if (!moteur.disponible() || !moteur.demarrer()) {
             Journal.action("Moteur seul : fin, le moteur n'a pas démarré")
             _etat.value = _etat.value.copy(enCours = false, erreur = "Le moteur n'a pas démarré : rien n'a été joué.")
@@ -279,7 +281,13 @@ object MoteurSeul {
                 _etat.value = _etat.value.copy(resultats = faits.toList())
             }
             // AUDIO-FULL: after the songs (their measures are done), the stream still running: why MMAP or not.
-            val audio = runCatching { withContext(io) { moteur.diagnosticAudio() } }.getOrNull()
+            val audio = try {
+                withContext(io) { moteur.diagnosticAudio() }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                null
+            }
             runCatching {
                 val f = audioDe(rapport)
                 if (audio.isNullOrBlank()) f.delete() else { f.parentFile?.mkdirs(); f.writeText(audio) }
@@ -442,10 +450,12 @@ object MoteurSeul {
             regle == "1" -> "le téléphone interdit le MMAP sur cette sortie ($sortie). $constructeur"
             regle == "2" || regle == "3" -> "le téléphone autorise le MMAP sur cette sortie mais ne l'a pas donné avec nos réglages. " +
                 (essais.firstOrNull { it.second[0] == "1" }?.let { "Le réglage « ${it.first} » l'obtient." } ?: "Aucun des réglages essayés ne l'obtient.")
-            // Before Android 16 the rule is one system property; unset means never.
-            prop != null && v.keys.none { it.startsWith("policy.") } && (prop == "1" || prop == "0" || prop.isEmpty()) ->
-                "le téléphone interdit le MMAP (aaudio.mmap_policy = ${prop.ifEmpty { "vide" }}). $constructeur"
+            // A setting that obtains MMAP is a fact: it wins over what a property says.
             essais.any { it.second[0] == "1" } -> "nos réglages n'obtiennent pas le MMAP. Le réglage « ${essais.first { it.second[0] == "1" }.first} » l'obtient."
+            // Before Android 16 the rule is one system property. Only an explicit 1 (never) is read as
+            // forbidden: unset, the audio HAL may still supply its own rule.
+            prop == "1" && v.keys.none { it.startsWith("policy.") } ->
+                "le téléphone interdit le MMAP (aaudio.mmap_policy = 1). $constructeur"
             else -> "inconnue : le téléphone ne dit pas sa règle MMAP pour cette sortie ($sortie)."
         }
         val autorisees = sorties.entries.filter { (t, _) -> v["policy.$t"] == "2" || v["policy.$t"] == "3" }.map { it.value }.distinct()

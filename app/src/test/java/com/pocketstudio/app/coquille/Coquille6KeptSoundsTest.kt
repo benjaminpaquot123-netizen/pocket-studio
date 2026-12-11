@@ -161,4 +161,32 @@ class Coquille6KeptSoundsTest {
         assertEquals(renamed, vm.favorites.value.synth.first { it.name == "Ma basse" }.sound)
         assertTrue(vm.favorites.value.synth.none { it.name == "Ma basse 2" })
     }
+
+    @Test
+    fun anotherTakenNameTypedInTheBoxReplacesNothingAndAsksAgain() {
+        val vm = open()
+        vm.saveSynthFavorite("A")
+        vm.setSynthParam(0, 0.31f)
+        vm.saveSynthFavorite("B")
+        val b = vm.favorites.value.synth.first { it.name == "B" }.sound
+        vm.setSynthParam(0, 0.62f)
+        vm.saveSynthFavorite("A")
+        assertEquals("A", vm.keptNameClash.value?.name)
+        val count = vm.favorites.value.synth.size
+        // The button reads « Garder » for « B »: B is not overwritten, the app asks about B.
+        vm.resolveKeptNameClash("B")
+        assertEquals(b, vm.favorites.value.synth.first { it.name == "B" }.sound)
+        assertEquals(count, vm.favorites.value.synth.size)
+        assertEquals("B", vm.keptNameClash.value?.name)
+        vm.dismissKeptNameClash()
+        // Same for a rename of A to C typed over « B »: B stays.
+        vm.saveSynthFavorite("C")
+        val a = vm.favorites.value.synth.indexOfFirst { it.name == "A" }
+        vm.renameSynthFavorite(a, "C")
+        assertEquals("C", vm.keptNameClash.value?.name)
+        vm.resolveKeptNameClash("B")
+        assertEquals(b, vm.favorites.value.synth.first { it.name == "B" }.sound)
+        assertTrue(vm.favorites.value.synth.any { it.name == "A" })
+        assertEquals("B", vm.keptNameClash.value?.name)
+    }
 }

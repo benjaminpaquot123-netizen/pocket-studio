@@ -1636,13 +1636,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val i = c.rename
         if (i != null) {
             val other = list.withIndex().firstOrNull { (k, it) -> k != i && it.name == clean }?.index
-            if (other == null) { renameKept(c.kind, i, clean); return }
+            // Only the name the dialog offered to replace swaps; another taken name asks again.
+            if (other == null || clean != c.name) { renameKept(c.kind, i, clean); return }
             fun <T> swap(l: List<NamedSound<T>>) = l.mapIndexed { k, s -> if (k == i) s.copy(name = clean) else s }.filterIndexed { k, _ -> k != other }
             editFavorites { when (c.kind) { "synth" -> it.copy(synth = swap(it.synth)); "plaits" -> it.copy(plaits = swap(it.plaits)); else -> it.copy(acid = swap(it.acid)) } }
             _notice.value = tr("Son renommé : « %s ».", clean)
             return
         }
-        if (list.none { it.name == clean }) {
+        if (clean != c.name || list.none { it.name == clean }) {
             when (c.kind) { "synth" -> keepSynthSound(c.track, clean); "plaits" -> keepPlaitsSound(c.track, clean); else -> keepAcidSound(clean) }
             return
         }
@@ -1703,8 +1704,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val k = _favorites.value.synth.getOrNull(i) ?: return
         // COQUILLE-6, DIALOG-83: the track's hand-tuned sound, not kept, is not lost without a word.
         if (!confirmed && tunedUnkept(track, plaits = false)) { _keptAsk.value = KeptAsk("synth", i, k.name); return }
-        tunedSynth.remove(track)
         if (keptFxRefused(track, k.fx)) return
+        tunedSynth.remove(track)
         val key = "kept:" + System.nanoTime()
         applySynthPreset(k.sound, key, k.name, say = false, hear = true)
         putKeptFx(track, k.fx, key)
@@ -1715,8 +1716,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun applyPlaitsFavorite(i: Int, confirmed: Boolean = false) {
         val k = _favorites.value.plaits.getOrNull(i) ?: return
         if (!confirmed && tunedUnkept(track, plaits = true)) { _keptAsk.value = KeptAsk("plaits", i, k.name); return }
-        tunedPlaits.remove(track)
         if (keptFxRefused(track, k.fx)) return
+        tunedPlaits.remove(track)
         val key = "kept:" + System.nanoTime()
         editTrack(key) { it.copy(plaits = k.sound.sanitized(), name = followingName(it.name, k.name)) }
         pushPlaits()

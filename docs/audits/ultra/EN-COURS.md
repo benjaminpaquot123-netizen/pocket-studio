@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 05 h 35 : TUTO-7 fini 4fde0113 (paquet 15) : DIALOG-58 fait (Tuto7Dialog58RollOnLastHatTest) ; CMA-71, CMA-52, SONS-38 (tuto), TUTOB-32 déjà faits (tests Tuto7*) ; tuto-sweep 0 bloqué 0 grave ; 3 mineurs latents TutoKind.kt DrumFill. Ouvert : TEXTES-IT-PL-TR (eq/lot-textes-it-pl-tr) : F61, F62, F63 (sauf ja/padlive.json, pris par PADLIVE-2).
 - 2026-12-11 05 h 30 : PADLIVE-2 ouvert (session_014RxrDJTexDgeDSm1s2UEPX, eq/lot-padlive-2 depuis c547ae1f9) : F44, F45, F46 (LP-14, 29, 38, 52, 58, 51, 42, 43, 54, 49, 56, 10, 50) ; padlive/*.kt, i18n id/ja/pt-BR padlive.json. Au travail : TUTO-7, PADLIVE-2. Paquet 12 à la CI.
 - 2026-12-11 05 h 25 : COQUILLE-5 fini 8477504d3 (paquet 14) : DIALOG-35, SONS-32, DIALOG-103 (Régler le son) faits ; SEA-04, SEA-19 déjà faits ; SEA-52 bloqué (TimelineScreen.kt:320, correction prête eq/l33-f04 00ed4518) ; restes : SoundShelfBrowser.kt:368, PianoRollFoldableTest:62.
 - 2026-12-11 05 h 00 : paquet 11b ENTRÉ (CI 1127 verte sur 391dc908d ; juge 166 ; captures 56 périmées comme avant) : RESTES-PADLIVE, ECOUTE-ACID-2, BANC-INST-6 archivés (coûts 6,33 $, 3,24 $, 4,60 $). Suivant : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5).

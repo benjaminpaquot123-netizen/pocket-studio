@@ -1,0 +1,9 @@
+sev	famille	tuto	niveau	chapitre	chapitre_id	etape	etape_id	check	ce_que_voit_l_utilisateur
+finition	deja-fait-faux	acid_techno	Facile	6	parts	3	make_drop	part:Drop:full	travail repris (14 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite
+finition	deja-fait-faux	acid_techno	Pro	6	parts	3	make_drop	part:Drop:full	travail repris (26 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite
+finition	deja-fait-faux	acidcore	Facile	6	parts	3	make_drop	part:Drop:full	travail repris (10 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite
+finition	deja-fait-faux	acidcore	Pro	6	parts	3	make_drop	part:Drop:full	travail repris (22 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite
+finition	deja-fait-faux	jump_up	Facile	10	parts	5	make_drop2	part:Drop 2:differs	travail repris (4 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite
+finition	deja-fait-faux	jump_up	Facile	10	parts	6	make_drop2_2	part:Drop 2:differs	travail repris (8 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite
+finition	deja-fait-faux	jump_up	Facile	10	parts	7	make_drop2_3	part:Drop 2:differs	travail repris (48 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite
+finition	deja-fait-faux	jump_up	Pro	11	parts	5	make_drop2	part:Drop 2:differs	travail repris (60 changements défaits) : le panneau dit « rien à toucher » alors que l'étape n'est plus faite

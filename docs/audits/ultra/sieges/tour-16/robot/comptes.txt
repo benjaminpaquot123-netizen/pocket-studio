@@ -1,0 +1,6 @@
+== validation.tsv: 8 lignes
+  finition  deja-fait-faux                   8
+== text.tsv: 5 lignes
+  finition  nom-cite-absent                  5
+== screen.tsv: 19 lignes
+  finition  texte-coupe                      19

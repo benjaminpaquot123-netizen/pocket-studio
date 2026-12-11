@@ -59,3 +59,22 @@ Sous-agent neuf sur e414b39c..9fe8ae7a : rien de grave. Les quatre tests de PopL
 tombent sur l'ancienne recette ; StyleRecipes.kt identique au générateur ; seul le bloc
 pop de bass.json change ; aucun audio, lien, pack ni vendeur. Note : une glisse `/` dans
 la basse compterait comme une note (la pop n'en a pas).
+
+## Lot ECOUTE-ACID-2 (EPA-03, MS3-REF)
+
+- EPA-03 : `StarterWizard.planFor` ajoute la 303 à la scène 0 (Intro) de l'acid techno
+  seule, quand le kick y est. Elle entre à la mesure 16 (~28 s), sur le kick.
+  AcidTechnoIntroTest vert (2 tests ; acid house garde son intro sans 303).
+- Moteur seul (fenêtre 40 s inchangée) : acid techno figée réenregistrée,
+  7411 → 9882 commandes, 1 → 2 changements, −11,01 → −11,15 dB, 0 accroc ; techno et
+  pop identiques. Part de la 303 : −6,4 dB du mix de 28 à 40 s (silence avant) ; part de
+  la batterie sur la même plage −0,4 dB (kick non couvert).
+- MS3-REF : MoteurSeul3Test suit la pop figée (18038 → 17940, 5765 → 5714).
+- MoteurSeulTest/2/3/4 verts ; garde transverse VERT (14 classes, 550 tests) ;
+  live-bench acid_techno 40 s sans alerte ; tests pad live de l'appli verts.
+- `:project-model:test` : 1 rouge hors liste, `TechnoStylesTest.kt:62`
+  (`assertEquals(setOf(1, 2, 3), plan.acid)`, l'acid techno a maintenant `0, 1, 2, 3`) :
+  à passer à `setOf(0, 1, 2, 3)` par le chef. Non touché.
+- Relecture neuve (e9476abd..82b57285) : rien de grave ; condition limitée à l'id
+  exact `acid_techno`, ajout avant le calcul des variants, aucun audio, lien, pack ni
+  vendeur.

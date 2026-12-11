@@ -15,6 +15,7 @@ import com.pocketstudio.app.projects.ProjectsUi
 import com.pocketstudio.app.projects.StarterGroup
 import com.pocketstudio.app.rhythm.PendingNotice
 import com.pocketstudio.app.settings.ProjectModes
+import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
@@ -22,6 +23,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -50,8 +52,18 @@ class Preuves1OneTouchFirstLaunchTest {
         app.getSharedPreferences("project_modes", 0).edit().clear().commit()
     }
 
+    @After
+    fun forget() {
+        // Choosing Simple also switches the app-wide setting: put it back for the next tests.
+        if (SettingsStore.state.value.simpleMode != initialSimple) SettingsStore.update(app) { it.copy(simpleMode = initialSimple) }
+        app.getSharedPreferences("project_modes", 0).edit().clear().commit()
+    }
+
+    private var initialSimple = false
+
     @Test
     fun oneTouchAtFirstLaunchMakesTheSongAfterOneChoiceAtMost() {
+        initialSimple = SettingsStore.state.value.simpleMode
         assertNull("first launch: no mode chosen yet", ProjectModes.last(app))
         val made = mutableListOf<String>()
         compose.setContent {

@@ -62,7 +62,7 @@ class Preuves1AcidKeyNamesTest {
                     for ((written, pc) in asked) {
                         val onKey = NoteNames.pitchClass(pc, english = lang !in solfege)
                         if (lang == Lang.FR && written != onKey) wrong += "$style/${step.id} fr: « $written », the key shows « $onKey »"
-                        if (!shown.contains(onKey)) wrong += "$style/${step.id} ${lang.code}: no « $onKey » in « ${shown.take(120)}… »"
+                        if (!Regex("(?<![\\p{L}])" + Regex.escape(onKey) + "(?![\\p{L}#♯♭])").containsMatchIn(shown)) wrong += "$style/${step.id} ${lang.code}: no « $onKey » in « ${shown.take(120)}… »"
                     }
                 }
                 I18n.lang = Lang.FR

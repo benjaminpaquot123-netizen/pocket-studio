@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 COQUILLE-5 refait a8afe1276 (Retour du synthé en Pro seulement ; Tour5BloquantsTest vert), paquet 14 re-pré-vol sur 65736ca9f. ENREG-ARABE-1 fini 3c0b7c1b (SONS-73, SEA-12, DIALOG-19, DIALOG-116 faits ; SONS-23 déjà fait ; SONS-37 fr bloqué PianoRoll.kt:699 ; TUTOB-34 ar bloqué ar/tuto.json:211). AIDE-RESTES-1 ouvert (SONS-37 fr, TUTOB-34 ar, CMA-96, LP-71) ; S2 attend l'entrée de RESTES-1 (ScreenHelp, LivePadsCard).
 - 2026-12-11 PREUVES-1 fini b6730cf1 (SEA-75, SEA-77, DIALOG-94 déjà faits avec preuves ; SONS-01 bloqué acidcore.json:128 contre AcidScreen.kt:87, test @Ignore Preuves1AcidKeyNamesTest à déclarer dans KNOWN_IGNORED au paquet) ; MODELE-NOMS-1 ouvert (DIALOG-24, DIALOG-25 analyse, CMA-62, DIALOG-126 reste, SONS-01 ; LP-78 écarté : kick validé).
 - 2026-12-11 RESTES-1 fini 0c3b2b83d (CMA-97 fait, TUTOA-45 déjà fait, DIALOG-126b bloqué : SessionScreen/Scenes/GuideSong/WizardMix), attend paquet 16 ; PREUVES-1 ouvert (SEA-75, SEA-77, DIALOG-94, SONS-01, tests seulement).
 - 2026-12-11 07:06 : TRI-COULOIRS-2 archivé, coût 6,78 $ (au-dessus de 2 $, déjà couvert par la ligne DECISIONS du 2026-12-11 sur la taille des lots).

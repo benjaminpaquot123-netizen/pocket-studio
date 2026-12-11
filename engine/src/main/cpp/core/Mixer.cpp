@@ -277,12 +277,16 @@ bool settlesInSilence(int type) {
             return false;
     }
 }
-// True when no sample of the block is above zero in size: the same answer as blockPeak() == 0
-// (a NaN counts as zero there too), but it stops at the first sound, so a playing strip pays one
-// sample, not the whole block.
+// blockPeak(l, r, n) == 0, but it stops at the first sound, so a playing strip pays one sample,
+// not the whole block. A NaN on the left drops its pair there, so it does here (bits, not
+// std::isnan, which -ffast-math may fold away).
 bool silentBlock(const float* l, const float* r, int n) {
     for (int i = 0; i < n; ++i) {
-        if (std::fabs(l[i]) > 0.0f || std::fabs(r[i]) > 0.0f) return false;
+        if (std::fabs(l[i]) > 0.0f || std::fabs(r[i]) > 0.0f) {
+            uint32_t a;
+            std::memcpy(&a, &l[i], sizeof a);
+            if ((a & 0x7fffffffu) <= 0x7f800000u) return false;
+        }
     }
     return true;
 }
@@ -808,6 +812,8 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
                 toR[i] += sr[i];
             }
         }
+        // Only a finite strip may skip a send at 0: inf * 0 is NaN, and the bus would have had it.
+        int stripFinite = -1;  // not looked at yet
         for (size_t b = 0; b < kBuses; ++b) {
             auto& send = s.sendGain[b];
             float* bl = busL_[b].data();
@@ -815,9 +821,13 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
             if (send.atRest()) {
                 const float g = send.target();
                 send.snap(g);
-                // A send at rest at 0 adds only zeros: a bus starts the block at +0 and a sum of
-                // finite floats never makes -0, so they would change nothing.
-                if (g == 0.0f) continue;
+                // A send at rest at +0 (atRest leaves -0 out) of a finite strip adds only zeros: a
+                // bus starts the block at +0 and a sum of floats never makes -0 from it, so they
+                // would change nothing.
+                if (g == 0.0f) {
+                    if (stripFinite < 0) stripFinite = allFinite(sl, sr, n) ? 1 : 0;
+                    if (stripFinite) continue;
+                }
                 for (int i = 0; i < n; ++i) {
                     bl[i] += sl[i] * g;
                     br[i] += sr[i] * g;
@@ -1016,9 +1026,9 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
 }
 
 float Mixer::blockPeak(const float* l, const float* r, int n) {
-    // The largest size in the block, NaN left out (as std::max(peak, x) leaves it: a NaN loses
-    // every comparison). Done on the bits: the sizes of floats that are not NaN rank as their
-    // bit patterns do (sign cleared), a NaN's pattern is above infinity's and counts as 0. Whole
+    // The largest size in the block, as the plain std::max loop gives it, NaN left out. Done on
+    // the bits: the sizes of floats that are not NaN rank as their bit patterns do (sign
+    // cleared), a NaN's pattern is above infinity's and counts as 0. Whole
     // numbers have a max the compiler runs four samples at a time; the answer is the same float.
     int32_t m = 0;
     for (int i = 0; i < n; ++i) {
@@ -1027,8 +1037,10 @@ float Mixer::blockPeak(const float* l, const float* r, int n) {
         std::memcpy(&b, &r[i], sizeof b);
         a &= 0x7fffffff;
         b &= 0x7fffffff;
+        // As std::max(|l|, |r|) then std::max(peak, that): a NaN on the left drops the pair, a
+        // NaN on the right drops itself.
+        b = (a > 0x7f800000 || b > 0x7f800000) ? 0 : b;
         a = a > 0x7f800000 ? 0 : a;
-        b = b > 0x7f800000 ? 0 : b;
         m = std::max(m, std::max(a, b));
     }
     float peak;

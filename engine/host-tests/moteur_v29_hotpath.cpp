@@ -64,6 +64,8 @@ void testSnappedIsAtRest() {
     CHECK(!s.atRest());
     s.snap(std::nanf(""));
     CHECK(!s.atRest());
+    s.snap(std::numeric_limits<float>::infinity());
+    CHECK(!s.atRest());  // next() would give inf + c * (inf - inf) = NaN, not the target
 }
 
 }  // namespace

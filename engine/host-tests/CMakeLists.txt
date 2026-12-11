@@ -70,6 +70,8 @@ foreach(v21 moteur_v21_freqshift moteur_v21_output moteur_v29_hotpath)
     add_test(NAME ${v21} COMMAND ${v21})
     add_custom_command(TARGET ${v21} POST_BUILD COMMAND ${v21} VERBATIM)
 endforeach()
+# MS29-02: the smoother is checked under the engine's own float flags (CMakeLists of ps_core).
+target_compile_options(moteur_v29_hotpath PRIVATE -O3 -ffast-math -fno-finite-math-only)
 # Lot I (2026-12-09): the shifter's cost is counted in trig calls, not timed (moteur_v21_freqshift.cpp).
 target_link_options(moteur_v21_freqshift PRIVATE
     -Wl,--wrap=cos,--wrap=sin,--wrap=sincos,--wrap=cosf,--wrap=sinf,--wrap=sincosf)

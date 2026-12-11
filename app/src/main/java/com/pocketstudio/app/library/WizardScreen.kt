@@ -598,9 +598,13 @@ internal fun ReadyLine(text: String, modifier: Modifier = Modifier) {
 
 /** The line's groove, one square per step, filled as strong as the hit; the beats numbered, a gap between bars. */
 @Composable
-private fun PatternPreview(pattern: String, color: androidx.compose.ui.graphics.Color) =
+private fun PatternPreview(pattern: String, color: androidx.compose.ui.graphics.Color) {
     // Tour 5, lot « langues » (t5-Bd-2): music reads left to right in every language, this grid as the Rythme tab's.
     com.pocketstudio.ui.LeftToRight { PatternGrid(pattern, color) }
+    // DIALOG-113 (lot RESTES-4): its squares look touchable but are not: said under it, in the language read.
+    Text(tr("Aperçu : tu pourras changer ces cases plus tard dans la grille."), style = MaterialTheme.typography.bodySmall,
+        color = Neon.TextSecondary, modifier = Modifier.testTag("wizard_pattern_preview"))
+}
 
 @Composable
 private fun PatternGrid(pattern: String, color: androidx.compose.ui.graphics.Color) {

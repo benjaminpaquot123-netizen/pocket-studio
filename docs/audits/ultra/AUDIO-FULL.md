@@ -32,6 +32,14 @@ Le tableau des essais dit pour chacun : demandé, obtenu (MMAP, mode, bloc, fré
 
 Non vérifié ici : la partie native ne tourne que sur Android (aucun test automatique) ; la mise en forme du rapport, elle, a ses tests (21 dans `MoteurSeulAudioTest`).
 
+## Rapport reçu le 2026-12-11 17:17 : c'est encore la v31, pas la v32
+
+- Le rapport envoyé comme « v32 » porte la version 0.22.31, commit afa5792 : c'est la v31. Preuves : les 8 essais d'avant seulement, aucun des 5 nouveaux, aucune colonne « Code système », aucun journal audio.
+- Les 5 nouveaux essais n'ont donc pas encore tourné sur le téléphone : rien à dire sur « demandé / obtenu / code système » ni sur le journal.
+- Ce second passage v31 (17:14, haut-parleur) confirme le premier : AAudio partagé, MMAP non, bloc 192, tampon 384, format matériel i24, règle du haut-parleur « autorisé », les 8 essais sans MMAP.
+- Chiffres du second passage : 0 coupure ; latence 83,8 / 86,2 / 83,8 ms ; charge moyenne 45,8 / 39,0 / 51,6 % ; pire bloc 87,0 / 76,6 / 113,7 % (techno / acid techno / pop). Le morceau pop dépasse une fois son bloc sans coupure audible : le tampon de 2 blocs l'absorbe.
+- Voie rapide accessible ou non : toujours inconnu. Il faut un passage avec la vraie v32 (le rapport doit afficher 0.22.32 et le tableau à 9 colonnes).
+
 ## Pour Benjamin, en 5 lignes (écrit avant la mesure ; les lignes 1 et 3 sont démenties par le résultat ci-dessus)
 
 1. Le son passe par le chemin « normal » du téléphone au lieu du chemin « direct », et c'est très probablement Xiaomi qui interdit le chemin direct sur le haut-parleur : aucune appli ne peut forcer ça.

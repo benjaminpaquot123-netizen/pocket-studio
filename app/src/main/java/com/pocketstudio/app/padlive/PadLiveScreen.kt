@@ -769,7 +769,7 @@ private fun PadLivePad(
         // LP-51 (F45-B): the whole top right corner opened them, a touch on the top of a pad played nothing.
         // Audit ultra round 1, n° 7: never down to the middle of a low pad ([padCorner]).
         BoxWithConstraints(Modifier.matchParentSize()) {
-        val corner = padCorner(maxWidth, maxHeight)
+        val corner = padCornerSeen(maxWidth, maxHeight)
         Box(
             Modifier.align(Alignment.TopStart).size(width = corner.first, height = corner.second)
                 // Round 3, n° 7: a spoken name, not only an action label (TalkBack read « bouton », 16 times a page).
@@ -820,7 +820,11 @@ private fun PadLivePad(
  * (audit ultra round 1, n° 7), never the whole top (LP-51: the top of a pad plays it).
  */
 internal fun padCorner(w: androidx.compose.ui.unit.Dp, h: androidx.compose.ui.unit.Dp): Pair<androidx.compose.ui.unit.Dp, androidx.compose.ui.unit.Dp> =
-    // At least 24 dp seen (a small pad, the challenge open: 24 × 22 dp before, ScreenScanTest TARGET), never over half the pad.
+    // Paquet 10 red: the touch stops before the middle (40 % of a side), a small pad touched in its middle plays.
+    padCornerSeen(w, h).let { (cw, ch) -> minOf(cw, w * 0.4f) to minOf(ch, h * 0.4f) }
+
+/** The settings button as drawn: at least 24 dp seen (a small pad, the challenge open: 24 × 22 dp before, ScreenScanTest TARGET), never over half the pad. */
+internal fun padCornerSeen(w: androidx.compose.ui.unit.Dp, h: androidx.compose.ui.unit.Dp): Pair<androidx.compose.ui.unit.Dp, androidx.compose.ui.unit.Dp> =
     corner(w) to corner(h)
 
 private fun corner(side: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp =

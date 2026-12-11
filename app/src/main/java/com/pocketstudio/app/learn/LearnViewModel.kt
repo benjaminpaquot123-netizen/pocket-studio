@@ -46,6 +46,14 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
     private val _playing = MutableStateFlow<GlossaryPlay?>(null)
     val playing: StateFlow<GlossaryPlay?> = _playing.asStateFlow()
 
+    /** DIALOG-09: the word whose example could not be rendered or played (null: none), said on screen. */
+    private val _failed = MutableStateFlow<String?>(null)
+    val failed: StateFlow<String?> = _failed.asStateFlow()
+
+    fun dismissFailure() {
+        _failed.value = null
+    }
+
     private val player = PcmPlayer { _playing.value = null; follow?.cancel() }
     private var job: Job? = null
     private var follow: Job? = null
@@ -73,15 +81,13 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
     fun play(word: SoundWord) {
         stop()
         val example = word.example()
+        _failed.value = null
         _playing.value = GlossaryPlay(word.key)
         job = viewModelScope.launch {
             val rendered = cache[word.key] ?: render(example)?.also { cache[word.key] = it }
-            if (rendered == null) {
+            if (rendered == null || !player.play(rendered.pcm)) {
                 _playing.value = null
-                return@launch
-            }
-            if (!player.play(rendered.pcm)) {
-                _playing.value = null
+                _failed.value = word.key
                 return@launch
             }
             _playing.value = GlossaryPlay(word.key, preparing = false, take = if (example.takes.size > 1) 0 else -1)

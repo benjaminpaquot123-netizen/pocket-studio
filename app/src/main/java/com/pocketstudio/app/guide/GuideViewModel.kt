@@ -535,13 +535,13 @@ class GuideViewModel(
         return out
     }
 
-    /** « House du soir · 2:40 · 6 parties »: the song just made, in a line (as « Ton morceau est prêt » said it). */
-    private fun readyLine(p: Project): String = listOf(
-        com.pocketstudio.model.DefaultNames.shown(p.name), GuideAnalyzer.duration(p),
-        trCount(p.song.size, "1 partie", "%d parties"),
-    ).filter { it.isNotBlank() }.joinToString(" · ")
-
     companion object {
+        /** « House du soir · 2:40 · 6 parties »: the song just made, in a line (as « Ton morceau est prêt » said it). */
+        internal fun readyLine(p: Project): String = listOf(
+            com.pocketstudio.model.DefaultNames.shown(p.name), GuideAnalyzer.duration(p),
+            trCount(p.song.size, "1 partie", "%d parties"),
+        ).filter { it.isNotBlank() }.joinToString(" · ")
+
         /**
          * Tests (G6): the Guide's clock, moved days ahead without waiting (« Te revoilà »); null: the
          * phone's. Read at each use, by every Guide made with the default clock.

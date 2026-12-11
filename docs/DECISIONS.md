@@ -2018,3 +2018,4 @@
 - 2026-12-11 : Benjamin (« tout ce qu'ils trouveront tu les classeras bet on fera en réparation uniquement les grave et les bloquant (mais avec la règle de 1 conversation toujours) ») : à la fin du tour 16, le chef trie tout le rapport (classement complet gardé) ; seuls les bloquants et graves partent en réparation, une seule discussion de travail à la fois. Contourne et finitions : classés, pas réparés. Retour arrière : sur demande de Benjamin.
 
 - 2026-12-11 : pause du chantier après le tri du tour 16 (Benjamin : « Une fois que les tutos sont terminé et classé tu mets le chantier en pause »). Raison : sa demande. Retour arrière : son go relance la file (paquets 19/20 puis réparations graves/bloquants du tour 16).
+- 2026-12-11 : tour 16 a coûté 84,43 $ (prévu 40-55 $) : 12 sièges de 250 gestes et des reprises du banc. Raison : demande de Benjamin. Prochaine vague : 6 sièges ou 150 gestes. Retour arrière : revenir à 12 sièges si Benjamin le demande.

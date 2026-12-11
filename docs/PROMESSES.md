@@ -102,5 +102,5 @@
 - [x] 2026-12-11 BenStudio Test v31 avec les astuces son direct de FABLE-AUDIO-FULL, envoyée à Benjamin pour le test Moteur seul (tenu : eq/bentest-v31 afa579281)
 - [x] 2026-12-11 BenStudio Test v32 : essai « voie rapide forcée » (MMAP obligatoire + 24 bits), le téléphone doit dire pourquoi il refuse ; envoyée par fichier (tenu : eq/bentest-v32 4048211ee, versionCode 32, check-apk OK)
 - [ ] 2026-12-11 : alléger le moteur audio (fin des décrochages Jump up, DnB, House, Dubstep, Trance ; techno et pop moins chargés) et nettoyer la « salade de percu » du DnB, avant-après en MP3 envoyé à Benjamin. État : lot MOTEUR-CHARGE-2 au travail.
-- [ ] 2026-12-11 : vague de 12 tutos joués par l'IA (tour 16) ; tout ce qu'ils trouvent est classé, puis réparation des seuls bloquants et graves, une discussion à la fois. État : vague au travail (session_014RxrDMKH1Wfaw7X99LbyFs).
-- [ ] 2026-12-11 : mettre le chantier en pause une fois les tutos du tour 16 terminés et classés. État : vague au travail.
+- [x] 2026-12-11 : vague de 12 tutos joués par l'IA (tour 16) ; tout ce qu'ils trouvent est classé, puis réparation des seuls bloquants et graves, une discussion à la fois. État : vague finie et classée (tri-tour16/TRI.md) ; les 7 bloquants/graves attendent le go de Benjamin (pause).
+- [x] 2026-12-11 : mettre le chantier en pause une fois les tutos du tour 16 terminés et classés. État : fait le 2026-12-11 19:45.

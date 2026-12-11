@@ -122,9 +122,10 @@ class SpacesTest {
         h.start(simple = true)
         listOf("Morceau", "Rythme", "Clavier", "Mix", "Envoyer").forEach { compose.onNodeWithTag("tab_simple_$it").assertIsDisplayed() }
         compose.onNodeWithTag("tab_Structure").assertDoesNotExist()
-        // Mon morceau: the parts and « Mes pistes », the « Lead » named « Mélodie ».
+        // Mon morceau: the parts and « Mes pistes ». Remplacé par DIALOG-24: the « Lead » keeps its name
+        // in both modes (it was shown « Mélodie » in the Mode simple).
         compose.onNodeWithTag("simple_tracks").assertExists()
-        compose.onNodeWithTag("simple_track_${h.inst("Lead")}").assertTextContains("Mélodie", substring = true)
+        compose.onNodeWithTag("simple_track_${h.inst("Lead")}").assertTextContains("Lead", substring = true)
         // No ⤴ twice: « Envoyer » is a tab, the rest is in « ⋯ », once, at the thumb (MISC-07, principle 14).
         compose.onNodeWithTag("top_share").assertDoesNotExist()
         compose.onNodeWithTag("thumb_share").assertDoesNotExist()
@@ -132,7 +133,8 @@ class SpacesTest {
         compose.onNodeWithTag("thumb_more").assertIsDisplayed()
         for (t in listOf("Morceau", "Rythme", "Clavier", "Mix", "Envoyer")) {
             tap("tab_simple_$t")
-            for (jargon in listOf("Lead", "303", "Quantifier")) {
+            // Remplacé par DIALOG-24: « Lead » left the list, a track's name is the same in both modes.
+            for (jargon in listOf("303", "Quantifier")) {
                 // « Acid 303 » is the 303's name (Benjamin, 2026-10-29), shown in the Mode simple too: a bare « 303 » is the jargon.
                 val found = compose.onAllNodes(hasText(jargon, substring = true), useUnmergedTree = true).fetchSemanticsNodes()
                     .filter { n -> (n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null } ?: emptyList()).any { it.text.replace("Acid 303", "").contains(jargon) } }

@@ -1,0 +1,62 @@
+Écran 159 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 84  Tempo » @ 75,114
+icône « Intro mesure 1/64 » ▾ @ 239,114
+bouton « ? » @ 543,114
+icône ▶ [coupé] @ 78,175
+texte « C · Couplet 8 mes. » [coupé] @ 330,175
+icône − [désactivé] @ 306,243
+texte « × 1 » @ 372,219
+icône + @ 438,243
+icône ⋮ @ 510,243
+icône ▶ @ 78,333
+texte « A · Refrain 8 mes. » @ 192,333
+icône − [désactivé] @ 306,333
+icône + @ 438,333
+icône ⋮ @ 510,333
+texte « × 1 » @ 372,333
+icône ▶ @ 78,429
+texte « D · Pont 8 mes. » @ 192,429
+icône − [désactivé] @ 306,429
+icône + @ 438,429
+icône ⋮ @ 510,429
+texte « × 1 » @ 372,429
+icône ▶ @ 78,525
+texte « C · Couplet 8 mes. » @ 330,525
+icône − [désactivé] @ 306,603
+texte « × 1 » @ 372,579
+icône + @ 438,603
+icône ⋮ @ 510,603
+icône ▶ @ 78,693
+texte « A · Refrain 8 mes. » @ 192,693
+icône − [désactivé] @ 306,693
+icône + @ 438,693
+icône ⋮ @ 510,693
+texte « × 1 » @ 372,693
+icône ▶ @ 78,789
+texte « B · Intro 8 mes. » @ 192,789
+icône − [désactivé] @ 306,789
+icône + @ 438,789
+icône ⋮ @ 510,789
+texte « × 1 » @ 372,789
+icône (liste) « Chapitres » @ 444,879
+texte « Range tes parties Chapitre 9/13 · Étape 2/2 · 1/2 · Facile » @ 207,879
+icône ⌃ @ 531,879
+bouton « Donner les durées conseillées » → @ 294,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 84 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

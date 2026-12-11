@@ -1,0 +1,57 @@
+Écran 136 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 84  Tempo » @ 75,114
+bouton « ? » @ 543,114
+titre « LE MORCEAU » @ 154,165
+bouton « ? » @ 245,165
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » [coupé] @ 294,216
+icône (liste) « Chapitres » @ 444,282
+texte « Comprendre les parties Chapitre 7/13 · Étape 1/4 · Facile » @ 207,282
+icône ⌄ @ 531,282
+texte « Une brique, c'est la boucle d'un seul instrument (le kick, la basse). Une partie, ce sont plusieurs briques qui jouent ensemble. » @ 294,399
+texte « • Kick : la grosse caisse, le « boum » grave de la batterie. » @ 283,475
+texte « • Boucle : un passage qui se répète sans s'arrêter. » @ 250,505
+texte « Énergie » @ 58,540
+texte « Intro » @ 50,633
+texte « 4 » @ 50,657
+texte « Refrain » @ 124,633
+texte « 8 » @ 124,657
+texte « Couplet » @ 235,633
+texte « 16 » @ 234,657
+texte « Refrain » @ 344,633
+texte « 8 » @ 344,657
+texte « Pont » @ 422,633
+texte « 8 » @ 422,657
+texte « Couplet » @ 503,633
+texte « 8 » @ 503,657
+texte « Refrain » @ 62,702
+texte « 8 » @ 62,726
+texte « Outro » @ 141,702
+texte « 4 » @ 141,726
+texte «  Intro » @ 60,763
+texte «  Refrain » @ 150,763
+texte «  Couplet » @ 255,763
+texte «  Pont » @ 349,763
+texte «  Outro » @ 432,763
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,793
+texte « ▸ Pourquoi ? » @ 294,831
+bouton ✓ «   J'ai compris » @ 294,894
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 84 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

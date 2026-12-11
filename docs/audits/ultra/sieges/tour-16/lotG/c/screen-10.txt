@@ -1,0 +1,43 @@
+Écran 10 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône « Part: A » ▾ @ 80,198
+image ▾ @ 0,0
+bouton « Kick FX » @ 84,294
+bouton « Kick 2 » @ 224,294
+bouton « Snare FX » @ 364,294
+bouton « Snare 2 » @ 504,294
+bouton « Clap FX » @ 84,384
+bouton « Hi-hat L 30 » @ 224,384
+bouton « Open hi-hat R 30 » @ 364,384
+bouton « Low tom » @ 504,384
+bouton « Mid tom R 45 » [coupé] @ 84,442
+bouton « High tom » [coupé] @ 224,442
+bouton « Rim R 50 » [coupé] @ 364,442
+bouton « Cowbell » [coupé] @ 504,442
+texte « The song's speed and colour Chapter 1/15 · Step 1/3 · Easy » @ 201,524
+icône (liste) « Chapters » @ 438,524
+icône ⌄ @ 531,524
+texte « Listen to a clip of a finished pop song: the Pre-chorus (it builds), then the Chorus (everyone sings). That's what you're going to build, block by block. » @ 294,702
+texte « ▸ Why? » @ 294,823
+bouton ■ «  Stop listening » @ 294,892
+icône ← «  Previous » [désactivé] @ 116,976
+icône « Next  » → @ 499,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 120 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » @ 54,1158
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 174,1158
+onglet (touches de piano) « Keyboard » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

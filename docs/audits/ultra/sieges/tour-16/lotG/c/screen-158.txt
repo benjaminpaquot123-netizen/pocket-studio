@@ -1,0 +1,44 @@
+Écran 158 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+icône « Intro bar 1/100 » ▾ @ 211,123
+bouton « ? » @ 543,123
+bouton « Song chords B · Intro, C · Verse, A · Chorus, E · Post-chorus, F · Bridge E  B  C♯m  A  E  B  C♯m  A D · Pre-chorus E  B  C♯m  A Tap to change the chords of the whole song. » [coupé] @ 294,180
+icône ▶ @ 78,252
+texte « B · Intro 4 bars » @ 330,252
+icône − @ 270,330
+texte « 4 bars » @ 354,311
+icône + @ 438,330
+icône ⋮ @ 510,330
+icône ▶ @ 78,420
+texte « C · Verse 8 bars » @ 330,420
+texte « 8 bars » [coupé] @ 354,465
+icône − [coupé] @ 270,468
+icône + [coupé] @ 438,468
+icône ⋮ [coupé] @ 510,468
+texte « Arrange your parts Chapter 11/15 · Done · Easy » @ 201,519
+icône (liste) « Chapters » @ 438,520
+icône ⌄ @ 531,520
+image (coupe) @ 57,672
+texte « Well done, chapter finished! » @ 283,617
+texte « Listen to your song as it is now, then go on to the next chapter: “Transitions”. » @ 319,692
+bouton ▶ «  Listen to my song » @ 220,962
+icône ← « Previous » @ 60,962
+bouton « Next chapter  » → @ 454,962
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

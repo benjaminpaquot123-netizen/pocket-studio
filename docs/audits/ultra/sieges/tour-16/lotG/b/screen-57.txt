@@ -1,0 +1,53 @@
+Écran 57 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+image ▾ @ 0,0
+texte « Compás 1/2 » [coupé] @ 113,222
+texte « Shaker · Quedan 12 casillas punteadas aquí » @ 282,244
+texte « Compás 2 · 12 casillas → » @ 394,301
+bouton « 1 » [état « vacía, punteada: tócala »] @ 70,384
+bouton [état « vacío »] @ 133,384
+bouton [état « vacía, punteada: tócala »] @ 197,385
+bouton [état « vacía, punteada: tócala »] @ 261,385
+bouton « 2 » [état « vacía, punteada: tócala »] @ 325,385
+bouton [état « vacío »] @ 389,385
+bouton [état « vacía, punteada: tócala »] @ 453,385
+bouton [état « vacía, punteada: tócala »] @ 517,385
+bouton « 3 » [état « vacía, punteada: tócala »] @ 70,463
+bouton [état « vacío »] @ 133,463
+bouton [état « vacía, punteada: tócala »] @ 197,464
+bouton [état « vacía, punteada: tócala »] @ 261,464
+bouton « 4 » [état « vacía, punteada: tócala »] @ 325,464
+bouton [état « vacío »] @ 389,464
+bouton [état « vacía, punteada: tócala »] @ 453,464
+bouton [état « vacía, punteada: tócala »] @ 517,464
+texte « Hi-hats y percusiones Capítulo 4/15 · Paso 2/3 · Fácil » @ 208,549
+icône (liste) « Capítulos » @ 445,549
+icône ⌄ @ 531,549
+texte « Te toca: en el pad “Shaker” (toca la güira), toca “Rellenar todo”, bajo la cuadrícula. » @ 294,648
+texte « • Pad: un cuadrado que tocas para que suene un sonido. » @ 279,706
+texte « ▸ ¿Por qué? » @ 294,744
+bouton (doigt qui touche) «   Llévame » @ 294,807
+bouton ▶ «  Escuchar el ejemplo » @ 154,894
+bouton (œil) «  Muéstramelo » @ 433,894
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,57 @@
+Écran 125 (588x1278)
+texte « Understanding parts Chapter 9/15 · Step 4/6 · Easy » @ 201,50
+icône (liste) « Chapters » @ 438,51
+icône ⌄ @ 531,51
+image (rond coché) @ 36,131
+texte « Listen to the Pre-chorus: the kick leaves, the snare speeds up, then everything goes quiet for a beat. » @ 313,185
+texte « • Kick: the bass drum, the deep “boom” of the drums. » @ 294,299
+texte « • Beat: each “1, 2, 3, 4” of a bar, where you tap your foot. » @ 294,374
+texte « Energy » @ 65,435
+texte « Intro » @ 56,530
+texte « 4 » @ 56,562
+texte « Verse » @ 136,530
+texte « 8 » @ 137,562
+texte « Pre-chorus » @ 259,530
+texte « 8 » @ 259,562
+texte « Chorus » @ 390,530
+texte « 16 » @ 390,562
+texte « Post-chorus » @ 104,603
+texte « 4 » @ 104,635
+texte « Verse » @ 233,603
+texte « 8 » @ 234,635
+texte « Pre-chorus » @ 356,603
+texte « 8 » @ 356,635
+texte « Chorus » @ 487,603
+texte « 16 » @ 487,635
+texte « Bridge » @ 68,676
+texte « 8 » @ 69,708
+texte « Chorus » @ 170,676
+texte « 16 » @ 170,708
+texte « End » @ 254,676
+texte « 4 » @ 254,708
+texte «  Intro » @ 68,748
+texte «  Verse » @ 169,748
+texte «  Pre-chorus » @ 313,748
+texte «  Chorus » @ 466,748
+texte «  Post-chorus » @ 114,787
+texte «  Bridge » @ 266,787
+texte «  End » @ 367,787
+texte « Each number: the part's length in bars. » @ 254,826
+texte « ▸ Why? » @ 294,873
+bouton ▶ «  Listen to the example » @ 294,942
+icône ← «  Previous » @ 116,1026
+icône « Next  » → @ 499,1026
+icône ↶ « Undo » @ 69,1111
+image ↷ @ 174,1098
+bouton ▶ « the song » @ 288,1111
+texte « 116 Tempo » @ 408,1111
+icône ⋮ « More » @ 519,1111
+onglet (lignes et note) « My song » [sélectionné] @ 54,1183
+onglet (quatre carrés) « Rhythm » @ 174,1183
+onglet (touches de piano) « Keyboard » @ 294,1183
+onglet (curseurs) « Mix » @ 414,1183
+onglet (trois points reliés) « Share » @ 534,1183
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

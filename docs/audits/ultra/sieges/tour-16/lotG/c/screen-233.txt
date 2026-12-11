@@ -1,0 +1,6 @@
+Écran 233 (588x1278)
+texte « Getting your song ready… » @ 277,481
+texte « Making the sound as a WAV, studio quality. » @ 294,573
+texte «   95% » @ 512,646
+texte « Then pick the app to send it with. » @ 235,697
+bouton « Cancel » @ 468,787

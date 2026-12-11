@@ -1,0 +1,15 @@
+Écran 12 (588x1278)
+icône ← @ 60,48
+texte « J'apprends » @ 195,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,135
+texte « Choisis ton style » @ 122,204
+bouton « Amapiano 112 BPM » → [coupé] @ 294,247
+bouton « Disco / funk 116 BPM » → @ 294,319
+bouton « Liquid DnB 174 BPM » → @ 294,433
+bouton « Neurofunk 174 BPM » → @ 294,547
+bouton « Jungle 165 BPM » → @ 294,661
+bouton « Riddim 140 BPM » → @ 294,775
+bouton « Trap 140 BPM » → @ 294,889
+bouton « Drill 142 BPM » → @ 294,1003
+bouton « Phonk 130 BPM » → @ 294,1117
+bouton « Boom bap 92 BPM » → [coupé] @ 294,1222

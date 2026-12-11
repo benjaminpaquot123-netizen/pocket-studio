@@ -1,0 +1,43 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+image ▾ @ 0,0
+bouton « Todos los pads » [coupé] @ 443,228
+texte « Bombo de estudio » @ 152,300
+bouton « 1 » [coupé, état « golpe, fuerza 100 % »] @ 70,352
+bouton [coupé, état « vacío »] @ 133,352
+bouton [coupé, état « vacío »] @ 197,352
+bouton [coupé, état « vacío »] @ 261,352
+bouton « 2 » [coupé, état « golpe, fuerza 100 % »] @ 325,352
+bouton [coupé, état « vacío »] @ 389,352
+bouton [coupé, état « vacío »] @ 453,352
+bouton [coupé, état « vacío »] @ 517,352
+texte « El dembow Capítulo 3/15 · Paso 1/2 · Fácil » @ 208,405
+icône (liste) « Capítulos » @ 445,405
+icône ⌄ @ 531,405
+image (rond coché) @ 36,483
+texte « Escucha la caja con el bombo: golpea justo antes del 2.º tiempo y luego justo después; lo mismo alrededor del 4.º tiempo. » @ 313,522
+texte « ▸ ¿Por qué? » @ 294,600
+bouton ▶ «   Escuchar tu resultado » @ 294,813
+bouton ▶ «  Escuchar el ejemplo » @ 294,897
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

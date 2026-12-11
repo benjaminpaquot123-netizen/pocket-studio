@@ -1,0 +1,14 @@
+Écran 7 (588x1278)
+icône ← @ 60,48
+texte « I'm learning » @ 207,48
+texte « You make the whole song yourself, step by step: I explain and I check. » @ 294,145
+texte « Choose your style » @ 157,229
+bouton → « Neurofunk 174 BPM » [coupé] @ 294,282
+bouton « Jungle 165 BPM » → @ 294,369
+bouton « Riddim 140 BPM » → @ 294,502
+bouton « Trap 140 BPM » → @ 294,635
+bouton « Drill 142 BPM » → @ 294,768
+bouton « Phonk 130 BPM » → @ 294,901
+bouton « Boom bap 92 BPM » → @ 294,1034
+bouton « Grime 140 BPM » → @ 294,1167
+bouton → « Jersey club 140 BPM » [coupé] @ 294,1252

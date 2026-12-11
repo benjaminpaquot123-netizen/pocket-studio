@@ -1,0 +1,28 @@
+Écran 21 (588x1278)
+dessin @ 294,203
+texte « Song key » @ 236,275
+texte « Close » @ 506,275
+texte « Song key: none » @ 127,367
+texte « Scale » @ 61,443
+bouton « Major » @ 92,515
+bouton « Minor » @ 239,515
+bouton « Dorian » @ 393,515
+bouton « Minor penta » @ 139,596
+bouton « Major penta » @ 378,596
+bouton « Blues » @ 92,677
+bouton « Phrygian » @ 261,677
+bouton « Harmonic minor » @ 167,758
+texte « Key » @ 50,829
+bouton « C » @ 63,901
+bouton « C♯ » @ 157,901
+bouton « D » @ 252,901
+bouton « E♭ » @ 341,901
+bouton « E » @ 430,901
+bouton « F » @ 517,901
+bouton « F♯ » @ 68,982
+bouton « G » @ 161,982
+bouton « A♭ » @ 252,982
+bouton « A » @ 343,982
+bouton « B♭ » @ 433,982
+bouton « B » @ 523,982
+image (rond coché) @ 58,1091

@@ -1,0 +1,58 @@
+Écran 64 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+image ▾ @ 0,0
+bouton « Todos los pads » [coupé] @ 443,228
+texte « Compás » @ 83,301
+bouton « ? » @ 146,300
+texte « ◀ » [désactivé] @ 213,300
+bouton « 1 » [sélectionné] @ 294,300
+bouton « 2 » @ 375,300
+texte « ▶ » @ 456,300
+bouton « Seguir » @ 100,381
+texte « Compás 1/2 » @ 113,449
+texte « Shaker » @ 94,478
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 70,548
+bouton [état « vacío »] @ 133,548
+bouton [état « golpe, fuerza 100 % »] @ 197,549
+bouton [état « golpe, fuerza 100 % »] @ 261,549
+bouton « 2 » [état « golpe, fuerza 100 % »] @ 325,549
+bouton [état « vacío »] @ 389,549
+bouton [état « golpe, fuerza 100 % »] @ 453,549
+bouton [état « golpe, fuerza 100 % »] @ 517,549
+bouton « 3 » [coupé, état « golpe, fuerza 100 % »] @ 70,608
+bouton [coupé, état « vacío »] @ 133,608
+bouton [coupé, état « golpe, fuerza 100 % »] @ 197,608
+bouton [coupé, état « golpe, fuerza 100 % »] @ 261,608
+bouton « 4 » [coupé, allumé, état « golpe, fuerza 100 % »] @ 325,608
+bouton [coupé, état « vacío »] @ 389,608
+bouton [coupé, état « golpe, fuerza 100 % »] @ 453,608
+bouton [coupé, état « golpe, fuerza 100 % »] @ 517,608
+texte « El bajo 808 Capítulo 5/15 · Paso 1/3 · Fácil » @ 208,672
+icône (liste) « Capítulos » @ 445,672
+icône ⌄ @ 531,672
+texte « Escucha el bajo con el bombo y la caja. » @ 244,753
+texte « • Bombo: el bombo, el “bum” grave de la batería. » @ 244,793
+texte « ▸ ¿Por qué? » @ 294,831
+bouton ▶ «  Escuchar el ejemplo » @ 294,894
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,55 @@
+Écran 131 (588x1278)
+texte « Understanding parts Chapter 9/15 · Done · Easy » @ 201,82
+icône (liste) « Chapters » @ 438,83
+icône ⌄ @ 531,83
+image (rond coché) @ 36,163
+texte « Listen to the Bridge: no more kick or bass, just the chords and the melody. » @ 313,217
+texte « Energy » @ 65,311
+texte « Intro » @ 56,406
+texte « 4 » @ 56,438
+texte « Verse » @ 136,406
+texte « 8 » @ 137,438
+texte « Pre-chorus » @ 259,406
+texte « 8 » @ 259,438
+texte « Chorus » @ 390,406
+texte « 16 » @ 390,438
+texte « Post-chorus » @ 104,479
+texte « 4 » @ 104,511
+texte « Verse » @ 233,479
+texte « 8 » @ 234,511
+texte « Pre-chorus » @ 356,479
+texte « 8 » @ 356,511
+texte « Chorus » @ 487,479
+texte « 16 » @ 487,511
+texte « Bridge » @ 68,552
+texte « 8 » @ 69,584
+texte « Chorus » @ 170,552
+texte « 16 » @ 170,584
+texte « End » @ 254,552
+texte « 4 » @ 254,584
+texte «  Intro » @ 68,624
+texte «  Verse » @ 169,624
+texte «  Pre-chorus » @ 310,624
+texte «  Chorus » @ 461,624
+texte «  Post-chorus » @ 114,663
+texte «  Bridge » @ 268,663
+texte «  End » @ 371,663
+texte « Each number: the part's length in bars. » @ 254,702
+texte « ▸ Why? » @ 294,749
+bouton ▶ «  Listen to the example » @ 294,892
+icône ← «  Previous » @ 116,976
+icône « Next  » → @ 499,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

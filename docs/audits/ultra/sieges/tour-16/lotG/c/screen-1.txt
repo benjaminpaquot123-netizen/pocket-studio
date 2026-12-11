@@ -1,0 +1,14 @@
+Écran 1 (588x1278)
+bouton « 🇬🇧   English » ⌄ @ 446,78
+texte « BenStudio » @ 245,169
+texte « Your music studio, in your pocket. » @ 348,241
+texte « Welcome! Make your music on your device. Where shall we start? » @ 294,352
+bouton (étincelles) « Make me a song The app composes, you listen and tweak. » @ 294,514
+bouton (chapeau de diplômé) « I'm learning You make the whole song yourself, step by step: I explain and I check. » @ 294,742
+bouton (casque) « Listen to a demo A ready-made song, to discover what you can do. » @ 294,971
+bouton + « Start from scratch No notes yet: a drum kit and a synth are waiting for yours. » [coupé] @ 294,1104
+bouton « ↓ 5 more » @ 476,1164
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,13 @@
+Écran 33 (588x1278)
+texte « BenStudio » @ 169,78
+texte « What do you want to do? » @ 281,146
+bouton ✓ « Keep going Simple My project 1 Loop of 1 bar Saved just now » → @ 294,327
+bouton (étincelles) « New song A style in one tap, or “Make me a song”. » → @ 294,564
+bouton (dossier ouvert) « My projects Open another song, copy or rename it. » → @ 294,757
+bouton (quatre vagues) « Remix Track separation: drums, bass, vocals and the rest. » → @ 294,971
+bouton (quatre vagues) → « Pad Live NEW Pads ready to play, your sounds, live effects. It sounds right away. » [coupé] @ 294,1111
+bouton « ↓ 6 more » @ 475,1164
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

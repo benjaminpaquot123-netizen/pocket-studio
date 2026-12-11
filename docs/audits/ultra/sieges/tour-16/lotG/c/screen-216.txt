@@ -1,0 +1,51 @@
+Écran 216 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+icône « Chorus bar 21/100 » ▾ @ 220,123
+bouton « ? » @ 543,123
+bouton « Chords Hoover » [coupé] @ 28,204
+bouton « Bass Round » @ 106,204
+bouton « Melody Short sound » ⋮ @ 293,204
+icône ♪ « Sound » @ 493,205
+image ← @ 10,205
+image → @ 577,205
+icône « Part: A · Chorus » ▾ @ 142,283
+bouton « Melody · bar 2/8 All the dotted notes are placed » [coupé] @ 294,337
+texte « bar » @ 69,381
+bouton « 1 » [coupé] @ 146,389
+bouton « 2 » [coupé] @ 373,389
+dessin « E5 » @ 69,430
+dessin « D♯5 » @ 69,446
+dessin « D5 » @ 69,462
+dessin « C♯5 » @ 69,478
+dessin « C5 » @ 69,494
+dessin « B4 » @ 69,510
+dessin « A♯4 » @ 69,525
+dessin « Note grid: 36 notes » [coupé] @ 321,477
+texte « The melody Chapter 7/15 · Done · Easy » @ 201,583
+icône (liste) « Chapters » @ 438,584
+icône ⌄ @ 531,584
+image (coupe) @ 57,736
+texte « Well done, chapter finished! » @ 283,681
+texte « Listen to your song as it is now, then go on to the next chapter: “Your first part: the Chorus”. » @ 319,756
+bouton ▶ «  Listen to my song » @ 154,881
+bouton ▶ «  Listen to the example » @ 433,881
+icône ← «  Previous » @ 116,976
+bouton « Next chapter  » → @ 445,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,51 @@
+Écran 176 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+icône « Chorus bar 21/100 » ▾ @ 220,123
+bouton « ? » @ 543,123
+icône « Part: A · Chorus » ▾ @ 142,198
+image ▾ @ 0,0
+bouton « All pads » [coupé] @ 467,246
+texte « Cymbal » @ 111,317
+bouton « 1 » [état « hit, strength 100 % »] @ 70,401
+bouton [état « empty »] @ 133,401
+bouton [état « empty »] @ 197,402
+bouton [état « empty »] @ 261,402
+bouton « 2 » [état « empty »] @ 325,402
+bouton [état « empty »] @ 389,402
+bouton [état « empty »] @ 453,402
+bouton [état « empty »] @ 517,402
+bouton « 3 » [état « empty »] @ 70,480
+bouton [état « empty »] @ 133,480
+bouton [état « empty »] @ 197,481
+bouton [état « empty »] @ 261,481
+bouton « 4 » [état « empty »] @ 325,481
+bouton [état « empty »] @ 389,481
+bouton [état « empty »] @ 453,481
+bouton [état « empty »] @ 517,481
+texte « Effects Chapter 13/15 · Step 1/1 · Easy » @ 201,591
+icône (liste) « Chapters » @ 438,592
+icône ⌄ @ 531,592
+texte « Listen to the reverb: the snare and the chords, first without, then with. » @ 294,703
+texte « • Chord: several notes played together. » @ 256,776
+texte « ▸ Why? » @ 294,823
+bouton ■ «  Stop listening » @ 294,892
+icône ← «  Previous » @ 116,976
+icône « Next  » → @ 499,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » @ 54,1158
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 174,1158
+onglet (touches de piano) « Keyboard » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

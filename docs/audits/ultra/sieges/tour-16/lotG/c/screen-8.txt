@@ -1,0 +1,13 @@
+Écran 8 (588x1278)
+icône ← @ 60,48
+texte « I'm learning » @ 207,48
+texte « You make the whole song yourself, step by step: I explain and I check. » @ 294,145
+texte « Choose your style » @ 157,229
+bouton « Boom bap 92 BPM » → [coupé] @ 294,301
+bouton « Grime 140 BPM » → @ 294,406
+bouton « Jersey club 140 BPM » → @ 294,539
+bouton « Lo-fi hip-hop 84 BPM » → @ 294,672
+bouton « Reggaeton 96 BPM » → @ 294,805
+bouton « Afrobeats 105 BPM » → @ 294,938
+bouton « Synthwave 105 BPM » → @ 294,1071
+bouton « Pop 116 BPM » → @ 294,1204

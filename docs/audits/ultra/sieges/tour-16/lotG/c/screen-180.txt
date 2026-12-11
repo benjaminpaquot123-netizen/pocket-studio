@@ -1,0 +1,49 @@
+Écran 180 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+icône « Chorus bar 21/100 » ▾ @ 220,123
+bouton « ? » @ 543,123
+texte « Your turn: raise what should be heard, lower what gets in the way. Tap ▶ to hear a track on its own. » [coupé] @ 297,169
+bouton « Drums ▸ » [état « closed »] @ 75,245
+curseur [état « Normal », à 80 %, poignée @ 84,344] @ 84,427
+texte « Normal » @ 84,588
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 61,655
+bouton ▶ @ 121,642
+texte « Acid 303 » @ 216,245
+curseur [état « Normal », à 80 %, poignée @ 216,344] @ 216,427
+texte « Normal » @ 216,588
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 202,655
+bouton ▶ @ 253,642
+texte « Chords » @ 339,245
+curseur [état « −4 », à 63 %, poignée @ 339,389] @ 339,427
+texte « −4 » @ 339,588
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 325,655
+bouton ▶ @ 376,642
+texte « Bass » @ 462,245
+curseur [état « Normal », à 80 %, poignée @ 462,344] @ 462,427
+texte « Normal » @ 462,588
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 448,655
+bouton ▶ @ 499,642
+bouton › @ 546,454
+texte « No tip for now: trust your ears. » @ 237,757
+texte « The mix: the volumes Chapter 14/15 · Step 1/1 · Easy » @ 201,852
+icône (liste) « Chapters » @ 438,853
+icône ⌃ @ 531,853
+icône « Drag the circled slider down: “Chords”. Read » ⌃ @ 294,965
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

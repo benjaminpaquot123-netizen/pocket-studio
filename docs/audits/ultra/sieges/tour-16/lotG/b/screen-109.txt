@@ -1,0 +1,47 @@
+Écran 109 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 543,114
+bouton « 808 » @ 55,186
+bouton « Acordes Órgano » @ 172,186
+bouton « Melodía Arpegio » ⋮ @ 329,186
+icône ♪ « Sonido » @ 488,186
+bouton + «  Pista » [coupé] @ 565,186
+image → @ 577,187
+icône « Parte: A » ▾ @ 76,264
+dessin « Re4 » [coupé] @ 69,309
+dessin « Do♯4 » @ 69,333
+texte « Do4 » @ 69,363
+dessin « Si3 » @ 69,393
+dessin « La♯3 » @ 69,423
+dessin « La3 » @ 69,453
+dessin « Sol♯3 » @ 69,483
+dessin « Sol3 » [coupé] @ 69,505
+dessin « Cuadrícula de notas: 36 notas » [coupé] @ 321,406
+texte « Tu primera parte: el Estribillo Capítulo 8/15 · Paso 1/2 · Fácil » @ 208,561
+icône (liste) « Capítulos » @ 445,561
+icône ⌄ @ 531,561
+texte « Tu resultado ya se ha escuchado. Ahora escucha el ejemplo para terminar el paso. » @ 294,654
+image (rond coché) @ 36,708
+texte « Escucha tu bucle unos segundos y luego el ejemplo. » @ 313,729
+bouton ▶ «   Escuchar tu resultado » @ 294,813
+bouton ▶ «  Escuchar el ejemplo » @ 294,897
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

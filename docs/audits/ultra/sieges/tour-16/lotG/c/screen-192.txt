@@ -1,0 +1,9 @@
+Écran 192 (588x1278)
+texte « It's ready » @ 123,447
+texte « My-song-20261211-174621.m4a, a copy is also in Music › BenStudio. » @ 294,539
+texte « Length: 3 min 27 s » @ 147,604
+texte « Level: fairly quiet » @ 139,646
+texte « No clipping. » @ 108,688
+texte « M4A file: light, plays on every device. » @ 261,730
+texte « See my files » @ 351,820
+texte « OK » @ 508,820

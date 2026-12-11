@@ -1,0 +1,60 @@
+Écran 127 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+texte « Entender las partes Capítulo 9/15 · Hecho · Fácil » @ 208,153
+icône (liste) « Capítulos » @ 445,153
+icône ⌄ @ 531,153
+image (rond coché) @ 36,231
+texte « Escucha el Puente: sin bombo ni bajo; la güira, los acordes y el riff.
+Riff: una frase corta que vuelve una y otra vez. » @ 313,288
+texte « Energía » @ 58,381
+texte « Intro » @ 50,474
+texte « 4 » @ 50,498
+texte « Estrofa » @ 124,474
+texte « 8 » @ 124,498
+texte « Pre-estribillo » @ 241,474
+texte « 4 » @ 241,498
+texte « Estribillo » @ 366,474
+texte « 16 » @ 366,498
+texte « Post-estribillo » @ 98,543
+texte « 4 » @ 98,567
+texte « Estrofa » @ 220,543
+texte « 8 » @ 220,567
+texte « Pre-estribillo » @ 337,543
+texte « 4 » @ 337,567
+texte « Estribillo » @ 462,543
+texte « 8 » @ 462,567
+texte « Puente » @ 62,612
+texte « 8 » @ 62,636
+texte « Estribillo » @ 156,612
+texte « 16 » @ 156,636
+texte « Fin » @ 231,612
+texte « 4 » @ 231,636
+texte «  Intro » @ 60,673
+texte «  Estrofa » @ 149,673
+texte «  Pre-estribillo » @ 278,673
+texte «  Estribillo » @ 414,673
+texte «  Post-estribillo » @ 104,703
+texte «  Puente » @ 238,703
+texte «  Fin » @ 322,703
+texte « Cada número: la duración de la parte en compases. » @ 256,733
+texte « ▸ ¿Por qué? » @ 294,771
+bouton ▶ «  Escuchar el ejemplo » @ 294,894
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

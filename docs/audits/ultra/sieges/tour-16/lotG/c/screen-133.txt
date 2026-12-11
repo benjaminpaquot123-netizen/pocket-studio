@@ -1,0 +1,35 @@
+Écran 133 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 543,123
+titre « THE SONG » [coupé] @ 155,179
+bouton « ? » [coupé] @ 246,179
+texte « The timeline puts your parts in order, each with its length in bars. Add them in order. » @ 294,263
+texte « Add: » @ 72,349
+texte « Build your parts Chapter 10/15 · Step 1/5 · 2/2 · Easy » @ 201,451
+icône (liste) « Chapters » @ 438,452
+icône ⌄ @ 531,452
+image (coupe) @ 57,622
+texte « Well done, you did it! » @ 234,567
+texte « Part “Intro” made (a copy of “Chorus”): without Kick, Snare, Clap, Hi-hat, Bass. In it: Chords, Melody. » @ 319,642
+bouton ▶ «  Listen to your result » @ 154,881
+bouton ▶ «  Listen to the example » @ 433,881
+icône ← «  Previous » @ 116,976
+bouton « Next step  » → @ 467,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

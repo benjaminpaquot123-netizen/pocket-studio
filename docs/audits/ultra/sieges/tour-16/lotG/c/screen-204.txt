@@ -1,0 +1,35 @@
+Écran 204 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+icône « Chorus bar 21/100 » ▾ @ 220,123
+bouton « ? » @ 543,123
+bouton « M4A · for sharing » [coupé, sélectionné] @ 173,174
+bouton « WAV · max quality » @ 177,232
+bouton (trois points reliés) «   Share » @ 294,328
+bouton (dossier) « My files » › @ 271,430
+bouton « ? » @ 535,430
+texte « Export your song Chapter 15/15 · Step 1/1 · Easy » @ 201,544
+icône (liste) « Chapters » @ 438,545
+icône ⌄ @ 531,545
+texte « Your turn: share your song, the app turns it into a sound file. “M4A” makes a light file for your friends, “WAV” keeps studio quality. » @ 294,702
+texte « ▸ Why? » @ 294,823
+bouton (doigt qui touche) «   Take me there » @ 294,892
+icône ← «  Previous » @ 116,976
+icône « Next  » → @ 499,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,63 @@
+Écran 114 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 543,114
+texte « Entender las partes Capítulo 9/15 · Paso 2/6 · Fácil » @ 208,183
+icône (liste) « Capítulos » @ 445,183
+icône ⌄ @ 531,183
+texte « Escucha la Intro: el riff y los acordes, sin batería (Despacito también empieza sin batería).
+Riff: una frase corta que vuelve una y otra vez. » @ 294,300
+texte « • Acorde: varias notas tocadas a la vez. » @ 202,376
+texte « • Riff: una melodía corta que vuelve una y otra vez. » @ 254,406
+texte « Energía » @ 58,441
+texte « Intro » @ 50,534
+texte « 4 » @ 50,558
+texte « Estrofa » @ 124,534
+texte « 8 » @ 124,558
+texte « Pre-estribillo » @ 241,534
+texte « 4 » @ 241,558
+texte « Estribillo » @ 366,534
+texte « 16 » @ 366,558
+texte « Post-estribillo » @ 98,603
+texte « 4 » @ 98,627
+texte « Estrofa » @ 220,603
+texte « 8 » @ 220,627
+texte « Pre-estribillo » @ 337,603
+texte « 4 » @ 337,627
+texte « Estribillo » @ 462,603
+texte « 8 » @ 462,627
+texte « Puente » @ 62,672
+texte « 8 » @ 62,696
+texte « Estribillo » @ 156,672
+texte « 16 » @ 156,696
+texte « Fin » @ 231,672
+texte « 4 » @ 231,696
+texte «  Intro » @ 61,733
+texte «  Estrofa » @ 152,733
+texte «  Pre-estribillo » @ 281,733
+texte «  Estribillo » @ 417,733
+texte «  Post-estribillo » @ 104,763
+texte «  Puente » @ 237,763
+texte «  Fin » @ 319,763
+texte « Cada número: la duración de la parte en compases. » @ 256,793
+texte « ▸ ¿Por qué? » @ 294,831
+bouton ■ «  Detener la escucha » @ 294,894
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

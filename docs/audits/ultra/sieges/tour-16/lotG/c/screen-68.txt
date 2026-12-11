@@ -1,0 +1,43 @@
+Écran 68 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 543,123
+bouton « Chords Hoover » ⋮ @ 103,204
+icône ♪ « Sound » @ 278,205
+bouton + «  Track » @ 453,205
+icône « Part: A » ▾ @ 80,283
+bouton « Chords · bar 1/8 All the dotted notes are placed » @ 294,385
+texte « bar » @ 69,477
+bouton « 1 » @ 321,485
+dessin « B3 » [coupé] @ 69,524
+dessin « A♯3 » @ 69,539
+dessin « A3 » @ 69,555
+dessin « G♯3 » [coupé] @ 69,566
+dessin « Note grid: 120 notes » [coupé] @ 321,543
+texte « The 4 chords Chapter 5/15 · Done · Easy » @ 201,619
+icône (liste) « Chapters » @ 438,620
+icône ⌄ @ 531,620
+image (coupe) @ 57,754
+texte « Well done, chapter finished! » @ 283,717
+texte « Listen to your song as it is now, then go on to the next chapter: “The bass”. » @ 319,774
+bouton ▶ «  Listen to my song » @ 154,881
+bouton ▶ «  Listen to the example » @ 433,881
+icône ← «  Previous » @ 116,976
+bouton « Next chapter  » → @ 445,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

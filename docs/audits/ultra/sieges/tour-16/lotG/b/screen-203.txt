@@ -1,0 +1,37 @@
+Écran 203 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+icône « Pre-estribillo compás 13/84 » ▾ @ 249,114
+bouton « ? » @ 543,114
+bouton « Auto (estilo) » [coupé] @ 118,148
+bouton « Desactivado » [coupé, sélectionné] @ 303,148
+texte (rond coché) « Todo listo: ningún solo olvidado, ninguna pista silenciada. » @ 294,201
+bouton (clap de cinéma) «   Vídeo para redes sociales · 30 s » @ 294,285
+bouton (notes sur une pile) « Más archivos Pista por pista, MIDI, FLAC… (pasa al modo Pro) » › [coupé] @ 272,374
+bouton « ? » @ 536,389
+bouton « M4A · para compartir » [sélectionné] @ 163,464
+bouton « WAV · calidad máx. » @ 431,464
+bouton (trois points reliés) «   Compartir » @ 294,560
+bouton (dossier) « Mis archivos » › @ 272,662
+bouton « ? » @ 536,662
+icône (liste) « Capítulos » @ 445,879
+texte « Exporta tu tema Capítulo 15/15 · Paso 1/1 · Fácil » @ 208,879
+icône ⌃ @ 531,879
+icône « Te toca: comparte tu tema, la app lo convierte en un archivo de sonido. “M4A” hace un archivo ligero para tus amigos, “WAV” mantiene la calidad de estudio. Leer » ⌃ @ 294,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

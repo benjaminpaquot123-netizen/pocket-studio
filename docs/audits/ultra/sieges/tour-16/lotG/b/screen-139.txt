@@ -1,0 +1,38 @@
+Écran 139 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+bouton « ? » @ 543,114
+titre « LA CANCIÓN » @ 152,167
+bouton « ? » @ 240,167
+texte « La línea de tiempo pone tus partes en orden, cada una con su duración en compases. Añádelos en orden. » @ 294,228
+texte « Añadir: » @ 77,282
+bouton « + A · Estribillo » @ 150,345
+bouton « + B · Intro » @ 354,345
+bouton « + C · Estrofa » @ 141,426
+bouton « + D · Pre-estribillo » @ 379,426
+bouton « + E · Post-estribillo » @ 177,507
+bouton « + F · Puente » @ 418,507
+bouton « + Nueva parte (copia de F · Puente) » @ 257,588
+bouton « + Nueva parte vacía » @ 180,669
+bouton (barres de son) «   Lo que suena en la canción » @ 294,753
+icône (liste) « Capítulos » @ 445,879
+texte « Ordena tus partes Capítulo 11/15 · Paso 1/2 · Fácil » @ 208,879
+icône ⌃ @ 531,879
+icône « Te toca: bajo “Añadir”, toca en orden: Intro, Estrofa, Pre-estribillo, Estribillo, Post-estribillo, Estrofa, Pre-estribillo, Estribillo, Puente, Estribillo y la Intro al final. Leer » ⌃ @ 294,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

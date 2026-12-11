@@ -1,0 +1,16 @@
+Écran 218 (588x1278)
+texte « A to Z tutorial » @ 258,60
+icône ✕ @ 528,60
+bouton « 6 The bass » (rond coché) [coupé] @ 294,128
+bouton « 7 The melody » (rond coché) @ 294,199
+bouton « 8 Your first part: the Chorus » (rond coché) @ 294,290
+bouton « 9 Understanding parts » (rond coché) @ 294,381
+bouton « 10 Build your parts » (rond coché) @ 294,472
+bouton « 11 Arrange your parts » (rond coché) @ 294,563
+bouton « 12 Transitions » (rond coché) @ 294,654
+bouton « 13 Effects » (rond coché) @ 294,745
+bouton « 14 The mix: the volumes » (rond coché) @ 294,836
+bouton « 15 Export your song 0/1 » @ 294,927
+bouton « Continue in Pro (every tool) » @ 294,1016
+bouton ↺ «  Restart the tutorial (new empty song) » @ 294,1117
+texte « Quit the tutorial (you can resume it) » @ 294,1218

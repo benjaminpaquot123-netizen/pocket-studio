@@ -1,0 +1,5 @@
+Écran 190 (588x1278)
+texte « Getting your song ready… » @ 277,510
+texte « Checking » @ 98,581
+texte « Then pick the app to send it with. » @ 235,668
+bouton « Cancel » @ 468,758

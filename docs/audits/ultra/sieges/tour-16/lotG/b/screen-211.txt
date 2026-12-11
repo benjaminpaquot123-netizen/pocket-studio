@@ -1,0 +1,47 @@
+Écran 211 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+icône « Pre-estribillo compás 13/84 » ▾ @ 249,114
+bouton « ? » @ 543,114
+icône « Parte: D · Pre-estribillo » ▾ @ 154,180
+bouton « Palmada » [coupé] @ 84,252
+bouton « Hi-hat I 30 » [coupé] @ 224,252
+bouton « Hi-hat abierto D 30 » [coupé] @ 364,252
+bouton « Tom grave » [coupé] @ 504,252
+bouton « Tom medio D 45 » @ 84,336
+bouton « Tom agudo » @ 224,336
+bouton « Rim FX D 50 » @ 364,336
+bouton « Cowbell » @ 504,336
+bouton « Platillo FX D 40 » @ 84,426
+bouton « Shaker I 50 » @ 224,426
+bouton « Conga D 45 » @ 364,426
+bouton « Zap » @ 504,426
+texte « Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido. I 30, D 45: el sonido del pad está a la izquierda o a la derecha. FX: el pad tiene sus propios efectos. » @ 413,555
+bouton « Kit: Reggaetón » ▾ @ 131,555
+bouton ● «  Grabar mis pads » @ 128,690
+icône (chronomètre) «  1 » @ 293,690
+bouton (horloge et flèche) «  Guardar lo que acabo de tocar » [désactivé] @ 459,690
+titre « PASOS: RIM · PRE-ESTRIBILLO » @ 185,804
+bouton « ? » @ 306,804
+bouton « Todos los pads » @ 443,804
+icône (liste) « Capítulos » @ 445,879
+texte « Las transiciones Capítulo 12/15 · Paso 1/3 · Fácil » @ 208,879
+icône ⌃ @ 531,879
+icône « Te toca: último compás, pad de los timbales: toca 3 casillas seguidas justo antes del último tiempo. Leer » ⌃ @ 294,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

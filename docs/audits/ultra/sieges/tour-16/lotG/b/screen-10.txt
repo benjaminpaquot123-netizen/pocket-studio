@@ -1,0 +1,48 @@
+Écran 10 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+image ▾ @ 0,0
+bouton « Bombo de estudio FX » @ 84,276
+bouton « 808 FX » @ 224,276
+bouton « Caja FX » @ 364,276
+bouton « Caja 2 » @ 504,276
+bouton « Palmada » @ 84,366
+bouton « Hi-hat I 30 » @ 224,366
+bouton « Hi-hat abierto D 30 » @ 364,366
+bouton « Tom grave » @ 504,366
+bouton « Tom medio D 45 » @ 84,456
+bouton « Tom agudo » @ 224,456
+bouton « Rim FX D 50 » @ 364,456
+bouton « Cowbell » @ 504,456
+bouton « Platillo FX D 40 » [coupé] @ 84,528
+bouton « Shaker I 50 » [coupé] @ 224,528
+bouton « Conga D 45 » [coupé] @ 364,528
+bouton « Zap » [coupé] @ 504,528
+texte « La velocidad y el color del tema Capítulo 1/15 · Paso 1/3 · Fácil » @ 208,600
+icône (liste) « Capítulos » @ 445,600
+icône ⌄ @ 531,600
+image (rond coché) @ 36,678
+texte « Escucha un fragmento de reggaeton terminado: el Pre-estribillo (sube) y luego el Estribillo (todos bailan). Eso es lo que vas a construir, ladrillo a ladrillo. » @ 313,735
+texte « ▸ ¿Por qué? » @ 294,831
+bouton ▶ «  Escuchar el ejemplo » @ 294,894
+icône ← «  Anterior » [désactivé] @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 120 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

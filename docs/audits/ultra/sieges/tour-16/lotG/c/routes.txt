@@ -1,0 +1,23 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+tuto_panel/tab_simple_Rythme
+tab_simple_Mix
+tuto_panel/tab_simple_Mix
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+launch
+tab_simple_Clavier
+tuto_panel/tab_simple_Clavier
+tab_simple_Morceau
+tuto_panel/tab_simple_Morceau
+session/tab_simple_Morceau
+dialogue:roll_menu
+simple_mix/tab_simple_Mix
+tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Share my song · My-song-202612 »
+dialogue:share_bilan
+share_sheet/tab_simple_Envoyer
+dialogue:tuto_chapter_list

@@ -1,0 +1,61 @@
+Écran 124 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+texte « Entender las partes Capítulo 9/15 · Paso 5/6 · Fácil » @ 208,111
+icône (liste) « Capítulos » @ 445,111
+icône ⌄ @ 531,111
+image (rond coché) @ 36,189
+texte « Escucha el Post-estribillo: el riff solo sobre el dembow, sin acordes.
+Riff: una frase corta que vuelve una y otra vez.
+Dembow: el ritmo de batería cojo del reguetón (bum, ta-bum, ta). » @ 313,282
+texte « Energía » @ 58,411
+texte « Intro » @ 50,504
+texte « 4 » @ 50,528
+texte « Estrofa » @ 124,504
+texte « 8 » @ 124,528
+texte « Pre-estribillo » @ 241,504
+texte « 4 » @ 241,528
+texte « Estribillo » @ 366,504
+texte « 16 » @ 366,528
+texte « Post-estribillo » @ 98,573
+texte « 4 » @ 98,597
+texte « Estrofa » @ 220,573
+texte « 8 » @ 220,597
+texte « Pre-estribillo » @ 337,573
+texte « 4 » @ 337,597
+texte « Estribillo » @ 462,573
+texte « 8 » @ 462,597
+texte « Puente » @ 62,642
+texte « 8 » @ 62,666
+texte « Estribillo » @ 156,642
+texte « 16 » @ 156,666
+texte « Fin » @ 231,642
+texte « 4 » @ 231,666
+texte «  Intro » @ 60,703
+texte «  Estrofa » @ 149,703
+texte «  Pre-estribillo » @ 278,703
+texte «  Estribillo » @ 414,703
+texte «  Post-estribillo » @ 107,733
+texte «  Puente » @ 243,733
+texte «  Fin » @ 325,733
+texte « Cada número: la duración de la parte en compases. » @ 256,763
+texte « ▸ ¿Por qué? » @ 294,801
+bouton ▶ «  Escuchar el ejemplo » @ 294,894
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,52 @@
+Écran 151 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 96  Tempo » @ 75,114
+icône « Intro compás 1/88 » ▾ @ 242,114
+bouton « ? » @ 543,114
+icône − [désactivé, coupé] @ 306,160
+icône + [coupé] @ 438,160
+icône ⋮ [coupé] @ 510,160
+icône ▶ @ 78,237
+texte « F · Puente 8 comp. » @ 192,237
+icône − [désactivé] @ 306,237
+icône + @ 438,237
+icône ⋮ @ 510,237
+texte « × 1 » @ 372,237
+icône ▶ @ 78,333
+texte « A · Estribillo 8 comp. » @ 330,333
+texte « × 1 » @ 372,387
+icône − [désactivé] @ 306,411
+icône + @ 438,411
+icône ⋮ @ 510,411
+icône ▶ @ 78,501
+texte « B · Intro 8 comp. » @ 192,501
+icône − [désactivé] @ 306,501
+icône + @ 438,501
+icône ⋮ @ 510,501
+texte « × 1 » @ 372,501
+icône (liste) « Capítulos » @ 445,591
+texte « Ordena tus partes Capítulo 11/15 · Paso 2/2 · 1/2 · Fácil » @ 208,591
+icône ⌄ @ 531,591
+texte « Te toca: toca “Poner las duraciones recomendadas”. » @ 294,690
+texte « ▸ ¿Por qué? » @ 294,750
+bouton ⊕ «   Poner las duraciones recomendadas » @ 294,813
+bouton (œil) «  Muéstramelo » @ 294,897
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 96 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

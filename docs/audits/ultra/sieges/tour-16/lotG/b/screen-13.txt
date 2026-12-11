@@ -1,0 +1,40 @@
+Écran 13 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 168,42
+bouton « Simple » @ 378,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « ▶ Parte en bucle » @ 405,192
+texte « Mix » @ 48,193
+texte «  · Mi proyecto 1 » @ 153,193
+bouton « ? » @ 249,192
+bouton « ? » @ 536,192
+bouton « ↺ Todo a cero » @ 113,273
+texte « Te toca: sube lo que debe oírse, baja lo que molesta. Toca ▶ para escuchar una pista sola. » @ 297,363
+icône (liste) « Capítulos » @ 445,444
+texte « La velocidad y el color del tema Capítulo 1/15 · Paso 2/3 · Fácil » @ 208,444
+icône ⌄ @ 531,444
+texte « Te toca: ajusta el tempo (la velocidad del tema) a 96 BPM, 96 pulsaciones por minuto. “Llévame” abre la ficha Tempo. » @ 294,561
+texte « Un tema nuevo empieza a 120 BPM: tú le das la velocidad del estilo. » @ 294,654
+texte « • BPM: la velocidad de la canción, en pulsos por minuto. » @ 277,706
+texte « ▸ ¿Por qué? » @ 294,744
+bouton (doigt qui touche) «   Llévame » @ 294,807
+bouton ▶ «  Escuchar el ejemplo » @ 154,894
+bouton (œil) «  Muéstramelo » @ 433,894
+icône ← «  Anterior » @ 97,978
+icône « Siguiente  » → @ 483,978
+icône ↶ « Deshacer » @ 71,1062
+image ↷ @ 178,1052
+bouton ▶ « la canción » @ 288,1062
+texte « 120 Tempo » @ 404,1062
+icône ⋮ « Más » @ 517,1062
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,51 @@
+Écran 93 (588x1278)
+icône (dossier ouvert) ✓ « My project 1 » @ 163,42
+bouton « Simple » @ 371,42
+icône ● @ 461,42
+bouton ▶ « this part » @ 538,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 543,123
+bouton « Chords Hoover » [coupé] @ 28,204
+bouton « Bass Round » @ 106,204
+bouton « Melody Short sound » ⋮ @ 293,204
+icône ♪ « Sound » @ 493,205
+image ← @ 10,205
+image → @ 577,205
+icône « Part: A » ▾ @ 80,283
+bouton « Melody · bar 2/8 3 more dotted notes to tap » @ 294,385
+texte « bar » @ 69,477
+bouton « 2 » @ 321,485
+dessin « D5 » [coupé] @ 69,524
+dessin « C♯5 » @ 69,539
+dessin « C5 » @ 69,555
+dessin « B4 » @ 69,571
+dessin « A♯4 » @ 69,587
+dessin « A4 » @ 69,603
+dessin « G♯4 » @ 69,619
+dessin « G4 » @ 69,635
+dessin « F♯4 » @ 69,651
+dessin « F4 » @ 69,667
+dessin « E4 » @ 69,683
+dessin « D♯4 » @ 69,699
+dessin « D4 » [coupé] @ 69,713
+dessin « Note grid: 6 notes » [coupé] @ 321,619
+icône « Your turn: write the 4 notes of bar 2. Read » ⌃ @ 222,797
+icône ⌃ @ 459,797
+icône ⌄ @ 531,797
+bouton (doigt qui touche) «   Take me there » @ 294,892
+icône ← «  Previous » @ 116,976
+icône « Next  » → @ 499,976
+icône ↶ « Undo » @ 69,1061
+image ↷ @ 174,1048
+bouton ▶ « the song » @ 288,1061
+texte « 116 Tempo » @ 408,1061
+icône ⋮ « More » @ 519,1061
+onglet (lignes et note) « My song » @ 54,1158
+onglet (quatre carrés) « Rhythm » @ 174,1158
+onglet (touches de piano) « Keyboard » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Share » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

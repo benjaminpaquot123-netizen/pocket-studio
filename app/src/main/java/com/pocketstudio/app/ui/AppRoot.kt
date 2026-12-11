@@ -259,7 +259,7 @@ internal fun NoticeDialog(
     )
 }
 
-/** COQUILLE-6, SEA-42 (Pro): « Projets » in the thumb's bar, drawn as its other buttons (ThumbBar's ThumbButton). */
+/** COQUILLE-6, SEA-42 (Pro): « Morceaux » in the thumb's bar, drawn as its other buttons (ThumbBar's ThumbButton). */
 @Composable
 internal fun ThumbProjectsButton(onClick: () -> Unit) {
     val description = tr("Mes projets")
@@ -275,7 +275,7 @@ internal fun ThumbProjectsButton(onClick: () -> Unit) {
     ) {
         Icon(Icons.Filled.FolderOpen, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.size(22.dp))
         com.pocketstudio.ui.WholeWordsText(
-            tr("Projets"), style = androidx.compose.ui.text.TextStyle(fontSize = 11.sp, lineHeight = 12.sp), color = Neon.TextSecondary,
+            tr("Morceaux"), style = androidx.compose.ui.text.TextStyle(fontSize = 11.sp, lineHeight = 12.sp), color = Neon.TextSecondary,
             maxLines = 1, minScale = 0.5f, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
@@ -3063,7 +3063,7 @@ fun AppRoot() {
                             more = simpleMore,
                             share = shareSong,
                         ),
-                        // COQUILLE-6, SEA-42 (Pro): « Projets » at the thumb, as the Mode simple's « ⋯ » has it.
+                        // COQUILLE-6, SEA-42 (Pro): « Morceaux » at the thumb, as the Mode simple's « ⋯ » has it.
                         guide = if (!guidePill && simple) null else { m ->
                             if (!simple) ThumbProjectsButton { projectsNewOnly = false; showProjects = true }
                             if (guidePill) {

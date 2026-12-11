@@ -53,4 +53,17 @@ class AcidRemix1BuildAtThumbTest {
         assertEquals(1, built)
         com.github.takahirom.roborazzi.captureScreenRoboImage("build/acid-remix-1/remix_home.png", roborazziOptions = com.github.takahirom.roborazzi.RoborazziOptions(taskType = com.github.takahirom.roborazzi.RoborazziTaskType.Record))
     }
+
+    /** The model away: the thumb row offers its download, the song's button stays in its card (one only). */
+    @Test
+    fun withoutTheModelTheButtonStaysInTheCard() {
+        compose.setContent {
+            PocketStudioTheme { RemixScreen(RemixUi(false, SeparationState.Idle, listOf(set), home = true), RemixActions()) }
+        }
+        compose.waitForIdle()
+        compose.onAllNodesWithTag("build_${set.id}").assertCountEquals(1)
+        val build = compose.onNodeWithTag("build_${set.id}").getBoundsInRoot()
+        val card = compose.onNodeWithTag("stems_${set.id}").getBoundsInRoot()
+        assertTrue("the button in the song's card", build.top >= card.top && build.bottom <= card.bottom)
+    }
 }

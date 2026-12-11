@@ -95,12 +95,12 @@ class T9L17AcidTapTest {
 
     @Test
     fun theHighestNoteGoesRoundToTheRoot() {
-        assertEquals(AcidStep(note = 0, gate = true), acidCellTap(AcidStep(note = 12, gate = true), wasSelected = true, hint = null))
+        assertEquals(AcidStep(note = 0, gate = true), acidCellTap(AcidStep(note = 12, gate = true), hint = null))
     }
 
     @Test
     fun aCellTheTutorialAlreadyHasIsKept() {
         val want = AcidStep(note = 7, gate = true)
-        assertEquals(null, acidCellTap(want, wasSelected = true, hint = want))
+        assertEquals(null, acidCellTap(want, hint = want))
     }
 }

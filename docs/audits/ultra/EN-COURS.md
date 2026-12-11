@@ -360,10 +360,21 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-11 · paquet 9 : CI 1131 verte ; juge 166 (avant 166) ; captures 113 périmées
-  - tête : 4fc89a0d · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-11 · paquet 9 : CI 1132 rouge (Quick checks (seconds)) ; juge 166 (avant 166) ; captures non lues
+  - tête : 8c6d29af · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1132 : Quick checks (seconds) : rouge
+  - CI 1132 : Engine tests (sanitizers) : sauté
+  - CI 1132 : Unit tests (shard ${{ matrix.shard }}/6) : sauté
+  - CI 1132 : Sound benches (song, ${{ matrix.styles }}) : sauté
+  - CI 1132 : Emulator smoke test : sauté
+  - CI 1132 : Sound benches (live listening, real projects, soak) : sauté
+  - CI 1132 : Engine tests (Linux) : sauté
+  - CI 1132 : Build, unit tests, screenshots : sauté
+  - CI 1132 : Separation tests (Linux) : sauté
+  - CI 1132 : Release APK (unsigned) : sauté
+  - CI 1132 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 113 périmées (travail « Build, unit tests, screenshots »)
+  - captures non lues (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.
@@ -676,3 +687,4 @@
 - 2026-12-08 19 h 1x : CI 1093 verte sur 2fda455e (intégration). Règle Benjamin : v24 seulement à son « go », après correction de ses rapports (rapport v23 : 4 échecs, RETOURS.md) ; à la fin des réparations, lui demander.
 - 2026-12-08 19 h 10 : ouvert lot C2 (session_014RxrDMxDG53P7F2422Q3eC, eq/bentest-v23 depuis eq/bentest-final c4284483) : programme réduit (74 passés v23 retirés, consigne Benjamin) + 4 ratés v23 (widener, radio, latence 83,67 ms sortie partagée, images lentes Structure 38 % / Sons 21 %). Lot C (9,12 $) reste au repos jusqu'au paquet. Équipes : A, B, C2.
 - 2026-12-11 : paquet 14 ENTRÉ (CI 1131 verte sur 4fc89a0d, juge 166, 113 captures périmées) : MORCEAU-7 (7,68 $), RYTHME-3 (5,07 $), COQUILLE-5 (≈12,69 $) « tentés », discussions archivées. Paquet 15 (8c6d29af) en CI.
+- 2026-12-11 : CI 1132 du paquet 15 rouge (garde-integration : fusions « Merge lot » du paquet 14 vues par la base commune) ; intégration refusionnée dans eq/paquet-15 (060a17f8), CI relancée. Coûts définitifs paquet 14 : MORCEAU-7 7,68 $, RYTHME-3 6,92 $, COQUILLE-5 13,80 $.

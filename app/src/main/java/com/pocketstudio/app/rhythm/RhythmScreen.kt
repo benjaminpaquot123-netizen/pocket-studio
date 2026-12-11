@@ -2048,11 +2048,14 @@ private fun HeadBesideChip(head: @Composable () -> Unit, chip: @Composable () ->
     }
 }
 
-/** Tour 11, lot R, N3: « 1 coup en trop ici (barré) », the tutorial's crosses on the grid shown said in words. */
+/**
+ * Tour 11, lot R, N3: the tutorial's crosses on the grid shown said in words. Lot RYTHME-3, TUTOB-34: as the step's
+ * order, « Efface 1 coup ici (croix rouge) », the words of the pad's own line, not « en trop (barré) » like a fault.
+ */
 @Composable
 private fun TutoCrossesSaid(count: Int) {
     Text(
-        trCount(count, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)"),
+        com.pocketstudio.app.tuto.tutoNotesStray(count),
         style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 2.dp).testTag("tuto_crosses_said"),
     )

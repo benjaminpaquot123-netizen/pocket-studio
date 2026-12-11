@@ -313,12 +313,13 @@ private fun simplePlusEntries(
     PlusEntry("voice", Icons.Filled.Mic, tr("Enregistrer ma voix"), tr("Le micro enregistre par-dessus ta musique, pile en rythme."), open = ways.voice),
     PlusEntry("library", Icons.Filled.LibraryMusic, tr("Bibliothèque de sons"), tr("Écouter et choisir des sons"), open = ways.library),
     PlusEntry("mine", Icons.Filled.Star, tr("Ma bibliothèque"), tr("Les sons que tu as gardés"), open = ways.mine),
-    // BARRE-5, DIALOG-98 (after tour 7's A11): « Remix » stands just before « Live », low on the page, so either thumb
-    // reaches it, with or without « Mes fichiers ».
     bugReport?.let { PlusEntry("bug", Icons.Filled.BugReport, tr("Signaler un bug"), tr("Avec des captures ; c'est toi qui l'envoies. Raccourci : appui long sur « ? »"), open = it) },
     PlusEntry("Aide", Icons.AutoMirrored.Filled.HelpOutline, tr("Aide"), tr("Le Guide, Mon premier morceau, les mots de la musique"), page = ToolPage.Aide),
     PlusEntry("Reglages", Icons.Filled.Settings, tr("Réglages"), tr("Langue, thème, taille, son, mode simple"), page = ToolPage.Reglages),
     PlusEntry("mode", Icons.Filled.ToggleOn, tr("Passer en mode Pro"), tr("Les cinq espaces : Structure, Sons, Mix, Live, Plus"), open = { setSimple(false) }),
+    // BARRE-5, DIALOG-98 (after tour 7's A11): « Remix » stands just before « Live », low on the page, so either thumb
+    // reaches it, with or without « Mes fichiers »; « Signaler un bug » moved up
+    // beside the other tools, out of the tiles under the thumbs.
     PlusEntry("remix", Icons.Filled.Album, tr("Remix"), tr("Séparer une chanson en voix, batterie, basse…"), open = ways.remix),
     // Tour 7, lot 3, D5 (seat 2c, es, phone at 100 %): Live low on the page, in the thumbs' reach, still whole above
     // the Guide's bar.

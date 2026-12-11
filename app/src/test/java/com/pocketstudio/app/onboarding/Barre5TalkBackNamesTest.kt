@@ -26,7 +26,8 @@ import org.robolectric.annotation.Config
 /**
  * Lot BARRE-5 (from F27-B), DIALOG-19 (dialogue, first steps with TalkBack: the back arrow, the ✕, the styles' ▶ heard « sans nom »).
  * « Quand j'utilise TalkBack au début, j'entends « Retour », « Fermer », « Écouter ce style » »: each of these buttons
- * says its name (merged as TalkBack reads it), and each style's ▶ says which style it plays, in French and in German.
+ * says its name (merged as TalkBack reads it). Checked here: the back arrow (French, German) and the ✕ (German); the
+ * styles' ▶ (WizardScreen.kt) lies outside this lot's files and is reported blocked.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp")

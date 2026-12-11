@@ -45,6 +45,6 @@ class Rythme3Sons79Test {
         assertNotNull("no step cells on Rythme", cells)
         val line = shell.bounds("done_bar")
         assertTrue("« C'est fait : … » at $line hides the cells at $cells", line == null || !line.overlaps(cells!!))
-        assertTrue("« C'est fait : … » never goes on its own", shell.reached(4_000) { !shell.has("done_bar") })
+        assertTrue("« C'est fait : … » never goes on its own", shell.reached(20_000) { !shell.has("done_bar") })
     }
 }

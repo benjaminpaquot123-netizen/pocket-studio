@@ -57,7 +57,7 @@ class Rythme3Sons18Test {
         assertTrue(emptyName, DrumKitInfo.names[1] in emptyName)
         assertEquals(tr("vide"), emptyState)
         val (hitName, hitState) = said("cell_1_4")
-        assertTrue(hitName, DrumKitInfo.names[1] in hitName)
+        assertTrue(hitName, DrumKitInfo.names[1] in hitName && tr("Pas %d", 5) in hitName)
         assertEquals(stepState(Hit(1f)), hitState)
     }
 
@@ -86,7 +86,7 @@ class Rythme3Sons18Test {
         assertTrue(emptyName, DrumKitInfo.names[1] in emptyName && tr("Pas %d", 1) in emptyName)
         assertEquals(tr("vide"), emptyState)
         val (hitName, hitState) = said("step_4")
-        assertTrue(hitName, DrumKitInfo.names[1] in hitName)
+        assertTrue(hitName, DrumKitInfo.names[1] in hitName && tr("Pas %d", 5) in hitName)
         assertEquals(stepState(Hit(1f)), hitState)
     }
 

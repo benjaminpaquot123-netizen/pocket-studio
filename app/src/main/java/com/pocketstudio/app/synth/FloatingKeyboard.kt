@@ -44,6 +44,9 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.settings.KeyLayout
@@ -100,7 +103,15 @@ internal fun FloatingKeyboard(
                         onDragEnd = { if (dragged > 48.dp.toPx()) onFold(true) },
                     )
                 }
-                Box(Modifier.fillMaxWidth().then(dragToFold).padding(top = 6.dp), contentAlignment = Alignment.Center) {
+                // RESTES-3, DIALOG-19: the handle has a name for TalkBack, and a double tap folds it like the drag.
+                Box(
+                    Modifier.fillMaxWidth().then(dragToFold).padding(top = 6.dp).testTag("float_keyboard_handle")
+                        .semantics {
+                            contentDescription = tr("Poignée : glisse vers le bas pour fermer")
+                            onClick(label = tr("Ranger le clavier")) { onFold(true); true }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
                     Box(Modifier.width(40.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Neon.TextSecondary.copy(alpha = 0.5f)))
                 }
                 Row(dragToFold, verticalAlignment = Alignment.CenterVertically) {

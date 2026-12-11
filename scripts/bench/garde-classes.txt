@@ -24,3 +24,4 @@ com.pocketstudio.app.tuto.T4GhostLongPressMenuTest
 com.pocketstudio.app.guide.Tour7Guide2LookTest
 com.pocketstudio.app.human.HumanPadLivePersonasTest
 com.pocketstudio.app.rhythm.T11RTutoCrossSaidTest
+com.pocketstudio.app.human.BenchTour4Test

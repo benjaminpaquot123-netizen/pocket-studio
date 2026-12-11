@@ -2589,8 +2589,9 @@ fun AppRoot() {
     androidx.compose.runtime.SideEffect { homeBack.value = homeBackOn }
     // SONS-32: Retour on the synth's keys goes back to the screen it was opened from, not out of the project (its Notes
     // view, registered later in SynthScreen, closes first; the tutorial, the Guide and the labels below come first too).
+    // Simple mode's « Clavier » is a tab of its own among its siblings: Retour there still goes home (Tour5BloquantsTest).
     androidx.activity.compose.BackHandler(
-        enabled = studioBackOn && tab == AppTab.Synthe && synthFrom.let { it != null && it != AppTab.Synthe } &&
+        enabled = studioBackOn && !settings.simpleMode && tab == AppTab.Synthe && synthFrom.let { it != null && it != AppTab.Synthe } &&
             !showTimeline && !showLive && !showLivePads,
     ) { val from = synthFrom ?: AppTab.Rythme; synthFrom = null; go(from) }
     // Tour 9, F131 (t9-09, t9-55): the tutorial's panel folded over the grid (« Je le fais », its « ⌄ ») is what is open:

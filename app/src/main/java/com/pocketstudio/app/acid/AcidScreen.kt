@@ -270,9 +270,8 @@ private fun StepGrid(
                         acid, i, english, selected = i == selected, playing = i == playStep,
                         hint = hint,
                         modifier = Modifier.weight(1f).clickable {
-                            val wasSelected = i == selected
                             actions.selectStep(i)
-                            acidCellTap(acid.steps[i], wasSelected, hint)?.let { now -> actions.editStep { now } }
+                            acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
                         }.testTag("acid_step_$i"),
                     )
                 }
@@ -289,15 +288,15 @@ private fun StepGrid(
 
 /**
  * Tour 9, F040 (t9-01): what a touch on 303 cell [step] makes of it (null: kept, only selected).
- * A cell the tutorial points at ([hint]) gets its note; a silent cell gets a note (the one the
- * keys below last gave it); a note touched again, once selected, goes back to silence; a note
- * touched first is selected for the keys below.
+ * A cell the tutorial points at ([hint]) gets its note, then keeps it; a silent cell gets a note
+ * (the one the keys below last gave it); a note goes to the next one up, back to the root after
+ * the octave (CMA-27: « Quand je touche une case de la 303, sa note change. »). Silence is the
+ * editor's « Note » below.
  */
-internal fun acidCellTap(step: AcidStep, wasSelected: Boolean, hint: AcidStep?): AcidStep? = when {
-    hint != null && step != hint -> hint
+internal fun acidCellTap(step: AcidStep, hint: AcidStep?): AcidStep? = when {
+    hint != null -> hint.takeIf { step != it }
     !step.gate -> step.copy(gate = true)
-    wasSelected && hint == null -> step.copy(gate = false)
-    else -> null
+    else -> step.copy(note = if (step.note >= 12) 0 else step.note + 1)
 }
 
 /**

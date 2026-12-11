@@ -6,6 +6,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audit.LayoutScan
 import com.pocketstudio.model.DefaultNames
@@ -125,6 +126,15 @@ class PadLive1ReachTest {
         val cuts = namesCut()
         assertTrue("every pad's name whole, challenge open: $cuts", cuts.isEmpty())
         challengeInSight()
+    }
+
+    // Paquet 10 red (HumanPadLivePersonasTest, karim): a small pad (challenge open) touched in its middle opened its
+    // settings, the 24 dp corner reaching the centre. « Je touche le milieu d'un petit pad : il joue. »
+    @Test fun aSmallPadTouchedInItsMiddlePlays() {
+        for (side in listOf(30, 40, 46, 50, 56)) {
+            val (w, h) = padCorner(side.dp, side.dp)
+            assertTrue("$side dp pad: its settings corner stops before the middle ($w × $h)", w < (side * 0.5f).dp && h < (side * 0.5f).dp)
+        }
     }
 
     /** The challenge keeps a visible part with its close button (the pads' floor must not squeeze it to nothing). */

@@ -293,10 +293,12 @@ internal fun libraryKinds(mine: List<com.pocketstudio.model.MySound>): List<Stri
 
 /** A kept sound found by a search: its name (as saved and as shown) or its family's. */
 private fun matches(s: com.pocketstudio.model.MySound, query: String): Boolean {
-    val q = query.trim().lowercase()
+    // DIALOG-12/13 (lot BIBLIO-2): folded as every other search (« cirpma » finds « çırpma »), the kind's everyday words too.
+    val q = com.pocketstudio.model.PackSearch.fold(query)
     if (q.isEmpty()) return false
     val label = SoundPacks.KIND_LABELS[s.kind].orEmpty()
-    return listOf(s.name, com.pocketstudio.model.DefaultNames.shownSample(s.name), label, tr(label)).any { q in it.lowercase() }
+    val names = listOf(s.name, com.pocketstudio.model.DefaultNames.shownSample(s.name), label, tr(label))
+    return names.any { q in com.pocketstudio.model.PackSearch.fold(it) } || q in com.pocketstudio.model.PackSearch.fold(com.pocketstudio.model.PackSearch.everyday(s.kind))
 }
 
 /** « 98 BPM · La mineur · 2,4 s »: what is known of a kept sound. */
@@ -653,7 +655,9 @@ internal fun nameFound(query: String, name: String): Boolean {
     val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return false
     val plain = com.pocketstudio.model.i18n.I18n.EVERYDAY[name]
-    val text = listOfNotNull(name, tr(name), plain, plain?.let { tr(it) }).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
+    // DIALOG-12 (lot BIBLIO-2): the common word of each language too (« alkış » finds the clap).
+    val everyday = com.pocketstudio.model.PackSearch.everyday(name)
+    val text = listOfNotNull(name, tr(name), plain, plain?.let { tr(it) }, everyday).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
     return words.all { it in text }
 }
 

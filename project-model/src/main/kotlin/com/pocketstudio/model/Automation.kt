@@ -357,7 +357,7 @@ fun Project.automationBefore(index: Int): Map<Int, Float> {
     val out = HashMap<Int, Float>()
     val scenes = allScenes
     song.take(index.coerceIn(0, song.size)).forEach { part ->
-        // The engine reads the lanes on the drum loop's step (8..64 steps).
+        // The engine reads the lanes on the drum loop's step (8..STEPS steps).
         val drumSteps = (scenes.getOrNull(part.scene)?.drums?.steps ?: DrumPattern().steps).coerceIn(8, AutomationLane.STEPS)
         val total = partSteps(part)
         automation.forEachIndexed { i, lane ->

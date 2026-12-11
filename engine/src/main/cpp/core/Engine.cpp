@@ -1436,7 +1436,7 @@ void Engine::applyAutomation(int patternStep, int songStep, int offset, int loca
     const bool patternOk = patternStep >= 0 && patternStep < Automation::kSteps;
     const int bar = sequencer_.stepsPerBar();
     for (const auto& lane : automation_.lanes) {
-        // Past the curves' 64 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
+        // Past the curves' 128 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
         if (!patternOk && lane.loopSteps == 0) continue;
         float v = -1.0f;
         if (lane.mode == Automation::Song) {

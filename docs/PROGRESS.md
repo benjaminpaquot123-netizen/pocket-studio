@@ -163,3 +163,5 @@ Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
 - 2026-12-10 : paquet 3 entré dans l'intégration (CI 1103 verte à la relance). En cours : GUIDE-3, MS-3, SONS-1, KICK-3 ; paquet 4 à monter (SON-2, KICK-1/2, GUIDE-1/2, COQUILLE-1).
 - 2026-12-10 : paquet 4 entré dans l'intégration (CI 1105 verte : son, kick pur, guide 1-2).
 - 2026-12-11 : paquet 14 entré dans l'intégration (CI 1131 verte : parties du morceau, rythme, coquilles).
+
+- 2026-12-11 20:00 : paquet 19 entré (CI 48861306012 verte, 784d7fc4c). Chantier en pause sur ordre de Benjamin ; reprise sur son go : paquet 20 (COQUILLE-7, RESTES-4, MOTEUR-CHARGE-2), puis TUTO-8 (docs/audits/ultra/tri-tour16/TRI.md).

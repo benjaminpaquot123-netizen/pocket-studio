@@ -732,15 +732,20 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
 @Composable
 private fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
     // Keyed by the track's family: another track starts afresh (never the folder left open for the previous one).
-    val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(1) } // a plain box: written while composing, read alone
+    // [0] the family of the last preset shown, [1] the last favorite shown (RESTES-3: « Favoris » stays open too).
+    val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone
     val preset = ui.sounds.firstOrNull { it.name == ui.current }
-    if (preset != null) last[0] = preset.category
+    val favorite = ui.favorites.firstOrNull { it.name == ui.current }
+    if (preset != null) { last[0] = preset.category; last[1] = null }
+    if (favorite != null) { last[0] = null; last[1] = favorite.name }
+    if (ui.current != null && (preset != null || favorite != null)) return ui
+    // The favorite it came from stays the one marked: the list keeps « Favoris » open and its height.
+    val kept = last[1]?.takeIf { n -> ui.favorites.any { it.name == n } }
     val keep = last[0]
-    if (ui.current != null && (preset != null || ui.favorites.any { it.name == ui.current })) return ui
-    if (keep == null || keep == ui.family) return ui
+    if (kept == null && (keep == null || keep == ui.family)) return ui
     return SoundBrowserUi(
-        ui.categories, ui.sounds, ui.favorites, ui.current, ui.pick, ui.pickFavorite, ui.deleteFavorite, ui.random, ui.save,
-        ui.tag, ui.describe, ui.extras, family = keep, saveNamed = ui.saveNamed, nextName = ui.nextName, keptAs = ui.keptAs,
+        ui.categories, ui.sounds, ui.favorites, ui.current ?: kept, ui.pick, ui.pickFavorite, ui.deleteFavorite, ui.random, ui.save,
+        ui.tag, ui.describe, ui.extras, family = keep ?: ui.family, saveNamed = ui.saveNamed, nextName = ui.nextName, keptAs = ui.keptAs,
         rename = ui.rename,
     )
 }

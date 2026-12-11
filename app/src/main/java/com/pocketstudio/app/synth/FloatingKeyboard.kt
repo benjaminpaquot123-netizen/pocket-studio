@@ -104,11 +104,17 @@ internal fun FloatingKeyboard(
                         onDragEnd = { if (dragged > 48.dp.toPx()) onFold(true) },
                     )
                 }
-                // DIALOG-19: TalkBack names the handle, and a double tap folds the keyboard (as the drag down does).
+                // DIALOG-19 (COQUILLE-6 + RESTES-3): TalkBack names the handle, and a double tap folds the keyboard
+                // (as the drag down does).
                 val handleName = tr("Poignée : glisse vers le bas pour fermer")
+                val foldLabel = tr("Ranger le clavier")
                 Box(
                     Modifier.fillMaxWidth().then(dragToFold).padding(top = 6.dp).testTag("float_keyboard_handle")
-                        .semantics { contentDescription = handleName; role = Role.Button; onClick { onFold(true); true } },
+                        .semantics {
+                            contentDescription = handleName
+                            role = Role.Button
+                            onClick(label = foldLabel) { onFold(true); true }
+                        },
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(Modifier.width(40.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Neon.TextSecondary.copy(alpha = 0.5f)))

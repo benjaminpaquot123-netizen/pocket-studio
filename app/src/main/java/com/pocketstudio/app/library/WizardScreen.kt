@@ -150,7 +150,7 @@ private val LocalListening = staticCompositionLocalOf { Listening(null, null) }
 
 /** ▶ to hear [ref], ■ while it plays, a small wheel while it is prepared; with [label], a button. */
 @Composable
-private fun ListenButton(ref: SoundRef, onClick: () -> Unit, modifier: Modifier = Modifier, label: String? = null) {
+private fun ListenButton(ref: SoundRef, onClick: () -> Unit, modifier: Modifier = Modifier, label: String? = null, name: String? = null) {
     val listening = LocalListening.current
     val icon: @Composable () -> Unit = {
         when (ref) {
@@ -158,7 +158,8 @@ private fun ListenButton(ref: SoundRef, onClick: () -> Unit, modifier: Modifier 
                 Modifier.size(18.dp).semantics { contentDescription = tr("Préparation de l'écoute") }, strokeWidth = 2.dp, color = Neon.Cyan,
             )
             listening.playing -> Icon(Icons.Filled.Stop, contentDescription = tr("Arrêter l'écoute"), tint = Neon.Cyan)
-            else -> Icon(Icons.Filled.PlayArrow, contentDescription = tr("Écouter"), tint = Neon.Cyan)
+            // RESTES-3, DIALOG-19: [name] says what it plays (« Écouter « Techno » »), never a bare « Écouter » on every card.
+            else -> Icon(Icons.Filled.PlayArrow, contentDescription = name ?: tr("Écouter"), tint = Neon.Cyan)
         }
     }
     if (label == null) IconButton(onClick = onClick, modifier = modifier) { icon() }
@@ -352,7 +353,7 @@ private fun StyleCard(s: StarterWizard.Style, chosen: Boolean, expanded: Boolean
         verticalAlignment = Alignment.Top,
     ) {
         val demo = SoundRef.StyleDemo(s.id)
-        ListenButton(demo, { actions.preview(demo) }, Modifier.testTag("wizard_style_listen_${s.id}"))
+        ListenButton(demo, { actions.preview(demo) }, Modifier.testTag("wizard_style_listen_${s.id}"), name = tr("Écouter « %s »", tr(s.name)))
         Column(Modifier.weight(1f).padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // The name takes what the tempo leaves; the pack's tick stays right after it.
@@ -917,7 +918,7 @@ private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, pack
         // radio only shows it; a radio of its own was a second, nameless control for TalkBack.
         NeonCard(accent = if (selected) Neon.Cyan else Neon.Outline, modifier = Modifier.selectable(selected, role = androidx.compose.ui.semantics.Role.RadioButton) { actions.setMood(m) }.testTag("wizard_mood_${m.id}")) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                ListenButton(SoundRef.MoodDemo(m), { actions.preview(SoundRef.MoodDemo(m)) }, Modifier.testTag("wizard_mood_listen_${m.id}"))
+                ListenButton(SoundRef.MoodDemo(m), { actions.preview(SoundRef.MoodDemo(m)) }, Modifier.testTag("wizard_mood_listen_${m.id}"), name = tr("Écouter « %s »", tr(m.label)))
                 Column(Modifier.weight(1f)) {
                     Text(tr(m.label), style = MaterialTheme.typography.titleMedium, color = if (selected) Neon.Cyan else Neon.TextPrimary)
                     Text(tr(m.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)

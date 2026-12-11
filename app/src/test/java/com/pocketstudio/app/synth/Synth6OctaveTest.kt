@@ -32,6 +32,8 @@ class Synth6OctaveTest {
             PocketStudioTheme { PlayKeys(KeyLayout.Scale, 4, 2, Harmony(), false, { _, _ -> }, {}, 200.dp) }
         }
         assertEquals(1, compose.onAllNodesWithContentDescription("Do $shown").fetchSemanticsNodes().size)
-        assertEquals(0, compose.onAllNodesWithContentDescription("Do ${shown + 1}").fetchSemanticsNodes().size)
+        // The scale runs root to root: the top Do is one octave up, never two.
+        assertEquals(1, compose.onAllNodesWithContentDescription("Do ${shown + 1}").fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodesWithContentDescription("Do ${shown + 2}").fetchSemanticsNodes().size)
     }
 }

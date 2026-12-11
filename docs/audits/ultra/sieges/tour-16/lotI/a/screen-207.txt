@@ -1,0 +1,63 @@
+Écran 207 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [coupé] @ 58,186
+onglet « Voz Microfone » @ 181,186
+onglet « Remix Separar » @ 333,186
+bouton « Baixo redondo » @ 471,186
+bouton « Acordes Piano elétrico » ⋮ @ 652,186
+icône ♪ « Som » @ 825,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Acordes » [sélectionné] @ 109,321
+bouton « Baixo fantasma » @ 284,321
+texte « No ritmo 50% » @ 480,321
+texte « 100% » @ 621,321
+bouton « ? » @ 693,321
+texte « Limpar » @ 772,321
+texte « comp. » @ 84,378
+bouton « 1 » @ 486,390
+bouton « 2 » [coupé] @ 853,390
+texte « Mi » [coupé] @ 84,438
+texte « Ré♯ » @ 84,474
+texte « Ré » @ 84,516
+texte « Dó♯ » @ 84,558
+texte « Dó3 » @ 84,600
+texte « Si » @ 84,642
+texte « Lá♯ » @ 84,684
+texte « Lá » @ 84,726
+texte « Sol♯ » @ 84,768
+texte « Sol » @ 84,810
+texte « Fá♯ » @ 84,852
+texte « Fá » [coupé] @ 84,880
+dessin « Grade de notas: 120 notas » [coupé] @ 492,655
+texte « A melodia Capítulo 7/16 · Etapa 1/2 · Pro » @ 364,936
+icône (liste) « Capítulos » @ 757,936
+icône ⌄ @ 843,936
+texte « Ouça a melodia com os acordes. » @ 206,1017
+texte « ▸ Por quê? » @ 450,1059
+bouton ■ «  Parar de ouvir » @ 450,1125
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

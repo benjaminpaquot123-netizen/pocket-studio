@@ -1,0 +1,43 @@
+Écran 133 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ■ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône (flèches en boucle) « Build-up in loop batt. 3/4 » [désactivé] @ 235,114
+bouton « ? » @ 543,114
+onglet « Linea del tempo » [désactivé] @ 120,186
+onglet « Parti » [sélectionné] @ 253,186
+titre « IL BRANO » @ 136,279
+bouton « ? » @ 208,279
+texte « La timeline mette le tue parti in ordine, ognuna con la sua durata in battute. Aggiungili in ordine. » @ 294,340
+texte « Aggiungi: » @ 88,394
+bouton « + A · Groove » @ 141,457
+bouton « + B · Intro » @ 336,457
+bouton « + C · Intro 2 » @ 137,538
+bouton « + D · Build-up » @ 349,538
+bouton « + E · Drop » [coupé] @ 128,597
+texte « Costruisci le tue parti Capitolo 8/14 · Passo 4/7 · 2/2 · Pro » @ 216,654
+icône (liste) « Capitoli » @ 453,654
+icône ⌄ @ 531,654
+image (coupe) @ 57,785
+texte « Bravo, ce l'hai fatta! » @ 193,744
+texte « Parte “Drop” creata: tutto il Groove ci suona. Dentro: Kick, Clap, Hi-hat, Hi-hat aperto, Piatto, Shaker, Basso, Accordi, Melodia. » @ 319,799
+bouton ■ «  Ferma » @ 154,897
+bouton ▶ «  Ascolta l'esempio » @ 433,897
+icône ← «  Indietro » @ 95,978
+bouton « Passo successivo  » → @ 441,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ■ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

@@ -1,0 +1,18 @@
+Écran 174 (588x1278)
+texte « Cosa vuoi far muovere? » @ 255,175
+texte « 1. Scegli la traccia: » @ 145,238
+bouton « Batteria » @ 122,307
+bouton « Acid 303 » @ 281,307
+bouton « Basso » @ 432,307
+bouton « Accordi » [sélectionné] @ 123,388
+bouton « Melodia » @ 277,388
+bouton « Remix » @ 423,388
+bouton « Reverb ed eco comuni » @ 196,469
+texte « 2. Cosa si muove su “Accordi”: » @ 207,538
+texte « Accordi » @ 114,589
+bouton « Filtro (sweep) Aggiunge un filtro a questa traccia e lo fa aprire o chiudere: l'effetto che si sente di più. » @ 294,670
+bouton « Volume Più forte o più piano: fade, entrate, stacchi. » @ 294,776
+bouton « Mandata reverb Più o meno reverb: spazio, lontananza. » @ 294,869
+bouton « Mandata eco Più o meno eco: ripetizioni a tempo. » @ 294,962
+texte « Vedi gli altri 5 parametri » [coupé] @ 191,1015
+texte « Chiudi » @ 485,1091

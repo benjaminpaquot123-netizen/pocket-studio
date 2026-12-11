@@ -1,0 +1,49 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Remix Separa » [coupé] @ 73,186
+bouton « Basso rolling » @ 189,186
+bouton « Accordi Supersaw » ⋮ @ 341,186
+icône ♪ « Suono » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Parte: A » @ 61,249
+bouton « Accordi · battuta 1/8 Tutte le note tratteggiate sono state messe » @ 294,306
+texte « batt. » @ 69,363
+bouton « 1 » @ 321,375
+dessin « Re3 » [coupé] @ 69,419
+dessin « Re♭3 » @ 69,445
+texte « Do3 » @ 69,475
+dessin « Si2 » @ 69,505
+dessin « Si♭2 » @ 69,535
+dessin « La2 » [coupé] @ 69,563
+dessin « Griglia delle note: 144 note » [coupé] @ 321,492
+icône (liste) « Capitoli » @ 453,624
+texte « Il trance gate (accordi) Capitolo 4/14 · Fatto · Pro » @ 216,624
+icône ⌄ @ 531,624
+image (coupe) @ 57,741
+texte « Bravo, capitolo finito! » @ 200,714
+texte « Ascolta il tuo brano così com'è ora, poi passa al capitolo successivo: “La melodia”. » @ 319,756
+bouton ▶ «  Ascolta il mio brano » @ 154,897
+bouton ▶ «  Ascolta l'esempio » @ 433,897
+icône ← «  Indietro » @ 95,978
+bouton « Capitolo successivo  » → @ 429,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

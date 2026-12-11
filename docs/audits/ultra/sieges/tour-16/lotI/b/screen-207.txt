@@ -1,0 +1,44 @@
+Écran 207 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Streaming · −14 LUFS » [coupé] @ 176,150
+bouton « Club · −8 LUFS » [coupé, sélectionné] @ 419,150
+bouton « Auto (Trance) · −8 LUFS » @ 188,213
+bouton « Disattivato » @ 423,213
+texte « Forte, come in un club (−8 LUFS), misurato sul passaggio più forte. Il tuo stile suona già così forte: qui Club e Auto puntano allo stesso volume. » @ 294,295
+texte « Fade out » @ 85,363
+bouton « Nessuno » @ 112,426
+bouton « Corto (3 s) » [sélectionné] @ 271,426
+bouton « Lungo (8 s) » @ 442,426
+bouton « Avanzate Traccia per traccia · FLAC · 48 kHz · 24 bit » ⌄ @ 294,511
+bouton « Crea il file del brano » @ 294,597
+bouton (dossier) › « I miei file Ritrova e condividi: M4A, WAV, video, .zip » [coupé] @ 272,651
+texte « Esporta il tuo brano Capitolo 14/14 · Passo 2/2 · Pro » @ 216,705
+icône (liste) « Capitoli » @ 453,705
+icône ⌄ @ 531,705
+texte « Tocca a te: esporta il tuo brano e condividilo. » @ 276,786
+texte « ▸ Perché? » @ 294,828
+bouton (doigt qui touche) «   Lo faccio io » @ 294,894
+icône ← «  Indietro » @ 95,978
+icône « Avanti  » → @ 500,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

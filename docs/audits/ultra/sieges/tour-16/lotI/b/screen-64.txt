@@ -1,0 +1,39 @@
+Écran 64 (588x1278)
+dessin @ 294,36
+texte « Basso » @ 251,108
+texte « Chiudi » @ 512,108
+bouton « Muto » @ 75,189
+bouton « Solo » @ 186,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 530,399
+curseur [état « Centro », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Cosa suona » @ 156,559
+bouton (courbe) «  Curve » @ 432,559
+texte « Effetti » @ 54,625
+texte « Effetti presenti: 0 su 8 » @ 137,670
+texte « Ancora nessuno: aggiungi un effetto, o tocca un'atmosfera già pronta. » @ 294,718
+bouton + «   Aggiungi un effetto » @ 294,787
+texte « Atmosfere già pronte » @ 131,860
+bouton « ? » @ 260,859
+bouton « Per: Basso » [sélectionné] @ 104,929
+bouton ★ « Preferiti » @ 270,929
+bouton « Ambiente » @ 430,929
+bouton « Colore » [coupé] @ 538,929
+bouton « Acid » @ 127,1013
+bouton « Techno » @ 247,1013
+bouton « DnB » @ 365,1013
+bouton « Dubstep » @ 487,1013
+texte « Stile: » @ 47,1013
+bouton « Basso grasso » @ 118,1097
+bouton « Growl » @ 277,1097
+bouton « Wob dubstep » @ 433,1097
+bouton « Reese DnB » @ 103,1169
+bouton « Pompa EDM » @ 279,1169
+bouton « Pompa » @ 435,1169
+bouton « Croccante » @ 101,1241
+bouton « Distorsione » @ 271,1241
+bouton « Nessun effetto » [sélectionné] @ 464,1241

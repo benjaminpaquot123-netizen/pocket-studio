@@ -1,0 +1,47 @@
+Écran 175 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Nuova curva: disegnala qui sotto. » @ 227,171
+texte « Svuota » @ 395,231
+texte « Accordi » @ 125,214
+icône (poubelle) @ 498,231
+texte « Filtro Cutoff » @ 114,251
+texte « Apre (brillante) o chiude (cupo) il suono: lo sweep del filtro. » @ 402,316
+bouton (curseurs) «  Vedi il parametro » @ 193,402
+bouton « Loop » [sélectionné] @ 104,483
+bouton « Per parte » @ 235,483
+bouton « Brano » @ 370,483
+texte « La stessa curva a ogni giro del loop (64 passi). » @ 267,541
+texte « Per cambiare questo parametro su una parte del brano (più forte all'inizio…), scegli “Brano”. » @ 294,591
+texte « Leviga » @ 410,663
+bouton (pinceau) « Disegna » [sélectionné] @ 132,663
+bouton (courbe) « Linea » @ 284,663
+icône (loupe −) [désactivé] @ 90,741
+icône (loupe +) @ 190,741
+texte « ×1 » @ 140,741
+texte « Disegna col dito; due tocchi rapidi cancellano un punto. “Leviga” addolcisce una linea tremolante, “Annulla” la disfa. » [coupé] @ 294,808
+icône (liste) « Capitoli » @ 453,879
+texte « Gli effetti Capitolo 11/14 · Passo 2/2 · 2/2 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Tocca a te: automatizza il “Cutoff” della traccia “Accordi” sul Build-up: “Automatizza un parametro”, “Accordi”, “Filtro (sweep)”, “Brano”, e disegna una curva che sale fino alla fine. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

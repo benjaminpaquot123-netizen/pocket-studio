@@ -1,0 +1,47 @@
+Écran 65 (588x1278)
+— au-dessus : dialogue —
+image (rond coché) @ 185,48
+texte « Bravo, ce l'hai fatta! » @ 315,48
+— dessous —
+dessin @ 294,36
+texte « Basso » @ 251,108
+texte « Chiudi » @ 512,108
+bouton « Muto » @ 75,189
+bouton « Solo » @ 186,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 530,399
+curseur [état « Centro », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Cosa suona » @ 156,559
+bouton (courbe) «  Curve » @ 432,559
+texte « Effetti » @ 54,625
+texte « Effetti presenti: 1 su 8 » @ 134,670
+icône ⏻ @ 312,727
+icône ⌃ [désactivé] @ 384,727
+icône ⌄ [désactivé] @ 456,727
+icône ✕ @ 528,727
+bouton « 1. Pompa » @ 150,727
+bouton + «   Aggiungi un effetto » @ 294,805
+texte « Atmosfere già pronte » @ 131,890
+bouton « ? » @ 260,889
+bouton « Per: Basso » [sélectionné] @ 104,959
+bouton ★ « Preferiti » @ 270,959
+bouton « Ambiente » @ 430,959
+bouton « Colore » [coupé] @ 538,959
+bouton « Acid » @ 127,1043
+bouton « Techno » @ 247,1043
+bouton « DnB » @ 365,1043
+bouton « Dubstep » @ 487,1043
+texte « Stile: » @ 47,1043
+bouton « Basso grasso » @ 118,1127
+bouton « Growl » @ 277,1127
+bouton « Wob dubstep » @ 433,1127
+bouton « Reese DnB » @ 103,1199
+bouton « Pompa EDM » @ 279,1199
+bouton « Pompa » [sélectionné] @ 435,1199
+bouton « Croccante » [coupé] @ 101,1262
+bouton « Distorsione » [coupé] @ 271,1262
+bouton « Nessun effetto » [coupé] @ 464,1262

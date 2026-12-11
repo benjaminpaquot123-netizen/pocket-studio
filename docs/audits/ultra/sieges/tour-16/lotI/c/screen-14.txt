@@ -1,0 +1,15 @@
+Écran 14 (588x1278)
+icône ← @ 60,48
+texte « 배울래요 » @ 162,48
+texte « 곡 전체를 직접 한 단계씩 만들어요. 제가 설명하고 확인해 드려요. » @ 294,135
+texte « 스타일을 고르세요 » @ 115,204
+bouton « Acidcore 185 BPM » → [coupé] @ 294,237
+bouton « Trance 138 BPM » → @ 294,299
+bouton « House 122 BPM » → @ 294,413
+bouton « Deep house 120 BPM » → @ 294,527
+bouton « Tech house 126 BPM » → @ 294,641
+bouton « Acid house 130 BPM » → @ 294,755
+bouton « UK Garage 132 BPM » → @ 294,869
+bouton « Drum & bass 174 BPM » → @ 294,983
+bouton « Jump-up DnB 174 BPM » → @ 294,1097
+bouton « 덥스텝 140 BPM » → @ 294,1211

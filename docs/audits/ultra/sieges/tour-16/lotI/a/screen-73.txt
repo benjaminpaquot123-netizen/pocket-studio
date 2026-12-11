@@ -1,0 +1,81 @@
+Écran 73 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+titre « PASSOS: HI-HAT » @ 172,270
+bouton « ? » @ 280,270
+bouton « Todos os pads » @ 758,271
+texte « Hi-hat » @ 90,355
+bouton « 1 » [état « batida, intensidade 5% »] @ 90,440
+bouton [état « batida, intensidade 20% »] @ 192,440
+bouton [état « batida, intensidade 100% »] @ 294,440
+bouton [état « batida, intensidade 20% »] @ 397,440
+bouton « 2 » [état « batida, intensidade 20% »] @ 500,440
+bouton [état « batida, intensidade 20% »] @ 603,440
+bouton [état « batida, intensidade 100% »] @ 706,440
+bouton [état « batida, intensidade 20% »] @ 809,440
+bouton « 3 » [état « batida, intensidade 20% »] @ 90,521
+bouton [état « batida, intensidade 20% »] @ 192,521
+bouton [état « batida, intensidade 100% »] @ 294,521
+bouton [état « batida, intensidade 20% »] @ 397,521
+bouton « 4 » [état « batida, intensidade 20% »] @ 500,521
+bouton [état « batida, intensidade 20% »] @ 603,521
+bouton [état « batida, intensidade 100% »] @ 706,521
+bouton [état « batida, intensidade 20% »] @ 809,521
+bouton « Batidas » [sélectionné] @ 105,607
+bouton « Rufos » @ 229,607
+bouton « Pan » @ 334,607
+bouton « Altura » @ 440,607
+bouton « Intensidade » @ 587,607
+texte « tudo » @ 175,691
+texte « 1/2 » @ 250,691
+texte « 1/4 » @ 325,691
+texte « ⇠ » @ 544,691
+texte « ⇢ » @ 619,691
+texte « Limpar » @ 706,691
+texte « Preencher » @ 89,691
+texte « Deslocamento » @ 439,691
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 450,766
+texte « Duração » @ 84,841
+bouton « 1 compasso » [sélectionné] @ 221,841
+bouton « 2 » @ 352,841
+bouton « 3 » @ 433,841
+bouton « 4 » @ 514,841
+icône (liste) « Capítulos » @ 757,930
+texte « Primeiro o shaker Capítulo 2/16 · Feito · Pro » @ 364,930
+icône ⌄ @ 843,930
+image (coupe) @ 57,1047
+texte « Muito bem, capítulo concluído! » @ 249,1020
+texte « Ouça sua música como está agora e depois passe para o próximo capítulo: “O kick e o rim”. » @ 475,1062
+bouton ▶ «  Ouvir minha música » @ 233,1206
+icône ← « Anterior » @ 60,1206
+bouton ▶ «  Ouvir o exemplo » @ 493,1206
+bouton « Próximo capítulo  » → @ 747,1206
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

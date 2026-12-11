@@ -1,0 +1,13 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+rhythm/tab_Sons
+dialogue:roll_menu
+synth/tab_Sons
+mixer/tab_Mix
+dialogue:strip_sheet
+dialogue:tuto_ticked_toast
+tab_Mix

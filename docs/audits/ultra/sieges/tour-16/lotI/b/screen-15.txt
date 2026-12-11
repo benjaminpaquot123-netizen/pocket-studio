@@ -1,0 +1,28 @@
+Écran 15 (588x1278)
+dessin @ 294,303
+texte « Tonalità del brano » @ 242,375
+texte « Chiudi » @ 512,375
+texte « Tonalità del brano: nessuna » @ 160,456
+texte « Scala » @ 52,516
+bouton « Maggiore » @ 107,582
+bouton « Minore » @ 267,582
+bouton « Dorica » @ 411,582
+bouton « Penta minore » @ 129,663
+bouton « Penta maggiore » @ 364,663
+bouton « Blues » @ 83,744
+bouton « Frigia » @ 212,744
+bouton « Minore armonica » @ 409,744
+texte « Tonica » @ 58,810
+bouton « Do » @ 67,876
+bouton « Do♯ » @ 168,876
+bouton « Re » @ 269,876
+bouton « Mi♭ » @ 365,876
+bouton « Mi » @ 461,876
+bouton « Fa » @ 65,957
+bouton « Fa♯ » @ 162,957
+bouton « Sol » @ 265,957
+bouton « La♭ » @ 365,957
+bouton « La » @ 460,957
+bouton « Si♭ » @ 66,1038
+bouton « Si » @ 157,1038
+image (rond coché) @ 58,1119

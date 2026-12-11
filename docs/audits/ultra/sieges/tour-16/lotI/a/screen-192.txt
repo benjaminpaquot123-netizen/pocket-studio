@@ -1,0 +1,59 @@
+Écran 192 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 267,42
+texte « Pro » @ 562,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+bouton « ? » @ 148,195
+icône (étincelles) «  Efeitos do pad » @ 762,196
+texte « Volumes » @ 81,196
+texte « Deslize um fader para o volume; toque no nome de uma faixa para ver os efeitos e as curvas dela. » @ 450,250
+texte « Bateria » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 57,418
+bouton (casque) [état « desligado »] @ 111,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0,0 » @ 84,740
+icône (étincelles) « 3 » @ 84,778
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 177,418
+bouton (casque) [état « desligado »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0,0 » @ 204,740
+texte « Baixo » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 297,418
+bouton (casque) [état « desligado »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0,0 » @ 324,740
+icône (étincelles) « 1 » @ 324,778
+texte « Remix » @ 444,335
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 417,418
+bouton (casque) [état « desligado »] @ 471,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,509] @ 444,589
+texte « +0,0 » @ 444,740
+image (courbe) @ 60,888
+texte « Curvas e efeitos » @ 187,874
+texte « Nada se mexe ainda: abra um filtro, suba um volume… » @ 340,905
+bouton « Automatizar » @ 243,967
+bouton « O que toca » @ 657,967
+icône (liste) « Capítulos » @ 757,1110
+texte « O baixo Capítulo 5/16 · Feito · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+icône (coupe) « Muito bem, capítulo concluído! » @ 331,1209
+icône « Próximo capítulo » → @ 760,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

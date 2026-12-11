@@ -1,0 +1,20 @@
+Écran 94 (588x1278)
+dessin @ 294,36
+texte « Suono di: Melodia » @ 167,108
+texte « Chiudi » @ 512,108
+texte « Tocca un suono: sostituisce quello di questa traccia in tutto il brano. » @ 294,186
+icône ← @ 60,264
+texte « Suoni lead » @ 330,264
+bouton (éclair) (dents de scie) « Lead Sega · tenuto » @ 294,355
+bouton (éclair) (créneaux) « Lead quadro Quadra · tenuto » @ 294,454
+bouton (éclair) (dents de scie) « Lead acid Sega · tenuto » @ 294,553
+bouton (éclair) (dents de scie) « Supersaw Sega · 7 voci · tenuto » @ 294,652
+bouton (éclair) (dents de scie) « Lead trance Sega · 4 voci · tenuto » [sélectionné] @ 294,751
+bouton (éclair) (dents de scie) « Hoover Sega · 7 voci · tenuto » @ 294,850
+bouton (dé) « A caso » @ 156,948
+bouton ★ « Tieni questo suono » @ 432,948
+texte « “Tieni questo suono” lo salva nei tuoi preferiti, per tutti i tuoi progetti. » @ 294,1029
+titre « STRUMENTI VERI » @ 129,1083
+texte « Registrati nota per nota. Da scaricare una volta sola (meglio in Wi-Fi); nel frattempo la traccia suona un suono di synth. » @ 294,1147
+bouton (touches de piano) « Pianoforte a coda Da scaricare: 11 MB » [coupé] @ 294,1239
+icône ▶ @ 516,1248

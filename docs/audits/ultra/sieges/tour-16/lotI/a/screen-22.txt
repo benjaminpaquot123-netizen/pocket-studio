@@ -1,0 +1,61 @@
+Écran 22 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+bouton « Kick FX » @ 123,276
+bouton « Kick 2 » @ 341,276
+bouton « Caixa FX » @ 559,276
+bouton « Caixa 2 » @ 777,276
+bouton « Clap » @ 123,354
+bouton « Hi-hat FX E 30 » @ 341,354
+bouton « Hi-hat aberto D 30 » @ 559,354
+bouton « Tom grave » @ 777,354
+bouton « Tom médio D 45 » @ 123,432
+bouton « Tom agudo » @ 341,432
+bouton « Rim D 50 » @ 559,432
+bouton « Cowbell » @ 777,432
+bouton « Prato FX D 40 » @ 123,510
+bouton « Shaker E 50 » @ 341,510
+bouton « Conga » @ 559,510
+bouton « Zap » @ 777,510
+bouton ● «  Gravar meus pads » @ 361,594
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé] @ 745,594
+icône (chronomètre) «  1 » @ 553,594
+bouton « Kit: Estúdio » ▾ @ 115,594
+titre « PASSOS: KICK » @ 161,707
+bouton « ? » @ 258,707
+bouton « Todos os pads » @ 758,708
+texte « O tempo e a tonalidade Capítulo 1/16 · Etapa 3/3 · Pro » @ 364,819
+icône (liste) « Capítulos » @ 757,819
+icône ⌄ @ 843,819
+texte « Sua vez: ajuste o tom para Lá maior: o afrobeats é principalmente maior e luminoso. “Eu faço” abre a ficha “Tonalidade da música”. » @ 450,918
+texte « ▸ Por quê? » @ 450,978
+bouton (doigt qui touche) « Eu faço Tonalidade da música » @ 450,1042
+bouton ▶ «  Ouvir o exemplo » @ 232,1128
+bouton (œil) «  Mostre-me » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

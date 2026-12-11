@@ -1,0 +1,86 @@
+Écran 84 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+bouton « Todos os pads » [coupé] @ 758,234
+bouton « ? » @ 170,306
+texte « ◀ » @ 237,306
+bouton « 1 » @ 318,306
+bouton « 2 » [sélectionné] @ 399,306
+texte « ▶ » [désactivé] @ 480,306
+bouton « Seguir » @ 583,306
+texte « Compasso » @ 95,307
+texte « Compasso 2/2 » @ 126,374
+texte « Kick · Faltam 4 casas pontilhadas aqui » @ 255,403
+bouton « 1 » [état « vazia, pontilhada: toque »] @ 90,475
+bouton [état « vazio »] @ 192,475
+bouton [état « vazio »] @ 294,475
+bouton [état « vazio »] @ 397,475
+bouton « 2 » [état « vazio »] @ 500,475
+bouton [état « vazio »] @ 603,475
+bouton [état « vazia, pontilhada: toque »] @ 706,475
+bouton [état « vazio »] @ 809,475
+bouton « 3 » [état « vazia, pontilhada: toque »] @ 90,556
+bouton [état « vazio »] @ 192,556
+bouton [état « vazio »] @ 294,556
+bouton [état « vazio »] @ 397,556
+bouton « 4 » [état « vazio »] @ 500,556
+bouton [état « vazio »] @ 603,556
+bouton [état « vazia, pontilhada: toque »] @ 706,556
+bouton [état « vazio »] @ 809,556
+bouton « Batidas » [sélectionné] @ 105,642
+bouton « Rufos » @ 229,642
+bouton « Pan » @ 334,642
+bouton « Altura » @ 440,642
+bouton « Intensidade » @ 587,642
+texte « tudo » @ 175,726
+texte « 1/2 » @ 250,726
+texte « 1/4 » @ 325,726
+texte « ⇠ » @ 544,726
+texte « ⇢ » @ 619,726
+texte « Limpar » @ 706,726
+texte « Preencher » @ 89,726
+texte « Deslocamento » @ 439,726
+texte « Limpar · Compasso 2 » [désactivé] @ 163,798
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 450,873
+texte « Duração » @ 84,948
+bouton « 1 compasso » @ 221,948
+bouton « 2 » [sélectionné] @ 352,948
+bouton « 3 » @ 433,948
+bouton « 4 » @ 514,948
+texte « − » @ 305,1032
+texte « + » [désactivé] @ 501,1032
+texte « Este pad faz loop em » @ 147,1032
+texte « 32 passos » @ 403,1032
+icône (liste) « Capítulos » @ 757,1110
+texte « O kick e o rim Capítulo 3/16 · Etapa 1/2 · 2/2 · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+icône « Sua vez: o kick no 1, no “e” do 2 e no 3, mais uma batida mais suave no “e” do 4. Ler » ⌃ @ 450,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

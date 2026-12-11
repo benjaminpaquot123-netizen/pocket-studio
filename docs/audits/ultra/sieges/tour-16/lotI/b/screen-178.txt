@@ -1,0 +1,58 @@
+Écran 178 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Leviga » [coupé] @ 106,160
+icône (loupe −) [coupé] @ 204,157
+texte « ×2 » [coupé] @ 254,149
+icône (loupe +) [coupé] @ 304,157
+icône ← [désactivé] @ 90,219
+icône → @ 311,219
+texte « batt. da 1 a 68 » @ 200,219
+texte « Disegna col dito; due tocchi rapidi cancellano un punto. “Leviga” addolcisce una linea tremolante, “Annulla” la disfa. » @ 294,318
+texte « 18,0 kHz » @ 94,392
+texte « 849 Hz » @ 97,482
+texte « 40 Hz » @ 103,573
+texte « battuta » @ 93,623
+texte « 1 » @ 145,621
+texte « 9 » @ 194,621
+texte « 17 » @ 244,621
+texte « 25 » @ 293,621
+texte « 33 » @ 340,621
+texte « 41 » @ 385,621
+texte « 49 » @ 434,621
+texte « 57 » @ 479,621
+texte « 65 » @ 527,621
+texte « parte » @ 93,654
+texte « B · Intro » @ 183,654
+texte « C · Intro 2 » @ 257,654
+texte « D · Build-up » @ 304,654
+texte « E · Drop » @ 368,654
+texte « F · Break » @ 525,654
+titre « USCITA GENERALE » @ 182,765
+bouton « ? » @ 301,765
+texte « Volume: — » @ 294,811
+icône (liste) « Capitoli » @ 453,879
+texte « Gli effetti Capitolo 11/14 · Passo 2/2 · 2/2 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Tocca a te: automatizza il “Cutoff” della traccia “Accordi” sul Build-up: “Automatizza un parametro”, “Accordi”, “Filtro (sweep)”, “Brano”, e disegna una curva che sale fino alla fine. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

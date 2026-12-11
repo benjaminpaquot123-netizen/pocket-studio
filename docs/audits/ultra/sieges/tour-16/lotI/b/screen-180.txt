@@ -1,0 +1,57 @@
+Écran 180 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 57,163
+bouton (casque) [coupé, état « disattivo »] @ 111,163
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,244] @ 84,324
+texte « +0,0 » @ 84,475
+icône (étincelles) « 3 » [coupé] @ 84,501
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 177,163
+bouton (casque) [coupé, état « disattivo »] @ 231,163
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,244] @ 204,324
+texte « +0,0 » @ 204,475
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 297,163
+bouton (casque) [coupé, état « disattivo »] @ 351,163
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,244] @ 324,324
+texte « +0,0 » @ 324,475
+icône (étincelles) « 1 » [coupé] @ 324,501
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 417,163
+bouton (casque) [coupé, état « disattivo »] @ 471,163
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,244] @ 444,324
+texte « +0,0 » @ 444,475
+icône (étincelles) « 2 » [coupé] @ 426,501
+image (courbe) [coupé] @ 459,505
+texte « 1 » [coupé] @ 477,504
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 517,163
+bouton › @ 546,279
+icône (liste) « Capitoli » @ 453,555
+texte « Il mix Capitolo 12/14 · Passo 1/3 · Pro » @ 216,555
+icône ⌄ @ 531,555
+texte « Tocca a te: in Mix, abbassa un po' lo slider della traccia “Accordi”, poi quello della traccia “Melodia”. » @ 294,672
+texte « ▸ Perché? » @ 294,750
+bouton (doigt qui touche) «   Lo faccio io » @ 294,813
+bouton ▶ «  Ascolta l'esempio » @ 154,897
+bouton (œil) «  Mostrami » @ 433,897
+icône ← «  Indietro » @ 95,978
+icône « Avanti  » → @ 500,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

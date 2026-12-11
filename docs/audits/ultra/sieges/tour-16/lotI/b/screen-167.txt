@@ -1,0 +1,35 @@
+Écran 167 (588x1278)
+dessin @ 294,36
+texte « Melodia » @ 251,108
+texte « Chiudi » @ 512,108
+texte « Il suono così com'è: niente più effetti, macro a riposo. » @ 294,200
+texte « Tieni il dito su un'atmosfera per ascoltarla; lascia e il suono torna. » @ 294,266
+bouton « ? » @ 195,326
+texte « Pad XY, su-giù: » @ 94,326
+bouton « Spazio » [sélectionné] @ 84,396
+bouton « Sporco » @ 214,396
+bouton « Movimento » @ 367,396
+texte « ↑ Lontano » @ 294,456
+texte « ← Scuro » @ 136,741
+texte « ↓ Secco » @ 293,741
+texte « Brillante → » @ 451,741
+texte « Fai scorrere il dito per strapazzare il suono dal vivo. Doppio tocco: torna al suono di partenza. » @ 294,792
+curseur [état « Neutro », à 50 %, poignée @ 92,870] @ 92,870
+texte « Colore » @ 92,927
+texte « Neutro » @ 91,955
+curseur [état « 0 », à 0 %, poignée @ 209,870] @ 227,870
+texte « Sporco » @ 227,927
+texte « 0 » @ 227,955
+curseur [état « 0 », à 0 %, poignée @ 344,870] @ 362,870
+texte « Movimento » @ 361,927
+texte « 0 » @ 362,955
+curseur [état « 0 », à 0 %, poignée @ 479,870] @ 497,870
+texte « Spazio » @ 497,927
+texte « 0 » @ 497,955
+texte « Reverb ed eco comuni » @ 138,996
+texte « Mandata reverb » @ 276,1041
+texte « 0% » @ 546,1041
+curseur [état « 0% », à 0 %, poignée @ 30,1107] @ 294,1107
+texte « Mandata eco » @ 276,1182
+texte « 0% » @ 537,1182
+curseur [état « 0% », à 0 %, poignée @ 39,1233] @ 294,1233

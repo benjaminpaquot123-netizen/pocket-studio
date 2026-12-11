@@ -1,0 +1,76 @@
+Écran 213 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Voz Microfone » [coupé] @ 70,186
+onglet « Remix Separar » @ 194,186
+bouton « Baixo redondo » @ 332,186
+bouton « Acordes Piano elétrico » @ 495,186
+bouton « Melodia Marimba » ⋮ @ 679,186
+icône ♪ « Som » @ 825,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Acordes » @ 109,321
+bouton « Baixo fantasma » @ 284,321
+texte « No ritmo 50% » @ 480,321
+texte « 100% » @ 621,321
+bouton « ? » @ 693,321
+texte « Limpar » [désactivé] @ 772,321
+bouton « Melodia · compasso 1/8 → Faltam tocar 9 notas pontilhadas » @ 450,402
+texte « comp. » @ 84,459
+bouton « 1 » @ 486,471
+bouton « 2 » [coupé] @ 853,471
+texte « Ré♯ » [coupé] @ 84,507
+texte « Ré » @ 84,520
+texte « Dó♯ » @ 84,541
+texte « Dó5 » @ 84,562
+texte « Si » @ 84,583
+texte « Lá♯ » @ 84,604
+texte « Lá » @ 84,625
+texte « Sol♯ » @ 84,646
+texte « Sol » @ 84,667
+texte « Fá♯ » @ 84,688
+texte « Fá » @ 84,709
+texte « Mi » @ 84,730
+texte « Ré♯ » @ 84,751
+texte « Ré » @ 84,772
+texte « Dó♯ » @ 84,793
+texte « Dó4 » @ 84,814
+texte « Si » @ 84,835
+texte « Lá♯ » @ 84,856
+texte « Lá » @ 84,877
+texte « Sol♯ » @ 84,898
+texte « Sol » @ 84,919
+texte « Fá♯ » @ 84,940
+texte « Fá » @ 84,961
+texte « Mi » @ 84,982
+texte « Ré♯ » @ 84,1003
+texte « Ré » @ 84,1024
+texte « Dó♯ » @ 84,1045
+texte « Dó3 » [coupé] @ 84,1059
+dessin « Grade de notas: 0 nota » [coupé] @ 492,783
+icône (liste) « Capítulos » @ 757,1110
+texte « A melodia Capítulo 7/16 · Etapa 2/2 · 2/2 · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+icône « Sua vez: crie a faixa Melodia e escreva a frase: compasso 1 Lá Si Dó♯ Mi… Fá♯ (o chamado que sobe), compasso 2 Fá♯ Mi Dó♯ Si (a resposta), depois “Copiar”. Ler » ⌃ @ 450,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

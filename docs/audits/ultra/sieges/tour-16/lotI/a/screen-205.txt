@@ -1,0 +1,65 @@
+Écran 205 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [coupé] @ 58,186
+onglet « Voz Microfone » @ 181,186
+onglet « Remix Separar » @ 333,186
+bouton « Baixo redondo » @ 471,186
+bouton « Acordes Piano elétrico » ⋮ @ 652,186
+icône ♪ « Som » @ 825,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: A » @ 61,249
+bouton « Acordes » [sélectionné] @ 109,321
+bouton « Baixo fantasma » @ 284,321
+texte « No ritmo 50% » @ 480,321
+texte « 100% » @ 621,321
+bouton « ? » @ 693,321
+texte « Limpar » @ 772,321
+bouton « Acordes · compasso 1/8 Todas as notas pontilhadas estão no lugar » @ 450,402
+texte « comp. » @ 84,459
+bouton « 1 » @ 486,471
+bouton « 2 » [coupé] @ 853,471
+texte « Mi » [coupé] @ 84,519
+texte « Ré♯ » @ 84,555
+texte « Ré » @ 84,597
+texte « Dó♯ » @ 84,639
+texte « Dó3 » @ 84,681
+texte « Si » @ 84,723
+texte « Lá♯ » @ 84,765
+texte « Lá » @ 84,807
+texte « Sol♯ » @ 84,849
+texte « Sol » @ 84,891
+texte « Fá♯ » [coupé] @ 84,925
+dessin « Grade de notas: 120 notas » [coupé] @ 492,721
+icône (liste) « Capítulos » @ 757,987
+texte « Os acordes Capítulo 6/16 · Feito · Pro » @ 364,987
+icône ⌄ @ 843,987
+image (coupe) @ 57,1104
+texte « Muito bem, capítulo concluído! » @ 249,1077
+texte « Ouça sua música como está agora e depois passe para o próximo capítulo: “A melodia”. » @ 475,1119
+bouton ▶ «  Ouvir minha música » @ 233,1206
+icône ← « Anterior » @ 60,1206
+bouton ▶ «  Ouvir o exemplo » @ 493,1206
+bouton « Próximo capítulo  » → @ 747,1206
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

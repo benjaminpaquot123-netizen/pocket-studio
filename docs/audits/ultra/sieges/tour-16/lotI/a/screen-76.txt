@@ -1,0 +1,15 @@
+Écran 76 (900x1509)
+texte « BenStudio » @ 156,72
+texte « O que você quer fazer? » @ 260,132
+bouton ✓ « Continuar Pro Meu projeto 1 Loop de 1 comp. Salvo agora mesmo » → @ 450,294
+bouton (étincelles) « Nova música Um estilo com um toque, ou “Faça uma música pra mim”. » → @ 450,495
+bouton (dossier ouvert) « Meus projetos Abrir outra música, copiar ou renomear. » → @ 450,651
+bouton (quatre vagues) « Remix Separação das faixas: bateria, baixo, voz e o resto. » → @ 450,807
+bouton (grille de pads) « Pad Live NOVO Pads prontos para tocar, seus sons, efeitos live. Já sai som na hora. » → @ 450,967
+bouton ★ ★ ★ « Desafios Ouça um ritmo, repita nos pads: ganhe estrelas. » → @ 450,1128
+bouton (micro) « Gravar minha voz ou violão O microfone grava por cima da sua música, bem no ritmo. » → @ 450,1284
+bouton « ↓ mais 3 » @ 805,1395
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

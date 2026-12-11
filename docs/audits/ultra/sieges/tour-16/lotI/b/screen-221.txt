@@ -1,0 +1,44 @@
+Écran 221 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Volume obiettivo » [coupé] @ 125,153
+bouton « ? » [coupé] @ 229,156
+bouton « Streaming · −14 LUFS » [désactivé] @ 176,210
+bouton « Club · −8 LUFS » [désactivé, sélectionné] @ 419,210
+bouton « Auto (Trance) · −8 LUFS » [désactivé] @ 188,291
+bouton « Disattivato » [désactivé] @ 423,291
+texte « Forte, come in un club (−8 LUFS), misurato sul passaggio più forte. Il tuo stile suona già così forte: qui Club e Auto puntano allo stesso volume. » @ 294,373
+texte « Fade out » @ 85,441
+bouton « Nessuno » [désactivé] @ 112,504
+bouton « Corto (3 s) » [désactivé, sélectionné] @ 271,504
+bouton « Lungo (8 s) » [désactivé] @ 442,504
+bouton « Avanzate Traccia per traccia · FLAC · 48 kHz · 256 kb/s » ⌄ [coupé] @ 294,567
+texte « Esporta il tuo brano Quasi finito! · Pro » @ 216,630
+icône (liste) « Capitoli » @ 453,630
+icône ⌄ @ 531,630
+texte « Quasi finito! » @ 93,711
+bouton ▶ «  Ascolta il mio brano » @ 294,774
+texte « Ti resta 1 passo. Toccalo per andarci: » @ 207,834
+bouton « Capitolo 14/14 · Esporta il tuo brano Tocca a te: esporta il tuo brano e condividilo. » → @ 294,895
+bouton ← «  Torna al passo » @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

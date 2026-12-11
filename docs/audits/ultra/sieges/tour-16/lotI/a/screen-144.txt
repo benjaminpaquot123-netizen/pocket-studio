@@ -1,0 +1,84 @@
+Écran 144 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+titre « PASSOS: RIM » @ 155,301
+bouton « ? » @ 246,301
+bouton « Todos os pads » @ 758,302
+texte « ◀ » @ 237,386
+texte « ▶ » [désactivé] @ 480,386
+texte « Compasso » @ 95,387
+bouton « ? » @ 170,386
+bouton « 1 » @ 318,386
+bouton « 2 » [sélectionné] @ 399,386
+bouton « Seguir » @ 583,386
+texte « Compasso 2/2 » @ 126,454
+texte « Rim » @ 77,483
+bouton « 1 » [état « batida, intensidade 100% »] @ 90,555
+bouton [état « vazio »] @ 192,555
+bouton [état « vazio »] @ 294,555
+bouton [état « batida, intensidade 100% »] @ 397,555
+bouton « 2 » [état « vazio »] @ 500,555
+bouton [état « vazio »] @ 603,555
+bouton [état « batida, intensidade 100% »] @ 706,555
+bouton [état « vazio »] @ 809,555
+bouton « 3 » [état « vazio »] @ 90,636
+bouton [état « vazio »] @ 192,636
+bouton [état « batida, intensidade 100% »] @ 294,636
+bouton [état « vazio »] @ 397,636
+bouton « 4 » [état « batida, intensidade 100% »] @ 500,636
+bouton [état « vazio »] @ 603,636
+bouton [état « vazio »] @ 706,636
+bouton [état « vazio »] @ 809,636
+bouton « Batidas » [sélectionné] @ 105,722
+bouton « Rufos » @ 229,722
+bouton « Pan » @ 334,722
+bouton « Altura » @ 440,722
+bouton « Intensidade » @ 587,722
+texte « tudo » @ 175,806
+texte « 1/2 » @ 250,806
+texte « 1/4 » @ 325,806
+texte « ⇠ » @ 544,806
+texte « ⇢ » @ 619,806
+texte « Limpar » @ 706,806
+texte « Preencher » @ 89,806
+texte « Deslocamento » @ 439,806
+texte « Limpar · Compasso 2 » @ 163,878
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 450,953
+bouton « 1 compasso » @ 221,1028
+bouton « 2 » [sélectionné] @ 352,1028
+bouton « 3 » @ 433,1028
+bouton « 4 » @ 514,1028
+texte « Duração » @ 84,1028
+icône (liste) « Capítulos » @ 757,1110
+texte « Congas e swing Capítulo 4/16 · Etapa 3/4 · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+icône « Sua vez: com a ferramenta “Intensidade”, ajuste o “Deslocamento da batida” de metade das congas para +5 ms ou mais: elas se arrastam um tiquinho, como um percussionista. Ler » ⌃ @ 450,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

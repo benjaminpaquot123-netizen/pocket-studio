@@ -1,0 +1,29 @@
+Écran 51 (900x1509)
+icône ✕ @ 598,532
+texte « Batida 6 » @ 299,532
+bouton « Forte » [sélectionné] @ 222,610
+bouton « Médio » @ 335,610
+bouton « Suave » @ 454,610
+texte « Intensidade » @ 98,610
+texte « Deslocamento da batida 6 » @ 303,667
+texte « +0 ms » @ 601,667
+curseur [état « +0 ms », à 50 %, poignée @ 335,724] @ 335,724
+texte « Rufo » @ 61,802
+bouton « ×1 » [sélectionné] @ 134,802
+bouton « ×2 » @ 215,802
+bouton « ×3 » @ 298,802
+bouton « ×4 » @ 382,802
+bouton « ×6 » @ 465,802
+bouton « ×8 » @ 548,802
+texte « Tercina » @ 75,859
+bouton « 3 em 2 casas » @ 128,916
+bouton « 6 no tempo » @ 308,916
+bouton « ↗ Subindo » [désactivé] @ 115,994
+bouton « Igual » [désactivé, sélectionné] @ 250,994
+bouton « ↘ Descendo » [désactivé] @ 393,994
+texte « Tempo inteiro em ×2 (rajada de 1/32) » @ 243,1072
+bouton « 100% » [sélectionné] @ 271,1150
+bouton « 75% » @ 379,1150
+bouton « 50% » @ 482,1150
+bouton « 25% » @ 585,1150
+texte « Chance de tocar » @ 121,1150

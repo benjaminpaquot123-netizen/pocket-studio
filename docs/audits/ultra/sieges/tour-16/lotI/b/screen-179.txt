@@ -1,0 +1,56 @@
+Écran 179 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Leviga » [coupé] @ 106,147
+icône ← [désactivé] @ 90,192
+icône → @ 311,192
+texte « batt. da 1 a 68 » @ 200,192
+texte « Disegna col dito; due tocchi rapidi cancellano un punto. “Leviga” addolcisce una linea tremolante, “Annulla” la disfa. » @ 294,291
+texte « 18,0 kHz » @ 94,365
+texte « 849 Hz » @ 97,455
+texte « 40 Hz » @ 103,546
+texte « battuta » @ 93,596
+texte « 1 » @ 145,594
+texte « 9 » @ 194,594
+texte « 17 » @ 244,594
+texte « 25 » @ 293,594
+texte « 33 » @ 340,594
+texte « 41 » @ 385,594
+texte « 49 » @ 434,594
+texte « 57 » @ 479,594
+texte « 65 » @ 527,594
+texte « parte » @ 93,627
+texte « B · Intro » @ 183,627
+texte « C · Intro 2 » @ 257,627
+texte « D · Build-up » @ 304,627
+texte « E · Drop » @ 368,627
+texte « F · Break » @ 525,627
+titre « USCITA GENERALE » @ 182,738
+bouton « ? » @ 301,738
+texte « Volume: — » @ 294,784
+icône (liste) « Capitoli » @ 453,879
+texte « Gli effetti Capitolo 11/14 · Fatto · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône (coupe) « Bravo, capitolo finito! » @ 172,978
+icône « Capitolo successivo » → @ 445,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

@@ -1,0 +1,51 @@
+Écran 190 (900x1509)
+dessin @ 450,36
+texte « Baixo » @ 405,108
+texte « Fechar » @ 822,108
+bouton « Mudo » @ 78,189
+bouton « Solo » @ 192,189
+texte « Volume » @ 409,258
+texte « +0,0 dB » @ 835,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 702,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 842,399
+curseur [état « Centro », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  O que toca » @ 234,559
+bouton (courbe) «  Curvas » @ 666,559
+texte « Efeitos » @ 59,625
+texte « Efeitos no lugar: 0 de 8 » @ 142,670
+texte « Nenhum por enquanto: adicione um efeito ou toque num clima pronto. » @ 340,704
+bouton + «   Adicionar um efeito » @ 450,760
+texte « Climas prontos » @ 102,833
+bouton « ? » @ 202,832
+bouton « Para: Baixo » [sélectionné] @ 106,902
+bouton ★ « Favoritos » @ 282,902
+bouton « Ambiência » @ 454,902
+bouton « Cor » @ 586,902
+bouton « Sujeira » @ 698,902
+bouton « Movimento » [coupé] @ 822,902
+bouton « Acid » @ 136,986
+bouton « Techno » @ 256,986
+bouton « DnB » @ 374,986
+bouton « Dubstep » @ 496,986
+bouton « House » @ 631,986
+bouton « Lo-fi » @ 747,986
+texte « Estilo: » @ 51,986
+bouton « Baixo gordo » @ 110,1070
+bouton « Growl » @ 260,1070
+bouton « Wob dubstep » @ 416,1070
+bouton « Reese DnB » @ 597,1070
+bouton « Pump EDM » @ 767,1070
+bouton « Pump » @ 78,1142
+bouton « Crocante » @ 213,1142
+bouton « Distorção » @ 367,1142
+bouton « Sem efeito » [sélectionné] @ 529,1142
+texte « O som do jeito que está: sem efeitos, macros em repouso. » @ 450,1217
+texte « Segure o dedo num clima para ouvi-lo; solte e seu som volta. » @ 302,1269
+bouton « ? » @ 240,1316
+texte « Pad XY, cima-baixo: » @ 117,1316
+bouton « Espaço » [sélectionné] @ 86,1386
+bouton « Sujeira » @ 218,1386
+bouton « Movimento » @ 370,1386
+texte « ↑ Distante » @ 450,1446

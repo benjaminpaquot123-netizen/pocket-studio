@@ -1,0 +1,68 @@
+Écran 158 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « D » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton « Basso rolling » @ 508,183
+image → @ 577,184
+image ▾ @ 0,0
+bouton « Tutti i pad » [coupé] @ 470,234
+bouton « ? » @ 135,306
+texte « ◀ » @ 202,306
+bouton « 1 » @ 283,306
+bouton « 2 » @ 364,306
+bouton « 3 » @ 445,306
+texte « Battuta » @ 78,307
+texte « ▶ » [désactivé] @ 159,387
+bouton « 4 » [sélectionné] @ 78,387
+bouton « Segui » @ 258,387
+texte « Battuta 4/4 » @ 112,455
+texte « Clap · Cancella 3 colpi qui (croci rosse) » @ 261,484
+bouton « 1 » [état « colpo, forza 90 % »] @ 70,554
+bouton [état « colpo, forza 91 % »] @ 133,554
+bouton [état « colpo, forza 92 % »] @ 197,555
+bouton [état « colpo, forza 93 % »] @ 261,555
+bouton « 2 » [état « colpo, forza 93 % »] @ 325,555
+bouton [état « colpo, forza 94 % »] @ 389,555
+bouton [état « colpo, forza 95 % »] @ 453,555
+bouton [état « colpo, forza 96 % »] @ 517,555
+bouton « 3 » [état « colpo, forza 97 % »] @ 70,633
+bouton [état « colpo, forza 98 % »] @ 133,633
+bouton [état « colpo, forza 98 % »] @ 197,634
+bouton « ×4 » [état « colpo, forza 99 %, 4 ripetizioni »] @ 261,634
+bouton « 4 » [état « vuoto »] @ 325,634
+bouton [état « colpo, forza 88 %, barrato: da togliere »] @ 389,634
+bouton [état « colpo, forza 88 %, barrato: da togliere »] @ 453,634
+bouton [état « colpo, forza 89 %, barrato: da togliere »] @ 517,634
+bouton « Colpi » [sélectionné] @ 93,719
+bouton « Rullate » @ 211,719
+bouton « Pan » @ 321,719
+bouton « Pitch » @ 423,719
+bouton « Velocity » [coupé] @ 513,719
+texte « Riempi » @ 74,803
+icône (liste) « Capitoli » @ 453,879
+texte « Le transizioni Capitolo 10/14 · Passo 2/3 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Tocca a te: nella parte “Build-up”, ultima battuta, cancella i colpi dell'ultimo battito (tocca ogni croce rossa): un battito di silenzio subito prima del Drop. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

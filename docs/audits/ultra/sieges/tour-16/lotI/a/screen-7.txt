@@ -1,0 +1,17 @@
+Écran 7 (900x1509)
+icône ← @ 60,48
+texte « Estou aprendendo » @ 253,48
+texte « Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » @ 425,117
+texte « Escolha seu estilo » @ 130,168
+bouton « Riddim 140 BPM » → [coupé] @ 450,222
+bouton « Trap 140 BPM » → @ 450,304
+bouton « Drill 142 BPM » → @ 450,418
+bouton « Phonk 130 BPM » → @ 450,532
+bouton « Boom bap 92 BPM » → @ 450,646
+bouton « Grime 140 BPM » → @ 450,760
+bouton « Jersey club 140 BPM » → @ 450,874
+bouton « Lo-fi hip-hop 84 BPM » → @ 450,988
+bouton « Reggaeton 96 BPM » → @ 450,1102
+bouton « Afrobeats 105 BPM » → @ 450,1216
+bouton « Synthwave 105 BPM » → @ 450,1330
+bouton « Pop 116 BPM » → @ 450,1444

@@ -1,0 +1,81 @@
+Écran 105 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+texte « Compasso » [coupé] @ 95,232
+bouton « ? » [coupé] @ 170,235
+texte « ◀ » [coupé] @ 237,239
+bouton « 1 » [coupé] @ 318,236
+bouton « 2 » [coupé, sélectionné] @ 399,236
+texte « ▶ » [désactivé, coupé] @ 480,239
+bouton « Seguir » [coupé] @ 583,236
+texte « Compasso 2/2 » @ 126,294
+texte « Caixa » @ 87,323
+bouton « 1 » [état « vazio »] @ 90,395
+bouton [état « vazio »] @ 192,395
+bouton [état « vazio »] @ 294,395
+bouton [état « vazio »] @ 397,395
+bouton « 2 » [état « batida, intensidade 20% »] @ 500,395
+bouton [état « vazio »] @ 603,395
+bouton [état « vazio »] @ 706,395
+bouton [état « vazio »] @ 809,395
+bouton « 3 » [état « vazio »] @ 90,476
+bouton [état « vazio »] @ 192,476
+bouton [état « vazio »] @ 294,476
+bouton [état « vazio »] @ 397,476
+bouton « 4 » [état « batida, intensidade 20% »] @ 500,476
+bouton [état « batida, intensidade 100% »] @ 603,476
+bouton [état « vazio »] @ 706,476
+bouton [état « vazio »] @ 809,476
+bouton « Batidas » [sélectionné] @ 105,562
+bouton « Rufos » @ 229,562
+bouton « Pan » @ 334,562
+bouton « Altura » @ 440,562
+bouton « Intensidade » @ 587,562
+texte « tudo » @ 175,646
+texte « 1/2 » @ 250,646
+texte « 1/4 » @ 325,646
+texte « ⇠ » @ 544,646
+texte « ⇢ » @ 619,646
+texte « Limpar » @ 706,646
+texte « Preencher » @ 89,646
+texte « Deslocamento » @ 439,646
+icône (liste) « Capítulos » @ 757,789
+texte « O kick e o rim Capítulo 3/16 · Etapa 2/2 · Pro » @ 364,789
+icône ⌄ @ 843,789
+texte « Ainda falta suavizar toques, nas casas compasso 1: 5, 13; compasso 2: 14: segure cada um e depois “Suave”. » @ 450,882
+texte « Sua vez: o rim no 2 e no 4, suave: nunca uma caixa que estala. » @ 376,939
+texte « ▸ Por quê? » @ 450,981
+bouton (doigt qui touche) «   Eu faço » @ 450,1044
+bouton ▶ «  Ouvir o exemplo » @ 232,1128
+bouton (œil) «  Mostre-me » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

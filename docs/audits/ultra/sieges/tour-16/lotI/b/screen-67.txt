@@ -1,0 +1,52 @@
+Écran 67 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « ? » @ 129,195
+icône (étincelles) «  Effetti del pad » @ 452,196
+texte « Volumi » @ 72,196
+texte « Fai scorrere un fader per il volume; tocca il nome di una traccia per i suoi effetti e le sue curve. » @ 294,250
+texte « Batteria » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 57,418
+bouton (casque) [état « disattivo »] @ 111,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0,0 » @ 84,740
+icône (étincelles) « 3 » @ 84,778
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 177,418
+bouton (casque) [état « disattivo »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0,0 » @ 204,740
+texte « Basso » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 297,418
+bouton (casque) [état « disattivo »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0,0 » @ 324,740
+icône (étincelles) « 1 » @ 324,778
+texte « Remix » @ 444,335
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 417,418
+bouton (casque) [état « disattivo »] @ 471,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,509] @ 444,589
+texte « +0,0 » @ 444,740
+icône (liste) « Capitoli » @ 453,879
+texte « Il trance gate (accordi) Capitolo 4/14 · Passo 1/3 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Ascolta gli accordi da soli. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

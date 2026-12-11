@@ -1,0 +1,49 @@
+Écran 148 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône (flèches en boucle) « Fine in loop batt. 2/8 » ▾ @ 249,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Linea del tempo » @ 120,186
+onglet « Parti » [sélectionné] @ 253,186
+icône − [désactivé, coupé] @ 306,219
+icône + [coupé] @ 438,219
+icône ⋮ [coupé] @ 510,219
+icône ▶ @ 78,282
+texte « G · Drop 2 8 batt. » @ 192,282
+icône − [désactivé] @ 306,282
+icône + @ 438,282
+icône ⋮ @ 510,282
+texte « × 1 » @ 372,282
+texte « Aggiungi: » @ 88,351
+bouton « + A · Groove » @ 141,414
+bouton « + B · Intro » @ 336,414
+bouton « + C · Intro 2 » @ 137,495
+bouton « + D · Build-up » @ 349,495
+bouton « + E · Drop » @ 128,576
+bouton « + F · Break » @ 313,576
+bouton « + G · Drop 2 » @ 139,657
+bouton « + H · Fine » @ 330,657
+bouton « + Nuova parte (copia di H · Fine) » @ 243,738
+bouton « + Nuova parte vuota » [coupé] @ 182,807
+icône (liste) « Capitoli » @ 453,879
+texte « Ordina le tue parti Capitolo 9/14 · Passo 1/2 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Ancora: Fine. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ■ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

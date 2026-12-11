@@ -1,0 +1,52 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton « Basso rolling » [coupé] @ 47,186
+bouton « Accordi Supersaw » @ 153,186
+bouton « Melodia Lead trance » ⋮ @ 331,186
+icône ♪ « Suono » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Parte: A » @ 61,249
+dessin @ 294,309
+texte « Risonanza » @ 93,309
+texte « 25% » @ 521,309
+curseur [état « 25% », à 25 %, poignée @ 171,372] @ 294,372
+dessin @ 294,435
+texte « Inviluppo del filtro » @ 131,435
+texte « 30% » @ 521,435
+curseur [état « 30% », à 30 %, poignée @ 195,498] @ 294,498
+dessin @ 294,561
+texte « Attacco » @ 80,561
+texte « 2 ms » @ 520,561
+curseur [état « 2 ms », à 5 %, poignée @ 72,624] @ 294,624
+dessin @ 294,687
+texte « Release » @ 81,687
+texte « 196 ms » @ 506,687
+curseur [état « 196 ms », à 62 %, poignée @ 353,750] @ 294,750
+dessin [coupé] @ 294,819
+texte « Spessore (detune) » [coupé] @ 142,819
+texte « 30% » [coupé] @ 512,820
+icône (liste) « Capitoli » @ 453,879
+texte « La melodia Capitolo 5/14 · Passo 3/3 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Tocca a te: in “Regola il suono della traccia” della Melodia, alza “Spessore (detune)” di almeno 15: la melodia si allarga. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

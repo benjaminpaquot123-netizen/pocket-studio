@@ -1,0 +1,80 @@
+Écran 168 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+bouton « Todos os pads » [coupé] @ 758,234
+bouton « ? » @ 170,306
+texte « ◀ » [désactivé] @ 237,306
+bouton « 1 » [sélectionné] @ 318,306
+bouton « 2 » @ 399,306
+texte « ▶ » @ 480,306
+bouton « Seguir » @ 583,306
+texte « Compasso » @ 95,307
+texte « Compasso 1/2 » @ 124,374
+texte « Rim » @ 77,403
+bouton « 1 » [état « batida, intensidade 100% »] @ 90,475
+bouton [état « vazio »] @ 192,475
+bouton [état « vazio »] @ 294,475
+bouton [état « batida, intensidade 100% »] @ 397,475
+bouton « 2 » [état « vazio »] @ 500,475
+bouton [état « vazio »] @ 603,475
+bouton [état « batida, intensidade 100% »] @ 706,475
+bouton [état « vazio »] @ 809,475
+bouton « 3 » [état « vazio »] @ 90,556
+bouton [état « vazio »] @ 192,556
+bouton [état « batida, intensidade 100% »] @ 294,556
+bouton [état « vazio »] @ 397,556
+bouton « 4 » [état « batida, intensidade 100% »] @ 500,556
+bouton [état « batida, intensidade 100% »] @ 603,556
+bouton [état « batida, intensidade 100% »] @ 706,556
+bouton [état « vazio »] @ 809,556
+bouton « Batidas » [sélectionné] @ 105,642
+bouton « Rufos » @ 229,642
+bouton « Pan » @ 334,642
+bouton « Altura » @ 440,642
+bouton « Intensidade » @ 587,642
+texte « tudo » @ 175,726
+texte « 1/2 » @ 250,726
+texte « 1/4 » @ 325,726
+texte « ⇠ » @ 544,726
+texte « ⇢ » @ 619,726
+texte « Limpar » @ 706,726
+texte « Preencher » @ 89,726
+texte « Deslocamento » @ 439,726
+texte « Congas e swing Capítulo 4/16 · Etapa 4/4 · Pro » @ 364,855
+icône (liste) « Capítulos » @ 757,855
+icône ⌄ @ 843,855
+texte « Ouça suas percussões por alguns segundos, depois as do exemplo. » @ 408,936
+texte « ▸ Por quê? » @ 450,978
+bouton ▶ «   Ouvir seu resultado » @ 450,1044
+bouton ▶ «  Ouvir o exemplo » @ 450,1128
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

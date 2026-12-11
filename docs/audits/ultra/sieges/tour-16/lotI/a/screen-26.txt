@@ -1,0 +1,74 @@
+Écran 26 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+bouton « Kick FX » @ 123,286
+bouton « Kick 2 » @ 341,286
+bouton « Caixa FX » @ 559,286
+bouton « Caixa 2 » @ 777,286
+bouton « Clap » @ 123,384
+bouton « Hi-hat FX E 30 » @ 341,384
+bouton « Hi-hat aberto D 30 » @ 559,384
+bouton « Tom grave » @ 777,384
+bouton « Tom médio D 45 » @ 123,482
+bouton « Tom agudo » @ 341,482
+bouton « Rim D 50 » @ 559,482
+bouton « Cowbell » @ 777,482
+bouton « Prato FX D 40 » @ 123,580
+bouton « Shaker E 50 » @ 341,580
+bouton « Conga » @ 559,580
+bouton « Zap » @ 777,580
+bouton « Kit: Estúdio » ▾ @ 115,674
+bouton ● «  Gravar meus pads » @ 361,674
+icône (chronomètre) «  1 » @ 553,674
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé] @ 745,674
+titre « PASSOS: KICK » @ 161,787
+bouton « ? » @ 258,787
+bouton « Todos os pads » @ 758,788
+texte « Kick » @ 80,872
+bouton « 1 » [état « vazio »] @ 90,957
+bouton [état « vazio »] @ 192,957
+bouton [état « vazio »] @ 294,957
+bouton [état « vazio »] @ 397,957
+bouton « 2 » [état « vazio »] @ 500,957
+bouton [état « vazio »] @ 603,957
+bouton [état « vazio »] @ 706,957
+bouton [état « vazio »] @ 809,957
+bouton « 3 » [coupé, état « vazio »] @ 90,1031
+bouton [coupé, état « vazio »] @ 192,1031
+bouton [coupé, état « vazio »] @ 294,1031
+bouton [coupé, état « vazio »] @ 397,1031
+bouton « 4 » [coupé, état « vazio »] @ 500,1031
+bouton [coupé, état « vazio »] @ 603,1031
+bouton [coupé, état « vazio »] @ 706,1031
+bouton [coupé, état « vazio »] @ 809,1031
+icône (liste) « Capítulos » @ 757,1110
+texte « O tempo e a tonalidade Capítulo 1/16 · Etapa 3/3 · Pro » @ 364,1110
+icône ⌃ @ 843,1110
+image (œil) @ 51,1209
+texte « Parar » @ 833,1209
+texte « Pronto. Vou deixar como estava… » @ 432,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

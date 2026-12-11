@@ -1,0 +1,59 @@
+Écran 191 (900x1509)
+— au-dessus : dialogue —
+image (rond coché) @ 336,48
+texte « Parabéns, deu certo! » @ 471,48
+— dessous —
+dessin @ 450,36
+texte « Baixo » @ 405,108
+texte « Fechar » @ 822,108
+bouton « Mudo » @ 78,189
+bouton « Solo » @ 192,189
+texte « Volume » @ 409,258
+texte « +0,0 dB » @ 835,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 702,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 842,399
+curseur [état « Centro », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  O que toca » @ 234,559
+bouton (courbe) «  Curvas » @ 666,559
+texte « Efeitos » @ 59,625
+texte « Efeitos no lugar: 1 de 8 » @ 140,670
+icône ⏻ @ 624,727
+icône ⌃ [désactivé] @ 696,727
+icône ⌄ [désactivé] @ 768,727
+icône ✕ @ 840,727
+bouton « 1. Pump » @ 306,727
+bouton + «   Adicionar um efeito » @ 450,805
+texte « Climas prontos » @ 102,890
+bouton « ? » @ 202,889
+bouton « Para: Baixo » [sélectionné] @ 106,959
+bouton ★ « Favoritos » @ 282,959
+bouton « Ambiência » @ 454,959
+bouton « Cor » @ 586,959
+bouton « Sujeira » @ 698,959
+bouton « Movimento » [coupé] @ 822,959
+bouton « Acid » @ 136,1043
+bouton « Techno » @ 256,1043
+bouton « DnB » @ 374,1043
+bouton « Dubstep » @ 496,1043
+bouton « House » @ 631,1043
+bouton « Lo-fi » @ 747,1043
+texte « Estilo: » @ 51,1043
+bouton « Baixo gordo » @ 110,1127
+bouton « Growl » @ 260,1127
+bouton « Wob dubstep » @ 416,1127
+bouton « Reese DnB » @ 597,1127
+bouton « Pump EDM » @ 767,1127
+bouton « Pump » [sélectionné] @ 78,1199
+bouton « Crocante » @ 213,1199
+bouton « Distorção » @ 367,1199
+bouton « Sem efeito » @ 529,1199
+texte « O som abaixa a cada kick e depois volta: o efeito “house” que respira. » @ 414,1283
+icône ☆ @ 840,1283
+texte « Segure o dedo num clima para ouvi-lo; solte e seu som volta. » @ 302,1344
+texte « Pad XY, cima-baixo: » @ 117,1391
+bouton « ? » @ 240,1391
+bouton « Espaço » [sélectionné] @ 86,1461
+bouton « Sujeira » @ 218,1461
+bouton « Movimento » @ 370,1461

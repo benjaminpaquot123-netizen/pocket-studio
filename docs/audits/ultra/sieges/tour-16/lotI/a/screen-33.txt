@@ -1,0 +1,78 @@
+Écran 33 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+bouton « Todos os pads » [coupé] @ 758,234
+texte « Hi-hat · Faltam 16 casas pontilhadas aqui » @ 270,306
+bouton « 1 » [état « vazia, pontilhada: toque »] @ 90,391
+bouton [état « vazia, pontilhada: toque »] @ 192,391
+bouton [état « vazia, pontilhada: toque »] @ 294,391
+bouton [état « vazia, pontilhada: toque »] @ 397,391
+bouton « 2 » [état « vazia, pontilhada: toque »] @ 500,391
+bouton [état « vazia, pontilhada: toque »] @ 603,391
+bouton [état « vazia, pontilhada: toque »] @ 706,391
+bouton [état « vazia, pontilhada: toque »] @ 809,391
+bouton « 3 » [état « vazia, pontilhada: toque »] @ 90,472
+bouton [état « vazia, pontilhada: toque »] @ 192,472
+bouton [état « vazia, pontilhada: toque »] @ 294,472
+bouton [état « vazia, pontilhada: toque »] @ 397,472
+bouton « 4 » [état « vazia, pontilhada: toque »] @ 500,472
+bouton [état « vazia, pontilhada: toque »] @ 603,472
+bouton [état « vazia, pontilhada: toque »] @ 706,472
+bouton [état « vazia, pontilhada: toque »] @ 809,472
+bouton « Batidas » [sélectionné] @ 105,558
+bouton « Rufos » @ 229,558
+bouton « Pan » @ 334,558
+bouton « Altura » @ 440,558
+bouton « Intensidade » @ 587,558
+texte « Preencher » @ 89,642
+texte « tudo » @ 175,642
+texte « 1/2 » @ 250,642
+texte « 1/4 » @ 325,642
+texte « Deslocamento » @ 439,642
+texte « ⇠ » [désactivé] @ 544,642
+texte « ⇢ » [désactivé] @ 619,642
+texte « Limpar » [désactivé] @ 706,642
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 450,717
+bouton « 1 compasso » [coupé, sélectionné] @ 221,771
+bouton « 2 » [coupé] @ 352,771
+bouton « 3 » [coupé] @ 433,771
+bouton « 4 » [coupé] @ 514,771
+icône (liste) « Capítulos » @ 757,822
+texte « Primeiro o shaker Capítulo 2/16 · Etapa 2/2 · Pro » @ 364,822
+icône ⌄ @ 843,822
+texte « Sua vez: o shaker em semicolcheias (“Preencher tudo”); as batidas dos tempos são mais fortes. » @ 450,921
+texte « ▸ Por quê? » @ 450,981
+bouton (doigt qui touche) «   Eu faço » @ 450,1044
+bouton ▶ «  Ouvir o exemplo » @ 232,1128
+bouton (œil) «  Mostre-me » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

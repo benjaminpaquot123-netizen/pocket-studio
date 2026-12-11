@@ -1,0 +1,69 @@
+Écran 47 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+titre « PASSOS: HI-HAT » @ 172,270
+bouton « ? » @ 280,270
+bouton « Todos os pads » @ 758,271
+texte « Hi-hat » @ 90,355
+bouton « 1 » [état « batida, intensidade 5% »] @ 90,440
+bouton [état « batida, intensidade 20% »] @ 192,440
+bouton [état « batida, intensidade 100% »] @ 294,440
+bouton [état « batida, intensidade 20% »] @ 397,440
+bouton « 2 » [état « batida, intensidade 100% »] @ 500,440
+bouton [état « batida, intensidade 100% »] @ 603,440
+bouton [état « batida, intensidade 100% »] @ 706,440
+bouton [état « batida, intensidade 100% »] @ 809,440
+bouton « 3 » [état « batida, intensidade 100% »] @ 90,521
+bouton [état « batida, intensidade 100% »] @ 192,521
+bouton [état « batida, intensidade 100% »] @ 294,521
+bouton [état « batida, intensidade 92% »] @ 397,521
+bouton « 4 » [état « batida, intensidade 100% »] @ 500,521
+bouton [état « batida, intensidade 100% »] @ 603,521
+bouton [état « batida, intensidade 100% »] @ 706,521
+bouton [état « batida, intensidade 100% »] @ 809,521
+bouton « Batidas » [sélectionné] @ 105,607
+bouton « Rufos » @ 229,607
+bouton « Pan » @ 334,607
+bouton « Altura » @ 440,607
+bouton « Intensidade » @ 587,607
+texte « Preencher » @ 89,691
+icône (liste) « Capítulos » @ 757,753
+texte « Primeiro o shaker Capítulo 2/16 · Etapa 2/2 · Pro » @ 364,753
+icône ⌄ @ 843,753
+texte « Ainda falta suavizar toques, nas casas 5, 6, 8, 9, 10, 12, 13, 14, 16: segure cada um e depois “Suave”. » @ 450,846
+texte « Sua vez: o shaker em semicolcheias (“Preencher tudo”); as batidas dos tempos são mais fortes. » @ 450,921
+texte « ▸ Por quê? » @ 450,981
+bouton (doigt qui touche) «   Eu faço » @ 450,1044
+bouton ▶ «  Ouvir o exemplo » @ 232,1128
+bouton (œil) «  Mostre-me » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

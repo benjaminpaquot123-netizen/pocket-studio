@@ -1,0 +1,40 @@
+Écran 193 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Volume obiettivo » @ 125,159
+bouton « ? » [coupé] @ 229,162
+bouton « Auto (Trance) · −8 LUFS » @ 188,228
+bouton « Club · −8 LUFS » @ 444,228
+bouton « Streaming · −14 LUFS » @ 176,309
+bouton « Apple Music · −16 LUFS » @ 187,390
+bouton « Libero » @ 398,390
+bouton « Disattivato » [sélectionné] @ 121,471
+texte « Il volume resta quello che imposti; l'uscita è solo protetta dalla distorsione. » @ 294,546
+bouton « Avanzate: master pro Soglia massima −1,0 dB · attacco e rilascio · bassi in mono · ascolto A/B · riferimento » ⌄ @ 294,636
+bouton « Effetti Nessuno » ⌄ @ 294,736
+bouton « Analizzatore di spettro » [coupé] @ 182,814
+icône (liste) « Capitoli » @ 453,879
+texte « Il mastering Capitolo 13/14 · Passo 1/1 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « L'uscita generale ha un limiter integrato, sempre l'ultimo della catena (non compare nei suoi “Effetti”): impedisce al suono di superare il limite. Tocca a te: in “Uscita generale”, imposta “Volume obiettivo” su “Club”: il tuo brano suona forte come in un club. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

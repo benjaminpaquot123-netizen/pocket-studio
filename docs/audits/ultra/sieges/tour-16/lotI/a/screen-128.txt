@@ -1,0 +1,60 @@
+Écran 128 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+bouton (dossier ouvert) « Pasta » › [coupé] @ 243,247
+bouton (dossier ouvert) « .zip » › [coupé] @ 657,247
+texte « 1 compasso » @ 366,320
+texte « 2 comp. » @ 515,320
+texte « 4 comp. » @ 644,320
+texte « Capturar a música inteira: » @ 160,320
+texte « Coloque seu próprio som neste pad: um arquivo do aparelho (MP3, WAV, FLAC, M4A…) ou o microfone. » @ 450,395
+bouton « Metrônomo » @ 125,518
+bouton « Contagem » @ 298,518
+bouton « ? » @ 409,518
+bouton « Efeitos » @ 800,518
+texte « Swing » @ 77,588
+bouton « ? » @ 133,587
+texte « 0% » @ 840,587
+texte « Alvo: 20% » @ 89,634
+texte « − » [désactivé] @ 85,696
+curseur [état « 0% », à 0 %, poignée @ 135,696] @ 450,696
+texte « + » @ 814,696
+icône (liste) « Capítulos » @ 757,822
+texte « Congas e swing Capítulo 4/16 · Etapa 2/4 · Pro » @ 364,822
+icône ⌄ @ 843,822
+texte « Sua vez: swing, exatos 20%: as semicolcheias pares chegam um pouco atrasadas. Tudo na grade é o erro nº 1 que deixa um afrobeats duro. » @ 450,921
+texte « ▸ Por quê? » @ 450,981
+bouton (doigt qui touche) «   Eu faço » @ 450,1044
+bouton ▶ «  Ouvir o exemplo » @ 232,1128
+bouton (œil) «  Mostre-me » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

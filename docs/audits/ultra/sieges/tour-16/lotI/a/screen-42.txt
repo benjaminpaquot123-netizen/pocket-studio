@@ -1,0 +1,78 @@
+Écran 42 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton + «  Faixa » @ 535,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+texte « 1 » [coupé, état « batida, intensidade 5% »] @ 90,231
+dessin « Hi-hat, Passo 2 » [coupé, état « batida, intensidade 20% »] @ 192,231
+dessin « Hi-hat, Passo 3 » [coupé, état « batida, intensidade 100% »] @ 294,231
+dessin « Hi-hat, Passo 4 » [coupé, état « batida, intensidade 100% »] @ 397,231
+texte « 2 » [coupé, état « batida, intensidade 100% »] @ 500,231
+dessin « Hi-hat, Passo 6 » [coupé, état « batida, intensidade 100% »] @ 603,231
+dessin « Hi-hat, Passo 7 » [coupé, état « batida, intensidade 100% »] @ 706,231
+dessin « Hi-hat, Passo 8 » [coupé, état « batida, intensidade 100% »] @ 809,231
+texte « 3 » [état « batida, intensidade 100% »] @ 90,283
+dessin « Hi-hat, Passo 10 » [état « batida, intensidade 100% »] @ 192,283
+dessin « Hi-hat, Passo 11 » [état « batida, intensidade 100% »] @ 294,283
+dessin « Hi-hat, Passo 12 » [état « batida, intensidade 92% »] @ 397,283
+texte « 4 » [état « batida, intensidade 100% »] @ 500,283
+dessin « Hi-hat, Passo 14 » [état « batida, intensidade 100% »] @ 603,283
+dessin « Hi-hat, Passo 15 » [état « batida, intensidade 100% »] @ 706,283
+dessin « Hi-hat, Passo 16 » [état « batida, intensidade 100% »] @ 809,283
+bouton « Batidas » @ 105,369
+bouton « Rufos » @ 229,369
+bouton « Pan » @ 334,369
+bouton « Altura » @ 440,369
+bouton « Intensidade » [sélectionné] @ 587,369
+texte « tudo » @ 175,453
+texte « 1/2 » @ 250,453
+texte « 1/4 » @ 325,453
+texte « ⇠ » @ 544,453
+texte « ⇢ » @ 619,453
+texte « Limpar » @ 706,453
+texte « Preencher » @ 89,453
+texte « Deslocamento » @ 439,453
+texte « Intensidade da batida 12 » @ 425,516
+texte « 92% » @ 833,516
+curseur [état « 92% », à 91 %, poignée @ 784,567] @ 450,567
+texte « Deslocamento da batida 12 » @ 417,618
+texte « +0 ms » @ 825,618
+curseur [état « +0 ms », à 50 %, poignée @ 450,669] @ 450,669
+icône (liste) « Capítulos » @ 757,753
+texte « Primeiro o shaker Capítulo 2/16 · Etapa 2/2 · Pro » @ 364,753
+icône ⌄ @ 843,753
+texte « Ainda falta suavizar toques, nas casas 4, 5, 6, 8, 9, 10, 12, 13, 14, 16: segure cada um e depois “Suave”. » @ 450,846
+texte « Sua vez: o shaker em semicolcheias (“Preencher tudo”); as batidas dos tempos são mais fortes. » @ 450,921
+texte « ▸ Por quê? » @ 450,981
+bouton (doigt qui touche) «   Eu faço » @ 450,1044
+bouton ▶ «  Ouvir o exemplo » @ 232,1128
+bouton (œil) «  Mostre-me » @ 667,1128
+icône ← «  Anterior » @ 97,1209
+icône « Próximo  » → @ 801,1209
+icône ↶ « Desfazer » @ 118,1293
+icône ↷ « Refazer » [désactivé] @ 272,1293
+bouton ▶ « a música » @ 426,1293
+texte « 105 Andamento » @ 591,1293
+icône (trois points reliés) « Compartilhar » @ 768,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

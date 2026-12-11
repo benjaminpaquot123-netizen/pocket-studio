@@ -1,0 +1,6 @@
+Écran 206 (588x1278)
+texte « Preparo il tuo brano… » @ 223,517
+texte « Creazione del suono in WAV, qualità studio. » @ 250,580
+texte «   100% » @ 517,622
+texte « Poi scegli l'app per inviarlo. » @ 163,662
+bouton « Annulla » @ 476,748

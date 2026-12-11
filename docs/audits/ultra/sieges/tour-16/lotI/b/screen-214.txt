@@ -1,0 +1,44 @@
+Écran 214 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Il brano intero » [coupé, sélectionné] @ 137,152
+bouton « La parte in loop » [coupé] @ 345,152
+texte « Tutte le parti di Struttura, in ordine. » @ 200,197
+texte « Formato » @ 83,245
+bouton « ? » @ 146,244
+bouton « M4A · per condividere » [sélectionné] @ 179,314
+bouton « WAV · qualità massima » @ 184,395
+texte « Circa dieci volte più leggero, si legge su tutti i dispositivi: per condividere. » @ 294,470
+texte « Volume obiettivo » @ 125,531
+bouton « ? » @ 229,530
+bouton « Streaming · −14 LUFS » @ 176,594
+bouton « Club · −8 LUFS » [sélectionné] @ 419,594
+bouton « Auto (Trance) · −8 LUFS » @ 188,675
+bouton « Disattivato » @ 423,675
+texte « Forte, come in un club (−8 LUFS), misurato sul passaggio più forte. Il tuo stile suona già così forte: qui Club e Auto puntano allo stesso volume. » @ 294,757
+texte « Fade out » [coupé] @ 85,820
+icône (liste) « Capitoli » @ 453,879
+texte « Esporta il tuo brano Capitolo 14/14 · Passo 2/2 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Tocca a te: esporta il tuo brano e condividilo. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

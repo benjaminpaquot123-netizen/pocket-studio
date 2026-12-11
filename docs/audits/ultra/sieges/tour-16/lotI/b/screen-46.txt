@@ -1,0 +1,64 @@
+Écran 46 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « A » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » [sélectionné] @ 81,183
+onglet « Voce Microfono » @ 236,183
+onglet « Remix Separa » @ 384,183
+bouton + «  Traccia » [coupé] @ 510,183
+image → @ 577,184
+image ▾ @ 0,0
+bouton « Tutti i pad » [coupé] @ 470,234
+texte « Piatto » @ 88,306
+bouton « 1 » [état « vuoto »] @ 70,389
+bouton [état « vuoto »] @ 133,389
+bouton [état « colpo, forza 100 % »] @ 197,390
+bouton [état « vuoto »] @ 261,390
+bouton « 2 » [état « vuoto »] @ 325,390
+bouton [état « vuoto »] @ 389,390
+bouton [état « colpo, forza 100 % »] @ 453,390
+bouton [état « vuoto »] @ 517,390
+bouton « 3 » [état « vuoto »] @ 70,468
+bouton [état « vuoto »] @ 133,468
+bouton [état « colpo, forza 100 % »] @ 197,469
+bouton [état « vuoto »] @ 261,469
+bouton « 4 » [état « vuoto »] @ 325,469
+bouton [état « vuoto »] @ 389,469
+bouton [état « colpo, forza 100 % »] @ 453,469
+bouton [état « vuoto »] @ 517,469
+bouton « Colpi » [sélectionné] @ 93,554
+bouton « Rullate » @ 211,554
+bouton « Pan » @ 321,554
+bouton « Pitch » @ 423,554
+bouton « Velocity » [coupé] @ 513,554
+texte « tutto » @ 145,638
+texte « 1/2 » @ 221,638
+texte « 1/4 » @ 296,638
+texte « Riempi » @ 74,638
+texte « ⇠ » @ 211,710
+texte « ⇢ » @ 286,710
+texte « Cancella » @ 382,710
+texte « Spostamento » @ 111,710
+texte « Tocca una casella per aggiungere un colpo, fai scorrere il dito per dipingerne diversi. Pressione lunga su un colpo: forza e rullate (×2 a ×8). » @ 294,794
+icône (liste) « Capitoli » @ 453,879
+texte « La batteria Capitolo 2/14 · Passo 6/8 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône (rond coché) « Riuscito Passo successivo » → @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

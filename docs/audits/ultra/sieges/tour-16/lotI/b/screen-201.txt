@@ -1,0 +1,27 @@
+Écran 201 (588x1278)
+dessin @ 294,36
+texte « Pronto a condividere? » @ 203,93
+icône ✕ @ 522,114
+bouton « ↓ Più in basso » @ 124,138
+champ « Nome » contenu « Il mio brano » @ 294,223
+icône ✕ @ 522,230
+texte « 8 passaggi · 7 parti diverse » @ 239,320
+texte « 3:57 » @ 66,330
+bouton ▶ «  Ascolta » @ 466,369
+texte « Volume: −8,0, forte, come la musica da club » @ 196,377
+texte « dettagli » @ 271,426
+bouton « ? » @ 340,425
+interrupteur « Il brano mantiene il suo nome “Il mio progetto 1”. » [non coché] @ 294,501
+bouton « Streaming » @ 282,591
+bouton « Club » [sélectionné] @ 416,591
+texte « Volume obiettivo » @ 113,591
+bouton « Auto (stile) » @ 111,672
+bouton « Disattivato » @ 281,672
+bouton « ? » @ 391,672
+texte (rond coché) « Tutto pronto: nessun solo dimenticato, nessuna traccia muta. » @ 294,756
+bouton (clap de cinéma) «   Video per i social · 30 s » @ 294,840
+bouton « M4A · per condividere » [sélectionné] @ 167,939
+bouton « WAV · qualità massima » @ 172,1020
+bouton (trois points reliés) «   Condividi » @ 294,1116
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 272,1227
+bouton « ? » @ 536,1227

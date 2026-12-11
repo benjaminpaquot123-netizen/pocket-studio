@@ -1,0 +1,44 @@
+Écran 177 (588x1278)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 138  BPM » @ 73,114
+icône « Build-up batt. 25/136 » ▾ @ 233,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « 1 punto per battuta » [sélectionné] @ 173,176
+bouton « 1 punto per battito (¼ di battuta) » @ 240,257
+texte « Un valore per battuta su tutto il brano (136 battute); scivola da un punto all'altro. » @ 294,329
+bouton (pinceau) « Disegna » [sélectionné] @ 132,401
+bouton (courbe) « Linea » @ 284,401
+bouton (carré en pointillé) « Zona » @ 421,401
+texte « Leviga » @ 106,479
+icône (loupe −) @ 204,479
+icône (loupe +) @ 304,479
+texte « ×2 » @ 254,479
+icône ← [désactivé] @ 90,557
+icône → @ 311,557
+texte « batt. da 1 a 68 » @ 200,557
+texte « Disegna col dito; due tocchi rapidi cancellano un punto. “Leviga” addolcisce una linea tremolante, “Annulla” la disfa. » @ 294,656
+texte « 18,0 kHz » @ 94,730
+texte « 849 Hz » @ 97,819
+icône (liste) « Capitoli » @ 453,879
+texte « Gli effetti Capitolo 11/14 · Passo 2/2 · 2/2 · Pro » @ 216,879
+icône ⌃ @ 531,879
+icône « Tocca a te: automatizza il “Cutoff” della traccia “Accordi” sul Build-up: “Automatizza un parametro”, “Accordi”, “Filtro (sweep)”, “Brano”, e disegna una curva che sale fino alla fine. Leggi » ⌃ @ 294,978
+icône ↶ « Annulla » @ 72,1062
+icône ↷ « Ripristina » [désactivé] @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 138 Tempo » @ 402,1062
+icône (trois points reliés) « Condividi » @ 516,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

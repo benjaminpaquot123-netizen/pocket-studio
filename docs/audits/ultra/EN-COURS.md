@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 10:35 : paquet 15 ENTRÉ (CI 1134 verte sur 060a17f8b ; juge 166 ; 121 captures périmées, avertissement) : TUTO-7, GUIDE-1, TEXTES-IT-PL-TR. Suivant : paquet 16 (ACCUEIL-ASSISTANT-1, ACID-REMIX-1, RESTES-1), puis paquet 17.
 - 2026-12-11 10:31 : RESTES-4 fini c5e5c54ef (DIALOG-09, DIALOG-113 faits ; I18n.AREAS « restes4 » ; garde transverse verte) → paquet 17. Plus aucune équipe au travail : file vide hors défauts v29 (go de Benjamin attendu).
 - 2026-12-11 10:25 : COQUILLE-7 fini 230523a22 (SEA-39, restes a et b faits ; SONS-68 déjà fait) → paquet 17. File presque vide (restes déjà faits dans des lots finis ; défauts v29 en attente du go de Benjamin) : pas de nouvelle ouverture. BenStudio Test v30 en compilation (eq/bentest-v30 = v29 659118b87 + Usage::Game et fréquence d'origine, go de Benjamin).
 - 2026-12-11 09:55 : RESTES-3 fini c479191c7 (SEA-52, DIALOG-61, SONS-85, DIALOG-108, SONS-35, DIALOG-19 faits ; SONS-54 déjà fait ; DIALOG-09 bloqué Help.kt:94 + LearnLayer.kt) → paquet 17. Ouvert : RESTES-4 (session_014RxrDL9uAj6qMz6XPYifma, eq/lot-restes-4 depuis c479191c7) : DIALOG-09 reste, DIALOG-113, SEA-12 reste, SONS-37 reste, LP-71, TUTOB-34 pluriels ar/pl, SEA-55 reste. Au travail : COQUILLE-7, RESTES-4. Paquet 15 CI sur 060a17f8.
@@ -363,21 +364,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-11 · paquet 9 : CI 1132 rouge (Quick checks (seconds)) ; juge 166 (avant 166) ; captures non lues
-  - tête : 8c6d29af · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1132 : Quick checks (seconds) : rouge
-  - CI 1132 : Engine tests (sanitizers) : sauté
-  - CI 1132 : Unit tests (shard ${{ matrix.shard }}/6) : sauté
-  - CI 1132 : Sound benches (song, ${{ matrix.styles }}) : sauté
-  - CI 1132 : Emulator smoke test : sauté
-  - CI 1132 : Sound benches (live listening, real projects, soak) : sauté
-  - CI 1132 : Engine tests (Linux) : sauté
-  - CI 1132 : Build, unit tests, screenshots : sauté
-  - CI 1132 : Separation tests (Linux) : sauté
-  - CI 1132 : Release APK (unsigned) : sauté
-  - CI 1132 : Publish APK : sauté
+- 2026-12-11 · paquet 9 : CI 1134 verte ; juge 166 (avant 166) ; captures 121 périmées
+  - tête : 060a17f8 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures non lues (travail « Build, unit tests, screenshots »)
+  - captures 121 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

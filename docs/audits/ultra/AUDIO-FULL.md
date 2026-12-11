@@ -18,7 +18,7 @@ Rapport « Moteur seul » 0.22.31 afa5792, Xiaomi 2611FPNFAG, Android 17. Mon hy
 9. Prochaine astuce, côté code (petit lot) : un essai de plus avec « MMAP obligatoire » (plus de repli silencieux, donc l'erreur du système remonte dans le rapport), un essai en 24 bits (le format matériel lu est i24), et la lecture des lignes de journal AAudio de l'appli pendant l'essai.
 10. Le casque filaire est écarté (interdit par le téléphone) ; une sortie USB reste une piste sérieuse (autorisée).
 
-## Essais ajoutés pour la v32 (2026-12-11, codés, pas encore joués sur le téléphone)
+## Essais ajoutés pour la v32 (2026-12-11 ; joués depuis : résultat dans « Résultat de la vraie v32 » plus bas)
 
 Le rapport « Moteur seul » garde ses 3 morceaux et sa section « Sortie audio ». Trois ajouts :
 
@@ -40,7 +40,47 @@ Non vérifié ici : la partie native ne tourne que sur Android (aucun test autom
 - Chiffres du second passage : 0 coupure ; latence 83,8 / 86,2 / 83,8 ms ; charge moyenne 45,8 / 39,0 / 51,6 % ; pire bloc 87,0 / 76,6 / 113,7 % (techno / acid techno / pop). Le morceau pop dépasse une fois son bloc sans coupure audible : le tampon de 2 blocs l'absorbe.
 - Voie rapide accessible ou non : toujours inconnu. Il faut un passage avec la vraie v32 (le rapport doit afficher 0.22.32 et le tableau à 9 colonnes).
 
-## Pour Benjamin, en 5 lignes (écrit avant la mesure ; les lignes 1 et 3 sont démenties par le résultat ci-dessus)
+## Résultat de la vraie v32 (rapport du 2026-12-11 17:20, haut-parleur) : le téléphone refuse le chemin direct à notre appli, par son nom
+
+Version vérifiée dans le rapport : 0.22.32, commit `4048211ee` (la tête `eq/bentest-v32` qui contient ce lot). Les 13 essais sont là. Le rapport lui-même reste hors du dépôt.
+
+Sortie principale : demandé AAudio exclusif, faible latence, 48000, float, stéréo ; obtenu AAudio partagé, MMAP non, paquet 192, tampon 384, matériel en i24. Règles lues : haut-parleur = 2 (autorisé), réglages système `aaudio.mmap_policy` = 2 et exclusif = 2.
+
+Les 5 nouveaux essais :
+
+| Essai | Demandé | Obtenu | Code système |
+|---|---|---|---|
+| `i24-auto-media` | exclusif, i24, fréquence au choix du téléphone, MMAP au choix | partagé, MMAP non, faible latence, paquet 192, 48000, i24 | 0 (OK) |
+| `i24-48000-media` | exclusif, i24, 48000, MMAP au choix | partagé, MMAP non, faible latence, paquet 192, 48000, i24 | 0 (OK) |
+| `mmap-obligatoire-float-48000` | exclusif, float, 48000, MMAP obligatoire | refusé, aucune sortie ouverte | -881 (ErrorNoService) |
+| `mmap-obligatoire-i24-auto` | exclusif, i24, fréquence au choix, MMAP obligatoire | refusé, aucune sortie ouverte | -881 (ErrorNoService) |
+| `mmap-obligatoire-partage` | partagé, float, fréquence au choix, MMAP obligatoire | refusé, aucune sortie ouverte | -881 (ErrorNoService) |
+
+Les 8 anciens essais : tous partagé, MMAP non, code 0. Aucun des 13 n'obtient le MMAP. Le format du matériel (i24) n'y change rien : la piste « format » est écartée.
+
+Ce que dit le journal du téléphone, à chaque ouverture (même suite de lignes pour les 13 essais) :
+
+- `build, global mmap policy is 0` puis `build, system mmap policy is 2` : le téléphone, lui, autorise le MMAP ;
+- `mmap mode denied for clientName :<notre appli>` : sa bibliothèque audio le refuse à notre appli, désignée par son nom ;
+- `build, final mmap policy is 1` : résultat, « jamais de MMAP » pour nous ;
+- `open() flags changed from 0x00000104 to 0x00000004` puis `got Legacy, … perf = LL, burst = 192` : repli sur le chemin normal, version rapide (`AUDIO_OUTPUT_FLAG_FAST successful`).
+- Essais « MMAP obligatoire » : `global mmap policy is 3`, la même ligne `mmap mode denied`, puis `returns -881 = AAUDIO_ERROR_NO_SERVICE` : le repli étant interdit, il ne reste rien à ouvrir.
+
+Cette ligne `mmap mode denied for clientName` n'existe pas dans l'Android d'origine (`AudioStreamBuilder.cpp` d'AOSP) : c'est un ajout du constructeur. Une recherche sur ce texte ne trouve aucune page publique ; la liste des applis admises n'est donc pas connue. Le journal montre aussi que le téléphone cherche des listes d'applis dans `/odm/etc/audio/` (fichiers du constructeur, non modifiables sans débridage).
+
+**Verdict : la voie rapide (MMAP, donc exclusif) n'est pas accessible sur ce téléphone, par aucun réglage de l'appli.** Le refus vise le nom de l'appli et tombe avant le choix de la sortie, du format, du partage ou des effets. Il vaut donc très probablement aussi pour un casque filaire, l'USB et le Bluetooth (non mesuré : rien n'était branché). Ce qui pourrait le lever est hors de notre portée : une mise à jour du constructeur, ou notre appli ajoutée à sa liste.
+
+Prochaine marche recommandée, chiffrée :
+
+- Retard mesuré : 82,9 à 87,1 ms selon le morceau. Le téléphone annonce lui-même 61 ms pour sa partie (mélangeur de 960 échantillons = 20 ms, plus le haut-parleur). Notre part : tampon 384 = 8 ms, paquet 192 = 4 ms.
+- Objectif 70 ms : hors d'atteinte sur le haut-parleur. Le seul levier restant, notre tampon, vaut 8 ms ; le réduire d'un paquet (384 vers 192) gagnerait 4 ms au mieux, soit environ 79 à 83 ms.
+- Ce gain n'est pas recommandé aujourd'hui : charge moyenne 38 à 56 %, pire bloc à 72 à 92 % (114 % vu en v31), 1 coupure sur la techno, et le tampon est déjà monté de lui-même à 576 sur la pop avant de redescendre. Moins de marge = plus de coupures.
+- Donc : (1) clore la chasse au MMAP, garder le chemin actuel (il est déjà le plus rapide permis) ; (2) travailler la charge du moteur (pire bloc sous 70 %), seule condition pour oser plus tard le tampon à 1 paquet (4 ms de moins) ; (3) essai gratuit à la prochaine occasion : rejouer « Moteur seul » avec un casque filaire ou USB, pour confirmer que le refus est le même et lire le retard de cette sortie (souvent 10 à 20 ms de moins que le haut-parleur, non mesuré ici).
+- À corriger dans le rapport (petit) : la ligne « Cause » dit encore « le téléphone autorise le MMAP mais ne l'a pas donné avec nos réglages » ; elle devrait dire « le téléphone le refuse à cette appli ».
+
+Sources de cette section : le rapport v32 (hors dépôt) ; [AAudio and MMAP, AOSP](https://source.android.com/docs/core/audio/aaudio) ; [AudioStreamBuilder.cpp, AOSP](https://android.googlesource.com/platform/frameworks/av/+/master/media/libaaudio/src/core/AudioStreamBuilder.cpp).
+
+## Pour Benjamin, en 5 lignes (écrit avant la mesure ; les lignes 1 et 3 sont démenties : voir « Résultat de la vraie v32 »)
 
 1. Le son passe par le chemin « normal » du téléphone au lieu du chemin « direct », et c'est très probablement Xiaomi qui interdit le chemin direct sur le haut-parleur : aucune appli ne peut forcer ça.
 2. Les réglages essayés dans la v30 ne pouvaient rien changer : ils ne comptent pas dans cette décision du téléphone.

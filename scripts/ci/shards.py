@@ -56,6 +56,7 @@ KNOWN_SKIPS_DATE = "2026-12-01"
 # subclass that does not keep it); a skip that is not an assumption (@Ignore) is counted per class.
 KNOWN_IGNORED = {
     "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,   # Robolectric: a text field in a Dialog never idles
+    "com.pocketstudio.model.tuto.Preuves1AcidKeyNamesTest": 1,   # 2026-12-11 PREUVES-1: SONS-01 proof, acidcore.json:128 vs AcidScreen.kt:87
 }
 KNOWN_SKIPS = {
     "com.pocketstudio.app.remix.CutF20bThumbTest": 3,  # 2026-12-08 lot F20-B: seat (drive) + 2 tests, assumeTrue off -Phuman.dir
@@ -148,6 +149,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.coquille.Coquille5FoldSettingsTest": 1,  # 2026-12-11 lot COQUILLE-5: seat (drive) skips outside a seat run
     "com.pocketstudio.app.human.PunchPlaceTest": 1,  # 2026-12-04 lot L01: bench seat, assumeTrue(-Phuman.dir)
     "com.pocketstudio.app.human.Zone3DialogDiagTest": 1,
+    "com.pocketstudio.model.tuto.Preuves1AcidKeyNamesTest": 1,   # 2026-12-11 PREUVES-1: SONS-01 proof, acidcore.json:128 vs AcidScreen.kt:87
     "com.pocketstudio.app.human.Zone3JourneysTest": 1,
     "com.pocketstudio.app.human.Zone3Round2Test": 1,
     "com.pocketstudio.app.library.Tour10CoquilleLevelTest": 1,  # 2026-12-01 correctif P5: tour 10 seat, assumeTrue(-Phuman.dir), measured 1

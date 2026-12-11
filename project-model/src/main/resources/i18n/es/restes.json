@@ -64,5 +64,6 @@
   "%d passages": "%d pasajes",
   "1 partie différente": "1 parte distinta",
   "%d parties différentes": "%d partes distintas",
-  "« Partager » renomme « %s » en « %s ».": "“Compartir” cambia el nombre de “%s” a “%s”."
+  "« Partager » renomme « %s » en « %s ».": "“Compartir” cambia el nombre de “%s” a “%s”.",
+  "Fermer le panneau": "Cerrar panel"
 }

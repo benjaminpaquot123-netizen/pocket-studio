@@ -2002,6 +2002,8 @@ object StarterWizard {
     fun planFor(style: Style, lines: Set<Role>, parts: Set<Part>, acid: Boolean): ScenePlan =
         scenePlan(lines, parts, acid, style.melody.signature, style.form, style.drop, style.breakWith, acidInBreak = acidBreaks(style), bridge = style.form.sung)
             .let { if (style.riser && (lines.isNotEmpty() || parts.isNotEmpty() || acid)) it.copy(riser = true) else it }
+            // EPA-03: the acid techno's 303 comes into its Intro (the second half, over the kick), heard within the first 40 seconds.
+            .let { if (style.id == "acid_techno" && it.acid.isNotEmpty() && 0 in it.lines[Role.Kick].orEmpty()) it.copy(acid = it.acid + 0) else it }
             // The counter answers the lead or the chords: with neither, it would make its own chord stabs, longer than the song's loop.
             .let { if (style.melody.counter != null && (Part.Lead in parts || Part.Pad in parts)) it.copy(counter = true) else it }
             .let { plan -> plan.copy(variants = SongShape.shape(shaped(style), plan).scenes.drop(plan.count)) }

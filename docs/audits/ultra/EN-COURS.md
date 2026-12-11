@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 05 h 00 : paquet 11b ENTRÉ (CI 1127 verte sur 391dc908d ; juge 166 ; captures 56 périmées comme avant) : RESTES-PADLIVE, ECOUTE-ACID-2, BANC-INST-6 archivés (coûts 6,33 $, 3,24 $, 4,60 $). Suivant : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5).
 - 2026-12-11 04 h 53 : RYTHME-3 fini 226e8d33 (paquet 14) : SONS-18, TUTOB-34 faits ; SONS-79 déjà fait ; DIALOG-58 bloqué (TutoKind.kt:890, drill.json:427) → TUTO-7 ; reste mineur RhythmScreen.kt:1146. TUTO-7 ouvert (session_014RxrDKMLixgSjVYKFx56bu, eq/lot-tuto-7 depuis b40fabf9a) : DIALOG-58, CMA-71, CMA-52, SONS-38 (tuto), TUTOB-32 ; couloir TUTO. Paquet 15 = TUTO-7.
 - 2026-12-11 04 h 36 : MORCEAU-7 fini b2d9110c (paquet 14) : SEA-07, SEA-12 faits ; SEA-13 déjà fait ; DIALOG-35 bloqué (RhythmViewModel.kt:3758-3793, AppRoot.kt:5045) → COQUILLE-5 ; restes SEA-12 hors liste : SongVersionsSheet.kt:57,102, GuideViewModel.kt:541, SongChords.kt:255. COQUILLE-5 ouvert (session_014RxrDNBsJM6dj59qLLLyet, eq/lot-coquille-5 depuis 8a1fedc4c) : SEA-04, SEA-19, SEA-52, DIALOG-35, restes SONS-32 et DIALOG-103 ; AppRoot.kt, RhythmViewModel.kt. Paquets : 12 = MOTEUR-1, BARRE-4, BARRE-5 ; 13 = BIBLIO-2, SYNTH-6, MIXEUR-1 ; 14 = MORCEAU-7, RYTHME-3, COQUILLE-5.
 - 2026-12-11 04 h 08 : MIXEUR-1 fini 0814614c1 (paquet 13) : SEA-56, DIALOG-111 faits ; DIALOG-06, SONS-17, SONS-54 (Mix) déjà faits ; bloqués : CMA-62 (64 pas, Automation.kt:312 et Engine.h:348), CMA-71 et CMA-52 (tuto, TutoPanel.kt), SONS-54 côté SessionScreen.kt. RYTHME-3 ouvert (session_014RxrDL4E7YAKJCnkUAZqjx, eq/lot-rythme-3 depuis 34b06ab6b) : DIALOG-58, SONS-18, SONS-79, TUTOB-34 ; RhythmScreen.kt.
@@ -337,8 +338,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-11 · paquet 9 : CI 1126 verte ; juge 166 (avant 166) ; captures 56 périmées
-  - tête : bf098fb3 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-11 · paquet 9 : CI 1127 verte ; juge 166 (avant 166) ; captures 56 périmées
+  - tête : 391dc908 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
   - captures 56 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

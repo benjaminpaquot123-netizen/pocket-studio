@@ -64,5 +64,6 @@
   "%d passages": "%d passages",
   "1 partie différente": "1 ander deel",
   "%d parties différentes": "%d verschillende delen",
-  "« Partager » renomme « %s » en « %s ».": "‘Delen’ hernoemt ‘%s’ naar ‘%s’."
+  "« Partager » renomme « %s » en « %s ».": "‘Delen’ hernoemt ‘%s’ naar ‘%s’.",
+  "Fermer le panneau": "Paneel sluiten"
 }

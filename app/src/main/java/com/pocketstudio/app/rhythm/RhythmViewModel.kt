@@ -5875,7 +5875,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 }.toMap()
             }
             val pcm = withContext(Dispatchers.Default) { com.pocketstudio.app.audio.PadBounce.render(spans, clips, sounds, start, end, bpm) } ?: return@audioJob
-            val name = "Pads live"
+            val name = com.pocketstudio.model.DefaultNames.PADS_LIVE
             val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
             padSamples.register(prepared)
             val add: (Project) -> Project = { q ->

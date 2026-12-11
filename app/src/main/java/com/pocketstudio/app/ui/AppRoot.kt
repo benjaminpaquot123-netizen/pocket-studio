@@ -1478,7 +1478,7 @@ fun AppRoot() {
         if (tab == AppTab.Live && t != AppTab.Live) { rhythmVm.leaveLiveEndingTake(); liveFromPadLive = false }
         if (t == AppTab.Outils && tab != AppTab.Outils) plusFrom = if (tab == AppTab.Live) liveFrom else tab
         // SONS-32: the screen the synth was opened from (a track of the bar, its sound settings), for its Back.
-        if (t == AppTab.Synthe && tab != AppTab.Synthe) synthFrom = tab
+        if (t == AppTab.Synthe && tab != AppTab.Synthe) synthFrom = tab.takeIf { it != AppTab.Outils && it != AppTab.Live }
         tab = t
     }
     LaunchedEffect(tab) { if (tab != AppTab.Synthe) synthFrom = null }
@@ -2033,7 +2033,7 @@ fun AppRoot() {
     // Round 2, n° 25: « Réglages du son » of a track's menu, asked (each touch rings the settings once more).
     var soundSettingsAsked by remember { mutableIntStateOf(0) }
     // DIALOG-103: the sound's settings asked from the track's menu keep the whole page, until the synth is left.
-    var settingsTakeTheBar by remember { mutableStateOf(false) }
+    var settingsTakeTheBar by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(tab) { if (tab != AppTab.Synthe) settingsTakeTheBar = false }
     // DIALOG-82: read while the chips are built, so a sound kept under a new name shows it at once.
     val keptFavorites by rhythmVm.favorites.collectAsStateWithLifecycle()

@@ -106,5 +106,9 @@ class Coquille5NewEmptyPartTest {
         vm.newSongPart(copy = false)
         assertNewEmptyPart(vm, before, "playing")
         assertTrue("the song plays on", vm.transport.value.playing && vm.sessionUi.value.songIndex >= 0)
+        // Review: « Suivre » (no switch in Simple mode) comes back once ▶ stops.
+        vm.togglePlay()
+        assertFalse(vm.transport.value.playing)
+        assertTrue("« Suivre » is on again after ■", vm.followSong.value)
     }
 }

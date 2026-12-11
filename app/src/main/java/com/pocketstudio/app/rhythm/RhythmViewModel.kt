@@ -3509,7 +3509,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** While the song plays: the screens follow the part playing (true) or stay on the scene picked (false). */
     val followSong: StateFlow<Boolean> = _followSong.asStateFlow()
 
+    /** DIALOG-35: « Suivre » turned off by a new empty part, on again when ▶ stops (Simple mode has no switch for it). */
+    private var followOffForNewPart = false
+
     fun setFollowSong(follow: Boolean) {
+        followOffForNewPart = false
         _followSong.value = follow
         // Following again: the screens jump to what plays now.
         val heard = heardScene
@@ -3783,7 +3787,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             .switchScene(target).insertSongPart(place, target)
             .let { r -> if (name != null) r.renameScene(target, name) else r }
             .switchScene(q.scene)
-        val songOn = songPlaying()
+        val songOn = !copy && songPlaying()
         if (!_transport.value.playing || !NativeEngine.isAvailable || songOn) {
             if (!_transport.value.playing || !NativeEngine.isAvailable) _sessionUi.value = SessionUi()
             session.edit { made(it).switchScene(target) }
@@ -3793,6 +3797,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (songOn && following && _followSong.value) {
                 followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
                 _followSong.value = false
+                followOffForNewPart = true
             }
             followEditedScene(target)
             syncEngine()
@@ -10156,7 +10161,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         auditionStartedPlay = false
         // A few lines a minute at most: what ▶ found, for a bug report saying « ▶ does nothing ».
         AppLog.add(if (_transport.value.playing) "■ (arrêt)" else "▶ (moteur ${if (NativeEngine.isNative) "natif, pas ${NativeEngine.currentStep()}" else if (NativeEngine.isAvailable) "de test" else "absent"})")
-        if (_transport.value.playing) toggleTransport(songStep = aloneSongStep()) else startPlaying(null)
+        if (_transport.value.playing) {
+            toggleTransport(songStep = aloneSongStep())
+            if (followOffForNewPart && !_transport.value.playing) { followOffForNewPart = false; _followSong.value = true }
+        } else startPlaying(null)
     }
 
     /** ▶ from where it starts: the song from its part ([playFromNow]), else the scene on its own; [countInBars] null: the switch. */

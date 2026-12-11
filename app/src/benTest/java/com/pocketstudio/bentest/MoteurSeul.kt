@@ -104,6 +104,11 @@ object MoteurSeul {
         /** The audio mode obtained ([modeDe]), null when the engine cannot say. */
         fun modeAudio(): String? = null
         /**
+         * AUDIO-FULL: what the app asked of the output and what the phone gave, one `key=value` per line
+         * ([sortieAudio] reads it). Slow (it tries other settings): never on the main thread. Null when unknown.
+         */
+        fun diagnosticAudio(): String? = null
+        /**
          * MS28-05: the kick meter (lane 0 alone, over its hits): its linear peak since the last call (then zeroed), the
          * cumulative sum of squares and frame count. Null when the engine cannot say.
          */
@@ -397,7 +402,13 @@ object MoteurSeul {
      * MS-01: the head of the shared report (« Générer le rapport »): one verdict line per song of the last pass, then
      * its table. Null when [tsv] holds no line.
      */
-    fun markdown(tsv: String): String? {
+    /** AUDIO-FULL: where a pass leaves the engine's audio diagnostic, next to its lines. */
+    fun audioDe(rapport: File) = File(rapport.parentFile, "audio.txt")
+
+    /** AUDIO-FULL: the « Sortie audio » section of the report, from the engine's `key=value` diagnostic. */
+    fun sortieAudio(diagnostic: String): String? = null
+
+    fun markdown(tsv: String, audio: String? = null): String? {
         val lignes = tsv.lines().filter { it.isNotBlank() && !it.startsWith("#") }
         val lus = lignes.mapNotNull { l -> Resultat.de(l)?.let { Triple(l.substringBefore("\t"), it.first, it.second) } }
         if (lus.isEmpty()) return null

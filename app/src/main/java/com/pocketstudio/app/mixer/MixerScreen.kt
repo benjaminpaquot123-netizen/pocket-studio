@@ -740,11 +740,31 @@ internal fun ExportCard(
         SectionLabel(tr("Autres fichiers"), color = Neon.Acid)
         // Lot F36, SEA-86: the notes as MIDI in plain sight at the top, never at the bottom of « Avancé », folded.
         // Chantier 2 (G3): a line that makes the file and opens Android's share menu: the shared link row.
+        // Lot MIXEUR-1, SEA-56: the MIDI file's confirmation (or its failure) right under the line touched, not under
+        // the « Créer le fichier » button far below.
+        var midiAsked by rememberSaveable { mutableStateOf(false) }
         if (!export.running) {
             com.pocketstudio.ui.LinkRow(
                 if (hasSong) tr("Créer le fichier MIDI des notes (tout le morceau)") else tr("Créer le fichier MIDI des notes"),
-                onClick = actions.exportMidi, modifier = Modifier.testTag("export_midi"), icon = Icons.Filled.Piano,
+                onClick = { midiAsked = true; actions.exportMidi() }, modifier = Modifier.testTag("export_midi"), icon = Icons.Filled.Piano,
             )
+            if (midiAsked) {
+                // The row touched can sit at the screen's bottom edge: its answer is brought into view.
+                val midiSeen = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+                val midiFile = export.files.singleOrNull()?.takeIf { it.extension == "mid" }
+                androidx.compose.runtime.LaunchedEffect(midiFile, export.error) {
+                    if (midiFile != null || export.error != null) { kotlinx.coroutines.delay(60); midiSeen.bringIntoView() }
+                }
+                Column(Modifier.bringIntoViewRequester(midiSeen), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    // A failed export says so first (an older success must not hide it).
+                    export.error?.let { Text(it, color = Neon.RedText, style = MaterialTheme.typography.bodySmall) }
+                        ?: if (midiFile != null) {
+                            exportSavedLines(export).forEach {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Acid, modifier = Modifier.testTag("export_midi_done"))
+                            }
+                        } else Unit
+                }
+            }
         }
         // The plain choices first: what, in which format, how it ends. The rest under « Avancé ».
         Text(tr("Quoi"), style = MaterialTheme.typography.bodyMedium)
@@ -907,7 +927,7 @@ internal fun ExportCard(
             }
             else -> {
                 Button(
-                    onClick = actions.export,
+                    onClick = { midiAsked = false; actions.export() },
                     enabled = export.what != ExportWhat.Song || hasSong,
                     modifier = Modifier.fillMaxWidth().testTag("export"),
                     colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Color.Black),
@@ -929,7 +949,7 @@ internal fun ExportCard(
         val resultInView = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         val filesAtOpen = androidx.compose.runtime.remember { export.files }
         androidx.compose.runtime.LaunchedEffect(export.files) {
-            if (export.files.isNotEmpty() && export.files != filesAtOpen) { kotlinx.coroutines.delay(60); resultInView.bringIntoView(); title.reveal() }
+            if (export.files.isNotEmpty() && export.files != filesAtOpen && !midiAsked) { kotlinx.coroutines.delay(60); resultInView.bringIntoView(); title.reveal() }
         }
         if (export.files.isNotEmpty()) Column(Modifier.bringIntoViewRequester(resultInView).testTag("export_result"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // Audit ultra round 2 (n° 10): where the file is, in every report (a WAV said « Prêt : » alone).
@@ -947,7 +967,7 @@ internal fun ExportCard(
                 }
             }
         }
-        export.error?.let { Text(it, color = Neon.RedText, style = MaterialTheme.typography.bodySmall) }
+        if (!midiAsked || export.running) export.error?.let { Text(it, color = Neon.RedText, style = MaterialTheme.typography.bodySmall) }
         // Audit ultra round 3 (n° 11, seat A d 45): every file made so far, to find and send again.
         if (!export.running) com.pocketstudio.app.export.MyExportsButton("export_my_exports")
     }

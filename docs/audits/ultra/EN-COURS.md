@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 06:50 : paquet 13 entré (CI 1129 verte sur d1a6f7144 : BIBLIO-2, SYNTH-6, MIXEUR-1) ; sessions archivées.
 - 2026-12-11 06:45 : ACID-REMIX-1 fini 11c3ff3cc (DIALOG-55, CMA-27 faits ; DIALOG-73, SONS-01, LP-63, LP-64 déjà faits ; CMA-27 remplace F040) → paquet 16. RESTES-1 ouvert (eq/lot-restes-1 : CMA-97 LivePadsCard.kt/ScreenHelp.kt, DIALOG-126b DrumArrangement.kt, TUTOA-45 SongGuide.kt/SoundGlossary.kt).
 - 2026-12-11 : ACCUEIL-ASSISTANT-1 fini 0e2b6d3c0 (DIALOG-43, DIALOG-124, DIALOG-126 noms, LP-78 effets faits ; SEA-75/76/77, DIALOG-118 déjà faits ; bloqués : DIALOG-126b DrumArrangement.kt:170, LP-78 kick 909 StyleRecipes.kt:769, DIALOG-113 nouvelle clé 14 langues + SoundLibraryViewModel.kt) → paquet 16. TRI-COULOIRS-2 ouvert (lecteur-trieur, docs seulement ; eq/lot-tri-couloirs-2).
 - 2026-12-11 : TEXTES-IT-PL-TR fini ae62025eb (13 faits ou déjà faits ; bloqués : SONS-85 TopBar.kt:565 clé « Partager » partagée avec le tuto, DIALOG-108 pl/tuto*.json + plurals.json, SONS-68 clé française RhythmScreen.kt:1309) → paquet 15 avec TUTO-7 et GUIDE-1. ACID-REMIX-1 ouvert (F16, F21 ; eq/lot-acid-remix-1).
@@ -348,10 +349,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-11 · paquet 9 : CI 1128 verte ; juge 166 (avant 166) ; captures 64 périmées
-  - tête : 09fab8ce · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-11 · paquet 9 : CI 1129 verte ; juge 166 (avant 166) ; captures 77 périmées
+  - tête : d1a6f714 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 64 périmées (travail « Build, unit tests, screenshots »)
+  - captures 77 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

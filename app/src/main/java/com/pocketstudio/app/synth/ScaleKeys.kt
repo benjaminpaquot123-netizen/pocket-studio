@@ -131,7 +131,7 @@ private fun ScaleKeys(
         notes.forEachIndexed { i, note ->
             ScaleKey(
                 // Spelt as the key writes it (Mi♭ mineur: Sol♭, not Fa♯), as the chord pads name their chords.
-                note = note, name = key.noteName(note, english), degree = i + 1, isRoot = i == 0 || i == notes.lastIndex,
+                note = note, name = key.noteName(note, english), octave = com.pocketstudio.model.NoteNames.octave(note, english), degree = i + 1, isRoot = i == 0 || i == notes.lastIndex,
                 onNoteOn = onNoteOn, onNoteOff = onNoteOff, modifier = Modifier.weight(1f).fillMaxHeight().testTag("${keyTag}_$note"),
             )
         }
@@ -142,6 +142,8 @@ private fun ScaleKeys(
 private fun ScaleKey(
     note: Int,
     name: String,
+    /** SYNTH-6 (SONS-28): the octave as the selector counts it (« Octave 3 » plays « Do 3 » in Do Ré Mi). */
+    octave: Int,
     degree: Int,
     isRoot: Boolean,
     onNoteOn: (Int, Float) -> Unit,
@@ -159,7 +161,7 @@ private fun ScaleKey(
             .clip(shape)
             .background(Brush.verticalGradient(0f to lerp(face, Color.Black, 0.05f), 0.9f to face, 1f to lerp(face, Color.Black, 0.2f)))
             .border(1.dp, Color.Black.copy(alpha = 0.22f), shape)
-            .playable("$name ${note / 12 - 1}", start = { onNoteOn(note, 0.8f) }, stop = { onNoteOff(note) })
+            .playable("$name $octave", start = { onNoteOn(note, 0.8f) }, stop = { onNoteOff(note) })
             .pointerInput(note) {
                 detectTapGestures(onPress = { at ->
                     down = true

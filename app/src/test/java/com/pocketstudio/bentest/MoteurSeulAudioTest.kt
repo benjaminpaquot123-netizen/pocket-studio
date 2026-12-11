@@ -183,4 +183,65 @@ class MoteurSeulAudioTest {
         }
         assertFalse(MoteurSeul.audioDe(rapport).exists())
     }
+
+    // v32: each trial says asked / obtained / system code, a mandatory-MMAP trial surfaces the system's own
+    // error, a 24-bit trial is listed, and the app's audio log lines of the trials are in the report.
+    private val force = "probe.mmap-obligatoire-float-48000=0,failed,none,0,0,none,none,-889,ErrorUnavailable,exclusive,float,48000,obligatoire"
+    private val i24 = "probe.i24-auto-media=1,exclusive,lowlatency,96,48000,i24,i24,0,OK,exclusive,i24,auto,auto"
+
+    @Test
+    fun aMandatoryMmapTrialShowsTheSystemErrorCode() {
+        val s = MoteurSeul.sortieAudio(avec("policy.2=2", force))!!
+        assertTrue(s, s.contains("| Réglage | MMAP | Mode | Basse latence | Bloc | Fréquence | Demandé | Format obtenu | Code système |"))
+        assertTrue(s, s.contains("| mmap-obligatoire-float-48000 | refusé | - | - | - | - | exclusif, float, 48000 Hz, MMAP obligatoire | - | -889 (ErrorUnavailable) |"))
+        assertTrue(s, s.contains("MMAP obligatoire : le système refuse « mmap-obligatoire-float-48000 », code -889 (ErrorUnavailable)."))
+        assertTrue(s, s.contains("Aucun essai n'obtient le MMAP."))
+    }
+
+    @Test
+    fun aTwentyFourBitTrialThatObtainsMmapExclusiveIsNamed() {
+        val s = MoteurSeul.sortieAudio(avec("policy.2=2", force, i24))!!
+        assertTrue(s, s.contains("| i24-auto-media | oui | exclusif | oui | 96 | 48000 | exclusif, i24, fréquence du téléphone, MMAP au choix | i24 (matériel i24) | 0 (OK) |"))
+        assertTrue(s, s.contains("Essais qui obtiennent MMAP exclusif : i24-auto-media."))
+        assertFalse(s, s.contains("Aucun essai n'obtient le MMAP."))
+    }
+
+    @Test
+    fun aMandatoryMmapTrialThatOpensSaysSo() {
+        val s = MoteurSeul.sortieAudio(avec("probe.mmap-obligatoire-partage=1,shared,lowlatency,96,48000,float,i24,0,OK,shared,float,auto,obligatoire"))!!
+        assertTrue(s, s.contains("MMAP obligatoire : le système accepte « mmap-obligatoire-partage » (partagé), code 0 (OK)."))
+        assertTrue(s, s.contains("Essais qui obtiennent le MMAP sans l'exclusif : mmap-obligatoire-partage."))
+    }
+
+    @Test
+    fun theAudioLogOfTheTrialsIsInTheReport() {
+        val s = MoteurSeul.sortieAudio(avec("log.count=2", "log.1=12-11 14:22:01.123 E AAudio: open() = -889", "log.2=12-11 14:22:01.200 W AudioStreamInternal: a=b"))!!
+        assertTrue(s, s.contains("Journal audio de l'appli pendant les essais (2 lignes) :"))
+        assertTrue(s, s.contains("12-11 14:22:01.123 E AAudio: open() = -889"))
+        assertTrue(s, s.contains("12-11 14:22:01.200 W AudioStreamInternal: a=b"))
+        assertFalse(s, s.contains("log.1="))
+        val vide = MoteurSeul.sortieAudio(avec("log.count=0"))!!
+        assertTrue(vide, vide.contains("Journal audio de l'appli pendant les essais : aucune ligne."))
+        assertFalse(MoteurSeul.sortieAudio(base)!!.contains("Journal audio"))
+    }
+
+    @Test
+    fun theAudioLogKeepsOnlyAudioLinesAndTheLastTwoHundred() {
+        val lignes = (1..300).map { "12-11 14:22:01.$it  10  11 W AAudioStreamBuilder: line $it" } +
+            listOf("12-11 14:22:02.000  10  11 I Choreographer: skipped frames", "", "12-11 14:22:03.000  10  11 E OboeAudio: last")
+        val j = MoteurSeul.journalAudio(lignes.asSequence())
+        assertEquals(200, j.size)
+        assertEquals("log.count=200", MoteurSeul.lignesJournal(j).first())
+        assertTrue(j.last().endsWith("OboeAudio: last"))
+        assertTrue(j.none { it.contains("Choreographer") })
+        assertTrue(j.first().endsWith("line 102"))
+        assertEquals("log.200=" + j.last(), MoteurSeul.lignesJournal(j).last())
+    }
+
+    @Test
+    fun aMandatoryMmapTrialTheAppCouldNotForceDoesNotBlameTheSystem() {
+        val s = MoteurSeul.sortieAudio(avec("probe.mmap-obligatoire-partage=0,failed,none,0,0,none,none,0,MMAP obligatoire indisponible,shared,float,auto,obligatoire"))!!
+        assertTrue(s, s.contains("MMAP obligatoire : l'appli ne peut pas imposer le MMAP sur ce téléphone pour « mmap-obligatoire-partage » (essai non joué)."))
+        assertFalse(s, s.contains("le système refuse « mmap-obligatoire-partage »"))
+    }
 }

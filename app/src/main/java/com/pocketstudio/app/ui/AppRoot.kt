@@ -930,21 +930,26 @@ fun AppRoot() {
     }
     // Audit ultra round 3, n° 19: the course under way in the project open, taken up once its controller is there.
     var tutoResumeHere by remember { mutableStateOf(false) }
+    // SEA-76: a course under way taken up in its own project (from « Tuto de A à Z » or the home's resume card).
+    val resumeTutoIn: (String, com.pocketstudio.model.tuto.TutoProgress) -> Unit = { id, progress ->
+        val facile = progress.level == com.pocketstudio.model.tuto.TutoLevel.Facile
+        com.pocketstudio.app.tuto.PrefsTutoStore(context).save(id, progress.copy(active = true))
+        SettingsStore.update(context) { it.copy(simpleMode = facile) }
+        // REV-199 review: the course's level is that project's own mode (written by its id: no race with `follow`).
+        com.pocketstudio.app.settings.ProjectModes.set(context, id, facile)
+        showProjects = false
+        projectsNewOnly = false
+        tab = AppTab.Rythme
+        tabAsked = true
+        if (id == rhythmVm.projectId) tutoResumeHere = true else { rhythmVm.stop(); openProject(id) }
+    }
     // « Tuto de A à Z »: an empty project whose tutorial starts at once (its level sets the Mode simple or not).
     val startTuto: (String, com.pocketstudio.model.tuto.TutoLevel) -> Unit = start@{ style, level ->
         // Audit ultra round 3, n° 19 (seat E b): that course already under way in a project: taken up there, said.
         val tutoStore = com.pocketstudio.app.tuto.PrefsTutoStore(context)
         com.pocketstudio.app.tuto.TutoResume.pick(projectsVm.state.value.projects, tutoStore::load, style, level)?.let { (id, progress) ->
-            tutoStore.save(id, progress.copy(active = true))
-            SettingsStore.update(context) { it.copy(simpleMode = level == com.pocketstudio.model.tuto.TutoLevel.Facile) }
-            // REV-199 review: the level chosen here is that project's own mode (written by its id: no race with `follow`).
-            com.pocketstudio.app.settings.ProjectModes.set(context, id, level == com.pocketstudio.model.tuto.TutoLevel.Facile)
+            resumeTutoIn(id, progress)
             Toast.makeText(context, tr("Ton tuto reprend là où tu l'avais laissé."), Toast.LENGTH_LONG).show()
-            showProjects = false
-            projectsNewOnly = false
-            tab = AppTab.Rythme
-            tabAsked = true
-            if (id == rhythmVm.projectId) tutoResumeHere = true else { rhythmVm.stop(); openProject(id) }
             return@start
         }
         // TUTOA-61: another course under way stays where it is; the song that holds it is said as this one starts.
@@ -1733,6 +1738,8 @@ fun AppRoot() {
                 key.startsWith("audio:") -> key.removePrefix("audio:").toIntOrNull()?.let(rhythmVm::removeAudioTrack)
             }
         },
+        // Lot COQUILLE-3, DIALOG-69: « Renommer » in a Simple track's sheet names the track for real.
+        rename = { key, name -> key.removePrefix("inst:").toIntOrNull()?.let { rhythmVm.renameTrack(it, name) } },
     )
     val learn = com.pocketstudio.app.learn.LocalLearn.current
     // G5: « Mon premier morceau » (the old Missions): its first cards, in the Guide. Audit final: on a new song,
@@ -1823,6 +1830,12 @@ fun AppRoot() {
             learn = {
                 launch.choose()
                 modeAsk = START_TUTO
+            },
+            // SEA-76: « Reprendre le tuto · Chapitre N/M » takes the course up in its own project (gone: « J'apprends »).
+            resumeTuto = { id ->
+                val progress = com.pocketstudio.app.tuto.PrefsTutoStore(context).load(id)
+                launch.choose()
+                if (progress == null) modeAsk = START_TUTO else resumeTutoIn(id, progress)
             },
         ),
     ) }

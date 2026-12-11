@@ -52,13 +52,25 @@ class MoteurSeulTest {
         assertEquals(listOf("techno", "acid_techno", "pop"), MoteurSeulMorceaux.NOMS)
     }
 
+    /**
+     * MS29-01: the songs play the app's own sounds (a default sound named by its sha, or a built-in kit voice), the
+     * same ones reference.tsv lists; never a made-up stand-in.
+     */
     @Test
-    fun theSoundsMadeOnThePhoneAreTheLinuxOnes() {
+    fun ms29_01_theSongsPlayTheAppsRealSounds() {
         val sha = reference.filter { it[0] == "sound" }.associate { it[1] to it[2] }
         val sons = MoteurSeulMorceaux.NOMS.flatMap { MoteurSeul.morceau(it) }.filterIsInstance<MoteurSeul.Ligne.Son>()
-            .associateBy { "syn_${it.graine}_${it.images}" }
-        assertEquals(sha.keys, sons.keys)
-        for ((cle, s) in sons) assertEquals(cle, sha[cle], MoteurSeulSons.sha256(MoteurSeulSons.synth(s.graine, s.images, s.canaux)))
+        assertEquals(sha.keys, sons.map { it.fichier }.toSet())
+        assertTrue(sons.none { it.fichier.startsWith("syn_") })
+        val gradle = File("build.gradle.kts").readText()
+        val defauts = gradle.substringAfter("// default-sounds:begin").substringBefore("// default-sounds:end")
+            .lines().mapNotNull { Regex("""([0-9a-f]{64})""").find(it)?.value }
+        for (s in sons) when (s.genre) {
+            "flac" -> assertEquals(s.fichier, 1, defauts.count { it.startsWith(s.cle) })
+            "kit" -> assertTrue(s.fichier, s.cle.toInt() in 0..15)
+            else -> error("unknown sound ${s.fichier}")
+        }
+        for (s in sons) assertTrue(s.fichier, s.images > 0 && s.canaux in 1..2)
     }
 
     /** A made-up engine and clock: [attendre] moves the clock, the engine counts what it gets. */
@@ -220,6 +232,29 @@ class MoteurSeulTest {
         compose.setContent { MoteurSeulEcran(e) {} }
         compose.onNodeWithTag("moteur_seul_versions").assertTextContains("v25 → v26", substring = true)
         compose.onNodeWithTag("moteur_seul_techno_0").performScrollTo().assertTextContains("0 → ", substring = true)
+    }
+
+    @Test
+    fun ms29_06_theHeaderNamesEachColumnOfTheLinesWithNoDuplicate() {
+        val r = MoteurSeul.Resultat("techno", 10, 0, 0.1f, 0.05f, 0.5f, false, null, null, 40.0, long = true, total = 12, mode = "exclusif")
+        val noms = MoteurSeul.Resultat.ENTETE.removePrefix("# ").split("\t")
+        assertEquals(r.ligne("2026-12-10 10:00", "v").split("\t").size, noms.size)
+        assertEquals(noms.size, noms.toSet().size)
+        // A report started by an older version keeps its lines but gets the header of today's columns.
+        val rapport = tmp.root.resolve("ancien.tsv")
+        rapport.writeText("# date\tversion\tsong\nancienne\tligne\n")
+        passer(Faux(), rapport, "v29", secondes = 2)
+        val lignes = rapport.readLines()
+        assertEquals(MoteurSeul.Resultat.ENTETE, lignes[0])
+        assertEquals("ancienne\tligne", lignes[1])
+        assertEquals(1, lignes.count { it.startsWith("#") })
+    }
+
+    @Test
+    fun ms29_04_theReportSaysTheAppVersionName() {
+        assertEquals("0.9.129 abc1234", MoteurSeul.version("0.9.129", "abc1234def"))
+        assertEquals("0.9.129", MoteurSeul.version("0.9.129", ""))
+        assertEquals("?", MoteurSeul.version(null, ""))
     }
 
     @Test

@@ -5,6 +5,7 @@ REPRISE 2026-12-07 (Benjamin : « Reprise total »). 2026-12-08 10 h 05 : paquet
 Audit de reprise (2026-12-06 soir) : `docs/audits/ultra/AUDIT-REPRISE-2026-12-06.md`. À lire avant d'ouvrir L31-CI : L31-CI élargi (test de vitesse moteur, shards), pré-vol « textes » dans chaque fiche, lot AppRoot tôt, fichiers chauds regroupés en vague 2, pas de vague 3 hors textes.
 Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèle ». Avant d'ouvrir : L31-CI élargi seul, puis un lot de tri qui redécoupe FILE-PRIORITE.md en dix couloirs de fichiers (section 8 de l'audit) ; mettre « dix » dans CLAUDE.md à la place de « trois ».
 
+- 2026-12-11 01 h 20 : paquet 9 (COQUILLE-3, COQUILLE-4, BANC-INST-5, ACCUEIL-1, ECOUTE-V29) entré (CI 1124 verte, 52 captures périmées). Prochaine étape : paquet 10 (PADLIVE-1, ACID-ASSIST-1, TUTO-NUANCE) remonté sur l'intégration, pré-vol puis CI ; paquet 11 (RESTES-PADLIVE, ECOUTE-POP-ACID, BANC-INST-6) ensuite.
 - 2026-12-10 21 h 55 : paquet 8 entré (CI 1121 verte). Prochaine étape : paquet 9 (COQUILLE-4 + BANC-INST-5), pré-vol puis CI ; ECOUTE-V29 corrige les sons de Moteur seul.
 - 2026-12-10 08 h 25 : rapport Moteur seul reçu ; ouverts : tri Moteur seul et lot SON-1 (V26-10 d'abord mesuré). Prochaine étape : leurs « fini », puis lot suivant de la file.
 - 2026-12-10 08 h 10 : BenStudio Test v27 envoyée (bd0b74782, eq/bentest-v27, 100 scénarios au robot). Prochaine étape : attendre le rapport v27 de Benjamin, puis le chantier du kick.

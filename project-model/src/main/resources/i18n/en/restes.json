@@ -64,5 +64,6 @@
   "%d passages": "%d passages",
   "1 partie différente": "1 different part",
   "%d parties différentes": "%d different parts",
-  "« Partager » renomme « %s » en « %s ».": "“Share” renames “%s” to “%s”."
+  "« Partager » renomme « %s » en « %s ».": "“Share” renames “%s” to “%s”.",
+  "Fermer le panneau": "Close panel"
 }

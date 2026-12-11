@@ -412,10 +412,6 @@ object MoteurSeul {
         return d.lastIndex
     }
 
-    /**
-     * MS-01: the head of the shared report (« Générer le rapport »): one verdict line per song of the last pass, then
-     * its table. Null when [tsv] holds no line.
-     */
     private val AUDIO = Regex("audio|oboe|mmap", RegexOption.IGNORE_CASE)
 
     /** v32: the audio lines of the app's own log, the last [max] of them. */
@@ -515,7 +511,8 @@ object MoteurSeul {
                 appendLine()
                 for ((nom, e) in essais.filter { complet(it.second) && it.second[12] == "obligatoire" }) {
                     appendLine(
-                        if (e[0] == "1") "MMAP obligatoire : le système accepte « $nom » (${partage(e[1])}), code ${code(e)}."
+                        if (e[1] == "failed" && e[7] == "0") "MMAP obligatoire : l'appli ne peut pas imposer le MMAP sur ce téléphone pour « $nom » (essai non joué)."
+                        else if (e[0] == "1") "MMAP obligatoire : le système accepte « $nom » (${partage(e[1])}), code ${code(e)}."
                         else "MMAP obligatoire : le système refuse « $nom », code ${code(e)}.",
                     )
                 }
@@ -545,6 +542,10 @@ object MoteurSeul {
         }
     }
 
+    /**
+     * MS-01: the head of the shared report (« Générer le rapport »): one verdict line per song of the last pass, then
+     * its table. Null when [tsv] holds no line.
+     */
     fun markdown(tsv: String, audio: String? = null): String? {
         val lignes = tsv.lines().filter { it.isNotBlank() && !it.startsWith("#") }
         val lus = lignes.mapNotNull { l -> Resultat.de(l)?.let { Triple(l.substringBefore("\t"), it.first, it.second) } }
@@ -662,9 +663,12 @@ object MoteurNatif : MoteurSeul.Moteur {
     private fun journalDepuis(debut: String): List<String> = runCatching {
         val p = ProcessBuilder("logcat", "-d", "-v", "threadtime", "--pid=" + android.os.Process.myPid(), "-T", debut)
             .redirectErrorStream(true).start()
+        // A stalled logcat must not hold the pass: killed after 3 s, the read then ends.
+        val garde = java.util.Timer(true).apply { schedule(object : java.util.TimerTask() { override fun run() { p.destroyForcibly() } }, 3000) }
         try {
             p.inputStream.bufferedReader().useLines { MoteurSeul.journalAudio(it) }
         } finally {
+            garde.cancel()
             p.destroy()
         }
     }.getOrDefault(emptyList())

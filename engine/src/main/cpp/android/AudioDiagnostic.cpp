@@ -10,6 +10,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <mutex>
 #include <string>
 
 namespace ps {
@@ -130,9 +131,18 @@ constexpr Probe kProbes[] = {
     {"mmap-obligatoire-partage", oboe::AudioFormat::Float, 0, oboe::Usage::Media, oboe::SharingMode::Shared, oboe::SampleRateConversionQuality::None, true},
 };
 
+void readOpened(char* text, size_t size, oboe::AudioStream* stream) {
+    std::snprintf(text, size, "%d,%s,%s,%d,%d,%s,%s,", oboe::OboeExtensions::isMMapUsed(stream) ? 1 : 0,
+                  sharingText(stream->getSharingMode()), perfText(stream->getPerformanceMode()),
+                  stream->getFramesPerBurst(), stream->getSampleRate(), formatText(stream->getFormat()),
+                  formatText(stream->getHardwareFormat()));
+}
+
 // One line per trial: mmap,sharing,perf,burst,rate,format,hw_format,code,text, then what was asked:
 // sharing,format,rate,mmap. `code` and `text` are the system's own result of the open (0, OK).
-void probe(std::string& out, const Probe& p) {
+// A mandatory-MMAP trial holds `hostLock` from the policy change to its restore: the policy is
+// process wide, and the app's own output or mic must not reopen under it (no legacy fallback).
+void probe(std::string& out, const Probe& p, std::mutex& hostLock) {
     static SilentCallback silent;
     oboe::AudioStreamBuilder builder;
     builder.setDirection(oboe::Direction::Output)
@@ -152,13 +162,19 @@ void probe(std::string& out, const Probe& p) {
                               (p.forceMmap ? "obligatoire" : "auto");
     std::shared_ptr<oboe::AudioStream> stream;
     oboe::Result result;
+    char text[128] = "";
     if (p.forceMmap) {
+        std::lock_guard<std::mutex> guard(hostLock);
         MandatoryMmap mandatory;
         if (!mandatory.active()) {
             line(out, key.c_str(), "0,failed,none,0,0,none,none,0,MMAP obligatoire indisponible" + asked);
             return;
         }
         result = builder.openStream(stream);
+        if (stream) {
+            readOpened(text, sizeof(text), stream.get());
+            stream->close();
+        }
     } else {
         result = builder.openStream(stream);
     }
@@ -167,13 +183,11 @@ void probe(std::string& out, const Probe& p) {
         line(out, key.c_str(), "0,failed,none,0,0,none,none," + code + asked);
         return;
     }
-    char text[128];
-    std::snprintf(text, sizeof(text), "%d,%s,%s,%d,%d,%s,%s,", oboe::OboeExtensions::isMMapUsed(stream.get()) ? 1 : 0,
-                  sharingText(stream->getSharingMode()), perfText(stream->getPerformanceMode()),
-                  stream->getFramesPerBurst(), stream->getSampleRate(), formatText(stream->getFormat()),
-                  formatText(stream->getHardwareFormat()));
+    if (!p.forceMmap) {
+        readOpened(text, sizeof(text), stream.get());
+        stream->close();
+    }
     line(out, key.c_str(), text + code + asked);
-    stream->close();
 }
 
 }  // namespace
@@ -228,7 +242,7 @@ std::string AudioHost::outputDiagnostic(bool withProbes) {
     // Nothing is refused when the output already holds MMAP exclusive, and a second exclusive
     // request on that endpoint could take it away from the running output: no probe then.
     if (withProbes && !holdsExclusive) {
-        for (const auto& p : kProbes) probe(out, p);
+        for (const auto& p : kProbes) probe(out, p, lock_);
     } else {
         line(out, "probes", "skipped");
     }

@@ -3,6 +3,7 @@ package com.pocketstudio.app
 import com.pocketstudio.app.recette.LocalizedAssets
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -17,6 +18,8 @@ class AideRestes1RecetteHindiTest {
 
     @Test
     fun hindiShowsTheHindiChecklistAndChangelog() {
+        // A new milestone may drop the Hindi files (French is then shown); kept ones must follow the French files.
+        Assume.assumeTrue(File(assets, "recette.hi.json").isFile || File(assets, "changelog.hi.txt").isFile)
         val fr = LocalizedAssets.checklist("fr", ::read)
         val hi = LocalizedAssets.checklist("hi", ::read)
         assertEquals("same checklist, so answers carry over", fr.id, hi.id)

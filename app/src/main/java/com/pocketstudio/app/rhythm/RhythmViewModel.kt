@@ -1617,8 +1617,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     private val tunedSynth = HashMap<Int, LinkedHashSet<com.pocketstudio.model.SynthPatch>>()
     private val tunedPlaits = HashMap<Int, LinkedHashSet<com.pocketstudio.model.PlaitsPatch>>()
-    private fun <T> HashMap<Int, LinkedHashSet<T>>.tuned(id: Int, sound: T) {
+    /** Track id → the knob its newest tuned sound came from: one drag of one knob is one tuning, not one per tick. */
+    private val tunedKnob = HashMap<Int, String>()
+    private fun <T> HashMap<Int, LinkedHashSet<T>>.tuned(id: Int, sound: T, knob: String) {
         val set = getOrPut(id) { LinkedHashSet() }
+        if (tunedKnob.put(id, knob) == knob && set.isNotEmpty()) set.remove(set.last())
         set.remove(sound)
         set.add(sound)
         while (set.size > TUNED_KEPT) set.remove(set.first())
@@ -3367,7 +3370,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPlaitsModel(model: Int) {
         editTrack { it.copy(plaits = it.plaits.copy(model = model)) }
-        if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits)
+        if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-model")
         pushPlaits()
         if (NativeEngine.isAvailable && !_transport.value.playing) {
             viewModelScope.launch {
@@ -3379,7 +3382,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPlaitsParam(param: Int, value: Float) {
         editTrack("plaits-$param-$track") { it.copy(plaits = it.plaits.with(param, value)) }
-        if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits)
+        if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-$param")
         if (NativeEngine.isAvailable) NativeEngine.setPlaitsParam(param, value.coerceIn(0f, 1f), track)
     }
 
@@ -9570,7 +9573,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun setSynthParam(index: Int, value: Float) {
         val id = track
         editTrack("synth-$index-$id", id) { it.copy(synth = it.synth.with(index, value)) }
-        if (hasTrack(id)) tunedSynth.tuned(id, project.value.track(id).synth)
+        if (hasTrack(id)) tunedSynth.tuned(id, project.value.track(id).synth, "synth-$index")
         if (NativeEngine.isAvailable) NativeEngine.setSynthParam(index, project.value.track(id).synth.get(index), id)
     }
 

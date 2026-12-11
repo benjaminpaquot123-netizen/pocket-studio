@@ -1537,10 +1537,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun keptAcidName(): String? = _favorites.value.acid.firstOrNull { it.sound.sanitized() == project.value.acid.sound.sanitized() }?.name
 
     /** A name typed for a kept sound of [names], or the next « Mon son N »; null (said) when another one has it. */
-    private fun keptNameFrom(typed: String?, names: List<String>): String? {
+    // COQUILLE-6, DIALOG-90: the clash is also offered as « Remplacer » with the typed name kept ([keptNameClash]).
+    private fun keptNameFrom(typed: String?, names: List<String>, kind: String = "", id: Int = track): String? {
         val clean = typed?.let(Favorites::cleanName) ?: return Favorites.nextName(names)
         if (clean in names) {
             _notice.value = tr("Un son gardé s'appelle déjà « %s » : choisis un autre nom.", clean)
+            if (kind.isNotEmpty()) _keptNameClash.value = KeptNameClash(kind, clean, id, null)
             return null
         }
         return clean
@@ -1551,7 +1553,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!hasTrack(id)) return
         keptSynthName(id)?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
         val f = _favorites.value
-        val named = keptNameFrom(name, f.synth.map { it.name }) ?: return
+        val named = keptNameFrom(name, f.synth.map { it.name }, "synth", id) ?: return
         addFavorite(f.synth) { f.copy(synth = f.synth + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).synth.sanitized(), keptFxOf(id))) }
         if (_favorites.value.synth.size > f.synth.size) _notice.value = keptSaid(named, keptFxOf(id) != null)
     }
@@ -1561,7 +1563,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!hasTrack(id)) return
         keptPlaitsName(id)?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
         val f = _favorites.value
-        val named = keptNameFrom(name, f.plaits.map { it.name }) ?: return
+        val named = keptNameFrom(name, f.plaits.map { it.name }, "plaits", id) ?: return
         addFavorite(f.plaits) { f.copy(plaits = f.plaits + NamedSound(named, SoundCategories.FAVORITES, project.value.track(id).plaits, keptFxOf(id))) }
         if (_favorites.value.plaits.size > f.plaits.size) _notice.value = keptSaid(named, keptFxOf(id) != null)
     }
@@ -1570,7 +1572,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun keepAcidSound(name: String? = null) {
         keptAcidName()?.let { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", it); return }
         val f = _favorites.value
-        val named = keptNameFrom(name, f.acid.map { it.name }) ?: return
+        val named = keptNameFrom(name, f.acid.map { it.name }, "acid", -1) ?: return
         addFavorite(f.acid) { f.copy(acid = f.acid + NamedSound(named, SoundCategories.FAVORITES, project.value.acid.sound)) }
         if (_favorites.value.acid.size > f.acid.size) _notice.value = keptSaid(named, false)
     }
@@ -1587,6 +1589,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (clean == old.name) return
         if (list.withIndex().any { (k, it) -> k != i && it.name == clean }) {
             _notice.value = tr("Un son gardé s'appelle déjà « %s » : choisis un autre nom.", clean)
+            _keptNameClash.value = KeptNameClash(kind, clean, -1, i)
             return
         }
         editFavorites {
@@ -1602,14 +1605,61 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     data class KeptAsk(val kind: String, val index: Int, val name: String)
     private val _keptAsk = MutableStateFlow<KeptAsk?>(null)
     val keptAsk: StateFlow<KeptAsk?> = _keptAsk.asStateFlow()
-    fun confirmKeptAsk() {}
+    fun confirmKeptAsk() {
+        val a = _keptAsk.value ?: return
+        _keptAsk.value = null
+        if (a.kind == "plaits") applyPlaitsFavorite(a.index, confirmed = true) else applySynthFavorite(a.index, confirmed = true)
+    }
+    /** Track id → its sound as the user last tuned it by hand (a kept sound asks before it goes over it). */
+    private val tunedSynth = HashMap<Int, com.pocketstudio.model.SynthPatch>()
+    private val tunedPlaits = HashMap<Int, com.pocketstudio.model.PlaitsPatch>()
+    private fun tunedUnkept(id: Int, plaits: Boolean): Boolean {
+        if (!hasTrack(id)) return false
+        val t = project.value.track(id)
+        if (t.instrument != null) return false
+        return if (plaits) tunedPlaits[id] == t.plaits && keptPlaitsName(id) == null
+        else tunedSynth[id] == t.synth && keptSynthName(id) == null
+    }
     fun dismissKeptAsk() { _keptAsk.value = null }
 
     /** COQUILLE-6, DIALOG-90: a name typed for a kept sound that another one has: « Remplacer » offered, the name kept. */
     data class KeptNameClash(val kind: String, val name: String, val track: Int, val rename: Int?)
     private val _keptNameClash = MutableStateFlow<KeptNameClash?>(null)
     val keptNameClash: StateFlow<KeptNameClash?> = _keptNameClash.asStateFlow()
-    fun resolveKeptNameClash(name: String) {}
+    fun resolveKeptNameClash(name: String) {
+        val c = _keptNameClash.value ?: return
+        _keptNameClash.value = null
+        dismissNotice()
+        val clean = Favorites.cleanName(name) ?: return
+        val f = _favorites.value
+        val list = when (c.kind) { "synth" -> f.synth; "plaits" -> f.plaits; else -> f.acid }
+        val i = c.rename
+        if (i != null) {
+            val other = list.withIndex().firstOrNull { (k, it) -> k != i && it.name == clean }?.index
+            if (other == null) { renameKept(c.kind, i, clean); return }
+            fun <T> swap(l: List<NamedSound<T>>) = l.mapIndexed { k, s -> if (k == i) s.copy(name = clean) else s }.filterIndexed { k, _ -> k != other }
+            editFavorites { when (c.kind) { "synth" -> it.copy(synth = swap(it.synth)); "plaits" -> it.copy(plaits = swap(it.plaits)); else -> it.copy(acid = swap(it.acid)) } }
+            _notice.value = tr("Son renommé : « %s ».", clean)
+            return
+        }
+        if (list.none { it.name == clean }) {
+            when (c.kind) { "synth" -> keepSynthSound(c.track, clean); "plaits" -> keepPlaitsSound(c.track, clean); else -> keepAcidSound(clean) }
+            return
+        }
+        // « Remplacer »: the kept sound of that name becomes this one (its place in the list kept).
+        val already = when (c.kind) { "synth" -> keptSynthName(c.track); "plaits" -> keptPlaitsName(c.track); else -> keptAcidName() }
+        if (already != null) { _notice.value = tr("Ce son est déjà dans tes favoris : « %s ».", already); return }
+        if (c.kind != "acid" && !hasTrack(c.track)) return
+        val fx = if (c.kind == "acid") null else keptFxOf(c.track)
+        editFavorites {
+            when (c.kind) {
+                "synth" -> it.copy(synth = it.synth.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).synth.sanitized(), fx) else s })
+                "plaits" -> it.copy(plaits = it.plaits.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.track(c.track).plaits, fx) else s })
+                else -> it.copy(acid = it.acid.map { s -> if (s.name == clean) NamedSound(clean, SoundCategories.FAVORITES, project.value.acid.sound) else s })
+            }
+        }
+        _notice.value = keptSaid(clean, fx != null)
+    }
     fun dismissKeptNameClash() { _keptNameClash.value = null }
 
     fun renameSynthFavorite(i: Int, name: String) = renameKept("synth", i, name)
@@ -1649,8 +1699,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Kept synth sound [i] on the track shown: its sound and its effects, one undo step. */
-    fun applySynthFavorite(i: Int) {
+    fun applySynthFavorite(i: Int, confirmed: Boolean = false) {
         val k = _favorites.value.synth.getOrNull(i) ?: return
+        // COQUILLE-6, DIALOG-83: the track's hand-tuned sound, not kept, is not lost without a word.
+        if (!confirmed && tunedUnkept(track, plaits = false)) { _keptAsk.value = KeptAsk("synth", i, k.name); return }
+        tunedSynth.remove(track)
         if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
         applySynthPreset(k.sound, key, k.name, say = false, hear = true)
@@ -1659,8 +1712,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Kept Plaits sound [i] on the track shown: its sound and its effects, one undo step. */
-    fun applyPlaitsFavorite(i: Int) {
+    fun applyPlaitsFavorite(i: Int, confirmed: Boolean = false) {
         val k = _favorites.value.plaits.getOrNull(i) ?: return
+        if (!confirmed && tunedUnkept(track, plaits = true)) { _keptAsk.value = KeptAsk("plaits", i, k.name); return }
+        tunedPlaits.remove(track)
         if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
         editTrack(key) { it.copy(plaits = k.sound.sanitized(), name = followingName(it.name, k.name)) }
@@ -3300,6 +3355,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPlaitsModel(model: Int) {
         editTrack { it.copy(plaits = it.plaits.copy(model = model)) }
+        if (hasTrack(track)) tunedPlaits[track] = project.value.track(track).plaits
         pushPlaits()
         if (NativeEngine.isAvailable && !_transport.value.playing) {
             viewModelScope.launch {
@@ -3311,6 +3367,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPlaitsParam(param: Int, value: Float) {
         editTrack("plaits-$param-$track") { it.copy(plaits = it.plaits.with(param, value)) }
+        if (hasTrack(track)) tunedPlaits[track] = project.value.track(track).plaits
         if (NativeEngine.isAvailable) NativeEngine.setPlaitsParam(param, value.coerceIn(0f, 1f), track)
     }
 
@@ -9501,6 +9558,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun setSynthParam(index: Int, value: Float) {
         val id = track
         editTrack("synth-$index-$id", id) { it.copy(synth = it.synth.with(index, value)) }
+        if (hasTrack(id)) tunedSynth[id] = project.value.track(id).synth
         if (NativeEngine.isAvailable) NativeEngine.setSynthParam(index, project.value.track(id).synth.get(index), id)
     }
 

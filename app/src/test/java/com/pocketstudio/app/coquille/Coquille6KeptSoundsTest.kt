@@ -114,13 +114,15 @@ class Coquille6KeptSoundsTest {
         vm.applyPlaits(vm.project.value.track(1).plaits.copy(model = 2))
         vm.savePlaitsFavorite("Plaits A")
         val a = vm.favorites.value.plaits.indexOfFirst { it.name == "Plaits A" }
-        vm.setPlaitsParam(0, 0.77f)
+        vm.setPlaitsParam(1, 0.77f)  // 1 = harmonics (0 is not a knob)
         val tuned = vm.project.value.track(1).plaits
         vm.applyPlaitsFavorite(a)
         assertEquals(tuned, vm.project.value.track(1).plaits)
         assertEquals("Plaits A", vm.keptAsk.value?.name)
         vm.confirmKeptAsk()
         assertEquals(vm.favorites.value.plaits[a].sound, vm.project.value.track(1).plaits.sanitized())
+        // applyPlaits plays a short preview 30 ms later: let it run while the silent sink is in place.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
     }
 
     @Test

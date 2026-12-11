@@ -92,6 +92,9 @@ import androidx.compose.material.icons.filled.Piano
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.Row
@@ -133,6 +136,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -252,6 +256,46 @@ internal fun NoticeDialog(
             val about = if (lengthen) Modifier.semantics(properties = { set(com.pocketstudio.ui.HelpAbout, listOf("notice_lengthen")) }) else Modifier
             Text(text, modifier = about.verticalScroll(androidx.compose.foundation.rememberScrollState()))
         },
+    )
+}
+
+/** COQUILLE-6, SEA-42 (Pro): « Projets » in the thumb's bar, drawn as its other buttons (ThumbBar's ThumbButton). */
+@Composable
+internal fun ThumbProjectsButton(onClick: () -> Unit) {
+    val description = tr("Mes projets")
+    androidx.compose.foundation.layout.Column(
+        Modifier.widthIn(min = 56.dp).heightIn(min = 48.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .semantics { contentDescription = description }
+            .padding(horizontal = 4.dp)
+            .testTag("thumb_projects"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(Icons.Filled.FolderOpen, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.size(22.dp))
+        com.pocketstudio.ui.WholeWordsText(
+            tr("Projets"), style = androidx.compose.ui.text.TextStyle(fontSize = 11.sp, lineHeight = 12.sp), color = Neon.TextSecondary,
+            maxLines = 1, minScale = 0.5f, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
+    }
+}
+
+/** COQUILLE-6, DIALOG-90: the name typed for a kept sound is taken: the same name replaces that sound, another keeps it apart. */
+@Composable
+internal fun KeptNameClashDialog(c: RhythmViewModel.KeptNameClash, resolve: (String) -> Unit, close: () -> Unit) {
+    var typed by remember(c) { mutableStateOf(c.name) }
+    val same = com.pocketstudio.model.Favorites.cleanName(typed) == c.name
+    ScaledAlertDialog(
+        onDismissRequest = close,
+        title = { Text(tr("Un son gardé s'appelle déjà « %s »", c.name)) },
+        text = { com.pocketstudio.app.sounds.KeptNameField(typed, { typed = it }, "kept_clash") },
+        confirmButton = {
+            TextButton(onClick = { resolve(typed) }, enabled = com.pocketstudio.model.Favorites.cleanName(typed) != null,
+                modifier = Modifier.testTag("kept_clash_ok")) { Text(if (same) tr("Remplacer") else tr("Garder")) }
+        },
+        dismissButton = { TextButton(onClick = close, modifier = Modifier.testTag("kept_clash_cancel")) { Text(tr("Annuler")) } },
+        modifier = Modifier.testTag("kept_clash"),
     )
 }
 
@@ -1233,7 +1277,21 @@ fun AppRoot() {
     val noticeLengthen by rhythmVm.noticeLengthen.collectAsStateWithLifecycle()
     // G3 review: a track's sheet or its layers show their notice in their own line, never a window
     // over them that blocks every touch.
-    notice?.takeIf { trackSheetKey == null && layersTrack == null }?.let { text ->
+    // COQUILLE-6, DIALOG-90: a kept sound's name already taken: « Remplacer », the typed name kept in its field.
+    val keptClash by rhythmVm.keptNameClash.collectAsStateWithLifecycle()
+    keptClash?.let { c -> KeptNameClashDialog(c, rhythmVm::resolveKeptNameClash, { rhythmVm.dismissKeptNameClash(); rhythmVm.dismissNotice() }) }
+    // COQUILLE-6, DIALOG-83: a kept sound touched over the track's own tuning, not kept: asked first.
+    val keptAsk by rhythmVm.keptAsk.collectAsStateWithLifecycle()
+    keptAsk?.let { k ->
+        ScaledAlertDialog(
+            onDismissRequest = rhythmVm::dismissKeptAsk,
+            confirmButton = { TextButton(onClick = rhythmVm::confirmKeptAsk, modifier = Modifier.testTag("kept_ask_replace")) { Text(tr("Remplacer")) } },
+            dismissButton = { TextButton(onClick = rhythmVm::dismissKeptAsk, modifier = Modifier.testTag("kept_ask_cancel")) { Text(tr("Annuler")) } },
+            text = { Text(tr("Tes réglages de ce son ne sont pas gardés. Les remplacer par « %s » ?", k.name)) },
+            modifier = Modifier.testTag("kept_ask"),
+        )
+    }
+    notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null }?.let { text ->
         NoticeDialog(
             text = text,
             undoFavorite = rhythmVm.canUndoFavoriteDelete,
@@ -3005,9 +3063,13 @@ fun AppRoot() {
                             more = simpleMore,
                             share = shareSong,
                         ),
-                        guide = if (!guidePill) null else { m ->
-                            val guideUi by guideVm.ui.collectAsStateWithLifecycle()
-                            com.pocketstudio.app.guide.GuidePill(guideUi, guideActions.toggle, m)
+                        // COQUILLE-6, SEA-42 (Pro): « Projets » at the thumb, as the Mode simple's « ⋯ » has it.
+                        guide = if (!guidePill && simple) null else { m ->
+                            if (!simple) ThumbProjectsButton { projectsNewOnly = false; showProjects = true }
+                            if (guidePill) {
+                                val guideUi by guideVm.ui.collectAsStateWithLifecycle()
+                                com.pocketstudio.app.guide.GuidePill(guideUi, guideActions.toggle, m)
+                            }
                         },
                     )
                 }

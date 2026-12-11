@@ -26,3 +26,6 @@ com.pocketstudio.app.human.HumanPadLivePersonasTest
 com.pocketstudio.app.rhythm.T11RTutoCrossSaidTest
 com.pocketstudio.app.human.BenchTour4Test
 com.pocketstudio.app.nav.SpacesTest
+com.pocketstudio.app.restes.RestesAAppRootSongWordTest
+com.pocketstudio.app.tuto.Tour9TutoDoItLeavesTheGestureTest
+com.pocketstudio.app.tuto.Tour8TutoGesturesDoItTest

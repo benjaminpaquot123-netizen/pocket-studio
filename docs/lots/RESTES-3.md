@@ -3,7 +3,7 @@
 | Défaut | État | Preuve |
 |---|---|---|
 | SEA-52 | fait (3 morceaux de eq/l33-f04, sans les retours en arrière) | F04TimelineUnfoldedTest |
-| DIALOG-61 | fait (« Fais-le » sur une étape qui demande une partie montre cette partie) | T01DoItGoesToThePartTest |
+| DIALOG-61 | retiré (paquet 19 rouge : changer de partie modifie le projet, contraire à Tour9TutoDoItLeavesTheGesture et Tour8TutoGesturesDoIt ; « Je le fais » garde la navigation d’avant, le bouton « Aller dans la partie » reste au joueur ; reste à trancher) | Tour9TutoDoItLeavesTheGestureTest, Tour8TutoGesturesDoItTest |
 | SONS-85 | fait (clé existante « Partager mon morceau » à TopBar.kt) | Restes3DutchShareLabelTest |
 | DIALOG-108 | fait (pl/tuto.json « Werbel i clap ») | Restes3PolishSoundNamesTest |
 | SONS-54 | déjà fait | Restes3AcidVoiceSongNamesTest |

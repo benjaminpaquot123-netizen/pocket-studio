@@ -960,9 +960,10 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                     .testTag("part_open_$i"),
                 verticalArrangement = Arrangement.Center,
             ) {
-                // A narrow row (a big text size): the name goes on a second line, never « B · Co… ».
-                Text(
-                    name, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                // SEA-07 (MORCEAU-7): one line, a little smaller when the row is narrow (a big text size): « Bout 2 · G ·
+                // Ritornello » / « 3 » read as two parts. Never « B · Co… » (cut only under its floor).
+                com.pocketstudio.ui.FitText(
+                    name, style = PART_NAME_STYLE, min = PART_NAME_MIN,
                     color = if (active) Neon.Magenta else Neon.TextPrimary,
                 )
                 // Audit stage 1: smaller before its end is lost (« · joue » dropped in 12 languages on a phone).
@@ -1057,7 +1058,8 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
                 .testTag("song_section_open_${section.first}"),
             verticalArrangement = Arrangement.Center,
         ) {
-            Text(ui.title(scene), fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, color = if (active) Neon.Magenta else Neon.TextPrimary)
+            // SEA-07 (MORCEAU-7): as a part's row, the name on one line (« F · Ritornello » broke in two at 200 %).
+            com.pocketstudio.ui.FitText(ui.title(scene), style = PART_NAME_STYLE, min = PART_NAME_MIN, color = if (active) Neon.Magenta else Neon.TextPrimary)
             com.pocketstudio.ui.FitText(
                 // What the touch does, and how many pieces (always 2 or more: no counted word, no plural to get wrong).
                 barsLabel(bars).replace(' ', '\u00A0') + "  ·  " + (if (open) tr("Cacher les bouts") else tr("Voir les bouts")) + " (${section.count()})" + when {
@@ -1090,13 +1092,17 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
     // the row (or any regrouping) does not take the sheet and its « Fait » away with it.
 }
 
-/** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
+/** SEA-07: a part's name in the song's list, and the least it gets on a narrow row. */
+private val PART_NAME_STYLE = androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold)
+private val PART_NAME_MIN = 14.sp
+
 /** F40 (SEA-15): the room the repeats count takes between − and +. */
 private val REPEATS_WIDTH = 40.dp
 
 /** COQUILLE-1 (V26-19): the room a part of its own length's bars (« 16 mes. ») take between − and +. */
 private val BARS_WIDTH = 64.dp
 
+/** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
 @Composable
 private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActions, open: () -> Unit) {
     if (part.bars != null) {

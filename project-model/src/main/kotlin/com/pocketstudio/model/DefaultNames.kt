@@ -126,11 +126,11 @@ object DefaultNames {
 
     private val trailingNumber = Regex("""^(.+) (\d+)$""")
 
-    /** [name] in the interface's language when the app gave it, else as it is. */
+    /** [name] in the interface's language when the app gave it, else as it is; the same in both modes (DIALOG-24). */
     fun shown(name: String): String {
-        if (name in EXACT) return tr(name)
-        RENAMED[name]?.let { return tr(it) }
-        fromTranslation[name]?.let { return tr(it) }
+        if (name in EXACT) return I18n.named(name)
+        RENAMED[name]?.let { return I18n.named(it) }
+        fromTranslation[name]?.let { return I18n.named(it) }
         numbered.forEach { (re, fr) -> re.matchEntire(name)?.groupValues?.get(1)?.toIntOrNull()?.let { return tr(fr, it) } }
         timed.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, it.groupValues[1]) } }
         copies.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, shown(it.groupValues[1])) } }

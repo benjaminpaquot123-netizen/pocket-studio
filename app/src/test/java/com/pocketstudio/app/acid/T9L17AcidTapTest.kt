@@ -22,7 +22,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Tour 9, F040 (t9-01): « Touche une case pour la changer »: a touch on a cell of the 303 grid puts or changes its note. */
+/**
+ * Tour 9, F040 (t9-01): « Touche une case pour la changer »: a touch on a cell of the 303 grid puts or changes its note.
+ * Lot ACID-REMIX-1, CMA-27 (« Quand je touche une case de la 303, sa note change. »): a note touched changes to the
+ * next one, every touch; it replaces F040's « a second touch takes it away » and « a note touched once is kept »
+ * (silence stays one touch away, the editor's « Note » below).
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h2400dp")
 class T9L17AcidTapTest {
@@ -61,9 +66,11 @@ class T9L17AcidTapTest {
         tap(3)
         assertEquals(3, selected)
         assertTrue("a touch on a silent cell puts a note", acid.steps[3].gate)
-        // Touched again: the note goes back to silence (the cell is changed both ways).
+        // Touched again: its note changes (CMA-27), it stays a note.
+        val first = acid.steps[3].note
         tap(3)
-        assertFalse("a second touch takes it away", acid.steps[3].gate)
+        assertTrue("a second touch keeps a note", acid.steps[3].gate)
+        assertEquals("a second touch changes the note", (first + 1) % 13, acid.steps[3].note)
     }
 
     @Test
@@ -76,11 +83,24 @@ class T9L17AcidTapTest {
     }
 
     @Test
-    fun touchingANoteFirstSelectsItForTheKeys() {
-        acid = acid.withStep(2, AcidStep(note = 3, gate = true))
+    fun touchingANoteChangesItAndSelectsItForTheKeys() {
+        acid = acid.withStep(2, AcidStep(note = 3, gate = true, accent = true))
         show()
         tap(2)
         assertEquals(2, selected)
-        assertEquals("a note touched once is kept, shown in the editor below", AcidStep(note = 3, gate = true), acid.steps[2])
+        assertEquals("a note touched changes to the next one, its accent kept", AcidStep(note = 4, gate = true, accent = true), acid.steps[2])
+        tap(2)
+        assertEquals("touched again, it changes again", AcidStep(note = 5, gate = true, accent = true), acid.steps[2])
+    }
+
+    @Test
+    fun theHighestNoteGoesRoundToTheRoot() {
+        assertEquals(AcidStep(note = 0, gate = true), acidCellTap(AcidStep(note = 12, gate = true), hint = null))
+    }
+
+    @Test
+    fun aCellTheTutorialAlreadyHasIsKept() {
+        val want = AcidStep(note = 7, gate = true)
+        assertEquals(null, acidCellTap(want, hint = want))
     }
 }

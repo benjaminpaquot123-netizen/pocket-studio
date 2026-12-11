@@ -307,10 +307,13 @@ fun RemixScreen(
     // thumb row, at the bottom of the screen, under the thumb; its card keeps the line that says what it does.
     val thumbCut = openCut.takeIf { ui.board != null && !ui.home && ui.remix.setId != null }
     val thumbSong = remixThumbSong(ui).takeIf { thumbCut == null }
+    // ACID-REMIX-1, DIALOG-55: on the home's Remix, the song's « Faire un morceau avec cette chanson » is the thumb row's too.
+    val thumbBuild = remixThumbBuild(ui)
     val thumbRow: @Composable () -> Unit = {
         RemixThumbRow(
             ui, pick, download, cut = thumbCut,
             song = thumbSong?.let { set -> ThumbSong(set.id, waiting = cutFor == set.id && ui.remix.setId == set.id) { cutSong(set) } },
+            build = thumbBuild?.let { set -> ThumbBuild(set.id) { actions.buildSong(set) } },
         )
     }
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -319,7 +322,7 @@ fun RemixScreen(
         val short = maxHeight < SHORT_PAGE * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
         Column(Modifier.fillMaxSize()) {
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
-                RemixPanes(ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id, tail = thumbRow.takeIf { short })
+                RemixPanes(ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id, thumbBuild = thumbBuild?.id, tail = thumbRow.takeIf { short })
             }
             if (!short) thumbRow()
         }
@@ -331,6 +334,9 @@ private val SHORT_PAGE = 300.dp
 
 /** A song's « Découper ce que je veux » held by the thumb row (F53-C, SONS-60). */
 private class ThumbSong(val id: String, val waiting: Boolean, val cut: () -> Unit)
+
+/** A song's « Faire un morceau avec cette chanson » held by the thumb row on the home's Remix (DIALOG-55). */
+private class ThumbBuild(val id: String, val build: () -> Unit)
 
 /** Whether the thumb row is shown: nothing under way and no memory problem. */
 private fun remixThumbIdle(ui: RemixUi) = ui.memoryProblem == null && ui.state !is SeparationState.DownloadingModel &&
@@ -348,9 +354,19 @@ private fun remixThumbSong(ui: RemixUi): StemSet? {
     return set.takeIf { !(ui.remix.setId == it.id && ui.board?.setId == it.id) }
 }
 
+/**
+ * ACID-REMIX-1, DIALOG-55: the song whose « Faire un morceau avec cette chanson » goes to the thumb row on the
+ * home's Remix: the one just separated, else the first one, with the model in and nothing under way.
+ */
+private fun remixThumbBuild(ui: RemixUi): StemSet? {
+    if (!ui.home || !ui.modelInstalled || !remixThumbIdle(ui)) return null
+    val done = (ui.state as? SeparationState.Done)?.set?.id
+    return ui.sets.firstOrNull { it.id == done } ?: ui.sets.firstOrNull()
+}
+
 /** The model's download, « Choisir une chanson » or (a song in the project) « Découper la chanson », at the bottom, while nothing is under way. */
 @Composable
-private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, cut: (() -> Unit)? = null, song: ThumbSong? = null) {
+private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, cut: (() -> Unit)? = null, song: ThumbSong? = null, build: ThumbBuild? = null) {
     if (!remixThumbIdle(ui)) return
     androidx.compose.foundation.layout.Box(
         Modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 12.dp, vertical = 8.dp).testTag("remix_thumb"),
@@ -375,7 +391,7 @@ private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, c
                         Icon(Icons.Filled.Add, contentDescription = null)
                         Text(" " + tr("Choisir une chanson"), maxLines = 2, autoSize = thumbWords())
                     }
-                    if (song != null) androidx.compose.material3.OutlinedButton(onClick = pick, modifier = pickModifier, content = pickContent)
+                    if (song != null || build != null) androidx.compose.material3.OutlinedButton(onClick = pick, modifier = pickModifier, content = pickContent)
                     else Button(onClick = pick, modifier = pickModifier.heightIn(min = 52.dp), content = pickContent)
                 }
                 if (song != null) {
@@ -385,6 +401,13 @@ private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, c
                     ) {
                         Icon(Icons.Filled.ContentCut, contentDescription = null)
                         Text(" " + if (song.waiting) tr("Chargement des pistes…") else tr("Découper ce que je veux"), maxLines = 2, autoSize = thumbWords())
+                    }
+                }
+                if (build != null) {
+                    // Chantier 10 (G16): one big button does the recommended thing; the other ways stay in the card.
+                    Button(onClick = build.build, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("build_${build.id}")) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+                        Text(tr("Faire un morceau avec cette chanson"), modifier = Modifier.padding(start = 8.dp), maxLines = 2, autoSize = thumbWords())
                     }
                 }
             }
@@ -402,6 +425,8 @@ private fun RemixPanes(
     pick: () -> Unit, download: () -> Unit,
     /** F53-C, SONS-60: the song whose « Découper ce que je veux » is in the thumb row (its card keeps the line only). */
     thumbSong: String? = null,
+    /** DIALOG-55: the song whose « Faire un morceau avec cette chanson » is in the thumb row (its card keeps « Autres choix… »). */
+    thumbBuild: String? = null,
     /** REMIX-R, CMA-17: on a short page, the thumb row, at the end of the page's scroll. */
     tail: (@Composable () -> Unit)? = null,
 ) {
@@ -421,6 +446,7 @@ private fun RemixPanes(
                 cut = { cutSong(set) }.takeIf { !ui.home && !thumbCuts && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
                 cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
                 cutAtThumb = set.id == thumbSong,
+                buildAtThumb = set.id == thumbBuild,
             )
         }
     }
@@ -940,6 +966,8 @@ private fun StemCard(
     cutWaiting: Boolean = false,
     /** F53-C, SONS-60: [cut]'s button is the thumb row's; the card keeps the line saying what it does. */
     cutAtThumb: Boolean = false,
+    /** DIALOG-55: the home's « Faire un morceau avec cette chanson » is the thumb row's; the card keeps « Autres choix… ». */
+    buildAtThumb: Boolean = false,
 ) {
     var confirmDelete by rememberSaveable(set.id) { mutableStateOf(false) }
     NeonCard(modifier = Modifier.testTag("stems_${set.id}")) {
@@ -976,7 +1004,7 @@ private fun StemCard(
         }
         if (!inProject && home) {
             // Chantier 10 (G16, recette tel-15): one big button does the recommended thing; the other ways behind it.
-            Button(onClick = { actions.buildSong(set) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("build_${set.id}")) {
+            if (!buildAtThumb) Button(onClick = { actions.buildSong(set) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("build_${set.id}")) {
                 Icon(Icons.Filled.AutoAwesome, contentDescription = null)
                 Text(tr("Faire un morceau avec cette chanson"), modifier = Modifier.padding(start = 8.dp))
             }

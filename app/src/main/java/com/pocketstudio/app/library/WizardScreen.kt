@@ -918,7 +918,7 @@ private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, pack
         // radio only shows it; a radio of its own was a second, nameless control for TalkBack.
         NeonCard(accent = if (selected) Neon.Cyan else Neon.Outline, modifier = Modifier.selectable(selected, role = androidx.compose.ui.semantics.Role.RadioButton) { actions.setMood(m) }.testTag("wizard_mood_${m.id}")) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                ListenButton(SoundRef.MoodDemo(m), { actions.preview(SoundRef.MoodDemo(m)) }, Modifier.testTag("wizard_mood_listen_${m.id}"))
+                ListenButton(SoundRef.MoodDemo(m), { actions.preview(SoundRef.MoodDemo(m)) }, Modifier.testTag("wizard_mood_listen_${m.id}"), name = tr("Écouter « %s »", tr(m.label)))
                 Column(Modifier.weight(1f)) {
                     Text(tr(m.label), style = MaterialTheme.typography.titleMedium, color = if (selected) Neon.Cyan else Neon.TextPrimary)
                     Text(tr(m.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)

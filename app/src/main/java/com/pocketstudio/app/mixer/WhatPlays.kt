@@ -49,6 +49,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.i18n.trCount
+import com.pocketstudio.model.shapeIn
 import com.pocketstudio.model.whatActs
 import com.pocketstudio.ui.Neon
 import kotlin.math.abs
@@ -73,10 +74,18 @@ sealed class Where {
 }
 
 /** One thing acting on the sound, said in plain words, and where it is edited. */
-data class ActRow(val title: String, val detail: String, val where: Where, val moves: Boolean, val tag: String, val short: String = title)
+data class ActRow(
+    val title: String, val detail: String, val where: Where, val moves: Boolean, val tag: String, val short: String = title,
+    /** DIALOG-111: a curve drawn for other parts only, listed so it is not looked for in vain, said not to play here. */
+    val elsewhere: Boolean = false,
+)
 
 /** A track (or the master, or the shared buses) and what acts on it. */
-data class ActGroup(val ch: Int, val name: String, val color: Color?, val rows: List<ActRow>)
+data class ActGroup(
+    val ch: Int, val name: String, val color: Color?, val rows: List<ActRow>,
+    /** DIALOG-111: the track is muted (or another one is soloed): nothing of it is heard. */
+    val muted: Boolean = false,
+)
 
 /** A percentage of 0..1. */
 private fun pct(v: Float) = (v * 100).roundToInt()
@@ -140,7 +149,24 @@ fun whatPlaysGroups(p: Project, scene: Int?, strips: List<StripInfo>, onlyCh: In
         else -> strips.firstOrNull { it.ch == ch }?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }
     }
     val order = strips.map { it.ch } + (Mixer.FIRST_PAD until Mixer.FIRST_PAD + Mixer.PADS) + Mixer.MASTER + Acting.BUSES
-    return acts.groupBy { it.ch }.mapNotNull { (ch, list) ->
+    // Lot MIXEUR-1, DIALOG-111: in a scene, the curves drawn only for other parts are listed too, said not to play here.
+    val elsewhere: Map<Int, List<ActRow>> = if (scene == null) emptyMap() else p.automation.mapIndexedNotNull { i, lane ->
+        val ch = com.pocketstudio.model.laneChannel(lane.target)
+        if (onlyCh != null && ch != onlyCh) return@mapIndexedNotNull null
+        if (lane.shapeIn(p, scene) != null) return@mapIndexedNotNull null
+        val where = p.allScenes.indices.filter { it != scene && lane.shapeIn(p, it) != null }
+        if (where.isEmpty()) return@mapIndexedNotNull null
+        ch to ActRow(
+            tr("Bouge : %s", targetShortName(lane.target, channels, master, strips)),
+            tr("Joue seulement dans : %s.", where.joinToString(", ") { Scene.NAMES.getOrElse(it) { "?" } }),
+            Where.Lane(i), false, "act_lane_$i", elsewhere = true,
+        )
+    }.groupBy({ it.first }, { it.second })
+    val anySolo = channels.any { it.solo }
+    fun silent(ch: Int): Boolean = channels.getOrNull(ch)?.let { it.mute || (anySolo && !it.solo) } ?: false
+    val byCh = acts.groupBy { it.ch }
+    return (byCh.keys + elsewhere.keys).distinct().mapNotNull { ch ->
+        val list = byCh[ch].orEmpty()
         val name = nameOf(ch) ?: return@mapNotNull null
         val rows = list.map { describe(it, channels, master, strips) }
         // What moves first, one row each; the effects and sends (edited in one place) in one row.
@@ -152,7 +178,7 @@ fun whatPlaysGroups(p: Project, scene: Int?, strips: List<StripInfo>, onlyCh: In
                 still.first().where, false, "act_fx_${ch}", 
             ),
         ) else still
-        ActGroup(ch, name, strips.firstOrNull { it.ch == ch }?.color, rows.filter { it.moves } + merged)
+        ActGroup(ch, name, strips.firstOrNull { it.ch == ch }?.color, rows.filter { it.moves } + merged + elsewhere[ch].orEmpty(), muted = silent(ch))
     }.sortedBy { order.indexOf(it.ch).let { i -> if (i < 0) order.size else i } }
 }
 
@@ -242,6 +268,11 @@ private fun GroupBlock(g: ActGroup, go: (Where) -> Unit, canGo: (Where) -> Boole
             Text(g.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 8.dp).weight(1f))
             val moving = g.rows.count { it.moves }
             if (moving > 0) Text(trCount(moving, "1 courbe", "%d courbes"), style = MaterialTheme.typography.labelMedium, color = Neon.Amber)
+            // DIALOG-111: a muted track's effects and curves are not heard; said on its header.
+            if (g.muted) Text(
+                tr("Muet"), style = MaterialTheme.typography.labelMedium, color = Neon.RedText,
+                modifier = Modifier.padding(start = 8.dp).testTag("what_plays_muted_${g.ch}"),
+            )
         }
         g.rows.forEach { r ->
             Row(
@@ -249,8 +280,8 @@ private fun GroupBlock(g: ActGroup, go: (Where) -> Unit, canGo: (Where) -> Boole
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    if (r.moves) Icons.AutoMirrored.Filled.ShowChart else if (r.where is Where.Effects) Icons.Filled.AutoAwesome else Icons.Filled.Tune,
-                    contentDescription = null, tint = if (r.moves) Neon.Amber else Neon.Cyan, modifier = Modifier.size(20.dp),
+                    if (r.moves || r.elsewhere) Icons.AutoMirrored.Filled.ShowChart else if (r.where is Where.Effects) Icons.Filled.AutoAwesome else Icons.Filled.Tune,
+                    contentDescription = null, tint = if (r.moves) Neon.Amber else if (r.elsewhere) Neon.TextSecondary else Neon.Cyan, modifier = Modifier.size(20.dp),
                 )
                 Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
                     Text(r.title, style = MaterialTheme.typography.bodyLarge)

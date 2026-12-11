@@ -1,5 +1,9 @@
 package com.pocketstudio.app.mixer
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -41,7 +45,7 @@ class F37WhatPlaysSilentTest {
         val p = base.copy(mixer = base.mixer.copy(channels = channels), automation = base.automation + lane)
         val index = p.automation.size - 1
         val groups = whatPlaysGroups(p, 0, mixerStrips(p))
-        compose.setContent { PocketStudioTheme { WhatPlaysContent(groups, 0, null, emptyList(), {}, {}, {}) } }
+        compose.setContent { PocketStudioTheme { Column(Modifier.verticalScroll(rememberScrollState())) { WhatPlaysContent(groups, 0, null, emptyList(), {}, {}, {}) } } }
         compose.onNodeWithTag("what_plays_muted_$ch").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("act_lane_$index").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(tr("Joue seulement dans : %s.", Scene.NAMES[3]), substring = true).performScrollTo().assertIsDisplayed()

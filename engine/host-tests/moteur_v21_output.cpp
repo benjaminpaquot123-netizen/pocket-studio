@@ -182,6 +182,84 @@ void testTuningAcrossReopens() {
     CHECK(tuned == user + 1);
 }
 
+
+// MS29-03 (tri moteur seul v29): the output ran shared without MMAP. The order of the tries is
+// proven here: Exclusive + LowLatency with MMAP allowed first, shared only when the device
+// refuses, and the reason of a fallback readable afterwards (not only in the log).
+void testOpenOrderAndFallbackReason() {
+    std::printf("MS29-03: exclusive + low latency + MMAP first, fallback reason readable\n");
+    using R = Policy::Fallback;
+    // Every try asks low latency with MMAP allowed; the first asks exclusive.
+    const auto first = Policy::request(true);
+    CHECK(first.exclusive);
+    CHECK(first.lowLatency);
+    CHECK(first.mmapAllowed);
+    const auto shared = Policy::request(false);
+    CHECK(!shared.exclusive);
+    CHECK(shared.lowLatency);
+    CHECK(shared.mmapAllowed);
+    // MMAP switched on before opening when the phone supports it and it is off.
+    CHECK(Policy::shouldEnableMMap(true, false));
+    CHECK(!Policy::shouldEnableMMap(true, true));
+    CHECK(!Policy::shouldEnableMMap(false, false));
+    {
+        // A device that grants exclusive: one try, exclusive, no fallback.
+        FakeDevice d;
+        std::vector<bool> asked;
+        const auto o = Policy::open(
+            true, [&](bool e) { asked.push_back(e); return d.open(e); }, [&] { d.close(); }, [](int) {},
+            [](const char*, int, int) {});
+        CHECK(asked.size() == 1 && asked[0]);
+        CHECK(Policy::fallbackReason(true, o, true, true, true) == R::None);
+        CHECK(Policy::fallbackReason(true, o, true, true, false) == R::NoMMap);
+        CHECK(Policy::fallbackReason(true, o, false, true, true) == R::LowLatencyRefused);
+        CHECK(Policy::fallbackReason(true, o, true, false, false) == R::None);  // no MMAP on this phone
+    }
+    {
+        // A device that never grants exclusive: every try asks exclusive, it stays shared.
+        FakeDevice d;
+        d.grantsExclusive = false;
+        std::vector<bool> asked;
+        const auto o = Policy::open(
+            true, [&](bool e) { asked.push_back(e); return d.open(e); }, [&] { d.close(); }, [](int) {},
+            [](const char*, int, int) {});
+        CHECK(!asked.empty() && asked[0]);
+        for (bool e : asked) CHECK(e);
+        CHECK(o.got == Policy::Shared);
+        CHECK(Policy::fallbackReason(true, o, true, true, true) == R::ExclusiveRefused);
+    }
+    {
+        // A retry fails to open: the shared fallback is the last try, never the first.
+        int n = 0;
+        std::vector<bool> asked;
+        const auto o = Policy::open(
+            true,
+            [&](bool e) {
+                asked.push_back(e);
+                ++n;
+                return n == 2 ? Policy::Failed : Policy::Shared;
+            },
+            [] {}, [](int) {}, [](const char*, int, int) {});
+        CHECK(asked.size() == 3 && asked[0] && asked[1] && !asked[2]);
+        CHECK(o.retryFailed);
+        CHECK(Policy::fallbackReason(true, o, true, true, true) == R::ExclusiveRetryFailed);
+    }
+    {
+        // Shared asked (the latency test's shared configs) and an open that fails.
+        Policy::Outcome sharedOut;
+        sharedOut.got = Policy::Shared;
+        sharedOut.attempts = 1;
+        CHECK(Policy::fallbackReason(false, sharedOut, true, true, true) == R::SharedAsked);
+        Policy::Outcome failed;
+        CHECK(Policy::fallbackReason(true, failed, true, true, true) == R::OpenFailed);
+    }
+    // Every reason reads as text.
+    for (int r = 0; r <= static_cast<int>(R::OpenFailed); ++r) {
+        const char* t = Policy::fallbackText(static_cast<R>(r));
+        CHECK(t != nullptr && t[0] != '\0');
+    }
+}
+
 }  // namespace
 
 int main() {
@@ -190,6 +268,7 @@ int main() {
     testDeviceRefusesExclusive();
     testPlainCases();
     testTuningAcrossReopens();
+    testOpenOrderAndFallbackReason();
     if (g_failures) {
         std::printf("moteur_v21_output: %d FAILED\n", g_failures);
         return 1;

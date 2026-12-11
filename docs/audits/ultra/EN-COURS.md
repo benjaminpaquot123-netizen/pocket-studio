@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5) entré, CI 1128 verte sur 09fab8ce1 (captures 64 périmées) ; lots archivés.
 - 2026-12-11 : PADLIVE-2 fini sans commit (13 défauts F44-F46 déjà faits, 22 tests verts sur c547ae1f, 1,22 $), archivé ; F44-F46 cochés. GUIDE-1 ouvert (eq/lot-guide-1).
 - 2026-12-11 05 h 35 : TUTO-7 fini 4fde0113 (paquet 15) : DIALOG-58 fait (Tuto7Dialog58RollOnLastHatTest) ; CMA-71, CMA-52, SONS-38 (tuto), TUTOB-32 déjà faits (tests Tuto7*) ; tuto-sweep 0 bloqué 0 grave ; 3 mineurs latents TutoKind.kt DrumFill. Ouvert : TEXTES-IT-PL-TR (eq/lot-textes-it-pl-tr) : F61, F62, F63 (sauf ja/padlive.json, pris par PADLIVE-2).
 - 2026-12-11 05 h 30 : PADLIVE-2 ouvert (session_014RxrDJTexDgeDSm1s2UEPX, eq/lot-padlive-2 depuis c547ae1f9) : F44, F45, F46 (LP-14, 29, 38, 52, 58, 51, 42, 43, 54, 49, 56, 10, 50) ; padlive/*.kt, i18n id/ja/pt-BR padlive.json. Au travail : TUTO-7, PADLIVE-2. Paquet 12 à la CI.
@@ -342,10 +343,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-11 · paquet 9 : CI 1127 verte ; juge 166 (avant 166) ; captures 56 périmées
-  - tête : 391dc908 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-11 · paquet 9 : CI 1128 verte ; juge 166 (avant 166) ; captures 64 périmées
+  - tête : 09fab8ce · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 56 périmées (travail « Build, unit tests, screenshots »)
+  - captures 64 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

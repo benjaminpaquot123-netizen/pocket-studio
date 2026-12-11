@@ -12,7 +12,52 @@ struct OutputOpenPolicy {
     struct Outcome {
         Got got = Failed;
         int attempts = 0;
+        bool retryFailed = false;  // an exclusive retry failed to open: the shared stream is the fallback
     };
+
+    // MS29-03: what each try asks. Always low latency with MMAP allowed (the fast AAudio path);
+    // exclusive first, shared only once the device refused exclusive.
+    struct Request {
+        bool exclusive = true;
+        bool lowLatency = true;
+        bool mmapAllowed = true;
+    };
+    static Request request(bool exclusive) { return Request{exclusive, true, true}; }
+    // MMAP is switched on before opening when the phone supports it and it is off.
+    static bool shouldEnableMMap(bool supported, bool enabled) { return supported && !enabled; }
+
+    // Why the output is not exclusive + low latency + MMAP, kept after the open (readable by
+    // AudioHost::outputFallbackReason, not only in the log). Order: the first that applies.
+    enum class Fallback : int {
+        None = 0,              // exclusive, low latency, MMAP when the phone has it
+        SharedAsked = 1,       // shared was asked (a latency-test config)
+        ExclusiveRefused = 2,  // the device kept handing a shared stream
+        ExclusiveRetryFailed = 3,  // an exclusive retry failed to open: shared fallback
+        LowLatencyRefused = 4,     // exclusive, but not the low-latency path
+        NoMMap = 5,                // exclusive and low latency, but MMAP not used though supported
+        OpenFailed = 6,            // no stream at all
+    };
+    static Fallback fallbackReason(bool wantExclusive, const Outcome& o, bool lowLatencyGiven, bool mmapSupported,
+                                   bool mmapUsed) {
+        if (o.got == Failed) return Fallback::OpenFailed;
+        if (!wantExclusive) return Fallback::SharedAsked;
+        if (o.got == Shared) return o.retryFailed ? Fallback::ExclusiveRetryFailed : Fallback::ExclusiveRefused;
+        if (!lowLatencyGiven) return Fallback::LowLatencyRefused;
+        if (mmapSupported && !mmapUsed) return Fallback::NoMMap;
+        return Fallback::None;
+    }
+    static const char* fallbackText(Fallback f) {
+        switch (f) {
+            case Fallback::None: return "none";
+            case Fallback::SharedAsked: return "shared asked";
+            case Fallback::ExclusiveRefused: return "device refused exclusive";
+            case Fallback::ExclusiveRetryFailed: return "exclusive retry failed to open, shared fallback";
+            case Fallback::LowLatencyRefused: return "low latency refused";
+            case Fallback::NoMMap: return "MMAP not used";
+            case Fallback::OpenFailed: return "open failed";
+        }
+        return "unknown";
+    }
 
     // Waits before each new try when exclusive was asked and a shared stream came back: an
     // exclusive endpoint is often still held a few ms after the previous exclusive stream closed
@@ -43,6 +88,7 @@ struct OutputOpenPolicy {
                 log("output: exclusive retry failed to open; attempt, fallback to shared", out.attempts, 0);
                 out.got = open(false);
                 ++out.attempts;
+                out.retryFailed = true;
                 return out;
             }
         }
@@ -143,6 +189,12 @@ public:
     void retryOutput();
     bool post(const Command& command);
     StreamInfo info();
+    // MS29-03: why the output is not exclusive + low latency + MMAP (OutputOpenPolicy::Fallback),
+    // set where the output opens, readable from any thread.
+    OutputOpenPolicy::Fallback outputFallbackReason() const {
+        return static_cast<OutputOpenPolicy::Fallback>(outputFallback_.load(std::memory_order_relaxed));
+    }
+    const char* outputFallbackText() const { return OutputOpenPolicy::fallbackText(outputFallbackReason()); }
     Engine& engine() { return engine_; }
     // Output buffer in bursts: 2 = lowest latency, more = safer on busy phones. Applies at once.
     void setBufferBursts(int bursts);
@@ -231,6 +283,7 @@ private:
     int tunedBursts_ = 2;  // bufferBursts_ grown after underruns (BufferTuner); guarded by lock_
     int tunedXruns_ = 0;   // xrun total already answered by the tuning; guarded by lock_
     int64_t tunedQuietSinceMs_ = 0;  // steady-clock start of the quiet stretch (0 = not yet); guarded by lock_
+    std::atomic<int> outputFallback_{static_cast<int>(OutputOpenPolicy::Fallback::OpenFailed)};
     int64_t outputOpenedMs_ = 0;     // steady-clock time the output was opened (start-up underruns); guarded by lock_
     int xrunBase_ = 0;
     int lastXruns_ = 0;

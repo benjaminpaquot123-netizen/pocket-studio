@@ -18,6 +18,20 @@ Rapport « Moteur seul » 0.22.31 afa5792, Xiaomi 2611FPNFAG, Android 17. Mon hy
 9. Prochaine astuce, côté code (petit lot) : un essai de plus avec « MMAP obligatoire » (plus de repli silencieux, donc l'erreur du système remonte dans le rapport), un essai en 24 bits (le format matériel lu est i24), et la lecture des lignes de journal AAudio de l'appli pendant l'essai.
 10. Le casque filaire est écarté (interdit par le téléphone) ; une sortie USB reste une piste sérieuse (autorisée).
 
+## Essais ajoutés pour la v32 (2026-12-11, codés, pas encore joués sur le téléphone)
+
+Le rapport « Moteur seul » garde ses 3 morceaux et sa section « Sortie audio ». Trois ajouts :
+
+1. **Essai « MMAP obligatoire »** (`mmap-obligatoire-float-48000`, `mmap-obligatoire-i24-auto`, `mmap-obligatoire-partage`) : le temps d'une ouverture, l'appli dit au système « MMAP ou rien » (règle 3, toujours), puis remet la règle d'avant. Le système ne peut plus se replier en silence : il rend son code d'erreur, écrit dans le rapport (numéro et texte, par exemple « -889 (ErrorUnavailable) »).
+2. **Essais 24 bits** (`i24-auto-media`, `i24-48000-media`) : le format que le matériel dit utiliser, demandé en exclusif.
+3. **Journal audio de l'appli** : les lignes audio du journal du téléphone écrites par notre appli pendant les essais (200 au plus). Les lignes du service audio du système lui-même ne sont pas lisibles par une appli.
+
+Le tableau des essais dit pour chacun : demandé, obtenu (MMAP, mode, bloc, fréquence, format et format matériel), code système. Sous le tableau, en clair : quel essai obtient MMAP exclusif, lequel obtient le MMAP sans l'exclusif, ou « Aucun essai n'obtient le MMAP. »
+
+À lire dans le prochain rapport : le code des trois essais « MMAP obligatoire ». Si `mmap-obligatoire-partage` passe et pas les deux autres, seul l'exclusif est refusé ; si aucun ne passe, c'est l'ouverture MMAP elle-même, et le code dit de quel côté chercher.
+
+Non vérifié ici : la partie native ne tourne que sur Android (aucun test automatique) ; la mise en forme du rapport, elle, a ses tests (21 dans `MoteurSeulAudioTest`).
+
 ## Pour Benjamin, en 5 lignes (écrit avant la mesure ; les lignes 1 et 3 sont démenties par le résultat ci-dessus)
 
 1. Le son passe par le chemin « normal » du téléphone au lieu du chemin « direct », et c'est très probablement Xiaomi qui interdit le chemin direct sur le haut-parleur : aucune appli ne peut forcer ça.

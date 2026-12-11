@@ -77,6 +77,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.session.PadClock
@@ -326,19 +327,35 @@ fun PadLiveScreen(
             if (!bannerOnly && !offerShown && ui.takeDone) PerfLine(ui, actions)
         }
         if (!lying) {
-            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                PadLiveBar(ui, actions, record, onPlay)
-                PageRow(ui, actions, onPack)
+            val notesShown = banner != null || ui.busy != null || ui.message != null || playSaid != null || ui.takeDone || offerShown
+            // Lot F45, LP-14: a tall phone held in one hand keeps the tempo right under the pads, in the room kept there
+            // for the notes when none shows (the tempo was only at the top, out of the thumb's reach).
+            // Challenge open, its frame takes the room under the pads (and says its tempo): no tempo laid over them.
+            val reach = maxHeight >= REACH_TEMPO_FROM && !notesShown && ui.challenge == ChallengeUi.Off
+            PadLiveUpright(
+                bar = { PadLiveBar(ui, actions, record, onPlay) },
+                page = { PageRow(ui, actions, onPack) },
+                pads = {
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
                 // below them: above, they pushed the pads down and made them smaller under the playing finger.
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
-                Box(Modifier.fillMaxWidth().weight(1f)) {
-                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = banner != null || ui.busy != null || ui.message != null || playSaid != null || ui.takeDone || offerShown)
-                    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    val leaves = gridLeavesRoom(maxWidth, maxHeight)
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = notesShown)
+                    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        notes()
+                        // Only in the room the grid really leaves under its pads (« Plus » open, the pads take it back).
+                        if (reach && leaves) PadLiveReachTempo(ui, actions)
+                    }
                 }
-                PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true }, undo = askUndo)
-            }
+                },
+                top = { PadLiveTop(ui, actions, more, held, roomed = true) },
+                more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) } },
+                bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
+                // « Plus » open, its row takes the room first: the challenge keeps its whole height, as before.
+                minPads = if (ui.challenge != ChallengeUi.Off && !more) padsKept(LocalDensity.current.fontScale) else 0.dp,
+            )
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PadLiveBar(ui, actions, record, onPlay)
@@ -349,12 +366,17 @@ fun PadLiveScreen(
                         PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize().testTag("padlive_pads_side"), room = NOTES_ROOM, notesShown = true)
                         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { notes() }
                     }
-                    Column(
-                        Modifier.width(side).fillMaxHeight().verticalScroll(rememberScrollState()).testTag("padlive_side"),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        PageRow(ui, actions, onPack)
-                        PadLiveControls(ui, actions, more, toggleMore = { more = !more }, held, party = { party = true }, undo = askUndo)
+                    // Lot F45, LP-52: the big red button's row pinned at the bottom, by the thumb (in the scrolling column, a
+                    // big text pushed « Tout couper » under the screen's edge); what is above it scrolls. « Plus » open, the row
+                    // goes back to the scrolling column's end (pinned, it left the effects too little room).
+                    Column(Modifier.width(side).fillMaxHeight().testTag("padlive_side"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            PageRow(ui, actions, onPack)
+                            PadLiveTop(ui, actions, more, held)
+                            AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) }
+                            if (more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
+                        }
+                        if (!more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
                     }
                 }
             }
@@ -437,12 +459,94 @@ private fun PadsGrid(
     }
 }
 
-/** Under (upright) or beside (lying down) the pads: the effects or the challenge, « Plus », the big red button. */
+/** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
+private fun gridLeavesRoom(width: Dp, height: Dp): Boolean {
+    val gap = 8.dp
+    val byWidth = (width - ROW_BUTTON - gap * 4) / 4
+    return (height - NOTES_ROOM - gap * 3) / 4 >= minOf(byWidth * 1.15f, (height - gap * 3) / 4)
+}
+
+/** Lot F45, LP-14: from this height (a tall phone held in one hand), the tempo again right under the pads. */
+private val REACH_TEMPO_FROM = 760.dp
+
+/** Lot F45, LP-58: with the challenge open, the pads' height kept (their names whole at [fontScale]): the challenge scrolls. */
+private fun padsKept(fontScale: Float): Dp = PADS_KEPT_ROW * fontScale.coerceAtLeast(1f) * 4 + 8.dp * 3
+
+private val PADS_KEPT_ROW = 64.dp
+
+/**
+ * Upright: the bar, the pages, the pads, then under them the effects or the challenge ([top]), « Plus » and the big red
+ * button's row. Lot F45, LP-58: the challenge (scrolling) gives the pads at least [minPads] (it squeezed them until their
+ * names were cut); anything else keeps its height and the pads take what is left, as before.
+ */
 @Composable
-private fun PadLiveControls(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit, held: HeldFx, party: () -> Unit, undo: () -> Unit = actions.undo) {
-    if (ui.challenge != ChallengeUi.Off) ChallengePanel(ui.challenge, ui.pads, actions.challengeActions, best = ui.challengeStars, screenBpm = ui.tempoBpm)
-    else SceneEffects(ui, actions, more, held)
-    AnimatedVisibility(more) { MoreRow(ui, actions, party = party, undo = undo) }
+private fun PadLiveUpright(
+    bar: @Composable () -> Unit,
+    page: @Composable () -> Unit,
+    pads: @Composable () -> Unit,
+    top: @Composable () -> Unit,
+    more: @Composable () -> Unit,
+    bottom: @Composable () -> Unit,
+    minPads: Dp,
+) {
+    androidx.compose.ui.layout.Layout(contents = listOf(bar, page, pads, top, more, bottom), modifier = Modifier.fillMaxSize()) { parts, c ->
+        val gap = 10.dp.roundToPx()
+        val w = c.maxWidth
+        val loose = androidx.compose.ui.unit.Constraints(maxWidth = w, maxHeight = c.maxHeight)
+        val bars = parts[0].map { it.measure(loose) }
+        val pages = parts[1].map { it.measure(loose) }
+        val mores = parts[4].map { it.measure(loose) }
+        val bottoms = parts[5].map { it.measure(loose) }
+        val fixed = listOf(bars, pages, mores, bottoms)
+        val shown = fixed.count { l -> l.any { it.height > 0 } } + 2
+        val rest = (c.maxHeight - fixed.sumOf { l -> l.maxOfOrNull { it.height } ?: 0 } - gap * (shown - 1)).coerceAtLeast(0)
+        val tops = parts[3].map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceAtLeast(0))) }
+        val topH = tops.maxOfOrNull { it.height } ?: 0
+        val padsH = (rest - topH).coerceAtLeast(0)
+        val grid = parts[2].map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, padsH)) }
+        layout(w, c.maxHeight) {
+            var y = 0
+            for (l in listOf(bars, pages, grid, tops, mores, bottoms)) {
+                val h = l.maxOfOrNull { it.height } ?: 0
+                if (h == 0 && l !== grid) continue
+                l.forEach { it.place(0, y) }
+                y += h + gap
+            }
+        }
+    }
+}
+
+/** Under (upright) or beside (lying down) the pads: the effects or the challenge ([roomed]: it scrolls in the room it gets). */
+@Composable
+private fun PadLiveTop(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, held: HeldFx, roomed: Boolean = false) {
+    if (ui.challenge != ChallengeUi.Off) {
+        Box(if (roomed) Modifier.verticalScroll(rememberScrollState()) else Modifier) {
+            ChallengePanel(ui.challenge, ui.pads, actions.challengeActions, best = ui.challengeStars, screenBpm = ui.tempoBpm, nudgeTempo = actions.nudgeTempo)
+        }
+    } else SceneEffects(ui, actions, more, held)
+}
+
+/** Lot F45, LP-14: the tempo in the thumb's reach, right under the pads of a tall phone. */
+@Composable
+private fun PadLiveReachTempo(ui: PadLiveUi, actions: PadLiveActions) {
+    Row(
+        Modifier.fillMaxWidth().height(NOTES_ROOM - 8.dp).testTag("padlive_tempo_reach"),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = { actions.nudgeTempo(-1) }, modifier = Modifier.size(48.dp).testTag("padlive_tempo_reach_less")) {
+            Icon(Icons.Filled.Remove, contentDescription = tr("Moins vite"))
+        }
+        Text("${Math.round(ui.tempoBpm)} " + tr("BPM"), style = MonoStyle.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold), color = Neon.Amber, maxLines = 1)
+        IconButton(onClick = { actions.nudgeTempo(1) }, modifier = Modifier.size(48.dp).testTag("padlive_tempo_reach_more")) {
+            Icon(Icons.Filled.Add, contentDescription = tr("Plus vite"))
+        }
+    }
+}
+
+/** « Tout couper », what I play, « ? » and « Plus » / « Moins »: always in sight, by the thumb. */
+@Composable
+private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
         StopAllButton(actions.stopAll)
@@ -531,7 +635,7 @@ private fun PadLiveBarHelp() {
             tr("▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.") + "\n\n" +
                 tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text,
         ),
-        about = listOf("padlive_play", "padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_rec", "live_record"),
+        about = listOf("padlive_play", "padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_tempo_reach_less", "padlive_tempo_reach_more", "padlive_rec", "live_record"),
     )
 }
 
@@ -589,6 +693,7 @@ private fun PadLivePad(
     cue: Boolean = false,
 ) {
     val haptics = LocalHapticFeedback.current
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val light = rememberPadLight()
     val color = if (clip != null) padColor ?: livePadColor(clip.name, pad % PadLive.PAGE_SIZE) else Neon.Surface
     val shape = RoundedCornerShape(14.dp)
@@ -615,17 +720,20 @@ private fun PadLivePad(
                 progress = if (loops) ({ clock.position(pad, beats) }) else null,
                 veil = veil && state == 2, corner = 14.dp, touchable = clip != null, level = level,
             )
-            .pointerInput(pad) {
+            .pointerInput(pad, rtl) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     if (!has) {
                         if (waitForUpOrCancellation() != null) emptyNow()
                         return@awaitEachGesture
                     }
-                    // The corner's word (its settings) is read here, from the pad's own touch: a small
+                    // The settings button (top start: left, or right in RTL) is read here, from the pad's own touch: a small
                     // clickable there got the 48 dp touch room of its own and reached the pad's middle.
+                    // LP-51 (F45-B): only that small button; the rest of the top plays the pad, word included.
                     val corner = padCorner(size.width.toDp(), size.height.toDp())
-                    if (down.position.x >= size.width - corner.first.toPx() && down.position.y <= corner.second.toPx()) {
+                    // Fresh review: the button is drawn at the start, top right in Arabic; the touch reads the same side.
+                    val inCorner = if (rtl) down.position.x >= size.width - corner.first.toPx() else down.position.x <= corner.first.toPx()
+                    if (inCorner && down.position.y <= corner.second.toPx()) {
                         if (waitForUpOrCancellation() != null) settingsNow()
                         return@awaitEachGesture
                     }
@@ -657,13 +765,13 @@ private fun PadLivePad(
             Text("+", Modifier.align(Alignment.Center), color = Neon.TextSecondary.copy(alpha = 0.55f), fontSize = 26.sp, fontWeight = FontWeight.Light)
             return@Box
         }
-        // How it plays, in the corner: a touch there opens its settings (read by the pad's own touch above).
-        // Audit ultra round 1, n° 7: on a phone lying down the pads are low, and the corner reached their
-        // middle (a touch to play opened the settings): at most a third of the pad's height ([padCorner]).
+        // Its settings: a small button of its own, top left, that shows (read by the pad's own touch above).
+        // LP-51 (F45-B): the whole top right corner opened them, a touch on the top of a pad played nothing.
+        // Audit ultra round 1, n° 7: never down to the middle of a low pad ([padCorner]).
         BoxWithConstraints(Modifier.matchParentSize()) {
         val corner = padCorner(maxWidth, maxHeight)
         Box(
-            Modifier.align(Alignment.TopEnd).size(width = corner.first, height = corner.second)
+            Modifier.align(Alignment.TopStart).size(width = corner.first, height = corner.second)
                 // Round 3, n° 7: a spoken name, not only an action label (TalkBack read « bouton », 16 times a page).
                 .semantics {
                     contentDescription = tr("Réglages du pad") + ", " + tr("pad %s", padName(pad))
@@ -671,14 +779,21 @@ private fun PadLivePad(
                     onClick(tr("Réglages du pad")) { settings(); true }
                 }
                 .testTag("padlive_mode_$pad"),
-        )
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                Icons.Filled.Tune, contentDescription = null, tint = Neon.TextPrimary,
+                modifier = Modifier.size(minOf(18.dp, corner.first - 6.dp, corner.second - 6.dp).coerceAtLeast(8.dp))
+                    .clip(RoundedCornerShape(5.dp)).background(com.pocketstudio.ui.PadWordScrim).padding(2.dp),
+            )
+        }
         // Audit stage 1: one line that gets smaller (« przytrzymaj », « uderzenie · 1 » lost their end, word by word).
         // Relecture tour 1 (intégration): drawn over the pad's width, not the touch corner's alone (« coup · 1 » was « coup… »);
         // the corner (its touch, read above) stays where it was, under the word's end.
         com.pocketstudio.ui.FitText(
             modeWord(PadLive.modeOf(clip)) + if (clip.group > 0) " · ${clip.group}" else "",
             // On a dark veil: readable (WCAG AA) over the pad's light top too (audit stages 1 and 5: 2.2 to 3.4:1 before).
-            Modifier.align(Alignment.TopEnd).widthIn(max = (maxWidth - 12.dp).coerceAtLeast(corner.first))
+            Modifier.align(Alignment.TopEnd).widthIn(max = (maxWidth - corner.first - 6.dp).coerceAtLeast(24.dp))
                 .padding(top = 4.dp, end = 6.dp).clip(RoundedCornerShape(6.dp)).background(com.pocketstudio.ui.PadWordScrim)
                 .padding(horizontal = 4.dp).testTag("padlive_word_$pad"),
             MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End,
@@ -700,9 +815,16 @@ private fun PadLivePad(
     }
 }
 
-/** The corner of a pad [w] × [h] whose touch opens its settings: never down to its middle (audit ultra round 1, n° 7). */
+/**
+ * The small top left button of a pad [w] × [h] whose touch opens its settings: never down to its middle
+ * (audit ultra round 1, n° 7), never the whole top (LP-51: the top of a pad plays it).
+ */
 internal fun padCorner(w: androidx.compose.ui.unit.Dp, h: androidx.compose.ui.unit.Dp): Pair<androidx.compose.ui.unit.Dp, androidx.compose.ui.unit.Dp> =
-    minOf(64.dp, w * 0.6f) to minOf(36.dp, h * 0.32f)
+    // At least 24 dp seen (a small pad, the challenge open: 24 × 22 dp before, ScreenScanTest TARGET), never over half the pad.
+    corner(w) to corner(h)
+
+private fun corner(side: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp =
+    minOf(28.dp, side * 0.3f).coerceAtLeast(minOf(24.dp, side * 0.5f))
 
 /** A pad's mode in one small word (the mockup's « boucle », « coup », « tenir »). */
 internal fun modeWord(mode: PadMode): String = when (mode) {
@@ -789,7 +911,7 @@ internal fun riserWords(bars: Int): String = com.pocketstudio.model.i18n.trCount
  * (window coordinates, null: let go) and its place across the button (0..1).
  */
 @Composable
-private fun HeldEffect(
+internal fun HeldEffect(
     title: String,
     line: String,
     tag: String,
@@ -957,18 +1079,18 @@ private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit, u
  * the pads, the music and its bars stop (RhythmViewModel.cutEverything).
  */
 @Composable
-private fun StopAllButton(stop: () -> Unit) {
+internal fun StopAllButton(stop: () -> Unit, tag: String = "padlive_stop_all") {
     val shape = RoundedCornerShape(16.dp)
     Column(
         Modifier.width(STOP_ALL_WIDTH).heightIn(min = 52.dp).clip(shape).background(Neon.Red)
             .clickable(role = Role.Button, onClick = stop).padding(horizontal = 4.dp, vertical = 4.dp)
-            .testTag("padlive_stop_all"),
+            .testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(Icons.Filled.Stop, contentDescription = null, tint = Color.Black, modifier = Modifier.size(22.dp))
         com.pocketstudio.ui.FitText(
-            tr("Tout couper"), Modifier.fillMaxWidth().testTag("padlive_stop_all_words"), MaterialTheme.typography.labelSmall,
+            tr("Tout couper"), Modifier.fillMaxWidth().testTag("${tag}_words"), MaterialTheme.typography.labelSmall,
             color = Color.Black, maxLines = 2, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }

@@ -20,6 +20,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.learn.SoundGlossary
 import com.pocketstudio.ui.LocalHelpListen
+import com.pocketstudio.ui.LocalHelpPlaying
 
 /**
  * Opens the glossary from anywhere (Aide, Réglages, a « ? »): [open] with the word to look for ("" for all).
@@ -62,14 +63,20 @@ fun LearnLayer(content: @Composable () -> Unit) {
             stop = learnVm::stop,
         )
     }
-    val listen: (com.pocketstudio.ui.Help) -> (() -> Unit)? = remember {
-        { help ->
-            (SoundGlossary.forHelp(help.term) ?: SoundGlossary.forHelp(I18n.frenchOf(help.term)))?.let { word ->
-                { query = word.term; learnVm.play(word) }
-            }
-        }
+    // DIALOG-09 (lot RESTES-4): a help's « ▶ Écouter un exemple » plays (or stops) its example where it is, the help
+    // staying open, instead of closing it for the glossary's page.
+    val wordOf: (com.pocketstudio.ui.Help) -> com.pocketstudio.model.learn.SoundWord? = remember {
+        { help -> SoundGlossary.forHelp(help.term) ?: SoundGlossary.forHelp(I18n.frenchOf(help.term)) }
     }
-    CompositionLocalProvider(LocalLearn provides host, LocalHelpListen provides listen) {
+    val listen: (com.pocketstudio.ui.Help) -> (() -> Unit)? = remember {
+        { help -> wordOf(help)?.let { word -> { learnVm.toggle(word) } } }
+    }
+    val helpPlaying: @Composable (com.pocketstudio.ui.Help) -> Boolean = { help ->
+        val now by learnVm.playing.collectAsStateWithLifecycle()
+        val key = remember(help) { wordOf(help)?.key }
+        key != null && now?.key == key
+    }
+    CompositionLocalProvider(LocalLearn provides host, LocalHelpListen provides listen, LocalHelpPlaying provides helpPlaying) {
         content()
         query?.let { q ->
             val playing by learnVm.playing.collectAsStateWithLifecycle()

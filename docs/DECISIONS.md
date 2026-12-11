@@ -2009,3 +2009,4 @@
 - 2026-12-11 : go de Benjamin pour la BenStudio Test v31 = v30 + tout ce que FABLE-AUDIO-FULL aura codé ; compilée dès son pré-vol vert, testée par Moteur seul (3 min).
 - 2026-12-11 : DIALOG-43 contredit BenchTour4Test.kt:181-186 (champ sans curseur à l'ouverture). Choix A : le test ancien est réécrit pour le nouveau comportement (curseur au champ dès l'ouverture), cité comme remplacé par DIALOG-43. Raison : DIALOG-43 est la demande utilisateur. Retour arrière : revert du lot ACCUEIL-ASSISTANT-1.
 - 2026-12-11 : go de Benjamin (« Go ») lu comme le go de la v32 audio proposée dans le message précédent (seule demande en attente) ; lot confié à FABLE-AUDIO-FULL sur eq/fable-audio-full. Retour arrière : arrêter le lot.
+- 2026-12-11 : BenStudio Test v32 compilée en local depuis eq/bentest-v32 4048211ee (v31 + FABLE-AUDIO-FULL 298128b2 : 5 essais dont MMAP obligatoire, code système, journal audio), versionCode 32, check-apk OK, envoyée. Retour arrière : v31.

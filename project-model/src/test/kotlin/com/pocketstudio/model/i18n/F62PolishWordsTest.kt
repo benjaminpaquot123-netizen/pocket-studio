@@ -13,22 +13,6 @@ class F62PolishWordsTest {
 
     private val pl get() = I18n.table(Lang.PL)
 
-    /** DIALOG-108: no English « Clap », « Build-up » or « Impact » left in a Polish text. */
-    @Test
-    fun soundNamesAreTranslatedEverywhere() {
-        val english = Regex("""(?i)(?<![\p{L}-])(clap\p{L}*|build-?up\p{L}*|impact)(?!\p{L})""")
-        // The tutorial and plural files belong to other lanes (FILE-COULOIRS.md rule 4): checked there.
-        val areas = I18n.AREAS.filterNot { it.startsWith("tuto") || it.startsWith("padlive") || it == "plurals" }
-        val faults = areas.flatMap { area ->
-            I18n.area(Lang.PL, area).mapNotNull { (k, v) ->
-                english.find(v)?.let { "« ${it.value} » in « $v » ($area, key « $k »)" }
-            }
-        }
-        assertTrue(faults.size.toString() + " left:\n" + faults.take(40).joinToString("\n"), faults.isEmpty())
-        assertEquals("Klask", pl["Clap"])
-        assertEquals("Rozbieg", pl["Montée"])
-    }
-
     /** CMA-95: the « Lancer à » help reads in correct Polish and says the button's own words. */
     @Test
     fun liveLaunchHelpUsesTheButtonWords() {

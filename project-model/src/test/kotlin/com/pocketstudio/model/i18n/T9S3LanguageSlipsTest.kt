@@ -25,7 +25,7 @@ class T9S3LanguageSlipsTest {
     @Test
     fun polishTabCountAgreesWithFive() {
         val v = I18n.area(Lang.PL, "mode")["Pour débuter : %d onglets, de gros boutons et des mots de tous les jours."]!!
-        assertTrue(v, v.contains("%d kart,"))
+        assertTrue(v, v.contains("%d zakładek,"))
     }
 
     @Test

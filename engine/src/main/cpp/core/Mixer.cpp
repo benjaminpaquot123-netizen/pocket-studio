@@ -2,6 +2,9 @@
 #include "Params.h"
 
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
 
 namespace ps {
 
@@ -274,6 +277,32 @@ bool settlesInSilence(int type) {
             return false;
     }
 }
+// blockPeak(l, r, n) == 0, but it stops at the first sound, so a playing strip pays one sample,
+// not the whole block. A NaN on the left drops its pair there, so it does here (bits, not
+// std::isnan, which -ffast-math may fold away).
+bool silentBlock(const float* l, const float* r, int n) {
+    for (int i = 0; i < n; ++i) {
+        if (std::fabs(l[i]) > 0.0f || std::fabs(r[i]) > 0.0f) {
+            uint32_t a;
+            std::memcpy(&a, &l[i], sizeof a);
+            if ((a & 0x7fffffffu) <= 0x7f800000u) return false;
+        }
+    }
+    return true;
+}
+
+// The same test as std::isfinite on every sample (exponent bits all set = inf or NaN), written on
+// the bits so that the loop has no branch and the compiler runs it four or eight samples at a time.
+bool allFinite(const float* l, const float* r, int n) {
+    uint32_t bad = 0;
+    for (int i = 0; i < n; ++i) {
+        uint32_t a, b;
+        std::memcpy(&a, &l[i], sizeof a);
+        std::memcpy(&b, &r[i], sizeof b);
+        bad |= static_cast<uint32_t>((a & 0x7f800000u) == 0x7f800000u) | static_cast<uint32_t>((b & 0x7f800000u) == 0x7f800000u);
+    }
+    return bad == 0;
+}
 }  // namespace
 
 void Mixer::processInserts(int ch, float* l, float* r, int n) {
@@ -287,7 +316,7 @@ void Mixer::processInserts(int ch, float* l, float* r, int n) {
         const bool swapping = sw.type >= 0 || sw.fade < 1.0f;
         auto& quiet = quiet_[static_cast<size_t>(ch)][k];
         if (!swapping && g.on && g.mix >= 1.0f) {
-            const bool silentIn = blockPeak(l, r, n) == 0.0f;
+            const bool silentIn = silentBlock(l, r, n);
             if (silentIn && quiet >= quietFrames_ && settlesInSilence(slot.type())) {
                 meterReduction(ch, k, slot);
                 continue;  // silence in, silence out: l and r stay silent
@@ -725,8 +754,7 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
         // An effect that blew up (extreme settings on a very loud sound): this strip goes quiet
         // for one block and its effects start again from silence, instead of a NaN reaching the
         // buses and the master, where it would stay for good.
-        bool finite = true;
-        for (int i = 0; i < n; ++i) finite &= std::isfinite(chL_[static_cast<size_t>(i)]) && std::isfinite(chR_[static_cast<size_t>(i)]);
+        const bool finite = allFinite(chL_.data(), chR_.data(), n);
         if (!finite) {
             std::fill(chL_.begin(), chL_.begin() + n, 0.0f);
             std::fill(chR_.begin(), chR_.begin() + n, 0.0f);
@@ -758,20 +786,61 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
         }
         // Lot E: a « returns only » stem keeps every strip out of the mix (its sends still feed the buses).
         const bool toMix = stemMode_ < StemReturn0 || pad || isLayer(ch);
-        for (int i = 0; i < n; ++i) {
-            const float l = chL_[static_cast<size_t>(i)] * s.gainL.next();
-            const float r = chR_[static_cast<size_t>(i)] * s.gainR.next();
-            if (toMix) {
-                toL[i] += l;
-                toR[i] += r;
+        // The strip after its fader, in place (chL_ is this strip's own until the next one), in
+        // separate passes: each output sample gets the same sums in the same order as one pass
+        // did, but a gain at rest is one value for the whole block, so the passes have no chain
+        // from one sample to the next and run several samples at a time.
+        float* sl = chL_.data();
+        float* sr = chR_.data();
+        if (s.gainL.atRest() && s.gainR.atRest()) {
+            const float gl = s.gainL.target(), gr = s.gainR.target();
+            for (int i = 0; i < n; ++i) {
+                sl[i] *= gl;
+                sr[i] *= gr;
             }
-            for (size_t b = 0; b < kBuses; ++b) {
-                const float g = s.sendGain[b].next();
-                busL_[b][static_cast<size_t>(i)] += l * g;
-                busR_[b][static_cast<size_t>(i)] += r * g;
+            s.gainL.snap(gl);
+            s.gainR.snap(gr);
+        } else {
+            for (int i = 0; i < n; ++i) {
+                sl[i] *= s.gainL.next();
+                sr[i] *= s.gainR.next();
             }
-            peak = std::max(peak, std::max(std::fabs(l), std::fabs(r)));
         }
+        if (toMix) {
+            for (int i = 0; i < n; ++i) {
+                toL[i] += sl[i];
+                toR[i] += sr[i];
+            }
+        }
+        // Only a finite strip may skip a send at 0: inf * 0 is NaN, and the bus would have had it.
+        int stripFinite = -1;  // not looked at yet
+        for (size_t b = 0; b < kBuses; ++b) {
+            auto& send = s.sendGain[b];
+            float* bl = busL_[b].data();
+            float* br = busR_[b].data();
+            if (send.atRest()) {
+                const float g = send.target();
+                send.snap(g);
+                // A send at rest at +0 (atRest leaves -0 out) of a finite strip adds only zeros: a
+                // bus starts the block at +0 and a sum of floats never makes -0 from it, so they
+                // would change nothing.
+                if (g == 0.0f) {
+                    if (stripFinite < 0) stripFinite = allFinite(sl, sr, n) ? 1 : 0;
+                    if (stripFinite) continue;
+                }
+                for (int i = 0; i < n; ++i) {
+                    bl[i] += sl[i] * g;
+                    br[i] += sr[i] * g;
+                }
+            } else {
+                for (int i = 0; i < n; ++i) {
+                    const float g = send.next();
+                    bl[i] += sl[i] * g;
+                    br[i] += sr[i] * g;
+                }
+            }
+        }
+        peak = blockPeak(sl, sr, n);
         blockPeaks[static_cast<size_t>(ch)] = peak;
     }
     // The whole mix into the buses (the build-up, a whole-mix throw).
@@ -869,11 +938,7 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
     // left there would keep the whole output silent for good. Checked before the Live effects,
     // which write what they hear into their memory with every NaN made 0 (the NaN's source would
     // then never be found nor reset), and once more after them, for their own state.
-    auto finiteMix = [this, n]() {
-        bool finite = true;
-        for (int i = 0; i < n; ++i) finite &= std::isfinite(mL_[static_cast<size_t>(i)]) && std::isfinite(mR_[static_cast<size_t>(i)]);
-        return finite;
-    };
+    auto finiteMix = [this, n]() { return allFinite(mL_.data(), mR_.data(), n); };
     if (!finiteMix()) {
         std::fill(mL_.begin(), mL_.begin() + n, 0.0f);
         std::fill(mR_.begin(), mR_.begin() + n, 0.0f);
@@ -961,8 +1026,25 @@ void Mixer::processChunk(const float* const* channels, const float* const* right
 }
 
 float Mixer::blockPeak(const float* l, const float* r, int n) {
-    float peak = 0.0f;
-    for (int i = 0; i < n; ++i) peak = std::max(peak, std::max(std::fabs(l[i]), std::fabs(r[i])));
+    // The largest size in the block, as the plain std::max loop gives it, NaN left out. Done on
+    // the bits: the sizes of floats that are not NaN rank as their bit patterns do (sign
+    // cleared), a NaN's pattern is above infinity's and counts as 0. Whole
+    // numbers have a max the compiler runs four samples at a time; the answer is the same float.
+    int32_t m = 0;
+    for (int i = 0; i < n; ++i) {
+        int32_t a, b;
+        std::memcpy(&a, &l[i], sizeof a);
+        std::memcpy(&b, &r[i], sizeof b);
+        a &= 0x7fffffff;
+        b &= 0x7fffffff;
+        // As std::max(|l|, |r|) then std::max(peak, that): a NaN on the left drops the pair, a
+        // NaN on the right drops itself.
+        b = (a > 0x7f800000 || b > 0x7f800000) ? 0 : b;
+        a = a > 0x7f800000 ? 0 : a;
+        m = std::max(m, std::max(a, b));
+    }
+    float peak;
+    std::memcpy(&peak, &m, sizeof peak);
     return peak;
 }
 

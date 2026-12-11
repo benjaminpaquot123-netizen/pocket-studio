@@ -359,9 +359,12 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     val shareHere = !ui.undoAtThumb
     val rowWidth = (if (ui.undo) maxWidth else maxWidth + BUTTON) - (partRoom - BUTTON)
     // A narrow bar (the keys on a small phone at 130 %): « ▶ le morceau » goes up to the name's line, at its end.
-    val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (ui.redoFirst) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
+    // SEA-47: ↷'s 48 dp are kept for it as soon as ↶ is up here, so the first ↶ (which brings ↷) never sends
+    // « ▶ le morceau » up to the name's line, which would move ↶ from under the thumb.
+    val redoRoom = ui.redoFirst || (ui.undo && !ui.undoAtThumb)
+    val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (redoRoom) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-    fun fit(w: Dp) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = ui.redoFirst, fontScale = fontScale)
+    fun fit(w: Dp, redoFirst: Boolean = ui.redoFirst) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = redoFirst, fontScale = fontScale)
     // Report 0.22.1: ↶ at the thumb and no room for ↷ here: ↶ is not shown up here either, its 48 dp go to the rest
     // (on Sons the name had gone to a line of its own). ↷ stays at the thumb with it.
     val fitted = fit(rowWidth).let { if (ui.undo && ui.undoAtThumb && !(it.showRedo && ui.redo)) fit(rowWidth + BUTTON).copy(showRedo = false) else it }
@@ -372,6 +375,10 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     val showRedo = layout.showRedo && ui.redo
     // Report 0.22.1: ↶ and ↷ go together; ↷ without room here, both stay at the thumb only.
     val showUndo = ui.undo && (!ui.undoAtThumb || showRedo)
+    // SEA-47 (lot F29): where ↷ comes only after a first ↶ (the Mode simple, or a narrow bar where ↷ has nowhere else),
+    // it came in after ↶ and pushed it 48 dp aside: a second tap at the same spot hit « Rétablir ». There ↷ comes in
+    // before ↶, so ↶ stays under the thumb. A wide Pro bar, where ↷ is always there, keeps ↶ ↷.
+    val redoBeforeUndo = !ui.undoAtThumb && (ui.mode == true || (ui.redoFirst && !fit(rowWidth, redoFirst = false).showRedo))
     androidx.compose.foundation.layout.Column {
     // Squeezed (a small phone with a big text size): the project's name gets a line of its own
     // above the buttons (never gone), the folder alone stays in the row.
@@ -502,14 +509,18 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
         if (ui.scene != null && layout.scene != SceneChipMode.Hidden) {
             SceneChip(ui.scene, layout.scene == SceneChipMode.Full, layout.sceneMaxWidth, actions, onRename)
         }
+        val redoButton: @Composable () -> Unit = {
+            if (showRedo) {
+                IconButton(onClick = actions.redo, enabled = ui.canRedo, modifier = Modifier.testTag("top_redo")) {
+                    Icon(Icons.AutoMirrored.Filled.Redo, contentDescription = tr("Rétablir"))
+                }
+            }
+        }
+        if (redoBeforeUndo) redoButton()
         if (showUndo) IconButton(onClick = actions.undo, enabled = ui.canUndo, modifier = Modifier.spot("top_undo", tr("Annuler (défaire)")).testTag("top_undo")) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler la dernière action"))
         }
-        if (showRedo) {
-            IconButton(onClick = actions.redo, enabled = ui.canRedo, modifier = Modifier.testTag("top_redo")) {
-                Icon(Icons.AutoMirrored.Filled.Redo, contentDescription = tr("Rétablir"))
-            }
-        }
+        if (!redoBeforeUndo) redoButton()
         // Record: a red dot, pulsing and glowing while armed.
         // Report 0.22.1-7 (lights/frames): the pulse ran on every frame of every tab even when nothing recorded, and was
         // read while composing, so the bar was composed and the window drawn again at each vsync (Live: 594 frames in

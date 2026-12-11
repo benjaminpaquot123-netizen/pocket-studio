@@ -20,6 +20,9 @@ object DefaultNames {
      */
     const val ACID = "Acid 303"
 
+    /** The audio track a take's live pads become (lot RESTES-PADLIVE, LP-10): shown in the interface's language. */
+    const val PADS_LIVE = "Pads live"
+
     /** App names renamed since: the old French one → the one shown now. */
     private val RENAMED = mapOf("Basse acide" to ACID)
 
@@ -30,7 +33,7 @@ object DefaultNames {
                 "Nouveau projet", "Mon premier rythme", "Mon projet", "Mon morceau", "Mon son",
                 "Synthé", "Basse", "Nappe", "Lead", "Batterie", ACID, "Remix", "Piste", "Sample",
                 "Son importé", "Morceau 1 mesure", "Voix", SimpleMelody.NAME, StarterWizard.RISER_TRACK, StarterWizard.OLD_RISER_TRACK, StarterWizard.SUB_TRACK, StarterWizard.SUB_DROP_TRACK,
-                StarterWizard.COUNTER_TRACK,
+                StarterWizard.COUNTER_TRACK, PADS_LIVE,
             ) + TrackKind.entries.map { it.trackName } + StarterWizard.CHORD_TRACK_NAMES + Demos.ALL.map { it.first } + StarterWizard.STYLES.map { it.name } +
                 // The ready-to-play live pads and the party sounds put on a pad (Benjamin's list n° 12).
                 LiveStarter.PADS.map { it.name } + PartySounds.ALL.map { it.name } +

@@ -11,7 +11,7 @@
   "Un passage de la chanson dans cette case : il part sur la mesure et suit le tempo.": "Un passaggio della canzone in questa casella: parte sulla battuta e segue il tempo.",
   "« %1$s » est dans la case Remix de la brique %2$s.": "“%1$s” è nella casella Remix del blocco %2$s.",
   "Pose du son sur le pad %s…": "Posa del suono sul pad %s…",
-  "le pad %s": "il pad %s",
+  "le pad %s": "sul pad %s",
   "Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place.": "Non è stato possibile salvare il suono sul telefono: forse manca spazio.",
   "La page Live : une case par piste et par brique. Touche une case pour la lancer au prochain départ (« Lancer à » : la mesure, 2 mesures…) ; une case vide te propose d'y mettre un son ou de t'y enregistrer. La colonne Remix joue des passages de ta chanson séparée.": "La pagina Live: una casella per traccia e per blocco. Tocca una casella per lanciarla al prossimo avvio (“Lancia a”: la battuta, 2 battute…); una casella vuota ti propone di metterci un suono o di registrarti. La colonna Remix suona passaggi della tua canzone separata.",
   "Enregistrer ma performance": "Registra la mia performance",
@@ -64,5 +64,6 @@
   "%d passages": "%d passaggi",
   "1 partie différente": "1 parte diversa",
   "%d parties différentes": "%d parti diverse",
-  "« Partager » renomme « %s » en « %s ».": "“Condividi” rinomina “%s” in “%s”."
+  "« Partager » renomme « %s » en « %s ».": "“Condividi” rinomina “%s” in “%s”.",
+  "Fermer le panneau": "Chiudi pannello"
 }

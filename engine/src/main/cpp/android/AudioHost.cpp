@@ -67,11 +67,18 @@ int64_t steadyNowMs() {
 }  // namespace
 
 bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
+    // MS29-03: MMAP allowed (the fast AAudio path) before any try, when the phone supports it.
+    const bool mmapSupported = oboe::OboeExtensions::isMMapSupported();
+    if (OutputOpenPolicy::shouldEnableMMap(mmapSupported, oboe::OboeExtensions::isMMapEnabled())) {
+        const int32_t r = oboe::OboeExtensions::setMMapEnabled(true);
+        if (r != 0) LOGW("output: enabling MMAP failed: %d", r);
+    }
     auto openOnce = [this](bool exclusive) {
+        const auto want = OutputOpenPolicy::request(exclusive);
         oboe::AudioStreamBuilder builder;
         builder.setDirection(oboe::Direction::Output)
-            ->setPerformanceMode(oboe::PerformanceMode::LowLatency)
-            ->setSharingMode(exclusive ? oboe::SharingMode::Exclusive : oboe::SharingMode::Shared)
+            ->setPerformanceMode(want.lowLatency ? oboe::PerformanceMode::LowLatency : oboe::PerformanceMode::None)
+            ->setSharingMode(want.exclusive ? oboe::SharingMode::Exclusive : oboe::SharingMode::Shared)
             ->setFormat(oboe::AudioFormat::Float)
             ->setChannelCount(kOutputChannels)
             // V30: no forced rate (the phone's native rate keeps the fast path, no resampler) and
@@ -103,8 +110,15 @@ bool AudioHost::openOutputLocked(oboe::SharingMode sharing, bool latencyTest) {
         [](const char* what, int a, int b) { LOGW("%s: %d, %d", what, a, b); });
     if (outcome.got == OutputOpenPolicy::Failed || !output_) {
         output_.reset();
+        outputFallback_.store(static_cast<int>(OutputOpenPolicy::Fallback::OpenFailed), std::memory_order_relaxed);
         return false;
     }
+    const auto reason = OutputOpenPolicy::fallbackReason(
+        sharing == oboe::SharingMode::Exclusive, outcome,
+        output_->getPerformanceMode() == oboe::PerformanceMode::LowLatency, mmapSupported,
+        oboe::OboeExtensions::isMMapUsed(output_.get()));
+    outputFallback_.store(static_cast<int>(reason), std::memory_order_relaxed);
+    if (reason != OutputOpenPolicy::Fallback::None) LOGW("output: fallback: %s", OutputOpenPolicy::fallbackText(reason));
     // Two bursts is the usual sweet spot between latency and glitch safety (user setting),
     // grown by info() after underruns (tunedBursts_), kept across reopens; the latency test
     // measures with the user's setting and leaves the learned size for the next usual output.

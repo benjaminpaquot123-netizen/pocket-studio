@@ -5,6 +5,12 @@ REPRISE 2026-12-07 (Benjamin : « Reprise total »). 2026-12-08 10 h 05 : paquet
 Audit de reprise (2026-12-06 soir) : `docs/audits/ultra/AUDIT-REPRISE-2026-12-06.md`. À lire avant d'ouvrir L31-CI : L31-CI élargi (test de vitesse moteur, shards), pré-vol « textes » dans chaque fiche, lot AppRoot tôt, fichiers chauds regroupés en vague 2, pas de vague 3 hors textes.
 Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèle ». Avant d'ouvrir : L31-CI élargi seul, puis un lot de tri qui redécoupe FILE-PRIORITE.md en dix couloirs de fichiers (section 8 de l'audit) ; mettre « dix » dans CLAUDE.md à la place de « trois ».
 
+- 2026-12-11 : paquet 13 entré (BIBLIO-2, SYNTH-6, MIXEUR-1 ; CI 1129 verte).
+- 2026-12-11 : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5) entré dans l'intégration, CI 1128 verte. Suivant : paquet 13 (BIBLIO-2, SYNTH-6, MIXEUR-1).
+- 2026-12-11 05 h 00 : paquet 11b (RESTES-PADLIVE, ECOUTE-ACID-2, BANC-INST-6) entré (CI 1127 verte sur 391dc908d, juge 166/166). Prochaine étape : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5) remonté, pré-vol puis CI ; puis 13 (BIBLIO-2, SYNTH-6, MIXEUR-1), 14 (MORCEAU-7, RYTHME-3, COQUILLE-5), 15 (TUTO-7).
+- 2026-12-11 04 h 05 : paquet 10 (PADLIVE-1 + 1b, ACID-ASSIST-1, TUTO-NUANCE) entré (CI 1126 verte sur bf098fb3d, juge 166/166, 56 captures périmées). Prochaine étape : paquet 11 (RESTES-PADLIVE, ECOUTE-ACID-2, BANC-INST-6) remonté sur l'intégration, pré-vol puis CI ; puis paquet 12 (MOTEUR-1, BARRE-4, BARRE-5), puis paquet 13 (BIBLIO-2, SYNTH-6, MIXEUR-1).
+- 2026-12-11 01 h 20 : paquet 9 (COQUILLE-3, COQUILLE-4, BANC-INST-5, ACCUEIL-1, ECOUTE-V29) entré (CI 1124 verte, 52 captures périmées). Prochaine étape : paquet 10 (PADLIVE-1, ACID-ASSIST-1, TUTO-NUANCE) remonté sur l'intégration, pré-vol puis CI ; paquet 11 (RESTES-PADLIVE, ECOUTE-POP-ACID, BANC-INST-6) ensuite.
+- 2026-12-10 21 h 55 : paquet 8 entré (CI 1121 verte). Prochaine étape : paquet 9 (COQUILLE-4 + BANC-INST-5), pré-vol puis CI ; ECOUTE-V29 corrige les sons de Moteur seul.
 - 2026-12-10 08 h 25 : rapport Moteur seul reçu ; ouverts : tri Moteur seul et lot SON-1 (V26-10 d'abord mesuré). Prochaine étape : leurs « fini », puis lot suivant de la file.
 - 2026-12-10 08 h 10 : BenStudio Test v27 envoyée (bd0b74782, eq/bentest-v27, 100 scénarios au robot). Prochaine étape : attendre le rapport v27 de Benjamin, puis le chantier du kick.
 - 2026-12-10 01 h 5x : paquet 2 (r2bis, sondes, K4) entré (CI 1102 verte). Prochaine étape : demander à Benjamin le go de la BenStudio Test v27 (rien sans lui), puis le chantier du kick.
@@ -12,6 +18,10 @@ Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèl
 - 2026-12-09 17 h 45 : paquet v26 (v25 + lot R) entré (CI 1099 verte à la relance). Prochaine étape : CI complète sur la tête de l'intégration, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).
 - 2026-12-09 17 h 0x : paquet v25 entré (CI 1098 verte). Prochaine étape : CI du paquet v26 (v25 + lot R), entrée, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).
 - 2026-12-09 01 h xx : paquet v24b entré (lot E, DIALOG-80 ; CI 1096 verte). Prochaine étape : BenStudio Test v24 chez Benjamin ; attendre son rapport complet (tests et scénarios), puis D1/D2 et les lots du rapport.
+> **2026-12-11 10 h 35** : paquet 15 entré (CI 1134 verte, 060a17f8b) : TUTO-7, GUIDE-1, TEXTES-IT-PL-TR. BenStudio Test v30 envoyée (moteur : Usage::Game + fréquence d'origine). Suivant : paquet 16.
+
+> **2026-12-10 21 h 1x** : paquet 7 entré (CI 1118 verte, 659118b87) : SYNTH-1, BANC-INST-2, BANC-INST-3. BenStudio Test v29 envoyée. Suivant : paquet 8 (COQUILLE-2, BANC-INST-4, BARRE-1), puis paquet 9 (COQUILLE-4, BANC-INST-5).
+
 > **2026-12-10 18 h 0x** : paquet 6 entré (CI 1113 verte) : MS-3, MS-4, GUIDE-3, GUIDE-4. Suivant : paquet 7 (SYNTH-1, BANC-INST-2, BANC-INST-3), puis CI complète de l'intégration et « go » de Benjamin pour BenStudio Test v29.
 
 > **2026-12-10 14 h 5x** : paquet 5 entré (CI 1108 verte, e4c39efc) : tri des kicks de Benjamin (808 retirées, verts gardés, kick du tuto par style), sons (SONS-1), coquilles (COQUILLE-1). KICK-4 abandonné sur l'écoute de Benjamin. Suivant : paquet 6 (MS-4, GUIDE-4, SYNTH-1).
@@ -146,3 +156,4 @@ Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
 - 2026-12-08 : paquet 13 entré (CI 1091 verte sur 1f4d025e) : cœur 3, chaîne tuto 1 à 4 « tentés ».
 - 2026-12-10 : paquet 3 entré dans l'intégration (CI 1103 verte à la relance). En cours : GUIDE-3, MS-3, SONS-1, KICK-3 ; paquet 4 à monter (SON-2, KICK-1/2, GUIDE-1/2, COQUILLE-1).
 - 2026-12-10 : paquet 4 entré dans l'intégration (CI 1105 verte : son, kick pur, guide 1-2).
+- 2026-12-11 : paquet 14 entré dans l'intégration (CI 1131 verte : parties du morceau, rythme, coquilles).

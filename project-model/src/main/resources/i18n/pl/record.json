@@ -49,7 +49,7 @@
   "Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.": "Wszystkie ścieżki audio są zajęte: pady live z tego nagrania nie zostały zachowane.",
   "Écriture des pads live…": "Zapisuję pady live…",
   "Les pads live de ta prise sont sur la piste audio « %s ».": "Pady live z twojego nagrania są na ścieżce audio „%s”.",
-  "Pads enregistrés, pas M : pour un break, utilise ■.": "Pady nagrane, M nie: do przerwy użyj ■.",
+  "Pads enregistrés, pas M : pour un break, utilise ■.": "Nagrywają się pady, ale nie wyciszenia ścieżek: do przerwy użyj ■.",
   "Pas de piste à jouer : ajoute une piste dans Synthé.": "Brak ścieżki do grania: dodaj ją w Syntezatorze.",
   "Octave plus grave": "Oktawa niżej",
   "Octave plus aiguë": "Oktawa wyżej",

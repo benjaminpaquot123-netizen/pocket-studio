@@ -1,30 +1,67 @@
 package com.pocketstudio.bentest
 
+import android.content.Context
+import android.net.Uri
+import com.pocketstudio.app.audio.AudioDecoder
+import com.pocketstudio.app.library.SoundLibraryViewModel
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.engine.OfflineExport
+import com.pocketstudio.model.Project
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.security.MessageDigest
 
 /**
- * « Moteur seul »'s sounds: made here, never shipped (no audio in git). The same numbers as
- * scripts/bench/moteur-seul.py's `synth` (a decaying triangle with a little noise), bit for bit:
- * engine/bench/data/moteur-seul/reference.tsv keeps each sound's sha256, MoteurSeulTest checks it.
+ * MS29-01: « Moteur seul »'s sounds are the app's own, read on the phone, never shipped twice (no audio in git): a
+ * default sound (assets packs-defaut/, named by its sha256) or a built-in kit voice rendered as the sound library
+ * renders it. The same samples as scripts/bench/moteur-seul.py's `synth` on Linux.
  */
 internal object MoteurSeulSons {
-    /** Sound [sid], [frames] long, the same value on each of [channels], interleaved. */
-    fun synth(sid: Int, frames: Int, channels: Int): FloatArray {
-        val period = 60 + (sid * 53) % 400
-        var x = (sid.toLong() * 7919 + 1) and 0x7FFFFFFF
-        val out = FloatArray(frames * channels)
-        for (i in 0 until frames) {
-            val tri = 4.0 * Math.abs((i % period).toDouble() / period - 0.5) - 1.0
-            val e = 1.0 - i.toDouble() / frames
-            x = (x * 1103515245 + 12345) and 0x7FFFFFFF
-            val nz = x / 2147483648.0 * 2.0 - 1.0
-            val v = (0.35 * (e * e) * (0.7 * tri + 0.3 * nz)).toFloat()
-            for (c in 0 until channels) out[i * channels + c] = v
+    private const val INDEX = "packs-defaut/index.txt"
+    private const val KIT_FRAMES = 72000L
+
+    /** The default sound whose sha256 starts with [sha16], decoded; its channel count must be [canaux]. */
+    fun defaut(ctx: Context, sha16: String, canaux: Int): FloatArray {
+        val chemin = ctx.assets.open(INDEX).bufferedReader().use { r ->
+            r.readLines().map { it.trim().split(' ') }.filter { it.size == 2 && it[1].startsWith(sha16) }
+        }.singleOrNull()?.get(0) ?: error("default sound $sha16 not in the app")
+        val copie = File(ctx.cacheDir, "moteur-seul/$sha16.flac")
+        if (!copie.isFile) {
+            copie.parentFile?.mkdirs()
+            val tmp = File(copie.path + ".tmp")
+            ctx.assets.open("packs-defaut/$chemin").use { i -> tmp.outputStream().use { i.copyTo(it) } }
+            tmp.renameTo(copie)
         }
-        return out
+        val pcm = AudioDecoder.decode(ctx, Uri.fromFile(copie))
+        check(pcm.channels == canaux) { "default sound $sha16: ${pcm.channels} channels, $canaux expected" }
+        return pcm.data
     }
+
+    /** Kit voice [voix] as the sound library makes it (kit v3, 120 BPM, one hit, silent end dropped), stereo. */
+    suspend fun kit(voix: Int): FloatArray {
+        val job = withContext(Dispatchers.Default) { OfflineExport(preview = true) }
+        val data = try {
+            withContext(Dispatchers.Main) {
+                NativeEngine.captureInto(job) {
+                    NativeEngine.setKitVersion(Project.KIT_V3)
+                    NativeEngine.setTempo(120.0)
+                    NativeEngine.setPatternSteps(16)
+                    NativeEngine.setDrumHit(voix, 0, 1f)
+                }
+            }
+            withContext(Dispatchers.Default) { job.renderToArray(KIT_FRAMES, 0) }
+        } finally {
+            withContext(NonCancellable + Dispatchers.Main) { job.close() }
+        }
+        return if (data.isEmpty()) data else SoundLibraryViewModel.trimSilence(data)
+    }
+
+    /** [data] cut or padded with silence to [frames] frames of [canaux] channels. */
+    fun ajuste(data: FloatArray, frames: Int, canaux: Int): FloatArray = data.copyOf(frames * canaux)
 
     /** sha256 of [data] as float32 little-endian (the .f32 files ps_live reads). */
     fun sha256(data: FloatArray): String {

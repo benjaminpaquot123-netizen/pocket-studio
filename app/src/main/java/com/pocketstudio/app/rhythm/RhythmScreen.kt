@@ -1038,6 +1038,8 @@ private fun StepGrid(
                 cells, cells.filter { hits[it] != null || project.drums.lanes[lane].covering(it) != null }.toSet(), bar * per, (bar + 1) * per,
             )
         }
+        // Lot RYTHME-3, SONS-18: the name the pad shows, said once for all its cells.
+        val padSaid = padName(project, lane)
         for (row in 0 until 2) {
             // Lot TUTO-3, TUTOB-29 (RhythmHeadTutoTest, ar at 200 %): the tutorial's panel knows where the first row ends.
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = if (row == 0 && tutoActive) Modifier.onGloballyPositioned { c ->
@@ -1131,8 +1133,9 @@ private fun StepGrid(
                                 },
                             )
                             // Audit final (22): TalkBack says the step and what is on it.
+                            // Lot RYTHME-3, SONS-18: the pad's name too, as on « Tous les pads ».
                             .semantics(mergeDescendants = true) {
-                                contentDescription = tr("Pas %d", step % per + 1)
+                                contentDescription = padSaid + ", " + tr("Pas %d", step % per + 1)
                                 // Audit ultra round 1, n° 34 (seat B d): the tutorial's dotted cells said « vide » like the others.
                                 stateDescription = when {
                                     ownerHit != null -> tr("dans le triolet")
@@ -1916,7 +1919,7 @@ internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: 
         val crosses = com.pocketstudio.app.tuto.TutoHints.erase.orEmpty().entries.sumOf { (lane, steps) ->
             steps.count { it / project.stepsPerBar == bar && project.drums.lanes.getOrNull(lane)?.hits?.get(it) != null }
         }
-        if (crosses > 0) TutoCrossesSaid(crosses)
+        if (crosses > 0) TutoCrossesSaid(crosses, order = true)
         project.drums.lanes.forEachIndexed { lane, l ->
             val color = DrumKitInfo.colors[lane]
             // Tour 8 (control seat d, ch.3 in « Tous les pads »): the dotted cell to touch first ringed here too.
@@ -1926,8 +1929,9 @@ internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: 
                     cells, cells.filter { l.hits[it] != null || l.covering(it) != null }.toSet(), bar * project.stepsPerBar, (bar + 1) * project.stepsPerBar,
                 )
             }
+            val rowName = DrumKitInfo.names[lane]
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(DrumKitInfo.names[lane], style = MaterialTheme.typography.labelSmall, maxLines = 1,
+                Text(rowName, style = MaterialTheme.typography.labelSmall, maxLines = 1,
                     color = if (l.hits.keys.none { it < project.drums.steps }) Neon.TextSecondary else Neon.TextPrimary, modifier = Modifier.width(72.dp),
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 // AC-7 (tour 14 acidcore, gêne 7): a finger drawn along a row paints its pad's cells (or erases them,
@@ -1984,8 +1988,10 @@ internal fun AllPadsGrid(project: Project, bar: Int, currentStep: Int, actions: 
                             .clickable { actions.toggleHit(lane, step) }
                             // Round 3, n° 37: each cell named (its pad, its step) and on or off, as the step grid's cells.
                             .semantics {
-                                contentDescription = DrumKitInfo.names[lane] + ", " + tr("Pas %d", col + 1)
+                                contentDescription = rowName + ", " + tr("Pas %d", col + 1)
                                 selected = hit != null
+                                // Lot RYTHME-3, SONS-18: « vide » or the hit, said as on the pad's own grid.
+                                stateDescription = stepState(hit)
                             }
                             .testTag("cell_${lane}_$step"),
                     ) {
@@ -2045,11 +2051,17 @@ private fun HeadBesideChip(head: @Composable () -> Unit, chip: @Composable () ->
     }
 }
 
-/** Tour 11, lot R, N3: « 1 coup en trop ici (barré) », the tutorial's crosses on the grid shown said in words. */
+/**
+ * Tour 11, lot R, N3: « 1 coup en trop ici (barré) », the tutorial's crosses on the grid shown said in words, beside the
+ * pad's line of dotted cells. Lot RYTHME-3, TUTOB-34: on « Tous les pads », where no pad's line says the step,
+ * [order] says it as the step's order, « Efface 1 coup ici (croix rouge) », not « en trop (barré) » like a fault.
+ */
 @Composable
-private fun TutoCrossesSaid(count: Int) {
+private fun TutoCrossesSaid(count: Int, order: Boolean = false) {
     Text(
-        trCount(count, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)"),
+        // Paquet 14: the step's order, then « barré » as the crossed cells say it (T11RTutoCrossSaidTest).
+        if (order) com.pocketstudio.app.tuto.tutoNotesStray(count) + " · " + tr("barré : à enlever")
+        else trCount(count, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)"),
         style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 2.dp).testTag("tuto_crosses_said"),
     )

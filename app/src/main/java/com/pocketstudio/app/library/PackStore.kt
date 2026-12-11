@@ -27,6 +27,9 @@ object PackStore {
     const val CATALOGUE = RELEASES + "sons-packs/index.json"
     /** Where the packs are downloaded from (a test points it at a stand-in server). */
     internal var releasesBase = RELEASES
+
+    /** Tests: the catalogue as the network would give it, without any network (null: the real fetch; an app never sets it). */
+    @Volatile internal var catalogueForTest: (() -> PackIndex?)? = null
     private const val CATALOGUE_MAX = 1_000_000
 
     /** The list of packs the Packs workflow published (53: styles, machines, current sounds); null would mean none published yet. */
@@ -127,6 +130,7 @@ object PackStore {
 
     /** The list of packs: the catalogue, its last copy, or the pinned index; null when none is published yet. */
     fun fetchIndex(context: Context): PackIndex? {
+        catalogueForTest?.let { return it() }
         // Next to the packs (left out of backups like them).
         val saved = File(dir(context), "catalogue.json")
         runCatching { fetchCatalogue() }.getOrNull()?.let { (text, index) ->

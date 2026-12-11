@@ -282,19 +282,7 @@ fun SynthScreen(
         // A tablet held upright (an 8.7" one is 600 dp wide): taller keys, and in Notes mode a
         // keyboard under the piano roll to hear and record notes while they are seen.
         val tabletUpright = !landscape && (tablet || maxWidth >= TABLET_WIDTH)
-        val rollHeight = when {
-            // Audit final (09): lying down, the grid takes the height (the tools above scroll away).
-            landscape -> (maxHeight - 64.dp).coerceAtLeast(160.dp)
-            // Room left for the keyboard under it (once the tools above are scrolled away)…
-            // Audit ultra round 2, n° 27 (seat B c, a foldable opened: 300 dp of grid, about 450 px of 1243): … when both
-            // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
-            tabletUpright -> if (maxHeight - 480.dp >= 300.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
-            // Audit ultra round 12, T12-18: a phone's 380 dp at most, never taller than the page's box (130 % with the
-            // Guide's bar under it: about 220 dp), the roll's tools row a short scroll above it. Not during the tutorial:
-            // its panel brings the roll up and frames the dotted notes in 380 dp (Tour6TutoFlechesRollTest, 130 %).
-            com.pocketstudio.app.tuto.TutoHints.active -> 380.dp
-            else -> minOf(380.dp, maxHeight - 48.dp).coerceAtLeast(160.dp)
-        }
+        val rollHeight = notesRollHeight(maxHeight, landscape, tabletUpright, com.pocketstudio.app.tuto.TutoHints.active)
         // A wide tablet held upright: a wider keyboard (three octaves, like lying down).
         val wide = maxWidth >= com.pocketstudio.ui.TWO_PANES_FROM
         val uprightOctaves = if (wide) 3 else 2
@@ -461,6 +449,11 @@ fun SynthScreen(
             var recordTall by remember { mutableStateOf(0) }
             var barTall by remember { mutableStateOf(0) }
             val page = rememberScrollState()
+            // SYNTH-6 (SONS-32): down in the sound's settings, Back takes the page up to the keys first (it left the
+            // project at once); with the keys in sight, Back goes on as before.
+            androidx.activity.compose.BackHandler(enabled = backOn && page.value > 0 && !keyboardInView) {
+                scope.launch { page.animateScrollTo(0) }
+            }
             Column(
                 Modifier.fillMaxSize().verticalScroll(page).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -726,10 +719,30 @@ private fun ChordChip(on: Boolean, onChange: (Boolean) -> Unit) {
 private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: SoundBrowserUi?) {
     NeonCard {
         SectionLabel(tr("Sons prêts à jouer"), foldKey = "Sons prêts à jouer")
-        if (browser != null) SoundBrowser(browser)
+        if (browser != null) SoundBrowser(steadyFamily(browser))
         // Chips go to a second line rather than squeeze (« Pluck » cut in two on a narrow screen).
         else androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { PresetChips(patch, actions) }
     }
+}
+
+/**
+ * SYNTH-6 (SONS-35): a slider moved makes the sound none of the presets: the browser then stays on the family it
+ * showed (it opened the track's, changed height, and the sliders under it jumped away from the finger).
+ */
+@Composable
+private fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
+    // Keyed by the track's family: another track starts afresh (never the folder left open for the previous one).
+    val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(1) } // a plain box: written while composing, read alone
+    val preset = ui.sounds.firstOrNull { it.name == ui.current }
+    if (preset != null) last[0] = preset.category
+    val keep = last[0]
+    if (ui.current != null && (preset != null || ui.favorites.any { it.name == ui.current })) return ui
+    if (keep == null || keep == ui.family) return ui
+    return SoundBrowserUi(
+        ui.categories, ui.sounds, ui.favorites, ui.current, ui.pick, ui.pickFavorite, ui.deleteFavorite, ui.random, ui.save,
+        ui.tag, ui.describe, ui.extras, family = keep, saveNamed = ui.saveNamed, nextName = ui.nextName, keptAs = ui.keptAs,
+        rename = ui.rename,
+    )
 }
 
 /** The track's sound on the synth screen ([SoundArea]), as a spot. */
@@ -1088,3 +1101,23 @@ private fun Key(
         }
     }
 }
+
+/** The note grid's height in Notes mode, from the page's box ([maxHeight]). */
+internal fun notesRollHeight(maxHeight: androidx.compose.ui.unit.Dp, landscape: Boolean, tabletUpright: Boolean, tuto: Boolean): androidx.compose.ui.unit.Dp =
+    when {
+        // Audit final (09): lying down, the grid takes the height (the tools above scroll away).
+        landscape -> (maxHeight - 64.dp).coerceAtLeast(160.dp)
+        // Room left for the keyboard under it (once the tools above are scrolled away)…
+        // Audit ultra round 2, n° 27 (seat B c, a foldable opened: 300 dp of grid, about 450 px of 1243): … when both
+        // fit; else the grid takes the screen as lying down (the keyboard under it, a scroll away).
+        // SYNTH-6 (SONS-40, after L03): the keyboard under it only when the grid keeps 16 rows of 28 dp (300 dp left 10).
+        tabletUpright -> if (maxHeight - 480.dp >= 448.dp) (maxHeight - 480.dp).coerceAtMost(640.dp) else (maxHeight - 64.dp).coerceAtLeast(300.dp)
+        // Audit ultra round 12, T12-18: a phone's 380 dp at most, never taller than the page's box (130 % with the
+        // Guide's bar under it: about 220 dp), the roll's tools row a short scroll above it. Not during the tutorial:
+        // its panel brings the roll up and frames the dotted notes in 380 dp (Tour6TutoFlechesRollTest, 130 %).
+        tuto -> 380.dp
+        // SYNTH-6 (SONS-40, « rouleau très petit, notes hors vue »): a tall phone's grid grows with the screen (380 dp:
+        // 19 rows, a bass's notes out of sight), 200 dp kept for the floating keyboard, 600 dp at most; still never
+        // taller than the page's box (T12-18).
+        else -> minOf((maxHeight - 200.dp).coerceIn(380.dp, 600.dp), maxHeight - 48.dp).coerceAtLeast(160.dp)
+    }

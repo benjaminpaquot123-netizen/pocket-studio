@@ -3509,7 +3509,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** While the song plays: the screens follow the part playing (true) or stay on the scene picked (false). */
     val followSong: StateFlow<Boolean> = _followSong.asStateFlow()
 
+    /** DIALOG-35: « Suivre » turned off by a new empty part, on again when ▶ stops (Simple mode has no switch for it). */
+    private var followOffForNewPart = false
+
     fun setFollowSong(follow: Boolean) {
+        followOffForNewPart = false
         _followSong.value = follow
         // Following again: the screens jump to what plays now.
         val heard = heardScene
@@ -3775,13 +3779,26 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val newPart: (Int) -> Int? = { k -> songIndexAfterInsert(k, place) }
         // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
         // at the end that nothing uses yet is dropped by any other step), then the scene shown before.
+        // Lot COQUILLE-5, DIALOG-35: an empty part gets a section name of its own (never a slot's old one, nor the
+        // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
+        val name = if (copy) null else freshPartName(p, target)
         fun made(q: Project): Project = (if (copy) q.copySceneTo(target) else q)
             .let { r -> if (first != null) r.insertSongPart(0, first) else r }
-            .switchScene(target).insertSongPart(place, target).switchScene(q.scene)
-        if (!_transport.value.playing || !NativeEngine.isAvailable || (!_followSong.value && songPlaying())) {
+            .switchScene(target).insertSongPart(place, target)
+            .let { r -> if (name != null) r.renameScene(target, name) else r }
+            .switchScene(q.scene)
+        val songOn = !copy && songPlaying()
+        if (!_transport.value.playing || !NativeEngine.isAvailable || songOn) {
             if (!_transport.value.playing || !NativeEngine.isAvailable) _sessionUi.value = SessionUi()
             session.edit { made(it).switchScene(target) }
             followExportPart(p.song, newPart)
+            // DIALOG-35: the song plays on and the editor goes onto the new part at once (no wait for the next bar,
+            // « ⟳ Partie » stays off): the screens stay on it until « Suivre » is on again.
+            if (songOn && following && _followSong.value) {
+                followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
+                _followSong.value = false
+                followOffForNewPart = true
+            }
             followEditedScene(target)
             syncEngine()
             return
@@ -3791,6 +3808,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         followExportPart(p.song, newPart)
         if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, place, explicit) }
         selectScene(target)
+    }
+
+    /**
+     * DIALOG-35: the name a new empty part [target] takes: the first usual section no other part is called yet
+     * (« Couplet », « Refrain », « Pont »…), else the next « Couplet N ». Saved in French, shown translated.
+     */
+    private fun freshPartName(p: Project, target: Int): String {
+        val taken = p.allScenes.indices.filter { it != target }.mapTo(HashSet()) { p.allScenes[it].label }
+        val usual = listOf("Couplet", "Refrain", "Pont", "Break", "Drop", "Montée", "Groove", "Pré-refrain", "Post-refrain", "Intro")
+        return usual.firstOrNull { it !in taken } ?: generateSequence(2) { it + 1 }.map { "Couplet $it" }.first { it !in taken }
     }
 
     /** Scene [scene] played once at place [at] of the song (one undo step). */
@@ -5875,7 +5902,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 }.toMap()
             }
             val pcm = withContext(Dispatchers.Default) { com.pocketstudio.app.audio.PadBounce.render(spans, clips, sounds, start, end, bpm) } ?: return@audioJob
-            val name = "Pads live"
+            val name = com.pocketstudio.model.DefaultNames.PADS_LIVE
             val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
             padSamples.register(prepared)
             val add: (Project) -> Project = { q ->
@@ -10134,7 +10161,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         auditionStartedPlay = false
         // A few lines a minute at most: what ▶ found, for a bug report saying « ▶ does nothing ».
         AppLog.add(if (_transport.value.playing) "■ (arrêt)" else "▶ (moteur ${if (NativeEngine.isNative) "natif, pas ${NativeEngine.currentStep()}" else if (NativeEngine.isAvailable) "de test" else "absent"})")
-        if (_transport.value.playing) toggleTransport(songStep = aloneSongStep()) else startPlaying(null)
+        if (_transport.value.playing) {
+            toggleTransport(songStep = aloneSongStep())
+            if (followOffForNewPart && !_transport.value.playing) { followOffForNewPart = false; _followSong.value = true }
+        } else startPlaying(null)
     }
 
     /** ▶ from where it starts: the song from its part ([playFromNow]), else the scene on its own; [countInBars] null: the switch. */

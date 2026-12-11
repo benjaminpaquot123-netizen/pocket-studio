@@ -37,7 +37,14 @@ object MoteurSeul {
 
     /** One line of a .pslive file (ps_live.cpp's format). */
     sealed class Ligne {
-        data class Son(val id: Int, val canaux: Int, val rate: Int, val images: Int, val graine: Int) : Ligne()
+        /**
+         * MS29-01: sound [id], one of the app's own: [genre] « flac » (a default sound, [cle] its sha256's first 16 hex
+         * digits) or « kit » (built-in kit voice [cle]), cut or padded to [images] frames.
+         */
+        data class Son(val id: Int, val canaux: Int, val rate: Int, val genre: String, val cle: String, val images: Int) : Ligne() {
+            /** Its name in the .pslive file and reference.tsv. */
+            val fichier get() = "${genre}_${cle}_$images"
+        }
         /** PAD, AUDIOCLIP or TRACKSAMPLE [index] gets sound [id] (0: none). */
         data class Pose(val genre: String, val index: Int, val id: Int) : Ligne()
         data class Instrument(val a: Int) : Ligne()
@@ -47,7 +54,7 @@ object MoteurSeul {
         data class AttendreSwaps(val n: Int) : Ligne()
     }
 
-    private val SAMPLE = Regex("""^SAMPLE (\d+) (\d+) (\d+) samples/syn_(\d+)_(\d+)\.f32$""")
+    private val SAMPLE = Regex("""^SAMPLE (\d+) (\d+) (\d+) samples/(flac|kit)_([0-9a-f]{16}|\d+)_(\d+)\.f32$""")
     private val IGNOREES = setOf("PSCMD", "RATE", "META", "SONG", "SECTION")
 
     fun lire(texte: String): List<Ligne> = texte.lineSequence().mapNotNull { brut ->
@@ -55,7 +62,7 @@ object MoteurSeul {
         if (l.isEmpty() || l.startsWith("#")) return@mapNotNull null
         val p = l.split(Regex("\\s+"))
         when (p[0]) {
-            "SAMPLE" -> SAMPLE.matchEntire(l)?.groupValues?.let { g -> Ligne.Son(g[1].toInt(), g[2].toInt(), g[3].toInt(), g[5].toInt(), g[4].toInt()) }
+            "SAMPLE" -> SAMPLE.matchEntire(l)?.groupValues?.let { g -> Ligne.Son(g[1].toInt(), g[2].toInt(), g[3].toInt(), g[4], g[5], g[6].toInt()) }
                 ?: error("bad SAMPLE line: $l")
             "PAD", "AUDIOCLIP", "TRACKSAMPLE" -> Ligne.Pose(p[0], p[1].toInt(), p[2].toInt())
             "INSTRUMENT" -> Ligne.Instrument(p[1].toInt())
@@ -77,6 +84,8 @@ object MoteurSeul {
     interface Moteur {
         fun disponible(): Boolean
         fun demarrer(): Boolean
+        /** MS29-01: sound [son]'s samples, interleaved, [Ligne.Son.images] frames (tests: silence). */
+        suspend fun charger(son: Ligne.Son): FloatArray = FloatArray(son.images * son.canaux)
         /** Sound [id] made from [data] (kept until [liberer]). */
         fun son(id: Int, data: FloatArray, canaux: Int, rate: Int)
         fun poser(genre: String, index: Int, id: Int)
@@ -94,6 +103,11 @@ object MoteurSeul {
         fun parts(): LongArray? = null
         /** The audio mode obtained ([modeDe]), null when the engine cannot say. */
         fun modeAudio(): String? = null
+        /**
+         * AUDIO-FULL: what the app asked of the output and what the phone gave, one `key=value` per line
+         * ([sortieAudio] reads it). Slow (it tries other settings): never on the main thread. Null when unknown.
+         */
+        fun diagnosticAudio(): String? = null
         /**
          * MS28-05: the kick meter (lane 0 alone, over its hits): its linear peak since the last call (then zeroed), the
          * cumulative sum of squares and frame count. Null when the engine cannot say.
@@ -165,7 +179,7 @@ object MoteurSeul {
 
         companion object {
             const val ENTETE = "# date\tversion\tsong\tcommands\txruns\tworst_block_pct\tmean_load_pct\tpeak_db\tnon_finite\tlatency_ms\tmic_gaps\tseconds" +
-                "\tload_median_bin\tload_p99_bin\tbuffer_start\tbuffer_end\tkick_peak_db\tkick_rms_db\tmode\ttotal_commands\taudio_mode"
+                "\tload_median_bin\tload_p99_bin\tbuffer_start\tbuffer_end\tkick_peak_db\tkick_rms_db\tlength\ttotal_commands\taudio_mode"
 
             fun de(ligne: String): Pair<String, Resultat>? = runCatching {
                 val c = ligne.split("\t")
@@ -202,9 +216,23 @@ object MoteurSeul {
     val NOMS_LONG: List<String> = List(12) { MoteurSeulMorceaux.NOMS }.flatten()
 
     /** The button: the three songs ([long]: looped for 24 min), then the screen of lights. Main thread. */
+    /** MS29-04: the report's version is the app's own versionName (and its short commit), never a number typed by hand. */
+    fun version(versionName: String?, commit: String): String =
+        listOf(versionName?.takeIf { it.isNotBlank() } ?: "?", commit.take(7)).filter { it.isNotBlank() }.joinToString(" ")
+
+    /** MS29-06: the report starts with today's header; one started by an older version gets it in place of its own. */
+    internal fun entete(rapport: File) {
+        if (!rapport.exists()) { rapport.writeText(Resultat.ENTETE + "\n"); return }
+        val lignes = rapport.readLines()
+        if (lignes.firstOrNull() == Resultat.ENTETE) return
+        val donnees = lignes.filter { it.isNotBlank() && !it.startsWith("#") }
+        rapport.writeText((listOf(Resultat.ENTETE) + donnees).joinToString("\n", postfix = "\n"))
+    }
+
     fun lancer(context: Context, scope: CoroutineScope, version: String, long: Boolean = false) {
         if (job?.isActive == true) return
         val app = context.applicationContext
+        MoteurNatif.contexte = app
         relance = { lancer(app, scope, version, long = true) }
         val micro = MicroReel(app).takeIf { it.autorise() }
         job = scope.launch {
@@ -231,6 +259,8 @@ object MoteurSeul {
         val long = noms.size > MoteurSeulMorceaux.NOMS.size
         _etat.value = Etat(visible = true, enCours = true, total = noms.size, version = version, versionAvant = versionAvant, avant = avant, long = long)
         Journal.action("Moteur seul : début (${noms.size} morceaux, version $version)")
+        // AUDIO-FULL: a pass that stops early must not leave the diagnostic of an older pass.
+        runCatching { audioDe(rapport).delete() }
         if (!moteur.disponible() || !moteur.demarrer()) {
             Journal.action("Moteur seul : fin, le moteur n'a pas démarré")
             _etat.value = _etat.value.copy(enCours = false, erreur = "Le moteur n'a pas démarré : rien n'a été joué.")
@@ -245,10 +275,22 @@ object MoteurSeul {
                 faits += r
                 runCatching {
                     rapport.parentFile?.mkdirs()
-                    if (!rapport.exists()) rapport.writeText(Resultat.ENTETE + "\n")
+                    entete(rapport)
                     rapport.appendText(r.ligne(date, version) + "\n")
                 }
                 _etat.value = _etat.value.copy(resultats = faits.toList())
+            }
+            // AUDIO-FULL: after the songs (their measures are done), the stream still running: why MMAP or not.
+            val audio = try {
+                withContext(io) { moteur.diagnosticAudio() }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                null
+            }
+            runCatching {
+                val f = audioDe(rapport)
+                if (audio.isNullOrBlank()) f.delete() else { f.parentFile?.mkdirs(); f.writeText(audio) }
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -276,6 +318,8 @@ object MoteurSeul {
         nom: String, lignes: List<Ligne>, moteur: Moteur, micro: Micro?, cache: File,
         maintenant: () -> Long, attendre: suspend (Long) -> Unit, io: CoroutineDispatcher, secondes: Int = SECONDES,
     ): Resultat = coroutineScopeOf { scope ->
+        // The sounds are read before the clock starts: decoding them never eats into the song's time.
+        val charges = lignes.filterIsInstance<Ligne.Son>().associate { it.id to moteur.charger(it) }
         val depart = maintenant()
         val fin = depart + secondes * 1000L
         // MS28-03: the song goes to its last command (as its reference counts them); only a stuck swap stops it here.
@@ -308,7 +352,7 @@ object MoteurSeul {
         for (l in lignes) {
             if (maintenant() >= limite) break
             when (l) {
-                is Ligne.Son -> moteur.son(l.id, MoteurSeulSons.synth(l.graine, l.images, l.canaux), l.canaux, l.rate)
+                is Ligne.Son -> moteur.son(l.id, charges.getValue(l.id), l.canaux, l.rate)
                 is Ligne.Pose -> moteur.poser(l.genre, l.index, l.id)
                 is Ligne.Instrument -> moteur.instrument(l.a)
                 Ligne.Stems -> moteur.stems()
@@ -372,7 +416,88 @@ object MoteurSeul {
      * MS-01: the head of the shared report (« Générer le rapport »): one verdict line per song of the last pass, then
      * its table. Null when [tsv] holds no line.
      */
-    fun markdown(tsv: String): String? {
+    /** AUDIO-FULL: where a pass leaves the engine's audio diagnostic, next to its lines. */
+    fun audioDe(rapport: File) = File(rapport.parentFile, "audio.txt")
+
+    /** AUDIO-FULL: the « Sortie audio » section of the report, from the engine's `key=value` diagnostic. */
+    fun sortieAudio(diagnostic: String): String? {
+        val brut = diagnostic.lines().map { it.trim() }.filter { it.isNotEmpty() && it.contains('=') }
+        if (brut.isEmpty()) return null
+        val v = brut.associate { it.substringBefore('=') to it.substringAfter('=') }
+        fun oui(cle: String) = v[cle] == "1"
+        fun partage(x: String?) = when (x) { "exclusive" -> "exclusif"; "shared" -> "partagé"; else -> "inconnu" }
+        fun reglage(p: String) = listOfNotNull(
+            when (v["$p.api"]) { "opensles" -> "OpenSL ES"; else -> "AAudio" } + " " + partage(v["$p.sharing"]),
+            if (v["$p.perf"] == "lowlatency") "basse latence" else "sans basse latence",
+            v["$p.rate"]?.let { "$it Hz" }, v["$p.format"], v["$p.channels"]?.let { "$it canaux" },
+        ).joinToString(", ")
+        val sorties = mapOf(
+            "2" to "haut-parleur", "3" to "casque filaire", "4" to "casque filaire", "8" to "Bluetooth", "11" to "USB",
+            "22" to "USB", "26" to "Bluetooth",
+        )
+        val type = v["device.type"]
+        val sortie = sorties[type] ?: type?.let { "type $it" } ?: "inconnue"
+        val essais = brut.filter { it.startsWith("probe.") }.map { it.substringBefore('=').removePrefix("probe.") to it.substringAfter('=').split(',') }
+            .filter { it.second.size >= 5 }
+        val mmap = oui("got.mmap")
+        val exclusif = v["got.sharing"] == "exclusive"
+        val regle = type?.let { v["policy.$it"] }
+        val prop = v["prop.aaudio.mmap_policy"]
+        val constructeur = "C'est un réglage du constructeur : l'appli ne peut pas le forcer."
+        val cause = when {
+            mmap && exclusif -> null
+            mmap -> "MMAP obtenu, exclusif refusé : le téléphone ne donne pas l'exclusif sur cette sortie, ou une autre appli le tient."
+            regle == "1" -> "le téléphone interdit le MMAP sur cette sortie ($sortie). $constructeur"
+            regle == "2" || regle == "3" -> "le téléphone autorise le MMAP sur cette sortie mais ne l'a pas donné avec nos réglages. " +
+                (essais.firstOrNull { it.second[0] == "1" }?.let { "Le réglage « ${it.first} » l'obtient." } ?: "Aucun des réglages essayés ne l'obtient.")
+            // A setting that obtains MMAP is a fact: it wins over what a property says.
+            essais.any { it.second[0] == "1" } -> "nos réglages n'obtiennent pas le MMAP. Le réglage « ${essais.first { it.second[0] == "1" }.first} » l'obtient."
+            // Before Android 16 the rule is one system property. Only an explicit 1 (never) is read as
+            // forbidden: unset, the audio HAL may still supply its own rule.
+            prop == "1" && v.keys.none { it.startsWith("policy.") } ->
+                "le téléphone interdit le MMAP (aaudio.mmap_policy = 1). $constructeur"
+            else -> "inconnue : le téléphone ne dit pas sa règle MMAP pour cette sortie ($sortie)."
+        }
+        val autorisees = sorties.entries.filter { (t, _) -> v["policy.$t"] == "2" || v["policy.$t"] == "3" }.map { it.value }.distinct()
+        fun ouiNon(b: Boolean) = if (b) "oui" else "non"
+        return buildString {
+            appendLine("## Sortie audio")
+            appendLine()
+            appendLine("Demandé : ${reglage("ask")}.")
+            appendLine(
+                "Obtenu : ${reglage("got")}, MMAP ${ouiNon(mmap)}" + (v["got.burst"]?.let { ", bloc $it" } ?: "") +
+                    (v["got.buffer"]?.let { ", tampon $it" } ?: "") + ".",
+            )
+            appendLine(if (cause == null) "Rien n'est refusé : MMAP et exclusif obtenus." else "Cause : $cause")
+            if (v["got.perf"] != "lowlatency") appendLine("Chemin rapide (FAST) refusé : le téléphone a donné une sortie ordinaire, plus lente.")
+            if (!mmap && autorisees.isNotEmpty()) appendLine("Sorties où le téléphone autorise le MMAP : ${autorisees.joinToString(", ")}.")
+            if (v.keys.any { it.startsWith("java.") }) {
+                appendLine(
+                    "Téléphone : fréquence native ${v["java.rate"] ?: "?"} Hz, bloc natif ${v["java.burst"] ?: "?"}, " +
+                        "basse latence annoncée ${ouiNon(oui("java.low_latency"))}, audio pro annoncé ${ouiNon(oui("java.pro"))}.",
+                )
+            }
+            if (essais.isNotEmpty()) {
+                appendLine()
+                appendLine("Réglages essayés (flux ouverts puis refermés, rien n'est joué) :")
+                appendLine()
+                appendLine("| Réglage | MMAP | Mode | Basse latence | Bloc | Fréquence |")
+                appendLine("|---|---|---|---|---|---|")
+                for ((nom, e) in essais) {
+                    if (e[1] == "failed") appendLine("| $nom | refusé | - | - | - | - |")
+                    else appendLine("| $nom | ${ouiNon(e[0] == "1")} | ${partage(e[1])} | ${ouiNon(e[2] == "lowlatency")} | ${e[3]} | ${e[4]} |")
+                }
+            }
+            appendLine()
+            appendLine("Détail brut :")
+            appendLine()
+            appendLine("```")
+            brut.filterNot { it.startsWith("probe.") }.forEach { appendLine(it) }
+            appendLine("```")
+        }
+    }
+
+    fun markdown(tsv: String, audio: String? = null): String? {
         val lignes = tsv.lines().filter { it.isNotBlank() && !it.startsWith("#") }
         val lus = lignes.mapNotNull { l -> Resultat.de(l)?.let { Triple(l.substringBefore("\t"), it.first, it.second) } }
         if (lus.isEmpty()) return null
@@ -415,6 +540,7 @@ object MoteurSeul {
             }
             appendLine()
             appendLine("Toutes les lignes, toutes versions : moteur-seul.tsv.")
+            audio?.let { a -> runCatching { sortieAudio(a) }.getOrNull() }?.let { appendLine(); append(it) }
         }
     }
 
@@ -438,6 +564,18 @@ object MoteurNatif : MoteurSeul.Moteur {
         NativeEngine.kickMeter(kickLu)
         kickLu.copyOf()
     }.getOrNull()
+
+    /** Set by [MoteurSeul.lancer]: where the app's sounds are read from. */
+    @Volatile var contexte: Context? = null
+
+    override suspend fun charger(son: MoteurSeul.Ligne.Son): FloatArray {
+        val ctx = contexte ?: error("no context")
+        val brut = when (son.genre) {
+            "flac" -> withContext(Dispatchers.IO) { MoteurSeulSons.defaut(ctx, son.cle, son.canaux) }
+            else -> MoteurSeulSons.kit(son.cle.toInt())
+        }
+        return MoteurSeulSons.ajuste(brut, son.images, son.canaux)
+    }
 
     override fun son(id: Int, data: FloatArray, canaux: Int, rate: Int) {
         NativeSample.create(data, canaux, rate)?.let { sons.put(id, it)?.close() }
@@ -469,6 +607,34 @@ object MoteurNatif : MoteurSeul.Moteur {
         val s = NativeEngine.streamInfo()
         MoteurSeul.modeDe(s.aaudio, s.exclusive, s.mmap)
     }.getOrNull()
+    /** AUDIO-FULL: the native diagnostic (engine library, JniBridge.cpp), plus what only Java can read. */
+    private external fun nativeAudioDiagnostic(probe: Boolean): String?
+
+    override fun diagnosticAudio(): String? = runCatching {
+        if (!NativeEngine.isAvailable) return null
+        val natif = nativeAudioDiagnostic(true) ?: return null
+        val ctx = contexte ?: return natif
+        val am = ctx.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+        val id = natif.lineSequence().firstOrNull { it.startsWith("got.device=") }?.substringAfter('=')?.toIntOrNull()
+        val sorties = runCatching { am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).toList() }.getOrDefault(emptyList())
+        // The stream's device when it names one; else the speaker when nothing else is plugged in.
+        val type = sorties.firstOrNull { it.id == id }?.type
+            ?: sorties.map { it.type }.filter { it in listOf(3, 4, 8, 11, 22, 26) }.firstOrNull()
+            ?: sorties.map { it.type }.firstOrNull { it == 2 }
+        buildString {
+            append(natif.trimEnd())
+            appendLine()
+            type?.let { appendLine("device.type=$it") }
+            appendLine("device.all=" + sorties.joinToString(",") { it.type.toString() })
+            am.getProperty(android.media.AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.let { appendLine("java.rate=$it") }
+            am.getProperty(android.media.AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)?.let { appendLine("java.burst=$it") }
+            val pm = ctx.packageManager
+            appendLine("java.low_latency=" + (if (pm.hasSystemFeature("android.hardware.audio.low_latency")) 1 else 0))
+            appendLine("java.pro=" + (if (pm.hasSystemFeature("android.hardware.audio.pro")) 1 else 0))
+            append("java.model=" + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE)
+        }
+    }.getOrNull()
+
     private val sante = FloatArray(NativeEngine.HEALTH)
     private var vuA = 0L
 

@@ -30,3 +30,11 @@ Consigne de Benjamin : tout trier, ne rien répartir avant son feu vert.
 ## F. À faire par Benjamin
 - F1 Gros caractères (titre du Pad Live, « + Piste ») : relancer avec la police du téléphone au maximum.
 - F2 Recette : 1 point fait sur 122.
+
+## G. Deuxième rapport v29 (2026-12-11 10:04) : suite du même passage
+« Tout tester » repris : 30 joués sur 31 (moteur, latence, images, export : mêmes résultats que plus haut).
+- G1 Endurance 10 min : appli fermée par le système du téléphone (SwipeUpClean, nettoyage Xiaomi) ; à rejouer, appli verrouillée dans les récents. Écran éteint toujours pas joué.
+- G2 Recette (122 défauts en 3 parties) : 35 faits, 22 ✅, 13 ❌, 87 pas faits (partie 1 : 22/50, partie 2 : 8/50, partie 3 : 5/22).
+- G3 ❌ où le robot ne trouve pas l'écran attendu (robot ou appli, à rejouer d'abord) : TUTOA-21, TUTOA-24, TUTOA-16 (carte tuto_kit absente), DIALOG-120, DIALOG-125 (wizard_style_packs absent), DIALOG-17 (padlive_settings), DIALOG-54 (remix_project), CMA-16 (vignettes Remix).
+- G4 ❌ qui ressemblent à de vrais bugs : DIALOG-16 (son de la bibliothèque muet 3 s), SONS-44 (coller 5 notes : 1 seule), CMA-89 (piste audio qui saute de 374 px au toucher REC), CMA-103 (REC du Live : aucune case « joue »), CMA-47 (texte du tuto des courbes).
+- G5 Affichage du compteur « Tout tester » mélangé avec celui de la recette : Benjamin a lu « 31 sur 5, partie 2 sur 5 » et s'est perdu ; un seul compteur clair à faire.

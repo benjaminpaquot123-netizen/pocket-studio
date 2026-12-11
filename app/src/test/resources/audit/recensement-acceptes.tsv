@@ -341,8 +341,8 @@ ScreenshotTest.padSheetLayers	HELP	8	premier passage 2026-11-04 : pas encore tri
 ScreenshotTest.padSound	HELP	16	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 ScreenshotTest.parametricEq	HELP	21	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 ScreenshotTest.partSheet	HELP	24	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
-ScreenshotTest.pianoRoll	HELP	31	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
-ScreenshotTest.pianoRoll	TARGET	19	premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran
+ScreenshotTest.pianoRoll	HELP	39	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1) ; SONS-40 rows (roll_key, 28 au lieu de 20)
+ScreenshotTest.pianoRoll	TARGET	27	premier passage 2026-11-04 : cible sous 48 dp au toucher ou 24 dp vue, à revoir écran par écran ; SONS-40 rows (roll_key, 28 au lieu de 20)
 ScreenshotTest.pianoRoll	CONTRAST	1	premier passage 2026-11-04 : texte sous WCAG AA, à revoir (plusieurs déjà listés Moyen dans AUDIT-1)
 ScreenshotTest.pianoRollSelection	HELP	11	premier passage 2026-11-04 : pas encore trié « évident / à expliquer » (agent léger du tour 0, AUDIT-ULTRA §1)
 ScreenshotTest.pianoRollSelection	CONTRAST	2	premier passage 2026-11-04 : texte sous WCAG AA, à revoir (plusieurs déjà listés Moyen dans AUDIT-1)

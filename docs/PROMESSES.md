@@ -101,3 +101,4 @@
 - [ ] 2026-12-10 page privée « Sons avant-après » (écoute, notes, liste à contrôler, choix « on prend / on prend pas » par morceau) tenue à jour ; Benjamin 2026-12-10 : « n'ouvre pas de nouveaux artefacts, mets à jour le même » → chaque nouvel avant-après met à jour la même page (date et heure du titre mises à jour)
 - [x] 2026-12-11 BenStudio Test v31 avec les astuces son direct de FABLE-AUDIO-FULL, envoyée à Benjamin pour le test Moteur seul (tenu : eq/bentest-v31 afa579281)
 - [x] 2026-12-11 BenStudio Test v32 : essai « voie rapide forcée » (MMAP obligatoire + 24 bits), le téléphone doit dire pourquoi il refuse ; envoyée par fichier (tenu : eq/bentest-v32 4048211ee, versionCode 32, check-apk OK)
+- [ ] 2026-12-11 : alléger le moteur audio (fin des décrochages Jump up, DnB, House, Dubstep, Trance ; techno et pop moins chargés) et nettoyer la « salade de percu » du DnB, avant-après en MP3 envoyé à Benjamin. État : lot MOTEUR-CHARGE-2 au travail.

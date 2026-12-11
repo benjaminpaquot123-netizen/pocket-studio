@@ -154,3 +154,4 @@ Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
 - 2026-12-08 : paquet 13 entré (CI 1091 verte sur 1f4d025e) : cœur 3, chaîne tuto 1 à 4 « tentés ».
 - 2026-12-10 : paquet 3 entré dans l'intégration (CI 1103 verte à la relance). En cours : GUIDE-3, MS-3, SONS-1, KICK-3 ; paquet 4 à monter (SON-2, KICK-1/2, GUIDE-1/2, COQUILLE-1).
 - 2026-12-10 : paquet 4 entré dans l'intégration (CI 1105 verte : son, kick pur, guide 1-2).
+- 2026-12-11 : paquet 14 entré dans l'intégration (CI 1131 verte : parties du morceau, rythme, coquilles).

@@ -22,3 +22,4 @@ com.pocketstudio.app.remix.CutF20bThumbTest
 com.pocketstudio.app.tuto.Tour6TutoFlechesRollTest
 com.pocketstudio.app.tuto.T4GhostLongPressMenuTest
 com.pocketstudio.app.guide.Tour7Guide2LookTest
+com.pocketstudio.app.human.HumanPadLivePersonasTest

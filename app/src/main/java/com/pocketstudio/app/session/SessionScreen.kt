@@ -1092,7 +1092,6 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
     // the row (or any regrouping) does not take the sheet and its « Fait » away with it.
 }
 
-/** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
 /** SEA-07: a part's name in the song's list, and the least it gets on a narrow row. */
 private val PART_NAME_STYLE = androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold)
 private val PART_NAME_MIN = 14.sp
@@ -1103,6 +1102,7 @@ private val REPEATS_WIDTH = 40.dp
 /** COQUILLE-1 (V26-19): the room a part of its own length's bars (« 16 mes. ») take between − and +. */
 private val BARS_WIDTH = 64.dp
 
+/** A part's −, + (its repeats, or a bar of its own length) and ⋮ (its sheet). */
 @Composable
 private fun PartButtons(i: Int, part: SongPart, bars: Int, actions: SessionActions, open: () -> Unit) {
     if (part.bars != null) {

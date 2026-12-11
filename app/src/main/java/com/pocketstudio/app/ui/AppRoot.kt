@@ -1473,11 +1473,15 @@ fun AppRoot() {
     // Tour 5, chantier 5: the screen the Plus page was opened from, its « ← Retour » goes back there
     // (lot C07, CMA-80: in Pro too, from Réglages or the Plus list).
     var plusFrom by rememberSaveable { mutableStateOf(AppTab.Morceau) }
+    var synthFrom by rememberSaveable { mutableStateOf<AppTab?>(null) }
     val go: (AppTab) -> Unit = { t ->
         if (tab == AppTab.Live && t != AppTab.Live) { rhythmVm.leaveLiveEndingTake(); liveFromPadLive = false }
         if (t == AppTab.Outils && tab != AppTab.Outils) plusFrom = if (tab == AppTab.Live) liveFrom else tab
+        // SONS-32: the screen the synth was opened from (a track of the bar, its sound settings), for its Back.
+        if (t == AppTab.Synthe && tab != AppTab.Synthe) synthFrom = tab.takeIf { it != AppTab.Outils && it != AppTab.Live }
         tab = t
     }
+    LaunchedEffect(tab) { if (tab != AppTab.Synthe) synthFrom = null }
     var toolPage by rememberSaveable { mutableStateOf<ToolPage?>(null) }
     // Lot 2: the Remix (Sons › Voix, its second page), « mis en avant »: one touch from « Que veux-tu
     // faire ? », a chip in Sons, a line of the Mode simple's « ⋯ ».
@@ -2028,6 +2032,9 @@ fun AppRoot() {
     var tutoHidesFirst by remember { mutableStateOf(false) }
     // Round 2, n° 25: « Réglages du son » of a track's menu, asked (each touch rings the settings once more).
     var soundSettingsAsked by remember { mutableIntStateOf(0) }
+    // DIALOG-103: the sound's settings asked from the track's menu keep the whole page, until the synth is left.
+    var settingsTakeTheBar by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(tab) { if (tab != AppTab.Synthe) settingsTakeTheBar = false }
     // DIALOG-82: read while the chips are built, so a sound kept under a new name shows it at once.
     val keptFavorites by rhythmVm.favorites.collectAsStateWithLifecycle()
     fun tracksUiOf(fp: Project, selected: Int, freezing: Int?, bar: Boolean): TracksUi {
@@ -2051,7 +2058,7 @@ fun AppRoot() {
             clear = rhythmVm::clearTrackNotes,
             scene = fp.sceneTitle(fp.scene),
             changeSound = { id -> rhythmVm.selectTrack(id); soundChooserTrack = id },
-            soundSettings = if (simple) null else ({ id -> rhythmVm.selectTrack(id); go(AppTab.Synthe); soundSettingsAsked++ }),
+            soundSettings = if (simple) null else ({ id -> rhythmVm.selectTrack(id); go(AppTab.Synthe); settingsTakeTheBar = true; soundSettingsAsked++ }),
             sheet = if (simple) null else ({ id -> trackSheetKey = com.pocketstudio.app.guide.sheetKeyOf(id) }),
             freeze = if (simple) null else rhythmVm::freezeTrack,
             unfreeze = rhythmVm::unfreezeTrack,
@@ -2432,7 +2439,8 @@ fun AppRoot() {
     // so the bar stays and ↶ does not jump to the top bar as the Notes view opens (« reste au même endroit »).
     val notesTakeTheBar = LocalConfiguration.current.let { it.smallestScreenWidthDp >= 600 && it.screenHeightDp < NOTES_KEEP_THUMB_BAR_DP }
     val thumbBarUp = !landscape && !liveImmersive && !showTimeline && !showLivePads && !showLive &&
-        !(tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown && notesTakeTheBar) &&
+        // DIALOG-103 (a foldable): the sound's settings asked from the track's menu too: one transport, in the top bar.
+        !(tab == AppTab.Synthe && (com.pocketstudio.app.synth.NotesView.shown || settingsTakeTheBar) && notesTakeTheBar) &&
         thumbBarFits(LocalConfiguration.current.screenHeightDp) &&
         // Tour 5, chantier 4 (G6): the one exception, the keys' page on a short screen (measured, see [KEYS_PAGE_THUMB_BAR_DP]).
         !(tab == AppTab.Synthe && LocalConfiguration.current.screenHeightDp < KEYS_PAGE_THUMB_BAR_DP)
@@ -2575,9 +2583,16 @@ fun AppRoot() {
     // A window over the studio (a sheet, the assistant, « Mes projets ») takes Retour itself: the
     // studio's window has the focus only when none is over it.
     val studioFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
-    val homeBackOn = studioFocused && !tutoKeySheet && !launch.open && !noProject && settings.guideSeen && !sheetOver && !showProjects && !wizardUi.open &&
+    val studioBackOn = studioFocused && !tutoKeySheet && !launch.open && !noProject && !sheetOver && !showProjects && !wizardUi.open &&
         !tutoChooserOpen && modeAsk == null && !songVersionsOpen && fxChannel < 0 && !showLibrary
+    val homeBackOn = studioBackOn && settings.guideSeen
     androidx.compose.runtime.SideEffect { homeBack.value = homeBackOn }
+    // SONS-32: Retour on the synth's keys goes back to the screen it was opened from, not out of the project (its Notes
+    // view, registered later in SynthScreen, closes first; the tutorial, the Guide and the labels below come first too).
+    androidx.activity.compose.BackHandler(
+        enabled = studioBackOn && tab == AppTab.Synthe && synthFrom.let { it != null && it != AppTab.Synthe } &&
+            !showTimeline && !showLive && !showLivePads,
+    ) { val from = synthFrom ?: AppTab.Rythme; synthFrom = null; go(from) }
     // Tour 9, F131 (t9-09, t9-55): the tutorial's panel folded over the grid (« Je le fais », its « ⌄ ») is what is open:
     // Back unfolds it, on the same tab; the project is left only by the next Back, the panel unfolded.
     androidx.activity.compose.BackHandler(enabled = homeBackOn && tutoUi?.let { !it.open && it.demo == null } == true) { tuto.toggleOpen() }
@@ -5042,7 +5057,8 @@ private fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean 
         if (shown && ((!lying && !chipSaysPart) || header.note != null)) {
             if (simple && !lying) PartHeader(
                 header, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
-                newPart = { vm.newSongPart(copy = true) },
+                // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
+                newPart = { vm.newSongPart(copy = !header.empty) },
             )
             else PartHeader(header)
         }

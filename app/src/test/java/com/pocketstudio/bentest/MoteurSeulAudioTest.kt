@@ -237,4 +237,11 @@ class MoteurSeulAudioTest {
         assertTrue(j.first().endsWith("line 102"))
         assertEquals("log.200=" + j.last(), MoteurSeul.lignesJournal(j).last())
     }
+
+    @Test
+    fun aMandatoryMmapTrialTheAppCouldNotForceDoesNotBlameTheSystem() {
+        val s = MoteurSeul.sortieAudio(avec("probe.mmap-obligatoire-partage=0,failed,none,0,0,none,none,0,MMAP obligatoire indisponible,shared,float,auto,obligatoire"))!!
+        assertTrue(s, s.contains("MMAP obligatoire : l'appli ne peut pas imposer le MMAP sur ce téléphone pour « mmap-obligatoire-partage » (essai non joué)."))
+        assertFalse(s, s.contains("le système refuse « mmap-obligatoire-partage »"))
+    }
 }

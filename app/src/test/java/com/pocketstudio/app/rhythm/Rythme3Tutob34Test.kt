@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import com.pocketstudio.app.tuto.TutoHints
 import com.pocketstudio.app.tuto.tutoNotesStray
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.DrumLane
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Hit
@@ -46,7 +47,8 @@ class Rythme3Tutob34Test {
         compose.waitForIdle()
         val lines = compose.onAllNodesWithTag("tuto_crosses_said", useUnmergedTree = true).fetchSemanticsNodes()
             .map { it.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { t -> t.text } }
-        assertEquals("one line, the step's order", listOf(tutoNotesStray(4)), lines)
-        assertFalse(lines.toString(), lines.any { "en trop" in it || "barré" in it })
+        // Paquet 14 (T11RTutoCrossSaidTest): the one line still says « barré » after the step's order.
+        assertEquals("one line, the step's order", listOf(tutoNotesStray(4) + " · " + tr("barré : à enlever")), lines)
+        assertFalse(lines.toString(), lines.any { "en trop" in it })
     }
 }

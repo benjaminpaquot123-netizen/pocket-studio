@@ -119,10 +119,10 @@ class MoteurSeulAudioTest {
         assertFalse(MoteurSeul.markdown(tsv)!!.contains("## Sortie audio"))
     }
 
-    private class Faux(val diag: String?) : MoteurSeul.Moteur {
+    private class Faux(val diag: String?, val demarre: Boolean = true) : MoteurSeul.Moteur {
         var t = 0L
         override fun disponible() = true
-        override fun demarrer() = true
+        override fun demarrer() = demarre
         override fun son(id: Int, data: FloatArray, canaux: Int, rate: Int) = Unit
         override fun poser(genre: String, index: Int, id: Int) = Unit
         override fun instrument(a: Int) = Unit
@@ -153,6 +153,31 @@ class MoteurSeulAudioTest {
         val rapport = File(tmp.newFolder(), "moteur-seul/rapport.tsv")
         MoteurSeul.audioDe(rapport).apply { parentFile!!.mkdirs(); writeText("old") }
         val m = Faux(null)
+        runBlocking {
+            MoteurSeul.passage(m, null, rapport, tmp.newFolder(), "v31", maintenant = { m.t }, attendre = { m.t += it }, io = Dispatchers.Unconfined, noms = listOf("pop"), secondes = 2)
+        }
+        assertFalse(MoteurSeul.audioDe(rapport).exists())
+    }
+
+    @Test
+    fun anUnsetSystemPropertyIsNotReadAsForbidden() {
+        val s = MoteurSeul.sortieAudio(avec("prop.aaudio.mmap_policy="))!!
+        assertFalse(s, s.contains("interdit"))
+        assertTrue(s, s.contains("Cause : inconnue : le téléphone ne dit pas sa règle MMAP pour cette sortie (haut-parleur)."))
+    }
+
+    @Test
+    fun aSettingThatObtainsMmapWinsOverTheSystemProperty() {
+        val s = MoteurSeul.sortieAudio(avec("prop.aaudio.mmap_policy=1", "probe.i16-auto-media=1,exclusive,lowlatency,96,48000"))!!
+        assertFalse(s, s.contains("interdit"))
+        assertTrue(s, s.contains("Cause : nos réglages n'obtiennent pas le MMAP. Le réglage « i16-auto-media » l'obtient."))
+    }
+
+    @Test
+    fun aPassThatDoesNotStartLeavesNoStaleDiagnostic() {
+        val rapport = File(tmp.newFolder(), "moteur-seul/rapport.tsv")
+        MoteurSeul.audioDe(rapport).apply { parentFile!!.mkdirs(); writeText("old") }
+        val m = Faux(base, demarre = false)
         runBlocking {
             MoteurSeul.passage(m, null, rapport, tmp.newFolder(), "v31", maintenant = { m.t }, attendre = { m.t += it }, io = Dispatchers.Unconfined, noms = listOf("pop"), secondes = 2)
         }

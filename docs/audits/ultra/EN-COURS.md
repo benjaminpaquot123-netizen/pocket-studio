@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 05 h 30 : PADLIVE-2 ouvert (session_014RxrDJTexDgeDSm1s2UEPX, eq/lot-padlive-2 depuis c547ae1f9) : F44, F45, F46 (LP-14, 29, 38, 52, 58, 51, 42, 43, 54, 49, 56, 10, 50) ; padlive/*.kt, i18n id/ja/pt-BR padlive.json. Au travail : TUTO-7, PADLIVE-2. Paquet 12 à la CI.
 - 2026-12-11 05 h 25 : COQUILLE-5 fini 8477504d3 (paquet 14) : DIALOG-35, SONS-32, DIALOG-103 (Régler le son) faits ; SEA-04, SEA-19 déjà faits ; SEA-52 bloqué (TimelineScreen.kt:320, correction prête eq/l33-f04 00ed4518) ; restes : SoundShelfBrowser.kt:368, PianoRollFoldableTest:62.
 - 2026-12-11 05 h 00 : paquet 11b ENTRÉ (CI 1127 verte sur 391dc908d ; juge 166 ; captures 56 périmées comme avant) : RESTES-PADLIVE, ECOUTE-ACID-2, BANC-INST-6 archivés (coûts 6,33 $, 3,24 $, 4,60 $). Suivant : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5).
 - 2026-12-11 04 h 53 : RYTHME-3 fini 226e8d33 (paquet 14) : SONS-18, TUTOB-34 faits ; SONS-79 déjà fait ; DIALOG-58 bloqué (TutoKind.kt:890, drill.json:427) → TUTO-7 ; reste mineur RhythmScreen.kt:1146. TUTO-7 ouvert (session_014RxrDKMLixgSjVYKFx56bu, eq/lot-tuto-7 depuis b40fabf9a) : DIALOG-58, CMA-71, CMA-52, SONS-38 (tuto), TUTOB-32 ; couloir TUTO. Paquet 15 = TUTO-7.

@@ -289,7 +289,7 @@ fun ProjectsScreen(
             text = {
                 // n° 26: the name selected to be typed over, its limit said before it cuts.
                 com.pocketstudio.app.ui.NameField(name, { name = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
-                    modifier = Modifier.testTag("project_name_field"))
+                    modifier = Modifier.testTag("project_name_field"), autoFocus = true)
             },
             confirmButton = {
                 TextButton(onClick = { actions.rename(p, name); renamingId = null }, enabled = name.isNotBlank(), modifier = Modifier.testTag("project_rename_ok")) { Text(tr("OK")) }

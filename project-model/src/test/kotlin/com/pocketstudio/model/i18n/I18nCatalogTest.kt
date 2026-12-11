@@ -387,6 +387,8 @@ class I18nCatalogTest {
             "WizardScreen.kt: it.name",
             "WizardScreen.kt: line.role.title",
             "WizardScreen.kt: StarterWizard.ScenePlan.ACID_TITLE",
+            // DIALOG-126: the announced track names (StarterWizard.partName, in ModelTextsTest).
+            "WizardScreen.kt: StarterWizard.partName(part, row?.sound, style)",
             "WizardScreen.kt: f",
             "StyleFamilies.kt: family",
             "WizardScreen.kt: tip",

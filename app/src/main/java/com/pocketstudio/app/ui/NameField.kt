@@ -13,6 +13,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
@@ -27,6 +29,8 @@ import com.pocketstudio.ui.Neon
  * - The name is selected whenever the field takes the focus, so what is typed replaces it (« Audio 1Chitarra »).
  * - Its limit is said before anything is cut: « 12/40 » under it, then « 40 caractères au plus » once reached
  *   (« rythme » became « rythm » without a word).
+ * - [autoFocus] (DIALOG-43): a window opened only to type a name gives it the focus at once, so the keyboard comes up
+ *   and the first letter typed replaces the name, without a touch on the field first.
  */
 @Composable
 fun NameField(
@@ -36,7 +40,10 @@ fun NameField(
     label: String,
     modifier: Modifier = Modifier,
     onDone: (() -> Unit)? = null,
+    autoFocus: Boolean = false,
 ) {
+    val focus = remember { FocusRequester() }
+    if (autoFocus) LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     var field by remember { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     if (field.text != name) field = TextFieldValue(name, TextRange(name.length))
     // The focus just came (a touch on the field): the touch's own cursor does not undo the selection.
@@ -72,7 +79,7 @@ fun NameField(
         },
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = if (onDone != null) ImeAction.Done else ImeAction.Default),
         keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
-        modifier = modifier.onFocusChanged { f ->
+        modifier = modifier.focusRequester(focus).onFocusChanged { f ->
             if (f.isFocused) {
                 field = field.copy(selection = TextRange(0, field.text.length))
                 focusing = true

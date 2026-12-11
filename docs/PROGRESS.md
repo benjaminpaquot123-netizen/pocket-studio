@@ -18,6 +18,8 @@ Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèl
 - 2026-12-09 17 h 45 : paquet v26 (v25 + lot R) entré (CI 1099 verte à la relance). Prochaine étape : CI complète sur la tête de l'intégration, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).
 - 2026-12-09 17 h 0x : paquet v25 entré (CI 1098 verte). Prochaine étape : CI du paquet v26 (v25 + lot R), entrée, puis compiler et envoyer la BenStudio Test v26 (107 scénarios, go déjà donné).
 - 2026-12-09 01 h xx : paquet v24b entré (lot E, DIALOG-80 ; CI 1096 verte). Prochaine étape : BenStudio Test v24 chez Benjamin ; attendre son rapport complet (tests et scénarios), puis D1/D2 et les lots du rapport.
+> **2026-12-11 15 h 00** : paquet 18 entré (CI verte, 706249661) : ACCUEIL-ASSISTANT-1, MODELE-NOMS-1, RESTES-2. Suivant : paquet 19.
+
 > **2026-12-11 13 h 00** : paquet 17 entré (CI 1139 verte, 54212f791) : ENREG-ARABE-1, AIDE-RESTES-1, AIDE-SYNTH-1. Suivant : paquet 18.
 
 > **2026-12-11 12 h 00** : paquet 16b entré (CI 1138 verte, 5a331726d) : ACID-REMIX-1, RESTES-1. BenStudio Test v31 envoyée (diagnostic « Sortie audio »). Suivant : paquet 17.

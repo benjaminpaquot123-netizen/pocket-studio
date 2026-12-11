@@ -141,7 +141,7 @@ data class AutomationUi(
     val preferredCh: Int = -1,
     /** Phase 37: where each part of the song starts (bar) and its name, drawn along the song's curves. */
     val parts: List<Pair<Int, String>> = emptyList(),
-    /** Audit 06: steps of the part shown (its longest loop, at most a curve's 64); 0: the drums' [steps]. */
+    /** Audit 06: steps of the part shown (its longest loop, at most a curve's 128); 0: the drums' [steps]. */
     val partSteps: Int = 0,
     /** The step from the part's start, -1 when stopped (curves over the whole part): read when drawn. */
     val playPartStep: (() -> Int)? = null,

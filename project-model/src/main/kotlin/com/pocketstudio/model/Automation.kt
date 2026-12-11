@@ -309,7 +309,8 @@ data class AutomationLane(
     }
 
     companion object {
-        const val STEPS = 64
+        /** CMA-62: a loop curve holds 8 bars of 16 steps (a Break of 8 bars shows all of them). */
+        const val STEPS = 128
         const val MAX_LANES = 16
         const val LOOP = 0
         const val PER_SCENE = 1
@@ -356,7 +357,7 @@ fun Project.automationBefore(index: Int): Map<Int, Float> {
     val out = HashMap<Int, Float>()
     val scenes = allScenes
     song.take(index.coerceIn(0, song.size)).forEach { part ->
-        // The engine reads the lanes on the drum loop's step (8..64 steps).
+        // The engine reads the lanes on the drum loop's step (8..STEPS steps).
         val drumSteps = (scenes.getOrNull(part.scene)?.drums?.steps ?: DrumPattern().steps).coerceIn(8, AutomationLane.STEPS)
         val total = partSteps(part)
         automation.forEachIndexed { i, lane ->

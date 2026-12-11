@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-11 15:00 : paquet 18 ENTRÉ (CI 48805306022 verte sur 706249661) : ACCUEIL-ASSISTANT-1 (9,15 $), MODELE-NOMS-1 (8,59 $ ; SpacesTest attend « Lead », DIALOG-24), RESTES-2 (6,77 $), archivées. Restes bloqués MODELE-NOMS-1 : CMA-62, DIALOG-126, SONS-01. Suivant : paquet 19 (PREUVES-1, COQUILLE-6, RESTES-3), puis 20.
 - 2026-12-11 13:00 : paquet 17 ENTRÉ (CI 1139 verte sur 54212f791 ; juge 166 ; 124 captures périmées, avertissement) : ENREG-ARABE-1 (7,23 $), AIDE-RESTES-1 (4,14 $), AIDE-SYNTH-1 (4,28 $), archivées. Suivant : paquet 18 (ACCUEIL-ASSISTANT-1, MODELE-NOMS-1, RESTES-2), puis 19, 20.
 - 2026-12-11 12:00 : paquet 16b ENTRÉ (CI 1138 verte sur 5a331726d ; juge 166 ; 122 captures périmées, avertissement) : ACID-REMIX-1 (5,58 $), RESTES-1 (4,17 $), archivées. ACCUEIL-ASSISTANT-1 refait fec5a9486 (BenchTour4Test:181-186 remplacé par DIALOG-43). Suivant : paquet 17 (ENREG-ARABE-1, AIDE-RESTES-1, AIDE-SYNTH-1 bâti dessus), puis 18 (ACCUEIL-ASSISTANT-1, MODELE-NOMS-1, RESTES-2 bâti dessus), puis 19 (PREUVES-1, COQUILLE-6, RESTES-3), 20 (COQUILLE-7, RESTES-4).
 - 2026-12-11 10:35 : paquet 15 ENTRÉ (CI 1134 verte sur 060a17f8b ; juge 166 ; 121 captures périmées, avertissement) : TUTO-7, GUIDE-1, TEXTES-IT-PL-TR. Suivant : paquet 16 (ACCUEIL-ASSISTANT-1, ACID-REMIX-1, RESTES-1), puis paquet 17.

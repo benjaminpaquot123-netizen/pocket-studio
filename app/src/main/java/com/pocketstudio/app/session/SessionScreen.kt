@@ -492,7 +492,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // F39, SEA-10 (tour 9, a long song: six screens of rows to find where the chorus comes): the song's plan in one
         // or two lines above its rows, consecutive repeats of a part folded (« Couplet ×2 »).
         if (ui.song.size >= 3) Text(
-            tr("Plan : %s", songOutlineWords(ui.song.map { ui.planName(it.scene) })),
+            tr("Plan : %s", songOutlineWords(songPlanNames(ui.song, ui.scenes.map { it?.label.orEmpty() }, ui::planName))),
             style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 3, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.testTag("song_outline"),
         )
@@ -1431,6 +1431,19 @@ internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> 
         },
     )
 }
+
+/**
+ * DIALOG-126 (lot RESTES-2): the plan's names, one per section as the rows below fold them (the wizard's chorus cut
+ * into a run, a fill and its rest is one « Refrain »), a part placed again by hand counted again (« Couplet ×2 »).
+ * A section without its base part (« Refrain 2 » alone) keeps that part's own name, as its row does.
+ */
+internal fun songPlanNames(song: List<SongPart>, labels: List<String>, planName: (Int) -> String): List<String> =
+    songSections(song, labels).flatMap { r ->
+        val base = sectionScene(song[r.first].scene, labels)
+        val anchor = if (r.any { song[it].scene == base }) base else song[r.first].scene
+        val placed = r.count { song[it].scene == anchor && song[it].from.isEmpty() }.coerceAtLeast(1)
+        List(placed) { planName(anchor) }
+    }
 
 /** F39, SEA-10: the song's plan, consecutive repeats folded: « Intro → Couplet ×2 → Refrain ». */
 internal fun songOutlineWords(names: List<String>): String {

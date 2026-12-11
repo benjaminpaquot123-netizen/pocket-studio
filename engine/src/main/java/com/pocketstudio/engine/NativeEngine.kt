@@ -63,6 +63,8 @@ object NativeEngine {
     private const val CMD_AUDIO_ON = 56
     private const val CMD_BEATS_PER_BAR = 57
     private const val CMD_AUTOMATION_MODE = 58
+    /** A curve's steps (AutomationLane.STEPS, the engine's Automation::kSteps): 8 bars of 16 (CMA-62). */
+    private const val CURVE_STEPS = 128
     private const val CMD_AUTOMATION_SONG = 59
     private const val CMD_EXPRESSION = 60
     private const val CMD_PAD_PAN = 61
@@ -858,7 +860,7 @@ object NativeEngine {
      */
     /** [loopSteps]: a loop or per-scene lane's own loop from the scene's start (0: the drum loop's). */
     fun setAutomationMode(lane: Int, mode: Int, songPoints: Int, perBeat: Boolean = false, held: Boolean = false, loopSteps: Int = 0) =
-        post(CMD_AUTOMATION_MODE, songPoints.toFloat(), lane, mode or (if (perBeat) 16 else 0) or (if (held) 32 else 0) or (loopSteps.coerceIn(0, 64) shl 8))
+        post(CMD_AUTOMATION_MODE, songPoints.toFloat(), lane, mode or (if (perBeat) 16 else 0) or (if (held) 32 else 0) or (loopSteps.coerceIn(0, CURVE_STEPS) shl 8))
     fun setAutomationSong(lane: Int, point: Int, value: Float) = post(CMD_AUTOMATION_SONG, value, lane, point)
     /** [count] song points of lane [lane] from [first] at [value] (a run of equal values, one command). */
     /**

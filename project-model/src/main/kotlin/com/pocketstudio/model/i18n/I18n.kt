@@ -235,6 +235,15 @@ object I18n {
     @Volatile
     var everyday: Boolean = false
 
+    /**
+     * DIALOG-24: a name ([fr], a track's or a part's) in the interface's language as the Mode pro says it, whatever
+     * [everyday]: a track keeps its name from one mode to the other (« Lead » stays « Lead »).
+     */
+    fun named(fr: String): String {
+        pseudo?.let { return it(FRENCH_SHOWN[fr] ?: fr) }
+        return shown(lang, fr)
+    }
+
     /** The French texts [everyday] replaces, with their everyday French (each one has its translations). */
     private val EVERYDAY_SHOWN: Map<String, String> = mapOf(
         "Lead" to "Mélodie", "Leads" to "Mélodies", "Lead carré" to "Mélodie carrée", "Lead acide" to "Mélodie acide",

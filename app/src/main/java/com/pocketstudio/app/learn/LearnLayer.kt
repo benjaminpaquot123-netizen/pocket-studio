@@ -71,10 +71,12 @@ fun LearnLayer(content: @Composable () -> Unit) {
     val listen: (com.pocketstudio.ui.Help) -> (() -> Unit)? = remember {
         { help -> wordOf(help)?.let { word -> { learnVm.toggle(word) } } }
     }
-    val helpPlaying: @Composable (com.pocketstudio.ui.Help) -> Boolean = { help ->
-        val now by learnVm.playing.collectAsStateWithLifecycle()
-        val key = remember(help) { wordOf(help)?.key }
-        key != null && now?.key == key
+    val helpPlaying: @Composable (com.pocketstudio.ui.Help) -> Boolean = remember {
+        { help ->
+            val now by learnVm.playing.collectAsStateWithLifecycle()
+            val key = remember(help) { wordOf(help)?.key }
+            key != null && now?.key == key
+        }
     }
     CompositionLocalProvider(LocalLearn provides host, LocalHelpListen provides listen, LocalHelpPlaying provides helpPlaying) {
         content()

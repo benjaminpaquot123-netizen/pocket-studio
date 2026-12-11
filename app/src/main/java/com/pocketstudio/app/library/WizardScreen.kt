@@ -598,10 +598,15 @@ internal fun ReadyLine(text: String, modifier: Modifier = Modifier) {
 
 /** The line's groove, one square per step, filled as strong as the hit; the beats numbered, a gap between bars. */
 @Composable
-private fun PatternPreview(pattern: String, color: androidx.compose.ui.graphics.Color) {
+private fun PatternPreview(pattern: String, color: androidx.compose.ui.graphics.Color, caption: Boolean = true) {
     // Tour 5, lot « langues » (t5-Bd-2): music reads left to right in every language, this grid as the Rythme tab's.
     com.pocketstudio.ui.LeftToRight { PatternGrid(pattern, color) }
     // DIALOG-113 (lot RESTES-4): its squares look touchable but are not: said under it, in the language read.
+    if (caption) PreviewCaption()
+}
+
+@Composable
+private fun PreviewCaption() {
     Text(tr("Aperçu : tu pourras changer ces cases plus tard dans la grille."), style = MaterialTheme.typography.bodySmall,
         color = Neon.TextSecondary, modifier = Modifier.testTag("wizard_pattern_preview"))
 }
@@ -789,8 +794,10 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style) {
                 Text(if (used) tr(row!!.sound!!.name.substringBefore(" · ")) else tr("pas utilisée"), color = if (used) Neon.TextPrimary else Neon.TextSecondary,
                     style = MaterialTheme.typography.bodySmall)
             }
-            if (used) PatternPreview(line.pattern, DrumKitInfo.colors[line.role.lane])
+            if (used) PatternPreview(line.pattern, DrumKitInfo.colors[line.role.lane], caption = false)
         }
+        // DIALOG-113: the summary's grids say they are a preview once, not under each line.
+        if (style.lines.any { ui.rows[it.role]?.let { r -> r.enabled && r.sound != null } == true }) PreviewCaption()
         val mood = ui.mood
         if (mood == null) {
             Text(tr("Mélodie : aucune pour l'instant (la batterie seule)."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)

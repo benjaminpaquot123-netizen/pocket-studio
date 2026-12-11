@@ -1,12 +1,12 @@
 package com.pocketstudio.app.library
 
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.semantics.SemanticsProperties
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.ui.PocketStudioTheme
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -40,7 +40,10 @@ class Restes4WizardPreviewTest {
         val grids = compose.onAllNodes(hasTestTag("wizard_pattern"), useUnmergedTree = true).fetchSemanticsNodes().size
         val notes = compose.onAllNodes(hasTestTag("wizard_pattern_preview"), useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("no grid drawn", grids > 0)
-        assertEquals("grids without « Aperçu »", grids, notes.size)
+        assertTrue("grids without « Aperçu »", notes.isNotEmpty() && notes.size <= grids)
+        val inSummary = compose.onAllNodes(hasTestTag("wizard_pattern_preview") and hasAnyAncestor(hasTestTag("wizard_summary")), useUnmergedTree = true)
+            .fetchSemanticsNodes().size
+        assertTrue("the summary repeats « Aperçu » under each line ($inSummary)", inSummary <= 1)
         notes.forEach { n ->
             val text = n.config.getOrElse(SemanticsProperties.Text) { emptyList() }.joinToString { it.text }
             assertTrue("« $text » does not say it is a preview", text.startsWith("Aperçu"))

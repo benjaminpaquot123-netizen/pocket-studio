@@ -449,6 +449,11 @@ fun SynthScreen(
             var recordTall by remember { mutableStateOf(0) }
             var barTall by remember { mutableStateOf(0) }
             val page = rememberScrollState()
+            // SYNTH-6 (SONS-32): down in the sound's settings, Back takes the page up to the keys first (it left the
+            // project at once); with the keys in sight, Back goes on as before.
+            androidx.activity.compose.BackHandler(enabled = backOn && page.value > 0 && !keyboardInView) {
+                scope.launch { page.animateScrollTo(0) }
+            }
             Column(
                 Modifier.fillMaxSize().verticalScroll(page).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),

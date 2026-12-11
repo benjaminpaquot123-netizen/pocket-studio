@@ -49,3 +49,5 @@ Déjà en place : Oboe, LowLatency, Exclusive demandé (avec nouvel essai), MMAP
 - H4 Couper Dolby Atmos et les effets sonores du téléphone (un effet global ferme souvent la voie rapide).
 - H5 BenStudio : batterie « Aucune restriction », démarrage auto, cadenas dans les récents, ajout à Game Turbo.
 - H6 Casque filaire ou haut-parleur, jamais Bluetooth pour mesurer.
+
+- 2026-12-11 10:51, v30 (436356e, Usage::Game, no forced rate): still « AAudio partagé, MMAP non », latency 83-85 ms unchanged. Worst block techno 86 %, acid 77 %, pop 107 %, 0 coupure (v29 after Xiaomi settings: 92/64/174 %, 1 coupure). Conclusion: this phone does not give exclusive/MMAP to the app whatever we ask; the remaining lever is the engine's own CPU cost (pop's worst block > 100 %). Waiting for Benjamin's go with the other v29 defects.

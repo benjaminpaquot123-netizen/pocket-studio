@@ -552,6 +552,8 @@ fun PianoRoll(
                     // « Remettre en rythme » from where the notes were played: « Comme joué » undoes it any time.
                     TextButton(onClick = { actions.quantize(grid, 0.5f) }, modifier = Modifier.testTag("quantize_50")) { Text(tr("En rythme 50 %")) }
                     TextButton(onClick = { actions.quantize(grid, 1f) }, modifier = Modifier.testTag("quantize_100")) { Text(com.pocketstudio.model.i18n.percent(100)) }
+                    // SYNTH-6 (SONS-37): what « En rythme » does, one touch away.
+                    HelpDot(Glossary.QUANTIZE)
                     if (clip.anyMovedInTime) {
                         TextButton(onClick = actions.asPlayed, modifier = Modifier.testTag("notes_as_played")) { Text(tr("Comme joué")) }
                     }

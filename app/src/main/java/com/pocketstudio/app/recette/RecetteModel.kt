@@ -1,6 +1,7 @@
 package com.pocketstudio.app.recette
 
 import android.content.Context
+import com.pocketstudio.model.i18n.I18n
 import org.json.JSONObject
 
 enum class CheckStatus { Untested, Pass, Fail }
@@ -38,16 +39,41 @@ object ChecklistParser {
         }
 }
 
+/**
+ * LP-71: the checklist and « Quoi de neuf » in the app's language when a translated asset exists (recette.hi.json,
+ * changelog.hi.txt), else the French ones. A translation left from another milestone (other checklist or item ids,
+ * other version in the news) is never shown instead of the current French file.
+ */
+object LocalizedAssets {
+    private val version = Regex("""\bv\d+\b""")
+
+    fun nameFor(base: String, lang: String): String = base.substringBeforeLast('.') + ".$lang." + base.substringAfterLast('.')
+
+    fun checklist(lang: String, read: (String) -> String?): Checklist {
+        val fr = ChecklistParser.parse(requireNotNull(read("recette.json")) { "recette.json missing" })
+        if (lang == "fr") return fr
+        val local = read(nameFor("recette.json", lang))?.let { runCatching { ChecklistParser.parse(it) }.getOrNull() } ?: return fr
+        return if (local.id == fr.id && local.items.map { it.id } == fr.items.map { it.id }) local else fr
+    }
+
+    fun changelog(lang: String, read: (String) -> String?): String {
+        val fr = read("changelog.txt")?.trim().orEmpty()
+        if (lang == "fr") return fr
+        val local = read(nameFor("changelog.txt", lang))?.trim().orEmpty()
+        return if (local.isNotEmpty() && version.find(local)?.value == version.find(fr)?.value) local else fr
+    }
+}
+
 /** Loads the milestone checklist from assets and persists the user's answers. */
 class RecetteRepository(private val context: Context) {
     private val prefs = context.getSharedPreferences("recette", Context.MODE_PRIVATE)
 
-    fun load(): Checklist =
-        ChecklistParser.parse(context.assets.open("recette.json").bufferedReader().use { it.readText() })
+    private fun asset(name: String): String? =
+        runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
 
-    fun changelog(): String =
-        runCatching { context.assets.open("changelog.txt").bufferedReader().use { it.readText().trim() } }
-            .getOrDefault("")
+    fun load(): Checklist = LocalizedAssets.checklist(I18n.lang.code, ::asset)
+
+    fun changelog(): String = runCatching { LocalizedAssets.changelog(I18n.lang.code, ::asset) }.getOrDefault("")
 
     fun results(checklist: Checklist): Map<String, CheckResult> = checklist.items.associate { item ->
         val key = "${checklist.id}:${item.id}"

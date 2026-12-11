@@ -1473,11 +1473,15 @@ fun AppRoot() {
     // Tour 5, chantier 5: the screen the Plus page was opened from, its « ← Retour » goes back there
     // (lot C07, CMA-80: in Pro too, from Réglages or the Plus list).
     var plusFrom by rememberSaveable { mutableStateOf(AppTab.Morceau) }
+    var synthFrom by rememberSaveable { mutableStateOf<AppTab?>(null) }
     val go: (AppTab) -> Unit = { t ->
         if (tab == AppTab.Live && t != AppTab.Live) { rhythmVm.leaveLiveEndingTake(); liveFromPadLive = false }
         if (t == AppTab.Outils && tab != AppTab.Outils) plusFrom = if (tab == AppTab.Live) liveFrom else tab
+        // SONS-32: the screen the synth was opened from (a track of the bar, its sound settings), for its Back.
+        if (t == AppTab.Synthe && tab != AppTab.Synthe) synthFrom = tab
         tab = t
     }
+    LaunchedEffect(tab) { if (tab != AppTab.Synthe) synthFrom = null }
     var toolPage by rememberSaveable { mutableStateOf<ToolPage?>(null) }
     // Lot 2: the Remix (Sons › Voix, its second page), « mis en avant »: one touch from « Que veux-tu
     // faire ? », a chip in Sons, a line of the Mode simple's « ⋯ ».
@@ -2575,9 +2579,16 @@ fun AppRoot() {
     // A window over the studio (a sheet, the assistant, « Mes projets ») takes Retour itself: the
     // studio's window has the focus only when none is over it.
     val studioFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
-    val homeBackOn = studioFocused && !tutoKeySheet && !launch.open && !noProject && settings.guideSeen && !sheetOver && !showProjects && !wizardUi.open &&
+    val studioBackOn = studioFocused && !tutoKeySheet && !launch.open && !noProject && !sheetOver && !showProjects && !wizardUi.open &&
         !tutoChooserOpen && modeAsk == null && !songVersionsOpen && fxChannel < 0 && !showLibrary
+    val homeBackOn = studioBackOn && settings.guideSeen
     androidx.compose.runtime.SideEffect { homeBack.value = homeBackOn }
+    // SONS-32: Retour on the synth's keys goes back to the screen it was opened from, not out of the project (its Notes
+    // view, registered later in SynthScreen, closes first; the tutorial, the Guide and the labels below come first too).
+    androidx.activity.compose.BackHandler(
+        enabled = studioBackOn && tab == AppTab.Synthe && synthFrom.let { it != null && it != AppTab.Synthe } &&
+            !showTimeline && !showLive && !showLivePads,
+    ) { val from = synthFrom ?: AppTab.Rythme; synthFrom = null; go(from) }
     // Tour 9, F131 (t9-09, t9-55): the tutorial's panel folded over the grid (« Je le fais », its « ⌄ ») is what is open:
     // Back unfolds it, on the same tab; the project is left only by the next Back, the panel unfolded.
     androidx.activity.compose.BackHandler(enabled = homeBackOn && tutoUi?.let { !it.open && it.demo == null } == true) { tuto.toggleOpen() }

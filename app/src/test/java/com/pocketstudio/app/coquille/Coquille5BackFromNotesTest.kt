@@ -57,8 +57,13 @@ class Coquille5BackFromNotesTest : HumanTester("coq5back") {
         back()
         assertTrue("Back left the project from the Notes:\n" + screen(), route() != "launch")
         assertTrue("Back did not come back to the track's keys:\n" + screen(), !com.pocketstudio.app.synth.NotesView.shown && has("mode_notes"))
-        back()
-        assertTrue("Back from the keys left the project at once (route ${route()}):\n" + screen(), route() != "launch")
+        // The sound browser may first climb out of the open sound folder (one visible step, library/SoundShelfBrowser).
+        repeat(2) {
+            if (has("mode_notes")) {
+                back()
+                assertTrue("Back from the keys left the project at once (route ${route()}):\n" + screen(), route() != "launch")
+            }
+        }
         assertTrue("Back from the keys did not come back to the screen before (the rhythm):\n" + screen(), !has("mode_notes") && has("track_bar"))
     }
 }

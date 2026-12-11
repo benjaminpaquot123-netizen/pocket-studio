@@ -2032,6 +2032,9 @@ fun AppRoot() {
     var tutoHidesFirst by remember { mutableStateOf(false) }
     // Round 2, n° 25: « Réglages du son » of a track's menu, asked (each touch rings the settings once more).
     var soundSettingsAsked by remember { mutableIntStateOf(0) }
+    // DIALOG-103: the sound's settings asked from the track's menu keep the whole page, until the synth is left.
+    var settingsTakeTheBar by remember { mutableStateOf(false) }
+    LaunchedEffect(tab) { if (tab != AppTab.Synthe) settingsTakeTheBar = false }
     // DIALOG-82: read while the chips are built, so a sound kept under a new name shows it at once.
     val keptFavorites by rhythmVm.favorites.collectAsStateWithLifecycle()
     fun tracksUiOf(fp: Project, selected: Int, freezing: Int?, bar: Boolean): TracksUi {
@@ -2055,7 +2058,7 @@ fun AppRoot() {
             clear = rhythmVm::clearTrackNotes,
             scene = fp.sceneTitle(fp.scene),
             changeSound = { id -> rhythmVm.selectTrack(id); soundChooserTrack = id },
-            soundSettings = if (simple) null else ({ id -> rhythmVm.selectTrack(id); go(AppTab.Synthe); soundSettingsAsked++ }),
+            soundSettings = if (simple) null else ({ id -> rhythmVm.selectTrack(id); go(AppTab.Synthe); settingsTakeTheBar = true; soundSettingsAsked++ }),
             sheet = if (simple) null else ({ id -> trackSheetKey = com.pocketstudio.app.guide.sheetKeyOf(id) }),
             freeze = if (simple) null else rhythmVm::freezeTrack,
             unfreeze = rhythmVm::unfreezeTrack,
@@ -2436,7 +2439,8 @@ fun AppRoot() {
     // so the bar stays and ↶ does not jump to the top bar as the Notes view opens (« reste au même endroit »).
     val notesTakeTheBar = LocalConfiguration.current.let { it.smallestScreenWidthDp >= 600 && it.screenHeightDp < NOTES_KEEP_THUMB_BAR_DP }
     val thumbBarUp = !landscape && !liveImmersive && !showTimeline && !showLivePads && !showLive &&
-        !(tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown && notesTakeTheBar) &&
+        // DIALOG-103 (a foldable): the sound's settings asked from the track's menu too: one transport, in the top bar.
+        !(tab == AppTab.Synthe && (com.pocketstudio.app.synth.NotesView.shown || settingsTakeTheBar) && notesTakeTheBar) &&
         thumbBarFits(LocalConfiguration.current.screenHeightDp) &&
         // Tour 5, chantier 4 (G6): the one exception, the keys' page on a short screen (measured, see [KEYS_PAGE_THUMB_BAR_DP]).
         !(tab == AppTab.Synthe && LocalConfiguration.current.screenHeightDp < KEYS_PAGE_THUMB_BAR_DP)

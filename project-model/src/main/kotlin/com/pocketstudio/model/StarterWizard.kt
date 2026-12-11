@@ -1967,7 +1967,7 @@ object StarterWizard {
         /** "Intro", "Couplet et Refrain", "Intro, Couplet et Refrain": the sections of [scenes], translated. */
         fun sections(scenes: Set<Int>): String {
             val names = scenes.sorted().map { title(it) }
-            return if (names.size <= 1) names.joinToString() else tr("%s et %s", names.dropLast(1).joinToString(", "), names.last())
+            return if (names.size <= 1) names.joinToString() else tr("%s et %s", names.dropLast(1).joinToString(com.pocketstudio.model.i18n.listComma()), names.last())
         }
 
         companion object {
@@ -2645,6 +2645,13 @@ object StarterWizard {
             }
         }
     }
+
+    /**
+     * The name the assistant announces for [part] played by [sound] (saved in French, translated at display):
+     * the name its track will get in the song; an 808 style's bass plays on its « Basse 808 » pad.
+     */
+    fun partName(part: Part, sound: PartSound?, style: Style): String =
+        if (part == Part.Bass && StudioDrums.bassOn808(style, sound)) Role.Bass808.title else trackName(part, sound, style)
 
     /** The names [trackName] gives the chords' track (each one saved in French, translated at display). */
     val CHORD_TRACK_NAMES = listOf("Nappe", "Piano", "Orgue", "Clavier", "Stabs", "Accords")

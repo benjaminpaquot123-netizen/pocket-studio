@@ -502,7 +502,7 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("wizard_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
         Text(
-            tr("Pour que ça sonne vraiment %s : %s (%s). « Fais-moi un morceau » prendra ses sons dedans.", tr(style.name), missing.joinToString(", ") { it.name }, mb(missing.sumOf { it.sizeBytes })),
+            tr("Pour que ça sonne vraiment %s : %s (%s). « Fais-moi un morceau » prendra ses sons dedans.", tr(style.name), missing.joinToString(com.pocketstudio.model.i18n.listComma()) { it.name }, mb(missing.sumOf { it.sizeBytes })),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (downloading.isNotEmpty()) {
@@ -802,7 +802,7 @@ private fun SummaryStep(ui: WizardUi, style: StarterWizard.Style) {
                 val row = ui.parts[part]
                 val used = row?.enabled == true
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(part.title), modifier = Modifier.weight(1f))
+                    Text(tr(StarterWizard.partName(part, row?.sound, style)), modifier = Modifier.weight(1f))
                     Text(if (used) tr(row!!.sound.name) else tr("pas utilisée"), style = MaterialTheme.typography.bodySmall,
                         color = if (used) Neon.TextPrimary else Neon.TextSecondary)
                 }
@@ -1108,7 +1108,7 @@ private fun BassGridCard(style: StarterWizard.Style, ui: WizardUi, actions: Wiza
         val first = grids.filter { it.id in advised }
         if (first.isNotEmpty()) {
             Text(
-                tr("Conseillés pour ce style : %s.", first.joinToString(", ") { tr(it.name) }),
+                tr("Conseillés pour ce style : %s.", first.joinToString(com.pocketstudio.model.i18n.listComma()) { tr(it.name) }),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }

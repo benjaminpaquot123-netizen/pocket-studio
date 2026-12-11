@@ -416,6 +416,12 @@ object MoteurSeul {
      * MS-01: the head of the shared report (« Générer le rapport »): one verdict line per song of the last pass, then
      * its table. Null when [tsv] holds no line.
      */
+    /** v32: the audio lines of the app's own log (stub). */
+    fun journalAudio(lignes: Sequence<String>, max: Int = 200): List<String> = emptyList()
+
+    /** v32: the log lines as diagnostic `key=value` lines (stub). */
+    fun lignesJournal(journal: List<String>): List<String> = emptyList()
+
     /** AUDIO-FULL: where a pass leaves the engine's audio diagnostic, next to its lines. */
     fun audioDe(rapport: File) = File(rapport.parentFile, "audio.txt")
 

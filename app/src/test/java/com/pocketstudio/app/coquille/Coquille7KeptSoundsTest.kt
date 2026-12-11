@@ -1,5 +1,6 @@
 package com.pocketstudio.app.coquille
 
+import com.pocketstudio.model.SynthPatch.Companion.OSC2_DETUNE
 import android.app.Application
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
@@ -148,5 +149,33 @@ class Coquille7KeptSoundsTest {
         assertEquals("the replaced sound comes back", soundA, vm.favorites.value.synth.single { it.name == "A" }.sound)
         assertEquals(soundB, vm.favorites.value.synth.single { it.name == "B" }.sound)
         assertEquals(before.synth, vm.favorites.value.synth)
+    }
+
+    @Test
+    fun aLongDragDoesNotForgetMyEarlierTuning() {
+        val vm = open()
+        vm.saveSynthFavorite("Gardé A")
+        val a = vm.favorites.value.synth.indexOfFirst { it.name == "Gardé A" }
+        vm.setSynthParam(0, 0.83f)
+        val first = vm.project.value.track(1).synth
+        for (k in 1..60) vm.setSynthParam(OSC2_DETUNE, k / 61f)
+        assertEquals("one drag, one undo step: the 60 ticks were all different", 0.98f, vm.project.value.track(1).synth.get(OSC2_DETUNE), 0.01f)
+        vm.undo()
+        assertEquals("back to my first tuning", first, vm.project.value.track(1).synth)
+        vm.applySynthFavorite(a)
+        assertEquals("Gardé A", vm.keptAsk.value?.name)
+    }
+
+    @Test
+    fun aKeptSoundOverAnotherKeptSoundStillDoesNotAsk() {
+        val vm = open()
+        vm.setSynthParam(0, 0.83f)
+        vm.saveSynthFavorite("Gardé A")
+        vm.setSynthParam(0, 0.12f)
+        vm.saveSynthFavorite("Gardé B")
+        val a = vm.favorites.value.synth.indexOfFirst { it.name == "Gardé A" }
+        vm.applySynthFavorite(a)
+        assertEquals(null, vm.keptAsk.value)
+        assertEquals(vm.favorites.value.synth[a].sound, vm.project.value.track(1).synth.sanitized())
     }
 }

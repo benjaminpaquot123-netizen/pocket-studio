@@ -57,4 +57,16 @@ class Tuto7Dialog58RollOnLastHatTest {
         assertTrue("the demo rolls « le dernier coup » (cell $at), it rolled $rolledAt", rolledAt == listOf(at))
         assertTrue(TutoChecks.done(step, shown, target))
     }
+
+    @Test
+    fun theLineItsOwnTripletRollDoesNotTickTheStep() {
+        val (step, p) = atFill(TutoLevel.Pro)
+        val at = lastHat(p, step)
+        val tripled = TutoChecks.inScene(p, TutoChecks.partsOf(step).first()) { q ->
+            q.copy(drums = q.drums.copy(lanes = q.drums.lanes.map { l ->
+                if (!l.hits.containsKey(at)) l else l.copy(hits = l.hits + (at to l.hits.getValue(at).copy(repeats = 3)))
+            }))
+        }!!
+        assertTrue("drill's own ×3 on the last hat (cell $at) is not the ×4 asked", !TutoChecks.done(step, tripled, target))
+    }
 }

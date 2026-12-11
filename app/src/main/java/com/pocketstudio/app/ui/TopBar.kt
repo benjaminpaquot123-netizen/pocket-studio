@@ -573,7 +573,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
             }
         } else {
             // ⤴ Partager, the last thing done to a song, always one touch away (« Prêt à partager ? »).
-            IconButton(onClick = actions.share, modifier = Modifier.spot("top_share", tr("Partager")).testTag("top_share")) {
+            IconButton(onClick = actions.share, modifier = Modifier.spot("top_share", tr("Partager mon morceau")).testTag("top_share")) {
                 Icon(Icons.Filled.Share, contentDescription = tr("Partager mon morceau"), tint = Neon.TextPrimary)
             }
         }

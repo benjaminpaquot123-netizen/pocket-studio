@@ -723,6 +723,16 @@ class TutoController(
      * « tuto 3 »: the place to touch is never under it, and it no longer grows under the finger).
      */
     fun doIt() {
+        val first = _ui.value ?: return
+        // Lot T01, DIALOG-61: the step asks for a part (« Aller dans la partie … »): « Je le fais » opens it first, the
+        // music stopped (the screen follows the playhead), so the screen shown is the part the step speaks of.
+        val t = target
+        val need = first.need
+        if (need is TutoNeed.Scene && t != null) {
+            endDemoNow()
+            pauseMusic()
+            edit { TutoPlay.press(need, first.current, this, t, first.progress.level)?.first ?: this }
+        }
         val u = _ui.value ?: return
         val go = goFor(u.current, project.value, spot = true)
         // Lot TUTO-RESTES, S-g18: the panel folds below and the page moves; the roll is asked again once it settles.

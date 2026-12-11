@@ -21,7 +21,7 @@ import java.time.Duration
 
 /**
  * SEA-42 Pro (lot COQUILLE-6): « En mode Pro, quand je veux ouvrir Mes projets depuis un morceau, un bouton à portée du
- * pouce m'y emmène. » The Pro thumb bar keeps ⤴ Partager; the button in the lower half is the thumb bar's « Projets ».
+ * pouce m'y emmène. » The Pro thumb bar keeps ⤴ Partager; the button in the lower half is the thumb bar's « Morceaux ».
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
@@ -43,12 +43,12 @@ class Coquille6ProjectsAtThumbProTest {
         h.start(simple = false)
         settle()
         check(has("thumb_bar")) { "no thumb bar in Pro" }
-        check(has("thumb_projects")) { "no « Projets » in the Pro thumb bar" }
+        check(has("thumb_projects")) { "no « Morceaux » in the Pro thumb bar" }
         check(has("thumb_share")) { "the Pro thumb bar lost ⤴ Partager" }
         val screen = compose.onRoot().getBoundsInRoot()
         val button = compose.onNodeWithTag("thumb_projects", useUnmergedTree = true)
         val at = button.getBoundsInRoot()
-        check(at.top > (screen.top + screen.bottom) / 2) { "« Projets » is not in the lower half: $at in $screen" }
+        check(at.top > (screen.top + screen.bottom) / 2) { "« Morceaux » is not in the lower half: $at in $screen" }
         check(button.isDisplayed())
         button.performClick()
         settle()

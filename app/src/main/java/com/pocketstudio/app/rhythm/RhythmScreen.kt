@@ -2059,7 +2059,8 @@ private fun HeadBesideChip(head: @Composable () -> Unit, chip: @Composable () ->
 @Composable
 private fun TutoCrossesSaid(count: Int, order: Boolean = false) {
     Text(
-        if (order) com.pocketstudio.app.tuto.tutoNotesStray(count)
+        // Paquet 14: the step's order, then « barré » as the crossed cells say it (T11RTutoCrossSaidTest).
+        if (order) com.pocketstudio.app.tuto.tutoNotesStray(count) + " · " + tr("barré : à enlever")
         else trCount(count, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)"),
         style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 2.dp).testTag("tuto_crosses_said"),

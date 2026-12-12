@@ -16,7 +16,6 @@ import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.ExportUi
 import com.pocketstudio.app.rhythm.RhythmViewModel
-import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.app.ui.playPosition
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveClip
@@ -124,7 +123,7 @@ class Tour5AppProof4Test {
             targetChoice = TargetChoice.AUTO, targetLufs = -8.0)
         val lines = shareReportLines(done, simple = true)
         val levels = lines.filter { it.startsWith("Niveau") }
-        assertEquals("one level line, against the target: $lines", listOf("Niveau : à la cible (Auto (style))"), levels)
+        assertEquals("one level line, against the target: $lines", listOf("Niveau : à la cible · Auto (style)"), levels)
         assertTrue("the rest of the report is still there: $lines", lines.any { it.startsWith("Durée") } && lines.any { "M4A" in it })
         // Without a target, the plain words of the loudness stay (nothing else says the level).
         val free = shareReportLines(done.copy(targetChoice = TargetChoice.OFF, targetLufs = null), simple = true)
@@ -240,13 +239,12 @@ class Tour5AppProof4Test {
      * of level 2 shares its colour with other pads: it designates none.
      */
     @Test
-    @KnownDefect("T5-DEFI-COULEURS", "a dot of the challenge has the colour of several pads")
     fun theChallengesDotsNameTheirPad() {
         val clips = LiveStarter.PADS.map { LiveClip("${it.name}.wav", it.name, it.beats, oneShot = it.oneShot) }
         val pads = PadLive.placed(PadLive.newProject().live, 0, clips)
         val c = PadChallenge.make(2, PadChallenge.shotsOf(pads, 0), 120.0)
         assertTrue("a challenge of level 2", c != null && c.hits.isNotEmpty())
-        val colour = (0 until PadLive.PAGE_SIZE).associateWith { i -> pads.at(i)?.let { livePadColor(it.name, i) } }
+        val colour = com.pocketstudio.app.padlive.padColors(pads, 0, c)
         for (pad in c!!.hits.map { it.pad }.distinct()) {
             val same = colour.filter { (i, col) -> i != pad && col == colour[pad] }.keys.map { pads.at(it)?.name }
             assertTrue("a dot of the challenge has the colour of several pads: « ${pads.at(pad)?.name} » and $same", same.isEmpty())

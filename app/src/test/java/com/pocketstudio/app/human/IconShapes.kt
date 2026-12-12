@@ -21,7 +21,7 @@ internal object IconShapes {
         "MoreVert" to "⋮", "MoreHoriz" to "⋯", "PlayArrow" to "▶", "Stop" to "■", "Pause" to "❚❚",
         "FiberManualRecord" to "●", "TripOrigin" to "○", "Star" to "★", "StarBorder" to "☆",
         "ArrowBack" to "←", "ArrowForward" to "→", "ArrowUpward" to "↑", "ArrowDownward" to "↓",
-        "ArrowDropDown" to "▾", "ExpandMore" to "⌄", "ExpandLess" to "⌃", "KeyboardArrowDown" to "⌄", "KeyboardArrowUp" to "⌃",
+        "ArrowDropDown" to "▾", "ArrowDropUp" to "▴", "ExpandMore" to "⌄", "ExpandLess" to "⌃", "KeyboardArrowDown" to "⌄", "KeyboardArrowUp" to "⌃",
         "KeyboardArrowRight" to "›", "ChevronRight" to "›", "KeyboardDoubleArrowRight" to "»",
         "FirstPage" to "|‹", "LastPage" to "›|", "Undo" to "↶", "Redo" to "↷", "Refresh" to "↻", "Replay" to "↺",
         "SwapVert" to "⇅", "UnfoldMore" to "⇕", "UnfoldLess" to "⇳", "MusicNote" to "♪", "ContentCut" to "✂",

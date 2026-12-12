@@ -345,7 +345,7 @@ struct Automation {
     // one of its Plaits' (PlaitsSynth::Param). For both, ch is the track's mixer channel (trackChannel).
     enum Kind { Volume = 0, Pan = 1, Send = 2, InsertParam = 3, BusParam = 4, Acid = 5, Macro = 6, Live = 7, Synth = 8, Plaits = 9 };
     static constexpr int kLanes = 16;
-    static constexpr int kSteps = 64;
+    static constexpr int kSteps = 128;  // CMA-62: 8 bars of 16 steps (a Break of 8 bars)
     static constexpr int kSongBars = 256;
     static constexpr int kSongPoints = 4096;  // a point per beat: 1024 bars of 4/4 (AutomationLane.MAX_SONG_BEATS)
     enum Mode { Loop = 0, PerScene = 1, Song = 2 };
@@ -436,6 +436,8 @@ public:
 
     // Producer side; callers must serialise (single producer).
     bool post(const Command& command) { return commands_.push(command); }
+    // REV-111: the commands a full queue refused since the engine was made (read by the producer).
+    uint32_t commandsDropped() const { return commands_.dropped(); }
     // How much of the queue one callback applies (0, the default: everything). The phone's stream
     // sets kLiveCommandBudget: a full resync (thousands of commands) is spread over a few callbacks
     // instead of making one of them miss its deadline; switching an effect type (a long one clears
@@ -459,6 +461,29 @@ public:
     // starts over the first one's frames (a callback started late). See CallbackLoad.
     float takeWorstBlock() { return load_.takeWorstBlock(); }
     float takeWorstGap() { return load_.takeWorstGap(); }
+    // The robot's probes (lot sondes, see CallbackLoad): cumulative time-share bins, and since the last
+    // take the worst block with its thread CPU time (measured only once setCpuProbe(true): two
+    // clock_gettime per callback) and the numFrames range. Any thread, one reader for the take.
+    uint64_t loadBin(int i) const { return load_.bin(i); }
+    CallbackLoad::Probe takeProbe() { return load_.takeProbe(); }
+    void setCpuProbe(bool on) { cpuProbe_.store(on, std::memory_order_relaxed); }
+    // MS28-05 (Moteur seul): the kick lane (pad 1, lane 0) measured alone, on its hits only (the
+    // kKickWindowMs after each one), once setKickMeter(true): the bentest only, off by default (the sound
+    // stays bit for bit). Cumulative sum of squares (mean of both sides) and its frames; the peak since
+    // the last take. Any thread, one reader for the take.
+    struct KickMeter {
+        double sumSquares = 0.0;
+        uint64_t frames = 0;
+    };
+    static constexpr int kKickWindowMs = 150;
+    void setKickMeter(bool on) { kickMeterOn_.store(on, std::memory_order_relaxed); }
+    KickMeter kickMeter() const {
+        KickMeter m;
+        m.frames = kickFrames_.load(std::memory_order_acquire);
+        m.sumSquares = kickSumSquares_.load(std::memory_order_relaxed);
+        return m;
+    }
+    float takeKickPeak() { return kickPeak_.exchange(0.0f, std::memory_order_relaxed); }
     // The audio track whose microphone is sent back (SetMonitor), -1 none: cut again by prepare()
     // when the output reopens. Any thread.
     int monitorTrack() const { return monitorHeard_.load(std::memory_order_relaxed); }
@@ -572,12 +597,15 @@ public:
     // Consumer side of the launch events (one thread). False when none is waiting.
     bool popLaunchEvent(LaunchEvent& e) { return launchEvents_.pop(e); }
     static constexpr int kLaunchEvents = 256;
+    // Launch events a full queue refused (the app not reading): it reads slotTag() instead.
+    uint32_t launchEventsDropped() const { return launchEvents_.dropped(); }
     // Increments every time a lane is triggered (pad lights, tests).
     uint32_t laneTriggerCount(int lane) const { return laneTriggers_[lane].load(std::memory_order_relaxed); }
     // Number of metronome clicks triggered since startup (tests).
     Mixer& mixer() { return mixer_; }
     const DrumKit& drums() const { return drums_; }  // tests
-    int synthActiveVoices(int track = 0) const { return tracks_[static_cast<size_t>(track)].synth.activeVoices(); }
+    // REV-11: what the last callback left sounding, readable from any thread.
+    int synthActiveVoices(int track = 0) const { return voicesSeen_[static_cast<size_t>(track)].load(std::memory_order_relaxed); }
     int sampledActiveVoices(int track) const { return tracks_[static_cast<size_t>(track)].sampled.activeVoices(); }  // tests
     int multiActiveVoices(int track) const { return tracks_[static_cast<size_t>(track)].multi.activeVoices(); }  // tests
     int notesPending(int track = 0) const { return tracks_[static_cast<size_t>(track)].notes.pendingCount(); }  // tests
@@ -622,6 +650,7 @@ private:
     RoundTripMeter meter_;
 
     Sequencer sequencer_;
+    std::array<std::atomic<int>, kTracks> voicesSeen_{};  // synthActiveVoices(), set at each callback's end
     Metronome metronome_;
     DrumKit drums_;
     AcidTrack acid_;
@@ -921,6 +950,17 @@ private:
     std::atomic<bool> playing_{false};
     std::atomic<bool> nonFinite_{false};
     std::atomic<uint64_t> callbacks_{0};
+    std::atomic<bool> cpuProbe_{false};
+    // MS28-05: the kick meter (setKickMeter). The audio thread is the only writer of the atomics.
+    std::atomic<bool> kickMeterOn_{false};
+    std::atomic<double> kickSumSquares_{0.0};
+    std::atomic<uint64_t> kickFrames_{0};
+    std::atomic<float> kickPeak_{0.0f};
+    double kickSum_ = 0.0;      // audio thread's own copies of the two cumulative values
+    uint64_t kickCount_ = 0;
+    uint32_t kickSeen_ = 0;     // laneTriggers_[0] at the last measure
+    int kickWindow_ = 0;        // frames left in the window of the last hit
+    void measureKick(const float* left, const float* right, int numFrames);
     CallbackLoad load_;  // written by the audio thread at the end of each callback
     std::atomic<uint64_t> frames_{0};
     std::atomic<float> peak_{0.0f};

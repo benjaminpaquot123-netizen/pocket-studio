@@ -103,14 +103,16 @@ class MusicTheoryTest {
     fun theAcidTabGeneratesInTheSongsKey() {
         for (scale in listOf(Scale.Minor, Scale.Dorian, Scale.Phrygian, Scale.MinorPentatonic)) {
             val harmony = Harmony(9, scale)
-            // The 303 transposed a tone away from the key's root still plays the key's notes.
+            // Lot A, SONS-21 (replaces « its root stays put »): a 303 a tone away from the key's root
+            // moves onto it, its locked step keeping its pitch, and plays the key's notes.
             for (acidRoot in listOf(45, 47)) {
                 val locked = AcidStep(note = 1, gate = true)
                 val project = Project(name = "Acid house", harmony = harmony, acid = AcidPattern(root = acidRoot, locked = setOf(5)).withStep(5, locked))
                 val random = Random(7)
                 repeat(200) {
                     val line = WizardAcid.generateFor(project, random)
-                    assertEquals(locked, line.steps[5])
+                    assertEquals(9, Math.floorMod(line.root, 12))
+                    assertEquals(acidRoot + locked.note, line.root + line.steps[5].note + 12 * line.steps[5].octave)
                     line.steps.take(line.length).filterIndexed { i, s -> s.gate && i != 5 }.forEach { s ->
                         assertTrue("$scale $acidRoot ${s.note}", harmony.inScale(line.root + s.note))
                     }
@@ -234,7 +236,8 @@ class MusicTheoryTest {
     @Test
     fun theChordsTrackIsNamedAfterItsSound() {
         fun name(id: String) = style(id).let { s -> StarterWizard.trackName(Part.Pad, StarterWizard.soundsFor(Part.Pad, s).first(), s) }
-        assertEquals("Piano", name("house"))
+        // House now plays the chosen stab of its selection pack (2026-11-28), no longer a piano; UK garage keeps its piano preset until the pack is installed.
+        assertEquals("Stabs", name("house"))
         assertEquals("Orgue", name("tech_house"))
         assertEquals("Piano", name("uk_garage"))
         assertEquals("Stabs", name("techno"))

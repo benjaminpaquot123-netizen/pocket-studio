@@ -13,6 +13,8 @@ object LiveSlots {
     /** + audio track id (0..3). */
     const val AUDIO = 10
     const val REMIX = 14
+    /** The remix's strip in Mix. */
+    const val REMIX_CHANNEL = 3
     /** + audio track id - 4 (4..7): after the remix, so the slots of takes saved before stay. */
     const val AUDIO2 = 15
     const val COUNT = 19
@@ -178,6 +180,24 @@ val LIVE_QUANTUM_CHOICES: List<Pair<Int, Int>> = LiveSlots.FINE_QUANTA.map { it 
 /** The project's « Lancer à » as one of [LIVE_QUANTUM_CHOICES]. */
 val Project.liveQuantumChoice: Pair<Int, Int> get() = if (liveQuantumFine != 0) liveQuantumFine to 1 else 0 to liveQuantum
 
+/**
+ * Lot A (LP-60): a song clip (a pads take) shows in the Live cells of the song parts it sounds in:
+ * its span overlaps a part playing [scene]. With no song, the current scene's cell shows it.
+ */
+private fun Project.songClipPlaysIn(clip: AudioClip, scene: Int): Boolean {
+    if (song.isEmpty()) return scene == this.scene
+    val shift = Math.round(clip.offsetMs / 1000.0 * tempoBpm / 15.0).toInt()
+    val first = clip.start + kotlin.math.max(0, shift)
+    val end = clip.start + clip.steps(tempoBpm).coerceAtLeast(1) + kotlin.math.max(0, shift)
+    var at = 0
+    for (part in song) {
+        val steps = partSteps(part)
+        if (part.scene == scene && first < at + steps && end > at) return true
+        at += steps
+    }
+    return false
+}
+
 /** Track [key] has something to play in scene [scene] (the pad shows it). */
 fun Project.cellHasContent(key: String, scene: Int): Boolean {
     val s = allScenes.getOrNull(scene) ?: return false
@@ -188,11 +208,32 @@ fun Project.cellHasContent(key: String, scene: Int): Boolean {
         key.startsWith("inst:") -> notesOf(s, key.removePrefix("inst:").toIntOrNull() ?: -1)?.notes?.isNotEmpty() == true
         key.startsWith("audio:") -> {
             val clip = audioTracks.firstOrNull { "audio:${it.id}" == key }?.clip
-            clip != null && !clip.song && clip.belongsTo(scene)
+            when {
+                clip == null -> false
+                clip.song -> songClipPlaysIn(clip, scene)
+                else -> clip.belongsTo(scene)
+            }
         }
         else -> false
     }
 }
+
+/**
+ * Lot F12 (LP-16): a brick of the remix column with no passage while other bricks have one: shown
+ * « vide », a touch picks its passage (it never plays the whole song by surprise).
+ */
+fun Project.remixCellEmpty(scene: Int): Boolean =
+    remix.setId != null && remix.cells.isNotEmpty() && remix.cell(scene) == null
+
+/**
+ * Lot F12 (CMA-102, LP-16): the remix is silent because of Mix (its strip muted, or every part of
+ * the song muted, as « muette, pour la découper » puts it): a cell launched from Live gives it back.
+ */
+fun Project.remixCutInMix(): Boolean =
+    remix.setId != null && (
+        mixer.channels.getOrNull(LiveSlots.REMIX_CHANNEL)?.mute == true ||
+            (remix.stems.isNotEmpty() && remix.stems.all { it.mute })
+        )
 
 private fun Project.notesOf(s: Scene, id: Int): NoteClip? = when {
     id == 0 -> s.synthNotes

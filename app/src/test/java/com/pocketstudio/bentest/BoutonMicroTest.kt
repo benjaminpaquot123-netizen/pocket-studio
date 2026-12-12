@@ -32,6 +32,8 @@ class BoutonMicroTest {
             BenTestScreen(etat, listOf(Triple("android.permission.RECORD_AUDIO", "Autoriser le micro", false)), BenTestActions(startMicro = { started++ }))
         }
         val j = Journey(ComposeRuleDriver(compose))
+        // MENUS-V19: « Écoute au micro » is under the folded « Autres tests ».
+        j.tap("bentest_autres")
         assertTrue("« Écoute au micro » on the screen", j.exists("bentest_micro"))
         j.tap("bentest_micro")
         j.await("bentest_micro_phrase")
@@ -45,6 +47,7 @@ class BoutonMicroTest {
         etat = Robot.Etat(verdict = "5 verts, 0 orange, 0 rouge", passage = Robot.MICRO, extraits = 1)
         j.await("bentest_extraits")
         compose.onNodeWithTag("bentest_extraits").assertTextContains("2 s", substring = true)
-        assertTrue(j.exists("bentest_envoyer"))
+        // Lot C: « Générer le rapport » replaces « Envoyer le rapport » (was assertTrue(j.exists("bentest_envoyer"))).
+        assertTrue(j.exists("bentest_generer_rapport"))
     }
 }

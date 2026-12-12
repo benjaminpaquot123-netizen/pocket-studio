@@ -1,0 +1,58 @@
+Écran 148 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+bouton « Basso rotondo » [coupé] @ 64,204
+bouton « Sub puro » @ 168,204
+bouton « Accordi Piano FM » @ 308,204
+bouton « Melodia Arpeggio » ⋮ @ 496,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton « Melodia · battuta 1/8 Tocca qui ↓ Ancora 14 note tratteggiate da toccare » @ 308,365
+texte « batt. » @ 69,455
+bouton « 1 » @ 335,463
+dessin @ 69,506
+dessin @ 69,526
+dessin @ 69,547
+dessin @ 69,568
+dessin @ 69,589
+texte « Do4 » @ 69,610
+dessin @ 69,631
+dessin @ 69,652
+dessin @ 69,673
+dessin @ 69,694
+dessin @ 69,715
+dessin @ 69,736
+dessin @ 69,757
+dessin @ 69,778
+dessin @ 69,799
+dessin @ 69,820
+dessin @ 69,841
+texte « Do3 » @ 69,862
+dessin @ 69,883
+dessin [coupé] @ 69,894
+dessin [coupé] @ 335,695
+texte « L'arpeggio Capitolo 8/17 · Passo 1/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: crea la traccia Melodia (suono “Arpeggio”) e scrivi la sequenza di 2 battute: La grave come appoggio, La acuto tra una nota e l'altra, poi Mi, Do, Sol. Poi “Copia”. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

@@ -1,0 +1,23 @@
+{
+ "Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut.": "Bu şarkıyı nasıl görmek istersin? Üstteki etiketle istediğin zaman değiştirebilirsin.",
+ "Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi.": "Şarkın değişmez: yalnızca ekranlar ve kelimeler değişir. Seçilen modu saklar.",
+ "Un morceau envoyé depuis un autre téléphone.": "Başka bir telefondan gönderilmiş bir şarkı.",
+ "Le morceau garde son nom « %s ».": "Şarkı “%s” adını korur.",
+ "Renommer aussi le morceau": "Şarkıyı da yeniden adlandır",
+ "Aucun morceau pour l'instant : commence le premier.": "Henüz şarkı yok: ilkini başlat.",
+ "Dans quel morceau ?": "Hangi şarkıya?",
+ "Un nouveau morceau avec la chanson et ses pistes prêtes.": "İçe aktarılan şarkı ve hazır kanallarıyla yeni bir şarkı.",
+ "Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.": "Onun temposunda ve tonunda (%s) yeni bir şarkı, kanalları hazır.",
+ "Dans un nouveau morceau": "Yeni bir şarkıya",
+ "Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages.": "Boş bir şarkı; içe aktarılan şarkı bölümlerini alman için Remix’te seni bekliyor.",
+ "Dans un morceau existant": "Var olan bir şarkıya",
+ "Aucun morceau pour l'instant.": "Henüz şarkı yok.",
+ "morceau ouvert": "açık şarkı",
+ "Où la mettre ? Elle tourne en boucle au tempo du morceau.": "Nereye koyalım? Şarkının temposunda döngüde çalar.",
+ "Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).": "Şarkının temposu içe aktarılan şarkınınkinden oturtulamayacak kadar uzak (yarısından iki katına kadar).",
+ "Rien à partager : chaque piste est vide ou coupée dans le mixeur.": "Paylaşılacak bir şey yok: her kanal boş ya da mikserde susturulmuş.",
+ "Impossible de préparer le fichier à partager.": "Paylaşılacak dosya hazırlanamadı.",
+ "Le partage MIDI a échoué : %s": "MIDI paylaşımı başarısız: %s",
+ "« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.": "“Şarkıyı oluştur” onu oluşturur: her ses kendi pad'inde, ritim de ızgarada.",
+ "le partage": "paylaşım"
+}

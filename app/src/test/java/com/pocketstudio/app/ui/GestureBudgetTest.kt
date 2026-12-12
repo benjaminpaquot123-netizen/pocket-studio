@@ -1,5 +1,6 @@
 package com.pocketstudio.app.ui
 
+import com.pocketstudio.app.oneShare
 import android.app.Application
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -271,7 +272,7 @@ class GestureBudgetTest {
             }
         }
         compose.withinGestures("Partager", 2) {
-            tap("top_share")
+            tap(compose.oneShare())
             tap("share_go")
         }
         assertEquals(1, shared)
@@ -303,7 +304,15 @@ class GestureBudgetTest {
         }
         check(vm.project.value)
         assertTrue(vm.done.value, vm.done.value!!.startsWith("Fait"))
-        compose.onNodeWithTag("part_sheet").assertDoesNotExist()
+        // Lot SESSION-SYNTH, P-g7: the sheet stays open, saying what was done; when the song's
+        // number of parts changed (a break, an ending, a build-up that made room), it closes itself
+        // and the bar's « Fait : … » (checked above) says it.
+        compose.waitForIdle()
+        if (vm.project.value.song.size == before.song.size) {
+            compose.onNodeWithTag("part_sheet_done").assertTextContains("Fait", substring = true)
+        } else {
+            compose.onNodeWithTag("part_sheet").assertDoesNotExist()
+        }
         vm.undoDone()
         assertEquals(before.song, vm.project.value.song)
         assertEquals(before.automation, vm.project.value.automation)
@@ -415,8 +424,11 @@ class GestureBudgetTest {
         }
         val p = vm.project.value
         assertEquals(com.pocketstudio.model.Project.KIT_V3, p.kitVersion)
-        assertTrue(p.drums.lanes.all { it.sample == null })
-        compose.onNodeWithTag("kit_chip").assertTextContains("Studio", substring = true)
+        // L26: the user's own sound (« Kick de ma voix ») stays on its pad; the kit's sounds go.
+        assertEquals("Kick de ma voix", p.drums.lanes[0].sample?.name)
+        assertTrue(p.drums.lanes.drop(1).all { it.sample == null })
+        // A pad with its own sound: the chip still says the kit is the user's mix.
+        compose.onNodeWithTag("kit_chip").assertTextContains("Perso", substring = true)
         vm.undoDone()
         assertEquals(before.drums.lanes[0].sample, vm.project.value.drums.lanes[0].sample)
         assertEquals(before.kitVersion, vm.project.value.kitVersion)
@@ -791,11 +803,11 @@ class GestureBudgetTest {
             tap("song_chords_apply")
         }
         val p = vm.project.value
-        // Every scene of the song: its chord written (one bar: the progression's first, vi = La m), its notes on it.
-        for (s in 0..2) {
-            assertEquals(listOf(5), p.allScenes[s].chords)
-            assertEquals(listOf(57, 60, 64), p.allScenes[s].synthNotes.notes.map { it.pitch }.sorted())
-        }
+        // Every scene of the song: its chord written (one bar each: the progression in turn, La m Fa Do, DIALOG-71),
+        // the first one's notes on La m.
+        val order = com.pocketstudio.model.ChordTrack.songScenes(p)
+        assertEquals(listOf(listOf(5), listOf(3), listOf(0)), order.map { p.allScenes[it].chords })
+        assertEquals(listOf(57, 60, 64), p.allScenes[order[0]].synthNotes.notes.map { it.pitch }.sorted())
         assertTrue(vm.done.value!!.startsWith("Fait"))
         // One step back: the chords and every note as before.
         vm.undoDone()

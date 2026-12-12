@@ -27,6 +27,7 @@
 #include "DrumKit.h"
 #include "Effects.h"
 #include "Mixer.h"
+#include "OutputFade.h"
 #include "PlaitsSynth.h"
 #include "PlateReverb.h"
 #include "OfflineRenderer.h"
@@ -78,6 +79,10 @@ static std::atomic<int> g_allocations{0};
 
 #endif
 
+#if defined(PS_COUNTED_CLOCK)
+extern uint64_t g_ticks;  // counted_clock.cpp: blocks run since start (the counted clock)
+#endif
+
 namespace {
 
 int g_failures = 0;
@@ -91,39 +96,40 @@ bool g_updateReferences = false;
         }                                                                        \
     } while (0)
 
-// CPU time spent by this thread (not wall time): other processes taking the cores do not count,
-// so a timing test means the same on an idle laptop and on a busy CI runner.
+// Lot K4 (2026-12-09): no test here judges a duration read on a clock. Even a thread's CPU time
+// stretches when a busy CI runner shares its core (caches, memory bus, clocks down): a bound on it
+// said « slow machine », not « costly code ». counted_clock.cpp builds this file a second time with
+// PS_COUNTED_CLOCK on the engine compiled with -fsanitize-coverage=trace-pc: there the clocks read
+// the basic blocks run (one nanosecond per block, steady_clock::now() wrapped at link time), so the
+// same work reads the same time on every machine and under any load, and the cost bounds below are
+// judged there. In this normal build the timings are printed, indicative only.
+#if defined(PS_COUNTED_CLOCK)
+// One "second" is 2^30 blocks: a power of two, so every reading and every difference of two readings
+// is exact in a double, the same bits wherever the count started (1e-9 rounded differently).
+double threadSeconds() { return static_cast<double>(g_ticks) / 1073741824.0; }
+// Every counted cost, in the order measured: engine_tests_counted runs the tests twice and compares them.
+std::vector<double> g_counted;
+// A cost bound: 1.4x the count measured with GCC 13 (twice the work goes over it).
+#define CHECK_COST(value, measured)                                                                    \
+    do {                                                                                               \
+        const double counted_ = static_cast<double>(value), bar_ = 1.4 * (measured);                   \
+        g_counted.push_back(counted_);                                                                 \
+        std::printf("  cost counted, %s: %.9g (bar %.9g)%s\n", #value, counted_, bar_, counted_ < bar_ ? "" : "  FAIL"); \
+        CHECK(counted_ < bar_);                                                                        \
+    } while (0)
+// A relation between costs (a ratio, an order), judged on the counted work.
+#define CHECK_COUNTED(cond) CHECK(cond)
+#else
+// CPU time spent by this thread (not wall time): printed beside the counted verdicts.
 double threadSeconds() {
     timespec ts{};
     clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
     return static_cast<double>(ts.tv_sec) + static_cast<double>(ts.tv_nsec) * 1e-9;
 }
-
-// Clearly overloaded: more runnable work than cores (caches and memory bandwidth shared, clocks
-// down). A timing bound missed then is reported, not counted: never a flaky failure.
-bool machineOverloaded() {
-    double avg[1] = {0.0};
-    if (getloadavg(avg, 1) < 1) return false;
-    return avg[0] > static_cast<double>(std::max(1u, std::thread::hardware_concurrency()));
-}
-
-// Under AddressSanitizer every memory access is checked (several times slower): CPU budgets mean
-// nothing there, they are proven by the normal build.
-#if defined(__SANITIZE_ADDRESS__)
-#define CHECK_TIMING(cond)                                                                        \
-    do {                                                                                          \
-        if (!(cond)) std::printf("  timing missed under AddressSanitizer (not counted): %s\n", #cond); \
-    } while (0)
-#else
-#define CHECK_TIMING(cond)                                                                        \
-    do {                                                                                          \
-        if (!(cond)) {                                                                            \
-            if (machineOverloaded()) {                                                            \
-                std::printf("  timing missed on an overloaded machine (not counted): %s\n", #cond); \
-            } else {                                                                              \
-                CHECK(cond);                                                                      \
-            }                                                                                     \
-        }                                                                                         \
+#define CHECK_COST(value, measured) ((void)(value), (void)(measured))
+#define CHECK_COUNTED(cond)                                                                            \
+    do {                                                                                               \
+        if (!(cond)) std::printf("  indicative only, judged on counted work (engine_tests_counted): %s\n", #cond); \
     } while (0)
 #endif
 
@@ -413,6 +419,68 @@ void testRoundTripMeter() {
     CHECK(!dead.valid);
     CHECK(dead.failure == ps::RoundTripMeter::Failure::NoInput);
     CHECK(dead.inputFrames == 0);
+}
+
+// REV-5: the latency analysis ran a brute-force correlation (~100 ms on a phone). It is now
+// fast (FFT) and finds the same lag and confidence as the plain sum it replaces.
+void testRoundTripAnalysisIsFast() {
+    ps::RoundTripMeter meter;
+    meter.prepare(kRate);
+    meter.start();
+    const int delay = 777;
+    const int block = 192;
+    std::vector<float> out(static_cast<size_t>(block) * kChannels);
+    std::vector<float> spoken;  // everything the speaker played, mono
+    std::vector<float> in(static_cast<size_t>(block));
+    std::mt19937 rng(7);
+    std::normal_distribution<float> dist(0.0f, 0.004f);
+    int guard = 0;
+    while (meter.state() == ps::RoundTripMeter::State::Running && ++guard < 100000) {
+        const size_t from = spoken.size();
+        for (int i = 0; i < block; ++i) {
+            const long k = static_cast<long>(from) + i - delay;
+            in[static_cast<size_t>(i)] = (k >= 0 ? 0.1f * spoken[static_cast<size_t>(k)] : 0.0f) + dist(rng);
+        }
+        meter.process(in.data(), block, 1, out.data(), block, kChannels);
+        for (int i = 0; i < block; ++i) spoken.push_back(out[static_cast<size_t>(i) * kChannels]);
+    }
+    CHECK(meter.state() == ps::RoundTripMeter::State::Done);
+    double best = 1e9;
+    ps::RoundTripMeter::Result r;
+    for (int run = 0; run < 3; ++run) {
+        const auto t0 = std::chrono::steady_clock::now();
+        r = meter.analyze();
+        const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+        best = std::min(best, ms);
+    }
+    // The plain sum, timed for the record (its speed is judged on the counted clock below): it must
+    // find the same lag.
+    const auto& burst = meter.burst();
+    const int start = meter.burstStartFrame();
+    const int last = meter.recordLength() - static_cast<int>(burst.size());
+    double plainMs = 1e9;
+    int plainLag = 0;
+    for (int run = 0; run < 2; ++run) {
+        const auto t0 = std::chrono::steady_clock::now();
+        double bestSum = 0.0;
+        for (int lag = start; lag < last; ++lag) {
+            double sum = 0.0;
+            for (size_t i = 0; i < burst.size(); ++i) {
+                const long k = static_cast<long>(lag) + static_cast<long>(i) - start - delay;
+                const double heard = k >= 0 && k < static_cast<long>(burst.size()) ? 0.1 * burst[static_cast<size_t>(k)] : 0.0;
+                sum += heard * burst[i];
+            }
+            if (std::fabs(sum) > bestSum) { bestSum = std::fabs(sum); plainLag = lag - start; }
+        }
+        plainMs = std::min(plainMs, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
+    }
+    std::printf("  round-trip analysis: %.2f ms (plain sum %.2f ms), lag %d, confidence %.1f\n", best, plainMs, r.latencyFrames, r.confidence);
+    CHECK(r.valid);
+    CHECK(r.latencyFrames == delay);
+    CHECK(plainLag == delay);
+    CHECK(r.confidence > 20.0);
+    // The speed claim: the analysis's counted work (engine_tests_counted), not a ratio of two clock readings.
+    CHECK_COST(best, 3.293126);
 }
 
 // Full path through Engine::process: speaker -> simulated room (delay + noise) -> microphone.
@@ -761,7 +829,7 @@ void testFullKitCpuBudget() {
 #if defined(__SANITIZE_ADDRESS__)
     (void)load;  // sanitizer builds are several times slower: timing is meaningless there
 #else
-    CHECK_TIMING(load < 0.10);  // leaves a large margin for a phone and for synths/effects
+    CHECK_COST(load, 0.052812);  // was load < 0.10 timed: leaves a large margin for a phone and for synths/effects
 #endif
     bool finite = true;
     float peak = 0.0f;
@@ -828,6 +896,39 @@ ps::AcidStep note(int n, bool accent = false, bool slide = false) {
     s.slide = slide;
     s.gate = true;
     return s;
+}
+
+// Report 0.22.1 (28/11): a native crash in Open303's MipMappedWaveTable::generateMipMap, reached from an export's
+// Engine built on its own thread. generateMipMap kept its spectrum and loop indices in function statics, shared by
+// every voice of the process: two exports (or the live engine and an export) built at once scribbled over each other.
+// Acid tracks built on many threads at once must each sound exactly like one built alone.
+void testAcidBuiltOnManyThreadsSoundsTheSame() {
+    auto play = [] {
+        ps::AcidTrack acid;
+        acid.prepare(kRate);
+        acid.setLength(16);
+        for (int s = 0; s < 16; s += 2) acid.setStep(s, note(s % 12, (s & 4) != 0, (s & 8) != 0));
+        return renderAcid(acid, 16);
+    };
+    const auto reference = play();
+    constexpr int kThreads = 8, kRounds = 6;
+    std::atomic<int> mismatches{0}, done{0};
+    std::atomic<bool> go{false};
+    std::vector<std::thread> threads;
+    for (int t = 0; t < kThreads; ++t) {
+        threads.emplace_back([&] {
+            while (!go.load()) std::this_thread::yield();
+            for (int r = 0; r < kRounds; ++r) {
+                if (play() != reference) mismatches.fetch_add(1);
+                done.fetch_add(1);
+            }
+        });
+    }
+    go.store(true);
+    for (auto& th : threads) th.join();
+    std::printf("  %d acid tracks built on %d threads, %d sound different from one built alone\n", done.load(), kThreads, mismatches.load());
+    CHECK(done.load() == kThreads * kRounds);
+    CHECK(mismatches.load() == 0);
 }
 
 void testAcidStepPacking() {
@@ -981,7 +1082,7 @@ void testAcidCpuBudget() {
     const double load = seconds / (64 * 6000.0 / kRate);
     std::printf("  acid voice: %.1f %% of real time on this machine\n", load * 100.0);
 #if !defined(__SANITIZE_ADDRESS__)
-    CHECK_TIMING(load < 0.05);
+    CHECK_COST(load, 0.002817);  // was load < 0.05 timed
 #endif
 }
 
@@ -1220,7 +1321,7 @@ void testSynthVoiceStealingAndCpu() {
     CHECK(finite);
     CHECK(peak < 4.0f);  // a loud 8-note cluster; the engine's master soft clip tames it
 #if !defined(__SANITIZE_ADDRESS__)
-    CHECK_TIMING(load < 0.15);
+    CHECK_COST(load, 0.003811);  // was load < 0.15 timed
 #endif
 }
 
@@ -1427,7 +1528,7 @@ void testSynthUnison() {
     }
     std::printf("  unison 8 voices x 7 saws: %.1f %% of real time on this machine\n", best * 100.0);
 #if !defined(__SANITIZE_ADDRESS__)
-    CHECK_TIMING(best < 0.25);
+    CHECK_COST(best, 0.005915);  // was best < 0.25 timed
 #endif
 }
 
@@ -4779,8 +4880,8 @@ void testEightInsertsCpuWorstCase() {
     (void)project;
     (void)everything;  // sanitizer builds are several times slower: timing is meaningless there
 #else
-    CHECK_TIMING(project < 0.75);     // a full project, every slot taken by a heavy effect
-    CHECK_TIMING(everything < 1.5);   // every strip: the cost grows in step with the effects, nothing worse
+    CHECK_COST(project, 0.102871);        // a full project, every slot taken by a heavy effect
+    CHECK_COST(everything, 0.254900);     // every strip: the cost grows in step with the effects, nothing worse
 #endif
     // The engine reports its load (the app's warning): far more with heavy effects than without.
     auto loadOf = [&](bool effects) {
@@ -4796,9 +4897,9 @@ void testEightInsertsCpuWorstCase() {
     };
     const float idle = loadOf(false), loaded = loadOf(true);
     std::printf("  engine load: %.1f %% without effects, %.1f %% with 40 heavy ones\n", idle * 100.0, loaded * 100.0);
-    CHECK(idle > 0.0f);
-    CHECK_TIMING(idle < 0.5f);
-    CHECK_TIMING(loaded > idle * 1.5f);  // the engine's own clock is wall time
+    CHECK_COUNTED(idle > 0.0f);
+    CHECK_COST(idle, 0.024847);
+    CHECK_COUNTED(loaded > idle * 1.5f);  // the engine's own clock: counted under engine_tests_counted
 }
 
 void testAutomationClips() {
@@ -5379,10 +5480,10 @@ void testPlaitsVoices() {
         float pk = 0.0f;
         bool finite = true;
         for (float v : buf) { pk = std::max(pk, std::fabs(v)); finite &= std::isfinite(v); }
-        if (!finite || pk < 1e-3f || pk > 3.0f || load > 0.12) std::printf("  model %d: peak %.3f load %.0f %% finite %d\n", model, pk, load * 100, finite);
+        if (!finite || pk < 1e-3f || pk > 3.0f || load > 0.12 /* timed build */) std::printf("  model %d: peak %.3f load %.0f %% finite %d\n", model, pk, load * 100, finite);
         CHECK(finite && pk > 1e-3f && pk < 3.0f);
 #if !defined(__SANITIZE_ADDRESS__)
-        CHECK_TIMING(load < 0.12);  // heavy models are capped in voices: any model stays cheap here
+        CHECK_COST(load, 0.000321);  // the heaviest model counted; was load < 0.12 timed: heavy models are capped in voices: any model stays cheap here
 #endif
         plaits.allNotesOff();
         std::vector<float> flush(kRate, 0.0f);
@@ -5868,7 +5969,10 @@ void testDrumPanAndStepPitch() {
         render(engine, 6000 * 4, 256);
         engine.post({ps::CommandType::SetDrumStepDetail, 1.0f, ps::DrumKit::Kick, 0 | (64 << 16)});
         engine.post({ps::CommandType::SetTransport, 1.0f, 0});
-        const auto centre = render(engine, 6000, 256);
+        auto centre = render(engine, 6000, 256);
+        // REV-32: the kick still rings from its last hit, so its pan glides over 2 ms (no jump).
+        constexpr int kPanGlide = 2 * 96;
+        centre.erase(centre.begin(), centre.begin() + size_t(kLate + kPanGlide) * kChannels);
         CHECK(std::fabs(energy(centre, 0) / energy(centre, 1) - 1.0) < 0.01);
         // A new SetDrumHit puts the step back to plain (the pad's own pan again).
         engine.post({ps::CommandType::SetDrumHit, 1.0f, ps::DrumKit::Kick, 0});
@@ -5877,7 +5981,7 @@ void testDrumPanAndStepPitch() {
         engine.post({ps::CommandType::SetTransport, 1.0f, 0});
         auto again = render(engine, 6000, 256);
         // (The centred kick still rings in the limiter's look-ahead until the new hit cuts it.)
-        again.erase(again.begin(), again.begin() + size_t(kLate) * kChannels);
+        again.erase(again.begin(), again.begin() + size_t(kLate + kPanGlide) * kChannels);
         CHECK(energy(again, 1) < energy(again, 0) * 1e-6);
     }
     {
@@ -8173,12 +8277,38 @@ void testCommandBudgetPerCallback() {
 #include "padlive_tests.inc"
 #include "masterpro_tests.inc"
 #include "liveremix_tests.inc"
+#include "f12_tests.inc"
 #include "contract_tests.inc"
 #include "audit4_tests.inc"
 #include "hardtechno_tests.inc"
 #include "speakerkick_tests.inc"
+#include "randrace_tests.inc"
+#include "outputfade_tests.inc"
+#include "buffertuner_tests.inc"
+#include "freekicks_tests.inc"
+#include "craq_tests.inc"
+#include "charge_tests.inc"
+#include "l10_tests.inc"
+#include "l11_tests.inc"
+#include "l12_tests.inc"
+#include "l13_tests.inc"
+#include "l14_tests.inc"
+#include "rev128_tests.inc"
+#include "lp53_tests.inc"
+#include "purekick_tests.inc"
+#include "kick3_tests.inc"
+#include "kickmeter_tests.inc"
+#include "modelenoms1_tests.inc"
 
+#if defined(PS_COUNTED_CLOCK)
+// counted_clock.cpp includes this file and runs the timed tests by name on its counted clock.
+int g_testsRun = 0;  // tests run by the last call: a timed name that matches no test fails there
+int engineTestsMain(int argc, const char* const* argv) {
+    g_failures = 0;
+    g_testsRun = 0;
+#else
 int main(int argc, char** argv) {
+#endif
     const char* only = nullptr;  // a test's name: run that one alone
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--update-references") == 0) g_updateReferences = true;
@@ -8191,6 +8321,23 @@ int main(int argc, char** argv) {
         PS_AUDIT4_TESTS
         PS_HARDTECHNO_TESTS
         PS_SPEAKERKICK_TESTS
+        PS_RANDRACE_TESTS
+        PS_OUTPUTFADE_TESTS
+        PS_BUFFERTUNER_TESTS
+        PS_FREEKICKS_TESTS
+        PS_CRAQ_TESTS
+        PS_CHARGE_TESTS
+        PS_L10_TESTS
+        PS_L11_TESTS
+        PS_L12_TESTS
+        PS_L13_TESTS
+        PS_L14_TESTS
+        PS_REV128_TESTS
+        PS_LP53_TESTS
+        PS_PUREKICK_TESTS
+        PS_KICK3_TESTS
+        PS_KICKMETER_TESTS
+        PS_MODELENOMS1_TESTS
         {"spsc_queue", testSpscQueue},
         {"pad_strips", testPadStrips},
         {"spsc_float_ring", testSpscFloatRing},
@@ -8202,6 +8349,7 @@ int main(int argc, char** argv) {
         {"settings_survive_prepare", testSettingsSurvivePrepare},
         {"reference_render", testReferenceRender},
         {"round_trip_meter", testRoundTripMeter},
+        {"round_trip_analysis_fast", testRoundTripAnalysisIsFast},
         {"latency_test_through_engine", testLatencyTestThroughEngine},
         {"sequencer_timing", testSequencerTiming},
         {"sequencer_swing", testSequencerSwing},
@@ -8221,6 +8369,7 @@ int main(int argc, char** argv) {
         {"kicks_are_punchy", testKicksArePunchy},
         {"toms_have_body", testTomsHaveBody},
         {"acid_step_packing", testAcidStepPacking},
+        {"acid_built_on_many_threads", testAcidBuiltOnManyThreadsSoundsTheSame},
         {"acid_notes_on_step", testAcidNotesStartOnTheStep},
         {"acid_live_note", testAcidLiveNoteHoldsOverRests},
         {"acid_accent", testAcidAccentIsLouder},
@@ -8374,6 +8523,7 @@ int main(int argc, char** argv) {
         {"bass_808", studio_tests::testBass808},
         {"bass_808_in_the_engine", studio_tests::testBass808ThroughTheEngine},
         {"studio_kicks", studio_tests::testStudioKicks},
+        {"studio_kick_no_bounce", studio_tests::testStudioKickNoBounce},
         {"kit_v3", studio_tests::testKitV3},
         {"pad_layers", studio_tests::testPadLayers},
         {"kit_v3_cpu", studio_tests::testKitV3CpuBudget},
@@ -8400,10 +8550,14 @@ int main(int argc, char** argv) {
         PS_REMIX5B_TESTS
         PS_PADLIVE_TESTS
         PS_LIVEREMIX_TESTS
+        PS_F12_TESTS
     };
     for (const auto& t : tests) {
         if (only && std::strcmp(only, t.name) != 0) continue;
         const int before = g_failures;
+#if defined(PS_COUNTED_CLOCK)
+        ++g_testsRun;
+#endif
         t.fn();
         // A test registered as « known_defect_<id> » asserts TODAY's defective behaviour (docs/audits/ultra/verdicts.tsv,
         // column garde_id; scripts/bench/verifie-chantier.py reads the name). It says so, green or red.

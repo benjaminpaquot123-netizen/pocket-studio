@@ -84,6 +84,8 @@ object GuideNav {
         "new.style", "song.guide", "sounds.main", "record.melody", "remix", GuideViewModel.PLAY,
         // The tutorial: the song's « Ajouter : » buttons.
         "song.add",
+        // The tutorial's « Montre-moi » of a part to make: « Ajouter : » first, else where "song.parts" goes.
+        "song.make",
     )
 
     /**
@@ -99,6 +101,7 @@ object GuideNav {
             // n° 19: in the Mode simple no switch; an empty song: where parts are added.
             "song.parts" -> GuideGo.Tab(AppTab.Morceau, listOf("part_play_0", "structure_switch", "song_add", "timeline_ruler"), partsView = !simple)
             "song.add" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add"), partsView = !simple)
+            "song.make" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add", "part_play_0", "structure_switch", "timeline_ruler"), partsView = !simple)
             "sounds.track", "sounds.favorite" -> soundOf(track) ?: structure
             // G3: an instrument track's layers in their editor; another track's sound as before.
             "sounds.layers" -> track?.key?.takeIf { it.startsWith("inst:") }?.removePrefix("inst:")?.toIntOrNull()?.let { GuideGo.Layers(it) } ?: soundOf(track) ?: structure
@@ -123,11 +126,22 @@ object GuideNav {
             "song.guide" -> GuideGo.SongGuide
             "new.style" -> GuideGo.NewStyle
             "remix" -> GuideGo.Remix
-            "sounds.main" -> mainTrackOf(p)?.let { GuideGo.Sound(it) } ?: structure
+            // The acid styles' tune is the 303 (TUTOA-47): with no tune track, its sound is the melody's.
+            "sounds.main" -> mainTrackOf(p)?.let { GuideGo.Sound(it) } ?: GuideGo.AcidSound.takeIf { !needsAcidLine(p) } ?: structure
             "record.melody" -> GuideGo.Record(mainTrackOf(p) ?: p.instrumentTracks.firstOrNull()?.id ?: 0)
             else -> structure
         }
     }
+
+    /**
+     * F01 (TUTOB-22): where a tutorial step's « Montre-moi » / « Où ? » goes. Same as [go], but the
+     * 303 always opens its own screen (the line is written there), never only its sounds' sheet.
+     */
+    fun tutoGo(open: GuideOpen, p: Project, simple: Boolean): GuideGo =
+        if (open.spot == "acid") GuideGo.Tab(AppTab.Acide, listOf("acid_generate")) else go(open, p, simple)
+
+    /** F01 (SEA-72): the song has no 303 line yet (« Générer une ligne Acid 303 » writes one). */
+    fun needsAcidLine(p: Project): Boolean = p.allScenes.none { s -> s.acid.steps.take(s.acid.length).any { it.gate } }
 
     /** Notes below this pitch (C3) make a track a bass line. */
     private const val BASS_BELOW = 48
@@ -135,18 +149,24 @@ object GuideNav {
     /** The default names of the tracks that carry the tune (the assistant's lead, its counter-melody). */
     private val TUNE_NAMES = setOf("Lead", "Mélodie", "Contre-chant")
 
+    /** The assistant's effect tracks (riser, sub drop, texture): never the tune (TUTOA-47). */
+    private val FX_NAMES = setOf(
+        com.pocketstudio.model.StarterWizard.RISER_TRACK, com.pocketstudio.model.StarterWizard.OLD_RISER_TRACK,
+        com.pocketstudio.model.StarterWizard.SUB_DROP_TRACK, com.pocketstudio.model.StarterWizard.TEXTURE_TRACK,
+    )
+
     /**
      * The track « Changer un son » opens (from « Ton morceau est prêt », now a card): the instrument
      * track that carries the tune. The one named for it (« Lead », « Mélodie »…) first; else, among
      * the tracks that are not a bass line, the one playing highest; a bass line only if nothing else
-     * plays; null when no track has notes.
+     * plays; null when no track has notes. The effect tracks ([FX_NAMES]) never count.
      */
     fun mainTrackOf(project: Project): Int? {
         val scenes = project.allScenes
         val tracks = project.instrumentTracks.map { t ->
             val notes = scenes.flatMap { s -> (if (t.id == 0) s.synthNotes else s.trackNotes[t.id])?.notes.orEmpty() }
             Triple(t.id, t.name, notes)
-        }.filter { it.third.isNotEmpty() }
+        }.filter { it.third.isNotEmpty() && (com.pocketstudio.model.DefaultNames.french(it.second) ?: it.second) !in FX_NAMES }
         if (tracks.isEmpty()) return null
         tracks.firstOrNull { (_, name, _) -> (com.pocketstudio.model.DefaultNames.french(name) ?: name) in TUNE_NAMES }?.let { return it.first }
         fun median(notes: List<com.pocketstudio.model.Note>) = notes.map { it.pitch }.sorted()[notes.size / 2]

@@ -64,7 +64,17 @@ class I18nCatalogTest {
     }
 
     private val placeholder = Regex("""%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[sdfxc%]""")
-    private fun placeholders(s: String) = placeholder.findAll(s).map { it.value }.filter { it != "%%" }.sorted().toList()
+    /**
+     * Each placeholder with the argument it reads (« %s … %d » = « %1$s … %2$d »): a language may move an
+     * argument with %n$ (I18N-03, Hindi « “%2$s” के आस-पास %1$d सेकंड »), it still reads the same ones.
+     */
+    private fun placeholders(s: String): List<String> {
+        var next = 1
+        return placeholder.findAll(s).filter { it.value != "%%" }.map { m ->
+            val explicit = m.groupValues[1]
+            if (explicit.isNotEmpty()) m.value else "%${next++}\$" + m.value.drop(1)
+        }.sorted().toList()
+    }
 
     @Test
     fun everyTextHasItsTranslations() {
@@ -247,6 +257,10 @@ class I18nCatalogTest {
             "TutoPanel.kt: fr",
             // Tour 6, lot 2, T2: a quote of the course's French text (tutos/*.json), kept only when it is a kit pad's name.
             "TutoPanel.kt: theirs[k]",
+            // L29-TUTO-2, TUTOA-50: the plain notes of Mode simple (TutoKit.PLAIN_*, checked by L29Tuto2PlainWordsTest).
+            "TutoPanel.kt: it",
+            // L29-TUTO-2, TUTOA-61: a course under way, its style's name (StarterWizard styles, checked by ModelTextsTest).
+            "TutoResume.kt: it",
             // The key sheet's scales (Scale, checked by ModelTextsTest).
             "TutoPanel.kt: sc.label",
             "TutoPanel.kt: harmony.scale.label",
@@ -266,7 +280,7 @@ class I18nCatalogTest {
             "EffectsBox.kt: Macros.NAMES[m]",
             "EffectsBox.kt: ins.effect.blurb",
             "EffectsBox.kt: it.name",
-            "EffectsBox.kt: param.format(ins.params[k])",
+            "EffectsBox.kt: param.format(v)",  // v = the knob as played (lot C06, CMA-54): the same EffectParam.format, checked by ModelTextsTest
             "EffectsBox.kt: param.label",
             "EffectsBox.kt: type.label",
             "EffectsPanel.kt: Buses.NAMES[b]",
@@ -296,6 +310,8 @@ class I18nCatalogTest {
             "LibraryScreen.kt: option.name.substringBefore(\" · \")",
             // The style's name, as in the assistant (checked by ModelTextsTest).
             "LibraryScreen.kt: style.name",
+            // Tour 14, N12/N14: « Kit : … » says the project's style (checked by ModelTextsTest).
+            "KitAndPadSheets.kt: own.name",
             "PianoRoll.kt: g.scale.label",
             "PianoRoll.kt: m.label",
             "PianoRoll.kt: pr.label",
@@ -333,6 +349,7 @@ class I18nCatalogTest {
             "LibraryScreen.kt: queue.current",
             "LibraryScreen.kt: hit.pack.name",
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[kind] ?: kind",
+            "AppRoot.kt: com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)",  // a pack kind (SoundPacks.KIND_LABELS, checked by ModelTextsTest)
             "SoundLibraryViewModel.kt: SoundPacks.KIND_LABELS[role.packKind] ?: role.title",
             "SoundLibraryViewModel.kt: sound.name",
             "SoundLooks.kt: it",
@@ -345,6 +362,7 @@ class I18nCatalogTest {
             "StarterWizard.kt: it.title",
             "SynthScreen.kt: name",
             "TrackBar.kt: t.soundLabel",
+            "TrackBar.kt: it",  // a library sound's name near the track's knobs (SoundLibrary names, checked by ModelTextsTest)
             "SynthScreen.kt: t.soundLabel",
             // G3: a layer's name, a library sound's (SoundLibrary, checked by ModelTextsTest); an effect's name (EffectType, same).
             "Layers.kt: name",
@@ -369,6 +387,8 @@ class I18nCatalogTest {
             "WizardScreen.kt: it.name",
             "WizardScreen.kt: line.role.title",
             "WizardScreen.kt: StarterWizard.ScenePlan.ACID_TITLE",
+            // DIALOG-126: the announced track names (StarterWizard.partName, in ModelTextsTest).
+            "WizardScreen.kt: StarterWizard.partName(part, row?.sound, style)",
             "WizardScreen.kt: f",
             "StyleFamilies.kt: family",
             "WizardScreen.kt: tip",
@@ -395,15 +415,18 @@ class I18nCatalogTest {
         )
     }
 
-    /** Relecture tour 1 (intégration): the welcome card cut « Acid / 303 » over two lines; in every language it stays whole. */
+    /**
+     * Relecture tour 1 kept « Acid 303 » whole on the welcome card; Acidcore grave 3 (lot RESTES-B) took the Acid 303
+     * out of the promise (a blank song shows no Acid track): in every language the line names a drum kit and a synth only.
+     */
     @Test
-    fun theWelcomeLineKeepsAcid303Whole() {
-        val key = "Aucune note : une batterie, une Acid\u00A0303 et un synthé attendent les tiennes."
+    fun theWelcomeLinePromisesNoAcid303() {
+        val key = "Aucune note : une batterie et un synthé attendent les tiennes."
         assertTrue(key in keys())
         for (lang in Lang.entries) {
             I18n.lang = lang
             val shown = tr(key)
-            assertTrue("$lang: $shown", "Acid\u00A0303" in shown && "Acid 303" !in shown)
+            assertTrue("$lang: $shown", "303" !in shown && shown.isNotBlank())
         }
         I18n.lang = Lang.FR
     }

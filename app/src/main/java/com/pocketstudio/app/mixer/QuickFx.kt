@@ -1,14 +1,12 @@
 package com.pocketstudio.app.mixer
 
-import com.pocketstudio.ui.fadingHorizontalScroll
-import com.pocketstudio.app.analysis.drawSpectrumBackdrop
-import com.pocketstudio.ui.WithHelp
-import com.pocketstudio.ui.HelpDot
-import com.pocketstudio.app.help.Glossary
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,54 +17,63 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.remember
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.ui.composed
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.analysis.drawSpectrumBackdrop
+import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.FxPresets
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.SoundKind
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.matchingFx
+import com.pocketstudio.ui.HelpDot
 import com.pocketstudio.ui.Knob
 import com.pocketstudio.ui.KnobColors
 import com.pocketstudio.ui.Neon
+import com.pocketstudio.ui.WithHelp
+import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.pillColors
 import kotlin.math.roundToInt
-import com.pocketstudio.model.i18n.tr
+
+/**
+ * Tour 9 (F136, « Pour : Pluck » on the Rhodes track): the name of the track whose effects are open, given by the
+ * sheet that opens them; the suggested chip says it (« Pour : Rhodes ») rather than the sound's family.
+ */
+val LocalFxTrackName = androidx.compose.runtime.compositionLocalOf<String?> { null }
 
 class QuickFxActions(
     val setMacro: (ch: Int, macro: Int, value: Float) -> Unit = { _, _, _ -> },
@@ -87,10 +94,11 @@ class QuickFxActions(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: SoundKind? = null, compact: Boolean = false) {
-    val chipColors = pillColors(Neon.Magenta)
+    val chipColors = pillColors()
     val current = channel.matchingFx()
     val suggested = kind?.let { FxPresets.suggestedFor(it, ch) }.orEmpty()
     val favourites by actions.favourites.collectAsState()
+    val trackName = LocalFxTrackName.current
     // With suggestions, the families wait behind « Toutes » (unless the one in use is elsewhere).
     val startAll = suggested.isEmpty() || (current != null && current.id != FxPresets.NONE.id && current !in suggested)
     var category by rememberSaveable(ch, kind) {
@@ -98,11 +106,30 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     }
     // The ambience a finger holds (heard, not chosen).
     var auditioning by remember(ch) { mutableStateOf<String?>(null) }
+    // L02 (DIALOG-85): over a chain set by hand (no ready-made ambience matches it), an ambience asks before it overwrites.
+    var pending by remember(ch) { mutableStateOf<String?>(null) }
+    val handSet = current == null && (channel.inserts.any { it.effect != com.pocketstudio.model.EffectType.NONE } ||
+        Macros.sanitized(channel.macros).withIndex().any { (i, v) -> kotlin.math.abs(v - Macros.DEFAULTS[i]) > 0.01f })
+    val choose: (String) -> Unit = { id -> if (handSet) pending = id else actions.applyFx(ch, id) }
+    pending?.let { id ->
+        com.pocketstudio.ui.ScaledAlertDialog(
+            onDismissRequest = { pending = null },
+            modifier = Modifier.testTag("fx_overwrite"),
+            title = { Text(tr("Remplacer tes effets ?")) },
+            text = { Text(tr("Cette ambiance remplace les effets que tu as réglés sur cette piste.")) },
+            confirmButton = {
+                TextButton(onClick = { pending = null; actions.applyFx(ch, id) }, modifier = Modifier.testTag("fx_overwrite_ok")) { Text(tr("Remplacer")) }
+            },
+            dismissButton = { TextButton(onClick = { pending = null }, modifier = Modifier.testTag("fx_overwrite_cancel")) { Text(tr("Annuler")) } },
+        )
+    }
     Column(Modifier.fillMaxWidth().testTag("quick_fx_$ch"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        WithHelp(Glossary.FX_PRESET) { Text(tr("Ambiances toutes prêtes"), style = MaterialTheme.typography.labelLarge, color = Neon.Magenta) }
+        // Tour 9, F021 (t9-33): the effects window covers the course's card; a step ticked here is said over it.
+        com.pocketstudio.app.tuto.TutoTickedOverWindow()
+        WithHelp(Glossary.FX_PRESET) { Text(tr("Ambiances toutes prêtes"), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan) }
         Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (kind != null) {
-                FilterChip(selected = category == SUGGESTED, onClick = { category = SUGGESTED }, label = { Text(tr("Pour : %s", tr(kind.label))) },
+                FilterChip(selected = category == SUGGESTED, onClick = { category = SUGGESTED }, label = { Text(tr("Pour : %s", trackName ?: tr(kind.label))) },
                     modifier = Modifier.testTag("fx_category_suggested"))
             }
             FilterChip(selected = category == FAVOURITES, onClick = { category = FAVOURITES }, label = { Text(tr("Favoris")) },
@@ -133,7 +160,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             shown.forEach { p ->
-                FilterChip(selected = current?.id == p.id || auditioning == p.id, onClick = { actions.applyFx(ch, p.id) },
+                FilterChip(selected = current?.id == p.id || auditioning == p.id, onClick = { choose(p.id) },
                     label = { Text((if (p.id in favourites) "★ " else "") + tr(p.name)) },
                     colors = chipColors,
                     modifier = Modifier.holdToListen { on ->
@@ -141,7 +168,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
                         actions.audition(ch, if (on) p.id else null)
                     }.testTag("fx_preset_${p.id}"))
             }
-            FilterChip(selected = current?.id == FxPresets.NONE.id, onClick = { actions.applyFx(ch, FxPresets.NONE.id) },
+            FilterChip(selected = current?.id == FxPresets.NONE.id, onClick = { choose(FxPresets.NONE.id) },
                 label = { Text(tr(FxPresets.NONE.name)) }, colors = chipColors, modifier = Modifier.testTag("fx_preset_none"))
         }
         val heldName = auditioning?.let(FxPresets::byId)?.let { tr(it.name) }
@@ -168,7 +195,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
         Text(tr("Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         if (!compact) {
-            XyPad(ch, channel.macros, actions)
+            XyPad(ch, channel.macros, actions, tapSets = false)
             MacroKnobs(ch, channel.macros, actions)
         }
     }
@@ -239,12 +266,16 @@ internal fun XyPad(
     backdrop: (() -> FloatArray?)? = null,
     /** The macro up-down, fixed (no chips to choose it: the Live page's modes do that). */
     yFixed: Int? = null,
+    /** L02 (DIALOG-89): false in a page that scrolls, where a touch that lifts at once is a scroll's start, not a setting. */
+    tapSets: Boolean = true,
 ) {
     var chosenY by rememberSaveable(ch) { mutableIntStateOf(Macros.SPACE) }
     val yMacro = yFixed ?: chosenY
     val x = macros[Macros.COLOR]
     val y = macros[yMacro]
     val currentY by rememberUpdatedState(yMacro)
+    val dotX by rememberUpdatedState(x)
+    val dotY by rememberUpdatedState(y)
     val set by rememberUpdatedState(actions.setMacroPair)
     if (yFixed == null) {
         // The label on its own line: never cut at the left of the chips (a small phone, big text).
@@ -259,7 +290,7 @@ internal fun XyPad(
             }
         }
     }
-    val accent = Neon.Magenta
+    val accent = Neon.Cyan
     val grid = Neon.Outline.copy(alpha = 0.5f)
     val (dark, bright) = Macros.ENDS[Macros.COLOR].let { (a, b) -> tr(a) to tr(b) }
     val (low, high) = Macros.ENDS[yMacro].let { (a, b) -> tr(a) to tr(b) }
@@ -271,11 +302,23 @@ internal fun XyPad(
                         val nx = (at.x / size.width).coerceIn(0f, 1f)
                         set(ch, Macros.COLOR, nx, currentY, xyValue(at.y, size.height.toFloat(), XY_INSET.toPx()))
                     }
-                    detectDragGestures(onDragStart = ::send) { change, _ -> send(change.position) }
+                    // F024: a slide moves the dot only when it starts on it (within FADER_GRAB); elsewhere it scrolls the page.
+                    awaitEachGesture {
+                        // Seen even after the double tap's own detector took the touch.
+                        val down = awaitFirstDown(requireUnconsumed = false)
+                        val dot = Offset(dotX * size.width, xyPosition(dotY, size.height.toFloat(), XY_INSET.toPx()))
+                        if ((down.position - dot).getDistance() > FADER_GRAB.toPx()) return@awaitEachGesture
+                        val first = awaitTouchSlopOrCancellation(down.id) { c, _ -> c.consume() } ?: return@awaitEachGesture
+                        send(first.position)
+                        drag(first.id) { c ->
+                            c.consume()
+                            send(c.position)
+                        }
+                    }
                 }
-                .pointerInput(ch) {
+                .pointerInput(ch, tapSets) {
                     detectTapGestures(
-                        onTap = { at ->
+                        onTap = if (!tapSets) null else { at ->
                             set(ch, Macros.COLOR, (at.x / size.width).coerceIn(0f, 1f), currentY, xyValue(at.y, size.height.toFloat(), XY_INSET.toPx()))
                         },
                         onDoubleTap = { set(ch, Macros.COLOR, Macros.DEFAULTS[Macros.COLOR], currentY, Macros.DEFAULTS[currentY]) },
@@ -339,7 +382,7 @@ internal fun MacroKnobs(ch: Int, macros: List<Float>, actions: QuickFxActions, s
     if (spot != null) {
         val m = spot
         SpotFrame("spot_macro_${ch}_$m") {
-            Text(tr("Bouton « %s »", tr(Macros.NAMES[m])), style = MaterialTheme.typography.labelMedium, color = Neon.Amber)
+            Text(tr("Bouton « %s »", tr(Macros.NAMES[m])), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
             MacroKnobRow(ch, macros, actions, size)
         }
     } else MacroKnobRow(ch, macros, actions, size)
@@ -349,7 +392,7 @@ internal fun MacroKnobs(ch: Int, macros: List<Float>, actions: QuickFxActions, s
 private fun MacroKnobRow(ch: Int, macros: List<Float>, actions: QuickFxActions, size: androidx.compose.ui.unit.Dp) {
     val colors = KnobColors(
         cap = Neon.SurfaceHigh, capEdge = Neon.Outline, pointer = Neon.TextPrimary,
-        track = Neon.Outline, value = Neon.Magenta, label = Neon.TextSecondary,
+        track = Neon.Outline, value = Neon.Cyan, label = Neon.TextSecondary,
     )
     Row(Modifier.fillMaxWidth()) {
         Macros.NAMES.forEachIndexed { m, name ->
@@ -369,11 +412,12 @@ private fun MacroKnobRow(ch: Int, macros: List<Float>, actions: QuickFxActions, 
 }
 
 internal fun macroText(m: Int, v: Float): String {
+    // L02 (DIALOG-88): each value with its scale (« Brillant 40 % », « 25 % »), never a bare number.
     if (m == Macros.COLOR) {
         val c = ((v - 0.5f) * 200).roundToInt()
         return when {
-            c < -2 -> tr("Sombre %d", -c)
-            c > 2 -> tr("Brillant %d", c)
+            c < -2 -> tr("Sombre %s", com.pocketstudio.model.i18n.percent(-c))
+            c > 2 -> tr("Brillant %s", com.pocketstudio.model.i18n.percent(c))
             else -> tr("Neutre")
         }
     }

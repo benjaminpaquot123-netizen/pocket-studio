@@ -48,11 +48,11 @@ data class ExportOptions(
     }
 
     /**
-     * The file's bits: 32 (float) without a limiter in WAV, or asked in WAV; 16 for an M4A's source;
+     * The file's bits: 32 (float) by default without a limiter in WAV (an explicit choice is kept), or asked in WAV; 16 for an M4A's source;
      * FLAC at most 24.
      */
     fun bitsFor(format: ExportFormat, limited: Boolean, bits16: Boolean): Int = when {
-        format == ExportFormat.Wav && !limited -> 32
+        format == ExportFormat.Wav && !limited && bits == null -> 32
         format == ExportFormat.M4a -> 16
         else -> {
             val b = bits ?: if (bits16) 16 else 24
@@ -88,7 +88,11 @@ data class ExportOptions(
         }
         val from = fromBar ?: return null
         val to = toBar ?: return null
-        val first = ((from.coerceAtLeast(1) - 1).toLong() * p.stepsPerBar).coerceIn(0, total)
+        if (total <= 0) return null
+        // Bars past the song's end (parts removed since they were chosen): cut at its end; a selection
+        // starting after it keeps the song's last bar (never a crash, never a blip of a sixteenth).
+        val start = (from.coerceAtLeast(1) - 1).toLong() * p.stepsPerBar
+        val first = if (start >= total) (total - p.stepsPerBar).coerceAtLeast(0) else start
         val last = (to.coerceAtLeast(from).toLong() * p.stepsPerBar).coerceIn(first + 1, total)
         return Math.round(first * sixteenth) until Math.round(last * sixteenth)
     }
@@ -138,14 +142,14 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
     if (!open) return
     val rate = o.rateFor(export.format, export.cdRate)
     val bits = o.bitsFor(export.format, export.limited, export.bits16)
-    androidx.compose.material3.Text(tr("Fréquence"), style = title)
+    androidx.compose.material3.Text(tr("Fréquence du fichier"), style = title)
     row {
         ExportOptions.RATES.forEach { r ->
             if (export.format == ExportFormat.M4a && r > OfflineExport.SAMPLE_RATE) return@forEach
             chip(rate == r, rateLabel(r), "export_rate_$r") { set(o.copy(rate = r)) }
         }
     }
-    if (export.format != ExportFormat.M4a && !(export.limiterOff && export.format == ExportFormat.Wav)) {
+    if (export.format != ExportFormat.M4a) {
         androidx.compose.material3.Text(tr("Bits"), style = title)
         row {
             ExportOptions.BITS.forEach { b ->
@@ -154,6 +158,11 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
             }
             if (bits == 16) chip(o.shaping, tr("Dither mis en forme"), "export_shaping") { set(o.copy(shaping = !o.shaping)) }
         }
+        // Relecture T13: 16 or 24 bits chosen without a limiter cut a peak over 0 dB; 32 float keeps it.
+        if (!export.limited && bits < 32) androidx.compose.material3.Text(
+            tr("Le son risque de saturer : il est trop fort pour le fichier."),
+            style = small, color = com.pocketstudio.ui.Neon.Amber, modifier = Modifier.testTag("export_bits_clip"),
+        )
         if (bits == 16) androidx.compose.material3.Text(
             tr("En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en forme, il part dans les aigus où l'oreille l'entend moins."),
             style = small, color = com.pocketstudio.ui.Neon.TextSecondary,

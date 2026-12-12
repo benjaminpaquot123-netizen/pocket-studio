@@ -31,7 +31,6 @@
   "Fondu de sortie": "Fade out",
   "Fort": "Forte",
   "Insérer après": "Inserisci dopo",
-  "Jouée %d fois dans le morceau. Modifier :": "Suonata %d volte nel brano. Modifica:",
   "Kit : %s": "Kit: %s",
   "Kit de batterie": "Kit di batteria",
   "Kits General MIDI": "Kit General MIDI",
@@ -55,7 +54,6 @@
   "Variation": "Variazione",
   "Variation, fill, break…": "Variazione, fill, break…",
   "Volume du pad": "Volume del pad",
-  "jouée %d fois": "suonata %d volte",
   "mesures": "battute",
   "Égal": "Uguale",
   "Énergie : %d": "Energia: %d",
@@ -69,5 +67,13 @@
   "dans le triolet": "nella terzina",
   "triolet, %1$d coups sur %2$d cases": "terzina, %1$d colpi su %2$d caselle",
   "Fin (partie)": "Fine",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "I pad suonano, le caselle tengono i colpi. Pressione lunga: cambia il suono.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Resta un suono perché non sia muta.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Fatto: una Strofa aggiunta alla fine del brano",
+  "Une mesure de moins": "Una battuta in meno",
+  "Une mesure de plus": "Una battuta in più",
+  "%d bouts": "%d pezzi",
+  "Voir les bouts": "Mostra i pezzi",
+  "Cacher les bouts": "Nascondi i pezzi",
+  "Ajouter un Couplet": "Aggiungi una strofa"
 }

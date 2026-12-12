@@ -57,7 +57,7 @@ fun SettingsScreen(s: AppSettings, version: String, actions: SettingsActions) {
             SectionLabel(tr("Affichage"))
             // Phase 36: the Mode simple or every tool; the project stays the same either way.
             // Owner (2026-10-29): it is the open project's mode (each project keeps its own).
-            Text(tr("Mode de ce projet"), style = MaterialTheme.typography.bodyMedium)
+            Text(tr("Mode de ce morceau"), style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(selected = s.simpleMode, onClick = { actions.update { it.copy(simpleMode = true) } }, label = { Text(tr("Simple : %d onglets", com.pocketstudio.app.ui.SimpleTab.entries.size)) },
                     colors = chip, modifier = Modifier.testTag("mode_simple"))
@@ -146,7 +146,29 @@ fun SettingsScreen(s: AppSettings, version: String, actions: SettingsActions) {
                     }
                 }
             }
-            TextButton(onClick = actions.reset, modifier = Modifier.fillMaxWidth().testTag("settings_reset")) { Text(tr("Remettre les réglages par défaut")) }
+            // F57, LP-75: the reset asks first, then says what went back to its default and what stayed.
+            var asking by rememberSaveable { mutableStateOf(false) }
+            var done by rememberSaveable { mutableStateOf(false) }
+            val resetContext = androidx.compose.ui.platform.LocalContext.current
+            TextButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth().testTag("settings_reset")) { Text(tr("Remettre les réglages par défaut")) }
+            if (asking) {
+                com.pocketstudio.ui.ScaledAlertDialog(
+                    onDismissRequest = { asking = false },
+                    modifier = Modifier.testTag("settings_reset_dialog"),
+                    title = { Text(tr("Remettre les réglages par défaut ?")) },
+                    text = { Text(tr("L'affichage, les noms des notes, le toucher et le son reprennent leurs réglages de départ. Ta langue, ton mode et tes effets favoris restent.")) },
+                    confirmButton = {
+                        TextButton(onClick = { asking = false; actions.reset(); NotesChoice.set(resetContext, false); done = true }, modifier = Modifier.testTag("settings_reset_confirm")) { Text(tr("Remettre")) }
+                    },
+                    dismissButton = { TextButton(onClick = { asking = false }, modifier = Modifier.testTag("settings_reset_cancel")) { Text(tr("Annuler")) } },
+                )
+            }
+            if (done) {
+                Text(
+                    tr("C'est fait : l'affichage, les noms des notes, le toucher et le son sont revenus à leurs réglages de départ."),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.Acid, modifier = Modifier.testTag("settings_reset_done"),
+                )
+            }
             Text("BenStudio $version", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
     })
@@ -221,7 +243,7 @@ fun HelpPage(actions: HelpActions) {
                 Text(tr("Partout dans l'appli, le petit « ? » à côté d'un mot l'explique aussi."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 // Audit ultra round 3 (n° 13, seat F d 58): going on with a song on another device was said nowhere.
-                Text(tr("Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un projet (.zip) »."),
+                Text(tr("Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) »."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("help_other_device"))
             }
             com.pocketstudio.app.retours.RetoursHelpCard()

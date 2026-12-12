@@ -1,0 +1,31 @@
+# One test class per line: app classes that went red in CI and are not covered by garde-transverse.sh.
+# Run on the merged head of every paquet before its CI (docs/audits/ultra/ACCELERER.md).
+*.Tour5BloquantsTest
+*.ThumbBarBigTextTest
+*.Coquille3SeatTest
+*.Tour8KeyboardBigFontTest
+*.Tour6TutoPadNamesTest
+*.BenchRecetteTest
+*.StillPadsEverywhereTest
+*.HumanLucasBugsTest
+*.KeyActionsGestureTest
+*.KeyActionsGuideOpenTest
+*.RecetteRepriseTest
+com.pocketstudio.app.tuto.T4BarPagesInSightTest
+com.pocketstudio.app.rhythm.F02TutoKitWholeTest
+com.pocketstudio.app.rhythm.Lot6VmTutoKitNameTest
+com.pocketstudio.app.ui.Tour8PlusRowsFitTest
+com.pocketstudio.app.remix.CutLeftThumbD2Test
+com.pocketstudio.app.AppContractsTest
+com.pocketstudio.app.nav.Tour6GuideCoversTest
+com.pocketstudio.app.remix.CutF20bThumbTest
+com.pocketstudio.app.tuto.Tour6TutoFlechesRollTest
+com.pocketstudio.app.tuto.T4GhostLongPressMenuTest
+com.pocketstudio.app.guide.Tour7Guide2LookTest
+com.pocketstudio.app.human.HumanPadLivePersonasTest
+com.pocketstudio.app.rhythm.T11RTutoCrossSaidTest
+com.pocketstudio.app.human.BenchTour4Test
+com.pocketstudio.app.nav.SpacesTest
+com.pocketstudio.app.restes.RestesAAppRootSongWordTest
+com.pocketstudio.app.tuto.Tour9TutoDoItLeavesTheGestureTest
+com.pocketstudio.app.tuto.Tour8TutoGesturesDoItTest

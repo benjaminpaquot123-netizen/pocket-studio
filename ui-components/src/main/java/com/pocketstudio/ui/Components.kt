@@ -114,8 +114,24 @@ val LocalFoldStore = staticCompositionLocalOf<FoldStore> { MemoryFoldStore() }
  * open (the place to work is never in a folded card); the user's folds come back after.
  */
 object FoldOverride {
-    var openAll by androidx.compose.runtime.mutableStateOf(false)
+    private var open by androidx.compose.runtime.mutableStateOf(false)
+    var openAll: Boolean
+        get() = open
+        set(value) {
+            if (open && !value) held.clear()
+            open = value
+        }
+
+    /**
+     * T12-33: folds touched while everything is open, seen at once but never kept (the user's own
+     * folds come back untouched when the tuto or the Guide lets go).
+     */
+    internal val held = mutableStateMapOf<String, Boolean>()
 }
+
+/** Whether [key] is folded on screen: the user's fold, or the one touched while everything is open. */
+internal fun FoldStore.shownFolded(key: String): Boolean =
+    if (FoldOverride.openAll) FoldOverride.held[key] == true else isFolded(key)
 
 /** False where cards must stay open (a step-by-step assistant, a dialog). */
 val LocalFolding = staticCompositionLocalOf { true }
@@ -162,7 +178,7 @@ fun NeonCard(
     val surface = Neon.Surface
     val fold = remember { CardFold() }
     val store = LocalFoldStore.current
-    val folded = fold.key?.let(store::isFolded) == true && fold.headerBottom > 0f
+    val folded = fold.key?.let(store::shownFolded) == true && fold.headerBottom > 0f
     val highlighted = accent != Neon.Outline
     val headerHeight = with(LocalDensity.current) { fold.headerBottom.toDp() } + 16.dp
     Box(
@@ -268,7 +284,7 @@ fun SectionLabel(
     }
     val key = foldKey ?: com.pocketstudio.model.i18n.I18n.frenchOf(text)
     val store = LocalFoldStore.current
-    val folded = isHeader && store.isFolded(key)
+    val folded = isHeader && store.shownFolded(key)
     if (isHeader && fold!!.key != key) {
         fold.key = key
         if (fold.headerBottom == 0f) fold.headerBottom = headerBottoms[key] ?: 0f
@@ -327,14 +343,15 @@ private val SectionCaps = androidx.compose.ui.text.TextStyle(fontWeight = androi
 
 /** A title that folds: a touch folds or opens what it heads, remembered under [key]. */
 @Composable
-private fun Modifier.foldToggle(key: String, folded: Boolean, beforeToggle: () -> Unit = {}): Modifier {
+private fun Modifier.foldToggle(key: String, folded: Boolean, set: ((Boolean) -> Unit)? = null, beforeToggle: () -> Unit = {}): Modifier {
     val store = LocalFoldStore.current
     return clip(RoundedCornerShape(6.dp))
         .clickable(role = Role.Button, onClickLabel = if (folded) tr("Déplier") else tr("Replier")) {
             beforeToggle()
-            store.setFolded(key, !folded)
+            // T12-33: while everything is open, the touch folds what is seen, never the user's folds.
+            if (FoldOverride.openAll) FoldOverride.held[key] = !folded
+            else set?.invoke(!folded) ?: store.setFolded(key, !folded)
         }
-        .semantics { stateDescription = if (folded) tr("Replié") else tr("Déplié") }
         .heightIn(min = 24.dp)
         .testTag("fold_$key")
 }
@@ -342,7 +359,8 @@ private fun Modifier.foldToggle(key: String, folded: Boolean, beforeToggle: () -
 /**
  * A title over a group (cards in a list, or tiles in a card when [subtle]) that folds the whole
  * group, like a card's title folds the card: same chevron, remembered under [foldKey] (the title
- * by default).
+ * by default). [startFolded]: folded until opened once (its opening remembered under « [foldKey] · ouvert »), as
+ * every fold opened by the settings' « tout déplier ».
  */
 @Composable
 fun FoldSection(
@@ -352,14 +370,18 @@ fun FoldSection(
     foldKey: String? = null,
     spacing: Dp = 12.dp,
     subtle: Boolean = false,
+    startFolded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val key = foldKey ?: title
     val canFold = LocalFolding.current
-    val folded = canFold && LocalFoldStore.current.isFolded(key)
+    val store = LocalFoldStore.current
+    val opened = "$key · ouvert"
+    val folded = canFold && if (FoldOverride.openAll) store.shownFolded(key) else if (startFolded) !store.isFolded(opened) else store.isFolded(key)
+    val set: ((Boolean) -> Unit)? = if (startFolded) { f -> store.setFolded(opened, !f) } else null
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing)) {
         // The whole width folds (an easy target), not just the words.
-        Box(Modifier.fillMaxWidth().then(if (canFold) Modifier.foldToggle(key, folded) else Modifier), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.fillMaxWidth().then(if (canFold) Modifier.foldToggle(key, folded, set = set) else Modifier), contentAlignment = Alignment.CenterStart) {
             SectionTitle(title, color, folded.takeIf { canFold }, subtle)
         }
         AnimatedVisibility(

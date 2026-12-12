@@ -177,11 +177,19 @@ internal fun HeldFxPanel(fx: HeldFx, modifier: Modifier = Modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val style = MaterialTheme.typography.labelMedium
             val fit = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, style.fontSize)
-            Text(
-                if (kind == HeldKind.FILTER) tr("FILTRE DJ · TANT QUE TU APPUIES") else tr("ROULEMENT · GLISSE POUR CHANGER"),
-                style = style, color = Neon.TextSecondary, maxLines = 1, softWrap = false, autoSize = fit,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-            )
+            val title = if (kind == HeldKind.FILTER) tr("FILTRE DJ · TANT QUE TU APPUIES") else tr("ROULEMENT · GLISSE POUR CHANGER")
+            // F15-B, LP-32: one line while it fits at the smallest size (the panel keeps its height over the pads);
+            // only a title too long even then goes over two lines, words whole, rather than being cut.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val oneLine = androidx.compose.runtime.remember(title, style, constraints.maxWidth) {
+                    measurer.measure(title, style.copy(fontSize = 9.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+                }
+                Text(
+                    title, style = style, color = Neon.TextSecondary, maxLines = if (oneLine) 1 else 2, softWrap = !oneLine, autoSize = fit,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_held_title"),
+                )
+            }
             Text(tr("Lâche : tout revient"), style = style, color = Neon.TextPrimary, maxLines = 1, softWrap = false)
         }
         Box(

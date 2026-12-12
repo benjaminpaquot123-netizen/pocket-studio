@@ -11,10 +11,19 @@ import com.pocketstudio.ui.Help
  * that names the controls it explains (HelpCoverageTest checks every control of those screens has one).
  */
 object ScreenHelp {
+    // --- The song's pads card (RESTES-1, CMA-97: not the Pad Live screen's words of [Glossary.LIVE_PADS]) ---
+    val LIVE_PADS_CARD: Help get() = Help(
+        tr("Pads"),
+        tr("Touche un pad pour lancer son son, retouche-le pour l'arrêter. Tout reste calé sur le temps."),
+    )
     // --- Pad Live ---
+    /**
+     * AIDE-SYNTH-1, DIALOG-137: names the buttons on screen (the pack button shows the style's name, « Annuler » only
+     * shows under the pads after a swap). Text it replaces (translated in ultra3z5.json): « Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi. »
+     */
     val PADLIVE_PAGES: Help get() = Help(
         tr("Pages et packs"),
-        tr("Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi."),
+        tr("Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi."),
     )
     val PADLIVE_EFFECTS: Help get() = Help(
         tr("Jouer les effets live"),
@@ -151,7 +160,7 @@ object ScreenHelp {
 
     /** Every one (the test checks their length and that each is shown somewhere). */
     val ALL: List<Help> get() = listOf(
-        PADLIVE_PAGES, PADLIVE_EFFECTS, PADLIVE_PLAYED, PADLIVE_MORE, PADLIVE_CHALLENGE, PADLIVE_MODES, PADLIVE_GROUPS, PADLIVE_SHAPE, TEMPO_SET,
+        LIVE_PADS_CARD, PADLIVE_PAGES, PADLIVE_EFFECTS, PADLIVE_PLAYED, PADLIVE_MORE, PADLIVE_CHALLENGE, PADLIVE_MODES, PADLIVE_GROUPS, PADLIVE_SHAPE, TEMPO_SET,
         LIVE_GRID, LIVE_LAUNCH, REMIX_CELL, CUT_AUTO, CUT_TOOLS, CUT_BOUT, CUT_SEND,
         MASTER_TARGET, MASTER_CEILING, MASTER_CHAIN, MASTER_AB, PRO_READINGS, FINAL_FILE, STEMS_SENDS, LAYERS,
         RECORD_KEYS, SIMPLE_MIX, MIX_LOOP,

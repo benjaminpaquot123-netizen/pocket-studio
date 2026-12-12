@@ -9,6 +9,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -32,9 +35,10 @@ import com.pocketstudio.ui.ScaledDropdownMenu
 /**
  * What the editors (Rythme, Acide, Synthé, Audio) say above their grids: [title] the part being
  * edited (« Partie : C · Drop »), [note] one short line under it when there is something to know,
- * [loop] the part loops (the ⟳ icon lit in the accent).
+ * [loop] the part loops (the ⟳ icon lit in the accent), [empty] the part holds nothing yet (F103: its menu then offers a
+ * new empty part, not a « copie »).
  */
-data class PartHeaderUi(val title: String, val note: String? = null, val loop: Boolean = false)
+data class PartHeaderUi(val title: String, val note: String? = null, val loop: Boolean = false, val empty: Boolean = false)
 
 /**
  * The header of the editors for [p]: the part shown; while the song plays and the screens follow
@@ -44,7 +48,10 @@ data class PartHeaderUi(val title: String, val note: String? = null, val loop: B
  * ([SessionUi.pending]); said only outside the song mode, where it is a part someone picked (round 5, A a #27: until
  * then nothing said the choice was taken). In the song mode it is the song's next part: not said.
  */
-fun partHeader(p: Project, playing: Boolean, songPlaying: Boolean, loopPart: Boolean, armedBySelf: Boolean, waiting: Int? = null): PartHeaderUi {
+fun partHeader(p: Project, playing: Boolean, songPlaying: Boolean, loopPart: Boolean, armedBySelf: Boolean, waiting: Int? = null): PartHeaderUi =
+    headerOf(p, playing, songPlaying, loopPart, armedBySelf, waiting).copy(empty = p.allScenes.getOrNull(p.scene)?.isEmpty != false)
+
+private fun headerOf(p: Project, playing: Boolean, songPlaying: Boolean, loopPart: Boolean, armedBySelf: Boolean, waiting: Int?): PartHeaderUi {
     val title = tr("Partie : %s", p.sceneTitle(p.scene))
     val hasSong = p.song.isNotEmpty()
     return when {
@@ -89,7 +96,26 @@ fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<Stri
                     Text(tr("Partie à modifier"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                     parts.forEachIndexed { i, t ->
                         androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(t, fontWeight = if (i == current) FontWeight.Bold else FontWeight.Normal, color = if (i == current) Neon.Cyan else Neon.TextPrimary) },
+                            // F38-B, SEA-31: each part's letter in its timeline colour, its name beside it, read at a glance.
+                            text = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    androidx.compose.foundation.layout.Box(
+                                        Modifier.size(26.dp).background(com.pocketstudio.app.session.sceneColor(i), CircleShape)
+                                            .then(if (i == current) Modifier.border(2.dp, Neon.Cyan, CircleShape) else Modifier),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            com.pocketstudio.model.Scene.NAMES.getOrElse(i) { "?" }, style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.testTag("part_pick_mark_$i"),
+                                        )
+                                    }
+                                    val name = t.substringAfter(" · ", "")
+                                    if (name.isNotEmpty()) Text(
+                                        name, fontWeight = if (i == current) FontWeight.Bold else FontWeight.Normal, color = if (i == current) Neon.Cyan else Neon.TextPrimary,
+                                        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 10.dp).testTag("part_pick_name_$i"),
+                                    )
+                                }
+                            },
                             onClick = { open = false; if (i != current) pick(i) },
                             modifier = Modifier.testTag("part_pick_$i"),
                         )
@@ -97,7 +123,7 @@ fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<Stri
                     if (newPart != null) {
                         androidx.compose.material3.HorizontalDivider(color = Neon.Outline.copy(alpha = 0.45f))
                         androidx.compose.material3.DropdownMenuItem(
-                            text = { Text(tr("+ Nouvelle partie (copie de %s)", parts.getOrElse(current) { "" })) },
+                            text = { Text(if (ui.empty) tr("+ Nouvelle partie vide") else tr("+ Nouvelle partie (copie de %s)", parts.getOrElse(current) { "" })) },
                             onClick = { open = false; newPart() },
                             modifier = Modifier.testTag("part_new"),
                         )
@@ -106,7 +132,8 @@ fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<Stri
             }
         }
         if (ui.note != null) {
-            Text(ui.note, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("part_header_note"))
+            // mo1 (tour 11): whole at a big text size (two lines then « … » before: « ⟳ Boucler » lost at 130 %).
+            Text(ui.note, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("part_header_note"))
         }
     }
 }

@@ -1,0 +1,23 @@
+{
+ "Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut.": "Mau lihat lagu ini dengan cara apa? Kamu bisa menggantinya kapan saja lewat label di atas.",
+ "Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi.": "Lagumu tidak berubah: hanya layar dan katanya yang berubah. Lagu ini menyimpan mode yang dipilih.",
+ "Un morceau envoyé depuis un autre téléphone.": "Lagu yang dikirim dari ponsel lain.",
+ "Le morceau garde son nom « %s ».": "Lagu tetap bernama “%s”.",
+ "Renommer aussi le morceau": "Ganti nama lagu juga",
+ "Aucun morceau pour l'instant : commence le premier.": "Belum ada lagu: mulai yang pertama.",
+ "Dans quel morceau ?": "Ke lagu mana?",
+ "Un nouveau morceau avec la chanson et ses pistes prêtes.": "Lagu baru dengan lagu impor dan trek-treknya siap.",
+ "Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.": "Lagu baru dengan tempo dan kunci nadanya (%s), trek-treknya siap.",
+ "Dans un nouveau morceau": "Ke lagu baru",
+ "Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages.": "Lagu kosong; lagu impor menunggumu di Remix untuk diambil bagian-bagiannya.",
+ "Dans un morceau existant": "Ke lagu yang sudah ada",
+ "Aucun morceau pour l'instant.": "Belum ada lagu.",
+ "morceau ouvert": "lagu terbuka",
+ "Où la mettre ? Elle tourne en boucle au tempo du morceau.": "Taruh di mana? Diputar berulang di tempo lagu.",
+ "Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).": "Tempo lagumu terlalu jauh dari tempo lagu impor untuk disesuaikan (setengah sampai dua kali).",
+ "Rien à partager : chaque piste est vide ou coupée dans le mixeur.": "Tidak ada yang bisa dibagikan: tiap trek kosong atau di-mute di mixer.",
+ "Impossible de préparer le fichier à partager.": "Gagal menyiapkan file untuk dibagikan.",
+ "Le partage MIDI a échoué : %s": "Berbagi MIDI gagal: %s",
+ "« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.": "“Buat lagunya” membuatnya: tiap suara ada di pad-nya dan beat-nya ada di grid.",
+ "le partage": "berbagi"
+}

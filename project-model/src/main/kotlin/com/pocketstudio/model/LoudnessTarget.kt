@@ -101,6 +101,16 @@ object LoudnessTargets {
     fun of(p: Project): Float? = p.mixer.pro?.targetLufs ?: lufs(p.mixer.target, p.style, p.mixVersion)
 
     /**
+     * The style [p]'s target follows: its own, else the course it is played in (lot RESTES, R2: a
+     * tutorial's project keeps no style so its Guide, chords and acid stay put, yet aims at its course's).
+     */
+    fun styleOf(p: Project, courseStyle: String?): String? = p.style ?: courseStyle
+
+    /** [of], for a project played inside a course of [courseStyle] (null: outside any course, same as [of]). */
+    fun of(p: Project, courseStyle: String?): Float? =
+        p.mixer.pro?.targetLufs ?: lufs(p.mixer.target, styleOf(p, courseStyle), p.mixVersion)
+
+    /**
      * The target is the whole song's integrated loudness (what Spotify, YouTube and Apple Music
      * measure), not its Drop's: « Streaming » and every pro value. « Auto » and « Club » aim at the
      * Drop from mix version 2 (a club hears the loud part).

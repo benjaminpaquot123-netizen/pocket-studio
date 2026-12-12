@@ -23,8 +23,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 185 BPM, 185 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 185 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 185 BPM, 185 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 185 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -32,8 +32,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, très sombre : Fa♯ phrygien. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa♯ phrygien : la 303 tourne sur Fa♯ et son octave, la seconde mineure Sol la fait grincer. Le kick est accordé sur Fa♯. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, très sombre : Fa♯ phrygien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa♯ phrygien : la 303 tourne sur Fa♯ et son octave, la seconde mineure Sol la fait grincer. Le kick est accordé sur Fa♯. « Y aller » ouvre la fiche Tonalité.",
           "why": "Phrygien : une gamme sombre. Le kick et la 303 partagent la même note : ils sonnent comme un seul monstre.",
           "check": "key",
           "spot": "tuto.key",
@@ -50,7 +50,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : ton kit est déjà celui de l'acidcore (un kick dur accordé sur Fa♯), et la piste « Acid 303 » a déjà son son « Hurleur ». Tu n'as rien à régler.",
-          "textPro": "Déjà prêt : le kick gabber de « Fais-moi un morceau » (saturé, accordé sur Fa♯), charleys 909, et la 303 au son « Hurleur » avec sa saturation et son écho."
+          "textPro": "Déjà prêt : le kick gabber (saturé, accordé sur Fa♯), charleys 909, et la 303 au son « Hurleur » avec sa saturation et son écho."
         },
         {
           "id": "kick_do",
@@ -117,13 +117,15 @@
           "text": "La ligne acide s'écrit dans un écran de producteur, case par case. Touche « Montre-moi » : l'appli l'écrit pour toi sur la piste « Acid 303 ». Écoute-la ensuite avec « Écouter ton résultat ».",
           "why": "À 185 BPM, la 303 joue presque chaque case : les accents et les slides la font hurler au lieu de crépiter.",
           "levels": "f",
+          "spot": "acid",
+          "target": "acid",
           "check": "notes:acid",
           "listen": "parts:acid",
           "skip": "Sans ligne acide, il n'y a pas d'acidcore."
         },
         {
           "id": "acid_do",
-          "text": "À toi : ouvre l'onglet Acide et écris la ligne de 2 mesures : presque toutes les cases, sur Fa♯ et son octave, avec Sol, La, Do♯ et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.",
+          "text": "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa♯ et son octave, avec Sol, La, Do♯ et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.",
           "why": "À 185 BPM, la 303 joue presque chaque case : les accents et les slides la font hurler au lieu de crépiter.",
           "levels": "p",
           "check": "notes:acid",
@@ -323,7 +325,7 @@
         },
         {
           "id": "filter_intro",
-          "text": "À toi : automatise la « Coupure » de la 303 sur l'Intro : « Automatiser un réglage », « Acid 303 », « Coupure », « Par partie », une courbe qui monte du début à la fin.",
+          "text": "À toi : automatise la « Coupure » de la 303 sur l'Intro : « Automatiser un réglage », « Acid 303 », « Coupure », « Morceau », une courbe qui monte du début à la fin.",
           "why": "La 303 arrive fermée et s'ouvre : c'est la montée de l'Intro.",
           "levels": "p",
           "check": "automation:rise",
@@ -395,7 +397,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p"
         },
         {

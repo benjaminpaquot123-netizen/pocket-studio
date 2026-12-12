@@ -3,6 +3,7 @@ package com.pocketstudio.model
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -59,9 +60,10 @@ class HipHopRecipesTest {
 
     @Test
     fun theSignatureSoundsAreTheRightOnes() {
-        // Phonk: the 808 cowbell of the kit plays the melody, distorted 808 under it.
+        // Phonk: the robot voice (Plaits) plays the melody (M2 choice A, 2026-12-03), distorted 808 under it.
         val phonk = StarterWizard.soundsFor(HP.Lead, style("phonk")).first()
-        assertEquals(StarterWizard.KIT_MELODIC.keys.single(), phonk.kitVoice)
+        assertEquals("Voix robot", phonk.name.removeSuffix(" (Plaits)"))
+        assertNull(phonk.kitVoice)
         assertTrue(style("phonk").effects.any { it.target == "bass" && it.preset == "distortion" })
         // Lo-fi: the crackle of an old record on the Rhodes; boom bap: the warm vinyl.
         assertTrue(style("lofi").effects.any { it.target == "pad" && it.insert == EffectType.VINYL.name })
@@ -117,5 +119,57 @@ class HipHopRecipesTest {
     @Test
     fun hipHopComesInBenjaminsOrder() {
         assertEquals(listOf("trap", "drill", "phonk", "boom_bap", "grime", "jersey_club", "lofi"), StarterWizard.stylesOf("Hip-hop").map { it.id })
+    }
+
+    /** The tracks and drum lines that sound together in the busiest scene of [id]'s one-touch song whose label starts with [label]. */
+    private fun busiest(id: String, label: String): Int {
+        val s = style(id)
+        val p = StarterWizard.build(s, s.lines.filter { !it.off }.associate { it.role to null }, s.melody.mood,
+            StarterWizard.defaultParts(s).associateWith { StarterWizard.soundsFor(it, s).first() })
+        return p.allScenes.filter { it.label.startsWith(label) }.maxOf { sc ->
+            sc.drums.lanes.count { lane -> lane.hits.keys.any { it < sc.drums.steps } } +
+                sc.trackNotes.values.count { it.notes.isNotEmpty() } + (if (sc.synthNotes.notes.isNotEmpty()) 1 else 0) +
+                (if (sc.acid.length > 0 && sc.acid.steps.take(sc.acid.length).any { it.gate }) 1 else 0)
+        }
+    }
+
+    @Test
+    fun theJungleDropBreathes() {
+        // Benjamin (2026-12-02): « trop d'instru, pas très beau ». Before: 13 at once in the first Drop (lot SON-STYLES-3).
+        val drop = busiest("jungle", "Drop")
+        assertTrue("jungle Drop plays $drop at once", drop <= 10)
+        // The parts come in one after another: the Groove plays less than the Drop (the bass waits for it).
+        val groove = busiest("jungle", "Groove")
+        assertTrue("jungle Groove $groove vs Drop $drop", groove < drop)
+    }
+
+    @Test
+    fun theAfrobeatsKickHitsOverItsMix() {
+        // Benjamin (2026-12-02): « le kick ne tape pas assez fort du tout ». With the packs its own pack kick rose 2.36 dB
+        // over the live mix; the warm boom bap kick of the library, its own kick and the two kit voices layered under it, rises 5.45 (SON-STYLES-3).
+        assertEquals("sel_boom_bap:kick", style("afrobeats").kitSounds[StarterWizard.Role.Kick])
+    }
+
+    private val langs = listOf("ar", "de", "en", "es", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "tr", "zh-CN")
+    private fun resource(path: String): String = javaClass.classLoader.getResource(path)!!.readText()
+
+    @Test
+    fun thePhonkPadAndTheGrimeLeadSayWhatTheyPlay() {
+        // The phonk has no cowbell under its pad any more, and the grime lead has one English wording (SON-STYLES-3).
+        assertFalse(style("phonk").melody.tips.getValue(StarterWizard.Part.Pad).contains("cloche"))
+        for (l in langs) {
+            val model = resource("i18n/$l/model.json")
+            assertFalse("$l: sous la cloche", model.contains("sous la cloche"))
+            assertFalse("$l: icy and square", model.contains("icy and square"))
+        }
+        assertTrue(resource("i18n/en/model.json").contains("icy and tight"))
+    }
+
+    @Test
+    fun theGrimeRoomCardTalksAboutTheGrime() {
+        // « Petite pièce » on the grime lead: its own words, not the preset's « comme dans une chambre » (SON-STYLES-3).
+        val why = Regex("\"id\": \"fx.lead\".*?\"why\": \"([^\"]+)\"", RegexOption.DOT_MATCHES_ALL).find(resource("guides/grime.json"))!!.groupValues[1]
+        assertTrue(why, why.contains("Supersaw") && why.contains("MC"))
+        for (l in langs) assertTrue("$l: $why", resource("i18n/$l/guide.json").contains("\"" + why.replace("\"", "\\\"") + "\""))
     }
 }

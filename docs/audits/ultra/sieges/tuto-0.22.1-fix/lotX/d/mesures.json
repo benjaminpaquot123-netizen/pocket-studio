@@ -1,0 +1,50 @@
+{
+  "siege": "d",
+  "niveau": "1",
+  "options": {
+    "lang": "zh-CN",
+    "device": "phone",
+    "font": "100",
+    "fresh": "reel",
+    "gestes.max": "300",
+    "mission": "tuto-pro",
+    "niveau": "1",
+    "timeout.minutes": "30",
+    "rejeu": "/tmp/claude-0/-home-user-pocket-studio/babfb2ff-4924-54da-98d3-a2b679ae6b65/scratchpad/orig4t/d",
+    "rejeu.n": "236",
+    "rejeu.attendu": "教程完成：太棒了！"
+  },
+  "mesures": {
+    "gestes": 229,
+    "images": 0,
+    "gestes_premier_son": 4,
+    "gestes_premier_partage": 227,
+    "touchers_a_vide": 39,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 237,
+    "ecrans_revisites": 17,
+    "defilements_sans_toucher": 7,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 397,
+    "plantage": false,
+    "fin": "rejeu : oracle tenu",
+    "premier_ecran_s": {
+      "reel": 11.2,
+      "simule": 2.4,
+      "jvm": 23.8,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "reussie",
+  "pourquoi": "« techno » en Pro : 52 étape(s), 16 chapitre(s) entier(s) sur 16, Bravo"
+}

@@ -30,8 +30,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 140 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 140 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -39,8 +39,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa » : la 808 tombe sur Fa1, sous le kick. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa » : la 808 tombe sur Fa1, sous le kick. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -54,6 +54,12 @@
       "title": "Les cinq kicks",
       "why": "Cinq coups de kick par mesure, de plus en plus serrés vers la fin : « boum, boum, boum-boum-boum ». C'est tout le jersey club : le reste, c'est de la décoration.",
       "steps": [
+        {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
         {
           "id": "kick_hear",
           "text": "Écoute les cinq kicks seuls.",
@@ -95,7 +101,8 @@
       "steps": [
         {
           "id": "hat_do",
-          "text": "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps.",
+          "text": "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps. Touche ces cases.",
+          "textPro": "À toi : sur le pad « Charley », les 8 cases en pointillé, entre les temps.",
           "check": "lane:hat",
           "spot": "rhythm.pattern",
           "target": "hat",
@@ -103,7 +110,8 @@
         },
         {
           "id": "perc_do",
-          "text": "À toi : sur le pad « Rim », les cases en pointillé : de petits « toc » entre les kicks.",
+          "text": "À toi : sur le pad « Rim », touche les cases en pointillé : de petits « toc » entre les kicks.",
+          "textPro": "À toi : sur le pad « Rim », les cases en pointillé : de petits « toc » entre les kicks.",
           "why": "Dans les vrais morceaux, c'est souvent un grincement de lit (« bed squeak »), coupé d'un vieux disque de 2004 : le clin d'œil du style.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
@@ -112,7 +120,8 @@
         },
         {
           "id": "ohat_do",
-          "text": "À toi : sur le pad « Charley ouvert », les 4 cases en pointillé : il répondra aux kicks au Refrain.",
+          "text": "À toi : sur le pad « Charley ouvert », touche les 4 cases en pointillé : il répondra aux kicks au Refrain.",
+          "textPro": "À toi : sur le pad « Charley ouvert », les 4 cases en pointillé : il répondra aux kicks au Refrain.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",
@@ -364,7 +373,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu le curseur « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu le curseur « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : dans Mix, baisse un peu « Mélodie » : les kicks et la 808 devant, les voix juste derrière.",
           "check": "changed:volumes:lead",
           "spot": "mixer.strip",
@@ -402,7 +411,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

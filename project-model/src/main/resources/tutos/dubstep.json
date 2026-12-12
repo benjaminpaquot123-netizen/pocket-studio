@@ -32,8 +32,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 140 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 140 BPM, 140 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 140 BPM. « Y aller » ouvre la fiche Tempo.",
           "why": "140, mais la caisse claire ne tape qu'une fois par mesure : on danse à mi-vitesse, à 70.",
           "check": "tempo",
           "spot": "tempo",
@@ -42,8 +42,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : une couleur très sombre. « Je le fais » ouvre la fiche Tonalité : touche « Phrygienne », puis « Mi ».",
-          "textPro": "À toi : règle la tonalité sur Mi phrygien, gamme « Phrygienne », tonique « Mi » : le Mi grave de la Sub (41 Hz) est le plus profond que les clubs rendent proprement, et le Fa juste au-dessus fait frissonner. Ici, « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : une couleur très sombre. « Y aller » ouvre la fiche Tonalité : touche « Phrygienne », puis « Mi ».",
+          "textPro": "À toi : règle la tonalité sur Mi phrygien, gamme « Phrygienne », tonique « Mi » : le Mi grave de la Sub (41 Hz) est le plus profond que les clubs rendent proprement, et le Fa juste au-dessus fait frissonner. Ici, « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux. Pas besoin de retenir ces mots.",
           "check": "key",
           "spot": "tuto.key",
@@ -60,7 +60,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : sur un pad, « FX » veut dire qu'un effet y est déjà posé (il rend le son plus percutant), « G 30 » ou « D 45 » que le son est placé un peu à gauche ou à droite. Tout est prêt : tu n'as rien à régler.",
-          "textPro": "Déjà prêt pour toi, pour que ça sonne dubstep tout de suite : les sons de batterie du style, réglés comme « Fais-moi un morceau » les règle (volumes, effets, place à gauche ou à droite : « G 30 », « D 45 ») ; compresseur, saturation et clipper sur la tranche « Batterie ». Chaque piste que tu créeras arrivera avec son son conseillé. « Acid 303 », « Voix » et « Remix » sont dans tout projet : le tuto ne s'en sert pas.",
+          "textPro": "Déjà prêt pour sonner dubstep : les sons de batterie du style, réglés (volumes, effets, place : « G 30 », « D 45 ») ; compresseur, saturation et clipper sur « Batterie ». Tes pistes auront leur son conseillé. « Acid 303 », « Voix » et « Remix » ne servent pas ici.",
           "check": "manual"
         },
         {
@@ -134,8 +134,8 @@
         },
         {
           "id": "swing",
-          "text": "À toi : monte le swing (le balancement) jusqu'à la valeur entourée, environ 20 % : les charleys se balancent un peu.",
-          "textPro": "À toi : un swing d'environ 20 % (le « shuffle » des charleys).",
+          "text": "À toi : monte le swing (le balancement) jusqu'à la valeur entourée, 20 % pile : les charleys se balancent un peu.",
+          "textPro": "À toi : un swing de 20 % pile (le « shuffle » des charleys).",
           "why": "Le dubstep vient du dub jamaïcain : un peu de balancement le rend vivant.",
           "check": "swing",
           "spot": "rhythm.swing",
@@ -452,7 +452,7 @@
           "id": "fill",
           "text": "À toi : dans la dernière mesure de la Montée, appui long sur le dernier coup du kick, et « ×3 » sous « Roulement ».",
           "textPro": "À toi : dans la partie « Montée », dernière mesure, pad du kick : appui long sur le dernier coup avant le dernier temps, puis « Roulement » ×3.",
-          "why": "Entre deux parties, un petit événement prévient l'oreille : un roulement, un silence. Ici, une dernière rafale avant le silence.",
+          "why": "Entre deux parties, un petit événement prévient l'oreille : un roulement, un silence. Ici, une rafale avant le silence.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "kick",
@@ -495,7 +495,7 @@
           "levels": "p",
           "check": "send:0",
           "spot": "mixer.strip",
-          "target": "pad",
+          "target": "pad,snare",
           "listen": "fx:reverb"
         },
         {
@@ -516,7 +516,7 @@
         },
         {
           "id": "riser",
-          "text": "À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », puis « Par partie », et dessine une courbe qui monte du début à la fin de la Montée.",
+          "text": "À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », puis « Morceau », et dessine une courbe qui monte du début à la fin de la Montée.",
           "levels": "p",
           "check": "automation",
           "spot": "song.automation",
@@ -533,7 +533,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu le curseur de la piste « Accords », puis celui de la piste « Mélodie ». Sous le curseur, « Normal » devient « −2 », « −4 »… : plus bas, moins fort.",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu le curseur de la piste « Accords », puis celui de la piste « Mélodie ». Sous le curseur, « Normal » devient « −1 », « −2 »… : plus bas, moins fort.",
           "textPro": "À toi : dans Mix, baisse un peu le fader de la piste « Accords » et celui de la piste « Mélodie ».",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
@@ -577,7 +577,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p",
           "check": "manual"
         },

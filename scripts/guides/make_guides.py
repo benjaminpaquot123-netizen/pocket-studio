@@ -96,6 +96,14 @@ def nl_articles(text):
     return NL_REFREIN.sub(lambda m: NL_NEUTER[m.group(1)] + m.group(2) + " " + m.group(3), text)
 
 
+# A lead card whose preset's own words would not say what it does for that style.
+LEAD_FX_WHY = {
+    "grime": T("Juste un peu de pièce autour du Supersaw, comme une cage d'escalier : il sonne froid sans noyer la voix du MC.",
+               "Just a little room around the Supersaw, like a stairwell: it sounds cold without drowning the MC's voice.",
+               "Net een beetje ruimte rond de Supersaw, zoals een trappenhuis: hij klinkt koud zonder de stem van de MC te verdrinken."),
+}
+
+
 def known(fr):
     """A French text the app's catalogs already translate (a style's tip, a preset's name): the same words everywhere."""
     en, nl = CATALOG["en"].get(fr), CATALOG["nl"].get(fr)
@@ -150,6 +158,45 @@ def card(cid, stage, title, why, target="song", kind="decide", simple=False, sim
     }
 
 
+# The lead's words for the styles whose melody sound changed (SON-INTÉGRATION M2): they name the sound heard,
+# keyed by style with the recipe's lead sound they were written for (Style checks it).
+LEAD_TEXTS = {
+    "trap": ("Basse pincée", T(
+        "La « Basse pincée » joue la mélodie sombre en boucle, avec des silences : c'est elle qu'on retient.",
+        "The “Plucked bass” plays the dark melody in a loop, with gaps: it's the one you remember.",
+        "De ‘Getokkelde bas’ speelt de donkere melodie in een lus, met stiltes: die onthoud je.")),
+    "phonk": ("Voix robot", T(
+        "La « Voix robot » chante la mélodie en boucle et la petite cloche lui répond : c'est ce duo qui fait le phonk.",
+        "The “Robot voice” sings the melody in a loop and the little bell answers it: that duo makes phonk.",
+        "De ‘Robotstem’ zingt de melodie in een lus en het belletje antwoordt: dat duo maakt phonk.")),
+    "grime": ("Supersaw", T(
+        "Le « Supersaw », un son large et froid, reprend le riff de la basse trois octaves plus haut : il n'arrive qu'au refrain, glacé et carré.",
+        "The “Supersaw”, a wide, cold sound, plays the bass riff three octaves higher: it only comes in at the chorus, icy and tight.",
+        "De ‘Supersaw’, een brede, koude klank, speelt de basriff drie octaven hoger: hij komt pas in het refrein, ijzig en strak.")),
+    "reggaeton": ("Arpège", T(
+        "Le riff en « Arpège » : deux mesures en 3-3-2, la question puis la réponse qui finit sur la quinte, et un silence. Il ouvre le morceau et revient à chaque refrain.",
+        "The riff on “Arpeggio”: two bars in 3-3-2, the question then the answer ending on the fifth, and a silence. It opens the song and comes back at every chorus.",
+        "De riff op ‘Arpeggio’: twee maten in 3-3-2, de vraag en dan het antwoord dat op de kwint eindigt, en een stilte. Hij opent het nummer en komt terug bij elk refrein.")),
+}
+
+
+# The pad's words where the recipe's tip names a lead sound that changed (lot TUTO-RESTES): phonk's pad sits under the
+# robot voice, as the tuto says, and the bell stays the counter-melody.
+PAD_TEXTS = {
+    "phonk": T(
+        "Une nappe sombre et discrète, sous la voix robot : elle élargit le son sans prendre la place, et la cloche garde le contre-chant.",
+        "A dark, discreet pad under the robot voice: it widens the sound without taking the room, and the bell keeps the counter-melody.",
+        "Een donkere, discrete pad onder de robotstem: hij maakt het geluid breder zonder de ruimte te nemen, en het belletje houdt de tegenmelodie."),
+}
+
+# The lead effect card's « how much » where the style asks for its own (lot TUTO-RESTES): grime's small room.
+LEAD_FX_HOW_MUCH = {
+    "grime": T(
+        "Une petite pièce et un écho court : le Supersaw reste sec et carré, et laisse toute la place au MC.",
+        "A small room and a short echo: the Supersaw stays dry and tight, and leaves all the room to the MC.",
+        "Een kleine kamer en een korte echo: de Supersaw blijft droog en strak, en laat alle ruimte aan de MC."),
+}
+
 class Style:
     """What the cards need to know of a style's recipe."""
 
@@ -166,15 +213,24 @@ class Style:
         self.chords = (r.get("chords") or {}).get("type", "none")
         self.lead = (r.get("lead") or {}).get("type", "none")
         lead_sound = (r.get("lead") or {}).get("sound", "")
-        self.lead_is_bass = getattr(R2K, "SOUND_FAMILY", {}).get(lead_sound) == "Basses"
+        # A bass sound played high (octave 5 and up, trap's « Basse pincée ») is the melody, not a 2nd bass.
+        self.lead_is_bass = getattr(R2K, "SOUND_FAMILY", {}).get(lead_sound) == "Basses" and (r.get("lead") or {}).get("octave", 0) < 5
+        # The words of a style whose lead text names its sound: the recipe's sound must still be the one they name.
+        named = LEAD_TEXTS.get(self.id)
+        if named and named[0] != lead_sound:
+            raise SystemExit(f"{self.id}: LEAD_TEXTS names « {named[0]} » but the recipe's lead is « {lead_sound} »")
+        self.lead_text = named[1] if named else None
         bass = r.get("bass") or {}
         self.bass = bool(bass)
         self.sub = bool(bass.get("sub"))
         self.switch = bass.get("switch", "")
         sound = bass.get("sound", "")
-        self.bass808 = "808" in sound or "808" in self.drums
+        # A synth bass a pack's 808 only replaces (« pack:…:808|Basse ronde ») is that synth: no 808 words.
+        self.bass808 = ("808" in sound and "|" not in sound) or "808" in self.drums
         self.acid = bool((r.get("acid") or {}).get("use"))
-        self.vocal = r.get("vocal")
+        vocal = r.get("vocal")
+        # A vocal is its type, or {type, sample} when the style names its own sample.
+        self.vocal = vocal.get("type") if isinstance(vocal, dict) else vocal
         self.riser = bool(r.get("riser"))
         self.counter = bool(r.get("counter"))
         self.signature = r.get("signature")
@@ -390,7 +446,7 @@ def stage1(s):
         }.get(s.chords, T("Les accords", "The chords", "De akkoorden"))
         out.append(sound_card(
             "sound.pad", "pad", title,
-            known(s.pad_tip) if s.pad_tip else T("Les accords posent l'ambiance sous le reste.", "The chords set the mood under the rest.", "De akkoorden zetten de sfeer onder de rest."),
+            PAD_TEXTS[s.id] if s.id in PAD_TEXTS else known(s.pad_tip) if s.pad_tip else T("Les accords posent l'ambiance sous le reste.", "The chords set the mood under the rest.", "De akkoorden zetten de sfeer onder de rest."),
             T("Les accords", "The chords", "De akkoorden"),
             T("Ils posent l'ambiance, comme un tapis sous le morceau.", "They set the mood, like a carpet under the song.", "Ze zetten de sfeer, als een tapijt onder het nummer."),
             "pad"))
@@ -399,7 +455,7 @@ def stage1(s):
             "sound.lead", "lead",
             T("La 2e basse : la réponse", "The 2nd bass: the answer", "De 2e bas: het antwoord") if s.lead_is_bass else
             T("Le lead : le motif qu'on retient", "The lead: the motif you remember", "De lead: het motief dat je onthoudt"),
-            known(s.lead_tip) if s.lead_tip else T("Un son plus aigu qui joue le bout qu'on retient.", "A higher sound playing the bit you remember.", "Een hogere klank die het stukje speelt dat je onthoudt."),
+            s.lead_text or (known(s.lead_tip) if s.lead_tip else T("Un son plus aigu qui joue le bout qu'on retient.", "A higher sound playing the bit you remember.", "Een hogere klank die het stukje speelt dat je onthoudt.")),
             T("La mélodie", "The melody", "De melodie"),
             T("Le bout qu'on retient et qu'on chante.", "The bit you remember and sing.", "Het stukje dat je onthoudt en meezingt."),
             "lead"))
@@ -623,7 +679,7 @@ def stage3(s):
         if lp and lp in PRESETS:
             lname, ldesc = PRESETS[lp]
             ltitle = (T("La 2e basse : {p}", "The 2nd bass: {p}", "De 2e bas: {p}") if s.lead_is_bass else T("Le lead : {p}", "The lead: {p}", "De lead: {p}")).fill(p=known(lname))
-            lwhy = known(ldesc)
+            lwhy = LEAD_FX_WHY.get(s.id) or known(ldesc)
         else:
             ltitle = T("Le lead : écho et réverbe", "The lead: echo and reverb", "De lead: echo en reverb")
             lwhy = T("Un écho en rythme et une réverbe moyenne : il chante devant sans prendre toute la place.",
@@ -637,7 +693,7 @@ def stage3(s):
              if s.lead_is_bass else
              [keep(), prop("echo", T("Plus d'écho", "More echo", "Meer echo"), T("Chaque note rebondit plus longtemps.", "Each note bounces longer.", "Elke noot kaatst langer."), {"type": "send", "bus": 1, "delta": 0.1}),
               prop("dry", T("Plus sec", "Drier", "Droger"), T("Il reste net et proche.", "It stays clean and close.", "Hij blijft helder en dichtbij."), {"type": "send", "bus": 1, "delta": -0.1})]),
-            T("L'écho s'entend entre les notes sans les couvrir ; la réverbe reste en retrait.", "The echo is heard between the notes without covering them; the reverb stays back.",
+            LEAD_FX_HOW_MUCH.get(s.id) or T("L'écho s'entend entre les notes sans les couvrir ; la réverbe reste en retrait.", "The echo is heard between the notes without covering them; the reverb stays back.",
               "De echo is tussen de noten te horen zonder ze te bedekken; de reverb blijft op de achtergrond."), "echo", applicable=["has:lead"], elsewhere=el))
     if s.vocal:
         out.append(fx_card(

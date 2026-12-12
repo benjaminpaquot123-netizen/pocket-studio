@@ -38,6 +38,8 @@ class AppContractsTest {
     private val notCalledByTheApp = mapOf(
         // The mixer channel of an instrument track: the model has its own (InstrumentTrack.mixerChannel).
         "trackChannel" to "kept as the reference the model's copy names",
+        // The kick meter of the bentest "Moteur seul" bench (MoteurSeul.kt, benTest source set only).
+        "kickMeter" to "bench measure, read by the benTest Moteur seul report",
     )
 
     @Test

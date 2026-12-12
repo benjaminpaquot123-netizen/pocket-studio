@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "In the Live, REC records everything you play (cells, pads, effects, notes). When you stop, your take becomes your song: a new version, or added after it. “Cancel” removes it at once; the old song stays in “Versions”.",
   "dès %s": "from %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Hard hits: another sound. The pad's own sound keeps the soft hits.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad fitted to the tempo: its layers don't play. Set it back to its own speed to hear them.",
   "format audio illisible": "unreadable audio format",
   "Pages et packs": "Pages and packs",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Keep your finger on an effect: it plays as long as you press, then everything comes back. Filter and Roll: slide your finger up to set the sound or the speed of the hits. With “More”: Build-up (a rising whoosh), Drop (the music brakes), Stutter (the sound is chopped).",
@@ -52,7 +53,17 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "With the sends, each track keeps its reverb and echo. Without, they are in separate files: you set them yourself in the other software.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Other sounds for the same pad, depending on how hard you hit: soft hits keep the pad's sound, hard hits play another. The drums sound more alive.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS instead of %2$s: any louder, the sound would get crushed.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS instead of %2$s: any louder, the sound would get crushed.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "The master stops before crushing the hits: the song keeps its punch, a little quieter than the target.",
   "Gros pads": "Big pads",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projects found in the phone's backup: %d. Their sounds were not in it: choose them again on the pads and tracks."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projects found in the phone's backup: %d. Their sounds were not in it: choose them again on the pads and tracks.",
+  "Sans style": "No style",
+  "Style du morceau vide : %s ▾": "Empty song's style: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Every part, without the long repeats: a song of about 3 minutes.",
+  "1 passage": "1 passage",
+  "%d passages": "%d passages",
+  "1 partie différente": "1 different part",
+  "%d parties différentes": "%d different parts",
+  "« Partager » renomme « %s » en « %s ».": "“Share” renames “%s” to “%s”.",
+  "Fermer le panneau": "Close panel"
 }

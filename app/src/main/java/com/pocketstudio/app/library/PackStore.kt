@@ -27,6 +27,9 @@ object PackStore {
     const val CATALOGUE = RELEASES + "sons-packs/index.json"
     /** Where the packs are downloaded from (a test points it at a stand-in server). */
     internal var releasesBase = RELEASES
+
+    /** Tests: the catalogue as the network would give it, without any network (null: the real fetch; an app never sets it). */
+    @Volatile internal var catalogueForTest: (() -> PackIndex?)? = null
     private const val CATALOGUE_MAX = 1_000_000
 
     /** The list of packs the Packs workflow published (53: styles, machines, current sounds); null would mean none published yet. */
@@ -36,10 +39,75 @@ object PackStore {
 
     fun dir(context: Context) = File(context.filesDir, "packs")
 
-    fun installed(context: Context): List<PackManifest> =
-        dir(context).listFiles()?.filter { it.isDirectory && PackManifest.safeName(it.name) }?.mapNotNull { d ->
+    /** The assets folder of the styles' default sounds. */
+    const val DEFAULTS = "packs-defaut"
+
+    @Volatile private var defaultsChecked = false
+    @Volatile private var defaultsForced: Boolean? = null
+
+    /** Tests: [copy] overrides whether the default sounds are copied (null: as the build says); [forget] drops the mark. */
+    internal fun resetDefaults(copy: Boolean?, forget: Boolean = true) {
+        defaultsForced = copy
+        defaultsChecked = false
+        if (forget) runCatching { appDir?.listFiles()?.filter { it.name.startsWith(DEFAULTS_MARK) }?.forEach { it.delete() } }
+    }
+
+    @Volatile private var appDir: File? = null
+    private const val DEFAULTS_MARK = ".defaut-"
+    private const val DEFAULTS_PART = ".dpart"
+
+    /**
+     * Lot SONS-D-OFFICE: the sounds each style plays by default come with the app (assets [DEFAULTS]/<pack>/, version 0
+     * so the whole pack stays offered). Copied once per list of sounds: a pack already there (downloaded) is never
+     * touched, and one the user deleted stays deleted until the app brings another list. JVM tests: only when the
+     * build asks (ps.defaultSounds, the benches) or a test does.
+     */
+    @Synchronized
+    private fun copyDefaults(context: Context) {
+        if (defaultsChecked) return
+        defaultsChecked = true
+        val root = dir(context)
+        appDir = root
+        val robolectric = android.os.Build.FINGERPRINT == "robolectric"
+        if (!(defaultsForced ?: (!robolectric || System.getProperty("ps.defaultSounds") == "1"))) return
+        runCatching {
+            val assets = context.assets
+            val index = assets.open("$DEFAULTS/index.txt").use { it.readBytes() }
+            val mark = File(root, DEFAULTS_MARK + java.security.MessageDigest.getInstance("SHA-256").digest(index)
+                .take(8).joinToString("") { "%02x".format(it) })
+            if (mark.exists()) return
+            root.mkdirs()
+            val files = String(index).lines().mapNotNull { it.substringBefore(' ').takeIf { p -> '/' in p } }.groupBy({ it.substringBefore('/') }, { it.substringAfter('/') })
+            // Written only when every pack is in place: a pack skipped or failed now is tried on a later launch.
+            var complete = true
+            for ((id, names) in files) {
+                if (!PackManifest.safeName(id) || File(root, id).exists()) continue
+                // A download of this pack is running (install() writes <id>.part): never touch it, try later.
+                if (File(root, "$id.part").exists()) { complete = false; continue }
+                val part = File(root, "$id$DEFAULTS_PART").apply { deleteRecursively(); mkdirs() }
+                try {
+                    for (name in names + MANIFEST) {
+                        if (!PackManifest.safeName(name)) continue
+                        assets.open("$DEFAULTS/$id/$name").use { input -> File(part, name).outputStream().use { input.copyTo(it) } }
+                    }
+                    if (!part.renameTo(File(root, id))) { part.deleteRecursively(); complete = false }
+                } catch (e: IOException) {
+                    part.deleteRecursively()
+                    complete = false
+                }
+            }
+            if (!complete) return
+            root.listFiles()?.filter { it.name.startsWith(DEFAULTS_MARK) }?.forEach { it.delete() }
+            mark.createNewFile()
+        }
+    }
+
+    fun installed(context: Context): List<PackManifest> {
+        copyDefaults(context)
+        return dir(context).listFiles()?.filter { it.isDirectory && PackManifest.safeName(it.name) }?.mapNotNull { d ->
             runCatching { SoundPacks.parseManifest(File(d, MANIFEST).readText()) }.getOrNull()?.takeIf { it.id == d.name }
         }?.sortedBy { it.name }.orEmpty()
+    }
 
     fun file(context: Context, packId: String, sound: PackSound) = File(File(dir(context), packId), sound.file)
 
@@ -48,7 +116,7 @@ object PackStore {
 
     /** Half-installed packs left by a killed app (never while a download runs). */
     fun cleanLeftovers(context: Context) {
-        dir(context).listFiles()?.filter { it.isDirectory && (it.name.endsWith(".part") || it.name.endsWith(".old")) }?.forEach { f ->
+        dir(context).listFiles()?.filter { it.isDirectory && (it.name.endsWith(".part") || it.name.endsWith(DEFAULTS_PART) || it.name.endsWith(".old")) }?.forEach { f ->
             // An old copy whose new pack never arrived is put back.
             val id = f.name.substringBeforeLast('.')
             if (f.name.endsWith(".old") && PackManifest.safeName(id) && !File(dir(context), id).exists()) f.renameTo(File(dir(context), id))
@@ -62,6 +130,7 @@ object PackStore {
 
     /** The list of packs: the catalogue, its last copy, or the pinned index; null when none is published yet. */
     fun fetchIndex(context: Context): PackIndex? {
+        catalogueForTest?.let { return it() }
         // Next to the packs (left out of backups like them).
         val saved = File(dir(context), "catalogue.json")
         runCatching { fetchCatalogue() }.getOrNull()?.let { (text, index) ->

@@ -92,6 +92,12 @@ class LiveCounterNameTest {
             if (!stopped.contains(unit, ignoreCase = true) || tr("Arrêté") !in stopped) {
                 problems += "${l.code} stopped: « $stopped » (wanted « $unit » and « ${tr("Arrêté")} »)"
             }
+            // Report 0.22.1: stopped, « – » over « mesure » read as a « − mesure » button. Stopped, it says so.
+            val texts = compose.onAllNodes(hasAnyAncestor(hasTestTag("live_counter")), useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
+                .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { t -> t.text.trim() } }
+            if (texts.any { it.startsWith("–") || it.startsWith("−") || it.startsWith("-") }) problems += "${l.code} stopped: a dash shown ($texts)"
+            if (tr("Arrêté") !in texts) problems += "${l.code} stopped: « ${tr("Arrêté")} » not written ($texts)"
+            if (unit in texts) problems += "${l.code} stopped: « $unit » written under a counter that does not count ($texts)"
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }

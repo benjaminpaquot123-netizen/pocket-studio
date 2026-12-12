@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live では REC で演奏したすべて（マス、パッド、エフェクト、ノート）を録音します。止めると、テイクが曲になります：新しいバージョンにするか、後ろに追加するか。「キャンセル」で一度に取り消せ、前の曲は「バージョン」に残ります。",
   "dès %s": "%s から",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "強く叩くと別の音。弱い打撃はパッド本来の音のまま。",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "パッドはテンポに合わせてあります：レイヤーは鳴りません。聴くには元の速さに戻してください。",
   "format audio illisible": "読み取れない音声形式",
   "Pages et packs": "ページとパック",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "エフェクトに指を置いたままにすると、押している間だけかかり、離すと元に戻ります。フィルターとロール：指を上にずらすと音や連打の速さを調整できます。「その他」では：ビルドアップ（上がっていくノイズ）、ドロップ（音楽が減速）、スタッター（音が細かく刻まれる）。",
@@ -52,7 +53,17 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "センドありなら、各トラックにリバーブとエコーが残ります。なしなら、それらは別ファイルになり、他のソフトで自分で調整します。",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "叩く強さに応じて、同じパッドで別の音を鳴らします。弱く叩くとパッドの音のまま、強く叩くと別の音に。ドラムが生き生きと鳴ります。",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%2$s ではなく %1$s LUFS：これ以上大きくすると音がつぶれます。",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "ドロップ：%2$s ではなく %1$s LUFS：これ以上大きくすると音がつぶれます。",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "マスターは打音をつぶす手前で止まります。曲のパンチは保たれ、目標より少しだけ小さくなります。",
   "Gros pads": "大きいパッド",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "スマホのバックアップから見つかったプロジェクト：%d。音は入っていませんでした：パッドとトラックで選び直してね。"
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "スマホのバックアップから見つかったプロジェクト：%d。音は入っていませんでした：パッドとトラックで選び直してね。",
+  "Sans style": "スタイルなし",
+  "Style du morceau vide : %s ▾": "空の曲のスタイル：%s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "すべてのパート、長い繰り返しなし：約3分の曲。",
+  "1 passage": "1パッセージ",
+  "%d passages": "%dパッセージ",
+  "1 partie différente": "異なるパート1つ",
+  "%d parties différentes": "異なるパート%d個",
+  "« Partager » renomme « %s » en « %s ».": "「共有」で「%s」を「%s」に名前変更します。",
+  "Fermer le panneau": "パネルを閉じる"
 }

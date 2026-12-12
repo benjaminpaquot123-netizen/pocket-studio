@@ -68,7 +68,9 @@ class Tour7TutoReduceTest {
         compose.onNodeWithTag("tuto_text_more", useUnmergedTree = true).performClick()
         settle()
         val open = node("tuto_panel").boundsInRoot.height
-        assertTrue("the test checks nothing: the panel did not grow ($low to $open px)", open > low + 1f)
+        // T14-TUTO-4: reading on over cells to touch, the panel may shed its head instead of growing (the cells stay in
+        // sight); it must still change, the words unfolded.
+        assertTrue("the test checks nothing: the panel did not change ($low to $open px)", kotlin.math.abs(open - low) > 1f)
         assertTrue("no « Réduire » on the unfolded panel", has("tuto_text_less"))
         compose.onNodeWithTag("tuto_text_less", useUnmergedTree = true).performClick()
         settle()

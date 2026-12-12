@@ -47,7 +47,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 96 BPM, 96 battements par minute. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 96 BPM, 96 battements par minute. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 96 BPM, celui de Gasolina (Daddy Yankee).",
           "why": "Un pas de danse par temps : à 96, on a le temps de rouler des hanches.",
           "check": "tempo",
@@ -57,8 +57,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Si mineur, celle de Despacito. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Si mineur, celle de Despacito. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -75,7 +75,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : le kit du reggaeton est déjà chargé, avec ses réglages. Tu n'as rien à régler, seulement à jouer.",
-          "textPro": "Déjà prêt : le kit et les réglages de « Fais-moi un morceau » pour le reggaeton (volumes, place gauche-droite, effets des pads). La piste Basse que tu créeras sera une 808.",
+          "textPro": "Déjà prêt : le kit et les réglages pour le reggaeton (volumes, place gauche-droite, effets des pads). La piste Basse que tu créeras sera une 808.",
           "check": "manual"
         },
         {
@@ -128,8 +128,8 @@
         },
         {
           "id": "guira_do",
-          "text": "À toi : sur le pad de la güira, touche « Remplir tout », sous la grille.",
-          "textPro": "À toi : la güira en continu (« Remplir tout » puis efface les 4 cases sans pointillé, si tu veux le motif exact : long-court-court à chaque temps).",
+          "text": "À toi : sur le pad « Shaker » (il joue la güira), touche « Remplir tout », sous la grille.",
+          "textPro": "À toi : sur le pad « Shaker », la güira en continu (« Remplir tout » puis efface les 4 cases sans pointillé, si tu veux le motif exact : long-court-court à chaque temps).",
           "why": "La güira est le son le plus important du reggaeton après le dembow : sans elle, le rythme sonne vide.",
           "check": "lane:perc2",
           "spot": "rhythm.pattern",
@@ -139,7 +139,8 @@
         {
           "id": "timbales_do",
           "levels": "p",
-          "text": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle.",
+          "text": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.",
+          "textPro": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -148,7 +149,8 @@
         {
           "id": "ohat_do",
           "levels": "p",
-          "text": "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain.",
+          "text": "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain. Touche cette case.",
+          "textPro": "À toi : le charley ouvert, une case juste avant la fin de la mesure : il relance le dembow au Refrain.",
           "check": "lane:open_hat",
           "spot": "rhythm.pattern",
           "target": "open_hat",
@@ -157,7 +159,8 @@
         {
           "id": "swing",
           "levels": "p",
-          "text": "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe.",
+          "text": "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe. Glisse le curseur « Swing ».",
+          "textPro": "À toi : un tout petit peu de swing (11 %) : les doubles croches paires arrivent un poil en retard, le groove chaloupe.",
           "check": "swing",
           "spot": "rhythm.swing",
           "listen": "drums:kick,snare,hat,perc2"
@@ -249,7 +252,7 @@
     {
       "id": "lead",
       "title": "Le riff",
-      "why": "Le riff de cuatro (une petite guitare de Porto Rico) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.",
+      "why": "Le riff en « Arpège » (les notes jouées l'une après l'autre) : une question, une réponse, puis un silence. Il ouvre le morceau et revient à chaque refrain, comme dans Despacito.",
       "steps": [
         {
           "id": "lead_hear",
@@ -314,7 +317,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : le riff et les accords, sans batterie (Despacito commence ainsi, au cuatro seul).",
+          "text": "Écoute l'Intro : le riff et les accords, sans batterie (Despacito aussi commence sans batterie).",
           "check": "listen",
           "listen": "part:Intro"
         },
@@ -434,7 +437,7 @@
         {
           "id": "fill",
           "text": "À toi : dernière mesure, pad des timbales : touche 3 cases à la suite juste avant le dernier temps.",
-          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad des timbales : touche 3 cases à la suite juste avant le dernier temps, un roulement.",
+          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad des timbales : touche 2 cases à la suite juste avant le dernier temps, un roulement.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -453,7 +456,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
+          "text": "À toi : dans la partie « Refrain », une cymbale sur la toute première case. Touche cette case.",
+          "textPro": "À toi : dans la partie « Refrain », une cymbale sur la toute première case.",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Refrain",
@@ -494,7 +498,7 @@
         {
           "id": "riser",
           "levels": "p",
-          "text": "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », une courbe qui monte jusqu'au Refrain.",
+          "text": "À toi : automatise le filtre de la piste « Accords » sur le Pré-refrain : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », une courbe qui monte jusqu'au Refrain.",
           "check": "automation",
           "spot": "song.automation",
           "target": "pad",
@@ -511,7 +515,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : baisse un peu les faders « Accords » et « Mélodie ».",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",

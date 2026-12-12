@@ -207,7 +207,12 @@ class StemBoardRouter(
             // Audit ultra round 3, zone 1, n° 4 (seat E d, back from round 2): « Sur les pads » took Tom médium, then Tom
             // aigu, while eight live pads were empty. A drum pad always holds a kit sound: a piece goes on an EMPTY pad (a
             // live pad, Pad Live and Live › Pads play it), never over a drum sound unasked; none empty: which drum pad, asked.
+            // REV-196 (L23): « → Choisir le pad »: the list of the pads, whatever is free.
+            is StemDestination.Pad if dest.ask -> ask(listOf(sel))
             is StemDestination.Pad if dest.pad == null -> {
+                alreadyOnLivePad(sel, p)?.let { (pad, name) ->
+                    return say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", DefaultNames.shownSample(name), pad + 1))
+                }
                 val pad = freeLivePad(p) ?: return ask(listOf(sel))
                 toLivePad(sel, pad, p)
             }
@@ -274,7 +279,8 @@ class StemBoardRouter(
                 launchWork(tr("%1\$s vers la case Remix de la brique %2\$s…", label, letter)) {
                     var bpm = 0.0
                     val pcm = cut(sel, fitted = false) { bpm = it } ?: return@launchWork null
-                    host.putInRemixCell(pcm, french, scene, bpm, sel.stem, sel.startFrame / StemSelection.SAMPLE_RATE.toDouble())
+                    val name = StemRouting.cellName(host.project().remix.cells.map { it.name }, french)
+                    host.putInRemixCell(pcm, name, scene, bpm, sel.stem, sel.startFrame / StemSelection.SAMPLE_RATE.toDouble())
                     tr("« %1\$s » est dans la case Remix de la brique %2\$s.", label, letter)
                 }
             }
@@ -291,6 +297,13 @@ class StemBoardRouter(
      */
     var liveTarget: Int? = null
 
+    /** Lot REMIX-3 (SONS-08): the pieces put on a live pad by « Sur les pads », with their pad and name. */
+    private val onLivePads = HashMap<StemSelection, Pair<Int, String>>()
+
+    /** The live pad [sel] already sits on (still holding it), or null. */
+    private fun alreadyOnLivePad(sel: StemSelection, p: Project): Pair<Int, String>? =
+        onLivePads[sel]?.takeIf { (pad, name) -> p.live.at(pad)?.name == name }
+
     /** The first empty live pad, or null. */
     private fun freeLivePad(p: Project): Int? = (0 until LivePads.MAX).firstOrNull { p.live.at(it) == null }
 
@@ -303,6 +316,7 @@ class StemBoardRouter(
             var bpm = 0.0
             val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
             host.putOnLivePad(pcm, name, pad, bpm)
+            onLivePads[sel] = pad to name
             tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(name), pad + 1)
         }
     }
@@ -338,7 +352,7 @@ class StemBoardRouter(
         }
         when (dest) {
             // Round 3, zone 1, n° 4: the empty live pads, one piece each (by the batch below); none empty: asked.
-            is StemDestination.Pad if freeLivePad(p) == null -> ask(pieces)
+            is StemDestination.Pad if dest.ask || freeLivePad(p) == null -> ask(pieces)
             is StemDestination.Track -> {
                 val span = pieces.last().endFrame - pieces.first().startFrame
                 if (span / StemSelection.SAMPLE_RATE.toDouble() > TRACK_MAX_SECONDS) {
@@ -422,9 +436,9 @@ class StemBoardRouter(
 
     /**
      * Tour 6, seat G a #14 (grave): « 6 phrases sur les pads 9 à 14 » never said those were the drums' pads (the seat looked
-     * in Live › Pads): said with the drums' tab's own words, « (Batterie · 16 pads) ».
+     * in Live › Pads). Lot F53, SONS-57: said as the way there, the tab and its chip, « Sons › Batterie ».
      */
-    private fun onDrums(): String = " (" + tr("Batterie") + " · " + tr("16 pads") + ")"
+    private fun onDrums(): String = " " + tr("À jouer dans Sons › Batterie.")
 
     /** No pad free for [pieces]: the user is asked which pad they go on ([pickPad]). */
     private fun ask(pieces: List<StemSelection>) {
@@ -592,6 +606,14 @@ object StemRouting {
         val re = Regex("^${Regex.escape(stem)} (\\d{1,4})$")
         return (names.mapNotNull { re.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }.maxOrNull() ?: 0) + 1
     }
+
+    /**
+     * Lot REMIX-3 (LP-01): the name of a passage put in the Live's remix column: « Voix » for the
+     * first, then « Voix 2 », « Voix 3 »… so each brick reads its own piece.
+     */
+    fun cellName(names: List<String>, stem: String): String =
+        if (names.none { it == stem || Regex("^${Regex.escape(stem)} \\d{1,4}$").matches(it) }) stem
+        else "$stem ${maxOf(2, nextNumber(names, stem))}"
 
     /** « Voix 3 » when « Voix 1 » and « Voix 2 » are there. */
     fun nextName(names: List<String>, stem: String): String = "$stem ${nextNumber(names, stem)}"

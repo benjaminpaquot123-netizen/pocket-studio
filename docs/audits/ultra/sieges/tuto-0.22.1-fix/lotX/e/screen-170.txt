@@ -1,0 +1,52 @@
+Écran 170 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+bouton « Basso rotondo » [coupé] @ 64,204
+bouton « Sub puro » @ 168,204
+bouton « Accordi Piano FM » @ 308,204
+bouton « Melodia Arpeggio » ⋮ @ 496,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+texte « batt. » @ 69,316
+bouton « 2 » @ 335,324
+texte « Do4 » @ 69,367
+dessin @ 69,388
+dessin @ 69,409
+dessin @ 69,430
+dessin @ 69,451
+dessin @ 69,472
+dessin @ 69,493
+dessin @ 69,514
+dessin @ 69,535
+dessin [coupé] @ 69,551
+dessin [coupé] @ 335,457
+texte « La tua prima parte: il Groove, il tuo loop di base Capitolo 9/17 · Passo 1/2 · Pro » @ 220,628
+icône (liste) « Capitoli » @ 471,628
+icône ⌄ @ 559,628
+texte « Ascolta il tuo loop per qualche secondo, poi l'esempio. » @ 308,760
+texte « ▸ Perché? » @ 308,835
+bouton ▶ «   Ascolta il tuo risultato » @ 308,904
+bouton ▶ «  Ascolta l'esempio » @ 308,988
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

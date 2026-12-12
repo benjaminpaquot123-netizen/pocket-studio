@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.FolderOpen
@@ -46,6 +48,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ScaledAlertDialog
+import kotlin.math.roundToInt
 
 /*
  * The Remix from « Que veux-tu faire ? » (owner, 2026-10-29): a song is separated first, outside
@@ -123,34 +126,35 @@ fun RemixDestinationDialog(
     ScaledAlertDialog(
         onDismissRequest = { if (picking) picking = false else onDismiss() },
         modifier = Modifier.testTag("remix_dest"),
-        title = { Text(if (picking) tr("Dans quel projet ?") else tr("Que faire de « %s » ?", set.name)) },
+        title = { Text(if (picking) tr("Dans quel morceau ?") else tr("Que faire de « %s » ?", set.name)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!picking) {
                     val what = listOfNotNull(set.info.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }, set.info.keyLabel).joinToString(", ")
-                    // Chantier 10 (G16): one card in the accent, the recommended one, first; the others neutral (DESIGN §11).
+                    // Chantier 10 (G16): one card in the accent, the recommended one; the others neutral (DESIGN §11).
+                    // Lot F21, DIALOG-52: the recommended one last, right above « Annuler », in the thumb's reach.
                     Way(
-                        Icons.Filled.AutoAwesome, tr("Faire un morceau à partir de cette chanson"),
-                        if (what.isEmpty()) tr("Un nouveau projet avec la chanson et ses pistes prêtes.")
-                        else tr("Un nouveau projet à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
-                        "remix_dest_build", recommended = true,
-                    ) { onWay(RemixWay.Build) }
-                    Way(
-                        Icons.Filled.AddCircle, tr("Dans un nouveau projet"),
-                        tr("Un projet vide ; la chanson t'attend dans le Remix pour en prendre des morceaux."),
+                        Icons.Filled.AddCircle, tr("Dans un nouveau morceau"),
+                        tr("Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages."),
                         "remix_dest_new",
                     ) { onWay(RemixWay.Source) }
                     Way(
-                        Icons.Filled.FolderOpen, tr("Dans un projet existant"),
-                        if (readable.isEmpty()) tr("Aucun projet pour l'instant.") else tr("Choisis lequel : la chanson arrive dans son Remix."),
+                        Icons.Filled.FolderOpen, tr("Dans un morceau existant"),
+                        if (readable.isEmpty()) tr("Aucun morceau pour l'instant.") else tr("Choisis lequel : la chanson arrive dans son Remix."),
                         "remix_dest_existing", enabled = readable.isNotEmpty(),
                     ) { picking = true }
+                    Way(
+                        Icons.Filled.AutoAwesome, tr("Faire un morceau à partir de cette chanson"),
+                        if (what.isEmpty()) tr("Un nouveau morceau avec la chanson et ses pistes prêtes.")
+                        else tr("Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
+                        "remix_dest_build", recommended = true,
+                    ) { onWay(RemixWay.Build) }
                 } else {
                     readable.forEach { p ->
                         Way(
                             Icons.Filled.FolderOpen, com.pocketstudio.model.DefaultNames.shown(p.name),
                             listOfNotNull(
-                                tr("projet ouvert").takeIf { p.id == openId },
+                                tr("morceau ouvert").takeIf { p.id == openId },
                                 "%.0f BPM".format(p.tempoBpm),
                                 tr("a déjà une chanson : elle sera remplacée").takeIf { p.hasRemix },
                             ).joinToString(" · "),
@@ -268,5 +272,52 @@ fun RemixHomePage(
             onProject = { p -> asking = null; vm.stop(); onProject(set, p) },
             onDismiss = { asking = null },
         )
+    }
+}
+
+/**
+ * SEA-18: a separation running, seen from the home and « Mon morceau »: its song and how far it is; a touch opens
+ * the Remix page (as the notification does). Nothing when no separation runs.
+ */
+object SeparationProgressLink {
+    /** What the link says and its bar's fraction for [state]; null: nothing to show. */
+    fun line(state: SeparationState): Pair<String, Float>? {
+        fun pct(f: Float) = (f.coerceIn(0f, 1f) * 100).roundToInt()
+        if (state is SeparationState.DownloadingModel) return tr("Téléchargement du modèle… %d %%", pct(state.progress)) to state.progress.coerceIn(0f, 1f)
+        val f = SeparationBar.fraction(state) ?: return null
+        val name = when (state) {
+            is SeparationState.Decoding -> state.name
+            is SeparationState.Separating -> state.name
+            is SeparationState.Analysing -> state.name
+            else -> return null
+        }
+        return tr("Séparation de « %1\$s » : %2\$d %%", name, pct(f)) to f
+    }
+
+    @Composable
+    fun Show(modifier: Modifier = Modifier) {
+        val state by SeparationJob.state.collectAsStateWithLifecycle()
+        val (text, fraction) = line(state) ?: return
+        val shape = RoundedCornerShape(14.dp)
+        Column(
+            modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape).background(Neon.Surface)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = SeparationJob::requestOpen)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .testTag("separation_running"),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.GraphicEq, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(20.dp))
+                Text(
+                    text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
+                    maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                )
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = tr("Ouvrir le Remix"), tint = Neon.Cyan)
+            }
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan, trackColor = Neon.SurfaceHigh,
+            )
+        }
     }
 }

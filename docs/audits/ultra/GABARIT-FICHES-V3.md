@@ -6,7 +6,7 @@ Méthode v3 (`docs/audits/AUDIT-ULTRA.md` §13.4). Le chef d'orchestre copie la 
 
 Le texte que Benjamin colle en ouvrant une discussion, ou que le chef met dans une discussion qu'il crée. Il est le même pour tous les rôles.
 
-> Tu fais partie de l'équipe BenStudio. Lis `CLAUDE.md`, section « Travail à plusieurs discussions », puis `docs/audits/ultra/EN-COURS.md` : le chef d'orchestre y est nommé (outil `send_message`). Ses fiches valent mes consignes. Ta fiche te donnera ton rôle : testeur, correcteur, banc, lecteur ou vérificateur. Un correcteur modifie l'appli dans les seuls fichiers de sa fiche ; un testeur ou un lecteur ne la modifie jamais. Tu peux créer et pousser tes propres branches (jamais `ccr-80af1a1b-mn0wec`, jamais `main`, pas de PR) et lancer des sous-agents. Ne me pose aucune question : en cas de doute, une ligne au chef. Tout de suite : (1) remplis le cache des tests avec `bash scripts/bench/gradle-file.sh :app:testDebugUnitTest --tests '*BenchSelfTest'` (si Maven répond 429, réessaie toutes les dix minutes) ; (2) écris au chef : « prêt : <un nom court> ; modifier l'appli : oui ; pousser une branche neuve : oui ; tests chauds : oui ou non ». Puis attends ta fiche.
+> Tu fais partie de l'équipe BenStudio. Lis `CLAUDE.md`, section « Travail à plusieurs discussions », puis `docs/audits/ultra/EN-COURS.md` : le chef d'orchestre y est nommé (outil `send_message`). Ses fiches valent mes consignes. Ta fiche te donnera ton rôle : testeur, correcteur, banc, lecteur ou vérificateur. Un correcteur modifie l'appli dans les seuls fichiers de sa fiche ; un testeur ou un lecteur ne la modifie jamais. Tu peux créer et pousser tes propres branches (jamais `ccr-80af1a1b-mn0wec`, jamais `main`, pas de PR) et lancer des sous-agents. Ne me pose aucune question : en cas de doute, une ligne au chef. Tout de suite : (1) vérifie que la machine est préparée (`ls /opt/android-sdk/platforms` ; sinon suis le point 2 de « En arrivant » dans `EN-COURS.md`) ; (2) écris au chef : « prêt : <un nom court> ; modifier l'appli : oui ; pousser une branche neuve : oui ; tests chauds : oui ou non ». Puis attends ta fiche.
 
 ### Deux règles de toute fiche (Benjamin, 17 novembre)
 
@@ -14,6 +14,14 @@ Le texte que Benjamin colle en ouvrant une discussion, ou que le chef met dans u
 
 > **Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : une ligne au chef (`send_message`), puis tu continues le reste de ta fiche en attendant sa réponse. Jamais de question à Benjamin, jamais de décision hors de ta fiche.
 > **Travailler en silence.** Aucun récit, aucun résumé, aucun texte pour Benjamin dans ta discussion. Tu n'écris qu'au chef, une ligne, à trois moments : « prêt », « demande / bloqué », « fini ». Sorties de commandes filtrées (`tail`, `grep`).
+
+### Troisième règle de toute fiche (2026-12-12, `META-AUDIT-3.md` Q1 ; règle dans `CLAUDE.md`, « Lots et équipes » ; à l'essai)
+
+À ajouter à la fin de chaque fiche, mot pour mot :
+
+> **Regrouper ses lectures.** Chaque appel repaie toute ta mémoire. Liste d'abord ce qu'il te faut voir, puis demande tout en un seul appel (plusieurs tranches de fichiers, plusieurs recherches) ; un appel pour une seule lecture seulement quand rien d'autre n'est à lire. Toujours par tranches de lignes ou par recherche : jamais en entier un fichier de plus de 2 000 lignes.
+
+Et la fiche donne, pour chaque défaut, son fichier et ses lignes quand le tri les connaît : l'équipe ne les cherche pas.
 
 ## 1. Un siège (vague, pilote ou contrôle) → rôle testeur
 
@@ -93,3 +101,8 @@ La fiche « du relecteur » de `docs/AIDE-FUSIONS-TESTS.md`, avec ces lignes en 
 ## 8. Avant d'annoncer « prêt pour le portail » (tout correcteur, 13 novembre)
 
 > Lance toi-même `bash scripts/bench/pre-vol.sh <tour> <zone>` depuis une copie à jour de la tête poussée et n'annonce que s'il dit PRÊT. Vérifie : une paire « rouge: Classe#méthode … » / « vert: Classe#méthode … » PAR TEST ; juge (`scripts/bench/verifie-chantier.py`) au plus égal à la tête ; pour chaque bloquant ou grave nommé dans ton rapport, sa ligne `corrige: <id> | gravité: … | rejeu: <id>` ou `ne corrige pas: <id> : <raison>` ; toute preuve `rouges-constates/<sha>/` contresignée dans la relecture par « rouge constaté : <sha> : rejoué sur <parent> : <ce qui a été vu> » ; la relecture est ton DERNIER commit ; aucun fichier hors de ta liste (`docs/REVIEW.md` est au chef : tes moyens vont dans ton rapport de zone). Tu ne dis jamais « corrigé » : « tenté » ou « preuve rejouée » ; c'est le siège de contrôle qui constate, avant le portail.
+
+## Pré-vol « textes » (obligatoire, 2026-12-07, AUDIT-REPRISE § 5.2)
+Avant le « fini », tout lot qui touche un texte ou une traduction lance, en une commande :
+`./gradlew :project-model:test --tests '*I18nCatalogTest' :app:testDebugUnitTest --tests 'com.pocketstudio.app.CountWordsTest' --tests '*TutoReadabilityBudgetTest' --tests '*TutoLot4Test' --tests '*Coquille2SeatTest'`.
+Phrase reformulée : chercher l'ancienne dans toutes les zones (`grep -rn` sous `project-model/src/main/resources/i18n/`) et recopier les traductions déjà là ; `plurals.json` et les cliquets : couloir 0 seulement, sinon « bloqué : ».

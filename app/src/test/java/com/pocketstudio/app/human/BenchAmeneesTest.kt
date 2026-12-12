@@ -85,6 +85,23 @@ class BenchAmeneesTest : HumanTester("amenees") {
         )
     }
 
+    @Test
+    fun tutoAnchorAtChapterNineSwipesForNothing() {
+        // Tour 8, banc9 (point e, the plan's seat T-b): ko, both hands, phone360 at 130 %, Mode Simple. The amenée lands on
+        // chapter 9 with no needless swipe in the journal: nothing scrolls around the chapter's row, the bench aims at its
+        // drawn part (it swiped 8 times toward the middle before, ~12 s for nothing).
+        val o = SeatOptions.parse(mapOf("lang" to "ko", "device" to "phone360", "font" to "130", "mode" to "simple", "main" to "deux")).first
+        val j = bring("tuto:techno:9", o)
+        assertTrue(j.joinToString("\n"), j.last().startsWith("#0 AMENEE prête"))
+        assertTrue("no needless swipe\n" + j.joinToString("\n"), j.none { Regex("VISEE.*glisse").containsMatchIn(it) })
+        assertTrue("no unreadable shape\n" + j.joinToString("\n"), j.none { it.contains("BANC forme") })
+        assertTrue("no step the amenée could not do\n" + j.joinToString("\n"), j.none { it.contains("AMENEE pas non fait") })
+        val v = rhythm()!!
+        val progress = com.pocketstudio.app.tuto.PrefsTutoStore(androidx.test.core.app.ApplicationProvider.getApplicationContext()).load(v.projectId)
+        val chapter = com.pocketstudio.model.tuto.TutoCourse.of("techno")!!.chaptersFor(com.pocketstudio.model.tuto.TutoLevel.Facile)[8]
+        assertTrue("chapter 9, the tuto at « ${progress?.current} »", progress != null && progress.current in chapter.steps.map { it.id })
+    }
+
     /** From the welcome's « Défis » card to the challenge's panel; challenge 1 as the app makes it on the page shown. */
     private fun openChallenge(): com.pocketstudio.model.PadChallenge.Challenge {
         begin(SeatOptions(simple = true))
@@ -329,7 +346,12 @@ class BenchAmeneesTest : HumanTester("amenees") {
         tap("live_record")
         waitFor("the take written") { vm.take.value is com.pocketstudio.app.live.TakeUi.Done }
         assertTrue("the song got the take: ${project()!!.song.size}", project()!!.song.isNotEmpty())
-        if (vm.transport.value.playing) tap("padlive_play")
+        // P12-R (replaces the « ■ if still playing » step): since LP-09 « Fin » stops the playback itself; the pads
+        // kept then land on « Pads live » and say so in a « Compris » notice, closed as on a phone.
+        assertFalse("« Fin » stopped the playback", vm.transport.value.playing)
+        waitFor("the pads kept") { vm.sampleTask.value !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+        assertTrue("the pads kept: ${vm.sampleTask.value}", vm.sampleTask.value is com.pocketstudio.app.rhythm.SampleTask.Idle)
+        if (centerOf("notice_close") != null) tap("notice_close")
 
         // « Enregistrer ce que je joue »: a pad on, recorded, ended on a bar line.
         tap("padlive_pad_$loop")

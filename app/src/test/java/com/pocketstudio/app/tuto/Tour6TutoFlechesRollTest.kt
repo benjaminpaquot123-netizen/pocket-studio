@@ -111,9 +111,11 @@ class Tour6TutoFlechesRollTest {
         await("« Étape suivante », unfolded") { has("tuto_next_big") }
         compose.onNodeWithTag("tuto_next_big", useUnmergedTree = true).performClick()
         settle()
-        // Tour 7: « bass_2 » opens on its panel, whose main button is the copy (« Copier »): the user's touch there.
-        await("« Copier » on the panel of « bass_2 »") { has("tuto_need") && TutoHints.copy != null }
-        compose.onNodeWithTag("tuto_need", useUnmergedTree = true).performClick()
+        // Tour 7: « bass_2 » opens with the copy (« Copier »): the user's touch there. Tour 11, N6: one « Copier » on the
+        // screen, the roll's beside the motif (the panel's when the roll is not in sight).
+        await("« Copier » for « bass_2 »") { (has("tuto_need") || has("tuto_roll_copy")) && TutoHints.copy != null }
+        val copy = if (has("tuto_roll_copy")) "tuto_roll_copy" else "tuto_need"
+        compose.onNodeWithTag(copy, useUnmergedTree = true).performClick()
         await("the roll of « bass_2 »") { rollShown() }
         await("the notes to write after the copy") { rollShown() && !has("tuto_roll_copy") && leftNotes().isNotEmpty() }
         settle()
@@ -152,6 +154,8 @@ class Tour6TutoFlechesRollTest {
         settle()
         var written = 0
         var arrows = 0
+        // Tour 9 (F059): a step cut to its first bar dots that bar only, as its text counts them (3 notes for the riff).
+        val dotted = leftNotes().size
         // Until the motif is written (the course's own rule: « Copier » is the tutorial's answer, off the main thread).
         val step = TutoCourse.of(style)!!.chapters.flatMap { it.steps }.first { it.id == stepId }
         while (leftNotes().isNotEmpty() && TutoChecks.need(step, h.vm.project.value, target) !is TutoNeed.Copy && written < 40) {
@@ -172,7 +176,7 @@ class Tour6TutoFlechesRollTest {
             written++
             settle()
         }
-        assertTrue("$style/$stepId: notes written $written", written >= 4)
+        assertTrue("$style/$stepId: notes written $written of $dotted dotted", dotted >= 3 && written >= minOf(4, dotted))
     }
 
     @Test
@@ -184,6 +188,11 @@ class Tour6TutoFlechesRollTest {
 
     @Test
     fun technoRiffEveryNoteIsReachedByFollowingTheLine() = everyNoteIsReachedByFollowingTheLine("techno", "lead_do")
+
+    // Tour 9, T20: the riff at 130 % too (the bass alone was followed at that size).
+    @Test
+    @Config(fontScale = 1.3f)
+    fun technoRiffEveryNoteIsReachedByFollowingTheLineAt130() = everyNoteIsReachedByFollowingTheLine("techno", "lead_do")
 
     @Test
     @Config(fontScale = 1.3f)

@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -12,6 +13,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
@@ -26,6 +29,8 @@ import com.pocketstudio.ui.Neon
  * - The name is selected whenever the field takes the focus, so what is typed replaces it (« Audio 1Chitarra »).
  * - Its limit is said before anything is cut: « 12/40 » under it, then « 40 caractères au plus » once reached
  *   (« rythme » became « rythm » without a word).
+ * - [autoFocus] (DIALOG-43): a window opened only to type a name gives it the focus at once, so the keyboard comes up
+ *   and the first letter typed replaces the name, without a touch on the field first.
  */
 @Composable
 fun NameField(
@@ -35,11 +40,17 @@ fun NameField(
     label: String,
     modifier: Modifier = Modifier,
     onDone: (() -> Unit)? = null,
+    autoFocus: Boolean = false,
 ) {
+    val focus = remember { FocusRequester() }
+    if (autoFocus) LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     var field by remember { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     if (field.text != name) field = TextFieldValue(name, TextRange(name.length))
     // The focus just came (a touch on the field): the touch's own cursor does not undo the selection.
     var focusing by remember { mutableStateOf(false) }
+    // REV-230 m5: only the touch's own cursor, right with the focus, is swallowed; a focus without a touch (keyboard,
+    // TalkBack) forgets it soon, so the user's first cursor move is kept.
+    FocusSettles(focusing) { focusing = false }
     var full by remember { mutableStateOf(false) }
     OutlinedTextField(
         value = field,
@@ -68,7 +79,7 @@ fun NameField(
         },
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = if (onDone != null) ImeAction.Done else ImeAction.Default),
         keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
-        modifier = modifier.onFocusChanged { f ->
+        modifier = modifier.focusRequester(focus).onFocusChanged { f ->
             if (f.isFocused) {
                 field = field.copy(selection = TextRange(0, field.text.length))
                 focusing = true
@@ -99,6 +110,9 @@ fun SelectAllTextField(
     if (field.text != value) field = TextFieldValue(value, TextRange(value.length))
     // The focus just came (a touch on the field): the touch's own cursor does not undo the selection.
     var focusing by remember { mutableStateOf(false) }
+    // REV-230 m5: only the touch's own cursor, right with the focus, is swallowed; a focus without a touch (keyboard,
+    // TalkBack) forgets it soon, so the user's first cursor move is kept.
+    FocusSettles(focusing) { focusing = false }
     OutlinedTextField(
         value = field,
         onValueChange = { v ->
@@ -138,3 +152,15 @@ private fun clearButton(text: String, clear: () -> Unit): (@Composable () -> Uni
         }
     })
 
+/** How long after a focus the touch's own cursor may still come (it comes in the same frames). */
+private const val TOUCH_CURSOR_MS = 300L
+
+@Composable
+private fun FocusSettles(focusing: Boolean, settle: () -> Unit) {
+    LaunchedEffect(focusing) {
+        if (focusing) {
+            kotlinx.coroutines.delay(TOUCH_CURSOR_MS)
+            settle()
+        }
+    }
+}

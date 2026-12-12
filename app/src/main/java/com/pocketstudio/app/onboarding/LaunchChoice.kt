@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.Icon
@@ -43,6 +44,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -167,7 +169,27 @@ data class LaunchUi(
     val missionsActive: Boolean = false,
     /** Lot 1: false with no project at all (the last one deleted): no « Continuer ». */
     val hasProject: Boolean = true,
+    /** Lot ACCUEIL-1, SEA-76: a tutorial under way, offered as « Reprendre le tuto » with its chapter; null: none. */
+    val tuto: LaunchTuto? = null,
 )
+
+/** A tutorial under way as the home offers it: in [projectId], at [chapter] (from 1) of [chapters], titled [title]. */
+data class LaunchTuto(val projectId: String, val chapter: Int, val chapters: Int, val title: String)
+
+/**
+ * SEA-76: the course to offer on the home among [underWay] (most recent first), the [current] project's first, at
+ * its first chapter with a step left (Pro's listening steps aside, as [com.pocketstudio.app.tuto.TutoResume.finished]).
+ */
+fun launchTuto(underWay: List<com.pocketstudio.app.tuto.TutoResume.UnderWay>, current: String): LaunchTuto? {
+    val u = underWay.firstOrNull { it.projectId == current } ?: underWay.firstOrNull() ?: return null
+    val pr = u.progress
+    val chapters = com.pocketstudio.model.tuto.TutoCourse.of(pr.style)?.chaptersFor(pr.level).orEmpty()
+    val at = chapters.indexOfFirst { c ->
+        c.steps.any { st -> st.id !in pr.done && !(pr.level == com.pocketstudio.model.tuto.TutoLevel.Pro && st.listening) }
+    }
+    if (at < 0) return null
+    return LaunchTuto(u.projectId, at + 1, chapters.size, chapters[at].titleFor(pr.level))
+}
 
 /** [p] as « Continuer » shows it; [info]: its entry in the projects' list (its last save), when read. */
 fun launchUi(p: Project, info: ProjectInfo?, now: Long, simple: Boolean, missionsActive: Boolean): LaunchUi {
@@ -217,6 +239,8 @@ internal fun LaunchChooser(
     val list by projectsVm.state.collectAsStateWithLifecycle()
     // Its last save, for « modifié il y a 2 h ».
     androidx.compose.runtime.LaunchedEffect(Unit) { projectsVm.refresh() }
+    // Lot F07, DIALOG-47: the project « Continuer » shows « Sauvegardé » stays in « Mes projets », even the first one.
+    androidx.compose.runtime.LaunchedEffect(vm.projectId, hasProject) { if (hasProject) projectsVm.keepStarter(vm.projectId) }
     val now = androidx.compose.runtime.remember { System.currentTimeMillis() }
     // « Reprendre Mon premier morceau » while its cards are not all decided (the Guide's reading of them, G5 review).
     val guideUi by vm.guide.ui.collectAsStateWithLifecycle()
@@ -224,7 +248,16 @@ internal fun LaunchChooser(
         // A card that does not apply to this song (no style: no « Change un son ») counts as settled.
         if (guideUi.loading) project.guide.statusOf(id).settled else guideUi.cards[id]?.status?.settled ?: true
     }
-    LaunchChoice(true, launchUi(project, list.projects.firstOrNull { it.id == vm.projectId }, now, simple, firstSong).copy(hasProject = hasProject), actions, inline = true)
+    // Lot F24, DIALOG-30: « Continuer » says this project's own mode; a mode chosen for a new song then given up
+    // (the global one) is the next song's, not this one's.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val projectSimple = com.pocketstudio.app.settings.ProjectModes.of(context, vm.projectId) ?: simple
+    // Lot ACCUEIL-1, SEA-76: a tutorial under way in one of the projects, offered with its chapter.
+    val tuto = androidx.compose.runtime.remember(list.projects, vm.projectId) {
+        val store = com.pocketstudio.app.tuto.PrefsTutoStore(context)
+        launchTuto(com.pocketstudio.app.tuto.TutoResume.underWay(list.projects, store::load), vm.projectId)
+    }
+    LaunchChoice(true, launchUi(project, list.projects.firstOrNull { it.id == vm.projectId }, now, projectSimple, firstSong).copy(hasProject = hasProject, tuto = tuto), actions, inline = true)
 }
 
 /** The choices; nothing in the project changes nor plays until one is made. */
@@ -253,6 +286,18 @@ class LaunchActions(
      * then out of the app; null: « Continuer » (a screen shown on its own, the tests of gestures).
      */
     val back: (() -> Unit)? = null,
+    /**
+     * Lot F07, SEA-28: « Écouter une démo », here too once a project exists (it was only on the first launch's page).
+     * Null: « Nouveau morceau » opened on its demos (see [com.pocketstudio.app.projects.DemoShortcut]).
+     */
+    val demo: (() -> Unit)? = null,
+    /**
+     * Lot ACCUEIL-1, SEA-76: « Reprendre le tuto », the tutorial under way taken up in its project (its id). Null:
+     * [learn], where the course under way is taken up where it was left.
+     */
+    // Fresh review (lot ACCUEIL-1): AppRoot does not wire this yet, so the card falls back to
+    // [learn]; opening the course of that project directly needs AppRoot (outside this lot).
+    val resumeTuto: ((String) -> Unit)? = null,
 )
 
 /**
@@ -277,7 +322,10 @@ fun LaunchChoice(show: Boolean, ui: LaunchUi, actions: LaunchActions, inline: Bo
         onDismissRequest = back,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-        Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) { LaunchScreen(ui, actions) }
+        // Lot F07, SEA-75: clear of the navigation bar here too (its last card was drawn under it).
+        Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) { LaunchScreen(ui, actions) }
+        }
     }
 }
 
@@ -313,22 +361,34 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
                 }
                 if (!ui.hasProject) {
                     // No project left (lot 1): nothing to continue, a new song first.
-                    Text(tr("Aucun projet pour l'instant : commence un nouveau morceau."), style = MaterialTheme.typography.bodyLarge,
+                    Text(tr("Aucun morceau pour l'instant : commence le premier."), style = MaterialTheme.typography.bodyLarge,
                         color = Neon.TextSecondary, modifier = Modifier.testTag("launch_no_project"))
-                    OtherChoices(actions, hint)
+                    OtherChoices(actions, hint, ui.tuto)
                 } else if (wide) {
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        ContinueCard(ui, actions.resume, Modifier.weight(1.15f).fillMaxHeight().scrollHintItem(hint))
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { OtherChoices(actions, hint) }
+                    // Tour 11, G-2: the big card no longer stretches to the cards beside it (its words were centred far
+                    // below the screen, an empty card lying down): as tall as its words, on top, beside the first cards.
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Top) {
+                        ContinueCard(ui, actions.resume, Modifier.weight(1.15f).heightIn(min = 172.dp).scrollHintItem(hint))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { OtherChoices(actions, hint, ui.tuto) }
                     }
                 } else {
                     ContinueCard(ui, actions.resume, Modifier.fillMaxWidth().scrollHintItem(hint))
-                    OtherChoices(actions, hint)
+                    OtherChoices(actions, hint, ui.tuto)
                 }
-                Box(Modifier.fillMaxWidth().scrollHintItem(hint), contentAlignment = Alignment.Center) {
+                // Lot F07, SEA-28: the demo stays one touch away once a project exists (the first launch's « Écouter une
+                // démo »), a link beside the Guide's so the home keeps its cards. Without its own action: « Nouveau
+                // morceau » opened on its demos.
+                FlowRow(Modifier.fillMaxWidth().scrollHintItem(hint), horizontalArrangement = Arrangement.Center) {
                     TextButton(onClick = actions.missions, modifier = Modifier.heightIn(min = 48.dp).testTag("launch_missions")) {
                         Icon(Icons.Filled.Flag, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.padding(end = 6.dp).size(20.dp))
                         Text(if (ui.missionsActive) tr("Reprendre Mon premier morceau") else tr("Mon premier morceau, avec le Guide"), color = Neon.TextPrimary)
+                    }
+                    TextButton(
+                        onClick = actions.demo ?: { com.pocketstudio.app.projects.DemoShortcut.ask(); actions.newSong() },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("launch_demo"),
+                    ) {
+                        Icon(Icons.Filled.Headphones, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.padding(end = 6.dp).size(20.dp))
+                        Text(tr("Écouter une démo"), color = Neon.TextPrimary)
                     }
                 }
             }
@@ -338,6 +398,7 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
 }
 
 /** « Continuer »: the last project's name, its style, its length and when it was last changed. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(18.dp)
@@ -351,7 +412,11 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // REV-248 (L35): a row that wraps, so a large font puts the mode under « Continuer » rather than splitting it.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(tr("Continuer"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = color)
                 // The project's own mode (owner, 2026-10-29), said quietly.
                 Text(
@@ -362,7 +427,8 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
             }
             Text(
                 ui.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
-                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("launch_name"),
+                // Lot F07, SEA-75: the whole name (two lines cut a long one, in Turkish « … »).
+                modifier = Modifier.testTag("launch_name"),
             )
             listOfNotNull(ui.style, ui.length).takeIf { it.isNotEmpty() }?.let {
                 Text(it.joinToString(" · "), style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary.copy(alpha = 0.85f), modifier = Modifier.testTag("launch_details"))
@@ -380,7 +446,7 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
 
 /** The choices under « Continuer », each one counted by the list's « ↓ n autres » ([hint]). */
 @Composable
-private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.ScrollHintState) {
+private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.ScrollHintState, tuto: LaunchTuto? = null) {
     @Composable fun Counted(card: @Composable () -> Unit) = Box(Modifier.scrollHintItem(hint)) { card() }
     Counted {
         Choice(
@@ -391,11 +457,15 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
     Counted {
         Choice(
             Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir un autre morceau, le copier ou le renommer."),
-            Color(0xFF5BB8F5), actions.projects, "launch_projects",  // sky blue: green means "playing"
+            Neon.Cyan, actions.projects, "launch_projects",  // Tour 11, mo3: orange, no third accent (DESIGN rule 15)
         )
     }
     // Benjamin (2026-10-24, then 2026-10-29): the Remix « mis en avant », one touch from here, a
     // showcase card of its own for those who come for it.
+    // SEA-18: a separation running shows how far it is, right over the Remix's card; a touch opens its page.
+    com.pocketstudio.app.remix.SeparationJob.state.collectAsState().value.let { job ->
+        if (com.pocketstudio.app.remix.SeparationProgressLink.line(job) != null) Counted { com.pocketstudio.app.remix.SeparationProgressLink.Show() }
+    }
     Counted { RemixCard(actions.remix) }
     // Benjamin (n° 25, 2026-11-01): « Pad Live » right under the Remix, like an app of its own.
     Counted { PadLiveCard(actions.padLive) }
@@ -408,7 +478,18 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
         Counted {
             Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"), tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
-                Neon.Red, voice, "launch_voice",
+                Neon.Cyan, voice, "launch_voice",
+            )
+        }
+    }
+    // Lot ACCUEIL-1, SEA-76: the tutorial under way, by its chapter, beside « J'apprends ».
+    val resume = tuto?.let { t -> actions.resumeTuto?.let { r -> { r(t.projectId) } } ?: actions.learn }
+    if (tuto != null && resume != null) {
+        Counted {
+            Choice(
+                Icons.Filled.School, tr("Reprendre le tuto"),
+                tr("Chapitre %1\$d/%2\$d · %3\$s", tuto.chapter, tuto.chapters, com.pocketstudio.app.tuto.tutoText(tuto.title)),
+                Neon.Acid, resume, "launch_tuto_resume",
             )
         }
     }
@@ -432,7 +513,7 @@ internal fun ChallengeCard(onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     val said = tr("Défis : écoute un rythme, refais-le sur les pads, gagne des étoiles.")
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = STAR_GOLD, edge = 1.5.dp, wash = 0.12f)
+        Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = Neon.Cyan, edge = 1.5.dp, wash = 0.12f)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = said }
             .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -449,11 +530,11 @@ internal fun ChallengeCard(onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis,
             )
         }
-        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = STAR_GOLD)
+        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.testTag("launch_challenges_arrow"))
     }
 }
 
-/** Three gold stars, the middle one big, on a dark round medallion (as [IconMedallion]): the challenges' picture. */
+/** Three stars (Tour 11, mo3: in the accent orange, no yellow), the middle one big, on a dark round medallion (as [IconMedallion]): the challenges' picture. */
 @Composable
 internal fun StarsMedallion(size: androidx.compose.ui.unit.Dp) {
     Box(
@@ -462,10 +543,10 @@ internal fun StarsMedallion(size: androidx.compose.ui.unit.Dp) {
         contentAlignment = Alignment.Center,
     ) {
         // The small stars inside the circle (at its square's corners they were cut).
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = STAR_GOLD, modifier = Modifier.size(size * 0.56f))
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = STAR_GOLD,
+        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(size * 0.56f))
+        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = Neon.Cyan,
             modifier = Modifier.align(Alignment.TopStart).padding(start = size * 0.14f, top = size * 0.14f).size(size * 0.24f))
-        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = STAR_GOLD,
+        Icon(androidx.compose.material.icons.Icons.Filled.Star, contentDescription = null, tint = Neon.Cyan,
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = size * 0.14f, bottom = size * 0.14f).size(size * 0.24f))
     }
 }
@@ -480,7 +561,7 @@ internal val STAR_GOLD = Color(0xFFFFC83D)
 @Composable
 internal fun PadLiveCard(onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val color = PAD_LIVE_COLOR
+    val color = Neon.Cyan  // Tour 11, mo3: the accent orange (was its own orange, a near twin)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = color, edge = 1.5.dp, wash = 0.14f)
             .clickable(role = Role.Button, onClick = onClick)
@@ -522,9 +603,6 @@ internal fun PadLiveCard(onClick: () -> Unit) {
     }
 }
 
-/** Pad Live's orange (the mockup's card and badge). */
-private val PAD_LIVE_COLOR = Color(0xFFFF9A3D)
-
 /**
  * « Remix »: the separation of a song's tracks, a showcase card in the Remix's violet, four
  * stacked waves as its picture (the four tracks it gives).
@@ -532,7 +610,7 @@ private val PAD_LIVE_COLOR = Color(0xFFFF9A3D)
 @Composable
 private fun RemixCard(onClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val color = com.pocketstudio.app.ui.REMIX_COLOR
+    val color = Neon.Cyan  // Tour 11, mo3: orange, no violet (DESIGN rule 15)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape, accent = color, edge = 1.5.dp, wash = 0.16f)
             .clickable(role = Role.Button, onClick = onClick)
@@ -588,7 +666,8 @@ private fun StemsMedallion(color: Color, size: androidx.compose.ui.unit.Dp) {
 private fun Choice(icon: ImageVector, title: String, line: String, color: Color, onClick: () -> Unit, tag: String) {
     val shape = RoundedCornerShape(18.dp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 80.dp).showcasePanel(shape)
+        // Tour 11, T11: 88 dp like the Remix, Pad Live and Défis cards around it (80: two shapes in one list).
+        Modifier.fillMaxWidth().heightIn(min = 88.dp).showcasePanel(shape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .testTag(tag),

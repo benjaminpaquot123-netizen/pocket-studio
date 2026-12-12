@@ -146,6 +146,68 @@ class PackCatalogTest {
     }
 
     /**
+     * Sound integration (2026-11-28): the styles now play the selection packs, but a saved project keeps the
+     * files of the packs it was made with (pack:<id>/<file>). Every pack the app offered before stays built
+     * and downloadable, and the recipes' new sources are packs open to recipes.
+     */
+    @Test
+    fun theOldPacksStayForSavedProjectsAndTheSelectionPacksAreOpen() {
+        val styles = Json.parseToJsonElement(File("../scripts/packs/styles.json").readText()).jsonObject
+        val libs = Json.parseToJsonElement(File("../scripts/packs/libraries.json").readText()).jsonObject
+        val generated = styles["styles"]!!.jsonArray.map { it.jsonObject["id"]!!.jsonPrimitive.content }.toSet()
+        val library = libs["packs"]!!.jsonArray.map { it.jsonObject }
+        val before = setOf(
+            "boom_bap", "trap", "drill", "lofi", "phonk", "grime", "house", "deep_house", "tech_house", "uk_garage",
+            "speed_garage", "acid_house", "afro_house", "disco", "retro_techno", "techno", "hard_techno", "acid_techno",
+            "detroit", "industrial_techno", "gabber", "minimal", "trance", "dnb", "liquid_dnb", "neurofunk", "jungle",
+            "dubstep", "riddim", "reggaeton", "afrobeats", "amapiano", "jersey_club", "synthwave", "pop", "tr808",
+            "tr909", "tr707", "tr606", "cr78", "linndrum", "sp1200", "mpc60", "juno", "jupiter", "dx7", "minimoog",
+            "tb303", "modern_808", "hyperpop", "future_bass", "vocal_chops", "fx", "bruitages_ia",
+        )
+        val missing = before - generated
+        assertTrue("packs gone: $missing", missing.isEmpty())
+        val oldLibraries = setOf(
+            "bruitages_maison", "bruitages_chocs", "bruitages_corps", "bruitages_nature", "sons_jeux",
+            "percussions_acoustiques", "percussions_melodiques", "voix_adlib",
+        )
+        assertTrue(library.map { it["id"]!!.jsonPrimitive.content }.containsAll(oldLibraries))
+        val open = library.filter { it["recipes"]?.jsonPrimitive?.content == "true" }.map { it["id"]!!.jsonPrimitive.content }.toSet()
+        val used = STYLE_RECIPES.flatMap { s -> s.melody.packSounds.values.map { it.substringBefore(':') } }.filter { it.startsWith("sel_") }
+        assertTrue("styles on the selection packs: ${used.size}", used.size >= 20)
+        assertTrue("${used.toSet() - open}", open.containsAll(used))
+    }
+
+    /**
+     * Blind review (2026-11-28): a recipe names a library sound by its slug ("sel_boom_bap:kick") while the
+     * built file is "<kind>_<slug>_NN.flac" (library_pack.py). Every named drum sound, vocal chop, loop and
+     * layer of every style is found in a pack built that way, so the style plays that very sound.
+     */
+    @Test
+    fun everyNamedLibrarySoundOfTheStylesIsFoundInItsBuiltPack() {
+        val libs = Json.parseToJsonElement(File("../scripts/packs/libraries.json").readText()).jsonObject
+        val built = libs["packs"]!!.jsonArray.map { it.jsonObject }.map { p ->
+            val id = p["id"]!!.jsonPrimitive.content
+            val sounds = p["rules"]!!.jsonArray.map { it.jsonObject }.flatMap { r ->
+                val kind = r["kind"]!!.jsonPrimitive.content
+                val slug = r["slug"]!!.jsonPrimitive.content
+                (1..2).map { n -> PackSound("${kind}_${slug}_%02d.flac".format(n), kind, "$slug $n") }
+            }
+            PackManifest(id, id, sounds = sounds)
+        }
+        val libraryIds = built.map { it.id }.toSet()
+        val refs = STYLE_RECIPES.flatMap { s ->
+            s.kitSounds.values + listOfNotNull(s.vocalSample) +
+                s.lines.flatMap { it.layers }.filter { it.startsWith("lib:") }.map { it.removePrefix("lib:") }
+        }.filter { it.substringBefore(':') in libraryIds }
+        assertTrue("named library sounds: ${refs.size}", refs.size >= 10)
+        val lost = refs.filter { PackRefs.resolve(it, built) == null }.distinct()
+        assertTrue("not found: $lost", lost.isEmpty())
+        val kick = PackRefs.resolve("sel_boom_bap:kick", built)!!
+        assertEquals("kick", kick.sound.kind)
+        assertTrue(kick.sound.file, kick.sound.file.endsWith("_kick_01.flac"))
+    }
+
+    /**
      * Audit ultra tour 0 (seat b, English): « 808 modernes » in the English library. Each generated pack's
      * name is translated in every language, but a machine's or a genre's own name, the same everywhere.
      */

@@ -16,6 +16,12 @@ on:
       - scripts/packs/**
       - .github/workflows/packs.yml
   workflow_dispatch:
+    inputs:
+      catalogue:
+        description: "build: build TAG if it is not there. restore: point the catalogue back at TAG's index.json (every link checked first), nothing built."
+        type: choice
+        options: [build, restore]
+        default: build
 
 # Read-only by default; the publish job writes the release.
 permissions:
@@ -27,9 +33,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TAG: sons-packs-6
+  TAG: sons-packs-9
   # Packs already built there are reused (and extended when styles.json asks for more).
-  PREVIOUS: sons-packs-5
+  PREVIOUS: sons-packs-7
   # Fixed release whose index.json the app reads first (PackStore.CATALOGUE).
   CATALOGUE: sons-packs
   MODEL: https://github.com/benjaminpaquot123-netizen/pocket-studio/releases/download/modele-stable-audio-open-small-1
@@ -47,8 +53,10 @@ jobs:
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
+          RESTORE: ${{ github.event_name == 'workflow_dispatch' && inputs.catalogue == 'restore' }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then echo "hosted=true" >> "$GITHUB_OUTPUT"; else echo "hosted=false" >> "$GITHUB_OUTPUT"; fi
+          # A restore builds nothing.
+          if [ "$RESTORE" = true ] || gh release view "$TAG" >/dev/null 2>&1; then echo "hosted=true" >> "$GITHUB_OUTPUT"; else echo "hosted=false" >> "$GITHUB_OUTPUT"; fi
       - id: styles
         run: |
           echo "ids=$(python3 -c 'import json;print(json.dumps([s["id"] for s in json.load(open("scripts/packs/styles.json"))["styles"]]))')" >> "$GITHUB_OUTPUT"
@@ -159,7 +167,13 @@ jobs:
           python-version: '3.13'
       - run: pip install -q -r scripts/packs/requirements.txt
       - name: Build
-        run: python scripts/packs/library_pack.py scripts/packs/libraries.json ${{ matrix.pack }} out/${{ matrix.pack }} --cache "$RUNNER_TEMP/sources"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACK: ${{ matrix.pack }}
+        run: |
+          # A source site gone (a page without its zip, a dead link): the pack last published is kept.
+          python scripts/packs/library_pack.py scripts/packs/libraries.json "$PACK" "out/$PACK" --cache "$RUNNER_TEMP/sources" ||
+            { rm -rf "out/$PACK"; python scripts/packs/keep_published.py "$PACK" "out/$PACK" "$TAG"; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pack-${{ matrix.pack }}
@@ -186,7 +200,12 @@ jobs:
       - name: Build
         env:
           GIT_LFS_SKIP_SMUDGE: '1'
-        run: python scripts/packs/instrument_pack.py scripts/packs/instruments.json ${{ matrix.instrument }} out/${{ matrix.instrument }} --cache "$RUNNER_TEMP/sources"
+          GH_TOKEN: ${{ github.token }}
+          PACK: ${{ matrix.instrument }}
+        run: |
+          # A source repository gone: the instrument last published is kept.
+          python scripts/packs/instrument_pack.py scripts/packs/instruments.json "$PACK" "out/$PACK" --cache "$RUNNER_TEMP/sources" ||
+            { rm -rf "out/$PACK"; python scripts/packs/keep_published.py "$PACK" "out/$PACK" "$TAG"; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pack-${{ matrix.instrument }}
@@ -228,3 +247,29 @@ jobs:
           gh release view "$CATALOGUE" >/dev/null 2>&1 || gh release create "$CATALOGUE" --latest=false --target main \
             --title "Catalogue des packs de sons" --notes "index.json : la liste des packs à jour, lue par l'appli (les .zip sont sur les releases sons-packs-N)."
           gh release upload "$CATALOGUE" dist/index.json --clobber
+
+  # Manual only: points the catalogue the phones read back at TAG's own index.json (after a bad
+  # publication), once every zip and preview of it answers with the right bytes. Builds nothing.
+  catalogue:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.catalogue == 'restore' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: TAG's index, every link checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
+          mkdir -p dist
+          gh release download "$TAG" -p index.json -D dist
+          python3 -I scripts/packs/check_catalogue.py dist/index.json "$TAG"
+      - name: Catalogue the app reads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$CATALOGUE" dist/index.json --clobber
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o served.json "https://github.com/${{ github.repository }}/releases/download/$CATALOGUE/index.json"
+          cmp served.json dist/index.json && sha256sum dist/index.json

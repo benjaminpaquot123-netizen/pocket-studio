@@ -300,7 +300,7 @@ class HelpCoverageTest {
         }
         check(
             "Découper la chanson", listOf("cut_"),
-            listOf("cut_close", "cut_play", "cut_stem_#", "cut_undo", "cut_piece_play_#", "cut_message_ok", "cut_zoom", "cut_overview"),
+            listOf("cut_close", "cut_play", "cut_stem_#", "cut_undo", "cut_piece_play_#", "cut_message_ok", "cut_unchoose", "cut_zoom", "cut_overview"),
             must = listOf("cut_auto", "cut_magnet", "cut_here", "cut_start", "cut_end", "cut_remove", "cut_loop", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track", "cut_piece_0"),
         )
     }

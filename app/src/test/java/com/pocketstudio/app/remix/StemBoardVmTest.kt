@@ -147,7 +147,7 @@ class StemBoardVmTest {
         val depth = vm.session.undoDepth
         vm.stemBoard.chop(set.id, 3)
         // Audit ultra round 1, n° 2: the kit's first eight are never taken: pads 9 to 11.
-        assertEquals("3 phrases sur les pads 9 à 11. (Batterie · 16 pads)", said(vm))
+        assertEquals("3 phrases sur les pads 9 à 11. À jouer dans Sons › Batterie.", said(vm))
         val p = vm.project.value
         // The kick and the snare as they were.
         assertNull(p.drums.lanes[0].sample)
@@ -169,6 +169,8 @@ class StemBoardVmTest {
     @Test
     fun aStretchIsKeptInMyLibraryWithTheSongsTempoAndKey() {
         File(app.filesDir, "mysounds").deleteRecursively()
+        runBlocking { com.pocketstudio.app.library.MySoundLibrary.refresh(app) }
+        assertEquals("another test left its sounds in the library", emptyList<Any>(), com.pocketstudio.app.library.MySoundLibrary.sounds.value)
         val vm = open()
         val set = withSong(vm)
         val before = vm.project.value

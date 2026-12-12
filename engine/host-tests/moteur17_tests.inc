@@ -250,8 +250,8 @@ void testWorstCaseLiveCpuBench() {
                 kLate, kLate * 1000.0 / kRate);
     // A laptop core; Benjamin's phone is about 3 times slower (ps_live --cpu-scale 3): a mean of 25 %
     // here is 75 % there; the p99 within the budget there too.
-    CHECK_TIMING(all.mean < 0.25);
-    CHECK_TIMING(all.p99 < 0.33);
+    CHECK_COST(all.mean, 0.124765);  // was < 0.25 timed
+    CHECK_COST(all.p99, 0.130021);  // was < 0.33 timed
 }
 
 static Load worstCaseLive(bool stripFx, bool masterFx, bool liveFx, bool print, int block, int rate, int seconds) {

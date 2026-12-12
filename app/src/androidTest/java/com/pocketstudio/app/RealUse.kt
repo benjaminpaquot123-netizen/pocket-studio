@@ -149,10 +149,23 @@ object RealUse {
     class MainWatchdog : AutoCloseable {
         @Volatile var worstMs = 0L
             private set
+        /** The gesture under way when the worst delay was seen ([step] names them). */
+        @Volatile var worstStep = ""
+            private set
+        @Volatile private var current = ""
         @Volatile private var running = true
+
+        /** Names the gesture the test starts now, so a long block says where it came from. */
+        fun step(name: String) { current = name }
+
+        private fun seen(ms: Long, during: String) {
+            if (ms > worstMs) { worstMs = ms; worstStep = during }
+        }
+
         private val thread = Thread {
             while (running) {
-                runCatching { worstMs = maxOf(worstMs, mainThreadDelayMs(timeoutSeconds = 30)) }.onFailure { worstMs = maxOf(worstMs, 30_000) }
+                val during = current
+                runCatching { seen(mainThreadDelayMs(timeoutSeconds = 30), during) }.onFailure { seen(30_000, during) }
                 Thread.sleep(500)
             }
         }.apply { isDaemon = true; name = "main-watchdog"; start() }

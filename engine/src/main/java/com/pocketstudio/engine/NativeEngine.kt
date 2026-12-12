@@ -63,6 +63,8 @@ object NativeEngine {
     private const val CMD_AUDIO_ON = 56
     private const val CMD_BEATS_PER_BAR = 57
     private const val CMD_AUTOMATION_MODE = 58
+    /** A curve's steps (AutomationLane.STEPS, the engine's Automation::kSteps): 8 bars of 16 (CMA-62). */
+    private const val CURVE_STEPS = 128
     private const val CMD_AUTOMATION_SONG = 59
     private const val CMD_EXPRESSION = 60
     private const val CMD_PAD_PAN = 61
@@ -136,6 +138,10 @@ object NativeEngine {
     const val PAD_VOICE_KICK_STUDIO = 2
     const val PAD_VOICE_KICK_HARD = 3
     const val PAD_VOICE_RUMBLE = 4
+    const val PAD_VOICE_KICK_SAMPLE = 5  // a free recorded kick (FreeKicks.h)
+    const val VOICE_SAMPLE = 10  // the recorded kick: which file (freekicks::Id 0..2)
+    const val VOICE_PITCH = 11   // the recorded kick: semitones -12..12
+    const val VOICE_GAIN = 12    // the recorded kick: linear 0..2
     // A studio voice's settings (DrumKit::VoiceParam), with their units.
     const val VOICE_TUNE = 0   // 808: MIDI note 12..72 (36 = C1); kicks and rumble: Hz 30..120
     const val VOICE_DECAY = 1  // seconds to -40 dB (808 up to 2.5, kicks up to 1.2, rumble up to 2)
@@ -432,7 +438,7 @@ object NativeEngine {
      * [PAD_VOICE_KICK_STUDIO], [PAD_VOICE_KICK_HARD] or [PAD_VOICE_RUMBLE]. The voice's settings go back
      * to its defaults: send [setPadVoiceParam] after it.
      */
-    fun setPadVoice(lane: Int, kind: Int) = post(CMD_PAD_VOICE, kind.coerceIn(0, 4).toFloat(), lane)
+    fun setPadVoice(lane: Int, kind: Int) = post(CMD_PAD_VOICE, kind.coerceIn(0, PAD_VOICE_KICK_SAMPLE).toFloat(), lane)
     /** A studio voice's setting ([VOICE_TUNE] .. [VOICE_TONE]), in its unit (see the constants). */
     fun setPadVoiceParam(lane: Int, param: Int, value: Float) = post(CMD_PAD_VOICE_PARAM, value, lane, param)
     /** [packed] = AcidStep.pack() from project-model (same layout as the engine). */
@@ -539,6 +545,29 @@ object NativeEngine {
      */
     external fun healthMeters(out: FloatArray)
 
+    /**
+     * The bentest robot's probes (lot sondes; its one reader, at most 4 times a second): writes into
+     * [out] (size [PROBES]) the six cumulative callback time-share bins (< 25, < 50, < 70, < 100,
+     * < 150, >= 150 %; a read zeroes nothing), then, since the last call, the worst block, its thread
+     * CPU share (-1: not measured, see [setCpuProbe]), the smallest and largest numFrames (0: none).
+     */
+    external fun callbackProbes(out: DoubleArray)
+
+    /** Measures each callback's thread CPU time (two clock reads a callback): the bentest robot only. */
+    external fun setCpuProbe(on: Boolean)
+
+    /** Size of [callbackProbes]'s array. */
+    const val PROBES = 10
+
+    /** Measures the kick (lane 0 alone) over each of its hits: the bentest "Moteur seul" only. */
+    external fun setKickMeter(on: Boolean)
+
+    /**
+     * Writes into [out] (size 3) the kick's linear peak since the last call (then zeroed), the
+     * cumulative sum of squares and the cumulative frame count over its hits (see [setKickMeter]).
+     */
+    external fun kickMeter(out: DoubleArray)
+
     /** Plays a pad right now (live). */
     fun triggerPad(lane: Int, velocity: Float) = post(CMD_TRIGGER_PAD, velocity, lane)
 
@@ -564,8 +593,21 @@ object NativeEngine {
 
     private fun livePost(type: Int, value: Float, a: Int, b: Int): Boolean {
         sink?.let { it.post(0L, type, value, a, b); return true }
-        return nativePost(type, value, a, b)
+        return noteLiveGesture(nativePost(type, value, a, b))
     }
+
+    /**
+     * REV-8: a gesture the queue could not take (stream stalled 100 ms) is counted, never lost
+     * silently: it shows in [droppedLiveGestures] (reports and tests can read it). Any thread.
+     */
+    fun noteLiveGesture(taken: Boolean): Boolean {
+        if (!taken) droppedLive.incrementAndGet()
+        return taken
+    }
+
+    private val droppedLive = java.util.concurrent.atomic.AtomicInteger()
+    /** Live gestures (pads, notes, knobs) the engine could not take since the app started. */
+    val droppedLiveGestures: Int get() = droppedLive.get()
 
     /** Current pattern step, or -1 when stopped or counting in. */
     fun currentStep(): Int = sink?.currentStep() ?: nativeCurrentStep()
@@ -628,8 +670,15 @@ object NativeEngine {
         )
     }
 
-    external fun start(): Boolean
-    external fun stop()
+    /** Opens the audio stream (on [streamSwitch]'s thread; waits behind a stop still closing). */
+    fun start(): Boolean = loaded && streamSwitch.start()
+    /** Closes the audio stream without blocking the caller (REV-1: never freezes the screen). */
+    fun stop() {
+        if (loaded) streamSwitch.stop()
+    }
+    private val streamSwitch by lazy { StreamSwitch(::nativeStart, ::nativeStop) }
+    private external fun nativeStart(): Boolean
+    private external fun nativeStop()
     /**
      * An output device appeared or went (headphones, Bluetooth): when the sound was cut and could
      * not come back yet, the engine tries again at once instead of at its next delay. Never blocks.
@@ -811,7 +860,7 @@ object NativeEngine {
      */
     /** [loopSteps]: a loop or per-scene lane's own loop from the scene's start (0: the drum loop's). */
     fun setAutomationMode(lane: Int, mode: Int, songPoints: Int, perBeat: Boolean = false, held: Boolean = false, loopSteps: Int = 0) =
-        post(CMD_AUTOMATION_MODE, songPoints.toFloat(), lane, mode or (if (perBeat) 16 else 0) or (if (held) 32 else 0) or (loopSteps.coerceIn(0, 64) shl 8))
+        post(CMD_AUTOMATION_MODE, songPoints.toFloat(), lane, mode or (if (perBeat) 16 else 0) or (if (held) 32 else 0) or (loopSteps.coerceIn(0, CURVE_STEPS) shl 8))
     fun setAutomationSong(lane: Int, point: Int, value: Float) = post(CMD_AUTOMATION_SONG, value, lane, point)
     /** [count] song points of lane [lane] from [first] at [value] (a run of equal values, one command). */
     /**
@@ -1186,6 +1235,8 @@ object NativeEngine {
 
     // Export natives stay public: `internal` would mangle their JNI names. Use OfflineExport.
     external fun exportCreate(): Long
+    /** REV-128: a light private engine for a preview (few long effects); see [OfflineExport.preview]. */
+    external fun exportCreatePreview(): Long
     private external fun exportPost(handle: Long, type: Int, value: Float, a: Int, b: Int)
     private external fun exportScheduleFrom(handle: Long, frame: Long)
     external fun exportRender(handle: Long, path: String, frames: Long, tail: Long): Int
@@ -1215,6 +1266,33 @@ enum class LatencyStart { Ok, MicUnavailable, OutputFailed, NotForeground, MicSi
 /** Order must match RoundTripMeter::Failure. */
 enum class LatencyFailure { None, NoInput, SilentInput, LowConfidence, Interrupted }
 
+/**
+ * Opens and closes the audio stream on its own thread (REV-1): closing fades out for up to 40 ms
+ * and the driver may take far longer, never on the screen's thread. One thread, so a start queued
+ * after a stop runs after it (the order the app asked for). [stop] returns at once; [start] waits
+ * for its own result (the app needs it), behind a stop still running.
+ */
+class StreamSwitch(private val open: () -> Boolean, private val close: () -> Unit) {
+    private val thread = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "ps-audio-stream").apply { isDaemon = true }
+    }
+
+    fun start(): Boolean = try {
+        thread.submit<Boolean> { open() }.get()
+    } catch (e: java.util.concurrent.ExecutionException) {
+        throw e.cause ?: e  // the native error itself, readable in a crash report
+    }
+
+    fun stop() {
+        thread.execute { close() }
+    }
+
+    /** Waits until every queued switch has run (tests). */
+    fun settle() {
+        thread.submit {}.get()
+    }
+}
+
 data class LatencyResult(
     val valid: Boolean,
     val latencyMs: Double,
@@ -1241,6 +1319,11 @@ data class StreamInfo(
     val nonFinite: Boolean = false,
     /** Times the output stream was reopened after Android closed it (headphones, Bluetooth, reroute). */
     val restarts: Int = 0,
+    /** The buffer set when the output opened and the largest seen since (the underrun tuning grows it). */
+    val startBufferSize: Int = 0,
+    val maxBufferSize: Int = 0,
+    /** The output device's id (0: unknown). */
+    val deviceId: Int = 0,
 ) {
     companion object {
         fun fromArray(v: DoubleArray) = StreamInfo(
@@ -1259,6 +1342,9 @@ data class StreamInfo(
             peak = v[12].toFloat(),
             nonFinite = v[13] > 0.5,
             restarts = v.getOrElse(14) { 0.0 }.toInt(),
+            startBufferSize = v.getOrElse(15) { 0.0 }.toInt(),
+            maxBufferSize = v.getOrElse(16) { 0.0 }.toInt(),
+            deviceId = v.getOrElse(17) { 0.0 }.toInt(),
         )
     }
 }

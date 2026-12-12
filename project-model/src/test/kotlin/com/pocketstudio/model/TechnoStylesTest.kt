@@ -59,7 +59,8 @@ class TechnoStylesTest {
         // No percussion either: the 303 is alone between the 909 hits, and it carries the Break.
         assertFalse(s.lines.any { it.role == TR.Perc })
         val plan = StarterWizard.planFor(s, s.lines.map { it.role }.toSet(), emptySet(), acid = true)
-        assertEquals(setOf(1, 2, 3), plan.acid)
+        // EPA-03: the 303 now also rides the intro (scene 0); was setOf(1, 2, 3).
+        assertEquals(setOf(0, 1, 2, 3), plan.acid)
         // Its strip is treated (crunch and delay).
         val p = defaultSong(s)
         assertTrue(p.mixer.channels[1] != Channel().sanitized())
@@ -113,7 +114,10 @@ class TechnoStylesTest {
         // Its supersaw chords hit in short stabs: the track says so.
         assertEquals(listOf("Basse", "Stabs", "Lead"), listOf(bass.name, pad.name, lead.name))
         assertTrue(breakScene.synthNotes.notes.isEmpty())
-        assertTrue(breakScene.trackNotes.getValue(pad.id).notes.isNotEmpty() && breakScene.trackNotes.getValue(lead.id).notes.isNotEmpty())
+        // REV-185: the Break keeps its stabs and its hats, the lead waits for the Drop, so it sits clearly below the Drop.
+        assertTrue(breakScene.trackNotes.getValue(pad.id).notes.isNotEmpty())
+        assertTrue(breakScene.drums.lanes[TR.Hat.lane].hits.isNotEmpty())
+        assertTrue(breakScene.trackNotes.getValue(lead.id).notes.isEmpty())
         // S5: the bass and the stabs pump once, together, in the Musique bus under the kick's sound (no pump of their own).
         val pump = EffectType.PUMP.ordinal
         val bus = p.mixer.musicBus!!

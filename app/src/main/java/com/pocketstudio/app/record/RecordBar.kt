@@ -1,11 +1,6 @@
 package com.pocketstudio.app.record
 
 import com.pocketstudio.app.learn.spot
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +16,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -34,9 +32,9 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -70,6 +68,8 @@ class RecordBarUi(
     val empty: Boolean = false,
     /** The bar's « ? » (on the keys: where the notes go, what the count-in's figure is); null: none. */
     val help: com.pocketstudio.ui.Help? = null,
+    /** During the take: something played that « Annuler la dernière note » can take back (SONS-56). */
+    val canUndoLast: Boolean = false,
 )
 
 class RecordBarActions(
@@ -80,6 +80,8 @@ class RecordBarActions(
     val asPlayed: () -> Unit = {},
     val redo: () -> Unit = {},
     val keepPlayed: () -> Unit = {},
+    /** During the take: the last note or hit played comes off (SONS-56). */
+    val undoLast: () -> Unit = {},
 )
 
 /**
@@ -101,36 +103,150 @@ fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = M
 @Composable
 private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier, compact: Boolean) {
     Column(modifier.fillMaxWidth()) {
-    if (ui.empty) {
-        Text(
-            tr("Rien n'a été joué pendant la prise."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
-            modifier = Modifier.padding(bottom = 4.dp).testTag("take_empty"),
-        )
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val height = if (compact) 48.dp else 56.dp
+    val keepWords = " " + tr("Garder ce que je viens de jouer")
+    // Tour 11, G-3 (360 dp at 130 %: « Enregistrer ma mé… », « Garder ce que je… »): side by side only while both
+    // read in full on two lines at a size that reads; else « Garder ce que je viens de jouer » takes its own line.
+    // Lot F18, SONS-48 (tour 4: « Enregistrer » moved under the finger as « Garder ce que je viens de jouer » came): the
+    // second place is always there (« Garder… » greyed while there is nothing to keep, « Rien n'a été joué » in it after
+    // an empty take), so « ● Enregistrer » and the keys under the bar never move when it changes.
+    val sideBySide = run {
+        val labels = MaterialTheme.typography.labelLarge
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
+        val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
+        val button = (maxWidth - countIn - help - 16.dp) / 2 - BUTTON_ICON_ROOM
+        sharedWholeWordsSize(
+            listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold), keepWords to labels), button, IDLE_READS,
+        ) != null
     }
+    // Lot C02-R (a full line always kept under the bar took the keys' and the notes' room on a phone): where the two
+    // do not fit side by side, the second place is a 48 dp square in the row; « Garder ce que je viens de jouer »
+    // takes its own line, in words (G-3), only once there is something to keep, the square's room kept in the row
+    // so « ● Enregistrer » does not move.
+    // Lot CŒUR-R, RECBAR-48 (de and ar at 200 % on a narrow phone: « Akkord-Pads » cut, the square's 48 dp taken from
+    // « ● Enregistrer »): the square (or its room) stays in the row only while « ● Enregistrer » still reads in full
+    // beside it in whole words (G-3's two lines at a size that reads), and on the pads never with large text (ar at
+    // 200 %: the steps' head was cut); else on the pads the second place goes back to its own line, always there.
+    // Lot CŒUR-R2 (synth keys at 200 % cut by that line, CI 1073): on the keys the square's room goes to
+    // « ● Enregistrer » and the second place takes its own line only once there is something to keep or say.
+    val squareFits = sideBySide || run {
+        val labels = MaterialTheme.typography.labelLarge
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
+        val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
+        val button = maxWidth - countIn - help - 48.dp - 16.dp - BUTTON_ICON_ROOM
+        (!compact || density.fontScale < LARGE_TEXT) &&
+            sharedWholeWordsSize(listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold)), button, IDLE_READS) != null
+    }
+    val ownLine = !sideBySide && (ui.canKeepPlayed || (!squareFits && (compact || ui.empty)))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(
             onClick = actions.record, enabled = ui.enabled,
-            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.White),
+            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
             contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-            modifier = Modifier.weight(1f).heightIn(min = if (compact) 48.dp else 56.dp).spot("record_start", tr("Enregistrer ici")).testTag("record_start"),
+            modifier = Modifier.weight(1f).heightIn(min = height).spot("record_start", tr("Enregistrer ici")).testTag("record_start"),
         ) {
             Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(18.dp))
             WholeWordsText(" " + ui.label, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         }
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
-        CountInChoice(compact = true, modifier = Modifier.heightIn(min = if (compact) 48.dp else 56.dp))
-        if (ui.canKeepPlayed) {
-            OutlinedButton(
-                onClick = actions.keepPlayed, enabled = ui.enabled,
-                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                modifier = Modifier.weight(1f).heightIn(min = if (compact) 48.dp else 56.dp).testTag("keep_played"),
-            ) {
-                Icon(Icons.Filled.History, contentDescription = null, Modifier.size(18.dp))
-                WholeWordsText(" " + tr("Garder ce que je viens de jouer"), textAlign = TextAlign.Center)
-            }
-        }
+        CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
+        if (sideBySide) SecondPlace(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
+        else if (ownLine || !squareFits) { if (squareFits) androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp)) }
+        else SecondSquare(ui, actions, keepWords.trim())
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
+    if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
+    }
+    }
+    }
+}
+
+/** Beside « ● Enregistrer » (or under it), always in its place: « Rien n'a été joué » after an empty take, else « Garder… ». */
+@Composable
+private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
+    if (ui.empty && !ui.canKeepPlayed) {
+        Box(modifier, contentAlignment = Alignment.Center) {
+            Text(
+                tr("Rien n'a été joué pendant la prise."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                textAlign = TextAlign.Center, modifier = Modifier.testTag("take_empty"),
+            )
+        }
+    } else {
+        KeepPlayed(ui, actions, words, modifier)
+    }
+}
+
+/** The second place on a short page: a 48 dp square in the row, its words said to TalkBack. */
+@Composable
+private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String) {
+    if (ui.empty && !ui.canKeepPlayed) {
+        val said = tr("Rien n'a été joué pendant la prise.")
+        Box(Modifier.size(48.dp).semantics { contentDescription = said }.testTag("take_empty"), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.Info, contentDescription = null, Modifier.size(24.dp), tint = Neon.Amber)
+        }
+    } else {
+        IconButton(onClick = actions.keepPlayed, enabled = ui.enabled && ui.canKeepPlayed, modifier = Modifier.testTag("keep_played")) {
+            Icon(Icons.Filled.History, contentDescription = words)
+        }
+    }
+}
+
+@Composable
+private fun KeepPlayed(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
+    OutlinedButton(
+        onClick = actions.keepPlayed, enabled = ui.enabled && ui.canKeepPlayed,
+        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+        modifier = modifier.testTag("keep_played"),
+    ) {
+        Icon(Icons.Filled.History, contentDescription = null, Modifier.size(18.dp))
+        WholeWordsText(words, textAlign = TextAlign.Center)
+    }
+}
+
+/** A button with an icon: its padding (16 dp before, 24 after) and its 18 dp icon, beside the words. */
+private val BUTTON_ICON_ROOM = 16.dp + 24.dp + 18.dp
+
+/** The record bar's words read at this size or larger (12 sp of 14), or take a line of their own. */
+private const val IDLE_READS = 12f
+
+/** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */
+private const val LARGE_TEXT = 1.5f
+
+/** A text button's padding (12 dp each side), beside the words. */
+private val BUTTON_TEXT_ROOM = 24.dp
+
+/**
+ * The largest size, by half points from each style's own down to [floor] sp, at which every text reads in full in
+ * [width] on two lines without cutting a word; null: one of them does not at [floor].
+ */
+@Composable
+private fun sharedWholeWordsSize(texts: List<Pair<String, androidx.compose.ui.text.TextStyle>>, width: androidx.compose.ui.unit.Dp, floor: Float): Float? {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val px = with(density) { width.roundToPx() }
+    return androidx.compose.runtime.remember(texts, px, floor, density) {
+        if (px <= 0) return@remember null
+        var shared = Float.MAX_VALUE
+        for ((text, style) in texts) {
+            var size = style.fontSize.value
+            var fit: Float? = null
+            while (size >= floor) {
+                val r = measurer.measure(
+                    text, style.copy(fontSize = size.sp), maxLines = 2,
+                    constraints = androidx.compose.ui.unit.Constraints(maxWidth = px),
+                )
+                if (!r.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(r, text)) { fit = size; break }
+                size -= 0.5f
+            }
+            shared = minOf(shared, fit ?: return@remember null)
+        }
+        shared
     }
 }
 
@@ -168,9 +284,19 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                 }
             }
         }
+        if (!counting) {
+            // SONS-56: the last note or hit played comes off, the take going on. Always there while it
+            // records (greyed until something is played): nothing moves under the finger.
+            IconButton(
+                onClick = actions.undoLast, enabled = ui.canUndoLast,
+                modifier = Modifier.size(48.dp).testTag("record_undo_last"),
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler la dernière note jouée"))
+            }
+        }
         Button(
             onClick = actions.record,
-            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.White),
+            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
             contentPadding = ButtonDefaults.TextButtonContentPadding,
             modifier = Modifier.heightIn(min = 48.dp).testTag("record_stop"),
         ) {
@@ -188,11 +314,13 @@ private fun Counter(counter: () -> String?) {
 }
 
 @Composable
-private fun RecDot() {
-    val pulse by rememberInfiniteTransition(label = "rec").animateFloat(
-        0.35f, 1f, infiniteRepeatable(tween(500), RepeatMode.Reverse), label = "rec-dot",
+internal fun RecDot() {
+    // Tour 10, ANIM-1: the blink steps on the shared grid of what moves (an infinite transition asked for every frame).
+    val ms = com.pocketstudio.ui.rememberMovingMillis()
+    Box(
+        Modifier.size(16.dp).graphicsLayer { alpha = com.pocketstudio.ui.movingBreath(ms.value, 500, 0.35f, 1f) }
+            .clip(CircleShape).background(Neon.Red),
     )
-    Box(Modifier.size(16.dp).alpha(pulse).clip(CircleShape).background(Neon.Red))
 }
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
@@ -204,9 +332,18 @@ private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modi
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(take.summary(), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("take_summary"))
+        // Tour 11, mo17 (« ✓ Remettre en rythme » smaller than on the card above; Opnieuw, Weghalen under Houden): the
+        // three words share one size, the same on every card (the longest of each place's words decides, ✓ included).
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val labels = MaterialTheme.typography.labelLarge
+        val unit = (maxWidth - 16.dp) / 3.3f
+        val words = sharedWholeWordsSize(listOf(tr("Garder") to labels, tr("Refaire") to labels, tr("Enlever") to labels), unit - BUTTON_TEXT_ROOM, labels.fontSize.value * 0.72f)
+        val inTimeWords = sharedWholeWordsSize(listOf("✓ " + tr("Remettre en rythme") to labels), unit * 1.3f - BUTTON_TEXT_ROOM, labels.fontSize.value * 0.72f)
+        val size = if (words != null && inTimeWords != null) minOf(words, inTimeWords).sp else androidx.compose.ui.unit.TextUnit.Unspecified
+        val style = labels.copy(fontSize = size)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = actions.keep, contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("take_keep")) {
-                WholeWordsText(tr("Garder"), textAlign = TextAlign.Center)
+                WholeWordsText(tr("Garder"), style = style, textAlign = TextAlign.Center)
             }
             if (take.canPutInTime) {
                 val inTime = take.strength != null
@@ -219,12 +356,13 @@ private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modi
                     modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("take_in_time")
                         .semantics { if (inTime) contentDescription = tr("Remise en rythme") },
                 ) {
-                    WholeWordsText((if (inTime) "✓ " else "") + tr("Remettre en rythme"), textAlign = TextAlign.Center)
+                    WholeWordsText((if (inTime) "✓ " else "") + tr("Remettre en rythme"), style = style, textAlign = TextAlign.Center)
                 }
             }
             OutlinedButton(onClick = actions.redo, colors = ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), contentPadding = ButtonDefaults.TextButtonContentPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("take_redo")) {
-                WholeWordsText(if (take.source == TakeSource.CAPTURE) tr("Enlever") else tr("Refaire"), textAlign = TextAlign.Center)
+                WholeWordsText(if (take.source == TakeSource.CAPTURE) tr("Enlever") else tr("Refaire"), style = style, textAlign = TextAlign.Center)
             }
+        }
         }
         if (take.tuned) {
             // For pros: how far onto the sixteenths, and back as played (nothing was lost).
@@ -251,6 +389,7 @@ fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, 
     val canKeep by vm.canKeepPlayed.collectAsStateWithLifecycle()
     val mic by vm.audioRecording.collectAsStateWithLifecycle()
     val live by vm.take.collectAsStateWithLifecycle()
+    val canUndoLast by vm.takeCanUndo.collectAsStateWithLifecycle()
     val project by vm.project.collectAsStateWithLifecycle()
     val session by vm.sessionUi.collectAsStateWithLifecycle()
     // Changes once a bar at most, read only by the counter.
@@ -262,6 +401,7 @@ fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, 
         canKeepPlayed = canKeep && source != TakeSource.ACID,
         enabled = mic == null && !live.running,
         empty = empty,
+        canUndoLast = canUndoLast,
         // Hands-on audit M5: recording on the keys, where a beginner looked for the notes.
         help = if (source == TakeSource.KEYS) com.pocketstudio.app.help.ScreenHelp.RECORD_KEYS else null,
     )
@@ -273,5 +413,5 @@ fun recordBarActions(
     melody: Boolean = false,
 ) = RecordBarActions(
     record = { if (melody) vm.recordMelodyTake() else vm.recordTake(source) }, keep = vm::keepNoteTake, inTime = vm::takeInTime, asPlayed = vm::takeAsPlayed,
-    redo = vm::redoTake, keepPlayed = { vm.keepPlayed(source) },
+    redo = vm::redoTake, keepPlayed = { vm.keepPlayed(source) }, undoLast = vm::undoLastTakeGesture,
 )

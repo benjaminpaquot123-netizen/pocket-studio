@@ -48,7 +48,6 @@
   "Ça finit à la mesure…": "It ends on the bar…",
   "Ta prise : 1 mesure": "Your take: 1 bar",
   "Ta prise : %d mesures": "Your take: %d bars",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "Where should it go? It loops at the project tempo.",
   "Sur le pad vide %s": "On empty pad %s",
   "Aucun pad vide": "No empty pad",
   "Dans une brique du Live": "In a Live block",
@@ -72,6 +71,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "This page needs “hit” pads: pick a pack or another page.",
   "Écoute le rythme, puis refais-le sur les pads.": "Listen to the rhythm, then play it back on the pads.",
   "Écoute bien… regarde les pads qui s'allument.": "Listen closely… watch the pads light up.",
+  "Les pads du défi arrivent…": "The challenge pads are on their way…",
   "À toi ! Joue-le sur les pads.": "Your turn! Play it on the pads.",
   "À toi ! %1$d sur %2$d": "Your turn! %1$d of %2$d",
   "À moi !": "My turn!",
@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Ready (files: %d). A copy is also in Music › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Ready (files: %d). Choose the app to send them with.",
   "Partager les pistes": "Share the tracks",
-  "À taper : %s": "Tap: %s"
+  "À taper : %s": "Tap: %s",
+  "À revoir : %s": "Go over: %s",
+  "coup %1$d (%2$s)": "hit %1$d (%2$s)",
+  "à taper maintenant": "tap it now",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ plays the project's music and the lit pads. Touch a pad to start it.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: starts the project's music and the lit pads, in time. ■ stops everything."
 }

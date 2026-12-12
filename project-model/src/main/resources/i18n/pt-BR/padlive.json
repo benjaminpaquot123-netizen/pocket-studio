@@ -48,7 +48,6 @@
   "Ça finit à la mesure…": "Termina no compasso…",
   "Ta prise : 1 mesure": "Sua gravação: 1 compasso",
   "Ta prise : %d mesures": "Sua gravação: %d compassos",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "Onde colocar? Ela toca em loop no tempo do projeto.",
   "Sur le pad vide %s": "No pad vazio %s",
   "Aucun pad vide": "Nenhum pad vazio",
   "Dans une brique du Live": "Num bloco do Live",
@@ -72,6 +71,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "Esta página precisa de pads “toque”: escolha um pack ou outra página.",
   "Écoute le rythme, puis refais-le sur les pads.": "Ouça o ritmo e depois repita nos pads.",
   "Écoute bien… regarde les pads qui s'allument.": "Ouça bem… veja os pads que acendem.",
+  "Les pads du défi arrivent…": "Os pads do desafio estão chegando…",
   "À toi ! Joue-le sur les pads.": "Sua vez! Toque nos pads.",
   "À toi ! %1$d sur %2$d": "Sua vez! %1$d de %2$d",
   "À moi !": "Minha vez!",
@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Pronto (arquivos: %d). Uma cópia também está em Música › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Pronto (arquivos: %d). Escolha o app para enviá-los.",
   "Partager les pistes": "Compartilhar as faixas",
-  "À taper : %s": "Toque: %s"
+  "À taper : %s": "Toque: %s",
+  "À revoir : %s": "Para rever: %s",
+  "coup %1$d (%2$s)": "batida %1$d (%2$s)",
+  "à taper maintenant": "toque agora",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ toca a música do projeto e os pads acesos. Toque em um pad para iniciá-lo.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: inicia a música do projeto e os pads acesos, no ritmo. ■ para tudo."
 }

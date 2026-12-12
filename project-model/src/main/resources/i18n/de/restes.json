@@ -18,6 +18,7 @@
   "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Im Live nimmt REC alles auf, was du spielst (Felder, Pads, Effekte, Noten). Beim Stoppen wird deine Aufnahme zu deinem Song: eine neue Version oder dahinter angehängt. „Abbrechen“ nimmt sie auf einmal zurück; der alte Song bleibt unter „Versionen“.",
   "dès %s": "ab %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Harte Schläge: ein anderer Sound. Der Sound des Pads behält die leisen Schläge.",
+  "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad ans Tempo angepasst: seine Schichten spielen nicht. Setz ihn auf seine Geschwindigkeit zurück, um sie zu hören.",
   "format audio illisible": "Audioformat nicht lesbar",
   "Pages et packs": "Seiten und Pakete",
   "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache).": "Halte den Finger auf einem Effekt: Er wirkt, solange du drückst, danach ist alles wie vorher. Filter und Roll: Schiebe den Finger nach oben, um den Klang oder das Tempo der Schläge einzustellen. Mit „Mehr“: Build-up (ein Rauschen, das steigt), Drop (die Musik bremst), Stottern (der Klang wird zerhackt).",
@@ -52,7 +53,17 @@
   "Avec les envois, chaque piste garde sa réverbe et son écho. Sans, ils sont dans des fichiers à part : tu les règles toi-même dans l'autre logiciel.": "Mit den Sends behält jede Spur ihren Hall und ihr Echo. Ohne sind sie in eigenen Dateien: Du stellst sie selbst in der anderen Software ein.",
   "D'autres sons pour le même pad, selon la force du coup : les coups doux gardent le son du pad, les coups forts en jouent un autre. La batterie sonne plus vivante.": "Weitere Sounds für dasselbe Pad, je nach Anschlagstärke: Leise Schläge behalten den Sound des Pads, harte spielen einen anderen. Die Drums klingen lebendiger.",
   "%1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "%1$s LUFS statt %2$s: Lauter würde der Klang zerdrückt.",
+  "Drop : %1$s LUFS au lieu de %2$s : plus fort, le son s'écraserait.": "Drop: %1$s LUFS statt %2$s: Lauter würde der Klang zerdrückt.",
   "Le master s'arrête avant d'écraser les coups : le morceau garde son punch, un peu moins fort que la cible.": "Der Master hört auf, bevor er die Schläge zerdrückt: Der Song behält seinen Punch, etwas leiser als das Ziel.",
   "Gros pads": "Große Pads",
-  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekte aus der Sicherung des Handys wiederhergestellt: %d. Ihre Sounds waren nicht dabei: Wähle sie auf den Pads und Spuren neu aus."
+  "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.": "Projekte aus der Sicherung des Handys wiederhergestellt: %d. Ihre Sounds waren nicht dabei: Wähle sie auf den Pads und Spuren neu aus.",
+  "Sans style": "Ohne Stil",
+  "Style du morceau vide : %s ▾": "Stil des leeren Songs: %s ▾",
+  "Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes.": "Alle Teile, ohne die langen Wiederholungen: ein Titel von etwa 3 Minuten.",
+  "1 passage": "1 Durchgang",
+  "%d passages": "%d Durchgänge",
+  "1 partie différente": "1 verschiedener Teil",
+  "%d parties différentes": "%d verschiedene Teile",
+  "« Partager » renomme « %s » en « %s ».": "„Teilen“ benennt „%s“ in „%s“ um.",
+  "Fermer le panneau": "Bereich schließen"
 }

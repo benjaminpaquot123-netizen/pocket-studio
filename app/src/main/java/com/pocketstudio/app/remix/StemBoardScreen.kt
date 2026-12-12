@@ -129,6 +129,9 @@ object NoStemBoardActions : StemBoardActions {
 /** Index of the voice among the stems, which « Découper la voix en phrases » cuts. */
 val VOCALS_STEM: Int = Demucs.STEMS.indexOf("vocals")
 
+/** The board's least height standing up: the ruler and four curves of 56 dp, with the card around them (SONS-06). */
+private val BOARD_MIN_HEIGHT = 300.dp
+
 /** How many pads « Découper la voix en phrases » fills at most. */
 const val CHOP_MAX = 8
 
@@ -194,10 +197,15 @@ fun StemBoard(
                     }
                 }
             } else {
+                // F53-B, SONS-06: a chosen stretch fills the bar with actions; they scroll under the board
+                // instead of squeezing the four curves under a readable height.
+                val actionsMax = (maxHeight - BOARD_MIN_HEIGHT - 64.dp).coerceAtLeast(96.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     BoardHeader(ui, state, grid, onClose)
                     board(Modifier.weight(1f))
-                    BoardActionsBar(ui, state, actions, work)
+                    Column(Modifier.heightIn(max = actionsMax).verticalScroll(rememberScrollState())) {
+                        BoardActionsBar(ui, state, actions, work)
+                    }
                 }
             }
         }
@@ -637,6 +645,10 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 val padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                 OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = Modifier.testTag("board_to_pad")) { Text("→ Pad") }
+                // REV-196 (L23): « → Pad » takes the first free pad; this one lets the user choose it.
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad(ask = true)) }, contentPadding = padding, modifier = Modifier.testTag("board_to_pad_pick")) {
+                    Text("→ " + tr("Choisir le pad"))
+                }
                 OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = Modifier.testTag("board_to_instrument")) {
                     Text("→ " + tr("Instrument"))
                 }
@@ -662,7 +674,7 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
         message?.let { said ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("board_message"))
-                TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text("OK") }
+                TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text(tr("OK")) }
             }
         }
     }

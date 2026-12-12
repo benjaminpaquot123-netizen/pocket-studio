@@ -143,7 +143,14 @@ class HelpLabelsTest {
         }
         val words = { id: String -> compose.onAllNodesWithTag("help_label_$id", useUnmergedTree = true).fetchSemanticsNodes().first()
             .config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text } }
-        assertTrue("the undo arrow: ${words("top_undo")}", words("top_undo") == com.pocketstudio.model.i18n.tr("Annuler (défaire)"))
+        // Report 0.22.1: with no room for ↷ up here, ↶ stays only at the thumb, where its words are written under it.
+        if (compose.onAllNodesWithTag("help_label_top_undo", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) {
+            assertTrue("the undo arrow: ${words("top_undo")}", words("top_undo") == com.pocketstudio.model.i18n.tr("Annuler (défaire)"))
+        } else {
+            val thumb = compose.onAllNodesWithTag("thumb_undo").fetchSemanticsNodes().firstOrNull()
+                ?.config?.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
+            assertTrue("the undo arrow at the thumb: $thumb", thumb == com.pocketstudio.model.i18n.tr("Annuler (défaire)"))
+        }
         assertTrue("the play button: ${words("top_play")}", words("top_play") == com.pocketstudio.model.i18n.tr("Jouer cette partie"))
     }
 }

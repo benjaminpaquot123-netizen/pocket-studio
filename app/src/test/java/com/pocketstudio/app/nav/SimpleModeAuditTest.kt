@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
@@ -47,7 +48,7 @@ class SimpleModeAuditTest {
     @Test
     fun theVoiceHasItsWayIn() {
         h.start(simple = true)
-        tap("top_more")
+        tap(compose.oneMore())
         tap("plus_voice")
         compose.onNodeWithTag("simple_audio_title").assertTextContains("Ma voix")
         compose.onNodeWithTag("audio_tracks").assertExists()
@@ -58,7 +59,7 @@ class SimpleModeAuditTest {
         tap("remix_back")
         compose.onNodeWithTag("tab_simple_Morceau").assertIsSelected()
         // And the Remix still opens alone.
-        tap("top_more")
+        tap(compose.oneMore())
         tap("plus_remix")
         compose.onNodeWithTag("remix_start").assertExists()
         compose.onNodeWithTag("simple_audio_title").assertTextContains("Remix")
@@ -168,7 +169,7 @@ class SimpleModeAuditTest {
             }
         }
         org.robolectric.Shadows.shadowOf(h.app).denyPermissions(android.Manifest.permission.RECORD_AUDIO)
-        tap("top_more")
+        tap(compose.oneMore())
         tap("plus_voice")
         val id = h.vm.project.value.audioTracks.first().id
         compose.onNodeWithTag("audio_punch_$id").performScrollTo().performClick()
@@ -183,7 +184,7 @@ class SimpleModeAuditTest {
         // A phone with room for a separation (Robolectric's default reads as too small).
         val am = h.app.getSystemService(android.app.ActivityManager::class.java)
         org.robolectric.Shadows.shadowOf(am).setMemoryInfo(android.app.ActivityManager.MemoryInfo().apply { totalMem = 8L shl 30; availMem = 4L shl 30 })
-        tap("top_more")
+        tap(compose.oneMore())
         tap("plus_remix")
         compose.onNodeWithTag("remix_download_thumb").performClick()  // Tour 6, A10: the one download button left, under the thumb
         compose.waitForIdle()

@@ -34,11 +34,11 @@ ps::AudioHost& host() {
 
 extern "C" {
 
-JNIEXPORT jboolean JNICALL Java_com_pocketstudio_engine_NativeEngine_start(JNIEnv*, jobject) {
+JNIEXPORT jboolean JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeStart(JNIEnv*, jobject) {
     return host().start() ? JNI_TRUE : JNI_FALSE;
 }
 
-JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_stop(JNIEnv*, jobject) {
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeStop(JNIEnv*, jobject) {
     host().stop();
 }
 
@@ -854,6 +854,12 @@ JNIEXPORT jlong JNICALL Java_com_pocketstudio_engine_NativeEngine_exportCreate(J
     return reinterpret_cast<jlong>(new ps::OfflineRenderer(48000));
 }
 
+// REV-128: a preview's private engine (a sound, a pack, a short render heard before use) holds a
+// small pool of long effects (OfflineRenderer::Kind::Preview), chosen here, at its creation.
+JNIEXPORT jlong JNICALL Java_com_pocketstudio_engine_NativeEngine_exportCreatePreview(JNIEnv*, jobject) {
+    return reinterpret_cast<jlong>(new ps::OfflineRenderer(48000, ps::OfflineRenderer::Kind::Preview));
+}
+
 JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_exportPost(JNIEnv*, jobject, jlong handle, jint type,
                                                                           jfloat value, jint a, jint b) {
     renderer(handle)->post({static_cast<ps::CommandType>(type), value, a, b});
@@ -1024,6 +1030,43 @@ JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_healthMeters(JN
     if (n > 0) env->SetFloatArrayRegion(out, 0, n, values);
 }
 
+// The bentest robot's probes (lot sondes; read at most 4 times a second, by the robot only): fills
+// `out` with the six cumulative time-share bins (CallbackLoad::bin), then, taken since the last
+// call, the worst block, its thread CPU share (-1: not measured), the smallest and the largest
+// numFrames (0: no callback). Atomics only.
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_callbackProbes(JNIEnv* env, jobject, jdoubleArray out) {
+    auto& e = host().engine();
+    const auto p = e.takeProbe();
+    jdouble values[ps::CallbackLoad::kBins + 4];
+    for (int i = 0; i < ps::CallbackLoad::kBins; ++i) values[i] = static_cast<jdouble>(e.loadBin(i));
+    values[ps::CallbackLoad::kBins] = p.worstBlock;
+    values[ps::CallbackLoad::kBins + 1] = p.worstCpu;
+    values[ps::CallbackLoad::kBins + 2] = p.minFrames;
+    values[ps::CallbackLoad::kBins + 3] = p.maxFrames;
+    const int n = std::min(static_cast<int>(sizeof(values) / sizeof(values[0])), static_cast<int>(env->GetArrayLength(out)));
+    if (n > 0) env->SetDoubleArrayRegion(out, 0, n, values);
+}
+
+// Turns the thread CPU time of each callback on or off (the bentest robot's probe only).
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_setCpuProbe(JNIEnv*, jobject, jboolean on) {
+    host().engine().setCpuProbe(on == JNI_TRUE);
+}
+
+// Turns the kick meter on or off (lane 0 alone, over each hit; the bentest "Moteur seul" only).
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_setKickMeter(JNIEnv*, jobject, jboolean on) {
+    host().engine().setKickMeter(on == JNI_TRUE);
+}
+
+// Fills `out` (3 doubles) with the kick's peak since the last call (linear, then zeroed), and the
+// cumulative sum of squares and frame count over its hits. Atomics only.
+JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_kickMeter(JNIEnv* env, jobject, jdoubleArray out) {
+    auto& e = host().engine();
+    const auto m = e.kickMeter();
+    jdouble values[3] = {static_cast<jdouble>(e.takeKickPeak()), m.sumSquares, static_cast<jdouble>(m.frames)};
+    const int n = std::min(3, static_cast<int>(env->GetArrayLength(out)));
+    if (n > 0) env->SetDoubleArrayRegion(out, 0, n, values);
+}
+
 // Fills `out` (16 ints) with how many times each drum lane has fired, for pad lights.
 JNIEXPORT void JNICALL Java_com_pocketstudio_engine_NativeEngine_laneTriggers(JNIEnv* env, jobject, jintArray out) {
     jint values[ps::Engine::kLanes];
@@ -1051,6 +1094,9 @@ JNIEXPORT jdoubleArray JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeS
         static_cast<double>(h.engine().takePeak()),
         h.engine().hasNonFinite() ? 1.0 : 0.0,
         static_cast<double>(info.restarts),
+        static_cast<double>(info.startBufferSize),
+        static_cast<double>(info.maxBufferSize),
+        static_cast<double>(info.deviceId),
     };
     const jsize count = sizeof(values) / sizeof(values[0]);
     jdoubleArray array = env->NewDoubleArray(count);

@@ -54,8 +54,22 @@ fun versionRows(p: Project, now: Long = System.currentTimeMillis()): List<Versio
     val time = versionTime(v.at, now)
     VersionRow(
         if (v.kind == SongVersion.RESTORE) tr("Mise de côté à %s", time) else tr("Avant la prise de %s", time),
-        com.pocketstudio.model.i18n.trCount(v.song.size, "1 partie", "%d parties") + " · " + com.pocketstudio.model.i18n.trCount(v.bars(p), "1 mes.", "%d mes."),
+        versionSizeWords(v.song, v.bars(p)),
     )
+}
+
+/**
+ * A song's size on « Versions du morceau »: its parts, then its bars (« 3 parties · 12 mes. »). SEA-12: counted
+ * as the share sheet counts them (CS-8): « 19 passages · 9 parties différentes » when parts come back, so every
+ * screen gives the same number of parts (the same words as the timeline's songCountWords, MORCEAU-7).
+ */
+internal fun versionSizeWords(song: List<com.pocketstudio.model.SongPart>, bars: Int): String {
+    val parts = song.map { it.scene }.distinct().size
+    val count = if (song.size > parts) {
+        com.pocketstudio.model.i18n.trCount(song.size, "1 passage", "%d passages") + " · " +
+            com.pocketstudio.model.i18n.trCount(parts, "1 partie différente", "%d parties différentes")
+    } else com.pocketstudio.model.i18n.trCount(parts, "1 partie", "%d parties")
+    return count + " · " + com.pocketstudio.model.i18n.trCount(bars, "1 mes.", "%d mes.")
 }
 
 class SongVersionsActions(
@@ -99,26 +113,57 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
         ) {
             Column(Modifier.weight(1f)) {
                 Text(tr("Le morceau en cours"), style = MaterialTheme.typography.titleSmall)
-                Text(com.pocketstudio.model.i18n.trCount(p.song.size, "1 partie", "%d parties") + " · " + com.pocketstudio.model.i18n.trCount(p.songBars, "1 mes.", "%d mes."), style = MonoStyle, color = Neon.TextSecondary)
+                Text(versionSizeWords(p.song, p.songBars), style = MonoStyle, color = Neon.TextSecondary)
             }
         }
         if (rows.isEmpty()) {
             Text(tr("Pas encore d'autre version : la prochaine prise Live gardera celle-ci."), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("versions_empty"))
         }
         rows.forEachIndexed { i, row ->
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
-                    .testTag("version_$i"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            // Tour 10, A4-L4 (a version on 4 to 12 lines in a 49 dp column at 130 %): « Ramener » and × beside the
+            // version while its title and detail take 3 lines at most there, else under it.
+            androidx.compose.foundation.layout.BoxWithConstraints(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.SurfaceHigh).testTag("version_$i"),
             ) {
-                Column(Modifier.weight(1f)) {
-                    Text(row.title, style = MaterialTheme.typography.titleSmall)
-                    Text(row.detail, style = MonoStyle, color = Neon.TextSecondary)
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val title = MaterialTheme.typography.titleSmall
+                val button = MaterialTheme.typography.labelLarge
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                val ramener = tr("Ramener")
+                val side = with(density) {
+                    val room = (maxWidth - 16.dp - 12.dp - 48.dp - 48.dp).toPx() - measurer.measure(ramener, button).size.width
+                    room > 0 && run {
+                        val c = androidx.compose.ui.unit.Constraints(maxWidth = room.toInt())
+                        val lines = measurer.measure(row.title, title, constraints = c).lineCount + measurer.measure(row.detail, MonoStyle, constraints = c).lineCount
+                        lines <= 3
+                    }
                 }
-                OutlinedButton(onClick = { actions.restore(i) }, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.Cyan), modifier = Modifier.heightIn(min = 48.dp).testTag("version_restore_$i")) { Text(tr("Ramener")) }
-                IconButton(onClick = { actions.drop(i) }, modifier = Modifier.testTag("version_drop_$i")) {
-                    Icon(Icons.Filled.Close, contentDescription = tr("Oublier cette version"))
+                val texts = @Composable { m: Modifier ->
+                    Column(m) {
+                        Text(row.title, style = title)
+                        Text(row.detail, style = MonoStyle, color = Neon.TextSecondary)
+                    }
+                }
+                val buttons = @Composable {
+                    OutlinedButton(onClick = { actions.restore(i) }, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.Cyan), modifier = Modifier.heightIn(min = 48.dp).testTag("version_restore_$i")) { Text(ramener, maxLines = 1) }
+                    IconButton(onClick = { actions.drop(i) }, modifier = Modifier.testTag("version_drop_$i")) {
+                        Icon(Icons.Filled.Close, contentDescription = tr("Oublier cette version"))
+                    }
+                }
+                if (side) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        texts(Modifier.weight(1f))
+                        buttons()
+                    }
+                } else {
+                    Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 4.dp)) {
+                        texts(Modifier.fillMaxWidth().padding(end = 8.dp))
+                        Row(Modifier.align(Alignment.End), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { buttons() }
+                    }
                 }
             }
         }

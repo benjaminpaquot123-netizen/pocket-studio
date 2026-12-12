@@ -84,11 +84,20 @@ object MyExports {
             buildList {
                 while (c.moveToNext()) {
                     val id = c.getLong(0)
-                    add(MyExport(c.getString(1) ?: "", android.content.ContentUris.withAppendedId(collection, id), c.getLong(2), c.getLong(3), c.getString(4), kind))
+                    val uri = android.content.ContentUris.withAppendedId(collection, id)
+                    add(MyExport(c.getString(1) ?: "", uri, bytesOf(context, uri, c.getLong(2)), c.getLong(3), c.getString(4), kind))
                 }
             }
         }.orEmpty()
     }.getOrDefault(emptyList())
+
+    /**
+     * Tour 12, P-g14: the file's own size. Android's index can hold no SIZE yet for a file the app just wrote
+     * (a 69 MB WAV read « 1 Ko »): the file itself is measured, the index's value kept when it cannot be opened.
+     */
+    private fun bytesOf(context: Context, uri: Uri, indexed: Long): Long =
+        runCatching { context.contentResolver.openFileDescriptor(uri, "r")?.use { it.statSize } }.getOrNull()
+            ?.takeIf { it > 0 } ?: indexed
 
     /** « 5 nov. 2026 10:02 · 1,2 Mo ». */
     fun detail(e: MyExport): String {
@@ -100,13 +109,19 @@ object MyExports {
         return "$date · $size"
     }
 
-    /** Sends [e] again through Android's share menu; false when it could not open. */
+    /**
+     * Sends [e] again through Android's share menu; false when it could not open. Lot F30, DIALOG-26: the file goes with
+     * its own name (the send's title and its clip's label), never the phone's index number at the end of its address
+     * (« · 2 »); the menu says « le fichier », a .mid or a .zip being no song to listen to.
+     */
     fun share(context: Context, e: MyExport): Boolean = runCatching {
         val send = Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, e.uri).apply {
             type = e.mime ?: when (e.kind) { MyExport.Kind.Sound -> "audio/*"; MyExport.Kind.Video -> "video/mp4"; MyExport.Kind.Project -> "application/zip" }
+            putExtra(Intent.EXTRA_TITLE, e.name)
+            clipData = android.content.ClipData(e.name, arrayOf(type ?: "*/*"), android.content.ClipData.Item(e.uri))
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, chooserTitle(tr("Partager le morceau"), listOf(e.name))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(Intent.createChooser(send, chooserTitle(tr("Partager le fichier"), listOf(e.name))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }.isSuccess
 
     /** Where these files are on the device, for the list's first line and its « ? ». */
@@ -124,15 +139,18 @@ fun MyExportsButton(tag: String, modifier: Modifier = Modifier, /** Its name alo
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         com.pocketstudio.ui.LinkRow(
             tr("Mes fichiers"), onClick = { open = true }, modifier = Modifier.weight(1f).testTag(tag), icon = Icons.Filled.Folder,
-            subtitle = if (compact) null else tr("Retrouver et renvoyer : M4A, WAV, vidéo, .zip"),
+            subtitle = if (compact) null else tr("Retrouver et partager : M4A, WAV, vidéo, .zip"),
         )
         // Round 3 integration: where these files are, in its « ? ».
         com.pocketstudio.ui.HelpDot(
-            com.pocketstudio.ui.Help(tr("Mes fichiers"), tr("Retrouver et renvoyer : M4A, WAV, vidéo, .zip") + "\n" + MyExports.where()), about = listOf(tag),
+            com.pocketstudio.ui.Help(tr("Mes fichiers"), tr("Retrouver et partager : M4A, WAV, vidéo, .zip") + "\n" + MyExports.where()), about = listOf(tag),
         )
     }
     if (open) MyExportsDialog { open = false }
 }
+
+/** How often an open « Mes fichiers » reads the list again (F09, SEA-65). */
+internal const val MY_FILES_REREAD_MS = 2_000L
 
 /**
  * The list of [MyExports], each with « Renvoyer ». [shown]: the files to show (previews and captures); null: [read] from
@@ -149,7 +167,15 @@ fun MyExportsDialog(
     // Lot coquille3 (control seat Cq3, portal of batch 8): the list read off the main thread is written on the main thread.
     // Where the effect resumes on the reading thread (seen in the tests' clock), a write from there never reached the
     // screen: « Chargement de la liste… » for good.
-    LaunchedEffect(Unit) { if (shown == null) { val read = read(context); withContext(Dispatchers.Main) { items = read } } }
+    // F09, SEA-65 (seat tour-5 C d #83): a file exported just before may not be indexed yet when the window opens: the
+    // list is read again every [MY_FILES_REREAD_MS] while it stays open (« Rien ici » never stays once the file is there).
+    LaunchedEffect(Unit) {
+        if (shown == null) while (true) {
+            val read = read(context)
+            withContext(Dispatchers.Main) { if (read != items) items = read }
+            kotlinx.coroutines.delay(MY_FILES_REREAD_MS)
+        }
+    }
     ScaledAlertDialog(
         onDismissRequest = close,
         title = { Text(tr("Mes fichiers")) },
@@ -188,6 +214,7 @@ internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
     val measurer = rememberTextMeasurer()
     val style = MaterialTheme.typography.bodyMedium
     val nameRoom = remember(measurer, style) { measurer.measure("0".repeat(16), style, softWrap = false, maxLines = 1).size.width }
+    val marks = remember(list) { versionMarks(list) }
     LazyColumn(Modifier.heightIn(max = 360.dp)) {
         items(list, key = { it.uri.toString() }) { e ->
             FileRow(
@@ -195,16 +222,38 @@ internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
                 name = {
                     Column {
                         FileName(e.name, style = style)
-                        val kind = when (e.kind) { MyExport.Kind.Sound -> null; MyExport.Kind.Video -> tr("vidéo"); MyExport.Kind.Project -> tr("projet") }
-                        Text(listOfNotNull(kind, MyExports.detail(e)).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                        val kind = when (e.kind) { MyExport.Kind.Sound -> null; MyExport.Kind.Video -> tr("vidéo"); MyExport.Kind.Project -> tr("morceau") }
+                        val version = when (marks[e.uri]) { VersionMark.Latest -> tr("dernière version"); VersionMark.Older -> tr("version d'avant"); null -> null }
+                        Text(listOfNotNull(kind, version, MyExports.detail(e)).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
                             color = Neon.TextSecondary, modifier = Modifier.testTag("my_export_detail"))
                     }
                 },
-                send = { TextButton(onClick = { send(e) }, modifier = Modifier.heightIn(min = 48.dp).testTag("my_export_send")) { Text(tr("Renvoyer")) } },
+                send = { TextButton(onClick = { send(e) }, modifier = Modifier.heightIn(min = 48.dp).testTag("my_export_send")) { Text(tr("Partager")) } },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag("my_export"),
             )
         }
     }
+}
+
+/** Lot F30, SEA-57: where a song was sent more than once, its newest file and the ones made before. */
+internal enum class VersionMark { Latest, Older }
+
+/**
+ * Lot F30, SEA-57 (« aucune marque de version »): the files of one song in one format (the same name once its export time
+ * « -20261108-103000 » and Android's « (1) » are set aside, the same extension) are its versions: the newest is
+ * « dernière version », the others « version d'avant » (made before a change). A file alone has no mark.
+ */
+internal fun versionMarks(list: List<MyExport>): Map<Uri, VersionMark> =
+    list.groupBy { versionKey(it.name) }.values.filter { it.size > 1 }.flatMap { same ->
+        val newest = same.maxBy { it.addedSeconds }
+        same.map { it.uri to if (it === newest) VersionMark.Latest else VersionMark.Older }
+    }.toMap()
+
+private fun versionKey(name: String): String {
+    val dot = name.lastIndexOf('.')
+    val (stem, ext) = if (dot > 0) name.substring(0, dot) to name.substring(dot + 1) else name to ""
+    val song = stem.replace(Regex("\\s*\\(\\d+\\)$"), "").replace(Regex("-\\d{8}-\\d{6}$"), "").trim()
+    return song.lowercase() + "." + ext.lowercase()
 }
 
 /** [name] beside [send] (centred) when [nameRoom] pixels are left to it, else above it, [send] at the end. */

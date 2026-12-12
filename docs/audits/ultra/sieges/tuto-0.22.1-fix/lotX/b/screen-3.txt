@@ -1,0 +1,17 @@
+Écran 3 (900x1509)
+texte « أتعلّم » @ 770,48
+icône ← @ 840,48
+texte « تصنع المقطوعة كلها بنفسك، خطوة بخطوة: أنا أشرح وأتحقق. » @ 615,120
+texte « اختر أسلوبك » @ 819,177
+bouton « Techno 132 BPM » → @ 450,265
+bouton « Detroit techno 126 BPM » → @ 450,379
+bouton « Acid techno 138 BPM » → @ 450,493
+bouton « Hard techno 150 BPM » → @ 450,607
+bouton « Techno صناعي 136 BPM » → @ 450,724
+bouton « Techno ريترو 128 BPM » → @ 450,844
+bouton « Acidcore 185 BPM » → @ 450,961
+bouton « Trance 138 BPM » → @ 450,1075
+bouton « House 122 BPM » → @ 450,1189
+bouton « Deep house 120 BPM » → @ 450,1303
+bouton « Tech house 126 BPM » → @ 450,1417
+bouton « Acid house 130 BPM » → [coupé] @ 450,1488

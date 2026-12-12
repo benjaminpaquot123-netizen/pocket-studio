@@ -1,0 +1,23 @@
+{
+ "Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut.": "この曲をどう表示する？上のバッジでいつでも変えられます。",
+ "Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi.": "曲は変わりません。変わるのは画面と言葉だけ。選んだモードを覚えます。",
+ "Un morceau envoyé depuis un autre téléphone.": "別のスマホから送られた曲。",
+ "Le morceau garde son nom « %s ».": "曲の名前は「%s」のままです。",
+ "Renommer aussi le morceau": "曲名も変更",
+ "Aucun morceau pour l'instant : commence le premier.": "まだ曲がありません。最初の曲を始めよう。",
+ "Dans quel morceau ?": "どの曲に？",
+ "Un nouveau morceau avec la chanson et ses pistes prêtes.": "取り込んだ曲とそのパートを用意した新しい曲。",
+ "Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.": "曲のテンポとキー（%s）で、パートを用意した新しい曲。",
+ "Dans un nouveau morceau": "新しい曲に",
+ "Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages.": "空の曲。取り込んだ曲はリミックスで待っているので、好きな部分を取り出せます。",
+ "Dans un morceau existant": "既存の曲に",
+ "Aucun morceau pour l'instant.": "まだ曲がありません。",
+ "morceau ouvert": "開いている曲",
+ "Où la mettre ? Elle tourne en boucle au tempo du morceau.": "どこに置く？ 曲のテンポでループします。",
+ "Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).": "あなたの曲のテンポが取り込んだ曲のテンポから離れすぎていて合わせられません（半分〜2倍まで）。",
+ "Rien à partager : chaque piste est vide ou coupée dans le mixeur.": "シェアするものがありません。どのトラックも空か、ミキサーでミュートされています。",
+ "Impossible de préparer le fichier à partager.": "シェアするファイルを準備できませんでした。",
+ "Le partage MIDI a échoué : %s": "MIDI のシェアに失敗：%s",
+ "« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.": "「曲を作る」で曲ができます。それぞれの音はパッドに、ビートはグリッドに入っています。",
+ "le partage": "シェア"
+}

@@ -1,5 +1,123 @@
 #pragma once
 
+// MOTEUR-V21 E1 (docs/lots/MOTEUR-V21.md): the output-opening policy sits first and depends on
+// nothing Android, so the host tests include this header with PS_OUTPUT_POLICY_ONLY and prove it.
+#include <cstdint>
+
+namespace ps {
+
+struct OutputOpenPolicy {
+    // Result of one open: the stream could not be opened, or it opened shared, or exclusive.
+    enum Got : int { Failed = -1, Shared = 0, Exclusive = 1 };
+    struct Outcome {
+        Got got = Failed;
+        int attempts = 0;
+        bool retryFailed = false;  // an exclusive retry failed to open: the shared stream is the fallback
+    };
+
+    // MS29-03: what each try asks. Always low latency with MMAP allowed (the fast AAudio path);
+    // exclusive first, shared only once the device refused exclusive.
+    struct Request {
+        bool exclusive = true;
+        bool lowLatency = true;
+        bool mmapAllowed = true;
+    };
+    static Request request(bool exclusive) { return Request{exclusive, true, true}; }
+    // MMAP is switched on before opening when the phone supports it and it is off.
+    static bool shouldEnableMMap(bool supported, bool enabled) { return supported && !enabled; }
+
+    // Why the output is not exclusive + low latency + MMAP, kept after the open (readable by
+    // AudioHost::outputFallbackReason, not only in the log). Order: the first that applies.
+    enum class Fallback : int {
+        None = 0,              // exclusive, low latency, MMAP when the phone has it
+        SharedAsked = 1,       // shared was asked (a latency-test config)
+        ExclusiveRefused = 2,  // the device kept handing a shared stream
+        ExclusiveRetryFailed = 3,  // an exclusive retry failed to open: shared fallback
+        LowLatencyRefused = 4,     // exclusive, but not the low-latency path
+        NoMMap = 5,                // exclusive and low latency, but MMAP not used though supported
+        OpenFailed = 6,            // no stream at all
+    };
+    static Fallback fallbackReason(bool wantExclusive, const Outcome& o, bool lowLatencyGiven, bool mmapSupported,
+                                   bool mmapUsed) {
+        if (o.got == Failed) return Fallback::OpenFailed;
+        if (!wantExclusive) return Fallback::SharedAsked;
+        if (o.got == Shared) return o.retryFailed ? Fallback::ExclusiveRetryFailed : Fallback::ExclusiveRefused;
+        if (!lowLatencyGiven) return Fallback::LowLatencyRefused;
+        if (mmapSupported && !mmapUsed) return Fallback::NoMMap;
+        return Fallback::None;
+    }
+    static const char* fallbackText(Fallback f) {
+        switch (f) {
+            case Fallback::None: return "none";
+            case Fallback::SharedAsked: return "shared asked";
+            case Fallback::ExclusiveRefused: return "device refused exclusive";
+            case Fallback::ExclusiveRetryFailed: return "exclusive retry failed to open, shared fallback";
+            case Fallback::LowLatencyRefused: return "low latency refused";
+            case Fallback::NoMMap: return "MMAP not used";
+            case Fallback::OpenFailed: return "open failed";
+        }
+        return "unknown";
+    }
+
+    // Waits before each new try when exclusive was asked and a shared stream came back: an
+    // exclusive endpoint is often still held a few ms after the previous exclusive stream closed
+    // (the latency test closes the usual output and opens its own at once).
+    static constexpr int kRetryDelaysMs[2] = {20, 50};
+    static constexpr int kRetries = 2;
+    // Underruns reported this long after a stream started are the start itself (every new
+    // stream reports some on many phones), not a buffer too small.
+    static constexpr int64_t kStartupSettleMs = 500;
+
+    // Opens the output. open(bool exclusive) -> Got; close() closes what open() returned;
+    // sleepMs(int) waits; log(const char* what, int a, int b) writes the engine log (never the
+    // audio thread: this runs where streams are opened).
+    template <typename Open, typename Close, typename Sleep, typename Log>
+    static Outcome open(bool wantExclusive, Open&& open, Close&& close, Sleep&& sleepMs, Log&& log) {
+        Outcome out;
+        out.got = open(wantExclusive);
+        out.attempts = 1;
+        if (!wantExclusive) return out;
+        for (int retry = 0; retry < kRetries && out.got == Shared; ++retry) {
+            log("output: exclusive asked, shared given; attempt, retry in ms", out.attempts, kRetryDelaysMs[retry]);
+            close();
+            sleepMs(kRetryDelaysMs[retry]);
+            out.got = open(true);
+            ++out.attempts;
+            if (out.got == Failed) {
+                // Never leave the output closed: a shared stream plays.
+                log("output: exclusive retry failed to open; attempt, fallback to shared", out.attempts, 0);
+                out.got = open(false);
+                ++out.attempts;
+                out.retryFailed = true;
+                return out;
+            }
+        }
+        if (out.got == Shared) {
+            log("output: device refused exclusive, stays shared (smallest buffer); attempts, retries", out.attempts,
+                kRetries);
+        } else if (out.got == Exclusive && out.attempts > 1) {
+            log("output: exclusive granted; attempts, retries allowed", out.attempts, kRetries);
+        }
+        return out;
+    }
+
+    // Underruns the buffer tuning may answer: newXruns seen msSinceStart after the stream started.
+    static int countableXruns(int newXruns, int64_t msSinceStart) {
+        return msSinceStart < kStartupSettleMs ? 0 : newXruns;
+    }
+
+    // Bursts of buffer for a freshly opened output: tunedBursts is what underruns taught,
+    // userBursts the user's setting. A latency test measures with the user's setting (the
+    // smallest buffer); its underruns, if any, still grow it as usual.
+    static int burstsAtOpen(int tunedBursts, int userBursts, bool latencyTest) {
+        return latencyTest ? userBursts : tunedBursts;
+    }
+};
+
+}  // namespace ps
+
+#ifndef PS_OUTPUT_POLICY_ONLY
+
 #include <oboe/Oboe.h>
 
 #include <atomic>
@@ -11,6 +129,7 @@
 #include <vector>
 
 #include "Engine.h"
+#include "OutputFade.h"
 #include "SpscFloatRing.h"
 
 namespace ps {
@@ -29,6 +148,11 @@ struct StreamInfo {
     bool running = false;
     // Times the output stream was reopened after Oboe closed it (headphones, Bluetooth, reroute).
     int restarts = 0;
+    // Lot sondes: the buffer set when the output opened and the largest seen since (grown only by
+    // the underrun tuning), and the output device's id (0: unknown) for the robot's report.
+    int startBufferSize = 0;
+    int maxBufferSize = 0;
+    int deviceId = 0;
 };
 
 // Input-stream callback: pushes microphone samples (first channel) into a lock-free ring
@@ -65,6 +189,12 @@ public:
     void retryOutput();
     bool post(const Command& command);
     StreamInfo info();
+    // MS29-03: why the output is not exclusive + low latency + MMAP (OutputOpenPolicy::Fallback),
+    // set where the output opens, readable from any thread.
+    OutputOpenPolicy::Fallback outputFallbackReason() const {
+        return static_cast<OutputOpenPolicy::Fallback>(outputFallback_.load(std::memory_order_relaxed));
+    }
+    const char* outputFallbackText() const { return OutputOpenPolicy::fallbackText(outputFallbackReason()); }
     Engine& engine() { return engine_; }
     // Output buffer in bursts: 2 = lowest latency, more = safer on busy phones. Applies at once.
     void setBufferBursts(int bursts);
@@ -105,7 +235,8 @@ public:
     void onErrorAfterClose(oboe::AudioStream* stream, oboe::Result error) override;
 
 private:
-    bool openOutputLocked(oboe::SharingMode sharing = oboe::SharingMode::Exclusive);
+    // latencyTest: the round-trip test's own output, opened with the user's buffer setting.
+    bool openOutputLocked(oboe::SharingMode sharing = oboe::SharingMode::Exclusive, bool latencyTest = false);
     bool openInputLocked();
     void closeLocked();
     void restoreOutputLocked();
@@ -122,6 +253,8 @@ private:
     // Callback count when a full queue last failed to drain (stream stopped); guarded by postLock_.
     uint64_t stalledAt_ = UINT64_MAX;
     Engine engine_;
+    // The stream's ends ramp (no pop when the sound opens or closes): apply() on the audio thread only.
+    OutputFade fade_;
     std::shared_ptr<oboe::AudioStream> output_;
     std::shared_ptr<oboe::AudioStream> input_;
     // A stream Oboe is closing after a disconnect (headphones, Bluetooth): taken out of output_ /
@@ -147,9 +280,16 @@ private:
     std::atomic<bool> testInterrupted_{false};
     bool wantRunning_ = false;
     int bufferBursts_ = 2;
+    int tunedBursts_ = 2;  // bufferBursts_ grown after underruns (BufferTuner); guarded by lock_
+    int tunedXruns_ = 0;   // xrun total already answered by the tuning; guarded by lock_
+    int64_t tunedQuietSinceMs_ = 0;  // steady-clock start of the quiet stretch (0 = not yet); guarded by lock_
+    std::atomic<int> outputFallback_{static_cast<int>(OutputOpenPolicy::Fallback::OpenFailed)};
+    int64_t outputOpenedMs_ = 0;     // steady-clock time the output was opened (start-up underruns); guarded by lock_
     int xrunBase_ = 0;
     int lastXruns_ = 0;
     int restarts_ = 0;  // guarded by lock_; see StreamInfo::restarts
+    int startBuffer_ = 0;  // guarded by lock_; see StreamInfo::startBufferSize
+    int maxBuffer_ = 0;    // guarded by lock_; see StreamInfo::maxBufferSize
     // Revival (audit 13 M3): a thread that retries the output with a growing delay once the quick
     // retries of the error callback failed. reviveWanted_ and quitting_ guarded by lock_.
     std::thread reviver_;
@@ -163,3 +303,5 @@ private:
 };
 
 }  // namespace ps
+
+#endif  // PS_OUTPUT_POLICY_ONLY

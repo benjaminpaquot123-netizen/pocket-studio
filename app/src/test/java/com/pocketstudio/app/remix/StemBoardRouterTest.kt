@@ -156,11 +156,46 @@ class StemBoardRouterTest {
         assertEquals("3:96000:24000:true", host.source!!.reads.single())
         assertEquals("« Voix 1 » est sur le pad live 1.", r.state.value.message)
         assertNull(r.state.value.busy)
-        // The next one is « Voix 2 », on the next empty pad.
-        r.send(sel(), StemDestination.Pad())
+        // The next one is « Voix 2 », on the next empty pad (SONS-08: another piece; the same one is not copied).
+        r.send(sel(start = 200_000, end = 210_000), StemDestination.Pad())
         assertEquals(1, host.live.last().third)
         assertEquals("Voix 2", host.live.last().second)
         assertTrue(host.pads.isEmpty())
+    }
+
+    /**
+     * Lot REMIX-3, SONS-08: « Quand j'envoie sur les pads un bout déjà envoyé, l'appli me prévient ou réutilise son pad
+     * au lieu de créer une copie. » The same piece twice: one live pad, and the second time it is said where it is.
+     */
+    @Test
+    fun aPieceSentTwiceToThePadsIsNotCopied() {
+        val host = Host(beat())
+        val r = router(host)
+        r.send(sel(), StemDestination.Pad())
+        r.send(sel(), StemDestination.Pad())
+        assertEquals("one live pad, not a copy", 1, host.live.size)
+        assertEquals("« Voix 1 » est déjà sur le pad live 1 : pas de copie.", r.state.value.message)
+        // Several pieces, one already there: only the new one is placed.
+        r.sendPieces(listOf(sel(), sel(start = 200_000, end = 210_000)), StemDestination.Pad())
+        assertEquals(listOf(0, 1), host.live.map { it.third })
+        // The pad emptied (or given another sound): the piece goes on a pad again.
+        host.p = host.p.copy(live = host.p.live.withAt(0, null))
+        r.send(sel(), StemDestination.Pad())
+        assertEquals(3, host.live.size)
+    }
+
+    /** REV-196 (L23): « → Choisir le pad » asks which pad even with free ones, and puts it on the pad picked. */
+    @Test
+    fun choosingThePadAsksEvenWithFreePads() {
+        val host = Host(beat())
+        val r = router(host)
+        r.send(sel(), StemDestination.Pad(ask = true))
+        assertTrue("free pads: nothing asked, the first one taken", host.live.isEmpty() && host.pads.isEmpty())
+        assertEquals(listOf(sel()), r.state.value.pick!!.sels)
+        r.pickPad(6)
+        assertEquals(6, host.pads.single().single().lane)
+        r.sendPieces(listOf(sel(), sel(start = 200_000, end = 210_000)), StemDestination.Pad(ask = true))
+        assertEquals(2, r.state.value.pick!!.sels.size)
     }
 
     @Test
@@ -214,7 +249,7 @@ class StemBoardRouterTest {
         assertEquals(2, r.state.value.pick!!.sels.size)
         r.pickPad(0)
         assertEquals(listOf(0), host.pads.last().map { it.lane })
-        assertEquals("1 bout sur le pad 1. (Batterie · 16 pads) Plus de pad libre pour le dernier bout.", r.state.value.message)
+        assertEquals("1 bout sur le pad 1. À jouer dans Sons › Batterie. Plus de pad libre pour le dernier bout.", r.state.value.message)
     }
 
     @Test
@@ -351,7 +386,7 @@ class StemBoardRouterTest {
         assertEquals(listOf(48_000, 96_000, 24_000), cuts.map { it.pcm.frames })
         // The second phrase starts 5 s into the song (30 000 × 8 frames).
         assertEquals(((3 * 1_000_000 + 240_000) * 1e-7).toFloat(), cuts[1].pcm.data[0], 1e-6f)
-        assertEquals("3 phrases sur les pads 10, 12 et 13. (Batterie · 16 pads)", r.state.value.message)
+        assertEquals("3 phrases sur les pads 10, 12 et 13. À jouer dans Sons › Batterie.", r.state.value.message)
         // The energy: mono at 6 kHz, the whole song; the beat grid in its frames (120 BPM, first beat at frame 4000).
         assertEquals("[6000, 1, 180000, 3000, 8, 500]", edits.asked.toString())
     }
@@ -367,7 +402,9 @@ class StemBoardRouterTest {
         val host = Host(beat(), Source(firstBeatFrame = 4_000))
         val r = router(host, edits)
         r.chop("song", 3, max = 8)
-        assertTrue("where the phrases are: ${r.state.value.message}", r.state.value.message!!.endsWith("(Batterie · 16 pads)"))
+        // Lot F53, SONS-57 (« Quand je découpe sur les pads 9 à 14, le message me dit où les trouver. »): the tab and its
+        // chip named as one goes there, « Sons › Batterie »; replaces this test's « (Batterie · 16 pads) » ending.
+        assertTrue("where the phrases are: ${r.state.value.message}", r.state.value.message!!.endsWith("À jouer dans Sons › Batterie."))
     }
 
     @Test
@@ -380,7 +417,7 @@ class StemBoardRouterTest {
         // The two longest, in song order, on pads 12 and 14.
         assertEquals(listOf(11, 13), host.pads.single().map { it.lane })
         assertEquals(listOf(56_000, 32_000), host.pads.single().map { it.pcm.frames })
-        assertEquals("2 phrases sur les pads 12 et 14. (Batterie · 16 pads) Plus de pad libre pour la dernière.", r.state.value.message)
+        assertEquals("2 phrases sur les pads 12 et 14. À jouer dans Sons › Batterie. Plus de pad libre pour la dernière.", r.state.value.message)
         // None found: said.
         val none = Host(beat())
         router(none, Edits()).let {

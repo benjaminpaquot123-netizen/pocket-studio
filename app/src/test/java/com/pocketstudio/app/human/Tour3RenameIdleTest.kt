@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
@@ -42,7 +43,7 @@ import java.io.File
  * rest while the window is open (frames instead): the name typed in the window, « OK », the project renamed on the list,
  * and once the window is closed the screen comes back to rest. To check on a phone too (recette: rename a project).
  */
-abstract class Tour3RenameIdleBase(private val theme: String) {
+abstract class Tour3RenameIdleBase(private val theme: String, private val slowOpeningMs: Long = 0) {
     /** PLAN-RESTE 4.5: the state inherited from the test before must be pristine (else: red, naming that test). */
     @get:Rule
     val pristine = BenchPristineRule()
@@ -79,6 +80,15 @@ abstract class Tour3RenameIdleBase(private val theme: String) {
 
     private fun shown(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
+    /** Waits for [ok]; on a timeout, fails naming every tag on screen (a red says where it stood). */
+    private fun waitOrSay(ms: Long, ok: () -> Boolean) {
+        runCatching { compose.waitUntil(ms) { ok() } }.onFailure {
+            val tags = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tagged") { n -> SemanticsProperties.TestTag in n.config })
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).map { n -> n.config[SemanticsProperties.TestTag] }
+            throw AssertionError("Tour3RenameIdleTest: waited $ms ms; tags shown: $tags", it)
+        }
+    }
+
     @Test
     fun aProjectRenamedInSimpleModeKeepsItsNewName() = renameAProject(simple = true, theme = theme)
 
@@ -94,18 +104,23 @@ abstract class Tour3RenameIdleBase(private val theme: String) {
         com.pocketstudio.model.ProjectStore(File(app.filesDir, "projects")).save(id, com.pocketstudio.model.Project(name = "Mon premier rythme").sanitized())
         com.pocketstudio.app.projects.CurrentProject.set(app, id)
         androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory::class.java.getDeclaredField("_instance").apply { isAccessible = true }.set(null, null)
+        // Lot RENAME-R: a save of the screen before still being written when the app opens (as on a phone): the project is
+        // read off the main thread after it ([ProjectOpening.prepare]), so the welcome comes once Compose already rests.
+        if (slowOpeningMs > 0) com.pocketstudio.app.rhythm.ClosingSaves.launch { kotlinx.coroutines.delay(slowOpeningMs) }
         val t0 = System.currentTimeMillis()
         scenario = ActivityScenario.launch(MainActivity::class.java)
         compose.waitForIdle()
-        println("Tour3RenameIdleTest($theme): launched in ${System.currentTimeMillis() - t0} ms, ${BenchPristine.workerCount()} workers")
+        println("Tour3RenameIdleTest($theme): launched in ${System.currentTimeMillis() - t0} ms, ${BenchPristine.workerCount()} workers, opening shown=${shown("project_opening")}")
         // The seat's way: the welcome's « Plus tard », the project's name on top, its ⋮, « Renommer », the field.
         // Banc fiable 1.2 (red twice by luck, 2026-11-08: « no project's ⋮ », still on the pads): a window of the start
         // (the welcome, the launch's choice) can come just after the first look and take the touch. As a person does, look
         // again and touch « Mes projets » again, three times at most; the screen's rest is awaited before each touch.
         for (attempt in 1..3) {
             compose.waitForIdle()
-            if (shown("welcome_later")) compose.onNodeWithTag("welcome_later").performClick()
-            compose.waitUntil(20_000) { shown("top_projects") }
+            // Tour 9 (lot flash): « Plus tard » sits below the fold, as a finger does the welcome is scrolled to it first
+            // (touched unscrolled, the touch was lost and the test went on touching « Mes projets » through the welcome,
+            // which a window of its own let it do; drawn over the studio now, the studio under it is out of reach).
+            pastTheStart()
             compose.onNodeWithTag("top_projects").performClick()
             val opened = runCatching { compose.waitUntil(7_000) { compose.onAllNodes(projectMenu).fetchSemanticsNodes().isNotEmpty() } }.isSuccess
             if (opened) break
@@ -171,6 +186,33 @@ abstract class Tour3RenameIdleBase(private val theme: String) {
         println("Tour3RenameIdleTest($theme): renamed in ${System.currentTimeMillis() - t0} ms")
     }
 
+    /**
+     * Lot RENAME-R (CI 1080, 1084): the welcome can come after a first look. The project is read off the main thread
+     * (« Ouverture du projet… », [com.pocketstudio.app.projects.ProjectGate]), which Compose's rest does not wait for.
+     * So, as a person does, look again until « Mes projets » is on top, and touch « Plus tard » whenever the welcome
+     * shows (once the opening's logo is gone, which would only take the touch to skip itself). At most 20 s, else red,
+     * saying what covers the start.
+     */
+    private fun pastTheStart() {
+        val deadline = System.currentTimeMillis() + 20_000
+        while (true) {
+            compose.waitForIdle()
+            if (shown("top_projects")) return
+            if (System.currentTimeMillis() > deadline) throw AssertionError("no « Mes projets » on top after 20 s: ${startState()}")
+            if (shown("welcome_later") && !com.pocketstudio.app.onboarding.Intro.playing) compose.onNodeWithTag("welcome_later").performScrollTo().performClick()
+            else Thread.sleep(20)
+        }
+    }
+
+    /** What covers the start (the opening's logo, the welcome, « Que veux-tu faire ? »): said when « Mes projets » never shows. */
+    private fun startState(): String {
+        val tags = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tagged") { n -> SemanticsProperties.TestTag in n.config })
+            .fetchSemanticsNodes(atLeastOneRootRequired = false).map { n -> n.config[SemanticsProperties.TestTag] }
+        return "introPlaying=${com.pocketstudio.app.onboarding.Intro.playing} guideSeen=${SettingsStore.state.value.guideSeen} " +
+            "prefsGuideSeen=${app.getSharedPreferences("settings", 0).getBoolean("guideSeen", false)} lifecycle=${scenario?.state} " +
+            "clock=${compose.mainClock.currentTime} tags=$tags"
+    }
+
     private fun node(tag: String): SemanticsNode =
         compose.onAllNodesWithTag(tag).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull() ?: error("$tag absent")
 
@@ -192,6 +234,16 @@ class Tour3RenameIdleTest : Tour3RenameIdleBase("Night")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
 class Tour3StudioRenameIdleTest : Tour3RenameIdleBase("Studio")
+
+/**
+ * Lot RENAME-R (CI 1080 and 1084, « Mes projets » never on top): the project read off the main thread after a save still
+ * being written, « Ouverture du projet… » first and the welcome only after the test's first look. In a class of its own
+ * (banc fiable 1.2).
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = HumanTester.PHONE)
+class Tour3SlowOpeningRenameIdleTest : Tour3RenameIdleBase("Night", slowOpeningMs = 6_000)
 
 /**
  * Round 3 (coordinator: seat E c, a track's « Name » field, the first typing unanswered for 5 min): the field the

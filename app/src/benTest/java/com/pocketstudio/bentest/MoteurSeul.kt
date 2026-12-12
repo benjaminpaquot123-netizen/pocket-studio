@@ -208,6 +208,9 @@ object MoteurSeul {
     fun relancerLong() { relance?.invoke() }
 
     /** « Moteur seul long » (DECISIONS 2026-12-09, the sound stop criterion): the three songs looped, 12 × 40 s each, 24 min. */
+    /** The songs played. */
+    val JOUES: List<String> = MoteurSeulMorceaux.NOMS
+
     val NOMS_LONG: List<String> = List(12) { MoteurSeulMorceaux.NOMS }.flatten()
 
     /** The button: the three songs ([long]: looped for 24 min), then the screen of lights. Main thread. */

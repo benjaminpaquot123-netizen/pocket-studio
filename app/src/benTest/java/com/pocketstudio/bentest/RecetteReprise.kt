@@ -109,6 +109,6 @@ object RecetteReprise {
         Recette.Controle("SONS-21", "F16", "Acid et MIDI", "grave", "Quand la tonalité du morceau est F ou A", "La 303 part de cette note et « Génère » donne des notes de cette tonalité.", enAttente = true),
     )
 
-    /** The 12 gênes waiting for their values (the fiche's list). */
+    /** The gênes still waiting for their values (the fiche's list, 9 since BENTEST-V33). */
     val EN_ATTENTE: List<String> = listOf("CMA-85", "CMA-92", "CMA-89", "SONS-77", "CMA-10", "SONS-29", "LP-60", "CMA-39", "SONS-21")
 }

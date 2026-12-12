@@ -19,15 +19,16 @@ Sources : `REGLES-CHEF.md`, `EN-COURS.md`, `PLAN-ROBOT.md`, `ACCELERER.md` (§ 1
 | C | Paquet 20 : COQUILLE-7, RESTES-4, MOTEUR-CHARGE-2 (les trois « fini ») | pré-vol + 1 CI | EN-COURS | attend B (choix 1A) |
 | D | TUTO-8 : 7 bloquants et graves uniques du tour 16 | 1 lot, zone tuto | `tri-tour16/TRI.md` | attend B (choix 1A) |
 | E | Robot BenStudio Test : 25 défauts D1 à D25 | 11 lots (R1, R2, R3, R4a, R4b, R5, R6a, R6b, R7, R8, R9) | PLAN-ROBOT | aucun lot ouvert |
-| F | Instables restants : 5 familles de tests | 2 lots banc (dont 1 en zone tuto) | INSTABLES | à ouvrir |
-| G | Tri v29, côté appli : moteur (A1 à A4, B1, pistes H1 à H3), fluidité et mémoire (C1 à C3), export vidéo (D1, D2, à confirmer), vrais bugs probables (G4 : 3 défauts) | 3 ou 4 lots après un nouveau tri | V29-TRI (rien réparti) | attend un rapport fiable |
-| H | À trier côté appli depuis le plan robot : CMA-89, voie audio rapide refusée, D24 | dans G | PLAN-ROBOT « à trier » | attend |
+| F | Instables restants : 5 tests ou familles (mon compte sur le registre), plus `moteur_v21_loadburst` à passer au compteur de travail | 2 lots banc (dont 1 en zone tuto) | INSTABLES, PROMESSES l. 93 | à ouvrir |
+| G | Tri v29, côté appli (préfixe « v29- ») : moteur v29-A4, v29-B1 et pistes v29-H1 à H3 (v29-A1 à A3 sont « tentés » par MOTEUR-CHARGE-2, à constater), fluidité et mémoire (v29-C1 à C3), export vidéo (v29-D1, v29-D2, à confirmer), vrais bugs probables (v29-G4 : 3 défauts) | 3 ou 4 lots après un nouveau tri | V29-TRI, EN-COURS | attend un rapport fiable |
+| H | À trier côté appli depuis le plan robot : CMA-89, voie audio rapide refusée, « Moteur seul » à revoir sur deux styles ; D24 seulement si R8 le trouve vert d'emblée | dans G | PLAN-ROBOT « à trier » | attend |
 | I | Restes bloqués : CMA-62, DIALOG-126, SONS-01 ; GUIDE-2 à réécrire ; recette « dnb break » | 1 lot de restes | EN-COURS | attend |
-| J | Lot CAPTURES (48 à 56 captures périmées), puis T5 (captures bloquantes) | 1 lot + 1 lot banc | PROGRESS, REGLES-CHEF | attend |
+| J | Lot CAPTURES (124 captures périmées au dernier compte, paquet 17), puis T5 (captures bloquantes) | 1 lot + 1 lot banc | EN-COURS, REGLES-CHEF | attend |
 | K | Suite du méta-audit 3 : EN-COURS en une page (Q3), découpe de `AppRoot.kt` et de `RhythmViewModel.kt` (V8, un lot par fichier), T2 à T4, Q2 (chef à mémoire courte) | 5 ou 6 lots | REGLES-CHEF, PROMESSES l. 107 | attend B |
 | L | Retours d'écran non faits : grand vide sous « Simple ou Pro ? » (2026-11-14) ; studio qui apparaît une demi-seconde avant l'accueil (2026-11-21) | dans un lot coquille | RETOURS | à faire |
-| M | Retours de son non faits : pop (kick, mélodie), ligne acid absente d'un style, percussions de la DnB, kicks et styles des écoutes de novembre ; pages d'écoute promises | chantier des sons | RETOURS, PROMESSES | **en pause depuis 2026-11-28** : seulement sur un mot de Benjamin |
-| N | Promesses de suivi : BenStudio Test à un seul menu, scénarios ciblés après le rapport complet, avant-après MP3 du moteur allégé | dans E, C et la boucle du § 4 | PROMESSES l. 82, 89, 104 | attend |
+| M | Retours de son non faits : pop (kick, mélodie), ligne acid absente d'un style, kicks et styles des écoutes de novembre ; pages d'écoute promises ; second dépôt privé pour les sons (geste de Benjamin) | chantier des sons | RETOURS, PROMESSES | **en pause depuis 2026-11-28** : seulement sur un mot de Benjamin |
+| N | Promesses de suivi : BenStudio Test à un seul menu, compteur clair et « Retester », scénarios ciblés après le rapport complet, catalogue de scénarios à agrandir, avant-après MP3 du moteur allégé, contrôles de recette joués par le robot plutôt qu'à la main | dans E, C et la boucle du § 4 | PROMESSES l. 7 à 13, 82, 89, 104 ; RETOURS 2026-12-09 | attend |
+| N2 | Cases anciennes à fermer ou à ranger par le chef : tours de testeurs 12 et 15, série 2 du tuto, « relancer le même audit que le premier », rapport du 2026-11-21 | 1 passage de tri docs | PROMESSES l. 53, 90, 94 ; RETOURS | à trier |
 | O | Idée gardée : potards MIDI assignés selon l'écran (2026-10-22) | 1 lot | RETOURS | après tout le reste |
 | P | Étapes E2, G, H, I, I2, J (gel, APK d'audit, Audit, Play Store, fin) | hors de ce plan | PLAN-REPRISE | après tout le reste, sur demande |
 
@@ -37,8 +38,13 @@ K 5 ou 6, G 3 ou 4), plus les lots de correction.
 
 ## 2. Combien de discussions en même temps
 
-**Proposition : 6 discussions au travail au plus, en plus du chef, atteintes en trois marches (2, puis 4, puis 6).
-8 seulement si deux mesures sont vertes. Pas 10.**
+**Proposition : 6 discussions au travail au plus, en plus du chef, atteintes en deux marches (4 au plus pendant les
+réglages, puis 6). 8 seulement si deux mesures sont vertes. Pas 10.**
+
+Règle en vigueur que cette proposition change, et que seul Benjamin lève (REGLES-CHEF, 2026-12-11 et choix 1A) : « une
+seule discussion au travail en plus du chef », et les réglages « un lot banc à la fois par une discussion neuve (c'est
+alors la seule discussion au travail) ». Sans réponse « oui » à la question 1 du § 5, les vagues 1 à 4 se font avec la
+seule colonne « Banc et CI », et le robot commence à la vague 5.
 
 Ce qui borne, du plus dur au plus souple :
 
@@ -56,16 +62,17 @@ Ce qui borne, du plus dur au plus souple :
 4. **Les machines neuves.** Maven Central refuse (429) au-delà de deux machines neuves à la fois : on ouvre **deux par
    deux**, la paire suivante quand la première a fini sa première compilation.
 
-Les marches : **2** pendant les réglages 2 et 3 (un lot banc + un lot robot) ; **4** dès que le réglage 3 est entré
-(entrée de paquet par un seul script) ; **6** dès que le réglage 5 est entré (CI plus courte). On monte une marche
-seulement si la précédente a tenu : aucun paquet rouge sur un test transverse, aucun fichier touché par deux lots.
+Les marches : **4 au plus** pendant les réglages 2 à 5 (un lot banc + deux ou trois lots robot, zone à part) ; **6**
+dès que le réglage 5 est entré (entrée de paquet par un seul script, CI plus courte). On monte seulement si la marche
+précédente a tenu : aucun paquet rouge sur un test transverse, aucun fichier touché par deux lots.
 Passage à **8** : seulement après la découpe de `AppRoot.kt` et de `RhythmViewModel.kt` (deux couloirs d'écrans au lieu
 d'un) et si l'attente des jobs de CI reste sous 8 min.
 
-**Plafond de quota proposé** (mes estimations, à partir des coûts mesurés : lots récents 4 à 14 $, médiane vers 7 $ ;
+**Plafond de quota proposé** (mes estimations, à partir des coûts mesurés : lots récents 4 à 17 $, médiane vers 7 $ ;
 2,82 $ par défaut réparé ; réveil du chef 1,23 $) :
 
-- par lot : 10 $ (règle déjà écrite : au-dessus, le lot rend la main) ;
+- par lot : 10 $, ou 3 $ × le nombre de défauts de la fiche si c'est plus (règle déjà écrite, à l'essai sur les dix
+  premiers lots : au-dessus, le lot rend la main) ;
 - par vague de 6 lots : 60 $ de lots + 20 $ de chef = **80 $** ;
 - par jour : **250 $** (trois vagues et leurs corrections) ;
 - tout le plan, hors sons et hors Audit : de l'ordre de 400 à 600 $ (30 lots à 8 $, corrections, chef). Non mesuré.
@@ -80,27 +87,31 @@ Benjamin, pas de relèvement tout seul.
 Une vague = les lots ouverts ensemble. Dès qu'un lot dit « fini », le chef ouvre le suivant de la file dont les
 fichiers sont libres (PLAN-TOUR-10 § 8.1, point 1) : les vagues ci-dessous donnent l'ordre, pas des rendez-vous.
 
-| Vague | Banc et CI (1) | Robot (2 ou 3) | Appli et tuto | Docs et méthode | Paquets et CI |
+| Vague | Banc et CI (1) | Robot (2 ou 3) | Appli et tuto | Découpes | Paquets et CI |
 |---|---|---|---|---|---|
 | 0 | CI complète de l'intégration (travail A) | | | | verte, ou réparée avant tout le reste |
-| 1 (2 disc.) | Réglage 2 (+ garde du marbre) | R1 | | | banc seul ; robot A = R1, R4a, R4b |
-| 2 (4 disc.) | Réglage 3 | R4a, R4b, puis R2, R8 | | EN-COURS en une page | robot B = R2, R8 |
-| 3 (4 disc.) | Réglage 4 | R3, R6a | | | robot C = R3, R6a |
-| 4 (6 disc.) | Réglage 5 | R5, R6b | **Paquet 20** (pré-vol, CI) ; **TUTO-8** | découpe de `RhythmViewModel.kt` | paquet 20 ; robot D = R5, R6b ; tuto seul après balayage |
-| 5 (6 disc.) | Instables (lot 1) | R7, puis R9 | restes (I) + retours d'écran (L) | découpe de `AppRoot.kt` | robot E = R7, R9 ; appli = restes + découpes |
-| 6 | Instables (lot 2, zone tuto, après TUTO-8), T2 | preuve avant envoi (PLAN-ROBOT § 4) | lot CAPTURES | | banc ; **BenStudio Test v34 sur le « go » de Benjamin** |
-| 7 | T3, T4, T5 | | Benjamin teste ; tri du rapport ; lots G par zone (moteur, export, écrans) | | un paquet par trois lots, boucle du § 4 |
+| 1 (3 disc.) | Réglage 2 (+ garde du marbre) | R1, R4a | | | banc seul ; robot A = R1, R4a |
+| 2 (4 disc.) | Réglage 3 | R2, R4b, R8 | | | banc seul ; robot B = R2, R4b, R8 |
+| 3 (3 disc.) | Réglage 4 | R3, R6a | | | banc seul ; robot C = R3, R6a |
+| 4 (3 disc.) | Réglage 5 | R5, R6b | | | banc seul ; robot D = R5, R6b |
+| 5 (6 disc.) | EN-COURS en une page (Q3, touche « Quick checks ») | R7, R9 | **Paquet 20** (pré-vol et CI par le chef) ; **TUTO-8** ; restes (I) | `RhythmViewModel.kt` | paquet 20 ; robot E = R7, R9 ; tuto seul après balayage |
+| 6 (4 disc.) | Instables (lot 1) | preuve avant envoi (PLAN-ROBOT § 4) | lot CAPTURES | `AppRoot.kt`, après l'entrée du paquet 20 | appli = restes + découpes ; **BenStudio Test v34 sur le « go » de Benjamin** |
+| 7 (3 disc.) | Instables (lot 2, zone tuto), T2 | | retours d'écran (L), après la découpe d'`AppRoot.kt` | | Benjamin teste ; tri du rapport |
+| 8 (jusqu'à 6) | T3, T4, T5 | scénarios ciblés (N) | lots G par zone (moteur, export, écrans) | | un paquet par trois lots, boucle du § 4 |
 
 Ce qui attend quoi :
 
-- **B avant C et D** : choix 1A de Benjamin. Les lots robot ne sont pas nommés dans ce choix : les lancer dès la
-  vague 1 est une lecture à confirmer (question 1 du § 5). Sinon, ils commencent à la vague 4.
+- **B avant C et D** : choix 1A de Benjamin, respecté (paquet 20 et TUTO-8 en vague 5, après l'entrée du réglage 5).
+  Lancer le robot pendant les réglages demande son « oui » (question 1 du § 5) ; sinon il commence à la vague 5.
+- **Banc et robot** : un lot R ne touche ni `scripts/bench/garde-classes.txt` ni `scripts/ci/shards.py` (fichiers du
+  couloir banc) : il donne ses classes de test neuves dans son « fini », le chef les fait entrer par le lot banc suivant.
+- **R4b** dépend du carnet refait par R1 (durée de D2) : il part après l'entrée du paquet A.
 - **Le moteur** : aucun lot moteur neuf avant l'entrée du paquet 20 (MOTEUR-CHARGE-2 y est).
 - **Les découpes** : chacune gèle son fichier. La fiche de TUTO-8 et celle des restes interdisent le fichier en cours
   de découpe ; si TUTO-8 en a besoin, la découpe attend TUTO-8. `AppRoot.kt` ne se découpe qu'après l'entrée du paquet 20
   (COQUILLE-7 le touche sans doute).
 - **TUTO-8** : entre seul, après `scripts/bench/tuto-sweep.sh` (0 chapitre bloqué, 0 grave neuf).
-- **Lots G** : aucun avant un rapport BenStudio Test fait par le robot réparé (§ 4). D1, D2 et D24 se rejouent d'abord.
+- **Lots G** : aucun avant un rapport BenStudio Test fait par le robot réparé (§ 4). v29-D1 et v29-D2 se rejouent d'abord.
 - **R8 vert d'emblée** = défaut de l'appli : il passe au tri appli, pas au robot.
 - **Rien n'entre** pendant qu'un tri est en cours sur le commit que ce tri lit.
 
@@ -121,12 +132,15 @@ lot suivant ne part qu'après l'entrée du paquet du précédent) :
 | `ToutTester.kt` | R4a → R8 |
 | `Scenarios.kt` | R4b → R5 |
 | `Remise.kt` | R5 |
-| `ScenariosV19.kt`, `Tour10BenTestTest.kt` | R7 |
-| `Epreuves.kt` | R8 |
-| fichiers de R9 | à lister par le chef : R9 part seul si un doute reste |
+| `ScenariosV19.kt` | R7 |
+| `Tour10BenTestTest.kt` | R3 → R7 |
+| `Epreuves.kt` | R8 → R9 |
+| tests de R6 (`RecetteVraieAppliTest.kt`, `RecettesElementsTest.kt`) | R6a → R6b |
+| autres fichiers de R9 | à lister par le chef : R9 part seul si un doute reste |
 
-PLAN-ROBOT donne l'ordre R1, R2, (R3 et R6a), R6b, R4a, R4b, R5, R7, R8, R9. Ici R4a, R4b et R8 avancent parce que
-leurs fichiers sont libres : c'est le seul écart, à confirmer par le chef (question 2 du § 5). Aucune APK par lot.
+Les autres fichiers de tests des lots R n'appartiennent qu'à un lot chacun (PLAN-ROBOT). PLAN-ROBOT donne l'ordre R1,
+R2, (R3 et R6a), R6b, R4a, R4b, R5, R7, R8, R9. Ici R4a, R4b et R8 avancent parce que leurs fichiers sont libres, sans
+retarder R2 : c'est le seul écart, à confirmer par le chef (question 2 du § 5). Aucune APK par lot.
 
 Autres fichiers à un seul lot : `scripts/ci/…` et `.github/workflows/…` (réglages, l'un après l'autre) ;
 `StyleRecipes.kt` (généré, jamais à la main ; recette « dnb break » dans le lot de restes) ; `app/screenshots/`
@@ -184,16 +198,17 @@ Garde-fous, chacun tiré d'une erreur passée :
 Une fois, au départ :
 
 - dire le mot de reprise ;
-- répondre aux questions groupées : (1) les lots robot peuvent-ils partir en même temps que les réglages ? (2) R4a, R4b
-  et R8 avancés dans l'ordre : d'accord ? (3) plafond de 6 discussions, 250 $ par jour : d'accord ? (4) Q2 : un chef à
+- répondre aux questions groupées : (1) la règle « une seule discussion au travail » est-elle levée, et les lots
+  robot peuvent-ils partir en même temps que les réglages ? (2) R4a, R4b et R8 avancés dans l'ordre : d'accord ? (3) plafond de 6 discussions, 250 $ par jour : d'accord ? (4) Q2 : un chef à
   mémoire courte (discussion principale neuve à la reprise) ? (5) le chantier des sons (travail M) : maintenant, ou
   après le robot ?
 
 Une fois, sur le téléphone, avant la première BenStudio Test (PLAN-ROBOT § 5) : cadenas sur l'appli dans les récentes,
-démarrage automatique, batterie « aucune restriction », micro autorisé, téléphone branché, Ne pas déranger, volume à
-moitié.
+démarrage automatique, batterie « aucune restriction », micro, alarmes et rappels autorisés, téléphone branché, Ne pas
+déranger, volume à moitié.
 
-À chaque BenStudio Test : dire « go », installer, lancer, poser le téléphone sans y toucher, envoyer le zip.
+À chaque BenStudio Test : dire « go », installer, lancer, poser le téléphone sans y toucher (ne pas balayer l'appli,
+ne pas toucher au volume), envoyer le zip.
 De temps en temps : écouter un avant-après quand un lot de son ou de moteur en produit un.
 
 ## 6. Ce qui n'est pas vert, et les incertitudes
@@ -202,12 +217,13 @@ De temps en temps : écouter un avant-après quand un lot de son ou de moteur en
 - L'intégration n'a pas eu de CI complète depuis le rangement en `[skip ci]` : elle peut être rouge sans qu'on le sache.
 - Paquet 20 : trois lots « fini », jamais passés en pré-vol ni en CI ensemble.
 - Robot : D5, D9, D11, D14, D18 à D21 et D25 restent à confirmer par leur test rouge ; D24 à trier ; les rapports v29 à
-  v31 n'ont pas été relus ; les fichiers de R9 et les fichiers de tests partagés entre lots R ne sont pas listés.
+  v31 n'ont pas été relus ; les fichiers de R9 ne sont pas tous listés.
 - Le plafond de 6 est un raisonnement sur les couloirs, pas une mesure : la dernière marche tenue était 5 (2026-12-01),
   puis 3, 2 et 1. Les montants du § 2 sont des estimations.
 - Le plafond de jobs simultanés du compte de CI est une hypothèse (ACCELERER § 1.5) ; le 429 de Maven n'a pas été
   mesuré au-delà de deux machines.
-- Les réglages 2 à 5 n'existent pas encore : les marches 4 et 6 en dépendent.
+- Les réglages 2 à 5 n'existent pas encore : la marche à 6 en dépend.
+- Paquet 20 : v29-A1 à A3 et les percussions de la DnB y sont « tentés », pas constatés.
 - Lots G : leur nombre dépend d'un tri à refaire sur un rapport fiable ; export vidéo « à confirmer ».
 - Restes bloqués (CMA-62, DIALOG-126, SONS-01), GUIDE-2, captures périmées, instables : pas réparés.
 - Tuto en arabe bloqué et autres restes du 2026-12-03 (PROGRESS) : non replacés dans une vague, à trier avec le lot I.

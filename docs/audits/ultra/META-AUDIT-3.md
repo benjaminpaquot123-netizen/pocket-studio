@@ -161,7 +161,7 @@ Gain d'ensemble (estimé) : si V1 et V2 tiennent, la part des paquets verts du p
 - **Q2. Le chef passe la main à 100 000 jetons** à un chef neuf qui repart d'`EN-COURS.md`, et écrit une ligne par jour : date, coût cumulé (`get_session`). Gain : chaque geste du chef repaie moins de mémoire ; son coût devient enfin mesuré.
 - **Q3. `EN-COURS.md` en une page, un état dans un seul fichier.** État seul (discussions ouvertes, lots suivants, ce qui attend Benjamin, ce qui n'est pas vert), 6 000 signes au plus, « En arrivant » en tête ; le journal part dans `EN-COURS-JOURNAL.md` ; `PROGRESS.md` y renvoie en dix lignes ; `DECISIONS.md` ne reçoit que les vraies décisions. Gain en quota pour les équipes : petit (2 à 4 % d'un lot, estimé), puisqu'elles coupent déjà. Le vrai gain : toutes lisent la même chose, consignes d'arrivée comprises, et le chef écrit une fois au lieu de trois. Garde-fou : la taille du fichier est vérifiée dans « Quick checks ».
 - **Q4. Remplacer la règle des 2 $ par une alerte qui sert** : un lot qui passe 10 $ s'arrête et dit où il en est ; une discussion neuve reprend le reste. Suivre le prix par défaut réparé (2,82 $ aujourd'hui) plutôt que le prix par lot.
-- **Q5. `CLAUDE.md` en deux** : les règles pour tous (courtes) et un fichier lu par le chef seul. Les règles datées de Benjamin restent mot pour mot ; elles changent seulement de fichier. Gain (estimé) : 6 000 jetons de moins sur les 63 000 de base, soit environ 3 % par lot, pour toujours. À faire par le chef, avec l'accord de Benjamin.
+- **Q5. `CLAUDE.md` en deux** : les règles pour tous (courtes) et un fichier lu par le chef seul. Les règles datées de Benjamin restent mot pour mot ; elles changent seulement de fichier. Gain (estimé) : 6 000 jetons de moins sur les 63 000 de base, soit environ 3 % par lot, pour toujours. À faire par le chef, avec l'accord de Benjamin. **Mesuré à la découpe (2026-12-12, § 9)** : 11 321 signes de moins sur 26 208 (43 %), soit environ 3 500 jetons (estimé d'après les signes) : un peu moins de 2 % par lot, pas 3 %.
 - **Q6. Moins de vérification payante, plus de vérification gratuite** : T1 à T5 ne coûtent aucun quota à l'usage ; T6 divise les vagues par deux.
 - **Q7. Moins de lots de correction** : 17 lots de correction de paquet ont coûté 82 $ (12 % des lots mesurés), plus 12,5 $ de recherche de cause. V1 et V2 en retirent la plus grande part.
 
@@ -217,9 +217,23 @@ Les numéros 1 à 5 tiennent en une demi-journée à une équipe, et se rembours
 - La durée de vie de la mémoire tampon (une heure aujourd'hui, d'après le prix payé) contre cinq minutes : moins cher à l'écriture, mais perdu à chaque attente longue. À mesurer avant d'y toucher.
 - La sonde ne porte que sur deux lots : à refaire sur dix avant d'en tirer une règle.
 
-## 9. Ce qui n'est pas vert
+## 9. Décisions de Benjamin (2026-12-12) et ce qui est appliqué
 
-- Rien de ce rapport n'est appliqué : ce sont des propositions.
+Benjamin : « 1a et il faut que toute les règles soit écris dans le marbre », puis « 2a ».
+
+- **1A, l'ordre** : à la reprise, les cinq réglages du § 7 d'abord, par une seule équipe, puis le paquet 20 et TUTO-8. Ce n'est pas le « go » : la pause tient jusqu'à lui.
+- **2A, `CLAUDE.md` en deux** : fait. Les règles pour toutes restent dans `CLAUDE.md` (90 lignes, 14 887 signes) ; la part du chef est dans `docs/REGLES-CHEF.md`, avec la même force. Preuve : les 119 lignes non vides de l'ancien fichier se retrouvent toutes, une seule fois, octet pour octet, dans l'un des deux (73 restent, 46 passent au chef), ordre gardé.
+- **« Dans le marbre »** : une règle n'existe que si elle est écrite, datée, dans l'un de ces deux fichiers ; aucune ne s'efface ni ne se réécrit sans une demande de Benjamin ou une ligne datée dans `docs/DECISIONS.md` qui cite l'ancien texte.
+- **En vigueur dès maintenant** (texte seul) : lectures groupées (Q1, dans `CLAUDE.md` et dans le gabarit des fiches) ; seuil de coût à 10 $ et prix par défaut réparé (Q4) ; ligne de coût du chef par jour (Q2, en partie) ; tri « rouge d'abord » (V6) ; défaut qui revient (V7) ; vagues de testeurs petites et visées (T6) ; un seul chiffre pour la trouvaille (T7).
+- **À livrer, chacun avec sa phrase d'acceptation** (`docs/REGLES-CHEF.md`, « Réglages de la méthode ») : V1, V3 avec T1, V2, V4 avec V5, puis Q3, V8, T2, T3, T4, T5. Sa règle s'écrit dans le commit qui livre l'outil.
+- **Pas écrit** : le passage de main du chef à 100 000 jetons (Q2). Un chef neuf change la discussion où Benjamin parle : c'est à lui de le dire, la question lui sera posée à ce moment-là.
+- **Mesure ajoutée** : un réveil à froid du chef a coûté 1,23 $ (144 302 jetons remis en mémoire) le 2026-12-12 : chaque réveil évité du chef compte.
+
+## 10. Ce qui n'est pas vert
+
+- Les outils des réglages 2 à 5 ne sont pas construits : seules leurs règles et leurs phrases d'acceptation sont écrites.
+- `docs/REGLES-CHEF.md` ne se recharge pas tout seul après un résumé de mémoire : cela tient à une consigne écrite en tête de `CLAUDE.md`, pas encore à une machine.
+- La garde du marbre (un contrôle qui refuse une règle effacée) n'existe pas encore : elle part avec le premier lot banc de la reprise.
 - Le chantier est en pause : paquet 20 (COQUILLE-7, RESTES-4, MOTEUR-CHARGE-2), recette dnb et lot TUTO-8 (7 défauts graves des tutos) attendent le go de Benjamin.
 - Les gains « estimés » restent à prouver, chacun par la mesure dite dans sa ligne.
 - Tests de nuit : verts, mais sur `main` seulement.

@@ -104,5 +104,6 @@
 - [ ] 2026-12-11 : alléger le moteur audio (fin des décrochages Jump up, DnB, House, Dubstep, Trance ; techno et pop moins chargés) et nettoyer la « salade de percu » du DnB, avant-après en MP3 envoyé à Benjamin. État : lot MOTEUR-CHARGE-2 au travail.
 - [x] 2026-12-11 : vague de 12 tutos joués par l'IA (tour 16) ; tout ce qu'ils trouvent est classé, puis réparation des seuls bloquants et graves, une discussion à la fois. État : vague finie et classée (tri-tour16/TRI.md) ; les 7 bloquants/graves attendent le go de Benjamin (pause).
 - [x] 2026-12-11 : mettre le chantier en pause une fois les tutos du tour 16 terminés et classés. État : fait le 2026-12-11 19:45.
-- [ ] 2026-12-12 : appliquer tout le méta-audit 3 (réglages 2 à 5, un lot banc à la fois, puis EN-COURS en une page, découpe AppRoot et RhythmViewModel, T2 à T5, Q2, V6). État : réglage 2 lancé.
+- [ ] 2026-12-12 : appliquer tout le méta-audit 3 (réglages 2 à 5, un lot banc à la fois, puis EN-COURS en une page, découpe AppRoot et RhythmViewModel, T2 à T5, Q2, V6). État : en attente, Benjamin a demandé d'abord la v33 sans réparation.
 - [x] 2026-12-12 : ranger le rapport BenStudio Test 0.22.32 avec débrief (tenu : docs/RETOURS.md).
+- [ ] 2026-12-12 : BenStudio Test v33 sans les tests déjà réussis en v32, relue avant compilation, envoyée par fichier. État : lot BENTEST-V33 au travail.

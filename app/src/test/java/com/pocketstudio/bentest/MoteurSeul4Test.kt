@@ -55,7 +55,7 @@ class MoteurSeul4Test {
         override fun latence() = 30.0
     }
 
-    private fun passer(moteur: Faux, noms: List<String> = MoteurSeulMorceaux.NOMS): String {
+    private fun passer(moteur: Faux, noms: List<String> = MoteurSeul.JOUES): String {
         val rapport = tmp.root.resolve("rapport-${System.nanoTime()}.tsv")
         runBlocking {
             MoteurSeul.passage(
@@ -76,7 +76,7 @@ class MoteurSeul4Test {
         assertEquals(-20f, r.kickRms!!, 0.01f)
         val md = MoteurSeul.markdown(tsv)!!
         val lignes = md.lines().filter { it.startsWith("| ") && !it.startsWith("| Morceau") }
-        assertEquals(3, lignes.size)
+        assertEquals(MoteurSeul.JOUES.size, lignes.size)
         lignes.forEach { l -> assertTrue(l, l.contains("-6") && l.contains("-20") && l.contains("dB")) }
         assertFalse(md, md.contains("ne donne pas encore le niveau du kick"))
         val kick = md.lines().first { it.startsWith("Kick") }
@@ -110,12 +110,12 @@ class MoteurSeul4Test {
 
     @Test
     fun ms28_06_theLongButtonShowsWithoutScrollingAndSaysItsLength() {
-        val resultats = MoteurSeulMorceaux.NOMS.map { MoteurSeul.Resultat(it, 1000, 0, 0.3f, 0.2f, 0.5f, false, 30.0, null, 40.0) }
+        val resultats = MoteurSeul.JOUES.map { MoteurSeul.Resultat(it, 1000, 0, 0.3f, 0.2f, 0.5f, false, 30.0, null, 40.0) }
         val e = MoteurSeul.Etat(visible = true, enCours = false, total = 3, version = "v29", resultats = resultats)
         var long = 0
         compose.setContent { MoteurSeulEcran(e, retour = {}, long = { long++ }) }
         compose.onNodeWithTag("moteur_seul_long").assertIsDisplayed().assertTextContains("24 min", substring = true)
-        compose.onNodeWithTag("moteur_seul_long").assertTextContains("12 × 40 s", substring = true)
+        compose.onNodeWithTag("moteur_seul_long").assertTextContains("${MoteurSeul.NOMS_LONG.size / MoteurSeul.JOUES.size} × 40 s", substring = true)
         compose.onNodeWithTag("moteur_seul_long").performClick()
         assertEquals(1, long)
         assertNotNull(MoteurSeul.NOMS_LONG)

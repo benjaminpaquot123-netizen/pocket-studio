@@ -143,7 +143,8 @@ class RecetteVraieAppliTest(private val id: String) {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun ids(): List<Array<Any>> = when (val env = System.getenv("PS_RECETTES")) {
-            null, "" -> RecetteRobot.RECETTES.keys.filter { it !in HORS_ROBOLECTRIC }
+            // Lot BENTEST-V33: the recipes of controls out of the recette (seen ✅ in 0.22.32) are no step any more.
+            null, "" -> RecetteRobot.RECETTES.keys.filter { it !in HORS_ROBOLECTRIC && RecetteReprise.CONTROLES.any { c -> c.id == it } }
             "ALL" -> RecetteRobot.RECETTES.keys.toList()
             else -> env.split(',').map { it.trim() }.filter { it.isNotBlank() }
         }.map { arrayOf<Any>(it) }

@@ -41,9 +41,9 @@ class RetestTest {
         Passage(carnet, steps).run()
         assertEquals(listOf("ouverture", "style_dnb", "ecran_eteint"), ran)
         assertEquals(listOf("ouverture", "style_dnb", "ecran_eteint"), carnet.lines().filter { it.kind == Carnet.DEBUT }.map { it.step })
-        // No retest chosen, or the essai éclair: nothing is cut but the scenarios v23 passed.
-        assertEquals(all.size - 1, Robot.subset(all, Robot.TOUT, null).size)
-        assertEquals(all.size - 1, Robot.subset(all, Robot.ECLAIR, setOf("latence")).size)
+        // No retest chosen, or the essai éclair: nothing is cut but the scenarios v23 and v32 passed (style_liquid_dnb, export_wav).
+        assertEquals(all.size - 2, Robot.subset(all, Robot.TOUT, null).size)
+        assertEquals(all.size - 2, Robot.subset(all, Robot.ECLAIR, setOf("latence")).size)
     }
 
     @Test

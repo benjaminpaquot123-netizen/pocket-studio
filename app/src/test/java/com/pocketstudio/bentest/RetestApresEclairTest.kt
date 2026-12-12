@@ -229,8 +229,8 @@ class RetestApresEclairTest {
     @Test
     fun theRetestOfFiveStepsAfterTheEssaiEclairStartsFromTheStudio() {
         essaiEclair()
-        // Lot C2 (v23): the three styles v23 passed left every program; three styles still offered stand in.
-        val chosen = listOf("style_trance", "style_house", "style_dubstep", "images", "ecran_eteint")
+        // Lot C2 (v23), then lot BENTEST-V33: the styles v23 and v32 passed left every program; the two styles still offered stand in.
+        val chosen = listOf("style_dnb_froid", "style_jump_up_chaud", "images", "ecran_eteint")
         val carnet = Carnet(File(dir, "retest.tsv"))
         driver.note = { carnet.add(Carnet.NOTE, "robot", it) }
         var step = ""
@@ -273,16 +273,16 @@ class RetestApresEclairTest {
     fun withNoRunKeptTheChecklistTicksWhatTheLastLogbookFailed() {
         val c = Robot.carnet(app)
         c.add(Carnet.DEBUT, "ouverture"); c.add(Carnet.REUSSI, "ouverture", "studio ouvert")
-        c.add(Carnet.DEBUT, "style_house"); c.add(Carnet.REUSSI, "style_house", "ok")
-        c.add(Carnet.DEBUT, "style_trance"); c.add(Carnet.ECHEC, "style_trance", "nothing tagged launch after 15000 ms")
+        c.add(Carnet.DEBUT, "style_jump_up_chaud"); c.add(Carnet.REUSSI, "style_jump_up_chaud", "ok")
+        c.add(Carnet.DEBUT, "style_dnb_froid"); c.add(Carnet.ECHEC, "style_dnb_froid", "nothing tagged launch after 15000 ms")
         c.add(Carnet.FINI, "")
         File(Robot.dir(app), "passage.txt").writeText(Robot.ECLAIR)
         val candidats = Robot.candidats(app)
         assertFalse("the opening is not offered: ${candidats.map { it.id }}", candidats.any { it.id == "ouverture" })
         // The new tests never played are ticked too (chef, 2026-11-24).
-        // Lot C2: style_techno passed v23 and is not offered any more; style_trance stands in.
-        assertEquals(listOf("style_trance"), candidats.filter { it.coche && it.id !in Retest.NOUVEAUX }.map { it.id })
-        assertEquals(Feu.VERT, candidats.single { it.id == "style_house" }.feu)
+        // Lot C2: style_techno passed v23; lot BENTEST-V33: style_trance and style_house passed v32; style_dnb_froid stands in.
+        assertEquals(listOf("style_dnb_froid"), candidats.filter { it.coche && it.id !in Retest.NOUVEAUX }.map { it.id })
+        assertEquals(Feu.VERT, candidats.single { it.id == "style_jump_up_chaud" }.feu)
     }
 
     /**
@@ -307,9 +307,9 @@ class RetestApresEclairTest {
         j.tap("bentest_retest")
         j.tap("bentest_retest_rien")
         j.await("bentest_retest_aide")
-        j.tap("bentest_retest_style_house") // lot C2: style_techno passed v23
+        j.tap("bentest_retest_style_dnb_froid") // lot C2: style_techno passed v23; BENTEST-V33: style_house passed v32
         j.tap("bentest_retest_go")
-        assertEquals(setOf("style_house"), started)
+        assertEquals(setOf("style_dnb_froid"), started)
         j.await("bentest_step")
         assertTrue("nothing of the checklist is left: ${driver.ecran()}", j.tagsMatching(Regex("bentest_retest.*")).isEmpty())
     }

@@ -489,8 +489,8 @@ private fun Accueil(
                 AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
                 AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
                 AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
-                AutreTest("Moteur seul", "3 morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
-                AutreTest("Moteur seul long", "Les 3 morceaux en boucle pendant 24 min, droit dans le moteur.", "bentest_moteur_seul_long", actions.startMoteurSeulLong)
+                AutreTest("Moteur seul", "${MoteurSeul.JOUES.size} morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
+                AutreTest("Moteur seul long", "Les ${MoteurSeul.JOUES.size} morceaux en boucle pendant 24 min, droit dans le moteur.", "bentest_moteur_seul_long", actions.startMoteurSeulLong)
                 AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
                 AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
             }

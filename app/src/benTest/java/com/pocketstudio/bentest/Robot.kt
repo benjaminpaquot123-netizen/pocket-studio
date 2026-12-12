@@ -163,9 +163,9 @@ object Robot {
         return subset(all, passage, if (retest) retest(context) else null)
     }
 
-    /** [all] without the scenarios and robot steps v23 passed, reduced to the retest's [chosen] steps (only for « Tout tester »). */
+    /** [all] without the scenarios and robot steps v23 and v32 passed, reduced to the retest's [chosen] steps (only for « Tout tester »). */
     internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?): List<Etape> {
-        val offered = all.filter { it.name !in Scenarios.PASSES_V23 && it.name !in Scenarios.VERTS_ROBOT_V23 }
+        val offered = all.filter { it.name !in Scenarios.PASSES_V23 && it.name !in Scenarios.VERTS_ROBOT_V23 && it.name !in Scenarios.PASSES_V32 }
         return if (passage == TOUT && chosen != null) Retest.choisir(offered, chosen) else offered
     }
 

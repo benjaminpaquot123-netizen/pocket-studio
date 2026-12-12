@@ -113,7 +113,7 @@ class MoteurSeulTest {
         passer(moteur, rapport, "v26")
         val e = MoteurSeul.etat.value
         assertNull(e.erreur)
-        assertEquals(listOf("techno", "acid_techno", "pop"), e.resultats.map { it.morceau })
+        assertEquals(MoteurSeul.JOUES, e.resultats.map { it.morceau })
         e.resultats.forEach {
             assertTrue("${it.morceau}: ${it.secondes} s", it.secondes in 39.0..41.0)
             assertTrue("${it.morceau}: no command sent", it.commandes > 1000)
@@ -222,9 +222,9 @@ class MoteurSeulTest {
         passer(Faux(xrunsParLecture = 1), rapport, "v26", secondes = 2)
         val lignes = rapport.readLines()
         assertEquals(MoteurSeul.Resultat.ENTETE, lignes[0])
-        assertEquals(6, lignes.size - 1)
-        assertTrue(lignes.drop(1).take(3).all { it.split("\t")[1] == "v25" })
-        assertEquals(listOf("techno", "acid_techno", "pop"), lignes.drop(4).map { it.split("\t")[2] })
+        assertEquals(2 * MoteurSeul.JOUES.size, lignes.size - 1)
+        assertTrue(lignes.drop(1).take(MoteurSeul.JOUES.size).all { it.split("\t")[1] == "v25" })
+        assertEquals(MoteurSeul.JOUES, lignes.drop(1 + MoteurSeul.JOUES.size).map { it.split("\t")[2] })
         val e = MoteurSeul.etat.value
         assertEquals("v25", e.versionAvant)
         assertEquals(0, e.avant.getValue("techno").xruns)

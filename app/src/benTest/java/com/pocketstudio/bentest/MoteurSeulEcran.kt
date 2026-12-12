@@ -42,14 +42,14 @@ fun MoteurSeulEcran(etat: MoteurSeul.Etat, long: () -> Unit = MoteurSeul::relanc
     ) {
         Text("Moteur seul", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.testTag("moteur_seul_titre"))
         Text(
-            if (etat.long) "Les 3 morceaux fixes en boucle, ${etat.total * MoteurSeul.SECONDES / 60} min au moins, chacun joué jusqu'au bout, droit dans le moteur, sans aucun écran de l'appli."
+            if (etat.long) "Les ${MoteurSeul.JOUES.size} morceaux fixes en boucle, ${etat.total * MoteurSeul.SECONDES / 60} min au moins, chacun joué jusqu'au bout, droit dans le moteur, sans aucun écran de l'appli."
             else "${etat.total} morceaux fixes, chacun joué jusqu'au bout (${MoteurSeul.SECONDES} s au moins), droit dans le moteur, sans aucun écran de l'appli.",
             color = Neon.TextSecondary, modifier = Modifier.testTag("moteur_seul_duree"),
         )
         // MS28-06: the long pass starts from here, near the top, so it shows without scrolling.
         if (!etat.enCours) {
             Button(onClick = long, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("moteur_seul_long")) {
-                Text("Passe longue : 12 × ${MoteurSeul.SECONDES} s par morceau (~${MoteurSeul.NOMS_LONG.size * MoteurSeul.SECONDES / 60} min)")
+                Text("Passe longue : ${MoteurSeul.NOMS_LONG.size / MoteurSeul.JOUES.size} × ${MoteurSeul.SECONDES} s par morceau (~${MoteurSeul.NOMS_LONG.size * MoteurSeul.SECONDES / 60} min)")
             }
         }
         if (etat.enCours) {

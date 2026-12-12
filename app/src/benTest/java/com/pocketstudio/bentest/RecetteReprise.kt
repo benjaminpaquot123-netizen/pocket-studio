@@ -3,31 +3,26 @@ package com.pocketstudio.bentest
 /**
  * The reprise totale's checklist (lot C « BenStudio Test final », 2026-12-08): one control per correction entered
  * in the integration since 2026-12-01 (docs/audits/ultra/FILE-COULOIRS.md and the lots' reports), then the 12 gênes
- * whose values are not read yet, marked « en attente ». Generated once; see docs/lots/C-BENTEST.md.
+ * whose values are not read yet, marked « en attente ». Generated once; see docs/lots/C-BENTEST.md. Lot BENTEST-V33:
+ * the 23 controls the 0.22.32 report saw ✅ are out; the ❌ and those not done stay.
  */
 object RecetteReprise {
     val CONTROLES: List<Recette.Controle> = listOf(
-        Recette.Controle("SEA-72", "F01", "Coquille (AppRoot)", "grave", "Quand le tuto me dit de générer la ligne Acid", "Le bouton nommé existe et l'étape ne se coche qu'une fois la ligne générée."),
         Recette.Controle("SEA-83", "F01", "Coquille (AppRoot)", "grave", "Quand je fais Retour avec le clavier ouvert sur le nom", "Seul le clavier se ferme : je reste dans le projet, la musique et le nom tapé restent."),
         Recette.Controle("TUTOB-31", "F01", "Coquille (AppRoot)", "gêne", "Quand le tuto me propose un kit", "Je vois le même nom de kit sur le bouton Kit."),
         Recette.Controle("DIALOG-07", "F02", "Coquille (AppRoot)", "gêne", "Quand j'ouvre la boîte d'effets d'une piste", "Elle est vide tant que je n'ai rien posé (aucune « Pompe » ajoutée d'office)."),
         Recette.Controle("TUTOA-21", "F02", "Coquille (AppRoot)", "grave", "Quand je télécharge le kit du tuto", "Je vois la progression jusqu'au bout puis le nouveau kit, ou un message si ça échoue."),
         Recette.Controle("TUTOA-24", "F02", "Coquille (AppRoot)", "gêne", "Quand le chapitre 2 annonce un kit", "J'ai le kit entier annoncé, pas quatre pads seulement."),
         Recette.Controle("TUTOA-47", "F02", "Coquille (AppRoot)", "grave", "Quand le guide me fait changer le son de la mélodie", "Il ouvre la feuille de la piste Mélodie et mon choix va sur elle."),
-        Recette.Controle("TUTOB-57", "F02", "Coquille (AppRoot)", "gêne", "Quand je touche Montre-moi", "Je vois le doigt aller sur le bon réglage ou bouton."),
         Recette.Controle("CMA-47", "F06", "Tuto", "grave", "Va dans « Tuto » et regarde", "Dans l'étape des courbes, le tuto parle de parties qui existent et valide quand j'ai dessiné la courbe."),
         Recette.Controle("TUTOA-16", "F06", "Tuto", "gêne", "Quand la carte du kit ou une bannière s'affiche", "Je vois le bouton de téléchargement, « Plus tard » et la carte du dessous en entier."),
-        Recette.Controle("DIALOG-47", "F07", "Accueil et projets", "grave", "Quand j'ouvre Mes projets", "Tous mes projets y sont, y compris celui que l'accueil dit sauvegardé."),
-        Recette.Controle("SEA-28", "F07", "Accueil et projets", "gêne", "Quand j'ai déjà un projet", "« Écouter une démo » reste visible sur l'accueil."),
         Recette.Controle("SEA-75", "F07", "Accueil et projets", "gêne", "Quand j'ouvre l'accueil", "La carte « Continuer » montre le nom de mon projet, sa phrase d'aide entière, et rien n'est caché sous la barre du bas."),
         Recette.Controle("DIALOG-18", "F08", "Barre du haut et lecture", "grave", "Quand l'appli me demande « Simple ou Pro ? »", "Je touche l'une ou l'autre carte du pouce, téléphone tenu d'une main."),
-        Recette.Controle("LP-61", "F08", "Barre du haut et lecture", "gêne", "Quand j'ouvre Plus ou Mes projets", "Je trouve « Mes exports » tout de suite."),
         Recette.Controle("LP-68", "F08", "Barre du haut et lecture", "grave", "Quand j'ouvre Plus", "La liste commence en haut et changer de mode demande une confirmation."),
         Recette.Controle("CMA-65", "F09", "Export et partage", "gêne", "Quand j'exporte tout le morceau", "Mon fondu « Aucun » est gardé."),
         Recette.Controle("CMA-91", "F09", "Export et partage", "gêne", "Va dans « Export et partage » et regarde", "La liste des pistes muettes cite toutes celles que j'ai coupées."),
         Recette.Controle("DIALOG-65", "F09", "Export et partage", "grave", "Quand je partage mon morceau", "Mon projet garde son nom et le chapitre du tuto ne se dit pas fini à tort."),
         Recette.Controle("SEA-61", "F09", "Export et partage", "grave", "Quand je partage depuis le haut", "Le fichier a la longueur et le format réglés dans Mix."),
-        Recette.Controle("SEA-65", "F09", "Export et partage", "grave", "Quand j'ouvre Mes exports après avoir exporté", "Mes fichiers sont là (ou « aucun fichier » s'il n'y en a pas)."),
         Recette.Controle("DIALOG-14", "F10", "Bibliothèque de sons", "gêne", "Quand j'ouvre un dossier de sons en grande police ou sur tablette", "Chaque nom de son se lit sans être coupé au milieu d'un mot."),
         Recette.Controle("DIALOG-15", "F10", "Bibliothèque de sons", "gêne", "Quand je glisse sur les onglets de familles de sons", "La liste défile sans changer d'onglet."),
         Recette.Controle("DIALOG-16", "F10", "Bibliothèque de sons", "grave", "Quand je touche un son de la bibliothèque", "Je l'entends tout de suite et la liste ne saute pas."),
@@ -43,20 +38,11 @@ object RecetteReprise {
         Recette.Controle("CMA-49", "F13", "Mix", "gêne", "Quand je glisse vers le haut sur la courbe", "La page défile sans changer la courbe."),
         Recette.Controle("CMA-75", "F13", "Mix", "grave", "Va dans « Mix » et regarde", "Un petit glissé sur un curseur du Mix simple le règle d'un pas, sans zone morte ni saut."),
         Recette.Controle("DIALOG-02", "F13", "Mix", "gêne", "Quand je choisis une courbe à automatiser", "La piste et le réglage portent les mêmes noms que dans le tuto (ex. « Acid 303 » › « Cutoff »)."),
-        Recette.Controle("DIALOG-34", "F14", "Morceau, parties, timeline", "grave", "Quand j'ajoute une partie", "Le morceau garde toutes ses parties d'avant dans le même ordre."),
         Recette.Controle("DIALOG-37", "F14", "Morceau, parties, timeline", "gêne", "Quand je change la longueur d'une partie", "Le champ fait la même chose pour chaque partie et rien n'apparaît sans explication."),
-        Recette.Controle("DIALOG-71", "F14", "Morceau, parties, timeline", "grave", "Quand j'applique une suite d'accords au morceau", "La carte des accords montre la nouvelle suite."),
         Recette.Controle("SEA-01", "F14", "Morceau, parties, timeline", "grave", "Quand j'ajoute une partie avec un bouton « + »", "La liste ne saute pas : le bouton suivant reste sous mon doigt et j'ajoute toutes les parties dans l'ordre sans glisser."),
-        Recette.Controle("SEA-05", "F14", "Morceau, parties, timeline", "grave", "Quand la lecture tourne sur un bloc", "« Stop » l'arrête et « Lecture » repart, même après un déplacement de bloc."),
-        Recette.Controle("LP-03", "F15", "Pads live", "gêne", "Quand le pack ajoute les pads qui manquaient au défi", "Le défi démarre sans que je doive le fermer et le rouvrir."),
-        Recette.Controle("LP-35", "F15", "Pads live", "gêne", "Quand je rate un défi", "Je vois quel pad ou quel moment était faux."),
-        Recette.Controle("LP-36", "F15", "Pads live", "grave", "Quand j'arme l'enregistrement et tape un pad", "La prise démarre (ou un mot me dit d'appuyer sur Jouer)."),
         Recette.Controle("LP-39", "F15", "Pads live", "grave", "Quand je touche Annuler dans Pad Live juste après une prise", "L'appli me dit ce qui sera effacé et me demande confirmation."),
         Recette.Controle("LP-41", "F15", "Pads live", "gêne", "Quand c'est mon tour dans un défi", "Le pad à taper s'allume ou un repère avance au rythme."),
-        Recette.Controle("LP-46", "F15", "Pads live", "grave", "Quand je change de pack", "Un bouton Annuler visible me rend mes pads d'avant."),
-        Recette.Controle("LP-62", "F16", "Acid et MIDI", "grave", "Quand je veux importer un fichier MIDI", "Je trouve un bouton « Importer un MIDI »."),
         Recette.Controle("SONS-15", "F17", "Piano roll, synthé, enregistrement", "grave", "Quand je tire le bord droit d'une note", "Elle s'allonge au lieu de se déplacer."),
-        Recette.Controle("SONS-33", "F17", "Piano roll, synthé, enregistrement", "grave", "Quand je glisse en mode Draw", "Une note de la longueur du glissé se pose et sonne."),
         Recette.Controle("SONS-44", "F17", "Piano roll, synthé, enregistrement", "grave", "Quand je colle 5 notes", "J'en ai 5 de plus et aucune note n'est effacée sans prévenir."),
         Recette.Controle("CMA-03", "F20", "Découpe", "gêne", "Quand je découpe d'une main (pouce gauche)", "J'atteins les outils, les poignées, les morceaux, la minicarte et « + » sans faire défiler."),
         Recette.Controle("CMA-04", "F20", "Découpe", "grave", "Quand je tire la fin du bout", "Seule la fin bouge et « Écouter le bout » annonce la nouvelle durée."),
@@ -65,21 +51,16 @@ object RecetteReprise {
         Recette.Controle("CMA-13", "F20", "Découpe", "grave", "Quand j'annule sur Découper", "Seul mon dernier réglage du bout est annulé, pas l'import de la chanson."),
         Recette.Controle("CMA-08", "F21", "Remix", "grave", "Quand je reviens du Remix après avoir posé 2 bouts dans la chanson", "Je ne lis pas « Ta chanson est vide »."),
         Recette.Controle("DIALOG-52", "F21", "Remix", "gêne", "Quand je choisis où mettre ma chanson", "Le choix recommandé est à portée du pouce."),
-        Recette.Controle("DIALOG-53", "F21", "Remix", "gêne", "Quand j'annule la séparation", "Elle s'arrête tout de suite et l'écran dit « annulé »."),
         Recette.Controle("DIALOG-73", "F21", "Remix", "grave", "Quand je touche « Annuler » dans l'import d'une chanson", "Rien n'est ajouté et je reste là où j'étais."),
         Recette.Controle("SONS-19", "F22", "Rythme", "gêne", "Quand je joue un pad pendant la lecture", "La grille ne bouge pas sous mon doigt."),
         Recette.Controle("SONS-22", "F22", "Rythme", "gêne", "Quand je choisis la caisse", "La grille des pas reste en place et visible au-dessus du Guide."),
         Recette.Controle("TUTOA-53", "F22", "Rythme", "grave", "Quand je touche une case de la 2e rangée", "La grille ne saute pas et j'allume bien cette case."),
         Recette.Controle("SEA-31", "F26", "Barre du haut et lecture", "gêne", "Quand j'ouvre le choix de partie ou de position", "Chaque partie a un repère visuel (lettre, couleur) et la liste se comprend sans tout lire."),
-        Recette.Controle("DIALOG-93", "F27", "Barre du haut et lecture", "gêne", "Quand je glisse sur la feuille Tempo", "Elle défile sans taper de chiffre."),
         Recette.Controle("DIALOG-26", "F30", "Export et partage", "gêne", "Quand je renvoie un fichier depuis « Mes exports »", "La feuille de partage et l'envoi portent le nom du fichier, pas « · 1 » ou « · 2 »."),
         Recette.Controle("DIALOG-66", "F30", "Export et partage", "gêne", "Quand j'ouvre Partager pendant qu'un export tourne", "L'appli me dit qu'il est en cours et ne lance pas un second export."),
-        Recette.Controle("SEA-14", "F30", "Export et partage", "gêne", "Quand j'ouvre l'onglet Envoyer", "Il s'ouvre en haut avec son titre visible."),
         Recette.Controle("SEA-57", "F30", "Export et partage", "gêne", "Quand j'ouvre Mes exports", "Je vois quelle version est à jour et laquelle date d'avant un changement."),
         Recette.Controle("SEA-58", "F30", "Export et partage", "gêne", "Quand je regarde Mes exports", "Chaque fichier affiche sa vraie taille."),
         Recette.Controle("DIALOG-104", "F31", "Export et partage", "gêne", "Quand je crée la vidéo", "Je vois un pourcentage et une phrase complète jusqu'à la fin."),
-        Recette.Controle("SEA-64", "F31", "Export et partage", "gêne", "Quand je touche n'importe où sur le bouton Écouter de l'onglet Envoyer", "Le morceau joue."),
-        Recette.Controle("SEA-66", "F31", "Export et partage", "gêne", "Quand je passe de Simple à Pro", "Le format choisi (M4A) reste le même."),
         Recette.Controle("SEA-67", "F31", "Export et partage", "gêne", "Quand je choisis une cible de volume (Club, Streaming…)", "Le texte et le niveau affichés correspondent à cette cible, en Simple comme en Pro."),
         Recette.Controle("CMA-99", "F33", "Bibliothèque de sons", "gêne", "Va dans « Bibliothèque de sons » et regarde", "Les pads gardent le même nom en Mode simple et en Pro."),
         Recette.Controle("DIALOG-140", "F38", "Morceau, parties, timeline", "gêne", "Quand je lis l'aide « Morceau » en Simple", "Elle décrit ce que je vois (et « Ce qui joue » montre qui joue où)."),
@@ -115,7 +96,6 @@ object RecetteReprise {
         Recette.Controle("CMA-16", "F52", "Remix", "gêne", "Va dans « Remix » et regarde", "Sur Remix, je ne vois qu'un seul bouton pour chaque action (un ✂, un « Choisir une chanson », un « Télécharger le modèle »)."),
         Recette.Controle("CMA-17", "F52", "Remix", "gêne", "Va dans « Remix » et regarde", "Sur Remix, la page utilise tout l'écran, sans fenêtre de 4 lignes à faire défiler."),
         Recette.Controle("DIALOG-54", "F52", "Remix", "gêne", "Quand je coupe Batterie/Basse/Reste/Voix avec TalkBack", "J'entends si chaque partie est active ou coupée."),
-        Recette.Controle("DIALOG-57", "F52", "Remix", "gêne", "Quand je télécharge le modèle de séparation", "Le choix de chanson s'ouvre une fois prêt, l'écran rappelle ma chanson et le guide parle du remix."),
         Recette.Controle("LP-07", "F58", "Traductions", "gêne", "Quand j'utilise l'assistant en arabe", "Tout est en arabe et un même son porte un seul nom."),
         Recette.Controle("SEA-29", "F58", "Traductions", "gêne", "Quand l'appli est en hindi en mode Simple", "Les mots sont de l'hindi courant, sans anglais translittéré ni jargon."),
         Recette.Controle("CMA-85", "F19", "Pistes audio", "gêne", "Quand je choisis une prise", "Elle ne se lance pas toute seule et les boutons ne changent pas de place.", enAttente = true),
@@ -124,13 +104,11 @@ object RecetteReprise {
         Recette.Controle("SONS-77", "F18", "Piano roll, synthé, enregistrement", "gêne", "Quand j'annule une prise micro", "Aucune piste vide ne reste.", enAttente = true),
         Recette.Controle("CMA-10", "F20", "Découpe", "gêne", "Quand j'ai choisi des morceaux", "Je vois comment en retirer un (bouton « Retirer » ou retoucher le morceau).", enAttente = true),
         Recette.Controle("SONS-29", "F18", "Piano roll, synthé, enregistrement", "gêne", "Quand le tuto montre l'accord pointillé de la mesure 2", "Il est au même temps qu'en mesure 1 et mon toucher ne pose pas d'accord parasite.", enAttente = true),
-        Recette.Controle("DIALOG-94", "F27", "Barre du haut et lecture", "gêne", "Quand le tuto est ouvert", "Je peux lire les textes de la feuille Tempo.", enAttente = true),
-        Recette.Controle("DIALOG-80", "F03", "Coquille (AppRoot)", "gêne", "Quand j'ai choisi une ambiance joyeuse", "La gamme annoncée et le clavier vont avec.", enAttente = true),
         Recette.Controle("LP-60", "F14", "Morceau, parties, timeline", "grave", "Quand j'ai enregistré une prise de pads", "Son clip dans Structure montre la forme d'onde et sa case du Live n'est pas vide.", enAttente = true),
         Recette.Controle("CMA-39", "F17", "Piano roll, synthé, enregistrement", "grave", "Va dans « Piano roll, synthé, enregistrement » et regarde", "Ma mélodie enregistrée joue le son que j'ai choisi pour la mélodie (Marimba), pas un piano.", enAttente = true),
         Recette.Controle("SONS-21", "F16", "Acid et MIDI", "grave", "Quand la tonalité du morceau est F ou A", "La 303 part de cette note et « Génère » donne des notes de cette tonalité.", enAttente = true),
     )
 
     /** The 12 gênes waiting for their values (the fiche's list). */
-    val EN_ATTENTE: List<String> = listOf("CMA-85", "CMA-92", "CMA-89", "SONS-77", "CMA-10", "SONS-29", "DIALOG-94", "DIALOG-80", "LP-60", "CMA-39", "SONS-21")
+    val EN_ATTENTE: List<String> = listOf("CMA-85", "CMA-92", "CMA-89", "SONS-77", "CMA-10", "SONS-29", "LP-60", "CMA-39", "SONS-21")
 }

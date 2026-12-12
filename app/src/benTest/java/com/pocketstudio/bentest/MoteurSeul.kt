@@ -207,13 +207,13 @@ object MoteurSeul {
 
     fun relancerLong() { relance?.invoke() }
 
-    /** « Moteur seul long » (DECISIONS 2026-12-09, the sound stop criterion): the three songs looped, 12 × 40 s each, 24 min. */
-    /** The songs played. */
-    val JOUES: List<String> = MoteurSeulMorceaux.NOMS
+    /** The songs played: acid_techno passed in v32 (lot BENTEST-V33), techno and pop only. */
+    val JOUES: List<String> = MoteurSeulMorceaux.NOMS - "acid_techno"
 
-    val NOMS_LONG: List<String> = List(12) { MoteurSeulMorceaux.NOMS }.flatten()
+    /** « Moteur seul long » (DECISIONS 2026-12-09, the sound stop criterion): the songs played looped, 40 s each, 24 min. */
+    val NOMS_LONG: List<String> = List(36 / JOUES.size) { JOUES }.flatten()
 
-    /** The button: the three songs ([long]: looped for 24 min), then the screen of lights. Main thread. */
+    /** The button: the songs played ([long]: looped for 24 min), then the screen of lights. Main thread. */
     /** MS29-04: the report's version is the app's own versionName (and its short commit), never a number typed by hand. */
     fun version(versionName: String?, commit: String): String =
         listOf(versionName?.takeIf { it.isNotBlank() } ?: "?", commit.take(7)).filter { it.isNotBlank() }.joinToString(" ")
@@ -237,7 +237,7 @@ object MoteurSeul {
             passage(
                 MoteurNatif, micro, File(app.filesDir, RAPPORT), File(app.cacheDir, "moteur-seul"), version,
                 maintenant = { System.nanoTime() / 1_000_000 }, attendre = { delay(it) }, io = Dispatchers.IO,
-                noms = if (long) NOMS_LONG else MoteurSeulMorceaux.NOMS,
+                noms = if (long) NOMS_LONG else JOUES,
             )
         }
     }
@@ -251,10 +251,10 @@ object MoteurSeul {
     suspend fun passage(
         moteur: Moteur, micro: Micro?, rapport: File, cache: File, version: String,
         maintenant: () -> Long, attendre: suspend (Long) -> Unit, io: CoroutineDispatcher,
-        noms: List<String> = MoteurSeulMorceaux.NOMS, secondes: Int = SECONDES,
+        noms: List<String> = JOUES, secondes: Int = SECONDES,
     ) {
         val (versionAvant, avant) = precedents(rapport, version)
-        val long = noms.size > MoteurSeulMorceaux.NOMS.size
+        val long = noms.size > JOUES.size
         _etat.value = Etat(visible = true, enCours = true, total = noms.size, version = version, versionAvant = versionAvant, avant = avant, long = long)
         Journal.action("Moteur seul : début (${noms.size} morceaux, version $version)")
         if (!moteur.disponible() || !moteur.demarrer()) {

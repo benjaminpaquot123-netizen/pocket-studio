@@ -65,8 +65,12 @@ android {
         targetSdk = 37
         versionCode = ciVersionCode
         // BenStudio Test v19 installs over v18 (built locally at 1): its own number, the real app's untouched.
-        if (benTest && envVersionCode == null) versionCode = 22
         versionName = "0.$phase.$ciVersionCode"
+        // BenStudio Test v33 (lot BENTEST-V33): installs over v32 (0.22.32).
+        if (benTest && envVersionCode == null) {
+            versionCode = 33
+            versionName = "0.$phase.33"
+        }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GITHUB_REPO", "\"benjaminpaquot123-netizen/pocket-studio\"")
         buildConfigField("String", "RELEASE_CHANNEL", "\"$releaseChannel\"")

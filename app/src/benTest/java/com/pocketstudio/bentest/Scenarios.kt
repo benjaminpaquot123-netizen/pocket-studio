@@ -2122,6 +2122,15 @@ class Scenarios(
             "v19_fix_lot_aide_2", "v19_fix_fix_er2", "v19_fix_n29", "v15_fix_cs_g2_dubstep", "v15_fix_cs_g2_zero", "v15_fix_cs_g1",
             "v15_fix_p_g12", "v15_fix_p_g15", "v15_fix_cs_9", "v15_fix_p_g7", "v15_fix_cs_7", "v16_fix_c1",
         )
+        /**
+         * The robot steps Benjamin's 0.22.32 report saw pass, green or orange (lot BENTEST-V33): « Tout tester » no
+         * longer plays them. « ouverture » stays: every other step needs the studio open.
+         */
+        val PASSES_V32 = setOf(
+            "v19_fix_rev_73", "style_jump_up_froid", "style_trance", "style_house", "style_dubstep", "style_dnb_chaud",
+            "perte_son", "changement_kit", "fuite_memoire", "demarrage_froid", "arret_brutal", "tampon_large",
+            "export_m4a", "export_wav", "export_flac", "guide_house", "guide_trap", "guide_techno", "rotation",
+        )
         val PAQUETS = listOf(RAPIDE, COMPLET, RATES, PARTIE_1, PARTIE_2, RecetteRobot.PAQUET)
         const val DUREE_COMPLET_MAX_S = 65 * 60
         private const val PAQUET = "paquet"

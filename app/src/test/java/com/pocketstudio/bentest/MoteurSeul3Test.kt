@@ -95,14 +95,14 @@ class MoteurSeul3Test {
         passer(Faux(mode = "AAudio exclusif, MMAP oui"), rapport)
         val md = MoteurSeul.markdown(rapport.readText())!!
         assertTrue(md, md.contains("Mode audio"))
-        assertEquals(md, 3, md.lines().count { it.startsWith("| ") && it.contains("AAudio exclusif, MMAP oui") })
+        assertEquals(md, MoteurSeul.JOUES.size, md.lines().count { it.startsWith("| ") && it.contains("AAudio exclusif, MMAP oui") })
         val lu = rapport.readLines().drop(1).map { MoteurSeul.Resultat.de(it)!!.second }
         assertTrue(lu.all { it.mode == "AAudio exclusif, MMAP oui" })
         // An engine that cannot say, and the lines of the versions before: « inconnu », never a guess.
         val autre = tmp.root.resolve("autre.tsv")
         passer(Faux(mode = null), autre)
         val md2 = MoteurSeul.markdown(autre.readText())!!
-        assertEquals(md2, 3, md2.lines().count { it.startsWith("| ") && it.contains("inconnu") })
+        assertEquals(md2, MoteurSeul.JOUES.size, md2.lines().count { it.startsWith("| ") && it.contains("inconnu") })
         val ancien = "2026-12-01 10:00\tv26\ttechno\t1200\t0\t40\t20\t-6\t0\t-\t-\t40"
         assertEquals(null, MoteurSeul.Resultat.de(ancien)!!.second.mode)
     }

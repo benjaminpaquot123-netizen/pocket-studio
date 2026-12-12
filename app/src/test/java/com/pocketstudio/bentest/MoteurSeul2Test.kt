@@ -67,7 +67,7 @@ class MoteurSeul2Test {
         )
     }
 
-    private fun passer(moteur: Faux, rapport: File, version: String, secondes: Int = 2, noms: List<String> = MoteurSeulMorceaux.NOMS) = runBlocking {
+    private fun passer(moteur: Faux, rapport: File, version: String, secondes: Int = 2, noms: List<String> = MoteurSeul.JOUES) = runBlocking {
         MoteurSeul.passage(
             moteur, null, rapport, tmp.newFolder(), version,
             maintenant = { moteur.t }, attendre = { moteur.t += it }, io = Dispatchers.Unconfined, noms = noms, secondes = secondes,
@@ -143,11 +143,11 @@ class MoteurSeul2Test {
         val lignes = md.lines()
         assertEquals("# Moteur seul", lignes[0])
         // The last pass only, one verdict line per song, before anything else.
-        val verdicts = lignes.filter { it.startsWith("- ") }.take(3)
-        assertEquals(listOf("techno", "acid_techno", "pop"), verdicts.map { it.removePrefix("- ").substringBefore(" :") })
+        val verdicts = lignes.filter { it.startsWith("- ") }.take(MoteurSeul.JOUES.size)
+        assertEquals(MoteurSeul.JOUES, verdicts.map { it.removePrefix("- ").substringBefore(" :") })
         assertTrue(verdicts.toString(), verdicts.all { it.contains("À REVOIR") && it.contains("coupure") })
         assertTrue(verdicts.toString(), verdicts.none { it.contains("non mesurée") })
-        assertTrue(md, md.lines().count { it.startsWith("| ") && it.contains("< 50 %") } >= 3)
+        assertTrue(md, md.lines().count { it.startsWith("| ") && it.contains("< 50 %") } >= MoteurSeul.JOUES.size)
         // A damaged line with an out-of-range bin never breaks the report.
         rapport.appendText(rapport.readLines().last().split("\t").toMutableList().also { it[12] = "9"; it[13] = "9" }.joinToString("\t") + "\n")
         assertTrue(MoteurSeul.markdown(rapport.readText())!!.startsWith("# Moteur seul"))
@@ -183,9 +183,9 @@ class MoteurSeul2Test {
         val noms = MoteurSeul.NOMS_LONG
         val secondes = noms.size * MoteurSeul.SECONDES
         assertTrue("$secondes s", secondes in 23 * 60..25 * 60)
-        assertEquals(MoteurSeulMorceaux.NOMS, noms.take(3))
-        assertEquals(MoteurSeulMorceaux.NOMS.toSet(), noms.toSet())
-        assertEquals(noms.size / 3, noms.count { it == "pop" })
+        assertEquals(MoteurSeul.JOUES, noms.take(MoteurSeul.JOUES.size))
+        assertEquals(MoteurSeul.JOUES.toSet(), noms.toSet())
+        assertEquals(noms.size / MoteurSeul.JOUES.size, noms.count { it == "pop" })
         // The long run passes as many lines as songs played, marked long.
         val rapport = tmp.root.resolve("rapport.tsv")
         passer(Faux(), rapport, "v27", secondes = 1, noms = noms)

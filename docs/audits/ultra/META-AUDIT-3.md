@@ -12,7 +12,7 @@ Les trois réponses sont « oui », et pour la même raison : aujourd'hui l'effo
 
 1. **Trouver plus.** Les vrais bugs sont trouvés par Benjamin et par le robot sur son téléphone, pas par les vagues de testeurs IA. Sur 26 défauts que Benjamin a trouvés à la main, le banc en avait vu 9. Une vague de testeurs IA a coûté 102 $ pour zéro défaut grave. Pendant ce temps, huit sortes de détecteurs automatiques, qui ne coûtent aucun quota, ne sont pas branchés, et les tests de nuit regardent un code vieux de trois semaines.
 2. **Réparer plus vite.** Une équipe répare son lot en 30 minutes ; le lot attend ensuite environ 2 heures à la porte. Seuls 18 paquets sur 50 sont verts du premier coup ; 8 à 10 heures par jour partent en paquets rouges. Deux causes font 28 rouges sur 33 : un test « de tout l'écran » que le lot n'avait pas joué (17), et un test instable (11). Les deux se règlent par une machine, pas par une règle de plus.
-3. **Dépenser moins.** Un lot écrit très peu et relit énormément : 10 à 15 millions de jetons relus pour 50 000 à 90 000 écrits, et sa mémoire déborde et se résume 2 à 4 fois en 45 minutes. Les deux fichiers les plus touchés de l'appli pèsent 700 000 et 388 000 signes : le premier ne tient même pas dans la mémoire d'une équipe. La règle « un lot au-dessus de 2 $ = une ligne » a sonné 287 fois sur 303 : elle ne sert plus. Le coût du chef en décembre n'est écrit nulle part.
+3. **Dépenser moins.** Un lot écrit très peu et relit énormément : 10 à 15 millions de jetons relus pour 50 000 à 90 000 écrits. Il fait 90 à 130 appels, et chaque appel repaie toute sa mémoire, dont 63 000 jetons de base avant la première ligne de code. La mémoire déborde et se résume 2 à 4 fois par lot. Ce qui multiplie les appels : le code exploré à petites touches (60 à 106 petites lectures par lot), dans des fichiers géants (700 000 et 388 000 signes pour les deux plus touchés). La règle « un lot au-dessus de 2 $ = une ligne » a sonné 287 fois sur 303 : elle ne sert plus. Le coût du chef en décembre n'est écrit nulle part.
 
 Un point à savoir avant de choisir : à 3 équipes ou à 6, un bug réparé coûte pareil (2,96 $ contre 2,75 $, mesuré les 7 et 8 décembre). Le nombre d'équipes règle la vitesse, pas le prix du bug.
 
@@ -24,7 +24,9 @@ Cinq enquêtes en lecture seule (qui trouve les bugs, quels détecteurs existent
 - **Estimé** : calculé à partir de mesures ; le calcul est dit.
 - **Pas mesuré** : personne ne le note aujourd'hui (liste au § 8).
 
-Coût de cet audit : 13,4 $ au moment d'écrire ce rapport (compteur de la discussion).
+Coût de cet audit : 13,4 $ au moment d'écrire ce rapport (compteur de la discussion), environ 17 $ à la fin (estimé).
+
+Une correction en route, gardée ici parce qu'elle sert de leçon : la première version de ce rapport disait qu'une équipe lisait 69 000 jetons en arrivant, d'après la taille des fichiers. Une sonde dans les journaux de deux lots a montré que non (§ 5.2). Un chiffre calculé sur le papier se vérifie dans un vrai journal avant de servir.
 
 ## 3. Trouver plus de bugs
 
@@ -101,6 +103,8 @@ Aucun rouge ne vient d'un conflit de fusion. Quatre rouges viennent d'un paquet 
 - **V6. Tri « rouge d'abord » et lots par fichier chaud.** 41 % des défauts d'une fiche n'étaient pas réparables par le lot (22 % déjà faits, 19 % hors liste). Le tri écrit le test rouge de chaque défaut avant d'ouvrir les lots : le « déjà fait » sort tout de suite, et le test dit dans quel fichier est la faute. Un fichier chaud = un lot qui prend tous ses défauts.
 - **V7. Défaut qui revient : pas de troisième essai à l'aveugle.** Après deux « tenté » sans constat, une page de recherche de cause (ce qui a été essayé, ce qui a été mesuré) avant tout nouveau lot.
 
+- **V8. Découper les deux fichiers géants pendant la pause**, quand aucun lot n'est ouvert dessus. `AppRoot.kt` (388 000 signes) : ses écrans rangés par fonction dans des fichiers du même dossier, sans changer une ligne de comportement. `RhythmViewModel.kt` (700 000 signes) : par domaine, une extraction à la fois. Gain : les lots ne font plus la file sur deux fichiers (5 équipes tombées à 2 le 8 décembre), les lectures visent juste. Garde-fou : un lot par fichier, seul sur son fichier ; tous les tests et les captures verts avant et après, sans en toucher un seul.
+
 Gain d'ensemble (estimé) : si V1 et V2 tiennent, la part des paquets verts du premier coup passe de 36 % à environ 75 %, et le temps perdu de 8 à 10 heures par jour à 2 ou 3.
 
 ## 5. Dépenser moins de quota
@@ -121,10 +125,30 @@ Gain d'ensemble (estimé) : si V1 et V2 tiennent, la part des paquets verts du p
 
 ### 5.2 Constats
 
-- **Le billet d'entrée : moins gros qu'on le craignait.** `EN-COURS.md` pèse 197 112 signes (696 lignes, 16 fois plus qu'il y a trois semaines) et `CLAUDE.md` demande à chaque équipe de le lire : sur le papier, 69 000 jetons d'entrée. Sonde sur deux lots du 11 décembre, journaux lus du début à la fin : les équipes n'en lisent que le haut, une seule fois (`head -60` : 17 260 signes ; `sed -n 1,80p` : environ 21 000 signes), soit 9 à 10 % du fichier, et ne le relisent pas après un résumé de mémoire. Le billet réel est d'environ 15 000 jetons (`CLAUDE.md` 8 000 à 9 000, le haut du journal 5 000 à 6 000, la fiche). Deux défauts restent : la rubrique « En arrivant » est à la ligne 366, donc aucune des deux équipes ne l'a lue ; et ce que lit une équipe dépend de ce qu'elle choisit de couper.
-- **La mémoire déborde 2 à 4 fois par lot.** Même sonde : 4 résumés de mémoire en 13 minutes pour COQUILLE-7 (08 h 49, 08 h 53, 08 h 57, 09 h 02), 2 pour RESTES-4. Le seuil est à 144 000 jetons.
-- **Des fichiers géants.** `RhythmViewModel.kt` : 700 000 signes (plus que la mémoire entière d'une équipe). `AppRoot.kt` : 388 000. Sept fichiers de l'appli sur 263 dépassent 100 000 signes. Ce sont aussi les deux fichiers qui mettent les lots à la file (§ 4.1).
-- **Un lot relit énormément et écrit très peu.** Deux lots du 11 décembre (compteurs des discussions) : COQUILLE-7, 9,63 $ : 15,0 millions de jetons relus en mémoire, 0,63 million mis en mémoire, 0,09 million écrits. RESTES-4, 6,06 $ : 10,0 millions relus, 0,41 million mis en mémoire, 0,05 million écrits. La mémoire a donc été réécrite en entier quatre à cinq fois par lot. Partage du coût (estimé avec les rapports de prix habituels, qui retombent à 1 à 4 % près sur ces deux montants) : relecture environ la moitié, mise en mémoire environ 40 %, écriture environ 15 %.
+**Un lot vu de l'intérieur** (sonde sur deux lots du 11 décembre, journaux lus du début à la fin ; mesuré) :
+
+| | COQUILLE-7 | RESTES-4 |
+|---|---|---|
+| Coût | 9,63 $ | 6,06 $ |
+| Durée | 45 min | 37 min |
+| Appels au modèle | 127 | 86 |
+| Jetons relus en mémoire | 15,0 millions | 10,0 millions |
+| Jetons mis en mémoire | 0,63 million | 0,41 million |
+| Jetons écrits | 0,09 million | 0,05 million |
+| Résumés de mémoire | 4 (en 13 minutes) | 2 |
+| Petites lectures (git, grep, sed) | 106 | 60 |
+| Commandes Gradle, texte reçu | 17, 8 855 signes | 19, 9 631 signes |
+
+- **La base.** La mémoire d'une équipe pèse 63 000 jetons au premier appel, avant toute lecture de code : consignes du système, outils, `CLAUDE.md` (8 000 à 9 000), fiche. Elle est repayée à chaque appel : 127 × 63 000 = 8 millions sur les 15 relus, soit la moitié.
+- **Les résumés.** Après un résumé, la mémoire repart d'environ 100 000 jetons, pas de 63 000 ; le seuil est à 144 000. Il reste 42 000 jetons de marge, d'où un résumé toutes les quatre à cinq minutes. Chaque résumé remet environ 100 000 jetons en mémoire : pour COQUILLE-7, environ 400 000 des 626 000 jetons mis en mémoire, soit un quart de son coût (estimé).
+- **Les petites touches.** 106 lectures de 3 200 signes en moyenne, toutes par `sed`, `grep` ou `git` ; aucune par l'outil de lecture. Chacune paie toute la mémoire : environ 0,04 $ la lecture (estimé), quelle que soit sa taille.
+- **Ce qui marche.** Les journaux Gradle arrivent bien résumés (9 000 signes pour 17 commandes) : la règle « résumé des journaux » tient.
+- **Partage du coût d'un lot** (estimé avec les rapports de prix habituels, qui retombent à 1 à 4 % près sur les deux montants) : relecture environ la moitié, mise en mémoire environ 40 %, écriture environ 15 %.
+
+**Autour du lot :**
+
+- **Le journal `EN-COURS.md`** pèse 197 112 signes (696 lignes, 16 fois plus qu'il y a trois semaines) et `CLAUDE.md` demande à chaque équipe de le lire. Dans la sonde, les équipes n'en lisent que le haut, une seule fois (`head -60` : 17 260 signes ; `sed -n 1,80p` : environ 21 000), soit 9 à 10 % du fichier, et ne le relisent pas après un résumé. Il ne coûte donc pas cher en quota. Mais la rubrique « En arrivant » est à la ligne 366 : aucune des deux équipes ne l'a lue.
+- **Des fichiers géants.** `RhythmViewModel.kt` : 700 000 signes, plus que la mémoire entière d'une équipe. `AppRoot.kt` : 388 000. Sept fichiers de l'appli sur 263 dépassent 100 000 signes. Ce sont aussi les deux fichiers qui mettent les lots à la file (§ 4.1).
 - **La règle des 2 $ ne sert plus** : elle sonne 287 fois sur 303, donc personne ne l'entend.
 - **Le chef.** Coût à vie : 12 264 $, dont la plus grande part date d'avant la mi-novembre. Son coût de décembre n'est écrit nulle part. Mesure courte du 11 décembre au soir : 1,51 $ en 55 minutes pour 4 réveils, soit 0,04 à 0,09 $ par geste à 120 000 à 150 000 jetons de mémoire. Il écrit le même état dans trois fichiers (39 à 222 commits de texte seul par jour).
 - **`CLAUDE.md`** fait 8 000 à 9 000 jetons, chargés dans chaque discussion et chaque sous-agent ; trois chapitres de méthode se recouvrent, et `PLAN-TOUR-10` § 8.3 y comptait 20 doublons ou contradictions.
@@ -133,11 +157,11 @@ Gain d'ensemble (estimé) : si V1 et V2 tiennent, la part des paquets verts du p
 
 ### 5.3 Propositions
 
-- **Q1. `EN-COURS.md` en une page.** État seul (discussions ouvertes, lots suivants, ce qui attend Benjamin, ce qui n'est pas vert), 6 000 signes au plus, « En arrivant » en tête ; le journal part dans `EN-COURS-JOURNAL.md`, que personne ne lit en arrivant. Gain en quota : petit (2 à 4 % d'un lot, estimé), puisque les équipes coupent déjà. Le vrai gain : toutes lisent la même chose, consignes d'arrivée comprises. Garde-fou : la taille du fichier est vérifiée dans « Quick checks ».
-- **Q2. Le chef passe la main à 100 000 jetons** à un chef neuf qui repart d'`EN-COURS.md` (une page), et écrit une ligne par jour : date, coût cumulé (`get_session`). Gain : chaque geste du chef repaie moitié moins de mémoire ; son coût devient enfin mesuré.
-- **Q3. Un état, un fichier.** `EN-COURS.md` porte l'état ; `PROGRESS.md` y renvoie en dix lignes ; `DECISIONS.md` ne reçoit que les vraies décisions, plus les coûts.
+- **Q1. Moins d'appels par lot.** Une ligne dans le gabarit de fiche : « regroupe tes lectures : plusieurs fichiers et plusieurs recherches dans un seul appel ». Et une fiche qui donne le fichier et les lignes de chaque défaut (le tri « rouge d'abord » de V6 les fournit). Gain (estimé) : un tiers d'appels en moins, soit 10 à 15 % du coût d'un lot. Preuve : le nombre d'appels par défaut réparé, lu dans le compteur de la discussion, avant et après.
+- **Q2. Le chef passe la main à 100 000 jetons** à un chef neuf qui repart d'`EN-COURS.md`, et écrit une ligne par jour : date, coût cumulé (`get_session`). Gain : chaque geste du chef repaie moins de mémoire ; son coût devient enfin mesuré.
+- **Q3. `EN-COURS.md` en une page, un état dans un seul fichier.** État seul (discussions ouvertes, lots suivants, ce qui attend Benjamin, ce qui n'est pas vert), 6 000 signes au plus, « En arrivant » en tête ; le journal part dans `EN-COURS-JOURNAL.md` ; `PROGRESS.md` y renvoie en dix lignes ; `DECISIONS.md` ne reçoit que les vraies décisions. Gain en quota pour les équipes : petit (2 à 4 % d'un lot, estimé), puisqu'elles coupent déjà. Le vrai gain : toutes lisent la même chose, consignes d'arrivée comprises, et le chef écrit une fois au lieu de trois. Garde-fou : la taille du fichier est vérifiée dans « Quick checks ».
 - **Q4. Remplacer la règle des 2 $ par une alerte qui sert** : un lot qui passe 10 $ s'arrête et dit où il en est ; une discussion neuve reprend le reste. Suivre le prix par défaut réparé (2,82 $ aujourd'hui) plutôt que le prix par lot.
-- **Q5. `CLAUDE.md` en deux** : les règles pour tous (courtes) et un fichier lu par le chef seul. Les règles datées de Benjamin restent mot pour mot ; elles changent seulement de fichier. À faire par le chef, avec son accord.
+- **Q5. `CLAUDE.md` en deux** : les règles pour tous (courtes) et un fichier lu par le chef seul. Les règles datées de Benjamin restent mot pour mot ; elles changent seulement de fichier. Gain (estimé) : 6 000 jetons de moins sur les 63 000 de base, soit environ 3 % par lot, pour toujours. À faire par le chef, avec l'accord de Benjamin.
 - **Q6. Moins de vérification payante, plus de vérification gratuite** : T1 à T5 ne coûtent aucun quota à l'usage ; T6 divise les vagues par deux.
 - **Q7. Moins de lots de correction** : 17 lots de correction de paquet ont coûté 82 $ (12 % des lots mesurés), plus 12,5 $ de recherche de cause. V1 et V2 en retirent la plus grande part.
 
@@ -157,6 +181,7 @@ Gain d'ensemble (estimé) : si V1 et V2 tiennent, la part des paquets verts du p
 | Lots regroupés par fichier chaud | **pas appliqué** (56 lots de 4 défauts, 19 % de bloqués) |
 | Un seul lot pour les captures | pas fait |
 | Lecture d'arrivée courte | appliquée le 19 novembre ; le fichier a regrossi de 16 fois, les équipes s'en sortent en n'en lisant que le haut |
+| Mémoire courte (seuil à 144 000) | posé ; donne 2 à 4 résumés par lot, effet net jamais mesuré |
 | Durée de vie d'une heure pour la mémoire des sous-agents (METHODE-V4) | jamais posé ; à vérifier avant de le poser |
 
 Leçon : ce qui a tenu, c'est ce qu'un script ou la CI impose. Ce qui dépend de la mémoire du chef retombe en deux semaines. D'où le parti pris de ce rapport : des machines, pas des règles en plus.
@@ -165,16 +190,17 @@ Leçon : ce qui a tenu, c'est ce qu'un script ou la CI impose. Ce qui dépend de
 
 | Nº | Changement | Sert à | Effort | Gain attendu |
 |---|---|---|---|---|
-| 1 | Q1 `EN-COURS.md` en une page, taille gardée par la CI | dépenser moins | une heure du chef | 2 à 4 % par lot (estimé), consignes d'arrivée enfin lues |
+| 1 | Q1 lectures groupées (une ligne dans le gabarit de fiche) | dépenser moins | dix minutes du chef | 10 à 15 % par lot (estimé) |
 | 2 | V1 relance automatique des instables | vite | un lot banc | un rouge sur trois |
-| 3 | V3 entrée de paquet par script, avec T1 tests de nuit sur l'intégration | vite, trouver | un lot banc | environ 2 h par jour, la nuit qui teste le vrai code |
+| 3 | V3 entrée de paquet par script, avec T1 tests de nuit sur l'intégration | vite, trouver | un lot banc | environ 2 h par jour ; la nuit teste le vrai code |
 | 4 | V2 garde transverse par étiquette | vite | un lot banc | un rouge sur deux |
 | 5 | V4 et V5 CI plus courte, pas de CI pour du texte | vite | un lot banc | 10 à 12 minutes par passage |
-| 6 | Q2 et Q3 chef à mémoire courte, coût noté chaque jour | dépenser moins | règle du chef | à mesurer |
-| 7 | T2 robot de BenStudio Test qui alerte | trouver | un lot bentest | les bugs de son vus du premier coup |
-| 8 | T3 analyse automatique à base gelée | trouver | un à deux lots banc | des familles entières de bugs, sans quota |
-| 9 | T4 et T5 explorateurs de nuit, captures bloquantes | trouver | deux lots banc | plantages et écrans abîmés, sans quota |
-| 10 | T6, Q4, Q5, V6, V7 règles | les trois | texte | tient la dépense |
+| 6 | Q2 et Q3 chef à mémoire courte, coût noté chaque jour, `EN-COURS.md` en une page | dépenser moins | règle du chef | à mesurer |
+| 7 | V8 découpe des deux fichiers géants | vite, dépenser moins | deux lots, pendant la pause | plus de file sur deux fichiers |
+| 8 | T2 robot de BenStudio Test qui alerte | trouver | un lot bentest | les bugs de son vus du premier coup |
+| 9 | T3 analyse automatique à base gelée | trouver | un à deux lots banc | des familles entières de bugs, sans quota |
+| 10 | T4 et T5 explorateurs de nuit, captures bloquantes | trouver | deux lots banc | plantages et écrans abîmés, sans quota |
+| 11 | T6, Q4, Q5, V6, V7 règles | les trois | texte | tient la dépense |
 
 Les numéros 1 à 5 tiennent en une demi-journée à une équipe, et se remboursent dès les paquets suivants.
 
@@ -186,6 +212,10 @@ Les numéros 1 à 5 tiennent en une demi-journée à une équipe, et se rembours
 - Les faux verts du banc (seuls les faux défauts sont comptés).
 - Le coût des tours 0 à 13.
 - Le plafond de jobs GitHub en même temps, et ce qu'il fait attendre.
+- Ce qu'il y a dans les 63 000 jetons de base d'une équipe, hors `CLAUDE.md` (outils chargés d'office), et si on peut l'alléger.
+- La bonne taille d'un lot : un résumé de mémoire remet 100 000 jetons en mémoire, une discussion neuve 63 000 ; à essayer sur un paquet, en dollars par défaut réparé.
+- La durée de vie de la mémoire tampon (une heure aujourd'hui, d'après le prix payé) contre cinq minutes : moins cher à l'écriture, mais perdu à chaque attente longue. À mesurer avant d'y toucher.
+- La sonde ne porte que sur deux lots : à refaire sur dix avant d'en tirer une règle.
 
 ## 9. Ce qui n'est pas vert
 

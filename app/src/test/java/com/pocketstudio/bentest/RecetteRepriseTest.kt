@@ -96,7 +96,7 @@ class RecetteRepriseTest {
         )
         val r = Recette.rapport(notes)!!
         assertTrue(r.contains("Partie 1 sur ${parties.size} : 1 sur 50 faits"))
-        assertTrue(r.contains("Partie 2 sur ${parties.size} : 1 sur 50 faits"))
+        assertTrue(r.contains("Partie 2 sur ${parties.size} : 1 sur ${parties[1].size} faits"))
         assertTrue(r.contains(parties[1][4].id) && r.contains("rien ne se passe"))
         // 99 controls since lot BENTEST-V33: two parts, both begun here.
         if (parties.size > 2) assertTrue(r.contains("Parties pas commencées : 3")) else assertFalse(r.contains("Parties pas commencées"))

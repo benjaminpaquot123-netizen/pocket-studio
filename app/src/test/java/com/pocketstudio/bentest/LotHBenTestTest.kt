@@ -107,8 +107,11 @@ class LotHBenTestTest {
         assertTrue(RecetteRobot.combien() >= 10)
         assertEquals(RecetteRobot.combien(), RecetteRobot.LISTE.size)
         assertTrue(RecetteRobot.resume(), RecetteRobot.resume().startsWith("${RecetteRobot.combien()} contrôles sur ${all.size}"))
-        // Every robot recipe names a real control.
-        assertTrue(RecetteRobot.RECETTES.keys.all { id -> all.any { it.id == id } })
+        // Every robot recipe names a real control, except the 23 whose controls passed in v32 (BENTEST-V33): their recipes
+        // stay for the older tests but are no longer played, since the recette no longer lists them.
+        val orphelines = RecetteRobot.RECETTES.keys.filter { id -> all.none { it.id == id } }
+        assertEquals(orphelines.toString(), 23, orphelines.size)
+        assertTrue(RecetteRobot.LISTE.none { it.id in orphelines })
     }
 
     /**

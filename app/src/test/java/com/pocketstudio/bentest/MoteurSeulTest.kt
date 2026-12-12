@@ -118,8 +118,9 @@ class MoteurSeulTest {
             assertTrue("${it.morceau}: ${it.secondes} s", it.secondes in 39.0..41.0)
             assertTrue("${it.morceau}: no command sent", it.commandes > 1000)
         }
-        // Each song 40 s on the clock, nothing more: 3 × 40 s.
-        assertTrue("clock ${moteur.t} ms", moteur.t in 120_000L..121_000L)
+        // Each song 40 s on the clock, nothing more: JOUES.size × 40 s.
+        val attendu = MoteurSeul.JOUES.size * 40_000L
+        assertTrue("clock ${moteur.t} ms", moteur.t in attendu..attendu + 1_000L)
         assertTrue(moteur.recues.count { it >= 0 } > 3000)
         assertEquals(1, moteur.demarre); assertEquals(1, moteur.libere)
         // No activity of the app was started.

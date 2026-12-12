@@ -108,4 +108,4 @@
 - [x] 2026-12-12 : ranger le rapport BenStudio Test 0.22.32 avec débrief (tenu : docs/RETOURS.md).
 - [x] 2026-12-12 : BenStudio Test v33 sans les tests déjà réussis en v32, relue avant compilation, envoyée par fichier. État : tenu, envoyée le 2026-12-12 (eq/bentest-v33 5c8d1e99).
 - [x] 2026-12-12 : plan de préparation pour réparer le robot BenStudio Test (tout ce qu'ont appris les rapports), écrit par Fable moyen, relu par Fable élevé. État : tenu, `docs/audits/ultra/PLAN-ROBOT.md` (c1c00ae2).
-- [ ] 2026-12-12 : plan d'action pour la reprise (quota plein : autant de discussions que possible, en gardant les audits en ligne de mire), écrit par Fable moyen, relu par Fable élevé. État : écriture en cours.
+- [ ] 2026-12-12 : plan d'action pour la reprise (quota plein : autant de discussions que possible, en gardant les audits en ligne de mire), écrit par Fable moyen, relu par Fable élevé. État : tenu, `docs/audits/ultra/PLAN-ACTION.md` (5d80a6af).

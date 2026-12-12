@@ -2019,3 +2019,4 @@
 
 - 2026-12-11 : pause du chantier après le tri du tour 16 (Benjamin : « Une fois que les tutos sont terminé et classé tu mets le chantier en pause »). Raison : sa demande. Retour arrière : son go relance la file (paquets 19/20 puis réparations graves/bloquants du tour 16).
 - 2026-12-11 : tour 16 a coûté 84,43 $ (prévu 40-55 $) : 12 sièges de 250 gestes et des reprises du banc. Raison : demande de Benjamin. Prochaine vague : 6 sièges ou 150 gestes. Retour arrière : revenir à 12 sièges si Benjamin le demande.
+- 2026-12-12 : audit de la méthode de débug (`docs/audits/ultra/META-AUDIT-3.md`) rendu en propositions seulement : rien changé dans `CLAUDE.md`, la CI, les réglages ni l'appli. Raison : audit et correction ne se mélangent pas, chantier en pause, les règles datées de Benjamin ne se réécrivent pas sans lui. Retour arrière : supprimer le fichier.

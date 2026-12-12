@@ -107,3 +107,4 @@
 - [ ] 2026-12-12 : appliquer tout le méta-audit 3 (réglages 2 à 5, un lot banc à la fois, puis EN-COURS en une page, découpe AppRoot et RhythmViewModel, T2 à T5, Q2, V6). État : en attente, Benjamin a demandé d'abord la v33 sans réparation.
 - [x] 2026-12-12 : ranger le rapport BenStudio Test 0.22.32 avec débrief (tenu : docs/RETOURS.md).
 - [x] 2026-12-12 : BenStudio Test v33 sans les tests déjà réussis en v32, relue avant compilation, envoyée par fichier. État : tenu, envoyée le 2026-12-12 (eq/bentest-v33 5c8d1e99).
+- [ ] 2026-12-12 : plan de préparation pour réparer le robot BenStudio Test (tout ce qu'ont appris les rapports), écrit par Fable moyen, relu par Fable élevé. État : écriture en cours.

@@ -15,11 +15,11 @@ Le texte que Benjamin colle en ouvrant une discussion, ou que le chef met dans u
 > **Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : une ligne au chef (`send_message`), puis tu continues le reste de ta fiche en attendant sa réponse. Jamais de question à Benjamin, jamais de décision hors de ta fiche.
 > **Travailler en silence.** Aucun récit, aucun résumé, aucun texte pour Benjamin dans ta discussion. Tu n'écris qu'au chef, une ligne, à trois moments : « prêt », « demande / bloqué », « fini ». Sorties de commandes filtrées (`tail`, `grep`).
 
-### Troisième règle de toute fiche (2026-12-12, `META-AUDIT-3.md` Q1 ; règle dans `CLAUDE.md`, « Lots et équipes »)
+### Troisième règle de toute fiche (2026-12-12, `META-AUDIT-3.md` Q1 ; règle dans `CLAUDE.md`, « Lots et équipes » ; à l'essai)
 
 À ajouter à la fin de chaque fiche, mot pour mot :
 
-> **Regrouper ses lectures.** Chaque appel repaie toute ta mémoire. Plusieurs fichiers et plusieurs recherches dans un seul appel, jamais un fichier ou une recherche par appel.
+> **Regrouper ses lectures.** Chaque appel repaie toute ta mémoire. Liste d'abord ce qu'il te faut voir, puis demande tout en un seul appel (plusieurs tranches de fichiers, plusieurs recherches) ; un appel pour une seule lecture seulement quand rien d'autre n'est à lire. Toujours par tranches de lignes ou par recherche : jamais en entier un fichier de plus de 2 000 lignes.
 
 Et la fiche donne, pour chaque défaut, son fichier et ses lignes quand le tri les connaît : l'équipe ne les cherche pas.
 

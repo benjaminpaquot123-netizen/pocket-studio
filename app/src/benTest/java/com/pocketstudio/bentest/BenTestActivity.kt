@@ -79,9 +79,9 @@ class BenTestActivity : ComponentActivity() {
                 LaunchedEffect(Unit) { Robot.look(this@BenTestActivity) }
                 val candidats = remember(etat.running, etat.verdict) { Robot.candidats(this@BenTestActivity) }
                 // The checklist's answers, on the phone's disk after each touch: Benjamin can stop at any time.
-                var notes by remember { mutableStateOf(runCatching { Robot.recette(this@BenTestActivity).lire() }.getOrDefault(emptyMap())) }
+                var notes by remember { mutableStateOf(runCatching { Robot.recette(this@BenTestActivity).lire().filterValues { it.version == BenTestVersion.NOM } }.getOrDefault(emptyMap())) }
                 // Lot H, H2: the robot's answers on the recette appear once its run ends.
-                LaunchedEffect(etat.running) { if (!etat.running) runCatching { notes = Robot.recette(this@BenTestActivity).lire() } }
+                LaunchedEffect(etat.running) { if (!etat.running) runCatching { notes = Robot.recette(this@BenTestActivity).lire().filterValues { it.version == BenTestVersion.NOM } } }
                 // « Moteur seul »: the engine alone, its own screen over the menu while it plays and after.
                 val moteurSeul by MoteurSeul.etat.collectAsStateWithLifecycle()
                 if (moteurSeul.visible) MoteurSeulEcran(moteurSeul, retour = MoteurSeul::fermer)
@@ -120,7 +120,7 @@ class BenTestActivity : ComponentActivity() {
                             val carnet = Robot.recette(this@BenTestActivity)
                             runCatching { carnet.noter(id, r) }
                             // Last answer wins, on disk and here: a failed write or read never loses the answer on screen.
-                            notes = runCatching { carnet.lire() }.getOrDefault(notes) + (id to Recette.Note(r))
+                            notes = runCatching { carnet.lire() }.getOrDefault(notes).filterValues { it.version == BenTestVersion.NOM } + (id to Recette.Note(r, version = BenTestVersion.NOM))
                         },
                     ),
                     notes = notes,

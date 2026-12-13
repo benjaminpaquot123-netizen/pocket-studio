@@ -47,7 +47,7 @@ object Rapport {
             else -> if (faussee(lines, e.name)) Feu.GRIS else lumieres(lines, e.name).let { l ->
                 // R2-bis: a CPU-only orange the recipe kept (V26-03b) never hides a grey (unmeasured) end.
                 val gris = l.any { it.first == Feu.GRIS }
-                Feu.pire(l.filterNot { gris && it.first == Feu.ORANGE && (Feux.chargeSeule(it.second) || it.second.startsWith(Ecoute.INDICATIF_V27)) }.map { it.first })
+                Feu.pire(l.filterNot { gris && it.first == Feu.ORANGE && (Feux.chargeSeule(it.second) || (it.second.startsWith(Ecoute.INDICATIF_V27) || INDICATIF_ANCIEN.containsMatchIn(it.second))) }.map { it.first })
             }
         }
     }
@@ -270,6 +270,9 @@ object Rapport {
 
     /** Robot R1: the section of what earlier runs left red, crashed or not conclusive (never in the verdict of now). */
     const val AVANT_TITRE = "Passages d'avant, pas rejoués"
+    /** The indicative tag as old logbooks wrote it (« indicatif » then a version), before robot R1. */
+    private val INDICATIF_ANCIEN = Regex("^indicatif v\\d+")
+    const val INTERROMPU = "commencé, jamais fini (l'appli s'est arrêtée, puis un nouveau passage ou une mise à jour est venu)"
 
     private fun quand(atMs: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(Date(atMs))
 
@@ -281,8 +284,15 @@ object Rapport {
         if (avant.isEmpty()) return emptyList()
         val rejouees = lines.filter { it.kind in ENDS }.map { it.step }.toSet()
         val labels = etapes.associate { it.name to it.label }
-        return avant.filter { it.kind in ENDS && it.step.isNotEmpty() }.map { it.step }.distinct().filter { it !in rejouees }.mapNotNull { step ->
+        return avant.filter { (it.kind in ENDS || it.kind == Carnet.DEBUT) && it.step.isNotEmpty() }.map { it.step }.distinct().filter { it !in rejouees }.mapNotNull { step ->
             val i = avant.indexOfLast { it.step == step && it.kind in ENDS }
+            val debut = avant.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
+            if (debut > i) {
+                // Begun and never ended (the app died, then a new run or an update came before the pick-up).
+                val from = avant.subList(0, debut).indexOfLast { it.kind == Carnet.PASSAGE }
+                val version = if (from >= 0) avant[from].text.ifEmpty { "?" } else "?"
+                return@mapNotNull "⚪ non concluant · ${labels[step] ?: step} · version $version, ${quand(avant[debut].atMs)} : $INTERROMPU"
+            }
             val end = avant[i]
             // The step's own run: its lights read from its mark on.
             val from = avant.subList(0, i).indexOfLast { it.kind == Carnet.PASSAGE }

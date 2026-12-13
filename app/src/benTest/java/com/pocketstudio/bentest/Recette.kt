@@ -75,7 +75,9 @@ object Recette {
         @Synchronized
         fun noter(id: String, reponse: Reponse, texte: String = "") {
             file.parentFile?.mkdirs()
-            val line = listOf(id, reponse.code, texte, version, clock().toString()).joinToString("\t") { it.replace('\t', ' ').replace('\n', ' ') } + "\n"
+            // No version known (an old caller): the three columns of before, no date.
+            val cols = if (version.isEmpty()) listOf(id, reponse.code, texte) else listOf(id, reponse.code, texte, version, clock().toString())
+            val line = cols.joinToString("\t") { it.replace('\t', ' ').replace('\n', ' ') } + "\n"
             FileOutputStream(file, true).use { out ->
                 out.write(line.toByteArray(Charsets.UTF_8))
                 runCatching { out.fd.sync() }
@@ -122,7 +124,7 @@ object Recette {
         val notes = if (version == null) allNotes else allNotes.filterValues { it.version == version }
         val avant = if (version == null) emptyMap() else allNotes.filterValues { it.version != version }
         val parties = parties(controles)
-        if (parties.none { faits(it, notes) > 0 } && avant.isEmpty()) return null
+        if (parties.none { faits(it, notes) > 0 } && avant.values.none { it.reponse == Reponse.NON }) return null
         val sb = StringBuilder("# Recette de la reprise totale\n\n")
         if (version != null) sb.append("Version : ").append(version).append(" (seules ses réponses comptent).\n\n")
         val tous = controles.mapNotNull { notes[it.id] }

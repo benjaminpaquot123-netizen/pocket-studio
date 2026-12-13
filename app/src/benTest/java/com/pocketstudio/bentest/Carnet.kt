@@ -97,7 +97,7 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
 
         /**
          * The logbook [name] in [dir], opened by the app at [version] (robot R1, D2): one written by another version is
-         * moved, whole, to [AVANT] (in place of the one there) and the new version starts with an empty logbook.
+         * moved, whole, to the end of [AVANT] and the new version starts with an empty logbook.
          */
         fun ouvrir(dir: File, version: String, name: String = "carnet.tsv", clock: () -> Long = System::currentTimeMillis): Carnet {
             val c = Carnet(File(dir, name), clock)
@@ -111,7 +111,8 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
                         // A logbook with no mark says which version wrote it (« ? » when nothing says it).
                         val head = if (lire(text).firstOrNull()?.kind == PASSAGE) "" else
                             listOf((lire(text).firstOrNull()?.atMs ?: 0L).toString(), PASSAGE, "", before.ifEmpty { "?" }).joinToString("\t") { escape(it) } + "\n"
-                        c.avantFile.writeText(head + text, Charsets.UTF_8)
+                        // Appended: two updates before a report keep both logbooks (each opens with its mark).
+                        c.avantFile.appendText(head + text, Charsets.UTF_8)
                         c.file.delete()
                     }
                     dir.mkdirs()

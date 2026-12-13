@@ -103,4 +103,28 @@ class CarnetParVersionTest {
         assertFalse(r2, r2.contains("Passages d'avant"))
         assertTrue(r2, r2.lines().any { it.contains(ids[0]) && it.contains("❌") && it.contains("version 0.4.2") })
     }
+
+    @Test
+    fun aStepCutByANewRunOrAnUpdateStaysListed() {
+        val c = ouvrir("0.4.1")
+        c.nouveauPassage("0.4.1")
+        c.add(Carnet.DEBUT, "a")
+        // The app died in « a », then a button of the menu began a new run.
+        c.nouveauPassage("0.4.1")
+        Passage(c, steps("b"), clock = clock).run()
+        val md = Rapport.markdown(c.lines(), steps("a", "b"), emptyList(), avant = c.anciennes())
+        assertTrue(md, md.lines().any { it.startsWith("- ⚪ non concluant · Étape a") && it.contains("version 0.4.1") })
+        // Two updates before a report: both logbooks kept.
+        ouvrir("0.4.2").apply { nouveauPassage("0.4.2"); add(Carnet.DEBUT, "c") }
+        val e = ouvrir("0.4.3")
+        val versions = e.anciennes().filter { it.kind == Carnet.PASSAGE }.map { it.text }.toSet()
+        assertEquals(setOf("0.4.1", "0.4.2"), versions)
+    }
+
+    @Test
+    fun onlyOldAnswersOkMakeNoChecklistReport() {
+        val f = File(dir(), "recette.tsv")
+        Recette.Carnet(f, "0.4.1", clock).noter(RecetteReprise.CONTROLES[0].id, Recette.Reponse.OUI)
+        assertEquals(null, Recette.rapport(Recette.Carnet(f, "0.4.2").lire(), version = "0.4.2"))
+    }
 }

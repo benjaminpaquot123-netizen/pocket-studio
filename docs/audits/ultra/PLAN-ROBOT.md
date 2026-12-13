@@ -42,6 +42,7 @@ Presque tous ces rouges et ces gris parlent du robot ou du téléphone, pas de l
 | D23 | 8 étapes sur 19 « 🟠 à surveiller » sans aucun décrochage (pire bloc 72 à 121 %, écart 2,8 à 3,7 blocs) ; « indicatif v27 : N % des blocs lourds » sur chaque ligne | v33 (23 orange en v32) | Seuils d'orange de `Feux.kt` | À décider par le chef : mesure utile de l'appli (alors une ligne de synthèse, pas 8 oranges) ou bruit du robot |
 | D24 | « Mémoire et images lentes » ❌ à chaque rapport | v21, v23, v32, v33 | Jamais trié : seuil du robot, variante de test plus lente que la vraie appli, ou appli | À trier une fois, par une mesure sans robot |
 | D25 | Le volume change dix fois pendant le passage (110, 100, 0 coupé, 50, 0, 10, 110, 80, 40, 90 sur 150) ; le résumé écrit « Son : allumé », lu une seule fois | v32 | Le robot règle et remet lui-même le volume pour ses écoutes au micro (`MicroReel.kt:114-121`) ; Benjamin a pu aussi toucher les boutons : non tranché. Ne gêne que les tests qui écoutent par le micro (ancien C14) | R ou T, à confirmer |
+| D26 | Le titre affiche « BenStudio Test v26 » alors que la v33 (0.22.33) est installée ; plusieurs numéros de version différents dans le code | v33 | Consigne de Benjamin (2026-12-13) : un seul numéro de version, lu à une seule source (versionName de la compilation), affiché sur la page d'accueil de BenStudio Test ; faire le tri dans le code pour supprimer les autres numéros écrits à la main | R, rangé dans R1 |
 
 Défauts anciens (novembre, liste C1 à C15 de `PLAN-APRES-ROBOT.md`) marqués « tentés » au tour 9 et jamais constatés par un rapport : oracle de montée (C8), nom des pads du Live (C11), piste non nettoyée (C10), latence sans permission micro (C5), fermeture à la main comptée plantage (C13 : revenu en D10), volume bas (C14 : voir D25), écart divisé par un bloc variable (C3), phrase de réussite mal lue (C2). Ils restent « tentés ».
 
@@ -77,7 +78,7 @@ Règles communes : zone `bentest` seule (jamais le code de l'appli) ; un fichier
 
 Ordre : R1, R2, puis R3 et R6a en même temps (aucun fichier commun), R6b, R4a, R4b, R5, R7, R8, R9. Un lot par discussion neuve. R1 et R2 rendent le rapport lisible ; R3 et R6 enlèvent le plus de faux échecs (18 gris et une quinzaine de ❌).
 
-### R1. Un passage, une version, un carnet (D1, D2, D22)
+### R1. Un passage, une version, un carnet (D1, D2, D22, D26)
 Fichiers : `Recette.kt` (objet de version, réponses gardées), `BenTestActivity.kt` (le titre), `Carnet.kt`, `Robot.kt` (ouverture du carnet), `Rapport.kt` (en-tête et section des passages d'avant), tests `V19BenTestTest.kt`, `RecetteRepriseTest.kt`.
 - Acceptation 1 : « En ouvrant BenStudio Test, le titre donne le même numéro de version que la ligne “Version” du rapport. »
 - Acceptation 2 : « Après une mise à jour, le rapport ne compte que ce qui a été joué avec la nouvelle version ; le carnet d'avant est gardé dans le zip, dans un fichier à part. »

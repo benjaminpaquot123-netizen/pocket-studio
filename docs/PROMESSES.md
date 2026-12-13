@@ -109,3 +109,4 @@
 - [x] 2026-12-12 : BenStudio Test v33 sans les tests déjà réussis en v32, relue avant compilation, envoyée par fichier. État : tenu, envoyée le 2026-12-12 (eq/bentest-v33 5c8d1e99).
 - [x] 2026-12-12 : plan de préparation pour réparer le robot BenStudio Test (tout ce qu'ont appris les rapports), écrit par Fable moyen, relu par Fable élevé. État : tenu, `docs/audits/ultra/PLAN-ROBOT.md` (c1c00ae2).
 - [ ] 2026-12-12 : plan d'action pour la reprise (quota plein : autant de discussions que possible, en gardant les audits en ligne de mire), écrit par Fable moyen, relu par Fable élevé. État : tenu, `docs/audits/ultra/PLAN-ACTION.md` (5d80a6af).
+- [ ] 2026-12-13 : à la réparation du robot, un seul numéro de version dans le code, affiché sur la page d'accueil de BenStudio Test (D26 du plan robot, lot R1). État : en attente de la reprise.

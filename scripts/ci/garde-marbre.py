@@ -40,8 +40,14 @@ def diff_lines(base, head, path):
     if code != 0:
         raise SystemExit(f"garde-marbre : git diff {base[:9]}..{head[:9]} -- {path} a échoué.")
     removed, added = [], []
+    in_hunk = False     # the « --- a/… » / « +++ b/… » header comes before the first @@; a content line may start with « -- »
     for line in out.splitlines():
-        if line.startswith(("---", "+++")):
+        if line.startswith("@@"):
+            in_hunk = True
+            continue
+        if line.startswith("diff --git"):
+            in_hunk = False
+        if not in_hunk:
             continue
         if line.startswith("-") and norm(line[1:]):
             removed.append(norm(line[1:]))

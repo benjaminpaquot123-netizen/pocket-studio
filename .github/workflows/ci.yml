@@ -105,6 +105,15 @@ jobs:
           # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's. Last: it fetches
           # the integration and deepens the shallow checkout.
           scripts/bench/garde-integration.sh --fetch
+      # Réglage 2, « garde du marbre » (docs/REGLES-CHEF.md): a line of CLAUDE.md or docs/REGLES-CHEF.md removed or
+      # changed needs, in the same push, a line added to docs/DECISIONS.md that quotes the old text. After the
+      # integration's fetch above (its merge base is the push of a package branch).
+      - name: Marble guard (rules changed only with a DECISIONS quote)
+        env:
+          GARDE_MARBRE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          python3 -I scripts/ci/test_garde_marbre.py
+          python3 -I scripts/ci/garde-marbre.py
 
   engine:
     name: Engine tests (Linux)

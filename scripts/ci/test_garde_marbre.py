@@ -97,7 +97,7 @@ class GardeMarbreTest(unittest.TestCase):
         self.assertEqual(len(quote), 30)
         files = {"CLAUDE.md": "# Règles\n\n- Interdits permanents : dépôt public.\n"
                               "- Une autre règle, assez longue pour compter.\n"}
-        files.update(self.decisions(f"- 2026-12-13 : interdits raccourcis (ancien : « {quote}… »)."))
+        files.update(self.decisions(f"- 2026-12-13 : interdits raccourcis (ancien :«{quote}…»)."))
         code, out = self.push(files)
         self.assertEqual(code, 0, out)
 
@@ -105,7 +105,7 @@ class GardeMarbreTest(unittest.TestCase):
         quote = RULE[2:31]      # 29 characters
         files = {"CLAUDE.md": "# Règles\n\n- Interdits permanents : dépôt public.\n"
                               "- Une autre règle, assez longue pour compter.\n"}
-        files.update(self.decisions(f"- 2026-12-13 : interdits raccourcis (ancien : « {quote}… »)."))
+        files.update(self.decisions(f"- 2026-12-13 : interdits raccourcis (ancien :«{quote}…»)."))
         code, out = self.push(files)
         self.assertEqual(code, 1, out)
 

@@ -1,0 +1,47 @@
+package com.pocketstudio.bentest
+
+import com.pocketstudio.app.BuildConfig
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+/**
+ * Robot R1 (D1, D26): BenStudio Test has one version number only, the build's versionName (BuildConfig), read by the
+ * home's title and by the report's « Version » line alike; no number typed by hand (« v26 », « v33 »…) in its code.
+ */
+class VersionUniqueTest {
+    private val app = File(".").canonicalFile.let { if (File(it, "src/benTest").isDirectory) it else File(it, "app") }
+    private val dir = File(app, "src/benTest/java/com/pocketstudio/bentest")
+
+    /** Every string literal of the benTest code, by file (comments left out: they tell the history, they show nothing). */
+    private fun literals(): List<Pair<String, String>> = dir.walk().filter { it.isFile && it.extension == "kt" }.flatMap { f ->
+        val code = f.readLines().filterNot { it.trimStart().startsWith("//") || it.trimStart().startsWith("*") || it.trimStart().startsWith("/**") }
+        code.flatMap { line -> Regex("\"((?:[^\"\\\\]|\\\\.)*)\"").findAll(line.substringBefore(" // ")).map { f.name to it.groupValues[1] }.toList() }
+    }.toList()
+
+    /** A scenario's id prefix (« v15| ») or a sound's id (« SON-v15 ») names a list, kept in old logbooks: not a version. */
+    private fun identifiant(s: String) = Regex("v\\d+\\|").matches(s) || Regex("SON-v\\d+").matches(s)
+
+    @Test
+    fun noVersionNumberTypedByHand() {
+        val code = dir.walk().filter { it.isFile && it.extension == "kt" }.joinToString("\n") { it.readText() }
+        assertTrue("no NUMERO constant", !Regex("const val NUMERO\\b").containsMatchIn(code))
+        val bad = literals().filter { (_, s) ->
+            s.length < 300 && !identifiant(s) &&
+                (Regex("\\b[vV]\\d+\\b").containsMatchIn(s) || Regex("\\b\\d+\\.\\d+\\.\\d+\\b").containsMatchIn(s))
+        }
+        assertEquals("version numbers typed by hand in bentest: $bad", emptyList<Pair<String, String>>(), bad)
+    }
+
+    @Test
+    fun titleAndReportReadTheBuildVersion() {
+        assertEquals("BenStudio Test ${BuildConfig.VERSION_NAME}", BenTestVersion.TITRE)
+        assertEquals(BuildConfig.VERSION_NAME, BenTestVersion.NOM)
+        val recette = File(dir, "Recette.kt").readText()
+        assertTrue("BenTestVersion reads AppInfo.versionName", recette.contains("val NOM: String get() = AppInfo.versionName"))
+        val robot = File(dir, "Robot.kt").readText()
+        assertTrue("the report's Version line reads the same source", robot.contains("\"Version\" to \"\${AppInfo.versionName}"))
+        assertTrue("the home's title reads the same", File(dir, "BenTestActivity.kt").readText().contains("Text(BenTestVersion.TITRE"))
+    }
+}

@@ -259,18 +259,39 @@ object RecetteRobot {
             if (l.kind != Carnet.FEU) continue
             val id = controle(l.step) ?: continue
             val feu = Feu.of(l.text.substringBefore(';')) ?: continue
-            dernier[id] = feu to l.text.substringAfter(';', "")
+            // Lot R2 (D6): in the order of their last light, so « the control before » is the one played before.
+            dernier.remove(id)
+            dernier[id] = feu to Reprise.enFrancais(l.text.substringAfter(';', ""))
         }
+        var manqueAvant: String? = null
         for ((id, v) in dernier) {
+            val (feu, why) = v
+            // Lot R2 (D6): the same mark missing again is said once, then « même cause que le contrôle d'avant ».
+            val manque = if (feu == Feu.VERT) null else MANQUE.find(why)?.let { m -> m.groupValues.drop(1).first { it.isNotEmpty() } }
+            val raison = if (manque != null && manque == manqueAvant) "$MEME_CAUSE (« $manque »)" else why
+            manqueAvant = manque
             val avant = deja[id]
             if (avant != null && !avant.texte.startsWith(ROBOT)) continue
-            val (feu, why) = v
-            when (feu) {
-                Feu.VERT -> recette.noter(id, Recette.Reponse.OUI, "$ROBOT${why.ifBlank { "vérifié" }}")
-                Feu.ROUGE -> recette.noter(id, Recette.Reponse.NON, "$ROBOT${why.ifBlank { "raté" }}")
+            when {
+                feu == Feu.VERT -> recette.noter(id, Recette.Reponse.OUI, "$ROBOT${why.ifBlank { "vérifié" }}")
+                // Lot R2 (D4): a control the robot could not play is never « ça ne marche pas ».
+                feu != Feu.ORANGE && Reprise.fauteRobot(why) -> recette.noter(id, Recette.Reponse.PASSE, "$ROBOT$PAS_PU : $raison")
+                feu == Feu.ROUGE -> recette.noter(id, Recette.Reponse.NON, "$ROBOT${raison.ifBlank { "raté" }}" + if ("n'apparaît pas" in why) " · $A_CONFIRMER" else "")
                 // Lot H3 (G2): not measured this time: the robot's older answer no longer holds, Benjamin keeps it.
                 else -> if (avant != null) recette.effacer(id)
             }
         }
     }
+
+    /** Lot R2 (D4): how the recette says a control the robot could not play. */
+    const val PAS_PU = "🤖 le robot n'a pas pu vérifier"
+
+    /** Lot R2 (D6): a missing mark already said for the control before. */
+    const val MEME_CAUSE = "même cause que le contrôle d'avant"
+
+    /** Lot R2: a red « n'apparaît pas » after gestures that worked may be the app's or a stale recipe: to confirm by hand. */
+    const val A_CONFIRMER = "à confirmer"
+
+    /** The mark a light says is missing (the robot's French, or Journey's English before [Reprise.enFrancais]). */
+    private val MANQUE = Regex("«\\s*([^»]+?)\\s*» (?:introuvable|n'apparaît pas|est hors de l'écran)|nothing (?:enabled )?tagged (\\S+)")
 }

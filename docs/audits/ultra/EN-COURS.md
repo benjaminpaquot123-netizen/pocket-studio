@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-13 17:31 : REPRISE (Benjamin « A », PLAN-ACTION). Vague 0 : CI 1144 rouge (garde-integration, 2 fusions docs à la main, pardon d7b2c2755), CI 1145 verte sur d7b2c2755 ; CI 1146 (pull_request, même tête) rouge sur LiveSongRecorder (BenchPristine.kt:240), relance en cours. Vague 1 ouverte : REGLAGE-2 (session_014RxrDLuQpHv77hGGr1z5vm, eq/reglage2 : ci.yml, build.gradle*, scripts/ci/garde-marbre*, THIRD_PARTY.md) ; ROBOT-R1 (session_014RxrDNXQHm2sLMLzknChw5, eq/robot-r1 : bentest Recette, BenTestActivity, Carnet, Robot, Rapport). Suivants : R2 puis R4a (fichiers libres), plafond 4.
 - 2026-12-12 (soir) : Benjamin « Ne répare rien. Classe juste et fait la v33 » : rapport 0.22.32 classé ; v33 compilée et envoyée (BENTEST-V33 archivée, 7,75 $). Puis « plan de préparation pour réparer le robot » : PLAN-ROBOT (Fable moyen, 4a491954, 6,62 $) et RELECTURE-PLAN-ROBOT (Fable élevé, c1c00ae2, 14,57 $) finis et archivés ; `docs/audits/ultra/PLAN-ROBOT.md` dans l'intégration (25 défauts D1–D25, lots R1–R9, R4 et R6 coupés en deux). D23 tranché (une ligne de synthèse de charge, pas d'orange sans décrochage). Aucune discussion au travail : lots R attendent le go de Benjamin ; réglages de l'audit, paquet 20 et TUTO-8 en attente. Puis Benjamin « plan d'action pour la reprise, full quota, autant de discussions que possible, audits en ligne de mire » : PLAN-ACTION (10,99 $) et RELECTURE-PLAN-ACTION (11,42 $) finis, archivés ; `docs/audits/ultra/PLAN-ACTION.md` dans l'intégration (vague 0 = CI complète de l'intégration). Tout attend le mot de reprise de Benjamin.
 - 2026-12-12 10:12 : discussion de Benjamin « Audit méthode debug » (session_014RxrDNV3QgkzpqY5UMwxVH) finie a4211f125, rangée le 2026-12-12 10:50. Benjamin a tranché « 1a » (ordre de reprise : réglages 2 à 5, puis paquet 20 et TUTO-8 ; ce n'est pas le go) et « 2a » (CLAUDE.md coupé en deux, docs/REGLES-CHEF.md à lire en entier après chaque compactage). Pause maintenue.
 - 2026-12-11 20:00 : paquet 19 (PREUVES-1 5,56 $, COQUILLE-6 11,14 $ + correction, RESTES-3 11,51 $) : pré-vol vert, CI 48861306012 verte sur 784d7fc4c, entré. COQUILLE-6, PREUVES-1, RESTES-3 archivés. CHANTIER EN PAUSE : rien d'autre ne s'ouvre ; en attente du go de Benjamin : paquet 20, recette dnb break, TUTO-8.
@@ -376,10 +377,12 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-11 · paquet 9 : CI 1134 verte ; juge 166 (avant 166) ; captures 121 périmées
-  - tête : 060a17f8 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-13 · paquet 9 : CI 1146 rouge (Sound benches (live listening, real projects, soak)) ; juge 166 (avant 166) ; captures 277 périmées
+  - tête : d7b2c275 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1146 : Sound benches (live listening, real projects, soak) : rouge
+  - CI 1146 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
-  - captures 121 périmées (travail « Build, unit tests, screenshots »)
+  - captures 277 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
 - 17 h 4x : paquet er CI 946 ROUGE : ScenariosVraisEcransTabletteTest#theSongIsLeftWhilePlayingForAnotherProjectThenComesBackIntact (autre projet absent de « Mes projets ») + 53 captures du guide changées → extrait envoyé à L17 (bâti sur er). Une place de CI libérée → paquet lv lancé.

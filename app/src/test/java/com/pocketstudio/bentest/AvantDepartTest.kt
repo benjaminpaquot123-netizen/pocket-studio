@@ -92,6 +92,29 @@ class AvantDepartTest {
     }
 
     @Test
+    fun `a new logbook at the same place starts with the volume again, and a run opening on the microphone too`() {
+        val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val audio = context.getSystemService(AudioManager::class.java)
+        val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        audio.setStreamVolume(AudioManager.STREAM_MUSIC, 4, 0)
+        val file = File(tmp.root, "r.tsv")
+        var clock = 1_000L
+        val read = { Appli.Volume(audio.getStreamVolume(AudioManager.STREAM_MUSIC), max) }
+        val first = Carnet(file) { clock }
+        repeat(30) { first.add(Carnet.MESURE, "x", "a long line before the volume, to make the old logbook long") }
+        EssaiEclair(Journey(Screen()), Joue(), Fausse(read), first, tmp.root, demarrageMs = 200).lancerLecture()
+        // « Recommencer »: the logbook deleted, the process alive, a new run without a closing line before.
+        file.delete()
+        clock = 2_000L
+        val again = Carnet(file) { clock }
+        repeat(40) { again.add(Carnet.MESURE, "x", "a longer logbook than the first one at its volume line") }
+        val hp = HautParleurReel(context, again)
+        hp.reglerVolume()
+        hp.remettreVolume()
+        assertEquals("volume;depart;4/$max", volumes(again).first())
+    }
+
+    @Test
     fun `rouge - a sleep of 10 min longer than the wait is not played, with its reason`() {
         val c = Carnet(File(tmp.root, "v.tsv"))
         var kept = 0

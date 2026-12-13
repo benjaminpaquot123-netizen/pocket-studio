@@ -400,9 +400,9 @@ class EssaiEclair(
 
     fun question(): String {
         // Only once the engine played a song: with none, « non » would say nothing of the phone's sound.
-        val heard = carnet.lines().count { it.kind == Carnet.REUSSI && it.step.startsWith("style_") }
-        check(heard > 0) { "pas posée : aucun morceau n'a joué" }
         val answer = try {
+            val heard = carnet.lines().count { it.kind == Carnet.REUSSI && it.step.startsWith("style_") }
+            check(heard > 0) { "pas posée : aucun morceau n'a joué" }
             appli.demander(QUESTION, 600_000)
         } finally {
             volume.fin("question")
@@ -645,22 +645,28 @@ class SuiviVolume(private val carnet: Carnet, private val lire: () -> Appli.Volu
 
     private fun cle() = carnet.file.absolutePath
 
-    /** The last level written in this logbook: kept in memory, read back from the logbook when unknown or the logbook is new. */
+    /**
+     * The last level written in this logbook: kept in memory, read back from the logbook when unknown or when the
+     * logbook is another one (its first line changed: « Recommencer » deleted it, a new run started it).
+     */
     private fun dernier(): String? {
         val known = DERNIERS[cle()]
-        if (known != null && carnet.file.length() >= known.second) return known.first.takeIf { it.isNotEmpty() }
+        if (known != null && known.second == premiere()) return known.first.takeIf { it.isNotEmpty() }
         val last = carnet.lines().lastOrNull { it.kind == Carnet.NOTE && it.text.startsWith("$PREFIXE;") }?.text?.split(";")
         val level = if (last == null || last.getOrNull(1) == FIN) "" else last.getOrNull(2).orEmpty()
-        DERNIERS[cle()] = level to carnet.file.length()
+        DERNIERS[cle()] = level to premiere()
         return level.takeIf { it.isNotEmpty() }
     }
+
+    /** The logbook's first line (its start time): which logbook it is. */
+    private fun premiere(): String = runCatching { carnet.file.bufferedReader(Charsets.UTF_8).use { it.readLine() } }.getOrNull().orEmpty()
 
     private fun ecrire(step: String, quoi: String, v: Appli.Volume, avant: Appli.Volume? = null) {
         carnet.add(
             Carnet.NOTE, step,
             "$PREFIXE;$quoi;${niveau(v)}" + (if (v.muet) ";coupé" else "") + (if (v.silencieux) ";silencieux" else "") + (avant?.let { ";avant=${niveau(it)}" } ?: ""),
         )
-        DERNIERS[cle()] = (if (quoi == FIN) "" else niveau(v)) to carnet.file.length()
+        DERNIERS[cle()] = (if (quoi == FIN) "" else niveau(v)) to premiere()
     }
 
     companion object {
@@ -674,7 +680,7 @@ class SuiviVolume(private val carnet: Carnet, private val lire: () -> Appli.Volu
 
         fun niveau(v: Appli.Volume) = "${v.niveau}/${v.max}"
 
-        /** Per logbook file: the last level written ("" none) and the logbook's length then (shorter: a new logbook). */
+        /** Per logbook file: the last level written ("" none) and the logbook's first line then (another: a new logbook). */
         private val DERNIERS = HashMap<String, Pair<String, Long>>()
     }
 }

@@ -77,7 +77,7 @@ class MicroReel(private val context: Context) : Micro {
 /** The engine's preview player for the sweep (the Guide's « Écouter » plays its sounds the same way), and the music volume. */
 class HautParleurReel(private val context: Context, carnet: Carnet? = null) : HautParleur {
     /** D25: the robot's own volume written in the run's logbook (BenStudio Test's, unless one is given). */
-    private val suivi by lazy { SuiviVolume(carnet ?: Robot.carnet(context)) { null } }
+    private val suivi by lazy { SuiviVolume(carnet ?: Robot.carnet(context)) { context.getSystemService(AudioManager::class.java)?.let(::lire) } }
 
     private var stems: NativeStems? = null
 
@@ -115,6 +115,8 @@ class HautParleurReel(private val context: Context, carnet: Carnet? = null) : Ha
     override fun reglerVolume() {
         val audio = context.getSystemService(AudioManager::class.java) ?: return
         val avant = lire(audio)
+        // The start's volume first when the run opens on a microphone listening.
+        runCatching { suivi.relever() }
         if (!volumeFile.isFile) runCatching { volumeFile.parentFile?.mkdirs(); volumeFile.writeText(audio.getStreamVolume(AudioManager.STREAM_MUSIC).toString()) }
         val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
         audio.setStreamVolume(AudioManager.STREAM_MUSIC, (max * VOLUME).roundToInt(), 0)

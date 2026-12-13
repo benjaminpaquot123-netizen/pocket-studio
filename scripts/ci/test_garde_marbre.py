@@ -118,6 +118,13 @@ class GardeMarbreTest(unittest.TestCase):
         code, out = self.push({"CLAUDE.md": f"# Règles\n{RULE}\n- Une autre règle, assez longue pour compter.\n"})
         self.assertEqual(code, 0, out)
 
+    def test_a_removed_line_starting_with_two_dashes_is_refused(self):
+        # Fresh review: « -- » content lines show as « --- » in the diff and were taken for a file header.
+        self.push({"CLAUDE.md": f"# Règles\n\n{RULE}\n- Une autre règle, assez longue pour compter.\n-- Règle tiret.\n"})
+        self.base = self.head()
+        code, out = self.push({"CLAUDE.md": f"# Règles\n\n{RULE}\n- Une autre règle, assez longue pour compter.\n"})
+        self.assertEqual(code, 1, out)
+
 
 if __name__ == "__main__":
     unittest.main()

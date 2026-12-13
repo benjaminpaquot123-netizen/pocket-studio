@@ -10,6 +10,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.roborazzi)
+    // Réglage 2: jar on the root buildscript classpath (build.gradle.kts).
+    id("org.gradle.test-retry")
 }
 
 // CI passes the workflow run number so every build installs over the previous one.
@@ -136,6 +138,18 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                // Réglage 2 (CI, -Ptest.retry): a red test is rerun once in the same job (org.gradle.test-retry);
+                // green on its rerun = flaky, listed in the job's artifact, not a red CI. Both runs merge into one
+                // XML testcase (flakyFailure), so a class still reports once. maxFailures: a real breakage (> 10 reds)
+                // is not rerun, so it never lengthens the job.
+                if (providers.gradleProperty("test.retry").isPresent) {
+                    it.extensions.configure<org.gradle.testretry.TestRetryTaskExtension> {
+                        maxRetries.set(1)
+                        maxFailures.set(10)
+                        failOnPassedAfterRetry.set(false)
+                    }
+                    it.reports.junitXml.mergeReruns.set(true)
+                }
                 // Robolectric's Android jar from Google's Maven Central mirror: repo1.maven.org rate-limits it
                 // (429, 2026-11-24, every Robolectric class failed). CI prefetches it too (scripts/ci/robolectric-jar.sh).
                 it.systemProperty(

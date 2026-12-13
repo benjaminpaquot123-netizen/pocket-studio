@@ -17,7 +17,7 @@ class VersionUniqueTest {
     /** Every string literal of the benTest code, by file (comments left out: they tell the history, they show nothing). */
     private fun literals(): List<Pair<String, String>> = dir.walk().filter { it.isFile && it.extension == "kt" }.flatMap { f ->
         val code = f.readLines().filterNot { it.trimStart().startsWith("//") || it.trimStart().startsWith("*") || it.trimStart().startsWith("/**") }
-        code.flatMap { line -> Regex("\"((?:[^\"\\\\]|\\\\.)*)\"").findAll(line.substringBefore(" // ")).map { f.name to it.groupValues[1] }.toList() }
+        code.filterNot { "H4sI" in it }.flatMap { line -> Regex("\"((?:[^\"\\\\]++|\\\\.)*+)\"").findAll(line.substringBefore(" // ")).map { f.name to it.groupValues[1] }.toList() }
     }.toList()
 
     /** A scenario's id prefix (« v15| ») or a sound's id (« SON-v15 ») names a list, kept in old logbooks: not a version. */

@@ -444,6 +444,24 @@ class ToutTester(
      */
     fun ecranEteint(): String {
         val step = "ecran_eteint"
+        try {
+            return eteint(step)
+        } finally {
+            e.volume.fin(step)
+        }
+    }
+
+    private fun eteint(step: String): String {
+        // D13: a sleep longer than the wait is read first, not waited for.
+        appli.veilleMs()?.let { veille ->
+            carnet.add(Carnet.NOTE, step, "veille;${Veille.duree(veille)}")
+            if (veille > attenteEteintMs) {
+                val why = "pas joué : " + if (veille >= Int.MAX_VALUE) "veille désactivée" else "veille réglée à ${Veille.duree(veille)}"
+                feu(step, Feu.GRIS to why)
+                carnet.add(Carnet.NOTE, step, "$NON_MESURE;$why")
+                return why
+            }
+        }
         e.versCreer(LOURDS.first())
         j.createNow()
         j.await("guide_card_start.ready", 300_000)

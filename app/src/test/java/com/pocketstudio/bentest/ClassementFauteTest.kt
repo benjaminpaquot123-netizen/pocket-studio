@@ -107,7 +107,7 @@ class ClassementFauteTest {
 
     // D8: no English sentence in what the report shows of the robot's messages.
     @Test fun theReportSpeaksFrenchOnly() {
-        val anglais = Regex("\\b(nothing|tagged|after|still|there|once|busy|thread|neither|nor|closed|enabled)\\b", RegexOption.IGNORE_CASE)
+        val anglais = Regex("\\b(nothing|tagged|after|still|there|once|busy|thread|neither|nor|closed|enabled|or)\\b", RegexOption.IGNORE_CASE)
         val messages = listOf(
             "nothing tagged pad_x after 15000 ms",
             "nothing enabled tagged pad_x after 15000 ms",
@@ -116,6 +116,7 @@ class ClassementFauteTest {
             "pad_x is not there once after 5000 ms",
             "part sheet neither said « Fait » nor closed after 3000 ms",
             "main thread busy for 5000 ms",
+            "nothing tagged pad_a or pad_b after 15000 ms",
         )
         for (m in messages) {
             val fr = Reprise.enFrancais(m)
@@ -130,5 +131,26 @@ class ClassementFauteTest {
             .map { it.groupValues[1] + it.groupValues[2] }.toList()
         assertTrue(dits.isNotEmpty())
         for (d in dits) assertFalse(d, anglais.containsMatchIn(d))
+    }
+
+    // Review of R2: a hand answer, or a different kind of cause, breaks the « same cause » chain.
+    @Test fun theChainOnlyFollowsTheSameWrittenCause() {
+        val r = recette()
+        r.noter(ids[1], Recette.Reponse.OUI, "vu de mes yeux")
+        val why = "« tab_Plus » introuvable (pas à l'écran)"
+        RecetteRobot.reporter(listOf(feu(ids[0], 1, "rouge", why), feu(ids[1], 2, "rouge", why), feu(ids[2], 3, "rouge", why)), r)
+        val n = r.lire()
+        assertEquals("vu de mes yeux", n[ids[1]]!!.texte)
+        assertTrue(n[ids[2]]!!.texte, "introuvable" in n[ids[2]]!!.texte)
+        val m = noter(feu(ids[0], 1, "rouge", why), feu(ids[1], 2, "rouge", "« tab_Plus » n'apparaît pas [écran : x]"))
+        assertEquals(Recette.Reponse.NON, m[ids[1]]!!.reponse)
+        assertFalse(m[ids[1]]!!.texte, "même cause" in m[ids[1]]!!.texte)
+    }
+
+    // Review of R2: a « n'apparaît pas » mixed with a missing mark stays red; a swiped test is not replayed after an exit.
+    @Test fun aMixedRedStaysRedAndASwipeIsNotReplayed() {
+        val n = noter(feu(ids[0], 1, "rouge", "« a » n'apparaît pas [écran : x], « b » introuvable"))[ids[0]]!!
+        assertEquals(Recette.Reponse.NON, n.reponse)
+        assertFalse(Reprise.aRejouerApresSortie(plantage(Reprise.raisonSortie(10, 0, "SwipeUpClean")), "s"))
     }
 }

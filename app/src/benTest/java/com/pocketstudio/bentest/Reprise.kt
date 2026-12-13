@@ -20,6 +20,8 @@ object Reprise {
     fun aRejouerApresSortie(lines: List<Carnet.Ligne>, step: String): Boolean {
         // One replay per test in all: one already played again by the robot-replay path is not played a third time.
         if (lines.any { it.step == step && it.kind == Carnet.NOTE && (it.text == REJOUEE_SORTIE || it.text == REJOUEE_ROBOT) }) return false
+        // Lot R2 (D10): the phone closed the app: no « crash » and « replayed » at once.
+        if (causeTelephone(lines, step)) return false
         val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
         return from >= 0 && lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
     }
@@ -119,7 +121,7 @@ object Reprise {
      * list or window): the robot could not check it, the app is not at fault. « n'apparaît pas » is not in it: after
      * gestures that worked, it may be the app's (it stays red, « à confirmer »).
      */
-    fun fauteRobot(why: String): Boolean = FAUTES_ROBOT.any { it.containsMatchIn(why) }
+    fun fauteRobot(why: String): Boolean = "n'apparaît pas" !in why && FAUTES_ROBOT.any { it.containsMatchIn(why) }
 
     private val FAUTES_ROBOT = listOf(
         Regex("» introuvable"), Regex("est hors de l'écran"), Regex("coupée? par le bord"),
@@ -129,8 +131,11 @@ object Reprise {
 
     /** Lot R2 (D8): the robot's English messages (Journey, older logbooks) in French; other text is kept. */
     fun enFrancais(text: String): String = ANGLAIS.fold(text) { t, (re, fr) -> re.replace(t, fr) }
+        .replace(Regex("aucun de « ([^»]+) »")) { m -> "aucun de « " + m.groupValues[1].replace(" or ", " », « ") + " »" }
 
     private val ANGLAIS = listOf(
+        // Journey waits for several marks at once: « nothing tagged a or b after 15000 ms ».
+        Regex("nothing (enabled )?tagged (\\S+(?: or \\S+)+) after (\\d+) ms") to "aucun de « $2 » trouvé après $3 ms",
         Regex("nothing enabled tagged (\\S+) after (\\d+) ms") to "« $1 » introuvable ou inactif après $2 ms",
         Regex("nothing tagged (\\S+) after (\\d+) ms") to "« $1 » introuvable après $2 ms",
         Regex("nothing tagged (\\S+)") to "« $1 » introuvable à l'écran",

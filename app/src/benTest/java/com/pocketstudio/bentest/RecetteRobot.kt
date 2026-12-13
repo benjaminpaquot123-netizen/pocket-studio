@@ -266,19 +266,22 @@ object RecetteRobot {
         var manqueAvant: String? = null
         for ((id, v) in dernier) {
             val (feu, why) = v
-            // Lot R2 (D6): the same mark missing again is said once, then « même cause que le contrôle d'avant ».
-            val manque = if (feu == Feu.VERT) null else MANQUE.find(why)?.let { m -> m.groupValues.drop(1).first { it.isNotEmpty() } }
-            val raison = if (manque != null && manque == manqueAvant) "$MEME_CAUSE (« $manque »)" else why
-            manqueAvant = manque
             val avant = deja[id]
-            if (avant != null && !avant.texte.startsWith(ROBOT)) continue
+            // A hand answer is never touched and breaks the « same cause » chain (the control before must show it).
+            if (avant != null && !avant.texte.startsWith(ROBOT)) { manqueAvant = null; continue }
+            val robot = feu != Feu.VERT && feu != Feu.ORANGE && Reprise.fauteRobot(why)
+            // Lot R2 (D6): the same mark missing again for the same kind of cause is said once, then « même cause ».
+            val manque = if (feu == Feu.VERT) null else MANQUE.find(why)?.let { m -> m.groupValues.drop(1).first { it.isNotEmpty() } }
+            val cle = manque?.let { "$robot|$it" }
+            val raison = if (cle != null && cle == manqueAvant) "$MEME_CAUSE (« $manque »)" else why
+            manqueAvant = cle
             when {
                 feu == Feu.VERT -> recette.noter(id, Recette.Reponse.OUI, "$ROBOT${why.ifBlank { "vérifié" }}")
                 // Lot R2 (D4): a control the robot could not play is never « ça ne marche pas ».
-                feu != Feu.ORANGE && Reprise.fauteRobot(why) -> recette.noter(id, Recette.Reponse.PASSE, "$ROBOT$PAS_PU : $raison")
+                robot -> recette.noter(id, Recette.Reponse.PASSE, "$ROBOT$PAS_PU : $raison")
                 feu == Feu.ROUGE -> recette.noter(id, Recette.Reponse.NON, "$ROBOT${raison.ifBlank { "raté" }}" + if ("n'apparaît pas" in why) " · $A_CONFIRMER" else "")
                 // Lot H3 (G2): not measured this time: the robot's older answer no longer holds, Benjamin keeps it.
-                else -> if (avant != null) recette.effacer(id)
+                else -> { manqueAvant = null; if (avant != null) recette.effacer(id) }
             }
         }
     }

@@ -681,7 +681,7 @@ class SuiviVolume(private val carnet: Carnet, private val lire: () -> Appli.Volu
         fun niveau(v: Appli.Volume) = "${v.niveau}/${v.max}"
 
         /** Per logbook file: the last level written ("" none) and the logbook's first line then (another: a new logbook). */
-        private val DERNIERS = HashMap<String, Pair<String, Long>>()
+        private val DERNIERS = HashMap<String, Pair<String, String>>()
     }
 }
 

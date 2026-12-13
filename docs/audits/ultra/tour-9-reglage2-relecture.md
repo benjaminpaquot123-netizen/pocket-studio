@@ -16,6 +16,6 @@ chemin d'artefact juste, aucune limite de temps touchée). Garde du marbre :
 
 Défauts : V1 (relance unique) et V2 (garde du marbre) corrigés ; limites 2 et 3 notées, hors fiche.
 
-Relu : 07945e353.
+Relu : 0925c1aca (rapport de zone ajouté, texte seul, relu).
 
 Verdict : 0 bloquant, 0 grave

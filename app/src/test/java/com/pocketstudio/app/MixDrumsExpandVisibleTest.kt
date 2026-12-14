@@ -48,12 +48,12 @@ class MixDrumsExpandVisibleTest {
         tap("tab_simple_Mix")
         // Closed: a button that says it in words, inside the drums' strip.
         val says = hasTestTag("mix_drums_open") and hasText(tr("Voir ses sons"))
-        compose.onNode(says, useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(says).assertIsDisplayed()
         tap("mix_drums_open")
         val kick = StarterWizard.Role.Kick.lane
         compose.onNodeWithTag("mix_pad_$kick").assertExists()
         // Open: the same button folds them back, in words too.
-        compose.onNode(hasTestTag("mix_drums_open") and hasText(tr("Replier")), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasTestTag("mix_drums_open") and hasText(tr("Replier"))).assertIsDisplayed()
         tap("mix_drums_open")
         compose.onNodeWithTag("mix_pad_$kick").assertDoesNotExist()
     }

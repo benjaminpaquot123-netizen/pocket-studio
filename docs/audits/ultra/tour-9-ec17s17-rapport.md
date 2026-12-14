@@ -9,7 +9,7 @@ Branche `eq/tour-9-ec17s17`, depuis `eq/ec17-s17` (ae27b0f6), intégration `ccr-
 tests: com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest com.pocketstudio.app.synth.S17TutoRollBringsDottedTest com.pocketstudio.app.remix.F53bCutAtThumbTest
 fichiers: app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt app/src/test/java/com/pocketstudio/app/remix/Ec17ThumbRowAfterSeparationTest.kt app/src/test/java/com/pocketstudio/app/synth/S17TutoRollBringsDottedTest.kt scripts/bench/rejeu-defauts.sh docs/audits/ultra/rejeux/ docs/audits/ultra/banc/BANC-REJEUX.md docs/audits/ultra/tour-9-ec17s17-rapport.md docs/audits/ultra/tour-9-ec17s17-relecture.md docs/audits/ultra/tour-9-ec17-s17-rapport.md docs/audits/ultra/tour-9-ec17-s17-relecture.md docs/audits/ultra/tour-9-banc-rejeux-rapport.md docs/audits/ultra/tour-9-banc-rejeux-relecture.md
 
-rejeu changé : t9-s17-glisse-pointille : l'oracle venait d'un siège à 2 notes restantes (« Falta tocar 1 ») et son glissé visait un bouton « Continuar lendo » absent après l'amenée tuto:detroit:5, où il en reste 10 ; nouveaux gestes (tuto_need, tuto_notes_left, toucher la première note pointillée Lá3 à 108 648), nouvel oracle « Faltam tocar 9 notas pontilhadas », absent « Faltam tocar 10 notas pontilhadas » ; même chemin que S17TutoRollBringsDottedTest.
+rejeu changé : t9-s17-glisse-pointille : l'oracle venait d'un siège à 2 notes restantes (« Falta tocar 1 ») ; après l'amenée tuto:detroit:5 il en reste 10 et l'ancien glissé (145 584 → 200 584) tombait sur le bouton « Continuar lendo » de ce siège, absent ici, donc sur aucune note pointillée ; nouveaux gestes : tuto_need, tuto_notes_left, puis le geste du défaut trié (S17 : une note longue tirée sur la cible pointillée large) : glisse 108 648 → 200 648 sur la rangée de Lá3, la première note pointillée ; nouvel oracle « Faltam tocar 9 notas pontilhadas », absent « Faltam tocar 10 notas pontilhadas » : le glissé pose une note qui compte (il ne fait pas défiler le rouleau). Même chemin que S17TutoRollBringsDottedTest (qui, lui, touche la note).
 
 ## Verdicts des rejeux (rejeu-defauts.sh, intégration + eq/tour-9-bancrejeux + ce lot)
 
@@ -22,4 +22,4 @@ t9-s17-glisse-pointille : oracle tenu
 - chemin: Remix, page normale, rangée du pouce | test: F53bCutAtThumbTest#cutIsAtTheThumbInFrench
 - chemin: tuto ch.5 detroit, rouleau, notes pointillées | test: S17TutoRollBringsDottedTest#theDottedNotesComeInSightAndTakeTheTouch
 
-Ce qui n'est pas vert : rien de connu (selftest du banc combiné : voir le message de fin).
+Ce qui n'est pas vert : la seconde moitié du défaut S17 (« Eu faço » reboucle sur les notes déjà posées) n'a ni test ni rejeu dans ce lot ; à trier à part. Selftest du banc combiné : voir le message de fin.

@@ -74,7 +74,10 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
   if [ "$start" -eq 0 ] && [ -n "${PS_REJEUX_SELFTEST:-}" ]; then
     cp -r "$run"/selftest* "$run/junit" "${PS_REJEUX_SELFTEST:?}/"
   fi
-  "$root/scripts/human-tester.sh" "$run" > "$run/gradle.log" 2>&1 || true
+  # BANC-REJEUX (t9-75-kit): PackStore copies the styles' default sounds once per JVM (a static flag), so only the first seat
+  # of each test JVM (up to 4 per batch) had them: a replay's screens hung on its place in the batch. Replays run with none, every seat alike.
+  # Provisional (2026-12-14): a phone has them since d79007d81; this flag goes once HumanTester resets them per seat.
+  GRADLE_ARGS="${GRADLE_ARGS:-} -Pdefault.sounds=0" "$root/scripts/human-tester.sh" "$run" > "$run/gradle.log" 2>&1 || true
   for s in "${seats[@]}"; do
     [ -f "$run/$s/id.txt" ] || continue
     id="$(cat "$run/$s/id.txt")"

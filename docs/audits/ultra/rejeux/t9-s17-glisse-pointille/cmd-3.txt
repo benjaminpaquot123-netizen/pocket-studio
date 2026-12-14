@@ -1,1 +1,1 @@
-touche tuto_notes_left_go
+touche tuto_notes_left

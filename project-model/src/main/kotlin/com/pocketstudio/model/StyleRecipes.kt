@@ -1267,6 +1267,5 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         kit = mapOf(),
         effects = listOf(StyleFx("pad", preset = "wide_alive"), StyleFx("pad", reverb = 0.25f), StyleFx("bass", insert = "PUMP"), StyleFx("snare", reverb = 0.2f), StyleFx("lead", delay = 0.2f)),
         riser = true,
-        mix = StarterWizard.StyleMix(pump = setOf("808")),
     ),
 )

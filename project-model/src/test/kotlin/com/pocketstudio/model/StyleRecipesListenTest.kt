@@ -20,8 +20,10 @@ class StyleRecipesListenTest {
     @Test
     fun popKickIsPunchy() {
         val pop = style("pop")
-        // The 808 boomed 5 dB over the kit, right on the kick: it ducks under every kick now.
-        assertTrue("pop 808 not ducked by the kick: ${pop.mix}", "808" in pop.mix?.pump.orEmpty())
+        // The bass keeps its own pump (the music bus ducks it under the kick); a « mix.pump 808 » would only
+        // reach the drums' 808 lane, which pop does not play: no such dead setting.
+        assertTrue("pop bass lost its pump: ${pop.effects}", pop.effects.any { it.target == "bass" && it.insert == "PUMP" })
+        assertTrue("pop mix.pump targets a part pop does not play: ${pop.mix}", "808" !in pop.mix?.pump.orEmpty())
         // The bass never starts on a kick: every kick lands clean.
         val kick = pop.lines.first { it.role == Role.Kick }
         val kickSteps = (onsets(kick.pattern) + onsets(kick.build.orEmpty())).map { it % 16 }.toSet()

@@ -21,6 +21,8 @@ Branche `eq/tour-9-cymbale`, depuis `ccr-80af1a1b-mn0wec` (8ab43d0b). Source : `
 - Texte : la trance disait « À toi : la ride sur les contretemps, pour le Drop. », devenu faux. Il passe à « À toi : la ride pour le Drop. », un texte déjà traduit (acid techno), donc aucune traduction neuve. Le hard techno garde sa phrase : ses cases restent des contretemps, et `I18nCatalogTest.noTranslationIsLeftUnused` en a besoin.
 - Ancien test remplacé : aucun, aucun test n'attendait l'ancien placement.
 
+- Relecture neuve du lot (fichier `tour-9-cymbale-relecture.md`) : un grave **corrigé** en a0b76145. La ride de l'acid techno et de la trance tombait sur la case 0, celle du crash (même pad 12), et l'étape « crash » était donc faite d'avance. La ride passe à `....x...x...x...` (cases 4, 8, 12). Rouge puis vert : `Tour9CymbalNotOnOpenHatTest#theRideLeavesTheCrashCellFree`. `:project-model:test` entier est vert.
+
 ## D3 kits de pack : corrigé (tenté)
 « Le pad Cymbale d'un kit de pack prend une ride, puis une crash/cymbale ; un charleston ouvert seulement s'il n'y a rien d'autre. »
 - Rouge : `Tour9CymbalPadTest.withoutARideTheCymbalPadTakesACrashBeforeAnOpenHat`.

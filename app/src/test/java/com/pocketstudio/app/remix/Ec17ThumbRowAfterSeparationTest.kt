@@ -74,6 +74,8 @@ class Ec17ThumbRowAfterSeparationTest : HumanTester("ec17-thumb-row") {
             "cut_song_${set!!.id}", first!!.config.getOrElseNullable(SemanticsProperties.TestTag) { null },
         )
         assertTrue("the card's « Cortar o que eu quiser » cannot be touched", first.config.contains(SemanticsActions.OnClick))
+        // One « Cortar o que eu quiser » for the song on the page: the thumb row at the page's end does not repeat it.
+        assertEquals("two « cut_song_${set.id} » on the page" + screen(), 1, compose.onAllNodes(hasTestTag("cut_song_${set.id}")).fetchSemanticsNodes().size)
         // Reached by scrolling the page, whole above the Guide's bar, and touched: the cut screen opens.
         touch("cut_song_${set.id}")
         val open = System.currentTimeMillis() + 60_000

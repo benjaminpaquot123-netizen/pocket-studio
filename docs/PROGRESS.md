@@ -1,6 +1,6 @@
 # Avancement
 
-PAUSE 2026-12-14 14 h 57 belge jusqu'au rappel de 02:05 (Benjamin). Prochaine étape exacte : la ligne PAUSE du 2026-12-14 en tête de `docs/audits/ultra/EN-COURS.md`.
+REPRISE 2026-12-14 15 h 10 belge (Benjamin « Reprend complètement le travail »). Prochaine étape exacte : la ligne REPRISE du 2026-12-14 en tête de `docs/audits/ultra/EN-COURS.md`.
 
 PAUSE 2026-12-13 22 h 25 belge (Benjamin). Prochaine étape exacte : voir la ligne PAUSE du 2026-12-13 en tête de `docs/audits/ultra/EN-COURS.md` (réglage 2 à refaire entrer, puis paquet robot A = R1, R2, R4a).
 

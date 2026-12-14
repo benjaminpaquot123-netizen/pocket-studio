@@ -19,4 +19,19 @@ Base : `d7cd66670` (intégration `ccr-80af1a1b-mn0wec`). L'appli n'a pas bougé 
 
 ## Causes et actions
 
-(rempli au vert)
+| id | cause | commit | action |
+|---|---|---|---|
+| t4-26-prise-clavier | rejeu périmé : le pas 14 (« retour ») ferme désormais l'assistant (DIALOG-114) ; au pas 27, la liste des sons s'ouvre sur la famille de la piste (SONS-47), le son visé est `plaits_sounds_5` | `44488e404`, `a1594e2f0` | cmd-14 → `attends 1`, cmd-27 → `touche plaits_sounds_5` ; oracle inchangé |
+| t6-ec17-un-bout-courbe | **défaut de l'appli** : après la séparation, la carte de la chanson cache son « Découper ce que je veux » (le bouton va à la rangée du pouce, `cutAtThumb`), mais la rangée du pouce n'est pas à l'écran : ni « Cortar o que eu quiser » ni « Escolher uma música », ni en haut de la page (écran 16) ni après un défilement jusqu'au bout (écran 18, glissé 294,850 → 294,250) ; `touche cut_song_*` ne trouve que le texte d'aide `cut_song_hint_*` (REFUS « aucun point touchable ») | `03c680ad0`/`ebcd1fa2c` (DIALOG-57, pas 9 périmé), puis F53-C/SONS-60 (`RemixScreen.kt:305-330`) | cmd-9 → `attends 1` (le téléchargement ouvre seul le choix du morceau) ; le geste couper reste celui d'origine ; rejeu **rouge**, défaut à trier (pt-BR, police 130 %, phone360) |
+| t6-ga14-phrases-batterie | rejeu périmé : le téléchargement ouvre seul le choix du morceau (DIALOG-57) ; le message de fin dit « Sesler › Davul'da çal. » (SONS-57) | `03c680ad0`/`ebcd1fa2c`, `cbcd24247` | cmd-5 → `attends 1`, cmd-16..18 attendent puis font défiler ; oracle sur le nouveau message, même promesse (les phrases vont à la batterie) |
+| t6-ha19-cases-panneau | rejeu périmé : le gros « Suivant » du tuto a pour tag `tuto_next` (TUTOA-32) | `62f5c9a23` | cmd-6 → `touche tuto_next` |
+| t9-75-kit | rejeu périmé : même renommage ; puis **défaut du banc** : `PackStore` copie les sons par défaut des styles une fois par JVM (drapeau statique `defaultsChecked`), seul le premier siège d'un lot les a ; premier de son lot, le kit UK Garage se met tout seul et la carte « tuto_kit_download » n'est jamais là (rouge : rejoué seul, divergé au pas 3) | `62f5c9a23`, `d79007d81` (SONS-D-OFFICE) | cmd-4 → `touche tuto_next` ; `rejeu-defauts.sh` joue les rejeux avec `-Pdefault.sounds=0` (tous les sièges pareils) : vert seul et dans les 13 |
+| t9-d13-volume-cible-id | rejeu périmé : la sonie cible dépend du style (Klub −7 LUFS) | `a13659ecf` | oracle « Klub · −7 LUFS » (même promesse : la cible s'affiche, traduite) |
+| t9-d13-volume-cible-nl | rejeu périmé : même changement, « Auto (Boom bap) · −10 LUFS » | `a13659ecf` | oracle mis à jour |
+| t9-s17-glisse-pointille | **défaut de l'appli** : au chapitre 5 (detroit, étape `lead_do`, pt-BR, Pro, police 130 %, phone360), le rouleau ne montre que Fá4 à Sol♯3 (rangées de ~9 px, y 578-655) ; les notes en pointillé (La4, Do5, Mi5) restent au-dessus, hors de vue ; toucher la ligne `tuto_notes_left` ne les amène pas (écrans 4 et 5 identiques, empreinte `6ae1e03f88`), contrairement à `PianoRoll.kt:991-1043` (TutoRollHint.brought) ; un glissé vertical pose une note au lieu de défiler | `ebf1729c1` (SYNTH-1), `256c3d3c8` (TUTOB-47), `826144c60` (TUTOB-25) | rejeu inchangé (identique à `d7cd66670`) ; **rouge**, défaut à trier |
+
+Un défaut du banc corrigé (t9-75-kit, ci-dessus). À proposer au chef : la vraie racine est dans `HumanTester.kt` (remettre `PackStore.resetDefaults` à chaque siège, pour jouer les sièges avec les sons par défaut comme un téléphone). Une autre faiblesse vue, hors de ce lot (`HumanTester.kt`, interdit) : `touche préfixe*` prend le premier nœud du préfixe même s'il ne se touche pas (ec17 : le texte d'aide avant le bouton) ; à proposer au chef.
+
+Vert final : `rejeu-defauts.sh` sur les 13 dossiers (la fiche disait 15 ; le dossier en compte 13) : 11 oracles tenus.
+
+Ce qui n'est pas vert : ec17 et s17 (défauts de l'appli, prouvés ci-dessus).

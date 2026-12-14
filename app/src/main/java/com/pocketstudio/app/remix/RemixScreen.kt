@@ -309,10 +309,12 @@ fun RemixScreen(
     val thumbSong = remixThumbSong(ui).takeIf { thumbCut == null }
     // ACID-REMIX-1, DIALOG-55: on the home's Remix, the song's « Faire un morceau avec cette chanson » is the thumb row's too.
     val thumbBuild = remixThumbBuild(ui)
-    val thumbRow: @Composable () -> Unit = {
+    // EC17 (tour 6, pt-BR phone at 200 %): on a short page the thumb row scrolls at the page's end, out of the thumb's
+    // reach and out of sight under the cards: the song's card then keeps its own « Découper ce que je veux ».
+    val thumbRow: @Composable (fixed: Boolean) -> Unit = { fixed ->
         RemixThumbRow(
             ui, pick, download, cut = thumbCut,
-            song = thumbSong?.let { set -> ThumbSong(set.id, waiting = cutFor == set.id && ui.remix.setId == set.id) { cutSong(set) } },
+            song = thumbSong?.takeIf { fixed }?.let { set -> ThumbSong(set.id, waiting = cutFor == set.id && ui.remix.setId == set.id) { cutSong(set) } },
             build = thumbBuild?.let { set -> ThumbBuild(set.id) { actions.buildSong(set) } },
         )
     }
@@ -322,9 +324,12 @@ fun RemixScreen(
         val short = maxHeight < SHORT_PAGE * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
         Column(Modifier.fillMaxSize()) {
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
-                RemixPanes(ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id, thumbBuild = thumbBuild?.id, tail = thumbRow.takeIf { short })
+                RemixPanes(
+                    ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id?.takeIf { !short },
+                    thumbBuild = thumbBuild?.id, tail = (@Composable { thumbRow(false) }).takeIf { short },
+                )
             }
-            if (!short) thumbRow()
+            if (!short) thumbRow(true)
         }
     }
 }

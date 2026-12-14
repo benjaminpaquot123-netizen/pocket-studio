@@ -37,6 +37,23 @@ class Tour9CymbalPadTest {
     }
 
     @Test
+    fun withoutACymbalTwoOpenHatsStayAsBefore() {
+        // Fresh review: pad 6 keeps the pack's first open hat, the Cymbal pad the second (as before the lot).
+        val m = pack(PackSound("k.wav", "kick", "Kick"), PackSound("oh1.wav", "open_hat", "Open hat 1"), PackSound("oh2.wav", "open_hat", "Open hat 2"))
+        val s = PackKits.sounds(m).toMap()
+        assertEquals("oh1.wav", s[6]?.file)
+        assertEquals("oh2.wav", s[12]?.file)
+    }
+
+    @Test
+    fun aCrashAloneInItsKindIsNotTakenAgainByAnotherPad() {
+        val m = pack(PackSound("k.wav", "kick", "Kick"), PackSound("cr.wav", "fx", "Crash"), PackSound("p.wav", "perc", "Perc"))
+        val s = PackKits.sounds(m).toMap()
+        assertEquals("cr.wav", s[12]?.file)
+        assertEquals(listOf(12), s.filterValues { it.file == "cr.wav" }.keys.toList())
+    }
+
+    @Test
     fun theCymbalPadsLibraryOpensOnTheCymbals() {
         assertEquals("ride", MySounds.padKind(12))
         assertEquals("open_hat", MySounds.padKind(6))

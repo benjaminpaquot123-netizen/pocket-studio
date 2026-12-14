@@ -1,0 +1,22 @@
+fusion: e8c54f2aa7e0911aff5cf41189cf61a46e0f73cb
+branche: eq/tour-9-ec17s17
+tete: 640287a3fb49e1c78d8cf1434254af8295c20ad5
+relecture: docs/audits/ultra/tour-9-ec17s17-relecture.md
+relu: 3e640f92
+filtres: com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest com.pocketstudio.app.synth.S17TutoRollBringsDottedTest com.pocketstudio.app.remix.F53bCutAtThumbTest
+paquet: bancrejeux ec17s17
+selftest commun: docs/audits/ultra/portail/2026-12-14-tour-9-bancrejeux
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

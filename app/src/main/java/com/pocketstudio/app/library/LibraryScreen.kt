@@ -7,6 +7,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.app.help.Glossary
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,8 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.CloudDownload
+import com.pocketstudio.ui.LinkRow
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -136,9 +139,14 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // Audit ultra round 1, n° 12: a pack's « Voir ses sons » puts its name in the search.
             var searchAsked by rememberSaveable { mutableStateOf<String?>(null) }
-            Column(Modifier.weight(1f).verticalScroll(scroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // Errors and notices at the top, where they are seen (the pack list can be far below).
-                ui.packs.message?.let { Text(it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("library_message")) }
+            // DIALOG-16 (lot F10): a notice (a sound not ready, a pack's error) floats over the bottom of the list, always
+            // seen, and never pushes the families and the sounds down while a finger is on them.
+            val notice = ui.packs.message
+            androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = if (notice != null) 72.dp else 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
                 // New packs or richer versions published: one touch brings them all.
                 AllPacksNews(ui, actions)
@@ -211,6 +219,16 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     scope.launch { scroll.animateScrollTo(0) }
                 })
             }
+            notice?.let {
+                Text(
+                    it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp)
+                        .background(Neon.Background.copy(alpha = 0.96f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .border(1.dp, Neon.Amber.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
+                )
+            }
+            }
         }
     }
 }
@@ -275,10 +293,12 @@ internal fun libraryKinds(mine: List<com.pocketstudio.model.MySound>): List<Stri
 
 /** A kept sound found by a search: its name (as saved and as shown) or its family's. */
 private fun matches(s: com.pocketstudio.model.MySound, query: String): Boolean {
-    val q = query.trim().lowercase()
+    // DIALOG-12/13 (lot BIBLIO-2): folded as every other search (« cirpma » finds « çırpma »), the kind's everyday words too.
+    val q = com.pocketstudio.model.PackSearch.fold(query)
     if (q.isEmpty()) return false
     val label = SoundPacks.KIND_LABELS[s.kind].orEmpty()
-    return listOf(s.name, com.pocketstudio.model.DefaultNames.shownSample(s.name), label, tr(label)).any { q in it.lowercase() }
+    val names = listOf(s.name, com.pocketstudio.model.DefaultNames.shownSample(s.name), label, tr(label))
+    return names.any { q in com.pocketstudio.model.PackSearch.fold(it) } || q in com.pocketstudio.model.PackSearch.fold(com.pocketstudio.model.PackSearch.everyday(s.kind))
 }
 
 /** « 98 BPM · La mineur · 2,4 s »: what is known of a kept sound. */
@@ -483,19 +503,28 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                             outdated && packs.queue == null -> OutlinedButton(onClick = { actions.download(entry.id) }, modifier = Modifier.testTag("library_update_${entry.id}")) {
                                 Text(tr("Mettre à jour"))
                             }
-                            installed -> Row {
-                                // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
-                                TextButton(onClick = { show(entry.name) }, modifier = Modifier.testTag("library_show_${entry.id}")) { Text(tr("Voir ses sons")) }
-                                TextButton(onClick = { deleting = entry.id }, modifier = Modifier.testTag("library_delete_${entry.id}")) {
-                                    Text(tr("Supprimer"), color = Neon.RedText)
-                                }
+                            installed -> TextButton(onClick = { deleting = entry.id }, modifier = Modifier.testTag("library_delete_${entry.id}")) {
+                                Text(tr("Supprimer"), color = Neon.RedText)
                             }
                             else -> OutlinedButton(onClick = { actions.download(entry.id) }, modifier = Modifier.testTag("library_download_${entry.id}")) {
                                 Text(tr("Télécharger"))
                             }
                         }
                     }
+                    // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
+                    // Tour 10, mo27: what opens its sounds is a link row (rule 12), under the pack's line.
+                    if (installed && progress == null && !(outdated && packs.queue == null)) {
+                        LinkRow(
+                            tr("Voir ses sons"), onClick = { show(entry.name) },
+                            modifier = Modifier.testTag("library_show_${entry.id}"), icon = Icons.Filled.LibraryMusic,
+                        )
+                    }
                 }
+                // Some packs' sounds come out of Stable Audio Open: its licence asks for the mention.
+                Text(
+                    "Powered by Stability AI · Stable Audio Open, " + tr("licence Stability AI Community."),
+                    style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.testTag("library_powered"),
+                )
             }
         }
     }
@@ -626,7 +655,9 @@ internal fun nameFound(query: String, name: String): Boolean {
     val words = com.pocketstudio.model.PackSearch.fold(query).split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return false
     val plain = com.pocketstudio.model.i18n.I18n.EVERYDAY[name]
-    val text = listOfNotNull(name, tr(name), plain, plain?.let { tr(it) }).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
+    // DIALOG-12 (lot BIBLIO-2): the common word of each language too (« alkış » finds the clap).
+    val everyday = com.pocketstudio.model.PackSearch.everyday(name)
+    val text = listOfNotNull(name, tr(name), plain, plain?.let { tr(it) }, everyday).joinToString(" ") { com.pocketstudio.model.PackSearch.fold(it) }
     return words.all { it in text }
 }
 

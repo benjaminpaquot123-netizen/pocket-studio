@@ -13,6 +13,7 @@ import com.pocketstudio.engine.NativeSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -147,9 +148,10 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         }
     }
 
-    /** What a cell of stem [stem] is called (French, shown translated): « Voix », the song's name for the whole song. */
+    /** What a cell of stem [stem] is called (French, shown translated): « Voix », the song's name for the whole song
+     *  (Tour 10, mo8: an unnamed song is « Chanson » in the user's language). */
     private fun nameOf(stem: Int, p: Project): String =
-        if (stem == RemixCell.WHOLE) p.remix.name.ifBlank { "Chanson" } else StemRouting.stemFrench(stem)
+        if (stem == RemixCell.WHOLE) p.remix.name.ifBlank { tr("Chanson") } else StemRouting.stemFrench(stem)
 
     /**
      * [pcm] (a passage of the song cut at [bpm], the song's tempo; 0: not known) in brick [scene]'s
@@ -167,7 +169,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         vm.padSamples.register(prepared)
         vm.session.edit { q ->
             val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds)
-            q.copy(remix = q.remix.withCell(scene, cell))
+            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell))
         }
         push(vm.project.value)
         vm.liveRemixPushed()
@@ -177,8 +179,8 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
 
     /** Brick [scene]'s cell plays the whole song again (one undo step). */
     fun clear(scene: Int) {
-        if (vm.project.value.remix.cell(scene) == null) return
-        vm.session.edit { q -> q.copy(remix = q.remix.withCell(scene, null)) }
+        val cell = vm.project.value.remix.cell(scene) ?: return
+        vm.session.edit { q -> withoutBrickFor(q, scene, cell.name).copy(remix = q.remix.withCell(scene, null)) }
         push(vm.project.value)
         vm.liveRemixPushed()
     }
@@ -189,6 +191,43 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
     }
 
     companion object {
+        /**
+         * Lot REMIX-3 (LP-01): brick [scene] made to exist for its remix cell. A project with fewer
+         * bricks grows to it, and an empty brick with no name takes the passage's [name]: an empty
+         * unnamed brick at the end is tidied away on every edit, which left the cell « vide » and
+         * unlaunchable (the 2nd piece sent from « Découper »).
+         */
+        fun withBrickFor(p: Project, scene: Int, name: String): Project {
+            if (scene !in 0 until Scene.MAX) return p
+            val all = p.allScenes
+            val grown = all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() }
+            val brick = grown[scene]
+            val label = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)
+            // The brick being edited is never tidied away: it keeps its own (blank) name.
+            val toName = scene != p.scene && brick.isEmpty && brick.label.isBlank()
+            if (grown.size == all.size && !toName) return p
+            val named = if (toName) grown.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s } else grown
+            return p.copy(scenes = named)
+        }
+
+        /**
+         * What the grid shows for [cell] (LP-01): « Voix · 4 », and « Voix 2 · 4 » for the second
+         * piece of the same stem, so two bricks never read the same.
+         */
+        fun gridLabel(cell: RemixCell): String {
+            if (cell.stem == RemixCell.WHOLE) return "${com.pocketstudio.model.DefaultNames.shownSample(cell.name)} · ${cell.bars}"
+            val number = Regex("^${Regex.escape(StemRouting.stemFrench(cell.stem))} (\\d{1,4})$").matchEntire(cell.name)?.groupValues?.get(1)
+            return "${StemRouting.stemLabel(cell.stem)}${number?.let { " $it" } ?: ""} · ${cell.bars}"
+        }
+
+        /** [withBrickFor] undone when brick [scene]'s cell goes: its name, when it is still the passage's and the brick is empty. */
+        fun withoutBrickFor(p: Project, scene: Int, name: String): Project {
+            val brick = p.allScenes.getOrNull(scene) ?: return p
+            val label = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)
+            if (!brick.isEmpty || brick.label != label) return p
+            return p.copy(scenes = p.allScenes.mapIndexed { i, s -> if (i == scene) s.copy(label = "") else s })
+        }
+
         /** Fades at the passage's ends, so its loop goes round without a click (ms). */
         const val FADE_IN_MS = 3
         const val FADE_OUT_MS = 8

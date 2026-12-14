@@ -79,10 +79,36 @@ class CutLeftThumbD2Test : HumanTester("decoupe2") {
         tap("remix_download_thumb")
         runCatching { tap("remix_model_ask_ok") }
         repeat(80) { if (SeparationJob.state.value is SeparationState.Done) return@repeat; act("attends 1") }
-        runCatching { tap("remix_pick_thumb") }
-        repeat(80) { if (SeparationJob.state.value is SeparationState.Done) return@repeat; act("attends 1") }
-        tap("cut_song_${StemStore.list(app).first().id}")
-        repeat(20) { act("attends 1") }
+        val before = SeparationJob.state.value
+        val picked = runCatching { tap("remix_pick_thumb") }.isSuccess
+        // BANC-INST-3 (CI 1109): the song's « Cortar » is aimed at only once the separation the pick started has
+        // ended (a new Done, nothing busy); aimed at earlier, the page moved under the touch when it ended.
+        repeat(80) {
+            val now = SeparationJob.state.value
+            if (now is SeparationState.Done && (!picked || now !== before)) return@repeat
+            act("attends 1")
+        }
+        val id = StemStore.list(app).first().id
+        tap("cut_song_$id")
+        // The cut screen is looked at once it is really there and settled (bounded, on what is shown): its
+        // instruction in, and the span's « Fin » bar drawn at the same place on two looks in a row (its arrival
+        // effects, the first cuts and the view, have placed it).
+        var last: String? = null
+        repeat(40) {
+            val now = cutPlace()
+            if (now != null && now == last) return@repeat
+            last = now
+            act("attends 1")
+        }
+        assertTrue("the cut screen did not open and settle from cut_song_$id:\n" + screenLines().joinToString("\n"),
+            cutPlace() != null && cutPlace() == last)
+    }
+
+    /** Where the span's « Fin » bar is drawn while the cut screen shows its instruction, else null. */
+    private fun cutPlace(): String? {
+        if (node("cut_screen") == null) return null
+        if (compose.onAllNodes(androidx.compose.ui.test.hasText("Coloca Inicio y Fin", substring = true)).fetchSemanticsNodes().isEmpty()) return null
+        return BenchWindows.drawnBounds(node("cut_span_end") ?: return null, app.resources.displayMetrics).toString()
     }
 
     /** #20: in « Frases », Voz / Batería / Bajo / Resto each within the left thumb where they are. */
@@ -136,10 +162,15 @@ class CutLeftThumbD2Test : HumanTester("decoupe2") {
         act("attends 1")
         assertTrue("« En los pads » not whole after the scroll (${where(*all)})", drawnEntire("cut_to_pads"))
         val did = tap("cut_to_pads")
-        repeat(10) { act("attends 1") }
+        // F20-B, CMA-05: the message leaves alone after about four seconds; it is looked at as soon as the work is done.
+        repeat(40) { if (node("cut_message_ok") == null) act("attends 0.5") }
         assertTrue("no message after « En los pads » ($did; ${where(*all, "cut_message")}):\n" + screenLines().joinToString("\n"),
-            node("cut_message") != null)
+            node("cut_message_ok") != null)
         for (t in listOf("cut_message", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
             assertTrue("$t cut after the message (${where(*all, "cut_message", "cut_to_live")})", drawnEntire(t))
+        repeat(5) { act("attends 1") }
+        assertTrue("the message did not leave alone (${where(*all, "cut_message")})", node("cut_message") == null)
+        for (t in listOf("cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
+            assertTrue("$t cut once the message left (${where(*all, "cut_to_live")})", drawnEntire(t))
     }
 }

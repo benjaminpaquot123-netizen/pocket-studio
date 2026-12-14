@@ -48,7 +48,6 @@
   "Ça finit à la mesure…": "Kończy się na takcie…",
   "Ta prise : 1 mesure": "Twoje nagranie: 1 takt",
   "Ta prise : %d mesures": "Twoje nagranie: %d taktów",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "Gdzie je wstawić? Gra w pętli w tempie projektu.",
   "Sur le pad vide %s": "Na pusty pad %s",
   "Aucun pad vide": "Brak pustego padu",
   "Dans une brique du Live": "Do klocka Live",
@@ -72,6 +71,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "Ta strona potrzebuje padów „uderzenie”: wybierz pakiet lub inną stronę.",
   "Écoute le rythme, puis refais-le sur les pads.": "Posłuchaj rytmu, a potem zagraj go na padach.",
   "Écoute bien… regarde les pads qui s'allument.": "Słuchaj uważnie… patrz, które pady się zapalają.",
+  "Les pads du défi arrivent…": "Pady wyzwania już się szykują…",
   "À toi ! Joue-le sur les pads.": "Twoja kolej! Zagraj to na padach.",
   "À toi ! %1$d sur %2$d": "Twoja kolej! %1$d z %2$d",
   "À moi !": "Moja kolej!",
@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Gotowe (pliki: %d). Kopia jest też w Muzyka › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Gotowe (pliki: %d). Wybierz aplikację, aby je wysłać.",
   "Partager les pistes": "Udostępnij ścieżki",
-  "À taper : %s": "Dotknij: %s"
+  "À taper : %s": "Dotknij: %s",
+  "À revoir : %s": "Do poprawy: %s",
+  "coup %1$d (%2$s)": "uderzenie %1$d (%2$s)",
+  "à taper maintenant": "dotknij teraz",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ odtwarza muzykę projektu i podświetlone pady. Dotknij pada, aby go uruchomić.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: uruchamia muzykę projektu i podświetlone pady, w rytmie. ■ zatrzymuje wszystko."
 }

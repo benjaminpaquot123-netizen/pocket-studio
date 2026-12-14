@@ -171,5 +171,7 @@
   "Régler": "设置",
   "Touche : jouer · appui long : changer": "点按：演奏 · 长按：更换",
   "Moins de pads": "减少打击垫",
-  "Plus de pads": "增加打击垫"
+  "Plus de pads": "增加打击垫",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "左 30、右 45：打击垫的声音放在左边或右边。",
+  "FX : le pad a ses propres effets.": "FX：打击垫有自己的效果。"
 }

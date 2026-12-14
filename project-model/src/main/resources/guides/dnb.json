@@ -749,8 +749,8 @@
    "stage": 3,
    "target": "bass",
    "kind": "review",
-   "title": "La basse : ses effets",
-   "why": "Écoute la basse avec et sans ses effets, au même volume : garde ce qui la rend plus présente.",
+   "title": "La basse : Growl",
+   "why": "Une basse qui grogne : saturée jusqu'au métal et écrasée en trois bandes, grasse comme en dubstep.",
    "when": "Une fois le son et le motif posés.",
    "howMuch": "Point de départ, puis écoute : la basse au même volume avec et sans.",
    "howOften": "Une chaîne pour tout le morceau.",
@@ -770,19 +770,30 @@
      }
     },
     {
-     "id": "grain",
-     "label": "Un peu de grain",
-     "why": "Une saturation légère : on l'entend aussi sur un téléphone.",
-     "value": "Drive 25 %",
+     "id": "cleaner",
+     "label": "Moins sale",
+     "why": "Plus de rondeur, moins de grain.",
      "action": {
-      "type": "insert",
-      "effect": "SATURATION",
+      "type": "nudge",
+      "effect": "DISTORTION",
+      "param": 0,
+      "delta": -0.15
+     }
+    },
+    {
+     "id": "dirtier",
+     "label": "Plus sale",
+     "why": "Plus de grain : elle perce sur un téléphone.",
+     "action": {
+      "type": "nudge",
+      "effect": "DISTORTION",
+      "param": 0,
+      "delta": 0.1,
       "params": [
-       0.25,
-       1.0,
-       1.0,
-       0.7,
-       1.0
+       0.3,
+       0.5,
+       0.3,
+       0.6
       ]
      }
     }

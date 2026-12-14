@@ -1,0 +1,1009 @@
+#0 SIEGE lang=ar device=tablet8 font=100 mode=- theme=- fresh=reel gestes.max=300 lit=oui main=both amenee=- rejeu=/tmp/claude-0/-home-user-pocket-studio/babfb2ff-4924-54da-98d3-a2b679ae6b65/scratchpad/orig4t/b rejeu.n=180
+#0 PREMIER ECRAN reel_s=11.6 simule_s=2.4 jvm_s=24.4 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 75fc8beddd | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 ETIQUETTE welcome_learn : 450 577
+#1 > touche 450 577
+#1 DOIGT welcome_learn « أتعلّم »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 7b301279bc | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 ETIQUETTE mode_card_simple : 670 1301
+#2 > touche 670 1301
+#2 DOIGT mode_card_simple « بسيط »
+#3 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE cf237f4fe4 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 ETIQUETTE tuto_style_techno : 450 265
+#3 > touche 450 265
+#3 DOIGT tuto_style_techno « Techno »
+#4 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7d84880b67 | project=p-6996bc85 tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#4 SON Son : rien ne joue.
+#4 ETIQUETTE tuto_listen : 450 1121
+#4 > touche 450 1121
+#4 DOIGT tuto_listen «  استمع إلى المثال »
+#5 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d6627edee5 | project=p-6996bc85 tuto=techno/Facile active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : l'exemple du tuto joue (encore 7 s).
+#5 ETIQUETTE tuto_kit_download : 496 986
+#5 > touche 496 986
+#5 DOIGT tuto_kit_download « تنزيل الطقم Techno (4 MB) »
+#6 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cae0d93bb7 | project=p-6996bc85 tuto=techno/Facile active=true step=ref done=1 chapters=- playing=false
+#6 SON Son : l'exemple du tuto joue (encore 5 s).
+#6 ETIQUETTE tuto_next_big : 316 1205
+#6 > touche 316 1205
+#6 DOIGT tuto_next_big « الخطوة التالية  »
+#7 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aa63cacfab | project=p-6996bc85 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 ETIQUETTE tuto_next : 78 1205
+#7 > touche 78 1205
+#7 DOIGT tuto_next « التالي  »
+#8 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9852ac236c | project=p-6996bc85 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 ETIQUETTE tuto_do : 450 1040
+#8 > touche 450 1040
+#8 DOIGT tuto_do «   سأفعلها »
+#9 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE ca1a24250b | project=p-6996bc85 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « السرعة » over the touchable « إغلاق الورقة » (58 x 37 dp)
+#9 LAYOUT OVERLAP « ? » over the touchable « إغلاق الورقة » (7 x 15 dp)
+#9 LAYOUT OVERLAP « إغلاق » over the touchable « إغلاق الورقة » (30 x 24 dp)
+#9 LAYOUT OVERLAP « 120 » over the touchable « إغلاق الورقة » (86 x 53 dp)
+#9 LAYOUT OVERLAP «  BPM » over the touchable « إغلاق الورقة » (39 x 24 dp)
+#9 LAYOUT OVERLAP « بين 40 و300 » over the touchable « إغلاق الورقة » (76 x 24 dp)
+#9 LAYOUT OVERLAP « 70 » over the touchable « إغلاق الورقة » (21 x 19 dp)
+#9 LAYOUT OVERLAP « 90 » over the touchable « إغلاق الورقة » (21 x 19 dp)
+#9 LAYOUT OVERLAP « 120 » over the touchable « إغلاق الورقة » (32 x 19 dp)
+#9 LAYOUT OVERLAP « 140 » over the touchable « إغلاق الورقة » (32 x 19 dp)
+#9 LAYOUT OVERLAP « 174 » over the touchable « إغلاق الورقة » (32 x 19 dp)
+#9 LAYOUT OVERLAP « ½ » over the touchable « إغلاق الورقة » (14 x 24 dp)
+#9 LAYOUT OVERLAP « ×2 » over the touchable « إغلاق الورقة » (21 x 24 dp)
+#9 LAYOUT OVERLAP « 1 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 2 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 3 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 4 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 5 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 6 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 7 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 8 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 9 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « 0 » over the touchable « إغلاق الورقة » (14 x 27 dp)
+#9 LAYOUT OVERLAP « حسنًا » over the touchable « إغلاق الورقة » (43 x 37 dp)
+#9 LAYOUT OVERLAP « انقر مع الإيقاع » over the touchable « إغلاق الورقة » (85 x 28 dp)
+#9 LAYOUT OVERLAP « انقر هنا مع كل نبضة: السرعة تتبعك. » over the touchable « إغلاق الورقة » (163 x 22 dp)
+#9 ETIQUETTE tempo_key_1 : 737 1083
+#9 > touche 737 1083
+#9 DOIGT tempo_key_1 « 1 »
+#10 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 81e2de578d | project=p-6996bc85 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 1 » over the touchable « إغلاق الورقة » (29 x 53 dp)
+#10 ETIQUETTE tempo_key_3 : 163 1083
+#10 > touche 163 1083
+#10 DOIGT tempo_key_3 « 3 »
+#11 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 4c75215155 | project=p-6996bc85 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 13 » over the touchable « إغلاق الورقة » (57 x 53 dp)
+#11 ETIQUETTE tempo_key_2 : 450 1083
+#11 > touche 450 1083
+#11 DOIGT tempo_key_2 « 2 »
+#12 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 0703e73913 | project=p-6996bc85 tuto=techno/Facile active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 132 » over the touchable « إغلاق الورقة » (86 x 53 dp)
+#12 ETIQUETTE tempo_key_ok : 163 1344
+#12 > touche 163 1344
+#12 DOIGT tempo_key_ok « حسنًا »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE ee4436b0b1 | project=p-6996bc85 tuto=techno/Facile active=true step=tempo done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 ETIQUETTE tuto_next_folded : 450 1202
+#13 > touche 450 1202
+#13 DOIGT tuto_next_folded « نجحت »
+#14 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ed2fcf1eb5 | project=p-6996bc85 tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 ETIQUETTE tuto_do : 450 1032
+#14 > touche 450 1032
+#14 DOIGT tuto_do « سأفعلها »
+#15 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 2a449e391b | project=p-6996bc85 tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « مقام المقطوعة » over the touchable « إغلاق الورقة » (121 x 37 dp)
+#15 LAYOUT OVERLAP « نغمة المقطوعة: لا شيء » over the touchable « إغلاق الورقة » (116 x 24 dp)
+#15 LAYOUT OVERLAP « السلّم » over the touchable « إغلاق الورقة » (29 x 24 dp)
+#15 LAYOUT OVERLAP « كبير » over the touchable « إغلاق الورقة » (23 x 28 dp)
+#15 LAYOUT OVERLAP « صغير » over the touchable « إغلاق الورقة » (31 x 28 dp)
+#15 LAYOUT OVERLAP « Dorian » over the touchable « إغلاق الورقة » (49 x 24 dp)
+#15 LAYOUT OVERLAP « خماسي صغير » over the touchable « إغلاق الورقة » (78 x 28 dp)
+#15 LAYOUT OVERLAP « خماسي كبير » over the touchable « إغلاق الورقة » (70 x 28 dp)
+#15 LAYOUT OVERLAP « Blues » over the touchable « إغلاق الورقة » (42 x 24 dp)
+#15 LAYOUT OVERLAP « Phrygian » over the touchable « إغلاق الورقة » (66 x 24 dp)
+#15 LAYOUT OVERLAP « صغير هارموني » over the touchable « إغلاق الورقة » (84 x 28 dp)
+#15 LAYOUT OVERLAP « المفتاح » over the touchable « إغلاق الورقة » (38 x 24 dp)
+#15 LAYOUT OVERLAP « دو » over the touchable « إغلاق الورقة » (14 x 28 dp)
+#15 LAYOUT OVERLAP « دو♯ » over the touchable « إغلاق الورقة » (23 x 28 dp)
+#15 LAYOUT OVERLAP « ري » over the touchable « إغلاق الورقة » (16 x 28 dp)
+#15 LAYOUT OVERLAP « مي♭ » over the touchable « إغلاق الورقة » (23 x 28 dp)
+#15 LAYOUT OVERLAP « مي » over the touchable « إغلاق الورقة » (18 x 28 dp)
+#15 LAYOUT OVERLAP « فا » over the touchable « إغلاق الورقة » (11 x 28 dp)
+#15 LAYOUT OVERLAP « فا♯ » over the touchable « إغلاق الورقة » (19 x 28 dp)
+#15 LAYOUT OVERLAP « صول » over the touchable « إغلاق الورقة » (29 x 28 dp)
+#15 LAYOUT OVERLAP « لا♭ » over the touchable « إغلاق الورقة » (13 x 28 dp)
+#15 LAYOUT OVERLAP « لا » over the touchable « إغلاق الورقة » (8 x 28 dp)
+#15 LAYOUT OVERLAP « سي♭ » over the touchable « إغلاق الورقة » (27 x 28 dp)
+#15 LAYOUT OVERLAP « سي » over the touchable « إغلاق الورقة » (21 x 28 dp)
+#15 LAYOUT OVERLAP « نجحت! تم اختيار لون المقطوعة. » over the touchable « إغلاق الورقة » (193 x 28 dp)
+#15 LAYOUT OVERLAP « العودة إلى الدرس » over the touchable « إغلاق الورقة » (92 x 24 dp)
+#15 ETIQUETTE tuto_scale_Phrygian : 796 1044
+#15 > touche 796 1044
+#15 DOIGT tuto_scale_Phrygian « Phrygian »
+#16 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 4343752584 | project=p-6996bc85 tuto=techno/Facile active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « Phrygian » over the touchable « إغلاق الورقة » (71 x 24 dp)
+#16 ETIQUETTE tuto_root_5 : 375 1182
+#16 > touche 375 1182
+#16 DOIGT tuto_root_5 « فا »
+#17 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE ee0ef61921 | project=p-6996bc85 tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « نغمة المقطوعة: فا · Phrygian » over the touchable « إغلاق الورقة » (159 x 24 dp)
+#17 ETIQUETTE tuto_key_continue : 450 1434
+#17 > touche 450 1434
+#17 DOIGT tuto_key_continue « العودة إلى الدرس »
+#18 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c1ea2d3f33 | project=p-6996bc85 tuto=techno/Facile active=true step=key done=3 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 ETIQUETTE tuto_chapter_next_folded : 103 1202
+#18 > touche 103 1202
+#18 DOIGT tuto_chapter_next_folded « الفصل التالي »
+#19 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 89991b804c | project=p-6996bc85 tuto=techno/Facile active=true step=ready done=3 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 ETIQUETTE tuto_mark : 450 1121
+#19 > touche 450 1121
+#19 DOIGT tuto_mark «   فهمت »
+#20 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cdae064517 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 ETIQUETTE tuto_listen : 450 1121
+#20 > touche 450 1121
+#20 DOIGT tuto_listen «  استمع إلى المثال »
+#21 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE dd6103f544 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#21 SON Son : l'exemple du tuto joue (encore 3 s).
+#21 > attends 8
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e01789fe45 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_hear done=5 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 ETIQUETTE tuto_next_big : 316 1205
+#22 > touche 316 1205
+#22 DOIGT tuto_next_big « الخطوة التالية  »
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6176002a63 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « ? » 1.34:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « 1 » 3.38:1 (needs 4.5:1, 12 sp)
+#23 ETIQUETTE step_7 : 809 451
+#23 > touche 809 451
+#23 DOIGT step_7 « الخطوة 8 »
+#24 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 960656ac5c | project=p-6996bc85 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « ⇠ » 4.39:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « ⇢ » 3.95:1 (needs 4.5:1, 14 sp)
+#24 ETIQUETTE step_0 : 90 451
+#24 > touche 90 451
+#24 DOIGT step_0 « الخطوة 1 »
+#25 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d4a4fe4e94 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « 2 » 3.58:1 (needs 4.5:1, 12 sp)
+#25 ETIQUETTE step_4 : 500 451
+#25 > touche 500 451
+#25 DOIGT step_4 « الخطوة 5 »
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 80e9edf273 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 12 sp)
+#26 ETIQUETTE step_8 : 90 532
+#26 > touche 90 532
+#26 DOIGT step_8 « الخطوة 9 »
+#27 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1c13e7021b | project=p-6996bc85 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 12 sp)
+#27 ETIQUETTE step_12 : 500 532
+#27 > touche 500 532
+#27 DOIGT step_12 « الخطوة 13 »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 88f3275a89 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 ETIQUETTE step_7 : 809 451
+#28 > touche 809 451
+#28 DOIGT step_7 « الخطوة 8 »
+#29 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ca092300e6 | project=p-6996bc85 tuto=techno/Facile active=true step=kick_do done=6 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « ? » 1.38:1 (needs 4.5:1, 12 sp)
+#29 ETIQUETTE tuto_next_big : 185 1205
+#29 > touche 185 1205
+#29 DOIGT tuto_next_big « الخطوة التالية  »
+#30 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d0f7489863 | project=p-6996bc85 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « ? » 1.32:1 (needs 4.5:1, 12 sp)
+#30 LAYOUT CONTRAST « 1 » 2.93:1 (needs 4.5:1, 12 sp)
+#30 ETIQUETTE step_0 : 90 451
+#30 > touche 90 451
+#30 DOIGT step_0 « الخطوة 1 »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 90b22a619d | project=p-6996bc85 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#31 ETIQUETTE step_4 : 500 451
+#31 > touche 500 451
+#31 DOIGT step_4 « الخطوة 5 »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c208b3df43 | project=p-6996bc85 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « 3 » 3.09:1 (needs 4.5:1, 12 sp)
+#32 ETIQUETTE step_8 : 90 532
+#32 > touche 90 532
+#32 DOIGT step_8 « الخطوة 9 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2d9c31f321 | project=p-6996bc85 tuto=techno/Facile active=true step=rumble_do done=6 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « 4 » 3.09:1 (needs 4.5:1, 12 sp)
+#33 ETIQUETTE step_12 : 500 532
+#33 > touche 500 532
+#33 DOIGT step_12 « الخطوة 13 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4437e2af1f | project=p-6996bc85 tuto=techno/Facile active=true step=rumble_do done=7 chapters=1,2 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « الخطوات: هدير منخفض » 1.20:1 (needs 4.5:1, 12 sp)
+#34 ETIQUETTE tuto_next_big : 191 1205
+#34 > touche 191 1205
+#34 DOIGT tuto_next_big « الفصل التالي  »
+#35 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b6a212205c | project=p-6996bc85 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « ? » 1.40:1 (needs 4.5:1, 12 sp)
+#35 ETIQUETTE step_4 : 500 451
+#35 > touche 500 451
+#35 DOIGT step_4 « الخطوة 5 »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a65fc2371c | project=p-6996bc85 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 ETIQUETTE step_12 : 500 532
+#36 > touche 500 532
+#36 DOIGT step_12 « الخطوة 13 »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f90554ee5b | project=p-6996bc85 tuto=techno/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 ETIQUETTE step_15 : 809 532
+#37 > touche 809 532
+#37 DOIGT step_15 « الخطوة 16 »
+#38 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2fd5f7fcad | project=p-6996bc85 tuto=techno/Facile active=true step=clap_do done=8 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « الخطوات: تصفيق » 1.22:1 (needs 4.5:1, 12 sp)
+#38 ETIQUETTE tuto_next_big : 185 1205
+#38 > touche 185 1205
+#38 DOIGT tuto_next_big « الخطوة التالية  »
+#39 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 077ab7cf0b | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > appui-long 500 532
+#39 DOIGT step_12 « الخطوة 13 »
+#40 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 83bd3b8866 | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 ETIQUETTE roll_force_2 : 287 750
+#40 > touche 287 750
+#40 DOIGT roll_force_2 « ناعم »
+#41 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE b166dcea22 | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#41 SON Son : rien ne joue.
+#41 ETIQUETTE roll_close : 495 624
+#41 > touche 495 624
+#41 DOIGT roll_close
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 077ab7cf0b | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > appui-long 809 532
+#42 DOIGT step_15 « الخطوة 16 »
+#43 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 1edc5ed0f5 | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 287 750
+#43 DOIGT rien
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 077ab7cf0b | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > appui-long 809 532
+#44 DOIGT step_15 « الخطوة 16 »
+#45 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 1edc5ed0f5 | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=8 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 ETIQUETTE roll_force_2 : 596 750
+#45 > touche 596 750
+#45 DOIGT roll_force_2 « ناعم »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0c20131c83 | project=p-6996bc85 tuto=techno/Facile active=true step=clap_2 done=9 chapters=1,2,3 playing=false
+#46 SON Son : rien ne joue.
+#46 ETIQUETTE tuto_next_big : 191 1205
+#46 > touche 191 1205
+#46 DOIGT tuto_next_big « الفصل التالي  »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c2717cef9b | project=p-6996bc85 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#47 SON Son : rien ne joue.
+#47 ETIQUETTE step_2 : 294 451
+#47 > touche 294 451
+#47 DOIGT step_2 « الخطوة 3 »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE daedecaf0e | project=p-6996bc85 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 ETIQUETTE step_6 : 706 451
+#48 > touche 706 451
+#48 DOIGT step_6 « الخطوة 7 »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 05822d5e19 | project=p-6996bc85 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 ETIQUETTE step_10 : 294 532
+#49 > touche 294 532
+#49 DOIGT step_10 « الخطوة 11 »
+#50 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 986b178ae5 | project=p-6996bc85 tuto=techno/Facile active=true step=open_hat_do done=9 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 ETIQUETTE step_14 : 706 532
+#50 > touche 706 532
+#50 DOIGT step_14 « الخطوة 15 »
+#51 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0455126ad4 | project=p-6996bc85 tuto=techno/Facile active=true step=open_hat_do done=10 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « الخطوات: هاي هات مفتوح » 1.23:1 (needs 4.5:1, 12 sp)
+#51 ETIQUETTE tuto_next_big : 185 1205
+#51 > touche 185 1205
+#51 DOIGT tuto_next_big « الخطوة التالية  »
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 30f170d98b | project=p-6996bc85 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 ETIQUETTE step_3 : 397 451
+#52 > touche 397 451
+#52 DOIGT step_3 « الخطوة 4 »
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 10461cd1da | project=p-6996bc85 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 ETIQUETTE step_6 : 706 451
+#53 > touche 706 451
+#53 DOIGT step_6 « الخطوة 7 »
+#54 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 12e6741895 | project=p-6996bc85 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 ETIQUETTE step_10 : 294 532
+#54 > touche 294 532
+#54 DOIGT step_10 « الخطوة 11 »
+#55 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 05370dcdae | project=p-6996bc85 tuto=techno/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=false
+#55 SON Son : rien ne joue.
+#55 ETIQUETTE step_13 : 603 532
+#55 > touche 603 532
+#55 DOIGT step_13 « الخطوة 14 »
+#56 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE fb98824393 | project=p-6996bc85 tuto=techno/Facile active=true step=perc_do done=11 chapters=1,2,3 playing=false
+#56 SON Son : rien ne joue.
+#56 ETIQUETTE tuto_next_big : 185 1205
+#56 > touche 185 1205
+#56 DOIGT tuto_next_big « الخطوة التالية  »
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE eaefcc6e25 | project=p-6996bc85 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#57 SON Son : rien ne joue.
+#57 ETIQUETTE tuto_play_mine : 450 1040
+#57 > touche 450 1040
+#57 DOIGT tuto_play_mine «   استمع إلى نتيجتك »
+#58 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e15a097008 | project=p-6996bc85 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#58 SON Son : la musique du projet joue en boucle.
+#58 > attends 6
+#59 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cf0cd5cf74 | project=p-6996bc85 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#59 SON Son : la musique du projet joue en boucle.
+#59 ETIQUETTE tuto_listen : 450 1124
+#59 > touche 450 1124
+#59 DOIGT tuto_listen «  استمع إلى المثال »
+#60 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2a8aad330b | project=p-6996bc85 tuto=techno/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#60 SON Son : l'exemple du tuto joue (encore 3 s).
+#60 > attends 8
+#61 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a26a8cff70 | project=p-6996bc85 tuto=techno/Facile active=true step=drums_hear done=12 chapters=1,2,3,4 playing=false
+#61 SON Son : rien ne joue.
+#61 ETIQUETTE tuto_next_big : 191 1205
+#61 > touche 191 1205
+#61 DOIGT tuto_next_big « الفصل التالي  »
+#62 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5b8ff4b0bb | project=p-6996bc85 tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#62 SON Son : rien ne joue.
+#62 ETIQUETTE tuto_listen : 450 1121
+#62 > touche 450 1121
+#62 DOIGT tuto_listen «  استمع إلى المثال »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e31f8856eb | project=p-6996bc85 tuto=techno/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#63 SON Son : l'exemple du tuto joue (encore 3 s).
+#63 > attends 8
+#64 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aadd4d509b | project=p-6996bc85 tuto=techno/Facile active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#64 SON Son : rien ne joue.
+#64 ETIQUETTE tuto_next_big : 316 1205
+#64 > touche 316 1205
+#64 DOIGT tuto_next_big « الخطوة التالية  »
+#65 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aa3bbcb761 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#65 SON Son : rien ne joue.
+#65 ETIQUETTE tuto_need : 450 1040
+#65 > touche 450 1040
+#65 DOIGT tuto_need «   أنشئ مسار البيس »
+#66 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d9f8b47adf | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 193 842
+#66 DOIGT rien
+#67 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c88cba8ead | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#67 SON Son : 1 note du synthé.
+#67 > touche 262 842
+#67 DOIGT rien
+#68 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 32e4268a35 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#68 SON Son : 1 note du synthé.
+#68 > touche 372 842
+#68 DOIGT rien
+#69 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 55a82102d9 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#69 SON Son : 1 note du synthé.
+#69 > touche 440 842
+#69 DOIGT rien
+#70 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 777ece821a | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#70 SON Son : 1 note du synthé.
+#70 > touche 552 842
+#70 DOIGT rien
+#71 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 681369ccd5 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#71 SON Son : 1 note du synthé.
+#71 > touche 620 842
+#71 DOIGT rien
+#72 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1229d0bd42 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#72 SON Son : 1 note du synthé.
+#72 > touche 732 842
+#72 DOIGT rien
+#73 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 697f3ee3ea | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#73 SON Son : 1 note du synthé.
+#73 > touche 800 842
+#73 DOIGT rien
+#74 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2130eb13c0 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#74 SON Son : 1 note du synthé.
+#74 ETIQUETTE tuto_next_folded : 450 1278
+#74 > touche 450 1278
+#74 DOIGT tuto_next_folded « نجحت »
+#75 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e09de2d754 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_end done=14 chapters=1,2,3,4 playing=false
+#75 SON Son : rien ne joue.
+#75 ETIQUETTE tuto_need : 450 1116
+#75 > touche 450 1116
+#75 DOIGT tuto_need «   انسخ إلى المازورات التالية »
+#76 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ca118b12ab | project=p-6996bc85 tuto=techno/Facile active=true step=bass_end done=15 chapters=1,2,3,4 playing=false
+#76 SON Son : rien ne joue.
+#76 ETIQUETTE tuto_next_big : 185 1281
+#76 > touche 185 1281
+#76 DOIGT tuto_next_big « الخطوة التالية  »
+#77 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c14db5e5c7 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « فا » 4.21:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « مي » 4.02:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « سي » 3.80:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « صول » 4.40:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « فا » 4.45:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT TARGET « فا2 فا تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « مي2 مي تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « مي♭2 مي♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « ري2 ري تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « ري♭2 ري♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « دو2 دو2 تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « سي1 سي تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « سي♭1 سي♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « لا1 لا تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « لا♭1 لا♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « صول1 صول تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 LAYOUT TARGET « صول♭1 صول♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#77 > touche 733 802
+#77 DOIGT rien
+#78 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3f23f7d3f9 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#78 SON Son : 1 note du synthé.
+#78 > touche 800 583
+#78 DOIGT rien
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 36d5772726 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_end_2 done=15 chapters=1,2,3,4 playing=false
+#79 SON Son : 1 note du synthé.
+#79 ETIQUETTE tuto_need : 450 1116
+#79 > touche 450 1116
+#79 DOIGT tuto_need «   انسخ إلى المازورات التالية »
+#80 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2b6a397d97 | project=p-6996bc85 tuto=techno/Facile active=true step=bass_end_2 done=16 chapters=1,2,3,4,5 playing=false
+#80 SON Son : rien ne joue.
+#80 ETIQUETTE tuto_next_big : 191 1281
+#80 > touche 191 1281
+#80 DOIGT tuto_next_big « الفصل التالي  »
+#81 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e904ceb192 | project=p-6996bc85 tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « سي » 4.02:1 (needs 4.5:1, 12 sp)
+#81 LAYOUT TARGET « فا1 فا تشغيل » 56 x 13 dp (touch 56 x 48)
+#81 LAYOUT TARGET « مي1 مي تشغيل » 56 x 13 dp (touch 56 x 48)
+#81 LAYOUT TARGET « مي♭1 مي♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#81 LAYOUT TARGET « ري1 ري تشغيل » 56 x 13 dp (touch 56 x 48)
+#81 LAYOUT TARGET « ري♭1 ري♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#81 LAYOUT TARGET « دو1 دو1 تشغيل » 56 x 13 dp (touch 56 x 48)
+#81 ETIQUETTE tuto_need : 450 1116
+#81 > touche 450 1116
+#81 DOIGT tuto_need «   أنشئ مسار الكوردات »
+#82 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f4e2f610a9 | project=p-6996bc85 tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#82 SON Son : rien ne joue.
+#82 LAYOUT TARGET « لا3 لا تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « لا♭3 لا♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « صول3 صول تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « صول♭3 صول♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « فا3 فا تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « مي3 مي تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « مي♭3 مي♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « ري3 ري تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « ري♭3 ري♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « دو3 دو3 تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « سي2 سي تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « سي♭2 سي♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « لا2 لا تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « لا♭2 لا♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « صول2 صول تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 LAYOUT TARGET « صول♭2 صول♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#82 > touche 283 762
+#82 DOIGT rien
+#83 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2ae2d1b979 | project=p-6996bc85 tuto=techno/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 598 903
+#83 DOIGT rien
+#84 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b9f13f09f3 | project=p-6996bc85 tuto=techno/Facile active=true step=pad_do done=17 chapters=1,2,3,4,5 playing=false
+#84 SON Son : rien ne joue.
+#84 ETIQUETTE tuto_next_folded : 450 1278
+#84 > touche 450 1278
+#84 DOIGT tuto_next_folded « نجحت »
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 91721b1b43 | project=p-6996bc85 tuto=techno/Facile active=true step=pad_end done=17 chapters=1,2,3,4,5 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « مي » 3.20:1 (needs 4.5:1, 12 sp)
+#85 ETIQUETTE tuto_need : 450 1116
+#85 > touche 450 1116
+#85 DOIGT tuto_need «   انسخ إلى المازورات التالية »
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fe50a30246 | project=p-6996bc85 tuto=techno/Facile active=true step=pad_end done=18 chapters=1,2,3,4,5 playing=false
+#86 SON Son : rien ne joue.
+#86 ETIQUETTE tuto_next_big : 185 1281
+#86 > touche 185 1281
+#86 DOIGT tuto_next_big « الخطوة التالية  »
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE caad274fb1 | project=p-6996bc85 tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 283 714
+#87 DOIGT rien
+#88 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9c5cbac23b | project=p-6996bc85 tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 598 714
+#88 DOIGT rien
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 842786ccff | project=p-6996bc85 tuto=techno/Facile active=true step=pad_end_2 done=18 chapters=1,2,3,4,5 playing=false
+#89 SON Son : rien ne joue.
+#89 ETIQUETTE tuto_need : 450 1116
+#89 > touche 450 1116
+#89 DOIGT tuto_need «   انسخ إلى المازورات التالية »
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 43817c710a | project=p-6996bc85 tuto=techno/Facile active=true step=pad_end_2 done=19 chapters=1,2,3,4,5,6 playing=false
+#90 SON Son : rien ne joue.
+#90 ETIQUETTE tuto_next_big : 191 1281
+#90 > touche 191 1281
+#90 DOIGT tuto_next_big « الفصل التالي  »
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bdfcdbdbfe | project=p-6996bc85 tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#91 SON Son : rien ne joue.
+#91 ETIQUETTE tuto_listen : 450 1197
+#91 > touche 450 1197
+#91 DOIGT tuto_listen «  استمع إلى المثال »
+#92 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7cc5ad7226 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_hear done=19 chapters=1,2,3,4,5,6 playing=false
+#92 SON Son : l'exemple du tuto joue (encore 3 s).
+#92 > attends 8
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 94100171a6 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_hear done=20 chapters=1,2,3,4,5,6 playing=false
+#93 SON Son : rien ne joue.
+#93 ETIQUETTE tuto_next_big : 316 1281
+#93 > touche 316 1281
+#93 DOIGT tuto_next_big « الخطوة التالية  »
+#94 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 046f91bf0e | project=p-6996bc85 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#94 SON Son : rien ne joue.
+#94 ETIQUETTE tuto_need : 450 1116
+#94 > touche 450 1116
+#94 DOIGT tuto_need «   أنشئ مسار اللحن »
+#95 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0c66e90c35 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 172 843
+#95 DOIGT rien
+#96 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1fa365236f | project=p-6996bc85 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#96 SON Son : 1 note du synthé.
+#96 > touche 350 602
+#96 DOIGT rien
+#97 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1aa859c3fb | project=p-6996bc85 tuto=techno/Facile active=true step=lead_do done=20 chapters=1,2,3,4,5,6 playing=false
+#97 SON Son : 1 note du synthé.
+#97 > touche 530 843
+#97 DOIGT rien
+#98 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 41650e5ec7 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_do done=21 chapters=1,2,3,4,5,6 playing=false
+#98 SON Son : 1 note du synthé.
+#98 ETIQUETTE tuto_next_folded : 450 1278
+#98 > touche 450 1278
+#98 DOIGT tuto_next_folded « نجحت »
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 85b1c5f283 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#99 SON Son : rien ne joue.
+#99 LAYOUT CONTRAST « دو3 » 3.25:1 (needs 4.5:1, 12 sp)
+#99 > touche 172 693
+#99 DOIGT rien
+#100 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 93d4aea8ae | project=p-6996bc85 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#100 SON Son : 1 note du synthé.
+#100 > touche 530 693
+#100 DOIGT rien
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 972c02bfc4 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#101 SON Son : 1 note du synthé.
+#101 > touche 710 632
+#101 DOIGT rien
+#102 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1330fb8250 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#102 SON Son : 1 note du synthé.
+#102 ETIQUETTE tuto_notes_left : 450 456
+#102 > touche 450 456
+#102 DOIGT tuto_notes_left « اللحن · المازورة 2/8 »
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b156d13eca | project=p-6996bc85 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT CONTRAST « دو4 » 3.25:1 (needs 4.5:1, 12 sp)
+#103 LAYOUT TARGET « سي3 سي تشغيل » 56 x 13 dp (touch 56 x 48)
+#103 LAYOUT TARGET « سي♭3 سي♭ تشغيل » 56 x 13 dp (touch 56 x 48)
+#103 > touche 350 693
+#103 DOIGT rien
+#104 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9ba49120b9 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_2 done=21 chapters=1,2,3,4,5,6 playing=false
+#104 SON Son : 1 note du synthé.
+#104 ETIQUETTE tuto_need : 450 1116
+#104 > touche 450 1116
+#104 DOIGT tuto_need «   انسخ إلى المازورات التالية »
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE dbade1c144 | project=p-6996bc85 tuto=techno/Facile active=true step=lead_2 done=22 chapters=1,2,3,4,5,6,7 playing=false
+#105 SON Son : rien ne joue.
+#105 ETIQUETTE tuto_next_big : 191 1281
+#105 > touche 191 1281
+#105 DOIGT tuto_next_big « الفصل التالي  »
+#106 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bad6b9e4b1 | project=p-6996bc85 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#106 SON Son : rien ne joue.
+#106 ETIQUETTE tuto_play_mine : 450 1116
+#106 > touche 450 1116
+#106 DOIGT tuto_play_mine «   استمع إلى نتيجتك »
+#107 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7d9a97746b | project=p-6996bc85 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=true
+#107 SON Son : la musique du projet joue en boucle.
+#107 > attends 6
+#108 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE adb993ee5b | project=p-6996bc85 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=true
+#108 SON Son : la musique du projet joue en boucle.
+#108 ETIQUETTE tuto_listen : 450 1200
+#108 > touche 450 1200
+#108 DOIGT tuto_listen «  استمع إلى المثال »
+#109 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fb546b2978 | project=p-6996bc85 tuto=techno/Facile active=true step=groove_hear done=22 chapters=1,2,3,4,5,6,7 playing=false
+#109 SON Son : l'exemple du tuto joue (encore 3 s).
+#109 > attends 8
+#110 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5360bef393 | project=p-6996bc85 tuto=techno/Facile active=true step=groove_hear done=23 chapters=1,2,3,4,5,6,7 playing=false
+#110 SON Son : rien ne joue.
+#110 ETIQUETTE tuto_next_big : 185 1281
+#110 > touche 185 1281
+#110 DOIGT tuto_next_big « الخطوة التالية  »
+#111 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fc604bf125 | project=p-6996bc85 tuto=techno/Facile active=true step=groove_name done=23 chapters=1,2,3,4,5,6,7 playing=false
+#111 SON Son : rien ne joue.
+#111 ETIQUETTE tuto_need : 450 1116
+#111 > touche 450 1116
+#111 DOIGT tuto_need «   سمِّ الجزء «غروف» »
+#112 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e18fe66ecb | project=p-6996bc85 tuto=techno/Facile active=true step=groove_name done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#112 SON Son : rien ne joue.
+#112 ETIQUETTE tuto_next_big : 191 1205
+#112 > touche 191 1205
+#112 DOIGT tuto_next_big « الفصل التالي  »
+#113 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE f7fec3a032 | project=p-6996bc85 tuto=techno/Facile active=true step=brick done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#113 SON Son : rien ne joue.
+#113 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#113 LAYOUT CONTRAST « 12 » 4.28:1 (needs 4.5:1, 12 sp)
+#113 LAYOUT CONTRAST « 4 » 3.56:1 (needs 4.5:1, 12 sp)
+#113 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#113 ETIQUETTE tuto_mark : 450 1121
+#113 > touche 450 1121
+#113 DOIGT tuto_mark «   فهمت »
+#114 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 436ba11429 | project=p-6996bc85 tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#114 SON Son : rien ne joue.
+#114 LAYOUT OVERLAP «  مقدمة » over « ▸ لماذا؟ » (29 x 18 dp)
+#114 LAYOUT OVERLAP « كل رقم: طول الجزء بالمازورات. » over « ▸ لماذا؟ » (39 x 4 dp)
+#114 LAYOUT CONTRAST « مقدمة » 4.15:1 (needs 4.5:1, 12 sp)
+#114 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#114 ETIQUETTE tuto_listen : 450 1121
+#114 > touche 450 1121
+#114 DOIGT tuto_listen «  استمع إلى المثال »
+#115 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8923855e86 | project=p-6996bc85 tuto=techno/Facile active=true step=map_intro done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#115 SON Son : l'exemple du tuto joue (encore 3 s).
+#115 > attends 8
+#116 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 725abab69e | project=p-6996bc85 tuto=techno/Facile active=true step=map_intro done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#116 SON Son : rien ne joue.
+#116 ETIQUETTE tuto_next_big : 316 1205
+#116 > touche 316 1205
+#116 DOIGT tuto_next_big « الخطوة التالية  »
+#117 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b3b6a060f5 | project=p-6996bc85 tuto=techno/Facile active=true step=map_intro2 done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#117 SON Son : rien ne joue.
+#117 LAYOUT OVERLAP « كل رقم: طول الجزء بالمازورات. » over «  مقدمة » (33 x 22 dp)
+#117 LAYOUT OVERLAP « كل رقم: طول الجزء بالمازورات. » over «  مقدمة 2 » (46 x 22 dp)
+#117 LAYOUT OVERLAP « كل رقم: طول الجزء بالمازورات. » over «  دروب » (13 x 22 dp)
+#117 LAYOUT CONTRAST « مقدمة 2 » 3.15:1 (needs 4.5:1, 12 sp)
+#117 LAYOUT CONTRAST « 16 » 2.12:1 (needs 4.5:1, 12 sp)
+#117 LAYOUT CONTRAST «  دروب » 4.25:1 (needs 4.5:1, 13 sp)
+#117 ETIQUETTE tuto_listen : 450 1121
+#117 > touche 450 1121
+#117 DOIGT tuto_listen «  استمع إلى المثال »
+#118 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f4a0755c30 | project=p-6996bc85 tuto=techno/Facile active=true step=map_intro2 done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#118 SON Son : l'exemple du tuto joue (encore 3 s).
+#118 > attends 8
+#119 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE cfe3577613 | project=p-6996bc85 tuto=techno/Facile active=true step=map_intro2 done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#119 SON Son : rien ne joue.
+#119 ETIQUETTE tuto_next_big : 316 1205
+#119 > touche 316 1205
+#119 DOIGT tuto_next_big « الخطوة التالية  »
+#120 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 7d8b7972f1 | project=p-6996bc85 tuto=techno/Facile active=true step=map_drop done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#120 SON Son : rien ne joue.
+#120 LAYOUT CONTRAST « دروب » 4.19:1 (needs 4.5:1, 12 sp)
+#120 LAYOUT CONTRAST « 32 » 2.81:1 (needs 4.5:1, 12 sp)
+#120 ETIQUETTE tuto_listen : 450 1121
+#120 > touche 450 1121
+#120 DOIGT tuto_listen «  استمع إلى المثال »
+#121 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5f024fb9a1 | project=p-6996bc85 tuto=techno/Facile active=true step=map_drop done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#121 SON Son : l'exemple du tuto joue (encore 3 s).
+#121 > attends 8
+#122 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 154f2c8c15 | project=p-6996bc85 tuto=techno/Facile active=true step=map_drop done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#122 SON Son : rien ne joue.
+#122 ETIQUETTE tuto_next_big : 316 1205
+#122 > touche 316 1205
+#122 DOIGT tuto_next_big « الخطوة التالية  »
+#123 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 8223e2d609 | project=p-6996bc85 tuto=techno/Facile active=true step=map_break done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#123 SON Son : rien ne joue.
+#123 LAYOUT CONTRAST « فاصل » 3.78:1 (needs 4.5:1, 12 sp)
+#123 LAYOUT CONTRAST « 12 » 2.53:1 (needs 4.5:1, 12 sp)
+#123 ETIQUETTE tuto_listen : 450 1121
+#123 > touche 450 1121
+#123 DOIGT tuto_listen «  استمع إلى المثال »
+#124 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 4fc62e2cd8 | project=p-6996bc85 tuto=techno/Facile active=true step=map_break done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#124 SON Son : l'exemple du tuto joue (encore 3 s).
+#124 > attends 8
+#125 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE ed254f442b | project=p-6996bc85 tuto=techno/Facile active=true step=map_break done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#125 SON Son : rien ne joue.
+#125 ETIQUETTE tuto_next_big : 316 1205
+#125 > touche 316 1205
+#125 DOIGT tuto_next_big « الخطوة التالية  »
+#126 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fd7a728076 | project=p-6996bc85 tuto=techno/Facile active=true step=map_montee done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#126 SON Son : rien ne joue.
+#126 LAYOUT OVERLAP « كل رقم: طول الجزء بالمازورات. » over «  مقدمة 2 » (45 x 22 dp)
+#126 LAYOUT OVERLAP « كل رقم: طول الجزء بالمازورات. » over «  دروب » (15 x 22 dp)
+#126 LAYOUT CONTRAST « تصاعد » 2.75:1 (needs 4.5:1, 12 sp)
+#126 LAYOUT CONTRAST « 4 » 1.85:1 (needs 4.5:1, 12 sp)
+#126 ETIQUETTE tuto_listen : 450 1121
+#126 > touche 450 1121
+#126 DOIGT tuto_listen «  استمع إلى المثال »
+#127 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE debb7057cb | project=p-6996bc85 tuto=techno/Facile active=true step=map_montee done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#127 SON Son : l'exemple du tuto joue (encore 3 s).
+#127 > attends 8
+#128 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 82d7778eac | project=p-6996bc85 tuto=techno/Facile active=true step=map_montee done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#128 SON Son : rien ne joue.
+#128 ETIQUETTE tuto_next_big : 316 1205
+#128 > touche 316 1205
+#128 DOIGT tuto_next_big « الخطوة التالية  »
+#129 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9a3a96344b | project=p-6996bc85 tuto=techno/Facile active=true step=map_phrases done=30 chapters=1,2,3,4,5,6,7,8 playing=false
+#129 SON Son : rien ne joue.
+#129 ETIQUETTE tuto_mark : 450 1121
+#129 > touche 450 1121
+#129 DOIGT tuto_mark «   فهمت »
+#130 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3ce93bc5d2 | project=p-6996bc85 tuto=techno/Facile active=true step=map_phrases done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#130 SON Son : rien ne joue.
+#130 ETIQUETTE tuto_next_big : 322 1205
+#130 > touche 322 1205
+#130 DOIGT tuto_next_big « الفصل التالي  »
+#131 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a3e9429da4 | project=p-6996bc85 tuto=techno/Facile active=true step=make_intro done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#131 SON Son : rien ne joue.
+#131 ETIQUETTE tuto_need : 450 1040
+#131 > touche 450 1040
+#131 DOIGT tuto_need «   أنشئ الجزء «مقدمة» »
+#132 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 05abeb371e | project=p-6996bc85 tuto=techno/Facile active=true step=make_intro done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#132 SON Son : rien ne joue.
+#132 ETIQUETTE tuto_next_big : 185 1205
+#132 > touche 185 1205
+#132 DOIGT tuto_next_big « الخطوة التالية  »
+#133 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a8dea36a34 | project=p-6996bc85 tuto=techno/Facile active=true step=make_intro2 done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#133 SON Son : rien ne joue.
+#133 LAYOUT CONTRAST « تغيير الصوت » 1.21:1 (needs 4.5:1, 13 sp)
+#133 ETIQUETTE tuto_need : 450 1040
+#133 > touche 450 1040
+#133 DOIGT tuto_need «   أنشئ الجزء «مقدمة 2» »
+#134 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cc829088e2 | project=p-6996bc85 tuto=techno/Facile active=true step=make_intro2 done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#134 SON Son : rien ne joue.
+#134 ETIQUETTE tuto_next_big : 185 1205
+#134 > touche 185 1205
+#134 DOIGT tuto_next_big « الخطوة التالية  »
+#135 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 13fdaf59e8 | project=p-6996bc85 tuto=techno/Facile active=true step=make_drop done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#135 SON Son : rien ne joue.
+#135 ETIQUETTE tuto_need : 450 1040
+#135 > touche 450 1040
+#135 DOIGT tuto_need «   أنشئ الجزء «دروب» »
+#136 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE dad6cb6399 | project=p-6996bc85 tuto=techno/Facile active=true step=make_drop done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#136 SON Son : rien ne joue.
+#136 ETIQUETTE tuto_next_big : 185 1205
+#136 > touche 185 1205
+#136 DOIGT tuto_next_big « الخطوة التالية  »
+#137 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ba852455c9 | project=p-6996bc85 tuto=techno/Facile active=true step=make_break done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#137 SON Son : rien ne joue.
+#137 ETIQUETTE tuto_need : 450 1040
+#137 > touche 450 1040
+#137 DOIGT tuto_need «   أنشئ الجزء «فاصل» »
+#138 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 003c115586 | project=p-6996bc85 tuto=techno/Facile active=true step=make_break done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#138 SON Son : rien ne joue.
+#138 ETIQUETTE tuto_next_big : 185 1205
+#138 > touche 185 1205
+#138 DOIGT tuto_next_big « الخطوة التالية  »
+#139 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fe39df4f41 | project=p-6996bc85 tuto=techno/Facile active=true step=make_montee done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#139 SON Son : rien ne joue.
+#139 ETIQUETTE tuto_need : 450 1040
+#139 > touche 450 1040
+#139 DOIGT tuto_need «   أنشئ الجزء «تصاعد» »
+#140 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fe96f70642 | project=p-6996bc85 tuto=techno/Facile active=true step=make_montee done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#140 SON Son : rien ne joue.
+#140 ETIQUETTE tuto_next_big : 185 1205
+#140 > touche 185 1205
+#140 DOIGT tuto_next_big « الخطوة التالية  »
+#141 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE da7bc11831 | project=p-6996bc85 tuto=techno/Facile active=true step=make_drop2 done=36 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#141 SON Son : rien ne joue.
+#141 ETIQUETTE tuto_need : 450 1040
+#141 > touche 450 1040
+#141 DOIGT tuto_need «   أنشئ الجزء «دروب 2» »
+#142 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4b0289d0f6 | project=p-6996bc85 tuto=techno/Facile active=true step=make_drop2 done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#142 SON Son : rien ne joue.
+#142 ETIQUETTE tuto_next_big : 185 1205
+#142 > touche 185 1205
+#142 DOIGT tuto_next_big « الخطوة التالية  »
+#143 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b104695dce | project=p-6996bc85 tuto=techno/Facile active=true step=make_fin done=37 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#143 SON Son : rien ne joue.
+#143 ETIQUETTE tuto_need : 450 1040
+#143 > touche 450 1040
+#143 DOIGT tuto_need «   أنشئ الجزء «النهاية» »
+#144 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4453b3d34f | project=p-6996bc85 tuto=techno/Facile active=true step=make_fin done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#144 SON Son : rien ne joue.
+#144 ETIQUETTE tuto_next_big : 191 1205
+#144 > touche 191 1205
+#144 DOIGT tuto_next_big « الفصل التالي  »
+#145 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d466dee2e1 | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#145 SON Son : rien ne joue.
+#145 ETIQUETTE add_part_1 : 590 363
+#145 > touche 590 363
+#145 DOIGT add_part_1 « + B · مقدمة »
+#146 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 760d4863b0 | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#146 SON Son : rien ne joue.
+#146 LAYOUT CONTRAST « + B · مقدمة » 3.90:1 (needs 4.5:1, 14 sp)
+#146 ETIQUETTE add_part_2 : 397 363
+#146 > touche 397 363
+#146 DOIGT add_part_2 « + C · مقدمة 2 »
+#147 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f03bedc0d8 | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#147 SON Son : rien ne joue.
+#147 LAYOUT CONTRAST « + C · مقدمة 2 » 3.95:1 (needs 4.5:1, 14 sp)
+#147 ETIQUETTE add_part_3 : 206 363
+#147 > touche 206 363
+#147 DOIGT add_part_3 « + D · دروب »
+#148 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3d7fceb2a3 | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#148 SON Son : rien ne joue.
+#148 LAYOUT CONTRAST « + D · دروب » 3.95:1 (needs 4.5:1, 14 sp)
+#148 ETIQUETTE add_part_4 : 774 450
+#148 > touche 774 450
+#148 DOIGT add_part_4 « + E · فاصل »
+#149 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE eb1e625188 | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#149 SON Son : rien ne joue.
+#149 LAYOUT CONTRAST « + D · دروب » 4.34:1 (needs 4.5:1, 14 sp)
+#149 ETIQUETTE add_part_5 : 594 450
+#149 > touche 594 450
+#149 DOIGT add_part_5 « + F · تصاعد »
+#150 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9e24d279d7 | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#150 SON Son : rien ne joue.
+#150 LAYOUT CONTRAST « + E · فاصل » 4.38:1 (needs 4.5:1, 14 sp)
+#150 LAYOUT CONTRAST « + F · تصاعد » 3.98:1 (needs 4.5:1, 14 sp)
+#150 ETIQUETTE add_part_6 : 403 450
+#150 > touche 403 450
+#150 DOIGT add_part_6 « + G · دروب 2 »
+#151 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 59450e7d1d | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=38 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#151 SON Son : rien ne joue.
+#151 LAYOUT CONTRAST « + G · دروب 2 » 4.01:1 (needs 4.5:1, 14 sp)
+#151 ETIQUETTE add_part_7 : 212 450
+#151 > touche 212 450
+#151 DOIGT add_part_7 « + H · النهاية »
+#152 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 80bd27e36b | project=p-6996bc85 tuto=techno/Facile active=true step=song_order done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#152 SON Son : rien ne joue.
+#152 LAYOUT CONTRAST « + H · النهاية » 4.01:1 (needs 4.5:1, 14 sp)
+#152 ETIQUETTE tuto_next_big : 185 1205
+#152 > touche 185 1205
+#152 DOIGT tuto_next_big « الخطوة التالية  »
+#153 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 10c938bcdb | project=p-6996bc85 tuto=techno/Facile active=true step=song_phrases done=39 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#153 SON Son : rien ne joue.
+#153 ETIQUETTE tuto_need : 450 1040
+#153 > touche 450 1040
+#153 DOIGT tuto_need «   أعطِ الأطوال المقترحة »
+#154 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE af960d46a9 | project=p-6996bc85 tuto=techno/Facile active=true step=song_phrases done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#154 SON Son : rien ne joue.
+#154 ETIQUETTE tuto_next_big : 322 1205
+#154 > touche 322 1205
+#154 DOIGT tuto_next_big « الفصل التالي  »
+#155 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b14e2bce1f | project=p-6996bc85 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#155 SON Son : rien ne joue.
+#155 ETIQUETTE tuto_need : 450 1040
+#155 > touche 450 1040
+#155 DOIGT tuto_need «   اذهب إلى الجزء «تصاعد» »
+#156 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d1ec2f89ec | project=p-6996bc85 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#156 SON Son : rien ne joue.
+#156 LAYOUT CONTRAST « ⇠ » 4.40:1 (needs 4.5:1, 14 sp)
+#156 ETIQUETTE step_60 : 500 625
+#156 > touche 500 625
+#156 DOIGT step_60 « الخطوة 13 »
+#157 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 31ff5db745 | project=p-6996bc85 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#157 SON Son : rien ne joue.
+#157 ETIQUETTE step_61 : 603 625
+#157 > touche 603 625
+#157 DOIGT step_61 « الخطوة 14 »
+#158 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a5fd557078 | project=p-6996bc85 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#158 SON Son : rien ne joue.
+#158 ETIQUETTE step_62 : 706 625
+#158 > touche 706 625
+#158 DOIGT step_62 « الخطوة 15 »
+#159 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d1dd266b63 | project=p-6996bc85 tuto=techno/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#159 SON Son : rien ne joue.
+#159 ETIQUETTE step_63 : 809 625
+#159 > touche 809 625
+#159 DOIGT step_63 « الخطوة 16 »
+#160 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 75e239e542 | project=p-6996bc85 tuto=techno/Facile active=true step=gap done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#160 SON Son : rien ne joue.
+#160 ETIQUETTE tuto_next_folded : 450 1202
+#160 > touche 450 1202
+#160 DOIGT tuto_next_folded « نجحت »
+#161 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2f7cc762e7 | project=p-6996bc85 tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#161 SON Son : rien ne joue.
+#161 LAYOUT CONTRAST « ? » 4.15:1 (needs 4.5:1, 12 sp)
+#161 LAYOUT CONTRAST « ◀ » 4.30:1 (needs 4.5:1, 14 sp)
+#161 ETIQUETTE tuto_need : 450 1040
+#161 > touche 450 1040
+#161 DOIGT tuto_need «   اذهب إلى الجزء «دروب» »
+#162 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 68b4fe681f | project=p-6996bc85 tuto=techno/Facile active=true step=crash done=41 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#162 SON Son : rien ne joue.
+#162 LAYOUT CONTRAST « ? » 1.35:1 (needs 4.5:1, 12 sp)
+#162 LAYOUT CONTRAST « 1 » 3.09:1 (needs 4.5:1, 12 sp)
+#162 ETIQUETTE step_0 : 90 451
+#162 > touche 90 451
+#162 DOIGT step_0 « الخطوة 1 »
+#163 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 04402596b4 | project=p-6996bc85 tuto=techno/Facile active=true step=crash done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#163 SON Son : rien ne joue.
+#163 ETIQUETTE tuto_chapter_next_folded : 103 1202
+#163 > touche 103 1202
+#163 DOIGT tuto_chapter_next_folded « الفصل التالي »
+#164 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 98fd6eab77 | project=p-6996bc85 tuto=techno/Facile active=true step=reverb_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#164 SON Son : rien ne joue.
+#164 ETIQUETTE tuto_listen : 450 1121
+#164 > touche 450 1121
+#164 DOIGT tuto_listen «  استمع إلى المثال »
+#165 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 22c79dfda4 | project=p-6996bc85 tuto=techno/Facile active=true step=reverb_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#165 SON Son : l'exemple du tuto joue (encore 7 s).
+#165 ETIQUETTE tuto_next : 78 1205
+#165 > touche 78 1205
+#165 DOIGT tuto_next « التالي  »
+#166 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cf66e48d80 | project=p-6996bc85 tuto=techno/Facile active=true step=filter_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#166 SON Son : rien ne joue.
+#166 ETIQUETTE tuto_listen : 450 1121
+#166 > touche 450 1121
+#166 DOIGT tuto_listen «  استمع إلى المثال »
+#167 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6d1b27726f | project=p-6996bc85 tuto=techno/Facile active=true step=filter_hear done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#167 SON Son : l'exemple du tuto joue (encore 3 s).
+#167 ETIQUETTE tuto_next : 78 1205
+#167 > touche 78 1205
+#167 DOIGT tuto_next « التالي  »
+#168 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a45b037bba | project=p-6996bc85 tuto=techno/Facile active=true step=filter_hear done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#168 SON Son : l'exemple du tuto joue (encore 1 s).
+#168 ETIQUETTE tuto_next_big : 191 1205
+#168 > touche 191 1205
+#168 DOIGT tuto_next_big « الفصل التالي  »
+#169 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6bd25fa803 | project=p-6996bc85 tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#169 SON Son : rien ne joue.
+#169 ETIQUETTE tuto_do : 450 1040
+#169 > touche 450 1040
+#169 DOIGT tuto_do «   سأفعلها »
+#170 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ed23c21db7 | project=p-6996bc85 tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#170 SON Son : rien ne joue.
+#170 LAYOUT CONTRAST « الكوردات » 3.96:1 (needs 4.5:1, 13 sp)
+#170 LAYOUT CONTRAST « المخرج » 4.28:1 (needs 4.5:1, 13 sp)
+#170 > glisse 553 475 553 515
+#170 DOIGT mix_fader_5 « مستوى الكوردات »
+#171 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 6e6e99c49e | project=p-6996bc85 tuto=techno/Facile active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#171 SON Son : rien ne joue.
+#171 > glisse 430 475 430 515
+#171 DOIGT mix_fader_6 « مستوى اللحن »
+#172 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ee8e4810b1 | project=p-6996bc85 tuto=techno/Facile active=true step=levels done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#172 SON Son : rien ne joue.
+#172 ETIQUETTE tuto_chapter_next_folded : 103 1202
+#172 > touche 103 1202
+#172 DOIGT tuto_chapter_next_folded « الفصل التالي »
+#173 ROUTE tab_simple_Mix | MODE simple | EMPREINTE b52c693d3b | project=p-6996bc85 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#173 SON Son : rien ne joue.
+#173 LAYOUT CONTRAST « المخرج » 4.33:1 (needs 4.5:1, 13 sp)
+#173 ETIQUETTE tuto_do : 450 1121
+#173 > touche 450 1121
+#173 DOIGT tuto_do «   سأفعلها »
+#174 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE a3925afb10 | project=p-6996bc85 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#174 SON Son : rien ne joue.
+#174 LAYOUT CUT « دورك: اضغط «مشاركة»: يصنع التطبيق ملفًا صوتيًا من مقطوعتك لترسله. «M4A» يصنع ملفًا خفيفًا لأصدقائك، و«WAV» يحافظ على جودة الاستوديو. بعدها، «المستوى» يقول إن كانت مقطوعتك قوية أم هادئة (‏«−14»: بقوة الموسيقى على منصات البث)، و«كل شيء جاهز» يعني أن لا مسار بقي في وضع العزف المنفرد (يعزف وحده) ولا مكتومًا. » ellipsized (« … »)
+#174 ETIQUETTE share_go : 450 857
+#174 > touche 450 857
+#174 DOIGT share_go «   مشاركة »
+#175 ROUTE dialogue:share_progress | MODE simple | EMPREINTE aa54b1f513 | project=p-6996bc85 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#175 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#175 LAYOUT CONTRAST « تجهيز أغنيتك… » 1.23:1 (needs 3.0:1, 24 sp)
+#175 LAYOUT CONTRAST « إلغاء » 3.66:1 (needs 4.5:1, 14 sp)
+#175 > attends 30
+#176 ROUTE dialogue:share_progress | MODE simple | EMPREINTE aa54b1f513 | project=p-6996bc85 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#176 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#176 > attends 30
+#177 ROUTE dialogue:share_progress | MODE simple | EMPREINTE e86af4104e | project=p-6996bc85 tuto=techno/Facile active=true step=share done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#177 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#177 > attends 30
+#177 PARTAGE أغنيتي-الأغنية-20261129-234721.m4a
+#178 ROUTE dialogue:« شارك أغنيتي · أغنيتي-الأغنية-2 » | MODE simple | EMPREINTE 2805fecf0e | project=p-6996bc85 tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#178 SON Son : rien ne joue.
+#178 > attends 30
+#179 ROUTE dialogue:« شارك أغنيتي · أغنيتي-الأغنية-2 » | MODE simple | EMPREINTE 2805fecf0e | project=p-6996bc85 tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#179 SON Son : rien ne joue.
+#179 > retour
+#179 RETOUR
+#180 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 37579025f6 | project=p-6996bc85 tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#180 SON Son : rien ne joue.
+#180 LAYOUT CONTRAST « عرض ملفاتي » 1.88:1 (needs 4.5:1, 14 sp)
+#180 > touche 134 911
+#180 DOIGT share_bilan_ok « حسنًا »
+#181 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 3b4d28d4ef | project=p-6996bc85 tuto=techno/Facile active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#181 SON Son : rien ne joue.
+#181 BENCH-VERDICT ok where=seat.rejeu
+#181 FIN : rejeu : oracle tenu

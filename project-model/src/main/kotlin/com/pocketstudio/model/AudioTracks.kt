@@ -252,9 +252,16 @@ fun Project.addAudioTrack(name: String? = null): Project? {
     val color = (0 until InstrumentTrack.COLORS).firstOrNull { it !in used } ?: (id % InstrumentTrack.COLORS)
     val ch = AudioTrack.mixerChannel(id)
     return copy(
-        audioTracks = (audioTracks + AudioTrack(id, name ?: "Audio ${audioTracks.size + 1}", color)).sortedBy { it.id },
+        // Lot C02, CMA-87: never the name of a track still there (« Audio 2 » twice after the first was deleted).
+        audioTracks = (audioTracks + AudioTrack(id, name ?: freeAudioName(), color)).sortedBy { it.id },
         mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),
     )
+}
+
+/** « Audio N » for a new track: from the count of tracks plus one, the first not taken by another track. */
+private fun Project.freeAudioName(): String {
+    val names = audioTracks.map { it.name }.toSet()
+    return generateSequence(audioTracks.size + 1) { it + 1 }.map { "Audio $it" }.first { it !in names }
 }
 
 fun Project.removeAudioTrack(id: Int): Project {

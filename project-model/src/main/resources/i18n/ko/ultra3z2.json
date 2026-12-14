@@ -8,7 +8,6 @@
   "Pour sonner aussi fort, les crêtes sont tassées de %s dB (3 au plus : le son garde son punch).": "이만큼 크게 들리도록 피크를 %s dB 눌렀어요(최대 3: 소리의 펀치는 그대로예요).",
   "Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.": "다른 기기에서 이어서 하려면: 모든 소리가 담긴 .zip 파일을 그 기기의 내 프로젝트 › 가져오기에서 열어요.",
   "Nom du morceau envoyé": "보낼 곡 이름",
-  "Le projet garde son nom « %s ».": "프로젝트 이름은 “%s” 그대로예요.",
   "%s (coupée)": "%s (음소거)",
   "Sans fichier : %s.": "파일 없음: %s.",
   "Le morceau a changé depuis cet export : exporte à nouveau pour envoyer la nouvelle version.": "이 내보내기 뒤에 곡이 바뀌었어요: 새 버전을 보내려면 다시 내보내세요.",

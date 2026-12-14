@@ -1,6 +1,15 @@
 package com.pocketstudio.ui
 
 import com.pocketstudio.model.i18n.upperShown
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -98,27 +107,16 @@ fun SoundTile(
             Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
         }
         Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    // Two lines rather than a cut name ("Distorsion de phase").
-                    title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp,
-                    color = Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (badge != null) {
-                    Text(
-                        badge, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = accent, maxLines = 1,
-                        modifier = Modifier.clip(RoundedCornerShape(50)).background(accent.copy(alpha = 0.18f))
-                            .border(1.dp, accent.copy(alpha = 0.6f), RoundedCornerShape(50)).padding(horizontal = 6.dp, vertical = 1.dp),
-                    )
-                }
-            }
+            // Two lines rather than a cut name ("Distorsion de phase"); Tour 10, mo25: three for a kept sound's long
+            // name in a two-column grid at a large font (« Voix · Ma chanson »).
+            TileNameAndBadge(title, badge, accent)
             if (line != null || wave != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (wave != null) WaveGlyph(wave, tint = accent, size = 16.dp)
+                    // Tour 10, A4-L5: two lines, so « Elle glisse d'une note à l'autre… » reads in full at 130 %.
                     if (line != null) Text(
                         line, style = MaterialTheme.typography.labelSmall, letterSpacing = 0.2.sp,
-                        color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -203,4 +201,62 @@ fun TileGrid(count: Int, modifier: Modifier = Modifier, minTileWidth: Dp = 150.d
             }
         }
     }
+}
+
+/**
+ * A tile's name and its badge, the name never « … » (tour 11, mo25: « Voix · Ma ch… » in the library at 200 %): as the top
+ * bar's title, the largest size whose three lines fit and cut no word, down to 11 sp as seen at 100 %. The badge (« À moi »)
+ * sits beside the name while the name still fits there, else on the line below; a name that fits nowhere rolls slowly.
+ */
+@Composable
+private fun TileNameAndBadge(title: String, badge: String?, accent: Color) {
+    val base = MaterialTheme.typography.bodyMedium
+    val top = base.fontSize.value.takeIf { it > 0f } ?: 14f
+    // 17 sp at the body's size, as a share of the size so the lines shrink with the words.
+    val style = base.copy(fontWeight = FontWeight.SemiBold, lineHeight = (17f / top).em, color = Neon.TextPrimary)
+    val floor = 11f / LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val badgeStyle = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, color = accent)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val room = constraints.maxWidth
+        fun fitsAtFloor(width: Int) = width > 0 && measurer.measure(
+            title, style.copy(fontSize = floor.sp), maxLines = 3, constraints = Constraints(maxWidth = width),
+        ).let { !it.hasVisualOverflow && !splitsAWord(it, title) }
+        // The badge's width: its word, its padding (6 dp a side), its border, the 6 dp gap.
+        val beside = remember(title, badge, room, style, floor, badgeStyle, density) {
+            badge == null || room == Constraints.Infinity ||
+                fitsAtFloor(room - measurer.measure(badge, badgeStyle, maxLines = 1).size.width - with(density) { 20.dp.roundToPx() }) ||
+                !fitsAtFloor(room)
+        }
+        val rolls = remember(title, room, style, floor) { room != Constraints.Infinity && !fitsAtFloor(room) }
+        val name = @Composable { m: Modifier ->
+            if (rolls) Text(
+                title, style = style.copy(fontSize = floor.sp), maxLines = 1, softWrap = false, overflow = TextOverflow.Clip,
+                modifier = m.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 1_500, repeatDelayMillis = 2_000, velocity = 30.dp),
+            ) else Text(title, style = style, maxLines = 3, overflow = TextOverflow.Clip, autoSize = TileNameSize(top, floor), modifier = m)
+        }
+        val pill = @Composable {
+            if (badge != null) Text(
+                badge, style = badgeStyle, maxLines = 1,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(accent.copy(alpha = 0.18f))
+                    .border(1.dp, accent.copy(alpha = 0.6f), RoundedCornerShape(50)).padding(horizontal = 6.dp, vertical = 1.dp),
+            )
+        }
+        if (beside && !rolls) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            name(Modifier.weight(1f, fill = false)); pill()
+        } else Column(verticalArrangement = Arrangement.spacedBy(2.dp)) { name(Modifier); pill() }
+    }
+}
+
+/** The largest size, by half points from [top] down to [floor], whose lines fit and cut no word ([floor] if none). */
+private class TileNameSize(private val top: Float, private val floor: Float) : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit =
+        (largestFitting(top, floor - 0.001f, 0.5f) { size ->
+            val layout = performLayout(constraints, text, size.sp)
+            !layout.hasVisualOverflow && !splitsAWord(layout, text.text)
+        } ?: floor).sp
+
+    override fun equals(other: Any?) = other is TileNameSize && other.top == top && other.floor == floor
+    override fun hashCode() = top.hashCode() * 31 + floor.hashCode()
 }

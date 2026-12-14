@@ -26,14 +26,15 @@ class Lot6VmChordsSaidTest {
     fun theChordsSaidAreTheOnesPlacedInTheSong() {
         File(app.filesDir, "projects").deleteRecursively()
         val vm = RhythmViewModel(app)
-        // Two parts of one bar each: a 4-chord progression only places its first chord.
+        // Two parts of one bar each: a 4-chord progression places its first two chords, in the song's order (DIALOG-71).
         vm.session.edit { Project(harmony = Harmony(0, Scale.Major), scenes = listOf(Scene(), Scene()), song = listOf(SongPart(1), SongPart(0))).switchScene(0) }
         assertEquals(1, ChordTrack.bars(vm.project.value, 0))
         vm.tryProgression(Progression.Pop)
         vm.applyChords()
         val p = vm.project.value
         val english = com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes
-        assertEquals(listOf(0), ChordTrack.chordsOf(p, 0))
-        assertEquals(tr("Fait : accords du morceau %s", ChordTrack.name(p, 0, english)), vm.done.value)
+        assertEquals(listOf(0), ChordTrack.chordsOf(p, 1))
+        assertEquals(listOf(4), ChordTrack.chordsOf(p, 0))
+        assertEquals(tr("Fait : accords du morceau %s", ChordTrack.name(p, 0, english) + " " + ChordTrack.name(p, 4, english)), vm.done.value)
     }
 }

@@ -1,0 +1,46 @@
+Écran 249 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+texte « Nuova curva: disegnala qui sotto. » @ 282,194
+texte « Accordi » @ 136,247
+texte « Svuota » @ 411,269
+icône (poubelle) @ 526,269
+texte « Filtro Cutoff » @ 134,293
+texte « Apre (brillante) o chiude (cupo) il suono: lo sweep del filtro. » @ 416,377
+bouton (curseurs) «  Vedi il parametro » @ 223,476
+bouton « Loop » [sélectionné] @ 112,557
+bouton « Per parte » @ 267,557
+bouton « Brano » @ 428,557
+texte « La stessa curva a ogni giro del loop (64 passi). » @ 308,638
+texte « Per cambiare questo parametro su una parte del brano (più forte all'inizio…), scegli “Brano”. » @ 308,737
+texte « Leviga » @ 469,836
+bouton (pinceau) « Disegna » [sélectionné] @ 146,836
+bouton (courbe) « Linea » @ 322,836
+icône (loupe −) [désactivé, coupé] @ 90,889
+icône (loupe +) [coupé] @ 198,889
+texte « Gli effetti Capitolo 14/17 · Passo 2/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: automatizza il “Cutoff” del filtro della traccia “Accordi” sul Build-up: “Automatizza un parametro”, “Accordi”, “Filtro (sweep)”, “Per parte”, e una curva che sale. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

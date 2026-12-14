@@ -34,7 +34,8 @@ class OneTouchStyleTest {
 
     private val app: android.content.Context get() = ApplicationProvider.getApplicationContext()
     private val made = mutableListOf<String>()
-    private val styles = listOf("techno", "house", "trap", "pop", "lofi")
+    // Tour 12, CS-G2: Dubstep too (« je trouve Dubstep en un ou deux gestes »).
+    private val styles = listOf("techno", "house", "trap", "pop", "lofi", "dubstep")
 
     @Before
     fun fresh() {
@@ -99,5 +100,16 @@ class OneTouchStyleTest {
         compose.onNodeWithTag("one_touch_lofi").performClick()
         compose.waitForIdle()
         assertEquals(listOf("quick:trap", "quick:lofi"), made)
+    }
+
+    /** Tour 12, CS-G2 (« Depuis Nouveau morceau, je trouve Dubstep en un ou deux gestes. »). */
+    @Test
+    fun dubstepIsOneTouchAway() {
+        ProjectModes.choose(app, true)
+        show()
+        assertTrue("« Dubstep » in view as the page opens", inView("one_touch_dubstep"))
+        compose.onNodeWithTag("one_touch_dubstep").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("quick:dubstep"), made)
     }
 }

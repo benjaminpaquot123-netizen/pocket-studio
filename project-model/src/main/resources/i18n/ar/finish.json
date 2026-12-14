@@ -1,5 +1,4 @@
 {
-  "Nom du morceau (et du projet)": "اسم الأغنية (واسم المشروع)",
   "Prêt à partager ?": "جاهز للمشاركة؟",
   "une partie en boucle": "جزء متكرر",
   "1 partie": "جزء واحد",
@@ -32,6 +31,5 @@
   "masquer": "إخفاء",
   "%s LUFS · crête %s dBTP": "%s LUFS · ذروة %s dBTP",
   "Tout réentendre": "اسمعها كلها من جديد",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "مكتوم في «مساراتي»، لذا غائب عن الملف: %s.",
-  "« Partager » renomme aussi le projet « %s ».": "« مشاركة » تعيد أيضًا تسمية المشروع « %s »."
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "مكتوم في «مساراتي»، لذا غائب عن الملف: %s."
 }

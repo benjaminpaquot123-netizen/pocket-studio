@@ -7,7 +7,8 @@
 #               required, or in a state nobody knows is NOT green; a red job is named;
 #   the judge   the line « chantier : N écarts » of the latest portal trace (the selftest-chantier.txt of the latest
 #               « Portal traces of the merge … » commit in the head's history, never the last folder by name), compared
-#               with the count at the end of the previous batch (scripts/bench/portail-paquets.tsv);
+#               with the count at the end of the previous batch (scripts/bench/portail-paquets.tsv; without a line
+#               there, the portal trace before the latest one);
 #   the screenshots   the line « Captures : T au total, C différentes, A sans référence. » that scripts/screenshot-diff.py
 #               prints in the build job's log; not found = « captures non lues », which is not green.
 # Writes the verdict in docs/audits/ultra/EN-COURS.md (a dated block between « <!-- paquet-verifie:debut --> » and
@@ -133,9 +134,10 @@ def read_ci(root, sha):
     return f"CI {n} verte", True, run, detail
 
 
-def read_judge(root, head):
-    """(N or None, where it was read or why not)."""
-    commit = git(root, "log", "-1", "--format=%H", "--grep=^Portal traces of the merge", head).strip()
+def read_judge(root, head, skip=0):
+    """(N or None, where it was read or why not). skip=1 reads the portal trace before the latest one."""
+    commits = git(root, "log", "--format=%H", "--grep=^Portal traces of the merge", head).split()
+    commit = commits[skip] if len(commits) > skip else ""
     if not commit:
         return None, "aucune trace du portail dans l'histoire de la tête"
     paths = [p for p in git(root, "show", "--name-only", "--format=", commit).splitlines()
@@ -220,6 +222,11 @@ def main(argv):
     count, where = read_judge(root, head)
     before = [r for r in ledger_rows(ledger_file) if int(r[0]) < n]
     previous = int(before[-1][3]) if before else None
+    if previous is None and count is not None:
+        # EC-23: no batch line in the ledger (nobody ran --ouvre): the batch before is the portal trace before.
+        previous, where_before = read_judge(root, head, skip=1)
+        if previous is not None:
+            detail.append(f"juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant ({where_before})")
     if count is None:
         judge_words, judge_green = "juge non lu", False
         detail.append(f"juge : non lu ({where})")

@@ -49,6 +49,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -173,12 +175,18 @@ fun VideoSheetContent(ui: VideoSheetUi, actions: VideoSheetActions, modifier: Mo
         }
         when {
             run.running -> {
+                // DIALOG-104: a whole sentence with how far it is, up to 100 % (floored: 100 % only once it is all done).
+                val pct = kotlin.math.floor(run.progress.coerceIn(0f, 1f) * 100f + 1e-3f).toInt()
+                val sound = run.stage == VideoExportUi.Stage.Sound
                 Text(
-                    if (run.stage == VideoExportUi.Stage.Sound) tr("Fabrication du son…") else tr("Images et compression…"),
+                    if (sound) tr("Je fabrique le son de ta vidéo : %d %%.", pct) else tr("Je monte les images de ta vidéo : %d %%.", pct),
                     style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("video_stage"),
                 )
+                // The short stage name stays the bar's spoken label.
+                val stage = if (sound) tr("Fabrication du son…") else tr("Images et compression…")
                 LinearProgressIndicator(
-                    progress = { run.progress }, modifier = Modifier.fillMaxWidth().height(6.dp).testTag("video_progress"),
+                    progress = { run.progress },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).testTag("video_progress").semantics { contentDescription = stage },
                     color = Neon.Acid, trackColor = Neon.SurfaceHigh,
                 )
                 OutlinedButton(onClick = actions.cancel, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("video_cancel")) { Text(tr("Annuler")) }

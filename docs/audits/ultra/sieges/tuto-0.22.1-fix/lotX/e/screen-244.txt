@@ -1,0 +1,46 @@
+Écran 244 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+bouton + «  Automatizza un parametro » [coupé] @ 281,190
+bouton (vagues) «  Cosa suona » @ 175,264
+texte « Accordi » @ 124,341
+texte « Svuota » @ 423,363
+icône (poubelle) @ 538,363
+texte « Filtro Cutoff » @ 122,387
+texte « Apre (brillante) o chiude (cupo) il suono: lo sweep del filtro. » @ 416,471
+bouton (curseurs) «  Vedi il parametro » @ 211,570
+bouton « Loop » @ 100,651
+bouton « Per parte » @ 255,651
+bouton « Brano » [sélectionné] @ 416,651
+bouton « 1 punto per battuta » [sélectionné] @ 194,732
+bouton « 1 punto per battito (¼ di battuta) » @ 283,813
+texte « Un valore per battuta su tutto il brano (96 battute); scivola da un punto all'altro. » [coupé] @ 308,876
+texte « Gli effetti Capitolo 14/17 · Passo 2/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+image (œil) @ 51,1058
+texte « Guarda, lo faccio io… » @ 275,1058
+texte « Ferma » @ 533,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+image (doigt qui touche) @ 462,700
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

@@ -109,18 +109,31 @@ class Lot6UiShareFormatRowTest {
         theCutLineCarriesASign("share_project")
     }
 
-    /** N7 (H a-suite #246, a short page, the tutorial's panel under it): the « Nom du morceau » field cut in half. */
+    /**
+     * N7 (H a-suite #246, a short page, the tutorial's panel under it): the « Nom du morceau » field cut in half.
+     * Lot F31-B (SEA-16): so little room no longer cuts it: it opens whole in sight, M4A / WAV not over it.
+     */
+    private fun nameFieldWhole() {
+        val frame = scrollNode().boundsInRoot
+        val row = node("share_name")
+        val top = row.positionInRoot.y
+        assertTrue("share_name opens whole in sight: $top..${top + row.size.height} vs ${frame.top}..${frame.bottom}",
+            top >= frame.top - 1f && top + row.size.height <= frame.bottom + 1f)
+        val chips = node("share_format_M4a").boundsInRoot
+        assertTrue("M4A / WAV lie under the name, not over it ($chips)", chips.isEmpty || chips.top >= top + row.size.height - 1f)
+    }
+
     @Test
     fun nameFieldShortSimplePage() {
         show(Lang.FR, 340.dp, simple = true, page = true)
-        theCutLineCarriesASign("share_name")
+        nameFieldWhole()
     }
 
     /** N7 in Pro (the sheet over the tutorial's panel): the same field. */
     @Test
     fun nameFieldShortProSheet() {
         show(Lang.FR, 340.dp, simple = false, page = false)
-        theCutLineCarriesASign("share_name")
+        nameFieldWhole()
     }
 
     /** Scrolled to the end, nothing is cut any more: no sign is drawn. */

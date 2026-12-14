@@ -251,8 +251,11 @@ class BenchTour1Test : HumanTester("tour-1") {
     fun theLiveMetersRead() {
         begin(SeatOptions(simple = false))
         tap("launch_continue")
-        tap("thumb_play")
         val vm = rhythm()!!
+        // T12-71 (replaces this test's endless « ▶ le morceau » with no song): « À la fin : recommencer », so the part
+        // loops while the meters are read; with « s'arrêter » it would play once and stop.
+        vm.setSongLoops(true)
+        tap("thumb_play")
         assertTrue(vm.transport.value.playing)
         val loud = vm.loudness.value[NativeEngine.LOUDNESS_SHORT_TERM]
         val drums = vm.meters.value[0]
@@ -297,7 +300,12 @@ class BenchTour1Test : HumanTester("tour-1") {
         act("attends 2")
         tap("live_record")
         waitFor("the take written") { vm.take.value is com.pocketstudio.app.live.TakeUi.Done }
-        if (vm.transport.value.playing) tap("padlive_play")
+        // P12-R (replaces the « ■ if still playing » step): since LP-09 « Fin » stops the playback itself; the pads
+        // kept then land on « Pads live » and say so in a « Compris » notice, closed as on a phone.
+        assertTrue("« Fin » stopped the playback", !vm.transport.value.playing)
+        waitFor("the pads kept") { vm.sampleTask.value !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+        assertTrue("the pads kept: ${vm.sampleTask.value}", vm.sampleTask.value is com.pocketstudio.app.rhythm.SampleTask.Idle)
+        if (centerOf("notice_close") != null) tap("notice_close")
         val listen = listOf("padlive_perf_listen", "live_take_listen").firstOrNull { centerOf(it) != null }
         assertNotNull("« Écouter » of the take:\n" + screenLines().joinToString("\n"), listen)
         val heard = tap(listen!!)

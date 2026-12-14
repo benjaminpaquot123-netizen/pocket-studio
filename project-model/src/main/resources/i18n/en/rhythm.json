@@ -86,7 +86,7 @@
   "Kick 2": "Kick 2",
   "Le son du pad « %s » sera remplacé par l'enregistrement de tout ce qui joue sur %d mesures : la batterie, l'Acid 303, les synthés.": "The sound of pad “%s” will be replaced by a recording of everything playing for %d bars: drums, Acid 303, synths.",
   "Le son du pad « %s » sera remplacé par l'enregistrement de tout ce qui joue sur une mesure : la batterie, l'Acid 303, les synthés.": "The sound of pad “%s” will be replaced by a recording of everything playing for one bar: drums, Acid 303, synths.",
-  "Les pads sonnent, les cases gardent les coups.": "Pads only sound; the squares keep the hits.",
+  "Les pads sonnent, les cases gardent les coups.": "The pads just play sounds; the grid squares are what keep the hits.",
   "Ligne de basse · base %s": "Bass line · root %s",
   "Longueur": "Length",
   "Maintien": "Sustain",
@@ -171,5 +171,7 @@
   "Régler": "Settings",
   "Touche : jouer · appui long : changer": "Tap: play · long press: change",
   "Moins de pads": "Fewer pads",
-  "Plus de pads": "More pads"
+  "Plus de pads": "More pads",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, R 45: the pad's sound is placed left or right.",
+  "FX : le pad a ses propres effets.": "FX: the pad has its own effects."
 }

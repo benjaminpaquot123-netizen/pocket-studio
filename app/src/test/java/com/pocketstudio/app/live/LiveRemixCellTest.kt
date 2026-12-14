@@ -15,9 +15,12 @@ import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.app.remix.StemRouting
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.cellHasContent
 import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -272,5 +275,48 @@ class LiveRemixCellTest {
         assertEquals("Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place.", vm.notice.value)
         assertNull(vm.project.value.remix.cell(1))
         assertEquals(depth, vm.session.undoDepth)
+    }
+
+    /**
+     * Lot REMIX-3, LP-01: a 2nd piece sent from « Découper » to the Live goes in brick B's remix cell
+     * of a project with one brick: brick B is there (its cell full, launchable, kept after a save), named
+     * after the piece; emptied again, the brick goes back to nothing.
+     */
+    @Test
+    fun eachPieceSentToTheRemixColumnGetsItsOwnNameAndGridLabel() {
+        assertEquals("Voix", StemRouting.cellName(emptyList(), "Voix"))
+        assertEquals("Voix 2", StemRouting.cellName(listOf("Voix"), "Voix"))
+        assertEquals("Voix 3", StemRouting.cellName(listOf("Voix", "Voix 2"), "Voix"))
+        assertEquals("Basse", StemRouting.cellName(listOf("Voix"), "Basse"))
+        assertEquals("Voix · 4", LiveRemixCells.gridLabel(RemixCell(0, "a.wav", "Voix", 4, 120.0, 3, 0.0)))
+        assertEquals("Voix 2 · 4", LiveRemixCells.gridLabel(RemixCell(1, "b.wav", "Voix 2", 4, 120.0, 3, 0.0)))
+    }
+
+    @Test
+    fun aSecondPieceSentToTheLiveIsInBrickBWithItsOwnName() {
+        val id = "remix-lp01-${System.nanoTime()}"
+        store.save(id, Project(name = id, tempoBpm = 120.0).sanitized())
+        val vm = open(id)
+        vm.useSong(stemSet())
+        waitUntil("the stems loaded") { vm.stemOverview.value != null }
+        assertEquals(1, vm.project.value.allScenes.size)
+        val pcm = com.pocketstudio.app.audio.Pcm(FloatArray(2 * 96_000) { 0.3f }, 2, 48_000)
+        var done = 0
+        vm.viewModelScope.launch { vm.stemBoardHost.putInRemixCell(pcm, "Voix", 0, 120.0, 3, 1.0); done++ }
+        waitUntil("brick A placed") { done == 1 }
+        vm.viewModelScope.launch { vm.stemBoardHost.putInRemixCell(pcm, "Voix 2", 1, 120.0, 3, 5.0); done++ }
+        waitUntil("brick B placed") { done == 2 }
+        val p = vm.project.value
+        assertEquals("Voix 2", p.remix.cell(1)?.name)
+        assertEquals(2, p.allScenes.size)
+        assertTrue(p.cellHasContent(SongPart.REMIX, 1))
+        assertEquals("Voix 2", p.allScenes[1].label)
+        save(vm)
+        val again = store.load(id)!!
+        assertEquals(2, again.allScenes.size)
+        assertTrue(again.cellHasContent(SongPart.REMIX, 1))
+        // Emptied, brick B is no longer kept for it.
+        vm.liveRemix.clear(1)
+        assertEquals(1, vm.project.value.allScenes.size)
     }
 }

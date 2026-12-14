@@ -1,0 +1,23 @@
+{
+ "Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut.": "想怎样查看这首歌曲？随时可以用顶部的标签切换。",
+ "Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi.": "你的歌曲不会改变：只有界面和用词会变。它会记住所选模式。",
+ "Un morceau envoyé depuis un autre téléphone.": "从另一部手机发来的歌曲。",
+ "Le morceau garde son nom « %s ».": "歌曲保留名称“%s”。",
+ "Renommer aussi le morceau": "同时重命名歌曲",
+ "Aucun morceau pour l'instant : commence le premier.": "还没有歌曲：开始第一首吧。",
+ "Dans quel morceau ?": "放进哪首歌曲？",
+ "Un nouveau morceau avec la chanson et ses pistes prêtes.": "一首新歌曲，导入的歌和各分轨都已备好。",
+ "Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.": "一首新歌曲，用它的速度和调性（%s），各分轨都已备好。",
+ "Dans un nouveau morceau": "放进新歌曲",
+ "Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages.": "一首空歌曲；导入的歌在 Remix 里等你从中截取段落。",
+ "Dans un morceau existant": "放进已有歌曲",
+ "Aucun morceau pour l'instant.": "还没有歌曲。",
+ "morceau ouvert": "已打开的歌曲",
+ "Où la mettre ? Elle tourne en boucle au tempo du morceau.": "放在哪里？它会按歌曲速度循环播放。",
+ "Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).": "你的歌曲速度和导入的歌差太多，无法对齐（一半到两倍之间才行）。",
+ "Rien à partager : chaque piste est vide ou coupée dans le mixeur.": "没有可分享的内容：每条音轨都是空的，或在调音台里被静音了。",
+ "Impossible de préparer le fichier à partager.": "无法准备要分享的文件。",
+ "Le partage MIDI a échoué : %s": "MIDI 分享失败：%s",
+ "« Créer le morceau » le crée : chaque son est sur son pad et le rythme est dans la grille.": "“创建歌曲”会创建它：每个音色都在自己的打击垫上，节奏在网格里。",
+ "le partage": "分享"
+}

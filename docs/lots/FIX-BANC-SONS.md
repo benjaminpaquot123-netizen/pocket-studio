@@ -1,0 +1,6 @@
+# Lot FIX-BANC-SONS (soak rouge, CI 853)
+
+- Rouge : « Contrôle de la dérive : ÉCHEC », la batterie coupée au 3e tour n'est pas signalée. Reproduit en local avec `scripts/soak.sh --minutes 3 --song 40` (jump_up), puis `soak_check.py … --selftest-only` (rouge a14943ce).
+- Cause : depuis BANC-SONS, le morceau joue les vrais sons des packs ; le fichier de commandes les charge par des lignes `SAMPLE … samples/<sha>.f32`, chemins relatifs au fichier. Le self-test écrivait sa copie « batterie coupée » un dossier plus haut (`<soak>/drift-selftest.pslive`) : ps_live ne trouvait plus les sons, s'arrêtait (code 2) sans rien jouer, et le contrôle lisait ce silence comme « pas de dérive ». Avant, le kit intégré n'avait aucun fichier : le défaut ne se voyait pas.
+- Correction (`scripts/bench/soak_check.py`) : la copie s'écrit à côté de l'enregistrement (`cmds/.drift-selftest.pslive`, nom à point : les globs `cmds/*.pslive` l'ignorent) ; un ps_live qui ne joue pas (code autre que 0 ou 4) est dit tel quel, plus jamais « non signalé ». Seuil et self-test inchangés.
+- Constat : jump_up 3 min, batterie coupée signalée « DRIFT at 90 s: loop 3 is -22.24 dB from loop 2 ». La piste 0 porte bien la batterie (coupée dès le début : -106 dB).

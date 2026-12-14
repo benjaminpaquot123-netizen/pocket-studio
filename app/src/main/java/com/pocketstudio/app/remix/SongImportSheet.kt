@@ -38,6 +38,7 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongImport
 import com.pocketstudio.model.SongPlace
 import com.pocketstudio.model.SongSection
+import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledAlertDialog
@@ -126,6 +127,13 @@ fun SongImportSheet(
                     }
                     Switch(choice.bricks && can, onCheckedChange = null, enabled = can)
                 }
+                // Lot F53: what « Mettre dans mon projet » will do, said before it is done.
+                importNotes(set, project, choice).takeIf { it.isNotEmpty() }?.let { notes ->
+                    Text(
+                        notes.joinToString("\n"), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
+                        modifier = Modifier.padding(top = 8.dp).testTag("import_notes"),
+                    )
+                }
             }
         },
         confirmButton = {
@@ -147,6 +155,43 @@ fun SongImportSheet(
         },
         dismissButton = { TextButton(onClick = cancel, modifier = Modifier.testTag("import_cancel")) { Text(tr("Annuler")) } },
     )
+}
+
+/**
+ * Lot F53 (Remix 3): what the import will do that the user may not expect, one sentence each: the
+ * tempo chosen confirmed (DIALOG-77), a project made as long as the song (DIALOG-76), the song's
+ * end cut where the project's song ends (SONS-72). The song is put at the project's start.
+ */
+internal fun importNotes(set: StemSet, project: Project, choice: SongImport): List<String> {
+    val info = set.info
+    if (info.bpm <= 0) return emptyList()
+    val notes = ArrayList<String>()
+    notes += if (choice.takeTempo) tr("Ton projet passera à %s.", bpmText(info.bpm))
+    else tr("%1\$s suivra ton tempo (%2\$s), sans changer de hauteur.", set.name, bpmText(project.tempoBpm))
+    val tempo = if (choice.takeTempo) info.bpm else project.tempoBpm
+    if (tempo <= 0) return notes
+    // What is heard, in sixteenths: the whole song from its first beat, or the passage asked for.
+    val songBeats = (set.seconds - info.firstBeat).coerceAtLeast(0.0) * info.bpm / 60.0
+    val beats = if (choice.place == SongPlace.Passage) minOf(choice.bars * 4.0, songBeats - choice.fromBar * 4.0) else songBeats
+    val steps = kotlin.math.ceil(beats * 4 - 1e-6).toLong()
+    if (steps <= 0) return notes
+    val longest = com.pocketstudio.model.SongPart.MAX_BARS.toLong() * project.stepsPerBar.coerceAtLeast(1)
+    val projectSteps = if (project.song.isEmpty()) {
+        notes += tr("Ton morceau va s'allonger pour durer autant que la chanson (%s).", clockOf(minOf(steps, longest) * 15.0 / tempo))
+        longest
+    } else project.song.sumOf { project.partSteps(it).toLong() }
+    // A single step over is rounding, not a cut one hears (as remixOverrunSteps).
+    val over = steps - projectSteps
+    if (over > 1) notes += tr("La fin de %1\$s sera coupée : elle dure %2\$s de plus que ton morceau.", set.name, clockOf(over * 15.0 / tempo))
+    return notes
+}
+
+private fun bpmText(bpm: Double) = "%.0f BPM".format(bpm)
+
+/** « 1:05 », seconds rounded up. */
+private fun clockOf(seconds: Double): String {
+    val s = kotlin.math.ceil(seconds - 1e-6).toInt().coerceAtLeast(1)
+    return "%d:%02d".format(s / 60, s % 60)
 }
 
 @Composable

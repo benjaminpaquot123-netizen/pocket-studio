@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.Canvas
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.offset
@@ -73,33 +75,45 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoCourse
+import com.pocketstudio.model.tuto.TutoKit
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoMapBlock
 import com.pocketstudio.model.tuto.TutoTarget
@@ -158,7 +172,19 @@ private fun tutoWords(fr: String, names: (String) -> String): String = names(tut
  */
 object TutoHints {
     var cells by mutableStateOf<Pair<Int, Set<Int>>?>(null)
+    /** Tour 9, F093: the dotted [cells] a tap does not make ([com.pocketstudio.model.tuto.TutoPlay.longPressCells]). */
+    var longPress by mutableStateOf<Set<Int>>(emptySet())
+
+    /** What TalkBack says of an empty cell [step] of pad [lane]: null when it is not dotted. */
+    fun dottedState(lane: Int, step: Int): String? =
+        when {
+            cells?.let { (l, c) -> l == lane && step in c } != true -> null
+            step in longPress -> tr("vide, en pointillé : appui long")
+            else -> tr("vide, en pointillé : à toucher")
+        }
     var notes by mutableStateOf<Pair<Int, List<com.pocketstudio.model.Note>>?>(null)
+    /** Tour 11, B1: the notes written beside the dotted ones that keep the step undone ([com.pocketstudio.model.tuto.TutoChecks.strays]). */
+    var strays by mutableStateOf<Pair<Int, List<com.pocketstudio.model.Note>>?>(null)
     /** The 303 steps a step asks for, by index (the Acide tab draws them dashed until written). */
     var acid by mutableStateOf<Map<Int, com.pocketstudio.model.AcidStep>?>(null)
     var fading by mutableStateOf<Triple<Int, Set<Int>, Float>?>(null)
@@ -175,8 +201,31 @@ object TutoHints {
     var knobs by mutableStateOf<Set<Int>>(emptySet())
     /** The mixer strip a step points at ([TutoGo.strip]): the simple Mix opens its drums when it is a drum sound's. */
     var strip by mutableStateOf<Int?>(null)
+    /**
+     * L28 (SEA-09): a step giving the parts their length (« Touche une partie, puis sous « Longueur » »): the frame on
+     * the song's first part goes on its name (a touch opens its sheet, « Longueur » in it), not on ▶ (a touch plays).
+     */
+    var partLength by mutableStateOf(false)
     /** A send step's halves (« Accords ✓ · Caisse : à régler ici »), over its dashed send. */
     var sendNote by mutableStateOf<String?>(null)
+    /**
+     * Lot L28-TUTO-1, DIALOG-04: a send step's bus and strips (channel, name, sent), as [TutoController.sendNote] last
+     * read them; any effects box the user opens on one of them dots its send and has its own note ([sendNoteFor]).
+     */
+    var sendParts by mutableStateOf<Pair<Int, List<Triple<Int, String, Boolean>>>?>(null)
+
+    /** The bus a send step asks of strip [ch]'s box, null when the step does not name [ch]. */
+    fun sendBusFor(ch: Int): Int? = sendParts?.takeIf { (_, s) -> active && s.any { it.first == ch } }?.first
+
+    /** A send step's halves as strip [ch]'s box shows them: « here » is always [ch]; null for a one-strip step. */
+    fun sendNoteFor(ch: Int): String? =
+        sendParts?.second?.takeIf { s -> active && s.size > 1 && s.any { it.first == ch } }?.joinToString(" · ") { (c, name, done) ->
+            when {
+                done -> "$name ✓"
+                c == ch -> tr("%s : à régler ici", name)
+                else -> tr("%s : ensuite", name)
+            }
+        }
     /** The tutorial runs (its panel has the bottom of the screen). */
     var active by mutableStateOf(false)
     /** Goes up each time a step is ticked (a hit's menu closes). */
@@ -186,13 +235,22 @@ object TutoHints {
      * moment over the grid (testers, lot « tuto 4 »: the page turned without a word, the hits seemed gone).
      */
     var banner by mutableStateOf<String?>(null)
+    /** A swing step's aim, in % as the Rythme slider shows it (Tour 9, F057): the slider says it. */
+    var swing by mutableStateOf<Int?>(null)
     /**
      * The drum grid with its tutorial line is on the screen (RhythmScreen): with dotted cells to touch on it, the panel
      * leaves their rows room (replay t6-ha19-cases-panneau: at 100 % the first row was cut under the open panel).
      */
     var gridInSight by mutableStateOf(false)
+    /**
+     * Lot TUTO-RESTES (sweep, techno ch. 3): a step chosen again from « Chapitres » is an arrival on it; the panel
+     * squeezed over its cells, then unfolded by « Déplier », squeezes again (counted by [TutoController.goTo]).
+     */
+    var arrivals by mutableIntStateOf(0)
     /** « Régler le son de la piste ↓ » is on the screen (the notes page): a step on the track's sound reveals it, the panel leaves it room. */
     var soundButtonInSight by mutableStateOf(false)
+    /** Tour 11, G1: the piano roll with dotted notes to touch is on the screen: the panel leaves their rows room. */
+    var rollInSight by mutableStateOf(false)
     /** The step shown (its id): a screen places its view once per step, never again by itself (lot « tuto 5 »). */
     var step by mutableStateOf<String?>(null)
     /**
@@ -204,6 +262,50 @@ object TutoHints {
     var page by mutableStateOf<Triple<Int, Int, Long>?>(null)
     /** [copy] is the drum grid's (the hats' strengths), not the piano roll's. */
     var copyOnGrid by mutableStateOf(false)
+    /**
+     * Tour 11, N6 (seat t9-09: « Copier » touched twice): how many of the screen's own « Copier » for the copy step are
+     * composed (the roll's, the grid line's). While one is, the panel leaves out its « Copier sur les mesures suivantes »:
+     * one « Copier » on the screen, beside the motif it copies.
+     */
+    var copyInSight by mutableIntStateOf(0)
+    /** The top of the tutorial's panel in the window (no panel, or beside the screen in landscape: none). */
+    var panelTop by androidx.compose.runtime.mutableFloatStateOf(Float.MAX_VALUE)
+    /**
+     * Lot TUTO-3, TUTOB-29 (Arabic at 200 % on a 360 dp phone): the bottom of the step grid's first row in the window
+     * (none: NaN). The panel shed to the screen's least room still covered it; one stage more gives it back.
+     */
+    var cellsRowBottom by androidx.compose.runtime.mutableFloatStateOf(Float.NaN)
+    /**
+     * Lot TUTO-RESTES, S-g18: « Y aller » took the user to the piano roll and folds the panel; once the panel (and the
+     * page under it) has settled, [TutoRefocusAfterFold] asks the roll for the dotted notes again ([focus]).
+     */
+    var refocusAfterFold by mutableStateOf(false)
+    /**
+     * Tour 14, N34: the step shown asks for an effect on the master (check "master"): the Mix's « Sortie générale »
+     * unfolds its « Effets », where it is added (« Y aller » rang the card, its fold stayed shut under it).
+     */
+    var masterEffects by mutableStateOf(false)
+
+    /** T14-TUTO-4: what each panel shown asks of [masterEffects]; one taken away keeps what the others ask. */
+    private val masterAsks = HashMap<Any, Boolean>()
+
+    fun askMaster(panel: Any, asks: Boolean) {
+        masterAsks[panel] = asks
+        masterEffects = masterAsks.values.any { it }
+    }
+
+    fun dropMaster(panel: Any) {
+        masterAsks.remove(panel)
+        masterEffects = masterAsks.values.any { it }
+    }
+    /** The panel's top when [armRefocus] armed [refocusAfterFold] (NaN: armed without it, waits for a move). */
+    var refocusFrom = Float.NaN
+
+    /**
+     * Arms [refocusAfterFold] for « Y aller » to the roll. Lot L32 (LOT-TUTO-RESTES-2): a panel that then does not move
+     * (nothing to fold) disarms it after a while, else a later move of the panel made the roll jump once more.
+     */
+    fun armRefocus() { refocusFrom = panelTop; refocusAfterFold = true }
 
     /**
      * Every field back to its default. A test that drove a real screen (the piano roll, the grid) leaves these set;
@@ -212,11 +314,68 @@ object TutoHints {
      */
     @androidx.annotation.VisibleForTesting
     fun reset() {
-        cells = null; notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
-        erase = null; knobs = emptySet(); strip = null; sendNote = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false
-        step = null; copy = null; page = null; copyOnGrid = false
+        partLength = false
+        swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
+        erase = null; knobs = emptySet(); strip = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
+        step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; cellsRowBottom = Float.NaN; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
     }
 }
+
+/** Lot TUTO-RESTES, S-g18: armed by « Y aller » ([TutoHints.refocusAfterFold]); see [TutoHints.panelTop]. */
+@Composable
+fun TutoRefocusAfterFold() {
+    val top = TutoHints.panelTop
+    val armed = TutoHints.refocusAfterFold
+    androidx.compose.runtime.LaunchedEffect(top, armed) {
+        if (!armed) return@LaunchedEffect
+        if (top == TutoHints.refocusFrom) {
+            // Lot L32: the panel has not moved since « Y aller » (nothing folds): the roll is already placed; past the
+            // fold's time, nothing stays armed for a later, unrelated move.
+            kotlinx.coroutines.delay(REFOCUS_GIVE_UP_MS)
+            TutoHints.refocusAfterFold = false
+            return@LaunchedEffect
+        }
+        // Each move of the panel starts the wait again: the roll is asked once the fold (and the page) has settled.
+        kotlinx.coroutines.delay(REFOCUS_SETTLE_MS)
+        TutoHints.refocusAfterFold = false
+        TutoHints.focus++
+    }
+}
+
+private const val REFOCUS_SETTLE_MS = 350L
+private const val REFOCUS_GIVE_UP_MS = 1500L
+
+/**
+ * Tour 11, N6: the modifier of a screen's own « Copier » for the copy step: counted in [TutoHints.copyInSight] while it
+ * is really in sight, on the screen and above the tutorial's panel ([TutoHints.panelTop]). Scrolled away or under the
+ * panel (jump up « pad_3 »: the roll's button out of the window), or partly cut by its page's edge (jump up Pro
+ * « hat_vel »: the grid line's button half under the bar pages), it is not, and the panel keeps its own « Copier ».
+ * Once counted, it stays so while above the panel's top; to be counted, it needs [COPY_SIGHT_MARGIN] more, the room the
+ * panel's own button takes, so the panel growing back with that button does not hide it again (no back and forth).
+ */
+@Composable
+fun copyInSight(): Modifier {
+    var bounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+    var whole by remember { mutableStateOf(false) }
+    var counted by remember { mutableStateOf(false) }
+    val margin = with(LocalDensity.current) { COPY_SIGHT_MARGIN.toPx() }
+    val b = bounds
+    val top = TutoHints.panelTop
+    val now = b != null && whole && b.top >= 0f && (if (counted) b.center.y < top else b.bottom < top - margin)
+    androidx.compose.runtime.DisposableEffect(now) {
+        counted = now
+        if (now) TutoHints.copyInSight++
+        onDispose { if (now) TutoHints.copyInSight = (TutoHints.copyInSight - 1).coerceAtLeast(0) }
+    }
+    return Modifier.onGloballyPositioned {
+        val shown = it.boundsInWindow()
+        bounds = shown
+        whole = it.size.height > 0 && shown.height >= 0.9f * it.size.height && shown.width >= 0.9f * it.size.width
+    }
+}
+
+/** The room the panel's own « Copier » takes (its button and the gap above it): see [copyInSight]. */
+val COPY_SIGHT_MARGIN = 72.dp
 
 /** The tutorial's line over the drum grid, as a spot (a reveal of the cells keeps it in sight). */
 const val TUTO_GRID_LINE_SPOT = "tuto_grid_line"
@@ -226,6 +385,17 @@ const val TUTO_TURN_MS = 450L
 
 /** The room of a step's words while its dotted cells are on the drum grid shown ([TutoHints.gridInSight]). */
 private val GRID_WORDS_MAX = 120.dp
+
+/**
+ * Tour 9 (D02, D13, D14; seats t9-44, t9-51, t9-65): the screen's least room above the tuto panel, under its top bar (a
+ * part's header, the grid's line and a whole row of cells, a pad row, the piano roll's notes), at 100 %; it grows with the
+ * font (up to 200 %), as what it holds does. The panel's ceiling is what leaves it: past it, the folded panel shows its
+ * compact form (the chapter's title and line give their room to the screen).
+ */
+val TUTO_SCREEN_LEAST = 200.dp
+
+/** Tour 11, G1: the piano roll's line and bar field, above its rows, kept on the screen with them. */
+private val ROLL_HEAD_ROOM = 130.dp
 
 /** How long [TutoHints.banner] stays. */
 const val TUTO_BANNER_MS = 1800L
@@ -248,43 +418,165 @@ fun TutoBanner(modifier: Modifier = Modifier) {
 
 /**
  * The tutorial's line over the drum grid (testers, lot « tuto 5 »), always there while the tutorial
- * runs, one height: « Mesure 1/2 · Caisse », then « encore 2 cases » on this page, or « Mesure 2 ·
- * 3 cases → » when they are on another page (a touch goes there: the page never turns by itself),
- * what the screen just changed (« → Charley »), and « Copier » when it is the next thing to do.
+ * runs: « Mesure 1/2 », then, on the line nearest the cells, « Caisse · encore 2 cases » on this page,
+ * and « Mesure 2 · 3 cases → » when they are on another page (a touch goes there: the page never turns
+ * by itself), what the screen just changed (« Caisse · → Charley »), and « Copier » when it is the next
+ * thing to do. Its words wrap rather than being cut (tour 9, F048 and F050). [toPad]: the step's cells are on
+ * another pad than the one shown: its name and « → », one touch shows it (tour 9, F054).
  * Nothing of it over the cells.
  */
 @Composable
-fun TutoGridLine(bar: Int, bars: Int, pad: String, here: Int, elsewhere: Pair<Int, Int>?, go: (Int) -> Unit, copy: (() -> Unit)?, erasing: Boolean = false) {
+fun TutoGridLine(
+    bar: Int, bars: Int, pad: String, here: Int, elsewhere: Pair<Int, Int>?, go: (Int) -> Unit, copy: (() -> Unit)?, erasing: Boolean = false,
+    toPad: Pair<String, () -> Unit>? = null,
+) {
     val said = TutoHints.banner
     androidx.compose.runtime.LaunchedEffect(said) { if (said != null) { kotlinx.coroutines.delay(TUTO_BANNER_MS); if (TutoHints.banner == said) TutoHints.banner = null } }
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(start = 10.dp, end = 4.dp)
+    val count = when {
+        // n° 34: the hits to erase are said apart from the dotted cells to touch; L30, TUTOB-34: as the step's order,
+        // « Efface … (croix rouges) », the crosses the cells show, not « en trop » like a fault.
+        here > 0 && erasing -> tutoNotesStray(here)
+        here > 0 -> trCount(here, "Encore %d case en pointillé ici", "Encore %d cases en pointillé ici")
+        else -> null
+    }
+    // L28-TUTO-2, SONS-83: a message no longer takes the count's place for its few seconds: both are said.
+    val status = listOfNotNull(said, count).joinToString(" · ").ifEmpty { null }
+    // F048 (tour 9): the pad is on the line right over the cells, with what to do there, so it stays in sight even
+    // when the screen's fixed head covers the bar line above it, and while a message shows.
+    val near = if (status != null && pad.isNotBlank() && status.contains(pad)) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")
+    val big = androidx.compose.ui.platform.LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
+    // Lot TUTO-ECRANS (360 dp at 200 %, fr and ja): without a button the line is no touch target; its 48 dp and its words
+    // on two lines left the cells' row under the panel. Its words on one line (a size smaller) and its own height then.
+    val hasButton = toPad != null || copy != null || elsewhere != null
+    TutoLineBesideButton(
+        Modifier.fillMaxWidth().heightIn(min = if (big && !hasButton) 0.dp else 48.dp).clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(start = 10.dp, end = 4.dp)
             .spot(TUTO_GRID_LINE_SPOT).testTag("tuto_grid_line"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                (if (bars > 1) tr("Mesure %1\$d/%2\$d", bar + 1, bars) + " · " else "") + pad,
-                style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.testTag("tuto_grid_where"),
-            )
-            val status = when {
-                said != null -> said
-                // n° 34: a hit too many (crossed out) is said as such, not as a dotted cell to touch.
-                here > 0 && erasing -> trCount(here, "%d coup en trop ici (barré)", "%d coups en trop ici (barrés)")
-                here > 0 -> trCount(here, "Encore %d case en pointillé ici", "Encore %d cases en pointillé ici")
-                else -> null
-            }
-            if (status != null) Text(status, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber, maxLines = 1,
-                overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("tuto_grid_status"))
-        }
-        when {
-            copy != null -> Button(onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_grid_copy")) { Text(tr("Copier"), maxLines = 1) }
-            elsewhere != null && here == 0 -> TextButton(onClick = { go(elsewhere.first) }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_bar_go")) {
-                Text(
-                    trCount(elsewhere.second, "Mesure %2\$d · %1\$d case", "Mesure %2\$d · %1\$d cases", elsewhere.second, elsewhere.first + 1) + (if (elsewhere.first > bar) " →" else ""),
-                    color = Neon.Amber, fontWeight = FontWeight.Bold, maxLines = 1,
+        line = {
+            // F050 (tour 9): every word reads in full at 200 %: the words wrap, never « … ». With a very big font, the
+            // wrapped words a size smaller and no padding, so the line and the cells' two rows still fit between
+            // « Partie : A » and the panel (TutoBigFontTest: the cells' second row went under the panel).
+            Column(Modifier.padding(vertical = if (big) 0.dp else 4.dp)) {
+                if (bars > 1) Text(
+                    tr("Mesure %1\$d/%2\$d", bar + 1, bars),
+                    style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("tuto_grid_where"),
                 )
+                if (near.isNotEmpty()) {
+                    if (big) OneLineIfItFits(near, MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, color = Neon.Amber), Modifier.testTag("tuto_grid_status"))
+                    else Text(near, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Amber, modifier = Modifier.testTag("tuto_grid_status"))
+                }
+            }
+        },
+        button = {
+            when {
+                // F054 (tour 9, seat t9-57): the pad the step asks for, a touch away (it was to be found among the 16).
+                toPad != null -> TextButton(onClick = toPad.second, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_pad_go")) {
+                    Text(toPad.first + " →", color = Neon.Amber, fontWeight = FontWeight.Bold)
+                }
+                copy != null -> Button(onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_grid_copy").then(copyInSight())) {
+                    Text(tr("Copier"), maxLines = 1)
+                }
+                // Tour 9 F046: the other bars' cells said from the start, not only once this page is done.
+                elsewhere != null -> TextButton(onClick = { go(elsewhere.first) }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_bar_go")) {
+                    Text(
+                        trCount(elsewhere.second, "Mesure %2\$d · %1\$d case", "Mesure %2\$d · %1\$d cases", elsewhere.second, elsewhere.first + 1) +
+                            // F052 (tour 9, seat t9-41): hits to take away there are said so, not as cells to add.
+                            (if (erasing) " · " + tr("barré : à enlever") else "") + (if (elsewhere.first > bar) " →" else ""),
+                        color = Neon.Amber, fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+        },
+    )
+}
+
+/** The font scale from which the tutorial's grid line wraps its words a size smaller (as the spotlight's big font). */
+internal const val TUTO_LINE_BIG_FONT = 1.5f
+
+/** The main buttons beside which the step's two arrows stand at a very big font ([ActionBar]). */
+private val ARROWS_BESIDE = setOf(Primary.DO, Primary.MARK, Primary.MINE, Primary.LISTEN)
+
+/** Width of an arrow with its word beside the main button at a very big font ([ArrowWithWord]). */
+private val ARROW_WORD_WIDTH = 52.dp
+
+/**
+ * An arrow of the step with its word under it (« Précédent », « Suivant »), as the « Chapitres » button: the word is
+ * capped at 130 % and made smaller to hold the arrow's width, never « … » (lot L32, LOT-TUTO-ECRANS-4).
+ */
+@Composable
+private fun ArrowWithWord(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, enabled: Boolean, onClick: () -> Unit, color: androidx.compose.ui.graphics.Color = Neon.Amber) {
+    val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
+    val base = MaterialTheme.typography.labelSmall
+    val tint = if (enabled) color else color.copy(alpha = 0.38f)
+    Column(
+        Modifier
+            .width(ARROW_WORD_WIDTH)
+            .height(48.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .testTag(tag)
+            .padding(vertical = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+        OneLineIfItFits(word, base.copy(fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, color = tint, textAlign = TextAlign.Center))
+    }
+}
+
+/** How small the line's words may get to stay on one line (still bigger than at 100 %); under it they wrap (F050). */
+private const val TUTO_LINE_LEAST_SCALE = 0.55f
+
+/**
+ * [text] in [style], made smaller step by step (down to [TUTO_LINE_LEAST_SCALE]) until it holds on one line; past that it
+ * wraps, never « … » (F050). Plain text: its intrinsic sizes stay readable by [TutoLineBesideButton].
+ */
+@Composable
+private fun OneLineIfItFits(text: String, style: androidx.compose.ui.text.TextStyle, modifier: Modifier = Modifier) {
+    // Measured in one layout pass (no state ping-pong between frames): the size is picked from the width it is given.
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val laid = androidx.compose.runtime.remember { arrayOfNulls<androidx.compose.ui.text.TextLayoutResult>(1) }
+    androidx.compose.ui.layout.Layout(
+        modifier = modifier
+            .semantics { this.text = androidx.compose.ui.text.AnnotatedString(text) }
+            .drawBehind { laid[0]?.let { r -> drawText(r) } },
+    ) { _, constraints ->
+        fun at(scale: Float) = measurer.measure(
+            text, style.copy(fontSize = style.fontSize * scale, lineHeight = style.lineHeight * scale),
+            constraints = androidx.compose.ui.unit.Constraints(maxWidth = constraints.maxWidth),
+        )
+        var scale = 1f
+        var r = at(scale)
+        while (r.lineCount > 1 && scale > TUTO_LINE_LEAST_SCALE + 0.001f) { scale = maxOf(TUTO_LINE_LEAST_SCALE, scale - 0.05f); r = at(scale) }
+        laid[0] = r
+        layout(r.size.width.coerceIn(constraints.minWidth, constraints.maxWidth), r.size.height.coerceIn(constraints.minHeight, constraints.maxHeight)) {}
+    }
+}
+
+/**
+ * The tutorial line's words with its button at the end when both fit side by side, else the button under the words
+ * (at the end): the words are never squeezed into a sliver beside the button (F050, tour 9).
+ */
+@Composable
+private fun TutoLineBesideButton(modifier: Modifier, line: @Composable () -> Unit, button: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(contents = listOf(line, button), modifier = modifier) { (lines, buttons), constraints ->
+        val gap = 8.dp.roundToPx()
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val buttonPlaced = buttons.firstOrNull()?.measure(loose)
+        val bw = buttonPlaced?.width ?: 0
+        val lineMeasurable = lines.first()
+        val beside = buttonPlaced == null || lineMeasurable.maxIntrinsicWidth(androidx.compose.ui.unit.Constraints.Infinity) + gap + bw <= constraints.maxWidth
+        val lineWidth = if (beside && buttonPlaced != null) (constraints.maxWidth - gap - bw).coerceAtLeast(0) else constraints.maxWidth
+        val linePlaced = lineMeasurable.measure(loose.copy(minWidth = 0, maxWidth = lineWidth))
+        val bh = buttonPlaced?.height ?: 0
+        val height = (if (beside) maxOf(linePlaced.height, bh) else linePlaced.height + bh).coerceIn(constraints.minHeight, constraints.maxHeight)
+        val width = constraints.maxWidth
+        layout(width, height) {
+            if (beside) {
+                linePlaced.placeRelative(0, (height - linePlaced.height) / 2)
+                buttonPlaced?.placeRelative(width - bw, (height - bh) / 2)
+            } else {
+                linePlaced.placeRelative(0, 0)
+                buttonPlaced?.placeRelative(width - bw, linePlaced.height)
             }
         }
     }
@@ -294,8 +586,15 @@ fun TutoGridLine(bar: Int, bars: Int, pad: String, here: Int, elsewhere: Pair<In
 fun tutoRollWhere(track: String?, bar: Int, bars: Int): String =
     listOfNotNull(track?.takeIf { it.isNotBlank() }, tr("mesure %1\$d/%2\$d", bar, bars)).joinToString(" · ")
 
+/**
+ * Tour 11, B1: over the piano roll, the dotted notes all written but [n] wrong ones beside them, crossed out on the grid
+ * (the drum grid's words for its hits to take away). L30, TUTOB-34: said as what to do, in the words of the step
+ * (« touche chaque croix rouge »).
+ */
+fun tutoNotesStray(n: Int): String = trCount(n, "Efface %d coup ici (croix rouge)", "Efface %d coups ici (croix rouges)")
+
 /** Over the piano roll, the notes to write by hand all written: « Copier » beside it does the rest. */
-fun tutoMotifDone(): String = tr("Motif posé ! La suite se copie :")
+fun tutoMotifDone(): String = tr("Motif posé ! « Copier » remplit la suite.")
 
 /**
  * With « Accords » on, one touch writes a whole dotted chord: the line counts chords, said as such (control seats:
@@ -308,7 +607,9 @@ fun tutoChordsLeft(left: Int, way: com.pocketstudio.model.tuto.TutoWay?, also: c
     if (way == null) return when (also) {
         com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ $said"
         com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ $said"
-        else -> said
+        com.pocketstudio.model.tuto.TutoWay.Later -> "→ $said"
+        com.pocketstudio.model.tuto.TutoWay.Earlier -> "← $said"
+        null -> said
     }
     return when (way) {
         com.pocketstudio.model.tuto.TutoWay.Higher -> "$said ↑"
@@ -328,7 +629,11 @@ fun tutoNotesLeft(left: Int, way: com.pocketstudio.model.tuto.TutoWay?, also: co
     way == com.pocketstudio.model.tuto.TutoWay.Earlier -> trCount(left, "← Encore %d note en pointillé, plus tôt", "← Encore %d notes en pointillé, plus tôt")
     // [also]: some are in sight, one more is over or under the rows in sight (control « tuto2 », seat a): the arrow alone,
     // at the head of the line (at its end « Touche ici » cut it off on a 360 dp phone).
-    else -> when (also) { com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ "; com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ "; else -> "" } +
+    // TUTOB-24: or one more out of the time in sight (« → », « ← »).
+    else -> when (also) {
+        com.pocketstudio.model.tuto.TutoWay.Higher -> "↑ "; com.pocketstudio.model.tuto.TutoWay.Lower -> "↓ "
+        com.pocketstudio.model.tuto.TutoWay.Later -> "→ "; com.pocketstudio.model.tuto.TutoWay.Earlier -> "← "; null -> ""
+    } +
         trCount(left, "Encore %d note en pointillé à toucher", "Encore %d notes en pointillé à toucher")
 }
 
@@ -353,7 +658,10 @@ class TutoActions(
     val goTo: (Int, Int) -> Unit = { _, _ -> },
     /** « Il te reste… » closed: back to the step it was on. */
     val leaveEnd: () -> Unit = {},
-)
+) {
+    /** The same actions, its fold's touch replaced (Tour 11: the panel squeezed over the cells unfolds itself). */
+    fun withToggle(t: () -> Unit) = TutoActions(listen, doIt, showMe, stopDemo, need, markDone, t, next, previous, chapters, quit, restart, playMine, goTo, leaveEnd)
+}
 
 /**
  * Socle 2 (owner: every tutorial on its style's box of sounds): at the tutorial's start, when the
@@ -370,9 +678,15 @@ fun TutoKitCard(
     /** The kit is on the phone already, the course under way: « Mettre ces sons » ([download]) rather than a download. */
     onPhone: Boolean = false,
 ) {
+    // L28-TUTO-2, TUTOA-23: « Plus tard » closes the card at once. After a failed load it only cleared the error, and the
+    // offer behind it showed the card again: a second touch was needed.
+    var put by androidx.compose.runtime.saveable.rememberSaveable(style) { androidx.compose.runtime.mutableStateOf(false) }
+    if (put) return
+    val later: () -> Unit = { put = true; later() }
     val shape = RoundedCornerShape(12.dp)
     val pinned = LocalKitPinned.current
-    val label = if (onPhone) tr("Mettre les sons du kit %s sur les pads", style) else tr("Télécharger le kit %1\$s (%2\$s)", style, size)
+    // Tour 9 F016 (t9-28): the size never breaks between its figure and its unit.
+    val label = if (onPhone) tr("Mettre les sons du kit %s sur les pads", style) else tr("Télécharger le kit %1\$s (%2\$s)", style, size.replace(' ', '\u00A0'))
     // Round 3, n° 28: inside the panel, never in its place. Tour 7 D3 end: pinned under the words, one row, nothing more
     // (the long sentence pushed its buttons below « Lire la suite »).
     if (pinned) {
@@ -398,7 +712,8 @@ fun TutoKitCard(
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_kit_download"),
                     ) { Text(label, textAlign = TextAlign.Center, style = compact) }
                 } else Spacer(Modifier.weight(1f))
-                TextButton(
+                // Tour 9 (F017): the download under way, only its progress (« Plus tard » went on beside it).
+                if (progress == null) TextButton(
                     onClick = later, contentPadding = PaddingValues(horizontal = 6.dp),
                     modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_kit_later"),
                 ) { Text(tr("Plus tard"), color = Neon.TextSecondary, maxLines = 2, textAlign = TextAlign.Center, style = compact) }
@@ -427,7 +742,7 @@ fun TutoKitCard(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_kit_download"),
             ) { Text(label, textAlign = TextAlign.Center) }
         }
-        TextButton(onClick = later, modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).testTag("tuto_kit_later")) { Text(tr("Plus tard"), color = Neon.TextSecondary) }
+        if (progress == null) TextButton(onClick = later, modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).testTag("tuto_kit_later")) { Text(tr("Plus tard"), color = Neon.TextSecondary) }
     }
 }
 
@@ -442,6 +757,11 @@ private fun PlayMineButton(actions: TutoActions, playing: Boolean) {
 
 /** « Recommencer le tuto ». */
 fun restartTutoLabel(): String = tr("Recommencer le tuto")
+
+/** Tour 9 F019: every step of [p]'s course settled (done, or in Pro an example): nothing left to resume, only to restart. */
+fun tutoCourseFinished(p: com.pocketstudio.model.tuto.TutoProgress?): Boolean =
+    p != null && TutoCourse.of(p.style)?.chaptersFor(p.level)?.flatMap { it.steps }
+        ?.all { it.id in p.done || (p.level == TutoLevel.Pro && it.listening) } == true
 
 /** The words of a need's button, as the step's text names it. */
 fun needLabel(need: TutoNeed, style: String? = null): String = when (need) {
@@ -462,6 +782,7 @@ fun needLabel(need: TutoNeed, style: String? = null): String = when (need) {
     is TutoNeed.Scene -> tr("Aller dans la partie « %s »", Scene.shownLabel(need.label))
     is TutoNeed.Copy -> tr("Copier sur les mesures suivantes")
     is TutoNeed.Course -> tr("Poser ce qui manque")
+    is TutoNeed.PerPart -> tr("Par partie")
 }
 
 /**
@@ -472,7 +793,9 @@ fun needLabel(need: TutoNeed, style: String? = null): String = when (need) {
 internal fun momentWords(ui: TutoUi): String? {
     val need = ui.need ?: return null
     if (ui.progress.level != com.pocketstudio.model.tuto.TutoLevel.Facile) return null
-    return tr("À toi : touche « %s ».", needLabel(need, ui.progress.style))
+    // Tour 9, F058: the button's own quotes (« Créer la partie « Intro » ») dropped inside the line's quotes.
+    val label = needLabel(need, ui.progress.style).filterNot { it in TUTO_OPEN || it in TUTO_CLOSE }.replace(Regex("\\s{2,}"), " ").trim()
+    return tr("À toi : touche « %s ».", label)
 }
 
 /** The panel's background: the screen's, tinted with the tutorial's colour (never a page card's grey). */
@@ -502,7 +825,25 @@ fun TutoPanel(
     kit: (@Composable () -> Unit)? = null,
     /** Round 3, n° 29: the step's words with each pad named as it shows on the screen ([tutoPadNames]). */
     names: (String) -> String = { it },
+    /**
+     * Tour 9 (D02): the most height the panel may take and leave the screen its least room ([TUTO_SCREEN_LEAST]).
+     * Folded over it, the chapter's head gives its room (a progress bar and one row: the folded line, « Déplier »).
+     */
+    ceiling: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
+    /**
+     * Tour 9, T24 (seat lotT/e, German at 130 % and 200 % on 360 dp): the height between the panel's bottom and the app's
+     * top bar. Unfolded (not « Lire la suite », not a reason opened), the panel stays under it: the « 120 BPM » chip the
+     * step asks to touch was under the panel, its kit offer pinned.
+     */
+    room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
+    /** Tour 11, P055: the style's kit left off the pads for good ([TutoKit.away]): the ready step does not say it is loaded. */
+    kitAway: Boolean = false,
 ) {
+    TutoRefocusAfterFold()
+    // Tour 11, N6: the screen's own « Copier » is the one to touch; the panel shows no copy button beside it.
+    val copyOnScreen = ui.need is TutoNeed.Copy && TutoHints.copyInSight > 0
+    @Suppress("NAME_SHADOWING")
+    val ui = if (copyOnScreen) ui.copy(need = null) else ui
     val step = ui.current
     val chapter = ui.chapters[ui.chapter]
     val done = step.id in ui.progress.done
@@ -518,18 +859,73 @@ fun TutoPanel(
     // Control seat Da-10 (ch. 3, Japanese): in that lower room « Lire la suite » moved a long instruction by a line in
     // a window of two and a half: no effect to the eye. There, one touch on it gives the words their usual room back
     // (the whole instruction, as before the lower room), for this step, until the panel is folded.
+    // T14-TUTO-4: each panel says its own ask (two panels on, the one taken away cleared the other's).
+    val panel = remember { Any() }
+    androidx.compose.runtime.SideEffect { TutoHints.askMaster(panel, step.check == "master" && !ui.bravo) }
+    androidx.compose.runtime.DisposableEffect(panel) { onDispose { TutoHints.dropMaster(panel) } }
     var readAll by remember(step.id, ui.open, ui.progress.level) { mutableStateOf(false) }
     // The words' whole height, measured while « Lire la suite » unfolds them (0: not yet).
     var wholeWords by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
     val lowRoom = (TutoHints.gridInSight && (TutoHints.cells?.second?.isNotEmpty() == true || TutoHints.erase?.values?.any { it.isNotEmpty() } == true)) ||
-        (TutoHints.soundButtonInSight && TutoHints.knobs.isNotEmpty())
-    val cellsToTouch = lowRoom && !readAll
-    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch) { mutableIntStateOf(0) }
+        (TutoHints.soundButtonInSight && TutoHints.knobs.isNotEmpty()) ||
+        (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true)
+    // Tour 9 F012 (t9-40, t9-52, t9-68): « Bravo » in the words' low room over the cells was cut under « Lire la suite »:
+    // the step done has no cells left to touch, its banner takes its whole height (the panel's height taken again).
+    val cellsToTouch = lowRoom && !readAll && !ui.bravo
+    // Tour 9 (D02; seat t9-65, 360 dp, 200 %, Japanese): folded, the chapter's title and line (three lines each) and two
+    // lines of words made 262 dp: the rhythm grid kept 23 dp, no cell in sight. The panel's whole height, measured with its
+    // head; folded over the ceiling it goes compact, for the step, until it is unfolded.
+    val ceilingPx = if (ceiling == androidx.compose.ui.unit.Dp.Infinity) Int.MAX_VALUE else with(density) { ceiling.roundToPx() }
+    var fullHeight by remember(step.id, ui.open, ui.progress.level, end, ui.demo != null, done) { mutableIntStateOf(0) }
+    val compact = !ui.open && fullHeight > ceilingPx
+    // Tour 9 (D14; seat t9-44, Dutch at 200 % on 392 dp: the step's instruction is 378 dp high, the open panel had 517 dp
+    // with its head and four rows of buttons; unfolded with no bound, it went past the screen's top and its buttons out
+    // of it). Unfolded by « Lire la suite » (upright), the panel reads: it may go up to the status bar, over the app's top
+    // bar, the time to read (« Réduire » or another step gives it back); its buttons are measured before the words, never
+    // cut. Where the whole instruction still does not fit, the panel lets go, one at a time ([shed]): its head (the
+    // chapter's title, « Chapitres », the fold), then « Pourquoi ? » and the kit offer, then the row of the example and
+    // « Montre-moi »; all come back with « Réduire ».
+    var bottomPx by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    val statusTop = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density)
+    val reading = readAll && ui.open && !end && ceiling != androidx.compose.ui.unit.Dp.Infinity && bottomPx > statusTop + 1f
+    val reach = if (reading) with(density) { (bottomPx - statusTop).toDp() } else androidx.compose.ui.unit.Dp.Infinity
+    var shed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
+    // Tour 9 F009: « Pourquoi ? »'s reason opened where the panel is short (200 %, a phone on its side), the panel lets
+    // go the same way (its head, the kit offer, then the row of the example) until the reason has two lines under its
+    // button; all come back when it is closed (« ▾ Pourquoi ? » stays).
+    var whyShed by remember(step.id, ui.open, ui.progress.level) { mutableIntStateOf(0) }
+    // Tour 9 (portal, L13): the kit offer come late over a height held, taken again twice already, and the instruction
+    // still without a whole line: the panel's head goes ([kitShed]), the panel staying where it is (TutoKitUnderFinger).
+    var kitShed by remember(step.id, ui.open, ui.progress.level, kit != null, readAll) { mutableIntStateOf(0) }
+    val shedHeld = if (reading) shed else whyShed
+    val shedAt = if (reading) shed else maxOf(whyShed, kitShed)
+    // Tour 11 (TUTO-G4, G5, V4, D06b; sweep: fr, de, ja on 360 dp at 100 and 130 %, a foldable at 200 %): with cells to
+    // touch on the grid in sight, the open panel (406 dp at 100 % with the kit offer) covered every row of them. Measured
+    // over the screen's least room ([TUTO_SCREEN_LEAST], unscaled: the cells keep their size), it lets go one stage at a
+    // time ([cellShed]): 1, the kit offer and « Pourquoi ? »; 2, its head and the words to two lines (they scroll,
+    // « Lire la suite »); 3, it shows its compact row, « Déplier » there gives it whole. Read on (« Lire la suite »), the
+    // words unfold whole (Tour 7 D14) and what was shed for the cells stays shed (T14-TUTO-4).
+    // « Déplier » ([cellLetOpen]) or another room (a rotation, a foldable opened) starts it again whole.
+    var cellLetOpen by remember(step.id, ui.progress.level, TutoHints.arrivals) { mutableStateOf(false) }
+    // Tour 14 (seat lotA/d #137, 130 %): the step done, « Bravo » has no cells left: the shed head and capped words come back.
+    // T14-TUTO-4 (sweep, techno ch. 3: « Lire la suite » brought the head, the kit offer and « Pourquoi ? » back and the
+    // panel covered every cell to touch): read on, what was shed for the cells stays shed; only the words unfold whole.
+    var cellShed by remember(step.id, ui.open, ui.progress.level, cellLetOpen, room, ceiling, ui.bravo) { mutableIntStateOf(0) }
+    val wordsShed = if (readAll) 0 else cellShed
+    // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
+    // steps only), by its height and what the instruction's line and a half still lacks ([kitMissing]).
+    val kitShown = step.id != READY_STEP && kit != null && ui.demo == null && !ui.bravo && shedAt < 2 && cellShed < 1
+    // Lot rouges3 (TutoPanelFitsBigFontTest fr_5, 360 dp at 200 %): without the kit offer, a three-line chapter title and
+    // the buttons left the instruction 0 px under the 60 % cap (« ▸ Pourquoi ? » or « Lire la suite » cut). The cap stays
+    // (F003: the work in sight); the head gives the room instead: first the chapter's counter line and the progress, then
+    // the title on two lines (a little smaller, never cut). Its arrow and « Chapitres » stay.
+    var headShed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
+    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed) { mutableIntStateOf(0) }
     // Testers (lot « tuto 4 »): a height taken while « Montre-moi »'s one-line caption showed cut the step's
     // words once it ended; the end's card takes the room it needs.
     val holding = ui.open && held > 0 && !end
     // How many times the height held was taken again for the words' least room ([WordsRoom]).
-    var regrown by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch) { mutableIntStateOf(0) }
+    var regrown by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed) { mutableIntStateOf(0) }
     // Tour 6 (N31): « Lire la suite » lay over « ▸ Pourquoi ? » (a touch there read on). « Pourquoi ? » and « Lire la
     // suite » are under the scrolling words, never in them: neither under the other, « Pourquoi ? » never cut by the
     // words' room (Arabic at 130 %), the panel's height as before. The words' scroll is the step's own (the step
@@ -570,34 +966,134 @@ fun TutoPanel(
         val keep = TutoReadability.layout(room, rest.toFloat() / restLines, restLines, 0, 0, examplesHeight + gapPx, more)
         if (!keep.examples) examplesFolded = true
     }
-    val why = (step.why ?: chapter.why.takeIf { it.isNotEmpty() }).takeIf { ui.demo == null && !ui.bravo }
-    var whyOpen by rememberSaveable(why) { mutableStateOf(false) }
-    val reason = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    LaunchedEffect(whyOpen, why) { if (whyOpen && why != null) reason.bringIntoView() }
+    // Tour 9 F009: kept at the step's validation (« Bravo »): a reason opened stays open until the user closes it.
+    val why = (step.why ?: chapter.why.takeIf { it.isNotEmpty() }).takeIf { ui.demo == null }
+    var whyOpen by rememberSaveable(why, step.id) { mutableStateOf(false) }
+    // Tour 9 (F016 under F003): the kit offer's height (px) is added to the panel's cap; [kitMissing] (px): what the
+    // words' least room still lacks with the offer pinned (portal, L13: at 200 % the offer, « Pourquoi ? » and the
+    // buttons left the instruction 0 px), added too, taken three times at most.
+    var kitTall by remember { mutableIntStateOf(0) }
+    var kitMissing by remember(step.id, ui.open, ui.progress.level, kitShown, readAll, whyOpen) { mutableIntStateOf(0) }
+    var kitGrown by remember(step.id, ui.open, ui.progress.level, kitShown, readAll, whyOpen) { mutableIntStateOf(0) }
+    if (!whyOpen && whyShed > 0) SideEffect { whyShed = 0 }
+    // Opened from the words (a phone on its side), the reason goes pinned under them with its button: the words go back
+    // to their start, the instruction is read first (it was scrolled away to show the reason).
+    LaunchedEffect(whyOpen, why) { if (whyOpen && why != null) words.scrollTo(0) }
+    // Tour 11, G1 (seat Bd, 360 dp at 130 %): over the piano roll, its line and bar field (about 130 dp) come before its
+    // rows: shed to the screen's least room, the panel left the chords 36 dp. Over the roll, it keeps their room too.
+    val rollHead = if (TutoHints.rollInSight && TutoHints.notes?.second?.isNotEmpty() == true) ROLL_HEAD_ROOM else 0.dp
+    val leastRoom = room - TUTO_SCREEN_LEAST - rollHead
+    val cellGuard = lowRoom && ui.open && !end && !cellLetOpen && ceiling != androidx.compose.ui.unit.Dp.Infinity &&
+        room != androidx.compose.ui.unit.Dp.Infinity && leastRoom > 0.dp && ui.demo == null && !ui.bravo && !(whyOpen && why != null)
+    val cellPx = if (cellGuard) with(density) { leastRoom.roundToPx() } else Int.MAX_VALUE
+    // Lot TUTO-3, TUTOB-29: shed to the least room, the panel still lay over the grid's first row (a taller head, Arabic
+    // at 200 %): one stage more (4: the squeezed row drops its bar and tightens), until a row of cells is whole above it.
+    val rowBottom = TutoHints.cellsRowBottom
+    if (cellGuard && !readAll && cellShed == 3 && TutoHints.gridInSight && !rowBottom.isNaN() && rowBottom > TutoHints.panelTop + 1f) SideEffect { cellShed++ }
+    val tight = cellShed >= 4
+    val squeezed = cellGuard && !readAll && cellShed >= 3
     Surface(
         color = panelColor(), shape = shape,
-        modifier = modifier.fillMaxWidth().border(2.dp, Neon.Cyan.copy(alpha = 0.6f), shape).guideEdge(beat, Neon.Cyan).testTag("tuto_panel"),
+        // Tour 9 F003 (seats t9-11, t9-29, t9-41, t9-56): at 200 % the unfolded panel covered the whole work area (the
+        // piano under it gone). Upright, it takes at most [PANEL_MAX_SHARE] of the screen's height; the words scroll in
+        // what is left (their room is weighted below), the buttons stay whole.
+        modifier = modifier.fillMaxWidth().then(if (readAll) Modifier else panelCap((whyOpen && why != null) || (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo),if (kitShown) with(LocalDensity.current) { (kitTall + kitMissing).toDp() + 6.dp } else 0.dp, room)).border(2.dp, Neon.Cyan.copy(alpha = 0.6f), shape).guideEdge(beat, Neon.Cyan).testTag("tuto_panel")
+            // Tour 11 SWIPE: folded, a vertical swipe on the panel stays on it (the page behind did scroll).
+            .then(if (!ui.open) Modifier.pointerInput(Unit) { detectVerticalDragGestures { change, _ -> change.consume() } } else Modifier)
+            .onGloballyPositioned { val b = it.boundsInWindow().bottom; if (b != bottomPx) bottomPx = b },
     ) {
         Column(
-            Modifier.then(if (holding) Modifier.height(with(density) { held.toDp() }) else Modifier)
-                .onSizeChanged { if (ui.open && held == 0 && it.height > 0 && ui.demo == null && !end) held = it.height }
-                .padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            // T14-TUTO-4 (sweep, techno ch. 3, German at 200 % on a foldable): the whole words read on rose over every
+            // cell to touch. With cells in sight, reading stops at their least room: the panel sheds as it reads (D14).
+            Modifier.then(if (reading) Modifier.heightIn(max = if (cellGuard) minOf(reach, with(density) { cellPx.toDp() }) else reach) else Modifier)
+                .then(if (holding) Modifier.height(with(density) { held.toDp() }) else Modifier)
+                .onSizeChanged {
+                    if (!compact && it.height > 0) fullHeight = it.height
+                    // Reading (D14), the panel takes the words' height as it comes: it is held again once « Réduire »d.
+                    if (ui.open && held == 0 && it.height > 0 && ui.demo == null && !end && !reading) held = it.height
+                    if (cellGuard && !readAll && it.height > cellPx + 1 && cellShed < 3) cellShed++
+                }
+                .padding(horizontal = 14.dp, vertical = if (tight) 2.dp else 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (tight) 0.dp else 6.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            val fold: @Composable () -> Unit = {
+                IconButton(onClick = actions.toggle, modifier = Modifier.testTag("tuto_fold")) {
+                    Icon(if (ui.open) Icons.Filled.ExpandMore else Icons.Filled.ExpandLess, contentDescription = if (ui.open) tr("Replier") else tr("Déplier"))
+                }
+            }
+            val progress: @Composable (Modifier) -> Unit = { m ->
+                LinearProgressIndicator(
+                    progress = { ui.doneCount / ui.total.coerceAtLeast(1).toFloat() }, color = Neon.Acid, trackColor = Neon.SurfaceHigh,
+                    modifier = m.height(6.dp).clip(RoundedCornerShape(3.dp)).testTag("tuto_progress"),
+                )
+            }
+            if ((compact && !ui.open) || squeezed) {
+                // Compact and folded: the progress, then the folded line and « Déplier » in one row.
+                // Squeezed over the cells (open): the same row; its « Déplier » gives the whole panel for the step.
+                if (!(squeezed && tight)) progress(Modifier.fillMaxWidth())
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("tuto_compact")) {
+                    Box(Modifier.weight(1f)) { FoldedLine(ui, done, if (squeezed) actions.withToggle { cellLetOpen = true } else actions, names) }
+                    if (squeezed) {
+                        IconButton(onClick = { cellLetOpen = true }, modifier = Modifier.testTag("tuto_fold")) {
+                            Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
+                        }
+                        // L29, TUTOA-35: the arrow to fold the card away and free the work under it stays here too.
+                        IconButton(onClick = actions.toggle, modifier = Modifier.testTag("tuto_fold_down")) {
+                            Icon(Icons.Filled.ExpandMore, contentDescription = tr("Replier"))
+                        }
+                    } else fold()
+                }
+                // Squeezed, the step's buttons stay (« Je le fais » first): the user still acts from here.
+                if (squeezed) ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = true, copyOnScreen = copyOnScreen)
+                return@Column
+            }
+            if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {
                 // Tour 6 (N22 fallout): the school icon (22 dp and 8 dp, decorative) gave its room to « Chapitres »: the title
                 // and the chapter's line keep the room they had beside the bare list icon.
                 Column(Modifier.weight(1f).clickable(onClick = actions.toggle).testTag("tuto_toggle")) {
                     // The chapter's whole title (testers: « Le tempo et la ton… »), on two lines when it needs them.
                     // n° 38 (200 %): three lines at most, a little smaller rather than cut.
-                    com.pocketstudio.ui.WholeWordsText(
-                        tutoText(chapter.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 3,
-                        modifier = Modifier.testTag("tuto_chapter_title"),
-                    )
+                    // Tour 9 (T36, Spanish at 200 %): the counter's line shed for the room, a short « 8/15 » stays beside the
+                    // title: one still knows which chapter this is.
+                    // Only when the title still fits whole beside it (French at 200 %: « Les transitions : les passages entre
+                    // les parties » was cut by the counter): the title first.
+                    androidx.compose.foundation.layout.BoxWithConstraints {
+                        val count = "${ui.chapter + 1}/${ui.chapters.size}"
+                        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                        val density = androidx.compose.ui.platform.LocalDensity.current
+                        val titleStyle = MaterialTheme.typography.titleSmall
+                        val countStyle = MaterialTheme.typography.bodySmall
+                        val title = tutoText(chapter.title)
+                        val width = constraints.maxWidth
+                        // L29-TUTO-3, TUTOB-29 (320 dp at 130 %: « Les transitions : les passages entre les parties » ended
+                        // « … »): the head sheds its third line only when the title still fits whole on two.
+                        val titleLines = if (headShed >= 2 && remember(title, width, density, titleStyle) {
+                                !measurer.measure(
+                                    title, titleStyle.copy(fontWeight = FontWeight.Bold), maxLines = 2,
+                                    constraints = androidx.compose.ui.unit.Constraints(maxWidth = width),
+                                ).hasVisualOverflow
+                            }
+                        ) 2 else 3
+                        val withCount = headShed >= 1 && !end && remember(title, count, width, density, titleLines) {
+                            countFits(measurer, density, title, titleStyle, count, countStyle, width, titleLines)
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            com.pocketstudio.ui.WholeWordsText(
+                                title, style = titleStyle, fontWeight = FontWeight.Bold, maxLines = titleLines,
+                                modifier = Modifier.weight(1f, fill = false).testTag("tuto_chapter_title"),
+                            )
+                            if (withCount) Text(
+                                count, style = countStyle, color = Neon.TextSecondary, maxLines = 1, softWrap = false,
+                                modifier = Modifier.padding(start = COUNT_GAP).testTag("tuto_chapter_count"),
+                            )
+                        }
+                    }
                     // Tour 6 (N23): the chapter's « Bravo » shown, « Chapitre 7/15 · Fait » (« Étape 1/2 » said a step left).
-                    Text(
-                        (if (ui.chapterDoneNext() != null) tr("Chapitre %1\$d/%2\$d · %3\$s", ui.chapter + 1, ui.chapters.size, tr("Fait"))
-                        else tr("Chapitre %1\$d/%2\$d · Étape %3\$d/%4\$d", ui.chapter + 1, ui.chapters.size, ui.step + 1, chapter.steps.size)) + " · " +
+                    if (headShed < 1) Text(
+                        // Tour 9 F019 (t9-10, t9-18): the end, no step counter (« Étape 3/3 » under a finished tutorial).
+                        (if (end) (if (ui.finished) tr("Tuto fini : bravo !") else tr("Presque fini !"))
+                        else if (ui.chapterDoneNext() != null) tr("Chapitre %1\$d/%2\$d · %3\$s", ui.chapter + 1, ui.chapters.size, tr("Fait"))
+                        else ui.stepCount()) + " · " +
                             if (ui.progress.level == TutoLevel.Pro) tr("Pro") else tr("Facile"),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                     )
@@ -627,27 +1123,22 @@ fun TutoPanel(
                     }
                     Text(name, style = fit, maxLines = 1, softWrap = false)
                 }
-                IconButton(onClick = actions.toggle, modifier = Modifier.testTag("tuto_fold")) {
-                    Icon(if (ui.open) Icons.Filled.ExpandMore else Icons.Filled.ExpandLess, contentDescription = if (ui.open) tr("Replier") else tr("Déplier"))
-                }
+                fold()
             }
-            LinearProgressIndicator(
-                progress = { ui.doneCount / ui.total.coerceAtLeast(1).toFloat() }, color = Neon.Acid, trackColor = Neon.SurfaceHigh,
-                modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).testTag("tuto_progress"),
-            )
+            if (shedAt < 1 && headShed < 1 && cellShed < 2) progress(Modifier.fillMaxWidth())
             if (!ui.open) {
-                FoldedLine(ui, done, actions, names)
+                FoldedLine(ui, done, actions, names, kitPending = kit != null || kitAway)
                 return@Column
             }
             // Testers (lot « tuto 4 »): the end said nothing (or sent back to chapter 5): « Bravo » when all is
             // done, else the steps left, each one touch away; never « Je le fais » after the end.
             if (end) {
-                EndCard(ui, actions, names, mine, minePlaying)
+                EndCard(ui, actions, names, mine, minePlaying, Modifier.weight(1f, fill = false))
                 return@Column
             }
             // The step's words, or in their place « Bravo » or « Montre-moi »'s caption: never one more block.
             // At least a line and a half of room (the « Bravo » banner fits where a one-line step was).
-            val most = if (chapter.map && map.isNotEmpty()) 290.dp else if (cellsToTouch) GRID_WORDS_MAX else 240.dp
+            val most = if (wordsShed >= 2) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 2).toDp() } else if (cellsToTouch) GRID_WORDS_MAX else 240.dp
             // Audit ultra (« le panneau tient »): words longer than the room scroll, and say so at the bottom.
             // The words take the room « Pourquoi ? » and « Lire la suite » leave them (measured first, no frame late).
             // A phone on its side leaves the words a line or two: « Pourquoi ? » goes back in them there (« Lire la suite »
@@ -657,17 +1148,35 @@ fun TutoPanel(
             // whole room and the step's instruction had no height left. The words keep a line and a half at least: the
             // room grows by what is missing, and a height held too low for it is taken again (twice at most).
             // Only where « Pourquoi ? » is pinned: a phone on its side has its panel as before (its buttons were cut).
-            val lineAndHalf = if (pinned) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() } else 0
+            // Tour 9 F009: « Pourquoi ? » opened is pinned too, its reason right under it (on a phone on its side as well).
+            val whyPinned = pinned || (whyOpen && why != null)
+            val lineAndHalf = if (whyPinned) with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() } else 0
             // Tour 7 P6/P7 bloc 0b (CI 353): « Lire la suite » over the cells to touch gives back the whole instruction, the
             // kit offer pinned under it or not (its card came once the packs' index was read and took the words' room):
             // there, the words' least room is their whole height, as far as the screen lets it.
             // Kept once measured (words that then fit scroll no more: their whole height is not read again).
-            val whole = if (lowRoom && readAll && words.maxValue in 1 until Int.MAX_VALUE) words.maxValue + words.viewportSize else 0
+            // Tour 9 (D14; seats t9-05, t9-44, t9-68, t9-69: at 200 % a touch moved the words by a line or three, or by
+            // nothing to the eye): on every step, « Lire la suite » unfolds the whole instruction the same way.
+            val whole = if (readAll && words.maxValue in 1 until Int.MAX_VALUE) words.maxValue + words.viewportSize else 0
             if (whole > wholeWords) SideEffect { wholeWords = maxOf(wholeWords, whole) }
-            val least = maxOf(lineAndHalf, if (lowRoom && readAll) wholeWords else 0)
+            val least = maxOf(lineAndHalf, if (readAll) wholeWords else 0)
             WordsRoom(
-                if (holding) Modifier.weight(1f) else Modifier, holding, most, least,
+                if (holding) Modifier.weight(1f) else Modifier.weight(1f, fill = false), holding, most, least,
+                mapRoom = chapter.map && map.isNotEmpty(),
                 starved = { if (regrown < 2) { regrown++; held = 0 } },
+                // Only where the cap it raises applies (not unfolded by « Lire la suite », nor with the reason opened); the head goes
+                // once the height held was taken again twice and failed (held again, read after [starved] in the same pass).
+                // Without the offer, the head gives the room ([headShed]), twice at most, before a height is held (as the cap grows below);
+                // with it, over a height held, a few px short, the head gives the same way first, then goes whole ([kitShed]).
+                kitShort = if (!readAll && !(whyOpen && why != null)) { { m -> if (!kitShown) { if (!holding && headShed < 2) headShed++ } else if (holding) { if (regrown >= 2 && held > 0) { if (kitShed < 1 && (m * 3 > least || headShed >= 2)) kitShed = 1 else if (headShed < 2) headShed++ } } else if (kitGrown < 3) { kitGrown++; kitMissing += m } } } else null,
+                short = if (reading) { { if (shed == shedAt && shed < 3) shed++ } } else null,
+                // « Pourquoi ? » opened leaves the instruction a line at least (its first one, in sight over the reason).
+                whyLeaves = if (whyOpen) with(density) { MaterialTheme.typography.bodyLarge.lineHeight.roundToPx() } else 0,
+                whyMin = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() + (MaterialTheme.typography.bodyMedium.lineHeight * 2).roundToPx() },
+                whyButton = with(density) { MaterialTheme.typography.labelLarge.lineHeight.roundToPx() },
+                mapLeast = with(density) { (MaterialTheme.typography.bodyLarge.lineHeight * 1.5f).roundToPx() },
+                moreRoom = if (moreHeight > 0) moreHeight else with(density) { TutoReadability.MORE_DP.dp.roundToPx() },
+                whyShort = if (!reading && whyOpen && why != null) { { if (whyShed < 3) whyShed++ } } else null,
             ) {
             Box {
             Column(
@@ -677,9 +1186,11 @@ fun TutoPanel(
             ) {
                 when {
                     ui.demo != null -> DemoCaption(ui.demo)
-                    ui.bravo -> BravoBanner(mine, ui.made, nextChapter = ui.chapterDoneNext(), missing = ui.chapterLeft(), already = alreadyWords(ui))
+                    ui.bravo -> {
+                        BravoBanner(mine, TutoController.shownMade(ui), nextChapter = ui.chapterDoneNext(), missing = ui.chapterLeft(), already = alreadyWords(ui))
+                    }
                     else -> {
-                        ui.made?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = Modifier.testTag("tuto_made")) }
+                        TutoController.shownMade(ui)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = Modifier.testTag("tuto_made")) }
                         // Tour 6 (N20): reached done, never touched: said, not left to look like a mistake.
                         val alreadySaid = alreadyWords(ui)
                         alreadySaid?.let { words ->
@@ -693,7 +1204,7 @@ fun TutoPanel(
                         if (alreadySaid == null) {
                             Row(verticalAlignment = Alignment.Top) {
                                 if (done) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid, modifier = Modifier.padding(end = 6.dp).size(20.dp).testTag("tuto_step_done"))
-                                Text(momentWords(ui) ?: tutoWords(step.textFor(ui.progress.level), names), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
+                                Text(momentWords(ui) ?: (tutoWords(shownText(ui, step.id, kit != null || kitAway), names) + plainNotes(ui)), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
                                     modifier = Modifier.testTag("tuto_text").onGloballyPositioned { c ->
                                         val t = laid[0] ?: return@onGloballyPositioned
                                         put("text", c) { base -> (0 until t.lineCount).map { base + t.getLineTop(it) to base + t.getLineBottom(it) } }
@@ -702,13 +1213,12 @@ fun TutoPanel(
                         }
                         ui.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("tuto_note")) }
                         // n° 37: in the Mode simple, each word of the trade of the step (kick, Drop, phrygienne…) said in plain words under it.
-                        if (alreadySaid == null && momentWords(ui) == null && !examplesFolded) com.pocketstudio.app.library.PlainWordsLines(
-                            step.textFor(ui.progress.level), modifier = Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height })
-                        if (why != null && !pinned) Why(whyOpen) { whyOpen = !whyOpen; held = 0 }
-                        // « Pourquoi ? »'s reason, opened by the user, where it belongs in the words (brought into sight).
-                        if (why != null && whyOpen) Text(tutoText(why), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
-                            modifier = Modifier.bringIntoViewRequester(reason).testTag("tuto_why_text"))
-                        if (chapter.map && map.isNotEmpty()) SongMap(map, focus = mapFocus(step.listen))
+                        // Tour 9 T7: folded for room, they come back with the whole instruction (« Lire la suite »), unless the
+                        // kit's card is pinned under it (they would shed the card: TutoBigFontTest, kit card at 200 %).
+                        if (alreadySaid == null && momentWords(ui) == null && (!examplesFolded || (readAll && kit == null))) com.pocketstudio.app.library.PlainWordsLines(
+                            shownText(ui, step.id, kit != null || kitAway), modifier = Modifier.onSizeChanged { if (it.height > 0) examplesHeight = it.height })
+                        // Closed, on a phone on its side: « ▸ Pourquoi ? » in the words (opened, it is pinned under them).
+                        if (why != null && !whyPinned) Why(why, false) { whyOpen = true; held = 0 }
                         if (ui.failed) Text(tr("L'exemple ne s'entend pas : monte le volume du téléphone, puis touche encore « Écouter l'exemple »."), color = Neon.Amber,
                             style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("tuto_failed"))
                     }
@@ -727,14 +1237,21 @@ fun TutoPanel(
             // Pinned under the words, one row (« Télécharger le kit House (4 Mo) », « Plus tard »): always whole in sight.
             // It takes its room from the words above it, never from the buttons below (round 3, n° 28: an offer coming
             // late never moves the panel's buttons under a finger).
-            if (step.id != READY_STEP && kit != null && ui.demo == null && !ui.bravo) {
-                CompositionLocalProvider(LocalKitPinned provides true) { kit() }
+            // Tour 9, T9 (« Regarde la carte »): the map of parts pinned under the words, measured whole before them (it was the
+            // last of the scrolling words and the panel's cap cut it under « Pourquoi ? »).
+            if (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo) Box(Modifier.layoutId(MAP_ROOM)) { SongMap(map, focus = mapFocus(step.listen)) }
+            if (kitShown && kit != null) {
+                // Tour 9 F016: one child, known to [WordsRoom] (on a map step it never takes the map's room).
+                Box(Modifier.layoutId(KIT_ROOM).onSizeChanged { kitTall = it.height }) { CompositionLocalProvider(LocalKitPinned provides true) { kit() } }
             }
             // « Pourquoi ? » opened by the user: the panel takes its new height (the user's own touch, on the panel).
-            if (why != null && pinned) Why(whyOpen) { whyOpen = !whyOpen; held = 0 }
+            // Tour 9 F009: its reason opens right under it (not up in the words), and stays at « Bravo » until closed.
+            if (why != null && whyPinned && ((shedAt < 2 && cellShed < 1) || whyOpen) && (!ui.bravo || whyOpen)) Why(why, whyOpen, Modifier.layoutId(WHY_ROOM)) { whyOpen = !whyOpen; held = 0 }
             // Its room kept while the words scroll at all (shown or not, nothing moves when the end is reached).
-            if (scrolls) MoreWords(words.canScrollForward, Modifier.onSizeChanged { moreHeight = it.height }) {
-                if (cellsToTouch) readAll = true
+            // Reading (D14), only once the panel has let all it could go and the words still do not fit: they page on.
+            if (scrolls && (!reading || shedAt >= 3 || wordsShed >= 2)) MoreWords(words.canScrollForward, Modifier.layoutId(MORE_ROOM).onSizeChanged { moreHeight = it.height }) {
+                // The first touch unfolds the whole instruction; where the screen is too short for it, the next ones page on.
+                if (!readAll) readAll = true
                 else {
                     // A page on, from the first line not wholly seen (never half a line at the top).
                     val next = lines.firstOrNull { it.second > words.value + words.viewportSize + 0.5f }?.first?.toInt()
@@ -743,9 +1260,11 @@ fun TutoPanel(
                 }
             }
             // Control « tuto2 »: unfolded by « Lire la suite », the panel covers the cells to touch: « Réduire » gives them back.
-            if (lowRoom && readAll) LessWords { readAll = false }
+            if (readAll) LessWords { readAll = false }
             }
-            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst)
+            // T14-TUTO-4 (sweep, techno ch. 3: foldable at 200 %, ja at 100 %): the head shed for the cells took « Chapitres »
+            // with it, and nothing led to the chapters any more: it comes back between the arrows.
+            ActionBar(ui, canShow, actions, mine, minePlaying, mineFirst, few = shedAt >= 3, copyOnScreen = copyOnScreen, headGone = !(shedAt < 1 && cellShed < 2))
         }
     }
 }
@@ -756,19 +1275,60 @@ fun TutoPanel(
  * left of [most] (of the height given, when [holding]). [least] px (0: none) is the words' least room: the room grows
  * past [most] by what is missing, as far as the height given lets it; when [holding], [starved] is told (the height
  * held is too low).
+ * Tour 9 F016 (t9-16, t9-22): on a step of the song's map ([mapRoom]) the kit offer ([KIT_ROOM]) adds its own height to
+ * [most]: the map of parts, in the words, is no longer cut by the banner (as far as the height given lets it).
  */
 @Composable
-private fun WordsRoom(modifier: Modifier, holding: Boolean, most: androidx.compose.ui.unit.Dp, least: Int, starved: () -> Unit, content: @Composable () -> Unit) {
+private fun WordsRoom(
+    modifier: Modifier, holding: Boolean, most: androidx.compose.ui.unit.Dp, least: Int, mapRoom: Boolean = false, starved: () -> Unit,
+    short: (() -> Unit)? = null, whyLeaves: Int = 0, whyMin: Int = 0, whyShort: (() -> Unit)? = null, kitShort: ((Int) -> Unit)? = null,
+    whyButton: Int = 0, mapLeast: Int = 0, moreRoom: Int = 0, content: @Composable () -> Unit,
+) {
     androidx.compose.ui.layout.Layout(content, modifier) { ms, c ->
         val gap = 6.dp.roundToPx()
         val wide = androidx.compose.ui.unit.Constraints(maxWidth = c.maxWidth)
         // Each pinned one within what the height given leaves (as a column would), never past it.
+        // Tour 9 F009: « Pourquoi ? » ([WHY_ROOM]) is measured last, in what the others and the words' least room leave
+        // (its reason scrolls under its button there): opened, it never takes the instruction's line and a half.
         var fixed = 0
-        val pinned = ms.drop(1).map { m ->
-            m.measure(wide.copy(maxHeight = if (c.hasBoundedHeight) maxOf(c.maxHeight - fixed, 0) else androidx.compose.ui.unit.Constraints.Infinity)).also { fixed += it.height + gap }
+        val bounded = c.hasBoundedHeight
+        val rest = ms.drop(1)
+        val sized = arrayOfNulls<androidx.compose.ui.layout.Placeable>(rest.size)
+        // Tour 9, T34 (seat lotT/a, French at 130 %; Spanish at 200 %): the map of parts, measured in a sliver, spilled over
+        // « Pourquoi ? » and the words had no line left. It is measured after the others, in what they, the words' least room
+        // and the « Pourquoi ? » button leave ([SongMap] is whole in it, or empty). Decided on each measure (nothing
+        // remembered): the map comes back whole as soon as the room holds it again.
+        val order = rest.indices.sortedBy { when (rest[it].layoutId) { WHY_ROOM -> 2; MAP_ROOM -> 1; else -> 0 } }
+        val why = rest.any { it.layoutId == WHY_ROOM }
+        val mapped = maxOf(least, mapLeast)
+        // Closing lot (L13, French at 200 %, map_intro): « Lire la suite » counted in the map's room made a loop (the map shown,
+        // the words scroll, « Lire la suite » comes, the map no longer fits and goes, the words fit, « Lire la suite » goes, the
+        // map comes back): Compose never got idle. Its row is set aside for the map's measure whether it is there or not.
+        var more = 0
+        for (i in order) {
+            if (rest[i].layoutId == MAP_ROOM && bounded) {
+                // The map is whole in what it is given ([SongMap] leaves out what does not fit, all of it when its parts do not).
+                val left = maxOf(c.maxHeight - (fixed - more) - maxOf(more, moreRoom + gap) - mapped - (if (why) whyButton + gap else 0), 0)
+                sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { if (it.height > 0) fixed += it.height + gap }
+                continue
+            }
+            val left = if (bounded) maxOf(c.maxHeight - fixed - (if (rest[i].layoutId == WHY_ROOM && least > 0) minOf(least, whyLeaves) else 0), 0) else androidx.compose.ui.unit.Constraints.Infinity
+            sized[i] = rest[i].measure(wide.copy(maxHeight = left)).also { fixed += it.height + gap }
+            if (rest[i].layoutId == MORE_ROOM) more = sized[i]!!.height + gap
+            if (rest[i].layoutId == WHY_ROOM && bounded && left < whyMin) whyShort?.invoke()
         }
-        val cap = if (holding && c.hasBoundedHeight) c.maxHeight else minOf(c.maxHeight, maxOf(most.roundToPx(), if (least > 0) fixed + least else 0))
+        val kept = rest.indices.toList()
+        val pinned = kept.map { sized[it]!! }
+        // Tour 9, T9: the pinned map of parts ([MAP_ROOM]) adds its height to [most] too (the words keep their own room).
+        val kitRoom = if (mapRoom) kept.filter { rest[it].layoutId == KIT_ROOM || rest[it].layoutId == MAP_ROOM }.sumOf { sized[it]!!.height + gap } else 0
+        // Next to a map placed, the words keep [mapLeast] at least (a line and a half).
+        val wordsLeast = if (rest.any { it.layoutId == MAP_ROOM } && bounded) mapped else least
+        val cap = if (holding && c.hasBoundedHeight) c.maxHeight else minOf(c.maxHeight, maxOf(most.roundToPx() + kitRoom, if (wordsLeast > 0) fixed + wordsLeast else 0))
         if (holding && least > 0 && cap - fixed < least) starved()
+        // Not held, the most the panel may take does not hold the words' least room: [short] is told.
+        if (!holding && short != null && least > 0 && c.hasBoundedHeight && c.maxHeight - fixed < least) short()
+        // The kit offer pinned and the words' least room not held: [kitShort] is told what is missing (px).
+        if (kitShort != null && least > 0 && bounded && c.maxHeight - fixed < least) kitShort(least - (c.maxHeight - fixed))
         val room = maxOf(cap - fixed, 0)
         val words = ms.firstOrNull()?.measure(wide.copy(maxHeight = room))
         val height = ((words?.height ?: 0) + fixed).coerceIn(if (holding) c.minHeight else minOf(52.dp.roundToPx(), cap), maxOf(cap, c.minHeight))
@@ -780,6 +1340,16 @@ private fun WordsRoom(modifier: Modifier, holding: Boolean, most: androidx.compo
         }
     }
 }
+
+/** Tour 9 F016: the kit offer's place among [WordsRoom]'s pinned children. */
+private const val KIT_ROOM = "kit"
+private const val MAP_ROOM = "map"
+
+/** « Lire la suite »'s place among [WordsRoom]'s pinned children (set aside in the map's room, there or not). */
+private const val MORE_ROOM = "more"
+
+/** Tour 9 F009: « Pourquoi ? »'s place among [WordsRoom]'s pinned children (measured last). */
+private const val WHY_ROOM = "why"
 
 /** Tour 7 D3 end: the kit offer pinned under the panel's words ([TutoKitCard] in one row); false outside the panel. */
 private val LocalKitPinned = androidx.compose.runtime.staticCompositionLocalOf { false }
@@ -808,8 +1378,21 @@ private val CHAPTERS_WIDTH = 78.dp
 /** The screen's height (dp) from which « Pourquoi ? » is pinned under the words (a phone upright, a tablet; not on its side). */
 private const val WHY_PINNED_SCREEN = 480
 
+/** L29-TUTO-2, TUTOA-50: in Facile, the trade words of the step's words explained, one plain line each, under them. */
+private fun plainNotes(ui: TutoUi): String =
+    TutoKit.plainNotes(ui.current.textFor(ui.progress.level), ui.progress.level).joinToString("") { "\n" + tr(it) }
+
 /** The courses' first step, « ton kit est déjà celui du style… Tu n'as rien à régler »: no kit offer under it. */
 private const val READY_STEP = "ready"
+
+/**
+ * Tour 9, F061: the current step's words as shown. The ready step does not speak of the style's kit as on the
+ * pads while its card offers it ([kitPending]): « le kit du disco est chargé » was said over the studio's sounds.
+ */
+private fun shownText(ui: TutoUi, stepId: String, kitPending: Boolean): String {
+    val text = ui.current.textFor(ui.progress.level)
+    return if (stepId == READY_STEP) TutoKit.readyText(text, kitPending) else text
+}
 
 /**
  * Under the step's words when they scroll: « Lire la suite », a touch scrolls down ([shown]; at their end the same room
@@ -941,10 +1524,16 @@ private fun demoWords(phase: TutoDemoPhase): String = when (phase) {
  * touch unfolds them).
  */
 @Composable
-private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (String) -> String = { it }) {
+private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (String) -> String = { it }, kitPending: Boolean = false) {
     val shape = RoundedCornerShape(12.dp)
     val line = Modifier.fillMaxWidth().height(foldedLineHeight()).clip(shape)
     when {
+        // Tour 9, F002 (seats t9-47, t9-60): « Voilà ! À toi maintenant. » and « Arrêter » were all the line said, the step's
+        // button (« Créer la partie … ») unseen: once the demonstration hands over, its button is on the line.
+        // Still the demonstration's line while it fades (« tuto_demo_caption »): its end is not taken as reached early.
+        ui.demo == TutoDemoPhase.FADING && ui.need != null -> Box(Modifier.testTag("tuto_demo_caption")) {
+            NeedLine(line, shape, ui.need, ui.progress.style) { actions.stopDemo(); actions.need() }
+        }
         ui.demo != null -> Row(
             line.background(Neon.Amber.copy(alpha = 0.16f)).border(1.dp, Neon.Amber, shape).padding(start = 10.dp).testTag("tuto_demo_caption"),
             verticalAlignment = Alignment.CenterVertically,
@@ -952,7 +1541,9 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             Icon(Icons.Filled.Visibility, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(20.dp))
             Text(demoWords(ui.demo), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(start = 8.dp))
-            TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
+            // Lot L28-TUTO-1, CMA-70: « À toi maintenant » hands over with the way to do it (the project is already back during FADING).
+            if (ui.demo == TutoDemoPhase.FADING && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
+            else TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }
         }
         ui.atEnd || ui.finished -> Row(
             line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).clickable(onClick = actions.toggle).padding(horizontal = 10.dp).testTag("tuto_end_folded"),
@@ -965,15 +1556,25 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             )
         }
         // n° 34: a chapter's end folded: « Bravo » first, unfolded by a touch (its music, then the next chapter), never skipped.
-        done && ui.chapterDoneNext() != null -> Box(line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).testTag("tuto_bravo")) {
+        // Tour 9, F002 (seat t9-11): it said no « Chapitre suivant »; now beside « Bravo », one touch.
+        done && ui.chapterDoneNext() != null -> Row(line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).testTag("tuto_bravo"),
+            verticalAlignment = Alignment.CenterVertically) {
             Row(
-                Modifier.fillMaxSize().clickable(onClick = actions.toggle).padding(horizontal = 10.dp).testTag("tuto_chapter_end_folded"),
+                Modifier.weight(1f).fillMaxHeight().clickable(onClickLabel = tr("Déplier"), onClick = actions.toggle).padding(start = 10.dp, end = 4.dp)
+                    .testTag("tuto_chapter_end_folded"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(20.dp))
                 Text(tr("Bravo, chapitre fini !"), color = Neon.Acid, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 6.dp))
-                Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"), tint = Neon.Acid, modifier = Modifier.size(20.dp))
+                    maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp))
+            }
+            Row(
+                Modifier.fillMaxHeight().clickable(onClick = actions.next).padding(horizontal = 10.dp).testTag("tuto_chapter_next_folded"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(tr("Chapitre suivant"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = TextAlign.End,
+                    modifier = Modifier.widthIn(max = 120.dp))
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.padding(start = 4.dp).size(18.dp))
             }
         }
         done -> Box(line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).testTag("tuto_bravo")) {
@@ -991,28 +1592,46 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
         }
         // Testers (lot « tuto 5 »): the step's next button (« Copier sur les mesures suivantes »…) on the folded line
         // itself, one touch; it was hidden until the panel was unfolded.
-        ui.need != null -> Row(
-            line.background(Neon.Amber.copy(alpha = 0.14f)).border(1.dp, Neon.Amber, shape).clickable(onClick = actions.need).padding(horizontal = 10.dp)
-                .testTag("tuto_need_folded"),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(needLabel(ui.need, ui.progress.style), color = Neon.Amber, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2,
-                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(18.dp))
-        }
+        ui.need != null -> NeedLine(line, shape, ui.need, ui.progress.style, actions.need)
         // Audit ultra round 1, n° 34 (seat A b, 200 %): « À toi : sur le pad « Clap », t… » said nothing; two lines of
         // the step, and « Lire » (a touch unfolds the rest).
         else -> Row(
             line.clickable(onClickLabel = tr("Lire la suite"), onClick = actions.toggle).testTag("tuto_folded_text"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(tutoWords(ui.current.textFor(ui.progress.level), names), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
+            Text(TutoController.shownMade(ui) ?: tutoWords(shownText(ui, ui.current.id, kitPending), names), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
-            Row(Modifier.padding(start = 6.dp).testTag("tuto_folded_more"), verticalAlignment = Alignment.CenterVertically) {
+            // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
+            if (ui.shown == ui.current.id && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
+            else Row(Modifier.padding(start = 6.dp).testTag("tuto_folded_more"), verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Lire"), style = MaterialTheme.typography.labelMedium, color = Neon.Cyan, fontWeight = FontWeight.Bold, maxLines = 1)
                 Icon(Icons.Filled.ExpandLess, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
             }
         }
+    }
+}
+
+/** CMA-70: « Je le fais » on the folded line after « Montre-moi », one touch. */
+@Composable
+private fun DoChip(onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_demo_do")) {
+        Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(" " + tr("Je le fais"), fontWeight = FontWeight.Bold, maxLines = 1)
+    }
+}
+
+/** The step's button on the folded line ([TutoUi.need]), one touch. */
+@Composable
+private fun NeedLine(line: Modifier, shape: androidx.compose.ui.graphics.Shape, need: TutoNeed, style: String, onClick: () -> Unit) {
+    Row(
+        line.background(Neon.Amber.copy(alpha = 0.14f)).border(1.dp, Neon.Amber, shape).clickable(onClick = onClick).padding(horizontal = 10.dp)
+            .testTag("tuto_need_folded"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(needLabel(need, style), color = Neon.Amber, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2,
+            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -1057,11 +1676,11 @@ internal fun mapFocus(listen: String): String? = when {
 /** What the big button of a step does, and its words. */
 private enum class Primary { NEXT, NEED, DO, MARK, MINE, LISTEN, NONE }
 
-private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
+private fun primaryOf(ui: TutoUi, mineFirst: Boolean, asUndone: Boolean = false): Primary {
     val s = ui.current
     return when {
         // A step done that stays shown (an example heard to its end): on to the next one.
-        s.id in ui.progress.done && !ui.finished -> Primary.NEXT
+        !asUndone && s.id in ui.progress.done && !ui.finished -> Primary.NEXT
         ui.need != null -> Primary.NEED
         s.spot.isNotEmpty() -> Primary.DO
         s.manual -> Primary.MARK
@@ -1079,18 +1698,26 @@ private fun primaryOf(ui: TutoUi, mineFirst: Boolean): Primary {
  * shares its width (two lines of text at 130 %), the arrows turn round in a right-to-left language.
  */
 @Composable
-private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean) {
+internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: Boolean, minePlaying: Boolean, mineFirst: Boolean, few: Boolean = false, copyOnScreen: Boolean = false, goInSight: Boolean = false, headGone: Boolean = false) {
     val step = ui.current
-    val primary = primaryOf(ui, mineFirst)
+    // L29, TUTOA-32 (seats t9-06, t9-12): a listening step got done while shown (the example ended, the user's song
+    // played): its big button stays in its place with its role (« Arrêter » stops, « Écouter l'exemple » replays), and
+    // « Suivant → » keeps its own place (no taller « Étape suivante » pushing the rows up). A step already done on
+    // arrival shows its way on alone; so does one with « Bravo » (a listening step never ticks with it).
+    val arrivedDone = remember(step.id) { step.id in ui.progress.done }
+    val kept = if (!copyOnScreen && !arrivedDone && !ui.finished && !ui.bravo && step.id in ui.progress.done)
+        primaryOf(ui, mineFirst, asUndone = true).takeIf { it == Primary.LISTEN || it == Primary.MINE } else null
+    val primary = kept ?: if (copyOnScreen) Primary.NONE else primaryOf(ui, mineFirst).let { if (goInSight && it == Primary.DO && step.spot != TutoController.KEY_SPOT) Primary.NONE else it }
+    val wayOnBig = primary == Primary.NEXT
     val busy = ui.preparing || ui.playing
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     val filled = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)
     val chapterEnd = ui.chapterDoneNext() != null
-    when (primary) {
-        Primary.NEXT -> Button(onClick = actions.next, colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Neon.OnAccent), modifier = big.testTag("tuto_next_big")) {
-            Text((if (chapterEnd) tr("Chapitre suivant") else tr("Étape suivante")) + "  ", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
-        }
+    val primaryButton: @Composable () -> Unit = { when (primary) {
+        // Tour 9 F004/F005 (seats t9-12, t9-74, t9-39, t9-40): the step done has one way on, in « Suivant → »'s own place
+        // (bottom, at the end): the finger aimed at « Suivant » when the example ended now finds « Étape suivante → »,
+        // not « Écouter l'exemple » come up in its place; never two « suivant » at once.
+        Primary.NEXT -> Unit
         Primary.NEED -> {
             // Tour 7 (audit « Fable », R-C): a chapter opened from the list on a project that lacks what the chapters
             // before make. One touch lays it; the other way is to go and make it.
@@ -1100,7 +1727,8 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
             }
             // Tour 7 (seat d): a step that works in a part the song has no more (« Montée » renamed): the button alone
             // said nothing of why; the step that makes the part needs no such word.
-            val part = (ui.need as? TutoNeed.Part)?.takeUnless { step.check.startsWith("part:") }
+            // Tour 8 (seat d, V2): a part that is there, empty, is not said missing; its button fills it.
+            val part = (ui.need as? TutoNeed.Part)?.takeUnless { step.check.startsWith("part:") || ui.partEmpty }
             if (part != null) {
                 Text(tr("Il n'y a pas de partie « %s » dans ton morceau : cette étape se fait dedans.", Scene.shownLabel(part.label)),
                     style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("tuto_need_why"))
@@ -1117,7 +1745,17 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
         }
         Primary.DO -> Button(onClick = actions.doIt, enabled = ui.demo == null, colors = filled, modifier = big.testTag("tuto_do")) {
             Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(20.dp))
-            Text("  " + tr("Je le fais"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            // Tour 9, T26 (Pro): the key step's way to its sheet said only « Je le fais », and nothing else led to the key;
+            // the button says where it goes.
+            // Series 4, N11: the step's words name « Y aller »; the button says it too, its way under it.
+            if (step.spot == TutoController.KEY_SPOT) {
+                Spacer(Modifier.width(8.dp))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(tr("Y aller"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center, modifier = Modifier.testTag("tuto_key_chip"))
+                }
+            } else Text("  " + tr("Y aller"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
         Primary.MARK -> Button(onClick = actions.markDone, colors = filled, modifier = big.testTag("tuto_mark")) {
             Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(20.dp))
@@ -1131,10 +1769,14 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
             ListenContent(ui, busy)
         }
         Primary.NONE -> Unit
-    }
+    } }
     // The secondary buttons' words (what [besideFits] measures), each with its button.
     val words = ArrayList<String>()
-    val secondaries = buildList<@Composable RowScope.() -> Unit> {
+    // Tour 9 (F014, t9-20, German at 200 %): « Dein Ergebnis anhören » shrank, « Beispiel anhören » beside it did not;
+    // side by side, their words share one size (the smallest any of them needs).
+    val shared = remember(step.id, primary, mine, chapterEnd, canShow, LocalDensity.current, androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp) { SharedLabelSize() }
+    // [few]: the panel reads a long instruction (Tour 9, D14): the example's and « Montre-moi »'s row lets it the room.
+    val secondaries = if (few) emptyList() else buildList<@Composable RowScope.() -> Unit> {
         // A step done: the user's own result first, then the example to compare.
         if (primary == Primary.NEXT && mine && (!step.listening || mineFirst || chapterEnd)) {
             val label = if (minePlaying) tr("Arrêter") else if (chapterEnd) tr("Écouter mon morceau") else tr("Écouter ton résultat")
@@ -1142,22 +1784,23 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
             add {
                 OutlinedButton(onClick = actions.playMine, contentPadding = SECONDARY_PADDING, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_play_mine")) {
                     Icon(if (minePlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                    com.pocketstudio.ui.WholeWordsText(" $label", textAlign = TextAlign.Center)
+                    SecondaryLabel(" $label", shared, 0)
                 }
             }
         }
         if (step.listen.isNotEmpty() && primary != Primary.LISTEN) {
             words += if (busy) tr("Arrêter l'écoute") else tr("Écouter l'exemple")
             add {
-                OutlinedButton(onClick = actions.listen, contentPadding = SECONDARY_PADDING, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_listen")) { ListenContent(ui, busy) }
+                OutlinedButton(onClick = actions.listen, contentPadding = SECONDARY_PADDING, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_listen")) { ListenContent(ui, busy, shared) }
             }
         }
-        if (step.manual && primary != Primary.MARK) {
+        // F005: « C'est fait » on a step already done said nothing it does.
+        if (step.manual && primary != Primary.MARK && primary != Primary.NEXT) {
             words += tr("C'est fait")
             add {
                 OutlinedButton(onClick = actions.markDone, contentPadding = SECONDARY_PADDING, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_mark")) {
                     Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
-                    com.pocketstudio.ui.WholeWordsText(" " + tr("C'est fait"), textAlign = TextAlign.Center)
+                    SecondaryLabel(" " + tr("C'est fait"), shared, 2)
                 }
             }
         } else if (canShow && primary != Primary.NEXT) {
@@ -1169,46 +1812,78 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("tuto_show"),
                 ) {
                     Icon(if (showing) Icons.Filled.Stop else Icons.Filled.Visibility, contentDescription = null, modifier = Modifier.size(18.dp))
-                    com.pocketstudio.ui.WholeWordsText(" " + if (showing) tr("Arrêter") else tr("Montre-moi"), textAlign = TextAlign.Center)
+                    SecondaryLabel(" " + if (showing) tr("Arrêter") else tr("Montre-moi"), shared, 2)
                 }
             }
         }
     }
+    val back = ui.chapter > 0 || ui.step > 0
+    // Lot TUTO-ECRANS (360 dp at 200 %): the main button alone, « ← Précédent » and « Suivant → » under it took a row of
+    // their own, and the grid's cells went under the panel. With a very big font and no other button, the two arrows
+    // stand beside the main button, each with its word under it (lot L32, LOT-TUTO-ECRANS-4: icons alone said nothing).
+    val arrowsBeside = secondaries.isEmpty() && primary in ARROWS_BESIDE &&
+        LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
+    if (arrowsBeside) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && ui.demo == null, actions.previous)
+            Box(Modifier.weight(1f)) { primaryButton() }
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowForward, tr("Suivant"), "tuto_next", ui.demo == null, actions.next)
+        }
+        return
+    }
+    primaryButton()
     // Testers (lot « tuto 4 »): a step done had one more row of buttons than when it began, in the same held
     // height: its words went under the green button. Done, its other buttons share « Précédent »'s row…
     // Audit ultra round 2, n° 23 (seat A a, 200 %): … when their words fit there whole; else (a big font, a long
     // language) they get a row of their own, « ← Précédent » and « Suivant → » in words under them (it was « Éco… »
     // twice and an arrow).
-    val beside = primary == Primary.NEXT && besideFits(words)
+    val nextWords = if (chapterEnd) tr("Chapitre suivant") else tr("Étape suivante")
+    // FIX-T144 (CI 1013): with the head shed, the way to the chapters stands in the steps' row; the other buttons
+    // then keep a row of their own, not to crowd it.
+    val beside = primary == Primary.NEXT && !headGone && besideFits(words, nextWords)
+    // The step done's one way on, filled, at the row's end where « Suivant → » stands while the step is on.
+    val nextBig: @Composable (Modifier) -> Unit = { m ->
+        Button(
+            onClick = actions.next, colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Neon.OnAccent),
+            contentPadding = SECONDARY_PADDING, modifier = m.heightIn(min = 48.dp).testTag("tuto_next_big"),
+        ) {
+            com.pocketstudio.ui.WholeWordsText("$nextWords ", textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+        }
+    }
     if (secondaries.isNotEmpty() && !beside) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         secondaries.forEach { it() }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (beside) 6.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
-        val back = ui.chapter > 0 || ui.step > 0
+        // Tour 9 (F013, t9-02): during « Montre-moi » the steps stay put: a finger aiming at « Arrêter » beside them
+        // hit « Suivant » and got « Cette étape n'est pas encore faite ». They stay in their place, inert.
+        val still = ui.demo == null
         if (beside && secondaries.isNotEmpty()) {
-            // Only the arrow (its words for TalkBack): the row is the other buttons'.
-            IconButton(onClick = actions.previous, enabled = back, modifier = Modifier.testTag("tuto_prev")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Précédent"), modifier = Modifier.size(20.dp))
-            }
+            // L28-TUTO-2, TUTOA-33: an arrow alone said nothing to the eye (« 上一步 » only for TalkBack): the arrow
+            // with « Précédent » written under it, as at a very big font.
+            ArrowWithWord(Icons.AutoMirrored.Filled.ArrowBack, tr("Précédent"), "tuto_prev", back && still, actions.previous)
             secondaries.forEach { it() }
-            // Tour 7 (D7): never « Suivant » beside « Chapitre suivant » (« 次の章 » and « 次へ », two ways on in one place),
-            // nor beside the « Bravo »'s own « Étape suivante ».
-            if (chapterEnd || ui.bravo) return@Row
-            // Testers (lot « tuto 5 »): « Suivant → » stays where it was (a quick touch there replayed the example).
-            TextButton(onClick = actions.next, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
-                Text(tr("Suivant") + " ", maxLines = 1)
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
-            }
+            // Tour 7 (D7) and tour 9 F004/F005: one way on only, the filled one, where « Suivant → » stood.
+            // Testers (lot « tuto 5 »): the way on stays where « Suivant → » was (a quick touch there replayed the example).
+            nextBig(Modifier.weight(1f, fill = false))
             return@Row
         }
-        TextButton(onClick = actions.previous, enabled = back, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_prev")) {
+        TextButton(onClick = actions.previous, enabled = back && still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_prev")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(" " + tr("Précédent"), maxLines = 1)
         }
-        Box(Modifier.weight(1f))
-        // Testers: two ways on (« Étape suivante » and « Suivant → ») puzzled them; the step done has only the big one
-        // (n° 23: « Suivant → » stays where it was when its row is the secondary buttons' own on a big font).
-        if (primary != Primary.NEXT || (secondaries.isNotEmpty() && !chapterEnd && !ui.bravo)) TextButton(onClick = actions.next, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
+        // Testers: two ways on (« Étape suivante » and « Suivant → ») puzzled them; the step done has only the filled one,
+        // in « Suivant → »'s place (n° 23, F004).
+        // FIX-T144 (CI 1013, fr pro): a step done with the head shed held only « Étape suivante → »: the chapters
+        // stood nowhere. « Chapitres » stays between the steps, as while the step is on.
+        if (wayOnBig) Row(Modifier.weight(1f).padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
+            nextBig(Modifier.weight(1f, fill = false))
+        }
+        else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            if (headGone) ArrowWithWord(Icons.AutoMirrored.Filled.List, tr("Chapitres"), "tuto_chapters", still, actions.chapters, Neon.TextPrimary)
+        }
+        if (!wayOnBig) TextButton(onClick = actions.next, enabled = still, modifier = Modifier.heightIn(min = 44.dp).testTag("tuto_next")) {
             Text(tr("Suivant") + " ", maxLines = 1)
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
         }
@@ -1220,9 +1895,14 @@ private fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine: 
  * done; else the steps left (in Pro an example not listened to is not one), each one touch away.
  */
 @Composable
-private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String = { it }, mine: Boolean = false, minePlaying: Boolean = false) {
+private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String = { it }, mine: Boolean = false, minePlaying: Boolean = false, modifier: Modifier = Modifier) {
     val left = ui.left
-    Column(Modifier.fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState()).testTag("tuto_end"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Tour 9 F007 (seats t9-12, t9-28…30): « … et 6 autres » was words to read, not a way to them: one touch lists them all.
+    var all by remember(left.size) { mutableStateOf(false) }
+    // Tour 9 F006 (seats t9-05, t9-12, t9-42, t9-63): « Revenir à l'étape » at the bottom of the scrolling list was cut at
+    // the panel's edge (200 %, a long list): pinned under the list, whole, the list scrolling above it.
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.weight(1f, fill = false).fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState()).testTag("tuto_end"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (left.isEmpty()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(28.dp))
@@ -1230,15 +1910,6 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
                     fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp).testTag("tuto_finished"))
             }
             if (mine) PlayMineButton(actions, minePlaying)
-            OutlinedButton(onClick = actions.restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart_finished")) {
-                Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + restartTutoLabel(), maxLines = 1)
-            }
-            // Tour 6 (N13): grey words with no frame under two framed buttons said nothing touchable: framed like them.
-            OutlinedButton(onClick = actions.quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_close")) {
-                Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + tr("Fermer le tuto"), maxLines = 1)
-            }
             return@Column
         }
         Text(tr("Presque fini !"), color = Neon.Amber, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -1246,7 +1917,9 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
         if (mine) PlayMineButton(actions, minePlaying)
         Text(trCount(left.size, "Il te reste %d étape. Touche-la pour y aller :", "Il te reste %d étapes. Touche-en une pour y aller :"), style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.testTag("tuto_left_count"))
-        left.take(END_LIST).forEach { s ->
+        // L29-TUTO-1, TUTOA-37 (t9-28): « … et 1 autre » took a touch for one row: one more than [END_LIST] is listed whole.
+        val listAll = all || left.size <= END_LIST + 1
+        left.take(if (listAll) left.size else END_LIST).forEach { s ->
             val (c, i) = ui.placeOf(s)
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).background(Neon.SurfaceHigh)
@@ -1260,40 +1933,57 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
             }
         }
-        if (left.size > END_LIST) Text(trCount(left.size - END_LIST, "… et %d autre (liste ≡)", "… et %d autres (liste ≡)"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        if (!listAll) TextButton(onClick = { all = true }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_end_more")) {
+            Text(trCount(left.size - END_LIST, "… et %d autre (liste ≡)", "… et %d autres (liste ≡)"), style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan)
+        }
+    }
+        // Tour 9, series 4, T2 (seat c: pt-BR, 200 %): « Fermer le tuto » at the bottom of the scrolling « Bravo » was cut at
+        // the panel's edge: the end's two buttons are pinned under it, whole, like « Revenir à l'étape » (F006).
+        if (left.isEmpty()) {
+            OutlinedButton(onClick = actions.restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart_finished")) {
+                Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(" " + restartTutoLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            // Tour 6 (N13): grey words with no frame under two framed buttons said nothing touchable: framed like them.
+            OutlinedButton(onClick = actions.quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_close")) {
+                Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(" " + tr("Fermer le tuto"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
         // N13: framed too (the end's card, one look for its buttons).
-        if (ui.atEnd) OutlinedButton(onClick = actions.leaveEnd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_back")) {
+        if (ui.atEnd && left.isNotEmpty()) OutlinedButton(onClick = actions.leaveEnd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_back")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text(" " + tr("Revenir à l'étape"), maxLines = 1)
+            com.pocketstudio.ui.WholeWordsText(" " + tr("Revenir à l'étape"), textAlign = TextAlign.Center)
         }
     }
 }
 
 /**
- * Whether « ← », the secondary buttons ([words]) and « Suivant → » fit on one row with each button's
+ * Whether « ← », the secondary buttons ([words]) and the way on ([nextWords]) fit on one row with each button's
  * longest word whole at the smallest size [com.pocketstudio.ui.WholeWordsText] would shrink it to.
  */
 @Composable
-private fun besideFits(words: List<String>): Boolean {
+private fun besideFits(words: List<String>, nextWords: String): Boolean {
     if (words.isEmpty()) return true
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val style = MaterialTheme.typography.labelLarge
     val density = LocalDensity.current
     val width = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
-    return remember(words, style, density, width) {
+    return remember(words, nextWords, style, density, width) {
         // The words' floor: 72 % of their size, as far as they would shrink at 130 % (WholeWords).
         val floor = 0.72f * minOf(1f, 1.3f / density.fontScale.coerceAtLeast(0.1f))
         fun px(text: String) = measurer.measure(text, style).size.width.toFloat()
+        fun longest(label: String) = label.split(' ', '\u00A0').filter { it.isNotBlank() }.maxOfOrNull { px(it) } ?: 0f
         with(density) {
-            val buttons = words.sumOf { label ->
-                val longest = label.split(' ', '\u00A0').filter { it.isNotBlank() }.maxOfOrNull { px(it) } ?: 0f
-                // Its icon, a space, its padding and border.
-                (longest * floor + (18.dp + 6.dp + 10.dp * 2 + 2.dp).toPx()).toDouble()
-            }.toFloat()
-            val next = px(tr("Suivant") + " ") + (18.dp + 12.dp * 2).toPx()
-            // The panel's padding (14 dp each side), « ← » (48 dp), the gaps (6 dp).
-            val room = (width - 28.dp - 48.dp - 6.dp * (words.size + 1)).toPx()
-            buttons + next <= room
+            // Each label starts with a space (glued to its first word on its line): its icon, padding and border.
+            val buttons = words.map { (longest(it) + px(" ")) * floor + (18.dp + 6.dp + 10.dp * 2 + 2.dp).toPx() }
+            // The filled way on (F004): its longest word, its arrow, its padding.
+            val next = longest(nextWords) * floor + (18.dp + 6.dp + 10.dp * 2).toPx()
+            // The panel's padding (14 dp each side), « ← » with « Précédent » under it (ARROW_WORD_WIDTH), the gaps (6 dp).
+            val room = (width - 28.dp - ARROW_WORD_WIDTH - 6.dp * (words.size + 1)).toPx()
+            // Tour 9 (F014 under F004): the buttons and the way on share the row evenly (each weighs one): each fits its share.
+            val share = room / (words.size + 1)
+            (buttons + next).all { it <= share }
         }
     }
 }
@@ -1301,25 +1991,129 @@ private fun besideFits(words: List<String>): Boolean {
 /** The steps the end lists by name (the others: the chapters' list). */
 private const val END_LIST = 4
 
+/** Tour 9 F003: the most of the screen's height the unfolded panel takes, upright. */
+internal const val PANEL_MAX_SHARE = 0.6f
+
+/**
+ * Tour 9 F009: « Pourquoi ? »'s reason opened by the user (upright), the panel may take this much of the screen's height,
+ * until it is closed: at 200 % the reason, its button and the buttons left the instruction no room under [PANEL_MAX_SHARE].
+ */
+internal const val PANEL_REASON_SHARE = 0.85f
+
+/**
+ * The panel's height cap: [PANEL_MAX_SHARE] of an upright screen (on its side, the panel is as before), [PANEL_REASON_SHARE]
+ * with « Pourquoi ? »'s reason opened, or on a step of the song's map (Tour 9 T9: the map whole is what the step asks to look at) (none once « Lire la suite » is touched: the whole instruction asked for, replay t9-d14).
+ * [kit]: the kit offer pinned under the words adds its own height, its gap and what the instruction still lacks (F016, then
+ * every step: the map keeps the height it has without the offer), within [PANEL_REASON_SHARE].
+ */
+@Composable
+private fun panelCap(
+    reasonOpen: Boolean = false, kit: androidx.compose.ui.unit.Dp = 0.dp, room: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Infinity,
+): Modifier {
+    val conf = androidx.compose.ui.platform.LocalConfiguration.current
+    val most = conf.screenHeightDp * PANEL_REASON_SHARE
+    // Tour 9, T24: [room], what lies under the app's top bar; the cap never takes the panel over it (the tempo chip).
+    // Tour 9 (CI 626, Tour9TabsWholeTest tablet200, Indonesian, ch. 7 a map chapter): the reason's / map's cap ([most])
+    // left the Structure screen 0 dp between the top bar and the panel. Unfolded too, the panel leaves the screen
+    // [TUTO_SCREEN_LEAST] under the top bar ([room] less it); its words scroll in what is left. Not the font-grown least
+    // of the folded [ceiling]: at 200 % on a 1006 dp tablet that left the panel no head (« Chapitres » shed).
+    // CI 627: only a reason / map share on a wide screen (tablet, foldable): elsewhere that least hid a phone's map
+    // chapter words (T9S3MapWholeTest) and the kit card (BenchAmeneeLateKitCardTest); the folded [ceiling] keeps them.
+    val least = if (room == androidx.compose.ui.unit.Dp.Infinity) room else (room - TUTO_SCREEN_LEAST).coerceAtLeast(0.dp)
+    val cap = if (reasonOpen) most.dp else minOf(minOf(conf.screenHeightDp * PANEL_MAX_SHARE + kit.value, most).dp, room)
+    return if (conf.screenHeightDp >= conf.screenWidthDp) Modifier.heightIn(max = if (reasonOpen && conf.smallestScreenWidthDp >= 600) minOf(cap, least) else cap) else Modifier
+}
+
 /** The secondary buttons' inner room: their words on one line on a phone, two at 130 %. */
 private val SECONDARY_PADDING = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp)
 
 /** « ▶ Écouter l'exemple », a wheel while it is prepared, « ■ Arrêter l'écoute » while it plays. */
 @Composable
-private fun ListenContent(ui: TutoUi, busy: Boolean) {
+private fun ListenContent(ui: TutoUi, busy: Boolean, shared: SharedLabelSize? = null) {
     when {
         ui.preparing -> CircularProgressIndicator(Modifier.size(16.dp).semantics { contentDescription = tr("Préparation de l'écoute") }, strokeWidth = 2.dp)
         busy -> Icon(Icons.Filled.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
         else -> Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
     }
-    com.pocketstudio.ui.WholeWordsText(" " + if (busy) tr("Arrêter l'écoute") else tr("Écouter l'exemple"), textAlign = TextAlign.Center)
+    val label = " " + if (busy) tr("Arrêter l'écoute") else tr("Écouter l'exemple")
+    if (shared != null) SecondaryLabel(label, shared, 1) else com.pocketstudio.ui.WholeWordsText(label, textAlign = TextAlign.Center)
 }
 
-/** « Pourquoi ? »: its reason (one or two sentences, in the step's words) folded until touched ([toggle]). */
+/** The sizes the secondary buttons' words were shrunk to, by button (0 its result, 1 the example, 2 the third). */
+private class SharedLabelSize {
+    val fitted = androidx.compose.runtime.mutableStateMapOf<Int, Float>()
+}
+
+/**
+ * A secondary button's words, as [com.pocketstudio.ui.WholeWordsText] shrinks them (no word cut, two lines), never
+ * larger than its neighbours' ([shared]): each reports the size it fits at, all take the smallest. The floor stays
+ * the one of the words' own size.
+ */
 @Composable
-private fun Why(open: Boolean, toggle: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(onClick = toggle).testTag("tuto_why")) {
-        Text((if (open) "▾ " else "▸ ") + tr("Pourquoi ?"), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan)
+private fun SecondaryLabel(text: String, shared: SharedLabelSize, slot: Int) {
+    val merged = androidx.compose.material3.LocalTextStyle.current
+    // As WholeWordsText: past 130 % a line height in sp would stay as tall when the words shrink.
+    val big = LocalDensity.current.fontScale > 1.3f
+    val style = if (big && merged.lineHeight.isSp && merged.fontSize.isSp && merged.fontSize.value > 0f) {
+        merged.copy(lineHeight = (merged.lineHeight.value / merged.fontSize.value).em)
+    } else merged
+    if (!style.fontSize.isSp) {
+        com.pocketstudio.ui.WholeWordsText(text, textAlign = TextAlign.Center)
+        return
+    }
+    val own = style.fontSize.value
+    val top = minOf(own, shared.fitted.values.minOrNull() ?: own)
+    // A new ceiling is a new text node: the auto-size kept its first measure while the constraints stayed the same.
+    androidx.compose.runtime.key(top) {
+        Text(
+            text, textAlign = TextAlign.Center, style = style, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            autoSize = SharedFit(top, MIN_SCALE * own) { size -> if (shared.fitted[slot] != size) shared.fitted[slot] = size },
+        )
+    }
+}
+
+/**
+ * As [com.pocketstudio.ui.WholeWords] from [top] down by half points (no word cut, nothing past the lines), and no
+ * first line of blanks either (F014: « Montre-moi » under an empty line, the space before it alone above), never
+ * under [floor] (as far as at 130 % past it); each size chosen told to [report].
+ */
+private class SharedFit(private val top: Float, private val floor: Float, private val report: (Float) -> Unit) :
+    androidx.compose.foundation.text.TextAutoSize {
+    override fun androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope.getFontSize(
+        constraints: androidx.compose.ui.unit.Constraints,
+        text: androidx.compose.ui.text.AnnotatedString,
+    ): androidx.compose.ui.unit.TextUnit {
+        val min = floor / (fontScale / 1.3f).coerceAtLeast(1f)
+        var size = top
+        while (size > min) {
+            val layout = performLayout(constraints, text, size.sp)
+            val blankFirst = layout.lineCount > 1 && text.text.substring(0, layout.getLineEnd(0)).isBlank()
+            if (!layout.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(layout, text.text) && !blankFirst) break
+            size -= 0.5f
+        }
+        val chosen = size.coerceAtLeast(min)
+        report(chosen)
+        return chosen.sp
+    }
+
+    override fun equals(other: Any?) = other is SharedFit && other.top == top && other.floor == floor
+    override fun hashCode() = top.hashCode() * 31 + floor.hashCode()
+}
+
+/** WholeWordsText's floor: 72 % of the words' size. */
+private const val MIN_SCALE = 0.72f
+
+/** « Pourquoi ? »: its reason ([why], one or two sentences, in the step's words) folded until touched ([toggle]), right under it. */
+@Composable
+private fun Why(why: String, open: Boolean, modifier: Modifier = Modifier, toggle: () -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(onClick = toggle).testTag("tuto_why")) {
+            Text((if (open) "▾ " else "▸ ") + tr("Pourquoi ?"), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan)
+        }
+        // Where the panel is short (200 %, a phone on its side), the reason scrolls in the room left under its button.
+        if (open) Box(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).testTag("tuto_why_room")) {
+            Text(tutoText(why), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("tuto_why_text"))
+        }
     }
 }
 
@@ -1330,6 +2124,28 @@ private fun partColor(label: String): Color = when {
     label.startsWith("Montée") || label.startsWith("Pré-refrain") -> Neon.Amber
     label.startsWith("Break") || label.startsWith("Pont") -> Color(0xFF5BB8F5)
     else -> Color(0xFF9AA4B2)
+}
+
+/** Tour 9 F011: a colour for each part not yet coloured by its kind (« Drop 2 » after « Drop », « Groove » after « Intro »). */
+private val MORE_PART_COLOURS = listOf(
+    Color(0xFF7CD992), Color(0xFFB98CFF), Color(0xFFFF8A3D), Color(0xFF3FD0C9), Color(0xFFF2E25B), Color(0xFFE05C9E), Color(0xFF8C6E4F), Color(0xFFEDEDED),
+)
+
+/**
+ * Each distinct part of [labels] its own colour (Tour 9 F011: the Intro, the Groove and the Fin, or the Drop and the Drop 2,
+ * had one colour in the legend): its kind's colour ([partColor]) when no part before has one close to it, else the first
+ * of [MORE_PART_COLOURS] apart from all the colours given.
+ */
+@Composable
+private fun partColors(labels: List<String>): Map<String, Color> {
+    val out = LinkedHashMap<String, Color>()
+    fun apart(a: Color, b: Color) = kotlin.math.abs(a.red - b.red) + kotlin.math.abs(a.green - b.green) + kotlin.math.abs(a.blue - b.blue) >= 0.3f
+    for (label in labels.distinct()) {
+        val own = partColor(label)
+        out[label] = if (out.values.all { apart(it, own) }) own
+            else MORE_PART_COLOURS.firstOrNull { c -> out.values.all { apart(it, c) } } ?: own
+    }
+    return out
 }
 
 /**
@@ -1344,9 +2160,14 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
     val curve = Neon.Acid
     fun lit(b: TutoMapBlock) = focus == null || b.label == focus
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
-    Column(modifier.fillMaxWidth().testTag("tuto_map"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    // Tour 9, series 3, T34 (seat lotT/a, French at 130 %; Spanish at 200 %): given less height than it needs, the map
+    // spilled its last lines over « Pourquoi ? » and the step's words. Now it is whole in what it is given: its parts first
+    // (each block with its name and bars), then the energy curve, the caption, the names' legend, as far as they fit whole;
+    // the rest is left out (never cut). Not even the parts fit: nothing is shown. Decided on each measure.
+    androidx.compose.ui.layout.Layout(content = {
+      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(tr("Énergie"), style = MaterialTheme.typography.labelSmall, color = curve)
-        Canvas(Modifier.fillMaxWidth().height(36.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(36.dp).testTag("tuto_map_curve")) {
             val path = Path()
             var x = 0f
             blocks.forEachIndexed { i, b ->
@@ -1357,36 +2178,36 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
                 path.lineTo(x + w, size.height * (1f - b.energyEnd.coerceIn(0f, 1f) * 0.9f))
                 x += w
             }
-            drawPath(path, curve, style = Stroke(width = 3.dp.toPx()))
+            // Tour 11 N13: right to left (Arabic) the blocks run from the right; the curve goes with them.
+            val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+            scale(if (rtl) -1f else 1f, 1f) { drawPath(path, curve, style = Stroke(width = 3.dp.toPx())) }
             drawLine(curve.copy(alpha = 0.25f), Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
         }
-        Row(Modifier.fillMaxWidth().height(44.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            blocks.forEachIndexed { i, b ->
-                val c = partColor(b.label)
-                val on = lit(b)
-                androidx.compose.foundation.layout.BoxWithConstraints(
-                    Modifier.weight(b.bars.toFloat()).fillMaxSize().clip(RoundedCornerShape(6.dp))
-                        .background(c.copy(alpha = if (focus != null && on) 0.6f else if (on) 0.3f else 0.12f))
-                        .border(if (focus != null && on) 2.5.dp else 1.dp, if (on) c else c.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
-                        .then(if (focus != null && on) Modifier.testTag("tuto_map_lit_$i") else Modifier),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    // A name only where it fits whole (the names are written under the map anyway). Tour 6 (N29, N30): measured
-                    // as drawn, in its language and font size (« Breal », « ブレイク » cut, « 16 » out of its block in Arabic
-                    // at 130 %): the name and its bars when both fit, else the bars alone, else nothing.
-                    val name = Scene.shownLabel(b.label)
-                    val bars = "${b.bars}"
-                    val style = MaterialTheme.typography.labelSmall
-                    val n = measurer.measure(name, style, softWrap = false, maxLines = 1).size
-                    val k = measurer.measure(bars, style, softWrap = false, maxLines = 1).size
-                    val w = with(LocalDensity.current) { (maxWidth - 2.dp).toPx() }
-                    val h = with(LocalDensity.current) { (maxHeight - 2.dp).toPx() }
-                    when {
-                        n.width <= w && k.width <= w && n.height + k.height <= h -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(name, style = style, maxLines = 1, softWrap = false, color = if (on) Neon.TextPrimary else Neon.TextSecondary)
-                            Text(bars, style = style, color = Neon.TextSecondary, maxLines = 1, softWrap = false)
-                        }
-                        k.width <= w && k.height <= h -> Text(bars, style = style, color = Neon.TextSecondary, maxLines = 1, softWrap = false)
+      }
+        // Tour 9 F011 (16 seats): every block shows its name and its bars whole, even at 200 % (a narrow block showed its
+        // bars alone, or nothing). Each block is as wide as its bars at least, wider when its words need it; the blocks
+        // go on to a next line, in the song's order, when they no longer fit on one.
+        val colours = partColors(blocks.map { it.label })
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val gap = 2.dp
+            val room = maxWidth
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
+                blocks.forEachIndexed { i, b ->
+                    val c = colours.getValue(b.label)
+                    val on = lit(b)
+                    val share = ((room - gap * (blocks.size - 1)) * (b.bars.toFloat() / total)).coerceAtLeast(0.dp)
+                    Column(
+                        Modifier.widthIn(min = minOf(share, room), max = room).heightIn(min = 44.dp).clip(RoundedCornerShape(6.dp))
+                            .background(c.copy(alpha = if (focus != null && on) 0.6f else if (on) 0.3f else 0.12f))
+                            .border(if (focus != null && on) 2.5.dp else 1.dp, if (on) c else c.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
+                            .then(if (focus != null && on) Modifier.testTag("tuto_map_lit_$i") else Modifier)
+                            .testTag("tuto_map_block_$i").padding(horizontal = 4.dp, vertical = 2.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                    ) {
+                        val style = MaterialTheme.typography.labelSmall
+                        Text(Scene.shownLabel(b.label), style = style, textAlign = TextAlign.Center, color = if (on) Neon.TextPrimary else Neon.TextSecondary,
+                            modifier = Modifier.testTag("tuto_map_name_$i"))
+                        Text("${b.bars}", style = style, color = Neon.TextSecondary, maxLines = 1, softWrap = false, modifier = Modifier.testTag("tuto_map_bars_$i"))
                     }
                 }
             }
@@ -1394,16 +2215,32 @@ fun SongMap(blocks: List<TutoMapBlock>, modifier: Modifier = Modifier, focus: St
         // Every part's name in full, in the song's order, with its colour (the one the step is about in bold).
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.testTag("tuto_map_names")) {
             blocks.map { it.label }.distinct().forEach { label ->
-                val c = partColor(label)
+                val c = colours.getValue(label)
                 val on = focus == label
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(if (focus == null || on) c else c.copy(alpha = 0.4f)))
+                    Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(if (focus == null || on) c else c.copy(alpha = 0.4f)).testTag("tuto_map_swatch_$label"))
                     Text(" " + Scene.shownLabel(label), style = MaterialTheme.typography.labelMedium, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
                         color = if (focus == null || on) Neon.TextPrimary else Neon.TextSecondary)
                 }
             }
         }
         Text(tr("Chaque nombre : la durée de la partie en mesures."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+    }, modifier = modifier.fillMaxWidth().testTag("tuto_map")) { ms, c ->
+        val gap = 2.dp.roundToPx()
+        val wide = androidx.compose.ui.unit.Constraints(maxWidth = c.maxWidth)
+        val all = ms.map { it.measure(wide) }
+        // 0 energy, 1 parts, 2 names' legend, 3 caption: kept in this order of need, each only when it fits whole.
+        val kept = BooleanArray(all.size)
+        var used = 0
+        for (i in listOf(1, 0, 3, 2)) {
+            val h = all[i].height + if (used > 0) gap else 0
+            if (!c.hasBoundedHeight || used + h <= c.maxHeight) { kept[i] = true; used += h } else if (i == 1) break
+        }
+        val height = used.coerceIn(c.minHeight, if (c.hasBoundedHeight) c.maxHeight else Int.MAX_VALUE)
+        layout(if (c.hasBoundedWidth) c.maxWidth else all.maxOf { it.width }, height) {
+            var y = 0
+            all.forEachIndexed { i, p -> if (kept[i]) { p.placeRelative(0, y); y += p.height + gap } }
+        }
     }
 }
 
@@ -1426,7 +2263,16 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.width(32.dp))
-                    Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    // L28-TUTO-2, TUTOA-11: the chapter being played says so, with the step that keeps it from its tick
+                    // (an example passed with « Suivant » unheard), not a bare « 0/2 ».
+                    val first = c.steps.indexOfFirst { !ui.settled(it) }
+                    Column(Modifier.weight(1f)) {
+                        Text(tutoText(c.title), style = MaterialTheme.typography.titleMedium)
+                        if (i == ui.chapter && !whole) Text(
+                            tr("En cours · il reste l'étape %d", first + 1), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                            modifier = Modifier.testTag("tuto_chapter_now"),
+                        )
+                    }
                     if (whole) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid)
                     else Text("$count/${c.steps.size}", color = Neon.TextSecondary)
                 }
@@ -1438,13 +2284,13 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
             }
         } else {
             OutlinedButton(onClick = { setLevel(TutoLevel.Facile) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_to_easy")) {
-                Text(tr("Revenir en Facile"))
+                Text(tr("Revenir en Simple"))
             }
         }
-        // Owner (2026-10-28, 2A): start again from an empty project, the same style and level (this one is kept).
+        // Owner (2026-10-28, 2A): start again from an empty song, the same style and level (this one is kept).
         OutlinedButton(onClick = restart, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_restart")) {
             Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text(" " + tr("Recommencer le tuto (nouveau projet vide)"))
+            Text(" " + tr("Recommencer le tuto (nouveau morceau vide)"))
         }
         TextButton(onClick = quit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_quit")) {
             Text(tr("Quitter le tuto (tu pourras le reprendre)"), color = Neon.TextSecondary)
@@ -1457,7 +2303,11 @@ fun TutoChapterList(ui: TutoUi, goTo: (Int) -> Unit, setLevel: (TutoLevel) -> Un
  * « Bientôt pour les autres styles ».
  */
 @Composable
-fun TutoChooser(start: (style: String, level: TutoLevel) -> Unit, close: () -> Unit, simple: Boolean = true, fixedLevel: TutoLevel? = null) {
+fun TutoChooser(
+    start: (style: String, level: TutoLevel) -> Unit, close: () -> Unit, simple: Boolean = true, fixedLevel: TutoLevel? = null,
+    /** TUTOA-61: the courses under way ([TutoResume.underWay]); null: read from the phone's projects. */
+    others: List<TutoResume.UnderWay>? = null,
+) {
     // [fixedLevel]: given by « Simple ou Pro ? » just before (owner, 2026-10-29): not asked twice.
     var level by rememberSaveable { mutableStateOf(fixedLevel ?: if (simple) TutoLevel.Facile else TutoLevel.Pro) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp).testTag("tuto_chooser"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1469,6 +2319,22 @@ fun TutoChooser(start: (style: String, level: TutoLevel) -> Unit, close: () -> U
         if (fixedLevel == null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             LevelCard(tr("Facile"), tr("Une quinzaine de chapitres, des mots simples, les écrans du Mode simple."), level == TutoLevel.Facile, "tuto_level_easy", Modifier.weight(1f)) { level = TutoLevel.Facile }
             LevelCard(tr("Pro"), tr("Tout le vocabulaire : piano roll, synthé, courbes, envois d'effets, mix et master."), level == TutoLevel.Pro, "tuto_level_pro", Modifier.weight(1f)) { level = TutoLevel.Pro }
+        }
+        // TUTOA-61: a course under way elsewhere is said, with its project, before another one starts.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val under by androidx.compose.runtime.produceState(others.orEmpty(), others) {
+            if (others == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { TutoResume.underWay(com.pocketstudio.app.projects.projectCatalog(context).list(), PrefsTutoStore(context)::load) }.getOrDefault(emptyList())
+            }
+        }
+        if (under.isNotEmpty()) Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.Amber.copy(alpha = 0.14f)).border(1.dp, Neon.Amber, RoundedCornerShape(12.dp))
+                .padding(12.dp).testTag("tuto_under_way"),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            under.take(3).forEach { Text(TutoResume.line(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
+            if (under.size > 3) Text("+ ${under.size - 3}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
         Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1530,9 +2396,30 @@ fun TutoEraseCell() {
     }
 }
 
-/** A cell of the step's target still empty, dotted. */
+/**
+ * Tour 10, ANIM-7: the tuto's amber rings breathe from 0 to 1 and back each 1.8 s, stepped on the shared grid of what
+ * moves (an infinite transition asked for a frame at every vsync while the tuto waited); read only when drawing.
+ */
 @Composable
-fun TutoHintCell(color: Color) {
+fun rememberTutoRingPulse(): androidx.compose.runtime.State<Float> {
+    val ms = com.pocketstudio.ui.rememberMovingMillis()
+    return remember { androidx.compose.runtime.derivedStateOf { com.pocketstudio.ui.movingBreath(ms.value, 900, 0f, 1f) } }
+}
+
+/**
+ * A cell of the step's target still empty, dotted. [ring]: the one to touch next, ringed with the pulsing amber of
+ * « Touche ici » ([TutoSpotRing]; tour 8, seat a, ch.3: no cell said where to start).
+ */
+/**
+ * « Chapitre 3/13 · Étape 1/6 »; a step that began with its button (« Créer la piste ») then asks its work adds which
+ * of the two the words say (« · 1/2 », « · 2/2 »: tour 11, seat Cc, the counter stayed as the words went on).
+ */
+fun TutoUi.stepCount(): String =
+    tr("Chapitre %1\$d/%2\$d · Étape %3\$d/%4\$d", chapter + 1, chapters.size, step + 1, chapters[chapter].steps.size) +
+        if (firstPart) " · ${if (need != null) 1 else 2}/2" else ""
+
+@Composable
+fun TutoHintCell(color: Color, ring: Boolean = false) {
     Canvas(Modifier.fillMaxSize().padding(3.dp).testTag("tuto_hint")) {
         val r = androidx.compose.ui.geometry.CornerRadius(6.dp.toPx())
         drawRoundRect(color.copy(alpha = 0.28f), cornerRadius = r)
@@ -1540,6 +2427,19 @@ fun TutoHintCell(color: Color) {
             Color.White.copy(alpha = 0.9f), cornerRadius = r,
             style = Stroke(width = 2.5.dp.toPx(), pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))),
         )
+    }
+    if (ring) {
+        val pulse = rememberTutoRingPulse()
+        val amber = Neon.Amber
+        Canvas(Modifier.fillMaxSize().testTag("tuto_hint_ring")) {
+            val w = 3.dp.toPx()
+            val r = androidx.compose.ui.geometry.CornerRadius(7.dp.toPx())
+            drawRoundRect(amber.copy(alpha = 0.22f * (1f - pulse.value)), cornerRadius = r)
+            drawRoundRect(
+                amber.copy(alpha = 0.95f - 0.4f * pulse.value), Offset(w / 2, w / 2),
+                androidx.compose.ui.geometry.Size(size.width - w, size.height - w), r, style = Stroke(w),
+            )
+        }
     }
 }
 
@@ -1550,45 +2450,70 @@ fun TutoHintCell(color: Color) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit) {
+fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
     val english = com.pocketstudio.app.settings.englishNotes()
+    // Tour 9, F018 (t9-11: « G » touched first, « Dorian » was chosen by itself): on a song without a key, the scale and
+    // the root are chosen one by one, each shown chosen at once, and the key is set only once both are.
+    val off = harmony.scale == com.pocketstudio.model.Scale.Off
+    // Tour 14, N8 (seat lotA/a #25): « Montre-moi » shows the scale first, on the song's old root: that root is not shown
+    // chosen (nor named) until the demonstration reaches the one the card asks for, or the sheet reads « Do · Majeure ».
+    val rootLater = demo && !off && harmony.root != wanted.root
+    // L29-TUTO-2, TUTOA-54 (t9-11, t9-15: « Dorian était déjà choisi tout seul »): a song that already had another key
+    // opened the sheet with that key chosen, and one touch changed it. Outside « Montre-moi », nothing is chosen at
+    // opening unless the asked key is already there, and the picks are kept (not reset each time the key changes).
+    val fresh = off || (!demo && (harmony.scale != wanted.scale || harmony.root != wanted.root))
+    var scale by remember(if (demo) harmony else wanted) { mutableStateOf(if (fresh) null else harmony.scale) }
+    var root by remember(if (demo) harmony else wanted) { mutableStateOf(if (fresh || rootLater) null else harmony.root) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp).testTag("tuto_key_sheet"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Tonalité du morceau"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             TextButton(onClick = close, modifier = Modifier.testTag("tuto_key_close")) { Text(tr("Fermer")) }
         }
-        val now = if (harmony.scale == com.pocketstudio.model.Scale.Off) tr("aucune") else "${com.pocketstudio.model.NoteNames.key(harmony.root, english)} · ${tr(harmony.scale.label)}"
-        Text(tr("Tonalité du morceau : %s", now), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("tuto_key_now"))
+        val now = if (harmony.scale == com.pocketstudio.model.Scale.Off || rootLater) tr("aucune") else "${com.pocketstudio.model.NoteNames.key(harmony.root, english)} · ${tr(harmony.scale.label)}"
+        // Tour 9, T25: always two lines high, so « aucune » becoming « Fa · Phrygienne » does not move the chips below.
+        Text(
+            tr("Tonalité du morceau : %s", now), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, minLines = 2, maxLines = 2,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("tuto_key_now"),
+        )
         Text(tr("Gamme"), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             com.pocketstudio.model.Scale.entries.filter { it != com.pocketstudio.model.Scale.Off }.forEach { sc ->
-                KeyChip(tr(sc.label), harmony.scale == sc, sc == wanted.scale, "tuto_scale_${sc.name}") {
-                    set(harmony.copy(scale = sc, lock = true))
+                KeyChip(tr(sc.label), scale == sc, sc == wanted.scale, "tuto_scale_${sc.name}") {
+                    scale = sc
+                    root?.let { set(harmony.copy(root = it, scale = sc, lock = true)) }
                 }
             }
         }
         Text(tr("Tonique"), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             (0..11).forEach { i ->
-                KeyChip(com.pocketstudio.model.NoteNames.key(i, english), harmony.root == i && harmony.scale != com.pocketstudio.model.Scale.Off, i == wanted.root, "tuto_root_$i") {
-                    set(harmony.copy(root = i, scale = if (harmony.scale == com.pocketstudio.model.Scale.Off) wanted.scale else harmony.scale, lock = true))
+                KeyChip(com.pocketstudio.model.NoteNames.key(i, english), root == i, i == wanted.root, "tuto_root_$i") {
+                    root = i
+                    scale?.let { set(harmony.copy(root = i, scale = it, lock = true)) }
                 }
             }
         }
         // Audit ultra round 2, n° 24 (seat A a, screen 22): « Phrygienne » then « Fa » touched, the sheet stayed as it was and
         // « Fermer » had to be guessed: the key asked for is said reached, and the way back to the course is one big button.
-        if (harmony.scale == wanted.scale && harmony.root == wanted.root) {
+        // Tour 9, F018 (t9-11: « la feuille a sauté vers le haut après « G »): the place of « Réussi ! » is kept from the
+        // start (drawn only once reached, nothing to read or touch before), so the chips stay under the finger.
+        // Tour 11 (seat Ca, screen 18): the key « Montre-moi » shows is its own, put back after: not said done.
+        val reached = !demo && harmony.scale == wanted.scale && harmony.root == wanted.root
+        Column(
+            Modifier.fillMaxWidth().alpha(if (reached) 1f else 0f).then(if (reached) Modifier else Modifier.clearAndSetSemantics {}),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, RoundedCornerShape(12.dp))
-                    .padding(horizontal = 12.dp, vertical = 8.dp).testTag("tuto_key_done"),
+                    .padding(horizontal = 12.dp, vertical = 8.dp).then(if (reached) Modifier.testTag("tuto_key_done") else Modifier),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(22.dp))
                 Text(tr("Réussi ! La couleur du morceau est choisie."), color = Neon.Acid, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
             }
             Button(
-                onClick = close, colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Neon.OnAccent),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("tuto_key_continue"),
+                onClick = close, enabled = reached, colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Neon.OnAccent),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).then(if (reached) Modifier.testTag("tuto_key_continue") else Modifier),
             ) { Text(tr("Revenir au tuto"), fontWeight = FontWeight.Bold) }
         }
     }
@@ -1597,24 +2522,34 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
 /** [TutoKeySheetContent] in a sheet over the screen. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun TutoKeySheet(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit) {
+fun TutoKeySheet(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
     com.pocketstudio.ui.ScaledBottomSheet(
         onDismissRequest = close, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Neon.Surface, scrolls = true,
-    ) { TutoKeySheetContent(harmony, wanted, set, close) }
+    ) { TutoKeySheetContent(harmony, wanted, set, close, demo) }
 }
 
-/** A choice of the key sheet: filled when chosen, dotted when it is the one the step asks for. */
+/**
+ * A choice of the key sheet: filled and ticked when chosen (and said « sélectionné »), dotted when it is the one the step
+ * asks for. Tour 9, F018 (t9-15, t9-54: « rien de marqué sur les puces »): the asked one was tinted like a choice.
+ */
 @Composable
 private fun KeyChip(label: String, chosen: Boolean, wanted: Boolean, tag: String, onClick: () -> Unit) {
     val shape = RoundedCornerShape(10.dp)
     val amber = Neon.Amber
     Box(
         Modifier.heightIn(min = 48.dp).widthIn(min = 52.dp).clip(shape)
-            .background(if (chosen) Neon.Cyan else if (wanted) Neon.Amber.copy(alpha = 0.18f) else Neon.SurfaceHigh)
+            .background(if (chosen) Neon.Cyan else Neon.SurfaceHigh)
             .then(if (wanted && !chosen) Modifier.drawDashed(amber) else Modifier.border(1.dp, if (chosen) Neon.Cyan else Neon.Outline, shape))
-            .clickable(onClick = onClick).padding(horizontal = 12.dp).testTag(tag),
+            .selectable(selected = chosen, role = androidx.compose.ui.semantics.Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 18.dp).testTag(tag),
         contentAlignment = Alignment.Center,
-    ) { Text(label, color = if (chosen) Neon.OnAccent else Neon.TextPrimary, fontWeight = if (chosen || wanted) FontWeight.Bold else FontWeight.Normal) }
+    ) {
+        // Tour 9, T25 (es 200 %: « Frigia » touched, « Fa » slid from under the finger): a chip keeps its size when chosen.
+        // The check sits in the chip's own margin, and the bold label's width is held by an unseen copy, so nothing reflows.
+        Text(label, fontWeight = FontWeight.Bold, modifier = Modifier.alpha(0f).clearAndSetSemantics {})
+        Text(label, color = if (chosen) Neon.OnAccent else Neon.TextPrimary, fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal)
+        if (chosen) Icon(Icons.Filled.Check, contentDescription = null, tint = Neon.OnAccent, modifier = Modifier.align(Alignment.CenterStart).offset(x = (-15).dp).size(12.dp))
+    }
 }
 
 /** The tutorial's dashed amber outline around a control it asks to touch (an effects box's send). */
@@ -1635,10 +2570,7 @@ fun Modifier.drawDashed(color: Color): Modifier = drawBehind {
 @Composable
 fun TutoSpotRing(target: androidx.compose.ui.geometry.Rect?, modifier: Modifier = Modifier) {
     if (target == null) return
-    val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "tuto_ring")
-    val pulse = transition.animateFloat(
-        0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900), androidx.compose.animation.core.RepeatMode.Reverse), label = "tuto_ring_pulse",
-    )
+    val pulse = rememberTutoRingPulse()
     val amber = Neon.Amber
     Canvas(modifier.fillMaxSize().testTag("tuto_spot_ring")) {
         val grow = 4.dp.toPx() + 6.dp.toPx() * pulse.value
@@ -1732,3 +2664,104 @@ internal const val FINGER_DRAG_MS = 900
 private const val DRAG_PRESS = 0.15f
 private const val DRAG_LIFT = 0.15f
 private val FINGER_SIZE = 40.dp
+
+/**
+ * Tour 9, F021 (t9-33: the echo send set in the effects window, « la feuille d'effets couvre la carte du tuto : aucune
+ * confirmation visible »): a step ticked while a window covers the course's card is said a moment over that window,
+ * in the card's own words. Drawn only inside a window (a dialog or a sheet): on the screen itself, the card says it.
+ */
+@Composable
+fun TutoTickedOverWindow() {
+    if (!TutoHints.active) return
+    val view = androidx.compose.ui.platform.LocalView.current
+    val windowed = remember(view) { generateSequence(view.parent) { it.parent }.any { it is androidx.compose.ui.window.DialogWindowProvider } }
+    if (!windowed) return
+    val ticked = TutoHints.ticked
+    val start = remember { ticked }
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(ticked) {
+        if (ticked != start) {
+            shown = true
+            kotlinx.coroutines.delay(2_500)
+            shown = false
+        }
+    }
+    if (!shown) return
+    com.pocketstudio.ui.ScaledPopup(
+        popupPositionProvider = TopCenterPopup,
+        properties = androidx.compose.ui.window.PopupProperties(focusable = false),
+    ) {
+        Row(
+            Modifier.padding(top = 12.dp).background(Neon.SurfaceHigh, RoundedCornerShape(12.dp))
+                .border(1.dp, Neon.Acid, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp)
+                .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }.testTag("tuto_ticked_toast"),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(20.dp))
+            Text(tr("Bravo, c'est réussi !"), color = Neon.Acid, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+/** At the top of the window, across its middle. */
+private object TopCenterPopup : androidx.compose.ui.window.PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: androidx.compose.ui.unit.IntRect, windowSize: androidx.compose.ui.unit.IntSize,
+        layoutDirection: androidx.compose.ui.unit.LayoutDirection, popupContentSize: androidx.compose.ui.unit.IntSize,
+    ) = androidx.compose.ui.unit.IntOffset((windowSize.width - popupContentSize.width) / 2, 0)
+}
+
+private val COUNT_GAP = 6.dp
+
+/**
+ * Tour 9 (T36): the short « 8/15 » beside the chapter's [title] only when the title, at the smallest size
+ * [com.pocketstudio.ui.WholeWordsText] would give it, still fits [lines] lines of [width] px less the counter, no word cut.
+ */
+private fun countFits(
+    measurer: androidx.compose.ui.text.TextMeasurer, density: androidx.compose.ui.unit.Density, title: String,
+    titleStyle: androidx.compose.ui.text.TextStyle, count: String, countStyle: androidx.compose.ui.text.TextStyle, width: Int, lines: Int,
+): Boolean {
+    if (width == androidx.compose.ui.unit.Constraints.Infinity) return true
+    val countWidth = measurer.measure(count, countStyle, maxLines = 1, softWrap = false, density = density).size.width + with(density) { COUNT_GAP.roundToPx() }
+    val room = width - countWidth
+    if (room <= 0) return false
+    val size = titleStyle.fontSize
+    if (!size.isSp) return true
+    // As WholeWords: down to 72 %, never smaller than at 130 % past it; the line height as a share of the size past 130 %.
+    val small = (size.value * 0.72f / (density.fontScale / 1.3f).coerceAtLeast(1f))
+    var style = titleStyle.copy(fontWeight = FontWeight.Bold, fontSize = androidx.compose.ui.unit.TextUnit(small, androidx.compose.ui.unit.TextUnitType.Sp))
+    if (density.fontScale > 1.3f && titleStyle.lineHeight.isSp && size.value > 0f) style = style.copy(lineHeight = (titleStyle.lineHeight.value / size.value).em)
+    val laid = measurer.measure(title, style, maxLines = lines, density = density, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room))
+    return !laid.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(laid, title)
+}
+
+/**
+ * Lot L28-TUTO-1, DIALOG-08 (tester: the effects box covered the tutorial's card while a send went up, nothing said
+ * the step was done): the box is a window over the panel, so a send step's card is in the box of a strip it names
+ * (« Monte « Envoi écho » : Mélodie »), and says « ✓ Étape réussie » once the sends are up or the step ticked, even
+ * after the tutorial went on to the next step (its card then kept until the box closes).
+ */
+@Composable
+fun TutoSendCard(ch: Int) {
+    if (!TutoHints.active) return
+    val parts = TutoHints.sendParts?.takeIf { (_, s) -> s.any { it.first == ch } }
+    var last by remember(ch) { mutableStateOf(parts) }
+    if (parts != null && parts != last) SideEffect { last = parts }
+    val shown = parts ?: last ?: return
+    // The tick count when THIS send step showed up: a card opened during an earlier step must not read « réussie ».
+    val ticks = remember(ch, shown.first, shown.second.map { it.first }) { TutoHints.ticked }
+    val (bus, strips) = shown
+    val done = TutoHints.ticked > ticks || strips.all { it.third }
+    val send = com.pocketstudio.app.mixer.sendLabel(bus)
+    val names = strips.joinToString(" · ") { (_, name, sent) -> if (sent) "$name ✓" else name }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.10f)).padding(10.dp)
+            .semantics(mergeDescendants = true) { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }.testTag("tuto_box_card"),
+    ) {
+        Text(tr("Tuto de A à Z"), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = Neon.Amber)
+        Text(
+            if (done) tr("✓ Étape réussie : ferme cette fenêtre pour la suite.") else tr("Monte « %1\$s » : %2\$s", send, names),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}

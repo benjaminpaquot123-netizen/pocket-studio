@@ -1,5 +1,7 @@
 package com.pocketstudio.app.ui
 
+import com.pocketstudio.app.oneMore
+import com.pocketstudio.app.oneShare
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -71,7 +73,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     fun e7_myProjectsArrowSaysItGoesHome() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         trapSong()
-        tap("top_more"); tap("top_projects")
+        tap(compose.oneMore()); tap("top_projects")
         repeat(2) { act("attends 1") }
         val said = compose.onAllNodesWithTag("projects_back").fetchSemanticsNodes().flatMap { n ->
             n.children.flatMap { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription) { emptyList() } } +
@@ -113,7 +115,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         sentThenPro()
         tap("export_target_CLUB")
-        tap("top_share")
+        tap(compose.oneShare())
         repeat(2) { act("attends 1") }
         val sentence = compose.onAllNodesWithTag("share_loudness").fetchSemanticsNodes().firstOrNull() ?: error("no volume sentence:\n" + screen())
         val details = compose.onAllNodesWithTag("share_details").fetchSemanticsNodes().firstOrNull() ?: error("no « détails »:\n" + screen())
@@ -253,7 +255,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     fun e7_theHomeWordIsWrittenBesideTheHouse() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         trapSong()
-        tap("top_more"); tap("top_projects")
+        tap(compose.oneMore()); tap("top_projects")
         repeat(2) { act("attends 1") }
         val back = compose.onAllNodesWithTag("projects_back").fetchSemanticsNodes().firstOrNull() ?: error("no way back:\n" + screen())
         val written = back.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.map { it.text }

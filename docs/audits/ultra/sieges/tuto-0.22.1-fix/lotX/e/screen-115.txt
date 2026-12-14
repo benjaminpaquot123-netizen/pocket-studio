@@ -1,0 +1,43 @@
+Écran 115 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Voce Microfono » [coupé] @ 82,204
+onglet « Remix Separa » @ 224,204
+bouton « Basso rotondo » @ 375,204
+bouton « Sub puro » ⋮ @ 525,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton « Sub · battuta 4/8 Tutte le note tratteggiate sono state messe » @ 308,357
+texte « batt. » [coupé] @ 69,436
+bouton « 4 » [coupé] @ 335,436
+texte « I bassi e la pompa Capitolo 6/17 · Passo 1/2 · Pro » @ 220,500
+icône (liste) « Capitoli » @ 471,501
+icône ⌄ @ 559,501
+image (coupe) @ 57,635
+texte « Bravo, ce l'hai fatta! » @ 225,598
+texte « Ascolta il tuo risultato, poi tocca “Passo successivo” quando vuoi. » @ 333,655
+bouton ▶ «  Ascolta il tuo risultato » @ 161,974
+bouton ▶ «  Ascolta l'esempio » @ 454,974
+icône ← «  Indietro » @ 109,1069
+bouton « Passo successivo  » → @ 438,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

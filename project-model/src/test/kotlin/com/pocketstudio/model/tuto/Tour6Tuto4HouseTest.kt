@@ -124,7 +124,7 @@ class Tour6Tuto4HouseTest {
         if (!Regex("""\d+ (cases|coups)""").containsMatchIn(variation)) bad += "fr: no number of hits: $variation"
         val levels = step("levels").text
         val share = step("share").text
-        for ((text, signs) in listOf(levels to listOf("+4", "−∞"), share to listOf("−14", "saturation"))) {
+        for ((text, signs) in listOf(levels to listOf("+4", "−∞"), share to listOf("−14", "« Volume »"))) {
             signs.filter { it !in text }.forEach { bad += "fr: « $it » not said: $text" }
         }
         for (lang in translated) {

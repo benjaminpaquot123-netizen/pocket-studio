@@ -108,5 +108,17 @@
   "−%d demi-tons|few": "−%d półtony",
   "−%d demi-tons|many": "−%d półtonów",
   "Créer le fichier de %d mesures|few": "Utwórz plik: %d takty",
-  "Créer le fichier de %d mesures|many": "Utwórz plik: %d taktów"
+  "Créer le fichier de %d mesures|many": "Utwórz plik: %d taktów",
+  "%d autres|few": "jeszcze %d",
+  "%d autres|many": "jeszcze %d",
+  "%d passages|few": "%d fragmenty",
+  "%d passages|many": "%d fragmentów",
+  "%d parties différentes|few": "%d różne części",
+  "%d parties différentes|many": "%d różnych części",
+  "Efface %d coups ici (croix rouges)|few": "Usuń tutaj %d uderzenia (czerwone krzyżyki)",
+  "Efface %d coups ici (croix rouges)|many": "Usuń tutaj %d uderzeń (czerwone krzyżyki)",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|few": "Ta część gra w utworze tyle razy: %d. Nowa nazwa zmieni się wszędzie.",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|many": "Ta część gra w utworze tyle razy: %d. Nowa nazwa zmieni się wszędzie.",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|few": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz.",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz."
 }

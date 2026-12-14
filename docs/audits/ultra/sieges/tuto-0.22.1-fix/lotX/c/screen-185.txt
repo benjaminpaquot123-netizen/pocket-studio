@@ -1,0 +1,53 @@
+Écran 185 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simples » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Andamento » @ 130,144
+icône « Intro 1/128 » ▾ @ 340,144
+bouton « ? » @ 543,144
+icône « Parte: D · Drop » ▾ @ 173,240
+texte « Prato » @ 107,312
+bouton « 1 » [état « batida, intensidade 100% »] @ 70,395
+bouton [état « vazio »] @ 133,395
+bouton [état « vazio »] @ 197,396
+bouton [état « vazio »] @ 261,396
+bouton « 2 » [état « vazio »] @ 325,396
+bouton [état « vazio »] @ 389,396
+bouton [état « vazio »] @ 453,396
+bouton [état « vazio »] @ 517,396
+bouton « 3 » [état « vazio »] @ 70,474
+bouton [état « vazio »] @ 133,474
+bouton [état « vazio »] @ 197,475
+bouton [état « vazio »] @ 261,475
+bouton « 4 » [état « vazio »] @ 325,475
+bouton [état « vazio »] @ 389,475
+bouton [état « vazio »] @ 453,475
+bouton [état « vazio »] @ 517,475
+texte « Preencher » @ 135,560
+texte « tudo » @ 287,560
+texte « 1/2 » @ 386,560
+texte « 1/4 » @ 471,560
+texte « Deslocamento » @ 179,632
+texte « ⇠ » @ 347,632
+texte « ⇢ » @ 422,632
+texte « Limpar » @ 119,704
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » [coupé] @ 294,790
+icône (coupe) « Muito bem, capítulo concluído! » @ 136,921
+icône « Próximo capítulo » → @ 373,921
+icône ⌃ @ 531,921
+icône ▶ « a música » @ 231,1047
+texte « 132 Andamento » @ 408,1046
+icône ↶ « Desfazer » @ 42,1047
+image ↷ @ 116,1037
+icône ⋮ « Mais » @ 545,1047
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

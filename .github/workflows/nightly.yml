@@ -56,6 +56,15 @@ jobs:
         with:
           key: nightly-host
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+      # Robolectric's Android jar (213 MB) for the real projects' test (RealProjectsTest): cached, then fetched
+      # from a Maven Central mirror if missing (scripts/ci/robolectric-jar.sh, same key as ci.yml: a change of
+      # that script changes the key).
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties', 'scripts/ci/robolectric-jar.sh') }}
+      - name: Robolectric's Android jar (mirrors)
+        run: scripts/ci/robolectric-jar.sh
       # A 6-minute song looped for 30 minutes each night (soak_minutes by hand: whole minutes, at
       # least 20, so that 3 whole loops are compared).
       - name: Soak (a 6-minute song looped)
@@ -161,4 +170,70 @@ jobs:
           path: |
             app/build/reports/androidTests/
             app/build/realuse-logcat.txt
+          if-no-files-found: ignore
+
+  # Lot L03 (LOT-AUDIT-3-5): the audit's emulator steps (scripts/audit-emulator.sh, stage 3 « 4b »: a call, battery
+  # saver, microphone revoked, storage full, killed while playing) had only a by-hand workflow on audit-* tags and were
+  # never run. Every night here, on the debug APK (same package, no signing key), a short monkey: any crash fails it.
+  audit-chaos:
+    name: Audit chaos on the emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: false
+      - name: Fetch submodules with retries (GitLab is sometimes overloaded)
+        run: |
+          git submodule update --init --depth=1 --force -- $(git config -f .gitmodules --get-regexp '\.path$' | awk '{print $2}' | grep -v eigen)
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            git submodule update --init --depth=1 --force -- separation/third_party/eigen && break
+            echo "eigen: attempt $i failed, waiting"; sleep 30
+          done
+          if git submodule status | grep -q '^-'; then git submodule status; exit 1; fi
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ${{ env.ANDROID_PLATFORM }} ${{ env.BUILD_TOOLS }} ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build the debug APK
+        run: ./gradlew -PemulatorAbi :app:assembleDebug
+      - name: Cache the emulator and its system image
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ env.ANDROID_HOME }}/emulator
+            ${{ env.ANDROID_HOME }}/system-images/android-35/google_apis/x86_64
+          key: emulator-35-google_apis-x86_64-v1
+      - name: Download the emulator and its system image
+        run: |
+          for attempt in 1 2 3 4; do
+            sdkmanager --install emulator 'system-images;android-35;google_apis;x86_64' --channel=0 > /dev/null || true
+            if [ -x "$ANDROID_HOME/emulator/emulator" ] && [ -f "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/system.img" ]; then exit 0; fi
+            echo "Download incomplete (attempt $attempt), retrying"
+            sleep $((attempt * 20))
+          done
+          exit 1
+      - name: Audit steps on the emulator (cold start, screens, monkey, chaos, stage 3)
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
+          script: ./scripts/audit-emulator.sh "$(ls app/build/outputs/apk/debug/*.apk | head -1)" --events 1500 --starts 3 --out app/build/audit-emulator
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: nightly-audit-chaos
+          path: app/build/audit-emulator/
           if-no-files-found: ignore

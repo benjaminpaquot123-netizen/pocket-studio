@@ -101,16 +101,20 @@ class Zone4Round3Test {
         assertTrue(compose.onAllNodes(hasTestTag("audio_previous_0")).fetchSemanticsNodes().isEmpty())
     }
 
-    /** n° 25 (seat C a: « Take 1 » touched, nothing heard): a take touched is heard on its track alone, to compare. */
+    /**
+     * Lot C02, CMA-85 (« Quand je choisis une prise, elle ne se lance pas toute seule »): a take touched is chosen,
+     * nothing starts playing (it reverses round 3's n° 25); « Écouter seule » stays the way to hear the track alone.
+     */
     @Test
-    fun aTakeTouchedIsHeardAlone() {
+    fun aTakeTouchedIsChosenNotPlayed() {
         val heard = mutableListOf<String>()
         val t = AudioTrack(0, "Voix", clip = clip("b.wav", 2, 8.46), previous = clip("a.wav", 1, 7.04))
-        screen(AudioTracksUi(listOf(t)), AudioTracksActions(hearTake = { id, other -> heard += "$id $other" }, listenAlone = { heard += "alone $it" }))
+        screen(AudioTracksUi(listOf(t)), AudioTracksActions(chooseTake = { id, other -> heard += "choose $id $other" }, listenAlone = { heard += "alone $it" }))
         compose.onNodeWithTag("audio_take_0_1").performClick()
         compose.onNodeWithTag("audio_take_0_2").performClick()
+        assertEquals("the take is chosen, never played alone", listOf("choose 0 0"), heard)
         compose.onNodeWithTag("audio_alone_0").performClick()
-        assertEquals(listOf("0 0", "0 null", "alone 0"), heard)
+        assertEquals(listOf("choose 0 0", "alone 0"), heard)
     }
 
     /** The view model's side: the take chosen plays and the track is heard alone, its loop going on through the next take. */

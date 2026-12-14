@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
 
 /**
  * Phase 36: the ruler's three gestures on the parts' flags, one detector for all (they used to
- * race): a touch plays from the part, a long press then a slide moves it, a long press let go
+ * race): a touch selects the part (its sheet, without playing; on the bars it plays), a long press then a slide moves it, a long press let go
  * where it was opens its sheet; two touches on a clip open its editor.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -80,7 +80,14 @@ class TimelineFlagsTest {
         assertEquals(emptyList<Int>(), played)
         compose.onNodeWithTag("part_sheet_close").performTouchInput { click() }
         compose.waitForIdle()
+        // P-g8: a touch on a part's flag selects it (its sheet) without playing; on the bars, it plays.
         compose.onNodeWithTag("timeline_ruler").performTouchInput { click(flag(2)) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("part_sheet").assertExists()
+        assertEquals(emptyList<Int>(), played)
+        compose.onNodeWithTag("part_sheet_close").performTouchInput { click() }
+        compose.waitForIdle()
+        compose.onNodeWithTag("timeline_ruler").performTouchInput { click(Offset(flag(2).x, 40.dp.toPx())) }
         compose.waitForIdle()
         assertEquals(listOf(2), played)
     }

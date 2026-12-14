@@ -1,5 +1,4 @@
 {
-  "Nom du morceau (et du projet)": "Nazwa utworu (i projektu)",
   "Prêt à partager ?": "Gotowe do udostępnienia?",
   "une partie en boucle": "część w pętli",
   "1 partie": "1 część",
@@ -32,6 +31,5 @@
   "masquer": "ukryj",
   "%s LUFS · crête %s dBTP": "%s LUFS · szczyt %s dBTP",
   "Tout réentendre": "Słuchaj znowu wszystkich",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Wyciszone w Moich ścieżkach, więc nie trafią do pliku: %s.",
-  "« Partager » renomme aussi le projet « %s ».": "„Udostępnij” zmienia też nazwę projektu „%s”."
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Wyciszone w Moich ścieżkach, więc nie trafią do pliku: %s."
 }

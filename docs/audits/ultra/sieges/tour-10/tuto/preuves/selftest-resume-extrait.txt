@@ -1,0 +1,20 @@
+389 verts, 0 rouges, 0 en quarantaine, 163 sautés
+sauté : BenchAmeneeLateKitCardTest#drive : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=fr device=phone411 font=100 mode=pro main=gauche] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=fr device=tablet11Land font=100 mode=simple lit=non] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=fr device=phone font=200 mode=simple lit=non] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=de device=phone360 font=100 mode=pro main=une] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=fr device=tablet11Land font=100 mode=pro theme=daltonien] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=fr device=tablet8 font=130 mode=pro] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=fr device=phoneLand font=100 mode=pro] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=fr device=tablet8 font=200 mode=simple] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=ar device=foldable font=100 mode=simple] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=ja device=phone411 font=100 mode=simple theme=night] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[premier-morceau lang=zh-CN device=foldable font=200 mode=pro] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[remix lang=fr device=phone411 font=100 mode=pro main=gauche] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[remix lang=fr device=tablet11Land font=100 mode=simple lit=non] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[remix lang=fr device=phone font=200 mode=simple lit=non] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[remix lang=de device=phone360 font=100 mode=pro main=une] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[remix lang=fr device=tablet11Land font=100 mode=pro theme=daltonien] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[remix lang=fr device=tablet8 font=130 mode=pro] : org.junit.AssumptionViolatedException: only with -Phuman.dir
+sauté : BenchAmeneesProfilesTest#drive[remix lang=fr device=phoneLand font=100 mode=pro] : org.junit.AssumptionViolatedException: only with -Phuman.dir

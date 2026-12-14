@@ -20,6 +20,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +42,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextLayoutResult
@@ -413,6 +418,7 @@ internal fun CutZoom(
             SpanBarNode(model, view, end = false, at = sp.start)
             SpanBarNode(model, view, end = true, at = sp.end)
         }
+        else PieceNumberNodes(model, view)
         model.movedTo?.let { at -> CutMagnifier(model, view, levels, at, Modifier.align(Alignment.TopStart)) }
     }
 }
@@ -523,6 +529,51 @@ private fun SpanBarNode(model: CutModel, view: StemBoardView, end: Boolean, at: 
             .testTag(if (end) "cut_span_end" else "cut_span_start"),
     )
 }
+
+/**
+ * Lot F51, SONS-10: each number drawn over the curve (same rule as the drawing: the piece wide enough for its badge,
+ * its middle on screen) is a node for TalkBack: « Bout N », ticked or not, a double tap ticks it. Placed over the
+ * badge, 48 dp; it takes no touch (the finger's touch on the number is the curve's, underneath).
+ */
+@Composable
+private fun PieceNumberNodes(model: CutModel, view: StemBoardView) {
+    val badge = with(androidx.compose.ui.platform.LocalDensity.current) { 10.dp.toPx() }
+    // Only which pieces show a number recomposes; where each sits is read at layout (a pan moves them, no recomposition).
+    val shown by remember(model, view) {
+        androidx.compose.runtime.derivedStateOf {
+            if (view.width <= 0f || view.framesPerPx <= 0.0) emptyList()
+            else model.pieces.indices.filter { i -> numberShown(model.pieces[i], view, badge) }
+        }
+    }
+    val chosen = model.chosen
+    for (i in shown) key(i) {
+        val ticked = i in chosen
+        Box(
+            Modifier
+                .layout { measurable, constraints ->
+                    val w = SPAN_NODE.roundToPx()
+                    val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = w, maxHeight = w))
+                    val p = model.pieces.getOrNull(i)
+                    val cx = if (p == null) -w.toFloat() else numberCentre(p, view)
+                    layout(constraints.maxWidth, w) { placeable.place(IntOffset((cx - w / 2f).toInt(), 0)) }
+                }
+                .semantics {
+                    contentDescription = tr("Bout %d", i + 1)
+                    role = androidx.compose.ui.semantics.Role.Checkbox
+                    toggleableState = androidx.compose.ui.state.ToggleableState(ticked)
+                    onClick { model.toggleChosen(i); true }
+                }
+                .testTag("cut_wave_piece_$i"),
+        )
+    }
+}
+
+/** Where piece [p]'s number is drawn across the curve (as in the drawing). */
+private fun numberCentre(p: CutPiece, view: StemBoardView): Float = (max(0f, view.x(p.start)) + min(view.width, view.x(p.end))) / 2
+
+/** Whether piece [p] gets its number on the curve (as in the drawing: wide enough, its middle on screen). */
+private fun numberShown(p: CutPiece, view: StemBoardView, badge: Float): Boolean =
+    view.x(p.end) - view.x(p.start) > badge * 2.2f && numberCentre(p, view) in 0f..view.width
 
 /** TalkBack's node over a bar of « Un bout ». */
 private val SPAN_NODE = 48.dp

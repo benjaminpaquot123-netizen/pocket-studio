@@ -20,6 +20,10 @@ import com.pocketstudio.model.PadMode
 import com.pocketstudio.model.PadTouch
 import com.pocketstudio.model.PartySounds
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.cellHasContent
+import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.slotLoopSteps
 import com.pocketstudio.model.stemView
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -113,9 +117,28 @@ class PadLiveController(private val vm: RhythmViewModel) {
         val clip = pads.at(pad) ?: return
         if (down) challenge.tapped(pad)
         val sounding = vm.padsSoundingNow()
+        // Lot F15, LP-36: an armed take starts on a bar line that sounds; a « coup » alone, nothing playing, never makes one.
+        if (down && sounding.isEmpty() && PadLive.modeOf(clip) == PadMode.SHOT && !vm.transport.value.playing) played.hitWithoutBars()
         if (PadLive.touch(clip, down, pad in sounding) != PadTouch.TOGGLE) return
         PadLive.choked(pads, pad, sounding).forEach { toggle(it) }
         toggle(pad, velocity)
+    }
+
+    /**
+     * V26-17: Pad Live's ▶. Nothing playing (no pad, no transport), the scene alone may be silent
+     * (the home « Live » project has none): ▶ also launches the first row of the page shown that
+     * holds a loop, on the bar line of the playback it starts. Pads already playing (or ■): as before.
+     */
+    fun play() {
+        val starts = !vm.transport.value.playing && vm.padsSoundingNow().isEmpty()
+        vm.togglePlay()
+        if (!starts) return
+        val page = vm.project.value.padLive.shownPage
+        val pads = vm.project.value.live
+        val row = (0 until PadLive.ROWS).firstOrNull { r ->
+            (0 until PadLive.ROW_SIZE).any { pads.at(PadLive.pad(page, r * PadLive.ROW_SIZE + it))?.oneShot == false }
+        } ?: return
+        launchRow(page, row)
     }
 
     /** The engine's pads: 0 off, 1 waiting for its line, 2 playing (without an engine: as [RhythmViewModel.padsSoundingNow] says, playing). */
@@ -228,6 +251,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
                 AppLog.add("Pack ${pack.id} : mémoire insuffisante")
             } finally {
                 _busy.value = null
+                // Lot F15, LP-03: a challenge waiting for its « coup » pads starts once the pack brought them.
+                challenge.refresh()
             }
         }
     }
@@ -257,6 +282,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
             vm.setTakeAppend(p.liveTake.isNotEmpty() && p.song.isNotEmpty())
         }
         record()
+        // « Fin » (LP-09): the set is over, so the playback and the pads stop with it.
+        if (take is com.pocketstudio.app.live.TakeUi.Recording && !vm.take.value.running) vm.cutEverything()
     }
 }
 
@@ -278,8 +305,8 @@ private class EnginePackMaker(private val vm: RhythmViewModel, private val fete:
         val out = ArrayList<PackSound>()
         // Audit ultra round 1, n° 5: the style with its kit and its parts (built empty, a pack had only its hits).
         val song = PadLive.packSong(pack, bpm) ?: return out
-        val plan = LivePadPlan.of(song, max = PadLive.MAX_LOOPS)
-        for (spec in plan) {
+        for (spec in packLoops(song, PadLive.MAX_LOOPS)) {
+            if (out.size >= PadLive.MAX_LOOPS) break
             val view = song.stemView(spec.key, spec.scene)
             val frames = OfflineExport.framesFor(spec.bars, song.tempoBpm, song.beatsPerBar)
             val tail = if (spec.oneShot) OfflineExport.SAMPLE_RATE * 2L else OfflineExport.SAMPLE_RATE / 2L
@@ -316,6 +343,51 @@ private class EnginePackMaker(private val vm: RhythmViewModel, private val fete:
     private companion object {
         const val SILENT = 1e-4f
     }
+}
+
+/**
+ * Lot F43, LP-04: the loops a style's pack renders, in order, while its page's loop rows are not full ([max]): what
+ * [LivePadPlan] takes from the song, then each looping track's other parts (another scene where it plays something
+ * else, the ones heard longest first, « Batterie 2 »…), taken in turn from each track. More than [max] when the song
+ * has them: a loop that renders silent is skipped and the next one takes its pad.
+ */
+internal fun packLoops(song: com.pocketstudio.model.Project, max: Int): List<com.pocketstudio.model.LivePadSpec> {
+    val base = LivePadPlan.of(song, max)
+    if (base.size >= max) return base
+    val scenes = song.allScenes
+    fun part(key: String, scene: Int): Any? {
+        val s = scenes.getOrNull(scene) ?: return null
+        return when {
+            key == com.pocketstudio.model.SongPart.DRUMS -> s.drums
+            key == com.pocketstudio.model.SongPart.ACID -> s.acid
+            key == "inst:0" -> s.synthNotes
+            key.startsWith("inst:") -> s.trackNotes[key.removePrefix("inst:").toIntOrNull()]
+            else -> null
+        }
+    }
+    val heard = HashMap<Int, Int>()
+    song.song.forEach { p -> heard[p.scene] = (heard[p.scene] ?: 0) + song.partSteps(p) }
+    val bar = song.stepsPerBar.coerceAtLeast(1)
+    // Each looping track's other parts, the ones heard longest first, each sounding unlike those already taken.
+    val more = base.filter { it.key != null && !it.oneShot }.map { spec ->
+        val key = spec.key!!
+        val taken = mutableListOf(part(key, spec.scene))
+        scenes.indices
+            .filter { it != spec.scene && song.cellHasContent(key, it) }
+            .sortedWith(compareByDescending<Int> { heard[it] ?: 0 }.thenBy { it })
+            .filter { scene -> part(key, scene).let { p -> p != null && p !in taken }.also { if (it) taken += part(key, scene) } }
+            .mapIndexed { i, scene ->
+                val bars = ((song.slotLoopSteps(key, scene) + bar - 1) / bar).coerceIn(1, LivePadPlan.MAX_LOOP_BARS)
+                com.pocketstudio.model.LivePadSpec(key, scene, bars, false, "${spec.name} ${i + 2}")
+            }
+    }
+    val out = base.toMutableList()
+    var round = 0
+    while (more.any { round < it.size }) {
+        more.forEach { it.getOrNull(round)?.let(out::add) }
+        round++
+    }
+    return out
 }
 
 /** A party sound of the app ([PartySounds]): its asset copied once to the cache (the decoder reads files), then decoded. */

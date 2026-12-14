@@ -211,6 +211,24 @@ class PlayingRecomposeTest {
         assertTrue("draw in the layer of what holds them: $shared", shared.isEmpty())
     }
 
+    /**
+     * C2-D5 (BenStudio Test v23: 38 % slow frames on Structure): the song's progress line and the playing part's fill
+     * read the step when drawn, but in the layer of the whole song card, so each step recorded all its rows and texts
+     * again. Each draws in a layer of its own.
+     */
+    @Test
+    fun structurePartsDrawTheStepInTheirOwnLayers() {
+        h.start()
+        tap("tab_Structure")
+        tap("structure_parts")
+        // The song plays from its first part, as after ▶ (the engine says which part; here the test does).
+        val session = flow<com.pocketstudio.app.rhythm.SessionUi>("_sessionUi")
+        session.value = session.value.copy(songIndex = 0)
+        check("Structure", playing(), max = STRUCTURE_MAX)
+        assertOwnLayers("song_progress")
+        assertOwnLayers(prefix = "part_fill_")
+    }
+
     @Test
     fun projectsComposeLittleWhilePlaying() {
         h.start()
@@ -234,9 +252,11 @@ class PlayingRecomposeTest {
         /**
          * Before (2026-11-12): 2296 on Sons, 1934 on Mix (the whole drum screen at each step, the loudness panel at each
          * reading). Mix then 374 (tour 5 « mixwake »): the loudness chip and the limiter's line, a new text at each
-         * reading; a number shown 20 times a second cannot be read, 4 times is enough.
+         * reading; a number shown 20 times a second cannot be read, 4 times is enough. C2-D5 Sons: 257 (every cell the
+         * playhead passed, every pad's name and fill when it lit), then 150 (only the cells with a hit, only the pad's
+         * light).
          */
-        const val SONS_MAX = 400
+        const val SONS_MAX = 180
         const val MIX_MAX = 120
         /**
          * The Mode simple's Mix (tour 5 « mixwake »): 2995 before, every strip composed again whenever « Ça sature »
@@ -244,5 +264,7 @@ class PlayingRecomposeTest {
          */
         const val SIMPLE_MIX_MAX = 160
         const val PROJECTS_MAX = 0
+        /** C2-D5: 134 measured (the rows change when the part playing changes, not at each step). */
+        const val STRUCTURE_MAX = 160
     }
 }

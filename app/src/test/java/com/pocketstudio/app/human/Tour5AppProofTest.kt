@@ -329,6 +329,26 @@ class Tour5AppProofTest {
             "(guide share.ready = ${vm.project.value.guide.statusOf("share.ready")})", vm.export.value.staleFor(vm.project.value))
     }
 
+    /**
+     * SHARE-1: the share menu opened then closed with no app picked (cancelled) leaves the Guide's « Prêt à partager ? »
+     * open; it is ticked only once an app was picked (Android's word through [com.pocketstudio.app.export.ShareSent]).
+     */
+    @Test
+    fun aCancelledShareDoesNotTickShareReady() {
+        NativeEngine.sink = RenderEngine()
+        val vm = open("Annule")
+        vm.shareSong(ExportFormat.Wav, title = "Annule")
+        until("the share never ended") { !vm.export.value.running && vm.export.value.files.isNotEmpty() }
+        compose { ShareSongProgress(vm, wav = true) }
+        until("Android's share menu never opened for the song") { shareMenu("audio/wav") != null }
+        idle(300)
+        assertFalse("« Prêt à partager ? » ticked although no app was picked (share cancelled)",
+            vm.project.value.guide.statusOf("share.ready").settled)
+        // An app is picked: now it is shared.
+        com.pocketstudio.app.export.ShareSent.picked()
+        until("« Prêt à partager ? » never ticked once an app was picked") { vm.project.value.guide.statusOf("share.ready").settled }
+    }
+
     /** T5-ALERTE (seat E c 61): Mix › Exporter (WAV), then MIDI: no « a changé » warning under the file just made. */
     @Test
     fun noChangedWarningRightAfterAMixExport() {

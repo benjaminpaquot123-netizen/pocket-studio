@@ -195,7 +195,10 @@ void Sampler::setParam(int slot, int param, float v) {
         case Attack: p.attack = std::clamp(v, 0.0f, 2.0f); break;
         case Decay: p.decay = std::clamp(v, 0.0f, 2.0f); break;
         case Sustain: p.sustain = std::clamp(v, 0.0f, 1.0f); break;
-        case Release: p.release = std::clamp(v, 0.0f, 2.0f); break;
+        case Release:
+            p.release = std::clamp(v, 0.0f, 2.0f);
+            p.releaseChosen = std::fabs(p.release - PadParams{}.release) > 1e-6f;
+            break;
         case Choke: p.choke = std::clamp(static_cast<int>(std::lround(v)), 0, kChokeGroups); break;
         case Gain: p.gain = std::clamp(v, 0.0f, 2.0f); break;
         default: break;
@@ -238,6 +241,12 @@ void Sampler::shape(Voice& v, const Sample* s, const PadParams& p, float velocit
     v.sustain = p.sustain;
     // Never let the release eat more than half of a short sound.
     v.releaseFrames = std::max(1.0f, std::min(p.release * sr, 0.5f * static_cast<float>(v.length)));
+    // Lot KICK-3 (K3-4): a one-shot whose file stops while it still rings (a kick cut at -25 dB)
+    // fades out over at least 30 ms, at most a quarter of the sound, instead of 3 ms: a « tac » at
+    // the end otherwise. A file that ends in silence is not changed (its last 30 ms are silent);
+    // a release the user chose (Pad Live « Fin ») is kept as it is.
+    if (!p.loop && !p.releaseChosen)
+        v.releaseFrames = std::max(v.releaseFrames, std::min(0.03f * sr, 0.25f * static_cast<float>(v.length)));
 }
 
 void Sampler::start(int slot, float velocity, float pan, float pitch) {

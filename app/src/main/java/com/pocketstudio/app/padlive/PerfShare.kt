@@ -48,6 +48,7 @@ import com.pocketstudio.app.export.WavExporter
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePadTake
@@ -127,13 +128,15 @@ class PerfShare(private val vm: RhythmViewModel) {
 
     /** « Partager le son »: the song the take wrote, in [format], through the app's own share. */
     fun shareSound(format: ExportFormat) {
-        if (job?.isActive == true) return
+        // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
+        if (job?.isCompleted == false) return
         vm.shareSong(format)
     }
 
     /** « Partager les pistes »: one WAV per pad of the last take, then Android's share menu. */
     fun shareStems(context: Context) {
-        if (job?.isActive == true) return
+        // A cancelled share still ending (its cleanup runs) counts too: a new one would see its notice closed.
+        if (job?.isCompleted == false) return
         if (vm.export.value.running) {
             _stems.value = PerfStemsUi.Failed(tr("Un export est déjà en cours : attends qu'il finisse."))
             return
@@ -153,7 +156,10 @@ class PerfShare(private val vm: RhythmViewModel) {
             var ending: String? = null
             try {
                 var music = true
-                val gain = p.audioTracks.firstOrNull { it.id == record.track }?.clip?.gain ?: 1f
+                val track = p.audioTracks.firstOrNull { it.id == record.track }
+                // The clip's gain and the « Pads live » strip's fader (0.8 = unity, squared law), as heard.
+                val fader = track?.let { p.mixer.channels.getOrNull(AudioTrack.mixerChannel(it.id))?.volume } ?: 0.8f
+                val gain = (track?.clip?.gain ?: 1f) * (fader / 0.8f) * (fader / 0.8f)
                 for ((i, pad) in pads.withIndex()) {
                     _stems.value = PerfStemsUi.Running(i, pads.size)
                     ExportRun.progress(i.toFloat() / pads.size, tr("Pad %1\$d sur %2\$d", i + 1, pads.size))
@@ -194,14 +200,14 @@ class PerfShare(private val vm: RhythmViewModel) {
         }
     }
 
+    /** Cancels: the job is kept until it has ended, so nothing new starts while it cleans up. */
     fun cancel() {
         job?.cancel()
-        job = null
     }
 
     /** The sheet closed: what it said goes. */
     fun reset() {
-        if (job?.isActive != true) _stems.value = PerfStemsUi.Idle
+        if (job?.isCompleted != false) _stems.value = PerfStemsUi.Idle
     }
 }
 

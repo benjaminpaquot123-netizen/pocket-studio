@@ -505,7 +505,8 @@ internal fun LatchButton(
     val doLatch by rememberUpdatedState(latch)
     val doUnlatch by rememberUpdatedState(unlatch)
     val lit = held || active || latched
-    val glow = Neon.Acid
+    // Tour 11, mo2: lit, it is an action held on (the accent); green is kept for « it plays » and good levels.
+    val glow = Neon.Cyan
     val shape = RoundedCornerShape(12.dp)
     SideEffect { latchButtonCompositions++ }
     Box(

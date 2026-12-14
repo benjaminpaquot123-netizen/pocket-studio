@@ -91,8 +91,11 @@ data class GuideReport(
  */
 object GuideAnalyzer {
     /** The report on [project] (its [Project.guide] state), the Mode simple's cards only when [simple]; [now]: for « te revoilà ». */
-    fun analyze(project: Project, simple: Boolean = false, now: Long = 0L, parcours: GuideParcours = GuideLibrary.forProject(project)): GuideReport {
-        val facts = GuideFacts.of(project)
+    fun analyze(
+        project: Project, simple: Boolean = false, now: Long = 0L, parcours: GuideParcours = GuideLibrary.forProject(project),
+        courseStyle: String? = null,
+    ): GuideReport {
+        val facts = GuideFacts.of(project, courseStyle)
         val state = project.guide
         val alerts = facts.list.filter { it.severity == GuideSeverity.ALERT }.mapNotNull { f ->
             val base = GuideLibrary.alert(f.id) ?: return@mapNotNull null
@@ -168,7 +171,7 @@ object GuideAnalyzer {
  * The facts of a project and the detectors the cards ask about ([holds]). Built once per
  * analysis; [list] in a fixed order (the alerts first).
  */
-class GuideFacts private constructor(val project: Project, val song: GuideSong) {
+class GuideFacts private constructor(val project: Project, val song: GuideSong, private val courseStyle: String? = null) {
     val tracks: List<GuideTrack> get() = song.tracks
     private val byRole: Map<String, List<GuideTrack>> = song.tracks.groupBy { it.role }
     private val predicates = HashMap<String, Boolean>()
@@ -337,7 +340,10 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         predicates["returns"] = (0 until Buses.COUNT).all { i -> b.getOrNull(i)?.let { it.getOrElse(Buses.LOW_CUT) { 0f } > 0.01f && it.getOrElse(Buses.HIGH_CUT) { 1f } < 0.99f } == true }
         val bassStrips = (playing(GuideRoles.BASS) + playing(GuideRoles.SUB) + playing(GuideRoles.BASS2)).map { it.channel }.toSet()
         val bus = p.mixer.musicBus
-        predicates["sidechain"] = (p.mixer.sidechainKey >= 0 && bus != null && (bus.depth > 0.05f || bus.lowDepth > 0.05f) && bus.members.any { it in bassStrips }) ||
+        // L33 KICK-CORRIGE-3: a new project's automatic duck (Project.withNewKick: 0.3 / 1.0 / 0.7), left untouched,
+        // is not the learner's sidechain.
+        val automatic = bus != null && abs(bus.depth - 0.3f) < 0.001f && abs(bus.lowDepth - 1f) < 0.001f && abs(bus.release - 0.7f) < 0.001f
+        predicates["sidechain"] = (p.mixer.sidechainKey >= 0 && bus != null && !automatic && (bus.depth > 0.05f || bus.lowDepth > 0.05f) && bus.members.any { it in bassStrips }) ||
             bassStrips.any { ch -> p.mixer.channels.getOrNull(ch)?.inserts?.any { it.effect == EffectType.PUMP && !it.bypass } == true }
 
         // The arrangement.
@@ -347,7 +353,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         movement(peaks)
 
         // The master.
-        val lufs = LoudnessTargets.lufs(p.mixer.target, p.style, p.mixVersion)
+        // T12-05: the one target the mix and the share read (a pro target, the course's style).
+        val lufs = LoudnessTargets.of(p, courseStyle)
         predicates["master"] = p.mixer.target != LoudnessTarget.OFF && p.mixer.masterDb <= 0.5f && p.mixer.master.any { it.effect != EffectType.NONE }
         fact(
             "master.headroom", if (p.mixer.target == LoudnessTarget.OFF && p.mixer.masterDb > 0f) GuideSeverity.WARN else GuideSeverity.INFO,
@@ -566,7 +573,7 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         )
         val ROLE_DETECTORS = setOf("has", "fx", "colour", "changed", "layered", "peaks", "start", "start_changed")
 
-        fun of(project: Project): GuideFacts = GuideFacts(project, GuideSong(project)).also { it.build() }
+        fun of(project: Project, courseStyle: String? = null): GuideFacts = GuideFacts(project, GuideSong(project), courseStyle).also { it.build() }
 
         /** [i] cuts the lows: a high-pass filter, or the parametric EQ's low cut. */
         fun isLowCut(i: Insert): Boolean =

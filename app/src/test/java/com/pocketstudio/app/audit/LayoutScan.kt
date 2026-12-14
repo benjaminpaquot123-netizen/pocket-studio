@@ -41,6 +41,11 @@ object LayoutScan {
     /** Everything wrong on the screen [rule] shows now ([image]: the root's pixels, for the contrast). */
     fun scan(rule: ComposeTestRule, density: Float, checks: Set<Kind> = Kind.entries.toSet()): List<Finding> {
         rule.waitForIdle()
+        // REV-238: outside NATIVE Robolectric lays out no real letters (nothing ends in « … »): « nothing cut » there is a lie.
+        if (Kind.CUT in checks) {
+            val mode = org.robolectric.config.ConfigurationRegistry.get(org.robolectric.annotation.GraphicsMode.Mode::class.java)
+            check(mode == org.robolectric.annotation.GraphicsMode.Mode.NATIVE) { "LayoutScan CUT needs @GraphicsMode(NATIVE), not $mode" }
+        }
         val all = rule.onAllNodes(ANY, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
         val out = mutableListOf<Finding>()
         val allTexts = all.mapNotNull { n -> textOf(n)?.let { Txt(n, it, layout(n)) } }
@@ -159,10 +164,27 @@ object LayoutScan {
     private fun textOf(n: SemanticsNode): String? =
         n.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }?.takeIf { it.isNotBlank() }
 
+    /** A text's layout as the screen shows it: [kept] laid out again at the node's own [width] x [height] px. */
+    internal fun atRealSize(kept: TextLayoutResult, width: Int, height: Int): TextLayoutResult {
+        // Stale only when measured narrower than the box or with no width at all (an intrinsic pass). A layout measured
+        // wider is the text drawn past a box that shrank under it, judged by its parent's edge; the height stays free,
+        // so a text drawn past its box's bottom is not read as « … » too.
+        val c = kept.layoutInput.constraints
+        val stale = !c.hasBoundedWidth || c.maxWidth < width
+        if (!stale || width <= 0 || height <= 0) return kept
+        val input = kept.layoutInput
+        return androidx.compose.ui.text.TextMeasurer(input.fontFamilyResolver, input.density, input.layoutDirection).measure(
+            input.text, input.style, input.overflow, input.softWrap, input.maxLines, input.placeholders,
+            androidx.compose.ui.unit.Constraints(maxWidth = width),
+        )
+    }
+
     private fun layout(n: SemanticsNode): TextLayoutResult? {
         val get = n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action ?: return null
         val list = mutableListOf<TextLayoutResult>()
-        return if (get(list)) list.firstOrNull() else null
+        val kept = (if (get(list)) list.firstOrNull() else null) ?: return null
+        // REV-238: the last layout kept can be an intrinsic measure's (« Avancé » 6 px wide): judged at the node's size.
+        return atRealSize(kept, n.size.width, n.size.height)
     }
 
     fun tagOf(n: SemanticsNode): String =
@@ -273,29 +295,41 @@ object LayoutScan {
 
     private fun cut(t: Txt, density: Float): Finding? {
         if (hidden(t.node)) return null
+        // REV-237: a text ellipsized and also cut by a parent says both (the « … » alone hid the cut).
+        val why = listOfNotNull(cutInside(t, density), cutByParent(t, density))
+        return if (why.isEmpty()) null else Finding(Kind.CUT, t.text, why.joinToString(" + "))
+    }
+
+    /** What is wrong in the text's own box (« … », a split word, lines too wide, cut or dropped), or null. */
+    private fun cutInside(t: Txt, density: Float): String? {
         val l = t.layout
         if (l != null) {
             val ellipsized = (0 until l.lineCount).any { l.isLineEllipsized(it) }
-            if (ellipsized) return Finding(Kind.CUT, t.text, "ellipsized (« … »)")
+            if (ellipsized) return "ellipsized (« … »)"
             // A word split over two lines (« Monté/e »), as FitText's own rule reads it.
             val full = l.layoutInput.text.text
             if (l.lineCount > 1 && !com.pocketstudio.ui.WholeWordsAutoSize.fits(l, full) && !l.didOverflowHeight) {
-                return Finding(Kind.CUT, t.text, "a word split over two lines")
+                return "a word split over two lines"
             }
             // (didOverflowWidth compares with the width the paragraph was laid out in, not the words: the lines themselves.)
             val widest = (0 until l.lineCount).maxOfOrNull { l.getLineRight(it) - l.getLineLeft(it) } ?: 0f
-            // (In a row that scrolls sideways a text has all the width it wants: not judged there.)
-            if (widest > l.size.width + 1f && scrollAxes(t.node) and 1 == 0) return Finding(Kind.CUT, t.text, "wider than its box (by %.1f dp)".format((widest - l.size.width) / density))
+            // (Judged in a row that scrolls sideways too, REV-237: the layout is the one at the node's real width.)
+            if (widest > l.size.width + 1f) return "wider than its box (by %.1f dp)".format((widest - l.size.width) / density)
             // Lines taller than the box by more than a quarter of a line: letters cut (less is the font's
             // own room above and below the letters, which a tight box may clip unseen).
             val last = l.lineCount - 1
             if (l.lineCount > 0 && l.getLineBottom(last) - l.size.height > 0.25f * (l.getLineBottom(last) - l.getLineTop(last))) {
-                return Finding(Kind.CUT, t.text, "lines cut (taller than its box)")
+                return "lines cut (taller than its box)"
             }
             if (l.didOverflowHeight && l.lineCount > 0 && l.getLineEnd(l.lineCount - 1, visibleEnd = true) < l.layoutInput.text.length) {
-                return Finding(Kind.CUT, t.text, "lines dropped (more lines than room)")
+                return "lines dropped (more lines than room)"
             }
         }
+        return null
+    }
+
+    /** Letters drawn past a clipping parent (not just scrolled out of a scroller's window), or null. */
+    private fun cutByParent(t: Txt, density: Float): String? {
         // Drawn past a clipping parent: the shown part of the letters is smaller than the letters.
         val ink = ink(t)
         if (ink.isEmpty) return null
@@ -307,14 +341,16 @@ object LayoutScan {
         // that scrolls sideways inside a page that scrolls down, was never judged). Across, a row that scrolls
         // sideways is still not judged (a text there has all the width it wants; a right-to-left chip's line
         // misread as wider than its box, tablet8 ar rhythm).
-        fun scrolledAway(past: (Rect) -> Boolean) = scrollWindows(t.node, 2).any(past)
-        val cutX = axes and 1 == 0 && (ink.left < shown.left - tol || ink.right > shown.right + tol)
-        val cutY = (ink.top < shown.top - tol && !scrolledAway { ink.top < it.top - tol }) ||
-            (ink.bottom > shown.bottom + tol && !scrolledAway { ink.bottom > it.bottom + tol })
+        // (REV-237: across is judged in a row that scrolls sideways too, past the row's own window excused.)
+        fun scrolledAway(axis: Int, past: (Rect) -> Boolean) = scrollWindows(t.node, axis).any(past)
+        val cutX = (ink.left < shown.left - tol && !scrolledAway(1) { ink.left < it.left - tol }) ||
+            (ink.right > shown.right + tol && !scrolledAway(1) { ink.right > it.right + tol })
+        val cutY = (ink.top < shown.top - tol && !scrolledAway(2) { ink.top < it.top - tol }) ||
+            (ink.bottom > shown.bottom + tol && !scrolledAway(2) { ink.bottom > it.bottom + tol })
         if (shown.isEmpty && axes != 0) return null
         if (cutX || cutY) {
-            return Finding(Kind.CUT, t.text, "drawn past its parent's edge (%s, %.0f dp shown of %.0f)".format(
-                if (cutX) "across" else if (ink.bottom > shown.bottom + tol) "down" else "up", (if (cutX) shown.width else shown.height) / density, (if (cutX) ink.width else ink.height) / density))
+            return "drawn past its parent's edge (%s, %.0f dp shown of %.0f)".format(
+                if (cutX) "across" else if (ink.bottom > shown.bottom + tol) "down" else "up", (if (cutX) shown.width else shown.height) / density, (if (cutX) ink.width else ink.height) / density)
         }
         return null
     }

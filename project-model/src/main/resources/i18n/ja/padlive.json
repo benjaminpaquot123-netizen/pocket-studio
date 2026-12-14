@@ -48,7 +48,6 @@
   "Ça finit à la mesure…": "小節頭で終わります…",
   "Ta prise : 1 mesure": "テイク: 1小節",
   "Ta prise : %d mesures": "テイク: %d 小節",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "どこに置く？ プロジェクトのテンポでループします。",
   "Sur le pad vide %s": "空きパッド %s に",
   "Aucun pad vide": "空きパッドなし",
   "Dans une brique du Live": "Live のブロックに",
@@ -72,6 +71,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "このページには「ヒット」パッドが必要です：パックか別のページを選んでね。",
   "Écoute le rythme, puis refais-le sur les pads.": "リズムを聴いて、パッドでまねしてね。",
   "Écoute bien… regarde les pads qui s'allument.": "よく聴いて…光るパッドを見てね。",
+  "Les pads du défi arrivent…": "チャレンジのパッドを準備中…",
   "À toi ! Joue-le sur les pads.": "きみの番！パッドでたたいてね。",
   "À toi ! %1$d sur %2$d": "きみの番！%2$d 回中 %1$d 回",
   "À moi !": "ぼくの番！",
@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "完成（ファイル：%d）。ミュージック › BenStudio にもコピーがあります。",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "完成（ファイル：%d）。送るアプリを選んでね。",
   "Partager les pistes": "トラックを共有",
-  "À taper : %s": "たたくパッド：%s"
+  "À taper : %s": "たたくパッド：%s",
+  "À revoir : %s": "見直し：%s",
+  "coup %1$d (%2$s)": "%1$d打目（%2$s）",
+  "à taper maintenant": "今たたく",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶はプロジェクトの音楽と点灯中のパッドを再生します。パッドをタッチすると始まります。",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶：プロジェクトの音楽と点灯中のパッドをリズムに合わせて再生します。■ですべて停止します。"
 }

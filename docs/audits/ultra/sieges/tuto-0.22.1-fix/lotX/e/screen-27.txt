@@ -1,0 +1,67 @@
+Écran 27 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Batteria 16 pad » [sélectionné] @ 93,204
+onglet « Voce Microfono » @ 275,204
+onglet « Remix Separa » @ 446,204
+bouton «  Traccia » + [coupé] @ 560,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton « ? » @ 159,327
+texte « ◀ » @ 227,328
+bouton « 1 » @ 308,327
+bouton « 2 » [sélectionné] @ 389,327
+texte « ▶ » [désactivé] @ 470,328
+texte « Battuta » @ 89,327
+bouton « Segui » @ 105,408
+texte « Battuta 2/2 » @ 126,480
+texte « Kick · Ancora 1 casella tratteggiata qui » @ 312,539
+bouton « 1 » [état « colpo, forza 100 % »] @ 73,637
+bouton [état « vuoto »] @ 141,637
+bouton [état « vuoto »] @ 208,636
+bouton [état « vuoto »] @ 275,636
+bouton « 2 » [état « colpo, forza 100 % »] @ 342,636
+bouton [état « vuoto »] @ 409,636
+bouton [état « vuoto »] @ 476,636
+bouton [état « vuoto »] @ 543,636
+bouton « 3 » [état « colpo, forza 100 % »] @ 73,721
+bouton [état « vuoto »] @ 141,721
+bouton [état « vuoto »] @ 208,720
+bouton [état « vuoto »] @ 275,720
+bouton « 4 » [état « colpo, forza 100 % »] @ 342,720
+bouton [état « vuoto »] @ 409,720
+bouton [état « vuota, tratteggiata: toccala »] @ 476,720
+bouton [état « vuoto »] @ 543,720
+bouton « Colpi » [sélectionné] @ 101,808
+bouton « Rullate » @ 238,808
+bouton « Pan » @ 365,808
+bouton « Pitch » @ 481,808
+bouton « Velocity » [coupé] @ 560,808
+texte « tutto » [coupé] @ 172,878
+texte « 1/2 » [coupé] @ 256,878
+texte « 1/4 » [coupé] @ 331,878
+texte « Riempi » [coupé] @ 83,884
+texte « La cassa: il tamburo grande Capitolo 2/17 · Passo 2/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: metti 4 colpi per battuta su 2 battute, più il colpo piano dello step 15 della battuta 2: il “jack” di Chicago. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

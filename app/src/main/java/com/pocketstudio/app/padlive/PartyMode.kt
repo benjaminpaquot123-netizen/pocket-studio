@@ -142,7 +142,8 @@ fun PartyScreen(
             readNow?.let { levels.update(it) }
         }
         androidx.compose.runtime.withFrameNanos(tick)
-        while (true) androidx.compose.animation.core.withInfiniteAnimationFrameNanos(tick)
+        // Tour 10, ANIM-3: then on the shared grid of what moves, never at every vsync.
+        com.pocketstudio.app.session.padClockLoop(tick)
     }
     val page = ui.page
     val first = PadLive.pad(page, 0)
@@ -202,6 +203,19 @@ fun PartyScreen(
                         }
                     }
                 }
+            }
+            // LP-42 (F45-B): with the big pads too, cut everything and hold an effect (the same buttons
+            // as Pad Live's, so the same hands find them); the pads keep the rest of the screen.
+            // Each button writes its word and what it does (« Écho · en sortie »): no « ? » needed (Help.kt, lot coquille4).
+            Row(
+                Modifier.fillMaxWidth()
+                    .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("padlive_party_stop_all", "padlive_fx_party_echo", "padlive_fx_party_brake", "padlive_fx_party_stutter")) }
+                    .testTag("padlive_party_tools"),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                StopAllButton(actions.stopAll, tag = "padlive_party_stop_all")
+                HeldEffect(tr("Écho"), tr("en sortie"), "party_echo", Modifier.weight(1f), hold = actions.echo)
+                HeldEffect(tr("Chute"), tr("freinage"), "party_brake", Modifier.weight(1f), hold = actions.brake)
+                HeldEffect(tr("Bégaie"), HeldFx.divisionWords(ui.chop), "party_stutter", Modifier.weight(1f), hold = actions.stutter)
             }
         }
     }

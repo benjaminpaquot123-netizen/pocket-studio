@@ -8,6 +8,7 @@ import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.export.FlacEncoder
 import com.pocketstudio.app.library.PackStore
+import com.pocketstudio.app.oneMore
 import com.pocketstudio.app.ui.DoubleTouchGuard
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -97,7 +98,9 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         tap(centerOf("mode_card_simple"), "Simple")
         act("attends 2")
         // ⋮ › « Aide et premiers pas » › « Revoir le guide des premiers pas ».
-        act("touche 543 43")
+        // MISC-07: one ⋮ per screen; in Simple mode it is the thumb's bar's.
+        val more = compose.oneMore()
+        tap(centerOf(more), "the ⋮ ($more)")
         tap(centerOf("tool_Aide"), "Aide et premiers pas")
         tap(reach("help_guide"), "Revoir le guide des premiers pas")
         assertNotNull("no welcome guide", centerOfText("Bienvenue dans BenStudio"))
@@ -127,9 +130,35 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         assertEquals(3, before.size)
         if (centerOf("part_menu_1") == null) tap(centerOf("tab_simple_Morceau"), "the Mon morceau tab")
         tap(reach("part_menu_1"), "⋮ of part 2")
-        tap(centerOf("part_insert_1"), "Insérer après")
+        // The sheet scrolls: « Insérer après » is in its last row, below the screen's edge on a phone (C5, C6 made it longer).
+        tap(reach("part_insert_1", x = 300f), "Insérer après")
         tap(centerOf("pick_scene_2") ?: centerOf("tl_pick_2"), "C")
         assertEquals("nothing inserted", before.take(2) + 2 + before.drop(2), project()!!.song.map { it.scene })
+    }
+
+    /**
+     * The emulator's JourneyTest (Journey.openPartSheet, Structure › Parties › ⋮) on a piece of a folded part: a
+     * « Drop » then its « Drop 2 » show as one row (C4), the sheet of the second piece still opens.
+     */
+    @Test
+    fun theJourneyOpensTheSheetOfAPieceOfAFoldedPart() {
+        begin()
+        tap(centerOfText("Partir de zéro"), "Partir de zéro")
+        tap(centerOf("mode_card_pro"), "Pro")
+        act("attends 2")
+        val vm = rhythm()!!
+        vm.toggleHit(0, 0)
+        vm.newScene()
+        vm.toggleHit(0, 4)
+        vm.renameScene(0, "Drop")
+        vm.renameScene(1, "Drop 2")
+        while (project()!!.song.size < 2) vm.addSongPart(project()!!.song.size)
+        act("attends 1")
+        assertEquals(listOf(0, 1), project()!!.song.map { it.scene })
+        val j = com.pocketstudio.app.journey.Journey(compose)
+        j.tap("tab_Structure")
+        j.openPartSheet(1)
+        assertTrue("the sheet of part 2", j.exists("part_sheet"))
     }
 
     /**
@@ -223,8 +252,9 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
 
     /**
      * Audit ultra tour 0 (seat a: « Des sons du pack « Roland TR-909, Roland Juno-106 · Roland Juno-106 » n'ont pas pu
-     * être lus »): a part's pack sound is named « Basse 1 · Roland Juno-106 », and the pack was added again. Boom bap
-     * takes its bass from its own pack: each pack is named once.
+     * être lus »): a part's pack sound is named « Basse 1 · Roland Juno-106 », and the pack was added again: each pack
+     * is named once. Since the November sound choices (recipe sources moved to the sel_* selection packs), boom bap no
+     * longer takes its bass from its own pack, so the message cites the drum sounds it still reads there (Kick 1).
      */
     @Test
     fun aPackIsNamedOnceWhenItsSoundsCannotBeRead() {
@@ -238,7 +268,8 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         tap(reach("wizard_create_now"), "Créer tout de suite avec les choix conseillés")
         act("attends 3")
         val said = screenLines().joinToString("\n")
-        assertTrue(said, "pas pu être lu" in said && "Bass 1" in said)
+        assertTrue(said, "pas pu être lu" in said && "Kick 1" in said)
+        assertEquals(said, 1, said.split("« Boom bap »").size - 1)
         assertTrue(said, "Boom bap · Boom bap" !in said)
     }
 

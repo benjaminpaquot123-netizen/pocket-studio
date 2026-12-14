@@ -43,6 +43,7 @@ class AddTrackKindTest {
         vm.renameProject("Acid house")
         val acidHouse = StarterWizard.style("acid_house")!!
         val before = vm.project.value.tracks.size
+        val harmonyBefore = vm.project.value.harmony
         vm.addTrackOf(TrackKind.Melody, write = true)
         val p = vm.project.value
         assertEquals(before + 1, p.tracks.size)
@@ -50,9 +51,11 @@ class AddTrackKindTest {
         assertEquals("Mélodie", t.name)
         assertEquals(StarterWizard.PHRASE_STEPS, t.notes.steps)
         assertTrue(t.notes.notes.isNotEmpty())
-        // The style's key, its lead sound.
-        assertEquals(acidHouse.melody.root, p.harmony.root)
-        t.notes.notes.forEach { assertTrue(p.harmony.inScale(it.pitch)) }
+        // Written in the style's key, the song's scale left alone (DIALOG-101); its lead sound.
+        assertEquals(harmonyBefore, p.harmony)
+        val key = NewTracks.melody(p, acidHouse).second
+        assertEquals(acidHouse.melody.root, key.root)
+        t.notes.notes.forEach { assertTrue(key.inScale(it.pitch)) }
         // The style's sound, at the level of its part (phase 30: GAIN lowered for a lead).
         assertEquals(NewTracks.sound(TrackKind.Melody, acidHouse).synth.sanitized().withGainOf(t.synth), t.synth)
         vm.undo()

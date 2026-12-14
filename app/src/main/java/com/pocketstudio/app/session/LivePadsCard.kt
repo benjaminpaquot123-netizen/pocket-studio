@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import com.pocketstudio.ui.aspectRatioAtMost
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -235,15 +236,29 @@ private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, Stri
             Icon(Icons.Filled.LibraryMusic, contentDescription = null)
             Text("  " + tr("Bibliothèque de sons"))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = actions.generate, modifier = Modifier.weight(1f).testTag("live_generate")) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = null)
-                Text(" " + tr("Générer"))
+        // Tour 10, G-4 (« Génére / r », « De / l'appar / eil » at a large font): side by side while both words stand on
+        // one line in half the width, else one under the other, as wide as the card.
+        androidx.compose.foundation.layout.BoxWithConstraints {
+            val generate = " " + tr("Générer")
+            val device = " " + tr("De l'appareil")
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val style = MaterialTheme.typography.labelLarge
+            val room = with(androidx.compose.ui.platform.LocalDensity.current) { ((maxWidth - 8.dp) / 2 - EDITOR_PADDING * 2 - EDITOR_ICON).toPx() }
+            val side = listOf(generate, device).all { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= room }
+            val gen = @Composable { m: Modifier ->
+                OutlinedButton(onClick = actions.generate, contentPadding = EDITOR_BUTTON, modifier = m.testTag("live_generate")) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, Modifier.size(EDITOR_ICON))
+                    com.pocketstudio.ui.WholeWordsText(generate, maxLines = 1)
+                }
             }
-            OutlinedButton(onClick = { actions.import(pad) }, modifier = Modifier.weight(1f).testTag("live_import")) {
-                Icon(Icons.Filled.FileOpen, contentDescription = null)
-                Text(" " + tr("De l'appareil"))
+            val imp = @Composable { m: Modifier ->
+                OutlinedButton(onClick = { actions.import(pad) }, contentPadding = EDITOR_BUTTON, modifier = m.testTag("live_import")) {
+                    Icon(Icons.Filled.FileOpen, contentDescription = null, Modifier.size(EDITOR_ICON))
+                    com.pocketstudio.ui.WholeWordsText(device, maxLines = 1)
+                }
             }
+            if (side) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { gen(Modifier.weight(1f)); imp(Modifier.weight(1f)) }
+            else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { gen(Modifier.fillMaxWidth()); imp(Modifier.fillMaxWidth()) }
         }
         Text(tr("« Générer » fabrique une boucle à partir d'une phrase (Sons › Voix › Générer), puis la pose sur un pad live libre."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
@@ -285,3 +300,7 @@ private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, Stri
         }
     }
 }
+
+private val EDITOR_PADDING = 12.dp
+private val EDITOR_ICON = 18.dp
+private val EDITOR_BUTTON = androidx.compose.foundation.layout.PaddingValues(horizontal = EDITOR_PADDING, vertical = 8.dp)

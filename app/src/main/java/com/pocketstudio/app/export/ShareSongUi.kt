@@ -53,11 +53,11 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
     }
     LaunchedEffect(rhythmVm, lifecycle) {
         shareWhileShown(lifecycle, rhythmVm.shareRequests) { files ->
-            // The song is exported and the share sheet is open: the last step of the card is done
-            // (not before: a cancelled export, or a sheet that could not open, leaves it to do).
-            if (WavExporter.share(context, files, tr("Partager mon morceau"))) {
-                // G5: the Guide's « Prêt à partager ? » is decided (« C'est partagé »).
-                rhythmVm.guide.markDone("share.ready", "keep")
+            com.pocketstudio.app.report.AppLog.add("Partage : ${files.size} fichier(s) reçus par la fenêtre de partage")
+            // The song is exported: Android's share sheet opens (the Guide's card is ticked once an app is picked, below).
+            val opened = WavExporter.share(context, files, tr("Partager mon morceau"))
+            if (!opened) com.pocketstudio.app.report.AppLog.add("Partage : le menu de partage d'Android n'a pas pu s'ouvrir")
+            if (opened) {
                 // Remix testers (Mehdi): the share ended with no word from the app; the file is said ready, and where its copy is,
                 // and (audit ultra round 1) its loudness, peak, format, length and target, seen when the share menu closes.
                 val now = rhythmVm.export.value
@@ -66,6 +66,12 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
                 returned = false
             }
         }
+    }
+    // G5, SHARE-1: the Guide's « Prêt à partager ? » is decided (« C'est partagé ») only once an app was picked in the
+    // share menu this window opened; a menu closed with no app picked (cancelled) leaves it open.
+    LaunchedEffect(picked, names) {
+        // The flow itself, not the collected state: that can still hold an earlier share's pick for one frame.
+        if (picked && ShareSent.picked.value && names.isNotEmpty()) rhythmVm.guide.markDone("share.ready", "keep")
     }
     // Chantier 1 (G2, recette tel-03: « bloqué » after the share): « C'est prêt » leads to the file's place.
     var files by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
@@ -95,7 +101,7 @@ internal fun ShareBilanDialog(lines: List<String>, dismiss: () -> Unit, seeFiles
                 }
             }
         },
-        confirmButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("share_bilan_ok")) { Text("OK") } },
+        confirmButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("share_bilan_ok")) { Text(tr("OK")) } },
         dismissButton = seeFiles?.let { see -> { TextButton(onClick = see, modifier = Modifier.testTag("share_bilan_files")) { Text(tr("Voir mes fichiers")) } } },
     )
 }
@@ -104,7 +110,9 @@ internal fun ShareBilanDialog(lines: List<String>, dismiss: () -> Unit, seeFiles
  * What « C'est prêt » says under the file: the report in numbers (audit ultra round 1, n° 15), or in everyday
  * words in the Mode simple (audit ultra round 3, n° 14: LUFS, dBTP, kHz and kb/s were shown there).
  */
-internal fun shareReportLines(export: ExportUi, simple: Boolean): List<String> {
+internal fun shareReportLines(export: ExportUi, simple: Boolean): List<String> = reportLines(export, simple).map(::shareSigned)
+
+private fun reportLines(export: ExportUi, simple: Boolean): List<String> {
     if (!simple) return export.bilan?.lines().orEmpty()
     // Audit ultra round 5 (F a #11, A a #43): the level once, against the target when there is one (as Mix's card),
     // never also « très fort » for a file at its loud target.
@@ -119,8 +127,8 @@ internal fun shareReportLines(export: ExportUi, simple: Boolean): List<String> {
 /** « C'est prêt » once the song is made and its share menu open: its file, and its copy in Musique when there is one. */
 internal fun shareReadyText(files: List<java.io.File>, savedInMusic: Boolean): String {
     val name = files.joinToString(", ") { it.name }
-    return if (savedInMusic) tr("C'est prêt : %s, une copie est aussi dans Musique › BenStudio.", name)
-    else tr("C'est prêt : %s. Choisis l'appli pour l'envoyer.", name)
+    return if (savedInMusic) tr("%s, une copie est aussi dans Musique › BenStudio.", name)
+    else tr("%s. Choisis l'appli pour l'envoyer.", name)
 }
 
 /**
@@ -179,9 +187,15 @@ fun ShareProgressDialog(export: ExportUi, cancel: () -> Unit, dismiss: () -> Uni
             }
         },
         confirmButton = {
-            if (export.running) TextButton(onClick = cancel, modifier = Modifier.testTag("share_cancel")) { Text(tr("Annuler")) }
+            // Tour 9, F124: « Annuler » kept the window's own primary, read very pale on the dark by a seat (zh, 130 %):
+            // its colour and outline are said here, as the sheets' « Fermer ».
+            if (export.running) androidx.compose.material3.OutlinedButton(
+                onClick = cancel,
+                border = androidx.compose.foundation.BorderStroke(1.dp, Neon.TextSecondary.copy(alpha = 0.7f)),
+                modifier = Modifier.testTag("share_cancel"),
+            ) { Text(tr("Annuler"), color = Neon.TextPrimary) }
             else
- TextButton(onClick = dismiss, modifier = Modifier.testTag("share_dismiss")) { Text("OK") }
+ TextButton(onClick = dismiss, modifier = Modifier.testTag("share_dismiss")) { Text(tr("OK")) }
         },
     )
 }

@@ -48,7 +48,6 @@
   "Ça finit à la mesure…": "Stopt op de maat…",
   "Ta prise : 1 mesure": "Je opname: 1 maat",
   "Ta prise : %d mesures": "Je opname: %d maten",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "Waar moet hij heen? Hij loopt in het tempo van het project.",
   "Sur le pad vide %s": "Op lege pad %s",
   "Aucun pad vide": "Geen lege pad",
   "Dans une brique du Live": "In een Live-blok",
@@ -72,6 +71,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "Deze pagina heeft ‘slag’-pads nodig: kies een pack of een andere pagina.",
   "Écoute le rythme, puis refais-le sur les pads.": "Luister naar het ritme en speel het dan na op de pads.",
   "Écoute bien… regarde les pads qui s'allument.": "Luister goed… kijk welke pads oplichten.",
+  "Les pads du défi arrivent…": "De pads van de uitdaging komen eraan…",
   "À toi ! Joue-le sur les pads.": "Jij bent! Speel het op de pads.",
   "À toi ! %1$d sur %2$d": "Jij bent! %1$d van %2$d",
   "À moi !": "Ik ben!",
@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Klaar (bestanden: %d). Er staat ook een kopie in Muziek › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Klaar (bestanden: %d). Kies de app om ze te versturen.",
   "Partager les pistes": "Sporen delen",
-  "À taper : %s": "Tik op: %s"
+  "À taper : %s": "Tik op: %s",
+  "À revoir : %s": "Nog eens: %s",
+  "coup %1$d (%2$s)": "tik %1$d (%2$s)",
+  "à taper maintenant": "nu tikken",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ speelt de muziek van het project en de verlichte pads. Tik op een pad om hem te starten.",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: start de muziek van het project en de verlichte pads, in de maat. ■ stopt alles."
 }

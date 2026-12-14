@@ -327,10 +327,10 @@ class CutSpanJourneyTest {
         router.stop()
 
         // « Fin ici » the same: its last seconds are heard.
-        m.cursor = m.span!!.end - beat
+        m.cursor = m.span!!.end + beat
         compose.onNodeWithTag("cut_end").performClick()
         compose.waitForIdle()
-        assertEquals("« Fin » on the line", first.end - beat, m.span!!.end)
+        assertEquals("« Fin » on the line", first.end + beat, m.span!!.end)
         assertEquals("heard up to the new « Fin »", m.span!!.end, router.state.value.playing?.endFrame)
     }
 }

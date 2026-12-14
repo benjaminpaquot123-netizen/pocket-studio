@@ -93,7 +93,7 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
         SeparationService.downloadGenerationModel(getApplication())
     }
 
-    fun cancelDownload() = SeparationService.cancel(getApplication())
+    fun cancelDownload() = SeparationService.cancelGenerationDownload(getApplication())
 
     fun removeModel() {
         if (GenerationJob.generating.get()) return
@@ -191,19 +191,51 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
         GenerationModel.file(app, GenerationModel.SPECS.first { it.fileName == "tokenizer.json" }).readText(),
     ).also { tokenizer = it }
 
-    private val player = com.pocketstudio.app.audio.PcmPlayer { _playing.value = false }
+    private val player = com.pocketstudio.app.audio.PcmPlayer {
+        _playing.value = false
+        releaseFocus()
+    }
+
+    // REV-30: the preview takes the audio focus (another app's music ducks or pauses) and gives it back.
+    private val audio = app.getSystemService(android.media.AudioManager::class.java)
+    private val focus: android.media.AudioFocusRequest =
+        android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(
+                android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build(),
+            )
+            .setOnAudioFocusChangeListener { change ->
+                if (change == android.media.AudioManager.AUDIOFOCUS_LOSS || change == android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stopPreview()
+            }
+            .build()
+    private var focusHeld = false
+
+    private fun releaseFocus() {
+        if (!focusHeld) return
+        focusHeld = false
+        audio?.abandonAudioFocusRequest(focus)
+    }
 
     /** Plays the result on its own, outside the project (Android's player, not the engine). */
     fun play() {
         val r = _result.value ?: return
+        // The previous sound stops first (its focus given back), then the focus is asked for this one.
+        player.stop()
+        focusHeld = audio?.requestAudioFocus(focus) == android.media.AudioManager.AUDIOFOCUS_REQUEST_GRANTED
         if (!player.play(r.pcm)) {
+            releaseFocus()
             _state.value = GenerateState.Failed(tr("L'écoute n'a pas pu démarrer : pose le son et écoute-le dans le projet."))
             return
         }
         _playing.value = true
     }
 
-    fun stopPreview() = player.stop()
+    fun stopPreview() {
+        player.stop()
+        releaseFocus()
+    }
 
     override fun onCleared() {
         cancelled.set(true)

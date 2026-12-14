@@ -12,11 +12,14 @@ t="$(mktemp -d)"
 trap 'rm -rf "$t"' EXIT
 cd "$t" || exit 2
 git init -q -b fx-int .
+# An Android SDK on the disk for the toy (G15): an empty folder with platforms/, outside the toy's repository.
+mkdir -p "$t/sdk/platforms"
+export ANDROID_HOME="$t/sdk" ANDROID_SDK_ROOT=""
 git config user.name essai
 git config user.email essai@localhost
 mkdir -p scripts/bench docs/audits/ultra/rejeux/r1
 cp "$src"/scripts/bench/pre-vol.sh "$src"/scripts/bench/relecture-verdict.py "$src"/scripts/bench/fusion-equipes.sh scripts/bench/
-for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
+for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
 # The batch of merges in this little repository: 1 (a rule « from_paquet 2 » waits).
 printf '# Paquet de fusions en cours\npaquet: 1\n' > scripts/bench/portail-paquet.txt
 echo oracle > docs/audits/ultra/rejeux/r1/oracle.txt
@@ -175,6 +178,40 @@ sed -i 's/\["git", "-C", d, "commit"/["git", "-C", d, "-c", "user.name=t", "-c",
 git commit -q -am "the test brings its own identity"
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
 if [ "$rc" -eq 0 ]; then echo "vert  --ci: ready once the test brings its identity"; else reds=$((reds + 1)); echo "ROUGE --ci fixed: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+# Tour 10 B1: the real scripts/bench/ci-etat.sh (its « ci_build<TAB>état » line) read by --ci. A stub gh answers for
+# GitHub: this commit's CI ran and a job is red. Before the fix --ci read « ci_build » + a space and never saw it.
+cur="$(git symbolic-ref --short HEAD)" && git checkout -q -b essai-ci-etat
+cp "$src/scripts/bench/ci-etat.sh" scripts/bench/ && git add scripts/bench/ci-etat.sh && git commit -q -m "the CI's state"
+git remote add origin https://github.com/essai/essai.git
+stub="$(mktemp -d)" && cat > "$stub/gh" <<'GH'
+#!/usr/bin/env bash
+case "$2" in
+  *"/runs?head_sha="*) printf '1\tCI\tcompleted\tfailure\n' ;;
+  */jobs) printf 'Build, unit tests, screenshots\tcompleted\tfailure\nEmulator smoke test\tcompleted\tsuccess\n' ;;
+esac
+GH
+chmod +x "$stub/gh"
+out="$(PATH="$stub:$PATH" scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
+if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "la CI de ce commit est déjà rouge"; then echo "vert  --ci: the CI's state from ci-etat.sh is read (red said)"; else reds=$((reds + 1)); echo "ROUGE --ci CI state: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+# Tour 10 B2: ci-etat.sh itself. A skipped job (« Packs », the publication) is no red; a gh and a public API that both
+# fail give « inconnu » (said by --ci), never a silent state.
+cietat() { # <runs line> <jobs lines>: ci-etat.sh's two state lines, with a gh that answers them
+  printf '#!/usr/bin/env bash\ncase "$2" in *"/runs?head_sha="*) printf "%s" ;; */jobs) printf "%s" ;; esac\n' "$1" "$2" > "$stub/gh"
+  PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': '
+}
+got="$(cietat '1\\tCI\\tcompleted\\tsuccess\\n' 'Build, unit tests, screenshots\\tcompleted\\tsuccess\\nPacks\\tcompleted\\tskipped\\nEmulator smoke test\\tcompleted\\tsuccess\\n')"
+if [ "$got" = "ci_build:vert ci_emulateur:vert " ]; then echo "vert  ci-etat: a skipped job is no red"; else reds=$((reds + 1)); echo "ROUGE ci-etat skipped job: $got"; fi
+got="$(cietat '1\\tCI\\tcompleted\\tsuccess\\n' 'Build, unit tests, screenshots\\tcompleted\\tsuccess\\nEmulator smoke test\\tcompleted\\tskipped\\n')"
+if [ "$got" = "ci_build:vert ci_emulateur:sauté " ]; then echo "vert  ci-etat: a skipped emulator is said skipped"; else reds=$((reds + 1)); echo "ROUGE ci-etat skipped emulator: $got"; fi
+printf '#!/usr/bin/env bash\nexit 4\n' > "$stub/gh" && printf '#!/usr/bin/env bash\nexit 7\n' > "$stub/curl" && chmod +x "$stub/curl"
+got="$(PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': ')"
+if [ "$got" = "ci_build:inconnu ci_emulateur:inconnu " ]; then echo "vert  ci-etat: gh and the public API down give « inconnu »"; else reds=$((reds + 1)); echo "ROUGE ci-etat gh down: $got"; fi
+out="$(PATH="$stub:$PATH" scripts/bench/pre-vol.sh --ci 2>&1)"
+if printf '%s\n' "$out" | grep -q "état de la CI inconnu"; then echo "vert  --ci: an unknown CI state is said"; else reds=$((reds + 1)); echo "ROUGE --ci unknown CI state not said"; fi
+printf '#!/usr/bin/env bash\ncase "$2" in *"/runs?head_sha="*) printf "1\\tCI\\tcompleted\\tsuccess\\n" ;; *) exit 4 ;; esac\n' > "$stub/gh"
+got="$(PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': ')"
+if [ "$got" = "ci_build:inconnu ci_emulateur:inconnu " ]; then echo "vert  ci-etat: a run whose jobs cannot be read is « inconnu »"; else reds=$((reds + 1)); echo "ROUGE ci-etat jobs unread: $got"; fi
+git checkout -q "$cur" && git branch -q -D essai-ci-etat && git remote remove origin && rm -rf "$stub"
 echo more >> README.md
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
 if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "la CI ne les verra pas"; then echo "vert  --ci: uncommitted changes are said"; else reds=$((reds + 1)); echo "ROUGE --ci dirty: exit $rc"; fi
@@ -482,6 +519,69 @@ STUB
 else
   reds=$((reds + 1)); echo "ROUGE scripts/bench/reparations.py is missing (the repairs register's rule)"
 fi
+
+# --- PLAN-TOUR-10 § 9.2, the pre-flight's guard rails (lot L7) ---------------------------------------------------------
+# G3 (two open lots on one file), G4 (a file outside the report's « fichiers: » line), G11 (engine/ without
+# « mesure avant: »), G15 (no Android SDK): rules « from_paquet 10 », and G4 and G11 only for lots whose base already
+# holds the rule (branches in flight are spared). G6 (audio, big files, secrets): refused at once.
+batch 10
+lot10() { # <zone> <report's extra lines> <file> …: a lot of batch 10, its files, its report and its review
+  local zone="$1" extra="$2" f
+  shift 2
+  git checkout -q -b "eq/tour-9-$zone" fx-int
+  for f in "$@"; do mkdir -p "$(dirname "$f")"; echo "$zone" >> "$f"; git add "$f"; done
+  git commit -q -m "work of $zone"
+  rapport "$zone" "$(printf '# Rapport\n\ntests: FooTest\n\n- chemin: Accueil | test: FooTest#works\n%s' "$extra")"
+  review "$zone"
+}
+# G3: a second lot on src/g3/commun.txt is refused, with both lots named; a lot stacked on another is not.
+lot10 g3a "fichiers: src/g3/" src/g3/commun.txt src/g3/a.txt
+lot10 g3b "fichiers: src/g3/" src/g3/commun.txt
+expect "G3: two open lots on one file: refused" 1 "deux lots ouverts touchent « src/g3/commun.txt » : eq/tour-9-g3a et eq/tour-9-g3b" non tour-9 g3b
+git checkout -q -b eq/tour-9-g3c eq/tour-9-g3a && echo c > src/g3/c.txt && git add src/g3/c.txt && git commit -q -m "stacked on g3a" && git checkout -q fx-int
+rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --branche eq/tour-9-g3c 2>&1)" || rc=$?
+[ "$rc" -eq 0 ] && echo "vert  G3: a lot stacked on another does not bring that one's files" || { reds=$((reds + 1)); echo "ROUGE G3: stacked lot: exit $rc: $out"; }
+rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --libres src/g3/a.txt 2>&1)" || rc=$?
+[ "$rc" -eq 1 ] && printf '%s' "$out" | grep -q "« src/g3/a.txt » est déjà dans un lot ouvert (eq/tour-9-g3a)" && echo "vert  G3: the chief asks, the file is taken" || { reds=$((reds + 1)); echo "ROUGE G3: --libres taken: exit $rc: $out"; }
+rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --libres src/libre.txt 2>&1)" || rc=$?
+[ "$rc" -eq 0 ] && echo "vert  G3: the chief asks, the file is free" || { reds=$((reds + 1)); echo "ROUGE G3: --libres free: exit $rc: $out"; }
+git checkout -q fx-int && git branch -q -D eq/tour-9-g3b eq/tour-9-g3c
+# G4: a file outside the report's list, or no list at all.
+lot10 g4hors "fichiers: src/g4/a.txt" src/g4/a.txt src/g4/b.txt
+expect "G4: a file outside « fichiers: »: refused" 1 "hors de la liste « fichiers: » du rapport : src/g4/b.txt" non tour-9 g4hors
+lot10 g4sans "" src/g4sans/a.txt
+expect "G4: no « fichiers: » line: refused" 1 "pas de ligne « fichiers: »" non tour-9 g4sans
+# G6: a song, a file over 5 MB, a token: refused; a free kick of docs/sons/kicks-libres/ is on the white list.
+lot10 g6wav "fichiers: src/g6/" src/g6/chanson.WAV
+expect "G6: an audio file: refused" 1 "fichier audio hors liste blanche : src/g6/chanson.WAV" non tour-9 g6wav
+git checkout -q -b eq/tour-9-g6gros fx-int && mkdir -p src/g6gros && head -c 5300000 /dev/zero > src/g6gros/gros.bin && git add src/g6gros && git commit -q -m big \
+  && rapport g6gros "$(printf '# Rapport\n\ntests: FooTest\n\n- chemin: Accueil | test: FooTest#works\nfichiers: src/g6gros/')" && review g6gros
+expect "G6: a file over 5 MB: refused" 1 "plus de 5 Mo : src/g6gros/gros.bin" non tour-9 g6gros
+token="gh""p_$(printf 'a%.0s' $(seq 36))"
+lot10 g6secret "fichiers: src/g6s/" src/g6s/conf.txt
+git checkout -q eq/tour-9-g6secret && echo "token=$token" >> src/g6s/conf.txt && git commit -q -am "a token" && review g6secret
+expect "G6: a token: refused" 1 "motif de secret" non tour-9 g6secret
+lot10 g6mdp "fichiers: src/g6m/" src/g6m/conf.txt
+git checkout -q eq/tour-9-g6mdp && echo "SIGNING""_PASSWORD=motdepasse123" >> src/g6m/conf.txt && git commit -q -am "a password" && review g6mdp
+expect "G6: a password: refused" 1 "motif de secret" non tour-9 g6mdp
+# G11: engine/ without « mesure avant: ».
+lot10 g11 "fichiers: engine/" engine/src/x.cpp
+expect "G11: engine/ without « mesure avant: »: refused" 1 "mesure avant" non tour-9 g11
+# G15: no SDK on the disk.
+export ANDROID_HOME="$t/pas-de-sdk"
+lot10 g15 "fichiers: src/g15/" src/g15/a.txt
+expect "G15: no Android SDK: refused" 1 "SDK Android introuvable" non tour-9 g15
+export ANDROID_HOME="$t/sdk"
+# The right case: listed files (a folder, a file), a free kick, engine/ with its measure before, a variable, not a secret.
+lot10 g10ok "$(printf 'fichiers: src/ok/, engine/e.cpp docs/sons/kicks-libres/k.wav\nmesure avant: export 12 s sur la tête')" src/ok/a.txt engine/e.cpp docs/sons/kicks-libres/k.wav
+git checkout -q eq/tour-9-g10ok && echo 'SIGNING''_PASSWORD="$SIGNING_PASSWORD"' >> src/ok/a.txt && git commit -q -am "a variable" && review g10ok
+expect "G3 G4 G6 G11 G15: the right lot is ready" 0 "PRÊT" non tour-9 g10ok
+# Branches in flight: a lot whose base does not hold the rule yet (G4, G11) is only told. (Its base: an integration
+# whose pre-flight did not have the rule; the integration gets it back right after.)
+git checkout -q fx-int && sed -i 's/rule « lot-fichiers »/rule « avant »/' scripts/bench/pre-vol.sh && git commit -q -am "a pre-flight without the rule"
+git checkout -q -b eq/tour-9-g4vol && mkdir -p engine && echo v > engine/vol.cpp && git add engine/vol.cpp && git commit -q -m "in flight" && rapport g4vol && review g4vol
+git checkout -q fx-int && git checkout -q fx-int~1 -- scripts/bench/pre-vol.sh && git commit -q -m "the rule is back"
+expect "G4 G11: a branch in flight is only told" 0 "pas de ligne « fichiers: ».*branche en vol" non tour-9 g4vol
 
 echo
 if [ "$reds" -eq 0 ]; then echo "test_pre_vol : tout est vert"; else echo "test_pre_vol : $reds ROUGE(S)"; exit 1; fi

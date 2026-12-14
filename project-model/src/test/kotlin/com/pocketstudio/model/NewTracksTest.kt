@@ -54,12 +54,14 @@ class NewTracksTest {
         assertTrue(t.notes.notes.size >= 8)
         t.notes.notes.forEach { assertTrue("${it.pitch}", inKey.harmony.inScale(it.pitch)) }
         assertEquals(inKey.harmony, next.harmony)
-        // A song without a key (the assistant without a melody) gets the style's.
+        // A song without a key (the assistant without a melody): written in the style's, the
+        // song's scale left alone (DIALOG-101).
         val free = Project(name = "House")
         val written = NewTracks.add(free, TrackKind.Melody, house, write = true)!!
-        assertEquals(StarterWizard.progressionOf(house, house.melody.mood).first, written.harmony.scale)
-        assertEquals(house.melody.root, written.harmony.root)
-        added(free, written).notes.notes.forEach { assertTrue(written.harmony.inScale(it.pitch)) }
+        assertEquals(free.harmony, written.harmony)
+        val styleKey = NewTracks.melody(free, house).second
+        assertEquals(house.melody.root, styleKey.root)
+        added(free, written).notes.notes.forEach { assertTrue(styleKey.inScale(it.pitch)) }
         // A style that arpeggiates still gets a written riff (no arpeggiator), and so does no style.
         val arpStyle = StarterWizard.STYLES.first { it.melody.leadPattern.isBlank() }
         listOf(arpStyle, null).forEach { s ->

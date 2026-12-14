@@ -8,7 +8,6 @@
   "Pour sonner aussi fort, les crêtes sont tassées de %s dB (3 au plus : le son garde son punch).": "为了这么响，峰值被压了 %s dB（最多 3：声音保留冲击力）。",
   "Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.": "要在另一台设备上继续：一个包含所有声音的 .zip 文件，在那边的“我的项目 › 导入”中打开。",
   "Nom du morceau envoyé": "发送的歌曲名称",
-  "Le projet garde son nom « %s ».": "项目保留名称“%s”。",
   "%s (coupée)": "%s（已静音）",
   "Sans fichier : %s.": "没有文件：%s。",
   "Le morceau a changé depuis cet export : exporte à nouveau pour envoyer la nouvelle version.": "这次导出之后歌曲有了改动：请重新导出，发送新版本。",

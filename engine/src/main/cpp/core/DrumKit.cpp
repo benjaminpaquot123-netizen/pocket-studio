@@ -7,6 +7,8 @@
 #include "Pan.h"
 
 extern "C" uint32_t ps_rand_exchange(uint32_t state);  // ps_rand.c
+extern "C" int ps_rand_enter(uint32_t state);
+extern "C" uint32_t ps_rand_leave(int slot);
 
 namespace ps {
 
@@ -37,16 +39,19 @@ constexpr float kLevelsV2[DrumKit::kVoices] = {
 // Kit v3 (phase 34, S3): the levels of kit v2, except the voices that changed, each matched to
 // its kit v2 loudness (K-weighted energy of one hit over a beat at 128 BPM, as kit v2 was set:
 // testKitV3): the studio kick (short: -40 dB within 350 ms, its peak under -1 dBFS), the hard
-// kick, the hats with their sizzle and the clap with its air.
+// kick, the hats with their sizzle and the clap with its air. When their sub locked to the body
+// (retour 271) the kicks were set back to the punch they had before (their first 40 ms: the song
+// bench's « rise » in a mix, testKitV3), which leaves them 0.7 and 0.5 dB over kit v2's loudness.
 constexpr float kLevelsV3[DrumKit::kVoices] = {
-    0.72f, 0.635f, 0.7f, 0.462f, 0.426f, 0.34f, 0.169f, 0.275f,
+    0.67f, 0.626f, 0.7f, 0.462f, 0.426f, 0.34f, 0.169f, 0.275f,
     0.282f, 0.304f, 0.666f, 0.566f, 0.266f, 0.222f, 0.243f, 0.465f,
 };
 // The studio voices a pad may play instead of its own (DrumKit::Kind, index 1..): their levels
 // (the 808 and the kicks near kit v2's kick, the rumble 6 dB under it) and the longest a hit of
 // each may ring.
-constexpr float kKindLevels[DrumKit::kKinds] = {1.0f, 0.40f, 0.72f, 0.67f, 0.38f};
-constexpr float kKindMaxSeconds[DrumKit::kKinds] = {0.0f, 3.0f, 1.3f, 1.3f, 2.2f};
+// The recorded kick at 1: its file's own level (peak near 0 dBFS), scaled by its Gain.
+constexpr float kKindLevels[DrumKit::kKinds] = {1.0f, 0.40f, 0.67f, 0.66f, 0.38f, 1.0f};
+constexpr float kKindMaxSeconds[DrumKit::kKinds] = {0.0f, 3.0f, 1.3f, 1.3f, 2.2f, 0.6f};
 // Longest a hit may ring (seconds). Past it the voice fades out over kFadeSeconds and sleeps:
 // saves CPU, and stops DaisySP's analog snare, whose noise never fully dies away.
 constexpr float kMaxSeconds[DrumKit::kVoices] = {
@@ -109,6 +114,8 @@ void DrumKit::prepare(int sampleRate) {
     sampleRate_ = sampleRate;
     const float sr = static_cast<float>(sampleRate);
     pending_.fill(-1);
+    next_.fill(-1);
+    panGlide_.fill(0);
     activeFrames_.fill(0);
     resetNoise();
 
@@ -196,6 +203,10 @@ void DrumKit::prepare(int sampleRate) {
     shakerEnv_.decay = decayFor(0.06f, sampleRate);
 
     chokeDecay_ = decayFor(0.004f, sampleRate);
+    // Decodes the free kicks the first time (allocates): here, never on the audio thread. Filled
+    // once only: a second prepare() while the stream runs never rewrites what the callback reads.
+    if (kicks_[0].data == nullptr)
+        for (int id = 0; id < freekicks::kCount; ++id) kicks_[static_cast<size_t>(id)] = freekicks::get(id);
     for (size_t v = 0; v < pro_.size(); ++v) {
         Pro& p = pro_[v];
         p.settings = defaultsFor(kind_[v]);
@@ -211,13 +222,18 @@ void DrumKit::prepare(int sampleRate) {
     sizzleClosedCoef_ = decayFor(0.018f, sampleRate);
     sizzleOpenCoef_ = decayFor(0.16f, sampleRate);
     clapAirCoef_ = decayFor(0.03f, sampleRate);
-    applyVersion();
+    applyVersion(kAllKicks);
 }
 
 void DrumKit::setKind(int voice, int kind) {
     if (voice < 0 || voice >= kVoices || kind < 0 || kind >= kKinds) return;
     const auto idx = static_cast<size_t>(voice);
-    if (kind_[idx] == kind) return;
+    if (kind_[idx] == kind) {
+        // A pad set to the kit's own voice again (the app does it before a project's settings)
+        // drops the last project's tune: kit v3's kick takes its studio settings again.
+        if (kind == KitVoice) applyVersion(voice);
+        return;
+    }
     kind_[idx] = kind;
     Pro& p = pro_[idx];
     p.settings = defaultsFor(kind);
@@ -229,15 +245,23 @@ void DrumKit::setKind(int voice, int kind) {
     activeFrames_[idx] = 0;
     p.bass.env = p.bass.envTarget = p.bass.clickEnv = 0.0f;
     p.kick.amp = p.kick.subAmp = p.kick.clickEnv = 0.0f;
+    p.kick.pureEnv = p.kick.tailAmp = 0.0f;
     p.rumble.env = 0.0f;
-    // Back to the kit's own voice: kit v3's kicks take their studio settings again.
-    if (kind == KitVoice) applyVersion();
+    // The recorded kick's settings too: a pad switched to it never keeps another style's file or gain.
+    p.sample = SampleKick{};
+    // Back to the kit's own voice: this kick takes its kit v3 studio settings again (the other
+    // kick keeps its own).
+    if (kind == KitVoice) applyVersion(voice);
 }
 
 void DrumKit::setVoiceParam(int voice, int param, float value) {
     if (voice < 0 || voice >= kVoices || !std::isfinite(value)) return;
     studio::Settings& s = pro_[static_cast<size_t>(voice)].settings;
+    SampleKick& k = pro_[static_cast<size_t>(voice)].sample;
     switch (param) {
+        case Sample: k.id = std::clamp(static_cast<int>(std::lround(value)), 0, freekicks::kCount - 1); break;
+        case Pitch: k.pitch = std::clamp(value, -12.0f, 12.0f); break;
+        case Gain: k.gain = std::clamp(value, 0.0f, 2.0f); break;
         case Tune: s.tune = std::clamp(value, 12.0f, 400.0f); break;
         case Decay: s.decay = std::clamp(value, 0.02f, 2.5f); break;
         case Drive: s.drive = std::clamp(value, 0.0f, 1.0f); break;
@@ -255,7 +279,11 @@ void DrumKit::setVoiceParam(int voice, int param, float value) {
 float DrumKit::voiceParam(int voice, int param) const {
     if (voice < 0 || voice >= kVoices) return 0.0f;
     const studio::Settings& s = pro_[static_cast<size_t>(voice)].settings;
+    const SampleKick& k = pro_[static_cast<size_t>(voice)].sample;
     switch (param) {
+        case Sample: return static_cast<float>(k.id);
+        case Pitch: return k.pitch;
+        case Gain: return k.gain;
         case Tune: return s.tune;
         case Decay: return s.decay;
         case Drive: return s.drive;
@@ -270,10 +298,11 @@ float DrumKit::voiceParam(int voice, int param) const {
     }
 }
 
-void DrumKit::applyVersion() {
+void DrumKit::applyVersion(int kicks) {
     // Kit v3's two kicks are the studio kick and its hard variant, with their settings (a
     // SetPadVoiceParam after the version tunes them); back to v1 or v2, the kit's own kicks.
     for (int voice : {static_cast<int>(Kick), static_cast<int>(Kick2)}) {
+        if (kicks != kAllKicks && kicks != voice) continue;
         const auto idx = static_cast<size_t>(voice);
         if (kind_[idx] != KitVoice) continue;
         Pro& p = pro_[idx];
@@ -302,12 +331,37 @@ void DrumKit::resetNoise() {
 void DrumKit::trigger(int voice, float velocity, int frameOffset, float pan, float pitch, int glideFrames) {
     if (voice < 0 || voice >= kVoices) return;
     const auto idx = static_cast<size_t>(voice);
-    pending_[idx] = std::max(0, frameOffset);
-    velocity_[idx] = std::clamp(velocity, 0.0f, 1.0f);
+    const int at = std::max(0, frameOffset);
+    const float vel = std::clamp(velocity, 0.0f, 1.0f);
     // The 808 is mono and centred: its low end is the same on both sides.
-    pendingPan_[idx] = std::isfinite(pan) && kind_[idx] != Bass808 ? pan : 0.0f;
-    pendingPitch_[idx] = std::isfinite(pitch) ? std::clamp(pitch, -36.0f, 36.0f) : 0.0f;
-    pendingGlide_[idx] = std::max(0, glideFrames);
+    const float p = std::isfinite(pan) && kind_[idx] != Bass808 ? pan : 0.0f;
+    const float semis = std::isfinite(pitch) ? std::clamp(pitch, -36.0f, 36.0f) : 0.0f;
+    const int glide = std::max(0, glideFrames);
+    // REV-64: a hit already waiting at another frame keeps its place; the later one waits for it.
+    // (A third hit before the render replaces the later one, as a second one always replaced.)
+    if (pending_[idx] >= 0 && pending_[idx] != at) {
+        if (at < pending_[idx]) {
+            next_[idx] = pending_[idx];
+            nextVelocity_[idx] = velocity_[idx];
+            nextPan_[idx] = pendingPan_[idx];
+            nextPitch_[idx] = pendingPitch_[idx];
+            nextGlide_[idx] = pendingGlide_[idx];
+        } else {
+            next_[idx] = at;
+            nextVelocity_[idx] = vel;
+            nextPan_[idx] = p;
+            nextPitch_[idx] = semis;
+            nextGlide_[idx] = glide;
+            return;
+        }
+    } else if (pending_[idx] == at) {
+        next_[idx] = next_[idx] > at ? next_[idx] : -1;
+    }
+    pending_[idx] = at;
+    velocity_[idx] = vel;
+    pendingPan_[idx] = p;
+    pendingPitch_[idx] = semis;
+    pendingGlide_[idx] = glide;
 }
 
 float DrumKit::noise(int voice) {
@@ -336,12 +390,50 @@ float DrumKit::renderStudio(int voice, int kind, bool trig, float v) {
         case KickStudio:
         case KickHard:
             if (trig) p.kick.hit(sampleRate_, p.settings, v);
+            // The pure kick (version 1) takes the pad's Gain, as the recorded kick it replaces did.
+            if (p.kick.pure(p.settings)) return p.kick.process(sampleRate_, p.settings) * p.sample.gain;
             return p.kick.process(sampleRate_, p.settings);
         case RumbleVoice:
             if (trig) p.rumble.hit(sampleRate_, p.settings, v);
             return p.rumble.process(sampleRate_, p.settings);
+        case KickSample: return renderSample(p.sample, trig);
         default: return 0.0f;
     }
+}
+
+namespace {
+// Linear interpolation of `t` at `pos`, which then moves by `rate`; past the end, -1 (silent).
+float readAt(const freekicks::Table& t, double& pos, double rate) {
+    if (pos < 0.0 || t.data == nullptr || pos >= static_cast<double>(t.frames - 1)) {
+        pos = -1.0;
+        return 0.0f;
+    }
+    const int i = static_cast<int>(pos);
+    const float f = static_cast<float>(pos - i);
+    const float x = t.data[i] + f * (t.data[i + 1] - t.data[i]);
+    pos += rate;
+    return x;
+}
+}  // namespace
+
+float DrumKit::renderSample(SampleKick& k, bool trig) {
+    if (trig) {
+        if (k.pos >= 0.0) {
+            k.oldId = k.id;  // a settings change since only applies to the new hit
+            k.oldPos = k.pos;
+            k.oldRate = k.rate;
+            k.fade = SampleKick::kXfadeFrames;
+        }
+        // The files are 48 kHz: played at the engine's rate, then up or down by the pitch.
+        k.pos = 0.0;
+        k.rate = std::exp2(static_cast<double>(k.pitch) / 12.0) * 48000.0 / static_cast<double>(sampleRate_);
+    }
+    float x = readAt(kicks_[static_cast<size_t>(k.id)], k.pos, k.rate);
+    if (k.fade > 0) {
+        x += readAt(kicks_[static_cast<size_t>(k.oldId)], k.oldPos, k.oldRate) * (static_cast<float>(k.fade) / SampleKick::kXfadeFrames);
+        if (--k.fade == 0) k.oldPos = -1.0;
+    }
+    return x * k.gain;
 }
 
 float DrumKit::renderVoice(int voice, bool trig, float v) {
@@ -450,11 +542,16 @@ template <typename Sink>
 void DrumKit::renderTo(int numFrames, Sink&& sink) {
     const int fadeLength = static_cast<int>(kFadeSeconds * sampleRate_);
     const int closedHatHit = pending_[ClosedHat] < numFrames ? pending_[ClosedHat] : -1;
+    const int closedHatHit2 = next_[ClosedHat] >= 0 && next_[ClosedHat] < numFrames ? next_[ClosedHat] : -1;
     for (int voice = 0; voice < kVoices; ++voice) {
         const auto idx = static_cast<size_t>(voice);
-        const int pending = pending_[idx] < numFrames ? pending_[idx] : -1;
+        int pending = pending_[idx] < numFrames ? pending_[idx] : -1;
+        const bool struck = pending >= 0;
         // A hit for a later render (the engine renders a slice in pieces): counted from its start.
-        if (pending < 0 && pending_[idx] >= numFrames) pending_[idx] -= numFrames;
+        if (pending < 0 && pending_[idx] >= numFrames) {
+            pending_[idx] -= numFrames;
+            if (next_[idx] >= 0) next_[idx] -= numFrames;
+        }
         if (activeFrames_[idx] <= 0 && pending < 0) continue;
         // A studio voice (the pad's kind, or kit v3's kicks) has its own length and level.
         const int padKind = kind_[idx];
@@ -463,48 +560,90 @@ void DrumKit::renderTo(int numFrames, Sink&& sink) {
         const int maxLength = static_cast<int>((kind != KitVoice ? kKindMaxSeconds[kind] : kMaxSeconds[voice]) * sampleRate_);
         // The kit's own voices (kit v3's kicks included) at the kit's levels, a pad's studio voice at its own.
         const float level = padKind != KitVoice ? kKindLevels[padKind] : (version_ >= 3 ? kLevelsV3 : version_ >= 2 ? kLevelsV2 : kLevels)[voice];
-        const float velocity = velocity_[idx];
+        float velocity = velocity_[idx];
         // The ringing hit keeps its own loudness up to the new hit's frame.
         float gain = hitGain_[idx];
         // A closed hat cuts the open one at the exact sample, like on a real machine.
         const int chokeAt = voice == OpenHat ? closedHatHit : -1;
+        const int chokeAt2 = voice == OpenHat ? closedHatHit2 : -1;
         int& remaining = activeFrames_[idx];
         // Pan gains in locals: the output buffers could alias the members, which would keep the
         // compiler from hoisting them out of the sample loop.
         float gl = gainL_[idx], gr = gainR_[idx];
-        const uint32_t sharedRand = ps_rand_exchange(randState_[idx]);
+        int panGlide = panGlide_[idx];
+        float stepL = panStepL_[idx], stepR = panStepR_[idx], toL = panToL_[idx], toR = panToR_[idx];
+        // The voice's own noise state, in a slot of this thread's (an export renders on another
+        // thread while the song plays: neither may draw from the other's state).
+        const int randSlot = ps_rand_enter(randState_[idx]);
+        const uint32_t sharedRand = randSlot < 0 ? ps_rand_exchange(randState_[idx]) : 0u;
         for (int i = 0; i < numFrames; ++i) {
             if (i == pending) {
                 // A noise voice waking up: its filter already running on its noise, as it always
                 // was (a cold filter overshoots), for a fixed time (the same whatever the blocks).
-                if (remaining <= 0) warmUp(voice);
+                velocity = velocity_[idx];
+                if (remaining <= 0) {
+                    warmUp(voice);
+                    panGains(pendingPan_[idx], gl, gr);
+                    panGlide = 0;
+                } else {
+                    // REV-32: still ringing: its tail glides to the new side (no jump).
+                    panGains(pendingPan_[idx], toL, toR);
+                    panGlide = kPanGlideFrames;
+                    stepL = (toL - gl) / kPanGlideFrames;
+                    stepR = (toR - gr) / kPanGlideFrames;
+                }
                 remaining = maxLength;
-                panGains(pendingPan_[idx], gl, gr);
                 // The 808 carries its velocity itself (a glide hit must not step its level).
                 gain = kind == Bass808 ? level : level * (0.4f + 0.6f * velocity);
             }
-            if (i == chokeAt) openHatChoke_ = 0.999f;
+            if (i == chokeAt || i == chokeAt2) openHatChoke_ = 0.999f;
             if (remaining <= 0 && i != pending) {
                 // Silent: nothing is computed until its hit (or the block's end), so the voice is
                 // in the same state on its hit whatever the block size (an export sounds like live).
                 if (pending > i) {
-                    if (voice == OpenHat && chokeAt > i && chokeAt < pending) openHatChoke_ = 0.999f;
+                    if (voice == OpenHat && ((chokeAt > i && chokeAt < pending) || (chokeAt2 > i && chokeAt2 < pending))) {
+                        openHatChoke_ = 0.999f;
+                    }
                     i = pending - 1;
                     continue;
                 }
                 break;
             }
             const float sample = renderVoice(voice, i == pending, velocity);
+            if (i == pending && next_[idx] >= 0) {
+                // REV-64: struck; the later hit of this render (or of a later one) takes its place.
+                pending_[idx] = next_[idx];
+                velocity_[idx] = nextVelocity_[idx];
+                pendingPan_[idx] = nextPan_[idx];
+                pendingPitch_[idx] = nextPitch_[idx];
+                pendingGlide_[idx] = nextGlide_[idx];
+                next_[idx] = -1;
+                pending = pending_[idx] < numFrames ? pending_[idx] : -1;
+            }
             if (remaining <= 0) continue;
+            if (panGlide > 0) {
+                gl += stepL;
+                gr += stepR;
+                if (--panGlide == 0) {
+                    gl = toL;
+                    gr = toR;
+                }
+            }
             const float fade = remaining < fadeLength ? static_cast<float>(remaining) / fadeLength : 1.0f;
             sink(voice, i, gain * fade * sample, gl, gr);
             --remaining;
         }
         gainL_[idx] = gl;
         gainR_[idx] = gr;
+        panGlide_[idx] = panGlide;
+        panStepL_[idx] = stepL;
+        panStepR_[idx] = stepR;
+        panToL_[idx] = toL;
+        panToR_[idx] = toR;
         hitGain_[idx] = gain;
-        randState_[idx] = ps_rand_exchange(sharedRand);
-        if (pending >= 0) pending_[idx] = -1;
+        randState_[idx] = randSlot < 0 ? ps_rand_exchange(sharedRand) : ps_rand_leave(randSlot);
+        // The hits of this render are struck; one promoted for a later render counts from its start.
+        if (struck) pending_[idx] = pending_[idx] >= numFrames ? pending_[idx] - numFrames : -1;
     }
 }
 

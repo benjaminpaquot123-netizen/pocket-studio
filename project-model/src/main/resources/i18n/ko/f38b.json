@@ -1,0 +1,10 @@
+{
+  "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "곡의 파트들을 연주되는 순서대로 놓은 것으로, 각 파트는 원하는 만큼 반복돼요. 파트를 터치하면 길이를 정할 수 있고, '재생 중인 것'은 각 파트에서 누가 연주하는지 보여 줘요.",
+  "Qui joue où": "누가 어디서 연주하나",
+  "rien n'est allumé": "켜진 것이 없음",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "이 파트는 곡에서 %d번 재생돼요. 새 이름은 모든 곳에서 바뀌어요.",
+  "Plan : %s": "구성: %s",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ 회색: 파트는 최대 %d번까지 반복돼요. 더 원하면 한 번 더 추가하세요.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "이 파트는 곡에서 1번 재생돼요. 새 이름은 모든 곳에서 바뀌어요.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ 회색: 파트는 최대 1번까지 반복돼요. 더 원하면 한 번 더 추가하세요."
+}

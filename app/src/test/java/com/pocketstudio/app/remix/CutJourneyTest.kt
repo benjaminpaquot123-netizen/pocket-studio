@@ -232,6 +232,53 @@ class CutJourneyTest {
         assertTrue("${again.chosen} vs $ticked", 3 in again.chosen && again.chosen.all { it in ticked })
     }
 
+    /**
+     * Lot L09 reste (REV-220): the phone turned while cutting. The screen is built again (an activity recreated, its
+     * remembered state gone); the cut made by « Couper ici » is still there, at its place, on the same song.
+     */
+    @Test
+    fun turningThePhoneWhileCuttingKeepsTheCuts() {
+        val song = Song()
+        val host = Host(project(), song)
+        val router = StemBoardRouter(scope, host, StemEditor, Silent)
+        var model: CutModel? = null
+        var view: StemBoardView? = null
+        val turn = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
+        turn.setContent {
+            PocketStudioTheme {
+                val m = rememberCutModel(ui(song), router)
+                val v = rememberStemBoardView(ui(song))
+                model = m
+                view = v
+                CutScreen(ui(song), router, onClose = {}, model = m, view = v)
+            }
+        }
+        compose.waitForIdle()
+        val m = model!!
+        val v = view!!
+        compose.onNodeWithTag("cut_auto").performClick()
+        compose.onNodeWithTag("cut_auto_1").performClick()
+        compose.waitForIdle()
+        compose.runOnIdle { v.fit() }
+        compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(v.x(Math.round(4.45 * BOARD_RATE)), centerY)) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("cut_here").performClick()
+        compose.waitForIdle()
+        val cut = m.cuts
+        assertEquals(4, m.pieces.size)
+        assertEquals(Math.round(4.5 * BOARD_RATE), m.pieces[1].end)
+
+        turn.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        val turned = model!!
+        assertTrue(turned !== m)
+        // The cuts and the auto mode come back; a piece chosen by placing the play head is a moment's choice, never kept.
+        assertEquals(cut.stems.map { it.stem to it.pieces }, turned.cuts.stems.map { it.stem to it.pieces })
+        assertEquals(cut.stems.map { it.auto }, turned.cuts.stems.map { it.auto })
+        assertEquals(m.pieces, turned.pieces)
+        compose.onNodeWithTag("cut_wave").assertExists()
+    }
+
     @Test
     fun severalPiecesGoToTheLiveATrackAndTheLibraryInOneGo() {
         val song = Song()

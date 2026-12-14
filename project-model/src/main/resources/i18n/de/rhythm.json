@@ -116,7 +116,7 @@
   "Revenir au son %s": "Zurück zum Sound %s",
   "Rim": "Rim",
   "Roulements": "Rolls",
-  "Roulements : touche un coup pour le doubler, tripler, quadrupler (×2, ×3, ×4), puis revenir à un seul.": "Rolls: Tippe auf einen Schlag, um ihn zu verdoppeln, verdreifachen, vervierfachen (×2, ×3, ×4), dann wieder auf einen.",
+  "Roulements : touche un coup pour le doubler, tripler, quadrupler (×2, ×3, ×4), puis revenir à un seul.": "Rolls: Tippe auf einen Schlag, um ihn zu verdoppeln, verdreifachen, vervierfachen (×2, ×3, ×4), dann wieder auf ×1.",
   "Régler le son : début, fin, hauteur…": "Sound einstellen: Anfang, Ende, Tonhöhe…",
   "Réso.": "Reso.",
   "Résonance": "Resonanz",
@@ -171,5 +171,7 @@
   "Régler": "Einstellen",
   "Touche : jouer · appui long : changer": "Tippen: spielen · lange drücken: ändern",
   "Moins de pads": "Weniger Pads",
-  "Plus de pads": "Mehr Pads"
+  "Plus de pads": "Mehr Pads",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, R 45: Der Klang des Pads liegt links oder rechts.",
+  "FX : le pad a ses propres effets.": "FX: Das Pad hat eigene Effekte."
 }

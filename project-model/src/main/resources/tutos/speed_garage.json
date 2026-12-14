@@ -31,7 +31,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 130 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 130 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 130 BPM, celui de 1997 (« la garage jouée à 130 devint le speed garage »).",
           "check": "tempo",
           "spot": "tempo",
@@ -40,8 +40,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en Sol, gamme « Mineure ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur Sol mineur (i–i–VI–v : Sol m, Sol m, Mi♭, Ré m). « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en Sol, gamme « Mineure ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Sol mineur (i–i–VI–v : Sol m, Sol m, Mi♭, Ré m). « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:bass",
@@ -194,6 +194,15 @@
           "check": "track:sub",
           "spot": "notes.track",
           "target": "bass",
+          "listen": "parts:kick,bass"
+        },
+        {
+          "id": "bass_pump",
+          "levels": "p",
+          "text": "À toi : dans Mix, mets l'effet « Pompe » sur la Sub, puis sur la Basse : elles s'effacent à chaque kick (sidechain rapide).",
+          "check": "insert:PUMP",
+          "spot": "mixer.strip",
+          "target": "sub,bass",
           "listen": "parts:kick,bass"
         }
       ]
@@ -415,7 +424,7 @@
         },
         {
           "id": "crash",
-          "text": "À toi : une cymbale sur la toute première case du Drop.",
+          "text": "À toi : une cymbale sur la toute première case du Drop. Touche cette case.",
           "textPro": "À toi : pose une cymbale sur le 1er temps du Drop et du Drop 2.",
           "check": "crash",
           "spot": "rhythm.pattern",
@@ -424,8 +433,8 @@
         },
         {
           "id": "variation",
-          "text": "À toi : dans le Drop 2, ajoute quelques coups sur le pad « Shaker ».",
-          "textPro": "À toi : dans la partie « Drop 2 », ajoute quelques coups sur le pad « Shaker » : il roule et pousse le 2e Drop.",
+          "text": "À toi : dans le Drop 2, pad « Shaker », touche 4 cases, une par temps de la mesure 1.",
+          "textPro": "À toi : dans la partie « Drop 2 », ajoute 4 coups sur le pad « Shaker » : il roule et pousse le 2e Drop.",
           "check": "changed:drums:Drop 2",
           "target": "perc2",
           "spot": "rhythm.pattern",

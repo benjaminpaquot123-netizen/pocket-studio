@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.pocketstudio.app.nav.AppHarness
 import org.junit.After
 import org.junit.Assert.assertTrue
@@ -18,6 +19,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.time.Duration
 
 /**
@@ -26,6 +28,7 @@ import java.time.Duration
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-xxhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AcidGenerateBringsGridTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -66,6 +69,7 @@ class AcidGenerateBringsGridTest {
             val end = top + n.size.height / px
             assertTrue("(simple=$simple) cell $i at ${top.toInt()}..${end.toInt()} dp, room 0..${bottom.toInt()} dp", top >= room.top.value && end <= bottom)
         }
+        compose.onRoot().captureRoboImage("screenshots/acid_generate_grid_${if (simple) "simple" else "pro"}.png")
     }
 
     @Test

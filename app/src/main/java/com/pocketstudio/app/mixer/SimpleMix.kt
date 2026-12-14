@@ -3,7 +3,6 @@ package com.pocketstudio.app.mixer
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -44,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -446,8 +446,9 @@ private fun DrumsOpenButton(open: Boolean, toggle: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            if (open) Icons.AutoMirrored.Filled.KeyboardArrowLeft else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp),
+            // One arrow the app already draws (IconShapes), turned back when the sounds are open.
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp).rotate(if (open) 180f else 0f),
         )
         com.pocketstudio.ui.FitText(
             if (open) tr("Replier") else tr("Voir ses sons"), Modifier.fillMaxWidth(),

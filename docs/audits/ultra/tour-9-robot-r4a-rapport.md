@@ -4,7 +4,7 @@ Détail : docs/audits/ultra/robot/R4a.md.
 
 tests: *AvantDepartTest *HautParleurReelTest
 
-fichiers: app/src/main/benTest/java/com/pocketstudio/bentest/EssaiEclair.kt, app/src/main/benTest/java/com/pocketstudio/bentest/MicroReel.kt, app/src/main/benTest/java/com/pocketstudio/bentest/ToutTester.kt, app/src/test/java/com/pocketstudio/bentest/AvantDepartTest.kt, docs/audits/ultra/robot/R4a.md
+fichiers: app/src/benTest/java/com/pocketstudio/bentest/EssaiEclair.kt, app/src/benTest/java/com/pocketstudio/bentest/MicroReel.kt, app/src/benTest/java/com/pocketstudio/bentest/ToutTester.kt, app/src/test/java/com/pocketstudio/bentest/AvantDepartTest.kt, docs/audits/ultra/robot/R4a.md
 
 ## Chemins
 

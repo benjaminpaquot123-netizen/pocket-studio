@@ -1,6 +1,13 @@
 # Tour 9 : lot CYMBALE-RIDE (rapport du correcteur)
 
-fichiers: project-model/src/main/resources/tutos/acid_techno.json, project-model/src/main/resources/tutos/hard_techno.json, project-model/src/main/resources/tutos/trance.json, project-model/src/main/kotlin/com/pocketstudio/model/PackKits.kt, project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, project-model/src/test/kotlin/com/pocketstudio/model/tuto/Tour9CymbalNotOnOpenHatTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/Tour9CymbalPadTest.kt, docs/audits/ultra/tour-9-cymbale-rapport.md
+fichiers: project-model/src/main/resources/tutos/acid_techno.json, project-model/src/main/resources/tutos/hard_techno.json, project-model/src/main/resources/tutos/trance.json, project-model/src/main/kotlin/com/pocketstudio/model/PackKits.kt, project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, project-model/src/test/kotlin/com/pocketstudio/model/tuto/Tour9CymbalNotOnOpenHatTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/Tour9CymbalPadTest.kt, app/src/test/java/com/pocketstudio/app/tuto/Tour9CymbalPathsTest.kt, docs/audits/ultra/tour-9-cymbale-rapport.md
+
+tests: com.pocketstudio.model.tuto.Tour9CymbalNotOnOpenHatTest com.pocketstudio.model.Tour9CymbalPadTest com.pocketstudio.app.tuto.Tour9CymbalPathsTest
+
+## Chemins
+- chemin: Tuto acid techno, hard techno, trance, étape Cymbale (cases en pointillé du pad 12) | test: Tour9CymbalPathsTest#tutoCymbalLineIsOffTheOpenHat
+- chemin: Rythme, kit chargé depuis un pack (son du pad Cymbale) | test: Tour9CymbalPathsTest#packKitCymbalPadTakesTheCrashBeforeTheOpenHat
+- chemin: Bibliothèque ouverte depuis le pad Cymbale (Rythme, sons rapides du pad) | test: Tour9CymbalPathsTest#libraryFromTheCymbalPadOpensOnTheRides
 
 Branche `eq/tour-9-cymbale`, depuis `ccr-80af1a1b-mn0wec` (8ab43d0b). Source : `docs/audits/ultra/video-hh-cymbale-rapport.md` (branche `eq/video-hh-cymbale`).
 
@@ -31,4 +38,9 @@ Branche `eq/tour-9-cymbale`, depuis `ccr-80af1a1b-mn0wec` (8ab43d0b). Source : `
 - D1 réduit déjà le défaut entendu : la cymbale ne tombe plus sur les frappes du charleston ouvert.
 
 ## Tests de fin
-RESULTATS
+- Ciblés : `Tour9CymbalNotOnOpenHatTest` 1/1, `Tour9CymbalPadTest` 6/6, `Tour9CymbalPathsTest` 3/3 (côté appli, chemins ; les rouges sont prouvés par les deux classes de `project-model`).
+- `:project-model:test` en entier : vert (un premier passage avait rougi `I18nCatalogTest.noTranslationIsLeftUnused` : phrase « contretemps » gardée pour le hard techno, corrigé).
+- Tests de tutos de l'appli (`com.pocketstudio.app.tuto.*`, `*TutoKit*`, `Tour6TutoPadNamesTest`, `ShelfBrowserTest`, `F02MelodySoundTest`, `GuideAloneTest`) : verts.
+- `scripts/bench/garde-transverse.sh` : VERT (14 classes, 550 tests).
+- Relecture neuve (sous-agent) : deux défauts **corrigés** (sans cymbale, l'ordre des charlestons ouverts du pack avait changé ; un pad pouvait reprendre par le modulo le son déjà pris par la cymbale) ; un point laissé : en hard techno, la ride et le charleston ouvert sont tous deux dits « sur les contretemps » (cases différentes, 3/7/11/15 contre 2/6/10/14) ; changer la phrase demande des traductions hors liste.
+

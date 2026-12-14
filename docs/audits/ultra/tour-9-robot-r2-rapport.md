@@ -4,7 +4,7 @@ Détail : docs/audits/ultra/robot/R2.md.
 
 tests: *ClassementFauteTest
 
-fichiers: app/src/main/benTest/java/com/pocketstudio/bentest/InAppDriver.kt, app/src/main/benTest/java/com/pocketstudio/bentest/RecetteRobot.kt, app/src/main/benTest/java/com/pocketstudio/bentest/Reprise.kt, app/src/test/java/com/pocketstudio/bentest/ClassementFauteTest.kt, docs/audits/ultra/robot/R2.md
+fichiers: app/src/benTest/java/com/pocketstudio/bentest/InAppDriver.kt, app/src/benTest/java/com/pocketstudio/bentest/RecetteRobot.kt, app/src/benTest/java/com/pocketstudio/bentest/Reprise.kt, app/src/test/java/com/pocketstudio/bentest/ClassementFauteTest.kt, docs/audits/ultra/robot/R2.md
 
 ## Chemins
 

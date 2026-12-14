@@ -6,6 +6,14 @@ Relecteur neuf (sous-agent, à l'aveugle) sur `git diff origin/ccr-80af1a1b-mn0w
 
 Contrôlé : page Remix normale inchangée (la rangée du pouce porte la chanson) ; page courte, un seul `cut_song_<id>`, celui de la carte, et l'écran de découpe s'ouvre ; l'oracle t9-s17 distingue le défaut (« le rouleau défile, pas de note » laisse 10) ; tous les fichiers du diff sont dans « fichiers: ».
 
+Venus de banc-rejeux (mêmes raisons, relecture `tour-9-bancrejeux-relecture.md`) :
+rejeu changé : t4-26-prise-clavier : « retour » ferme maintenant l'assistant (44488e404), la liste des sons s'ouvre sur la famille de la piste (a1594e2f0) ; cmd-14 en attente, cmd-27 sur plaits_sounds_5 ; oracle inchangé
+rejeu changé : t6-ec17-un-bout-courbe : le téléchargement ouvre seul le choix du morceau (DIALOG-57) ; cmd-9 en attente ; tenu avec le correctif de RemixScreen.kt de ce lot
+rejeu changé : t6-ga14-phrases-batterie : DIALOG-57 au cmd-5, défilement aux cmd-16 à 18 ; oracle sur le texte de SONS-57 (cbcd24247), même promesse
+rejeu changé : t6-ha19-cases-panneau : tag tuto_next_big renommé tuto_next (62f5c9a23)
+rejeu changé : t9-75-kit : même renommage (62f5c9a23) ; stable grâce à -Pdefault.sounds=0
+rejeu changé : t9-d13-volume-cible-id : cible propre au style, Klub −7 LUFS (a13659ecf) ; absent « [coupé] » gardé
+rejeu changé : t9-d13-volume-cible-nl : même cause, « Auto (Boom bap) · −10 LUFS » (a13659ecf) ; absent « [coupé] » gardé
 rejeu changé : t9-s17-glisse-pointille : l'oracle venait d'un siège à 2 notes restantes ; depuis l'amenée tuto:detroit:5 il en reste 10 ; gestes tuto_need, tuto_notes_left, glissé sur la première note pointillée ; oracle « Faltam tocar 9 notas pontilhadas », absent « … 10 … »
 
 Mineur : S17TutoRollBringsDottedTest touche la note (le glissé n'est prouvé que par le rejeu) et son KDoc cite l'ancien « Falta tocar 1 ».

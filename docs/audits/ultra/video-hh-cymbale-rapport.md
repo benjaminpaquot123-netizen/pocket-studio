@@ -6,8 +6,7 @@ Source : vidéo de Benjamin (21,8 s, filmée 2026-12-14, `docs/RETOURS.md` l.323
 ## Constat image par image (résumé)
 - 0 – 2,75 s : tuto acid techno, chapitre 2/11 « La 909 », étape 4/6 (Facile), pad « Charley ouvert ».
   Benjamin touche les 4 cases en pointillé : le contretemps de chaque temps (3e case du temps).
-- 3 – 5 s : « Déjà fait ! ».
-- 5,25 s : étape 5/6 « Cymbale · Encore 4 cases en pointillé ». Les 4 cases en pointillé sont
+- 3 – 5 s : « Déjà fait ! ». 5,25 s : étape 5/6 « Cymbale · Encore 4 cases en pointillé ». Les 4 cases en pointillé sont
   **exactement les mêmes positions** que celles du charley ouvert (les 4 contretemps).
 - 7,75 – 9,75 s : il les remplit ; 10 s « Bravo, c'est réussi ! ».
 - 10,75 – 12,5 s : une case en trop (croix rouge « Efface 1/2 coups ici »), effacée ; 12,75 s réussi.

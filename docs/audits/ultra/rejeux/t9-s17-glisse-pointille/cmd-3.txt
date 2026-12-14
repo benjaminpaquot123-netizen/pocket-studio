@@ -1,1 +1,1 @@
-touche tuto_notes_left
+glisse 300 590 300 650

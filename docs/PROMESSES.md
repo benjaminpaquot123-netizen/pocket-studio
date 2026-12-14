@@ -110,3 +110,4 @@
 - [x] 2026-12-12 : plan de préparation pour réparer le robot BenStudio Test (tout ce qu'ont appris les rapports), écrit par Fable moyen, relu par Fable élevé. État : tenu, `docs/audits/ultra/PLAN-ROBOT.md` (c1c00ae2).
 - [ ] 2026-12-12 : plan d'action pour la reprise (quota plein : autant de discussions que possible, en gardant les audits en ligne de mire), écrit par Fable moyen, relu par Fable élevé. État : tenu, `docs/audits/ultra/PLAN-ACTION.md` (5d80a6af).
 - [ ] 2026-12-13 : à la réparation du robot, un seul numéro de version dans le code, affiché sur la page d'accueil de BenStudio Test (D26 du plan robot, lot R1). État : en attente de la reprise.
+- [x] 2026-12-14 : la vraie BenStudio (pas la Test) en APK release, dernière intégration avec tous les correctifs, compilée en local sans GitHub, clé locale (choix 1C : désinstaller l'ancienne d'abord), envoyée par fichier. État : tenu, 0.22.364 depuis 3b076edab.

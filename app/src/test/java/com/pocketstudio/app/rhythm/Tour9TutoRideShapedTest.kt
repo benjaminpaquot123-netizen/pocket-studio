@@ -57,13 +57,18 @@ class Tour9TutoRideShapedTest {
     }
 
     /** The style's kit loaded from packs with [kinds] only; the Cymbal pad's sample after it. */
-    private fun cymbalAfterKit(style: String, kinds: (String) -> Boolean): PadSample? {
+    private fun cymbalAfterKit(
+        style: String,
+        decode: (File) -> Pcm = { tone() },
+        render: () -> Pcm = { tone() },
+        kinds: (String) -> Boolean,
+    ): PadSample? {
         File(app.filesDir, "projects").deleteRecursively()
         NativeEngine.sink = Sink()
         val target = TutoTarget.of(style)!!
         val vm = RhythmViewModel(app)
-        vm.tutoKitDecodeForTest = { tone() }
-        vm.tutoRideRenderForTest = { tone() }
+        vm.tutoKitDecodeForTest = decode
+        vm.tutoRideRenderForTest = render
         vm.session.edit { target.blank() }
         val s = target.style
         val all = s.lines.map { it.role.packKind }.distinct().filter(kinds)
@@ -93,6 +98,19 @@ class Tour9TutoRideShapedTest {
             assertEquals("$style sustain", shaped.sustain, pad.sustain, 0f)
             assertEquals("$style gain", shaped.gain, pad.gain, 0f)
         }
+    }
+
+    @Test
+    fun anUnreadablePackRideStillGivesTheShapedRide() {
+        val pad = cymbalAfterKit("trance", decode = { f -> if (f.name == "ride.flac") error("bad file") else tone() }) { true }
+        assertNotNull("the unreadable pack ride left the kit's long cymbal", pad)
+        assertEquals(StarterWizard.kitShaped(StarterWizard.Role.Ride, PadSample("", "")).pitch, pad!!.pitch, 0f)
+    }
+
+    @Test
+    fun aFailedRideRenderStillLoadsTheKit() {
+        // The helper asserts the kit's end came back true: a throwing ride render must not stall the tutorial's card.
+        cymbalAfterKit("acid_techno", render = { error("no engine") }) { it != "ride" }
     }
 
     @Test

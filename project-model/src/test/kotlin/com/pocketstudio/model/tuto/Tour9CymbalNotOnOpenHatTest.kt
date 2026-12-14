@@ -28,4 +28,19 @@ class Tour9CymbalNotOnOpenHatTest {
         }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
+
+    /**
+     * Relecture of the lot: the Cymbal pad is also the crash's (CRASH_LANE). A ride on cell 0 lit the cell the
+     * « crash » step asks for, so that step was done before the student touched anything.
+     */
+    @Test
+    fun theRideLeavesTheCrashCellFree() {
+        val bad = ArrayList<String>()
+        for (style in listOf("acid_techno", "hard_techno", "trance")) {
+            val target = TutoTarget.of(style)!!
+            val (lane, ride) = dotted(target, "ride_do")
+            if (lane == TutoChecks.CRASH_LANE && 0 in ride) bad += "$style: the ride takes the crash's cell 0 ($ride)"
+        }
+        assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
 }

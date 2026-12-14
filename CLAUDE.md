@@ -45,6 +45,9 @@ Détail et raisons : `docs/audits/AUDIT-ULTRA.md` §13. État du moment, à lire
 - Un fichier = un seul lot ouvert ; hors de sa liste de fichiers, on ne touche à rien, on le demande. Le tuto est une seule zone : un lot à la fois ; il n'entre qu'après le balayage complet du robot du banc (`scripts/bench/tuto-sweep.sh` : 0 chapitre bloqué, 0 grave neuf), tant que les sièges IA sont suspendus.
 - Corriger : rejeu d'abord pour tout bloquant ou grave ; commit « rouge: sujet » avant la correction, puis « vert: même sujet » ; self-test et rejeux verts ; pré-vol PRÊT ; relecture neuve en dernier commit. Les deux fiches de `docs/AIDE-FUSIONS-TESTS.md` font foi.
 
+## Chef d'orchestre
+- Benjamin (2026-12-14) : « Jamais un chef d'orchestre travaille. Toujours délégué. » Le chef ne fait aucun travail lui-même : ni portail, ni test, ni pré-vol, ni compilation, ni écriture de notes longues. Il ouvre une discussion pour chaque tâche, lit les « fini » et pousse sur l'intégration. Les longs travaux tournent dans une discussion qui reste dans son tour jusqu'à la fin, avec des attentes au premier plan de 9 min au plus : la machine du chef s'endort dès qu'il n'a plus rien en cours.
+
 ## Méthode d'audit complet (Benjamin, 2026-11-13) : la règle pour tout gros travail à plusieurs
 Texte complet : `docs/audits/METHODE-AUDIT-COMPLET.md` (à lire en début de session quand on audite ou qu'on répare à plusieurs).
 - Trois temps jamais mélangés (tester, trier, réparer) ; un rôle par discussion ; une zone = un réparateur ; les discussions restent muettes et n'écrivent qu'au chef.

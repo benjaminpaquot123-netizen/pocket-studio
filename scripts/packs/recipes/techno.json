@@ -466,7 +466,7 @@
    "knobs": {
     "cutoff": 0.48,
     "env_mod": 0.7,
-    "level": 0.7
+    "level": 0.85
    },
    "moves": {
     "cutoff": {

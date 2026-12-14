@@ -761,7 +761,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
             bassOctave = 1, leadPattern = "....5-......O-......5-....3.O-..", arpRate = 24, leadOctave = 4,
             packSounds = mapOf(Part.Pad to "acid_techno:stab"),
             parts = setOf(),
-            acid = AcidRecipe("RRO.RO.3R.OR7.O5", "..x....x..x...x.", ".x.........x..x.", knobs = mapOf(0 to 0.48f, 2 to 0.7f, 8 to 0.7f), moves = listOf(AcidMove(0, mapOf(1 to (0.48f to 0.6f), 2 to (0.45f to 0.55f), 3 to (0.28f to 0.65f))))),
+            acid = AcidRecipe("RRO.RO.3R.OR7.O5", "..x....x..x...x.", ".x.........x..x.", knobs = mapOf(0 to 0.48f, 2 to 0.7f, 8 to 0.85f), moves = listOf(AcidMove(0, mapOf(1 to (0.48f to 0.6f), 2 to (0.45f to 0.55f), 3 to (0.28f to 0.65f))))),
             tips = mapOf(Part.Bass to "Pas besoin au départ : la vraie basse, c'est la ligne acide (la 303). Celle-ci ajoute un grave rond en dessous, pour qui veut.", Part.Pad to "Un accord frappé de temps en temps pour ponctuer : la ligne acide fait le reste.", Part.Lead to "Une deuxième ligne qui couine, plus aiguë et décalée : à ajouter seulement quand la première tourne bien."),
             leadKind = LeadKind.Riff,
         ),

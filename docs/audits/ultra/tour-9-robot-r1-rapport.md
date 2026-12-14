@@ -4,7 +4,7 @@ Détail : docs/audits/ultra/robot/R1.md.
 
 tests: *CarnetParVersionTest *VersionUniqueTest *MenuUniqueTest *MenusV19Test *RecetteRepriseTest
 
-fichiers: app/src/main/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt, app/src/main/benTest/java/com/pocketstudio/bentest/Carnet.kt, app/src/main/benTest/java/com/pocketstudio/bentest/Ecoute.kt, app/src/main/benTest/java/com/pocketstudio/bentest/Rapport.kt, app/src/main/benTest/java/com/pocketstudio/bentest/Recette.kt, app/src/main/benTest/java/com/pocketstudio/bentest/Robot.kt, app/src/test/java/com/pocketstudio/bentest/CarnetParVersionTest.kt, app/src/test/java/com/pocketstudio/bentest/MenuUniqueTest.kt, app/src/test/java/com/pocketstudio/bentest/MenusV19Test.kt, app/src/test/java/com/pocketstudio/bentest/RecetteRepriseTest.kt, app/src/test/java/com/pocketstudio/bentest/VersionUniqueTest.kt, docs/audits/ultra/robot/R1.md
+fichiers: app/src/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt, app/src/benTest/java/com/pocketstudio/bentest/Carnet.kt, app/src/benTest/java/com/pocketstudio/bentest/Ecoute.kt, app/src/benTest/java/com/pocketstudio/bentest/Rapport.kt, app/src/benTest/java/com/pocketstudio/bentest/Recette.kt, app/src/benTest/java/com/pocketstudio/bentest/Robot.kt, app/src/test/java/com/pocketstudio/bentest/CarnetParVersionTest.kt, app/src/test/java/com/pocketstudio/bentest/MenuUniqueTest.kt, app/src/test/java/com/pocketstudio/bentest/MenusV19Test.kt, app/src/test/java/com/pocketstudio/bentest/RecetteRepriseTest.kt, app/src/test/java/com/pocketstudio/bentest/VersionUniqueTest.kt, docs/audits/ultra/robot/R1.md
 
 ## Chemins
 

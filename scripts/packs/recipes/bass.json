@@ -43,7 +43,7 @@
    },
    {
     "role": "perc",
-    "pattern": "..o...o...o...o...o...o...o..oo.",
+    "pattern": "......o...............o......o..",
     "source": "lib:sel_dnb:perc",
     "tip_fr": "Petites percussions discrètes qui imitent un « break » : un bout de batterie de vieux disque funk, découpé et accéléré."
    },
@@ -172,7 +172,8 @@
   ],
   "loop": {
    "sound": "sel_dnb:break",
-   "bars": 4
+   "bars": 4,
+   "db": -20
   }
  },
  {
@@ -1485,14 +1486,14 @@
    "voice_lead": true
   },
   "bass": {
-   "pattern": "R-..r.O.R-..r.5.",
+   "pattern": "..R-.r.R..R-.5.O",
    "octave": 2,
    "sound": "pack:sel_pop:808|Basse ronde",
    "glide": false
   },
   "lead": {
    "type": "hook",
-   "pattern": "..5..5.3-.2--.R-..5..5.3-.2--.6-",
+   "pattern": "..5.5..6-..5.3--..5.5..6-..5.2--",
    "arp_rate": 0,
    "octave": 5,
    "sound": "Pluck",
@@ -1514,6 +1515,9 @@
   "lead_tip": "Une petite mélodie simple qui arrive au refrain : chante-la par-dessus, ou remplace-la par ta voix.",
   "pad_tip": "Le piano joue les quatre accords en petits coups qui sautillent : il laisse de la place pour la voix.",
   "bass_tip": "Une basse ronde calée sur la grosse caisse, sur la note principale de chaque accord.",
+  "mix": {
+   "pump": ["808"]
+  },
   "fx": [
    {
     "on": "chords",

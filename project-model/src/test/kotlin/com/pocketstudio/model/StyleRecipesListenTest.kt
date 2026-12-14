@@ -20,9 +20,8 @@ class StyleRecipesListenTest {
     @Test
     fun popKickIsPunchy() {
         val pop = style("pop")
-        // The kick alone in the low end: no pack 808 booming 5 dB over the kit.
-        val bassSound = pop.melody.packSounds[Part.Bass].orEmpty()
-        assertTrue("pop bass is a pack 808: $bassSound", "808" !in bassSound)
+        // The 808 boomed 5 dB over the kit, right on the kick: it ducks under every kick now.
+        assertTrue("pop 808 not ducked by the kick: ${pop.mix}", "808" in pop.mix?.pump.orEmpty())
         // The bass never starts on a kick: every kick lands clean.
         val kick = pop.lines.first { it.role == Role.Kick }
         val kickSteps = (onsets(kick.pattern) + onsets(kick.build.orEmpty())).map { it % 16 }.toSet()

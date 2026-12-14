@@ -1,5 +1,7 @@
 # Avancement
 
+REPRISE 2026-12-14 15 h 10 belge (Benjamin « Reprend complètement le travail »). Prochaine étape exacte : la ligne REPRISE du 2026-12-14 en tête de `docs/audits/ultra/EN-COURS.md`.
+
 PAUSE 2026-12-13 22 h 25 belge (Benjamin). Prochaine étape exacte : voir la ligne PAUSE du 2026-12-13 en tête de `docs/audits/ultra/EN-COURS.md` (réglage 2 à refaire entrer, puis paquet robot A = R1, R2, R4a).
 
 REPRISE 2026-12-07 (Benjamin : « Reprise total »). 2026-12-08 10 h 05 : paquet Morceau entré (CI 1074, F38 à F41-B). Trois équipes au plus (AUDIT-REPRISE § 9.2, choix 1A). Entrés : paquets l33b (CI 1056), l33c (F01, F02, F13 ; CI 1060), l33e (F06, F08, F15 ; CI 1061), l33f (F07, F11, F16 ; CI 1063), l33d (F09, F10, F12 + F12-C/D ; CI 1065). En CI : l33g (C02, F21, F22). Équipes : C03 (cœur), F24 (Accueil), F28 (Barre). En attente de paquet : F20-B, F23 (tuto : balayage avant entrée). Ensuite F24-B, F25, F26/F27 (après C03), C04 (DIALOG-71) et docs/audits/ultra/FILE-COULOIRS.md dans l'ordre, lots de 4 défauts ; lot CAPTURES (48 périmées).

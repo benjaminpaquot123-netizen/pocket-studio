@@ -8,14 +8,14 @@ ec17-s17 (remix/RemixScreen.kt), cymbale (rhythm/RhythmViewModel.kt, ui/AppRoot.
 tutos/acid_techno.json, hard_techno.json, trance.json). Docs communs (DECISIONS, PROGRESS, RETOURS, EN-COURS…) : au chef.
 `A` = `app/src/main/java/com/pocketstudio/app`, `T` = `app/src/test/java/com/pocketstudio/app`.
 
-Compteur : 4 lots, 15 défauts (A 4, B 5, C 2, D 4). Ordre conseillé : A et D tout de suite ; C après le balayage
+Compteur : 4 lots, 16 défauts (A 4, B 5, C 3, D 4). Ordre conseillé : A et D tout de suite ; C après le balayage
 tuto-sweep ; B après l'entrée de ec17-s17 et de cymbale.
 
 ---
 
 ## Fiche A : écrans (acid, mix, choix du mode), 4 défauts
 Rôle : correcteur. Branche : `eq/ecrans-1214` depuis la tête d'intégration du moment.
-Défauts (RETOURS 2026-12-14 l.324, l.327 ; 2026-11-14 l.204) :
+Défauts (RETOURS 2026-12-14 l.324, l.328 ; 2026-11-14 l.204) :
 - A1 Acid défile. « Après « Écris-moi une ligne » (Pro : « Génère-moi un pattern »), l'écran descend tout seul
   jusqu'à la grille de la 303 : je vois mes notes sans faire défiler. » `A/acid/AcidScreen.kt` l.150-169 (bouton
   `acid_generate`, `StepGrid` dessous ; modèle BringIntoViewRequester l.424-435).
@@ -36,7 +36,7 @@ Fin : tests ciblés, `scripts/bench/garde-transverse.sh`, pré-vol textes (texte
 
 ## Fiche B : remix et démarrage, 5 défauts (attend ec17-s17 et cymbale)
 Rôle : correcteur. Branche : `eq/remix-1214`. Ouvrir seulement quand RemixScreen.kt et AppRoot.kt sont libres.
-Défauts (RETOURS 2026-12-14 l.328, l.329 ; 2026-11-21 l.205) :
+Défauts (RETOURS 2026-12-14 l.329, l.330 ; 2026-11-21 l.205) :
 - B1 « L'avertissement dit « mémoire vive (RAM) », jamais « mémoire » seule : je ne confonds plus avec le
   stockage. » `A/remix/RemixMemory.kt` l.41-45, `A/remix/SeparationService.kt` l.229, l.269 ; i18n 14 langues.
   Rouge : `T/RemixMemoryWordingTest#theWarningSaysRam`.
@@ -56,7 +56,7 @@ Défauts (RETOURS 2026-12-14 l.328, l.329 ; 2026-11-21 l.205) :
 Interdits : liste du haut sauf RemixScreen.kt et AppRoot.kt une fois libres ; `A/tuto/**`, `A/mixer/**`, `A/acid/**`.
 Fin : tests ciblés, garde transverse, pré-vol textes, captures Remix (séparation, avertissement) et accueil, relecture neuve.
 
-## Fiche C : tuto techno, 2 défauts (zone tuto : un lot à la fois)
+## Fiche C : tuto techno, 3 défauts (zone tuto : un lot à la fois)
 Exception assumée au minimum de 4 : le tuto est une seule zone, rien d'autre n'y est en attente.
 N'entre qu'après `scripts/bench/tuto-sweep.sh` (0 chapitre bloqué, 0 grave neuf). Branche : `eq/tuto-parties-1214`.
 - C1 « Chapitre « Comprendre les parties » : après l'Intro, l'étape suivante est l'Intro 2, puis le Drop. »
@@ -66,6 +66,10 @@ N'entre qu'après `scripts/bench/tuto-sweep.sh` (0 chapitre bloqué, 0 grave neu
 - C2 « « Déjà fait ! » ne s'affiche que pour une étape vraiment faite : jamais sur le Drop quand je viens
   d'écouter l'Intro. » `A/tuto/TutoController.kt` l.1083, l.1178 ; `A/tuto/TutoPanel.kt` l.1198, l.1454, l.1671.
   Rouge : `T/TechnoMapIntro2NotSkippedTest#alreadyDoneOnlyForADoneStep`.
+- C3 (RETOURS l.327, 2026-12-14 soir) « La dernière écoute, la Montée (première case de la deuxième ligne de la
+  carte), s'affiche aussi : Intro, Intro 2, Drop, Break, Montée, chacune à son tour. » Mêmes fichiers ; une étape
+  sur deux sautée laisse penser à une écoute qui coche aussi l'étape suivante. Rouge :
+  `T/TechnoMapIntro2NotSkippedTest#everyListenStepIsShownInOrder` (les cinq étapes map_* vues une à une).
 Si la cause est dans les données : acid_techno.json a la même suite (pris par cymbale) → noter au chef, ne pas y toucher.
 Interdits : liste du haut, autres tutos/*.json. Fin : tests ciblés, garde transverse, tuto-sweep sur techno, relecture neuve.
 

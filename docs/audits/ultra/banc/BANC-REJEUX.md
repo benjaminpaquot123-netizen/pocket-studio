@@ -1,4 +1,4 @@
-# BANC-REJEUX : 8 rejeux rouges sur 15 (2026-12-14)
+# BANC-REJEUX : 8 rejeux rouges sur 13 (2026-12-14)
 
 Base : `d7cd66670` (intégration `ccr-80af1a1b-mn0wec`). L'appli n'a pas bougé depuis le paquet 19 (`42bf42ab`).
 
@@ -30,7 +30,7 @@ Base : `d7cd66670` (intégration `ccr-80af1a1b-mn0wec`). L'appli n'a pas bougé 
 | t9-d13-volume-cible-nl | rejeu périmé : même changement, « Auto (Boom bap) · −10 LUFS » | `a13659ecf` | oracle mis à jour |
 | t9-s17-glisse-pointille | **défaut de l'appli** : au chapitre 5 (detroit, étape `lead_do`, pt-BR, Pro, police 130 %, phone360), le rouleau ne montre que Fá4 à Sol♯3 (rangées de ~9 px, y 578-655) ; les notes en pointillé (La4, Do5, Mi5) restent au-dessus, hors de vue ; toucher la ligne `tuto_notes_left` ne les amène pas (écrans 4 et 5 identiques, empreinte `6ae1e03f88`), contrairement à `PianoRoll.kt:991-1043` (TutoRollHint.brought) ; un glissé vertical pose une note au lieu de défiler | `ebf1729c1` (SYNTH-1), `256c3d3c8` (TUTOB-47), `826144c60` (TUTOB-25) | rejeu inchangé (identique à `d7cd66670`) ; **rouge**, défaut à trier |
 
-Un défaut du banc corrigé (t9-75-kit, ci-dessus). À proposer au chef : la vraie racine est dans `HumanTester.kt` (remettre `PackStore.resetDefaults` à chaque siège, pour jouer les sièges avec les sons par défaut comme un téléphone). Une autre faiblesse vue, hors de ce lot (`HumanTester.kt`, interdit) : `touche préfixe*` prend le premier nœud du préfixe même s'il ne se touche pas (ec17 : le texte d'aide avant le bouton) ; à proposer au chef.
+Un défaut du banc corrigé (t9-75-kit, ci-dessus). Limite connue, provisoire (2026-12-14) : `-Pdefault.sounds=0` joue les 13 rejeux sans les sons par défaut, un état qu'aucun téléphone n'a depuis `d79007d81` ; avant, c'était déjà le cas de 5 sièges sur 6 (tous sauf le premier de chaque lot) : la correction rend l'état égal, pas plus éloigné du téléphone. Elle tombe quand `HumanTester.kt` remet les sons à chaque siège (ci-dessous) ; t9-75-kit devra alors partir d'un style sans kit offert ou viser la carte « kit offert ». À proposer au chef : la vraie racine est dans `HumanTester.kt` (remettre `PackStore.resetDefaults` à chaque siège, pour jouer les sièges avec les sons par défaut comme un téléphone). Une autre faiblesse vue, hors de ce lot (`HumanTester.kt`, interdit) : `touche préfixe*` prend le premier nœud du préfixe même s'il ne se touche pas (ec17 : le texte d'aide avant le bouton) ; à proposer au chef.
 
 Vert final : `rejeu-defauts.sh` sur les 13 dossiers (la fiche disait 15 ; le dossier en compte 13) : 11 oracles tenus.
 

@@ -15,7 +15,9 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.pocketstudio.app.remix.MyPiecesHost
 import com.pocketstudio.app.remix.StemDestination
 import com.pocketstudio.app.remix.WorkshopTestKit
@@ -48,10 +50,13 @@ class MyPiecesHalfSheetTest {
 
     private lateinit var board: WorkshopTestKit.ShelfBoard
     private var pro by mutableStateOf(false)
-    private val p = Project(drums = DrumPattern().toggle(0, 0)).sanitized().copySceneTo(1)
-        .let { it.copy(song = listOf(SongPart(0, 1), SongPart(1, 1))).sanitized() }
+    private var p = project(2)
 
-    private fun open(pieces: Int = 2) {
+    private fun project(parts: Int) = Project(drums = DrumPattern().toggle(0, 0)).sanitized().copySceneTo(1)
+        .let { it.copy(song = List(parts) { i -> SongPart(i % 2, 1) }).sanitized() }
+
+    private fun open(pieces: Int = 2, parts: Int = 2) {
+        p = project(parts)
         board = WorkshopTestKit.ShelfBoard(tmp.newFolder("shelf"))
         if (pieces > 0) WorkshopTestKit.seed(board.store, "a", "Chanson A", pieces)
         board.parts = listOf("Intro" to 0, "Refrain" to 64)
@@ -136,9 +141,38 @@ class MyPiecesHalfSheetTest {
     }
 
     @Test
+    fun theButtonCoversNothingTheZoomAndTheEndOfTheSongStayInReach() {
+        open(parts = 14)
+        // Simple: scrolled to its end, the song's last button clears « Mes bouts ».
+        repeat(6) { compose.onNodeWithTag("session").performTouchInput { swipeUp() } }
+        compose.waitForIdle()
+        val last = bounds("song_what_plays")
+        val button = bounds("my_pieces")
+        assertTrue("the end of the song scrolls clear of the button ($last / $button)", last.bottom <= button.top)
+        // Pro: the timeline's zoom floats in the same corner; it rises above the button.
+        pro = true
+        compose.waitForIdle()
+        val zoom = bounds("timeline_zoom_out")
+        assertTrue("the zoom is not under the button (${zoom} / ${bounds("my_pieces")})", !zoom.overlaps(bounds("my_pieces")))
+    }
+
+    @Test
     fun noPieceYetNoButton() {
         open(pieces = 0)
         compose.onNodeWithTag("session").assertExists()
         compose.onNodeWithTag("my_pieces").assertDoesNotExist()
+    }
+
+    @Test
+    fun screenshots() {
+        open(pieces = 4)
+        compose.onRoot().captureRoboImage("screenshots/remix/x3_my_pieces_simple.png")
+        compose.onNodeWithTag("my_pieces").performClick()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/remix/x3_my_pieces_sheet.png")
+        compose.onNodeWithTag("my_pieces_scrim").performTouchInput { click(Offset(width / 2f, 40f)) }
+        pro = true
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("screenshots/remix/x3_my_pieces_pro.png")
     }
 }

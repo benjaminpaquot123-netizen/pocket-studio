@@ -23,6 +23,18 @@ Le texte que Benjamin colle en ouvrant une discussion, ou que le chef met dans u
 
 Et la fiche donne, pour chaque défaut, son fichier et ses lignes quand le tri les connaît : l'équipe ne les cherche pas.
 
+### Règle de toute fiche d'audit, de lecture longue ou de mesure : Petit Poucet (Benjamin, 2026-12-15 ; règle dans `CLAUDE.md`, « Travail à plusieurs discussions »)
+
+Le chef l'ajoute d'office, mot pour mot, sans que Benjamin la rappelle :
+
+> **Petit Poucet.** Tu écris tes trouvailles dans ton fichier de rapport au fur et à mesure, une ligne par trouvaille (`fichier:ligne` + constat), et tu fais un commit local à chaque étape : si tu t'arrêtes en route, tes miettes restent. Les lectures longues vont à des sous-agents qui ne te rendent que leurs conclusions, jamais le texte lu.
+
+### Option de fiche : audit commenté (Benjamin, 2026-12-15 ; règle dans `CLAUDE.md`, « Travail à plusieurs discussions »)
+
+Seulement quand Benjamin suit l'audit en direct ; elle remplace alors « Travailler en silence » pour ta discussion, pas pour tes messages au chef :
+
+> **Audit commenté.** Benjamin te suit en direct : commente dans ta discussion au fil de l'eau ce que tu regardes et ce que tu trouves. Français simple, phrases courtes, humour adulte de vieux grincheux qui pique les défauts trouvés ; jamais Benjamin, jamais toi-même. Au chef, toujours une seule ligne.
+
 ## 1. Un siège (vague, pilote ou contrôle) → rôle testeur
 
 > Chef d'orchestre → <NOM>, rôle TESTEUR. Siège <tour> <lot><siège> (<vague | pilote | contrôle du lot <zone>>). Aucune question à Benjamin : une ligne pour moi.

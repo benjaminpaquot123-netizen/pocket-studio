@@ -408,12 +408,13 @@ def source_ignores(roots, classes):
                 continue
             starts = []
             for m in TOP_DECL.finditer(text):
-                # The class's own annotations (lines starting with « @ » just above it) belong to it.
+                # The class's own annotations belong to it: going up, blank lines (a removed KDoc), « @ » lines and
+                # indented or « ) » lines (a multi-line annotation) are its head; any other line at column 0 ends it.
                 start = m.start()
-                while True:
-                    prev = text.rfind("\n", 0, max(start - 1, 0))
-                    line = text[prev + 1:start].strip()
-                    if start == 0 or not line.startswith("@"):
+                while start > 0:
+                    prev = text.rfind("\n", 0, start - 1)
+                    line = text[prev + 1:start - 1]
+                    if line.strip() and not (line.lstrip().startswith(("@", ")")) or line[:1].isspace()):
                         break
                     start = prev + 1
                 starts.append((start, m))

@@ -3,6 +3,7 @@
 package com.pocketstudio.app.acid
 
 import com.pocketstudio.ui.pressScale
+import kotlinx.coroutines.launch
 import com.pocketstudio.app.learn.spot
 import com.pocketstudio.model.i18n.tr
 
@@ -140,6 +141,13 @@ fun AcidScreen(
     val settings by com.pocketstudio.app.settings.SettingsStore.state.collectAsState()
     val english = settings.englishNotes
     val setEnglish: (Boolean) -> Unit = { Notation.setEnglish(context, it) }
+    // Lot écrans-1214, A1: a new line written, the page goes down to the grid by itself (the notes seen, no scroll).
+    val gridBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val generate: () -> Unit = {
+        actions.generate()
+        scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+    }
     // On a tablet the line (generator and steps) on the left; the chosen step and the sound on the right.
     com.pocketstudio.ui.AdaptivePanes(modifier.testTag("acid"), first = {
         AcidTitle(simple)
@@ -149,7 +157,7 @@ fun AcidScreen(
             // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
             Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = actions.generate,
+                    onClick = generate,
                     modifier = Modifier.pressScale().weight(1f).fillMaxHeight().heightIn(min = 56.dp).spot("acid_generate", tr("Nouvelle ligne")).testTag("acid_generate"),
                     shape = RoundedCornerShape(10.dp),
                 ) {
@@ -166,7 +174,7 @@ fun AcidScreen(
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }
-        StepGrid(acid, playing, currentStep, selected, actions, english, setEnglish, simple)
+        StepGrid(acid, playing, currentStep, selected, actions, english, setEnglish, simple, Modifier.bringIntoViewRequester(gridBring))
     }, second = {
         StepEditor(acid, selected, actions, english, simple)
         record?.invoke()
@@ -185,6 +193,7 @@ private fun StepGrid(
     english: Boolean,
     setEnglish: (Boolean) -> Unit,
     simple: Boolean = false,
+    modifier: Modifier = Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val playStep = if (currentStep >= 0) currentStep % acid.length else -1
     val pages = (acid.length + AcidPattern.STEPS_PER_PAGE - 1) / AcidPattern.STEPS_PER_PAGE
@@ -194,7 +203,7 @@ private fun StepGrid(
     // While playing, the grid shows the bar being heard (unless the user picked one).
     val shown = if (playing && follow && playStep >= 0) playStep / AcidPattern.STEPS_PER_PAGE else page
     val chipColors = pillColors()
-    NeonCard {
+    NeonCard(modifier) {
         // Tour 11, mo20 (« LIGNE DE / BASSE · BASE / DO » beside the chip at Taille 130 %): the title stays on one line.
         // Where it and the notation chip cannot share one, the title keeps the line (cut at its « · » when even alone
         // it would wrap) and the root's name goes below, beside the chip.

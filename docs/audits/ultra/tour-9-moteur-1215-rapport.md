@@ -28,7 +28,7 @@ Le pire bloc de la base est le tout premier bloc joué ; MOTEUR-CHARGE-2 (fini, 
 
 tests: com.pocketstudio.app.report.BugReportTextTest
 
-chemin: rapport de bug, ligne du flux de sortie (mode, MMAP) | test: com.pocketstudio.app.report.BugReportTextTest#saysEverythingInFrench
+chemin: rapport de bug, ligne du flux de sortie (mode, MMAP) | test: BugReportTextTest#saysEverythingInFrench
 
 Le lot ne touche que le moteur (preuve : engine/host-tests, moteur_v21_output) ; la classe ci-dessus garde la ligne du rapport qui lit le même StreamInfo, inchangée tant que l'index 18 n'est pas lu côté Kotlin.
 fichiers: engine/src/main/cpp/android/AudioHost.h, engine/src/main/cpp/android/AudioHost.cpp, engine/src/main/cpp/android/JniBridge.cpp, engine/host-tests/moteur_v21_output.cpp

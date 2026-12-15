@@ -69,7 +69,7 @@ class StyleRecipesListenTest {
     @Test
     fun popBassTipSaysWhatPlays() {
         // D1 moved the pop bass off the kick steps: its tip says so, in the guide and in every language.
-        val tip = style("pop").tips[Part.Bass].orEmpty()
+        val tip = style("pop").melody.tips[Part.Bass].orEmpty()
         assertTrue("pop bass tip still says the bass sits on the kick: $tip", "calée sur la grosse caisse" !in tip && "entre" in tip)
         val guide = javaClass.classLoader!!.getResource("guides/pop.json")!!.readText()
         assertTrue("guides/pop.json keeps the old bass tip", "calée sur la grosse caisse" !in guide && tip in guide)

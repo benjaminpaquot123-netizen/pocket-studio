@@ -61,6 +61,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
@@ -323,6 +327,11 @@ fun CutScreen(
                   androidx.compose.runtime.SideEffect { cutCurveCompositions++ }
                   val scroll = rememberScrollState()
                   val scrolls = tight || scrollsAll
+                  // Tour 9, R6 (audit remix 1215): with 8 pieces on a 640 dp phone, no piece was wholly in view and only a
+                  // fade said more waited below. Where the column scrolls over its pieces, « ↓ N autres » counts them.
+                  // The chip floats over the column's bottom-end corner (no strip of its own, as ScrollHintBox's): a strip would
+                  // take the curve's bottom, where a left thumb chooses a piece (seat Ba-2, RemixLeftThumbSeatTest a7).
+                  val hint = if (tight) remember(scroll) { PiecesBelow(scroll) } else null
                   // Tour 7, lot 2 D3 (2c #16): a message (« Listo… ») grows the send bar at the scroll's end; the column
                   // follows it down, so the message and the four buttons stay in view instead of going under the bar.
                   val said = busy ?: note ?: message
@@ -344,7 +353,8 @@ fun CutScreen(
                           scroll.animateScrollTo(if (bigText && top >= 0f) top.toInt().coerceAtMost(scroll.maxValue) else scroll.maxValue)
                       }
                   }
-                  Column(if (scrolls) Modifier.fillMaxSize().verticalScroll(scroll) else Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                  @Composable
+                  fun column() = Column(if (scrolls) Modifier.fillMaxSize().verticalScroll(scroll) else Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // The stem chips stay on top in « Phrases » (over the pieces' list that scrolls below) and in « Un bout »
                     // when the screen scrolls (a large font): the whole column is reached by scrolling, so they read first.
                     // Landscape (wide) keeps them with the tools in the side column.
@@ -376,7 +386,7 @@ fun CutScreen(
                         if (model.single && !bigText) AutoRow(model, finding, onAuto = { pick(it) })
                         if (model.single) SpanRow(model, actions, work, onSet = ::letGo) else {
                             ToolRow(model, actions, work)
-                            PieceList(model, actions, work, if (tight) Modifier.heightIn(max = 240.dp) else Modifier.weight(1f))
+                            PieceList(model, actions, work, if (tight) Modifier.heightIn(max = 240.dp) else Modifier.weight(1f), hint)
                         }
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
                         // Bajo / Resto » go to the bottom of the controls (under the tools), in the lower third a one-handed
@@ -387,8 +397,12 @@ fun CutScreen(
                     }
                     tail()
                   }
+                  androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().onGloballyPositioned { hint?.viewport = it; hint?.recount() }) {
+                      column()
+                  }
                   // Tour 6, R3 (seat B a, screen 28: « plus aucun outil listé »): something waits below, the bottom fades.
                   if (scrolls && scroll.canScrollForward) ScrollMore(Modifier.align(Alignment.BottomCenter))
+                  if (hint != null && hint.hidden > 0 && scroll.value == 0) PiecesBelowChip(hint, Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 8.dp))
                 }
                 if (wide) {
                     Row(Modifier.weight(1f).padding(start = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -441,6 +455,60 @@ private fun ScrollMore(modifier: Modifier) {
             .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Transparent, Neon.Background)))
             .testTag("cut_more"),
     )
+}
+
+/**
+ * Tour 9, R6 (audit remix 1215): with 8 pieces on a 640 dp phone, no piece was wholly in view and only a fade said more
+ * waited below. The pieces not wholly in the column's view are counted here (as ScrollHintState counts a home screen's
+ * cards), for a « ↓ N autres » chip while the column is at its top.
+ */
+@Stable
+private class PiecesBelow(val scroll: androidx.compose.foundation.ScrollState) {
+    var hidden by mutableIntStateOf(0)
+        private set
+    var viewport: androidx.compose.ui.layout.LayoutCoordinates? = null
+    val items = LinkedHashMap<Int, androidx.compose.ui.layout.LayoutCoordinates>()
+    private var first: Float? = null
+
+    fun recount() {
+        val v = viewport?.takeIf { it.isAttached } ?: return
+        var n = 0
+        var top: Float? = null
+        for (c in items.values) {
+            if (!c.isAttached) continue
+            val y = v.localPositionOf(c, androidx.compose.ui.geometry.Offset.Zero).y
+            if (y + c.size.height > v.size.height + 1f) {
+                n++
+                val inList = y + scroll.value
+                if (top == null || inList < top) top = inList
+            }
+        }
+        first = top
+        if (hidden != n) hidden = n
+    }
+
+    suspend fun next(margin: Float) {
+        val target = (first?.minus(margin) ?: (scroll.value + (viewport?.size?.height ?: 0) * 0.8f)).toInt().coerceIn(0, scroll.maxValue)
+        scroll.animateScrollTo(target)
+    }
+}
+
+/** « ↓ 6 autres », as the lists' chip (rule 17 of docs/DESIGN.md), floating over the column's corner: a touch brings them up. */
+@Composable
+private fun PiecesBelowChip(state: PiecesBelow, modifier: Modifier) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val margin = with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.toPx() }
+    val shape = RoundedCornerShape(50)
+    Row(
+        modifier.heightIn(min = 48.dp).shadow(6.dp, shape).clip(shape).background(Neon.SurfaceHigh).border(1.dp, Neon.Outline, shape)
+            .clickable(role = Role.Button, onClickLabel = tr("Faire défiler")) { scope.launch { state.next(margin) } }
+            .padding(horizontal = 16.dp)
+            .testTag("scroll_hint"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("↓ " + trCount(state.hidden, "1 autre", "%d autres"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold,
+            color = Neon.TextPrimary, maxLines = 1, modifier = Modifier.testTag("scroll_hint_words"))
+    }
 }
 
 @Composable
@@ -713,8 +781,10 @@ private fun Tool(icon: ImageVector, label: String, tag: String, modifier: Modifi
 
 /** « Tes bouts · 6 », « Tout choisir », then the pieces three by three: number, length, tick, ▶. */
 @Composable
-private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, modifier: Modifier) {
+private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, modifier: Modifier, hint: PiecesBelow? = null) {
     val pieces = model.pieces
+    // Tour 9, R7: a piece says whose it is, « Voix 1 », « Batterie 2 » (worked out here, nothing saved).
+    val stemName = StemStore.label(Demucs.STEMS[model.stem.coerceIn(0, Demucs.STEMS.size - 1)])
     val chosen = model.chosen.toSet()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -739,7 +809,8 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
                     row.forEach { i ->
                         val sel = model.selection(i)
                         val heard = work.value.playing?.let { p -> sel != null && p.stem == sel.stem && p.startFrame == sel.startFrame && p.endFrame == sel.endFrame } == true
-                        PieceTile(i, pieces[i].frames, pieces[i].loop, i in chosen, heard, Modifier.weight(1f),
+                        PieceTile(i, "$stemName ${i + 1}", pieces[i].frames, pieces[i].loop, i in chosen, heard,
+                            Modifier.weight(1f).then(if (hint != null) Modifier.onGloballyPositioned { hint.items[i] = it; hint.recount() } else Modifier),
                             onTick = { model.toggleChosen(i) },
                             onPlay = { if (heard) actions.stop() else sel?.let { actions.play(it, loop = pieces[i].loop) } })
                     }
@@ -755,33 +826,42 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
 }
 
 @Composable
-private fun PieceTile(i: Int, frames: Long, loop: Boolean, ticked: Boolean, heard: Boolean, modifier: Modifier, onTick: () -> Unit, onPlay: () -> Unit) {
+private fun PieceTile(i: Int, name: String, frames: Long, loop: Boolean, ticked: Boolean, heard: Boolean, modifier: Modifier, onTick: () -> Unit, onPlay: () -> Unit) {
     val color = pieceColor(i)
     val shape = RoundedCornerShape(14.dp)
     val ground = androidx.compose.ui.graphics.lerp(Neon.Surface, color, 0.28f)
+    // Tour 9, R5 (audit remix 1215): a touch on the piece plays it, a second one stops it (the whole tile, not a 40 dp
+    // corner); its box, 48 dp in the top corner, chooses it (Fix 2, n° 7: a checkbox says whether it is ticked).
     Box(
         modifier.heightIn(min = 76.dp).clip(shape).background(ground)
             .border(if (ticked) 2.dp else 0.dp, if (ticked) Neon.Cyan else Color.Transparent, shape)
-            // Fix 2, n° 7: a checkbox says whether it is ticked.
-            .toggleable(value = ticked, role = Role.Checkbox, onValueChange = { onTick() })
-            .semantics { contentDescription = tr("Bout %d", i + 1) }
-            .testTag("cut_piece_$i"),
+            .clickable(role = Role.Button, onClick = onPlay)
+            .testTag("cut_piece_play_$i"),
     ) {
-        Column(Modifier.padding(start = 12.dp, top = 8.dp)) {
-            Text((i + 1).toString() + if (loop) " ⟲" else "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
-            Text(boardClock(frames), style = MonoStyle, color = Neon.TextSecondary)
+        Column(Modifier.padding(start = 10.dp, top = 8.dp, end = 44.dp, bottom = 8.dp)) {
+            Text(name + if (loop) " ⟲" else "", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
+                maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Icon(if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = if (heard) tr("Arrêter") else tr("Écouter"),
+                    tint = if (heard) Neon.Acid else Neon.TextPrimary, modifier = Modifier.size(18.dp))
+                Text(boardClock(frames), style = MonoStyle, color = Neon.TextSecondary, maxLines = 1)
+            }
         }
-        Icon(
-            if (ticked) Icons.Filled.CheckBox else Icons.Filled.CheckBoxOutlineBlank, contentDescription = null,
-            tint = if (ticked) Neon.Cyan else Neon.TextSecondary,
-            modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(24.dp),
-        )
-        IconButton(onClick = onPlay, modifier = Modifier.align(Alignment.BottomEnd).size(40.dp).testTag("cut_piece_play_$i")) {
-            Icon(if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = if (heard) tr("Arrêter") else tr("Écouter"),
-                tint = if (heard) Neon.Acid else Neon.TextPrimary)
+        Box(
+            Modifier.align(Alignment.TopEnd).size(48.dp)
+                .toggleable(value = ticked, role = Role.Checkbox, onValueChange = { onTick() })
+                .semantics { contentDescription = tr("Bout %d", i + 1) }
+                .testTag("cut_piece_$i"),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                if (ticked) Icons.Filled.CheckBox else Icons.Filled.CheckBoxOutlineBlank, contentDescription = null,
+                tint = if (ticked) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.size(24.dp),
+            )
         }
     }
 }
+
 
 /** At the bottom: how many pieces are ticked and how long, then where they go; what was done, or why not. */
 @Composable

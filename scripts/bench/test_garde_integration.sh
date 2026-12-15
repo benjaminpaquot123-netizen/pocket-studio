@@ -93,6 +93,10 @@ alone "a package entry that names no commit is refused" 1 "fusion(s) faite(s) à
 git checkout -q -b eq/paquet-t int; echo t > t.kt; git add t.kt; git commit -q -m "lot t"; git checkout -q int
 merge eq/paquet-t "Merge package t $(git rev-parse --short eq/paquet-t) (CI 81 green) into integration [skip ci]"
 alone "a package entry that names the head it merges passes" 0 "entrée de paquet : "
+# Second review: a branch name that ends in digits (a date) must not hide the sha written after it.
+git checkout -q -b eq/paquet-20261215 int; echo r > r.kt; git add r.kt; git commit -q -m "lot r"; git checkout -q int
+merge eq/paquet-20261215 "Merge package eq/paquet-20261215 $(git rev-parse --short eq/paquet-20261215) (CI 83 green) into integration [skip ci]"
+alone "a package entry whose branch name ends in a date still names its head" 0 "entrée de paquet : "
 # A text is a .md at the root or under docs/. A .md that ships inside the app (or sits beside a script) is read by
 # the app or by a test: a hand merge that brings one is refused as any hand merge.
 mkdir -p app/src/main/assets

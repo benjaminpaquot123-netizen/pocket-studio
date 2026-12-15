@@ -46,7 +46,8 @@ class LightFiles(unittest.TestCase):
         self.put("scripts/ci/controles-rapides.sh", "grep -q regle docs/REGLES.md\nscripts/bench/pre.sh --rapide\n")
         self.put("scripts/bench/pre.sh", "for t in scripts/bench/test_deux.py; do python3 -I $t; done\n# not scripts/bench/test_banc.py\n")
         self.put("scripts/bench/test_deux.py", 'open("docs/banc/deux.md")\n')
-        self.put("scripts/live.sh", "# reads docs/COMMENTAIRE.md, says this comment\ncat docs/son/cible.md\nscripts/outil.py\n")
+        self.put("scripts/live.sh", "# reads docs/COMMENTAIRE.md, says this comment\ncat docs/son/cible.md\nscripts/outil.py\npython3 -I scripts/bench/test_trois.py\n")
+        self.put("scripts/bench/test_trois.py", 'open("docs/banc/trois.md")\n')
         self.put("scripts/outil.py", 'open("docs/plan/niveaux.md")  # not docs/APRES-DIESE.md\n')
         self.put("scripts/jamais-appele.sh", "cat docs/ORPHELIN.md\n")
         self.put("scripts/bench/test_banc.py", 'open("docs/banc/attendu.md")\nimport mesure\n')
@@ -58,7 +59,7 @@ class LightFiles(unittest.TestCase):
         for doc in ("docs/REGLES.md", "docs/COMMENTAIRE.md", "docs/son/cible.md", "docs/plan/niveaux.md", "docs/APRES-DIESE.md",
                     "docs/ORPHELIN.md", "THIRD_PARTY.md", "docs/DECISIONS.md", "docs/lots/L01.md", "docs/gabarits/fiche.md",
                     "docs/EN-COURS.md", "README.md", "docs/copie/THIRD_PARTY.md", "docs/donnees.tsv", "app/NOTES.md",
-                    "docs/banc/attendu.md", "docs/banc/seuils.md", "docs/banc/outil.md", "docs/banc/deux.md"):
+                    "docs/banc/attendu.md", "docs/banc/seuils.md", "docs/banc/outil.md", "docs/banc/deux.md", "docs/banc/trois.md"):
             self.put(doc, "texte\n")
         self.light = etendue.Light(self.root)
 
@@ -108,6 +109,10 @@ class LightFiles(unittest.TestCase):
         """Review of the lot: the sound benches run bench test scripts themselves; what those read is heavy."""
         self.assertIn("scripts/bench/test_banc.py", self.light.why("docs/banc/attendu.md") or "light")
         self.assertIn("scripts/bench/mesure.py", self.light.why("docs/banc/seuils.md") or "light")
+
+    def test_a_test_script_a_script_of_a_heavy_job_runs_is_read_too(self):
+        """Second review: the path written in a script a heavy job reaches is a call as well."""
+        self.assertIn("scripts/bench/test_trois.py", self.light.why("docs/banc/trois.md") or "light")
 
     def test_a_test_script_only_the_every_scope_jobs_run_stays_out(self):
         self.assertTrue(self.light("docs/banc/outil.md"), self.light.why("docs/banc/outil.md"))

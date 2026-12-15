@@ -52,12 +52,30 @@ git push -q origin int
 git fetch -q origin
 check "a hand merge of texts only passes, named" 0 "textes seuls : "
 check "a hand merge of texts only is counted" 0 "3 fusion(s)"
+# Lot « file-rapide »: the entry of a package (the chef's merge after its green CI) passes without a pardon line when
+# it names the package and its green CI, and the code after the merge is exactly the code of the package's head, the
+# one that CI judged: the integration brought nothing but texts written meanwhile (run 1156 was red on 37a6ff466).
+git checkout -q -b eq/paquet-z int; echo z > z.kt; git add z.kt; git commit -q -m "lot z"
+git checkout -q int; echo log >> notes.md; git add notes.md; git commit -q -m "docs: log of the day"
+merge eq/paquet-z "Merge package z $(git rev-parse --short eq/paquet-z) (CI 77 green) into integration [skip ci]"
+git push -q origin int
+git fetch -q origin
+check "the entry of a package with its green CI passes, named" 0 "entrée de paquet : "
+check "the entry of a package is counted" 0 "4 fusion(s)"
 # A hand merge of a text and a code file: red, as any hand merge.
 git checkout -q -b eq/mixed int; echo m >> notes.md; echo m >> code.kt; git add notes.md code.kt; git commit -q -m "notes and code"
 git checkout -q int; merge eq/mixed "docs: merge notes, and a bit of code"
 git push -q origin int
 git fetch -q origin
 check "a hand merge of a text and a code file is refused" 1 "docs: merge notes, and a bit of code"
+# A merge that names a package and a green CI, on a package that did not hold the integration's code: the code after
+# the merge is not the code its CI judged. Red, as any hand merge.
+git checkout -q -b eq/paquet-w int; echo w > w.kt; git add w.kt; git commit -q -m "lot w"
+git checkout -q int; echo c > c.kt; git add c.kt; git commit -q -m "code written on the integration meanwhile"
+merge eq/paquet-w "Merge package w (CI 78 green) into integration"
+git push -q origin int
+git fetch -q origin
+check "a package entry whose code is not the package's head is refused" 1 "Merge package w (CI 78 green) into integration"
 # A hand merge on the integration: red, named.
 git checkout -q int
 work eq/hand h.txt; merge eq/hand "Merge branch 'eq/hand' into int"

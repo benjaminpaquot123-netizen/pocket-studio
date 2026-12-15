@@ -68,7 +68,7 @@ class RetouchOpensCutTest {
         assertEquals(piece.start, span.start)
         assertEquals(piece.end, span.end)
         assertEquals(piece.id, span.id)
-        compose.onNodeWithTag("cut_span_length").assertTextContains("0:04", substring = true)
+        compose.onNodeWithTag("cut_span_length", useUnmergedTree = true).assertTextContains("0:04", substring = true)
         // The workshop still has its three pieces, none more.
         assertEquals(3, board.store.pieces("a").size)
         // « Retour »: back where the retouch came from.

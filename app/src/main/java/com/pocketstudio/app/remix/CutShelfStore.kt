@@ -88,6 +88,17 @@ class CutShelfStore internal constructor(
         return copy.id
     }
 
+    /**
+     * X5: the piece back in its song's cut as « Un bout », to move its bounds (false: no such piece). No step to
+     * undo: the cut screen's own steps undo what the bars do next.
+     */
+    @Synchronized
+    fun retouch(setId: String, id: String): Boolean {
+        if (state.value.piece(setId, id) == null) return false
+        put(state.value.retouch(setId, id))
+        return true
+    }
+
     /** The piece was sent (to a pad, to the song): the cut screen no longer moves or removes it. No step to undo. */
     @Synchronized
     fun free(setId: String, id: String) {

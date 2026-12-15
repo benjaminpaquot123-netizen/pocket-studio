@@ -105,6 +105,7 @@ fun WorkshopScreen(
     onDeleteSong: (String) -> Unit = {},
     projectSong: String? = null,
     onGo: (Landing.Kind) -> Unit = {},
+    onRetouch: ((String, ShelfPiece) -> Unit)? = null,
 ) {
     BackHandler(onBack = onClose)
     val store = remember(actions) { actions.cutShelf() }
@@ -232,6 +233,13 @@ fun WorkshopScreen(
                 store, id, p, heard(id, p), onHear = { hear(id, p) },
                 onRemoved = { gone -> removed = gone.name; sheet = null },
                 onClose = { sheet = null },
+                onRetouch = onRetouch?.takeIf { sets.any { it.id == id } }?.let { retouch ->
+                    {
+                        if (heard(id, p)) actions.stop()
+                        sheet = null
+                        retouch(id, p)
+                    }
+                },
             )
         }
     }

@@ -262,6 +262,23 @@ fun RemixScreen(
     // Remix audit 1215, W1/W3: the workshop (every piece cut, song by song) takes the whole page; « ← » or Back
     // closes it. The value is the song shown open ("": the one cut last).
     var workshopOpen by rememberSaveable { mutableStateOf<String?>(null) }
+    // Audit ultra round 1, n° 1 (above the workshop: its « Retoucher dans la chanson › » goes through it too): a card's « Découper ce que je veux »: the cut screen opens once the song's stems are in.
+    var cutFor by rememberSaveable { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(cutFor, ui.board?.setId) {
+        if (cutFor != null && ui.board?.setId == cutFor) {
+            cutFor = null
+            cutOpen = true
+        }
+    }
+    val cutSong: (StemSet) -> Unit = { set ->
+        if (ui.board?.setId == set.id) cutOpen = true
+        else {
+            cutFor = set.id
+            actions.cutSong(set)
+        }
+    }
+    // Remix audit 1215, X5: the song whose cut was opened from a piece's sheet; the cut's « Retour » comes back to it.
+    var cutBack by rememberSaveable { mutableStateOf<String?>(null) }
     workshopOpen?.let { asked ->
         val project = ui.remix.setId.takeIf { !ui.home }
         WorkshopScreen(
@@ -277,6 +294,14 @@ fun RemixScreen(
             onDeleteSong = { id -> ui.sets.firstOrNull { it.id == id && it.usedBy.isEmpty() && id != project }?.let { actions.delete(it) } },
             // W8: the banner's way there (the live pads are in the Live).
             onGo = { if (it == Landing.Kind.TRACK) actions.seeSong() else actions.openLive() },
+            // X5: the piece's bounds are moved where they were cut, on its own track, as « Un bout ».
+            onRetouch = { setId, piece ->
+                actions.board.cutShelf()?.retouch(setId, piece.id)
+                CutVisits.keep(actions.board, setId, com.pocketstudio.model.AutoCut.Selection, piece.stem)
+                workshopOpen = null
+                cutBack = setId
+                ui.sets.firstOrNull { it.id == setId }?.let(cutSong)
+            },
         )
         return
     }
@@ -284,8 +309,10 @@ fun RemixScreen(
         val board = ui.board
         CutWithStructure(structure) {
             CutScreen(
-                board, actions.board, onClose = { cutOpen = false; actions.cutClosed() }, onSee = actions.seeSong,
-                onWorkshop = { cutOpen = false; actions.cutClosed(); workshopOpen = board.setId },
+                board, actions.board,
+                onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },
+                onSee = actions.seeSong,
+                onWorkshop = { cutOpen = false; actions.cutClosed(); cutBack = null; workshopOpen = board.setId },
             )
         }
         return
@@ -326,21 +353,6 @@ fun RemixScreen(
             confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else downloadThenPick() },
             dismiss = { modelAsk = null },
         )
-    }
-    // Audit ultra round 1, n° 1: a card's « Découper ce que je veux »: the cut screen opens once the song's stems are in.
-    var cutFor by rememberSaveable { mutableStateOf<String?>(null) }
-    androidx.compose.runtime.LaunchedEffect(cutFor, ui.board?.setId) {
-        if (cutFor != null && ui.board?.setId == cutFor) {
-            cutFor = null
-            cutOpen = true
-        }
-    }
-    val cutSong: (StemSet) -> Unit = { set ->
-        if (ui.board?.setId == set.id) cutOpen = true
-        else {
-            cutFor = set.id
-            actions.cutSong(set)
-        }
     }
     androidx.compose.runtime.LaunchedEffect(cutAsked) {
         val asked = cutAsked ?: return@LaunchedEffect

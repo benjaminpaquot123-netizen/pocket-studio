@@ -41,5 +41,6 @@
   "Il sert ici : %s.": "使用中：%s。",
   "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "アトリエから削除しても、そちらには影響しません。プロジェクトからは何も消えません。",
   "Copie ajoutée : « %s ».": "コピーを追加しました：「%s」。",
-  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "この曲には保存できるパーツがもう上限まであります。何もコピーされませんでした。"
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "この曲には保存できるパーツがもう上限まであります。何もコピーされませんでした。",
+  "Retoucher dans la chanson ›": "曲の中で調整 ›"
 }

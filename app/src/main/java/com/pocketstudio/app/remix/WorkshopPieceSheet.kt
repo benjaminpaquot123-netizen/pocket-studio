@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PlayArrow
@@ -149,7 +150,8 @@ internal val SHEET_COLORS = 1..minOf(CutShelf.COLORS, PIECE_COLORS.size)
  * Remix audit 1215, X4 (maquette E2): a piece's sheet, half the screen high over a veil, opened by the tile's « ⋯ »
  * corner. Its name (kept on « OK », on the keyboard's done and when the sheet closes), six colours, « Écouter » in big,
  * « Dupliquer », « Supprimer ». Where the piece serves is said: deleting it here takes nothing out of a song, a pad or
- * the Live (the shelf alone changes). [onRemoved] then offers « Annuler » (the shelf's undo).
+ * the Live (the shelf alone changes). [onRemoved] then offers « Annuler » (the shelf's undo). [onRetouch] (X5) opens
+ * the song's cut on the piece, to move its bounds.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -161,6 +163,7 @@ internal fun PieceSheet(
     onHear: () -> Unit,
     onRemoved: (ShelfPiece) -> Unit,
     onClose: () -> Unit,
+    onRetouch: (() -> Unit)? = null,
 ) {
     val focus = LocalFocusManager.current
     var name by remember(piece.id) { mutableStateOf(piece.name) }
@@ -222,6 +225,16 @@ internal fun PieceSheet(
             Button(onClick = onHear, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("piece_sheet_hear")) {
                 Icon(if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null)
                 Text(" " + if (heard) tr("Arrêter") else tr("Écouter"), style = MaterialTheme.typography.titleMedium)
+            }
+            // X5: the bounds moved where they were cut (null: the song's stems are no longer on the phone).
+            onRetouch?.let { retouch ->
+                OutlinedButton(
+                    onClick = { keep(); retouch() },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("piece_sheet_retouch"),
+                ) {
+                    Icon(Icons.Filled.ContentCut, contentDescription = null)
+                    Text(" " + tr("Retoucher dans la chanson ›"), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
             }
             if (piece.uses.isNotEmpty()) {
                 val where = piece.uses.reversed().map { it.label() }.joinToString(" · ")

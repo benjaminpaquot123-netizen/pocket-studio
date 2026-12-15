@@ -342,6 +342,33 @@ data class CutShelf(
         return withSong(song.copy(pieces = song.pieces.map { if (it.id == id) it.copy(free = true) else it }, board = board))
     }
 
+    /**
+     * Remix audit 1215, X5: piece [id] back in its song's cut, as « Un bout » of its stem, to move its bounds: the
+     * same piece (identity, name, colour, uses) follows the bars again. A piece « Un bout » held before is set free
+     * (kept as it is); a piece of the stem's list leaves the list (a hole, the others where they were).
+     */
+    fun retouch(setId: String, id: String): CutShelf {
+        val song = song(setId) ?: return this
+        val piece = song.pieces.firstOrNull { it.id == id } ?: return this
+        val span = CutPiece(piece.start, piece.end, piece.loop).stamped(piece)
+        val held = song.board.firstOrNull { it.stem == piece.stem }?.span?.id?.takeIf { it.isNotEmpty() && it != id }
+        val freed = held?.let { free(setId, it) } ?: this
+        val before = freed.song(setId) ?: return this
+        val stem = before.board.firstOrNull { it.stem == piece.stem }
+        val placed = if (stem == null) StemCuts(piece.stem, emptyList(), span = span) else {
+            val at = stem.pieces.indexOfFirst { it.id == id }
+            if (at < 0) stem.copy(span = span) else stem.copy(
+                pieces = stem.pieces.filterIndexed { i, _ -> i != at },
+                chosen = stem.chosen.filter { it != at }.map { if (it > at) it - 1 else it },
+                span = span,
+            )
+        }
+        val board = if (stem == null) (before.board + placed).sortedBy { it.stem } else before.board.map { if (it.stem == placed.stem) placed else it }
+        val pieces = before.pieces.map { if (it.id == id) it.copy(free = false, span = true) else it }
+        val next = before.copy(pieces = pieces, board = board)
+        return if (next == song) this else freed.withSong(next)
+    }
+
     /** As read from a file: without what cannot be a piece (no identity, twice the same, outside the stems). */
     fun sanitized(): CutShelf {
         val clean = songs.filter { it.setId.isNotBlank() }.distinctBy { it.setId }.map { s ->

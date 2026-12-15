@@ -123,7 +123,7 @@ fun rememberCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
 /** The cut screen's state for [ui] as it opens (outside composition, so a test opens it as the screen does). */
 internal fun openCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
     val last = CutVisits.last(actions, ui.setId)
-    return CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), actions::saveCuts, mode = last?.first ?: AutoCut.Selection)
+    return CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), actions::saveCuts, mode = last?.first ?: AutoCut.Selection, shelf = actions.cutShelf(), title = ui.name)
         .also { m -> last?.second?.let { m.stem = it } }
 }
 
@@ -873,10 +873,15 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
     val busy = work.value.busy
     val message = work.value.message
     var again by remember { mutableStateOf<List<StemSelection>?>(null) }
+    // A2: whatever is sent is in the workshop, and « Un bout » sent makes room for another.
+    fun send(those: List<StemSelection>, dest: StemDestination) {
+        actions.sendPieces(those, dest)
+        model.sent()
+    }
     again?.let { those ->
         PadsAgainDialog(
             several = those.size > 1,
-            onSend = { again = null; CutVisits.sentToPads(actions, those); actions.sendPieces(those, StemDestination.Pad()) },
+            onSend = { again = null; CutVisits.sentToPads(actions, those); send(those, StemDestination.Pad()) },
             onDismiss = { again = null },
         )
     }
@@ -914,12 +919,12 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
             // Lot F51, SONS-08: a piece already on a pad is asked about before a copy is made.
             Send(Icons.Filled.GridView, tr("Sur les pads"), "cut_to_pads", enabled, main = true) {
                 if (CutVisits.onPads(actions, sels)) again = sels
-                else { CutVisits.sentToPads(actions, sels); actions.sendPieces(sels, StemDestination.Pad()) }
+                else { CutVisits.sentToPads(actions, sels); send(sels, StemDestination.Pad()) }
             }
-            Send(Icons.Filled.ViewStream, tr("Dans le Live"), "cut_to_live", enabled) { actions.sendPieces(sels, StemDestination.Live) }
+            Send(Icons.Filled.ViewStream, tr("Dans le Live"), "cut_to_live", enabled) { send(sels, StemDestination.Live) }
             // The bookmark of « Garder dans ma bibliothèque » (Tableau des pistes), not a favourite's star.
-            Send(Icons.Filled.BookmarkAdd, tr("Garder"), "cut_to_library", enabled) { actions.sendPieces(sels, StemDestination.Mine) }
-            Send(Icons.Filled.ViewDay, tr("Sur une piste"), "cut_to_track", enabled) { actions.sendPieces(sels, StemDestination.Track()) }
+            Send(Icons.Filled.BookmarkAdd, tr("Garder"), "cut_to_library", enabled) { send(sels, StemDestination.Mine) }
+            Send(Icons.Filled.ViewDay, tr("Sur une piste"), "cut_to_track", enabled) { send(sels, StemDestination.Track()) }
         }
     }
 }

@@ -88,6 +88,9 @@ interface StemBoardHost {
     /** Lot C: the cut screen's pieces kept in the project ([Project.songCuts]), no undo step; a stand-in may ignore them. */
     fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {}
 
+    /** The workshop's shelf (A2): the cut screen keeps every song's pieces there; a stand-in has none. */
+    fun cutShelf(): CutShelfStore? = null
+
     /**
      * Lot D2: [pcm] (cut at [bpm], the song's tempo) in brick [scene]'s cell of the Live grid's remix
      * column, named [name], taken from stem [stem] at [fromSeconds] into the song; one undo step.
@@ -327,6 +330,8 @@ class StemBoardRouter(
         host.project().songCuts.sanitized(setId, frames)
 
     override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) = host.saveCuts(cuts)
+
+    override fun cutShelf(): CutShelfStore? = host.cutShelf()
 
     override suspend fun autoCuts(setId: String, stem: Int, mode: com.pocketstudio.model.AutoCut, from: Long, to: Long): List<LongRange>? =
         try {

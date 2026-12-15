@@ -64,12 +64,18 @@ class CutModel(
         return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: mine
     }
 
+    /** A gesture of the user's has changed the cuts: until then, the workshop is told nothing (opening keeps nothing). */
+    private var touched = false
+
     /**
      * Every change goes to the shelf first, which gives each piece its identity, name and colour; the project then
-     * keeps the cuts with them. The ticks stay ours: the shelf only knows the ones made on purpose.
+     * keeps the cuts with them. The ticks stay ours: the shelf only knows the ones made on purpose. A change the
+     * screen makes by itself ([shelve] false: the first auto cuts, « Un bout » placed) reaches the shelf only with
+     * the user's first gesture.
      */
-    private fun save() {
-        shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
+    private fun save(shelve: Boolean = true) {
+        if (shelve) touched = true
+        if (touched) shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
             cuts = cuts.copy(stems = cuts.stems.map { sc ->
                 val st = stamped.of(sc.stem)
                 if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span)
@@ -89,8 +95,14 @@ class CutModel(
         cuts = cuts.with(stemCuts().copy(span = sent.unknown()))
     }
 
-    /** The cut screen sent [toSend] somewhere (a pad, the Live, a track). */
-    fun sent() = Unit
+    /**
+     * The cut screen sent [toSend] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
+     * now, and « Un bout » sent stays there as it is while the two bars make another piece.
+     */
+    fun sent() {
+        save()
+        if (single) startAnother()
+    }
 
     /** The stem shown (0 drums, 1 bass, 2 other, 3 voice): the voice first, it is what is cut most. */
     var stem by mutableIntStateOf(VOCALS_STEM)
@@ -240,7 +252,7 @@ class CutModel(
         val auto = if (found.isEmpty()) s.auto else mode.name
         val span = s.span ?: Cuts.firstSpan(found, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid)
         cuts = cuts.with(s.copy(pieces = pieces, chosen = keepChoice(s, pieces), auto = auto, span = span))
-        save()
+        save(shelve = false)
     }
 
     /** « Un bout » placed when a stem cut before has none (a project of before): on its first piece, else two bars from [shownFrom]. */
@@ -250,7 +262,7 @@ class CutModel(
         val first = s.pieces.takeIf { it != Cuts.whole(frames) }.orEmpty().map { it.start until it.end }
         val placed = Cuts.firstSpan(first, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid) ?: return
         cuts = cuts.with(s.copy(span = placed))
-        save()
+        save(shelve = false)
     }
 
     /** « Un bout » first placed: on the magnet's beats, so that its length reads in beats or bars. */

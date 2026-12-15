@@ -132,10 +132,12 @@ class ShelfUndoTest {
         val store = CutShelfStore(tmp.newFolder("atelier"))
         val m = CutModel("song", frames, 120.0, 0.0, SongCuts("song"), mode = AutoCut.Selection, shelf = store, title = "Ma chanson")
         m.ensureSpan()
+        // A2: « Un bout » placed by the screen alone is kept nowhere until the user does something with it.
+        assertEquals(0, store.pieces("song").size)
+        m.sent()
         assertEquals(1, store.pieces("song").size)
         val sent = store.pieces("song").single()
         // The piece was sent: the two bars now make another one, the first stays in the workshop.
-        m.startAnother()
         assertEquals("nothing new until the bars move", 1, store.pieces("song").size)
         m.cursor = 960_000
         assertTrue(m.setStart())

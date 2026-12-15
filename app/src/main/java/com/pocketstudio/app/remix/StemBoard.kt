@@ -113,6 +113,9 @@ interface StemBoardActions {
     /** The cut screen's pieces, kept in the project as they change (no undo step: the screen has its own « Annuler »). */
     fun saveCuts(cuts: SongCuts) {}
 
+    /** The workshop's shelf the cut screen keeps its pieces in, song by song (null: none, a stand-in). */
+    fun cutShelf(): CutShelfStore? = null
+
     /**
      * The auto cuts [mode] of stem [stem] between frames [from] and [to] of song [setId], each
      * `start until end`; worked off the main thread. Null when the song cannot be read.

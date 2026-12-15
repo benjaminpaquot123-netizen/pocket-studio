@@ -7270,7 +7270,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         get() = stemBoardMade ?: com.pocketstudio.app.remix.StemBoardRouter(
             viewModelScope, stemBoardHost, com.pocketstudio.app.remix.StemEditor,
             com.pocketstudio.app.guide.EnginePcmPlayer(viewModelScope),
-        ).also { stemBoardMade = it }
+        ).also {
+            stemBoardMade = it
+            // A2: the workshop's shelf is read from its file once; read here, off the screen's thread, before the cut screen asks.
+            viewModelScope.launch(Dispatchers.IO) { runCatching { com.pocketstudio.app.remix.CutShelfStore.of(getApplication()) } }
+        }
 
     /** What the stem board does to the project (tests drive it with their own edits and player). */
     internal val stemBoardHost: com.pocketstudio.app.remix.StemBoardHost = object : com.pocketstudio.app.remix.StemBoardHost {
@@ -7419,6 +7423,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (userCutSetting(project.value.songCuts, cuts)) session.edit(tag = "song-cuts") { it.copy(songCuts = cuts) }
             else session.editQuietly { it.copy(songCuts = cuts) }
         }
+
+        // A2: the cut screen keeps every song's pieces in the workshop, the phone's shelf (outside the project).
+        override fun cutShelf(): com.pocketstudio.app.remix.CutShelfStore = com.pocketstudio.app.remix.CutShelfStore.of(getApplication())
     }
 
     /** A song's stems as the stem board reads them: [fit] the copy at the project's tempo ([ratio] times as long), if any. */
@@ -12791,7 +12798,8 @@ internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocke
     if (was.setId != now.setId) return false
     return now.stems.any { n ->
         val o = was.of(n.stem) ?: return@any false
-        (o.span != null && n.span != o.span) || (n.auto == o.auto && n.pieces != o.pieces)
+        // A2: the workshop's stamps (identity, name, colour) are no setting of the user's, only the bounds and the loop.
+        (o.span != null && n.span?.unknown() != o.span?.unknown()) || (n.auto == o.auto && n.pieces.map { it.unknown() } != o.pieces.map { it.unknown() })
     } || was.stems.any { o -> now.of(o.stem) == null }
 }
 

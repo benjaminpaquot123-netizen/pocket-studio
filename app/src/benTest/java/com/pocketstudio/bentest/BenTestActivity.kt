@@ -215,7 +215,7 @@ fun BenTestScreen(
 ) {
     var liste by remember { mutableStateOf(false) }
     var micro by remember { mutableStateOf(false) }
-    // « Autres tests », folded by default; kept while « Écoute au micro » or the checklist is open.
+    // « Écoute au micro » and the checklist stay as their own screens (their tests are outside this batch).
     // The checklist part open (its index), null on the home.
     var partieOuverte by remember { mutableStateOf<Int?>(null) }
     val coches = remember(candidats) { mutableStateMapOf<String, Boolean>().apply { candidats.forEach { put(it.id, it.coche) } } }

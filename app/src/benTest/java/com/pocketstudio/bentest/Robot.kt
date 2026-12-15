@@ -179,7 +179,8 @@ object Robot {
     /** Lot MENU-TEST-1215 (M2): the ids green before this version, kept through the wipe, one per line. */
     const val VERTS_AVANT = "verts-avant.txt"
     /** What the robot keeps through the wipe: the music volume to give back after « Écoute au micro » ([MicroReel]). */
-    private val GARDES = setOf("volume.txt", VERTS_AVANT)
+    /** What the robot keeps through the wipe: the settings to give back after an interrupted run (music volume, [MicroReel]; feedback bubble). */
+    private val GARDES = setOf("volume.txt", "bulle.txt", VERTS_AVANT)
 
     internal fun vertsAvant(dir: File): Set<String> = runCatching {
         File(dir, VERTS_AVANT).takeIf { it.isFile }?.readLines(Charsets.UTF_8)?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()
@@ -189,7 +190,7 @@ object Robot {
 
     /**
      * Lot MENU-TEST-1215 (M3): at the first start of version [numero], once (a mark file), the old reports and results
-     * are wiped: [dir] (but [GARDES]) and the report zips of [exports]. Before that, the ids they say green are added
+     * are wiped: [dir] (but [GARDES]), the report zips of [exports] and the files [ailleurs] (« Moteur seul »'s report). Before that, the ids they say green are added
      * to [VERTS_AVANT] (M2): each step's last result counts, from the oldest source to the newest. True when it wiped.
      */
     internal fun nettoyerUneFois(dir: File, exports: File, numero: Int = BenTestVersion.NUMERO, ailleurs: List<File> = emptyList()): Boolean {
@@ -213,22 +214,22 @@ object Robot {
             for (zip in rapports) runCatching {
                 java.util.zip.ZipFile(zip).use { z -> z.getEntry("carnet.tsv")?.let { e -> z.getInputStream(e).use { garder(Carnet.lire(it.readBytes().toString(Charsets.UTF_8))) } } }
             }
+            // Oldest first: the old versions' logbook, then the last « Tout tester » merged, then this logbook.
+            File(dir, Carnet.AVANT).takeIf { it.isFile }?.let { garder(Carnet.lire(it.readText(Charsets.UTF_8))) }
             Retest.lire(File(dir, "derniere.tsv")).forEach { (id, f) -> if (f != null) feux[id] = f }
-            for (name in listOf(Carnet.AVANT, "carnet.tsv")) File(dir, name).takeIf { it.isFile }?.let { garder(Carnet.lire(it.readText(Charsets.UTF_8))) }
+            File(dir, "carnet.tsv").takeIf { it.isFile }?.let { garder(Carnet.lire(it.readText(Charsets.UTF_8))) }
         }
         val verts = vertsAvant(dir) - feux.filterValues { it != Feu.VERT }.keys + feux.filterValues { it == Feu.VERT }.keys
-        runCatching {
-            dir.listFiles()?.filter { it.name !in GARDES }?.forEach { it.deleteRecursively() }
-            rapports.forEach { it.delete() }
-            dir.mkdirs()
-            File(dir, VERTS_AVANT).writeText(verts.sorted().joinToString("\n"), Charsets.UTF_8)
-            marque.writeText(numero.toString(), Charsets.UTF_8)
-        }
+        // Each part on its own: a file that will not go never stops the mark (the wipe is never redone at every start).
+        runCatching { dir.listFiles()?.filter { it.name !in GARDES }?.forEach { f -> runCatching { f.deleteRecursively() } } }
+        (rapports + ailleurs).forEach { f -> runCatching { f.delete() } }
+        runCatching { dir.mkdirs(); File(dir, VERTS_AVANT).writeText(verts.sorted().joinToString("\n"), Charsets.UTF_8) }
+        runCatching { marque.writeText(numero.toString(), Charsets.UTF_8) }
         return true
     }
 
     /** The one-time wipe of [nettoyerUneFois] on this phone (BenTestActivity's start). */
-    fun nettoyerUneFois(context: Context): Boolean = if (_etat.value.running) false else nettoyerUneFois(dir(context), File(context.cacheDir, "exports"))
+    fun nettoyerUneFois(context: Context): Boolean = if (_etat.value.running) false else nettoyerUneFois(dir(context), File(context.cacheDir, "exports"), ailleurs = listOf(File(context.filesDir, MoteurSeul.RAPPORT)))
 
     private fun verdict(lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String): String =
         when (passage) {

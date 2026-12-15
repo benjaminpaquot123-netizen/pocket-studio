@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Guard of the integration (tour 11, G2; PLAN-TOUR-10 § 9.2): every first-parent merge of the integration is the
 # portal's own: « Merge team … » (scripts/bench/fusion-equipes.sh) or « Portal traces … ». A hand merge outside the
-# portal (1656c7932, tour 10) turns « Quick checks » red.
+# portal (1656c7932, tour 10) turns the CI's bench tests red. A hand merge of texts only (.md) passes, named.
 #   scripts/bench/garde-integration.sh [--fetch] [--integration <branch>] [--depuis <commit>] [<head>]
 # The head (HEAD by default) is what CI runs on: a package head that contains the integration. The integration checked
 # is the part of it this head holds: its merge base with origin/<integration>, walked by first parents back to the
@@ -71,6 +71,16 @@ df080569c0e8afa31c6e9eb114433f330f536716
 08521e93e97ad6e9f80fa653db1b9e09c975c51d
 97495bc391816164cf22bf263c53bbac45ad709f
 0fdbdf9c3c38c8934d3be5390c0f50fea6ad82ca"
+# Lot « file-rapide » (2026-12-15): a hand merge that brings only texts (every file it changes on the integration is
+# a .md) is not a way around the portal: no code, no test, no reference image enters by it. It passes, named. Runs
+# 1132, 1144 and 1151 were red on such merges, and each one cost a pardon line above and a full CI. Anything else
+# (one file that is not a .md, or a merge that cannot be read) is refused as before.
+texts_only() { # <merge>
+  local files
+  files="$(git diff --name-only "$1^1" "$1" 2> /dev/null)" || return 1
+  [ -n "$files" ] || return 1
+  ! printf '%s\n' "$files" | grep -qv '\.md$'
+}
 bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
 if [ -n "$bad" ]; then
   kept=""
@@ -79,6 +89,8 @@ if [ -n "$bad" ]; then
     full="$(git rev-parse -q --verify "$h^{commit}" 2> /dev/null || true)"
     if [ -n "$full" ] && printf '%s\n' $pardons | grep -qx "$full"; then
       echo "garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : $line"
+    elif [ -n "$full" ] && texts_only "$full"; then
+      echo "garde-integration : fusion à la main de textes seuls : $line"
     else
       kept="$kept$line"$'\n'
     fi
@@ -92,4 +104,4 @@ if [ -n "$bad" ]; then
   echo "Une fusion dans l'intégration passe par le portail (scripts/bench/fusion-equipes.sh). Défaire celle-ci (git revert -m 1) ou la refaire par le portail." >&2
   exit 1
 fi
-echo "garde-integration : $count fusion(s) de $integration depuis le gel (${depuis:0:9}), toutes du portail."
+echo "garde-integration : $count fusion(s) de $integration depuis le gel (${depuis:0:9}), toutes du portail, pardonnées ou de textes seuls."

@@ -1,5 +1,7 @@
 # Avancement
 
+2026-12-15 22:40 : paquet 23 entré (ecrans-1214-v2, moteur-1215, robot-oracles-1215 ; CI 1168 verte sur fc88b99a8). Prochaine étape exacte : la suite de la file des paquets (ecrans-lents-1215, tri-rapport-1215, atelier-rangement / remix-1214, remix-retouches) par le portail (`docs/audits/ultra/EN-COURS.md`).
+
 2026-12-15 21:10 : paquet 22 entré (son-styles-1214-v2, regle-sieges-v2, robot-r4a-v2 ; CI 1166 verte sur 499595195). Prochaine étape exacte : ecrans-1214-v2 (95e1a707) par le portail, puis la file des paquets (`docs/audits/ultra/EN-COURS.md`).
 
 2026-12-15 19:50 : paquet 20 entré (lot-moteur-charge-2, robot-r1-v2, robot-r2-v2 ; CI 1164 verte sur f8902699f) ; reglage2-v2 renvoyé à son lot. Prochaine étape exacte : son-styles-1214-v2 (eq/tour-9-son-styles-1214-v2 624c623d7) par le portail, puis la file des paquets (`docs/audits/ultra/EN-COURS.md`).

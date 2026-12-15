@@ -29,5 +29,6 @@
   "Tout choisir": "Choose all",
   "sur le temps": "on the beat",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" belongs to its authors: keep this remix for personal use.",
-  "À la mesure": "Bar"
+  "À la mesure": "Bar",
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d pieces on the new audio track \"%2$s\", at their place in the song: the first one at bar %3$d, inside \"%4$s\"."
 }

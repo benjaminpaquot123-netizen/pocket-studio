@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "“%1$s” ada di pad live %2$d.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "“%1$s” ada di trek audio baru, mulai birama %2$d.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "“%1$s” menggantikan “%2$s” di pad %3$d (panah urungkan mengembalikannya).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” adalah trek instrumen baru: mainkan di keyboard."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” adalah trek instrumen baru: mainkan di keyboard.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "“%1$s” ada di trek audio baru, mulai birama %2$d, di awal “%3$s”.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "“%1$s” ada di trek audio baru, mulai birama %2$d, di dalam “%3$s”."
 }

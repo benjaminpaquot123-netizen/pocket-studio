@@ -170,6 +170,12 @@ private fun OverviewFold(overview: @Composable (Modifier) -> Unit) {
 /** F20-B, CMA-05: how long a message after a send stays on its own (about four seconds, read twice over). */
 internal const val MESSAGE_SHOWN_MS = 4_000L
 
+/**
+ * Remix audit 1215, P8: a message that offers « Voir » stays longer (Material's snackbar with an action: about ten
+ * seconds), time to read it and reach the button; the next touch still takes it away (CMA-05).
+ */
+internal const val MESSAGE_WITH_ACTION_MS = 10_000L
+
 @Composable
 fun CutScreen(
     ui: StemBoardUi,
@@ -190,6 +196,7 @@ fun CutScreen(
     pick?.let { p -> PadPickDialog(p.names, actions::pickPad) { CutVisits.notSent(actions, p.sels); actions.dismissPick() } }
     val busy by remember(work) { derivedStateOf { work.value.busy } }
     val message by remember(work) { derivedStateOf { work.value.message } }
+    val see = remember(work, onSee) { derivedStateOf { onSee != null && work.value.placed != null } }
     val scope = rememberCoroutineScope()
     var finding by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
@@ -200,7 +207,9 @@ fun CutScreen(
     LaunchedEffect(Unit) { work.value.let { if (it.message != null && it.busy == null) actions.dismissMessage() } }
     LaunchedEffect(message, busy) {
         if (message != null && busy == null) {
-            kotlinx.coroutines.delay(MESSAGE_SHOWN_MS)
+            // P8: the newer word wins: an older note (an auto cut that found nothing) no longer hides what a send says.
+            note = null
+            kotlinx.coroutines.delay(if (see.value) MESSAGE_WITH_ACTION_MS else MESSAGE_SHOWN_MS)
             actions.dismissMessage()
         }
     }
@@ -421,12 +430,12 @@ fun CutScreen(
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
                                 }
                             }
-                            SendBar(model, actions, work, note) { note = null }
+                            SendBar(model, actions, work, note, onSee = onSee) { note = null }
                         }
                     }
                 } else if (scrollsAll) {
                     curve(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                        SendBar(model, actions, work, note, Modifier.onPlaced { sendTop[0] = it.positionInParent().y + sendPad }.padding(vertical = 12.dp), hint = !hintOnTop) { note = null }
+                        SendBar(model, actions, work, note, Modifier.onPlaced { sendTop[0] = it.positionInParent().y + sendPad }.padding(vertical = 12.dp), hint = !hintOnTop, onSee = onSee) { note = null }
                     }
                 } else {
                     curve(Modifier.weight(1f).padding(horizontal = 12.dp))
@@ -438,7 +447,7 @@ fun CutScreen(
                         AutoRow(model, finding, onAuto = { pick(it) })
                         if (!bigText) StemChips(model, top = 4.dp) { actions.stop() }
                     }
-                    SendBar(model, actions, work, note) { note = null }
+                    SendBar(model, actions, work, note, onSee = onSee) { note = null }
                 }
             }
         }
@@ -870,7 +879,7 @@ private fun PieceTile(i: Int, name: String, frames: Long, loop: Boolean, ticked:
 
 /** At the bottom: how many pieces are ticked and how long, then where they go; what was done, or why not. */
 @Composable
-private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, note: String?, outer: Modifier = Modifier.padding(12.dp), hint: Boolean = true, dismissNote: () -> Unit) {
+private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, note: String?, outer: Modifier = Modifier.padding(12.dp), hint: Boolean = true, onSee: (() -> Unit)? = null, dismissNote: () -> Unit) {
     val sels = model.toSend()
     val busy = work.value.busy
     val message = work.value.message
@@ -896,6 +905,10 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         if (said != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("cut_message"))
+                // Remix audit 1215, P8: « Voir » after « Sur une piste » (the next touch clears [placed] first: never read it here).
+                if (busy == null && note == null && work.value.placed != null && onSee != null) {
+                    TextButton(onClick = { dismissNote(); actions.dismissMessage(); onSee() }, modifier = Modifier.testTag("cut_message_see")) { Text(tr("Voir")) }
+                }
                 if (busy == null) TextButton(onClick = { dismissNote(); actions.dismissMessage() }, modifier = Modifier.testTag("cut_message_ok")) { Text(tr("OK")) }
             }
         }

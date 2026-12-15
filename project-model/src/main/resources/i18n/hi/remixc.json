@@ -29,5 +29,6 @@
   "Tout choisir": "सब चुनो",
   "sur le temps": "बीट पर",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" उसके रचनाकारों का है: इस रीमिक्स को निजी इस्तेमाल तक रखो।",
-  "À la mesure": "बार"
+  "À la mesure": "बार",
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d टुकड़े नए ऑडियो ट्रैक \"%2$s\" पर, गाने में अपनी जगह पर: पहला बार %3$d पर, “%4$s” के बीच में।"
 }

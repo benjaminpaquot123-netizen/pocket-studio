@@ -29,5 +29,6 @@
   "Tout choisir": "Wybierz wszystko",
   "sur le temps": "na miarę",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" należy do autorów: zachowaj ten remiks do użytku osobistego.",
-  "À la mesure": "Na takt"
+  "À la mesure": "Na takt",
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "Kawałki: %1$d, na nowej ścieżce audio \"%2$s\", na swoim miejscu w piosence: pierwszy od taktu %3$d, w środku \"%4$s\"."
 }

@@ -205,7 +205,7 @@ fun StemBoard(
                         board(Modifier.weight(1f))
                     }
                     Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                        BoardActionsBar(ui, state, actions, work, null, onCut)
+                        BoardActionsBar(ui, state, actions, work, null, onCut, onSee)
                     }
                 }
             } else {
@@ -227,7 +227,7 @@ fun StemBoard(
                             ) {
                                 board(Modifier.height(room.coerceAtLeast(BOARD_MIN_HEIGHT)))
                                 Box(Modifier.onSizeChanged { actionsHeight = it.height }) {
-                                    BoardActionsBar(ui, state, actions, work, hint, onCut)
+                                    BoardActionsBar(ui, state, actions, work, hint, onCut, onSee)
                                 }
                             }
                         }
@@ -629,6 +629,7 @@ private suspend fun AwaitPointerEventScope.transform(state: StemBoardView) {
 @Composable
 private fun BoardActionsBar(
     ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?, onCut: ((Int) -> Unit)?,
+    onSee: (() -> Unit)?,
 ) {
     // Each action is one of the things « ↓ N autres » counts, under the board on a phone.
     val item: @Composable (Modifier) -> Modifier = { m -> if (hint != null) m.scrollHintItem(hint) else m }
@@ -636,6 +637,7 @@ private fun BoardActionsBar(
     val playing by remember(work) { derivedStateOf { work.value.playing } }
     val busy by remember(work) { derivedStateOf { work.value.busy } }
     val message by remember(work) { derivedStateOf { work.value.message } }
+    val placed by remember(work) { derivedStateOf { work.value.placed != null } }
     NeonCard(accent = if (sel != null) Neon.Cyan else Neon.Outline, modifier = Modifier.testTag("board_actions")) {
         if (sel == null) {
             // R8: one line while it fits at the smallest size (as HeldFx's title); two lines, words whole, past that.
@@ -725,6 +727,10 @@ private fun BoardActionsBar(
         message?.let { said ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("board_message"))
+                // Remix audit 1215, P8: « Voir » after « Sur une piste »: the song, where the piece went.
+                if (placed && onSee != null) {
+                    TextButton(onClick = { actions.dismissMessage(); onSee() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
+                }
                 TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text(tr("OK")) }
             }
         }

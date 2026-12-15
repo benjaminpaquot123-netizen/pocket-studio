@@ -4180,6 +4180,12 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                     // The project's ▶ and « Écouter » never sound together.
                                     togglePlay = { remixVm.pause(); stemBoard.stop(); rhythmVm.togglePlay() },
                                     board = stemBoard,
+                                    // Remix audit 1215, P8: « Voir » after « Sur une piste »: the song's timeline, where the new track is.
+                                    seeSong = {
+                                        stemBoard.stop()
+                                        if (rhythmVm.project.value.song.isNotEmpty()) { partsView = false; navPrefs.partsView = false }
+                                        go(AppTab.Morceau)
+                                    },
                                     retry = remixVm::retry,
                                     setStartBar = rhythmVm::setRemixStartBar,
                                     setStemVolume = rhythmVm::setStemVolume,

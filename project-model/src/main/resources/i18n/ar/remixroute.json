@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "«%1$s» على الباد الحي %2$d.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "«%1$s» على مسار صوتي جديد، من المازورة %2$d.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "«%1$s» يحل محل «%2$s» على الباد %3$d (سهم التراجع يعيده).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "«%s» مسار آلة جديد: اعزفه على لوحة المفاتيح."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "«%s» مسار آلة جديد: اعزفه على لوحة المفاتيح.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "«%1$s» على مسار صوتي جديد، من المازورة %2$d، في بداية «%3$s».",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "«%1$s» على مسار صوتي جديد، من المازورة %2$d، داخل «%3$s»."
 }

@@ -1,7 +1,6 @@
 package com.pocketstudio.app.remix
 
 import com.pocketstudio.model.AutoCut
-import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.SongCuts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -75,7 +74,8 @@ class ShelfUndoTest {
         // « Annuler » in the song puts the project back to before the cuts; the cut screen opens again on that project.
         val reopened = model(store, SongCuts("song"))
         assertEquals(2, store.pieces("song").size)
-        assertEquals(listOf(0L, 480_000L), reopened.pieces.map { it.start })
+        assertEquals("the cuts as the cut screen left them", bounds(m), bounds(reopened))
+        assertEquals(2, reopened.pieces.size)
     }
 
     @Test
@@ -113,7 +113,7 @@ class ShelfUndoTest {
         assertEquals(1, store.pieces("song").size)
         assertTrue(store.undo())
         assertEquals("Intro", store.shelf.value.piece("song", piece.id)?.name)
-        assertEquals(listOf(CutPiece(0, 480_000).frames, frames - 480_000), store.shelf.value.cutsOf("song")!!.of(3)!!.pieces.map { it.frames })
+        assertEquals("back at its place in the song", m.pieces.map { it.start to it.end }, store.shelf.value.cutsOf("song")!!.of(3)!!.pieces.map { it.start to it.end })
         assertTrue(store.undo())
         assertEquals(piece.name, store.shelf.value.piece("song", piece.id)?.name)
         assertFalse(store.undo())

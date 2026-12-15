@@ -161,7 +161,8 @@ object StemStore {
     /** Removes broken folders and everything beyond the [KEEP] most recent sets, except the sets in use. */
     fun prune(context: Context) {
         // Projects unreadable as a whole (storage error): delete nothing rather than a song in use.
-        prune(root(context), inUse(context) ?: return)
+        // A song that still has pieces in the workshop keeps its stems: a piece without its sound is no piece.
+        prune(root(context), (inUse(context) ?: return) + CutShelfStore.of(context).songsWithPieces())
     }
 
     internal fun prune(root: File, inUse: Set<String>) {

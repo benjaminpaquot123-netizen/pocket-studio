@@ -12,3 +12,18 @@ Diff relu : `c12b0b51d..e92a2600 -- app/` (lecture seule, rien compilé).
 - Tests (`MenuTest1215Test`, `MenusV19Test`, `MenuUniqueTest`, `VersionUniqueTest`, `RecetteRepriseTest`) : assertions cohérentes avec M1-M4 ; colonne en `verticalScroll` donc `assertExists` sans défilement tient ; `TITRE` en `const` passe `noVersionNumberTypedByHand` (le littéral « BenStudio Test v » n'a pas de chiffre). Imports `performClick`/`performScrollTo` toujours utilisés. Rien de faux.
 
 Verdict : pas de bloquant ; un grave (ordre `derniere.tsv` / `carnet-avant.tsv`, un rouge récent peut être caché par un vert ancien) à corriger avec son test rouge avant l'entrée ; le reste mineur.
+
+## Relecture 2 (correctif b4148764)
+
+Diff relu : `f29343e9..b4148764` (lecture seule, rien compilé).
+
+- `app/src/benTest/java/com/pocketstudio/bentest/Robot.kt:217-219` : ordre corrigé (zip, `carnet-avant`, `derniere.tsv`, `carnet.tsv`) ; le grave de la relecture 1 est levé, et le cas « h » (vert dans `carnet-avant`, rouge dans `derniere.tsv`) le prouve dans `MenuTest1215Test`. **Corrigé.**
+- `app/src/benTest/java/com/pocketstudio/bentest/Robot.kt:183` : `bulle.txt` gardé, testé (valeur relue). **Corrigé.**
+- `app/src/benTest/java/com/pocketstudio/bentest/Robot.kt:225,232` : le rapport « Moteur seul » (`filesDir/moteur-seul/rapport.tsv`) est effacé par `ailleurs`, branché dans la version Context ; testé côté hôte. **Corrigé.**
+- `app/src/benTest/java/com/pocketstudio/bentest/Robot.kt:223-227` : chaque partie a son `runCatching`, le repère s'écrit même si un fichier résiste : plus d'effacement rejoué à chaque ouverture. Aucun chemin de plantage vu ; rien de `GARDES` n'est touché ; le repère n'est pas écrit au deuxième passage (retour `false` avant tout). Si `verts-avant.txt` ne s'écrit pas, le repère s'écrit quand même et les verts sont perdus pour cette version : choix assumé (mieux qu'un effacement à chaque démarrage). **Mineur.**
+- `app/src/benTest/java/com/pocketstudio/bentest/Robot.kt:214-218` : les zips (même récents, par ex. un rapport v34 exporté puis « Tout recommencer ») passent avant `carnet-avant` (versions plus anciennes) : un vert v33 de `carnet-avant` peut recouvrir un rouge v34 qui ne vit plus que dans un zip. Conforme à l'ordre demandé ; `derniere.tsv` rattrape le cas si le rouge venait d'un « Tout tester ». **Mineur** (risque résiduel, pas un défaut de la consigne).
+- `app/src/benTest/java/com/pocketstudio/bentest/Robot.kt:181-182` : deux KDoc à la suite sur `GARDES`, l'ancien (« the music volume… ») est resté. **Cosmétique.**
+- `app/src/test/java/com/pocketstudio/bentest/MenuTest1215Test.kt:78-111` : trous de test : rien ne vérifie que `carnet.tsv` l'emporte sur `derniere.tsv` (rouge dans l'un, vert dans l'autre), ni que le zip passe avant `carnet-avant`, ni que le repère s'écrit quand un effacement échoue. **Mineur.**
+- `app/src/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt:218` : commentaire mis à jour, plus de reste de « Autres tests ». **Corrigé.**
+
+Verdict : pas de bloquant ; les trois points de la relecture 1 (un grave, deux mineurs) sont corrigés et testés ; restent un doublon de KDoc et trois trous de test mineurs.

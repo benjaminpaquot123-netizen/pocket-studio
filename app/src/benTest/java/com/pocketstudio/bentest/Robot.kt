@@ -178,7 +178,6 @@ object Robot {
 
     /** Lot MENU-TEST-1215 (M2): the ids green before this version, kept through the wipe, one per line. */
     const val VERTS_AVANT = "verts-avant.txt"
-    /** What the robot keeps through the wipe: the music volume to give back after « Écoute au micro » ([MicroReel]). */
     /** What the robot keeps through the wipe: the settings to give back after an interrupted run (music volume, [MicroReel]; feedback bubble). */
     private val GARDES = setOf("volume.txt", "bulle.txt", VERTS_AVANT)
 

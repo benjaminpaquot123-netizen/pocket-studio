@@ -103,6 +103,9 @@ interface StemBoardHost {
      * column, named [name], taken from stem [stem] at [fromSeconds] into the song; one undo step.
      */
     suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double) {}
+
+    /** Remix audit 1215, W8: the project's last step undone (the piece just put); a stand-in may ignore it. */
+    fun undo() {}
 }
 
 /**
@@ -301,6 +304,7 @@ class StemBoardRouter(
                 val pad = freeLivePad(p) ?: return say(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
                 toLivePad(sel, pad, p)
             }
+            is StemDestination.LivePad -> {}
         }
     }
 

@@ -35,8 +35,23 @@ data class ShelfPiece(
     val createdAt: Long = 0L,
     val free: Boolean = false,
     val span: Boolean = false,
+    /** Remix audit 1215, W9: where the piece was put, the last [CutShelf.USES] (« Pad 5 », « Refrain », « Live »). */
+    val uses: List<PieceUse> = emptyList(),
 ) {
     val frames: Long get() = end - start
+}
+
+/**
+ * Remix audit 1215, W9: one place a piece was put: live pad [pad] ([PAD]), the song's part [part] ([TRACK]), the
+ * Live ([LIVE]). Said when it was put, never read back from a project (a pad emptied elsewhere still says it).
+ */
+@Serializable
+data class PieceUse(val kind: String, val pad: Int = -1, val part: String = "") {
+    companion object {
+        const val PAD = "pad"
+        const val TRACK = "track"
+        const val LIVE = "live"
+    }
 }
 
 /**
@@ -278,6 +293,12 @@ data class CutShelf(
     }
 
     /** A copy of the piece, free (nothing in the cut screen moves it), with a name of its own. */
+    /** W9: every piece of song [setId] that is [stem] from [start] to [end] now serves at [use] (said once, the last [USES]). */
+    fun used(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf = this
+
+    /** W9: [use] undone (« Annuler »): the pieces of [used] no longer say it. */
+    fun unused(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf = this
+
     fun duplicate(setId: String, id: String, now: Long, ids: () -> String = ::freshId): CutShelf {
         val song = song(setId) ?: return this
         val piece = song.pieces.firstOrNull { it.id == id } ?: return this

@@ -52,6 +52,12 @@ sealed interface StemDestination {
     /** A free live pad (Live › Pads). */
     data object Live : StemDestination
 
+    /**
+     * Remix audit 1215, W6: live pad [pad] itself, the one the user touched in the workshop (what it held, the user
+     * chose to replace it: one undo step gives it back).
+     */
+    data class LivePad(val pad: Int) : StemDestination
+
     /** « Ma bibliothèque »: kept for every project, at the song's own tempo, with its key. */
     data object Mine : StemDestination
 }
@@ -126,6 +132,26 @@ interface StemBoardActions {
     fun sendPieces(sels: List<StemSelection>, dest: StemDestination) {
         sels.forEach { send(it, dest) }
     }
+
+    // --- Remix audit 1215, lot 4 (W6-W8): the workshop's dock ---------------------------------------
+
+    /** W6: the 16 live pads, each the name of the sound it holds as shown, null when empty (empty list: none known). */
+    fun livePads(): List<String?> = emptyList()
+
+    /** W7: the song's parts in order, each its name (« Intro », « Refrain ») and the song step it starts at. */
+    fun songParts(): List<Pair<String, Int>> = emptyList()
+
+    /** W8: the banner's « Annuler »: the last piece put ([StemBoardState.landed]) leaves where it went. */
+    fun undoLast() {}
+}
+
+/**
+ * Remix audit 1215, W8: where the last piece went ([sel]), for the banner's « Annuler » and « Aller aux pads » (or
+ * « Aller au morceau », « Aller au Live »): live pad [pad] ([Kind.PAD]), the song's part [part] ([Kind.TRACK]), the
+ * Live ([Kind.LIVE]).
+ */
+data class Landing(val sel: StemSelection, val kind: Kind, val pad: Int = -1, val part: String = "") {
+    enum class Kind { PAD, TRACK, LIVE }
 }
 
 /** What the board shows of its actions' work (B3). */
@@ -151,6 +177,8 @@ data class StemBoardState(
      * is; « Voir » then takes the user to the song. Null: nothing placed to see.
      */
     val placed: Int? = null,
+    /** Remix audit 1215, W8: where the last piece went, while [message] says it; null: nothing to undo nor to go to. */
+    val landed: Landing? = null,
 ) {
     companion object {
         /** Nothing playing, nothing said. */

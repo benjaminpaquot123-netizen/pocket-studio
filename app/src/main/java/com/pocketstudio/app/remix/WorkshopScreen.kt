@@ -95,6 +95,7 @@ fun WorkshopScreen(
     onCut: () -> Unit = {},
     onDeleteSong: (String) -> Unit = {},
     projectSong: String? = null,
+    onGo: (Landing.Kind) -> Unit = {},
 ) {
     BackHandler(onBack = onClose)
     val store = remember(actions) { actions.cutShelf() }

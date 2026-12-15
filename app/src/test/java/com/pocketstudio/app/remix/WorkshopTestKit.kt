@@ -1,7 +1,15 @@
 package com.pocketstudio.app.remix
 
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.guide.GuideListenPlayer
 import com.pocketstudio.model.CutPiece
+import com.pocketstudio.model.DrumPattern
+import com.pocketstudio.model.LiveClip
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.Remix
+import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongCuts
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.StemCuts
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.File
@@ -25,6 +33,76 @@ internal object WorkshopTestKit {
         override fun play(sel: StemSelection) { played += sel; state.value = state.value.copy(playing = sel) }
         override fun play(sel: StemSelection, loop: Boolean) = play(sel)
         override fun stop() { stops++; state.value = state.value.copy(playing = null) }
+
+        /** What was sent where, in order (lot 4, paquet C: the dock). */
+        val sent = mutableListOf<Pair<StemSelection, StemDestination>>()
+        /** The 16 live pads, by the name of their sound (null: free). */
+        var pads: List<String?> = List(16) { null }
+        /** The song's parts, by name and first step. */
+        var parts: List<Pair<String, Int>> = emptyList()
+        var undone = 0
+        var dismissed = 0
+        override fun send(sel: StemSelection, dest: StemDestination) { sent += sel to dest }
+        override fun livePads() = pads
+        override fun songParts() = parts
+        override fun undoLast() { undone++ }
+        override fun dismissMessage() { dismissed++; state.value = state.value.copy(message = null, landed = null) }
+    }
+
+    /** Thirty seconds of a flat sound, at 120 BPM from the first frame. */
+    class Source : StemSource {
+        override val frames = 48_000L * 30
+        override val songBpm = 120.0
+        override val firstBeatFrame = 0L
+        override val fittedBpm = 120.0
+        override fun read(stem: Int, start: Long, count: Long, fitted: Boolean): FloatArray {
+            val n = maxOf(0L, minOf(count, frames - start)).toInt()
+            return FloatArray(n * 2) { 0.3f }
+        }
+    }
+
+    /** The app's side of [StemBoardRouter]: what it puts on the live pads lands in [p]; [undos] counts « Annuler ». */
+    class RouterHost(var p: Project, private val shelf: CutShelfStore? = null) : StemBoardHost {
+        val livePuts = mutableListOf<Pair<Int, String>>()
+        val steps = mutableListOf<Int>()
+        var undos = 0
+        override fun project() = p
+        override suspend fun <T> withSong(setId: String, block: (StemSource) -> T): T? = block(Source())
+        override fun busy() = false
+        override suspend fun putOnPads(cuts: List<PadCut>) {}
+        override suspend fun putOnNewInstrument(pcm: Pcm, name: String): Int? = 1
+        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double): Int? { steps += atStep; return 2 }
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) {
+            livePuts += pad to name
+            p = p.copy(live = p.live.with(pad, LiveClip("pad$pad.wav", name)))
+        }
+        override fun songStepNow() = -1
+        override fun pauseMusic() {}
+        override fun cutShelf() = shelf
+        override fun undo() { undos++ }
+    }
+
+    class Edits : StemEdits {
+        override fun cut(stem: Pcm, sel: StemSelection): Pcm =
+            Pcm(stem.data.copyOfRange((sel.startFrame * stem.channels).toInt(), (sel.endFrame * stem.channels).toInt()), stem.channels, stem.sampleRate)
+        override fun phrases(stem: Pcm, beatFrames: Long?, max: Int): List<LongRange> = emptyList()
+    }
+
+    class Player : GuideListenPlayer {
+        override fun play(pcm: Pcm, ended: () -> Unit) = true
+        override fun stop() {}
+        override fun heard() = 0L
+    }
+
+    /** Song [setId]'s project: part 1 « Intro » plays four bars (steps 0 to 63), part 2 « Refrain » four (64 to 127). */
+    fun project(setId: String = "a"): Project {
+        val drums = DrumPattern(steps = 16).toggle(0, 0)
+        return Project(
+            tempoBpm = 120.0, drums = drums,
+            scenes = listOf(Scene("A", drums, label = "Intro"), Scene("B", drums, label = "Refrain")), scene = 0,
+            song = listOf(SongPart(0, repeats = 4), SongPart(1, repeats = 4)),
+            remix = Remix(setId, "Chanson A", songBpm = 120.0),
+        ).sanitized()
     }
 
     /** [n] pieces of two bars on [stem] of song [setId], kept on the shelf as the cut screen keeps them. */

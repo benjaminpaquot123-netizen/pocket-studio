@@ -4,6 +4,7 @@ package com.pocketstudio.app.session
 
 import com.pocketstudio.ui.pressScale
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import com.pocketstudio.ui.ScaledAlertDialog
 
@@ -811,7 +812,7 @@ private fun SongClock(ui: SessionScreenUi, totalBars: Int) {
     val beatSeconds = 60.0 / ui.tempoBpm
     // n° 23: rounded as the home and « Mes projets » round it (SongLength), not cut (« 0:04 » here, « 0:05 » there).
     val total = com.pocketstudio.model.SongLength.seconds(totalSteps.toLong(), ui.tempoBpm)
-    val beat by remember(ui.songStep) { derivedStateOf { ui.songStep().let { if (it < 0) -1 else it / 4 } } }
+    val beat by rememberWhenChanged(ui.songStep) { ui.songStep().let { if (it < 0) -1 else it / 4 } }
     val playing = ui.playing && beat >= 0
     Row(Modifier.fillMaxWidth().testTag("song_clock"), verticalAlignment = Alignment.CenterVertically) {
         Text(
@@ -884,17 +885,28 @@ private data class SongNow(val shown: Int, val upcoming: Int)
  */
 @Composable
 private fun songNow(ui: SessionScreenUi): SongNow {
-    val now by remember(ui) {
-        derivedStateOf {
-            val live = if (ui.playing && ui.shownSongIndex >= 0) ui.partAt(ui.songStep()) else -1
-            when {
-                live < 0 || live == ui.shownSongIndex -> SongNow(ui.shownSongIndex, ui.upcoming)
-                live < ui.song.lastIndex -> SongNow(live, live + 1)
-                else -> SongNow(live, if (ui.songLoops) 0 else -1)
-            }
+    val now by rememberWhenChanged(ui) {
+        val live = if (ui.playing && ui.shownSongIndex >= 0) ui.partAt(ui.songStep()) else -1
+        when {
+            live < 0 || live == ui.shownSongIndex -> SongNow(ui.shownSongIndex, ui.upcoming)
+            live < ui.song.lastIndex -> SongNow(live, live + 1)
+            else -> SongNow(live, if (ui.songLoops) 0 else -1)
         }
     }
     return now
+}
+
+/**
+ * Tour 9, ECRANS-LENTS (E1, Structure 41-84 % slow frames while playing): what a screen shows from the step playing
+ * (the part lit, the beat), worked out from the step outside composition. The scope reading it is composed again only
+ * when the result changes, never at each 16th: a derivedStateOf over the step composed the parts' rows again at each
+ * 16th (483 scopes in 4 s of playing on the parts, FrameBudget1215Test).
+ */
+@Composable
+internal fun <T> rememberWhenChanged(key: Any?, calc: () -> T): State<T> {
+    val state = remember(key) { mutableStateOf(androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation(calc)) }
+    LaunchedEffect(state) { androidx.compose.runtime.snapshotFlow(calc).collect { state.value = it } }
+    return state
 }
 
 /** One line of the song: a touch plays from it; repeats; a long press or ⋮ opens its sheet (intentions, move, copy, remove). */

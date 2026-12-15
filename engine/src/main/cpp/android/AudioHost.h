@@ -36,12 +36,21 @@ struct OutputOpenPolicy {
         LowLatencyRefused = 4,     // exclusive, but not the low-latency path
         NoMMap = 5,                // exclusive and low latency, but MMAP not used though supported
         OpenFailed = 6,            // no stream at all
+        // M3: exclusive asked, shared given, and the stream is not on the MMAP path. AAudio's
+        // exclusive mode exists only on MMAP, so the cause is MMAP, not the exclusive request.
+        MMapDenied = 7,     // the phone supports MMAP but refused it to this app
+        NoMMapOnPhone = 8,  // the phone has no MMAP: exclusive cannot exist here
     };
+    // Codes are read by the report (nativeStreamInfo index 18): append only, never renumber.
+    static constexpr Fallback kLastFallback = Fallback::NoMMapOnPhone;
     static Fallback fallbackReason(bool wantExclusive, const Outcome& o, bool lowLatencyGiven, bool mmapSupported,
                                    bool mmapUsed) {
         if (o.got == Failed) return Fallback::OpenFailed;
         if (!wantExclusive) return Fallback::SharedAsked;
-        if (o.got == Shared) return o.retryFailed ? Fallback::ExclusiveRetryFailed : Fallback::ExclusiveRefused;
+        if (o.got == Shared) {
+            if (!mmapUsed) return mmapSupported ? Fallback::MMapDenied : Fallback::NoMMapOnPhone;
+            return o.retryFailed ? Fallback::ExclusiveRetryFailed : Fallback::ExclusiveRefused;
+        }
         if (!lowLatencyGiven) return Fallback::LowLatencyRefused;
         if (mmapSupported && !mmapUsed) return Fallback::NoMMap;
         return Fallback::None;
@@ -55,6 +64,8 @@ struct OutputOpenPolicy {
             case Fallback::LowLatencyRefused: return "low latency refused";
             case Fallback::NoMMap: return "MMAP not used";
             case Fallback::OpenFailed: return "open failed";
+            case Fallback::MMapDenied: return "phone refused MMAP to the app, exclusive needs it";
+            case Fallback::NoMMapOnPhone: return "no MMAP on this phone, exclusive needs it";
         }
         return "unknown";
     }
@@ -153,6 +164,8 @@ struct StreamInfo {
     int startBufferSize = 0;
     int maxBufferSize = 0;
     int deviceId = 0;
+    // M3: why the output is not exclusive + low latency + MMAP (OutputOpenPolicy::Fallback code).
+    int outputFallback = 0;
 };
 
 // Input-stream callback: pushes microphone samples (first channel) into a lock-free ring

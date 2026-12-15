@@ -1,6 +1,8 @@
 package com.pocketstudio.app.remix
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -78,6 +80,7 @@ internal fun WorkshopDock(
     stacked: Boolean,
     onGo: (Landing.Kind) -> Unit,
     modifier: Modifier = Modifier,
+    drag: WorkshopDrag? = null,
 ) {
     var panel by rememberSaveable { mutableStateOf<DockPanel?>(null) }
     var asking by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -86,6 +89,17 @@ internal fun WorkshopDock(
         chosen?.let { actions.send(it, dest) }
         panel = null
         asking = null
+    }
+    // X1: a piece held a while over « Sur un pad » or « Dans le morceau » opens its pads or its parts.
+    val hover = drag?.hover
+    LaunchedEffect(hover) {
+        val opens = when (hover) {
+            "pads" -> DockPanel.Pads
+            "track" -> DockPanel.Parts
+            else -> return@LaunchedEffect
+        }
+        delay(WORKSHOP_SPRING_MS)
+        panel = opens
     }
     LaunchedEffect(work.message, work.landed) {
         if (work.message != null) {
@@ -103,26 +117,33 @@ internal fun WorkshopDock(
             modifier = Modifier.testTag("workshop_dock_hint"),
         )
         val targets = listOf(
-            DockTargetSpec("workshop_to_pads", Icons.Filled.Dialpad, tr("Sur un pad"), DockPanel.Pads),
-            DockTargetSpec("workshop_to_track", Icons.AutoMirrored.Filled.QueueMusic, tr("Dans le morceau"), DockPanel.Parts),
-            DockTargetSpec("workshop_to_live", Icons.Filled.Apps, tr("Dans le Live"), null),
+            DockTargetSpec("workshop_to_pads", "pads", Icons.Filled.Dialpad, tr("Sur un pad"), DockPanel.Pads),
+            DockTargetSpec("workshop_to_track", "track", Icons.AutoMirrored.Filled.QueueMusic, tr("Dans le morceau"), DockPanel.Parts),
+            DockTargetSpec("workshop_to_live", "live", Icons.Filled.Apps, tr("Dans le Live"), null),
         )
         val onTarget = { t: DockTargetSpec -> if (t.panel == null) send(StemDestination.Live) else panel = if (panel == t.panel) null else t.panel }
+        // X1: a piece dropped on the Live goes there; on « Sur un pad » or « Dans le morceau », their panel opens.
+        val onDropped = { t: DockTargetSpec -> if (t.panel == null) send(StemDestination.Live) else panel = t.panel }
+        @Composable
+        fun target(t: DockTargetSpec, row: Boolean, m: Modifier) {
+            val drop = rememberDropTarget(drag, t.key) { onDropped(t) }
+            DockTarget(t, chosen != null, shown == t.panel && t.panel != null, drag.lit(t.key), row, m.then(drop)) { onTarget(t) }
+        }
         if (stacked) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                targets.forEach { t -> DockTarget(t, chosen != null, shown == t.panel && t.panel != null, row = true, Modifier.fillMaxWidth()) { onTarget(t) } }
+                targets.forEach { t -> target(t, row = true, Modifier.fillMaxWidth()) }
             }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                targets.forEach { t -> DockTarget(t, chosen != null, shown == t.panel && t.panel != null, row = false, Modifier.weight(1f)) { onTarget(t) } }
+                targets.forEach { t -> target(t, row = false, Modifier.weight(1f)) }
             }
         }
         when (shown) {
             DockPanel.Pads -> {
                 val pads = actions.livePads()
-                DockPads(pads, onPad = { i -> if (pads[i] == null) send(StemDestination.LivePad(i)) else asking = i }, onFirst = { send(StemDestination.Pad()) })
+                DockPads(pads, drag, onPad = { i -> if (pads[i] == null) send(StemDestination.LivePad(i)) else asking = i }, onFirst = { send(StemDestination.Pad()) })
             }
-            DockPanel.Parts -> DockParts(actions.songParts()) { step -> send(StemDestination.Track(atStep = step)) }
+            DockPanel.Parts -> DockParts(actions.songParts(), drag) { step -> send(StemDestination.Track(atStep = step)) }
             null -> {}
         }
     }
@@ -136,15 +157,26 @@ internal fun WorkshopDock(
     }
 }
 
-private class DockTargetSpec(val tag: String, val icon: ImageVector, val label: String, val panel: DockPanel?)
+private class DockTargetSpec(val tag: String, val key: String, val icon: ImageVector, val label: String, val panel: DockPanel?)
 
-/** A target: its icon over its name (side by side), or before it (one under the other); lit while its panel is open. */
+/** X1: what lights a target while a lifted piece is over it. */
+private val litStroke: BorderStroke @Composable get() = BorderStroke(2.dp, Neon.Acid)
+
+/**
+ * A target: its icon over its name (side by side), or before it (one under the other); lit while its panel is open, and
+ * outlined in green while a lifted piece is over it ([lit]).
+ */
 @Composable
-private fun DockTarget(t: DockTargetSpec, enabled: Boolean, open: Boolean, row: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun DockTarget(t: DockTargetSpec, enabled: Boolean, open: Boolean, lit: Boolean, row: Boolean, modifier: Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 56.dp).testTag(t.tag),
         shape = RoundedCornerShape(12.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
-        colors = if (open) ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)) else ButtonDefaults.outlinedButtonColors(),
+        colors = when {
+            lit -> ButtonDefaults.outlinedButtonColors(containerColor = Neon.Acid.copy(alpha = 0.25f))
+            open -> ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
+            else -> ButtonDefaults.outlinedButtonColors()
+        },
+        border = if (lit) litStroke else ButtonDefaults.outlinedButtonBorder(enabled),
     ) {
         if (row) {
             Icon(t.icon, contentDescription = null, modifier = Modifier.size(20.dp))
@@ -161,17 +193,26 @@ private fun DockTarget(t: DockTargetSpec, enabled: Boolean, open: Boolean, row: 
 
 /** W6: the 16 live pads, four by four (a taken one shows what it holds), and « Le premier pad libre ». */
 @Composable
-private fun DockPads(pads: List<String?>, onPad: (Int) -> Unit, onFirst: () -> Unit) {
+private fun DockPads(pads: List<String?>, drag: WorkshopDrag?, onPad: (Int) -> Unit, onFirst: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(tr("Sur quel pad ?"), style = MaterialTheme.typography.titleSmall)
         pads.indices.chunked(4).forEach { four ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 four.forEach { i ->
                     val held = pads[i]
+                    val drop = rememberDropTarget(drag, "pad:$i") { onPad(i) }
+                    val lit = drag.lit("pad:$i")
                     Column(
                         Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
-                            .background(if (held == null) Neon.SurfaceHigh.copy(alpha = 0.6f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
-                            .clickable(role = Role.Button) { onPad(i) }.padding(4.dp).testTag("workshop_pad_$i"),
+                            .then(if (lit) Modifier.border(litStroke, RoundedCornerShape(10.dp)) else Modifier)
+                            .background(
+                                when {
+                                    lit -> Neon.Acid.copy(alpha = 0.3f)
+                                    held == null -> Neon.SurfaceHigh.copy(alpha = 0.6f)
+                                    else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+                                },
+                            )
+                            .clickable(role = Role.Button) { onPad(i) }.padding(4.dp).testTag("workshop_pad_$i").then(drop),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                     ) {
                         Text("${i + 1}", style = MaterialTheme.typography.titleSmall)
@@ -183,7 +224,11 @@ private fun DockPads(pads: List<String?>, onPad: (Int) -> Unit, onFirst: () -> U
                 repeat(4 - four.size) { Spacer(Modifier.weight(1f)) }
             }
         }
-        OutlinedButton(onClick = onFirst, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_first")) {
+        val first = rememberDropTarget(drag, "pad:first", onFirst)
+        OutlinedButton(
+            onClick = onFirst, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_first").then(first),
+            border = if (drag.lit("pad:first")) litStroke else ButtonDefaults.outlinedButtonBorder(true),
+        ) {
             Text(tr("Le premier pad libre"))
         }
     }
@@ -192,17 +237,25 @@ private fun DockPads(pads: List<String?>, onPad: (Int) -> Unit, onFirst: () -> U
 /** W7: the song's parts (the piece goes at the start of the one chosen); no part yet: the start of the song. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DockParts(parts: List<Pair<String, Int>>, onPart: (Int) -> Unit) {
+private fun DockParts(parts: List<Pair<String, Int>>, drag: WorkshopDrag?, onPart: (Int) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(tr("Dans quelle partie ?"), style = MaterialTheme.typography.titleSmall)
         if (parts.isEmpty()) {
-            OutlinedButton(onClick = { onPart(0) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_part_start")) {
+            val start = rememberDropTarget(drag, "part:start") { onPart(0) }
+            OutlinedButton(
+                onClick = { onPart(0) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_part_start").then(start),
+                border = if (drag.lit("part:start")) litStroke else ButtonDefaults.outlinedButtonBorder(true),
+            ) {
                 Text(tr("Au début du morceau"))
             }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             parts.forEachIndexed { i, (name, step) ->
-                OutlinedButton(onClick = { onPart(step) }, modifier = Modifier.heightIn(min = 48.dp).testTag("workshop_part_$i")) {
+                val drop = rememberDropTarget(drag, "part:$i") { onPart(step) }
+                OutlinedButton(
+                    onClick = { onPart(step) }, modifier = Modifier.heightIn(min = 48.dp).testTag("workshop_part_$i").then(drop),
+                    border = if (drag.lit("part:$i")) litStroke else ButtonDefaults.outlinedButtonBorder(true),
+                ) {
                     Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }

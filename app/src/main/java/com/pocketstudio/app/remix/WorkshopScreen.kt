@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,11 +47,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -134,6 +143,8 @@ fun WorkshopScreen(
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val picked = songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == chosen }?.let { s.setId to it } }
     val health = remember(store) { store?.health }
+    // X1: a piece lifted by a long press, carried to a target of the dock.
+    val drag = remember { WorkshopDrag() }
     // X4: the piece whose sheet is open (its « ⋯ » corner), and the name of the one just deleted (« Annuler » for a while).
     var sheet by rememberSaveable { mutableStateOf<String?>(null) }
     var removed by remember { mutableStateOf<String?>(null) }
@@ -173,7 +184,8 @@ fun WorkshopScreen(
                 val set = sets.firstOrNull { it.id == id }
                 val unfolded = sorting || shownOpen == id
                 WorkshopSong(
-                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id,
+                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag,
+                    onLift = { p -> chosen = p.id },
                     onFold = { open = if (shownOpen == id) FOLDED else id },
                     onPlay = { p -> hear(id, p) },
                     onMore = { p -> chosen = p.id; sheet = p.id },
@@ -183,7 +195,7 @@ fun WorkshopScreen(
             Spacer(Modifier.heightIn(min = 16.dp))
         }
     }
-    BoxWithConstraints(modifier.fillMaxSize().testTag("workshop")) {
+    BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { drag.origin = it.positionInRoot() }.testTag("workshop")) {
         // W11: a landscape phone puts the targets on the right of the shelf, never under it.
         val wide = maxWidth > maxHeight && maxWidth >= 600.dp
         val dockRoom = maxHeight * 0.55f
@@ -213,7 +225,7 @@ fun WorkshopScreen(
             val dock = @Composable { m: Modifier ->
                 WorkshopDock(
                     actions, work, picked?.let { (id, p) -> StemSelection(id, p.stem, p.start, p.end) },
-                    picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m,
+                    picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
                 )
             }
             if (wide) {
@@ -226,6 +238,7 @@ fun WorkshopScreen(
                 dock(Modifier.fillMaxWidth().heightIn(max = dockRoom).verticalScroll(rememberScrollState()).padding(bottom = 12.dp))
             }
         }
+        drag.piece?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id } } }?.let { WorkshopLifted(it, drag) }
         val open = sheet?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id }?.let { s.setId to it } } }
         if (store != null && open != null) {
             val (id, p) = open
@@ -326,6 +339,8 @@ private fun WorkshopSong(
     unfolded: Boolean,
     playing: StemSelection?,
     chosen: String?,
+    drag: WorkshopDrag,
+    onLift: (ShelfPiece) -> Unit,
     onFold: () -> Unit,
     onPlay: (ShelfPiece) -> Unit,
     onMore: (ShelfPiece) -> Unit,
@@ -361,7 +376,7 @@ private fun WorkshopSong(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         two.forEach { p ->
                             val heard = playing != null && playing.setId == id && playing.stem == p.stem && playing.startFrame == p.start && playing.endFrame == p.end
-                            WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f), onMore = { onMore(p) }) { onPlay(p) }
+                            WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f), drag, onLift = { onLift(p) }, onMore = { onMore(p) }) { onPlay(p) }
                         }
                         if (two.size == 1) Spacer(Modifier.weight(1f))
                     }
@@ -376,13 +391,42 @@ private fun WorkshopSong(
  * puts it somewhere); W9: where it serves, the last place first (« Live · Refrain · Pad 5 »).
  */
 @Composable
-private fun WorkshopTile(p: ShelfPiece, heard: Boolean, picked: Boolean, modifier: Modifier, onMore: () -> Unit, onClick: () -> Unit) {
+private fun WorkshopTile(
+    p: ShelfPiece,
+    heard: Boolean,
+    picked: Boolean,
+    modifier: Modifier,
+    drag: WorkshopDrag,
+    onLift: () -> Unit,
+    onMore: () -> Unit,
+    onClick: () -> Unit,
+) {
     val shape = RoundedCornerShape(12.dp)
+    val haptic = LocalHapticFeedback.current
+    val lift by rememberUpdatedState(onLift)
+    val coords = remember { arrayOfNulls<LayoutCoordinates>(1) }
     Row(
-        modifier.heightIn(min = 56.dp).clip(shape)
+        modifier.heightIn(min = 56.dp).alpha(if (drag.piece == p.id) 0.4f else 1f).clip(shape)
             .then(if (picked) Modifier.border(2.dp, Neon.Acid, shape) else Modifier)
             .background(if (heard) Neon.Acid.copy(alpha = 0.25f) else Neon.SurfaceHigh.copy(alpha = 0.6f))
-            .clickable(role = Role.Button, onClick = onClick).testTag("workshop_tile_${p.id}"),
+            .onGloballyPositioned { coords[0] = it }
+            .clickable(role = Role.Button, onClick = onClick).testTag("workshop_tile_${p.id}")
+            // X1: a long press lifts the piece (it stays chosen); the finger carries it to a target of the dock.
+            .pointerInput(p.id) {
+                detectDragGesturesAfterLongPress(
+                    onDragStart = { at ->
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        lift()
+                        coords[0]?.let { drag.lift(p.id, it.localToRoot(at)) }
+                    },
+                    onDrag = { change, _ ->
+                        change.consume()
+                        coords[0]?.let { drag.move(it.localToRoot(change.position)) }
+                    },
+                    onDragEnd = { drag.drop() },
+                    onDragCancel = { drag.cancel() },
+                )
+            },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.width(6.dp).fillMaxHeight().heightIn(min = 56.dp).background(pieceColor(p.color)))

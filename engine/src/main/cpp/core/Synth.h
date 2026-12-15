@@ -221,6 +221,7 @@ private:
     template <bool Wide, bool Over>
     void renderLeads(int from, int to);
     void renderLegacy(float* mono, int numFrames);
+    void flushVoiceSettings();
     void setOversampled(bool on);
     void updateShape();
     // The track-wide stages after the voices (S4): formant, drive, mid layer, mono lows.
@@ -234,6 +235,16 @@ private:
     };
     void queue(const Event& e);
     void updateVoiceSettings(Voice& v);
+    // The voices sounding now, in their order (gate open or envelope running). An idle voice
+    // starts only on an event, so the render loops take this list again after each one instead
+    // of looking at every voice on every frame; a voice that stops mid-block is still skipped.
+    int liveVoices(std::array<uint8_t, kVoices>& live) const {
+        int count = 0;
+        for (size_t k = 0; k < voices_.size(); ++k) {
+            if (voices_[k].gate || voices_[k].ampEnv.IsRunning()) live[static_cast<size_t>(count++)] = static_cast<uint8_t>(k);
+        }
+        return count;
+    }
     void updateSweepRate();
     float noise();
 
@@ -262,6 +273,7 @@ private:
     // a wide sound glides (widthNow_, layerNow_: Width and MidLayer as played, a few milliseconds
     // behind), and the sound goes back to mono only once its side has died away: no jump.
     bool overWanted_ = false;
+    bool voicesDirty_ = false;  // settings changed, the voices not yet told (flushVoiceSettings)
     float duckGain_ = 1.0f, duckStep_ = 1.0f / 144.0f;
     float widthNow_ = 0.0f, layerNow_ = 0.0f, widthGlide_ = 0.007f;
     bool switching() const {

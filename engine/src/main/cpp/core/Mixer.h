@@ -185,6 +185,7 @@ public:
     // Every fader, pan and send gain at its target at once (an offline render, before its first
     // beat: a muted or not-soloed strip must not bleed in while its gain glides down).
     void settle() {
+        flushTargets();
         for (auto& s : strips_) {
             s.gainL.snap(s.gainL.target());
             s.gainR.snap(s.gainR.target());
@@ -213,7 +214,8 @@ public:
         }
         return frames;
     }
-    bool echoInUse() const {
+    bool echoInUse() {
+        flushTargets();
         for (const auto& s : strips_) {
             if (s.sendGain[1].target() > 0.0f) return true;
         }
@@ -319,11 +321,22 @@ private:
         std::array<float, kBuses> send{};
         std::array<Smoother, kBuses> sendGain;
     };
-    void updateTargets();
+    // A fader, pan, mute, solo or send change marks the targets stale; they are worked out once
+    // before the next sound (flushTargets), however many changes arrive between two blocks (a
+    // project's opening sends one per strip: each used to redo every strip).
+    void updateTargets() { targetsDirty_ = true; }
+    void flushTargets() {
+        if (!targetsDirty_) return;
+        targetsDirty_ = false;
+        computeTargets();
+    }
+    void computeTargets();
+    bool targetsDirty_ = false;
+    bool unitWaits_ = true;  // some slot may wait for a long effect's unit (afterInsertChange)
     void processChunk(const float* const* channels, const float* const* rights, const float* direct, float* out, int n,
                       int outChannels, int offset);
     // The inserts of `ch` over l/r, each slot heard as far as its « Joue dans » gate lets it.
-    void processInserts(int ch, float* l, float* r, int n);
+    void processInserts(int ch, float* l, float* r, int n, bool silent);
     void applyGate(int ch, int slot, bool on);
     struct Gate {
         bool on = true;

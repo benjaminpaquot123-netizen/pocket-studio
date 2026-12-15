@@ -32,4 +32,9 @@ Ce qui n'est pas vert : rien dans les tests ; E1 seulement en partie (le reste d
 non reproduits par cette mesure.
 
 tests: FrameBudget1215Test
+chemin: Plus (témoin, pendant la lecture) | test: FrameBudget1215Test#witness
+chemin: Structure › parties et ligne du temps, pendant la lecture | test: FrameBudget1215Test#structure
+chemin: Bibliothèque de sons, pendant la lecture | test: FrameBudget1215Test#sounds
+chemin: Live, pendant la lecture | test: FrameBudget1215Test#live
+chemin: Mes projets, pendant la lecture | test: FrameBudget1215Test#projects
 fichiers: app/src/test/java/com/pocketstudio/app/perf/FrameBudget1215Test.kt app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt docs/audits/ultra/tour-9-ecrans-lents-1215-rapport.md docs/audits/ultra/tour-9-ecrans-lents-1215-relecture.md

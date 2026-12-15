@@ -84,4 +84,10 @@ object Reprise {
         }
         return description?.takeIf { it.isNotBlank() }?.let { "$why : ${it.take(200)}" } ?: why
     }
+
+    // Lot R2: red-step stubs, filled by the green commit.
+    const val TELEPHONE_FERME = "le téléphone a fermé l'appli (balayée ou nettoyée)"
+    fun causeTelephone(lines: List<Carnet.Ligne>, step: String): Boolean = false
+    fun messageRetour(lines: List<Carnet.Ligne>): String? = null
+    fun enFrancais(text: String): String = text
 }

@@ -8,7 +8,7 @@
 - R6: in tight « Phrases » mode a floating « ↓ N autres » chip (bottom right, scrolls to the next hidden piece) instead of ScrollHintBox. Reason: ScrollHintBox's strip under the list took the curve's bottom (RemixLeftThumbSeatTest a7 red); its internals are not public, so a small local counter. Back: drop `PiecesBelow`/`PiecesBelowChip` in CutScreen.kt.
 - R7: a piece shows « <stem> <n> » (« Voix 1 », « Batterie 2 »), computed at display, nothing stored (real names come with lot 3). Back: show `i + 1` again.
 - R9: « Ma bibliothèque » list un-nested from its NeonCard, the « À moi » badge moved into the subtitle, pencil above « Poser ». Reason: the hint was shown twice and a 30-letter name took 3 lines at 1.3. Back: restore MySoundsCard in LibraryScreen.kt.
-- R8: not done, blocked: the gesture hint needs a new, shorter French text (and its translations) in i18n/*.json, outside the lot's files. Its red test is kept outside the repo, given to the chief.
+- R8 (granted by the chief, 2026-12-15): the gesture hint is the shorter « Glisse sur une courbe pour choisir. Deux doigts : zoom. » in all 14 board.json catalogues (the long-press scroll mention is dropped); one line while it fits at 11 sp (auto-size from bodyMedium, as HeldFx's title), two whole-word lines past that. StemBoardScreenTest's lookup follows the new key. Back: the old key and plain bodyMedium Text in StemBoardScreen.kt.
 
 ## Reprise
-R1–R7 and R9 green (targeted tests + 922-test neighbour run + transverse guard). R8 waits for a lot allowed to change the i18n catalogue: shorter hint such as « Glisse sur une courbe pour choisir. Deux doigts : zoom. » and `BoardHintOneLineTest` (one line at 1.0, two at 1.3).
+R1–R9 green. Review moyens M1–M3 left for later on the chief's word.

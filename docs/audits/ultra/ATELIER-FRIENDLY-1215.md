@@ -6,6 +6,7 @@
 - Ce document reprend le § 3 et les lots 3 à 5 de `docs/audits/ultra/AUDIT-REMIX-1215.md` (branche `eq/audit-remix-1215`, 1c26e1fc). Il ne les remplace pas : il les rend plus simples. Le lot 1 (REMIX-RETOUCHES) n'est pas touché.
 - Décisions déjà prises et respectées (`docs/DECISIONS.md`, 2026-12-15) : le mot « bouts » partout ; le choix de piste reste en bas ; « Garder » disparaît au lot 4.
 - Lecture seule du code pour ce temps 1 : aucun test lancé, aucune capture faite. Tout ce qui suit est une proposition, pas une preuve.
+- § 1 « Ce qui existe » refait le 2026-12-15 (huit applis et machines, sources publiques) : il ajoute W23, W24, W25 et X14.
 - Une discussion neuve reprend ici : lire § 4 (les changements), puis § 6 à 8 (les fiches).
 
 Chemins courts : A = `app/src/main/java/com/pocketstudio/app`, M = `project-model/src/main/kotlin/com/pocketstudio/model`, T = `app/src/test/java/com/pocketstudio/app`, MT = `project-model/src/test/kotlin/com/pocketstudio/model`.
@@ -20,19 +21,84 @@ Chemins courts : A = `app/src/main/java/com/pocketstudio/app`, M = `project-mode
 
 Demande de Benjamin (2026-12-15) : « Il faut prendre le meilleur de tout ce qui existe et l'améliorer à notre sauce. »
 
-Les trois premières lignes viennent du rapport (sources citées là-bas). Les suivantes sont **de mémoire, non revérifiées aujourd'hui** : à contrôler avant de s'en réclamer.
+Sources publiques relues le 2026-12-15 : manuels, notes de version, forums d'utilisateurs. « Non vérifié » veut dire : rien trouvé de sûr, on ne s'en réclame pas. Aucun de ces noms n'entre dans le code ni dans l'interface.
 
-| Qui | Ce qu'on prend | Notre sauce |
+### 1.1 Koala Sampler
+
+- Le geste qui fait plaisir : on coupe, puis on touche la courbe et on entend chaque bout. Un balayage change le nombre de bouts. La barre devient rouge s'il manque des pads libres. On peut poser les coupes en tapant pendant que le son joue. Un choix clair : garder l'original ou pas.
+- Ce qui agace : pas d'« Annuler » en dehors de l'éditeur de courbe ; un balayage raté efface un son (avis anciens, état actuel non vérifié). La découpe automatique est un achat à part.
+- Ce qu'on prend, à notre sauce : prévenir **avant** quand les pads manquent (W23) ; régler le nombre de bouts d'un geste, avec deux gros boutons au lieu d'un balayage caché (W25). Chez nous, annuler marche partout (A7, A11, W16) et la chanson d'origine n'est jamais abîmée.
+- Sources : [manuel](https://metawork-studio.github.io/koala-documentation/mobile/4-sample), [avis](https://apps.apple.com/app/id1449584007), [forum](https://forum.loopypro.com/discussion/comment/624413/).
+
+### 1.2 BandLab (Sampler)
+
+- Le geste qui fait plaisir : deux marqueurs, une icône ciseaux, et les bouts se posent tout seuls sur les pads vides.
+- Ce qui agace : la découpe automatique est réservée aux abonnés ; pas plus d'une minute de son. Noms, couleurs, réutilisation ailleurs : non vérifié.
+- Ce qu'on prend, à notre sauce : « Tout poser » : un bouton, tous mes bouts sur les pads libres, dans l'ordre, sans jamais remplacer un pad occupé (W24). Chez nous : pas de limite d'une minute, et le bout reste rangé, relié à sa chanson.
+- Sources : [aide](https://help.bandlab.com/hc/en-us/articles/4403006058009-Using-the-Sampler) (extrait de recherche, page non lue en direct).
+
+### 1.3 FL Studio Mobile (Slicer) et Slicex
+
+- Le geste qui fait plaisir : on charge une boucle, elle est coupée toute seule ; un bouton écrit les notes qui rejouent la boucle dans l'ordre, au tempo. Slicex (sur ordinateur) fait pareil vers le piano.
+- Ce qui agace : on ne peut pas couper un son posé sur la ligne de temps, demande ancienne des utilisateurs (livraison depuis : non vérifié). Régler une coupe à la main : absent du manuel.
+- Ce qu'on prend, à notre sauce : « Rejouer comme l'original » (l'appli pose les bouts dans l'ordre de la chanson). Bonne idée, **pas maintenant** : à garder pour après le lot 5. Chez nous, la coupe se règle au doigt, et les bouts ont un nom lisible (« Voix · Phrase 3 »), pas « Slice 14 ».
+- Sources : [manuel Slicer](https://www.image-line.com/fl-studio-learning/fl-studio-mobile-online-manual/html/plugins/FL%20Studio%20Mobile_Module_Slicer.htm), [manuel Slicex](https://www.image-line.com/support/flstudio_online_manual/html/plugins/Slicex.htm), [forum](https://forum.image-line.com/viewtopic.php?p=1601282).
+
+### 1.4 Ableton Note
+
+- Le geste qui fait plaisir : couper un son vers des pads, un par bout ; sur ces pads, un bout coupe le précédent, donc rien ne se chevauche. Un écran, une idée, presque pas de texte.
+- Ce qui agace : aucune plainte trouvée. Noms, couleurs, annulation : non vérifié.
+- Ce qu'on prend, à notre sauce : deux phrases d'une même piste ne se marchent pas dessus (X14). Notre nuance : les coups de batterie, eux, ne se coupent pas entre eux. On garde des mots (principe 5 de `docs/DESIGN.md`), mais des mots de tous les jours.
+- Sources : [notes de version](https://www.ableton.com/en/release-notes/note/).
+
+### 1.5 La Maschine
+
+- Le geste qui fait plaisir : quatre façons de couper ; on écoute chaque bout sur les pads allumés ou d'un toucher sur la courbe, avant de valider.
+- Ce qui agace : poser les bouts sur un groupe remplace ce qu'il contenait et s'arrête à 16 ; le geste pour le faire est jugé introuvable ; des utilisateurs racontent des coupes disparues à la sauvegarde.
+- Ce qu'on prend, à notre sauce : écouter avant de poser, on l'a (W3). On prend surtout l'inverse de ses travers : un pad occupé n'est jamais remplacé sans question (W24), pas de limite à 16, et les bouts sont écrits sur le téléphone à chaque geste (A3).
+- Sources : [manuel](https://docs.native-instruments.com/online-guides/maschine-software-manual/en/sampling-and-sample-mapping), [forum 1](https://community.native-instruments.com/discussion/comment/65383/), [forum 2](https://community.native-instruments.com/discussion/13286/please-help-me-regarding-the-issue-of-slices-disappearing).
+
+### 1.6 La MPC (chop)
+
+- Le geste qui fait plaisir : la découpe pose aussitôt les bouts sur les pads ; des poignées à glisser ; on peut couper en tapant les pads pendant que le son joue.
+- Ce qui agace : les bouts ne vivent que dans le projet ; un des modes écrase les anciennes coupes ; bouger une coupe bouge sa voisine (forums, fils non identifiés). Annulation : non vérifié.
+- Ce qu'on prend, à notre sauce : couper en rythme pendant que ça joue, **on l'a déjà** (« Couper ici » coupe là où on entend, `A/remix/CutScreen.kt:475`) : rien à ajouter, à garder bien visible. Notre avance : les bouts survivent au morceau (A1) et une coupe ne bouge jamais sa voisine en douce.
+- Sources : [aide](https://support.akaipro.com/en/support/solutions/articles/69000859300-mpc-series-convert-your-chopped-samples-into-a-drum-program), [manuel](https://cdn.inmusicbrands.com/akai/ACMPC27/MpcSoftwareManual.pdf).
+
+### 1.7 Groove Rider GR-16
+
+- Le geste qui fait plaisir : une boucle importée devient 16 bouts joués aux pads, sans réglage.
+- Ce qui agace : les bouts restent enfermés dans leur piste ; on ne choisit pas quel bout va où ; pas de manuel trouvé. Le reste : non vérifié.
+- Ce qu'on prend, à notre sauce : le « zéro réglage » (notre « Découper pour moi », W10). Chez nous, un bout va où on veut : pad, morceau ou Live.
+- Sources : [forum 1](https://forum.loopypro.com/discussion/comment/440925/), [forum 2](https://forum.loopypro.com/discussion/comment/440908/).
+
+### 1.8 Roland Zenbeats
+
+- Le geste qui fait plaisir : enregistrer ou importer un son droit sur un pad. La découpe est annoncée, son déroulé exact : non vérifié.
+- Ce qui agace : rien trouvé de sûr.
+- Ce qu'on prend, à notre sauce : rien de neuf pour l'instant ; on ne copie pas ce qu'on n'a pas vu marcher.
+- Sources : [annonce](https://rolandcloud.com/news/introducing-zenbeats-3-0), [article](https://synthtopia.com/?p=129960).
+
+### 1.9 Hors liste (de mémoire, non revérifié)
+
+- GarageBand (grille Live Loops) : toucher une case, elle joue ; retoucher, elle s'arrête. Même geste chez nous dans l'atelier, dans « Mes bouts » et dans le Live (W3, X12).
+- Applis de montage vidéo : la flèche « annuler » toujours visible, au même endroit (W16).
+- Applis de photos et de fichiers : « Supprimé · Annuler » au lieu de « Êtes-vous sûr ? » (W17, X10).
+
+### 1.10 Ce qu'on retient
+
+| Idée | Vue chez | Devient |
 |---|---|---|
-| FL Studio Mobile | Un seul rangement de sons, resservi dans tous les projets ; un toucher fait écouter. | Nos bouts ont un nom lisible tout seuls (« Voix · Phrase 3 »), pas « Sample_014 ». |
-| BandLab | Les ciseaux coupent tout seuls et posent sur les pads libres. | Chez nous, la séparation et les pads ne sont pas deux îles : le bout reste rangé, relié à sa chanson. |
-| Koala Sampler | Tout se glisse ; sur un pad occupé, une question claire. | Le glisser est un bonus : les trois gros boutons font tout, sans geste caché. Et nos bouts ont des noms. |
-| GarageBand (grille Live Loops) | Toucher une case, elle joue ; retoucher, elle s'arrête. | Même geste dans l'atelier, dans « Mes bouts » et dans le Live : un seul réflexe à apprendre. |
-| Applis de montage vidéo grand public | La flèche « annuler » toujours visible, au même endroit. | Une seule flèche ↶ dans l'atelier, qui défait la dernière action quelle qu'elle soit. |
-| Applis de photos et de fichiers | « Supprimé · Annuler » au lieu de « Êtes-vous sûr ? ». | Aucune fenêtre de confirmation dans l'atelier : on agit, puis on peut revenir. |
-| Ableton Note | Un écran, une idée ; presque pas de texte. | On garde des mots (principe 5 de `docs/DESIGN.md`), mais des mots de tous les jours. |
+| Prévenir avant quand les pads manquent | Koala Sampler | W23 (lot 4) |
+| Tout poser d'un bouton, sans rien écraser | BandLab, la MPC ; l'inverse de la Maschine | W24 (lot 4) |
+| Plus ou moins de bouts d'un geste | Koala Sampler | W25 (lot 4) |
+| Deux phrases ne se chevauchent pas | Ableton Note | X14 (lot 5) |
+| Couper en rythme pendant l'écoute | la MPC, Koala Sampler | déjà chez nous |
+| Rejouer comme l'original | FL Studio Mobile, Slicex | pas maintenant |
 
-Le grincheux : tout le monde a déjà inventé la roue. Nous, on avait inventé la roue carrée qui oublie où elle est garée.
+Notre avance, à ne pas perdre : annuler partout, des bouts qui survivent au morceau, la chanson d'origine jamais abîmée, des noms lisibles. Le manque le plus cité chez les autres est l'annulation.
+
+Le grincheux : tout le monde a déjà inventé la roue. Nous, on avait inventé la roue carrée qui oublie où elle est garée. Et un panneau « plus de pad libre » posé après le mur.
 
 ## 2. Ce qui cloche aujourd'hui (les râleries)
 
@@ -158,7 +224,7 @@ Reste au branchement (pas dans ce lot, fichiers pris) : A2 côté `RhythmViewMod
 
 ### 4.2 Lot 4, ajouts
 
-W1 à W12 du rapport restent. Trois sont précisés, dix s'ajoutent.
+W1 à W12 du rapport restent. Trois sont précisés, treize s'ajoutent (W23 à W25 viennent du § 1).
 
 | Id | Phrase d'acceptation | Test rouge (sous `T/remix/`) |
 |---|---|---|
@@ -175,10 +241,13 @@ W1 à W12 du rapport restent. Trois sont précisés, dix s'ajoutent.
 | W20 | « La recherche n'apparaît que si j'ai 12 bouts ou plus. » | `WorkshopSearchWhenManyTest` |
 | W21 | « Le "⋯" d'une tuile ne déclenche jamais l'écoute, et toucher la tuile n'ouvre jamais la fiche. » | `WorkshopTileTwoZonesTest` |
 | W22 | « Quand un bout arrive sur un pad, je l'entends une fois. » | `DropPlaysOnceTest` |
+| W23 | « Avant de poser mes bouts sur les pads, l'appli me dit combien de pads sont libres ; s'il en manque, elle le dit avant, pas après. » Remplace le message d'après-coup « Plus de pad libre pour les %d derniers bouts. » (`A/remix/StemBoardRouter.kt:433`). | `WorkshopSaysFreePadsBeforeTest` |
+| W24 | « "Tout poser" met tous mes bouts sur les pads libres, dans l'ordre, d'un seul geste ; un pad occupé n'est jamais remplacé sans question ; "Annuler" les retire tous. » | `WorkshopDropAllTest` |
+| W25 | « Après "Découper pour moi", "Moins de bouts" et "Plus de bouts" redécoupent tout de suite ; je touche, j'entends ; "Annuler" revient à la découpe d'avant. » | `WorkshopFewerOrMorePiecesTest` |
 
 ### 4.3 Lot 5, ajouts
 
-X1 à X8 du rapport restent. Cinq s'ajoutent.
+X1 à X8 du rapport restent. Six s'ajoutent (X14 vient du § 1).
 
 | Id | Phrase d'acceptation | Test rouge |
 |---|---|---|
@@ -187,6 +256,7 @@ X1 à X8 du rapport restent. Cinq s'ajoutent.
 | X11 | « La fiche dit "Faire une copie" et "Changer aussi là où il sert". » | `T/remix/PieceSheetPlainWordsTest` |
 | X12 | « "Mes bouts" (demi-feuille) montre les mêmes tuiles que l'atelier, avec le même geste : toucher = écouter. » | `T/session/MyPiecesSameTileTest` |
 | X13 | « Après "Retoucher dans la chanson", je reviens dans l'atelier sur le même bout, qui clignote une fois. » | `T/remix/RetouchComesBackTest` |
+| X14 | « Deux phrases d'une même piste posées sur les pads ne se chevauchent pas : la nouvelle coupe l'ancienne. Deux coups de batterie, eux, sonnent ensemble. » Les pads savent déjà le faire pour les charlestons (`PadSample.choke`, `M/Project.kt:548`). | `T/remix/PhrasesDoNotOverlapTest` |
 
 ## 5. Ce que le lot 3 (modèle) doit offrir aux lots suivants
 
@@ -209,17 +279,17 @@ Le lot 3 du rapport se coupe en deux : le modèle (ce lot), puis le branchement.
 
 ## 7. Fiche du lot 4 ATELIER-ETAGERE, mise à jour
 
-- Défauts : W1 à W22 (§ 4.2). Ordre conseillé : W3, W14, W13 (le geste), puis W16, W17 (annuler), puis W10, W18 (jamais coincé), puis le reste.
+- Défauts : W1 à W25 (§ 4.2). Ordre conseillé : W3, W14, W13 (le geste), puis W16, W17 (annuler), puis W10, W25, W18 (jamais coincé), puis W23, W24 (poser), puis le reste.
 - Fichiers neufs : `A/remix/WorkshopScreen.kt`, `A/remix/WorkshopTile.kt`, `A/remix/WorkshopDock.kt`, `A/remix/WorkshopVm.kt` (l'état de l'écran, pour que l'écran ne décide rien).
 - Fichiers existants : `A/remix/CutScreen.kt` et `A/remix/StemBoardScreen.kt` (après le lot 1) ; `A/remix/RemixScreen.kt` (après le lot 2) ; `A/remix/StemBoardRouter.kt` (après le lot 3b) ; `project-model/src/main/resources/i18n/*/rhythm.json` ; `app/src/benTest/.../RecetteRobot.kt:109` et `RecetteReprise.kt:114` (après les lots ROBOT).
 - Lecture seule : `M/CutShelf.kt`, `A/remix/CutShelfStore.kt` (une règle manquante = « bloqué », pas une retouche).
 - Tests anciens remplacés par W5 et W19 : CMA-06, CMA-14, `F53cCutPadSaidTest`, `StemBoardScreenTest`, les 14 classes `cut_to_*`, `CutJourneyTest`, `F51CutTest`, `HelpCoverageTest` ; garder les étiquettes de test.
-- Ouverture : lots 1, 2, 3 et 3b entrés, lots ROBOT fermés. Taille : gros ; à couper en deux fiches (4a : W1 à W5, W13 à W15, W21 ; 4b : le reste) si le tri le confirme.
+- Ouverture : lots 1, 2, 3 et 3b entrés, lots ROBOT fermés. Taille : gros ; à couper en deux fiches (4a : W1 à W5, W13 à W15, W21 ; 4b : le reste, dont W23 à W25) si le tri le confirme.
 - Fin : captures de l'atelier à 1,0, 1,3 et 1,5, droit et couché, écran entier ; `scripts/bench/garde-transverse.sh`.
 
 ## 8. Fiche du lot 5 ATELIER-PARTOUT, mise à jour
 
-- Défauts : X1 à X13 (§ 4.3).
+- Défauts : X1 à X14 (§ 4.3). X14 touche l'endroit où un bout devient un pad : fichier à nommer par le tri (sans doute `A/rhythm/RhythmViewModel.kt`, après le lot 3b).
 - Fichiers neufs : `A/remix/WorkshopPieceSheet.kt`.
 - Fichiers existants : `A/library/SoundShelfBrowser.kt`, `A/session/SessionScreen.kt`, `A/session/TimelineScreen.kt` (après ECRANS-LENTS-1215) ; `A/AppRoot.kt` (après MODE-1215, le lot 2 et le lot 3b) ; `A/remix/WorkshopScreen.kt`, `WorkshopTile.kt`, `WorkshopVm.kt` (après le lot 4).
 - Ouverture : lot 4 entré.
@@ -228,7 +298,8 @@ Le lot 3 du rapport se coupe en deux : le modèle (ce lot), puis le branchement.
 ## 9. Ce qui n'est pas vert
 
 - Rien de ce document n'est prouvé par un test ou une capture : c'est un plan.
-- Les lignes « de mémoire » du § 1 ne sont pas revérifiées.
+- § 1 : ce qui est marqué « non vérifié » le reste (BandLab lu par extrait seulement, Zenbeats et Groove Rider presque sans source, § 1.9 de mémoire). Les avis sur Koala sont anciens.
 - W19 change des mots vérifiés mot pour mot par le robot de recette : à faire d'un seul geste avec les fichiers du robot, sinon paquet rouge.
-- Le lot 4 est gros (22 défauts) : coupe en deux à confirmer par le tri.
+- Le lot 4 est gros (25 défauts) : coupe en deux à confirmer par le tri.
+- X14 : la nuance « les phrases se coupent, les coups non » est une proposition, à régler à l'oreille.
 - « 8 bouts de Voix » dans l'état vide (W10) : le nombre est une proposition, à régler à l'oreille.

@@ -31,6 +31,8 @@
   "Aller au morceau": "去曲子",
   "Aller au Live": "去 Live",
   "Annulé : le bout est retiré.": "已撤销：片段已拿掉。",
+  "Autre chose a changé depuis : le bout reste en place.": "之后有别的改动：片段留在原处。",
+  "Pas d'annulation pendant un enregistrement : réessaie après.": "录音时无法撤销：稍后再试。",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "片段列表已损坏，无法重新读取。分离好的歌曲还在：重新切一次就能重做片段。",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "片段列表已损坏：工作坊已恢复到最近一次备份。",
   "Mes bouts": "我的片段",

@@ -31,6 +31,8 @@
   "Aller au morceau": "Go to the song",
   "Aller au Live": "Go to the Live",
   "Annulé : le bout est retiré.": "Undone: the piece is taken out.",
+  "Autre chose a changé depuis : le bout reste en place.": "Something else changed since: the piece stays where it is.",
+  "Pas d'annulation pendant un enregistrement : réessaie après.": "No undo during a recording: try again after.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "The list of pieces was damaged and couldn't be read back. Your separated songs are kept: cut them again to remake your pieces.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "The list of pieces was damaged: the workshop went back to its last backup.",
   "Mes bouts": "My pieces",

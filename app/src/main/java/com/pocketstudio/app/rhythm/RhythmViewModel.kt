@@ -7487,6 +7487,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
         // Remix audit 1215, W8: the workshop banner's « Annuler » takes the piece just put back, as the ↶ would.
         override fun undo() = this@RhythmViewModel.undo()
+
+        // Remix code 1215, R2: the step that undo would take back, so the banner takes back only its own piece.
+        override fun lastStep(): Any? = session.undoTop
     }
 
     /** A song's stems as the stem board reads them: [fit] the copy at the project's tempo ([ratio] times as long), if any. */

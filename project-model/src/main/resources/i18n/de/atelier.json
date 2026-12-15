@@ -31,6 +31,8 @@
   "Aller au morceau": "Zum Song",
   "Aller au Live": "Zum Live",
   "Annulé : le bout est retiré.": "Rückgängig: das Stück ist wieder raus.",
+  "Autre chose a changé depuis : le bout reste en place.": "Seitdem hat sich etwas anderes geändert: das Stück bleibt, wo es ist.",
+  "Pas d'annulation pendant un enregistrement : réessaie après.": "Kein Rückgängig während einer Aufnahme: versuch es danach noch mal.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "Die Liste der Stücke war beschädigt und ließ sich nicht lesen. Deine getrennten Songs sind noch da: schneide sie neu, um deine Stücke neu zu machen.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "Die Liste der Stücke war beschädigt: die Werkstatt hat ihre letzte Sicherung genommen.",
   "Mes bouts": "Meine Stücke",

@@ -117,6 +117,12 @@ interface StemBoardHost {
 
     /** Remix audit 1215, W8: the project's last step undone (the piece just put); a stand-in may ignore it. */
     fun undo() {}
+
+    /**
+     * Remix code 1215, R2: the step [undo] would take back, as an identity, compared by reference (null: this host
+     * keeps no steps, and [undo] is trusted as it is).
+     */
+    fun lastStep(): Any? = null
 }
 
 /**
@@ -392,8 +398,11 @@ class StemBoardRouter(
 
     // --- Remix audit 1215, lot 4 (W6-W9): the workshop's dock ------------------------------------------
 
-    /** The last piece put, and where the shelf says it serves: what the banner's « Annuler » takes back. */
-    private var lastUse: Pair<StemSelection, com.pocketstudio.model.PieceUse>? = null
+    /**
+     * The last piece put, where the shelf says it serves, and the project's undo step it made (R2): what the banner's
+     * « Annuler » takes back, and only while that step is still the last one.
+     */
+    private var lastUse: Triple<StemSelection, com.pocketstudio.model.PieceUse, Any?>? = null
 
     /** Remix code 1215, R1: [sel] really is somewhere now; the cut screen may let its « Un bout » go. */
     private fun arrived(sel: StemSelection) = _state.update { it.copy(arrived = Arrival(sel)) }
@@ -407,7 +416,7 @@ class StemBoardRouter(
         }
         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
         arrived(sel)
-        lastUse = sel to use
+        lastUse = Triple(sel, use, host.lastStep())
         _state.update { it.copy(landed = landing) }
     }
 
@@ -423,10 +432,21 @@ class StemBoardRouter(
 
     override fun undoLast() {
         if (_state.value.landed == null) return
-        val (sel, use) = lastUse ?: return
+        val (sel, use, step) = lastUse ?: return
         if (refusedBusy()) return
-        lastUse = null
+        // R2: something else done since is the project's last step now; the banner never takes that back.
+        if (step != null && host.lastStep() !== step) {
+            lastUse = null
+            _state.update { it.copy(message = tr("Autre chose a changé depuis : le bout reste en place."), landed = null, placed = null) }
+            return
+        }
         host.undo()
+        // R2: the undo was refused (a recording going on): the piece stays, and so does the banner's offer.
+        if (step != null && host.lastStep() === step) {
+            _state.update { it.copy(message = tr("Pas d'annulation pendant un enregistrement : réessaie après.")) }
+            return
+        }
+        lastUse = null
         host.cutShelf()?.unuse(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
         onLivePads.remove(sel)
         _state.update { it.copy(message = tr("Annulé : le bout est retiré."), landed = null, placed = null) }

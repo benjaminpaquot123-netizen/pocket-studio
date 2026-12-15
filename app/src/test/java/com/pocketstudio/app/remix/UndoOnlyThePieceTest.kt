@@ -42,7 +42,7 @@ class UndoOnlyThePieceTest {
             steps += Any()
         }
         override fun undo() { if (!locked) steps.removeLastOrNull() }
-        fun lastStep(): Any? = steps.lastOrNull()
+        override fun lastStep(): Any? = steps.lastOrNull()
     }
 
     private fun setUp(): Triple<CutShelfStore, StepHost, StemBoardRouter> {

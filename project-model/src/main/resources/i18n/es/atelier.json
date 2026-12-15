@@ -31,6 +31,8 @@
   "Aller au morceau": "Ir al tema",
   "Aller au Live": "Ir al Live",
   "Annulé : le bout est retiré.": "Deshecho: el trozo se ha quitado.",
+  "Autre chose a changé depuis : le bout reste en place.": "Algo más ha cambiado desde entonces: el trozo se queda donde está.",
+  "Pas d'annulation pendant un enregistrement : réessaie après.": "No se puede deshacer durante una grabación: inténtalo después.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "La lista de trozos estaba dañada y no se pudo leer. Tus canciones separadas se conservan: vuelve a cortarlas para rehacer tus trozos.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "La lista de trozos estaba dañada: el taller ha recuperado su última copia.",
   "Mes bouts": "Mis trozos",

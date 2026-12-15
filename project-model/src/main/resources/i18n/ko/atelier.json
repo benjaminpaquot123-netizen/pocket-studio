@@ -31,6 +31,8 @@
   "Aller au morceau": "곡으로 가기",
   "Aller au Live": "Live로 가기",
   "Annulé : le bout est retiré.": "취소됨: 조각을 뺐어요.",
+  "Autre chose a changé depuis : le bout reste en place.": "그 뒤에 다른 것이 바뀌었어요: 조각은 그대로 둬요.",
+  "Pas d'annulation pendant un enregistrement : réessaie après.": "녹음 중에는 취소할 수 없어요: 나중에 다시 해 보세요.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "조각 목록이 손상되어 다시 읽을 수 없었어요. 분리한 곡은 그대로 있어요: 다시 잘라서 조각을 새로 만드세요.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "조각 목록이 손상되어 작업실이 마지막 백업으로 돌아갔어요.",
   "Mes bouts": "내 조각",

@@ -134,10 +134,13 @@ class ShelfUndoTest {
         m.ensureSpan()
         // A2: « Un bout » placed by the screen alone is kept nowhere until the user does something with it.
         assertEquals(0, store.pieces("song").size)
-        m.sent()
+        val sel = m.toSend().single()
+        m.sent(listOf(sel))
         assertEquals(1, store.pieces("song").size)
         val sent = store.pieces("song").single()
-        // The piece was sent: the two bars now make another one, the first stays in the workshop.
+        // Remix code 1215, R1: the piece arrived where it was sent: the two bars now make another one, the first
+        // stays in the workshop.
+        m.arrived(sel)
         assertEquals("nothing new until the bars move", 1, store.pieces("song").size)
         m.cursor = 960_000
         assertTrue(m.setStart())

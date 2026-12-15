@@ -248,6 +248,7 @@ class StemBoardRouter(
                 launchWork(tr("%s vers le pad…", label)) {
                     val pcm = cut(sel, fitted = true) ?: return@launchWork null
                     host.putOnPads(listOf(PadCut(lane, pcm, name)))
+                    arrived(sel)
                     tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet).", DefaultNames.shownSample(name), replaced, lane + 1)
                 }
             }
@@ -260,6 +261,7 @@ class StemBoardRouter(
                     val pcm = cut(sel, fitted = true) ?: return@launchWork null
                     host.putOnNewInstrument(pcm, name)
                         ?: return@launchWork tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
+                    arrived(sel)
                     tr("« %s » est une nouvelle piste d'instrument : joue-la au clavier.", DefaultNames.shown(name))
                 }
             }
@@ -292,6 +294,7 @@ class StemBoardRouter(
                     val pcm = cut(sel, fitted = false) { bpm = it } ?: return@launchWork null
                     val kept = host.keepInLibrary(pcm, name, com.pocketstudio.model.MySounds.kindOfStem(sel.stem, pcm.seconds), bpm, sel.setId, sel.startFrame, sel.endFrame)
                         ?: return@launchWork tr("Ce son n'a pas pu être gardé (%s).", tr("bibliothèque indisponible"))
+                    arrived(sel)
                     com.pocketstudio.app.library.keptNotice(kept)
                 }
             }
@@ -392,6 +395,9 @@ class StemBoardRouter(
     /** The last piece put, and where the shelf says it serves: what the banner's « Annuler » takes back. */
     private var lastUse: Pair<StemSelection, com.pocketstudio.model.PieceUse>? = null
 
+    /** Remix code 1215, R1: [sel] really is somewhere now; the cut screen may let its « Un bout » go. */
+    private fun arrived(sel: StemSelection) = _state.update { it.copy(arrived = Arrival(sel)) }
+
     /** [sel] is at [landing]: its piece's badge says so (W9), the banner too (W8). */
     private fun landed(sel: StemSelection, landing: Landing) {
         val use = when (landing.kind) {
@@ -400,6 +406,7 @@ class StemBoardRouter(
             Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE)
         }
         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
+        arrived(sel)
         lastUse = sel to use
         _state.update { it.copy(landed = landing) }
     }

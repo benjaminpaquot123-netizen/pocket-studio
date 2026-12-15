@@ -198,6 +198,9 @@ fun CutScreen(
     pick?.let { p -> PadPickDialog(p.names, actions::pickPad) { CutVisits.notSent(actions, p.sels); actions.dismissPick() } }
     val busy by remember(work) { derivedStateOf { work.value.busy } }
     val message by remember(work) { derivedStateOf { work.value.message } }
+    // Remix code 1215, R1: « Un bout » is let go only once it really arrived somewhere.
+    val arrived by remember(work) { derivedStateOf { work.value.arrived } }
+    LaunchedEffect(arrived) { arrived?.let { model.arrived(it.sel) } }
     val see = remember(work, onSee) { derivedStateOf { onSee != null && work.value.placed != null } }
     val scope = rememberCoroutineScope()
     var finding by remember { mutableStateOf(false) }
@@ -951,7 +954,7 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
     // A2: whatever is sent is in the workshop, and « Un bout » sent makes room for another.
     fun send(those: List<StemSelection>, dest: StemDestination) {
         actions.sendPieces(those, dest)
-        model.sent()
+        model.sent(those)
     }
     again?.let { those ->
         PadsAgainDialog(

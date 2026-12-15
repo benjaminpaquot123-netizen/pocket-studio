@@ -107,7 +107,7 @@ class CutShelfWiredTest {
         val m = cutScreen(vm, a).apply { mode = AutoCut.Selection }
         m.ensureSpan()
         assertTrue("opening alone keeps nothing in the workshop", shelf().pieces("songA").isEmpty())
-        m.sent()
+        m.sent(m.toSend())
         assertEquals("« Un bout » sent is in the workshop", 1, shelf().pieces("songA").size)
     }
 
@@ -118,7 +118,10 @@ class CutShelfWiredTest {
         vm.useSong(a)
         val m = cutScreen(vm, a).apply { mode = AutoCut.Selection }
         m.ensureSpan()
-        m.sent()
+        // Remix code 1215, R1: let go once it arrived (the router's StemBoardState.arrived), not on the send alone.
+        val sel = m.toSend().single()
+        m.sent(listOf(sel))
+        m.arrived(sel)
         val sent = shelf().pieces("songA").single()
         m.cursor = 960_000
         assertTrue(m.setStart())

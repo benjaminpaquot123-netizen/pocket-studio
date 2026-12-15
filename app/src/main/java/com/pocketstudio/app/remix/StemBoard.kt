@@ -160,6 +160,12 @@ data class Landing(val sel: StemSelection, val kind: Kind, val pad: Int = -1, va
     enum class Kind { PAD, TRACK, LIVE }
 }
 
+/**
+ * Remix code 1215, R1: [sel] arrived where it was sent. Not a data class: two arrivals of the same piece are two
+ * events, so the screen hears each one.
+ */
+class Arrival(val sel: StemSelection)
+
 /** What the board shows of its actions' work (B3). */
 /**
  * Audit ultra round 1, n° 2: no pad is free for [sels] (the kit's first eight are never taken
@@ -185,6 +191,11 @@ data class StemBoardState(
     val placed: Int? = null,
     /** Remix audit 1215, W8: where the last piece went, while [message] says it; null: nothing to undo nor to go to. */
     val landed: Landing? = null,
+    /**
+     * Remix code 1215, R1: the last piece that really arrived somewhere (a pad, a track, an instrument, the library),
+     * a new [Arrival] each time; the cut screen lets « Un bout » go only then, never on a refused send.
+     */
+    val arrived: Arrival? = null,
 ) {
     companion object {
         /** Nothing playing, nothing said. */

@@ -85,24 +85,31 @@ class CutModel(
         onChange(toSave(cuts))
     }
 
+    /** Remix code 1215, R1: « Un bout » sent and not arrived yet: what was sent, and its piece in the workshop. */
+    private var waiting: Pair<StemSelection, String>? = null
+
     /**
-     * « Un bout » was sent (to a pad, to the song): it stays in the workshop as it is, and the two bars now make
-     * another piece as soon as they move. Nothing to undo: the piece sent is kept whatever the cut screen does next.
+     * The cut screen sent [those] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
+     * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is.
      */
-    fun startAnother() {
-        val shelf = shelf ?: return
-        val sent = span?.takeIf { it.id.isNotEmpty() } ?: return
-        shelf.free(setId, sent.id)
-        cuts = cuts.with(stemCuts().copy(span = sent.unknown()))
+    fun sent(those: List<StemSelection>) {
+        save()
+        waiting = those.singleOrNull()?.takeIf { single }?.let { sel -> span?.id?.takeIf { it.isNotEmpty() }?.let { sel to it } }
     }
 
     /**
-     * The cut screen sent [toSend] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
-     * now, and « Un bout » sent stays there as it is while the two bars make another piece.
+     * [sel] arrived where it was sent ([StemBoardState.arrived]): « Un bout » sent stays in the workshop as it is, and
+     * the two bars now make another piece as soon as they move. Nothing to undo: the piece sent is kept whatever the
+     * cut screen does next.
      */
-    fun sent() {
-        save()
-        if (single) startAnother()
+    fun arrived(sel: StemSelection) {
+        val (want, id) = waiting ?: return
+        if (sel != want) return
+        waiting = null
+        val shelf = shelf ?: return
+        shelf.free(setId, id)
+        val now = span ?: return
+        if (now.id == id) cuts = cuts.with(stemCuts().copy(span = now.unknown()))
     }
 
     /** The stem shown (0 drums, 1 bass, 2 other, 3 voice): the voice first, it is what is cut most. */

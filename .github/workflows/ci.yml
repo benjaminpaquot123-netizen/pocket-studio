@@ -268,14 +268,14 @@ jobs:
       # The screenshots are compared with the committed ones (app/screenshots/, recorded locally):
       # a difference does not fail the build (the runner may draw a pixel differently) but is
       # flagged as a warning, with the images in the « screenshots-diff » artifact.
-      # Réglage 2: -Ptest.retry reruns a red app test once in this job (org.gradle.test-retry, app/build.gradle.kts);
-      # green on its rerun = flaky, not a red CI, and its two runs make one XML testcase (<flakyFailure>), so the
-      # class still counts once in « Every class ran once ». Red twice stays red; nothing is skipped.
+      # Réglage 2's in-job retry (org.gradle.test-retry, app/build.gradle.kts) stays off: with its flag on, Gradle
+      # writes a test skipped by an assumption without its reason, and « Every class ran once » reads thousands of
+      # new @Ignore (CI 1159; scripts/ci/garde-workflow.py, FR-6). A red job is rerun once by the packet's entry
+      # (scripts/bench/entree-paquet.sh). The two « rerun » steps below stay: they list nothing while the flag is off.
       - name: Unit tests and screenshots (this shard)
         run: >-
           ./gradlew ${{ matrix.shard == 1 && ':project-model:test' || '' }}
           :app:testDebugUnitTest :app:compareRoborazziDebug --continue -Pshard.classes=build/shard/classes.txt
-          -Ptest.retry
       # The tests that needed their rerun, one « class#method<TAB>first message » per line, into this shard's artifact.
       - name: Tests rerun once (flaky)
         if: always()

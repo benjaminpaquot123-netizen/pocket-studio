@@ -26,5 +26,9 @@ Mesure (horloge comptée, `ps_live_counted` + `scripts/bench/charge-comptee.sh` 
 
 Le pire bloc de la base est le tout premier bloc joué ; MOTEUR-CHARGE-2 (fini, en attente du paquet 20) le ramène sous 100 % sur les trois styles. Ses fichiers (`core/Mixer.*`, `core/Synth.*`, `core/TruePeak.h`) sont tenus par ce lot : un second lot ouvert sur eux est interdit. Live-bench en horloge réelle sur la base (machine partagée, non comparable au téléphone) : dnb max 194 %, jump_up 224 %, phonk 194 %, 0 alerte de son.
 
-tests: aucun : lot moteur seul (engine/host-tests, moteur_v21_output), aucune classe de app/src/test touchée
+tests: com.pocketstudio.app.report.BugReportTextTest
+
+chemin: rapport de bug, ligne du flux de sortie (mode, MMAP) | test: com.pocketstudio.app.report.BugReportTextTest#saysEverythingInFrench
+
+Le lot ne touche que le moteur (preuve : engine/host-tests, moteur_v21_output) ; la classe ci-dessus garde la ligne du rapport qui lit le même StreamInfo, inchangée tant que l'index 18 n'est pas lu côté Kotlin.
 fichiers: engine/src/main/cpp/android/AudioHost.h, engine/src/main/cpp/android/AudioHost.cpp, engine/src/main/cpp/android/JniBridge.cpp, engine/host-tests/moteur_v21_output.cpp

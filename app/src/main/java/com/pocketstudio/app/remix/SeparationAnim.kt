@@ -86,9 +86,12 @@ private fun StemRow(stem: String, color: Color, row: Int, phase: State<Float>) {
         }
     }
     Row(Modifier.fillMaxWidth().height(22.dp).testTag("remix_anim_$stem"), verticalAlignment = Alignment.CenterVertically) {
+        // The stem colour goes on a dot and the bars; the name stays in the text colour so it reads (contrast 4.5:1).
+        Canvas(Modifier.width(8.dp).height(8.dp)) { drawCircle(color) }
         Text(
-            StemStore.label(stem), color = color, style = MaterialTheme.typography.labelMedium,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(72.dp),
+            StemStore.label(stem), color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp).width(66.dp),
         )
         Canvas(Modifier.weight(1f).height(22.dp)) {
             val step = size.width / SeparationAnim.BARS

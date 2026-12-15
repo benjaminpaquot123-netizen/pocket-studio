@@ -315,5 +315,86 @@ class Scope(unittest.TestCase):
         self.assertEqual(self.decide(event=pull_request(action="synchronize", before=B))[0], "apercu")
 
 
+class Proof(unittest.TestCase):
+    """« preuve <sha> » (scripts/bench/entree-paquet.sh): is a packet's base known red? The nearest finished full CI says."""
+
+    def setUp(self):
+        self.api = Api()
+
+    def proof(self, sha=A):
+        if not hasattr(etendue, "proof"):
+            self.fail("etendue.proof is not there yet")
+        return etendue.proof(self.api, REPO, sha, light)
+
+    def test_a_head_whose_full_ci_is_green_is_a_green_base(self):
+        self.api.history(A, G)
+        self.api.runs(A, run(50, event="workflow_dispatch"))
+        code, text = self.proof()
+        self.assertEqual(code, 0, text)
+        self.assertIn("CI 50", text)
+
+    def test_texts_since_the_green_ci_are_a_green_base(self):
+        self.api.history(A, B, G)
+        self.api.runs(A)
+        self.api.runs(B)
+        self.api.runs(G, run(41))
+        self.api.compare(G, A, "docs/NOTE.md")
+        code, text = self.proof()
+        self.assertEqual(code, 0, text)
+        self.assertIn("rien que des textes depuis", text)
+
+    def test_code_since_the_green_ci_is_said_and_is_not_a_known_red(self):
+        self.api.history(A, G)
+        self.api.runs(A)
+        self.api.runs(G, run(41))
+        self.api.compare(G, A, "docs/NOTE.md", "scripts/bench/garde-classes.txt")
+        code, text = self.proof()
+        self.assertEqual(code, 0, text)
+        self.assertIn("scripts/bench/garde-classes.txt", text)
+
+    def test_the_nearest_full_ci_red_is_a_red_base(self):
+        self.api.history(A, B, G)
+        self.api.runs(A)
+        self.api.runs(B, run(45, conclusion="failure"), smoke="failure")
+        self.api.runs(G, run(41))
+        code, text = self.proof()
+        self.assertEqual(code, 1, text)
+        self.assertIn("CI 45", text)
+
+    def test_a_red_run_whose_required_job_was_skipped_is_still_a_red_base(self):
+        self.api.history(A, G)
+        self.api.runs(A, run(45, conclusion="failure"), smoke="skipped")
+        self.api.runs(G, run(41))
+        self.assertEqual(self.proof()[0], 1)
+
+    def test_a_light_run_and_a_cancelled_run_prove_nothing_and_hide_nothing(self):
+        self.api.history(A, B, G)
+        self.api.runs(A, run(47), build="skipped", smoke="skipped")
+        self.api.runs(B, run(46, conclusion="cancelled"))
+        self.api.runs(G, run(41, conclusion="failure"), build="failure")
+        code, text = self.proof()
+        self.assertEqual(code, 1, text)
+        self.assertIn("CI 41", text)
+
+    def test_a_later_green_full_run_on_the_same_commit_wins_over_the_red_one(self):
+        self.api.history(A)
+        self.api.answers[f"repos/{REPO}/actions/runs?head_sha={A}&per_page=100"] = {
+            "workflow_runs": [run(45, conclusion="failure"), run(46)]}
+        self.api.answers[f"repos/{REPO}/actions/runs/450/jobs?per_page=100"] = jobs(smoke="failure")
+        self.api.answers[f"repos/{REPO}/actions/runs/460/jobs?per_page=100"] = jobs()
+        self.assertEqual(self.proof()[0], 0)
+
+    def test_no_finished_full_ci_in_the_history_is_no_proof(self):
+        self.api.history(A, G)
+        self.api.runs(A)
+        self.api.runs(G)
+        code, text = self.proof()
+        self.assertEqual(code, 3, text)
+
+    def test_github_that_cannot_be_read_is_said_never_green(self):
+        code, text = self.proof()
+        self.assertEqual(code, 4, text)
+
+
 if __name__ == "__main__":
     unittest.main()

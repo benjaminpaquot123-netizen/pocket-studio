@@ -16,9 +16,6 @@ object PackKits {
         listOf("ride", "open_hat"), listOf("perc", "hat"), listOf("perc"), listOf("fx", "perc"),
     )
 
-    /** The kind pad [lane] takes from [m], or null when the pack has none of its kinds. */
-    private fun kindOf(m: PackManifest, lane: Int): String? = LANE_KINDS[lane].firstOrNull { m.ofKind(it).isNotEmpty() }
-
     /** The Cymbal pad (Role.Ride's lane). */
     const val CYMBAL_LANE = 12
 
@@ -30,27 +27,28 @@ object PackKits {
         return CYMBAL_WORDS.any { w -> Regex("(^|[^a-z])$w").containsMatchIn(text) }
     }
 
-    /** The Cymbal pad's sound: a ride, then a cymbal by name, then (nothing else) an open hat. */
+    /** The Cymbal pad's own cymbal: a ride, else a sound named as a cymbal (never a loop nor an open hat). */
     private fun cymbalOf(m: PackManifest): PackSound? =
         m.ofKind("ride").firstOrNull()
             ?: SoundPacks.KIND_LABELS.keys.filter { it != "loop" && it != "open_hat" }
                 .firstNotNullOfOrNull { k -> m.ofKind(k).firstOrNull(::isCymbal) }
-            ?: m.ofKind("open_hat").firstOrNull()
 
-    /** The pack's sound for each pad that has one (pad, sound). */
+    /**
+     * The pack's sound for each pad that has one (pad, sound). The Cymbal pad takes the pack's cymbal and no
+     * other pad takes it; without one, every pad (the Cymbal pad's open hat included) chooses as it always did.
+     */
     fun sounds(m: PackManifest): List<Pair<Int, PackSound>> {
         val cymbal = cymbalOf(m)
-        val taken = HashSet<PackSound>()
-        // The Cymbal pad chooses first, so the pads after it of the same kind take the pack's next sounds.
-        cymbal?.let { taken += it }
+        fun pool(kind: String) = m.ofKind(kind).filter { it != cymbal }
+        val kinds = LANE_KINDS.indices.map { lane ->
+            if (lane == CYMBAL_LANE && cymbal != null) null else LANE_KINDS[lane].firstOrNull { pool(it).isNotEmpty() }
+        }
         return LANE_KINDS.indices.mapNotNull { lane ->
-            if (lane == CYMBAL_LANE) return@mapNotNull cymbal?.let { lane to it }
-            val kind = kindOf(m, lane) ?: return@mapNotNull null
-            val list = m.ofKind(kind)
-            val nth = (0 until lane).count { it != CYMBAL_LANE && kindOf(m, it) == kind }
-            val pick = list.firstOrNull { it !in taken } ?: list[nth % list.size]
-            taken += pick
-            lane to pick
+            if (lane == CYMBAL_LANE && cymbal != null) return@mapNotNull lane to cymbal
+            val kind = kinds[lane] ?: return@mapNotNull null
+            val list = pool(kind)
+            val nth = (0 until lane).count { kinds[it] == kind }
+            lane to list[nth % list.size]
         }
     }
 

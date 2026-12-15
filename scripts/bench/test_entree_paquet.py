@@ -22,7 +22,7 @@ BRANCH = "eq/paquet-jouet"
 #   heads     {branch: sha}, what a dispatch on a branch runs on
 #   runs      the « CI » runs: id, run_number, head_sha, event, attempt, « polls » (how many more readings of the
 #             runs it stays in progress), « plan » (the conclusions of its attempts, in order), « light » (a run that
-#             skips the required jobs)
+#             skips the required jobs), « narrow » (a « tests » run: the emulator is skipped)
 #   plan      the conclusions of the attempts of a run a dispatch creates
 #   nights    the « Nightly real use » runs of the integration
 # Every call is written in appels.txt.
@@ -73,6 +73,8 @@ def jobs(r):
         return {"id": r["id"] * 10 + i, "name": name, "status": "in_progress" if running else "completed", "conclusion": concl}
     if r.get("light"):
         return [job(1, "Quick checks (seconds)", c), job(2, BUILD, "skipped"), job(3, SMOKE, "skipped")]
+    if r.get("narrow"):  # a « tests » run: the app's tests ran, the emulator was not asked for
+        return [job(1, "Quick checks (seconds)", None if running else "success"), job(2, BUILD, c), job(3, SMOKE, "skipped")]
     return [job(1, "Quick checks (seconds)", None if running else "success"), job(2, BUILD, None if running else "success"),
             job(3, SMOKE, c)]
 
@@ -262,6 +264,23 @@ class Entry(Toy):
         self.assertEqual(code, 0, out)
         self.assertEqual(len(self.calls("workflows/ci.yml/dispatches")), 1, out)
         self.assertIn("CI 502 verte", out)
+
+    def test_a_red_tests_run_on_the_head_is_not_the_packets_ci(self):
+        """Review of the lot: a team's « tests » run that ended red says nothing of the packet (its emulator was never
+        asked for). The full CI is launched, and its verdict is the packet's."""
+        self.ci_run(450, self.packet, plan=("failure",), narrow=True)
+        code, out = self.enter()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(self.calls("workflows/ci.yml/dispatches")), 1, out)
+        self.assertEqual(self.calls("rerun-failed-jobs"), [], out)
+        self.assertIn("CI 502 verte", out)
+
+    def test_a_run_whose_quick_checks_are_red_is_the_packets_red(self):
+        """Quick checks run in every scope: red there, the head is red whatever the run was meant to play."""
+        self.ci_run(450, self.packet, plan=("failure", "failure"), light=True)
+        code, out = self.enter()
+        self.assertNotEqual(code, 0, out)
+        self.assertEqual(self.calls("workflows/ci.yml/dispatches"), [], out)
 
     def test_a_cancelled_run_on_the_head_is_not_the_packets_ci(self):
         self.ci_run(450, self.packet, plan=("cancelled",))

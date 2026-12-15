@@ -335,7 +335,8 @@ jobs:
       - name: Every class ran once, red tests by name
         run: |
           for k in 1 2 3 4 5 6 7 8 9; do [ ! -d "build/shards/tests-shard-$k" ] || mv "build/shards/tests-shard-$k" "build/shards/$k"; done
-          python3 -I scripts/ci/shards.py check build/shards --shards 9 --merge-into .
+          python3 -I scripts/ci/shards.py check build/shards --shards 9 --merge-into . \
+            --ignores-from-source app/src/test/java --ignores-from-source app/src/sharedTest/java
       # Réglage 2: the tests rerun once (all shards), in the run's summary and in the « tests-relances » artifact;
       # their lines enter docs/audits/ultra/INSTABLES.md at the batch's entry commit. Nothing is pushed by the CI.
       - name: Tests rerun once, all shards

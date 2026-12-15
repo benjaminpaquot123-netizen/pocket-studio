@@ -1,6 +1,6 @@
 # Tour 9, lot BANC-INST-7 : relecture neuve
 
-Relu : 0209d7e1 (même arbre rejoué en v2 : eaf93a9a)
+Relu : 08a57c9b (même code que 0209d7e1, relu à l'aveugle ; depuis, seules les lignes « fichiers: » et « tests: » du rapport)
 
 Relecteur neuf (sous-agent, à l'aveugle) sur `git diff 0fdbdf9c3 0209d7e1` (test, INSTABLES.md, rapport).
 

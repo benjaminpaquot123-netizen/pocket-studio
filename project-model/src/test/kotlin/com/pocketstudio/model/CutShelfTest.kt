@@ -151,6 +151,26 @@ class CutShelfTest {
         assertEquals(listOf(0, 2), back.cutsOf("song")!!.of(3)!!.chosen)
     }
 
+    /** A17: a list lost at one start is still lost at the next, until a sound one is written again. */
+    @Test
+    fun aLostListStaysLostAtTheNextStart() {
+        val dir = tmp.newFolder("une-fois")
+        assertTrue(CutShelfFile(dir).save(three()))  // saved once only: no backup yet
+        File(dir, "index.json").writeText("{{{ not json")
+        assertEquals(ShelfHealth.Lost, CutShelfFile(dir).also { it.load() }.health)
+
+        // Next start: the broken file was set aside, no index is left.
+        val again = CutShelfFile(dir)
+        assertEquals(CutShelf(), again.load())
+        assertEquals("the pieces of before are not back: still lost", ShelfHealth.Lost, again.health)
+
+        // A sound list written again ends it.
+        assertTrue(again.save(three()))
+        assertEquals(ShelfHealth.Sound, CutShelfFile(dir).also { it.load() }.health)
+        // A phone that never had a list is sound.
+        assertEquals(ShelfHealth.Sound, CutShelfFile(tmp.newFolder("neuf")).also { it.load() }.health)
+    }
+
     @Test
     fun brokenIndexFallsBackToBackup() {
         val dir = tmp.newFolder("atelier")

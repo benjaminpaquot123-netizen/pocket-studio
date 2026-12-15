@@ -66,11 +66,11 @@ class StemsWithCutsNeverPurgedTest {
     }
 
     /** The list of pieces as the phone finds it at the next start: [index] and [backup] written as given. */
-    private fun listOnDisk(index: String, backup: String) {
+    private fun listOnDisk(index: String, backup: String?) {
         CutShelfStore.forget()
         val dir = File(app.filesDir, "atelier").apply { mkdirs() }
         File(dir, "index.json").writeText(index)
-        File(dir, "index.bak").writeText(backup)
+        backup?.let { File(dir, "index.bak").writeText(it) }
     }
 
     @Test
@@ -92,6 +92,19 @@ class StemsWithCutsNeverPurgedTest {
         StemStore.prune(app)
         assertEquals(
             "the list came back one save late: every song keeps its stems",
+            all.map { it.id }.toSet(), StemStore.list(app).map { it.id }.toSet(),
+        )
+    }
+
+    @Test
+    fun aListLostAtAnEarlierStartStillPurgesNothing() {
+        val all = (1..6).map { separated("song$it") }
+        listOnDisk(index = "{ broken", backup = null)  // saved once only: no backup yet
+        CutShelfStore.of(app)   // first start: the broken file is set aside
+        CutShelfStore.forget()  // the next start finds no list file at all
+        StemStore.prune(app)
+        assertEquals(
+            "the list is still lost at the second start: every song keeps its stems",
             all.map { it.id }.toSet(), StemStore.list(app).map { it.id }.toSet(),
         )
     }

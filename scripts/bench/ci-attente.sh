@@ -2,7 +2,7 @@
 # PLAN-TOUR-10 § 9.2, G8: one wait per batch, by program (the chief is woken by the end of a CI, never by a timer).
 #   scripts/bench/ci-attente.sh <sha>
 # Reads the « CI » workflow runs of the commit through the REST API (gh api, the same door as paquet-verifie.sh), every
-# PS_CI_ATTENTE_PAUSE seconds (default 120), and at the FIRST final state (the latest run completed) plays
+# PS_CI_ATTENTE_PAUSE seconds (default 120), and at the FIRST final state (every run of the commit completed) plays
 # scripts/bench/paquet-verifie.sh --tete <sha> and hands back its one line and its verdict.
 # Exit: 0 the batch is green; 1 not green (paquet-verifie.sh says which job); 2 usage; 3 still running after
 # PS_CI_ATTENTE_MAX minutes (default 90); 4 GitHub could not be read three times in a row.
@@ -20,7 +20,7 @@ gh="${PS_PAQUET_GH:-gh}"
 repo="$(git -C "$root" remote get-url origin 2>/dev/null | sed -e 's#.*github\.com[:/]##' -e 's#\.git$##')"
 [ -n "$repo" ] || { echo "ci-attente : pas de dépôt GitHub (remote origin)" >&2; exit 4; }
 
-# The state of the latest « CI » run of the commit: absent | en cours | fini.
+# The state of the « CI » runs of the commit: absent | en cours | fini.
 state() {
   local json
   json="$("$gh" api "repos/$repo/actions/runs?head_sha=$sha&per_page=100" 2>/dev/null)" || return 1
@@ -33,8 +33,9 @@ except ValueError:
 if not runs:
     print("absent")
 else:
-    last = max(runs, key=lambda r: r.get("run_number") or 0)
-    print("fini" if last.get("status") == "completed" else "en cours")
+    # Every run, not only the latest: a light run (scripts/ci/etendue.py) on the same head ends in two minutes, long
+    # before the full one.
+    print("fini" if all(r.get("status") == "completed" for r in runs) else "en cours")
 '
 }
 

@@ -81,7 +81,8 @@ object MySounds {
         2, 3, 10 -> "snare"
         4 -> "clap"
         5, 13 -> "hat"
-        6, 12 -> "open_hat"
+        6 -> "open_hat"
+        12 -> "ride"
         else -> "perc"
     }
 

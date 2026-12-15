@@ -18,6 +18,11 @@
     "pad",
     "lead"
   ],
+  "drums": {
+    "*": {
+      "ride": "....x...x...x..."
+    }
+  },
   "chapters": [
     {
       "id": "bases",
@@ -104,7 +109,7 @@
         {
           "id": "ride_do",
           "text": "À toi : sur le pad « Cymbale », touche les cases en pointillé. Elle arrivera au Drop.",
-          "textPro": "À toi : la ride sur les contretemps, pour le Drop.",
+          "textPro": "À toi : la ride pour le Drop.",
           "levels": "p",
           "check": "lane:ride",
           "spot": "rhythm.pattern",

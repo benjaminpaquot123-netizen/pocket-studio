@@ -35,3 +35,29 @@
   celui de la tête du paquet (seuls des `.md` diffèrent). Raison : chaque entrée coûtait une ligne de pardon et une
   CI rouge (1156 sur 37a6ff466). La garde ne lit pas GitHub : le numéro de CI écrit n'est pas vérifié par elle, il
   l'est par `entree-paquet.sh` qui donne la ligne. Retour arrière : retirer `package_entry` de la garde.
+- 2026-12-15 · Après la relecture à l'aveugle : l'entrée d'un paquet doit nommer, dans son message, le commit qu'elle
+  fusionne (un message recopié d'un autre paquet ne passe plus), et un « texte » est un `.md` de la racine ou de
+  `docs/` pour la garde comme pour l'étendue. Retour arrière : `not_a_text` et la ligne « named » de `package_entry`.
+- 2026-12-15 · La ligne de fusion donnée par `entree-paquet.sh` garde `[skip ci]`. Raison : `docs/REGLES-CHEF.md`,
+  « Paquet », le demande quand rien d'autre que des textes ne diffère du sha vert, et la CI du paquet vient de jouer
+  ce code en entier. La CI suivante sur l'intégration retrouve la preuve sur la tête du paquet (CI lancée à la main).
+  Retour arrière : retirer `[skip ci]` de la ligne imprimée (la CI qui suit sera alors un « aperçu »).
+- 2026-12-15 · Une CI verte de « pull request » ne prouve un commit que s'il contenait sa base (elle a joué la fusion,
+  pas le commit). Raison : sans cela, un texte poussé sur une branche en retard aurait pu passer en « aperçu » sur une
+  preuve qui n'était pas la sienne. Coût : quand `main` avance, les preuves d'avant sont perdues jusqu'à la prochaine
+  CI complète de l'intégration (qui contient alors `main`). Retour arrière : `tested_the_commit` rend vrai.
+- 2026-12-15 · Un script de test qu'un long job lance (ou qu'un de ses scripts nomme) est une racine de lecture, sauf
+  si les contrôles rapides le nomment aussi (ce qu'il lit est alors testé dans toutes les étendues ; limite connue :
+  « nommé » n'est pas « joué », un script derrière une condition compte comme joué partout). Le forcer sans cette exception rendait lourds
+  `docs/PROGRESS.md` et `EN-COURS.md` (par `scripts/bench/sortie-de-siege.py`, voisin de `test_ultra_bench.py`) :
+  chaque rangement du chef aurait repayé une CI complète. Retour arrière : l'argument `anyway` de `script_closure`.
+- 2026-12-15 · Le calcul de l'étendue a 150 secondes ; au-delà, « complet ». Une étendue vide se lit « complet »
+  dans le workflow, et `scripts/ci/garde-workflow.py` (FR-1) le garde.
+- 2026-12-15 · La relance d'un test dans le job (Réglage 2, `-Ptest.retry`, lot `reglage2-v2` sur lequel ce lot est
+  posé) est éteinte dans `.github/workflows/ci.yml`, et `scripts/ci/garde-workflow.py` (FR-6) refuse son retour.
+  Raison : relance allumée, Gradle 9.8.1 et test-retry 1.6.6 (dernière version) écrivent un test sauté par `assume`
+  sans sa raison ; `shards.py check` y lit des `@Ignore` neufs (CI 1159 : 152 classes refusées, 0 test rouge).
+  Compter un `<skipped/>` nu comme un saut permis aurait rendu aveugle la garde des `@Ignore` : écarté. Un job rouge
+  est relancé une fois à l'entrée du paquet (`scripts/bench/entree-paquet.sh`). Le plugin reste appliqué (sans
+  relance, la raison est gardée : mesuré). Retour arrière : remettre `-Ptest.retry` dans l'étape « Unit tests and
+  screenshots » et retirer FR-6, après la preuve que la raison survit.

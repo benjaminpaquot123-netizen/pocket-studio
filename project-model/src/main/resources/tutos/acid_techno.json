@@ -8,6 +8,11 @@
   "lineBars": {
     "acid": 2
   },
+  "drums": {
+    "*": {
+      "ride": "x...x...x...x..."
+    }
+  },
   "chapters": [
     {
       "id": "bases",

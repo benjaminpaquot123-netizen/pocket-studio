@@ -263,12 +263,13 @@ class StemBoardRouter(
                 }
             }
             is StemDestination.Mine -> {
-                val song = p.remix.takeIf { it.setId == sel.setId }?.name.orEmpty().trim()
+                // A9 (audit remix 1215): a song cut apart from the library (A8) names its pieces too.
+                val song = host.songName(sel.setId).trim()
                 val name = if (song.isEmpty()) french else "$french · $song"
                 launchWork(tr("%s vers ma bibliothèque…", label)) {
                     var bpm = 0.0
                     val pcm = cut(sel, fitted = false) { bpm = it } ?: return@launchWork null
-                    val kept = host.keepInLibrary(pcm, name, com.pocketstudio.model.MySounds.kindOfStem(sel.stem, pcm.seconds), bpm, sel.setId)
+                    val kept = host.keepInLibrary(pcm, name, com.pocketstudio.model.MySounds.kindOfStem(sel.stem, pcm.seconds), bpm, sel.setId, sel.startFrame, sel.endFrame)
                         ?: return@launchWork tr("Ce son n'a pas pu être gardé (%s).", tr("bibliothèque indisponible"))
                     com.pocketstudio.app.library.keptNotice(kept)
                 }
@@ -385,7 +386,7 @@ class StemBoardRouter(
                 }
             }
             is StemDestination.Mine -> {
-                val song = p.remix.takeIf { it.setId == pieces.first().setId }?.name.orEmpty().trim()
+                val song = host.songName(pieces.first().setId).trim()
                 val name = if (song.isEmpty()) french else "$french · $song"
                 launchWork(tr("%s vers ma bibliothèque…", label)) {
                     var kept = 0
@@ -393,7 +394,7 @@ class StemBoardRouter(
                     for (sel in pieces) {
                         var bpm = 0.0
                         val pcm = cut(sel, fitted = false) { bpm = it } ?: continue
-                        last = host.keepInLibrary(pcm, name, com.pocketstudio.model.MySounds.kindOfStem(sel.stem, pcm.seconds), bpm, sel.setId)
+                        last = host.keepInLibrary(pcm, name, com.pocketstudio.model.MySounds.kindOfStem(sel.stem, pcm.seconds), bpm, sel.setId, sel.startFrame, sel.endFrame)
                             ?: return@launchWork tr("Ce son n'a pas pu être gardé (%s).", tr("bibliothèque indisponible"))
                         kept++
                     }

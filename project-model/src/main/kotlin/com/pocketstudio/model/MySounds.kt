@@ -33,10 +33,10 @@ data class MySound(
     val end: Long = -1L,
 ) {
     /** A9: the name of the song this piece was cut from, null for a sound that came from elsewhere. */
-    val song: String? get() = null
+    val song: String? get() = origin.trim().takeIf { setId.isNotEmpty() && it.isNotEmpty() }
 
     /** A9: the name without its song (« Voix · Boys » is « Voix » « de Boys »). */
-    val shortName: String get() = name
+    val shortName: String get() = song?.let { name.removeSuffix(" · $it").trim().ifEmpty { name } } ?: name
 
     fun sanitized(): MySound = copy(
         name = name.trim().take(MySounds.MAX_NAME).ifEmpty { "Son" },
@@ -45,6 +45,9 @@ data class MySound(
         bpm = bpm.takeIf { it.isFinite() }?.coerceIn(0.0, Project.MAX_TEMPO) ?: 0.0,
         root = root.takeIf { it in 0..11 } ?: -1,
         origin = origin.take(80),
+        setId = setId.takeIf { it.matches(SAFE) }.orEmpty(),
+        start = if (start >= 0 && end > start) start else -1L,
+        end = if (start >= 0 && end > start) end else -1L,
     )
 
     /** Only an id and a file name the library made itself, never a path. */

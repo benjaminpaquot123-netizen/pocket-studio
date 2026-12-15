@@ -1,6 +1,7 @@
 package com.pocketstudio.app.library
 
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -109,8 +110,11 @@ class MySoundsScreenTest {
                 LibraryScreen(LibraryUi(PacksUi(), target = "le pad 1 (Kick)", startKind = "vocal", mine = listOf(piece, voice)), LibraryActions())
             }
         }
-        compose.onNodeWithTag("library_mine_0").assertTextContains("Voix", substring = false)
-            .assertTextContains("À moi · de Chanson B", substring = true)
-        compose.onNodeWithTag("library_mine_1").assertTextContains("Voix · Ma chanson", substring = true)
+        // The old sound's name is whole, nothing said of a song; the piece is in its song's folder (Lot C).
+        compose.onNode(hasText("Voix · Ma chanson") and hasText("de ", substring = true).not()).assertExists()
+        compose.onNodeWithTag("library_mine_folder_Chanson B").performScrollTo().performClick()
+        compose.waitForIdle()
+        // The piece's tile: « Voix » alone as its name, « de Chanson B » under it.
+        compose.onNode(hasText("Voix") and hasText("À moi · de Chanson B", substring = true)).assertExists()
     }
 }

@@ -12,6 +12,7 @@
   "Supprimer ce son ?": "この音を削除しますか？",
   "a déjà une chanson : elle sera remplacée": "すでに曲があります：置き換えられます",
   "bibliothèque indisponible": "ライブラリを使えません",
+  "de %s": "%s から",
   "« %1$s » est dans ta bibliothèque (%2$s) : tu le retrouves dans « Changer le son », pour tous tes projets.": "「%1$s」はマイライブラリ（%2$s）にあります。「音を変更」から、どのプロジェクトでも使えます。",
   "« %s » quitte ta bibliothèque. Les projets qui l'utilisent gardent leur copie.": "「%s」をマイライブラリから外します。使っているプロジェクトは自分のコピーを残します。",
   "À moi": "マイ"

@@ -7445,9 +7445,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val info = withContext(Dispatchers.IO) { com.pocketstudio.app.remix.StemStore.read(com.pocketstudio.app.remix.StemStore.dirFor(app, setId))?.info }
             return com.pocketstudio.app.library.MySoundLibrary.keep(
                 app, pcm, name, kind, bpm = bpm, root = info?.root, minor = info?.minor == true,
-                origin = project.value.remix.takeIf { it.setId == setId }?.name.orEmpty(),
+                // A9 (audit remix 1215): the piece remembers its song, also one cut apart from the library (A8).
+                origin = songName(setId), setId = setId, start = start, end = end,
             )
         }
+
+        override fun songName(setId: String): String =
+            project.value.remix.takeIf { it.setId == setId }?.name
+                ?: _apartBoard.value?.takeIf { it.setId == setId }?.name.orEmpty()
 
         override fun songStepNow(): Int =
             if (_transport.value.playing && NativeEngine.isAvailable) NativeEngine.songStep() else -1

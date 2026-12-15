@@ -301,8 +301,9 @@ private fun matches(s: com.pocketstudio.model.MySound, query: String): Boolean {
     return names.any { q in com.pocketstudio.model.PackSearch.fold(it) } || q in com.pocketstudio.model.PackSearch.fold(com.pocketstudio.model.PackSearch.everyday(s.kind))
 }
 
-/** « 98 BPM · La mineur · 2,4 s »: what is known of a kept sound. */
+/** « de Boys · 98 BPM · La mineur · 2,4 s »: what is known of a kept sound (A9: the song a piece was cut from first). */
 internal fun mySoundDetails(s: com.pocketstudio.model.MySound): String = listOfNotNull(
+    s.song?.let { tr("de %s", it) },
     s.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) },
     com.pocketstudio.app.remix.SongInfo(root = s.root.takeIf { it in 0..11 }, minor = s.minor).keyLabel,
     tr("%.1f s", s.seconds),
@@ -330,7 +331,8 @@ private fun MySoundsCard(sounds: List<com.pocketstudio.model.MySound>, kind: Str
             val ref = SoundRef.Mine(s.id)
             val playing = ui.playing == ref
             SoundTile(
-                title = com.pocketstudio.model.DefaultNames.shownSample(s.name), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
+                // A9 (audit remix 1215): a piece's name without its song, « de <chanson> » said under it.
+                title = com.pocketstudio.model.DefaultNames.shownSample(s.shortName), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
                 accent = look.color, selected = playing, onClick = { actions.preview(ref) },
                 // Tour 9, R9: « À moi » starts the line under the name (a pill beside it took a third of the name's room).
                 subtitle = tr("À moi") + " · " + if (playing) tr("En écoute… touche pour arrêter") else mySoundDetails(s),

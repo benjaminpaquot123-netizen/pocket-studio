@@ -12,6 +12,7 @@
   "Supprimer ce son ?": "이 사운드를 삭제할까요?",
   "a déjà une chanson : elle sera remplacée": "이미 노래가 있어요: 바뀌게 돼요",
   "bibliothèque indisponible": "라이브러리를 쓸 수 없음",
+  "de %s": "%s에서",
   "« %1$s » est dans ta bibliothèque (%2$s) : tu le retrouves dans « Changer le son », pour tous tes projets.": "“%1$s”이(가) 내 라이브러리(%2$s)에 있어요: 모든 프로젝트에서 “사운드 바꾸기”로 찾을 수 있어요.",
   "« %s » quitte ta bibliothèque. Les projets qui l'utilisent gardent leur copie.": "“%s”이(가) 내 라이브러리에서 빠져요. 이걸 쓰는 프로젝트는 자기 복사본을 그대로 가져요.",
   "À moi": "내 것"

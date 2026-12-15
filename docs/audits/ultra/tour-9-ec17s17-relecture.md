@@ -1,10 +1,12 @@
 # Tour 9, lot EC17S17 : relecture neuve
 
-Relu : 3e640f92
+Relu : b9e1545f
 
 Relecteur neuf (sous-agent, à l'aveugle) sur `git diff origin/ccr-80af1a1b-mn0wec...3e640f92` (RemixScreen.kt, Ec17ThumbRowAfterSeparationTest, S17TutoRollBringsDottedTest, rejeu t9-s17, rapport). Passe précédente (sur 62594c7d) : un bloquant, l'oracle t9-s17 touchait la note au lieu de la tirer (le défaut trié S17 est une note longue tirée) ; corrigé en 3e640f92 (glisse 108 648 → 200 648, oracle tenu).
 
 Contrôlé : page Remix normale inchangée (la rangée du pouce porte la chanson) ; page courte, un seul `cut_song_<id>`, celui de la carte, et l'écran de découpe s'ouvre ; l'oracle t9-s17 distingue le défaut (« le rouleau défile, pas de note » laisse 10) ; tous les fichiers du diff sont dans « fichiers: ».
+
+Passe sur 58b1a58e et b9e1545f (sous-agent neuf, à l'aveugle) : les deux entrées KNOWN_SKIPS de `scripts/ci/shards.py` (Benjamin 1A, 2026-12-15) nomment deux sièges HumanTester concrets ; hors siège, seul le `drive()` hérité saute (assumeTrue -Phuman.dir), d'où 1 par classe ; forme et ordre comme les voisines ; `shards.py selftest` et `policy` OK ; « fichiers: » couvre les 26 fichiers du diff, shards.py compris.
 
 Venus de banc-rejeux (mêmes raisons, relecture `tour-9-bancrejeux-relecture.md`) :
 rejeu changé : t4-26-prise-clavier : « retour » ferme maintenant l'assistant (44488e404), la liste des sons s'ouvre sur la famille de la piste (a1594e2f0) ; cmd-14 en attente, cmd-27 sur plaits_sounds_5 ; oracle inchangé

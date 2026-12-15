@@ -253,7 +253,13 @@ fun RemixScreen(
         return
     }
     if (boardOpen && ui.board != null) {
-        StemBoard(ui.board, actions.board, onClose = { boardOpen = false })
+        val board = ui.board
+        // Remix audit 1215, P6: the board's « Découper la chanson » opens the cut on the track looked at; the board
+        // stays open under it, so the cut's « Retour » comes back to the board, not to the Remix page.
+        StemBoard(board, actions.board, onClose = { boardOpen = false }, onCut = { stem ->
+            if (stem >= 0) CutVisits.keep(actions.board, board.setId, CutVisits.last(actions.board, board.setId)?.first ?: com.pocketstudio.model.AutoCut.Selection, stem)
+            cutOpen = true
+        })
         return
     }
     val openBoard = { boardOpen = true }

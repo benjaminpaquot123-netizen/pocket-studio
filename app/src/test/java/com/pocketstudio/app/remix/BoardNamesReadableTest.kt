@@ -43,7 +43,7 @@ class BoardNamesReadableTest {
             CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
                 PocketStudioTheme {
                     Box(Modifier.size(411.dp, BoardTestKit.PRO_GUIDE_HEIGHT_DP.dp)) {
-                        StemBoard(BoardTestKit.ui(), BoardTestKit.Actions(), onClose = {})
+                        StemBoard(BoardTestKit.ui(), BoardTestKit.Actions(), onClose = {}, onCut = {})
                     }
                 }
             }

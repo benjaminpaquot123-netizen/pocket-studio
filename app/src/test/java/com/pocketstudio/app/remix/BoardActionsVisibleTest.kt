@@ -47,7 +47,7 @@ class BoardActionsVisibleTest {
             CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
                 PocketStudioTheme {
                     Box(Modifier.size(411.dp, BoardTestKit.PRO_GUIDE_HEIGHT_DP.dp).testTag("frame")) {
-                        StemBoard(BoardTestKit.ui(), BoardTestKit.Actions(), onClose = {}, view = view)
+                        StemBoard(BoardTestKit.ui(), BoardTestKit.Actions(), onClose = {}, view = view, onCut = {})
                     }
                 }
             }

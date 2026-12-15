@@ -159,6 +159,8 @@ fun StemBoard(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     view: StemBoardView = rememberStemBoardView(ui),
+    /** Remix audit 1215, P6: « Découper la chanson » on the track looked at (-1: none looked at); null: no button. */
+    onCut: ((Int) -> Unit)? = null,
 ) {
     val state = view
     androidx.activity.compose.BackHandler(onBack = onClose)
@@ -201,7 +203,7 @@ fun StemBoard(
                         board(Modifier.weight(1f))
                     }
                     Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                        BoardActionsBar(ui, state, actions, work, null)
+                        BoardActionsBar(ui, state, actions, work, null, onCut)
                     }
                 }
             } else {
@@ -223,7 +225,7 @@ fun StemBoard(
                             ) {
                                 board(Modifier.height(room.coerceAtLeast(BOARD_MIN_HEIGHT)))
                                 Box(Modifier.onSizeChanged { actionsHeight = it.height }) {
-                                    BoardActionsBar(ui, state, actions, work, hint)
+                                    BoardActionsBar(ui, state, actions, work, hint, onCut)
                                 }
                             }
                         }
@@ -623,7 +625,9 @@ private suspend fun AwaitPointerEventScope.transform(state: StemBoardView) {
 
 /** Under the board: what to do with the chosen stretch, or how to choose one. */
 @Composable
-private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?) {
+private fun BoardActionsBar(
+    ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?, onCut: ((Int) -> Unit)?,
+) {
     // Each action is one of the things « ↓ N autres » counts, under the board on a phone.
     val item: @Composable (Modifier) -> Modifier = { m -> if (hint != null) m.scrollHintItem(hint) else m }
     val sel = state.selection(ui.setId)
@@ -701,6 +705,17 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
             OutlinedButton(onClick = { actions.chop(ui.setId, VOCALS_STEM, CHOP_MAX) }, modifier = item(Modifier.fillMaxWidth()).testTag("board_chop")) {
                 Icon(Icons.Filled.ContentCut, contentDescription = null)
                 Text(" " + tr("Découper la voix en phrases"))
+            }
+        }
+        // Remix audit 1215, P6: the board and the cut screen were two doors off the Remix page, none between them.
+        // The cut opens on the track looked at: the stretch chosen, else the one playing; Back comes back here.
+        if (onCut != null) {
+            OutlinedButton(
+                onClick = { onCut(sel?.stem ?: playing?.takeIf { it.setId == ui.setId }?.stem ?: -1) },
+                modifier = item(Modifier.fillMaxWidth()).testTag("board_cut"),
+            ) {
+                Icon(Icons.Filled.ContentCut, contentDescription = null)
+                Text(" " + tr("Découper la chanson"))
             }
         }
         // What is being prepared, then what was done (or why not), until « OK ».

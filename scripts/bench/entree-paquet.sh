@@ -24,6 +24,8 @@
 # --nuit: step 5 alone; exit 1 when the last finished night is red.
 # Exit: 0 green; 1 red (pre-flight, CI after its one rerun, judge, screenshots; with --nuit, a red night); 2 refused or
 # usage; 3 the CI did not appear or is still running after PS_CI_ATTENTE_MAX minutes; 4 GitHub could not be read.
+# Green: the last lines give the merge to type (« Merge package <branch> <sha> (CI <n> green) into integration »): the
+# integration's guard (scripts/bench/garde-integration.sh) accepts that entry without a pardon line.
 # Never merges, never pushes, never writes a rule. The verdict block paquet-verifie.sh writes in EN-COURS.md stays
 # uncommitted, as before.
 # Tests (scripts/bench/test_entree_paquet.py): PS_PAQUET_GH=<a fake gh>, PS_PAQUET_RACINE=<a toy repository>,
@@ -279,6 +281,12 @@ def entry(branch, together):
     night()
     if code == 0:
         say(f"VERT : {branch} ({head[:9]}) peut entrer, en {minutes} min")
+        # The entry merge the integration's guard accepts without a pardon (scripts/bench/garde-integration.sh): it
+        # names the package and its green CI, and brings exactly this head.
+        greens = [r.get("run_number") for r in packet_runs(head) if r.get("conclusion") == "success" and r.get("run_number")]
+        if greens:
+            say(f'à fusionner ainsi dans l\'intégration : git merge --no-ff -m "Merge package {branch} {head[:9]} '
+                f'(CI {max(greens)} green) into integration [skip ci]" {head[:9]}')
     elif code == 1:
         say(f"ROUGE : {branch} ({head[:9]}) n'entre pas, en {minutes} min ; l'extrait : scripts/bench/ci-rouge.sh")
     return code

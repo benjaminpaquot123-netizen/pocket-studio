@@ -380,6 +380,25 @@ def merge_roborazzi(shard_dirs, into):
     return summary if seen else None
 
 
+IGNORE_LINE = re.compile(r"^\s*@(?:org\.junit\.)?Ignore\b", re.M)
+
+
+def source_ignores(roots, classes):
+    """{top-level class: @Ignore annotations in its test source} for the classes found under the roots.
+    Under org.gradle.test-retry (-Ptest.retry) the JUnit XML loses the assumption's message (CI 1162):
+    a bare <skipped/> then no longer tells an @Ignore from an assumption, the source does."""
+    counts = {}
+    for cls in classes:
+        rel = cls.replace(".", os.sep)
+        for root in roots:
+            for ext in (".kt", ".java"):
+                path = os.path.join(root, rel + ext)
+                if os.path.exists(path):
+                    with open(path, encoding="utf-8") as f:
+                        counts[cls] = counts.get(cls, 0) + len(IGNORE_LINE.findall(f.read()))
+    return counts
+
+
 def cmd_check(args):
     n = args.shards
     problems, red, plans, alls, shard_dirs = [], [], {}, {}, []
@@ -447,6 +466,9 @@ def cmd_check(args):
             problems.append(f"{cls} ran in shards {', '.join(map(str, ks))}")
     known = getattr(args, "known_skips", KNOWN_SKIPS)
     known_ignored = getattr(args, "known_ignored", KNOWN_IGNORED)
+    roots = getattr(args, "ignores_from_source", None)
+    if roots:
+        ignores = source_ignores(roots, skips)
     for cls, count in sorted(skips.items()):
         if cls not in known:
             problems.append(f"{cls} saute {count} test(s) (assume ou @Ignore) et n'est pas dans la liste connue "
@@ -850,6 +872,8 @@ def main():
     p.add_argument("dir")
     p.add_argument("--shards", type=int, required=True)
     p.add_argument("--merge-into")
+    p.add_argument("--ignores-from-source", action="append",
+                   help="test source root: count @Ignore there, not in the XML (runs with -Ptest.retry)")
     p.set_defaults(func=cmd_check)
     p = sub.add_parser("policy")
     p.add_argument("workflow", nargs="?", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "ci.yml"))

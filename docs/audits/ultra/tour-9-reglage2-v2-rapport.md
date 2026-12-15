@@ -11,13 +11,15 @@ Branche `eq/tour-9-reglage2-v2` (aussi `eq/reglage2-v2`), depuis `debdd395`. Dé
   refusée ; ajout pur ou ligne déplacée mot pour mot : passe. Rouge 707b3d2a, vert e75d4aba ; rouge 52576264,
   vert 1ae14869 (lignes « -- »).
 - Paires rouge/vert refaites (v2) : juge du chantier au même compte que la base debdd395 (84), aucune alerte de paire.
+- Rouge CI 1162 (sauts par assumption pris pour des @Ignore sous test-retry) : `shards.py check
+  --ignores-from-source` compte les @Ignore dans les sources ; rouge 1966a57c4, rejeu CI 1162 : 151 → 0 problème.
 - pytest scripts/ci : 25 verts ; shards.py policy OK ; garde-transverse vert.
 
 Ce qui n'est pas vert : rien dans le lot. Limites notées : en workflow_dispatch, seul head^1..head est vérifié ;
 30 signes de n'importe quelle ligne ajoutée de DECISIONS suffisent.
 
 tests: aucun : lot de la CI (workflow, plugin Gradle, garde du marbre), joué par scripts/ci/test_garde_marbre.py, la preuve V1 sur branche jetable et garde-transverse.sh
-fichiers: .github/workflows/ci.yml THIRD_PARTY.md app/build.gradle.kts build.gradle.kts gradle/libs.versions.toml scripts/ci/garde-marbre.py scripts/ci/test_garde_marbre.py docs/audits/ultra/reglage2.md docs/audits/ultra/tour-9-reglage2-v2-rapport.md docs/audits/ultra/tour-9-reglage2-v2-relecture.md
+fichiers: .github/workflows/ci.yml THIRD_PARTY.md app/build.gradle.kts build.gradle.kts gradle/libs.versions.toml scripts/ci/garde-marbre.py scripts/ci/test_garde_marbre.py scripts/ci/shards.py docs/audits/ultra/reglage2.md docs/audits/ultra/tour-9-reglage2-v2-rapport.md docs/audits/ultra/tour-9-reglage2-v2-relecture.md
 
 ## Chemins
 

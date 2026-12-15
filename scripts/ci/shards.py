@@ -566,7 +566,7 @@ def cmd_selftest(_args):
             f.write("".join(f"{c}\t{s}\n" for c, s in durations.items()))
 
         def run(tag, lose=None, twice=None, red=None, drop_shard=None, stray=None, skips=None, known=None, ignores=None,
-                known_ignored=None, model_red=None):
+                known_ignored=None, model_red=None, src=None):
             base = os.path.join(tmp, tag)
             for k in (1, 2, 3):
                 if k == drop_shard:
@@ -592,7 +592,8 @@ def cmd_selftest(_args):
                     json.dump({"summary": {"total": 10, "changed": k, "added": 0}, "results": [{"type": "changed", "k": k}]}, f)
             out = os.path.join(base, "merged")
             code = cmd_check(argparse.Namespace(dir=base, shards=3, merge_into=out, known_skips=known or {},
-                                                known_ignored=known_ignored or {}))
+                                                known_ignored=known_ignored or {},
+                                                ignores_from_source=[src] if src else None))
             return code, out
 
         devnull = open(os.devnull, "w")
@@ -629,6 +630,22 @@ def cmd_selftest(_args):
             expect("check: a known @Ignore passes",
                    run("ignore-known", ignores={"com.x.T05Test": 1}, known={"com.x.T05Test": 1},
                        known_ignored={"com.x.T05Test": 1})[0] == 0)
+            # CI 1162: under org.gradle.test-retry the XML loses the assumption's message (<skipped/> bare), so the
+            # @Ignore count comes from the test sources (--ignores-from-source), never from a bare <skipped/>.
+            src = os.path.join(tmp, "src")
+            os.makedirs(os.path.join(src, "com", "x"))
+            t05 = os.path.join(src, "com", "x", "T05Test.kt")
+            with open(t05, "w", encoding="utf-8") as f:
+                f.write("package com.x\nclass T05Test {\n    @Test fun a() { assumeTrue(false) }\n}\n")
+            expect("check: under test-retry, bare assumption skips of a known class pass (CI 1162)",
+                   run("retry-assume", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2}, src=src)[0] == 0)
+            with open(t05, "w", encoding="utf-8") as f:
+                f.write("package com.x\nclass T05Test {\n    @Ignore(\"x\")\n    @Test fun a() {}\n}\n")
+            expect("check: under test-retry, a new @Ignore in the source is refused",
+                   run("retry-ignore", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2}, src=src)[0] == 1)
+            expect("check: under test-retry, a known @Ignore in the source passes",
+                   run("retry-ignore-known", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2},
+                       known_ignored={"com.x.T05Test": 1}, src=src)[0] == 0)
             expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
                                                      known={"com.x.T05Test": 1})[0] == 0)
         finally:

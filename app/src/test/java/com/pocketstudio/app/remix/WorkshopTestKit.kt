@@ -65,6 +65,8 @@ internal object WorkshopTestKit {
     class RouterHost(var p: Project, private val shelf: CutShelfStore? = null) : StemBoardHost {
         val livePuts = mutableListOf<Pair<Int, String>>()
         val steps = mutableListOf<Int>()
+        /** X7: each put's place (« pad », « track », « remix ») and the piece's colour it was given. */
+        val colors = mutableListOf<Pair<String, Int>>()
         var undos = 0
         override fun project() = p
         override suspend fun <T> withSong(setId: String, block: (StemSource) -> T): T? = block(Source())
@@ -72,9 +74,19 @@ internal object WorkshopTestKit {
         override suspend fun putOnPads(cuts: List<PadCut>) {}
         override suspend fun putOnNewInstrument(pcm: Pcm, name: String): Int? = 1
         override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double): Int? { steps += atStep; return 2 }
-        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) {
+        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double, color: Int): Int? {
+            colors += "track" to color
+            return putOnNewAudioTrack(pcm, name, atStep, bpm)
+        }
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) = putOnLivePad(pcm, name, pad, bpm, 0)
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) {
             livePuts += pad to name
-            p = p.copy(live = p.live.with(pad, LiveClip("pad$pad.wav", name)))
+            colors += "pad" to color
+            p = p.copy(live = p.live.with(pad, LiveClip("pad$pad.wav", name, color = color)))
+        }
+        override suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double, color: Int) {
+            colors += "remix" to color
+            p = p.copy(remix = p.remix.withCell(scene, com.pocketstudio.model.RemixCell(scene, "cell$scene.wav", name, color = color)))
         }
         override fun songStepNow() = -1
         override fun pauseMusic() {}

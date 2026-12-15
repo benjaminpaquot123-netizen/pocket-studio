@@ -1160,7 +1160,6 @@ class Scenarios(
         return "${files.size} pistes exportées, même longueur (écart ${fmt(ecart)} s)"
     }
 
-    /** Neither passed nor failed: the phone cannot play this scenario ([why]); a grey light and the note the report reads. */
     /** The parts' ▶ on the Structure, by the part each starts: « part_play_i », or « song_section_play_i » (grouped pieces). */
     private fun lecteurs(): Map<Int, String> = j.tagsMatching(LECTEUR).mapNotNull { t -> LECTEUR.matchEntire(t)?.let { it.groupValues[2].toInt() to t } }
         .toMap().toSortedMap()
@@ -1178,6 +1177,7 @@ class Scenarios(
         return last
     }
 
+    /** Neither passed nor failed: the phone cannot play this scenario ([why]); a grey light and the note the report reads. */
     private fun nonMesure(step: String, why: String): String {
         feu(step, Feu.GRIS to why)
         carnet.add(Carnet.NOTE, step, "${ToutTester.NON_MESURE};$why")

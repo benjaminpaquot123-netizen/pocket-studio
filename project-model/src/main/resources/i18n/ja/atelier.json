@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "取り消しました：パーツを外しました。",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "パーツの一覧が壊れていて読み直せませんでした。分離した曲は残っています：切り直してパーツを作り直してね。",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "パーツの一覧が壊れていました：工房は最後のバックアップに戻しました。",
-  "Mes bouts": "マイパーツ"
+  "Mes bouts": "マイパーツ",
+  "Bout supprimé": "パーツを削除しました",
+  "Nom du bout": "パーツ名",
+  "Couleur %d": "カラー %d",
+  "Options du bout": "パーツのオプション",
+  "Il sert ici : %s.": "使用中：%s。",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "アトリエから削除しても、そちらには影響しません。プロジェクトからは何も消えません。",
+  "Copie ajoutée : « %s ».": "コピーを追加しました：「%s」。",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "この曲には保存できるパーツがもう上限まであります。何もコピーされませんでした。"
 }

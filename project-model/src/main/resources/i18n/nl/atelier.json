@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "Ongedaan: het stuk is weggehaald.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "De lijst met stukken was beschadigd en kon niet worden gelezen. Je gescheiden nummers zijn bewaard: knip ze opnieuw om je stukken opnieuw te maken.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "De lijst met stukken was beschadigd: de werkplaats heeft de laatste reservekopie teruggezet.",
-  "Mes bouts": "Mijn stukken"
+  "Mes bouts": "Mijn stukken",
+  "Bout supprimé": "Stuk verwijderd",
+  "Nom du bout": "Naam van het stuk",
+  "Couleur %d": "Kleur %d",
+  "Options du bout": "Opties van het stuk",
+  "Il sert ici : %s.": "Het wordt hier gebruikt: %s.",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "Het uit de werkplaats verwijderen verandert daar niets. Er wordt niets uit je projecten gehaald.",
+  "Copie ajoutée : « %s ».": "Kopie toegevoegd: ‘%s’.",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "Dit nummer heeft al alle stukken die het kan bewaren: er is niets gekopieerd."
 }

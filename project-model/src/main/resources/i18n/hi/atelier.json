@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "रद्द: टुकड़ा हटा दिया गया।",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "टुकड़ों की सूची खराब थी और दोबारा पढ़ी नहीं जा सकी। आपके अलग किए गए गाने सुरक्षित हैं: अपने टुकड़े फिर से बनाने के लिए उन्हें दोबारा काटें।",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "टुकड़ों की सूची खराब थी: वर्कशॉप ने अपना पिछला बैकअप वापस लिया।",
-  "Mes bouts": "मेरे टुकड़े"
+  "Mes bouts": "मेरे टुकड़े",
+  "Bout supprimé": "टुकड़ा डिलीट हुआ",
+  "Nom du bout": "टुकड़े का नाम",
+  "Couleur %d": "रंग %d",
+  "Options du bout": "टुकड़े के विकल्प",
+  "Il sert ici : %s.": "यह यहाँ इस्तेमाल होता है: %s।",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "वर्कशॉप से डिलीट करने पर इन पर असर नहीं पड़ता। आपके प्रोजेक्ट से कुछ नहीं हटेगा।",
+  "Copie ajoutée : « %s ».": "कॉपी जोड़ी गई: “%s”।",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "इस गाने में पहले से जितने टुकड़े रखे जा सकते हैं, सब हैं: कुछ कॉपी नहीं हुआ।"
 }

@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "Deshecho: el trozo se ha quitado.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "La lista de trozos estaba dañada y no se pudo leer. Tus canciones separadas se conservan: vuelve a cortarlas para rehacer tus trozos.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "La lista de trozos estaba dañada: el taller ha recuperado su última copia.",
-  "Mes bouts": "Mis trozos"
+  "Mes bouts": "Mis trozos",
+  "Bout supprimé": "Trozo eliminado",
+  "Nom du bout": "Nombre del trozo",
+  "Couleur %d": "Color %d",
+  "Options du bout": "Opciones del trozo",
+  "Il sert ici : %s.": "Se usa aquí: %s.",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "Eliminarlo del taller no lo toca. No se quitará nada de tus proyectos.",
+  "Copie ajoutée : « %s ».": "Copia añadida: “%s”.",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "Esta canción ya tiene todos los trozos que puede guardar: no se copió nada."
 }

@@ -1,38 +1,69 @@
 package com.pocketstudio.app.remix
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.library.PiecesFolderUi
+import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.ShelfPiece
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.tr
@@ -108,5 +139,125 @@ private fun PieceRow(p: ShelfPiece, heard: Boolean, tag: String, onHear: () -> U
             }
         }
         TextButton(onClick = onPut, modifier = Modifier.padding(end = 4.dp).testTag("${tag}_piece_put_${p.id}")) { Text(tr("Poser")) }
+    }
+}
+
+/** The colours a piece is offered on its sheet: one swatch per hue of [PIECE_COLORS]. */
+internal val SHEET_COLORS = 1..minOf(CutShelf.COLORS, PIECE_COLORS.size)
+
+/**
+ * Remix audit 1215, X4 (maquette E2): a piece's sheet, half the screen high over a veil, opened by the tile's « ⋯ »
+ * corner. Its name (kept on « OK », on the keyboard's done and when the sheet closes), six colours, « Écouter » in big,
+ * « Dupliquer », « Supprimer ». Where the piece serves is said: deleting it here takes nothing out of a song, a pad or
+ * the Live (the shelf alone changes). [onRemoved] then offers « Annuler » (the shelf's undo).
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun PieceSheet(
+    store: CutShelfStore,
+    setId: String,
+    piece: ShelfPiece,
+    heard: Boolean,
+    onHear: () -> Unit,
+    onRemoved: (ShelfPiece) -> Unit,
+    onClose: () -> Unit,
+) {
+    val focus = LocalFocusManager.current
+    var name by remember(piece.id) { mutableStateOf(piece.name) }
+    // The shelf may make the name unique (« Refrain 2 ») or an undo may bring an older one back: the field follows.
+    LaunchedEffect(piece.name) { name = piece.name }
+    var copied by remember(piece.id) { mutableStateOf<String?>(null) }
+    fun keep() {
+        if (name.trim() != piece.name) store.rename(setId, piece.id, name)
+        focus.clearFocus()
+    }
+    fun close() { keep(); onClose() }
+    BackHandler(onBack = ::close)
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val room = maxHeight * 0.6f
+        Box(
+            Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.5f)).pointerInput(Unit) { detectTapGestures { close() } }
+                .testTag("piece_sheet_veil"),
+        )
+        Column(
+            Modifier.align(Alignment.BottomCenter).widthIn(max = 560.dp).fillMaxWidth().heightIn(max = room)
+                .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MaterialTheme.colorScheme.surface)
+                .pointerInput(Unit) { detectTapGestures { } }
+                .verticalScroll(rememberScrollState()).padding(16.dp).testTag("piece_sheet"),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(Modifier.align(Alignment.CenterHorizontally).size(width = 36.dp, height = 4.dp).clip(CircleShape).background(Neon.TextSecondary.copy(alpha = 0.5f)))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.width(6.dp).heightIn(min = 56.dp).clip(RoundedCornerShape(3.dp)).background(pieceColor(piece.color)))
+                OutlinedTextField(
+                    value = name, onValueChange = { name = it }, singleLine = true,
+                    label = { Text(tr("Nom du bout")) },
+                    leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { keep() }),
+                    modifier = Modifier.weight(1f).testTag("piece_sheet_name"),
+                )
+                TextButton(onClick = ::keep, modifier = Modifier.heightIn(min = 48.dp).testTag("piece_sheet_name_ok")) { Text(tr("OK")) }
+            }
+            val seconds = String.format(I18n.lang.locale, "%.1f", piece.frames / BOARD_RATE.toDouble())
+            Text(
+                tr("%s s", seconds) + " · " + StemStore.label(Demucs.STEMS[piece.stem.coerceIn(0, Demucs.STEMS.size - 1)]),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SHEET_COLORS.forEach { c ->
+                    val on = pieceColor(c) == pieceColor(piece.color)
+                    val said = tr("Couleur %d", c)
+                    Box(
+                        Modifier.size(48.dp).clip(CircleShape).background(pieceColor(c))
+                            .then(if (on) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)
+                            .clickable(role = Role.RadioButton) { store.recolor(setId, piece.id, c) }
+                            .semantics { selected = on; contentDescription = said }.testTag("piece_sheet_color_$c"),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (on) Icon(Icons.Filled.Check, contentDescription = null, tint = Color.Black.copy(alpha = 0.7f))
+                    }
+                }
+            }
+            Button(onClick = onHear, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("piece_sheet_hear")) {
+                Icon(if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null)
+                Text(" " + if (heard) tr("Arrêter") else tr("Écouter"), style = MaterialTheme.typography.titleMedium)
+            }
+            if (piece.uses.isNotEmpty()) {
+                val where = piece.uses.reversed().map { it.label() }.joinToString(" · ")
+                Text(
+                    tr("Il sert ici : %s.", where) + " " + tr("Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux."),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("piece_sheet_uses"),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = {
+                        keep()
+                        val copy = store.duplicate(setId, piece.id)
+                        copied = copy?.let { id -> store.pieces(setId).firstOrNull { it.id == id }?.name?.ifBlank { tr("Bout") } } ?: ""
+                    },
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("piece_sheet_duplicate"),
+                ) {
+                    Icon(Icons.Filled.ContentCopy, contentDescription = null)
+                    Text(" " + tr("Dupliquer"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                OutlinedButton(
+                    onClick = { store.remove(setId, piece.id); onRemoved(piece) },
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("piece_sheet_delete"),
+                ) {
+                    Icon(Icons.Filled.Delete, contentDescription = null, tint = Neon.RedText)
+                    Text(" " + tr("Supprimer"), color = Neon.RedText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            copied?.let { c ->
+                Text(
+                    if (c.isEmpty()) tr("Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.") else tr("Copie ajoutée : « %s ».", c),
+                    style = MaterialTheme.typography.bodyMedium, color = if (c.isEmpty()) Neon.Amber else Neon.TextSecondary,
+                    modifier = Modifier.testTag("piece_sheet_copied"),
+                )
+            }
+            TextButton(onClick = ::close, modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp).testTag("piece_sheet_close")) { Text(tr("Fermer")) }
+        }
     }
 }

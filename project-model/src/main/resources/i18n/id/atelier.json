@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "Dibatalkan: potongan dikeluarkan.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "Daftar potongan rusak dan tidak bisa dibaca lagi. Lagu-lagu terpisahmu tetap tersimpan: potong lagi untuk membuat ulang potonganmu.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "Daftar potongan rusak: bengkel memakai cadangan terakhirnya.",
-  "Mes bouts": "Potonganku"
+  "Mes bouts": "Potonganku",
+  "Bout supprimé": "Potongan dihapus",
+  "Nom du bout": "Nama potongan",
+  "Couleur %d": "Warna %d",
+  "Options du bout": "Opsi potongan",
+  "Il sert ici : %s.": "Dipakai di sini: %s.",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "Menghapusnya dari bengkel tidak mengubahnya. Tidak ada yang dihapus dari proyekmu.",
+  "Copie ajoutée : « %s ».": "Salinan ditambahkan: “%s”.",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "Lagu ini sudah punya semua potongan yang bisa disimpan: tidak ada yang disalin."
 }

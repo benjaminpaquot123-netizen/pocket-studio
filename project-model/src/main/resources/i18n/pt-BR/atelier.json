@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "Desfeito: o pedaço foi retirado.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "A lista de pedaços estava danificada e não pôde ser lida. Suas músicas separadas estão guardadas: corte-as de novo para refazer seus pedaços.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "A lista de pedaços estava danificada: a oficina voltou ao último backup.",
-  "Mes bouts": "Meus pedaços"
+  "Mes bouts": "Meus pedaços",
+  "Bout supprimé": "Pedaço excluído",
+  "Nom du bout": "Nome do pedaço",
+  "Couleur %d": "Cor %d",
+  "Options du bout": "Opções do pedaço",
+  "Il sert ici : %s.": "Ele é usado aqui: %s.",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "Excluí-lo da oficina não mexe nisso. Nada será tirado dos seus projetos.",
+  "Copie ajoutée : « %s ».": "Cópia adicionada: “%s”.",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "Esta música já tem todos os pedaços que pode guardar: nada foi copiado."
 }

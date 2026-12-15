@@ -229,7 +229,7 @@ private fun DockBanner(said: String, landed: Landing?, onUndo: () -> Unit, onGo:
 
 /** A banner's action: the text is the button (its tag and its words on one node, merged or not). */
 @Composable
-private fun BannerAction(label: String, tag: String, onClick: () -> Unit) {
+internal fun BannerAction(label: String, tag: String, onClick: () -> Unit) {
     Text(
         label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1,
         modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick)

@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "Cofnięto: kawałek został zabrany.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "Lista kawałków była uszkodzona i nie dało się jej odczytać. Twoje rozdzielone utwory są zachowane: potnij je jeszcze raz, żeby odtworzyć kawałki.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "Lista kawałków była uszkodzona: warsztat wrócił do ostatniej kopii.",
-  "Mes bouts": "Moje kawałki"
+  "Mes bouts": "Moje kawałki",
+  "Bout supprimé": "Kawałek usunięty",
+  "Nom du bout": "Nazwa kawałka",
+  "Couleur %d": "Kolor %d",
+  "Options du bout": "Opcje kawałka",
+  "Il sert ici : %s.": "Jest używany tutaj: %s.",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "Usunięcie go z warsztatu tego nie zmienia. Nic nie zniknie z twoich projektów.",
+  "Copie ajoutée : « %s ».": "Dodano kopię: „%s”.",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "Ta piosenka ma już wszystkie kawałki, jakie może zachować: nic nie skopiowano."
 }

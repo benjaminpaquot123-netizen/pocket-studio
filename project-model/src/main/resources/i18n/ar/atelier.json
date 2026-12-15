@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "أُلغي: أُزيلت القطعة.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "كانت قائمة القطع تالفة ولم تمكن قراءتها. أغانيك المفصولة محفوظة: قطّعها من جديد لتعيد صنع قطعك.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "كانت قائمة القطع تالفة: استعادت الورشة آخر نسخة احتياطية.",
-  "Mes bouts": "قطعي"
+  "Mes bouts": "قطعي",
+  "Bout supprimé": "حُذفت القطعة",
+  "Nom du bout": "اسم القطعة",
+  "Couleur %d": "اللون %d",
+  "Options du bout": "خيارات القطعة",
+  "Il sert ici : %s.": "تُستخدم هنا: %s.",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "حذفها من الورشة لا يمسّ تلك الأماكن. لن يُزال شيء من مشاريعك.",
+  "Copie ajoutée : « %s ».": "أُضيفت نسخة: «%s».",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "هذه الأغنية لديها كل القطع التي يمكنها الاحتفاظ بها: لم يُنسخ شيء."
 }

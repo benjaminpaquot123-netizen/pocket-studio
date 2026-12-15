@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Stop
@@ -40,6 +41,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.CutShelf
@@ -66,6 +69,7 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.pillColors
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.File
 import java.text.Normalizer
@@ -129,6 +133,16 @@ fun WorkshopScreen(
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val picked = songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == chosen }?.let { s.setId to it } }
     val health = remember(store) { store?.health }
+    // X4: the piece whose sheet is open (its « ⋯ » corner), and the name of the one just deleted (« Annuler » for a while).
+    var sheet by rememberSaveable { mutableStateOf<String?>(null) }
+    var removed by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(removed) { if (removed != null) { delay(WORKSHOP_BANNER_MS); removed = null } }
+    fun heard(id: String, p: ShelfPiece): Boolean =
+        work.playing?.let { it.setId == id && it.stem == p.stem && it.startFrame == p.start && it.endFrame == p.end } == true
+    fun hear(id: String, p: ShelfPiece) {
+        chosen = p.id
+        if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end))
+    }
     val shelfPart: @Composable ColumnScope.() -> Unit = {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             WorkshopFilter.entries.forEach { f ->
@@ -160,12 +174,8 @@ fun WorkshopScreen(
                 WorkshopSong(
                     song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id,
                     onFold = { open = if (shownOpen == id) FOLDED else id },
-                    onPlay = { p ->
-                        chosen = p.id
-                        val now = work.playing
-                        if (now != null && now.setId == id && now.stem == p.stem && now.startFrame == p.start && now.endFrame == p.end) actions.stop()
-                        else actions.play(StemSelection(id, p.stem, p.start, p.end))
-                    },
+                    onPlay = { p -> hear(id, p) },
+                    onMore = { p -> chosen = p.id; sheet = p.id },
                     onDelete = { deleting = id },
                 )
             }
@@ -192,6 +202,9 @@ fun WorkshopScreen(
                 }
             }
             WorkshopHealth(health)
+            removed?.let { name ->
+                WorkshopRemoved(name) { store?.undo(); removed = null }
+            }
             if (total == 0) {
                 WorkshopEmpty(onCut)
                 return@Column
@@ -211,6 +224,15 @@ fun WorkshopScreen(
                 shelfPart()
                 dock(Modifier.fillMaxWidth().heightIn(max = dockRoom).verticalScroll(rememberScrollState()).padding(bottom = 12.dp))
             }
+        }
+        val open = sheet?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id }?.let { s.setId to it } } }
+        if (store != null && open != null) {
+            val (id, p) = open
+            PieceSheet(
+                store, id, p, heard(id, p), onHear = { hear(id, p) },
+                onRemoved = { gone -> removed = gone.name; sheet = null },
+                onClose = { sheet = null },
+            )
         }
     }
     songs.firstOrNull { it.setId == deleting }?.let { song ->
@@ -298,6 +320,7 @@ private fun WorkshopSong(
     chosen: String?,
     onFold: () -> Unit,
     onPlay: (ShelfPiece) -> Unit,
+    onMore: (ShelfPiece) -> Unit,
     onDelete: () -> Unit,
 ) {
     val id = song.setId
@@ -330,7 +353,7 @@ private fun WorkshopSong(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         two.forEach { p ->
                             val heard = playing != null && playing.setId == id && playing.stem == p.stem && playing.startFrame == p.start && playing.endFrame == p.end
-                            WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f)) { onPlay(p) }
+                            WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f), onMore = { onMore(p) }) { onPlay(p) }
                         }
                         if (two.size == 1) Spacer(Modifier.weight(1f))
                     }
@@ -345,7 +368,7 @@ private fun WorkshopSong(
  * puts it somewhere); W9: where it serves, the last place first (« Live · Refrain · Pad 5 »).
  */
 @Composable
-private fun WorkshopTile(p: ShelfPiece, heard: Boolean, picked: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun WorkshopTile(p: ShelfPiece, heard: Boolean, picked: Boolean, modifier: Modifier, onMore: () -> Unit, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier.heightIn(min = 56.dp).clip(shape)
@@ -355,8 +378,14 @@ private fun WorkshopTile(p: ShelfPiece, heard: Boolean, picked: Boolean, modifie
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.width(6.dp).fillMaxHeight().heightIn(min = 56.dp).background(pieceColor(p.color)))
-        Column(Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 6.dp)) {
-            Text(p.name.ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.weight(1f).padding(start = 8.dp, top = 6.dp, bottom = 6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null,
+                    tint = if (heard) Neon.Acid else Neon.TextSecondary, modifier = Modifier.size(16.dp),
+                )
+                Text(p.name.ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
             val seconds = String.format(I18n.lang.locale, "%.1f", p.frames / BOARD_RATE.toDouble())
             Text(
                 tr("%s s", seconds) + " · " + StemStore.label(Demucs.STEMS[p.stem.coerceIn(0, Demucs.STEMS.size - 1)]),
@@ -370,10 +399,25 @@ private fun WorkshopTile(p: ShelfPiece, heard: Boolean, picked: Boolean, modifie
                 )
             }
         }
-        Icon(
-            if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null,
-            tint = if (heard) Neon.Acid else Neon.TextSecondary, modifier = Modifier.padding(end = 8.dp).size(20.dp),
+        // X4 (E1): a touch plays the piece; its corner opens its sheet.
+        IconButton(onClick = onMore, modifier = Modifier.testTag("workshop_more_${p.id}")) {
+            Icon(Icons.Filled.MoreVert, contentDescription = tr("Options du bout"), tint = Neon.TextSecondary)
+        }
+    }
+}
+
+/** X4 (E4): a piece deleted from its sheet says so, with « Annuler » for a while; nothing left a song. */
+@Composable
+private fun WorkshopRemoved(name: String, onUndo: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+            .semantics(mergeDescendants = true) {}.padding(horizontal = 12.dp, vertical = 4.dp).testTag("workshop_removed"),
+    ) {
+        Text(
+            if (name.isEmpty()) tr("Bout supprimé") else tr("Bout supprimé") + " · " + name,
+            style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp),
         )
+        BannerAction(tr("Annuler"), "workshop_removed_undo", onUndo)
     }
 }
 

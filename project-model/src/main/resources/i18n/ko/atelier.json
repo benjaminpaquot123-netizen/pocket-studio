@@ -33,5 +33,13 @@
   "Annulé : le bout est retiré.": "취소됨: 조각을 뺐어요.",
   "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "조각 목록이 손상되어 다시 읽을 수 없었어요. 분리한 곡은 그대로 있어요: 다시 잘라서 조각을 새로 만드세요.",
   "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "조각 목록이 손상되어 작업실이 마지막 백업으로 돌아갔어요.",
-  "Mes bouts": "내 조각"
+  "Mes bouts": "내 조각",
+  "Bout supprimé": "조각을 삭제했어요",
+  "Nom du bout": "조각 이름",
+  "Couleur %d": "색상 %d",
+  "Options du bout": "조각 옵션",
+  "Il sert ici : %s.": "여기에서 쓰여요: %s.",
+  "Le supprimer de l'atelier n'y touche pas. Rien ne sera retiré de tes morceaux.": "작업실에서 삭제해도 그곳은 그대로예요. 프로젝트에서는 아무것도 빠지지 않아요.",
+  "Copie ajoutée : « %s ».": "복사본을 추가했어요: “%s”.",
+  "Cette chanson a déjà tous les bouts qu'elle peut garder : rien n'a été copié.": "이 노래는 이미 보관할 수 있는 조각이 가득해요. 아무것도 복사되지 않았어요."
 }

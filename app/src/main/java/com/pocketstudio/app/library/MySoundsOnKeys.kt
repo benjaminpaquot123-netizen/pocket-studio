@@ -43,7 +43,7 @@ fun MySoundsOnKeys(vm: RhythmViewModel, track: Int, close: () -> Unit) {
             val s = mine.getOrNull(i) ?: return@TileGrid
             val look = SoundLooks.of(s.kind)
             SoundTile(
-                title = DefaultNames.shownSample(s.name), icon = look.icon, accent = look.color, selected = false,
+                title = DefaultNames.shownSample(s.shortName), icon = look.icon, accent = look.color, selected = false,
                 subtitle = mySoundDetails(s), badge = tr("À moi"),
                 onClick = {
                     scope.launch {

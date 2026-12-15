@@ -46,6 +46,7 @@ object MySoundLibrary {
     suspend fun keep(
         context: Context, pcm: Pcm, name: String, kind: String,
         bpm: Double = 0.0, root: Int? = null, minor: Boolean = false, origin: String = "",
+        setId: String = "", start: Long = -1L, end: Long = -1L,
     ): MySound = withContext(Dispatchers.IO) {
         val s = store(context)
         val file = s.newFile()
@@ -55,6 +56,7 @@ object MySoundLibrary {
                 MySound(
                     id = file.nameWithoutExtension, name = name, kind = kind, file = file.name, seconds = pcm.seconds,
                     bpm = bpm, root = root ?: -1, minor = minor, createdAt = System.currentTimeMillis(), origin = origin,
+                    setId = setId, start = start, end = end,
                 ),
             )
             AppLog.add("Ma bibliothèque : « ${kept.name} » gardé (${kept.kind}, ${"%.1f".format(kept.seconds)} s)")

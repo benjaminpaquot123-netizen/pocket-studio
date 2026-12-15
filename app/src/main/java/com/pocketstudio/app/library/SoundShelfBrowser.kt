@@ -24,12 +24,13 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Forest
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
@@ -88,6 +89,8 @@ internal const val STYLE_FAMILY = "Pour ce style"
 /** The browser's own folders at the top: « Récents », « Favoris », « Ma bibliothèque ». */
 private const val RECENTS = "@recents"
 private const val FAVORITES = "@favorites"
+/** Remix audit 1215, X2: « Mes bouts », the workshop's pieces. */
+internal const val PIECES = "@pieces"
 /** « Ma bibliothèque »'s folder id (a chooser can open on it). */
 internal const val MINE = "@mine"
 
@@ -206,7 +209,8 @@ internal fun shelfLook(family: String): Pair<ImageVector, Color> = when (family)
     "Bruitages" -> Icons.Filled.Vibration to Color(0xFFF06292)
     RECENTS -> Icons.Filled.History to Color(0xFF90A4AE)
     FAVORITES -> Icons.Filled.Star to Color(0xFFFFD54F)
-    MINE -> Icons.Filled.Person to Color(0xFF9575CD)
+    MINE -> Icons.Filled.Folder to Color(0xFF9575CD)
+    PIECES -> Icons.Filled.ContentCut to Neon.Acid
     // A synth's family (Basses, Leads…): its own look, as on its tiles.
     in com.pocketstudio.model.SoundCategories.SYNTH, in com.pocketstudio.model.SoundCategories.PLAITS, in com.pocketstudio.model.SoundCategories.ACID ->
         SoundLooks.of(family).let { it.icon to it.color }
@@ -265,7 +269,12 @@ class ShelfBrowserUi(
     val searchMore: (@Composable (String) -> Unit)? = null,
     /** Audit ultra round 1, n° 12: words put in the search from outside (a pack's « Voir ses sons »), each new one once. */
     val searchAsked: String? = null,
+    /** Remix audit 1215, X2: the workshop's pieces, a folder before « Récents » (null: not offered here). */
+    val pieces: PiecesFolderUi? = null,
 )
+
+/** Remix audit 1215, X2: « Mes bouts », the pieces cut in the workshop: how many, and what the open folder shows. */
+class PiecesFolderUi(val count: Int, val content: @Composable () -> Unit)
 
 /** A folder of « Ma bibliothèque »: the song (or project) its sounds came from. */
 private const val MINE_FOLDER = "$MINE/"
@@ -362,6 +371,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
         at == RECENTS -> recents.isEmpty()
         at == FAVORITES -> favorites.isEmpty()
         at == MINE -> ui.mine.isNullOrEmpty()
+        at == PIECES -> ui.pieces == null || ui.pieces.count <= 0
         at.startsWith(MINE_FOLDER) -> mineFolder == null
         else -> at.isNotEmpty() && folder == null
     }
@@ -389,6 +399,11 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         ui.searchMore?.invoke(query.trim())
                     }
                     here.isEmpty() -> {
+                        // Remix audit 1215, X2: the pieces cut in the workshop first, before « Récents ».
+                        if (ui.pieces != null && ui.pieces.count > 0) {
+                            FolderRow(PIECES, tr("Mes bouts"), ui.pieces.count, "${ui.tag}_shelf_pieces",
+                                trCount(ui.pieces.count, "1 bout", "%d bouts")) { at = PIECES }
+                        }
                         if (recents.isNotEmpty()) FolderRow(RECENTS, tr("Récents"), recents.size, "${ui.tag}_recents") { at = RECENTS }
                         if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { at = FAVORITES }
                         if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { at = MINE }
@@ -401,6 +416,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         val title = when {
                             here == RECENTS -> tr("Récents")
                             here == FAVORITES -> tr("Favoris")
+                            here == PIECES -> tr("Mes bouts")
                             here == MINE -> ui.mineTitle ?: tr("Ma bibliothèque")
                             here.startsWith(MINE_FOLDER) -> (ui.mineTitle ?: tr("Ma bibliothèque")) + " › " + here.removePrefix(MINE_FOLDER)
                             else -> listOfNotNull(
@@ -413,6 +429,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         when {
                             here == RECENTS -> Sounds(recents, ui, actions, favoriteKeys, "${ui.tag}_sound")
                             here == FAVORITES -> Sounds(favorites, ui, actions, favoriteKeys, "${ui.tag}_sound")
+                            here == PIECES -> ui.pieces?.content?.invoke()
                             here == MINE && filed != null -> {
                                 // One folder per song the sounds were kept from (« Boys »), then the others.
                                 filed.first.forEach { (name, sounds) ->
@@ -440,9 +457,9 @@ private fun MineSounds(sounds: List<SoundOption>, ui: ShelfBrowserUi, actions: S
     ui.mineContentOf?.invoke(sounds) ?: Sounds(sounds, ui, actions, favorites, "${ui.tag}_sound")
 }
 
-/** A folder: its icon, its name, how many sounds, the whole width a target. */
+/** A folder: its icon, its name, how many sounds ([counted]: in its own words, « 2 bouts »), the whole width a target. */
 @Composable
-private fun FolderRow(family: String, title: String, count: Int, tag: String, open: () -> Unit) {
+private fun FolderRow(family: String, title: String, count: Int, tag: String, counted: String? = null, open: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     val (icon, color) = shelfLook(family)
     Row(
@@ -456,7 +473,7 @@ private fun FolderRow(family: String, title: String, count: Int, tag: String, op
         // Tour 10, mo21 (« Ingebouwde gel… » at 130 %): the count under the name, which has the row's whole width.
         Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)) {
             com.pocketstudio.ui.WholeWordsText(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Neon.TextPrimary, maxLines = 2)
-            Text(trCount(count, "1 son", "%d sons"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
+            Text(counted ?: trCount(count, "1 son", "%d sons"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
         }
         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = Neon.TextSecondary)
     }

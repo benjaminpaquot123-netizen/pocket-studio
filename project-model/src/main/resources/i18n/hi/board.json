@@ -5,5 +5,13 @@
   "Chargement des courbes…": "कर्व लोड हो रहे हैं…",
   "Fondu": "फ़ेड",
   "Découper la voix en phrases": "आवाज़ को वाक्यों में काटें",
-  "Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler.": "कोई हिस्सा चुनने के लिए किसी कर्व पर उंगली बाएँ से दाएँ खिसकाओ। ज़ूम के लिए दो उंगलियाँ; स्क्रॉल के लिए देर तक दबाओ, फिर खिसकाओ।"
+  "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "चुनने के लिए कर्व पर खिसकाओ। दो उंगलियाँ: ज़ूम।",
+  "Voir": "देखें",
+  "Il sert à 1 endroit": "यह 1 जगह इस्तेमाल होता है",
+  "Il sert à %d endroits": "यह %d जगह इस्तेमाल होता है",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s पुराना रखता है: वर्कशॉप से दोबारा रखें।",
+  "Mettre à jour aussi": "इन्हें भी अपडेट करें",
+  "%s : mise à jour des pads…": "%s: पैड अपडेट हो रहे हैं…",
+  "Le pad live %d est à jour.": "लाइव पैड %d अपडेट है।",
+  "Les pads live %s sont à jour.": "लाइव पैड %s अपडेट हैं।"
 }

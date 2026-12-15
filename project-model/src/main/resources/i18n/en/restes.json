@@ -39,7 +39,7 @@
   "Coupes et aimant": "Cuts and magnet",
   "Outils de coupe": "Cutting tools",
   "Place la tête orange ou écoute, puis : Couper ici coupe à cet endroit, Début et Fin raccourcissent le bout, Enlever le retire, Boucle le fait tourner. Pince la vue pour zoomer.": "Place the orange playhead or listen, then: Cut here cuts at that spot, Start and End shorten the piece, Remove takes it out, Loop makes it loop. Pinch the view to zoom.",
-  "Coche les bouts que tu veux, puis mets-les : sur les pads (un par pad), dans le Live, dans « Garder » (ta bibliothèque) ou sur une piste du morceau.": "Tick the pieces you want, then put them: onto the pads (one per pad), into the Live, to “Keep” (your library) or onto a track of the song.",
+  "Coche les bouts que tu veux, puis mets-les : « Sur un pad » (un par pad), « Dans le morceau » ou « Dans le Live ». Chaque bout coupé est déjà rangé dans l'atelier.": "Tick the pieces you want, then put them: “Onto a pad” (one per pad), “Into the song” or “Into the Live”. Every piece you cut is already on the workshop's shelf.",
   "Plafond de crête": "Peak ceiling",
   "Le point le plus haut que le son a le droit de toucher. −1 dBTP garde une marge : le fichier ne grésille pas une fois compressé (M4A, streaming).": "The highest point the sound is allowed to reach. −1 dBTP keeps a margin: the file does not crackle once compressed (M4A, streaming).",
   "La chaîne du master": "The master chain",

@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "“%1$s” is on live pad %2$d.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "“%1$s” is on a new audio track, at bar %2$d.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "“%1$s” replaces “%2$s” on pad %3$d (the undo arrow brings it back).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” is a new instrument track: play it on the keyboard."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” is a new instrument track: play it on the keyboard.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "“%1$s” is on a new audio track, at bar %2$d, at the start of “%3$s”.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "“%1$s” is on a new audio track, at bar %2$d, inside “%3$s”."
 }

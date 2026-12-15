@@ -294,6 +294,7 @@ fun SessionScreen(
             if (entries) LiveEntry(actions.openLive)
             if (entries) TimelineEntry(ui, actions)
             SongCard(ui, actions, simple, rename = { renaming = it })
+            FloatingRoom()
         },
         // A wide screen: the live pads right under the scenes, in reach without scrolling.
         second = {
@@ -303,6 +304,7 @@ fun SessionScreen(
                 ScenesCard(ui, actions, rename = { renaming = it })
                 if (entries) LiveSection(live, liveActions, actions)
             }
+            FloatingRoom()
         },
         // A phone keeps its order: the ways to Live and to the timeline, the song, the scenes, then the live tools.
         phone = {
@@ -317,9 +319,17 @@ fun SessionScreen(
                 ScenesCard(ui, actions, rename = { renaming = it })
                 if (entries) LiveSection(live, liveActions, actions)
             }
+            FloatingRoom()
         },
     )
     renaming?.let { i -> RenameSceneDialog(i, ui.label(i), played = ui.playedCount(i), onDone = { label -> actions.rename(i, label); renaming = null }, onDismiss = { renaming = null }) }
+}
+
+/** X3: the page ends under « Mes bouts » (when the song shows it), so its last button scrolls clear of it. */
+@Composable
+private fun FloatingRoom() {
+    val room = com.pocketstudio.app.remix.LocalFloatingRoom.current
+    if (room > 0.dp) Spacer(Modifier.height(room).testTag("floating_room"))
 }
 
 /**

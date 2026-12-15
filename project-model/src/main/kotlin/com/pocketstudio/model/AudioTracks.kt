@@ -139,6 +139,8 @@ data class AudioClip(
      * before numbers ([AudioTrack.takesInOrder] numbers those by their name).
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val take: Int = 0,
+    /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = fit && !song && bpm > 0.0
@@ -165,6 +167,7 @@ data class AudioClip(
         scene = scene?.takeIf { !song && it in 0 until Scene.MAX },
         nudgeMs = nudgeMs?.takeIf { it.isFinite() }?.coerceIn(-MAX_OFFSET_MS, MAX_OFFSET_MS),
         take = take.coerceIn(0, MAX_TAKE_NUMBER),
+        color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
     )
 
     /** It sounds in the parts of [scene] (a song clip: wherever the song is). */

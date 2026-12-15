@@ -111,7 +111,7 @@ object RecetteReprise {
         Recette.Controle("DIALOG-103", "F49", "Piano roll, synthé, enregistrement", "gêne", "Quand j'ouvre les réglages d'une piste sur un pliable", "Je vois un seul transport et l'éditeur en entier."),
         Recette.Controle("SONS-36", "F49", "Piano roll, synthé, enregistrement", "gêne", "Quand j'ouvre les réglages du son (petit téléphone ou pliable)", "Je vois les curseurs sur une bonne hauteur sans que le clavier se rouvre seul."),
         Recette.Controle("CMA-11", "F50", "Découpe", "gêne", "Va dans « Découpe » et regarde", "En arrivant sur Découper, je vois la liste des phrases, le choix du mode et les destinations sans les chercher sous la forme d'onde ou le Guide."),
-        Recette.Controle("CMA-14", "F50", "Découpe", "gêne", "Quand je touche le bloc d'une phrase dans la forme d'onde", "Elle est choisie et « Sur les pads » s'active."),
+        Recette.Controle("CMA-14", "F50", "Découpe", "gêne", "Quand je touche le bloc d'une phrase dans la forme d'onde", "Elle est choisie et « Sur un pad » s'active."),
         Recette.Controle("CMA-16", "F52", "Remix", "gêne", "Va dans « Remix » et regarde", "Sur Remix, je ne vois qu'un seul bouton pour chaque action (un ✂, un « Choisir une chanson », un « Télécharger le modèle »)."),
         Recette.Controle("CMA-17", "F52", "Remix", "gêne", "Va dans « Remix » et regarde", "Sur Remix, la page utilise tout l'écran, sans fenêtre de 4 lignes à faire défiler."),
         Recette.Controle("DIALOG-54", "F52", "Remix", "gêne", "Quand je coupe Batterie/Basse/Reste/Voix avec TalkBack", "J'entends si chaque partie est active ou coupée."),

@@ -66,7 +66,7 @@ class StemBoardScreenTest {
         val actions = FakeActions()
         show(state, actions)
         assertTrue(state.width > 0f)
-        compose.onNodeWithText(com.pocketstudio.model.i18n.tr("Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler.")).assertExists()
+        compose.onNodeWithText(com.pocketstudio.model.i18n.tr("Glisse sur une courbe pour choisir. Deux doigts : zoom.")).assertExists()
         compose.onNodeWithTag("board_track_3").performTouchInput {
             down(Offset(width * 0.2f, centerY))
             moveTo(Offset(width * 0.3f, centerY))

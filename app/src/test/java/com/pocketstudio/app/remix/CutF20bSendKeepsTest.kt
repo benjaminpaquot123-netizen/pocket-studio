@@ -95,10 +95,10 @@ class CutF20bSendKeepsTest {
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
-        for (tag in listOf("cut_message", "cut_stem_0", "cut_stem_3", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track")) {
+        for (tag in listOf("cut_message", "cut_stem_0", "cut_stem_3", "cut_to_pads", "cut_to_track", "cut_to_live")) {
             compose.onNodeWithTag(tag, useUnmergedTree = true).assertIsDisplayed()
         }
-        for (word in listOf("Nos pads", "No Live", "Guardar", "Numa faixa")) assertTrue("« $word » gone or cut once the piece is on a track", whole(word))
+        for (word in listOf("Num pad", "Na música", "No Live")) assertTrue("« $word » gone or cut once the piece is on a track", whole(word))
     }
 
     @Test

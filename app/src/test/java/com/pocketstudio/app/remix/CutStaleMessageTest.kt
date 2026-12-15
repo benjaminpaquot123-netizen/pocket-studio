@@ -86,7 +86,7 @@ class CutStaleMessageTest : HumanTester("t8-r-decoupe") {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         openCut()
         sendAndSee()
-        for (t in listOf("cut_message", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
+        for (t in listOf("cut_message", "cut_to_pads", "cut_to_track", "cut_to_live"))
             assertTrue("$t cut after a new message:\n" + screenLines().joinToString("\n"), drawnEntire(t))
         repeat(5) { act("attends 1") }
         assertTrue("the message is still there five seconds later, untouched:\n" + screenLines().joinToString("\n"), node("cut_message") == null)

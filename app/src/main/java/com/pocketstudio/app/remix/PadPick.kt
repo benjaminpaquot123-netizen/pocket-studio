@@ -95,11 +95,42 @@ internal object CutVisits {
         val onPads = HashSet<StemSelection>()
         /** What the last send added (a pad picker cancelled undoes only these, never an earlier real send). */
         var added: Set<StemSelection> = emptySet()
+        /** Remix audit 1215, P7: whether the board and the cut were open on the Remix page. */
+        var boardOpen = false
+        var cutOpen = false
+        /** P7: the board's view (its zoom, the stretch chosen) on one song, kept while the board is open. */
+        var view: Pair<String, StemBoardView>? = null
     }
 
     private val seen = java.util.WeakHashMap<StemBoardActions, Seen>()
 
-    private fun of(actions: StemBoardActions): Seen? = if (actions === NoStemBoardActions) null else seen.getOrPut(actions) { Seen() }
+    /** Remix audit 1215, P7: the board itself, whatever wraps it ([beforePlay] wraps it again on every mode switch). */
+    private tailrec fun base(actions: StemBoardActions): StemBoardActions = if (actions is PlayFirst) base(actions.base) else actions
+
+    private fun of(actions: StemBoardActions): Seen? = base(actions).let { board -> if (board === NoStemBoardActions) null else seen.getOrPut(board) { Seen() } }
+
+    /** Whether the board was open on the Remix page last (false the first time). */
+    fun boardOpen(actions: StemBoardActions): Boolean = of(actions)?.boardOpen == true
+
+    /** Whether the cut was open on the Remix page last (false the first time). */
+    fun cutOpen(actions: StemBoardActions): Boolean = of(actions)?.cutOpen == true
+
+    fun keepOpen(actions: StemBoardActions, board: Boolean, cut: Boolean) {
+        of(actions)?.let { it.boardOpen = board; it.cutOpen = cut }
+    }
+
+    /** The board's view on song [setId]: the one kept since the board opened, else [made], kept from now on. */
+    fun boardView(actions: StemBoardActions, setId: String, made: StemBoardView): StemBoardView {
+        val seen = of(actions) ?: return made
+        seen.view?.let { (id, kept) -> if (id == setId && kept.frames == made.frames) return kept }
+        seen.view = setId to made
+        return made
+    }
+
+    /** The board closed: it opens next time on the whole song, nothing chosen. */
+    fun dropBoardView(actions: StemBoardActions) {
+        of(actions)?.view = null
+    }
 
     /** The mode and the stem shown last on song [setId], null the first time. */
     fun last(actions: StemBoardActions, setId: String): Pair<com.pocketstudio.model.AutoCut, Int>? = of(actions)?.places?.get(setId)

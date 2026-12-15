@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "‘%1$s’ staat op live-pad %2$d.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "‘%1$s’ staat op een nieuw audiospoor, in maat %2$d.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "‘%1$s’ vervangt ‘%2$s’ op pad %3$d (de terugpijl zet het terug).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "‘%s’ is een nieuw instrumentspoor: speel het op het klavier."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "‘%s’ is een nieuw instrumentspoor: speel het op het klavier.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "‘%1$s’ staat op een nieuw audiospoor, in maat %2$d, aan het begin van ‘%3$s’.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "‘%1$s’ staat op een nieuw audiospoor, in maat %2$d, midden in ‘%3$s’."
 }

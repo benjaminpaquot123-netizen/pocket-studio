@@ -5,5 +5,13 @@
   "Chargement des courbes…": "جارٍ تحميل المنحنيات…",
   "Fondu": "تلاشٍ",
   "Découper la voix en phrases": "قطّع الصوت إلى جمل",
-  "Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler.": "اسحب إصبعك على منحنى من اليسار إلى اليمين لاختيار مقطع. إصبعان للتكبير؛ ضغطة طويلة ثم اسحب للتمرير."
+  "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "اسحب على منحنى للاختيار. إصبعان: تكبير.",
+  "Voir": "عرض",
+  "Il sert à 1 endroit": "مستخدم في مكان واحد",
+  "Il sert à %d endroits": "مستخدم في %d أماكن",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s يحتفظ بالقديم: ضعه من جديد من الورشة.",
+  "Mettre à jour aussi": "حدّثها أيضًا",
+  "%s : mise à jour des pads…": "%s: جارٍ تحديث اللوحات…",
+  "Le pad live %d est à jour.": "الباد الحي %d محدّث.",
+  "Les pads live %s sont à jour.": "البادات الحية %s محدّثة."
 }

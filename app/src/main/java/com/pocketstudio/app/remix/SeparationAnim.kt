@@ -91,7 +91,7 @@ private fun StemRow(stem: String, color: Color, row: Int, phase: State<Float>) {
         Text(
             StemStore.label(stem), color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.labelMedium,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp).width(66.dp),
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp).width(72.dp),
         )
         Canvas(Modifier.weight(1f).height(22.dp)) {
             val step = size.width / SeparationAnim.BARS

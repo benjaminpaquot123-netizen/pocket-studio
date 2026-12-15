@@ -17,7 +17,7 @@
 - M4 : `BenTestVersion.NUMERO = 35`, TITRE « BenStudio Test v35 ».
 
 ## Hors liste
-- `app/src/main/assets/changelog.txt` (app/src/main interdit) : la ligne du changelog v35 n'est pas écrite.
+- `app/src/main/assets/changelog.txt` : écrit après complément de fiche du chef (4 lignes ; RecetteRepriseTest + LogicTest verts, garde-transverse VERT).
   Texte prêt (première ligne) : « BenStudio Test v35 : la cymbale à sa place, le remix plus clair. Léodagan : « J'ai toujours eu du bol avec l'aléatoire, moi. » »
   (la réplique est bien dans docs/KAAMELOTT.md, l. 18 ; RecetteRepriseTest.versionAndChangelog lit ce fichier).
 - Les sous-écrans « Écoute au micro » (consentement) et « Retester les corrections » (liste à cocher) restent :

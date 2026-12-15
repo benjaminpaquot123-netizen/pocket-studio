@@ -170,10 +170,12 @@ class RemixActions(
     /** Chantier 10 (G16), the home's Remix: « Faire un morceau avec cette chanson », the recommended way at once. */
     val buildSong: (StemSet) -> Unit = {},
     /**
-     * Audit ultra round 1, n° 1: « Découper ce que je veux » on a song's card: the song goes into the
-     * project behind the scenes (silent, a store of sounds, when it is not there yet), then its cut screen opens.
+     * Audit ultra round 1, n° 1: « Découper ce que je veux » on a song's card: its cut screen opens.
+     * A8 (audit remix 1215): a song that is not the project's is cut apart, the project untouched.
      */
     val cutSong: (StemSet) -> Unit = {},
+    /** A8: the cut screen closed (a song cut apart lets go of its board). */
+    val cutClosed: () -> Unit = {},
     val clearRemix: () -> Unit = {},
     val togglePlay: () -> Unit = {},
     val setStartBar: (Int) -> Unit = {},
@@ -247,7 +249,7 @@ fun RemixScreen(
     var cutOpen by rememberSaveable { mutableStateOf(false) }
     if (cutOpen && ui.board != null) {
         val board = ui.board
-        CutWithStructure(structure) { CutScreen(board, actions.board, onClose = { cutOpen = false }) }
+        CutWithStructure(structure) { CutScreen(board, actions.board, onClose = { cutOpen = false; actions.cutClosed() }) }
         return
     }
     if (boardOpen && ui.board != null) {

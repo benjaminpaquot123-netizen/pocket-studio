@@ -6729,9 +6729,37 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private val _apartBoard = MutableStateFlow<com.pocketstudio.app.remix.StemBoardUi?>(null)
     val apartBoard: StateFlow<com.pocketstudio.app.remix.StemBoardUi?> = _apartBoard.asStateFlow()
 
-    /** A8: « Découper » on a song of the library. */
+    /**
+     * A8: « Découper » on a song of the library cuts it apart: never put in the project (no import, no song
+     * changed), its pieces go to the workshop only ([stemBoardHost] keeps no cuts of a song the project does not
+     * have). The project's own song opens its own board.
+     */
     fun cutApart(set: StemSet) {
-        if (project.value.remix.setId == null) useSong(set, choice = com.pocketstudio.model.SongImport.defaults(project.value).copy(bricks = false), asSource = true)
+        _apartBoard.value = if (set.id == project.value.remix.setId) null
+        else com.pocketstudio.app.remix.StemBoardUi(
+            set.id, set.name, Math.round(set.seconds * OfflineExport.SAMPLE_RATE), set.info.bpm, set.info.firstBeat, apartPeaks(set.id),
+        )
+    }
+
+    /** The peaks of a song apart: its 4 stems read once (worker thread), then kept with its board. */
+    private fun apartPeaks(setId: String): com.pocketstudio.app.remix.StemPeakSource {
+        val lock = Any()
+        var all: List<com.pocketstudio.app.remix.StemPeaks>? = null
+        return com.pocketstudio.app.remix.StemPeakSource { stem ->
+            synchronized(lock) {
+                val ready = all ?: run {
+                    val set = StemStore.read(StemStore.dirFor(getApplication(), setId)) ?: error("stems gone")
+                    val loaded = NativeStems.load(set.stem("drums").path, set.stem("bass").path, set.stem("other").path, set.stem("vocals").path)
+                        ?: error("stems unreadable")
+                    try {
+                        List(4) { s -> com.pocketstudio.app.remix.StemPeaks.of(loaded.frames, 2) { start, count -> loaded.extract(s, start, count.toLong()) } }
+                    } finally {
+                        loaded.close()
+                    }
+                }.also { all = it }
+                ready[stem]
+            }
+        }
     }
 
     fun closeApart() {
@@ -7433,6 +7461,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // its own; what the screen does alone (the first cuts, « Un bout » first placed, the ticks) stays quiet, but
         // never in the song import's step any more for the user's settings: « Annuler » undoes the last one only.
         override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {
+            // A8: a song cut apart (from the library) is the workshop's only; the project's song and cuts stay.
+            if (_apartBoard.value?.setId == cuts.setId && cuts.setId != project.value.remix.setId) return
             if (userCutSetting(project.value.songCuts, cuts)) session.edit(tag = "song-cuts") { it.copy(songCuts = cuts) }
             else session.editQuietly { it.copy(songCuts = cuts) }
         }

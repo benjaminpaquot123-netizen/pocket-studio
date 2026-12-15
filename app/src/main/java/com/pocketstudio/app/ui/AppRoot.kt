@@ -4072,6 +4072,8 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                             val remixStretching by rhythmVm.remixStretching.collectAsStateWithLifecycle()
                             val overview by rhythmVm.stemOverview.collectAsStateWithLifecycle()
                             val stemPosition by rhythmVm.stemPosition.collectAsStateWithLifecycle()
+                            // A8 (audit remix 1215): a song of the library cut apart has its own board; the project's stays.
+                            val apart by rhythmVm.apartBoard.collectAsStateWithLifecycle()
                             LaunchedEffect(Unit) {
                                 lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { rhythmVm.pollStemPosition() }
                             }
@@ -4133,7 +4135,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                     },
                                     padAsk = stemPadAsk?.let { com.pocketstudio.app.remix.PadAsk(it.lane, com.pocketstudio.app.rhythm.padName(project, it.lane), List(16) { l -> com.pocketstudio.app.rhythm.padName(project, l) }) },
                                     projectKey = com.pocketstudio.app.remix.keyLabel(project.harmony, SettingsStore.state.value.englishNotes),
-                                    board = overview?.let { ov ->
+                                    board = apart ?: overview?.let { ov ->
                                         project.remix.setId?.let { id ->
                                             com.pocketstudio.app.remix.StemBoardUi(id, project.remix.name, ov.frames, project.remix.songBpm, project.remix.firstBeat, rhythmVm.boardPeaks, songFrame = rhythmVm.stemPosition)
                                         }
@@ -4167,21 +4169,13 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         songImportFromHome = false
                                         songImport = set to heard
                                     },
-                                    // Audit ultra round 1, n° 1: « Découper ce que je veux »: the song in the project behind the
-                                    // scenes, silent (a store of sounds), the safe choices; another song there: the usual choices first.
+                                    // A8 (audit remix 1215): « Découper ce que je veux » opens the song's cut screen and nothing
+                                    // else: the project's song, its cuts and its undo stay as they were; the cuts go to the workshop.
                                     cutSong = { set ->
                                         remixVm.pause()
-                                        val now = rhythmVm.project.value
-                                        when (now.remix.setId) {
-                                            set.id -> Unit
-                                            null -> {
-                                                rhythmVm.useSong(set, choice = com.pocketstudio.model.SongImport.defaults(now).copy(bricks = false), asSource = true)
-                                                // Audit ultra round 2, zone 1, n° 7 (seat A b: « Annuler » lit up, nothing said): what came in, said.
-                                                Toast.makeText(context, tr("« %s » est dans ton morceau, muette, pour la découper (la flèche retour l'enlève).", set.name), Toast.LENGTH_LONG).show()
-                                            }
-                                            else -> { songImportFromHome = false; songImport = set to (preview?.takeIf { it.setId == set.id }?.on ?: remixVm.heardFor(set.id)) }
-                                        }
+                                        if (rhythmVm.project.value.remix.setId != set.id) rhythmVm.cutApart(set)
                                     },
+                                    cutClosed = rhythmVm::closeApart,
                                     clearRemix = rhythmVm::clearRemix,
                                     // The project's ▶ and « Écouter » never sound together.
                                     togglePlay = { remixVm.pause(); stemBoard.stop(); rhythmVm.togglePlay() },

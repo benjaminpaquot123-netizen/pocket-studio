@@ -49,6 +49,7 @@
 | [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | 1.11.0 | Apache-2.0 | Tâches asynchrones |
 | [Robolectric](https://github.com/robolectric/robolectric) | 4.17 | MIT | Tests sur JVM (tests uniquement) |
 | [Roborazzi](https://github.com/takahirom/roborazzi) | 1.76.0 | Apache-2.0 | Captures d'écran automatiques (tests uniquement) |
+| [Gradle Test Retry plugin](https://github.com/gradle/test-retry-gradle-plugin) | 1.6.6 | Apache-2.0 | Relance une fois, en CI seulement (`-Ptest.retry`), un test de l'appli rouge (Réglage 2 ; tests uniquement) |
 | [Material 3 et Material Icons Extended](https://developer.android.com/jetpack/androidx/releases/compose-material3) (Compose) | versions du BOM 2026.09.00 | Apache-2.0 | Composants et icônes de l'interface |
 | [Kotlin](https://github.com/JetBrains/kotlin) (bibliothèque standard, plugins Compose et serialization) | 2.4.21 | Apache-2.0 | Langage de l'appli |
 | libc++ du NDK Android (`libc++_shared.so`) | NDK 30.0.16248370 | Apache-2.0 avec exception LLVM | Bibliothèque C++ du moteur et de la séparation, livrée dans l'APK |

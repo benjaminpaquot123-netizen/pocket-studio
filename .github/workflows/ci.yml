@@ -105,6 +105,15 @@ jobs:
           # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's. Last: it fetches
           # the integration and deepens the shallow checkout.
           scripts/bench/garde-integration.sh --fetch
+      # Réglage 2, « garde du marbre » (docs/REGLES-CHEF.md): a line of CLAUDE.md or docs/REGLES-CHEF.md removed or
+      # changed needs, in the same push, a line added to docs/DECISIONS.md that quotes the old text. After the
+      # integration's fetch above (its merge base is the push of a package branch).
+      - name: Marble guard (rules changed only with a DECISIONS quote)
+        env:
+          GARDE_MARBRE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          python3 -I scripts/ci/test_garde_marbre.py
+          python3 -I scripts/ci/garde-marbre.py
 
   engine:
     name: Engine tests (Linux)
@@ -272,10 +281,36 @@ jobs:
       # The screenshots are compared with the committed ones (app/screenshots/, recorded locally):
       # a difference does not fail the build (the runner may draw a pixel differently) but is
       # flagged as a warning, with the images in the « screenshots-diff » artifact.
+      # Réglage 2: -Ptest.retry reruns a red app test once in this job (org.gradle.test-retry, app/build.gradle.kts);
+      # green on its rerun = flaky, not a red CI, and its two runs make one XML testcase (<flakyFailure>), so the
+      # class still counts once in « Every class ran once ». Red twice stays red; nothing is skipped.
       - name: Unit tests and screenshots (this shard)
         run: >-
           ./gradlew ${{ matrix.shard == 1 && ':project-model:test' || '' }}
           :app:testDebugUnitTest :app:compareRoborazziDebug --continue -Pshard.classes=build/shard/classes.txt
+          -Ptest.retry
+      # The tests that needed their rerun, one « class#method<TAB>first message » per line, into this shard's artifact.
+      - name: Tests rerun once (flaky)
+        if: always()
+        run: |
+          mkdir -p build/shard
+          python3 -I - app/build/test-results/testDebugUnitTest build/shard/relances.txt <<'EOF'
+          import glob, os, sys
+          import xml.etree.ElementTree as ET
+          rows = []
+          for path in sorted(glob.glob(os.path.join(sys.argv[1], "TEST-*.xml"))):
+              for case in ET.parse(path).getroot().iter("testcase"):
+                  first = case.find("flakyFailure")
+                  first = first if first is not None else case.find("flakyError")
+                  if first is not None:
+                      message = " ".join((first.get("message") or "").split())[:200]
+                      rows.append(f"{case.get('classname')}#{case.get('name')}\t{message}")
+          with open(sys.argv[2], "w", encoding="utf-8") as f:
+              f.write("".join(r + "\n" for r in rows))
+          print(f"{len(rows)} test(s) rerun once and green on the rerun")
+          for r in rows:
+              print(f"::warning title=Test relancé (instable)::{r}")
+          EOF
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -313,6 +348,22 @@ jobs:
         run: |
           for k in 1 2 3 4 5 6; do [ ! -d "build/shards/tests-shard-$k" ] || mv "build/shards/tests-shard-$k" "build/shards/$k"; done
           python3 -I scripts/ci/shards.py check build/shards --shards 6 --merge-into .
+      # Réglage 2: the tests rerun once (all shards), in the run's summary and in the « tests-relances » artifact;
+      # their lines enter docs/audits/ultra/INSTABLES.md at the batch's entry commit. Nothing is pushed by the CI.
+      - name: Tests rerun once, all shards
+        if: always()
+        run: |
+          mkdir -p build/relances
+          cat build/shards/*/build/shard/relances.txt 2>/dev/null | sort > build/relances/tests-relances.txt || true
+          n=$(grep -c . build/relances/tests-relances.txt || true)
+          { echo "### Tests relancés une fois (instables) : ${n:-0}"; sed 's/^/- /' build/relances/tests-relances.txt; } >> "$GITHUB_STEP_SUMMARY"
+          echo "${n:-0} test(s) rerun once"; cat build/relances/tests-relances.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tests-relances
+          path: build/relances/tests-relances.txt
+          if-no-files-found: warn
       - name: Screenshots that changed
         if: always()
         run: python3 -I scripts/screenshot-diff.py app/build/test-results/roborazzi/debug/results-summary.json

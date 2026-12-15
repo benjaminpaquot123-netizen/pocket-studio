@@ -186,6 +186,8 @@ fun CutScreen(
     view: StemBoardView = rememberStemBoardView(ui),
     /** Remix audit 1215, P8: « Voir » after « Sur une piste » (the song, where the piece went); null: no button. */
     onSee: (() -> Unit)? = null,
+    /** Remix audit 1215, W2: « Voir » after « 4 bouts rangés dans l'atelier » (null: no button). */
+    onWorkshop: (() -> Unit)? = null,
 ) {
     androidx.activity.compose.BackHandler(onBack = { actions.stop(); onClose() })
     val levels = remember(ui.setId, ui.frames, ui.peaks) { BoardPeaks(Demucs.STEMS.size) }

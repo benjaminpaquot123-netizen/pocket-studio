@@ -76,24 +76,34 @@ df080569c0e8afa31c6e9eb114433f330f536716
 # a .md) is not a way around the portal: no code, no test, no reference image enters by it. It passes, named. Runs
 # 1132, 1144 and 1151 were red on such merges, and each one cost a pardon line above and a full CI. Anything else
 # (one file that is not a .md, or a merge that cannot be read) is refused as before.
+# A text is a .md at the root or under docs/ (the same rule as scripts/ci/etendue.py): a .md that ships inside the app
+# or sits beside a script is read by the app or by a test, it is code here. A .md of docs/ that a test reads still
+# passes this guard; the CI's scope does not let it by (etendue.py: a full run).
+not_a_text() { grep -Eqv '^([^/]+|docs/.+)\.md$'; } # stdin: file names; true when one of them is not a text
 texts_only() { # <merge>
   local files
   files="$(git diff --name-only "$1^1" "$1" 2> /dev/null)" || return 1
   [ -n "$files" ] || return 1
-  ! printf '%s\n' "$files" | grep -qv '\.md$'
+  ! printf '%s\n' "$files" | not_a_text
 }
 # Same lot: the entry of a package (the chef's merge once its CI is green) is not a way around the portal either,
 # when two things hold: its message names the package and its green CI (« Merge package … (CI 1154 green) … »,
 # the line scripts/bench/entree-paquet.sh prints), and the code after the merge is exactly the code of the package's
 # head, the one that CI judged (the two differ by texts only: what the chef wrote meanwhile). Run 1156 was red on
 # 37a6ff466. A package that did not hold the integration's code, or a merge that names no green CI, is refused.
+# The message also names the head it merges (a short sha of the merge's second parent): the green CI it cites is
+# tied to the code that enters, and scripts/bench/paquet-verifie.sh can be asked about that very commit.
 package_entry() { # <merge> <subject>
-  local files
+  local files second word named=1
   printf '%s\n' "$2" | grep -Eqi '(package|paquet) ' || return 1
   printf '%s\n' "$2" | grep -Eq 'CI [0-9]+ green' || return 1
-  git rev-parse -q --verify "$1^2^{commit}" > /dev/null 2>&1 || return 1
+  second="$(git rev-parse -q --verify "$1^2^{commit}" 2> /dev/null)" || return 1
+  for word in $(printf '%s\n' "$2" | grep -Eo '(^|[^0-9a-zA-Z])[0-9a-f]{7,40}($|[^0-9a-zA-Z])' | grep -Eo '[0-9a-f]{7,40}'); do
+    case "$second" in "$word"*) named=0 ;; esac
+  done
+  [ "$named" = 0 ] || return 1
   files="$(git diff --name-only "$1^2" "$1" 2> /dev/null)" || return 1
-  ! printf '%s\n' "$files" | grep . | grep -qv '\.md$'
+  ! printf '%s\n' "$files" | grep . | not_a_text
 }
 bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
 if [ -n "$bad" ]; then

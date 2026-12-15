@@ -38,12 +38,12 @@ object RemixMemory {
         return when {
             // Said at once, plainly: closing apps would never be enough (no « check again » loop).
             never(totalBytes) -> tr(
-                "Cet appareil n'a pas assez de mémoire pour le Remix : il a %.1f Go en tout, il en faut au moins 6. Fermer des applis n'y changera rien. Le reste de l'appli marche normalement.",
-                totalBytes / 1e9,
+                "Cet appareil n'a pas assez de mémoire vive (RAM) pour le Remix : il a %.1f Go en tout, il en faut au moins 6. Fermer des applis n'y changera rien. Le reste de l'appli marche normalement.",
+                down(totalBytes),
             )
             availableBytes < least -> tr(
-                "Pas assez de mémoire libre pour le Remix en ce moment (%.1f Go, il en faut au moins %.1f). Ferme les autres applis, puis touche « Vérifier à nouveau ».",
-                availableBytes / 1e9, least / 1e9,
+                "Pas assez de mémoire vive (RAM) libre pour le Remix en ce moment (%.1f Go, il en faut au moins %.1f). Ferme les autres applis, puis touche « Vérifier à nouveau ».",
+                down(availableBytes), up(least),
             )
             else -> null
         }
@@ -51,10 +51,15 @@ object RemixMemory {
 
     /** The service's check once the song's length is known: [availableBytes] free, [neededBytes] needed. */
     fun notEnough(availableBytes: Long, neededBytes: Long): String = tr(
-        "Pas assez de mémoire libre (%.1f Go, il en faut %.1f). Ferme des applis ou prends un morceau plus court.",
-        availableBytes / 1e9, neededBytes / 1e9,
+        "Pas assez de mémoire vive (RAM) libre (%.1f Go, il en faut %.1f). Ferme des applis ou prends un morceau plus court.",
+        down(availableBytes), up(neededBytes),
     )
 
     /** The model ran out of memory mid-way. */
-    fun outOfMemory(): String = tr("Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.")
+    fun outOfMemory(): String = tr("Mémoire insuffisante pendant la séparation : la mémoire vive (RAM) est pleine. Ferme des applis ou prends un morceau plus court.")
+
+    // Lot remix-1214, B2: what is free rounds down and what is needed rounds up (to the tenth of a GB shown), so the
+    // warning never says « 2.0 GB free, 2.0 needed » when a few MB are missing.
+    private fun down(bytes: Long): Double = Math.floor(bytes / 1e8) / 10.0
+    private fun up(bytes: Long): Double = Math.ceil(bytes / 1e8) / 10.0
 }

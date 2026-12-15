@@ -36,5 +36,7 @@ Ce qui n'est pas vert : rien dans ce lot. Restes connus hors lot : la seconde mo
 sur les notes déjà posées) n'a ni test ni rejeu (rapport ec17s17) ; contraste « Faltam tocar … » 4,18:1 vu au
 journal (LAYOUT CONTRAST, 14 sp).
 
-tests: aucun nouveau ; rejeu-defauts.sh t9-s17-glisse-pointille (vert, puis rouge sous mutation)
-fichiers: docs/audits/ultra/tour-9-banc-s17-rapport.md
+tests: aucun : aucun code ni test changé, seul le rejeu t9-s17-glisse-pointille a été joué (vert, puis rouge sous mutation)
+chemin: tuto detroit ch.5 lead_do, pt-BR Pro 130 % phone360, rouleau amené sur les notes pointillées | test: S17TutoRollBringsDottedTest#theDottedNotesComeInSightAndTakeTheTouch
+t9-s17-glisse-pointille : oracle tenu
+fichiers: docs/audits/ultra/tour-9-banc-s17-rapport.md docs/audits/ultra/tour-9-banc-s17-relecture.md

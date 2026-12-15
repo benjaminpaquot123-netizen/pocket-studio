@@ -3,6 +3,13 @@
 Branche `eq/tour-9-banc-inst-7`, partie de `ccr-80af1a1b-mn0wec` (0fdbdf9c3). Machine : 4 cœurs ; « sous charge » = 4 boucles CPU (`while :; do :; done`), charge 3,5 à 6,6.
 Chaque passage relance vraiment les tests (`--rerun --no-build-cache` : sans ces deux options, Gradle rend les résultats en cache, mêmes durées au millième ; un premier essai de 20 passages ainsi faussé a été jeté).
 
+
+tests: *Tour8PlusRowsFitTest.german130 *BenchTutoAmeneeKitOfferTest *CutF20bThumbTest.cma03_overviewOpensFromItsLine
+
+chemin: Plus, page « Plus » en allemand à 130 % (phone360) | test: Tour8PlusRowsFitTest#german130
+chemin: Tuto techno, chapitre 3, offre du kit (fr pro, ja simple) | test: BenchTutoAmeneeKitOfferTest#theChapterIsReached
+chemin: Coupe, vue d'ensemble ouverte depuis sa ligne | test: CutF20bThumbTest#cma03_overviewOpensFromItsLine
+
 ## Rouge (avant toute correction, sur 0fdbdf9c3)
 
 - 20 passages sous charge des trois tests (`german130`, `theChapterIsReached[fr pro]` et `[ja simple]`, `cma03_overviewOpensFromItsLine`) : 80 verts sur 80. La charge seule ne fait rougir aucun des trois.

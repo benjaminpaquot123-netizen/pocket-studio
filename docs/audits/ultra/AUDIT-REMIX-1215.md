@@ -3,8 +3,8 @@
 Branche : `eq/audit-remix-1215` (base `origin/ccr-80af1a1b-mn0wec` 3c85b26d). Rôle : auditeur, lecture seule du code.
 
 ## Reprise
-- Fait : branche créée, rapport ouvert ; deux sous-agents lancés ; § 3 atelier écrit (sous-agent ergonomie rentré, lignes vérifiées).
-- Reste : § 1 parcours, § 2 coupes (sous-agent parcours en cours), § 4 lots, § 5 « Écoute sur vraies chansons » (demande du chef 13 h : liste de ce qu'il faut vérifier à l'oreille ; les deux chansons restent chez le chef, les tests des lots se font sur son synthétique), puis « fini <sha> » au chef (session_01NqonxZBBysqqWBbnsC2VTP).
+- Fait : branche, rapport ; deux sous-agents rentrés (lignes vérifiées par moi) ; § 1 parcours, § 2 coupes, § 3 atelier écrits.
+- Reste : § 4 lots, § 5 « Écoute sur vraies chansons » (demande du chef 13 h : liste de ce qu'il faut vérifier à l'oreille ; les deux chansons restent chez le chef, les tests des lots se font sur son synthétique), puis « fini <sha> » au chef (session_01NqonxZBBysqqWBbnsC2VTP).
 - Si tu reprends : relis ce fichier, refais seulement les sections vides.
 
 ## Commentaires au fil de l'eau
@@ -13,11 +13,77 @@ Branche : `eq/audit-remix-1215` (base `origin/ccr-80af1a1b-mn0wec` 3c85b26d). R�
 - 13 h 15 : un lot « remix-1214 » (fiche B de `TRI-RETOURS-1214.md`) attend déjà, jamais ouvert ; son B4 (pistes perdues) recoupe cet audit : à fondre, pas à doublonner (voir § 4).
 - 13 h 40 : la Voix est verte dans la découpe et violette dans le Tableau des pistes ; la Batterie fait l'inverse. Même chanson, deux écrans, deux codes couleur. Même les feux rouges de mon village sont plus cohérents, et il n'y en a qu'un.
 - 13 h 45 : dans la découpe, toucher un bout le coche, et pour l'écouter il faut viser un bouton de 40 dp dans un coin. Une boîte à rythmes où l'on coche les sons au lieu de les jouer : c'est un formulaire de la Sécu avec des basses.
+- 14 h : les coupes vivent dans le projet, une chanson à la fois. Tu coupes une deuxième chanson, la première disparaît, sans un mot. C'est le mariage à l'ancienne : une seule à la fois, et l'autre n'existe plus.
 - 13 h 50 : pour envoyer un bout, quatre mots dans la découpe, six dans le Tableau des pistes, et un troisième nom pour le retrouver ensuite. Trois guichets, trois formulaires, un seul colis.
 
-## 1. Parcours actuel (à remplir)
+## 1. Parcours actuel (séparation → tableau → découpe → garder → morceau)
+Chemins : A = `app/src/main/java/com/pocketstudio/app`, M = `project-model/src/main/kotlin/com/pocketstudio/model`, RVM = `A/rhythm/RhythmViewModel.kt`. Lu dans le code, pas joué sur téléphone : les points marqués « déduit » se prouvent par le test rouge du lot.
 
-## 2. Les coupes sont-elles enregistrées ? (à remplir)
+**1. Entrer dans Remix.**
+- Pro : Sons › Remix (`A/ui/AppRoot.kt:3887`, `openRemix` 1548-1553).
+- Accueil : carte Remix › « Nouveau » crée un projet « Remix » (`AppRoot.kt:1904-1990`).
+- Simple : pas d'onglet. La page s'ouvre seule avec « ← Mon morceau » (`AppRoot.kt:3853-3865`), par Plus › Remix (4234), le Guide (2563), la notification de séparation (1556-1560), la bibliothèque, ou le bouton « Remix · <nom> » de Mon morceau (`A/session/SessionScreen.kt:330-352`).
+- Cassure : ce bouton n'apparaît que si une ligne du morceau porte la clé REMIX ou celle d'une piste séparée (`SessionScreen.kt:332`), et il mène à la page Remix, pas aux pistes. Dans le cas de Benjamin (`docs/RETOURS.md:330`, une seule « A · Partie 1 » de 110 mesures), rien ne dit « tes pistes séparées sont ici ». C'est le B4 de la fiche remix-1214, rouge déjà écrit : `StemsSurviveModeSwitchTest#simpleProSimpleStillShowsTheStems`.
+
+**2. Séparer.**
+- « Choisir une chanson » (`A/remix/RemixScreen.kt:386-405`), modèle à télécharger d'abord.
+- Les pistes vont dans `files/stems/<setId>`. Le ménage garde les 3 dernières chansons (`A/remix/StemStore.kt:42`), plus celles qu'un projet utilise ou épinglées 24 h (`StemStore.kt:183`).
+
+**3. Carte de la chanson.**
+- Quatre boutons : « Écouter », « Découper ce que je veux » (`RemixScreen.kt:409-414`), « Faire un morceau avec cette chanson » (418-421), « Autres choix… » (la feuille d'import, `AppRoot.kt:1563-1592`, qui remplace la chanson du projet).
+
+**4. Chanson dans le projet.**
+- Carte : « Jouer », « Effets », « Ouvrir le tableau des pistes » (`RemixScreen.kt:672-675`), et en bas « Découper la chanson » (380-384).
+- Les deux n'existent que si l'aperçu des pistes est chargé (`ui.board != null`, `RemixScreen.kt:248` et 253).
+
+**5. Tableau des pistes** (`A/remix/StemBoardScreen.kt`).
+- On glisse sur une courbe, puis on a : « Écouter », « Fondu », « → Pad », « → Choisir le pad », « → Instrument », « → Piste », « → Live », « Garder dans ma bibliothèque », « Découper la voix en phrases » (612-677).
+- Cassures :
+  - **noms coupés** (retour 12-15, `RETOURS.md:332`) : chaque piste a `weight(1f).heightIn(min = 48.dp)` (l.180). Dans une colonne, le poids impose la hauteur et le minimum de 48 dp ne tient pas. L'étiquette est posée sur la courbe sans réserve de place (478-487), et la piste suivante la recouvre quand le tableau est bas (Pro : en-tête Sons, onglets, Guide, barre du pouce). Déduit, à capturer.
+  - **carte mangée par le Guide** (même retour) : les actions défilent dans une fenêtre `heightIn(max = maxHeight − 300 − 64)`, au moins 96 dp (l.202-206). Avec une sélection, la carte est bien plus haute. « Fondu » est coupé en deux juste au-dessus du Guide, sans aucun signe que ça défile. Déduit, à capturer.
+  - aucun bouton « Découper » : le tableau et la découpe sont deux pièces sans porte entre elles.
+  - le tableau et la découpe sont des calques locaux de la page Remix (`rememberSaveable`, `RemixScreen.kt:245-247`). Si l'on change de mode avec l'un des deux ouvert, on ne sait pas ce qu'il reste à l'écran. Non vérifié, à prouver au rouge.
+
+**6. Découpe** (`A/remix/CutScreen.kt`).
+- Outils : Un bout, Phrases, Attaques, Mesures, Aimant, « Couper ici », Boucle, « Tes bouts · N », « Tout choisir ».
+- On y entre par la carte, par la barre du pouce, ou par la bibliothèque (« Tes chansons séparées » › « Découper « X » », `A/library/LibraryScreen.kt:265-281`). On n'y entre ni depuis le tableau des pistes, ni depuis Mon morceau, ni depuis la Structure.
+- Cassures de l'entrée par la bibliothèque (`AppRoot.kt:4172-4187`) :
+  - projet sans chanson : la chanson y entre muette, et seul un Toast le dit. Le projet change sans qu'on l'ait demandé ;
+  - projet qui a déjà une autre chanson : la feuille d'import la remplace, et les coupes de l'ancienne deviennent invisibles (§ 2).
+
+**7. Envoyer les bouts** (`CutScreen.kt:830-839`).
+- Quatre envois, par `A/remix/StemBoardRouter.kt` (`route` 193-293, `sendPieces` 341-420) :
+  - « Sur les pads » : longueur limitée ;
+  - « Dans le Live » : la case Remix, sinon un pad Live ;
+  - « Garder » ;
+  - « Sur une piste » : 8 pistes au plus, posé à la tête de lecture (`StemDestination.Track(atStep = null)`), qu'on ne voit pas d'ici.
+- Manques : pas de « → Instrument » (le tableau l'a) ; pas de « dans telle partie du morceau ».
+- Sur grand écran seulement, la Structure s'affiche à côté (`CutWithStructure`, `RemixScreen.kt:219-232`). Sur téléphone, on ne voit jamais où le bout atterrit.
+
+**8. Après « Garder ».**
+- Un WAV dans `files/mysounds`, pour tous les projets (`A/library/MySoundLibrary.kt:46-66`). On le retrouve dans « Changer le son » et dans « Ma bibliothèque », rangé par chanson (`LibraryScreen.kt:193`).
+- Le son gardé ne connaît ni sa chanson (`setId`) ni ses bornes (`M/MySounds.kt:17-30`) : impossible de revenir le retoucher.
+
+**Bilan du parcours** : séparer marche ; découper marche. Mais entre les deux il y a 3 pièces (carte, tableau, découpe), 3 vocabulaires d'envoi (§ 3.6, point 4), et 2 endroits où ranger : le projet (coupes) et la bibliothèque (gardés). Rien ne dit où est passé ce qu'on a fait.
+
+## 2. Les coupes sont-elles enregistrées ?
+Réponse courte : **oui, mais dans le projet, et pour une seule chanson à la fois**. Il n'existe aucun endroit « toutes mes coupes ».
+
+Mécanique : `Project.songCuts` (`M/Project.kt:160-161`) contient un seul jeu, lié à un seul `setId`. `CutModel` → `StemBoardRouter.saveCuts` (l.329) → RVM 7418-7420 (`session.edit(tag = "song-cuts")`, ou `editQuietly` pour un simple réglage). Lecture : `StemBoardRouter.savedCuts` (326-327) → `songCuts.sanitized(setId, frames)`, qui rend **vide** si la chanson n'est pas la même (`M/SongCuts.kt:49`). Une coupe est une position dans les fichiers de pistes, pas un son.
+
+| Situation | Survit ? | Preuve |
+|---|---|---|
+| Redémarrage, même projet | oui | `songCuts` est dans `project.json` (`M/Project.kt:160-161`) |
+| Simple ↔ Pro, même projet | oui pour les données ; l'écran ouvert : non vérifié | les données sont dans le projet ; découpe et tableau sont des `rememberSaveable` locaux (`RemixScreen.kt:245-247`) |
+| Nouveau projet | **non** | chaque projet a ses coupes ; un projet neuf part vide |
+| Ouvrir un autre projet | **non** | idem : on ne voit que celles du projet ouvert |
+| Couper une chanson B dans le projet de A | **non** pour A | un seul `setId` : la 1re coupe de B remplace tout `songCuts` (RVM 7418-7420) ; seul « Annuler » ramène A |
+| Revenir à A sans avoir coupé B | sans doute oui (non prouvé) | ni `useSong` ni `clearRemix` ne vident `songCuts` (RVM 6735-6800) |
+| Pistes purgées (3 chansons gardées, épingle 24 h) | données oui, **inutilisables** | après `clearRemix` plus rien ne protège la chanson (`StemStore.kt:42`, 161-172, 183) ; la découpe dit alors « Les pistes de ce morceau ne sont plus sur l'appareil » (`CutScreen.kt:213`, 230) |
+| Bouts « Garder » | oui, dans tous les projets | WAV dans `files/mysounds`, sans chanson ni bornes (`M/MySounds.kt:17-30`) |
+| Annuler / rétablir | oui | historique de `CutModel` (`A/remix/CutModel.kt:34-100`) et `_cutsBack` (RVM 10913) |
+
+Ce qu'il faut pour le souhait de Benjamin (« elles seront enregistrées toutes nos coupes ») : ranger les bouts **par chanson, hors du projet**. Il faut aussi que le ménage des pistes respecte toute chanson qui a des bouts, et que le projet ne garde qu'une copie de ce qu'il utilise. C'est le § 3.3, et les lots 3 et 4 du § 4.
 
 ## 3. Proposition : l'atelier de découpe
 

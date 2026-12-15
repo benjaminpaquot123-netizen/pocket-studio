@@ -720,6 +720,30 @@ fun AppRoot() {
         val forTrack = libraryTrack
         val libProject by rhythmVm.project.collectAsStateWithLifecycle()
         val libTrack by rhythmVm.selectedTrack.collectAsStateWithLifecycle()
+        // Remix audit 1215, X2: the workshop's pieces first, put where the library was opened for.
+        val board = rhythmVm.stemBoard
+        val libraryPieces = com.pocketstudio.app.remix.rememberPiecesFolder(board, "library") { sel, piece ->
+            val name = piece.name.ifBlank { tr("Bout") }
+            board.pieceSound(sel, ready = { pcm, bpm ->
+                val placed = when {
+                    cell != null -> rhythmVm.placeInCell(cell.key, cell.scene, pcm, name, bpm, false)
+                    forTrack -> rhythmVm.useAsTrackSound(pcm, name)
+                    live >= 0 -> rhythmVm.placeOnLivePad(live, pcm, name, bpm, false)
+                    else -> rhythmVm.placeOnPad(pcm, name)
+                }
+                // Where it serves, as the workshop says it (a beat pad is not one of the places it names).
+                val use = when {
+                    cell != null -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE)
+                    forTrack -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK)
+                    live >= 0 -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = live)
+                    else -> null
+                }
+                if (placed) {
+                    use?.let { board.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, it) }
+                    close()
+                } else libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+            }, failed = libraryVm::notice)
+        }
         ScaledDialog(
             onDismissRequest = close,
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
@@ -760,6 +784,7 @@ fun AppRoot() {
                             live >= 0 -> libProject.live.at(live)?.name
                             else -> com.pocketstudio.app.rhythm.padName(libProject, lane)
                         },
+                        pieces = libraryPieces,
                     ),
                     com.pocketstudio.app.library.LibraryActions(
                         close = close,
@@ -5618,12 +5643,24 @@ private fun LivePadSoundPick(
         libraryVm.refreshMine()
     }
     var kind by rememberSaveable { mutableStateOf("stab") }
+    // X2: with pieces on the shelf, the chooser opens on « Mes bouts » (sounds to hear at once); a family chip leaves it.
+    var piecesFirst by rememberSaveable { mutableStateOf(true) }
     val styleId = com.pocketstudio.app.library.styleOfProject(project.name)
     val shelves = remember(kind, packsUi.installed, styleId) {
         com.pocketstudio.app.library.shelvesOf(com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId), packsUi.installed, styleId, party = true)
     }
     val mine = mySounds.filter { it.kind == kind }
     val now = project.live.at(pad)?.name
+    // Remix audit 1215, X2: the workshop's pieces first, straight onto this live pad.
+    val board = rhythmVm.stemBoard
+    val pieces = com.pocketstudio.app.remix.rememberPiecesFolder(board, "padlive_pick") { sel, piece ->
+        board.pieceSound(sel, ready = { pcm, bpm ->
+            if (rhythmVm.placeOnLivePad(pad, pcm, piece.name.ifBlank { tr("Bout") }, bpm, false)) {
+                board.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad))
+                close()
+            } else libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+        }, failed = libraryVm::notice)
+    }
     val current = remember(kind, packsUi.installed, styleId, mine, now) {
         now?.let { n ->
             (com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options } +
@@ -5653,7 +5690,7 @@ private fun LivePadSoundPick(
                         val look = com.pocketstudio.app.sounds.SoundLooks.of(k)
                         com.pocketstudio.ui.FamilyChip(
                             tr(com.pocketstudio.model.SoundPacks.KIND_LABELS.getValue(k)), look.icon, look.color, selected = kind == k,
-                            onClick = { kind = k }, modifier = Modifier.testTag("padlive_pick_kind_$k"),
+                            onClick = { kind = k; piecesFirst = false }, modifier = Modifier.testTag("padlive_pick_kind_$k"),
                         )
                     }
                 }
@@ -5662,9 +5699,11 @@ private fun LivePadSoundPick(
                         shelves, kind, recents = recents, favorites = favorites, playing = previewing, tag = "padlive_pick",
                         chosen = current, chosenNote = tr("✓ Sur le pad maintenant"),
                         // Sounds to hear at once, not a list of folders' names.
-                        start = com.pocketstudio.app.library.liveStartFolder(shelves), stateKey = "padlive_pick_$kind", live = true,
+                        start = if (piecesFirst && pieces != null) com.pocketstudio.app.library.PIECES else com.pocketstudio.app.library.liveStartFolder(shelves),
+                        stateKey = "padlive_pick_$kind", live = true,
                         use = tr("Poser"),
                         mine = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) },
+                        pieces = pieces,
                     ),
                     com.pocketstudio.app.library.ShelfBrowserActions(
                         preview = { libraryVm.preview(it.ref) },

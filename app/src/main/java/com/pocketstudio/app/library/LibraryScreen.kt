@@ -201,6 +201,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             searchMore = { q -> PackOffers(q, ui, actions) },
                             searchAsked = searchAsked,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
+                            pieces = ui.pieces,
                         ),
                         ShelfBrowserActions(
                             preview = { actions.preview(it.ref) },

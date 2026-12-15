@@ -236,7 +236,7 @@ private fun WorkshopFilter.label(): String = when (this) {
 
 /** W9: where a piece serves, in a word: « Pad 5 », the song's part (« Morceau » without one), « Live ». */
 @Composable
-private fun PieceUse.label(): String = when (kind) {
+internal fun PieceUse.label(): String = when (kind) {
     PieceUse.PAD -> tr("Pad %d", pad + 1)
     PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
     else -> tr("Live")

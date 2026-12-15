@@ -395,6 +395,39 @@ class StemBoardRouter(
 
     override fun cutShelf(): CutShelfStore? = host.cutShelf()
 
+    /**
+     * X2: a shelf piece's sound for a sound chooser (pads, Live, song) — cut at the song's fitted tempo
+     * like a pad drop. [ready] gets the sound and its tempo, [failed] what to say; the board's own
+     * state is left alone (the chooser shows its own notice).
+     */
+    fun pieceSound(sel: StemSelection, ready: (Pcm, Double) -> Unit, failed: (String) -> Unit) {
+        scope.launch {
+            val said = try {
+                var bpm = 0.0
+                val pcm = host.withSong(sel.setId) { src ->
+                    bpm = src.fittedBpm
+                    cutOf(src, sel, true)
+                }
+                when {
+                    pcm == null -> gone()
+                    StemRouting.isSilent(pcm) -> tr("Ce morceau de la piste est muet : rien n'a été posé.")
+                    else -> {
+                        ready(pcm, bpm)
+                        null
+                    }
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: OutOfMemoryError) {
+                tr("Pas assez de mémoire pour ce son : essaie plus court.")
+            } catch (e: Exception) {
+                com.pocketstudio.app.report.AppLog.add("Tableau des pistes : échec (${e.message})")
+                tr("Ça n'a pas marché : %s", e.message ?: e.javaClass.simpleName)
+            }
+            if (said != null) failed(said)
+        }
+    }
+
     override suspend fun autoCuts(setId: String, stem: Int, mode: com.pocketstudio.model.AutoCut, from: Long, to: Long): List<LongRange>? =
         try {
             host.withSong(setId) { src -> SongCutFinder.find(src, edits, stem, mode, from, to) }

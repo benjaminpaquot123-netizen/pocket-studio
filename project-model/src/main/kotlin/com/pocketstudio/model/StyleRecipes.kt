@@ -1259,7 +1259,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
             bassOctave = 2, leadPattern = "..5.5..6-..5.3--..5.5..6-..5.2--", arpRate = 24, leadOctave = 5,
             packSounds = mapOf(Part.Bass to "sel_pop:808", Part.Pad to "sel_pop:stab"),
             parts = setOf(Part.Bass, Part.Pad, Part.Lead),
-            tips = mapOf(Part.Bass to "Une basse ronde calée sur la grosse caisse, sur la note principale de chaque accord.", Part.Pad to "Le piano joue les quatre accords en petits coups qui sautillent : il laisse de la place pour la voix.", Part.Lead to "Une petite mélodie simple qui arrive au refrain : chante-la par-dessus, ou remplace-la par ta voix."),
+            tips = mapOf(Part.Bass to "Une basse ronde qui répond à la grosse caisse, entre ses coups, sur la note principale de chaque accord.", Part.Pad to "Le piano joue les quatre accords en petits coups qui sautillent : il laisse de la place pour la voix.", Part.Lead to "Une petite mélodie simple qui arrive au refrain : chante-la par-dessus, ou remplace-la par ta voix."),
             leadOnKey = true,
             chordVoiceLead = true,
         ),

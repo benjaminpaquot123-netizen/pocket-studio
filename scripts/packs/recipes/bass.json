@@ -1514,7 +1514,7 @@
   "default_mood": "happy",
   "lead_tip": "Une petite mélodie simple qui arrive au refrain : chante-la par-dessus, ou remplace-la par ta voix.",
   "pad_tip": "Le piano joue les quatre accords en petits coups qui sautillent : il laisse de la place pour la voix.",
-  "bass_tip": "Une basse ronde calée sur la grosse caisse, sur la note principale de chaque accord.",
+  "bass_tip": "Une basse ronde qui répond à la grosse caisse, entre ses coups, sur la note principale de chaque accord.",
   "fx": [
    {
     "on": "chords",

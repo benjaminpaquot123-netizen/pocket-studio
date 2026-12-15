@@ -21,4 +21,8 @@ Aucun.
 7. Test, robustesse. Il lit par réflexion les champs privés du ViewModel (`_transport`, `_live`, `_meters`, …) et des internes de Compose (`composition`, `original`, `parent` pour trouver le Recomposer ; `block` et `calculation` seulement pour le diagnostic, sous `runCatching`). Il s'appuie aussi sur l'API expérimentale `CompositionObserver`. Une montée de version de Compose peut le casser (erreur franche dans `recomposer()`, pas un faux vert). Le `println` du rapport et `Throwable().stackTrace` à chaque scope sont lents et bavards, mais restent dans le test.
 8. Test, couverture. Il compte les recompositions mais ne vérifie pas que le temps (`song_clock`) et la partie allumée suivent toujours la lecture avec le nouveau mécanisme. Cette preuve repose sur les tests existants (BenchSongClockTest et voisins), à garder dans la CI du paquet. `sounds()` appelle `h.appViewModelsOfThisTest()` sans explication, contrairement aux autres cas.
 
-Bilan : 0 bloquant, 0 grave, 8 mineur.
+Bilan : 0 bloquant, 0 grave, 8 mineur (relecture faite sur 4233321c ; 0269c2be n'ajoute au rapport que les lignes « chemin: »).
+
+relu : 0269c2be
+
+Verdict : 0 bloquant, 0 grave

@@ -85,6 +85,13 @@ def problems(root):
     group = str(ci.get("concurrency", {}).get("group", ""))
     if "inputs.etendue" not in group:
         bad.append("FR-5: the concurrency group does not tell a « tests » run from a full one")
+    # FR-6: no step switches the in-job test retry on. With retries on, Gradle 9.8.1 + test-retry 1.6.6 write a test
+    # skipped by an assumption as a bare <skipped/> (its reason is lost), and « shards.py check » then reads thousands
+    # of new @Ignore (CI 1159: 152 classes refused, 0 red test). Back only with a proof that the reason survives
+    # (recipe: docs/audits/ultra/tour-9-file-rapide-rapport.md); a red job is rerun once by scripts/bench/entree-paquet.sh.
+    for name, job in jobs.items():
+        if any("-Ptest.retry" in str(s.get("run", "")) for s in job.get("steps", [])):
+            bad.append(f"FR-6: the job « {name} » runs its tests with -Ptest.retry (assumed skips lose their reason: the @Ignore count goes blind)")
     return bad, warn
 
 

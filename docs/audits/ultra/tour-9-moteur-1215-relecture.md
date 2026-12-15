@@ -1,5 +1,5 @@
 # Relecture tour-9 moteur-1215
-Relu : f073d91f
+Relu : d61c9426
 Périmètre : diff 0fdbdf9c3..5d33865a (AudioHost.h/.cpp, JniBridge.cpp, moteur_v21_output.cpp, rapport). moteur_v21_output compilé seul (g++ -Wall -Wextra -Werror -O2) : « all passed », test M3 compris.
 
 Ce qui tient :
@@ -8,7 +8,7 @@ Ce qui tient :
 - Callback audio : rien d'ajouté. Le champ s'écrit à l'ouverture (AudioHost.cpp:113/120) et se lit dans info() en atomique relaxed (AudioHost.cpp:592). Ni verrou, ni allocation, ni log, ni JNI.
 - JNI : taille du tableau par sizeof(values), index 18 cohérent (JniBridge.cpp:1101).
 - Kotlin : StreamInfo.fromArray (NativeEngine.kt:1329-1348) lit 0 à 17, getOrElse au-delà de 13 : le tableau plus long ne casse rien.
-- f073d91f (docs seuls) : le test cité existe (BugReportTextTest.kt:56, saysEverythingInFrench) et vérifie la ligne du flux du rapport de bug ; le rapport dit toujours vrai.
+- f073d91f et d61c9426 (docs seuls ; d61c9426 raccourcit le nom de classe de la ligne « chemin: ») : le test cité existe (BugReportTextTest.kt:56, saysEverythingInFrench) et vérifie la ligne du flux du rapport de bug ; le rapport dit toujours vrai.
 
 Remarques :
 - mineur, rapport : BugReportTextTest construit StreamInfo directement (BugReportTextTest.kt:45), sans fromArray : il garde le texte de la ligne, pas la lecture du tableau.

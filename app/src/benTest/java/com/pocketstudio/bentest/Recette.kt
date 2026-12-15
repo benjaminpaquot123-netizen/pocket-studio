@@ -1,12 +1,16 @@
 package com.pocketstudio.bentest
 
+import com.pocketstudio.app.AppInfo
 import java.io.File
 import java.io.FileOutputStream
 
-/** BenStudio Test's number: the title and the changelog's first line both read it (lot C « BenStudio Test final »). */
+/**
+ * BenStudio Test's version (robot R1, D1/D26): one source only, the build's versionName ([AppInfo.versionName]); the
+ * home's title, the report's « Version » line and the logbooks all read it. No number is ever typed by hand.
+ */
 object BenTestVersion {
-    const val NUMERO = 26
-    const val TITRE = "BenStudio Test v$NUMERO"
+    val NOM: String get() = AppInfo.versionName
+    val TITRE: String get() = "BenStudio Test $NOM"
 }
 
 /**
@@ -42,7 +46,8 @@ object Recette {
         }
     }
 
-    data class Note(val reponse: Reponse, val texte: String = "")
+    /** [version] and [atMs]: when the answer was given (null: an answer kept from before robot R1, version unknown). */
+    data class Note(val reponse: Reponse, val texte: String = "", val version: String? = null, val atMs: Long? = null)
 
     /** The parts, in order: never more than [PARTIE] each. */
     fun parties(controles: List<Controle> = RecetteReprise.CONTROLES): List<List<Controle>> = controles.chunked(PARTIE)
@@ -61,7 +66,7 @@ object Recette {
     }
 
     /** The answers on the phone's disk: one line per answer, the last one for an id wins. */
-    class Carnet(val file: File) {
+    class Carnet(val file: File, private val version: String = "", private val clock: () -> Long = System::currentTimeMillis) {
         private companion object {
             /** A line that takes an answer back. */
             const val EFFACE = "efface"
@@ -70,7 +75,9 @@ object Recette {
         @Synchronized
         fun noter(id: String, reponse: Reponse, texte: String = "") {
             file.parentFile?.mkdirs()
-            val line = listOf(id, reponse.code, texte).joinToString("\t") { it.replace('\t', ' ').replace('\n', ' ') } + "\n"
+            // No version known (an old caller): the three columns of before, no date.
+            val cols = if (version.isEmpty()) listOf(id, reponse.code, texte) else listOf(id, reponse.code, texte, version, clock().toString())
+            val line = cols.joinToString("\t") { it.replace('\t', ' ').replace('\n', ' ') } + "\n"
             FileOutputStream(file, true).use { out ->
                 out.write(line.toByteArray(Charsets.UTF_8))
                 runCatching { out.fd.sync() }
@@ -98,20 +105,28 @@ object Recette {
                     return@forEach
                 }
                 val r = parts.getOrNull(1)?.let(Reponse::de) ?: return@forEach
-                out[parts[0]] = Note(r, parts.getOrElse(2) { "" })
+                out[parts[0]] = Note(r, parts.getOrElse(2) { "" }, parts.getOrNull(3)?.takeIf { it.isNotEmpty() }, parts.getOrNull(4)?.toLongOrNull())
             }
             return out
         }
     }
 
+    /** « version 0.4.123, 2026-12-13 14:05 » (« version ? » when the answer does not say it). */
+    fun quand(version: String?, atMs: Long?): String =
+        "version ${version ?: "?"}" + (atMs?.let { ", " + java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.ROOT).format(java.util.Date(it)) } ?: "")
+
     /**
      * The report's part (recette.md): every part begun, even unfinished, in one text; the parts not begun are
-     * counted on one line. Null when nothing was answered yet.
+     * counted on one line. Null when nothing was answered yet. With [version] (robot R1, D22): only the answers given
+     * under it count; the others are listed under « Passages d'avant, pas rejoués », each with its version and date.
      */
-    fun rapport(notes: Map<String, Note>, controles: List<Controle> = RecetteReprise.CONTROLES): String? {
+    fun rapport(allNotes: Map<String, Note>, controles: List<Controle> = RecetteReprise.CONTROLES, version: String? = null): String? {
+        val notes = if (version == null) allNotes else allNotes.filterValues { it.version == version }
+        val avant = if (version == null) emptyMap() else allNotes.filterValues { it.version != version }
         val parties = parties(controles)
-        if (parties.none { faits(it, notes) > 0 }) return null
+        if (parties.none { faits(it, notes) > 0 } && avant.values.none { it.reponse == Reponse.NON }) return null
         val sb = StringBuilder("# Recette de la reprise totale\n\n")
+        if (version != null) sb.append("Version : ").append(version).append(" (seules ses réponses comptent).\n\n")
         val tous = controles.mapNotNull { notes[it.id] }
         sb.append("${tous.count { it.reponse == Reponse.OUI }} ✅, ${tous.count { it.reponse == Reponse.NON }} ❌, ")
             .append("${tous.count { it.reponse == Reponse.PASSE }} passés, ${controles.size - tous.size} pas encore faits, sur ${controles.size}.\n")
@@ -129,10 +144,22 @@ object Recette {
                 if (c.enAttente) sb.append(", en attente")
                 sb.append(") : ").append(c.geste).append(" → ").append(c.attendu)
                 if (!n?.texte.isNullOrBlank()) sb.append(" · note : ").append(n!!.texte)
+                if (n?.reponse == Reponse.NON) sb.append(" · ").append(quand(n.version, n.atMs))
                 sb.append('\n')
             }
         }
         if (nonFaites.isNotEmpty()) sb.append("\nParties pas commencées : ").append(nonFaites.joinToString(", ")).append(".\n")
+        val parId = controles.associateBy { it.id }
+        val anciennes = avant.filter { it.key !in notes && it.value.reponse == Reponse.NON }
+        if (anciennes.isNotEmpty()) {
+            sb.append("\n## Passages d'avant, pas rejoués\n\n")
+            anciennes.forEach { (id, n) ->
+                sb.append("- ").append(n.reponse.mot).append(" · ").append(id)
+                parId[id]?.let { c -> sb.append(" : ").append(c.geste) }
+                if (n.texte.isNotBlank()) sb.append(" · note : ").append(n.texte)
+                sb.append(" · ").append(quand(n.version, n.atMs)).append('\n')
+            }
+        }
         return sb.toString()
     }
 }

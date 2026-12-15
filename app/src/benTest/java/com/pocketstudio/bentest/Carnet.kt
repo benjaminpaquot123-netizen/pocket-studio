@@ -19,7 +19,7 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
     fun add(kind: String, step: String, text: String = "") {
         if (kind == FEU) Feux.garde(text)?.let { return add(kind, step, it) }
         file.parentFile?.mkdirs()
-        val named = if (step.isEmpty() && kind != PARTIE && kind != FINI) etape ?: step else step
+        val named = if (step.isEmpty() && kind != PARTIE && kind != FINI && kind != PASSAGE) etape ?: step else step
         val line = listOf(clock().toString(), kind, named, text).joinToString("\t") { escape(it) } + "\n"
         FileOutputStream(file, true).use { out ->
             out.write(line.toByteArray(Charsets.UTF_8))
@@ -28,8 +28,28 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
         }
     }
 
+    /** Robot R1 (D2, D22): the lines of the run of now only, from its [PASSAGE] mark (all of them in a logbook with no mark). */
     @Synchronized
-    fun lines(): List<Ligne> = if (!file.isFile) emptyList() else lire(file.readText(Charsets.UTF_8))
+    fun lines(): List<Ligne> = duPassage(toutes())
+
+    /** Every line of the file, the runs before the last one too. */
+    @Synchronized
+    fun toutes(): List<Ligne> = if (!file.isFile) emptyList() else lire(file.readText(Charsets.UTF_8))
+
+    /** A new run begins (a button of the menu, never a pick-up after a close): played under [version]. */
+    fun nouveauPassage(version: String) = add(PASSAGE, "", version)
+
+    /** The logbook kept aside when the app was updated ([ouvrir]). */
+    val avantFile: File get() = File(file.parentFile, AVANT)
+
+    /** What was played before the run of now: the logbook of the version before, then this file's earlier runs. */
+    @Synchronized
+    fun anciennes(): List<Ligne> {
+        val kept = if (avantFile.isFile) lire(avantFile.readText(Charsets.UTF_8)) else emptyList()
+        val all = toutes()
+        val mark = all.indexOfLast { it.kind == PASSAGE }
+        return kept + if (mark > 0) all.subList(0, mark) else emptyList()
+    }
 
     @Synchronized
     fun clear() {
@@ -59,6 +79,48 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
         /** A part of a long run (V3, parts of [Passage.partie] tests): « debut », then « fin k/n » when it is played. */
         const val PARTIE = "partie"
         const val PARTIE_DEBUT = "debut"
+
+        /** A run's beginning: its text is the version it is played with (robot R1). */
+        const val PASSAGE = "passage"
+
+        /** The logbook of the version before an update, kept apart (it goes in the report zip under this name too). */
+        const val AVANT = "carnet-avant.tsv"
+
+        /** The version the logbook was written with, next to it. */
+        const val VERSION = "carnet-version.txt"
+
+        /** The lines from the last [PASSAGE] mark (included), or all of them with no mark. */
+        fun duPassage(lines: List<Ligne>): List<Ligne> {
+            val mark = lines.indexOfLast { it.kind == PASSAGE }
+            return if (mark <= 0) lines else lines.subList(mark, lines.size)
+        }
+
+        /**
+         * The logbook [name] in [dir], opened by the app at [version] (robot R1, D2): one written by another version is
+         * moved, whole, to the end of [AVANT] and the new version starts with an empty logbook.
+         */
+        fun ouvrir(dir: File, version: String, name: String = "carnet.tsv", clock: () -> Long = System::currentTimeMillis): Carnet {
+            val c = Carnet(File(dir, name), clock)
+            synchronized(Carnet::class.java) {
+                runCatching {
+                    val vFile = File(dir, VERSION)
+                    val before = if (vFile.isFile) vFile.readText(Charsets.UTF_8).trim() else ""
+                    if (before == version) return@runCatching
+                    if (c.file.isFile && c.file.length() > 0) {
+                        val text = c.file.readText(Charsets.UTF_8)
+                        // A logbook with no mark says which version wrote it (« ? » when nothing says it).
+                        val head = if (lire(text).firstOrNull()?.kind == PASSAGE) "" else
+                            listOf((lire(text).firstOrNull()?.atMs ?: 0L).toString(), PASSAGE, "", before.ifEmpty { "?" }).joinToString("\t") { escape(it) } + "\n"
+                        // Appended: two updates before a report keep both logbooks (each opens with its mark).
+                        c.avantFile.appendText(head + text, Charsets.UTF_8)
+                        c.file.delete()
+                    }
+                    dir.mkdirs()
+                    vFile.writeText(version, Charsets.UTF_8)
+                }
+            }
+            return c
+        }
 
         /** A logbook's text read back (a report zip's carnet.tsv too). */
         fun lire(text: String): List<Ligne> = text.lines().mapNotNull { raw ->

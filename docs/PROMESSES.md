@@ -112,3 +112,5 @@
 - [ ] 2026-12-13 : à la réparation du robot, un seul numéro de version dans le code, affiché sur la page d'accueil de BenStudio Test (D26 du plan robot, lot R1). État : en attente de la reprise.
 - [x] 2026-12-14 : la vraie BenStudio (pas la Test) en APK release, dernière intégration avec tous les correctifs, compilée en local sans GitHub, clé locale (choix 1C : désinstaller l'ancienne d'abord), envoyée par fichier. État : tenu, 0.22.364 depuis 3b076edab.
 - [ ] 2026-12-14 BenStudio Test compilée et envoyée dès que les 3 paquets (reglage2+robot-r1 ; bancrejeux+robot-r2+robot-r4a ; ec17-s17+cymbale) sont entrés et que la CI de l'intégration est verte. Go donné d'avance par Benjamin (« Le go je te le donne en avance »).
+- [x] 2026-12-15 règle Petit Poucet gravée pour chaque audit. État : tenu, CLAUDE.md et GABARIT-FICHES-V3.md (eq/regle-sieges-v2).
+- [x] 2026-12-15 10 discussions permises si elles ne se marchent pas dessus. État : tenu, CLAUDE.md « Chef d'orchestre » (eq/regle-sieges-v2).

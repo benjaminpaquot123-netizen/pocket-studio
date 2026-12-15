@@ -68,6 +68,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.PieceUse
+import com.pocketstudio.model.ShelfEdit
 import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.model.ShelfPiece
 import com.pocketstudio.model.ShelfSong
@@ -150,7 +151,8 @@ fun WorkshopScreen(
     val drag = remember { WorkshopDrag() }
     // X4: the piece whose sheet is open (its « ⋯ » corner), and the name of the one just deleted (« Annuler » for a while).
     var sheet by rememberSaveable { mutableStateOf<String?>(null) }
-    var removed by remember { mutableStateOf<String?>(null) }
+    // R3: with the shelf's act it made, so « Annuler » never takes back another piece's act done since.
+    var removed by remember { mutableStateOf<Pair<String, ShelfEdit?>?>(null) }
     LaunchedEffect(removed) { if (removed != null) { delay(WORKSHOP_BANNER_MS); removed = null } }
     fun heard(id: String, p: ShelfPiece): Boolean =
         work.playing?.let { it.setId == id && it.stem == p.stem && it.startFrame == p.start && it.endFrame == p.end } == true
@@ -206,8 +208,8 @@ fun WorkshopScreen(
                 }
             }
             WorkshopHealth(health)
-            removed?.let { name ->
-                WorkshopRemoved(name) { store?.undo(); removed = null }
+            removed?.takeIf { (_, edit) -> edit != null && store?.lastEdit === edit }?.let { (name, edit) ->
+                WorkshopRemoved(name) { if (edit != null) store?.undo(edit); removed = null }
             }
             if (total == 0) {
                 WorkshopEmpty(onCut)
@@ -235,7 +237,7 @@ fun WorkshopScreen(
             val (id, p) = open
             PieceSheet(
                 store, id, p, heard(id, p), onHear = { hear(id, p) },
-                onRemoved = { gone -> removed = gone.name; sheet = null },
+                onRemoved = { gone -> removed = gone.name to store.lastEdit; sheet = null },
                 onClose = { sheet = null },
                 onRetouch = onRetouch?.takeIf { sets.any { it.id == id } }?.let { retouch ->
                     {

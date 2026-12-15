@@ -137,6 +137,13 @@ class CutShelfStore internal constructor(
     @Synchronized
     fun undo(): Boolean = history.undo(state.value)?.also(::put) != null
 
+    /** Remix code 1215, R3: the act [undo] would take back, as an identity (null: none). */
+    val lastEdit: ShelfEdit? @Synchronized get() = history.last
+
+    /** R3: [edit] taken back only while it is still the last act (false: something else came since, nothing done). */
+    @Synchronized
+    fun undo(edit: ShelfEdit): Boolean = history.last === edit && undo()
+
     @Synchronized
     fun redo(): Boolean = history.redo(state.value)?.also(::put) != null
 

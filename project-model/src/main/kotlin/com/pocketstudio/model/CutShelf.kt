@@ -466,6 +466,9 @@ class ShelfHistory(private val max: Int = 20) {
     val canUndo: Boolean get() = done.isNotEmpty()
     val canRedo: Boolean get() = undone.isNotEmpty()
 
+    /** Remix code 1215, R3: the act [undo] would take back (null: none), so a caller can tell « still mine ». */
+    val last: ShelfEdit? get() = done.lastOrNull()
+
     fun push(edit: ShelfEdit) {
         done.addLast(edit)
         while (done.size > max.coerceAtLeast(1)) done.removeFirst()

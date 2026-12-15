@@ -50,6 +50,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -68,6 +70,7 @@ import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -85,7 +88,11 @@ import com.pocketstudio.ui.LocalFolding
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
+import com.pocketstudio.ui.ScrollHintBox
+import com.pocketstudio.ui.ScrollHintState
 import com.pocketstudio.ui.pillColors
+import com.pocketstudio.ui.rememberScrollHint
+import com.pocketstudio.ui.scrollHintItem
 import kotlinx.coroutines.Dispatchers
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.max
@@ -193,18 +200,32 @@ fun StemBoard(
                         board(Modifier.weight(1f))
                     }
                     Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                        BoardActionsBar(ui, state, actions, work)
+                        BoardActionsBar(ui, state, actions, work, null)
                     }
                 }
             } else {
-                // F53-B, SONS-06: a chosen stretch fills the bar with actions; they scroll under the board
-                // instead of squeezing the four curves under a readable height.
-                val actionsMax = (maxHeight - BOARD_MIN_HEIGHT - 64.dp).coerceAtLeast(96.dp)
+                // F53-B, SONS-06: a chosen stretch fills the bar with actions; they never squeeze the four curves
+                // under a readable height. Lot REMIX-RETOUCHES R1, R2 (retour 12-15): in Pro with the Guide open on a
+                // 640 dp phone, the board and its actions share one scrolling page: the board takes what the actions
+                // leave (never under BOARD_MIN_HEIGHT, so each name stays whole in its 48 dp track) and what is below
+                // says so (rule 17: a fade and « ↓ N autres »), no action cut in half over the Guide.
+                val hint = rememberScrollHint()
+                var actionsHeight by remember { mutableIntStateOf(0) }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     BoardHeader(ui, state, grid, onClose)
-                    board(Modifier.weight(1f))
-                    Column(Modifier.heightIn(max = actionsMax).verticalScroll(rememberScrollState())) {
-                        BoardActionsBar(ui, state, actions, work)
+                    ScrollHintBox(hint, Modifier.weight(1f).fillMaxWidth(), bottom = 0.dp) {
+                        BoxWithConstraints(Modifier.fillMaxSize()) {
+                            val room = maxHeight - with(LocalDensity.current) { actionsHeight.toDp() } - 8.dp
+                            Column(
+                                Modifier.fillMaxSize().verticalScroll(hint.scroll),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                board(Modifier.height(room.coerceAtLeast(BOARD_MIN_HEIGHT)))
+                                Box(Modifier.onSizeChanged { actionsHeight = it.height }) {
+                                    BoardActionsBar(ui, state, actions, work, hint)
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -601,7 +622,9 @@ private suspend fun AwaitPointerEventScope.transform(state: StemBoardView) {
 
 /** Under the board: what to do with the chosen stretch, or how to choose one. */
 @Composable
-private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>) {
+private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?) {
+    // Each action is one of the things « ↓ N autres » counts, under the board on a phone.
+    val item: @Composable (Modifier) -> Modifier = { m -> if (hint != null) m.scrollHintItem(hint) else m }
     val sel = state.selection(ui.setId)
     val playing by remember(work) { derivedStateOf { work.value.playing } }
     val busy by remember(work) { derivedStateOf { work.value.busy } }
@@ -622,7 +645,7 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
                 )
                 Button(
                     onClick = { if (listening) actions.stop() else actions.play(sel) },
-                    modifier = Modifier.testTag("board_play"),
+                    modifier = item(Modifier).testTag("board_play"),
                 ) {
                     Icon(if (listening) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null)
                     Text(" " + if (listening) tr("Arrêter") else tr("Écouter"))
@@ -638,33 +661,33 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
                     FilterChip(
                         selected = state.fade == fade, onClick = { state.fade = fade },
                         label = { Text(name) }, colors = pillColors(),
-                        modifier = Modifier.testTag("board_fade_${fade.name.lowercase()}"),
+                        modifier = item(Modifier).testTag("board_fade_${fade.name.lowercase()}"),
                     )
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 val padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = Modifier.testTag("board_to_pad")) { Text("→ Pad") }
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad")) { Text("→ Pad") }
                 // REV-196 (L23): « → Pad » takes the first free pad; this one lets the user choose it.
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad(ask = true)) }, contentPadding = padding, modifier = Modifier.testTag("board_to_pad_pick")) {
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad(ask = true)) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad_pick")) {
                     Text("→ " + tr("Choisir le pad"))
                 }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = Modifier.testTag("board_to_instrument")) {
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_instrument")) {
                     Text("→ " + tr("Instrument"))
                 }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Track()) }, contentPadding = padding, modifier = Modifier.testTag("board_to_track")) {
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Track()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_track")) {
                     Text("→ " + tr("Piste"))
                 }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Live) }, contentPadding = padding, modifier = Modifier.testTag("board_to_live")) { Text("→ Live") }
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Live) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_live")) { Text("→ Live") }
             }
             // Owner (2026-10-29): any piece of the song, kept for every project in « Ma bibliothèque ».
-            OutlinedButton(onClick = { actions.send(sel, StemDestination.Mine) }, modifier = Modifier.fillMaxWidth().testTag("board_to_library")) {
+            OutlinedButton(onClick = { actions.send(sel, StemDestination.Mine) }, modifier = item(Modifier.fillMaxWidth()).testTag("board_to_library")) {
                 Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
                 Text(" " + tr("Garder dans ma bibliothèque"))
             }
         }
         if (sel == null || sel.stem == VOCALS_STEM) {
-            OutlinedButton(onClick = { actions.chop(ui.setId, VOCALS_STEM, CHOP_MAX) }, modifier = Modifier.fillMaxWidth().testTag("board_chop")) {
+            OutlinedButton(onClick = { actions.chop(ui.setId, VOCALS_STEM, CHOP_MAX) }, modifier = item(Modifier.fillMaxWidth()).testTag("board_chop")) {
                 Icon(Icons.Filled.ContentCut, contentDescription = null)
                 Text(" " + tr("Découper la voix en phrases"))
             }

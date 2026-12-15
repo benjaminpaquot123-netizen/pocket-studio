@@ -192,7 +192,7 @@ object Robot {
      * are wiped: [dir] (but [GARDES]) and the report zips of [exports]. Before that, the ids they say green are added
      * to [VERTS_AVANT] (M2): each step's last result counts, from the oldest source to the newest. True when it wiped.
      */
-    internal fun nettoyerUneFois(dir: File, exports: File, numero: Int = BenTestVersion.NUMERO): Boolean {
+    internal fun nettoyerUneFois(dir: File, exports: File, numero: Int = BenTestVersion.NUMERO, ailleurs: List<File> = emptyList()): Boolean {
         val marque = File(dir, "nettoye-$numero.txt")
         if (marque.isFile) return false
         val rapports = exports.listFiles { f -> f.name.startsWith("rapport-benstudio-test-") && f.name.endsWith(".zip") }?.sortedBy { it.lastModified() }.orEmpty()

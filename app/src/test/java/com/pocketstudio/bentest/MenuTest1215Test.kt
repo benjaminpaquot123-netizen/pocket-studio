@@ -75,29 +75,37 @@ class MenuTest1215Test {
                 ligne(4, Carnet.DEBUT, "b") + ligne(5, Carnet.ECHEC, "b", "raté"),
         )
         // An older run where « b » was green: the last result counts, « b » is red now.
-        File(dir, Carnet.AVANT).writeText(ligne(0, Carnet.PASSAGE, "", "0.9.33") + ligne(0, Carnet.DEBUT, "b") + ligne(0, Carnet.REUSSI, "b") + ligne(0, Carnet.REUSSI, "c"))
-        File(dir, "derniere.tsv").writeText("d\t${Feu.VERT.mot}\ne\t${Feu.ROUGE.mot}\n")
+        File(dir, Carnet.AVANT).writeText(ligne(0, Carnet.PASSAGE, "", "0.9.33") + ligne(0, Carnet.DEBUT, "b") + ligne(0, Carnet.REUSSI, "b") + ligne(0, Carnet.REUSSI, "c") +
+            ligne(0, Carnet.REUSSI, "h"))
+        // « h », green in the old versions' logbook, red in the last « Tout tester » (newer): red, offered again.
+        File(dir, "derniere.tsv").writeText("d\t${Feu.VERT.mot}\ne\t${Feu.ROUGE.mot}\nh\t${Feu.ROUGE.mot}\n")
         File(dir, "captures").mkdirs(); File(dir, "captures/x.png").writeText("x")
         File(dir, "sons").mkdirs(); File(dir, "sons/y.wav").writeText("y")
-        listOf("passage.txt", "menu.txt", "paquet.txt", "retest.txt", "recette.tsv", "bulle.txt", Carnet.VERSION).forEach { File(dir, it).writeText("old") }
+        listOf("passage.txt", "menu.txt", "paquet.txt", "retest.txt", "recette.tsv", Carnet.VERSION).forEach { File(dir, it).writeText("old") }
         File(dir, "volume.txt").writeText("7")
+        // The feedback bubble's setting to give back after an interrupted run, kept like the volume.
+        File(dir, "bulle.txt").writeText("true")
+        // « Moteur seul »'s old lines, outside the robot's folder: they would head the next report.
+        val moteurSeul = File(tmp.newFolder("moteur-seul"), "rapport.tsv").apply { writeText("old") }
         val zip = File(exports, "rapport-benstudio-test-20261214-120000.zip")
         ZipOutputStream(zip.outputStream()).use { z ->
             z.putNextEntry(ZipEntry("carnet.tsv")); z.write((ligne(0, Carnet.DEBUT, "f") + ligne(0, Carnet.REUSSI, "f")).toByteArray()); z.closeEntry()
         }
         val autre = File(exports, "projet.zip").apply { writeText("keep") }
 
-        assertTrue("the first v35 start cleans", Robot.nettoyerUneFois(dir, exports, 35))
+        assertTrue("the first v35 start cleans", Robot.nettoyerUneFois(dir, exports, 35, listOf(moteurSeul)))
         assertEquals(setOf("a", "c", "d", "f"), Robot.vertsAvant(dir))
         assertFalse("old report gone", zip.exists())
         assertTrue("another export kept", autre.exists())
         assertTrue("the music volume to give back kept", File(dir, "volume.txt").isFile)
-        val restes = dir.listFiles()!!.map { it.name }.toSet() - setOf("volume.txt", Robot.VERTS_AVANT, "nettoye-35.txt")
+        assertEquals("the bubble's setting to give back kept", "true", File(dir, "bulle.txt").readText())
+        assertFalse("« Moteur seul »'s old report gone", moteurSeul.exists())
+        val restes = dir.listFiles()!!.map { it.name }.toSet() - setOf("volume.txt", "bulle.txt", Robot.VERTS_AVANT, "nettoye-35.txt")
         assertEquals("old results gone", emptySet<String>(), restes)
 
         // A result of v35 itself, then a second start: nothing is wiped any more.
         File(dir, "carnet.tsv").writeText(ligne(9, Carnet.DEBUT, "g"))
-        assertFalse("the second start does not clean", Robot.nettoyerUneFois(dir, exports, 35))
+        assertFalse("the second start does not clean", Robot.nettoyerUneFois(dir, exports, 35, listOf(moteurSeul)))
         assertTrue(File(dir, "carnet.tsv").isFile)
         assertEquals(setOf("a", "c", "d", "f"), Robot.vertsAvant(dir))
     }

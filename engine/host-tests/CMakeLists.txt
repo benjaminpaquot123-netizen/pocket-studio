@@ -93,6 +93,12 @@ if(NOT CMAKE_CXX_FLAGS MATCHES "-fsanitize=")
     target_compile_options(cost_count PRIVATE -Wall -Wextra -Werror -O2)
     target_link_options(cost_count PRIVATE -Wl,--wrap=_ZNSt6chrono3_V212steady_clock3nowEv)
     add_test(NAME cost_count COMMAND cost_count)
+    # Lot MOTEUR-CHARGE-2: every engine source counted, third-party DSP included, for the counted
+    # live player (engine/bench, ps_live_counted). Not built by default.
+    add_library(ps_core_full_counted OBJECT EXCLUDE_FROM_ALL ${CORE_SOURCES} ${DAISYSP_SOURCES} ${OPEN303_SOURCES}
+        ${LIBSAMPLERATE_SOURCES} ${PLAITS_SOURCES} ${FREEKICKS_SOURCES})
+    target_link_libraries(ps_core_full_counted PRIVATE ps_core)
+    target_compile_options(ps_core_full_counted PRIVATE -O3 -ffast-math -fno-finite-math-only -fsanitize-coverage=trace-pc)
     add_custom_command(TARGET cost_count POST_BUILD COMMAND cost_count VERBATIM)
     # Lot K4 (2026-12-09): engine_tests' timed checks judged on the counted clock (counted_clock.cpp).
     # The test file goes in a library linked after the counted objects, so that the counted copies of

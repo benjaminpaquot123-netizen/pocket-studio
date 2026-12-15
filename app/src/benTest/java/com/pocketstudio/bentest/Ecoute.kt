@@ -173,7 +173,7 @@ object Ecoute {
     )
 
     /** Lot sondes, S6: the probes' lines are only indicative (contract v27); they never turn a light red. */
-    const val INDICATIF_V27 = "indicatif v27"
+    const val INDICATIF_V27 = "indicatif (sondes)"
     private const val LOURD_MAX = 0.01f
 
     /** S4: the output stream as the robot read it. */

@@ -47,7 +47,7 @@ object Rapport {
             else -> if (faussee(lines, e.name)) Feu.GRIS else lumieres(lines, e.name).let { l ->
                 // R2-bis: a CPU-only orange the recipe kept (V26-03b) never hides a grey (unmeasured) end.
                 val gris = l.any { it.first == Feu.GRIS }
-                Feu.pire(l.filterNot { gris && it.first == Feu.ORANGE && (Feux.chargeSeule(it.second) || it.second.startsWith(Ecoute.INDICATIF_V27)) }.map { it.first })
+                Feu.pire(l.filterNot { gris && it.first == Feu.ORANGE && (Feux.chargeSeule(it.second) || (it.second.startsWith(Ecoute.INDICATIF_V27) || INDICATIF_ANCIEN.containsMatchIn(it.second))) }.map { it.first })
             }
         }
     }
@@ -215,7 +215,7 @@ object Rapport {
     /** [micro]: « Écoute au micro » (lights, its section). */
     /** [scenarios]: « Scénarios » (the verdict counts as resume.md does: a red light fails a scenario that ended). */
     /** [enBref]: the summary on top, for « Tout tester » alone (never with [micro] or [scenarios]). */
-    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false, scenarios: Boolean = false, enBref: Boolean = tout): String = buildString {
+    fun markdown(lines: List<Carnet.Ligne>, etapes: List<Etape>, about: List<Pair<String, String>>, tout: Boolean = false, retest: Int? = null, oreille: Boolean = false, micro: Boolean = false, scenarios: Boolean = false, enBref: Boolean = tout, avant: List<Carnet.Ligne> = emptyList()): String = buildString {
         appendLine(if (micro) "# BenStudio Test : écoute au micro" else if (oreille) "# BenStudio Test : questions à l'oreille" else if (tout) "# BenStudio Test : tout tester" else "# BenStudio Test : essai éclair")
         appendLine()
         // The summary speaks of « Tout tester » (what to play again): only on its report.
@@ -227,6 +227,8 @@ object Rapport {
         }
         if (retest != null) { appendLine("**${Retest.entete(retest)}**"); appendLine() }
         about.forEach { (k, v) -> appendLine("- $k : $v") }
+        // Robot R1 (D2): the run the verdict counts, its version and its beginning; a pick-up after a close is the same run.
+        lines.firstOrNull { it.kind == Carnet.PASSAGE }?.let { appendLine("- Passage : version ${it.text.ifEmpty { "?" }}, commencé le ${quand(it.atMs)} (seul ce passage compte dans le verdict)") }
         appendLine()
         appendLine("**Verdict : ${if (oreille) QuestionsOreille.verdict(lines) else if (scenarios) Scenarios.verdict(lines) else bilan(lines, etapes).verdict()}**")
         val feux = feux(lines, etapes)
@@ -256,6 +258,54 @@ object Rapport {
             appendLine()
             appendLine("## Notes")
             notes.forEach { appendLine("- ${it.step} : ${it.text}") }
+        }
+        val anciens = passagesDAvant(avant, lines, etapes)
+        if (anciens.isNotEmpty()) {
+            appendLine()
+            appendLine("## $AVANT_TITRE")
+            appendLine()
+            anciens.forEach { appendLine("- $it") }
+        }
+    }
+
+    /** Robot R1: the section of what earlier runs left red, crashed or not conclusive (never in the verdict of now). */
+    const val AVANT_TITRE = "Passages d'avant, pas rejoués"
+    /** The indicative tag as old logbooks wrote it (« indicatif » then a version), before robot R1. */
+    private val INDICATIF_ANCIEN = Regex("^indicatif v\\d+")
+    const val INTERROMPU = "commencé, jamais fini (l'appli s'est arrêtée, puis un nouveau passage ou une mise à jour est venu)"
+
+    private fun quand(atMs: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(Date(atMs))
+
+    /**
+     * Robot R1 (D2, D22): each step [avant] (the earlier runs) left failed, crashed or not conclusive and that the run of
+     * now ([lines]) did not end again, with its version (its run's [Carnet.PASSAGE] mark, « ? » without one) and date.
+     */
+    fun passagesDAvant(avant: List<Carnet.Ligne>, lines: List<Carnet.Ligne>, etapes: List<Etape>): List<String> {
+        if (avant.isEmpty()) return emptyList()
+        val rejouees = lines.filter { it.kind in ENDS }.map { it.step }.toSet()
+        val labels = etapes.associate { it.name to it.label }
+        return avant.filter { (it.kind in ENDS || it.kind == Carnet.DEBUT) && it.step.isNotEmpty() }.map { it.step }.distinct().filter { it !in rejouees }.mapNotNull { step ->
+            val i = avant.indexOfLast { it.step == step && it.kind in ENDS }
+            val debut = avant.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
+            if (debut > i) {
+                // Begun and never ended (the app died, then a new run or an update came before the pick-up).
+                val from = avant.subList(0, debut).indexOfLast { it.kind == Carnet.PASSAGE }
+                val version = if (from >= 0) avant[from].text.ifEmpty { "?" } else "?"
+                return@mapNotNull "⚪ non concluant · ${labels[step] ?: step} · version $version, ${quand(avant[debut].atMs)} : $INTERROMPU"
+            }
+            val end = avant[i]
+            // The step's own run: its lights read from its mark on.
+            val from = avant.subList(0, i).indexOfLast { it.kind == Carnet.PASSAGE }
+            val run = avant.subList(from.coerceAtLeast(0), avant.size)
+            val feu = feux(run, listOf(Etape(step, labels[step] ?: step, 0) { "" }))[step]
+            val mot = when {
+                end.kind == Carnet.PLANTAGE && feu != Feu.GRIS -> "💥 plantage"
+                feu == Feu.ROUGE -> "❌ ratée"
+                feu == Feu.GRIS -> "⚪ non concluant"
+                else -> return@mapNotNull null
+            }
+            val version = if (from >= 0) avant[from].text.ifEmpty { "?" } else "?"
+            "$mot · ${labels[step] ?: step} · version $version, ${quand(end.atMs)} : ${end.text.replace("\n", " ").take(200)}"
         }
     }
 

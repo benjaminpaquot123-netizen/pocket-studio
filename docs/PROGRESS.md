@@ -1,5 +1,7 @@
 # Avancement
 
+2026-12-15 19:50 : paquet 20 entré (lot-moteur-charge-2, robot-r1-v2, robot-r2-v2 ; CI 1164 verte sur f8902699f) ; reglage2-v2 renvoyé à son lot. Prochaine étape exacte : son-styles-1214-v2 (eq/tour-9-son-styles-1214-v2 624c623d7) par le portail, puis la file des paquets (`docs/audits/ultra/EN-COURS.md`).
+
 2026-12-15 17:50 : paquet t9-3d2 entré (cymbale-v2, banc-inst-7-v2, textes banc-s17 et audit-robot-fable ; CI 1154 verte sur 6c51a7235) ; remix-1214 renvoyé à son lot. Boost actif jusqu'au 2026-12-16 23:59. Prochaine étape exacte : paquet 20 (lot-moteur-charge-2) + reglage2-v2, robot-r1-v2, robot-r2-v2 par le portail, puis la file des paquets (`docs/audits/ultra/EN-COURS.md`), puis BenStudio Test compilée sur pré-vol vert sans attendre GitHub (Benjamin 2026-12-15).
 
 2026-12-15 : paquets bancrejeux (+ robot-r2, robot-r4a) et ec17-s17 entrés (intégration debdd395, CI 1150 verte). Boost actif jusqu'au 2026-12-16 23:59. Prochaine étape exacte : portails empilés 3d/3e/3f, puis BenStudio Test compilée sur pré-vol vert sans attendre GitHub (Benjamin 2026-12-15).

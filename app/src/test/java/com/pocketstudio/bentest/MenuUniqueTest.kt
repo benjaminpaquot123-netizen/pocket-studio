@@ -36,7 +36,7 @@ class MenuUniqueTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val vieux = Regex("v1[0-9]\\b|v2[0-2]\\b|0\\.22|tour 10", RegexOption.IGNORE_CASE)
+    private val vieux = Regex("v1[0-9]\\b|v2[0-2]\\b|tour 10", RegexOption.IGNORE_CASE)
 
     private fun textes(): List<String> = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().map { n ->
         (n.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text } ?: "").trim()

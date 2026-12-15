@@ -65,4 +65,17 @@ class StyleRecipesListenTest {
         val perc = s.lines.first { it.role == Role.Perc }.pattern
         assertTrue("dnb perc onsets per 2 bars: ${onsets(perc).size}", onsets(perc).size * 32 / perc.length <= 4)
     }
+
+    @Test
+    fun popBassTipSaysWhatPlays() {
+        // D1 moved the pop bass off the kick steps: its tip says so, in the guide and in every language.
+        val tip = style("pop").tips[Part.Bass].orEmpty()
+        assertTrue("pop bass tip still says the bass sits on the kick: $tip", "calée sur la grosse caisse" !in tip && "entre" in tip)
+        val guide = javaClass.classLoader!!.getResource("guides/pop.json")!!.readText()
+        assertTrue("guides/pop.json keeps the old bass tip", "calée sur la grosse caisse" !in guide && tip in guide)
+        for (lang in listOf("ar", "de", "en", "es", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "tr", "zh-CN")) {
+            val catalog = javaClass.classLoader!!.getResource("i18n/$lang/model.json")!!.readText()
+            assertTrue("i18n/$lang/model.json has no translation of the pop bass tip", "\"$tip\":" in catalog)
+        }
+    }
 }

@@ -1,5 +1,7 @@
 # En cours
 
+- boost: actif 2026-12-15 jusqu'à 2026-12-16 23:59 (raison : Benjamin veut sa BenStudio Test vite, « Si tes tests à toi fonctionnent, tu compiles toi-même et GitHub passe après » ; contrôle de siège tuto reporté à la grande vérification de fin ; retour arrière : retirer cette ligne)
+- 2026-12-15 : [x] paquet bancrejeux + robot-r2 + robot-r4a ENTRÉ ; [x] ec17-s17 (eq/tour-9-ec17s17, 1970d4b8) ENTRÉ : intégration debdd395, CI 1150 verte (run 49494349728). Ec17ThumbRowAfterSeparationTest et S17TutoRollBringsDottedTest ajoutés à scripts/bench/garde-classes.txt. Benjamin a validé les MP3 de SON-STYLES-1214 (« Je valide les mp3 »). Prochaine étape : portails empilés 3d/3e/3f, puis BenStudio Test (compilée sur pré-vol vert sans attendre GitHub).
 - 2026-12-14 19:06 : discussions ouvertes : PORTAIL-P1 session_014RxrDLExH7syEnKnsFX7NA (paquet reglage2+robot-r1, eq/paquet-t9-1) ; PORTAIL-P2 session_014RxrDKLS9rLWiQKpiwzxfD (paquet bancrejeux 89c5f10f3 + robot-r2 d5f8e5d7e + robot-r4a 547fdb50, eq/paquet-t9-2). Coûts : ROBOT-R1 8,20 $, BANC-REJEUX 18,15 $, VIDEO-HH-CYMBALE 2,51 $ (fini bc91d853). Lots suivants : paquet 3 = ec17-s17 (ae27b0f6) + cymbale (8b5aea7b) ; puis un lot banc pour réécrire l'oracle du rejeu t9-s17 (« Falta tocar 1 » en attend 2, il en reste 10 après l'amenée). Règle neuve : chef = délégation seulement (CLAUDE.md, « Chef d'orchestre »).
 - 2026-12-14 15:10 : REPRISE (Benjamin « Reprend complètement le travail » ; rappel de 02:05 supprimé). Paquet 1 : BANC-REJEUX (e74207aac, fusion locale) + REGLAGE-2 + R1 par le portail, lancé détaché ; paquet 2 ensuite : R2, R4a. Lots à ouvrir : correcteur t6-ec17/t9-s17, analyse de la vidéo de Benjamin (tuto techno, charleston/cymbale).
 - 2026-12-14 07:37 : REPRISE (Benjamin « Continue »). Ouvert BANC-REJEUX (session_014RxrDN5SbW4JYUP47K6Tbh, eq/banc-rejeux ; docs/audits/ultra/rejeux/<8 ids>/**, scripts/bench/rejeu-defauts.sh) : les 8 rejeux en échec au self-test du portail (t4-26, t6-ec17, t6-ga14, t6-ha19, t9-75, t9-d13-id, t9-d13-nl, t9-s17). Ensuite : portail réglage 2 (lancé détaché, plus de 2 h), puis paquet robot A.
@@ -382,11 +384,9 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-13 · paquet 9 : CI 1146 rouge (Sound benches (live listening, real projects, soak)) ; juge 166 (avant 166) ; captures 277 périmées
-  - tête : d7b2c275 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1146 : Sound benches (live listening, real projects, soak) : rouge
-  - CI 1146 : Publish APK : sauté
-  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
+- 2026-12-15 · paquet 10 : CI 1150 verte ; juge 386 (avant 387) ; captures 277 périmées
+  - tête : 3e370c4b · paquet suivant : fermé tant que ce n'est pas vert
+  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-15-tour-9-bancrejeux/selftest-chantier.txt)
   - captures 277 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).

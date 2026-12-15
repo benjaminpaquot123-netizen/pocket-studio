@@ -30,7 +30,7 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
@@ -209,7 +209,7 @@ internal fun shelfLook(family: String): Pair<ImageVector, Color> = when (family)
     "Bruitages" -> Icons.Filled.Vibration to Color(0xFFF06292)
     RECENTS -> Icons.Filled.History to Color(0xFF90A4AE)
     FAVORITES -> Icons.Filled.Star to Color(0xFFFFD54F)
-    MINE -> Icons.Filled.Person to Color(0xFF9575CD)
+    MINE -> Icons.Filled.Folder to Color(0xFF9575CD)
     PIECES -> Icons.Filled.ContentCut to Neon.Acid
     // A synth's family (Basses, Leads…): its own look, as on its tiles.
     in com.pocketstudio.model.SoundCategories.SYNTH, in com.pocketstudio.model.SoundCategories.PLAITS, in com.pocketstudio.model.SoundCategories.ACID ->

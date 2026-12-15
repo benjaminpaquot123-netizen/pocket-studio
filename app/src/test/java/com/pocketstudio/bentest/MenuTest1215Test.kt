@@ -59,7 +59,8 @@ class MenuTest1215Test {
         for (p in listOf(Robot.TOUT, Robot.ECLAIR, Robot.SCENARIOS)) {
             assertEquals(p, listOf("ouverture", "rouge_v34", "neuf_v35"), Robot.subset(all, p, null, verts).map { it.name })
         }
-        assertEquals(listOf("rouge_v34"), Robot.subset(all, Robot.TOUT, setOf("vert_v34", "rouge_v34"), verts).map { it.name })
+        // The opening stays first (Retest.choisir keeps its prerequisites); the green-before step is dropped.
+        assertEquals(listOf("ouverture", "rouge_v34"), Robot.subset(all, Robot.TOUT, setOf("vert_v34", "rouge_v34"), verts).map { it.name })
     }
 
     private fun ligne(at: Long, kind: String, step: String, text: String = "") = listOf(at.toString(), kind, step, text).joinToString("\t") + "\n"

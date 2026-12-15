@@ -7,8 +7,9 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Robot R1 (D1, D26): BenStudio Test has one version number only, the build's versionName (BuildConfig), read by the
- * home's title and by the report's « Version » line alike; no number typed by hand (« v26 », « v33 »…) in its code.
+ * Robot R1 (D1, D26): the report's « Version » line and the logbooks read the build's versionName (BuildConfig).
+ * Lot MENU-TEST-1215 (M4) replaces « the home's title reads versionName, no NUMERO constant »: the title says
+ * « BenStudio Test v35 » from BenTestVersion.NUMERO, the one number typed by hand, in BenTestVersion alone.
  */
 class VersionUniqueTest {
     private val app = File(".").canonicalFile.let { if (File(it, "src/benTest").isDirectory) it else File(it, "app") }
@@ -26,7 +27,8 @@ class VersionUniqueTest {
     @Test
     fun noVersionNumberTypedByHand() {
         val code = dir.walk().filter { it.isFile && it.extension == "kt" }.joinToString("\n") { it.readText() }
-        assertTrue("no NUMERO constant", !Regex("const val NUMERO\\b").containsMatchIn(code))
+        assertEquals("one NUMERO constant, in BenTestVersion", 1, Regex("const val NUMERO\\b").findAll(code).count())
+        assertTrue("it is BenTestVersion's", File(dir, "Recette.kt").readText().contains(Regex("object BenTestVersion \\{[^}]*const val NUMERO = \\d+")))
         val bad = literals().filter { (_, s) ->
             s.length < 300 && !identifiant(s) &&
                 (Regex("\\b[vV]\\d+\\b").containsMatchIn(s) || Regex("\\b\\d+\\.\\d+\\.\\d+\\b").containsMatchIn(s))
@@ -36,7 +38,7 @@ class VersionUniqueTest {
 
     @Test
     fun titleAndReportReadTheBuildVersion() {
-        assertEquals("BenStudio Test ${BuildConfig.VERSION_NAME}", BenTestVersion.TITRE)
+        assertEquals("BenStudio Test v${BenTestVersion.NUMERO}", BenTestVersion.TITRE)
         assertEquals(BuildConfig.VERSION_NAME, BenTestVersion.NOM)
         val recette = File(dir, "Recette.kt").readText()
         assertTrue("BenTestVersion reads AppInfo.versionName", recette.contains("val NOM: String get() = AppInfo.versionName"))

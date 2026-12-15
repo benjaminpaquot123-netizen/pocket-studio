@@ -39,6 +39,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,6 +52,10 @@ import kotlinx.coroutines.delay
 
 /** W8: how long the « where it went » banner stays before it leaves by itself. */
 internal const val WORKSHOP_BANNER_MS = 6_000L
+
+/** X1: lit while a lifted piece is over this drop target (the screen lights it; tests read it). */
+internal val DropHover = SemanticsPropertyKey<Boolean>("DropHover")
+internal var SemanticsPropertyReceiver.dropHover by DropHover
 
 /** The dock's open panel: the 16 live pads, or the song's parts. */
 private enum class DockPanel { Pads, Parts }

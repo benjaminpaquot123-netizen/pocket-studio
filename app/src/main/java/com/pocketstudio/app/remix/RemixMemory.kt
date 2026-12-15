@@ -48,4 +48,13 @@ object RemixMemory {
             else -> null
         }
     }
+
+    /** The service's check once the song's length is known: [availableBytes] free, [neededBytes] needed. */
+    fun notEnough(availableBytes: Long, neededBytes: Long): String = tr(
+        "Pas assez de mémoire libre (%.1f Go, il en faut %.1f). Ferme des applis ou prends un morceau plus court.",
+        availableBytes / 1e9, neededBytes / 1e9,
+    )
+
+    /** The model ran out of memory mid-way. */
+    fun outOfMemory(): String = tr("Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court.")
 }

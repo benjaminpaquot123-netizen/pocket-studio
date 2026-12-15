@@ -7800,7 +7800,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 // Tour 9, CYMBALE-RIDE D2: a course with a ride whose pack has none gets the assistant's shaped ride (the
                 // kit's cymbal a fifth up, short and softer), not the kit's long cymbal heard as a second open hat.
-                if (pads.isNotEmpty()) tutoShapedRide(sounds, voices)?.let { pads += it }
+                if (pads.isNotEmpty()) {
+                    try {
+                        tutoShapedRide(sounds, voices, pads.map { it.first }.toSet())?.let { pads += it }
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        AppLog.add("Tuto : ride du kit non rendue (${e.message})")
+                    }
+                }
                 if (pads.isEmpty()) {
                     done(false)
                     return@launch
@@ -7827,14 +7835,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * The Cymbal pad of the tutorial's kit when its course plays a ride and no pack sound came for it: the kit's
      * cymbal rendered and shaped as the assistant's songs have it ([com.pocketstudio.model.StarterWizard.kitShaped]), named as the tutorial
-     * names its pads. Null: the pack has its ride, the course has no ride line, or the pad is a studio voice.
+     * names its pads. Null: a pack ride was placed, the course has no ride line, or the pad is a studio voice.
      */
     private suspend fun tutoShapedRide(
         sounds: Map<Int, Triple<String, String, com.pocketstudio.model.PackSound>>,
         voices: Map<Int, PadVoice>,
+        placed: Set<Int>,
     ): Pair<Int, PadSample>? {
         val lane = com.pocketstudio.model.StarterWizard.Role.Ride.lane
-        if (lane in sounds || lane in voices) return null
+        if (lane in placed || lane in voices) return null
         val name = sounds.values.firstOrNull()?.second ?: return null
         val style = com.pocketstudio.model.StarterWizard.STYLES.firstOrNull { it.name == name } ?: return null
         val target = com.pocketstudio.model.tuto.TutoTarget.of(style.id) ?: return null

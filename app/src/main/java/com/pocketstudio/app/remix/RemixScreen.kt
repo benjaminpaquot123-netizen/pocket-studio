@@ -244,9 +244,12 @@ fun RemixScreen(
     cutAskHandled: () -> Unit = {},
 ) {
     // The stem board takes the whole page while it is open (« ← » or Back closes it).
-    var boardOpen by rememberSaveable { mutableStateOf(false) }
+    // Remix audit 1215, P7: a mode switch draws the whole studio again in the same frame (AppRoot's key(simple)), and
+    // the saved state comes back empty there; the board's own memory (as long as the remix) brings both back.
+    var boardOpen by rememberSaveable { mutableStateOf(CutVisits.boardOpen(actions.board)) }
     // Lot C (n° 24): « Découper la chanson », the same way (it replaces the board for cutting pieces).
-    var cutOpen by rememberSaveable { mutableStateOf(false) }
+    var cutOpen by rememberSaveable { mutableStateOf(CutVisits.cutOpen(actions.board)) }
+    androidx.compose.runtime.SideEffect { CutVisits.keepOpen(actions.board, boardOpen, cutOpen) }
     if (cutOpen && ui.board != null) {
         val board = ui.board
         CutWithStructure(structure) { CutScreen(board, actions.board, onClose = { cutOpen = false; actions.cutClosed() }) }
@@ -256,7 +259,10 @@ fun RemixScreen(
         val board = ui.board
         // Remix audit 1215, P6: the board's « Découper la chanson » opens the cut on the track looked at; the board
         // stays open under it, so the cut's « Retour » comes back to the board, not to the Remix page.
-        StemBoard(board, actions.board, onClose = { boardOpen = false }, onCut = { stem ->
+        // P7: the stretch chosen stays while the board is open (a mode switch, a visit to the cut and back).
+        val made = rememberStemBoardView(board)
+        val view = remember(made, actions.board) { CutVisits.boardView(actions.board, board.setId, made) }
+        StemBoard(board, actions.board, view = view, onClose = { CutVisits.dropBoardView(actions.board); boardOpen = false }, onCut = { stem ->
             if (stem >= 0) CutVisits.keep(actions.board, board.setId, CutVisits.last(actions.board, board.setId)?.first ?: com.pocketstudio.model.AutoCut.Selection, stem)
             cutOpen = true
         })

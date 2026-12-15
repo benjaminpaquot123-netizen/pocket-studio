@@ -684,12 +684,15 @@ object StemRouting {
 }
 
 /** These actions, [hook] first whenever a stretch is to be heard (the Remix's own listening stops: one preview player). */
-fun StemBoardActions.beforePlay(hook: () -> Unit): StemBoardActions {
-    val actions = this
-    return object : StemBoardActions by actions {
-        override fun play(sel: StemSelection) {
-            hook()
-            actions.play(sel)
-        }
+fun StemBoardActions.beforePlay(hook: () -> Unit): StemBoardActions = PlayFirst(this, hook)
+
+/**
+ * [beforePlay]'s wrapper. Remix audit 1215, P7: named so that what is kept per board ([CutVisits]) follows [base],
+ * the board itself, and not this wrapper, made again each time the studio is drawn again (a mode switch).
+ */
+internal class PlayFirst(val base: StemBoardActions, private val hook: () -> Unit) : StemBoardActions by base {
+    override fun play(sel: StemSelection) {
+        hook()
+        base.play(sel)
     }
 }

@@ -1,5 +1,7 @@
 # Avancement
 
+2026-12-15 : paquets bancrejeux (+ robot-r2, robot-r4a) et ec17-s17 entrés (intégration debdd395, CI 1150 verte). Boost actif jusqu'au 2026-12-16 23:59. Prochaine étape exacte : portails empilés 3d/3e/3f, puis BenStudio Test compilée sur pré-vol vert sans attendre GitHub (Benjamin 2026-12-15).
+
 REPRISE 2026-12-14 15 h 10 belge (Benjamin « Reprend complètement le travail »). Prochaine étape exacte : la ligne REPRISE du 2026-12-14 en tête de `docs/audits/ultra/EN-COURS.md`.
 
 PAUSE 2026-12-13 22 h 25 belge (Benjamin). Prochaine étape exacte : voir la ligne PAUSE du 2026-12-13 en tête de `docs/audits/ultra/EN-COURS.md` (réglage 2 à refaire entrer, puis paquet robot A = R1, R2, R4a).

@@ -25,10 +25,12 @@ jobs:
   outils:
     steps:
       - run: scripts/ci/controles-rapides.sh
+      - run: python3 -I scripts/bench/test_outil.py
   live:
     needs: quick
     steps:
       - run: ./scripts/live.sh
+      - run: python3 -I scripts/bench/test_banc.py
 """
 
 
@@ -44,12 +46,16 @@ class LightFiles(unittest.TestCase):
         self.put("scripts/live.sh", "# reads docs/COMMENTAIRE.md, says this comment\ncat docs/son/cible.md\nscripts/outil.py\n")
         self.put("scripts/outil.py", 'open("docs/plan/niveaux.md")  # not docs/APRES-DIESE.md\n')
         self.put("scripts/jamais-appele.sh", "cat docs/ORPHELIN.md\n")
+        self.put("scripts/bench/test_banc.py", 'open("docs/banc/attendu.md")\nimport mesure\n')
+        self.put("scripts/bench/mesure.py", 'open("docs/banc/seuils.md")\n')
+        self.put("scripts/bench/test_outil.py", 'open("docs/banc/outil.md")\n')
         self.put("app/src/test/java/LicencesTest.kt",
                  'val a = File("../THIRD_PARTY.md")\n// see docs/DECISIONS.md\nval b = File(root, "docs/lots")\n'
                  'val c = "docs/gabarits/${name}.md"\nval hint = "run scripts/jamais-appele.sh first"\n')
         for doc in ("docs/REGLES.md", "docs/COMMENTAIRE.md", "docs/son/cible.md", "docs/plan/niveaux.md", "docs/APRES-DIESE.md",
                     "docs/ORPHELIN.md", "THIRD_PARTY.md", "docs/DECISIONS.md", "docs/lots/L01.md", "docs/gabarits/fiche.md",
-                    "docs/EN-COURS.md", "README.md", "docs/copie/THIRD_PARTY.md", "docs/donnees.tsv", "app/NOTES.md"):
+                    "docs/EN-COURS.md", "README.md", "docs/copie/THIRD_PARTY.md", "docs/donnees.tsv", "app/NOTES.md",
+                    "docs/banc/attendu.md", "docs/banc/seuils.md", "docs/banc/outil.md"):
             self.put(doc, "texte\n")
         self.light = etendue.Light(self.root)
 
@@ -95,6 +101,14 @@ class LightFiles(unittest.TestCase):
     def test_what_only_the_every_scope_jobs_read_stays_light(self):
         self.assertTrue(self.light("docs/REGLES.md"), self.light.why("docs/REGLES.md"))
 
+    def test_a_test_script_a_heavy_job_runs_is_read_as_any_script(self):
+        """Review of the lot: the sound benches run bench test scripts themselves; what those read is heavy."""
+        self.assertIn("scripts/bench/test_banc.py", self.light.why("docs/banc/attendu.md") or "light")
+        self.assertIn("scripts/bench/mesure.py", self.light.why("docs/banc/seuils.md") or "light")
+
+    def test_a_test_script_only_the_every_scope_jobs_run_stays_out(self):
+        self.assertTrue(self.light("docs/banc/outil.md"), self.light.why("docs/banc/outil.md"))
+
     def test_a_script_named_in_a_sentence_is_not_a_call(self):
         self.assertTrue(self.light("docs/ORPHELIN.md"), self.light.why("docs/ORPHELIN.md"))
 
@@ -139,8 +153,12 @@ class TheRealCheckout(unittest.TestCase):
         self.assertRegex(workflow, r"(?m)^name: %s$" % etendue.WORKFLOW)
 
 
-def run(number, conclusion="success", status="completed", event="pull_request", name="CI"):
-    return {"id": number * 10, "run_number": number, "name": name, "status": status, "conclusion": conclusion, "event": event}
+def run(number, conclusion="success", status="completed", event="pull_request", name="CI", bases=(OLD,)):
+    """A pull request run lists the open pull requests of its branch, each with its base as it stands today."""
+    out = {"id": number * 10, "run_number": number, "name": name, "status": status, "conclusion": conclusion, "event": event}
+    if event == "pull_request":
+        out["pull_requests"] = [{"number": 60 + i, "base": {"ref": "main", "sha": b}} for i, b in enumerate(bases)]
+    return out
 
 
 def jobs(**states):
@@ -174,6 +192,8 @@ class Api:
         self.answers[f"repos/{REPO}/actions/runs?head_sha={sha}&per_page=100"] = {"workflow_runs": list(runs_)}
         for r in runs_:
             self.answers[f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100"] = jobs(**job_states)
+            for pr in r.get("pull_requests", []):  # unless a test says otherwise, the commit holds its base
+                self.answers.setdefault(f"repos/{REPO}/compare/{pr['base']['sha']}...{sha}", {"status": "ahead", "behind_by": 0, "files": []})
 
     def compare(self, base, head, *names, status="ahead", behind=0, **more):
         self.answers[f"repos/{REPO}/compare/{base}...{head}"] = {"status": status, "behind_by": behind, "files": files(*names), **more}
@@ -252,6 +272,43 @@ class Scope(unittest.TestCase):
         self.api.runs(A)
         self.api.runs(G, run(41), smoke="skipped")
         self.assertEqual(self.decide()[0], "complet")
+
+    def test_a_green_pull_request_run_of_a_commit_that_did_not_hold_its_base_proves_nothing(self):
+        """Review of the lot: such a run tested the merge of the commit into its base, another code than the commit's."""
+        self.api.compare(OLD, G, behind=3, status="diverged")
+        self.api.history(A, G)
+        self.api.runs(A)
+        self.api.runs(G, run(41))
+        self.api.compare(G, A, "docs/NOTE.md")
+        scope, reason = self.decide()
+        self.assertEqual(scope, "complet", reason)
+        self.assertIn("no green full CI", reason)
+
+    def test_a_green_pull_request_run_whose_pull_request_is_gone_proves_nothing(self):
+        self.api.history(A, G)
+        self.api.runs(A)
+        self.api.runs(G, run(41, bases=()))
+        self.api.compare(G, A, "docs/NOTE.md")
+        self.assertEqual(self.decide()[0], "complet")
+
+    def test_a_green_run_by_hand_needs_no_pull_request(self):
+        self.api.history(A, G)
+        self.api.runs(A)
+        self.api.runs(G, run(41, event="workflow_dispatch"))
+        self.api.compare(G, A, "docs/NOTE.md")
+        self.assertEqual(self.decide()[0], "apercu")
+
+    def test_github_that_answers_too_slowly_is_a_full_ci(self):
+        """Review of the lot: the quick job has five minutes; the decision gives up long before, on the wide side."""
+        if not hasattr(etendue, "budgeted"):
+            self.fail("etendue.budgeted is not there yet")
+        self.green_before("docs/NOTE.md")
+        clock = iter([0, 10, 20, 1000, 1001, 1002, 1003, 1004])
+        api = etendue.budgeted(self.api, 150, clock=lambda: next(clock))
+        scope, reason = etendue.decide("pull_request", pull_request(), api, light)
+        self.assertEqual(scope, "complet", reason)
+        self.assertIn("too slowly", reason)
+        self.assertEqual(len(self.api.asked), 2, self.api.asked)  # nothing more is asked once the time is spent
 
     def test_a_green_commit_that_is_not_an_ancestor_is_a_full_ci(self):
         self.green_before("docs/NOTE.md", status="diverged")
@@ -388,6 +445,13 @@ class Proof(unittest.TestCase):
         self.api.history(A, G)
         self.api.runs(A)
         self.api.runs(G)
+        code, text = self.proof()
+        self.assertEqual(code, 3, text)
+
+    def test_a_green_pull_request_run_that_tested_another_code_is_no_proof(self):
+        self.api.compare(OLD, A, behind=2, status="diverged")
+        self.api.history(A)
+        self.api.runs(A, run(50))
         code, text = self.proof()
         self.assertEqual(code, 3, text)
 

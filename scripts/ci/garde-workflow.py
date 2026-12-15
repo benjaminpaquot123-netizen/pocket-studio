@@ -58,6 +58,8 @@ def problems(root):
         bad.append("FR-1: the quick job does not compute the run's scope (scripts/ci/etendue.py decide)")
     elif not re.search(r"etendue\.py decide \|\| .*etendue=complet", quick_runs, re.S):
         bad.append("FR-1: a failure of etendue.py must fall back on « etendue=complet »")
+    if "|| 'complet'" not in str(quick.get("outputs", {}).get("etendue", "")):
+        bad.append("FR-1: a scope left empty must read « complet » (outputs: etendue: ${{ … || 'complet' }})")
     if quick.get("permissions", {}).get("actions") != "read":
         bad.append("FR-1: the quick job cannot read the past runs (permissions: actions: read)")
     # FR-2: every other job says in which scopes it runs, and runs in « complet ». A job without that line would

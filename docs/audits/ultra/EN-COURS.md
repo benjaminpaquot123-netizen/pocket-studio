@@ -382,11 +382,9 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-13 · paquet 9 : CI 1146 rouge (Sound benches (live listening, real projects, soak)) ; juge 166 (avant 166) ; captures 277 périmées
-  - tête : d7b2c275 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1146 : Sound benches (live listening, real projects, soak) : rouge
-  - CI 1146 : Publish APK : sauté
-  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-11-25-tour-9-robot-a3/selftest-chantier.txt)
+- 2026-12-15 · paquet 10 : CI 1150 verte ; juge 386 (avant 387) ; captures 277 périmées
+  - tête : 3e370c4b · paquet suivant : fermé tant que ce n'est pas vert
+  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-15-tour-9-bancrejeux/selftest-chantier.txt)
   - captures 277 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).

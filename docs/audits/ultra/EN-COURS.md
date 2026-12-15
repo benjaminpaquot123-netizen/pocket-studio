@@ -704,3 +704,4 @@
 - 2026-12-11 10:45 : paquet 15 archivé ; coûts TUTO-7 6,23 $, GUIDE-1 5,24 $, TEXTES-IT-PL-TR 5,15 $ (tous > 2 $, voir DECISIONS). Suivant : paquet 16 (ACCUEIL-ASSISTANT-1, ACID-REMIX-1, RESTES-1).
 - 2026-12-11 : FABLE-AUDIO-FULL, session_014RxrDKDF4i7hc7KDHr4r9i, eq/fable-audio-full, engine/src/main/cpp/android/**, rapport Moteur seul, docs/audits/ultra/AUDIO-FULL.md : en cours.
 - 2026-12-11 11:05 : paquet 16 rouge (CI 1135, 2 essais) : BenchTour4Test#theClearButtonKeepsTheFieldsFocus, cause ACCUEIL-ASSISTANT-1 90bc89cf4 (DIALOG-43) ; rendu au lot. Paquet 16b = ACID-REMIX-1 + RESTES-1 sans lui. BenchTour4Test ajoutée à garde-classes. FABLE-AUDIO-FULL fini 2f9064fe9 → BenStudio Test v31 (eq/bentest-v31) envoyée.
+- 2026-12-15 : lot futur « texte conseil basse pop » : bass.json, StyleRecipes.kt, i18n/*/model.json, guides/pop.json ; lié à son-styles-v2 (reporté), part après lui.

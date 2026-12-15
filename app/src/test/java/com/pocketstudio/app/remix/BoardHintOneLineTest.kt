@@ -11,6 +11,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.remix.BoardTestKit.lines
 import com.pocketstudio.ui.PocketStudioTheme
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +44,12 @@ class BoardHintOneLineTest {
             }
         }
         compose.waitForIdle()
-        val n = compose.onNodeWithText("Deux doigts", substring = true, useUnmergedTree = true).lines()
+        val node = compose.onNodeWithText("Deux doigts", substring = true, useUnmergedTree = true)
+        val n = node.lines()
         assertTrue("$scale: the gestures' hint takes $n lines", n <= most)
+        val out = mutableListOf<TextLayoutResult>()
+        node.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(out)
+        val r = out.single()
+        assertFalse("$scale: the gestures' hint is cut", r.hasVisualOverflow || r.isLineEllipsized(r.lineCount - 1))
     }
 }

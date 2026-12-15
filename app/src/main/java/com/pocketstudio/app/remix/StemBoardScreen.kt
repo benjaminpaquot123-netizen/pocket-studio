@@ -633,15 +633,15 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
     NeonCard(accent = if (sel != null) Neon.Cyan else Neon.Outline, modifier = Modifier.testTag("board_actions")) {
         if (sel == null) {
             // R8: one line while it fits at the smallest size (as HeldFx's title); two lines, words whole, past that.
-            val hint = tr("Glisse sur une courbe pour choisir. Deux doigts : zoom.")
+            val gestures = tr("Glisse sur une courbe pour choisir. Deux doigts : zoom.")
             val style = MaterialTheme.typography.bodyMedium
-            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
-                val oneLine = remember(hint, style, constraints.maxWidth) {
-                    measurer.measure(hint, style.copy(fontSize = 11.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val measurer = rememberTextMeasurer()
+                val oneLine = remember(gestures, style, constraints.maxWidth) {
+                    measurer.measure(gestures, style.copy(fontSize = 11.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
                 }
                 Text(
-                    hint, style = style, color = Neon.TextSecondary, maxLines = if (oneLine) 1 else 2, softWrap = !oneLine,
+                    gestures, style = style, color = Neon.TextSecondary, maxLines = if (oneLine) 1 else 2, softWrap = !oneLine,
                     autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, style.fontSize), overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("board_hint"),
                 )

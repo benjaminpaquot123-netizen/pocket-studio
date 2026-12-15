@@ -3,6 +3,8 @@ package com.pocketstudio.app.remix
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.model.CutPiece
+import com.pocketstudio.model.CutShelf
+import com.pocketstudio.model.CutShelfJson
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.model.StemCuts
 import com.pocketstudio.separation.Demucs
@@ -61,5 +63,36 @@ class StemsWithCutsNeverPurgedTest {
         (1..5).forEach { separated("other$it") }
         StemStore.prune(app)
         assertTrue(old.id !in StemStore.list(app).map { it.id })
+    }
+
+    /** The list of pieces as the phone finds it at the next start: [index] and [backup] written as given. */
+    private fun listOnDisk(index: String, backup: String) {
+        CutShelfStore.forget()
+        val dir = File(app.filesDir, "atelier").apply { mkdirs() }
+        File(dir, "index.json").writeText(index)
+        File(dir, "index.bak").writeText(backup)
+    }
+
+    @Test
+    fun anUnreadableListPurgesNothing() {
+        val all = (1..6).map { separated("song$it") }
+        listOnDisk(index = "{ broken", backup = "broken too")
+        StemStore.prune(app)
+        assertEquals(
+            "nobody knows any more which songs have pieces: every song keeps its stems",
+            all.map { it.id }.toSet(), StemStore.list(app).map { it.id }.toSet(),
+        )
+    }
+
+    @Test
+    fun aListBackFromItsBackupPurgesNothing() {
+        val all = (1..6).map { separated("song$it") }
+        // The backup is the list of before the last save: it may not know the song cut last.
+        listOnDisk(index = "{ broken", backup = CutShelfJson.encode(CutShelf()))
+        StemStore.prune(app)
+        assertEquals(
+            "the list came back one save late: every song keeps its stems",
+            all.map { it.id }.toSet(), StemStore.list(app).map { it.id }.toSet(),
+        )
     }
 }

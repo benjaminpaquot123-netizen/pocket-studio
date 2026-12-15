@@ -28,6 +28,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import sys
 import urllib.error
 import urllib.request
@@ -53,9 +54,14 @@ BINARY = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".flac", ".wav", ".mp3", ".o
           ".zip", ".jar", ".bin", ".ttf", ".otf", ".so", ".keystore", ".jks", ".pdf", ".ico", ".onnx", ".tflite")
 # The jobs of ci.yml that run in every scope: what they read needs no full CI, they run anyway.
 EVERY_SCOPE_JOBS = ("quick", "outils")
-# Scripts only those jobs run. A heavy job that called one of them would make it a root again (see script_closure).
+# Scripts of those jobs. One of them is a root of the heavy jobs only when a heavy job or a source writes its path and
+# the every-scope jobs do not run it themselves (the sound benches run bench test scripts the quick controls run too:
+# what those read is tested in every scope). A neighbour in a folder, or a path in another script, is not a call.
 EVERY_SCOPE_SCRIPTS = re.compile(r"^scripts/(ci/controles-rapides\.sh|ci/etendue\.py|ci/sante-file\.py|ci/garde-workflow\.py"
                                  r"|ci/garde-marbre\.py|ci/test_[^/]+|bench/test_[^/]+)$")
+
+# The scope is decided in the quick job (5 minutes at most, a 20 s wait per question): past this, « complet ».
+DECIDE_BUDGET_S = 150
 
 QUOTED = re.compile(r'"([^"\n]*)"|\'([^\'\n]*)\'')
 DOC_TOKEN = re.compile(r"[\w./*${}-]*(?:\.md\b|\bdocs\b(?:/[\w./*${}-]*)?)")
@@ -92,6 +98,33 @@ def heavy_jobs_text(workflow):
     head, *jobs = re.split(r"(?m)^  (?=[A-Za-z_][\w-]*:\s*$)", workflow)
     kept = [j for j in jobs if j.split(":", 1)[0] not in EVERY_SCOPE_JOBS]
     return without_comment_lines("\n".join(kept))
+
+
+def every_scope_jobs_text(workflow):
+    """The jobs of ci.yml that run in every scope, without their comments."""
+    head, *jobs = re.split(r"(?m)^  (?=[A-Za-z_][\w-]*:\s*$)", workflow)
+    return without_comment_lines("\n".join(j for j in jobs if j.split(":", 1)[0] in EVERY_SCOPE_JOBS))
+
+
+def run_in_every_scope(root, files, workflow):
+    """The scripts the every-scope jobs run: written out in those jobs, then in one another (comment lines apart)."""
+    known, found, todo = set(files), set(), []
+
+    def add(rel):
+        rel = rel.rstrip("./")
+        if rel in known and rel not in found:
+            found.add(rel)
+            todo.append(rel)
+
+    for token in SCRIPT_TOKEN.findall(every_scope_jobs_text(workflow)):
+        add(token)
+    while todo:
+        if todo[-1].lower().endswith(BINARY):
+            todo.pop()
+            continue
+        for token in SCRIPT_TOKEN.findall(without_comment_lines(read(root, todo.pop()))):
+            add(token)
+    return found
 
 
 def doc_tokens(text):
@@ -145,8 +178,10 @@ def sources(files):
             if (f.startswith(SOURCE_DIRS) or ROOT_BUILD_FILES.match(f)) and not f.lower().endswith(BINARY) and not f.endswith(".md")]
 
 
-def script_closure(root, files, jobs_text, literal_lines):
-    """Every script the heavy jobs can run: named by them, or alone in a string of a source, then by one another."""
+def script_closure(root, files, jobs_text, literal_lines, anyway=frozenset()):
+    """Every script the heavy jobs can run: named by them, or alone in a string of a source, then by one another.
+    « anyway »: the scripts the every-scope jobs run. A script of theirs enters only when a heavy job or a source writes
+    its path and it is not in « anyway » (then what it reads is not tested in every scope)."""
     known = set(files)
     by_dir = {}
     for f in files:
@@ -154,9 +189,11 @@ def script_closure(root, files, jobs_text, literal_lines):
             by_dir.setdefault(os.path.dirname(f), []).append(f)
     found, todo = set(), []
 
-    def add(rel):
+    def add(rel, written=True):
         rel = rel.rstrip("./")
-        if rel in known and rel not in found and not EVERY_SCOPE_SCRIPTS.match(rel) and not rel.lower().endswith(BINARY) and not rel.endswith(".md"):
+        if EVERY_SCOPE_SCRIPTS.match(rel) and (not written or rel in anyway):
+            return
+        if rel in known and rel not in found and not rel.lower().endswith(BINARY) and not rel.endswith(".md"):
             found.add(rel)
             todo.append(rel)
 
@@ -166,11 +203,11 @@ def script_closure(root, files, jobs_text, literal_lines):
         rel = todo.pop()
         text = without_comment_lines(read(root, rel))
         for token in SCRIPT_TOKEN.findall(text):
-            add(token)
+            add(token, written=False)
         for sibling in by_dir.get(os.path.dirname(rel), []):  # « "$here/other.sh" », « import other »
             base = os.path.basename(sibling)
             if sibling != rel and (base in text or (base.endswith(".py") and re.search(r"\b(import|from)\s+%s\b" % re.escape(base[:-3]), text))):
-                add(sibling)
+                add(sibling, written=False)
     return found
 
 
@@ -178,7 +215,8 @@ def designations(root, files=None):
     """{token: the first source that names it}, for every path the heavy jobs can open."""
     files = tracked(root) if files is None else files
     where = {}
-    jobs_text = heavy_jobs_text(read(root, ".github/workflows/ci.yml"))
+    workflow = read(root, ".github/workflows/ci.yml")
+    jobs_text = heavy_jobs_text(workflow)
     strings = []
     for f in sources(files):
         text = openable(root, f)
@@ -188,7 +226,7 @@ def designations(root, files=None):
             where.setdefault(token, f)
     for token in doc_tokens(jobs_text):
         where.setdefault(token, ".github/workflows/ci.yml")
-    for f in sorted(script_closure(root, files, jobs_text, "\n".join(strings))):
+    for f in sorted(script_closure(root, files, jobs_text, "\n".join(strings), run_in_every_scope(root, files, workflow))):
         for token in doc_tokens(openable(root, f)):
             where.setdefault(token, f)
     return where
@@ -247,11 +285,26 @@ def only_light(compare, is_light):
     return heavy
 
 
+def tested_the_commit(api, repo, run, sha):
+    """False for a run that may have tested another code than the commit's own. A pull request run tests the merge of
+    the commit into its base: it is the commit's code only when the commit holds that base. The run lists the open pull
+    requests of its branch with their base as it stands today; a base only moves forward, so a commit that holds it
+    today held it then. No pull request left to read: nothing is proved."""
+    if run.get("event") != "pull_request":
+        return True
+    prs = run.get("pull_requests") or []
+    if not prs:
+        return False
+    return all(api(f"repos/{repo}/compare/{pr['base']['sha']}...{sha}").get("behind_by") == 0 for pr in prs)
+
+
 def green_full_run(api, repo, sha):
     """The number of a finished, green « CI » run of this commit in which both required jobs really passed, or None."""
     runs = api(f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100").get("workflow_runs", [])
     for run in sorted(runs, key=lambda r: -(r.get("run_number") or 0)):
         if run.get("name") != WORKFLOW or run.get("status") != "completed" or run.get("conclusion") != "success":
+            continue
+        if not tested_the_commit(api, repo, run, sha):
             continue
         jobs = api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100").get("jobs", [])
         ok = {j.get("name") for j in jobs if j.get("status") == "completed" and j.get("conclusion") == "success"}
@@ -330,7 +383,8 @@ RED = ("failure", "timed_out", "startup_failure")
 
 def full_run_verdict(api, repo, sha):
     """(run number, green?) of the latest finished « CI » run of this commit that says something, or None. A green run
-    that skipped a required job is a narrow one and a cancelled run was not finished: neither proves anything. A red
+    that skipped a required job is a narrow one, a cancelled run was not finished and a green pull request run of a
+    commit that did not hold its base tested another code (tested_the_commit): none of them proves anything. A red
     run is red whatever it skipped (a job skipped after a red one, or red bench tests on a text)."""
     runs = api(f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100").get("workflow_runs", [])
     for run in sorted(runs, key=lambda r: -(r.get("run_number") or 0)):
@@ -338,7 +392,7 @@ def full_run_verdict(api, repo, sha):
             continue
         if run.get("conclusion") in RED:
             return run.get("run_number"), False
-        if run.get("conclusion") != "success":
+        if run.get("conclusion") != "success" or not tested_the_commit(api, repo, run, sha):
             continue
         jobs = api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100").get("jobs", [])
         ok = {j.get("name") for j in jobs if j.get("status") == "completed" and j.get("conclusion") == "success"}
@@ -396,6 +450,18 @@ def github_api(token, base="https://api.github.com"):
     return call
 
 
+def budgeted(api, seconds, clock=time.monotonic):
+    """The same door, shut once « seconds » are spent: the quick job has five minutes, and a decision that is late is a
+    full CI (decide turns the doubt into « complet »), never a job killed with no scope written."""
+    deadline = clock() + seconds
+
+    def call(path):
+        if clock() > deadline:
+            raise Doubt(f"GitHub answers too slowly (more than {seconds} s for the scope)")
+        return api(path)
+    return call
+
+
 def cmd_decide(args):
     root = args.root
     name = os.environ.get("GITHUB_EVENT_NAME", "")
@@ -404,7 +470,7 @@ def cmd_decide(args):
             event = json.load(f)
     except (OSError, ValueError):
         event = {}
-    scope, reason = decide(name, event, github_api(os.environ.get("GITHUB_TOKEN", "")), Light(root))
+    scope, reason = decide(name, event, budgeted(github_api(os.environ.get("GITHUB_TOKEN", "")), DECIDE_BUDGET_S), Light(root))
     print(f"etendue : {scope} ({reason})")
     for var, text in (("GITHUB_OUTPUT", f"etendue={scope}\nraison={reason}\n"),
                       ("GITHUB_STEP_SUMMARY", f"**Étendue de cette CI : {scope}** ({reason})\n")):

@@ -31,6 +31,7 @@ jobs:
     steps:
       - run: ./scripts/live.sh
       - run: python3 -I scripts/bench/test_banc.py
+      - run: python3 -I scripts/bench/test_deux.py
 """
 
 
@@ -42,7 +43,9 @@ class LightFiles(unittest.TestCase):
         self.root = self.tmp.name
         subprocess.run(["git", "init", "-q", self.root], check=True)
         self.put(".github/workflows/ci.yml", WORKFLOW)
-        self.put("scripts/ci/controles-rapides.sh", "grep -q regle docs/REGLES.md\n")
+        self.put("scripts/ci/controles-rapides.sh", "grep -q regle docs/REGLES.md\nscripts/bench/pre.sh --rapide\n")
+        self.put("scripts/bench/pre.sh", "for t in scripts/bench/test_deux.py; do python3 -I $t; done\n# not scripts/bench/test_banc.py\n")
+        self.put("scripts/bench/test_deux.py", 'open("docs/banc/deux.md")\n')
         self.put("scripts/live.sh", "# reads docs/COMMENTAIRE.md, says this comment\ncat docs/son/cible.md\nscripts/outil.py\n")
         self.put("scripts/outil.py", 'open("docs/plan/niveaux.md")  # not docs/APRES-DIESE.md\n')
         self.put("scripts/jamais-appele.sh", "cat docs/ORPHELIN.md\n")
@@ -55,7 +58,7 @@ class LightFiles(unittest.TestCase):
         for doc in ("docs/REGLES.md", "docs/COMMENTAIRE.md", "docs/son/cible.md", "docs/plan/niveaux.md", "docs/APRES-DIESE.md",
                     "docs/ORPHELIN.md", "THIRD_PARTY.md", "docs/DECISIONS.md", "docs/lots/L01.md", "docs/gabarits/fiche.md",
                     "docs/EN-COURS.md", "README.md", "docs/copie/THIRD_PARTY.md", "docs/donnees.tsv", "app/NOTES.md",
-                    "docs/banc/attendu.md", "docs/banc/seuils.md", "docs/banc/outil.md"):
+                    "docs/banc/attendu.md", "docs/banc/seuils.md", "docs/banc/outil.md", "docs/banc/deux.md"):
             self.put(doc, "texte\n")
         self.light = etendue.Light(self.root)
 
@@ -108,6 +111,10 @@ class LightFiles(unittest.TestCase):
 
     def test_a_test_script_only_the_every_scope_jobs_run_stays_out(self):
         self.assertTrue(self.light("docs/banc/outil.md"), self.light.why("docs/banc/outil.md"))
+
+    def test_a_test_script_a_heavy_job_runs_stays_out_when_the_every_scope_jobs_run_it_too(self):
+        """What it reads is tested in every scope: a red there is seen without a full CI (the real sound benches)."""
+        self.assertTrue(self.light("docs/banc/deux.md"), self.light.why("docs/banc/deux.md"))
 
     def test_a_script_named_in_a_sentence_is_not_a_call(self):
         self.assertTrue(self.light("docs/ORPHELIN.md"), self.light.why("docs/ORPHELIN.md"))
@@ -439,6 +446,7 @@ class Proof(unittest.TestCase):
             "workflow_runs": [run(45, conclusion="failure"), run(46)]}
         self.api.answers[f"repos/{REPO}/actions/runs/450/jobs?per_page=100"] = jobs(smoke="failure")
         self.api.answers[f"repos/{REPO}/actions/runs/460/jobs?per_page=100"] = jobs()
+        self.api.compare(OLD, A)
         self.assertEqual(self.proof()[0], 0)
 
     def test_no_finished_full_ci_in_the_history_is_no_proof(self):

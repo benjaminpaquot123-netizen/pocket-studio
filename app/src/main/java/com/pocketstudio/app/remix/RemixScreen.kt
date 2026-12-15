@@ -54,6 +54,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -80,6 +81,7 @@ import com.pocketstudio.ui.pillColors
 import com.pocketstudio.ui.SectionLabel
 import kotlin.math.roundToInt
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.i18n.inSentence
 
 class RemixUi(
@@ -252,9 +254,36 @@ fun RemixScreen(
     // Lot C (n° 24): « Découper la chanson », the same way (it replaces the board for cutting pieces).
     var cutOpen by rememberSaveable { mutableStateOf(CutVisits.cutOpen(actions.board)) }
     androidx.compose.runtime.SideEffect { CutVisits.keepOpen(actions.board, boardOpen, cutOpen) }
+    // Audit ultra round 2, n° 31: « Choisir une chanson » with no model started its 174 MB download unasked.
+    // Asked first, with its size and whether the phone is on Wi-Fi; the download button asks on mobile data only.
+    var modelAsk by rememberSaveable { mutableStateOf<String?>(null) }
+    // Remix audit 1215, W1/W3: the workshop (every piece cut, song by song) takes the whole page; « ← » or Back
+    // closes it. The value is the song shown open ("": the one cut last).
+    var workshopOpen by rememberSaveable { mutableStateOf<String?>(null) }
+    workshopOpen?.let { asked ->
+        val project = ui.remix.setId.takeIf { !ui.home }
+        WorkshopScreen(
+            actions.board, ui.sets, onClose = { workshopOpen = null }, first = asked.ifEmpty { null }, projectSong = project,
+            onCut = {
+                workshopOpen = null
+                when {
+                    ui.board != null -> cutOpen = true
+                    ui.sets.isEmpty() -> if (ui.modelInstalled) actions.pickSong() else modelAsk = MODEL_ASK_PICK
+                }
+            },
+            // W12: a song a track plays keeps its stems (only its pieces leave the workshop).
+            onDeleteSong = { id -> ui.sets.firstOrNull { it.id == id && it.usedBy.isEmpty() && id != project }?.let { actions.delete(it) } },
+        )
+        return
+    }
     if (cutOpen && ui.board != null) {
         val board = ui.board
-        CutWithStructure(structure) { CutScreen(board, actions.board, onClose = { cutOpen = false; actions.cutClosed() }, onSee = actions.seeSong) }
+        CutWithStructure(structure) {
+            CutScreen(
+                board, actions.board, onClose = { cutOpen = false; actions.cutClosed() }, onSee = actions.seeSong,
+                onWorkshop = { cutOpen = false; actions.cutClosed(); workshopOpen = board.setId },
+            )
+        }
         return
     }
     if (boardOpen && ui.board != null) {
@@ -272,9 +301,6 @@ fun RemixScreen(
     }
     val openBoard = { boardOpen = true }
     val openCut = { cutOpen = true }
-    // Audit ultra round 2, n° 31: « Choisir une chanson » with no model started its 174 MB download unasked.
-    // Asked first, with its size and whether the phone is on Wi-Fi; the download button asks on mobile data only.
-    var modelAsk by rememberSaveable { mutableStateOf<String?>(null) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val pick: () -> Unit = { if (ui.modelInstalled) actions.pickSong() else modelAsk = MODEL_ASK_PICK }
     // Lot F52, DIALOG-57: the download alone opens the song's choice once the model is in (not after a cancel or a failure).
@@ -343,6 +369,7 @@ fun RemixScreen(
                 RemixPanes(
                     ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id?.takeIf { !short },
                     thumbBuild = thumbBuild?.id, tail = (@Composable { thumbRow(false) }).takeIf { short },
+                    openWorkshop = { workshopOpen = it },
                 )
             }
             if (!short) thumbRow(true)
@@ -450,6 +477,8 @@ private fun RemixPanes(
     thumbBuild: String? = null,
     /** REMIX-R, CMA-17: on a short page, the thumb row, at the end of the page's scroll. */
     tail: (@Composable () -> Unit)? = null,
+    /** Remix audit 1215, W1: a card's « L'atelier · 12 bouts › » opens the workshop on its song. */
+    openWorkshop: (String) -> Unit = {},
 ) {
     // On a tablet: the remix in the song and a new separation on the left, the separated songs on the right.
     // Nothing separated yet: one column at a reading width.
@@ -458,6 +487,9 @@ private fun RemixPanes(
     // Lot F52, CMA-16 (tour 6, Ba-2 #51: « ✂ Cortar lo que quiero » under « ✂ Cortar la canción »): while the thumb row
     // cuts the project's song, no other card repeats a ✂; another song goes in by « Jouer avec mon morceau », then the ✂.
     val thumbCuts = ui.board != null && !ui.home && ui.remix.setId != null
+    val shelfStore = remember(actions.board) { actions.board.cutShelf() }
+    val noShelf = remember { kotlinx.coroutines.flow.MutableStateFlow(com.pocketstudio.model.CutShelf()) }
+    val shelf by (shelfStore?.shelf ?: noShelf).collectAsState()
     val cards: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         ui.sets.forEach { set ->
             StemCard(
@@ -468,6 +500,8 @@ private fun RemixPanes(
                 cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
                 cutAtThumb = set.id == thumbSong,
                 buildAtThumb = set.id == thumbBuild,
+                workshop = shelf.song(set.id)?.pieces?.size ?: 0,
+                openWorkshop = { openWorkshop(set.id) },
             )
         }
     }
@@ -993,6 +1027,9 @@ private fun StemCard(
     cutAtThumb: Boolean = false,
     /** DIALOG-55: the home's « Faire un morceau avec cette chanson » is the thumb row's; the card keeps « Autres choix… ». */
     buildAtThumb: Boolean = false,
+    /** Remix audit 1215, W1: how many of this song's pieces wait in the workshop (0: no door). */
+    workshop: Int = 0,
+    openWorkshop: () -> Unit = {},
 ) {
     var confirmDelete by rememberSaveable(set.id) { mutableStateOf(false) }
     NeonCard(modifier = Modifier.testTag("stems_${set.id}")) {
@@ -1026,6 +1063,12 @@ private fun StemCard(
                 tr("Choisis des bouts de chaque piste et mets-les sur tes pads, dans le Live ou sur une piste."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("cut_song_hint_${set.id}"),
             )
+        }
+        // Remix audit 1215, W1: the pieces already cut from this song, one touch away (they are kept, song by song).
+        if (workshop > 0) {
+            TextButton(onClick = openWorkshop, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_door_${set.id}")) {
+                Text(trCount(workshop, "L'atelier · 1 bout ›", "L'atelier · %d bouts ›"), modifier = Modifier.fillMaxWidth())
+            }
         }
         if (!inProject && home) {
             // Chantier 10 (G16, recette tel-15): one big button does the recommended thing; the other ways behind it.

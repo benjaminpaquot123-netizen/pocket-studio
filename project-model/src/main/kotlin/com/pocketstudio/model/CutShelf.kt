@@ -170,7 +170,8 @@ data class CutShelf(
         val stems = cuts.stems.filter { it.stem in 0 until SongCuts.STEMS }.distinctBy { it.stem }
         val nameless = slots(stems, frames).filter { it.piece.id.isEmpty() }
         val key = "$setId:" + java.lang.Long.toHexString(fingerprint(nameless))
-        val known = song(setId) ?: return record(cuts, title, frames, now, words, ids).let { if (nameless.isEmpty() || it === this) it else it.marked(key) }
+        val known = song(setId) ?: return if (gone(setId)) this
+            else record(cuts, title, frames, now, words, ids).let { if (nameless.isEmpty() || it === this) it else it.marked(key) }
         if (nameless.isEmpty() || key in migrated) return this
         val current = ArrayList(known.pieces)
         val usedIds = HashSet(known.pieces.map { it.id })
@@ -239,6 +240,18 @@ data class CutShelf(
         }
         return withSong(song.copy(pieces = song.pieces.filter { it.id != id }, board = board))
     }
+
+    /**
+     * Remix audit 1215, W12: the song and all its pieces leave the shelf (the workshop's « Supprimer la chanson et ses
+     * bouts »). Its old projects keep what they placed; their cuts never bring the pieces back ([gone]).
+     */
+    fun removeSong(setId: String): CutShelf =
+        if (song(setId) == null) this else copy(songs = songs.filter { it.setId != setId }).marked(goneKey(setId))
+
+    /** The song's pieces were thrown away on purpose (until a new cut of it comes in). */
+    fun gone(setId: String): Boolean = song(setId) == null && goneKey(setId) in migrated
+
+    private fun goneKey(setId: String) = "$setId:gone"
 
     /**
      * [piece] back on the shelf as it was (an undo). It takes its place in the song again when that place is

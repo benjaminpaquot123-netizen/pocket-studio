@@ -94,6 +94,23 @@ class CutShelfStore internal constructor(
         put(state.value.free(setId, id))
     }
 
+    /**
+     * Remix audit 1215, W12: the song and its pieces leave the workshop. No undo (the workshop asked first): the
+     * steps kept for the pieces of before are forgotten with them.
+     */
+    @Synchronized
+    fun removeSong(setId: String): Boolean {
+        val before = state.value
+        val next = before.removeSong(setId)
+        if (next === before) return false
+        history.clear()
+        put(next)
+        return true
+    }
+
+    /** The song's pieces were thrown away in the workshop: its cut opens empty, the project's old cuts stay out. */
+    fun gone(setId: String): Boolean = state.value.gone(setId)
+
     @Synchronized
     fun undo(): Boolean = history.undo(state.value)?.also(::put) != null
 

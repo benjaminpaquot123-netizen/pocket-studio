@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Frase %d"
+  "Phrase %d": "Frase %d",
+  "L'atelier": "El taller",
+  "1 bout": "1 trozo",
+  "1 chanson": "1 canción",
+  "%d chansons": "%d canciones",
+  "Chercher un bout par son nom": "Buscar un trozo por su nombre",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Aún no hay trozos. Corta una canción: cada trozo se guarda aquí solo.",
+  "Découper une chanson": "Cortar una canción",
+  "Aucun bout ne s'appelle « %s ».": "Ningún trozo se llama “%s”.",
+  "Aucun bout de %s.": "Ningún trozo de %s.",
+  "Aucun bout ici.": "Aquí no hay trozos.",
+  "Tout montrer": "Mostrar todo",
+  "Supprimer la chanson et ses bouts": "Borrar la canción y sus trozos",
+  "Bout": "Trozo",
+  "Supprimer « %s » et ses bouts ?": "¿Borrar “%s” y sus trozos?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Sus trozos salen del taller; sus pistas separadas se quedan, un proyecto las usa. No se quitará nada de tus proyectos.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Sus trozos y sus pistas separadas se borrarán. No se quitará nada de tus proyectos.",
+  "L'atelier · 1 bout ›": "El taller · 1 trozo ›",
+  "L'atelier · %d bouts ›": "El taller · %d trozos ›",
+  "1 bout rangé dans l'atelier": "1 trozo guardado en el taller",
+  "%d bouts rangés dans l'atelier": "%d trozos guardados en el taller"
 }

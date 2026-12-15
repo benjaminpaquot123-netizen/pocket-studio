@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "الجملة %d"
+  "Phrase %d": "الجملة %d",
+  "L'atelier": "الورشة",
+  "1 bout": "قطعة واحدة",
+  "1 chanson": "أغنية واحدة",
+  "%d chansons": "%d أغانٍ",
+  "Chercher un bout par son nom": "ابحث عن قطعة باسمها",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "لا قطع بعد. قصّ أغنية: كل قطعة تُحفظ هنا تلقائيًا.",
+  "Découper une chanson": "قصّ أغنية",
+  "Aucun bout ne s'appelle « %s ».": "لا توجد قطعة باسم «%s».",
+  "Aucun bout de %s.": "لا قطع من %s.",
+  "Aucun bout ici.": "لا قطع هنا.",
+  "Tout montrer": "عرض الكل",
+  "Supprimer la chanson et ses bouts": "حذف الأغنية وقطعها",
+  "Bout": "قطعة",
+  "Supprimer « %s » et ses bouts ?": "حذف «%s» وقطعها؟",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "تخرج قطعها من الورشة؛ وتبقى مساراتها المفصولة لأن مشروعًا يستخدمها. لن يُزال شيء من مشاريعك.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "ستُمحى قطعها ومساراتها المفصولة. لن يُزال شيء من مشاريعك.",
+  "L'atelier · 1 bout ›": "الورشة · قطعة واحدة ›",
+  "L'atelier · %d bouts ›": "الورشة · %d قطع ›",
+  "1 bout rangé dans l'atelier": "حُفظت قطعة واحدة في الورشة",
+  "%d bouts rangés dans l'atelier": "حُفظت %d قطع في الورشة"
 }

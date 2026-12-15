@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Cümle %d"
+  "Phrase %d": "Cümle %d",
+  "L'atelier": "Atölye",
+  "1 bout": "1 parça",
+  "1 chanson": "1 şarkı",
+  "%d chansons": "%d şarkı",
+  "Chercher un bout par son nom": "Adına göre parça ara",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Henüz parça yok. Bir şarkı kes: her parça buraya kendiliğinden gelir.",
+  "Découper une chanson": "Bir şarkı kes",
+  "Aucun bout ne s'appelle « %s ».": "“%s” adında parça yok.",
+  "Aucun bout de %s.": "%s parçası yok.",
+  "Aucun bout ici.": "Burada parça yok.",
+  "Tout montrer": "Tümünü göster",
+  "Supprimer la chanson et ses bouts": "Şarkıyı ve parçalarını sil",
+  "Bout": "Parça",
+  "Supprimer « %s » et ses bouts ?": "“%s” ve parçaları silinsin mi?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Parçaları atölyeden çıkar; ayrılmış kanalları kalır, bir proje onları kullanıyor. Projelerinden hiçbir şey kaldırılmaz.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Parçaları ve ayrılmış kanalları silinecek. Projelerinden hiçbir şey kaldırılmaz.",
+  "L'atelier · 1 bout ›": "Atölye · 1 parça ›",
+  "L'atelier · %d bouts ›": "Atölye · %d parça ›",
+  "1 bout rangé dans l'atelier": "1 parça atölyeye kondu",
+  "%d bouts rangés dans l'atelier": "%d parça atölyeye kondu"
 }

@@ -202,6 +202,23 @@ fun CutScreen(
     val scope = rememberCoroutineScope()
     var finding by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
+    // Remix audit 1215, W2: a cut that adds pieces to the workshop says how many wait there, with « Voir ». The count
+    // on arrival is the base (nothing said); a rise says it for a while, the next touch or « OK » takes it away.
+    val shelfStore = remember(actions) { actions.cutShelf() }
+    val noShelf = remember { kotlinx.coroutines.flow.MutableStateFlow(com.pocketstudio.model.CutShelf()) }
+    val shelfNow by (shelfStore?.shelf ?: noShelf).collectAsState()
+    val shelfCount = shelfNow.song(ui.setId)?.pieces?.size ?: 0
+    var shelved by remember { mutableStateOf<Int?>(null) }
+    val shelfBase = remember { intArrayOf(-1) }
+    LaunchedEffect(shelfCount) {
+        val before = shelfBase[0]
+        shelfBase[0] = shelfCount
+        if (before < 0 || onWorkshop == null) return@LaunchedEffect
+        if (shelfCount <= before) { shelved = null; return@LaunchedEffect }
+        shelved = shelfCount
+        kotlinx.coroutines.delay(MESSAGE_WITH_ACTION_MS)
+        shelved = null
+    }
     // F20-B, CMA-05 (its acceptance sentence wins over tour 8 R): a message after a send leaves alone after a few
     // seconds, or at the end of the next touch; « OK » still closes it sooner. A work under way (busy) stays.
     // Lot F51, SONS-09 (its acceptance sentence wins over tour 8 R, which kept a message from before on arrival without
@@ -300,6 +317,7 @@ fun CutScreen(
                     } while (e.changes.any { it.pressed })
                     val w = work.value
                     if (w.message != null && w.busy == null) actions.dismissMessage()
+                    shelved = null
                 }
             }) {
             // The phone turned (little height): the curve on the left, the buttons on the right.
@@ -432,12 +450,12 @@ fun CutScreen(
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
                                 }
                             }
-                            SendBar(model, actions, work, note, onSee = onSee) { note = null }
+                            SendBar(model, actions, work, note, onSee = onSee, shelved = shelved, onWorkshop = onWorkshop, dismissShelved = { shelved = null }) { note = null }
                         }
                     }
                 } else if (scrollsAll) {
                     curve(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                        SendBar(model, actions, work, note, Modifier.onPlaced { sendTop[0] = it.positionInParent().y + sendPad }.padding(vertical = 12.dp), hint = !hintOnTop, onSee = onSee) { note = null }
+                        SendBar(model, actions, work, note, Modifier.onPlaced { sendTop[0] = it.positionInParent().y + sendPad }.padding(vertical = 12.dp), hint = !hintOnTop, onSee = onSee, shelved = shelved, onWorkshop = onWorkshop, dismissShelved = { shelved = null }) { note = null }
                     }
                 } else {
                     curve(Modifier.weight(1f).padding(horizontal = 12.dp))
@@ -449,7 +467,7 @@ fun CutScreen(
                         AutoRow(model, finding, onAuto = { pick(it) })
                         if (!bigText) StemChips(model, top = 4.dp) { actions.stop() }
                     }
-                    SendBar(model, actions, work, note, onSee = onSee) { note = null }
+                    SendBar(model, actions, work, note, onSee = onSee, shelved = shelved, onWorkshop = onWorkshop, dismissShelved = { shelved = null }) { note = null }
                 }
             }
         }
@@ -881,7 +899,8 @@ private fun PieceTile(i: Int, name: String, frames: Long, loop: Boolean, ticked:
 
 /** At the bottom: how many pieces are ticked and how long, then where they go; what was done, or why not. */
 @Composable
-private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, note: String?, outer: Modifier = Modifier.padding(12.dp), hint: Boolean = true, onSee: (() -> Unit)? = null, dismissNote: () -> Unit) {
+private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, note: String?, outer: Modifier = Modifier.padding(12.dp), hint: Boolean = true, onSee: (() -> Unit)? = null,
+    shelved: Int? = null, onWorkshop: (() -> Unit)? = null, dismissShelved: () -> Unit = {}, dismissNote: () -> Unit) {
     val sels = model.toSend()
     val busy = work.value.busy
     val message = work.value.message
@@ -914,9 +933,21 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
                 if (busy == null) TextButton(onClick = { dismissNote(); actions.dismissMessage() }, modifier = Modifier.testTag("cut_message_ok")) { Text(tr("OK")) }
             }
         }
+        // Remix audit 1215, W2: « 4 bouts rangés dans l'atelier · Voir », when nothing else is being said.
+        val kept = shelved?.takeIf { said == null && onWorkshop != null }
+        if (kept != null && onWorkshop != null) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    trCount(kept, "1 bout rangé dans l'atelier", "%d bouts rangés dans l'atelier"),
+                    style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("cut_shelved"),
+                )
+                TextButton(onClick = { dismissShelved(); onWorkshop() }, modifier = Modifier.testTag("cut_shelved_see")) { Text(tr("Voir")) }
+                TextButton(onClick = dismissShelved, modifier = Modifier.testTag("cut_shelved_ok")) { Text(tr("OK")) }
+            }
+        }
         // F20-B, CMA-06: at a large font the instruction gives its place to a message while it is shown (back with it
         // gone), so the message and the four buttons under it are seen together.
-        if (model.single && hint && said == null) SpanHint()
+        if (model.single && hint && said == null && kept == null) SpanHint()
         else if (!model.single) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 if (sels.isEmpty()) tr("Coche des bouts pour les mettre sur un pad ou une piste.")

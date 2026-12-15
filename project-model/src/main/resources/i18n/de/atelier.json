@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Phrase %d"
+  "Phrase %d": "Phrase %d",
+  "L'atelier": "Die Werkstatt",
+  "1 bout": "1 Stück",
+  "1 chanson": "1 Song",
+  "%d chansons": "%d Songs",
+  "Chercher un bout par son nom": "Ein Stück nach Namen suchen",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Noch keine Stücke. Schneide einen Song: jedes Stück landet von selbst hier.",
+  "Découper une chanson": "Einen Song schneiden",
+  "Aucun bout ne s'appelle « %s ».": "Kein Stück heißt „%s“.",
+  "Aucun bout de %s.": "Keine Stücke von %s.",
+  "Aucun bout ici.": "Hier keine Stücke.",
+  "Tout montrer": "Alles zeigen",
+  "Supprimer la chanson et ses bouts": "Song und seine Stücke löschen",
+  "Bout": "Stück",
+  "Supprimer « %s » et ses bouts ?": "„%s“ und seine Stücke löschen?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Seine Stücke verlassen die Werkstatt; seine getrennten Spuren bleiben, ein Projekt nutzt sie. Aus deinen Projekten wird nichts entfernt.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Seine Stücke und getrennten Spuren werden gelöscht. Aus deinen Projekten wird nichts entfernt.",
+  "L'atelier · 1 bout ›": "Die Werkstatt · 1 Stück ›",
+  "L'atelier · %d bouts ›": "Die Werkstatt · %d Stücke ›",
+  "1 bout rangé dans l'atelier": "1 Stück in der Werkstatt abgelegt",
+  "%d bouts rangés dans l'atelier": "%d Stücke in der Werkstatt abgelegt"
 }

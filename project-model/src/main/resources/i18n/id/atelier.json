@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Frasa %d"
+  "Phrase %d": "Frasa %d",
+  "L'atelier": "Bengkel",
+  "1 bout": "1 potongan",
+  "1 chanson": "1 lagu",
+  "%d chansons": "%d lagu",
+  "Chercher un bout par son nom": "Cari potongan menurut nama",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Belum ada potongan. Potong sebuah lagu: setiap potongan masuk ke sini sendiri.",
+  "Découper une chanson": "Potong sebuah lagu",
+  "Aucun bout ne s'appelle « %s ».": "Tidak ada potongan bernama “%s”.",
+  "Aucun bout de %s.": "Tidak ada potongan %s.",
+  "Aucun bout ici.": "Tidak ada potongan di sini.",
+  "Tout montrer": "Tampilkan semua",
+  "Supprimer la chanson et ses bouts": "Hapus lagu dan potongannya",
+  "Bout": "Potongan",
+  "Supprimer « %s » et ses bouts ?": "Hapus “%s” dan potongannya?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Potongannya keluar dari bengkel; trek terpisahnya tetap, sebuah proyek memakainya. Tidak ada yang dihapus dari proyekmu.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Potongan dan trek terpisahnya akan dihapus. Tidak ada yang dihapus dari proyekmu.",
+  "L'atelier · 1 bout ›": "Bengkel · 1 potongan ›",
+  "L'atelier · %d bouts ›": "Bengkel · %d potongan ›",
+  "1 bout rangé dans l'atelier": "1 potongan disimpan di bengkel",
+  "%d bouts rangés dans l'atelier": "%d potongan disimpan di bengkel"
 }

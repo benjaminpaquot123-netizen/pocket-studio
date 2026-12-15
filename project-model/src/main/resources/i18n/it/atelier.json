@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Frase %d"
+  "Phrase %d": "Frase %d",
+  "L'atelier": "Il laboratorio",
+  "1 bout": "1 pezzo",
+  "1 chanson": "1 brano",
+  "%d chansons": "%d brani",
+  "Chercher un bout par son nom": "Cerca un pezzo per nome",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Ancora nessun pezzo. Taglia un brano: ogni pezzo finisce qui da solo.",
+  "Découper une chanson": "Taglia un brano",
+  "Aucun bout ne s'appelle « %s ».": "Nessun pezzo si chiama “%s”.",
+  "Aucun bout de %s.": "Nessun pezzo di %s.",
+  "Aucun bout ici.": "Nessun pezzo qui.",
+  "Tout montrer": "Mostra tutto",
+  "Supprimer la chanson et ses bouts": "Elimina il brano e i suoi pezzi",
+  "Bout": "Pezzo",
+  "Supprimer « %s » et ses bouts ?": "Eliminare “%s” e i suoi pezzi?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "I suoi pezzi lasciano il laboratorio; le sue tracce separate restano, un progetto le usa. Nulla sarà tolto dai tuoi progetti.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "I suoi pezzi e le sue tracce separate saranno cancellati. Nulla sarà tolto dai tuoi progetti.",
+  "L'atelier · 1 bout ›": "Il laboratorio · 1 pezzo ›",
+  "L'atelier · %d bouts ›": "Il laboratorio · %d pezzi ›",
+  "1 bout rangé dans l'atelier": "1 pezzo riposto nel laboratorio",
+  "%d bouts rangés dans l'atelier": "%d pezzi riposti nel laboratorio"
 }

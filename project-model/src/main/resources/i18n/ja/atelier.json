@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "フレーズ %d"
+  "Phrase %d": "フレーズ %d",
+  "L'atelier": "工房",
+  "1 bout": "1 個のパーツ",
+  "1 chanson": "1 曲",
+  "%d chansons": "%d 曲",
+  "Chercher un bout par son nom": "名前でパーツを検索",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "まだパーツはありません。曲を切ると、各パーツは自動でここに入ります。",
+  "Découper une chanson": "曲を切る",
+  "Aucun bout ne s'appelle « %s ».": "「%s」という名前のパーツはありません。",
+  "Aucun bout de %s.": "%s のパーツはありません。",
+  "Aucun bout ici.": "ここにパーツはありません。",
+  "Tout montrer": "すべて表示",
+  "Supprimer la chanson et ses bouts": "曲とそのパーツを削除",
+  "Bout": "パーツ",
+  "Supprimer « %s » et ses bouts ?": "「%s」とそのパーツを削除しますか？",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "パーツは工房から消えます。分離トラックはプロジェクトで使われているので残ります。プロジェクトからは何も消えません。",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "パーツと分離トラックが消去されます。プロジェクトからは何も消えません。",
+  "L'atelier · 1 bout ›": "工房 · 1 個のパーツ ›",
+  "L'atelier · %d bouts ›": "工房 · %d 個のパーツ ›",
+  "1 bout rangé dans l'atelier": "1 個のパーツを工房にしまいました",
+  "%d bouts rangés dans l'atelier": "%d 個のパーツを工房にしまいました"
 }

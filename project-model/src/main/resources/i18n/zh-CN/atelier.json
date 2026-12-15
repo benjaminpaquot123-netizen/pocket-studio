@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "乐句 %d"
+  "Phrase %d": "乐句 %d",
+  "L'atelier": "工作坊",
+  "1 bout": "1 个片段",
+  "1 chanson": "1 首歌",
+  "%d chansons": "%d 首歌",
+  "Chercher un bout par son nom": "按名称搜索片段",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "还没有片段。切一首歌：每个片段都会自动放到这里。",
+  "Découper une chanson": "切一首歌",
+  "Aucun bout ne s'appelle « %s ».": "没有名为“%s”的片段。",
+  "Aucun bout de %s.": "没有%s片段。",
+  "Aucun bout ici.": "这里没有片段。",
+  "Tout montrer": "全部显示",
+  "Supprimer la chanson et ses bouts": "删除歌曲及其片段",
+  "Bout": "片段",
+  "Supprimer « %s » et ses bouts ?": "删除“%s”及其片段？",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "它的片段会离开工作坊；分离出的音轨会保留，因为有项目在用。你的项目里不会删除任何东西。",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "它的片段和分离出的音轨将被删除。你的项目里不会删除任何东西。",
+  "L'atelier · 1 bout ›": "工作坊 · 1 个片段 ›",
+  "L'atelier · %d bouts ›": "工作坊 · %d 个片段 ›",
+  "1 bout rangé dans l'atelier": "1 个片段已放入工作坊",
+  "%d bouts rangés dans l'atelier": "%d 个片段已放入工作坊"
 }

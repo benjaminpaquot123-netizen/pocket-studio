@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "वाक्यांश %d"
+  "Phrase %d": "वाक्यांश %d",
+  "L'atelier": "वर्कशॉप",
+  "1 bout": "1 टुकड़ा",
+  "1 chanson": "1 गाना",
+  "%d chansons": "%d गाने",
+  "Chercher un bout par son nom": "नाम से टुकड़ा खोजें",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "अभी कोई टुकड़ा नहीं। कोई गाना काटें: हर टुकड़ा अपने आप यहाँ आ जाता है।",
+  "Découper une chanson": "गाना काटें",
+  "Aucun bout ne s'appelle « %s ».": "“%s” नाम का कोई टुकड़ा नहीं।",
+  "Aucun bout de %s.": "%s का कोई टुकड़ा नहीं।",
+  "Aucun bout ici.": "यहाँ कोई टुकड़ा नहीं।",
+  "Tout montrer": "सब दिखाएँ",
+  "Supprimer la chanson et ses bouts": "गाना और उसके टुकड़े हटाएँ",
+  "Bout": "टुकड़ा",
+  "Supprimer « %s » et ses bouts ?": "“%s” और उसके टुकड़े हटाएँ?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "उसके टुकड़े वर्कशॉप से हट जाते हैं; अलग किए ट्रैक रहते हैं, एक प्रोजेक्ट उन्हें इस्तेमाल करता है। आपके प्रोजेक्ट से कुछ नहीं हटेगा।",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "उसके टुकड़े और अलग किए ट्रैक मिटा दिए जाएँगे। आपके प्रोजेक्ट से कुछ नहीं हटेगा।",
+  "L'atelier · 1 bout ›": "वर्कशॉप · 1 टुकड़ा ›",
+  "L'atelier · %d bouts ›": "वर्कशॉप · %d टुकड़े ›",
+  "1 bout rangé dans l'atelier": "1 टुकड़ा वर्कशॉप में रखा गया",
+  "%d bouts rangés dans l'atelier": "%d टुकड़े वर्कशॉप में रखे गए"
 }

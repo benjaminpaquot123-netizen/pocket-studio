@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Zin %d"
+  "Phrase %d": "Zin %d",
+  "L'atelier": "De werkplaats",
+  "1 bout": "1 stuk",
+  "1 chanson": "1 nummer",
+  "%d chansons": "%d nummers",
+  "Chercher un bout par son nom": "Zoek een stuk op naam",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Nog geen stukken. Knip een nummer: elk stuk komt hier vanzelf terecht.",
+  "Découper une chanson": "Een nummer knippen",
+  "Aucun bout ne s'appelle « %s ».": "Geen stuk heet ‘%s’.",
+  "Aucun bout de %s.": "Geen stukken van %s.",
+  "Aucun bout ici.": "Hier geen stukken.",
+  "Tout montrer": "Alles tonen",
+  "Supprimer la chanson et ses bouts": "Nummer en zijn stukken verwijderen",
+  "Bout": "Stuk",
+  "Supprimer « %s » et ses bouts ?": "‘%s’ en zijn stukken verwijderen?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Zijn stukken verlaten de werkplaats; zijn losse sporen blijven, een project gebruikt ze. Er wordt niets uit je projecten gehaald.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Zijn stukken en losse sporen worden gewist. Er wordt niets uit je projecten gehaald.",
+  "L'atelier · 1 bout ›": "De werkplaats · 1 stuk ›",
+  "L'atelier · %d bouts ›": "De werkplaats · %d stukken ›",
+  "1 bout rangé dans l'atelier": "1 stuk in de werkplaats gelegd",
+  "%d bouts rangés dans l'atelier": "%d stukken in de werkplaats gelegd"
 }

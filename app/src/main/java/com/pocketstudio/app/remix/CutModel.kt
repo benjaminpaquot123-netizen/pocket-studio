@@ -61,7 +61,8 @@ class CutModel(
         val shelf = shelf ?: return mine
         val known = shelf.cutsOf(setId)?.sanitized(setId, frames)
         shelf.adopt(mine, title, frames)
-        return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: mine
+        // Remix audit 1215, W12: a song thrown away in the workshop opens empty, its project's old cuts kept out.
+        return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: if (shelf.gone(setId)) SongCuts(setId, emptyList()) else mine
     }
 
     /** A gesture of the user's has changed the cuts: until then, the workshop is told nothing (opening keeps nothing). */

@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Frase %d"
+  "Phrase %d": "Frase %d",
+  "L'atelier": "A oficina",
+  "1 bout": "1 pedaço",
+  "1 chanson": "1 música",
+  "%d chansons": "%d músicas",
+  "Chercher un bout par son nom": "Buscar um pedaço pelo nome",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Ainda não há pedaços. Corte uma música: cada pedaço vem para cá sozinho.",
+  "Découper une chanson": "Cortar uma música",
+  "Aucun bout ne s'appelle « %s ».": "Nenhum pedaço se chama “%s”.",
+  "Aucun bout de %s.": "Nenhum pedaço de %s.",
+  "Aucun bout ici.": "Nenhum pedaço aqui.",
+  "Tout montrer": "Mostrar tudo",
+  "Supprimer la chanson et ses bouts": "Apagar a música e seus pedaços",
+  "Bout": "Pedaço",
+  "Supprimer « %s » et ses bouts ?": "Apagar “%s” e seus pedaços?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Seus pedaços saem da oficina; suas faixas separadas ficam, um projeto as usa. Nada será tirado dos seus projetos.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Seus pedaços e suas faixas separadas serão apagados. Nada será tirado dos seus projetos.",
+  "L'atelier · 1 bout ›": "A oficina · 1 pedaço ›",
+  "L'atelier · %d bouts ›": "A oficina · %d pedaços ›",
+  "1 bout rangé dans l'atelier": "1 pedaço guardado na oficina",
+  "%d bouts rangés dans l'atelier": "%d pedaços guardados na oficina"
 }

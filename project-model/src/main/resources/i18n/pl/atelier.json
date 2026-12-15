@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Fraza %d"
+  "Phrase %d": "Fraza %d",
+  "L'atelier": "Warsztat",
+  "1 bout": "1 kawałek",
+  "1 chanson": "1 utwór",
+  "%d chansons": "%d utworów",
+  "Chercher un bout par son nom": "Szukaj kawałka po nazwie",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "Jeszcze brak kawałków. Potnij utwór: każdy kawałek sam tu trafi.",
+  "Découper une chanson": "Potnij utwór",
+  "Aucun bout ne s'appelle « %s ».": "Żaden kawałek nie nazywa się „%s”.",
+  "Aucun bout de %s.": "Brak kawałków: %s.",
+  "Aucun bout ici.": "Brak kawałków tutaj.",
+  "Tout montrer": "Pokaż wszystko",
+  "Supprimer la chanson et ses bouts": "Usuń utwór i jego kawałki",
+  "Bout": "Kawałek",
+  "Supprimer « %s » et ses bouts ?": "Usunąć „%s” i jego kawałki?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Jego kawałki opuszczają warsztat; rozdzielone ścieżki zostają, używa ich projekt. Nic nie zniknie z twoich projektów.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Jego kawałki i rozdzielone ścieżki zostaną usunięte. Nic nie zniknie z twoich projektów.",
+  "L'atelier · 1 bout ›": "Warsztat · 1 kawałek ›",
+  "L'atelier · %d bouts ›": "Warsztat · %d kawałków ›",
+  "1 bout rangé dans l'atelier": "1 kawałek odłożony do warsztatu",
+  "%d bouts rangés dans l'atelier": "%d kawałków odłożonych do warsztatu"
 }

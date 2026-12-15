@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "프레이즈 %d"
+  "Phrase %d": "프레이즈 %d",
+  "L'atelier": "작업실",
+  "1 bout": "조각 1개",
+  "1 chanson": "곡 1개",
+  "%d chansons": "곡 %d개",
+  "Chercher un bout par son nom": "이름으로 조각 찾기",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "아직 조각이 없어요. 곡을 자르면 조각이 저절로 여기에 들어와요.",
+  "Découper une chanson": "곡 자르기",
+  "Aucun bout ne s'appelle « %s ».": "“%s”라는 조각이 없어요.",
+  "Aucun bout de %s.": "%s 조각이 없어요.",
+  "Aucun bout ici.": "여기에는 조각이 없어요.",
+  "Tout montrer": "모두 보기",
+  "Supprimer la chanson et ses bouts": "곡과 조각 삭제",
+  "Bout": "조각",
+  "Supprimer « %s » et ses bouts ?": "“%s”와 조각을 삭제할까요?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "조각은 작업실에서 빠지고, 분리된 트랙은 프로젝트가 쓰고 있어 남아요. 프로젝트에서는 아무것도 빠지지 않아요.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "조각과 분리된 트랙이 지워져요. 프로젝트에서는 아무것도 빠지지 않아요.",
+  "L'atelier · 1 bout ›": "작업실 · 조각 1개 ›",
+  "L'atelier · %d bouts ›": "작업실 · 조각 %d개 ›",
+  "1 bout rangé dans l'atelier": "조각 1개를 작업실에 넣었어요",
+  "%d bouts rangés dans l'atelier": "조각 %d개를 작업실에 넣었어요"
 }

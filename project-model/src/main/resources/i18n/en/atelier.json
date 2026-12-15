@@ -1,3 +1,23 @@
 {
-  "Phrase %d": "Phrase %d"
+  "Phrase %d": "Phrase %d",
+  "L'atelier": "The workshop",
+  "1 bout": "1 piece",
+  "1 chanson": "1 song",
+  "%d chansons": "%d songs",
+  "Chercher un bout par son nom": "Search a piece by name",
+  "Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul.": "No pieces yet. Cut a song: every piece lands here by itself.",
+  "Découper une chanson": "Cut a song",
+  "Aucun bout ne s'appelle « %s ».": "No piece is called “%s”.",
+  "Aucun bout de %s.": "No %s pieces.",
+  "Aucun bout ici.": "No pieces here.",
+  "Tout montrer": "Show all",
+  "Supprimer la chanson et ses bouts": "Delete the song and its pieces",
+  "Bout": "Piece",
+  "Supprimer « %s » et ses bouts ?": "Delete “%s” and its pieces?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.": "Its pieces leave the workshop; its separated tracks stay, a project uses them. Nothing will be removed from your projects.",
+  "Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux.": "Its pieces and separated tracks will be erased. Nothing will be removed from your projects.",
+  "L'atelier · 1 bout ›": "The workshop · 1 piece ›",
+  "L'atelier · %d bouts ›": "The workshop · %d pieces ›",
+  "1 bout rangé dans l'atelier": "1 piece stored in the workshop",
+  "%d bouts rangés dans l'atelier": "%d pieces stored in the workshop"
 }

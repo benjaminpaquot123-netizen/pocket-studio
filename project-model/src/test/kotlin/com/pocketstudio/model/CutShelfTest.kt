@@ -313,4 +313,20 @@ class CutShelfTest {
         val plainCuts = Json.parseToJsonElement(plain).let { (it as kotlinx.serialization.json.JsonObject)["songCuts"]!!.toString() }
         listOf("\"name\"", "\"id\"", "\"color\"").forEach { assertFalse("$it in $plainCuts", it in plainCuts) }
     }
+
+    /** Remix audit 1215, W12: « Supprimer la chanson et ses bouts »: gone, and its old project never brings them back. */
+    @Test
+    fun aSongRemovedGoesWithItsPiecesAndItsProjectsCutsNeverBringThemBack() {
+        val cuts = voice(0, 100_000, 200_000)
+        val shelf = CutShelf().record(cuts, "Ma chanson", frames, 1_000, words, ids)
+        val gone = shelf.removeSong("song")
+        assertNull(gone.song("song"))
+        assertTrue(gone.gone("song"))
+        assertSame(gone, gone.removeSong("song"))
+        assertSame(gone, gone.adopt(SongCuts("song", listOf(StemCuts(3, listOf(CutPiece(0, 100_000))))), "Ma chanson", frames, 2_000, words, ids))
+        // A new cut of the song is taken again.
+        val back = gone.record(cuts, "Ma chanson", frames, 3_000, words, ids)
+        assertEquals(2, back.pieces("song").size)
+        assertFalse(back.gone("song"))
+    }
 }

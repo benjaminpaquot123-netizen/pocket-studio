@@ -89,6 +89,9 @@ class CutModel(
         cuts = cuts.with(stemCuts().copy(span = sent.unknown()))
     }
 
+    /** The cut screen sent [toSend] somewhere (a pad, the Live, a track). */
+    fun sent() = Unit
+
     /** The stem shown (0 drums, 1 bass, 2 other, 3 voice): the voice first, it is what is cut most. */
     var stem by mutableIntStateOf(VOCALS_STEM)
 

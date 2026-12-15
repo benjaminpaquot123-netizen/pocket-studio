@@ -113,15 +113,18 @@ import kotlinx.coroutines.launch
 @Composable
 fun rememberCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
     // Lot F51, SONS-09: back on the screen, the mode and the stem of last time (the pieces chosen are in the cuts kept).
-    val model = remember(ui.setId, ui.frames) {
-        val last = CutVisits.last(actions, ui.setId)
-        CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), actions::saveCuts, mode = last?.first ?: AutoCut.Selection)
-            .also { m -> last?.second?.let { m.stem = it } }
-    }
+    val model = remember(ui.setId, ui.frames) { openCutModel(ui, actions) }
     LaunchedEffect(model, actions) {
         androidx.compose.runtime.snapshotFlow { model.mode to model.stem }.collect { (mode, stem) -> CutVisits.keep(actions, ui.setId, mode, stem) }
     }
     return model
+}
+
+/** The cut screen's state for [ui] as it opens (outside composition, so a test opens it as the screen does). */
+internal fun openCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
+    val last = CutVisits.last(actions, ui.setId)
+    return CutModel(ui.setId, ui.frames, ui.bpm, ui.firstBeat, actions.savedCuts(ui.setId, ui.frames), actions::saveCuts, mode = last?.first ?: AutoCut.Selection)
+        .also { m -> last?.second?.let { m.stem = it } }
 }
 
 /** The order of the stem chips: the voice first, as on the mockup. */

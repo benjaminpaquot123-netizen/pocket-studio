@@ -439,6 +439,7 @@ object CutShelfJson {
  * The shelf on disk, in [dir]: `index.json`, and `index.bak`, the copy of before the last save. A save writes a
  * temporary file first and swaps it in whole, so a phone that dies in the middle never leaves half a shelf. A
  * broken index is set aside (`index-illisible-<time>.json`, never written over) and the backup comes back by itself.
+ * With no backup the shelf is [ShelfHealth.Lost], and stays so at every start until a sound one is saved again.
  */
 class CutShelfFile(private val dir: File) {
     var health: ShelfHealth = ShelfHealth.Sound
@@ -462,6 +463,8 @@ class CutShelfFile(private val dir: File) {
             read(index)?.let { soundIndex = true; return it }
             writable = setAside()
         } else if (!backup.isFile) {
+            // A broken index set aside at an earlier start, and nothing sound written since: still lost.
+            if (asides().isNotEmpty()) health = ShelfHealth.Lost
             return CutShelf()
         }
         val saved = if (backup.isFile) read(backup) else null
@@ -505,9 +508,11 @@ class CutShelfFile(private val dir: File) {
         var time = System.currentTimeMillis()
         while (File(dir, "$ASIDE$time.json").exists()) time++
         if (!index.renameTo(File(dir, "$ASIDE$time.json"))) return false
-        dir.listFiles().orEmpty().filter { it.name.startsWith(ASIDE) }.sortedByDescending { it.name }.drop(KEEP_ASIDE).forEach { it.delete() }
+        asides().sortedByDescending { it.name }.drop(KEEP_ASIDE).forEach { it.delete() }
         return true
     }
+
+    private fun asides(): List<File> = dir.listFiles().orEmpty().filter { it.name.startsWith(ASIDE) }
 
     private companion object {
         const val INDEX = "index.json"

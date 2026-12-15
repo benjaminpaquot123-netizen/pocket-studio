@@ -19,5 +19,18 @@
   "L'atelier · 1 bout ›": "The workshop · 1 piece ›",
   "L'atelier · %d bouts ›": "The workshop · %d pieces ›",
   "1 bout rangé dans l'atelier": "1 piece stored in the workshop",
-  "%d bouts rangés dans l'atelier": "%d pieces stored in the workshop"
+  "%d bouts rangés dans l'atelier": "%d pieces stored in the workshop",
+  "Touche un bout pour l'écouter, puis choisis où le mettre.": "Touch a piece to hear it, then choose where it goes.",
+  "Où mettre « %s » ?": "Where should “%s” go?",
+  "Dans quelle partie ?": "Which part?",
+  "Au début du morceau": "At the start of the song",
+  "Le premier pad libre": "The first free pad",
+  "Mettre sur le suivant libre": "Put it on the next free one",
+  "Le pad %d a déjà « %s ».": "Pad %d already has “%s”.",
+  "Aller aux pads": "Go to the pads",
+  "Aller au morceau": "Go to the song",
+  "Aller au Live": "Go to the Live",
+  "Annulé : le bout est retiré.": "Undone: the piece is taken out.",
+  "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "The list of pieces was damaged and couldn't be read back. Your separated songs are kept: cut them again to remake your pieces.",
+  "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "The list of pieces was damaged: the workshop went back to its last backup."
 }

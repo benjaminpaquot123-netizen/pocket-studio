@@ -19,5 +19,18 @@
   "L'atelier · 1 bout ›": "Warsztat · 1 kawałek ›",
   "L'atelier · %d bouts ›": "Warsztat · %d kawałków ›",
   "1 bout rangé dans l'atelier": "1 kawałek odłożony do warsztatu",
-  "%d bouts rangés dans l'atelier": "%d kawałków odłożonych do warsztatu"
+  "%d bouts rangés dans l'atelier": "%d kawałków odłożonych do warsztatu",
+  "Touche un bout pour l'écouter, puis choisis où le mettre.": "Dotknij kawałka, żeby go posłuchać, potem wybierz, gdzie go dać.",
+  "Où mettre « %s » ?": "Gdzie dać „%s”?",
+  "Dans quelle partie ?": "Do której części?",
+  "Au début du morceau": "Na początek utworu",
+  "Le premier pad libre": "Pierwszy wolny pad",
+  "Mettre sur le suivant libre": "Daj na następny wolny",
+  "Le pad %d a déjà « %s ».": "Pad %d ma już „%s”.",
+  "Aller aux pads": "Idź do padów",
+  "Aller au morceau": "Idź do utworu",
+  "Aller au Live": "Idź do Live",
+  "Annulé : le bout est retiré.": "Cofnięto: kawałek został zabrany.",
+  "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "Lista kawałków była uszkodzona i nie dało się jej odczytać. Twoje rozdzielone utwory są zachowane: potnij je jeszcze raz, żeby odtworzyć kawałki.",
+  "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "Lista kawałków była uszkodzona: warsztat wrócił do ostatniej kopii."
 }

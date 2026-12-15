@@ -215,6 +215,8 @@ class RemixActions(
     val board: StemBoardActions = NoStemBoardActions,
     /** Remix audit 1215, P8: « Voir » after « Sur une piste »: the song, where the piece went. */
     val seeSong: () -> Unit = {},
+    /** Remix audit 1215, W8: « Aller aux pads » / « Aller au Live » after a piece left the workshop: the Live. */
+    val openLive: () -> Unit = {},
 )
 
 /**
@@ -273,6 +275,8 @@ fun RemixScreen(
             },
             // W12: a song a track plays keeps its stems (only its pieces leave the workshop).
             onDeleteSong = { id -> ui.sets.firstOrNull { it.id == id && it.usedBy.isEmpty() && id != project }?.let { actions.delete(it) } },
+            // W8: the banner's way there (the live pads are in the Live).
+            onGo = { if (it == Landing.Kind.TRACK) actions.seeSong() else actions.openLive() },
         )
         return
     }

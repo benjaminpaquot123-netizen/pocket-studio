@@ -292,13 +292,27 @@ data class CutShelf(
         return withSong(song.copy(pieces = song.pieces + back, board = board))
     }
 
-    /** A copy of the piece, free (nothing in the cut screen moves it), with a name of its own. */
     /** W9: every piece of song [setId] that is [stem] from [start] to [end] now serves at [use] (said once, the last [USES]). */
-    fun used(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf = this
+    fun used(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf =
+        serving(setId, stem, start, end) { ((it - use) + use).takeLast(USES) }
 
     /** W9: [use] undone (« Annuler »): the pieces of [used] no longer say it. */
-    fun unused(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf = this
+    fun unused(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf =
+        serving(setId, stem, start, end) { it - use }
 
+    /** The pieces of song [setId] at [stem] from [start] to [end], their uses [change]d; this shelf when none moves. */
+    private fun serving(setId: String, stem: Int, start: Long, end: Long, change: (List<PieceUse>) -> List<PieceUse>): CutShelf {
+        val song = song(setId) ?: return this
+        var moved = false
+        val pieces = song.pieces.map { piece ->
+            if (piece.stem != stem || piece.start != start || piece.end != end) return@map piece
+            val uses = change(piece.uses)
+            if (uses == piece.uses) piece else { moved = true; piece.copy(uses = uses) }
+        }
+        return if (moved) withSong(song.copy(pieces = pieces)) else this
+    }
+
+    /** A copy of the piece, free (nothing in the cut screen moves it), with a name of its own, serving nowhere yet. */
     fun duplicate(setId: String, id: String, now: Long, ids: () -> String = ::freshId): CutShelf {
         val song = song(setId) ?: return this
         val piece = song.pieces.firstOrNull { it.id == id } ?: return this
@@ -306,7 +320,7 @@ data class CutShelf(
         val copy = piece.copy(
             id = uniqueId(ids, HashSet(song.pieces.map { it.id })),
             name = MySounds.freeName(piece.name, song.pieces.map { it.name }),
-            createdAt = now, free = true,
+            createdAt = now, free = true, uses = emptyList(),
         )
         return withSong(song.copy(pieces = song.pieces + copy))
     }

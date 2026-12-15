@@ -19,5 +19,18 @@
   "L'atelier · 1 bout ›": "De werkplaats · 1 stuk ›",
   "L'atelier · %d bouts ›": "De werkplaats · %d stukken ›",
   "1 bout rangé dans l'atelier": "1 stuk in de werkplaats gelegd",
-  "%d bouts rangés dans l'atelier": "%d stukken in de werkplaats gelegd"
+  "%d bouts rangés dans l'atelier": "%d stukken in de werkplaats gelegd",
+  "Touche un bout pour l'écouter, puis choisis où le mettre.": "Tik op een stuk om het te horen en kies dan waar het heen gaat.",
+  "Où mettre « %s » ?": "Waar moet ‘%s’ heen?",
+  "Dans quelle partie ?": "In welk deel?",
+  "Au début du morceau": "Aan het begin van het nummer",
+  "Le premier pad libre": "De eerste vrije pad",
+  "Mettre sur le suivant libre": "Op de volgende vrije zetten",
+  "Le pad %d a déjà « %s ».": "Pad %d heeft al ‘%s’.",
+  "Aller aux pads": "Naar de pads",
+  "Aller au morceau": "Naar het nummer",
+  "Aller au Live": "Naar de Live",
+  "Annulé : le bout est retiré.": "Ongedaan: het stuk is weggehaald.",
+  "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "De lijst met stukken was beschadigd en kon niet worden gelezen. Je gescheiden nummers zijn bewaard: knip ze opnieuw om je stukken opnieuw te maken.",
+  "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "De lijst met stukken was beschadigd: de werkplaats heeft de laatste reservekopie teruggezet."
 }

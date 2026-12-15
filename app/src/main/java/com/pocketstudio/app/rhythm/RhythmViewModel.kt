@@ -7474,6 +7474,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
         // A2: the cut screen keeps every song's pieces in the workshop, the phone's shelf (outside the project).
         override fun cutShelf(): com.pocketstudio.app.remix.CutShelfStore = com.pocketstudio.app.remix.CutShelfStore.of(getApplication())
+
+        // Remix audit 1215, W8: the workshop banner's « Annuler » takes the piece just put back, as the ↶ would.
+        override fun undo() = this@RhythmViewModel.undo()
     }
 
     /** A song's stems as the stem board reads them: [fit] the copy at the project's tempo ([ratio] times as long), if any. */

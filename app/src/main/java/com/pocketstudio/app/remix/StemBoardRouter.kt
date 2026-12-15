@@ -129,7 +129,7 @@ class StemBoardRouter(
     private var batch: Job? = null
     private var listening: Job? = null
 
-    override fun dismissMessage() = _state.update { it.copy(message = null, placed = null) }
+    override fun dismissMessage() = _state.update { it.copy(message = null, placed = null, landed = null) }
 
     // --- Listening -------------------------------------------------------------------------------
 
@@ -227,7 +227,7 @@ class StemBoardRouter(
                     return say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", DefaultNames.shownSample(name), pad + 1))
                 }
                 val pad = freeLivePad(p) ?: return ask(listOf(sel))
-                toLivePad(sel, pad, p)
+                toLivePad(sel, pad, p, Landing.Kind.PAD)
             }
             is StemDestination.Pad -> {
                 val lane = StemRouting.padFor(p, dest.pad) ?: return ask(listOf(sel))
@@ -265,6 +265,10 @@ class StemBoardRouter(
                         ?: return@launchWork tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad.")
                     // Remix audit 1215, P8: where it is (the song's bar and its part), and « Voir » takes the user there.
                     _state.update { it.copy(placed = track) }
+                    // W7-W9: the part it starts in, for the banner and the piece's badge.
+                    val part = com.pocketstudio.model.RemixVoice.partAt(p, step)
+                        .takeIf { it >= 0 }?.let { com.pocketstudio.app.ui.partName(p, p.song[it].scene) }.orEmpty()
+                    landed(sel, Landing(sel, Landing.Kind.TRACK, part = part))
                     StemRouting.trackSaid(p, DefaultNames.shown(name), step)
                 }
             }
@@ -286,7 +290,7 @@ class StemBoardRouter(
             is StemDestination.Live if liveTarget?.let { p.live.at(it) == null } == true -> {
                 val pad = liveTarget!!
                 liveTarget = null
-                toLivePad(sel, pad, p)
+                toLivePad(sel, pad, p, Landing.Kind.LIVE)
             }
             is StemDestination.Live if p.remix.setId != null && p.remix.setId == sel.setId -> {
                 val scene = p.firstFreeRemixCell()
@@ -297,14 +301,19 @@ class StemBoardRouter(
                     val pcm = cut(sel, fitted = false) { bpm = it } ?: return@launchWork null
                     val name = StemRouting.cellName(host.project().remix.cells.map { it.name }, french)
                     host.putInRemixCell(pcm, name, scene, bpm, sel.stem, sel.startFrame / StemSelection.SAMPLE_RATE.toDouble())
+                    landed(sel, Landing(sel, Landing.Kind.LIVE))
                     tr("« %1\$s » est dans la case Remix de la brique %2\$s.", label, letter)
                 }
             }
             is StemDestination.Live -> {
                 val pad = freeLivePad(p) ?: return say(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
-                toLivePad(sel, pad, p)
+                toLivePad(sel, pad, p, Landing.Kind.LIVE)
             }
-            is StemDestination.LivePad -> {}
+            // W6: the live pad the workshop's dock named (« Remplacer » over its sound included).
+            is StemDestination.LivePad -> {
+                if (dest.pad !in 0 until LivePads.MAX) return
+                toLivePad(sel, dest.pad, p, Landing.Kind.PAD)
+            }
         }
     }
 
@@ -324,8 +333,8 @@ class StemBoardRouter(
     /** The first empty live pad, or null. */
     private fun freeLivePad(p: Project): Int? = (0 until LivePads.MAX).firstOrNull { p.live.at(it) == null }
 
-    /** [sel] on live pad [pad] (empty), said. */
-    private fun toLivePad(sel: StemSelection, pad: Int, p: Project) {
+    /** [sel] on live pad [pad] (empty, or replaced when the workshop asked), said; [kind]: where the banner goes. */
+    private fun toLivePad(sel: StemSelection, pad: Int, p: Project, kind: Landing.Kind) {
         val french = StemRouting.stemFrench(sel.stem)
         val label = StemRouting.stemLabel(sel.stem)
         val name = StemRouting.nextName(p.live.clips.mapNotNull { it?.name }, french)
@@ -334,8 +343,47 @@ class StemBoardRouter(
             val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
             host.putOnLivePad(pcm, name, pad, bpm)
             onLivePads[sel] = pad to name
+            landed(sel, Landing(sel, kind, pad = if (kind == Landing.Kind.PAD) pad else -1))
             tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(name), pad + 1)
         }
+    }
+
+    // --- Remix audit 1215, lot 4 (W6-W9): the workshop's dock ------------------------------------------
+
+    /** The last piece put, and where the shelf says it serves: what the banner's « Annuler » takes back. */
+    private var lastUse: Pair<StemSelection, com.pocketstudio.model.PieceUse>? = null
+
+    /** [sel] is at [landing]: its piece's badge says so (W9), the banner too (W8). */
+    private fun landed(sel: StemSelection, landing: Landing) {
+        val use = when (landing.kind) {
+            Landing.Kind.PAD -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = landing.pad)
+            Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part)
+            Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE)
+        }
+        host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
+        lastUse = sel to use
+        _state.update { it.copy(landed = landing) }
+    }
+
+    override fun livePads(): List<String?> {
+        val live = host.project().live
+        return (0 until LivePads.MAX).map { pad -> live.at(pad)?.name?.let(DefaultNames::shownSample) }
+    }
+
+    override fun songParts(): List<Pair<String, Int>> {
+        val p = host.project()
+        return p.song.indices.map { com.pocketstudio.app.ui.partName(p, p.song[it].scene) to p.songStepOf(it) }
+    }
+
+    override fun undoLast() {
+        if (_state.value.landed == null) return
+        val (sel, use) = lastUse ?: return
+        if (refusedBusy()) return
+        lastUse = null
+        host.undo()
+        host.cutShelf()?.unuse(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
+        onLivePads.remove(sel)
+        _state.update { it.copy(message = tr("Annulé : le bout est retiré."), landed = null, placed = null) }
     }
 
     // --- Lot C: « Découper la chanson » ---------------------------------------------------------
@@ -556,7 +604,7 @@ class StemBoardRouter(
 
     /** [block] off the main thread's way; what it returns is said (null: it said why itself). */
     private fun launchWork(busy: String, block: suspend () -> String?) {
-        _state.update { it.copy(busy = busy, message = null, placed = null) }
+        _state.update { it.copy(busy = busy, message = null, placed = null, landed = null) }
         work = scope.launch {
             val said = try {
                 block()
@@ -579,7 +627,7 @@ class StemBoardRouter(
         return true
     }
 
-    private fun say(message: String) = _state.update { it.copy(message = message, placed = null) }
+    private fun say(message: String) = _state.update { it.copy(message = message, placed = null, landed = null) }
 
     companion object {
         /** A pad's or a live pad's sound, an instrument's: as long as an imported sound may be. */

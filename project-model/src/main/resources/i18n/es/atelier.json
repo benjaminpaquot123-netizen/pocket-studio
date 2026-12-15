@@ -19,5 +19,18 @@
   "L'atelier · 1 bout ›": "El taller · 1 trozo ›",
   "L'atelier · %d bouts ›": "El taller · %d trozos ›",
   "1 bout rangé dans l'atelier": "1 trozo guardado en el taller",
-  "%d bouts rangés dans l'atelier": "%d trozos guardados en el taller"
+  "%d bouts rangés dans l'atelier": "%d trozos guardados en el taller",
+  "Touche un bout pour l'écouter, puis choisis où le mettre.": "Toca un trozo para oírlo y luego elige dónde ponerlo.",
+  "Où mettre « %s » ?": "¿Dónde pongo “%s”?",
+  "Dans quelle partie ?": "¿En qué parte?",
+  "Au début du morceau": "Al principio del tema",
+  "Le premier pad libre": "El primer pad libre",
+  "Mettre sur le suivant libre": "Ponerlo en el siguiente libre",
+  "Le pad %d a déjà « %s ».": "El pad %d ya tiene “%s”.",
+  "Aller aux pads": "Ir a los pads",
+  "Aller au morceau": "Ir al tema",
+  "Aller au Live": "Ir al Live",
+  "Annulé : le bout est retiré.": "Deshecho: el trozo se ha quitado.",
+  "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "La lista de trozos estaba dañada y no se pudo leer. Tus canciones separadas se conservan: vuelve a cortarlas para rehacer tus trozos.",
+  "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "La lista de trozos estaba dañada: el taller ha recuperado su última copia."
 }

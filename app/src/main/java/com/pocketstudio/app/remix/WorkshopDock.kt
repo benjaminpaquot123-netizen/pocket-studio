@@ -1,0 +1,262 @@
+package com.pocketstudio.app.remix
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.ui.Neon
+import com.pocketstudio.ui.ScaledAlertDialog
+import kotlinx.coroutines.delay
+
+/** W8: how long the « where it went » banner stays before it leaves by itself. */
+internal const val WORKSHOP_BANNER_MS = 6_000L
+
+/** The dock's open panel: the 16 live pads, or the song's parts. */
+private enum class DockPanel { Pads, Parts }
+
+/**
+ * Remix audit 1215, lot 4 (W6, W7, W8, W11): where the piece chosen in the workshop goes. Three targets: a pad (the 16
+ * live pads, a taken one asks « Remplacer » or « Mettre sur le suivant libre », nothing aimed at takes the first free
+ * one), the song (one of its parts, the piece set at its start) and the Live. Then a banner says where the piece went
+ * for [WORKSHOP_BANNER_MS], with « Annuler » and the way there ([onGo]).
+ *
+ * [chosen]: the piece touched last ([chosenName] its name), null before any. [stacked]: the targets one under the
+ * other (the dock on the right, in landscape), else side by side (the dock under the shelf).
+ */
+@Composable
+internal fun WorkshopDock(
+    actions: StemBoardActions,
+    work: StemBoardState,
+    chosen: StemSelection?,
+    chosenName: String?,
+    stacked: Boolean,
+    onGo: (Landing.Kind) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var panel by rememberSaveable { mutableStateOf<DockPanel?>(null) }
+    var asking by rememberSaveable { mutableStateOf<Int?>(null) }
+    val shown = panel.takeIf { chosen != null }
+    fun send(dest: StemDestination) {
+        chosen?.let { actions.send(it, dest) }
+        panel = null
+        asking = null
+    }
+    LaunchedEffect(work.message, work.landed) {
+        if (work.message != null) {
+            delay(WORKSHOP_BANNER_MS)
+            actions.dismissMessage()
+        }
+    }
+    Column(modifier.testTag("workshop_dock"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The latest news first: at the dock's foot it fell under the fold (landscape, 1.5) and left unseen after 6 s.
+        val said = work.busy ?: work.message
+        if (said != null) DockBanner(said, work.landed.takeIf { work.busy == null }, onUndo = actions::undoLast, onGo = onGo)
+        Text(
+            if (chosenName == null) tr("Touche un bout pour l'écouter, puis choisis où le mettre.") else tr("Où mettre « %s » ?", chosenName),
+            style = MaterialTheme.typography.bodyMedium, color = if (chosenName == null) Neon.TextSecondary else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.testTag("workshop_dock_hint"),
+        )
+        val targets = listOf(
+            DockTargetSpec("workshop_to_pads", Icons.Filled.Dialpad, tr("Sur un pad"), DockPanel.Pads),
+            DockTargetSpec("workshop_to_track", Icons.AutoMirrored.Filled.QueueMusic, tr("Dans le morceau"), DockPanel.Parts),
+            DockTargetSpec("workshop_to_live", Icons.Filled.Apps, tr("Dans le Live"), null),
+        )
+        val onTarget = { t: DockTargetSpec -> if (t.panel == null) send(StemDestination.Live) else panel = if (panel == t.panel) null else t.panel }
+        if (stacked) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                targets.forEach { t -> DockTarget(t, chosen != null, shown == t.panel && t.panel != null, row = true, Modifier.fillMaxWidth()) { onTarget(t) } }
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                targets.forEach { t -> DockTarget(t, chosen != null, shown == t.panel && t.panel != null, row = false, Modifier.weight(1f)) { onTarget(t) } }
+            }
+        }
+        when (shown) {
+            DockPanel.Pads -> {
+                val pads = actions.livePads()
+                DockPads(pads, onPad = { i -> if (pads[i] == null) send(StemDestination.LivePad(i)) else asking = i }, onFirst = { send(StemDestination.Pad()) })
+            }
+            DockPanel.Parts -> DockParts(actions.songParts()) { step -> send(StemDestination.Track(atStep = step)) }
+            null -> {}
+        }
+    }
+    asking?.takeIf { chosen != null }?.let { i ->
+        val pads = actions.livePads()
+        BusyPadDialog(
+            pad = i, held = pads.getOrNull(i).orEmpty(),
+            next = (((i + 1) until pads.size) + (0 until i)).firstOrNull { pads[it] == null },
+            onPut = { send(StemDestination.LivePad(it)) }, onDismiss = { asking = null },
+        )
+    }
+}
+
+private class DockTargetSpec(val tag: String, val icon: ImageVector, val label: String, val panel: DockPanel?)
+
+/** A target: its icon over its name (side by side), or before it (one under the other); lit while its panel is open. */
+@Composable
+private fun DockTarget(t: DockTargetSpec, enabled: Boolean, open: Boolean, row: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 56.dp).testTag(t.tag),
+        shape = RoundedCornerShape(12.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+        colors = if (open) ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)) else ButtonDefaults.outlinedButtonColors(),
+    ) {
+        if (row) {
+            Icon(t.icon, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(t.label, style = MaterialTheme.typography.labelLarge)
+        } else {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(t.icon, contentDescription = null, modifier = Modifier.size(20.dp))
+                Text(t.label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+/** W6: the 16 live pads, four by four (a taken one shows what it holds), and « Le premier pad libre ». */
+@Composable
+private fun DockPads(pads: List<String?>, onPad: (Int) -> Unit, onFirst: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(tr("Sur quel pad ?"), style = MaterialTheme.typography.titleSmall)
+        pads.indices.chunked(4).forEach { four ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                four.forEach { i ->
+                    val held = pads[i]
+                    Column(
+                        Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
+                            .background(if (held == null) Neon.SurfaceHigh.copy(alpha = 0.6f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
+                            .clickable(role = Role.Button) { onPad(i) }.padding(4.dp).testTag("workshop_pad_$i"),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text("${i + 1}", style = MaterialTheme.typography.titleSmall)
+                        if (held != null) {
+                            Text(held, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
+                repeat(4 - four.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+        OutlinedButton(onClick = onFirst, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_first")) {
+            Text(tr("Le premier pad libre"))
+        }
+    }
+}
+
+/** W7: the song's parts (the piece goes at the start of the one chosen); no part yet: the start of the song. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DockParts(parts: List<Pair<String, Int>>, onPart: (Int) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(tr("Dans quelle partie ?"), style = MaterialTheme.typography.titleSmall)
+        if (parts.isEmpty()) {
+            OutlinedButton(onClick = { onPart(0) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_part_start")) {
+                Text(tr("Au début du morceau"))
+            }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            parts.forEachIndexed { i, (name, step) ->
+                OutlinedButton(onClick = { onPart(step) }, modifier = Modifier.heightIn(min = 48.dp).testTag("workshop_part_$i")) {
+                    Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+/** W8: where the piece went; « Annuler » and the way there when it went somewhere ([landed]). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DockBanner(said: String, landed: Landing?, onUndo: () -> Unit, onGo: (Landing.Kind) -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+            .semantics(mergeDescendants = true) {}.padding(horizontal = 12.dp, vertical = 8.dp).testTag("workshop_banner"),
+    ) {
+        Text(said, style = MaterialTheme.typography.bodyMedium)
+        if (landed != null) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                BannerAction(tr("Annuler"), "workshop_banner_undo", onUndo)
+                val way = when (landed.kind) {
+                    Landing.Kind.PAD -> tr("Aller aux pads")
+                    Landing.Kind.TRACK -> tr("Aller au morceau")
+                    Landing.Kind.LIVE -> tr("Aller au Live")
+                }
+                BannerAction(way, "workshop_banner_go") { onGo(landed.kind) }
+            }
+        }
+    }
+}
+
+/** A banner's action: the text is the button (its tag and its words on one node, merged or not). */
+@Composable
+private fun BannerAction(label: String, tag: String, onClick: () -> Unit) {
+    Text(
+        label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1,
+        modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp).wrapContentHeight(Alignment.CenterVertically).testTag(tag),
+    )
+}
+
+/** W6: pad [pad] already holds [held]: put it there all the same, or on the next free one ([next], none when all are taken). */
+@Composable
+private fun BusyPadDialog(pad: Int, held: String, next: Int?, onPut: (Int) -> Unit, onDismiss: () -> Unit) {
+    ScaledAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(tr("Sur quel pad ?")) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Le pad %d a déjà « %s ».", pad + 1, held))
+                if (next != null) {
+                    Button(onClick = { onPut(next) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_next")) {
+                        Text(tr("Mettre sur le suivant libre"))
+                    }
+                }
+                OutlinedButton(onClick = { onPut(pad) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_replace")) {
+                    Text(tr("Remplacer"))
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler")) } },
+        modifier = Modifier.testTag("workshop_pad_busy"),
+    )
+}

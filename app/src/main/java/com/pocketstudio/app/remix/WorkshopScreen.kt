@@ -2,11 +2,14 @@ package com.pocketstudio.app.remix
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -51,6 +54,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.CutShelf
+import com.pocketstudio.model.PieceUse
+import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.model.ShelfPiece
 import com.pocketstudio.model.ShelfSong
 import com.pocketstudio.model.i18n.I18n
@@ -120,25 +125,11 @@ fun WorkshopScreen(
     fun kept(p: ShelfPiece): Boolean =
         (filter.stem == null || p.stem == filter.stem) && (filter != WorkshopFilter.Recent || p.id in recent) &&
             (words.isEmpty() || workshopFolded(p.name).contains(words))
-    Column(modifier.fillMaxSize().testTag("workshop").padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            IconButton(onClick = onClose, modifier = Modifier.testTag("workshop_back")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
-            }
-            Column(Modifier.weight(1f)) {
-                Text(tr("L'atelier"), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (total > 0) {
-                    Text(
-                        trCount(total, "1 bout", "%d bouts") + " · " + trCount(songs.size, "1 chanson", "%d chansons"),
-                        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("workshop_count"),
-                    )
-                }
-            }
-        }
-        if (total == 0) {
-            WorkshopEmpty(onCut)
-            return@Column
-        }
+    // W6/W7: the piece touched last is the one the dock puts somewhere (a touch also plays it).
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
+    val picked = songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == chosen }?.let { s.setId to it } }
+    val health = remember(store) { store?.health }
+    val shelfPart: @Composable ColumnScope.() -> Unit = {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             WorkshopFilter.entries.forEach { f ->
                 FilterChip(
@@ -153,7 +144,10 @@ fun WorkshopScreen(
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             modifier = Modifier.fillMaxWidth().testTag("workshop_search"),
         )
-        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).testTag("workshop_list"),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             val shown = songs.map { song -> song to song.pieces.filter { kept(it) }.sortedWith(compareBy({ it.stem }, { it.start })) }
                 .filter { (_, pieces) -> pieces.isNotEmpty() || !sorting }
             if (shown.isEmpty()) {
@@ -164,9 +158,10 @@ fun WorkshopScreen(
                 val set = sets.firstOrNull { it.id == id }
                 val unfolded = sorting || shownOpen == id
                 WorkshopSong(
-                    song, set, pieces, unfolded, work.playing,
+                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id,
                     onFold = { open = if (shownOpen == id) FOLDED else id },
                     onPlay = { p ->
+                        chosen = p.id
                         val now = work.playing
                         if (now != null && now.setId == id && now.stem == p.stem && now.startFrame == p.start && now.endFrame == p.end) actions.stop()
                         else actions.play(StemSelection(id, p.stem, p.start, p.end))
@@ -175,6 +170,47 @@ fun WorkshopScreen(
                 )
             }
             Spacer(Modifier.heightIn(min = 16.dp))
+        }
+    }
+    BoxWithConstraints(modifier.fillMaxSize().testTag("workshop")) {
+        // W11: a landscape phone puts the targets on the right of the shelf, never under it.
+        val wide = maxWidth > maxHeight && maxWidth >= 600.dp
+        val dockRoom = maxHeight * 0.55f
+        Column(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                IconButton(onClick = onClose, modifier = Modifier.testTag("workshop_back")) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(tr("L'atelier"), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (total > 0) {
+                        Text(
+                            trCount(total, "1 bout", "%d bouts") + " · " + trCount(songs.size, "1 chanson", "%d chansons"),
+                            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("workshop_count"),
+                        )
+                    }
+                }
+            }
+            WorkshopHealth(health)
+            if (total == 0) {
+                WorkshopEmpty(onCut)
+                return@Column
+            }
+            val dock = @Composable { m: Modifier ->
+                WorkshopDock(
+                    actions, work, picked?.let { (id, p) -> StemSelection(id, p.stem, p.start, p.end) },
+                    picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m,
+                )
+            }
+            if (wide) {
+                Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) { shelfPart() }
+                    dock(Modifier.width(300.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 12.dp))
+                }
+            } else {
+                shelfPart()
+                dock(Modifier.fillMaxWidth().heightIn(max = dockRoom).verticalScroll(rememberScrollState()).padding(bottom = 12.dp))
+            }
         }
     }
     songs.firstOrNull { it.setId == deleting }?.let { song ->
@@ -196,6 +232,30 @@ private fun WorkshopFilter.label(): String = when (this) {
     WorkshopFilter.All -> tr("Tout")
     WorkshopFilter.Recent -> tr("Récents")
     else -> StemStore.label(Demucs.STEMS[stem!!])
+}
+
+/** W9: where a piece serves, in a word: « Pad 5 », the song's part (« Morceau » without one), « Live ». */
+@Composable
+private fun PieceUse.label(): String = when (kind) {
+    PieceUse.PAD -> tr("Pad %d", pad + 1)
+    PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
+    else -> tr("Live")
+}
+
+/** The shelf's list was found broken: said, never a quiet empty workshop (taken back from its backup, or lost). */
+@Composable
+private fun WorkshopHealth(health: ShelfHealth?) {
+    when (health) {
+        ShelfHealth.Lost -> Text(
+            tr("La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts."),
+            style = MaterialTheme.typography.bodyMedium, color = Neon.RedText, modifier = Modifier.testTag("workshop_lost"),
+        )
+        ShelfHealth.FromBackup -> Text(
+            tr("La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde."),
+            style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("workshop_from_backup"),
+        )
+        else -> {}
+    }
 }
 
 /** W10: nothing cut yet: what the workshop is for, and the way to fill it. */
@@ -235,6 +295,7 @@ private fun WorkshopSong(
     pieces: List<ShelfPiece>,
     unfolded: Boolean,
     playing: StemSelection?,
+    chosen: String?,
     onFold: () -> Unit,
     onPlay: (ShelfPiece) -> Unit,
     onDelete: () -> Unit,
@@ -269,7 +330,7 @@ private fun WorkshopSong(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         two.forEach { p ->
                             val heard = playing != null && playing.setId == id && playing.stem == p.stem && playing.startFrame == p.start && playing.endFrame == p.end
-                            WorkshopTile(p, heard, Modifier.weight(1f)) { onPlay(p) }
+                            WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f)) { onPlay(p) }
                         }
                         if (two.size == 1) Spacer(Modifier.weight(1f))
                     }
@@ -279,12 +340,16 @@ private fun WorkshopSong(
     }
 }
 
-/** A piece: its colour, its name, how long it lasts and its track; green while it plays. */
+/**
+ * A piece: its colour, its name, how long it lasts and its track; green while it plays, outlined once chosen (the dock
+ * puts it somewhere); W9: where it serves, the last place first (« Live · Refrain · Pad 5 »).
+ */
 @Composable
-private fun WorkshopTile(p: ShelfPiece, heard: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun WorkshopTile(p: ShelfPiece, heard: Boolean, picked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier.heightIn(min = 56.dp).clip(shape)
+            .then(if (picked) Modifier.border(2.dp, Neon.Acid, shape) else Modifier)
             .background(if (heard) Neon.Acid.copy(alpha = 0.25f) else Neon.SurfaceHigh.copy(alpha = 0.6f))
             .clickable(role = Role.Button, onClick = onClick).testTag("workshop_tile_${p.id}"),
         verticalAlignment = Alignment.CenterVertically,
@@ -297,6 +362,13 @@ private fun WorkshopTile(p: ShelfPiece, heard: Boolean, modifier: Modifier, onCl
                 tr("%s s", seconds) + " · " + StemStore.label(Demucs.STEMS[p.stem.coerceIn(0, Demucs.STEMS.size - 1)]),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
+            if (p.uses.isNotEmpty()) {
+                Text(
+                    p.uses.reversed().map { it.label() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("workshop_badge_${p.id}"),
+                )
+            }
         }
         Icon(
             if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null,

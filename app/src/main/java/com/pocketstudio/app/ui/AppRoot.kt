@@ -4186,6 +4186,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         if (rhythmVm.project.value.song.isNotEmpty()) { partsView = false; navPrefs.partsView = false }
                                         go(AppTab.Morceau)
                                     },
+                                    openLive = { stemBoard.stop(); openLive() },
                                     retry = remixVm::retry,
                                     setStartBar = rhythmVm::setRemixStartBar,
                                     setStemVolume = rhythmVm::setStemVolume,

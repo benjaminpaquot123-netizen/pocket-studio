@@ -19,5 +19,18 @@
   "L'atelier · 1 bout ›": "वर्कशॉप · 1 टुकड़ा ›",
   "L'atelier · %d bouts ›": "वर्कशॉप · %d टुकड़े ›",
   "1 bout rangé dans l'atelier": "1 टुकड़ा वर्कशॉप में रखा गया",
-  "%d bouts rangés dans l'atelier": "%d टुकड़े वर्कशॉप में रखे गए"
+  "%d bouts rangés dans l'atelier": "%d टुकड़े वर्कशॉप में रखे गए",
+  "Touche un bout pour l'écouter, puis choisis où le mettre.": "सुनने के लिए किसी टुकड़े को छुएँ, फिर चुनें कि उसे कहाँ रखना है।",
+  "Où mettre « %s » ?": "“%s” कहाँ रखें?",
+  "Dans quelle partie ?": "किस हिस्से में?",
+  "Au début du morceau": "गाने की शुरुआत में",
+  "Le premier pad libre": "पहला खाली पैड",
+  "Mettre sur le suivant libre": "अगले खाली पैड पर रखें",
+  "Le pad %d a déjà « %s ».": "पैड %d पर पहले से “%s” है।",
+  "Aller aux pads": "पैड पर जाएँ",
+  "Aller au morceau": "गाने पर जाएँ",
+  "Aller au Live": "Live पर जाएँ",
+  "Annulé : le bout est retiré.": "रद्द: टुकड़ा हटा दिया गया।",
+  "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "टुकड़ों की सूची खराब थी और दोबारा पढ़ी नहीं जा सकी। आपके अलग किए गए गाने सुरक्षित हैं: अपने टुकड़े फिर से बनाने के लिए उन्हें दोबारा काटें।",
+  "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "टुकड़ों की सूची खराब थी: वर्कशॉप ने अपना पिछला बैकअप वापस लिया।"
 }

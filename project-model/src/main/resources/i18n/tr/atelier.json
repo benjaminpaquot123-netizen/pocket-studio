@@ -19,5 +19,18 @@
   "L'atelier · 1 bout ›": "Atölye · 1 parça ›",
   "L'atelier · %d bouts ›": "Atölye · %d parça ›",
   "1 bout rangé dans l'atelier": "1 parça atölyeye kondu",
-  "%d bouts rangés dans l'atelier": "%d parça atölyeye kondu"
+  "%d bouts rangés dans l'atelier": "%d parça atölyeye kondu",
+  "Touche un bout pour l'écouter, puis choisis où le mettre.": "Dinlemek için bir parçaya dokun, sonra nereye koyacağını seç.",
+  "Où mettre « %s » ?": "“%s” nereye gitsin?",
+  "Dans quelle partie ?": "Hangi bölüme?",
+  "Au début du morceau": "Şarkının başına",
+  "Le premier pad libre": "İlk boş pad",
+  "Mettre sur le suivant libre": "Sonraki boş pad'e koy",
+  "Le pad %d a déjà « %s ».": "Pad %d'de zaten “%s” var.",
+  "Aller aux pads": "Pad'lere git",
+  "Aller au morceau": "Şarkıya git",
+  "Aller au Live": "Live'a git",
+  "Annulé : le bout est retiré.": "Geri alındı: parça çıkarıldı.",
+  "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "Parça listesi bozulmuştu ve okunamadı. Ayrılmış şarkıların duruyor: parçalarını yeniden yapmak için onları yeniden kes.",
+  "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "Parça listesi bozulmuştu: atölye son yedeğine döndü."
 }

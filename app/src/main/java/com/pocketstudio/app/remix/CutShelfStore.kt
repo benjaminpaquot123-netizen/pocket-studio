@@ -110,11 +110,15 @@ class CutShelfStore internal constructor(
 
     /** W9: the pieces [stem] from [start] to [end] of song [setId] were put at [use]. No step to undo (the project has it). */
     @Synchronized
-    fun use(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {}
+    fun use(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {
+        put(state.value.used(setId, stem, start, end, use))
+    }
 
     /** W8: [use] undone with the project's step. */
     @Synchronized
-    fun unuse(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {}
+    fun unuse(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {
+        put(state.value.unused(setId, stem, start, end, use))
+    }
 
     /** The song's pieces were thrown away in the workshop: its cut opens empty, the project's old cuts stay out. */
     fun gone(setId: String): Boolean = state.value.gone(setId)

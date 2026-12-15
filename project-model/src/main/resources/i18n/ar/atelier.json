@@ -19,5 +19,18 @@
   "L'atelier · 1 bout ›": "الورشة · قطعة واحدة ›",
   "L'atelier · %d bouts ›": "الورشة · %d قطع ›",
   "1 bout rangé dans l'atelier": "حُفظت قطعة واحدة في الورشة",
-  "%d bouts rangés dans l'atelier": "حُفظت %d قطع في الورشة"
+  "%d bouts rangés dans l'atelier": "حُفظت %d قطع في الورشة",
+  "Touche un bout pour l'écouter, puis choisis où le mettre.": "المس قطعة لتسمعها، ثم اختر أين تضعها.",
+  "Où mettre « %s » ?": "أين أضع «%s»؟",
+  "Dans quelle partie ?": "في أيّ جزء؟",
+  "Au début du morceau": "في بداية الأغنية",
+  "Le premier pad libre": "أول باد فارغ",
+  "Mettre sur le suivant libre": "ضعها على الفارغ التالي",
+  "Le pad %d a déjà « %s ».": "الباد %d فيه «%s» بالفعل.",
+  "Aller aux pads": "إلى البادات",
+  "Aller au morceau": "إلى الأغنية",
+  "Aller au Live": "إلى المباشر",
+  "Annulé : le bout est retiré.": "أُلغي: أُزيلت القطعة.",
+  "La liste des bouts était abîmée et n'a pas pu être relue. Tes chansons séparées sont gardées : redécoupe-les pour refaire tes bouts.": "كانت قائمة القطع تالفة ولم تمكن قراءتها. أغانيك المفصولة محفوظة: قطّعها من جديد لتعيد صنع قطعك.",
+  "La liste des bouts était abîmée : l'atelier a repris sa dernière sauvegarde.": "كانت قائمة القطع تالفة: استعادت الورشة آخر نسخة احتياطية."
 }

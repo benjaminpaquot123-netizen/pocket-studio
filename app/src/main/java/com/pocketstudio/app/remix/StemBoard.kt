@@ -146,6 +146,11 @@ data class StemBoardState(
     val message: String? = null,
     /** No pad free for [PadPick.sels]: the user picks the pad they go on ([StemBoardActions.pickPad]). */
     val pick: PadPick? = null,
+    /**
+     * Remix audit 1215, P8: the audio track the last « Sur une piste » made (its id), while [message] says where it
+     * is; « Voir » then takes the user to the song. Null: nothing placed to see.
+     */
+    val placed: Int? = null,
 ) {
     companion object {
         /** Nothing playing, nothing said. */

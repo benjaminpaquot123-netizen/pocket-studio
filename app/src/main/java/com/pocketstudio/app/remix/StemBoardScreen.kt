@@ -161,6 +161,8 @@ fun StemBoard(
     view: StemBoardView = rememberStemBoardView(ui),
     /** Remix audit 1215, P6: « Découper la chanson » on the track looked at (-1: none looked at); null: no button. */
     onCut: ((Int) -> Unit)? = null,
+    /** Remix audit 1215, P8: « Voir » after « Sur une piste » (the song, where the piece went); null: no button. */
+    onSee: (() -> Unit)? = null,
 ) {
     val state = view
     androidx.activity.compose.BackHandler(onBack = onClose)

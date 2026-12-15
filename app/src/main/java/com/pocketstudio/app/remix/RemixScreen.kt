@@ -211,6 +211,8 @@ class RemixActions(
     val effects: (() -> Unit)? = null,
     /** What the stem board's buttons do (« Écouter », « → Pad »…). */
     val board: StemBoardActions = NoStemBoardActions,
+    /** Remix audit 1215, P8: « Voir » after « Sur une piste »: the song, where the piece went. */
+    val seeSong: () -> Unit = {},
 )
 
 /**

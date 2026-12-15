@@ -1,5 +1,13 @@
 package com.pocketstudio.app.human
 
+import com.pocketstudio.app.library.IndexState
+import com.pocketstudio.app.library.PacksUi
+import com.pocketstudio.app.tuto.TutoTestHooks
+import com.pocketstudio.model.PackEntry
+import com.pocketstudio.model.PackIndex
+import com.pocketstudio.model.tuto.TutoTarget
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -18,10 +26,22 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
 class BenchTutoAmeneeKitOfferTest(private val lang: String, private val mode: String) : HumanTester("tutokitoffer") {
+    @After
+    fun noCatalogue() {
+        TutoTestHooks.packs = null
+    }
+
     @Test
     fun theChapterIsReached() {
         assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())
         val o = SeatOptions.parse(mapOf("lang" to lang, "device" to "phone360", "font" to "200", "mode" to mode, "amenee" to "tuto:techno:3")).first
+        // BANC-INST-7 (I2, red then green at the selftest): the packs' catalogue is pinned, with techno's packs (as on a
+        // phone online): the kit offer this test is about is there from the start. Left to the network, it came in real
+        // time, now and then between the aim at « Chapitres » and the touch, and took the panel's head with that button:
+        // « les chapitres n'est jamais venu » after 120 s (as RhythmHeadTutoTest, lot I).
+        val s = TutoTarget.of("techno")!!.style
+        val ids = (s.lines.filter { it.voice == null }.mapNotNull { s.kit[it.role] } + s.id).distinct()
+        TutoTestHooks.packs = MutableStateFlow(PacksUi(IndexState.Ready(PackIndex(ids.map { PackEntry(it, "Pack $it", "$it.zip", "a".repeat(64), 1_500_000, 12) }))))
         begin(o)
         val journal = File.createTempFile("tutokitoffer", ".txt").apply { deleteOnExit() }
         val r = runCatching { amenee("tuto:techno:3", journal) }

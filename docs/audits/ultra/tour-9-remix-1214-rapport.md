@@ -16,4 +16,3 @@ chemin: Remix, appareil de 4 Go | test: RemixMemoryWordingTest#theWarningSaysRam
 chemin: Remix, avertissement de mémoire (toutes les quantités) | test: RemixMemoryWordingTest#neverTheSameTwoNumbers
 chemin: Remix, séparation au début | test: SeparationAnimTest#theFourStemsAppearWhileSeparating
 chemin: Remix, séparation vers la fin | test: SeparationAnimTest#allFourShownNearTheEnd
-chemin: Remix, séparation en cours (lisibilité des noms de piste) | test: AccessibilityScanTest#screenFits

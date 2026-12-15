@@ -120,8 +120,8 @@ class Oracles1215Test(private val case: String) {
 
     companion object {
         private val VERT = setOf("vert")
-        private val PAS_ROUGE = setOf("vert", "gris")
-        private val GRIS = setOf("gris")
+        private val PAS_ROUGE = setOf("vert", "non concluant")
+        private val GRIS = setOf("non concluant")
 
         /** Two pieces of the same part side by side: the Structure shows them as one section (« Voir les bouts »). */
         private val GROUPES: RhythmViewModel.() -> Unit = { songWithTracks(); duplicateSongPart(0) }
@@ -141,6 +141,15 @@ class Oracles1215Test(private val case: String) {
             }
         }
 
+        /** « Simple ou Pro ? » (and its level) answered before the tutorials' choice is awaited. */
+        private val MODE_AVANT_TUTO: (String) -> String? = { geste ->
+            val ops = geste.split(';')
+            val choix = ops.indexOfFirst { it.startsWith("vu=tuto_chooser") }
+            val mode = ops.indexOfFirst { it.startsWith("tapsi=mode_card_") }
+            val niveau = ops.indexOfFirst { it.startsWith("tapsi=tuto_level_") }
+            if (choix < 0 || mode !in 0 until choix || niveau !in mode until choix) "« Simple ou Pro ? » pas passé avant le choix des tutos" else null
+        }
+
         val CAS: Map<String, Cas> = linkedMapOf(
             // R1 (D7): ×2 is greyed out past 300 bpm: at 174 bpm the doubled tempo cannot be measured, never « ne monte pas ».
             "R1_tempo_haut_174" to Cas("tempo_haut", PAS_ROUGE, { songWithTracks(); setTempo(174.0) }),
@@ -151,7 +160,10 @@ class Oracles1215Test(private val case: String) {
             // R3 (D9): a part played by its ▶, the Structure showing sections or parts.
             "R3_partie_sections" to Cas("changer_partie_10", VERT, GROUPES),
             "R3_te2_sections" to Cas("v16_fix_fix_te2", VERT, GROUPES),
-            "R3_c11_sections" to Cas("v16_fix_c11", VERT, GROUPES),
+            // (Its « ▶ le morceau » is top_song, absent under the thumbs' bar: outside this lot, only the part's ▶ checked.)
+            "R3_c11_sections" to Cas("v16_fix_c11", VERT, GROUPES, recette = { g ->
+                if ("tapsi=song_section_open_0" in g && Regex("unde=[^;]*song_section_play_").containsMatchIn(g)) null else "le ▶ d'une section n'est pas cherché"
+            }),
             // R4 (D10): the grouped pieces' row found where it is; a song without one: grey.
             "R4_groupes" to Cas("v16_fix_c4", VERT, GROUPES),
             "R4_sans_groupe" to Cas("v16_fix_c4", GRIS),
@@ -160,7 +172,10 @@ class Oracles1215Test(private val case: String) {
             "R5_p_g10_vide" to Cas("v15_fix_p_g10", GRIS, {}),
             // R6 (D12): « Simple ou Pro ? » passed before the tutorials' choice.
             "R6_tuto_choix" to Cas("t10_curieux_tuto_choix", VERT),
-            "R6_tuto_retour" to Cas("t10_motive_tuto_retour", VERT),
+            // Their Retour: the chooser is a dialog the robot's Retour (the studio's own handlers) never reaches: robot
+            // work for the lot that holds Robot.kt; here only « Simple ou Pro ? » passed first.
+            "R6_tuto_retour" to Cas("t10_motive_tuto_retour", VERT, recette = MODE_AVANT_TUTO),
+            "R6_tuto_simple" to Cas("t10_moyen_tuto_simple", VERT, recette = MODE_AVANT_TUTO),
             // R7 (D13): Mes projets then Retour; « Dupliquer » sees « Mes projets ».
             "R7_projets_retour" to Cas("t10_motive_projets_retour", VERT),
             "R7_dupliquer" to Cas(Scenarios.DUPLIQUER, VERT),

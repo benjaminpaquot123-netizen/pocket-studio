@@ -1,0 +1,22 @@
+fusion: 29dafe761053f007926c12963615457dbd631301
+branche: eq/tour-9-remix-1214
+tete: 999ea1fafa1180f42c730d853533916e34e193b9
+relecture: docs/audits/ultra/tour-9-remix-1214-relecture.md
+relu: d76deeb3
+filtres: *RemixMemoryWordingTest *SeparationAnimTest *RemixMemoryTest *RemixOneBarTest *SeparationServiceTest *F21CancelSaysCancelledTest
+paquet: cymbale-v2 remix-1214 banc-inst-7-v2
+selftest commun: docs/audits/ultra/portail/2026-12-15-tour-9-cymbale-v2
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

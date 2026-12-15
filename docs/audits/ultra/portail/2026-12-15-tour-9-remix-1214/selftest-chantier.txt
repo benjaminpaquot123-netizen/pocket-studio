@@ -1,0 +1,29 @@
+T5-Ca-14 : garde_id T5-DEFI-COULEURS porté par aucune de ses preuves (@KnownDefect("T5-DEFI-COULEURS") ou test moteur known_defect_t5_defi_couleurs)
+T5-Ad-13 : verdict « banc » sans garde Bench*
+T5-Ca-1 : verdict « appli » dont la preuve n'est ni @KnownDefect ni un essai ❌ daté (un test vert ne prouve pas un défaut ouvert)
+T5-DEFI-TENDANCE : garde_id T5-DEFI-TENDANCE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-TENDANCE") ou test moteur known_defect_t5_defi_tendance)
+T5-DEFI-TENDANCE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_go|incompris)
+T5-DEFI-ECOUTE : garde_id T5-DEFI-ECOUTE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-ECOUTE") ou test moteur known_defect_t5_defi_ecoute)
+T5-DEFI-ECOUTE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_listen|rien)
+T5-VOIR-REGLAGE : garde_id CACHE-B20 porté par aucune de ses preuves (@KnownDefect("CACHE-B20") ou test moteur known_defect_cache_b20)
+T5-VOIR-REGLAGE : « corrigé » absent de base.tsv (mixer_automation|auto_show|reglage-hors-vue)
+D17 : verdict « appli » sans preuve (ni test sans banc existant, ni essai ❌ daté)
+D17 : « corrigé » absent de base.tsv (tuto_kit_download|kit|telechargement)
+f92e3cee5 « vert: DIALOG-19 mood listen button names its mood » : vert sans rouge du même test avant lui
+7b5366810 « vert: Pro thumb button says « Morceaux » (RestesAAppRootSongWordTest) » : vert sans rouge du même test avant lui
+629e6df3f « vert: DIALOG-61 do-it leaves the project untouched again » : vert sans rouge du même test avant lui
+9e091d7c5 « vert: Pro thumb bar keeps its buttons in place with « Morceaux » » : vert sans rouge du même test avant lui
+81c0ad893 « vert: 11 of 13 defect replays held; ec17 and s17 are app defects » : vert sans rouge du même test avant lui
+3ac7cd209 « rouge: SONS-01 acidcore names F♯/C♯ unlike the 303's keys » : rouge sans vert du même test après lui
+44b387994 « rouge: 8 of 15 defect replays fail on d7cd66670 » : rouge sans vert du même test après lui
+dccd8b78c « Merge team banc-inst-7-v2 of tour-9 (audit ultra) » : fusion sans trace du portail
+e06ec81ed « Merge team bancrejeux: integration ccr-80af1a1b-mn0wec into eq/tour-9- » : fusion sans trace du portail
+42bf42abb « Merge team paquet 19 (PREUVES-1, COQUILLE-6, RESTES-3) [skip ci] » : fusion sans trace du portail
+05006faca « Merge team lot restes-3 fix (DIALOG-61 reverted) » : fusion sans trace du portail
+b59827f4b « Merge team lot coquille-6 fix (SEA-42 Morceaux) » : fusion sans trace du portail
+e1fc31f68 « Merge team lot restes-3 into paquet 19 » : fusion sans trace du portail
+a23e04102 « Merge team lot coquille-6 into paquet 19 » : fusion sans trace du portail
+c6aa80926 « Merge team lot preuves-1 into paquet 19 » : fusion sans trace du portail
+2149c1b54 « Merge team paquet 18 (ACCUEIL-ASSISTANT-1, MODELE-NOMS-1, RESTES-2) [s » : fusion sans trace du portail
+6206bd9d7 « Merge team eq/lot-modele-noms-1 (SpacesTest fix) into paquet 18 » : fusion sans trace du portail
+chantier : 28 écarts

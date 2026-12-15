@@ -265,7 +265,12 @@ class ShelfBrowserUi(
     val searchMore: (@Composable (String) -> Unit)? = null,
     /** Audit ultra round 1, n° 12: words put in the search from outside (a pack's « Voir ses sons »), each new one once. */
     val searchAsked: String? = null,
+    /** Remix audit 1215, X2: the workshop's pieces, a folder before « Récents » (null: not offered here). */
+    val pieces: PiecesFolderUi? = null,
 )
+
+/** Remix audit 1215, X2: « Mes bouts », the pieces cut in the workshop: how many, and what the open folder shows. */
+class PiecesFolderUi(val count: Int, val content: @Composable () -> Unit)
 
 /** A folder of « Ma bibliothèque »: the song (or project) its sounds came from. */
 private const val MINE_FOLDER = "$MINE/"

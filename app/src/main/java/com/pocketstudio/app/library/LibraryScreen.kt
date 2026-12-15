@@ -87,6 +87,8 @@ class LibraryUi(
     val title: String? = null,
     /** The sound on the target now (« Kick »), marked in the list where it is (null: none). */
     val current: String? = null,
+    /** Remix audit 1215, X2: the workshop's pieces, first of the folders (null: none to offer). */
+    val pieces: PiecesFolderUi? = null,
 )
 
 class LibraryActions(

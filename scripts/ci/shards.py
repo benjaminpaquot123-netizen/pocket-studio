@@ -711,6 +711,12 @@ def cmd_selftest(_args):
                        known_ignored={"com.x.T05Test": 1}, src=src)[0] == 0)
             expect("check: under test-retry, a class whose source is not found falls back to the XML count",
                    run("retry-no-source", ignores={"com.x.T06Test": 1}, known={"com.x.T06Test": 1}, src=src)[0] == 1)
+            with open(os.path.join(src, "com", "x", "Shared.kt"), "w", encoding="utf-8") as f:
+                f.write("package com.x\n\nclass T04Test {\n    @Test fun a() {}\n}\n\n@Ignore\n/** Why. */\n@Config(\n    sdk = [33]\n)\n"
+                        "class T05Test {\n    @Test fun a() {}\n    @Test fun b() {}\n}\n")
+            expect("check: under test-retry, a class @Ignore above a KDoc and a multi-line annotation is refused",
+                   run("retry-ignore-class", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2},
+                       known_ignored={"com.x.T05Test": 1}, src=src)[0] == 1)
             expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
                                                      known={"com.x.T05Test": 1})[0] == 0)
         finally:

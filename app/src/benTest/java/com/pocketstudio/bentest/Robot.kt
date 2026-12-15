@@ -101,9 +101,10 @@ object Robot {
     private val answers = LinkedBlockingQueue<Boolean>()
 
     fun dir(context: Context) = File(context.filesDir, "bentest")
-    fun carnet(context: Context) = Carnet(File(dir(context), "carnet.tsv"))
-    /** The reprise totale's checklist answers (lot C): « Tout recommencer » never empties it. */
-    fun recette(context: Context) = Recette.Carnet(File(dir(context), "recette.tsv"))
+    /** Robot R1 (D2): opened at this version; a logbook of another version is kept apart ([Carnet.AVANT]). */
+    fun carnet(context: Context) = Carnet.ouvrir(dir(context), BenTestVersion.NOM)
+    /** The reprise totale's checklist answers (lot C): « Tout recommencer » never empties it. Each answer says its version (R1). */
+    fun recette(context: Context) = Recette.Carnet(File(dir(context), "recette.tsv"), BenTestVersion.NOM)
     private fun captures(context: Context) = File(dir(context), "captures")
 
     /** « Écoute au micro »: the 2 s extracts around an anomaly (nothing else of the microphone is kept). */
@@ -187,7 +188,7 @@ object Robot {
         val point = Progression.de(lines, steps)
         val etat = etatDe(point, lines, steps, passage, nExtraits(context))
         val marque = runCatching { menuFile(context).readText().trim().toInt() }.getOrNull()
-        _etat.value = if (resteAuMenu(marque, lines.size)) auMenu(etat) else etat
+        _etat.value = if (resteAuMenu(marque, c.toutes().size)) auMenu(etat) else etat
     }
 
     /**
@@ -238,6 +239,8 @@ object Robot {
             dir(app).mkdirs(); passageFile(app).writeText(passage)
             if (paquet != null) paquetFile(app).writeText(paquet)
             if (retest != null) Retest.ecrireChoix(retestFile(app), retest) else retestFile(app).delete()
+            // Robot R1 (D2): a button of the menu begins a new run; a pick-up ([passage] null) stays in the same one.
+            carnet(app).nouveauPassage(BenTestVersion.NOM)
         }
         val which = passage(app)
         _etat.value = Etat(running = true, passage = which)
@@ -379,7 +382,7 @@ object Robot {
      */
     fun retourMenu(context: Context) {
         if (_etat.value.running) return
-        runCatching { dir(context).mkdirs(); menuFile(context).writeText(carnet(context).lines().size.toString()) }
+        runCatching { dir(context).mkdirs(); menuFile(context).writeText(carnet(context).toutes().size.toString()) }
         _etat.update { auMenu(it) }
     }
 
@@ -445,7 +448,7 @@ object Robot {
             f.isFile && (!c.file.isFile || f.lastModified() >= c.file.lastModified())
         }
         val about = about(context) + listOfNotNull(Progression.de(lines, steps).partiel()?.takeUnless { moteurSeulSeul }?.let { "Rapport" to it })
-        fun rapportMd() = Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS)
+        fun rapportMd() = Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS, avant = runCatching { c.anciennes() }.getOrDefault(emptyList()))
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
@@ -460,10 +463,12 @@ object Robot {
                 part("resume.md") { Scenarios.resume(lines, about) }
             }
             part("carnet.tsv") { if (c.file.isFile) c.file.readText() else "" }
+            // Robot R1 (D2): the logbook of the version before an update, apart (never counted in this report's verdict).
+            if (c.avantFile.isFile) part(Carnet.AVANT) { c.avantFile.readText() }
             part("journal.json") { runCatching { JournalJson.current(about) }.getOrDefault("{}") }
             part("plantage.txt") { CrashReporter.pendingCrash() }
             // Lot C: every recette part begun, even unfinished, goes with the one « Générer le rapport ».
-            part("recette.md") { Recette.rapport(recette(context).lire()) }
+            part("recette.md") { Recette.rapport(recette(context).lire(), version = BenTestVersion.NOM) }
         }
         val pictures = captures(context).listFiles()?.sortedBy { it.name }?.map { "captures/${it.name}" to it }.orEmpty() +
             sons(context).listFiles()?.sortedBy { it.name }?.map { "sons/${it.name}" to it }.orEmpty()

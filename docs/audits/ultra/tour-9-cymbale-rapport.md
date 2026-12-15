@@ -4,6 +4,8 @@ fichiers: project-model/src/main/resources/tutos/acid_techno.json, project-model
 
 tests: com.pocketstudio.model.tuto.Tour9CymbalNotOnOpenHatTest com.pocketstudio.model.Tour9CymbalPadTest com.pocketstudio.app.tuto.Tour9CymbalPathsTest com.pocketstudio.app.rhythm.Tour9TutoRideShapedTest
 
+controle: reporté (mode boost, grande vérification de fin) : tutos acid_techno, hard_techno, trance ; un correcteur ne joue pas de siège, le siège de contrôle tuto reste à jouer sur cette branche
+
 ## Chemins
 - chemin: Tuto acid techno, hard techno, trance, étape Cymbale (cases en pointillé du pad 12) | test: Tour9CymbalPathsTest#tutoCymbalLineIsOffTheOpenHat
 - chemin: Rythme, kit chargé depuis un pack (son du pad Cymbale) | test: Tour9CymbalPathsTest#packKitCymbalPadTakesTheCrashBeforeTheOpenHat

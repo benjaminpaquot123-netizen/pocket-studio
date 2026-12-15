@@ -234,7 +234,7 @@ fun StemBoard(
 }
 
 /** Each stem in its family's colour, as the sounds of that family are everywhere else. */
-private fun stemColor(stem: String): Color = when (stem) {
+internal fun stemColor(stem: String): Color = when (stem) {
     "drums" -> SoundLooks.of("batterie").color
     "bass" -> SoundLooks.of("basse").color
     "vocals" -> SoundLooks.of("voix").color

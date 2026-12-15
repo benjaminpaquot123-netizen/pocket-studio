@@ -29,6 +29,7 @@ internal object CutTestKit {
         override fun savedCuts(setId: String, frames: Long) = kept
         override fun saveCuts(cuts: SongCuts) { kept = cuts }
         override fun play(sel: StemSelection) { played += sel; state.value = state.value.copy(playing = sel) }
+        override fun play(sel: StemSelection, loop: Boolean) = play(sel)
         override fun stop() { stops++; state.value = state.value.copy(playing = null) }
     }
 

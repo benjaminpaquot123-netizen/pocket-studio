@@ -95,16 +95,21 @@ def ci_runs(head):
 
 
 def packet_runs(head):
-    """The runs that are, or may become, this head's full CI. Not a cancelled run; not a green run that skipped a
-    required job (a light run, or a team's « tests » run): it proves nothing about the packet."""
+    """The runs that are, or may become, this head's full CI. Not a cancelled run; not a narrow run (a light run, or
+    a team's « tests » run), green or red: it skipped a required job, it proves nothing about the packet. A red run
+    whose quick checks failed is kept: they run in every scope, the head is red."""
     out = []
     for r in ci_runs(head):
         if r.get("conclusion") == "cancelled":
             continue
-        if r.get("status") == "completed" and r.get("conclusion") == "success":
+        if r.get("status") == "completed":
             jobs = gh_json(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100").get("jobs", [])
-            ok = {j.get("name") for j in jobs if j.get("conclusion") == "success"}
-            if not all(name in ok for name in REQUIRED):
+            by = {j.get("name"): j.get("conclusion") for j in jobs}
+            if r.get("conclusion") == "success":
+                if not all(by.get(name) == "success" for name in REQUIRED):
+                    continue
+            elif (any(c == "success" for n, c in by.items() if (n or "").startswith("Quick checks"))
+                  and any(by.get(name) == "skipped" for name in REQUIRED)):
                 continue
         out.append(r)
     return out

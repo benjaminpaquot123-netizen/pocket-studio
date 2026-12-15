@@ -380,22 +380,54 @@ def merge_roborazzi(shard_dirs, into):
     return summary if seen else None
 
 
-IGNORE_LINE = re.compile(r"^\s*@(?:org\.junit\.)?Ignore\b", re.M)
+COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+TOP_DECL = re.compile(r"^(?:[a-z]+ )*(?:class|object|interface) +(\w+)", re.M)
+IGNORE_ALIAS = re.compile(r"^import +org\.junit\.Ignore +as +(\w+)", re.M)
 
 
 def source_ignores(roots, classes):
-    """{top-level class: @Ignore annotations in its test source} for the classes found under the roots.
+    """{top-level class: tests @Ignore'd in its test source} for the classes declared under the roots (any file name).
     Under org.gradle.test-retry (-Ptest.retry) the JUnit XML loses the assumption's message (CI 1162):
-    a bare <skipped/> then no longer tells an @Ignore from an assumption, the source does."""
-    counts = {}
+    a bare <skipped/> then no longer tells an @Ignore from an assumption, the source does.
+    A class whose declaration is not found is left out (the caller keeps the XML count)."""
+    wanted = {}
     for cls in classes:
-        rel = cls.replace(".", os.sep)
-        for root in roots:
-            for ext in (".kt", ".java"):
-                path = os.path.join(root, rel + ext)
-                if os.path.exists(path):
-                    with open(path, encoding="utf-8") as f:
-                        counts[cls] = counts.get(cls, 0) + len(IGNORE_LINE.findall(f.read()))
+        wanted.setdefault(cls.rsplit(".", 1)[-1], set()).add(cls)
+    counts = {}
+    for root in roots:
+        for path in sorted(glob.glob(os.path.join(root, "**", "*.kt"), recursive=True)
+                           + glob.glob(os.path.join(root, "**", "*.java"), recursive=True)):
+            with open(path, encoding="utf-8") as f:
+                text = COMMENT.sub("", f.read())
+            package = re.search(r"^package +([\w.]+)", text, re.M)
+            package = package.group(1) + "." if package else ""
+            names = ["Ignore", "org.junit.Ignore"] + IGNORE_ALIAS.findall(text)
+            ignore = re.compile(r"@(?:%s)\b(?!\.)" % "|".join(re.escape(n) for n in names))
+            decls = [m for m in TOP_DECL.finditer(text) if package + m.group(1) in wanted.get(m.group(1), ())]
+            if not decls:
+                continue
+            starts = []
+            for m in TOP_DECL.finditer(text):
+                # The class's own annotations (lines starting with « @ » just above it) belong to it.
+                start = m.start()
+                while True:
+                    prev = text.rfind("\n", 0, max(start - 1, 0))
+                    line = text[prev + 1:start].strip()
+                    if start == 0 or not line.startswith("@"):
+                        break
+                    start = prev + 1
+                starts.append((start, m))
+            for i, (start, m) in enumerate(starts):
+                cls = package + m.group(1)
+                if cls not in wanted.get(m.group(1), ()):
+                    continue
+                end = starts[i + 1][0] if i + 1 < len(starts) else len(text)
+                head, body = text[start:m.start()], text[m.start():end]
+                if ignore.search(head):     # the whole class @Ignore'd: each of its tests is
+                    n = max(1, len(re.findall(r"@(?:org\.junit\.)?Test\b", body)))
+                else:
+                    n = len(ignore.findall(body))
+                counts[cls] = counts.get(cls, 0) + n
     return counts
 
 
@@ -468,7 +500,7 @@ def cmd_check(args):
     known_ignored = getattr(args, "known_ignored", KNOWN_IGNORED)
     roots = getattr(args, "ignores_from_source", None)
     if roots:
-        ignores = source_ignores(roots, skips)
+        ignores = {**ignores, **source_ignores(roots, skips)}
     for cls, count in sorted(skips.items()):
         if cls not in known:
             problems.append(f"{cls} saute {count} test(s) (assume ou @Ignore) et n'est pas dans la liste connue "

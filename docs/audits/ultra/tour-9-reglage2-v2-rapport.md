@@ -12,7 +12,7 @@ Branche `eq/tour-9-reglage2-v2` (aussi `eq/reglage2-v2`), depuis `debdd395`. Dé
   vert 1ae14869 (lignes « -- »).
 - Paires rouge/vert refaites (v2) : juge du chantier au même compte que la base debdd395 (84), aucune alerte de paire.
 - Rouge CI 1162 (sauts par assumption pris pour des @Ignore sous test-retry) : `shards.py check
-  --ignores-from-source` compte les @Ignore dans les sources ; rouge 1966a57c4, rejeu CI 1162 : 151 → 0 problème.
+  --ignores-from-source` compte les @Ignore dans les sources ; rouge 1966a57c4 et 70371fa1b, rejeu CI 1162 : 151 → 0 problème.
 - pytest scripts/ci : 25 verts ; shards.py policy OK ; garde-transverse vert.
 
 Ce qui n'est pas vert : rien dans le lot. Limites notées : en workflow_dispatch, seul head^1..head est vérifié ;

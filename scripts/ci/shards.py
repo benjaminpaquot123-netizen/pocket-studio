@@ -668,6 +668,17 @@ def cmd_selftest(_args):
             expect("check: under test-retry, a known @Ignore in the source passes",
                    run("retry-ignore-known", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2},
                        known_ignored={"com.x.T05Test": 1}, src=src)[0] == 0)
+            os.remove(t05)
+            with open(os.path.join(src, "com", "x", "Shared.kt"), "w", encoding="utf-8") as f:
+                f.write("package com.x\nimport org.junit.Ignore as Off\n\nclass T04Test {\n    @Test @Ignore fun a() {}\n}\n\n"
+                        "@RunWith(X::class)\nclass T05Test {\n    @Test fun a() {}\n    // @Ignore\n    @Test @Off fun b() {}\n}\n")
+            expect("check: under test-retry, an @Ignore after another annotation, in a file named otherwise, is refused",
+                   run("retry-ignore-shared", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2}, src=src)[0] == 1)
+            expect("check: under test-retry, the @Ignore of another class of the same file is not counted",
+                   run("retry-ignore-shared-known", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2},
+                       known_ignored={"com.x.T05Test": 1}, src=src)[0] == 0)
+            expect("check: under test-retry, a class whose source is not found falls back to the XML count",
+                   run("retry-no-source", ignores={"com.x.T06Test": 1}, known={"com.x.T06Test": 1}, src=src)[0] == 1)
             expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
                                                      known={"com.x.T05Test": 1})[0] == 0)
         finally:

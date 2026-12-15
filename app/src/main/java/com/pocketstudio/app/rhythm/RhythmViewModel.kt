@@ -7825,6 +7825,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     @androidx.annotation.VisibleForTesting
     internal var tutoKitDecodeForTest: ((java.io.File) -> com.pocketstudio.app.audio.Pcm)? = null
 
+    /** The kit's cymbal rendered on the bench (Robolectric has no engine). */
+    @androidx.annotation.VisibleForTesting
+    internal var tutoRideRenderForTest: (() -> com.pocketstudio.app.audio.Pcm)? = null
+
     /** A downloaded pack as a kit ([com.pocketstudio.model.PackKits]): each pad's sound decoded, then all placed at once. */
     private fun loadPackKit(m: com.pocketstudio.model.PackManifest) {
         if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) {

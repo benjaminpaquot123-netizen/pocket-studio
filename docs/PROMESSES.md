@@ -114,3 +114,4 @@
 - [ ] 2026-12-14 BenStudio Test compilée et envoyée dès que les 3 paquets (reglage2+robot-r1 ; bancrejeux+robot-r2+robot-r4a ; ec17-s17+cymbale) sont entrés et que la CI de l'intégration est verte. Go donné d'avance par Benjamin (« Le go je te le donne en avance »).
 - [ ] 2026-12-15 : prochaine BenStudio Test seulement avec toutes les réparations du rapport v34 (choix 1A) ; boutons de test sans sous-menu, un bouton par fonction ; tests verts en v34 et avant retirés et anciens rapports effacés (choix C). État : lots ouverts ou en file.
 - [ ] 2026-12-15 audit Remix + atelier de découpe (toutes les coupes enregistrées, intégration facile dans le morceau, intuitif et agréable) : AUDIT-REMIX-1215 lancé (Opus très élevé + 2 agents), puis ses lots de réparation
+- [ ] 2026-12-15 écouter le remix sur les 2 vraies chansons d'exemple de Benjamin (gardées hors git) une fois l'atelier de découpe réparé

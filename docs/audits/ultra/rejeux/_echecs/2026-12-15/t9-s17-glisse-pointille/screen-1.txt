@@ -1,0 +1,37 @@
+Écran 1 (540x1170)
+icône ✓ « Meu projeto 1 Salvo » @ 274,38
+bouton « Pro » @ 492,39
+icône (dossier ouvert) @ 151,119
+icône ● @ 408,119
+bouton ▶ « esta parte » @ 487,119
+bouton « A » ▾ @ 332,119
+bouton « 126 BPM » @ 46,200
+bouton « ? » @ 495,200
+texte « O sino Capítulo 5/14 · Etapa 1/1 · 1/2 · Pro » @ 178,307
+icône (liste) « Capítulos » @ 391,308
+icône ⌄ @ 483,308
+texte « Sua vez: crie a faixa Melodia (som “Sino FM”): Lá Dó Lá, Mi Dó Lá, depois Lá Dó Lá e um Mi sustentado. “Copiar nos próximos compassos”. » [coupé] @ 270,395
+bouton « Baixar o kit Techno de Detroit (6 MB) » @ 185,467
+texte « Mais tarde » @ 428,467
+texte « ▸ Por quê? » @ 270,549
+icône « Continuar lendo » ⌄ @ 270,603
+bouton ⊕ «   Criar a faixa Melodia » @ 270,675
+bouton ▶ «  Ouvir o exemplo » @ 142,773
+bouton (œil) «  Mostre-me » @ 397,773
+icône ← «  Anterior » @ 112,868
+icône « Próximo  » → @ 427,868
+icône (dossier ouvert) « Músicas » @ 53,953
+icône ↶ « Desfazer » @ 139,953
+icône ↷ « Refazer » [désactivé] @ 203,953
+bouton ▶ « a música » @ 287,953
+texte « 126 Andamento » @ 404,953
+icône (trois points reliés) « Compartilhar » @ 502,953
+onglet (ligne brisée et points) « Estrutura » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mais » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

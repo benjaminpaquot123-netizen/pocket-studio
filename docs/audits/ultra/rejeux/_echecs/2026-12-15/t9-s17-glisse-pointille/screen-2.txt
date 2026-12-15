@@ -1,0 +1,49 @@
+Écran 2 (540x1170)
+icône ✓ « Meu projeto 1 Salvo » @ 274,38
+bouton « Pro » @ 492,39
+icône (dossier ouvert) @ 151,119
+icône ● @ 408,119
+bouton ▶ « esta parte » @ 487,119
+bouton « A » ▾ @ 332,119
+bouton « 126 BPM » @ 46,200
+bouton « ? » @ 495,200
+bouton « Acordes String machine » [coupé] @ 23,281
+bouton « Baixo redondo » @ 110,281
+bouton « Melodia Sino FM » ⋮ @ 291,281
+icône ♪ « Som » @ 458,282
+image ← @ 10,282
+image → @ 529,282
+texte « Parte: A » @ 74,350
+bouton « Melodia · compasso 1/8 → Faltam tocar 10 notas pontilhadas » @ 270,443
+texte « comp. » @ 69,535
+bouton « 1 » @ 297,543
+dessin « Fá4 » [coupé] @ 69,578
+dessin « Mi4 » @ 69,585
+dessin « Ré♯4 » @ 69,594
+dessin « Ré4 » @ 69,603
+dessin « Dó♯4 » @ 69,612
+dessin « Dó4 » @ 69,621
+dessin « Si3 » @ 69,630
+dessin « Lá♯3 » @ 69,639
+dessin « Lá3 » @ 69,648
+dessin « Sol♯3 » [coupé] @ 69,655
+dessin « Grade de notas: 0 nota » [coupé] @ 297,617
+texte « O sino Capítulo 5/14 · Etapa 1/1 · 2/2 · Pro » @ 178,726
+icône (liste) « Capítulos » @ 391,727
+icône ⌃ @ 483,727
+icône « Sua vez: crie a faixa Melodia (som “Sino FM”): Lá Dó Lá, Mi Dó Lá, depois Lá Dó Lá e um Mi sustentado. “Copiar nos próximos compassos”. Ler » ⌃ @ 270,857
+icône (dossier ouvert) « Músicas » @ 53,953
+icône ↶ « Desfazer » @ 139,953
+icône ↷ « Refazer » [désactivé] @ 203,953
+bouton ▶ « a música » @ 287,953
+texte « 126 Andamento » @ 404,953
+icône (trois points reliés) « Compartilhar » @ 502,953
+onglet (ligne brisée et points) « Estrutura » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mais » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentários » @ 136,1140

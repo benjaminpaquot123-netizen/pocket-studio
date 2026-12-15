@@ -1,0 +1,31 @@
+Écran 10 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simples » @ 367,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 120 Andamento » @ 130,144
+bouton « ? » @ 543,144
+icône ← «  Minha música » @ 175,244
+texte « Remix » @ 408,244
+titre « SEPARAR UMA MÚSICA » [coupé] @ 294,310
+bouton « ? » [coupé] @ 515,301
+texte « No máximo 7 minutos. As 3 últimas músicas separadas ficam guardadas, além das que alguma das suas músicas usa. » @ 294,478
+titre « Ma chanson préférée » @ 258,722
+icône (poubelle) @ 510,774
+texte « 0:40 · 120 BPM · Lá menor » @ 258,822
+texte « Sua música: 120 BPM » [coupé] @ 233,904
+bouton (boussole) « Guia  · Crie a base 5 % » ⌃ [état « recolhido »] @ 294,959
+icône ▶ « a música » @ 231,1047
+texte « 120 Andamento » @ 408,1046
+icône ↶ « Desfazer » [désactivé] @ 42,1047
+image ↷ @ 116,1037
+icône ⋮ « Mais » @ 545,1047
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

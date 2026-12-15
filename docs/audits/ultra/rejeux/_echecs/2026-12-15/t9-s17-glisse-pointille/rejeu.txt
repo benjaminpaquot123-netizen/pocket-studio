@@ -1,0 +1,4 @@
+oracle non tenu : « Falta tocar 1 nota pontilhada » absent
+  dernier écran différent de l'origine : écran 5, empreinte 6ae1e03f88 (origine 6d304d26a7), première ligne différente : origine « dessin @ 270,100 », rejeu « icône ✓ « Meu projeto 1 Salvo » @ 274,38 »
+  pas 1 : bouton «  Ouvir o exemplo » (tuto_listen) déplacé (maintenant en 142,773), sous le doigt : tuto_need «   Criar a faixa Melodia »
+  pas 3 : bouton « Continuar lendo » (tuto_text_more) absent, sous le doigt : rien

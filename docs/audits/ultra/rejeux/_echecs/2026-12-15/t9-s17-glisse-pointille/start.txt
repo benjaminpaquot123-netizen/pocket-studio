@@ -1,0 +1,14 @@
+lang=pt-BR
+device=phone360
+font=130
+mode=pro
+amenee=tuto:detroit:5
+gestes.max=40
+mission=tuto-pro
+profil=pro
+niveau=4
+rejeu=/home/user/pocket-studio/docs/audits/ultra/rejeux/t9-s17-glisse-pointille
+rejeu.origine=/home/user/pocket-studio/docs/audits/ultra/sieges/tour-9/controle/t9-17/a
+rejeu.n=4
+rejeu.attendu=Falta tocar 1 nota pontilhada
+rejeu.absent=Faltam tocar 2 notas

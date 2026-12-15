@@ -1,0 +1,2 @@
+oracle non tenu : « Pince para ampliar » absent
+  dernier écran différent de l'origine : écran 18, empreinte 8566df1261 (origine c81381c2c0), première ligne différente : origine « icône (dossier ouvert) @ 125,42 », rejeu « icône (dossier ouvert) ✓ @ 161,42 »

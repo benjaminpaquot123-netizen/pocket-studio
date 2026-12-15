@@ -1,0 +1,47 @@
+#0 SIEGE lang=pt-BR device=phone360 font=130 mode=pro theme=- fresh=non gestes.max=40 lit=oui main=both amenee=tuto:detroit:5 rejeu=/home/user/pocket-studio/docs/audits/ultra/rejeux/t9-s17-glisse-pointille rejeu.n=4
+#0 PREMIER ECRAN reel_s=4.4 simule_s=2.4 jvm_s=8.9 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:detroit:5
+#0 AMENEE > touche 270 864 (launch_learn)
+#0 AMENEE > touche 270 977 (mode_card_pro)
+#0 AMENEE > touche 270 508 (tuto_style_detroit)
+#0 AMENEE chapitres 1 à 4 construits dans le projet
+#0 AMENEE > touche 391 328 (tuto_chapters)
+#0 AMENEE > touche 270 1093 (tuto_quit)
+#0 AMENEE > touche 135 863 (tuto_resume)
+#0 AMENEE chapitres 1 à 4 cochés (16 étapes)
+#0 AMENEE > touche 391 308 (tuto_chapters)
+#0 AMENEE > touche 270 549 (tuto_chapter_4)
+#0 AMENEE prête (tuto_panel/tab_Sons)
+#1 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE a9ea1adf3e | project=p-a36c98f4 tuto=detroit/Pro active=true step=lead_do done=16 chapters=1,2,3,4 playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « Compartilhar » ellipsized (« … »)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 ETIQUETTE tuto_need : 270 675
+#1 > touche 270 675
+#1 DOIGT tuto_need «   Criar a faixa Melodia »
+#1 REJEU bouton «  Ouvir o exemplo » (tuto_listen) déplacé (maintenant en 142,773), sous le doigt : tuto_need «   Criar a faixa Melodia »
+#2 ROUTE tab_Sons | MODE pro | EMPREINTE 6ae1e03f88 | project=p-a36c98f4 tuto=detroit/Pro active=true step=lead_do done=16 chapters=1,2,3,4 playing=false
+#2 SON Son : rien ne joue.
+#2 LAYOUT CUT « Sua vez: crie a faixa Melodia (som “Sino FM”): Lá Dó Lá, Mi Dó Lá, depois Lá Dó Lá e um Mi sustentado. “Copiar nos próximos compassos”. » ellipsized (« … »)
+#2 LAYOUT TARGET « Mi4 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Ré♯4 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Ré4 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Dó♯4 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Dó4 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Si3 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Lá♯3 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Lá3 Tocar » 36 x 6 dp (touch 48 x 48)
+#2 > attends 1
+#3 ROUTE tab_Sons | MODE pro | EMPREINTE 6ae1e03f88 | project=p-a36c98f4 tuto=detroit/Pro active=true step=lead_do done=16 chapters=1,2,3,4 playing=false
+#3 SON Son : rien ne joue.
+#3 > glisse 145 584 200 584
+#3 DOIGT rien
+#3 REJEU bouton « Continuar lendo » (tuto_text_more) absent, sous le doigt : rien
+#4 ROUTE tab_Sons | MODE pro | EMPREINTE 6ae1e03f88 | project=p-a36c98f4 tuto=detroit/Pro active=true step=lead_do done=16 chapters=1,2,3,4 playing=false
+#4 SON Son : rien ne joue.
+#4 > attends 1
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE 6ae1e03f88 | project=p-a36c98f4 tuto=detroit/Pro active=true step=lead_do done=16 chapters=1,2,3,4 playing=false
+#5 SON Son : rien ne joue.
+#5 BENCH-FLAG where=seat.oracle want="« Falta tocar 1 nota pontilhada » à l'écran" saw="oracle non tenu : « Falta tocar 1 nota pontilhada » absent" waited=3734 screen=tab_Sons
+#5 BENCH-VERDICT fail where=seat.oracle why="rejeu : oracle non tenu : « Falta tocar 1 nota pontilhada » absent"
+#5 FIN : rejeu : oracle non tenu : « Falta tocar 1 nota pontilhada » absent

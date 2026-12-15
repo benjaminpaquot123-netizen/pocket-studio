@@ -589,6 +589,7 @@ StreamInfo AudioHost::info() {
     }
     StreamInfo info;
     info.restarts = restarts_;
+    info.outputFallback = outputFallback_.load(std::memory_order_relaxed);
     if (!output_) {
         info.xruns = lastXruns_;
         std::lock_guard<std::mutex> last(infoLock_);

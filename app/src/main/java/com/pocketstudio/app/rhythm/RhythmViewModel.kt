@@ -2060,7 +2060,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         editAudio(id) { it.copy(name = name.trim()) }
     }
 
-    fun setAudioTrackColor(id: Int, color: Int) = editAudio(id) { it.copy(color = color) }
+    // Remix audit 1215, X7: a colour picked by hand wins over the workshop piece's one its clip kept.
+    fun setAudioTrackColor(id: Int, color: Int) = editAudio(id) { it.copy(color = color, clip = it.clip?.copy(color = 0)) }
 
     /** The audio track whose own ● (« Enregistrer », « Nouvelle prise ») was used last. */
     private var lastRecordTrack = -1
@@ -7394,7 +7395,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return made
         }
 
-        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double): Int? {
+        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double): Int? =
+            putOnNewAudioTrack(pcm, name, atStep, bpm, 0)
+
+        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double, color: Int): Int? {
             if (project.value.addAudioTrack(name) == null) return null
             val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
             padSamples.register(prepared)
@@ -7409,7 +7413,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 val bars = AudioClip.barsFor(pcm.seconds, p.tempoBpm, p.beatsPerBar)
                 val clip = AudioClip(
                     sample.file, sample.name, seconds = pcm.seconds, start = atStep, loopSteps = bars * p.stepsPerBar,
-                    song = song, once = !song, bpm = bpm, scene = if (song) null else p.scene,
+                    song = song, once = !song, bpm = bpm, scene = if (song) null else p.scene, color = color,
                 )
                 next.withAudioTrack(added.copy(clip = clip))
             }
@@ -7421,9 +7425,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         override suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double) =
-            liveRemix.place(scene, pcm, name, bpm, stem, fromSeconds, say = false)
+            putInRemixCell(pcm, name, scene, bpm, stem, fromSeconds, 0)
 
-        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) {
+        override suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double, color: Int) =
+            liveRemix.place(scene, pcm, name, bpm, stem, fromSeconds, say = false, color = color)
+
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) = putOnLivePad(pcm, name, pad, bpm, 0)
+
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) {
             val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
             padSamples.register(prepared)
             // One undo step: the grid grown to show the pad, and its sound.
@@ -7432,8 +7441,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 val seconds = prepared.info.seconds
                 // Step 4f: a loop of the song (cut at [bpm]) follows the project's tempo, as a library loop.
                 val follows = bpm > 0.0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, p.tempoBpm)
-                val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm), bpm = bpm)
-                else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm))
+                // Remix audit 1215, X7: the workshop piece's colour, kept by the pad.
+                val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm), bpm = bpm, color = color)
+                else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm), color = color)
                 p.copy(live = p.live.copy(size = size).with(pad, clip))
             }
             pushLive()

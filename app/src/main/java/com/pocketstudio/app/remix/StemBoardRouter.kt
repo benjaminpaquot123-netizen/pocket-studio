@@ -74,6 +74,13 @@ interface StemBoardHost {
     /** [pcm] on live pad [pad], named [name]; [bpm]: its tempo (a loop then follows the project's, 0: unknown). */
     suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double = 0.0)
 
+    /** Remix audit 1215, X7: [putOnNewAudioTrack] whose clip keeps the workshop piece's [color] (0: none). */
+    suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double, color: Int): Int? =
+        putOnNewAudioTrack(pcm, name, atStep, bpm)
+
+    /** Remix audit 1215, X7: [putOnLivePad] whose pad keeps the workshop piece's [color] (0: none). */
+    suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) = putOnLivePad(pcm, name, pad, bpm)
+
     /**
      * [pcm] kept in « Ma bibliothèque » named [name], filed under [kind], at [bpm] with song
      * [setId]'s key; A9 (audit remix 1215): cut from frames [start] to [end] of that song, which the
@@ -103,6 +110,10 @@ interface StemBoardHost {
      * column, named [name], taken from stem [stem] at [fromSeconds] into the song; one undo step.
      */
     suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double) {}
+
+    /** Remix audit 1215, X7: [putInRemixCell] whose cell keeps the workshop piece's [color] (0: none). */
+    suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double, color: Int) =
+        putInRemixCell(pcm, name, scene, bpm, stem, fromSeconds)
 
     /** Remix audit 1215, W8: the project's last step undone (the piece just put); a stand-in may ignore it. */
     fun undo() {}
@@ -261,7 +272,7 @@ class StemBoardRouter(
                 launchWork(tr("%s vers une piste audio…", label)) {
                     var bpm = 0.0
                     val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
-                    val track = host.putOnNewAudioTrack(pcm, name, step, bpm)
+                    val track = host.putOnNewAudioTrack(pcm, name, step, bpm, colorOf(sel))
                         ?: return@launchWork tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad.")
                     // Remix audit 1215, P8: where it is (the song's bar and its part), and « Voir » takes the user there.
                     _state.update { it.copy(placed = track) }
@@ -300,7 +311,7 @@ class StemBoardRouter(
                     var bpm = 0.0
                     val pcm = cut(sel, fitted = false) { bpm = it } ?: return@launchWork null
                     val name = StemRouting.cellName(host.project().remix.cells.map { it.name }, french)
-                    host.putInRemixCell(pcm, name, scene, bpm, sel.stem, sel.startFrame / StemSelection.SAMPLE_RATE.toDouble())
+                    host.putInRemixCell(pcm, name, scene, bpm, sel.stem, sel.startFrame / StemSelection.SAMPLE_RATE.toDouble(), colorOf(sel))
                     landed(sel, Landing(sel, Landing.Kind.LIVE))
                     tr("« %1\$s » est dans la case Remix de la brique %2\$s.", label, letter)
                 }
@@ -324,7 +335,7 @@ class StemBoardRouter(
                     val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
                     for (pad in pads) {
                         val name = host.project().live.at(pad)?.name ?: StemRouting.nextName(names, french)
-                        host.putOnLivePad(pcm, name, pad, bpm)
+                        host.putOnLivePad(pcm, name, pad, bpm, colorOf(sel))
                         onLivePads[sel] = pad to name
                         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame,
                             com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad))
@@ -349,6 +360,15 @@ class StemBoardRouter(
     private fun alreadyOnLivePad(sel: StemSelection, p: Project): Pair<Int, String>? =
         onLivePads[sel]?.takeIf { (pad, name) -> p.live.at(pad)?.name == name }
 
+    /**
+     * Remix audit 1215, X7: the colour of the workshop piece [sel] is (one of [CutShelf.COLORS]), so
+     * the pad, the cell or the clip it lands on wears it; 0 when it is no piece of the shelf.
+     */
+    private fun colorOf(sel: StemSelection): Int =
+        host.cutShelf()?.pieces(sel.setId, sel.stem)
+            ?.firstOrNull { it.start == sel.startFrame && it.end == sel.endFrame }
+            ?.color?.takeIf { it in 1..com.pocketstudio.model.CutShelf.COLORS } ?: 0
+
     /** The first empty live pad, or null. */
     private fun freeLivePad(p: Project): Int? = (0 until LivePads.MAX).firstOrNull { p.live.at(it) == null }
 
@@ -360,7 +380,7 @@ class StemBoardRouter(
         launchWork(tr("%1\$s vers le pad live %2\$d…", label, pad + 1)) {
             var bpm = 0.0
             val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
-            host.putOnLivePad(pcm, name, pad, bpm)
+            host.putOnLivePad(pcm, name, pad, bpm, colorOf(sel))
             onLivePads[sel] = pad to name
             landed(sel, Landing(sel, kind, pad = if (kind == Landing.Kind.PAD) pad else -1))
             tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(name), pad + 1)
@@ -487,7 +507,7 @@ class StemBoardRouter(
                         joinedAtTheirPlace(src, pieces)
                     } ?: return@launchWork gone()
                     if (StemRouting.isSilent(joined)) return@launchWork tr("Ce morceau de la piste est muet : rien n'a été posé.")
-                    val track = host.putOnNewAudioTrack(joined, name, step, bpm)
+                    val track = host.putOnNewAudioTrack(joined, name, step, bpm, colorOf(pieces.first()))
                         ?: return@launchWork tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad.")
                     _state.update { it.copy(placed = track) }
                     StemRouting.piecesSaid(p, pieces.size, DefaultNames.shown(name), step)

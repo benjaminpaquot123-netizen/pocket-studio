@@ -4630,7 +4630,7 @@ fun mixerStrips(p: com.pocketstudio.model.Project, hideFirst: Boolean = false): 
             com.pocketstudio.app.mixer.StripInfo(com.pocketstudio.model.InstrumentTrack.mixerChannel(t.id), t.name, com.pocketstudio.ui.trackColor(t.color))
         } +
         p.audioTracks.map { t ->
-            com.pocketstudio.app.mixer.StripInfo(com.pocketstudio.model.AudioTrack.mixerChannel(t.id), t.name, com.pocketstudio.ui.trackColor(t.color))
+            com.pocketstudio.app.mixer.StripInfo(com.pocketstudio.model.AudioTrack.mixerChannel(t.id), t.name, com.pocketstudio.app.audiotracks.audioTrackColor(t))
         } +
         // Step 5a: the song's group strip, named after it (its four stems under it, see SongTracksCard).
         (
@@ -4684,7 +4684,7 @@ fun timelineRows(
         // Where its take is really heard in each part (its scene's parts, its place in the song).
         val clip = t.clip
         com.pocketstudio.app.session.TimelineRow(
-            com.pocketstudio.model.SongPart.audio(t.id), t.name, com.pocketstudio.ui.trackColor(t.color), spans = p.audioSpans(t.id),
+            com.pocketstudio.model.SongPart.audio(t.id), t.name, com.pocketstudio.app.audiotracks.audioTrackColor(t), spans = p.audioSpans(t.id),
             peaks = clip?.let { info[it.file]?.peaks },
             takeSteps = clip?.steps(p.tempoBpm) ?: 0,
             takeStart = if (clip?.song == true) clip.start else -1,
@@ -4927,7 +4927,7 @@ internal fun LivePadsRoute(
     com.pocketstudio.app.session.LivePadsFullScreen(
         pads, padsActions, close,
         tempoBpm = ui.project.tempoBpm, beatsPerBar = ui.project.beatsPerBar, playing = ui.playing, clockOf = ui.clockOf,
-        colorOf = { i, clip -> com.pocketstudio.app.session.livePadColor(clip.name, i, tracks) },
+        colorOf = { i, clip -> com.pocketstudio.app.session.livePadColor(clip, i, tracks) },
         // ▶ means the same as on the Live page: the scene shown, not the song.
         togglePlay = { if (ui.playing) vm.togglePlay() else vm.launchRow(ui.project.scene) },
         effects = { m -> com.pocketstudio.app.live.LiveFx(ui, columns, actions, m, fx) },
@@ -5356,7 +5356,7 @@ internal fun simpleTracks(p: Project, hideFirst: Boolean = false, mix: Boolean =
     ) + p.instrumentTracks.filter { !(firstHidden && it.id == 0) }.map { t ->
         track(com.pocketstudio.model.SongPart.inst(t.id), com.pocketstudio.model.InstrumentTrack.mixerChannel(t.id), com.pocketstudio.model.DefaultNames.shown(t.name), com.pocketstudio.ui.trackColor(t.color))
     } + p.audioTracks.map { t ->
-        track(com.pocketstudio.model.SongPart.audio(t.id), com.pocketstudio.model.AudioTrack.mixerChannel(t.id), com.pocketstudio.model.DefaultNames.shown(t.name), com.pocketstudio.ui.trackColor(t.color))
+        track(com.pocketstudio.model.SongPart.audio(t.id), com.pocketstudio.model.AudioTrack.mixerChannel(t.id), com.pocketstudio.model.DefaultNames.shown(t.name), com.pocketstudio.app.audiotracks.audioTrackColor(t))
     }
 }
 

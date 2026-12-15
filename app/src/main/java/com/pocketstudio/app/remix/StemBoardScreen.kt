@@ -80,6 +80,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.separation.Demucs
@@ -631,10 +632,20 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
     val message by remember(work) { derivedStateOf { work.value.message } }
     NeonCard(accent = if (sel != null) Neon.Cyan else Neon.Outline, modifier = Modifier.testTag("board_actions")) {
         if (sel == null) {
-            Text(
-                tr("Glisse sur une courbe pour choisir. Deux doigts : zoom."),
-                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-            )
+            // R8: one line while it fits at the smallest size (as HeldFx's title); two lines, words whole, past that.
+            val hint = tr("Glisse sur une courbe pour choisir. Deux doigts : zoom.")
+            val style = MaterialTheme.typography.bodyMedium
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                val oneLine = remember(hint, style, constraints.maxWidth) {
+                    measurer.measure(hint, style.copy(fontSize = 11.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+                }
+                Text(
+                    hint, style = style, color = Neon.TextSecondary, maxLines = if (oneLine) 1 else 2, softWrap = !oneLine,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, style.fontSize), overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("board_hint"),
+                )
+            }
         } else {
             val listening = playing?.let { it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

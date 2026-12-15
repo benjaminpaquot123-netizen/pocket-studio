@@ -31,11 +31,13 @@ class BoardHintOneLineTest {
 
     @Test fun atTheLargeText() = check(1.3f, 2)
 
-    private fun check(scale: Float, most: Int) {
+    @Test fun onANarrowPhone() = check(1f, 1, 360)
+
+    private fun check(scale: Float, most: Int, wide: Int = 411) {
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
-                PocketStudioTheme { Box(Modifier.size(411.dp, 800.dp)) { StemBoard(BoardTestKit.ui(), BoardTestKit.Actions(), onClose = {}) } }
+                PocketStudioTheme { Box(Modifier.size(wide.dp, 800.dp)) { StemBoard(BoardTestKit.ui(), BoardTestKit.Actions(), onClose = {}) } }
             }
         }
         compose.waitForIdle()

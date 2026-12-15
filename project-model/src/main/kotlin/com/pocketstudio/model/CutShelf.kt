@@ -395,6 +395,8 @@ data class CutShelf(
 
         /** Copies and pieces of other projects included: beyond it nothing more is copied or brought in. */
         const val MAX_SONG_PIECES = 600
+        /** W9: what a piece says it serves, the last ones first: beyond it the oldest is forgotten. */
+        const val USES = 3
         private const val MAX_TITLE = 80
         private const val MAX_ID = 64
         private const val MAX_KIND = 16

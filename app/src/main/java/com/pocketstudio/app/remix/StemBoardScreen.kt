@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
@@ -686,23 +685,24 @@ private fun BoardActionsBar(
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 val padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad")) { Text("→ Pad") }
-                // REV-196 (L23): « → Pad » takes the first free pad; this one lets the user choose it.
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad(ask = true)) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad_pick")) {
-                    Text("→ " + tr("Choisir le pad"))
-                }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_instrument")) {
-                    Text("→ " + tr("Instrument"))
+                // Audit remix 1215, W5: the cut screen's three words, in its order; then the two extra ways.
+                // No « Garder dans ma bibliothèque »: every piece cut is already on the workshop's shelf.
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad")) {
+                    Text(tr("Sur un pad"))
                 }
                 OutlinedButton(onClick = { actions.send(sel, StemDestination.Track()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_track")) {
-                    Text("→ " + tr("Piste"))
+                    Text(tr("Dans le morceau"))
                 }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Live) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_live")) { Text("→ Live") }
-            }
-            // Owner (2026-10-29): any piece of the song, kept for every project in « Ma bibliothèque ».
-            OutlinedButton(onClick = { actions.send(sel, StemDestination.Mine) }, modifier = item(Modifier.fillMaxWidth()).testTag("board_to_library")) {
-                Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
-                Text(" " + tr("Garder dans ma bibliothèque"))
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Live) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_live")) {
+                    Text(tr("Dans le Live"))
+                }
+                // REV-196 (L23): « Sur un pad » takes the first free pad; this one lets the user choose it.
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad(ask = true)) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad_pick")) {
+                    Text(tr("Choisir le pad"))
+                }
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_instrument")) {
+                    Text(tr("Instrument"))
+                }
             }
         }
         if (sel == null || sel.stem == VOCALS_STEM) {

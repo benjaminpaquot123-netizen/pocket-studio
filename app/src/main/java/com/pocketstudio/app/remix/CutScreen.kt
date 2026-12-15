@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.LastPage
 import androidx.compose.material.icons.filled.Loop
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.ViewDay
@@ -565,7 +564,7 @@ private fun CutHeader(ui: StemBoardUi, model: CutModel, actions: StemBoardAction
                 // « Un bout »: one « ? » for the whole screen (its bars, its two listens, where it goes).
                 if (model.single) com.pocketstudio.ui.HelpDot(
                     com.pocketstudio.app.help.ScreenHelp.CUT_BOUT,
-                    about = listOf("cut_play", "cut_auto", "cut_magnet", "cut_start", "cut_end", "cut_span_play", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"),
+                    about = listOf("cut_play", "cut_auto", "cut_magnet", "cut_start", "cut_end", "cut_span_play", "cut_to_pads", "cut_to_track", "cut_to_live"),
                 )
                 else com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.CUT_TOOLS, about = listOf("cut_here", "cut_start", "cut_end", "cut_remove", "cut_loop", "cut_wave_piece_#"))
             }
@@ -826,7 +825,7 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
             // Lot « Aide à jour »: in this row (48 dp, the button's): the screen keeps its height.
             com.pocketstudio.ui.HelpDot(
                 com.pocketstudio.app.help.ScreenHelp.CUT_SEND,
-                about = listOf("cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track", "cut_piece_*", "cut_all"),
+                about = listOf("cut_to_pads", "cut_to_track", "cut_to_live", "cut_piece_*", "cut_all"),
             )
             Spacer(Modifier.weight(1f))
             TextButton(onClick = model::chooseAll, enabled = pieces.isNotEmpty(), modifier = Modifier.testTag("cut_all")) {
@@ -965,14 +964,14 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val enabled = sels.isNotEmpty() && busy == null
             // Lot F51, SONS-08: a piece already on a pad is asked about before a copy is made.
-            Send(Icons.Filled.GridView, tr("Sur les pads"), "cut_to_pads", enabled, main = true) {
+            // Audit remix 1215, W5: the same three words, in the same order, here and on the board. No « Garder »:
+            // every piece cut is already on the workshop's shelf.
+            Send(Icons.Filled.GridView, tr("Sur un pad"), "cut_to_pads", enabled, main = true) {
                 if (CutVisits.onPads(actions, sels)) again = sels
                 else { CutVisits.sentToPads(actions, sels); send(sels, StemDestination.Pad()) }
             }
+            Send(Icons.Filled.ViewDay, tr("Dans le morceau"), "cut_to_track", enabled) { send(sels, StemDestination.Track()) }
             Send(Icons.Filled.ViewStream, tr("Dans le Live"), "cut_to_live", enabled) { send(sels, StemDestination.Live) }
-            // The bookmark of « Garder dans ma bibliothèque » (Tableau des pistes), not a favourite's star.
-            Send(Icons.Filled.BookmarkAdd, tr("Garder"), "cut_to_library", enabled) { send(sels, StemDestination.Mine) }
-            Send(Icons.Filled.ViewDay, tr("Sur une piste"), "cut_to_track", enabled) { send(sels, StemDestination.Track()) }
         }
     }
 }
@@ -980,7 +979,7 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
 /** « Un bout »'s instruction: on top of the curve at a normal font (tour 7, lot 2 D3), in the send bar otherwise. */
 @Composable
 private fun SpanHint() = Text(
-    tr("Place Début et Fin, puis mets ce bout sur un pad ou une piste."),
+    tr("Place Début et Fin, puis mets ce bout sur un pad ou dans le morceau."),
     style = MaterialTheme.typography.titleSmall, color = Neon.TextSecondary, modifier = Modifier.testTag("cut_chosen"),
 )
 

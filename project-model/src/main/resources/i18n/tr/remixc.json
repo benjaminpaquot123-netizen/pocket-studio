@@ -24,11 +24,12 @@
   "Pince pour zoomer": "Yakınlaştırmak için sıkıştır",
   "Plus de pad libre pour le dernier bout.": "Son parça için boş pad kalmadı.",
   "Plus de pad libre pour les %d derniers bouts.": "Son %d parça için boş pad kalmadı.",
-  "Sur une piste": "Bir kanala",
+  "Dans le morceau": "Şarkıya",
   "Tes bouts · %d": "Parçaların · %d",
   "Tout choisir": "Hepsini seç",
   "sur le temps": "vuruşta",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" sahiplerine aittir: bu remiksi kişisel kullanım için sakla.",
   "À la mesure": "Ölçü",
-  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d parça yeni ses kanalı \"%2$s\" üzerinde, şarkıdaki yerlerinde: ilki %3$d. ölçüde, \"%4$s\" bölümünün içinde."
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d parça yeni ses kanalı \"%2$s\" üzerinde, şarkıdaki yerlerinde: ilki %3$d. ölçüde, \"%4$s\" bölümünün içinde.",
+  "Sur un pad": "Bir pad'e"
 }

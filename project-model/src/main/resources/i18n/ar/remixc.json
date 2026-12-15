@@ -24,11 +24,12 @@
   "Pince pour zoomer": "قرّب بإصبعين للتكبير",
   "Plus de pad libre pour le dernier bout.": "لا يوجد باد فارغ للقطعة الأخيرة.",
   "Plus de pad libre pour les %d derniers bouts.": "لا توجد بادات فارغة لآخر %d قطعة.",
-  "Sur une piste": "على مسار",
+  "Dans le morceau": "في الأغنية",
   "Tes bouts · %d": "قطعك · %d",
   "Tout choisir": "اختر الكل",
   "sur le temps": "على النبضة",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "« %s » ملك لأصحابها: احتفظ بهذا الريمكس للاستخدام الشخصي.",
   "À la mesure": "على المازورة",
-  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "عدد القطع على المسار الصوتي الجديد « %2$s »: %1$d، في مكانها من الأغنية: الأولى في المازورة %3$d، داخل «%4$s»."
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "عدد القطع على المسار الصوتي الجديد « %2$s »: %1$d، في مكانها من الأغنية: الأولى في المازورة %3$d، داخل «%4$s».",
+  "Sur un pad": "على باد"
 }

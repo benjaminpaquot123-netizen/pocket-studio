@@ -33,7 +33,7 @@ class BoardActionsVisibleTest {
     val compose = createComposeRule()
 
     private val actions = listOf(
-        "board_play", "board_fade_small", "board_to_pad", "board_to_instrument", "board_to_track", "board_to_live", "board_to_library",
+        "board_play", "board_fade_small", "board_to_pad", "board_to_instrument", "board_to_track", "board_to_live",
     )
 
     @Test fun atTheNormalSize() = check(1f)

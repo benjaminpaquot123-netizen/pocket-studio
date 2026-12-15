@@ -24,11 +24,12 @@
   "Pince pour zoomer": "Pince para ampliar",
   "Plus de pad libre pour le dernier bout.": "Não sobrou pad livre para o último trecho.",
   "Plus de pad libre pour les %d derniers bouts.": "Não sobrou pad livre para os últimos %d trechos.",
-  "Sur une piste": "Numa faixa",
+  "Dans le morceau": "Na música",
   "Tes bouts · %d": "Seus trechos · %d",
   "Tout choisir": "Escolher tudo",
   "sur le temps": "no tempo",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" pertence aos autores: use este remix só para você.",
   "À la mesure": "No compasso",
-  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d trechos na nova faixa de áudio \"%2$s\", no lugar deles na música: o primeiro no compasso %3$d, dentro de \"%4$s\"."
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d trechos na nova faixa de áudio \"%2$s\", no lugar deles na música: o primeiro no compasso %3$d, dentro de \"%4$s\".",
+  "Sur un pad": "Num pad"
 }

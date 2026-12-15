@@ -24,11 +24,12 @@
   "Pince pour zoomer": "Pellizca para ampliar",
   "Plus de pad libre pour le dernier bout.": "No queda pad libre para el último trozo.",
   "Plus de pad libre pour les %d derniers bouts.": "No quedan pads libres para los últimos %d trozos.",
-  "Sur une piste": "En una pista",
+  "Dans le morceau": "En el tema",
   "Tes bouts · %d": "Tus trozos · %d",
   "Tout choisir": "Elegir todo",
   "sur le temps": "en el pulso",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" pertenece a sus autores: usa este remix solo para ti.",
   "À la mesure": "Al compás",
-  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d trozos en la nueva pista de audio \"%2$s\", en su lugar en la canción: el primero en el compás %3$d, dentro de \"%4$s\"."
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d trozos en la nueva pista de audio \"%2$s\", en su lugar en la canción: el primero en el compás %3$d, dentro de \"%4$s\".",
+  "Sur un pad": "En un pad"
 }

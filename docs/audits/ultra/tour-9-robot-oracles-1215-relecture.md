@@ -2,6 +2,8 @@
 
 Relecteur neuf, à l'aveugle, sur `0fdbdf9c3..9ed2a837e` (lecture seule).
 
+relu : 9ed2a837e
+
 **0 grave.** Fonctions de Journey existantes, ops toutes connues, regex justes, aucune attente infinie (`tempoPose` borné à 3 s), tags visés présents dans l'appli, rien dans `app/src/main`, code en anglais.
 
 Mineurs :
@@ -12,3 +14,5 @@ Mineurs :
 5. motive_projets_retour : Retour mène à l'accueil, comportement voulu par la fiche (R7 « l'oracle attend le bon écran ») ; pas de ligne DECISIONS (la fiche l'interdit).
 6. `tempoPose()` en double (Epreuves.kt, Scenarios.kt) : sans effet sur les verdicts. Laissé.
 7. R6 Retour et R8 vérifiés sur le texte de la recette seulement : écrit dans le rapport (Retour du robot hors de mes fichiers).
+
+Verdict : 0 bloquant, 0 grave

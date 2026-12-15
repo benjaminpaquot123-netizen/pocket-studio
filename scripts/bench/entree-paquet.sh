@@ -272,7 +272,7 @@ def entry(branch, together):
         say(f"CI {reran[0]} verte à la relance : test instable ({m.group(1) if m else 'job à lire dans Actions'}) : une ligne dans docs/audits/ultra/INSTABLES.md")
     health = os.path.join(HERE, "..", "ci", "sante-file.py")
     if os.path.isfile(health):
-        h = subprocess.run([sys.executable, "-I", health, "--court"], capture_output=True, text=True, cwd=ROOT,
+        h = subprocess.run([sys.executable, "-I", health, "--court", "--repo", REPO], capture_output=True, text=True, cwd=ROOT,
                            env=dict(os.environ, GITHUB_TOKEN=""))
         if h.stdout.strip():
             print(h.stdout.strip(), flush=True)

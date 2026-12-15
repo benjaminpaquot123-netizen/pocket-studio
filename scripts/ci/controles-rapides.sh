@@ -33,6 +33,7 @@ python3 -I scripts/ci/audio-thread-lint.py
 python3 -I scripts/ci/test_audio_thread_lint.py
 # Lot « file-rapide »: the run's scope (no full CI for a text) and the queue's health meter.
 python3 -I scripts/ci/test_etendue.py
+python3 -I scripts/ci/test_sante_file.py
 # Réglage 3: the packet's entry by one command (refusals, pre-flight, CI, wait, one rerun, verdict, night), on a toy.
 python3 -I scripts/bench/test_entree_paquet.py
 # SELF-REL (tour 11): selftest.sh plays test_release_demandee.sh; test_pre_vol.sh keeps its place (pre-vol.sh).

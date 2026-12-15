@@ -4,6 +4,8 @@ Branche `eq/tour-9-banc-inst-7`, partie de `ccr-80af1a1b-mn0wec` (0fdbdf9c3). Ma
 Chaque passage relance vraiment les tests (`--rerun --no-build-cache` : sans ces deux options, Gradle rend les résultats en cache, mêmes durées au millième ; un premier essai de 20 passages ainsi faussé a été jeté).
 
 
+fichiers: app/src/test/java/com/pocketstudio/app/human/BenchTutoAmeneeKitOfferTest.kt, app/src/test/java/com/pocketstudio/app/ui/Tour8PlusRowsFitTest.kt, app/src/test/java/com/pocketstudio/app/remix/CutF20bThumbTest.kt
+
 tests: *Tour8PlusRowsFitTest.german130 *BenchTutoAmeneeKitOfferTest *CutF20bThumbTest.cma03_overviewOpensFromItsLine
 
 chemin: Plus, page « Plus » en allemand à 130 % (phone360) | test: Tour8PlusRowsFitTest#german130

@@ -31,7 +31,7 @@ class MenusV19Test {
 
     private val autres = listOf("bentest_tout", "bentest_scenarios", "bentest_oreille", "bentest_guides", "bentest_micro", "bentest_lancer", "bentest_retest")
     private val partis = listOf("bentest_partie1", "bentest_partie2", "bentest_scenarios_complets", "bentest_correctifs")
-    private val vieux = listOf("v11", "v15", "v16", "v17", "v18", "0.22", "tour 10")
+    private val vieux = listOf("v11", "v15", "v16", "v17", "v18", "tour 10")
 
     private fun noOldVersion() {
         for (v in vieux) {

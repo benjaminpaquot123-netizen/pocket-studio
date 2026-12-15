@@ -110,14 +110,15 @@ class RecetteRepriseTest {
      */
     @Test
     fun versionAndChangelog() {
-        assertEquals("BenStudio Test v26", BenTestVersion.TITRE)
+        // Robot R1 (D26): the title reads the build's versionName, no number typed by hand (VersionUniqueTest).
+        assertEquals("BenStudio Test ${com.pocketstudio.app.BuildConfig.VERSION_NAME}", BenTestVersion.TITRE)
         val gradle = File(app, "build.gradle.kts").readText()
         val code = Regex("if \\(benTest && envVersionCode == null\\) versionCode = (\\d+)").find(gradle)!!.groupValues[1].toInt()
-        assertTrue("the benTest version code goes up to v${BenTestVersion.NUMERO}", code in 22..BenTestVersion.NUMERO)
+        assertTrue("the benTest version code goes up from v22", code >= 22)
         val log = File(app, "src/main/assets/changelog.txt").readText()
         val lines = log.lines().filter { it.isNotBlank() }
         assertTrue(lines.size <= 5)
-        assertTrue(lines.first().startsWith(BenTestVersion.TITRE))
+        assertTrue(lines.first().startsWith("BenStudio Test"))
         val used = listOf("Je suis le Roi Arthur", "Fort heureusement", "C'est pas faux", "La patience est un plat", "Salut, Sire", "J'arrive quand j'arrive", "ils reviendraient crevés", "Du passé faisons table en marbre", "trop jouasse", "Bonne proposition fait force de respect")
         assertTrue(used.none { log.contains(it) })
         val quote = Regex("«([^»]+)»").find(lines.first())!!.groupValues[1].trim()

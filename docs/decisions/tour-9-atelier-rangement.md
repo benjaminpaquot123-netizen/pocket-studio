@@ -3,7 +3,7 @@
 ## Reprise
 
 - Branche `eq/tour-9-atelier-rangement`, depuis `ccr-80af1a1b-mn0wec`. Audit du temps 1 : `docs/audits/ultra/ATELIER-FRIENDLY-1215.md` (branche `eq/atelier-friendly-1215`).
-- Fait : l'étagère de l'atelier (modèle, fichier, magasinier), `CutModel` qui la tient à jour quand on lui en donne une, la purge qui l'épargne, le mot « Phrase ».
+- Fait : l'étagère de l'atelier (modèle, fichier, magasinier), `CutModel` qui la tient à jour quand on lui en donne une, la purge qui l'épargne (et qui n'efface rien quand la liste des bouts n'est pas saine), le mot « Phrase ».
 - Pas fait, exprès : aucun écran ne passe encore l'étagère à `CutModel` (voir « Reste au branchement »). Tant que ce n'est pas branché, l'appli se comporte comme avant.
 - Suite : le lot 3b (branchement), puis les lots 4 et 5 de l'audit.
 
@@ -25,6 +25,7 @@
 - Anciens projets : leurs coupes entrent sur l'étagère une seule fois, reconnues par une empreinte des coupes ; rouvrir dix fois le même projet n'ajoute rien (A6). Plafonds : 600 bouts par chanson, 200 empreintes gardées.
 - La purge épargne les chansons qui ont des bouts (A4). Conséquence acceptée : le stockage grossit avec le nombre de chansons découpées (environ quatre pistes par chanson) ; le lot 5 donne à l'utilisateur de quoi faire le ménage.
 - La chanson garde son titre sur l'étagère (A16), pour ne jamais montrer un identifiant.
+- Liste des bouts pas saine : la purge n'efface rien (A17, constat de la relecture). Si la liste revient perdue (`index.json` et `index.bak` illisibles) ou de sa copie de secours (en retard d'un enregistrement), elle ne dit plus quelles chansons ont des bouts : `StemStore.prune` ne supprime alors aucune piste, comme déjà quand les projets sont illisibles. Conséquence acceptée : pas de ménage tant que la liste n'a pas été réécrite saine. Retour arrière : retirer le test de `health` dans `StemStore.prune`.
 - Abandonné : un `reload()` de `CutModel`. Au retour de l'atelier, on rouvre un `CutModel` neuf, il reprend l'étagère.
 
 ## Reste au branchement (lot 3b, fichiers hors de ce lot)
@@ -34,3 +35,15 @@
 - A8 (`AppRoot.kt:4172-4187`) et A9 (`MySounds.kt:17-30`) : non touchés.
 - Appeler `startAnother()` à l'envoi d'« Un bout ».
 - Les écrans de l'atelier (lots 4 et 5 de l'audit) lisent `CutShelfStore.shelf`, `canUndo`, `canRedo`, `health`.
+
+## Constats de la relecture, à régler au branchement ou après (2026-12-15)
+
+Aucun ne joue tant que rien n'écrit dans la liste des bouts (le branchement n'est pas fait).
+
+- Supprimer une chanson (`StemStore.delete`, appelé par `RemixViewModel.kt:221`) ne regarde pas la liste : ses bouts resteraient sans son. Va avec W12 de l'audit (« Supprimer une chanson dit combien de bouts partent avec elle »), lot 4.
+- Un écran de coupe resté ouvert ne suit pas la liste : un bout supprimé dans l'atelier reviendrait à son prochain enregistrement. Le branchement rouvre un `CutModel` neuf au retour de l'atelier (décision « Abandonné : un `reload()` »), à tenir par un test.
+- Ouvrir l'écran de coupe range déjà les bouts de départ (`firstCuts`, `CutModel.kt:233-240`) : une chanson seulement ouverte serait gardée par la purge. Au branchement : ne ranger qu'au premier geste.
+- La première lecture du fichier se fait sur le fil appelant, sous le verrou (`CutShelfStore.of`) : au branchement, l'ouvrir hors du fil de l'écran.
+- `RhythmViewModel.kt:7419-7420` et `12790-12796` comparent `pieces` : le nom, la couleur et l'identité comptent maintenant. À vérifier : pas d'étape « Annuler » de trop dans le projet.
+- Après une liste perdue puis un nouvel enregistrement, la liste repart saine au lancement suivant et le ménage reprend : les fichiers mis de côté (`index-illisible-…`) ne sont pas relus. Une récupération est à proposer par l'écran (lot 4, `health`).
+- Petits : le plafond de 600 bouts n'est tenu que par `adopt` et `duplicate` ; 200 empreintes gardées (les plus anciennes s'oublient) ; `read()` traite toute erreur comme un fichier cassé ; un `index.bak` cassé n'est pas mis de côté ; un index impossible à mettre de côté bloque l'écriture sans le dire ; pas de vidage de l'écriture en attente à la mise en veille ; annuler une suppression ne rend pas la coche ; `undo` et `redo` répondent vrai sans changement ; `canUndo` et `canRedo` ne sont pas observables ; `health` sans `@Volatile`.

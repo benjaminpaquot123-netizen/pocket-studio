@@ -14,6 +14,7 @@ Base : `ccr-80af1a1b-mn0wec`. Branche : `eq/tour-9-atelier-rangement`. Tout est 
 - A6 (anciens projets) : tenté, `OldSongCutsMigrateOnceTest`, `CutShelfTest#oldVersionStillReadsNamedPieces`.
 - A7 (annulation) : tenté, `ShelfUndoTest`.
 - Ajouts du temps 1 : A10 `#autoNamesNeverCollide`, A11 `#removeThenUndoRestores`, A12 `#brokenIndexFallsBackToBackup`, A13 `#renameIsForgiving`, A14 `#recentFirst`, A15 `#idSurvivesRenameAndRecut`, A16 `#songKeepsItsTitle` (tous dans `CutShelfTest`).
+- A17 (relecture : une liste des bouts illisible laissait la purge effacer des pistes) : tenté, `StemsWithCutsNeverPurgedTest#anUnreadableListPurgesNothing`, `#aListBackFromItsBackupPurgesNothing`. Rouge 0e7c8c17, vert d026240f.
 - A8, A9 : non touchés (fichiers hors liste), reste au branchement.
 - Rouge : 68c1bb56 et 265ec279. Vert : 70c9e592 et b23fdac7. Dans 70c9e592, deux attentes de `ShelfUndoTest` ont été corrigées : elles supposaient une coupe à 480 000 alors que la grille la pose à 504 000.
 
@@ -29,6 +30,8 @@ chemin: Remix > Découper, puis un projet neuf > Atelier | test: CutsOutliveTheP
 chemin: Remix > Découper une deuxième chanson > Atelier | test: SecondSongKeepsFirstCutsTest#cuttingASecondSongLeavesTheFirstAlone
 chemin: Remix > séparer d'autres chansons après une découpe | test: StemsWithCutsNeverPurgedTest#aSongWithPiecesKeepsItsStems
 chemin: Remix > séparer d'autres chansons, sans découpe | test: StemsWithCutsNeverPurgedTest#aSongWithoutPiecesFollowsTheUsualRule
+chemin: Remix > séparer d'autres chansons, liste des bouts illisible | test: StemsWithCutsNeverPurgedTest#anUnreadableListPurgesNothing
+chemin: Remix > séparer d'autres chansons, liste des bouts revenue de sa copie | test: StemsWithCutsNeverPurgedTest#aListBackFromItsBackupPurgesNothing
 chemin: ouvrir un ancien projet déjà découpé > Découper | test: OldSongCutsMigrateOnceTest#anOldProjectBringsItsCutsOnceOnly
 chemin: ouvrir un deuxième ancien projet de la même chanson | test: OldSongCutsMigrateOnceTest#aSecondOldProjectAddsOnlyWhatIsNew
 chemin: Découper > couper, Annuler, recouper | test: ShelfUndoTest#cutUndoCutAgainAsBefore

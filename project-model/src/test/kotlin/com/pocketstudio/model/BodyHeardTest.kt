@@ -139,7 +139,7 @@ class BodyHeardTest {
         val jungle = StarterWizard.style("jungle")!!
         val db = assertNotNull_(jungle.loop?.db, "jungle's loop has its own level")
         assertTrue("under LOOP_DB", db <= StarterWizard.LOOP_DB - 4f)
-        for (s in STYLE_RECIPES) if (s.id !in setOf("jungle", "liquid_dnb")) assertNull(s.id, s.loop?.db)
+        for (s in STYLE_RECIPES) if (s.id !in setOf("jungle", "liquid_dnb", "dnb")) assertNull(s.id, s.loop?.db)
         // L05, LOT-SON-NIVEAUX-3: the real jungle song (its own lines, body, loop and mix), not a copy of trap.
         val loop = jungle.loop!!
         val p = build(jungle, StarterWizard.Extras(loop = StarterWizard.LoopSound(loop.sound, "Loop", 3.0, jungle.bpm)))

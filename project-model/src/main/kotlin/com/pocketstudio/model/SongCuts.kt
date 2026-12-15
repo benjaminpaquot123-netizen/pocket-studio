@@ -1,5 +1,7 @@
 package com.pocketstudio.model
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
 import kotlin.math.ln
@@ -16,9 +18,26 @@ import kotlin.math.roundToLong
  * (remix/CutModel.kt). Saved in the project ([Project.songCuts]): the song's file never changes.
  */
 
-/** One piece of a stem: frames [start] until [end] of the stem; [loop]: « Boucle » made it a loop. */
+/**
+ * One piece of a stem: frames [start] until [end] of the stem; [loop]: « Boucle » made it a loop.
+ * [id], [name] and [color] are the workshop's ([CutShelf], lot ATELIER-RANGEMENT): what the piece is
+ * called and shown as there, and what tells it from another through a retouch. Empty or 0: a piece
+ * the workshop does not know (yet). Never written when empty, and an older version skips them: a
+ * project saved here still opens there.
+ */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
-data class CutPiece(val start: Long, val end: Long, val loop: Boolean = false) {
+data class CutPiece(
+    val start: Long,
+    val end: Long,
+    val loop: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val name: String = "",
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val id: String = "",
+) {
+    /** The same piece as the workshop does not know it: no name, no colour, no identity. */
+    fun unknown(): CutPiece = if (id.isEmpty() && name.isEmpty() && color == 0) this else copy(name = "", color = 0, id = "")
+
     val frames: Long get() = end - start
     operator fun contains(frame: Long): Boolean = frame >= start && frame < end
 }
@@ -49,10 +68,10 @@ data class SongCuts(val setId: String? = null, val stems: List<StemCuts> = empty
     fun sanitized(setId: String, frames: Long): SongCuts {
         if (this.setId != setId || frames <= 0) return SongCuts(setId)
         return SongCuts(setId, stems.filter { it.stem in 0 until STEMS }.distinctBy { it.stem }.map { s ->
-            val pieces = Cuts.ordered(s.pieces.map { CutPiece(it.start.coerceIn(0, frames), it.end.coerceIn(0, frames), it.loop) })
+            val pieces = Cuts.ordered(s.pieces.map { it.copy(start = it.start.coerceIn(0, frames), end = it.end.coerceIn(0, frames)) })
             s.copy(
                 pieces = pieces, chosen = s.chosen.filter { it in pieces.indices }.distinct().sorted(), auto = s.auto.take(16),
-                span = s.span?.let { Cuts.span(it.start, it.end, frames) },
+                span = s.span?.let { sp -> Cuts.span(sp.start, sp.end, frames)?.let { sp.copy(start = it.start, end = it.end, loop = false) } },
             )
         })
     }
@@ -101,13 +120,13 @@ object Cuts {
      * there whole, its length kept, instead of shrinking to a 50 ms sliver nobody sees.
      */
     fun spanStartHere(span: CutPiece, at: Long, frames: Long): CutPiece =
-        if (at <= span.end - MIN_FRAMES) spanStart(span, at) else span(at, at + span.frames, frames) ?: span
+        if (at <= span.end - MIN_FRAMES) spanStart(span, at) else moved(span, span(at, at + span.frames, frames))
 
     /** « Fin ici » at [at]: as [spanEnd], but at or before « Début » the piece moves there whole (it ends at [at]). */
     fun spanEndHere(span: CutPiece, at: Long, frames: Long): CutPiece {
         if (at >= span.start + MIN_FRAMES) return spanEnd(span, at, frames)
         val end = at.coerceIn(MIN_FRAMES, max(MIN_FRAMES, frames))
-        return span(max(0L, end - span.frames), end, frames) ?: span
+        return moved(span, span(max(0L, end - span.frames), end, frames))
     }
 
     /**
@@ -121,8 +140,11 @@ object Cuts {
         val s = magnet(span.start, magnet, beat, firstBeat).coerceIn(0L, frames)
         var e = magnet(span.end, magnet, beat, firstBeat).coerceAtMost(frames)
         if (e - s < max(MIN_FRAMES, Math.round(unit))) e = min(frames, s + Math.round(unit))
-        return span(s, e, frames) ?: span
+        return moved(span, span(s, e, frames))
     }
+
+    /** [span] at [to]'s bounds, still the piece it was (its name, colour and identity); [span] itself when [to] is null. */
+    private fun moved(span: CutPiece, to: CutPiece?): CutPiece = to?.let { span.copy(start = it.start, end = it.end, loop = false) } ?: span
 
     /** Seconds « Un bout » takes without a tempo (its bars cannot be counted). */
     const val SPAN_SECONDS = 4
@@ -251,7 +273,8 @@ object Cuts {
         for (p in pieces) {
             if (p.end <= from || p.start >= to) { kept += p; continue }
             if (p.start < from) kept += p.copy(end = from, loop = false)
-            if (p.end > to) kept += p.copy(start = to, loop = false)
+            // Cut in two by the range: the left part stays the piece it was, the right one is a new piece.
+            if (p.end > to) kept += (if (p.start < from) p.unknown() else p).copy(start = to, loop = false)
         }
         val fresh = found.mapNotNull { r ->
             val s = max(from, r.first)
@@ -363,7 +386,7 @@ object Cuts {
         var end = (start + count * beat).roundToLong()
         if (end > frames) end = frames
         if (end - start < MIN_FRAMES) return piece.copy(loop = true)
-        return CutPiece(start, end, loop = true)
+        return piece.copy(start = start, end = end, loop = true)
     }
 
     /** [loop] on piece [index] of [pieces], never over its neighbours. */

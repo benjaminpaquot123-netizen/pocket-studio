@@ -57,4 +57,14 @@ class MixDrumsExpandVisibleTest {
         tap("mix_drums_open")
         compose.onNodeWithTag("mix_pad_$kick").assertDoesNotExist()
     }
+
+    /** A3: the same in Pro, the drums' strip says in words that it opens on its sounds (each pad's own strip). */
+    @Test
+    fun theProMixerSaysTheDrumsOpen() {
+        h.start(simple = false) { session.edit { acidTechnoSong() } }
+        tap("tab_Mix")
+        compose.onNode(hasTestTag("console_drums_open") and hasText(tr("Voir ses sons"))).assertIsDisplayed()
+        tap("console_drums_open")
+        compose.onNodeWithTag("pad_sheet").assertExists()
+    }
 }

@@ -3834,9 +3834,25 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                             }
                             val sessionView = structureView
                             // SEA-18: the separation running, its progress and its way back in one touch, on « Mon morceau ».
+                            // Remix audit 1215, X3: « Mes bouts », the same corner in Simple and in Pro: the workshop in a half
+                            // sheet over the song, its pieces put on a part, a pad or the Live without leaving it.
+                            val pieceSets by remixVm.sets.collectAsStateWithLifecycle()
+                            val pieceBoard = remember(rhythmVm, remixVm) { rhythmVm.stemBoard.beforePlay(remixVm::stop) }
                             Column(Modifier.fillMaxSize()) {
                             com.pocketstudio.app.remix.SeparationProgressLink.Show(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp))
-                            Box(Modifier.fillMaxWidth().weight(1f)) {
+                            com.pocketstudio.app.remix.MyPiecesHost(
+                                pieceBoard, pieceSets,
+                                onGo = { kind ->
+                                    pieceBoard.stop()
+                                    if (kind == com.pocketstudio.app.remix.Landing.Kind.TRACK) {
+                                        // Where the new track is: the timeline, in the Structure (the Mode simple has none).
+                                        if (!simple && rhythmVm.project.value.song.isNotEmpty()) { partsView = false; navPrefs.partsView = false }
+                                    } else {
+                                        openLive()
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth().weight(1f),
+                            ) {
                             if (simple) {
                                 sessionView(true, null)
                             } else {

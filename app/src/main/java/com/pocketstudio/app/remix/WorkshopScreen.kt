@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.ExpandLess
@@ -115,6 +116,8 @@ fun WorkshopScreen(
     projectSong: String? = null,
     onGo: (Landing.Kind) -> Unit = {},
     onRetouch: ((String, ShelfPiece) -> Unit)? = null,
+    /** X3: the half sheet over the song (« Mes bouts »): no search, no filters, ✕ to put it away. */
+    half: Boolean = false,
 ) {
     BackHandler(onBack = onClose)
     val store = remember(actions) { actions.cutShelf() }
@@ -156,20 +159,7 @@ fun WorkshopScreen(
         if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end))
     }
     val shelfPart: @Composable ColumnScope.() -> Unit = {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            WorkshopFilter.entries.forEach { f ->
-                FilterChip(
-                    selected = filter == f, onClick = { filter = f }, label = { Text(f.label()) }, colors = pillColors(),
-                    modifier = Modifier.testTag("workshop_filter_${f.tag}"),
-                )
-            }
-        }
-        OutlinedTextField(
-            value = query, onValueChange = { query = it }, singleLine = true,
-            placeholder = { Text(tr("Chercher un bout par son nom")) },
-            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-            modifier = Modifier.fillMaxWidth().testTag("workshop_search"),
-        )
+        if (!half) WorkshopFinder(filter, query, onFilter = { filter = it }, onQuery = { query = it })
         Column(
             Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).testTag("workshop_list"),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -198,14 +188,15 @@ fun WorkshopScreen(
     BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { drag.origin = it.positionInRoot() }.testTag("workshop")) {
         // W11: a landscape phone puts the targets on the right of the shelf, never under it.
         val wide = maxWidth > maxHeight && maxWidth >= 600.dp
-        val dockRoom = maxHeight * 0.55f
+        val dockRoom = maxHeight * if (half) 0.4f else 0.55f
         Column(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = onClose, modifier = Modifier.testTag("workshop_back")) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
+                    if (half) Icon(Icons.Filled.Close, contentDescription = tr("Fermer"))
+                    else Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(tr("L'atelier"), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(tr(if (half) "Mes bouts" else "L'atelier"), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (total > 0) {
                         Text(
                             trCount(total, "1 bout", "%d bouts") + " · " + trCount(songs.size, "1 chanson", "%d chansons"),
@@ -314,6 +305,25 @@ private fun WorkshopEmpty(onCut: () -> Unit) {
             Text(" " + tr("Découper une chanson"))
         }
     }
+}
+
+/** The full workshop's finder: one chip per filter, and a search by name (W5). The half sheet goes without (X3). */
+@Composable
+private fun WorkshopFinder(filter: WorkshopFilter, query: String, onFilter: (WorkshopFilter) -> Unit, onQuery: (String) -> Unit) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        WorkshopFilter.entries.forEach { f ->
+            FilterChip(
+                selected = filter == f, onClick = { onFilter(f) }, label = { Text(f.label()) }, colors = pillColors(),
+                modifier = Modifier.testTag("workshop_filter_${f.tag}"),
+            )
+        }
+    }
+    OutlinedTextField(
+        value = query, onValueChange = onQuery, singleLine = true,
+        placeholder = { Text(tr("Chercher un bout par son nom")) },
+        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+        modifier = Modifier.fillMaxWidth().testTag("workshop_search"),
+    )
 }
 
 /** W10: a chip or a search that finds nothing says so, and gives every piece back. */

@@ -126,7 +126,9 @@ class MyPiecesHalfSheetTest {
         compose.onNodeWithTag(tile).performTouchInput { down(center); advanceEventTime(800); moveBy(Offset(0f, 2f)) }
         compose.onNodeWithTag("workshop_to_track").performScrollTo()
         val toTrack = centre("workshop_to_track") - centre(tile)
-        compose.onNodeWithTag(tile).performTouchInput { moveTo(center + toTrack); advanceEventTime(1_000); moveBy(Offset(1f, 0f)) }
+        compose.onNodeWithTag(tile).performTouchInput { moveTo(center + toTrack) }
+        // Held there: the spring opens the parts (a frame must see the finger first).
+        compose.onNodeWithTag(tile).performTouchInput { advanceEventTime(1_000); moveBy(Offset(1f, 0f)) }
         val toPart = centre("workshop_part_1") - centre(tile)
         compose.onNodeWithTag(tile).performTouchInput { moveTo(center + toPart); up() }
         assertEquals(StemDestination.Track(atStep = 64), board.sent.single().second)

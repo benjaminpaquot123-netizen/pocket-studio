@@ -72,10 +72,36 @@ check "a hand merge of a text and a code file is refused" 1 "docs: merge notes, 
 # the merge is not the code its CI judged. Red, as any hand merge.
 git checkout -q -b eq/paquet-w int; echo w > w.kt; git add w.kt; git commit -q -m "lot w"
 git checkout -q int; echo c > c.kt; git add c.kt; git commit -q -m "code written on the integration meanwhile"
-merge eq/paquet-w "Merge package w (CI 78 green) into integration"
+merge eq/paquet-w "Merge package w $(git rev-parse --short eq/paquet-w) (CI 78 green) into integration"
 git push -q origin int
 git fetch -q origin
-check "a package entry whose code is not the package's head is refused" 1 "Merge package w (CI 78 green) into integration"
+check "a package entry whose code is not the package's head is refused" 1 "(CI 78 green) into integration"
+# Review of the lot. Each case below is checked alone (--depuis its own parent), so an older refusal cannot hide it.
+alone() { # <label> <expected exit> <needle>: the last merge of int, and nothing before it
+  local keep="$freeze"
+  git push -q origin int; git fetch -q origin
+  freeze="$(git rev-parse int^1)"; check "$@"; freeze="$keep"
+}
+# The message of a package entry names the head it merges (the short sha of the merge's second parent): the green CI
+# it cites is the one of the code that enters. A message that names another commit, or none, is refused.
+git checkout -q -b eq/paquet-v int; echo v > v.kt; git add v.kt; git commit -q -m "lot v"; git checkout -q int
+merge eq/paquet-v "Merge package v $(git rev-parse --short eq/paquet-z) (CI 79 green) into integration [skip ci]"
+alone "a package entry that names another commit than the head it merges is refused" 1 "fusion(s) faite(s) à la main"
+git checkout -q -b eq/paquet-u int; echo u > u.kt; git add u.kt; git commit -q -m "lot u"; git checkout -q int
+merge eq/paquet-u "Merge package u (CI 80 green) into integration [skip ci]"
+alone "a package entry that names no commit is refused" 1 "fusion(s) faite(s) à la main"
+git checkout -q -b eq/paquet-t int; echo t > t.kt; git add t.kt; git commit -q -m "lot t"; git checkout -q int
+merge eq/paquet-t "Merge package t $(git rev-parse --short eq/paquet-t) (CI 81 green) into integration [skip ci]"
+alone "a package entry that names the head it merges passes" 0 "entrée de paquet : "
+# A text is a .md at the root or under docs/. A .md that ships inside the app (or sits beside a script) is read by
+# the app or by a test: a hand merge that brings one is refused as any hand merge.
+mkdir -p app/src/main/assets
+work eq/help app/src/main/assets/aide.md; merge eq/help "docs: merge the help page"
+alone "a hand merge of a .md shipped inside the app is refused" 1 "fusion(s) faite(s) à la main"
+git checkout -q -b eq/paquet-s int; echo s > s.kt; git add s.kt; git commit -q -m "lot s"
+git checkout -q int; echo plus >> app/src/main/assets/aide.md; git add app/src/main/assets/aide.md; git commit -q -m "help page, on the integration"
+merge eq/paquet-s "Merge package s $(git rev-parse --short eq/paquet-s) (CI 82 green) into integration [skip ci]"
+alone "a package entry over a .md of the app written meanwhile is refused" 1 "fusion(s) faite(s) à la main"
 # A hand merge on the integration: red, named.
 git checkout -q int
 work eq/hand h.txt; merge eq/hand "Merge branch 'eq/hand' into int"

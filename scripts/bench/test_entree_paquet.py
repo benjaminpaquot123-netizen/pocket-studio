@@ -244,6 +244,8 @@ class Entry(Toy):
         self.assertIn(f"ref={BRANCH}", self.calls("workflows/ci.yml/dispatches")[0])
         self.assertIn("paquet 2 : CI 501 verte", out)
         self.assertIn("VERT", out)
+        # the merge line the integration's guard accepts without a pardon (scripts/bench/garde-integration.sh)
+        self.assertIn(f'git merge --no-ff -m "Merge package {BRANCH} {self.packet[:9]} (CI 501 green) into integration [skip ci]" {self.packet[:9]}', out)
         self.assertEqual(self.calls("rerun-failed-jobs"), [])
         self.assertGreaterEqual(len(self.calls(f"actions/runs?head_sha={self.packet}")), 3, "it waits while the run is in progress")
 

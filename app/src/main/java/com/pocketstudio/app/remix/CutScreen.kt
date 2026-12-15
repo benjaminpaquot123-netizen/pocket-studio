@@ -212,12 +212,13 @@ fun CutScreen(
     val shelfNow by (shelfStore?.shelf ?: noShelf).collectAsState()
     val shelfCount = shelfNow.song(ui.setId)?.pieces?.size ?: 0
     var shelved by remember { mutableStateOf<Int?>(null) }
-    val shelfBase = remember { intArrayOf(-1) }
-    LaunchedEffect(shelfCount) {
+    // R5: the count of the song open now; another song opened starts again from its own count, never news.
+    val shelfBase = remember(ui.setId) { intArrayOf(-1) }
+    LaunchedEffect(ui.setId, shelfCount) {
         val before = shelfBase[0]
         shelfBase[0] = shelfCount
-        if (before < 0 || onWorkshop == null) return@LaunchedEffect
-        if (shelfCount <= before) { shelved = null; return@LaunchedEffect }
+        // A song opened (or none to show) clears what the song of before said: its wait was cancelled with it.
+        if (before < 0 || onWorkshop == null || shelfCount <= before) { shelved = null; return@LaunchedEffect }
         shelved = shelfCount
         kotlinx.coroutines.delay(MESSAGE_WITH_ACTION_MS)
         shelved = null

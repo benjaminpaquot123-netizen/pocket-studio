@@ -6,5 +6,12 @@
   "Fondu": "Fade",
   "Découper la voix en phrases": "Cut the vocals into phrases",
   "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "Slide along a curve to choose. Two fingers: zoom.",
-  "Voir": "See"
+  "Voir": "See",
+  "Il sert à 1 endroit": "It's used in 1 place",
+  "Il sert à %d endroits": "It's used in %d places",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s keeps the old one: place it again from the workshop.",
+  "Mettre à jour aussi": "Update them too",
+  "%s : mise à jour des pads…": "%s: updating the pads…",
+  "Le pad live %d est à jour.": "Live pad %d is up to date.",
+  "Les pads live %s sont à jour.": "Live pads %s are up to date."
 }

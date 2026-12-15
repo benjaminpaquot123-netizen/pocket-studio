@@ -58,6 +58,12 @@ sealed interface StemDestination {
      */
     data class LivePad(val pad: Int) : StemDestination
 
+    /**
+     * Remix audit 1215, X6: the live [pads] a retouched piece already sat on, each given the new bounds in place
+     * (« Mettre à jour aussi »): one cut, one work, the piece's places kept.
+     */
+    data class LivePads(val pads: List<Int>) : StemDestination
+
     /** « Ma bibliothèque »: kept for every project, at the song's own tempo, with its key. */
     data object Mine : StemDestination
 }

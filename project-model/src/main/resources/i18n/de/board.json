@@ -6,5 +6,12 @@
   "Fondu": "Fade",
   "Découper la voix en phrases": "Gesang in Phrasen schneiden",
   "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "Über eine Kurve ziehen zum Wählen. Zwei Finger: Zoom.",
-  "Voir": "Ansehen"
+  "Voir": "Ansehen",
+  "Il sert à 1 endroit": "Wird an 1 Stelle benutzt",
+  "Il sert à %d endroits": "Wird an %d Stellen benutzt",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s behält das alte: aus der Werkstatt neu ablegen.",
+  "Mettre à jour aussi": "Auch aktualisieren",
+  "%s : mise à jour des pads…": "%s: Pads werden aktualisiert…",
+  "Le pad live %d est à jour.": "Live-Pad %d ist aktuell.",
+  "Les pads live %s sont à jour.": "Live-Pads %s sind aktuell."
 }

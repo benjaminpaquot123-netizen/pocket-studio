@@ -6,5 +6,12 @@
   "Fondu": "淡入淡出",
   "Découper la voix en phrases": "把人声切成乐句",
   "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "在波形上滑动来选择。双指：缩放。",
-  "Voir": "查看"
+  "Voir": "查看",
+  "Il sert à 1 endroit": "用于 1 处",
+  "Il sert à %d endroits": "用于 %d 处",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s 保留旧的：请从工作坊重新放置。",
+  "Mettre à jour aussi": "一并更新",
+  "%s : mise à jour des pads…": "%s：正在更新打击垫…",
+  "Le pad live %d est à jour.": "Live 打击垫 %d 已更新。",
+  "Les pads live %s sont à jour.": "Live 打击垫 %s 已更新。"
 }

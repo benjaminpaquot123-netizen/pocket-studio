@@ -6,5 +6,12 @@
   "Fondu": "Wyciszenie",
   "Découper la voix en phrases": "Potnij wokal na frazy",
   "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "Przesuń po krzywej, by wybrać. Dwa palce: zoom.",
-  "Voir": "Pokaż"
+  "Voir": "Pokaż",
+  "Il sert à 1 endroit": "Używany w 1 miejscu",
+  "Il sert à %d endroits": "Używany w %d miejscach",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s zachowuje stary: umieść go ponownie z warsztatu.",
+  "Mettre à jour aussi": "Zaktualizuj też",
+  "%s : mise à jour des pads…": "%s: aktualizacja padów…",
+  "Le pad live %d est à jour.": "Pad live %d jest aktualny.",
+  "Les pads live %s sont à jour.": "Pady live %s są aktualne."
 }

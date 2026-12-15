@@ -6,5 +6,12 @@
   "Fondu": "Fade",
   "Découper la voix en phrases": "Cortar a voz em frases",
   "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "Deslize numa curva para escolher. Dois dedos: zoom.",
-  "Voir": "Ver"
+  "Voir": "Ver",
+  "Il sert à 1 endroit": "É usado em 1 lugar",
+  "Il sert à %d endroits": "É usado em %d lugares",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s mantém o antigo: coloque de novo pela oficina.",
+  "Mettre à jour aussi": "Atualizar também",
+  "%s : mise à jour des pads…": "%s: atualizando os pads…",
+  "Le pad live %d est à jour.": "O pad %d do Live está atualizado.",
+  "Les pads live %s sont à jour.": "Os pads %s do Live estão atualizados."
 }

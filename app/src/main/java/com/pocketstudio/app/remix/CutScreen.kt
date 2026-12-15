@@ -88,6 +88,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutMagnet
+import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
@@ -417,7 +418,7 @@ fun CutScreen(
                         // Tour 7, lot 2 D1 (pt-BR at 200 %): Início / Fim / Ouvir right under the curve, the menus after, so
                         // the curve and its three buttons are in view together.
                         if (model.single && !bigText) AutoRow(model, finding, onAuto = { pick(it) })
-                        if (model.single) SpanRow(model, actions, work, onSet = ::letGo) else {
+                        if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
                             ToolRow(model, actions, work)
                             PieceList(model, actions, work, if (tight) Modifier.heightIn(max = 240.dp) else Modifier.weight(1f), hint)
                         }
@@ -444,7 +445,7 @@ fun CutScreen(
                             Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 StemChips(model) { actions.stop() }
                                 AutoRow(model, finding, onAuto = { pick(it) })
-                                if (model.single) SpanRow(model, actions, work, onSet = ::letGo) else {
+                                if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
                                     ToolRow(model, actions, work)
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
                                 }
@@ -745,6 +746,49 @@ private fun SpanRow(model: CutModel, actions: StemBoardActions, work: State<Stem
                     modifier = Modifier.testTag("cut_span_length"),
                 )
             }
+        }
+    }
+}
+
+/**
+ * Remix audit 1215, X6: « Un bout » on a piece that already serves somewhere says where (« Il sert à 2 endroits :
+ * Pad 5 · Refrain »). Once its bars move, the live pads it sat on can take the new bounds in place (« Mettre à jour
+ * aussi »); a track of the song, a Remix cell or a free live pad keep the old sound, and that is said too: nothing
+ * changes in silence. Nothing is shown for a piece that serves nowhere.
+ */
+@Composable
+private fun SpanUses(model: CutModel, shelf: com.pocketstudio.model.CutShelf, actions: StemBoardActions) {
+    val sp = model.span ?: return
+    val piece = sp.id.takeIf { it.isNotEmpty() }?.let { shelf.piece(model.setId, it) } ?: return
+    if (piece.uses.isEmpty()) return
+    // The bounds the places already have: on arrival, then after each update.
+    var base by remember(sp.id) { mutableStateOf(sp.start to sp.end) }
+    val moved = (sp.start to sp.end) != base
+    val pads = piece.uses.filter { it.kind == PieceUse.PAD && it.pad >= 0 }.map { it.pad }
+    val names = piece.uses.map { it.label() }
+    val kept = piece.uses.filterNot { it.kind == PieceUse.PAD && it.pad >= 0 }.map { it.label() }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh)
+            .semantics(mergeDescendants = true) {}
+            .padding(horizontal = 12.dp, vertical = 8.dp).testTag("cut_span_uses"),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            trCount(names.size, "Il sert à 1 endroit", "Il sert à %d endroits") + " : " + names.joinToString(" · "),
+            style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+        )
+        if (moved && kept.isNotEmpty()) {
+            Text(tr("%s garde l'ancien : repose-le depuis l'atelier.", kept.joinToString(" · ")),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary.copy(alpha = 0.85f))
+        }
+        if (moved && pads.isNotEmpty()) {
+            TextButton(
+                onClick = {
+                    model.spanSelection()?.let { actions.send(it, StemDestination.LivePads(pads)) }
+                    base = sp.start to sp.end
+                },
+                modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp).testTag("cut_span_update"),
+            ) { Text(tr("Mettre à jour aussi")) }
         }
     }
 }

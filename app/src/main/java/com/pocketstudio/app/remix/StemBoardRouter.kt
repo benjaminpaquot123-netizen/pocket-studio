@@ -314,6 +314,25 @@ class StemBoardRouter(
                 if (dest.pad !in 0 until LivePads.MAX) return
                 toLivePad(sel, dest.pad, p, Landing.Kind.PAD)
             }
+            // X6: a retouched piece brought up to date on the live pads it already sat on.
+            is StemDestination.LivePads -> {
+                val pads = dest.pads.filter { it in 0 until LivePads.MAX }.distinct()
+                if (pads.isEmpty()) return
+                val names = p.live.clips.mapNotNull { it?.name }
+                launchWork(tr("%s : mise à jour des pads…", label)) {
+                    var bpm = 0.0
+                    val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
+                    for (pad in pads) {
+                        val name = host.project().live.at(pad)?.name ?: StemRouting.nextName(names, french)
+                        host.putOnLivePad(pcm, name, pad, bpm)
+                        onLivePads[sel] = pad to name
+                        host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame,
+                            com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad))
+                    }
+                    if (pads.size == 1) tr("Le pad live %d est à jour.", pads.single() + 1)
+                    else tr("Les pads live %s sont à jour.", pads.joinToString(", ") { "${it + 1}" })
+                }
+            }
         }
     }
 

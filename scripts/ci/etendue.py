@@ -4,6 +4,7 @@
   python3 -I scripts/ci/etendue.py decide            the CI's first job: prints the scope and writes it to $GITHUB_OUTPUT
   python3 -I scripts/ci/etendue.py legers [<file>…]  which of these files (default: every tracked one) are « light »
   python3 -I scripts/ci/etendue.py pourquoi <file>   why a file is not light (the sources that name it)
+  python3 -I scripts/ci/etendue.py preuve <sha>      is this commit a known red base? (scripts/bench/entree-paquet.sh)
 
 Four scopes, from the widest to the narrowest:
   complet  every job. The default, and the answer to every doubt: an error here must never hide a red.
@@ -324,6 +325,67 @@ def _decide(event_name, event, api, is_light):
     return "apercu", f"texts only ; {proof}"
 
 
+RED = ("failure", "timed_out", "startup_failure")
+
+
+def full_run_verdict(api, repo, sha):
+    """(run number, green?) of the latest finished « CI » run of this commit that says something, or None. A green run
+    that skipped a required job is a narrow one and a cancelled run was not finished: neither proves anything. A red
+    run is red whatever it skipped (a job skipped after a red one, or red bench tests on a text)."""
+    runs = api(f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100").get("workflow_runs", [])
+    for run in sorted(runs, key=lambda r: -(r.get("run_number") or 0)):
+        if run.get("name") != WORKFLOW or run.get("status") != "completed":
+            continue
+        if run.get("conclusion") in RED:
+            return run.get("run_number"), False
+        if run.get("conclusion") != "success":
+            continue
+        jobs = api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100").get("jobs", [])
+        ok = {j.get("name") for j in jobs if j.get("status") == "completed" and j.get("conclusion") == "success"}
+        if all(name in ok for name in REQUIRED):
+            return run.get("run_number"), True
+    return None
+
+
+def proof(api, repo, sha, is_light):
+    """(code, one French sentence) for a packet's base. 0: the nearest finished full CI of its history is green (what
+    changed since is said); 1: it is red; 3: none in the last LOOK_BACK commits; 4: GitHub could not be read."""
+    try:
+        commits = api(f"repos/{repo}/commits?sha={sha}&per_page={LOOK_BACK}")
+        if not commits or commits[0].get("sha") != sha:
+            return 4, "GitHub illisible (l'histoire du commit n'est pas lue)"
+        for c in commits:
+            verdict = full_run_verdict(api, repo, c["sha"])
+            if verdict is None:
+                continue
+            n, green = verdict
+            where = f"CI {n} sur {c['sha'][:9]}"
+            if not green:
+                return 1, f"rouge ({where})"
+            if c["sha"] == sha:
+                return 0, f"verte ({where})"
+            try:
+                heavy = only_light(api(f"repos/{repo}/compare/{c['sha']}...{sha}"), is_light)
+            except Doubt as e:
+                return 0, f"verte ({where}) ; depuis : {e}"
+            if heavy:
+                return 0, f"verte ({where}) ; {len(heavy)} fichier(s) hors textes depuis, pas encore rejoués en CI : {heavy[0]}"
+            return 0, f"verte ({where}) ; rien que des textes depuis"
+        return 3, f"aucune CI complète finie dans les {len(commits)} derniers commits"
+    except Exception as e:  # network, a field missing: never « green » on an error
+        return 4, f"GitHub illisible ({type(e).__name__}: {e})"
+
+
+def gh_api(gh):
+    """The same door as scripts/bench/paquet-verifie.sh, for a machine that is signed in through the gh CLI."""
+    def call(path):
+        r = subprocess.run([gh, "api", path], capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            raise OSError((r.stderr or "gh api failed").strip().splitlines()[-1])
+        return json.loads(r.stdout)
+    return call
+
+
 def github_api(token, base="https://api.github.com"):
     def call(path):
         req = urllib.request.Request(f"{base}/{path}", headers={
@@ -366,6 +428,18 @@ def cmd_pourquoi(args):
     return 0
 
 
+def cmd_preuve(args):
+    repo = args.repo or os.environ.get("GITHUB_REPOSITORY", "")
+    if not repo:
+        url = subprocess.run(["git", "-C", args.root, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+        repo = re.sub(r"\.git$", "", re.sub(r".*github\.com[:/]", "", url))
+    token = os.environ.get("GITHUB_TOKEN", "")
+    api = github_api(token) if token else gh_api(os.environ.get("PS_PAQUET_GH") or "gh")
+    code, text = proof(api, repo, args.sha, Light(args.root))
+    print(text)
+    return code
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -377,6 +451,10 @@ def main():
     q = sub.add_parser("pourquoi")
     q.add_argument("file")
     q.set_defaults(fn=cmd_pourquoi)
+    q = sub.add_parser("preuve")
+    q.add_argument("sha")
+    q.add_argument("--repo", default="")
+    q.set_defaults(fn=cmd_preuve)
     args = p.parse_args()
     args.root = os.path.abspath(args.root)
     return args.fn(args)

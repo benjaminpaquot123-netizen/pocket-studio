@@ -93,7 +93,7 @@ class CutSpanJourneyTest {
             live += pad to pcm
             p = p.copy(live = p.live.with(pad, com.pocketstudio.model.LiveClip("$name.wav", name, 4)))
         }
-        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String): MySound =
+        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String, start: Long, end: Long): MySound =
             MySound("id", name, kind, "id.wav", pcm.seconds)
         override suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double) = Unit
         override fun songStepNow() = -1

@@ -26,7 +26,18 @@ data class MySound(
     val createdAt: Long = 0L,
     /** Where it came from, in French (« Remix : Ma chanson », « Pad 3 »), for the tile's subtitle. */
     val origin: String = "",
+    /** A9 (audit remix 1215): the song a piece was cut from ([origin] its name); empty for any other sound. */
+    val setId: String = "",
+    /** A9: where in that song, in frames at 48 kHz (-1: unknown, every sound kept before). */
+    val start: Long = -1L,
+    val end: Long = -1L,
 ) {
+    /** A9: the name of the song this piece was cut from, null for a sound that came from elsewhere. */
+    val song: String? get() = null
+
+    /** A9: the name without its song (« Voix · Boys » is « Voix » « de Boys »). */
+    val shortName: String get() = name
+
     fun sanitized(): MySound = copy(
         name = name.trim().take(MySounds.MAX_NAME).ifEmpty { "Son" },
         kind = kind.takeIf { it in SoundPacks.KIND_LABELS } ?: MySounds.DEFAULT_KIND,

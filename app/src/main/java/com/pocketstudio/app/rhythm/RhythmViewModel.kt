@@ -7440,7 +7440,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             AppLog.add("Tableau des pistes : « $name » sur le pad live ${pad + 1}")
         }
 
-        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String): com.pocketstudio.model.MySound? {
+        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String, start: Long, end: Long): com.pocketstudio.model.MySound? {
             val app = getApplication<Application>()
             val info = withContext(Dispatchers.IO) { com.pocketstudio.app.remix.StemStore.read(com.pocketstudio.app.remix.StemStore.dirFor(app, setId))?.info }
             return com.pocketstudio.app.library.MySoundLibrary.keep(

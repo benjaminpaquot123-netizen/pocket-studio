@@ -75,9 +75,15 @@ interface StemBoardHost {
 
     /**
      * [pcm] kept in « Ma bibliothèque » named [name], filed under [kind], at [bpm] with song
-     * [setId]'s key; the sound as kept (null: the library is not available here).
+     * [setId]'s key; A9 (audit remix 1215): cut from frames [start] to [end] of that song, which the
+     * sound remembers. The sound as kept (null: the library is not available here).
      */
-    suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String): com.pocketstudio.model.MySound? = null
+    suspend fun keepInLibrary(
+        pcm: Pcm, name: String, kind: String, bpm: Double, setId: String, start: Long = -1L, end: Long = -1L,
+    ): com.pocketstudio.model.MySound? = null
+
+    /** A9 (audit remix 1215): the name of song [setId] (the project's or one cut apart from the library), empty when unknown. */
+    fun songName(setId: String): String = project().remix.takeIf { it.setId == setId }?.name.orEmpty()
 
     /** The song step the transport plays now, -1 when it is stopped. */
     fun songStepNow(): Int

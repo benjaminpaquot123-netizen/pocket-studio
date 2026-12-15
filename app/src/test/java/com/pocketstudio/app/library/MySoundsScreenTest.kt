@@ -91,4 +91,26 @@ class MySoundsScreenTest {
         compose.waitForIdle()
         assertEquals(listOf("a1"), deleted)
     }
+
+    /**
+     * A9 (audit remix 1215): a piece cut from a song says which one under its name (« de Chanson B »),
+     * its name shown without the song; a sound kept before (no song remembered) is shown as it was.
+     */
+    @Test
+    fun aKeptPieceSaysWhichSongItComesFrom() {
+        val piece = MySound(
+            "c3", "Voix · Chanson B", "vocal", "c3.wav", seconds = 2.0, bpm = 98.0, origin = "Chanson B",
+            setId = "setB", start = 48_000L, end = 144_000L,
+        )
+        assertEquals("de Chanson B · 98 BPM · 2.0 s", mySoundDetails(piece).replace(',', '.'))
+        assertTrue(!mySoundDetails(voice).contains("de "))
+        compose.setContent {
+            PocketStudioTheme {
+                LibraryScreen(LibraryUi(PacksUi(), target = "le pad 1 (Kick)", startKind = "vocal", mine = listOf(piece, voice)), LibraryActions())
+            }
+        }
+        compose.onNodeWithTag("library_mine_0").assertTextContains("Voix", substring = false)
+            .assertTextContains("À moi · de Chanson B", substring = true)
+        compose.onNodeWithTag("library_mine_1").assertTextContains("Voix · Ma chanson", substring = true)
+    }
 }

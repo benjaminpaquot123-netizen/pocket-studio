@@ -38,7 +38,7 @@ class LooperMainThread(private val timeoutMs: Long = 10_000) : MainThread {
             result = runCatching(block)
             done.countDown()
         }
-        check(done.await(timeoutMs, TimeUnit.MILLISECONDS)) { "main thread busy for $timeoutMs ms" }
+        check(done.await(timeoutMs, TimeUnit.MILLISECONDS)) { "le fil principal est occupé depuis $timeoutMs ms" }
         return result!!.getOrThrow()
     }
 
@@ -172,7 +172,7 @@ class InAppDriver(
     private fun one(tag: String): Found {
         val all = tagged(tag, merged = true)
         // Two windows can hold it while a sheet opens over the screen: the top one (the last window) is the one a finger meets.
-        return all.lastOrNull() ?: error("nothing tagged $tag")
+        return all.lastOrNull() ?: error("« $tag » introuvable à l'écran")
     }
 
     override fun count(tag: String, merged: Boolean): Int = main.run { tagged(tag, merged).size }

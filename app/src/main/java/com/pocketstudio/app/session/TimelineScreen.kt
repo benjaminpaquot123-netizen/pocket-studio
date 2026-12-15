@@ -701,7 +701,10 @@ fun TimelineScreen(
                     // Narrow: the zoom floats over the grid's corner, always in reach (on its right in
                     // Arabic too: the grid stays left to right, its track names on the left).
                     Column(
-                        Modifier.align(androidx.compose.ui.AbsoluteAlignment.BottomRight).padding(12.dp).clip(RoundedCornerShape(24.dp))
+                        // X3: above « Mes bouts » when the song shows it in this corner.
+                        Modifier.align(androidx.compose.ui.AbsoluteAlignment.BottomRight)
+                            .padding(start = 12.dp, top = 12.dp, end = 12.dp, bottom = 12.dp + com.pocketstudio.app.remix.LocalFloatingRoom.current)
+                            .clip(RoundedCornerShape(24.dp))
                             .background(Neon.Surface.copy(alpha = 0.92f)).padding(vertical = 2.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) { zoom() }

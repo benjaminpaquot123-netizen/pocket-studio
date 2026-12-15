@@ -21,7 +21,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,11 +35,21 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import kotlinx.coroutines.flow.MutableStateFlow
+
+/**
+ * X3: the room « Mes bouts » keeps in the bottom-end corner of the song (12 dp, the 48 dp button, 12 dp): what floats
+ * in that corner (the timeline's zoom) rises above it, and a page that scrolls ends that much lower, clear of it.
+ * 0 when there is no button.
+ */
+val LocalFloatingRoom = compositionLocalOf { 0.dp }
+
+private val MY_PIECES_ROOM: Dp = 72.dp
 
 /**
  * Remix audit 1215, X3: « Mes bouts » on the song, in the Mode simple (« Mon morceau ») as in the Structure: one
@@ -60,7 +72,7 @@ fun MyPiecesHost(
     // A sheet put away leaves nothing sounding that no button could stop any more.
     val close = { actions.stop(); open = false }
     BoxWithConstraints(modifier.fillMaxSize()) {
-        content()
+        CompositionLocalProvider(LocalFloatingRoom provides if (any) MY_PIECES_ROOM else 0.dp) { content() }
         if (open) {
             Box(
                 Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))

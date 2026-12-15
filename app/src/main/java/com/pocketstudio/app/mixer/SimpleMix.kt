@@ -2,6 +2,8 @@ package com.pocketstudio.app.mixer
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -41,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -397,6 +400,7 @@ private fun DrumsGroup(
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Column(Modifier.width(STRIP_W), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 StripBody(t, alone, meters, actions)
+                DrumsOpenButton(open, toggle)
             }
             if (open) t.pads.forEach { pad ->
                 val ch = Mixer.padChannel(pad.lane)
@@ -421,6 +425,36 @@ private fun DrumsGroup(
                 }
             }
         }
+    }
+}
+
+/**
+ * Lot écrans-1214, A2: the drums say in words that they open on their sounds (« Voir ses sons », a clear chevron), not
+ * only by the head's small triangle; open, the same button folds them (« Replier »). Under the strip, so every fader
+ * stays at the height of its neighbours'.
+ */
+@Composable
+private fun DrumsOpenButton(open: Boolean, toggle: () -> Unit) {
+    // The arrow over the words: the words get the button's whole width (« Ihre Klänge zeigen » whole at a big font size).
+    Column(
+        Modifier.width(STRIP_W).heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp))
+            .border(1.dp, Neon.Cyan.copy(alpha = 0.8f), RoundedCornerShape(10.dp))
+            .background(Neon.Cyan.copy(alpha = 0.12f))
+            .clickable(role = Role.Button, onClick = toggle)
+            .semantics(mergeDescendants = true) { stateDescription = if (open) tr("ouvert") else tr("fermé") }
+            .padding(horizontal = 3.dp, vertical = 3.dp).testTag("mix_drums_open"),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(
+            // One arrow the app already draws (IconShapes), turned back when the sounds are open.
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp).rotate(if (open) 180f else 0f),
+        )
+        com.pocketstudio.ui.FitText(
+            if (open) tr("Replier") else tr("Voir ses sons"), Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp), fontWeight = FontWeight.Bold,
+            color = Neon.TextPrimary, maxLines = 2, textAlign = TextAlign.Center, min = 7.sp,
+        )
     }
 }
 

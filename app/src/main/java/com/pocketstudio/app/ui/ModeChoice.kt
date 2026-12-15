@@ -78,31 +78,63 @@ fun ModeStep(choose: (simple: Boolean) -> Unit, back: () -> Unit, tuto: Boolean 
         // spread across the width put the far one out of the other hand's thumb, so they stack as on a phone.
         val wide = maxWidth >= 600.dp && maxWidth > maxHeight
         val screen = maxHeight
+        // Lot écrans-1214, A4: how far up a thumb reaches from a bottom corner (≈ 500 dp, the bench's rule) across
+        // half this width; the first card's middle stays below that line.
+        val half = maxWidth.value / 2f
+        val reach = kotlin.math.sqrt((500f * 500f - half * half).coerceAtLeast(0f)).dp
         com.pocketstudio.ui.ReadingWidth(maxWidth = 760.dp) {
             // Tour 5, F d #2 (t5-04): the question at the top, the cards at the bottom, where a thumb (left or right)
             // reaches; a short screen (landscape, big text) scrolls as before.
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = screen)
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                // Tour 11, R204: the room the picture cannot fill is shared above the title and below the cards, the
-                // whole step in the middle, never a dark band inside it (lot TUTO-ECRANS: on a phone too, after « J'apprends »).
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = back, modifier = Modifier.testTag("mode_step_back")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
+            // Lot écrans-1214, A4 (replaces Tour 11 R204's « whole step in the middle », ModeStepCenteredTest still
+            // bounds it): the title, the text, the picture and the cards stand together; the block starts at the top,
+            // lowered only as much as keeps the first card's middle within a thumb's reach, never lower than centred:
+            // no dark band above the question, the cards in the middle of a phone.
+            val gap = 12.dp
+            androidx.compose.ui.layout.Layout(
+                content = {
+                    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = back, modifier = Modifier.testTag("mode_step_back")) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
+                            }
+                            Text(tr("Simple ou Pro ?"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        }
+                        Text(
+                            if (tuto) tr("Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.")
+                            else tr("Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut."),
+                            style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 4.dp),
+                        )
                     }
-                    Text(tr("Simple ou Pro ?"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    // Tour 7, D1 (grave, owner 2026-11-14): the space the cards leave above them (they stay where a thumb
+                    // reaches) was a dark hole that read as « loading »; it shows the two modes' screens, big, instead.
+                    ModesPreview(Modifier.fillMaxWidth())
+                    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                        ModeCards(mark = last?.let { it to tr("Ton dernier choix") }, tuto = tuto, wide = wide, choose = choose)
+                    }
+                },
+                modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = screen)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+            ) { measurables, c ->
+                val loose = c.copy(minWidth = c.maxWidth, minHeight = 0)
+                val g = gap.roundToPx()
+                val head = measurables[0].measure(loose.copy(maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+                val cards = measurables[2].measure(loose.copy(maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+                val room = (c.minHeight - head.height - cards.height - 2 * g).coerceAtLeast(0)
+                val picture = measurables[1].measure(loose.copy(maxHeight = room))
+                val block = head.height + g + picture.height + g + cards.height
+                val height = maxOf(c.minHeight, block)
+                val free = height - block
+                // The first card's middle, from the block's top; the screen's top is 8 dp above this layout's.
+                val firstCard = if (wide) cards.height else (cards.height - g) / 2
+                val firstMiddle = block - cards.height + firstCard / 2
+                val pad = 8.dp.roundToPx()
+                val lowest = screen.roundToPx() - reach.roundToPx() + 24.dp.roundToPx() - pad - firstMiddle
+                val top = lowest.coerceIn(0, free / 2)
+                layout(c.maxWidth, height) {
+                    head.placeRelative(0, top)
+                    picture.placeRelative((c.maxWidth - picture.width) / 2, top + head.height + g)
+                    cards.placeRelative(0, top + head.height + g + picture.height + g)
                 }
-                Text(
-                    if (tuto) tr("Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.")
-                    else tr("Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut."),
-                    style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 4.dp),
-                )
-                // Tour 7, D1 (grave, owner 2026-11-14): the space the cards leave above them (they stay where a thumb
-                // reaches) was a dark hole that read as « loading »; it shows the two modes' screens, big, instead.
-                ModesPreview(Modifier.weight(1f, fill = false).fillMaxWidth())
-                ModeCards(mark = last?.let { it to tr("Ton dernier choix") }, tuto = tuto, wide = wide, choose = choose)
             }
         }
     }

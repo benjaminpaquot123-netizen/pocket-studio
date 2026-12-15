@@ -6725,6 +6725,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** A8: the board of a song of the library cut apart (null: the project's own song, or none). */
+    private val _apartBoard = MutableStateFlow<com.pocketstudio.app.remix.StemBoardUi?>(null)
+    val apartBoard: StateFlow<com.pocketstudio.app.remix.StemBoardUi?> = _apartBoard.asStateFlow()
+
+    /** A8: « Découper » on a song of the library. */
+    fun cutApart(set: StemSet) {
+        if (project.value.remix.setId == null) useSong(set, choice = com.pocketstudio.model.SongImport.defaults(project.value).copy(bricks = false), asSource = true)
+    }
+
+    fun closeApart() {
+        _apartBoard.value = null
+    }
+
     /**
      * The project plays a separated song along. One undo step. A project with music of its own keeps
      * its tempo and its key: the song follows the project's tempo (stretched, its pitch kept; remix

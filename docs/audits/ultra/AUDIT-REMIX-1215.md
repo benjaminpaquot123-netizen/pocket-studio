@@ -4,7 +4,7 @@ Branche : `eq/audit-remix-1215` (base `origin/ccr-80af1a1b-mn0wec` 3c85b26d). R�
 
 ## Reprise
 - Fait : branche créée, rapport ouvert ; deux sous-agents lancés (parcours + sauvegarde des coupes ; ergonomie + apps de référence).
-- Reste : § 1 parcours, § 2 coupes, § 3 atelier, § 4 lots, puis « fini <sha> » au chef (session_01NqonxZBBysqqWBbnsC2VTP).
+- Reste : § 1 parcours, § 2 coupes, § 3 atelier, § 4 lots, § 5 « Écoute sur vraies chansons » (demande du chef 13 h : liste de ce qu'il faut vérifier à l'oreille ; les deux chansons restent chez le chef, les tests des lots se font sur son synthétique), puis « fini <sha> » au chef (session_01NqonxZBBysqqWBbnsC2VTP).
 - Si tu reprends : relis ce fichier, refais seulement les sections vides.
 
 ## Commentaires au fil de l'eau
@@ -27,3 +27,5 @@ Branche : `eq/audit-remix-1215` (base `origin/ccr-80af1a1b-mn0wec` 3c85b26d). R�
 - ecrans-1214-v2 : `A/mixer/**`.
 - MOTEUR-1215 : `engine/src/main/cpp/**`, `engine/host-tests/**`. ROBOT-ORACLES-1215 et robot-r*-v2 : `app/src/benTest/**`.
 - remix-1214 (fiche B, prévu, pas ouvert) : `A/remix/RemixMemory.kt`, `SeparationService.kt`, `RemixScreen.kt`, `RemixFromHome.kt`, `StemBoardRouter.kt`, `A/ui/AppRoot.kt`, `A/MainActivity.kt`, `A/onboarding/BrandIntro.kt`, neuf `A/remix/SeparationAnim.kt`.
+
+## 5. Écoute sur vraies chansons (à remplir)

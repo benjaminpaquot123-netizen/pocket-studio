@@ -15,6 +15,10 @@ check "selftest.sh writes where test_pre_vol.sh runs" \
   grep -Eq '^#.*test_pre_vol\.sh.*(pre-vol\.sh|Quick checks)' scripts/bench/selftest.sh
 check "pre-vol.sh --ci (the CI quick job) still runs test_pre_vol.sh" \
   bash -c "grep -v '^[[:space:]]*#' scripts/bench/pre-vol.sh | grep -q 'bash scripts/bench/test_pre_vol.sh'"
-check "the CI quick job still runs pre-vol.sh --ci --rapide" grep -q 'scripts/bench/pre-vol.sh --ci --rapide' .github/workflows/ci.yml
+# Lot « file-rapide »: the CI plays the bench tests by one script (scripts/ci/controles-rapides.sh), which a packet's
+# entry plays too; the pre-flight is one line of that script.
+check "the CI still runs the bench tests' script" grep -q 'run: scripts/ci/controles-rapides.sh' .github/workflows/ci.yml
+check "that script still runs pre-vol.sh --ci --rapide" \
+  bash -c "grep -v '^[[:space:]]*#' scripts/ci/controles-rapides.sh | grep -q 'scripts/bench/pre-vol.sh --ci --rapide'"
 echo "selftest-couvre : $reds rouge(s)"
 [ "$reds" -eq 0 ]

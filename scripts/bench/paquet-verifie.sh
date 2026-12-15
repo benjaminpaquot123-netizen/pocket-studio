@@ -114,7 +114,16 @@ def read_ci(root, sha):
         return "CI non lue", False, None, [f"CI : non lue ({e})"]
     if not runs:
         return "CI absente", False, None, [f"CI : aucun passage de « {WORKFLOW} » pour {sha[:8]}"]
-    run = max(runs, key=lambda r: (r.get("run_number") or 0, r.get("id") or 0))
+    # Lot « file-rapide »: a run may be light (scripts/ci/etendue.py: a push of texts, or a packet that enters the
+    # integration and only rebuilds its preview). It skips the required jobs: it is not this head's CI, and it does
+    # not hide the full run. A run that just started (required jobs not listed yet) may still be a full one.
+    def may_be_full(r):
+        states = {j.get("name"): state(j) for j in r.get("jobs", [])}
+        if any(states.get(name) == "sauté" for name in REQUIRED):
+            return False
+        return state(r) == "en cours" or all(name in states for name in REQUIRED)
+
+    run = max([r for r in runs if may_be_full(r)] or runs, key=lambda r: (r.get("run_number") or 0, r.get("id") or 0))
     n = run.get("run_number")
     jobs = {j.get("name"): state(j) for j in run.get("jobs", [])}
     for name in REQUIRED:

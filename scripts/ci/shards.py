@@ -677,7 +677,7 @@ def cmd_selftest(_args):
 # « quick » job computes it once, output « version_code »). Every job that builds or names the version sets it with
 # this one shell line, the same everywhere (tour 11, G7).
 VERSION_LINE = 'echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"'
-VERSION_JOBS = ("tests", "sound", "live", "apk", "publish")
+VERSION_JOBS = ("tests", "sound", "live", "reels", "apk", "publish")
 
 
 def version_code_problems(jobs):
@@ -782,10 +782,49 @@ def cmd_mesure(args):
     return 1 if over else 0
 
 
+# Lot « file-rapide » (Réglage 5 of docs/REGLES-CHEF.md; Benjamin, 2026-12-14: « je fais cet audit toutes les semaines
+# et ça redevient lent »). The three ways the queue grew slow again, each refused here for good:
+#   - the job every other job waits for grew (10 s in November, 338 s on 2026-12-14): it is seconds, and it holds no
+#     bench test, no pre-flight and no Gradle (they are the job « outils », beside the long jobs);
+#   - a long job waiting for the bench tests: only « publish » does;
+#   - fewer shards for the app's tests (20 minutes of tests in each of six on 2026-12-14).
+QUICK_MAX = 5
+QUICK_FORBIDDEN = ("pre-vol.sh", "controles-rapides.sh", "gradlew", "scripts/bench/test_", "scripts/ci/test_")
+SHARDS_MIN = 9
+
+
+def queue_problems(jobs):
+    problems = []
+    by_id = {j.split(":", 1)[0]: j for j in jobs}
+    quick = by_id.get("quick")
+    if quick is None:
+        problems.append("no job « quick »: every long job reads the run's scope from it")
+    else:
+        m = re.search(r"(?m)^    timeout-minutes:\s*(\d+)\s*$", quick)
+        if m and int(m.group(1)) > QUICK_MAX:
+            problems.append(f"job « quick » may run {m.group(1)} minutes (limit {QUICK_MAX}): every job waits for it, "
+                            f"a check of more than seconds goes to the job « outils »")
+        for word in QUICK_FORBIDDEN:
+            for line in quick.splitlines():
+                if word in line and not line.lstrip().startswith("#"):
+                    problems.append(f"job « quick » runs « {line.strip()} »: every job waits for it, bench tests, "
+                                    f"pre-flight and Gradle go to the job « outils »")
+    if "outils" not in by_id:
+        problems.append("no job « outils »: the bench tests and the pre-flight run beside the long jobs")
+    for jid, j in by_id.items():
+        m = re.search(r"(?m)^    needs:\s*(.+)$", j)
+        needs = re.findall(r"[\w-]+", m.group(1)) if m else []
+        if "outils" in needs and jid != "publish":
+            problems.append(f"job « {jid} » waits for the job « outils »: only « publish » does (minutes lost on "
+                            f"every run)")
+    return problems
+
+
 def cmd_policy(args):
     """The permanent rule (Benjamin, 2026-11-24: fast CI, many checks side by side, for the rest of the project):
     every job of the workflow has a time limit of POLICY_MAX minutes at most, the unit tests stay a matrix of shards,
-    and the shard counts written in the workflow agree. A job that grows past the limit is split, not given more time."""
+    and the shard counts written in the workflow agree. A job that grows past the limit is split, not given more time.
+    Since the lot « file-rapide »: queue_problems() above."""
     text = open(args.workflow, encoding="utf-8").read()
     body = text.split("\njobs:\n", 1)[1] if "\njobs:\n" in text else ""
     jobs = re.split(r"(?m)^  (?=[A-Za-z_][\w-]*:\s*$)", body)[1:]
@@ -808,6 +847,10 @@ def cmd_policy(args):
         counts = set(re.findall(r"matrix\.shard \}\}/(\d+)", text)) | set(re.findall(r"--shards (\d+)", text))
         if counts != {str(n)}:
             problems.append(f"shard counts disagree: matrix has {n}, the workflow writes {sorted(counts)}")
+        if n < SHARDS_MIN:
+            problems.append(f"{n} shards for the unit tests (at least {SHARDS_MIN}): a shard that grows is split, "
+                            f"shards are never merged back")
+    problems += queue_problems(jobs)
     problems += version_code_problems(jobs)
     problems += song_bench_problems(jobs)
     for pr in problems:

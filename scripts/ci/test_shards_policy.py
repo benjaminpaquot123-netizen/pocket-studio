@@ -79,7 +79,8 @@ class PolicyTest(unittest.TestCase):
     # Lot « file-rapide » (Réglage 5): the quick job stays quick, for good. What made it slow came in one line at a
     # time (the pre-flight's own test alone took 208 of its 338 seconds on 2026-12-14).
     def real(self):
-        return open(WORKFLOW, encoding="utf-8").read()
+        with open(WORKFLOW, encoding="utf-8") as f:
+            return f.read()
 
     def refused(self, text, word):
         rc, out = self.policy(text)

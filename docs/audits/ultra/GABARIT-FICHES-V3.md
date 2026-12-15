@@ -27,7 +27,7 @@ Et la fiche donne, pour chaque défaut, son fichier et ses lignes quand le tri l
 
 Le chef l'ajoute d'office, mot pour mot, sans que Benjamin la rappelle :
 
-> **Petit Poucet.** Tu écris tes trouvailles dans ton fichier de rapport au fur et à mesure, une ligne par trouvaille (`fichier:ligne` + constat), et tu fais un commit local à chaque étape : si tu t'arrêtes en route, tes miettes restent. Les lectures longues vont à des sous-agents qui ne te rendent que leurs conclusions, jamais le texte lu.
+> **Petit Poucet.** Tu écris tes trouvailles dans ton fichier de rapport au fur et à mesure, une ligne par trouvaille (`fichier:ligne` + constat), et tu fais un commit local à chaque étape (`git add` par chemin ; poussé sur ta branche `eq/…` au plus tard à la fin) : si tu t'arrêtes en route, tes miettes restent. Les lectures longues vont à des sous-agents qui ne te rendent que leurs conclusions, jamais le texte lu.
 
 ### Option de fiche : audit commenté (Benjamin, 2026-12-15 ; règle dans `CLAUDE.md`, « Travail à plusieurs discussions »)
 

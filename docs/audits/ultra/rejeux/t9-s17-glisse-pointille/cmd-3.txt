@@ -1,1 +1,1 @@
-glisse 145 584 200 584
+touche tuto_notes_left

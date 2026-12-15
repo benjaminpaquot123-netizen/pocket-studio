@@ -435,6 +435,23 @@ for zone in "$@"; do
     if [ -z "$(git ls-tree --name-only "$tree:docs/audits/ultra/rejeux" 2>/dev/null | grep -v '^_')" ]; then
       bad "plus aucun rejeu dans docs/audits/ultra/rejeux/ après la fusion" "garder au moins un rejeu : le portail annule une fusion qui les retire tous"
     fi
+    # The CI's « Quick checks » run shards.py selftest and policy: a new seat missing from KNOWN_SKIPS was seen only
+    # there (2026-12-10 paquet 9, 2026-12-14 EC17-S17). Played here on the merged tree, extracted to a scratch folder.
+    shtmp="$(mktemp -d)"
+    if git archive "$tree" scripts/ci app/src/test .github 2>/dev/null | tar -x -C "$shtmp" 2>/dev/null \
+        && [ -f "$shtmp/scripts/ci/shards.py" ]; then
+      for sub in selftest policy; do
+        if shout="$(python3 -I "$shtmp/scripts/ci/shards.py" "$sub" 2>&1)"; then
+          ok "scripts/ci/shards.py $sub"
+        else
+          bad "scripts/ci/shards.py $sub rouge après la fusion : $(printf '%s\n' "$shout" | grep -m1 -i 'fail\|error\|missing' | cut -c1-200)" \
+            "un siège neuf (HumanTester concret) va dans KNOWN_SKIPS, daté, dans le même commit que le test (procuration de Benjamin, 2026-12-15)"
+        fi
+      done
+    else
+      warn "scripts/ci/shards.py introuvable après la fusion : selftest et policy non joués"
+    fi
+    rm -rf "$shtmp"
     # The team's targeted tests ran on an older base when the integration's code has moved since.
     if [ "$behind" -gt 0 ] && ! git diff --quiet "$base" "$head" -- . ':!docs'; then
       if [ "$early" -eq 1 ]; then

@@ -16,6 +16,7 @@ Règles dans le marbre (Benjamin, 2026-12-12 : « il faut que toute les règles 
 - Tout morceau ou MP3 produit par une équipe (Benjamin, 2026-12-02 : « je veux écouter via la conversation principale chaque morceau produit ») : l'équipe le publie en page Artifact privée (MP3 en fichier joint), donne l'url dans son « fini » ; le chef le récupère (Artifact read, path) et l'envoie à Benjamin dans la discussion principale. Jamais dans git, jamais SendUserFile depuis une équipe.
 - Confiance totale (Benjamin, 2026-11-24) : « C'est oui pour tout. Tu as tous les droits pour tout. C'est recommandé pour tout. J'accepte les licences. » Dans les limites des interdits de ce fichier.
 - Vocabulaire de Benjamin (2026-12-02) : quand il dit « basse », il veut dire le kick (jamais la basse au sens d'instrument) ; le comprendre ainsi dans ses retours.
+- Procuration de Benjamin (2026-12-15) : quand `python3 scripts/ci/shards.py selftest` réclame un siège (HumanTester concret) absent de KNOWN_SKIPS, le lot qui l'a créé l'y ajoute lui-même, daté, dans le même commit que le test (règle du fichier), sans demander ; seulement les sièges qui se sautent hors d'un tour de sièges, jamais un autre test.
 - Toujours parler français avec Benjamin (conversation, messages, rappels).
 - Interface en français. Code, commentaires et commits en anglais.
 - Rappels et tâches planifiées (nom et message) : toujours en français.

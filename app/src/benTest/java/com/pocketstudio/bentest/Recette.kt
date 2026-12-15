@@ -11,6 +11,7 @@ import java.io.FileOutputStream
 object BenTestVersion {
     val NOM: String get() = AppInfo.versionName
     val TITRE: String get() = "BenStudio Test $NOM"
+    const val NUMERO = 0
 }
 
 /**

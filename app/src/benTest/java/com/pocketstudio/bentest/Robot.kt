@@ -165,10 +165,14 @@ object Robot {
     }
 
     /** [all] without the scenarios and robot steps v23 passed, reduced to the retest's [chosen] steps (only for « Tout tester »). */
-    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?): List<Etape> {
+    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?, verts: Set<String> = emptySet()): List<Etape> {
         val offered = all.filter { it.name !in Scenarios.PASSES_V23 && it.name !in Scenarios.VERTS_ROBOT_V23 }
         return if (passage == TOUT && chosen != null) Retest.choisir(offered, chosen) else offered
     }
+
+    const val VERTS_AVANT = "verts-avant.txt"
+    internal fun vertsAvant(dir: File): Set<String> = emptySet()
+    internal fun nettoyerUneFois(dir: File, exports: File, numero: Int = BenTestVersion.NUMERO): Boolean = false
 
     private fun verdict(lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String): String =
         when (passage) {

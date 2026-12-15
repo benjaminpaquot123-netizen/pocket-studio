@@ -4,7 +4,7 @@ Branche : `eq/audit-remix-1215` (base `origin/ccr-80af1a1b-mn0wec` 3c85b26d). R�
 
 ## Reprise
 - Fait : § 1 à § 5 écrits ; lignes des sous-agents vérifiées. Audit fini.
-- Reste : § 4 lots, § 5 « Écoute sur vraies chansons »- Reste : rien ; « fini » envoyé au chef. les sections vides.
+- Reste : rien ; « fini » envoyé au chef.
 
 ## Commentaires au fil de l'eau
 - 13 h : ouverture du dossier Remix. 7 225 lignes dans `remix/`, et le mot « atelier » n'y apparaît nulle part. Ça commence bien.

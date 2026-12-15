@@ -98,7 +98,8 @@ package_entry() { # <merge> <subject>
   printf '%s\n' "$2" | grep -Eqi '(package|paquet) ' || return 1
   printf '%s\n' "$2" | grep -Eq 'CI [0-9]+ green' || return 1
   second="$(git rev-parse -q --verify "$1^2^{commit}" 2> /dev/null)" || return 1
-  for word in $(printf '%s\n' "$2" | grep -Eo '(^|[^0-9a-zA-Z])[0-9a-f]{7,40}($|[^0-9a-zA-Z])' | grep -Eo '[0-9a-f]{7,40}'); do
+  # Word by word: a branch name that ends in a date (eq/paquet-20261215) must not eat the space before the sha.
+  for word in $(printf '%s\n' "$2" | tr -c '0-9a-zA-Z' '\n' | grep -Ex '[0-9a-f]{7,40}'); do
     case "$second" in "$word"*) named=0 ;; esac
   done
   [ "$named" = 0 ] || return 1

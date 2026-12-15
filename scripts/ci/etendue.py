@@ -54,9 +54,10 @@ BINARY = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".flac", ".wav", ".mp3", ".o
           ".zip", ".jar", ".bin", ".ttf", ".otf", ".so", ".keystore", ".jks", ".pdf", ".ico", ".onnx", ".tflite")
 # The jobs of ci.yml that run in every scope: what they read needs no full CI, they run anyway.
 EVERY_SCOPE_JOBS = ("quick", "outils")
-# Scripts of those jobs. One of them is a root of the heavy jobs only when a heavy job or a source writes its path and
-# the every-scope jobs do not run it themselves (the sound benches run bench test scripts the quick controls run too:
-# what those read is tested in every scope). A neighbour in a folder, or a path in another script, is not a call.
+# Scripts of those jobs. One of them is read as a script of the heavy jobs only when its path is written out (by a
+# heavy job, a source, or a script they reach) and the every-scope jobs do not name it themselves: the sound benches
+# run bench test scripts the quick controls run too, what those read is tested in every scope. A neighbour in a folder
+# is not a call. Limit: « name » is not « run » (a path behind a condition, or in a message, counts as run in every scope).
 EVERY_SCOPE_SCRIPTS = re.compile(r"^scripts/(ci/controles-rapides\.sh|ci/etendue\.py|ci/sante-file\.py|ci/garde-workflow\.py"
                                  r"|ci/garde-marbre\.py|ci/test_[^/]+|bench/test_[^/]+)$")
 
@@ -107,7 +108,7 @@ def every_scope_jobs_text(workflow):
 
 
 def run_in_every_scope(root, files, workflow):
-    """The scripts the every-scope jobs run: written out in those jobs, then in one another (comment lines apart)."""
+    """The scripts the every-scope jobs name: written out in those jobs, then in one another (comment lines apart)."""
     known, found, todo = set(files), set(), []
 
     def add(rel):
@@ -180,8 +181,8 @@ def sources(files):
 
 def script_closure(root, files, jobs_text, literal_lines, anyway=frozenset()):
     """Every script the heavy jobs can run: named by them, or alone in a string of a source, then by one another.
-    « anyway »: the scripts the every-scope jobs run. A script of theirs enters only when a heavy job or a source writes
-    its path and it is not in « anyway » (then what it reads is not tested in every scope)."""
+    « anyway »: the scripts the every-scope jobs name. A script of theirs enters only when its path is written out (not as
+    a mere neighbour) and it is not in « anyway » (then what it reads is not tested in every scope)."""
     known = set(files)
     by_dir = {}
     for f in files:
@@ -203,7 +204,7 @@ def script_closure(root, files, jobs_text, literal_lines, anyway=frozenset()):
         rel = todo.pop()
         text = without_comment_lines(read(root, rel))
         for token in SCRIPT_TOKEN.findall(text):
-            add(token, written=False)
+            add(token)
         for sibling in by_dir.get(os.path.dirname(rel), []):  # « "$here/other.sh" », « import other »
             base = os.path.basename(sibling)
             if sibling != rel and (base in text or (base.endswith(".py") and re.search(r"\b(import|from)\s+%s\b" % re.escape(base[:-3]), text))):

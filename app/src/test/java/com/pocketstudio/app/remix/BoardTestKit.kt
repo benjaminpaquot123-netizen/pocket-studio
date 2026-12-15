@@ -24,7 +24,7 @@ internal object BoardTestKit {
         StemPeaks.of(FRAMES, 1) { start, count -> FloatArray(count) { i -> 0.2f + 0.1f * (((start + i) / 5000 + stem) % 7) } }
     }
 
-    fun ui() = StemBoardUi("song", "Ma chanson", FRAMES, 120.0, 0.0, peaks, peaksContext = EmptyCoroutineContext)
+    fun ui(setId: String = "song", title: String = "Ma chanson") = StemBoardUi(setId, title, FRAMES, 120.0, 0.0, peaks, peaksContext = EmptyCoroutineContext)
 
     class Actions : StemBoardActions by NoStemBoardActions {
         override val state = kotlinx.coroutines.flow.MutableStateFlow(StemBoardState())

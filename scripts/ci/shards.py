@@ -5,8 +5,9 @@ Why: one job ran the 877 test classes one after the other (43 to 66 minutes; fou
 a single red test). Each shard is a job of its own (.github/workflows/ci.yml, « Unit tests (shard k/N) ») that runs
 its list of classes in one JVM, as before; the job « Build, unit tests, screenshots » then puts the results together.
 
-    shards.py durations <junit xml dir> [--out scripts/ci/test-durations.tsv]
-        The seconds of every test class of a past run (its unit-test-reports artifact): the split balances on them.
+    shards.py durations <run dir>... [--out scripts/ci/test-durations.tsv]
+        The seconds of every test class, median of past runs (one folder per run holding its tests-shard-* artifacts,
+        searched recursively; :project-model:test left out): the split balances on them.
     shards.py plan --classes-dir <compiled test classes> --shard k/N --out <dir> [--durations <tsv>]
         Writes <dir>/all.txt (every top-level class, sorted) and <dir>/classes.txt (this shard's classes), and
         <dir>/expected.txt (the classes of this shard that hold a JUnit test, so must leave a result).
@@ -20,6 +21,7 @@ its list of classes in one JVM, as before; the job « Build, unit tests, screens
     shards.py selftest
 """
 import argparse
+import contextlib
 import re
 import glob
 import io
@@ -308,19 +310,37 @@ def read_suites(xml_dir):
     return suites
 
 
-def cmd_durations(args):
+def run_totals(run_dir):
+    """{top-level class: seconds} of one past run: every TEST-*.xml under run_dir (its tests-shard-* artifacts), the
+    app's only (shard 1 also uploads :project-model:test, which the split does not place)."""
+    xml_dirs = sorted({os.path.dirname(p) for p in glob.glob(os.path.join(run_dir, "**", "TEST-*.xml"), recursive=True)
+                       if os.path.join(*MODEL_XML_DIR.split("/")) not in p})
     totals = {}
-    for name, _tests, _skipped, _red, seconds, _ignored in read_suites(args.xml_dir):
-        if "." in name and " " not in name:
-            totals[top_level(name)] = totals.get(top_level(name), 0.0) + seconds
-    if not totals:
-        print(f"shards: no TEST-*.xml in {args.xml_dir}", file=sys.stderr)
+    for d in xml_dirs:
+        for name, _tests, _skipped, _red, seconds, _ignored in read_suites(d):
+            if "." in name and " " not in name:
+                totals[top_level(name)] = totals.get(top_level(name), 0.0) + seconds
+    return totals
+
+
+def median(values):
+    v = sorted(values)
+    return (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2
+
+
+def cmd_durations(args):
+    """Each class's median over the given past runs (a run seen in one run only keeps that run's time)."""
+    runs = [t for t in (run_totals(d) for d in args.xml_dir) if t]
+    if not runs:
+        print(f"shards: no TEST-*.xml in {' '.join(args.xml_dir)}", file=sys.stderr)
         return 1
+    totals = {c: median([t[c] for t in runs if c in t]) for c in set().union(*runs)}
     with open(args.out, "w", encoding="utf-8") as f:
-        f.write("# class\tseconds: one past CI run, read by scripts/ci/shards.py plan (refresh: shards.py durations).\n")
+        f.write(f"# class\tseconds: median of {len(runs)} past CI run(s), read by scripts/ci/shards.py plan "
+                f"(refresh: shards.py durations <run dir>...).\n")
         for name in sorted(totals):
             f.write(f"{name}\t{totals[name]:.1f}\n")
-    print(f"shards: {len(totals)} classes, {sum(totals.values()) / 60:.1f} min in all -> {args.out}")
+    print(f"shards: {len(totals)} classes, {sum(totals.values()) / 60:.1f} min in all ({len(runs)} run(s)) -> {args.out}")
     return 0
 
 
@@ -756,6 +776,25 @@ def cmd_selftest(_args):
            version_code_problems(["smoke:\n    steps:\n      - run: echo ${VERSION_CODE}\n"]))
     expect("policy: the version set after the build is refused", version_code_problems(
         [f"apk:\n    steps:\n      - run: ./gradlew x\n      - run: {VERSION_LINE}\n"]))
+    # chemin (lot « file lente »): the critical path, the queue of two CIs on the runners, the median of past runs.
+    graph3 = [("a", 2.0, []), ("b", 10.0, ["a"]), ("c", 4.0, ["a"]), ("d", 1.0, ["b", "c"])]
+    expect("chemin: alone, the critical path", abs(simulate(graph3)[0] - 13.0) < 1e-6)
+    expect("chemin: one runner, every job one after the other", abs(simulate(graph3, slots=1)[0] - 17.0) < 1e-6)
+    expect("chemin: two CIs on two runners wait for each other", max(simulate(graph3, cis=2, slots=2)) > 13.0 + 1e-6)
+    expect("chemin: two CIs far apart do not", simulate(graph3, cis=2, gap=20.0, slots=2) == [13.0, 13.0])
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, sec in enumerate((1.0, 9.0, 2.0)):
+            xml(os.path.join(tmp, f"run{i}", "tests-shard-1", XML_DIR), "com.x.MedTest")
+            with open(os.path.join(tmp, f"run{i}", "tests-shard-1", XML_DIR, "TEST-com.x.MedTest.xml"), "r+") as f:
+                body = f.read().replace('time="1.5"', f'time="{sec}"')
+                f.seek(0), f.write(body), f.truncate()
+        xml(os.path.join(tmp, "run0", "tests-shard-1", MODEL_XML_DIR), "com.x.ModelTest")
+        out = os.path.join(tmp, "d.tsv")
+        with contextlib.redirect_stdout(io.StringIO()):
+            cmd_durations(argparse.Namespace(xml_dir=[os.path.join(tmp, f"run{i}") for i in range(3)], out=out))
+        got = read_durations(out)
+        expect("durations: the median of the runs", got.get("com.x.MedTest") == 2.0)
+        expect("durations: :project-model:test left out", "com.x.ModelTest" not in got)
     for label in fails:
         print(f"FAIL {label}")
     print(f"shards selftest: {'OK' if not fails else f'{len(fails)} failure(s)'}")
@@ -871,6 +910,117 @@ def cmd_mesure(args):
     return 1 if over else 0
 
 
+# Lot « file lente » (2026-12-15): how long a complete CI lasts, from the workflow's graph and the jobs' real durations.
+# A complete CI ran 23.6 and 27 minutes alone (runs 1165, 1167, 1171) but 40.8 and 68.5 when another complete CI ran
+# at the same time (1169, 1166: jobs started up to 19 and 42 minutes late): GitHub runs SLOTS jobs of the account at
+# once, a complete CI is 23 jobs and about 300 job-minutes.
+SLOTS = 20  # concurrent jobs of a GitHub account on the free plan
+# A shard's set-up (checkout, JDK, Gradle, compiling the tests, uploads) beside its tests: the median of job minutes
+# less the seconds of its JUnit XML, run 1171 (from 4.4 to 7.2, median 6.2).
+SHARD_SETUP_MIN = 6.2
+
+
+def workflow_graph(workflow):
+    """[(job id, regex of its run name, needs, matrix size)] of the workflow, in its order."""
+    text = open(workflow, encoding="utf-8").read()
+    body = text.split("\njobs:\n", 1)[1] if "\njobs:\n" in text else ""
+    out = []
+    for j in re.split(r"(?m)^  (?=[A-Za-z_][\w-]*:\s*$)", body)[1:]:
+        jid = j.split(":", 1)[0]
+        m = re.search(r"(?m)^    name:\s*(.+?)\s*$", j)
+        name = m.group(1) if m else jid
+        rx = "^" + ".+".join(re.escape(part) for part in re.split(r"\$\{\{.*?\}\}", name)) + "$"
+        m = re.search(r"(?m)^    needs:\s*(.+)$", j)
+        needs = re.findall(r"[\w-]+", m.group(1)) if m else []
+        m = re.search(r"(?m)^        \w+:\s*\[(.+)\]\s*$", j)
+        size = len(re.findall(r"\d+|\"[^\"]*\"", m.group(1))) if m and "strategy:" in j else 1
+        out.append((jid, rx, needs, size))
+    return out
+
+
+def simulate(jobs, cis=1, gap=0.0, slots=SLOTS):
+    """List scheduling of `cis` copies of a CI started `gap` minutes apart on `slots` runners: a job starts when its
+    needs are done and a runner is free, first come first served. jobs: [(key, minutes, [keys it needs])].
+    Returns each copy's wall minutes (its last job's end less its start)."""
+    order = {key: i for i, (key, _m, _n) in enumerate(jobs)}
+    todo = {(c, key): (m, needs) for c in range(cis) for key, m, needs in jobs}
+    done, running, t = {}, [], 0.0
+    while todo or running:
+        ready = []
+        for (c, key), (m, needs) in todo.items():
+            if c * gap <= t + 1e-9 and all((c, n) in done for n in needs):
+                ready.append((max([c * gap] + [done[(c, n)] for n in needs]), c, order[key], key))
+        for _r, c, _o, key in sorted(ready)[:max(0, slots - len(running))]:
+            running.append((t + todo.pop((c, key))[0], c, key))
+        if not running:
+            t = min(c * gap for c, _k in todo)
+            continue
+        t = min(min(e for e, _c, _k in running), min([c * gap for c, _k in todo if c * gap > t] or [float("inf")]))
+        for e, c, key in [r for r in running if r[0] <= t + 1e-9]:
+            running.remove((e, c, key))
+            done[(c, key)] = e
+    return [max(done[(c, key)] for key, _m, _n in jobs) - c * gap for c in range(cis)]
+
+
+def ci_jobs(graph, runs, durations, n_shards=None):
+    """The jobs of one complete CI for simulate(): every job of the graph at the median of its real minutes in `runs`,
+    the test shards modelled (SHARD_SETUP_MIN + the split's load on `durations`). Returns (jobs, shard loads, unknown)."""
+    seen = {}
+    for r in runs:
+        for j in r["jobs"]:
+            m = job_minutes(j)
+            if m is not None:
+                seen.setdefault(j["name"], []).append(m)
+    jobs, loads, unknown = [], [], []
+    for jid, rx, needs, size in graph:
+        if jid == "tests":
+            n = n_shards or size
+            _shards, loads = split(list(durations), durations, n)
+            keys = [f"tests/{k + 1}" for k in range(n)]
+            jobs += [(key, SHARD_SETUP_MIN + load / 60, []) for key, load in zip(keys, loads)]
+            continue
+        names = sorted(name for name in seen if re.match(rx, name))
+        if not names:
+            unknown.append(jid)
+        for i, name in enumerate(names or [jid]):
+            jobs.append((jid if len(names) <= 1 else f"{jid}/{i + 1}", median(seen.get(name, [0.0])), needs))
+    groups = {}
+    for key, _m, _n in jobs:
+        groups.setdefault(key.split("/", 1)[0], []).append(key)
+    jobs = [(key, m, [k for n in needs for k in groups.get(n, [])]) for key, m, needs in jobs]
+    return jobs, loads, unknown
+
+
+def cmd_chemin(args):
+    """The critical path of a complete CI (it alone on the runners) must stay under TARGET_MIN minutes; also printed:
+    two complete CIs started together, the queue measured on 2026-12-15 (not refused here: the runners are GitHub's)."""
+    if args.from_dir:
+        runs = [json.load(open(os.path.join(args.from_dir, f), encoding="utf-8"))
+                for f in sorted(os.listdir(args.from_dir)) if f.endswith(".json")]
+    else:
+        try:
+            runs = [r for r in fetch_runs(args.repo, args.runs * 3) if all(j.get("conclusion") == "success"
+                                                                          for j in r["jobs"])][:args.runs]
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
+            print(f"chemin : GitHub injoignable ({e})", file=sys.stderr)
+            return 2
+    graph = workflow_graph(args.workflow)
+    durations = read_durations(args.durations)
+    jobs, loads, unknown = ci_jobs(graph, runs, durations)
+    for key, m, _n in sorted(jobs, key=lambda j: -j[1])[:12]:
+        print(f"{m:5.1f} min  {key}")
+    print("charge des lots (min de tests) : " + " ".join(f"{x / 60:.1f}" for x in loads))
+    for jid in unknown:
+        print(f"INCONNU job « {jid} » absent des CI lues (compté 0 min)")
+    alone = simulate(jobs)[0]
+    two = max(simulate(jobs, cis=2, gap=args.ecart))
+    print(f"chemin : CI complète seule {alone:.1f} min (but : moins de {TARGET_MIN}) : "
+          f"{'OK' if alone < TARGET_MIN else 'TROP LONG'}")
+    print(f"file : deux CI complètes lancées à {args.ecart:g} min d'écart, la plus lente {two:.1f} min "
+          f"({SLOTS} jobs à la fois chez GitHub) : {'OK' if two < TARGET_MIN else 'PAS VERT'}")
+    return 1 if alone >= TARGET_MIN or unknown else 0
+
+
 # Lot « file-rapide » (Réglage 5 of docs/REGLES-CHEF.md; Benjamin, 2026-12-14: « je fais cet audit toutes les semaines
 # et ça redevient lent »). The three ways the queue grew slow again, each refused here for good:
 #   - the job every other job waits for grew (10 s in November, 338 s on 2026-12-14): it is seconds, and it holds no
@@ -952,7 +1102,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("durations")
-    p.add_argument("xml_dir")
+    p.add_argument("xml_dir", nargs="+", help="one folder per past run (searched recursively)")
     p.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "test-durations.tsv"))
     p.set_defaults(func=cmd_durations)
     p = sub.add_parser("plan")
@@ -976,6 +1126,14 @@ def main():
     p.add_argument("--repo", default="benjaminpaquot123-netizen/pocket-studio")
     p.add_argument("--from", dest="from_dir")
     p.set_defaults(func=cmd_mesure)
+    p = sub.add_parser("chemin")
+    p.add_argument("--runs", type=int, default=3)
+    p.add_argument("--repo", default="benjaminpaquot123-netizen/pocket-studio")
+    p.add_argument("--from", dest="from_dir", help="saved runs, one {\"run\": n, \"jobs\": [...]} per *.json")
+    p.add_argument("--ecart", type=float, default=0.0, help="minutes between the two CIs of the queue line")
+    p.add_argument("--workflow", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "ci.yml"))
+    p.add_argument("--durations", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "test-durations.tsv"))
+    p.set_defaults(func=cmd_chemin)
     p = sub.add_parser("selftest")
     p.set_defaults(func=cmd_selftest)
     args = parser.parse_args()

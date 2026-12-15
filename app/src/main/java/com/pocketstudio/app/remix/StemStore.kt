@@ -3,6 +3,7 @@ package com.pocketstudio.app.remix
 import android.content.Context
 import com.pocketstudio.app.projects.projectCatalog
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.separation.Demucs
 import com.pocketstudio.model.i18n.tr
 import org.json.JSONObject
@@ -161,8 +162,13 @@ object StemStore {
     /** Removes broken folders and everything beyond the [KEEP] most recent sets, except the sets in use. */
     fun prune(context: Context) {
         // Projects unreadable as a whole (storage error): delete nothing rather than a song in use.
+        val used = inUse(context) ?: return
         // A song that still has pieces in the workshop keeps its stems: a piece without its sound is no piece.
-        prune(root(context), (inUse(context) ?: return) + CutShelfStore.of(context).songsWithPieces())
+        // A list that did not come back whole (lost, or one save late from its backup) no longer says which songs
+        // those are: in doubt, delete nothing. The purge is only housekeeping, it can wait for a sound list.
+        val shelf = CutShelfStore.of(context)
+        if (shelf.health != ShelfHealth.Sound) return
+        prune(root(context), used + shelf.songsWithPieces())
     }
 
     internal fun prune(root: File, inUse: Set<String>) {

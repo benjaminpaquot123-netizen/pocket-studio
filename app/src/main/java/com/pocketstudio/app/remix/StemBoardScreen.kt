@@ -632,8 +632,8 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
     NeonCard(accent = if (sel != null) Neon.Cyan else Neon.Outline, modifier = Modifier.testTag("board_actions")) {
         if (sel == null) {
             Text(
-                tr("Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler."),
-                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
+                tr("Glisse sur une courbe pour choisir. Deux doigts : zoom."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         } else {
             val listening = playing?.let { it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true

@@ -117,10 +117,16 @@ class CutShelfStore internal constructor(
     }
 
     companion object {
-        /** The words of an automatic name, in the language of the moment: « Voix · Coup 3 », « Batterie · Bout 1 ». */
+        /** The words of an automatic name, in the language of the moment: « Voix · Phrase 2 », « Voix · Coup 3 », « Batterie · Bout 1 ». */
         val WORDS = ShelfWords(
             stem = { StemStore.label(Demucs.STEMS.getOrElse(it) { "" }) },
-            kind = { kind, n -> if (kind == AutoCut.Attacks.name) tr("Coup %d", n) else tr("Bout %d", n) },
+            kind = { kind, n ->
+                when (kind) {
+                    AutoCut.Phrases.name -> tr("Phrase %d", n)
+                    AutoCut.Attacks.name -> tr("Coup %d", n)
+                    else -> tr("Bout %d", n)
+                }
+            },
         )
 
         private const val FOLDER = "atelier"

@@ -44,6 +44,20 @@ check "portal merges and traces after the freeze pass" 0 "2 fusion(s)"
 git checkout -q -b eq/paquet-x "$good"; echo p > p.txt; git add p.txt; git commit -q -m "lot x"
 git merge -q --no-ff -m "Merge remote-tracking branch 'origin/int' into eq/paquet-x" int
 check "a package's own merges are not checked" 0 "2 fusion(s)"
+# Lot « file-rapide »: a hand merge that brings only texts (.md) is not a way around the portal, no code enters by
+# it (runs 1132, 1144 and 1151 were red on the chef's own notes). It passes, named.
+git checkout -q int
+work eq/notes notes.md; merge eq/notes "docs: merge the notes of the day"
+git push -q origin int
+git fetch -q origin
+check "a hand merge of texts only passes, named" 0 "textes seuls : "
+check "a hand merge of texts only is counted" 0 "3 fusion(s)"
+# A hand merge of a text and a code file: red, as any hand merge.
+git checkout -q -b eq/mixed int; echo m >> notes.md; echo m >> code.kt; git add notes.md code.kt; git commit -q -m "notes and code"
+git checkout -q int; merge eq/mixed "docs: merge notes, and a bit of code"
+git push -q origin int
+git fetch -q origin
+check "a hand merge of a text and a code file is refused" 1 "docs: merge notes, and a bit of code"
 # A hand merge on the integration: red, named.
 git checkout -q int
 work eq/hand h.txt; merge eq/hand "Merge branch 'eq/hand' into int"

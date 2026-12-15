@@ -226,7 +226,7 @@ class SeparationService : Service() {
             AppLog.add("Séparation : mémoire libre ${availMem / 1_000_000} Mo, besoin ~${neededRam / 1_000_000} Mo")
             if (availMem < neededRam) {
                 return SeparationState.Failed(
-                    tr("Pas assez de mémoire libre (%.1f Go, il en faut %.1f). Ferme des applis ou prends un morceau plus court.", availMem / 1e9, neededRam / 1e9),
+                    RemixMemory.notEnough(availMem, neededRam),
                 )
             }
             // A corrupt model could crash ONNX Runtime: check it each time (a second or two).
@@ -267,7 +267,7 @@ class SeparationService : Service() {
                 SeparationResult.Cancelled -> SeparationState.Idle
                 SeparationResult.BadInput -> SeparationState.Failed(tr("Son illisible."))
                 SeparationResult.IoError -> SeparationState.Failed(tr("Écriture impossible (stockage plein ou mémoire insuffisante)."))
-                SeparationResult.OutOfMemory -> SeparationState.Failed(tr("Mémoire insuffisante pendant la séparation : ferme des applis ou prends un morceau plus court."))
+                SeparationResult.OutOfMemory -> SeparationState.Failed(RemixMemory.outOfMemory())
                 else -> SeparationState.Failed(tr("Le modèle de séparation a échoué."))
             }
         }

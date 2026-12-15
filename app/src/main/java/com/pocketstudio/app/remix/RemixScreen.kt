@@ -518,10 +518,14 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
             )
             // REMIX-R, CMA-19: one bar from the reading to the tempo, only forward ([SeparationBar]).
             is SeparationState.Decoding -> Progress(tr("Lecture de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
-            is SeparationState.Separating -> Progress(
-                tr("Séparation de « %s »… %d %%", s.name, (s.progress * 100).roundToInt()) + " · " + timeLeft(s),
-                SeparationBar.fraction(s), actions.cancel,
-            )
+            is SeparationState.Separating -> {
+                // Lot remix-1214, B3: the four stems appear while the model works.
+                SeparationAnim(s.progress)
+                Progress(
+                    tr("Séparation de « %s »… %d %%", s.name, (s.progress * 100).roundToInt()) + " · " + timeLeft(s),
+                    SeparationBar.fraction(s), actions.cancel,
+                )
+            }
             is SeparationState.Analysing -> Progress(tr("Tempo et tonalité de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
             else -> {
                 if (s is SeparationState.Failed) {

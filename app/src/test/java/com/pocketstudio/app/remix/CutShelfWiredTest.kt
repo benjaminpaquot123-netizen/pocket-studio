@@ -126,4 +126,19 @@ class CutShelfWiredTest {
         assertEquals("the bars moved make another piece", 2, all.size)
         assertEquals("the piece sent stays as it was", sent.copy(free = true), shelf().shelf.value.piece("songA", sent.id))
     }
+
+    /** A2: the workshop stamps each piece with its identity; that alone is no setting of the user's (no « Annuler » step). */
+    @Test
+    fun identityStampsAreNoUndoStep() {
+        val bare = com.pocketstudio.model.SongCuts("song", listOf(
+            com.pocketstudio.model.StemCuts(3, listOf(com.pocketstudio.model.CutPiece(0, 1000), com.pocketstudio.model.CutPiece(1000, 4000)), span = com.pocketstudio.model.CutPiece(0, 1000)),
+        ))
+        val stamped = bare.copy(stems = bare.stems.map { s ->
+            s.copy(pieces = s.pieces.mapIndexed { i, p -> p.copy(id = "p$i", name = "Bout ${i + 1}", color = 2) }, span = s.span?.copy(id = "sp", name = "Bout", color = 4))
+        })
+        assertTrue("stamps are no setting", !com.pocketstudio.app.rhythm.userCutSetting(bare, stamped))
+        assertTrue("forgetting a sent piece is no setting", !com.pocketstudio.app.rhythm.userCutSetting(stamped, bare))
+        val moved = stamped.copy(stems = stamped.stems.map { it.copy(span = it.span?.copy(end = 2000)) })
+        assertTrue("« Un bout » moved still is one", com.pocketstudio.app.rhythm.userCutSetting(stamped, moved))
+    }
 }

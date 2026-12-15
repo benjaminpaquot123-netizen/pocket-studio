@@ -37,4 +37,23 @@ class CutShelvedPerSongTest {
         compose.waitForIdle()
         compose.onNodeWithTag("cut_shelved").assertDoesNotExist()
     }
+
+    @Test
+    fun theBannerOfASongDoesNotStayOnTheNext() {
+        val board = WorkshopTestKit.ShelfBoard(tmp.newFolder("shelf"))
+        WorkshopTestKit.seed(board.store, "a", "Chanson A", 1)
+        WorkshopTestKit.seed(board.store, "b", "Chanson B", 1)
+        var ui by mutableStateOf(BoardTestKit.ui("a", "Chanson A"))
+        compose.mainClock.autoAdvance = false
+        compose.setContent { PocketStudioTheme { CutScreen(ui, board, onClose = {}, onWorkshop = {}) } }
+        compose.mainClock.advanceTimeBy(500)
+        compose.runOnIdle { WorkshopTestKit.seed(board.store, "a", "Chanson A", 3) }
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithTag("cut_shelved").assertExists()
+        compose.runOnIdle { ui = BoardTestKit.ui("b", "Chanson B") }
+        compose.mainClock.advanceTimeBy(500)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        compose.onNodeWithTag("cut_shelved").assertDoesNotExist()
+    }
 }

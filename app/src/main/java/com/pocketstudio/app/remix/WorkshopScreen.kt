@@ -196,7 +196,7 @@ fun WorkshopScreen(
                     else Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(tr(if (half) "Mes bouts" else "L'atelier"), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(if (half) tr("Mes bouts") else tr("L'atelier"), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (total > 0) {
                         Text(
                             trCount(total, "1 bout", "%d bouts") + " · " + trCount(songs.size, "1 chanson", "%d chansons"),

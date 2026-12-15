@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -117,7 +117,7 @@ internal fun WorkshopDock(
             modifier = Modifier.testTag("workshop_dock_hint"),
         )
         val targets = listOf(
-            DockTargetSpec("workshop_to_pads", "pads", Icons.Filled.Dialpad, tr("Sur un pad"), DockPanel.Pads),
+            DockTargetSpec("workshop_to_pads", "pads", Icons.Filled.GridView, tr("Sur un pad"), DockPanel.Pads),
             DockTargetSpec("workshop_to_track", "track", Icons.AutoMirrored.Filled.QueueMusic, tr("Dans le morceau"), DockPanel.Parts),
             DockTargetSpec("workshop_to_live", "live", Icons.Filled.Apps, tr("Dans le Live"), null),
         )

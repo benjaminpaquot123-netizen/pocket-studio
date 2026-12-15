@@ -1,0 +1,3 @@
+# Abandoned team branches: not open lots for scripts/bench/lots-ouverts.sh (one per line: <branch> <date> <reason>).
+eq/tour-9-banc-inst-7 2026-12-15 v1 replaced by eq/tour-9-banc-inst-7-v2
+eq/tour-9-cymbale 2026-12-15 v1 replaced by eq/tour-9-cymbale-v2

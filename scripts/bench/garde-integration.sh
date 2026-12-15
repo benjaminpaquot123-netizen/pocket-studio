@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Guard of the integration (tour 11, G2; PLAN-TOUR-10 § 9.2): every first-parent merge of the integration is the
 # portal's own: « Merge team … » (scripts/bench/fusion-equipes.sh) or « Portal traces … ». A hand merge outside the
-# portal (1656c7932, tour 10) turns the CI's bench tests red. A hand merge of texts only (.md) passes, named.
+# portal (1656c7932, tour 10) turns the CI's bench tests red. A hand merge of texts only (.md) passes, named; so does
+# the entry of a package that names its green CI and brings exactly the code of the package's head.
 #   scripts/bench/garde-integration.sh [--fetch] [--integration <branch>] [--depuis <commit>] [<head>]
 # The head (HEAD by default) is what CI runs on: a package head that contains the integration. The integration checked
 # is the part of it this head holds: its merge base with origin/<integration>, walked by first parents back to the
@@ -81,6 +82,19 @@ texts_only() { # <merge>
   [ -n "$files" ] || return 1
   ! printf '%s\n' "$files" | grep -qv '\.md$'
 }
+# Same lot: the entry of a package (the chef's merge once its CI is green) is not a way around the portal either,
+# when two things hold: its message names the package and its green CI (« Merge package … (CI 1154 green) … »,
+# the line scripts/bench/entree-paquet.sh prints), and the code after the merge is exactly the code of the package's
+# head, the one that CI judged (the two differ by texts only: what the chef wrote meanwhile). Run 1156 was red on
+# 37a6ff466. A package that did not hold the integration's code, or a merge that names no green CI, is refused.
+package_entry() { # <merge> <subject>
+  local files
+  printf '%s\n' "$2" | grep -Eqi '(package|paquet) ' || return 1
+  printf '%s\n' "$2" | grep -Eq 'CI [0-9]+ green' || return 1
+  git rev-parse -q --verify "$1^2^{commit}" > /dev/null 2>&1 || return 1
+  files="$(git diff --name-only "$1^2" "$1" 2> /dev/null)" || return 1
+  ! printf '%s\n' "$files" | grep . | grep -qv '\.md$'
+}
 bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
 if [ -n "$bad" ]; then
   kept=""
@@ -91,6 +105,8 @@ if [ -n "$bad" ]; then
       echo "garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : $line"
     elif [ -n "$full" ] && texts_only "$full"; then
       echo "garde-integration : fusion à la main de textes seuls : $line"
+    elif [ -n "$full" ] && package_entry "$full" "${line#* }"; then
+      echo "garde-integration : entrée de paquet : $line"
     else
       kept="$kept$line"$'\n'
     fi
@@ -104,4 +120,4 @@ if [ -n "$bad" ]; then
   echo "Une fusion dans l'intégration passe par le portail (scripts/bench/fusion-equipes.sh). Défaire celle-ci (git revert -m 1) ou la refaire par le portail." >&2
   exit 1
 fi
-echo "garde-integration : $count fusion(s) de $integration depuis le gel (${depuis:0:9}), toutes du portail, pardonnées ou de textes seuls."
+echo "garde-integration : $count fusion(s) de $integration depuis le gel (${depuis:0:9}), toutes du portail, pardonnées, de textes seuls ou entrées de paquet."

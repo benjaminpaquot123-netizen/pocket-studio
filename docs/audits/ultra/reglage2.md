@@ -14,7 +14,7 @@ Branche `eq/reglage2`, depuis `ccr-80af1a1b-mn0wec` (d7b2c2755).
   `build/shard/relances.txt` (dans l'artefact du lot) et une alerte par test relancé. Job « Build, unit tests,
   screenshots » : « Tests rerun once, all shards » met la liste dans le résumé du passage et publie l'artefact
   `tests-relances`. La CI ne pousse rien. Aucune limite de temps changée.
-- Contrôle « chaque classe a tourné une seule fois » : inchangé (`shards.py` non modifié) ; une classe relancée
+- Contrôle « chaque classe a tourné une seule fois » : une classe relancée
   laisse un seul XML, et `read_suites` ne lit que `failure`/`error`, donc un vert-à-la-relance n'est pas rouge.
   Seul effet visible : le total « Tests : N » affiché compte le passage relancé en plus.
 
@@ -53,3 +53,11 @@ chemin d'artefact juste, aucune limite de temps touchée). Garde du marbre :
    python3 scripts/ci/garde-marbre.py` (toute la poussée), dans le pré-vol.
 3. Limite admise par la phrase d'acceptation : 30 signes communs avec n'importe quelle ligne ajoutée de DECISIONS
    suffisent (un chemin de fichier partagé peut faire passer une citation sans rapport).
+
+## Rouge de paquet CI 1162 (2026-12-15)
+
+Cause mesurée (mini-projet Gradle, plugin 1.6.6) : sous test-retry, un test sauté par assumption laisse
+`<skipped/>` sans message, comme un @Ignore ; `shards.py check` comptait donc 150 classes « @Ignore en trop ».
+Correction : `check --ignores-from-source app/src/test/java` (ci.yml) compte les @Ignore dans les sources des
+classes qui sautent, plus dans le XML. Rouge 1966a57c4, vert 412840135 ; relecture neuve : 2 graves (classe déclarée dans un fichier d'un autre nom, `@Test @Ignore` sur une ligne, import aliasé), corrigés : rouge 70371fa1b, vert b301ce5fb ; seconde relecture : 1 grave (@Ignore de classe au-dessus d'un KDoc ou d'une annotation multiligne), rouge 92d92169f, vert commit suivant (déclaration cherchée dans tous les fichiers, commentaires retirés, @Ignore de classe = tous ses tests, classe introuvable = compte du XML ; racines test et sharedTest). Rejeu sur les XML
+des 6 lots de la CI 1162 : 151 problèmes avant, 0 après (13 607 tests, 0 rouge).

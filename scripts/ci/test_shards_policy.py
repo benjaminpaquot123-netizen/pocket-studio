@@ -43,7 +43,7 @@ class MesureTest(unittest.TestCase):
         self.assertIn("36", out)
 
     def test_three_runs_under_thirty_minutes_pass(self):
-        d = self.runs(*[[job("Unit tests (shard 1/6)", 21), job("Skipped", 0, "skipped")]] * 3)
+        d = self.runs(*[[job("Unit tests (shard 1/9)", 21), job("Skipped", 0, "skipped")]] * 3)
         rc, out = run("mesure", "--from", d)
         self.assertEqual(rc, 0, out)
         self.assertIn("3 CI", out)
@@ -73,6 +73,42 @@ class PolicyTest(unittest.TestCase):
     def test_the_real_workflow_passes(self):
         rc, out = run("policy", WORKFLOW)
         self.assertEqual(rc, 0, out)
+        # Réglage 5 (lot « file-rapide »): nine shards of tests instead of six.
+        self.assertIn(", 9 shards,", out)
+
+    # Lot « file-rapide » (Réglage 5): the quick job stays quick, for good. What made it slow came in one line at a
+    # time (the pre-flight's own test alone took 208 of its 338 seconds on 2026-12-14).
+    def real(self):
+        return open(WORKFLOW, encoding="utf-8").read()
+
+    def refused(self, text, word):
+        rc, out = self.policy(text)
+        self.assertEqual(rc, 1, out)
+        self.assertIn(word, out)
+
+    def test_a_quick_job_of_ten_minutes_is_refused(self):
+        text = self.real()
+        self.assertIn("    name: Quick checks (seconds)\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n", text)
+        self.refused(text.replace("    runs-on: ubuntu-latest\n    timeout-minutes: 5\n", "    runs-on: ubuntu-latest\n    timeout-minutes: 10\n", 1),
+                     "quick")
+
+    def test_a_bench_test_back_in_the_quick_job_is_refused(self):
+        text = self.real()
+        step = "          python3 -I scripts/ci/etendue.py decide"
+        self.assertIn(step, text)
+        for line in ("scripts/bench/pre-vol.sh --ci --rapide", "scripts/ci/controles-rapides.sh", "./gradlew help",
+                     "python3 -I scripts/bench/test_socle.py"):
+            self.refused(text.replace(step, "          " + line + "\n" + step, 1), "quick")
+
+    def test_a_long_job_that_waits_for_the_bench_tests_is_refused(self):
+        text = self.real()
+        self.assertIn("    needs: quick\n", text)
+        self.refused(text.replace("    needs: quick\n", "    needs: [quick, outils]\n", 1), "outils")
+
+    def test_fewer_than_nine_shards_are_refused(self):
+        text = self.real()
+        six = text.replace("shard: [1, 2, 3, 4, 5, 6, 7, 8, 9]", "shard: [1, 2, 3, 4, 5, 6]").replace("}}/9", "}}/6").replace("--shards 9", "--shards 6")
+        self.refused(six, "shards")
 
 
 if __name__ == "__main__":

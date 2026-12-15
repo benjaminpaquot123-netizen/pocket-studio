@@ -583,5 +583,19 @@ git checkout -q -b eq/tour-9-g4vol && mkdir -p engine && echo v > engine/vol.cpp
 git checkout -q fx-int && git checkout -q fx-int~1 -- scripts/bench/pre-vol.sh && git commit -q -m "the rule is back"
 expect "G4 G11: a branch in flight is only told" 0 "pas de ligne « fichiers: ».*branche en vol" non tour-9 g4vol
 
+# --- shards.py selftest and policy on the merged tree (2026-12-15, EC17-S17: a seat missing from KNOWN_SKIPS seen only
+# in the CI's « Quick checks »). The toy tree has scripts/ci/ but neither app/src/test nor .github: the check still runs.
+shards() { # <zone> <exit code of « selftest »>: a lot that brings a stand-in scripts/ci/shards.py
+  git checkout -q -b "eq/tour-9-$1" fx-int && mkdir -p scripts/ci
+  printf 'import sys\nif sys.argv[1] == "selftest" and %s:\n    print("FAIL: seat FooSeatTest missing from KNOWN_SKIPS")\n    sys.exit(1)\n' "$2" > scripts/ci/shards.py
+  git add scripts/ci/shards.py && git commit -q -m "shards of $1"
+  rapport "$1" "$(printf '# Rapport\n\ntests: FooTest\n\n- chemin: Accueil | test: FooTest#works\nfichiers: scripts/ci/')" && review "$1"
+}
+shards shrouge True
+expect "shards.py selftest red on the merged tree: refused" 1 "shards.py selftest rouge après la fusion : FAIL: seat FooSeatTest" non tour-9 shrouge
+git checkout -q fx-int && git branch -q -D eq/tour-9-shrouge
+shards shvert False
+expect "shards.py selftest and policy green on the merged tree: ready" 0 "ok      scripts/ci/shards.py policy" non tour-9 shvert
+
 echo
 if [ "$reds" -eq 0 ]; then echo "test_pre_vol : tout est vert"; else echo "test_pre_vol : $reds ROUGE(S)"; exit 1; fi

@@ -88,6 +88,19 @@ class Epreuves(
         e.auStudioPro()
     }
 
+    /** The project's tempo once it has stopped moving (600 ms unchanged, within 3 s); null when unreadable. */
+    private fun tempoPose(): Double? {
+        var last = appli.projet()?.tempo ?: return null
+        var since = System.currentTimeMillis()
+        val end = since + 3_000
+        while (System.currentTimeMillis() < end) {
+            j.idle(100)
+            val now = appli.projet()?.tempo ?: return last
+            if (kotlin.math.abs(now - last) > 0.001) { last = now; since = System.currentTimeMillis() } else if (System.currentTimeMillis() - since >= 600) break
+        }
+        return last
+    }
+
     private fun attendre(ms: Long, ok: () -> Boolean): Boolean {
         val end = System.currentTimeMillis() + ms
         while (true) {
@@ -331,7 +344,8 @@ class Epreuves(
         ouvrirTempo()
         j.tap("tempo_plus")
         val monte = attendre(5_000) { (appli.projet()?.tempo ?: avant) > avant }
-        val voulu = appli.projet()?.tempo ?: avant
+        // The tempo read once settled (« + » repeats while held): the one the studio must keep (D7, phone v34).
+        val voulu = tempoPose() ?: avant
         fermerTempo()
         if (!monte) error("le tempo ne monte pas avec « + » : ${fmt(avant)} bpm")
         if (!appli.relancerStudio()) {

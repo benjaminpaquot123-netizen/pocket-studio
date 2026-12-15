@@ -2,7 +2,7 @@
 
 fichiers: project-model/src/main/resources/tutos/acid_techno.json, project-model/src/main/resources/tutos/hard_techno.json, project-model/src/main/resources/tutos/trance.json, project-model/src/main/kotlin/com/pocketstudio/model/PackKits.kt, project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, project-model/src/test/kotlin/com/pocketstudio/model/tuto/Tour9CymbalNotOnOpenHatTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/Tour9CymbalPadTest.kt, app/src/test/java/com/pocketstudio/app/tuto/Tour9CymbalPathsTest.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/test/java/com/pocketstudio/app/rhythm/Tour9TutoRideShapedTest.kt, docs/audits/ultra/tour-9-cymbale-rapport.md
 
-tests: com.pocketstudio.model.tuto.Tour9CymbalNotOnOpenHatTest com.pocketstudio.model.Tour9CymbalPadTest com.pocketstudio.app.tuto.Tour9CymbalPathsTest com.pocketstudio.app.rhythm.Tour9TutoRideShapedTest
+tests: com.pocketstudio.app.tuto.Tour9CymbalPathsTest com.pocketstudio.app.rhythm.Tour9TutoRideShapedTest
 
 controle: reporté (mode boost, grande vérification de fin) : tutos acid_techno, hard_techno, trance ; un correcteur ne joue pas de siège, le siège de contrôle tuto reste à jouer sur cette branche
 

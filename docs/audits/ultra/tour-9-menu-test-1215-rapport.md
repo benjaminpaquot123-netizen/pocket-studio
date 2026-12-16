@@ -33,3 +33,9 @@
 - Une mise à jour en plein passage v34 puis « Reprendre » : le passage interrompu est effacé (cas rare, voulu par M3).
 - M2 filtre les verts d'avant pour tous les passages (pas seulement « Tout tester »).
 - Un rouge v34 seulement dans un zip exporté peut perdre contre un vert v33 de carnet-avant (ordre de la fiche).
+
+## Rouge de paquet (CI 1175) : changelog hindi
+- Cause : changelog.txt passé en v35, changelog.hi.txt resté en v26 → l'hindi retombait sur le français
+  (AideRestes1RecetteHindiTest.hindiShowsTheHindiChecklistAndChangelog). Seule autre langue : aucune (changelog.hi.txt seul).
+- Rouge prouvé sur 03f8f920 (merge de ccr-80af1a1b-mn0wec) par le test ciblé ; vert : changelog.hi.txt en v35.
+- Classe absente de garde-classes.txt : à y ajouter (hors liste).

@@ -192,6 +192,42 @@ class Batch(unittest.TestCase):
         self.assertIn("CI 412 en cours", out)
         self.assertNotEqual(code, 0, "a job in progress must not exit 0")
 
+    # Lot « file-rapide »: a push that changes only texts runs the quick job and the bench tests, and a packet that
+    # enters the integration only rebuilds the preview (scripts/ci/etendue.py). Such a run, later on the same head,
+    # skips the required jobs: it is not the packet's CI, and it does not hide the full run either.
+
+    def light_run(self, number=413, **more):
+        return dict({"id": 70 + number, "name": "CI", "run_number": number, "status": "completed", "conclusion": "success",
+                     "jobs": [job("Quick checks (seconds)"), job("Bench tests and pre-flight"),
+                              job(BUILD, conclusion="skipped"), job(SMOKE, conclusion="skipped"),
+                              job("Release APK (unsigned)"), job("Publish APK")]}, **more)
+
+    def test_a_later_light_run_on_the_same_head_does_not_hide_the_green_full_run(self):
+        self.ci["runs"].append(self.light_run())
+        code, out, err = self.run_it()
+        self.assertEqual(out, "paquet 2 : CI 412 verte ; juge 8 (avant 8) ; captures à jour", err)
+        self.assertEqual(code, 0, err)
+
+    def test_a_later_light_run_does_not_hide_a_red_full_run(self):
+        self.set_job(SMOKE, conclusion="failure")
+        self.ci["runs"].append(self.light_run())
+        code, out, err = self.run_it()
+        self.assertIn(f"CI 412 rouge ({SMOKE})", out, err)
+        self.assertNotEqual(code, 0)
+
+    def test_a_light_run_alone_is_never_a_green_packet(self):
+        self.ci["runs"] = [self.light_run()]
+        code, out, err = self.run_it()
+        self.assertIn("CI 413 inconnue", out, err)
+        self.assertNotEqual(code, 0, "a run that skipped the tests and the emulator is not a packet's CI")
+
+    def test_a_later_run_that_just_started_is_waited_for(self):
+        self.ci["runs"].append({"id": 79, "name": "CI", "run_number": 414, "status": "in_progress", "conclusion": None,
+                                "jobs": [job("Quick checks (seconds)", status="in_progress", conclusion=None)]})
+        code, out, _ = self.run_it()
+        self.assertIn("CI 414 en cours", out)
+        self.assertNotEqual(code, 0)
+
     def test_a_run_not_finished_is_not_green_even_with_green_jobs(self):
         self.ci["runs"][0].update(status="in_progress", conclusion=None)
         code, out, _ = self.run_it()

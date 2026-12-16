@@ -5,6 +5,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      # Lot « file-rapide » (Réglage 5). By hand, a run is full unless asked otherwise: a packet, the integration's
+      # head before main or an APK. « tests »: only the app's tests and the bench tests (a team, on its own branch,
+      # before « fini »); it is never a packet's verdict (the emulator does not run).
+      etendue:
+        description: "complet : tout (paquet, avant main ou une APK). tests : les tests de l'appli seulement (une équipe, avant « fini »)."
+        type: choice
+        options: [complet, tests]
+        default: complet
 
 # Read-only by default; only the publish job may write (releases). Third-party actions are pinned
 # by commit (the tag in the comment): a moved tag cannot run new code here.
@@ -12,9 +21,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # One group per branch and per scope asked by hand: a « tests » run and a full one never cancel each other.
+  group: ci-${{ github.ref }}-${{ inputs.etendue || 'complet' }}
+  # A newer run on a branch replaces the older one (it holds all the older one held, and frees its twenty runners).
   # Never interrupt a release being published from main.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 env:
   NDK_VERSION: "30.0.16248370"
@@ -23,16 +34,25 @@ env:
   BUILD_TOOLS: "build-tools;37.0.0"
 
 jobs:
-  # The checks of a few seconds, first (docs/AIDE-FUSIONS-TESTS.md, « À décider » 5): the bench's Python tests, the
-  # pre-flight's own test and the workflows' syntax used to come after an hour of Gradle. Every other job waits for
-  # this one, so a red here costs a minute, not a run.
+  # The checks of a few seconds, first: the run's version code and its SCOPE. Every long job waits for this one and
+  # reads the scope (lot « file-rapide », Réglage 5): a push that changes only texts no script, test or build reads
+  # does not test the code again (scripts/ci/etendue.py; any doubt = the full run).
+  #   complet   everything                                   leger    this job and the bench tests, nothing else
+  #   tests     the app's tests and the bench tests (by hand) apercu   the same as « leger », plus the APK and its preview
+  # No bench test, no pre-flight, no Gradle here (scripts/ci/shards.py policy): they are the job « outils », beside
+  # the long jobs. They used to hold every job for five to six minutes.
   quick:
     name: Quick checks (seconds)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    # The scope reads the past runs of this workflow (was this code already green?).
+    permissions:
+      contents: read
+      actions: read
     # REV-4 (lot L03): the run's one version code, read by every job that builds or publishes.
     outputs:
       version_code: ${{ steps.version.outputs.code }}
+      etendue: ${{ steps.etendue.outputs.etendue || 'complet' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,65 +71,37 @@ jobs:
           if [ -n "$floor" ] && [ "$code" -le "$floor" ]; then code=$((floor + 1)); fi
           echo "Version code $code (run $GITHUB_RUN_NUMBER, highest release ${floor:-none})"
           echo "code=$code" >> "$GITHUB_OUTPUT"
-      - name: Bench tests and pre-flight, as on a brand new runner
+      # Never red, never empty: a failure of the tool can only widen the run (scripts/ci/garde-workflow.py, FR-1).
+      - name: Scope of this run (no full CI for a text)
+        id: etendue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          # The bench's « regarde » (scripts/human-act.py) draws with Pillow; -I only sees the system packages.
-          # The L03 checks below read the workflow with PyYAML (system package too).
-          python3 -I -c 'import PIL, yaml' 2> /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-pil python3-yaml > /dev/null; }
-          scripts/bench/pre-vol.sh --ci --rapide
-          # The unit tests' shards (lot « ci-rapide »): the split and its check, on toy classes.
-          python3 -I scripts/ci/shards.py selftest
-          # The permanent rule: no job without a time limit or above 50 minutes, the tests stay in shards.
-          python3 -I scripts/ci/shards.py policy
-          python3 -I scripts/ci/test_shards_policy.py
-          # G14 (tour 11): no lock, log or JNI call in the engine's render path (CLAUDE.md « Thread audio »), and its test.
-          python3 -I scripts/ci/audio-thread-lint.py
-          python3 -I scripts/ci/test_audio_thread_lint.py
-          # SELF-REL (tour 11): selftest.sh plays test_release_demandee.sh; test_pre_vol.sh keeps its place (pre-vol.sh).
-          bash scripts/bench/test_selftest_couvre.sh
-          # Lot L03 (docs/lots/L03.md): the delivery rules this workflow must keep (one check per defect).
-          python3 -I - <<'PY'
-          import re, sys, yaml
-          ci = yaml.safe_load(open('.github/workflows/ci.yml'))
-          text = open('.github/workflows/ci.yml').read()
-          bad = []
-          # EC-42: the catalogue's sounds should come by a fixed « sons- » tag, not by a commit of an eq/ branch. A warning
-          # until those tags exist (they cannot be pushed from a work session: docs/lots/L03.md).
-          if re.search(r'raw\.githubusercontent\.com/benjaminpaquot123-netizen/pocket-studio/[0-9a-f]{40}/',
-                       open('scripts/packs/libraries.json').read()):
-              print('::warning::EC-42: scripts/packs/libraries.json points at raw commits of eq/ branches, not sons- tags')
-          pub = ci['jobs']['publish']['steps']
-          runs = '\n'.join(s.get('run', '') for s in pub)
-          # LOT-AUDIT-0-2: R8's mapping goes with every Release.
-          if not any(s.get('with', {}).get('name') == 'r8-mapping' for s in pub) or 'mapping.txt' not in runs:
-              bad.append('LOT-AUDIT-0-2: the publish job does not attach mapping.txt to the Release')
-          # REV-3: one preview per branch.
-          if 'preview-${' not in runs:
-              bad.append('REV-3: the preview is shared by every pull request')
-          # REV-4: one version code per run, never below a published one (computed once, in this job).
-          if text.count('GITHUB_RUN_NUMBER' + ' + 100') > 1 or 'version_code' not in ci['jobs']['quick'].get('outputs', {}):
-              bad.append('REV-4: the version code is the bare run number in some job')
-          # LOT-RESTES-2: one submodule fetch at a time when several ABIs configure together.
-          if 'file(LOCK' not in open('engine/third_party/open303.cmake').read():
-              bad.append('LOT-RESTES-2: open303.cmake fetches the submodules without a lock')
-          # LOT-BANC-COMPO-1: a bench run without -Pbench.render exports the song through ps_render, not a test tone.
-          if 'it.systemProperty("ps.bench.render", benchRenderBinary' not in open('app/build.gradle.kts').read():
-              bad.append('LOT-BANC-COMPO-1: a bench without -Pbench.render still exports a test tone')
-          # LOT-AUDIT-3-5: the audit's emulator steps (stage 3 « 4b ») run in CI, every night, not only by hand.
-          nightly = yaml.safe_load(open('.github/workflows/nightly.yml'))
-          if not any('scripts/audit-emulator.sh' in str(j) for j in nightly['jobs'].values()):
-              bad.append('LOT-AUDIT-3-5: no CI job runs scripts/audit-emulator.sh (stage 3 emulator steps)')
-          for b in bad: print('::error::' + b)
-          sys.exit(1 if bad else 0)
-          PY
-          # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's. Last: it fetches
-          # the integration and deepens the shallow checkout.
-          scripts/bench/garde-integration.sh --fetch
+          python3 -I scripts/ci/etendue.py decide || { echo "::warning::etendue.py failed: full run"; echo "etendue=complet" >> "$GITHUB_OUTPUT"; }
+
+  # The bench's Python and shell tests, the pre-flight's own test, the workflows' rules, the integration's guard and
+  # the marble guard (docs/AIDE-FUSIONS-TESTS.md, « À décider » 5): minutes, no Gradle. In EVERY scope, beside the
+  # long jobs. One script, which scripts/bench/entree-paquet.sh plays too before it launches a packet's CI. Only the
+  # publish job waits for this one: red here, nothing is published.
+  outils:
+    name: Bench tests and pre-flight
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: false
+      - name: Bench tests and pre-flight, as on a brand new runner
+        env:
+          # Réglage 2, « garde du marbre » (docs/REGLES-CHEF.md): where the push started from.
+          GARDE_MARBRE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: scripts/ci/controles-rapides.sh
 
   engine:
     name: Engine tests (Linux)
     runs-on: ubuntu-latest
     needs: quick
+    if: needs.quick.outputs.etendue == 'complet'
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -150,6 +142,7 @@ jobs:
     name: Engine tests (sanitizers)
     runs-on: ubuntu-latest
     needs: quick
+    if: needs.quick.outputs.etendue == 'complet'
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -183,6 +176,7 @@ jobs:
     name: Separation tests (Linux)
     runs-on: ubuntu-latest
     needs: quick
+    if: needs.quick.outputs.etendue == 'complet'
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -211,20 +205,22 @@ jobs:
   # after « quick », and the publish job needs every one of them, « engine » included.
   #
   # Lot « ci-rapide » (2026-11-24): the unit tests and screenshots were one block of 43 to 66 minutes (877 classes one
-  # after the other; runs 436, 438, audio1 and moteur2 were cut at 75 minutes without a red test). They are now six
-  # shards side by side, each with its list of classes (scripts/ci/shards.py: balanced on the classes' past
-  # durations, about 12 minutes of tests each), in one JVM each as before. « build » then checks that the six lists
-  # make the whole suite, that every class left its result exactly once, and names each red test with its shard.
+  # after the other; runs 436, 438, audio1 and moteur2 were cut at 75 minutes without a red test). They are now nine
+  # shards side by side (six until the lot « file-rapide », Réglage 5: 20 minutes of tests in each on 2026-12-14),
+  # each with its list of classes (scripts/ci/shards.py: balanced on the classes' past durations, about 9 minutes of
+  # tests each), in one JVM each as before. « build » then checks that the nine lists make the whole suite, that
+  # every class left its result exactly once, and names each red test with its shard.
   tests:
-    name: Unit tests (shard ${{ matrix.shard }}/6)
+    name: Unit tests (shard ${{ matrix.shard }}/9)
     runs-on: ubuntu-latest
     needs: quick
-    # About 20 minutes (setup 3, compile 4, tests 12); the limit only stops a hung run.
+    if: needs.quick.outputs.etendue == 'complet' || needs.quick.outputs.etendue == 'tests'
+    # About 16 minutes (setup 3, compile 4, tests 9); the limit only stops a hung run.
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     env:
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
       # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
@@ -267,15 +263,41 @@ jobs:
       - name: Compile the tests and draw this shard's classes
         run: |
           ./gradlew :app:compileDebugUnitTestKotlin
-          python3 -I scripts/ci/shards.py plan --shard ${{ matrix.shard }}/6 --out build/shard \
+          python3 -I scripts/ci/shards.py plan --shard ${{ matrix.shard }}/9 --out build/shard \
             --classes-dir app/build/intermediates/built_in_kotlinc/debugUnitTest/compileDebugUnitTestKotlin/classes
       # The screenshots are compared with the committed ones (app/screenshots/, recorded locally):
       # a difference does not fail the build (the runner may draw a pixel differently) but is
       # flagged as a warning, with the images in the « screenshots-diff » artifact.
+      # Réglage 2's in-job retry (org.gradle.test-retry, app/build.gradle.kts) stays off: with its flag on, Gradle
+      # writes a test skipped by an assumption without its reason, and « Every class ran once » reads thousands of
+      # new @Ignore (CI 1159; scripts/ci/garde-workflow.py, FR-6). A red job is rerun once by the packet's entry
+      # (scripts/bench/entree-paquet.sh). The two « rerun » steps below stay: they list nothing while the flag is off.
       - name: Unit tests and screenshots (this shard)
         run: >-
           ./gradlew ${{ matrix.shard == 1 && ':project-model:test' || '' }}
           :app:testDebugUnitTest :app:compareRoborazziDebug --continue -Pshard.classes=build/shard/classes.txt
+      # The tests that needed their rerun, one « class#method<TAB>first message » per line, into this shard's artifact.
+      - name: Tests rerun once (flaky)
+        if: always()
+        run: |
+          mkdir -p build/shard
+          python3 -I - app/build/test-results/testDebugUnitTest build/shard/relances.txt <<'EOF'
+          import glob, os, sys
+          import xml.etree.ElementTree as ET
+          rows = []
+          for path in sorted(glob.glob(os.path.join(sys.argv[1], "TEST-*.xml"))):
+              for case in ET.parse(path).getroot().iter("testcase"):
+                  first = case.find("flakyFailure")
+                  first = first if first is not None else case.find("flakyError")
+                  if first is not None:
+                      message = " ".join((first.get("message") or "").split())[:200]
+                      rows.append(f"{case.get('classname')}#{case.get('name')}\t{message}")
+          with open(sys.argv[2], "w", encoding="utf-8") as f:
+              f.write("".join(r + "\n" for r in rows))
+          print(f"{len(rows)} test(s) rerun once and green on the rerun")
+          for r in rows:
+              print(f"::warning title=Test relancé (instable)::{r}")
+          EOF
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -296,8 +318,9 @@ jobs:
     name: Build, unit tests, screenshots
     runs-on: ubuntu-latest
     needs: [quick, tests]
-    # Runs even when a shard is red (it is the job that says which test): only a red « quick » or a cancelled run skips it.
-    if: ${{ !cancelled() && needs.quick.result == 'success' }}
+    # Runs even when a shard is red (it is the job that says which test): only a red « quick », a cancelled run or a
+    # scope without the app's tests skips it.
+    if: ${{ !cancelled() && needs.quick.result == 'success' && (needs.quick.outputs.etendue == 'complet' || needs.quick.outputs.etendue == 'tests') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -311,8 +334,25 @@ jobs:
       # the reports and the screenshots' comparison are gathered where the single job used to leave them.
       - name: Every class ran once, red tests by name
         run: |
-          for k in 1 2 3 4 5 6; do [ ! -d "build/shards/tests-shard-$k" ] || mv "build/shards/tests-shard-$k" "build/shards/$k"; done
-          python3 -I scripts/ci/shards.py check build/shards --shards 6 --merge-into .
+          for k in 1 2 3 4 5 6 7 8 9; do [ ! -d "build/shards/tests-shard-$k" ] || mv "build/shards/tests-shard-$k" "build/shards/$k"; done
+          python3 -I scripts/ci/shards.py check build/shards --shards 9 --merge-into . \
+            --ignores-from-source app/src/test/java --ignores-from-source app/src/sharedTest/java
+      # Réglage 2: the tests rerun once (all shards), in the run's summary and in the « tests-relances » artifact;
+      # their lines enter docs/audits/ultra/INSTABLES.md at the batch's entry commit. Nothing is pushed by the CI.
+      - name: Tests rerun once, all shards
+        if: always()
+        run: |
+          mkdir -p build/relances
+          cat build/shards/*/build/shard/relances.txt 2>/dev/null | sort > build/relances/tests-relances.txt || true
+          n=$(grep -c . build/relances/tests-relances.txt || true)
+          { echo "### Tests relancés une fois (instables) : ${n:-0}"; sed 's/^/- /' build/relances/tests-relances.txt; } >> "$GITHUB_STEP_SUMMARY"
+          echo "${n:-0} test(s) rerun once"; cat build/relances/tests-relances.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tests-relances
+          path: build/relances/tests-relances.txt
+          if-no-files-found: warn
       - name: Screenshots that changed
         if: always()
         run: python3 -I scripts/screenshot-diff.py app/build/test-results/roborazzi/debug/results-summary.json
@@ -338,12 +378,13 @@ jobs:
       - name: Every shard green
         if: always()
         run: |
-          [ "${{ needs.tests.result }}" = "success" ] || { echo "::error::a shard of the unit tests is ${{ needs.tests.result }}: see « Unit tests (shard k/6) »"; exit 1; }
+          [ "${{ needs.tests.result }}" = "success" ] || { echo "::error::a shard of the unit tests is ${{ needs.tests.result }}: see « Unit tests (shard k/9) »"; exit 1; }
 
   sound:
     name: Sound benches (song, ${{ matrix.styles }})
     runs-on: ubuntu-latest
     needs: quick
+    if: needs.quick.outputs.etendue == 'complet'
     # Lot « ci-rapide » (2026-11-24): the song bench alone; the live listening, the real projects and the soak are the
     # job « live » beside it. Tour 11, B11 (shards.py mesure): five styles in one job took 36, 27 and 35 minutes (runs
     # 46689808173, 46689798298, 46686807522; the bench step alone 35 min), past the 30-minute aim. About 8 minutes of
@@ -424,11 +465,13 @@ jobs:
           if-no-files-found: ignore
 
   live:
-    name: Sound benches (live listening, real projects, soak)
+    name: Sound benches (live listening)
     runs-on: ubuntu-latest
     needs: quick
-    # Live (~7 min), real projects (~3 min, they use the live bench's tools: same job), soak (~3 min).
-    timeout-minutes: 45
+    if: needs.quick.outputs.etendue == 'complet'
+    # Set-up 3 min, the live listening about 17 (2026-12-14). The real projects and the soak, ten more minutes in
+    # this job until the lot « file-rapide », are the job « reels » beside it.
+    timeout-minutes: 40
     env:
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
       # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
@@ -488,13 +531,63 @@ jobs:
             build/live-bench/log/
             build/live-bench/gradle.log
           if-no-files-found: ignore
+
+  # Lot « file-rapide » (Réglage 5): the real projects and the soak, out of the job « live » (27 minutes together, the
+  # longest of the run). They build their own ps_render and ps_live (scripts/real-projects.sh without TOOLS, as the
+  # nightly does), from the compiler cache.
+  reels:
+    name: Sound benches (real projects, soak)
+    runs-on: ubuntu-latest
+    needs: quick
+    if: needs.quick.outputs.etendue == 'complet'
+    # Set-up 3 min, tools 2, real projects 3, soak 4.
+    timeout-minutes: 30
+    env:
+      RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
+      # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
+      # leaves unsigned and the publish job signs it.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: false
+      - name: Version code (computed once, in Quick checks)
+        run: echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"
+      - name: Fetch submodules with retries (GitLab is sometimes overloaded)
+        run: |
+          # GitHub ones first, then eigen (GitLab, sometimes overloaded) with retries; a failed
+          # update aborts before checking out the others, so --force and a final check.
+          git submodule update --init --depth=1 --force -- $(git config -f .gitmodules --get-regexp '\.path$' | awk '{print $2}' | grep -v eigen)
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            git submodule update --init --depth=1 --force -- separation/third_party/eigen && break
+            echo "eigen: attempt $i failed, waiting"; sleep 30
+          done
+          if git submodule status | grep -q '^-'; then git submodule status; exit 1; fi
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ${{ env.ANDROID_PLATFORM }} ${{ env.BUILD_TOOLS }} ndk;${{ env.NDK_VERSION }} cmake;${{ env.CMAKE_VERSION }}
+      - uses: hendrikmuhs/ccache-action@5ebbd400eff9e74630f759d94ddd7b6c26299639 # v1.2.20
+        with:
+          key: reels-host
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+      # Robolectric's Android jar (213 MB): cached, then fetched from a Maven Central mirror if missing
+      # (repo1.maven.org rate-limits it, 429, 2026-11-24; scripts/ci/robolectric-jar.sh).
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml', 'app/src/test/resources/robolectric.properties', 'scripts/ci/robolectric-jar.sh') }}
+      - name: Robolectric's Android jar (mirrors)
+        run: scripts/ci/robolectric-jar.sh
       # « Tests d'usage réel » (docs/TESTS-REELS.md). Benjamin's real projects: imported as the app
-      # imports a .zip, played live 60 s (the live bench's ps_live, just built) and exported, then
+      # imports a .zip, played live 60 s (ps_live, built here) and exported, then
       # checked (no fade, silence, click, NaN, heap call in the audio callback; true peak, length).
       - name: Real projects (import, 60 s live, export)
         env:
+          CMAKE_EXTRA_ARGS: -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           GRADLE_ARGS: --console=plain
-          TOOLS: ${{ github.workspace }}/build/live-bench/tools
         run: |
           python3 -I scripts/bench/test_cpu_report.py
           # The bench's « regarde » (scripts/human-act.py) draws with Pillow; -I only sees the system packages.
@@ -528,6 +621,9 @@ jobs:
     name: Release APK (unsigned)
     runs-on: ubuntu-latest
     needs: quick
+    # « apercu »: the code was green in another run and only texts changed since (a packet that enters the
+    # integration); the pull request's preview is built from this head all the same, the tests are not played twice.
+    if: needs.quick.outputs.etendue == 'complet' || needs.quick.outputs.etendue == 'apercu'
     timeout-minutes: 40
     env:
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
@@ -583,6 +679,7 @@ jobs:
     name: Emulator smoke test
     runs-on: ubuntu-latest
     needs: quick
+    if: needs.quick.outputs.etendue == 'complet'
     # A stuck emulator otherwise holds the release (and every later run on main) for six hours.
     # SmokeTest, LivePlaybackTest, JourneyTest (two users' paths) and a 2-minute EnduranceTest.
     timeout-minutes: 50
@@ -656,9 +753,13 @@ jobs:
     name: Publish APK
     runs-on: ubuntu-latest
     # Every job, named one by one (lot « ci3 »: « engine » was needed through « build » and « smoke » before).
-    needs: [quick, engine, sanitizers, separation, tests, build, sound, live, apk, smoke]
+    needs: [quick, outils, engine, sanitizers, separation, tests, build, sound, live, reels, apk, smoke]
     # Forks and bots get no secrets: they build and test, but never publish.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Lot « file-rapide »: never on a red or cancelled job, never without the APK and green bench tests. A full run
+    # publishes when every job is green, as before; « apercu » (this code was green in another run, only texts changed
+    # since) publishes the pull request's preview from the APK alone. « tests » and « leger » build no APK: nothing.
+    # One line: scripts/bench/test_socle.py and scripts/ci/shards.py read it without a YAML parser.
+    if: ${{ !cancelled() && !failure() && needs.apk.result == 'success' && needs.outils.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (needs.quick.outputs.etendue == 'apercu' || (needs.quick.outputs.etendue == 'complet' && needs.engine.result == 'success' && needs.sanitizers.result == 'success' && needs.separation.result == 'success' && needs.tests.result == 'success' && needs.build.result == 'success' && needs.sound.result == 'success' && needs.live.result == 'success' && needs.reels.result == 'success' && needs.smoke.result == 'success')) }}
     timeout-minutes: 30
     # Releases: the only job that writes (and the only one with the signing secret, in one step).
     permissions:

@@ -12,6 +12,7 @@
 #include "OutputTuning.h"
 
 #include <cstdio>
+#include <cstring>
 #include <string>
 #include <vector>
 
@@ -254,10 +255,56 @@ void testOpenOrderAndFallbackReason() {
         CHECK(Policy::fallbackReason(true, failed, true, true, true) == R::OpenFailed);
     }
     // Every reason reads as text.
-    for (int r = 0; r <= static_cast<int>(R::OpenFailed); ++r) {
+    for (int r = 0; r <= static_cast<int>(Policy::kLastFallback); ++r) {
         const char* t = Policy::fallbackText(static_cast<R>(r));
         CHECK(t != nullptr && t[0] != '\0');
     }
+}
+
+// M3 (tour-9 moteur-1215): v34 said "shared, no MMAP" on every run, never why. AAudio gives an
+// exclusive stream only on the MMAP path: when the phone refuses MMAP to the app (the phone's
+// log: "mmap mode denied for clientName ..."), or has no MMAP at all, exclusive comes back
+// shared. The reason says that, in the stream info the report reads (index 18 of
+// nativeStreamInfo), not "device refused exclusive" with no cause.
+void testSharedBecauseOfMMapSaysWhy() {
+    std::printf("M3: exclusive refused because MMAP was refused or missing says so\n");
+    using R = Policy::Fallback;
+    FakeDevice d;
+    d.grantsExclusive = false;
+    std::vector<bool> asked;
+    const auto o = Policy::open(
+        true, [&](bool e) { asked.push_back(e); return d.open(e); }, [&] { d.close(); }, [](int) {},
+        [](const char*, int, int) {});
+    // Exclusive asked on every try, shared only because the device handed it.
+    CHECK(!asked.empty());
+    for (bool e : asked) CHECK(e);
+    CHECK(o.got == Policy::Shared);
+    // MMAP supported by the phone but not given to this stream: the phone refused MMAP.
+    CHECK(Policy::fallbackReason(true, o, true, true, false) == R::MMapDenied);
+    // No MMAP on this phone at all: exclusive cannot exist here.
+    CHECK(Policy::fallbackReason(true, o, true, false, false) == R::NoMMapOnPhone);
+    // MMAP given yet still shared: the device refused exclusive itself.
+    CHECK(Policy::fallbackReason(true, o, true, true, true) == R::ExclusiveRefused);
+    // The retry that failed to open stays its own reason only when MMAP was there.
+    Policy::Outcome retry = o;
+    retry.retryFailed = true;
+    CHECK(Policy::fallbackReason(true, retry, true, true, true) == R::ExclusiveRetryFailed);
+    CHECK(Policy::fallbackReason(true, retry, true, true, false) == R::MMapDenied);
+    // Granted exclusive stays "none"; shared asked stays "shared asked" whatever MMAP did.
+    Policy::Outcome ok;
+    ok.got = Policy::Exclusive;
+    ok.attempts = 1;
+    CHECK(Policy::fallbackReason(true, ok, true, true, true) == R::None);
+    Policy::Outcome sharedAsked;
+    sharedAsked.got = Policy::Shared;
+    CHECK(Policy::fallbackReason(false, sharedAsked, true, true, false) == R::SharedAsked);
+    // The texts name MMAP, and the codes stay stable for the report (append only).
+    CHECK(std::strstr(Policy::fallbackText(R::MMapDenied), "MMAP") != nullptr);
+    CHECK(std::strstr(Policy::fallbackText(R::NoMMapOnPhone), "MMAP") != nullptr);
+    CHECK(static_cast<int>(R::OpenFailed) == 6);
+    CHECK(static_cast<int>(R::MMapDenied) == 7);
+    CHECK(static_cast<int>(R::NoMMapOnPhone) == 8);
+    CHECK(Policy::kLastFallback == R::NoMMapOnPhone);
 }
 
 }  // namespace
@@ -269,6 +316,7 @@ int main() {
     testPlainCases();
     testTuningAcrossReopens();
     testOpenOrderAndFallbackReason();
+    testSharedBecauseOfMMapSaysWhy();
     if (g_failures) {
         std::printf("moteur_v21_output: %d FAILED\n", g_failures);
         return 1;

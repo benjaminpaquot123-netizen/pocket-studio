@@ -2040,7 +2040,10 @@ fun AppRoot() {
     }
     // The top bar's mode chip: the change of mode, with what it changes.
     var modeSwitchOpen by rememberSaveable { mutableStateOf(false) }
-    if (modeSwitchOpen) {
+    // Rapport v34, MODE-1215 D2: the window belongs to the studio. Leaving it (home, « Mes projets », a new song) closes
+    // it for good: it never shows over another screen, and it does not come back with the studio.
+    LaunchedEffect(startingNew) { if (startingNew) modeSwitchOpen = false }
+    if (modeSwitchOpen && !startingNew) {
         com.pocketstudio.app.ui.ModeSwitchDialog(
             simple, choose = { v -> com.pocketstudio.app.settings.ProjectModes.choose(context, v); keepModeHere(v) }, close = { modeSwitchOpen = false },
         )
@@ -2662,7 +2665,7 @@ fun AppRoot() {
     // longer leaves the app (the Live page and the timeline keep their own, registered before: these come first).
     // A sheet or a dialog over the screen takes Retour first (its own window on the phone): never the Guide behind it.
     val sheetOver = tempoSheetOpen || songChordsOpen || songGuideOpen || showShare || showVideo || kitSheetOpen || acidSheetOpen ||
-        soundChooserTrack != null || layersTrack != null || trackSheetKey != null
+        soundChooserTrack != null || layersTrack != null || trackSheetKey != null || modeSwitchOpen
     // A window over the studio (a sheet, the assistant, « Mes projets ») takes Retour itself: the
     // studio's window has the focus only when none is over it.
     val studioFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused

@@ -335,15 +335,37 @@ class BenchSelfTest : HumanTester("selftest") {
         assertTrue("the message names the tag, the middles seen and the screen:\n$msg", "thumb_more" in msg && "462" in msg && "icône ⋮ « Plus » @ 438,1062" in msg)
     }
 
-    /** The screen's line drawn at the middle of the node tagged [tag] (± 2 px). */
-    private fun lineAt(tag: String): String = lineAgreeing(tag, { centerOf(tag) to screenLines() }, {})
+    /** The screen's line drawn at the middle of the node tagged [tag] (± 2 px), both read on the same, settled screen. */
+    private fun lineAt(tag: String): String = lineAgreeing(tag, { centerOf(tag) to screenLines() }) {
+        runCatching { compose.mainClock.advanceTimeByFrame() }
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        compose.waitForIdle()
+    }
 
-    /** The line among [read]'s lines drawn at [read]'s middle of [tag] (± 2 px). */
+    /**
+     * The line among [read]'s lines drawn at [read]'s middle of [tag] (± 2 px). The two may be read while the screen is
+     * still being laid out: then a frame passes ([nextFrame]) and both are read again, at most [LINE_AT_FRAMES] times.
+     */
     private fun lineAgreeing(tag: String, read: () -> Pair<Pair<Float, Float>?, List<String>>, nextFrame: () -> Unit): String {
-        val (at, lines) = read()
-        val (x, y) = at ?: error("no « $tag »\n" + lines.joinToString("\n"))
-        return lines.firstOrNull { l ->
-            Regex("@ (\\d+),(\\d+)$").find(l)?.groupValues?.let { g -> kotlin.math.abs(g[1].toInt() - x) <= 2f && kotlin.math.abs(g[2].toInt() - y) <= 2f } == true
-        } ?: error("no line at « $tag » ($x, $y)\n" + lines.joinToString("\n"))
+        val seen = mutableListOf<Pair<Float, Float>?>()
+        var lines = emptyList<String>()
+        repeat(LINE_AT_FRAMES) { n ->
+            if (n > 0) nextFrame()
+            val (at, now) = read()
+            lines = now
+            seen += at
+            if (at != null) {
+                val (x, y) = at
+                now.firstOrNull { l ->
+                    Regex("@ (\\d+),(\\d+)$").find(l)?.groupValues?.let { g -> kotlin.math.abs(g[1].toInt() - x) <= 2f && kotlin.math.abs(g[2].toInt() - y) <= 2f } == true
+                }?.let { return it }
+            }
+        }
+        val middles = seen.distinct().joinToString(", ") { it?.let { (x, y) -> "($x, $y)" } ?: "absent" }
+        error("no line at « $tag » over $LINE_AT_FRAMES frames (its middle read at $middles); the last screen:\n" + lines.joinToString("\n"))
+    }
+
+    private companion object {
+        const val LINE_AT_FRAMES = 30
     }
 }

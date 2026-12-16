@@ -46,7 +46,7 @@ class MenuTest1215Test {
         // « Autres tests » is a heading only: it folds nothing.
         val autres = compose.onNodeWithTag("bentest_autres").fetchSemanticsNode()
         assertFalse("« Autres tests » is no fold any more", autres.config.contains(SemanticsActions.OnClick))
-        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v35")
+        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v36")
     }
 
     private fun etape(name: String) = Etape(name, name, 1_000) { "" }
@@ -113,7 +113,7 @@ class MenuTest1215Test {
     /** M4: the title says v35. Replaces VersionUniqueTest.titleAndReportReadTheBuildVersion's « TITRE == versionName ». */
     @Test
     fun titleIsV35() {
-        assertEquals(35, BenTestVersion.NUMERO)
-        assertEquals("BenStudio Test v35", BenTestVersion.TITRE)
+        assertEquals(36, BenTestVersion.NUMERO)
+        assertEquals("BenStudio Test v36", BenTestVersion.TITRE)
     }
 }

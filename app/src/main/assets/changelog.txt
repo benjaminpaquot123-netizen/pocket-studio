@@ -1,4 +1,3 @@
-BenStudio Test v35 : la cymbale à sa place, le remix plus clair. Léodagan : « J'ai toujours eu du bol avec l'aléatoire, moi. »
-- Plus de sous-menu : chaque test a son bouton dès le premier écran.
-- Les tests déjà réussis en v34 ou avant ne reviennent plus.
-- Au premier lancement, les anciens rapports sont effacés, une seule fois.
+BenStudio Test v36 : le remix refait à neuf. Perceval : « Faut arrêter ces conneries de nord et de sud ! Une fois pour toutes, le nord, suivant comment on est tourné, ça change tout ! »
+- L'écran Remix est refait : plus simple, plus clair.
+- Nouveau bouton « Remix » dans le menu test, avec ses scénarios.

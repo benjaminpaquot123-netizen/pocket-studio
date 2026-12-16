@@ -51,12 +51,12 @@ object RemixMemory {
 
     /** The service's check once the song's length is known: [availableBytes] free, [neededBytes] needed. */
     fun notEnough(availableBytes: Long, neededBytes: Long): String = tr(
-        "Pas assez de mémoire vive (RAM) libre (%.1f Go, il en faut %.1f). Ferme des applis ou prends un morceau plus court.",
+        "Pas assez de mémoire vive (RAM) libre (%.1f Go, il en faut %.1f). Ferme des applis ou prends une chanson plus courte.",
         down(availableBytes), up(neededBytes),
     )
 
     /** The model ran out of memory mid-way. */
-    fun outOfMemory(): String = tr("Mémoire insuffisante pendant la séparation : la mémoire vive (RAM) est pleine. Ferme des applis ou prends un morceau plus court.")
+    fun outOfMemory(): String = tr("Mémoire insuffisante pendant la séparation : la mémoire vive (RAM) est pleine. Ferme des applis ou prends une chanson plus courte.")
 
     // Lot remix-1214, B2: what is free rounds down and what is needed rounds up (to the tenth of a GB shown), so the
     // warning never says « 2.0 GB free, 2.0 needed » when a few MB are missing.

@@ -570,7 +570,7 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
         // the song's card — « Cortar lo que quiero » and its help line — down under the floating « Elegir una canción »
         // bar; shown only the first time, before anything is separated.
         if (ui.sets.isEmpty()) Text(
-            tr("Choisis un morceau de l'appareil : l'appli le découpe en batterie, basse, voix et le reste.") + " " +
+            tr("Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste.") + " " +
                 tr("Compte quelques minutes ; tu peux éteindre l'écran."),
             style = MaterialTheme.typography.bodyMedium,
         )
@@ -773,7 +773,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 }
             }
             if (ui.stretching) {
-                Text(tr("Calage du morceau au tempo…"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                Text(tr("Calage de la chanson au tempo…"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 LinearProgressIndicator(Modifier.fillMaxWidth(), color = Neon.Magenta, trackColor = Neon.SurfaceHigh)
             }
         }

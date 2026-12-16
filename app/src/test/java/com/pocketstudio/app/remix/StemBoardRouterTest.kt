@@ -354,14 +354,14 @@ class StemBoardRouterTest {
         router(quiet).let {
             it.send(sel(), StemDestination.Pad())
             assertTrue(quiet.pads.isEmpty())
-            assertEquals("Ce morceau de la piste est muet : rien n'a été posé.", it.state.value.message)
+            assertEquals("Ce bout de la piste est muet : rien n'a été posé.", it.state.value.message)
         }
         // The song gone from the phone.
         val gone = Host(beat(), null)
         router(gone).let {
             it.send(sel(), StemDestination.Pad())
             assertTrue(gone.pads.isEmpty())
-            assertEquals("Les pistes de ce morceau ne sont plus sur l'appareil : sépare-le à nouveau.", it.state.value.message)
+            assertEquals("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.", it.state.value.message)
         }
         // A failure is said, and the board is free again.
         host.fail = java.io.IOException("disque plein")

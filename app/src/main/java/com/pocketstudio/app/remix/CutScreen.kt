@@ -252,7 +252,7 @@ fun CutScreen(
         scope.launch {
             val found = try { actions.autoCuts(ui.setId, stem, mode, from, to) } finally { finding = false }
             when {
-                found == null -> note = tr("Les pistes de ce morceau ne sont plus sur l'appareil : sépare-le à nouveau.")
+                found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
                 model.stem == stem -> model.applyAuto(mode, from, to, found)
             }
@@ -269,7 +269,7 @@ fun CutScreen(
             val found = try { actions.autoCuts(ui.setId, stem, mode, 0L, ui.frames) } finally { finding = false }
             if (model.stem != stem) return@launch
             when {
-                found == null -> note = tr("Les pistes de ce morceau ne sont plus sur l'appareil : sépare-le à nouveau.")
+                found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
             }
             model.firstCuts(mode, 0L, ui.frames, found.orEmpty(), view.start.toLong())

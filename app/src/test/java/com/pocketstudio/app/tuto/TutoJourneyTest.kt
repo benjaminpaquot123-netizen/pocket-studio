@@ -59,8 +59,19 @@ import kotlinx.coroutines.yield
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
-class TutoJourneyTest(private val style: String, private val level: TutoLevel, private val langTag: String, private val load: String) {
+abstract class TutoJourneyTest(private val style: String, private val level: TutoLevel, private val langTag: String, private val load: String) {
     companion object {
+        /**
+         * Lot « file lente » (2026-12-15): this class ran 10 minutes in one CI shard, the longest class of all. Its
+         * cases now run in four classes of about 2.5 minutes each (the split balances on them): the courses in three
+         * thirds ([TutoJourneyPart1Test], [TutoJourneyPart2Test], [TutoJourneyPart3Test]) and the case under load
+         * ([TutoJourneyLoadedTest], 2.3 minutes alone). Every case of [courses] is in exactly one of them; a course
+         * added to `tutos/` lands in a third by itself.
+         */
+        const val PARTS = 3
+        fun part(k: Int): List<Array<Any>> = courses().dropLast(1).filterIndexed { i, _ -> i % PARTS == k - 1 }
+        fun loadedPart(): List<Array<Any>> = listOf(courses().last())
+
         /**
          * Audit ultra (§2): French on every run; German (the longest texts) and Arabic (right to left) at
          * the rounds that ask for them: `-Ptuto.langs=de,ar` adds those languages (`fr` alone by default).
@@ -68,9 +79,8 @@ class TutoJourneyTest(private val style: String, private val level: TutoLevel, p
         val LANGS: List<Lang> get() = (listOf(Lang.FR) + System.getProperty("ps.tuto.langs").orEmpty().split(',')
             .map { it.trim() }.filter { it.isNotEmpty() }.map { c -> Lang.entries.first { it.code == c } }).distinct()
 
-        // The French case keeps its old name (« jump_up Pro »); another language says its code after it.
-        @JvmStatic
-        @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}{2}{3}")
+        // The French case keeps its old name (« jump_up Pro »); another language says its code after it. Every case,
+        // the case under load last; the classes above run them (each with the runner's name "{0} {1}{2}{3}").
         fun courses(): List<Array<Any>> = LANGS.flatMap { l ->
             TutoCourse.STYLES.flatMap { s -> TutoLevel.entries.map { arrayOf<Any>(s, it, if (l == Lang.FR) "" else " ${l.code}", "") } }
         } + listOf(arrayOf<Any>("jump_up", TutoLevel.Facile, "", LOADED))

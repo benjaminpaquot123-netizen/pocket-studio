@@ -1,5 +1,7 @@
 # Avancement
 
+2026-12-16 02:49 : paquet 25 entré (banc-file-lente-1215 ; CI 1176 verte sur aa91b6eee) ; menu-test-1215 sorti, rouge (AideRestes1RecetteHindiTest : changelog hindi pas suivi). Prochaine étape exacte : menu-test corrigé et mode-1215 (remix-code corrigé) au paquet suivant (`docs/audits/ultra/EN-COURS.md`).
+
 2026-12-16 01:02 : paquet 24 entré (ecrans-lents-1215, tri-rapport-1215 ; CI 1173 verte sur 102c23426) ; remix-code sorti, rouge (oneUndoPath, RemixLeftThumb a8, Coquille2 a6, CountWords pl). Prochaine étape exacte : lot de correction de tour-9-remix-code, puis son paquet (`docs/audits/ultra/EN-COURS.md`).
 
 2026-12-15 23:50 : paquet 21 prêt à entrer (file-rapide + reglage2-v2 ; CI 1171 verte sur 324f88894) : réglages 3 (entrée par `scripts/bench/entree-paquet.sh`) et 5 (étendue de CI automatique) en vigueur. FILE LENTE à traiter par un lot banc avant tout autre lot. Prochaine étape exacte : ce lot banc, puis la suite de la file des paquets (`docs/audits/ultra/EN-COURS.md`).

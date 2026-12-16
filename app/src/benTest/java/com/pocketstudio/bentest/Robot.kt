@@ -14,6 +14,7 @@ import android.view.View
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.lifecycle.ViewModelProvider
 import com.pocketstudio.app.AppInfo
 import com.pocketstudio.app.BuildConfig
@@ -703,11 +704,16 @@ internal object RetourTelephone {
      * system's « retour » would close the studio itself.
      */
     fun appuyer(studio: ComponentActivity?, windows: List<View>): Boolean {
+        // Back goes to the focused window: never a non-focusable one (a hint, a toast-like popup) nor a system one.
         val dessus = windows.lastOrNull { w ->
-            w !== studio?.window?.decorView && w.isAttachedToWindow && w.isShown &&
-                (w.layoutParams as? WindowManager.LayoutParams)?.type?.let { it < WindowManager.LayoutParams.FIRST_SYSTEM_WINDOW } == true
+            val lp = w.layoutParams as? WindowManager.LayoutParams
+            w !== studio?.window?.decorView && w.isAttachedToWindow && w.isShown && lp != null &&
+                lp.type < WindowManager.LayoutParams.FIRST_SYSTEM_WINDOW && lp.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE == 0
         }
         if (dessus != null) {
+            // A dialog (ComponentDialog) by its own Back handlers: with predictive back on (Android 16+), its key
+            // handling no longer calls onBackPressed. A popup has none: it takes the key itself.
+            dessus.findViewTreeOnBackPressedDispatcherOwner()?.onBackPressedDispatcher?.let { it.onBackPressed(); return true }
             val t = SystemClock.uptimeMillis()
             dessus.dispatchKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK, 0))
             dessus.dispatchKeyEvent(KeyEvent(t, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK, 0))

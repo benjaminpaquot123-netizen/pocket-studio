@@ -12,6 +12,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
 import com.pocketstudio.app.journey.ComposeRuleDriver
 import com.pocketstudio.app.journey.Journey
 import com.pocketstudio.app.journey.JourneyDriver
@@ -117,6 +119,22 @@ class RobotOracles2Test {
         }
         compose.waitForIdle()
         assertEquals(1, compose.onAllNodesWithTag("ro1_dialog").fetchSemanticsNodes().size)
+        retour()
+        assertEquals("the dialog is still there after « retour »", 0, compose.onAllNodesWithTag("ro1_dialog").fetchSemanticsNodes().size)
+    }
+
+    // A non-focusable popup over the dialog (a hint, the tutorial's ticked toast) never takes the phone's Back.
+    @Test
+    fun retourClosesTheDialogUnderANonFocusablePopup() {
+        compose.setContent {
+            var open by remember { mutableStateOf(true) }
+            if (open) Dialog(onDismissRequest = { open = false }) {
+                Text("dialogue", Modifier.testTag("ro1_dialog"))
+                Popup(properties = PopupProperties(focusable = false)) { Text("astuce", Modifier.testTag("ro1_hint")) }
+            }
+        }
+        compose.waitForIdle()
+        assertEquals(1, compose.onAllNodesWithTag("ro1_hint").fetchSemanticsNodes().size)
         retour()
         assertEquals("the dialog is still there after « retour »", 0, compose.onAllNodesWithTag("ro1_dialog").fetchSemanticsNodes().size)
     }

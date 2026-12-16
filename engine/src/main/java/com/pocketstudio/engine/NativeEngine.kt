@@ -1347,6 +1347,7 @@ data class StreamInfo(
             startBufferSize = v.getOrElse(15) { 0.0 }.toInt(),
             maxBufferSize = v.getOrElse(16) { 0.0 }.toInt(),
             deviceId = v.getOrElse(17) { 0.0 }.toInt(),
+            fallback = OutputFallback.fromCode(v.getOrNull(18)),
         )
     }
 }

@@ -122,6 +122,12 @@ fun WorkshopScreen(
 ) {
     BackHandler(onBack = onClose)
     val store = remember(actions) { actions.cutShelf() }
+    // Lot REMIX-BANC-V36 (rest of CODE-REMIX): the shelf is read behind; until then a spinner, nothing read here.
+    val read = store?.read?.collectAsState()
+    if (store != null && read?.value == null) {
+        ShelfLoading()
+        return
+    }
     val nothing = remember { MutableStateFlow(CutShelf()) }
     val shelf by (store?.shelf ?: nothing).collectAsState()
     val work by actions.state.collectAsState()
@@ -146,7 +152,7 @@ fun WorkshopScreen(
     // W6/W7: the piece touched last is the one the dock puts somewhere (a touch also plays it).
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val picked = songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == chosen }?.let { s.setId to it } }
-    val health = remember(store) { store?.health }
+    val health = read?.value
     // X1: a piece lifted by a long press, carried to a target of the dock.
     val drag = remember { WorkshopDrag() }
     // X4: the piece whose sheet is open (its « ⋯ » corner), and the name of the one just deleted (« Annuler » for a while).

@@ -23,6 +23,12 @@ object RecetteRobot {
     private const val PAD_LIVE = "choix;tap=launch_padlive;${ScenariosTour10.PADLIVE_PRET}"
     private const val PAD_LIVE_FIN = "tap=padlive_back;pasvu=padlive_title@5000"
 
+    /** Lot REMIX-BANC-V36: the Remix once the launch page has gone (v36 acted under it), its page drawn. */
+    private const val REMIX = "studio;pasvu=launch_page@5000;tap=tab_Sons;tap=sons_Remix;vu=remix_start@8000"
+
+    /** The same, grey (not red) on a phone without a separated song: the cut recipes need one. */
+    private const val CHANSON = "$REMIX;grissans=^remix_project$~il faut une chanson séparée en Remix"
+
     /** The controls the robot plays, by id: their recipe (ops of [ScenariosTour10.jouerRecette]). */
     val RECETTES: Map<String, String> = linkedMapOf(
         "SEA-28" to "studio;choix;vu=launch_continue;vu=launch_demo",
@@ -104,20 +110,20 @@ object RecetteRobot {
         "SONS-44" to "simple;tap=tab_simple_Clavier;tap=mode_notes;vu=piano_roll;tap=make_chords;tap=loop_plus;tap=mode_select;tap=roll_bar_0;texte=selection_count~\\d+ notes;tap=sel_copy;memo=piano_roll;jouer;tap=sel_paste;arreter;change=piano_roll;pasvu=paste_no_room",
         "SONS-42" to "simple;tap=tab_simple_Clavier;tap=mode_notes;vu=piano_roll;tap=make_chords;tap=mode_select;tap=roll_bar_1;texte=selection_count~\\d+ notes;texte=sel_paste~mes\\. 2",
         "SONS-43" to "simple;tap=tab_simple_Clavier;tap=mode_notes;vu=piano_roll;tap=make_chords;tap=mode_select;tap=roll_bar_0;tap=sel_copy;texte=sel_paste~mes\\. 2;memo=piano_roll;tap=sel_paste;egal=piano_roll",
-        "CMA-04" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_0;memo=cut_span_length;tap=cut_wave;tap=cut_end;change=cut_span_length",
-        "CMA-05" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;pos=cut_to_pads;tap=cut_to_pads;tapsi=cut_pads_again_yes;texte=cut_message~sur le pad live \\d;fixe=cut_to_pads;vu=cut_to_track",
-        "CMA-06" to "fr;studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;tap=cut_to_track;vu=cut_message@8000;vu=cut_stem_Voix;vu=cut_stem_Batterie;texte=cut_to_pads~Sur un pad;texte=cut_to_track~Dans le morceau;texte=cut_to_live~Dans le Live",
-        "CMA-13" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_0;memo=cut_span_length;tap=cut_wave;tap=cut_end;change=cut_span_length;tap=cut_undo;egal=cut_span_length;vu=cut_screen;tap=cut_close;vu=remix_project",
-        "CMA-08" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_1@15000;tap=cut_piece_0;tap=cut_piece_1;tap=cut_to_track;vu=cut_message@8000;tap=cut_close;tap=tab_Structure;paslit=chanson est vide|morceau est vide",
-        "CMA-11" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_count@15000;texte=cut_count~Tes bouts · [1-9];vu=cut_auto;vu=cut_send;vu=cut_to_pads",
-        "CMA-14" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_wave_piece_0@15000;tap=cut_wave_piece_0;coche=cut_wave_piece_0;texte=cut_chosen~bouts? choisis?",
-        "CMA-10" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;coche=cut_piece_0;texte=cut_unchoose~Retirer;tap=cut_unchoose;pascoche=cut_piece_0",
-        "CMA-16" to "studio;tap=tab_Sons;tap=sons_Remix;vu=remix_start;vuexp=^(remix_download_thumb|remix_pick_thumb)$;vu=remix_pick",
-        "CMA-17" to "studio;tap=tab_Sons;tap=sons_Remix;vu=remix_page;vu=remix_start;vu=remix_keep;vu=remix_thumb",
-        "DIALOG-53" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_download_thumb;tapsi=remix_model_ask_ok;vu=remix_cancel@15000;tap=remix_cancel;vu=remix_cancelled@1000;texte=remix_cancelled~annul;pasvu=remix_progress",
-        "DIALOG-57" to "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_download_thumb;tapsi=remix_model_ask_ok;vu=remix_progress@15000;texte=remix_progress~[Tt]éléchargement",
-        "DIALOG-54" to "studio;tap=tab_Sons;tap=sons_Remix;vu=remix_project;coche=stem_mute_0;tap=stem_mute_0;pascoche=stem_mute_0;tap=stem_mute_0;coche=stem_mute_0",
-        "DIALOG-73" to "scen=style:pop;studio;tap=tab_Sons;tap=sons_Remix;memoprojet;tap=texte:Jouer avec mon morceau;vu=song_import@5000;tap=import_cancel;pasvu=song_import;vu=remix_start;egalprojet",
+        "CMA-04" to "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_0;memo=cut_span_length;tap=cut_wave;tap=cut_end;change=cut_span_length",
+        "CMA-05" to "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;pos=cut_to_pads;tap=cut_to_pads;tapsi=cut_pads_again_yes;texte=cut_message~sur le pad live \\d;fixe=cut_to_pads;vu=cut_to_track",
+        "CMA-06" to "fr;$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;tap=cut_to_track;vu=cut_message@8000;vu=cut_stem_Voix;vu=cut_stem_Batterie;texte=cut_to_pads~Sur un pad;texte=cut_to_track~Dans le morceau;texte=cut_to_live~Dans le Live",
+        "CMA-13" to "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_0;memo=cut_span_length;tap=cut_wave;tap=cut_end;change=cut_span_length;tap=cut_undo;egal=cut_span_length;vu=cut_screen;tap=cut_close;vu=remix_project",
+        "CMA-08" to "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_1@15000;tap=cut_piece_0;tap=cut_piece_1;tap=cut_to_track;vu=cut_message@8000;tap=cut_close;tap=tab_Structure;paslit=chanson est vide|morceau est vide",
+        "CMA-11" to "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_count@15000;texte=cut_count~Tes bouts · [1-9];vu=cut_auto;vu=cut_send;vu=cut_to_pads",
+        "CMA-14" to "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_wave_piece_0@15000;tap=cut_wave_piece_0;coche=cut_wave_piece_0;texte=cut_chosen~bouts? choisis?",
+        "CMA-10" to "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;coche=cut_piece_0;texte=cut_unchoose~Retirer;tap=cut_unchoose;pascoche=cut_piece_0",
+        "CMA-16" to "$REMIX;vu=remix_thumb;vu=remix_pick",
+        "CMA-17" to "$REMIX;vu=remix_page;vu=remix_start;vu=remix_keep;vu=remix_thumb",
+        "DIALOG-53" to "$REMIX;tap=remix_download_thumb;tapsi=remix_model_ask_ok;vu=remix_cancel@15000;tap=remix_cancel;vu=remix_cancelled@1000;texte=remix_cancelled~annul;pasvu=remix_progress",
+        "DIALOG-57" to "$REMIX;tap=remix_download_thumb;tapsi=remix_model_ask_ok;vu=remix_progress@15000;texte=remix_progress~[Tt]éléchargement",
+        "DIALOG-54" to "$CHANSON;vu=remix_project;coche=stem_mute_0;tap=stem_mute_0;pascoche=stem_mute_0;tap=stem_mute_0;coche=stem_mute_0",
+        "DIALOG-73" to "scen=style:pop;$REMIX;memoprojet;tap=texte:Jouer avec mon morceau;vu=song_import@5000;tap=import_cancel;pasvu=song_import;vu=remix_start;egalprojet",
         "TUTOB-47" to "choix;tap=launch_learn;tapsi=mode_card_simple;tap=tuto_style_techno;vu=tuto_panel@20000;tap=tuto_chapters;tap=tuto_chapter_4;tapsi=tab_simple_Clavier;tapsi=mode_notes;vu=roll_lit@15000;vu=tuto_notes_left_text",
         "CMA-31" to "choix;tap=launch_learn;tapsi=mode_card_simple;tap=tuto_style_techno;vu=tuto_panel@20000;tap=tuto_chapters;tap=tuto_chapter_4;tapsi=tab_simple_Clavier;tapsi=mode_notes;vu=roll_lit@15000;memo=tuto_notes_left_text;tap=roll_lit;change=tuto_notes_left_text",
         "SONS-29" to "choix;tap=launch_learn;tapsi=mode_card_simple;tap=tuto_style_techno;vu=tuto_panel@20000;tap=tuto_chapters;tap=tuto_chapter_5;tapsi=tab_simple_Clavier;tapsi=mode_notes;vu=roll_lit@15000;texte=tuto_roll_where~2;memo=tuto_notes_left_text;tap=roll_lit;change=tuto_notes_left_text",

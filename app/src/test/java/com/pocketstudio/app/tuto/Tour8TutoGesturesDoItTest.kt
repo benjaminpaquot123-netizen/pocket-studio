@@ -178,7 +178,9 @@ class Tour8TutoGesturesDoItTest {
      */
     @Test
     fun theLoopCurveDoItDrawsItPerPartOnTheDropLoop() {
-        for (style in listOf("techno", "acid_techno")) {
+        // BenStudio Test v36 (CMA-47): acid_techno's curve step now says « Morceau » (a wave over the Drop's bars, see
+        // V36AcidCurveSongTest); the « Par partie » loop stays techno's.
+        for (style in listOf("techno")) {
             val target = TutoTarget.of(style)!!
             val step = com.pocketstudio.model.tuto.TutoCourse.of(style)!!.chaptersFor(TutoLevel.Pro)
                 .flatMap { it.steps }.first { it.id == "filter" }
@@ -210,28 +212,25 @@ class Tour8TutoGesturesDoItTest {
     }
 
     /**
-     * Fresh review of the ch.13 fix (grave): in acid_techno the step after the Drop's loop curve, « filter_intro », draws a
-     * rise on the same 303 cut-off. Its « Je le fais » replaced the whole lane by a song-wide one, so the Drop's loop the
-     * user had just drawn was lost while its step stayed ticked. Both curves must be there, both steps ticked.
+     * Fresh review of the ch.13 fix (grave): in acid_techno the step after the Drop's curve, « filter_intro », draws a
+     * rise on the same 303 cut-off. Its « Je le fais » replaced the whole lane, so the Drop's curve the user had just
+     * drawn was lost while its step stayed ticked. Both curves must be there, both steps ticked.
+     * BenStudio Test v36 (CMA-47): the Drop's curve is now a « Morceau » wave (it replaces the « Par partie » loop this
+     * test used to keep): one song lane holds the Drop's wave and the Intro 2's rise.
      */
     @Test
     fun theIntroRiseKeepsTheDropLoopOnTheSameLane() {
         val style = "acid_techno"
         val target = TutoTarget.of(style)!!
         val steps = com.pocketstudio.model.tuto.TutoCourse.of(style)!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }
-        val loop = steps.first { it.id == "filter" }
+        val wave = steps.first { it.id == "filter" }
         val rise = steps.first { it.id == "filter_intro" }
-        val one = TutoPlay.doHere(loop, bare(target), target, null, TutoLevel.Pro)!!
+        val one = TutoPlay.doHere(wave, bare(target), target, null, TutoLevel.Pro)!!
+        assertTrue("the Drop's wave ticked", TutoPlay.done(wave, one, target, null))
         val both = TutoPlay.doHere(rise, one, target, null, TutoLevel.Pro) ?: one
         assertTrue("the Intro 2 rise ticked", TutoPlay.done(rise, both, target, null))
-        assertTrue("the Drop's loop still ticked after the Intro 2 rise", TutoPlay.done(loop, both, target, null))
-        // The rise itself is a rise on every step of the Intro 2's loop: the engine holds each value (no glide).
-        val intro = both.allScenes.indexOfFirst { it.label == "Intro 2" }
-        val lane = both.automation.single { it.mode == AutomationLane.PER_SCENE }
-        val introSteps = both.allScenes[intro].stepsFor(both.stepsPerBar)
-        val line = lane.sceneValues[intro].orEmpty().take(introSteps)
-        assertTrue("every step of the Intro 2 set, from shut to open", line.size == introSteps && line.all { it != null } &&
-            line.first()!! <= 0.3f && line.last()!! >= 0.9f && line.zipWithNext().all { (a, b) -> a!! <= b!! })
-        assertTrue("the Drop's loop kept", lane.sceneValues[both.allScenes.indexOfFirst { it.label == "Drop" }] != null)
+        assertTrue("the Drop's wave still ticked after the Intro 2 rise", TutoPlay.done(wave, both, target, null))
+        assertEquals("one lane for the 303's cut-off", 1, both.automation.size)
+        assertEquals("in « Morceau » mode", AutomationLane.SONG, both.automation.single().mode)
     }
 }

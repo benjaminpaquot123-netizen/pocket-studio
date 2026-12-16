@@ -15,8 +15,14 @@ object ScenariosRemix {
     const val PREFIXE = "remix|"
     const val PAQUET = "remix"
 
+    /** Lot REMIX-BANC-V36: the Remix once the launch page has gone (v36 acted under it), its page drawn. */
+    private const val REMIX = "studio;pasvu=launch_page@5000;tap=tab_Sons;tap=sons_Remix;vu=remix_start@8000"
+
+    /** The same, grey (not red) on a phone without a separated song. */
+    private const val CHANSON = "$REMIX;grissans=^remix_project$~il faut une chanson séparée en Remix"
+
     /** The cut screen of the project's song, from the studio. */
-    private const val DECOUPE = "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_cut_thumb;vu=cut_screen@10000"
+    private const val DECOUPE = "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000"
 
     /** The same, cut in phrases (the tools then act on pieces). */
     private const val PHRASES = "$DECOUPE;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000"
@@ -29,7 +35,7 @@ object ScenariosRemix {
     val LISTE: List<Scenario> = listOf(
         scen("ouvrir", "Sons, Remix, « Découper » sur ta chanson, les coupes en « Phrases », puis ✕",
             "Le Remix s'ouvre sur ta chanson ; « Découper » montre la forme d'onde ; en « Phrases », la chanson se range en bouts, avec « Couper ici », « Début », « Fin », « Enlever », « Boucle » ; ✕ ramène au Remix.", 25,
-            "studio;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;vu=cut_here;vu=cut_loop;vu=cut_remove;tap=cut_close;vu=remix_project"),
+            "$CHANSON;vu=remix_project@8000;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;vu=cut_here;vu=cut_loop;vu=cut_remove;tap=cut_close;vu=remix_project"),
         scen("couper_ici", "Découper en « Phrases », écoute le premier bout, puis « Couper ici »",
             "Un bout de plus apparaît (le compte « Tes bouts » monte de 1), coupé pile là où la lecture était.", 30,
             "$PHRASES;memo=cut_count;tap=cut_piece_play_0;pause=1000;tap=cut_here;change=cut_count"),
@@ -50,7 +56,7 @@ object ScenariosRemix {
             "$DECOUPE;tap=cut_auto;tap=cut_auto_3;pause=1500;grissi=cut_message~pas de tempo connu pour couper en mesures;vu=scroll_hint@15000;texte=scroll_hint_words~\\d+ autres?;tap=scroll_hint;vuexp=^cut_piece_[1-9]"),
         scen("panneau", "Sons, Remix, le panneau du morceau, « Écouter », puis « Découper »",
             "Le panneau du morceau s'ouvre ; « Écouter » joue la partie choisie ; « Découper » ouvre la découpe sur ce passage.", 30,
-            "studio;tap=tab_Sons;tap=sons_Remix;tap=remix_open_board;vu=board@8000;tap=board_play;sonne;tap=board_cut;vu=cut_screen@10000"),
+            "$CHANSON;tap=remix_open_board;vu=board@8000;tap=board_play;sonne;tap=board_cut;vu=cut_screen@10000"),
         scen("un_bout_pad", "Découper en « Un bout », « Sur un pad », puis ✕",
             "Le bout part sur un pad live (un message le dit) ; ✕ ramène au Remix.", 30,
             "$DECOUPE;tap=cut_auto;tap=cut_auto_0;tap=cut_to_pads;tapsi=cut_pads_again_yes;vu=cut_message@8000;tap=cut_close"),
@@ -71,6 +77,6 @@ object ScenariosRemix {
             "studio;tap=tab_Structure;tap=my_pieces;vu=my_pieces_sheet@5000;tapsi=workshop_filter_drums;tap=workshop_back;pasvu=my_pieces_sheet"),
         scen("sauver_rouvrir", "Sons, Remix, retour à l'accueil, « Continuer », puis Sons, Remix",
             "Rien n'est perdu : ta chanson découpée, tes bouts, leurs couleurs et tes pads sont tous là, comme avant.", 40,
-            "studio;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;vu=remix_cut_thumb;egalprojet"),
+            "$CHANSON;vu=remix_project@8000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;vu=remix_cut_thumb;egalprojet"),
     )
 }

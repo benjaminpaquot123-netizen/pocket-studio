@@ -1,7 +1,5 @@
 package com.pocketstudio.model.tuto
 
-import com.pocketstudio.model.allScenes
-import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import org.junit.Assert.assertTrue
@@ -25,23 +23,18 @@ class Tour6Tuto4AcidTechnoTest {
     private fun report(what: String, bad: List<String>) = assertTrue("${bad.size} $what:\n" + bad.joinToString("\n"), bad.isEmpty())
 
     /**
-     * As the techno's (screen 222): the 303's « Par partie » curve is drawn on the Drop's loop (its drum loop, one bar),
-     * so it opens and closes the filter each bar; « jusqu'au milieu du Drop » promised a curve as long as the Drop.
+     * As the techno's (screen 222) the 303's curve was a « Par partie » one on the Drop's loop (one bar).
+     * BenStudio Test v36 (CMA-47) replaces that test (theFilterCurveIsSaidAsLongAsTheDropsLoop): the step now says
+     * « Morceau » and a curve over the Drop's bars, the mode its song-wide wave is drawn in (no loop, no bar count).
      */
     @Test
-    fun theFilterCurveIsSaidAsLongAsTheDropsLoop() {
+    fun theFilterCurveIsSaidInSongModeOverTheDrop() {
         val bad = ArrayList<String>()
-        val target = TutoTarget.of("acid_techno")!!
-        var p = target.blank()
-        for (s in steps.takeWhile { it.id != "filter" }.filter { s -> listOf("lane:", "notes:", "label:", "part:").any { s.check.startsWith(it) } }) {
-            if (!TutoChecks.done(s, p, target)) p = TutoChecks.show(s, p, target) ?: error("${s.id}: no Montre-moi")
-        }
-        val drop = p.switchScene(p.allScenes.indexOfFirst { it.label == "Drop" })
-        val bars = drop.drums.steps / drop.stepsPerBar
-        val filter = step("filter").text
-        if ("milieu du Drop" in filter) bad += "fr filter: « milieu du Drop » while the curve « Par partie » is the Drop's loop: $filter"
-        if (!Regex("boucle du Drop \\($bars mesures?\\)").containsMatchIn(filter)) bad += "fr filter: not « boucle du Drop ($bars mesure) »: $filter"
-        for (l in langs) tr(l, filter).let { t -> if (!Regex("(?<!\\d)$bars(?!\\d)").containsMatchIn(t)) bad += "${l.code} filter: no $bars: $t" }
+        val filter = step("filter")
+        if (filter.check != "automation:wave") bad += "fr filter: checks ${filter.check}, not a song-wide wave"
+        val text = filter.text
+        if ("« Morceau »" !in text || "Par partie" in text || "boucle du Drop" in text) bad += "fr filter: not « Morceau » over the Drop: $text"
+        for (l in langs) tr(l, text).let { t -> if (t.startsWith("(no ") || Regex("\\(1 ").containsMatchIn(t)) bad += "${l.code} filter: $t" }
         report("curves said otherwise than drawn", bad)
     }
 

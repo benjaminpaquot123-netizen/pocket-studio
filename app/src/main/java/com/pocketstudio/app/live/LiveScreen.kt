@@ -1593,10 +1593,11 @@ private fun LivePadCell(
             )
             .testTag(tag)
             .semantics {
-                // TalkBack: the track, the row, and what the pad does now.
+                // TalkBack: the track, the row, and what the pad does now. BenStudio Test v36 (CMA-103): as the pad's
+                // light, an empty cell its track is on plays nothing: « joue » / « en attente » only with something in it.
                 val state = when {
-                    playing -> tr("joue")
-                    pending -> tr("en attente")
+                    playing && hasContent -> tr("joue")
+                    pending && hasContent -> tr("en attente")
                     hasContent -> tr("prêt")
                     else -> tr("vide")
                 }

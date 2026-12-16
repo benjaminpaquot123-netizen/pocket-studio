@@ -66,7 +66,8 @@ class ScenariosRemixTest {
             assertTrue("${s.id}: ses gestes", s.label.isNotBlank())
             assertTrue("${s.id}: sa réponse attendue", s.oracle.isNotBlank())
             val n = ops(s).count { it.substringBefore('=') in gestures }
-            assertTrue("${s.id}: $n gestes", n in 3..8)
+            // The « Remix MP3 » series first goes to its mode and back home to reopen: its own bounds (ScenariosRemixMp3Test).
+            assertTrue("${s.id}: $n gestes", n in (if (s in ScenariosRemixMp3.LISTE) 3..16 else 3..8))
             for (op in ops(s)) assertTrue("${s.id}: $op", op.substringBefore('=') in ScenariosTour10.OPS)
         }
     }

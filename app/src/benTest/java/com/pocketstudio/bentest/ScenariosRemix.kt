@@ -32,7 +32,8 @@ object ScenariosRemix {
         PREFIXE + recette, "REMIX-" + code.uppercase(),
     )
 
-    val LISTE: List<Scenario> = listOf(
+    /** The rework's own series; the « Remix MP3 » one ([ScenariosRemixMp3]) follows it under the same button. */
+    val REFONTE: List<Scenario> = listOf(
         scen("ouvrir", "Sons, Remix, « Découper » sur ta chanson, les coupes en « Phrases », puis ✕",
             "Le Remix s'ouvre sur ta chanson ; « Découper » montre la forme d'onde ; en « Phrases », la chanson se range en bouts, avec « Couper ici », « Début », « Fin », « Enlever », « Boucle » ; ✕ ramène au Remix.", 25,
             "$CHANSON;vu=remix_project@8000;tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;vu=cut_here;vu=cut_loop;vu=cut_remove;tap=cut_close;vu=remix_project"),
@@ -79,4 +80,6 @@ object ScenariosRemix {
             "Rien n'est perdu : ta chanson découpée, tes bouts, leurs couleurs et tes pads sont tous là, comme avant.", 40,
             "$CHANSON;vu=remix_project@8000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;vu=remix_cut_thumb;egalprojet"),
     )
+
+    val LISTE: List<Scenario> = REFONTE + ScenariosRemixMp3.LISTE
 }

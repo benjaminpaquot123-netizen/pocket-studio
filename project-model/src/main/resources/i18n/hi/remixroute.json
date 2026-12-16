@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "“%1$s” लाइव पैड %2$d पर है।",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "“%1$s” एक नए ऑडियो ट्रैक पर है, बार %2$d से।",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "“%1$s” ने पैड %3$d पर “%2$s” की जगह ली (वापस वाला तीर उसे लौटा देता है)।",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” एक नया इंस्ट्रूमेंट ट्रैक है: इसे कीबोर्ड पर बजाओ।"
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” एक नया इंस्ट्रूमेंट ट्रैक है: इसे कीबोर्ड पर बजाओ।",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "“%1$s” एक नए ऑडियो ट्रैक पर है, बार %2$d से, “%3$s” की शुरुआत में।",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "“%1$s” एक नए ऑडियो ट्रैक पर है, बार %2$d से, “%3$s” के बीच में।"
 }

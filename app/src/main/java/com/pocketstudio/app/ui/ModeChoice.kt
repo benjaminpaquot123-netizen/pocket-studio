@@ -389,6 +389,9 @@ internal fun modeChipMax(simple: Boolean) = if (simple) 72.dp else 56.dp
  */
 @Composable
 fun ModeSwitchDialog(simple: Boolean, choose: (Boolean) -> Unit, close: () -> Unit) {
+    // Rapport v34, MODE-1215 D1: Retour sent to the studio (the robot, predictive back) closes this window first,
+    // never the studio under it (registered last, so it comes before the studio's own Retour).
+    androidx.activity.compose.BackHandler { close() }
     ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(color = Neon.Background, shape = RoundedCornerShape(20.dp), modifier = Modifier.padding(16.dp).widthIn(max = 560.dp)) {
             // Tour 10, MISC-05: « Fermer » stays under the cards, outside what scrolls (big text pushed it out of sight).

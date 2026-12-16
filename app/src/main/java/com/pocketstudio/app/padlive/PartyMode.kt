@@ -237,7 +237,7 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
     val state = ui.states.getOrElse(pad) { 0 }
     val haptics = LocalHapticFeedback.current
     val light = rememberPadLight()
-    val color = clip?.let { livePadColor(it.name, pad % PadLive.PAGE_SIZE) } ?: Neon.Surface
+    val color = clip?.let { livePadColor(it, pad % PadLive.PAGE_SIZE) } ?: Neon.Surface
     val shape = RoundedCornerShape(20.dp)
     val touchNow by rememberUpdatedState(touch)
     val has = clip != null

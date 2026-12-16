@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "“%1$s”은(는) 라이브 패드 %2$d에 있어요.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "“%1$s”은(는) 새 오디오 트랙의 %2$d마디부터 있어요.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "“%1$s”이(가) 패드 %3$d의 “%2$s”을(를) 대신해요 (되돌리기 화살표로 복구돼요).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s”은(는) 새 악기 트랙이에요. 건반으로 연주하세요."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s”은(는) 새 악기 트랙이에요. 건반으로 연주하세요.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "“%1$s”은(는) 새 오디오 트랙의 %2$d마디, “%3$s”의 시작에 있어요.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "“%1$s”은(는) 새 오디오 트랙의 %2$d마디, “%3$s” 중간에 있어요."
 }

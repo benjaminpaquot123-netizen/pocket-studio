@@ -32,3 +32,4 @@ com.pocketstudio.app.tuto.Tour8TutoGesturesDoItTest
 com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest
 com.pocketstudio.app.synth.S17TutoRollBringsDottedTest
 com.pocketstudio.app.audit.AccessibilityScanTest
+*.AideRestes1RecetteHindiTest

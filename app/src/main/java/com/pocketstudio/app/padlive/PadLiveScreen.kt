@@ -695,7 +695,7 @@ private fun PadLivePad(
     val haptics = LocalHapticFeedback.current
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val light = rememberPadLight()
-    val color = if (clip != null) padColor ?: livePadColor(clip.name, pad % PadLive.PAGE_SIZE) else Neon.Surface
+    val color = if (clip != null) padColor ?: livePadColor(clip, pad % PadLive.PAGE_SIZE) else Neon.Surface
     val shape = RoundedCornerShape(14.dp)
     val touchNow by rememberUpdatedState(touch)
     val emptyNow by rememberUpdatedState(empty)

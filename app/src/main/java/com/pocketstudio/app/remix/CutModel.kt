@@ -27,7 +27,8 @@ import kotlin.math.sqrt
 /**
  * The cut screen's state for song [setId] ([frames] long at [BOARD_RATE], [bpm] 0: tempo unknown,
  * first beat [firstBeatSeconds]), starting from the cuts [saved]; every change is handed to
- * [onChange] (the project keeps it) and can be undone. It opens in cut mode [mode]: « Un bout »
+ * [onChange] (the project keeps it) and can be undone. With a [shelf], the workshop keeps the pieces of the song
+ * ([title]) outside the project, each with its identity, name and colour. It opens in cut mode [mode]: « Un bout »
  * (Benjamin, 2026-11-04: « propre et sans fioriture », two bars only) unless told otherwise.
  */
 @Stable
@@ -39,14 +40,77 @@ class CutModel(
     saved: SongCuts,
     private val onChange: (SongCuts) -> Unit = {},
     mode: AutoCut = AutoCut.Selection,
+    private val shelf: CutShelfStore? = null,
+    private val title: String = "",
 ) {
     /** One beat in frames (0: no tempo, no magnet, no bars). */
     val beat: Double = Cuts.beatFrames(bpm, BOARD_RATE)
     val firstBeat: Long = Math.round(firstBeatSeconds.coerceAtLeast(0.0) * BOARD_RATE)
     val hasGrid: Boolean get() = beat > 0.0
 
-    var cuts by mutableStateOf(saved.sanitized(setId, frames))
+    var cuts by mutableStateOf(opened(saved))
         private set
+
+    /**
+     * The cuts the screen opens on. With the workshop's [shelf], the shelf is the truth about this song's pieces: what
+     * it knows wins over what the project carries (a new project finds the pieces again, « Annuler » in the song never
+     * empties the workshop); what the project has that the shelf does not comes in, once only. Opening saves nothing.
+     */
+    private fun opened(saved: SongCuts): SongCuts {
+        val mine = saved.sanitized(setId, frames)
+        val shelf = shelf ?: return mine
+        val known = shelf.cutsOf(setId)?.sanitized(setId, frames)
+        shelf.adopt(mine, title, frames)
+        // Remix audit 1215, W12: a song thrown away in the workshop opens empty, its project's old cuts kept out.
+        return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: if (shelf.gone(setId)) SongCuts(setId, emptyList()) else mine
+    }
+
+    /** A gesture of the user's has changed the cuts: until then, the workshop is told nothing (opening keeps nothing). */
+    private var touched = false
+
+    /**
+     * Every change goes to the shelf first, which gives each piece its identity, name and colour; the project then
+     * keeps the cuts with them. The ticks stay ours: the shelf only knows the ones made on purpose. A change the
+     * screen makes by itself ([shelve] false: the first auto cuts, « Un bout » placed) reaches the shelf only with
+     * the user's first gesture.
+     */
+    private fun save(shelve: Boolean = true) {
+        if (shelve) touched = true
+        if (touched) shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
+            cuts = cuts.copy(stems = cuts.stems.map { sc ->
+                val st = stamped.of(sc.stem)
+                if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span)
+            })
+        }
+        onChange(toSave(cuts))
+    }
+
+    /** Remix code 1215, R1: « Un bout » sent and not arrived yet: what was sent, and its piece in the workshop. */
+    private var waiting: Pair<StemSelection, String>? = null
+
+    /**
+     * The cut screen sent [those] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
+     * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is.
+     */
+    fun sent(those: List<StemSelection>) {
+        save()
+        waiting = those.singleOrNull()?.takeIf { single }?.let { sel -> span?.id?.takeIf { it.isNotEmpty() }?.let { sel to it } }
+    }
+
+    /**
+     * [sel] arrived where it was sent ([StemBoardState.arrived]): « Un bout » sent stays in the workshop as it is, and
+     * the two bars now make another piece as soon as they move. Nothing to undo: the piece sent is kept whatever the
+     * cut screen does next.
+     */
+    fun arrived(sel: StemSelection) {
+        val (want, id) = waiting ?: return
+        if (sel != want) return
+        waiting = null
+        val shelf = shelf ?: return
+        shelf.free(setId, id)
+        val now = span ?: return
+        if (now.id == id) cuts = cuts.with(stemCuts().copy(span = now.unknown()))
+    }
 
     /** The stem shown (0 drums, 1 bass, 2 other, 3 voice): the voice first, it is what is cut most. */
     var stem by mutableIntStateOf(VOCALS_STEM)
@@ -131,7 +195,7 @@ class CutModel(
         if (after == before && cuts.of(stem) != null) return false
         pushUndo()
         cuts = cuts.with(after)
-        if (save) onChange(toSave(cuts))
+        if (save) save()
         return true
     }
 
@@ -196,7 +260,7 @@ class CutModel(
         val auto = if (found.isEmpty()) s.auto else mode.name
         val span = s.span ?: Cuts.firstSpan(found, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid)
         cuts = cuts.with(s.copy(pieces = pieces, chosen = keepChoice(s, pieces), auto = auto, span = span))
-        onChange(toSave(cuts))
+        save(shelve = false)
     }
 
     /** « Un bout » placed when a stem cut before has none (a project of before): on its first piece, else two bars from [shownFrom]. */
@@ -206,7 +270,7 @@ class CutModel(
         val first = s.pieces.takeIf { it != Cuts.whole(frames) }.orEmpty().map { it.start until it.end }
         val placed = Cuts.firstSpan(first, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid) ?: return
         cuts = cuts.with(s.copy(span = placed))
-        onChange(toSave(cuts))
+        save(shelve = false)
     }
 
     /** « Un bout » first placed: on the magnet's beats, so that its length reads in beats or bars. */
@@ -266,7 +330,7 @@ class CutModel(
     private fun setChosen(now: List<Int>) {
         // Ticking is no cut to undo: kept without an undo step.
         cuts = cuts.with(stemCuts().copy(chosen = now))
-        onChange(toSave(cuts))
+        save()
     }
 
     /**
@@ -298,7 +362,7 @@ class CutModel(
         ticked.removeAll { it.first == stem }
         if (chosen.size != all.size) pieces.forEach { ticked.add(Triple(stem, it.start, it.end)) }
         cuts = cuts.with(stemCuts().copy(chosen = if (chosen.size == all.size) emptyList() else all))
-        onChange(toSave(cuts))
+        save()
     }
 
     // --- A cut moved by a finger: one undo step for the whole move, saved when it lifts ---------
@@ -399,7 +463,7 @@ class CutModel(
         spanFrom = null
         movingFrom = null
         movedTo = null
-        if (moved) onChange(toSave(cuts))
+        if (moved) save()
         moved = false
         return edge
     }
@@ -408,7 +472,7 @@ class CutModel(
         val before = history.removeLastOrNull() ?: return
         undoCount = history.size
         cuts = before
-        onChange(toSave(cuts))
+        save()
     }
 
     // --- What the actions take ---------------------------------------------------------------

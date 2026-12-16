@@ -111,6 +111,7 @@ class CountWordsTest {
         "%1\$d bouts gardés dans Ma bibliothèque, dans le dossier %2\$s." to "said for 2 or more (1 has its own text)",
         "%d bouts gardés dans Ma bibliothèque." to "said for 2 or more (1 has its own text)",
         "%1\$d bouts sur la nouvelle piste audio « %2\$s », à leur place dans la chanson." to "said for 2 pieces or more (one goes alone)",
+        "%1\$d bouts sur la nouvelle piste audio « %2\$s », à leur place dans la chanson : le premier à la mesure %3\$d, dans « %4\$s »." to "said for 2 pieces or more (one goes alone)",
         "Copier ces %d notes" to "said for 2 or more (1 has its own text)",
         "Supprimer ces %d notes" to "said for 2 or more (1 has its own text)",
         "Partager les %d fichiers" to "said for 2 or more (1 has its own text)",

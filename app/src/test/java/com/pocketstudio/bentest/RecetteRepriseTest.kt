@@ -106,12 +106,12 @@ class RecetteRepriseTest {
 
     /**
      * D5 (v26 since 2026-12-09): v26 installs over v25; the changelog is five lines at most, French, with a real Kaamelott line not used before.
-     * Replaces V19BenTestTest.versionAndChangelog (« BenStudio Test v22 »).
+     * Replaces V19BenTestTest.versionAndChangelog (« BenStudio Test v22 »); the title is v35 since lot MENU-TEST-1215.
      */
     @Test
     fun versionAndChangelog() {
-        // Robot R1 (D26): the title reads the build's versionName, no number typed by hand (VersionUniqueTest).
-        assertEquals("BenStudio Test ${com.pocketstudio.app.BuildConfig.VERSION_NAME}", BenTestVersion.TITRE)
+        // Lot MENU-TEST-1215 (M4) replaces « the title reads the build's versionName » (VersionUniqueTest): v35.
+        assertEquals("BenStudio Test v35", BenTestVersion.TITRE)
         val gradle = File(app, "build.gradle.kts").readText()
         val code = Regex("if \\(benTest && envVersionCode == null\\) versionCode = (\\d+)").find(gradle)!!.groupValues[1].toInt()
         assertTrue("the benTest version code goes up from v22", code >= 22)

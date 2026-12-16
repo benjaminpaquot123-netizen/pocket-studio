@@ -24,10 +24,12 @@
   "Pince pour zoomer": "Zum Zoomen auseinanderziehen",
   "Plus de pad libre pour le dernier bout.": "Kein freies Pad mehr für das letzte Stück.",
   "Plus de pad libre pour les %d derniers bouts.": "Keine freien Pads mehr für die letzten %d Stücke.",
-  "Sur une piste": "Auf eine Spur",
+  "Dans le morceau": "In den Song",
   "Tes bouts · %d": "Deine Stücke · %d",
   "Tout choisir": "Alle wählen",
   "sur le temps": "auf dem Schlag",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" gehört seinen Urhebern: nutze diesen Remix nur privat.",
-  "À la mesure": "Takt"
+  "À la mesure": "Takt",
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d Stücke auf der neuen Audiospur \"%2$s\", an ihrer Stelle im Song: das erste ab Takt %3$d, mitten in \"%4$s\".",
+  "Sur un pad": "Auf ein Pad"
 }

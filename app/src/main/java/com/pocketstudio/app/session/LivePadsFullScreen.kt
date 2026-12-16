@@ -140,7 +140,7 @@ fun LivePadsFullScreen(
     playing: Boolean,
     /** Transport steps since play (-1: stopped), read only by the pads' clock. */
     clockOf: () -> Int,
-    colorOf: (Int, LiveClip) -> Color = { i, clip -> livePadColor(clip.name, i) },
+    colorOf: (Int, LiveClip) -> Color = { i, clip -> livePadColor(clip, i) },
     togglePlay: (() -> Unit)? = null,
     effects: @Composable (Modifier) -> Unit,
     /** ● in the bar: the Live take, the pads recorded with it (null: none). */
@@ -904,6 +904,10 @@ private fun familyOf(name: String): String? {
  * A live pad's colour: its track's when it bears a track's name ([tracks], the Live page's columns),
  * else its family's (« Basse », « Nappe »...), else one of the tracks' colours by its place.
  */
+/** Remix audit 1215, X7: pad [clip]'s colour, the workshop piece's one when it came from the shelf, else by its name. */
+fun livePadColor(clip: LiveClip, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color =
+    if (clip.color > 0) com.pocketstudio.app.remix.pieceColor(clip.color) else livePadColor(clip.name, index, tracks)
+
 fun livePadColor(name: String, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color {
     val shown = DefaultNames.shownSample(name).trim()
     tracks.firstOrNull { it.first.equals(shown, ignoreCase = true) }?.let { return it.second }

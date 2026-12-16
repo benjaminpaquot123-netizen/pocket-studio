@@ -5,5 +5,13 @@
   "Chargement des courbes…": "파형 불러오는 중…",
   "Fondu": "페이드",
   "Découper la voix en phrases": "보컬을 프레이즈로 자르기",
-  "Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler.": "곡선 위에서 손가락을 왼쪽에서 오른쪽으로 밀어 구간을 고르세요. 두 손가락으로 확대, 길게 누른 뒤 밀면 스크롤돼요."
+  "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "곡선을 밀어 선택하세요. 두 손가락: 확대.",
+  "Voir": "보기",
+  "Il sert à 1 endroit": "1곳에서 사용 중",
+  "Il sert à %d endroits": "%d곳에서 사용 중",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s은(는) 이전 것을 유지합니다: 작업실에서 다시 놓으세요.",
+  "Mettre à jour aussi": "함께 업데이트",
+  "%s : mise à jour des pads…": "%s: 패드 업데이트 중…",
+  "Mis à jour : pad live %d.": "라이브 패드 %d 업데이트됨.",
+  "Les pads live %s sont à jour.": "라이브 패드 %s 업데이트됨."
 }

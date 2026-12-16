@@ -93,7 +93,7 @@ class CutSpanJourneyTest {
             live += pad to pcm
             p = p.copy(live = p.live.with(pad, com.pocketstudio.model.LiveClip("$name.wav", name, 4)))
         }
-        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String): MySound =
+        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String, start: Long, end: Long): MySound =
             MySound("id", name, kind, "id.wav", pcm.seconds)
         override suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double) = Unit
         override fun songStepNow() = -1
@@ -155,7 +155,7 @@ class CutSpanJourneyTest {
         compose.onNodeWithTag("cut_auto").assertTextEquals("Un bout", includeEditableText = false)
         compose.onAllNodesWithTag("cut_piece_0").assertCountEquals(0)
         compose.onAllNodesWithTag("cut_here").assertCountEquals(0)
-        compose.onNodeWithTag("cut_chosen").assertTextEquals("Place Début et Fin, puis mets ce bout sur un pad ou une piste.")
+        compose.onNodeWithTag("cut_chosen").assertTextEquals("Place Début et Fin, puis mets ce bout sur un pad ou dans le morceau.")
         compose.onNodeWithTag("cut_to_pads").assertIsEnabled()
         compose.onNodeWithContentDescription("Début du bout").assertExists()
         compose.onNodeWithContentDescription("Fin du bout").assertExists()

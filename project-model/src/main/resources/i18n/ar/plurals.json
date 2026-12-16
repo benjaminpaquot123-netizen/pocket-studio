@@ -181,5 +181,20 @@
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|many": "هذا الجزء يُعزف %d مرة في الأغنية: الاسم الجديد يتغيّر في كل مكان.",
   "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|two": "+ رمادي: يتكرر الجزء مرتين على الأكثر. للمزيد، أضِفه مرة أخرى.",
   "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|few": "+ رمادي: يتكرر الجزء %d مرات على الأكثر. للمزيد، أضِفه مرة أخرى.",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "+ رمادي: يتكرر الجزء %d مرة على الأكثر. للمزيد، أضِفه مرة أخرى."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "+ رمادي: يتكرر الجزء %d مرة على الأكثر. للمزيد، أضِفه مرة أخرى.",
+  "%d bouts|two": "قطعتان",
+  "%d bouts|few": "%d قطع",
+  "%d bouts|many": "%d قطعة",
+  "%d chansons|two": "أغنيتان",
+  "%d chansons|few": "%d أغانٍ",
+  "%d chansons|many": "%d أغنية",
+  "L'atelier · %d bouts ›|two": "الورشة · قطعتان ›",
+  "L'atelier · %d bouts ›|few": "الورشة · %d قطع ›",
+  "L'atelier · %d bouts ›|many": "الورشة · %d قطعة ›",
+  "Il sert à %d endroits|two": "مستخدم في مكانين",
+  "Il sert à %d endroits|few": "مستخدم في %d أماكن",
+  "Il sert à %d endroits|many": "مستخدم في %d مكانًا",
+  "%d bouts rangés dans l'atelier|two": "حُفظت قطعتان في الورشة",
+  "%d bouts rangés dans l'atelier|few": "حُفظت %d قطع في الورشة",
+  "%d bouts rangés dans l'atelier|many": "حُفظت %d قطعة في الورشة"
 }

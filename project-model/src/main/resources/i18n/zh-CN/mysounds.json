@@ -12,6 +12,7 @@
   "Supprimer ce son ?": "删除这个声音？",
   "a déjà une chanson : elle sera remplacée": "已有一首歌：将被替换",
   "bibliothèque indisponible": "音色库不可用",
+  "de %s": "来自 %s",
   "« %1$s » est dans ta bibliothèque (%2$s) : tu le retrouves dans « Changer le son », pour tous tes projets.": "“%1$s”已在你的音色库（%2$s）：在“更换音色”里就能找到，所有项目都能用。",
   "« %s » quitte ta bibliothèque. Les projets qui l'utilisent gardent leur copie.": "“%s”将离开你的音色库。用到它的项目会保留各自的副本。",
   "À moi": "我的"

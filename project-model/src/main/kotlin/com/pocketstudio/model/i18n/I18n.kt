@@ -210,6 +210,8 @@ object I18n {
         // Lot F52: the Remix parts' state for TalkBack, the model's download that names the song.
         "f52",
         "coquille6",
+        // Lot « atelier rangement » (2026-12-15): the workshop's shelf, a piece cut by phrases is called a phrase.
+        "atelier",
     )
 
     @Volatile

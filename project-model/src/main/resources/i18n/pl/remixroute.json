@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "„%1$s” jest na padzie live %2$d.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "„%1$s” jest na nowej ścieżce audio, od taktu %2$d.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "„%1$s” zastępuje „%2$s” na padzie %3$d (strzałka cofania go przywraca).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "„%s” to nowa ścieżka instrumentu: zagraj ją na klawiaturze."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "„%s” to nowa ścieżka instrumentu: zagraj ją na klawiaturze.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "„%1$s” jest na nowej ścieżce audio, od taktu %2$d, na początku „%3$s”.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "„%1$s” jest na nowej ścieżce audio, od taktu %2$d, w środku „%3$s”."
 }

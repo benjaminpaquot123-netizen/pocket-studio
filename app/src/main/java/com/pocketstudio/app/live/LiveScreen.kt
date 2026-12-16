@@ -169,7 +169,7 @@ fun liveColumnsOf(p: Project): List<LiveColumn> = p.liveColumns.mapNotNull { key
             LiveColumn(key, DefaultNames.shown(it.name), trackColor(it.color), InstrumentTrack.mixerChannel(it.id))
         }
         else -> p.audioTracks.firstOrNull { SongPart.audio(it.id) == key }?.let {
-            LiveColumn(key, DefaultNames.shown(it.name), trackColor(it.color), AudioTrack.mixerChannel(it.id))
+            LiveColumn(key, DefaultNames.shown(it.name), com.pocketstudio.app.audiotracks.audioTrackColor(it), AudioTrack.mixerChannel(it.id))
         }
     }
 }
@@ -1256,6 +1256,13 @@ private fun LiveGrid(
 /** What every cell's drawing shares: the clock, where the wave leaves from, the cells' size and gap (dp). */
 internal class CellLook(val clock: GridClock, val w: Float, val h: Float, val gap: Float)
 
+/**
+ * Remix audit 1215, X7: the colour of column [key]'s cell in brick [scene]: a remix passage taken from
+ * a workshop piece wears the piece's colour; any other cell, the column's [base].
+ */
+fun liveCellColor(p: Project, key: String, scene: Int, base: androidx.compose.ui.graphics.Color): androidx.compose.ui.graphics.Color =
+    p.remix.cell(scene)?.color?.takeIf { key == SongPart.REMIX && it > 0 }?.let { com.pocketstudio.app.remix.pieceColor(it) } ?: base
+
 /** One pad of the grid: track [c] (column [col]) in scene [scene], as the engine plays it. */
 @Composable
 private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, width: Dp, height: Dp, blink: State<Float>, look: CellLook, actions: LiveActions, marks: GridMarks, hint: Boolean, ledger: PressLedger) {
@@ -1281,8 +1288,10 @@ private fun GridCell(ui: LiveScreenUi, c: LiveColumn, col: Int, scene: Int, widt
     val plain = hasContent && !marks.picking && mark == CellMark.None
     val tap = marks.tap
     val clock = look.clock
+    // Remix audit 1215, X7: a passage cut from a workshop piece shows the piece's colour.
+    val shown = liveCellColor(p, c.key, scene, c.color).let { if (it == c.color) c else c.copy(color = it) }
     LivePadCell(
-        c, rowName(p, scene), width, height, hasContent, playing, pending = ui.playing && state?.pending == scene,
+        shown, rowName(p, scene), width, height, hasContent, playing, pending = ui.playing && state?.pending == scene,
         // The loop's progress, smooth between the clock's polls while the animations run.
         position = {
             val s = clock.steps

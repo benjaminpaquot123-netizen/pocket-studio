@@ -158,7 +158,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
      * remix cell: brought to whole bars (silence after a short one, the end of a long one cut), with
      * short fades so its loop never clicks; one undo step. Also the « Découper la chanson » route.
      */
-    suspend fun place(scene: Int, pcm: Pcm, name: String, bpm: Double, stem: Int, fromSeconds: Double, say: Boolean = true) {
+    suspend fun place(scene: Int, pcm: Pcm, name: String, bpm: Double, stem: Int, fromSeconds: Double, say: Boolean = true, color: Int = 0) {
         val p = vm.project.value
         // An unknown tempo: as many whole bars at the project's tempo (it then keeps its speed).
         val tempo = bpm.takeIf { it > 0.0 } ?: p.tempoBpm
@@ -168,7 +168,8 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         val (sample, prepared) = withContext(Dispatchers.IO) { vm.padSamples.add(loop, name) }
         vm.padSamples.register(prepared)
         vm.session.edit { q ->
-            val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds)
+            // Remix audit 1215, X7: the workshop piece's colour, kept by the cell.
+            val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds, color = color)
             withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell))
         }
         push(vm.project.value)

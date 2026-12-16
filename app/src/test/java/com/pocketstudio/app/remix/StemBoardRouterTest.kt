@@ -311,7 +311,8 @@ class StemBoardRouterTest {
         val r = router(host)
         r.send(sel(), StemDestination.Track(atStep = 64))
         assertEquals(listOf("Voix 1", 64, 100.0), host.audio.last().drop(1))
-        assertEquals("« Voix 1 » est sur une nouvelle piste audio, à la mesure 5.", r.state.value.message)
+        // Remix audit 1215, P8 (was « …, à la mesure N. »): the bar, then the part of the song it falls in.
+        assertEquals("« Voix 1 » est sur une nouvelle piste audio, à la mesure 5, au début de « B ».", r.state.value.message)
         // The transport plays: where it is.
         host.step = 40
         r.send(sel(), StemDestination.Track())

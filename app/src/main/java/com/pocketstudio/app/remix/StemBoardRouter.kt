@@ -124,7 +124,7 @@ interface StemBoardHost {
 
     /**
      * Remix code 1215, R2: the step [takeBack] would take back, as an identity, compared by reference (null: this host
-     * keeps no steps, and [takeBack] is trusted as it is).
+     * keeps no steps, a stand-in, and [takeBack] is trusted as it is; the project's host always has one after a put).
      */
     fun lastStep(): Any? = null
 }

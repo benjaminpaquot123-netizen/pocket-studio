@@ -312,10 +312,36 @@ class BenchSelfTest : HumanTester("selftest") {
         }
     }
 
+    /**
+     * CI run 49787673532 (shard 9/9): [lineAt] read the tag's middle (⋮ at 462,1062), then the screen's lines (⋮ drawn at
+     * 438,1062): two reads of a thumb bar still being laid out right after « amenée », so no line matched. The two reads
+     * must be of the same screen: [lineAt] reads again, frame by frame, until they agree (the assertion stays: a line
+     * exactly at the middle, ± 2 px), and if they never do it says what each read saw.
+     */
+    @Test
+    fun lineAtReadsTheMiddleAndTheLinesOfTheSameScreen() {
+        val reads = ArrayDeque(listOf(
+            (462f to 1062f) to listOf("texte « 120 Tempo » @ 343,1062", "icône ⋮ « Plus » @ 438,1062"),
+            (438f to 1062f) to listOf("texte « 120 Tempo » @ 343,1062", "icône ⋮ « Plus » @ 438,1062"),
+        ))
+        var frames = 0
+        val line = lineAgreeing("thumb_more", { reads.removeFirst() }, { frames++ })
+        assertEquals("icône ⋮ « Plus » @ 438,1062", line)
+        assertEquals("one frame let pass between the two reads", 1, frames)
+        // Never agreeing: the message names the tag, both middles seen and the last screen, never a bare « no line ».
+        val e = runCatching { lineAgreeing("thumb_more", { (462f to 1062f) to listOf("icône ⋮ « Plus » @ 438,1062") }, {}) }.exceptionOrNull()
+        assertNotNull("a middle no line is drawn at fails", e)
+        val msg = e!!.message.orEmpty()
+        assertTrue("the message names the tag, the middles seen and the screen:\n$msg", "thumb_more" in msg && "462" in msg && "icône ⋮ « Plus » @ 438,1062" in msg)
+    }
+
     /** The screen's line drawn at the middle of the node tagged [tag] (± 2 px). */
-    private fun lineAt(tag: String): String {
-        val (x, y) = centerOf(tag) ?: error("no « $tag »\n" + screenLines().joinToString("\n"))
-        val lines = screenLines()
+    private fun lineAt(tag: String): String = lineAgreeing(tag, { centerOf(tag) to screenLines() }, {})
+
+    /** The line among [read]'s lines drawn at [read]'s middle of [tag] (± 2 px). */
+    private fun lineAgreeing(tag: String, read: () -> Pair<Pair<Float, Float>?, List<String>>, nextFrame: () -> Unit): String {
+        val (at, lines) = read()
+        val (x, y) = at ?: error("no « $tag »\n" + lines.joinToString("\n"))
         return lines.firstOrNull { l ->
             Regex("@ (\\d+),(\\d+)$").find(l)?.groupValues?.let { g -> kotlin.math.abs(g[1].toInt() - x) <= 2f && kotlin.math.abs(g[2].toInt() - y) <= 2f } == true
         } ?: error("no line at « $tag » ($x, $y)\n" + lines.joinToString("\n"))

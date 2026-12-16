@@ -94,6 +94,16 @@ class V36KitCardOnRhythmTest {
         idle(300)
         compose.mainClock.advanceTimeBy(500)
         compose.waitForIdle()
+        // The Rhythm chapter opens on its ready step, where the card waits (« sa carte te le propose plus loin »):
+        // no choice made there; « Suivant » leads to its first lesson step, where the card shows.
+        assertTrue("no choice made on the ready step (kit \"${progress().kit}\")", progress().kit.isEmpty())
+        if (progress().current == "ready") {
+            tap("tuto_next")
+            await("the first lesson step") { progress().current != "ready" }
+            idle(300)
+            compose.mainClock.advanceTimeBy(500)
+            compose.waitForIdle()
+        }
         assertTrue("the kit's card on the Rhythm chapter", has("tuto_kit"))
         assertTrue("its download button", has("tuto_kit_download"))
         assertTrue("its « Plus tard »", has("tuto_kit_later"))

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fast test of scripts/ci/shards.py « plan » (scan_classes). Seconds, offline.
     python3 -I scripts/ci/test_shards.py
-A test class whose @Test methods all come from a base class of the project (the four TutoJourney seats and 98
-others, 102 classes on 2026-12-16) holds no « Lorg/junit/Test; » in its own class file: the plan must still list it in expected.txt, so
+A test class whose @Test methods all come from a base class of the project (the four TutoJourney seats and 97
+others, 101 classes on 2026-12-16) holds no « Lorg/junit/Test; » in its own class file: the plan must still list it in expected.txt, so
 « Every class ran once » sees it run. Abstract classes and interfaces never run on their own."""
 import os
 import struct

@@ -269,7 +269,8 @@ def is_abstract_or_interface(data):
 
 def scan_classes(classes_dir):
     """Every top-level class of the folder -> True when one of its concrete class files holds a JUnit @Test, its own
-    or one inherited from a parent class of the same folder (a TutoJourney seat whose tests are all in its base)."""
+    or, for a top-level class file only, one inherited from a parent class of the same folder (a TutoJourney seat
+    whose tests are all in its base; a nested anonymous « object : SomeTest() » never runs, CI 1186)."""
     files_info = []   # (top-level name, own @Test, abstract, this name, super name)
     by_name = {}      # « com/x/Foo » -> (own @Test, super name)
     for root, _dirs, files in os.walk(classes_dir):
@@ -296,8 +297,11 @@ def scan_classes(classes_dir):
         return False
 
     found = {}
-    for name, own, abstract, _this, parent in files_info:
-        holds = not abstract and (own or inherits(parent))
+    for name, own, abstract, this, parent in files_info:
+        # Inherited tests count for top-level classes only: JUnit never runs a nested anonymous
+        # « object : SomeTest() » (CaptureMatrixTest$Companion$holderFor$1, CI 1186).
+        outermost = this is not None and "$" not in this
+        holds = not abstract and (own or (outermost and inherits(parent)))
         found[name] = found.get(name, False) or holds
     return found
 

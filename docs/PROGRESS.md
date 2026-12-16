@@ -1,5 +1,7 @@
 # Avancement
 
+- 2026-12-16 : paquet 34 entré (a262b713b) ; paquet 35 monté (repare-p34 + scen-remix-mp3-v37), pré-vol puis CI.
+- Prochaine étape exacte : entrée du paquet 35, puis BANC-COQUILLE3, BENTEST-TEXTE, TUTO-9-V37, CONTROLES-V37 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-16 : paquet 33 entré (d830862a6, CI 1204 verte) ; paquet 34 en CI (eq/paquet-34).
 - Prochaine étape exacte : entrée du paquet 34 si sa CI est verte, puis ouvrir SCEN-REMIX-MP3-V37 et TUTO-9-V37 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-16 : paquet 32 entré (a17314ab3, CI 1202 verte à la relance) ; paquet 33 en cours (banc-sonne-v36 + banc-pristine-v36), PLAN-V37 en cours.

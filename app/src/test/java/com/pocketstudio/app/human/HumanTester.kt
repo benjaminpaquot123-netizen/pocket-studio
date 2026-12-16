@@ -15,7 +15,6 @@ import com.pocketstudio.model.allScenes
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.ViewModelProvider
@@ -79,11 +78,12 @@ import java.time.Duration
 abstract class HumanTester(
     private val seat: String,
     /**
-     * The compose rule (INSTABLES, CI 1176): the v1 rule by default (an unconfined dispatcher for the effects: a flow the app
-     * sets on a worker resumes its collector there, and a frame due on the test's clock can run there too); a class whose
-     * screen does that while the bench advances the clock takes the v2 rule (see [BenchTutoAnchorTicksTest.composeRule]).
+     * The compose rule (INSTABLES, CI 1176; HUMANTESTER-V2, checked by [HumanTesterComposeRuleV2Test]): the v2 rule by
+     * default, whose effects run on a standard test dispatcher, on the main thread when the test's clock runs, as on a
+     * phone. The v1 rule's unconfined dispatcher let a flow the app sets on a worker resume its collector there, and a
+     * frame due on the test's clock run there too (see [BenchTutoAnchorTicksTest.composeRule]).
      */
-    composeRule: () -> androidx.compose.ui.test.junit4.ComposeTestRule = { createEmptyComposeRule() },
+    composeRule: () -> androidx.compose.ui.test.junit4.ComposeTestRule = { androidx.compose.ui.test.junit4.v2.createEmptyComposeRule() },
 ) {
     @get:Rule
     val compose = composeRule()

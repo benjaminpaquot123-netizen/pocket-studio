@@ -97,6 +97,7 @@ class BenTestActivity : ComponentActivity() {
                         startScenariosComplets = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.COMPLET) },
                         startRates = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.RATES) },
                         startRecette = { Robot.start(application, Robot.SCENARIOS, paquet = RecetteRobot.PAQUET) },
+                        startRemix = { Robot.start(application, Robot.SCENARIOS, paquet = ScenariosRemix.PAQUET) },
                         startPartie1 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_1) },
                         startPartie2 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_2) },
                         startRetest = { ids -> Robot.start(application, Robot.TOUT, ids) },
@@ -175,6 +176,8 @@ class BenTestActions(
     val startRates: () -> Unit = {},
     /** Lot H, H2: « Lancer la recette par le robot »: the recette's controls it judges alone. */
     val startRecette: () -> Unit = {},
+    /** « Remix »: the guided scenarios of the Remix rework ([ScenariosRemix]). */
+    val startRemix: () -> Unit = {},
     /** « Partie 1 »: every bug fixed since 0.22.1, replayed. */
     val startPartie1: () -> Unit = {},
     /** « Partie 2 »: zones the earlier packs did not cover, one at least per level. */
@@ -480,6 +483,7 @@ private fun Accueil(
             Box(Modifier.fillMaxWidth().testTag("bentest_autres")) { SectionLabel("Autres tests") }
             AutreTest("Tout tester", "Tout, environ 1 heure, sans rien toucher.", "bentest_tout", actions.startTout)
             AutreTest("Scénarios rapides", "Débutant, moyen et pro, environ 7 minutes.", "bentest_scenarios", actions.startScenarios)
+            AutreTest("Remix", "La refonte du Remix : couper, ranger, pads, environ 8 minutes.", "bentest_remix", actions.startRemix)
             AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
             AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
             AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)

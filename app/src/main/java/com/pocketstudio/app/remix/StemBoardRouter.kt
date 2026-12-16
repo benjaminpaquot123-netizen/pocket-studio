@@ -117,8 +117,8 @@ interface StemBoardHost {
 
     /**
      * Remix audit 1215, W8: the project's last step taken back (the piece just put), through the project's one undo,
-     * and only while [step] is still that last step. False: refused (a recording going on, or another step came
-     * since), nothing undone. A stand-in that keeps no steps says true.
+     * and only while [step] is still that last step. False: refused (a recording going on, another step came since,
+     * or no step of the put's own: null), nothing undone. A stand-in that keeps no steps says true.
      */
     fun takeBack(step: Any?): Boolean = true
 

@@ -7487,10 +7487,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
         // Remix audit 1215, W8: the workshop banner's « Annuler » takes the piece just put back, as the ↶ would.
         // Red of packet 24 (oneUndoPath): no undo of its own on the bridge, the project's one undo, on that step only.
+        // Fresh review: a put that left no step (null) has nothing of its own to take back; never undo another gesture.
         override fun takeBack(step: Any?): Boolean {
-            if (step != null && session.undoTop !== step) return false
+            if (step == null || session.undoTop !== step) return false
             this@RhythmViewModel.undo()
-            return step == null || session.undoTop !== step
+            return session.undoTop !== step
         }
 
         // Remix code 1215, R2: the step that undo would take back, so the banner takes back only its own piece.

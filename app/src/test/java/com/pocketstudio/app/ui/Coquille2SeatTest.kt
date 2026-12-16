@@ -143,7 +143,7 @@ class Coquille2SeatTest : HumanTester("coquille2") {
             rhythm()!!.useSong(set, choice = com.pocketstudio.model.SongImport.defaults(rhythm()!!.project.value).copy(bricks = false), asSource = true)
         }
         repeat(10) { if (centerOf("remix_project") != null) return@repeat; act("attends 1") }
-        assertTrue("the project is no 1-bar loop with the song in it", rhythm()!!.project.value.let { it.song.isEmpty() && it.remix.setId == id })
+        assertTrue("the song is kept as a sound source, with no part", rhythm()!!.project.value.let { it.song.isEmpty() && it.remix.setId == id })
         // The voice switched on (the seat's speaker, screen 41): the song is heard with a 1-bar project.
         tap("stem_mute_3")
         repeat(2) { act("attends 1") }

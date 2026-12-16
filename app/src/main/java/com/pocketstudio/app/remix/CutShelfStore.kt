@@ -36,7 +36,8 @@ class CutShelfStore internal constructor(
     /**
      * Remix code 1215, red of packet 24 (ArchitectureRulesTest#oneUndoPath): the workshop keeps no undo history of its
      * own (the project's is the only one). What it keeps is the piece just deleted, for the banner's « Annuler »:
-     * [putBack] brings that one back while nothing else has changed in the workshop since.
+     * [putBack] brings that one back until another piece is deleted, renamed, recoloured or duplicated, or a song taken
+     * out of the workshop (a send, a sync or a retouch since leaves the offer standing).
      */
     private var removed: ShelfEdit? = null
 

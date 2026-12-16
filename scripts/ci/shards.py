@@ -311,9 +311,11 @@ def read_suites(xml_dir):
 
 
 def run_totals(run_dir):
-    """{top-level class: seconds} of one past run: every TEST-*.xml under run_dir (its tests-shard-* artifacts), the
-    app's only (shard 1 also uploads :project-model:test, which the split does not place)."""
-    xml_dirs = sorted({os.path.dirname(p) for p in glob.glob(os.path.join(run_dir, "**", "TEST-*.xml"), recursive=True)
+    """{top-level class: seconds} of one past run: every TEST-*.xml under its tests-shard-* artifacts only (a red run
+    also uploads unit-test-reports, a merged copy that would count each class twice), the app's only (shard 1 also
+    uploads :project-model:test, which the split does not place)."""
+    pattern = os.path.join(run_dir, "**", "tests-shard-*", "**", "TEST-*.xml")
+    xml_dirs = sorted({os.path.dirname(p) for p in glob.glob(pattern, recursive=True)
                        if os.path.join(*MODEL_XML_DIR.split("/")) not in p})
     totals = {}
     for d in xml_dirs:
@@ -789,12 +791,14 @@ def cmd_selftest(_args):
                 body = f.read().replace('time="1.5"', f'time="{sec}"')
                 f.seek(0), f.write(body), f.truncate()
         xml(os.path.join(tmp, "run0", "tests-shard-1", MODEL_XML_DIR), "com.x.ModelTest")
+        xml(os.path.join(tmp, "run2", "unit-test-reports", "shard-1"), "com.x.MedTest")  # a red run's merged copy
         out = os.path.join(tmp, "d.tsv")
         with contextlib.redirect_stdout(io.StringIO()):
             cmd_durations(argparse.Namespace(xml_dir=[os.path.join(tmp, f"run{i}") for i in range(3)], out=out))
         got = read_durations(out)
         expect("durations: the median of the runs", got.get("com.x.MedTest") == 2.0)
         expect("durations: :project-model:test left out", "com.x.ModelTest" not in got)
+        expect("durations: a red run's merged report not counted twice", got.get("com.x.MedTest") == 2.0)
     for label in fails:
         print(f"FAIL {label}")
     print(f"shards selftest: {'OK' if not fails else f'{len(fails)} failure(s)'}")
@@ -977,7 +981,7 @@ def ci_jobs(graph, runs, durations, n_shards=None):
             n = n_shards or size
             _shards, loads = split(list(durations), durations, n)
             keys = [f"tests/{k + 1}" for k in range(n)]
-            jobs += [(key, SHARD_SETUP_MIN + load / 60, []) for key, load in zip(keys, loads)]
+            jobs += [(key, SHARD_SETUP_MIN + load / 60, needs) for key, load in zip(keys, loads)]
             continue
         names = sorted(name for name in seen if re.match(rx, name))
         if not names:

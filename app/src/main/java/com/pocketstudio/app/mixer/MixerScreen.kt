@@ -270,8 +270,14 @@ fun MixerScreen(
         // While the sound is made, its « Annuler » comes into view instead (ExportCard, [pageShrinks]).
         if (shorter.shrank(maxHeight)) pageShrinks++ else return@LaunchedEffect
         if (!export.running && shorter.consoleHeight > 0 && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
+            // The fader itself first: with its band (dB, effects) the rect may be taller than the page left above the
+            // panel, and a rect taller than its window is brought in by its foot, the faders' tops cut under the bar.
             val bottom = shorter.consoleHeight.toFloat()
-            consoleTop.bringIntoView(androidx.compose.ui.geometry.Rect(0f, bottom - (faderHeight + CONSOLE_BELOW_FADER).toPx(), 1f, bottom))
+            // Its top as low as the console's foot can stand (an effects badge under the dB), its foot as high: the
+            // fader inside both ways, the rect no taller than the fader and the badge's room.
+            val top = bottom - (faderHeight + CONSOLE_BELOW_FADER + FADER_BADGE).toPx()
+            val band = bottom - CONSOLE_BELOW_FADER.toPx()
+            consoleTop.bringIntoView(androidx.compose.ui.geometry.Rect(0f, top, 1f, band))
         }
     }
     // Tour 8 (mixer8): turned lying down, the page goes from one column to two; each pane's content moves there with
@@ -361,8 +367,14 @@ private class ShorterPage {
     fun shrank(height: Dp): Boolean = (last != Dp.Unspecified && height < last).also { last = height }
 }
 
-/** What stands under a console's fader to the console's foot: its dB, the effects' badge, the paddings (with room). */
-private val CONSOLE_BELOW_FADER = 72.dp
+/**
+ * What stands under a console's fader to the console's foot at the least: its dB, the paddings and the drums' « open »
+ * button under their strip (lot écrans-1214, A3).
+ */
+private val CONSOLE_BELOW_FADER = 92.dp
+
+/** An effects badge under a strip's dB adds this much under the faders. */
+private val FADER_BADGE = 28.dp
 
 private val NO_METERS: () -> FloatArray = { FloatArray(0) }
 private val PROBE_ACTIONS = MixerActions()

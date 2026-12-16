@@ -1,5 +1,7 @@
 # Avancement
 
+- 2026-12-16 : paquet 32 entré (a17314ab3, CI 1202 verte à la relance) ; paquet 33 en cours (banc-sonne-v36 + banc-pristine-v36), PLAN-V37 en cours.
+- Prochaine étape exacte : entrée du paquet 33 si sa CI est verte, puis ouvrir RECETTE-TUTO-FIN (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-16 : paquet 31 entré à 5ae20e9e9 (fast-forward ; CI 1200 verte à la relance) : TUTO-ROLL-V36, PADLIVE-MORCEAU-V36 archivés. Paquet 32 en cours (eq/paquet-32 : remix-banc-v36 + tuto-kit-v36). Ouverts : BANC-SONNE-V36, BANC-PRISTINE-V36. Prochaine étape exacte : entrée du paquet 32 si sa CI est verte (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-16 : BenStudio Test v36 livrée (BENTEST-V36, depuis 4666112eb).
 - 2026-12-16 : paquet 30 entré (4666112eb, CI 1192 verte, fast-forward) : CODE-REMIX 298b69a9d, BENTEST-REMIX 7d9aa6fac, HUMANTESTER-V2 822ea9e8 (règle Compose v2 par défaut) ; avant lui SCAN-CLASSES (80d15bcd8, CI 1187 verte). En cours : BENTEST-V36 (v36 depuis 4666112eb), BANC-INSTABLE-SELFTEST. Prochaine étape exacte : reste CODE-REMIX (ouverture Atelier/Découpe à froid), rejeu des 76 sièges en règle v2, atelier-rangement:42 (`docs/audits/ultra/EN-COURS.md`).

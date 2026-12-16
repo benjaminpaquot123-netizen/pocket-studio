@@ -119,3 +119,4 @@
 - [x] 2026-12-15 10 discussions permises si elles ne se marchent pas dessus. État : tenu, CLAUDE.md « Chef d'orchestre » (eq/regle-sieges-v2).
 - [x] 2026-12-16 liste de fichiers autorisés pour le mode auto (choix 1A) : tenu, bf8702bcc
 - [x] 2026-12-16 : scénarios de test de la refonte Remix dans la prochaine BenStudio Test (v36). État : tenu, BenStudio Test v36 livrée le 2026-12-16.
+- [ ] 2026-12-16 Tutos parfaits avec les scénarios : chaque chapitre de bout en bout, fin de recette du tuto, tuto-sweep vert (plan V37)

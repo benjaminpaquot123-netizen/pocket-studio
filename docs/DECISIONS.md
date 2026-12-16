@@ -2063,3 +2063,4 @@
 - 2026-12-16 : coûts au-dessus de 2 $ (BANC-INSTABLE-SELFTEST 4,38, TUTO-ROLL-V36 13,55) : les lots se réduisent à 4 défauts d'un même fichier. Retour arrière : revenir à la taille d'avant si les paquets passent mal.
 - 2026-12-16 : coût au-dessus de 2 $ (PADLIVE-MORCEAU-V36 4,33) : règle déjà appliquée (lots de 4 défauts d'un même fichier). Retour arrière : aucun.
 - 2026-12-16 : pardon d'office de fa40f6ca8 et 050efc3f3 (fusions manuelles du paquet 31, entrées en avance rapide) dans scripts/bench/garde-integration.sh, règle « je pardonne tout le temps les rate ». Retour arrière : retirer les deux sha des pardons et cette ligne.
+- 2026-12-16 : coûts au-dessus de 2 $ (REMIX-BANC-V36 11,89, TUTO-KIT-V36 7,95 ; PORTAIL-P32 1,60) : lots pleins Remix et tuto, cause : relectures et rejeux longs. La prochaine fiche Remix ou tuto se coupe en deux. Retour arrière : revenir à la taille d'avant si les paquets passent mal.

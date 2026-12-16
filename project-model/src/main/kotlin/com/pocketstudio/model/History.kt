@@ -25,6 +25,12 @@ class History<T>(initial: T, private val coalesceWindowMs: Long = 600) {
     val undoDepth: Int get() = undoStack.size
 
     /**
+     * Remix code 1215, R2: the step [undo] would take back, as an identity (null: none). A merge keeps it; any other
+     * step, an undo, a redo or a [rebase] gives another one, so a caller can tell « still the step I made ».
+     */
+    val top: Any? get() = undoStack.lastOrNull()
+
+    /**
      * Records [next] as the new value. Returns false (and records nothing) if nothing changed.
      * [tag]: what the step was, handed back as [lastTag] when it is undone or redone (a merged
      * step keeps its first tag).

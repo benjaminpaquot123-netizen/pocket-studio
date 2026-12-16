@@ -87,6 +87,8 @@ class LibraryUi(
     val title: String? = null,
     /** The sound on the target now (« Kick »), marked in the list where it is (null: none). */
     val current: String? = null,
+    /** Remix audit 1215, X2: the workshop's pieces, first of the folders (null: none to offer). */
+    val pieces: PiecesFolderUi? = null,
 )
 
 class LibraryActions(
@@ -199,6 +201,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             searchMore = { q -> PackOffers(q, ui, actions) },
                             searchAsked = searchAsked,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
+                            pieces = ui.pieces,
                         ),
                         ShelfBrowserActions(
                             preview = { actions.preview(it.ref) },
@@ -301,8 +304,9 @@ private fun matches(s: com.pocketstudio.model.MySound, query: String): Boolean {
     return names.any { q in com.pocketstudio.model.PackSearch.fold(it) } || q in com.pocketstudio.model.PackSearch.fold(com.pocketstudio.model.PackSearch.everyday(s.kind))
 }
 
-/** « 98 BPM · La mineur · 2,4 s »: what is known of a kept sound. */
+/** « de Boys · 98 BPM · La mineur · 2,4 s »: what is known of a kept sound (A9: the song a piece was cut from first). */
 internal fun mySoundDetails(s: com.pocketstudio.model.MySound): String = listOfNotNull(
+    s.song?.let { tr("de %s", it) },
     s.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) },
     com.pocketstudio.app.remix.SongInfo(root = s.root.takeIf { it in 0..11 }, minor = s.minor).keyLabel,
     tr("%.1f s", s.seconds),
@@ -321,7 +325,8 @@ private fun MySoundsCard(sounds: List<com.pocketstudio.model.MySound>, kind: Str
         val s = sounds.firstOrNull { it.id == id }
         if (s == null) editing = null else MySoundEditor(s, actions, onDone = { editing = null })
     }
-    NeonCard(modifier = Modifier.testTag("library_mine")) {
+    // Tour 9, R9: it lies inside the « Sons » card, so no card of its own (a card in a card took 32 dp off each tile).
+    Column(Modifier.fillMaxWidth().testTag("library_mine"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionLabel(tr("Ma bibliothèque"))
         TileGrid(sounds.size, minTileWidth = 260.dp) { i, m ->
             val s = sounds[i]
@@ -329,23 +334,26 @@ private fun MySoundsCard(sounds: List<com.pocketstudio.model.MySound>, kind: Str
             val ref = SoundRef.Mine(s.id)
             val playing = ui.playing == ref
             SoundTile(
-                title = com.pocketstudio.model.DefaultNames.shownSample(s.name), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
+                // A9 (audit remix 1215): a piece's name without its song, « de <chanson> » said under it.
+                title = com.pocketstudio.model.DefaultNames.shownSample(s.shortName), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
                 accent = look.color, selected = playing, onClick = { actions.preview(ref) },
-                subtitle = if (playing) tr("En écoute… touche pour arrêter") else mySoundDetails(s),
-                badge = tr("À moi"),
+                // Tour 9, R9: « À moi » starts the line under the name (a pill beside it took a third of the name's room).
+                subtitle = tr("À moi") + " · " + if (playing) tr("En écoute… touche pour arrêter") else mySoundDetails(s),
                 trailing = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Tour 9, R9 (audit remix 1215): the pencil over « Poser », not beside it, so a 30-letter name keeps
+                    // two lines of room in the tile.
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         IconButton(onClick = { editing = s.id }, modifier = Modifier.testTag("library_mine_edit_$i")) {
                             Icon(Icons.Filled.Edit, contentDescription = tr("Modifier %s", com.pocketstudio.model.DefaultNames.shownSample(s.name)), tint = Neon.TextSecondary)
                         }
-                        FilledTonalButton(onClick = { actions.use(SoundOption(ref, s.name)) }, modifier = Modifier.pressScale().testTag("library_mine_use_$i")) { Text(tr("Poser")) }
+                        FilledTonalButton(onClick = { actions.use(SoundOption(ref, s.name)) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                            modifier = Modifier.pressScale().testTag("library_mine_use_$i")) { Text(tr("Poser"), maxLines = 1) }
                     }
                 },
                 modifier = m.testTag("library_mine_$i"),
             )
         }
-        Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", ui.target),
-            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        // Tour 9, R9: « Touche un son pour l'écouter… » is said once, under the whole « Sons » card that holds this one.
     }
 }
 

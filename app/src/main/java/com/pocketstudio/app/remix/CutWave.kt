@@ -71,9 +71,13 @@ import kotlin.math.min
  * stem's colour between its two bars « Début » and « Fin » (big handles), the rest dimmed.
  */
 
-/** The pieces' colours, in turn (1 green, 2 blue, 3 purple, 4 orange, 5 yellow, 6 indigo). */
+/**
+ * The pieces' colours, in turn (1 yellow, 2 blue, 3 red, 4 turquoise, 5 violet, 6 cyan). Lot REMIX-RETOUCHES, R4: none
+ * looks like a stem chip (SoundLooks' Voix, Batterie, Basse, Reste), and no two neighbours in the three-wide grid, side
+ * by side or one above the other, share a hue.
+ */
 val PIECE_COLORS = listOf(
-    Color(0xFF8BC34A), Color(0xFF29B6F6), Color(0xFFAB47BC), Color(0xFFFF7043), Color(0xFFFDD835), Color(0xFF7986CB),
+    Color(0xFFFDD835), Color(0xFF3D5AFE), Color(0xFFE53935), Color(0xFF1DE9B6), Color(0xFFD500F9), Color(0xFF00ACC1),
 )
 
 fun pieceColor(i: Int): Color = PIECE_COLORS[((i % PIECE_COLORS.size) + PIECE_COLORS.size) % PIECE_COLORS.size]
@@ -426,13 +430,11 @@ internal fun CutZoom(
 /** Outside « Un bout »: the song dimmed. */
 private val DIM = Color(0x8C0B0C10)
 
-/** The colour of stem [stem] (0 drums, 1 bass, 2 other, 3 voice), as its chip's dot. */
-internal fun cutStemColor(stem: Int): Color = when (stem) {
-    VOCALS_STEM -> Color(0xFF8BC34A)
-    0 -> Color(0xFF7986CB)
-    1 -> Color(0xFFFF7043)
-    else -> Color(0xFF29B6F6)
-}
+/**
+ * The colour of stem [stem] (0 drums, 1 bass, 2 other, 3 voice), as its chip's dot. Lot REMIX-RETOUCHES, R3: the board's
+ * own (SoundLooks), so the Voix and the Batterie wear one colour on both screens.
+ */
+internal fun cutStemColor(stem: Int): Color = stemColor(com.pocketstudio.separation.Demucs.STEMS[stem.coerceIn(0, 3)])
 
 /**
  * A bar of « Un bout » at [x]: white, under the ruler, its grip tab outside the piece ([outward] -1

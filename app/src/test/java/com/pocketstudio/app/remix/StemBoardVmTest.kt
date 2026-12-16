@@ -245,7 +245,8 @@ class StemBoardVmTest {
         val set = withSong(vm)
         val depth = vm.session.undoDepth
         vm.stemBoard.send(StemSelection(set.id, 3, 384_000, 528_000), StemDestination.Track(atStep = 8 * 16))
-        assertEquals("« Voix 1 » est sur une nouvelle piste audio, à la mesure 9.", said(vm))
+        // Remix audit 1215, P8 (was « …, à la mesure N. »): the bar, then the part of the song it falls in.
+        assertEquals("« Voix 1 » est sur une nouvelle piste audio, à la mesure 9, au début de « Drop ».", said(vm))
         val t = vm.project.value.audioTracks.single { it.name == "Voix 1" }
         val clip = t.clip!!
         // A song clip: once, from the drop's first step.

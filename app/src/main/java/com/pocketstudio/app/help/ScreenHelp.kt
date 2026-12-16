@@ -86,7 +86,7 @@ object ScreenHelp {
         tr("Outils de coupe"),
         tr("Place la tête orange ou écoute, puis : Couper ici coupe à cet endroit, Début et Fin raccourcissent le bout, Enlever le retire, Boucle le fait tourner. Pince la vue pour zoomer.") +
             // Audit ultra round 3, zone 1, n° 9: how a piece is chosen, said where the tools are.
-            " " + tr("Touche le numéro d'un bout, en haut de la courbe, pour le choisir, puis mets-le sur un pad ou une piste."),
+            " " + tr("Touche le numéro d'un bout, en haut de la courbe, pour le choisir, puis mets-le sur un pad ou dans le morceau."),
     )
     val CUT_BOUT: Help get() = Help(
         tr("Un bout"),
@@ -94,7 +94,7 @@ object ScreenHelp {
     )
     val CUT_SEND: Help get() = Help(
         tr("Mettre les bouts sur…"),
-        tr("Coche les bouts que tu veux, puis mets-les : sur les pads (un par pad), dans le Live, dans « Garder » (ta bibliothèque) ou sur une piste du morceau."),
+        tr("Coche les bouts que tu veux, puis mets-les : « Sur un pad » (un par pad), « Dans le morceau » ou « Dans le Live ». Chaque bout coupé est déjà rangé dans l'atelier."),
     )
 
     // --- Master pro and the file ---

@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "„%1$s“ liegt auf Live-Pad %2$d.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "„%1$s“ liegt auf einer neuen Audiospur, ab Takt %2$d.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "„%1$s“ ersetzt „%2$s“ auf Pad %3$d (der Zurück-Pfeil holt es wieder).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "„%s“ ist eine neue Instrumentenspur: Spiel sie auf der Tastatur."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "„%s“ ist eine neue Instrumentenspur: Spiel sie auf der Tastatur.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "„%1$s“ liegt auf einer neuen Audiospur, ab Takt %2$d, am Anfang von „%3$s“.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "„%1$s“ liegt auf einer neuen Audiospur, ab Takt %2$d, mitten in „%3$s“."
 }

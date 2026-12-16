@@ -365,9 +365,16 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
 /** « Annuler » asks first beyond this. */
 private const val CONFIRM_CANCEL_SECONDS = 10f
 
+/**
+ * Remix audit 1215, X7: track [t]'s colour, the workshop piece's one its clip kept (until a colour is
+ * picked by hand), else the track's own.
+ */
+fun audioTrackColor(t: AudioTrack): androidx.compose.ui.graphics.Color =
+    t.clip?.color?.takeIf { it > 0 }?.let { com.pocketstudio.app.remix.pieceColor(it) } ?: trackColor(t.color)
+
 @Composable
 private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActions) {
-    val color = trackColor(t.color)
+    val color = audioTrackColor(t)
     // n° 20 (round 2): « Audio 1 » in the interface's language, wherever the track is named.
     val shownName = com.pocketstudio.model.DefaultNames.shown(t.name)
     // Kept when a tablet turns (the activity is recreated).

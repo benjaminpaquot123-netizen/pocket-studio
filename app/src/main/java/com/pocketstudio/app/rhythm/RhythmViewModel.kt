@@ -2060,7 +2060,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         editAudio(id) { it.copy(name = name.trim()) }
     }
 
-    fun setAudioTrackColor(id: Int, color: Int) = editAudio(id) { it.copy(color = color) }
+    // Remix audit 1215, X7: a colour picked by hand wins over the workshop piece's one its clip kept.
+    fun setAudioTrackColor(id: Int, color: Int) = editAudio(id) { it.copy(color = color, clip = it.clip?.copy(color = 0)) }
 
     /** The audio track whose own ● (« Enregistrer », « Nouvelle prise ») was used last. */
     private var lastRecordTrack = -1
@@ -6725,6 +6726,47 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** A8: the board of a song of the library cut apart (null: the project's own song, or none). */
+    private val _apartBoard = MutableStateFlow<com.pocketstudio.app.remix.StemBoardUi?>(null)
+    val apartBoard: StateFlow<com.pocketstudio.app.remix.StemBoardUi?> = _apartBoard.asStateFlow()
+
+    /**
+     * A8: « Découper » on a song of the library cuts it apart: never put in the project (no import, no song
+     * changed), its pieces go to the workshop only ([stemBoardHost] keeps no cuts of a song the project does not
+     * have). The project's own song opens its own board.
+     */
+    fun cutApart(set: StemSet) {
+        _apartBoard.value = if (set.id == project.value.remix.setId) null
+        else com.pocketstudio.app.remix.StemBoardUi(
+            set.id, set.name, Math.round(set.seconds * OfflineExport.SAMPLE_RATE), set.info.bpm, set.info.firstBeat, apartPeaks(set.id),
+        )
+    }
+
+    /** The peaks of a song apart: its 4 stems read once (worker thread), then kept with its board. */
+    private fun apartPeaks(setId: String): com.pocketstudio.app.remix.StemPeakSource {
+        val lock = Any()
+        var all: List<com.pocketstudio.app.remix.StemPeaks>? = null
+        return com.pocketstudio.app.remix.StemPeakSource { stem ->
+            synchronized(lock) {
+                val ready = all ?: run {
+                    val set = StemStore.read(StemStore.dirFor(getApplication(), setId)) ?: error("stems gone")
+                    val loaded = NativeStems.load(set.stem("drums").path, set.stem("bass").path, set.stem("other").path, set.stem("vocals").path)
+                        ?: error("stems unreadable")
+                    try {
+                        List(4) { s -> com.pocketstudio.app.remix.StemPeaks.of(loaded.frames, 2) { start, count -> loaded.extract(s, start, count.toLong()) } }
+                    } finally {
+                        loaded.close()
+                    }
+                }.also { all = it }
+                ready[stem]
+            }
+        }
+    }
+
+    fun closeApart() {
+        _apartBoard.value = null
+    }
+
     /**
      * The project plays a separated song along. One undo step. A project with music of its own keeps
      * its tempo and its key: the song follows the project's tempo (stretched, its pitch kept; remix
@@ -7270,7 +7312,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         get() = stemBoardMade ?: com.pocketstudio.app.remix.StemBoardRouter(
             viewModelScope, stemBoardHost, com.pocketstudio.app.remix.StemEditor,
             com.pocketstudio.app.guide.EnginePcmPlayer(viewModelScope),
-        ).also { stemBoardMade = it }
+        ).also {
+            stemBoardMade = it
+            // A2: the workshop's shelf is read from its file once; read here, off the screen's thread, before the cut screen asks.
+            viewModelScope.launch(Dispatchers.IO) { runCatching { com.pocketstudio.app.remix.CutShelfStore.of(getApplication()) } }
+        }
 
     /** What the stem board does to the project (tests drive it with their own edits and player). */
     internal val stemBoardHost: com.pocketstudio.app.remix.StemBoardHost = object : com.pocketstudio.app.remix.StemBoardHost {
@@ -7349,7 +7395,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return made
         }
 
-        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double): Int? {
+        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double): Int? =
+            putOnNewAudioTrack(pcm, name, atStep, bpm, 0)
+
+        override suspend fun putOnNewAudioTrack(pcm: Pcm, name: String, atStep: Int, bpm: Double, color: Int): Int? {
             if (project.value.addAudioTrack(name) == null) return null
             val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
             padSamples.register(prepared)
@@ -7364,7 +7413,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 val bars = AudioClip.barsFor(pcm.seconds, p.tempoBpm, p.beatsPerBar)
                 val clip = AudioClip(
                     sample.file, sample.name, seconds = pcm.seconds, start = atStep, loopSteps = bars * p.stepsPerBar,
-                    song = song, once = !song, bpm = bpm, scene = if (song) null else p.scene,
+                    song = song, once = !song, bpm = bpm, scene = if (song) null else p.scene, color = color,
                 )
                 next.withAudioTrack(added.copy(clip = clip))
             }
@@ -7376,9 +7425,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         override suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double) =
-            liveRemix.place(scene, pcm, name, bpm, stem, fromSeconds, say = false)
+            putInRemixCell(pcm, name, scene, bpm, stem, fromSeconds, 0)
 
-        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) {
+        override suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double, color: Int) =
+            liveRemix.place(scene, pcm, name, bpm, stem, fromSeconds, say = false, color = color)
+
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) = putOnLivePad(pcm, name, pad, bpm, 0)
+
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) {
             val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
             padSamples.register(prepared)
             // One undo step: the grid grown to show the pad, and its sound.
@@ -7387,22 +7441,28 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 val seconds = prepared.info.seconds
                 // Step 4f: a loop of the song (cut at [bpm]) follows the project's tempo, as a library loop.
                 val follows = bpm > 0.0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, p.tempoBpm)
-                val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm), bpm = bpm)
-                else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm))
+                // Remix audit 1215, X7: the workshop piece's colour, kept by the pad.
+                val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm), bpm = bpm, color = color)
+                else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm), color = color)
                 p.copy(live = p.live.copy(size = size).with(pad, clip))
             }
             pushLive()
             AppLog.add("Tableau des pistes : « $name » sur le pad live ${pad + 1}")
         }
 
-        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String): com.pocketstudio.model.MySound? {
+        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String, start: Long, end: Long): com.pocketstudio.model.MySound? {
             val app = getApplication<Application>()
             val info = withContext(Dispatchers.IO) { com.pocketstudio.app.remix.StemStore.read(com.pocketstudio.app.remix.StemStore.dirFor(app, setId))?.info }
             return com.pocketstudio.app.library.MySoundLibrary.keep(
                 app, pcm, name, kind, bpm = bpm, root = info?.root, minor = info?.minor == true,
-                origin = project.value.remix.takeIf { it.setId == setId }?.name.orEmpty(),
+                // A9 (audit remix 1215): the piece remembers its song, also one cut apart from the library (A8).
+                origin = songName(setId), setId = setId, start = start, end = end,
             )
         }
+
+        override fun songName(setId: String): String =
+            project.value.remix.takeIf { it.setId == setId }?.name
+                ?: _apartBoard.value?.takeIf { it.setId == setId }?.name.orEmpty()
 
         override fun songStepNow(): Int =
             if (_transport.value.playing && NativeEngine.isAvailable) NativeEngine.songStep() else -1
@@ -7416,9 +7476,26 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // its own; what the screen does alone (the first cuts, « Un bout » first placed, the ticks) stays quiet, but
         // never in the song import's step any more for the user's settings: « Annuler » undoes the last one only.
         override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {
+            // A8: a song cut apart (from the library) is the workshop's only; the project's song and cuts stay.
+            if (_apartBoard.value?.setId == cuts.setId && cuts.setId != project.value.remix.setId) return
             if (userCutSetting(project.value.songCuts, cuts)) session.edit(tag = "song-cuts") { it.copy(songCuts = cuts) }
             else session.editQuietly { it.copy(songCuts = cuts) }
         }
+
+        // A2: the cut screen keeps every song's pieces in the workshop, the phone's shelf (outside the project).
+        override fun cutShelf(): com.pocketstudio.app.remix.CutShelfStore = com.pocketstudio.app.remix.CutShelfStore.of(getApplication())
+
+        // Remix audit 1215, W8: the workshop banner's « Annuler » takes the piece just put back, as the ↶ would.
+        // Red of packet 24 (oneUndoPath): no undo of its own on the bridge, the project's one undo, on that step only.
+        // Fresh review: a put that left no step (null) has nothing of its own to take back; never undo another gesture.
+        override fun takeBack(step: Any?): Boolean {
+            if (step == null || session.undoTop !== step) return false
+            this@RhythmViewModel.undo()
+            return session.undoTop !== step
+        }
+
+        // Remix code 1215, R2: the step that undo would take back, so the banner takes back only its own piece.
+        override fun lastStep(): Any? = session.undoTop
     }
 
     /** A song's stems as the stem board reads them: [fit] the copy at the project's tempo ([ratio] times as long), if any. */
@@ -12849,7 +12926,8 @@ internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocke
     if (was.setId != now.setId) return false
     return now.stems.any { n ->
         val o = was.of(n.stem) ?: return@any false
-        (o.span != null && n.span != o.span) || (n.auto == o.auto && n.pieces != o.pieces)
+        // A2: the workshop's stamps (identity, name, colour) are no setting of the user's, only the bounds and the loop.
+        (o.span != null && n.span?.unknown() != o.span?.unknown()) || (n.auto == o.auto && n.pieces.map { it.unknown() } != o.pieces.map { it.unknown() })
     } || was.stems.any { o -> now.of(o.stem) == null }
 }
 

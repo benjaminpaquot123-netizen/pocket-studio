@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "“%1$s”在 Live 打击垫 %2$d 上。",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "“%1$s”在一条新的音频轨上，从第 %2$d 小节开始。",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "“%1$s”替换了打击垫 %3$d 上的“%2$s”（撤销箭头可以恢复）。",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s”是一条新的乐器轨：在键盘上弹奏它。"
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s”是一条新的乐器轨：在键盘上弹奏它。",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "“%1$s”在一条新的音频轨上，从第 %2$d 小节开始，在“%3$s”的开头。",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "“%1$s”在一条新的音频轨上，从第 %2$d 小节开始，在“%3$s”中间。"
 }

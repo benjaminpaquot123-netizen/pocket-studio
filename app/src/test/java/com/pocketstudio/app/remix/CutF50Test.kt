@@ -90,7 +90,7 @@ class CutF50Test {
     @Test
     fun onArrivalTheModeChoiceAndTheDestinationsAreInView() {
         show(640, AutoCut.Selection)
-        for (tag in listOf("cut_auto", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track")) {
+        for (tag in listOf("cut_auto", "cut_to_pads", "cut_to_track", "cut_to_live")) {
             compose.onNodeWithTag(tag, useUnmergedTree = true).assertIsDisplayed()
         }
     }

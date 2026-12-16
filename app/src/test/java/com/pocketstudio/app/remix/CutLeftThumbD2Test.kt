@@ -166,11 +166,11 @@ class CutLeftThumbD2Test : HumanTester("decoupe2") {
         repeat(40) { if (node("cut_message_ok") == null) act("attends 0.5") }
         assertTrue("no message after « En los pads » ($did; ${where(*all, "cut_message")}):\n" + screenLines().joinToString("\n"),
             node("cut_message_ok") != null)
-        for (t in listOf("cut_message", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
+        for (t in listOf("cut_message", "cut_to_pads", "cut_to_track", "cut_to_live"))
             assertTrue("$t cut after the message (${where(*all, "cut_message", "cut_to_live")})", drawnEntire(t))
         repeat(5) { act("attends 1") }
         assertTrue("the message did not leave alone (${where(*all, "cut_message")})", node("cut_message") == null)
-        for (t in listOf("cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track"))
+        for (t in listOf("cut_to_pads", "cut_to_track", "cut_to_live"))
             assertTrue("$t cut once the message left (${where(*all, "cut_to_live")})", drawnEntire(t))
     }
 }

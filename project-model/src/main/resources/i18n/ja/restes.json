@@ -39,7 +39,7 @@
   "Coupes et aimant": "カットとマグネット",
   "Outils de coupe": "カットの道具",
   "Place la tête orange ou écoute, puis : Couper ici coupe à cet endroit, Début et Fin raccourcissent le bout, Enlever le retire, Boucle le fait tourner. Pince la vue pour zoomer.": "オレンジの再生位置を置くか再生して聴き、「ここで切る」でその位置をカット、「開始」と「終了」で切れ端を短く、「消す」で取り除き、「ループ」で繰り返します。ピンチでズームできます。",
-  "Coche les bouts que tu veux, puis mets-les : sur les pads (un par pad), dans le Live, dans « Garder » (ta bibliothèque) ou sur une piste du morceau.": "欲しい切れ端にチェックを入れて置きます：パッドへ（1 パッドに 1 つ）、Live へ、「残す」（マイライブラリ）へ、または曲のトラックへ。",
+  "Coche les bouts que tu veux, puis mets-les : « Sur un pad » (un par pad), « Dans le morceau » ou « Dans le Live ». Chaque bout coupé est déjà rangé dans l'atelier.": "欲しい切れ端にチェックを入れて置きます：「パッドへ」（1 パッドに 1 つ）、「曲へ」、または「Live へ」。切った切れ端はもうアトリエに並んでいます。",
   "Plafond de crête": "ピークの上限",
   "Le point le plus haut que le son a le droit de toucher. −1 dBTP garde une marge : le fichier ne grésille pas une fois compressé (M4A, streaming).": "音が届いてよい一番高い点です。−1 dBTP なら余裕があり、圧縮しても（M4A、配信）ファイルがバリバリ鳴りません。",
   "La chaîne du master": "マスターのチェーン",

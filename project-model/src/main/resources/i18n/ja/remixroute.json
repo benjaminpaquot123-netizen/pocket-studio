@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "「%1$s」はライブパッド%2$dにあります。",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "「%1$s」は新しいオーディオトラックの%2$d小節目にあります。",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "「%1$s」がパッド%3$dの「%2$s」と入れ替わりました（戻る矢印で元に戻せます）。",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "「%s」は新しいインストゥルメントトラックです。鍵盤で弾いてね。"
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "「%s」は新しいインストゥルメントトラックです。鍵盤で弾いてね。",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "「%1$s」は新しいオーディオトラックの%2$d小節目、「%3$s」の頭にあります。",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "「%1$s」は新しいオーディオトラックの%2$d小節目、「%3$s」の途中にあります。"
 }

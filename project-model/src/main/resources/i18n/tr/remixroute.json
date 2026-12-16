@@ -26,5 +26,7 @@
   "« %1$s » est sur le pad live %2$d.": "“%1$s”, %2$d. canlı pad'de.",
   "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d.": "“%1$s” yeni bir ses kanalında, %2$d. ölçüden itibaren.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet).": "“%1$s”, %3$d. pad'de “%2$s” yerine geçti (geri al oku eskisini getirir).",
-  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” yeni bir enstrüman kanalı: klavyede çal."
+  "« %s » est une nouvelle piste d'instrument : joue-la au clavier.": "“%s” yeni bir enstrüman kanalı: klavyede çal.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, au début de « %3$s ».": "“%1$s” yeni bir ses kanalında, %2$d. ölçüden itibaren, “%3$s” bölümünün başında.",
+  "« %1$s » est sur une nouvelle piste audio, à la mesure %2$d, dans « %3$s ».": "“%1$s” yeni bir ses kanalında, %2$d. ölçüden itibaren, “%3$s” bölümünün içinde."
 }

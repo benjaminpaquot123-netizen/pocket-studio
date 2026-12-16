@@ -5,12 +5,14 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * BenStudio Test's version (robot R1, D1/D26): one source only, the build's versionName ([AppInfo.versionName]); the
- * home's title, the report's « Version » line and the logbooks all read it. No number is ever typed by hand.
+ * BenStudio Test's version. The report's « Version » line and the logbooks read the build's versionName ([NOM]);
+ * the home's title says Benjamin's number ([NUMERO], lot MENU-TEST-1215: « BenStudio Test v35 »), which also names
+ * the one-time wipe of the old results ([Robot.nettoyerUneFois]). Only [NUMERO] is typed by hand, here alone.
  */
 object BenTestVersion {
     val NOM: String get() = AppInfo.versionName
-    val TITRE: String get() = "BenStudio Test $NOM"
+    const val NUMERO = 35
+    const val TITRE: String = "BenStudio Test v$NUMERO"
 }
 
 /**

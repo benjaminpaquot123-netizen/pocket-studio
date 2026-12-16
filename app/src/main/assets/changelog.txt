@@ -1,4 +1,4 @@
-BenStudio Test v26 : on ne refait pas ce qui marche. Karadoc : « On tombe sur le fric, comme ça, du premier coup ! On s'est même pas fait un cor au pied ! »
-- Les 5 contrôles réussis en v25 sont rangés.
-- Il en reste 129, dont 107 joués par le robot.
-- Les 7 ratés de la v25 sont toujours là, pour revoir s'ils passent.
+BenStudio Test v35 : la cymbale à sa place, le remix plus clair. Léodagan : « J'ai toujours eu du bol avec l'aléatoire, moi. »
+- Plus de sous-menu : chaque test a son bouton dès le premier écran.
+- Les tests déjà réussis en v34 ou avant ne reviennent plus.
+- Au premier lancement, les anciens rapports sont effacés, une seule fois.

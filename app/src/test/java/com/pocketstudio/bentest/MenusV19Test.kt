@@ -49,13 +49,9 @@ class MenusV19Test {
         compose.onNodeWithTag("bentest_reste").assertExists()
         compose.onNodeWithTag("bentest_controler").assertExists()
         compose.onNodeWithTag("bentest_controler_prepa").assertTextContains("chargeur", substring = true)
-        // Folded by default: the other tests are not on the screen.
+        // Lot MENU-TEST-1215 (M1) replaces « folded by default, unfolded by a touch on bentest_autres »: no sub-menu,
+        // each other test is on the first screen, without a touch; « Autres tests » is a plain title.
         compose.onNodeWithTag("bentest_autres").assertExists()
-        autres.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
-        (partis).forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
-        noOldVersion()
-        // Unfolded: each other test, still none of the gone ones, no old version.
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
         autres.forEach { compose.onNodeWithTag(it).assertExists() }
         partis.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
         noOldVersion()

@@ -3254,7 +3254,16 @@ fun AppRoot() {
                             val songLive = rhythmVm.live.collectAsStateWithLifecycle()
                             val all = project.allScenes
                             val englishChords = com.pocketstudio.app.settings.englishNotes()
-                            SessionScreen(
+                            // Tour 9, ECRANS-LENTS-APPROOT (E1b): the screen's state and its actions built once for what they
+                            // show, not anew at each change of the flows read here (a part's change composed the whole Structure
+                            // again: every row, button and card takes this object, compared by identity).
+                            val sceneInfoNow = sceneInfo(project, copyTarget to copySource)
+                            val upcomingNow = if (transport.playing) sessionUi.upcoming(project.song.size, project.songLoops, songLoop) else -1
+                            val playingNow = transport.playing
+                            val sessionScreenUi = remember(
+                                project, sessionUi.pending, sessionUi.songIndex, sessionUi.shownSongIndex, playingNow,
+                                sceneInfoNow, upcomingNow, followSong, englishChords,
+                            ) {
                                 SessionScreenUi(
                                     scenes = List(Scene.MAX) { all.getOrNull(it) },
                                     current = project.scene,
@@ -3262,20 +3271,22 @@ fun AppRoot() {
                                     song = project.song,
                                     songIndex = sessionUi.songIndex,
                                     shownSongIndex = sessionUi.shownSongIndex,
-                                    playing = transport.playing,
+                                    playing = playingNow,
                                     tempoBpm = project.tempoBpm,
                                     beatsPerBar = project.beatsPerBar,
-                                    sceneInfo = sceneInfo(project, copyTarget to copySource),
+                                    sceneInfo = sceneInfoNow,
                                     rows = timelineRows(project),
-                                    upcoming = if (transport.playing) sessionUi.upcoming(project.song.size, project.songLoops, songLoop) else -1,
+                                    upcoming = upcomingNow,
                                     songLoops = project.songLoops,
                                     followSong = followSong,
-                                    songStep = { if (transport.playing) songLive.value.songStep else -1 },
+                                    songStep = { if (playingNow) songLive.value.songStep else -1 },
                                     partSteps = project.song.map { project.partSteps(it) },
                                     sheetOf = { i -> com.pocketstudio.app.session.partSheetUi(rhythmVm.project.value, i) },
                                     versions = project.songVersions.size,
-                                    chords = remember(project, englishChords) { com.pocketstudio.app.session.songChordsStrip(project, englishChords) },
-                                ),
+                                    chords = com.pocketstudio.app.session.songChordsStrip(project, englishChords),
+                                )
+                            }
+                            val sessionActions = remember(rhythmVm, openLive) {
                                 SessionActions(
                                     openVersions = { songVersionsOpen = true },
                                     openChords = { songChordsOpen = true },
@@ -3314,7 +3325,11 @@ fun AppRoot() {
                                     openLive = openLive,
                                     whatPlays = { scene -> overviewCh = -1; overviewScene = scene ?: -1 },
                                     openTimeline = { showTimeline = true },
-                                ),
+                                )
+                            }
+                            SessionScreen(
+                                sessionScreenUi,
+                                sessionActions,
                                 arrangeOnly = !simpleView,
                                 simple = simpleView,
                                 top = top,

@@ -247,12 +247,13 @@ class FrameBudget1215Test {
          * the Live 97 (its counter and its two fitted texts once a beat, lot G), the Structure's timeline 140 (its
          * track headers once at the part's change), the Structure's parts 483: each part's row composed again at each
          * 16th (90), the song's clock at each reading. Fixed: 369, what is left composed again at the part's change
-         * (the screen's state built anew in AppRoot.kt, not this lot's file).
+         * (the screen's state built anew in AppRoot.kt, not this lot's file). ECRANS-LENTS-APPROOT (E1b): that state and
+         * its actions kept while what they show stays (AppRoot.kt): 291.
          */
         const val WITNESS_MAX = 50
         const val STILL_MAX = 50
         const val TIMELINE_MAX = 160
-        const val PARTS_MAX = 400
+        const val PARTS_MAX = 300
         const val LIVE_MAX = 110
     }
 }

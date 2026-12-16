@@ -10,7 +10,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -63,6 +61,8 @@ class BenTestActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Lot MENU-TEST-1215 (M3): the first start of this version wipes the old reports and results, once.
+        Robot.nettoyerUneFois(this)
         Robot.look(this)
         reprendre(intent)
         setContent {
@@ -215,8 +215,7 @@ fun BenTestScreen(
 ) {
     var liste by remember { mutableStateOf(false) }
     var micro by remember { mutableStateOf(false) }
-    // « Autres tests », folded by default; kept while « Écoute au micro » or the checklist is open.
-    var autres by remember { mutableStateOf(false) }
+    // « Écoute au micro » and the checklist stay as their own screens (their tests are outside this batch).
     // The checklist part open (its index), null on the home.
     var partieOuverte by remember { mutableStateOf<Int?>(null) }
     val coches = remember(candidats) { mutableStateMapOf<String, Boolean>().apply { candidats.forEach { put(it.id, it.coche) } } }
@@ -327,7 +326,7 @@ fun BenTestScreen(
                     OutlinedButton(onClick = { liste = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_retest_retour")) { Text("Retour") }
                 } else if (libre) {
                     RecetteCarte(recette, notes, ouvrir = { partieOuverte = it }, robot = actions.startRecette)
-                    Accueil(etat, actions, candidats, rates, ouvert = autres, ouvrir = { autres = !autres }, micro = { micro = true }, liste = { liste = true })
+                    Accueil(etat, actions, candidats, rates, micro = { micro = true }, liste = { liste = true })
                 }
                 if (!libre || accueil) {
                     var effacer by remember { mutableStateOf(false) }
@@ -440,12 +439,14 @@ internal fun RecetteEcran(
 
 /**
  * The home (lot MENUS-V19, Benjamin 2026-12-05: « Pourquoi tester, qu'est-ce qui reste, parce qu'il y a trop de
- * menus »): what is left, counted, one main button, « Refaire les ratés » only when some failed, the other tests folded.
+ * menus »): what is left, counted, one main button, « Refaire les ratés » only when some failed. Lot MENU-TEST-1215
+ * (M1, no sub-menu any more): every other test has its own button on this first screen, always shown; « Autres tests »
+ * is a plain title (it replaces the folded list MenusV19Test opened with a touch).
  */
 @Composable
 private fun Accueil(
     etat: Robot.Etat, actions: BenTestActions, candidats: List<Robot.Candidat>, rates: Int,
-    ouvert: Boolean, ouvrir: () -> Unit, micro: () -> Unit, liste: () -> Unit,
+    micro: () -> Unit, liste: () -> Unit,
 ) {
     val ids = candidats.map { it.id }
     val feux = candidats.associate { it.id to it.feu }
@@ -476,24 +477,16 @@ private fun Accueil(
     }
     CompositionLocalProvider(LocalFolding provides false) {
         NeonCard {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClickLabel = if (ouvert) "Replier" else "Déplier", onClick = ouvrir).testTag("bentest_autres"),
-            ) {
-                Box(Modifier.weight(1f)) { SectionLabel("Autres tests") }
-                Text(if (ouvert) "▴" else "▾", color = Neon.TextSecondary)
-            }
-            if (ouvert) {
-                AutreTest("Tout tester", "Tout, environ 1 heure, sans rien toucher.", "bentest_tout", actions.startTout)
-                AutreTest("Scénarios rapides", "Débutant, moyen et pro, environ 7 minutes.", "bentest_scenarios", actions.startScenarios)
-                AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
-                AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
-                AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
-                AutreTest("Moteur seul", "3 morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
-                AutreTest("Moteur seul long", "Les 3 morceaux en boucle pendant 24 min, droit dans le moteur.", "bentest_moteur_seul_long", actions.startMoteurSeulLong)
-                AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
-                AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
-            }
+            Box(Modifier.fillMaxWidth().testTag("bentest_autres")) { SectionLabel("Autres tests") }
+            AutreTest("Tout tester", "Tout, environ 1 heure, sans rien toucher.", "bentest_tout", actions.startTout)
+            AutreTest("Scénarios rapides", "Débutant, moyen et pro, environ 7 minutes.", "bentest_scenarios", actions.startScenarios)
+            AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
+            AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
+            AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
+            AutreTest("Moteur seul", "3 morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
+            AutreTest("Moteur seul long", "Les 3 morceaux en boucle pendant 24 min, droit dans le moteur.", "bentest_moteur_seul_long", actions.startMoteurSeulLong)
+            AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
+            AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
         }
     }
 }

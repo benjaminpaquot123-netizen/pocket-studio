@@ -75,11 +75,15 @@ class T16RollCloseTest {
             compose.onNodeWithTag("step_7").performScrollTo().performTouchInput { longClick() }
             compose.waitForIdle()
             assertTrue("×$n: no sheet", compose.onAllNodesWithTag("roll_menu").fetchSemanticsNodes().isNotEmpty())
-            if (compose.onAllNodesWithTag("roll_$n").fetchSemanticsNodes().isNotEmpty()) {
-                compose.onNodeWithTag("roll_$n").performTouchInput { click() }
+            assertTrue("×$n: no « $n » chip in the sheet", compose.onAllNodesWithTag("roll_$n").fetchSemanticsNodes().isNotEmpty())
+            compose.onNodeWithTag("roll_$n").performTouchInput { click() }
+            compose.waitForIdle()
+            // The pick may close the sheet by itself: open it again, the ✕ must still close it with $n hits set.
+            if (compose.onAllNodesWithTag("roll_menu").fetchSemanticsNodes().isEmpty()) {
+                compose.onNodeWithTag("step_7").performScrollTo().performTouchInput { longClick() }
                 compose.waitForIdle()
             }
-            if (compose.onAllNodesWithTag("roll_menu").fetchSemanticsNodes().isEmpty()) continue
+            assertTrue("×$n: the sheet did not open again", compose.onAllNodesWithTag("roll_menu").fetchSemanticsNodes().isNotEmpty())
             compose.onNodeWithTag("roll_close").performTouchInput { click() }
             compose.waitForIdle()
             assertTrue("×$n: the ✕ left the hit's sheet open", compose.onAllNodesWithTag("roll_menu").fetchSemanticsNodes().isEmpty())

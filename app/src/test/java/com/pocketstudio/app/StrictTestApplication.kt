@@ -19,6 +19,9 @@ class StrictTestApplication : PocketStudioApplication(), TestLifecycleApplicatio
 
     override fun beforeTest(method: Method) {
         MainThreadIo.start()
+        // Lot BANC-PRISTINE-V36: no test asks github.com for the packs' catalogue unless it says so (BenchNetworkEndTest): a
+        // slow network made the fetch outlive its test and the tests after it red (CI 1200).
+        com.pocketstudio.app.testutil.PinnedPackCatalogue.byDefault()
         // Tour 6, lot « stable », follow-up: an uncaught exception of coroutines is the red of the test it is thrown in.
         BenchPristine.watchUncaught()
         // Follow-up 3: Compose's process-wide pump, left stuck by a state written after the last test's last looper run.

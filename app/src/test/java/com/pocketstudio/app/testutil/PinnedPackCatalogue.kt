@@ -14,11 +14,17 @@ import java.util.concurrent.atomic.AtomicInteger
  * phone online would get it, so a screen that refreshes the packs leaves no PackStore work running when its test ends
  * (a slow github.com made the next test red, « the app's work running to the test after it »). After the test, the
  * main looper is run until no PackStore work is left (a refresh goes back to Main between its two IO steps), up to
- * [SETTLE_MS]; only then is the real fetch back for the other tests.
+ * [SETTLE_MS]; only then is the default put back ([byDefault]).
+ *
+ * Lot BANC-PRISTINE-V36 (CI 1200: GestureFuzzTest, ViewModelFuzzTest, TrackSheetTabletScreenshotTest red at
+ * BenchPristine.kt:173, a worker still in PackStore.fetchCatalogue): every screen that refreshes the packs did the same in
+ * tests without this rule. The pinned catalogue is now every Robolectric test's default ([byDefault], called by
+ * StrictTestApplication before each test); a test that measures the real fetch (BenchNetworkEndTest) sets
+ * PackStore.catalogueForTest to null itself. A real seat of the bench (`-Phuman.dir`) keeps the network, as on the phone.
  */
 class PinnedPackCatalogue : ExternalResource() {
     override fun before() {
-        PackStore.catalogueForTest = { CALLS.incrementAndGet(); INDEX }
+        PackStore.catalogueForTest = PINNED
     }
 
     override fun after() {
@@ -32,7 +38,7 @@ class PinnedPackCatalogue : ExternalResource() {
             }
             Thread.sleep(20)
         }
-        PackStore.catalogueForTest = null
+        byDefault()
     }
 
     companion object {
@@ -42,6 +48,13 @@ class PinnedPackCatalogue : ExternalResource() {
         val CALLS = AtomicInteger()
 
         /** The copy of the pinned index (PackStoreTest checks it is the pinned one, byte for byte). */
+        private val PINNED: () -> com.pocketstudio.model.PackIndex? = { CALLS.incrementAndGet(); INDEX }
+
+        /** Every test's catalogue: the pinned one, no network (a real seat of the bench keeps the real fetch). */
+        fun byDefault() {
+            PackStore.catalogueForTest = if (System.getProperty("ps.human.dir").isNullOrBlank()) PINNED else null
+        }
+
         val INDEX by lazy { SoundPacks.parseIndex(File("../project-model/src/test/resources/packs-index.json").readText()) }
     }
 }

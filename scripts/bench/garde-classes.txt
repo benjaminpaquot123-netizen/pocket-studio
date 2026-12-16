@@ -33,3 +33,5 @@ com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest
 com.pocketstudio.app.synth.S17TutoRollBringsDottedTest
 com.pocketstudio.app.audit.AccessibilityScanTest
 *.AideRestes1RecetteHindiTest
+com.pocketstudio.app.coquille.Coquille7GuideOnMixTest
+com.pocketstudio.app.tuto.TutoReadabilityBudgetTest

@@ -8018,7 +8018,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     // --- Harmony (scale lock, chords, progressions, arpeggio, strum) -------------------------
 
     fun setHarmony(harmony: Harmony) {
-        session.edit { p -> p.copy(harmony = harmony) }
+        // BenStudio Test v36, SONS-21: the Acid line's root (« base ») follows the song's key, the nearest one to where it was.
+        session.edit { p ->
+            val acid = if (harmony.scale == Scale.Off) p.acid else {
+                val shift = Math.floorMod(harmony.root - p.acid.root, 12).let { if (it > 6) it - 12 else it }
+                val root = (p.acid.root + shift).let { if (it < 24) it + 12 else if (it > 60) it - 12 else it }
+                p.acid.copy(root = root)
+            }
+            p.copy(harmony = harmony, acid = acid)
+        }
+        if (NativeEngine.isAvailable) NativeEngine.setAcidRoot(project.value.acid.root)
     }
 
     /** A whole chord of the current scale on [pitch], in one tap. */

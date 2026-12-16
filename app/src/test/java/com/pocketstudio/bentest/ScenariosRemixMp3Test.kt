@@ -76,7 +76,9 @@ class ScenariosRemixMp3Test {
         assertTrue("les deux MP3 mêlés", liste.any { s -> generic.all { it in s.label } })
         for (n in generic) assertTrue("$n jamais utilisé", liste.count { n in it.label } >= 4)
         // A different order: not every scenario starts the same way after its mode.
-        assertTrue("ordre des étapes", liste.map { ops(it).dropWhile { op -> op != "vu=remix_start@8000" }.drop(2).firstOrNull() }.toSet().size >= 6)
+        val setup = setOf("tap=top_mode", "tap=mode_card_simple", "vu=remix_back@8000")
+        val firsts = liste.map { s -> ops(s).dropWhile { !it.startsWith("grissans=") }.drop(1).firstOrNull { it !in setup } }
+        assertTrue("ordre des étapes : $firsts", firsts.toSet().size >= 6)
         val styles = liste.map { it.label.substringBefore(':') }.toSet()
         assertTrue("styles ou recettes : ${styles.size}", styles.size >= liste.size)
     }

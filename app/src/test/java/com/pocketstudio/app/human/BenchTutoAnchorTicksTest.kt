@@ -6,12 +6,24 @@ import com.pocketstudio.model.tuto.TutoLevel
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
  * Tour 9 (seats t9-02, t9-04, t9-06, t9-08, t9-10, t9-12): `amenee=tuto:<style>:<chapter>` built the skipped chapters
@@ -43,8 +55,65 @@ class BenchTutoAnchorTicksTest(private val style: String, private val level: Tut
     }
 
     companion object {
+        /** The compose rule [HumanTester] gives this class (its effects' dispatcher): [BenchTutoAnchorTicksThreadTest] checks it. */
+        fun composeRule(): ComposeTestRule = androidx.compose.ui.test.junit4.createEmptyComposeRule()
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun cases(): List<Array<Any>> = TutoCourse.STYLES.flatMap { s -> TutoLevel.values().map { arrayOf<Any>(s, it) } }
+    }
+}
+
+/**
+ * INSTABLES (CI 1176, shard 2/9, `theSkippedChaptersAreTicked[acid_techno Pro]`): the project's opening set its « ready »
+ * on its IO worker (ProjectGate.kt:73) while the bench advanced the test's clock on the main thread, and the screen was
+ * composed on that worker (« Method addObserver must be called on the main thread », KeepAppViewModels, ProjectGate.kt:142).
+ * With an unconfined dispatcher for the effects, the flow's collector resumes on the emitting thread; when the main thread's
+ * clock has just passed the frame's delay, the frame runs there too. The same moment, made to happen: a flow flipped on
+ * another thread while the main thread advances the clock, its value composed with the observer the gate adds.
+ */
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = HumanTester.PHONE)
+class BenchTutoAnchorTicksThreadTest {
+    @get:Rule
+    val compose = BenchTutoAnchorTicksTest.composeRule()
+
+    @Test
+    fun aValueSetOnAnotherThreadIsComposedOnTheMainThread() {
+        repeat(ROUNDS) { round ->
+            val ready = MutableStateFlow(false)
+            val offMain = java.util.concurrent.atomic.AtomicReference<String?>(null)
+            val scenario = ActivityScenario.launch(ComponentActivity::class.java)
+            try {
+                scenario.onActivity { a ->
+                    a.setContent {
+                        val shown by ready.collectAsStateWithLifecycle()
+                        if (Looper.myLooper() != Looper.getMainLooper()) offMain.compareAndSet(null, "composed on ${Thread.currentThread().name}")
+                        if (shown) DisposableEffect(Unit) {
+                            val observer = LifecycleEventObserver { _, _ -> }
+                            runCatching { a.lifecycle.addObserver(observer) }.onFailure { offMain.compareAndSet(null, it.message) }
+                            onDispose { runCatching { a.lifecycle.removeObserver(observer) }.onFailure { offMain.compareAndSet(null, it.message) } }
+                        }
+                    }
+                }
+                compose.waitForIdle()
+                val flips = Thread { repeat(FLIPS) { if (offMain.get() == null) { ready.value = !ready.value; Thread.sleep(0, 200_000) } } }
+                compose.mainClock.autoAdvance = false
+                flips.start()
+                while (flips.isAlive) compose.mainClock.advanceTimeBy(48)
+                flips.join()
+                compose.mainClock.autoAdvance = true
+                compose.waitForIdle()
+                assertTrue("round $round: ${offMain.get()}", offMain.get() == null)
+            } finally {
+                compose.mainClock.autoAdvance = true
+                scenario.close()
+            }
+        }
+    }
+
+    private companion object {
+        const val ROUNDS = 3
+        const val FLIPS = 3_000
     }
 }

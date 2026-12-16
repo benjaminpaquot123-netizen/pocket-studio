@@ -692,6 +692,17 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
     }
 }
 
+/** The phone's « retour » key, pressed for the robot (main thread). */
+internal object RetourTelephone {
+    /** Presses it; true when something took it. [windows]: the app's windows, oldest first. */
+    fun appuyer(studio: ComponentActivity?, windows: List<View>): Boolean {
+        val d = studio?.onBackPressedDispatcher ?: return false
+        if (!d.hasEnabledCallbacks()) return false
+        d.onBackPressed()
+        return true
+    }
+}
+
 /** [Appli] on the phone. */
 private class AppliReelle(private val app: Application, private val main: MainThread, private val tracker: Tracker) : Appli {
     init {
@@ -746,10 +757,7 @@ private class AppliReelle(private val app: Application, private val main: MainTh
      * one is there, since with none the system's « retour » would close the studio itself.
      */
     override fun retour() {
-        main.run {
-            val d = (tracker.studio as? ComponentActivity)?.onBackPressedDispatcher ?: return@run
-            if (d.hasEnabledCallbacks()) d.onBackPressed()
-        }
+        main.run { RetourTelephone.appuyer(tracker.studio as? ComponentActivity, WindowInspector.getGlobalWindowViews()) }
     }
 
     // The app's session state, not the engine (no part index in the probe): an engine hook is for an app lot.

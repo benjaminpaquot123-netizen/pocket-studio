@@ -83,7 +83,11 @@ e83a2c698ed81fd032c9a18d029e04ee2d8e451a
 f2a6b3c238c9d75dcd5bd54dbb5caecaf680c1b7
 2970cec91d4669a745928052df457d40342b2c7b
 050efc3f3b231d1ebec950fb44baeaa9f4eb4207
-fa40f6ca8e8b893c351476d8741d9a44b8e4ff3d"
+fa40f6ca8e8b893c351476d8741d9a44b8e4ff3d
+caf6c6d2b04a009ed2f76be2f76a06019f949dd0
+b26ae6b466f605ed586132bc792991b7fe9aca5e
+a045841d28c7a794fd59b0c61524077ff80bbad2
+4342de05397d66b302cf261757c09ad9b5f3dfa0"
 # Lot « file-rapide » (2026-12-15): a hand merge that brings only texts (every file it changes on the integration is
 # a .md) is not a way around the portal: no code, no test, no reference image enters by it. It passes, named. Runs
 # 1132, 1144 and 1151 were red on such merges, and each one cost a pardon line above and a full CI. Anything else

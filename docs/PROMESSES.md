@@ -117,3 +117,4 @@
 - [ ] 2026-12-15 écouter le remix sur les 2 vraies chansons d'exemple de Benjamin (gardées hors git) une fois l'atelier de découpe réparé
 - [x] 2026-12-15 règle Petit Poucet gravée pour chaque audit. État : tenu, CLAUDE.md et GABARIT-FICHES-V3.md (eq/regle-sieges-v2).
 - [x] 2026-12-15 10 discussions permises si elles ne se marchent pas dessus. État : tenu, CLAUDE.md « Chef d'orchestre » (eq/regle-sieges-v2).
+- [x] 2026-12-16 liste de fichiers autorisés pour le mode auto (choix 1A) : tenu, bf8702bcc

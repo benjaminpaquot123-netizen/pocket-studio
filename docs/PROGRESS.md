@@ -1,5 +1,6 @@
 # Avancement
 
+- 2026-12-16 : paquet 30 entré (4666112eb, CI 1192 verte, fast-forward) : CODE-REMIX 298b69a9d, BENTEST-REMIX 7d9aa6fac, HUMANTESTER-V2 822ea9e8 (règle Compose v2 par défaut) ; avant lui SCAN-CLASSES (80d15bcd8, CI 1187 verte). En cours : BENTEST-V36 (v36 depuis 4666112eb), BANC-INSTABLE-SELFTEST. Prochaine étape exacte : reste CODE-REMIX (ouverture Atelier/Découpe à froid), rejeu des 76 sièges en règle v2, atelier-rangement:42 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-16 08 h 5x : paquet 28 entré (561991a54, CI 1181 verte ; pardon ddcfba5e5 approuvé par Benjamin). Ouvert : PERMS-1216.
 - 2026-12-16 : paquet 28 entré (robot-oracles-2 e1793f3da, banc-instable-ancres 9ca9c46a, écrans-lents-approot 177849c1 ; CI 1178 verte à la relance sur 9885037c5, refusionné sur 9c895b872).
 - 2026-12-16 : paquet 29 entré (moteur-affiche 23e2326c ; CI 1179 verte sur ddcfba5e5) : la raison du repli MMAP s'affiche en français. Paquet 28 en relance (CI 1178), à refusionner sur l'intégration.

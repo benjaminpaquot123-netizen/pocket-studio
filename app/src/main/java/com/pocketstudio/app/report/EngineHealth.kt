@@ -1,6 +1,7 @@
 package com.pocketstudio.app.report
 
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.engine.OutputFallback
 import com.pocketstudio.engine.StreamInfo
 import kotlin.math.log10
 
@@ -126,10 +127,24 @@ object HealthMonitor {
         if (i.sampleRate <= 0 || i.framesPerBurst <= 0) return null
         val bursts = "%.0f".format(java.util.Locale.ROOT, i.bufferSize.toDouble() / i.framesPerBurst)
         val latency = if (i.outputLatencyMs >= 0) ", latence ${"%.0f".format(java.util.Locale.ROOT, i.outputLatencyMs)} ms" else ""
-        return "Sortie audio : ${if (i.exclusive) "exclusive" else "partagée"}, ${if (i.aaudio) "AAudio" else "OpenSL"}, " +
+        val reason = if (i.exclusive) null else fallbackText(i.fallback)?.let { " (raison : $it)" }
+        return "Sortie audio : ${if (i.exclusive) "exclusive" else "partagée"}${reason.orEmpty()}, ${if (i.aaudio) "AAudio" else "OpenSL"}, " +
             "${if (i.mmap) "MMAP" else "sans MMAP"}, ${i.sampleRate} Hz, bloc ${i.framesPerBurst}, " +
             "tampon ${i.bufferSize} ($bursts blocs) sur ${i.bufferCapacity}" +
             (if (xrunsKnown(i)) "" else ", décrochages non mesurés") + latency
+    }
+
+    /** Why a shared stream is shared, in plain words; null: no reason to give (none, or unknown). */
+    internal fun fallbackText(f: OutputFallback): String? = when (f) {
+        OutputFallback.None, OutputFallback.Unknown -> null
+        OutputFallback.SharedAsked -> "mode partagé demandé (test de latence)"
+        OutputFallback.ExclusiveRefused -> "le téléphone refuse le mode exclusif"
+        OutputFallback.ExclusiveRetryFailed -> "le mode exclusif n'a pas pu rouvrir, repli en partagé"
+        OutputFallback.LowLatencyRefused -> "le téléphone refuse la faible latence"
+        OutputFallback.NoMMap -> "mode MMAP non utilisé"
+        OutputFallback.OpenFailed -> "la sortie n'a pas pu s'ouvrir"
+        OutputFallback.MMapDenied -> "le téléphone refuse le mode MMAP à l'appli, l'exclusif en a besoin"
+        OutputFallback.NoMMapOnPhone -> "ce téléphone n'a pas de mode MMAP, l'exclusif en a besoin"
     }
 
     /**

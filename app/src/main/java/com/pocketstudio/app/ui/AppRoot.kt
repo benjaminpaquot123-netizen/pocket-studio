@@ -2294,12 +2294,16 @@ fun AppRoot() {
     // came on; going on to another step without an answer is « Plus tard » (the built-in sounds, the card gone for good).
     val tutoKitCardUp = tutoKitFailed || tutoKitHeld || tutoKitOffer == com.pocketstudio.model.tuto.TutoKit.Offer.Ask ||
         (tutoKitOffer as? com.pocketstudio.model.tuto.TutoKit.Offer.Download)?.missing?.isNotEmpty() == true
+    // BenStudio Test v36 (TUTOA-21, TUTOB-31, TUTOA-24, TUTOA-16): a jump to another chapter (« Chapitres ») is no
+    // answer: the card goes with the user to that chapter, no kit chosen for them. « Suivant » in its chapter stays « Plus tard ».
+    // The step is kept as « chapter/step » (no second state: AppRoot is at the JVM's method size limit). The ready step
+    // hides the card (« sa carte te le propose plus loin »): leaving it is no answer, the card's first step is the next one.
     var tutoKitFirstStep by rememberSaveable(tutoKitStyle) { mutableStateOf<String?>(null) }
-    val tutoKitStepNow = tutoKitUi?.current?.id
+    val tutoKitStepNow = tutoKitUi?.let { "${it.chapter}/${it.current?.id?.takeIf { id -> id != "ready" } ?: return@let null}" }
     LaunchedEffect(tutoKitStepNow, tutoKitCardUp) {
         if (!tutoKitCardUp || tutoKitStepNow == null) return@LaunchedEffect
         val first = tutoKitFirstStep
-        if (first == null) tutoKitFirstStep = tutoKitStepNow
+        if (first == null || first.substringBefore('/') != tutoKitStepNow.substringBefore('/')) tutoKitFirstStep = tutoKitStepNow
         else if (first != tutoKitStepNow && !tutoKitAsked) {
             tutoKitFailed = false
             tuto.setKit(com.pocketstudio.model.tuto.TutoProgress.KIT_BUILT_IN)

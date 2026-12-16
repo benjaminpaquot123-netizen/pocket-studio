@@ -1,6 +1,7 @@
 # Avancement
 
 - 2026-12-16 : paquet 26 entré (REMIX-CODE 68aa9cce4, MODE-1215 cf693ef51, MENU-TEST-1215 d6d215b1 ; AideRestes1RecetteHindiTest ajoutée à garde-classes.txt) : pré-vol vert, CI 1177 verte du premier coup sur 77d2a85d4.
+- 2026-12-16 04 h 3x : intégration 868163725 (paquet 26 entré, CI 1177). BenStudio Test v35 envoyée (868163725). Ouverts : MOTEUR-AFFICHE, ROBOT-ORACLES-2. Prochaine étape exacte : attendre le rapport v35 de Benjamin.
 
 2026-12-16 02:49 : paquet 25 entré (banc-file-lente-1215 ; CI 1176 verte sur aa91b6eee) ; menu-test-1215 sorti, rouge (AideRestes1RecetteHindiTest : changelog hindi pas suivi). Prochaine étape exacte : menu-test corrigé et mode-1215 (remix-code corrigé) au paquet suivant (`docs/audits/ultra/EN-COURS.md`).
 

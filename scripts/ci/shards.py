@@ -380,6 +380,58 @@ def merge_roborazzi(shard_dirs, into):
     return summary if seen else None
 
 
+COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+TOP_DECL = re.compile(r"^(?:[a-z]+ )*(?:class|object|interface) +(\w+)", re.M)
+IGNORE_ALIAS = re.compile(r"^import +org\.junit\.Ignore +as +(\w+)", re.M)
+
+
+def source_ignores(roots, classes):
+    """{top-level class: tests @Ignore'd in its test source} for the classes declared under the roots (any file name).
+    Under org.gradle.test-retry (-Ptest.retry) the JUnit XML loses the assumption's message (CI 1162):
+    a bare <skipped/> then no longer tells an @Ignore from an assumption, the source does.
+    A class whose declaration is not found is left out (the caller keeps the XML count)."""
+    wanted = {}
+    for cls in classes:
+        wanted.setdefault(cls.rsplit(".", 1)[-1], set()).add(cls)
+    counts = {}
+    for root in roots:
+        for path in sorted(glob.glob(os.path.join(root, "**", "*.kt"), recursive=True)
+                           + glob.glob(os.path.join(root, "**", "*.java"), recursive=True)):
+            with open(path, encoding="utf-8") as f:
+                text = COMMENT.sub("", f.read())
+            package = re.search(r"^package +([\w.]+)", text, re.M)
+            package = package.group(1) + "." if package else ""
+            names = ["Ignore", "org.junit.Ignore"] + IGNORE_ALIAS.findall(text)
+            ignore = re.compile(r"@(?:%s)\b(?!\.)" % "|".join(re.escape(n) for n in names))
+            decls = [m for m in TOP_DECL.finditer(text) if package + m.group(1) in wanted.get(m.group(1), ())]
+            if not decls:
+                continue
+            starts = []
+            for m in TOP_DECL.finditer(text):
+                # The class's own annotations belong to it: going up, blank lines (a removed KDoc), « @ » lines and
+                # indented or « ) » lines (a multi-line annotation) are its head; any other line at column 0 ends it.
+                start = m.start()
+                while start > 0:
+                    prev = text.rfind("\n", 0, start - 1)
+                    line = text[prev + 1:start - 1]
+                    if line.strip() and not (line.lstrip().startswith(("@", ")")) or line[:1].isspace()):
+                        break
+                    start = prev + 1
+                starts.append((start, m))
+            for i, (start, m) in enumerate(starts):
+                cls = package + m.group(1)
+                if cls not in wanted.get(m.group(1), ()):
+                    continue
+                end = starts[i + 1][0] if i + 1 < len(starts) else len(text)
+                head, body = text[start:m.start()], text[m.start():end]
+                if ignore.search(head):     # the whole class @Ignore'd: each of its tests is
+                    n = max(1, len(re.findall(r"@(?:org\.junit\.)?Test\b", body)))
+                else:
+                    n = len(ignore.findall(body))
+                counts[cls] = counts.get(cls, 0) + n
+    return counts
+
+
 def cmd_check(args):
     n = args.shards
     problems, red, plans, alls, shard_dirs = [], [], {}, {}, []
@@ -447,6 +499,9 @@ def cmd_check(args):
             problems.append(f"{cls} ran in shards {', '.join(map(str, ks))}")
     known = getattr(args, "known_skips", KNOWN_SKIPS)
     known_ignored = getattr(args, "known_ignored", KNOWN_IGNORED)
+    roots = getattr(args, "ignores_from_source", None)
+    if roots:
+        ignores = {**ignores, **source_ignores(roots, skips)}
     for cls, count in sorted(skips.items()):
         if cls not in known:
             problems.append(f"{cls} saute {count} test(s) (assume ou @Ignore) et n'est pas dans la liste connue "
@@ -566,7 +621,7 @@ def cmd_selftest(_args):
             f.write("".join(f"{c}\t{s}\n" for c, s in durations.items()))
 
         def run(tag, lose=None, twice=None, red=None, drop_shard=None, stray=None, skips=None, known=None, ignores=None,
-                known_ignored=None, model_red=None):
+                known_ignored=None, model_red=None, src=None):
             base = os.path.join(tmp, tag)
             for k in (1, 2, 3):
                 if k == drop_shard:
@@ -592,7 +647,8 @@ def cmd_selftest(_args):
                     json.dump({"summary": {"total": 10, "changed": k, "added": 0}, "results": [{"type": "changed", "k": k}]}, f)
             out = os.path.join(base, "merged")
             code = cmd_check(argparse.Namespace(dir=base, shards=3, merge_into=out, known_skips=known or {},
-                                                known_ignored=known_ignored or {}))
+                                                known_ignored=known_ignored or {},
+                                                ignores_from_source=[src] if src else None))
             return code, out
 
         devnull = open(os.devnull, "w")
@@ -629,6 +685,39 @@ def cmd_selftest(_args):
             expect("check: a known @Ignore passes",
                    run("ignore-known", ignores={"com.x.T05Test": 1}, known={"com.x.T05Test": 1},
                        known_ignored={"com.x.T05Test": 1})[0] == 0)
+            # CI 1162: under org.gradle.test-retry the XML loses the assumption's message (<skipped/> bare), so the
+            # @Ignore count comes from the test sources (--ignores-from-source), never from a bare <skipped/>.
+            src = os.path.join(tmp, "src")
+            os.makedirs(os.path.join(src, "com", "x"))
+            t05 = os.path.join(src, "com", "x", "T05Test.kt")
+            with open(t05, "w", encoding="utf-8") as f:
+                f.write("package com.x\nclass T05Test {\n    @Test fun a() { assumeTrue(false) }\n}\n")
+            expect("check: under test-retry, bare assumption skips of a known class pass (CI 1162)",
+                   run("retry-assume", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2}, src=src)[0] == 0)
+            with open(t05, "w", encoding="utf-8") as f:
+                f.write("package com.x\nclass T05Test {\n    @Ignore(\"x\")\n    @Test fun a() {}\n}\n")
+            expect("check: under test-retry, a new @Ignore in the source is refused",
+                   run("retry-ignore", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2}, src=src)[0] == 1)
+            expect("check: under test-retry, a known @Ignore in the source passes",
+                   run("retry-ignore-known", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2},
+                       known_ignored={"com.x.T05Test": 1}, src=src)[0] == 0)
+            os.remove(t05)
+            with open(os.path.join(src, "com", "x", "Shared.kt"), "w", encoding="utf-8") as f:
+                f.write("package com.x\nimport org.junit.Ignore as Off\n\nclass T04Test {\n    @Test @Ignore fun a() {}\n}\n\n"
+                        "@RunWith(X::class)\nclass T05Test {\n    @Test fun a() {}\n    // @Ignore\n    @Test @Off fun b() {}\n}\n")
+            expect("check: under test-retry, an @Ignore after another annotation, in a file named otherwise, is refused",
+                   run("retry-ignore-shared", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2}, src=src)[0] == 1)
+            expect("check: under test-retry, the @Ignore of another class of the same file is not counted",
+                   run("retry-ignore-shared-known", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2},
+                       known_ignored={"com.x.T05Test": 1}, src=src)[0] == 0)
+            expect("check: under test-retry, a class whose source is not found falls back to the XML count",
+                   run("retry-no-source", ignores={"com.x.T06Test": 1}, known={"com.x.T06Test": 1}, src=src)[0] == 1)
+            with open(os.path.join(src, "com", "x", "Shared.kt"), "w", encoding="utf-8") as f:
+                f.write("package com.x\n\nclass T04Test {\n    @Test fun a() {}\n}\n\n@Ignore\n/** Why. */\n@Config(\n    sdk = [33]\n)\n"
+                        "class T05Test {\n    @Test fun a() {}\n    @Test fun b() {}\n}\n")
+            expect("check: under test-retry, a class @Ignore above a KDoc and a multi-line annotation is refused",
+                   run("retry-ignore-class", ignores={"com.x.T05Test": 2}, known={"com.x.T05Test": 2},
+                       known_ignored={"com.x.T05Test": 1}, src=src)[0] == 1)
             expect("check: a known skip passes", run("skip-known", skips={"com.x.T05Test": 1},
                                                      known={"com.x.T05Test": 1})[0] == 0)
         finally:
@@ -677,7 +766,7 @@ def cmd_selftest(_args):
 # « quick » job computes it once, output « version_code »). Every job that builds or names the version sets it with
 # this one shell line, the same everywhere (tour 11, G7).
 VERSION_LINE = 'echo "VERSION_CODE=${{ needs.quick.outputs.version_code }}" >> "$GITHUB_ENV"'
-VERSION_JOBS = ("tests", "sound", "live", "apk", "publish")
+VERSION_JOBS = ("tests", "sound", "live", "reels", "apk", "publish")
 
 
 def version_code_problems(jobs):
@@ -782,10 +871,49 @@ def cmd_mesure(args):
     return 1 if over else 0
 
 
+# Lot « file-rapide » (Réglage 5 of docs/REGLES-CHEF.md; Benjamin, 2026-12-14: « je fais cet audit toutes les semaines
+# et ça redevient lent »). The three ways the queue grew slow again, each refused here for good:
+#   - the job every other job waits for grew (10 s in November, 338 s on 2026-12-14): it is seconds, and it holds no
+#     bench test, no pre-flight and no Gradle (they are the job « outils », beside the long jobs);
+#   - a long job waiting for the bench tests: only « publish » does;
+#   - fewer shards for the app's tests (20 minutes of tests in each of six on 2026-12-14).
+QUICK_MAX = 5
+QUICK_FORBIDDEN = ("pre-vol.sh", "controles-rapides.sh", "gradlew", "scripts/bench/test_", "scripts/ci/test_")
+SHARDS_MIN = 9
+
+
+def queue_problems(jobs):
+    problems = []
+    by_id = {j.split(":", 1)[0]: j for j in jobs}
+    quick = by_id.get("quick")
+    if quick is None:
+        problems.append("no job « quick »: every long job reads the run's scope from it")
+    else:
+        m = re.search(r"(?m)^    timeout-minutes:\s*(\d+)\s*$", quick)
+        if m and int(m.group(1)) > QUICK_MAX:
+            problems.append(f"job « quick » may run {m.group(1)} minutes (limit {QUICK_MAX}): every job waits for it, "
+                            f"a check of more than seconds goes to the job « outils »")
+        for word in QUICK_FORBIDDEN:
+            for line in quick.splitlines():
+                if word in line and not line.lstrip().startswith("#"):
+                    problems.append(f"job « quick » runs « {line.strip()} »: every job waits for it, bench tests, "
+                                    f"pre-flight and Gradle go to the job « outils »")
+    if "outils" not in by_id:
+        problems.append("no job « outils »: the bench tests and the pre-flight run beside the long jobs")
+    for jid, j in by_id.items():
+        m = re.search(r"(?m)^    needs:\s*(.+)$", j)
+        needs = re.findall(r"[\w-]+", m.group(1)) if m else []
+        if "outils" in needs and jid != "publish":
+            problems.append(f"job « {jid} » waits for the job « outils »: only « publish » does (minutes lost on "
+                            f"every run)")
+    return problems
+
+
 def cmd_policy(args):
     """The permanent rule (Benjamin, 2026-11-24: fast CI, many checks side by side, for the rest of the project):
     every job of the workflow has a time limit of POLICY_MAX minutes at most, the unit tests stay a matrix of shards,
-    and the shard counts written in the workflow agree. A job that grows past the limit is split, not given more time."""
+    and the shard counts written in the workflow agree. A job that grows past the limit is split, not given more time.
+    Since the lot « file-rapide »: queue_problems() above."""
     text = open(args.workflow, encoding="utf-8").read()
     body = text.split("\njobs:\n", 1)[1] if "\njobs:\n" in text else ""
     jobs = re.split(r"(?m)^  (?=[A-Za-z_][\w-]*:\s*$)", body)[1:]
@@ -808,6 +936,10 @@ def cmd_policy(args):
         counts = set(re.findall(r"matrix\.shard \}\}/(\d+)", text)) | set(re.findall(r"--shards (\d+)", text))
         if counts != {str(n)}:
             problems.append(f"shard counts disagree: matrix has {n}, the workflow writes {sorted(counts)}")
+        if n < SHARDS_MIN:
+            problems.append(f"{n} shards for the unit tests (at least {SHARDS_MIN}): a shard that grows is split, "
+                            f"shards are never merged back")
+    problems += queue_problems(jobs)
     problems += version_code_problems(jobs)
     problems += song_bench_problems(jobs)
     for pr in problems:
@@ -833,6 +965,8 @@ def main():
     p.add_argument("dir")
     p.add_argument("--shards", type=int, required=True)
     p.add_argument("--merge-into")
+    p.add_argument("--ignores-from-source", action="append",
+                   help="test source root: count @Ignore there, not in the XML (runs with -Ptest.retry)")
     p.set_defaults(func=cmd_check)
     p = sub.add_parser("policy")
     p.add_argument("workflow", nargs="?", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "ci.yml"))

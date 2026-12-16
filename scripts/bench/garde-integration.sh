@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Guard of the integration (tour 11, G2; PLAN-TOUR-10 § 9.2): every first-parent merge of the integration is the
 # portal's own: « Merge team … » (scripts/bench/fusion-equipes.sh) or « Portal traces … ». A hand merge outside the
-# portal (1656c7932, tour 10) turns « Quick checks » red.
+# portal (1656c7932, tour 10) turns the CI's bench tests red. A hand merge of texts only (.md) passes, named; so does
+# the entry of a package that names its green CI and brings exactly the code of the package's head.
 #   scripts/bench/garde-integration.sh [--fetch] [--integration <branch>] [--depuis <commit>] [<head>]
 # The head (HEAD by default) is what CI runs on: a package head that contains the integration. The integration checked
 # is the part of it this head holds: its merge base with origin/<integration>, walked by first parents back to the
@@ -72,6 +73,40 @@ df080569c0e8afa31c6e9eb114433f330f536716
 97495bc391816164cf22bf263c53bbac45ad709f
 0fdbdf9c3c38c8934d3be5390c0f50fea6ad82ca
 37a6ff466a9dfaecbb83c1790ee82fd69bf03fed"
+# Lot « file-rapide » (2026-12-15): a hand merge that brings only texts (every file it changes on the integration is
+# a .md) is not a way around the portal: no code, no test, no reference image enters by it. It passes, named. Runs
+# 1132, 1144 and 1151 were red on such merges, and each one cost a pardon line above and a full CI. Anything else
+# (one file that is not a .md, or a merge that cannot be read) is refused as before.
+# A text is a .md at the root or under docs/ (the same rule as scripts/ci/etendue.py): a .md that ships inside the app
+# or sits beside a script is read by the app or by a test, it is code here. A .md of docs/ that a test reads still
+# passes this guard; the CI's scope does not let it by (etendue.py: a full run).
+not_a_text() { grep -Eqv '^([^/]+|docs/.+)\.md$'; } # stdin: file names; true when one of them is not a text
+texts_only() { # <merge>
+  local files
+  files="$(git diff --name-only "$1^1" "$1" 2> /dev/null)" || return 1
+  [ -n "$files" ] || return 1
+  ! printf '%s\n' "$files" | not_a_text
+}
+# Same lot: the entry of a package (the chef's merge once its CI is green) is not a way around the portal either,
+# when two things hold: its message names the package and its green CI (« Merge package … (CI 1154 green) … »,
+# the line scripts/bench/entree-paquet.sh prints), and the code after the merge is exactly the code of the package's
+# head, the one that CI judged (the two differ by texts only: what the chef wrote meanwhile). Run 1156 was red on
+# 37a6ff466. A package that did not hold the integration's code, or a merge that names no green CI, is refused.
+# The message also names the head it merges (a short sha of the merge's second parent): the green CI it cites is
+# tied to the code that enters, and scripts/bench/paquet-verifie.sh can be asked about that very commit.
+package_entry() { # <merge> <subject>
+  local files second word named=1
+  printf '%s\n' "$2" | grep -Eqi '(package|paquet) ' || return 1
+  printf '%s\n' "$2" | grep -Eq 'CI [0-9]+ green' || return 1
+  second="$(git rev-parse -q --verify "$1^2^{commit}" 2> /dev/null)" || return 1
+  # Word by word: a branch name that ends in a date (eq/paquet-20261215) must not eat the space before the sha.
+  for word in $(printf '%s\n' "$2" | tr -c '0-9a-zA-Z' '\n' | grep -Ex '[0-9a-f]{7,40}'); do
+    case "$second" in "$word"*) named=0 ;; esac
+  done
+  [ "$named" = 0 ] || return 1
+  files="$(git diff --name-only "$1^2" "$1" 2> /dev/null)" || return 1
+  ! printf '%s\n' "$files" | grep . | not_a_text
+}
 bad="$(printf '%s\n' "$merges" | grep -Ev '^[0-9a-f]+ (Merge team |Portal traces )' | grep . || true)"
 if [ -n "$bad" ]; then
   kept=""
@@ -80,6 +115,10 @@ if [ -n "$bad" ]; then
     full="$(git rev-parse -q --verify "$h^{commit}" 2> /dev/null || true)"
     if [ -n "$full" ] && printf '%s\n' $pardons | grep -qx "$full"; then
       echo "garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : $line"
+    elif [ -n "$full" ] && texts_only "$full"; then
+      echo "garde-integration : fusion à la main de textes seuls : $line"
+    elif [ -n "$full" ] && package_entry "$full" "${line#* }"; then
+      echo "garde-integration : entrée de paquet : $line"
     else
       kept="$kept$line"$'\n'
     fi
@@ -93,4 +132,4 @@ if [ -n "$bad" ]; then
   echo "Une fusion dans l'intégration passe par le portail (scripts/bench/fusion-equipes.sh). Défaire celle-ci (git revert -m 1) ou la refaire par le portail." >&2
   exit 1
 fi
-echo "garde-integration : $count fusion(s) de $integration depuis le gel (${depuis:0:9}), toutes du portail."
+echo "garde-integration : $count fusion(s) de $integration depuis le gel (${depuis:0:9}), toutes du portail, pardonnées, de textes seuls ou entrées de paquet."

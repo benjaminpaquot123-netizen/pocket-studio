@@ -39,7 +39,7 @@ object ScenariosRemixMp3 {
         scen(
             "s_courte", "Simple, version courte : importe remix-exemple-1.mp3 dans Remix, « Découper » en « Phrases », coche le premier bout, « Dans le morceau », ✕, ▶, ■, puis rouvre",
             "Un seul bout part dans le morceau (un message le dit) : la durée affichée est courte, quelques secondes ; il joue sans silence ni saturation ; rouvert, la piste du bout est là.", 75,
-            SIMPLE + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;jouer;sonne;propre;arreter;memoprojet;choix;tap=launch_continue;pause=1500;vuexp=^tab_;egalprojet",
+            SIMPLE + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;jouer;sonne;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;vuexp=^tab_;egalprojet",
         ),
         scen(
             "s_longue", "Simple, écoute longue : importe remix-exemple-2.mp3 dans Remix, ▶, laisse jouer 30 secondes sans rien toucher, ■, puis rouvre",
@@ -84,7 +84,7 @@ object ScenariosRemixMp3 {
         scen(
             "p_melange", "Pro, mélange des deux chansons : importe remix-exemple-1.mp3 puis remix-exemple-2.mp3 dans Remix, coupe un bout de chacune, puis Structure, « Mes bouts », ✕, l'onglet Mix, ▶, rouvre",
             "« Mes bouts » montre des bouts des deux chansons, chacun de sa couleur ; le morceau mêlé joue sans silence ni saturation ; rouvert, les pistes des deux sont là.", 90,
-            PRO + ";tap=tab_Structure;tap=my_pieces;vu=my_pieces_sheet@5000;vuexp=^workshop_tile_;tap=workshop_back;pasvu=my_pieces_sheet;tap=tab_Mix;jouer;sonne;propre;arreter;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;egalprojet",
+            PRO + ";tap=tab_Structure;tap=my_pieces;vu=my_pieces_sheet@5000;vuexp=^workshop_tile_;tap=workshop_back;pasvu=my_pieces_sheet;tap=tab_Mix;jouer;sonne;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
         scen(
             "p_annuler_refaire", "Pro, annuler puis refaire : importe remix-exemple-2.mp3 dans Remix, « Découper » en « Un bout », « Dans le morceau », ✕, Annuler en haut, puis Refaire, rouvre",
@@ -97,9 +97,9 @@ object ScenariosRemixMp3 {
             PRO + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;memo=cut_count;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;egalprojet;tap=remix_cut_thumb;vu=cut_screen@10000;egal=cut_count",
         ),
         scen(
-            "p_tempo", "Pro, au tempo du morceau plus lent : importe remix-exemple-2.mp3 dans Remix, « Au tempo », − sur le tempo en haut, S sur la batterie, ▶, ■, rouvre",
+            "p_tempo", "Pro, au tempo du morceau plus lent : importe remix-exemple-2.mp3 dans Remix, « Caler au tempo » laissé allumé, − sur le tempo en haut, S sur la batterie, ▶, ■, rouvre",
             "La chanson suit le tempo du morceau ; plus lente d'un cran, la batterie seule joue sans silence ni saturation ; rouvert, le tempo est le même.", 70,
-            PRO + ";tap=remix_follow_tempo;memo=top_tempo;tap=top_tempo_minus;change=top_tempo;tap=stem_solo_0;jouer;sonne;propre;tap=stem_solo_0;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;egalprojet",
+            PRO + ";vu=remix_follow_tempo;memo=top_tempo;tap=top_tempo_minus;change=top_tempo;tap=stem_solo_0;jouer;sonne;propre;tap=stem_solo_0;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
     )
 }

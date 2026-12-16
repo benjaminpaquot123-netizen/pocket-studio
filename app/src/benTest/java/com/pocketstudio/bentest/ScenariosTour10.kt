@@ -134,6 +134,9 @@ class ScenariosTour10(
                     }
                     "sonne" -> if (attendre(3_000) { sonde.lire().let { l -> l.playing && l.peak > 0.001f } }) vu += "le son sort"
                         else throw Rouge("pas de son 3 s après le départ (crête ${sonde.lire().peak})")
+                    // A preview (a Pad Live pad, a library sound, the Slice peak) sounds without the transport.
+                    "crete" -> if (attendre(3_000) { sonde.lire().peak > 0.001f }) vu += "la pré-écoute sonne"
+                        else throw Rouge("pré-écoute muette 3 s après le geste (crête ${sonde.lire().peak})")
                     "arret" -> if (attendre(5_000) { !sonde.lire().playing }) vu += "la lecture s'arrête" else throw Rouge("la lecture tourne encore 5 s après l'arrêt")
                     "tampon0" -> tampon0 = sonde.lire().buffer
                     "tampon" -> {
@@ -415,7 +418,7 @@ class ScenariosTour10(
         /** The recipe's steps (a test checks every recipe uses only these). */
         val OPS = setOf(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
-            "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
+            "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "crete", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
             "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet", "grissi", "grissans",
         )

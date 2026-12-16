@@ -225,6 +225,9 @@ class RemixActions(
  * beside it (the pieces cut on the left, the song they go into on the right); alone otherwise.
  */
 @Composable
+internal fun WhenShelfRead(store: CutShelfStore?, content: @Composable () -> Unit) = content()
+
+@Composable
 internal fun CutWithStructure(structure: (@Composable () -> Unit)?, cut: @Composable () -> Unit) {
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         val side = (maxWidth * 0.4f).coerceIn(360.dp, 560.dp)

@@ -62,6 +62,9 @@ class CutShelfStore internal constructor(
 
     val shelf: StateFlow<CutShelf> get() = state
 
+    /** How the shelf came back once read (stub). */
+    val read: StateFlow<ShelfHealth?> = MutableStateFlow(ShelfHealth.Sound)
+
     /** How the shelf came back from the phone: the workshop says so when a backup, or nothing, came back. */
     val health: ShelfHealth get() { ensureLoaded(); return file.health }
 

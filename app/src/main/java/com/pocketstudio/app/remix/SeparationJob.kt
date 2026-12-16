@@ -100,6 +100,9 @@ object SeparationJob {
         _state.value = SeparationState.Cancelled(download = now is SeparationState.DownloadingModel)
     }
 
+    /** A new job starts (stub). */
+    fun begin() {}
+
     /** Clears a finished or failed result once the screen has shown it. */
     fun dismiss() {
         _state.compareAndSet(_state.value.takeIf { !it.busy } ?: return, SeparationState.Idle)

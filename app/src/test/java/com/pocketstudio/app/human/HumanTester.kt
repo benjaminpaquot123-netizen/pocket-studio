@@ -76,9 +76,17 @@ import java.time.Duration
  * Audit ultra tour 0: Android's player takes the app's float previews as a phone's does ([BenchAudioTrack]).
  */
 @Config(shadows = [BenchAudioTrack::class])
-abstract class HumanTester(private val seat: String) {
+abstract class HumanTester(
+    private val seat: String,
+    /**
+     * The compose rule (INSTABLES, CI 1176): the v1 rule by default (an unconfined dispatcher for the effects: a flow the app
+     * sets on a worker resumes its collector there, and a frame due on the test's clock can run there too); a class whose
+     * screen does that while the bench advances the clock takes the v2 rule (see [BenchTutoAnchorTicksTest.composeRule]).
+     */
+    composeRule: () -> androidx.compose.ui.test.junit4.ComposeTestRule = { createEmptyComposeRule() },
+) {
     @get:Rule
-    val compose = createEmptyComposeRule()
+    val compose = composeRule()
     /**
      * PLAN-RESTE 4.5: the state inherited from the test before must be pristine (else: red, naming that test). A real seat
      * ([drive], `-Phuman.dir`) is not made red: the state is put back and the leak written in its journal (review of banc45).

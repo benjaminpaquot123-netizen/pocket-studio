@@ -292,4 +292,21 @@ class Coquille3SeatTest : HumanTester("coquille3") {
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("my_exports_wait").fetchSemanticsNodes().isEmpty() }
         assertNull("« Chargement de la liste… » still there 20 real seconds after « Mes fichiers »:\n" + screen(), centerOf("my_exports_wait"))
     }
+
+    /**
+     * BANC-COQUILLE3 (CI 1206, shard 2, n1/n4/n5 red at line 53, the screen saying « Un partage est déjà en cours · 4 % »):
+     * a class run before this one in the same JVM left [com.pocketstudio.app.export.ExportRun] on an export its test never
+     * saw end; this seat, a fresh app, still sends its song.
+     */
+    @Test
+    fun n4_aShareLeftRunningByAnEarlierClassDoesNotBlockTheSend() {
+        assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
+        // What the earlier class left: a run begun, at 4 %, never ended.
+        com.pocketstudio.app.export.ExportRun.begin(ApplicationProvider.getApplicationContext(), "Fichier de « Trap »") {}
+        com.pocketstudio.app.export.ExportRun.progress(0.04f, null)
+        trapSong()
+        tap("tab_simple_Envoyer")
+        tap("share_go")
+        sendToWhatsApp()
+    }
 }

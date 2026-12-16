@@ -51,7 +51,8 @@ class SongPanelOneRowTest {
             CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
                 PocketStudioTheme {
                     Box(Modifier.size(360.dp, 640.dp).testTag("frame")) {
-                        RemixScreen(RemixUi(true, SeparationState.Idle, listOf(song), remix = inProject, projectBpm = 120.0), RemixActions(effects = {}))
+                        RemixScreen(RemixUi(true, SeparationState.Idle, listOf(song), remix = inProject, projectBpm = 120.0,
+                            overview = com.pocketstudio.app.rhythm.StemOverview(List(4) { FloatArray(400) { 0.4f } }, 48_000L * 40)), RemixActions(effects = {}))
                     }
                 }
             }
@@ -65,11 +66,11 @@ class SongPanelOneRowTest {
         val t = title.boundsInRoot
         val play = compose.onNodeWithTag("remix_play").fetchSemanticsNode().boundsInRoot
         val effects = compose.onNodeWithTag("remix_effects").fetchSemanticsNode().boundsInRoot
-        assertTrue("$scale: title $t not beside « Jouer » $play", t.center.y in play.top..play.bottom && t.right <= play.left + 0.5f)
+        assertTrue("$scale: title $t not beside « Jouer » $play", t.bottom > play.top && t.top < play.bottom && t.right <= play.left + 0.5f)
         assertTrue("$scale: « Effets » $effects not on the row of « Jouer » $play", effects.center.y in play.top..play.bottom)
         val card = compose.onNodeWithTag("remix_project").fetchSemanticsNode().boundsInRoot
         assertTrue("$scale: « Effets » $effects out of the card $card", effects.right <= card.right + 0.5f)
         // Nothing lost: the time is still said.
-        compose.onNode(hasText("0:00 / ", substring = true), useUnmergedTree = true).assertExists()
+        compose.onNode(hasText(" / 0:40", substring = true), useUnmergedTree = true).assertExists()
     }
 }

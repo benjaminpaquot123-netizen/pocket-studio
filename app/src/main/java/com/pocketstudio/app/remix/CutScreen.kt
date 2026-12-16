@@ -64,6 +64,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
@@ -346,6 +347,7 @@ fun CutScreen(
             // bottom (a few dp inside the left thumb's reach on the seat's 492 dp) do not move.
             val foldOverview = scrollsAll && maxHeight < OVERVIEW_ROOM
             val curveHeight = (maxHeight - if (bigText) 380.dp else 368.dp).coerceIn(120.dp, 180.dp)
+            val tightCurve = (maxHeight - 560.dp).coerceIn(120.dp, 140.dp)
             // Tour 7, lot 2 D3: in « Un bout » at a normal font the instruction is read on top, out of the send bar below.
             val hintOnTop = scrollsAll && !bigText
             // F20-B, CMA-06 (tour 6, seat E c #24, pt-BR at 200 %): the message after a send, followed down to the send bar,
@@ -370,6 +372,7 @@ fun CutScreen(
                   // The chip floats over the column's bottom-end corner (no strip of its own, as ScrollHintBox's): a strip would
                   // take the curve's bottom, where a left thumb chooses a piece (seat Ba-2, RemixLeftThumbSeatTest a7).
                   val hint = if (tight) remember(scroll) { PiecesBelow(scroll) } else null
+                  hint?.band = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.toPx() }
                   // Tour 7, lot 2 D3 (2c #16): a message (« Listo… ») grows the send bar at the scroll's end; the column
                   // follows it down, so the message and the four buttons stay in view instead of going under the bar.
                   val said = busy ?: note ?: message
@@ -411,7 +414,9 @@ fun CutScreen(
                     }
                     // « Un bout »: no list of pieces, the curve takes the room (taller bars to grab).
                     val zoom = when {
-                        tight -> Modifier.fillMaxWidth().height(140.dp)
+                        // Lot CODE-REMIX (v36), D1: on a 360 dp phone (~680 dp for the cut) « Boucle » came 14 dp under the
+                        // column's bottom; the curve gives up to 20 dp (never under 120 dp) so the tools are seen on arrival.
+                        tight -> Modifier.fillMaxWidth().height(tightCurve)
                         scrollsAll -> Modifier.fillMaxWidth().height(curveHeight)
                         model.single || wide -> Modifier.fillMaxWidth().weight(1f).heightIn(min = 120.dp)
                         else -> Modifier.fillMaxWidth().weight(1.3f)
@@ -423,7 +428,10 @@ fun CutScreen(
                         // the curve and its three buttons are in view together.
                         if (model.single && !bigText) AutoRow(model, finding, onAuto = { pick(it) })
                         if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
-                            ToolRow(model, actions, work)
+                            // Lot CODE-REMIX (v36), D1: the chip « ↓ N autres » knows where the tools are, to never sit on « Boucle ».
+                            androidx.compose.foundation.layout.Box(if (hint != null) Modifier.onGloballyPositioned { hint.tools = it; hint.recount() } else Modifier) {
+                                ToolRow(model, actions, work)
+                            }
                             PieceList(model, actions, work, if (tight) Modifier.heightIn(max = 240.dp) else Modifier.weight(1f), hint)
                         }
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
@@ -440,7 +448,7 @@ fun CutScreen(
                   }
                   // Tour 6, R3 (seat B a, screen 28: « plus aucun outil listé »): something waits below, the bottom fades.
                   if (scrolls && scroll.canScrollForward) ScrollMore(Modifier.align(Alignment.BottomCenter))
-                  if (hint != null && hint.hidden > 0 && scroll.value == 0) PiecesBelowChip(hint, Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 8.dp))
+                  if (hint != null && hint.hidden > 0 && scroll.value == 0) PiecesBelowChip(hint, Modifier.align(Alignment.BottomEnd).offset { androidx.compose.ui.unit.IntOffset(0, -hint.lift) }.padding(end = 12.dp, bottom = 8.dp))
                 }
                 if (wide) {
                     Row(Modifier.weight(1f).padding(start = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -506,6 +514,12 @@ private class PiecesBelow(val scroll: androidx.compose.foundation.ScrollState) {
         private set
     var viewport: androidx.compose.ui.layout.LayoutCoordinates? = null
     val items = LinkedHashMap<Int, androidx.compose.ui.layout.LayoutCoordinates>()
+    /** The tools' row (« Couper ici » … « Boucle »), and how far the chip goes up so it never sits on it (lot CODE-REMIX, D1). */
+    var tools: androidx.compose.ui.layout.LayoutCoordinates? = null
+    var lift by mutableIntStateOf(0)
+        private set
+    /** The chip's band at the column's bottom (its 48 dp and 8 dp under it), in pixels. */
+    var band = 0f
     private var first: Float? = null
 
     fun recount() {
@@ -523,6 +537,15 @@ private class PiecesBelow(val scroll: androidx.compose.foundation.ScrollState) {
         }
         first = top
         if (hidden != n) hidden = n
+        // Lot CODE-REMIX (v36), D1: on a 360 dp phone the tools came at the column's bottom, under the chip, which hid
+        // « Boucle ». Where the tools cross the chip's band, the chip goes up above them (onto the curve's corner).
+        val t = tools?.takeIf { it.isAttached }
+        val up = if (t == null) 0 else {
+            val y = v.localPositionOf(t, androidx.compose.ui.geometry.Offset.Zero).y
+            val h = v.size.height.toFloat()
+            if (y < h && y + t.size.height > h - band) (h - y).coerceAtMost(h - band).coerceAtLeast(0f).toInt() else 0
+        }
+        if (lift != up) lift = up
     }
 
     suspend fun next(margin: Float) {
@@ -677,10 +700,13 @@ private fun Menu(icon: ImageVector, label: String, value: String, tag: String, o
                 .padding(start = 10.dp, end = 4.dp).testTag(tag),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The icon names the menu (its words for TalkBack, with the value): the value reads in full, on two lines if it must.
+            // The icon names the menu (its words for TalkBack, with the value): the value reads in full.
+            // Lot CODE-REMIX (v36), D2: « Au temps » went on two lines (360 dp); one line, a little smaller if it must.
             Icon(icon, contentDescription = null, tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.size(6.dp))
-            Text(value, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 2, modifier = Modifier.weight(1f, fill = false))
+            Text(value, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize),
+                modifier = Modifier.weight(1f, fill = false))
             Icon(Icons.Filled.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
         }
         ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {

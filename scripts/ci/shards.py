@@ -222,36 +222,56 @@ def top_level(name):
     return name.split("$", 1)[0]
 
 
-def is_abstract_or_interface(data):
-    """Reads the access flags of a class file (after its constant pool). False when the file cannot be read."""
+def class_info(data):
+    """Reads a class file's access flags, own name and parent name (after its constant pool).
+    -> (abstract or interface, this name, super name), names as « com/x/Foo » or None; (False, None, None) when
+    the file cannot be read."""
     try:
         count = struct.unpack_from(">H", data, 8)[0]
         pos, i = 10, 1
+        utf8, cls = {}, {}
         while i < count:
             tag = data[pos]
             if tag == 1:
-                pos += 3 + struct.unpack_from(">H", data, pos + 1)[0]
+                size = struct.unpack_from(">H", data, pos + 1)[0]
+                utf8[i] = data[pos + 3:pos + 3 + size].decode("utf-8", "replace")
+                pos += 3 + size
             elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
                 pos += 5
             elif tag in (5, 6):
                 pos += 9
                 i += 1
-            elif tag in (7, 8, 16, 19, 20):
+            elif tag == 7:
+                cls[i] = struct.unpack_from(">H", data, pos + 1)[0]
+                pos += 3
+            elif tag in (8, 16, 19, 20):
                 pos += 3
             elif tag == 15:
                 pos += 4
             else:
-                return False
+                return False, None, None
             i += 1
         flags = struct.unpack_from(">H", data, pos)[0]
-        return bool(flags & 0x0400) or bool(flags & 0x0200)
+        abstract = bool(flags & 0x0400) or bool(flags & 0x0200)
     except (struct.error, IndexError):
-        return False
+        return False, None, None
+    try:
+        this_i, super_i = struct.unpack_from(">HH", data, pos + 2)
+    except struct.error:
+        return abstract, None, None
+    return abstract, utf8.get(cls.get(this_i)), utf8.get(cls.get(super_i))
+
+
+def is_abstract_or_interface(data):
+    """Reads the access flags of a class file (after its constant pool). False when the file cannot be read."""
+    return class_info(data)[0]
 
 
 def scan_classes(classes_dir):
-    """Every top-level class of the folder -> True when one of its concrete class files holds a JUnit @Test."""
-    found = {}
+    """Every top-level class of the folder -> True when one of its concrete class files holds a JUnit @Test, its own
+    or one inherited from a parent class of the same folder (a TutoJourney seat whose tests are all in its base)."""
+    files_info = []   # (top-level name, own @Test, abstract, this name, super name)
+    by_name = {}      # « com/x/Foo » -> (own @Test, super name)
     for root, _dirs, files in os.walk(classes_dir):
         for f in files:
             if not f.endswith(".class"):
@@ -260,8 +280,25 @@ def scan_classes(classes_dir):
             name = top_level(rel.replace(os.sep, "."))
             with open(os.path.join(root, f), "rb") as h:
                 data = h.read()
-            holds = JUNIT_TEST in data and not is_abstract_or_interface(data)
-            found[name] = found.get(name, False) or holds
+            abstract, this, parent = class_info(data)
+            own = JUNIT_TEST in data
+            files_info.append((name, own, abstract, this, parent))
+            if this:
+                by_name[this] = (own, parent)
+
+    def inherits(parent):
+        seen = set()
+        while parent in by_name and parent not in seen:
+            seen.add(parent)
+            own, parent = by_name[parent]
+            if own:
+                return True
+        return False
+
+    found = {}
+    for name, own, abstract, _this, parent in files_info:
+        holds = not abstract and (own or inherits(parent))
+        found[name] = found.get(name, False) or holds
     return found
 
 
@@ -638,6 +675,25 @@ def cmd_selftest(_args):
         expect("split: a partition", sorted(c for s in shards for c in s) == sorted(found))
         expect("split: stable", split(dict(reversed(list(found.items()))), durations, 3)[0] == shards)
         expect("split: balanced", max(loads) - min(loads) <= max(durations.values()))
+
+        def named(name, parent, holds_test=False, abstract=False):   # with this_class and super_class
+            pool = [b"\x01" + struct.pack(">H", len(name)) + name.encode(), b"\x07\x00\x01",
+                    b"\x01" + struct.pack(">H", len(parent)) + parent.encode(), b"\x07\x00\x03"]
+            if holds_test:
+                pool.append(b"\x01" + struct.pack(">H", len(JUNIT_TEST)) + JUNIT_TEST)
+            return (b"\xca\xfe\xba\xbe\x00\x00\x00\x3d" + struct.pack(">H", len(pool) + 1) + b"".join(pool)
+                    + struct.pack(">HHH", 0x0421 if abstract else 0x0021, 2, 4) + b"\x00" * 8)
+        inherit = os.path.join(tmp, "inherit", "com", "y")
+        os.makedirs(inherit)
+        for name, data in (("Base", named("com/y/Base", "java/lang/Object", True, True)),
+                           ("Mid", named("com/y/Mid", "com/y/Base", abstract=True)),
+                           ("SeatTest", named("com/y/SeatTest", "com/y/Mid")),
+                           ("Tool", named("com/y/Tool", "java/lang/Object"))):
+            with open(os.path.join(inherit, name + ".class"), "wb") as f:
+                f.write(data)
+        got = scan_classes(os.path.join(tmp, "inherit"))
+        expect("scan: a concrete class whose @Test come from its (abstract) parents holds tests; the parents do not",
+               got == {"com.y.Base": False, "com.y.Mid": False, "com.y.SeatTest": True, "com.y.Tool": False})
         tsv = os.path.join(tmp, "d.tsv")
         with open(tsv, "w", encoding="utf-8") as f:
             f.write("".join(f"{c}\t{s}\n" for c, s in durations.items()))

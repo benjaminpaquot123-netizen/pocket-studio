@@ -41,6 +41,12 @@ data class Help(val term: String, val text: String)
 val LocalHelpListen = androidx.compose.runtime.staticCompositionLocalOf<(Help) -> (() -> Unit)?> { { null } }
 
 /**
+ * DIALOG-09 (lot RESTES-4): whether the example of a help is playing now (or being prepared), read while its
+ * dialog is open so its button says « ■ Arrêter l'écoute »; never playing by default.
+ */
+val LocalHelpPlaying = androidx.compose.runtime.staticCompositionLocalOf<@Composable (Help) -> Boolean> { { false } }
+
+/**
  * The controls (their test tags) a help dot explains. Read by the guard test of the screens that
  * must explain every control that is not obvious (HelpCoverageTest): nothing else reads it.
  * Lot coquille4: a sentence on the screen that says what a button beside it is for (a notice's text and its
@@ -87,11 +93,19 @@ fun HelpDot(help: Help, modifier: Modifier = Modifier, color: Color = Neon.TextS
 @Composable
 fun HelpDialog(help: Help, onDismiss: () -> Unit) {
     val listen = LocalHelpListen.current(help)
+    // DIALOG-09: the example plays here, the help staying open; its button says it plays and stops it.
+    val playing = listen != null && LocalHelpPlaying.current(help)
+    // The help closed while its example plays: the example stops with it.
+    val close = { if (playing) listen?.invoke(); onDismiss() }
     ScaledAlertDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Compris")) } },
-        dismissButton = listen?.let { play ->
-            { TextButton(onClick = { onDismiss(); play() }, modifier = Modifier.testTag("help_listen")) { Text(tr("▶ Écouter un exemple")) } }
+        onDismissRequest = close,
+        confirmButton = { TextButton(onClick = close) { Text(tr("Compris")) } },
+        dismissButton = listen?.let { toggle ->
+            {
+                TextButton(onClick = toggle, modifier = Modifier.testTag("help_listen")) {
+                    Text(if (playing) "■ " + tr("Arrêter l'écoute") else tr("▶ Écouter un exemple"))
+                }
+            }
         },
         title = { Text(help.term) },
         text = { Text(help.text, style = MaterialTheme.typography.bodyMedium) },

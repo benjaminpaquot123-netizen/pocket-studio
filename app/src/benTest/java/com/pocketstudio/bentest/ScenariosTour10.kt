@@ -437,7 +437,7 @@ class ScenariosTour10(
          * Lot robot-oracles-1215 (D14): Pad Live touched only once it is there for good: « Que veux-tu faire ? » gone
          * from over it, its pads ready, its opening over (a touch or a Retour sooner went to the page leaving).
          */
-        private const val PADLIVE_PRET = "vu=padlive_title@30000;pasvu=launch_page@5000;pasvu=padlive_busy@20000;pause=800"
+        internal const val PADLIVE_PRET = "vu=padlive_title@30000;pasvu=launch_page@5000;pasvu=padlive_busy@20000;pause=800"
 
         /** How long Pad Live may take to leave after its ← or Retour (« Que veux-tu faire ? » drawn back under it). */
         private const val PADLIVE_FIN = 10_000

@@ -20,7 +20,7 @@ object RecetteRobot {
     const val PREFIXE_ID = "t10_rec_"
     private const val PLUS = "unde=tab_Plus,top_more,thumb_more"
     private const val PARTAGER = "unde=top_share,thumb_share"
-    private const val PAD_LIVE = "choix;tap=launch_padlive;vu=padlive_title@30000"
+    private const val PAD_LIVE = "choix;tap=launch_padlive;${ScenariosTour10.PADLIVE_PRET}"
     private const val PAD_LIVE_FIN = "tap=padlive_back;pasvu=padlive_title@5000"
 
     /** The controls the robot plays, by id: their recipe (ops of [ScenariosTour10.jouerRecette]). */

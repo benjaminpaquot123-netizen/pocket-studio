@@ -8,10 +8,13 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
+import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.lifecycle.ViewModelProvider
 import com.pocketstudio.app.AppInfo
 import com.pocketstudio.app.BuildConfig
@@ -692,6 +695,37 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
     }
 }
 
+/** The phone's « retour » key, pressed for the robot (main thread). */
+internal object RetourTelephone {
+    /**
+     * Presses it; true when something took it. [windows]: the app's windows, oldest first. A window over the studio
+     * (a dialog, a menu) gets the key itself, as on the phone, where it closes as its own Back says; with none, the
+     * studio's own handlers (a full-screen view, the Live's pads), only when one is there, since with none the
+     * system's « retour » would close the studio itself.
+     */
+    fun appuyer(studio: ComponentActivity?, windows: List<View>): Boolean {
+        // Back goes to the focused window: never a non-focusable one (a hint, a toast-like popup) nor a system one.
+        val dessus = windows.lastOrNull { w ->
+            val lp = w.layoutParams as? WindowManager.LayoutParams
+            w !== studio?.window?.decorView && w.isAttachedToWindow && w.isShown && lp != null &&
+                lp.type < WindowManager.LayoutParams.FIRST_SYSTEM_WINDOW && lp.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE == 0
+        }
+        if (dessus != null) {
+            // A dialog (ComponentDialog) by its own Back handlers: with predictive back on (Android 16+), its key
+            // handling no longer calls onBackPressed. A popup has none: it takes the key itself.
+            dessus.findViewTreeOnBackPressedDispatcherOwner()?.onBackPressedDispatcher?.let { it.onBackPressed(); return true }
+            val t = SystemClock.uptimeMillis()
+            dessus.dispatchKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK, 0))
+            dessus.dispatchKeyEvent(KeyEvent(t, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK, 0))
+            return true
+        }
+        val d = studio?.onBackPressedDispatcher ?: return false
+        if (!d.hasEnabledCallbacks()) return false
+        d.onBackPressed()
+        return true
+    }
+}
+
 /** [Appli] on the phone. */
 private class AppliReelle(private val app: Application, private val main: MainThread, private val tracker: Tracker) : Appli {
     init {
@@ -741,15 +775,9 @@ private class AppliReelle(private val app: Application, private val main: MainTh
 
     override fun studioDevant(): Boolean = tracker.devant
 
-    /**
-     * Android's « retour » on the studio, by its own handlers (a full-screen view, the Live's pads): only when
-     * one is there, since with none the system's « retour » would close the studio itself.
-     */
+    /** Android's « retour » ([RetourTelephone]). */
     override fun retour() {
-        main.run {
-            val d = (tracker.studio as? ComponentActivity)?.onBackPressedDispatcher ?: return@run
-            if (d.hasEnabledCallbacks()) d.onBackPressed()
-        }
+        main.run { RetourTelephone.appuyer(tracker.studio as? ComponentActivity, WindowInspector.getGlobalWindowViews()) }
     }
 
     // The app's session state, not the engine (no part index in the probe): an engine hook is for an app lot.

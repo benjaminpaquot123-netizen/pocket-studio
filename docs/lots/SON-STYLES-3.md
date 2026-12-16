@@ -42,7 +42,7 @@ Basse au téléphone de la jungle avec packs : −13,5 (cible ≥ −14), plus b
 
 ## Écoute
 
-Page privée, un MP3 par style (40 s avant, 1 s, 40 s après, avec packs, fenêtre la plus forte du morceau) : https://claude.ai/artifact/Harp6dAaxWdxtx26ze9gDn
+Page privée, un MP3 par style (40 s avant, 1 s, 40 s après, avec packs, fenêtre la plus forte du morceau) : (page Artifact privée, adresse hors dépôt)
 
 ## Vu, hors liste
 

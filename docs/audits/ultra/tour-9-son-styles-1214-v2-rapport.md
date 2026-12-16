@@ -21,7 +21,7 @@ fichiers: project-model/src/main/kotlin/com/pocketstudio/model/StyleRecipes.kt, 
 - mesure après: acid batterie −13,5/−14,2/−13,5, 303 −16,5/−16,0/−15,2 (303 à −1,8 dB de la batterie) ; dnb batterie −15,7/−16,2/−17,5, break −25,9/−25,9 ; pop batterie −17,0/−15,4/−17,2, 808 −10,7/−9,7/−10,6 (niveau moyen inchangé : le gain attendu est le punch du kick, pas le niveau).
 - live-bench : 3 styles, 0 alerte (fondu, silence, saut).
 - Mesure du punch du kick pop (`scripts/son/kick_punch.sh`) : pas faite, l'outil demande des commandes enregistrées (`--no-record` → « no .pscmd recorded ») ; non bloquant, l'écoute avant-après en tient lieu.
-- Audio avant-après (40 s avant, 1 s, 40 s après), pages Artifact privées : pop https://claude.ai/artifact/HZwxRDEeDAtYqEvBVehKrw ; acid techno https://claude.ai/artifact/S9BpBi8376WdshYFpXbLHA ; dnb https://claude.ai/artifact/Da6h3v75FUGtbnYSaL32pu (la page acid est celle du niveau 0,85).
+- Audio avant-après (40 s avant, 1 s, 40 s après), pages Artifact privées : pop (page Artifact privée, adresse hors dépôt) ; acid techno (page Artifact privée, adresse hors dépôt) ; dnb (page Artifact privée, adresse hors dépôt) (la page acid est celle du niveau 0,85).
 
 ## Vérifications
 

@@ -73,4 +73,4 @@ Rien de grave : projets enregistrés et démos intacts, valeurs dans les bornes 
 - le prédicat guide « sidechain » est vrai dès qu'une basse joue (l'étape acid_techno reste gardée par « by_hand|changed:sidechain ») : un balayage du tuto conseillé ;
 - un projet vide enregistré avant ce lot ne compte plus comme « intact » (il part à la corbeille au lieu d'être jeté).
 
-Écoute : https://claude.ai/artifact/1SZe7K5vwpLR3V6o2B83zi
+Écoute : (page Artifact privée, adresse hors dépôt)

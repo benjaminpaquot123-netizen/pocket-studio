@@ -1,5 +1,7 @@
 # Avancement
 
+- 2026-12-16 : BenStudio Test v36 livrée (BENTEST-V36, depuis 4666112eb).
+- 2026-12-16 : paquet 30 entré (4666112eb, CI 1192 verte, fast-forward) : CODE-REMIX 298b69a9d, BENTEST-REMIX 7d9aa6fac, HUMANTESTER-V2 822ea9e8 (règle Compose v2 par défaut) ; avant lui SCAN-CLASSES (80d15bcd8, CI 1187 verte). En cours : BENTEST-V36 (v36 depuis 4666112eb), BANC-INSTABLE-SELFTEST. Prochaine étape exacte : reste CODE-REMIX (ouverture Atelier/Découpe à froid), rejeu des 76 sièges en règle v2, atelier-rangement:42 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-16 08 h 5x : paquet 28 entré (561991a54, CI 1181 verte ; pardon ddcfba5e5 approuvé par Benjamin). Ouvert : PERMS-1216.
 - 2026-12-16 : paquet 28 entré (robot-oracles-2 e1793f3da, banc-instable-ancres 9ca9c46a, écrans-lents-approot 177849c1 ; CI 1178 verte à la relance sur 9885037c5, refusionné sur 9c895b872).
 - 2026-12-16 : paquet 29 entré (moteur-affiche 23e2326c ; CI 1179 verte sur ddcfba5e5) : la raison du repli MMAP s'affiche en français. Paquet 28 en relance (CI 1178), à refusionner sur l'intégration.
@@ -140,7 +142,7 @@ Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèl
 Page courte, lue par le chef à chaque début de session. Tout ce qui date d'avant le 19 novembre 2026 est dans `docs/archive/PROGRESS-2026-10-18-a-2026-11-18.md` (historique, ne se suit pas).
 
 ## Où on en est (2026-11-28, 1 h 40 belge)
-- Page « Nouveaux sons » publiée : https://claude.ai/artifact/BTcz1koUeYHq4W289knahz (373 sons neufs sur 670, 107 originaux, choix/notes en db comme « Sons de l'appli »).
+- Page « Nouveaux sons » publiée : (page Artifact privée, adresse hors dépôt) (373 sons neufs sur 670, 107 originaux, choix/notes en db comme « Sons de l'appli »).
 - Sons neufs : branches eq/son-neuf-{batterie-elec,batterie-acou,basses,synthes,claviers-fx} (manifestes docs/sons/neuf/*.json, scripts, aucun audio).
 - ADN Essentia corrigé et contre-lu à l'aveugle : eq/son-fin-essentia-01 tête 4cc3e8533 (tests 15/15).
 - Retour de Benjamin (1 h 45) : trop de petits sons (clap, caisse, charleston) ; se concentrer sur kicks, synthés, mélodies et les effets qu'il a déjà gardés.

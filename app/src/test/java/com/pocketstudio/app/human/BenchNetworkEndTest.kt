@@ -87,6 +87,8 @@ class BenchNetworkEndTest : HumanTester("ci2net") {
             }
         }
         try {
+            // The real fetch (every other test has the pinned catalogue, lot BANC-PRISTINE-V36): this test measures it.
+            com.pocketstudio.app.library.PackStore.catalogueForTest = null
             for (scheme in listOf("https", "http")) {
                 System.setProperty("$scheme.proxyHost", "127.0.0.1")
                 System.setProperty("$scheme.proxyPort", server.localPort.toString())
@@ -120,6 +122,7 @@ class BenchNetworkEndTest : HumanTester("ci2net") {
                 assertTrue("the job read its saved copy (the step off the network happened)", writer.get()?.isAlive == false)
             }
         } finally {
+            com.pocketstudio.app.testutil.PinnedPackCatalogue.byDefault()
             before.forEach { (k, v) -> if (v == null) System.clearProperty(k) else System.setProperty(k, v) }
             server.close()
             proxy.join(1_000)

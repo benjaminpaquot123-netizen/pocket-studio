@@ -34,7 +34,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
-class BenchTutoAnchorTicksTest(private val style: String, private val level: TutoLevel) : HumanTester("amenees-tuto") {
+class BenchTutoAnchorTicksTest(private val style: String, private val level: TutoLevel) : HumanTester("amenees-tuto", { composeRule() }) {
     @Before
     fun notOnTheBench() = assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())
 
@@ -55,8 +55,13 @@ class BenchTutoAnchorTicksTest(private val style: String, private val level: Tut
     }
 
     companion object {
-        /** The compose rule [HumanTester] gives this class (its effects' dispatcher): [BenchTutoAnchorTicksThreadTest] checks it. */
-        fun composeRule(): ComposeTestRule = androidx.compose.ui.test.junit4.createEmptyComposeRule()
+        /**
+         * The compose rule of this class (its effects' dispatcher), checked by [BenchTutoAnchorTicksThreadTest]: the v2 rule
+         * (a standard test dispatcher), as [Tour3RenameIdleBase.composeRule]: a flow set on a worker resumes its collector
+         * on the main thread when the test's clock runs, as on a phone. The v1 rule composed the opened project on the
+         * opening's IO worker once in CI (1176, shard 2/9).
+         */
+        fun composeRule(): ComposeTestRule = androidx.compose.ui.test.junit4.v2.createEmptyComposeRule()
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")

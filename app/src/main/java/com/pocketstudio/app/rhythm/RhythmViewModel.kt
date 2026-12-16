@@ -7869,6 +7869,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     padSamples.register(prepared.second)
                     pads += lane to prepared.first.copy(choke = if (lane == 5 || lane == 6) 1 else 0)
                 }
+                // Tour 9, CYMBALE-RIDE D2: a course with a ride whose pack has none gets the assistant's shaped ride (the
+                // kit's cymbal a fifth up, short and softer), not the kit's long cymbal heard as a second open hat.
+                if (pads.isNotEmpty()) {
+                    try {
+                        tutoShapedRide(sounds, voices, pads.map { it.first }.toSet())?.let { pads += it }
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        AppLog.add("Tuto : ride du kit non rendue (${e.message})")
+                    }
+                }
                 if (pads.isEmpty()) {
                     done(false)
                     return@launch
@@ -7892,9 +7903,56 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     private var tutoKitLoading = false
 
+    /**
+     * The Cymbal pad of the tutorial's kit when its course plays a ride and no pack sound came for it: the kit's
+     * cymbal rendered and shaped as the assistant's songs have it ([com.pocketstudio.model.StarterWizard.kitShaped]), named as the tutorial
+     * names its pads. Null: a pack ride was placed, the course has no ride line, or the pad is a studio voice.
+     */
+    private suspend fun tutoShapedRide(
+        sounds: Map<Int, Triple<String, String, com.pocketstudio.model.PackSound>>,
+        voices: Map<Int, PadVoice>,
+        placed: Set<Int>,
+    ): Pair<Int, PadSample>? {
+        val lane = com.pocketstudio.model.StarterWizard.Role.Ride.lane
+        if (lane in placed || lane in voices) return null
+        val name = sounds.values.firstOrNull()?.second ?: return null
+        val style = com.pocketstudio.model.StarterWizard.STYLES.firstOrNull { it.name == name } ?: return null
+        val target = com.pocketstudio.model.tuto.TutoTarget.of(style.id) ?: return null
+        if (target.style.lines.none { it.role == com.pocketstudio.model.StarterWizard.Role.Ride && it.voice == null }) return null
+        val pcm = tutoRideRenderForTest?.invoke() ?: renderKitCymbal(lane) ?: return null
+        val prepared = runCatching { withContext(Dispatchers.IO) { padSamples.add(pcm.withoutTail(), tutoPadName(name, lane)) } }
+            .onFailure { AppLog.add("Tuto : ride du kit non préparée (${it.message})") }.getOrNull() ?: return null
+        padSamples.register(prepared.second)
+        val shaped = com.pocketstudio.model.StarterWizard.kitShaped(com.pocketstudio.model.StarterWizard.Role.Ride, prepared.first)
+        return lane to shaped.copy(name = prepared.first.name)
+    }
+
+    /** Kit voice [voice] as the assistant renders it (kit v3, one hit at 120 BPM), null without the engine. */
+    private suspend fun renderKitCymbal(voice: Int): com.pocketstudio.app.audio.Pcm? {
+        if (!NativeEngine.isAvailable) return null
+        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) } ?: return null
+        val data = try {
+            NativeEngine.captureInto(job) {
+                NativeEngine.setKitVersion(com.pocketstudio.model.Project.KIT_V3)
+                NativeEngine.setTempo(120.0)
+                NativeEngine.setPatternSteps(16)
+                NativeEngine.setDrumHit(voice, 0, 1f)
+            }
+            withContext(Dispatchers.Default) { job.renderToArray(OfflineExport.SAMPLE_RATE * 3L / 2, 0) }
+        } finally {
+            withContext(NonCancellable + Dispatchers.Main) { job.close() }
+        }
+        if (data.isEmpty()) return null
+        return com.pocketstudio.app.audio.Pcm(com.pocketstudio.app.library.SoundLibraryViewModel.trimSilence(data), 2, OfflineExport.SAMPLE_RATE)
+    }
+
     /** A pack sound's decoding on the bench (Robolectric has no FLAC decoder). */
     @androidx.annotation.VisibleForTesting
     internal var tutoKitDecodeForTest: ((java.io.File) -> com.pocketstudio.app.audio.Pcm)? = null
+
+    /** The kit's cymbal rendered on the bench (Robolectric has no engine). */
+    @androidx.annotation.VisibleForTesting
+    internal var tutoRideRenderForTest: (() -> com.pocketstudio.app.audio.Pcm)? = null
 
     /** A downloaded pack as a kit ([com.pocketstudio.model.PackKits]): each pad's sound decoded, then all placed at once. */
     private fun loadPackKit(m: com.pocketstudio.model.PackManifest) {

@@ -4800,7 +4800,7 @@ private fun padKind(lane: Int) = when (lane) {
     2, 3, 10 -> "snare"
     4 -> "clap"
     5, 13 -> "hat"
-    6, 12 -> "open_hat"
+    6, 12 -> if (lane == 12) "ride" else "open_hat"
     else -> "perc"
 }
 

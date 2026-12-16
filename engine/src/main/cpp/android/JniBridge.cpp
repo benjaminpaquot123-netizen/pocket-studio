@@ -1097,6 +1097,8 @@ JNIEXPORT jdoubleArray JNICALL Java_com_pocketstudio_engine_NativeEngine_nativeS
         static_cast<double>(info.startBufferSize),
         static_cast<double>(info.maxBufferSize),
         static_cast<double>(info.deviceId),
+        // M3: OutputOpenPolicy::Fallback code, why the output is not exclusive (0: it is).
+        static_cast<double>(info.outputFallback),
     };
     const jsize count = sizeof(values) / sizeof(values[0]);
     jdoubleArray array = env->NewDoubleArray(count);

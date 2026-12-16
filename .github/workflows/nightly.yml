@@ -172,6 +172,25 @@ jobs:
             app/build/realuse-logcat.txt
           if-no-files-found: ignore
 
+  # Lot « file-rapide »: the queue's health, every night (scripts/ci/sante-file.py). Red when a green full CI takes more
+  # than 30 minutes again, when most packets are red on their first pass, or when full runs are played again on a code
+  # already green. A red night is read at the start of every session (CLAUDE.md): the queue cannot slow down in silence.
+  file:
+    name: Queue health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: false
+      - name: The queue's health meter
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/ci/sante-file.py | tee -a "$GITHUB_STEP_SUMMARY"
+
   # Lot L03 (LOT-AUDIT-3-5): the audit's emulator steps (scripts/audit-emulator.sh, stage 3 « 4b »: a call, battery
   # saver, microphone revoked, storage full, killed while playing) had only a by-hand workflow on audit-* tags and were
   # never run. Every night here, on the debug APK (same package, no signing key), a short monkey: any crash fails it.

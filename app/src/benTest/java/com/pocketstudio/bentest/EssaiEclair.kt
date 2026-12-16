@@ -141,6 +141,12 @@ interface Appli {
     /** The phone's media volume (STREAM_MUSIC) and its silent mode, read before a measure through the speaker; null: unknown. */
     fun volume(): Volume? = null
 
+    /**
+     * D13: the phone's sleep delay (Settings.System.SCREEN_OFF_TIMEOUT, ms); null: unknown. The default reads the
+     * running app's own setting, so the phone's robot has it without its own override.
+     */
+    fun veilleMs(): Long? = Veille.lire()
+
     /** The app's memory (PSS, MB). */
     fun memoireMo(): Int? = null
 
@@ -220,6 +226,9 @@ class EssaiEclair(
     /** How long ▶ may take to start the transport, and the sound to come out once it runs. */
     private val demarrageMs: Long = 10_000,
 ) {
+    /** D25: the media volume in the logbook, at the start, at each change and at the end. */
+    internal val volume = SuiviVolume(carnet) { appli.volume() }
+
     fun etapes(): List<Etape> = listOf(
         etape("ouverture", "Ouverture du studio", 120_000) { ouverture() },
     ) + STYLES.map { s -> etape("style_$s", "Style ${StarterWizard.style(s)?.name ?: s}", 360_000) { style(s) } } + listOf(
@@ -231,6 +240,7 @@ class EssaiEclair(
     /** A step whose failure leaves what the robot saw in the logbook. */
     private fun etape(name: String, label: String, maxMs: Long, work: () -> String) = Etape(name, label, maxMs) {
         try {
+            volume.relever(name)
             work()
         } catch (t: Throwable) {
             noterEcran(name)
@@ -305,6 +315,7 @@ class EssaiEclair(
      */
     fun lancerLecture(): String {
         val touched = ArrayList<String>()
+        volume.relever()
         if (!sonde.lire().playing) {
             for (tag in PLAY) {
                 if (!j.exists(tag)) continue
@@ -389,9 +400,13 @@ class EssaiEclair(
 
     fun question(): String {
         // Only once the engine played a song: with none, « non » would say nothing of the phone's sound.
-        val heard = carnet.lines().count { it.kind == Carnet.REUSSI && it.step.startsWith("style_") }
-        check(heard > 0) { "pas posée : aucun morceau n'a joué" }
-        val answer = appli.demander(QUESTION, 600_000)
+        val answer = try {
+            val heard = carnet.lines().count { it.kind == Carnet.REUSSI && it.step.startsWith("style_") }
+            check(heard > 0) { "pas posée : aucun morceau n'a joué" }
+            appli.demander(QUESTION, 600_000)
+        } finally {
+            volume.fin("question")
+        }
         carnet.add(Carnet.NOTE, "question", "$QUESTION ${answer?.let { if (it) "oui" else "non" } ?: "pas de réponse"}")
         check(answer != null) { "pas de réponse" }
         check(answer) { "Benjamin n'a pas entendu la musique" }
@@ -513,6 +528,7 @@ class EssaiEclair(
 
     /** ■ on what plays (the thumb bar's or the top bar's « le morceau »). */
     internal fun arreter() {
+        volume.relever()
         if (!sonde.lire().playing) return
         runCatching { j.tap(if (j.exists("thumb_play")) "thumb_play" else "top_song") }
         attendre(5_000) { !sonde.lire().playing }
@@ -547,6 +563,7 @@ class EssaiEclair(
             nonFinite = nonFinite || r.nonFinite
             if (r.playing) playing++
             if (reads % 4 == 0) {
+                volume.relever(step)
                 if (secondPeak > 0.01f) loud++
                 secondPeak = 0f
             }
@@ -595,5 +612,90 @@ class EssaiEclair(
 
         fun fmt(v: Double) = String.format(Locale.ROOT, "%.2f", v)
         fun pct(v: Float) = String.format(Locale.ROOT, "%.0f %%", v * 100)
+    }
+}
+
+/**
+ * D25: the phone's media volume in the logbook, « volume;<quoi>;<niveau>/<max>[;coupé][;silencieux][;avant=<niveau>/<max>] »
+ * ([Carnet.NOTE]): at the start ([DEPART]), at each change Benjamin or the phone made ([CHANGE]), the robot's own for its
+ * microphone listenings ([ROBOT_REGLE], [ROBOT_REMIS], [HautParleurReel]) and at the end ([FIN]). The last level is
+ * shared by every [SuiviVolume] on the same logbook, so the robot's own change is never read as Benjamin's.
+ */
+class SuiviVolume(private val carnet: Carnet, private val lire: () -> Appli.Volume?) {
+    /** The volume read: written when it is the first, or when it is not the last one written. */
+    fun relever(step: String = STEP) {
+        val v = runCatching { lire() }.getOrNull() ?: return
+        synchronized(DERNIERS) {
+            when (dernier()) {
+                null -> ecrire(step, DEPART, v)
+                niveau(v) -> Unit
+                else -> ecrire(step, CHANGE, v)
+            }
+        }
+    }
+
+    /** The volume at the end of a run (the next read starts again with [DEPART]). */
+    fun fin(step: String = STEP) {
+        val v = runCatching { lire() }.getOrNull() ?: return
+        synchronized(DERNIERS) { ecrire(step, FIN, v) }
+    }
+
+    /** The robot's own change ([ROBOT_REGLE], [ROBOT_REMIS]), [avant]: the volume it changed. */
+    fun robot(quoi: String, v: Appli.Volume, avant: Appli.Volume? = null) = synchronized(DERNIERS) { ecrire(STEP, quoi, v, avant) }
+
+    private fun cle() = carnet.file.absolutePath
+
+    /**
+     * The last level written in this logbook: kept in memory, read back from the logbook when unknown or when the
+     * logbook is another one (its first line changed: « Recommencer » deleted it, a new run started it).
+     */
+    private fun dernier(): String? {
+        val known = DERNIERS[cle()]
+        if (known != null && known.second == premiere()) return known.first.takeIf { it.isNotEmpty() }
+        val last = carnet.lines().lastOrNull { it.kind == Carnet.NOTE && it.text.startsWith("$PREFIXE;") }?.text?.split(";")
+        val level = if (last == null || last.getOrNull(1) == FIN) "" else last.getOrNull(2).orEmpty()
+        DERNIERS[cle()] = level to premiere()
+        return level.takeIf { it.isNotEmpty() }
+    }
+
+    /** The logbook's first line (its start time): which logbook it is. */
+    private fun premiere(): String = runCatching { carnet.file.bufferedReader(Charsets.UTF_8).use { it.readLine() } }.getOrNull().orEmpty()
+
+    private fun ecrire(step: String, quoi: String, v: Appli.Volume, avant: Appli.Volume? = null) {
+        carnet.add(
+            Carnet.NOTE, step,
+            "$PREFIXE;$quoi;${niveau(v)}" + (if (v.muet) ";coupé" else "") + (if (v.silencieux) ";silencieux" else "") + (avant?.let { ";avant=${niveau(it)}" } ?: ""),
+        )
+        DERNIERS[cle()] = (if (quoi == FIN) "" else niveau(v)) to premiere()
+    }
+
+    companion object {
+        const val PREFIXE = "volume"
+        const val STEP = "volume"
+        const val DEPART = "depart"
+        const val CHANGE = "change"
+        const val ROBOT_REGLE = "robot_regle"
+        const val ROBOT_REMIS = "robot_remis"
+        const val FIN = "fin"
+
+        fun niveau(v: Appli.Volume) = "${v.niveau}/${v.max}"
+
+        /** Per logbook file: the last level written ("" none) and the logbook's first line then (another: a new logbook). */
+        private val DERNIERS = HashMap<String, Pair<String, String>>()
+    }
+}
+
+/** D13: the phone's sleep delay, read from the running app (no context needed); null when unknown (the JVM tests). */
+internal object Veille {
+    fun lire(): Long? = runCatching {
+        val app = Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null) as? android.content.Context
+        app?.let { android.provider.Settings.System.getLong(it.contentResolver, android.provider.Settings.System.SCREEN_OFF_TIMEOUT, -1L) }
+    }.getOrNull()?.takeIf { it > 0 }
+
+    /** « 30 s », « 10 min », « 1.5 min ». */
+    fun duree(ms: Long): String = when {
+        ms < 60_000 -> "${ms / 1000} s"
+        ms % 60_000 == 0L -> "${ms / 60_000} min"
+        else -> String.format(Locale.ROOT, "%.1f min", ms / 60_000.0)
     }
 }

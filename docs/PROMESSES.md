@@ -115,3 +115,5 @@
 - [ ] 2026-12-15 : prochaine BenStudio Test seulement avec toutes les réparations du rapport v34 (choix 1A) ; boutons de test sans sous-menu, un bouton par fonction ; tests verts en v34 et avant retirés et anciens rapports effacés (choix C). État : lots ouverts ou en file.
 - [ ] 2026-12-15 audit Remix + atelier de découpe (toutes les coupes enregistrées, intégration facile dans le morceau, intuitif et agréable) : AUDIT-REMIX-1215 lancé (Opus très élevé + 2 agents), puis ses lots de réparation
 - [ ] 2026-12-15 écouter le remix sur les 2 vraies chansons d'exemple de Benjamin (gardées hors git) une fois l'atelier de découpe réparé
+- [x] 2026-12-15 règle Petit Poucet gravée pour chaque audit. État : tenu, CLAUDE.md et GABARIT-FICHES-V3.md (eq/regle-sieges-v2).
+- [x] 2026-12-15 10 discussions permises si elles ne se marchent pas dessus. État : tenu, CLAUDE.md « Chef d'orchestre » (eq/regle-sieges-v2).

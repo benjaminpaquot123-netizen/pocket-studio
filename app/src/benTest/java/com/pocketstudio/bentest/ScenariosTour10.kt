@@ -95,7 +95,8 @@ class ScenariosTour10(
                         j.await("tab_simple_Morceau", attenteMs)
                         ecranNeuf = true
                     }
-                    "tap" -> toucher(arg)
+                    // A button greyed out on purpose (the timeline of an empty song) is grey, not a fault (D11).
+                    "tap" -> { GRIS_VOULU[arg]?.let { why -> if (j.exists(arg) && !j.enabledHere(arg)) throw Gris(why) }; toucher(arg) }
                     // Lot H3 (B3): an optional button slow to come (a dialog opening) is waited for up to a second.
                     "tapsi" -> if (attendre(TAPSI_MS) { j.exists(arg) }) toucher(arg)
                     "long" -> {
@@ -111,6 +112,8 @@ class ScenariosTour10(
                     }
                     // Lot H3 (G4): « tag~why »: the phone is not in the state the check needs (no project yet): grey.
                     "grissi" -> if (j.exists(arg.substringBefore('~'))) throw Gris(arg.substringAfter('~'))
+                    // « regex~why »: nothing on screen matches (no part in several pieces in this song): grey (D10).
+                    "grissans" -> Regex(arg.substringBefore('~')).let { re -> if (ecran().none { re.containsMatchIn(it) }) throw Gris(arg.substringAfter('~')) }
                     "pause" -> j.idle(arg.toLong())
                     "paysage" -> { orienter(true); couche = true; j.idle(ROTATION_MS) }
                     "debout" -> { orienter(false); couche = true; j.idle(ROTATION_MS) }
@@ -414,7 +417,7 @@ class ScenariosTour10(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
-            "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet", "grissi",
+            "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet", "grissi", "grissans",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(
@@ -429,11 +432,29 @@ class ScenariosTour10(
         val LOURDS_T10 = listOf("phonk", "liquid_dnb", "reggaeton", "industrial_techno", "drill", "deep_house", "jungle", "grime", "jump_up")
 
         private const val STUDIO_ONGLETS = "vuexp=^tab_.+"
+
+        /**
+         * Lot robot-oracles-1215 (D14): Pad Live touched only once it is there for good: « Que veux-tu faire ? » gone
+         * from over it, its pads ready, its opening over (a touch or a Retour sooner went to the page leaving).
+         */
+        private const val PADLIVE_PRET = "vu=padlive_title@30000;pasvu=launch_page@5000;pasvu=padlive_busy@20000;pause=800"
+
+        /** How long Pad Live may take to leave after its ← or Retour (« Que veux-tu faire ? » drawn back under it). */
+        private const val PADLIVE_FIN = 10_000
+
+        /** Buttons the app greys out on purpose, and why: touching one grey is not a fault (D11, p_g2, p_g10). */
+        private val GRIS_VOULU = mapOf("structure_timeline" to "la ligne du temps est grisée : le morceau est vide")
         // BenStudio Test v18 (MISC-23, mo5): with ↶ at the thumb, « Plus » and « Partager » leave the top bar for the
         // thumb bar (thumb_more in Simple, thumb_share in Pro): the checks look for every place they can be.
         private const val PLUS = "unde=tab_Plus,top_more,thumb_more"
         private const val PARTAGER = "unde=top_share,thumb_share"
         private const val AIDE = "studio;$PLUS;tap=tool_Aide;vu=help_page"
+
+        /** The tempo's sheet from the bar (its « + » and « − »: the bar shows them only on wide screens; D8). */
+        private const val TEMPO = "tap=top_tempo;vu=tempo_sheet"
+
+        /** The tutorials' choice asks « Simple ou Pro ? » first (mode_step): Pro taken, then its level (D12). */
+        private const val TUTO_PRO = "tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000"
 
         /**
          * RV-MISC23 (the chef's call: G15 kept, Recette stays in Simple): the tiles of Simple's Plus page, as
@@ -462,7 +483,7 @@ class ScenariosTour10(
             ctrl("MISC-17", "", "jamais « tuto Facile »", "Je ne lis pas « tuto Facile » : le mode s'appelle Simple partout.", 15, "fr;$AIDE;sansmots=(?i)tuto facile"),
             ctrl("MISC-05", "", "fermer le choix du mode", "Je peux fermer le choix du mode, la carte Pro est là.", 15, "studio;tap=top_mode;vu=mode_card_pro;vu=mode_switch_close;tap=mode_switch_close;pasvu=mode_switch"),
             ctrl("G-2", "", "reprendre en paysage", "En paysage, la grande carte de l'accueil me laisse rouvrir mon morceau d'une touche.", 20, "choix;paysage;vu=launch_continue;tap=launch_continue;$STUDIO_ONGLETS"),
-            ctrl("mo11", "", "titre et Défi du Live", "Je lis le titre et « Défi » en haut des pads du Live.", 15, "choix;tap=launch_padlive;vu=padlive_title@30000;vu=padlive_challenge_open;tap=padlive_back;pasvu=padlive@5000"),
+            ctrl("mo11", "", "titre et Défi du Live", "Je lis le titre et « Défi » en haut des pads du Live.", 25, "choix;tap=launch_padlive;$PADLIVE_PRET;vu=padlive_challenge_open;tap=padlive_back;pasvu=padlive@$PADLIVE_FIN;vu=launch"),
         )
 
         /** Each check's defects (its id → the codes of PLAN-TOUR-10 and TRI-ECRANS-10). */
@@ -480,30 +501,30 @@ class ScenariosTour10(
         /** The new scenarios: none plays what [Scenarios.LISTE] plays already. */
         val NEUFS: List<Scenario> = listOf(
             neuf("curieux_aide", C, "Curieux : ouvrir l'Aide", "la page d'Aide s'ouvre", 15, AIDE),
-            neuf("curieux_tuto_choix", C, "Curieux : le choix des tutos, puis retour", "le choix des tutos s'ouvre et son bouton retour le ferme", 20, "$AIDE;tap=help_tuto;vu=tuto_chooser;tap=tuto_chooser_back;pasvu=tuto_chooser"),
-            neuf("curieux_padlive_retour", C, "Curieux : les pads, puis Retour", "Retour depuis les pads ramène à l'accueil", 15, "choix;tap=launch_padlive;vu=padlive_title@30000;retour;pasvu=padlive@5000;vu=launch"),
+            neuf("curieux_tuto_choix", C, "Curieux : le choix des tutos, puis retour", "le choix des tutos s'ouvre et son bouton retour le ferme", 20, "$AIDE;tap=help_tuto;$TUTO_PRO;tap=tuto_chooser_back;pasvu=tuto_chooser"),
+            neuf("curieux_padlive_retour", C, "Curieux : les pads, puis Retour", "Retour depuis les pads ramène à l'accueil", 25, "choix;tap=launch_padlive;$PADLIVE_PRET;retour;pasvu=padlive@$PADLIVE_FIN;vu=launch"),
             neuf("curieux_partager_ferme", C, "Curieux : ouvrir et fermer Partager", "la feuille Partager se ferme par sa croix", 15, "studio;$PARTAGER;vu=share_sheet;tap=share_close;pasvu=share_sheet"),
             neuf("curieux_lecture_pouce", C, "Curieux : le gros bouton lecture", "le gros bouton lance le son et l'arrête", 15, "studio;tap=thumb_play;sonne;tap=thumb_play;arret"),
             neuf("curieux_mode_simple", C, "Curieux : passer en mode Simple", "les onglets du mode Simple apparaissent", 15, "simple;vuexp=^tab_simple_.+"),
             neuf("curieux_mots_accueil", C, "Curieux : l'accueil en français", "aucun mot anglais (project, song, play, start) à l'accueil", 10, "fr;choix;sansmots=(?i)\\b(project|song|play|start)\\b"),
             neuf("curieux_grand_aide", C, "Curieux en grande police : l'Aide", "en grande police, la page d'Aide s'ouvre", 15, "grand;$AIDE"),
 
-            neuf("motive_projets_retour", M, "Débutant motivé : Mes projets, puis Retour", "Retour ferme Mes projets et laisse le studio", 15, "studio;tap=top_projects;vu=projects;retour;pasvu=projects;$STUDIO_ONGLETS"),
-            neuf("motive_tempo_plus", M, "Débutant motivé : tempo +1 puis −1", "le tempo affiché monte puis revient", 15, "studio;memo=top_tempo;tap=top_tempo_plus;change=top_tempo;tap=top_tempo_minus;egal=top_tempo"),
+            neuf("motive_projets_retour", M, "Débutant motivé : Mes projets, puis Retour", "Retour ferme Mes projets et mène à l'accueil, d'où « Continuer » rend le studio", 20, "studio;tap=top_projects;vu=projects;retour;pasvu=projects;vu=launch;tap=launch_continue;$STUDIO_ONGLETS"),
+            neuf("motive_tempo_plus", M, "Débutant motivé : tempo +1 puis −1", "le tempo affiché monte puis revient", 15, "studio;memo=top_tempo;$TEMPO;tap=tempo_plus;change=top_tempo;tap=tempo_minus;egal=top_tempo;retour;pasvu=tempo_sheet"),
             neuf("motive_mix_jouer", M, "Débutant motivé : jouer depuis le Mix", "le son sort avec le Mix à l'écran", 20, "studio;tap=tab_Mix;vu=mixer;jouer;sonne;arreter"),
             neuf("motive_simple_jouer", M, "Débutant motivé : jouer en mode Simple", "le son sort et s'arrête en mode Simple", 20, "simple;jouer;sonne;arreter;arret"),
             neuf("motive_aide_retour", M, "Débutant motivé : l'Aide, puis Retour", "Retour ferme l'Aide", 15, "$AIDE;retour;pasvu=help_page"),
-            neuf("motive_tuto_retour", M, "Débutant motivé : le choix des tutos, puis Retour", "Retour ferme le choix des tutos", 20, "$AIDE;tap=help_tuto;vu=tuto_chooser;retour;pasvu=tuto_chooser"),
+            neuf("motive_tuto_retour", M, "Débutant motivé : le choix des tutos, puis Retour", "Retour ferme le choix des tutos", 20, "$AIDE;tap=help_tuto;$TUTO_PRO;retour;pasvu=tuto_chooser"),
             neuf("motive_grand_partage", M, "Débutant motivé en grande police : Partager", "en grande police, la croix de Partager est là et ferme la feuille", 15, "grand;studio;$PARTAGER;vu=share_close;tap=share_close;pasvu=share_sheet"),
 
             neuf("moyen_retour_partage", Y, "Moyen : Retour ferme Partager", "Retour ferme la feuille Partager, le studio reste", 15, "studio;$PARTAGER;vu=share_sheet;retour;pasvu=share_sheet;$STUDIO_ONGLETS"),
             neuf("moyen_paysage_jouer", Y, "Moyen : tourner le téléphone en jouant", "le son continue sans décrochage quand on tourne le téléphone", 25, "studio;jouer;paysage;pause=3000;sonne;propre;debout;arreter"),
             neuf("moyen_simple_onglets_jouer", Y, "Moyen : changer d'onglet en Simple en jouant", "le son continue sans décrochage d'un onglet Simple à l'autre", 25, "simple;jouer;tap=tab_simple_Mix;tap=tab_simple_Morceau;sonne;propre;arreter"),
-            neuf("moyen_tempo_jouer", Y, "Moyen : le tempo en jouant", "le tempo change pendant la lecture sans décrochage", 25, "studio;memo=top_tempo;jouer;tap=top_tempo_plus;tap=top_tempo_plus;change=top_tempo;sonne;propre;tap=top_tempo_minus;tap=top_tempo_minus;egal=top_tempo;arreter"),
+            neuf("moyen_tempo_jouer", Y, "Moyen : le tempo en jouant", "le tempo change pendant la lecture sans décrochage", 25, "studio;memo=top_tempo;jouer;$TEMPO;tap=tempo_plus;tap=tempo_plus;change=top_tempo;sonne;propre;tap=tempo_minus;tap=tempo_minus;egal=top_tempo;retour;arreter"),
             neuf("moyen_mode_ferme", Y, "Moyen : Retour ferme le choix du mode", "Retour ferme le choix du mode", 15, "studio;tap=top_mode;vu=mode_switch;retour;pasvu=mode_switch"),
             neuf("moyen_reprise_accueil", Y, "Moyen : reprendre depuis l'accueil", "la carte de l'accueil rouvre le studio", 20, "choix;tap=launch_continue;$STUDIO_ONGLETS"),
             neuf("moyen_mots_partage", Y, "Moyen : Partager en français", "aucun mot anglais (share, export, file) dans Partager", 15, "fr;studio;$PARTAGER;vu=share_sheet;sansmots=(?i)\\b(share|export|file)\\b"),
-            neuf("moyen_tuto_simple", Y, "Moyen : les tutos en mode Simple", "le choix des tutos s'ouvre en mode Simple et Retour le ferme", 25, "simple;$PLUS;tap=tool_Aide;vu=help_page;tap=help_tuto;vu=tuto_chooser;retour;pasvu=tuto_chooser"),
+            neuf("moyen_tuto_simple", Y, "Moyen : les tutos en mode Simple", "le choix des tutos s'ouvre en mode Simple et Retour le ferme", 25, "simple;$PLUS;tap=tool_Aide;vu=help_page;tap=help_tuto;tapsi=mode_card_simple;tapsi=tuto_level_easy;vu=tuto_chooser@10000;retour;pasvu=tuto_chooser"),
 
             neuf("confirme_jouer_arreter_20", F, "Confirmé : 20 départs-arrêts rapides", "aucun décrochage et la lecture s'arrête après 20 départs", 40, "studio;jouerarreter=20;propre;arret"),
             neuf("confirme_charge_neurofunk", F, "Confirmé : neurofunk sous charge", "aucun bloc à plus de 100 % pendant 15 s de neurofunk", 75, "scen=style:neurofunk;jouer;charge=15000;propre;arreter"),
@@ -511,7 +532,7 @@ class ScenariosTour10(
             neuf("confirme_paysage_retour", F, "Confirmé : Retour en paysage", "en paysage, Retour ferme la feuille du tempo et laisse le studio", 20, "studio;paysage;tap=top_tempo;vu=tempo_sheet;retour;pasvu=tempo_sheet;$STUDIO_ONGLETS;debout"),
             neuf("confirme_simple_en_jouant", F, "Confirmé : passer en Simple en jouant", "le passage en Simple pendant la lecture ne fait aucun décrochage", 25, "studio;jouer;simple;propre"),
             neuf("confirme_partage_jouer", F, "Confirmé : Partager pendant la lecture", "le son continue sans décrochage, feuille Partager ouverte puis fermée", 25, "studio;jouer;$PARTAGER;vu=share_sheet;sonne;tap=share_close;pasvu=share_sheet;sonne;propre;arreter"),
-            neuf("confirme_padlive_defi", F, "Confirmé : le Défi des pads", "le Défi s'ouvre et montre ses points", 20, "choix;tap=launch_padlive;vu=padlive_title@30000;tap=padlive_challenge_open;vu=padlive_challenge_dots;tap=padlive_back;pasvu=padlive@5000"),
+            neuf("confirme_padlive_defi", F, "Confirmé : le Défi des pads", "le Défi s'ouvre et montre ses points", 25, "choix;tap=launch_padlive;$PADLIVE_PRET;tap=padlive_challenge_open;vu=padlive_challenge_dots;tap=padlive_back;pasvu=padlive@$PADLIVE_FIN"),
             neuf("confirme_tablette_live", F, "Confirmé sur tablette : jouer dans le Live", "sur tablette, le Live lance et arrête le son", 25, "tablette;studio;tap=tab_Live;vu=live_screen;tap=live_play;sonne;tap=live_play;arret"),
 
             neuf("pro_charge_jungle_30s", P, "Pro : 30 s de jungle sous charge", "aucun bloc à plus de 100 % ni décrochage pendant 30 s de jungle", 100, "scen=style:jungle;jouer;charge=30000;propre;arreter"),

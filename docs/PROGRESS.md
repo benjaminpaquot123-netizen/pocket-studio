@@ -1,5 +1,17 @@
 # Avancement
 
+2026-12-16 01:02 : paquet 24 entré (ecrans-lents-1215, tri-rapport-1215 ; CI 1173 verte sur 102c23426) ; remix-code sorti, rouge (oneUndoPath, RemixLeftThumb a8, Coquille2 a6, CountWords pl). Prochaine étape exacte : lot de correction de tour-9-remix-code, puis son paquet (`docs/audits/ultra/EN-COURS.md`).
+
+2026-12-15 23:50 : paquet 21 prêt à entrer (file-rapide + reglage2-v2 ; CI 1171 verte sur 324f88894) : réglages 3 (entrée par `scripts/bench/entree-paquet.sh`) et 5 (étendue de CI automatique) en vigueur. FILE LENTE à traiter par un lot banc avant tout autre lot. Prochaine étape exacte : ce lot banc, puis la suite de la file des paquets (`docs/audits/ultra/EN-COURS.md`).
+
+2026-12-15 22:40 : paquet 23 entré (ecrans-1214-v2, moteur-1215, robot-oracles-1215 ; CI 1168 verte sur fc88b99a8). Prochaine étape exacte : la suite de la file des paquets (ecrans-lents-1215, tri-rapport-1215, atelier-rangement / remix-1214, remix-retouches) par le portail (`docs/audits/ultra/EN-COURS.md`).
+
+2026-12-15 21:10 : paquet 22 entré (son-styles-1214-v2, regle-sieges-v2, robot-r4a-v2 ; CI 1166 verte sur 499595195). Prochaine étape exacte : ecrans-1214-v2 (95e1a707) par le portail, puis la file des paquets (`docs/audits/ultra/EN-COURS.md`).
+
+2026-12-15 19:50 : paquet 20 entré (lot-moteur-charge-2, robot-r1-v2, robot-r2-v2 ; CI 1164 verte sur f8902699f) ; reglage2-v2 renvoyé à son lot. Prochaine étape exacte : son-styles-1214-v2 (eq/tour-9-son-styles-1214-v2 624c623d7) par le portail, puis la file des paquets (`docs/audits/ultra/EN-COURS.md`).
+
+2026-12-15 17:50 : paquet t9-3d2 entré (cymbale-v2, banc-inst-7-v2, textes banc-s17 et audit-robot-fable ; CI 1154 verte sur 6c51a7235) ; remix-1214 renvoyé à son lot. Boost actif jusqu'au 2026-12-16 23:59. Prochaine étape exacte : paquet 20 (lot-moteur-charge-2) + reglage2-v2, robot-r1-v2, robot-r2-v2 par le portail, puis la file des paquets (`docs/audits/ultra/EN-COURS.md`), puis BenStudio Test compilée sur pré-vol vert sans attendre GitHub (Benjamin 2026-12-15).
+
 2026-12-15 : paquets bancrejeux (+ robot-r2, robot-r4a) et ec17-s17 entrés (intégration debdd395, CI 1150 verte). Boost actif jusqu'au 2026-12-16 23:59. Prochaine étape exacte : portails empilés 3d/3e/3f, puis BenStudio Test compilée sur pré-vol vert sans attendre GitHub (Benjamin 2026-12-15).
 
 REPRISE 2026-12-14 15 h 10 belge (Benjamin « Reprend complètement le travail »). Prochaine étape exacte : la ligne REPRISE du 2026-12-14 en tête de `docs/audits/ultra/EN-COURS.md`.
@@ -11,6 +23,7 @@ REPRISE 2026-12-07 (Benjamin : « Reprise total »). 2026-12-08 10 h 05 : paquet
 Audit de reprise (2026-12-06 soir) : `docs/audits/ultra/AUDIT-REPRISE-2026-12-06.md`. À lire avant d'ouvrir L31-CI : L31-CI élargi (test de vitesse moteur, shards), pré-vol « textes » dans chaque fiche, lot AppRoot tôt, fichiers chauds regroupés en vague 2, pas de vague 3 hors textes.
 Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèle ». Avant d'ouvrir : L31-CI élargi seul, puis un lot de tri qui redécoupe FILE-PRIORITE.md en dix couloirs de fichiers (section 8 de l'audit) ; mettre « dix » dans CLAUDE.md à la place de « trois ».
 
+- 2026-12-15 : lot FILE-RAPIDE livré par une discussion neuve de Benjamin (« Règle ça définitivement ») : la CI choisit seule son étendue (plus de CI complète pour un texte), plus d'attente derrière « Quick checks », neuf lots de tests, entrée de paquet par une seule commande (`scripts/bench/entree-paquet.sh`), compteur de la file qui sonne seul (`scripts/ci/sante-file.py`) ; la relance d'un test dans le job (Réglage 2) y est éteinte, elle aveuglait le recomptage des tests (CI 1159). Branche `eq/tour-9-file-rapide` (= `eq/acceleration-files`), posée sur `reglage2-v2` ; rapport et règles proposées : `docs/audits/ultra/tour-9-file-rapide-rapport.md`. À ranger par le chef, tout de suite (Benjamin : « il faut que ça soit appliqué direct »). Prochaine étape : son entrée après `reglage2-v2`, puis réglages 3 et 5 « en vigueur » et plafond à 6.
 - 2026-12-12 : audit de la méthode de débug rendu (`docs/audits/ultra/META-AUDIT-3.md`) et tranché par Benjamin (« 1a et il faut que toute les règles soit écris dans le marbre », « 2a ») : `CLAUDE.md` coupé en deux (part du chef dans `docs/REGLES-CHEF.md`, même force, aucune ligne perdue : preuve dans `docs/DECISIONS.md`), règle du marbre écrite, ordre de la reprise écrit (`docs/REGLES-CHEF.md`, « Réglages de la méthode »). Relecture à l'aveugle faite, 12 remarques corrigées (`docs/DECISIONS.md`). Branche `claude/modest-ptolemy-e1hb9w`, texte seul, à ranger par le chef (`CLAUDE.md` n'est pas sous `docs/` : pas de [skip ci]). Chantier toujours en pause. Prochaine étape, au go de Benjamin : les réglages 2 à 5, un lot banc à la fois (le 1 est déjà en vigueur), puis paquet 20 et TUTO-8.
 - 2026-12-11 : paquet 13 entré (BIBLIO-2, SYNTH-6, MIXEUR-1 ; CI 1129 verte).
 - 2026-12-11 : paquet 12 (MOTEUR-1, BARRE-4, BARRE-5) entré dans l'intégration, CI 1128 verte. Suivant : paquet 13 (BIBLIO-2, SYNTH-6, MIXEUR-1).

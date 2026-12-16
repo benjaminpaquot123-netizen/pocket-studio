@@ -765,7 +765,7 @@ class Scenarios(
                 toucherJusqua("tempo_plus", step) { lu().tempo > t0 + 0.01 }
                 if (attendre(2_000) { lu().tempo > t0 + 0.01 }) montes++
             }
-            haut = lu().tempo
+            haut = tempoPose()
             // As many « − » as the tempo went up, so a lost touch never leaves the song lower than it was.
             repeat(montes) {
                 val t0 = lu().tempo
@@ -1160,6 +1160,23 @@ class Scenarios(
         return "${files.size} pistes exportées, même longueur (écart ${fmt(ecart)} s)"
     }
 
+    /** The parts' ▶ on the Structure, by the part each starts: « part_play_i », or « song_section_play_i » (grouped pieces). */
+    private fun lecteurs(): Map<Int, String> = j.tagsMatching(LECTEUR).mapNotNull { t -> LECTEUR.matchEntire(t)?.let { it.groupValues[2].toInt() to t } }
+        .toMap().toSortedMap()
+
+    /** The project's tempo once it has stopped moving ([POSE_MS] unchanged, within 3 s): never a reading mid-change. */
+    private fun tempoPose(): Double {
+        var last = lu().tempo
+        var since = System.currentTimeMillis()
+        val end = since + 3_000
+        while (System.currentTimeMillis() < end) {
+            j.idle(100)
+            val now = lu().tempo
+            if (abs(now - last) > 0.001) { last = now; since = System.currentTimeMillis() } else if (System.currentTimeMillis() - since >= POSE_MS) break
+        }
+        return last
+    }
+
     /** Neither passed nor failed: the phone cannot play this scenario ([why]); a grey light and the note the report reads. */
     private fun nonMesure(step: String, why: String): String {
         feu(step, Feu.GRIS to why)
@@ -1487,7 +1504,11 @@ class Scenarios(
     private fun versProjets() {
         if (!j.exists("top_projects")) j.tap("tab_Structure")
         j.tap("top_projects")
-        j.await("projects")
+        // Lot robot-oracles-1215 (D13): « Mes projets » may open on its « Nouveau projet » page (kept from a scenario
+        // before): its ← shows the list. The list waited for as long as a phone with many songs takes to read them.
+        j.awaitAny("projects", "new_project", timeoutMs = 20_000)
+        if (!j.exists("projects") && j.exists("new_project_back")) j.tap("new_project_back")
+        j.await("projects", 20_000)
     }
 
     private fun versStudio() {
@@ -1723,14 +1744,19 @@ class Scenarios(
         try {
             ouvrirTempo()
             if (!j.exists(tag)) return nonMesure(step, "pas de bouton « ${if (haut) "×2" else "÷2"} » dans la feuille du tempo")
+            // Greyed out from the start (the song's tempo already past the app's range once doubled or halved, e.g.
+            // ×2 at 174 bpm): nothing can move, not a fault of the app (D7, phone v34).
+            if (!j.enabledHere(tag)) return nonMesure(step, "« ${if (haut) "×2" else "÷2"} » grisé à ${fmt(before)} bpm (hors de la plage de l'appli)")
             // The touches that changed it (×2 is greyed out past the app's range): as many back to put it back.
             repeat(FOIS_TEMPO) {
+                if (!j.enabledHere(tag)) return@repeat
                 val t0 = lu().tempo
                 runCatching { j.tap(tag) }
                 if (attendre(2_000) { abs(lu().tempo - t0) > 0.01 }) effective++
             }
             moved = attendre(5_000) { if (haut) lu().tempo > before else lu().tempo < before }
-            after = lu().tempo
+            // The tempo read once it has settled, not mid-change (D7).
+            after = tempoPose()
             if (moved) d = surDisque { abs(it.tempo - after) < 0.01 }
             fermerFeuilles()
             if (by == null) by = e.lancerLecture()
@@ -1910,11 +1936,17 @@ class Scenarios(
         auStudio()
         val n = lu().parties
         if (n < 2) return nonMesure(step, "le morceau n'a qu'une partie")
-        if (!j.exists("part_play_0")) {
+        if (lecteurs().isEmpty()) {
             if (!j.exists("structure_parts")) j.tap("tab_Structure")
-            // The parts' list, not the timeline: each part has its ▶ there.
-            if (!j.exists("part_play_0")) { j.tap("structure_parts"); j.awaitGone("timeline_screen") }
+            // The parts' list, not the timeline: each part (or section of grouped pieces) has its ▶ there.
+            if (lecteurs().isEmpty()) { j.tap("structure_parts"); j.awaitGone("timeline_screen") }
         }
+        // The ▶ on screen, by the part they start: a part's own, or a section's (its first piece; D9, phone v34).
+        // A list of folded sections may show one ▶ only (the rows below are not drawn yet): the first section unfolded
+        // shows each of its pieces with its own ▶.
+        if (lecteurs().size < 2) j.tagsMatching(SECTION_OUVRIR).firstOrNull()?.let { j.tap(it); j.idle(600) }
+        val ids = lecteurs()
+        if (ids.size < 2) return nonMesure(step, "moins de deux ▶ de partie dans la Structure (${ids.size})")
         val by = e.lancerLecture()
         val reads = ArrayList<Ecoute.Lu>()
         val cuts = ArrayList<String>()
@@ -1922,8 +1954,8 @@ class Scenarios(
         var known = false
         try {
             repeat(REPETITIONS) { k ->
-                val target = (k + 1) % n
-                j.tap("part_play_$target")
+                val (target, tag) = ids.entries.elementAt((k + 1) % ids.size).toPair()
+                j.tap(tag)
                 var seen = false
                 val b = t.ecouter(step, courtMs) { reads += it; if (appli.partieJouee() == target) seen = true }
                 cuts += Epreuves.coupures(b)
@@ -2167,6 +2199,12 @@ class Scenarios(
         /** The slider's smallest move the oracle takes, the tempo's ×2 or ÷2 touches, the repetitions. */
         const val PAS_CURSEUR = 0.05f
         const val FOIS_TEMPO = 3
+
+        /** How long the tempo must stay the same to be read as settled. */
+        const val POSE_MS = 600L
+
+        private val LECTEUR = Regex("^(part_play|song_section_play)_(\\d+)$")
+        private val SECTION_OUVRIR = Regex("^song_section_open_\\d+$")
         const val REPETITIONS = 10
         const val FONDS = 5
 

@@ -20,6 +20,8 @@ object Reprise {
     fun aRejouerApresSortie(lines: List<Carnet.Ligne>, step: String): Boolean {
         // One replay per test in all: one already played again by the robot-replay path is not played a third time.
         if (lines.any { it.step == step && it.kind == Carnet.NOTE && (it.text == REJOUEE_SORTIE || it.text == REJOUEE_ROBOT) }) return false
+        // Lot R2 (D10): the phone closed the app: no « crash » and « replayed » at once.
+        if (causeTelephone(lines, step)) return false
         val from = lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }
         return from >= 0 && lines.drop(from).any { it.step == step && it.kind == Carnet.FAUSSE }
     }
@@ -35,7 +37,8 @@ object Reprise {
         return when (end.kind) {
             // A crash v16/v17 noted with no reason at all (fuite_memoire, images_temoin): v18 notes one (W4), so a crash
             // noted by v18 is the app's, « appli tuée sans raison lue » included (a test cut twice stays a crash).
-            Carnet.PLANTAGE -> end.text.isBlank()
+            // Lot R2 (D10): the phone closed the app (swiped from the recent apps, cleaned): not the app's crash.
+            Carnet.PLANTAGE -> end.text.isBlank() || fermeeParTelephone(end.text)
             Carnet.ECHEC -> {
                 val t = end.text
                 // Lot H3 (B2): a robot recipe past its time budget is the robot's (its budget), not the app's.
@@ -43,7 +46,7 @@ object Reprise {
                 "hors de sa liste" in t || "touché sous une autre fenêtre" in t ||
                     // A mark missing right after another test failed: the screen was left wrong (a cascade).
                     // The test's own earlier try (a robot failure played again at once, v21) is no cascade: the miss is the app's.
-                    (t.startsWith("nothing tagged") && precedentRate(lines.subList(0, lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceIn(0, at)).filter { it.step != step }))
+                    ((t.startsWith("nothing tagged") || INTROUVABLE.containsMatchIn(t)) && precedentRate(lines.subList(0, lines.indexOfLast { it.step == step && it.kind == Carnet.DEBUT }.coerceIn(0, at)).filter { it.step != step }))
             }
             else -> false
         }
@@ -52,7 +55,8 @@ object Reprise {
     /** The steps of [names] to play again: failed by the robot and not yet played again for it. */
     fun aRejouer(lines: List<Carnet.Ligne>, names: Collection<String>): Set<String> {
         val replayed = lines.filter { it.kind == Carnet.NOTE && it.text == REJOUEE_ROBOT }.map { it.step }.toSet()
-        return names.filter { it !in replayed && causeRobot(lines, it) }.toSet()
+        // Lot R2 (D10): a test the phone closed is not played again as the robot's fault (never « crash » and « replayed »).
+        return names.filter { it !in replayed && causeRobot(lines, it) && !causeTelephone(lines, it) }.toSet()
     }
 
     /** True when the last test ended in [lines] failed or crashed. */
@@ -63,6 +67,8 @@ object Reprise {
      * The numbers are the platform's constants (REASON_*), kept literal so the JVM tests read them.
      */
     fun raisonSortie(reason: Int, status: Int, description: String?): String {
+        // Lot R2 (D10): a swipe from the recent apps or a cleaner app, whatever code Android gives it.
+        if (description != null && NETTOYAGE.containsMatchIn(description)) return TELEPHONE_FERME
         val why = when (reason) {
             1 -> "l'appli s'est arrêtée d'elle-même (code $status)"
             2 -> "tuée par un signal $status"
@@ -84,4 +90,58 @@ object Reprise {
         }
         return description?.takeIf { it.isNotBlank() }?.let { "$why : ${it.take(200)}" } ?: why
     }
+
+    /** Lot R2 (D10): the app closed by the phone (swiped from the recent apps or cleaned), never a crash. */
+    const val TELEPHONE_FERME = "le téléphone a fermé l'appli (balayée ou nettoyée)"
+
+    /** What Android writes for a swipe from the recent apps or a cleaner (MIUI, HyperOS, ColorOS…). */
+    private val NETTOYAGE = Regex("SwipeUpClean|OneKeyClean|SwipeClean", RegexOption.IGNORE_CASE)
+
+    /** The robot's own French for a mark it could not find (InAppDriver, ScenariosTour10). */
+    private val INTROUVABLE = Regex("^« [^»]+ » introuvable")
+
+    private fun fermeeParTelephone(text: String): Boolean =
+        text.startsWith(TELEPHONE_FERME) || NETTOYAGE.containsMatchIn(text.lineSequence().firstOrNull().orEmpty())
+
+    /** True when [step]'s last end is the phone closing the app (lot R2, D10). */
+    fun causeTelephone(lines: List<Carnet.Ligne>, step: String): Boolean {
+        val end = lines.lastOrNull { it.step == step && it.kind in ENDS } ?: return false
+        return end.kind == Carnet.PLANTAGE && fermeeParTelephone(end.text)
+    }
+
+    /** What the robot says on screen when it comes back after the phone closed the app, or null (lot R2, D10). */
+    fun messageRetour(lines: List<Carnet.Ligne>, nom: (String) -> String = { it }): String? {
+        val end = lines.lastOrNull { it.kind in ENDS } ?: return null
+        if (!causeTelephone(lines, end.step)) return null
+        return "Pendant « ${nom(end.step)} », $TELEPHONE_FERME : ce n'est pas un plantage, le robot reprend."
+    }
+
+    /**
+     * Lot R2 (D4): a control the robot could not play (a mark not found, off screen, cut, its time budget, its own
+     * list or window): the robot could not check it, the app is not at fault. « n'apparaît pas » is not in it: after
+     * gestures that worked, it may be the app's (it stays red, « à confirmer »).
+     */
+    fun fauteRobot(why: String): Boolean = "n'apparaît pas" !in why && FAUTES_ROBOT.any { it.containsMatchIn(why) }
+
+    private val FAUTES_ROBOT = listOf(
+        Regex("» introuvable"), Regex("est hors de l'écran"), Regex("coupée? par le bord"),
+        Regex("nothing (?:enabled )?tagged"), Regex("trop longue"), Regex("hors de sa liste"),
+        Regex("touché sous une autre fenêtre"), Regex("fil principal est occupé|main thread busy"),
+    )
+
+    /** Lot R2 (D8): the robot's English messages (Journey, older logbooks) in French; other text is kept. */
+    fun enFrancais(text: String): String = ANGLAIS.fold(text) { t, (re, fr) -> re.replace(t, fr) }
+        .replace(Regex("aucun de « ([^»]+) »")) { m -> "aucun de « " + m.groupValues[1].replace(" or ", " », « ") + " »" }
+
+    private val ANGLAIS = listOf(
+        // Journey waits for several marks at once: « nothing tagged a or b after 15000 ms ».
+        Regex("nothing (enabled )?tagged (\\S+(?: or \\S+)+) after (\\d+) ms") to "aucun de « $2 » trouvé après $3 ms",
+        Regex("nothing enabled tagged (\\S+) after (\\d+) ms") to "« $1 » introuvable ou inactif après $2 ms",
+        Regex("nothing tagged (\\S+) after (\\d+) ms") to "« $1 » introuvable après $2 ms",
+        Regex("nothing tagged (\\S+)") to "« $1 » introuvable à l'écran",
+        Regex("(\\S+) still there after (\\d+) ms") to "« $1 » encore là après $2 ms",
+        Regex("(\\S+) is not there once after (\\d+) ms") to "« $1 » jamais apparu en $2 ms",
+        Regex("part sheet neither said « Fait » nor closed after (\\d+) ms") to "la fiche de la partie n'a ni dit « Fait » ni fermé en $1 ms",
+        Regex("main thread busy for (\\d+) ms") to "le fil principal est occupé depuis $1 ms",
+    )
 }

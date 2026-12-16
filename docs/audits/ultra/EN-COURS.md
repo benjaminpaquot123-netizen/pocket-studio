@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-16 : paquet 29 ENTRÉ (eq/paquet-29 ddcfba5e5, CI 1179 verte ; pré-vol vert) : moteur-affiche 23e2326c (la raison du repli MMAP s'affiche en français). MOTEUR-AFFICHE-1216 et PORTAIL-P29 fermés. Coûts : DOCS-ENTREE-27 0,95 $, MOTEUR-AFFICHE-1216 1,89 $, PORTAIL-P29 1,16 $. Paquet 28 : CI 1178 en relance (BenchSelfTest rouge) ; il devra refusionner l'intégration.
 - 2026-12-16 : paquet 26 entré (REMIX-CODE 68aa9cce4, MODE-1215 cf693ef51, MENU-TEST-1215 d6d215b1 ; AideRestes1RecetteHindiTest ajoutée à garde-classes.txt) : pré-vol vert, CI 1177 verte du premier coup sur 77d2a85d4.
 
 - 2026-12-16 02:49 : paquet 25 ENTRÉ (eq/paquet-25 aa91b6eee, CI 1176 verte à la tentative 2, run 49698391809 ; pré-vol vert) : banc-file-lente-1215 bce301ff. SORTI : tour-9-menu-test-1215 ec6ab1b9, rouge en CI 1175 (run 49694762356) : AideRestes1RecetteHindiTest#hindiShowsTheHindiChecklistAndChangelog (changelog.txt changé, changelog.hi.txt pas suivi : l'hindi retombe sur le français). Instable : BenchTutoAnchorTicksTest[acid_techno Pro] (INSTABLES).

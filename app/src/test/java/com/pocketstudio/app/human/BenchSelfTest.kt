@@ -338,8 +338,8 @@ class BenchSelfTest : HumanTester("selftest") {
     /** The screen's line drawn at the middle of the node tagged [tag] (± 2 px), both read on the same, settled screen. */
     private fun lineAt(tag: String): String = lineAgreeing(tag, { centerOf(tag) to screenLines() }) {
         runCatching { compose.mainClock.advanceTimeByFrame() }
+        // As HumanTester's own frame-by-frame settling: no wait for Compose's rest, which a screen still laid out may not reach.
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-        compose.waitForIdle()
     }
 
     /**

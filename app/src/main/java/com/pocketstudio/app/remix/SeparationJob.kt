@@ -100,8 +100,11 @@ object SeparationJob {
         _state.value = SeparationState.Cancelled(download = now is SeparationState.DownloadingModel)
     }
 
-    /** A new job starts (stub). */
-    fun begin() {}
+    /**
+     * Lot REMIX-BANC-V36 (DIALOG-57): a new job starts. A cancelled job whose end never came (the service was killed)
+     * left [stopping] set, and every progress of the next download was dropped: the screen kept « annulé ».
+     */
+    fun begin() = synchronized(lock) { stopping = false }
 
     /** Clears a finished or failed result once the screen has shown it. */
     fun dismiss() {

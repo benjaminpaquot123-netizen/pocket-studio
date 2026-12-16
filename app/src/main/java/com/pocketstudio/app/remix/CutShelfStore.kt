@@ -39,6 +39,7 @@ class CutShelfStore internal constructor(
      * written over with an empty shelf.
      */
     private val state = MutableStateFlow(CutShelf())
+    private val readFlow = MutableStateFlow<ShelfHealth?>(null)
     @Volatile private var loaded = false
 
     init {
@@ -51,6 +52,7 @@ class CutShelfStore internal constructor(
         if (loaded) return
         state.value = file.load()
         loaded = true
+        readFlow.value = file.health
     }
     /**
      * Remix code 1215, red of packet 24 (ArchitectureRulesTest#oneUndoPath): the workshop keeps no undo history of its
@@ -62,8 +64,12 @@ class CutShelfStore internal constructor(
 
     val shelf: StateFlow<CutShelf> get() = state
 
-    /** How the shelf came back once read (stub). */
-    val read: StateFlow<ShelfHealth?> = MutableStateFlow(ShelfHealth.Sound)
+    /**
+     * Lot REMIX-BANC-V36 (rest of CODE-REMIX): how the shelf came back, null until the read behind has finished. The
+     * workshop and the cut screen wait on it instead of asking [health] or [cutsOf], which read the phone on the
+     * screen's thread when the read behind had not finished.
+     */
+    val read: StateFlow<ShelfHealth?> get() = readFlow
 
     /** How the shelf came back from the phone: the workshop says so when a backup, or nothing, came back. */
     val health: ShelfHealth get() { ensureLoaded(); return file.health }

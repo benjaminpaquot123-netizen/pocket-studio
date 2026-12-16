@@ -26,7 +26,7 @@
   "Au début du morceau": "곡의 처음에",
   "Le premier pad libre": "첫 번째 빈 패드",
   "Mettre sur le suivant libre": "다음 빈 패드에 놓기",
-  "Le pad %d a déjà « %s ».": "패드 %d에 이미 “%s”가 있어요.",
+  "Déjà sur le pad %d : « %s ».": "패드 %d에 이미 “%s”가 있어요.",
   "Aller aux pads": "패드로 가기",
   "Aller au morceau": "곡으로 가기",
   "Aller au Live": "Live로 가기",

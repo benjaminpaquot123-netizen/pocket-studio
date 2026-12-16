@@ -455,51 +455,12 @@ data class CutShelf(
     }
 }
 
-/** One act of the workshop on a piece of song [setId]: [before] null for a copy made, [after] null for a piece removed. */
+/**
+ * One act of the workshop on a piece of song [setId]: [before] null for a copy made, [after] null for a piece removed.
+ * Red of packet 24 (oneUndoPath): the workshop's own history (ShelfHistory) is gone, the project's undo is the only
+ * one; the app keeps just the piece removed last, put back with [CutShelf.restore].
+ */
 data class ShelfEdit(val setId: String, val before: ShelfPiece?, val after: ShelfPiece?)
-
-/** The workshop's own « Annuler » and « Rétablir »: its last [max] acts, apart from the cut screen's. */
-class ShelfHistory(private val max: Int = 20) {
-    private val done = ArrayDeque<ShelfEdit>()
-    private val undone = ArrayDeque<ShelfEdit>()
-
-    val canUndo: Boolean get() = done.isNotEmpty()
-    val canRedo: Boolean get() = undone.isNotEmpty()
-
-    /** Remix code 1215, R3: the act [undo] would take back (null: none), so a caller can tell « still mine ». */
-    val last: ShelfEdit? get() = done.lastOrNull()
-
-    fun push(edit: ShelfEdit) {
-        done.addLast(edit)
-        while (done.size > max.coerceAtLeast(1)) done.removeFirst()
-        undone.clear()
-    }
-
-    /** [shelf] as it was before the last act, null when there is none. */
-    fun undo(shelf: CutShelf): CutShelf? {
-        val edit = done.removeLastOrNull() ?: return null
-        undone.addLast(edit)
-        return bring(shelf, edit.setId, from = edit.after, to = edit.before)
-    }
-
-    /** [shelf] with the last act undone done again, null when there is none. */
-    fun redo(shelf: CutShelf): CutShelf? {
-        val edit = undone.removeLastOrNull() ?: return null
-        done.addLast(edit)
-        return bring(shelf, edit.setId, from = edit.before, to = edit.after)
-    }
-
-    fun clear() {
-        done.clear()
-        undone.clear()
-    }
-
-    private fun bring(shelf: CutShelf, setId: String, from: ShelfPiece?, to: ShelfPiece?): CutShelf = when {
-        to == null -> from?.let { shelf.remove(setId, it.id) } ?: shelf
-        from == null -> shelf.restore(setId, to)
-        else -> shelf.relabel(setId, to.id, to.name, to.color)
-    }
-}
 
 /** How the shelf came back from the phone: [Sound], [FromBackup] (the last file was broken) or [Lost] (both were). */
 enum class ShelfHealth { Sound, FromBackup, Lost }

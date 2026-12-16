@@ -41,7 +41,11 @@ class UndoOnlyThePieceTest {
             inner.putOnLivePad(pcm, name, pad, bpm, color)
             steps += Any()
         }
-        override fun undo() { if (!locked) steps.removeLastOrNull() }
+        override fun takeBack(step: Any?): Boolean {
+            if (locked || steps.lastOrNull() !== step) return false
+            steps.removeLastOrNull()
+            return true
+        }
         override fun lastStep(): Any? = steps.lastOrNull()
     }
 

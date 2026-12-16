@@ -134,11 +134,16 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         runCatching { tap("remix_pick_thumb") }
         repeat(80) { if (com.pocketstudio.app.remix.SeparationJob.state.value is com.pocketstudio.app.remix.SeparationState.Done) return@repeat; act("attends 1") }
         val id = com.pocketstudio.app.remix.StemStore.list(ApplicationProvider.getApplicationContext()).first().id
-        // As the seat: « Cortar lo que quiero » puts the song in the project (kept as a store of sounds, the project a 1-bar
-        // loop), then the cut screen closed, the song played with the project.
-        tap("cut_song_$id")
-        repeat(20) { act("attends 1") }
-        repeat(10) { if (centerOf("remix_project") != null) return@repeat; runCatching { tap("cut_close") }; act("attends 1") }
+        // Was: « As the seat: « Cortar lo que quiero » puts the song in the project (kept as a store of sounds, the project a
+        // 1-bar loop), then the cut screen closed, the song played with the project. » Since A8 (audit remix 1215) that
+        // button opens the song apart and leaves the project alone, so the seat's state is set as it left it: the song in
+        // the project as a silent store of sounds (as « Dans un nouveau projet » leaves it), the project a 1-bar loop.
+        val set = com.pocketstudio.app.remix.StemStore.list(ApplicationProvider.getApplicationContext()).first { it.id == id }
+        compose.runOnIdle {
+            rhythm()!!.useSong(set, choice = com.pocketstudio.model.SongImport.defaults(rhythm()!!.project.value).copy(bricks = false), asSource = true)
+        }
+        repeat(10) { if (centerOf("remix_project") != null) return@repeat; act("attends 1") }
+        assertTrue("the project is no 1-bar loop with the song in it", rhythm()!!.project.value.let { it.song.isEmpty() && it.remix.setId == id })
         // The voice switched on (the seat's speaker, screen 41): the song is heard with a 1-bar project.
         tap("stem_mute_3")
         repeat(2) { act("attends 1") }

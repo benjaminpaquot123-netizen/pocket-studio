@@ -26,7 +26,7 @@
   "Au début du morceau": "गाने की शुरुआत में",
   "Le premier pad libre": "पहला खाली पैड",
   "Mettre sur le suivant libre": "अगले खाली पैड पर रखें",
-  "Le pad %d a déjà « %s ».": "पैड %d पर पहले से “%s” है।",
+  "Déjà sur le pad %d : « %s ».": "पैड %d पर पहले से “%s” है।",
   "Aller aux pads": "पैड पर जाएँ",
   "Aller au morceau": "गाने पर जाएँ",
   "Aller au Live": "Live पर जाएँ",

@@ -304,7 +304,7 @@ private fun BusyPadDialog(pad: Int, held: String, next: Int?, onPut: (Int) -> Un
         title = { Text(tr("Sur quel pad ?")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr("Le pad %d a déjà « %s ».", pad + 1, held))
+                Text(tr("Déjà sur le pad %d : « %s ».", pad + 1, held))
                 if (next != null) {
                     Button(onClick = { onPut(next) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_next")) {
                         Text(tr("Mettre sur le suivant libre"))

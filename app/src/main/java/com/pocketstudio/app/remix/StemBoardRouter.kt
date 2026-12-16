@@ -115,12 +115,16 @@ interface StemBoardHost {
     suspend fun putInRemixCell(pcm: Pcm, name: String, scene: Int, bpm: Double, stem: Int, fromSeconds: Double, color: Int) =
         putInRemixCell(pcm, name, scene, bpm, stem, fromSeconds)
 
-    /** Remix audit 1215, W8: the project's last step undone (the piece just put); a stand-in may ignore it. */
-    fun undo() {}
+    /**
+     * Remix audit 1215, W8: the project's last step taken back (the piece just put), through the project's one undo,
+     * and only while [step] is still that last step. False: refused (a recording going on, or another step came
+     * since), nothing undone. A stand-in that keeps no steps says true.
+     */
+    fun takeBack(step: Any?): Boolean = true
 
     /**
-     * Remix code 1215, R2: the step [undo] would take back, as an identity, compared by reference (null: this host
-     * keeps no steps, and [undo] is trusted as it is).
+     * Remix code 1215, R2: the step [takeBack] would take back, as an identity, compared by reference (null: this host
+     * keeps no steps, and [takeBack] is trusted as it is).
      */
     fun lastStep(): Any? = null
 }
@@ -349,7 +353,7 @@ class StemBoardRouter(
                         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame,
                             com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad))
                     }
-                    if (pads.size == 1) tr("Le pad live %d est à jour.", pads.single() + 1)
+                    if (pads.size == 1) tr("Mis à jour : pad live %d.", pads.single() + 1)
                     else tr("Les pads live %s sont à jour.", pads.joinToString(", ") { "${it + 1}" })
                 }
             }
@@ -440,9 +444,8 @@ class StemBoardRouter(
             _state.update { it.copy(message = tr("Autre chose a changé depuis : le bout reste en place."), landed = null, placed = null) }
             return
         }
-        host.undo()
         // R2: the undo was refused (a recording going on): the piece stays, and so does the banner's offer.
-        if (step != null && host.lastStep() === step) {
+        if (!host.takeBack(step)) {
             _state.update { it.copy(message = tr("Pas d'annulation pendant un enregistrement : réessaie après.")) }
             return
         }

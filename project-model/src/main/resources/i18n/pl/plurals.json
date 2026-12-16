@@ -120,5 +120,15 @@
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|few": "Ta część gra w utworze tyle razy: %d. Nowa nazwa zmieni się wszędzie.",
   "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.|many": "Ta część gra w utworze tyle razy: %d. Nowa nazwa zmieni się wszędzie.",
   "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|few": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz.",
-  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz."
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.|many": "Szary +: część powtarza się najwyżej tyle razy: %d. Aby było więcej, dodaj ją jeszcze raz.",
+  "%d bouts|few": "%d kawałki",
+  "%d bouts|many": "%d kawałków",
+  "%d chansons|few": "%d utwory",
+  "%d chansons|many": "%d utworów",
+  "L'atelier · %d bouts ›|few": "Warsztat · %d kawałki ›",
+  "L'atelier · %d bouts ›|many": "Warsztat · %d kawałków ›",
+  "Il sert à %d endroits|few": "Używany w %d miejscach",
+  "Il sert à %d endroits|many": "Używany w %d miejscach",
+  "%d bouts rangés dans l'atelier|few": "%d kawałki odłożone do warsztatu",
+  "%d bouts rangés dans l'atelier|many": "%d kawałków odłożonych do warsztatu"
 }

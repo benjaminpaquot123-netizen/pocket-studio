@@ -6,7 +6,6 @@ import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.CutShelfFile
 import com.pocketstudio.model.ShelfEdit
 import com.pocketstudio.model.ShelfHealth
-import com.pocketstudio.model.ShelfHistory
 import com.pocketstudio.model.ShelfPiece
 import com.pocketstudio.model.ShelfWords
 import com.pocketstudio.model.SongCuts
@@ -23,8 +22,8 @@ import java.util.concurrent.TimeUnit
 /**
  * The workshop's shelf on the phone (lot ATELIER-RANGEMENT): the pieces of every song, kept in [dir] outside any
  * project, so a new project still finds them. The state in memory ([shelf]) changes at once; the file is written
- * behind, on [io], whole each time (see [CutShelfFile]). The workshop's own acts (rename, colour, remove, copy) can
- * be undone and redone here, apart from the cut screen's undo.
+ * behind, on [io], whole each time (see [CutShelfFile]). No undo history of its own (one undo path, the project's):
+ * only the piece removed last can be put back, by the workshop's « Annuler » ([lastRemoved], [putBack]).
  */
 class CutShelfStore internal constructor(
     dir: File,
@@ -34,15 +33,17 @@ class CutShelfStore internal constructor(
 ) {
     private val file = CutShelfFile(dir)
     private val state = MutableStateFlow(file.load())
-    private val history = ShelfHistory()
+    /**
+     * Remix code 1215, red of packet 24 (ArchitectureRulesTest#oneUndoPath): the workshop keeps no undo history of its
+     * own (the project's is the only one). What it keeps is the piece just deleted, for the banner's « Annuler »:
+     * [putBack] brings that one back while nothing else has changed in the workshop since.
+     */
+    private var removed: ShelfEdit? = null
 
     val shelf: StateFlow<CutShelf> get() = state
 
     /** How the shelf came back from the phone: the workshop says so when a backup, or nothing, came back. */
     val health: ShelfHealth get() = file.health
-
-    val canUndo: Boolean @Synchronized get() = history.canUndo
-    val canRedo: Boolean @Synchronized get() = history.canRedo
 
     /** The cuts of song [setId] as the cut screen opens them, null when the shelf does not know the song. */
     fun cutsOf(setId: String): SongCuts? = state.value.cutsOf(setId)
@@ -83,7 +84,7 @@ class CutShelfStore internal constructor(
         if (next === before) return null
         val known = before.song(setId)?.pieces.orEmpty().map { it.id }.toSet()
         val copy = next.song(setId)?.pieces.orEmpty().firstOrNull { it.id !in known } ?: return null
-        history.push(ShelfEdit(setId, null, copy))
+        removed = null
         put(next)
         return copy.id
     }
@@ -114,7 +115,7 @@ class CutShelfStore internal constructor(
         val before = state.value
         val next = before.removeSong(setId)
         if (next === before) return false
-        history.clear()
+        removed = null
         put(next)
         return true
     }
@@ -134,24 +135,28 @@ class CutShelfStore internal constructor(
     /** The song's pieces were thrown away in the workshop: its cut opens empty, the project's old cuts stay out. */
     fun gone(setId: String): Boolean = state.value.gone(setId)
 
-    @Synchronized
-    fun undo(): Boolean = history.undo(state.value)?.also(::put) != null
+    /** R3: the piece deletion « Annuler » can still bring back, as an identity (null: none, or something changed since). */
+    val lastRemoved: ShelfEdit? @Synchronized get() = removed
 
-    /** Remix code 1215, R3: the act [undo] would take back, as an identity (null: none). */
-    val lastEdit: ShelfEdit? @Synchronized get() = history.last
-
-    /** R3: [edit] taken back only while it is still the last act (false: something else came since, nothing done). */
+    /**
+     * R3: the piece deleted by [edit] back at its place in the song (else as a free piece), only while it is still
+     * [lastRemoved] (false: something else came since, nothing done).
+     */
     @Synchronized
-    fun undo(edit: ShelfEdit): Boolean = history.last === edit && undo()
-
-    @Synchronized
-    fun redo(): Boolean = history.redo(state.value)?.also(::put) != null
+    fun putBack(edit: ShelfEdit): Boolean {
+        val piece = edit.before
+        if (removed !== edit || piece == null) return false
+        removed = null
+        put(state.value.restore(edit.setId, piece))
+        return true
+    }
 
     private fun act(setId: String, id: String, change: (CutShelf) -> CutShelf): Boolean {
         val before = state.value
         val next = change(before)
         if (next === before) return false
-        history.push(ShelfEdit(setId, before.piece(setId, id), next.piece(setId, id)))
+        val after = next.piece(setId, id)
+        removed = if (after == null) ShelfEdit(setId, before.piece(setId, id), null) else null
         put(next)
         return true
     }

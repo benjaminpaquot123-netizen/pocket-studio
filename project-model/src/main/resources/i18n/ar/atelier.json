@@ -26,7 +26,7 @@
   "Au début du morceau": "في بداية الأغنية",
   "Le premier pad libre": "أول باد فارغ",
   "Mettre sur le suivant libre": "ضعها على الفارغ التالي",
-  "Le pad %d a déjà « %s ».": "الباد %d فيه «%s» بالفعل.",
+  "Déjà sur le pad %d : « %s ».": "الباد %d فيه «%s» بالفعل.",
   "Aller aux pads": "إلى البادات",
   "Aller au morceau": "إلى الأغنية",
   "Aller au Live": "إلى المباشر",

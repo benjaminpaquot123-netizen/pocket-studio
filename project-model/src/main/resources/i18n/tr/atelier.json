@@ -26,7 +26,7 @@
   "Au début du morceau": "Şarkının başına",
   "Le premier pad libre": "İlk boş pad",
   "Mettre sur le suivant libre": "Sonraki boş pad'e koy",
-  "Le pad %d a déjà « %s ».": "Pad %d'de zaten “%s” var.",
+  "Déjà sur le pad %d : « %s ».": "Pad %d'de zaten “%s” var.",
   "Aller aux pads": "Pad'lere git",
   "Aller au morceau": "Şarkıya git",
   "Aller au Live": "Live'a git",

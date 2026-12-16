@@ -26,7 +26,7 @@
   "Au début du morceau": "曲の頭に",
   "Le premier pad libre": "最初の空きパッド",
   "Mettre sur le suivant libre": "次の空きに置く",
-  "Le pad %d a déjà « %s ».": "パッド %d にはもう「%s」があります。",
+  "Déjà sur le pad %d : « %s ».": "パッド %d にはもう「%s」があります。",
   "Aller aux pads": "パッドへ行く",
   "Aller au morceau": "曲へ行く",
   "Aller au Live": "Live へ行く",

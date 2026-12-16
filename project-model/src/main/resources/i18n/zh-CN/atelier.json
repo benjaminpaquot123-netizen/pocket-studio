@@ -26,7 +26,7 @@
   "Au début du morceau": "放到曲子开头",
   "Le premier pad libre": "第一个空的打击垫",
   "Mettre sur le suivant libre": "放到下一个空的",
-  "Le pad %d a déjà « %s ».": "打击垫 %d 已经有“%s”。",
+  "Déjà sur le pad %d : « %s ».": "打击垫 %d 已经有“%s”。",
   "Aller aux pads": "去打击垫",
   "Aller au morceau": "去曲子",
   "Aller au Live": "去 Live",

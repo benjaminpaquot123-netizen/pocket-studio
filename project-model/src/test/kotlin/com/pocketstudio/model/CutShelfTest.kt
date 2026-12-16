@@ -112,32 +112,30 @@ class CutShelfTest {
         assertTrue("the name says the stem and the kind: $names", names.all { it.startsWith("Batterie · Coup ") })
     }
 
+    /**
+     * Replaces removeThenUndoRestores (ShelfHistory's undo and redo), gone with the workshop's own history in the red
+     * of packet 24 (ArchitectureRulesTest#oneUndoPath): the piece removed comes back with [CutShelf.restore].
+     */
     @Test
-    fun removeThenUndoRestores() {
+    fun removeThenRestorePutsItBack() {
         val a = three()
         val id = a.pieces("song").first { it.start == 100_000L }.id
         val shelf = a.rename("song", id, "Refrain", words).recolor("song", id, 6)
-        val history = ShelfHistory()
         val before = shelf.piece("song", id)!!
 
         val gone = shelf.remove("song", id)
-        history.push(ShelfEdit("song", before, null))
         assertNull(gone.piece("song", id))
         assertEquals(2, gone.pieces("song").size)
         // As « Enlever » does in the cut screen: the piece leaves a gap in the song, its neighbours do not move.
         assertEquals(listOf(0L to 100_000L, 200_000L to frames), gone.cutsOf("song")!!.of(3)!!.pieces.map { it.start to it.end })
 
-        assertTrue(history.canUndo)
-        val back = history.undo(gone)!!
+        val back = gone.restore("song", before)
         assertEquals(before, back.piece("song", id))
         val board = back.cutsOf("song")!!.of(3)!!.pieces
         assertEquals(listOf(0L, 100_000L, 200_000L), board.map { it.start })
         assertEquals("Refrain", board[1].name)
         assertEquals(6, board[1].color)
         assertEquals(id, board[1].id)
-
-        assertTrue(history.canRedo)
-        assertNull(history.redo(back)!!.piece("song", id))
     }
 
     @Test

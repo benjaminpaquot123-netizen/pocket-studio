@@ -91,7 +91,7 @@ internal object WorkshopTestKit {
         override fun songStepNow() = -1
         override fun pauseMusic() {}
         override fun cutShelf() = shelf
-        override fun undo() { undos++ }
+        override fun takeBack(step: Any?): Boolean { undos++; return true }
     }
 
     class Edits : StemEdits {

@@ -4,6 +4,7 @@ import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.SongCuts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -99,32 +100,38 @@ class ShelfUndoTest {
         assertTrue(store.shelf.value.cutsOf("song")!!.of(3)!!.chosen.isEmpty())
     }
 
+    /**
+     * Replaces theWorkshopUndoesItsOwnActs (the workshop's own « Annuler » / « Rétablir » of rename, remove, copy), gone
+     * in the red of packet 24 (ArchitectureRulesTest#oneUndoPath: one undo, the project's). The workshop keeps only the
+     * piece it removed last, for its banner's « Annuler », and puts it back once, while nothing else changed since.
+     */
     @Test
-    fun theWorkshopUndoesItsOwnActs() {
+    fun theWorkshopPutsBackOnlyThePieceJustRemoved() {
         val store = CutShelfStore(tmp.newFolder("atelier"))
         val m = model(store)
         m.cursor = 500_000
         assertTrue(m.cutHere())
         val piece = store.pieces("song").first { it.start == 0L }
-        assertFalse(store.canUndo)
+        assertNull(store.lastRemoved)
 
         assertTrue(store.rename("song", piece.id, "Intro"))
+        assertNull("a rename is not taken back from the workshop", store.lastRemoved)
         assertTrue(store.remove("song", piece.id))
         assertEquals(1, store.pieces("song").size)
-        assertTrue(store.undo())
+        val edit = store.lastRemoved!!
+        assertTrue(store.putBack(edit))
         assertEquals("Intro", store.shelf.value.piece("song", piece.id)?.name)
         assertEquals("back at its place in the song", m.pieces.map { it.start to it.end }, store.shelf.value.cutsOf("song")!!.of(3)!!.pieces.map { it.start to it.end })
-        assertTrue(store.undo())
-        assertEquals(piece.name, store.shelf.value.piece("song", piece.id)?.name)
-        assertFalse(store.undo())
-        assertTrue(store.redo())
-        assertEquals("Intro", store.shelf.value.piece("song", piece.id)?.name)
-
-        val copy = store.duplicate("song", piece.id)
-        assertEquals(3, store.pieces("song").size)
-        assertTrue(store.undo())
+        assertNull(store.lastRemoved)
+        assertFalse("once only", store.putBack(edit))
         assertEquals(2, store.pieces("song").size)
-        assertTrue(copy != null && store.shelf.value.piece("song", copy) == null)
+
+        assertTrue(store.remove("song", piece.id))
+        val again = store.lastRemoved!!
+        assertTrue(store.duplicate("song", store.pieces("song").first().id) != null)
+        assertNull("something else since: nothing to put back", store.lastRemoved)
+        assertFalse(store.putBack(again))
+        assertEquals(2, store.pieces("song").size)
     }
 
     @Test

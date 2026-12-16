@@ -26,7 +26,7 @@
   "Au début du morceau": "At the start of the song",
   "Le premier pad libre": "The first free pad",
   "Mettre sur le suivant libre": "Put it on the next free one",
-  "Le pad %d a déjà « %s ».": "Pad %d already has “%s”.",
+  "Déjà sur le pad %d : « %s ».": "Pad %d already has “%s”.",
   "Aller aux pads": "Go to the pads",
   "Aller au morceau": "Go to the song",
   "Aller au Live": "Go to the Live",

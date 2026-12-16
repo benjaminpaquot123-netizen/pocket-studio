@@ -208,8 +208,8 @@ fun WorkshopScreen(
                 }
             }
             WorkshopHealth(health)
-            removed?.takeIf { (_, edit) -> edit != null && store?.lastEdit === edit }?.let { (name, edit) ->
-                WorkshopRemoved(name) { if (edit != null) store?.undo(edit); removed = null }
+            removed?.takeIf { (_, edit) -> edit != null && store?.lastRemoved === edit }?.let { (name, edit) ->
+                WorkshopRemoved(name) { if (edit != null) store?.putBack(edit); removed = null }
             }
             if (total == 0) {
                 WorkshopEmpty(onCut)
@@ -237,7 +237,7 @@ fun WorkshopScreen(
             val (id, p) = open
             PieceSheet(
                 store, id, p, heard(id, p), onHear = { hear(id, p) },
-                onRemoved = { gone -> removed = gone.name to store.lastEdit; sheet = null },
+                onRemoved = { gone -> removed = gone.name to store.lastRemoved; sheet = null },
                 onClose = { sheet = null },
                 onRetouch = onRetouch?.takeIf { sets.any { it.id == id } }?.let { retouch ->
                     {

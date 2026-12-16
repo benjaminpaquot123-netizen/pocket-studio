@@ -33,7 +33,7 @@ Branche `eq/sons-d-office`. Rapport source : `docs/sons/SON-REEL-2026-12-02.md`.
   Il faut une ligne dans `LiveSongRecorder.kt` (hors de ma liste) : `BenchFlac(app, PackStore.dir(app)).register()` avant d'ouvrir le morceau.
 - Écoute avant-après : rendue avec `--packs` sur le dossier des sons d'office ; BenchFlac rendant des tons doux, un correctif local
   (ffmpeg) lui a fait décoder les vrais FLAC le temps de l'écoute, puis a été annulé (rien de commité).
-  Page privée (trap, lofi ; 40 s avant, 1 s, 40 s après ; 0 alerte) : https://claude.ai/artifact/S5kVwrjdj96AKzrzQ43dig
+  Page privée (trap, lofi ; 40 s avant, 1 s, 40 s après ; 0 alerte) : (page Artifact privée, adresse hors dépôt)
 
 ## Relecture neuve (corrigée en `654ea6f6`, rouge prouvé avant)
 1. Les packs d'office (version 0) ne cachent plus la carte « Les vrais sons du style » ni le téléchargement seul du vrai pack.

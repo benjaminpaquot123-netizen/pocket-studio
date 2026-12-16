@@ -142,7 +142,7 @@ Benjamin (2026-12-06 soir) : « À la reprise ça sera dix équipes en parallèl
 Page courte, lue par le chef à chaque début de session. Tout ce qui date d'avant le 19 novembre 2026 est dans `docs/archive/PROGRESS-2026-10-18-a-2026-11-18.md` (historique, ne se suit pas).
 
 ## Où on en est (2026-11-28, 1 h 40 belge)
-- Page « Nouveaux sons » publiée : https://claude.ai/artifact/BTcz1koUeYHq4W289knahz (373 sons neufs sur 670, 107 originaux, choix/notes en db comme « Sons de l'appli »).
+- Page « Nouveaux sons » publiée : (page Artifact privée, adresse hors dépôt) (373 sons neufs sur 670, 107 originaux, choix/notes en db comme « Sons de l'appli »).
 - Sons neufs : branches eq/son-neuf-{batterie-elec,batterie-acou,basses,synthes,claviers-fx} (manifestes docs/sons/neuf/*.json, scripts, aucun audio).
 - ADN Essentia corrigé et contre-lu à l'aveugle : eq/son-fin-essentia-01 tête 4cc3e8533 (tests 15/15).
 - Retour de Benjamin (1 h 45) : trop de petits sons (clap, caisse, charleston) ; se concentrer sur kicks, synthés, mélodies et les effets qu'il a déjà gardés.

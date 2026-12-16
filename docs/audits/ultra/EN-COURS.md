@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-16 08 h 5x : paquet 28 entré (561991a54, CI 1181 verte ; pardon ddcfba5e5 approuvé par Benjamin). Archivés et coûts : PORTAIL-P28 4,32 $, ROBOT-ORACLES-2 4,20 $, BANC-INSTABLE-ANCRES 5,58 $, ECRANS-LENTS-APPROOT 3,08 $. Ouvert : PERMS-1216.
 - 2026-12-16 : paquet 28 ENTRÉ (eq/paquet-28 9885037c5, CI 1178 verte à la relance ; pré-vol vert ; refusionné sur l'intégration 9c895b872 par eq/entree-paquet-28) : ROBOT-ORACLES-2 e1793f3da, BANC-INSTABLE-ANCRES 9ca9c46a, ECRANS-LENTS-APPROOT 177849c1. Instable : BenchSelfTest#theScreenInTextWritesWhatIsDrawnNotTalkBacksNames (INSTABLES). Coûts : DOCS-ENTREE-29 0,90 $, PORTAIL-P28 ~1,1 $.
 - 2026-12-16 : paquet 29 ENTRÉ (eq/paquet-29 ddcfba5e5, CI 1179 verte ; pré-vol vert) : moteur-affiche 23e2326c (la raison du repli MMAP s'affiche en français). MOTEUR-AFFICHE-1216 et PORTAIL-P29 fermés. Coûts : DOCS-ENTREE-27 0,95 $, MOTEUR-AFFICHE-1216 1,89 $, PORTAIL-P29 1,16 $. Paquet 28 : CI 1178 en relance (BenchSelfTest rouge) ; il devra refusionner l'intégration.
 - 2026-12-16 : paquet 26 entré (REMIX-CODE 68aa9cce4, MODE-1215 cf693ef51, MENU-TEST-1215 d6d215b1 ; AideRestes1RecetteHindiTest ajoutée à garde-classes.txt) : pré-vol vert, CI 1177 verte du premier coup sur 77d2a85d4.
@@ -397,10 +398,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-15 · paquet 10 : CI 1150 verte ; juge 386 (avant 387) ; captures 277 périmées
-  - tête : 3e370c4b · paquet suivant : fermé tant que ce n'est pas vert
-  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-15-tour-9-bancrejeux/selftest-chantier.txt)
-  - captures 277 périmées (travail « Build, unit tests, screenshots »)
+- 2026-12-16 · paquet 10 : CI 1181 verte ; juge 27 (avant 29) ; captures 292 périmées
+  - tête : 561991a5 · paquet suivant : fermé tant que ce n'est pas vert
+  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-15-tour-9-cymbale-v2/selftest-chantier.txt)
+  - captures 292 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 2026-12-15 23:50 · paquet 21 : FILE LENTE (sante-file.py) : CI complète verte 33 à 41 min, au-dessus de 30 ; 6 paquets sur 10 verts du premier coup ; lot banc à ouvrir avant tout autre lot (remèdes : `docs/audits/ultra/tour-9-file-rapide-rapport.md`). Queue health rouge tant que l'historique garde les CI de plus de 30 min ; `scripts/ci/test-durations.tsv` pas rafraîchi ; TutoJourneyTest non coupé ; `--ensemble` éteint (à trancher). Captures périmées : 294 sur le paquet, 295 sur l'intégration (CI 1168) : rien de neuf. Relance dans le job (réglage 2) éteinte par FR-6.
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).

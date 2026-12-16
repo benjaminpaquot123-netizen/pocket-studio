@@ -1,5 +1,6 @@
 # Avancement
 
+- 2026-12-16 08 h 5x : paquet 28 entré (561991a54, CI 1181 verte ; pardon ddcfba5e5 approuvé par Benjamin). Ouvert : PERMS-1216.
 - 2026-12-16 : paquet 28 entré (robot-oracles-2 e1793f3da, banc-instable-ancres 9ca9c46a, écrans-lents-approot 177849c1 ; CI 1178 verte à la relance sur 9885037c5, refusionné sur 9c895b872).
 - 2026-12-16 : paquet 29 entré (moteur-affiche 23e2326c ; CI 1179 verte sur ddcfba5e5) : la raison du repli MMAP s'affiche en français. Paquet 28 en relance (CI 1178), à refusionner sur l'intégration.
 - 2026-12-16 : paquet 26 entré (REMIX-CODE 68aa9cce4, MODE-1215 cf693ef51, MENU-TEST-1215 d6d215b1 ; AideRestes1RecetteHindiTest ajoutée à garde-classes.txt) : pré-vol vert, CI 1177 verte du premier coup sur 77d2a85d4.

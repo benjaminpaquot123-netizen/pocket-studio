@@ -77,7 +77,9 @@ class ScenariosRemixTest {
         val code = File("src/main/java").walkTopDown().filter { it.extension == "kt" }.joinToString("\n") { it.readText() }
         val prefixes = Regex("\"([A-Za-z0-9_]+)\\$").findAll(code).map { it.groupValues[1] }.toSet()
         for (s in ScenariosRemix.LISTE) for (op in ops(s)) for (t in tags(op)) {
-            assertTrue("${s.id}: « $t » n'est sur aucun écran", "\"$t\"" in code || prefixes.any { t.startsWith(it) && t.length > it.length })
+            // A menu's options: « ${tag}_$i » under a literal tag (cut_auto_1 is the second option of « cut_auto »).
+            val option = Regex("(.+)_\\d+").matchEntire(t)?.groupValues?.get(1)?.let { "\"$it\"" in code && "\"\${tag}_\$i\"" in code } == true
+            assertTrue("${s.id}: « $t » n'est sur aucun écran", "\"$t\"" in code || option || prefixes.any { t.startsWith(it) && t.length > it.length })
         }
     }
 

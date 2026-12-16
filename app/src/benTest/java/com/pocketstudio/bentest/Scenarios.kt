@@ -157,6 +157,10 @@ class Scenarios(
             val recette = s.geste.removePrefix(ScenariosV19.PREFIXE)
             return { t10.jouerRecette(s.id, recette) }
         }
+        if (s.id.startsWith("remix_") && s.geste?.startsWith(ScenariosRemix.PREFIXE) == true) {
+            val recette = s.geste.removePrefix(ScenariosRemix.PREFIXE)
+            return { t10.jouerRecette(s.id, recette) }
+        }
         travaux[s.id]?.let { return it }
         val g = s.geste?.split(':') ?: return null
         val a = g.getOrNull(1).orEmpty()
@@ -2154,7 +2158,7 @@ class Scenarios(
             "v19_fix_lot_aide_2", "v19_fix_fix_er2", "v19_fix_n29", "v15_fix_cs_g2_dubstep", "v15_fix_cs_g2_zero", "v15_fix_cs_g1",
             "v15_fix_p_g12", "v15_fix_p_g15", "v15_fix_cs_9", "v15_fix_p_g7", "v15_fix_cs_7", "v16_fix_c1",
         )
-        val PAQUETS = listOf(RAPIDE, COMPLET, RATES, PARTIE_1, PARTIE_2, RecetteRobot.PAQUET)
+        val PAQUETS = listOf(RAPIDE, COMPLET, RATES, PARTIE_1, PARTIE_2, RecetteRobot.PAQUET, ScenariosRemix.PAQUET)
         const val DUREE_COMPLET_MAX_S = 65 * 60
         private const val PAQUET = "paquet"
 
@@ -2187,6 +2191,7 @@ class Scenarios(
             PARTIE_2 -> PARTIE_2_LISTE
             TOUS -> TOUTES
             RecetteRobot.PAQUET -> RecetteRobot.LISTE
+            ScenariosRemix.PAQUET -> ScenariosRemix.LISTE
             else -> LISTE
         }
 
@@ -2448,7 +2453,7 @@ class Scenarios(
         ) + tables()
 
         /** Every scenario the bench knows: the full pack's, then the two parts of v11's and of v12's (their ids are their own). */
-        val TOUTES: List<Scenario> get() = LISTE + V11_PARTIE_1_LISTE + V11_PARTIE_2_LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE + ScenariosTour10.LISTE + ScenariosV15.LISTE + ScenariosV16.LISTE + ScenariosV19.LISTE + RecetteRobot.LISTE
+        val TOUTES: List<Scenario> get() = LISTE + V11_PARTIE_1_LISTE + V11_PARTIE_2_LISTE + PARTIE_1_LISTE + PARTIE_2_LISTE + ScenariosTour10.LISTE + ScenariosV15.LISTE + ScenariosV16.LISTE + ScenariosV19.LISTE + RecetteRobot.LISTE + ScenariosRemix.LISTE
 
         /** [LISTE] as steps without work (to read a logbook). */
         /** The screens a scenario starts from: the studio (its bar, or its rail lying down), the welcome, the projects. */

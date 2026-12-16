@@ -27,3 +27,15 @@ Diff relu : `f29343e9..b4148764` (lecture seule, rien compilé).
 - `app/src/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt:218` : commentaire mis à jour, plus de reste de « Autres tests ». **Corrigé.**
 
 Verdict : pas de bloquant ; les trois points de la relecture 1 (un grave, deux mineurs) sont corrigés et testés ; restent un doublon de KDoc et trois trous de test mineurs.
+
+## Relecture 3 (changelog hindi)
+
+Relu : `app/src/main/assets/changelog.txt` contre `app/src/main/assets/changelog.hi.txt` (lecture seule, rien compilé).
+
+- `changelog.hi.txt:1` : préfixe « BenStudio Test v35 » identique au français ; 4 lignes non vides (≤ 5) ; chaque ligne contient du devanagari. **Conforme.**
+- `changelog.hi.txt:1-4` : le sens suit le français (cymbale à sa place, remix plus clair ; plus de sous-menu, chaque test a son bouton dès le premier écran ; tests réussis en v34 ou avant ne reviennent plus ; anciens rapports effacés une seule fois au premier lancement). Pas de contresens.
+- `changelog.hi.txt:1` (réplique de Léodagan) : « अनजानी चीज़ों में » veut dire « dans les choses inconnues », pas « avec l'aléatoire / le hasard » ; plus juste : « किस्मत के खेल में » ou « बेतरतीब चीज़ों में ». Le « मेरी » final calque le « moi » français et sonne un peu raide. **Mineur** (la blague passe quand même).
+- Nom « Léodagan » en lettres latines et point « . » au lieu de « । » : même usage que les versions hindies précédentes (v26). **Conforme.**
+- Aucun autre `changelog.*.txt` dans `app/src/main/assets/` ; `app/src/test/resources/capture/changelog.txt` est un fichier fixe de test (texte « Recette, deuxième fournée »), sans lien avec la version. **Rien d'autre à mettre à jour.**
+
+Verdict : pas de bloquant ; un mineur de nuance sur la réplique (« अनजानी » au lieu de « hasard »).

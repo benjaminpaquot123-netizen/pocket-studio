@@ -1324,6 +1324,8 @@ data class StreamInfo(
     val maxBufferSize: Int = 0,
     /** The output device's id (0: unknown). */
     val deviceId: Int = 0,
+    /** Why the output is not exclusive, low latency and MMAP (index 18; [OutputFallback.Unknown]: an older engine). */
+    val fallback: OutputFallback = OutputFallback.Unknown,
 ) {
     companion object {
         fun fromArray(v: DoubleArray) = StreamInfo(
@@ -1346,5 +1348,20 @@ data class StreamInfo(
             maxBufferSize = v.getOrElse(16) { 0.0 }.toInt(),
             deviceId = v.getOrElse(17) { 0.0 }.toInt(),
         )
+    }
+}
+
+/**
+ * Why the output stream fell back from exclusive, low latency and MMAP. The codes mirror
+ * OutputOpenPolicy::Fallback in AudioHost.h (append only, never renumber); [Unknown]: no code
+ * (an older engine's shorter array) or one this app does not know.
+ */
+enum class OutputFallback(val code: Int) {
+    None(0), SharedAsked(1), ExclusiveRefused(2), ExclusiveRetryFailed(3), LowLatencyRefused(4),
+    NoMMap(5), OpenFailed(6), MMapDenied(7), NoMMapOnPhone(8), Unknown(-1);
+
+    companion object {
+        fun fromCode(code: Double?): OutputFallback =
+            if (code == null || !code.isFinite()) Unknown else entries.firstOrNull { it.code >= 0 && it.code.toDouble() == code } ?: Unknown
     }
 }

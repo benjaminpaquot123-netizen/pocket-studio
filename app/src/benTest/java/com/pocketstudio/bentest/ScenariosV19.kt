@@ -18,7 +18,7 @@ object ScenariosV19 {
     )
 
     // FIX-PADLIVE (v19 run): Pad Live's first launch takes more than 3 s on the phone; the checks wait for it, then close it.
-    private const val PAD_LIVE = "choix;tap=launch_padlive;vu=padlive_title@30000"
+    private const val PAD_LIVE = "choix;tap=launch_padlive;${ScenariosTour10.PADLIVE_PRET}"
     private const val PAD_LIVE_FERME = "tap=padlive_back;pasvu=padlive@5000"
 
     /** One check per fix (the acceptance sentence is its oracle). */

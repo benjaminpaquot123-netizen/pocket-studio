@@ -95,6 +95,7 @@ class SeparationService : Service() {
             ACTION_DOWNLOAD_MODEL, ACTION_SEPARATE -> if (!running) {
                 running = true
                 cancelled.set(false)
+                SeparationJob.begin()
                 val uri = intent.data
                 val name = intent.getStringExtra(EXTRA_NAME) ?: tr("Morceau")
                 wakeLock = getSystemService(PowerManager::class.java)

@@ -26,7 +26,9 @@ import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -224,6 +226,23 @@ class RemixActions(
  * Lot D: « Découper la chanson » ([cut]) and, on an expanded width, the project's [structure]
  * beside it (the pieces cut on the left, the song they go into on the right); alone otherwise.
  */
+/**
+ * Lot REMIX-BANC-V36 (rest of CODE-REMIX): [content] once [store]'s shelf is read behind, a spinner until then (the
+ * cut screen opens its song's cuts from the shelf: asked before the read, it read the phone on the screen's thread).
+ */
+@Composable
+internal fun WhenShelfRead(store: CutShelfStore?, content: @Composable () -> Unit) {
+    val read = store?.read?.collectAsState()
+    if (store != null && read?.value == null) ShelfLoading() else content()
+}
+
+@Composable
+internal fun ShelfLoading() {
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().testTag("shelf_loading"), contentAlignment = Alignment.Center) {
+        androidx.compose.material3.CircularProgressIndicator(color = Neon.Cyan)
+    }
+}
+
 @Composable
 internal fun CutWithStructure(structure: (@Composable () -> Unit)?, cut: @Composable () -> Unit) {
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -308,14 +327,14 @@ fun RemixScreen(
     }
     if (cutOpen && ui.board != null) {
         val board = ui.board
-        CutWithStructure(structure) {
+        CutWithStructure(structure) { WhenShelfRead(remember(actions.board) { actions.board.cutShelf() }) {
             CutScreen(
                 board, actions.board,
                 onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },
                 onSee = actions.seeSong,
                 onWorkshop = { cutOpen = false; actions.cutClosed(); cutBack = null; workshopOpen = board.setId },
             )
-        }
+        } }
         return
     }
     if (boardOpen && ui.board != null) {
@@ -696,7 +715,8 @@ private fun timeLeft(s: SeparationState.Separating): String {
 
 @Composable
 private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
-    Text(text, modifier = Modifier.testTag("remix_progress"))
+    // Lot REMIX-BANC-V36 (DIALOG-57): TalkBack says the progress as it changes.
+    Text(text, modifier = Modifier.testTag("remix_progress").semantics { liveRegion = LiveRegionMode.Polite })
     // Remix testers: the part still to go in a plain grey (it was the accent too: 0 % looked full).
     if (fraction == null) {
         LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan, trackColor = Neon.SurfaceHigh)

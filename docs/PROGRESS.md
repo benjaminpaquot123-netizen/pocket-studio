@@ -1,5 +1,7 @@
 # Avancement
 
+2026-12-16 01:02 : paquet 24 entré (ecrans-lents-1215, tri-rapport-1215 ; CI 1173 verte sur 102c23426) ; remix-code sorti, rouge (oneUndoPath, RemixLeftThumb a8, Coquille2 a6, CountWords pl). Prochaine étape exacte : lot de correction de tour-9-remix-code, puis son paquet (`docs/audits/ultra/EN-COURS.md`).
+
 2026-12-15 23:50 : paquet 21 prêt à entrer (file-rapide + reglage2-v2 ; CI 1171 verte sur 324f88894) : réglages 3 (entrée par `scripts/bench/entree-paquet.sh`) et 5 (étendue de CI automatique) en vigueur. FILE LENTE à traiter par un lot banc avant tout autre lot. Prochaine étape exacte : ce lot banc, puis la suite de la file des paquets (`docs/audits/ultra/EN-COURS.md`).
 
 2026-12-15 22:40 : paquet 23 entré (ecrans-1214-v2, moteur-1215, robot-oracles-1215 ; CI 1168 verte sur fc88b99a8). Prochaine étape exacte : la suite de la file des paquets (ecrans-lents-1215, tri-rapport-1215, atelier-rangement / remix-1214, remix-retouches) par le portail (`docs/audits/ultra/EN-COURS.md`).

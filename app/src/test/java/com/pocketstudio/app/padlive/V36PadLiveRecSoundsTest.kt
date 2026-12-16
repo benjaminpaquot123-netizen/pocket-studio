@@ -50,30 +50,34 @@ class V36PadLiveRecSoundsTest {
     @Test
     fun recStartsTheMusic() {
         val vm = liveVm()
-        vm.padLive.record(vm::togglePerformance)
-        val playing = vm.transport.value.playing
-        stopAll(vm)
-        assertTrue("● starts the music", playing)
+        try {
+            vm.padLive.record(vm::togglePerformance)
+            assertTrue("● starts the music", vm.transport.value.playing)
+        } finally {
+            stopAll(vm)
+        }
     }
 
     @Test
     fun afterATakeAndItsUndoRecStartsTheMusicAgain() {
         val vm = liveVm()
-        vm.takeClockForTest = 0
-        vm.padLive.record(vm::togglePerformance)
-        vm.takeClockForTest = 16
-        vm.tickPerformance()
-        assertTrue("recording: ${vm.take.value}", vm.take.value is TakeUi.Recording)
-        vm.takeClockForTest = 40
-        vm.padLive.record(vm::togglePerformance)  // « Fin »
-        idle(500)
-        vm.undo()
-        idle(500)
-        assertFalse("after the undo nothing runs: ${vm.take.value}", vm.take.value.running)
-        vm.takeClockForTest = -1
-        vm.padLive.record(vm::togglePerformance)
-        val playing = vm.transport.value.playing
-        stopAll(vm)
-        assertTrue("● after the take and its undo starts the music again", playing)
+        try {
+            vm.takeClockForTest = 0
+            vm.padLive.record(vm::togglePerformance)
+            vm.takeClockForTest = 16
+            vm.tickPerformance()
+            assertTrue("recording: ${vm.take.value}", vm.take.value is TakeUi.Recording)
+            vm.takeClockForTest = 40
+            vm.padLive.record(vm::togglePerformance)  // « Fin »
+            idle(500)
+            vm.undo()
+            idle(500)
+            assertFalse("after the undo nothing runs: ${vm.take.value}", vm.take.value.running)
+            vm.takeClockForTest = -1
+            vm.padLive.record(vm::togglePerformance)
+            assertTrue("● after the take and its undo starts the music again", vm.transport.value.playing)
+        } finally {
+            stopAll(vm)
+        }
     }
 }

@@ -34,6 +34,9 @@ class V36DnbStylePacksTest {
     @Test
     fun drumAndBassShowsItsPacksAndTheirDownload() {
         assertTrue("dnb names its packs", dnb.packs.isNotEmpty())
+        // The button is what is checked here, not the automatic fetch.
+        AutoStylePacks.reset()
+        AutoStylePacks.on = false
         val vm = SoundLibraryViewModel(app)
         vm.openWizard()
         vm.chooseStyle(dnb.id)
@@ -46,6 +49,7 @@ class V36DnbStylePacksTest {
         }
         compose.waitForIdle()
         compose.onNodeWithTag("wizard_style_packs").assertExists()
+        assertTrue("nothing asked before the button: $asked", asked.isEmpty())
         compose.onNodeWithTag("wizard_style_packs_download").performClick()
         compose.waitForIdle()
         assertTrue(asked.toString(), asked.toSet() == dnb.packs.toSet())

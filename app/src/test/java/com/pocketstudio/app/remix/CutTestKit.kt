@@ -41,13 +41,13 @@ internal object CutTestKit {
     fun model(cuts: SongCuts, stem: Int = VOCALS_STEM) =
         CutModel("song", BoardTestKit.FRAMES, 120.0, 0.0, cuts, mode = AutoCut.Phrases).also { it.stem = stem }
 
-    /** The cut screen in a [heightDp] frame tagged « frame », at a [scale] font. */
+    /** The cut screen in a [widthDp] × [heightDp] frame tagged « frame », at a [scale] font. */
     @Composable
-    fun Screen(board: Board, model: CutModel, heightDp: Int, scale: Float = 1f) {
+    fun Screen(board: Board, model: CutModel, heightDp: Int, scale: Float = 1f, widthDp: Int = 411) {
         val d = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
             PocketStudioTheme {
-                Box(Modifier.size(411.dp, heightDp.dp).testTag("frame")) {
+                Box(Modifier.size(widthDp.dp, heightDp.dp).testTag("frame")) {
                     CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model)
                 }
             }

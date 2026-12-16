@@ -27,6 +27,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -569,7 +570,7 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
         // the song's card — « Cortar lo que quiero » and its help line — down under the floating « Elegir una canción »
         // bar; shown only the first time, before anything is separated.
         if (ui.sets.isEmpty()) Text(
-            tr("Choisis un morceau de l'appareil : l'appli le découpe en batterie, basse, voix et le reste.") + " " +
+            tr("Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste.") + " " +
                 tr("Compte quelques minutes ; tu peux éteindre l'écran."),
             style = MaterialTheme.typography.bodyMedium,
         )
@@ -711,21 +712,31 @@ private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
 private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit) {
     val r = ui.remix
     NeonCard(modifier = Modifier.testTag("remix_project")) {
-        SectionLabel(tr("Chanson : %s", r.name), color = SONG_COLOR, foldKey = "Dans le projet")
+        // Lot CODE-REMIX (v36), D3: the panel took three lines (the title, then « Jouer », the time, « Effets »). One row
+        // now: the title on one line (cut with « … » when long) over the time, the actions on its right. The title is no
+        // longer the card's fold (a fold title wraps): this card is the song's own, always open.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = actions.togglePlay, modifier = Modifier.testTag("remix_play")) {
-                Icon(if (ui.transportPlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null)
-                Text(" " + if (ui.transportPlaying) tr("Arrêter") else tr("Jouer"))
-            }
-            ui.overview?.let { ov ->
-                val now = if (ui.position >= 0) ui.position else r.startFrame(SAMPLE_RATE)
+            Column(Modifier.weight(1f)) {
                 Text(
-                    "${clock(now)} / ${clock(ov.frames)}" + if (ui.position < 0) " · " + tr("départ") else "",
-                    style = MonoStyle, color = Neon.TextSecondary, maxLines = 1, modifier = Modifier.weight(1f),
+                    tr("Chanson : %s", r.name), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                    color = androidx.compose.ui.graphics.lerp(SONG_COLOR, Neon.TextPrimary, 0.25f), maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() }.testTag("remix_song_title"),
                 )
-            } ?: Spacer(Modifier.weight(1f))
+                ui.overview?.let { ov ->
+                    val now = if (ui.position >= 0) ui.position else r.startFrame(SAMPLE_RATE)
+                    Text(
+                        "${clock(now)} / ${clock(ov.frames)}" + if (ui.position < 0) " · " + tr("départ") else "",
+                        style = MonoStyle, color = Neon.TextSecondary, maxLines = 2,
+                    )
+                }
+            }
+            Button(onClick = actions.togglePlay, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp), modifier = Modifier.testTag("remix_play")) {
+                Icon(if (ui.transportPlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null)
+                Text(" " + if (ui.transportPlaying) tr("Arrêter") else tr("Jouer"), maxLines = 1)
+            }
             actions.effects?.let { open ->
-                TextButton(onClick = open, modifier = Modifier.testTag("remix_effects")) { Text(tr("Effets")) }
+                TextButton(onClick = open, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp), modifier = Modifier.testTag("remix_effects")) { Text(tr("Effets"), maxLines = 1) }
             }
         }
         // Remix testers (Mehdi): the project's key was hidden in Structure › Parties; both keys where the voice is worked.
@@ -762,7 +773,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 }
             }
             if (ui.stretching) {
-                Text(tr("Calage du morceau au tempo…"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                Text(tr("Calage de la chanson au tempo…"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 LinearProgressIndicator(Modifier.fillMaxWidth(), color = Neon.Magenta, trackColor = Neon.SurfaceHigh)
             }
         }

@@ -225,7 +225,7 @@ class StemBoardRouter(
 
     /** [send] without the busy check (a batch of pieces sends them one after the other). */
     private fun route(sel: StemSelection, dest: StemDestination) {
-        if (sel.frames <= 0) return say(tr("Choisis d'abord un morceau de la piste : glisse le doigt sur sa courbe."))
+        if (sel.frames <= 0) return say(tr("Choisis d'abord un bout de la piste : glisse le doigt sur sa courbe."))
         val p = host.project()
         val french = StemRouting.stemFrench(sel.stem)
         val label = StemRouting.stemLabel(sel.stem)
@@ -479,7 +479,7 @@ class StemBoardRouter(
                 }
                 when {
                     pcm == null -> gone()
-                    StemRouting.isSilent(pcm) -> tr("Ce morceau de la piste est muet : rien n'a été posé.")
+                    StemRouting.isSilent(pcm) -> tr("Ce bout de la piste est muet : rien n'a été posé.")
                     else -> {
                         ready(pcm, bpm)
                         null
@@ -536,7 +536,7 @@ class StemBoardRouter(
                         bpm = src.fittedBpm
                         joinedAtTheirPlace(src, pieces)
                     } ?: return@launchWork gone()
-                    if (StemRouting.isSilent(joined)) return@launchWork tr("Ce morceau de la piste est muet : rien n'a été posé.")
+                    if (StemRouting.isSilent(joined)) return@launchWork tr("Ce bout de la piste est muet : rien n'a été posé.")
                     val track = host.putOnNewAudioTrack(joined, name, step, bpm, colorOf(pieces.first()))
                         ?: return@launchWork tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad.")
                     _state.update { it.copy(placed = track) }
@@ -577,7 +577,7 @@ class StemBoardRouter(
                         }
                     } finally {
                         // Tour 7 lot 2 D6: a silent piece among placed ones is not said as « rien n'a été posé ».
-                        val silent = tr("Ce morceau de la piste est muet : rien n'a été posé.")
+                        val silent = tr("Ce bout de la piste est muet : rien n'a été posé.")
                         val shown = if (said.any { it != silent }) said - silent else said
                         _state.update { it.copy(busy = null, message = shown.joinToString("\n").ifEmpty { null }, placed = null) }
                         batch = null
@@ -690,7 +690,7 @@ class StemBoardRouter(
             return null
         }
         if (StemRouting.isSilent(pcm)) {
-            say(tr("Ce morceau de la piste est muet : rien n'a été posé."))
+            say(tr("Ce bout de la piste est muet : rien n'a été posé."))
             return null
         }
         return pcm
@@ -702,7 +702,7 @@ class StemBoardRouter(
         return edits.cut(region, sel.copy(startFrame = 0, endFrame = region.frames.toLong()))
     }
 
-    private fun gone() = tr("Les pistes de ce morceau ne sont plus sur l'appareil : sépare-le à nouveau.")
+    private fun gone() = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
 
     /** [block] off the main thread's way; what it returns is said (null: it said why itself). */
     private fun launchWork(busy: String, block: suspend () -> String?) {

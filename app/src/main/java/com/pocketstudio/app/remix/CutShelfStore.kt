@@ -32,7 +32,26 @@ class CutShelfStore internal constructor(
     private val words: ShelfWords = WORDS,
 ) {
     private val file = CutShelfFile(dir)
-    private val state = MutableStateFlow(file.load())
+    /**
+     * Lot CODE-REMIX (v36), D5: the shelf was read from the phone while the store was made, on the thread that asked
+     * for it (the screen's, when the Remix opened). It starts empty and is read behind, on [io] ([ensureLoaded]); any
+     * change, and any question about a song, reads it first if it is not read yet, so nothing kept is ever lost or
+     * written over with an empty shelf.
+     */
+    private val state = MutableStateFlow(CutShelf())
+    @Volatile private var loaded = false
+
+    init {
+        io.execute { ensureLoaded() }
+    }
+
+    /** The shelf read from the phone, once (the first caller reads it; the others wait for that read). */
+    @Synchronized
+    private fun ensureLoaded() {
+        if (loaded) return
+        state.value = file.load()
+        loaded = true
+    }
     /**
      * Remix code 1215, red of packet 24 (ArchitectureRulesTest#oneUndoPath): the workshop keeps no undo history of its
      * own (the project's is the only one). What it keeps is the piece just deleted, for the banner's « Annuler »:
@@ -44,19 +63,20 @@ class CutShelfStore internal constructor(
     val shelf: StateFlow<CutShelf> get() = state
 
     /** How the shelf came back from the phone: the workshop says so when a backup, or nothing, came back. */
-    val health: ShelfHealth get() = file.health
+    val health: ShelfHealth get() { ensureLoaded(); return file.health }
 
     /** The cuts of song [setId] as the cut screen opens them, null when the shelf does not know the song. */
-    fun cutsOf(setId: String): SongCuts? = state.value.cutsOf(setId)
+    fun cutsOf(setId: String): SongCuts? { ensureLoaded(); return state.value.cutsOf(setId) }
 
-    fun pieces(setId: String, stem: Int? = null): List<ShelfPiece> = state.value.pieces(setId, stem)
+    fun pieces(setId: String, stem: Int? = null): List<ShelfPiece> { ensureLoaded(); return state.value.pieces(setId, stem) }
 
     /** The songs whose stems are never purged: they still have pieces. */
-    fun songsWithPieces(): Set<String> = state.value.songsWithPieces()
+    fun songsWithPieces(): Set<String> { ensureLoaded(); return state.value.songsWithPieces() }
 
     /** The cut screen saved [cuts]: the shelf follows, and gives them back with each piece's identity, name and colour. */
     @Synchronized
     fun sync(cuts: SongCuts, title: String, frames: Long): SongCuts {
+        ensureLoaded()
         val next = state.value.record(cuts, title, frames, clock(), words)
         put(next)
         return cuts.setId?.let(next::cutsOf) ?: cuts
@@ -65,6 +85,7 @@ class CutShelfStore internal constructor(
     /** A project opens its song with the [cuts] it carries: what the shelf does not have yet comes in, once only. */
     @Synchronized
     fun adopt(cuts: SongCuts, title: String, frames: Long) {
+        ensureLoaded()
         put(state.value.adopt(cuts, title, frames, clock(), words))
     }
 
@@ -80,6 +101,7 @@ class CutShelfStore internal constructor(
     /** A copy of the piece, free: the id of the copy, null when there is nothing to copy. */
     @Synchronized
     fun duplicate(setId: String, id: String): String? {
+        ensureLoaded()
         val before = state.value
         val next = before.duplicate(setId, id, clock())
         if (next === before) return null
@@ -96,6 +118,7 @@ class CutShelfStore internal constructor(
      */
     @Synchronized
     fun retouch(setId: String, id: String): Boolean {
+        ensureLoaded()
         if (state.value.piece(setId, id) == null) return false
         put(state.value.retouch(setId, id))
         return true
@@ -104,6 +127,7 @@ class CutShelfStore internal constructor(
     /** The piece was sent (to a pad, to the song): the cut screen no longer moves or removes it. No step to undo. */
     @Synchronized
     fun free(setId: String, id: String) {
+        ensureLoaded()
         put(state.value.free(setId, id))
     }
 
@@ -113,6 +137,7 @@ class CutShelfStore internal constructor(
      */
     @Synchronized
     fun removeSong(setId: String): Boolean {
+        ensureLoaded()
         val before = state.value
         val next = before.removeSong(setId)
         if (next === before) return false
@@ -124,17 +149,19 @@ class CutShelfStore internal constructor(
     /** W9: the pieces [stem] from [start] to [end] of song [setId] were put at [use]. No step to undo (the project has it). */
     @Synchronized
     fun use(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {
+        ensureLoaded()
         put(state.value.used(setId, stem, start, end, use))
     }
 
     /** W8: [use] undone with the project's step. */
     @Synchronized
     fun unuse(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {
+        ensureLoaded()
         put(state.value.unused(setId, stem, start, end, use))
     }
 
     /** The song's pieces were thrown away in the workshop: its cut opens empty, the project's old cuts stay out. */
-    fun gone(setId: String): Boolean = state.value.gone(setId)
+    fun gone(setId: String): Boolean { ensureLoaded(); return state.value.gone(setId) }
 
     /** R3: the piece deletion « Annuler » can still bring back, as an identity (null: none, or something changed since). */
     val lastRemoved: ShelfEdit? @Synchronized get() = removed
@@ -145,6 +172,7 @@ class CutShelfStore internal constructor(
      */
     @Synchronized
     fun putBack(edit: ShelfEdit): Boolean {
+        ensureLoaded()
         val piece = edit.before
         if (removed !== edit || piece == null) return false
         removed = null
@@ -153,6 +181,7 @@ class CutShelfStore internal constructor(
     }
 
     private fun act(setId: String, id: String, change: (CutShelf) -> CutShelf): Boolean {
+        ensureLoaded()
         val before = state.value
         val next = change(before)
         if (next === before) return false

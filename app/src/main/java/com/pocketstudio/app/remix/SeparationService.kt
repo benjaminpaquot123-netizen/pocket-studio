@@ -116,7 +116,7 @@ class SeparationService : Service() {
                         SeparationState.Failed(tr("Échec : %s.", e.message ?: tr("erreur de lecture ou de réseau")))
                     } catch (_: OutOfMemoryError) {
                         AppLog.add("Séparation : mémoire Java insuffisante")
-                        SeparationState.Failed(tr("Mémoire insuffisante : essaie un morceau plus court."))
+                        SeparationState.Failed(tr("Mémoire insuffisante : essaie une chanson plus courte."))
                     } catch (e: Exception) {
                         // Codec errors, revoked file access…: report, never crash the app mid-job.
                         AppLog.add("Séparation : ${e.javaClass.simpleName} ${e.message}")

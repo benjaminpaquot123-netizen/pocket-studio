@@ -688,12 +688,18 @@ def cmd_selftest(_args):
         for name, data in (("Base", named("com/y/Base", "java/lang/Object", True, True)),
                            ("Mid", named("com/y/Mid", "com/y/Base", abstract=True)),
                            ("SeatTest", named("com/y/SeatTest", "com/y/Mid")),
-                           ("Tool", named("com/y/Tool", "java/lang/Object"))):
+                           ("Tool", named("com/y/Tool", "java/lang/Object")),
+                           ("Holder", named("com/y/Holder", "java/lang/Object", True, True)),
+                           ("Holder$Companion$holderFor$1", named("com/y/Holder$Companion$holderFor$1", "com/y/SeatTest"))):
             with open(os.path.join(inherit, name + ".class"), "wb") as f:
                 f.write(data)
         got = scan_classes(os.path.join(tmp, "inherit"))
-        expect("scan: a concrete class whose @Test come from its (abstract) parents holds tests; the parents do not",
-               got == {"com.y.Base": False, "com.y.Mid": False, "com.y.SeatTest": True, "com.y.Tool": False})
+        expect("scan: a concrete class whose @Test come from its (abstract) parents holds tests; the parents and a nested "
+               "anonymous subclass do not",
+               got == {"com.y.Base": False, "com.y.Mid": False, "com.y.SeatTest": True, "com.y.Tool": False,
+                      "com.y.Holder": False})
+        # CI 1186: an anonymous « object : SomeTest() » nested in an abstract class (CaptureMatrixTest$Companion$
+        # holderFor$1) inherits tests but is never run by JUnit: inheritance counts for top-level classes only.
         tsv = os.path.join(tmp, "d.tsv")
         with open(tsv, "w", encoding="utf-8") as f:
             f.write("".join(f"{c}\t{s}\n" for c, s in durations.items()))

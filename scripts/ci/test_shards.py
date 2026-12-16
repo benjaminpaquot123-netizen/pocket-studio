@@ -67,7 +67,10 @@ class ScanInheritedTest(unittest.TestCase):
         self.put("com/x/HelperChild", parent="com/x/Helper")               # no test anywhere up
         self.put("com/x/OpenBaseTest", holds_test=True)                    # concrete base: runs itself
         self.put("com/x/OpenChildTest", parent="com/x/OpenBaseTest")
-        self.put("com/x/Outer$NestedTest", parent="com/x/JourneyBase")    # nested: counts for its top level
+        self.put("com/x/Outer$NestedTest", holds_test=True)                 # own @Test, nested: counts for its top level
+        self.put("com/x/Holder$Companion$holderFor$1", parent="com/x/OpenBaseTest")  # « object : SomeTest() »
+        self.put("com/x/Holder$Companion$holderFor$2", parent="com/x/JourneyBase")   # never run by JUnit: no result
+        self.put("com/x/Holder", holds_test=True, flags=ACC_PUBLIC | ACC_ABSTRACT)  # CaptureMatrixTest, CI 1186
         self.put("com/x/Outer")
         self.put("com/x/Loop", parent="com/x/Loop")                        # a broken self-parent never hangs
         self.put("com/y/Foreign", parent="org/other/Base")                 # a parent outside the folder
@@ -79,6 +82,7 @@ class ScanInheritedTest(unittest.TestCase):
         self.assertIn("com.x.JourneyBase", every)      # still drawn into a shard, as before, but not expected
         self.assertNotIn("com.x.JourneyBase", expected)
         self.assertNotIn("com.x.Middle", expected)
+        self.assertNotIn("com.x.Holder", expected)     # an anonymous object inside never makes it a test class
 
     def test_an_interface_with_tests_is_not_expected(self):
         self.put("com/x/Contract", holds_test=True, flags=ACC_PUBLIC | ACC_INTERFACE | ACC_ABSTRACT)

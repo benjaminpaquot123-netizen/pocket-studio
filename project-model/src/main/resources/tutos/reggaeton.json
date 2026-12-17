@@ -139,8 +139,8 @@
         {
           "id": "timbales_do",
           "levels": "p",
-          "text": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.",
-          "textPro": "À toi : « Passer à 2 mesures », puis sur le pad des timbales, les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle.",
+          "text": "À toi : « Passer à 2 mesures », puis sur le pad « Rim » (les timbales), les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle. Touche ces cases.",
+          "textPro": "À toi : « Passer à 2 mesures », puis sur le pad « Rim » (les timbales), les 4 cases en pointillé à la fin de la mesure 2 : un petit roulement qui relance la boucle.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -436,8 +436,8 @@
       "steps": [
         {
           "id": "fill",
-          "text": "À toi : dernière mesure, pad des timbales : touche 3 cases à la suite juste avant le dernier temps.",
-          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad des timbales : touche 2 cases à la suite juste avant le dernier temps, un roulement.",
+          "text": "À toi : dernière mesure, pad « Rim » (les timbales) : touche 3 cases à la suite juste avant le dernier temps.",
+          "textPro": "À toi : dans la partie « Pré-refrain », dernière mesure, pad « Rim » (les timbales) : touche 2 cases à la suite juste avant le dernier temps, un roulement.",
           "check": "fill",
           "spot": "rhythm.pattern",
           "target": "perc",

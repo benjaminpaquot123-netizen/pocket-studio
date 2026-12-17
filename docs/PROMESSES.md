@@ -120,3 +120,4 @@
 - [x] 2026-12-16 liste de fichiers autorisés pour le mode auto (choix 1A) : tenu, bf8702bcc
 - [x] 2026-12-16 : scénarios de test de la refonte Remix dans la prochaine BenStudio Test (v36). État : tenu, BenStudio Test v36 livrée le 2026-12-16.
 - [ ] 2026-12-16 Tutos parfaits avec les scénarios : chaque chapitre de bout en bout, fin de recette du tuto, tuto-sweep vert (plan V37)
+- [ ] 2026-12-16 : v37, scénarios Remix sur les 2 MP3 d'exemple de Benjamin (hors git) : créer un morceau en Simple et en Pro avec beaucoup de variantes. État : 15 scénarios écrits (7 Simple / 8 Pro, ScenariosRemixMp3.kt), à jouer dans la vague v37.

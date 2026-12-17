@@ -695,11 +695,14 @@ internal class Volumes(val check: String?) : Changed() {
         return Written(all.minOf { it.groupValues[1].toInt() }, all.maxOf { it.groupValues[1].toInt() }, open)
     }
 
-    /** From [was] to [now] (0.8 = unity, the gain squared: the fader's words), lowered by a level [written] allows. */
+    /**
+     * From [was] to [now] (0.8 = unity, the gain squared: the fader's words), lowered at least as far as [written] asks
+     * (T16-04: « −4 » when the card says « −1 » ticks; a weaker drop does not).
+     */
     private fun fits(was: Float, now: Float, written: Written?): Boolean {
         if (written == null) return true
         val down = -(40 * log10(now / was)).roundToInt()
-        return down >= written.first && (written.open || down <= written.last)
+        return down >= written.first
     }
 
     private data class Written(val first: Int, val last: Int, val open: Boolean)

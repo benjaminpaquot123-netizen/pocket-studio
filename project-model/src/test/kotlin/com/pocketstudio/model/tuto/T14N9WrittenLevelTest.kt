@@ -13,6 +13,9 @@ import kotlin.math.roundToInt
  * Tour 14, N9 (lo-fi and afrobeats « levels », seats lotA/a #186, lotA/b #152): the card says « Normal » becomes « −1 »,
  * « Montre-moi » lowered the faders to « −4 » and the app ticked that. Acceptance: « Montre-moi et la validation utilisent
  * la valeur écrite dans la carte. »
+ *
+ * T16-04 (tour 16) replaces that acceptance: « une baisse au moins égale à celle demandée valide (−4 quand la carte dit −1
+ * coche ; une hausse ou une baisse plus faible ne coche pas) ». Montre-moi still lowers to the written « −1 ».
  */
 class T14N9WrittenLevelTest {
     private fun upTo(style: String, id: String): Project {
@@ -38,7 +41,7 @@ class T14N9WrittenLevelTest {
     private fun moved(before: Float, now: Float) = (40 * log10(now / before)).roundToInt()
 
     @Test
-    fun theDemonstrationLowersToTheWrittenLevelAndOnlyItTicks() {
+    fun t16_04_aDropAtLeastTheWrittenLevelTicks() {
         for (style in listOf("lofi", "afrobeats")) {
             val target = TutoTarget.of(style)!!
             val s = step(style)
@@ -50,7 +53,11 @@ class T14N9WrittenLevelTest {
             assertTrue("$style: the demonstration ticks", TutoChecks.done(s, shown, target, armed))
             val four = TutoChecks.withChannels(p, chans) { it.copy(volume = it.volume * 0.8f) }
             for (ch in chans) assertEquals(-4, moved(p.mixer.channels[ch].volume, four.mixer.channels[ch].volume))
-            assertFalse("$style: « −4 » is not the « −1 » the card writes", TutoChecks.done(s, four, target, armed))
+            assertTrue("$style: T16-04 « −4 » is at least the « −1 » the card writes", TutoChecks.done(s, four, target, armed))
+            val weaker = TutoChecks.withChannels(p, chans) { it.copy(volume = it.volume * 0.99f) }
+            assertFalse("$style: T16-04 a weaker drop does not tick", TutoChecks.done(s, weaker, target, armed))
+            val raised = TutoChecks.withChannels(p, chans) { it.copy(volume = it.volume * 1.2f) }
+            assertFalse("$style: T16-04 a raise does not tick", TutoChecks.done(s, raised, target, armed))
         }
     }
 }

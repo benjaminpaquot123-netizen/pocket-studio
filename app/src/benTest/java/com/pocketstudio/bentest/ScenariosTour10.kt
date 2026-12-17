@@ -162,6 +162,12 @@ class ScenariosTour10(
                         val n = { j.tagsMatching(re).toSet().size }
                         if (attendre(ms) { n() >= voulu }) vu += "${n()} « ${re.pattern} »" else throw Rouge("${n()} « ${re.pattern} » sur $voulu attendus")
                     }
+                    // « tapexpsans=re~tag »: touch the first tag matching re, only when tag is not there yet (REMIX-PRET:
+                    // put a prepared song in the project unless one already is).
+                    "tapexpsans" -> if (!j.exists(arg.substringAfter('~'))) {
+                        val re = Regex(arg.substringBefore('~'))
+                        toucher(j.tagsMatching(re).sorted().firstOrNull() ?: throw Gris("« ${re.pattern} » introuvable"))
+                    }
                     "vu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { j.exists(tag) }) vu += "$tag là" else throw Rouge("« $tag » n'apparaît pas") }
                     "pasvu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { !j.exists(tag) }) vu += "$tag absent" else throw Rouge("« $tag » est encore à l'écran") }
                     "vuexp" -> Regex(arg).let { re -> if (attendre(attenteMs) { ecran().any { re.containsMatchIn(it) } }) vu += "$arg là" else throw Rouge("rien de « $arg » à l'écran") }
@@ -433,7 +439,7 @@ class ScenariosTour10(
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "crete", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
             "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet", "grissi", "grissans",
-            "consigne", "compte",
+            "consigne", "compte", "tapexpsans",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(

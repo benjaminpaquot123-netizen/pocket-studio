@@ -45,7 +45,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.pocketstudio.ui.LocalFolding
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
@@ -85,6 +87,13 @@ class BenTestActivity : ComponentActivity() {
                 var notes by remember { mutableStateOf(runCatching { Robot.recette(this@BenTestActivity).lire().filterValues { it.version == BenTestVersion.NOM } }.getOrDefault(emptyMap())) }
                 // Lot H, H2: the robot's answers on the recette appear once its run ends.
                 LaunchedEffect(etat.running) { if (!etat.running) runCatching { notes = Robot.recette(this@BenTestActivity).lire().filterValues { it.version == BenTestVersion.NOM } } }
+                // REMIX-PRET: the separated songs, read again each time BenTest Studio comes back (from the Remix too).
+                var chansons by remember { mutableStateOf(emptyList<String>()) }
+                LaunchedEffect(Unit) {
+                    this@BenTestActivity.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                        chansons = withContext(Dispatchers.IO) { runCatching { ChansonsRemix.noms(this@BenTestActivity) }.getOrDefault(emptyList()) }
+                    }
+                }
                 // « Moteur seul »: the engine alone, its own screen over the menu while it plays and after.
                 val moteurSeul by MoteurSeul.etat.collectAsStateWithLifecycle()
                 if (moteurSeul.visible) MoteurSeulEcran(moteurSeul, retour = MoteurSeul::fermer)
@@ -94,6 +103,7 @@ class BenTestActivity : ComponentActivity() {
                     // Lot BOUTONS-V37: the failed ones are counted in the two home buttons.
                     rates = 0,
                     granted = PERMISSIONS.map { (p, label) -> Triple(p, label, granted[p] == true) },
+                    chansonsRemix = chansons,
                     actions = BenTestActions(
                         allow = { p -> ask.launch(p) },
                         start = { Robot.start(application, Robot.ECLAIR) },
@@ -103,6 +113,7 @@ class BenTestActivity : ComponentActivity() {
                         startRates = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.RATES) },
                         startRecette = { Robot.start(application, Robot.SCENARIOS, paquet = RecetteRobot.PAQUET) },
                         startRemix = { Robot.start(application, Robot.SCENARIOS, paquet = ScenariosRemix.PAQUET) },
+                        preparerRemix = { ChansonsRemix.ouvrir(this@BenTestActivity) },
                         startPartie1 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_1) },
                         startPartie2 = { Robot.start(application, Robot.SCENARIOS, paquet = Scenarios.PARTIE_2) },
                         startRetest = { ids -> Robot.start(application, Robot.TOUT, ids) },
@@ -183,6 +194,8 @@ class BenTestActions(
     val startRecette: () -> Unit = {},
     /** « Remix »: the guided scenarios of the Remix rework ([ScenariosRemix]). */
     val startRemix: () -> Unit = {},
+    /** REMIX-PRET: opens the app's Remix to import and split the two example songs. */
+    val preparerRemix: () -> Unit = {},
     /** « Partie 1 »: every bug fixed since 0.22.1, replayed. */
     val startPartie1: () -> Unit = {},
     /** « Partie 2 »: zones the earlier packs did not cover, one at least per level. */
@@ -220,6 +233,8 @@ fun BenTestScreen(
     /** The reprise checklist's answers so far, and its parts (lot C). */
     notes: Map<String, Recette.Note> = emptyMap(),
     recette: List<List<Recette.Controle>> = Recette.parties(),
+    /** REMIX-PRET: the separated songs on the phone (« Préparer mes 2 chansons » and the Remix run's gate). */
+    chansonsRemix: List<String> = emptyList(),
 ) {
     var liste by remember { mutableStateOf(false) }
     var micro by remember { mutableStateOf(false) }
@@ -334,7 +349,7 @@ fun BenTestScreen(
                     OutlinedButton(onClick = { liste = false }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("bentest_retest_retour")) { Text("Retour") }
                 } else if (libre) {
                     RecetteCarte(recette, notes, ouvrir = { partieOuverte = it }, robot = actions.startRecette)
-                    Accueil(etat, actions, candidats, rates, micro = { micro = true }, liste = { liste = true })
+                    Accueil(etat, actions, candidats, rates, micro = { micro = true }, liste = { liste = true }, chansonsRemix = chansonsRemix)
                 }
                 if (!libre || accueil) {
                     var effacer by remember { mutableStateOf(false) }
@@ -456,7 +471,7 @@ internal fun RecetteEcran(
 @Composable
 private fun Accueil(
     etat: Robot.Etat, actions: BenTestActions, candidats: List<Robot.Candidat>, rates: Int,
-    micro: () -> Unit, liste: () -> Unit,
+    micro: () -> Unit, liste: () -> Unit, chansonsRemix: List<String> = emptyList(),
 ) {
     val ids = candidats.map { it.id }
     val feux = candidats.associate { it.id to it.feu }
@@ -499,7 +514,18 @@ private fun Accueil(
     CompositionLocalProvider(LocalFolding provides false) {
         NeonCard(Modifier.testTag("bentest_avec_toi")) {
             SectionLabel("Avec toi")
-            AutreTest("Remix", "Apporte d'abord tes 2 MP3 : le robot ouvre Remix, touche « Choisir une chanson », prends remix-exemple-1.mp3 et laisse séparer, puis pareil avec remix-exemple-2.mp3, puis « Jouer avec mon morceau » sous remix-exemple-1. Ensuite la refonte du Remix se joue seule, environ ${ScenariosRemix.MINUTES} minutes.", "bentest_remix", actions.startRemix)
+            // REMIX-PRET: the two songs are prepared once in the app's Remix, the run only starts once both are separated.
+            AutreTest("Préparer mes 2 chansons", ChansonsRemix.etat(chansonsRemix), "bentest_remix_preparer", actions.preparerRemix)
+            var manque by remember { mutableStateOf(false) }
+            val pretes = ChansonsRemix.pretes(chansonsRemix)
+            AutreTest(
+                "Remix", "La refonte du Remix se joue seule avec tes 2 chansons préparées, environ ${ScenariosRemix.MINUTES} minutes.", "bentest_remix",
+                { if (pretes) { manque = false; actions.startRemix() } else manque = true },
+            )
+            if (manque && !pretes) Text(
+                "Il manque tes chansons : touche d'abord « Préparer mes 2 chansons ».",
+                color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_remix_manque"),
+            )
             AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
             AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
         }

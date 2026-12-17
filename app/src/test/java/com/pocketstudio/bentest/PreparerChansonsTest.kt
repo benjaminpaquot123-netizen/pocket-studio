@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -93,8 +94,7 @@ class PreparerChansonsTest {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRemix = { lance++ }), chansonsRemix = chansons) }
         compose.onNodeWithTag("bentest_remix").performScrollTo().performClick()
         assertEquals(0, lance)
-        compose.onNodeWithTag("bentest_remix_manque").assertExists()
-        compose.onNodeWithText("Préparer mes 2 chansons", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("bentest_remix_manque").assertTextContains("Préparer mes 2 chansons", substring = true)
         chansons = deux
         compose.waitForIdle()
         compose.onNodeWithTag("bentest_remix").performScrollTo().performClick()
@@ -110,7 +110,7 @@ class PreparerChansonsTest {
         val premier = liste.first()
         val ops = premier.geste.orEmpty().removePrefix(ScenariosRemix.PREFIXE).split(';').filter { it.isNotBlank() }
         assertTrue(ops.toString(), ops.any { it.startsWith("compte=stems_.+~2") })
-        assertTrue(ops.toString(), "tapexpsans=^use_~remix_project" in ops)
+        assertTrue(ops.toString(), "tapexpsans=use_.+~remix_project" in ops)
         assertTrue(premier.maxMs.toString(), premier.maxMs <= 5 * 60_000L)
     }
 
@@ -134,10 +134,10 @@ class PreparerChansonsTest {
     @Test
     fun aSongIsPutInTheProjectOnlyWhenNoneIs() {
         val vide = Ecran(mutableSetOf("stems_a", "stems_b", "use_a", "use_b"))
-        joueur(vide).jouerRecette("remix_z", "tapexpsans=^use_~remix_project")
+        joueur(vide).jouerRecette("remix_z", "tapexpsans=use_.+~remix_project")
         assertEquals(listOf("use_a"), vide.touches)
         val plein = Ecran(mutableSetOf("stems_a", "use_a", "remix_project"))
-        joueur(plein).jouerRecette("remix_z", "tapexpsans=^use_~remix_project")
+        joueur(plein).jouerRecette("remix_z", "tapexpsans=use_.+~remix_project")
         assertEquals(emptyList<String>(), plein.touches)
     }
 }

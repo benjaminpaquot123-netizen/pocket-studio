@@ -6,8 +6,8 @@ import com.pocketstudio.bentest.Scenarios.Scenario
  * Lot SCEN-REMIX-MP3-V37 (Benjamin: scenarios that make a song in the Remix from his two example MP3s, in Simple and in
  * Pro, with many variants). Played under the test build's « Remix » button, after the rework's series.
  *
- * The two examples are brought once, by the first step of the Remix run ([ScenariosRemix.IMPORTER]: the file picker is
- * the phone's own, out of the robot's reach); these scenarios play the song already split and put in the project, never
+ * The two examples are brought once, from the home's « Préparer mes 2 chansons » ([ChansonsRemix]: the file picker is
+ * the phone's own, out of the robot's reach), and the run's first step ([ScenariosRemix.PRETES]) puts one in the song; these scenarios play the song already split and put in the project, never
  * ask to import again, and the robot does not check which example it is (no false fault). Each
  * scenario ends on the song reopened from the home (« Continuer »). The repository is public: only the two generic file
  * names appear here, never anything about the real files.

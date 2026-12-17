@@ -653,6 +653,9 @@ abstract class HumanTester(
      * phone in French, as the bench's own tests always had it).
      */
     internal fun begin(o: SeatOptions?) {
+        // Lot PETITS-V37 (BANC-EXPORTRUN): the seat opens as a fresh app, no share running. ExportRun is one per process
+        // and a class before this one in the same JVM (a CI shard) may leave it on an export whose test ended mid-way.
+        com.pocketstudio.app.export.ExportRun.end(null)
         options = o ?: SeatOptions()
         if (o != null) {
             org.robolectric.RuntimeEnvironment.setQualifiers(o.qualifiers)

@@ -483,7 +483,7 @@ private fun Accueil(
             Box(Modifier.fillMaxWidth().testTag("bentest_autres")) { SectionLabel("Autres tests") }
             AutreTest("Tout tester", "Tout, environ 1 heure, sans rien toucher.", "bentest_tout", actions.startTout)
             AutreTest("Scénarios rapides", "Débutant, moyen et pro, environ 7 minutes.", "bentest_scenarios", actions.startScenarios)
-            AutreTest("Remix", "La refonte du Remix : couper, ranger, pads, environ 8 minutes.", "bentest_remix", actions.startRemix)
+            AutreTest("Remix", "La refonte du Remix : couper, ranger, pads, environ ${ScenariosRemix.MINUTES} minutes.", "bentest_remix", actions.startRemix)
             AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
             AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
             AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)

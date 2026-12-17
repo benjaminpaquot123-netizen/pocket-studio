@@ -1,5 +1,7 @@
 # Avancement
 
+- 2026-12-17 11:30 : paquet 39 entré (piano-toucher + pad-harmonie-v38 + controles-v37-a, avance rapide, pré-vol vert ; CI derrière). v37.1 livrée (Remix : import des 2 MP3 d'abord).
+- Prochaine étape exacte : paquet 40 avec eq/remix-import-v37b 3d1b4f87, puis lots suivants de `docs/audits/ultra/EN-COURS.md`.
 - 2026-12-17 10:45 : BenStudio Test v37 livrée à Benjamin (eq/bentest-v37 5269967f). v38 en cours : PIANO-TOUCHER fini (83a6db48), PAD-HARMONIE-V38 ouvert.
 - Prochaine étape exacte : v38 : CONTROLES-V37, puis paquet 39 (piano-toucher + pad-harmonie-v38) par un portail neuf (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-17 08:45 : paquet 38 entré (petits-v37 + boutons-v37, eq/paquet-38 c5d87f8e, avance rapide, pré-vol vert ; CI derrière). BENTEST-V37 compile la v37 depuis cette tête.

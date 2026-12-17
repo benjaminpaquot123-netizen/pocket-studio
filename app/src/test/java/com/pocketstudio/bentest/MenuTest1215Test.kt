@@ -22,7 +22,7 @@ import java.util.zip.ZipOutputStream
 
 /**
  * Lot MENU-TEST-1215 (v35): the test menu without a sub-menu (M1), the tests already green before v35 no longer offered
- * (M2), the old reports and results wiped once at v35's first start (M3), the title « BenStudio Test v35 » (M4).
+ * (M2), the old reports and results wiped once at v35's first start (M3), the title « BenStudio Test v37 » (M4).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
@@ -52,7 +52,7 @@ class MenuTest1215Test {
         assertTrue("« Autres tests » folds", autres.config.contains(SemanticsActions.OnClick))
         compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
         plies.forEach { compose.onNodeWithTag(it).assertExists() }
-        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v35")
+        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v37.2")
     }
 
     private fun etape(name: String) = Etape(name, name, 1_000) { "" }
@@ -119,7 +119,7 @@ class MenuTest1215Test {
     /** M4: the title says v35. Replaces VersionUniqueTest.titleAndReportReadTheBuildVersion's « TITRE == versionName ». */
     @Test
     fun titleIsV35() {
-        assertEquals(35, BenTestVersion.NUMERO)
-        assertEquals("BenStudio Test v35", BenTestVersion.TITRE)
+        assertEquals(37, BenTestVersion.NUMERO)
+        assertEquals("BenStudio Test v37.2", BenTestVersion.TITRE)
     }
 }

@@ -38,7 +38,7 @@ class VersionUniqueTest {
 
     @Test
     fun titleAndReportReadTheBuildVersion() {
-        assertEquals("BenStudio Test v${BenTestVersion.NUMERO}", BenTestVersion.TITRE)
+        assertEquals("BenStudio Test v${BenTestVersion.NUMERO}.${BenTestVersion.CORRECTIF}", BenTestVersion.TITRE) // v37.1: NUMERO.CORRECTIF
         assertEquals(BuildConfig.VERSION_NAME, BenTestVersion.NOM)
         val recette = File(dir, "Recette.kt").readText()
         assertTrue("BenTestVersion reads AppInfo.versionName", recette.contains("val NOM: String get() = AppInfo.versionName"))

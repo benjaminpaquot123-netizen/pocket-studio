@@ -1,4 +1,5 @@
-BenStudio Test v35 : la cymbale à sa place, le remix plus clair. Léodagan : « J'ai toujours eu du bol avec l'aléatoire, moi. »
-- Plus de sous-menu : chaque test a son bouton dès le premier écran.
-- Les tests déjà réussis en v34 ou avant ne reviennent plus.
-- Au premier lancement, les anciens rapports sont effacés, une seule fois.
+BenStudio Test v37.2 : tes deux chansons, une fois pour toutes. Arthur : « J'vais vous dire : même si le pays était à feu et à sang, il serait hors de question que j'rate un truc pareil ! »
+- Nouveau bouton « Préparer mes 2 chansons » : il t'ouvre directement l'import du Remix.
+- Au retour, il affiche « 2 chansons prêtes ✓ », même après avoir fermé l'appli ; sinon il dit laquelle manque.
+- Les scénarios Remix ne te demandent plus d'importer : ils se lancent seuls avec tes chansons prêtes.
+- Pendant la séparation, ne balaie pas l'appli : si le téléphone la ferme quand même, la chanson ne disparaît plus sans un mot.

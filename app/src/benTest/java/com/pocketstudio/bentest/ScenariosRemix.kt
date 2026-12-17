@@ -95,7 +95,7 @@ object ScenariosRemix {
         ),
         Scenarios.NIVEAU_MESURE, 2 * 60_000L, 30,
         "« Mes chansons » montre les deux chansons séparées ; une chanson est dans le morceau ; ▶ la joue sans silence ni saturation.",
-        PREFIXE + "$REMIX;compte=stems_.+~2@8000;tapexpsans=use_.+~remix_project;tapsi=import_go;vu=remix_project@8000;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
+        PREFIXE + "$REMIX;compte=stems_.+~2@8000;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$@8000~il faut une chanson séparée en Remix;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
         "REMIX-PRET",
     )
 

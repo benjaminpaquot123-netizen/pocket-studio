@@ -153,7 +153,7 @@ class PreparerChansonsTest {
     fun theFirstStepConfirmsTheImportSheet() {
         val ops = ScenariosRemix.LISTE.first().geste.orEmpty().split(';')
         val debut = ops.indexOfFirst { it.startsWith("tapexpsans=") }
-        val fin = ops.indexOfFirst { it.startsWith("vu=remix_project") }
+        val fin = ops.indexOfFirst { it.startsWith("vu=remix_project") || it.startsWith("grissans=^remix_project") }
         assertTrue(ops.toString(), debut >= 0 && fin > debut)
         val e = Ecran(mutableSetOf("stems_a", "stems_b", "use_a", "use_b")) { tag, tags ->
             when (tag) {

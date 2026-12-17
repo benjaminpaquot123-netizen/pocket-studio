@@ -50,34 +50,8 @@ class RemixImportSurimpTest {
         echellePolice = { 1f }, largeurDp = { 360 }, langue = { "fr" }, attenteMs = 50, consigne = { montre += it },
     )
 
-    private fun ops() = ScenariosRemix.IMPORTER.geste.orEmpty().removePrefix(ScenariosRemix.PREFIXE).split(';').filter { it.isNotBlank() }
-
-    @Test
-    fun theImportStepShowsItsInstructionOverTheStudioBeforeWaiting() {
-        val ops = ops()
-        val consigne = ops.indexOfFirst { it.startsWith("consigne=") }
-        val compte = ops.indexOfFirst { it.startsWith("compte=") }
-        assertTrue("une consigne en surimpression : $ops", consigne >= 0)
-        val texte = ops[consigne].substringAfter('=')
-        for (n in listOf("remix-exemple-1", "remix-exemple-2", "Jouer avec mon morceau")) assertTrue("$n : $texte", n in texte)
-        // It shows once Remix is open, before the long wait for the songs.
-        assertTrue(ops.toString(), consigne > ops.indexOfFirst { it.startsWith("vu=remix_start") } && consigne < compte)
-        assertTrue(ops.toString(), compte < ops.indexOfFirst { it.startsWith("vu=remix_song_title@") })
-        // The robot's own taps go through the root view: the instruction must be gone before it touches play.
-        val titre = ops.indexOfFirst { it.startsWith("vu=remix_song_title@") }
-        val retiree = ops.indexOf("consigne=")
-        assertTrue(ops.toString(), retiree > titre && retiree < ops.indexOf("tap=remix_play"))
-        for (op in ops) assertTrue(op, op.substringBefore('=') in ScenariosTour10.OPS)
-    }
-
-    @Test
-    fun theImportStepWaitsForBothSeparatedSongs() {
-        val arg = ops().single { it.startsWith("compte=") }.substringAfter('=')
-        val (re, n) = arg.substringBefore('@').let { Regex(it.substringBefore('~')) to it.substringAfter('~').toInt() }
-        assertEquals(2, n)
-        assertTrue(re.matches("stems_abc") && !re.matches("delete_stems_dialog"))
-        assertTrue(arg, arg.substringAfter('@').toLong() >= 30 * 60_000L)
-    }
+    // REMIX-PRET (2026-12-17) removed the run's import step: theImportStepShowsItsInstructionOverTheStudioBeforeWaiting and
+    // theImportStepWaitsForBothSeparatedSongs are replaced by PreparerChansonsTest; « compte » and the instruction stay.
 
     @Test
     fun oneSongAloneIsRedAndTheInstructionGoesAway() {

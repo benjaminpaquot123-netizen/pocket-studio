@@ -1,0 +1,143 @@
+package com.pocketstudio.bentest
+
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.journey.Journey
+import com.pocketstudio.app.journey.JourneyDriver
+import com.pocketstudio.app.remix.SongInfo
+import com.pocketstudio.app.remix.StemStore
+import com.pocketstudio.separation.Demucs
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+/**
+ * REMIX-PRET (Benjamin, 2026-12-17: « Un bouton qui me mène dans Remix pour faire mes 2 chansons. Ensuite je relance
+ * BenStudio Test, je lance les 30 scénarios, et il sait déjà que les 2 musiques sont intégrées. »). It replaces the
+ * run's import step « remix_importer » (ScenariosRemixTest.theFirstStepBringsTheSongsAndNoLaterOneAsksAgain and
+ * theButtonSaysToBringTheMp3sFirst, RemixImportSurimpTest.theImportStepShowsItsInstructionOverTheStudioBeforeWaiting
+ * and theImportStepWaitsForBothSeparatedSongs) and the ungated « Remix » button (ScenariosRemixTest.theHomeHasOneRemixButton).
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp")
+class PreparerChansonsTest {
+    @get:Rule
+    val tmp = TemporaryFolder()
+
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val deux = listOf("remix-exemple-1", "remix-exemple-2")
+
+    /** (2) What the button says: ready only with both songs, else what is missing. */
+    @Test
+    fun theStatusSaysReadyOnlyWithBothSongs() {
+        assertEquals("2 chansons prêtes ✓", ChansonsRemix.etat(deux))
+        assertEquals("2 chansons prêtes ✓", ChansonsRemix.etat(listOf("remix-exemple-2.mp3", "Autre", "remix-exemple-1.mp3")))
+        val aucune = ChansonsRemix.etat(emptyList())
+        assertTrue(aucune, "remix-exemple-1" in aucune && "remix-exemple-2" in aucune && "✓" !in aucune)
+        val une = ChansonsRemix.etat(listOf("remix-exemple-1"))
+        assertTrue(une, "remix-exemple-2" in une && "remix-exemple-1" !in une && "✓" !in une)
+        assertFalse(ChansonsRemix.pretes(listOf("remix-exemple-1")))
+    }
+
+    /** (2) After the app is closed and reopened: the separated songs are read from the phone's disk, a half-written one does not count. */
+    @Test
+    fun theSongsAreReadFromTheSeparatedOnesOnDisk() {
+        val app = ApplicationProvider.getApplicationContext<android.content.Context>()
+        fun separee(cle: String, nom: String, finie: Boolean) {
+            val dir = StemStore.dirFor(app, cle).apply { mkdirs() }
+            Demucs.STEMS.forEach { File(dir, "$it.wav").writeBytes(ByteArray(4)) }
+            if (finie) StemStore.commit(dir, nom, 10.0, SongInfo())
+        }
+        separee("a", "remix-exemple-1", finie = true)
+        separee("b", "remix-exemple-2", finie = false)
+        assertFalse(ChansonsRemix.pretes(ChansonsRemix.noms(app)))
+        separee("b", "remix-exemple-2", finie = true)
+        assertTrue(ChansonsRemix.noms(app).toString(), ChansonsRemix.pretes(ChansonsRemix.noms(app)))
+    }
+
+    /** (1)(2) The home's button: its words, its status, and a touch opens the Remix. */
+    @Test
+    fun theHomeButtonOpensTheRemixAndSaysTheStatus() {
+        var ouvert = 0
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(preparerRemix = { ouvert++ }), chansonsRemix = deux) }
+        compose.onNodeWithTag("bentest_remix_preparer").performScrollTo()
+        compose.onNodeWithText("Préparer mes 2 chansons").assertExists()
+        compose.onNodeWithText("2 chansons prêtes ✓").assertExists()
+        compose.onNodeWithTag("bentest_remix_preparer").performClick()
+        assertEquals(1, ouvert)
+    }
+
+    /** (3) Without both songs the run does not start and points to the button; with them it starts. */
+    @Test
+    fun theRemixRunWaitsForTheSongs() {
+        var lance = 0
+        var chansons by mutableStateOf(listOf("remix-exemple-1"))
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRemix = { lance++ }), chansonsRemix = chansons) }
+        compose.onNodeWithTag("bentest_remix").performScrollTo().performClick()
+        assertEquals(0, lance)
+        compose.onNodeWithTag("bentest_remix_manque").assertExists()
+        compose.onNodeWithText("Préparer mes 2 chansons", substring = true, useUnmergedTree = true).assertExists()
+        chansons = deux
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_remix").performScrollTo().performClick()
+        assertEquals(1, lance)
+    }
+
+    /** (3) No step asks to import any more: the first one finds the two songs already there and plays one. */
+    @Test
+    fun theRunHasNoImportStep() {
+        val liste = ScenariosRemix.LISTE
+        assertTrue(liste.none { it.id == "remix_importer" })
+        for (s in liste) assertTrue(s.id, !Regex("[Ii]mporte|[Aa]pporte").containsMatchIn(s.label + s.geste))
+        val premier = liste.first()
+        val ops = premier.geste.orEmpty().removePrefix(ScenariosRemix.PREFIXE).split(';').filter { it.isNotBlank() }
+        assertTrue(ops.toString(), ops.any { it.startsWith("compte=stems_.+~2") })
+        assertTrue(ops.toString(), "tapexpsans=^use_~remix_project" in ops)
+        assertTrue(premier.maxMs.toString(), premier.maxMs <= 5 * 60_000L)
+    }
+
+    private class Ecran(val tags: MutableSet<String>, val touches: MutableList<String> = mutableListOf()) : JourneyDriver, Sonde {
+        override fun count(tag: String, merged: Boolean) = if (tag in tags) 1 else 0
+        override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
+        override fun scrollTo(tag: String) = Unit
+        override fun click(tag: String) { touches += tag }
+        override fun idle(ms: Long) = Thread.sleep(minOf(ms, 5))
+        override fun tags(pattern: Regex) = tags.filter { pattern.matches(it) }
+        override fun lire() = Sonde.Lecture(xruns = 0, cpu = 0.3f, peak = 0f, nonFinite = false, running = true, playing = false, buffer = 192, rate = 48_000)
+    }
+
+    private fun joueur(e: Ecran) = ScenariosTour10(
+        Journey(e), e, Carnet(File(tmp.newFolder(), "c.tsv")), ecran = { e.tags.toList() }, texte = { null },
+        auStudio = {}, auChoix = {}, jouer = { "joue" }, arreter = {}, retour = {}, orienter = {}, deleguer = { _, g -> g },
+        echellePolice = { 1f }, largeurDp = { 360 }, langue = { "fr" }, attenteMs = 50, consigne = {},
+    )
+
+    /** (3) « tapexpsans »: a song put in the project only when none is there yet. */
+    @Test
+    fun aSongIsPutInTheProjectOnlyWhenNoneIs() {
+        val vide = Ecran(mutableSetOf("stems_a", "stems_b", "use_a", "use_b"))
+        joueur(vide).jouerRecette("remix_z", "tapexpsans=^use_~remix_project")
+        assertEquals(listOf("use_a"), vide.touches)
+        val plein = Ecran(mutableSetOf("stems_a", "use_a", "remix_project"))
+        joueur(plein).jouerRecette("remix_z", "tapexpsans=^use_~remix_project")
+        assertEquals(emptyList<String>(), plein.touches)
+    }
+}

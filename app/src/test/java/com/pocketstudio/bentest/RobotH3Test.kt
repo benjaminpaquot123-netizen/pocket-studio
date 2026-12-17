@@ -207,7 +207,7 @@ class RobotH3Test {
 
     @Test
     fun theRobotPlaysAndLeavesTheExpectedNumbers() {
-        assertEquals(100, RecetteRobot.RECETTES.size) // 123, then 112 (11 outdated recipes dropped), then 107 (5 passed in v25), then 100 (7 broken scenarios dropped in v26), 2026-12-09
+        assertEquals(104, RecetteRobot.RECETTES.size) // 123, then 112 (11 outdated recipes dropped), then 107 (5 passed in v25), then 100 (7 broken scenarios dropped in v26), 2026-12-09, then 104 (CONTROLES-V37-A)
         assertEquals(22, RecetteRobot.RAISONS.size)
         assertTrue(RecetteRobot.RECETTES.keys.none { it in RecetteRobot.RAISONS })
         assertEquals(RecetteRobot.RECETTES.size, RecetteRobot.LISTE.size)

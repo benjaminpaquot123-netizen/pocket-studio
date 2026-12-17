@@ -125,7 +125,7 @@ class RecettesV26Test {
             assertFalse("$id still listed", id in controles)
         }
         for (id in listOf("SONS-19", "SONS-22", "TUTOA-53", "LP-02")) assertTrue("$id kept for the app's lot", id in RecetteRobot.RECETTES)
-        assertEquals(100, RecetteRobot.RECETTES.size)
+        assertEquals(104, RecetteRobot.RECETTES.size)
     }
 
     /**
@@ -166,11 +166,11 @@ class RecettesV26Test {
         }
         Passage(carnet, etapes, compteur = true).run()
         val issues = compteur(carnet).map { it.substringAfter(" : ") }
-        assertEquals(100, issues.size)
+        assertEquals(104, issues.size)
         val nm = issues.count { it == Scenarios.NON_MESURE }
         assertTrue("non mesurés $nm %", nm * 100 <= 10 * issues.size)
         val reussis = compteur(carnet).filter { it.endsWith(": réussi") }.size
-        assertEquals(100 - nm - 15, reussis)
+        assertEquals(104 - nm - 15, reussis)
         assertEquals(14, issues.count { it == Feux.GARDE })
         assertEquals(1, issues.count { it == "raté" })
         assertEquals(14, carnet.lines().count { it.kind == Carnet.NOTE && it.text.startsWith("${Feux.GARDE} : ") })

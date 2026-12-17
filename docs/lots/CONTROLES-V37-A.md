@@ -1,55 +1,38 @@
-# CONTROLES-V37-A — rapport (bloqué, hors liste)
+# CONTROLES-V37-A — rapport
 
-Branche `eq/controles-v37-a`, base `de46b32a`. Rien n'est entré dans le banc : ce lot est **bloqué**.
+Branche `eq/controles-v37-a`, base `de46b32a`. Fiche réécrite (RecetteReprise.kt, RobotH3Test, RecettesV26Test permis).
 
-## Pourquoi bloqué
+## Les 4 contrôles écrits
 
-Une recette `t10_rec_<ID>` n'est jouée que si son id est dans `RecetteReprise.CONTROLES`
-(`RecetteRobot.LISTE = RecetteReprise.CONTROLES.filter { it.id in RECETTES }`). Les lignes
-`Recette.Controle` vivent dans `app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt`,
-pas dans `Recette.kt` (qui n'a que la classe et le carnet). Trois tests hors liste figent aussi le compte :
-
-- `RobotH3Test.kt:210` : `assertEquals(100, RecetteRobot.RECETTES.size)` ;
-- `RecettesV26Test.kt:128` : `assertEquals(100, RecetteRobot.RECETTES.size)` ;
-- `LotHBenTestTest.kt:111` : toute clé de `RECETTES` doit être dans `RecetteReprise.CONTROLES`.
-
-Ajouter les 4 recettes dans `RecetteRobot.kt` seul casse ces trois tests ; une liste à part casse
-`combien() == LISTE.size` et `RECETTES.size == LISTE.size`. Aucune voie par les seuls fichiers permis.
-
-## Fiche à réécrire : fichiers à ajouter
-
-1. `app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt` : 4 lignes `Recette.Controle`
-   (id, lot, zone, gravité « bloquant », geste, phrase d'acceptation ci-dessous) ;
-2. `app/src/test/java/com/pocketstudio/bentest/RobotH3Test.kt:210` et
-   `app/src/test/java/com/pocketstudio/bentest/RecettesV26Test.kt:128` : 100 → 104.
-
-## Recettes prêtes (à coller dans `RECETTES`, `RecetteRobot.kt`)
-
-Tags lus dans le code de l'appli (`PadLivePages.kt`, `Challenge.kt`, `PartHeader.kt`, tuto, 303).
-
-| id | lot / zone | geste | oracle précis |
+| id | scénario | oracle | au banc Robolectric |
 |---|---|---|---|
-| LP-26 | L09 · Accueil et projets | page B choisie, puis Défi | page A sélectionnée (`coche`), pas de « Il faut des pads », points du rythme visibles |
-| TUTOB-22 | F01 · Coquille | tuto acid techno, étape acide, Montre-moi | `acid_title` et `acid_step_0` visibles, puis `tuto_step_done` |
-| DIALOG-36 | L04 · Morceau, parties | menu de l'en-tête, partie C | titre de l'en-tête commence par « C » |
-| LP-24 | L07 · Pads live | Défi, exemple, bouton jaune, Fini sans taper | pas de « raté » en 3 s, bouton Fini toujours là ; après un pad, Fini donne le bilan |
+| DIALOG-36 | `t10_rec_dialog_36` | 3 parties créées, retour sur A, menu de l'en-tête : `part_pick_mark_2` = « C », puis menu fermé et titre `^Partie : C` | **vert** |
+| LP-26 | `t10_rec_lp_26` | depuis la page B, Défi : pas de « Il faut des pads », page A cochée, B non, `padlive_challenge_pads` et `_dots` visibles | hors Robolectric (PADLIVE) : `rouge;« padlive_title » n'apparaît pas [écran : ]` |
+| TUTOB-22 | `t10_rec_tutob_22` | tuto acid techno niveau Facile, chapitre 3, étape `acid_show` (texte « écran de producteur »), pas cochée ; Montre-moi : `acid_title`, `acid_generate`, puis `tuto_step_done` | hors Robolectric (TUTO) : `rouge;« tuto_panel » n'apparaît pas [écran : ]` |
+| LP-24 | `t10_rec_lp_24` | bouton jaune : ligne `^À toi ! Joue` ; « J'ai fini » touché sans taper : ligne inchangée, pas de `padlive_challenge_missed` ; un pad : `^À toi ! 1 sur` | hors Robolectric (PADLIVE) : même message que LP-26 |
 
-```kotlin
-"LP-26" to "$PAD_LIVE;tap=padlive_page_B;coche=padlive_page_B;tap=padlive_challenge_open;vu=padlive_challenge_go@30000;paslit=Il faut des pads;coche=padlive_page_A;pascoche=padlive_page_B;vu=padlive_challenge_dots;$PAD_LIVE_FIN",
-"TUTOB-22" to "choix;tap=launch_learn;tapsi=mode_card_pro;tapsi=tuto_level_pro;vu=tuto_chooser@10000;tap=tuto_style_acid_techno;vu=tuto_panel@60000;tap=tuto_chapters;tap=tuto_chapter_<n acide>;unde=tuto_mark,tuto_next;tap=tuto_show;vu=acid_title@10000;vu=acid_step_0@10000;vu=tuto_step_done@15000",
-"DIALOG-36" to "scen=style:techno;tap=part_header_pick;vu=part_pick_2@5000;texte=part_pick_mark_2~^C$;tap=part_pick_2;pasvu=part_header_menu@3000;texte=part_header_title~^C",
-"LP-24" to "$PAD_LIVE;tap=padlive_challenge_open;vu=padlive_challenge_go@30000;tap=padlive_challenge_go;vu=padlive_challenge_finish@15000;pasvu=padlive_challenge_missed@3000;vu=padlive_challenge_finish;tap=padlive_pad_1;pause=500;tap=padlive_challenge_finish;vuexp=^padlive_challenge_(missed|stars|again)$@5000;$PAD_LIVE_FIN",
-```
+Les trois « hors Robolectric » ne sont pas des ratés de l'appli : l'écran n'existe pas sans moteur
+ni tuto chargé sous Robolectric. Ajoutés à `HORS_ROBOLECTRIC` (`RecetteVraieAppliTest.kt`) ; à jouer
+au téléphone (BenStudio Test).
 
-À vérifier en écrivant (pas fait, faute de pouvoir jouer au banc) : le numéro du chapitre acide du
-tuto acid techno (`tuto_chapter_<n>`) ; que `coche` lise bien `selected` des onglets de page ; le
-moment exact où le bouton jaune (`padlive_challenge_go`) mène à l'essai (après l'exemple joué).
+## Hors de la lettre de la fiche (à valider par le chef)
 
-Au banc Robolectric : LP-26 et LP-24 iront dans `HORS_ROBOLECTRIC` (raison PADLIVE, « the Pad Live
-screen needs the engine's live session, absent here »), TUTOB-22 sans doute aussi (raison TUTO).
-DIALOG-36 doit être jouable.
+`RecettesV26Test.kt` : en plus de la ligne 128, les lignes 169 et 173 (`rejeuDuCarnetV26`) comptent
+aussi les recettes : 100 → 104, sinon `expected:<100> but was:<104>`. Rien d'autre touché.
+
+## Relecture neuve (sous-agent)
+
+- TUTOB-22 corrigé : `acid_show` est au niveau Facile seul (`acid_techno.json`, `"levels": "f"`),
+  la recette prenait Pro → passée à `tuto_level_easy` (même chemin que TUTOB-57, CMA-47).
+- Risque LP-26 : la recette suppose la page B vide de pads « coup » au démarrage du Pads live.
+- LP-24 : « J'ai fini » est désactivé tant que rien n'est tapé ; le toucher ne doit rien faire (c'est l'oracle).
+
+## Tests
+
+`PS_RECETTES=LP-26,TUTOB-22,DIALOG-36,LP-24 ./gradlew :app:testDebugUnitTest --tests 'com.pocketstudio.bentest.*'` : vert
+(dont RecetteVraieAppliTest, RobotH3Test, RecettesV26Test, LotHBenTestTest, RecetteRepriseTest).
+`scripts/bench/garde-transverse.sh` : VERT (14 classes, 551 tests).
 
 ## Ce qui n'est pas vert
 
-Rien n'est écrit dans le banc ; aucun des 4 contrôles n'a tourné. La colonne « scénario bentest
-existant » du tsv reste vide (elle nommerait un scénario qui n'existe pas encore).
+LP-26, LP-24, TUTOB-22 n'ont pas tourné sur l'appli réelle (téléphone) : non mesurés.

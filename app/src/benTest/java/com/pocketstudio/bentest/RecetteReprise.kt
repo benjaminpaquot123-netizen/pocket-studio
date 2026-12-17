@@ -129,6 +129,11 @@ object RecetteReprise {
         Recette.Controle("LP-60", "F14", "Morceau, parties, timeline", "grave", "Quand j'ai enregistré une prise de pads", "Son clip dans Structure montre la forme d'onde et sa case du Live n'est pas vide.", enAttente = true),
         Recette.Controle("CMA-39", "F17", "Piano roll, synthé, enregistrement", "grave", "Va dans « Piano roll, synthé, enregistrement » et regarde", "Ma mélodie enregistrée joue le son que j'ai choisi pour la mélodie (Marimba), pas un piano.", enAttente = true),
         Recette.Controle("SONS-21", "F16", "Acid et MIDI", "grave", "Quand la tonalité du morceau est F ou A", "La 303 part de cette note et « Génère » donne des notes de cette tonalité.", enAttente = true),
+        // CONTROLES-V37-A: four blocking fixes with no robot check yet.
+        Recette.Controle("LP-26", "L09", "Accueil et projets", "bloquant", "Quand j'ouvre un défi", "J'arrive sur la page des pads qu'il utilise, pleins, avec le rythme dessiné."),
+        Recette.Controle("TUTOB-22", "F01", "Coquille (AppRoot)", "bloquant", "Quand je touche Montre-moi sur l'étape acide", "Je vois l'écran de la 303 s'ouvrir et la ligne s'écrire, puis l'étape se valide."),
+        Recette.Controle("DIALOG-36", "L04", "Morceau, parties, timeline", "bloquant", "Quand je choisis la partie C dans le menu de l'en-tête", "L'éditeur passe sur C."),
+        Recette.Controle("LP-24", "L07", "Pads live", "bloquant", "Quand je touche le bouton jaune après l'exemple", "Je peux jouer mon essai ; il ne se termine pas avant que j'aie tapé."),
     )
 
     /** The 12 gênes waiting for their values (the fiche's list). */

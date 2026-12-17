@@ -122,6 +122,7 @@ class RecetteVraieAppliTest(private val id: String) {
             "TUTOB-47" to TUTO, "CMA-31" to TUTO, "SONS-29" to TUTO,
             "DIALOG-120" to GUIDE, "DIALOG-125" to GUIDE,
             "SEA-72" to VIDE,
+            "LP-26" to PADLIVE, "LP-24" to PADLIVE, "TUTOB-22" to TUTO,
             "SONS-21" to PROJET, "SONS-33" to PROJET, "SONS-44" to PROJET, "SONS-42" to PROJET, "SONS-43" to PROJET, "SONS-53" to PROJET, "CMA-39" to PROJET,
             "CMA-04" to REMIX, "CMA-05" to REMIX, "CMA-06" to REMIX, "CMA-13" to REMIX, "CMA-08" to REMIX, "CMA-11" to REMIX, "CMA-14" to REMIX,
             "CMA-10" to REMIX, "CMA-16" to REMIX, "CMA-17" to REMIX, "DIALOG-53" to REMIX, "DIALOG-57" to REMIX, "DIALOG-54" to REMIX,

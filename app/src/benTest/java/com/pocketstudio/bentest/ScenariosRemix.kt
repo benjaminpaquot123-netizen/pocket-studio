@@ -19,7 +19,7 @@ object ScenariosRemix {
     private const val REMIX = "studio;pasvu=launch_page@5000;tap=tab_Sons;tap=sons_Remix;vu=remix_start@8000"
 
     /** The same with the first separated song put in the project (the bench reset brings the Remix back to its home), grey (not red) without one. */
-    private const val CHANSON = "$REMIX;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$~il faut une chanson séparée en Remix"
+    private const val CHANSON = "$REMIX;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$@8000~il faut une chanson séparée en Remix"
 
     /** The cut screen of the project's song, from the studio. */
     private const val DECOUPE = "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000"

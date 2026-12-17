@@ -115,7 +115,9 @@ class ScenariosTour10(
                     // Lot H3 (G4): « tag~why »: the phone is not in the state the check needs (no project yet): grey.
                     "grissi" -> if (j.exists(arg.substringBefore('~'))) throw Gris(arg.substringAfter('~'))
                     // « regex~why »: nothing on screen matches (no part in several pieces in this song): grey (D10).
-                    "grissans" -> Regex(arg.substringBefore('~')).let { re -> if (ecran().none { re.containsMatchIn(it) }) throw Gris(arg.substringAfter('~')) }
+                    // « regex@ms~why »: a screen that may show the tag a moment late (the import sheet) is waited for first.
+                    "grissans" -> arg.substringBefore('~').let { a -> ATTENTE.matchEntire(a)?.let { it.groupValues[1] to it.groupValues[2].toLong() } ?: (a to 0L) }
+                        .let { (motif, ms) -> Regex(motif).let { re -> if (!attendre(ms) { ecran().any { re.containsMatchIn(it) } }) throw Gris(arg.substringAfter('~')) } }
                     "pause" -> j.idle(arg.toLong())
                     "paysage" -> { orienter(true); couche = true; j.idle(ROTATION_MS) }
                     "debout" -> { orienter(false); couche = true; j.idle(ROTATION_MS) }

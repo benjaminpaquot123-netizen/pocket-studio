@@ -9,7 +9,7 @@ Base : `ccr-80af1a1b-mn0wec` (9c40c1f4c). Branche : `eq/petits-v37`. Rouge : dcb
 - corrige: BANC-EXPORTRUN | gravité: moyen | rejeu impossible : défaut du banc, pas de l'appli
   Un siège pouvait s'ouvrir sur un partage laissé en cours par une classe d'avant (bandeau share_running, « Partager » éteint). `HumanTester.begin(o)` remet `ExportRun` au repos d'abord, comme 09637699 pour Coquille3SeatTest seul. Test : `BenchExportRunAtRestTest`. Le siège neuf entre dans `KNOWN_SKIPS` de `scripts/ci/shards.py` (procuration du 2026-12-15).
 
-fichiers: app/src/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt, app/src/benTest/java/com/pocketstudio/bentest/ScenariosRemix.kt, app/src/test/java/com/pocketstudio/app/human/HumanTester.kt, app/src/test/java/com/pocketstudio/app/human/BenchExportRunAtRestTest.kt, app/src/test/java/com/pocketstudio/bentest/ScenariosRemixDureeTest.kt, scripts/ci/shards.py
+fichiers: app/src/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt, app/src/benTest/java/com/pocketstudio/bentest/ScenariosRemix.kt, app/src/test/java/com/pocketstudio/app/human/HumanTester.kt, app/src/test/java/com/pocketstudio/app/human/BenchExportRunAtRestTest.kt, app/src/test/java/com/pocketstudio/bentest/ScenariosRemixDureeTest.kt, scripts/ci/shards.py, scripts/bench/selftest-sauts-connus.txt
 
 tests: *ScenariosRemixDureeTest *ScenariosRemixTest *BenchExportRunAtRestTest
 
@@ -19,3 +19,5 @@ Contrôles : garde-transverse VERT (14 classes, 551 tests), `:project-model:test
 
 chemin: BenStudio Test > Autres tests > Remix | test: ScenariosRemixDureeTest#theRemixButtonSaysTheRunsRealLength
 chemin: Banc > tout siège > ouverture de l'appli | test: BenchExportRunAtRestTest#aSeatStartsWithNoExportRunning
+
+Retour du portail P37 : le siège BenchExportRunAtRestTest#drive manquait dans scripts/bench/selftest-sauts-connus.txt (saut hors liste au self-test) ; ligne ajoutée, self-test rejoué : vert (389 verts, 0 rouges, 167 sautés).

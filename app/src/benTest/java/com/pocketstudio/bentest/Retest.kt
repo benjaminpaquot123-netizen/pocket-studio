@@ -44,6 +44,12 @@ object Retest {
     fun controlerPuisDecouvrir(ids: List<String>, feux: Map<String, Feu?>): Set<String> =
         (aControler(ids, feux) + jamaisJoues(ids, feux) + listOf(DERNIERE).filter { it in ids }).toSet()
 
+    /** Lot BOUTONS-V37: « Jamais testés ». */
+    fun jamaisTestes(ids: List<String>, feux: Map<String, Feu?>): Set<String> = emptySet()
+
+    /** Lot BOUTONS-V37: « À recontrôler ». */
+    fun aRecontroler(ids: List<String>, feux: Map<String, Feu?>): Set<String> = emptySet()
+
     /** The home's counter: « À contrôler : n vérifiés, m à revoir · Jamais joués : k ». */
     fun texteControler(ids: List<String>, feux: Map<String, Feu?>): String {
         val revoir = aControler(ids, feux).size

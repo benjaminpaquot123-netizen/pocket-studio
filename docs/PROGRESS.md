@@ -214,3 +214,4 @@ Voir `docs/audits/ultra/EN-COURS.md`, même rubrique.
 - 2026-12-11 : paquet 14 entré dans l'intégration (CI 1131 verte : parties du morceau, rythme, coquilles).
 
 - 2026-12-11 20:00 : paquet 19 entré (CI 48861306012 verte, 784d7fc4c). Chantier en pause sur ordre de Benjamin ; reprise sur son go : paquet 20 (COQUILLE-7, RESTES-4, MOTEUR-CHARGE-2), puis TUTO-8 (docs/audits/ultra/tri-tour16/TRI.md).
+- 2026-12-17 15:06 : paquet 40 entré (REMIX-PLANTAGE, REMIX-IMPORT-INT : bouton « Préparer mes 2 chansons », scénarios Remix qui ouvrent la chanson). BenStudio Test v37.3 envoyée. Prochain : lot BENTEST-SUITE (raisonSortie brute, applog-previous.txt, texte « importe-la »).

@@ -749,3 +749,4 @@
 - 2026-12-17 13:58 : REMIX-PLANTAGE fini 07922470 (eq/remix-plantage) : cause = fermetures MIUI (balayage), réparé l'import perdu pendant le téléchargement du modèle. À ouvrir plus tard (lot BENTEST-SUITE) : raisonSortie brute, applog-previous.txt dans Recette, réaligner pads_carte/pads_plein_ecran/mes_bouts sur live_pads/live_pads_fullscreen.
 - 2026-12-17 14:15 : BenStudio Test v37.2 (eq/paquet-40 1e8ba2ffa, sha256 fe63171b…) envoyée à Benjamin pour préparer ses 2 chansons. Compilée avant le complément (4)(5) (préfixe CHANSON qui ouvre la chanson, tags Pads) : REMIX-IMPORT-INT fait (4)(5) et compile une v37.3. Paquet 40 n'entre qu'après.
 - 2026-12-17 15:06 : BenStudio Test v37.3 (eq/paquet-40 2dde8a95e, sha256 d024dcc0…) envoyée à Benjamin. Paquet 40 entré par avance rapide (règle 1A, pré-vol vert) ; CI GitHub derrière. REMIX-PLANTAGE et REMIX-IMPORT-INT à archiver.
+- 2026-12-17 15:08 : archivés. Coûts : REMIX-IMPORT-INT 24,15 $, REMIX-PLANTAGE 6,51 $.

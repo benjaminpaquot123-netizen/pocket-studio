@@ -8033,8 +8033,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setHarmony(harmony: Harmony) {
         // BenStudio Test v36, SONS-21: the Acid line's root (« base ») follows the song's key, the nearest one to where it was.
+        // PAD-HARMONIE-V38, HARMONIE-303: only while the 303 is still empty; a written line is never moved behind my back.
         session.edit { p ->
-            val acid = if (harmony.scale == Scale.Off) p.acid else {
+            val written = p.acid.steps.any { it.gate } || p.scenes.any { s -> s.acid.steps.any { it.gate } }
+            val acid = if (harmony.scale == Scale.Off || written) p.acid else {
                 val shift = Math.floorMod(harmony.root - p.acid.root, 12).let { if (it > 6) it - 12 else it }
                 val root = (p.acid.root + shift).let { if (it < 24) it + 12 else if (it > 60) it - 12 else it }
                 p.acid.copy(root = root)

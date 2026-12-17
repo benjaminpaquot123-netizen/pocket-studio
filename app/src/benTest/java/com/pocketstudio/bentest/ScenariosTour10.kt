@@ -53,6 +53,8 @@ class ScenariosTour10(
     private val instantane: () -> Any? = { null },
     /** Puts back a project [instantane] gave; false: not possible here. Lot H3 (G5). */
     private val remettre: (Any) -> Boolean = { false },
+    /** REMIX-SURIMP: shows an instruction over the studio ([Banniere.consigne]); null takes it away. */
+    private val consigne: (String?) -> Unit = { Banniere.consigne(it) },
 ) {
     /** The phone cannot play this: a grey light, not a red one. */
     private class Gris(why: String) : Exception(why)
@@ -151,6 +153,15 @@ class ScenariosTour10(
                     }
                     "scen" -> { vu += delegue(step, arg).take(120); ecranNeuf = true }
                     "cretes" -> vu += cretes(step, arg)
+                    // REMIX-SURIMP: words over the studio while Benjamin does the gestures himself; gone when the recipe ends.
+                    "consigne" -> consigne(arg)
+                    // « regex~N@ms »: at least N distinct tags matching, anywhere in the screen's tree (a list's cards out of view too).
+                    "compte" -> attente(arg).let { (quoi, ms) ->
+                        val re = Regex(quoi.substringBefore('~'))
+                        val voulu = quoi.substringAfter('~').toInt()
+                        val n = { j.tagsMatching(re).toSet().size }
+                        if (attendre(ms) { n() >= voulu }) vu += "${n()} « ${re.pattern} »" else throw Rouge("${n()} « ${re.pattern} » sur $voulu attendus")
+                    }
                     "vu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { j.exists(tag) }) vu += "$tag là" else throw Rouge("« $tag » n'apparaît pas") }
                     "pasvu" -> attente(arg).let { (tag, ms) -> if (attendre(ms) { !j.exists(tag) }) vu += "$tag absent" else throw Rouge("« $tag » est encore à l'écran") }
                     "vuexp" -> Regex(arg).let { re -> if (attendre(attenteMs) { ecran().any { re.containsMatchIn(it) } }) vu += "$arg là" else throw Rouge("rien de « $arg » à l'écran") }
@@ -277,6 +288,7 @@ class ScenariosTour10(
             feu(step, Feu.ROUGE to "imprévu : ${x.message ?: x.javaClass.simpleName}".take(400))
             throw x
         } finally {
+            runCatching { consigne(null) }
             runCatching { arreter() }
             if (couche) runCatching { orienter(null); j.idle(ROTATION_MS) }
             // v19 (FIX-PADLIVE): a full screen the recipe opened (Pad Live) is closed before the way back to the studio.
@@ -421,6 +433,7 @@ class ScenariosTour10(
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "crete", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
             "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet", "grissi", "grissans",
+            "consigne", "compte",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(

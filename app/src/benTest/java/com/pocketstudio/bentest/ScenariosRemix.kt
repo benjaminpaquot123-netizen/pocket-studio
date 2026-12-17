@@ -84,6 +84,10 @@ object ScenariosRemix {
     /** How long the first step waits for the person to bring and split the two examples (the phone's picker, out of reach). */
     private const val IMPORT_MS = 40 * 60_000L
 
+    /** REMIX-SURIMP: what stays over the studio while Benjamin imports (no « ; »: it is one step of the recipe). */
+    private const val CONSIGNE = "Importe remix-exemple-1.mp3 puis remix-exemple-2.mp3 avec « Choisir une chanson » et laisse séparer chacune. " +
+        "Les deux doivent être dans « Mes chansons ». Ensuite, sous remix-exemple-1, touche « Jouer avec mon morceau »."
+
     /**
      * REMIX-IMPORT (Benjamin, 2026-12-17): the run's first step. The person brings the two example MP3s through the
      * app's own Remix screen and lets them split (several separated songs stay in « Mes chansons »), then puts the first
@@ -100,7 +104,7 @@ object ScenariosRemix {
         ),
         Scenarios.NIVEAU_MESURE, IMPORT_MS + 5 * 60_000L, 300,
         "« Mes chansons » montre les deux chansons séparées ; le titre dit « Chanson : remix-exemple-1 » ; ▶ joue la chanson sans silence ni saturation.",
-        PREFIXE + "$REMIX;vu=remix_song_title@$IMPORT_MS;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
+        PREFIXE + "$REMIX;consigne=$CONSIGNE;compte=stems_.+~2@$IMPORT_MS;vu=remix_song_title@$IMPORT_MS;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
         "REMIX-IMPORT",
     )
 

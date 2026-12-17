@@ -28,6 +28,17 @@ class RemixBancV374Test {
         }
     }
 
+    /** Fiche rewrite: the MP3 series leaves an open tutorial the same way (« aucune fenêtre de tuto n'est ouverte »). */
+    @Test
+    fun everyRemixMp3ScenarioQuitsAnOpenTutorialBeforeItsFirstTab() {
+        for (s in ScenariosRemixMp3.LISTE) {
+            val o = ops(s)
+            val quit = o.indexOf("tapsi=tuto_quit")
+            assertTrue("${s.id}: le tuto ouvert n'est pas quitté : $o", o.indexOf("tapsi=tuto_chapters") in 0 until quit && quit < o.indexOfFirst { it.startsWith("tap=") })
+            assertEquals("${s.id}: le tuto doit avoir disparu : $o", "pasvu=tuto_panel@3000", o.getOrNull(quit + 1))
+        }
+    }
+
     /** D2: « Chaque essai Remix part de l'accueil du Remix, sans message ni découpe restés ouverts. » */
     @Test
     fun theRemixIsReachedWithNoNoticeNorCutScreenLeftOpen() {

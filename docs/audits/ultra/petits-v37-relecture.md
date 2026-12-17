@@ -1,6 +1,6 @@
 # Lot PETITS-V37 : relecture neuve
 
-Relu : 53aeac80 (diff 9c40c1f4c..53aeac80, 7 fichiers)
+Relu : 1a57a70d (diff 9c40c1f4c..1a57a70d, 9 fichiers)
 
 ## Constats
 
@@ -11,6 +11,8 @@ Relu : 53aeac80 (diff 9c40c1f4c..53aeac80, 7 fichiers)
 - mineur : le commentaire ajouté dans `KNOWN_SKIPS` dit « skips outside a seat run », alors que le test se saute pendant un tour de sièges (`ps.human.dir` posé) ; même tournure que la ligne F01 existante, mais l'inverse des lignes L31 (« skips while the bench runs »).
 - mineur : la ligne `KNOWN_SKIPS` est insérée hors de l'ordre alphabétique (après `BenchPlaceAndPadLiveTest`) ; sans effet, le dictionnaire n'est pas ordonné.
 - mineur : le test D2 laisse `ExportService.start` s'appeler sous Robolectric via `ExportRun.begin` ; le `@After` remet `ExportRun` au repos, rien ne fuit vers la classe suivante.
+- 1a57a70d correct : la ligne `BenchExportRunAtRestTest#drive` de `scripts/bench/selftest-sauts-connus.txt` a les quatre champs `<Class#method> | <why> | <date> | <who>` des voisines ; la classe existe (`app/src/test/java/com/pocketstudio/app/human/BenchExportRunAtRestTest.kt`) et hérite de `HumanTester`, qui porte `drive` (`HumanTester.kt:212`) : seule forme acceptée par `selftest-attendus.py --sauts-connus`. Le rapport ajoute le fichier à sa ligne « fichiers: » et une note de retour du portail ; rien d'autre ne change.
+- mineur : le champ « qui » écrit `lot PETITS-V37` sans les guillemets « » des lignes voisines (`lot « T11-RESTES1 » (new bench class)`) ; sans effet, le champ n'est pas analysé.
 - Non vérifié ici : le shard de `Coquille3SeatTest` (non lancé par l'équipe, plafond) ; à la CI du paquet.
 
 Verdict : 0 bloquant, 0 grave

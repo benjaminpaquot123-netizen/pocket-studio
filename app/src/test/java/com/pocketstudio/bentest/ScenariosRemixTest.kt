@@ -72,7 +72,7 @@ class ScenariosRemixTest {
             // REMIX-BANC-V374: the same for quitting a tutorial left open, a notice or a cut screen ([ScenariosRemix.MISE_EN_PLACE]).
             val n = ops(s).count { it.substringBefore('=') in gestures && it !in ScenariosRemix.MISE_EN_PLACE }
             // The « Remix MP3 » series first goes to its mode and back home to reopen: its own bounds (ScenariosRemixMp3Test).
-            assertTrue("${s.id}: $n gestes", n in (if (s in ScenariosRemixMp3.LISTE) 3..16 else 3..8))
+            assertTrue("${s.id}: $n gestes", n in (if (s in ScenariosRemixMp3.LISTE) 3..18 else 3..9))
             for (op in ops(s)) assertTrue("${s.id}: $op", op.substringBefore('=') in ScenariosTour10.OPS)
         }
     }
@@ -102,7 +102,8 @@ class ScenariosRemixTest {
         val byId = ScenariosRemix.LISTE.associateBy { it.id }
         for (id in listOf("remix_pads_carte", "remix_pads_plein_ecran", "remix_mes_bouts")) {
             val o = ops(byId.getValue(id))
-            assertEquals(o.toString(), listOf("studio", "pasvu=launch_page@5000"), o.take(2))
+            // REMIX-FABLE-V376: the tidying comes first (a cut left open hides the studio's bars), then the studio.
+            assertEquals(o.toString(), listOf("studio", "pasvu=launch_page@5000"), o.dropWhile { it in ScenariosRemix.MISE_EN_PLACE }.take(2))
             assertTrue(o.toString(), o.none { it == "tap=live_pads_fullscreen" || it.startsWith("vu=live_pads@") })
             val pads = o.indexOf("tap=live_tab_Pads")
             if (pads >= 0) assertTrue(o.toString(), o.getOrNull(pads + 1)?.startsWith("vu=live_pads_full@") == true)

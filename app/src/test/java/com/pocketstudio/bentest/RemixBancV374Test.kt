@@ -49,8 +49,9 @@ class RemixBancV374Test {
             if (start < 0) continue
             seen++
             val remix = o.indexOf("tap=sons_Remix")
-            val notice = o.indexOf("tapsi=notice_close")
-            val cut = o.indexOf("tapsi=cut_close")
+            // REMIX-FABLE-V376: the same tidying also runs before « studio »; the one that counts here follows the Remix tab.
+            val notice = remix + o.drop(remix).indexOf("tapsi=notice_close")
+            val cut = notice + o.drop(notice).indexOf("tapsi=cut_close")
             assertTrue("${s.id}: $o", remix in 0 until notice && notice < cut && cut < start)
         }
         assertTrue("des scénarios ouvrent le Remix : $seen", seen >= 10)

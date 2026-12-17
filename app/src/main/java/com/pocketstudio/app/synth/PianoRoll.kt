@@ -1428,6 +1428,10 @@ private fun Grid(
                                     val chord = dottedTouch(dotted, hints, clip, chordMode)
                                     writeDotted(chord, clip, actions, hearNow)
                                 }
+                                // T16-05 (lot PIANO-TOUCHER): with the pencil and nothing chosen, a touch takes the note
+                                // away (FL Studio Mobile's way; « Annuler » brings it back). Notes already chosen (a long
+                                // press): a touch still adds or drops a note from the choice.
+                                selection.isEmpty() -> actions.remove(note)
                                 else -> select(if (note in selection) selection - note else selection + note)
                             }
                         }

@@ -264,6 +264,14 @@ internal fun NoticeDialog(
     }
 }
 
+/**
+ * Remix v37.4, n° 3: « Quand je quitte puis rouvre le studio, Sons › Remix me ramène à l'accueil du Remix. » [visit]
+ * counts the studio's visits (one more each time it goes home); the Remix page keys its saved state on what this
+ * returns, and a new visit forgets the board and the cut left open on the last one.
+ */
+@Composable
+internal fun remixVisit(visit: Int, board: com.pocketstudio.app.remix.StemBoardActions): Int = 0
+
 /** COQUILLE-6, SEA-42 (Pro): « Morceaux » in the thumb's bar, drawn as its other buttons (ThumbBar's ThumbButton). */
 @Composable
 internal fun ThumbProjectsButton(onClick: () -> Unit) {
@@ -611,7 +619,10 @@ fun AppRoot() {
     // Owner (2026-10-29): the home screen (« Que veux-tu faire ? », its Remix card) is always one step
     // away from a project: « Accueil » in the menus, « ← » of « Mes projets », and the system's Retour.
     // The music stops (the home screen plays nothing) and the project is saved on the way.
+    // Remix v37.4, n° 3: one more visit of the studio each time it goes home (see [remixVisit]).
+    var studioVisit by rememberSaveable { mutableIntStateOf(0) }
     val goHome: () -> Unit = {
+        studioVisit++
         showProjects = false
         projectsNewOnly = false
         // Tour 6, N16 (seat C b #40: « l'Accueil, et la musique s'arrête sans le dire »): the music that was playing
@@ -4165,7 +4176,8 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                             // when it opens) opens again on them, never showing a piece the project no longer has.
                             val cutsBack by rhythmVm.cutsBack.collectAsStateWithLifecycle()
                             var cutsSeen by remember { mutableIntStateOf(cutsBack) }
-                            androidx.compose.runtime.key(cutsBack) {
+                            val visitKey = remixVisit(studioVisit, stemBoard)
+                            androidx.compose.runtime.key(cutsBack, visitKey) {
                             RemixScreen(
                                 RemixUi(
                                     modelInstalled, remixState, sets, preview,

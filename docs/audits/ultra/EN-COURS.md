@@ -413,8 +413,12 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-17 · paquet 10 : CI 1216 verte ; juge 473 (avant 481) ; captures 312 périmées
-  - tête : b68c3503 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-17 · paquet 10 : CI 1217 rouge (Unit tests (shard 8/9), Unit tests (shard 2/9), Build, unit tests, screenshots) ; juge 473 (avant 481) ; captures 312 périmées
+  - tête : 3faccec6 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1217 : Unit tests (shard 8/9) : rouge
+  - CI 1217 : Unit tests (shard 2/9) : rouge
+  - CI 1217 : Build, unit tests, screenshots : rouge
+  - CI 1217 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-17-banc-instables-v37/selftest-chantier.txt)
   - captures 312 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

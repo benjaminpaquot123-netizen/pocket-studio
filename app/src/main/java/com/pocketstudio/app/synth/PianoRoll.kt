@@ -634,7 +634,7 @@ fun PianoRoll(
             VelocityLane(clip, selection, hScroll, stepWidth, apply, keysWidth)
             Text(
                 if (selectMode) tr("Touche des notes ou trace un cadre pour les choisir ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.")
-                else tr("Touche une case : ajoute une note. Touche une note : la choisit. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."),
+                else tr("Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."),
                 style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary,
             )
@@ -1428,6 +1428,10 @@ private fun Grid(
                                     val chord = dottedTouch(dotted, hints, clip, chordMode)
                                     writeDotted(chord, clip, actions, hearNow)
                                 }
+                                // T16-05 (lot PIANO-TOUCHER): with the pencil and nothing chosen, a touch takes the note
+                                // away (FL Studio Mobile's way; « Annuler » brings it back). Notes already chosen (a long
+                                // press): a touch still adds or drops a note from the choice.
+                                selection.isEmpty() -> actions.remove(note)
                                 else -> select(if (note in selection) selection - note else selection + note)
                             }
                         }

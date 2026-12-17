@@ -225,7 +225,12 @@ import kotlinx.coroutines.delay
 /** The tabs with their own record bar (« ● Enregistrer », then the take's card). */
 private val RECORD_BAR_TABS = setOf(AppTab.Rythme, AppTab.Acide, AppTab.Synthe)
 
-/** The app's notice window (a sentence, « Compris », and at most one fix: undo a favourite, lengthen the song). */
+/**
+ * The app's notice (a sentence, « Compris », and at most one fix: undo a favourite, lengthen the song).
+ * Remix v37.4, n° 2: a card in the app's own window, just above the thumb's bar (AppRoot gives it that place), never a
+ * window laid over the bars: ▶ and the tabs stay seen and touchable while it shows; « Compris » or Retour closes it.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun NoticeDialog(
     text: String,
@@ -234,29 +239,29 @@ internal fun NoticeDialog(
     onClose: () -> Unit,
     onUndoFavorite: () -> Unit,
     onLengthen: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    ScaledAlertDialog(
-        onDismissRequest = onClose,
-        confirmButton = { TextButton(onClick = onClose, modifier = Modifier.testTag("notice_close")) { Text(tr("Compris")) } },
-        dismissButton = if (undoFavorite) {
-            { TextButton(onClick = onUndoFavorite, modifier = Modifier.testTag("favorite_undo")) { Text(tr("Annuler")) } }
-        } else if (lengthen) {
-            // Tour 6, seat B a (A6): the song past the project's end: the fix offered in the same window.
-            { TextButton(onClick = onLengthen, modifier = Modifier.testTag("notice_lengthen")) { Text(tr("Allonger le morceau")) } }
-        } else null,
-        // Coquille4 (ScreenScanTest census): the notice's sentence says what « Allonger le morceau » is for.
-        // Tour 11, mo30-Remix: at a big font on a phone lying down the sentence scrolls instead of being cut.
-        text = {
-            // Lot REMIX-3, DIALOG-134: the window sits at the bottom of the screen, « Compris » under the thumb.
-            val view = androidx.compose.ui.platform.LocalView.current
-            androidx.compose.runtime.SideEffect {
-                generateSequence(view.parent) { it.parent }.filterIsInstance<androidx.compose.ui.window.DialogWindowProvider>().firstOrNull()
-                    ?.window?.setGravity(android.view.Gravity.BOTTOM or android.view.Gravity.CENTER_HORIZONTAL)
-            }
+    androidx.activity.compose.BackHandler(onBack = onClose)
+    androidx.compose.material3.Surface(
+        modifier = modifier.fillMaxWidth().windowInsetsPadding(SIDE_INSETS).padding(horizontal = 12.dp, vertical = 8.dp).testTag("notice"),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp), color = Neon.SurfaceHigh, shadowElevation = 6.dp,
+    ) {
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
+            // Coquille4 (ScreenScanTest census): the notice's sentence says what « Allonger le morceau » is for.
+            // Tour 11, mo30-Remix: at a big font on a phone lying down the sentence scrolls instead of being cut.
             val about = if (lengthen) Modifier.semantics(properties = { set(com.pocketstudio.ui.HelpAbout, listOf("notice_lengthen")) }) else Modifier
-            Text(text, modifier = about.verticalScroll(androidx.compose.foundation.rememberScrollState()))
-        },
-    )
+            Text(
+                text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+                modifier = about.padding(end = 8.dp).heightIn(max = 160.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
+            )
+            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                if (undoFavorite) TextButton(onClick = onUndoFavorite, modifier = Modifier.testTag("favorite_undo")) { Text(tr("Annuler")) }
+                // Tour 6, seat B a (A6): the song past the project's end: the fix offered in the same card.
+                else if (lengthen) TextButton(onClick = onLengthen, modifier = Modifier.testTag("notice_lengthen")) { Text(tr("Allonger le morceau")) }
+                TextButton(onClick = onClose, modifier = Modifier.testTag("notice_close")) { Text(tr("Compris")) }
+            }
+        }
+    }
 }
 
 /** COQUILLE-6, SEA-42 (Pro): « Morceaux » in the thumb's bar, drawn as its other buttons (ThumbBar's ThumbButton). */
@@ -1314,16 +1319,6 @@ fun AppRoot() {
             dismissButton = { TextButton(onClick = rhythmVm::dismissKeptAsk, modifier = Modifier.testTag("kept_ask_cancel")) { Text(tr("Annuler")) } },
             text = { Text(tr("Tes réglages de ce son ne sont pas gardés. Les remplacer par « %s » ?", k.name)) },
             modifier = Modifier.testTag("kept_ask"),
-        )
-    }
-    notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null }?.let { text ->
-        NoticeDialog(
-            text = text,
-            undoFavorite = rhythmVm.canUndoFavoriteDelete,
-            lengthen = noticeLengthen == text,
-            onClose = rhythmVm::dismissNotice,
-            onUndoFavorite = rhythmVm::undoFavoriteDelete,
-            onLengthen = { rhythmVm.lengthenSongForRemix(); rhythmVm.dismissNotice() },
         )
     }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -4506,6 +4501,19 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
             done.takeIf { !taking }, undo = rhythmVm::undoDone, dismiss = rhythmVm::dismissDone,
             modifier = Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(end = 56.dp),
         )
+    }
+    // Remix v37.4, n° 2: the notice at the thumb, just above the bars (it lay on them as a window and hid ▶ and the tabs).
+    notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null }?.let { text ->
+        Box(Modifier.fillMaxSize().padding(bottom = with(LocalDensity.current) { bottomBarPx.toDp() }).zIndex(4f), contentAlignment = Alignment.BottomCenter) {
+            NoticeDialog(
+                text = text,
+                undoFavorite = rhythmVm.canUndoFavoriteDelete,
+                lengthen = noticeLengthen == text,
+                onClose = rhythmVm::dismissNotice,
+                onUndoFavorite = rhythmVm::undoFavoriteDelete,
+                onLengthen = { rhythmVm.lengthenSongForRemix(); rhythmVm.dismissNotice() },
+            )
+        }
     }
     // Phase 36: « ? qui étiquette l'écran » over the screen, and « Voir le réglage » pointing at a control.
     if (helpLabels && !showProjects) {

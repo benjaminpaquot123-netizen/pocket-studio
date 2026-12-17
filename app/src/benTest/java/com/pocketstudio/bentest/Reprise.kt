@@ -149,11 +149,35 @@ object Reprise {
     const val TUTO_REVENU = "tuto revenu : son panneau est à l'écran alors qu'un scénario l'avait quitté"
 
     /** v37.6 (D4): true when the tutorial's panel is among [tags] (the screen) after a test already ended in [lines]. */
-    fun tutoRevenu(lines: List<Carnet.Ligne>, tags: Collection<String>): Boolean = false
+    fun tutoRevenu(lines: List<Carnet.Ligne>, tags: Collection<String>): Boolean = "tuto_panel" in tags && lines.any { it.kind in ENDS }
+
+    /** The screens a failed mark is looked for on, the one drawn over the others first. */
+    private val ECRANS = listOf(
+        "launch_page" to "la page de lancement", "live_pads_full" to "les pads en plein écran", "cut_screen" to "la Découpe",
+        "workshop" to "l'atelier", "board" to "la planche de la chanson", "remix_project" to "Remix, chanson ouverte",
+        "remix_start" to "Remix", "live_screen" to "Live",
+    )
+
+    /** What can lie over a screen and take the finger. */
+    private val PAR_DESSUS = listOf(
+        "tuto_panel" to "le panneau du tuto", "pad_pick" to "le choix du pad", "cut_pads_again" to "la question « encore sur les pads »",
+        "tempo_sheet" to "la feuille du tempo", "notice" to "une notice",
+    )
+
+    private val CIBLE = Regex("« ([^»]+) »|nothing (?:enabled )?tagged (\\S+)")
 
     /** v37.6 (D4): why the mark [why] names was not found, from [tags] (the screen then): the mark, the screen, what covers it. */
-    fun pourquoi(why: String, tags: Collection<String>): String? = null
+    fun pourquoi(why: String, tags: Collection<String>): String? {
+        val m = CIBLE.find(why) ?: return null
+        val cible = m.groupValues[1].ifEmpty { m.groupValues[2] }
+        val ecran = ECRANS.firstOrNull { it.first in tags }?.second ?: "non reconnu"
+        val dessus = PAR_DESSUS.filter { it.first in tags && it.first != cible }.map { it.second }
+        return "cible « $cible » pas trouvée ; écran : $ecran ; " + if (dessus.isEmpty()) "rien par-dessus" else "par-dessus : " + dessus.joinToString(", ")
+    }
 
     /** v37.6 (D4): the last test of [lines] when it failed on a mark, with [pourquoi]'s words for it. */
-    fun pourquoiDernier(lines: List<Carnet.Ligne>, tags: Collection<String>): Pair<String, String>? = null
+    fun pourquoiDernier(lines: List<Carnet.Ligne>, tags: Collection<String>): Pair<String, String>? {
+        val end = lines.lastOrNull { it.kind in ENDS }?.takeIf { it.kind == Carnet.ECHEC } ?: return null
+        return pourquoi(end.text, tags)?.let { end.step to it }
+    }
 }

@@ -259,6 +259,22 @@ internal fun CutWithStructure(structure: (@Composable () -> Unit)?, cut: @Compos
 }
 
 /** Remix: split a song into drums, bass, other and vocals, then listen to each part. */
+/**
+ * Lot REMIX-FABLE-V376 (D5): « Découper la chanson » is open in the Remix page. On a 780 dp phone it had 372 dp under the
+ * studio's bars, and its curve, its tools and its pieces shared a 22 dp slot: while it is open the studio's top bar and
+ * « Reprendre le tuto » give it their room (the cut has its own ▶ and its « ← »). Kept here, read by AppRoot without a
+ * capture: AppRoot's body sits at the JVM's method size limit. The workshop (« L'atelier ») takes the same room: under
+ * the bars its dock left the list of pieces no height at all, and a piece just put away could not be seen.
+ */
+private val tallPages = androidx.compose.runtime.mutableIntStateOf(0)
+internal val cutOnScreen: androidx.compose.runtime.State<Boolean> = androidx.compose.runtime.derivedStateOf { tallPages.intValue > 0 }
+
+/** One tall page (the cut, the workshop) is on screen for as long as this is composed. */
+@Composable
+private fun TallPage() {
+    androidx.compose.runtime.DisposableEffect(Unit) { tallPages.intValue++; onDispose { tallPages.intValue-- } }
+}
+
 @Composable
 fun RemixScreen(
     ui: RemixUi,
@@ -301,6 +317,7 @@ fun RemixScreen(
     var cutBack by rememberSaveable { mutableStateOf<String?>(null) }
     workshopOpen?.let { asked ->
         val project = ui.remix.setId.takeIf { !ui.home }
+        TallPage()
         WorkshopScreen(
             actions.board, ui.sets, onClose = { workshopOpen = null }, first = asked.ifEmpty { null }, projectSong = project,
             onCut = {
@@ -327,6 +344,7 @@ fun RemixScreen(
     }
     if (cutOpen && ui.board != null) {
         val board = ui.board
+        TallPage()
         CutWithStructure(structure) { WhenShelfRead(remember(actions.board) { actions.board.cutShelf() }) {
             CutScreen(
                 board, actions.board,

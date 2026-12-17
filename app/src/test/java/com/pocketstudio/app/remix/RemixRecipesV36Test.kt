@@ -34,7 +34,9 @@ class RemixRecipesV36Test {
             assertTrue("no wait for the launch page: $r", wait in 0 until o.indexOf("tap=tab_Sons").coerceAtLeast(0))
             // REMIX-BANC-V374 D2: « le robot ferme le message et la découpe avant d'attendre remix_start » (replaces V36's
             // vu=remix_start right after tap=sons_Remix): only « tapsi= » steps may sit in between.
-            val after = o.drop(o.indexOf("tap=sons_Remix") + 1).dropWhile { it.startsWith("tapsi=") }
+            // REMIX-FABLE-V376 D4: « chaque scénario part d'un Remix propre » : the checks that the tutorial, the cut screen
+            // and the notice are gone (« pasvu= ») sit there too.
+            val after = o.drop(o.indexOf("tap=sons_Remix") + 1).dropWhile { it.startsWith("tapsi=") || it.startsWith("pasvu=") }
             assertTrue("the Remix is not waited for: $r", after.firstOrNull()?.startsWith("vu=remix_start@") == true)
         }
     }

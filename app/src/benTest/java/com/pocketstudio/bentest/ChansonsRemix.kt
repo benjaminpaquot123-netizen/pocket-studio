@@ -27,6 +27,9 @@ object ChansonsRemix {
         if (m.isEmpty()) PRETES else "Manque : ${m.joinToString(" et ")} (importe-la dans Remix et laisse-la séparer)"
     }
 
+    /** The Remix button's guard for the whole list (« tous »): its Remix steps only with both songs. */
+    fun garde(etapes: List<Etape>, noms: List<String>): List<Etape> = etapes
+
     /** The separated songs on the phone (sets still splitting or half-written are not listed). */
     fun noms(context: Context): List<String> = StemStore.list(context).map { it.name }
 

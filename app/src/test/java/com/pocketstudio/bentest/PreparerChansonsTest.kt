@@ -191,4 +191,15 @@ class PreparerChansonsTest {
             assertEquals(s.id, listOf("use_a", "import_go"), e.touches)
         }
     }
+
+    /**
+     * REMIX-PLANTAGE (6): the whole list the retests pick from (« tous ») gets the Remix button's guard: without both
+     * songs its Remix steps are left out (they would only go grey), with them they are kept.
+     */
+    @Test
+    fun theWholeRunLeavesTheRemixOutWithoutTheSongs() {
+        val etapes = listOf(Etape("autre", "Autre", 1_000) { "" }) + ScenariosRemix.LISTE.map { s -> Etape(s.id, s.label, s.maxMs) { "" } }
+        assertEquals(listOf("autre"), ChansonsRemix.garde(etapes, listOf("remix-exemple-1")).map { it.name })
+        assertEquals(etapes, ChansonsRemix.garde(etapes, deux))
+    }
 }

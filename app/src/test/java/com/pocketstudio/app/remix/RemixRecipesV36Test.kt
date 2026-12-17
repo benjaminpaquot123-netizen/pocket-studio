@@ -42,7 +42,8 @@ class RemixRecipesV36Test {
             val o = ops(r)
             val first = o.indexOfFirst { it == "tap=remix_cut_thumb" || it.startsWith("vu=remix_project") || it == "tap=remix_open_board" }
             if (first < 0) return@forEach
-            val guard = o.indexOfFirst { it.startsWith("grissans=^remix_project$~") }
+            // REMIX-PLANTAGE: the grey guard may wait for the song to show (« grissans=…@ms~why »).
+            val guard = o.indexOfFirst { Regex("""grissans=\^remix_project\$(@\d+)?~.+""").matches(it) }
             assertTrue("acts on the separated song without a grey guard: $r", guard in 0 until first)
         }
     }

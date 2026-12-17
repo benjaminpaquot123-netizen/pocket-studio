@@ -35,3 +35,5 @@ com.pocketstudio.app.audit.AccessibilityScanTest
 *.AideRestes1RecetteHindiTest
 com.pocketstudio.app.coquille.Coquille7GuideOnMixTest
 com.pocketstudio.app.tuto.TutoReadabilityBudgetTest
+com.pocketstudio.bentest.BoutonsV37Test
+com.pocketstudio.app.remix.RemixRecipesV36Test

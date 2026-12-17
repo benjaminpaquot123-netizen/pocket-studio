@@ -1,5 +1,7 @@
 # Avancement
 
+- 2026-12-17 10:45 : BenStudio Test v37 livrée à Benjamin (eq/bentest-v37 5269967f). v38 en cours : PIANO-TOUCHER fini (83a6db48), PAD-HARMONIE-V38 ouvert.
+- Prochaine étape exacte : v38 : CONTROLES-V37, puis paquet 39 (piano-toucher + pad-harmonie-v38) par un portail neuf (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-17 08:45 : paquet 38 entré (petits-v37 + boutons-v37, eq/paquet-38 c5d87f8e, avance rapide, pré-vol vert ; CI derrière). BENTEST-V37 compile la v37 depuis cette tête.
 - Prochaine étape exacte : APK v37 à Benjamin au « fini » de BENTEST-V37, puis v38 : CONTROLES-V37, PIANO-TOUCHER, PAD-VIDE, HARMONIE-303 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-17 08:00 : paquet 37 entré (tuto9-v37, avance rapide, pré-vol vert ; CI derrière). Benjamin veut la v37 maintenant : paquet 38 (petits-v37 + boutons-v37) puis BenStudio Test v37 (BENTEST-V37).

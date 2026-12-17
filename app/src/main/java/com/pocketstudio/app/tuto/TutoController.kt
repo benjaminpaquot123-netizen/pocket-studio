@@ -27,6 +27,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -247,6 +249,9 @@ class TutoController(
     /** A monotonic clock (ms): when « Montre-moi » handed over (L30-TUTO-2, TUTOB-53). */
     private val now: () -> Long = { android.os.SystemClock.uptimeMillis() },
 ) {
+    /** This course's own work, a child of the project's scope: [close] ends it, the project's scope goes on. */
+    private val own = CoroutineScope(scope.coroutineContext + SupervisorJob(scope.coroutineContext[Job]))
+
     private val _ui = MutableStateFlow<TutoUi?>(null)
     val ui: StateFlow<TutoUi?> = _ui.asStateFlow()
 
@@ -293,15 +298,15 @@ class TutoController(
 
     init {
         store.load(projectId)?.let(::show)
-        scope.launch { project.debounce(debounceMs).collect { look() } }
+        own.launch { project.debounce(debounceMs).collect { look() } }
         // The dotted cells are the part's: read again when another part is shown (the screen reads them when the step
         // changes, and a part of the same length left the cells of the one before on its grid).
-        scope.launch {
+        own.launch {
             project.map { it.scene }.distinctUntilChanged().drop(1).collect {
                 if (_ui.value != null) showHint(project.value.drums.steps)
             }
         }
-        scope.launch { looks() }
+        own.launch { looks() }
     }
 
     /**
@@ -339,8 +344,17 @@ class TutoController(
         _ui.value = u.copy(progress = p)
     }
 
-    /** The studio that showed this course is gone. */
-    fun close() {}
+    /**
+     * The studio that showed this course is gone (v37.6, D1): it stops looking at the project. Left alive in the
+     * project's scope, it went on ticking steps and wrote the course « open » again after « Quitter » in the next studio.
+     * What is saved stays as it is.
+     */
+    fun close() {
+        stopListening()
+        stopDemo()
+        own.cancel()
+        _ui.value = null
+    }
 
     /** « Quitter le tuto »: it folds away, kept to resume. */
     fun quit() {
@@ -806,7 +820,7 @@ class TutoController(
         _ui.value = u.copy(demo = TutoDemoPhase.SHOWING, bravo = false, demoCells = null, fade = 0f, open = false)
         // A new demonstration forgets the last one's hand-over: a touch during it ends it ([fulfilNeed]), never swallowed.
         demoEnded = null
-        demoJob = scope.launch {
+        demoJob = own.launch {
             var restored = false
             try {
                 // F034: a part still to make comes as a button of « Ajouter : »: the finger there, not on the view switch.
@@ -955,7 +969,7 @@ class TutoController(
         // L29-TUTO-1, TUTOA-34 (t9-12): « Exemple passé sans l'écouter. » said of the step before is not said of this one,
         // whose example the user now listens to.
         _ui.value = u.copy(preparing = true, failed = false, made = u.made.takeUnless { it == skippedLine() })
-        listenJob = scope.launch {
+        listenJob = own.launch {
             val example = withContext(worker) { TutoChecks.example(step, t) }
             val pcm = example?.let { render(it) }
             // A render with nothing to hear is not played (it would say « Arrêter l'écoute » over silence).
@@ -965,7 +979,7 @@ class TutoController(
             }
             val frames = pcm.size / 2L
             val played = player.play(Pcm(pcm, 2, OfflineExport.SAMPLE_RATE)) {
-                scope.launch { _ui.value = _ui.value?.copy(playing = false) }
+                own.launch { _ui.value = _ui.value?.copy(playing = false) }
             }
             _ui.value = _ui.value?.copy(preparing = false, playing = played, failed = !played)
             if (!played) return@launch
@@ -1099,6 +1113,12 @@ class TutoController(
      */
     private fun tick(ids: Set<String>, advance: Boolean, bravo: Boolean) {
         val u = _ui.value ?: return
+        // v37.6, D1: « Quitter » touched in another studio's panel of this same project: this one is quit too, it
+        // never writes the course open again.
+        if (store.load(projectId)?.active == false) {
+            _ui.value = null
+            return
+        }
         val done = u.progress.done + ids
         // Nothing new (a second look that found what the first already ticked): nothing moves.
         if (done == u.progress.done && !(advance && u.current.id in ids)) return

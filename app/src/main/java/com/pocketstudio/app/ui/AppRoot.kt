@@ -1330,6 +1330,12 @@ fun AppRoot() {
     val saveError by rhythmVm.session.lastSaveError.collectAsStateWithLifecycle()
     val notice by rhythmVm.notice.collectAsStateWithLifecycle()
     val noticeLengthen by rhythmVm.noticeLengthen.collectAsStateWithLifecycle()
+    // v37.6, D3: « La chanson dépasse la fin du morceau » closed once is not said again for that song (it came back
+    // each time the song was chosen or a track's sound came back, over the Remix page).
+    var pastEndClosed by rememberSaveable { mutableStateOf(listOf<String>()) }
+    val pastEndSong = notice?.takeIf { it == noticeLengthen }?.let { rhythmVm.project.value.remix.setId }
+    val pastEndQuiet = pastEndSong != null && pastEndSong in pastEndClosed
+    LaunchedEffect(pastEndQuiet, notice) { if (pastEndQuiet) rhythmVm.dismissNotice() }
     // G3 review: a track's sheet or its layers show their notice in their own line, never a window
     // over them that blocks every touch.
     // COQUILLE-6, DIALOG-90: a kept sound's name already taken: « Remplacer », the typed name kept in its field.
@@ -2257,7 +2263,9 @@ fun AppRoot() {
             demoShow = rhythmVm::tutoDemo, demoSound = rhythmVm::tutoDemoSound,
         )
     }
-    DisposableEffect(tuto) { onDispose { tuto.stopListening(); tuto.stopDemo(); rhythmVm.tutoDemo(null) } }
+    // v37.6, D1: closed with these screens. The project's ViewModel outlives them (a turn of the phone, a text size or a
+    // language changed rebuild them): the course left behind went on ticking steps and opened itself again after « Quitter ».
+    DisposableEffect(tuto) { onDispose { tuto.close(); rhythmVm.tutoDemo(null) } }
     LaunchedEffect(tutoResumeHere) { if (tutoResumeHere) { tuto.resume(); tutoResumeHere = false } }
     // Socle 2 (owner: every tutorial on its style's box of sounds): the style's pack, once on the phone, on the pads.
     val tutoKitUi by tuto.ui.collectAsStateWithLifecycle()
@@ -4534,13 +4542,16 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     // Remix v37.4, n° 2: the notice at the thumb, just above the bars (it lay on them as a window and hid ▶ and the tabs).
     // CI 1224 (JourneyTest): under « Que veux-tu faire ? » (drawn in this window) or « Mes projets » the studio is
     // covered, and its message waits for it: the card took the touch on « Nouveau morceau ».
-    notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null && !studioCovered && !showProjects }?.let { text ->
+    notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null && !studioCovered && !showProjects && !pastEndQuiet }?.let { text ->
         Box(Modifier.fillMaxSize().padding(bottom = with(LocalDensity.current) { bottomBarPx.toDp() }).zIndex(4f), contentAlignment = Alignment.BottomCenter) {
             NoticeDialog(
                 text = text,
                 undoFavorite = rhythmVm.canUndoFavoriteDelete,
                 lengthen = noticeLengthen == text,
-                onClose = rhythmVm::dismissNotice,
+                onClose = {
+                    pastEndSong?.let { if (it !in pastEndClosed) pastEndClosed = pastEndClosed + it }
+                    rhythmVm.dismissNotice()
+                },
                 onUndoFavorite = rhythmVm::undoFavoriteDelete,
                 onLengthen = { rhythmVm.lengthenSongForRemix(); rhythmVm.dismissNotice() },
             )

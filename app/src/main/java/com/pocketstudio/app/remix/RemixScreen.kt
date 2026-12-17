@@ -269,11 +269,18 @@ internal fun CutWithStructure(structure: (@Composable () -> Unit)?, cut: @Compos
 private val tallPages = androidx.compose.runtime.mutableIntStateOf(0)
 internal val cutOnScreen: androidx.compose.runtime.State<Boolean> = androidx.compose.runtime.derivedStateOf { tallPages.intValue > 0 }
 
-/** One tall page (the cut, the workshop) is on screen for as long as this is composed. */
+/**
+ * One tall page (the cut, the workshop) is on screen for as long as this is composed. Only on a phone shorter than the
+ * reference one (852 dp): there the page fits under the bars and its curve stays under the left thumb (CutLeftThumbD2Test,
+ * CutF20bThumbTest, RemixLeftThumbSeatTest); taking the bars' room would lift it out of the thumb's reach.
+ */
 @Composable
 private fun TallPage() {
+    if (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= TALL_PAGE_BELOW_DP) return
     androidx.compose.runtime.DisposableEffect(Unit) { tallPages.intValue++; onDispose { tallPages.intValue-- } }
 }
+
+private const val TALL_PAGE_BELOW_DP = 852
 
 @Composable
 fun RemixScreen(

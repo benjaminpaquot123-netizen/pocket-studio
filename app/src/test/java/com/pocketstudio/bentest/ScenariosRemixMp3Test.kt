@@ -35,7 +35,10 @@ class ScenariosRemixMp3Test {
         for (s in liste) {
             assertTrue(s.id, s.id.startsWith("remix_mp3_") && s.geste.orEmpty().startsWith(ScenariosRemix.PREFIXE))
             assertTrue("${s.id}: quel MP3", generic.any { it in s.label })
-            assertTrue("${s.id}: l'import dit en mots simples", Regex("[Ii]mporte").containsMatchIn(s.label))
+            // REMIX-IMPORT (2026-12-17) replaces « l'import dit en mots simples »: the songs are brought once, by the
+            // first step of the Remix run (ScenariosRemixTest), so a scenario plays the song already split, never re-imports.
+            assertTrue("${s.id}: ne redemande pas d'importer", !Regex("[Ii]mporte").containsMatchIn(s.label + s.geste))
+            assertTrue("${s.id}: la chanson déjà séparée", "déjà" in s.label)
             // Ends on the song reopened from the home (« Continuer »): saved and reopenable.
             val last = ops(s).indexOfLast { it == "tap=launch_continue" }
             assertTrue("${s.id}: finit rouvert", last >= 0 && ops(s).subList(0, last).contains("choix"))

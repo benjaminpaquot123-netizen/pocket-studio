@@ -255,10 +255,14 @@ internal fun NoticeDialog(
                 modifier = about.padding(end = 8.dp).heightIn(max = 160.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
             )
             androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                if (undoFavorite) TextButton(onClick = onUndoFavorite, modifier = Modifier.testTag("favorite_undo")) { Text(tr("Annuler")) }
+                // On the card's grey the accent's words read at 3.6:1 only: the fix is a filled button, « Compris » white words.
+                val fix = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent)
+                val plain = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = Neon.TextPrimary)
+                val tight = androidx.compose.material3.ButtonDefaults.TextButtonContentPadding
+                if (undoFavorite) androidx.compose.material3.Button(onClick = onUndoFavorite, colors = fix, contentPadding = tight, modifier = Modifier.testTag("favorite_undo")) { Text(tr("Annuler")) }
                 // Tour 6, seat B a (A6): the song past the project's end: the fix offered in the same card.
-                else if (lengthen) TextButton(onClick = onLengthen, modifier = Modifier.testTag("notice_lengthen")) { Text(tr("Allonger le morceau")) }
-                TextButton(onClick = onClose, modifier = Modifier.testTag("notice_close")) { Text(tr("Compris")) }
+                else if (lengthen) androidx.compose.material3.Button(onClick = onLengthen, colors = fix, contentPadding = tight, modifier = Modifier.testTag("notice_lengthen")) { Text(tr("Allonger le morceau")) }
+                TextButton(onClick = onClose, colors = plain, modifier = Modifier.testTag("notice_close")) { Text(tr("Compris")) }
             }
         }
     }

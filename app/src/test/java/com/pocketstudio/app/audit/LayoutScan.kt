@@ -52,7 +52,9 @@ object LayoutScan {
         // Rule 17 (round 5, chantier 6): the scroll hint « ↓ n autres » floats over the bottom of a list that goes on, in a
         // fade; what lies under the chip or the fade is meant to be covered and faded, and the chip's words lie over the
         // cards by design. Neither is read as an overlap nor as a contrast; the chip's own words keep their contrast check.
-        val covers = all.filter { it.config.getOrNull(SemanticsProperties.TestTag) in HINT_TAGS && !hidden(it) }
+        // Remix v37.4, n° 2: the app's notice is a card laid over the screen (no window of its own any more): what lies
+        // under it is covered on purpose, as under a dialog; the card's own words keep every check.
+        val covers = all.filter { it.config.getOrNull(SemanticsProperties.TestTag) in COVER_TAGS && !hidden(it) }
         val chips = covers.filter { it.config.getOrNull(SemanticsProperties.TestTag) == "scroll_hint" }
         fun inChip(t: Txt) = chips.any { ancestorOf(it, t.node) }
         fun underHint(t: Txt) = !inChip(t) && covers.any { c -> !ancestorOf(c, t.node) && ink(t).overlaps(c.boundsInRoot) }
@@ -139,6 +141,7 @@ object LayoutScan {
     }
 
     private val HINT_TAGS = setOf("scroll_hint", "scroll_hint_fade")
+    private val COVER_TAGS = HINT_TAGS + "notice"
 
     /** Something TalkBack can act on: a touch, a long press, a slider, a switch or a box to tick. */
     val CONTROL = SemanticsMatcher("a control") { n ->

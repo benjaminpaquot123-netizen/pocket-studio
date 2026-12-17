@@ -1695,10 +1695,13 @@ fun AppRoot() {
     // Tour 9 (D02; seat t9-51, chapter 14 on a tablet): the same for the tuto's panel unfolded to read, while its step asks
     // for a touch: « Mix » touched by hand, the panel stayed over the strips' ▶ (« Je le fais » folds it, the tab did not).
     var tutoTabTouched by remember { mutableIntStateOf(0) }
+    // CI 1224 (RemixSongEverywhereTest): the notice card lies over the screen's bottom; a tab touched by hand is another
+    // screen, and the message said for the last one goes by itself (« part tout seul »). Only by hand: a message said
+    // with a jump to another tab (the Remix's import) stays.
     val navEntries: List<NavEntry> = if (simple) {
-        SimpleTab.entries.map { st -> NavEntry("simple_${st.name}", st.label, st.hint, st.icon, selected = SimpleTab.of(tab) == st) { guideOpen = false; tutoTabTouched++; go(st.tab) } }
+        SimpleTab.entries.map { st -> NavEntry("simple_${st.name}", st.label, st.hint, st.icon, selected = SimpleTab.of(tab) == st) { guideOpen = false; tutoTabTouched++; rhythmVm.dismissNotice(); go(st.tab) } }
     } else {
-        Space.entries.map { sp -> NavEntry(sp.name, sp.label, sp.hint, sp.icon, selected = tab.space == sp && tab != AppTab.Envoyer) { guideOpen = false; tutoTabTouched++; goSpace(sp) } }
+        Space.entries.map { sp -> NavEntry(sp.name, sp.label, sp.hint, sp.icon, selected = tab.space == sp && tab != AppTab.Envoyer) { guideOpen = false; tutoTabTouched++; rhythmVm.dismissNotice(); goSpace(sp) } }
     }
     androidx.activity.compose.BackHandler(enabled = showLive) { closeLive() }
     // Lot C07, CMA-80: in Pro, Retour on the Plus space (its list, or Réglages beside it on a tablet)
@@ -4529,7 +4532,9 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         )
     }
     // Remix v37.4, n° 2: the notice at the thumb, just above the bars (it lay on them as a window and hid ▶ and the tabs).
-    notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null }?.let { text ->
+    // CI 1224 (JourneyTest): under « Que veux-tu faire ? » (drawn in this window) or « Mes projets » the studio is
+    // covered, and its message waits for it: the card took the touch on « Nouveau morceau ».
+    notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null && !studioCovered && !showProjects }?.let { text ->
         Box(Modifier.fillMaxSize().padding(bottom = with(LocalDensity.current) { bottomBarPx.toDp() }).zIndex(4f), contentAlignment = Alignment.BottomCenter) {
             NoticeDialog(
                 text = text,

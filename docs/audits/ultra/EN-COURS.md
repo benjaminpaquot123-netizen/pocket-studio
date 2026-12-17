@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-17 12:45 : CI 1216 verte sur b68c3503 (pardon des 3 fusions du paquet 39 ; CI 1215 rouge sur garde-integration). Coûts archivés : PIANO-TOUCHER 4,35 $, PAD-HARMONIE-V38 4,20 $, CONTROLES-V37-A 5,08 $, PORTAIL-P39 1,41 $. Ouverts : REMIX-IMPORT-INT session_014RxrDKVh2MHNuTvU5nZivX (eq/paquet-40 : v37.1 import MP3 + consigne sur le studio, zone bentest) ; REMIX-PLANTAGE session_014RxrDNzyyxjHVkazkFNbt6 (eq/remix-plantage : rapport Remix de Benjamin « tout a planté », code Remix hors bentest).
 - 2026-12-17 11:30 : paquet 39 ENTRÉ (eq/paquet-39 7c840b61 = piano-toucher 83a6db48 + pad-harmonie-v38 2963f4cb + controles-v37-a 8ef64f97, + docs de l'intégration ; avance rapide, pré-vol vert : garde-transverse 551, project-model, garde-classes 281, garde-integration rc 0 ; CI derrière). Fusions à la main (portail refusé : pas de fichier de relecture tour-9), pardonnées comme le paquet 38. Archivées : PIANO-TOUCHER, PAD-HARMONIE-V38, CONTROLES-V37-A, PORTAIL-P39 (coûts ci-dessous). À tester sur le téléphone de Benjamin : LP-26, LP-24, TUTOB-22.
 - 2026-12-17 11:10 : v37.1 LIVRÉE à Benjamin (BenStudio Test v37.1, eq/remix-import-v37b 3d1b4f87, APK sha256 65edac2d…b302) : le Remix commence par l'import des 2 MP3, puis tout s'enchaîne. Archivée : REMIX-IMPORT-V37B 9,00 $. À faire entrer dans un paquet suivant : eq/remix-import-v37b 3d1b4f87 (base eq/bentest-v37). Suite possible : consigne d'import en surimpression sur le studio (ScenariosTour10.kt). Retour à 2 discussions ; en cours : PORTAIL-P39.
 - 2026-12-17 10:45 : v37 LIVRÉE à Benjamin (BenStudio Test v37, eq/bentest-v37 5269967f, APK sha256 c6170b04…bdb6). Archivée : BENTEST-V37 4,65 $. Finis pour la v38 (à empiler dans un paquet) : PIANO-TOUCHER eq/piano-toucher 83a6db48 (toucher en Dessiner enlève la note + aide « Touche une note : l'enlève » en 14 langues). Ouvert : PAD-HARMONIE-V38 session_014RxrDNp78mRRBTq6Px1cwB (eq/pad-harmonie-v38 : PAD-VIDE, HARMONIE-303). Suivant : CONTROLES-V37, puis paquet 39 (piano-toucher + pad-harmonie-v38).
@@ -412,10 +413,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-17 · paquet 10 : CI 1214 verte ; juge 473 (avant 481) ; captures 308 périmées
-  - tête : dc743a48 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-17 · paquet 10 : CI 1216 verte ; juge 473 (avant 481) ; captures 312 périmées
+  - tête : b68c3503 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-17-banc-instables-v37/selftest-chantier.txt)
-  - captures 308 périmées (travail « Build, unit tests, screenshots »)
+  - captures 312 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 2026-12-15 23:50 · paquet 21 : FILE LENTE (sante-file.py) : CI complète verte 33 à 41 min, au-dessus de 30 ; 6 paquets sur 10 verts du premier coup ; lot banc à ouvrir avant tout autre lot (remèdes : `docs/audits/ultra/tour-9-file-rapide-rapport.md`). Queue health rouge tant que l'historique garde les CI de plus de 30 min ; `scripts/ci/test-durations.tsv` pas rafraîchi ; TutoJourneyTest non coupé ; `--ensemble` éteint (à trancher). Captures périmées : 294 sur le paquet, 295 sur l'intégration (CI 1168) : rien de neuf. Relance dans le job (réglage 2) éteinte par FR-6.
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).

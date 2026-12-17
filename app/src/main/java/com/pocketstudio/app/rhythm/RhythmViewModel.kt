@@ -10399,17 +10399,20 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_transport.value.playing) {
             toggleTransport(songStep = aloneSongStep())
             if (followOffForNewPart && !_transport.value.playing) { followOffForNewPart = false; _followSong.value = true }
-        } else if (playWhenStemsReady) {
+        } else if (playWhenStemsReady && remixStillLoading()) {
             // ▶ again while it waits for the song: the wait is called off.
-            playWhenStemsReady = false
-            _notice.value = null
+            cancelPlayWhenStemsReady()
         } else if (remixStillLoading()) {
             // Remix v37.4, n° 1: the engine starts the stems only on a ▶ that finds them in it; a ▶ during the load
             // played silence for good. It waits for the song, says so, and starts by itself once it is ready.
             playWhenStemsReady = true
             AppLog.add("Remix : ▶ attend la fin du chargement")
             _notice.value = tr("Chargement des pistes…")
-        } else startPlaying(null)
+        } else {
+            // A wait left over from a song changed during its load: this ▶ plays, it does not call anything off.
+            if (playWhenStemsReady) cancelPlayWhenStemsReady()
+            startPlaying(null)
+        }
     }
 
     /** ▶ pressed while the remix's song was still loading: the playback starts once it is in the engine. */
@@ -10418,6 +10421,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The project's remix song is still being read into the engine (its ▶ would play it never). */
     private fun remixStillLoading(): Boolean =
         NativeEngine.isAvailable && project.value.remix.setId != null && stemsId != project.value.remix.setId && stemsJob?.isActive == true
+
+    /** A ▶ waiting for the song is called off (■, another ▶, the song changed): its « chargement » goes with it. */
+    private fun cancelPlayWhenStemsReady() {
+        playWhenStemsReady = false
+        if (_notice.value == tr("Chargement des pistes…")) _notice.value = null
+    }
 
     /** The song's load ended ([loaded]: in the engine): a ▶ waiting for it starts now. */
     private fun stemsLoadEnded(loaded: Boolean) {
@@ -10618,6 +10627,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * home screen, Défis, Remix, with no ■ anywhere there).
      */
     fun stop() {
+        // A ▶ still waiting for the remix's song must not start it later on another screen.
+        if (playWhenStemsReady) cancelPlayWhenStemsReady()
         if (_transport.value.playing) togglePlay()
         else if (_padsAlone.value || padsSoundingNow().isNotEmpty()) stopLive()
     }

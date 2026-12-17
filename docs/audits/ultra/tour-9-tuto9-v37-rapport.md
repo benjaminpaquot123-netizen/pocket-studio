@@ -33,4 +33,14 @@ chemin: Tuto chapitre 7 mélodie, tablette pt-BR, notes pointillées | test: T16
 
 ## Contrôles de fin
 
-RESULTATS_FIN
+Tout joué sur le code d0302ee8 (les commits suivants ne touchent que des textes de docs).
+
+- Tests ciblés (4 classes T16, 19 tests) : verts.
+- `scripts/bench/garde-transverse.sh` : VERT (14 classes, 551 tests).
+- Robot du tuto `scripts/bench/tuto-sweep.sh` : 0 chapitre bloqué, 0 grave (seulement des finitions : 8 deja-fait-faux, 5 nom-cite-absent, 19 texte-coupe).
+- `scripts/bench/selftest.sh` : vert (388 verts, 0 rouge, 0 en quarantaine, 166 sautés).
+- `:project-model:test` : non joué, le modèle n'est pas touché.
+- Rejeu : aucun grave n'est corrigé par ce lot, donc pas de rejeu.
+- Contrôles du portail rejoués à la main : rapport-zone.py (simple, --corrections, --tuto) et reparations.py --lot : 0 refus.
+
+controle: tuto-sweep | code testé: d0302ee8 | bloqués: 0 | graves neufs: 0

@@ -1,0 +1,212 @@
+package com.pocketstudio.bentest
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.pocketstudio.app.audio.FloatWav
+import com.pocketstudio.app.journey.ComposeRuleDriver
+import com.pocketstudio.app.journey.Journey
+import com.pocketstudio.app.journey.JourneyDriver
+import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.app.nav.appViewModelsOfThisTest
+import com.pocketstudio.app.remix.SongInfo
+import com.pocketstudio.app.remix.StemStore
+import com.pocketstudio.app.rhythm.ProjectOpening
+import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.tuto.TutoLevel
+import com.pocketstudio.model.tuto.TutoProgress
+import org.junit.After
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+import kotlin.math.PI
+import kotlin.math.sin
+
+/**
+ * Lot REMIX-FABLE-V376 (D5): the Remix button's run, as on the phone: the 31 scenarios of [ScenariosRemix.LISTE]
+ * played in their order, in ONE session of the real app (what a scenario leaves is what the next one finds), on a
+ * short phone screen, with two songs already separated and a tutorial left open by an earlier run. Each must end
+ * green, and no tutorial panel may show once a scenario's « Quitter » is done (D1).
+ *
+ * What it cannot say: the engine's real sound (the probe is made up from the ▶ touched), the separation of the MP3
+ * themselves, the phone's own speed and its screen going to sleep.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "fr-rFR-w360dp-h640dp")
+class RemixParcoursVraieAppliTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @get:Rule
+    val tmp = TemporaryFolder()
+
+    private val h = AppHarness(compose)
+
+    private val here = object : MainThread {
+        override fun <T> run(block: () -> T): T = block()
+        override fun pause(ms: Long) {
+            runCatching { compose.mainClock.advanceTimeBy(ms) }
+            ComposeRuleDriver(compose).idle(minOf(ms, 200L))
+        }
+    }
+    private val driver = InAppDriver(here)
+
+    /** The two songs are on the phone before the Remix reads its list (it reads it once, when it is made). */
+    @Before
+    fun songsThenAppViewModels() {
+        // Robolectric has no native engine: the bench's stand-in reads the stems, so the song's board comes as on a phone.
+        com.pocketstudio.engine.NativeEngine.sink = com.pocketstudio.app.human.BenchEngine()
+        song(SETS[0], "remix-exemple-1", 220.0)
+        song(SETS[1], "remix-exemple-2", 330.0)
+        h.appViewModelsOfThisTest()
+    }
+
+    @After
+    fun back() {
+        h.finish()
+        com.pocketstudio.engine.NativeEngine.sink = null
+        SETS.forEach { StemStore.dirFor(h.app, it).deleteRecursively() }
+    }
+
+    /** The phone: the real screens through the in-app driver; the engine made up from what was touched (no engine here). */
+    private inner class Telephone(private val d: InAppDriver) : JourneyDriver by d, Sonde, Appli {
+        var playing = false
+        override fun click(tag: String) {
+            if (tag in TOGGLES) playing = !playing
+            if (tag.startsWith("live_pad_") || tag.startsWith("live_full_pad_") || tag.startsWith("cut_piece_play_")) playing = true
+            if (tag in STOPS) playing = false
+            d.click(tag)
+        }
+        override fun lire() = Sonde.Lecture(0, 0.2f, if (playing) 0.5f else 0f, false, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
+        override fun ouvrirStudio() = Unit
+        override fun export() = Appli.ExportVu(false, emptyList(), null)
+        override fun capture(file: File) = false
+        override fun demander(question: String, maxMs: Long): Boolean? = null
+        override fun retour() {
+            compose.activity.onBackPressedDispatcher.onBackPressed()
+            compose.waitForIdle()
+        }
+        override fun projetId(): String? = h.vm.projectId
+        override fun projets(): Map<String, ProjetVu.Disque> {
+            val store = ProjectOpening.projectStore(h.app)
+            return store.list().mapNotNull { id -> store.load(id)?.let { id to ProjetVu.Disque(it.name, it.song.size, emptyList()) } }.toMap()
+        }
+        override fun projet(): ProjetVu {
+            val p = h.vm.project.value
+            fun effets(of: Project) = of.mixer.channels.map { ch -> ch.inserts.filter { it.effect != EffectType.NONE }.map { it.effect.name } }
+            val disk = runCatching { ProjectOpening.projectStore(h.app).load(h.vm.projectId) }.getOrNull()
+            return ProjetVu(
+                h.vm.projectId, p.name, p.song.size, effets(p), disk?.let { ProjetVu.Disque(it.name, it.song.size, effets(it), montee = ProjetVu.montee(it)) },
+                tempo = p.tempoBpm, montee = ProjetVu.montee(p), pads = ProjetVu.pads(p), mesuresAvant = ProjetVu.mesuresAvant(p),
+            )
+        }
+    }
+
+    /** A separated song on the phone: twelve seconds of notes with breaths between them, a beat every half second. */
+    private fun song(set: String, name: String, hz: Double) {
+        val dir = StemStore.dirFor(h.app, set)
+        dir.mkdirs()
+        val rate = 44_100
+        val frames = rate * SECONDS
+        listOf("drums", "bass", "other", "vocals").forEachIndexed { i, stem ->
+            val data = FloatArray(frames * 2)
+            for (f in 0 until frames) {
+                val t = f.toDouble() / rate
+                val v = if (stem == "drums") {
+                    val inBeat = t % 0.5
+                    if (inBeat < 0.05) (0.8 * sin(2 * PI * 80 * inBeat) * (1 - inBeat / 0.05)).toFloat() else 0f
+                } else {
+                    // A two-second phrase, then half a second of silence.
+                    val inPhrase = t % 2.5
+                    if (inPhrase < 2.0) (0.4 * sin(2 * PI * hz * (i + 1) * t)).toFloat() else 0f
+                }
+                data[2 * f] = v
+                data[2 * f + 1] = v
+            }
+            FloatWav.write(File(dir, "$stem.wav"), data, 0, frames, 2, rate)
+        }
+        StemStore.commit(dir, name, SECONDS.toDouble(), SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
+    }
+
+    @Test
+    fun the31ScenariosEndGreenInOneRunAndNoTutorialComesBack() {
+        // A tutorial left open by an earlier run, as on Benjamin's phone.
+        val id = "remix-parcours-" + System.nanoTime()
+        val tuto = h.app.getSharedPreferences("tuto", 0)
+        tuto.edit().clear().commit()
+        tuto.edit().putString(id, TutoProgress("techno", TutoLevel.Facile, active = true).encode()).commit()
+        h.start(projectId = id)
+
+        val t = Telephone(driver)
+        val carnet = Carnet(tmp.newFile())
+        val s = Scenarios(
+            Journey(t), t, t, carnet, tmp.newFolder(), ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler,
+            paquet = ScenariosRemix.PAQUET, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice,
+            textes = driver::textes, bornes = driver::bornes, coche = driver::coche,
+            ecouteMs = 1_000, decrochagesMs = 1_000, sauvegardeMs = 20_000, liveMs = 5_000, liveEcouteMs = 1_000, effetEcouteMs = 1_000, styleEcouteMs = 1_000, courtMs = 1_000,
+        )
+        val only = System.getProperty("ps.bench.styles")?.split(',')?.filter { it.isNotBlank() }
+        val bad = mutableListOf<String>()
+        var seen = 0
+        for (etape in s.etapes()) {
+            if (only != null && only.none { etape.name.endsWith(it) }) continue
+            val from = carnet.lines().size
+            t.playing = false
+            driver.deadlineMs = System.currentTimeMillis() + etape.maxMs
+            val err = runCatching { etape.work(driver.deadlineMs) }.exceptionOrNull()
+            val lines = carnet.lines().drop(from)
+            val feu = lines.lastOrNull { it.kind == Carnet.FEU && it.step == etape.name }?.text
+            val tutoBack = "tuto_panel" in driver.ecran()
+            println("REMIX-PARCOURS ${etape.name}: ${feu ?: "sans feu"}${if (tutoBack) " [TUTO REVENU]" else ""} ${err?.message.orEmpty().take(200)}")
+            if (feu?.startsWith("vert") != true || tutoBack) {
+                lines.filter { it.kind != Carnet.FEU }.takeLast(if (only != null) 40 else 6).forEach { println("    ${it.kind}: ${it.text.take(if (only != null) 3000 else 400)}") }
+                if (only != null) println("    ECRAN: " + driver.ecran().joinToString(","))
+                bad += "${etape.name}: ${feu ?: err?.message ?: "sans feu"}${if (tutoBack) " [tuto revenu]" else ""}"
+            }
+            seen++
+        }
+        if (only == null) assertTrue("31 scenarios expected, $seen played", seen == 31)
+        assertTrue("${bad.size} of $seen not green:\n" + bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    /** D3: « La chanson dépasse la fin du morceau » closed once does not come back for that song. */
+    @Test
+    fun theNoticeClosedOnceStaysClosedForThatSong() {
+        h.app.getSharedPreferences("tuto", 0).edit().clear().commit()
+        h.start()
+        val j = Journey(Telephone(driver))
+        fun pick() {
+            j.tap("tab_Sons")
+            j.tap("sons_Remix")
+            j.await("remix_start")
+            j.tap(j.tagsMatching(Regex("use_.+")).first())
+            j.idle(500)
+            if (j.exists("import_go")) j.tap("import_go")
+            j.await("remix_project")
+        }
+        pick()
+        j.await("notice_lengthen")
+        j.tap("notice_close")
+        j.awaitGone("notice_lengthen")
+        // The same song chosen again (a scenario after another): said once, it is not said again.
+        h.vm.clearRemix()
+        j.idle(500)
+        pick()
+        j.idle(1_000)
+        assertTrue("the notice closed for this song is back: ${driver.ecran()}", !j.exists("notice") && !j.exists("notice_lengthen"))
+        assertTrue("the notice still waits behind the screen", h.vm.notice.value == null)
+    }
+
+    private companion object {
+        val SETS = listOf("remix-parcours-a", "remix-parcours-b")
+        const val SECONDS = 12
+        val TOGGLES = setOf("thumb_play", "top_song", "live_play", "padlive_play", "remix_play", "board_play", "cut_loop")
+        val STOPS = setOf("live_stop_all", "live_pads_full_stop")
+    }
+}

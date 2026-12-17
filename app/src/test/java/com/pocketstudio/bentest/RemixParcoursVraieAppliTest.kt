@@ -8,10 +8,12 @@ import com.pocketstudio.app.journey.Journey
 import com.pocketstudio.app.journey.JourneyDriver
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.appViewModelsOfThisTest
+import com.pocketstudio.app.nav.songWithTracks
 import com.pocketstudio.app.remix.SongInfo
 import com.pocketstudio.app.remix.StemStore
 import com.pocketstudio.app.rhythm.ProjectOpening
 import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.LiveStarter
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoProgress
@@ -31,14 +33,14 @@ import kotlin.math.sin
 /**
  * Lot REMIX-FABLE-V376 (D5): the Remix button's run, as on the phone: the 31 scenarios of [ScenariosRemix.LISTE]
  * played in their order, in ONE session of the real app (what a scenario leaves is what the next one finds), on a
- * short phone screen, with two songs already separated and a tutorial left open by an earlier run. Each must end
+ * short phone screen (360 x 780 dp), with two songs already separated and a tutorial left open by an earlier run. Each must end
  * green, and no tutorial panel may show once a scenario's « Quitter » is done (D1).
  *
  * What it cannot say: the engine's real sound (the probe is made up from the ▶ touched), the separation of the MP3
  * themselves, the phone's own speed and its screen going to sleep.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "fr-rFR-w360dp-h640dp")
+@Config(qualifiers = "fr-rFR-w360dp-h780dp")
 class RemixParcoursVraieAppliTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -48,14 +50,14 @@ class RemixParcoursVraieAppliTest {
 
     private val h = AppHarness(compose)
 
-    private val here = object : MainThread {
+    private val here: MainThread = object : MainThread {
         override fun <T> run(block: () -> T): T = block()
         override fun pause(ms: Long) {
             runCatching { compose.mainClock.advanceTimeBy(ms) }
             ComposeRuleDriver(compose).idle(minOf(ms, 200L))
         }
     }
-    private val driver = InAppDriver(here)
+    private val driver: InAppDriver = InAppDriver(here)
 
     /** The two songs are on the phone before the Remix reads its list (it reads it once, when it is made). */
     @Before
@@ -76,12 +78,18 @@ class RemixParcoursVraieAppliTest {
 
     /** The phone: the real screens through the in-app driver; the engine made up from what was touched (no engine here). */
     private inner class Telephone(private val d: InAppDriver) : JourneyDriver by d, Sonde, Appli {
+        /** The robot's own finger (Robot.kt), as on the phone. */
+        private val doigt = Portee(d, here)
+        override fun scrollTo(tag: String) = doigt.scrollTo(tag)
+        override fun longClick(tag: String) = doigt.longClick(tag)
         var playing = false
+        var trace = false
         override fun click(tag: String) {
             if (tag in TOGGLES) playing = !playing
             if (tag.startsWith("live_pad_") || tag.startsWith("live_full_pad_") || tag.startsWith("cut_piece_play_")) playing = true
             if (tag in STOPS) playing = false
-            d.click(tag)
+            if (trace) println("    TOUCHE $tag ${d.bornes(tag)} dans ${d.bornes("cut_screen")}")
+            doigt.click(tag)
         }
         override fun lire() = Sonde.Lecture(0, 0.2f, if (playing) 0.5f else 0f, false, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
         override fun ouvrirStudio() = Unit
@@ -141,7 +149,14 @@ class RemixParcoursVraieAppliTest {
         val tuto = h.app.getSharedPreferences("tuto", 0)
         tuto.edit().clear().commit()
         tuto.edit().putString(id, TutoProgress("techno", TutoLevel.Facile, active = true).encode()).commit()
-        h.start(projectId = id)
+        // The ready-to-play pads (« Boucle de kick », « Clap »…) the phone's engine makes when the Live first opens:
+        // no engine here, so they are put on the project as that step leaves them.
+        h.start(projectId = id) {
+            songWithTracks()
+            session.edit { p ->
+                p.copy(live = LiveStarter.applied(p.live, LiveStarter.PADS.indices.associateWith { LiveStarter.Made("starter-$it.wav", LiveStarter.PADS[it].beats) }))
+            }
+        }
 
         val t = Telephone(driver)
         val carnet = Carnet(tmp.newFile())
@@ -152,6 +167,7 @@ class RemixParcoursVraieAppliTest {
             ecouteMs = 1_000, decrochagesMs = 1_000, sauvegardeMs = 20_000, liveMs = 5_000, liveEcouteMs = 1_000, effetEcouteMs = 1_000, styleEcouteMs = 1_000, courtMs = 1_000,
         )
         val only = System.getProperty("ps.bench.styles")?.split(',')?.filter { it.isNotBlank() }
+        t.trace = only != null
         val bad = mutableListOf<String>()
         var seen = 0
         for (etape in s.etapes()) {
@@ -167,6 +183,11 @@ class RemixParcoursVraieAppliTest {
             if (feu?.startsWith("vert") != true || tutoBack) {
                 lines.filter { it.kind != Carnet.FEU }.takeLast(if (only != null) 40 else 6).forEach { println("    ${it.kind}: ${it.text.take(if (only != null) 3000 else 400)}") }
                 if (only != null) println("    ECRAN: " + driver.ecran().joinToString(","))
+                if (only != null) println("    BORNES: " + DEBUG_TAGS.joinToString(" | ") { "$it=${driver.bornes(it)}" })
+                if (only != null) println("    FENETRES: " + android.view.inspector.WindowInspector.getGlobalWindowViews().joinToString(" | ") { v ->
+                    val o = IntArray(2).also { v.getLocationOnScreen(it) }
+                    "${v.javaClass.simpleName} ${v.width}x${v.height}@${o[0]},${o[1]} shown=${v.isShown} att=${v.isAttachedToWindow}"
+                })
                 bad += "${etape.name}: ${feu ?: err?.message ?: "sans feu"}${if (tutoBack) " [tuto revenu]" else ""}"
             }
             seen++
@@ -203,10 +224,46 @@ class RemixParcoursVraieAppliTest {
         assertTrue("the notice still waits behind the screen", h.vm.notice.value == null)
     }
 
+    /**
+     * D5: « Découper la chanson » in the real app (under the studio's bars, not alone on a page): on a short phone its
+     * curve and « Couper ici » are on screen on arrival. With the top bar above it the cut had 372 dp of the 780, and
+     * its curve, its tools and its pieces shared a 22 dp slot.
+     */
+    @Test
+    fun theCutShowsItsCurveAndItsToolsOnAShortPhone() {
+        h.app.getSharedPreferences("tuto", 0).edit().clear().commit()
+        h.start()
+        val j = Journey(Telephone(driver))
+        j.tap("tab_Sons")
+        j.tap("sons_Remix")
+        j.await("remix_start")
+        j.tap(j.tagsMatching(Regex("use_.+")).first())
+        j.idle(500)
+        if (j.exists("import_go")) j.tap("import_go")
+        j.await("remix_project")
+        j.idle(1_000)
+        if (j.exists("notice_close")) j.tap("notice_close")
+        j.tap("remix_cut_thumb")
+        j.await("cut_screen")
+        j.tap("cut_auto")
+        j.tap("cut_auto_1")
+        j.await("cut_piece_0")
+        j.idle(500)
+        val density = compose.activity.resources.displayMetrics.density
+        val wave = driver.bornes("cut_wave")
+        val here = driver.bornes("cut_here")
+        assertTrue("the curve shows ${wave?.let { it.height / density }} dp of itself (cut: ${driver.bornes("cut_screen")})", wave != null && wave.height / density >= 100f)
+        assertTrue("« Couper ici » is cut by the list's edge: $here", here != null && here.height / density >= 40f)
+        // Leaving the cut gives the studio's bar back.
+        j.tap("cut_close")
+        j.await("top_mode")
+    }
+
     private companion object {
         val SETS = listOf("remix-parcours-a", "remix-parcours-b")
         const val SECONDS = 12
         val TOGGLES = setOf("thumb_play", "top_song", "live_play", "padlive_play", "remix_play", "board_play", "cut_loop")
         val STOPS = setOf("live_stop_all", "live_pads_full_stop")
+        val DEBUG_TAGS = listOf("cut_screen", "cut_here", "cut_remove", "cut_count", "cut_piece_0", "cut_piece_play_0", "cut_to_track", "remix_cut_thumb", "top_mode", "live_pad_chooser")
     }
 }

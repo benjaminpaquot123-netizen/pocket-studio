@@ -84,7 +84,7 @@ class RemixNoticeOverBarsTest {
         compose.runOnIdle { flow(h.vm, "_notice").value = tr("Ta chanson est enregistrée.") }
         compose.waitForIdle()
         assertTrue("no notice", compose.onAllNodesWithTag("notice", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        compose.onNodeWithTag("tab_Structure", useUnmergedTree = true).performClick()
+        compose.onNodeWithTag("tab_Sons", useUnmergedTree = true).performClick()  // the song opens on Structure
         compose.waitForIdle()
         assertNull("another tab, the notice stays", h.vm.notice.value)
     }

@@ -124,3 +124,4 @@
 - [ ] 2026-12-17 : BenStudio Test : un bouton « Préparer mes 2 chansons » mène au Remix ; après relance, les 30 scénarios savent que les 2 chansons sont prêtes (lot REMIX-IMPORT-INT).
 - [x] 2026-12-17 : envoyer la BenStudio Test v37.4 (Remix réparé : son au ▶, message « dépasse », Découper, tuto fermé, pads) dès qu'elle est prête, vers 18 h 30 (go donné d'avance). Tenu à 18 h 32 (eq/bentest-v374 a17d2a76, sha256 d674ad68…).
 - [x] 2026-12-17 : envoyer la BenStudio Test v37.5 (message du Remix qui ne gêne plus l'accueil ni les onglets) vers 19 h 30, sans attendre GitHub (go « 1A »). Tenu à 19 h 31 (eq/bentest-v375 175f9ae4, sha256 22135aec…).
+- [ ] 2026-12-17 : envoyer la BenStudio Test v37.6 (tuto du kick qui ne revient plus, Découper visible, robot qui dit pourquoi) dès les deux lots Remix entrés et le pré-vol vert (go en avance).

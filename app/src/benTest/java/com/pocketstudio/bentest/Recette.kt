@@ -12,8 +12,8 @@ import java.io.FileOutputStream
 object BenTestVersion {
     val NOM: String get() = AppInfo.versionName
     const val NUMERO = 37
-    /** A fix on top of [NUMERO] (v37.1: REMIX-IMPORT; v37.2: REMIX-PRET); the number itself, which cleans once per version, stays. */
-    const val CORRECTIF = 2
+    /** A fix on top of [NUMERO] (v37.1: REMIX-IMPORT; v37.2: REMIX-PRET; v37.3: REMIX-OUVRE); the number itself, which cleans once per version, stays. */
+    const val CORRECTIF = 3
     const val TITRE: String = "BenStudio Test v$NUMERO.$CORRECTIF"
 }
 

@@ -1,5 +1,5 @@
-BenStudio Test v37.2 : tes deux chansons, une fois pour toutes. Arthur : « J'vais vous dire : même si le pays était à feu et à sang, il serait hors de question que j'rate un truc pareil ! »
-- Nouveau bouton « Préparer mes 2 chansons » : il t'ouvre directement l'import du Remix.
-- Au retour, il affiche « 2 chansons prêtes ✓ », même après avoir fermé l'appli ; sinon il dit laquelle manque.
-- Les scénarios Remix ne te demandent plus d'importer : ils se lancent seuls avec tes chansons prêtes.
-- Pendant la séparation, ne balaie pas l'appli : si le téléphone la ferme quand même, la chanson ne disparaît plus sans un mot.
+BenStudio Test v37.3 : le Remix ouvre tes chansons tout seul. Karadoc : « Cette histoire de Graal, ça a assez traîné ! […] Préparez la fiesta, j'suis un héros ! »
+- Les scénarios Remix ouvrent eux-mêmes ta première chanson séparée : ils ne restent plus gris « il faut une chanson séparée ».
+- Les essais des pads et de « Mes bouts » suivent les écrans de ton téléphone.
+- « Tout tester » saute les Remix tant que tes 2 chansons ne sont pas prêtes, au lieu de les rater.
+- Installe-la par-dessus la v37.2 : tes chansons restent.

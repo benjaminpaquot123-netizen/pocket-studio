@@ -6698,6 +6698,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             if (loaded == null) {
                 if (wanted.setId == id) {
                     AppLog.add("Remix : pistes de « ${wanted.name} » introuvables ou illisibles")
+                    stemsLoadEnded(loaded = false)
                     _notice.value = tr("Les pistes de « %s » ne sont plus sur l'appareil (ou la mémoire manque). Sépare à nouveau le morceau.", wanted.name)
                 }
                 return@launch
@@ -6717,6 +6718,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             old?.close()  // the engine keeps its own reference until it lets go
             readOverview(loaded)
             AppLog.add("Remix : « ${wanted.name} » chargé (${loaded.frames / OfflineExport.SAMPLE_RATE} s)")
+            stemsLoadEnded(loaded = true)
         }
     }
 
@@ -10397,7 +10399,32 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_transport.value.playing) {
             toggleTransport(songStep = aloneSongStep())
             if (followOffForNewPart && !_transport.value.playing) { followOffForNewPart = false; _followSong.value = true }
+        } else if (playWhenStemsReady) {
+            // ▶ again while it waits for the song: the wait is called off.
+            playWhenStemsReady = false
+            _notice.value = null
+        } else if (remixStillLoading()) {
+            // Remix v37.4, n° 1: the engine starts the stems only on a ▶ that finds them in it; a ▶ during the load
+            // played silence for good. It waits for the song, says so, and starts by itself once it is ready.
+            playWhenStemsReady = true
+            AppLog.add("Remix : ▶ attend la fin du chargement")
+            _notice.value = tr("Chargement des pistes…")
         } else startPlaying(null)
+    }
+
+    /** ▶ pressed while the remix's song was still loading: the playback starts once it is in the engine. */
+    private var playWhenStemsReady = false
+
+    /** The project's remix song is still being read into the engine (its ▶ would play it never). */
+    private fun remixStillLoading(): Boolean =
+        NativeEngine.isAvailable && project.value.remix.setId != null && stemsId != project.value.remix.setId && stemsJob?.isActive == true
+
+    /** The song's load ended ([loaded]: in the engine): a ▶ waiting for it starts now. */
+    private fun stemsLoadEnded(loaded: Boolean) {
+        if (!playWhenStemsReady) return
+        playWhenStemsReady = false
+        if (_notice.value == tr("Chargement des pistes…")) _notice.value = null
+        if (loaded && !_transport.value.playing) startPlaying(null)
     }
 
     /** ▶ from where it starts: the song from its part ([playFromNow]), else the scene on its own; [countInBars] null: the switch. */

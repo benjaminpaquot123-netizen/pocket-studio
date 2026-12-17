@@ -1531,7 +1531,9 @@ private fun LivePadCell(
     val lit = com.pocketstudio.ui.rememberMovingFade(if (playing && hasContent) 1f else 0f, 220, 220)
     val color = c.color
     val clock = look.clock
-    val showDot = !hasContent && !pending && mark == CellMark.None && !hint
+    // PAD-HARMONIE-V38, PAD-VIDE: an empty pad queued with its row never looks « en attente » (nothing will start).
+    val waits = pending && hasContent
+    val showDot = !hasContent && !waits && mark == CellMark.None && !hint
     val light = com.pocketstudio.ui.rememberPadLight()
     Box(
         Modifier.size(width, height)
@@ -1550,7 +1552,7 @@ private fun LivePadCell(
                 val line = 1.dp.toPx()
                 onDrawBehind {
                     val on = lit.value
-                    if (pending && on < 0.01f) {
+                    if (waits && on < 0.01f) {
                         drawRect(GridLook.queued(color))
                     } else if (hasContent) {
                         if (on < 0.99f) {
@@ -1574,7 +1576,7 @@ private fun LivePadCell(
                 when {
                     mark == CellMark.Rec -> m.border(3.dp, Neon.Red, shape)
                     mark == CellMark.Here -> m.border(2.dp, Neon.Amber, shape)
-                    pending -> m.border(1.5.dp, color.copy(alpha = 0.6f), shape)
+                    waits -> m.border(1.5.dp, color.copy(alpha = 0.6f), shape)
                     hint -> m.border(1.dp, Color(0xFF3A3F46), shape)
                     else -> m
                 }
@@ -1614,7 +1616,7 @@ private fun LivePadCell(
                     Text(tr("ici"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color.Black, maxLines = 1, softWrap = false)
                 }
             }
-        } else if (pending) {
+        } else if (waits) {
             Text("→", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = color)
         } else if (busy) {
             Text("…", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = GridLook.Ink)

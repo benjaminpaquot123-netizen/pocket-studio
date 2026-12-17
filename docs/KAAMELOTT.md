@@ -5,6 +5,8 @@ Règle d'usage :
 2. Ne jamais réutiliser une réplique dans la même conversation.
 3. Toujours citer le bon personnage, tel qu'écrit ici (exemple : « C'est pas faux » est de Perceval).
 
+Répliques des Visiteurs : docs/VISITEURS.md (mêmes règles).
+
 Toutes les répliques viennent de Wikiquote (série ou film « Premier Volet ») ; le texte est celui de la source, « […] » marque une coupe. Les répliques injurieuses, sexistes ou homophobes ont été écartées.
 
 ## Incontournables

@@ -32,7 +32,10 @@ class RemixRecipesV36Test {
             val o = ops(r)
             val wait = o.indexOfFirst { it.startsWith("pasvu=launch_page") }
             assertTrue("no wait for the launch page: $r", wait in 0 until o.indexOf("tap=tab_Sons").coerceAtLeast(0))
-            assertTrue("the Remix is not waited for: $r", o.getOrNull(o.indexOf("tap=sons_Remix") + 1)?.startsWith("vu=remix_start@") == true)
+            // REMIX-BANC-V374 D2: « le robot ferme le message et la découpe avant d'attendre remix_start » (replaces V36's
+            // vu=remix_start right after tap=sons_Remix): only « tapsi= » steps may sit in between.
+            val after = o.drop(o.indexOf("tap=sons_Remix") + 1).dropWhile { it.startsWith("tapsi=") }
+            assertTrue("the Remix is not waited for: $r", after.firstOrNull()?.startsWith("vu=remix_start@") == true)
         }
     }
 

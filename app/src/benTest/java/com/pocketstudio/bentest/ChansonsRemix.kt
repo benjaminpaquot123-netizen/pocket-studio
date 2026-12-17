@@ -28,7 +28,8 @@ object ChansonsRemix {
     }
 
     /** The Remix button's guard for the whole list (« tous »): its Remix steps only with both songs. */
-    fun garde(etapes: List<Etape>, noms: List<String>): List<Etape> = etapes
+    fun garde(etapes: List<Etape>, noms: List<String>): List<Etape> =
+        if (pretes(noms)) etapes else ScenariosRemix.LISTE.map { it.id }.toSet().let { remix -> etapes.filter { it.name !in remix } }
 
     /** The separated songs on the phone (sets still splitting or half-written are not listed). */
     fun noms(context: Context): List<String> = StemStore.list(context).map { it.name }

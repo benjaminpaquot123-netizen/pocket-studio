@@ -114,11 +114,15 @@ class PreparerChansonsTest {
         assertTrue(premier.maxMs.toString(), premier.maxMs <= 5 * 60_000L)
     }
 
-    private class Ecran(val tags: MutableSet<String>, val touches: MutableList<String> = mutableListOf()) : JourneyDriver, Sonde {
+    private class Ecran(
+        val tags: MutableSet<String>,
+        val touches: MutableList<String> = mutableListOf(),
+        val auToucher: (String, MutableSet<String>) -> Unit = { _, _ -> },
+    ) : JourneyDriver, Sonde {
         override fun count(tag: String, merged: Boolean) = if (tag in tags) 1 else 0
         override fun bounds(tag: String) = Rect(0f, 0f, 10f, 10f)
         override fun scrollTo(tag: String) = Unit
-        override fun click(tag: String) { touches += tag }
+        override fun click(tag: String) { touches += tag; auToucher(tag, tags) }
         override fun idle(ms: Long) = Thread.sleep(minOf(ms, 5))
         override fun tags(pattern: Regex) = tags.filter { pattern.matches(it) }
         override fun lire() = Sonde.Lecture(xruns = 0, cpu = 0.3f, peak = 0f, nonFinite = false, running = true, playing = false, buffer = 192, rate = 48_000)
@@ -139,5 +143,26 @@ class PreparerChansonsTest {
         val plein = Ecran(mutableSetOf("stems_a", "use_a", "remix_project"))
         joueur(plein).jouerRecette("remix_z", "tapexpsans=use_.+~remix_project")
         assertEquals(emptyList<String>(), plein.touches)
+    }
+
+    /**
+     * (3) Fresh review (REMIX-PRET): « Jouer avec mon morceau » opens the song_import sheet, and the song only reaches
+     * the project on « import_go ». The first step's own ops, from the touch to « vu=remix_project », go through it.
+     */
+    @Test
+    fun theFirstStepConfirmsTheImportSheet() {
+        val ops = ScenariosRemix.LISTE.first().geste.orEmpty().split(';')
+        val debut = ops.indexOfFirst { it.startsWith("tapexpsans=") }
+        val fin = ops.indexOfFirst { it.startsWith("vu=remix_project") }
+        assertTrue(ops.toString(), debut >= 0 && fin > debut)
+        val e = Ecran(mutableSetOf("stems_a", "stems_b", "use_a", "use_b")) { tag, tags ->
+            when (tag) {
+                "use_a" -> tags += listOf("song_import", "import_go", "import_cancel")
+                "import_go" -> { tags -= setOf("song_import", "import_go", "import_cancel"); tags += "remix_project" }
+            }
+        }
+        val r = joueur(e).jouerRecette("remix_z", ops.subList(debut, fin + 1).joinToString(";"))
+        assertEquals(listOf("use_a", "import_go"), e.touches)
+        assertTrue(r.toString(), "remix_project" in e.tags)
     }
 }

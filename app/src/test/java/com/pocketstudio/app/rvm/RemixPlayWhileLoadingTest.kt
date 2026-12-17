@@ -122,4 +122,26 @@ class RemixPlayWhileLoadingTest {
         assertTrue("▶ starts the transport once the song is in the engine (else it plays silence): $ev", ev.lastIndexOf("play") > stems)
         assertTrue("it plays at the end: $ev", vm.transport.value.playing)
     }
+
+    /** Review of the lot (moyen): ▶ during the load, then « Accueil » (it stops all): the song never starts by itself. */
+    @Test
+    fun aWaitingPlayIsCalledOffByStop() {
+        val id = "v374-stop-${System.nanoTime()}"
+        store.save(id, Project(tempoBpm = 120.0, drums = DrumPattern(steps = 16).toggle(0, 0)).sanitized().copy(name = id))
+        com.pocketstudio.app.projects.CurrentProject.set(app, id)
+        NativeEngine.sink = sink
+        val vm = RhythmViewModel(app).also { this.vm = it }
+        waitUntil("the project never opened") { vm.project.value.name == id }
+        vm.useSong(stemSet())
+        waitUntil("the load never started") { vm.remixLoading.value }
+        vm.togglePlay()
+        repeat(5) { idle() }
+        vm.stop()
+        repeat(5) { idle() }
+        assertTrue("« chargement » goes with the wait: ${vm.notice.value}", vm.notice.value?.contains("harge") != true)
+        sink.release.countDown()
+        waitUntil("the stems never loaded") { !vm.remixLoading.value && "stems" in sink.events }
+        repeat(10) { idle() }
+        assertTrue("the song started by itself after a stop: ${sink.events.toList()}", !vm.transport.value.playing && "play" !in sink.events)
+    }
 }

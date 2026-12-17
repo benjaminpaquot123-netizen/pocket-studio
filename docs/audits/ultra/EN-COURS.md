@@ -747,3 +747,4 @@
 - 2026-12-16 04 h 3x : paquet 26 entré (868163725, CI 1177). BenStudio Test v35 envoyée (868163725). Archivés et coûts : ATELIER-FABLE-1215 52,55 $, REMIX-RETOUCHES-1215 18,63 $, REMIX-B1B3 8,10 $, AUDIT-REMIX/CODE-REMIX-1215 146,88 $, MENU-TEST-1215 11,54 $, PORTAIL-P3 29,53 $. Ouverts : MOTEUR-AFFICHE, ROBOT-ORACLES-2.
 
 - 2026-12-17 13:58 : REMIX-PLANTAGE fini 07922470 (eq/remix-plantage) : cause = fermetures MIUI (balayage), réparé l'import perdu pendant le téléchargement du modèle. À ouvrir plus tard (lot BENTEST-SUITE) : raisonSortie brute, applog-previous.txt dans Recette, réaligner pads_carte/pads_plein_ecran/mes_bouts sur live_pads/live_pads_fullscreen.
+- 2026-12-17 14:15 : BenStudio Test v37.2 (eq/paquet-40 1e8ba2ffa, sha256 fe63171b…) envoyée à Benjamin pour préparer ses 2 chansons. Compilée avant le complément (4)(5) (préfixe CHANSON qui ouvre la chanson, tags Pads) : REMIX-IMPORT-INT fait (4)(5) et compile une v37.3. Paquet 40 n'entre qu'après.

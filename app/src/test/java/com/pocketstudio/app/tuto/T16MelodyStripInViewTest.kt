@@ -76,6 +76,13 @@ class T16MelodyStripInViewTest {
         })
         settle(2000)
         if (has("tuto_need")) { compose.onNodeWithTag("tuto_need").performClick(); settle(2000) }
+        // The seat on the mixer, where the step sends them (the Mode simple's « Mix », else the desk).
+        if (!doIt) {
+            val tab = if (simple) "tab_simple_Mix" else "tab_Mix"
+            assertTrue("$tab shown", has(tab))
+            compose.onNodeWithTag(tab).performClick()
+            settle(1500)
+        }
         // « Acordes » lowered first, as the seat did: « Lo hago yo » now aims at « Melodía ».
         val p = h.vm.project.value
         val pad = TutoChecks.stripOf(p, "pad")!!

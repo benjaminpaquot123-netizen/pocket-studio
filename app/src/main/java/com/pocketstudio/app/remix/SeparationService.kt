@@ -103,6 +103,16 @@ class SeparationService : Service() {
                     .apply { acquire(4 * 60 * 60 * 1000L) }
                 scope.launch {
                     val end = try {
+                        // REMIX-PLANTAGE: marked before the model download too, so a song whose 174 MB
+                        // model was still coming when Android closed the app is said on the next start.
+                        if (intent.action == ACTION_SEPARATE && uri != null) {
+                            // Busy first: a Remix page opening now must not take the marker for a dead job.
+                            SeparationJob.set(
+                                if (SeparationModel.isInstalled(this@SeparationService)) SeparationState.Decoding(name)
+                                else SeparationState.DownloadingModel(0f, name),
+                            )
+                            SeparationJob.markRunning(this@SeparationService, name, uri.toString())
+                        }
                         // Lot F52, DIALOG-57: the model's progress names the song waiting for it.
                         ensureModel(if (intent.action == ACTION_SEPARATE && uri != null) name else null)
                         if (intent.action == ACTION_SEPARATE && uri != null) separate(uri, name) else SeparationState.Idle

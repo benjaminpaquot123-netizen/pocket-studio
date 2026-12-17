@@ -82,4 +82,7 @@ object ScenariosRemix {
     )
 
     val LISTE: List<Scenario> = REFONTE + ScenariosRemixMp3.LISTE
+
+    /** How long the « Remix » button's run lasts: its scenarios' own times, rounded to the minute. */
+    val MINUTES: Int = (LISTE.sumOf { it.estimeS } + 30) / 60
 }

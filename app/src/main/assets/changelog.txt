@@ -2,4 +2,4 @@ BenStudio Test v37 : le remix avec de vraies chansons, les tutos réparés. Kara
 - Remix : nouveaux scénarios avec deux MP3, en mode simple et en mode pro.
 - Tutos réparés : le piano roll, le kit, les tutos 8 et 9.
 - Pads du Live plus fiables.
-- Le bouton « Remix » du menu test dit enfin la bonne chose.
+- Menu test : en haut, seulement les tests jamais faits ou à recontrôler ; le « Remix » annonce sa vraie durée.

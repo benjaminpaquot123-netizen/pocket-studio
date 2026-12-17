@@ -44,6 +44,23 @@ object Retest {
     fun controlerPuisDecouvrir(ids: List<String>, feux: Map<String, Feu?>): Set<String> =
         (aControler(ids, feux) + jamaisJoues(ids, feux) + listOf(DERNIERE).filter { it in ids }).toSet()
 
+    /** Lot BOUTONS-V37: a fix check (v15, v16, v19) or a recette control the robot plays ([RecetteRobot.PREFIXE_ID]). */
+    fun estControle(id: String): Boolean = id in CONTROLES || id.startsWith(RecetteRobot.PREFIXE_ID)
+
+    /**
+     * « Jamais testés » (lot BOUTONS-V37, Benjamin 2026-12-17: « uniquement les tests jamais effectués »): the steps of
+     * [ids] never played on this phone ([feux] null), the checks and the opening apart.
+     */
+    fun jamaisTestes(ids: List<String>, feux: Map<String, Feu?>): Set<String> =
+        ids.filter { it !in PREALABLES && !estControle(it) && feux[it] == null }.toSet()
+
+    /**
+     * « À recontrôler » (lot BOUTONS-V37): the checks of fixes and of the recette not seen green yet, and the steps
+     * red or not conclusive last time. Orange (passed with a remark) and green are in neither button.
+     */
+    fun aRecontroler(ids: List<String>, feux: Map<String, Feu?>): Set<String> =
+        ids.filter { it !in PREALABLES && ((estControle(it) && feux[it] != Feu.VERT) || feux[it] == Feu.ROUGE || feux[it] == Feu.GRIS) }.toSet()
+
     /** The home's counter: « À contrôler : n vérifiés, m à revoir · Jamais joués : k ». */
     fun texteControler(ids: List<String>, feux: Map<String, Feu?>): String {
         val revoir = aControler(ids, feux).size

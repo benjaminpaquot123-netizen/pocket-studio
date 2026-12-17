@@ -120,6 +120,7 @@ KNOWN_SKIPS = {
     "com.pocketstudio.app.human.BenchNetworkEndTest": 1,
     "com.pocketstudio.app.human.BenchPadLiveStopTest": 1,
     "com.pocketstudio.app.human.BenchPlaceAndPadLiveTest": 1,
+    "com.pocketstudio.app.human.BenchExportRunAtRestTest": 1,  # 2026-12-17 lot PETITS-V37: seat (drive) skips outside a seat run
     "com.pocketstudio.app.human.BenchPlayThenTabsTest": 1,
     "com.pocketstudio.app.human.BenchRecetteTest": 1,
     "com.pocketstudio.app.human.BenchRemixLiveMuteTest": 1,

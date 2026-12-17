@@ -63,7 +63,9 @@ class MenuUniqueTest {
         compose.onNodeWithTag("bentest_titre").assertTextContains(BenTestVersion.TITRE)
         compose.onNodeWithTag("bentest_recette").assertExists()
         Recette.parties().indices.forEach { compose.onNodeWithTag("bentest_recette_partie_${it + 1}").assertExists() }
-        // Lot MENU-TEST-1215 (M1): no fold any more (it replaces the touch on bentest_autres that unfolded it).
+        // Lot BOUTONS-V37 folds « Autres tests » again (it replaces MENU-TEST-1215's M1, no fold): unfolded, still one menu.
+        unSeulMenu()
+        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
         unSeulMenu()
     }
 

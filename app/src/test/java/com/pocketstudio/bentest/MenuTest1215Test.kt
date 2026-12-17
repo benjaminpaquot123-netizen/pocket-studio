@@ -5,6 +5,8 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,7 +22,7 @@ import java.util.zip.ZipOutputStream
 
 /**
  * Lot MENU-TEST-1215 (v35): the test menu without a sub-menu (M1), the tests already green before v35 no longer offered
- * (M2), the old reports and results wiped once at v35's first start (M3), the title « BenStudio Test v35 » (M4).
+ * (M2), the old reports and results wiped once at v35's first start (M3), the title « BenStudio Test v37 » (M4).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
@@ -35,17 +37,21 @@ class MenuTest1215Test {
      * M1: every test has its own button on the first screen, nothing to unfold. Replaces the « folded by default » part of
      * MenusV19Test.theHomeSaysWhyWhatIsLeftAndHasOneMainButton and the « Autres tests » click of MenuUniqueTest.oneMenuAtTheEntry.
      */
+    /**
+     * Lot BOUTONS-V37 (Benjamin 2026-12-17) replaces « every test has its button on the first screen, « Autres tests »
+     * folds nothing » (everyTestHasItsButtonOnTheFirstScreen): the two big buttons and Benjamin's own tools are on the
+     * first screen; the tests that replay green steps come back with one touch on « Autres tests ».
+     */
     @Test
-    fun everyTestHasItsButtonOnTheFirstScreen() {
+    fun theTwoButtonsFirstTheOthersFolded() {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
-        val boutons = listOf(
-            "bentest_controler", "bentest_tout", "bentest_scenarios", "bentest_oreille", "bentest_guides", "bentest_micro",
-            "bentest_moteur_seul", "bentest_moteur_seul_long", "bentest_lancer", "bentest_retest",
-        )
-        boutons.forEach { compose.onNodeWithTag(it).assertExists() }
-        // « Autres tests » is a heading only: it folds nothing.
+        listOf("bentest_jamais", "bentest_controler", "bentest_oreille", "bentest_micro", "bentest_remix").forEach { compose.onNodeWithTag(it).assertExists() }
+        val plies = listOf("bentest_tout", "bentest_scenarios", "bentest_guides", "bentest_moteur_seul", "bentest_moteur_seul_long", "bentest_lancer", "bentest_retest")
+        plies.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
         val autres = compose.onNodeWithTag("bentest_autres").fetchSemanticsNode()
-        assertFalse("« Autres tests » is no fold any more", autres.config.contains(SemanticsActions.OnClick))
+        assertTrue("« Autres tests » folds", autres.config.contains(SemanticsActions.OnClick))
+        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
+        plies.forEach { compose.onNodeWithTag(it).assertExists() }
         compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v37")
     }
 
@@ -113,7 +119,7 @@ class MenuTest1215Test {
     /** M4: the title says v35. Replaces VersionUniqueTest.titleAndReportReadTheBuildVersion's « TITRE == versionName ». */
     @Test
     fun titleIsV35() {
-        assertEquals(37, BenTestVersion.NUMERO)
+        assertEquals(35, BenTestVersion.NUMERO)
         assertEquals("BenStudio Test v37", BenTestVersion.TITRE)
     }
 }

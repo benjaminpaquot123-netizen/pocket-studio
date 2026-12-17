@@ -755,3 +755,4 @@
 - 2026-12-17 16:45 : REMIX-APPLI-V374 fini acd28a0c (4 défauts + 2 trouvailles de relecture), entré par cherry-pick (7fff0f0fb), garde rc 0 ; coût 10,08 $ ; discussion gardée ouverte jusqu'à la CI verte (un rouge lui reviendrait). Reste REMIX-BANC-V374, puis pré-vol et compilation v37.4.
 - 2026-12-17 17:20 : CI 1222 (0e2b7e36c) verte à la relance (Emulator smoke instable, ligne dans INSTABLES) ; lot banc « addObserver hors fil principal » en file, après la v37.4.
 - 2026-12-17 17:15 : REMIX-BANC-V374 bloqué (421ab686) sur RemixRecipesV36Test hors liste ; fiche réécrite : + RemixRecipesV36Test.kt (tapsi= tolérés avant remix_start) et ScenariosRemixMp3.kt (sortie du tuto). Refus : 1.
+- 2026-12-17 17:45 : REMIX-BANC-V374 fini 64631616, entré par cherry-pick (3ed38cfa8), garde rc 0. Compilation v37.4 confiée à REMIX-BANC (pré-vol sur la tête de l'intégration, puis BenStudio Test).

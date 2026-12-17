@@ -399,7 +399,9 @@ fun RemixScreen(
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         // REMIX-R, CMA-17 (pt-BR phone at 200 %): under the app's bars the page is short; a fixed thumb row then left
         // the songs a window of a few lines. On a short page its buttons scroll with the page, at its end.
-        val short = maxHeight < SHORT_PAGE * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        // v37.6, D2: not the song's « Découper la chanson »: one button, the page's next gesture, stays under the thumb
+        // (at the end of a short page it was out of sight and out of reach without scrolling).
+        val short = thumbCut == null && maxHeight < SHORT_PAGE * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
         Column(Modifier.fillMaxSize()) {
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
                 RemixPanes(
@@ -423,7 +425,10 @@ private class ThumbSong(val id: String, val waiting: Boolean, val cut: () -> Uni
 private class ThumbBuild(val id: String, val build: () -> Unit)
 
 /** Whether the thumb row is shown: nothing under way and no memory problem. */
-private fun remixThumbIdle(ui: RemixUi) = ui.memoryProblem == null && ui.state !is SeparationState.DownloadingModel &&
+private fun remixThumbIdle(ui: RemixUi) = ui.memoryProblem == null && remixNothingUnderWay(ui)
+
+/** No download and no separation under way. */
+private fun remixNothingUnderWay(ui: RemixUi) = ui.state !is SeparationState.DownloadingModel &&
     ui.state !is SeparationState.Decoding && ui.state !is SeparationState.Separating && ui.state !is SeparationState.Analysing
 
 /**
@@ -451,7 +456,9 @@ private fun remixThumbBuild(ui: RemixUi): StemSet? {
 /** The model's download, « Choisir une chanson » or (a song in the project) « Découper la chanson », at the bottom, while nothing is under way. */
 @Composable
 private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, cut: (() -> Unit)? = null, song: ThumbSong? = null, build: ThumbBuild? = null) {
-    if (!remixThumbIdle(ui)) return
+    // v37.6, D2: a song already separated is cut whatever memory is left (the memory's word is about separating one):
+    // on a phone short of memory the row was gone, and « Découper la chanson » with it.
+    if (!remixThumbIdle(ui) && !(cut != null && remixNothingUnderWay(ui))) return
     androidx.compose.foundation.layout.Box(
         Modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 12.dp, vertical = 8.dp).testTag("remix_thumb"),
     ) {

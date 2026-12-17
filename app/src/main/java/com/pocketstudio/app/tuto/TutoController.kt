@@ -339,6 +339,9 @@ class TutoController(
         _ui.value = u.copy(progress = p)
     }
 
+    /** The studio that showed this course is gone. */
+    fun close() {}
+
     /** « Quitter le tuto »: it folds away, kept to resume. */
     fun quit() {
         stopListening()

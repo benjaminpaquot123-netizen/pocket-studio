@@ -2090,3 +2090,4 @@
 - 2026-12-17 : REMIX-APPLI-V374 a coûté 10,08 $ (> 2 $) : lot de 4 défauts appli avec captures ; la taille des lots reste à 4 défauts (urgence v37.4). Retour arrière : sans objet.
 - 2026-12-17 : un seul lot Fable reprend tout le Remix (appli + robot) au lieu de deux lots Opus. Raison : 4 échecs de suite sur le téléphone, accord de Benjamin pour Fable, un fichier = un lot. Retour arrière : rouvrir deux lots Opus.
 - 2026-12-17 : réglage de Fable (accord de Benjamin, « C'est okay ! ») : le lot REMIX-FABLE-V376 finit tel quel ; les prochains lots Fable partent en effort « medium », Fable à fond seulement pour les pièges vicieux (cause pas claire après une vraie recherche). Raison : coût. Retour arrière : effort par défaut.
+- 2026-12-17 : lot CITATIONS-VISITEURS (docs seuls, Opus) a coûté 5,71 $ pour 60 répliques : trop cher pour du texte. Prochain lot de ce genre : un sous-agent web court ou un lot plus petit. Retour arrière : aucun.

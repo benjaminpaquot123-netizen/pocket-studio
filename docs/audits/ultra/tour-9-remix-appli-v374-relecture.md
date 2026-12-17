@@ -38,3 +38,12 @@ Rien. Second passage de `scripts/bench/garde-transverse.sh` : VERT (14 classes, 
 Captures relues en entier (`remix_song_sons`, `remix_matter`, `remix_stem_edits`, …) : la carte se pose au-dessus de
 la barre du pouce, ▶ et les onglets restent visibles ; découpe en 480×420 couchée couverte par `CutScreenReadableTest`.
 Pas d'APK compilée (hors fiche).
+
+## Lot de correction (CI 1224, run 50104469868, sur 72dad2706)
+
+| Rouge | Cause | Correction | Preuve |
+|---|---|---|---|
+| Unit shard 1/9 : `RemixSongEverywhereTest:112` | la carte du message (désormais dans la fenêtre de l'appli, en bas) restait après un changement d'onglet et prenait le toucher sur la frise | un onglet touché à la main renvoie le message (`AppRoot.kt`, barre des onglets) ; un message dit avec un saut d'onglet (import Remix) reste | `RemixNoticeOverBarsTest#anotherTabTakesTheNoticeAway` rouge puis vert ; `RemixSongEverywhereTest` 2/0 |
+| Emulator smoke : `JourneyTest` « nothing tagged starter_wizard » | la même carte se posait sur « Que veux-tu faire ? » (dessiné dans la même fenêtre) et prenait le toucher sur « Nouveau morceau » | la carte attend tant que le studio est couvert (accueil, Mes projets) | `RemixNoticeOverBarsTest#theNoticeLeavesTheHomeScreenFree` rouge puis vert ; `JourneyPathsTest` 11/0 |
+
+Commits : c6d69993b (rouge), 0340eac0f (vert). Le smoke sur émulateur ne se rejoue pas ici : sa cause est reproduite par le test Robolectric ci-dessus.

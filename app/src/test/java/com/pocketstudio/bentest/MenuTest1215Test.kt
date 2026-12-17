@@ -119,7 +119,7 @@ class MenuTest1215Test {
     /** M4: the title says v35. Replaces VersionUniqueTest.titleAndReportReadTheBuildVersion's « TITRE == versionName ». */
     @Test
     fun titleIsV35() {
-        assertEquals(35, BenTestVersion.NUMERO)
+        assertEquals(37, BenTestVersion.NUMERO)
         assertEquals("BenStudio Test v37", BenTestVersion.TITRE)
     }
 }

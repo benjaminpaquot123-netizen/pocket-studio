@@ -8,8 +8,8 @@ import com.pocketstudio.bentest.Scenarios.Scenario
  * song, cut, the shelf of cuts, « Au temps », the loop, the chips (« ↓ N autres »), the song's board, the live pads
  * (card and full screen), undo, the back key, then save and reopen the project. Each says its gestures in simple
  * French (label) and what to see or hear (oracle); what the robot can judge alone it judges, played by
- * [ScenariosTour10.jouerRecette] like [ScenariosV19]. They need a song already separated in the Remix: without one, a
- * missing screen is a grey light, never a red one. The pieces' colours are judged by eye (their menu has no word).
+ * [ScenariosTour10.jouerRecette] like [ScenariosV19]. They need a song already separated in the Remix, which the run's
+ * first step, [IMPORTER], has the person bring (once); without one, a missing screen is a grey light, never a red one. The pieces' colours are judged by eye (their menu has no word).
  */
 object ScenariosRemix {
     const val PREFIXE = "remix|"
@@ -81,7 +81,30 @@ object ScenariosRemix {
             "$CHANSON;vu=remix_project@8000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;vu=remix_cut_thumb;egalprojet"),
     )
 
-    val LISTE: List<Scenario> = REFONTE + ScenariosRemixMp3.LISTE
+    /** How long the first step waits for the person to bring and split the two examples (the phone's picker, out of reach). */
+    private const val IMPORT_MS = 40 * 60_000L
+
+    /**
+     * REMIX-IMPORT (Benjamin, 2026-12-17): the run's first step. The person brings the two example MP3s through the
+     * app's own Remix screen and lets them split (several separated songs stay in « Mes chansons »), then puts the first
+     * one in the song; the robot waits as long as that takes, then checks it plays. Every later step uses that song and
+     * never asks to import again. Its time counts as a usual 5 minutes in the button's length, its limit is the wait's.
+     */
+    val IMPORTER: Scenario = Scenario(
+        "remix_importer",
+        Scenarios.phrase(
+            "Apporte d'abord tes sons : le robot ouvre Remix ; touche « Choisir une chanson », prends remix-exemple-1.mp3 et " +
+                "laisse séparer (accepte le téléchargement du séparateur s'il le demande) ; pareil avec remix-exemple-2.mp3 ; " +
+                "puis dans « Mes chansons », sous remix-exemple-1, « Jouer avec mon morceau ». Prends ton temps, le robot " +
+                "attend ; ensuite tout le reste se joue tout seul, sans jamais réimporter",
+        ),
+        Scenarios.NIVEAU_MESURE, IMPORT_MS + 5 * 60_000L, 300,
+        "« Mes chansons » montre les deux chansons séparées ; le titre dit « Chanson : remix-exemple-1 » ; ▶ joue la chanson sans silence ni saturation.",
+        PREFIXE + "$REMIX;vu=remix_song_title@$IMPORT_MS;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
+        "REMIX-IMPORT",
+    )
+
+    val LISTE: List<Scenario> = listOf(IMPORTER) + REFONTE + ScenariosRemixMp3.LISTE
 
     /** How long the « Remix » button's run lasts: its scenarios' own times, rounded to the minute. */
     val MINUTES: Int = (LISTE.sumOf { it.estimeS } + 30) / 60

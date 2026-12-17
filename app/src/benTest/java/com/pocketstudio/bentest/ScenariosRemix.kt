@@ -15,8 +15,19 @@ object ScenariosRemix {
     const val PREFIXE = "remix|"
     const val PAQUET = "remix"
 
+    /**
+     * Lot REMIX-BANC-V374 (D1): the studio once the launch page has gone, with a tutorial left open by an earlier run
+     * (its panel covered the lower half of every Remix screen) quit first: « Chapitres », then « Quitter le tuto ».
+     */
+    private const val STUDIO = "studio;pasvu=launch_page@5000;tapsi=tuto_chapters;tapsi=tuto_quit"
+
+    /** The bench's own setup touches, not a scenario's gestures (ScenariosRemixTest counts 3 to 8 of those). */
+    val MISE_EN_PLACE = setOf("tapsi=tuto_chapters", "tapsi=tuto_quit", "tapsi=notice_close", "tapsi=cut_close", "tapsi=import_go")
+
     /** Lot REMIX-BANC-V36: the Remix once the launch page has gone (v36 acted under it), its page drawn. */
-    private const val REMIX = "studio;pasvu=launch_page@5000;tap=tab_Sons;tap=sons_Remix;vu=remix_start@8000"
+    // REMIX-BANC-V374 (D2): the notice « La chanson dépasse… » and a cut screen left open by the step before hid the
+    // Remix's home (« remix_start n'apparaît pas »): both closed when there.
+    private const val REMIX = "$STUDIO;tap=tab_Sons;tap=sons_Remix;tapsi=notice_close;tapsi=cut_close;vu=remix_start@8000"
 
     /** The same with the first separated song put in the project (the bench reset brings the Remix back to its home), grey (not red) without one. */
     private const val CHANSON = "$REMIX;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$@8000~il faut une chanson séparée en Remix"
@@ -61,12 +72,14 @@ object ScenariosRemix {
         scen("un_bout_pad", "Découper en « Un bout », « Sur un pad », puis ✕",
             "Le bout part sur un pad live (un message le dit) ; ✕ ramène au Remix.", 30,
             "$DECOUPE;tap=cut_auto;tap=cut_auto_0;tap=cut_to_pads;tapsi=cut_pads_again_yes;vu=cut_message@8000;tap=cut_close"),
-        scen("pads_carte", "Live, l'onglet Pads, touche le premier pad, puis « Tout couper »",
-            "Le bout envoyé sur le pad sonne, de sa couleur, en mesure ; « Tout couper » l'arrête.", 30,
-            "studio;pasvu=launch_page@5000;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_0;sonne;tap=live_pads_full_stop;arret"),
-        scen("pads_plein_ecran", "Live, l'onglet Pads, touche le premier pad, puis ferme",
-            "Les pads prennent tout l'écran, gros et lisibles ; le premier joue ton bout ; fermer ramène au Live sans couper l'appli.", 30,
-            "studio;pasvu=launch_page@5000;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_0;sonne;tap=live_pads_full_close;pasvu=live_pads_full;vu=live_screen"),
+        // REMIX-BANC-V374 (D4): the « Clap » pad (one shot, sounds at once, the song stopped), not the first one, a loop
+        // that waits for the transport (crest 0.0): heard by the probe without the transport (« crete »).
+        scen("pads_carte", "Live, l'onglet Pads, touche le pad « Clap », puis « Tout couper »",
+            "Le Clap sonne tout de suite, même morceau arrêté ; « Tout couper » arrête tout.", 30,
+            "$STUDIO;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_1;crete;tap=live_pads_full_stop;arret"),
+        scen("pads_plein_ecran", "Live, l'onglet Pads, touche le pad « Clap », puis ferme",
+            "Les pads prennent tout l'écran, gros et lisibles ; le Clap sonne tout de suite ; fermer ramène au Live sans couper l'appli.", 30,
+            "$STUDIO;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_1;crete;tap=live_pads_full_close;pasvu=live_pads_full;vu=live_screen"),
         scen("annuler_morceau", "Découper en « Un bout », « Dans le morceau », ✕, puis Annuler en haut",
             "Le bout part dans le morceau (une piste audio en plus) ; Annuler en haut l'enlève : le morceau redevient comme avant.", 35,
             "$DECOUPE;tap=cut_auto;tap=cut_auto_0;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;unde=top_undo,thumb_undo;egalprojet"),
@@ -75,7 +88,7 @@ object ScenariosRemix {
             "$PHRASES;memo=cut_count;retour;vu=remix_project@5000;tap=remix_cut_thumb;vu=cut_screen@10000;egal=cut_count"),
         scen("mes_bouts", "Structure, « Mes bouts », la puce « Batterie », puis ✕",
             "« Mes bouts » ouvre l'atelier sur la moitié de l'écran ; « Batterie » ne garde que les bouts de batterie ; ✕ le referme.", 25,
-            "studio;pasvu=launch_page@5000;tap=tab_Structure;vu=my_pieces@8000;tap=my_pieces;vu=my_pieces_sheet@5000;tapsi=workshop_filter_drums;tap=workshop_back;pasvu=my_pieces_sheet"),
+            "$STUDIO;tap=tab_Structure;vu=my_pieces@8000;tap=my_pieces;vu=my_pieces_sheet@5000;tapsi=workshop_filter_drums;tap=workshop_back;pasvu=my_pieces_sheet"),
         scen("sauver_rouvrir", "Sons, Remix, retour à l'accueil, « Continuer », puis Sons, Remix",
             "Rien n'est perdu : ta chanson découpée, tes bouts, leurs couleurs et tes pads sont tous là, comme avant.", 40,
             "$CHANSON;vu=remix_project@8000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;vu=remix_cut_thumb;egalprojet"),
@@ -85,7 +98,9 @@ object ScenariosRemix {
      * REMIX-PRET (Benjamin, 2026-12-17: « Un bouton qui me mène dans Remix pour faire mes 2 chansons […] il sait déjà
      * que les 2 musiques sont intégrées »): the songs are prepared once from the home's « Préparer mes 2 chansons »
      * ([ChansonsRemix]); the run starts only once both are separated. Its first step no longer asks to import: it checks
-     * both are in « Mes chansons », puts one in the song if none is yet, and listens to it.
+     * both are in « Mes chansons », puts one in the song if none is yet, and listens to it. REMIX-BANC-V374 (D3): only once
+     * its stems are in memory (v37.3 pressed ▶ 5 s before « chargé (256 s) », crest 0.0): a bounded wait, then no
+     * « Chargement des pistes… » left on screen.
      */
     val PRETES: Scenario = Scenario(
         "remix_chansons",
@@ -95,7 +110,7 @@ object ScenariosRemix {
         ),
         Scenarios.NIVEAU_MESURE, 2 * 60_000L, 30,
         "« Mes chansons » montre les deux chansons séparées ; une chanson est dans le morceau ; ▶ la joue sans silence ni saturation.",
-        PREFIXE + "$REMIX;compte=stems_.+~2@8000;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$@8000~il faut une chanson séparée en Remix;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
+        PREFIXE + "$REMIX;compte=stems_.+~2@8000;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$@8000~il faut une chanson séparée en Remix;pause=6000;paslit=Chargement des pistes;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
         "REMIX-PRET",
     )
 

@@ -11,11 +11,14 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -97,5 +100,25 @@ class PianoRollRound2Test {
         assertEquals("a touch on the note with the pencil", listOf(Note(0, 4 * t, 72)), removed)
         assertEquals(listOf(Note(8 * t, 4 * t, 72)), clip.notes)
         assertTrue("no selection tools after the touch", !has("selection_count"))
+    }
+
+    /**
+     * T16-05 suite (lot PIANO-TOUCHER): the roll's help line says what a touch does with each tool: with
+     * « ✏ Dessiner » it takes the note away, with « ⬚ Sélectionner » it chooses it; in every language.
+     */
+    @Test
+    fun theHelpSaysATouchRemovesWithThePencilAndChoosesInSelect() {
+        val draw = "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."
+        val clip = NoteClip(steps = 16, notes = listOf(Note(0, 4 * t, 72)))
+        compose.setContent {
+            PocketStudioTheme { androidx.compose.material3.Surface(color = com.pocketstudio.ui.Neon.Background) { PianoRoll(clip, emptyList(), -1, PianoRollActions()) } }
+        }
+        idle()
+        compose.onNodeWithText(draw).assertExists()
+        compose.onNodeWithText("⬚ Sélectionner").performClick()
+        idle()
+        compose.onNodeWithText("Touche des notes ou trace un cadre pour les choisir", substring = true).assertExists()
+        val missing = Lang.entries.filter { it != Lang.FR && I18n.table(it)[draw].isNullOrBlank() }
+        assertTrue("help not translated in $missing", missing.isEmpty())
     }
 }

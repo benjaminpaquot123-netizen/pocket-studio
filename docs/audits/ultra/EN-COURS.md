@@ -762,3 +762,4 @@
 - 2026-12-17 17:45 : REMIX-BANC-V374 fini 64631616, entré par cherry-pick (3ed38cfa8), garde rc 0. Compilation v37.4 confiée à REMIX-BANC (pré-vol sur la tête de l'intégration, puis BenStudio Test).
 - 2026-12-17 18:20 : CI 1224 (72dad2706) rouge deux fois = vrai rouge : RemixSongEverywhereTest:112 (shard 1/9) et Emulator smoke « nothing tagged starter_wizard after 15000 ms » ; renvoyé à REMIX-APPLI-V374 (lot de correction, base 72dad2706). REMIX-BANC refus 2 (RecetteRepriseTest:114 hors liste, fiche élargie).
 - 2026-12-17 18:32 : BenStudio Test v37.4 livrée à Benjamin (eq/bentest-v374 a17d2a76 sur 72dad2706, versionCode 41, sha256 d674ad68…, Artifact TubMCpyUEbVWjgZRdx86T8). Promesse cochée. Attente : correction REMIX-APPLI, puis CI.
+- 2026-12-17 18:55 : REMIX-APPLI-V374 correction fini 2ba7e0f3e (carte du message : part au changement d'onglet, attend sous l'accueil), entrée par cherry-pick (3b3e6bf60 + ce commit), garde rc 0 ; CI sur la tête.

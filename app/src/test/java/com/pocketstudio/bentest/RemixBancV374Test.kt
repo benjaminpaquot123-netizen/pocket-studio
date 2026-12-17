@@ -24,6 +24,7 @@ class RemixBancV374Test {
             val chapters = o.indexOf("tapsi=tuto_chapters")
             val quit = o.indexOf("tapsi=tuto_quit")
             assertTrue("${s.id}: le tuto ouvert n'est pas quitté : $o", chapters in 0 until quit && quit < firstTab)
+            assertEquals("${s.id}: le tuto doit avoir disparu : $o", "pasvu=tuto_panel@3000", o.getOrNull(quit + 1))
         }
     }
 
@@ -65,6 +66,7 @@ class RemixBancV374Test {
             val o = ops(ScenariosRemix.LISTE.first { it.id == id })
             val pad = o.indexOfFirst { it.startsWith("tap=live_full_pad_") }
             assertEquals(o.toString(), "tap=live_full_pad_$clap", o[pad])
+            assertEquals("$id: la crête lue avant le toucher : $o", "tampon0", o.getOrNull(pad - 1))
             assertEquals("$id écoute sans lancer le morceau : $o", "crete", o.getOrNull(pad + 1))
         }
     }

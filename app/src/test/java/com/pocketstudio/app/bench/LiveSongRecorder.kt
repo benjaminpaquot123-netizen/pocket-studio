@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.human.BenchPristine
 import com.pocketstudio.app.library.SoundLibraryViewModel
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.app.projects.ProjectsViewModel
@@ -155,11 +156,28 @@ class LiveSongRecorder {
                 if (vm.transport.value.playing) vm.toggleSong()
                 shadowOf(Looper.getMainLooper()).idle()
                 store.clear()
+                shadowOf(Looper.getMainLooper()).idle()
+                // INSTABLES (v37 S0): a coroutine's uncaught exception named by the song it came after, kept where the
+                // CI's artefact keeps it (OUT/log, not wiped when the recording fails): gradle.log has only its line.
+                failOnUncaught(out, "after the song of ${style.id}")
                 println("live bench: ${style.id} recorded (${live.length / 1024} KB)")
             }
+            failOnUncaught(out, "at the end of the recording")
         } finally {
             NativeEngine.sink = null
         }
+    }
+
+    /** The uncaught exceptions of coroutines so far ([BenchPristine.uncaughtError]), written to OUT/log/uncaught.txt, as a red. */
+    private fun failOnUncaught(out: File, where: String) {
+        val error = BenchPristine.uncaughtError("LiveSongRecorder, $where") ?: return
+        val text = buildString {
+            appendLine(error.message)
+            error.suppressed.forEach { appendLine(it.stackTraceToString()) }
+        }
+        runCatching { File(out.parentFile, "log").apply { mkdirs() }.resolve("uncaught.txt").appendText(text) }
+        println(text)
+        throw error
     }
 
     /**

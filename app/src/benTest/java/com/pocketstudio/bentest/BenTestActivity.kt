@@ -499,7 +499,7 @@ private fun Accueil(
     CompositionLocalProvider(LocalFolding provides false) {
         NeonCard(Modifier.testTag("bentest_avec_toi")) {
             SectionLabel("Avec toi")
-            AutreTest("Remix", "Apporte d'abord tes 2 MP3 (remix-exemple-1 et -2), puis la refonte du Remix se joue seule, environ ${ScenariosRemix.MINUTES} minutes.", "bentest_remix", actions.startRemix)
+            AutreTest("Remix", "Apporte d'abord tes 2 MP3 : le robot ouvre Remix, touche « Choisir une chanson », prends remix-exemple-1.mp3 et laisse séparer, puis pareil avec remix-exemple-2.mp3, puis « Jouer avec mon morceau » sous remix-exemple-1. Ensuite la refonte du Remix se joue seule, environ ${ScenariosRemix.MINUTES} minutes.", "bentest_remix", actions.startRemix)
             AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
             AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
         }

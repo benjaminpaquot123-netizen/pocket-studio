@@ -1,5 +1,6 @@
 # En cours
 
+- 2026-12-17 : paquet 36 ENTRÉ (b40665c46, avance rapide) ; CI 1211 verte (captures 309 périmées : pas vert, connu). Archivées : BANC-COQUILLE3 (1,67 $), BANC-INSTABLES-V37 (9,25 $ au final), PORTAIL-P36 (3,83 $). Ouvert : TUTO-9-V37 (session_014RxrDLVJyqvdakUp8xZrbM, eq/tour-9-tuto9-v37). Fini, en attente du paquet 37 : PETITS-V37 (eq/petits-v37 3c7819b6). Paquet 37 = petits-v37 + tuto9-v37 au « fini » de TUTO-9. Lots suivants : BANC-EXPORTRUN, CONTROLES-V37.
 - 2026-12-17 : paquet 35 ENTRÉ (6de20d9a1) ; CI 1210 verte sur 9c40c1f4c (CI 1208 rouge = garde-integration sans les pardons, réparée par 9c40c1f4c). Archivées : REPARE-P34, SCEN-REMIX-MP3-V37, PORTAIL-P35. Paquet 36 (eq/paquet-36) = banc-coquille3 8a4fd2e39 + banc-instables-v37 a338795ad. Lots suivants : BENTEST-TEXTE (« environ 8 minutes » faux dans BenTestActivity) ; TUTO-9-V37 (T16-05, T16-07, défilement de Melodía au Mix, GuideViewModel.markDone qui ignore une carte share.ready SKIPPED ; 4 défauts) ; BANC-EXPORTRUN (remettre ExportRun à zéro dans HumanTester.begin() pour protéger tous les sièges, idée de BANC-COQUILLE3) ; puis CONTROLES-V37.
 - 2026-12-16 : paquet 34 ENTRÉ (a262b713b, avance rapide) ; CI 1206 : Coquille3SeatTest instable, 2 vrais rouges corrigés par REPARE-P34. Paquet 35 (eq/paquet-35 : repare-p34 0ba057b9 + scen-remix-mp3-v37 c0eb2c15), pré-vol puis CI. Ouvert : BANC-INSTABLES-V37 (retardataire, hors paquet 35). Lots suivants : BANC-COQUILLE3 (Coquille3SeatTest instable) ; BENTEST-TEXTE (texte « environ 8 minutes » de BenTestActivity faux) ; TUTO-9-V37 (T16-05, T16-07, défilement Melodía au Mix, GuideViewModel.markDone qui ignore une carte share.ready SKIPPED) ; puis la vague de contrôles v37 (CONTROLES-V37). Règle 1A (« Vitrine directe ») pas encore écrite dans CLAUDE.md / REGLES-CHEF.md (refusée au lot PORTAIL-P35, à faire approuver).
 - 2026-12-16 : paquet 33 ENTRÉ (d830862a6, CI 1204 verte). Paquet 34 en CI (eq/paquet-34 : plan-v37, tri-rejeu-v37, tuto-8-v37, lot-coquille-7, lot-restes-4). Lots suivants : SCEN-REMIX-MP3-V37 (scénarios banc v37 ; MP3 jamais dans git) ; TUTO-9-V37 (T16-05, T16-07, défilement de Melodía au Mix côté Mixer, GuideViewModel.markDone qui ignore une carte share.ready SKIPPED) ; puis les lots de docs/audits/ultra/TRI-REJEU-V37.md (TopBar, Wizard, LiveScreen…). Ouvert : BANC-INSTABLES-V37 (session_014RxrDNx66bVEDdazMQCU9F).
@@ -405,10 +406,10 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-16 · paquet 10 : CI 1181 verte ; juge 27 (avant 29) ; captures 292 périmées
-  - tête : 561991a5 · paquet suivant : fermé tant que ce n'est pas vert
-  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-15-tour-9-cymbale-v2/selftest-chantier.txt)
-  - captures 292 périmées (travail « Build, unit tests, screenshots »)
+- 2026-12-17 · paquet 10 : CI 1211 verte ; juge 481 (avant 501) ; captures 309 périmées
+  - tête : b40665c4 · paquet suivant : fermé tant que ce n'est pas vert
+  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-17-banc-coquille3/selftest-chantier.txt)
+  - captures 309 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 2026-12-15 23:50 · paquet 21 : FILE LENTE (sante-file.py) : CI complète verte 33 à 41 min, au-dessus de 30 ; 6 paquets sur 10 verts du premier coup ; lot banc à ouvrir avant tout autre lot (remèdes : `docs/audits/ultra/tour-9-file-rapide-rapport.md`). Queue health rouge tant que l'historique garde les CI de plus de 30 min ; `scripts/ci/test-durations.tsv` pas rafraîchi ; TutoJourneyTest non coupé ; `--ensemble` éteint (à trancher). Captures périmées : 294 sur le paquet, 295 sur l'intégration (CI 1168) : rien de neuf. Relance dans le job (réglage 2) éteinte par FR-6.
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).

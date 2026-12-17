@@ -1,5 +1,7 @@
 # Avancement
 
+- 2026-12-17 : paquet 36 entré (b40665c46, CI 1211 verte) ; TUTO-9-V37 ouvert ; PETITS-V37 fini, attend le paquet 37.
+- Prochaine étape exacte : au « fini » de TUTO-9-V37, paquet 37 (petits-v37 + tuto9-v37), puis BANC-EXPORTRUN, CONTROLES-V37 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-17 : paquet 35 entré (6de20d9a1, CI 1210 verte sur 9c40c1f4c) ; paquet 36 monté (banc-coquille3 + banc-instables-v37), pré-vol fait, CI à lancer par le chef.
 - Prochaine étape exacte : entrée du paquet 36, puis BENTEST-TEXTE, TUTO-9-V37, BANC-EXPORTRUN, CONTROLES-V37 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-16 : paquet 34 entré (a262b713b) ; paquet 35 monté (repare-p34 + scen-remix-mp3-v37), pré-vol puis CI.

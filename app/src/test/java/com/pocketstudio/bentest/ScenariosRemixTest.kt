@@ -69,7 +69,8 @@ class ScenariosRemixTest {
             assertTrue("${s.id}: sa réponse attendue", s.oracle.isNotBlank())
             // REMIX-PLANTAGE (4): « tapsi=import_go » confirms the sheet of « tapexpsans=use_… » (the robot puts the song in
             // the project itself when the reset left none): setup, not one of the scenario's gestures, as tapexpsans.
-            val n = ops(s).count { it.substringBefore('=') in gestures && it != "tapsi=import_go" }
+            // REMIX-BANC-V374: the same for quitting a tutorial left open, a notice or a cut screen ([ScenariosRemix.MISE_EN_PLACE]).
+            val n = ops(s).count { it.substringBefore('=') in gestures && it !in ScenariosRemix.MISE_EN_PLACE }
             // The « Remix MP3 » series first goes to its mode and back home to reopen: its own bounds (ScenariosRemixMp3Test).
             assertTrue("${s.id}: $n gestes", n in (if (s in ScenariosRemixMp3.LISTE) 3..16 else 3..8))
             for (op in ops(s)) assertTrue("${s.id}: $op", op.substringBefore('=') in ScenariosTour10.OPS)

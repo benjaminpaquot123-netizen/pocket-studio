@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -69,5 +70,32 @@ class PianoRollRound2Test {
         compose.onNodeWithTag("roll_note_delete").performClick()
         idle()
         assertEquals(listOf(Note(8 * t, 4 * t, 72)), clip.notes)
+    }
+
+    /**
+     * T16-05 (lot PIANO-TOUCHER): with the pencil (« ✏ Dessiner », the roll's default), a short touch on a
+     * written note takes it away, as in FL Studio Mobile; a touch beside it still writes one.
+     */
+    @Test
+    fun aTapOnANoteWithThePencilRemovesIt() {
+        var clip by mutableStateOf(NoteClip(steps = 16, notes = listOf(Note(0, 4 * t, 72), Note(8 * t, 4 * t, 72))))
+        val removed = ArrayList<Note>()
+        val actions = PianoRollActions(
+            add = { n -> clip = clip.copy(notes = clip.notes + n) },
+            remove = { n -> removed += n; clip = clip.copy(notes = clip.notes - n) },
+            replaceClip = { c, _ -> clip = c },
+        )
+        compose.setContent {
+            PocketStudioTheme { androidx.compose.material3.Surface(color = com.pocketstudio.ui.Neon.Background) { PianoRoll(clip, emptyList(), -1, actions) } }
+        }
+        idle()
+        val key = compose.onNodeWithTag("roll_key_72", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val grid = compose.onNodeWithTag("piano_roll", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val stepPx = grid.width / 16f
+        compose.onRoot().performTouchInput { click(Offset(grid.left + stepPx * 1.5f, key.center.y)) }
+        idle()
+        assertEquals("a touch on the note with the pencil", listOf(Note(0, 4 * t, 72)), removed)
+        assertEquals(listOf(Note(8 * t, 4 * t, 72)), clip.notes)
+        assertTrue("no selection tools after the touch", !has("selection_count"))
     }
 }

@@ -56,4 +56,36 @@ class RemixNoticeOverBarsTest {
         assertNull("one « Compris » does not close it", h.vm.notice.value)
         assertTrue("the notice still shows", compose.onAllNodesWithTag("notice", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
     }
+
+    /**
+     * CI 1224 (Emulator smoke, JourneyTest: « nothing tagged starter_wizard »): the card is in the app's window now, so
+     * it lay over « Que veux-tu faire ? » too (drawn in the same window) and took the touch on « Nouveau morceau ».
+     * Under the home screen the studio is covered: its message waits there.
+     */
+    @Test @Config(qualifiers = "w360dp-h800dp")
+    fun theNoticeLeavesTheHomeScreenFree() {
+        h.start(launchChoice = true)
+        h.awaitTag("launch_new")
+        compose.runOnIdle { flow(h.vm, "_notice").value = tr("Ta chanson est enregistrée.") }
+        compose.waitForIdle()
+        assertTrue("the notice lies over the home screen", compose.onAllNodesWithTag("notice", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithTag("launch_new", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+        h.awaitTag("starter_wizard")
+    }
+
+    /**
+     * RemixSongEverywhereTest (CI 1224, shard 1/9): the card stays at the bottom of the screen, over what is there; another
+     * tab is another screen, and the message (said for the last one) goes by itself (« part tout seul »).
+     */
+    @Test @Config(qualifiers = "w360dp-h800dp")
+    fun anotherTabTakesTheNoticeAway() {
+        h.start()
+        compose.runOnIdle { flow(h.vm, "_notice").value = tr("Ta chanson est enregistrée.") }
+        compose.waitForIdle()
+        assertTrue("no notice", compose.onAllNodesWithTag("notice", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithTag("tab_Structure", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+        assertNull("another tab, the notice stays", h.vm.notice.value)
+    }
 }

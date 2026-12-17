@@ -35,6 +35,17 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     private fun screen() = screenLines().joinToString("\n")
 
     /**
+     * The seat started as a person opens the app: no share running. [com.pocketstudio.app.export.ExportRun] is one per
+     * process (the export's notification), and the classes before this one in the same JVM (a CI shard) may leave it on a
+     * run whose test ended mid-export (its ViewModel's « finally » never ran): « Un partage est déjà en cours » then
+     * refused this seat's « Partager » (CI 1206, shard 2: « the song's file never made », the screen saying « · 4 % »).
+     */
+    private fun seat(options: Map<String, String>) {
+        com.pocketstudio.app.export.ExportRun.end(null)
+        begin(SeatOptions.parse(options).first)
+    }
+
+    /**
      * The song sent as a person does, whatever ran before (Banc, mixed order: « export pas commencé »): the export waited
      * for until its file is made (started by « Partager », not one left from before), then « WhatsApp » touched by its
      * name in the phone's share menu. That menu is the bench's own picture of the next activity Robolectric started; in a
@@ -60,7 +71,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
 
     /** Seat A c's start: « Fais-moi un morceau », Simple, Hip-hop › Trap, « Créer et écouter ». */
     private fun trapSong() {
-        begin(SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple")).first)
+        seat(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple"))
         tap("welcome_guided"); tap("mode_card_simple"); tap("wizard_family_Hip-hop"); tap("wizard_style_trap"); tap("wizard_style_play_trap")
         repeat(5) { act("attends 1") }
     }
@@ -126,7 +137,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     @Test
     fun a11_remixOfMoreIsUnderTheLeftThumb() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
-        begin(SeatOptions.parse(mapOf("lang" to "es", "device" to "phone", "font" to "100", "mode" to "simple", "main" to "gauche")).first)
+        seat(mapOf("lang" to "es", "device" to "phone", "font" to "100", "mode" to "simple", "main" to "gauche"))
         amenee("premier-morceau", java.io.File("build/coquille3-journal.txt"))
         tap("thumb_more")
         repeat(2) { act("attends 1") }
@@ -175,7 +186,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     @Test
     fun a10_oneDownloadButtonOnTheRemixPanel() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
-        begin(SeatOptions.parse(mapOf("lang" to "es", "device" to "phone", "font" to "100", "mode" to "simple", "main" to "gauche")).first)
+        seat(mapOf("lang" to "es", "device" to "phone", "font" to "100", "mode" to "simple", "main" to "gauche"))
         amenee("remix", java.io.File("build/coquille3-journal.txt"))
         repeat(2) { act("attends 1") }
         val buttons = screenLines().count { "Descargar el modelo" in it && it.startsWith("bouton") }
@@ -189,7 +200,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     @Test
     fun p1_notesShowsEveryNotePlayed() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
-        begin(SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple")).first)
+        seat(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple"))
         amenee("premier-morceau", java.io.File("build/coquille3-journal.txt"))
         tap("tab_simple_Clavier")
         repeat(2) { act("attends 1") }
@@ -213,7 +224,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     @Test
     fun p1_theZoomChosenAfterNotesStaysWhenTheGridComesBack() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
-        begin(SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple")).first)
+        seat(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple"))
         amenee("premier-morceau", java.io.File("build/coquille3-journal.txt"))
         tap("tab_simple_Clavier")
         repeat(2) { act("attends 1") }
@@ -270,7 +281,7 @@ class Coquille3SeatTest : HumanTester("coquille3") {
     @Test
     fun n4_myFilesOpenedBeforeAndAfterASendLoadsInRealTime() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
-        begin(SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple")).first)
+        seat(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple"))
         tap("welcome_demo"); runCatching { tap("mode_card_simple") }
         repeat(3) { act("attends 1") }
         centerOfText("Plus tard")?.let { act("touche ${it.first} ${it.second}") }
@@ -291,5 +302,22 @@ class Coquille3SeatTest : HumanTester("coquille3") {
         // Given real time, the list always comes (the app never stays on « Chargement »): the seats' « 95 s » were the bench's.
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("my_exports_wait").fetchSemanticsNodes().isEmpty() }
         assertNull("« Chargement de la liste… » still there 20 real seconds after « Mes fichiers »:\n" + screen(), centerOf("my_exports_wait"))
+    }
+
+    /**
+     * BANC-COQUILLE3 (CI 1206, shard 2, n1/n4/n5 red at line 53, the screen saying « Un partage est déjà en cours · 4 % »):
+     * a class run before this one in the same JVM left [com.pocketstudio.app.export.ExportRun] on an export its test never
+     * saw end; this seat, a fresh app, still sends its song.
+     */
+    @Test
+    fun n4_aShareLeftRunningByAnEarlierClassDoesNotBlockTheSend() {
+        assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
+        // What the earlier class left: a run begun, at 4 %, never ended.
+        com.pocketstudio.app.export.ExportRun.begin(ApplicationProvider.getApplicationContext(), "Fichier de « Trap »") {}
+        com.pocketstudio.app.export.ExportRun.progress(0.04f, null)
+        trapSong()
+        tap("tab_simple_Envoyer")
+        tap("share_go")
+        sendToWhatsApp()
     }
 }

@@ -3,6 +3,7 @@ package com.pocketstudio.bentest
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import java.io.File
@@ -70,6 +71,30 @@ class ScenariosRemixTest {
             assertTrue("${s.id}: $n gestes", n in (if (s in ScenariosRemixMp3.LISTE) 3..16 else 3..8))
             for (op in ops(s)) assertTrue("${s.id}: $op", op.substringBefore('=') in ScenariosTour10.OPS)
         }
+    }
+
+    /**
+     * REMIX-IMPORT (Benjamin, 2026-12-17: he reached scenario 12 without ever being asked to import): the very first
+     * step asks to bring both example MP3s through the app's Remix screen and to let them split, and waits as long as
+     * it takes; no later step asks to import again (the refonte then has music).
+     */
+    @Test
+    fun theFirstStepBringsTheSongsAndNoLaterOneAsksAgain() {
+        val first = ScenariosRemix.LISTE.first()
+        assertEquals("remix_importer", first.id)
+        assertTrue(first.label, first.label.startsWith("Apporte"))
+        for (n in listOf("remix-exemple-1.mp3", "remix-exemple-2.mp3")) assertTrue("$n: ${first.label}", n in first.label)
+        assertTrue(first.label, "Remix" in first.label && "sépar" in first.label)
+        val wait = ops(first).single { it.startsWith("vu=remix_song_title@") }.substringAfter('@').toLong()
+        assertTrue("attente $wait", wait >= 30 * 60_000L && first.maxMs >= wait + 60_000L)
+        for (s in ScenariosRemix.LISTE.drop(1)) assertTrue(s.id, !Regex("[Ii]mporte|[Aa]pporte").containsMatchIn(s.label + s.geste))
+    }
+
+    @Test
+    fun theButtonSaysToBringTheMp3sFirst() {
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
+        compose.onNodeWithTag("bentest_remix").performScrollTo()
+        compose.onNodeWithText("Apporte d'abord tes 2 MP3", substring = true).assertExists()
     }
 
     /** Every tag a scenario touches is one the app's screens carry (a literal, or a « prefix_$… » built one). */

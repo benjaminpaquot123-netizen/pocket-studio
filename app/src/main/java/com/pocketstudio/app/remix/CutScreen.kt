@@ -326,7 +326,9 @@ fun CutScreen(
                 }
             }) {
             // The phone turned (little height): the curve on the left, the buttons on the right.
-            val wide = maxWidth > maxHeight && maxHeight < 560.dp
+            // Remix v37.4, n° 4b: a small screen lying down (480 dp) left the curve's column ~100 dp next to the 360 dp side
+            // column, and « Pince pour zoomer » broke over lines beside the overview. Under 620 dp the screen stays upright.
+            val wide = maxWidth > maxHeight && maxHeight < 560.dp && maxWidth >= 620.dp
             // Audit ultra round 3, zone 1, n° 9 (seat B c, Mode simple, phone): under the app's bars the curve had ~250 dp;
             // the curve's fixed 210 dp pushed « Coupes », the tools and the pieces' list out (no way back to « Un bout », no
             // piece to tick). Little room: everything stays, the curve shorter, the column scrolls.
@@ -410,7 +412,7 @@ fun CutScreen(
                         // « Un bout » numbers its bars on the curve's ruler: no « Mes. 3 à 8 » above it.
                         if (model.single) Spacer(Modifier.weight(1f))
                         else SectionLabel(shownPart(model, view), modifier = Modifier.weight(1f).testTag("cut_part"))
-                        Text(tr("Pince pour zoomer"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
+                        Text(tr("Pince pour zoomer"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1, softWrap = false)
                     }
                     // « Un bout »: no list of pieces, the curve takes the room (taller bars to grab).
                     val zoom = when {
@@ -895,7 +897,8 @@ private fun PieceList(model: CutModel, actions: StemBoardActions, work: State<St
     val chosen = model.chosen.toSet()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(tr("Tes bouts · %d", pieces.size), modifier = Modifier.testTag("cut_count"))
+            // Remix v37.4, n° 4a: the tag carries the count itself (merged), so « TES BOUTS · 13 » is read where cut_count is.
+        SectionLabel(tr("Tes bouts · %d", pieces.size), modifier = Modifier.semantics(mergeDescendants = true) {}.testTag("cut_count"))
             // Lot « Aide à jour »: in this row (48 dp, the button's): the screen keeps its height.
             com.pocketstudio.ui.HelpDot(
                 com.pocketstudio.app.help.ScreenHelp.CUT_SEND,

@@ -17,4 +17,13 @@ Aucun bloquant. Gestes gardés : glisser, appui long, tuto à pointillés, deux 
 - Le KDoc de `GestureBudgetTest:877` était déjà périmé (hors liste).
 
 ## Ce qui n'est pas vert
-- Le texte d'aide sous le roll (`PianoRoll.kt:637`) dit encore « Touche une note : la choisit ». Sa traduction vit dans `project-model/src/main/resources/i18n/*/ultra2z5.json`, hors de la liste du lot : à changer par un lot de textes (« Touche une note : l'enlève »).
+- Rien de neuf. Le texte d'aide est réglé par la suite du lot (ci-dessous).
+
+## Suite : texte d'aide (fiche réécrite, depuis 847bf008)
+- `PianoRoll.kt:637` (Dessiner) dit maintenant « Touche une note : l'enlève ». Sélection (l. 636) dit toujours « …pour les choisir ».
+- Clé et traduction changées dans les 14 `i18n/*/ultra2z5.json` (seule cette clé). L'ancienne clé n'existe plus nulle part.
+- Rouge 4a57967e, vert 7433cb1e. Test : `PianoRollRound2Test.theHelpSaysATouchRemovesWithThePencilAndChoosesInSelect` (texte fr dans les deux modes, plus une traduction non vide dans chaque langue).
+- Tests ciblés : `model.i18n.*`, `synth.PianoRoll*`, AppTexts, CountWords, TextsAudit, PseudoLocale : 168 verts. Garde transverse : 14 classes, 551 tests, VERT.
+- Relecture neuve : aucun bloquant. Les 14 traductions sont justes et gardent la forme de leur phrase. Deux points mineurs, acceptés :
+  - en ja et ko, « 削除 » et « 삭제 » reviennent aussi dans le menu de l'appui long ;
+  - la phrase fr est écrite en dur dans le test.

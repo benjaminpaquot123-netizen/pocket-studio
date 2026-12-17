@@ -270,7 +270,17 @@ internal fun NoticeDialog(
  * returns, and a new visit forgets the board and the cut left open on the last one.
  */
 @Composable
-internal fun remixVisit(visit: Int, board: com.pocketstudio.app.remix.StemBoardActions): Int = 0
+internal fun remixVisit(visit: Int, board: com.pocketstudio.app.remix.StemBoardActions): Int {
+    // The visit the Remix page was last drawn for, saved with the page (so it outlives the studio leaving the screen).
+    val drawnFor = rememberSaveable { intArrayOf(visit) }
+    if (drawnFor[0] != visit) {
+        drawnFor[0] = visit
+        // Before the page reads it (in the same composition, under the new key): nothing open from the last visit.
+        com.pocketstudio.app.remix.CutVisits.keepOpen(board, board = false, cut = false)
+        com.pocketstudio.app.remix.CutVisits.dropBoardView(board)
+    }
+    return visit
+}
 
 /** COQUILLE-6, SEA-42 (Pro): « Morceaux » in the thumb's bar, drawn as its other buttons (ThumbBar's ThumbButton). */
 @Composable

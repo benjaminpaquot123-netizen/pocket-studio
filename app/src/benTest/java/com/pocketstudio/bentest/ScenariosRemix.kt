@@ -104,7 +104,7 @@ object ScenariosRemix {
         ),
         Scenarios.NIVEAU_MESURE, IMPORT_MS + 5 * 60_000L, 300,
         "« Mes chansons » montre les deux chansons séparées ; le titre dit « Chanson : remix-exemple-1 » ; ▶ joue la chanson sans silence ni saturation.",
-        PREFIXE + "$REMIX;consigne=$CONSIGNE;compte=stems_.+~2@$IMPORT_MS;vu=remix_song_title@$IMPORT_MS;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
+        PREFIXE + "$REMIX;consigne=$CONSIGNE;compte=stems_.+~2@$IMPORT_MS;vu=remix_song_title@$IMPORT_MS;consigne=;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
         "REMIX-IMPORT",
     )
 

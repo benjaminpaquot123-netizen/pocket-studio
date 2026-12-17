@@ -80,7 +80,7 @@ object Banniere {
         _consigne.value = texte?.trim()?.takeIf { it.isNotEmpty() }
     }
 
-    /** [activity]'s window gets the banner (once): a view over the studio, at the top, drawn only while a question waits. */
+    /** [activity]'s window gets the banner (once): a view over the studio, at the top, drawn only while a question or an instruction ([consigne]) waits. */
     fun attacher(activity: Activity) {
         val root = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
         if (root.findViewWithTag<android.view.View>(VUE_TAG) != null) return

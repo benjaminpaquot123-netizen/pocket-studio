@@ -11,10 +11,19 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
 import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getAllSemanticsNodes
+import androidx.compose.ui.semantics.getOrNull
 import androidx.lifecycle.ViewModelProvider
 import com.pocketstudio.app.AppInfo
 import com.pocketstudio.app.BuildConfig
@@ -322,6 +331,8 @@ object Robot {
         thread(name = "BenStudio Test robot") {
             val main = LooperMainThread()
             val driver = InAppDriver(main)
+            // v37.6: every touch goes through the finger that brings a control out of nested lists first.
+            val doigt: JourneyDriver = Portee(driver, main)
             val c = carnet(app)
             driver.note = { c.add(Carnet.NOTE, "robot", it) }
             // Lot C2, D2: the app in the background pauses the robot (the relaunch alarm too), then the step goes on.
@@ -333,32 +344,32 @@ object Robot {
             val appli = AppliReelle(app, main, tracker)
             val shots = captures(app).apply { mkdirs() }
             val all = when (which) {
-                TOUT -> ToutTester(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
+                TOUT -> ToutTester(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
                     // The v19 checks run first (lot BENTEST-V19); a retest may have chosen scenarios: they run in the same list.
-                    val scen = Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
+                    val scen = Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
                         .let { if (retest(app) == null) ChansonsRemix.garde(it, ChansonsRemix.noms(app)) else it }
                     val v19 = Retest.v19EnTete(tout, scen)
                     // Lot H3 (G3): the recette's recipes are played too, after the rest.
                     RecetteRobot.avecRecettes(if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen), scen)
                 }
                 OREILLE -> {
-                    val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
-                    QuestionsOreille(Pose(essai, Journey(driver)), NativeSonde, appli, c, shots).etapes()
+                    val essai = EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran)
+                    QuestionsOreille(Pose(essai, Journey(doigt)), NativeSonde, appli, c, shots).etapes()
                 }
                 MICRO -> {
-                    val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
-                    EcouteMicro(Pose(essai, Journey(driver)), MicroReel(app), HautParleurReel(app), c, sons(app), ailleurs = appli::sonAilleurs).etapes()
+                    val essai = EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran)
+                    EcouteMicro(Pose(essai, Journey(doigt)), MicroReel(app), HautParleurReel(app), c, sons(app), ailleurs = appli::sonAilleurs).etapes()
                 }
-                SCENARIOS -> Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
-                GUIDES -> Epreuves(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).guides()
-                else -> EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes()
+                SCENARIOS -> Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
+                GUIDES -> Epreuves(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).guides()
+                else -> EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes()
             }
             val steps = subset(all, which, retest(app))
             // A scenario the app died in: its clues (the ones taken as it died, else the screen now).
-            val clues = if (which == SCENARIOS) Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche) else null
+            val clues = if (which == SCENARIOS) Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche) else null
             // v18 (W2, W3): before each test the feedback bubble is put away, and after a failure the robot goes back to the studio.
             val remise = Remise(
-                Journey(driver), appli, c, EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran),
+                Journey(doigt), appli, c, EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran),
                 couvert = { driver.sousUneFenetre(Remise.ANCRES) },
             )
             // The bubble as Benjamin left it, kept on file so a run picked up after a crash still gives it back.
@@ -373,6 +384,11 @@ object Robot {
                     // every test, a screen opened late is closed even after a success.
                     Garde.etape(e.name, REMISE_MS)
                     driver.deadlineMs = System.currentTimeMillis() + REMISE_MS
+                    // v37.6 (D4): what the screen shows is read before the clean-up closes it: why the last mark was
+                    // missing, and a tutorial that came back after a scenario had quit it.
+                    val vus = runCatching { driver.ecran() }.getOrDefault(emptyList())
+                    if (rate) Reprise.pourquoiDernier(c.lines(), vus)?.let { (step, txt) -> c.add(Carnet.NOTE, step, txt) }
+                    if (which == SCENARIOS && paquet(app) == ScenariosRemix.PAQUET && Reprise.tutoRevenu(c.lines(), vus)) c.add(Carnet.NOTE, e.name, Reprise.TUTO_REVENU)
                     remise.avantEtape(e.name, rate, c.lines())
                 },
                 raisonPlantage = { since -> derniereSortie(app, since) },
@@ -1167,7 +1183,93 @@ internal class Portee(
     private val main: MainThread,
     private val windows: () -> List<View> = { WindowInspector.getGlobalWindowViews() },
 ) : JourneyDriver by d {
-    override fun scrollTo(tag: String) = d.scrollTo(tag)
+    /** Each list that holds [tag], from the outermost in, one move at a time, until nothing is left to move. */
+    override fun scrollTo(tag: String) {
+        // A text is found by the driver's own reading; its lists are not nested.
+        if (tag.startsWith("texte:")) return d.scrollTo(tag)
+        var from = 0
+        repeat(PASSES) {
+            val before = main.run { place(tag) } ?: return
+            val moved = main.run { step(tag, from) }
+            if (moved < 0) return
+            // A list at its end moves nothing: the next one in has its turn; after a move, all are asked again.
+            from = if (still(tag) == before) moved + 1 else 0
+        }
+    }
 
-    override fun click(tag: String) = d.click(tag)
+    /** No press on what is clipped to nothing: a finger could not reach it. */
+    override fun click(tag: String) {
+        reachable(tag)
+        d.click(tag)
+    }
+
+    override fun longClick(tag: String) {
+        reachable(tag)
+        d.longClick(tag)
+    }
+
+    private fun reachable(tag: String) {
+        val b = d.bornes(tag) ?: return
+        if (b.width <= 0f || b.height <= 0f) {
+            val why = "« $tag » est hors de l'écran (rogné par le bord d'une liste : un doigt ne l'atteindrait pas)"
+            runCatching { d.note(why) }
+            throw IllegalStateException(why)
+        }
+    }
+
+    private fun node(tag: String): SemanticsNode? {
+        val found = ArrayList<SemanticsNode>()
+        fun visit(v: View) {
+            if (v is ViewRootForTest) found += v.semanticsOwner.getAllSemanticsNodes(mergingEnabled = true).filter { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
+            if (v is ViewGroup) for (i in 0 until v.childCount) visit(v.getChildAt(i))
+        }
+        windows().filter { it.isAttachedToWindow && it.isShown }.forEach(::visit)
+        return found.lastOrNull()
+    }
+
+    /** Where [tag] is, whole (its bounds are clipped while a list hides it), null: not on screen. */
+    private fun place(tag: String): Rect? = node(tag)?.let { Rect(it.positionInRoot, Size(it.size.width.toFloat(), it.size.height.toFloat())) }
+
+    /** One move: the outermost list that does not show [tag] whole scrolls by what it lacks. Lists before [from] are left alone. Gives the list moved, -1: nothing to move. */
+    private fun step(tag: String, from: Int): Int {
+        val node = node(tag) ?: return -1
+        val target = Rect(node.positionInRoot, Size(node.size.width.toFloat(), node.size.height.toFloat()))
+        val lists = generateSequence(node.parent) { it.parent }.filter { it.config.contains(SemanticsActions.ScrollBy) }.toList().asReversed()
+        for ((i, list) in lists.withIndex()) {
+            if (i < from) continue
+            val view = list.boundsInRoot
+            // A list clipped to nothing by the one around it says nothing of where it shows: the outer one moves first.
+            if (view.width <= 0f || view.height <= 0f) continue
+            val dx = InAppDriver.delta(target.left, target.right, view.left, view.right)
+            val dy = InAppDriver.delta(target.top, target.bottom, view.top, view.bottom)
+            if (dx == 0f && dy == 0f) continue
+            val rx = list.config.getOrNull(SemanticsProperties.HorizontalScrollAxisRange)?.reverseScrolling == true
+            val ry = list.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange)?.reverseScrolling == true
+            list.config.getOrNull(SemanticsActions.ScrollBy)?.action?.invoke(if (rx) -dx else dx, if (ry) -dy else dy)
+            return i
+        }
+        return -1
+    }
+
+    /** Waits for the move to end (the lists glide): where [tag] is once it no longer moves. */
+    private fun still(tag: String): Rect? {
+        var last: Rect? = null
+        var same = 0
+        repeat(120) {
+            main.pause(InAppDriver.FRAME_MS)
+            val now = main.run { place(tag) }
+            if (now != null && now == last) {
+                if (++same >= InAppDriver.STILL_READS) return now
+            } else {
+                same = 0
+            }
+            last = now
+        }
+        return last
+    }
+
+    private companion object {
+        /** Moves at most for one control: two nested lists ask for two or three. */
+        const val PASSES = 8
+    }
 }

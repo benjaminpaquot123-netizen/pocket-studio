@@ -130,8 +130,8 @@ class RemixParcoursVraieAppliTest {
                     val inBeat = t % 0.5
                     if (inBeat < 0.05) (0.8 * sin(2 * PI * 80 * inBeat) * (1 - inBeat / 0.05)).toFloat() else 0f
                 } else {
-                    // A two-second phrase, then half a second of silence.
-                    val inPhrase = t % 2.5
+                    // A two-second phrase, then half a second of silence (shifted: the middle of the zoomed curve is inside a phrase).
+                    val inPhrase = (t + 0.6) % 2.5
                     if (inPhrase < 2.0) (0.4 * sin(2 * PI * hz * (i + 1) * t)).toFloat() else 0f
                 }
                 data[2 * f] = v

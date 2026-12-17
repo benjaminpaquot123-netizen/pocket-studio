@@ -2805,7 +2805,7 @@ fun AppRoot() {
         containerColor = Neon.Background,
         // One under the other (the slot alone would draw them on top of each other).
         topBar = { Column(Modifier.onGloballyPositioned { tutoTopEnd = it.boundsInWindow().bottom; topBarEnd = it.boundsInParent().bottom.toInt(); topRowTop = it.boundsInParent().top.toInt() }) {
-            if (!showLive && !showTimeline && !showLivePads) {
+            if (!showLive && !showTimeline && !showLivePads && !com.pocketstudio.app.remix.cutOnScreen.value) {
             val topProject by rhythmVm.project.collectAsStateWithLifecycle()
             val topTransport by rhythmVm.transport.collectAsStateWithLifecycle()
             val topUndo by rhythmVm.session.canUndo.collectAsStateWithLifecycle()
@@ -3050,7 +3050,7 @@ fun AppRoot() {
                         // n° 29 (round 3): each pad the step names, by the name its pad shows.
                         names = { com.pocketstudio.app.tuto.tutoPadNames(it, tutoProject) },
                     )
-                } else if (tuto.resumable && !showLive && !showLivePads && !showTimeline) {
+                } else if (tuto.resumable && !showLive && !showLivePads && !showTimeline && !com.pocketstudio.app.remix.cutOnScreen.value) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         // Tour 9 F019: a tutorial finished has nothing to resume (« Recommencer » only).
                         if (!com.pocketstudio.app.tuto.tutoCourseFinished(tuto.saved)) TextButton(onClick = tuto::resume, modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("tuto_resume")) {
@@ -3069,7 +3069,7 @@ fun AppRoot() {
                 // GUIDE-4 garde: at 200 % (de: « Rückgängig », « Wiederholen ») the thumb's bar has no room for the pill.
                 val pageTakesGuideLine = guideConfig.smallestScreenWidthDp < 600 &&
                     guideConfig.screenWidthDp / guideConfig.fontScale >= PILL_ROOM_DP &&
-                    ((simple && tab == AppTab.Rythme) || (tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown))
+                    ((simple && tab == AppTab.Rythme) || (tab == AppTab.Synthe && com.pocketstudio.app.synth.NotesView.shown) || com.pocketstudio.app.remix.cutOnScreen.value)
                 val guideInThumb = thumbBarUp && (pageTakesGuideLine ||
                     (guideConfig.screenHeightDp < GUIDE_PILL_BELOW_DP && guideConfig.screenWidthDp >= GUIDE_PILL_FROM_WIDTH_DP))
                 val guidePill = guideShown && !guideSide && !guideOpen && guideInThumb
@@ -3247,7 +3247,7 @@ fun AppRoot() {
                 // The Mode simple's Audio pages (Ma voix, Remix, Générer, from « ⋯ », the Guide, a track,
                 // the Live page): the page its caller chose, alone, with a way back to the song.
                 val simpleRemix = simple && tab == AppTab.Audio
-                if (tab in SONS_TABS && !(simple && tab == AppTab.Rythme) && !simpleRemix) {
+                if (tab in SONS_TABS && !(simple && tab == AppTab.Rythme) && !simpleRemix && !com.pocketstudio.app.remix.cutOnScreen.value) {
                     val hp by rhythmVm.project.collectAsStateWithLifecycle()
                     val hSelected by rhythmVm.selectedTrack.collectAsStateWithLifecycle()
                     val hFreezing by rhythmVm.freezing.collectAsStateWithLifecycle()
@@ -3943,7 +3943,8 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                             }
                             }
                         }
-                        AppTab.Audio -> Column {
+                        // Lot REMIX-FABLE-V376 (D5): the cut open, the top bar is away (see cutOnScreen): the status bar's room is kept here.
+                        AppTab.Audio -> Column(if (com.pocketstudio.app.remix.cutOnScreen.value) Modifier.windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing.only(androidx.compose.foundation.layout.WindowInsetsSides.Top)) else Modifier) {
                             if (simpleRemix) {
                                 // Audit final (03 G4, 05, 08): the page asked for (« Ma voix » too, it used to be
                                 // forced to the Remix), alone, and back to the song.
@@ -3972,7 +3973,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                             // Tour 6, R19 (seats B a 21, G a 12: « Générer » cut at the edge, no sign the row went on): the edge
                             // where pages wait fades and shows « › » (« ‹ » before), gone once that end is in view.
                             val pagesScroll = androidx.compose.foundation.rememberScrollState()
-                            Box(Modifier.fillMaxWidth().background(Neon.Surface)) {
+                            if (!com.pocketstudio.app.remix.cutOnScreen.value) Box(Modifier.fillMaxWidth().background(Neon.Surface)) {
                                 // (The same row as before, « Secondary » being the one that takes its scroll's state.)
                                 androidx.compose.material3.SecondaryScrollableTabRow(
                                     selectedTabIndex = audioPage, modifier = Modifier.fadingEdges(pagesScroll), scrollState = pagesScroll,

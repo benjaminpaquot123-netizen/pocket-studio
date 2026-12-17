@@ -413,10 +413,14 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-17 · paquet 10 : CI 1222 verte ; juge 473 (avant 481) ; captures 312 périmées
-  - tête : 0e2b7e36 · paquet suivant : fermé tant que ce n'est pas vert
+- 2026-12-17 · paquet 10 : CI 1224 rouge (Emulator smoke test, Unit tests (shard 1/9), Build, unit tests, screenshots) ; juge 473 (avant 481) ; captures 310 périmées
+  - tête : 72dad270 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1224 : Emulator smoke test : rouge
+  - CI 1224 : Unit tests (shard 1/9) : rouge
+  - CI 1224 : Build, unit tests, screenshots : rouge
+  - CI 1224 : Publish APK : sauté
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-17-banc-instables-v37/selftest-chantier.txt)
-  - captures 312 périmées (travail « Build, unit tests, screenshots »)
+  - captures 310 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 2026-12-15 23:50 · paquet 21 : FILE LENTE (sante-file.py) : CI complète verte 33 à 41 min, au-dessus de 30 ; 6 paquets sur 10 verts du premier coup ; lot banc à ouvrir avant tout autre lot (remèdes : `docs/audits/ultra/tour-9-file-rapide-rapport.md`). Queue health rouge tant que l'historique garde les CI de plus de 30 min ; `scripts/ci/test-durations.tsv` pas rafraîchi ; TutoJourneyTest non coupé ; `--ensemble` éteint (à trancher). Captures périmées : 294 sur le paquet, 295 sur l'intégration (CI 1168) : rien de neuf. Relance dans le job (réglage 2) éteinte par FR-6.
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).
@@ -756,3 +760,5 @@
 - 2026-12-17 17:20 : CI 1222 (0e2b7e36c) verte à la relance (Emulator smoke instable, ligne dans INSTABLES) ; lot banc « addObserver hors fil principal » en file, après la v37.4.
 - 2026-12-17 17:15 : REMIX-BANC-V374 bloqué (421ab686) sur RemixRecipesV36Test hors liste ; fiche réécrite : + RemixRecipesV36Test.kt (tapsi= tolérés avant remix_start) et ScenariosRemixMp3.kt (sortie du tuto). Refus : 1.
 - 2026-12-17 17:45 : REMIX-BANC-V374 fini 64631616, entré par cherry-pick (3ed38cfa8), garde rc 0. Compilation v37.4 confiée à REMIX-BANC (pré-vol sur la tête de l'intégration, puis BenStudio Test).
+- 2026-12-17 18:20 : CI 1224 (72dad2706) rouge deux fois = vrai rouge : RemixSongEverywhereTest:112 (shard 1/9) et Emulator smoke « nothing tagged starter_wizard after 15000 ms » ; renvoyé à REMIX-APPLI-V374 (lot de correction, base 72dad2706). REMIX-BANC refus 2 (RecetteRepriseTest:114 hors liste, fiche élargie).
+- 2026-12-17 18:32 : BenStudio Test v37.4 livrée à Benjamin (eq/bentest-v374 a17d2a76 sur 72dad2706, versionCode 41, sha256 d674ad68…, Artifact TubMCpyUEbVWjgZRdx86T8). Promesse cochée. Attente : correction REMIX-APPLI, puis CI.

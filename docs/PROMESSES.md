@@ -122,4 +122,4 @@
 - [ ] 2026-12-16 Tutos parfaits avec les scénarios : chaque chapitre de bout en bout, fin de recette du tuto, tuto-sweep vert (plan V37)
 - [ ] 2026-12-16 : v37, scénarios Remix sur les 2 MP3 d'exemple de Benjamin (hors git) : créer un morceau en Simple et en Pro avec beaucoup de variantes. État : 15 scénarios écrits (7 Simple / 8 Pro, ScenariosRemixMp3.kt), livrés dans la BenStudio Test v37 (2026-12-17), à jouer par Benjamin.
 - [ ] 2026-12-17 : BenStudio Test : un bouton « Préparer mes 2 chansons » mène au Remix ; après relance, les 30 scénarios savent que les 2 chansons sont prêtes (lot REMIX-IMPORT-INT).
-- [ ] 2026-12-17 : envoyer la BenStudio Test v37.4 (Remix réparé : son au ▶, message « dépasse », Découper, tuto fermé, pads) dès qu'elle est prête, vers 18 h 30 (go donné d'avance).
+- [x] 2026-12-17 : envoyer la BenStudio Test v37.4 (Remix réparé : son au ▶, message « dépasse », Découper, tuto fermé, pads) dès qu'elle est prête, vers 18 h 30 (go donné d'avance). Tenu à 18 h 32 (eq/bentest-v374 a17d2a76, sha256 d674ad68…).

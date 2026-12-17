@@ -17,9 +17,9 @@ object ScenariosRemix {
 
     /**
      * Lot REMIX-BANC-V374 (D1): the studio once the launch page has gone, with a tutorial left open by an earlier run
-     * (its panel covered the lower half of every Remix screen) quit first: « Chapitres », then « Quitter le tuto ».
+     * (its panel covered the lower half of every Remix screen) quit first: « Chapitres », then « Quitter le tuto »; a panel still there is a red light, never skipped in silence.
      */
-    private const val STUDIO = "studio;pasvu=launch_page@5000;tapsi=tuto_chapters;tapsi=tuto_quit"
+    private const val STUDIO = "studio;pasvu=launch_page@5000;tapsi=tuto_chapters;tapsi=tuto_quit;pasvu=tuto_panel@3000"
 
     /** The bench's own setup touches, not a scenario's gestures (ScenariosRemixTest counts 3 to 8 of those). */
     val MISE_EN_PLACE = setOf("tapsi=tuto_chapters", "tapsi=tuto_quit", "tapsi=notice_close", "tapsi=cut_close", "tapsi=import_go")
@@ -73,13 +73,14 @@ object ScenariosRemix {
             "Le bout part sur un pad live (un message le dit) ; ✕ ramène au Remix.", 30,
             "$DECOUPE;tap=cut_auto;tap=cut_auto_0;tap=cut_to_pads;tapsi=cut_pads_again_yes;vu=cut_message@8000;tap=cut_close"),
         // REMIX-BANC-V374 (D4): the « Clap » pad (one shot, sounds at once, the song stopped), not the first one, a loop
-        // that waits for the transport (crest 0.0): heard by the probe without the transport (« crete »).
+        // that waits for the transport (crest 0.0): heard by the probe without the transport (« crete »), its peak read
+        // once just before the touch (« tampon0 ») so an earlier sound cannot pass for the Clap.
         scen("pads_carte", "Live, l'onglet Pads, touche le pad « Clap », puis « Tout couper »",
             "Le Clap sonne tout de suite, même morceau arrêté ; « Tout couper » arrête tout.", 30,
-            "$STUDIO;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_1;crete;tap=live_pads_full_stop;arret"),
+            "$STUDIO;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tampon0;tap=live_full_pad_1;crete;tap=live_pads_full_stop;arret"),
         scen("pads_plein_ecran", "Live, l'onglet Pads, touche le pad « Clap », puis ferme",
             "Les pads prennent tout l'écran, gros et lisibles ; le Clap sonne tout de suite ; fermer ramène au Live sans couper l'appli.", 30,
-            "$STUDIO;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_1;crete;tap=live_pads_full_close;pasvu=live_pads_full;vu=live_screen"),
+            "$STUDIO;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tampon0;tap=live_full_pad_1;crete;tap=live_pads_full_close;pasvu=live_pads_full;vu=live_screen"),
         scen("annuler_morceau", "Découper en « Un bout », « Dans le morceau », ✕, puis Annuler en haut",
             "Le bout part dans le morceau (une piste audio en plus) ; Annuler en haut l'enlève : le morceau redevient comme avant.", 35,
             "$DECOUPE;tap=cut_auto;tap=cut_auto_0;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;unde=top_undo,thumb_undo;egalprojet"),

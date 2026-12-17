@@ -15,8 +15,8 @@ import com.pocketstudio.bentest.Scenarios.Scenario
 object ScenariosRemixMp3 {
     const val SERIE = "Remix MP3"
 
-    /** Pro mode, Sons, Remix, with a split song (grey otherwise: the run's first step was skipped). */
-    private const val PRO = "studio;pasvu=launch_page@5000;tap=top_mode;tap=mode_card_pro;tap=tab_Sons;tap=sons_Remix;vu=remix_start@8000;grissans=^remix_project\$~il faut une chanson séparée en Remix (refais la première étape du Remix)"
+    /** Pro mode, Sons, Remix; after the bench's reset the Remix opens on its home, so the first split song is put in the project first (grey without one). */
+    private const val PRO = "studio;pasvu=launch_page@5000;tap=top_mode;tap=mode_card_pro;tap=tab_Sons;tap=sons_Remix;vu=remix_start@8000;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project\$~il faut une chanson séparée en Remix (refais la première étape du Remix)"
 
     /** Simple mode keeps the Remix page (« Mon morceau » to go back). */
     private const val SIMPLE = "$PRO;tap=top_mode;tap=mode_card_simple;vu=remix_back@8000"

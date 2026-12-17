@@ -67,7 +67,9 @@ class ScenariosRemixTest {
             assertTrue(s.id, s.id.startsWith("remix_") && s.geste.orEmpty().startsWith(ScenariosRemix.PREFIXE))
             assertTrue("${s.id}: ses gestes", s.label.isNotBlank())
             assertTrue("${s.id}: sa réponse attendue", s.oracle.isNotBlank())
-            val n = ops(s).count { it.substringBefore('=') in gestures }
+            // REMIX-PLANTAGE (4): « tapsi=import_go » confirms the sheet of « tapexpsans=use_… » (the robot puts the song in
+            // the project itself when the reset left none): setup, not one of the scenario's gestures, as tapexpsans.
+            val n = ops(s).count { it.substringBefore('=') in gestures && it != "tapsi=import_go" }
             // The « Remix MP3 » series first goes to its mode and back home to reopen: its own bounds (ScenariosRemixMp3Test).
             assertTrue("${s.id}: $n gestes", n in (if (s in ScenariosRemixMp3.LISTE) 3..16 else 3..8))
             for (op in ops(s)) assertTrue("${s.id}: $op", op.substringBefore('=') in ScenariosTour10.OPS)

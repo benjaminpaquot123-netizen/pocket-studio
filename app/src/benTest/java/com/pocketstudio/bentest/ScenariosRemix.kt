@@ -18,8 +18,8 @@ object ScenariosRemix {
     /** Lot REMIX-BANC-V36: the Remix once the launch page has gone (v36 acted under it), its page drawn. */
     private const val REMIX = "studio;pasvu=launch_page@5000;tap=tab_Sons;tap=sons_Remix;vu=remix_start@8000"
 
-    /** The same, grey (not red) on a phone without a separated song. */
-    private const val CHANSON = "$REMIX;grissans=^remix_project$~il faut une chanson séparée en Remix"
+    /** The same with the first separated song put in the project (the bench reset brings the Remix back to its home), grey (not red) without one. */
+    private const val CHANSON = "$REMIX;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$~il faut une chanson séparée en Remix"
 
     /** The cut screen of the project's song, from the studio. */
     private const val DECOUPE = "$CHANSON;tap=remix_cut_thumb;vu=cut_screen@10000"
@@ -61,12 +61,12 @@ object ScenariosRemix {
         scen("un_bout_pad", "Découper en « Un bout », « Sur un pad », puis ✕",
             "Le bout part sur un pad live (un message le dit) ; ✕ ramène au Remix.", 30,
             "$DECOUPE;tap=cut_auto;tap=cut_auto_0;tap=cut_to_pads;tapsi=cut_pads_again_yes;vu=cut_message@8000;tap=cut_close"),
-        scen("pads_carte", "Live, l'onglet Pads, touche le premier pad, puis ■ en bas",
-            "Le bout envoyé sur le pad sonne, de sa couleur, en mesure ; ■ l'arrête.", 30,
-            "studio;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads@5000;tap=live_pad_0;sonne;arreter;arret"),
-        scen("pads_plein_ecran", "Live, Pads, « Plein écran », touche le premier pad, puis ferme",
+        scen("pads_carte", "Live, l'onglet Pads, touche le premier pad, puis « Tout couper »",
+            "Le bout envoyé sur le pad sonne, de sa couleur, en mesure ; « Tout couper » l'arrête.", 30,
+            "studio;pasvu=launch_page@5000;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_0;sonne;tap=live_pads_full_stop;arret"),
+        scen("pads_plein_ecran", "Live, l'onglet Pads, touche le premier pad, puis ferme",
             "Les pads prennent tout l'écran, gros et lisibles ; le premier joue ton bout ; fermer ramène au Live sans couper l'appli.", 30,
-            "studio;tap=tab_Live;tap=live_tab_Pads;tap=live_pads_fullscreen;vu=live_pads_full@5000;tap=live_full_pad_0;sonne;tap=live_pads_full_stop;tap=live_pads_full_close;pasvu=live_pads_full"),
+            "studio;pasvu=launch_page@5000;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_0;sonne;tap=live_pads_full_close;pasvu=live_pads_full;vu=live_screen"),
         scen("annuler_morceau", "Découper en « Un bout », « Dans le morceau », ✕, puis Annuler en haut",
             "Le bout part dans le morceau (une piste audio en plus) ; Annuler en haut l'enlève : le morceau redevient comme avant.", 35,
             "$DECOUPE;tap=cut_auto;tap=cut_auto_0;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;unde=top_undo,thumb_undo;egalprojet"),
@@ -75,7 +75,7 @@ object ScenariosRemix {
             "$PHRASES;memo=cut_count;retour;vu=remix_project@5000;tap=remix_cut_thumb;vu=cut_screen@10000;egal=cut_count"),
         scen("mes_bouts", "Structure, « Mes bouts », la puce « Batterie », puis ✕",
             "« Mes bouts » ouvre l'atelier sur la moitié de l'écran ; « Batterie » ne garde que les bouts de batterie ; ✕ le referme.", 25,
-            "studio;tap=tab_Structure;tap=my_pieces;vu=my_pieces_sheet@5000;tapsi=workshop_filter_drums;tap=workshop_back;pasvu=my_pieces_sheet"),
+            "studio;pasvu=launch_page@5000;tap=tab_Structure;vu=my_pieces@8000;tap=my_pieces;vu=my_pieces_sheet@5000;tapsi=workshop_filter_drums;tap=workshop_back;pasvu=my_pieces_sheet"),
         scen("sauver_rouvrir", "Sons, Remix, retour à l'accueil, « Continuer », puis Sons, Remix",
             "Rien n'est perdu : ta chanson découpée, tes bouts, leurs couleurs et tes pads sont tous là, comme avant.", 40,
             "$CHANSON;vu=remix_project@8000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tap=sons_Remix;vu=remix_project@8000;vu=remix_cut_thumb;egalprojet"),

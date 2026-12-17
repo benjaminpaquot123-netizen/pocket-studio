@@ -165,4 +165,30 @@ class PreparerChansonsTest {
         assertEquals(listOf("use_a", "import_go"), e.touches)
         assertTrue(r.toString(), "remix_project" in e.tags)
     }
+
+    /**
+     * REMIX-PLANTAGE (4): after the bench's reset the Remix opens on its home, no song in the project, the separated
+     * songs still on the shelf. A Pro and a Simple scenario put the first one in the project themselves before waiting
+     * for remix_project, instead of going grey « il faut une chanson séparée ».
+     */
+    @Test
+    fun theScenariosOpenTheFirstSeparatedSongThemselves() {
+        val pro = ScenariosRemix.LISTE.first { it.id == "remix_ouvrir" }
+        val simple = ScenariosRemix.LISTE.first { "mode_card_simple" in it.geste.orEmpty() }
+        for (s in listOf(pro, simple)) {
+            val ops = s.geste.orEmpty().removePrefix(ScenariosRemix.PREFIXE).split(';')
+            val debut = ops.indexOf("vu=remix_start@8000") + 1
+            val fin = ops.indexOfFirst { it.startsWith("grissans=") }
+            assertTrue(ops.toString(), debut > 0 && fin >= debut)
+            val e = Ecran(mutableSetOf("remix_start", "stems_a", "stems_b", "use_a", "use_b")) { tag, tags ->
+                when (tag) {
+                    "use_a" -> tags += listOf("song_import", "import_go", "import_cancel")
+                    "import_go" -> { tags -= setOf("song_import", "import_go", "import_cancel"); tags += "remix_project" }
+                }
+            }
+            val r = runCatching { joueur(e).jouerRecette("remix_z", ops.subList(debut, fin + 1).joinToString(";")) }
+            assertTrue("${s.id}: $r", r.isSuccess && "remix_project" in e.tags)
+            assertEquals(s.id, listOf("use_a", "import_go"), e.touches)
+        }
+    }
 }

@@ -89,6 +89,25 @@ class ScenariosRemixTest {
         }
     }
 
+    /**
+     * REMIX-PLANTAGE (5): on a phone the Live's « Pads » tab opens the pads on the whole screen (LiveScreen « choose »),
+     * the pads card (live_pads, its « Plein écran ») is never shown there; « Mes bouts » only shows once the Structure
+     * is up. Each recipe waits for the studio (launch_page gone), then for the tag it touches.
+     */
+    @Test
+    fun thePadsAndPiecesStepsFollowThePhonesScreens() {
+        val byId = ScenariosRemix.LISTE.associateBy { it.id }
+        for (id in listOf("remix_pads_carte", "remix_pads_plein_ecran", "remix_mes_bouts")) {
+            val o = ops(byId.getValue(id))
+            assertEquals(o.toString(), listOf("studio", "pasvu=launch_page@5000"), o.take(2))
+            assertTrue(o.toString(), o.none { it == "tap=live_pads_fullscreen" || it.startsWith("vu=live_pads@") })
+            val pads = o.indexOf("tap=live_tab_Pads")
+            if (pads >= 0) assertTrue(o.toString(), o.getOrNull(pads + 1)?.startsWith("vu=live_pads_full@") == true)
+            val pieces = o.indexOf("tap=my_pieces")
+            if (pieces >= 0) assertTrue(o.toString(), o.getOrNull(pieces - 1)?.startsWith("vu=my_pieces@") == true)
+        }
+    }
+
     /** No scenario replays a recipe the robot already has. */
     @Test
     fun noScenarioDuplicatesAnother() {

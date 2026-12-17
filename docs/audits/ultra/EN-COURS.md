@@ -761,3 +761,4 @@
 - 2026-12-17 18:55 : REMIX-APPLI-V374 correction fini 2ba7e0f3e (carte du message : part au changement d'onglet, attend sous l'accueil), entrée par cherry-pick (3b3e6bf60 + ce commit), garde rc 0 ; CI sur la tête.
 - 2026-12-17 19:00 : go « 1A » de Benjamin : v37.5 depuis 4e251c01a, compilation confiée à REMIX-BANC-V374 (eq/bentest-v375).
 - 2026-12-17 19:05 : CI 1225 (4e251c01a) verte. REMIX-APPLI-V374 archivée, coût final 13,26 $. Au travail : REMIX-BANC-V374 (compilation v37.5).
+- 2026-12-17 18:31Z : BenStudio Test v37.5 livrée (eq/bentest-v375 175f9ae4, versionCode 42, sha256 22135aec…) ; REMIX-BANC-V374 archivée, coût final 8,81 $.

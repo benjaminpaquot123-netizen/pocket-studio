@@ -16,19 +16,20 @@ object ScenariosRemix {
     const val PAQUET = "remix"
 
     /**
+     * REMIX-FABLE-V376: what a scenario before may have left over the page (the « goes past the end » notice, the cut
+     * screen, the song's board under it), closed in that order; each step only acts when its target is there.
+     * It comes before « studio » too: the cut and the workshop hide the studio's bars, which « studio » looks for.
+     */
+    const val MENAGE = "tapsi=pad_pick_cancel;tapsi=cut_pads_again_no;tapsi=tempo_close;tapsi=notice_close;tapsi=cut_close;tapsi=workshop_back;tapsi=board_close;tapsi=live_pads_full_close"
+
+    /**
      * Lot REMIX-BANC-V374 (D1): the studio once the launch page has gone, with a tutorial left open by an earlier run
      * (its panel covered the lower half of every Remix screen) quit first: « Chapitres », then « Quitter le tuto »; a panel still there is a red light, never skipped in silence.
      */
-    const val STUDIO = "studio;pasvu=launch_page@5000;tapsi=tuto_chapters;tapsi=tuto_quit;pasvu=tuto_panel@3000"
+    const val STUDIO = "$MENAGE;studio;pasvu=launch_page@5000;tapsi=tuto_chapters;tapsi=tuto_quit;pasvu=tuto_panel@3000"
 
     /** The bench's own setup touches, not a scenario's gestures (ScenariosRemixTest counts 3 to 8 of those). */
     val MISE_EN_PLACE = setOf("tapsi=tuto_chapters", "tapsi=tuto_quit", "tapsi=notice_close", "tapsi=cut_close", "tapsi=workshop_back", "tapsi=board_close", "tapsi=import_go", "tapsi=live_pads_full_close", "tapsi=pad_pick_cancel", "tapsi=cut_pads_again_no", "tapsi=tempo_close", "tapsi=cut_message_ok")
-
-    /**
-     * REMIX-FABLE-V376: what a scenario before may have left over the page (the « goes past the end » notice, the cut
-     * screen, the song's board under it), closed in that order; each step only acts when its target is there.
-     */
-    const val MENAGE = "tapsi=pad_pick_cancel;tapsi=cut_pads_again_no;tapsi=tempo_close;tapsi=notice_close;tapsi=cut_close;tapsi=workshop_back;tapsi=board_close;tapsi=live_pads_full_close"
 
     /** REMIX-FABLE-V376: a tutorial that came back (a song just loaded, a page just opened) is quit again, and seen gone. */
     const val SANS_TUTO = "tapsi=tuto_chapters;tapsi=tuto_quit;pasvu=tuto_panel@3000"

@@ -450,7 +450,7 @@ fun CutScreen(
                   }
                   // Tour 6, R3 (seat B a, screen 28: « plus aucun outil listé »): something waits below, the bottom fades.
                   if (scrolls && scroll.canScrollForward) ScrollMore(Modifier.align(Alignment.BottomCenter))
-                  if (hint != null && hint.hidden > 0 && scroll.value == 0) PiecesBelowChip(hint, Modifier.align(Alignment.BottomEnd).offset { androidx.compose.ui.unit.IntOffset(0, -hint.lift) }.padding(end = 12.dp, bottom = 8.dp))
+                  if (hint != null && hint.hidden > 0 && scroll.value == 0) PiecesBelowChip(hint, scope, Modifier.align(Alignment.BottomEnd).offset { androidx.compose.ui.unit.IntOffset(0, -hint.lift) }.padding(end = 12.dp, bottom = 8.dp))
                 }
                 if (wide) {
                     Row(Modifier.weight(1f).padding(start = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -556,10 +556,13 @@ private class PiecesBelow(val scroll: androidx.compose.foundation.ScrollState) {
     }
 }
 
-/** « ↓ 6 autres », as the lists' chip (rule 17 of docs/DESIGN.md), floating over the column's corner: a touch brings them up. */
+/**
+ * « ↓ 6 autres », as the lists' chip (rule 17 of docs/DESIGN.md), floating over the column's corner: a touch brings them up.
+ * REMIX-FABLE-V376 (D6): the scroll runs in the screen's [scope], not the chip's own: the chip leaves the page as soon as
+ * the column moves, which cancelled its own scroll after a few pixels and left the pieces out of sight.
+ */
 @Composable
-private fun PiecesBelowChip(state: PiecesBelow, modifier: Modifier) {
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
+private fun PiecesBelowChip(state: PiecesBelow, scope: kotlinx.coroutines.CoroutineScope, modifier: Modifier) {
     val margin = with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.toPx() }
     val shape = RoundedCornerShape(50)
     Row(

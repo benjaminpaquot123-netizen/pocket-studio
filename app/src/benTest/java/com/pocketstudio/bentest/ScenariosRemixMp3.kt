@@ -16,7 +16,7 @@ object ScenariosRemixMp3 {
     const val SERIE = "Remix MP3"
 
     /** Studio with any open tutorial quit ([ScenariosRemix.STUDIO]), Pro mode, Sons, Remix; after the bench's reset the Remix opens on its home, so the first split song is put in the project first (grey without one). */
-    private const val PRO = "${ScenariosRemix.STUDIO};${ScenariosRemix.MENAGE};tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=top_mode;tap=mode_card_pro;${ScenariosRemix.VERS_REMIX};tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project\$@8000~il faut une chanson séparée en Remix (refais la première étape du Remix);${ScenariosRemix.CHANSON_PROPRE}"
+    private const val PRO = "${ScenariosRemix.STUDIO};tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=top_mode;tap=mode_card_pro;${ScenariosRemix.VERS_REMIX};tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project\$@8000~il faut une chanson séparée en Remix (refais la première étape du Remix);${ScenariosRemix.CHANSON_PROPRE}"
 
     /** Simple mode keeps the Remix page (« Mon morceau » to go back). */
     private const val SIMPLE = "$PRO;tap=top_mode;tap=mode_card_simple;vu=remix_back@8000"
@@ -60,7 +60,7 @@ object ScenariosRemixMp3 {
         scen(
             "s_ordre", "Simple, les coups d'abord : avec remix-exemple-1.mp3 déjà séparé dans Remix, « Découper » en « Coups », coche le premier, « Sur un pad », ✕, puis seulement ▶ du Remix, ■, rouvre",
             "Le coup part sur un pad (un message le dit) ; ensuite ▶ joue la chanson sans silence ni saturation ; rouvert, le pad et le morceau sont là.", 75,
-            SIMPLE + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_2;vu=cut_piece_0@15000;tap=cut_piece_0;tap=cut_to_pads;tapsi=cut_pads_again_yes;vu=cut_message@8000;tap=cut_close;tap=remix_play;sonne;propre;tap=remix_play;arret;memoprojet;choix;tap=launch_continue;pause=1500;vuexp=^tab_;egalprojet",
+            SIMPLE + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_2;vu=cut_piece_0@15000;tap=cut_piece_0;tap=cut_to_pads;tapsi=cut_pads_again_yes;tapsi=pad_pick_0;pasvu=pad_pick@3000;vu=cut_message@8000;tap=cut_close;tap=remix_play;sonne;propre;tap=remix_play;arret;memoprojet;choix;tap=launch_continue;pause=1500;vuexp=^tab_;egalprojet",
         ),
         scen(
             "p_pistes", "Pro, voix seule puis sans batterie : avec remix-exemple-1.mp3 déjà séparé dans Remix, S sur la voix, ▶, S encore, M sur la batterie, ■, puis rouvre",

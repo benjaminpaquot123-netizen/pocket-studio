@@ -12,3 +12,6 @@
 - La phrase demandée l'interdit sur une 303 écrite : la corriger casse ce test ancien, hors de la liste de fichiers ; la phrase ne cite pas le test qu'elle remplace.
 - Notes, longueur et départ : `setHarmony` n'y touche pas (seule la base change, ce qui transpose ce qu'on entend).
 - Pistes pour une fiche neuve : (a) ne suivre la tonique que tant que la 303 n'a aucune note, et réécrire `V36AcidRootTest` sur une 303 vide ; ou (b) caler la base au geste « + Acid 303 » (`AppRoot.kt:2157`, `addAcid`) et retirer le recalage de `setHarmony`.
+
+## Relecture neuve (sous-agent, à l'aveugle) : OK
+- Aucun défaut. Remarque gardée telle quelle : `touchable = hasContent || pending` (LiveScreen.kt:1573) laisse un pad vide en attente s'éclairer au toucher ; hors phrase, non changé.

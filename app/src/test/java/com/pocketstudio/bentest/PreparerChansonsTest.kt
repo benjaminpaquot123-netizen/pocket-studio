@@ -187,9 +187,31 @@ class PreparerChansonsTest {
                 }
             }
             val r = runCatching { joueur(e).jouerRecette("remix_z", ops.subList(debut, fin + 1).joinToString(";")) }
-            assertTrue("${s.id}: $r", r.isSuccess && "remix_project" in e.tags)
+            assertTrue("${s.id}: $r", r.getOrNull().orEmpty().startsWith("vérifié") && "remix_project" in e.tags)
             assertEquals(s.id, listOf("use_a", "import_go"), e.touches)
         }
+    }
+
+    /**
+     * REMIX-PLANTAGE (4), fresh review: « Mettre dans mon projet » may show the song in the project a moment after the
+     * touch; the scenarios wait for it before going grey, instead of reading the screen once.
+     */
+    @Test
+    fun aSongShownLateInTheProjectIsWaitedFor() {
+        val s = ScenariosRemix.LISTE.first { it.id == "remix_ouvrir" }
+        val ops = s.geste.orEmpty().removePrefix(ScenariosRemix.PREFIXE).split(';')
+        val debut = ops.indexOf("vu=remix_start@8000") + 1
+        val fin = ops.indexOfFirst { it.startsWith("grissans=") }
+        val tags: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+        tags += listOf("remix_start", "stems_a", "use_a")
+        val e = Ecran(tags) { tag, t ->
+            when (tag) {
+                "use_a" -> t += listOf("song_import", "import_go")
+                "import_go" -> { t -= setOf("song_import", "import_go"); Thread { Thread.sleep(1_500); t += "remix_project" }.start() }
+            }
+        }
+        val r = runCatching { joueur(e).jouerRecette("remix_z", ops.subList(debut, fin + 1).joinToString(";")) }
+        assertTrue(r.toString(), r.getOrNull().orEmpty().startsWith("vérifié"))
     }
 
     /**

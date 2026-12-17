@@ -82,10 +82,12 @@ object ScenariosRemixMp3 {
             "Le Mix s'ouvre ; la chanson joue sans les autres instruments, sans silence ni saturation ; rouvert, la piste « Autres » est toujours coupée.", 70,
             PRO + ";tap=stem_mute_2;tap=tab_Mix;pause=1000;jouer;sonne;pause=5000;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
+        // REMIX-FABLE-V376 (D5): on a short phone the half sheet's list is 120 dp high: the song's card is in sight, its
+        // tiles start under the fold and the robot has no scroll. The card says the pieces are there; « etagere » sees the tiles.
         scen(
             "p_melange", "Pro, mélange des deux chansons : avec remix-exemple-1.mp3 et remix-exemple-2.mp3 déjà séparés dans Remix, coupe un bout de chacune, puis Structure, « Mes bouts », ✕, l'onglet Mix, ▶, rouvre",
             "« Mes bouts » montre des bouts des deux chansons, chacun de sa couleur ; le morceau mêlé joue sans silence ni saturation ; rouvert, les pistes des deux sont là.", 90,
-            PRO + ";tap=tab_Structure;tap=my_pieces;vu=my_pieces_sheet@5000;vuexp=^workshop_tile_;tap=workshop_back;pasvu=my_pieces_sheet;tap=tab_Mix;jouer;sonne;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
+            PRO + ";tap=tab_Structure;tap=my_pieces;vu=my_pieces_sheet@5000;vuexp=^workshop_card_;tap=workshop_back;pasvu=my_pieces_sheet;tap=tab_Mix;jouer;sonne;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
         scen(
             "p_annuler_refaire", "Pro, annuler puis refaire : avec remix-exemple-2.mp3 déjà séparé dans Remix, « Découper » en « Un bout », « Dans le morceau », ✕, Annuler en haut, puis Refaire, rouvre",

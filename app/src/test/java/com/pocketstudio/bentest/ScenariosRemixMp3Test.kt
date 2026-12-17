@@ -70,7 +70,7 @@ class ScenariosRemixMp3Test {
         val recipes = liste.map(::recipe)
         assertEquals(recipes.size, recipes.toSet().size)
         val all = recipes.joinToString(";")
-        assertTrue("tempo changé", Regex("top_tempo_(plus|minus)").containsMatchIn(all))
+        assertTrue("tempo changé", Regex("tap=tempo_(plus|minus)").containsMatchIn(all))
         assertTrue("au tempo", "remix_follow_tempo" in all)
         assertTrue("trois coupes différentes", Regex("cut_auto_(\\d)").findAll(all).map { it.groupValues[1] }.toSet().size >= 3)
         assertTrue("annuler puis refaire", Regex("top_undo|cut_undo").containsMatchIn(all) && "top_redo" in all)
@@ -80,7 +80,10 @@ class ScenariosRemixMp3Test {
         for (n in generic) assertTrue("$n jamais utilisé", liste.count { n in it.label } >= 4)
         // A different order: not every scenario starts the same way after its mode.
         val setup = setOf("tap=top_mode", "tap=mode_card_simple", "vu=remix_back@8000")
-        val firsts = liste.map { s -> ops(s).dropWhile { !it.startsWith("grissans=") }.drop(1).firstOrNull { it !in setup } }
+        val firsts = liste.map { s -> ops(s).dropWhile { !it.startsWith("grissans=") }.drop(1).firstOrNull {
+            // REMIX-FABLE-V376: the tidying after a song is loaded (tuto quit, notice and cut closed, « pasvu ») is setup too.
+            it !in setup && it !in ScenariosRemix.MISE_EN_PLACE && !it.startsWith("pasvu=")
+        } }
         assertTrue("ordre des étapes : $firsts", firsts.toSet().size >= 6)
         val styles = liste.map { it.label.substringBefore(':') }.toSet()
         assertTrue("styles ou recettes : ${styles.size}", styles.size >= liste.size)

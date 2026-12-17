@@ -386,7 +386,8 @@ class GuideViewModel(
             val cards = if (cardId == SHARE_READY) listOf(cardId to optionId, READY to "", SHARE_REMIX to "keep") else listOf(cardId to optionId)
             cards.fold(p) { q, (id, option) ->
                 // A card put off (« Plus tard ») stays put off: the share only answers cards still open.
-                if (q.guide.statusOf(id).let { it.settled || id != cardId && it == GuideStatus.LATER }) q
+                // TUTO-9-V37: the share itself is a fact: a share.ready card passed over before still ticks.
+                if (q.guide.statusOf(id).let { (if (id == cardId && id == SHARE_READY) it.done else it.settled) || id != cardId && it == GuideStatus.LATER }) q
                 else q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
             }
         }

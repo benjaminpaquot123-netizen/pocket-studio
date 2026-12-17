@@ -1,5 +1,7 @@
 # Avancement
 
+- 2026-12-17 08:00 : paquet 37 entré (tuto9-v37, avance rapide, pré-vol vert ; CI derrière). Benjamin veut la v37 maintenant : paquet 38 (petits-v37 + boutons-v37) puis BenStudio Test v37 (BENTEST-V37).
+- Prochaine étape exacte : entrée du paquet 38 (PORTAIL-P38), « base finale » à BENTEST-V37, puis v38 : CONTROLES-V37, PIANO-TOUCHER, PAD-VIDE, HARMONIE-303 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-17 : paquet 36 entré (b40665c46, CI 1211 verte) ; TUTO-9-V37 ouvert ; PETITS-V37 fini, attend le paquet 37.
 - Prochaine étape exacte : au « fini » de TUTO-9-V37, paquet 37 (petits-v37 + tuto9-v37), puis BANC-EXPORTRUN, CONTROLES-V37 (`docs/audits/ultra/EN-COURS.md`).
 - 2026-12-17 : paquet 35 entré (6de20d9a1, CI 1210 verte sur 9c40c1f4c) ; paquet 36 monté (banc-coquille3 + banc-instables-v37), pré-vol fait, CI à lancer par le chef.

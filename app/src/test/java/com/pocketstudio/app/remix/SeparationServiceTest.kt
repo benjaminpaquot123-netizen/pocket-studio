@@ -288,8 +288,10 @@ class SeparationServiceTest {
         // REMIX-PLANTAGE: the app closed while the 174 MB model came for an imported song; on the next
         // start the Remix page must say the import was interrupted, not forget it.
         val gate = java.util.concurrent.CountDownLatch(1)
+        val asked = java.util.concurrent.CountDownLatch(1)
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
         server.createContext("/htdemucs.onnx") { ex ->
+            asked.countDown()
             gate.await(30, java.util.concurrent.TimeUnit.SECONDS)
             ex.sendResponseHeaders(500, -1)
             ex.close()
@@ -299,12 +301,15 @@ class SeparationServiceTest {
             val sha = MessageDigest.getInstance("SHA-256").digest(modelBytes).joinToString("") { "%02x".format(it) }
             SeparationModel.SPEC = VerifiedFile("http://127.0.0.1:${server.address.port}/htdemucs.onnx", "htdemucs.onnx", sha, modelBytes.size.toLong())
             separate(FakeWork())
-            waitUntil("the model download never started") { SeparationJob.state.value is SeparationState.DownloadingModel }
+            waitUntil("the model download never started") { asked.count == 0L }
+            assertTrue(SeparationJob.state.value is SeparationState.DownloadingModel)
             assertTrue("no trace of the song while its model downloads", SeparationJob.marker(app).isFile)
             assertTrue(SeparationJob.marker(app).readText().contains("Chanson"))
-        } finally {
             gate.countDown()
             waitUntil("the download never ended") { !SeparationJob.state.value.busy }
+            assertFalse("a failed download left the marker behind", SeparationJob.marker(app).exists())
+        } finally {
+            gate.countDown()
             server.stop(0)
         }
     }

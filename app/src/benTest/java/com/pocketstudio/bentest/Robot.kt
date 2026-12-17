@@ -21,6 +21,7 @@ import com.pocketstudio.app.BuildConfig
 import com.pocketstudio.app.MainActivity
 import com.pocketstudio.app.export.WavExporter
 import com.pocketstudio.app.journey.Journey
+import com.pocketstudio.app.journey.JourneyDriver
 import com.pocketstudio.app.report.CrashReporter
 import com.pocketstudio.app.report.JournalJson
 import com.pocketstudio.app.rhythm.RhythmViewModel
@@ -1152,4 +1153,21 @@ internal class Pose(private val essai: EssaiEclair, private val j: Journey) : Pr
     private fun closeGuide() {
         if (j.exists("guide_panel")) runCatching { j.tap("guide_bar") }
     }
+}
+
+/**
+ * v37.6 (lot REMIX-FABLE-V376, D4/D5): the robot's finger over [InAppDriver]. Two things a finger does that the
+ * driver alone did not: it brings a control into view through nested lists from the outside in (the Découpe's own
+ * page holds the list of pieces: scrolled from the inside out against a clipped list, the page went too far and the
+ * control left by the top), and it does not press what no finger could reach (a control clipped to nothing was
+ * pressed at the window's corner, and the step went on as if touched).
+ */
+internal class Portee(
+    private val d: InAppDriver,
+    private val main: MainThread,
+    private val windows: () -> List<View> = { WindowInspector.getGlobalWindowViews() },
+) : JourneyDriver by d {
+    override fun scrollTo(tag: String) = d.scrollTo(tag)
+
+    override fun click(tag: String) = d.click(tag)
 }

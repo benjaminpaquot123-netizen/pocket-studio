@@ -144,4 +144,16 @@ object Reprise {
         Regex("part sheet neither said « Fait » nor closed after (\\d+) ms") to "la fiche de la partie n'a ni dit « Fait » ni fermé en $1 ms",
         Regex("main thread busy for (\\d+) ms") to "le fil principal est occupé depuis $1 ms",
     )
+
+    /** v37.6 (D4): the note when a tutorial's panel shows again after a scenario quit it. */
+    const val TUTO_REVENU = "tuto revenu : son panneau est à l'écran alors qu'un scénario l'avait quitté"
+
+    /** v37.6 (D4): true when the tutorial's panel is among [tags] (the screen) after a test already ended in [lines]. */
+    fun tutoRevenu(lines: List<Carnet.Ligne>, tags: Collection<String>): Boolean = false
+
+    /** v37.6 (D4): why the mark [why] names was not found, from [tags] (the screen then): the mark, the screen, what covers it. */
+    fun pourquoi(why: String, tags: Collection<String>): String? = null
+
+    /** v37.6 (D4): the last test of [lines] when it failed on a mark, with [pourquoi]'s words for it. */
+    fun pourquoiDernier(lines: List<Carnet.Ligne>, tags: Collection<String>): Pair<String, String>? = null
 }

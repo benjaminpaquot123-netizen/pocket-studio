@@ -155,8 +155,11 @@ object Robot {
             // The checklist and a retest offer every scenario too.
             TOUT -> ToutTester(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes().let { tout ->
                 // Lot BENTEST-V19: the v19 checks are « Tout tester »'s first steps.
-                val v19 = Retest.v19EnTete(tout, Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.TOUS).etapes())
-                if (!retest || retest(context) != null) Retest.avecScenarios(v19, Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.COMPLET).etapes()) else v19
+                val scen = Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.TOUS).etapes()
+                val v19 = Retest.v19EnTete(tout, scen)
+                // Lot BOUTONS-V37: the same steps as [start]'s run (the Remix, the tutorials, the recette controls too),
+                // so the two home buttons count what is really played.
+                RecetteRobot.avecRecettes(if (!retest || retest(context) != null) Retest.avecScenarios(v19, scen) else v19, scen)
             }
             OREILLE -> QuestionsOreille(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
             MICRO -> EcouteMicro(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), MicroReel(context), HautParleurReel(context), carnet(context), sons(context), ailleurs = { SortieSon.lire(context) }).etapes()

@@ -10,6 +10,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -88,6 +91,8 @@ class BenTestActivity : ComponentActivity() {
                 else BenTestScreen(
                     etat = etat,
                     candidats = candidats,
+                    // Lot BOUTONS-V37: the failed ones are counted in the two home buttons.
+                    rates = 0,
                     granted = PERMISSIONS.map { (p, label) -> Triple(p, label, granted[p] == true) },
                     actions = BenTestActions(
                         allow = { p -> ask.launch(p) },
@@ -442,9 +447,11 @@ internal fun RecetteEcran(
 
 /**
  * The home (lot MENUS-V19, Benjamin 2026-12-05: « Pourquoi tester, qu'est-ce qui reste, parce qu'il y a trop de
- * menus »): what is left, counted, one main button, « Refaire les ratés » only when some failed. Lot MENU-TEST-1215
- * (M1, no sub-menu any more): every other test has its own button on this first screen, always shown; « Autres tests »
- * is a plain title (it replaces the folded list MenusV19Test opened with a touch).
+ * menus »). Lot BOUTONS-V37 (Benjamin 2026-12-17: « Avec les boutons clairs sur uniquement les tests jamais effectués
+ * ou recontrôlés uniquement »): two big buttons with their count, « Jamais testés (N) » and « À recontrôler (N) », N
+ * being what the run plays; what serves Benjamin (the Remix to import the MP3s, the ear, the microphone) stays shown;
+ * the tests that replay green steps fold under « Autres tests », opened with a touch (it replaces lot MENU-TEST-1215's
+ * M1, every button always shown, tested by MenuTest1215Test.everyTestHasItsButtonOnTheFirstScreen).
  */
 @Composable
 private fun Accueil(
@@ -453,44 +460,65 @@ private fun Accueil(
 ) {
     val ids = candidats.map { it.id }
     val feux = candidats.associate { it.id to it.feu }
-    val aControler = Retest.aControler(ids, feux).size
-    val jamais = Retest.jamaisJoues(ids, feux).size
+    val jamais = Retest.jamaisTestes(ids, feux)
+    val recontroler = Retest.aRecontroler(ids, feux)
+    var autres by rememberSaveable { mutableStateOf(false) }
     CompositionLocalProvider(LocalFolding provides false) {
         NeonCard(Modifier.testTag("bentest_reste")) {
             SectionLabel("Ce qui reste")
-            if (aControler == 0 && jamais == 0 && rates == 0) {
-                Text("Tout est fait : rien à contrôler, rien de neuf, aucun raté. Tu peux quand même relancer un test plus bas.", color = Neon.Acid, modifier = Modifier.testTag("bentest_reste_fini"))
-            } else {
-                Text("${pluriel(aControler, "correction")} à contrôler", color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_reste_controler"))
-                Text("${pluriel(jamais, "scénario")} jamais ${if (jamais > 1) "joués" else "joué"}", color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_reste_jamais"))
-                Text("${pluriel(rates, "raté")} de la dernière fois", color = Neon.TextPrimary, modifier = Modifier.testTag("bentest_reste_rates"))
+            if (jamais.isEmpty() && recontroler.isEmpty() && rates == 0) {
+                Text("Tout est fait : rien de neuf, rien à recontrôler. Les tests déjà verts sont dans « Autres tests ».", color = Neon.Acid, modifier = Modifier.testTag("bentest_reste_fini"))
+            }
+            Text(
+                "Avant : chargeur branché, volume à moitié. Le robot ne joue que ce qui est écrit sur le bouton.",
+                color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_controler_prepa"),
+            )
+            Button(
+                onClick = { actions.startRetest(jamais) }, enabled = jamais.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(top = 8.dp).testTag("bentest_jamais"),
+            ) {
+                Column(Modifier.fillMaxWidth()) {
+                    Text("Jamais testés (${jamais.size})", style = MaterialTheme.typography.titleMedium)
+                    Text("Les tests jamais passés sur ce téléphone, les nouveaux compris.", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Button(
+                onClick = { actions.startRetest(recontroler) }, enabled = recontroler.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(top = 8.dp).testTag("bentest_controler"),
+            ) {
+                Column(Modifier.fillMaxWidth()) {
+                    Text("À recontrôler (${recontroler.size})", style = MaterialTheme.typography.titleMedium)
+                    Text("Les corrections à vérifier et les tests rouges ou gris d'avant.", style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
     }
-    Text(
-        "Le robot contrôle d'abord les corrections, puis joue seulement ce qu'il n'a jamais joué. Avant : chargeur branché, volume à moitié.",
-        color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_controler_prepa"),
-    )
-    Button(
-        onClick = { actions.startRetest(Retest.controlerPuisDecouvrir(ids, feux)) },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("bentest_controler"),
-    ) { Text("Contrôler puis découvrir", style = MaterialTheme.typography.titleMedium) }
     if (rates > 0) OutlinedButton(onClick = actions.startRates, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("bentest_rates")) {
         Text("Refaire les ratés (${rates})")
     }
     CompositionLocalProvider(LocalFolding provides false) {
-        NeonCard {
-            Box(Modifier.fillMaxWidth().testTag("bentest_autres")) { SectionLabel("Autres tests") }
-            AutreTest("Tout tester", "Tout, environ 1 heure, sans rien toucher.", "bentest_tout", actions.startTout)
-            AutreTest("Scénarios rapides", "Débutant, moyen et pro, environ 7 minutes.", "bentest_scenarios", actions.startScenarios)
-            AutreTest("Remix", "La refonte du Remix : couper, ranger, pads, environ ${ScenariosRemix.MINUTES} minutes.", "bentest_remix", actions.startRemix)
+        NeonCard(Modifier.testTag("bentest_avec_toi")) {
+            SectionLabel("Avec toi")
+            AutreTest("Remix", "Importer tes MP3 et la refonte du Remix, environ ${ScenariosRemix.MINUTES} minutes.", "bentest_remix", actions.startRemix)
             AutreTest("Questions à l'oreille", "Tu réponds ✅ ou ❌ à ce que tu entends, 10 minutes.", "bentest_oreille", actions.startOreille)
-            AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
             AutreTest("Écoute au micro", "Le micro écoute le haut-parleur, pièce calme, 5 minutes.", "bentest_micro", micro)
-            AutreTest("Moteur seul", "3 morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
-            AutreTest("Moteur seul long", "Les 3 morceaux en boucle pendant 24 min, droit dans le moteur.", "bentest_moteur_seul_long", actions.startMoteurSeulLong)
-            AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
-            AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
+        }
+    }
+    CompositionLocalProvider(LocalFolding provides false) {
+        NeonCard {
+            Box(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { autres = !autres }.testTag("bentest_autres"),
+                contentAlignment = Alignment.CenterStart,
+            ) { SectionLabel(if (autres) "Autres tests ▲" else "Autres tests ▼ (déjà verts compris)") }
+            if (autres) {
+                AutreTest("Tout tester", "Tout, environ 1 heure, sans rien toucher.", "bentest_tout", actions.startTout)
+                AutreTest("Scénarios rapides", "Débutant, moyen et pro, environ 7 minutes.", "bentest_scenarios", actions.startScenarios)
+                AutreTest("Tests guidés", "Avec toi : casque, économie d'énergie, 5 minutes.", "bentest_guides", actions.startGuides)
+                AutreTest("Moteur seul", "3 morceaux de 40 s joués droit dans le moteur, sans écran de l'appli.", "bentest_moteur_seul", actions.startMoteurSeul)
+                AutreTest("Moteur seul long", "Les 3 morceaux en boucle pendant 24 min, droit dans le moteur.", "bentest_moteur_seul_long", actions.startMoteurSeulLong)
+                AutreTest("Essai éclair", "3 morceaux, 1 export, 1 question, 5 minutes.", "bentest_lancer", actions.start)
+                AutreTest("Retester les corrections", "Tu coches toi-même les étapes à refaire.", "bentest_retest", liste)
+            }
         }
     }
 }

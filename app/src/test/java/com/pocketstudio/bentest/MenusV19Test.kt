@@ -49,9 +49,9 @@ class MenusV19Test {
         compose.onNodeWithTag("bentest_reste").assertExists()
         compose.onNodeWithTag("bentest_controler").assertExists()
         compose.onNodeWithTag("bentest_controler_prepa").assertTextContains("chargeur", substring = true)
-        // Lot MENU-TEST-1215 (M1) replaces « folded by default, unfolded by a touch on bentest_autres »: no sub-menu,
-        // each other test is on the first screen, without a touch; « Autres tests » is a plain title.
-        compose.onNodeWithTag("bentest_autres").assertExists()
+        // Lot BOUTONS-V37 replaces lot MENU-TEST-1215's M1 (every other test on the first screen, without a touch): the
+        // tests that replay green steps are folded again under « Autres tests », opened by a touch.
+        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
         autres.forEach { compose.onNodeWithTag(it).assertExists() }
         partis.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
         noOldVersion()
@@ -67,7 +67,7 @@ class MenusV19Test {
         compose.onNodeWithTag("bentest_effacer").assertExists()
     }
 
-    /** « Ce qui reste » counts with Retest's own sums; the main button plays « Contrôler puis découvrir »; ratés only when some. */
+    /** « Ce qui reste » counts with Retest's own sums (lot BOUTONS-V37: on the two buttons); ratés only when some. */
     @Test
     fun whatIsLeftIsCountedAndTheRatesButtonOnlyWhenSome() {
         val check = Retest.CONTROLES.first()
@@ -82,13 +82,14 @@ class MenusV19Test {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRetest = { launched = it }), candidats, rates = rates) }
         val ids = candidats.map { it.id }
         val feux = candidats.associate { it.id to it.feu }
-        compose.onNodeWithTag("bentest_reste_controler").assertTextContains("1 correction", substring = true)
-        compose.onNodeWithTag("bentest_reste_jamais").assertTextContains("2 scénarios jamais joués", substring = true)
-        compose.onNodeWithTag("bentest_reste_rates").assertTextContains("3 ratés", substring = true)
+        // Lot BOUTONS-V37 replaces the three « Ce qui reste » lines and « Contrôler puis découvrir »: the counts are on
+        // the two buttons, « À recontrôler » plays the checks not green and the red or grey steps.
+        compose.onNodeWithTag("bentest_jamais").assertTextContains("Jamais testés (2)")
+        compose.onNodeWithTag("bentest_controler").assertTextContains("À recontrôler (1)")
         compose.onNodeWithTag("bentest_reste_fini").assertDoesNotExist()
         compose.onNodeWithTag("bentest_rates").assertExists()
         compose.onNodeWithTag("bentest_controler").performScrollTo().performClick()
-        assertEquals(Retest.controlerPuisDecouvrir(ids, feux), launched)
+        assertEquals(Retest.aRecontroler(ids, feux), launched)
         rates = 0
         compose.waitForIdle()
         compose.onNodeWithTag("bentest_rates").assertDoesNotExist()

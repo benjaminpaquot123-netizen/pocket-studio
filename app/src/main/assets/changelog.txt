@@ -1,4 +1,5 @@
-BenStudio Test v35 : la cymbale à sa place, le remix plus clair. Léodagan : « J'ai toujours eu du bol avec l'aléatoire, moi. »
-- Plus de sous-menu : chaque test a son bouton dès le premier écran.
-- Les tests déjà réussis en v34 ou avant ne reviennent plus.
-- Au premier lancement, les anciens rapports sont effacés, une seule fois.
+BenStudio Test v37 : le remix avec de vraies chansons, les tutos réparés. Karadoc : « Cette histoire de Graal, ça a assez traîné ! […] Préparez la fiesta, j'suis un héros ! »
+- Remix : nouveaux scénarios avec deux MP3, en mode simple et en mode pro.
+- Tutos réparés : le piano roll, le kit, les tutos 8 et 9.
+- Pads du Live plus fiables.
+- Le bouton « Remix » du menu test dit enfin la bonne chose.

@@ -111,7 +111,7 @@ class RecetteRepriseTest {
     @Test
     fun versionAndChangelog() {
         // Lot MENU-TEST-1215 (M4) replaces « the title reads the build's versionName » (VersionUniqueTest): v35.
-        assertEquals("BenStudio Test v35", BenTestVersion.TITRE)
+        assertEquals("BenStudio Test v37", BenTestVersion.TITRE)
         val gradle = File(app, "build.gradle.kts").readText()
         val code = Regex("if \\(benTest && envVersionCode == null\\) versionCode = (\\d+)").find(gradle)!!.groupValues[1].toInt()
         assertTrue("the benTest version code goes up from v22", code >= 22)

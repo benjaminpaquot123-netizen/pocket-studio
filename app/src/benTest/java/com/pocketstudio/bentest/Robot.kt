@@ -156,7 +156,9 @@ object Robot {
             TOUT -> ToutTester(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes().let { tout ->
                 // Lot BENTEST-V19: the v19 checks are « Tout tester »'s first steps.
                 val scen = Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.TOUS).etapes()
-                    .let { ChansonsRemix.garde(it, ChansonsRemix.noms(context)) }
+                    // The checklist (retest = false) still offers the Remix steps, and steps chosen by hand are played
+                    // as chosen; only the plain whole run gets the Remix guard (as in [start]).
+                    .let { if (retest && retest(context) == null) ChansonsRemix.garde(it, ChansonsRemix.noms(context)) else it }
                 val v19 = Retest.v19EnTete(tout, scen)
                 // Lot BOUTONS-V37: the same steps as [start]'s run (the Remix, the tutorials, the recette controls too),
                 // so the two home buttons count what is really played.
@@ -333,7 +335,7 @@ object Robot {
                 TOUT -> ToutTester(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
                     // The v19 checks run first (lot BENTEST-V19); a retest may have chosen scenarios: they run in the same list.
                     val scen = Scenarios(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
-                        .let { ChansonsRemix.garde(it, ChansonsRemix.noms(app)) }
+                        .let { if (retest(app) == null) ChansonsRemix.garde(it, ChansonsRemix.noms(app)) else it }
                     val v19 = Retest.v19EnTete(tout, scen)
                     // Lot H3 (G3): the recette's recipes are played too, after the rest.
                     RecetteRobot.avecRecettes(if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen), scen)

@@ -19,7 +19,7 @@ object ScenariosRemix {
      * Lot REMIX-BANC-V374 (D1): the studio once the launch page has gone, with a tutorial left open by an earlier run
      * (its panel covered the lower half of every Remix screen) quit first: « Chapitres », then « Quitter le tuto »; a panel still there is a red light, never skipped in silence.
      */
-    private const val STUDIO = "studio;pasvu=launch_page@5000;tapsi=tuto_chapters;tapsi=tuto_quit;pasvu=tuto_panel@3000"
+    const val STUDIO = "studio;pasvu=launch_page@5000;tapsi=tuto_chapters;tapsi=tuto_quit;pasvu=tuto_panel@3000"
 
     /** The bench's own setup touches, not a scenario's gestures (ScenariosRemixTest counts 3 to 8 of those). */
     val MISE_EN_PLACE = setOf("tapsi=tuto_chapters", "tapsi=tuto_quit", "tapsi=notice_close", "tapsi=cut_close", "tapsi=import_go")

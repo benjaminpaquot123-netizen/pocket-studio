@@ -79,7 +79,9 @@ fun MyPiecesHost(
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = close)
                     .testTag("my_pieces_scrim"),
             )
-            val room = maxOf(maxHeight * 0.65f, minOf(340.dp, maxHeight))
+            // Lot REMIX-SON-V377 (D3): on a short phone 65 % left the list the height of the song's name, every piece
+            // under the fold; the sheet takes up to three quarters there, the song still in sight over it.
+            val room = maxOf(maxHeight * 0.65f, minOf(340.dp, maxHeight), minOf(MY_PIECES_SHEET_DP.dp, maxHeight * 0.75f))
             Surface(
                 color = Neon.Surface,
                 shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
@@ -111,3 +113,6 @@ private fun MyPiecesButton(modifier: Modifier, onClick: () -> Unit) {
         Text(tr("Mes bouts"), style = MaterialTheme.typography.labelLarge, color = Neon.OnAccent)
     }
 }
+
+/** The height « Mes bouts » asks for: its title, a song's name, a row of pieces and the places to put one. */
+private const val MY_PIECES_SHEET_DP = 420

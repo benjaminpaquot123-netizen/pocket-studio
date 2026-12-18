@@ -244,8 +244,10 @@ internal fun ShelfLoading() {
 }
 
 @Composable
-internal fun CutWithStructure(structure: (@Composable () -> Unit)?, cut: @Composable () -> Unit) {
+internal fun CutWithStructure(structure: (@Composable () -> Unit)?, onRoom: (androidx.compose.ui.unit.Dp) -> Unit = {}, cut: @Composable () -> Unit) {
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val room = maxHeight
+        androidx.compose.runtime.LaunchedEffect(room) { onRoom(room) }
         val side = (maxWidth * 0.4f).coerceIn(360.dp, 560.dp)
         if (structure != null && com.pocketstudio.ui.sideBySide(maxWidth, maxHeight + 120.dp)) {
             androidx.compose.foundation.layout.Row(Modifier.fillMaxSize().testTag("cut_side_by_side")) {
@@ -282,6 +284,9 @@ private fun TallPage(always: Boolean = false) {
 }
 
 private const val TALL_PAGE_BELOW_DP = 852
+
+/** Under this height the cut cannot show its curve, its tools and a piece over its fixed rows: it takes the bars' room. */
+private const val CUT_NEEDS_DP = 470
 
 @Composable
 fun RemixScreen(
@@ -352,8 +357,11 @@ fun RemixScreen(
     }
     if (cutOpen && ui.board != null) {
         val board = ui.board
-        TallPage()
-        CutWithStructure(structure) { WhenShelfRead(remember(actions.board) { actions.board.cutShelf() }) {
+        // Lot REMIX-SON-V377 (D4): on the reference phone the cut fits under the bars, until « Reprendre le tuto » takes
+        // 52 dp more: 444 dp left its curve 2 dp. Squeezed once, it keeps the bars' room until it closes (no flicker).
+        var squeezed by remember { mutableStateOf(false) }
+        TallPage(always = squeezed)
+        CutWithStructure(structure, onRoom = { if (it < CUT_NEEDS_DP.dp) squeezed = true }) { WhenShelfRead(remember(actions.board) { actions.board.cutShelf() }) {
             CutScreen(
                 board, actions.board,
                 onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },

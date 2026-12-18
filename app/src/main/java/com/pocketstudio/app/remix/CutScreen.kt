@@ -332,7 +332,10 @@ fun CutScreen(
             // Audit ultra round 3, zone 1, n° 9 (seat B c, Mode simple, phone): under the app's bars the curve had ~250 dp;
             // the curve's fixed 210 dp pushed « Coupes », the tools and the pieces' list out (no way back to « Un bout », no
             // piece to tick). Little room: everything stays, the curve shorter, the column scrolls.
-            val tight = !wide && !model.single && maxHeight < 700.dp
+            // Lot REMIX-SON-V377 (D4): on the reference phone (392×852) the cut that takes the bars' room has 700 dp; the
+            // fixed rows left the curve 61 dp and no piece at all under a « rangés dans l'atelier » banner, with no chip to
+            // say so. Up to 800 dp the column scrolls as on a short phone: a 140 dp curve, the tools, « ↓ N autres ».
+            val tight = !wide && !model.single && maxHeight < 800.dp
             // Tour 6, seat E c #17 (the round's blocker, pt-BR at 200 %) and B a #A5 (es, 100 %, phone): « Un bout » squeezed
             // « Inicio aquí », « Fin aquí » and « Escuchar el trozo » to their tops. The column always scrolls behind a fixed
             // curve, so the tools keep their full height; at a normal font they stay in view without a scroll.

@@ -221,6 +221,18 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
     } else {
         retire(old);
         bundle_ = bundle;
+        // Handed over while the transport runs with nothing playing (the song was still loading
+        // at "play", or the other song was picked): it starts now, where the music is, instead of
+        // staying silent until the next "play". Past its end, the render stops it at once.
+        if (bundle_ && pendingStart_ < 0 && std::isfinite(steps) && steps >= 0.0 && stepFrames > 1.0) {
+            playStart_ = startFrame_;
+            startSteps_ = 0.0;
+            leadSteps_ = startFrame_ < 0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
+            pos = startFrame_ + static_cast<int64_t>(std::llround(steps * stepFrames));
+            playing_ = true;
+            fadeLeft_ = 0;
+            fadeIn_ = fadeInLength_ = fadeLength_;
+        }
     }
     pos_ = pos;
     scaleEdits(bundle_, playCount_, playEdits_);

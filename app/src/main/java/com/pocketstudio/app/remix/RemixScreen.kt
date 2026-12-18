@@ -270,13 +270,14 @@ private val tallPages = androidx.compose.runtime.mutableIntStateOf(0)
 internal val cutOnScreen: androidx.compose.runtime.State<Boolean> = androidx.compose.runtime.derivedStateOf { tallPages.intValue > 0 }
 
 /**
- * One tall page (the cut, the workshop) is on screen for as long as this is composed. Only on a phone shorter than the
- * reference one (852 dp): there the page fits under the bars and its curve stays under the left thumb (CutLeftThumbD2Test,
- * CutF20bThumbTest, RemixLeftThumbSeatTest); taking the bars' room would lift it out of the thumb's reach.
+ * One tall page (the cut, the workshop) is on screen for as long as this is composed. The cut: only on a phone shorter
+ * than the reference one (852 dp); there it fits under the bars and its curve stays under the left thumb (CutLeftThumbD2Test,
+ * CutF20bThumbTest, RemixLeftThumbSeatTest), taking the bars' room would lift it out of the thumb's reach. The workshop:
+ * [always], its list of pieces has no height under the bars on the reference phone either.
  */
 @Composable
-private fun TallPage() {
-    if (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= TALL_PAGE_BELOW_DP) return
+private fun TallPage(always: Boolean = false) {
+    if (!always && androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= TALL_PAGE_BELOW_DP) return
     androidx.compose.runtime.DisposableEffect(Unit) { tallPages.intValue++; onDispose { tallPages.intValue-- } }
 }
 
@@ -324,7 +325,7 @@ fun RemixScreen(
     var cutBack by rememberSaveable { mutableStateOf<String?>(null) }
     workshopOpen?.let { asked ->
         val project = ui.remix.setId.takeIf { !ui.home }
-        TallPage()
+        TallPage(always = true)
         WorkshopScreen(
             actions.board, ui.sets, onClose = { workshopOpen = null }, first = asked.ifEmpty { null }, projectSong = project,
             onCut = {

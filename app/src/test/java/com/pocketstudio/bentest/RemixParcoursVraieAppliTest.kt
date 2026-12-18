@@ -41,14 +41,14 @@ import kotlin.math.sin
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "fr-rFR-w360dp-h780dp")
-class RemixParcoursVraieAppliTest {
+internal abstract class RemixParcoursSeance {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @get:Rule
     val tmp = TemporaryFolder()
 
-    private val h = AppHarness(compose)
+    protected val h = AppHarness(compose)
 
     private val here: MainThread = object : MainThread {
         override fun <T> run(block: () -> T): T = block()
@@ -57,7 +57,7 @@ class RemixParcoursVraieAppliTest {
             ComposeRuleDriver(compose).idle(minOf(ms, 200L))
         }
     }
-    private val driver: InAppDriver = InAppDriver(here)
+    protected val driver: InAppDriver = InAppDriver(here)
 
     /** The two songs are on the phone before the Remix reads its list (it reads it once, when it is made). */
     @Before
@@ -77,7 +77,7 @@ class RemixParcoursVraieAppliTest {
     }
 
     /** The phone: the real screens through the in-app driver; the engine made up from what was touched (no engine here). */
-    private inner class Telephone(private val d: InAppDriver) : JourneyDriver by d, Sonde, Appli {
+    protected inner class Telephone(private val d: InAppDriver) : JourneyDriver by d, Sonde, Appli {
         /** The robot's own finger (Robot.kt), as on the phone. */
         private val doigt = Portee(d, here)
         override fun scrollTo(tag: String) = doigt.scrollTo(tag)
@@ -142,15 +142,7 @@ class RemixParcoursVraieAppliTest {
         StemStore.commit(dir, name, SECONDS.toDouble(), SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
     }
 
-    @Test
-    fun the31ScenariosEndGreenInOneRunAndNoTutorialComesBack() = the31Scenarios()
-
-    /** Lot REMIX-SON-V377: the same run on Benjamin's phone (392×852), where the cut stays under the studio's bars. */
-    @Test
-    @Config(qualifiers = "fr-rFR-w392dp-h852dp")
-    fun the31ScenariosEndGreenOnTheReferencePhoneToo() = the31Scenarios()
-
-    private fun the31Scenarios() {
+    protected fun the31Scenarios() {
         // A tutorial left open by an earlier run, as on Benjamin's phone.
         val id = "remix-parcours-" + System.nanoTime()
         val tuto = h.app.getSharedPreferences("tuto", 0)
@@ -204,6 +196,21 @@ class RemixParcoursVraieAppliTest {
     }
 
     /** D3: « La chanson dépasse la fin du morceau » closed once does not come back for that song. */
+
+    protected companion object {
+        val SETS = listOf("remix-parcours-a", "remix-parcours-b")
+        const val SECONDS = 12
+        val TOGGLES = setOf("thumb_play", "top_song", "live_play", "padlive_play", "remix_play", "board_play", "cut_loop")
+        val STOPS = setOf("live_stop_all", "live_pads_full_stop")
+        val DEBUG_TAGS = listOf("cut_screen", "cut_here", "cut_remove", "cut_count", "cut_piece_0", "cut_piece_play_0", "cut_to_track", "remix_cut_thumb", "top_mode", "live_pad_chooser")
+    }
+}
+
+/** The 31 scenarios on a short phone (360×780), and the Remix screens they found short. */
+internal class RemixParcoursVraieAppliTest : RemixParcoursSeance() {
+    @Test
+    fun the31ScenariosEndGreenInOneRunAndNoTutorialComesBack() = the31Scenarios()
+
     @Test
     fun theNoticeClosedOnceStaysClosedForThatSong() {
         h.app.getSharedPreferences("tuto", 0).edit().clear().commit()
@@ -337,12 +344,15 @@ class RemixParcoursVraieAppliTest {
         // The pieces wait under the tools, as on a short phone: one is in sight, or « ↓ N autres » says they are below.
         assertTrue("no piece and no « ↓ N autres » under « Tes bouts »: $seen", tall("cut_piece_0") > 0f || driver.bornes("scroll_hint") != null)
     }
+}
 
-    private companion object {
-        val SETS = listOf("remix-parcours-a", "remix-parcours-b")
-        const val SECONDS = 12
-        val TOGGLES = setOf("thumb_play", "top_song", "live_play", "padlive_play", "remix_play", "board_play", "cut_loop")
-        val STOPS = setOf("live_stop_all", "live_pads_full_stop")
-        val DEBUG_TAGS = listOf("cut_screen", "cut_here", "cut_remove", "cut_count", "cut_piece_0", "cut_piece_play_0", "cut_to_track", "remix_cut_thumb", "top_mode", "live_pad_chooser")
-    }
+/**
+ * Lot REMIX-SON-V377: the same run on Benjamin's phone (392×852), where the cut stays under the studio's bars. A class of
+ * its own: each run of the 31 scenarios takes about 17 minutes, so the CI shards (scripts/ci/shards.py) can put them
+ * side by side.
+ */
+@Config(qualifiers = "fr-rFR-w392dp-h852dp")
+internal class RemixParcoursTelephoneReferenceTest : RemixParcoursSeance() {
+    @Test
+    fun the31ScenariosEndGreenOnTheReferencePhoneToo() = the31Scenarios()
 }

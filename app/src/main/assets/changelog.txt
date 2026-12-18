@@ -1,5 +1,5 @@
-BenStudio Test v37.6 : le tuto du kick sait enfin se taire. Guenièvre : « Je rêve ou je vous ai cloué le bec ? »
-- Après « Quitter », le tuto du kick ne revient plus tout seul.
-- Le bouton Découper est sous ton pouce, et la page Découper comme l'atelier tiennent sur toute la hauteur des petits téléphones.
-- La puce « ↓ N autres » remonte les bouts cachés.
-- La notice se ferme une fois par chanson, pas à chaque passage.
+BenStudio Test v37.7 : le Remix ne joue plus les muets. Urgan : « Prêtez l'oreille sans ristourne ! »
+- Une chanson remise au Remix pendant la lecture s'entend tout de suite, là où en est la musique.
+- Sur un petit téléphone, « Mes bouts » montre enfin tes bouts au lieu de les cacher.
+- La Découpe garde sa courbe et défile sur les petits écrans, même avec le tuto en pause.
+- Installe-la par-dessus la v37.6 : tes chansons restent.

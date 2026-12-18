@@ -52,7 +52,7 @@ class MenuTest1215Test {
         assertTrue("« Autres tests » folds", autres.config.contains(SemanticsActions.OnClick))
         compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
         plies.forEach { compose.onNodeWithTag(it).assertExists() }
-        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v37.6")
+        compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v37.7")
     }
 
     private fun etape(name: String) = Etape(name, name, 1_000) { "" }
@@ -120,6 +120,6 @@ class MenuTest1215Test {
     @Test
     fun titleIsV35() {
         assertEquals(37, BenTestVersion.NUMERO)
-        assertEquals("BenStudio Test v37.6", BenTestVersion.TITRE)
+        assertEquals("BenStudio Test v37.7", BenTestVersion.TITRE)
     }
 }

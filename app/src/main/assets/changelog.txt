@@ -1,5 +1,5 @@
-BenStudio Test v37.3 : le Remix ouvre tes chansons tout seul. Karadoc : « Cette histoire de Graal, ça a assez traîné ! […] Préparez la fiesta, j'suis un héros ! »
-- Les scénarios Remix ouvrent eux-mêmes ta première chanson séparée : ils ne restent plus gris « il faut une chanson séparée ».
-- Les essais des pads et de « Mes bouts » suivent les écrans de ton téléphone.
-- « Tout tester » saute les Remix tant que tes 2 chansons ne sont pas prêtes, au lieu de les rater.
-- Installe-la par-dessus la v37.2 : tes chansons restent.
+BenStudio Test v37.6 : le tuto du kick sait enfin se taire. Guenièvre : « Je rêve ou je vous ai cloué le bec ? »
+- Après « Quitter », le tuto du kick ne revient plus tout seul.
+- Le bouton Découper est sous ton pouce, et la page Découper comme l'atelier tiennent sur toute la hauteur des petits téléphones.
+- La puce « ↓ N autres » remonte les bouts cachés.
+- La notice se ferme une fois par chanson, pas à chaque passage.

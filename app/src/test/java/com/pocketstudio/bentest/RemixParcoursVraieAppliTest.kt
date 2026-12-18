@@ -259,6 +259,77 @@ class RemixParcoursVraieAppliTest {
         j.await("top_mode")
     }
 
+    /**
+     * Lot REMIX-SON-V377 (D3): « Mes bouts » on a short phone, in the real app: the button is whole on the song's screen,
+     * and its sheet shows a piece and the places to put it without a scroll (the sheet's 340 dp left the list the height
+     * of the song's name: every piece was under the fold).
+     */
+    @Test
+    fun myPiecesShowsAPieceOnAShortPhoneWithoutAScroll() {
+        h.app.getSharedPreferences("tuto", 0).edit().clear().commit()
+        com.pocketstudio.app.remix.WorkshopTestKit.seed(com.pocketstudio.app.remix.CutShelfStore.of(h.app), SETS[0], "remix-parcours-a", 3)
+        h.start { songWithTracks() }
+        val j = Journey(Telephone(driver))
+        val density = compose.activity.resources.displayMetrics.density
+        val screen = compose.activity.window.decorView.height.toFloat()
+        fun dp(tag: String) = driver.bornes(tag)?.let { "%.0f..%.0f".format(it.top / density, it.bottom / density) }
+        j.tap("tab_Structure")
+        j.await("my_pieces")
+        val button = driver.bornes("my_pieces")
+        assertTrue("« Mes bouts » is not whole on the screen: ${dp("my_pieces")} of ${screen / density}", button != null && button.height / density >= 48f && button.bottom <= screen)
+        j.tap("my_pieces")
+        j.await("my_pieces_sheet")
+        j.idle(500)
+        val seen = driver.ecran().filter { it.startsWith("workshop") }.joinToString(" | ") { "$it=${dp(it)}" }
+        val tile = driver.ecran().firstOrNull { it.startsWith("workshop_tile_") }?.let { driver.bornes(it) }
+        assertTrue("no piece is seen in « Mes bouts » without a scroll: $seen", tile != null && tile.height / density >= 48f)
+        val pads = driver.bornes("workshop_to_pads")
+        assertTrue("« Sur un pad » is not whole under the pieces: $seen", pads != null && pads.height / density >= 48f && pads.bottom <= screen)
+        val sheet = driver.bornes("my_pieces_sheet")!!
+        val scrim = driver.bornes("my_pieces_scrim")!!
+        assertTrue("the song is out of sight over the sheet: $seen", (sheet.top - scrim.top) / density >= 40f)
+    }
+
+    /**
+     * Lot REMIX-SON-V377 (D4, Benjamin's phone, v37.6): on the reference phone (852 dp) the cut stays under the studio's
+     * bars; with « Reprendre le tuto » shown too it had 444 dp, its curve 2 dp and no piece in sight (the robot's
+     * « cut_count pas trouvée »). Squeezed that much, it takes the bars' room as it does on a shorter phone.
+     */
+    @Test
+    @Config(qualifiers = "fr-rFR-w392dp-h852dp")
+    fun theCutKeepsItsCurveAndItsPiecesUnderAPausedTutorial() {
+        val id = "remix-son-v377-" + System.nanoTime()
+        val tuto = h.app.getSharedPreferences("tuto", 0)
+        tuto.edit().clear().commit()
+        tuto.edit().putString(id, TutoProgress("techno", com.pocketstudio.model.tuto.TutoLevel.Facile, active = false).encode()).commit()
+        h.start(projectId = id)
+        val j = Journey(Telephone(driver))
+        val density = compose.activity.resources.displayMetrics.density
+        fun dp(tag: String) = driver.bornes(tag)?.let { "%.0f..%.0f".format(it.top / density, it.bottom / density) }
+        j.tap("tab_Sons")
+        j.tap("sons_Remix")
+        j.await("remix_start")
+        j.tap(j.tagsMatching(Regex("use_.+")).first())
+        j.idle(500)
+        if (j.exists("import_go")) j.tap("import_go")
+        j.await("remix_project")
+        j.idle(1_000)
+        if (j.exists("notice_close")) j.tap("notice_close")
+        assertTrue("the test's premise: « Reprendre le tuto » is shown before the cut opens", driver.bornes("tuto_resume") != null)
+        j.tap("remix_cut_thumb")
+        j.await("cut_screen")
+        j.tap("cut_auto")
+        j.tap("cut_auto_1")
+        j.await("cut_piece_0")
+        j.idle(500)
+        val seen = listOf("tuto_resume", "cut_screen", "cut_wave", "cut_here", "cut_count", "cut_piece_0", "cut_send").joinToString(" | ") { "$it=${dp(it)}" }
+        fun tall(tag: String) = (driver.bornes(tag)?.height ?: 0f) / density
+        assertTrue("the curve is squeezed: $seen", tall("cut_wave") >= 100f)
+        assertTrue("« Couper ici » is squeezed: $seen", tall("cut_here") >= 40f)
+        assertTrue("« Tes bouts » is not in sight: $seen", tall("cut_count") >= 16f)
+        assertTrue("no piece is in sight: $seen", tall("cut_piece_0") >= 48f)
+    }
+
     private companion object {
         val SETS = listOf("remix-parcours-a", "remix-parcours-b")
         const val SECONDS = 12

@@ -338,3 +338,4 @@ Format : `- [ ] AAAA-MM-JJ · écran / capture · ce que dit Benjamin` ; `- [x]`
 - [ ] 2026-12-17 : lien Google Drive = rapport Remix sur v37.3 (lien gardé hors git, scratchpad retours-liens-drive.txt). Benjamin : « j'ai pas tout laissé mais j'ai pas l'impression que ça fonctionne bien. Il y a une fenêtre de tuto pour le kick. »
 - [ ] 2026-12-17 : Remix v37.3 (sans capture). Benjamin : « On entendait rien de ce qu'il préparait avec le remix et très peu de mouvement. »
 - [x] 2026-12-17 : lien Google Drive = rapport sur v37.5 (lien gardé hors git, scratchpad retours-liens-drive.txt). Benjamin : « J'ai pas encore entendu grand-chose. C'est différent à l'écran, mais ça ne va toujours pas. » → DEBRIEF-REMIX-V375.
+- [ ] 2026-12-18 v37.6, Remix seul (vidéo sur Drive, lien hors git) : « J'ai fait uniquement les remixes et j'ai entendu les deux musiques se lancer un petit peu et puis une deuxième fois une, mais très peu de temps. » → lot REMIX-SON-V377 (Fable moyen).

@@ -81,8 +81,9 @@ class LaunchRuleTest {
         val ui = launchUi(p, info, now, simple = true, missionsActive = false)
         assertEquals("Ma nuit", ui.name)
         assertEquals(style.name, ui.style)
-        // Round 1, n° 23: the same length words as « Mes projets » and the studio (its bars first).
-        assertEquals("12 mes. · 0:24 · 3 parties", ui.length)
+        // Round 1, n° 23: the same length words as « Mes projets » and the studio (its bars first). Lot UI-RESTES, CS-8:
+        // no count of parts there (it counted the song's rows: 3 here for 1 part), the same number on every screen.
+        assertEquals("12 mes. · 0:24", ui.length)
         assertEquals("Sauvegardé il y a 2 h", ui.edited)
         assertTrue(ui.simple)
         // A loop (no song yet), never saved: its bars (the project's own, n° 23: a new project's one bar), no date.

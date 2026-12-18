@@ -1,0 +1,19 @@
+@KnownDefect T11-MIX-TAB (Tuto0221MixScrollTest#aSidewaysSlideStartedOnTheMoreTracksTabScrollsTheMix) sans ligne « appli » qui le cite
+c357c690a « vert: report 0.22.1 fixes pass their tests (frame-clock fades, one-lin » : vert sans rouge du même test avant lui
+b2e19ae20 « vert: BenStudio Test parts 1 and 2 » : vert sans rouge du même test avant lui
+cf073dc62 « vert: chapter number kept in the head at 200 % (T36) » : vert sans rouge du même test avant lui
+79fbc5078 « vert: the kit card only on its first step (T15) » : vert sans rouge du même test avant lui
+855fb63ab « vert: the short chapter counter only when the title stays whole (T36) » : vert sans rouge du même test avant lui
+a5676e63a « vert: the kit card stays when « Lire la suite » brings the plain lines » : vert sans rouge du même test avant lui
+b133dffc6 « vert: tuto words fit and keep their decided wording (readability, F090 » : vert sans rouge du même test avant lui
+b0e83e39e « vert: tutorial oracle says done only with the course's Bravo (B1) » : vert sans rouge du même test avant lui
+ef87e3f37 « vert: the bench touches with a phone's 8 dp touch slop (T11) » : vert sans rouge du même test avant lui
+c2cc72999 « vert: a lying slider's poignée is read on its drawn thumb, half a thum » : vert sans rouge du même test avant lui
+04094239f « rouge: BenStudio Test parties 1 and 2 (every fixed bug, every level) » : rouge sans vert du même test après lui
+fff2758dd « rouge: chapter number kept in the head at 200 % (T36) and the kit card » : rouge sans vert du même test après lui
+36680fede « rouge: the Add buttons stay under the finger after an add » : rouge sans vert du même test après lui
+8619be5c3 « rouge: tutorial oracle says done without the course's Bravo (B1) » : rouge sans vert du même test après lui
+bdd05dccd « rouge: a 16 px fader slide does nothing under the bench's touch slop ( » : rouge sans vert du même test après lui
+14b105635 « rouge: the reading puts a slider's poignée on its node edge, not its d » : rouge sans vert du même test après lui
+33dba4034 « rouge: a sideways slide started by the Mix's « › » tab scrolls nothing » : rouge sans vert du même test après lui
+chantier : 18 écarts

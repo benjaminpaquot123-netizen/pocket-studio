@@ -48,7 +48,6 @@
   "Ça finit à la mesure…": "बार पर खत्म होगा…",
   "Ta prise : 1 mesure": "तुम्हारी टेक: 1 बार",
   "Ta prise : %d mesures": "तुम्हारी टेक: %d बार",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "इसे कहाँ रखें? यह प्रोजेक्ट के टेम्पो पर लूप में बजेगी।",
   "Sur le pad vide %s": "खाली पैड %s पर",
   "Aucun pad vide": "कोई खाली पैड नहीं",
   "Dans une brique du Live": "Live के एक ब्लॉक में",
@@ -72,6 +71,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "इस पेज पर “हिट” पैड चाहिए: कोई पैक या दूसरा पेज चुनो।",
   "Écoute le rythme, puis refais-le sur les pads.": "रिदम सुनो, फिर उसे पैड पर दोबारा बजाओ।",
   "Écoute bien… regarde les pads qui s'allument.": "ध्यान से सुनो… जलते पैड देखो।",
+  "Les pads du défi arrivent…": "चुनौती के पैड आ रहे हैं…",
   "À toi ! Joue-le sur les pads.": "तुम्हारी बारी! इसे पैड पर बजाओ।",
   "À toi ! %1$d sur %2$d": "तुम्हारी बारी! %2$d में से %1$d",
   "À moi !": "मेरी बारी!",
@@ -110,5 +110,10 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "तैयार (फ़ाइलें: %d)। एक कॉपी Music › BenStudio में भी है।",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "तैयार (फ़ाइलें: %d)। भेजने के लिए ऐप चुनो।",
   "Partager les pistes": "ट्रैक शेयर करो",
-  "À taper : %s": "टैप करो: %s"
+  "À taper : %s": "टैप करो: %s",
+  "À revoir : %s": "दोबारा देखो: %s",
+  "coup %1$d (%2$s)": "चोट %1$d (%2$s)",
+  "à taper maintenant": "अभी टैप करो",
+  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ प्रोजेक्ट का संगीत और जले हुए पैड बजाता है। किसी पैड को शुरू करने के लिए उसे छुएँ।",
+  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: प्रोजेक्ट का संगीत और जले हुए पैड ताल में शुरू करता है। ■ सब कुछ रोक देता है।"
 }

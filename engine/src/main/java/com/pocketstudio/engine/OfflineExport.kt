@@ -11,10 +11,20 @@ enum class ExportResult { Ok, IoError, Cancelled }
  * worker thread, read [report], then [close]. [progress] and [cancel] are safe from any thread
  * while rendering.
  */
-class OfflineExport : AutoCloseable {
+class OfflineExport(
+    /**
+     * REV-128: a preview (a sound, a pack, a short render heard before use): a light engine whose
+     * pool of long effects (echoes, reverbs, tape stops) holds a few units instead of the export's
+     * full set. Same sound while the render uses no more of them; never for a song's export.
+     */
+    val preview: Boolean = false,
+) : AutoCloseable {
     // Tests and the song bench: a sink stands in for the native engine (see CommandSink).
     private val sink = NativeEngine.sink
-    internal val handle: Long = sink?.exportCreate() ?: NativeEngine.exportCreate()
+    internal val handle: Long = when {
+        preview -> sink?.exportCreatePreview() ?: NativeEngine.exportCreatePreview()
+        else -> sink?.exportCreate() ?: NativeEngine.exportCreate()
+    }
     @Volatile private var closed = false
 
     /**

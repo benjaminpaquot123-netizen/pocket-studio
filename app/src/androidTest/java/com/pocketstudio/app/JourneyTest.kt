@@ -141,13 +141,9 @@ class JourneyTest {
             j.tap("tab_Sons")
             val lead = p2.tracks.firstOrNull { it.name.contains("Lead", ignoreCase = true) || it.name.contains("Mélodie", ignoreCase = true) } ?: p2.tracks.first()
             j.tap("track_${lead.id}")
-            // The full-mode take is not asserted on the emulator yet: there the touches of the Sons keyboard
-            // never reach the take (0 notes kept, while the Mode simple journey's take keeps its 4 in the same
-            // run, and the same path keeps them in Robolectric on 3 phone sizes). The take report
-            // (« Prise keys : N touches … », logged below) tells keys that never reached the app from keys
-            // it dropped; until a run shows which, this step is logged, not asserted (docs/REVIEW.md,
-            // « Tests d'usage réel »). The Mode simple journey asserts the take on the device.
-            runCatching { recordATakeInTime(rhythm()) }.onFailure { log("full-mode take not asserted: ${it.message}") }
+            // The full-mode take, asserted on the emulator too (REV-158): since CI 900 or so the keys reach
+            // it there (« take: 4 notes; Prise keys : 4 touches, 4 notes » in every run).
+            recordATakeInTime(rhythm())
             if (j.exists("take_keep")) j.tap("take_keep")
             // An empty take leaves the app's notice (a dialog) open: « Compris », as a user would.
             if (rhythm().notice.value != null) {

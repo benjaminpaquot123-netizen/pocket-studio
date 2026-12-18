@@ -23,6 +23,9 @@ import com.pocketstudio.model.track
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+/** [settled] cards out of [applicable], in %. */
+internal fun percentOf(applicable: Int, settled: Int): Int = if (applicable == 0) 0 else (100f * settled / applicable).roundToInt()
+
 /** How much a fact matters: [ALERT] comes before every card (a mistake to fix), [WARN] a card will deal with it, [INFO] just so. */
 enum class GuideSeverity { INFO, WARN, ALERT }
 
@@ -70,9 +73,14 @@ data class GuideReport(
     val summary: List<String>,
     val sheets: List<GuideSheet>,
     val simple: Boolean,
+    /** DIALOG-25: the Mode simple's report also says the whole parcours' %, so both modes show one figure. */
+    private val wholePercent: Int? = null,
 ) {
-    /** How far the song is: the cards settled (decided, ticked or passed over) out of [applicable], the same count as « Étape n/N » and [toDecide]. */
-    val percent: Int get() = if (applicable == 0) 0 else (100f * (applicable - toDecide) / applicable).roundToInt()
+    /**
+     * How far the song is: the cards settled (decided, ticked or passed over) out of [applicable], the same count as
+     * « Étape n/N » and [toDecide]; in the Mode simple, over the whole parcours (DIALOG-25: the same % in both modes).
+     */
+    val percent: Int get() = wholePercent ?: percentOf(applicable, applicable - toDecide)
 
     /** The cards still to decide (applicable, not settled). */
     val toDecide: Int get() = cards.count { it.applicable && !it.settled }
@@ -91,8 +99,11 @@ data class GuideReport(
  */
 object GuideAnalyzer {
     /** The report on [project] (its [Project.guide] state), the Mode simple's cards only when [simple]; [now]: for « te revoilà ». */
-    fun analyze(project: Project, simple: Boolean = false, now: Long = 0L, parcours: GuideParcours = GuideLibrary.forProject(project)): GuideReport {
-        val facts = GuideFacts.of(project)
+    fun analyze(
+        project: Project, simple: Boolean = false, now: Long = 0L, parcours: GuideParcours = GuideLibrary.forProject(project),
+        courseStyle: String? = null,
+    ): GuideReport {
+        val facts = GuideFacts.of(project, courseStyle)
         val state = project.guide
         val alerts = facts.list.filter { it.severity == GuideSeverity.ALERT }.mapNotNull { f ->
             val base = GuideLibrary.alert(f.id) ?: return@mapNotNull null
@@ -112,7 +123,10 @@ object GuideAnalyzer {
         val done = applicable.count { it.status.done }
         val header = header(project, facts, applicable, next, simple)
         val summary = summary(project, state, applicable, next, simple, now)
-        return GuideReport(parcours, facts.list, alerts, cards, next, done, applicable.size, header, summary, GuideSheets.of(project, facts, parcours, simple), simple)
+        // DIALOG-25: the Mode simple's % counts the whole parcours, as the Mode pro does.
+        val whole = if (!simple) null else parcours.cardsFor(false).map { c -> statusOf(c, facts, state) }.filter { it.applicable }
+            .let { all -> percentOf(all.size, all.count { it.settled }) }
+        return GuideReport(parcours, facts.list, alerts, cards, next, done, applicable.size, header, summary, GuideSheets.of(project, facts, parcours, simple), simple, whole)
     }
 
     private fun statusOf(c: GuideCard, facts: GuideFacts, state: GuideState): GuideCardStatus {
@@ -168,7 +182,7 @@ object GuideAnalyzer {
  * The facts of a project and the detectors the cards ask about ([holds]). Built once per
  * analysis; [list] in a fixed order (the alerts first).
  */
-class GuideFacts private constructor(val project: Project, val song: GuideSong) {
+class GuideFacts private constructor(val project: Project, val song: GuideSong, private val courseStyle: String? = null) {
     val tracks: List<GuideTrack> get() = song.tracks
     private val byRole: Map<String, List<GuideTrack>> = song.tracks.groupBy { it.role }
     private val predicates = HashMap<String, Boolean>()
@@ -337,7 +351,10 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         predicates["returns"] = (0 until Buses.COUNT).all { i -> b.getOrNull(i)?.let { it.getOrElse(Buses.LOW_CUT) { 0f } > 0.01f && it.getOrElse(Buses.HIGH_CUT) { 1f } < 0.99f } == true }
         val bassStrips = (playing(GuideRoles.BASS) + playing(GuideRoles.SUB) + playing(GuideRoles.BASS2)).map { it.channel }.toSet()
         val bus = p.mixer.musicBus
-        predicates["sidechain"] = (p.mixer.sidechainKey >= 0 && bus != null && (bus.depth > 0.05f || bus.lowDepth > 0.05f) && bus.members.any { it in bassStrips }) ||
+        // L33 KICK-CORRIGE-3: a new project's automatic duck (Project.withNewKick: 0.3 / 1.0 / 0.7), left untouched,
+        // is not the learner's sidechain.
+        val automatic = bus != null && abs(bus.depth - 0.3f) < 0.001f && abs(bus.lowDepth - 1f) < 0.001f && abs(bus.release - 0.7f) < 0.001f
+        predicates["sidechain"] = (p.mixer.sidechainKey >= 0 && bus != null && !automatic && (bus.depth > 0.05f || bus.lowDepth > 0.05f) && bus.members.any { it in bassStrips }) ||
             bassStrips.any { ch -> p.mixer.channels.getOrNull(ch)?.inserts?.any { it.effect == EffectType.PUMP && !it.bypass } == true }
 
         // The arrangement.
@@ -347,7 +364,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         movement(peaks)
 
         // The master.
-        val lufs = LoudnessTargets.lufs(p.mixer.target, p.style, p.mixVersion)
+        // T12-05: the one target the mix and the share read (a pro target, the course's style).
+        val lufs = LoudnessTargets.of(p, courseStyle)
         predicates["master"] = p.mixer.target != LoudnessTarget.OFF && p.mixer.masterDb <= 0.5f && p.mixer.master.any { it.effect != EffectType.NONE }
         fact(
             "master.headroom", if (p.mixer.target == LoudnessTarget.OFF && p.mixer.masterDb > 0f) GuideSeverity.WARN else GuideSeverity.INFO,
@@ -566,7 +584,7 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong) 
         )
         val ROLE_DETECTORS = setOf("has", "fx", "colour", "changed", "layered", "peaks", "start", "start_changed")
 
-        fun of(project: Project): GuideFacts = GuideFacts(project, GuideSong(project)).also { it.build() }
+        fun of(project: Project, courseStyle: String? = null): GuideFacts = GuideFacts(project, GuideSong(project), courseStyle).also { it.build() }
 
         /** [i] cuts the lows: a high-pass filter, or the parametric EQ's low cut. */
         fun isLowCut(i: Insert): Boolean =

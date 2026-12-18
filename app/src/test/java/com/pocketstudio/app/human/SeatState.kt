@@ -7,6 +7,7 @@ import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.songBars
+import com.pocketstudio.model.guide.GuideStart
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -14,7 +15,7 @@ import java.io.File
 /**
  * What a seat left on the phone, for the mission's oracle (scripts/bench/seat-metrics.py, Audit ultra
  * §3.3: « réussie » is read in the state, never said by the tester): each project's file
- * (etat/projects/<id>/project.json, the open one as it is in memory), the app's preferences
+ * (etat/projects/<id>/project.json, the open one as it is in memory, and its samples/), the app's preferences
  * (etat/prefs/), the shared files (etat/partage/, copied when Android's share menu got them) and
  * etat/resume.json, the facts the oracles read.
  */
@@ -30,6 +31,9 @@ internal object SeatState {
         val list = JSONArray()
         for ((id, p) in projects) {
             runCatching { copies.save(id, p) }
+            // Lot BANC-COMPO-2 (B6): the project's own sounds (pads, takes, imports) too, so the copy plays them all.
+            val sounds = File(store.folder(id), "samples")
+            if (sounds.isDirectory) runCatching { sounds.copyRecursively(File(copies.folder(id), "samples"), overwrite = true) }
             list.put(facts(id, p, id == open?.first))
         }
         File(app.filesDir, "../shared_prefs").listFiles()?.forEach { f -> f.copyTo(File(out, "prefs/${f.name}"), overwrite = true) }
@@ -60,6 +64,9 @@ internal object SeatState {
             .put("audio_clips", p.audioTracks.count { it.clip != null })
             .put("tracks", p.tracks.size)
             .put("synth_tracks", synthTracks(p))
+            // Lot « niveaux »: what the « mon-morceau » oracle reads (null: the song never started in the Guide).
+            .put("changed", if (p.guide.startMarks.isEmpty()) JSONObject.NULL else JSONObject().put("sound", GuideStart.changed(p, GuideStart.SOUND))
+                .put("notes", GuideStart.changed(p, GuideStart.NOTES)).put("arrange", GuideStart.changed(p, GuideStart.ARRANGE)))
     }
 
     /**

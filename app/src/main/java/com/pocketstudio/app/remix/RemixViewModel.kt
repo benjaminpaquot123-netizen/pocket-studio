@@ -172,13 +172,26 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
     fun stop() {
         previewJob?.cancel()
         previewJob = null
-        if (NativeEngine.isAvailable) {
-            NativeEngine.playPreview(false)
-            NativeEngine.setPreviewStems(null)
-        }
-        previewStems?.close()  // the engine keeps its own reference until it lets go
+        val old = previewStems
         previewStems = null
         _preview.value = null
+        if (NativeEngine.isAvailable) NativeEngine.playPreview(false)
+        // The engine fades the preview out over 5 ms: the stems leave once it is over, never in the same instant
+        // (that cut the fade short, a click). A song started meanwhile stays in (letGo checks).
+        if (old != null) leaving += old
+        main.removeCallbacks(letGo)
+        main.postDelayed(letGo, FADE_OUT_MS)
+    }
+
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private val leaving = ArrayList<NativeStems>()
+    private val letGo = Runnable { letGo() }
+
+    private fun letGo() {
+        main.removeCallbacks(letGo)
+        if (previewStems == null && NativeEngine.isAvailable) NativeEngine.setPreviewStems(null)
+        leaving.forEach { it.close() }  // the engine keeps its own reference until it lets go
+        leaving.clear()
     }
 
     /** Follows the playhead about 30 times a second while the Remix screen is visible. */
@@ -213,6 +226,7 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         stop()
+        letGo()
     }
 }
 
@@ -228,3 +242,4 @@ data class StemPreview(
 
 private const val STEMS = 4
 private const val MUTE = 1  // StemPlayer::Mute
+private const val FADE_OUT_MS = 30L  // well past the engine's 5 ms preview fade, plus a callback or two

@@ -1,6 +1,9 @@
 package com.pocketstudio.ui
 
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.res.Configuration
+import android.content.res.Resources
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +38,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.lifecycle.findViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.findViewTreeViewModelStoreOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
+import androidx.savedstate.findViewTreeSavedStateRegistryOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.window.Dialog
@@ -115,26 +125,77 @@ fun ScaledBottomSheet(
     header: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    ModalBottomSheet(
-        onDismissRequest = onDismissRequest,
-        modifier = modifier,
-        sheetState = sheetState,
-        containerColor = containerColor,
-        // Round 3, n° 37: Material's handle sits in a tooltip and a clickable that TalkBack reads as two nameless
-        // controls; ours is drawn at the top of the sheet, named, and the whole sheet still drags.
-        dragHandle = null,
-    ) {
-        RescaledWindow {
-            Column(Modifier.fillMaxWidth()) {
-                SheetHandle(Modifier.align(Alignment.CenterHorizontally))
-                header?.invoke(this)
-                if (scrolls) {
-                    Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()), content = content)
-                } else {
-                    content()
+    // BenStudio Test v18 (F131, RV-BACK): a Retour sent to the activity (predictive back, the robot) went to the
+    // screen under the sheet (the timeline's handler: the tab changed, the sheet stayed). Registered after the screen's
+    // own handlers, this one takes Retour first, on every sheet that rises from the bottom: the sheet closes, nothing else.
+    androidx.activity.compose.BackHandler { onDismissRequest() }
+    // Lot RESTES-PADLIVE (LP-50): TalkBack names the scrim that closes the sheet with Material's own words, in the
+    // phone's language. Material builds the sheet's window on LocalView's context, so the sheet gets a stand-in view
+    // whose context answers that one text in the app's language (« Fechar painel »). Inside, the content keeps the
+    // sheet window's own view (menus and keyboard insets follow the sheet).
+    val appView = LocalView.current
+    // The name is read when TalkBack's text is built, so a language change does not rebuild the sheet's window.
+    val sheetView = remember(appView) { CloseNameView(appView) { com.pocketstudio.model.i18n.tr("Fermer le panneau") } }
+    CompositionLocalProvider(LocalView provides sheetView) {
+        ModalBottomSheet(
+            onDismissRequest = onDismissRequest,
+            modifier = modifier,
+            sheetState = sheetState,
+            containerColor = containerColor,
+            // Round 3, n° 37: Material's handle sits in a tooltip and a clickable that TalkBack reads as two nameless
+            // controls; ours is drawn at the top of the sheet, named, and the whole sheet still drags.
+            dragHandle = null,
+        ) {
+            RescaledWindow {
+                Column(Modifier.fillMaxWidth()) {
+                    SheetHandle(Modifier.align(Alignment.CenterHorizontally))
+                    header?.invoke(this)
+                    if (scrolls) {
+                        Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()), content = content)
+                    } else {
+                        content()
+                    }
                 }
             }
         }
+    }
+}
+
+/**
+ * A detached view standing for [host] when Material opens a sheet's window: same root (secure flag, window
+ * parameters) and same lifecycle, view-model and saved-state owners, but its context is a [CloseNameContext].
+ */
+private class CloseNameView(host: android.view.View, closeName: () -> String) :
+    android.view.View(CloseNameContext(host.context, closeName)) {
+    private val hostRoot = host.rootView
+
+    init {
+        setViewTreeLifecycleOwner(host.findViewTreeLifecycleOwner())
+        setViewTreeViewModelStoreOwner(host.findViewTreeViewModelStoreOwner())
+        setViewTreeSavedStateRegistryOwner(host.findViewTreeSavedStateRegistryOwner())
+    }
+
+    override fun getRootView(): android.view.View = hostRoot
+}
+
+/**
+ * [base], except for the texts Material reads to name a sheet's scrim (« Close sheet »): [closeName]. Every other
+ * resource is [base]'s own.
+ */
+private class CloseNameContext(base: Context, private val closeName: () -> String) : ContextWrapper(base) {
+    @Suppress("DEPRECATION")
+    private val res = object : Resources(base.resources.assets, base.resources.displayMetrics, base.resources.configuration) {
+        override fun getString(id: Int): String = if (id in CLOSE_IDS) closeName() else base.resources.getString(id)
+        // Live, not the copy taken at creation: rotation, dark mode and font size follow while the sheet is open.
+        override fun getConfiguration(): Configuration = base.resources.configuration
+        override fun getDisplayMetrics(): android.util.DisplayMetrics = base.resources.displayMetrics
+    }
+
+    override fun getResources(): Resources = res
+
+    private companion object {
+        /** Material 1.4's scrim reads Compose's « Close sheet »; its own « Dismiss bottom sheet » names it elsewhere. */
+        val CLOSE_IDS = setOf(androidx.compose.ui.R.string.close_sheet, androidx.compose.material3.R.string.m3c_bottom_sheet_dismiss_description)
     }
 }
 
@@ -187,6 +248,8 @@ fun ScaledDialog(onDismissRequest: () -> Unit, properties: DialogProperties = Di
 /** Material's DropdownMenu at the interface size. */
 @Composable
 fun ScaledDropdownMenu(expanded: Boolean, onDismissRequest: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    // Lot C10 (SONS-87): Back closes the open menu first, never the screen under it (the step sheet's « Coup %d »).
+    androidx.activity.compose.BackHandler(enabled = expanded) { onDismissRequest() }
     DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest, modifier = modifier) {
         RescaledWindow { Column(Modifier.width(IntrinsicSize.Max), content = content) }
     }
@@ -202,4 +265,15 @@ fun ScaledPopup(
     content: @Composable () -> Unit,
 ) {
     Popup(alignment = alignment, offset = offset, onDismissRequest = onDismissRequest, properties = properties) { RescaledWindow(content) }
+}
+
+/** A Popup at the interface size, placed by [popupPositionProvider] (e.g. across the top of its window). */
+@Composable
+fun ScaledPopup(
+    popupPositionProvider: androidx.compose.ui.window.PopupPositionProvider,
+    onDismissRequest: (() -> Unit)? = null,
+    properties: PopupProperties = PopupProperties(),
+    content: @Composable () -> Unit,
+) {
+    Popup(popupPositionProvider = popupPositionProvider, onDismissRequest = onDismissRequest, properties = properties) { RescaledWindow(content) }
 }

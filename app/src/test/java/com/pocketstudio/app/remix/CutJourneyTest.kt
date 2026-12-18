@@ -81,10 +81,14 @@ class CutJourneyTest {
     private class Host(var p: Project, val song: Song) : StemBoardHost {
         val pads = ArrayList<List<PadCut>>()
         val kept = ArrayList<Pair<Pcm, String>>()
+        /** A9: where in which song each kept sound was cut from. */
+        val spans = ArrayList<Triple<String, Long, Long>>()
         val live = ArrayList<Int>()
         val tracks = ArrayList<Pair<Pcm, Int>>()
         override fun project() = p
-        override suspend fun <T> withSong(setId: String, block: (StemSource) -> T): T? = if (setId == "song") block(song) else null
+        override suspend fun <T> withSong(setId: String, block: (StemSource) -> T): T? = if (setId == "song" || setId == "apart") block(song) else null
+        /** A8: « Chanson B » is cut apart from the library, the project's song is still « Boys ». */
+        override fun songName(setId: String) = if (setId == "apart") "Chanson B" else super.songName(setId)
         override fun busy() = false
         override suspend fun putOnPads(cuts: List<PadCut>) {
             pads += cuts
@@ -99,8 +103,9 @@ class CutJourneyTest {
             live += pad
             p = p.copy(live = p.live.with(pad, com.pocketstudio.model.LiveClip("$name.wav", name, 4)))
         }
-        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String): MySound {
+        override suspend fun keepInLibrary(pcm: Pcm, name: String, kind: String, bpm: Double, setId: String, start: Long, end: Long): MySound {
             kept += pcm to name
+            spans += Triple(setId, start, end)
             return MySound("id${kept.size}", name, kind, "id${kept.size}.wav", pcm.seconds, origin = "Boys")
         }
         val cells = ArrayList<Int>()
@@ -232,6 +237,53 @@ class CutJourneyTest {
         assertTrue("${again.chosen} vs $ticked", 3 in again.chosen && again.chosen.all { it in ticked })
     }
 
+    /**
+     * Lot L09 reste (REV-220): the phone turned while cutting. The screen is built again (an activity recreated, its
+     * remembered state gone); the cut made by « Couper ici » is still there, at its place, on the same song.
+     */
+    @Test
+    fun turningThePhoneWhileCuttingKeepsTheCuts() {
+        val song = Song()
+        val host = Host(project(), song)
+        val router = StemBoardRouter(scope, host, StemEditor, Silent)
+        var model: CutModel? = null
+        var view: StemBoardView? = null
+        val turn = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
+        turn.setContent {
+            PocketStudioTheme {
+                val m = rememberCutModel(ui(song), router)
+                val v = rememberStemBoardView(ui(song))
+                model = m
+                view = v
+                CutScreen(ui(song), router, onClose = {}, model = m, view = v)
+            }
+        }
+        compose.waitForIdle()
+        val m = model!!
+        val v = view!!
+        compose.onNodeWithTag("cut_auto").performClick()
+        compose.onNodeWithTag("cut_auto_1").performClick()
+        compose.waitForIdle()
+        compose.runOnIdle { v.fit() }
+        compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(v.x(Math.round(4.45 * BOARD_RATE)), centerY)) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("cut_here").performClick()
+        compose.waitForIdle()
+        val cut = m.cuts
+        assertEquals(4, m.pieces.size)
+        assertEquals(Math.round(4.5 * BOARD_RATE), m.pieces[1].end)
+
+        turn.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        val turned = model!!
+        assertTrue(turned !== m)
+        // The cuts and the auto mode come back; a piece chosen by placing the play head is a moment's choice, never kept.
+        assertEquals(cut.stems.map { it.stem to it.pieces }, turned.cuts.stems.map { it.stem to it.pieces })
+        assertEquals(cut.stems.map { it.auto }, turned.cuts.stems.map { it.auto })
+        assertEquals(m.pieces, turned.pieces)
+        compose.onNodeWithTag("cut_wave").assertExists()
+    }
+
     @Test
     fun severalPiecesGoToTheLiveATrackAndTheLibraryInOneGo() {
         val song = Song()
@@ -259,5 +311,23 @@ class CutJourneyTest {
         router.sendPieces(sels, StemDestination.Mine)
         assertEquals(listOf("Voix · Boys", "Voix · Boys"), host.kept.map { it.second })
         assertTrue(router.state.value.message!!, router.state.value.message!!.contains("Boys"))
+    }
+
+    /**
+     * A9 (audit remix 1215): a piece of a song cut apart from the library (A8) says which song it
+     * comes from and where, as a piece of the project's own song does.
+     */
+    @Test
+    fun aPieceOfASongCutApartRemembersItsSong() {
+        val host = Host(project(), Song())
+        val router = StemBoardRouter(scope, host, StemEditor, Silent)
+        router.send(StemSelection("apart", VOCALS_STEM, 48_000, 96_000), StemDestination.Mine)
+        assertEquals(listOf("Voix · Chanson B"), host.kept.map { it.second })
+        assertEquals(listOf(Triple("apart", 48_000L, 96_000L)), host.spans)
+        router.dismissMessage()
+
+        router.sendPieces(listOf(StemSelection("song", VOCALS_STEM, 168_000, 264_000)), StemDestination.Mine)
+        assertEquals("Voix · Boys", host.kept.last().second)
+        assertEquals(Triple("song", 168_000L, 264_000L), host.spans.last())
     }
 }

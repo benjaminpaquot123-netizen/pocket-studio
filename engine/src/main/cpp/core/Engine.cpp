@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <time.h>
 
 namespace ps {
 
@@ -144,6 +145,8 @@ void Engine::applyCommand(const Command& command) {
             break;
         case CommandType::SetTempo:
             sequencer_.setTempo(command.value);
+            // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
+            clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
         case CommandType::SetKitVersion:
             if (std::isfinite(command.value)) drums_.setVersion(static_cast<int>(std::lround(command.value)));
@@ -1094,6 +1097,32 @@ void Engine::triggerPad(int lane, float velocity, int offset, float pan, float p
     startHit(hit, hit.at);
 }
 
+void Engine::measureKick(const float* left, const float* right, int numFrames) {
+    // A new hit of lane 0 (this block or since the last measure) opens its window from this block on.
+    const uint32_t hits = laneTriggers_[0].load(std::memory_order_relaxed);
+    if (hits != kickSeen_) {
+        kickSeen_ = hits;
+        kickWindow_ = static_cast<int>(sampleRate_ * kKickWindowMs / 1000);
+    }
+    if (kickWindow_ <= 0) return;
+    const int n = std::min(numFrames, kickWindow_);
+    kickWindow_ -= n;
+    float peak = 0.0f;
+    double sum = 0.0;
+    for (int i = 0; i < n; ++i) {
+        const float l = left[i], r = right[i];
+        peak = std::max(peak, std::max(std::fabs(l), std::fabs(r)));
+        sum += 0.5 * (static_cast<double>(l) * l + static_cast<double>(r) * r);
+    }
+    kickSum_ += sum;
+    kickCount_ += static_cast<uint64_t>(n);
+    kickSumSquares_.store(kickSum_, std::memory_order_relaxed);
+    kickFrames_.store(kickCount_, std::memory_order_release);
+    float seen = kickPeak_.load(std::memory_order_relaxed);
+    while (peak > seen && !kickPeak_.compare_exchange_weak(seen, peak, std::memory_order_relaxed)) {
+    }
+}
+
 void Engine::renderPads(float* const* lefts, float* const* rights, int numFrames) {
     if (deferredCount_ == 0) {
         drums_.render(lefts, rights, numFrames);
@@ -1407,7 +1436,7 @@ void Engine::applyAutomation(int patternStep, int songStep, int offset, int loca
     const bool patternOk = patternStep >= 0 && patternStep < Automation::kSteps;
     const int bar = sequencer_.stepsPerBar();
     for (const auto& lane : automation_.lanes) {
-        // Past the curves' 64 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
+        // Past the curves' 128 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
         if (!patternOk && lane.loopSteps == 0) continue;
         float v = -1.0f;
         if (lane.mode == Automation::Song) {
@@ -1567,7 +1596,24 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         std::fill(padLeft[keyPad_], padLeft[keyPad_] + numFrames, 0.0f);
         std::fill(padRight[keyPad_], padRight[keyPad_] + numFrames, 0.0f);
     }
+    // MS28-05: the kick meter wants lane 0 alone; without a strip or a key of its own, it is rendered
+    // apart here, then added to the drums (only while the meter is on: off, the sound stays bit for bit).
+    const bool kickMeter = kickMeterOn_.load(std::memory_order_relaxed);
+    const bool kickApart = kickMeter && !padStrip_[0] && keyPad_ != 0;
+    if (kickApart) {
+        padLeft[0] = (*padL_)[0].data();
+        padRight[0] = (*padR_)[0].data();
+        std::fill(padLeft[0], padLeft[0] + numFrames, 0.0f);
+        std::fill(padRight[0], padRight[0] + numFrames, 0.0f);
+    }
     renderPads(padLeft, padRight, numFrames);
+    if (kickMeter) measureKick(padLeft[0], padRight[0], numFrames);
+    if (kickApart) {
+        for (int i = 0; i < numFrames; ++i) {
+            drums[i] += padLeft[0][i];
+            drumsR[i] += padRight[0][i];
+        }
+    }
     if (keyApart) {
         for (int i = 0; i < numFrames; ++i) {
             drums[i] += padLeft[keyPad_][i];
@@ -1633,6 +1679,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     }
 
     mixer_.setStepFrames(sequencer_.samplesPerStep());
+    mixer_.setSwing(sequencer_.swing());
     // Steps arrive (the count-in's do not count): the live effects wait for the grid's lines.
     mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0);
     {
@@ -1677,17 +1724,40 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     }
 }
 
+namespace {
+// The share of a block's time a live callback gives to commands (MOTEUR-V21 E3).
+constexpr double kCommandTimeShare = 0.2;
+}  // namespace
+
 void Engine::process(const float* input, int numInputFrames, int inputChannels,
                      float* output, int numFrames, int outputChannels) {
     DenormalGuard denormals;
     // A clock read (no lock, no allocation): how long this callback takes, for cpuLoad().
     const auto started = std::chrono::steady_clock::now();
+    const bool cpuProbe = cpuProbe_.load(std::memory_order_relaxed);
+    timespec cpuStarted{};
+    if (cpuProbe) clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpuStarted);
     Command command;
     int budget = commandBudget_ > 0 ? commandBudget_ : std::numeric_limits<int>::max();
+    // MOTEUR-V21 E3: a live stream also stops once the commands have used their share of the
+    // block's time (a song load on a slow phone took most of a block in a few callbacks); the rest
+    // waits for the next callback. A staged scene is still taken whole.
+    const auto commandsUntil =
+        started + std::chrono::nanoseconds(static_cast<int64_t>(kCommandTimeShare * 1e9 * numFrames / sampleRate_));
+    int applied = 0;
     while ((budget > 0 || staging_) && commands_.pop(command)) {
         const bool heavy = command.type == CommandType::SetInsertType || command.type == CommandType::ClearInserts;
         budget -= heavy ? kHeavyCommand : 1;
         applyCommand(command);
+        // The clock (about 25 ns, no lock) is read after the commands a song load is made of, as
+        // measured: the transport and track switches (tens of us each on the phone) after each one,
+        // steps and synth settings every 16. Effect switches are held back by their weight in the
+        // budget; mixer settings keep the plain budget (engine_tests command_budget_per_callback).
+        const bool slow = command.type == CommandType::SetTransport || command.type == CommandType::SetTrackOn;
+        const bool many = command.type == CommandType::SetDrumHit || command.type == CommandType::SynthParam;
+        if (commandBudget_ > 0 && !staging_ && (slow || (many && (++applied & 15) == 0)) &&
+            std::chrono::steady_clock::now() >= commandsUntil)
+            break;
     }
 
     // How the microphone lines up with the output (see align_): measured before this callback's input.
@@ -1776,12 +1846,18 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     while (blockPeak > previous &&
            !peak_.compare_exchange_weak(previous, blockPeak, std::memory_order_acq_rel)) {
     }
+    for (size_t k = 0; k < voicesSeen_.size(); ++k) voicesSeen_[k].store(tracks_[k].synth.activeVoices(), std::memory_order_relaxed);
     callbacks_.fetch_add(1, std::memory_order_relaxed);
     frames_.fetch_add(static_cast<uint64_t>(numFrames), std::memory_order_relaxed);
     if (numFrames > 0 && sampleRate_ > 0) {
         const float lasted = static_cast<float>(numFrames) / static_cast<float>(sampleRate_);
         const float took = std::chrono::duration<float>(std::chrono::steady_clock::now() - started).count();
-        load_.add(took, lasted, std::chrono::duration<double>(started.time_since_epoch()).count());
+        float cpuTook = -1.0f;
+        timespec cpuEnded{};
+        if (cpuProbe && clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpuEnded) == 0)
+            cpuTook = static_cast<float>(static_cast<int64_t>(cpuEnded.tv_sec - cpuStarted.tv_sec) * 1000000000LL +
+                                         (cpuEnded.tv_nsec - cpuStarted.tv_nsec)) * 1e-9f;
+        load_.add(took, lasted, std::chrono::duration<double>(started.time_since_epoch()).count(), numFrames, cpuTook);
     }
 }
 

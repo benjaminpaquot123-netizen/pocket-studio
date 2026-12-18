@@ -113,7 +113,7 @@ fun StudioScreen(
                     Text(tr("Moteur audio indisponible sur cet appareil."), color = Neon.RedText)
                 }
                 StatRow(tr("Mode"), IssueReport.describeStream(stream, onScreen = true).substringBefore(", ${stream.sampleRate}"))
-                StatRow(tr("Fréquence"), if (stream.sampleRate > 0) "${stream.sampleRate} Hz" else "–")
+                StatRow(tr("Fréquence du flux"), if (stream.sampleRate > 0) "${stream.sampleRate} Hz" else "–")
                 StatRow(tr("Taille de burst"), if (stream.framesPerBurst > 0) tr("%d éch.", stream.framesPerBurst) else "–")
                 StatRow(
                     "Buffer",

@@ -35,8 +35,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 84 BPM, 84 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 84 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 84 BPM, 84 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 84 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,hat",
@@ -44,8 +44,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : « Je le fais » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa majeur, gamme « Majeure », tonique « Fa ». Les accords de 9e feront le côté jazz : le majeur reste doux, pas joyeux. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
+          "textPro": "À toi : règle la tonalité sur Fa majeur, gamme « Majeure », tonique « Fa ». Les accords de 9e feront le côté jazz : le majeur reste doux, pas joyeux. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -59,6 +59,12 @@
       "title": "Les accords d'abord",
       "why": "En lo-fi, on commence par les accords : quatre accords de jazz au piano électrique, qui tournent sans jamais se « résoudre ». Tout le reste les accompagne.",
       "steps": [
+        {
+          "id": "ready",
+          "text": "Avant de commencer : les sons de batterie sont déjà réglés pour ce style. Tout est prêt : tu n'as rien à régler.",
+          "textPro": "Déjà prêt pour toi : des sons de batterie réglés pour ce style. Chaque piste que tu créeras arrivera avec son son conseillé.",
+          "check": "manual"
+        },
         {
           "id": "pad_hear",
           "text": "Écoute les accords seuls.",
@@ -123,8 +129,8 @@
         },
         {
           "id": "perc_do",
-          "text": "À toi : sur le pad « Shaker », touche les cases en pointillé.",
-          "textPro": "À toi : sur le pad « Shaker » (un shaker), les 8 cases en pointillé, juste avant chaque temps : presque inaudible, c'est de la texture.",
+          "text": "À toi : sur le pad « Rim », touche les cases en pointillé.",
+          "textPro": "À toi : sur le pad « Rim », les 8 cases en pointillé, juste avant chaque temps : presque inaudible, c'est de la texture.",
           "check": "lane:perc",
           "spot": "rhythm.pattern",
           "target": "perc",
@@ -132,7 +138,7 @@
         },
         {
           "id": "swing",
-          "text": "À toi : sous la grille, monte le curseur « Swing » jusqu'à 33 %.",
+          "text": "À toi : monte le curseur « Swing » jusqu'à 33 %.",
           "textPro": "À toi : swing à 33 % sur le curseur (62,5 % sur une MPC) : les doubles croches d'entre les temps traînent vers le triolet.",
           "why": "Le swing et le retard donnent le côté nonchalant, comme un batteur fatigué.",
           "check": "swing",
@@ -386,7 +392,7 @@
         {
           "id": "intro_filter",
           "levels": "p",
-          "text": "À toi : automatise le filtre des accords sur l'Intro : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Par partie », et une courbe qui monte du début à la fin de l'Intro : les accords s'ouvrent, comme si on ouvrait la porte.",
+          "text": "À toi : automatise le filtre des accords sur l'Intro : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », et une courbe qui monte du début à la fin de l'Intro : les accords s'ouvrent, comme si on ouvrait la porte.",
           "check": "automation:rise",
           "spot": "song.automation",
           "target": "pad",
@@ -403,7 +409,7 @@
       "steps": [
         {
           "id": "levels",
-          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −2 ».",
+          "text": "À toi : dans l'onglet « Mix », baisse un peu les curseurs « Accords » et « Mélodie ». Sous le curseur, « Normal » devient « −1 ».",
           "textPro": "À toi : dans Mix, baisse un peu « Accords » et « Mélodie » : en lo-fi tout est doux, rien ne dépasse.",
           "check": "changed:volumes:pad,lead",
           "spot": "mixer.strip",
@@ -441,7 +447,7 @@
         {
           "id": "formats",
           "levels": "p",
-          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un ingénieur du son.",
+          "text": "WAV pour un rappeur qui enregistre dessus (la qualité studio), M4A pour tes amis (un fichier léger).",
           "check": "manual"
         },
         {

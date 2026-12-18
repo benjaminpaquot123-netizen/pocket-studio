@@ -248,8 +248,12 @@ void PerformanceFx::applyFilter() {
     // Below the middle: low-pass from 18 kHz down to 150 Hz; above: high-pass from 30 Hz up to 6 kHz.
     const float f = filter_ < 0.5f ? expMap(filter_ * 2.0f, 150.0f, 18000.0f) : expMap((filter_ - 0.5f) * 2.0f, 30.0f, 6000.0f);
     const float res = 0.9f * resonance_;
-    svfL_.SetFreq(std::min(f, rate_ * 0.45f));
-    svfR_.SetFreq(std::min(f, rate_ * 0.45f));
+    // REV-78: the side still fading out (a jump across the middle) keeps its own cutoff; the new
+    // side's is set when it fades in (process()).
+    if (filterMix_ <= 0.0f || (filter_ < 0.5f) == filterLow_) {
+        svfL_.SetFreq(std::min(f, rate_ * 0.45f));
+        svfR_.SetFreq(std::min(f, rate_ * 0.45f));
+    }
     svfL_.SetRes(res);
     svfR_.SetRes(res);
     filterGain_ = resonanceCompensation(res);
@@ -655,7 +659,10 @@ void PerformanceFx::process(float* l, float* r, int n) {
             const bool wantLow = filter_ < 0.5f;
             const float filterTarget = filterOn_ && wantLow == filterLow_ ? 1.0f : 0.0f;
             filterMix_ += std::clamp(filterTarget - filterMix_, -fade_, fade_);
-            if (filterMix_ <= 0.0f && filterOn_) filterLow_ = wantLow;
+            if (filterMix_ <= 0.0f && filterOn_ && filterLow_ != wantLow) {
+                filterLow_ = wantLow;
+                applyFilter();  // the new side's cutoff (no allocation: two filters' coefficients)
+            }
             svfL_.Process(xl);
             svfR_.Process(xr);
             if (filterMix_ > 0.0f) {

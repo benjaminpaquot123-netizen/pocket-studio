@@ -180,6 +180,8 @@ object SongShape {
         val vocal: Boolean = false,
         /** The last Drop's own scene (G0): the hook doubled and a drum layer more ([StarterWizard.withDropLayer]). */
         val extra: Boolean = false,
+        /** The song's ending (LOT-COMPO-MODELE-1): an intro scene played again at the end, named « Fin ». */
+        val ending: Boolean = false,
     )
 
     /** What a block can leave out of its parts (their tracks muted there): the chords, the hook, the counter-melody, the vocal. */
@@ -235,10 +237,13 @@ object SongShape {
     const val HALF_BARS = 4
 
     /** The drum lines in the order they come in, a new one every 8 bars (The Bells, Energy Flash): the kick and its rumble first. */
-    private val ENTRY = listOf(Role.Kick, Role.Perc, Role.Tom, Role.Hat, Role.Perc2, Role.Clap, Role.Snare, Role.OpenHat, Role.Ride, Role.Bass808)
+    internal val ENTRY = listOf(
+        Role.Kick, Role.Perc, Role.Conga, Role.Tom, Role.Hat, Role.Shaker, Role.Perc2, Role.Rim,
+        Role.Clap, Role.Snap, Role.Snare, Role.OpenHat, Role.Ride, Role.Bass808,
+    )
 
     /** The lines a techno Drop takes out for 8 bars (one of them, the first it plays): mutes by loops. */
-    private val MUTES = listOf(Role.Perc2, Role.Perc, Role.Tom, Role.OpenHat, Role.Ride, Role.Hat)
+    internal val MUTES = listOf(Role.Perc2, Role.Perc, Role.Conga, Role.Rim, Role.Shaker, Role.Tom, Role.OpenHat, Role.Ride, Role.Hat)
 
     /** The lines that are the bass of the beat: out of the bars before a Drop with the bass. */
     val BASS_LINES = setOf(Role.Kick, Role.Bass808, Role.Rumble)
@@ -248,7 +253,7 @@ object SongShape {
      * layers than blocks), the last one [to]: drum lines in the order they come in ([ENTRY], the
      * rumble with the kick), then the acid line, then the parts (bass, chords, lead).
      */
-    fun ladder(from: Content, to: Content, n: Int): List<Content> {
+    fun ladder(from: Content, to: Content, n: Int, melodicFirst: Boolean = false): List<Content> {
         if (n <= 1) return listOf(to)
         val items = ArrayList<Content>()
         for (r in ENTRY) if (r in to.lines && r !in from.lines) {
@@ -262,6 +267,14 @@ object SongShape {
         }
         if (to.acid && !from.acid) items += Content(emptySet(), emptySet(), true)
         for (p in Part.entries) if (p in to.parts && p !in from.parts) items += Content(emptySet(), setOf(p), false)
+        // LOT-COMPO-MODELE-2: a groove that starts from drums alone brings its first melodic layer in with its first piece.
+        if (melodicFirst && from.parts.isEmpty() && !from.acid) {
+            val k = items.indexOfFirst { it.acid || it.parts.isNotEmpty() }
+            if (k > 0) {
+                val m = items.removeAt(k)
+                items[0] = Content(items[0].lines + m.lines, items[0].parts + m.parts, items[0].acid || m.acid)
+            }
+        }
         val m = items.size
         return List(n) { k ->
             if (k == n - 1 || m == 0) to
@@ -387,7 +400,7 @@ object SongShape {
         }
         val grooveSpan = spans.firstOrNull { it.sec == Sec.Verse }?.bars ?: 0
         val grooveLadder by lazy {
-            if (club && form != SongForm.Build && grooveSpan >= 16) ladder(content(0), content(1), grooveSpan / 8)
+            if (club && form != SongForm.Build && grooveSpan >= 16) ladder(content(0), content(1), grooveSpan / 8, melodicFirst = true)
                 .map { c -> if (c == content(1)) 1 else sceneOf(scenes[1].copy(label = numbered(verseLabel), content = c)) }
             else listOf(1)
         }
@@ -409,6 +422,15 @@ object SongShape {
         val lean = style?.id in LEAN_DROP_STYLES && (Part.Pad in drop.content.parts || Part.Lead in drop.content.parts)
         // A middle Drop of 8 bars breathes without its chords (without its hook when it has none).
         val breathe = if (Part.Pad in drop.content.parts) setOf(Layer.Pad) else setOf(Layer.Lead, Layer.Counter)
+        // LOT-COMPO-MODELE-1: the song's last block, an intro scene, plays under its own name, « Fin ». One scene
+        // more at most: the drum arrangement's fills need the others.
+        var endingOf = -1
+        fun ending(scene: Int): Int {
+            if (scenes.size >= Scene.MAX - DrumArrangement.FREE_SLOTS) return scene
+            scenes += scenes[scene].copy(label = PartIntents.ENDING_LABEL, ending = true)
+            endingOf = scene
+            return scenes.size - 1
+        }
         var drops = 0
         val blocks = ArrayList<Block>()
         var verses = 0
@@ -420,7 +442,10 @@ object SongShape {
             }
             when (span.sec) {
                 Sec.Intro -> if (introLadder.size > 1) ladderOf(introLadder) else add(0, span.bars)
-                Sec.Outro -> if (introLadder.size > 1 && span.bars >= 16) ladderOf(introLadder.reversed()) else add(0, span.bars)
+                Sec.Outro -> {
+                    if (introLadder.size > 1 && span.bars >= 16) ladderOf(introLadder.reversed()) else add(0, span.bars)
+                    if (span === spans.last()) blocks[blocks.lastIndex] = blocks.last().copy(scene = ending(blocks.last().scene))
+                }
                 // The first Groove brings its layers in; the later ones play it whole.
                 Sec.Verse -> if (verses++ == 0 && grooveLadder.size > 1 && span.bars >= 16) ladderOf(grooveLadder) else add(1, span.bars)
                 Sec.Lead -> if (span.bars >= 2 * HALF_BARS) {
@@ -449,6 +474,15 @@ object SongShape {
                 Sec.Fake -> if (fake >= 0) add(fake, span.bars)
                 Sec.Post -> add(post, span.bars)
                 Sec.Break -> add(3, span.bars)
+            }
+        }
+        // The ending's scene only when each kind of crash and fill of each kind of section keeps one of its own
+        // (DrumArrangement's first pass, counted as if the kit had a crash): a fill heard beats a name.
+        if (endingOf >= 0 && scenes.last().ending) {
+            val kinds = DrumArrangement.marks(Shape(scenes, blocks, spans), 0, blocks.sumOf { it.bars }).orEmpty().map { it.sec to it.kind }.toSet().size
+            if (scenes.size + kinds > Scene.MAX - DrumArrangement.FREE_SLOTS) {
+                scenes.removeAt(scenes.lastIndex)
+                blocks[blocks.lastIndex] = blocks.last().copy(scene = endingOf)
             }
         }
         return Shape(scenes, blocks, spans)

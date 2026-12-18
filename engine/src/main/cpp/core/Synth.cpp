@@ -24,6 +24,8 @@ int octaveFor(float v) { return v < 0.33f ? -1 : (v < 0.66f ? 0 : 1); }
 void Synth::prepare(int sampleRate) {
     if (prepared_ && sampleRate == sampleRate_) return;
     sampleRate_ = sampleRate;
+    postQuietFrames_ = 2 * sampleRate;  // 2 s at any rate
+    postQuiet_ = 0;
     const float sr = static_cast<float>(sampleRate);
     for (auto& v : voices_) {
         v.osc1.Init(sr);
@@ -89,6 +91,7 @@ void Synth::prepare(int sampleRate) {
     clickHigh_.set(kClickHz, 0.7071f, static_cast<float>(sampleRate_));
     for (auto& d : drive_) d.reset();
     midDrive_.reset();
+    voicesDirty_ = false;
     for (auto& v : voices_) updateVoiceSettings(v);
     lfo1_.SetFreq(0.05f * std::pow(400.0f, param(Lfo1Rate)));
     sweepHz_ = 0.0f;
@@ -119,6 +122,7 @@ void Synth::setBeatFrames(double frames) {
 
 void Synth::setParam(Param p, float value) {
     if (p < 0 || p >= ParamCount || !clampSetting(params_[static_cast<size_t>(p)], value, 0.0f, 1.0f)) return;
+    postQuiet_ = 0;  // a new setting (a preset loading) wakes the post stages
     if (p == Lfo1Rate) lfo1_.SetFreq(0.05f * std::pow(400.0f, param(Lfo1Rate)));
     if (p == Lfo2Rate || p == Lfo2Sync) updateSweepRate();
     // Taken at the next render, between two chunks (after a dip to silence when notes sound).
@@ -153,6 +157,14 @@ void Synth::setParam(Param p, float value) {
         }
         preComp_ = out > 1e-12f ? std::sqrt(in / out) : 1.0f;
     }
+    // Charge (MOTEUR-CHARGE-2): the voices take the settings once, before they next sound, not once
+    // per setting (a preset sets dozens in a row).
+    voicesDirty_ = true;
+}
+
+void Synth::flushVoiceSettings() {
+    if (!voicesDirty_) return;
+    voicesDirty_ = false;
     for (auto& v : voices_) updateVoiceSettings(v);
 }
 
@@ -285,6 +297,7 @@ void Synth::allNotesOff() {
 void Synth::applyEvent(const Event& e) {
     if (e.param >= 0) {
         setParam(static_cast<Param>(e.param), e.velocity);
+        flushVoiceSettings();
         return;
     }
     if (!e.on) {
@@ -434,10 +447,13 @@ void Synth::renderLegacy(float* mono, int numFrames) {
     const float stackGain = 1.0f / std::sqrt(1.0f + static_cast<float>(copies));
 
     int nextEvent = 0;
+    std::array<uint8_t, kVoices> live{};
+    int liveCount = liveVoices(live);
     // Events are kept sorted by offset (queue()).
     for (int i = 0; i < numFrames; ++i) {
         while (nextEvent < eventCount_ && events_[static_cast<size_t>(nextEvent)].offset <= i) {
             applyEvent(events_[static_cast<size_t>(nextEvent++)]);
+            liveCount = liveVoices(live);
         }
         const float lfo1 = lfo1_.Process();
         const float lfo2 = lfo2_.Process();
@@ -447,7 +463,8 @@ void Synth::renderLegacy(float* mono, int numFrames) {
         // A change of the number of copies fades in over a few milliseconds instead of a step.
         unisonGain_ += (stackGain - unisonGain_) * 0.005f;
         float out = 0.0f;
-        for (auto& v : voices_) {
+        for (int k = 0; k < liveCount; ++k) {
+            auto& v = voices_[live[static_cast<size_t>(k)]];
             if (!v.gate && !v.ampEnv.IsRunning()) continue;
             const float amp = v.ampEnv.Process(v.gate);
             v.level = amp;
@@ -550,6 +567,7 @@ float Synth::Bandpass::high(float x) {
 }
 
 void Synth::render(float* left, float* right, int numFrames) {
+    flushVoiceSettings();
     const double stepFrames = std::max(1.0, beatFrames_ / 4.0);
     if (activeVoices() == 0) {
         // Nothing sounds: a switch is heard by no one, made at once.
@@ -598,7 +616,19 @@ void Synth::render(float* left, float* right, int numFrames) {
                 if (wide) renderVoices<true, false>(from, from + n);
                 else renderVoices<false, false>(from, from + n);
             }
-            postProcess(tmpL_.data(), tmpR_.data(), n, wide);
+            {
+                float in = 0.0f;
+                for (int i = 0; i < n; ++i) in = std::max(in, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
+                const bool settled = layerNow_ == param(MidLayer);
+                if (in == 0.0f && settled && postQuiet_ >= postQuietFrames_) {
+                    // Silence in, silence out: tmpL_ and tmpR_ stay silent.
+                } else {
+                    postProcess(tmpL_.data(), tmpR_.data(), n, wide);
+                    float out = 0.0f;
+                    for (int i = 0; i < n; ++i) out = std::max(out, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
+                    postQuiet_ = in == 0.0f && settled && out < 1e-6f ? std::min(postQuiet_ + n, postQuietFrames_) : 0;
+                }
+            }
             if (overWanted_ != oversampled_ || duckGain_ < 1.0f) {
                 // Oversampling switched: down to silence, the switch between two chunks, back up.
                 const bool down = overWanted_ != oversampled_;
@@ -698,9 +728,12 @@ void Synth::renderVoices(int from, int to) {
     const float velCut = param(VelocityCutoff);
     const bool subFloor = param(SubFloor) > 0.5f;
 
+    std::array<uint8_t, kVoices> live{};
+    int liveCount = liveVoices(live);
     for (int i = from; i < to; ++i) {
         while (eventCursor_ < eventCount_ && events_[static_cast<size_t>(eventCursor_)].offset <= i) {
             applyEvent(events_[static_cast<size_t>(eventCursor_++)]);
+            liveCount = liveVoices(live);
         }
         const float lfo1 = lfo1_.Process();
         float lfo2 = lfo2_.Process();
@@ -728,7 +761,8 @@ void Synth::renderVoices(int from, int to) {
             }
         }
         float outL = 0.0f, outR = 0.0f;
-        for (auto& v : voices_) {
+        for (int k = 0; k < liveCount; ++k) {
+            auto& v = voices_[live[static_cast<size_t>(k)]];
             if (!v.gate && !v.ampEnv.IsRunning()) continue;
             const float amp = v.ampEnv.Process(v.gate);
             v.level = amp;
@@ -924,9 +958,12 @@ void Synth::renderLeads(int from, int to) {
     // The sine of the FM pair (a table would do as well; only voices with Fm pay it).
     auto sine = [](float cycles) { return std::sin(6.2831853f * cycles); };
 
+    std::array<uint8_t, kVoices> live{};
+    int liveCount = liveVoices(live);
     for (int i = from; i < to; ++i) {
         while (eventCursor_ < eventCount_ && events_[static_cast<size_t>(eventCursor_)].offset <= i) {
             applyEvent(events_[static_cast<size_t>(eventCursor_++)]);
+            liveCount = liveVoices(live);
         }
         const float lfo1 = lfo1_.Process();
         float lfo2 = lfo2_.Process();
@@ -960,7 +997,8 @@ void Synth::renderLeads(int from, int to) {
             }
         }
         float outL = 0.0f, outR = 0.0f;
-        for (auto& v : voices_) {
+        for (int k = 0; k < liveCount; ++k) {
+            auto& v = voices_[live[static_cast<size_t>(k)]];
             if (!v.gate && !v.ampEnv.IsRunning()) continue;
             const float amp = v.ampEnv.Process(v.gate);
             v.level = amp;

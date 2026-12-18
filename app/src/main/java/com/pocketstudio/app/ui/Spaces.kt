@@ -4,7 +4,11 @@ import android.content.Context
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.rememberScrollState
@@ -14,7 +18,7 @@ import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Piano
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Tune
@@ -68,7 +72,7 @@ enum class Space(val icon: ImageVector) {
     Sons(Icons.Filled.Piano),
     Mix(Icons.Filled.Tune),
     Live(Icons.Filled.Apps),
-    Plus(Icons.Filled.MoreHoriz);
+    Plus(Icons.Filled.MoreVert);
 
     val label: String get() = when (this) {
         Structure -> tr("Structure")
@@ -122,7 +126,7 @@ enum class SimpleTab(val icon: ImageVector, val tab: AppTab) {
 
     val hint: String get() = when (this) {
         Morceau -> tr("Parties et pistes")
-        Rythme -> tr("Batterie")
+        Rythme -> tr("Rythme")
         Clavier -> tr("Jouer, enregistrer")
         Mix -> tr("Volumes")
         Envoyer -> tr("Fichier ou vidéo")
@@ -160,36 +164,50 @@ class NavPrefs(context: Context) {
 class NavEntry(val key: String, val label: String, val hint: String, val icon: ImageVector, val selected: Boolean, val onClick: () -> Unit)
 
 /**
- * The bottom bar: four or five entries, each with its word (never under 11 sp, DESIGN.md); a very
- * narrow bar (a big text size) keeps only the chosen one's word.
+ * The bottom bar: four or five entries, each with its word (never under 11 sp, DESIGN.md), even on a very
+ * narrow bar (a big text size: [CompactBarItem]).
  */
 @Composable
 fun SpaceBar(entries: List<NavEntry>) = BoxWithConstraints {
     val perTab = maxWidth / entries.size.coerceAtLeast(1)
     val tight = perTab < 64.dp
-    val iconsOnly = perTab < 52.dp
+    // Tour 10, V10: under 52 dp a tab kept its icon alone (« Sons » unnamed at 130 % on a small phone); Material's item has
+    // no room left for a word there, so a narrower one of ours keeps the name (two lines, smaller, never under 11 sp seen).
+    val narrow = perTab < 52.dp
     val light = rememberTabLight(entries, vertical = false)
-    // Never under 11 sp as seen at 100 %: with a bigger text size, a word may go down to that size on screen.
-    val minLabel = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
+    // Never under 11 sp as seen at 100 %: with a bigger text size, a word may go down to that size on screen. L17: the
+    // interface's own size (UiScaled leaves fontScale at 1) counts too, or « Structure » ended « Struct… » at 200 %.
+    val minLabel = (11f / (androidx.compose.ui.platform.LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current).coerceAtLeast(1f)).sp
+    // L17, ECRANS-RESTES-3: one size for every name (DESIGN.md, principle 11): the largest at which all of them are whole.
+    val itemWidth = (maxWidth - BAR_ITEM_GAP * (entries.size - 1).coerceAtLeast(0)) / entries.size.coerceAtLeast(1)
+    val barStyle = when {
+        narrow -> COMPACT_LABEL
+        tight -> MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.sp, lineHeight = 12.sp)
+        else -> MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp)
+    }
+    val shared = rememberSharedLabelSize(entries.map { it.label }, if (narrow) itemWidth - 2.dp else itemWidth, barStyle, minLabel)
+    val labelStyle = barStyle.copy(fontSize = shared, lineHeight = (barStyle.lineHeight.value * shared.value / barStyle.fontSize.value).sp)
     NavigationBar(
         containerColor = lerp(Neon.Background, Color.Black, 0.12f),
         modifier = light.modifier.testTag("space_bar"),
     ) {
         entries.forEachIndexed { i, e ->
+            if (narrow) {
+                CompactBarItem(e, labelStyle, minLabel, Modifier.weight(1f).then(light.entry(i)))
+                return@forEachIndexed
+            }
             NavigationBarItem(
                 selected = e.selected,
                 onClick = e.onClick,
-                icon = { Icon(e.icon, contentDescription = if (iconsOnly) e.label else null) },
-                alwaysShowLabel = !iconsOnly,
+                icon = { Icon(e.icon, contentDescription = null) },
                 label = {
                     // Narrow (a big text size, long Dutch words): two short lines rather than « Mijn num… ».
                     // Audit ultra tour 0 (seat b, 130 %): never a word over two lines (« Keyboar / d »): smaller first, down to 11 sp.
-                    val style = if (tight) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.sp, lineHeight = 12.sp)
-                    else MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp)
+                    // L17: every name at the bar's one size; still smaller if a name does not fit (never cut).
                     Text(
                         e.label, maxLines = 2, softWrap = true, overflow = TextOverflow.Ellipsis,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        style = style, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(minLabel, style.fontSize),
+                        style = labelStyle, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(minLabel, labelStyle.fontSize),
                     )
                 },
                 modifier = light.entry(i).testTag("tab_${e.key}").spot("tab_${e.key}", e.hint),
@@ -242,6 +260,74 @@ fun SpaceRail(entries: List<NavEntry>) {
     }
 }
 
+/** A bottom bar entry under 52 dp: its icon in the chosen pill, its name under it on two lines at most, every word whole. */
+@Composable
+private fun CompactBarItem(e: NavEntry, style: androidx.compose.ui.text.TextStyle, minLabel: androidx.compose.ui.unit.TextUnit, place: Modifier) {
+    val color = if (e.selected) Neon.Cyan else Neon.TextSecondary
+    // ECRANS-RESTES E1: never fillMaxHeight() here: the NavigationBar only sets a minimum height, so at 200 % the bar
+    // stretched over the whole screen. The bar's own 80 dp at least, more only when two big lines need it.
+    Column(
+        place.heightIn(min = 80.dp)
+            .selectable(selected = e.selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = e.onClick)
+            .testTag("tab_${e.key}").spot("tab_${e.key}", e.hint)
+            .padding(horizontal = 1.dp),
+        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+    ) {
+        androidx.compose.foundation.layout.Box(
+            Modifier.height(28.dp).fillMaxWidth(0.85f).then(
+                if (e.selected) Modifier.background(Neon.Cyan, androidx.compose.foundation.shape.RoundedCornerShape(14.dp)) else Modifier,
+            ),
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) { Icon(e.icon, contentDescription = null, tint = if (e.selected) Neon.OnAccent else Neon.TextSecondary, modifier = Modifier.height(22.dp)) }
+        Text(
+            e.label, color = color, maxLines = 2, softWrap = true, overflow = TextOverflow.Ellipsis,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            style = style, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(minLabel, style.fontSize),
+            modifier = Modifier.padding(top = 2.dp),
+        )
+    }
+}
+
+/** The gap Material's NavigationBar leaves between its items. */
+private val BAR_ITEM_GAP = 8.dp
+
+/** A compact bar entry's name (under 52 dp a tab), before the bar's shared size. */
+private val COMPACT_LABEL
+    @Composable get() = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.sp, lineHeight = 12.sp)
+
+/**
+ * L17, ECRANS-RESTES-3: the largest size, from [style]'s own down by half a point to [WholeWordsAutoSize]'s floor, at which
+ * every one of [labels] is whole in [width] on two lines at most, no word cut: the bar draws all its names at it.
+ */
+@Composable
+private fun rememberSharedLabelSize(
+    labels: List<String>,
+    width: androidx.compose.ui.unit.Dp,
+    style: androidx.compose.ui.text.TextStyle,
+    min: androidx.compose.ui.unit.TextUnit,
+): androidx.compose.ui.unit.TextUnit {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    return androidx.compose.runtime.remember(labels, width, style, min, density) {
+        val px = with(density) { width.roundToPx() }.coerceAtLeast(1)
+        val top = style.fontSize.value
+        // WholeWordsAutoSize's own floor: past 130 %, [min] as at 130 %.
+        val floor = (min.value / (density.fontScale / 1.3f).coerceAtLeast(1f)).coerceAtMost(top)
+        fun fits(text: String, size: Float) = com.pocketstudio.ui.WholeWordsAutoSize.fits(
+            measurer.measure(
+                text, style.copy(fontSize = size.sp, lineHeight = (style.lineHeight.value * size / top).sp,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+                maxLines = 2, constraints = androidx.compose.ui.unit.Constraints(maxWidth = px),
+            ),
+            text,
+        )
+        var size = top
+        while (size - 0.5f >= floor && labels.any { !fits(it, size) }) size -= 0.5f
+        size.sp
+    }
+}
+
 /** What a Material rail item needs to be whole (56 dp and the 4 dp between items). */
 private val RAIL_ITEM_ROOM = 60.dp
 
@@ -268,9 +354,8 @@ private fun CompactRailItem(e: NavEntry, height: androidx.compose.ui.unit.Dp, pl
 }
 
 /**
- * The chosen space's light (lot « design pro »): a short accent bar on the bar's edge (the top of
- * the bottom bar, the inner side of the rail) over the chosen entry, with a soft cone of its light
- * under it, sliding to the next one in 220 ms (in place at once with the phone's animations off).
+ * The chosen space's light (lot « design pro »): a short accent bar on the rail's inner side by the
+ * chosen entry (none on the bottom bar's top edge, tour 9 T33), with a soft cone of its light under it, sliding to the next one in 220 ms (in place at once with the phone's animations off).
  * The entries' places are noted when laid out and the slide is read when drawn: it redraws the
  * bar alone, composes nothing and allocates nothing a frame.
  */
@@ -341,7 +426,8 @@ private fun rememberTabLight(entries: List<NavEntry>, vertical: Boolean): TabLig
                         translate(mid, 0f)
                         scale(1f, coneDeep / (coneWide / 2f), Offset.Zero)
                     }) { drawCircle(cone, coneWide / 2f, Offset.Zero, alpha = on) } }
-                    drawRoundRect(accent, Offset(mid - barLong / 2f, 0f), Size(barLong, barThick), CornerRadius(barThick / 2f), alpha = on)
+                    // Tour 9 T33: no accent bar on the bottom bar's top edge: it read as a line under « Plus », the strip
+                    // just above; the chosen entry has its pill, and the soft light under the edge stays.
                 }
             }
         }

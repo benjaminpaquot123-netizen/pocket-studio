@@ -5,5 +5,13 @@
   "Chargement des courbes…": "Loading the curves…",
   "Fondu": "Fade",
   "Découper la voix en phrases": "Cut the vocals into phrases",
-  "Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler.": "Slide a finger along a curve, left to right, to choose a stretch. Two fingers to zoom; long press then slide to scroll."
+  "Glisse sur une courbe pour choisir. Deux doigts : zoom.": "Slide along a curve to choose. Two fingers: zoom.",
+  "Voir": "See",
+  "Il sert à 1 endroit": "It's used in 1 place",
+  "Il sert à %d endroits": "It's used in %d places",
+  "%s garde l'ancien : repose-le depuis l'atelier.": "%s keeps the old one: place it again from the workshop.",
+  "Mettre à jour aussi": "Update them too",
+  "%s : mise à jour des pads…": "%s: updating the pads…",
+  "Mis à jour : pad live %d.": "Live pad %d is up to date.",
+  "Les pads live %s sont à jour.": "Live pads %s are up to date."
 }

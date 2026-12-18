@@ -35,6 +35,8 @@ data class LiveClip(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val attack: Float = 0f,
     /** Pad Live B2: stopped, it fades out over this many seconds (0 .. [MAX_RELEASE]; 0: the short click-free fade). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val release: Float = 0f,
+    /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = !oneShot && bpm > 0.0
@@ -51,6 +53,7 @@ data class LiveClip(
         pitch = pitch.coerceIn(-PITCH_RANGE, PITCH_RANGE),
         attack = attack.takeIf { it.isFinite() }?.coerceIn(0f, MAX_ATTACK) ?: 0f,
         release = release.takeIf { it.isFinite() }?.coerceIn(0f, MAX_RELEASE) ?: 0f,
+        color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
     )
 
     companion object {

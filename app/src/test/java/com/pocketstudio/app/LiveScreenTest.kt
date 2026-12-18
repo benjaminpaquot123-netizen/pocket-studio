@@ -155,6 +155,8 @@ class LiveScreenTest {
         take = TakeUi.Done(parts = 3, settings = 2, firstPart = 0)
         compose.onNodeWithTag("live_take_done").assertTextContains("Morceau écrit : 3 parties, 2 réglages")
         compose.onNodeWithTag("live_take_undo").performClick()
+        // Annuler asks first (lot F12, LP-22): « Effacer » wipes.
+        compose.onNodeWithTag("live_take_undo_confirm").performClick()
         compose.onNodeWithTag("live_take_listen").performClick()
         assertEquals(listOf("append true", "record", "append false", "record", "undo", "listen"), calls)
     }

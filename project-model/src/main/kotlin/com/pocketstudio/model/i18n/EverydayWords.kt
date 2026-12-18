@@ -38,7 +38,9 @@ internal object EverydayWords {
         var masked = text
         PROTECTED.forEachIndexed { i, p -> if (p in masked) masked = masked.replace(p, "\u0000$i\u0000") }
         val replaced = regex.replace(masked) { m ->
-            val word = r.words[m.groupValues[2].lowercase()] ?: return@replace m.value
+            val found = r.words[m.groupValues[2].lowercase()] ?: return@replace m.value
+            // Tour 9 (T18, Spanish): a word that opens a sentence (« Kick » → « Bombo ») keeps its capital.
+            val word = if (m.groupValues[2].first().isUpperCase()) found.replaceFirstChar { it.uppercaseChar() } else found
             if (m.groupValues[1].isEmpty()) word else if (word.startsWith("ال")) word else "ال$word"
         }
         return PROTECTED.foldIndexed(replaced) { i, acc, p -> acc.replace("\u0000$i\u0000", p) }

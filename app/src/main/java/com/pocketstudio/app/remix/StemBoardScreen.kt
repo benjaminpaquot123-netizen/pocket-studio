@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
@@ -50,6 +49,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -68,6 +69,7 @@ import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -77,6 +79,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.separation.Demucs
@@ -85,7 +88,11 @@ import com.pocketstudio.ui.LocalFolding
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
+import com.pocketstudio.ui.ScrollHintBox
+import com.pocketstudio.ui.ScrollHintState
 import com.pocketstudio.ui.pillColors
+import com.pocketstudio.ui.rememberScrollHint
+import com.pocketstudio.ui.scrollHintItem
 import kotlinx.coroutines.Dispatchers
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.max
@@ -129,6 +136,9 @@ object NoStemBoardActions : StemBoardActions {
 /** Index of the voice among the stems, which « Découper la voix en phrases » cuts. */
 val VOCALS_STEM: Int = Demucs.STEMS.indexOf("vocals")
 
+/** The board's least height standing up: the ruler and four curves of 56 dp, with the card around them (SONS-06). */
+private val BOARD_MIN_HEIGHT = 300.dp
+
 /** How many pads « Découper la voix en phrases » fills at most. */
 const val CHOP_MAX = 8
 
@@ -148,6 +158,10 @@ fun StemBoard(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     view: StemBoardView = rememberStemBoardView(ui),
+    /** Remix audit 1215, P6: « Découper la chanson » on the track looked at (-1: none looked at); null: no button. */
+    onCut: ((Int) -> Unit)? = null,
+    /** Remix audit 1215, P8: « Voir » after « Sur une piste » (the song, where the piece went); null: no button. */
+    onSee: (() -> Unit)? = null,
 ) {
     val state = view
     androidx.activity.compose.BackHandler(onBack = onClose)
@@ -190,14 +204,33 @@ fun StemBoard(
                         board(Modifier.weight(1f))
                     }
                     Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                        BoardActionsBar(ui, state, actions, work)
+                        BoardActionsBar(ui, state, actions, work, null, onCut, onSee)
                     }
                 }
             } else {
+                // F53-B, SONS-06: a chosen stretch fills the bar with actions; they never squeeze the four curves
+                // under a readable height. Lot REMIX-RETOUCHES R1, R2 (retour 12-15): in Pro with the Guide open on a
+                // 640 dp phone, the board and its actions share one scrolling page: the board takes what the actions
+                // leave (never under BOARD_MIN_HEIGHT, so each name stays whole in its 48 dp track) and what is below
+                // says so (rule 17: a fade and « ↓ N autres »), no action cut in half over the Guide.
+                val hint = rememberScrollHint()
+                var actionsHeight by remember { mutableIntStateOf(0) }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     BoardHeader(ui, state, grid, onClose)
-                    board(Modifier.weight(1f))
-                    BoardActionsBar(ui, state, actions, work)
+                    ScrollHintBox(hint, Modifier.weight(1f).fillMaxWidth(), bottom = 0.dp) {
+                        BoxWithConstraints(Modifier.fillMaxSize()) {
+                            val room = maxHeight - with(LocalDensity.current) { actionsHeight.toDp() } - 8.dp
+                            Column(
+                                Modifier.fillMaxSize().verticalScroll(hint.scroll),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                board(Modifier.height(room.coerceAtLeast(BOARD_MIN_HEIGHT)))
+                                Box(Modifier.onSizeChanged { actionsHeight = it.height }) {
+                                    BoardActionsBar(ui, state, actions, work, hint, onCut, onSee)
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -205,7 +238,7 @@ fun StemBoard(
 }
 
 /** Each stem in its family's colour, as the sounds of that family are everywhere else. */
-private fun stemColor(stem: String): Color = when (stem) {
+internal fun stemColor(stem: String): Color = when (stem) {
     "drums" -> SoundLooks.of("batterie").color
     "bass" -> SoundLooks.of("basse").color
     "vocals" -> SoundLooks.of("voix").color
@@ -593,17 +626,33 @@ private suspend fun AwaitPointerEventScope.transform(state: StemBoardView) {
 
 /** Under the board: what to do with the chosen stretch, or how to choose one. */
 @Composable
-private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>) {
+private fun BoardActionsBar(
+    ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?, onCut: ((Int) -> Unit)?,
+    onSee: (() -> Unit)?,
+) {
+    // Each action is one of the things « ↓ N autres » counts, under the board on a phone.
+    val item: @Composable (Modifier) -> Modifier = { m -> if (hint != null) m.scrollHintItem(hint) else m }
     val sel = state.selection(ui.setId)
     val playing by remember(work) { derivedStateOf { work.value.playing } }
     val busy by remember(work) { derivedStateOf { work.value.busy } }
     val message by remember(work) { derivedStateOf { work.value.message } }
+    val placed by remember(work) { derivedStateOf { work.value.placed != null } }
     NeonCard(accent = if (sel != null) Neon.Cyan else Neon.Outline, modifier = Modifier.testTag("board_actions")) {
         if (sel == null) {
-            Text(
-                tr("Glisse le doigt sur une courbe, de gauche à droite, pour choisir un morceau. Deux doigts pour zoomer ; appui long puis glisse pour défiler."),
-                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
-            )
+            // R8: one line while it fits at the smallest size (as HeldFx's title); two lines, words whole, past that.
+            val gestures = tr("Glisse sur une courbe pour choisir. Deux doigts : zoom.")
+            val style = MaterialTheme.typography.bodyMedium
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val measurer = rememberTextMeasurer()
+                val oneLine = remember(gestures, style, constraints.maxWidth) {
+                    measurer.measure(gestures, style.copy(fontSize = 11.sp), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+                }
+                Text(
+                    gestures, style = style, color = Neon.TextSecondary, maxLines = if (oneLine) 1 else 2, softWrap = !oneLine,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, style.fontSize), overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("board_hint"),
+                )
+            }
         } else {
             val listening = playing?.let { it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -614,7 +663,7 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
                 )
                 Button(
                     onClick = { if (listening) actions.stop() else actions.play(sel) },
-                    modifier = Modifier.testTag("board_play"),
+                    modifier = item(Modifier).testTag("board_play"),
                 ) {
                     Icon(if (listening) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null)
                     Text(" " + if (listening) tr("Arrêter") else tr("Écouter"))
@@ -630,31 +679,47 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
                     FilterChip(
                         selected = state.fade == fade, onClick = { state.fade = fade },
                         label = { Text(name) }, colors = pillColors(),
-                        modifier = Modifier.testTag("board_fade_${fade.name.lowercase()}"),
+                        modifier = item(Modifier).testTag("board_fade_${fade.name.lowercase()}"),
                     )
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 val padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = Modifier.testTag("board_to_pad")) { Text("→ Pad") }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = Modifier.testTag("board_to_instrument")) {
-                    Text("→ " + tr("Instrument"))
+                // Audit remix 1215, W5: the cut screen's three words, in its order; then the two extra ways.
+                // No « Garder dans ma bibliothèque »: every piece cut is already on the workshop's shelf.
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad")) {
+                    Text(tr("Sur un pad"))
                 }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Track()) }, contentPadding = padding, modifier = Modifier.testTag("board_to_track")) {
-                    Text("→ " + tr("Piste"))
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Track()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_track")) {
+                    Text(tr("Dans le morceau"))
                 }
-                OutlinedButton(onClick = { actions.send(sel, StemDestination.Live) }, contentPadding = padding, modifier = Modifier.testTag("board_to_live")) { Text("→ Live") }
-            }
-            // Owner (2026-10-29): any piece of the song, kept for every project in « Ma bibliothèque ».
-            OutlinedButton(onClick = { actions.send(sel, StemDestination.Mine) }, modifier = Modifier.fillMaxWidth().testTag("board_to_library")) {
-                Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
-                Text(" " + tr("Garder dans ma bibliothèque"))
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Live) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_live")) {
+                    Text(tr("Dans le Live"))
+                }
+                // REV-196 (L23): « Sur un pad » takes the first free pad; this one lets the user choose it.
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad(ask = true)) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad_pick")) {
+                    Text(tr("Choisir le pad"))
+                }
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Instrument) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_instrument")) {
+                    Text(tr("Instrument"))
+                }
             }
         }
         if (sel == null || sel.stem == VOCALS_STEM) {
-            OutlinedButton(onClick = { actions.chop(ui.setId, VOCALS_STEM, CHOP_MAX) }, modifier = Modifier.fillMaxWidth().testTag("board_chop")) {
+            OutlinedButton(onClick = { actions.chop(ui.setId, VOCALS_STEM, CHOP_MAX) }, modifier = item(Modifier.fillMaxWidth()).testTag("board_chop")) {
                 Icon(Icons.Filled.ContentCut, contentDescription = null)
                 Text(" " + tr("Découper la voix en phrases"))
+            }
+        }
+        // Remix audit 1215, P6: the board and the cut screen were two doors off the Remix page, none between them.
+        // The cut opens on the track looked at: the stretch chosen, else the one playing; Back comes back here.
+        if (onCut != null) {
+            OutlinedButton(
+                onClick = { onCut(sel?.stem ?: playing?.takeIf { it.setId == ui.setId }?.stem ?: -1) },
+                modifier = item(Modifier.fillMaxWidth()).testTag("board_cut"),
+            ) {
+                Icon(Icons.Filled.ContentCut, contentDescription = null)
+                Text(" " + tr("Découper la chanson"))
             }
         }
         // What is being prepared, then what was done (or why not), until « OK ».
@@ -662,7 +727,11 @@ private fun BoardActionsBar(ui: StemBoardUi, state: StemBoardView, actions: Stem
         message?.let { said ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("board_message"))
-                TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text("OK") }
+                // Remix audit 1215, P8: « Voir » after « Sur une piste »: the song, where the piece went.
+                if (placed && onSee != null) {
+                    TextButton(onClick = { actions.dismissMessage(); onSee() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
+                }
+                TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text(tr("OK")) }
             }
         }
     }

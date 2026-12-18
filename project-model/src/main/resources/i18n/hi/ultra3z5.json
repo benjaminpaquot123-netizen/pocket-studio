@@ -1,6 +1,6 @@
 {
  "Chercher un son (caisse, conga, sirène…)": "साउंड ढूँढो (snare, conga, सायरन…)",
- "Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi.": "Pad Live में A से D तक 16 पैड वाले 4 पेज हैं: पेज बदलने के लिए कोई अक्षर छुओ। “पैक” दिख रहे पेज को किसी स्टाइल की आवाज़ों से भर देता है; “कैंसल” उसे पहले जैसा कर देता है। “चुनौती” वाला तारा एक चुनौती शुरू करता है।",
+ "Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi.": "Pad Live में A से D तक 16 पैड वाले 4 पेज हैं: पेज बदलने के लिए कोई अक्षर छुओ। “पैक” दिख रहे पेज को किसी स्टाइल की आवाज़ों से भर देता है; “रद्द करो” उसे पहले जैसा कर देता है। “चुनौती” वाला तारा एक चुनौती शुरू करता है।",
  "Chaque ligne est une brique (A, B, C…), chaque colonne une piste. Touche une case pour la lancer, la lettre pour lancer toute la ligne, ■ pour arrêter.": "हर लाइन एक ब्लॉक है (A, B, C…), हर कॉलम एक ट्रैक। किसी खाने को चलाने के लिए उसे छुओ, पूरी लाइन के लिए अक्षर, रोकने के लिए ■।",
  "La colonne Remix joue un passage de la chanson : appui long sur une de ses cases pour le choisir.": "Remix कॉलम गाने का एक हिस्सा बजाता है: चुनने के लिए उसके किसी खाने को देर तक दबाओ।",
  "Un réglage tout prêt (Sous l'eau, Lo-Fi Tape, Grande cathédrale…) : il règle d'un coup les boutons Couleur, Saleté, Mouvement et Espace, et certaines ajoutent aussi des effets à la liste.": "एक तैयार सेटिंग (Underwater, Lo-Fi Tape, बड़ा हॉल…): यह रंग, गंदगी, मूवमेंट और स्पेस के नॉब एक साथ सेट करती है, और कुछ सूची में इफ़ेक्ट्स भी जोड़ती हैं।",
@@ -20,6 +20,7 @@
  "Partie « %s » créée : tout le Groove y joue.": "हिस्सा “%s” बन गया: पूरा ग्रूव उसमें बजता है।",
  "Partie « %1$s » créée (copie du Groove) : sans %2$s.": "हिस्सा “%1$s” बन गया (ग्रूव की कॉपी): %2$s के बिना।",
  "Sa basse est à toi d'écrire : les notes en pointillé.": "इसका बेस तुम्हें लिखना है: बिंदु वाले नोट्स।",
- "Sa caisse claire accélère mesure après mesure, et son dernier temps se tait.": "इसका स्नेयर हर बार के साथ तेज़ होता है, और इसकी आख़िरी बीट चुप रहती है।",
- "Son pad « %s » accélère mesure après mesure, et son dernier temps se tait.": "इसका पैड “%s” हर बार के साथ तेज़ होता है, और इसकी आख़िरी बीट चुप रहती है।"
+ "Sa caisse claire accélère mesure après mesure.": "इसका स्नेयर हर बार के साथ तेज़ होता है।",
+ "Son pad « %s » accélère mesure après mesure.": "इसका पैड “%s” हर बार के साथ तेज़ होता है।",
+ "Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera.": "चरण बिना किए छोड़ा गया: यह अभी बाकी है, ट्यूटोरियल के अंत में इसकी याद दिलाई जाएगी।"
 }

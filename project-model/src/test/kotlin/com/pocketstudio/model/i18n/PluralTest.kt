@@ -36,7 +36,7 @@ class PluralTest {
     fun frenchEnglishAndDutchShowWhatTheirTwoKeysSay() {
         val cases = listOf(0, 1, 2, 5, 21, 22)
         I18n.lang = Lang.FR
-        assertEquals(listOf("0 mesures", "1 mesure", "2 mesures", "5 mesures", "21 mesures", "22 mesures"), cases.map { trCount(it, "1 mesure", "%d mesures") })
+        assertEquals(listOf("0 mesure", "1 mesure", "2 mesures", "5 mesures", "21 mesures", "22 mesures"), cases.map { trCount(it, "1 mesure", "%d mesures") })
         for (lang in listOf(Lang.EN, Lang.NL)) {
             I18n.lang = lang
             assertEquals(lang.code, cases.map { if (it == 1) tr("1 mesure") else tr("%d mesures", it) }, cases.map { trCount(it, "1 mesure", "%d mesures") })

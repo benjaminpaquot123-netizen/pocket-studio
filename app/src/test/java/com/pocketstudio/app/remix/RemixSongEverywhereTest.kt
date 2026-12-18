@@ -81,7 +81,7 @@ class RemixSongEverywhereTest {
         // The Remix page of this project: « Voix » alone heard, then « Utiliser cette chanson ».
         SeparationJob.requestOpen()
         compose.waitForIdle()
-        h.awaitTag("stem_${SET}_vocals")
+        awaitSongOnRemixPage(h, SET)
         tap("stem_${SET}_vocals")
         tap("use_$SET")
         // Step 5c: « Mettre Boys dans mon projet », its choices as they are.
@@ -159,5 +159,22 @@ class RemixSongEverywhereTest {
     private companion object {
         const val SET = "song-everywhere"
         val VOICE_ONLY = listOf(false, false, false, true)
+    }
+}
+
+/**
+ * Tour 10, B6 (lot L5): the song [set] shown on the Remix page, its voice's button there to touch.
+ */
+internal fun awaitSongOnRemixPage(h: AppHarness, set: String, timeoutMs: Long = 30_000) {
+    // The page's first reading of the songs runs on a worker thread and can land after a later one with a list made
+    // before the song was on the phone (CI 46587830857): read them again while the list has lost it.
+    val remix = androidx.lifecycle.ViewModelProvider(com.pocketstudio.app.projects.AppViewModels.of(h.app))[RemixViewModel::class.java]
+    val tag = "stem_${set}_vocals"
+    val end = System.currentTimeMillis() + timeoutMs
+    while (h.compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+        check(System.currentTimeMillis() < end) { "nothing tagged $tag after $timeoutMs ms" }
+        if (remix.sets.value.none { it.id == set }) remix.refreshSets()
+        Thread.sleep(50)
+        h.compose.waitForIdle()
     }
 }

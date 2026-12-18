@@ -49,7 +49,7 @@ data class ExportBilan(
         val song = lufs ?: return null
         // Under the target because louder would crush the song (decision 1A).
         TargetReach.short(target, song, if (wholeSong) null else loudLufs, lossDb)?.let { r ->
-            return TargetReach.words(r, target) + " " + TargetReach.why()
+            return TargetReach.words(r, target, drop = !wholeSong && loudLufs != null && loudLufs > -100.0) + " " + TargetReach.why()
         }
         val drop = loudLufs
         if (!wholeSong && drop != null && abs(drop - target) <= TOLERANCE_LU && abs(song - target) > TOLERANCE_LU) {
@@ -86,6 +86,12 @@ data class ExportBilan(
         if (targetLufs == null || choice == TargetChoice.OFF) return null
         val name = LoudnessTargets.label(choice, null)
         val gap = gapLu()
+        // REV-243: a name already in brackets (« Auto (style) ») follows a dot, never doubled brackets.
+        if (name.any { it == '(' || it == '（' }) return when {
+            gap == null -> tr("Niveau : à la cible · %s", name)
+            gap < 0 -> tr("Niveau : moins fort que la cible · %s", name)
+            else -> tr("Niveau : plus fort que la cible · %s", name)
+        }
         return when {
             gap == null -> tr("Niveau : à la cible (%s)", name)
             gap < 0 -> tr("Niveau : moins fort que la cible (%s)", name)

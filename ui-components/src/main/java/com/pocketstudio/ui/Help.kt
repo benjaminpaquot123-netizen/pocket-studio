@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +39,12 @@ data class Help(val term: String, val text: String)
  * app around its screens (the glossary's sound examples, phase 39); nothing by default.
  */
 val LocalHelpListen = androidx.compose.runtime.staticCompositionLocalOf<(Help) -> (() -> Unit)?> { { null } }
+
+/**
+ * DIALOG-09 (lot RESTES-4): whether the example of a help is playing now (or being prepared), read while its
+ * dialog is open so its button says « ■ Arrêter l'écoute »; never playing by default.
+ */
+val LocalHelpPlaying = androidx.compose.runtime.staticCompositionLocalOf<@Composable (Help) -> Boolean> { { false } }
 
 /**
  * The controls (their test tags) a help dot explains. Read by the guard test of the screens that
@@ -70,7 +77,13 @@ fun HelpDot(help: Help, modifier: Modifier = Modifier, color: Color = Neon.TextS
             .testTag("help_${help.term}"),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.size(18.dp).border(1.dp, ink, CircleShape), contentAlignment = Alignment.Center) {
+        // Tour 9 L11 (N3, Arabic at 200 %: the « ? » 29 dp tall in an 18 dp ring, cut top and bottom; 19 dp at 130 %): the
+        // ring is as tall as the « ? »'s line (1.25 times its size), never under 18 dp (pixel for pixel the old ring up to 115 %).
+        val side = (with(LocalDensity.current) { 12.sp.toDp() } * 1.25f).coerceAtLeast(18.dp)
+        Box(
+            Modifier.size(side).border(1.dp, ink, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
             Text("?", color = ink, fontSize = 12.sp, lineHeight = 12.sp, fontWeight = FontWeight.Bold)
         }
     }
@@ -80,11 +93,19 @@ fun HelpDot(help: Help, modifier: Modifier = Modifier, color: Color = Neon.TextS
 @Composable
 fun HelpDialog(help: Help, onDismiss: () -> Unit) {
     val listen = LocalHelpListen.current(help)
+    // DIALOG-09: the example plays here, the help staying open; its button says it plays and stops it.
+    val playing = listen != null && LocalHelpPlaying.current(help)
+    // The help closed while its example plays: the example stops with it.
+    val close = { if (playing) listen?.invoke(); onDismiss() }
     ScaledAlertDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Compris")) } },
-        dismissButton = listen?.let { play ->
-            { TextButton(onClick = { onDismiss(); play() }, modifier = Modifier.testTag("help_listen")) { Text(tr("▶ Écouter un exemple")) } }
+        onDismissRequest = close,
+        confirmButton = { TextButton(onClick = close) { Text(tr("Compris")) } },
+        dismissButton = listen?.let { toggle ->
+            {
+                TextButton(onClick = toggle, modifier = Modifier.testTag("help_listen")) {
+                    Text(if (playing) "■ " + tr("Arrêter l'écoute") else tr("▶ Écouter un exemple"))
+                }
+            }
         },
         title = { Text(help.term) },
         text = { Text(help.text, style = MaterialTheme.typography.bodyMedium) },

@@ -403,7 +403,10 @@ fun BugReportHost(vm: BugReportViewModel, projectName: String?) {
         withFrameNanos { }
         vm.opened(captureScreen(view))
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(BugReportViewModel.MAX_ADDED)) { uris -> vm.picked(uris) }
+    // The picker offers only the places left (Android's multiple picker needs 2 at least).
+    val slots = pickerSlots(BugReportViewModel.MAX_ADDED - s.shots.size)
+    val pickMany = rememberLauncherForActivityResult(remember(slots) { ActivityResultContracts.PickMultipleVisualMedia(slots.coerceAtLeast(2)) }) { uris -> vm.picked(uris) }
+    val pickOne = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> vm.picked(listOfNotNull(uri)) }
     if (s.capturing) {
         CaptureChip(capture = { vm.captured(captureScreen(view)) }, cancel = vm::cancelCapture)
     }
@@ -426,10 +429,14 @@ fun BugReportHost(vm: BugReportViewModel, projectName: String?) {
         BugReportActions(
             setText = vm::setText, setAttachAuto = vm::setAttachAuto, setAttachProject = vm::setAttachProject,
             addPicture = {
-                runCatching { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                val request = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                runCatching { if (slots >= 2) pickMany.launch(request) else if (slots == 1) pickOne.launch(request) }
                     .onFailure { Journal.error("sélecteur de photos", it) }
             },
             takePicture = vm::startCapture, remove = vm::remove, togglePreview = vm::togglePreview, share = vm::share, copy = vm::copyText, close = vm::close,
         ),
     )
 }
+
+/** How many pictures the photo picker offers when [roomLeft] places are left (0: it does not open). */
+internal fun pickerSlots(roomLeft: Int): Int = roomLeft.coerceIn(0, BugReportViewModel.MAX_ADDED)

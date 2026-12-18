@@ -8,7 +8,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkHorizontally
@@ -114,6 +113,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.WholeWordsText
+import com.pocketstudio.ui.TrackColors
 import com.pocketstudio.ui.trackColor
 import com.pocketstudio.ui.padLight
 import com.pocketstudio.ui.rememberPadLight
@@ -140,7 +140,7 @@ fun LivePadsFullScreen(
     playing: Boolean,
     /** Transport steps since play (-1: stopped), read only by the pads' clock. */
     clockOf: () -> Int,
-    colorOf: (Int, LiveClip) -> Color = { i, clip -> livePadColor(clip.name, i) },
+    colorOf: (Int, LiveClip) -> Color = { i, clip -> livePadColor(clip, i) },
     togglePlay: (() -> Unit)? = null,
     effects: @Composable (Modifier) -> Unit,
     /** ● in the bar: the Live take, the pads recorded with it (null: none). */
@@ -174,7 +174,7 @@ fun LivePadsFullScreen(
         val tick: (Long) -> Unit = { n -> clock.tick(n, clockNow(), statesNow, clipsNow, tempoNow, barNow) }
         // A first frame as an ordinary one (shown even where endless animations are held, as in tests).
         androidx.compose.runtime.withFrameNanos(tick)
-        while (true) withInfiniteAnimationFrameNanos(tick)
+        padClockLoop(tick)
     }
     BoxWithConstraints(
         Modifier.fillMaxSize()
@@ -904,9 +904,42 @@ private fun familyOf(name: String): String? {
  * A live pad's colour: its track's when it bears a track's name ([tracks], the Live page's columns),
  * else its family's (« Basse », « Nappe »...), else one of the tracks' colours by its place.
  */
+/** Remix audit 1215, X7: pad [clip]'s colour, the workshop piece's one when it came from the shelf, else by its name. */
+fun livePadColor(clip: LiveClip, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color =
+    if (clip.color > 0) com.pocketstudio.app.remix.pieceColor(clip.color) else livePadColor(clip.name, index, tracks)
+
 fun livePadColor(name: String, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color {
     val shown = DefaultNames.shownSample(name).trim()
     tracks.firstOrNull { it.first.equals(shown, ignoreCase = true) }?.let { return it.second }
     familyOf(name)?.let { return SoundLooks.of(it).color }
     return trackColor(index)
+}
+
+/**
+ * T5-DEFI-COULEURS (the challenge's yellow dots named no pad: four pads of the page shared the family's yellow): the
+ * colours of a page where each [marked] pad must be told apart from all the others. Every pad keeps [livePadColor]; a
+ * marked pad whose colour another pad of the page shows takes the first spare colour (the tracks', then other hues)
+ * that no pad of the page shows. [names] and the result are keyed by place on the page.
+ */
+fun livePageColors(names: Map<Int, String>, marked: Set<Int>): Map<Int, Color> {
+    val out = LinkedHashMap<Int, Color>()
+    for ((i, n) in names) out[i] = livePadColor(n, i)
+    val used = out.filterKeys { it !in marked }.values.toMutableSet()
+    for (i in marked.sorted()) {
+        val own = out[i] ?: continue
+        val pick = if (own !in used) own else SPARE_COLORS.firstOrNull { it !in used } ?: own
+        out[i] = pick
+        used += pick
+    }
+    return out
+}
+
+private val SPARE_COLORS: List<Color> = TrackColors + (0 until 24).map { Color.hsv(it * 15f + 7f, 0.55f, 0.95f) }
+
+/**
+ * The full-screen pads' clock, ticked until cancelled on the shared grid of what moves (about 30 a second, lot 4
+ * ÉCRANS): ticked at every vsync, it had the whole page drawn 120 times a second while the song played.
+ */
+internal suspend fun padClockLoop(tick: (Long) -> Unit) {
+    while (true) com.pocketstudio.ui.withInfiniteMovingFrame(tick)
 }

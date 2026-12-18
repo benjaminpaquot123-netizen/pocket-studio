@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BenStudio</string>
+    <string name="licenses_title">Licences</string>
+    <string name="licenses_intro">Les briques libres dont BenStudio est fait, et leurs licences.</string>
+    <string name="licenses_back">Retour</string>
 </resources>

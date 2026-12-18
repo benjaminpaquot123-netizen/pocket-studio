@@ -8,20 +8,37 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
+import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getAllSemanticsNodes
+import androidx.compose.ui.semantics.getOrNull
 import androidx.lifecycle.ViewModelProvider
 import com.pocketstudio.app.AppInfo
 import com.pocketstudio.app.BuildConfig
 import com.pocketstudio.app.MainActivity
 import com.pocketstudio.app.export.WavExporter
 import com.pocketstudio.app.journey.Journey
+import com.pocketstudio.app.journey.JourneyDriver
 import com.pocketstudio.app.report.CrashReporter
 import com.pocketstudio.app.report.JournalJson
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.ProjectOpening
+import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.Project
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -54,7 +71,27 @@ object Robot {
         val message: String? = null,
         /** « Écoute au micro »: the 2 s extracts of the microphone the report holds (said before it is sent). */
         val extraits: Int = 0,
-    )
+        /** « Test [numero] sur [total] » while the robot works (0 when no run is counted). */
+        val numero: Int = 0,
+        val total: Int = 0,
+        /** « Partie 2 sur 8 finie » between two parts of a long run (V3). */
+        val partieFinie: String? = null,
+        /** Tests of the run already played (kept across updates, V1). */
+        val joues: Int = 0,
+        /** Tests failed by the robot, played again when the run goes on (v18). */
+        val aRejouer: Int = 0,
+    ) {
+        /** The home's count: « 83 tests déjà joués », or « 12 déjà faits, 3 à rejouer » when some are to play again (v18). */
+        val accueil: String
+            get() = if (aRejouer > 0) Progression.Point(enCours = null, label = null, numero = 0, total = 0, joues = joues, fini = false, aRejouer = aRejouer).accueil()
+            else "$joues test" + (if (joues > 1) "s" else "") + " déjà joué" + (if (joues > 1) "s" else "")
+    }
+
+    /** A long run (« Contrôler puis découvrir », « Tout tester ») is played in parts of this many tests (V3). */
+    const val PARTIE = 30
+
+    /** The time the way back to the studio has after a failure (v18, W3). */
+    private const val REMISE_MS = 60_000L
 
     /** The essai éclair (T0) and « Tout tester » (T1, niveau 1). */
     const val ECLAIR = "eclair"
@@ -66,12 +103,21 @@ object Robot {
     /** « Écoute au micro » (T1b). */
     const val MICRO = "micro"
 
+    /** « Scénarios »: a few minutes of real use by level, each with its oracle. */
+    const val SCENARIOS = "scenarios"
+
+    /** « Tests guidés » (lot A2): an output changed, the battery saver; Benjamin does the gesture, never at night. */
+    const val GUIDES = "guides"
+
     private val _etat = MutableStateFlow(Etat())
     val etat: StateFlow<Etat> = _etat
     private val answers = LinkedBlockingQueue<Boolean>()
 
     fun dir(context: Context) = File(context.filesDir, "bentest")
-    fun carnet(context: Context) = Carnet(File(dir(context), "carnet.tsv"))
+    /** Robot R1 (D2): opened at this version; a logbook of another version is kept apart ([Carnet.AVANT]). */
+    fun carnet(context: Context) = Carnet.ouvrir(dir(context), BenTestVersion.NOM)
+    /** The reprise totale's checklist answers (lot C): « Tout recommencer » never empties it. Each answer says its version (R1). */
+    fun recette(context: Context) = Recette.Carnet(File(dir(context), "recette.tsv"), BenTestVersion.NOM)
     private fun captures(context: Context) = File(dir(context), "captures")
 
     /** « Écoute au micro »: the 2 s extracts around an anomaly (nothing else of the microphone is kept). */
@@ -80,7 +126,12 @@ object Robot {
 
     /** Which run the logbook holds (kept beside it: a run picked up after a crash is the same one). */
     private fun passageFile(context: Context) = File(dir(context), "passage.txt")
-    fun passage(context: Context): String = runCatching { passageFile(context).readText().trim() }.getOrNull()?.takeIf { it == TOUT || it == ECLAIR || it == OREILLE || it == MICRO } ?: ECLAIR
+    private fun menuFile(context: Context) = File(dir(context), "menu.txt")
+    /** « Scénarios »: the pack chosen (rapides: the first 31; complets: all of them). */
+    private fun paquetFile(context: Context) = File(dir(context), "paquet.txt")
+    fun paquet(context: Context): String = runCatching { paquetFile(context).readText().trim() }.getOrNull()?.takeIf { it in Scenarios.PAQUETS } ?: Scenarios.RAPIDE
+
+    fun passage(context: Context): String = runCatching { passageFile(context).readText().trim() }.getOrNull()?.takeIf { it == TOUT || it == ECLAIR || it == OREILLE || it == MICRO || it == SCENARIOS || it == GUIDES } ?: ECLAIR
 
     /** « Retester les corrections »: the ids chosen (the file exists only for such a run), and the last « Tout tester » kept (ids and lights). */
     private fun retestFile(context: Context) = File(dir(context), "retest.txt")
@@ -88,13 +139,18 @@ object Robot {
     fun retest(context: Context): Set<String>? = Retest.lireChoix(retestFile(context))
 
     /** The checklist: every « Tout tester » step (id, label), its last light, ticked by default when red or not conclusive. */
-    data class Candidat(val id: String, val label: String, val feu: Feu?, val coche: Boolean)
+    data class Candidat(val id: String, val label: String, val feu: Feu?, val coche: Boolean, val groupe: String = Retest.groupe(id))
 
     fun candidats(context: Context): List<Candidat> {
         val all = Retest.proposees(etapes(context, TOUT, retest = false))
         // No run kept by this version: the last saved logbook (any run, any version), else the last report's.
         val last = Retest.lire(derniereFile(context)).ifEmpty { Retest.repli(carnet(context).lines(), rapports(context), all) }
-        val ticked = Retest.parDefaut(last, all)
+        return candidatsDe(all, last)
+    }
+
+    /** [all] with their [last] lights: red, not conclusive and never played new tests ticked. */
+    internal fun candidatsDe(all: List<Etape>, last: Map<String, Feu?>): List<Candidat> {
+        val ticked = Retest.parDefaut(last, all, Retest.NOUVEAUX)
         return all.map { Candidat(it.name, it.label, last[it.name], it.name in ticked) }
     }
 
@@ -103,25 +159,101 @@ object Robot {
         File(context.cacheDir, "exports").listFiles { f -> f.name.startsWith("rapport-benstudio-test-") && f.name.endsWith(".zip") }?.toList().orEmpty()
 
     /** The steps' names and labels (the work is only done by a run). */
-    private fun etapes(context: Context, passage: String = passage(context), retest: Boolean = true): List<Etape> {
+    internal fun etapes(context: Context, passage: String = passage(context), retest: Boolean = true): List<Etape> {
         val j = Journey(InAppDriver(LooperMainThread()))
         val all = when (passage) {
-            TOUT -> ToutTester(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
+            // The checklist and a retest offer every scenario too.
+            TOUT -> ToutTester(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes().let { tout ->
+                // Lot BENTEST-V19: the v19 checks are « Tout tester »'s first steps.
+                val scen = Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = Scenarios.TOUS).etapes()
+                    // The checklist (retest = false) still offers the Remix steps, and steps chosen by hand are played
+                    // as chosen; only the plain whole run gets the Remix guard (as in [start]).
+                    .let { if (retest && retest(context) == null) ChansonsRemix.garde(it, ChansonsRemix.noms(context)) else it }
+                val v19 = Retest.v19EnTete(tout, scen)
+                // Lot BOUTONS-V37: the same steps as [start]'s run (the Remix, the tutorials, the recette controls too),
+                // so the two home buttons count what is really played.
+                RecetteRobot.avecRecettes(if (!retest || retest(context) != null) Retest.avecScenarios(v19, scen) else v19, scen)
+            }
             OREILLE -> QuestionsOreille(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
-            MICRO -> EcouteMicro(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), MicroReel(context), HautParleurReel(context), carnet(context), sons(context)).etapes()
+            MICRO -> EcouteMicro(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), MicroReel(context), HautParleurReel(context), carnet(context), sons(context), ailleurs = { SortieSon.lire(context) }).etapes()
+            SCENARIOS -> Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = paquet(context)).etapes()
+            GUIDES -> Epreuves(j, NativeSonde, NoAppli, carnet(context), captures(context)).guides()
             else -> EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
         }
-        return subset(all, passage, if (retest) retest(context) else null)
+        return subset(all, passage, if (retest) retest(context) else null, vertsAvant(context))
     }
 
-    /** [all] reduced to the retest's [chosen] steps (only for « Tout tester »). */
-    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?): List<Etape> =
-        if (passage == TOUT && chosen != null) Retest.choisir(all, chosen) else all
+    /**
+     * [all] without the scenarios and robot steps v23 passed, nor the steps green before this version ([verts], lot
+     * MENU-TEST-1215 M2: only the known misses and the new cases are played), reduced to the retest's [chosen] steps
+     * (only for « Tout tester »). The opening is always kept: the steps after it need the studio open.
+     */
+    internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?, verts: Set<String> = emptySet()): List<Etape> {
+        val offered = all.filter {
+            it.name !in Scenarios.PASSES_V23 && it.name !in Scenarios.VERTS_ROBOT_V23 && (it.name !in verts || it.name in Retest.PREALABLES)
+        }
+        return if (passage == TOUT && chosen != null) Retest.choisir(offered, chosen) else offered
+    }
+
+    /** Lot MENU-TEST-1215 (M2): the ids green before this version, kept through the wipe, one per line. */
+    const val VERTS_AVANT = "verts-avant.txt"
+    /** What the robot keeps through the wipe: the settings to give back after an interrupted run (music volume, [MicroReel]; feedback bubble). */
+    private val GARDES = setOf("volume.txt", "bulle.txt", VERTS_AVANT)
+
+    internal fun vertsAvant(dir: File): Set<String> = runCatching {
+        File(dir, VERTS_AVANT).takeIf { it.isFile }?.readLines(Charsets.UTF_8)?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()
+    }.getOrNull().orEmpty()
+
+    fun vertsAvant(context: Context): Set<String> = vertsAvant(dir(context))
+
+    /**
+     * Lot MENU-TEST-1215 (M3): at the first start of version [numero], once (a mark file), the old reports and results
+     * are wiped: [dir] (but [GARDES]), the report zips of [exports] and the files [ailleurs] (« Moteur seul »'s report). Before that, the ids they say green are added
+     * to [VERTS_AVANT] (M2): each step's last result counts, from the oldest source to the newest. True when it wiped.
+     */
+    internal fun nettoyerUneFois(dir: File, exports: File, numero: Int = BenTestVersion.NUMERO, ailleurs: List<File> = emptyList()): Boolean {
+        val marque = File(dir, "nettoye-$numero.txt")
+        if (marque.isFile) return false
+        val rapports = exports.listFiles { f -> f.name.startsWith("rapport-benstudio-test-") && f.name.endsWith(".zip") }?.sortedBy { it.lastModified() }.orEmpty()
+        val feux = mutableMapOf<String, Feu>()
+        fun garder(lines: List<Carnet.Ligne>) {
+            // Run by run (each opens with its mark): one run's lights never colour another's.
+            val runs = mutableListOf(mutableListOf<Carnet.Ligne>())
+            for (l in lines) {
+                if (l.kind == Carnet.PASSAGE) runs.add(mutableListOf())
+                runs.last().add(l)
+            }
+            for (run in runs) {
+                val steps = run.map { it.step }.filter { it.isNotEmpty() }.distinct().map { Etape(it, it, 0) { "" } }
+                Rapport.feux(run, steps).forEach { (id, f) -> if (f != null) feux[id] = f }
+            }
+        }
+        runCatching {
+            for (zip in rapports) runCatching {
+                java.util.zip.ZipFile(zip).use { z -> z.getEntry("carnet.tsv")?.let { e -> z.getInputStream(e).use { garder(Carnet.lire(it.readBytes().toString(Charsets.UTF_8))) } } }
+            }
+            // Oldest first: the old versions' logbook, then the last « Tout tester » merged, then this logbook.
+            File(dir, Carnet.AVANT).takeIf { it.isFile }?.let { garder(Carnet.lire(it.readText(Charsets.UTF_8))) }
+            Retest.lire(File(dir, "derniere.tsv")).forEach { (id, f) -> if (f != null) feux[id] = f }
+            File(dir, "carnet.tsv").takeIf { it.isFile }?.let { garder(Carnet.lire(it.readText(Charsets.UTF_8))) }
+        }
+        val verts = vertsAvant(dir) - feux.filterValues { it != Feu.VERT }.keys + feux.filterValues { it == Feu.VERT }.keys
+        // Each part on its own: a file that will not go never stops the mark (the wipe is never redone at every start).
+        runCatching { dir.listFiles()?.filter { it.name !in GARDES }?.forEach { f -> runCatching { f.deleteRecursively() } } }
+        (rapports + ailleurs).forEach { f -> runCatching { f.delete() } }
+        runCatching { dir.mkdirs(); File(dir, VERTS_AVANT).writeText(verts.sorted().joinToString("\n"), Charsets.UTF_8) }
+        runCatching { marque.writeText(numero.toString(), Charsets.UTF_8) }
+        return true
+    }
+
+    /** The one-time wipe of [nettoyerUneFois] on this phone (BenTestActivity's start). */
+    fun nettoyerUneFois(context: Context): Boolean = if (_etat.value.running) false else nettoyerUneFois(dir(context), File(context.cacheDir, "exports"), ailleurs = listOf(File(context.filesDir, MoteurSeul.RAPPORT)))
 
     private fun verdict(lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String): String =
         when (passage) {
-            TOUT, MICRO -> Rapport.bilanFeux(lines, steps).verdict()
+            TOUT, MICRO, GUIDES -> Rapport.bilanFeux(lines, steps).verdict()
             OREILLE -> QuestionsOreille.verdict(lines)
+            SCENARIOS -> Scenarios.verdict(lines)
             else -> Rapport.bilan(lines, steps).verdict()
         }
 
@@ -132,23 +264,62 @@ object Robot {
         val lines = c.lines()
         val passage = passage(context)
         val steps = etapes(context, passage)
-        val finished = lines.any { it.kind == Carnet.FINI }
-        val ended = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
-        val dead = lines.lastOrNull { it.kind == Carnet.DEBUT && it.step !in ended }?.step
-        _etat.value = Etat(
-            interrompu = if (!finished) dead?.let { d -> steps.firstOrNull { it.name == d }?.label ?: d } else null,
-            verdict = if (finished) verdict(lines, steps, passage) else null,
-            passage = passage,
-            extraits = nExtraits(context),
-        )
+        val point = Progression.de(lines, steps)
+        val etat = etatDe(point, lines, steps, passage, nExtraits(context))
+        val marque = runCatching { menuFile(context).readText().trim().toInt() }.getOrNull()
+        _etat.value = if (resteAuMenu(marque, c.toutes().size)) auMenu(etat) else etat
     }
 
+    /**
+     * The test a run stopped in, as the home names it: the last test begun and never ended (V4), or, the app killed
+     * between two tests (V17-2), the next one to play. Null with nothing begun, a part over or the run over.
+     */
+    internal fun interrompu(point: Progression.Point, lines: List<Carnet.Ligne>, steps: List<Etape>): String? {
+        if (point.fini || point.partieFinie != null) return null
+        point.label?.let { return it }
+        if (lines.none { it.kind == Carnet.DEBUT }) return null
+        val ended = lines.filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC || it.kind == Carnet.PLANTAGE }.map { it.step }.toSet()
+        val again = Reprise.aRejouer(lines, steps.map { it.name })
+        return (steps.firstOrNull { it.name !in ended || it.name in again } ?: steps.lastOrNull())?.label
+    }
+
+    /** The home's state from the logbook: a run over, a part over, or a run stopped in a test. */
+    private fun etatDe(point: Progression.Point, lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String, extraits: Int) = Etat(
+        interrompu = interrompu(point, lines, steps),
+        verdict = if (point.fini) verdict(lines, steps, passage) else null,
+        passage = passage,
+        extraits = extraits,
+        partieFinie = point.partieFinie,
+        joues = point.joues,
+        aRejouer = point.aRejouer,
+    )
+
+    /** v18 (W2): the feedback bubble and its menu out of the way, so no touch lands under them. */
+    private fun ecarterPastille(app: Application, main: MainThread) {
+        runCatching {
+            main.run {
+                if (com.pocketstudio.app.settings.SettingsStore.state.value.retoursMode) com.pocketstudio.app.settings.SettingsStore.update(app) { it.copy(retoursMode = false) }
+                com.pocketstudio.app.retours.Retours.exportOpen.value = false
+            }
+        }
+    }
+
+    /** v18 (W4): Android's reason for the app's last death since [since] (ms), or that none was read. */
+    private fun derniereSortie(app: Application, since: Long): String = runCatching {
+        val am = app.getSystemService(android.app.ActivityManager::class.java)
+        am.getHistoricalProcessExitReasons(app.packageName, 0, 5).firstOrNull { it.timestamp >= since }
+            ?.let { Reprise.raisonSortie(it.reason, it.status, it.description) }
+    }.getOrNull() ?: Reprise.APPLI_TUEE
+
     /** Starts (or picks up, [passage] null) the essai éclair or « Tout tester ». */
-    fun start(app: Application, passage: String? = null, retest: Set<String>? = null) {
+    fun start(app: Application, passage: String? = null, retest: Set<String>? = null, paquet: String? = null) {
         if (_etat.value.running) return
         if (passage != null) runCatching {
             dir(app).mkdirs(); passageFile(app).writeText(passage)
+            if (paquet != null) paquetFile(app).writeText(paquet)
             if (retest != null) Retest.ecrireChoix(retestFile(app), retest) else retestFile(app).delete()
+            // Robot R1 (D2): a button of the menu begins a new run; a pick-up ([passage] null) stays in the same one.
+            carnet(app).nouveauPassage(BenTestVersion.NOM)
         }
         val which = passage(app)
         _etat.value = Etat(running = true, passage = which)
@@ -160,41 +331,94 @@ object Robot {
         thread(name = "BenStudio Test robot") {
             val main = LooperMainThread()
             val driver = InAppDriver(main)
+            // v37.6: every touch goes through the finger that brings a control out of nested lists first.
+            val doigt: JourneyDriver = Portee(driver, main)
             val c = carnet(app)
             driver.note = { c.add(Carnet.NOTE, "robot", it) }
+            // Lot C2, D2: the app in the background pauses the robot (the relaunch alarm too), then the step goes on.
+            driver.attente = {
+                sorties.attendre(debut = { Garde.etape(null) }).also { w ->
+                    if (w > 0) sorties.etape?.let { Garde.etape(it, (driver.deadlineMs + w - System.currentTimeMillis()).coerceAtLeast(1_000)) }
+                }
+            }
             val appli = AppliReelle(app, main, tracker)
             val shots = captures(app).apply { mkdirs() }
             val all = when (which) {
-                TOUT -> ToutTester(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes()
+                TOUT -> ToutTester(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
+                    // The v19 checks run first (lot BENTEST-V19); a retest may have chosen scenarios: they run in the same list.
+                    val scen = Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
+                        .let { if (retest(app) == null) ChansonsRemix.garde(it, ChansonsRemix.noms(app)) else it }
+                    val v19 = Retest.v19EnTete(tout, scen)
+                    // Lot H3 (G3): the recette's recipes are played too, after the rest.
+                    RecetteRobot.avecRecettes(if (retest(app) == null) v19 else Retest.avecScenarios(v19, scen), scen)
+                }
                 OREILLE -> {
-                    val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
-                    QuestionsOreille(Pose(essai, Journey(driver)), NativeSonde, appli, c, shots).etapes()
+                    val essai = EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran)
+                    QuestionsOreille(Pose(essai, Journey(doigt)), NativeSonde, appli, c, shots).etapes()
                 }
                 MICRO -> {
-                    val essai = EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran)
-                    EcouteMicro(Pose(essai, Journey(driver)), MicroReel(app), HautParleurReel(app), c, sons(app)).etapes()
+                    val essai = EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran)
+                    EcouteMicro(Pose(essai, Journey(doigt)), MicroReel(app), HautParleurReel(app), c, sons(app), ailleurs = appli::sonAilleurs).etapes()
                 }
-                else -> EssaiEclair(Journey(driver), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes()
+                SCENARIOS -> Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
+                GUIDES -> Epreuves(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).guides()
+                else -> EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes()
             }
             val steps = subset(all, which, retest(app))
-            val passage = Passage(c, steps, crashText = { CrashReporter.pendingCrash() })
+            // A scenario the app died in: its clues (the ones taken as it died, else the screen now).
+            val clues = if (which == SCENARIOS) Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche) else null
+            // v18 (W2, W3): before each test the feedback bubble is put away, and after a failure the robot goes back to the studio.
+            val remise = Remise(
+                Journey(doigt), appli, c, EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran),
+                couvert = { driver.sousUneFenetre(Remise.ANCRES) },
+            )
+            // The bubble as Benjamin left it, kept on file so a run picked up after a crash still gives it back.
+            val bulleFile = File(dir(app), "bulle.txt")
+            if (!bulleFile.isFile) runCatching { bulleFile.parentFile?.mkdirs(); bulleFile.writeText(SettingsStore.state.value.retoursMode.toString()) }
+            val bulle = runCatching { bulleFile.readText().trim() == "true" }.getOrDefault(false)
+            val passage = Passage(
+                c, steps, crashText = { CrashReporter.pendingCrash() }, onCrash = { clues?.apresPlantage(it) }, compteur = true, partie = if (which == TOUT) PARTIE else 0,
+                avant = { e, rate ->
+                    ecarterPastille(app, main)
+                    // The way back to the studio has its own time (the test's is armed after it); v19 (FIX-PADLIVE): before
+                    // every test, a screen opened late is closed even after a success.
+                    Garde.etape(e.name, REMISE_MS)
+                    driver.deadlineMs = System.currentTimeMillis() + REMISE_MS
+                    // v37.6 (D4): what the screen shows is read before the clean-up closes it: why the last mark was
+                    // missing, and a tutorial that came back after a scenario had quit it.
+                    val vus = runCatching { driver.ecran() }.getOrDefault(emptyList())
+                    if (rate) Reprise.pourquoiDernier(c.lines(), vus)?.let { (step, txt) -> c.add(Carnet.NOTE, step, txt) }
+                    if (which == SCENARIOS && paquet(app) == ScenariosRemix.PAQUET && Reprise.tutoRevenu(c.lines(), vus)) c.add(Carnet.NOTE, e.name, Reprise.TUTO_REVENU)
+                    remise.avantEtape(e.name, rate, c.lines())
+                },
+                raisonPlantage = { since -> derniereSortie(app, since) },
+            )
+            Garde.installer(app, shots)
+            val debut = c.lines().size
             runCatching {
                 passage.run { e ->
+                    Garde.etape(e.name, e.maxMs)
                     driver.deadlineMs = System.currentTimeMillis() + e.maxMs
                     sorties.etape = e.name
-                    _etat.update { it.copy(step = e.label) }
+                    _etat.update { it.copy(step = e.label, numero = passage.numero(e), total = passage.total) }
                 }
             }.onFailure { c.add(Carnet.NOTE, "robot", "arrêt : $it") }
+            // Lot H, H2: the recette's controls the robot judged get its answer (green OK, red not OK).
+            if (which == TOUT || which == SCENARIOS) runCatching { RecetteRobot.reporter(c.lines().drop(debut), recette(app)) }
+            if (bulle) runCatching { main.run { SettingsStore.update(app) { it.copy(retoursMode = true) } } }
+            if (passage.finished()) bulleFile.delete()
+            Garde.etape(null)
             sorties.etape = null
             tracker.sorties = null
             tracker.keepScreenOn = false
             appli.orienter(null)
-            if (which == TOUT) runCatching {
-                // The last « Tout tester » kept for the next retest: a retest only replaces the steps it ran.
+            if (which == TOUT || which == SCENARIOS) runCatching {
+                // The last « Tout tester » or scenarios kept for the next retest: a run only replaces the steps it ran.
                 val f = derniereFile(app)
                 Retest.ecrire(f, Retest.fusion(Retest.lire(f), Rapport.feux(c.lines(), passage.etapes)))
             }
-            _etat.value = Etat(verdict = verdict(c.lines(), passage.etapes, which), passage = which, extraits = nExtraits(app))
+            val lines = c.lines()
+            _etat.value = etatDe(Progression.de(lines, passage.etapes), lines, passage.etapes, which, nExtraits(app))
             bringBack(app)
         }
     }
@@ -210,6 +434,8 @@ object Robot {
         if (_etat.value.running) return
         carnet(context).clear()
         passageFile(context).delete()
+        menuFile(context).delete()
+        paquetFile(context).delete()
         retestFile(context).delete()
         captures(context).deleteRecursively()
         sons(context).deleteRecursively()
@@ -230,6 +456,38 @@ object Robot {
 
     @Volatile
     private var sorties: Sorties? = null
+
+    /** Lot H1: the home's state once « Retour au menu » is touched. */
+    internal fun auMenu(e: Etat): Etat = e.copy(verdict = null, partieFinie = null, interrompu = null)
+
+    /** Lot H1: the home stays the menu while the logbook has [lignes] lines, as at the touch ([marque]). */
+    internal fun resteAuMenu(marque: Int?, lignes: Int): Boolean = marque != null && marque == lignes
+
+    /**
+     * Lot H1 (« Retour au menu »): the home again, in one touch; the logbook, the reports and the checklist's answers
+     * stay. The logbook's length is kept so the screen opened again is still the menu, until a new run writes in it.
+     */
+    fun retourMenu(context: Context) {
+        if (_etat.value.running) return
+        runCatching { dir(context).mkdirs(); menuFile(context).writeText(carnet(context).toutes().size.toString()) }
+        _etat.update { auMenu(it) }
+    }
+
+    /** Tests only: the robot's state as a run would leave it (C2-D6). */
+    internal fun etatEssai(e: Etat) {
+        _etat.value = e
+    }
+
+    /** The robot itself takes the studio out of the front (a scenario's background, its closing): not an exit to note. */
+    internal fun sortieVoulue(on: Boolean) {
+        sorties?.voulue = on
+    }
+
+    /** BenStudio Test's own screen over the studio (the studio in the background, the app still in front for Android). */
+    internal fun robotDevant(app: Application) = bringBack(app)
+
+    /** The studio in front again after [robotDevant]. */
+    internal fun studioDevant(app: Application, tracker: Tracker) = bringStudioBack(app, tracker)
 
     /** The studio back in front after the app left (another app opened): the task to the front, else its launcher activity reordered to front. */
     private fun bringStudioBack(app: Application, tracker: Tracker) {
@@ -259,22 +517,45 @@ object Robot {
 
     /** « Envoyer le rapport »: the zip written, then Android's share menu (nothing leaves by itself). */
     fun share(context: Context): Boolean {
+        // V17-3: the share menu over the robot's screen during a run is not an exit of the app.
+        sorties?.envoi()
         val zip = writeReport(context)
         return WavExporter.share(context, listOf(zip.zip), "Envoyer le rapport", subject = "BenStudio Test : rapport ${AppInfo.versionName}")
     }
 
     fun writeReport(context: Context): RapportZip.Ecrit {
         val c = carnet(context)
-        val lines = c.lines()
+        val lines = runCatching { c.lines() }.getOrDefault(emptyList())
         val passage = passage(context)
-        val steps = etapes(context, passage)
-        val about = about(context)
+        val steps = runCatching { etapes(context, passage) }.getOrDefault(emptyList())
+        // V2: a report sent before the run's end says how far it went. MS28-08: not after a « Moteur seul » run alone
+        // (no robot line at all), where « 0 joué sur 5 » would read as a run that failed. Only when that run is the
+        // latest thing done: a robot run begun after it (its carnet newer) keeps its « partiel ».
+        val moteurSeulSeul = lines.isEmpty() && File(context.filesDir, MoteurSeul.RAPPORT).let { f ->
+            f.isFile && (!c.file.isFile || f.lastModified() >= c.file.lastModified())
+        }
+        val about = about(context) + listOfNotNull(Progression.de(lines, steps).partiel()?.takeUnless { moteurSeulSeul }?.let { "Rapport" to it })
+        fun rapportMd() = Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS, avant = runCatching { c.anciennes() }.getOrDefault(emptyList()))
         val texts = buildList {
-            add("rapport.md" to Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO))
-            add("mesures.json" to Rapport.json(lines, about))
-            add("carnet.tsv" to (if (c.file.isFile) c.file.readText() else ""))
-            add("journal.json" to runCatching { JournalJson.current(about) }.getOrDefault("{}"))
-            CrashReporter.pendingCrash()?.let { add("plantage.txt" to it) }
+            // Always sendable: a part that cannot be written says so, the others go.
+            fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
+            // MS-01: « Moteur seul » leaves its lines on the phone; they head the report, and alone when nothing else ran.
+            val moteurSeul = File(context.filesDir, MoteurSeul.RAPPORT).takeIf { it.isFile }?.let { f -> runCatching { f.readText() }.getOrNull() }
+            val enTete = moteurSeul?.let { t -> runCatching { MoteurSeul.markdown(t) }.getOrNull() }
+            part("rapport.md") { if (enTete != null && lines.isEmpty()) enTete else if (enTete == null) rapportMd() else enTete + "\n" + runCatching { rapportMd() }.getOrElse { "illisible : $it" } }
+            moteurSeul?.let { t -> part("moteur-seul.tsv") { t } }
+            part("mesures.json") { Rapport.json(lines, about) }
+            if (passage == SCENARIOS) {
+                part("scenarios.json") { Scenarios.json(lines, about) }
+                part("resume.md") { Scenarios.resume(lines, about) }
+            }
+            part("carnet.tsv") { if (c.file.isFile) c.file.readText() else "" }
+            // Robot R1 (D2): the logbook of the version before an update, apart (never counted in this report's verdict).
+            if (c.avantFile.isFile) part(Carnet.AVANT) { c.avantFile.readText() }
+            part("journal.json") { runCatching { JournalJson.current(about) }.getOrDefault("{}") }
+            part("plantage.txt") { CrashReporter.pendingCrash() }
+            // Lot C: every recette part begun, even unfinished, goes with the one « Générer le rapport ».
+            part("recette.md") { Recette.rapport(recette(context).lire(), version = BenTestVersion.NOM) }
         }
         val pictures = captures(context).listFiles()?.sortedBy { it.name }?.map { "captures/${it.name}" to it }.orEmpty() +
             sons(context).listFiles()?.sortedBy { it.name }?.map { "sons/${it.name}" to it }.orEmpty()
@@ -304,9 +585,59 @@ object NativeSonde : Sonde {
         val lane = runCatching { com.pocketstudio.app.report.HealthMonitor.probe?.invoke()?.masterLane }.getOrNull()
         val fresh = com.pocketstudio.app.report.HealthMonitor.samples.snapshot().filter { it.atMs > lastAt }
         fresh.maxOfOrNull { it.atMs }?.let { lastAt = it }
+        runCatching { sonder(s) }
         return Sonde.Lecture(
             s.xruns, NativeEngine.cpuLoadNow(), peak, s.nonFinite, s.running, playing = NativeEngine.currentStep() >= 0, lufs = lufs, drive = drive, lane = lane,
             cpuWorst = fresh.maxOfOrNull { it.cpuWorst } ?: 0f, gapWorst = fresh.maxOfOrNull { it.gapWorst } ?: 0f,
+            burst = s.framesPerBurst, buffer = s.bufferSize, rate = s.sampleRate,
+        )
+    }
+
+    /** Lot sondes (S4, S5): the phone's state and the output's kind, given by the real app (null: unknown). */
+    @Volatile
+    var telephone: (() -> Ecoute.Telephone?)? = null
+
+    @Volatile
+    var sortie: ((Int) -> String)? = null
+
+    private var lastProbe = 0L
+    private var lastPhoneAt = 0L
+    private var phone: Ecoute.Telephone? = null
+    private var cpuOn = false
+    private val probes = DoubleArray(NativeEngine.PROBES)
+
+    /** Lot sondes (S1 to S5): the engine's probes, at most 4 times a second; the phone's state at most once a second (the thermal headroom is NaN when asked more often). */
+    @Synchronized
+    private fun sonder(s: com.pocketstudio.engine.StreamInfo) {
+        val now = Ecoute.Registre.maintenant()
+        if (!Ecoute.Registre.aLire(now, lastProbe)) return
+        lastProbe = now
+        if (!cpuOn) {
+            NativeEngine.setCpuProbe(true)
+            cpuOn = true
+        }
+        NativeEngine.callbackProbes(probes)
+        if (lastPhoneAt <= 0L || now - lastPhoneAt >= 1_000L) {
+            lastPhoneAt = now
+            phone = runCatching { telephone?.invoke() }.getOrNull()
+        }
+        val b = Ecoute.BINS.size
+        Ecoute.Registre.noter(
+            Ecoute.Sondage(
+                ms = now,
+                parts = (0 until b).map { probes[it].toLong() },
+                pire = probes[b].toFloat(),
+                pireCpu = probes[b + 1].toFloat(),
+                framesMin = probes[b + 2].toInt(),
+                framesMax = probes[b + 3].toInt(),
+                flux = Ecoute.Flux(
+                    exclusif = s.exclusive, mmap = s.mmap, bloc = s.framesPerBurst, tampon = s.bufferSize,
+                    tamponDepart = s.startBufferSize, tamponMax = s.maxBufferSize, frequence = s.sampleRate,
+                    sortie = runCatching { sortie?.invoke(s.deviceId) }.getOrNull() ?: "inconnue",
+                    reouvertures = s.restarts, xruns = s.xruns,
+                ),
+                telephone = phone,
+            ),
         )
     }
 }
@@ -339,12 +670,21 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
     @Volatile
     var sorties: Sorties? = null
 
+    /** Whether the studio's activity is resumed (in front), as Android says it: where the robot is. */
+    @Volatile
+    var devant = false
+
     override fun onActivityResumed(activity: Activity) {
         if (activity is MainActivity) {
             studio = activity
+            devant = true
             Banniere.attacher(activity)
+            Pastille.attacher(activity)
             sorties?.retour()
             keep(activity)
+        } else if (activity is BenTestActivity) {
+            // D3 (v23): the user came back through the test's icon while the studio is away: bring the studio back.
+            sorties?.devantBanc()
         }
     }
 
@@ -354,11 +694,15 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
     override fun onActivityStarted(activity: Activity) = Unit
-    override fun onActivityPaused(activity: Activity) = Unit
+    override fun onActivityPaused(activity: Activity) {
+        if (activity === studio) devant = false
+    }
     override fun onActivityStopped(activity: Activity) {
         if (activity !is MainActivity) return
         val on = activity.getSystemService(android.os.PowerManager::class.java)?.isInteractive ?: true
-        sorties?.arret(ecranAllume = on, rotation = activity.isChangingConfigurations)
+        // v16-11: a newer studio already resumed over this one (the app's own screen): the app never left.
+        val remplace = studio != null && studio !== activity
+        sorties?.arret(ecranAllume = on, rotation = activity.isChangingConfigurations, remplace = remplace)
     }
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
 
@@ -375,21 +719,228 @@ internal class Tracker : Application.ActivityLifecycleCallbacks {
     }
 }
 
+/** The phone's « retour » key, pressed for the robot (main thread). */
+internal object RetourTelephone {
+    /**
+     * Presses it; true when something took it. [windows]: the app's windows, oldest first. A window over the studio
+     * (a dialog, a menu) gets the key itself, as on the phone, where it closes as its own Back says; with none, the
+     * studio's own handlers (a full-screen view, the Live's pads), only when one is there, since with none the
+     * system's « retour » would close the studio itself.
+     */
+    fun appuyer(studio: ComponentActivity?, windows: List<View>): Boolean {
+        // Back goes to the focused window: never a non-focusable one (a hint, a toast-like popup) nor a system one.
+        val dessus = windows.lastOrNull { w ->
+            val lp = w.layoutParams as? WindowManager.LayoutParams
+            w !== studio?.window?.decorView && w.isAttachedToWindow && w.isShown && lp != null &&
+                lp.type < WindowManager.LayoutParams.FIRST_SYSTEM_WINDOW && lp.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE == 0
+        }
+        if (dessus != null) {
+            // A dialog (ComponentDialog) by its own Back handlers: with predictive back on (Android 16+), its key
+            // handling no longer calls onBackPressed. A popup has none: it takes the key itself.
+            dessus.findViewTreeOnBackPressedDispatcherOwner()?.onBackPressedDispatcher?.let { it.onBackPressed(); return true }
+            val t = SystemClock.uptimeMillis()
+            dessus.dispatchKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK, 0))
+            dessus.dispatchKeyEvent(KeyEvent(t, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK, 0))
+            return true
+        }
+        val d = studio?.onBackPressedDispatcher ?: return false
+        if (!d.hasEnabledCallbacks()) return false
+        d.onBackPressed()
+        return true
+    }
+}
+
 /** [Appli] on the phone. */
 private class AppliReelle(private val app: Application, private val main: MainThread, private val tracker: Tracker) : Appli {
+    init {
+        // Lot sondes: the probes read the phone and the output through the real app; each listen's line goes in the robot's logbook.
+        NativeSonde.telephone = ::telephone
+        NativeSonde.sortie = ::sortie
+        Ecoute.Registre.publier = { Robot.carnet(app).add(Carnet.MESURE, "", it.ligne()) }
+    }
+
+    private fun telephone(): Ecoute.Telephone {
+        val battery = runCatching { app.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED)) }.getOrNull()
+        val level = battery?.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) ?: -1
+        val scale = battery?.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, -1) ?: -1
+        val plugged = battery?.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, -1) ?: -1
+        return Ecoute.Telephone(
+            chaleur = chaleur(),
+            batteriePct = if (level >= 0 && scale > 0) level * 100 / scale else null,
+            enCharge = if (plugged >= 0) plugged != 0 else null,
+            economie = economieEnergie(),
+        )
+    }
+
+    /** The output device's kind from its id. */
+    private fun sortie(id: Int): String = runCatching {
+        val d = app.getSystemService(android.media.AudioManager::class.java).getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).firstOrNull { it.id == id }
+        when (d?.type) {
+            null -> "inconnue"
+            android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE -> "haut-parleur"
+            android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES, android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET,
+            android.media.AudioDeviceInfo.TYPE_USB_HEADSET, android.media.AudioDeviceInfo.TYPE_USB_DEVICE -> "fil"
+            android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+            android.media.AudioDeviceInfo.TYPE_BLE_HEADSET, android.media.AudioDeviceInfo.TYPE_BLE_SPEAKER -> "Bluetooth"
+            else -> "autre (${d.type})"
+        }
+    }.getOrDefault("inconnue")
     override fun ouvrirStudio() {
-        app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        // REORDER_TO_FRONT: the studio's activity over BenStudio Test's own screen in the same task (2026-11-22: after
+        // Benjamin left the app and came back, NEW_TASK alone brought the task back with the robot's screen on top).
+        app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }
 
     override fun export(): Appli.ExportVu = main.run {
         val a = tracker.studio as? ComponentActivity ?: return@run Appli.ExportVu(true, emptyList(), null)
         val e = ViewModelProvider(a)[RhythmViewModel::class.java].export.value
-        Appli.ExportVu(e.running, e.files, e.error, e.seconds)
+        Appli.ExportVu(e.running, e.files, e.error, e.seconds, e.bilan?.lines().orEmpty(), e.bilan?.let { b -> !b.wholeSong && (b.loudLufs ?: -200.0) > -100.0 }, e.what.name)
+    }
+
+    override fun studioDevant(): Boolean = tracker.devant
+
+    /** Android's « retour » ([RetourTelephone]). */
+    override fun retour() {
+        main.run { RetourTelephone.appuyer(tracker.studio as? ComponentActivity, WindowInspector.getGlobalWindowViews()) }
+    }
+
+    // The app's session state, not the engine (no part index in the probe): an engine hook is for an app lot.
+    override fun partieJouee(): Int? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].sessionUi.value.shownSongIndex.takeIf { it >= 0 }
     }
 
     override fun capture(file: File): Boolean = main.run { Captures.windows(WindowInspector.getGlobalWindowViews(), file) }
 
     override fun demander(question: String, maxMs: Long): Boolean? = Robot.ask(app, question, maxMs)
+
+    override fun projet(): ProjetVu? {
+        val (id, p) = main.run {
+            val a = tracker.studio as? ComponentActivity ?: return@run null
+            val vm = ViewModelProvider(a)[RhythmViewModel::class.java]
+            vm.projectId to vm.project.value
+        } ?: return null
+        // Read off the main thread, by the app's own store: what a restart would find.
+        val disk = runCatching { ProjectOpening.projectStore(app).load(id) }.getOrNull()
+        return ProjetVu(
+            id, p.name, p.song.size, effets(p), disk?.let(::disque),
+            tempo = p.tempoBpm, muets = p.mixer.channels.map { it.mute }, solos = p.mixer.channels.map { it.solo },
+            volumes = p.mixer.channels.map { it.volume }, pans = p.mixer.channels.map { it.pan }, montee = ProjetVu.montee(p), pads = ProjetVu.pads(p),
+            mesuresAvant = ProjetVu.mesuresAvant(p), dureeS = ProjetVu.duree(p), padLive = p.padLive.toString(),
+        )
+    }
+
+    override fun instantane(): Any? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].project.value
+    }
+
+    override fun remettre(projet: Any): Boolean = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        val p = projet as? Project ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].session.edit { p }
+        true
+    } == true
+
+    private fun effets(of: Project) = of.mixer.channels.map { ch -> ch.inserts.filter { it.effect != EffectType.NONE }.map { it.effect.name } }
+
+    private fun disque(p: Project) = ProjetVu.Disque(
+        p.name, p.song.size, effets(p), p.tempoBpm, p.mixer.channels.map { it.mute }, p.mixer.channels.map { it.solo },
+        p.mixer.channels.map { it.volume }, p.mixer.channels.map { it.pan }, ProjetVu.montee(p),
+    )
+
+    override fun projets(): Map<String, ProjetVu.Disque>? = runCatching {
+        val store = ProjectOpening.projectStore(app)
+        store.list().mapNotNull { id -> runCatching { store.load(id) }.getOrNull()?.let { id to disque(it) } }.toMap()
+    }.getOrNull()
+
+    override fun projetLive(): Boolean? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].project.value.padLive.home
+    }
+
+    override fun projetId(): String? = main.run {
+        val a = tracker.studio as? ComponentActivity ?: return@run null
+        ViewModelProvider(a)[RhythmViewModel::class.java].projectId
+    }
+
+    override fun chansons(): Set<String>? = runCatching {
+        com.pocketstudio.app.projects.projectCatalog(app).list().filter { !it.padLive && !it.unreadable }.map { it.id }.toSet()
+    }.getOrNull()
+
+    /** By the list's own model, as « Mes projets › Nouveau » does (its name, its mode, the list refreshed), without opening it. */
+    override fun creerChanson(): String? {
+        val made = java.util.concurrent.atomic.AtomicReference<String?>(null)
+        val asked = main.run {
+            val a = tracker.studio as? ComponentActivity ?: return@run false
+            ViewModelProvider(a)[com.pocketstudio.app.projects.ProjectsViewModel::class.java]
+                .create(com.pocketstudio.app.ui.PROJECT_STARTERS.first().second()) { id -> made.set(id) }
+            true
+        }
+        if (asked != true) return null
+        attendre(15_000) { made.get() != null }
+        return made.get()
+    }
+
+    /** Waits (on the robot's thread) until [ok], at most [ms]. */
+    private fun attendre(ms: Long, ok: () -> Boolean): Boolean {
+        val end = System.currentTimeMillis() + ms
+        while (!ok()) {
+            if (System.currentTimeMillis() > end) return false
+            Thread.sleep(100)
+        }
+        return true
+    }
+
+    override fun arrierePlan(pendant: () -> Unit): Boolean {
+        Robot.sortieVoulue(true)
+        try {
+            Robot.robotDevant(app)
+            if (!attendre(10_000) { !tracker.devant }) return false
+            pendant()
+        } finally {
+            Robot.studioDevant(app, tracker)
+            attendre(15_000) { tracker.devant }
+            Robot.sortieVoulue(false)
+        }
+        return true
+    }
+
+    override fun relancerStudio(): Boolean {
+        Robot.sortieVoulue(true)
+        try {
+            // BenStudio Test in front first: the studio is opened again by an app on screen (Android lets it).
+            Robot.robotDevant(app)
+            if (!attendre(10_000) { !tracker.devant }) return false
+            main.run { tracker.studio?.finish() }
+            if (!attendre(15_000) { tracker.studio == null }) return false
+            ouvrirStudio()
+            return attendre(30_000) { tracker.devant }
+        } finally {
+            Robot.sortieVoulue(false)
+        }
+    }
+
+    override fun prendreSon(duck: Boolean, pendant: () -> Unit): Boolean {
+        val audio = app.getSystemService(android.media.AudioManager::class.java) ?: return false
+        val attrs = android.media.AudioAttributes.Builder()
+            .setUsage(if (duck) android.media.AudioAttributes.USAGE_NOTIFICATION else android.media.AudioAttributes.USAGE_VOICE_COMMUNICATION)
+            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        val gain = if (duck) android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK else android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT
+        val request = android.media.AudioFocusRequest.Builder(gain).setAudioAttributes(attrs).setOnAudioFocusChangeListener { }.build()
+        val granted = audio.requestAudioFocus(request) == android.media.AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        try {
+            pendant()
+        } finally {
+            audio.abandonAudioFocusRequest(request)
+        }
+        return granted
+    }
+
+    override fun rafraichissementHz(): Float? = runCatching { main.run { tracker.studio?.display?.refreshRate } }.getOrNull()
+
+    override fun economieEnergie(): Boolean? = runCatching { app.getSystemService(android.os.PowerManager::class.java)?.isPowerSaveMode }.getOrNull()
 
     // Niveau 3: the question is a banner over the studio itself (the studio stays in front, the music goes on).
     override fun poser(question: Question, maxMs: Long): Reponse {
@@ -458,6 +1009,32 @@ private class AppliReelle(private val app: Application, private val main: MainTh
     }
 
     override fun latenceEchec(): String = latencyFailure
+
+    override fun latenceMode(): String = runCatching {
+        val s = NativeEngine.streamInfo()
+        val out = listOfNotNull(
+            "${s.framesPerBurst} x ${if (s.framesPerBurst > 0) s.bufferSize / s.framesPerBurst else 0} échantillons",
+            if (s.exclusive) "exclusive" else "partagée",
+            if (s.mmap) "MMAP" else null,
+            s.outputLatencyMs.takeIf { it > 0 }?.let { "estimée ${String.format(java.util.Locale.ROOT, "%.2f", it)} ms" },
+        )
+        "micro ${NativeEngine.inputDescription()} ; sortie ${out.joinToString(", ")}"
+    }.getOrDefault("")
+
+    override fun microAutorise(): Boolean? = runCatching {
+        app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    }.getOrNull()
+
+    override fun sonAilleurs(): String? = SortieSon.lire(app)
+
+    override fun volume(): Appli.Volume? = runCatching {
+        val audio = app.getSystemService(android.media.AudioManager::class.java) ?: return@runCatching null
+        val music = android.media.AudioManager.STREAM_MUSIC
+        Appli.Volume(
+            audio.getStreamVolume(music), audio.getStreamMaxVolume(music),
+            silencieux = audio.ringerMode == android.media.AudioManager.RINGER_MODE_SILENT, muet = audio.isStreamMute(music),
+        )
+    }.getOrNull()
 
     override fun memoireMo(): Int? = runCatching {
         val info = android.os.Debug.MemoryInfo()
@@ -591,5 +1168,108 @@ internal class Pose(private val essai: EssaiEclair, private val j: Journey) : Pr
     /** The Guide's panel over the song would hide what the question is about. */
     private fun closeGuide() {
         if (j.exists("guide_panel")) runCatching { j.tap("guide_bar") }
+    }
+}
+
+/**
+ * v37.6 (lot REMIX-FABLE-V376, D4/D5): the robot's finger over [InAppDriver]. Two things a finger does that the
+ * driver alone did not: it brings a control into view through nested lists from the outside in (the Découpe's own
+ * page holds the list of pieces: scrolled from the inside out against a clipped list, the page went too far and the
+ * control left by the top), and it does not press what no finger could reach (a control clipped to nothing was
+ * pressed at the window's corner, and the step went on as if touched).
+ */
+internal class Portee(
+    private val d: InAppDriver,
+    private val main: MainThread,
+    private val windows: () -> List<View> = { WindowInspector.getGlobalWindowViews() },
+) : JourneyDriver by d {
+    /** Each list that holds [tag], from the outermost in, one move at a time, until nothing is left to move. */
+    override fun scrollTo(tag: String) {
+        // A text is found by the driver's own reading; its lists are not nested.
+        if (tag.startsWith("texte:")) return d.scrollTo(tag)
+        var from = 0
+        repeat(PASSES) {
+            val before = main.run { place(tag) } ?: return
+            val moved = main.run { step(tag, from) }
+            if (moved < 0) return
+            // A list at its end moves nothing: the next one in has its turn; after a move, all are asked again.
+            from = if (still(tag) == before) moved + 1 else 0
+        }
+    }
+
+    /** No press on what is clipped to nothing: a finger could not reach it. */
+    override fun click(tag: String) {
+        reachable(tag)
+        d.click(tag)
+    }
+
+    override fun longClick(tag: String) {
+        reachable(tag)
+        d.longClick(tag)
+    }
+
+    private fun reachable(tag: String) {
+        val b = d.bornes(tag) ?: return
+        if (b.width <= 0f || b.height <= 0f) {
+            val why = "« $tag » est hors de l'écran (rogné par le bord d'une liste : un doigt ne l'atteindrait pas)"
+            runCatching { d.note(why) }
+            throw IllegalStateException(why)
+        }
+    }
+
+    private fun node(tag: String): SemanticsNode? {
+        val found = ArrayList<SemanticsNode>()
+        fun visit(v: View) {
+            if (v is ViewRootForTest) found += v.semanticsOwner.getAllSemanticsNodes(mergingEnabled = true).filter { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
+            if (v is ViewGroup) for (i in 0 until v.childCount) visit(v.getChildAt(i))
+        }
+        windows().filter { it.isAttachedToWindow && it.isShown }.forEach(::visit)
+        return found.lastOrNull()
+    }
+
+    /** Where [tag] is, whole (its bounds are clipped while a list hides it), null: not on screen. */
+    private fun place(tag: String): Rect? = node(tag)?.let { Rect(it.positionInRoot, Size(it.size.width.toFloat(), it.size.height.toFloat())) }
+
+    /** One move: the outermost list that does not show [tag] whole scrolls by what it lacks. Lists before [from] are left alone. Gives the list moved, -1: nothing to move. */
+    private fun step(tag: String, from: Int): Int {
+        val node = node(tag) ?: return -1
+        val target = Rect(node.positionInRoot, Size(node.size.width.toFloat(), node.size.height.toFloat()))
+        val lists = generateSequence(node.parent) { it.parent }.filter { it.config.contains(SemanticsActions.ScrollBy) }.toList().asReversed()
+        for ((i, list) in lists.withIndex()) {
+            if (i < from) continue
+            val view = list.boundsInRoot
+            // A list clipped to nothing by the one around it says nothing of where it shows: the outer one moves first.
+            if (view.width <= 0f || view.height <= 0f) continue
+            val dx = InAppDriver.delta(target.left, target.right, view.left, view.right)
+            val dy = InAppDriver.delta(target.top, target.bottom, view.top, view.bottom)
+            if (dx == 0f && dy == 0f) continue
+            val rx = list.config.getOrNull(SemanticsProperties.HorizontalScrollAxisRange)?.reverseScrolling == true
+            val ry = list.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange)?.reverseScrolling == true
+            list.config.getOrNull(SemanticsActions.ScrollBy)?.action?.invoke(if (rx) -dx else dx, if (ry) -dy else dy)
+            return i
+        }
+        return -1
+    }
+
+    /** Waits for the move to end (the lists glide): where [tag] is once it no longer moves. */
+    private fun still(tag: String): Rect? {
+        var last: Rect? = null
+        var same = 0
+        repeat(120) {
+            main.pause(InAppDriver.FRAME_MS)
+            val now = main.run { place(tag) }
+            if (now != null && now == last) {
+                if (++same >= InAppDriver.STILL_READS) return now
+            } else {
+                same = 0
+            }
+            last = now
+        }
+        return last
+    }
+
+    private companion object {
+        /** Moves at most for one control: two nested lists ask for two or three. */
+        const val PASSES = 8
     }
 }

@@ -1,0 +1,20 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+dialogue:tempo_sheet
+rhythm/tab_simple_Rythme
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+synth/tab_simple_Clavier
+tab_simple_Clavier
+session/tab_simple_Morceau
+tuto_panel/tab_simple_Morceau
+tab_simple_Morceau
+simple_mix/tab_simple_Mix
+tab_simple_Mix
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« شارك أغنيتي · أغنيتي-الأغنية-2 »
+dialogue:share_bilan
+tab_simple_Envoyer

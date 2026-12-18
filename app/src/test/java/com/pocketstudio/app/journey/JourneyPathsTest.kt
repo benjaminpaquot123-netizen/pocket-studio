@@ -1,5 +1,6 @@
 package com.pocketstudio.app.journey
 
+import com.pocketstudio.app.oneShare
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -158,7 +159,7 @@ class JourneyPathsTest {
         j.tap("export_format_M4a")
         j.await("export")
         j.tap("export_format_Wav")
-        j.tap("top_share")
+        j.tap(compose.oneShare())
         j.await("share_sheet")
         j.await("share_go")
         j.await("share_format_M4a")

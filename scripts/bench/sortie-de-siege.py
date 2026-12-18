@@ -22,7 +22,8 @@ Method v3 (docs/audits/AUDIT-ULTRA.md §13.1, §13.4, §13.9): the bench itself 
   sortie-de-siege.py entete <lot>    # only that writing (a report rewritten after the bench ended)
   sortie-de-siege.py verifie <lot>   # reads only: refuses (exit 1) a seat whose report is missing, has no « code testé »
                                      # in its heading, names another commit than the one recorded at the start, or
-                                     # that the bench never recorded
+                                     # that the bench never recorded; and (tour 10, G10) a seat with a mission whose
+                                     # mesures.json holds no verdict of it: it stopped before its oracle
 
 « joué par » is the seat's start.txt key « joue.par= », else the environment's PS_JOUE_PAR, else « sous-agent neuf ».
 A line the tester wrote himself is never rewritten: a « code testé » that names another commit is refused, not fixed.
@@ -201,6 +202,42 @@ def refused_reports(lot):
     return out
 
 
+VERDICTS = ("reussie", "partielle", "non")
+
+
+def mission_of(lot, seat):
+    """The seat's mission (« mission= » of its start.txt), or None: a seat without one has no oracle to reach."""
+    try:
+        with open(os.path.join(lot, seat, "start.txt"), encoding="utf-8") as f:
+            for line in f:
+                k, _, v = line.partition("=")
+                if k.strip() == "mission" and v.strip():
+                    return v.strip()
+    except OSError:
+        pass
+    return None
+
+
+def stopped_before_oracle(lot):
+    """Tour 10, G10: one line per seat with a mission and no verdict of it in its mesures.json (written by
+    seat-metrics.py when the lot ends): the seat stopped before its oracle, its report counts for nothing."""
+    out = []
+    for seat in seat_dirs(lot):
+        mission = mission_of(lot, seat)
+        if not mission:
+            continue
+        try:
+            with open(os.path.join(lot, seat, "mesures.json"), encoding="utf-8") as f:
+                m = json.load(f)
+        except (OSError, ValueError):
+            m = {}
+        if not isinstance(m, dict) or m.get("resultat") not in VERDICTS or not m.get("mission"):
+            said = m.get("resultat") if isinstance(m, dict) and m.get("resultat") else "aucun verdict (pas de mesures.json)"
+            out.append(f"{seat_name(lot, seat)} : le siège n'a pas atteint l'oracle de sa mission « {mission} » ({said}) : "
+                       f"rejouer le siège jusqu'au bout, puis scripts/bench/seat-metrics.py <siège>")
+    return out
+
+
 def main(argv):
     depot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if len(argv) == 4 and argv[2] == "--depot":
@@ -212,7 +249,7 @@ def main(argv):
     if step in ("entete", "verifie"):
         if step == "entete":
             write_headings(lot)
-        bad = refused_reports(lot)
+        bad = refused_reports(lot) + (stopped_before_oracle(lot) if step == "verifie" else [])
         for line in bad:
             print(f"rapport refusé : {line}")
         if not bad:

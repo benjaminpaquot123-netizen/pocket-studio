@@ -184,6 +184,33 @@ class ProjectCatalogTest {
         dir.deleteRecursively()
     }
 
+    /** Lot RESTES-C, défaut 6: « Un projet vide que j'ai renommé reste dans Mes projets. » */
+    @Test
+    fun aBlankProjectTheUserRenamedIsTouched() {
+        val renamed = catalog.create(Project(name = catalog.nextName()).asNewProject())
+        catalog.rename(renamed, "Ma chanson d'été")
+        assertFalse("a project the user named is kept", catalog.isUntouched(renamed))
+        // The names the app gives on its own stay untouched (blank, « Mon projet », « Mon projet 7 »).
+        for (name in listOf("", Project().name, "Mon projet", "Mon projet 7")) {
+            val id = catalog.create(Project(name = name).asNewProject())
+            if (catalog.store.load(id)?.name == name) assertTrue("« $name » is the app's own name", catalog.isUntouched(id))
+        }
+        // Any edit keeps it.
+        val fresh = Project(name = "Mon projet 9").asNewProject()
+        for ((what, edited) in listOf(
+            "tempo" to fresh.copy(tempoBpm = fresh.tempoBpm + 1),
+            "swing" to fresh.copy(swing = 0.3),
+        )) {
+            if (edited.sanitized() == fresh.sanitized()) continue
+            assertFalse("$what edited: kept", catalog.isUntouched(catalog.create(edited)))
+        }
+        // An empty samples folder is no sound: still untouched.
+        val empty = catalog.create(Project(name = "Mon projet 10").asNewProject())
+        File(catalog.store.folder(empty), "samples").mkdirs()
+        assertTrue(catalog.isUntouched(empty))
+        dir.deleteRecursively()
+    }
+
     @Test
     fun theNameOfAProjectGoingToTheTrashIsFreeAgain() {
         val a = catalog.create(Project(name = catalog.nextName()))

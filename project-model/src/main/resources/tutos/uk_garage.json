@@ -6,7 +6,7 @@
   "lines": {
     "bass": "0:A2:3:110 7:A2:1:80 10:A2:3:105 14:A3:2:90 16:F2:3:110 23:F2:1:80 26:F2:3:105 30:F3:2:90 32:D2:3:110 39:D2:1:80 42:D2:3:105 46:D3:2:90 48:E2:3:110 55:E2:1:80 58:E2:3:105 62:G2:2:90",
     "pad": "3:C4+E4+G4+B4:2:90 6:C4+E4+G4+B4:2:75 11:C4+E4+G4+B4:2:85 14:C4+E4+G4+B4:1:70 19:A3+C4+E4+G4:3:90 26:A3+C4+E4+G4:2:80 30:A3+C4+E4+G4:1:65 35:F3+A3+C4+E4:2:90 38:F3+A3+C4+E4:2:75 43:F3+A3+C4+E4:2:85 46:F3+A3+C4+E4:1:70 51:E3+G3+B3+D4:3:90 58:E3+G3+B3+D4:2:80 62:E3+G3+B3+D4:1:65",
-    "lead": "2:A4:1:100 5:E5:2:95 24:G4:1:80 27:C5:2:75 34:A4:1:100 37:E5:2:95 56:G4:1:80 59:C5:2:75 61:A4:2:70"
+    "lead": "2:A4:1:100 5:E5:2:95 24:G4:1:80 27:C5:2:75 34:A4:1:100 37:E5:2:95 56:G4:1:80 59:C5:2:75"
   },
   "lineBars": {
     "bass": 4,
@@ -32,7 +32,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 132 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 132 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 132 BPM (le garage vit entre 130 et 137).",
           "check": "tempo",
           "spot": "tempo",
@@ -41,8 +41,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en La, gamme « Mineure ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur La mineur : Am9, Fmaj9, Dm9, Em7, des accords de soul. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en La, gamme « Mineure ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur La mineur : Am9, Fmaj9, Dm9, Em7, des accords de soul. « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:pad",
@@ -74,7 +74,7 @@
         },
         {
           "id": "snare_do",
-          "text": "À toi : sur le pad « Rim », touche les cases en pointillé des 2 mesures.",
+          "text": "À toi : sur le pad « Caisse », touche les cases en pointillé des 2 mesures.",
           "textPro": "À toi : le rim sur 2 et 4 et ses coups doux décalés qui se répondent.",
           "check": "lane:snare",
           "spot": "rhythm.pattern",
@@ -119,6 +119,7 @@
           "id": "swing",
           "levels": "p",
           "text": "À toi : mets le swing à 40 % (environ 58 à 62 % sur une MPC) : les doubles croches paires arrivent en retard. Écoute avant et après : c'est tout le garage.",
+          "why": "Le swing retarde une petite note sur deux : c'est le « balancement » des boîtes à rythmes des années 90.",
           "check": "swing",
           "spot": "rhythm.swing",
           "listen": "drums:kick,snare,clap,hat,open_hat,perc"
@@ -127,6 +128,7 @@
           "id": "snare_late",
           "levels": "p",
           "text": "À toi : sur le pad « Rim », règle « Décalage du coup » de chaque coup un peu en retard (5 à 10 ms) : la caisse traîne derrière le temps, ça boite encore mieux.",
+          "why": "La caisse un peu en retard traîne derrière le kick : le 2-step boite et se balance encore plus.",
           "check": "offset:snare:late",
           "spot": "rhythm.pattern",
           "target": "snare",
@@ -179,6 +181,15 @@
           "check": "track:sub",
           "spot": "notes.track",
           "target": "bass",
+          "listen": "parts:kick,bass"
+        },
+        {
+          "id": "bass_pump",
+          "levels": "p",
+          "text": "À toi : dans Mix, mets l'effet « Pompe » sur la Sub, puis sur la Basse : elles s'effacent à chaque kick (sidechain rapide).",
+          "check": "insert:PUMP",
+          "spot": "mixer.strip",
+          "target": "sub,bass",
           "listen": "parts:kick,bass"
         }
       ]
@@ -331,7 +342,7 @@
           "text": "À toi : crée le Pont : sans kick ni basse ; les accords, les voix, le shaker et les charleys restent.",
           "check": "part:Pont:nokick+nobass",
           "spot": "song.parts",
-          "keep": "hat,perc,pad,lead",
+          "keep": "hat,open_hat,perc,pad,lead",
           "listen": "vs:Refrain:Pont"
         },
         {

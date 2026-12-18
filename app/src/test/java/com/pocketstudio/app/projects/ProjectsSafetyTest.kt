@@ -27,18 +27,31 @@ class ProjectsSafetyTest {
 
     @Test
     fun aCopyOrAZipIsRefusedWhenTheOpenProjectCouldNotBeSaved() {
+        // FIX-L34: the French words are read, whatever language an earlier test of this JVM left on.
+        val before = com.pocketstudio.model.i18n.I18n.lang
+        com.pocketstudio.model.i18n.I18n.lang = com.pocketstudio.model.i18n.Lang.FR
+        try { refusedWhenNotSaved() } finally { com.pocketstudio.model.i18n.I18n.lang = before }
+    }
+
+    private fun refusedWhenNotSaved() {
         val catalog = projectCatalog(app)
         val id = catalog.create(Project(name = "Ouvert"))
         val vm = ProjectsViewModel(app)
         val info = catalog.info(id)!!
         vm.duplicate(info, saveFirst = { false })
         waitFor("the refusal") { vm.state.value.message != null }
-        assertTrue(vm.state.value.message!!.startsWith("Le projet n'a pas pu être sauvegardé"))
+        // FIX-L34: the words follow the catalogue (L34 says « morceau »), the refusal itself is what counts.
+        assertEquals(
+            com.pocketstudio.model.i18n.tr("Le projet n'a pas pu être sauvegardé (appareil plein ?) : libère de la place (la corbeille peut se vider), puis réessaie."),
+            vm.state.value.message,
+        )
+        assertTrue(vm.state.value.message!!.startsWith("Le morceau n'a pas pu être sauvegardé"))
         assertEquals(1, catalog.list().size)
         vm.dismissMessage()
         var shared = false
         vm.exportZip(info, saveFirst = { false }) { shared = true }
         waitFor("the refusal") { vm.state.value.message != null }
+        assertTrue(vm.state.value.message!!.startsWith("Le morceau n'a pas pu être sauvegardé"))
         assertTrue(!shared)
         // Saved: the copy is made.
         vm.duplicate(info, saveFirst = { true })

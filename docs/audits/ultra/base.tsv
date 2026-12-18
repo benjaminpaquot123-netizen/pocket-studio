@@ -3,7 +3,7 @@ cle	etat	vu	note	corrige_au
 board/tab_Sons|pad|bloque	corrigé	tour-0	banc : moteur gardé pendant le travail du tableau (34d56bb)
 padlive|enregistrer ce que je joue|bloque	corrigé	tour-0	banc : BenchResample, prise posée avec le moteur du banc (1b38738)
 padlive|rec enregistrer la performance|bloque	corrigé	tour-0	banc : horloge de la prise, pads rebondis avec le moteur du banc (1b38738)
-?|vocals remix simple mode|sans-aide	nouveau	tour-0	appli, à confirmer au tour 1 par un 2e siège Simple (§4.4)
+?|vocals remix simple mode|sans-aide	corrigé	tour-0	appli, à confirmer au tour 1 par un 2e siège Simple (§4.4) ; TRI-BASE CMA-22 : CutScreen.kt:715 « Sur les pads » (cut_to_pads) sans condition de mode, écran Découper du Mode simple (CutScreen.kt:210, 420)
 board/tab_Sons|cut the vocals into phrases|bloque	corrigé	tour-0	banc : même cause que la ligne → Pad (34d56bb)
 board/tab_Sons|live|bloque	corrigé	tour-0	banc : même cause que la ligne → Pad (34d56bb)
 cut_screen/tab_Sons|pieces 1 to 6 cut up the song|sans-nom	nouveau	tour-0	écran refait (3056251, b9069ac) : à revoir au tour 1
@@ -100,18 +100,18 @@ dialogue:share_progress|partager phonk-canci n-20261104-195531 m4a|incompris	ban
 dialogue:simple_track_sheet|feuille melodie curseur sans nom +0 0 db et interrupteur geluid nom geluid van melodie uit|sans-nom	corrigé	tour-1	tour-1 T1-39 05801b8	tour-1
 dialogue:sound_chooser|garder ce son|sans-nom	corrigé	tour-1	tour-1 T1-35 f6bf551	tour-1
 dialogue:sound_chooser|plaits_sounds_16|incompris	banc	tour-1	tour-1 T1-27 5b2b940	tour-1
-dialogue:strip_sheet|fx_category_favourites|rien	nouveau	tour-1	
+dialogue:strip_sheet|fx_category_favourites|rien	idée	tour-1	TRI-BASE DIALOG-86 : suggestion : garder sa propre chaîne d'effets en favori
 dialogue:top_more_menu|enregistrer ma voix menu plus de choix|sans-aide	corrigé	tour-1	tour-1 T1-30 e0d2157	tour-1
 dialogue:top_more_menu|more_voice|incompris	corrigé	tour-1	tour-1 T1-31 e0d2157	tour-1
 dialogue:wizard_close_confirm|fenetre a deux boutons et menu ⋮ ecran 37|sans-aide	nouveau	tour-1	
 dialogue:wizard|caisse claire 1 phonk aussi charley 2 phonk ecran 14 caisse claire 1 ecran 20|incompris	nouveau	tour-1	
-dialogue:wizard|gros bouton orange en bas a droite|lent	nouveau	tour-1	
+dialogue:wizard|gros bouton orange en bas a droite|lent	corrigé	tour-1	TRI-BASE DIALOG-121 : corrections.tsv tour-2 n° 12 corrigé 66f4488 : aBeatPlaysOneTouchAfterTheStyle
 dialogue:wizard|interrupteur a cote de deze lijn gebruiken / dit spoor maken|sans-nom	corrigé	tour-1	tour-1 T1-30b 05801b8	tour-1
 dialogue:wizard|interrupteur sans nom a cote de diese linie nutzen aussi ecrans 15 a 22|sans-nom	corrigé	tour-1	tour-1 T1-30b 05801b8	tour-1
 dialogue:« Partager « ???-?-20261104-2020 »|partager - -20261104-202008 wav|affichage	banc	tour-1	tour-1 T1-17 e0d2157	tour-1
 latency/tab_Plus|misura la latenza|sans-aide	banc	tour-1	tour-1 T1-29 5b2b940	tour-1
 master_pro_panel/tab_Mix|curseurs sous マスター音量 アタック リリース|sans-nom	corrigé	tour-1	tour-1 T1-39 05801b8	tour-1
-mixer/tab_Mix|rapport sous eksportuj takty 8|perdu	nouveau	tour-1	
+mixer/tab_Mix|rapport sous eksportuj takty 8|perdu	idée	tour-1	TRI-BASE CMA-59 : suggestion : historique des exports et durée dans le rapport
 mixer/tab_Mix|zwolnienie ×1 0 / atak 100 % look-ahead / głosnosc głowna|sans-nom	corrigé	tour-1	tour-1 T1-19 e0d2157	tour-1
 mixer/tab_Mix|— lufs · tp — / teraz — · przez 3 s — · od ▶ — lufs|rien	banc	tour-1	tour-1 T1-19 5b2b940	tour-1
 padlive_party|padlive_party_pad_0|incompris	banc	tour-1	tour-1 T1-07 -	tour-1
@@ -126,18 +126,18 @@ rhythm/tab_Sons|annuler la derniere action|sans-aide	corrigé	tour-1	tour-1 T1-2
 rhythm/tab_Sons|ecrire une note|mauvais-ecran	corrigé	tour-1	tour-1 T1-26c 14e0b60	tour-1
 rhythm/tab_Sons|grille tous les pads touchable sans nom|sans-nom	nouveau	tour-1	
 rhythm/tab_Sons|pad_0|incompris	nouveau	tour-1	
-rhythm/tab_Sons|pad_0|rien	nouveau	tour-1	
+rhythm/tab_Sons|pad_0|rien	banc	tour-1	TRI-BASE SONS-20 : tour-1-banc.md:28 (limite du banc : les pads touchés par le testeur ne s'entendent pas)
 rhythm/tab_Sons|retours_more|mauvais-ecran	corrigé	tour-1	tour-1 T1-20 14e0b60	tour-1
 rhythm/tab_Sons|top_play|incompris	corrigé	tour-1	tour-1 T1-04 -	tour-1
 rhythm/tab_simple_Rythme|caisse|perdu	nouveau	tour-1	
 rhythm/tab_simple_Rythme|etiqueter l ecran|affichage	corrigé	tour-1	tour-1 T1-20 14e0b60	tour-1
-rhythm/tab_simple_Rythme|pad_5|rien	nouveau	tour-1	
+rhythm/tab_simple_Rythme|pad_5|rien	banc	tour-1	TRI-BASE SONS-20 : tour-1-banc.md:28 (limite du banc : les pads touchés par le testeur ne s'entendent pas)
 rhythm/tab_simple_Rythme|petite coche verte sous le nom du projet|sans-aide	corrigé	tour-1	tour-1 T1-26a b09096f	tour-1
 share_sheet/tab_simple_Envoyer|champ nom du morceau et du projet|rien	nouveau	tour-1	
 synth/tab_Sons|curseurs coupure resonance attaque relachement|sans-nom	corrigé	tour-1	tour-1 T1-35 f6bf551	tour-1
 synth/tab_Sons|encore 1 note en pointille a toucher|perdu	corrigé	tour-1	tour-1 T1-34 05801b8	tour-1
 synth/tab_Sons|top_play|rien	corrigé	tour-1	tour-1 T1-35 05801b8	tour-1
-synth/tab_Sons|tuto_notes_left|incompris	corrigé	tour-1	tour-1 T1-34 05801b8	tour-1
+synth/tab_Sons|tuto_notes_left|incompris	corrigé	tour-1,tour-9	tour-1 T1-34 05801b8	tour-1
 synth/tab_simple_Clavier|a mes 1/8 en boucle|affichage	corrigé	tour-1	tour-1 T1-38 f6bf551	tour-1
 synth/tab_simple_Clavier|keep_played|incompris	corrigé	tour-1	tour-1 T1-31 e0d2157	tour-1
 synth/tab_simple_Clavier|le son synthe|sans-aide	corrigé	tour-1	tour-1 T1-36 05801b8	tour-1
@@ -219,7 +219,7 @@ tuto_panel/tab_simple_Rythme|ecouter mon morceau / ecouter l exemple|affichage	c
 tuto_panel/tab_simple_Rythme|tuto_kit_download|mauvais-ecran	corrigé	tour-2	tour-2 n° 22a c494208	tour-2
 audio_tracks|interrupteur 사운드 audio 1 소리 끄기 etat 꺼짐|incompris	corrigé	tour-2	tour-2 n° 19a 69a60ab	tour-2
 cut_screen|“voz 1” esta en el pad 9|sans-aide	corrigé	tour-2	tour-2 n° 5 f597f7d	tour-2
-dialogue:effects_box_2|fx_close|incompris	corrigé	tour-2	tour-2 n° 25c c494208	tour-2
+dialogue:effects_box_2|fx_close|incompris	corrigé	tour-2,tour-9	tour-2 n° 25c c494208	tour-2
 dialogue:mode_step|carte simple|rien	nouveau	tour-2,tour-3	
 dialogue:pad_sheet|pad_sound_1|rien	nouveau	tour-2	
 dialogue:top_more_menu|menu ⋮ du studio|sans-aide	nouveau	tour-2	
@@ -269,7 +269,7 @@ mixer/tab_Mix|cancel during export|sans-aide	corrigé	tour-2	tour-2 n° 10a 3b28
 mixer/tab_Mix|saved in music › benstudio techno-song-streaming- m4a|sans-nom	corrigé	tour-2	tour-2 n° 10c 3b286fe	tour-2
 mixer/tab_Mix|thumb_share|incompris	corrigé	tour-2	tour-2 n° 10d 3b286fe	tour-2
 rhythm/tab_simple_Rythme|pad_0|mauvais-ecran	corrigé	tour-2	tour-2 n° 6 f597f7d	tour-2
-rhythm/tab_simple_Rythme|pad_8|rien	nouveau	tour-2	
+rhythm/tab_simple_Rythme|pad_8|rien	banc	tour-2	TRI-BASE SONS-20 : tour-1-banc.md:28 (limite du banc : les pads touchés par le testeur ne s'entendent pas)
 session/tab_simple_Morceau|thumb_undo|incompris	corrigé	tour-2	tour-2 n° 30a a70337d	tour-2
 synth/tab_Sons|onglet piste 2 synthe apres chargement de sub house ben|sans-nom	corrigé	tour-2	tour-2 n° 17c 66f4488	tour-2
 synth/tab_Sons|resonance 35 enveloppe du filtre 50 epaisseur 30 sous-basse 60|incompris	corrigé	tour-2	tour-2 n° 25b c494208	tour-2
@@ -330,7 +330,7 @@ tab_Mix|tuto_next|incompris	corrigé	tour-3	tour-3 T3-32 b3ee0d6	tour-3
 tab_simple_Morceau|jouer barre du bas|rien	banc	tour-3	tour-3 T3-15 60c7a2f	tour-3
 tab_simple_Rythme|ik leer > eenvoudig > house|perdu	corrigé	tour-3	tour-3 T3-19 b804a22	tour-3
 tab_simple_Rythme|lire la suite|rien	corrigé	tour-3	tour-3 T3-28 b3ee0d6	tour-3
-tab_simple_Rythme|tuto_mark|incompris	corrigé	tour-3	tour-3 T3-29 b3ee0d6	tour-3
+tab_simple_Rythme|tuto_mark|incompris	corrigé	tour-3,tour-9	tour-3 T3-29 b3ee0d6	tour-3
 timeline_grid/tab_Structure|piste pads live de la timeline|rien	nouveau	tour-3	
 ?|rail gauche sarkım/ritim/klavye/mix/gonder|affichage	corrigé	tour-3	tour-3 T3-21 b804a22	tour-3
 acid/tab_Sons|notes 303 c# a# b / feuille tonart b♭ b|incompris	nouveau	tour-3	
@@ -357,7 +357,7 @@ dialogue:welcome|welcome_voice|incompris	nouveau	tour-3
 dialogue:wizard|16 cases de rythme sous kick bass drum|rien	nouveau	tour-3	
 dialogue:wizard|empat blok + lagunya intro → verse → pre-chorus → reff → akhir|incompris	nouveau	tour-3	
 dialogue:wizard|kick bass drum verse और chorus में बजता है intro bar 1/104|incompris	nouveau	tour-3	
-dialogue:« Défi »|du defi|sans-aide	nouveau	tour-3	
+dialogue:« Défi »|du defi|sans-aide	idée	tour-3	TRI-BASE DIALOG-133 : suggestion : aide du Défi en image, son ou voix
 dialogue:« Partager mon morceau · Mon-mor »|−12 9 lufs integres · crete −12 0 dbtp|incompris	corrigé	tour-3	tour-3 T3-14 0bb71bf	tour-3
 dialogue:« أدوات القطع »|aide ما معنى ادوات القطع ؟|rien	nouveau	tour-3	
 guide_panel/tab_simple_Morceau|panneau panduan · ganti satu suara|affichage	nouveau	tour-3	
@@ -431,7 +431,7 @@ dialogue:library|library_kind_snare|incompris	corrigé	tour-3	tour-3 T3-33 b3ee0
 dialogue:live_pad_chooser|barre de la feuille pad 1 ¿que le pones|sans-nom	corrigé	tour-3	tour-3 T3-37 4d8f967	tour-3
 dialogue:padlive_pack_fete|padlive_pack_trap|incompris	nouveau	tour-3	
 dialogue:project_name_field|champ nom du projet renommer depuis mes projets|incompris	nouveau	tour-3	
-dialogue:project_name_field|project_name_field|incompris	nouveau	tour-3	
+dialogue:project_name_field|project_name_field|incompris	voulu	tour-3	TRI-BASE DIALOG-45 : corrections.tsv T1-26e (NameFieldTest) et T3-16 (Zone3Round3FieldTest) : renommer remplace l'ancien nom, voulu
 dialogue:projects|nouveau morceau guide retour mes projets|rien	nouveau	tour-3	
 dialogue:projects|project_p-d85f77a1|incompris	nouveau	tour-3	
 dialogue:remix_home|annuler de la separation|lent	nouveau	tour-3	
@@ -441,7 +441,7 @@ dialogue:sound_chooser|fm पियानो 6-op fm · बैंक 2|sans-nom	
 dialogue:sound_chooser|plaits_sounds_10|incompris	nouveau	tour-3	
 dialogue:thumb_more_menu|thumb_more_remix|incompris	nouveau	tour-3	
 dialogue:top_more_menu|more_rename|incompris	corrigé	tour-3	tour-3 T3-16 b804a22	tour-3
-dialogue:track_add_sheet|添加音轨|sans-aide	nouveau	tour-3	
+dialogue:track_add_sheet|添加音轨|sans-aide	idée	tour-3	TRI-BASE DIALOG-102 : suggestion : créer une piste directement avec un son favori
 dialogue:tuto_chapter_list|chapitre 1 de la liste tutorial von a bis z|sans-nom	nouveau	tour-3	
 dialogue:tuto_key_sheet|tuto_root_9|rien	nouveau	tour-3	
 dialogue:video_sheet|create the video under a minute usually|lent	nouveau	tour-3	
@@ -449,7 +449,7 @@ dialogue:video_sheet|이미지와 압축 sns용 영상|affichage	nouveau	tour-3
 dialogue:wizard|wizard_create_now|incompris	nouveau	tour-3	
 dialogue:wizard|हर bar में सिरफ एक clap groove|rien	nouveau	tour-3	
 dialogue:« Pages et packs »|aide pages et packs|sans-aide	nouveau	tour-3	
-dialogue:« मेरा गाना शेयर करो · मेरा-गाना »|−8 5 lufs इंटीगरेटेड · पीक −7 6 dbtp|incompris	nouveau	tour-3	
+dialogue:« मेरा गाना शेयर करो · मेरा-गाना »|−8 5 lufs इंटीगरेटेड · पीक −7 6 dbtp|incompris	corrigé	tour-3	TRI-BASE DIALOG-142 : corrections.tsv T3-14 corrigé 0bb71bf : theSimpleReportHasNoJargon (chiffres identiques = banc T3-14)
 dialogue:« テイクのライブパッドはオーディオトラック「Pads live »|テイクのライフハットはオーティオトラック pads live に入っています|sans-nom	nouveau	tour-3	
 dialogue:« 내 곡 공유 · 봄밤-리믹스-두번째-완성-곡-strea »|봄밤-리믹스-두번째-완성-곡-streaming- m4a -01-remix- wav|affichage	corrigé	tour-3	tour-3 T3-38 2ce48c3	tour-3
 help_labels|interrupteur label the screen|sans-aide	corrigé	tour-3	tour-3 T3-34 b3ee0d6	tour-3
@@ -486,7 +486,7 @@ share_sheet/tab_simple_Envoyer|intro bar 1/28|incompris	banc	tour-3	tour-3 T3-15
 share_sheet/tab_simple_Envoyer|top_projects|incompris	nouveau	tour-3	
 simple_mix/tab_simple_Mix|interrupteur nomme mute etat off sur une piste coupee|sans-nom	corrigé	tour-3	tour-3 T3-27 ff77b35	tour-3
 synth/tab_Sons|curseur 齐奏 supersaw 1 复音 / 4 复音|incompris	nouveau	tour-3	
-synth/tab_Sons|liste d effets chorus bitcrusher wobble|incompris	nouveau	tour-3	
+synth/tab_Sons|liste d effets chorus bitcrusher wobble|incompris	corrigé	tour-3	TRI-BASE CMA-79 : zh-CN/model.json:55 « Bitcrusher », :92 « Chorus », :736 « Wobble » traduits
 synth/tab_Sons|track_sound_1|mauvais-ecran	nouveau	tour-3	
 synth/tab_simple_Clavier|bandeau tu as 4 mesures pour jouer ta melodie puis elle recommence|incompris	nouveau	tour-3	
 synth/tab_simple_Clavier|record_start|incompris	nouveau	tour-3	
@@ -497,7 +497,7 @@ tab_simple_Clavier|撤销 mode 简单|sans-aide	nouveau	tour-3
 tab_simple_Morceau|choix d un nouveau son pour melodie|sans-aide	nouveau	tour-3	
 tab_simple_Morceau|voir le reglage guide et touche le son de la melodie|incompris	nouveau	tour-3	
 tab_simple_Rythme|help_labels_button|incompris	nouveau	tour-3	
-tab_simple_Rythme|tuto_do|incompris	nouveau	tour-3	
+tab_simple_Rythme|tuto_do|incompris	nouveau	tour-3,tour-9	
 timeline_screen/tab_Structure|structure_parts|rien	corrigé	tour-3	tour-3 T3-38 2ce48c3	tour-3
 tuto_panel/tab_simple_Envoyer|precedent|sans-nom	nouveau	tour-3	
 tuto_panel/tab_simple_Envoyer|tuto_next_big|mauvais-ecran	nouveau	tour-3	
@@ -510,12 +510,12 @@ dialogue:projects|liste i miei progetti|perdu	nouveau	tour-4
 dialogue:« Allow BenStudio to send you no »|मेरी मेलोडी रिकॉरड करो|incompris	nouveau	tour-4	
 dialogue:« 已有名为“我的低音”的保存音色：请换个名字。 »|保留 nom 我的低音 deja pris|rien	nouveau	tour-4	
 live_grid/tab_Live|voz · 2 ma chanson preferee · a|rien	nouveau	tour-4	
-live_grid/tab_Live|■ wszystko et ■ zatrzymaj sciezke onglet live|rien	nouveau	tour-4	
-live_side_by_side/tab_Live|■ 全部 / ■ トラックを停止 / 全部止める vue live|rien	nouveau	tour-4	
+live_grid/tab_Live|■ wszystko et ■ zatrzymaj sciezke onglet live|rien	corrigé	tour-4	TRI-BASE LP-18 : verdicts.tsv T4-01 corrigé c423455d (Tour5AppProof3Test#liveStopAllStopsTheSong)
+live_side_by_side/tab_Live|■ 全部 / ■ トラックを停止 / 全部止める vue live|rien	corrigé	tour-4	TRI-BASE LP-18 : verdicts.tsv T4-01 corrigé c423455d (Tour5AppProof3Test#liveStopAllStopsTheSong)
 midi/tab_Plus|ouvrir/importer un fichier midi aucun bouton trouve|rien	nouveau	tour-4	
 mixer/tab_Mix|the song has changed since this export export again to send the new version|rien	nouveau	tour-4	
 padlive_pads_side|cadre defi texte finissant par autre page|rien	nouveau	tour-4	
-padlive_pads_side|ronds jaunes du niveau 2|rien	nouveau	tour-4	
+padlive_pads_side|ronds jaunes du niveau 2|rien	corrigé	tour-4	TRI-BASE LP-31 : verdicts.tsv T5-Ca-14 corrigé 3d30f11d (Tour5AppProof4Test#theChallengesDotsNameTheirPad)
 padlive_pads_side|元に戻す sous その他 juste apres 全部止める|perdu	nouveau	tour-4	
 piano_roll/tab_Sons|une note posee bord droit|rien	nouveau	tour-4	
 session/tab_Structure|bloc c hook milano blocchi|perdu	nouveau	tour-4	
@@ -538,8 +538,8 @@ cut_screen/tab_Sons|ecran cortar la cancion|perdu	nouveau	tour-4
 dialogue:glossary|▶ posłuchaj przykładu aide acid 303 puis posłuchaj „acid 303” posłuchaj „akord”|rien	nouveau	tour-4	
 dialogue:library|champ ses ara trampet conga siren|rien	nouveau	tour-4	
 dialogue:library|champ ses ara|rien	nouveau	tour-4	
-dialogue:my_exports|liste my exports|rien	nouveau	tour-4	
-dialogue:my_exports|mes exports retrouver et renvoyer un fichier|perdu	nouveau	tour-4	
+dialogue:my_exports|liste my exports|rien	voulu	tour-4	TRI-BASE DIALOG-27 : verdicts.tsv T5-Cc-41c voulu (Tour5AppProof4Test#myExportsGivesEachFileItsTime) ; taille 1 KB = banc T5-Cc-41b
+dialogue:my_exports|mes exports retrouver et renvoyer un fichier|perdu	corrigé	tour-4	TRI-BASE DIALOG-28 : verdicts.tsv T5-Cd-68 corrigé : Tour5AppProofTest#myExportsListsTheProjectZipJustSent (f3c283e)
 dialogue:part_sheet|part_rename_2|incompris	nouveau	tour-4	
 dialogue:projects|liste マイフロシェクト|rien	nouveau	tour-4	
 dialogue:section_Intro|rinomina sur une copie de e · ritornello 2|rien	nouveau	tour-4	
@@ -548,12 +548,12 @@ dialogue:sound_chooser|synth_sounds_fav_0|incompris	nouveau	tour-4
 dialogue:sound_chooser|点声音上的 ☆ 就能在“收藏”里找到它|rien	nouveau	tour-4	
 dialogue:strip_sheet|ambiance punch|perdu	nouveau	tour-4	
 dialogue:tuto_chapter_list|tuto_quit|incompris	nouveau	tour-4,tour-6	
-dialogue:welcome|ecran de bienvenue cartes creer mon premier morceau partir de zero|incompris	nouveau	tour-4	
+dialogue:welcome|ecran de bienvenue cartes creer mon premier morceau partir de zero|incompris	banc	tour-4	TRI-BASE DIALOG-105 : corrections.tsv T3-17 banc : Accueil sans « Reprendre » (le banc fait un premier lancement)
 dialogue:wizard|geluiden van de stijl downloaden|lent	nouveau	tour-4	
 dialogue:wizard|sub bass reese bass باص music ecran 3 loop mix ok snare build-up live|rien	nouveau	tour-4	
 dialogue:wizard|الاغنية intro → لازمة → مقطع → النهاية listes هاي هات مغلق pad اللحن|incompris	nouveau	tour-4	
 dialogue:wizard|मेरा पहला गाना बनाओ puis सिंपल puis hip-hop puis carte trap puis बनाओ और सुनो|rien	nouveau	tour-4	
-dialogue:« Défi »|du cadre defi|sans-aide	nouveau	tour-4	
+dialogue:« Défi »|du cadre defi|sans-aide	idée	tour-4	TRI-BASE DIALOG-133 : suggestion : aide du Défi en image, son ou voix
 dialogue:« Target loudness »|aide target loudness|rien	nouveau	tour-4	
 dialogue:« Utwór »|co to jest „utwor” mode prosty puis co gra w utworze|rien	nouveau	tour-4	
 help_labels|het scherm labelen|affichage	nouveau	tour-4	
@@ -571,7 +571,7 @@ mixer/tab_Mix|vumetres des tranches batterie et acid 303|rien	nouveau	tour-4
 padlive_pads_side|bouton jaune ✓ apres l exemple|incompris	nouveau	tour-4	
 padlive_pads_side|padlive_live|mauvais-ecran	nouveau	tour-4	
 padlive_pads_side|padlive_pad_4|incompris	nouveau	tour-4	
-padlive_pads_side|padlive_row_2|rien	nouveau	tour-4	
+padlive_pads_side|padlive_row_2|rien	banc	tour-4	TRI-BASE LP-37 : corrections.tsv tour-3 T3-02 banc 60c7a2f (Tour3AppProofTest#padLiveRowsAndStopAllGoToTheEngine, ▶ de ligne sans effet)
 padlive_pads_side|pads pendant a toi bouton main|rien	nouveau	tour-4	
 padlive_party|ecran 大きいハット|rien	nouveau	tour-4	
 padlive_party|padlive_party_play|incompris	nouveau	tour-4	
@@ -605,7 +605,7 @@ tab_simple_Rythme|kit house drum machine 909 dan tamborin dari 707 “fx”|rien
 tab_simple_Rythme|pads a 200 % fx g 30 d 40|affichage	nouveau	tour-4	
 tab_simple_Rythme|pads caisse fx caisse 2 grosse caisse 1 fx|rien	nouveau	tour-4	
 tab_simple_Rythme|techno 132 bpm tuto house en cours|perdu	nouveau	tour-4	
-tab_simple_Rythme|tuto_show|incompris	nouveau	tour-4	
+tab_simple_Rythme|tuto_show|incompris	nouveau	tour-4,tour-9	
 timeline_grid/tab_Structure|top_redo|incompris	banc	tour-4	tour-4 T4-17 -	tour-4
 timeline_grid|puce intro batt 1/111|rien	banc	tour-4	tour-4 T4-17 -	tour-4
 timeline_grid|vedi tutto il brano|rien	nouveau	tour-4	
@@ -621,7 +621,7 @@ cut_screen/tab_Sons|numero 1 au-dessus de l onde|sans-nom	nouveau	tour-4
 dialogue:mode_switch|mode_card_pro|incompris	nouveau	tour-4	
 dialogue:my_exports|dans:my_export|incompris	nouveau	tour-4	
 dialogue:project_delete_p-0cdccf11|#2266|mauvais-ecran	nouveau	tour-4	
-dialogue:projects|project_menu_p-042c3e99|incompris	nouveau	tour-4	
+dialogue:projects|project_menu_p-042c3e99|incompris	idée	tour-4	TRI-BASE DIALOG-48 : suggestion : option « garder le .zip sur le téléphone »
 dialogue:projects|project_p-bbb5bf98|incompris	nouveau	tour-4	
 dialogue:remix_dest|remix_dest_project_projet-1|incompris	nouveau	tour-4	
 dialogue:remix_home|bateria bajo resto voz|sans-nom	nouveau	tour-4	
@@ -642,14 +642,14 @@ dialogue:wizard|couplet · la place de la voix kick basse et melodie sans accord
 dialogue:wizard|etape snare encadre • kick de basdrum|incompris	nouveau	tour-4	
 dialogue:wizard|sons caisse claire 4 10 piste bas · basse 1 ecran 23|incompris	nouveau	tour-4	
 dialogue:wizard|wizard_create|incompris	nouveau	tour-4,tour-5	
-dialogue:« Mijn nummer delen · Liedje-voo »|niveau op het doel auto stijl|incompris	nouveau	tour-4	
+dialogue:« Mijn nummer delen · Liedje-voo »|niveau op het doel auto stijl|incompris	corrigé	tour-4	TRI-BASE DIALOG-135 : verdicts.tsv T5-Fa-11 corrigé : Tour5AppProof4Test#theSimpleShareReportSaysTheLevelOnce (88e36490)
 dialogue:« My exports »|what is “my exports”|sans-aide	nouveau	tour-4	
 dialogue:« Share my song · My-first-beat- »|−8 0 lufs integrated|incompris	nouveau	tour-4	
-dialogue:« شارك أغنيتي · أغنيتي-الأولى-ال »|resume جاهز|incompris	nouveau	tour-4	
-dialogue:« मेरा गाना शेयर करो · Pehla-gaa »|resume तैयार है|incompris	nouveau	tour-4	
+dialogue:« شارك أغنيتي · أغنيتي-الأولى-ال »|resume جاهز|incompris	corrigé	tour-4	TRI-BASE DIALOG-135 : verdicts.tsv T5-Fa-11 corrigé : Tour5AppProof4Test#theSimpleShareReportSaysTheLevelOnce (88e36490)
+dialogue:« मेरा गाना शेयर करो · Pehla-gaa »|resume तैयार है|incompris	corrigé	tour-4	TRI-BASE DIALOG-135 : verdicts.tsv T5-Fa-11 corrigé : Tour5AppProof4Test#theSimpleShareReportSaysTheLevelOnce (88e36490)
 launch|accueil pendant separando|sans-aide	nouveau	tour-4	
 launch|launch_challenges|incompris	nouveau	tour-4	
-live_pads_grid|detener todo|rien	nouveau	tour-4	
+live_pads_grid|detener todo|rien	corrigé	tour-4	TRI-BASE LP-21 : verdicts.tsv T5-Ed-11 corrigé e6531060 (« ■ Tout » arrête aussi la musique du projet)
 midi/tab_Plus|컨트롤러 노브 midi 런|incompris	nouveau	tour-4	
 mission_overlay|bulle ayar burada rehber seni asagıdaki cubukta bekliyor|rien	nouveau	tour-4	
 mixer/tab_Mix|length 33 s|incompris	nouveau	tour-4	
@@ -684,7 +684,7 @@ dialogue:project_name_field|name_clear|rien	banc	tour-4	tour-4 T4-19 d3eccff ; b
 dialogue:song_import|import_cancel|mauvais-ecran	nouveau	tour-4,tour-6	
 mixer/tab_Mix|analyser|rien	nouveau	tour-4	
 dialogue:part_header_menu|part_pick_2|rien	nouveau	tour-5	
-launch|launch_padlive|perdu	nouveau	tour-5	
+launch|launch_padlive|perdu	voulu	tour-5	TRI-BASE LP-13 : verdicts.tsv T5-TEL10 voulu (prise gardée après Pad Live, tel-10 ✅ téléphone)
 tab_Sons|tuto_do|mauvais-ecran	nouveau	tour-5	
 cut_screen|texte fin du bout etat 0 07 00|affichage	nouveau	tour-5	
 dialogue:mode_step|bouton simple pour debuter 5 onglets de gros boutons et des mots de tous les jours|affichage	nouveau	tour-5	
@@ -719,7 +719,7 @@ mixer/tab_Mix|18 0 khz|perdu	nouveau	tour-5
 mixer/tab_Mix|thumb_undo|perdu	nouveau	tour-5	
 padlive_pads_side|padlive_challenge_finish|incompris	nouveau	tour-5	
 padlive_pads_side|padlive_played|incompris	nouveau	tour-5	
-padlive_pads_side|padlive_stop_all|incompris	nouveau	tour-5	
+padlive_pads_side|padlive_stop_all|incompris	corrigé	tour-5	TRI-BASE LP-21 : verdicts.tsv T5-Ed-11 corrigé e6531060 (« ■ Tout » arrête aussi la musique du projet)
 padlive_pads_side|padlive_undo|perdu	nouveau	tour-5	
 padlive|padlive_mode_5|mauvais-ecran	nouveau	tour-5	
 padlive|padlive_more|affichage	nouveau	tour-5,tour-6	
@@ -737,16 +737,16 @@ tab_Sons|tuto_kit_later|rien	nouveau	tour-5
 tab_simple_Clavier|chord_mode|affichage	nouveau	tour-5	
 tab_simple_Clavier|record_start|perdu	nouveau	tour-5	
 tab_simple_Clavier|top_undo|affichage	nouveau	tour-5	
-tab_simple_Clavier|tuto_notes_left|affichage	nouveau	tour-5,tour-6	
+tab_simple_Clavier|tuto_notes_left|affichage	nouveau	tour-5,tour-6,tour-9	
 tab_simple_Morceau|guide_open_melody|mauvais-ecran	nouveau	tour-5	
 tab_simple_Morceau|top_redo|perdu	nouveau	tour-5	
 timeline_screen/tab_Structure|timeline_fit|affichage	nouveau	tour-5	
 tuto_panel/tab_simple_Clavier|tuto_need|mauvais-ecran	nouveau	tour-5,tour-6	
-tuto_panel/tab_simple_Rythme|tuto_do|texte-faux	nouveau	tour-5,tour-6	
+tuto_panel/tab_simple_Rythme|tuto_do|texte-faux	nouveau	tour-5,tour-6,tour-9	
 session/tab_Structure|add_part_new_copy|texte-faux	nouveau	tour-5	
 ?|bouton ハック ハーティー @ 1573 132|affichage	nouveau	tour-5	
 ?|remix_cut_thumb|texte-faux	nouveau	tour-5	
-acid/tab_Sons|acid_notation|texte-faux	nouveau	tour-5	
+acid/tab_Sons|acid_notation|texte-faux	corrigé	tour-5	TRI-BASE SONS-02 : project-model/.../NoteNames.kt:22-29 (allemand : B→H, B♭→B, promesse t5-Bc-3)
 audio_tracks|dans:audio_target|texte-faux	nouveau	tour-5	
 cut_screen/tab_Sons|cut_to_live|texte-faux	nouveau	tour-5	
 cut_screen/tab_Sons|cut_to_pads|rien	nouveau	tour-5	
@@ -775,7 +775,7 @@ dialogue:wizard|snare|texte-faux	nouveau	tour-5
 dialogue:wizard|texte الاغنية intro → لازمة → مقطع → لازمة → مقطع → لازمة → النهاية نحو 3 د|texte-faux	nouveau	tour-5	
 dialogue:wizard|wizard_create|affichage	nouveau	tour-5	
 dialogue:wizard|wizard_family_Techno|incompris	nouveau	tour-5	
-dialogue:wizard|wizard_style_listen_techno|sans-nom	nouveau	tour-5	
+dialogue:wizard|wizard_style_listen_techno|sans-nom	corrigé	tour-5	TRI-BASE DIALOG-128 : code : app/.../library/WizardScreen.kt:161 (ListenButton contentDescription « Écouter »)
 dialogue:wizard|wizard_style_play_lofi|affichage	nouveau	tour-5	
 dialogue:wizard|अंतरा · आवाज के लिए जगह kick बेस और मेलोडी बिना कॉरडस|texte-faux	nouveau	tour-5	
 guide_panel/tab_simple_Morceau|guide_later|texte-faux	nouveau	tour-5	
@@ -794,14 +794,14 @@ padlive|padlive_pack|sans-nom	nouveau	tour-5
 plus/tab_Plus|tool_Midi|texte-faux	nouveau	tour-5	
 rhythm/tab_Sons|drums|affichage	nouveau	tour-5	
 rhythm/tab_Sons|sons_Acide|incompris	nouveau	tour-5	
-rhythm/tab_Sons|step_15|rien	nouveau	tour-5	
+rhythm/tab_Sons|step_15|rien	corrigé	tour-5	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
 rhythm/tab_simple_Rythme|interrupteur loop nom كرر الجزء بدل تشغيل الاغنية coche etat يعمل @ 148 114|texte-faux	nouveau	tour-5	
 rhythm/tab_simple_Rythme|part_header_pick|incompris	nouveau	tour-5	
 rhythm/tab_simple_Rythme|texte octave 3|texte-faux	nouveau	tour-5	
 session/tab_simple_Morceau|19 parties|incompris	nouveau	tour-5	
 session/tab_simple_Morceau|champ nom du morceau et du projet contenu techno de detroit|perdu	nouveau	tour-5	
 session/tab_simple_Morceau|part_menu_0|texte-faux	nouveau	tour-5	
-session/tab_simple_Morceau|part_menu_8|sans-nom	nouveau	tour-5	
+session/tab_simple_Morceau|part_menu_8|sans-nom	corrigé	tour-5	TRI-BASE SEA-21 : code: SessionScreen.kt:933 et :954 contentDescription tr("Plus d'actions") sur part_menu_*
 session/tab_simple_Morceau|part_play_1|texte-faux	nouveau	tour-5	
 session/tab_simple_Morceau|song_chords|incompris	nouveau	tour-5	
 session/tab_simple_Morceau|thumb_play|texte-faux	nouveau	tour-5	
@@ -817,7 +817,7 @@ tab_Sons|tuto_do|texte-faux	nouveau	tour-5
 tab_Sons|tuto_show|incompris	nouveau	tour-5,tour-6	
 tab_simple_Clavier|e♭4|texte-faux	nouveau	tour-5	
 tab_simple_Clavier|guide_sheet|texte-faux	nouveau	tour-5	
-tab_simple_Clavier|help_labels_button|sans-aide	nouveau	tour-5	
+tab_simple_Clavier|help_labels_button|sans-aide	idée	tour-5	TRI-BASE CMA-35 : suggestion : aide autre que des étiquettes (son, image)
 tab_simple_Morceau|e · intro 2 × 1 · 8 mes|incompris	nouveau	tour-5	
 tab_simple_Morceau|h · groove 2 7 mes|affichage	nouveau	tour-5	
 tab_simple_Morceau|help_labels_button|affichage	nouveau	tour-5	
@@ -826,27 +826,27 @@ tab_simple_Morceau|कीबोरड|affichage	nouveau	tour-5
 tab_simple_Morceau|मेलोडी marimba|affichage	nouveau	tour-5	
 timeline_screen/tab_Structure|timeline_expand|affichage	nouveau	tour-5	
 tuto_panel/tab_simple_Rythme|tuto_do|incompris	nouveau	tour-5,tour-6	
-tuto_panel/tab_simple_Rythme|tuto_listen|affichage	nouveau	tour-5	
-dialogue:project_name_field|name_clear|incompris	nouveau	tour-5	
-dialogue:scene_menu|scene_pick_1|rien	nouveau	tour-5	
+tuto_panel/tab_simple_Rythme|tuto_listen|affichage	nouveau	tour-5,tour-9	
+dialogue:project_name_field|name_clear|incompris	banc	tour-5	TRI-BASE DIALOG-44 : verdicts.tsv T4-19/T5-Dc-4/T5-Db-16/T5-Ac-61 banc fermé : Tour5AppProof3Test#theClearButtonEmptiesTheFieldAndKeepsItsCursor ; RECETTE tel-01 ✅
+dialogue:scene_menu|scene_pick_1|rien	banc	tour-5	TRI-BASE DIALOG-60 : verdicts.tsv T5-Fb-73 banc fermé : Tour5AppProof3Test#aPartPickedWhileTheSongPlaysTakesOverOnTheNextBar
 dialogue:share_sheet|share_go|perdu	corrigé	tour-5		tour-5
 dialogue:share_sheet|share_my_exports|lent	corrigé	tour-5		tour-5
 dialogue:share_sheet|share_my_exports|perdu	corrigé	tour-5		tour-5
-dialogue:track_name_field|champ nom 0/24 contenu|rien	nouveau	tour-5	
+dialogue:track_name_field|champ nom 0/24 contenu|rien	banc	tour-5	TRI-BASE DIALOG-44 : verdicts.tsv T4-19/T5-Dc-4/T5-Db-16/T5-Ac-61 banc fermé : Tour5AppProof3Test#theClearButtonEmptiesTheFieldAndKeepsItsCursor ; RECETTE tel-01 ✅
 mixer/tab_Mix|export_my_exports|perdu	corrigé	tour-5		tour-5
-padlive_pads_side|padlive_challenge_next|sans-aide	nouveau	tour-5	
-padlive|#1755|perdu	nouveau	tour-5	
+padlive_pads_side|padlive_challenge_next|sans-aide	corrigé	tour-5	TRI-BASE LP-31 : verdicts.tsv T5-Ca-14 corrigé 3d30f11d (Tour5AppProof4Test#theChallengesDotsNameTheirPad)
+padlive|#1755|perdu	banc	tour-5	TRI-BASE LP-44 : verdicts.tsv T5-Ad-13 verdict banc (feuille invisible, Tour11PadLiveVerdictsTest#theTakesSheetIsDrawnWithItsButtons)
 tab_Sons|top_share|perdu	corrigé	tour-5		tour-5
 dialogue:new_project|starter_starter|rien	nouveau	tour-5	
-dialogue:share_bilan|share_bilan_ok|texte-faux	corrigé	tour-5		tour-5
-dialogue:synth_sounds_name_dialog|name_clear|perdu	nouveau	tour-5	
+dialogue:share_bilan|share_bilan_ok|texte-faux	corrigé	tour-5,tour-9		tour-5
+dialogue:synth_sounds_name_dialog|name_clear|perdu	banc	tour-5	TRI-BASE DIALOG-44 : verdicts.tsv T4-19/T5-Dc-4/T5-Db-16/T5-Ac-61 banc fermé : Tour5AppProof3Test#theClearButtonEmptiesTheFieldAndKeepsItsCursor ; RECETTE tel-01 ✅
 dialogue:welcome|launch_challenges|lent	nouveau	tour-5	
 dialogue:wizard|wizard_style_play_house|incompris	nouveau	tour-5,tour-6	
 dialogue:« Partager mon morceau · House-m »|niveau tres fort les plateformes le baisseront|incompris	corrigé	tour-5		tour-5
 dialogue:« मेरा गाना शेयर करो · Lo-fi-hip »|लेवल तेज कलब मयूजिक जैसा|texte-faux	corrigé	tour-5		tour-5
 guide_panel/tab_simple_Morceau|イントロ 小節 1/64|texte-faux	corrigé	tour-5	banc fiable 3.2 (verdicts.tsv)	tour-5
 live_grid/tab_Live|live_mute_remix|texte-faux	nouveau	tour-5	
-live_grid|live_take_undo|incompris	nouveau	tour-5	
+live_grid|live_take_undo|incompris	voulu	tour-5	TRI-BASE LP-20 : verdicts.tsv T5-Bb-58 voulu (Tour5AppProof2Test, annulation juste)
 mixer/tab_Mix|auto_show_0|rien	nouveau	tour-5	
 mixer/tab_Mix|export_midi|texte-faux	corrigé	tour-5		tour-5
 mixer/tab_Mix|export_my_exports|sans-aide	nouveau	tour-5	
@@ -863,9 +863,9 @@ padlive_pads|padlive_pad_N|rien	corrigé	tour-5	T5-PADRETRIG (16f520d7)	tour-5
 dialogue:mode_step|bouton simple para empezar 5 pestanas botones grandes y palabras de todos los dias|affichage	nouveau	tour-6	
 tab_Sons|board_chop|sans-aide	nouveau	tour-6	
 tab_simple_Clavier|tuto_notes_left|sans-aide	nouveau	tour-6	
-tab_simple_Clavier|tuto_notes_left|texte-faux	nouveau	tour-6	
+tab_simple_Clavier|tuto_notes_left|texte-faux	nouveau	tour-6,tour-9	
 tuto_panel/tab_simple_Envoyer|tuto_left_ref|incompris	nouveau	tour-6	
-tuto_panel/tab_simple_Rythme|tuto_need|affichage	nouveau	tour-6	
+tuto_panel/tab_simple_Rythme|tuto_need|affichage	nouveau	tour-6,tour-9	
 ?|cut_to_track|sans-nom	nouveau	tour-6	
 ?|texte pronto o modelo esta no seu celular escolha uma musica coupe|affichage	nouveau	tour-6	
 cut_screen/tab_Sons|titre comp 2 a 5|sans-aide	nouveau	tour-6	
@@ -875,7 +875,7 @@ mixer/tab_Mix|bouton automatisieren coupe @ 243 1029|affichage	nouveau	tour-6
 plus/tab_Plus|onglet curseurs mix @ 294 1158|mauvais-ecran	nouveau	tour-6	
 plus/tab_Plus|onglet ⋯ meer selectionne|sans-nom	nouveau	tour-6	
 plus/tab_Plus|plus_mode|perdu	nouveau	tour-6	
-rhythm/tab_Sons|tuto_next_folded|affichage	nouveau	tour-6	
+rhythm/tab_Sons|tuto_next_folded|affichage	corrigé	tour-6	TRI-BASE TUTOB-20 : corrections tour-9 F092
 rhythm/tab_Sons|tuto_next_folded|incompris	nouveau	tour-6	
 rhythm/tab_simple_Rythme|step_1|incompris	nouveau	tour-6	
 settings/tab_Plus|lang_button|affichage	nouveau	tour-6	
@@ -889,11 +889,11 @@ tab_Sons|dans:synth|affichage	nouveau	tour-6
 tab_Sons|tuto_need|mauvais-ecran	nouveau	tour-6	
 tab_simple_Clavier|bouton ヘース · 小節 4/8 タッフする点線のノートかあと 1 個|affichage	nouveau	tour-6	
 tab_simple_Morceau|thumb_more|affichage	nouveau	tour-6	
-tab_simple_Rythme|tuto_next_folded|affichage	nouveau	tour-6	
+tab_simple_Rythme|tuto_next_folded|affichage	nouveau	tour-6,tour-9	
 timeline_screen/tab_Structure|bouton auto house · −8 lufs selectionne|affichage	nouveau	tour-6	
 tuto_panel/tab_simple_Rythme|step_0|affichage	nouveau	tour-6	
 tuto_panel/tab_simple_Rythme|tuto_do|perdu	nouveau	tour-6	
-tuto_panel/tab_simple_Rythme|tuto_need|mauvais-ecran	nouveau	tour-6	
+tuto_panel/tab_simple_Rythme|tuto_need|mauvais-ecran	corrigé	tour-6	TRI-BASE TUTOB-19 : T14N11GoToTheNamedPadTest
 dialogue:tuto_chooser|tuto_style_techno|incompris	nouveau	tour-6	
 dialogue:mode_step|mode_card_simple|affichage	nouveau	tour-6	
 tab_simple_Rythme|tuto_next_folded|texte-faux	nouveau	tour-6	
@@ -936,7 +936,7 @@ padlive|padlive_played|texte-faux	nouveau	tour-6
 plus/tab_Plus|tool_Reglages|texte-faux	nouveau	tour-6	
 plus|plus_projects|perdu	nouveau	tour-6	
 plus|tool_Recette|texte-faux	nouveau	tour-6	
-rhythm/tab_Sons|step_15|incompris	nouveau	tour-6	
+rhythm/tab_Sons|step_15|incompris	corrigé	tour-6	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
 rhythm/tab_Sons|tuto_next_folded|sans-aide	nouveau	tour-6	
 rhythm/tab_simple_Rythme|bouton batterie ▸ etat ferme|affichage	nouveau	tour-6	
 rhythm/tab_simple_Rythme|pad_2|texte-faux	nouveau	tour-6	
@@ -954,32 +954,32 @@ tab_Sons|cut_song_3a02635f77d71cd9a979f25b|affichage	nouveau	tour-6
 tab_Sons|mode_notes|affichage	nouveau	tour-6	
 tab_Sons|sons_Acide|incompris	nouveau	tour-6	
 tab_Sons|sons_Audio|texte-faux	nouveau	tour-6	
-tab_Sons|step_30|texte-faux	nouveau	tour-6	
+tab_Sons|step_30|texte-faux	corrigé	tour-6	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
 tab_Sons|texte synth @ 204 379|incompris	nouveau	tour-6	
 tab_Sons|thumb_play|sans-aide	nouveau	tour-6	
 tab_Sons|top_share|affichage	nouveau	tour-6	
 tab_Sons|tuto_chapters|texte-faux	nouveau	tour-6	
 tab_Sons|tuto_do|affichage	nouveau	tour-6	
 tab_Sons|tuto_need|affichage	nouveau	tour-6	
-tab_Sons|tuto_next_big|incompris	nouveau	tour-6	
+tab_Sons|tuto_next_big|incompris	corrigé	tour-6	TRI-BASE TUTOB-17 : Tour6TutoPanelAlreadyTest (N20, la cymbale jamais touchée)
 tab_Sons|tuto_next_big|sans-aide	nouveau	tour-6	
 tab_Sons|tuto_next|incompris	nouveau	tour-6	
-tab_Structure|tuto_next_big|texte-faux	nouveau	tour-6	
-tab_simple_Rythme|step_15|texte-faux	nouveau	tour-6	
-tab_simple_Rythme|tuto_next_big|affichage	nouveau	tour-6	
+tab_Structure|tuto_next_big|texte-faux	nouveau	tour-6,tour-9	
+tab_simple_Rythme|step_15|texte-faux	nouveau	tour-6,tour-9	
+tab_simple_Rythme|tuto_next_big|affichage	corrigé	tour-6,tour-9	TRI-BASE TUTOB-18 : Tour7TutoKitInSightTest ; Tour7TutoReadAllKitTest
 tab_simple_Rythme|tuto_next_big|sans-aide	nouveau	tour-6	
-tab_simple_Rythme|tuto_next|affichage	nouveau	tour-6	
+tab_simple_Rythme|tuto_next|affichage	corrigé	tour-6	TRI-BASE TUTOB-18 : Tour7TutoKitInSightTest ; Tour7TutoReadAllKitTest
 tab_simple_Rythme|tuto_next|sans-aide	nouveau	tour-6	
 tuto_panel/tab_simple_Clavier|tuto_chapters|incompris	nouveau	tour-6	
 tuto_panel/tab_simple_Clavier|tuto_need|sans-aide	nouveau	tour-6	
 tuto_panel/tab_simple_Clavier|tuto_next_big|incompris	nouveau	tour-6	
-tuto_panel/tab_simple_Mix|tuto_do|affichage	nouveau	tour-6	
+tuto_panel/tab_simple_Mix|tuto_do|affichage	nouveau	tour-6,tour-9	
 tuto_panel/tab_simple_Morceau|tuto_next_big|incompris	nouveau	tour-6	
 tuto_panel/tab_simple_Rythme|step_0|texte-faux	nouveau	tour-6	
 tuto_panel/tab_simple_Rythme|tuto_do|sans-nom	nouveau	tour-6	
-tuto_panel/tab_simple_Rythme|tuto_mark|affichage	nouveau	tour-6	
+tuto_panel/tab_simple_Rythme|tuto_mark|affichage	nouveau	tour-6,tour-9	
 tuto_panel/tab_simple_Rythme|tuto_mark|incompris	nouveau	tour-6	
-tuto_panel/tab_simple_Rythme|tuto_next_big|incompris	nouveau	tour-6	
+tuto_panel/tab_simple_Rythme|tuto_next_big|incompris	nouveau	tour-6,tour-9	
 tuto_panel/tab_simple_Rythme|tuto_next|incompris	nouveau	tour-6	
 tuto_panel/tab_simple_Rythme|tuto_next|sans-aide	nouveau	tour-6	
 tuto_spot_ring|akkord e nom de tranche du mixeur|affichage	nouveau	tour-6	
@@ -1013,14 +1013,14 @@ session/tab_simple_Morceau|add_part_5|texte-faux	nouveau	tour-6
 synth/tab_Sons|tuto_notes_left|perdu	nouveau	tour-6	
 tab_Sons|tuto_end_close|affichage	nouveau	tour-6	
 tab_Sons|tuto_kit_download|texte-faux	nouveau	tour-6	
-tab_Sons|tuto_need|texte-faux	nouveau	tour-6	
+tab_Sons|tuto_need|texte-faux	nouveau	tour-6,tour-9	
 tab_Structure|add_part_5|texte-faux	nouveau	tour-6	
 tab_simple_Clavier|tuto_next|texte-faux	nouveau	tour-6	
-tab_simple_Morceau|tuto_need|incompris	nouveau	tour-6	
-tab_simple_Rythme|tuto_chapter_end_folded|affichage	nouveau	tour-6	
-tab_simple_Rythme|tuto_next_big|texte-faux	nouveau	tour-6	
-tuto_panel/tab_simple_Clavier|tuto_need|texte-faux	nouveau	tour-6	
-tuto_panel/tab_simple_Rythme|tuto_next_big|texte-faux	nouveau	tour-6	
+tab_simple_Morceau|tuto_need|incompris	nouveau	tour-6,tour-9	
+tab_simple_Rythme|tuto_chapter_end_folded|affichage	nouveau	tour-6,tour-9	
+tab_simple_Rythme|tuto_next_big|texte-faux	nouveau	tour-6,tour-9	
+tuto_panel/tab_simple_Clavier|tuto_need|texte-faux	nouveau	tour-6,tour-9	
+tuto_panel/tab_simple_Rythme|tuto_next_big|texte-faux	nouveau	tour-6,tour-9	
 tuto_spot_ring|texte 少し下ける coupe|affichage	nouveau	tour-6	
 tab_Mix|thumb_share|texte-faux	nouveau	tour-6	
 cut_screen|bouton ✂ un trozo ▾ @ 131 474|affichage	nouveau	tour-6	
@@ -1042,7 +1042,7 @@ timeline_screen/tab_Structure|thumb_share|affichage	nouveau	tour-6
 dialogue:my_exports|my_export_send|texte-faux	nouveau	tour-6	
 dialogue:share_bilan|share_bilan_files|affichage	nouveau	tour-6	
 dialogue:share_bilan|share_bilan_files|perdu	nouveau	tour-6	
-dialogue:share_bilan|share_bilan_files|texte-faux	nouveau	tour-6	
+dialogue:share_bilan|share_bilan_files|texte-faux	banc	tour-6	TRI-BASE DIALOG-64 : verdicts.tsv T5-Cc-41b banc fermé : Tour5AppProof3Test#myExportsSaysTheFilesOwnSize (faux encodeur du banc)
 timeline_screen/tab_Structure|thumb_share|texte-faux	nouveau	tour-6	
 tab_Sons|step_15|incompris	nouveau	tour-6	
 tab_simple_Rythme|step_15|sans-aide	nouveau	tour-6	
@@ -1051,14 +1051,269 @@ tuto_spot_ring|cutoff|sans-aide	nouveau	tour-6
 dialogue:library|library_folder_Autres|affichage	nouveau	tour-6	
 tab_Mix|tuto_do|affichage	nouveau	tour-6	
 tab_Sons|step_63|incompris	nouveau	tour-6	
-tab_Structure|tuto_next_big|affichage	nouveau	tour-6	
+tab_Structure|tuto_next_big|affichage	corrigé	tour-6	TRI-BASE TUTOB-15 : Tour9TutoMapInSightTest ; T9S3MapWholeTest ; T9S3MapComesBackTest
 tab_simple_Clavier|tuto_need_folded|incompris	nouveau	tour-6	
-tab_simple_Rythme|bouton etape suivante →|incompris	nouveau	tour-6	
+tab_simple_Rythme|bouton etape suivante →|incompris	corrigé	tour-6	TRI-BASE TUTOB-09 : Tour9L13TutoOneWayOnTest#neverTwoWaysOnAndEachButtonSaysWhatItDoes (F005)
 tab_simple_Rythme|tuto_next_folded|sans-aide	nouveau	tour-6	
-tab_simple_Rythme|tuto_next|incompris	nouveau	tour-6	
+tab_simple_Rythme|tuto_next|incompris	corrigé	tour-6	TRI-BASE TUTOB-17 : Tour6TutoPanelAlreadyTest (N20, la cymbale jamais touchée)
 tuto_panel/tab_simple_Clavier|tuto_next_big|sans-aide	nouveau	tour-6	
 tuto_panel/tab_simple_Clavier|tuto_next|texte-faux	nouveau	tour-6	
 tuto_panel/tab_simple_Mix|tuto_do|incompris	nouveau	tour-6	
 tuto_panel/tab_simple_Morceau|tuto_need|incompris	nouveau	tour-6	
 tuto_panel/tab_simple_Morceau|tuto_need|texte-faux	nouveau	tour-6	
 tuto_spot_ring|melodie plaits|texte-faux	nouveau	tour-6	
+tab_Mix|curseur etat +0 0 db a 80 % @ 204 516|affichage	nouveau	tour-9	
+tab_Sons|bouton acordes · compasso 1/4 acordes pontilhados para tocar 2 coupe|affichage	nouveau	tour-9	
+tab_Sons|step_20|affichage	nouveau	tour-9	
+tab_simple_Clavier|thumb_more|affichage	nouveau	tour-9	
+tab_simple_Clavier|तुमहारी बारी बार 1 और 2 में हर कॉरड का नीचे वाला डॉटेड नोट दबाओ पूरा कॉरड लग जाता है। पढें|rien	nouveau	tour-9	
+tab_simple_Clavier|तुमहारी बारी बार 1 के 5 डॉटेड नोटस दबाओ। पढें|affichage	nouveau	tour-9	
+tuto_panel/tab_Mix|tuto_do|rien	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_show|incompris	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_show|mauvais-ecran	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_show|rien	nouveau	tour-9	
+tab_simple_Morceau|add_part_2|affichage	nouveau	tour-9	
+dialogue:roll_menu|roll_close|incompris	nouveau	tour-9	
+simple_mix/tab_simple_Mix|mix_fader_7|lent	nouveau	tour-9	
+tab_Mix|loudness_details|perdu	nouveau	tour-9	
+tab_Mix|texte サフ @ 444 380 tranches de la ミックス|affichage	nouveau	tour-9	
+tab_Mix|tuto_do|?geste promis par l'écran sans effet ; je ne peux pas régler moi-même l'envoi d'écho	nouveau	tour-9	
+tab_Mix|トラック名をタッフてエフェクトとカーフ|rien	nouveau	tour-9	
+tab_Sons|icone sua vez crie a faixa melodia som “sino fm” ler ⌃|incompris	nouveau	tour-9	
+tab_Sons|step_0|perdu	nouveau	tour-9	
+tab_Sons|top_scene|sans-aide	nouveau	tour-9	
+tab_Structure|add_part_0|perdu	nouveau	tour-9	
+tab_Structure|bouton + e · フレイク|affichage	nouveau	tour-9	
+tab_Structure|boutons + d ajout de part chapitre 9|affichage	nouveau	tour-9	
+tab_simple_Morceau|am ende hinzufugen|affichage	nouveau	tour-9	
+tab_simple_Morceau|bouton + b · مقدمة|affichage	nouveau	tour-9	
+tab_simple_Morceau|bouton + c · montee @ 166 327|perdu	nouveau	tour-9	
+tab_simple_Rythme|step_0|affichage	nouveau	tour-9	
+tab_simple_Rythme|step_63|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_do|affichage	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_do|mauvais-ecran	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_do|perdu	nouveau	tour-9	
+tab_Sons|tuto_roll_copy|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_simple_Clavier|tuto_need_folded|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_simple_Clavier|tuto_need|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tuto_panel/tab_Structure|tuto_do|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_text_more|affichage	corrigé	tour-9	TRI-BASE TUTOB-15 : Tour9TutoMapInSightTest ; T9S3MapWholeTest ; T9S3MapComesBackTest
+tuto_panel/tab_simple_Rythme|tuto_next_big|affichage	nouveau	tour-9	
+acid/tab_Sons|acid_key_9|affichage	nouveau	tour-9	
+acid/tab_Sons|acid_step_28|sans-aide	nouveau	tour-9	
+console/tab_Mix|bouton 808 808|affichage	nouveau	tour-9	
+dialogue:scene_menu|scene_pick_0|affichage	nouveau	tour-9	
+dialogue:scene_menu|scene_pick_0|sans-aide	nouveau	tour-9	
+dialogue:scene_menu|scene_pick_3|mauvais-ecran	nouveau	tour-9	
+dialogue:tuto_key_sheet|dorian|perdu	nouveau	tour-9	
+mixer/tab_Mix|chip klub · −8 lufs|affichage	nouveau	tour-9	
+session/tab_Structure|part_play_0|mauvais-ecran	nouveau	tour-9	
+session/tab_simple_Morceau|bouton + c · 인트로 2|mauvais-ecran	nouveau	tour-9	
+synth/tab_Sons|akor · birama 1/8|perdu	nouveau	tour-9	
+synth/tab_Sons|tuto_roll_copy|?bouton sans effet une fois sur trois	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+synth/tab_Sons|轮到你 创建和弦音轨 一层 pad em9 两小节 然后 am7 和 gmaj7 各延续一小节|?texte-faux (la grille contredit l'accord nommé)	nouveau	tour-9	
+synth/tab_simple_Clavier|a toi touche les 2 notes en pointille de la mesure 1 elles repondent a la basse|texte-faux	nouveau	tour-9	
+synth/tab_simple_Clavier|noch 9 gestrichelte noten weiter oben ↑|incompris	nouveau	tour-9	
+synth/tab_simple_Clavier|tuto_notes_left|affichage	nouveau	tour-9	
+tab_Mix|drums nom de piste du mix|rien	nouveau	tour-9	
+tab_Mix|help_目標ラウドネス|affichage	nouveau	tour-9	
+tab_Mix|sua vez no mix abaixe um pouco o fader da faixa “melodia”|affichage	nouveau	tour-9	
+tab_Sons|step_12|affichage	nouveau	tour-9	
+tab_Sons|tuto_folded_text|sans-aide	nouveau	tour-9	
+tab_Sons|tuto_listen|rien	corrigé	tour-9	TRI-BASE TUTOA-03 : corrections.tsv F039 a77d9d13 T9L17KickPadHeardTest
+tab_Sons|tuto_need_folded|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_Sons|tuto_need|?texte-faux ; je ne sais plus sur quel pad poser les notes	nouveau	tour-9	
+tab_Structure|add_part_3|affichage	nouveau	tour-9	
+tab_Structure|part_play_4|affichage	nouveau	tour-9	
+tab_simple_Clavier|acid_step_13|texte-faux	nouveau	tour-9	
+tab_simple_Clavier|du bist dran tippe auf die 3 langen gestrichelten noten in takt 1 und 2|affichage	nouveau	tour-9	
+tab_simple_Clavier|encore 1 note en pointille plus haut ↑|affichage	nouveau	tour-9	
+tab_simple_Clavier|texte 직접 해 보세요 2마디 끝의 노트를 쓰세요|sans-aide	nouveau	tour-9	
+tab_simple_Clavier|tuto_fold|incompris	nouveau	tour-9	
+tab_simple_Clavier|tuto_roll_copy|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_simple_Morceau|add_part_3|affichage	nouveau	tour-9	
+tab_simple_Morceau|curseur coupe etat normal a 80 % @ 216 486|affichage	nouveau	tour-9	
+tab_simple_Morceau|thumb_undo|perdu	corrigé	tour-9	TRI-BASE SEA-45 : corrections.tsv tour-9 F037 (tenté) 47ca6a1d Tour9TutoUndoMakesItToDoAgainTest#undoingThePartMakesTheStepToDoAgain
+tab_simple_Rythme|bouton 1 coupe etat فارغة، منقطة المسها|affichage	nouveau	tour-9	
+tab_simple_Rythme|curseur coupe etat normal a 80 % @ 339 431|affichage	nouveau	tour-9	
+tab_simple_Rythme|mesure 2/2 · bord de caisse|mauvais-ecran	nouveau	tour-9	
+tab_simple_Rythme|step_8|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_listen|perdu	nouveau	tour-9	
+tuto_panel/tab_Sons|top_scene|sans-aide	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_need|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tuto_panel/tab_Structure|tuto_next_big|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Structure|tuto_show|incompris	corrigé	tour-9	TRI-BASE TUTOB-05 : corrections tour-9 F034 t9-08 80563220f ; T9F034DemoShowsThePartMadeTest
+tuto_panel/tab_simple_Envoyer|and 1 more list ≡|incompris	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_fold|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|mira el mapa la intro 28 compases|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_text_more|rien	corrigé	tour-9	TRI-BASE TUTOB-14 : corrections tour-9 D14 ; T9ReadMoreTest (t9-05) ; Tour9L13TutoReadAllTest
+tuto_panel/tab_simple_Rythme|tuto_next|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tab_simple_Rythme|tuto_next|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tab_Sons|tuto_notes_left|texte-faux	nouveau	tour-9	
+tab_simple_Rythme|tuto_need|incompris	nouveau	tour-9	
+tab_simple_Rythme|tuto_need|texte-faux	nouveau	tour-9	
+tab_simple_Clavier|tuto_need|incompris	nouveau	tour-9	
+tab_simple_Clavier|tuto_next_folded|texte-faux	nouveau	tour-9	
+tab_simple_Envoyer|tuto_next_big|affichage	nouveau	tour-9	
+tab_simple_Morceau|tuto_need|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-07 : corrections tour-9 F074 3a56d6e1 ; Tour9TutoL5aPartNamesTest
+tab_simple_Morceau|tuto_next_big|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_do|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_do|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-07 : corrections.tsv F060 e458bc72 Tour9TutoL5aPadsTest ; F063 669405e8 (t9-31)
+tab_simple_Rythme|tuto_listen|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_next_big|incompris	corrigé	tour-9	TRI-BASE TUTOB-09 : Tour9L13TutoOneWayOnTest#neverTwoWaysOnAndEachButtonSaysWhatItDoes (F005)
+tuto_panel/tab_Sons|tuto_do|incompris	corrigé	tour-9	TRI-BASE TUTOA-02 : corrections.tsv F033 dfcb7741 Tour9TutoDoItLeavesTheGestureTest
+tuto_panel/tab_Sons|tuto_do|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_play_mine|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_do|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_kit_download|affichage	nouveau	tour-9	
+acid/tab_Sons|acid_key_10|texte-faux	nouveau	tour-9	
+acid/tab_Sons|acid_step_0|affichage	nouveau	tour-9	
+dialogue:acid_sound_sheet|اغلاق|affichage	nouveau	tour-9	
+dialogue:effects_box_20|send_20_0|incompris	nouveau	tour-9	
+dialogue:effects_box_5|fx_close|incompris	nouveau	tour-9	
+dialogue:effects_box_7|send_7_1|affichage	nouveau	tour-9	
+dialogue:part_sheet|part_edit_all|incompris	nouveau	tour-9	
+dialogue:tempo_sheet|tempo_key_1|perdu	nouveau	tour-9	
+dialogue:tempo_sheet|tempo_preset_140|affichage	nouveau	tour-9	
+dialogue:tuto_key_sheet|tuto_root_4|?décalage de mise en page	corrigé	tour-9	TRI-BASE TUTOB-16 : Tour9TutoKeySheetStillTest (T25)
+dialogue:tuto_key_sheet|tuto_root_6|affichage	nouveau	tour-9	
+dialogue:tuto_key_sheet|tuto_scale_Dorian|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+dialogue:« Condividi il mio brano · Il-mi »|livello come la musica in streaming −14|sans-aide	nouveau	tour-9	
+mixer/tab_Mix|pergi ke bagian “build-up”|?navigation	nouveau	tour-9	
+mixer/tab_Mix|sobre a parte inteira · 4 comp|texte-faux	nouveau	tour-9	
+mixer/tab_Mix|好了 现在轮到你|?état flou après « 示范给我看 »	nouveau	tour-9	
+rhythm/tab_simple_Rythme|tuto_chapter_end_folded|incompris	nouveau	tour-9	
+session/tab_Structure|tuto_chapter_end_folded|texte-faux	nouveau	tour-9	
+session/tab_Structure|tuto_need_folded|texte-faux	nouveau	tour-9	
+session/tab_Structure|tuto_next_folded|texte-faux	nouveau	tour-9	
+session/tab_simple_Morceau|add_part_3|affichage	nouveau	tour-9	
+simple_mix/tab_simple_Mix|mix_fader_5|affichage	nouveau	tour-9	
+synth/tab_Sons|pola terpasang sisanya disalin|affichage	nouveau	tour-9	
+synth/tab_Sons|sel_delete|texte-faux	nouveau	tour-9	
+synth/tab_simple_Clavier|a toi touche les 2 notes en pointille de la mesure 1 elles repondent a la|affichage	nouveau	tour-9	
+synth/tab_simple_Clavier|quedan 5 notas punteadas mas adelante →|incompris	nouveau	tour-9	
+tab_Mix|tuto_do|incompris	corrigé	tour-9	TRI-BASE TUTOA-02 : corrections.tsv F033 dfcb7741 Tour9TutoDoItLeavesTheGestureTest
+tab_Mix|tuto_show|mauvais-ecran	corrigé	tour-9	TRI-BASE TUTOB-10 : Tour9L13TutoNoDemoBySurpriseTest (F010, t9-24 gestes 82-90)
+tab_Sons|808 · takt 1/8 jeszcze 3 kropkowane nuty do dotkniecia|texte-faux	nouveau	tour-9	
+tab_Sons|noms des pistes du mix|affichage	nouveau	tour-9	
+tab_Sons|sons_Acide|texte-faux	nouveau	tour-9	
+tab_Sons|step_0|?texte qui ne correspond pas à la tâche	corrigé	tour-9	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_0|affichage	nouveau	tour-9	
+tab_Sons|step_0|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-10 : corrections.tsv F059 644b936e (t9-07, t9-15 pointillés)
+tab_Sons|step_12|incompris	corrigé	tour-9	TRI-BASE TUTOA-08 : corrections.tsv F080 644b936e detroitGapSpeaksOfNoBarTheGridCannotPick
+tab_Sons|step_26|incompris	corrigé	tour-9	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_28|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_2|texte-faux	nouveau	tour-9	
+tab_Sons|step_30|incompris	corrigé	tour-9	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_61|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-05 : corrections.tsv F090 cfa4e6a3e
+tab_Sons|step_7|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|texte c2|affichage	nouveau	tour-9	
+tab_Sons|top_tempo|affichage	nouveau	tour-9	
+tab_Sons|top_tempo|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tab_Sons|tuto_chapter_end_folded|affichage	nouveau	tour-9	
+tab_Sons|tuto_listen|?doublon de boutons	nouveau	tour-9	
+tab_Sons|tuto_listen|affichage	nouveau	tour-9	
+tab_Sons|tuto_mark|incompris	corrigé	tour-9	TRI-BASE TUTOA-06 : corrections.tsv F067 87f0c1c5
+tab_Sons|tuto_mark|texte-faux	nouveau	tour-9	
+tab_Sons|tuto_next_folded|incompris	corrigé	tour-9	TRI-BASE TUTOB-21 : corrections tour-9 F091
+tab_Sons|tuto_next_folded|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-03 : corrections tour-9 F032 76d693c0 ; T9L17WholeStepTest#aCymbalOnTheDropAndTheDrop2WantsBoth
+tab_Sons|tuto_roll_copy|affichage	nouveau	tour-9	
+tab_Sons|tuto_show|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-04 : corrections tour-9 F034 e50d28b0 ; T9L17DemoShowsTheGestureTest#aFillAskingForARollShowsARoll
+tab_Sons|tuto_text_more|texte-faux	nouveau	tour-9	
+tab_Sons|ここをタッフ|affichage	nouveau	tour-9	
+tab_Sons|稍后|?finition	nouveau	tour-9	
+tab_Structure|part_menu_0|mauvais-ecran	nouveau	tour-9	
+tab_Structure|tuto_listen|affichage	nouveau	tour-9	
+tab_Structure|tuto_need|texte-faux	nouveau	tour-9	
+tab_Structure|tuto_text_more|affichage	nouveau	tour-9	
+tab_simple_Clavier|acid_generate|affichage	nouveau	tour-9	
+tab_simple_Clavier|acid_step_13|incompris	nouveau	tour-9	
+tab_simple_Clavier|bouton melodia · battuta 1/8 ancora 3 note tratteggiate piu avanti → tocca qui|incompris	nouveau	tour-9	
+tab_simple_Clavier|bouton اللحن · المازورة بقيت نوتتان منقطتان|incompris	nouveau	tour-9	
+tab_simple_Clavier|chords · bar 1/8|incompris	nouveau	tour-9	
+tab_simple_Clavier|encore 4 notes en pointille plus loin →|texte-faux	nouveau	tour-9	
+tab_simple_Clavier|encore 5 notes en pointille plus haut ↑|texte-faux	nouveau	tour-9	
+tab_simple_Clavier|noch 1 gestrichelte note zu tippen|perdu	nouveau	tour-9	
+tab_simple_Clavier|piano roll de l akor canal pad|affichage	nouveau	tour-9	
+tab_simple_Clavier|tuto_need|affichage	nouveau	tour-9	
+tab_simple_Clavier|tuto_next_big|incompris	nouveau	tour-9	
+tab_simple_Clavier|tuto_notes_left|incompris	nouveau	tour-9	
+tab_simple_Clavier|المس هنا|perdu	nouveau	tour-9	
+tab_simple_Clavier|↑ encore 2 notes en pointille a toucher|incompris	nouveau	tour-9	
+tab_simple_Envoyer|tuto_next_big|texte-faux	nouveau	tour-9	
+tab_simple_Envoyer|tuto_next_folded|texte-faux	nouveau	tour-9	
+tab_simple_Mix|image rond coche @ 0 0|sans-nom	nouveau	tour-9	
+tab_simple_Mix|mix_fader_6|affichage	nouveau	tour-9	
+tab_simple_Mix|tocca a te alza cio che deve sentirsi abbassa cio che disturba tocca ▶ per ascoltare una traccia da sola|affichage	nouveau	tour-9	
+tab_simple_Morceau|add_part_6|affichage	nouveau	tour-9	
+tab_simple_Morceau|bouton + جزء جديد نسخة من a · دروب|affichage	nouveau	tour-9	
+tab_simple_Morceau|texte bravo capitolo finito coupe|affichage	nouveau	tour-9	
+tab_simple_Morceau|tuto_do|incompris	corrigé	tour-9	TRI-BASE TUTOA-07 : corrections.tsv F060 e458bc72 Tour9TutoL5aPadsTest ; F063 669405e8 (t9-31)
+tab_simple_Morceau|tuto_need|affichage	nouveau	tour-9	
+tab_simple_Morceau|tuto_need|rien	corrigé	tour-9	TRI-BASE TUTOB-12 : Tour9L13TutoMineAfterPartTest (F008, t9-06)
+tab_simple_Morceau|tuto_next_big|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-06 : corrections tour-9 F058 7f63beaa ; Tour9TutoL5aQuotesTest
+tab_simple_Rythme|acid 303 ligne de basse|incompris	nouveau	tour-9	
+tab_simple_Rythme|dans:rhythm_swing|sans-aide	nouveau	tour-9	
+tab_simple_Rythme|step_0|incompris	nouveau	tour-9	
+tab_simple_Rythme|step_10|affichage	nouveau	tour-9	
+tab_simple_Rythme|step_12|texte-faux	nouveau	tour-9	
+tab_simple_Rythme|step_3|incompris	corrigé	tour-9	TRI-BASE TUTOA-01 : M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_simple_Rythme|step_57|affichage	nouveau	tour-9	
+tab_simple_Rythme|step_59|incompris	nouveau	tour-9	
+tab_simple_Rythme|step_59|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-07 : corrections.tsv F060 e458bc72 Tour9TutoL5aPadsTest ; F063 669405e8 (t9-31)
+tab_simple_Rythme|step_8|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-10 : corrections.tsv F059 644b936e (t9-07, t9-15 pointillés)
+tab_simple_Rythme|tuto_bar_go|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_chapter_end_folded|incompris	nouveau	tour-9	
+tab_simple_Rythme|tuto_kit_download|incompris	nouveau	tour-9	
+tab_simple_Rythme|tuto_mark|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_need|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_text_more|affichage	nouveau	tour-9	
+tab_simple_Rythme|tuto_text_more|sans-nom	nouveau	tour-9	
+tuto_panel/tab_Mix|tuto_end_back|?liste-tronquee	nouveau	tour-9	
+tuto_panel/tab_Mix|tuto_need|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_kit_later|affichage	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_listen|affichage	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_mark|affichage	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_need|affichage	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_need|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_next_big|affichage	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_next_big|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_text_more|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Structure|tuto_fold|affichage	corrigé	tour-9	TRI-BASE TUTOB-13 : Tour9L13TutoFoldKeptTest (F001, t9-04) ; Tour9L13TutoNeverFullScreenTest
+tuto_panel/tab_Structure|tuto_kit_later|affichage	nouveau	tour-9	
+tuto_panel/tab_Structure|tuto_next_big|?finition	nouveau	tour-9	
+tuto_panel/tab_Structure|tuto_next_big|affichage	corrigé	tour-9	TRI-BASE TUTOB-13 : Tour9L13TutoFoldKeptTest (F001, t9-04) ; Tour9L13TutoNeverFullScreenTest
+tuto_panel/tab_Structure|tuto_next|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tuto_panel/tab_Structure|tuto_text_more|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Clavier|tuto_next_big|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-06 : corrections tour-9 F058 7f63beaa ; Tour9TutoL5aQuotesTest
+tuto_panel/tab_simple_Clavier|tuto_show|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Clavier|tuto_show|incompris	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|icone تابع القراءة ⌄|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_do|mauvais-ecran	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_need|rien	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_next_big|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_next_big|rien	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_next_big|texte-faux	nouveau	tour-9	
+tuto_panel/tab_simple_Morceau|tuto_text_more|incompris	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|bouton coupe @ 53 525|affichage	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_listen|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-04 : corrections.tsv F088 403f41171 Tour9L5bTutoWordsTest.f088
+tuto_panel/tab_simple_Rythme|tuto_mark|texte-faux	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_need|texte-faux	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_next_big|perdu	corrigé	tour-9	TRI-BASE TUTOB-11 : Tour9L13TutoWhyTest (F009, t9-01, t9-22)
+tuto_panel/tab_simple_Rythme|tuto_next_big|sans-aide	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_text_more|affichage	corrigé	tour-9	TRI-BASE TUTOB-14 : corrections tour-9 D14 ; T9ReadMoreTest (t9-05) ; Tour9L13TutoReadAllTest
+tuto_panel/tab_simple_Rythme|tuto_why|affichage	corrigé	tour-9	TRI-BASE TUTOB-11 : Tour9L13TutoWhyTest (F009, t9-01, t9-22)
+tuto_panel/tab_simple_Rythme|tuto_why|sans-aide	corrigé	tour-9	TRI-BASE TUTOB-08 : corrections tour-9 F065 1b0b1476 ; Tour9PlainWordsL5aTest#theAcidWordsAreExplained
+mixer/tab_Mix|akordy|rien	nouveau	tour-9	
+mixer/tab_Mix|page mix + otomasi pengaturan faders akor/melodi chip klub|?gel-tactile	nouveau	tour-9	
+tab_Mix|curseur akkoorden +0 0 db a 80 %|rien	nouveau	tour-9	
+tab_Mix|curseur etat +0 0 db a 80 % @ 451 516 コート|rien	nouveau	tour-9	
+tab_Mix|sua vez no mix aumente o “envio de reverb” no canal do pad “caixa”|incompris	nouveau	tour-9	
+tab_simple_Morceau|tuto_listen|mauvais-ecran	nouveau	tour-9	
+dialogue:share_bilan|share_bilan_ok|incompris	nouveau	tour-9	
+dialogue:share_sheet|share_target_AUTO|texte-faux	nouveau	tour-9	
+tab_simple_Morceau|tuto_next|mauvais-ecran	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_next|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tuto_panel/tab_simple_Morceau|tuto_listen|texte-faux	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_kit_download|incompris	nouveau	tour-9	
+tuto_panel/tab_simple_Rythme|tuto_kit_download|perdu	nouveau	tour-9	

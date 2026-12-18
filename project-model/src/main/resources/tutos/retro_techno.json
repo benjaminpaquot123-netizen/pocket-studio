@@ -35,8 +35,8 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo (la vitesse du morceau) sur 128 BPM, 128 battements par minute. « Je le fais » ouvre la fiche Tempo.",
-          "textPro": "À toi : règle le tempo sur 128 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo (la vitesse du morceau) sur 128 BPM, 128 battements par minute. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 128 BPM. « Y aller » ouvre la fiche Tempo.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick",
@@ -44,8 +44,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : choisis la couleur du morceau, rave : Ré mineur. « Je le fais » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
-          "textPro": "À toi : règle la tonalité sur Ré mineur. La grille des raves de 1991 : Ré mineur deux mesures, puis Si♭ et Do (i–VI–VII). « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : choisis la couleur du morceau, rave : Ré mineur. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.",
+          "textPro": "À toi : règle la tonalité sur Ré mineur. La grille des raves de 1991 : Ré mineur deux mesures, puis Si♭ et Do (i–VI–VII). « Y aller » ouvre la fiche Tonalité.",
           "why": "Mineur : une gamme triste. Trois accords qui montent vers le retour au Ré : la grille de toutes les raves.",
           "check": "key",
           "spot": "tuto.key",
@@ -63,7 +63,7 @@
         {
           "id": "ready",
           "text": "Avant de commencer : ton kit est déjà une 909 complète, avec ses effets. Tu n'as rien à régler.",
-          "textPro": "Déjà prêt : kick, clap, charleys et caisse de la 909 (kit de « Fais-moi un morceau »), le « zap » sur un pad de percussion."
+          "textPro": "Déjà prêt : kick, clap, charleys et caisse de la 909, le « zap » sur un pad de percussion."
         },
         {
           "id": "kick_do",
@@ -106,8 +106,8 @@
         },
         {
           "id": "snare_do",
-          "text": "À toi : sur le pad « Caisse », touche les cases en pointillé à la fin de la 2e mesure : un petit roulement qui accélère.",
-          "textPro": "À toi : le roulement de caisse en fin de 2e mesure (1, 2, 3, 4 coups par case).",
+          "text": "À toi : sur le pad « Caisse », touche les cases en pointillé à la fin de la 4e mesure : un petit roulement qui accélère.",
+          "textPro": "À toi : le roulement de caisse en fin de 4e mesure (1, 2, 3, 4 coups par case).",
           "why": "Un roulement qui accélère relance l'énergie avant la mesure suivante.",
           "check": "lane:snare",
           "spot": "rhythm.pattern",
@@ -154,6 +154,15 @@
           "levels": "f",
           "check": "notes:bass",
           "spot": "notes.track",
+          "target": "bass",
+          "listen": "parts:kick,bass"
+        },
+        {
+          "id": "bass_pump",
+          "levels": "p",
+          "text": "À toi : dans Mix, mets l'effet « Pompe » sur la piste Basse : elle se baisse à chaque kick, et le kick passe devant.",
+          "check": "insert:PUMP",
+          "spot": "mixer.strip",
           "target": "bass",
           "listen": "parts:kick,bass"
         }
@@ -320,8 +329,8 @@
           "text": "À toi : crée la Fin : la 909 seule.",
           "check": "part:Fin:less",
           "spot": "song.parts",
-          "keep": "kick,hat,open_hat,perc",
-          "listen": "vs:Drop:Intro"
+          "keep": "kick,clap,hat,open_hat,snare",
+          "listen": "vs:Drop:Fin"
         }
       ]
     },
@@ -360,7 +369,7 @@
         {
           "id": "gap",
           "text": "À toi : à la fin du Break, efface les coups du dernier temps : un silence avant le Drop 2.",
-          "textPro": "À toi : dans la partie « Break », dernière mesure, efface les coups du dernier temps (touche chaque croix rouge) : un temps de silence juste avant le Drop 2.",
+          "textPro": "À toi : dans la partie « Break », efface les coups du dernier temps (touche chaque croix rouge) : un temps de silence juste avant le Drop 2.",
           "why": "Un temps de rien, et le hoover qui revient avec le kick paraît énorme.",
           "check": "gap",
           "spot": "rhythm.pattern",
@@ -469,7 +478,7 @@
       "steps": [
         {
           "id": "formats",
-          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger), pistes séparées pour un remix.",
+          "text": "WAV pour un DJ (la qualité studio), M4A pour tes amis (un fichier léger).",
           "levels": "p"
         },
         {

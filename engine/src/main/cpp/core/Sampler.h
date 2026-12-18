@@ -37,6 +37,9 @@ public:
         float start = 0.0f, end = 1.0f, pitch = 0.0f;
         bool reverse = false, loop = false;
         float attack = 0.0f, decay = 0.0f, sustain = 1.0f, release = 0.003f;
+        // A release other than the default (PadSample.release = 0.003, sent with every pad) was chosen
+        // (Pad Live « Fin »): kept as it is, no 30 ms end floor (lot KICK-3).
+        bool releaseChosen = false;
         int choke = 0;
         float gain = 1.0f;
     };

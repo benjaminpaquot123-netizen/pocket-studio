@@ -67,6 +67,10 @@ class ModelTextsTest {
         addAll(com.pocketstudio.model.MultiInstruments.CATEGORY_LABELS.values)
         // The sounds the assistant proposes ("Cloche (Plaits)"…).
         StarterWizard.STYLES.forEach { style -> StarterWizard.Part.entries.forEach { p -> addAll(StarterWizard.soundsFor(p, style).map { it.name }) } }
+        // DIALOG-126: the track names the assistant announces for each part, with each of its sounds or none.
+        StarterWizard.STYLES.forEach { style ->
+            StarterWizard.Part.entries.forEach { p -> (StarterWizard.soundsFor(p, style) + null).forEach { add(StarterWizard.partName(p, it, style)) } }
+        }
 
         // Effects, sends, macros, ready-made treatments.
         EffectType.entries.forEach { e -> add(e.label, e.blurb); addAll(e.params.map { it.label }) }

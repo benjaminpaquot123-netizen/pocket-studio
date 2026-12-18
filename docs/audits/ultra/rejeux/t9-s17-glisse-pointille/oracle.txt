@@ -1,0 +1,4 @@
+source=docs/audits/ultra/sieges/tour-9/controle/t9-17/a
+rejeu.n=6
+rejeu.attendu=Faltam tocar 9 notas pontilhadas
+rejeu.absent=Faltam tocar 10 notas pontilhadas

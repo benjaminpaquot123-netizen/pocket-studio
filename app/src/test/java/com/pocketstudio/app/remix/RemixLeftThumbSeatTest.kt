@@ -107,10 +107,13 @@ class RemixLeftThumbSeatTest : HumanTester("remix2") {
     fun a8_oneCutButtonInProject() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         val id = separate()
-        // « Cortar lo que quiero » puts the song in the project (its board loads) and opens the cut screen; close it,
-        // and the Remix page shows the project panel (seat screen 41).
-        openCut(id)
-        repeat(30) { if (node("remix_project") != null) return@repeat; runCatching { tap("cut_close") }; act("attends 1") }
+        // Was: « « Cortar lo que quiero » puts the song in the project (its board loads) and opens the cut screen; close
+        // it, and the Remix page shows the project panel (seat screen 41). » Since A8 (audit remix 1215) that button opens
+        // the song apart and leaves the project alone; the song comes in by « Otras opciones… › Poner … en mi proyecto ».
+        tap("use_$id")
+        if (node("remix_dest_existing") != null) { tap("remix_dest_existing"); tap("remix_dest_project_${rhythm()!!.projectId}") }
+        tap("import_go")
+        repeat(30) { if (node("remix_project") != null) return@repeat; act("attends 1") }
         // One « Cortar la canción » on the panel, not two.
         assertTrue("the project panel never came:\n" + screenLines().joinToString("\n"), node("remix_project") != null)
         assertEquals("two « Découper la chanson » buttons", 1, countText("Cortar la canción"))

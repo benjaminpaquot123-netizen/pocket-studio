@@ -37,7 +37,7 @@ class ProjectZipSender internal constructor(
             id, name, saveFirst = { id != rhythmVm.projectId || rhythmVm.flushNow() },
             failed = { if (toast) Toast.makeText(context, it, Toast.LENGTH_LONG).show() },
         ) { zip ->
-            if (WavExporter.share(context, listOf(zip.file), tr("Partager le projet (.zip)"))) saved = zip.file.name to zip.kept
+            if (WavExporter.share(context, listOf(zip.file), tr("Partager le morceau (.zip)"))) saved = zip.file.name to zip.kept
         }
     }
 }
@@ -46,7 +46,7 @@ class ProjectZipSender internal constructor(
 internal fun zipSavedLines(name: String, kept: Boolean): List<String> =
     // Nothing is said saved when the copy failed: the .zip is then only in the cache and in the share menu.
     if (kept) listOf(
-        tr("Projet sauvegardé : %s", name),
+        tr("Morceau sauvegardé : %s", name),
         tr("Une copie est dans Documents › BenStudio : tu la retrouves dans « Mes fichiers »."),
     ) else listOf(tr("Le .zip est prêt : %s. Mais la copie dans Documents n'a pas pu se faire : garde-le depuis le menu de partage.", name))
 

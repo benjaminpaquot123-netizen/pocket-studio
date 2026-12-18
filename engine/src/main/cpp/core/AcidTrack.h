@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <memory>
 
@@ -54,7 +55,7 @@ public:
     void render(float* mono, int numFrames);
 
     // Number of notes started since startup (tests, UI).
-    uint32_t notesPlayed() const { return notesPlayed_; }
+    uint32_t notesPlayed() const { return notesPlayed_.load(std::memory_order_relaxed); }  // REV-11: any thread
 
 private:
     struct PendingEvent {
@@ -88,7 +89,7 @@ private:
     int releaseCountdown_ = -1;
     bool sounding_ = false;
     int liveKey_ = -1;  // the key held live (liveNote), -1: none
-    uint32_t notesPlayed_ = 0;
+    std::atomic<uint32_t> notesPlayed_{0};  // written by the audio thread only
 };
 
 }  // namespace ps

@@ -17,11 +17,13 @@ import com.pocketstudio.app.rhythm.DrumKitInfo
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.AcidPattern
+import com.pocketstudio.model.routesPad
 import com.pocketstudio.model.AcidSound
 import com.pocketstudio.model.PackIndex
 import com.pocketstudio.model.WizardAcid
 import com.pocketstudio.model.automatedAcidKnobs
 import com.pocketstudio.model.PackManifest
+import com.pocketstudio.model.KickChoices
 import com.pocketstudio.model.PackSound
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
@@ -143,17 +145,21 @@ data class WizardUi(
     val acidSound: AcidSound? = null,
     /** The quick sound picked for the 303 ([WizardAcid.SOUNDS] label), if any. */
     val acidSoundName: String? = null,
+    /** The 303 knobs ([AcidSound.values] index) turned by hand on its step: the style's curves leave them to the finger. */
+    val acidTurned: Set<Int> = emptySet(),
     /** How busy a generated 303 line is (0..1), as on the Acide tab. */
     val acidDensity: Float = AcidPattern().density,
     /** « Motifs de basse »: the grid the bass plays ([com.pocketstudio.model.BassPatterns] id; null: the style's own line). */
     val bassGrid: String? = null,
     /** Audit ultra round 1, n° 33: the short version (under a minute) chosen at the start instead of the whole song. */
     val short: Boolean = false,
+    /** Lot UI-RESTES, CS-G1: the middle length (about 3 minutes) of a techno or bass music song. */
+    val medium: Boolean = false,
 ) {
     /** The chosen style, its bass on the chosen grid (the previews and the song hear it), short if chosen. */
     val style: StarterWizard.Style? get() = styleId?.let(StarterWizard::style)?.let {
         com.pocketstudio.model.BassPatterns.styled(it, com.pocketstudio.model.BassPatterns.byId(bassGrid))
-    }?.let { if (short) it.copy(short = true) else it }
+    }?.let { if (short) it.copy(short = true) else it }?.let { if (medium && !short) it.copy(medium = true) else it }
     /** Without a melody ([mood] null) the melodic parts' steps are left out; the mood is chosen before them, so [step] stays put. */
     val steps: List<StarterWizard.Step> get() = StarterWizard.steps(style, melody = mood != null)
     val lastStep: Int get() = steps.size - 1
@@ -214,24 +220,47 @@ private const val PACK_PREFIX = "pack:"
  * TR-909 for rave techno) when downloaded, then the style's own pack, then the built-in kit, then
  * the other packs that have that kind of sound.
  */
-fun soundCategories(role: Role, styleId: String?, installed: List<PackManifest>): List<SoundCategory> {
+fun soundCategories(role: Role, styleId: String?, installed: List<PackManifest>): List<SoundCategory> =
+    // Its body (lot gr-l1b): the shaker a style with [StarterWizard.Style.body] gets offers its kit voice too.
+    soundCategoriesOf(role, styleId?.let(StarterWizard::style)?.let(StarterWizard::withBody), installed)
+
+/** [soundCategories] for [style] as it plays (its body included). */
+internal fun soundCategoriesOf(role: Role, style: StarterWizard.Style?, installed: List<PackManifest>): List<SoundCategory> {
+    val styleId = style?.id
     val label = tr(SoundPacks.KIND_LABELS[role.packKind] ?: role.title)
     // The kit voice the style asks for this line (a shaker, a cowbell) is offered first.
-    val voice = styleId?.let(StarterWizard::style)?.lines?.firstOrNull { it.role == role }?.voice
-    val voices = (listOfNotNull(voice) + role.builtIn).distinct()
+    val voice = style?.lines?.firstOrNull { it.role == role }?.voice
+    // Lot KICK-3 (K3-1): the 808's pad (« Kick 2 » of a style with an 808) is never offered as a kick.
+    val voices = (listOfNotNull(voice) + role.builtIn).distinct().filter { role != Role.Kick || !KickChoices.kitVoiceIs808(styleId, it) }
     val kit = SoundCategory(KIT_CATEGORY, tr("Sons intégrés"), voices.map { SoundOption(SoundRef.Kit(it), DrumKitInfo.names[it]) })
+    // Lot KICK-3 (K3-1, K3-2): the library keeps every pack kick, but an 808 or a kick Benjamin refused for this
+    // style is never the one the style suggests: they come after the others, in their shelf and among the shelves.
+    fun aside(packId: String, sound: PackSound) =
+        role == Role.Kick && (KickChoices.is808(sound) || KickChoices.refused(styleId, packId, sound.file))
+    fun SoundCategory.aside() = options.all { val r = it.ref; r is SoundRef.Pack && aside(r.packId, r.sound) }
     val packs = installed.mapNotNull { m ->
-        val sounds = m.ofKind(role.packKind)
+        val sounds = m.ofKind(role.packKind).sortedBy { aside(m.id, it) }
         if (sounds.isEmpty()) null
         else SoundCategory(PACK_PREFIX + m.id, "$label · ${m.name}", sounds.map { SoundOption(SoundRef.Pack(m.id, it), "${it.name} · ${m.name}") })
     }
-    val machine = styleId?.let(StarterWizard::style)?.kit?.get(role)
+    // Lot KICK-3 (K3-3): the kick Benjamin chose for the style comes first: its studio kick (the kit), or that pack file.
+    val tuto = if (role == Role.Kick && style != null) KickChoices.TUTO[style.id] else null
+    val machine = style?.kit?.get(role)
+    // Format v2 (a): the very file the style names for this line ("pack:sound"), first, when its pack is downloaded.
+    val named = (tuto ?: style?.kitSounds?.get(role))?.let { com.pocketstudio.model.PackRefs.resolve(it, installed) }
+    if (named != null) {
+        // A named file of another kind (a loop named for the hat): its pack offers nothing for this line, the usual order then.
+        val pack = packs.firstOrNull { it.id == PACK_PREFIX + named.packId }
+        val chosen = pack?.options?.firstOrNull { (it.ref as SoundRef.Pack).sound == named.sound }
+        if (pack != null && chosen != null) return (listOf(pack.copy(options = listOf(chosen) + (pack.options - chosen))) + listOf(kit) + (packs - pack)).sortedBy { it.aside() }
+    }
     val first = packs.filter { it.id == PACK_PREFIX + machine }
     val own = packs.filter { it.id == PACK_PREFIX + styleId } - first.toSet()
     // A line that asks for its own kit voice (the afro house shaker, the congas) keeps it even with
     // the style's pack downloaded: the pack's hats would not be the sound the style announces.
-    if (voice != null) return listOf(kit) + first + own + (packs - own.toSet() - first.toSet())
-    return first + own + kit + (packs - own.toSet() - first.toSet())
+    val ordered = if (voice != null || tuto == KickChoices.STUDIO) listOf(kit) + first + own + (packs - own.toSet() - first.toSet())
+    else first + own + kit + (packs - own.toSet() - first.toSet())
+    return ordered.sortedBy { it.aside() }
 }
 
 /** Every category of a kind of sound for the library: the built-in kit's voices when the kit has that kind, then each pack. */
@@ -271,6 +300,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     private var previewJob: Job? = null
 
     private val player = PcmPlayer { _playing.value = null }
+    /** Tests (V26-15): what the phone's player is handed for a preview, in its place (true: it plays). */
+    internal var playForTest: ((Pcm, Boolean) -> Boolean)? = null
     /** Kit voices already rendered (internal: tests put a sound there as if heard before). */
     internal val kitCache = HashMap<Int, Pcm>()
     private val cancelled = HashMap<String, AtomicBoolean>()
@@ -513,7 +544,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             // A line tried with the beat (a drum line, the 303) goes round until stopped, to compare in time.
-            if (player.play(pcm, loop = loops(ref))) _playing.value = ref
+            if (playForTest?.invoke(pcm, loops(ref)) ?: player.play(pcm, loop = loops(ref))) _playing.value = ref
             else AppLog.add("Le téléphone a refusé de jouer l'extrait (${pcm.frames} images)")
         }
         previewJob = job
@@ -701,7 +732,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         kitCache[voice]?.let { return it }
         if (!NativeEngine.isAvailable) return null
         // A private engine costs tens of milliseconds to build: not on the main thread (never lost if cancelled).
-        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport() }!!
+        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) }!!
         val data = try {
             NativeEngine.captureInto(job) {
                 // The kit of the assistant's songs (kit v3, each voice at kit v2's level for its role): WizardMix places these sounds by those levels.
@@ -793,7 +824,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         if (!NativeEngine.isAvailable) return null
         val sync = demoSync ?: return null
         val demo = com.pocketstudio.model.Demos.ALL.getOrNull(index)?.third?.invoke() ?: return null
-        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport() }!!
+        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) }!!
         val data = try {
             NativeEngine.captureInto(job) {
                 sync(demo)
@@ -882,7 +913,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         val ticks = bars * 16 * com.pocketstudio.model.NoteClip.TICKS_PER_STEP
         val natives = ArrayList<com.pocketstudio.engine.NativeSample?>()
         // A private engine costs tens of milliseconds to build: not on the main thread (never lost if cancelled).
-        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport() }!!
+        val job = finishOrRelease(Dispatchers.Default, OfflineExport::close) { OfflineExport(preview = true) }!!
         val data = try {
             // Resampled to 48 kHz off the main thread, and always kept so that the finally below frees them.
             withContext(Dispatchers.Default + NonCancellable) {
@@ -951,6 +982,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
                         NativeEngine.setInsertParam(ch, slot, k, v)
                     }
                     strip.sends.forEachIndexed { bus, v -> NativeEngine.setSend(ch, bus, v) }
+                    // REV-107: played through that strip, as the song routes it (else its effects are set but never heard).
+                    NativeEngine.setPadStrip(line.role.lane, strip.routesPad())
                 }
                 // The 303 heard with the beat sounds as in the song: through the style's effects on
                 // the acid line, the drums and the master (Acidcore's saturation and OTT).
@@ -1024,7 +1057,12 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     /** n° 33: the song's length, chosen at the start (« Court » under a minute, « Complet » the whole song). */
     fun setShort(short: Boolean) {
-        _wizard.update { it.copy(short = short) }
+        _wizard.update { it.copy(short = short, medium = false) }
+    }
+
+    /** CS-G1: « Moyen », about 3 minutes, in the families whose whole song lasts 5 to 6. */
+    fun setMedium() {
+        _wizard.update { it.copy(short = false, medium = true) }
     }
 
     /** null: the beat only, no melodic tracks. */
@@ -1071,14 +1109,15 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseAcidSound(label: String) {
         _wizard.update { w ->
             val sound = WizardAcid.sound(label, w.acidPattern?.sound ?: AcidSound()) ?: return@update w
-            w.copy(acidSound = sound, acidSoundName = label)
+            // A preset sets every knob again: the style's curves come back with it (review of L35).
+            w.copy(acidSound = sound, acidSoundName = label, acidTurned = emptySet())
         }
         refreshAcidDemo()
     }
 
     /** Turns one of the 303's knobs (index as in [AcidSound.values]: 0 cutoff, 1 resonance). */
     fun setAcidKnob(index: Int, value: Float) {
-        _wizard.update { w -> w.acidPattern?.let { w.copy(acidSound = it.sound.with(index, value)) } ?: w }
+        _wizard.update { w -> w.acidPattern?.let { w.copy(acidSound = it.sound.with(index, value), acidTurned = w.acidTurned + index) } ?: w }
         refreshAcidDemo()
     }
 
@@ -1174,7 +1213,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         val first = soundCategories(role, styleId, installed).first()
         // The built-in kit: the voice the style asks for (a shaker, a cowbell), else the one already
         // on that pad when it can play the line.
-        val wanted = styleId?.let(StarterWizard::style)?.lines?.firstOrNull { it.role == role }?.voice ?: role.lane
+        val wanted = styleId?.let(StarterWizard::style)?.let(StarterWizard::withBody)?.lines?.firstOrNull { it.role == role }?.voice ?: role.lane
         val option = if (first.id == KIT_CATEGORY) first.options.firstOrNull { (it.ref as SoundRef.Kit).voice == wanted } ?: first.options.first()
         else first.options.first()
         return WizardRow(enabled = true, category = first.id, sound = option)
@@ -1269,9 +1308,9 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The assistant on [style] with its advised choices: what "Choisir ce style" sets and the one-touch song uses. */
     private fun withStyle(w: WizardUi, style: StarterWizard.Style, installed: List<PackManifest>): WizardUi = w.copy(
-        styleId = style.id, step = 1, rows = style.lines.associate { it.role to defaultRow(it.role, style.id, installed).copy(enabled = !it.off) },
+        styleId = style.id, step = 1, rows = StarterWizard.withBody(style).lines.associate { it.role to defaultRow(it.role, style.id, installed).copy(enabled = !it.off) },
         mood = style.melody.mood,
-        acidNotes = null, acidSound = null, acidSoundName = null, acidDensity = AcidPattern().density,
+        acidNotes = null, acidSound = null, acidSoundName = null, acidTurned = emptySet(), acidDensity = AcidPattern().density,
         // The recipe's parts on (the riddim's bass alone, no bass under the gabber's kick, the
         // acid styles' 303 alone); the others can be ticked on their step.
         parts = StarterWizard.Part.entries.associateWith { PartRow(it in StarterWizard.defaultParts(style), StarterWizard.soundsFor(it, style, installed).first()) },
@@ -1312,7 +1351,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         val style = w.style ?: return null
         val sounds = HashMap<Role, PadSample?>()
         val files = HashMap<String, Pcm>()
-        for (line in style.lines) {
+        // With its body (lot gr-l1b): the shaker it adds is a line like the others.
+        for (line in StarterWizard.withBody(style).lines) {
             val row = w.rows[line.role] ?: continue
             var option = row.sound ?: continue
             if (!row.enabled) continue
@@ -1366,7 +1406,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         }
         AppLog.add("Assistant : morceau ${style.name}, ${sounds.size} lignes, ${parts.size} pistes mélodiques")
         // Its live pads are prepared once it is open and its sounds loaded (RhythmViewModel.fillLivePads).
-        val project = StarterWizard.build(style, sounds, w.mood, parts, acid = w.acidPlays, chosenAcid = w.acidPattern).copy(livePadsPending = true)
+        val extras = bodyExtras(style, sounds, files)
+        val project = StarterWizard.build(songStyle(w, style), sounds, w.mood, parts, acid = w.acidPlays, chosenAcid = w.acidPattern, extras = extras).copy(livePadsPending = true)
         // The song's 303 cutoff follows a curve (acid styles): the guide says how to take it over.
         val guide = songGuide(
             style.name, w.plan, inKey = w.mood != null, song = songSummary(style, w.plan), acid = w.acidPlays,
@@ -1374,6 +1415,51 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
             sweeps = StarterWizard.hasSweeps(project),
         )
         return Song(project, files, guide)
+    }
+
+    /**
+     * What a format v2 style plays besides its lines, read from the phone (lot gr-l1b): each layer's
+     * sound ([StarterWizard.layerLanes]), the loop, the vocal chop and the transition's hit, their
+     * audio added to [files]. What is not downloaded or cannot be read is left out: the song plays without it.
+     */
+    private suspend fun bodyExtras(style: StarterWizard.Style, sounds: Map<Role, PadSample?>, files: HashMap<String, Pcm>): StarterWizard.Extras {
+        val installed = _packs.value.installed
+        suspend fun read(source: com.pocketstudio.model.PackRefs.Source?): Pcm? = when (source) {
+            is com.pocketstudio.model.PackRefs.Source.Kit -> kitVoice(source.voice)
+            is com.pocketstudio.model.PackRefs.Source.Pack -> load(SoundRef.Pack(source.packId, source.sound))
+            null -> null
+        }
+        fun keep(pcm: Pcm, name: String): PadSample {
+            val file = "${UUID.randomUUID().toString().take(12)}.wav"
+            files[file] = pcm
+            return PadSample(file, name.take(40))
+        }
+        val layers = HashMap<Int, PadSample>()
+        for ((role, spec, lane) in StarterWizard.layerLanes(style)) {
+            if (role !in sounds) continue
+            val pcm = read(com.pocketstudio.model.PackRefs.layer(spec, role, installed)) ?: continue
+            layers[lane] = keep(pcm, "${role.title} +")
+        }
+        val loop = style.loop?.let { spec ->
+            val found = com.pocketstudio.model.PackRefs.resolve("${spec.pack}:${spec.sound}", installed) ?: return@let null
+            val pcm = load(SoundRef.Pack(found.packId, found.sound)) ?: return@let null
+            val file = "${UUID.randomUUID().toString().take(12)}.wav"
+            files[file] = pcm
+            val bpm = installed.firstOrNull { it.id == found.packId }?.bpm ?: 0.0
+            StarterWizard.LoopSound(file, found.sound.name.take(40), pcm.data.size.toDouble() / pcm.channels / pcm.sampleRate, bpm)
+        }
+        val vocal = style.vocalSample?.let { ref ->
+            val found = com.pocketstudio.model.PackRefs.resolve(ref, installed) ?: return@let null
+            val chop = StarterWizard.PartSound(found.sound.name.take(40), sampled = com.pocketstudio.model.SampledPatch(file = StarterWizard.PACK_FILE + found.packId + "/" + found.sound.file))
+            val (pcm, root) = packPartSound(chop) ?: return@let null
+            val file = "${UUID.randomUUID().toString().take(12)}.wav"
+            files[file] = pcm
+            chop.copy(sampled = chop.sampled!!.copy(file = file, name = chop.name, root = root ?: 60f))
+        }
+        val transition = if (!style.body && style.mix == null) null else StarterWizard.transitionLane(style)?.let {
+            read(com.pocketstudio.model.PackRefs.impact(installed)) ?: partySound("impact")
+        }?.let { keep(it, "Impact") }
+        return StarterWizard.Extras(layers, loop, vocal, transition)
     }
 
     override fun onCleared() {
@@ -1454,3 +1540,11 @@ internal fun restartsOnEdit(playing: SoundRef?, preparing: SoundRef?): Boolean =
 
 /** « 3 packs installés », singular for one. */
 internal fun packsInstalled(n: Int): String = trCount(n, "1 pack installé", "%d packs installés")
+
+/** The style the song is built from, as the assistant left it (REV-106). */
+internal fun songStyle(w: WizardUi, style: StarterWizard.Style): StarterWizard.Style {
+    val acid = style.melody.acid ?: return style
+    if (w.acidTurned.isEmpty()) return style
+    // A knob turned on the 303 step stays where the finger left it: its curve along the song goes.
+    return style.copy(melody = style.melody.copy(acid = acid.copy(moves = acid.moves.filter { it.param !in w.acidTurned })))
+}

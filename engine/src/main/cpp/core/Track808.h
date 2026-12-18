@@ -125,6 +125,9 @@ private:
         settings_.tune = 0.0f;
         const float pitch = static_cast<float>(note) + bend_;
         const int glideFrames = legato ? static_cast<int>(settings_.glide * static_cast<float>(sampleRate_)) : 0;
+        // A track never puts its voice to sleep (the kit does, after 3 s): a held key slides
+        // however long it has held.
+        if (legato) voice_.age = 0;
         voice_.hit(sampleRate_, settings_, std::max(velocity, 0.05f), pitch, glideFrames);
         gate_ = 1.0f;
         releasing_ = false;

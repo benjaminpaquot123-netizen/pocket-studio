@@ -83,3 +83,92 @@ fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> U
 fun PadPickHost(state: StemBoardState, actions: StemBoardActions) {
     state.pick?.let { pick -> PadPickDialog(pick.names, actions::pickPad, actions::dismissPick) }
 }
+
+/**
+ * Lot F51: what the cut screen keeps between two visits, per board (the board lives as long as the remix, not the
+ * screen): SONS-09, the mode and the stem shown last on each song; SONS-08, the pieces already sent to the pads.
+ * Main thread only. The empty board ([NoStemBoardActions], previews) keeps nothing.
+ */
+internal object CutVisits {
+    private class Seen {
+        val places = HashMap<String, Pair<com.pocketstudio.model.AutoCut, Int>>()
+        val onPads = HashSet<StemSelection>()
+        /** What the last send added (a pad picker cancelled undoes only these, never an earlier real send). */
+        var added: Set<StemSelection> = emptySet()
+        /** Remix audit 1215, P7: whether the board and the cut were open on the Remix page. */
+        var boardOpen = false
+        var cutOpen = false
+        /** P7: the board's view (its zoom, the stretch chosen) on one song, kept while the board is open. */
+        var view: Pair<String, StemBoardView>? = null
+    }
+
+    private val seen = java.util.WeakHashMap<StemBoardActions, Seen>()
+
+    /** Remix audit 1215, P7: the board itself, whatever wraps it ([beforePlay] wraps it again on every mode switch). */
+    private tailrec fun base(actions: StemBoardActions): StemBoardActions = if (actions is PlayFirst) base(actions.base) else actions
+
+    private fun of(actions: StemBoardActions): Seen? = base(actions).let { board -> if (board === NoStemBoardActions) null else seen.getOrPut(board) { Seen() } }
+
+    /** Whether the board was open on the Remix page last (false the first time). */
+    fun boardOpen(actions: StemBoardActions): Boolean = of(actions)?.boardOpen == true
+
+    /** Whether the cut was open on the Remix page last (false the first time). */
+    fun cutOpen(actions: StemBoardActions): Boolean = of(actions)?.cutOpen == true
+
+    fun keepOpen(actions: StemBoardActions, board: Boolean, cut: Boolean) {
+        of(actions)?.let { it.boardOpen = board; it.cutOpen = cut }
+    }
+
+    /** The board's view on song [setId]: the one kept since the board opened, else [made], kept from now on. */
+    fun boardView(actions: StemBoardActions, setId: String, made: StemBoardView): StemBoardView {
+        val seen = of(actions) ?: return made
+        seen.view?.let { (id, kept) -> if (id == setId && kept.frames == made.frames) return kept }
+        seen.view = setId to made
+        return made
+    }
+
+    /** The board closed: it opens next time on the whole song, nothing chosen. */
+    fun dropBoardView(actions: StemBoardActions) {
+        of(actions)?.view = null
+    }
+
+    /** The mode and the stem shown last on song [setId], null the first time. */
+    fun last(actions: StemBoardActions, setId: String): Pair<com.pocketstudio.model.AutoCut, Int>? = of(actions)?.places?.get(setId)
+
+    fun keep(actions: StemBoardActions, setId: String, mode: com.pocketstudio.model.AutoCut, stem: Int) {
+        of(actions)?.places?.put(setId, mode to stem)
+    }
+
+    /** The same piece (song, stem, start and end) whatever its fades. */
+    private fun same(s: StemSelection) = StemSelection(s.setId, s.stem, s.startFrame, s.endFrame)
+
+    /** Whether one of [sels] was sent to the pads already. */
+    fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
+
+    fun sentToPads(actions: StemBoardActions, sels: List<StemSelection>) {
+        of(actions)?.let { seen -> seen.added = sels.map(::same).filterTo(HashSet()) { it !in seen.onPads }; seen.onPads.addAll(seen.added) }
+    }
+
+    /** The pad asked for and none touched: [sels] went nowhere. */
+    fun notSent(actions: StemBoardActions, sels: List<StemSelection>) {
+        of(actions)?.let { seen -> seen.onPads.removeAll(sels.map(::same).filterTo(HashSet()) { it in seen.added }); seen.added = emptySet() }
+    }
+}
+
+/** Lot F51, SONS-08: « Sur les pads » again for a piece already on a pad: asked before making a copy. */
+@Composable
+fun PadsAgainDialog(several: Boolean, onSend: () -> Unit, onDismiss: () -> Unit) {
+    ScaledAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(tr("Déjà sur un pad")) },
+        text = {
+            Text(
+                if (several) tr("Certains de ces bouts sont déjà sur un pad : les envoyer encore en fait des copies sur d'autres pads.")
+                else tr("Ce bout est déjà sur un pad : l'envoyer encore en fait une copie sur un autre pad."),
+            )
+        },
+        confirmButton = { TextButton(onClick = onSend, modifier = Modifier.testTag("cut_pads_again_yes")) { Text(tr("Envoyer encore")) } },
+        dismissButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("cut_pads_again_no")) { Text(tr("Annuler")) } },
+        modifier = Modifier.testTag("cut_pads_again"),
+    )
+}

@@ -250,6 +250,45 @@ void overdriveGains(float drive, float& pre, float& post) {
     post = 1.0f / static_cast<float>(SoftClipShape{}.f(0.33 + squashed * (pre - 0.33)));
 }
 
+// The compensation's sine (one period, 64 points at -15 dBFS RMS), computed once at load: the
+// audio thread only runs the curve on it (REVIEW m1).
+constexpr int kCompPoints = 64;
+const std::array<float, kCompPoints> kCompSine = [] {
+    std::array<float, kCompPoints> t{};
+    constexpr float kAmp = 0.25f;
+    for (int k = 0; k < kCompPoints; ++k) t[static_cast<size_t>(k)] = kAmp * std::sin(2.0f * static_cast<float>(kPi) * (static_cast<float>(k) + 0.5f) / kCompPoints);
+    return t;
+}();
+
+// The overdrive's gain at [drive] on that sine, divided out. A light drive is linear there:
+// quieter sounds keep their level too.
+float compensation(float drive) {
+    float in = 0.0f, out = 0.0f, pre = 1.0f, post = 1.0f;
+    overdriveGains(drive, pre, post);
+    const SoftClipShape curve;
+    for (float x : kCompSine) {
+        const float y = static_cast<float>(curve.f(static_cast<double>(x) * pre)) * post;
+        in += x * x;
+        out += y * y;
+    }
+    return out > 1e-12f ? std::sqrt(in / out) : 1.0f;
+}
+
+// compensation() over the drive's range, computed once at load: the glide reads it every frame
+// (a function of the drive alone, so any block size gives the same sound).
+constexpr int kCompSteps = 1024;
+const std::array<float, kCompSteps + 1> kCompTable = [] {
+    std::array<float, kCompSteps + 1> t{};
+    for (int k = 0; k <= kCompSteps; ++k) t[static_cast<size_t>(k)] = compensation(static_cast<float>(k) / kCompSteps);
+    return t;
+}();
+float compensationAt(float drive) {
+    const float x = std::clamp(drive, 0.0f, 1.0f) * kCompSteps;
+    const int k = std::min(static_cast<int>(x), kCompSteps - 1);
+    const float f = x - static_cast<float>(k);
+    return kCompTable[static_cast<size_t>(k)] + f * (kCompTable[static_cast<size_t>(k + 1)] - kCompTable[static_cast<size_t>(k)]);
+}
+
 }  // namespace
 
 void Saturator::setDrive(float drive) {
@@ -264,45 +303,33 @@ void Saturator::update() {
     toneCoef_ = p_[1] >= kOpenTone ? 1.0f : onePoleCoef(rate_, expMap(p_[1], 1500.0f, 18000.0f));
     mix_ = p_[2];
     level_ = p_[3] / 0.7f;
-    // Compensation: the overdrive's gain (at the drive it glides to) on a sine at -15 dBFS RMS (a sound at a usual level; the
-    // overdrive is memoryless, one period tells it) divided out. A light drive is linear there:
-    // quieter sounds keep their level too.
-    wetGain_ = 1.0f;
-    if (p_[4] >= 0.5f) {
-        constexpr int kPoints = 64;
-        constexpr float kAmp = 0.25f;
-        float in = 0.0f, out = 0.0f, pre = 1.0f, post = 1.0f;
-        overdriveGains(driveTarget_, pre, post);
-        const SoftClipShape curve;
-        for (int k = 0; k < kPoints; ++k) {
-            const float x = kAmp * std::sin(2.0f * static_cast<float>(kPi) * (static_cast<float>(k) + 0.5f) / kPoints);
-            const float y = static_cast<float>(curve.f(static_cast<double>(x) * pre)) * post;
-            in += x * x;
-            out += y * y;
-        }
-        if (out > 1e-12f) wetGain_ = std::sqrt(in / out);
-    }
+    // Compensation at rest: the drive it glides to. While the drive glides, process() follows it
+    // (REVIEW m2: it used to jump to its end at once, a dip then a 10 ms rise).
+    wetGain_ = p_[4] >= 0.5f ? compensation(driveTarget_) : 1.0f;
 }
 
 void Saturator::process(float* l, float* r, int n) {
     const SoftClipShape curve;
     const bool open = toneCoef_ >= 1.0f;
+    const bool compensate = p_[4] >= 0.5f;
     constexpr int kChunk = DriveShaperPair::kMaxBlock;
-    float gain[kChunk], post[kChunk], wetL[kChunk], wetR[kChunk], dryL[kChunk], dryR[kChunk];
+    float gain[kChunk], post[kChunk], comp[kChunk], wetL[kChunk], wetR[kChunk], dryL[kChunk], dryR[kChunk];
     for (int from = 0; from < n; from += kChunk) {
         const int m = std::min(kChunk, n - from);
         // The drive's glide, frame by frame as before; then both channels' curves in one go.
+        // While it glides, the compensation follows it frame by frame. At rest: wetGain_.
         for (int i = 0; i < m; ++i) {
             if (drive_ != driveTarget_) setDrive(std::fabs(driveTarget_ - drive_) < 1e-5f ? driveTarget_ : drive_ + (driveTarget_ - drive_) * glide_);
             gain[i] = pre_;
             post[i] = post_;
+            comp[i] = compensate && drive_ != driveTarget_ ? compensationAt(drive_) : wetGain_;
         }
         float* bl = l + from;
         float* br = r + from;
         sh_.process(bl, br, wetL, wetR, dryL, dryR, m, gain, nullptr, curve);
         for (int i = 0; i < m; ++i) {
             // (post x wetGain first: the rounding the frame-by-frame loop had, bit for bit.)
-            const float pw = post[i] * wetGain_, wl = wetL[i] * pw, wr = wetR[i] * pw;
+            const float pw = post[i] * comp[i], wl = wetL[i] * pw, wr = wetR[i] * pw;
             if (open) {
                 lpL_ = wl;
                 lpR_ = wr;
@@ -1038,7 +1065,7 @@ void Vinyl::reset() {
     write_ = 0;
     wow_ = flutter_ = 0.0;
     wowNow_ = p_[0];
-    lp1L_ = lp2L_ = lp1R_ = lp2R_ = click_ = 0.0f;
+    lp1L_ = lp2L_ = lp1R_ = lp2R_ = click_ = pop_ = 0.0f;
 }
 
 float Vinyl::noise() {
@@ -1052,8 +1079,13 @@ void Vinyl::process(float* l, float* r, int n) {
     const float crackle = p_[1], age = p_[2], mix = p_[3];
     const float wowGlide = onePoleCoef(rate_, 3.0f);  // ~50 ms
     const float tone = onePoleCoef(rate_, expMap(1.0f - age, 2500.0f, 18000.0f));
-    const float clicks = crackle * crackle * 0.0012f * 48000.0f / rate_;  // chance per frame, same count per second at any rate
-    const float clickDecay = std::exp(-1.0f / (0.0007f * rate_));          // a click dies in about a millisecond
+    // A few pops a second (three at the styles' 0.4, nineteen all the way up), at the same count per
+    // second at any rate. They sit under the music (peaks under -34 dBFS at 0.4, docs/audits/ultra/
+    // rapports/craq.md): at -20 dBFS and nine a second the mix bus and the live gain pushed them over
+    // the chords (« ça craque à fond », lo-fi and boom bap).
+    const float clicks = crackle * crackle * 0.0004f * 48000.0f / rate_;
+    const float clickDecay = std::exp(-1.0f / (0.0007f * rate_));  // a click dies in about a millisecond
+    const float popCoef = onePoleCoef(rate_, 2500.0f);             // rounded: no edge above ~2.5 kHz
     for (int i = 0; i < n; ++i) {
         bufL_[write_] = l[i];
         bufR_[write_] = r[i];
@@ -1080,11 +1112,15 @@ void Vinyl::process(float* l, float* r, int n) {
         wl = lp2L_ + narrow * (mid - lp2L_);
         wr = lp2R_ + narrow * (mid - lp2R_);
         // Crackles: rare short clicks that die in a millisecond; a soft hiss under them.
-        if (0.5f + 0.5f * noise() < clicks) click_ = 0.25f * crackle * noise();
+        if (0.5f + 0.5f * noise() < clicks) {
+            const float size = 0.5f + 0.5f * noise();                     // mostly small, a few bigger
+            click_ = 0.045f * crackle * (0.3f + 0.7f * size * size) * (noise() < 0.0f ? -1.0f : 1.0f);
+        }
         click_ *= clickDecay;
+        pop_ += (click_ - pop_) * popCoef;
         const float hiss = 0.004f * age * noise();
-        wl += click_ + hiss;
-        wr += click_ + hiss;
+        wl += pop_ + hiss;
+        wr += pop_ + hiss;
         l[i] += mix * (wl - l[i]);
         r[i] += mix * (wr - r[i]);
     }
@@ -1125,6 +1161,24 @@ constexpr const char* kChopPatterns[Chopper::kPatterns] = {"x.x.", "xx.x", "x..x
 
 void Chopper::setParam(int p, float v) { setClamped(p_, p, v); }
 
+namespace {
+// The chopper's step at `pos` frames into a beat of `beat` frames, in `split` steps: with the
+// song's swing, the second sixteenth of each pair starts swing x a sixteenth late (the sequencer's
+// grid); in 32nds, each (swung) sixteenth splits in two halves.
+int chopStep(int64_t pos, int64_t beat, double swing, int split) {
+    if (swing <= 0.0) return static_cast<int>(pos * split / beat);
+    const double sixteenth = static_cast<double>(beat) / 4.0;
+    const double first = sixteenth * (1.0 + swing);
+    const double p = static_cast<double>(pos);
+    const int pair = std::min(1, static_cast<int>(p / (2.0 * sixteenth)));
+    const double inPair = p - pair * 2.0 * sixteenth;
+    const bool second = inPair >= first;
+    const double frac = second ? (inPair - first) / (sixteenth * (1.0 - swing)) : inPair / first;
+    const int six = pair * 2 + (second ? 1 : 0);
+    return split == 8 ? six * 2 + (frac >= 0.5 ? 1 : 0) : six;
+}
+}  // namespace
+
 void Chopper::process(float* l, float* r, int n) {
     const char* pattern = kChopPatterns[std::min(kPatterns - 1, static_cast<int>(p_[0] * kPatterns))];
     const float depth = p_[1];
@@ -1134,7 +1188,7 @@ void Chopper::process(float* l, float* r, int n) {
         if (i == pending_) {
             sinceBeat_ = 0;  // the song's beat: the pattern starts again here
         }
-        const int step = static_cast<int>((sinceBeat_ % beatFrames_) * split / beatFrames_);
+        const int step = chopStep(sinceBeat_ % beatFrames_, beatFrames_, swing_, split);
         const bool on = pattern[step % 4] == 'x';
         const float target = on ? 1.0f : 1.0f - depth;
         gain_ += (target - gain_) * smooth;

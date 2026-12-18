@@ -6,6 +6,7 @@ import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.partView
+import com.pocketstudio.model.track
 
 /**
  * The files of a « Piste par piste » export: (label, mixer channel) of each strip that sounds in
@@ -33,21 +34,41 @@ internal fun stripSounds(p: Project, song: Boolean): List<Pair<Pair<String, Int>
     val views = if (inSong) p.song.map { p.partView(it) } else listOf(p)
     // Phase 37: a frozen track is silent in the song (its sound is its audio track's file).
     val frozen = if (inSong) com.pocketstudio.model.Freeze.frozenIds(p) else emptySet()
-    fun slug(name: String) = name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(16)
-    return listOf(
+    val fixed = listOf(
         "batterie" to 0 to views.any { v -> v.drums.lanes.any { lane -> lane.hits.keys.any { it < v.drums.steps } } },
         "acide" to 1 to views.any { v -> v.acid.steps.take(v.acid.length).any { it.gate } },
-        "synthe" to 2 to (0 !in frozen && views.any { v -> v.synthNotes.notes.isNotEmpty() }),
         "remix" to 3 to (p.remix.setId != null),
-    ) + p.tracks.map { t ->
-        // One file per added instrument track, named after it.
-        "piste${t.id + 1}-${slug(t.name)}" to InstrumentTrack.mixerChannel(t.id) to
+    )
+    // Tour 12 (S-g19, P-g16): each track's file is named after the track as shown, accents kept (« mélodie »,
+    // « basse-808 »), never « piste3-m-lodie »; two tracks of one name get « -2 », never one file over the other.
+    val taken = (fixed.map { it.first.first } + RESERVED_STEM_LABELS).toMutableSet()
+    fun named(name: String, fallback: String): String {
+        val base = trackFileWord(name).ifEmpty { fallback }
+        val label = generateSequence(1) { it + 1 }.map { n -> if (n == 1) base else "$base-$n" }.first { it !in taken }
+        taken += label
+        return label
+    }
+    val first = p.track(0).name
+    val synth = (if (first == FIRST_TRACK_DEFAULT) "synthe".also { taken += it } else named(first, "synthe")) to 2 to
+        (0 !in frozen && views.any { v -> v.synthNotes.notes.isNotEmpty() })
+    return fixed.take(2) + synth + fixed.drop(2) + p.tracks.map { t ->
+        named(t.name, "piste${t.id + 1}") to InstrumentTrack.mixerChannel(t.id) to
             (t.id !in frozen && views.any { v -> v.tracks.firstOrNull { it.id == t.id }?.notes?.notes?.isNotEmpty() == true })
     } + p.audioTracks.map { t ->
-        "audio${t.id + 1}-${slug(t.name)}" to AudioTrack.mixerChannel(t.id) to
+        named(t.name, "audio${t.id + 1}") to AudioTrack.mixerChannel(t.id) to
             (t.clip != null && (!song || p.song.isEmpty() || p.song.any { it.plays(SongPart.audio(t.id)) }))
     }
 }
+
+/** The first track's name in a new project: its file keeps the app's word « synthe » (said in the app's language). */
+private const val FIRST_TRACK_DEFAULT = "Synthé"
+
+/** The labels of the files that are no track's (the returns, the Live page's sounds, the remix's stems). */
+private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL) + REMIX_STEM_LABELS.values
+
+/** A track's name as a file word: as shown, lower case, letters (accented too) and digits, joined by « - ». */
+internal fun trackFileWord(name: String): String =
+    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').take(24).trimEnd('-')
 
 /**
  * Audit ultra round 3 (n° 12): a remix stem's render in [stemExports], as a channel of its own:

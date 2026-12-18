@@ -245,6 +245,8 @@ data class RemixCell(
     val bpm: Double = 0.0,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val stem: Int = WHOLE,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val from: Double = 0.0,
+    /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
 ) {
     /** Steps the passage loops over in a project of [stepsPerBar] steps a bar. */
     fun loopSteps(stepsPerBar: Int): Int = bars * stepsPerBar.coerceAtLeast(1)
@@ -258,6 +260,7 @@ data class RemixCell(
             bpm = bpm.takeIf { it.isFinite() && it in AutoTempo.MIN_BPM..AutoTempo.MAX_BPM } ?: 0.0,
             stem = stem.coerceIn(WHOLE, Remix.STEMS - 1),
             from = from.takeIf { it.isFinite() }?.coerceIn(0.0, Remix.MAX_SECONDS) ?: 0.0,
+            color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
         )
     }
 

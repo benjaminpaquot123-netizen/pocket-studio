@@ -1,0 +1,53 @@
+Écran 95 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 110,42
+bouton « 专业 » @ 248,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ■ « 这个段落 » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+icône (flèches en boucle) « A 小节 6/8 » [désactivé] @ 218,114
+bouton « ? » @ 543,114
+onglet « 鼓 16 个打击垫 » @ 91,186
+onglet « 人声 麦克风 » @ 236,186
+onglet « Remix 分离 » @ 359,186
+bouton « 贝斯 Plaits » ⋮ @ 494,186
+image → @ 577,187
+texte « 段落：A » @ 58,249
+curseur [coupé, état « 30 », à 30 %, poignée @ 195,281] @ 294,281
+dessin @ 294,343
+texte « 截止 » @ 280,343
+texte « 55 » @ 523,343
+curseur [état « 55 », à 55 %, poignée @ 319,395] @ 294,395
+dessin @ 294,467
+texte « Morph » @ 280,467
+texte « 20 » @ 532,467
+curseur [état « 20 », à 20 %, poignée @ 146,530] @ 294,530
+dessin @ 294,593
+texte « 衰减 » @ 280,593
+texte « 35 » @ 532,593
+curseur [coupé, état « 35 », à 35 %, poignée @ 220,645] @ 294,645
+texte « 贝斯 第 5/16 章 · 已完成 · 专业 » @ 222,703
+icône (liste) « 章节 » @ 459,703
+icône ⌄ @ 531,703
+image (coupe) @ 57,821
+texte « 太棒了，本章完成！ » @ 184,793
+texte « 听听你现在的歌曲，然后进入下一章：“短促和弦（和弦）”。 » @ 319,836
+icône ← @ 57,978
+bouton ■ «  停止 » @ 176,978
+bouton ▶ «  听示例 » @ 334,978
+bouton « 下一章  » → @ 481,978
+icône ↶ « 撤销 » @ 72,1062
+icône ↷ « 重做 » [désactivé] @ 180,1062
+bouton ■ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône (trois points reliés) « 分享 » @ 516,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » [sélectionné] @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

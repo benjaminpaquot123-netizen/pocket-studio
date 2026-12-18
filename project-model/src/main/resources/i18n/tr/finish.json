@@ -1,5 +1,4 @@
 {
-  "Nom du morceau (et du projet)": "Şarkının (ve projenin) adı",
   "Prêt à partager ?": "Paylaşmaya hazır mısın?",
   "une partie en boucle": "döngüdeki bir bölüm",
   "1 partie": "1 bölüm",
@@ -32,6 +31,5 @@
   "masquer": "gizle",
   "%s LUFS · crête %s dBTP": "%s LUFS · tepe %s dBTP",
   "Tout réentendre": "Hepsini yeniden duy",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Kanallarım'da susturulmuş, bu yüzden dosyada yok: %s.",
-  "« Partager » renomme aussi le projet « %s ».": "“Paylaş”, “%s” projesinin adını da değiştirir."
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Kanallarım'da susturulmuş, bu yüzden dosyada yok: %s."
 }

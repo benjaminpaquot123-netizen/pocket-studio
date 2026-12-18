@@ -20,6 +20,9 @@ object DefaultNames {
      */
     const val ACID = "Acid 303"
 
+    /** The audio track a take's live pads become (lot RESTES-PADLIVE, LP-10): shown in the interface's language. */
+    const val PADS_LIVE = "Pads live"
+
     /** App names renamed since: the old French one → the one shown now. */
     private val RENAMED = mapOf("Basse acide" to ACID)
 
@@ -30,7 +33,7 @@ object DefaultNames {
                 "Nouveau projet", "Mon premier rythme", "Mon projet", "Mon morceau", "Mon son",
                 "Synthé", "Basse", "Nappe", "Lead", "Batterie", ACID, "Remix", "Piste", "Sample",
                 "Son importé", "Morceau 1 mesure", "Voix", SimpleMelody.NAME, StarterWizard.RISER_TRACK, StarterWizard.OLD_RISER_TRACK, StarterWizard.SUB_TRACK, StarterWizard.SUB_DROP_TRACK,
-                StarterWizard.COUNTER_TRACK,
+                StarterWizard.COUNTER_TRACK, PADS_LIVE,
             ) + TrackKind.entries.map { it.trackName } + StarterWizard.CHORD_TRACK_NAMES + Demos.ALL.map { it.first } + StarterWizard.STYLES.map { it.name } +
                 // The ready-to-play live pads and the party sounds put on a pad (Benjamin's list n° 12).
                 LiveStarter.PADS.map { it.name } + PartySounds.ALL.map { it.name } +
@@ -85,6 +88,16 @@ object DefaultNames {
     /** The pad's sound cut from the [stem] part (one of "Batterie", "Basse", "Autres", "Voix") of the separated song [song]. */
     fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".take(40)
 
+    /**
+     * REV-98: the name an older version gave a pad cut from the stem of [song] (« Batterie Da Funk »,
+     * no dot) as [stemPad] writes it today; null for any other name (« Batterie live » stays).
+     */
+    fun oldStemPad(name: String, song: String): String? {
+        if (song.isBlank() || name.contains(JOIN)) return null
+        val stem = STEMS.firstOrNull { name == "$it $song".take(40) } ?: return null
+        return stemPad(stem, song)
+    }
+
     /** The sound of pad [pad] (0..15) loaded from the drum kit [kit] (its preset name, as `tr` knows it). */
     fun kitPad(kit: String, pad: Int): String = "${kit.take(18)}$JOIN${KIT_PADS[pad]}"
 
@@ -113,11 +126,11 @@ object DefaultNames {
 
     private val trailingNumber = Regex("""^(.+) (\d+)$""")
 
-    /** [name] in the interface's language when the app gave it, else as it is. */
+    /** [name] in the interface's language when the app gave it, else as it is; the same in both modes (DIALOG-24). */
     fun shown(name: String): String {
-        if (name in EXACT) return tr(name)
-        RENAMED[name]?.let { return tr(it) }
-        fromTranslation[name]?.let { return tr(it) }
+        if (name in EXACT) return I18n.named(name)
+        RENAMED[name]?.let { return I18n.named(it) }
+        fromTranslation[name]?.let { return I18n.named(it) }
         numbered.forEach { (re, fr) -> re.matchEntire(name)?.groupValues?.get(1)?.toIntOrNull()?.let { return tr(fr, it) } }
         timed.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, it.groupValues[1]) } }
         copies.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, shown(it.groupValues[1])) } }
@@ -149,12 +162,26 @@ object DefaultNames {
     }
 
     /**
+     * A pad's sound [name] as the pad itself shows it (Tour 9, F132, seat t9-39: « Drum & bass · Caisse » next to
+     * « Claquement de mains »): one of a kit's own sounds (« <kit> · Caisse », [kitPad]) drops the kit's name, as the
+     * kit's other pads say theirs, the « Kit : … » chip saying the kit; any other name is [shownSample].
+     */
+    fun shownOnPad(name: String): String {
+        val cut = name.indexOf(JOIN)
+        if (cut > 0 && !isDefault(name)) {
+            val rest = name.substring(cut + JOIN.length)
+            if (rest in KIT_PADS) return tr(rest)
+        }
+        return shownSample(name)
+    }
+
+    /**
      * The name pad [lane] shows (as the pad screen does): the [sample] put on it ([shownSample]: a file of the user's
      * stays as it is), else its studio voice [voice] (a [PadVoice] kind: « 808 », « Rumble »), else its kit voice
      * ([KIT_VOICES]), in the interface's language and with the Mode simple's words.
      */
     fun shownPad(lane: Int, sample: String?, voice: Int?): String =
-        sample?.takeIf { it.isNotBlank() }?.let { shownSample(it) }
+        sample?.takeIf { it.isNotBlank() }?.let { shownOnPad(it) }
             ?: voice?.let { kind -> if (kind == PadVoice.BASS_808) "808" else PadVoice.NAMES.getOrNull(kind)?.takeIf { it.isNotBlank() }?.let { tr(it) } }
             ?: KIT_VOICES.getOrNull(lane)?.let { tr(it) } ?: "Pad ${lane + 1}"
 
@@ -175,6 +202,18 @@ object DefaultNames {
 
     /** [name] (in any language) says the track's role in the song (« Mélodie », « Basse »), not its sound. */
     fun isRole(name: String): Boolean = french(name)?.let { it in ROLES } == true
+
+    /**
+     * Tour 9, F133 (« 808 808 », « Baixo Baixo pluck »): the sound shown under a track's [name] without the words the
+     * name already says, so the two lines never read a word twice. Words compare whole, whatever their case; an
+     * empty result means the name says it all.
+     */
+    fun soundBeside(name: String, sound: String): String {
+        val said = words(name).map { it.lowercase() }.toSet()
+        return words(sound).filter { it.lowercase() !in said }.joinToString(" ")
+    }
+
+    private fun words(text: String): List<String> = text.split(Regex("""\s+""")).filter { it.isNotBlank() }
 
     /** True when [name] is one of the app's own names (in any language). */
     fun isDefault(name: String): Boolean =

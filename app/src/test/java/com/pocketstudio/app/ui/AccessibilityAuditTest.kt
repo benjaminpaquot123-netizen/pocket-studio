@@ -87,7 +87,8 @@ class AccessibilityAuditTest {
             }
         }
         compose.mainClock.advanceTimeByFrame()
-        compose.onNodeWithTag("key_60").assert(SemanticsMatcher("named Do 4") { it.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() == "Do 4" })
+        // SEA-19 replaces « Do 4 »: the key says the octave the selector shows (« Octave 3 », Do Ré Mi count).
+        compose.onNodeWithTag("key_60").assert(SemanticsMatcher("named Do 3") { it.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() == "Do 3" })
         compose.onNodeWithTag("key_60").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("on 60"), heard)
         compose.mainClock.advanceTimeBy(ACCESSIBLE_TAP_MS + 100)

@@ -3,7 +3,7 @@
   "Copier ces %d notes": "复制这 %d 个音符",
   "Supprimer la note": "删除音符",
   "Supprimer ces %d notes": "删除这 %d 个音符",
-  "Touche une case : ajoute une note. Touche une note : la choisit. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "点一格：添加音符。点一个音符：选中它。长按：它的菜单（复制、删除…）。拖动：移动，拖末端：拉长。顶部数字：选中整小节。底部一栏：拖动设置力度。",
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "点一格：添加音符。点一个音符：删除它。长按：它的菜单（复制、删除…）。拖动：移动，拖末端：拉长。顶部数字：选中整小节。底部一栏：拖动设置力度。",
   "%s demi-ton": "%s 个半音",
   "Régler le son (filtre, enveloppe…)": "调整声音（滤波器、包络…）",
   "Un passe-bas à %s : il garde le grave et adoucit l'aigu.": "%s 的低通：保留低音，柔化高音。",

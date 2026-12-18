@@ -1,0 +1,10 @@
+{
+  "Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie.": "As partes da sua música, na ordem em que tocam, cada uma repetida quantas vezes você quiser. Toque em uma parte para ajustar a duração; “O que toca” mostra quem toca em cada parte.",
+  "Qui joue où": "Quem toca onde",
+  "rien n'est allumé": "nada está ligado",
+  "Cette partie joue %d fois dans le morceau : le nouveau nom change partout.": "Esta parte toca %d vezes na música: o novo nome muda em todo lugar.",
+  "Plan : %s": "Plano: %s",
+  "+ gris : une partie se répète %d fois au plus. Pour plus, ajoute-la encore une fois.": "+ cinza: uma parte se repete no máximo %d vezes. Para mais, adicione-a mais uma vez.",
+  "Cette partie joue 1 fois dans le morceau : le nouveau nom change partout.": "Esta parte toca 1 vez na música: o novo nome muda em todo lugar.",
+  "+ gris : une partie se répète 1 fois au plus. Pour plus, ajoute-la encore une fois.": "+ cinza: uma parte se repete no máximo 1 vez. Para mais, adicione-a mais uma vez."
+}

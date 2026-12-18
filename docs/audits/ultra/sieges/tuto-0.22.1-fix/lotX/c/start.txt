@@ -1,0 +1,11 @@
+lang=pt-BR
+device=phone
+font=200
+fresh=reel
+gestes.max=300
+mission=tuto-facile
+niveau=1
+timeout.minutes=30
+rejeu=/tmp/claude-0/-home-user-pocket-studio/babfb2ff-4924-54da-98d3-a2b679ae6b65/scratchpad/orig4t/c
+rejeu.n=203
+rejeu.attendu=Tutorial concluído: parabéns!

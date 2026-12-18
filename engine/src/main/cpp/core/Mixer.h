@@ -72,6 +72,8 @@ public:
     int latency() const { return chain_->latency(); }
 
     void prepare(int sampleRate);
+    // Charge (CHARGE-MOTEUR): the insert sleeps on silence, skipped (tests).
+    bool insertAsleep(int ch, int slot) const { return quiet_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] >= quietFrames_; }
     void setVolume(int ch, float v);   // 0..1 (0.8 = unity, up to +2 dB); kMaster: the master fader (after the
                                        // master chain, at most unity: the song's fades)
     void setPan(int ch, float pan);    // -1..1
@@ -183,6 +185,7 @@ public:
     // Every fader, pan and send gain at its target at once (an offline render, before its first
     // beat: a muted or not-soloed strip must not bleed in while its gain glides down).
     void settle() {
+        flushTargets();
         for (auto& s : strips_) {
             s.gainL.snap(s.gainL.target());
             s.gainR.snap(s.gainR.target());
@@ -211,7 +214,8 @@ public:
         }
         return frames;
     }
-    bool echoInUse() const {
+    bool echoInUse() {
+        flushTargets();
         for (const auto& s : strips_) {
             if (s.sendGain[1].target() > 0.0f) return true;
         }
@@ -223,6 +227,13 @@ public:
         return false;
     }
     const LongFxPool& longFxPool() const { return *pool_; }  // tests
+    // The song's swing (0..0.75), for the choppers' sixteenths.
+    void setSwing(double swing) {
+        for (auto& c : chops_) c.setSwing(swing);
+        for (auto& strip : inserts_) {
+            for (auto& slot : strip) slot.setSwing(swing);
+        }
+    }
     void setStepFrames(double framesPerSixteenth) {
         if (framesPerSixteenth > 0.0) stepFrames_ = framesPerSixteenth;
         delay_.setStepFrames(framesPerSixteenth);
@@ -310,17 +321,36 @@ private:
         std::array<float, kBuses> send{};
         std::array<Smoother, kBuses> sendGain;
     };
-    void updateTargets();
+    // A fader, pan, mute, solo or send change marks the targets stale; they are worked out once
+    // before the next sound (flushTargets), however many changes arrive between two blocks (a
+    // project's opening sends one per strip: each used to redo every strip).
+    void updateTargets() { targetsDirty_ = true; }
+    void flushTargets() {
+        if (!targetsDirty_) return;
+        targetsDirty_ = false;
+        computeTargets();
+    }
+    void computeTargets();
+    bool targetsDirty_ = false;
+    bool unitWaits_ = true;  // some slot may wait for a long effect's unit (afterInsertChange)
     void processChunk(const float* const* channels, const float* const* rights, const float* direct, float* out, int n,
                       int outChannels, int offset);
     // The inserts of `ch` over l/r, each slot heard as far as its « Joue dans » gate lets it.
-    void processInserts(int ch, float* l, float* r, int n);
+    void processInserts(int ch, float* l, float* r, int n, bool silent);
     void applyGate(int ch, int slot, bool on);
     struct Gate {
         bool on = true;
         float mix = 1.0f;  // 0: passed by, 1: heard
     };
     std::array<std::array<Gate, kInserts>, kChannels> gates_{};
+    // Charge (CHARGE-MOTEUR): frames each slot has had silence in and (almost) silence out, steady in
+    // its scene. Past quietFrames_ an effect that keeps no time of its own (settlesInSilence) is not
+    // run on silence: it would give back silence (under kQuietPeak), and most pads' strips are silent
+    // most of the time. Any change to the slot (a setting, its gate, its type) wakes it.
+    std::array<std::array<int, kInserts>, kChannels> quiet_{};
+    int quietFrames_ = 96000;    // 2 s (set from the rate in prepare): past the longest release
+    static constexpr float kQuietPeak = 1e-6f;    // -120 dBFS
+    void wake(int ch, int slot) { quiet_[static_cast<size_t>(ch)][static_cast<size_t>(slot)] = 0; }
     struct GateEvent {
         int ch, slot, offset;
         bool on;

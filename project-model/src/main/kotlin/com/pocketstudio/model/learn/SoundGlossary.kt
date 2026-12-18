@@ -82,7 +82,7 @@ object SoundGlossary {
         // --- Notes and time ---
         SoundWord("chord", tr("Accord"), tr("Plusieurs notes jouées ensemble. Ici, un accord majeur (joyeux) puis un accord mineur (plus triste)."),
             listOf("Accord")) { one(majorMinor()) },
-        SoundWord("scale", tr("Gamme"), tr("Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Ici, La mineur."),
+        SoundWord("scale", tr("Gamme"), tr("Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Écoute : une gamme jouée note après note, en montant."),
             listOf("Gamme", "Gamme et accords")) { one(scaleRun()) },
         SoundWord("tonic", tr("Note tonique"), tr("La note « maison » de la gamme : une mélodie qui finit dessus sonne terminée. Écoute : la première phrase reste en l'air, la deuxième rentre à la maison."),
             listOf("Note d'origine")) { tonic() },

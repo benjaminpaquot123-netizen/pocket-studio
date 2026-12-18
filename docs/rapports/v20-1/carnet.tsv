@@ -1,0 +1,232 @@
+1796481716623	partie		debut
+1796481716638	debut	ouverture	
+1796481728808	note	robot	« Plus tard » touché, la bienvenue reste : nouveau toucher
+1796481729212	reussi	ouverture	premier lancement (« Plus tard »), studio ouvert en Mode simple
+1796481729218	note	ouverture	Test 1 sur 246 : réussi
+1796481729229	debut	v19_fix_rev_73	
+1796481729231	note	v19_fix_rev_73	paquet;tous
+1796481729233	note	v19_fix_rev_73	son;allumé;volume média 46 sur 150
+1796481734308	feu	v19_fix_rev_73	non concluant;« top_scene » introuvable (nothing tagged top_scene after 3000 ms)
+1796481734314	note	v19_fix_rev_73	non_mesure;« top_scene » introuvable (nothing tagged top_scene after 3000 ms)
+1796481734334	reussi	v19_fix_rev_73	non mesuré : « top_scene » introuvable (nothing tagged top_scene after 3000 ms)
+1796481734337	note	v19_fix_rev_73	Test 2 sur 246 : réussi
+1796481734344	debut	v19_fix_lot_aide_2	
+1796481734346	note	v19_fix_lot_aide_2	paquet;tous
+1796481734346	note	v19_fix_lot_aide_2	son;allumé;volume média 46 sur 150
+1796481737137	feu	v19_fix_lot_aide_2	vert;padlive_title là ; help_Pad Live là ; padlive absent
+1796481738074	note	robot	le projet ouvert était celui du Pad Live : un morceau est créé et ouvert pour retrouver le studio
+1796481738275	reussi	v19_fix_lot_aide_2	vérifié : padlive_title là ; help_Pad Live là ; padlive absent
+1796481738276	note	v19_fix_lot_aide_2	Test 3 sur 246 : réussi
+1796481738279	debut	v19_fix_fix_er2	
+1796481738279	note	v19_fix_fix_er2	paquet;tous
+1796481738279	note	v19_fix_fix_er2	son;allumé;volume média 46 sur 150
+1796481743525	feu	v19_fix_fix_er2	vert;project_wizard là ; project_new là ; project_import là
+1796481745638	reussi	v19_fix_fix_er2	vérifié : project_wizard là ; project_new là ; project_import là
+1796481745643	note	v19_fix_fix_er2	Test 4 sur 246 : réussi
+1796481745667	debut	v19_fix_n29	
+1796481745668	note	v19_fix_n29	paquet;tous
+1796481745669	note	v19_fix_n29	son;allumé;volume média 46 sur 150
+1796481750230	feu	v19_fix_n29	rouge;rien de « ^track_sound_ » à l'écran [écran : track_bar,sons_Rythme,sons_Acide,sons_Audio,sons_Remix,track_bar_more,track_bar_more_icon,part_header]
+1796481750250	note	v19_fix_n29	à l'écran : top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, track_bar, sons_Rythme, sons_Acide, sons_Audio, sons_Remix, track_bar_more, track_bar_more_icon, part_header, part_header_title, rhythm, pad_*, kit_chip, pads_hint, fold_Pas (+24)
+1796481750294	note	v19_fix_n29	indice;capture=captures/echec-v19_fix_n29.jpg;tags=captures/echec-v19_fix_n29-tags.txt
+1796481750296	echec	v19_fix_n29	rien de « ^track_sound_ » à l'écran [écran : track_bar,sons_Rythme,sons_Acide,sons_Audio,sons_Remix,track_bar_more,track_bar_more_icon,part_header]
+1796481750296	note	v19_fix_n29	Test 5 sur 246 : raté
+1796481750303	note	v19_fix_l22	remise après un échec : studio rouvert
+1796481750304	debut	v19_fix_l22	
+1796481750305	note	v19_fix_l22	paquet;tous
+1796481750305	note	v19_fix_l22	son;allumé;volume média 46 sur 150
+1796481750308	feu	v19_fix_l22	non concluant;police à 1.0, pas en grande police
+1796481750308	note	v19_fix_l22	non_mesure;police à 1.0, pas en grande police
+1796481750313	reussi	v19_fix_l22	non mesuré : police à 1.0, pas en grande police
+1796481750314	note	v19_fix_l22	Test 6 sur 246 : réussi
+1796481750316	debut	v19_fix_t14_n30	
+1796481750316	note	v19_fix_t14_n30	paquet;tous
+1796481750317	note	v19_fix_t14_n30	son;allumé;volume média 46 sur 150
+1796481750319	feu	v19_fix_t14_n30	non concluant;police à 1.0, pas en grande police
+1796481750319	note	v19_fix_t14_n30	non_mesure;police à 1.0, pas en grande police
+1796481750325	reussi	v19_fix_t14_n30	non mesuré : police à 1.0, pas en grande police
+1796481750326	note	v19_fix_t14_n30	Test 7 sur 246 : réussi
+1796481750328	debut	v15_fix_cs_g2_dubstep	
+1796481750329	note	v15_fix_cs_g2_dubstep	paquet;tous
+1796481750329	note	v15_fix_cs_g2_dubstep	son;allumé;volume média 46 sur 150
+1796481752536	feu	v15_fix_cs_g2_dubstep	vert;projects là ; one_touch_styles là ; one_touch_dubstep là
+1796481753343	reussi	v15_fix_cs_g2_dubstep	vérifié : projects là ; one_touch_styles là ; one_touch_dubstep là
+1796481753345	note	v15_fix_cs_g2_dubstep	Test 8 sur 246 : réussi
+1796481753348	debut	v15_fix_cs_g2_zero	
+1796481753348	note	v15_fix_cs_g2_zero	paquet;tous
+1796481753348	note	v15_fix_cs_g2_zero	son;allumé;volume média 46 sur 150
+1796481755553	feu	v15_fix_cs_g2_zero	vert;projects là ; start_empty_style là
+1796481756337	reussi	v15_fix_cs_g2_zero	vérifié : projects là ; start_empty_style là
+1796481756345	note	v15_fix_cs_g2_zero	Test 9 sur 246 : réussi
+1796481756352	debut	v15_fix_cs_g1	
+1796481756354	note	v15_fix_cs_g1	paquet;tous
+1796481756355	note	v15_fix_cs_g1	son;allumé;volume média 46 sur 150
+1796481761598	feu	v15_fix_cs_g1	non concluant;« wizard_style_techno » introuvable (nothing tagged wizard_style_techno after 3000 ms)
+1796481761611	note	v15_fix_cs_g1	non_mesure;« wizard_style_techno » introuvable (nothing tagged wizard_style_techno after 3000 ms)
+1796481764389	reussi	v15_fix_cs_g1	non mesuré : « wizard_style_techno » introuvable (nothing tagged wizard_style_techno after 3000 ms)
+1796481764391	note	v15_fix_cs_g1	Test 10 sur 246 : réussi
+1796481764400	debut	v15_fix_p_g12	
+1796481764401	note	v15_fix_p_g12	paquet;tous
+1796481764402	note	v15_fix_p_g12	son;allumé;volume média 56 sur 150
+1796481770486	feu	v15_fix_p_g12	rouge;« new_project_name » n'apparaît pas [écran : track_bar,sons_Rythme,sons_Audio,sons_Remix,track_0,track_add,track_bar_more,track_bar_more_icon]
+1796481770537	note	v15_fix_p_g12	à l'écran : top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, track_bar, sons_Rythme, sons_Audio, sons_Remix, track_*, track_add, track_bar_more, track_bar_more_icon, part_header, part_header_title, rhythm, pad_*, kit_chip, pads_hint (+25)
+1796481770603	note	v15_fix_p_g12	indice;capture=captures/echec-v15_fix_p_g12.jpg;tags=captures/echec-v15_fix_p_g12-tags.txt
+1796481770608	echec	v15_fix_p_g12	« new_project_name » n'apparaît pas [écran : track_bar,sons_Rythme,sons_Audio,sons_Remix,track_0,track_add,track_bar_more,track_bar_more_icon]
+1796481770610	note	v15_fix_p_g12	Test 11 sur 246 : raté
+1796481770640	note	v15_fix_p_g15	remise après un échec : studio rouvert
+1796481770644	debut	v15_fix_p_g15	
+1796481770645	note	v15_fix_p_g15	paquet;tous
+1796481770646	note	v15_fix_p_g15	son;allumé;volume média 56 sur 150
+1796481772091	feu	v15_fix_p_g15	vert;share_sheet là ; share_target_OFF là
+1796481772129	reussi	v15_fix_p_g15	vérifié : share_sheet là ; share_target_OFF là
+1796481772131	note	v15_fix_p_g15	Test 12 sur 246 : réussi
+1796481772145	debut	v15_fix_cs_9	
+1796481772146	note	v15_fix_cs_9	paquet;tous
+1796481772147	note	v15_fix_cs_9	son;allumé;volume média 56 sur 150
+1796481772954	note	robot	touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure
+1796481772959	feu	v15_fix_cs_9	non concluant;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481772960	note	v15_fix_cs_9	non_mesure;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481773026	reussi	v15_fix_cs_9	non mesuré : « tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481773032	note	v15_fix_cs_9	Test 13 sur 246 : réussi
+1796481773057	debut	v15_fix_p_g7	
+1796481773059	note	v15_fix_p_g7	paquet;tous
+1796481773060	note	v15_fix_p_g7	son;allumé;volume média 56 sur 150
+1796481774152	feu	v15_fix_p_g7	non concluant;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481774159	note	v15_fix_p_g7	non_mesure;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481774262	reussi	v15_fix_p_g7	non mesuré : « tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481774271	note	v15_fix_p_g7	Test 14 sur 246 : réussi
+1796481774299	debut	v15_fix_cs_5	
+1796481774301	note	v15_fix_cs_5	paquet;tous
+1796481774305	note	v15_fix_cs_5	son;allumé;volume média 56 sur 150
+1796481775127	feu	v15_fix_cs_5	non concluant;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481775131	note	v15_fix_cs_5	non_mesure;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481775274	reussi	v15_fix_cs_5	non mesuré : « tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481775279	note	v15_fix_cs_5	Test 15 sur 246 : réussi
+1796481775306	debut	v15_fix_cs_7	
+1796481775308	note	v15_fix_cs_7	paquet;tous
+1796481775309	note	v15_fix_cs_7	son;allumé;volume média 56 sur 150
+1796481776213	feu	v15_fix_cs_7	non concluant;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481776218	note	v15_fix_cs_7	non_mesure;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481776265	reussi	v15_fix_cs_7	non mesuré : « tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481776267	note	v15_fix_cs_7	Test 16 sur 246 : réussi
+1796481776279	debut	v15_fix_p_g2	
+1796481776280	note	v15_fix_p_g2	paquet;tous
+1796481776280	note	v15_fix_p_g2	son;allumé;volume média 56 sur 150
+1796481777187	feu	v15_fix_p_g2	non concluant;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481777193	note	v15_fix_p_g2	non_mesure;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481777277	reussi	v15_fix_p_g2	non mesuré : « tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481777286	note	v15_fix_p_g2	Test 17 sur 246 : réussi
+1796481777299	debut	v15_fix_p_g10	
+1796481777301	note	v15_fix_p_g10	paquet;tous
+1796481777301	note	v15_fix_p_g10	son;allumé;volume média 56 sur 150
+1796481778193	feu	v15_fix_p_g10	non concluant;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481778198	note	v15_fix_p_g10	non_mesure;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481778314	reussi	v15_fix_p_g10	non mesuré : « tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481778319	note	v15_fix_p_g10	Test 18 sur 246 : réussi
+1796481778335	debut	v15_fix_son_v15_jungle	
+1796481778336	note	v15_fix_son_v15_jungle	paquet;tous
+1796481778337	note	v15_fix_son_v15_jungle	son;allumé;volume média 56 sur 150
+1796481778583	note	robot	touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects
+1796481778592	feu	v15_fix_son_v15_jungle	rouge;« style:jungle » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481778635	note	v15_fix_son_v15_jungle	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481778717	note	v15_fix_son_v15_jungle	indice;capture=captures/echec-v15_fix_son_v15_jungle.jpg;tags=captures/echec-v15_fix_son_v15_jungle-tags.txt
+1796481778720	echec	v15_fix_son_v15_jungle	« style:jungle » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481778722	note	v15_fix_son_v15_jungle	Test 19 sur 246 : raté
+1796481778759	note	v15_fix_son_v15_afrobeats	remise après un échec : studio rouvert
+1796481778764	debut	v15_fix_son_v15_afrobeats	
+1796481778764	note	v15_fix_son_v15_afrobeats	paquet;tous
+1796481778765	note	v15_fix_son_v15_afrobeats	son;allumé;volume média 56 sur 150
+1796481779023	feu	v15_fix_son_v15_afrobeats	rouge;« style:afrobeats » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481779069	note	v15_fix_son_v15_afrobeats	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481779146	note	v15_fix_son_v15_afrobeats	indice;capture=captures/echec-v15_fix_son_v15_afrobeats.jpg;tags=captures/echec-v15_fix_son_v15_afrobeats-tags.txt
+1796481779152	echec	v15_fix_son_v15_afrobeats	« style:afrobeats » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481779156	note	v15_fix_son_v15_afrobeats	Test 20 sur 246 : raté
+1796481779194	note	v15_fix_son_v15_phonk	remise après un échec : studio rouvert
+1796481779197	debut	v15_fix_son_v15_phonk	
+1796481779197	note	v15_fix_son_v15_phonk	paquet;tous
+1796481779197	note	v15_fix_son_v15_phonk	son;allumé;volume média 56 sur 150
+1796481779520	feu	v15_fix_son_v15_phonk	rouge;« style:phonk » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481779578	note	v15_fix_son_v15_phonk	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481779655	note	v15_fix_son_v15_phonk	indice;capture=captures/echec-v15_fix_son_v15_phonk.jpg;tags=captures/echec-v15_fix_son_v15_phonk-tags.txt
+1796481779660	echec	v15_fix_son_v15_phonk	« style:phonk » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481779663	note	v15_fix_son_v15_phonk	Test 21 sur 246 : raté
+1796481779735	note	v15_fix_son_v15_liquid_dnb	remise après un échec : studio rouvert
+1796481779741	debut	v15_fix_son_v15_liquid_dnb	
+1796481779741	note	v15_fix_son_v15_liquid_dnb	paquet;tous
+1796481779743	note	v15_fix_son_v15_liquid_dnb	son;allumé;volume média 56 sur 150
+1796481780044	feu	v15_fix_son_v15_liquid_dnb	rouge;« style:liquid_dnb » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481780058	note	v15_fix_son_v15_liquid_dnb	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481780131	note	v15_fix_son_v15_liquid_dnb	indice;capture=captures/echec-v15_fix_son_v15_liquid_dnb.jpg;tags=captures/echec-v15_fix_son_v15_liquid_dnb-tags.txt
+1796481780135	echec	v15_fix_son_v15_liquid_dnb	« style:liquid_dnb » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481780136	note	v15_fix_son_v15_liquid_dnb	Test 22 sur 246 : raté
+1796481780156	note	v15_fix_son_v15_deep_house	remise après un échec : studio rouvert
+1796481780162	debut	v15_fix_son_v15_deep_house	
+1796481780164	note	v15_fix_son_v15_deep_house	paquet;tous
+1796481780171	note	v15_fix_son_v15_deep_house	son;allumé;volume média 56 sur 150
+1796481780297	feu	v15_fix_son_v15_deep_house	rouge;« style:deep_house » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481780350	note	v15_fix_son_v15_deep_house	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481780420	note	v15_fix_son_v15_deep_house	indice;capture=captures/echec-v15_fix_son_v15_deep_house.jpg;tags=captures/echec-v15_fix_son_v15_deep_house-tags.txt
+1796481780428	echec	v15_fix_son_v15_deep_house	« style:deep_house » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481780431	note	v15_fix_son_v15_deep_house	Test 23 sur 246 : raté
+1796481780613	note	v15_fix_son_v15_pop	remise après un échec : studio rouvert
+1796481780620	debut	v15_fix_son_v15_pop	
+1796481780621	note	v15_fix_son_v15_pop	paquet;tous
+1796481780621	note	v15_fix_son_v15_pop	son;allumé;volume média 56 sur 150
+1796481780761	feu	v15_fix_son_v15_pop	rouge;« style:pop » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481780888	note	v15_fix_son_v15_pop	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481780961	note	v15_fix_son_v15_pop	indice;capture=captures/echec-v15_fix_son_v15_pop.jpg;tags=captures/echec-v15_fix_son_v15_pop-tags.txt
+1796481780969	echec	v15_fix_son_v15_pop	« style:pop » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481780973	note	v15_fix_son_v15_pop	Test 24 sur 246 : raté
+1796481781009	note	v15_fix_son_v15_gabber	remise après un échec : studio rouvert
+1796481781014	debut	v15_fix_son_v15_gabber	
+1796481781014	note	v15_fix_son_v15_gabber	paquet;tous
+1796481781015	note	v15_fix_son_v15_gabber	son;allumé;volume média 56 sur 150
+1796481781174	feu	v15_fix_son_v15_gabber	rouge;« style:gabber » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481781227	note	v15_fix_son_v15_gabber	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481781316	note	v15_fix_son_v15_gabber	indice;capture=captures/echec-v15_fix_son_v15_gabber.jpg;tags=captures/echec-v15_fix_son_v15_gabber-tags.txt
+1796481781327	echec	v15_fix_son_v15_gabber	« style:gabber » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481781332	note	v15_fix_son_v15_gabber	Test 25 sur 246 : raté
+1796481781503	note	v15_fix_son_v15_trap	remise après un échec : studio rouvert
+1796481781509	debut	v15_fix_son_v15_trap	
+1796481781510	note	v15_fix_son_v15_trap	paquet;tous
+1796481781512	note	v15_fix_son_v15_trap	son;allumé;volume média 56 sur 150
+1796481781664	feu	v15_fix_son_v15_trap	rouge;« style:trap » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481781824	note	v15_fix_son_v15_trap	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481781937	note	v15_fix_son_v15_trap	indice;capture=captures/echec-v15_fix_son_v15_trap.jpg;tags=captures/echec-v15_fix_son_v15_trap-tags.txt
+1796481781954	echec	v15_fix_son_v15_trap	« style:trap » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481781960	note	v15_fix_son_v15_trap	Test 26 sur 246 : raté
+1796481782041	note	v15_fix_son_v15_grime	remise après un échec : studio rouvert
+1796481782049	debut	v15_fix_son_v15_grime	
+1796481782050	note	v15_fix_son_v15_grime	paquet;tous
+1796481782052	note	v15_fix_son_v15_grime	son;allumé;volume média 56 sur 150
+1796481782234	feu	v15_fix_son_v15_grime	rouge;« style:grime » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481782371	note	v15_fix_son_v15_grime	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481782464	note	v15_fix_son_v15_grime	indice;capture=captures/echec-v15_fix_son_v15_grime.jpg;tags=captures/echec-v15_fix_son_v15_grime-tags.txt
+1796481782474	echec	v15_fix_son_v15_grime	« style:grime » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481782480	note	v15_fix_son_v15_grime	Test 27 sur 246 : raté
+1796481782529	note	v15_fix_son_v15_reggaeton	remise après un échec : studio rouvert
+1796481782533	debut	v15_fix_son_v15_reggaeton	
+1796481782533	note	v15_fix_son_v15_reggaeton	paquet;tous
+1796481782534	note	v15_fix_son_v15_reggaeton	son;allumé;volume média 56 sur 150
+1796481782703	feu	v15_fix_son_v15_reggaeton	rouge;« style:reggaeton » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481782759	note	v15_fix_son_v15_reggaeton	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481782826	note	v15_fix_son_v15_reggaeton	indice;capture=captures/echec-v15_fix_son_v15_reggaeton.jpg;tags=captures/echec-v15_fix_son_v15_reggaeton-tags.txt
+1796481782828	echec	v15_fix_son_v15_reggaeton	« style:reggaeton » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481782829	note	v15_fix_son_v15_reggaeton	Test 28 sur 246 : raté
+1796481782848	note	v16_fix_c1	remise après un échec : studio rouvert
+1796481782850	debut	v16_fix_c1	
+1796481782850	note	v16_fix_c1	paquet;tous
+1796481782851	note	v16_fix_c1	son;allumé;volume média 56 sur 150
+1796481783643	feu	v16_fix_c1	non concluant;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481783647	note	v16_fix_c1	non_mesure;« tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481783696	reussi	v16_fix_c1	non mesuré : « tab_Structure » introuvable (touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : tab_Structure)
+1796481783701	note	v16_fix_c1	Test 29 sur 246 : réussi
+1796481783728	debut	v16_fix_c2	
+1796481783730	note	v16_fix_c2	paquet;tous
+1796481783731	note	v16_fix_c2	son;allumé;volume média 56 sur 150
+1796481784012	feu	v16_fix_c2	rouge;« style:retro_techno » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481784149	note	v16_fix_c2	à l'écran : share_sheet, top_projects, top_mode, thumb_play, space_bar, tab_Structure, tab_Mix, share_more_below, share_close, share_name, name_clear, share_duration, share_listen, share_loop, share_bars_*, share_rename_project, share_renames, share_target, share_target_STREAMING, share_target_CLUB (+52)
+1796481784245	note	v16_fix_c2	indice;capture=captures/echec-v16_fix_c2.jpg;tags=captures/echec-v16_fix_c2-tags.txt
+1796481784253	echec	v16_fix_c2	« style:retro_techno » : touché sous une autre fenêtre (un doigt ne l'atteindrait pas) : top_projects [écran : share_sheet,share_more_below,share_close,share_name,name_clear,share_duration,share_listen,share_loop]
+1796481784258	note	v16_fix_c2	Test 30 sur 246 : raté
+1796481784274	partie		fin 1/9

@@ -3,6 +3,7 @@
 package com.pocketstudio.app.acid
 
 import com.pocketstudio.ui.pressScale
+import kotlinx.coroutines.launch
 import com.pocketstudio.app.learn.spot
 import com.pocketstudio.model.i18n.tr
 
@@ -28,8 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.background
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.border
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.draw.drawWithContent
@@ -142,6 +141,13 @@ fun AcidScreen(
     val settings by com.pocketstudio.app.settings.SettingsStore.state.collectAsState()
     val english = settings.englishNotes
     val setEnglish: (Boolean) -> Unit = { Notation.setEnglish(context, it) }
+    // Lot écrans-1214, A1: a new line written, the page goes down to the grid by itself (the notes seen, no scroll).
+    val gridBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val generate: () -> Unit = {
+        actions.generate()
+        scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+    }
     // On a tablet the line (generator and steps) on the left; the chosen step and the sound on the right.
     com.pocketstudio.ui.AdaptivePanes(modifier.testTag("acid"), first = {
         AcidTitle(simple)
@@ -151,7 +157,7 @@ fun AcidScreen(
             // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
             Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = actions.generate,
+                    onClick = generate,
                     modifier = Modifier.pressScale().weight(1f).fillMaxHeight().heightIn(min = 56.dp).spot("acid_generate", tr("Nouvelle ligne")).testTag("acid_generate"),
                     shape = RoundedCornerShape(10.dp),
                 ) {
@@ -168,7 +174,7 @@ fun AcidScreen(
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }
-        StepGrid(acid, playing, currentStep, selected, actions, english, setEnglish, simple)
+        StepGrid(acid, playing, currentStep, selected, actions, english, setEnglish, simple, Modifier.bringIntoViewRequester(gridBring))
     }, second = {
         StepEditor(acid, selected, actions, english, simple)
         record?.invoke()
@@ -187,6 +193,7 @@ private fun StepGrid(
     english: Boolean,
     setEnglish: (Boolean) -> Unit,
     simple: Boolean = false,
+    modifier: Modifier = Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val playStep = if (currentStep >= 0) currentStep % acid.length else -1
     val pages = (acid.length + AcidPattern.STEPS_PER_PAGE - 1) / AcidPattern.STEPS_PER_PAGE
@@ -196,9 +203,12 @@ private fun StepGrid(
     // While playing, the grid shows the bar being heard (unless the user picked one).
     val shown = if (playing && follow && playStep >= 0) playStep / AcidPattern.STEPS_PER_PAGE else page
     val chipColors = pillColors()
-    NeonCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(tr("Ligne de basse · base %s", noteName(acid.root, english)), Modifier.weight(1f), help = Glossary.ACID, foldKey = "Ligne de basse")
+    NeonCard(modifier) {
+        // Tour 11, mo20 (« LIGNE DE / BASSE · BASE / DO » beside the chip at Taille 130 %): the title stays on one line.
+        // Where it and the notation chip cannot share one, the title keeps the line (cut at its « · » when even alone
+        // it would wrap) and the root's name goes below, beside the chip.
+        val title = tr("Ligne de basse · base %s", noteName(acid.root, english))
+        val notation: @Composable () -> Unit = {
             FilterChip(
                 selected = english, onClick = { setEnglish(!english) },
                 label = { Text(if (english) "C D E" else tr("Do Ré Mi")) },
@@ -206,7 +216,31 @@ private fun StepGrid(
                 modifier = Modifier.testTag("acid_notation"),
             )
         }
-        Row(Modifier.fadingHorizontalScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val chipText = if (english) "C D E" else tr("Do Ré Mi")
+            val titleRoom = maxWidth - TITLE_EXTRAS
+            when {
+                titleFits(title, titleRoom - (textWidth(chipText, MaterialTheme.typography.labelLarge) + CHIP_EXTRAS)) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        SectionLabel(title, Modifier.weight(1f), help = Glossary.ACID, foldKey = "Ligne de basse")
+                        notation()
+                    }
+                else -> Column {
+                    val cut = title.indexOf(" · ")
+                    val whole = cut < 0 || titleFits(title, titleRoom)
+                    SectionLabel(if (whole) title else title.substring(0, cut), help = Glossary.ACID, foldKey = "Ligne de basse")
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            if (whole) "" else title.substring(cut + 3), Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                        )
+                        notation()
+                    }
+                }
+            }
+        }
+        // mo20: the lengths and the bars wrap to a second line rather than hide past the card's edge.
+        FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tr("Longueur"), style = MaterialTheme.typography.bodySmall)
             AcidPattern.LENGTHS_IN_BARS.forEach { bars ->
                 FilterChip(
@@ -219,7 +253,7 @@ private fun StepGrid(
             }
         }
         if (pages > 1) {
-            Row(Modifier.fadingHorizontalScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(tr("Mesure"), style = MaterialTheme.typography.bodySmall)
                 for (p in 0 until pages) {
                     FilterChip(
@@ -240,10 +274,14 @@ private fun StepGrid(
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (col in 0 until 8) {
                     val i = shown * AcidPattern.STEPS_PER_PAGE + row * 8 + col
+                    val hint = com.pocketstudio.app.tuto.TutoHints.acid?.get(i)
                     AcidStepCell(
                         acid, i, english, selected = i == selected, playing = i == playStep,
-                        hint = com.pocketstudio.app.tuto.TutoHints.acid?.get(i),
-                        modifier = Modifier.weight(1f).clickable { actions.selectStep(i) }.testTag("acid_step_$i"),
+                        hint = hint,
+                        modifier = Modifier.weight(1f).clickable {
+                            actions.selectStep(i)
+                            acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
+                        }.testTag("acid_step_$i"),
                     )
                 }
             }
@@ -255,6 +293,19 @@ private fun StepGrid(
             color = Neon.TextSecondary,
         )
     }
+}
+
+/**
+ * Tour 9, F040 (t9-01): what a touch on 303 cell [step] makes of it (null: kept, only selected).
+ * A cell the tutorial points at ([hint]) gets its note, then keeps it; a silent cell gets a note
+ * (the one the keys below last gave it); a note goes to the next one up, back to the root after
+ * the octave (CMA-27: « Quand je touche une case de la 303, sa note change. »). Silence is the
+ * editor's « Note » below.
+ */
+internal fun acidCellTap(step: AcidStep, hint: AcidStep?): AcidStep? = when {
+    hint != null -> hint.takeIf { step != it }
+    !step.gate -> step.copy(gate = true)
+    else -> step.copy(note = if (step.note >= 12) 0 else step.note + 1)
 }
 
 /**
@@ -362,7 +413,7 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Note de base"), Modifier.weight(1f))
             IconButton(onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
-            Text(noteName(acid.root, english), style = MonoStyle, color = Neon.Cyan)
+            Text(noteName(acid.root, english), Modifier.testTag("acid_root"), style = MonoStyle, color = Neon.Cyan)
             IconButton(onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
         }
     }
@@ -477,12 +528,11 @@ private const val FOCUS_MS = 4000L
 
 /** The breathing of a knob shown from an automation lane (read when drawn); nothing runs unless [active]. */
 @Composable
-private fun rememberFocusPulse(active: Boolean): androidx.compose.runtime.State<Float> {
+internal fun rememberFocusPulse(active: Boolean): androidx.compose.runtime.State<Float> {
     if (!active) return remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
-    return rememberInfiniteTransition(label = "focus").animateFloat(
-        0.35f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600), androidx.compose.animation.core.RepeatMode.Reverse),
-        label = "focus",
-    )
+    // Tour 10, ANIM-5: the breath steps on the shared grid of what moves (an infinite transition asked for every frame).
+    val ms = com.pocketstudio.ui.rememberMovingMillis()
+    return remember { androidx.compose.runtime.derivedStateOf { com.pocketstudio.ui.movingBreath(ms.value, 600, 0.35f, 1f) } }
 }
 
 /** A knob (or slider) shown from an automation lane: an amber ring that breathes ([pulse]) around it. */
@@ -585,3 +635,25 @@ private fun NoteKeys(selected: Int, english: Boolean, onPick: (Int) -> Unit) {
         }
     }
 }
+
+/** The section title's bar and its gap (12 dp), its chevron and « ? » (43 dp): the room a [SectionLabel] takes beside its words. */
+private val TITLE_EXTRAS = 56.dp
+
+/** A filter chip's padding beside its label's words (32 dp) and a hair of air. */
+private val CHIP_EXTRAS = 34.dp
+
+@Composable
+private fun textWidth(text: String, style: androidx.compose.ui.text.TextStyle): androidx.compose.ui.unit.Dp {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    return remember(text, style, density, measurer) {
+        with(density) { measurer.measure(text, style, maxLines = 1, softWrap = false).size.width.toDp() }
+    }
+}
+
+/** Whether a section title, in its small capitals, stands on one line in [room]. */
+@Composable
+private fun titleFits(text: String, room: androidx.compose.ui.unit.Dp): Boolean =
+    textWidth(text.uppercase(com.pocketstudio.model.i18n.I18n.lang.locale), MaterialTheme.typography.labelSmall.merge(
+        androidx.compose.ui.text.TextStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, letterSpacing = 1.1.sp),
+    )) <= room

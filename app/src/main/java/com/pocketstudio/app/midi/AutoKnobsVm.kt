@@ -381,6 +381,12 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
     private val _screen = MutableStateFlow(KnobScreen.Mixeur)
     /** The screen the controller follows now. */
     val screenShown: StateFlow<KnobScreen> = _screen.asStateFlow()
+    private val _legendScreen = MutableStateFlow(KnobScreen.Rythme)
+    /**
+     * The screen whose knobs the MIDI page's table shows: the one picked there, or the one whose knobs were just
+     * changed (lot RESTES-PADLIVE, LP-63: knob 1's new setting shows in the table).
+     */
+    val legendScreen: StateFlow<KnobScreen> = _legendScreen.asStateFlow()
     private val _flash = MutableStateFlow<String?>(null)
     /** What a button, the encoder or a pad just did (« Tempo 124 »), for a moment. */
     val flash: StateFlow<String?> = _flash.asStateFlow()
@@ -474,7 +480,13 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
         _hint.value = k.hint(device = _hint.value?.device)
     }
 
+    /** The MIDI page's table shows [screen]'s knobs. */
+    fun pickLegend(screen: KnobScreen) {
+        _legendScreen.value = screen
+    }
+
     /** « Apprendre » of a fader or a button ([control] null: cancel). */
+
     fun learnControl(control: Control?) {
         knobs?.learningControl = control
         _learningControl.value = control
@@ -482,6 +494,7 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun override(slot: Int, target: KnobTarget?) {
         val k = knobs ?: return
+        _legendScreen.value = k.screen
         k.override(slot, target)
         save(k.settings)
         _hint.value = k.hint(device = _hint.value?.device)
@@ -489,6 +502,7 @@ class KnobsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun reset() {
         val k = knobs ?: return
+        _legendScreen.value = k.screen
         k.reset(_hint.value?.device)
         save(k.settings)
         _hint.value = k.hint(device = _hint.value?.device)

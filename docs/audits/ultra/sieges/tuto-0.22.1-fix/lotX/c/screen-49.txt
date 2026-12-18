@@ -1,0 +1,25 @@
+Écran 49 (588x1278)
+texte « Sua vez: no pad “Hi-hat aberto”, toque as casas pontilhadas: entre os kicks, nos contratempos. » @ 294,138
+texte « • Kick: o bumbo, o “bum” grave da bateria. » @ 294,325
+texte « • Chimbal: o pratinho que faz “tss”, o tique-taque do ritmo. » @ 294,432
+texte « • Contratempo: entre dois tempos, onde você não bate o pé. » @ 294,565
+texte « • Pad: um quadrado que você toca para tocar um som. » [coupé] @ 294,652
+icône « Continuar lendo » ⌄ @ 294,694
+icône « Reduzir » ⌃ @ 294,755
+bouton (doigt qui touche) «   Eu faço » @ 294,830
+icône ← «  Anterior » @ 136,919
+icône « Próximo  » → @ 452,919
+texte « 132 Andamento » @ 408,1022
+icône ↶ « Desfazer » @ 42,1023
+image ↷ @ 116,1013
+icône ▶ « a música » @ 231,1023
+icône ⋮ « Mais » @ 545,1023
+onglet (lignes et note) « Minha música » @ 54,1146
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1146
+onglet (touches de piano) « Teclado » @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartilhar » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

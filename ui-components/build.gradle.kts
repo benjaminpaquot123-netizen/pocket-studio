@@ -29,4 +29,6 @@ dependencies {
     api(libs.compose.ui.graphics)
     api(libs.compose.material3)
     api(libs.compose.ui.tooling.preview)
+    // BackHandler: one Retour closes a bottom sheet first (ScaledBottomSheet); the app already uses it.
+    implementation(libs.androidx.activity.compose)
 }

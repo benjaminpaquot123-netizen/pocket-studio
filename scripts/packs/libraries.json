@@ -239,11 +239,1033 @@
     "/Idiophones/",
     "/Membranophones/Struck Membranophones/"
    ]
+  },
+  {
+   "id": "fs-155893",
+   "type": "files",
+   "title": "Yeah 5",
+   "author": "unfa",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/unfa/sounds/155893/",
+   "urls": [
+    "https://cdn.freesound.org/previews/155/155893_1038806-hq.ogg"
+   ]
+  },
+  {
+   "id": "fs-872174",
+   "type": "files",
+   "title": "oh yeah 2 (Deep Male voice)",
+   "author": "riippumattog",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/riippumattog/sounds/872174/",
+   "urls": [
+    "https://cdn.freesound.org/previews/872/872174_15115102-hq.ogg"
+   ]
+  },
+  {
+   "id": "fs-475444",
+   "type": "files",
+   "title": "~Yeah!",
+   "author": "bogenseeberg",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/bogenseeberg/sounds/475444/",
+   "urls": [
+    "https://cdn.freesound.org/previews/475/475444_7495013-hq.ogg"
+   ]
+  },
+  {
+   "id": "fs-345424",
+   "type": "files",
+   "title": "Male_Yeah_02",
+   "author": "Artmasterrich",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/Artmasterrich/sounds/345424/",
+   "urls": [
+    "https://cdn.freesound.org/previews/345/345424_4038846-hq.ogg"
+   ]
+  },
+  {
+   "id": "fs-384981",
+   "type": "files",
+   "title": "Hell yeah! shout",
+   "author": "JapanYoshiTheGamer",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/JapanYoshiTheGamer/sounds/384981/",
+   "urls": [
+    "https://cdn.freesound.org/previews/384/384981_2901280-hq.ogg"
+   ]
+  },
+  {
+   "id": "fs-685910",
+   "type": "files",
+   "title": "Skrrt.wav",
+   "author": "elliottdj",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/elliottdj/sounds/685910/",
+   "urls": [
+    "https://cdn.freesound.org/previews/685/685910_6565462-hq.ogg"
+   ]
+  },
+  {
+   "id": "fs-572602",
+   "type": "files",
+   "title": "VOXBrt01.wav",
+   "author": "melisandepope",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/melisandepope/sounds/572602/",
+   "urls": [
+    "https://cdn.freesound.org/previews/572/572602_11472815-hq.ogg"
+   ]
+  },
+  {
+   "id": "fs-400630",
+   "type": "files",
+   "title": "\"Kick It!\" DJ Vocal Samples (Young Adult Male)",
+   "author": "jackieAZ",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/people/jackieAZ/sounds/400630/",
+   "urls": [
+    "https://cdn.freesound.org/previews/400/400630_4385633-hq.ogg"
+   ]
+  },
+  {
+   "id": "sel_boom_bap-drum",
+   "type": "synth",
+   "title": "Batterie du synthé de batterie maison",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf",
+   "params": "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf/batterie-elec.json",
+   "only": [
+    "boom-bap-kick-01.mp3",
+    "boom-bap-snare-01.mp3",
+    "boom-bap-snare-02.mp3",
+    "boom-bap-clap-01.mp3"
+   ]
+  },
+  {
+   "id": "sel_boom_bap-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/boom-bap-808-05.mp3"
+   ]
+  },
+  {
+   "id": "sel_boom_bap-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-nappe-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-pluck-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-pluck-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-pluck-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-pluck-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-pluck-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/boom-bap-pluck-07.mp3"
+   ]
+  },
+  {
+   "id": "lib-phrase-fs795746",
+   "type": "files",
+   "title": "Bass Loop - B Major - 140bpm - House Pluck",
+   "author": "spaghettiSFX",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/795746/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/phrase-fs795746.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs794524",
+   "type": "files",
+   "title": "Orchestra Hit DIY",
+   "author": "modusmogulus",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/794524/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/cd9e69c6e4e9c6cce1bc5aa65f4995c1cc423af7/docs/sons/libres/mp3/freesound-794524.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs459419",
+   "type": "files",
+   "title": "Boom-Bap Drum Loop 2",
+   "author": "ethanchase7744",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/459419/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/e1ad4bc10a184e8449170a47af7bd6798d3dfd0e/docs/sons/libres/boucles/boombap_fs459419.mp3"
+   ]
+  },
+  {
+   "id": "sel_drill-drum",
+   "type": "synth",
+   "title": "Batterie du synthé de batterie maison",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf",
+   "params": "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf/batterie-elec.json",
+   "only": [
+    "drill-snare-01.mp3",
+    "drill-snare-02.mp3",
+    "drill-charleston-ferme-01.mp3",
+    "drill-charleston-ferme-02.mp3"
+   ]
+  },
+  {
+   "id": "sel_drill-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/drill-808-05.mp3"
+   ]
+  },
+  {
+   "id": "sel_drill-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-nappe-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-nappe-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-nappe-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-nappe-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-nappe-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-stab-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-pluck-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-pluck-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-pluck-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/drill-pluck-04.mp3"
+   ]
+  },
+  {
+   "id": "sel_drill-a",
+   "type": "files",
+   "title": "Batterie et boucles maison (cible A)",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a/drill-boucle-05.mp3"
+   ]
+  },
+  {
+   "id": "sel_dnb-drum",
+   "type": "synth",
+   "title": "Batterie du synthé de batterie maison",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf",
+   "params": "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf/batterie-elec.json",
+   "only": [
+    "drum-and-bass-snare-01.mp3",
+    "drum-and-bass-snare-02.mp3",
+    "drum-and-bass-clap-02.mp3",
+    "drum-and-bass-charleston-ferme-01.mp3",
+    "drum-and-bass-charleston-ferme-02.mp3",
+    "drum-and-bass-charleston-ouvert-01.mp3",
+    "drum-and-bass-charleston-ouvert-02.mp3",
+    "drum-and-bass-percussion-01.mp3",
+    "drum-and-bass-percussion-02.mp3"
+   ]
+  },
+  {
+   "id": "sel_dnb-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/dnb-reese-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/dnb-reese-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/dnb-sub-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/dnb-sub-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/dnb-808-04.mp3"
+   ]
+  },
+  {
+   "id": "sel_dnb-essai",
+   "type": "files",
+   "title": "Sub basses générées par Stable Audio Open",
+   "author": "Pocket Studio (Powered by Stability AI)",
+   "licence": "Stability-AI-Community",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/dnb-sub-raw-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/dnb-sub-raw-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/dnb-sub-raw-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/dnb-sub-raw-06.mp3"
+   ]
+  },
+  {
+   "id": "sel_dnb-iab",
+   "type": "files",
+   "title": "Basses dubstep et DnB générées par Stable Audio Open",
+   "author": "Pocket Studio (Powered by Stability AI)",
+   "licence": "Stability-AI-Community",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-09.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-growl-10.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-09.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-10.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-11.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-12.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-15.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dnb-wobble-16.mp3"
+   ]
+  },
+  {
+   "id": "sel_dnb-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-nappe-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-accords-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-accords-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-accords-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-accords-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-accords-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-accords-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-accords-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-stab-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-pluck-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/dnb-pluck-04.mp3"
+   ]
+  },
+  {
+   "id": "sel_dnb-a",
+   "type": "files",
+   "title": "Batterie et boucles maison (cible A)",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a/drum-and-bass-boucle-05.mp3"
+   ]
+  },
+  {
+   "id": "lib-sub-dnb-fs510041",
+   "type": "files",
+   "title": "Sub Bass 9 - C",
+   "author": "blakengouda",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/510041/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/sub-dnb-fs510041.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs441049",
+   "type": "files",
+   "title": "funk_beat",
+   "author": "jnvrbs",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/441049/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/e1ad4bc10a184e8449170a47af7bd6798d3dfd0e/docs/sons/libres/boucles/breakbeat_fs441049.mp3"
+   ]
+  },
+  {
+   "id": "sel_dubstep-iab",
+   "type": "files",
+   "title": "Basses dubstep et DnB générées par Stable Audio Open",
+   "author": "Pocket Studio (Powered by Stability AI)",
+   "licence": "Stability-AI-Community",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-growl-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-14.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-15.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-wobble-16.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-yoi-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-yoi-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/fd80fb65afb75e506611df648d7823847acb72f1/sons/ia-bass/dubstep-yoi-04.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs745491",
+   "type": "files",
+   "title": "fan_kick",
+   "author": "harrisonlace",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/745491/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/e1ad4bc10a184e8449170a47af7bd6798d3dfd0e/docs/sons/libres/kicks/dubstep_fs745491.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs152355",
+   "type": "files",
+   "title": "CAT_RATS_DRUM_LOOP",
+   "author": "supermatt1896",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/152355/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/e1ad4bc10a184e8449170a47af7bd6798d3dfd0e/docs/sons/libres/boucles/dubstep_fs152355.mp3"
+   ]
+  },
+  {
+   "id": "sel_edm-drum",
+   "type": "synth",
+   "title": "Batterie du synthé de batterie maison",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf",
+   "params": "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf/batterie-elec.json",
+   "only": [
+    "edm-snare-01.mp3",
+    "edm-snare-03.mp3",
+    "edm-clap-01.mp3",
+    "edm-clap-02.mp3"
+   ]
+  },
+  {
+   "id": "sel_edm-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/edm-reese-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/edm-reese-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/edm-808-06.mp3"
+   ]
+  },
+  {
+   "id": "sel_edm-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-nappe-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-nappe-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-accords-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-accords-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-stab-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-pluck-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-pluck-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-pluck-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-arpege-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-arpege-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-effet-montant-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-effet-impact-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/edm-effet-balayage-01.mp3"
+   ]
+  },
+  {
+   "id": "sel_edm-a",
+   "type": "files",
+   "title": "Batterie et boucles maison (cible A)",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a/edm-boucle-02.mp3"
+   ]
+  },
+  {
+   "id": "sel_house-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/house-808-08.mp3"
+   ]
+  },
+  {
+   "id": "sel_house-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-nappe-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-stab-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-pluck-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-pluck-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-pluck-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/house-pluck-05.mp3"
+   ]
+  },
+  {
+   "id": "sel_house-a",
+   "type": "files",
+   "title": "Batterie et boucles maison (cible A)",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a/house-boucle-03.mp3"
+   ]
+  },
+  {
+   "id": "sel_lofi-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/lo-fi-808-05.mp3"
+   ]
+  },
+  {
+   "id": "sel_lofi-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-nappe-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-stab-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/lo-fi-stab-07.mp3"
+   ]
+  },
+  {
+   "id": "sel_lofi-a",
+   "type": "files",
+   "title": "Batterie et boucles maison (cible A)",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a/lo-fi-boucle-05.mp3"
+   ]
+  },
+  {
+   "id": "lib-wyzowl",
+   "type": "files",
+   "title": "risers-and-fallers_faller-4s-strong (SFX Kit)",
+   "author": "Wyzowl",
+   "licence": "CC0-1.0",
+   "page": "https://huggingface.co/datasets/wyzowl/sfx-kit",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/cd9e69c6e4e9c6cce1bc5aa65f4995c1cc423af7/docs/sons/libres/mp3/wyzowl-faller-4s-strong.mp3"
+   ]
+  },
+  {
+   "id": "sel_pop-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/pop-808-03.mp3"
+   ]
+  },
+  {
+   "id": "sel_pop-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-nappe-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-nappe-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-nappe-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-nappe-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/pop-stab-08.mp3"
+   ]
+  },
+  {
+   "id": "sel_reggaeton-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/reggaeton-afro-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/reggaeton-afro-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/reggaeton-afro-stab-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/reggaeton-afro-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/reggaeton-afro-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/reggaeton-afro-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/reggaeton-afro-stab-08.mp3"
+   ]
+  },
+  {
+   "id": "sel_reggaeton-a",
+   "type": "files",
+   "title": "Batterie et boucles maison (cible A)",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a/reggaeton-afro-boucle-08.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs109981",
+   "type": "files",
+   "title": "Loop_Pandeiro_197",
+   "author": "jacksonjust",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/109981/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/e1ad4bc10a184e8449170a47af7bd6798d3dfd0e/docs/sons/libres/boucles/afro-latin-perc_fs109981.mp3"
+   ]
+  },
+  {
+   "id": "sel_rnb-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-nappe-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-nappe-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-nappe-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-nappe-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-nappe-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-nappe-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/rnb-stab-08.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs484756",
+   "type": "files",
+   "title": "oscarsynth",
+   "author": "nowism",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/484756/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/cd9e69c6e4e9c6cce1bc5aa65f4995c1cc423af7/docs/sons/libres/mp3/freesound-484756.mp3"
+   ]
+  },
+  {
+   "id": "sel_synthwave-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/synthwave-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/synthwave-stab-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/synthwave-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/synthwave-stab-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/synthwave-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/synthwave-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/synthwave-stab-08.mp3"
+   ]
+  },
+  {
+   "id": "sel_techno-drum",
+   "type": "synth",
+   "title": "Batterie du synthé de batterie maison",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf",
+   "params": "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/67f6e7292717ea49e95612d5e99a9ee067f5ae2a/docs/sons/neuf/batterie-elec.json",
+   "only": [
+    "techno-clap-01.mp3",
+    "techno-snare-01.mp3",
+    "techno-snare-03.mp3"
+   ]
+  },
+  {
+   "id": "sel_techno-b",
+   "type": "files",
+   "title": "Basses rendues au synthé libre Surge XT (cible B)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/techno-sub-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/techno-sub-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/techno-phrase-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/a25a5d656a35d12364c1601066e13092ec0c4c2c/docs/sons/cible/basses/techno-phrase-07.mp3"
+   ]
+  },
+  {
+   "id": "sel_techno-essai",
+   "type": "files",
+   "title": "Sub basses générées par Stable Audio Open",
+   "author": "Pocket Studio (Powered by Stability AI)",
+   "licence": "Stability-AI-Community",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/techno-sub-lp-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/techno-sub-lp-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/techno-sub-lp-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/techno-sub-lp-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/techno-sub-lp-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/techno-sub-lp-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/1e0af7d07d5b5749417e2ed0383c2a5f359a9190/sons/ia-essai/techno-sub-raw-01.mp3"
+   ]
+  },
+  {
+   "id": "sel_techno-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-stab-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-stab-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-stab-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-stab-06.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-stab-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-pluck-01.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-pluck-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-pluck-03.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-pluck-04.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-pluck-05.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-arpege-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/techno-arpege-01.mp3"
+   ]
+  },
+  {
+   "id": "sel_techno-a",
+   "type": "files",
+   "title": "Batterie et boucles maison (cible A)",
+   "author": "Pocket Studio",
+   "licence": "CC0-1.0",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/c7a346393b7208f918f5899421a54137d4f85b4d/sons/cible-a/techno-boucle-07.mp3"
+   ]
+  },
+  {
+   "id": "sel_trap-c",
+   "type": "files",
+   "title": "Synthés rendus au synthé libre Surge XT (cible C)",
+   "author": "Pocket Studio",
+   "licence": "GPL-3.0-or-later",
+   "page": "https://github.com/benjaminpaquot123-netizen/pocket-studio/tree/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/trap-stab-07.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/trap-stab-08.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/trap-stab-02.mp3",
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/8def77b2d4caa6a4777e77fbcb37797a18f7ee37/docs/sons/cible/c/mp3/trap-stab-03.mp3"
+   ]
+  },
+  {
+   "id": "lib-fs536545",
+   "type": "files",
+   "title": "Hard_Drum_Kick - Destroyer",
+   "author": "angelkunev",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/536545/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/e1ad4bc10a184e8449170a47af7bd6798d3dfd0e/docs/sons/libres/kicks/hardstyle_fs536545.mp3"
+   ]
+  },
+  {
+   "id": "lib-growl-fs801942",
+   "type": "files",
+   "title": "Dispersed Modulated Dubstep Growl",
+   "author": "Sauris",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/801942/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/growl-fs801942.mp3"
+   ]
+  },
+  {
+   "id": "lib-wobble-fs384920",
+   "type": "files",
+   "title": "Ali BaBa Bass",
+   "author": "Streetpoptunez",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/384920/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/wobble-fs384920.mp3"
+   ]
+  },
+  {
+   "id": "lib-distordue-fs442122",
+   "type": "files",
+   "title": "DistortedBass6",
+   "author": "IgalBlech",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/442122/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/distordue-fs442122.mp3"
+   ]
+  },
+  {
+   "id": "lib-acid-fs361275",
+   "type": "files",
+   "title": "120_Dm_Hypno_05",
+   "author": "SampleBasement",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/361275/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/acid-fs361275.mp3"
+   ]
+  },
+  {
+   "id": "lib-moog-fs506109",
+   "type": "files",
+   "title": "OCT BASS",
+   "author": "tripjazz",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/506109/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/moog-fs506109.mp3"
+   ]
+  },
+  {
+   "id": "lib-contrebasse-pizz-smolken",
+   "type": "files",
+   "title": "Rubner double bass, pizz C1",
+   "author": "D. Smolken",
+   "licence": "CC0-1.0",
+   "page": "https://danigb.github.io/samples/dsmolken/double-bass/dsmolkenrubnerbasspizz.websfz.json",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/contrebasse-pizz-smolken.mp3"
+   ]
+  },
+  {
+   "id": "lib-basse-electrique-smolken",
+   "type": "files",
+   "title": "Growly bass, angry staccato E2",
+   "author": "D. Smolken",
+   "licence": "CC0-1.0",
+   "page": "https://danigb.github.io/samples/dsmolken/glowlybass/growlybassangry.websfz.json",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/basse-electrique-smolken.mp3"
+   ]
+  },
+  {
+   "id": "lib-donk-sourceguy",
+   "type": "files",
+   "title": "Amazing Donk 1",
+   "author": "Source Guy",
+   "licence": "CC0-1.0",
+   "page": "https://archive.org/details/source-guy-bass-collection",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/donk-sourceguy.mp3"
+   ]
+  },
+  {
+   "id": "lib-lofi-8bits-fs699753",
+   "type": "files",
+   "title": "Lo-fi Synth Bass - G",
+   "author": "8bitmyketison",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/699753/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/lofi-8bits-fs699753.mp3"
+   ]
+  },
+  {
+   "id": "lib-pluck-fs424452",
+   "type": "files",
+   "title": "DeepPluckClsnBassF0160bpm",
+   "author": "__stone__",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/424452/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/pluck-fs424452.mp3"
+   ]
+  },
+  {
+   "id": "lib-saw-fs73004",
+   "type": "files",
+   "title": "SYNTH BASS 0106",
+   "author": "zgump",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/73004/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/saw-fs73004.mp3"
+   ]
+  },
+  {
+   "id": "lib-slap-synthe-fs721330",
+   "type": "files",
+   "title": "SPOOKY BASS WITH SLAP",
+   "author": "tubbers",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/721330/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/slap-synthe-fs721330.mp3"
+   ]
+  },
+  {
+   "id": "lib-reese-distordue-fs367310",
+   "type": "files",
+   "title": "Reese Malfunction",
+   "author": "PRIM_ORDial",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/367310/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/reese-distordue-fs367310.mp3"
+   ]
+  },
+  {
+   "id": "lib-reese-fs528751",
+   "type": "files",
+   "title": "Gnarlybass",
+   "author": "El_Bardo",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/528751/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/reese-fs528751.mp3"
+   ]
+  },
+  {
+   "id": "lib-sub-techno-fs83550",
+   "type": "files",
+   "title": "Sub Mania 06",
+   "author": "zgump",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/83550/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/sub-techno-fs83550.mp3"
+   ]
+  },
+  {
+   "id": "lib-neuro-fs876014",
+   "type": "files",
+   "title": "Neuro Bass Loop 4_160bpm",
+   "author": "CAT-FOX_ALEX",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/876014/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/neuro-fs876014.mp3"
+   ]
+  },
+  {
+   "id": "lib-contrebasse-loop-fs620628",
+   "type": "files",
+   "title": "BGB Bass 85bpm",
+   "author": "Bogotta",
+   "licence": "CC0-1.0",
+   "page": "https://freesound.org/s/620628/",
+   "urls": [
+    "https://raw.githubusercontent.com/benjaminpaquot123-netizen/pocket-studio/6167d93bf2ba00599d31465ee0c5b595f003784e/docs/sons/libres-basses/contrebasse-loop-fs620628.mp3"
+   ]
   }
  ],
  "packs": [
   {
    "id": "bruitages_maison",
+   "recipes": true,
    "name": "Bruitages : maison et objets",
    "family": "Bruitages",
    "version": 1,
@@ -941,6 +1963,7 @@
   },
   {
    "id": "percussions_acoustiques",
+   "recipes": true,
    "name": "Percussions acoustiques",
    "family": "Acoustique",
    "version": 1,
@@ -1441,6 +2464,2021 @@
       "verre",
       "cristal"
      ]
+    }
+   ]
+  },
+  {
+   "id": "voix_adlib",
+   "recipes": true,
+   "name": "Voix : ad-libs rap",
+   "family": "Hip-hop",
+   "version": 1,
+   "max_seconds": 2.0,
+   "sources": [
+    "fs-155893",
+    "fs-872174",
+    "fs-475444",
+    "fs-345424",
+    "fs-384981",
+    "fs-685910",
+    "fs-572602",
+    "fs-400630"
+   ],
+   "rules": [
+    {
+     "match": "fs-155893/|fs-872174/|fs-475444/|fs-345424/|fs-384981/",
+     "kind": "vocal",
+     "slug": "yeah",
+     "label": "Yeah",
+     "tags": [
+      "yeah",
+      "ad-lib",
+      "voix",
+      "rap",
+      "trap"
+     ]
+    },
+    {
+     "match": "fs-685910/",
+     "kind": "vocal",
+     "slug": "skrrt",
+     "label": "Skrrt",
+     "tags": [
+      "skrrt",
+      "ad-lib",
+      "voix",
+      "rap",
+      "trap"
+     ]
+    },
+    {
+     "match": "fs-572602/",
+     "kind": "vocal",
+     "slug": "brrr",
+     "label": "Brrr",
+     "tags": [
+      "brrr",
+      "ad-lib",
+      "voix",
+      "rap",
+      "trap"
+     ]
+    },
+    {
+     "match": "fs-400630/",
+     "kind": "vocal",
+     "slug": "kick_it",
+     "label": "Kick it",
+     "tags": [
+      "kick it",
+      "ad-lib",
+      "voix",
+      "dj",
+      "rap"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sel_boom_bap",
+   "recipes": true,
+   "name": "Sélection Boom bap",
+   "family": "Hip-hop",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_boom_bap-drum",
+    "sel_boom_bap-b",
+    "sel_boom_bap-c",
+    "lib-phrase-fs795746",
+    "lib-fs794524",
+    "lib-fs459419"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_boom_bap-drum/boom-bap-kick-01.wav"
+     ],
+     "kind": "kick",
+     "slug": "kick",
+     "label": "Grosse caisse",
+     "tags": [
+      "kick",
+      "boom bap"
+     ],
+     "max_seconds": 1.5
+    },
+    {
+     "pick": [
+      "sel_boom_bap-drum/boom-bap-snare-01.wav",
+      "sel_boom_bap-drum/boom-bap-snare-02.wav"
+     ],
+     "kind": "snare",
+     "slug": "snare",
+     "label": "Caisse claire",
+     "tags": [
+      "snare",
+      "boom bap"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_boom_bap-drum/boom-bap-clap-01.wav"
+     ],
+     "kind": "clap",
+     "slug": "clap",
+     "label": "Clap",
+     "tags": [
+      "clap",
+      "boom bap"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_boom_bap-b/boom-bap-808-05.mp3"
+     ],
+     "kind": "808",
+     "slug": "b808",
+     "label": "808",
+     "tags": [
+      "808",
+      "boom bap"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "lib-phrase-fs795746/phrase-fs795746.mp3"
+     ],
+     "kind": "bass",
+     "slug": "phrase",
+     "label": "Phrase de basse",
+     "tags": [
+      "basse",
+      "phrase"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_boom_bap-c/boom-bap-nappe-04.mp3",
+      "sel_boom_bap-c/boom-bap-nappe-01.mp3",
+      "sel_boom_bap-c/boom-bap-nappe-02.mp3",
+      "sel_boom_bap-c/boom-bap-nappe-03.mp3",
+      "sel_boom_bap-c/boom-bap-nappe-05.mp3",
+      "sel_boom_bap-c/boom-bap-nappe-06.mp3",
+      "sel_boom_bap-c/boom-bap-nappe-07.mp3",
+      "sel_boom_bap-c/boom-bap-nappe-08.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "boom bap",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_boom_bap-c/boom-bap-stab-01.mp3",
+      "sel_boom_bap-c/boom-bap-stab-02.mp3",
+      "sel_boom_bap-c/boom-bap-stab-04.mp3",
+      "sel_boom_bap-c/boom-bap-stab-05.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "boom bap",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_boom_bap-c/boom-bap-pluck-01.mp3",
+      "sel_boom_bap-c/boom-bap-pluck-02.mp3",
+      "sel_boom_bap-c/boom-bap-pluck-04.mp3",
+      "sel_boom_bap-c/boom-bap-pluck-05.mp3",
+      "sel_boom_bap-c/boom-bap-pluck-06.mp3",
+      "sel_boom_bap-c/boom-bap-pluck-07.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "pluck",
+     "label": "Pluck",
+     "tags": [
+      "boom bap",
+      "pluck"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "lib-fs794524/freesound-794524.mp3"
+     ],
+     "kind": "stab",
+     "slug": "orchestre",
+     "label": "Coup d'orchestre",
+     "tags": [
+      "orchestre",
+      "stab"
+     ],
+     "max_seconds": 0.8500000000000001
+    },
+    {
+     "pick": [
+      "lib-fs459419/boombap_fs459419.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_drill",
+   "recipes": true,
+   "name": "Sélection Drill",
+   "family": "Hip-hop",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_drill-drum",
+    "sel_drill-b",
+    "sel_drill-c",
+    "sel_drill-a"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_drill-drum/drill-snare-01.wav",
+      "sel_drill-drum/drill-snare-02.wav"
+     ],
+     "kind": "snare",
+     "slug": "snare",
+     "label": "Caisse claire",
+     "tags": [
+      "snare",
+      "drill"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_drill-drum/drill-charleston-ferme-01.wav",
+      "sel_drill-drum/drill-charleston-ferme-02.wav"
+     ],
+     "kind": "hat",
+     "slug": "hat",
+     "label": "Charleston",
+     "tags": [
+      "charleston",
+      "drill"
+     ],
+     "max_seconds": 0.8
+    },
+    {
+     "pick": [
+      "sel_drill-b/drill-808-05.mp3"
+     ],
+     "kind": "808",
+     "slug": "b808",
+     "label": "808",
+     "tags": [
+      "808",
+      "drill"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_drill-c/drill-nappe-01.mp3",
+      "sel_drill-c/drill-nappe-03.mp3",
+      "sel_drill-c/drill-nappe-04.mp3",
+      "sel_drill-c/drill-nappe-05.mp3",
+      "sel_drill-c/drill-nappe-06.mp3",
+      "sel_drill-c/drill-nappe-07.mp3",
+      "sel_drill-c/drill-nappe-08.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "drill",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_drill-c/drill-stab-01.mp3",
+      "sel_drill-c/drill-stab-02.mp3",
+      "sel_drill-c/drill-stab-03.mp3",
+      "sel_drill-c/drill-stab-04.mp3",
+      "sel_drill-c/drill-stab-05.mp3",
+      "sel_drill-c/drill-stab-06.mp3",
+      "sel_drill-c/drill-stab-07.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "drill",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_drill-c/drill-pluck-01.mp3",
+      "sel_drill-c/drill-pluck-02.mp3",
+      "sel_drill-c/drill-pluck-03.mp3",
+      "sel_drill-c/drill-pluck-04.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "pluck",
+     "label": "Pluck",
+     "tags": [
+      "drill",
+      "pluck"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_drill-a/drill-boucle-05.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_dnb",
+   "recipes": true,
+   "name": "Sélection Drum & bass",
+   "family": "Bass music",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_dnb-drum",
+    "sel_dnb-b",
+    "sel_dnb-essai",
+    "sel_dnb-iab",
+    "sel_dnb-c",
+    "sel_dnb-a",
+    "lib-sub-dnb-fs510041",
+    "lib-fs794524",
+    "lib-fs441049"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_dnb-drum/drum-and-bass-snare-01.wav",
+      "sel_dnb-drum/drum-and-bass-snare-02.wav"
+     ],
+     "kind": "snare",
+     "slug": "snare",
+     "label": "Caisse claire",
+     "tags": [
+      "snare",
+      "dnb"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_dnb-drum/drum-and-bass-clap-02.wav"
+     ],
+     "kind": "clap",
+     "slug": "clap",
+     "label": "Clap",
+     "tags": [
+      "clap",
+      "dnb"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_dnb-drum/drum-and-bass-charleston-ferme-01.wav",
+      "sel_dnb-drum/drum-and-bass-charleston-ferme-02.wav"
+     ],
+     "kind": "hat",
+     "slug": "hat",
+     "label": "Charleston",
+     "tags": [
+      "charleston",
+      "dnb"
+     ],
+     "max_seconds": 0.8
+    },
+    {
+     "pick": [
+      "sel_dnb-drum/drum-and-bass-charleston-ouvert-01.wav",
+      "sel_dnb-drum/drum-and-bass-charleston-ouvert-02.wav"
+     ],
+     "kind": "open_hat",
+     "slug": "open_hat",
+     "label": "Charleston ouvert",
+     "tags": [
+      "charleston ouvert",
+      "dnb"
+     ],
+     "max_seconds": 1.6
+    },
+    {
+     "pick": [
+      "sel_dnb-drum/drum-and-bass-percussion-01.wav",
+      "sel_dnb-drum/drum-and-bass-percussion-02.wav"
+     ],
+     "kind": "perc",
+     "slug": "perc",
+     "label": "Percussion",
+     "tags": [
+      "percussion",
+      "dnb"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_dnb-b/dnb-reese-02.mp3",
+      "sel_dnb-b/dnb-reese-05.mp3"
+     ],
+     "kind": "bass",
+     "slug": "reese",
+     "label": "Reese",
+     "tags": [
+      "reese",
+      "basse",
+      "dnb"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_dnb-b/dnb-sub-01.mp3",
+      "sel_dnb-b/dnb-sub-08.mp3",
+      "sel_dnb-essai/dnb-sub-raw-01.mp3",
+      "sel_dnb-essai/dnb-sub-raw-02.mp3",
+      "sel_dnb-essai/dnb-sub-raw-03.mp3",
+      "sel_dnb-essai/dnb-sub-raw-06.mp3",
+      "lib-sub-dnb-fs510041/sub-dnb-fs510041.mp3"
+     ],
+     "kind": "bass",
+     "slug": "sub",
+     "label": "Sub",
+     "tags": [
+      "sub",
+      "basse",
+      "dnb"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_dnb-b/dnb-808-04.mp3"
+     ],
+     "kind": "808",
+     "slug": "b808",
+     "label": "808",
+     "tags": [
+      "808",
+      "dnb"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_dnb-iab/dnb-growl-01.mp3",
+      "sel_dnb-iab/dnb-growl-02.mp3",
+      "sel_dnb-iab/dnb-growl-03.mp3",
+      "sel_dnb-iab/dnb-growl-04.mp3",
+      "sel_dnb-iab/dnb-growl-06.mp3",
+      "sel_dnb-iab/dnb-growl-08.mp3",
+      "sel_dnb-iab/dnb-growl-09.mp3",
+      "sel_dnb-iab/dnb-growl-10.mp3"
+     ],
+     "kind": "bass",
+     "slug": "growl",
+     "label": "Growl",
+     "tags": [
+      "growl",
+      "basse",
+      "dnb"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "sel_dnb-iab/dnb-wobble-01.mp3",
+      "sel_dnb-iab/dnb-wobble-02.mp3",
+      "sel_dnb-iab/dnb-wobble-03.mp3",
+      "sel_dnb-iab/dnb-wobble-04.mp3",
+      "sel_dnb-iab/dnb-wobble-05.mp3",
+      "sel_dnb-iab/dnb-wobble-06.mp3",
+      "sel_dnb-iab/dnb-wobble-07.mp3",
+      "sel_dnb-iab/dnb-wobble-08.mp3",
+      "sel_dnb-iab/dnb-wobble-09.mp3",
+      "sel_dnb-iab/dnb-wobble-10.mp3",
+      "sel_dnb-iab/dnb-wobble-11.mp3",
+      "sel_dnb-iab/dnb-wobble-12.mp3",
+      "sel_dnb-iab/dnb-wobble-15.mp3",
+      "sel_dnb-iab/dnb-wobble-16.mp3"
+     ],
+     "kind": "bass",
+     "slug": "wobble",
+     "label": "Wobble",
+     "tags": [
+      "wobble",
+      "basse",
+      "dnb"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "sel_dnb-c/dnb-nappe-01.mp3",
+      "sel_dnb-c/dnb-nappe-02.mp3",
+      "sel_dnb-c/dnb-nappe-03.mp3",
+      "sel_dnb-c/dnb-nappe-04.mp3",
+      "sel_dnb-c/dnb-nappe-05.mp3",
+      "sel_dnb-c/dnb-nappe-06.mp3",
+      "sel_dnb-c/dnb-nappe-07.mp3",
+      "sel_dnb-c/dnb-nappe-08.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "dnb",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_dnb-c/dnb-accords-01.mp3",
+      "sel_dnb-c/dnb-accords-02.mp3",
+      "sel_dnb-c/dnb-accords-04.mp3",
+      "sel_dnb-c/dnb-accords-05.mp3",
+      "sel_dnb-c/dnb-accords-06.mp3",
+      "sel_dnb-c/dnb-accords-07.mp3",
+      "sel_dnb-c/dnb-accords-08.mp3"
+     ],
+     "kind": "keys",
+     "slug": "accords",
+     "label": "Accords",
+     "tags": [
+      "dnb",
+      "accords"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_dnb-c/dnb-stab-01.mp3",
+      "sel_dnb-c/dnb-stab-06.mp3",
+      "sel_dnb-c/dnb-stab-02.mp3",
+      "sel_dnb-c/dnb-stab-04.mp3",
+      "sel_dnb-c/dnb-stab-05.mp3",
+      "sel_dnb-c/dnb-stab-07.mp3",
+      "sel_dnb-c/dnb-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "dnb",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_dnb-c/dnb-pluck-03.mp3",
+      "sel_dnb-c/dnb-pluck-04.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "pluck",
+     "label": "Pluck",
+     "tags": [
+      "dnb",
+      "pluck"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_dnb-c/dnb-stab-01.mp3",
+      "sel_dnb-c/dnb-stab-06.mp3"
+     ],
+     "kind": "loop",
+     "slug": "stab_phrase",
+     "label": "Phrase de stabs",
+     "tags": [
+      "dnb",
+      "stab",
+      "phrase"
+     ],
+     "max_seconds": 6.0
+    },
+    {
+     "pick": [
+      "lib-fs794524/freesound-794524.mp3"
+     ],
+     "kind": "stab",
+     "slug": "orchestre",
+     "label": "Coup d'orchestre",
+     "tags": [
+      "orchestre",
+      "stab"
+     ],
+     "max_seconds": 0.8500000000000001
+    },
+    {
+     "pick": [
+      "sel_dnb-a/drum-and-bass-boucle-05.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    },
+    {
+     "pick": [
+      "lib-fs441049/breakbeat_fs441049.mp3"
+     ],
+     "kind": "loop",
+     "slug": "break",
+     "label": "Break",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_dubstep",
+   "recipes": true,
+   "name": "Sélection Dubstep",
+   "family": "Bass music",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_dubstep-iab",
+    "lib-fs745491",
+    "lib-fs152355"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "lib-fs745491/dubstep_fs745491.mp3"
+     ],
+     "kind": "kick",
+     "slug": "kick",
+     "label": "Grosse caisse",
+     "tags": [
+      "kick",
+      "dubstep"
+     ],
+     "max_seconds": 1.5
+    },
+    {
+     "pick": [
+      "sel_dubstep-iab/dubstep-growl-03.mp3"
+     ],
+     "kind": "bass",
+     "slug": "growl",
+     "label": "Growl",
+     "tags": [
+      "growl",
+      "basse",
+      "dubstep"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "sel_dubstep-iab/dubstep-wobble-01.mp3",
+      "sel_dubstep-iab/dubstep-wobble-02.mp3",
+      "sel_dubstep-iab/dubstep-wobble-03.mp3",
+      "sel_dubstep-iab/dubstep-wobble-07.mp3",
+      "sel_dubstep-iab/dubstep-wobble-08.mp3",
+      "sel_dubstep-iab/dubstep-wobble-14.mp3",
+      "sel_dubstep-iab/dubstep-wobble-15.mp3",
+      "sel_dubstep-iab/dubstep-wobble-16.mp3"
+     ],
+     "kind": "bass",
+     "slug": "wobble",
+     "label": "Wobble",
+     "tags": [
+      "wobble",
+      "basse",
+      "dubstep"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "sel_dubstep-iab/dubstep-yoi-01.mp3",
+      "sel_dubstep-iab/dubstep-yoi-03.mp3",
+      "sel_dubstep-iab/dubstep-yoi-04.mp3"
+     ],
+     "kind": "bass",
+     "slug": "yoi",
+     "label": "Yoi",
+     "tags": [
+      "yoi",
+      "basse",
+      "dubstep"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-fs152355/dubstep_fs152355.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_edm",
+   "recipes": true,
+   "name": "Sélection EDM",
+   "family": "Techno",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_edm-drum",
+    "sel_edm-b",
+    "sel_edm-c",
+    "sel_edm-a",
+    "lib-phrase-fs795746",
+    "lib-fs794524"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_edm-drum/edm-snare-01.wav",
+      "sel_edm-drum/edm-snare-03.wav"
+     ],
+     "kind": "snare",
+     "slug": "snare",
+     "label": "Caisse claire",
+     "tags": [
+      "snare",
+      "edm"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_edm-drum/edm-clap-01.wav",
+      "sel_edm-drum/edm-clap-02.wav"
+     ],
+     "kind": "clap",
+     "slug": "clap",
+     "label": "Clap",
+     "tags": [
+      "clap",
+      "edm"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_edm-b/edm-reese-06.mp3",
+      "sel_edm-b/edm-reese-05.mp3"
+     ],
+     "kind": "bass",
+     "slug": "reese",
+     "label": "Reese",
+     "tags": [
+      "reese",
+      "basse",
+      "edm"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_edm-b/edm-808-06.mp3"
+     ],
+     "kind": "808",
+     "slug": "b808",
+     "label": "808",
+     "tags": [
+      "808",
+      "edm"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "lib-phrase-fs795746/phrase-fs795746.mp3"
+     ],
+     "kind": "bass",
+     "slug": "phrase",
+     "label": "Phrase de basse",
+     "tags": [
+      "basse",
+      "phrase"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_edm-c/edm-nappe-01.mp3",
+      "sel_edm-c/edm-nappe-02.mp3",
+      "sel_edm-c/edm-nappe-03.mp3",
+      "sel_edm-c/edm-nappe-05.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "edm",
+      "trance",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_edm-c/edm-accords-04.mp3",
+      "sel_edm-c/edm-accords-02.mp3"
+     ],
+     "kind": "keys",
+     "slug": "accords",
+     "label": "Accords",
+     "tags": [
+      "edm",
+      "trance",
+      "accords"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_edm-c/edm-stab-04.mp3",
+      "sel_edm-c/edm-stab-05.mp3",
+      "sel_edm-c/edm-stab-07.mp3",
+      "sel_edm-c/edm-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "edm",
+      "trance",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_edm-c/edm-pluck-01.mp3",
+      "sel_edm-c/edm-pluck-04.mp3",
+      "sel_edm-c/edm-pluck-05.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "pluck",
+     "label": "Pluck",
+     "tags": [
+      "edm",
+      "trance",
+      "pluck"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_edm-c/edm-arpege-01.mp3",
+      "sel_edm-c/edm-arpege-04.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "arpege",
+     "label": "Note d'arpège",
+     "tags": [
+      "edm",
+      "trance",
+      "arpège"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_edm-c/edm-effet-montant-01.mp3",
+      "sel_edm-c/edm-effet-impact-01.mp3",
+      "sel_edm-c/edm-effet-balayage-01.mp3"
+     ],
+     "kind": "fx",
+     "slug": "effet",
+     "label": "Effet",
+     "tags": [
+      "edm",
+      "trance",
+      "effet",
+      "montée"
+     ],
+     "max_seconds": 6.0
+    },
+    {
+     "pick": [
+      "lib-fs794524/freesound-794524.mp3"
+     ],
+     "kind": "stab",
+     "slug": "orchestre",
+     "label": "Coup d'orchestre",
+     "tags": [
+      "orchestre",
+      "stab"
+     ],
+     "max_seconds": 0.8500000000000001
+    },
+    {
+     "pick": [
+      "sel_edm-a/edm-boucle-02.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_house",
+   "recipes": true,
+   "name": "Sélection House",
+   "family": "House",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_house-b",
+    "sel_house-c",
+    "sel_house-a",
+    "lib-fs794524"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_house-b/house-808-08.mp3"
+     ],
+     "kind": "808",
+     "slug": "b808",
+     "label": "808",
+     "tags": [
+      "808",
+      "house"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_house-c/house-nappe-01.mp3",
+      "sel_house-c/house-nappe-02.mp3",
+      "sel_house-c/house-nappe-03.mp3",
+      "sel_house-c/house-nappe-04.mp3",
+      "sel_house-c/house-nappe-05.mp3",
+      "sel_house-c/house-nappe-06.mp3",
+      "sel_house-c/house-nappe-07.mp3",
+      "sel_house-c/house-nappe-08.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "house",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_house-c/house-stab-01.mp3",
+      "sel_house-c/house-stab-02.mp3",
+      "sel_house-c/house-stab-03.mp3",
+      "sel_house-c/house-stab-04.mp3",
+      "sel_house-c/house-stab-05.mp3",
+      "sel_house-c/house-stab-06.mp3",
+      "sel_house-c/house-stab-07.mp3",
+      "sel_house-c/house-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "house",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_house-c/house-pluck-01.mp3",
+      "sel_house-c/house-pluck-02.mp3",
+      "sel_house-c/house-pluck-03.mp3",
+      "sel_house-c/house-pluck-05.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "pluck",
+     "label": "Pluck",
+     "tags": [
+      "house",
+      "pluck"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "lib-fs794524/freesound-794524.mp3"
+     ],
+     "kind": "stab",
+     "slug": "orchestre",
+     "label": "Coup d'orchestre",
+     "tags": [
+      "orchestre",
+      "stab"
+     ],
+     "max_seconds": 0.8500000000000001
+    },
+    {
+     "pick": [
+      "sel_house-a/house-boucle-03.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_lofi",
+   "recipes": true,
+   "name": "Sélection Lo-fi",
+   "family": "Hip-hop",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_lofi-b",
+    "sel_lofi-c",
+    "sel_lofi-a",
+    "lib-wyzowl"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_lofi-b/lo-fi-808-05.mp3"
+     ],
+     "kind": "808",
+     "slug": "b808",
+     "label": "808",
+     "tags": [
+      "808",
+      "lo-fi"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_lofi-c/lo-fi-nappe-01.mp3",
+      "sel_lofi-c/lo-fi-nappe-02.mp3",
+      "sel_lofi-c/lo-fi-nappe-03.mp3",
+      "sel_lofi-c/lo-fi-nappe-04.mp3",
+      "sel_lofi-c/lo-fi-nappe-05.mp3",
+      "sel_lofi-c/lo-fi-nappe-06.mp3",
+      "sel_lofi-c/lo-fi-nappe-07.mp3",
+      "sel_lofi-c/lo-fi-nappe-08.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "lo-fi",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_lofi-c/lo-fi-stab-01.mp3",
+      "sel_lofi-c/lo-fi-stab-03.mp3",
+      "sel_lofi-c/lo-fi-stab-04.mp3",
+      "sel_lofi-c/lo-fi-stab-06.mp3",
+      "sel_lofi-c/lo-fi-stab-07.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "lo-fi",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "lib-wyzowl/wyzowl-faller-4s-strong.mp3"
+     ],
+     "kind": "fx",
+     "slug": "effet",
+     "label": "Effet",
+     "tags": [
+      "effet",
+      "descente",
+      "lo-fi"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_lofi-a/lo-fi-boucle-05.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_pop",
+   "recipes": true,
+   "name": "Sélection Pop",
+   "family": "Autres",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_pop-b",
+    "sel_pop-c",
+    "lib-phrase-fs795746"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_pop-b/pop-808-03.mp3"
+     ],
+     "kind": "808",
+     "slug": "b808",
+     "label": "808",
+     "tags": [
+      "808",
+      "pop"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "lib-phrase-fs795746/phrase-fs795746.mp3"
+     ],
+     "kind": "bass",
+     "slug": "phrase",
+     "label": "Phrase de basse",
+     "tags": [
+      "basse",
+      "phrase"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_pop-c/pop-nappe-01.mp3",
+      "sel_pop-c/pop-nappe-02.mp3",
+      "sel_pop-c/pop-nappe-03.mp3",
+      "sel_pop-c/pop-nappe-04.mp3",
+      "sel_pop-c/pop-nappe-05.mp3",
+      "sel_pop-c/pop-nappe-07.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "pop",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_pop-c/pop-stab-01.mp3",
+      "sel_pop-c/pop-stab-02.mp3",
+      "sel_pop-c/pop-stab-03.mp3",
+      "sel_pop-c/pop-stab-04.mp3",
+      "sel_pop-c/pop-stab-05.mp3",
+      "sel_pop-c/pop-stab-06.mp3",
+      "sel_pop-c/pop-stab-07.mp3",
+      "sel_pop-c/pop-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "pop",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    }
+   ]
+  },
+  {
+   "id": "sel_reggaeton",
+   "recipes": true,
+   "name": "Sélection Reggaeton et afro",
+   "family": "Autres",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_reggaeton-c",
+    "sel_reggaeton-a",
+    "lib-phrase-fs795746",
+    "lib-fs794524",
+    "lib-fs109981"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "lib-phrase-fs795746/phrase-fs795746.mp3"
+     ],
+     "kind": "bass",
+     "slug": "phrase",
+     "label": "Phrase de basse",
+     "tags": [
+      "basse",
+      "phrase"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_reggaeton-c/reggaeton-afro-stab-01.mp3",
+      "sel_reggaeton-c/reggaeton-afro-stab-02.mp3",
+      "sel_reggaeton-c/reggaeton-afro-stab-03.mp3",
+      "sel_reggaeton-c/reggaeton-afro-stab-05.mp3",
+      "sel_reggaeton-c/reggaeton-afro-stab-06.mp3",
+      "sel_reggaeton-c/reggaeton-afro-stab-07.mp3",
+      "sel_reggaeton-c/reggaeton-afro-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "reggaeton",
+      "afro",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "lib-fs794524/freesound-794524.mp3"
+     ],
+     "kind": "stab",
+     "slug": "orchestre",
+     "label": "Coup d'orchestre",
+     "tags": [
+      "orchestre",
+      "stab"
+     ],
+     "max_seconds": 0.8500000000000001
+    },
+    {
+     "pick": [
+      "sel_reggaeton-a/reggaeton-afro-boucle-08.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    },
+    {
+     "pick": [
+      "lib-fs109981/afro-latin-perc_fs109981.mp3"
+     ],
+     "kind": "loop",
+     "slug": "percus",
+     "label": "Percussions",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_rnb",
+   "recipes": true,
+   "name": "Sélection R&B et garage",
+   "family": "House",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_rnb-c",
+    "lib-fs484756",
+    "lib-wyzowl"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_rnb-c/rnb-nappe-01.mp3",
+      "sel_rnb-c/rnb-nappe-02.mp3",
+      "sel_rnb-c/rnb-nappe-03.mp3",
+      "sel_rnb-c/rnb-nappe-04.mp3",
+      "sel_rnb-c/rnb-nappe-07.mp3",
+      "sel_rnb-c/rnb-nappe-08.mp3"
+     ],
+     "kind": "pad",
+     "slug": "nappe",
+     "label": "Nappe",
+     "tags": [
+      "r&b",
+      "garage",
+      "nappe",
+      "pad"
+     ],
+     "max_seconds": 4.0
+    },
+    {
+     "pick": [
+      "sel_rnb-c/rnb-stab-05.mp3",
+      "sel_rnb-c/rnb-stab-02.mp3",
+      "sel_rnb-c/rnb-stab-04.mp3",
+      "sel_rnb-c/rnb-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "r&b",
+      "garage",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_rnb-c/rnb-stab-05.mp3"
+     ],
+     "kind": "loop",
+     "slug": "stab_phrase",
+     "label": "Phrase de stabs",
+     "tags": [
+      "r&b",
+      "garage",
+      "stab",
+      "phrase"
+     ],
+     "max_seconds": 6.0
+    },
+    {
+     "pick": [
+      "lib-fs484756/freesound-484756.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "pluck_libre",
+     "label": "Synthé doux",
+     "tags": [
+      "pluck",
+      "r&b"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "lib-wyzowl/wyzowl-faller-4s-strong.mp3"
+     ],
+     "kind": "fx",
+     "slug": "effet",
+     "label": "Effet",
+     "tags": [
+      "effet",
+      "descente",
+      "r&b"
+     ],
+     "max_seconds": 4.0
+    }
+   ]
+  },
+  {
+   "id": "sel_synthwave",
+   "recipes": true,
+   "name": "Sélection Synthwave",
+   "family": "Autres",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_synthwave-c",
+    "lib-fs794524"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_synthwave-c/synthwave-stab-01.mp3",
+      "sel_synthwave-c/synthwave-stab-03.mp3",
+      "sel_synthwave-c/synthwave-stab-04.mp3",
+      "sel_synthwave-c/synthwave-stab-05.mp3",
+      "sel_synthwave-c/synthwave-stab-06.mp3",
+      "sel_synthwave-c/synthwave-stab-07.mp3",
+      "sel_synthwave-c/synthwave-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "synthwave",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "lib-fs794524/freesound-794524.mp3"
+     ],
+     "kind": "stab",
+     "slug": "orchestre",
+     "label": "Coup d'orchestre",
+     "tags": [
+      "orchestre",
+      "stab"
+     ],
+     "max_seconds": 0.8500000000000001
+    }
+   ]
+  },
+  {
+   "id": "sel_techno",
+   "recipes": true,
+   "name": "Sélection Techno",
+   "family": "Techno",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_techno-drum",
+    "sel_techno-b",
+    "sel_techno-essai",
+    "sel_techno-c",
+    "sel_techno-a",
+    "lib-fs794524"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_techno-drum/techno-clap-01.wav"
+     ],
+     "kind": "clap",
+     "slug": "clap",
+     "label": "Clap",
+     "tags": [
+      "clap",
+      "techno"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_techno-drum/techno-snare-01.wav",
+      "sel_techno-drum/techno-snare-03.wav"
+     ],
+     "kind": "snare",
+     "slug": "snare",
+     "label": "Caisse claire",
+     "tags": [
+      "snare",
+      "techno"
+     ],
+     "max_seconds": 1.2
+    },
+    {
+     "pick": [
+      "sel_techno-b/techno-sub-01.mp3",
+      "sel_techno-b/techno-sub-07.mp3",
+      "sel_techno-essai/techno-sub-lp-01.mp3",
+      "sel_techno-essai/techno-sub-lp-02.mp3",
+      "sel_techno-essai/techno-sub-lp-03.mp3",
+      "sel_techno-essai/techno-sub-lp-04.mp3",
+      "sel_techno-essai/techno-sub-lp-05.mp3",
+      "sel_techno-essai/techno-sub-lp-06.mp3",
+      "sel_techno-essai/techno-sub-raw-01.mp3"
+     ],
+     "kind": "bass",
+     "slug": "sub",
+     "label": "Sub",
+     "tags": [
+      "sub",
+      "basse",
+      "techno"
+     ],
+     "max_seconds": 2.5
+    },
+    {
+     "pick": [
+      "sel_techno-b/techno-phrase-03.mp3",
+      "sel_techno-b/techno-phrase-07.mp3"
+     ],
+     "kind": "bass",
+     "slug": "phrase",
+     "label": "Phrase de basse",
+     "tags": [
+      "basse",
+      "phrase",
+      "techno"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_techno-c/techno-stab-01.mp3",
+      "sel_techno-c/techno-stab-02.mp3",
+      "sel_techno-c/techno-stab-03.mp3",
+      "sel_techno-c/techno-stab-04.mp3",
+      "sel_techno-c/techno-stab-06.mp3",
+      "sel_techno-c/techno-stab-07.mp3",
+      "sel_techno-c/techno-stab-08.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "techno",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_techno-c/techno-pluck-01.mp3",
+      "sel_techno-c/techno-pluck-02.mp3",
+      "sel_techno-c/techno-pluck-03.mp3",
+      "sel_techno-c/techno-pluck-04.mp3",
+      "sel_techno-c/techno-pluck-05.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "pluck",
+     "label": "Pluck",
+     "tags": [
+      "techno",
+      "pluck"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "sel_techno-c/techno-arpege-02.mp3",
+      "sel_techno-c/techno-arpege-01.mp3"
+     ],
+     "kind": "pluck",
+     "slug": "arpege",
+     "label": "Note d'arpège",
+     "tags": [
+      "techno",
+      "arpège"
+     ],
+     "max_seconds": 0.6
+    },
+    {
+     "pick": [
+      "lib-fs794524/freesound-794524.mp3"
+     ],
+     "kind": "stab",
+     "slug": "orchestre",
+     "label": "Coup d'orchestre",
+     "tags": [
+      "orchestre",
+      "stab"
+     ],
+     "max_seconds": 0.8500000000000001
+    },
+    {
+     "pick": [
+      "sel_techno-a/techno-boucle-07.mp3"
+     ],
+     "kind": "loop",
+     "slug": "boucle",
+     "label": "Boucle",
+     "tags": [
+      "boucle",
+      "batterie"
+     ],
+     "max_seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "sel_trap",
+   "recipes": true,
+   "name": "Sélection Trap",
+   "family": "Hip-hop",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "sel_trap-c"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "sel_trap-c/trap-stab-07.mp3",
+      "sel_trap-c/trap-stab-08.mp3",
+      "sel_trap-c/trap-stab-02.mp3",
+      "sel_trap-c/trap-stab-03.mp3"
+     ],
+     "kind": "stab",
+     "slug": "stab",
+     "label": "Stab",
+     "tags": [
+      "trap",
+      "stab"
+     ],
+     "max_seconds": 0.45
+    },
+    {
+     "pick": [
+      "sel_trap-c/trap-stab-07.mp3",
+      "sel_trap-c/trap-stab-08.mp3"
+     ],
+     "kind": "loop",
+     "slug": "stab_phrase",
+     "label": "Phrase de stabs",
+     "tags": [
+      "trap",
+      "stab",
+      "phrase"
+     ],
+     "max_seconds": 6.0
+    }
+   ]
+  },
+  {
+   "id": "sel_hard",
+   "recipes": true,
+   "name": "Sélection Hard",
+   "family": "Techno",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "lib-fs536545"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "lib-fs536545/hardstyle_fs536545.mp3"
+     ],
+     "kind": "kick",
+     "slug": "kick",
+     "label": "Grosse caisse",
+     "tags": [
+      "kick",
+      "hardstyle",
+      "gabber"
+     ],
+     "max_seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "libres_basses",
+   "recipes": true,
+   "name": "Basses libres",
+   "family": "Bass music",
+   "version": 1,
+   "max_seconds": 3.0,
+   "rate": 48000,
+   "sources": [
+    "lib-growl-fs801942",
+    "lib-wobble-fs384920",
+    "lib-distordue-fs442122",
+    "lib-acid-fs361275",
+    "lib-moog-fs506109",
+    "lib-contrebasse-pizz-smolken",
+    "lib-basse-electrique-smolken",
+    "lib-donk-sourceguy",
+    "lib-lofi-8bits-fs699753",
+    "lib-pluck-fs424452",
+    "lib-saw-fs73004",
+    "lib-slap-synthe-fs721330",
+    "lib-reese-distordue-fs367310",
+    "lib-reese-fs528751",
+    "lib-sub-dnb-fs510041",
+    "lib-sub-techno-fs83550",
+    "lib-phrase-fs795746",
+    "lib-neuro-fs876014",
+    "lib-contrebasse-loop-fs620628"
+   ],
+   "rules": [
+    {
+     "pick": [
+      "lib-growl-fs801942/growl-fs801942.mp3"
+     ],
+     "kind": "bass",
+     "slug": "growl",
+     "label": "Growl dubstep",
+     "tags": [
+      "basse",
+      "growl dubstep"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-wobble-fs384920/wobble-fs384920.mp3"
+     ],
+     "kind": "bass",
+     "slug": "wobble",
+     "label": "Wobble",
+     "tags": [
+      "basse",
+      "wobble"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-distordue-fs442122/distordue-fs442122.mp3"
+     ],
+     "kind": "bass",
+     "slug": "distordue",
+     "label": "Basse distordue",
+     "tags": [
+      "basse",
+      "basse distordue"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-acid-fs361275/acid-fs361275.mp3"
+     ],
+     "kind": "bass",
+     "slug": "acid",
+     "label": "Acid",
+     "tags": [
+      "basse",
+      "acid"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-moog-fs506109/moog-fs506109.mp3"
+     ],
+     "kind": "bass",
+     "slug": "moog",
+     "label": "Basse analogique",
+     "tags": [
+      "basse",
+      "basse analogique"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-contrebasse-pizz-smolken/contrebasse-pizz-smolken.mp3"
+     ],
+     "kind": "bass",
+     "slug": "contrebasse",
+     "label": "Contrebasse pizz",
+     "tags": [
+      "basse",
+      "contrebasse pizz"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-basse-electrique-smolken/basse-electrique-smolken.mp3"
+     ],
+     "kind": "bass",
+     "slug": "electrique",
+     "label": "Basse électrique",
+     "tags": [
+      "basse",
+      "basse électrique"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-donk-sourceguy/donk-sourceguy.mp3"
+     ],
+     "kind": "bass",
+     "slug": "donk",
+     "label": "Donk",
+     "tags": [
+      "basse",
+      "donk"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-lofi-8bits-fs699753/lofi-8bits-fs699753.mp3"
+     ],
+     "kind": "bass",
+     "slug": "lofi",
+     "label": "Basse lo-fi 8 bits",
+     "tags": [
+      "basse",
+      "basse lo-fi 8 bits"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-pluck-fs424452/pluck-fs424452.mp3"
+     ],
+     "kind": "bass",
+     "slug": "pluck",
+     "label": "Basse pluck",
+     "tags": [
+      "basse",
+      "basse pluck"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-saw-fs73004/saw-fs73004.mp3"
+     ],
+     "kind": "bass",
+     "slug": "saw",
+     "label": "Basse saw",
+     "tags": [
+      "basse",
+      "basse saw"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-slap-synthe-fs721330/slap-synthe-fs721330.mp3"
+     ],
+     "kind": "bass",
+     "slug": "slap",
+     "label": "Slap synthé",
+     "tags": [
+      "basse",
+      "slap synthé"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-reese-distordue-fs367310/reese-distordue-fs367310.mp3"
+     ],
+     "kind": "bass",
+     "slug": "reese",
+     "label": "Reese distordue",
+     "tags": [
+      "basse",
+      "reese distordue"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-reese-fs528751/reese-fs528751.mp3"
+     ],
+     "kind": "bass",
+     "slug": "reese2",
+     "label": "Reese",
+     "tags": [
+      "basse",
+      "reese"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-sub-dnb-fs510041/sub-dnb-fs510041.mp3"
+     ],
+     "kind": "bass",
+     "slug": "sub",
+     "label": "Sub",
+     "tags": [
+      "basse",
+      "sub"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-sub-techno-fs83550/sub-techno-fs83550.mp3"
+     ],
+     "kind": "bass",
+     "slug": "sub_techno",
+     "label": "Sub techno",
+     "tags": [
+      "basse",
+      "sub techno"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-phrase-fs795746/phrase-fs795746.mp3"
+     ],
+     "kind": "bass",
+     "slug": "phrase",
+     "label": "Phrase de basse",
+     "tags": [
+      "basse",
+      "phrase de basse"
+     ],
+     "max_seconds": 3.0
+    },
+    {
+     "pick": [
+      "lib-neuro-fs876014/neuro-fs876014.mp3"
+     ],
+     "kind": "loop",
+     "slug": "neuro",
+     "label": "Boucle neuro",
+     "tags": [
+      "basse",
+      "boucle neuro"
+     ],
+     "max_seconds": 8.0
+    },
+    {
+     "pick": [
+      "lib-contrebasse-loop-fs620628/contrebasse-loop-fs620628.mp3"
+     ],
+     "kind": "loop",
+     "slug": "contrebasse_boucle",
+     "label": "Boucle contrebasse",
+     "tags": [
+      "basse",
+      "boucle contrebasse"
+     ],
+     "max_seconds": 8.0
     }
    ]
   }

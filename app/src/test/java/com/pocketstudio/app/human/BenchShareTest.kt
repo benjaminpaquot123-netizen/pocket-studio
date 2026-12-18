@@ -1,5 +1,6 @@
 package com.pocketstudio.app.human
 
+import com.pocketstudio.app.oneShare
 import android.content.Intent
 import android.media.MediaFormat
 import android.os.Looper
@@ -119,7 +120,7 @@ class BenchShareTest {
             // The Mode simple's tab by its tag (its word is « Partager » since the owner's answer 1A: the same as the button's).
             if (shown("tab_Envoyer")) tap("tab_Envoyer") else tap("tab_simple_Envoyer")
         } else {
-            tap("top_share")
+            tap(compose.oneShare())
         }
         assertTrue("« Partager » in sight", shown("share_go"))
     }
@@ -236,7 +237,7 @@ class BenchShareTest {
             session.edit { StudioDrums.withDnbKit(TutoTarget.of("jump_up")!!.song.copy(name = "Mon projet 1")) }
         })
         pass(1500)
-        tap("top_share")
+        tap(compose.oneShare())
         assertTrue("« Partager » in sight", shown("share_go"))
         val words = compose.onNodeWithTag("share_go").fetchSemanticsNode().config
             .getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
@@ -306,7 +307,7 @@ class BenchShareTest {
         assertTrue(h.vm.export.value.files.isEmpty())
         // « Partager » works again.
         engine.renderMs = BenchEngine.RENDER_MS
-        tap("top_share")
+        tap(compose.oneShare())
         tap("share_go")
         assertEquals(1, awaitMenu().size)
     }

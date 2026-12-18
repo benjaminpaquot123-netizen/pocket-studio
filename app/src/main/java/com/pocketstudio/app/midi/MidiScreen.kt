@@ -27,6 +27,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.ui.MonoStyle
@@ -48,6 +57,8 @@ class MidiActions(
     val scanBluetooth: () -> Unit = {},
     val setFollowClock: (Boolean) -> Unit = {},
     val setSendClock: (Boolean) -> Unit = {},
+    /** « Importer des notes »: a MIDI file's notes into the current scene (null: the song's own view model does it). */
+    val importMidi: ((android.net.Uri) -> Unit)? = null,
 )
 
 /** MIDI learn: knobs already mapped, settings that can be, the one waiting for a knob. */
@@ -110,7 +121,9 @@ fun MidiScreen(
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
             }
-            controller?.invoke()
+            MidiFileCard(actions)
+            // ACID-ASSIST-1, LP-64: without MIDI, said once above, the MIDI settings below are greyed and do not answer.
+            NoMidiGreyed(ui.available, "midi_greyed_controller") { controller?.invoke() }
             NeonCard {
                 SectionLabel(tr("Horloge"))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -119,7 +132,7 @@ fun MidiScreen(
                         Text(tr("Tempo, départ et arrêt viennent de l'autre machine (boîte à rythmes, ordinateur…)."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
-                    Switch(checked = ui.followClock, onCheckedChange = actions.setFollowClock, modifier = Modifier.testTag("midi_follow").named(tr("Suivre l'horloge MIDI")))
+                    Switch(checked = ui.followClock, onCheckedChange = actions.setFollowClock, enabled = ui.available, modifier = Modifier.testTag("midi_follow").named(tr("Suivre l'horloge MIDI")))
                 }
                 ui.clockBpm?.let { Text(tr("Tempo reçu : %.1f BPM", it), style = MonoStyle, color = Neon.Cyan) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -128,18 +141,76 @@ fun MidiScreen(
                         Text(tr("L'appareil branché suit ton tempo, ton départ et ton arrêt."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
-                    Switch(checked = ui.sendClock, onCheckedChange = actions.setSendClock, modifier = Modifier.testTag("midi_send_clock").named(tr("Envoyer l'horloge MIDI")))
+                    Switch(checked = ui.sendClock, onCheckedChange = actions.setSendClock, enabled = ui.available, modifier = Modifier.testTag("midi_send_clock").named(tr("Envoyer l'horloge MIDI")))
                 }
             }
             // The automatic knobs first (phase 39): MIDI learn is for whoever wants more.
-            autoKnobs?.invoke()
-            LearnCard(learn)
+            NoMidiGreyed(ui.available, "midi_greyed_knobs") { autoKnobs?.invoke() }
+            LearnCard(learn, ui.available)
         }
     }
 }
 
+/**
+ * F16, LP-62: a MIDI file imported from the MIDI page too (it was only in the Synthé's « Importer des notes »), with or
+ * without a keyboard: its notes go into the current scene (piano roll, drum pads, tempo), as from the Synthé.
+ */
 @Composable
-private fun LearnCard(learn: LearnUi) {
+private fun MidiFileCard(actions: MidiActions) {
+    val owner = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val import = actions.importMidi
+        if (import != null) {
+            import(uri)
+        } else if (owner != null) {
+            // The same view model as the app's (one store, no navigation graph): the import lands in the song shown.
+            androidx.lifecycle.ViewModelProvider(owner)[com.pocketstudio.app.rhythm.RhythmViewModel::class.java].importMidi(uri)
+        }
+    }
+    NeonCard {
+        SectionLabel(tr("Fichier MIDI"))
+        OutlinedButton(
+            onClick = { pick.launch(arrayOf("audio/midi", "audio/x-midi", "application/x-midi", "application/octet-stream")) },
+            modifier = Modifier.fillMaxWidth().testTag("midi_import"),
+        ) {
+            Text(tr("Importer des notes"))
+        }
+        Text(tr("  Un fichier MIDI (.mid)").trim(), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+    }
+}
+
+/**
+ * ACID-ASSIST-1, LP-64: [content] as it is with MIDI, else faded and deaf: no touch reaches it, TalkBack and the keyboard
+ * do not see its controls (the page above says why once), and a vertical drag started on it still scrolls the page,
+ * handed to the parent scroll through nested scroll.
+ */
+@Composable
+private fun NoMidiGreyed(available: Boolean, tag: String, content: @Composable () -> Unit) {
+    if (available) { content(); return }
+    val dispatcher = remember { NestedScrollDispatcher() }
+    val connection = remember { object : NestedScrollConnection {} }
+    Box(
+        Modifier.testTag(tag).alpha(0.38f).nestedScroll(connection, dispatcher).pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) {
+                    awaitPointerEvent(PointerEventPass.Initial).changes.forEach { change ->
+                        val dy = change.position.y - change.previousPosition.y
+                        if (change.pressed && change.previousPressed && dy != 0f) {
+                            dispatcher.dispatchPostScroll(Offset.Zero, Offset(0f, dy), NestedScrollSource.UserInput)
+                        }
+                        change.consume()
+                    }
+                }
+            }
+        },
+    ) { Box(Modifier.clearAndSetSemantics { }) { content() } }
+}
+
+@Composable
+private fun LearnCard(learn: LearnUi, available: Boolean = true) {
     NeonCard(modifier = Modifier.testTag("midi_learn")) {
         SectionLabel(tr("Boutons du contrôleur (MIDI learn)"), help = Glossary.MIDI_LEARN)
         Text(
@@ -159,7 +230,7 @@ private fun LearnCard(learn: LearnUi) {
         } else {
             var open by remember { mutableStateOf(false) }
             Box {
-                OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().testTag("midi_learn_add")) { Text(tr("Associer un bouton")) }
+                OutlinedButton(onClick = { open = true }, enabled = available, modifier = Modifier.fillMaxWidth().testTag("midi_learn_add")) { Text(tr("Associer un bouton")) }
                 ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                     learn.targets.forEach { (label, key) ->
                         DropdownMenuItem(text = { Text(label) }, onClick = { open = false; learn.learn(key) })

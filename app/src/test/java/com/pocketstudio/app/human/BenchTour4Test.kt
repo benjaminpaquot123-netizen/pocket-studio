@@ -178,12 +178,13 @@ class BenchTour4Test : HumanTester("tour4") {
         act("touche ${menu.first} ${menu.second}")
         tapText("Renommer")
         waitFor("the rename window") { centerOf("project_name_field") != null }
-        // The seats' way: ✕ first, the field never touched. Nothing holds the cursor: said, the name stays empty.
-        assertFalse("the window opened gives the cursor to no field (a phone shows no keyboard)\n" + focusReport(), BenchWindows.focusedTextField())
+        // The seats' way: ✕ first, the field never touched. Replaced by DIALOG-43 (remplacé par DIALOG-43): the window
+        // opened gives the cursor to the name field, ✕ keeps it there, and the name is typed without a touch.
+        assertTrue("the window opened gives the cursor to the name field (DIALOG-43)\n" + focusReport(), BenchWindows.focusedTextField())
         tap("name_clear")
         val blind = act("ecris Morceau de Max v3")
-        assertTrue(blind, "touche d'abord le champ" in blind)
-        assertEquals("nothing typed blind", "", fieldText("project_name_field"))
+        assertFalse(blind, "touche d'abord le champ" in blind)
+        assertEquals("typed at once (DIALOG-43)", "Morceau de Max v3", fieldText("project_name_field"))
         // A finger's way: the field touched (the cursor comes), ✕, the name typed.
         tap("project_name_field")
         act("ecris Ancien nom")

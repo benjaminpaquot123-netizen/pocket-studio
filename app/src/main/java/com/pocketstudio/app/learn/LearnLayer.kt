@@ -3,6 +3,7 @@ package com.pocketstudio.app.learn
 import com.pocketstudio.ui.ScaledDialog
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -19,6 +20,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.learn.SoundGlossary
 import com.pocketstudio.ui.LocalHelpListen
+import com.pocketstudio.ui.LocalHelpPlaying
 
 /**
  * Opens the glossary from anywhere (Aide, Réglages, a « ? »): [open] with the word to look for ("" for all).
@@ -61,14 +63,22 @@ fun LearnLayer(content: @Composable () -> Unit) {
             stop = learnVm::stop,
         )
     }
+    // DIALOG-09 (lot RESTES-4): a help's « ▶ Écouter un exemple » plays (or stops) its example where it is, the help
+    // staying open, instead of closing it for the glossary's page.
+    val wordOf: (com.pocketstudio.ui.Help) -> com.pocketstudio.model.learn.SoundWord? = remember {
+        { help -> SoundGlossary.forHelp(help.term) ?: SoundGlossary.forHelp(I18n.frenchOf(help.term)) }
+    }
     val listen: (com.pocketstudio.ui.Help) -> (() -> Unit)? = remember {
+        { help -> wordOf(help)?.let { word -> { learnVm.toggle(word) } } }
+    }
+    val helpPlaying: @Composable (com.pocketstudio.ui.Help) -> Boolean = remember {
         { help ->
-            (SoundGlossary.forHelp(help.term) ?: SoundGlossary.forHelp(I18n.frenchOf(help.term)))?.let { word ->
-                { query = word.term; learnVm.play(word) }
-            }
+            val now by learnVm.playing.collectAsStateWithLifecycle()
+            val key = remember(help) { wordOf(help)?.key }
+            key != null && now?.key == key
         }
     }
-    CompositionLocalProvider(LocalLearn provides host, LocalHelpListen provides listen) {
+    CompositionLocalProvider(LocalLearn provides host, LocalHelpListen provides listen, LocalHelpPlaying provides helpPlaying) {
         content()
         query?.let { q ->
             val playing by learnVm.playing.collectAsStateWithLifecycle()
@@ -76,6 +86,21 @@ fun LearnLayer(content: @Composable () -> Unit) {
             ScaledDialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
                 GlossaryPage(q, playing, GlossaryActions(search = { query = it }, toggle = learnVm::toggle, close = close))
             }
+        }
+        // DIALOG-09: an example that could not play says so, instead of its ▶ going quiet.
+        val failed by learnVm.failed.collectAsStateWithLifecycle()
+        if (failed != null) {
+            com.pocketstudio.ui.ScaledAlertDialog(
+                onDismissRequest = learnVm::dismissFailure,
+                confirmButton = {
+                    androidx.compose.material3.TextButton(onClick = learnVm::dismissFailure) {
+                        androidx.compose.material3.Text(com.pocketstudio.model.i18n.tr("Compris"))
+                    }
+                },
+                text = { androidx.compose.material3.Text(com.pocketstudio.model.i18n.tr("Cette écoute n'a pas pu être préparée : réessaie dans un instant.")) },
+                containerColor = com.pocketstudio.ui.Neon.Surface,
+                modifier = androidx.compose.ui.Modifier.testTag("learn_play_failed"),
+            )
         }
     }
 }

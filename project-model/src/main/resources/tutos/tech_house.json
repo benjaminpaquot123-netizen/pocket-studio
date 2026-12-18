@@ -28,7 +28,7 @@
         },
         {
           "id": "tempo",
-          "text": "À toi : règle le tempo sur 126 BPM. « Je le fais » ouvre la fiche Tempo.",
+          "text": "À toi : règle le tempo sur 126 BPM. « Y aller » ouvre la fiche Tempo.",
           "textPro": "À toi : règle le tempo sur 126 BPM, le point idéal de la tech house (125 à 128).",
           "check": "tempo",
           "spot": "tempo",
@@ -37,8 +37,8 @@
         },
         {
           "id": "key",
-          "text": "À toi : mets le morceau en Sol, gamme « Mineure ». « Je le fais » ouvre la fiche Tonalité.",
-          "textPro": "À toi : règle la tonalité sur Sol mineur. Un seul accord tout le morceau : la basse fait la mélodie. « Je le fais » ouvre la fiche Tonalité.",
+          "text": "À toi : mets le morceau en Sol, gamme « Mineure ». « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Sol mineur. Un seul accord tout le morceau : la basse fait la mélodie. « Y aller » ouvre la fiche Tonalité.",
           "check": "key",
           "spot": "tuto.key",
           "listen": "parts:bass",
@@ -145,7 +145,7 @@
         },
         {
           "id": "bass_2",
-          "text": "À toi : touche les 8 notes de la mesure 2.",
+          "text": "À toi : touche les 7 notes de la mesure 2.",
           "levels": "f",
           "check": "notes:bass",
           "length": 48,
@@ -430,7 +430,8 @@
         },
         {
           "id": "crash",
-          "text": "À toi : une cymbale sur la toute première case de « Drop B ».",
+          "text": "À toi : une cymbale sur la toute première case de « Drop B ». Touche cette case.",
+          "textPro": "À toi : une cymbale sur la toute première case de « Drop B ».",
           "check": "crash",
           "spot": "rhythm.pattern",
           "part": "Drop B",

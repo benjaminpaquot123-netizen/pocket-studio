@@ -78,6 +78,8 @@ fun PadLiveRoute(
     // Lot B3: the challenge, « Partager ma perf ».
     val challenge by vm.padLive.challenge.ui.collectAsStateWithLifecycle()
     val stems by vm.padLive.perf.stems.collectAsStateWithLifecycle()
+    // Lot L22, RET-177: the first loop with a tempo says so here too, « Annuler » at hand.
+    val tempoSet by vm.tempoSet.collectAsStateWithLifecycle()
     LaunchedEffect(live.project.live, live.project.padLive.shownPage) { vm.padLive.challenge.refresh() }
     val export by vm.export.collectAsStateWithLifecycle()
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -127,7 +129,7 @@ fun PadLiveRoute(
             ui,
             PadLiveActions(
                 back = close,
-                togglePlay = vm::togglePlay,
+                togglePlay = vm.padLive::play,
                 nudgeTempo = vm::nudgeTempo,
                 openTempo = { tempoOpen = true },
                 touch = vm.padLive::touch,
@@ -177,6 +179,7 @@ fun PadLiveRoute(
             clockOf = live.clockOf,
             record = { RecordButton(live.take) { vm.padLive.record(actions.record) } },
             readLevels = if (com.pocketstudio.engine.NativeEngine.isNative) com.pocketstudio.engine.NativeEngine::clipLevels else null,
+            banner = tempoSet?.let { set -> { com.pocketstudio.app.ui.TempoBanner(set, undo = vm::undoTempoSet, dismiss = vm::dismissTempoSet) } },
         )
     }
     if (perfOpen) {

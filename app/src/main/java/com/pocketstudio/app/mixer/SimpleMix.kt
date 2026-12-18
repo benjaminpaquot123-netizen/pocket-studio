@@ -1,14 +1,13 @@
 package com.pocketstudio.app.mixer
 
-import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,16 +44,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -73,6 +76,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.pocketstudio.app.learn.spot
 import com.pocketstudio.app.rhythm.AloneListen
 import com.pocketstudio.app.rhythm.AloneTarget
 import com.pocketstudio.app.ui.SimpleTrack
@@ -83,8 +87,9 @@ import com.pocketstudio.model.guide.MixTip
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
-import com.pocketstudio.ui.fadingHorizontalScroll
+import com.pocketstudio.ui.fadingEdges
 import kotlin.math.log10
+import kotlin.math.roundToInt
 
 /** What the Mode simple's « Mix » tab shows: the project's name, its tracks (the drums with their sounds), the master, the tip. */
 class SimpleMixUi(
@@ -200,8 +205,14 @@ fun SimpleMixScreen(
         meterPads(shownPads)
         onDispose { meterPads(emptySet()) }
     }
+    // COQUILLE-7, SEA-39: the Guide's panel (or the tutorial's card) opened under the Mix leaves the page shorter: the
+    // faders are brought back whole into view instead of staying cut under the panel.
+    val faders = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var shrunk by remember { mutableStateOf(0) }
+    var lastHeight by remember { mutableStateOf(0) }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp).testTag("simple_mix"),
+        Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height }
+            .verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp).testTag("simple_mix"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(
@@ -228,8 +239,25 @@ fun SimpleMixScreen(
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Neon.Cyan.copy(alpha = 0.12f))
                 .drawStartBar(Neon.Cyan).padding(start = 12.dp, end = 8.dp, top = 6.dp, bottom = 6.dp).testTag("mix_hint"),
         )
-        androidx.compose.runtime.CompositionLocalProvider(LocalAloneResumes provides (ui.listening?.resume == true)) {
-        Row(Modifier.fillMaxWidth().fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Tour 9 (F026, F027): the heads' one size and height (a strip's head is 2 dp in from 6 dp of padding).
+        val heads = remember(ui.tracks, com.pocketstudio.model.i18n.I18n.lang) { ui.tracks.map { t -> (if (t.pads.isNotEmpty()) t.name + " ▸" else t.name) to (STRIP_W - 16.dp) } + (tr("Sortie") to STRIP_W) }
+        androidx.compose.runtime.CompositionLocalProvider(
+            LocalAloneResumes provides (ui.listening?.resume == true), LocalHeadLook provides rememberHeadLook(heads),
+        ) {
+        val strips = rememberScrollState()
+        // SEA-39: the faders' band in the row (a strip's 6 dp padding, its head, 6 dp), a little room around it.
+        val headH = LocalHeadLook.current?.height ?: 40.dp
+        val density = LocalDensity.current
+        // Not while the tutorial runs: its own reveal brings in the control a step names (two requests cancel each other).
+        androidx.compose.runtime.LaunchedEffect(shrunk) {
+            if (shrunk > 0 && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
+                val top = (12.dp + headH - 4.dp).toPx()
+                faders.bringIntoView(androidx.compose.ui.geometry.Rect(0f, top, 1f, top + (FADER_H + 8.dp).toPx()))
+            }
+        }
+        // The tab sits beside the strips, never over them: it covers no control and the row's own end stays faded.
+        Row(Modifier.bringIntoViewRequester(faders), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f).fadingEdges(strips).horizontalScroll(strips), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ui.tracks.forEach { t ->
                 val trackAlone = alone != null && alone == AloneTarget.ofSongKey(t.key)
                 if (t.pads.isNotEmpty()) {
@@ -239,6 +267,9 @@ fun SimpleMixScreen(
                 }
             }
             OutputStrip(ui.masterDb, meters, shownWords, actions.setMasterDb)
+        }
+        // Tour 9 (S34): more strips (the output's) wait on the right: said, a touch brings them in.
+        MoreTracksTab(strips, "mix_more_right")
         }
         }
         TipCard(ui.tip, actions.applyTip)
@@ -271,7 +302,7 @@ private fun Modifier.drawStartBar(color: Color): Modifier = this.drawBehind {
 private val STRIP_W = 76.dp
 
 private val FADER_H = 184.dp
-private val MINI_W = 60.dp
+private val MINI_W = 84.dp
 private val MINI_FADER_H = 120.dp
 
 /**
@@ -280,19 +311,60 @@ private val MINI_FADER_H = 120.dp
  */
 @Composable
 private fun StripHead(name: String, color: Color, modifier: Modifier = Modifier, atStart: Boolean = false) {
+    val look = LocalHeadLook.current
     Box(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
+        modifier.fillMaxWidth().then(if (look != null) Modifier.height(look.height) else Modifier).testTag("mix_head").clip(RoundedCornerShape(6.dp))
             .background(Brush.verticalGradient(listOf(color.copy(alpha = 0.44f), color.copy(alpha = 0.28f))))
             .drawBehind { drawRect(color, Offset.Zero, Size(size.width, 3.dp.toPx())) }.padding(horizontal = 2.dp, vertical = 4.dp),
         contentAlignment = if (atStart) Alignment.CenterStart else Alignment.Center,
     ) {
         // Tour 6, lot 5 (R1: « Batteri / e ▸ », « Batteri / a » at 130 %, « आउटपुट » at 200 %): smaller before a word is cut
         // in two (FitText: WholeWordsText lets a Hindi word break before its vowel sign), as small as a 64 dp strip needs.
-        com.pocketstudio.ui.FitText(
-            name, if (atStart) Modifier.padding(start = 10.dp) else Modifier, style = MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp),
+        // Tour 9 (F026): every head at the one size the longest name needs, not each at its own.
+        // The open drums' head (a group's head over its strips) starts at the same size and stays where the strips start.
+        if (look != null && !atStart) Text(name, style = headStyle(look.size), maxLines = 2, textAlign = TextAlign.Center)
+        else com.pocketstudio.ui.FitText(
+            name, if (atStart) Modifier.padding(start = 10.dp) else Modifier,
+            style = if (look != null) headStyle(look.size) else MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp),
             fontWeight = FontWeight.Bold, maxLines = 2, textAlign = if (atStart) TextAlign.Start else TextAlign.Center,
-            min = 7.sp,
+            min = if (look != null) minOf(7f, look.size).sp else 7.sp,
         )
+    }
+}
+
+/** Tour 9 (F026, F027): the one text size and height every head of the Mix is drawn at. */
+private class HeadLook(val size: Float, val height: Dp)
+
+private val LocalHeadLook = androidx.compose.runtime.staticCompositionLocalOf<HeadLook?> { null }
+
+@Composable
+private fun headStyle(size: Float) = MaterialTheme.typography.labelMedium.let { base ->
+    base.copy(fontSize = size.sp, lineHeight = (14f * size / base.fontSize.value).sp, fontWeight = FontWeight.Bold)
+}
+
+/**
+ * The largest size at which each of [heads] (a name and the width it is drawn in) is whole on two lines at most, no word
+ * cut (tour 9, F026: « Batterie » smaller than « Basse » next to it), and the height of the tallest (F027: a head of
+ * two lines made its strip taller than the others; the drums' head was 40 dp, the others less).
+ */
+@Composable
+private fun rememberHeadLook(heads: List<Pair<String, Dp>>): HeadLook {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val base = MaterialTheme.typography.labelMedium.fontSize.value
+    val style = headStyle(base)
+    return remember(heads, density, style) {
+        fun layout(text: String, w: Dp, size: Float) = measurer.measure(
+            text, style.copy(fontSize = size.sp, lineHeight = (14f * size / base).sp, textAlign = TextAlign.Center), maxLines = 2,
+            constraints = androidx.compose.ui.unit.Constraints(maxWidth = with(density) { w.roundToPx() }),
+        )
+        // Down to 7 sp as the phone's font draws it (FitText's floor), by half a point; 6 sp when a long name needs it
+        // at the phone's font at 200 % (« Perkusja ▸ » in a 60 dp head: still 12 sp drawn).
+        var size = base
+        val floor = 6f
+        while (size > floor && heads.any { (t, w) -> !com.pocketstudio.ui.WholeWordsAutoSize.fits(layout(t, w, size), t) }) size -= 0.5f
+        val tallest = heads.maxOfOrNull { (t, w) -> layout(t, w, size).size.height } ?: 0
+        HeadLook(size, maxOf(40.dp, with(density) { tallest.toDp() } + 8.dp))
     }
 }
 
@@ -313,7 +385,7 @@ private fun MixStrip(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, a
 private fun StripBody(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, actions: SimpleMixActions) {
     MixFader(
         t.volume, { actions.setVolume(t.ch, it) }, { actions.resetVolume(t.ch) }, { meters().getOrElse(t.ch) { 0f } },
-        tr("Volume de %s", t.name), faderWords(t.volume), "mix_fader_${t.ch}", top = "+4", bottom = "−∞", height = FADER_H,
+        tr("Volume de %s", t.name), faderWords(t.volume), "mix_fader_${t.ch}", top = null, bottom = null, height = FADER_H,
     )
     // R1 (« Normalnie » in Polish at 130 %): smaller before it is cut.
     com.pocketstudio.ui.FitText(faderWords(t.volume), Modifier.testTag("mix_db_${t.ch}"), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextPrimary, min = 7.sp)
@@ -334,7 +406,7 @@ private fun DrumsGroup(
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(
-            Modifier.width(if (open) STRIP_W + (MINI_W + 4.dp) * t.pads.size else STRIP_W - 12.dp).heightIn(min = 40.dp)
+            Modifier.width(if (open) STRIP_W + (MINI_W + 4.dp) * t.pads.size else STRIP_W - 12.dp)
                 .clip(RoundedCornerShape(6.dp))
                 .clickable(role = Role.Button, onClickLabel = if (open) tr("Replier") else tr("Voir ses sons"), onClick = toggle)
                 .semantics { stateDescription = if (open) tr("ouvert") else tr("fermé") }
@@ -345,6 +417,7 @@ private fun DrumsGroup(
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Column(Modifier.width(STRIP_W), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 StripBody(t, alone, meters, actions)
+                DrumsOpenButton(open, toggle)
             }
             if (open) t.pads.forEach { pad ->
                 val ch = Mixer.padChannel(pad.lane)
@@ -372,6 +445,36 @@ private fun DrumsGroup(
     }
 }
 
+/**
+ * Lot écrans-1214, A2: the drums say in words that they open on their sounds (« Voir ses sons », a clear chevron), not
+ * only by the head's small triangle; open, the same button folds them (« Replier »). Under the strip, so every fader
+ * stays at the height of its neighbours'.
+ */
+@Composable
+private fun DrumsOpenButton(open: Boolean, toggle: () -> Unit) {
+    // The arrow over the words: the words get the button's whole width (« Ihre Klänge zeigen » whole at a big font size).
+    Column(
+        Modifier.width(STRIP_W).heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp))
+            .border(1.dp, Neon.Cyan.copy(alpha = 0.8f), RoundedCornerShape(10.dp))
+            .background(Neon.Cyan.copy(alpha = 0.12f))
+            .clickable(role = Role.Button, onClick = toggle)
+            .semantics(mergeDescendants = true) { stateDescription = if (open) tr("ouvert") else tr("fermé") }
+            .padding(horizontal = 3.dp, vertical = 3.dp).testTag("mix_drums_open"),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(
+            // One arrow the app already draws (IconShapes), turned back when the sounds are open.
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp).rotate(if (open) 180f else 0f),
+        )
+        com.pocketstudio.ui.FitText(
+            if (open) tr("Replier") else tr("Voir ses sons"), Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp), fontWeight = FontWeight.Bold,
+            color = Neon.TextPrimary, maxLines = 2, textAlign = TextAlign.Center, min = 7.sp,
+        )
+    }
+}
+
 /** « Sortie »: the master's level on the same marks, its meter, and in words how loud it is. */
 @Composable
 private fun OutputStrip(masterDb: Float, meters: () -> FloatArray, words: () -> OutputWords, setDb: (Float) -> Unit) {
@@ -384,7 +487,7 @@ private fun OutputStrip(masterDb: Float, meters: () -> FloatArray, words: () -> 
         val db = levelWords(masterDb)
         MixFader(
             masterPosition(masterDb), { setDb((masterDbAt(it) * 2f).let(Math::round) / 2f) }, { setDb(0f) }, { meters().getOrElse(Mixer.MASTER) { 0f } },
-            tr("Volume de sortie"), db, "mix_out_fader", top = "+6", bottom = "−24", height = FADER_H,
+            tr("Volume de sortie"), db, "mix_out_fader", top = null, bottom = null, height = FADER_H,
         )
         OutputWordsText(words)
     }
@@ -470,13 +573,8 @@ private fun MixFader(
     val change by rememberUpdatedState(onChange)
     val reset by rememberUpdatedState(onReset)
     val travel = remember { floatArrayOf(1f) }
-    val held = remember { floatArrayOf(Float.NaN) }
-    val state = rememberDraggableState { dy ->
-        val from = if (held[0].isNaN()) latest else held[0]
-        val now = (from - dy / travel[0]).coerceIn(0f, 1f)
-        held[0] = now
-        change(now)
-    }
+    val dragged = remember { booleanArrayOf(false) }
+    val padPx = with(LocalDensity.current) { 6.dp.toPx() }
     val measurer = rememberTextMeasurer()
     val labelStyle = MonoStyle.copy(fontSize = 9.sp, color = Neon.TextSecondary)
     val labels = remember(top, bottom, labelStyle) {
@@ -501,7 +599,8 @@ private fun MixFader(
                     var upAt = -1L
                     while (true) {
                         val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
-                        if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) break
+                        // A touch that moved as far as a short slide is a slide (the step below), never a tap.
+                        if ((c.position - down.position).getDistance() >= SHORT_SLIDE.toPx()) break
                         if (!c.pressed) {
                             upAt = c.uptimeMillis
                             break
@@ -516,7 +615,34 @@ private fun MixFader(
                     }
                 }
             }
-            .draggable(state, Orientation.Vertical, onDragStarted = { held[0] = latest }, onDragStopped = { held[0] = Float.NaN })
+            .onSizeChanged { travel[0] = (it.height - 2 * padPx).coerceAtLeast(1f) }
+            // CMA-75: a short slide on the cap, under the touch slop, still sets it one step (no dead zone).
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    if (kotlin.math.abs(down.position.y - (padPx + (1f - latest) * travel[0])) > CAP_GRAB_Y.toPx()) return@awaitEachGesture
+                    dragged[0] = false
+                    val from = latest
+                    var last = down.position
+                    var sideways = false
+                    while (true) {
+                        val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
+                        last = c.position
+                        // Sideways past the slop: the strips' row scrolls, the volume stays.
+                        if (kotlin.math.abs(c.position.x - down.position.x) > viewConfiguration.touchSlop) sideways = true
+                        if (!c.pressed) break
+                    }
+                    val dx = last.x - down.position.x
+                    val dy = last.y - down.position.y
+                    if (!dragged[0] && !sideways && kotlin.math.abs(dy) > kotlin.math.abs(dx) && kotlin.math.abs(dy) >= SHORT_SLIDE.toPx()) {
+                        change(faderStep(from, from - dy / travel[0]))
+                    }
+                }
+            }
+            .capDrag({ padPx + (1f - latest) * travel[0] }, { latest }, { from, dy ->
+                dragged[0] = true
+                change(faderStep(from, from - dy / travel[0]))
+            })
             .semantics {
                 contentDescription = description
                 stateDescription = said
@@ -555,6 +681,26 @@ private fun MixFader(
         val capH = 14.dp.toPx()
         drawFaderCap(x(trackX), cy, capW, capH, cap, accent, 2.dp.toPx())
     }
+}
+
+/** Under this, a touch on the cap is a tap (double tap: 0 dB); from it on, a slide (one step at least). */
+private val SHORT_SLIDE = 3.dp
+
+/**
+ * CMA-75: where a slide from [from] to the finger's [raw] puts a fader of the simple Mix: whole dB steps from the
+ * whole dB it stood at, at least one step the finger's way (no dead zone), as many whole steps as the finger went past (no jump);
+ * all the way down, silence.
+ */
+internal fun faderStep(from: Float, raw: Float): Float {
+    if (raw <= 0.001f) return 0f
+    if (raw >= 0.999f) return 1f
+    if (raw == from) return from
+    val start = if (from <= 0.001f) com.pocketstudio.model.guide.GuideLevels.faderDb(raw).roundToInt() - 1
+    else com.pocketstudio.model.guide.GuideLevels.faderDb(from).roundToInt()
+    // Whole steps the finger went past (truncated: the cap never runs ahead of it).
+    var steps = (com.pocketstudio.model.guide.GuideLevels.faderDb(raw) - start).toInt()
+    if (steps == 0) steps = if (raw > from) 1 else -1
+    return com.pocketstudio.model.guide.GuideLevels.faderOf((start + steps).toFloat()).coerceIn(0f, 1f)
 }
 
 private val MARK = Color(0x99A0A8B4)

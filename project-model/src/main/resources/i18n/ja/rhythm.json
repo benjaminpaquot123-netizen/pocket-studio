@@ -171,5 +171,7 @@
   "Régler": "設定",
   "Touche : jouer · appui long : changer": "タップ：再生 · 長押し：変更",
   "Moins de pads": "パッドを減らす",
-  "Plus de pads": "パッドを増やす"
+  "Plus de pads": "パッドを増やす",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30、R 45：パッドの音が左か右に配置されています。",
+  "FX : le pad a ses propres effets.": "FX：パッドに専用のエフェクトがあります。"
 }

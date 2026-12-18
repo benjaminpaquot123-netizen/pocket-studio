@@ -77,7 +77,7 @@ object NewTracks {
     /**
      * [project] with a new [kind] track (null when all eight exist): its name, its sound, an
      * arpeggiator for [TrackKind.Arp]; with [write], four bars of melody ([melody]) in the scene
-     * shown, and a key given to a project that had none.
+     * shown; the project's scale is never changed.
      */
     fun add(project: Project, kind: TrackKind, style: StarterWizard.Style?, write: Boolean = false): Project? {
         val sound = sound(kind, style)
@@ -100,8 +100,8 @@ object NewTracks {
         // At the level the assistant gives that part (its sound already calibrated): the bass up
         // front, a held pad behind; not louder than the song it joins.
         val held = kind == TrackKind.Chords && (style == null || WizardMix.holds(style, sound))
-        var next = WizardMix.withPartLevel(added.withTrack(made), made.id, part(kind), held)
-        if (written != null && project.harmony.scale == Scale.Off) next = next.copy(harmony = written.second)
-        return next
+        // The song's scale stays as it is (DIALOG-101): a song without one keeps none, its melody
+        // written in the style's usual key, the one its other parts were made in.
+        return WizardMix.withPartLevel(added.withTrack(made), made.id, part(kind), held)
     }
 }

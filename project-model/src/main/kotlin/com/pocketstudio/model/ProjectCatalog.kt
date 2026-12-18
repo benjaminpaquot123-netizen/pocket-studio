@@ -425,11 +425,13 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
     }
 
     /**
-     * True when [id] is a blank project nobody edited (only its name may differ from a fresh one) and
-     * has no sounds of its own: nothing to keep, so it needs no trash.
+     * True when [id] is a blank project nobody edited, still under a name the app gave it ([nextName])
+     * and with no sounds of its own: nothing to keep, so it needs no trash. A name the user typed is
+     * an edit (lot RESTES-C: a blank project only renamed went away without the trash).
      */
     fun isUntouched(id: String): Boolean {
         val p = runCatching { store.load(id) }.getOrNull() ?: return false
+        if (!(p.name.isBlank() || p.name == Project().name || APP_NAME.matches(p.name))) return false
         val fresh = Project(name = "").asNewProject().sanitized()
         if (p.copy(name = "") != fresh.copy(name = "")) return false
         return File(store.folder(id), SAMPLES).let { !it.exists() || it.list().isNullOrEmpty() }
@@ -441,6 +443,8 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         const val SAMPLES = "samples"
         const val STEMS = "stems"
         const val MAX_NAME = 40
+        /** The names [nextName] gives on its own (« Mon projet », « Mon projet 7 »). */
+        private val APP_NAME = Regex("""Mon projet( \d+)?""")
         /** « (copie) » or « (copie 3) » at the end of a name ([copyName]). */
         private val COPY_SUFFIX = Regex("""( \(copie(?: \d+)?\))+$""")
         const val TRASH_DAYS = 30L

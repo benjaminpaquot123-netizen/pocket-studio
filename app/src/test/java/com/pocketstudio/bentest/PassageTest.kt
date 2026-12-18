@@ -56,6 +56,43 @@ class PassageTest {
         assertEquals(1, c.lines().count { it.kind == Carnet.PLANTAGE })
     }
 
+    /**
+     * Report 0.22.1-9: Benjamin left the app during « images » (an exit noted, then the app gone with no crash read) and
+     * started it again: the step was rerun, not noted as a crash. A second time it is a crash, so a run always ends.
+     */
+    @Test
+    fun aStepLeftByAnExitWithNoCrashReadIsRunAgainOnce() {
+        val c = carnet()
+        c.add(Carnet.DEBUT, "a"); c.add(Carnet.REUSSI, "a", "a vu")
+        c.add(Carnet.DEBUT, "b")
+        c.add(Carnet.FAUSSE, "b", "sortie de l'appli (0 s)")
+        val done = ArrayList<String>()
+        val clues = ArrayList<String>()
+        Passage(c, steps(done), crashText = { null }, onCrash = { clues += it }).run()
+        // v20: after the test never played, so the same test is never played twice in a row.
+        assertEquals(listOf("c", "b"), done)
+        assertEquals(0, c.lines().count { it.kind == Carnet.PLANTAGE })
+        assertEquals(Carnet.REUSSI, c.lines().last { it.step == "b" && it.kind != Carnet.NOTE && it.kind != Carnet.DEBUT }.kind)
+        assertTrue(c.lines().any { it.kind == Carnet.NOTE && it.step == "b" && it.text.contains("rejouée") })
+        assertEquals(emptyList<String>(), clues)
+        // The same again on the rerun: a crash this time.
+        val c2 = Carnet(java.io.File(tmp.root, "deux.tsv"))
+        c2.add(Carnet.DEBUT, "b"); c2.add(Carnet.FAUSSE, "b", "sortie")
+        Passage(c2, steps(ArrayList()), crashText = { null }).recover()
+        c2.add(Carnet.DEBUT, "b"); c2.add(Carnet.FAUSSE, "b", "sortie")
+        assertEquals(listOf("b"), Passage(c2, steps(ArrayList()), crashText = { null }).recover())
+        assertEquals(1, c2.lines().count { it.kind == Carnet.PLANTAGE && it.step == "b" })
+    }
+
+    /** A crash read (a trace) stays a crash even after an exit. */
+    @Test
+    fun anExitWithACrashReadIsStillACrash() {
+        val c = carnet()
+        c.add(Carnet.DEBUT, "b"); c.add(Carnet.FAUSSE, "b", "sortie")
+        Passage(c, steps(ArrayList()), crashText = { "java.lang.RuntimeException: boum" }).recover()
+        assertEquals(1, c.lines().count { it.kind == Carnet.PLANTAGE && it.step == "b" })
+    }
+
     @Test
     fun aStepPastItsLongestTimeFails() {
         var now = 0L

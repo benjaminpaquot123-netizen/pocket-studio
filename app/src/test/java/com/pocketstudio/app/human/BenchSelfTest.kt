@@ -66,9 +66,10 @@ class BenchSelfTest : HumanTester("selftest") {
         val later = lineAt("welcome_later")
         check("Plus tard" in later && !later.startsWith("bouton"), later, "a sentence with no frame is no « bouton »")
         amenee(AMENEE_SONG, java.io.File.createTempFile("screentext", ".txt").apply { deleteOnExit() })
-        // ⋮ alone at the top: its glyph, not « Plus de choix » (nowhere on the screen: no word of it is drawn).
-        val more = lineAt("top_more")
-        check(Regex("^icône ⋮ @ \\d+,\\d+$").matches(more), more, "⋮ written as drawn")
+        // ⋮ at the thumb (MISC-07: its only place upright): its glyph and the word drawn under it, « Plus »,
+        // not TalkBack's « Plus de choix » (nowhere on the screen: no word of it is drawn).
+        val more = lineAt("thumb_more")
+        check(Regex("^icône ⋮ « Plus » @ \\d+,\\d+$").matches(more), more, "⋮ written as drawn")
         val lines = screenLines()
         lines.filter { "Plus de choix" in it }.forEach { check(false, it, "TalkBack's name of ⋮ on the screen") }
         // A link row (« Mes fichiers », recette tel-03): drawn filled, a folder before its words, the chevron › after.
@@ -109,7 +110,9 @@ class BenchSelfTest : HumanTester("selftest") {
      */
     @Test
     fun theScreenInTextSaysWhatIsCutNotAnArrowTheAppDoesNotDraw() {
-        begin()
+        // The seats' taller phone: on the bench's own one, the welcome (drawn in the screen, above the feedback strip,
+        // tour 9 « flash ») ends just above the « Extraire la voix » card, so no card is cut there.
+        begin(SeatOptions(device = "phone411"))
         val lines = screenLines()
         assertTrue("an arrow the app does not draw:\n" + lines.joinToString("\n"), lines.none { "la suite plus bas" in it || "la suite sur le côté" in it })
         assertTrue("the card cut by the screen's bottom edge:\n" + lines.joinToString("\n"), lines.any { "Extraire la voix" in it && "coupé" in it })
@@ -309,12 +312,60 @@ class BenchSelfTest : HumanTester("selftest") {
         }
     }
 
-    /** The screen's line drawn at the middle of the node tagged [tag] (± 2 px). */
-    private fun lineAt(tag: String): String {
-        val (x, y) = centerOf(tag) ?: error("no « $tag »\n" + screenLines().joinToString("\n"))
-        val lines = screenLines()
-        return lines.firstOrNull { l ->
-            Regex("@ (\\d+),(\\d+)$").find(l)?.groupValues?.let { g -> kotlin.math.abs(g[1].toInt() - x) <= 2f && kotlin.math.abs(g[2].toInt() - y) <= 2f } == true
-        } ?: error("no line at « $tag » ($x, $y)\n" + lines.joinToString("\n"))
+    /**
+     * CI run 49787673532 (shard 9/9): [lineAt] read the tag's middle (⋮ at 462,1062), then the screen's lines (⋮ drawn at
+     * 438,1062): two reads of a thumb bar still being laid out right after « amenée », so no line matched. The two reads
+     * must be of the same screen: [lineAt] reads again, frame by frame, until they agree (the assertion stays: a line
+     * exactly at the middle, ± 2 px), and if they never do it says what each read saw.
+     */
+    @Test
+    fun lineAtReadsTheMiddleAndTheLinesOfTheSameScreen() {
+        val reads = ArrayDeque(listOf(
+            (462f to 1062f) to listOf("texte « 120 Tempo » @ 343,1062", "icône ⋮ « Plus » @ 438,1062"),
+            (438f to 1062f) to listOf("texte « 120 Tempo » @ 343,1062", "icône ⋮ « Plus » @ 438,1062"),
+        ))
+        var frames = 0
+        val line = lineAgreeing("thumb_more", { reads.removeFirst() }, { frames++ })
+        assertEquals("icône ⋮ « Plus » @ 438,1062", line)
+        assertEquals("one frame let pass between the two reads", 1, frames)
+        // Never agreeing: the message names the tag, both middles seen and the last screen, never a bare « no line ».
+        val e = runCatching { lineAgreeing("thumb_more", { (462f to 1062f) to listOf("icône ⋮ « Plus » @ 438,1062") }, {}) }.exceptionOrNull()
+        assertNotNull("a middle no line is drawn at fails", e)
+        val msg = e!!.message.orEmpty()
+        assertTrue("the message names the tag, the middles seen and the screen:\n$msg", "thumb_more" in msg && "462" in msg && "icône ⋮ « Plus » @ 438,1062" in msg)
+    }
+
+    /** The screen's line drawn at the middle of the node tagged [tag] (± 2 px), both read on the same, settled screen. */
+    private fun lineAt(tag: String): String = lineAgreeing(tag, { centerOf(tag) to screenLines() }) {
+        runCatching { compose.mainClock.advanceTimeByFrame() }
+        // As HumanTester's own frame-by-frame settling: no wait for Compose's rest, which a screen still laid out may not reach.
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+    }
+
+    /**
+     * The line among [read]'s lines drawn at [read]'s middle of [tag] (± 2 px). The two may be read while the screen is
+     * still being laid out: then a frame passes ([nextFrame]) and both are read again, at most [LINE_AT_FRAMES] times.
+     */
+    private fun lineAgreeing(tag: String, read: () -> Pair<Pair<Float, Float>?, List<String>>, nextFrame: () -> Unit): String {
+        val seen = mutableListOf<Pair<Float, Float>?>()
+        var lines = emptyList<String>()
+        repeat(LINE_AT_FRAMES) { n ->
+            if (n > 0) nextFrame()
+            val (at, now) = read()
+            lines = now
+            seen += at
+            if (at != null) {
+                val (x, y) = at
+                now.firstOrNull { l ->
+                    Regex("@ (\\d+),(\\d+)$").find(l)?.groupValues?.let { g -> kotlin.math.abs(g[1].toInt() - x) <= 2f && kotlin.math.abs(g[2].toInt() - y) <= 2f } == true
+                }?.let { return it }
+            }
+        }
+        val middles = seen.distinct().joinToString(", ") { it?.let { (x, y) -> "($x, $y)" } ?: "absent" }
+        error("no line at « $tag » over $LINE_AT_FRAMES frames (its middle read at $middles); the last screen:\n" + lines.joinToString("\n"))
+    }
+
+    private companion object {
+        const val LINE_AT_FRAMES = 30
     }
 }

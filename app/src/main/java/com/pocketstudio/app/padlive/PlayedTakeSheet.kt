@@ -80,7 +80,7 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
                 com.pocketstudio.model.i18n.trCount(bars, "Ta prise : 1 mesure", "Ta prise : %d mesures"),
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
             )
-            Text(tr("Où la mettre ? Elle tourne en boucle au tempo du projet."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+            Text(tr("Où la mettre ? Elle tourne en boucle au tempo du morceau."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             Button(onClick = actions.placeOnPad, enabled = emptyPad != null, modifier = Modifier.fillMaxWidth().testTag("padlive_take_pad")) {
                 Text(if (emptyPad != null) tr("Sur le pad vide %s", emptyPad) else tr("Aucun pad vide"))
             }

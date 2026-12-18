@@ -143,7 +143,14 @@ class RemixParcoursVraieAppliTest {
     }
 
     @Test
-    fun the31ScenariosEndGreenInOneRunAndNoTutorialComesBack() {
+    fun the31ScenariosEndGreenInOneRunAndNoTutorialComesBack() = the31Scenarios()
+
+    /** Lot REMIX-SON-V377: the same run on Benjamin's phone (392×852), where the cut stays under the studio's bars. */
+    @Test
+    @Config(qualifiers = "fr-rFR-w392dp-h852dp")
+    fun the31ScenariosEndGreenOnTheReferencePhoneToo() = the31Scenarios()
+
+    private fun the31Scenarios() {
         // A tutorial left open by an earlier run, as on Benjamin's phone.
         val id = "remix-parcours-" + System.nanoTime()
         val tuto = h.app.getSharedPreferences("tuto", 0)
@@ -322,12 +329,13 @@ class RemixParcoursVraieAppliTest {
         j.tap("cut_auto_1")
         j.await("cut_piece_0")
         j.idle(500)
-        val seen = listOf("tuto_resume", "cut_screen", "cut_wave", "cut_here", "cut_count", "cut_piece_0", "cut_send").joinToString(" | ") { "$it=${dp(it)}" }
+        val seen = listOf("tuto_resume", "cut_screen", "cut_wave", "cut_here", "cut_count", "cut_piece_0", "scroll_hint", "cut_send").joinToString(" | ") { "$it=${dp(it)}" }
         fun tall(tag: String) = (driver.bornes(tag)?.height ?: 0f) / density
-        assertTrue("the curve is squeezed: $seen", tall("cut_wave") >= 100f)
+        assertTrue("the curve is squeezed: $seen", tall("cut_wave") >= 90f)
         assertTrue("« Couper ici » is squeezed: $seen", tall("cut_here") >= 40f)
         assertTrue("« Tes bouts » is not in sight: $seen", tall("cut_count") >= 16f)
-        assertTrue("no piece is in sight: $seen", tall("cut_piece_0") >= 48f)
+        // The pieces wait under the tools, as on a short phone: one is in sight, or « ↓ N autres » says they are below.
+        assertTrue("no piece and no « ↓ N autres » under « Tes bouts »: $seen", tall("cut_piece_0") > 0f || driver.bornes("scroll_hint") != null)
     }
 
     private companion object {

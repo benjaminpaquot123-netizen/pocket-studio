@@ -182,7 +182,7 @@ fun WorkshopScreen(
                 val set = sets.firstOrNull { it.id == id }
                 val unfolded = sorting || shownOpen == id
                 WorkshopSong(
-                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag,
+                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, compact = half,
                     onLift = { p -> chosen = p.id },
                     onFold = { open = if (shownOpen == id) FOLDED else id },
                     onPlay = { p -> hear(id, p) },
@@ -358,6 +358,8 @@ private fun WorkshopSong(
     playing: StemSelection?,
     chosen: String?,
     drag: WorkshopDrag,
+    /** The half sheet: the count sits beside the song's name, its line goes to the pieces (lot REMIX-SON-V377, D3). */
+    compact: Boolean = false,
     onLift: (ShelfPiece) -> Unit,
     onFold: () -> Unit,
     onPlay: (ShelfPiece) -> Unit,
@@ -374,13 +376,19 @@ private fun WorkshopSong(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(if (unfolded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary)
-                Text(" $title", style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(" $title", style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                if (compact) {
+                    Text(
+                        " · " + trCount(song.pieces.size, "1 bout", "%d bouts"), style = MaterialTheme.typography.bodySmall,
+                        color = Neon.TextSecondary, maxLines = 1, modifier = Modifier.testTag("workshop_song_count_$id"),
+                    )
+                }
             }
             IconButton(onClick = onDelete, modifier = Modifier.testTag("workshop_song_delete_$id")) {
                 Icon(Icons.Filled.Delete, contentDescription = tr("Supprimer la chanson et ses bouts"))
             }
         }
-        Row(Modifier.padding(start = 28.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (!compact) Row(Modifier.padding(start = 28.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(trCount(song.pieces.size, "1 bout", "%d bouts"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("workshop_song_count_$id"))
             val room = set?.let { remember(it.dir) { songRoom(it.dir) } }
             if (room != null) {

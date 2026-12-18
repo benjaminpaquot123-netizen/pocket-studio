@@ -2091,3 +2091,4 @@
 - 2026-12-17 : un seul lot Fable reprend tout le Remix (appli + robot) au lieu de deux lots Opus. Raison : 4 échecs de suite sur le téléphone, accord de Benjamin pour Fable, un fichier = un lot. Retour arrière : rouvrir deux lots Opus.
 - 2026-12-17 : réglage de Fable (accord de Benjamin, « C'est okay ! ») : le lot REMIX-FABLE-V376 finit tel quel ; les prochains lots Fable partent en effort « medium », Fable à fond seulement pour les pièges vicieux (cause pas claire après une vraie recherche). Raison : coût. Retour arrière : effort par défaut.
 - 2026-12-17 : lot CITATIONS-VISITEURS (docs seuls, Opus) a coûté 5,71 $ pour 60 répliques : trop cher pour du texte. Prochain lot de ce genre : un sous-agent web court ou un lot plus petit. Retour arrière : aucun.
+- 2026-12-18 : lot REMIX-FABLE-V376 (Fable, effort plein) a coûté ~96,7 $ : bien au-dessus de 2 $. Désormais Fable à effort « medium », lots plus petits (une cause par lot). Retour arrière : aucun.

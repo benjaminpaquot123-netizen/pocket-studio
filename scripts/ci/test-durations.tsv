@@ -1,5 +1,5 @@
 # class	seconds: median of 3 past CI run(s), read by scripts/ci/shards.py plan (refresh: shards.py durations <run dir>...).
-# Runs 1171, 1169, 1168 (2026-12-15). TutoJourneyTest, split since, is replaced by its four classes: the median of their cases' seconds in those runs.
+# Runs 1171, 1169, 1168 (2026-12-15). TutoJourneyTest, split since, is replaced by its four classes: the median of their cases' seconds in those runs. RemixParcoursVraieAppliTest and RemixParcoursTelephoneReferenceTest (lot REMIX-SON-V377): measured on a 4-core run, 2026-12-18.
 com.pocketstudio.app.A11yTargetsFixTest	6.5
 com.pocketstudio.app.AacHeadroomTest	0.0
 com.pocketstudio.app.AcidGenerateBringsGridTest	9.3
@@ -1550,6 +1550,8 @@ com.pocketstudio.bentest.RecetteSea72Test	8.2
 com.pocketstudio.bentest.RecetteVraieAppliTest	60.4
 com.pocketstudio.bentest.RecettesV23Test	3.8
 com.pocketstudio.bentest.RecettesV26Test	0.3
+com.pocketstudio.bentest.RemixParcoursTelephoneReferenceTest	1031.0
+com.pocketstudio.bentest.RemixParcoursVraieAppliTest	1040.0
 com.pocketstudio.bentest.RepriseV25Test	0.1
 com.pocketstudio.bentest.RetestApresEclairTest	176.8
 com.pocketstudio.bentest.RetestCandidatsTest	0.2

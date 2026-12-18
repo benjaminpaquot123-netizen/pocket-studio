@@ -195,8 +195,6 @@ internal abstract class RemixParcoursSeance {
         assertTrue("${bad.size} of $seen not green:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 
-    /** D3: « La chanson dépasse la fin du morceau » closed once does not come back for that song. */
-
     protected companion object {
         val SETS = listOf("remix-parcours-a", "remix-parcours-b")
         const val SECONDS = 12
@@ -211,6 +209,7 @@ internal class RemixParcoursVraieAppliTest : RemixParcoursSeance() {
     @Test
     fun the31ScenariosEndGreenInOneRunAndNoTutorialComesBack() = the31Scenarios()
 
+    /** D3: « La chanson dépasse la fin du morceau » closed once does not come back for that song. */
     @Test
     fun theNoticeClosedOnceStaysClosedForThatSong() {
         h.app.getSharedPreferences("tuto", 0).edit().clear().commit()

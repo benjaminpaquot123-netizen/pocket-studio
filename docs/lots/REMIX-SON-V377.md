@@ -32,19 +32,26 @@ Rouge prouvé à `6ac110ab` (`RemixParcoursVraieAppliTest`). Changements du comm
 - D4 trouvé : sur 392×852 la Découpe n'avait que 448 dp sous les barres (courbe et « Tes bouts » hors vue), cause
   probable des échecs robot `remix_couper_ici` et `remix_etagere`.
 
-Verts constatés après le dernier changement (`tight < 800`) : D3 `myPieces…`, D4 `theCutKeepsItsCurveAndItsPiecesUnderAPausedTutorial`,
-`*CutLeftThumbD2Test*`, `*CutF20bThumbTest*`, `*RemixLeftThumbSeatTest*`, `*TabletSideBySideTest*`, `*com.pocketstudio.app.remix.Cut*`.
+## Relève (2026-12-18) : tout vert
+- Rejeu complet après `tight < 800` : 31 scénarios verts à 360×780 (1023 s) ET à 392×852 (1031 s) ;
+  `MyPiecesHalfSheetTest`, `Workshop*`, `com.pocketstudio.app.remix.*` verts (135 classes, 540 tests, 0 échec).
+- Étape 3 (hauteurs 700–800) : tests Découpe hors du dossier remix verts (A11yTargetsFix, HelpCoverage,
+  HumanThreeTouches, CutUndoKeepsSong, SizeClassesScreenshot, RemixBancV374, ReprisePourquoiV376, Tour7Tuto*,
+  ScenariosRemix, V17BenTest, Tour9TutoDoLabel) : 0 échec.
+- Captures : `recordRoborazziDebug` ne change aucune image ; cut_screen, x3_my_pieces_sheet, cut_bout_short_fr_100 regardées en entier.
+- CI : les deux tournées de 17 min étaient dans une seule classe (> 30 min pour un lot). Découpées : base abstraite
+  `RemixParcoursSeance`, `RemixParcoursVraieAppliTest` (360×780 + 4 tests courts) et `RemixParcoursTelephoneReferenceTest`
+  (392×852) ; durées mesurées dans `scripts/ci/test-durations.tsv`. `shards.py selftest` et `policy` : OK.
+- `host-tests.sh` : 473 OK. `garde-transverse.sh` : VERT (14 classes, 551 tests). `selftest.sh` : vert (389 verts, 0 rouge, 167 sautés).
 
-**Pas vert / pas vérifié :**
-- Les 31 scénarios de `RemixParcoursVraieAppliTest` aux deux tailles n'ont PAS été rejoués après `tight < 800`.
-  Dernier passage connu : 360×780 vert avant ce changement ; 392×852 rouge sur `remix_autres` (puce `scroll_hint`
-  absente), que `tight < 800` vise à réparer (sonde : puce présente), sans rejeu complet. Le rejeu a été arrêté en route.
-- `*MyPiecesHalfSheetTest*`, `*Workshop*` : verts avant `tight < 800`, pas rejoués depuis.
-- Captures Roborazzi : réenregistrement arrêté en route ; d'autres captures Remix/Découpe peuvent être périmées.
-- `scripts/bench/garde-transverse.sh`, `scripts/bench/selftest.sh` : pas lancés.
-- `python3 scripts/ci/shards.py selftest` et `policy` : verts avant l'ajout de la méthode 392×852 des 31 scénarios, à rejouer.
-- Relecture neuve : pas faite.
-- « Tes bouts » de la Découpe reste sous le pli avec la puce « ↓ N autres » (360×780 et 392×852) : voulu, à confirmer.
+### Relecture neuve (sous-agent, aveugle) : aucun grave
+- mineur, corrigé : KDoc « D3 » détaché de son test (posé sur le `companion object`), recollé.
+- mineur, laissé : `squeezed` (RemixScreen) ne revient jamais à faux pendant la vie de l'écran (voulu, contre le
+  clignotement ; aucun test ne le couvre).
+- mineur, laissé : `tight < 800` touche aussi les portraits 700–800 dp ; seuls 360×780 et 392×852 sont joués.
+- mineur, laissé : feuille « Mes bouts » en paysage bas (~360 dp) peut prendre 75 % de la hauteur ; rien de caché.
+- mineur, à vérifier par le chef (moteur, hors zone) : `StemPlayer::install` relance un stem arrêté exprès si on le
+  réinstalle (changement de tempo) pendant que le transport tourne, depuis `startFrame_ + steps*stepFrames`.
 
 ## Commandes pour reprendre
 ```

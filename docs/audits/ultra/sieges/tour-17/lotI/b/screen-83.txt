@@ -1,0 +1,45 @@
+Écran 83 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 120  BPM » @ 73,114
+icône « A batt. 1/20 » ▾ @ 219,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Auto (stile) · −9 LUFS » [coupé] @ 175,146
+bouton « Disattivato » [coupé, sélectionné] @ 396,146
+texte « Il volume resta quello che imposti; l'uscita è solo protetta dalla distorsione. » @ 294,194
+texte « Fade out » @ 85,248
+bouton « Nessuno » @ 112,311
+bouton « Corto (3 s) » [sélectionné] @ 271,311
+bouton « Lungo (8 s) » @ 442,311
+bouton « Avanzate Traccia per traccia · FLAC · 48 kHz · 256 kb/s » ⌄ @ 294,396
+bouton « Crea il file del brano » @ 294,482
+texte « Salvato in Music › BenStudio: Ma-chanson-préférée-brano-20261221-224918.m4a » @ 294,557
+texte « Pronto, ma molto piano: alza il volume così suona come gli altri » @ 294,626
+texte « Durata: 40 s » @ 98,672
+texte « Livello: molto piano: alza un po' il volume » @ 230,702
+texte « Picco: sotto il limite, niente clipping » @ 203,732
+texte « M4A, 48 kHz, 256 kb/s » @ 146,762
+bouton « ? » @ 417,809
+texte « −25,2 LUFS integrati · picco −9,6 dBTP » @ 219,809
+texte « Obiettivo: nessuno (Volume obiettivo disattivato) » @ 263,856
+bouton « Condividi » @ 294,918
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » @ 147,1062
+icône ↷ « Ripristina » @ 240,1062
+bouton ▶ « il brano » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Condividi » @ 531,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

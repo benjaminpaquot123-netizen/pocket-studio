@@ -1,0 +1,7 @@
+Écran 96 (588x1278)
+texte « Cosa suona » @ 152,451
+texte « Tutto ciò che agisce sul suono: effetti, mandate, curve che si muovono. “Modifica” ti porta dove si regola. » @ 294,539
+bouton « Tutto il brano » [sélectionné] @ 143,631
+bouton « A » @ 280,631
+texte « Niente agisce sul suono qui: nessun effetto, nessuna mandata, niente che si muove. » @ 294,712
+texte « Chiudi » @ 485,814

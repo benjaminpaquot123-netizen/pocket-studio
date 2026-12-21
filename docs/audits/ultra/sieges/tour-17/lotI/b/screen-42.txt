@@ -1,0 +1,47 @@
+Écran 42 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 120  BPM » @ 73,114
+icône « A batt. 1/20 » ▾ @ 219,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » @ 79,183
+onglet « Voce 1 traccia » @ 224,183
+onglet « Ma chanson préférée Canzone » [sélectionné] @ 422,183
+bouton « Synth » [coupé] @ 559,183
+image → @ 577,184
+onglet « Tracce audio » @ 101,258
+onglet « Remix » [sélectionné] @ 258,258
+onglet « Accordatore » @ 412,258
+onglet « Genera » [coupé] @ 543,258
+image › @ 573,258
+texte « La canzone parte dalla battuta scelta (linea verde): tocca una forma d'onda per partire da lì. “→ Pad” copia le battute scelte su un pad libero (mai su un suono che il tuo ritmo suona), “→ Live” su un pad live libero (Live › Pads) per lanciare e fermare ogni parte a tempo. » [coupé] @ 294,297
+texte « Togli dal brano » @ 137,348
+titre « SEPARA UNA CANZONE » @ 207,471
+bouton « ? » @ 351,471
+bouton « Scegli una canzone » @ 294,541
+texte « 7 minuti al massimo. Vengono tenuti gli ultimi 3 brani separati, e quelli che usa uno dei tuoi brani. » @ 294,616
+titre « Ma chanson préférée » @ 174,732
+icône (poubelle) @ 510,745
+texte « 0:40 · 120 BPM · La minore » @ 163,763
+bouton ▶ «  Ascolta » [coupé] @ 138,825
+texte « Accendi o spegni ogni traccia, anche in piena riproduzione. » @ 396,827
+bouton ✂ «  Taglia il brano » @ 294,903
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » @ 147,1062
+icône ↷ « Ripristina » [désactivé] @ 240,1062
+bouton ▶ « il brano » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Condividi » @ 531,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

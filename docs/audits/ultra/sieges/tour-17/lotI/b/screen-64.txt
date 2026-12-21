@@ -1,0 +1,7 @@
+Écran 64 (588x1278)
+dessin @ 294,639
+dessin @ 294,1020
+texte « Pad 2: cosa ci metti sopra? » @ 234,1077
+bouton (notes sur une pile) « La mia libreria » @ 110,1182
+bouton (barres de son) « Suoni dell'app » @ 294,1182
+bouton (micro) « Registra » @ 478,1182

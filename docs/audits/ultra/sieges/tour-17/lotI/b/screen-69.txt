@@ -1,0 +1,36 @@
+Écran 69 (588x1278)
+icône − @ 135,48
+texte « 120 BPM » @ 205,48
+icône + @ 276,48
+bouton ▶ @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « Ferma tutto » @ 532,48
+icône ← @ 45,48
+texte « Tocca: suona · tieni premuto: cambia » @ 188,135
+icône − @ 448,135
+icône + @ 537,135
+texte « Pad » @ 391,135
+texte « 8 » @ 492,135
+icône ♪ @ 151,297
+texte « Voce 1 » @ 152,310
+texte « 2 batt. » @ 152,343
+icône ♪ @ 436,297
+texte « Voce · Frase 2 » @ 437,310
+texte « 1 batt. » @ 437,343
+dessin « Pad 3 · vuoto » @ 151,532
+texte « + » @ 152,533
+dessin « Pad 4 · vuoto » @ 436,532
+texte « + » @ 437,533
+dessin « Pad 5 · vuoto » @ 151,767
+texte « + » @ 152,768
+dessin « Pad 6 · vuoto » @ 436,767
+texte « + » @ 437,768
+dessin « Pad 7 · vuoto » @ 151,1002
+texte « + » @ 152,1002
+dessin « Pad 8 · vuoto » @ 436,1002
+texte « + » @ 437,1002
+bouton (curseurs) « Effetti live » ⌃ @ 294,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

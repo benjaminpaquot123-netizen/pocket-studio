@@ -1,0 +1,13 @@
+Écran 106 (588x1278)
+texte « Changer le son » @ 124,350
+texte « Fermer » @ 497,363
+texte « le pad live 1 » @ 90,381
+onglet (éclair) « Stabs et hoovers » [sélectionné] @ 157,438
+onglet ◎ « Kicks » @ 351,438
+onglet ○ « Caisses claires » [coupé] @ 488,438
+bouton (horloge et flèche) « Récents 1 son » › @ 294,520
+bouton (cotillons) « Fête 22 sons » › @ 294,619
+bouton ♪ « Autres 10 sons » › @ 294,718
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 289,787
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad live 1. » @ 294,840
+bouton « Bibliothèque de sons » @ 294,915

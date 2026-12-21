@@ -1,0 +1,25 @@
+Écran 121 (588x1278)
+icône ← @ 42,42
+texte « Le parole della musica » @ 255,29
+texte « Tocca ▶ per sentire ogni parola. » @ 225,63
+champ (loupe) « Cerca una parola (reverb, drop…) » contenu «  » @ 294,129
+titre « LA BATTERIA » @ 102,213
+texte « Kick » @ 68,279
+bouton ▶ @ 507,300
+texte « La cassa: il “bum” grave che segna i battiti. Nella house e nella techno colpisce su ogni battito. » @ 246,348
+texte « Rullante » @ 89,471
+bouton ▶ @ 507,492
+texte « Lo “ciak” secco sui battiti 2 e 4. Con la cassa, è lo scheletro del ritmo. » @ 246,525
+texte « Hi-hat » @ 78,633
+bouton ▶ @ 507,654
+texte « Il piccolo “tss” acuto che tiene il ritmo tra i colpi. Chiuso è corto, aperto suona più a lungo. » @ 246,702
+texte « Clap » @ 68,825
+bouton ▶ @ 507,846
+texte « Un battito di mani, spesso sui battiti 2 e 4 al posto del rullante o insieme a lui. » @ 246,879
+texte « 808 » @ 65,987
+bouton ▶ @ 507,1008
+texte « Un basso molto grave che suona come una cassa lunga, dalla drum machine TR-808. Il cuore della trap e del rap. » @ 246,1056
+titre « GLI STRUMENTI » @ 116,1161
+texte « Basso » @ 77,1227
+bouton ▶ [coupé] @ 507,1243
+texte « Lo strumento più grave dopo la cassa: suona le note base degli accordi e fa muovere il corpo. » [coupé] @ 246,1264

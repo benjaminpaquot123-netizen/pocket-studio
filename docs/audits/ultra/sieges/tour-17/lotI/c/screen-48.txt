@@ -1,0 +1,47 @@
+Écran 48 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 114,42
+texte « 0:58 / 3:12 » @ 223,29
+texte « mes. 30.1 / 96 » @ 234,56
+icône ↶ [désactivé] @ 402,42
+icône ↷ @ 474,42
+icône (quatre coins) @ 546,42
+bouton » [sélectionné] @ 39,123
+bouton (flèches en boucle) @ 111,123
+icône (courbe) [sélectionné] @ 186,123
+icône ⇕ @ 264,123
+icône (? dans un rond) @ 342,123
+bouton « 120  BPM » @ 73,192
+texte « Montée 2 mes. 30/96 » [désactivé] @ 218,192
+texte « Parties » @ 53,245
+texte « Mesures » @ 60,285
+dessin @ 381,262
+texte « Batterie » @ 66,327
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,370
+bouton (casque) [état « désactivé »] @ 125,370
+bouton (courbe) « Volume » @ 87,432
+texte « Basse » @ 58,501
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,544
+bouton (casque) [état « désactivé »] @ 125,544
+bouton (courbe) « Volume » @ 87,606
+bouton (courbe) « Filtre Coupure » @ 87,696
+texte « Stabs » @ 56,765
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,808
+bouton (casque) [état « désactivé »] @ 125,808
+bouton (courbe) « Filtre Coupure » @ 87,870
+texte « Lead » @ 51,939
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,982
+bouton (casque) [état « désactivé »] @ 125,982
+bouton (courbe) « Envoi réverbe » @ 87,1044
+texte « Contre-chant » @ 95,1113
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,1156
+bouton (casque) [état « désactivé »] @ 125,1156
+bouton (courbe) « Volume » [coupé] @ 87,1195
+dessin « Ligne du temps : 22 passages · 10 parties différentes, 7 pistes » [coupé] @ 381,760
+icône (loupe +) @ 534,1017
+icône (loupe −) @ 534,1089
+icône (flèches vers les coins) @ 534,1161
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

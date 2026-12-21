@@ -1,0 +1,47 @@
+{
+  "siege": "b",
+  "niveau": "X",
+  "options": {
+    "lang": "it",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "150",
+    "mission": "libre",
+    "timeout.minutes": "30",
+    "niveau": "X"
+  },
+  "mesures": {
+    "gestes": 135,
+    "images": 22,
+    "gestes_premier_son": 10,
+    "gestes_premier_partage": 74,
+    "touchers_a_vide": 18,
+    "touchers_desactives": 1,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 142,
+    "ecrans_revisites": 33,
+    "defilements_sans_toucher": 14,
+    "appels_aide": 2,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 3,
+    "constats_layout": 131,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.8,
+      "simule": 2.4,
+      "jvm": 20.2,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "libre",
+  "resultat": "reussie",
+  "pourquoi": "fini par le testeur, 36 écrans différents, premier son en 10 geste(s) ; « Ma chanson préférée » : 1 prise(s)"
+}

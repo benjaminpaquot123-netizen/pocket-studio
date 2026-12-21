@@ -1,0 +1,28 @@
+Écran 78 (588x1278)
+dessin @ 294,36
+texte « Pronto a condividere? » @ 203,93
+icône ✕ @ 522,114
+bouton « ↓ Più in basso » @ 124,138
+champ « Nome » contenu « Ma chanson préférée » @ 294,223
+icône ✕ @ 522,230
+texte « 0:40 » @ 66,310
+texte « 1 parte » @ 151,315
+texte « Volume: −13,9, come la musica in streaming (−14 LUFS, il livello di Spotify e YouTube) » @ 196,370
+bouton ▶ «  Ascolta » @ 466,372
+texte « dettagli » @ 271,433
+bouton « ? » @ 340,432
+bouton « Streaming » @ 282,508
+bouton « Club » @ 416,508
+texte « Volume obiettivo » @ 113,508
+bouton « Auto (stile) » @ 111,589
+bouton « Disattivato » [sélectionné] @ 281,589
+bouton « ? » @ 391,589
+texte (rond coché) « Tutto pronto: nessun solo dimenticato, nessuna traccia muta. » @ 294,673
+bouton (clap de cinéma) «   Video per i social · 30 s » @ 294,757
+bouton « M4A · per condividere » [sélectionné] @ 167,855
+bouton « WAV · qualità massima » @ 172,936
+image (i dans un rond) @ 42,1023
+texte « "Ma chanson préférée" appartiene ai suoi autori: usa questo remix solo per te. » @ 310,1023
+bouton (trois points reliés) «   Condividi » @ 294,1116
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 272,1227
+bouton « ? » @ 536,1227

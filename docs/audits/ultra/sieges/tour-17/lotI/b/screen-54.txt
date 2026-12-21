@@ -1,0 +1,28 @@
+Écran 54 (588x1278)
+bouton @ 294,549
+bouton « Ma chanson préférée · blocco A Un passaggio della canzone in questa casella: parte sulla battuta e segue il tempo. Inizio: battuta 3 Durata (battute) » @ 294,676
+bouton « ? » @ 527,381
+bouton « Tutto » @ 90,462
+bouton « Voce » [sélectionné] @ 200,462
+bouton « Batteria » @ 324,462
+bouton « Basso » @ 453,462
+bouton « Resto » @ 93,537
+bouton « − » @ 429,624
+bouton « + » @ 513,624
+bouton « 1 » @ 75,756
+bouton « 2 » [sélectionné] @ 156,756
+bouton « 4 » @ 237,756
+bouton « 8 » @ 318,756
+bouton « 16 » @ 399,756
+bouton « Metti nella casella » @ 294,846
+bouton « Tutta la canzone qui » @ 294,936
+texte « Annulla » @ 294,1023
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

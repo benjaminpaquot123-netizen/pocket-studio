@@ -1,0 +1,44 @@
+Écran 91 (588x1278)
+icône (dossier ouvert) ✓ « Deep house Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  BPM » @ 73,114
+icône « Break mes. 49/96 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+bouton ← « Plus  · Réglages » @ 294,180
+bouton « Nuit (plus sombre) » @ 162,248
+bouton « Couleurs pour daltoniens » @ 196,332
+texte « Taille de l'interface » @ 136,395
+bouton « 85 % » @ 93,458
+bouton « 100 % » [sélectionné] @ 209,458
+bouton « 115 % » @ 328,458
+bouton « 130 % » @ 447,458
+texte « Noms des notes » @ 122,521
+bouton « Do Ré Mi » [sélectionné] @ 111,584
+bouton « C D E » @ 241,584
+titre « TOUCHER » @ 115,704
+texte « Vibrations » @ 99,752
+bouton [allumé] @ 507,779
+texte « Une petite vibration sur les pads et les appuis longs. » @ 255,797
+texte « Battre la mesure en Live » @ 179,854
+bouton @ 507,881
+texte « Une petite vibration à chaque temps pendant que la page Live joue. » @ 255,899
+texte « Écran toujours allumé pendant la lecture » [coupé] @ 255,946
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 26 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 120 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

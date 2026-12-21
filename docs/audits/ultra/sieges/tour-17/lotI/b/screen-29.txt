@@ -1,0 +1,35 @@
+Écran 29 (588x1278)
+texte « Effetti · Batteria 1 » @ 196,60
+texte « Effetti presenti: 2 su 8 » @ 163,123
+bouton « 1. Filtro » @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ @ 429,252
+icône ✕ @ 501,252
+bouton « 2. Equalizzatore » @ 294,330
+icône ⏻ @ 285,402
+icône ⌃ @ 357,402
+icône ⌄ [désactivé] @ 429,402
+icône ✕ @ 501,402
+bouton + «   Aggiungi un effetto » @ 294,480
+texte « “Vecchia radio” regola anche: » @ 204,546
+texte « Sporco » @ 269,579
+texte « 40% » @ 512,579
+curseur [état « 40% », à 40 %, poignée @ 249,633] @ 294,633
+texte « Atmosfere già pronte » @ 158,706
+bouton « ? » @ 287,705
+bouton « Per: Audio » [sélectionné] @ 129,775
+bouton ★ « Preferiti » @ 294,775
+bouton « Ambiente » @ 454,775
+bouton « Acid » @ 154,859
+bouton « Techno » @ 274,859
+bouton « DnB » @ 392,859
+bouton « Dubstep » [coupé] @ 492,859
+texte « Stile: » @ 74,859
+bouton « Voce rap » @ 120,943
+bouton « Voce chiara » @ 284,943
+bouton « Stanza piccola » @ 151,1015
+bouton « Dub profondo » @ 356,1015
+bouton « Vecchia radio » [sélectionné] @ 145,1087
+bouton « Telefono » @ 318,1087
+texte « Chiudi » @ 485,1206

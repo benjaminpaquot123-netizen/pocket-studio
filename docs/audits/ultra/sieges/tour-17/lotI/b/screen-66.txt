@@ -1,0 +1,30 @@
+Écran 66 (588x1278)
+texte « Cambia il suono » @ 150,35
+icône ■ @ 474,48
+icône ✕ @ 546,48
+texte « Da mettere sul pad live 2 » @ 138,69
+titre « NUOVI SUONI » @ 267,144
+texte « 84 » @ 519,144
+texte « Nuovi pack: 31 · aggiornamenti: 53 (337,9 MB). » @ 275,189
+bouton « Completa tutto » @ 294,252
+titre « LE TUE CANZONI SEPARATE » @ 209,372
+texte « Le loro tracce (voce, batteria, basso, il resto) si tagliano in pezzi per i tuoi pad; “Tieni” li mette qui. » @ 294,429
+bouton ✂ «  Taglia “Ma chanson préférée” » @ 294,504
+onglet ◎ « Kick » @ 76,609
+onglet ○ « Rullanti » @ 217,609
+onglet (main) « Clap » @ 359,609
+onglet (points en rond) « Hi-hat chiusi » [coupé] @ 498,609
+titre « SUONI » @ 98,696
+icône ← @ 78,762
+texte « I miei pezzi » @ 330,762
+texte « Ma chanson préférée » @ 150,831
+icône ▶ « Voce · Frase 1 3,0 s · Voce Live · Pad 1 » @ 247,906
+texte « Usa » @ 496,906
+icône ▶ « Voce · Pezzo 1 3,0 s · Voce Live · Pad 1 » @ 247,1017
+texte « Usa » @ 496,1017
+icône ▶ « Voce · Frase 2 2,0 s · Voce » @ 247,1119
+texte « Usa » @ 496,1119
+icône ▶ « Voce · Frase 3 4,0 s · Voce » @ 247,1212
+texte « Usa » @ 496,1212
+icône ▶ « Voce · Frase 4 3,0 s · Voce » [coupé] @ 247,1270
+texte « Usa » [coupé] @ 496,1276

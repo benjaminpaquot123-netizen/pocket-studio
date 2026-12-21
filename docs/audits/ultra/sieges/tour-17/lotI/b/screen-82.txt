@@ -1,0 +1,8 @@
+Écran 82 (588x1278)
+texte « I miei file » @ 113,477
+texte « I suoni sono in Musica › BenStudio, i video in Movies › BenStudio, gli .zip in Documenti › BenStudio, su questo dispositivo. I più recenti per primi. » @ 294,565
+texte « Ma-chanson-préférée-brano-
+20261221-224918.m4a » @ 184,654
+texte « Condividi » @ 484,667
+texte « 21 dic 2026, 22:49 · 7,3 MB » @ 160,697
+texte « Chiudi » @ 500,789

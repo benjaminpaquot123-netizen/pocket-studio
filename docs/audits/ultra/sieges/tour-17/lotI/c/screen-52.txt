@@ -1,0 +1,26 @@
+Écran 52 (588x1278)
+texte « Ce qui bouge sur Batterie » @ 268,69
+texte « Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle. » @ 294,144
+bouton « Tout le morceau » [sélectionné] @ 158,222
+bouton « A · Intro » @ 338,222
+bouton « B · Groove » @ 128,300
+bouton « C · Drop » @ 280,300
+bouton « D · Break » @ 425,300
+bouton « E · Intro 2 » @ 124,378
+bouton « F · Montée » @ 284,378
+bouton « G · Montée 2 » @ 140,456
+bouton « H · Drop 2 » @ 313,456
+bouton « I · Drop 3 » @ 467,456
+bouton « J · Fin » @ 106,534
+texte « Voir toutes les pistes » @ 177,621
+texte « Batterie » @ 261,690
+texte « 1 courbe » @ 495,690
+image (courbe) @ 81,863
+texte « Bouge : Volume » @ 197,741
+texte « Plus fort ou moins fort : fondus, entrées, coupures. Sur tout le morceau. Écrite depuis la page Live. Entendue seulement quand tout le morceau joue. Monte jusqu'à 85 % puis redescend. Sur 96 mesures. » @ 233,880
+bouton « Modifier » @ 451,863
+image (étincelles) @ 81,1071
+texte « Effets et envois » @ 195,1044
+bouton « Modifier » @ 451,1071
+texte « Compresseur · Saturation · Écrêteur doux » @ 233,1089
+texte « Fermer » @ 482,1197

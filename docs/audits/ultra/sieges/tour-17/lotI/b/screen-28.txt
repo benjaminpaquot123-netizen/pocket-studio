@@ -1,0 +1,32 @@
+Écran 28 (588x1278)
+texte « Effetti · Batteria 1 » @ 196,60
+texte « Effetti presenti: 0 su 8 » @ 164,123
+texte « Ancora nessuno: aggiungi un effetto, o tocca un'atmosfera già pronta. » @ 294,171
+bouton + «   Aggiungi un effetto » @ 294,240
+texte « Atmosfere già pronte » @ 158,313
+bouton « ? » @ 287,312
+bouton « Per: Audio » [sélectionné] @ 129,382
+bouton ★ « Preferiti » @ 294,382
+bouton « Ambiente » @ 454,382
+bouton « Acid » @ 154,466
+bouton « Techno » @ 274,466
+bouton « DnB » @ 392,466
+bouton « Dubstep » [coupé] @ 492,466
+texte « Stile: » @ 74,466
+bouton « Voce rap » @ 120,550
+bouton « Voce chiara » @ 284,550
+bouton « Stanza piccola » @ 151,622
+bouton « Dub profondo » @ 356,622
+bouton « Vecchia radio » @ 145,694
+bouton « Telefono » @ 318,694
+bouton « Grande cattedrale » @ 166,766
+bouton « Nessun effetto » [sélectionné] @ 391,766
+texte « Il suono così com'è: niente più effetti, macro a riposo. » @ 294,841
+texte « Tieni il dito su un'atmosfera per ascoltarla; lascia e il suono torna. » @ 294,907
+bouton « ? » @ 222,967
+texte « Pad XY, su-giù: » @ 121,967
+bouton « Spazio » [sélectionné] @ 111,1037
+bouton « Sporco » @ 241,1037
+bouton « Movimento » @ 394,1037
+texte « ↑ Lontano » @ 294,1097
+texte « Chiudi » @ 485,1206

@@ -1,0 +1,30 @@
+Écran 67 (588x1278)
+texte « Cambia il suono » @ 150,35
+icône ■ @ 474,48
+icône ✕ @ 546,48
+texte « Da mettere sul pad live 2 » @ 138,69
+icône ← @ 78,124
+texte « I miei pezzi » @ 330,124
+texte « Ma chanson préférée » @ 150,193
+icône ▶ « Voce · Frase 1 3,0 s · Voce Live · Pad 1 » @ 247,268
+texte « Usa » @ 496,268
+icône ▶ « Voce · Pezzo 1 3,0 s · Voce Live · Pad 1 » @ 247,379
+texte « Usa » @ 496,379
+icône ▶ « Voce · Frase 2 2,0 s · Voce » @ 247,481
+texte « Usa » @ 496,481
+icône ▶ « Voce · Frase 3 4,0 s · Voce » @ 247,574
+texte « Usa » @ 496,574
+icône ▶ « Voce · Frase 4 3,0 s · Voce » @ 247,667
+texte « Usa » @ 496,667
+icône ▶ « Voce · Frase 5 2,0 s · Voce » @ 247,760
+texte « Usa » @ 496,760
+icône ▶ « Voce · Frase 6 4,0 s · Voce » @ 247,853
+texte « Usa » @ 496,853
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad live 2. » @ 294,934
+titre « PACK DI SUONI » @ 165,1048
+bouton « ? » @ 266,1048
+texte « Da scaricare solo se vuoi; ogni pack si elimina con un gesto per liberare spazio. » @ 294,1109
+bouton (nuage et flèche) «  Scarica tutto (84 pack, 337,9 MB) » @ 294,1184
+texte « 808 moderni » @ 115,1255
+bouton « Scarica » [coupé] @ 470,1258
+texte « 72 suoni · 2 MB » [coupé] @ 112,1275

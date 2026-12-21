@@ -1,0 +1,18 @@
+Écran 11 (588x1278)
+icône ← «  Indietro » @ 80,36
+texte « Remix » @ 190,36
+titre « SEPARA UNA CANZONE » @ 207,135
+bouton « ? » @ 351,135
+texte « 7 minuti al massimo. Vengono tenuti gli ultimi 3 brani separati, e quelli che usa uno dei tuoi brani. » @ 294,196
+titre « Ma chanson préférée » @ 174,312
+icône (poubelle) @ 510,325
+texte « 0:40 · 120 BPM · La minore » @ 163,343
+texte « Altre scelte… » @ 294,409
+bouton ▶ «  Ascolta » @ 138,493
+texte « Accendi o spegni ogni traccia, anche in piena riproduzione. » @ 396,493
+bouton « Batteria » [état « Muta »] @ 102,583
+bouton « Basso » [état « Muta »] @ 230,583
+bouton « Resto » [état « Muta »] @ 358,583
+bouton « Voce » [état « Muta »] @ 486,583
+bouton + «  Scegli una canzone » @ 294,1140
+bouton (étincelles) « Fai un brano con questa canzone » @ 294,1227

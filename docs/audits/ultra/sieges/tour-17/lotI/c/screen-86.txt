@@ -1,0 +1,24 @@
+Écran 86 (588x1278)
+icône ← @ 42,42
+texte « Les mots de la musique » @ 264,29
+texte « Touche ▶ pour entendre chaque mot. » @ 248,63
+champ (loupe) « Chercher un mot (réverbe, drop…) » contenu «  » @ 294,129
+titre « LA BATTERIE » @ 101,213
+texte « Kick » @ 68,279
+bouton ■ @ 507,300
+texte « La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » @ 246,348
+texte « Caisse claire » @ 116,471
+bouton ▶ @ 507,492
+texte « Le « tchak » sec sur les temps 2 et 4. Avec le kick, c'est le squelette du rythme. » @ 246,540
+texte « Charley » @ 87,663
+bouton ▶ @ 507,684
+texte « Le petit « tss » aigu qui tient le rythme entre les coups. Fermé il est court, ouvert il sonne plus longtemps. » @ 246,732
+texte « Clap » @ 68,855
+bouton ▶ @ 507,876
+texte « Un claquement de mains, souvent sur les temps 2 et 4 à la place de la caisse claire ou avec elle. » @ 246,924
+texte « 808 » @ 65,1047
+bouton ▶ @ 507,1068
+texte « Une basse très grave qui sonne comme un kick long, venue de la boîte à rythmes TR-808. Le cœur du trap et du rap. » @ 246,1116
+titre « LES INSTRUMENTS » @ 133,1221
+texte « Basse » [coupé] @ 77,1273
+bouton ▶ [coupé] @ 507,1273

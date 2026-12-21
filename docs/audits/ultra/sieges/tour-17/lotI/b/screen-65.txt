@@ -1,0 +1,22 @@
+Écran 65 (588x1278)
+texte « Cambia il suono » @ 150,35
+icône ■ @ 474,48
+icône ✕ @ 546,48
+texte « Da mettere sul pad live 2 » @ 138,69
+titre « LE TUE CANZONI SEPARATE » @ 209,144
+texte « Le loro tracce (voce, batteria, basso, il resto) si tagliano in pezzi per i tuoi pad; “Tieni” li mette qui. » @ 294,201
+bouton ✂ «  Taglia “Ma chanson préférée” » @ 294,276
+onglet ◎ « Kick » @ 76,381
+onglet ○ « Rullanti » @ 217,381
+onglet (main) « Clap » @ 359,381
+onglet (points en rond) « Hi-hat chiusi » [coupé] @ 498,381
+titre « SUONI » @ 98,468
+champ (loupe) « Cerca un suono (rullante, conga, sirena…) » contenu «  » @ 294,558
+bouton ✂ « I miei pezzi 7 pezzi » › @ 294,673
+bouton (cotillons) « Festa 22 suoni » › @ 294,772
+bouton ♪ « Altri 10 suoni » › @ 294,871
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 260,940
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad live 2. » @ 294,993
+titre « PACK DI SUONI » @ 165,1107
+bouton « ? » @ 266,1107
+texte « Caricamento della lista… » @ 182,1159

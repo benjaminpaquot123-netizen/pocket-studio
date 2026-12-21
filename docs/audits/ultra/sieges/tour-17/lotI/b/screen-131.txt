@@ -1,0 +1,34 @@
+Écran 131 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 120  Tempo » @ 83,114
+icône « A battuta 1/20 » ▾ @ 253,114
+bouton « ? » @ 543,114
+icône ← «  Il mio brano » @ 101,180
+texte « Remix » @ 232,180
+texte « Prendi dalla canzone » @ 148,264
+texte « Le frasi vocali della canzone sui tuoi pad, la sua batteria come kit, il basso e la voce in note » @ 294,318
+bouton ✂ «  Metti la voce sui pad » @ 294,393
+bouton « Fai un kit con la batteria » @ 294,477
+bouton « Risuona il basso in note » @ 165,567
+bouton « Risuona il basso sull'Acid 303 » @ 423,567
+bouton « Risuona la voce in note » @ 294,657
+texte « La canzone parte dalla battuta scelta (linea verde): tocca una forma d'onda per partire da lì. “→ Pad” copia le battute scelte su un pad libero (mai su un suono che il tuo ritmo suona), “→ Live” su un pad live libero (Live › Pads) per lanciare e fermare ogni parte a tempo. » @ 294,772
+bouton ✂ «  Taglia il brano » @ 294,903
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » [désactivé] @ 72,1062
+icône ↷ « Ripristina » @ 180,1062
+bouton ▶ « il brano » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

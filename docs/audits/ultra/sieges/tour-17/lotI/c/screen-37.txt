@@ -1,0 +1,21 @@
+Écran 37 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 1 : choisis un style » @ 135,69
+texte « Changer » @ 367,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 294,210
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 294,315
+bouton (disque) « House 9 styles » ⌃ [état « ouvert »] @ 294,411
+bouton « House 122 BPM La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups. Pour l'idée : MK & Dom Dolla – Rhyme Dust (2023) » @ 294,540
+icône ▶ @ 57,510
+bouton ✓ « Deep house House · 120 BPM La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » @ 294,702
+dessin @ 57,672
+dessin @ 57,672
+bouton ✓ « Tech house House · 126 BPM La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. Pour l'idée : John Summit & Hayla – Where You Are (2023) » @ 294,864
+icône ▶ @ 57,834
+bouton « Acid house House · 130 BPM L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. Pour l'idée : Charlotte de Witte – Doppler (2020) » @ 294,1026
+icône ▶ @ 57,996
+bouton ✓ « UK Garage House · 132 BPM Le « 2-step » anglais de la fin des années 90 : une grosse caisse qui saute des temps, des charleys qui balancent, un orgue jazzy et des bouts de voix. Son nom vient d'un club de New York. Pour l'idée : Jorja Smith – Little Things (2023) » @ 294,1188
+icône ▶ @ 57,1158
+bouton « Afro house House · 122 BPM La house d'Afrique du Sud portée par les percussions : congas, shaker, marimba et nappes chaudes. Pour l'idée : Adam Port & Stryv feat. Malachiii – Move (2024) » ✓ [coupé] @ 294,1276

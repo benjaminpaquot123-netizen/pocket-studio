@@ -1,0 +1,66 @@
+Écran 97 (588x1278)
+icône (dossier ouvert) ✓ « Deep house Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+icône « Break mesure 49/96 » ▾ @ 262,114
+bouton « ? » @ 543,114
+icône « Partie : D · Break » ▾ @ 120,180
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. G 30, D 45 : le son du pad est placé à gauche ou à droite. FX : le pad a ses propres effets. » [coupé] @ 391,228
+bouton ● «  Enregistrer mes pads » @ 202,289
+icône (chronomètre) «  1 » @ 442,289
+icône (horloge et flèche) [désactivé] @ 534,289
+titre « PAS : KLAXON DE DJ · BREAK » @ 192,397
+bouton « ? » @ 320,397
+bouton « Tous les pads » @ 450,397
+texte « Mesure » @ 79,482
+bouton « ? » @ 137,481
+texte « ◀ » [désactivé] @ 204,481
+bouton « 1 » [sélectionné] @ 285,481
+bouton « 2 » @ 366,481
+bouton « 3 » @ 447,481
+bouton « 4 » @ 78,562
+texte « ▶ » @ 159,562
+bouton « Suivre » [sélectionné] @ 261,562
+bouton « 1 » [état « vide »] @ 70,645
+bouton [état « vide »] @ 133,645
+bouton [état « vide »] @ 197,646
+bouton [état « vide »] @ 261,646
+bouton « 2 » [état « coup, force 62 % »] @ 325,646
+bouton [état « vide »] @ 389,646
+bouton [état « vide »] @ 453,646
+bouton [état « vide »] @ 517,646
+bouton « 3 » [état « vide »] @ 70,724
+bouton [état « vide »] @ 133,724
+bouton [état « coup, force 18 % »] @ 197,725
+bouton [état « vide »] @ 261,725
+bouton « 4 » [état « coup, force 61 % »] @ 325,725
+bouton [état « vide »] @ 389,725
+bouton [état « vide »] @ 453,725
+bouton [état « vide »] @ 517,725
+texte « tout » @ 152,810
+texte « 1/2 » @ 227,810
+texte « 1/4 » @ 302,810
+texte « Remplir » @ 77,810
+texte « ⇠ » @ 179,882
+texte « ⇢ » @ 254,882
+texte « Effacer » @ 342,882
+texte « Décalage » @ 95,882
+texte « Vider · Mesure 1 » @ 136,954
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 294,1014
+icône ↶ « Annuler » @ 52,1062
+image ↷ @ 139,1052
+bouton ▶ « le morceau » @ 235,1062
+texte « 120 Tempo » @ 337,1062
+icône ⋮ « Plus » @ 431,1062
+icône (boussole) « Guide 26 % » [état « replié »] @ 527,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

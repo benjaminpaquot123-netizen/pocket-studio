@@ -1,0 +1,36 @@
+launch
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+dialogue:effects_box_12
+timeline_screen/tab_Structure
+remix_page/tab_Sons
+dialogue:« Remix »
+cut_screen/tab_Sons
+live_grid/tab_Live
+remix_cell_menu/tab_Live
+live_pads_grid
+dialogue:live_pad_chooser
+dialogue:library
+mixer/tab_Mix
+song_tracks/tab_Mix
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Condividi il mio brano · Ma-ch »
+dialogue:share_bilan
+dialogue:my_exports
+dialogue:projects
+rhythm/tab_Sons
+dialogue:delete_stems_dialog
+workshop/tab_Sons
+session/tab_Structure
+dialogue:what_plays
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:glossary
+dialogue:mode_switch
+plus
+session/tab_simple_Morceau
+?
+tuner/tab_Sons

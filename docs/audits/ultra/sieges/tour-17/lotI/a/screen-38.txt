@@ -1,0 +1,134 @@
+Écran 38 (588x1278)
+icône ← @ 51,45
+bouton ■ @ 191,45
+icône − @ 269,45
+texte « 124 Andamento » @ 358,45
+icône + @ 447,45
+texte « REC » @ 528,45
+texte « Pad Live » @ 98,45
+bouton « ? » @ 133,45
+onglet « A » @ 51,135
+onglet « B » [sélectionné] @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « House » ▾ @ 332,135
+bouton ★ « Desafio » @ 517,135
+bouton « ? » @ 430,135
+bouton @ 77,234
+dessin « Ajustes do pad, pad B1 » @ 37,207
+image (curseurs) @ 37,207
+texte « loop » @ 98,207
+texte « Bateria » @ 65,258
+bouton @ 205,234
+dessin « Ajustes do pad, pad B2 » @ 165,207
+image (curseurs) @ 165,207
+texte « loop » @ 226,207
+texte « Baixo » @ 184,258
+bouton @ 333,234
+dessin « Ajustes do pad, pad B3 » @ 293,207
+image (curseurs) @ 293,207
+texte « loop » @ 354,207
+texte « Stabs » @ 314,258
+bouton @ 461,234
+dessin « Ajustes do pad, pad B4 » @ 421,207
+image (curseurs) @ 421,207
+texte « loop » @ 482,207
+texte « Doublure » @ 459,258
+bouton ▶ @ 550,234
+bouton @ 77,336
+dessin « Ajustes do pad, pad B5 » @ 37,309
+image (curseurs) @ 37,309
+texte « batida » @ 95,306
+texte « Impacto » @ 70,360
+bouton @ 205,336
+dessin « Ajustes do pad, pad B6 » @ 165,309
+image (curseurs) @ 165,309
+texte « loop » @ 226,309
+texte « Sub drop » @ 202,360
+bouton @ 333,336
+dessin « Ajustes do pad, pad B7 » @ 293,309
+image (curseurs) @ 293,309
+texte « loop » @ 354,309
+texte « Música 4 compassos » @ 333,351
+bouton @ 461,336
+texte « + » @ 461,336
+bouton ▶ @ 550,336
+bouton @ 77,438
+dessin « Ajustes do pad, pad B9 » @ 37,411
+image (curseurs) @ 37,411
+texte « batida » @ 95,408
+texte « Apito » @ 56,462
+bouton @ 205,438
+dessin « Ajustes do pad, pad B10 » @ 165,411
+image (curseurs) @ 165,411
+texte « batida » @ 223,408
+texte « “Ready” » @ 200,462
+bouton @ 333,438
+dessin « Ajustes do pad, pad B11 » @ 293,411
+image (curseurs) @ 293,411
+texte « batida » @ 351,408
+texte « Subida » @ 319,462
+bouton @ 461,438
+dessin « Ajustes do pad, pad B12 » @ 421,411
+image (curseurs) @ 421,411
+texte « batida » @ 479,408
+texte « Buzina dancehall » @ 461,453
+bouton ▶ @ 550,438
+bouton @ 77,540
+dessin « Ajustes do pad, pad B13 » @ 37,513
+image (curseurs) @ 37,513
+texte « batida » @ 95,510
+texte « Laser » @ 57,564
+bouton @ 205,540
+dessin « Ajustes do pad, pad B14 » @ 165,513
+image (curseurs) @ 165,513
+texte « batida » @ 223,510
+texte « Queda » @ 189,564
+bouton @ 333,540
+dessin « Ajustes do pad, pad B15 » @ 293,513
+image (curseurs) @ 293,513
+texte « batida » @ 351,510
+texte « “Power up!” » @ 333,567
+bouton @ 461,540
+dessin « Ajustes do pad, pad B16 » @ 421,513
+image (curseurs) @ 421,513
+texte « batida » @ 479,510
+texte « Impacto » @ 454,564
+bouton ▶ @ 550,540
+image (compteur de vitesse) @ 49,632
+texte « Andamento ajustado a Minha gravação 1: 124 » @ 241,632
+bouton « Cancelar » @ 486,632
+bouton « ? » @ 170,704
+texte « EFEITOS LIVE » @ 83,704
+texte « Aperte e segure » @ 493,704
+bouton @ 106,783
+texte « Filtro » @ 106,772
+texte « grave ↔ agudo » @ 106,798
+bouton @ 294,783
+texte « Eco » @ 294,771
+texte « na saída » @ 294,798
+bouton @ 482,783
+texte « Rufo » @ 482,771
+texte « 1/16 » @ 482,798
+bouton @ 106,885
+texte « Subida » @ 106,873
+texte « 4 compassos » @ 106,900
+bouton @ 294,885
+texte « Queda » @ 294,873
+texte « freada » @ 294,900
+bouton @ 482,885
+texte « Gagueira » @ 482,873
+texte « 1/16 » @ 482,900
+bouton ↶ « Desfazer » @ 107,981
+bouton (quatre carrés) « Blocos » @ 294,981
+bouton (curseurs) « Efeitos » @ 481,981
+bouton (cotillons) « Pads grandes » @ 140,1062
+bouton (trois points reliés) « Compartilhar » @ 395,1062
+bouton « ? » @ 548,1062
+bouton ■ « Parar tudo » @ 66,1159
+bouton « Gravar o que eu toco » @ 254,1152
+bouton ⌃ « Menos » @ 482,1152
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

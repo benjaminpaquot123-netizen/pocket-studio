@@ -1,0 +1,94 @@
+Écran 52 (588x1278)
+icône ← @ 42,42
+bouton ▶ @ 123,42
+icône − @ 210,42
+texte « 120 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ Fermato » @ 447,42
+texte « REC » @ 540,42
+texte « A batt. 1/20 » [désactivé] @ 81,114
+bouton « ? » @ 543,114
+bouton « Nuova versione » @ 191,186
+bouton « Aggiungi dopo » @ 382,186
+texte « La take: » @ 51,186
+bouton « Lancia a 1 battuta » @ 120,273
+icône − @ 452,273
+icône + @ 540,273
+texte « Caselle » @ 377,273
+texte « 8 » @ 496,273
+bouton « ? » @ 250,273
+texte « Batteria » @ 130,341
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 130,396
+texte « Acid 303 » @ 229,341
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 229,396
+texte « Synth » @ 328,341
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 328,396
+texte « Batteria 1 » @ 427,341
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 427,396
+texte « Ma chanson préférée » @ 526,341
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 526,396
+bouton « ? » @ 45,375
+bouton « A » @ 45,471
+dessin @ 130,471
+dessin « Acid 303 · A · vuoto » @ 229,471
+dessin @ 328,471
+dessin « Batteria 1 · A · pronto » @ 427,471
+bouton « Voce · 2 » @ 526,471
+bouton « B » @ 45,537
+dessin @ 130,537
+dessin « Acid 303 · B · vuoto » @ 229,537
+dessin @ 328,537
+dessin « Batteria 1 · B · vuoto » @ 427,537
+dessin @ 526,537
+bouton « C » @ 45,603
+dessin @ 130,603
+dessin « Acid 303 · C · vuoto » @ 229,603
+dessin @ 328,603
+dessin « Batteria 1 · C · vuoto » @ 427,603
+dessin @ 526,603
+bouton « D » @ 45,669
+dessin @ 130,669
+dessin « Acid 303 · D · vuoto » @ 229,669
+dessin @ 328,669
+dessin « Batteria 1 · D · vuoto » @ 427,669
+dessin @ 526,669
+bouton « E » @ 45,735
+dessin @ 130,735
+dessin « Acid 303 · E · vuoto » @ 229,735
+dessin @ 328,735
+dessin « Batteria 1 · E · vuoto » @ 427,735
+dessin @ 526,735
+bouton « F » @ 45,801
+dessin @ 130,801
+dessin « Acid 303 · F · vuoto » @ 229,801
+dessin @ 328,801
+dessin « Batteria 1 · F · vuoto » @ 427,801
+dessin @ 526,801
+bouton « G » @ 45,867
+dessin @ 130,867
+dessin « Acid 303 · G · vuoto » @ 229,867
+dessin @ 328,867
+dessin « Batteria 1 · G · vuoto » @ 427,867
+dessin @ 526,867
+bouton « ■ Tutto » @ 45,945
+bouton « ■ » @ 130,945
+bouton « ■ » @ 229,945
+bouton « ■ » @ 328,945
+bouton « ■ » @ 427,945
+bouton « ■ » @ 526,945
+icône (quatre carrés) « Blocchi » [sélectionné] @ 61,1044
+icône (neuf points) « Pad » @ 142,1044
+icône (étincelles) « Effetti » @ 223,1044
+icône ♪ « Note » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

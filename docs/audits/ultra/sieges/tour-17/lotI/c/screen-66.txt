@@ -1,0 +1,12 @@
+Écran 66 (588x1278)
+dessin @ 294,639
+dessin @ 294,825
+texte « Versions du morceau » @ 239,897
+texte « Fermer » @ 509,897
+texte « Chaque prise Live crée une nouvelle version : l'ancienne reste ici. « Ramener » la remet et garde celle en cours à sa place. » @ 294,988
+texte « Le morceau en cours » @ 147,1077
+texte « 2 parties · 6 mes. » @ 131,1104
+texte « Avant la prise de 22:47 » @ 157,1171
+bouton « Ramener » @ 395,1196
+icône ✕ @ 522,1196
+texte « 22 passages · 10 parties différentes · 96 mes. » @ 173,1211

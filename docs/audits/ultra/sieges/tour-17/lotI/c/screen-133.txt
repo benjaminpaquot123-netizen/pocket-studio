@@ -1,0 +1,19 @@
+Écran 133 (588x1278)
+texte « Fichier ou vidéo » @ 77,13
+texte « Enregistrer » @ 427,99
+texte « Tempo » @ 44,171
+texte « Mes projets » @ 163,171
+texte « Jouer cette partie » @ 491,179
+texte « Jouer d'une partie » @ 256,208
+texte « Changer le son » @ 219,278
+texte « Le Guide : où en est ton morceau » @ 297,852
+bouton « Masquer les étiquettes » @ 169,968
+bouton « 🐞 Signaler un bug » @ 443,968
+texte « Volumes » @ 414,1036
+texte « Parties et pistes » @ 89,1076
+texte « Rythme » @ 278,1076
+texte « Jouer, enregistrer » @ 448,1076
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

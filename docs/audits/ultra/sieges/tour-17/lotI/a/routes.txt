@@ -1,0 +1,9 @@
+welcome
+padlive
+dialogue:padlive_pick
+live_grid
+dialogue:padlive_take_sheet
+live_screen
+live_pads_full
+launch
+dialogue:padlive_pack_fete

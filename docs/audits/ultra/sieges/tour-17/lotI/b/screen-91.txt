@@ -1,0 +1,49 @@
+Écran 91 (588x1278)
+icône ← @ 54,36
+texte « Il laboratorio » @ 169,23
+texte « 7 pezzi · 1 brano » @ 171,54
+bouton « Tutto » [sélectionné] @ 69,120
+bouton « Voce » @ 179,120
+bouton « Batteria » @ 303,120
+bouton « Basso » @ 432,120
+bouton « Resto » [coupé] @ 534,120
+champ (loupe) « Cerca un pezzo per nome » contenu «  » @ 294,210
+icône ⌃ «  Ma chanson préférée » @ 258,324
+icône (poubelle) @ 510,324
+texte « 7 pezzi » @ 118,385
+texte « · » @ 164,385
+texte « 56 MB » @ 205,385
+bouton ▶ « Voce · Frase 1 3,0 s · Voce Live · Pad 1 » @ 165,474
+icône ⋮ @ 252,474
+bouton ▶ « Voce · Pezzo 1 3,0 s · Voce Live · Pad 1 » @ 423,474
+icône ⋮ @ 510,474
+bouton ▶ « Voce · Frase 2 2,0 s · Voce Pad 2 » @ 165,588
+icône ⋮ @ 252,588
+bouton ■ « Voce · Frase 3 4,0 s · Voce » @ 423,579
+icône ⋮ @ 510,579
+bouton ▶ « Voce · Frase 4 3,0 s · Voce » @ 165,693
+icône ⋮ @ 252,693
+bouton ▶ « Voce · Frase 5 2,0 s · Voce » @ 423,693
+icône ⋮ @ 510,693
+bouton ▶ « Voce · Frase 6 4,0 s · Voce » @ 165,789
+icône ⋮ @ 252,789
+texte « Dove metto “Voce · Frase 3”? » @ 163,897
+bouton (quatre carrés) « Su un pad » @ 107,966
+bouton (lignes et note) « Nel brano » @ 294,966
+bouton (neuf points) « Nel Live » @ 481,966
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » [désactivé] @ 130,1062
+icône ↷ « Ripristina » [désactivé] @ 199,1062
+bouton ▶ « il brano » @ 275,1062
+texte « 120 Tempo » @ 365,1062
+icône (trois points reliés) « Condividi » @ 447,1062
+icône (boussole) « Guida 23 % » [état « chiuso »] @ 531,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

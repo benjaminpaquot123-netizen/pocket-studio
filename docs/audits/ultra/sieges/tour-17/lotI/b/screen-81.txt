@@ -1,0 +1,8 @@
+Écran 81 (588x1278)
+texte « È pronto » @ 108,493
+texte « Ma-chanson-préférée-brano-20261221-224918.m4a, una copia è anche in Music › BenStudio. » @ 294,571
+texte « −25,2 LUFS integrati · picco −9,6 dBTP » @ 213,620
+texte « M4A, 48 kHz, 256 kb/s · 40 s » @ 168,653
+texte « Obiettivo: nessuno (Volume obiettivo disattivato) » @ 257,686
+texte « Vedi i miei file » @ 362,772
+texte « OK » @ 508,772

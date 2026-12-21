@@ -1,0 +1,2 @@
+route=dialogue:live_pad_chooser
+nouvelle=1

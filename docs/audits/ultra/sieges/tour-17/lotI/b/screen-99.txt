@@ -1,0 +1,48 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ « Il mio primo ritmo Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 120  BPM » @ 73,114
+icône « A batt. 1/1 » ▾ @ 218,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Linea del tempo » @ 120,186
+onglet « Parti » [sélectionné] @ 253,186
+bouton « Accordi del brano A Do Tocca per cambiare gli accordi di tutto il brano. » [coupé] @ 294,239
+icône ▶ @ 78,317
+texte « A · Parte 1 1 batt. » @ 192,317
+icône − [désactivé] @ 306,317
+icône + @ 438,317
+icône ⋮ @ 510,317
+texte « × 1 » @ 372,317
+texte « Aggiungi: » @ 88,386
+bouton « + Nuova parte (copia di A) » @ 329,449
+bouton « + A » @ 96,449
+bouton « + Nuova parte vuota » @ 182,530
+texte « − / + : ripetizioni. Grigi: durata fissa (consigliata o Live) o 1 sola volta. » @ 294,605
+bouton (barres de son) «   Cosa suona nel brano » @ 294,680
+titre « IMPOSTAZIONI DEL BRANO » @ 294,746
+bouton « fermati » [sélectionné] @ 200,812
+bouton « ricomincia » @ 349,812
+texte « Alla fine: » @ 84,812
+texte « Durante la riproduzione: » @ 161,896
+bouton « segui il brano » [sélectionné] @ 387,896
+bouton « resta sulla mia parte » [coupé] @ 170,949
+bouton ✂ « I miei pezzi » @ 468,900
+bouton (boussole) « Guida  · Fai una seconda parte 27 % » ⌃ [état « chiuso »] @ 294,990
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » @ 147,1062
+icône ↷ « Ripristina » [désactivé] @ 240,1062
+bouton ▶ « il brano » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Condividi » @ 531,1062
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

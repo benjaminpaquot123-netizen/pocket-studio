@@ -1,0 +1,40 @@
+Écran 51 (588x1278)
+texte « Taglia il brano » @ 188,37
+bouton « ? » @ 320,36
+bouton ▶ @ 528,51
+icône ← @ 42,51
+texte « Ma chanson préférée · 0:40 » @ 215,73
+texte « Posiziona Inizio e Fine, poi metti questo pezzo su un pad o nel brano. » @ 294,186
+dessin [état « 0:04.00 »] @ 82,363
+dessin [état « 0:07.00 »] @ 394,363
+bouton ✂ « Un pezzo » ▾ @ 131,546
+bouton (aimant) « Al battito » ▾ @ 365,546
+icône ↶ [désactivé] @ 534,546
+bouton (barre, onglet à gauche) « Inizio qui » @ 84,642
+bouton (barre, onglet à droite) « Fine qui » @ 227,642
+bouton (casque) « Ascolta il pezzo 6 battiti · 0:03.0 » @ 436,642
+bouton « Voce » [sélectionné] @ 75,738
+bouton « Batteria » @ 214,738
+bouton « Basso » @ 360,738
+bouton « Resto » @ 495,738
+texte « OK » @ 508,855
+texte « “Voce” è nella casella Remix del blocco A. » @ 250,855
+bouton (quatre carrés) « Su un pad » @ 118,948
+bouton (bandes empilées) « Nel brano » @ 294,948
+bouton (bandes) « Nel Live » @ 470,948
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » @ 131,1062
+icône ↷ « Ripristina » [désactivé] @ 203,1062
+bouton ▶ « il brano » @ 281,1062
+texte « 120 Tempo » @ 371,1062
+icône (trois points reliés) « Condividi » @ 455,1062
+icône (boussole) « Guida 5 % » [état « chiuso »] @ 536,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

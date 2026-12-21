@@ -1,0 +1,115 @@
+Écran 60 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 120 BPM » @ 282,42
+icône + @ 354,42
+texte « 17.2 mesure » @ 447,42
+bouton « Fin » @ 540,42
+icône (flèches en boucle) « Groove en boucle mes. 5/8 » [désactivé] @ 115,114
+bouton « ? » @ 543,114
+texte « REC 0:00 · mesure 1 » @ 150,162
+texte « ■ Fin » @ 526,187
+texte « Pads enregistrés, pas M : pour un break, utilise ■. » @ 256,199
+bouton « Lancer à 1 mesure » @ 123,274
+icône − @ 452,274
+icône + @ 540,274
+texte « Cases » @ 383,274
+texte « 8 » @ 496,274
+bouton « ? » @ 256,274
+texte « Batterie » @ 117,342
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 117,397
+texte « Acid 303 » @ 189,342
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 189,397
+texte « Basse » @ 261,342
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 261,397
+texte « Stabs » @ 333,342
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 333,397
+texte « Lead » @ 405,342
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 405,397
+texte « Contre-chant » @ 477,342
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 477,397
+texte « Doublure » @ 547,342
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 549,397
+bouton › @ 558,336
+bouton « ? » @ 45,376
+bouton « A Intro » @ 45,472
+dessin @ 117,472
+dessin « Acid 303 · A · Intro · vide » @ 189,472
+dessin @ 261,472
+dessin @ 333,472
+dessin @ 405,472
+dessin @ 477,472
+dessin @ 546,472
+bouton « B Groove » @ 45,538
+dessin [allumé] @ 117,538
+dessin « Acid 303 · B · Groove · vide » @ 189,538
+dessin [allumé] @ 261,538
+dessin [allumé] @ 333,538
+dessin @ 405,538
+dessin @ 477,538
+dessin @ 546,538
+bouton « C Drop » @ 45,604
+dessin @ 117,604
+dessin « Acid 303 · C · Drop · vide » @ 189,604
+dessin @ 261,604
+dessin @ 333,604
+dessin @ 405,604
+dessin @ 477,604
+dessin @ 546,604
+bouton « D Break » @ 45,670
+dessin @ 117,670
+dessin « Acid 303 · D · Break · vide » @ 189,670
+dessin @ 261,670
+dessin @ 333,670
+dessin @ 405,670
+dessin @ 477,670
+dessin @ 546,670
+bouton « E Intro 2 » @ 45,736
+dessin « Batterie · E · Intro 2 · prêt » @ 117,736
+dessin « Acid 303 · E · Intro 2 · vide » @ 189,736
+dessin « Basse · E · Intro 2 · vide » @ 261,736
+dessin « Stabs · E · Intro 2 · vide » @ 333,736
+dessin « Lead · E · Intro 2 · vide » @ 405,736
+dessin « Contre-chant · E · Intro 2 · vide » @ 477,736
+dessin « Doublure · E · Intro 2 · vide » @ 546,736
+bouton « F Montée » @ 45,802
+dessin @ 117,802
+dessin « Acid 303 · F · Montée · vide » @ 189,802
+dessin @ 261,802
+dessin @ 333,802
+dessin @ 405,802
+dessin @ 477,802
+dessin @ 546,802
+bouton « G Montée 2 » @ 45,868
+dessin « Batterie · G · Montée 2 · prêt » @ 117,868
+dessin « Acid 303 · G · Montée 2 · vide » @ 189,868
+dessin « Basse · G · Montée 2 · prêt » @ 261,868
+dessin « Stabs · G · Montée 2 · prêt » @ 333,868
+dessin « Lead · G · Montée 2 · vide » @ 405,868
+dessin « Contre-chant · G · Montée 2 · vide » @ 477,868
+dessin « Doublure · G · Montée 2 · vide » @ 546,868
+bouton « ■ Tout » @ 45,945
+bouton « ■ » @ 117,945
+bouton « ■ » @ 189,945
+bouton « ■ » @ 261,945
+bouton « ■ » @ 333,945
+bouton « ■ » @ 405,945
+bouton « ■ » @ 477,945
+bouton « ■ » @ 546,945
+icône (quatre carrés) « Briques » [sélectionné] @ 61,1044
+icône (neuf points) « Pads » @ 142,1044
+icône (étincelles) « Effets » @ 223,1044
+icône ♪ « Notes » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

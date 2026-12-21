@@ -1,0 +1,49 @@
+Écran 21 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 120  BPM » @ 73,114
+icône « A batt. 2/20 » ▾ @ 219,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » @ 79,183
+onglet « Voce Microfono » @ 232,183
+onglet « Ma chanson préférée Canzone » [sélectionné] @ 439,183
+image → @ 577,184
+onglet « Tracce audio » @ 101,258
+onglet « Remix » [sélectionné] @ 258,258
+onglet « Accordatore » @ 412,258
+onglet « Genera » [coupé] @ 543,258
+image › @ 573,258
+icône ← @ 54,348
+texte « Tabellone delle tracce » @ 189,335
+texte « Vedi tutto » [désactivé] @ 356,348
+bouton « Calamita » [sélectionné] @ 500,348
+texte « Ma chanson préférée · 120 BPM » @ 189,366
+dessin @ 294,511
+texte « Batteria » @ 127,498
+dessin @ 294,601
+texte « Basso » @ 119,588
+dessin @ 294,691
+texte « Resto » @ 117,678
+dessin @ 294,781
+texte « Voce » @ 113,768
+texte « Caricamento delle curve… » @ 294,781
+bouton « ↓ 2 altri » @ 480,900
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » [désactivé] @ 147,1062
+icône ↷ « Ripristina » [désactivé] @ 240,1062
+bouton ■ « il brano » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Condividi » @ 531,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

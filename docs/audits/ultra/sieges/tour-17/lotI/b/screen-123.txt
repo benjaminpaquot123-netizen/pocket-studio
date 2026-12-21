@@ -1,0 +1,35 @@
+Écran 123 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 120  BPM » @ 73,114
+icône « A batt. 1/20 » ▾ @ 219,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+bouton ← « Altro  · Aiuto » @ 294,180
+titre « AIUTO » @ 98,276
+bouton « Imparo Fai tutto il brano da solo, passo dopo passo: io ti spiego e controllo. » @ 294,360
+bouton « Il mio primo brano, con la Guida » @ 294,462
+bouton « Rivedi il tour rapido » @ 294,546
+bouton « Apri la Guida del mio brano » @ 294,630
+bouton (notes sur une pile) «   Le parole della musica, da ascoltare » @ 294,714
+texte « Il “?” alla fine della fascia sotto la barra in alto etichetta la schermata: un tocco per vedere, un altro per nascondere. » @ 294,802
+texte « In tutta l'app, anche il piccolo “?” accanto a una parola la spiega. » @ 294,882
+texte « Riprendere il tuo brano su un altro dispositivo: “Condividi” › “Salva il brano in .zip” (uno .zip con tutti i suoi suoni), poi, sull'altro dispositivo, I miei progetti › “Importa un brano (.zip)”. » [coupé] @ 294,937
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » [désactivé] @ 147,1062
+icône ↷ « Ripristina » @ 240,1062
+bouton ▶ « il brano » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Condividi » @ 531,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

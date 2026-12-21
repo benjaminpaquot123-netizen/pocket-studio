@@ -1,0 +1,9 @@
+Écran 88 (588x1278)
+icône ← @ 42,42
+texte « Les mots de la musique » @ 264,29
+texte « Touche ▶ pour entendre chaque mot. » @ 248,63
+champ (loupe) contenu « réverbe » @ 294,129
+icône ✕ @ 534,129
+texte « Réverbe » @ 90,231
+bouton ▶ @ 507,252
+texte « L'écho naturel d'une pièce : le son paraît plus loin, dans une salle. D'abord sec, puis avec de la réverbe. » @ 246,300

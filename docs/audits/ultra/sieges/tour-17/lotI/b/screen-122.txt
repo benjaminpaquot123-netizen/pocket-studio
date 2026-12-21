@@ -1,0 +1,7 @@
+Écran 122 (588x1278)
+icône ← @ 42,42
+texte « Le parole della musica » @ 255,29
+texte « Tocca ▶ per sentire ogni parola. » @ 225,63
+champ (loupe) contenu « mashup » @ 294,129
+icône ✕ @ 534,129
+texte « Nessuna parola corrisponde. Prova “kick” o “eco”. » @ 294,243

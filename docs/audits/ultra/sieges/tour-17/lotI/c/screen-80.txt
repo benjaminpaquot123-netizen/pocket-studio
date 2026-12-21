@@ -1,0 +1,19 @@
+Écran 80 (588x1278)
+texte « Partie à modifier » @ 230,33
+texte « A · Intro » @ 272,90
+icône ✓ « B · Groove » @ 272,162
+texte « C · Drop » @ 272,234
+texte « D · Break » @ 272,306
+texte « E · Intro 2 » @ 272,378
+texte « F · Montée » @ 272,450
+texte « G · Montée 2 » @ 272,522
+texte « H · Drop 2 » @ 272,594
+texte « I · Drop 3 » @ 272,666
+texte « J · Fin » @ 272,738
+texte « K · Crash » @ 272,810
+texte « L · Crash » @ 272,882
+texte « M · Fill » @ 272,954
+texte « N · Fill » @ 272,1026
+texte « O · Fill » @ 272,1098
+texte « P · Fill » @ 272,1170
+texte « Q · Fill » [coupé] @ 272,1236

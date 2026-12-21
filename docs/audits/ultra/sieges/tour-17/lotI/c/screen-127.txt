@@ -1,0 +1,33 @@
+Écran 127 (588x1278)
+icône (dossier ouvert) ✓ « Deep house Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+icône « Intro 2 mesure 1/96 » ▾ @ 255,114
+bouton « ? » @ 543,114
+bouton ← « Plus  · Recette » @ 294,180
+texte « Recette » @ 102,267
+texte « Banc fiable : les 10 essais restants (8 faits sur le téléphone, merci). Chaque point dit le mode, les gestes un par un, et la réponse à recopier. » @ 294,366
+titre « NOUVEAUTÉS » @ 142,498
+texte « BenStudio Test v37.7 : le Remix ne joue plus les muets. Urgan : « Prêtez l'oreille sans ristourne ! »
+- Une chanson remise au Remix pendant la lecture s'entend tout de suite, là où en est la musique.
+- Sur un petit téléphone, « Mes bouts » montre enfin tes bouts au lieu de les cacher.
+- La Découpe garde sa courbe et défile sur les petits écrans, même avec le tuto en pause.
+- Installe-la par-dessus la v37.6 : tes chansons restent. » @ 294,693
+titre « MESURES AUTOMATIQUES » [coupé] @ 207,939
+bouton (boussole) « Guide  · Le kick (le « boum ») 26 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » [désactivé] @ 69,1062
+icône ↷ « Rétablir » @ 175,1062
+bouton ▶ « le morceau » @ 288,1062
+texte « 120 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

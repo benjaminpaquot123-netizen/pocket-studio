@@ -1,0 +1,13 @@
+Écran 142 (588x1278)
+icône (maison) «  Home » @ 87,54
+texte « I miei progetti » @ 363,54
+bouton (étincelles) «   Fammi un brano » @ 294,147
+bouton + «   Nuovo brano: stile, demo o vuoto » @ 294,243
+bouton (boîte, flèche vers le haut) « Importa un brano (.zip) » › @ 294,339
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 272,438
+bouton « ? » @ 548,438
+bouton « Ma chanson préférée APERTO proprio ora · 120 BPM · 20 batt. · 0:40 · remix » @ 294,577
+icône ⋮ @ 534,578
+icône (trois points reliés) « Condividi il mio brano » @ 192,609
+bouton « Il mio primo ritmo 1 min fa · 120 BPM · 1 batt. · 0:02 » @ 294,723
+icône ⋮ @ 534,723

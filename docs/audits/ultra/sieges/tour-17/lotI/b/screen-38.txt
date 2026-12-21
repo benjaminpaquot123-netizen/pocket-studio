@@ -1,0 +1,54 @@
+Écran 38 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Salvato » @ 176,42
+texte « Pro » @ 380,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 120  BPM » @ 73,114
+icône « A batt. 1/20 » ▾ @ 219,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » @ 79,183
+onglet « Voce 1 traccia » @ 224,183
+onglet « Ma chanson préférée Canzone » [sélectionné] @ 422,183
+bouton « Synth » [coupé] @ 559,183
+image → @ 577,184
+onglet « Tracce audio » @ 101,258
+onglet « Remix » [sélectionné] @ 258,258
+onglet « Accordatore » @ 412,258
+onglet « Genera » [coupé] @ 543,258
+image › @ 573,258
+texte « Trascina la canzone sul tuo brano, o mettila all'inizio di: » [coupé] @ 294,305
+bouton « Inizio » [sélectionné] @ 95,365
+icône − [désactivé] @ 438,449
+icône + @ 510,449
+texte « Una battuta prima o dopo » @ 222,449
+icône − [désactivé] @ 438,533
+icône + @ 510,533
+texte « Parti dalla battuta 1 della canzone » @ 222,533
+bouton « 1 batt. » [sélectionné] @ 220,617
+bouton « 2 batt. » @ 341,617
+bouton « 4 batt. » @ 464,617
+texte « Verso il pad: » @ 99,617
+texte « Voce » @ 135,701
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 240,701
+bouton (casque) [état « disattivo »] @ 300,701
+texte « → Pad » @ 384,701
+texte « → Live » @ 493,701
+curseur [coupé, état « 80% », à 80 %, poignée @ 441,847] @ 294,847
+bouton ✂ «  Taglia il brano » @ 294,903
+bouton (boussole) « Guida  · Metti un ritmo 5 % » ⌃ [état « chiuso »] @ 294,990
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » @ 147,1062
+icône ↷ « Ripristina » [désactivé] @ 240,1062
+bouton ▶ « il brano » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Condividi » @ 531,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

@@ -1,0 +1,597 @@
+fonction	nom	importance	sieges	niveaux	ou (paquet-lot-siège)
+ACC-001	Reprendre le morceau en cours là où on l'a laissé	essentielle	7	1 2 3 4	1-Db 1-Eb 3-Ae 3-Ic 4-Fa 5-Ca 5-Gb
+ACC-002	Commencer un nouveau morceau (ouvre la page des façons de commencer)	essentielle	12	0 1 2 3 4	1-Ae 1-Eb 1-Hb 2-Bc 3-Aa 4-Ac 4-Bb 4-Cb 4-Fa 5-Ga 5-Gd 5-He
+ACC-005	Entrer dans Pad Live depuis l'accueil	essentielle	5	0 1 3 4	1-Cd 1-Ha 2-Ib 4-Cc 5-Ce
+ACC-006	Entrer dans les défis de rythme	courante	2	0 1	2-Ie 4-Hd
+ACC-007	Aller enregistrer sa voix ou sa guitare depuis l'accueil	essentielle	6	0 1 2 3	1-Ba 1-Ef 2-Ec 3-Eb 3-Ec 5-Cf
+ACC-008	Lancer le tuto guidé « J'apprends »	essentielle	5	0 1 2 3	1-Jc 1-Jf 4-Ja 5-Id 5-Je
+ACC-011	Aller aux démos depuis l'accueil	courante	2	0 2	2-He 5-Fa
+ACC-012	Revenir à l'accueil depuis un morceau ouvert	courante	3	0 1 2	1-Hb 4-Ac 5-He
+ACC-013	Passer l'animation d'ouverture	avancée	3	0 1 2	1-Af 4-Bf 5-Hf
+ACC-015	Préparer une démo au premier lancement, puis l'écouter	courante	3	0 1 2	1-Hb 4-Ac 5-He
+ACC-016	Partir d'un morceau vide dès le premier lancement	courante	3	0 1 2	1-Hb 4-Ac 5-He
+ACC-019	Choisir Simple ou Pro à la création du premier morceau	courante	3	0 1 2	1-Hb 4-Ac 5-He
+ACC-020	Créer un morceau complet d'un style en une touche	essentielle	5	0 1 2	1-Hb 1-Ie 3-Hd 4-Ac 5-He
+ACC-021	Se faire créer un morceau par l'assistant (porte)	essentielle	9	0 1 2 3	1-Af 1-Ca 1-Ie 2-Dd 3-Cb 3-Hb 3-Hd 4-Bf 5-Hf
+ACC-022	Créer un morceau vide	essentielle	5	1 2 3	1-Bc 2-Bc 2-Ia 4-Bb 5-Ga
+ACC-023	Choisir le style du morceau vide (ou « Sans style »)	courante	3	1 2 3	2-Bc 4-Bb 5-Ga
+ACC-024	Donner son nom au morceau avant de le créer	courante	3	1 2 3	2-Bc 4-Bb 5-Ga
+ACC-026	Créer un morceau en choisissant dans la liste complète des styles	courante	3	1 2 3	1-Ff 4-Ba 5-Ff
+ACC-028	Partir d'un simple rythme de départ	avancée	3	1 2 3	1-Ff 4-Ba 5-Ff
+ACC-030	Ouvrir une démo comme un nouveau morceau à soi	courante	2	0 2	2-He 5-Fa
+ACC-032	Importer un morceau .zip venu d'un autre téléphone	courante	2	2 4	3-Df 5-Ef
+ACC-034	Ouvrir un autre morceau	essentielle	8	0 1 2 3 4	1-Eb 1-Ia 2-He 3-Df 4-Fa 5-Ac 5-Ef 5-Fa
+ACC-035	Créer un nouveau morceau depuis « Mes projets » (à la main ou par l'assistant)	courante	2	0 3	1-Ia 5-Ac
+ACC-036	Renommer un morceau depuis la liste	courante	4	0 2 3	1-Ia 2-He 5-Ac 5-Fa
+ACC-038	Dupliquer un morceau	courante	2	0 3	1-Ia 5-Ac
+ACC-042	Revenir à la copie d'avant la séance	courante	2	1 2	1-Eb 4-Fa
+ACC-043	Supprimer un morceau (mis 30 jours à la corbeille)	courante	2	0 3	1-Ia 5-Ac
+ACC-044	Annuler la suppression d'un morceau juste après	courante	2	0 3	1-Ia 5-Ac
+ACC-045	Restaurer un morceau de la corbeille	courante	2	1 2	1-Eb 4-Fa
+ACC-046	Supprimer définitivement un morceau de la corbeille	avancée	2	1 2	1-Eb 4-Fa
+ACC-048	Écouter tout le morceau, ou l'arrêter	essentielle	13	0 1 2 3 4	1-Ae 1-Af 2-Df 2-He 3-Aa 3-Fd 4-Bf 4-Cb 4-If 5-Ea 5-Fa 5-Gd 5-Hf
+ACC-049	Écouter en boucle la seule partie affichée	courante	2	2 3	1-Fe 3-Cf
+ACC-052	Annuler le dernier geste (défaire)	essentielle	10	0 1 2 3	1-Aa 1-Ff 2-Aa 2-He 3-Ab 4-Ba 4-Be 5-Fa 5-Ff 5-Hc
+ACC-053	Rétablir le geste annulé	courante	5	0 1 2	1-Aa 2-Aa 3-Ab 4-Be 5-Hc
+ACC-057	Écrire le tempo au clavier de la feuille	essentielle	5	1 2 3 4	1-Ff 2-Ca 4-Ba 4-Gc 5-Ff
+ACC-058	Monter ou baisser le tempo d'un cran, ou prendre un tempo tout fait (70, 90, 120, 140, 174)	courante	3	1 2 3	1-Ff 4-Ba 5-Ff
+ACC-059	Régler le tempo en tapant en rythme	courante	2	1 4	2-Ca 4-Gc
+ACC-060	Diviser ou doubler le tempo d'un coup	avancée	2	1 4	2-Ca 4-Gc
+ACC-062	Refuser le tempo que l'appli vient de caler sur un son	courante	2	1 4	2-Ca 4-Gc
+ACC-064	Désactiver d'un coup tous les solos	courante	2	3 4	2-Ad 4-Cd
+ACC-066	Comprendre un message de l'appli et allonger le morceau si elle le propose	avancée	2	0 1	2-Fb 3-If
+ACC-068	Choisir la partie à modifier (Pro : Rythme, Acid 303 et synthé)	essentielle	9	0 1 2 3 4	1-Ae 1-Bd 1-Fe 3-Aa 3-Cf 4-Ae 4-Cb 5-Gd 5-Hb
+ACC-069	Ajouter une partie vide depuis la barre du haut	courante	2	2 3	1-Fe 3-Cf
+ACC-074	Changer d'espace par les onglets Pro : Structure, Sons, Mix, Live, Plus	essentielle	6	2 3 4	1-Ea 1-Fe 3-Cf 4-Ab 4-Dc 5-Ee
+ACC-075	Changer d'onglet en Simple : Mon morceau, Rythme, Clavier, Mix, Partager	essentielle	6	0 1	1-Ce 2-Bb 2-Hd 3-Ea 3-Id 5-Ab
+ACC-077	Aller à la batterie, à l'Acid 303, à la voix ou au Remix par les pastilles de Sons	courante	2	2 3	1-Fe 3-Cf
+ACC-078	Changer de mode, Simple ou Pro, pour ce morceau	essentielle	5	0 1 2 4	1-Ea 1-Gc 3-Fc 4-Dc 5-Hd
+ACC-080	Ouvrir la page Plus en Simple	courante	3	0 1 2	1-Gc 3-Fc 5-Hd
+ACC-085	Ouvrir la page du clavier MIDI (porte)	avancée	2	3 4	3-Ba 5-Fb
+ACC-086	Changer le son d'une piste, ou ouvrir une piste audio, depuis « Mes pistes »	essentielle	8	0 1 2	1-Aa 1-Gc 2-Aa 3-Ab 3-Fc 4-Be 5-Hc 5-Hd
+ACC-087	Écouter une piste seule depuis « Mes pistes »	courante	3	0 1 2	1-Gc 3-Fc 5-Hd
+ACC-088	Régler le volume d'une piste depuis « Mes pistes »	essentielle	5	0 1 2	1-Aa 2-Aa 3-Ab 4-Be 5-Hc
+ACC-089	Couper une piste depuis « Mes pistes »	courante	3	0 1 2	1-Gc 3-Fc 5-Hd
+ACC-090	Écouter seul un des sons de la batterie	avancée	5	0 1 2	1-Aa 2-Aa 3-Ab 4-Be 5-Hc
+ACC-091	Renommer une piste en Simple	avancée	3	0 1 2	1-Gc 3-Fc 5-Hd
+ACC-092	Supprimer une piste en Simple	courante	5	0 1 2	1-Aa 2-Aa 3-Ab 4-Be 5-Hc
+ACC-094	Changer la langue de l'appli	courante	2	0 1	2-Hd 5-Ab
+ACC-095	Changer le thème de couleurs	avancée	2	0 1	2-Hd 5-Ab
+ACC-096	Agrandir ou réduire l'interface (85, 100, 115, 130 %)	courante	2	0 1	2-Hd 5-Ab
+ACC-097	Lire les notes en Do Ré Mi ou en C D E	courante	2	0 1	2-Hd 5-Ab
+ACC-098	Couper ou remettre les vibrations du toucher	avancée	2	0 1	2-Hd 5-Ab
+ACC-100	Garder l'écran allumé pendant la lecture	avancée	2	2 4	4-Ab 5-Ee
+ACC-103	Choisir le décompte avant d'enregistrer	courante	6	1 2 3 4	1-Ba 2-Ca 3-Ec 4-Ab 4-Gc 5-Ee
+ACC-104	Entendre ou non le métronome pendant les prises	courante	2	1 4	2-Ca 4-Gc
+ACC-105	Régler le mode du son contre les craquements (Rapide, Sûr, Très sûr)	avancée	2	2 4	4-Ab 5-Ee
+ACC-106	Remettre tous les réglages par défaut	avancée	2	2 4	4-Ab 5-Ee
+ACC-107	Voir les étiquettes de tous les boutons de l'écran	courante	2	0 1	2-Bb 3-Id
+ACC-108	Lire l'explication d'un mot par son petit « ? »	courante	2	0 1	2-Bb 3-Id
+ACC-109	Reprendre ou lancer le tuto depuis l'aide (porte)	courante	2	0 1	2-Bb 3-Id
+ACC-111	Revoir la visite rapide de l'appli	avancée	2	1 3	3-Fd 4-If
+ACC-112	Écouter un mot de la musique avec son exemple sonore	courante	2	0 1	2-Bb 3-Id
+ACC-113	Chercher un mot dans « Les mots de la musique »	avancée	2	0 1	2-Bb 3-Id
+ACC-115	Ouvrir la feuille « Signaler un bug » depuis n'importe quel écran	courante	2	1 3	3-Fd 4-If
+ACC-117	Prendre une capture d'un autre écran pour le rapport	avancée	2	1 3	3-Fd 4-If
+ACC-120	Lire le rapport tel qu'il partira	avancée	2	1 3	3-Fd 4-If
+ACC-124	Écrire une note de retour	avancée	2	2 4	1-Ea 4-Dc
+ACC-125	Envoyer ses retours, un par un ou tous	avancée	2	2 4	1-Ea 4-Dc
+ACC-128	Mesurer la latence du micro	avancée	2	2 4	4-Ab 5-Ee
+ACC-132	Cocher la recette de la version (Ça marche, Problème, commentaire)	avancée	2	2 4	1-Ea 4-Dc
+LIV-001	Lancer et arrêter la musique de la page Live	essentielle	6	0 1 2 3 4	1-Dd 1-Fa 2-Db 3-Ef 3-Fa 5-Ec
+LIV-002	Lancer une brique entière (A, B, C…), toutes ses pistes ensemble	courante	2	0 1	2-Db 3-Fa
+LIV-003	Lancer une seule case (une piste d'une brique)	essentielle	6	0 1 3 4	1-Dd 1-Ha 2-Db 3-Fa 4-Cc 5-Ec
+LIV-004	Arrêter une seule piste à la mesure	courante	2	0 1	2-Db 3-Fa
+LIV-006	Couper ou remettre le son d'une piste (M)	courante	2	0 1	2-Db 3-Fa
+LIV-007	Choisir quand part ce que je lance (4, 2 ou 1 mesure, ½ mesure, 1 temps)	courante	2	0 1	2-Db 3-Fa
+LIV-008	Changer le tempo depuis le Live (un cran, ou le chiffre pour le régler)	courante	2	2 3	2-Hc 4-Ie
+LIV-009	Afficher plus ou moins de cases à l'écran	avancée	2	2 3	2-Hc 4-Ie
+LIV-011	Enregistrer ce que je joue en direct pour en faire un morceau	essentielle	6	2 3 4	1-Gf 2-Af 2-Hc 4-Cf 4-Ef 4-Ie
+LIV-012	Choisir où va la prise : Nouvelle version ou Ajouter à la suite	avancée	2	2 3	2-Hc 4-Ie
+LIV-013	Réécouter la prise que je viens de faire	courante	2	2 3	2-Hc 4-Ie
+LIV-015	Retrouver une ancienne version du morceau, la ramener ou la supprimer	courante	2	2 3	2-Hc 4-Ie
+LIV-016	Quitter le Live pendant une prise : la finir ou rester	avancée	2	2 4	2-Af 4-Cf
+LIV-017	Remplir une case vide en jouant (pads de batterie, notes, 303) ou en chantant	courante	2	2 4	2-Af 4-Cf
+LIV-018	Mettre un son de ma bibliothèque dans une case vide	courante	2	2 4	2-Af 4-Cf
+LIV-019	Copier une autre case dans une case vide	courante	2	2 4	2-Af 4-Cf
+LIV-020	Vider une case pleine	courante	2	2 4	2-Af 4-Cf
+LIV-021	Mettre un passage de la chanson remixée dans une case (pistes, début, longueur)	courante	2	3 4	1-Ha 4-Cc
+LIV-023	Jouer des notes au doigt sur une piste pendant que ça tourne	courante	2	3 4	1-Ha 4-Cc
+LIV-024	Choisir la piste que je joue aux notes	avancée	2	3 4	1-Ha 4-Cc
+LIV-027	Tordre le son de l'Acid 303 au doigt (coupure et résonance)	courante	2	3 4	1-Ha 4-Cc
+LIV-029	Filtrer tout le morceau au doigt (Filtre DJ)	courante	2	1 2	1-Fa 3-Ef
+LIV-030	Noyer tout le morceau dans la réverbe et l'écho au doigt	avancée	2	3 4	3-Be 5-Bc
+LIV-031	Tenir un effet sur le morceau : Freinage, Rembobiner, À l'envers, Hachoir, Demi-tempo, Sortie en écho	essentielle	6	1 2 3 4	1-Fa 1-Gf 3-Be 3-Ef 4-Ef 5-Bc
+LIV-032	Enlever les graves, les médiums ou les aigus du morceau tant que je tiens	courante	2	1 2	1-Fa 3-Ef
+LIV-033	Répéter un petit bout en roulement, en glissant d'une vitesse à l'autre	courante	2	1 2	1-Fa 3-Ef
+LIV-037	Faire monter la tension avec le curseur Montée	courante	2	1 2	1-Fa 3-Ef
+LIV-038	Déclencher le drop à la prochaine mesure	courante	2	3 4	3-Be 5-Bc
+LIV-040	Changer la couleur et le mouvement d'une seule piste au doigt	courante	2	3 4	3-Be 5-Bc
+LIV-042	Hacher une seule piste tant que je tiens	avancée	2	3 4	3-Be 5-Bc
+LIV-045	Tourner les boutons ronds de la piste pendant que ça joue	avancée	2	3 4	3-Be 5-Bc
+LIV-047	Ouvrir la boîte d'effets de la piste depuis le Live	avancée	2	2 4	1-Gf 4-Ef
+LIV-048	Garder un effet allumé après avoir levé le doigt (Verrouiller)	avancée	2	2 4	1-Gf 4-Ef
+LIV-049	Remettre tous les effets du Live à zéro	courante	2	2 4	1-Gf 4-Ef
+LIV-050	Régler les effets du Live (durée du freinage, du rembobinage, hachoir, ce qui suit quand on lâche)	avancée	2	2 4	1-Gf 4-Ef
+LIV-051	Lancer ou arrêter le son d'un pad live	courante	2	0 1	1-Fd 3-Ee
+LIV-052	Mettre un son sur un pad live (Ma bibliothèque ou Sons de l'appli)	courante	2	0 1	1-Fd 3-Ee
+LIV-053	Enregistrer au micro directement sur un pad live	essentielle	6	0 1 2 3 4	1-Dd 1-Fd 3-Ce 3-Ee 4-Hc 5-Ec
+LIV-054	Garder le son d'un pad live dans ma bibliothèque	avancée	2	2 3	3-Ce 4-Hc
+LIV-055	Vider un pad live	courante	2	0 1	1-Fd 3-Ee
+LIV-056	Avoir plus ou moins de pads live	avancée	2	2 3	3-Ce 4-Hc
+LIV-057	Lancer ou arrêter la musique depuis les pads live	courante	2	0 1	1-Fd 3-Ee
+LIV-059	Changer le tempo depuis les pads live	avancée	2	2 3	3-Ce 4-Hc
+LIV-062	Mettre un fichier de mon téléphone sur un pad live	courante	2	2 3	3-Ce 4-Hc
+LIV-063	Fabriquer une boucle à partir d'une phrase et la poser sur un pad live	avancée	2	2 3	3-Ce 4-Hc
+LIV-064	Prendre le son d'un pad de batterie pour un pad live	avancée	2	3 4	1-Dd 5-Ec
+LIV-065	Choisir si un pad live tourne en boucle ou joue une fois	courante	2	3 4	1-Dd 5-Ec
+LIV-067	Régler le volume d'un pad live	avancée	2	3 4	1-Dd 5-Ec
+LIV-068	Jouer un pad de Pad Live (toucher, ou tenir s'il est en « tenir »)	essentielle	7	0 1 2 3	1-Cd 1-Hf 2-Hb 2-Ib 3-Gd 4-Id 5-Ce
+LIV-069	Lancer et arrêter la musique de Pad Live	courante	3	0 1 3	1-Cd 2-Ib 5-Ce
+LIV-070	Changer le tempo de Pad Live	courante	2	1 2	1-Hf 3-Gd
+LIV-071	Lancer toute une ligne de pads à la mesure, et l'arrêter	courante	3	0 1 3	1-Cd 2-Ib 5-Ce
+LIV-072	Changer de page de pads (A, B, C, D)	courante	2	1 2	1-Hf 3-Gd
+LIV-073	Remplir les pads avec un pack tout prêt	essentielle	5	0 1 3	1-Cd 1-Fd 2-Ib 3-Ee 5-Ce
+LIV-074	Reprendre mes pads d'avant après avoir changé de pack	courante	2	1 2	1-Hf 3-Gd
+LIV-075	Poser un son sur un pad vide	courante	2	1 2	1-Hf 3-Gd
+LIV-076	Tout couper dans Pad Live	courante	3	0 1 3	1-Cd 2-Ib 5-Ce
+LIV-077	Tenir Filtre, Écho ou Roulement sur ce qui joue	courante	2	1 2	1-Hf 3-Gd
+LIV-079	Choisir ce que fait un pad quand je le touche : Coup, Boucle ou Tenir	courante	2	2 3	2-Fc 4-Ee
+LIV-080	Faire qu'un seul pad d'un groupe joue à la fois	avancée	2	2 3	2-Fc 4-Ee
+LIV-081	Choisir la longueur de la boucle d'un pad	courante	2	2 3	2-Fc 4-Ee
+LIV-082	Régler le volume d'un pad	courante	2	2 3	2-Fc 4-Ee
+LIV-083	Remplacer le son d'un pad	courante	2	2 3	2-Fc 4-Ee
+LIV-084	Vider un pad de Pad Live	courante	2	2 3	2-Fc 4-Ee
+LIV-085	Monter ou baisser la hauteur d'un pad	avancée	5	2 3 4	1-Ac 2-Ac 3-Ad 4-Bd 5-Fe
+LIV-088	Enregistrer toute ma perf Pad Live	essentielle	5	2 3 4	1-Ac 2-Ac 3-Ad 4-Bd 5-Fe
+LIV-089	Réécouter ma perf gardée	courante	5	2 3 4	1-Ac 2-Ac 3-Ad 4-Bd 5-Fe
+LIV-090	Partager le son de ma perf (M4A ou WAV)	courante	5	2 3 4	1-Ac 2-Ac 3-Ad 4-Bd 5-Fe
+LIV-092	Enregistrer un rythme joué aux pads pour en faire une boucle	courante	2	2 3	2-Hb 4-Id
+LIV-093	Ranger la boucle jouée sur un pad vide ou dans une brique du Live	courante	2	2 3	2-Hb 4-Id
+LIV-094	Jeter la boucle que je viens de jouer	avancée	2	2 3	2-Hb 4-Id
+LIV-095	Annuler ma dernière action dans Pad Live (demande avant d'effacer une prise)	courante	2	2 3	2-Hb 4-Id
+LIV-096	Passer de Pad Live à la grille des briques du même projet	avancée	2	2 3	2-Hb 4-Id
+LIV-097	Ouvrir la boîte d'effets des pads	avancée	5	2 3 4	1-Ac 2-Ac 3-Ad 4-Bd 5-Fe
+LIV-098	Jouer sur de gros pads en plein écran	courante	5	2 3 4	1-Ac 2-Ac 3-Ad 4-Bd 5-Fe
+LIV-099	Choisir un défi de rythme parmi les six niveaux	avancée	2	0 1	2-Ie 4-Hd
+LIV-100	Écouter le rythme du défi, et le réécouter	courante	2	0 1	2-Ie 4-Hd
+LIV-101	Refaire le rythme du défi sur les pads et gagner des étoiles	courante	2	0 1	2-Ie 4-Hd
+LIV-102	Rejouer le défi ou passer au suivant	avancée	2	0 1	2-Ie 4-Hd
+LIV-103	Ralentir ou accélérer un défi	avancée	2	0 1	2-Ie 4-Hd
+MOR-001	Passer de la ligne du temps à la liste des parties, et l'inverse	essentielle	8	2 3 4	1-Df 1-Fe 2-Id 3-Cf 3-De 5-Cc 5-Dd 5-Fd
+MOR-002	Ajouter une partie déjà créée à la suite du morceau (A, B, C…)	essentielle	9	0 1 2	1-Ab 1-Be 2-Ab 2-Eb 3-Ac 4-Bc 4-Gb 5-Bb 5-Gf
+MOR-003	Ajouter une nouvelle partie copiée de celle en cours	essentielle	11	1 2 3 4	1-Ae 1-Be 2-Bc 2-Id 3-Aa 4-Bb 4-Cb 5-Bb 5-Dd 5-Ga 5-Gd
+MOR-005	Jouer le morceau à partir d'une partie	courante	2	1 2	1-Be 5-Bb
+MOR-006	Répéter une partie une fois de plus ou de moins	essentielle	5	1 2 3	1-Be 1-Dc 2-Da 5-Bb 5-Cd
+MOR-007	Allonger ou raccourcir une partie d'une mesure depuis la liste	courante	3	1 2 3	1-Dc 2-Da 5-Cd
+MOR-008	Jouer un groupe de parties qui se suivent	courante	3	1 2 3	1-Dc 2-Da 5-Cd
+MOR-010	Donner un nom à une partie (Intro, Couplet, Refrain… ou un nom libre)	courante	2	1 2	1-Be 5-Bb
+MOR-011	Voir tout ce qui agit sur le son du morceau ou d'une partie	courante	2	2 4	2-Ha 4-He
+MOR-013	Aller régler un effet ou une courbe depuis « Ce qui joue »	courante	2	2 4	2-Ha 4-He
+MOR-015	Choisir si le morceau s'arrête à la fin ou recommence	courante	2	2 3	3-De 5-Cc
+MOR-016	Choisir si l'écran suit le morceau pendant la lecture ou reste sur la partie	avancée	2	2 3	3-De 5-Cc
+MOR-017	Changer le nombre de temps par mesure (2/4 à 7/4)	avancée	2	2 3	3-De 5-Cc
+MOR-018	Choisir la partie à travailler en touchant sa brique	courante	2	3 4	2-Id 5-Dd
+MOR-019	Échanger deux parties, ou remplacer l'une par l'autre, en glissant une brique	avancée	2	2 3	3-De 5-Cc
+MOR-021	Créer une partie neuve sans la mettre dans le morceau	avancée	2	3 4	2-Id 5-Dd
+MOR-022	Dupliquer la partie choisie	courante	2	3 4	2-Id 5-Dd
+MOR-023	Supprimer la partie choisie, ou la vider si elle ne peut pas partir	courante	2	2 3	2-Cf 4-Ce
+MOR-024	Choisir combien de briques s'affichent	avancée	2	2 3	3-De 5-Cc
+MOR-025	Choisir une progression d'accords pour tout le morceau et l'écouter	courante	2	2 4	2-Ha 4-He
+MOR-027	Changer l'accord d'une mesure d'une partie	avancée	2	2 4	2-Ha 4-He
+MOR-028	Choisir les pistes qui suivent les accords	avancée	2	2 4	2-Ha 4-He
+MOR-029	Faire une variation de cette partie seulement, sans toucher aux autres passages	courante	2	2 4	2-Ha 4-He
+MOR-030	Modifier tous les passages d'une même partie à la fois	courante	3	1 2 3	1-Dc 2-Da 5-Cd
+MOR-031	Ajouter un roulement (fill) à la fin d'une partie	courante	2	1 2	2-Eb 4-Gb
+MOR-032	Ajouter un break de 4 ou 8 mesures après une partie	courante	2	1 2	2-Eb 4-Gb
+MOR-033	Ajouter une montée de 4 ou 8 mesures avant une partie	courante	2	1 2	2-Eb 4-Gb
+MOR-034	Faire entrer ou sortir une partie en fondu	courante	2	1 2	2-Eb 4-Gb
+MOR-035	Ajouter une fin au morceau	courante	2	1 2	2-Eb 4-Gb
+MOR-036	Ajouter un couplet quand le morceau n'en a pas	courante	2	0 1	2-Fb 3-If
+MOR-037	Régler l'énergie d'une partie (nappes, + basse, + batterie, à fond)	courante	2	0 1	2-Fb 3-If
+MOR-038	Doubler la longueur d'une partie	courante	2	0 1	2-Fb 3-If
+MOR-040	Avancer ou reculer une partie dans le morceau	essentielle	7	0 1 2	1-Bd 1-Be 2-Fb 3-If 4-Ae 5-Bb 5-Hb
+MOR-041	Dupliquer une partie dans le morceau	essentielle	9	1 2 3 4	1-Ae 1-Dc 2-Da 2-Id 3-Aa 4-Cb 5-Cd 5-Dd 5-Gd
+MOR-042	Insérer une partie après une autre	courante	2	0 1	2-Fb 3-If
+MOR-043	Retirer une partie du morceau	essentielle	5	1 2 3	1-Dc 2-Da 3-Fd 4-If 5-Cd
+MOR-045	Créer une partie (copie ou vide) sans quitter le Rythme ou le Clavier	courante	3	0 1 2	1-Bd 4-Ae 5-Hb
+MOR-053	Ouvrir la ligne du temps en plein écran	courante	2	2 3	2-Cf 4-Ce
+MOR-054	Jouer ou arrêter le morceau depuis la ligne du temps	courante	2	2 3	2-Cf 4-Ce
+MOR-058	Allumer ou éteindre la boucle sur des mesures	courante	2	2 3	2-Cf 4-Ce
+MOR-060	Montrer ou cacher les courbes sous les pistes	avancée	2	3 4	2-Hf 4-Ed
+MOR-062	Zoomer, dézoomer ou voir tout le morceau avec les boutons	courante	2	2 3	2-Cf 4-Ce
+MOR-064	Lire l'aide de la ligne du temps	avancée	2	3 4	2-Hf 4-Ed
+MOR-065	Changer le son d'une piste depuis la ligne du temps	courante	2	3 4	2-Hf 4-Ed
+MOR-066	Rendre une piste muette ou l'écouter seule depuis la ligne du temps	courante	2	3 4	2-Hf 4-Ed
+MOR-067	Replier ou déplier les pistes de la chanson remixée	avancée	2	2 4	1-Df 5-Fd
+MOR-068	Jouer le morceau à partir d'une mesure	courante	2	2 3	2-Cf 4-Ce
+MOR-069	Déplacer une partie en faisant glisser son drapeau	courante	2	3 4	2-Hf 4-Ed
+MOR-070	Couper ou remettre une piste dans une partie en touchant son bloc	essentielle	6	2 3 4	1-Df 1-Ib 2-Hf 3-Ie 4-Ed 5-Fd
+MOR-071	Ouvrir le contenu d'un bloc dans son éditeur	courante	2	3 4	1-Ib 3-Ie
+MOR-072	Remplacer la partie jouée à un endroit par une autre	courante	2	3 4	1-Ib 3-Ie
+MOR-073	Couper une partie en deux à la mesure touchée	courante	2	3 4	1-Ib 3-Ie
+MOR-074	Mettre la lecture en boucle sur une partie	courante	2	3 4	1-Ib 3-Ie
+MOR-075	Répéter, dupliquer, transformer ou retirer une partie depuis un bloc	courante	2	3 4	1-Ib 3-Ie
+MOR-076	Aller à la courbe d'un réglage depuis la ligne du temps	avancée	2	3 4	3-Bd 4-Ga
+MOR-077	Couper un bout de la chanson remixée à une mesure	avancée	2	2 4	1-Df 5-Fd
+MOR-079	Mettre ou ôter un fondu au début ou à la fin d'un bout de chanson	avancée	2	2 4	1-Df 5-Fd
+MOR-081	Régler le volume d'une piste	essentielle	6	2 3 4	1-Ea 2-Ad 3-Bc 4-Cd 4-Dc 5-Ba
+MOR-082	Couper une piste dans le Mix	courante	2	3 4	2-Ad 4-Cd
+MOR-084	Placer une piste à gauche ou à droite	courante	2	3 4	2-Ad 4-Cd
+MOR-085	Voir ce qui agit sur une piste, ou aller à ses courbes	avancée	2	3 4	2-Ad 4-Cd
+MOR-086	Régler les effets d'un seul pad de la batterie	courante	2	3 4	2-Ad 4-Cd
+MOR-087	Faire tourner la partie en boucle pendant qu'on règle les volumes	courante	3	0 1 2	1-Bd 4-Ae 5-Hb
+MOR-088	Régler le volume d'une piste avec un grand curseur	essentielle	5	0 1 2	1-Bd 2-Ae 3-Gc 4-Ae 5-Hb
+MOR-089	Remettre une piste au volume normal	avancée	2	1 2	2-Ae 3-Gc
+MOR-091	Couper une piste dans le Mix simple	courante	2	1 2	2-Ae 3-Gc
+MOR-093	Régler le volume de chaque son de la batterie, ou l'écouter seul	courante	2	1 2	2-Ae 3-Gc
+MOR-094	Régler le volume de sortie du morceau	courante	2	1 2	2-Ae 3-Gc
+MOR-095	Appliquer le conseil de mixage proposé	courante	2	1 2	2-Ae 3-Gc
+MOR-096	Donner une ambiance toute prête à une piste	essentielle	6	1 2 3	1-Bb 1-Gd 2-Ce 3-Gb 3-He 5-De
+MOR-097	Trier les ambiances par catégorie, favoris ou style de musique	courante	2	1 3	2-Ce 3-Gb
+MOR-098	Écouter une ambiance tant qu'on garde le doigt dessus	courante	2	1 3	2-Ce 3-Gb
+MOR-100	Enlever l'ambiance d'une piste	courante	2	1 3	2-Ce 3-Gb
+MOR-101	Transformer le son au doigt sur le pad XY	courante	2	1 3	2-Ce 3-Gb
+MOR-103	Régler Couleur, Saleté, Mouvement et Espace d'une piste	courante	2	1 3	2-Ce 3-Gb
+MOR-104	Envoyer une piste dans la réverbe ou l'écho communs	courante	2	2 4	2-Gf 4-Ec
+MOR-105	Ajouter un effet à une piste (réverbe, écho, disto, hachoir…)	essentielle	6	2 3 4	1-Da 1-Ge 2-Gf 3-Hf 4-Ec 5-Da
+MOR-106	Régler un effet posé sur une piste	courante	2	2 4	2-Gf 4-Ec
+MOR-107	Couper ou rallumer un effet sans l'enlever	courante	2	2 4	2-Gf 4-Ec
+MOR-108	Changer l'ordre des effets d'une piste	avancée	2	2 4	2-Gf 4-Ec
+MOR-110	Choisir dans quelles parties un effet joue	avancée	2	2 4	2-Gf 4-Ec
+MOR-111	Régler la réverbe et l'écho communs à toutes les pistes	avancée	2	3 4	3-Bd 4-Ga
+MOR-112	Aller aux courbes du morceau depuis le haut du Mix	courante	2	3 4	3-Bd 4-Ga
+MOR-114	Enregistrer les mouvements de ses doigts sur les réglages	avancée	2	3 4	3-Bd 4-Ga
+MOR-115	Dessiner une courbe au doigt	courante	2	3 4	3-Bd 4-Ga
+MOR-117	Choisir une zone d'une courbe pour la retoucher	avancée	2	3 4	3-Dd 5-Cb
+MOR-119	Effacer un point d'une courbe	avancée	2	3 4	3-Dd 5-Cb
+MOR-121	Choisir si une courbe suit la boucle, la partie ou tout le morceau	avancée	2	3 4	3-Dd 5-Cb
+MOR-123	Agrandir une courbe ou se déplacer dans le temps	avancée	2	3 4	3-Dd 5-Cb
+MOR-125	Automatiser un potard du synthé depuis le potard lui-même	courante	2	3 4	3-Dd 5-Cb
+MOR-126	Régler le volume général du morceau	essentielle	6	3 4	1-Ic 2-Cd 3-Bd 4-Ff 4-Ga 5-Eb
+MOR-128	Mettre des effets sur tout le morceau	courante	2	3 4	2-Cd 4-Ff
+MOR-129	Voir le spectre du son	avancée	2	3 4	2-Cd 4-Ff
+MOR-130	Choisir le volume visé du morceau (préréglage ou valeur libre)	courante	2	3 4	2-Cd 4-Ff
+MOR-131	Voir les mesures détaillées du volume	avancée	2	3 4	2-Cd 4-Ff
+MOR-133	Mettre les graves au centre (mono) sous une fréquence	avancée	2	3 4	1-Ic 5-Eb
+MOR-134	Régler l'attaque et le relâchement du limiteur	avancée	2	3 4	1-Ic 5-Eb
+MOR-135	Poser la chaîne d'effets pro sur la sortie	avancée	2	3 4	1-Ic 5-Eb
+MOR-136	Comparer avec le master, sans le master ou avec une référence	avancée	2	3 4	2-Cd 4-Ff
+REM-001	Ouvrir le Remix depuis l'accueil	essentielle	9	0 1 2 3 4	1-Ad 1-Bc 1-Fc 2-Ia 2-Ic 4-Ad 4-Ca 5-Gc 5-Ha
+REM-002	Ouvrir le Remix depuis le morceau	courante	2	2 4	2-Ff 4-Hb
+REM-003	Choisir une chanson du téléphone et la séparer en voix, batterie, basse et reste	essentielle	5	0 1 2	1-Bc 1-Fc 2-Ia 4-Ad 5-Ha
+REM-004	Télécharger le modèle qui sépare les chansons	courante	3	0 1 2	1-Fc 4-Ad 5-Ha
+REM-006	Annuler un téléchargement ou une séparation en cours	courante	2	1 2	1-Bc 2-Ia
+REM-007	Voir une séparation en cours depuis un autre écran et y revenir	courante	2	1 2	1-Bc 2-Ia
+REM-010	Écouter une chanson séparée	essentielle	12	0 1 2 3 4	1-Ad 1-Db 1-Fc 2-Ea 2-Ic 3-Ic 4-Ad 4-Ca 4-Fe 5-Gb 5-Gc 5-Ha
+REM-011	Allumer ou couper la voix, la batterie, la basse ou le reste pendant l'écoute	courante	3	0 1 2	1-Fc 4-Ad 5-Ha
+REM-012	Faire un morceau entier à partir d'une chanson séparée	essentielle	7	0 1 2 3	1-Bc 1-Fc 2-Ia 3-Cd 4-Ad 5-Db 5-Ha
+REM-013	Mettre une chanson séparée dans un nouveau morceau	essentielle	9	1 2 3 4	1-Ad 1-Db 2-Ic 3-Cd 3-Ic 4-Ca 5-Db 5-Gb 5-Gc
+REM-014	Mettre une chanson séparée dans un morceau existant, à choisir dans la liste	courante	3	1 2 3	1-Db 3-Ic 5-Gb
+REM-015	Supprimer une chanson séparée du téléphone	courante	3	1 2 3	1-Db 3-Ic 5-Gb
+REM-016	Ouvrir l'atelier des bouts d'une chanson	courante	3	2 3 4	1-De 4-Af 5-Ge
+REM-017	Mettre une chanson séparée dans le morceau ouvert	essentielle	8	1 2 3 4	1-Df 1-He 2-Fa 2-Ff 3-Ga 4-Ha 4-Hb 5-Fd
+REM-018	Choisir le tempo gardé : celui de la chanson ou le mien	courante	2	2 4	2-Ff 4-Hb
+REM-019	Faire jouer mes synthés et mes basses dans la tonalité de la chanson	avancée	2	2 4	2-Ff 4-Hb
+REM-020	Prendre toute la chanson ou seulement un passage (départ et nombre de mesures)	courante	2	2 4	2-Ff 4-Hb
+REM-021	Ne mettre que la voix de la chanson sur mon beat	courante	2	2 3	1-He 3-Ga
+REM-022	Faire des briques avec les parties de la chanson	courante	2	2 3	1-He 3-Ga
+REM-023	Jouer le morceau avec la chanson depuis le Remix	courante	2	1 2	2-Ea 4-Fe
+REM-024	Ouvrir les effets de la chanson	courante	2	1 2	2-Ea 4-Fe
+REM-025	Caler la chanson au tempo du morceau	courante	2	2 4	2-Ff 4-Hb
+REM-026	Faire commencer la chanson au début d'une partie du morceau	courante	2	2 3	1-He 3-Ga
+REM-027	Placer la chanson à la main sur le plan du morceau	courante	2	2 3	1-He 3-Ga
+REM-029	Choisir la mesure de la chanson d'où elle part (flèches ou toucher la courbe)	courante	2	2 3	1-He 3-Ga
+REM-030	Couper une piste de la chanson dans le morceau	courante	2	1 2	2-Ea 4-Fe
+REM-032	Régler le volume de chaque piste de la chanson	courante	2	1 2	2-Ea 4-Fe
+REM-033	Envoyer un extrait d'une piste sur un pad	courante	2	1 3	2-Fa 4-Ha
+REM-036	Rogner l'extrait mis sur le pad (début, fin)	avancée	2	1 3	2-Fa 4-Ha
+REM-039	Envoyer une piste de la chanson dans le Live	courante	2	1 3	2-Fa 4-Ha
+REM-040	Découper la voix et la mettre sur les pads	courante	2	1 3	2-Fa 4-Ha
+REM-041	Faire un kit de pads avec la batterie de la chanson	courante	2	1 3	2-Fa 4-Ha
+REM-042	Transformer la basse de la chanson en notes	avancée	2	3 4	3-Bc 5-Ba
+REM-044	Transformer la voix de la chanson en notes	avancée	2	3 4	3-Bc 5-Ba
+REM-045	Retirer la chanson du morceau	courante	2	1 2	2-Ea 4-Fe
+REM-046	Régler les quatre pistes de la chanson dans la table de mixage (muet, solo, volume)	courante	2	3 4	3-Bc 5-Ba
+REM-047	Ouvrir le tableau des quatre pistes de la chanson	courante	2	3 4	3-Bc 5-Ba
+REM-048	Choisir un passage sur une piste, puis ajuster ses bords	courante	2	2 4	2-Ef 4-Eb
+REM-049	Écouter le passage choisi	courante	2	2 4	2-Ef 4-Eb
+REM-053	Mettre le passage sur le premier pad libre ou sur un pad choisi	courante	2	2 4	2-Ef 4-Eb
+REM-054	Mettre le passage dans le morceau	courante	2	2 4	2-Ef 4-Eb
+REM-055	Mettre le passage dans le Live	courante	2	2 4	2-Ef 4-Eb
+REM-056	Faire du passage un instrument à jouer au clavier	avancée	2	3 4	3-Bc 5-Ba
+REM-057	Découper la voix en phrases depuis le tableau	courante	3	1 2 3	1-Ed 3-Dc 5-Fc
+REM-058	Aller voir où un bout vient d'être posé	avancée	2	2 4	2-Ef 4-Eb
+REM-059	Ouvrir la découpe de la chanson du morceau	courante	3	1 2 3	1-Ed 3-Dc 5-Fc
+REM-060	Découper une chanson séparée sans la mettre dans le morceau	courante	3	1 2 3	1-Db 3-Ic 5-Gb
+REM-061	Choisir la piste à découper (Voix, Batterie, Basse, Reste)	courante	3	1 2 3	1-Ed 3-Dc 5-Fc
+REM-062	Écouter la piste depuis la ligne orange	courante	3	1 2 3	1-Ed 3-Dc 5-Fc
+REM-064	Marquer le début et la fin du bout à la ligne orange	essentielle	5	1 2 3 4	1-Ed 2-Bf 3-Dc 4-Ea 5-Fc
+REM-067	Se déplacer dans la chanson par la vue d'ensemble, ou la replier	avancée	2	2 4	2-Bf 4-Ea
+REM-068	Écouter le bout choisi	courante	2	2 4	2-Bf 4-Ea
+REM-069	Découper toute seule la piste (Phrases, Attaques, Mesures) ou garder un seul bout	essentielle	7	1 2 3	1-Ed 1-If 2-Ee 3-Dc 3-Ib 5-Dc 5-Fc
+REM-070	Choisir où les coupes se collent (Au temps, À la mesure, Libre)	avancée	2	2 4	2-Bf 4-Ea
+REM-071	Annuler le dernier geste de découpe	courante	2	2 4	2-Bf 4-Ea
+REM-072	Couper à la ligne orange	courante	2	2 4	2-Bf 4-Ea
+REM-074	Faire tourner un bout en boucle	courante	2	1 2	1-If 5-Dc
+REM-076	Cocher les bouts à envoyer, un par un ou tous d'un coup	courante	2	1 2	1-If 5-Dc
+REM-077	Mettre les bouts choisis sur des pads	essentielle	9	1 2 3 4	1-Ad 1-De 1-If 2-Ic 4-Af 4-Ca 5-Dc 5-Gc 5-Ge
+REM-078	Renvoyer sur les pads des bouts qui y sont déjà	avancée	2	1 2	1-If 5-Dc
+REM-079	Mettre les bouts choisis dans le morceau	essentielle	11	1 2 3 4	1-Ad 1-De 1-If 2-Fe 2-Ic 4-Af 4-Ca 4-Gf 5-Dc 5-Gc 5-Ge
+REM-080	Mettre les bouts choisis dans le Live	courante	2	3 4	2-Fe 4-Gf
+REM-081	Mettre à jour un bout déjà posé après l'avoir recoupé	avancée	2	3 4	2-Fe 4-Gf
+REM-082	Ouvrir mes bouts découpés depuis le morceau	courante	2	3 4	2-Fe 4-Gf
+REM-083	Écouter et choisir un bout	courante	2	3 4	2-Fe 4-Gf
+REM-084	Glisser un bout sur un pad ou sur une partie du morceau	courante	2	3 4	2-Fe 4-Gf
+REM-085	Poser un bout sur un pad (un pad précis ou le premier libre)	courante	2	2 3	2-Ee 3-Ib
+REM-087	Poser un bout dans le morceau, au début ou sur une partie	courante	2	2 3	2-Ee 3-Ib
+REM-088	Envoyer un bout dans le Live	courante	2	2 3	2-Ee 3-Ib
+REM-089	Annuler la pose d'un bout	courante	2	2 3	2-Ee 3-Ib
+REM-091	Retrouver un bout : par piste, récents, par nom, ou par chanson à replier	avancée	2	2 3	2-Ee 3-Ib
+REM-092	Supprimer une chanson et tous ses bouts	avancée	2	1 3	3-Cd 5-Db
+REM-093	Renommer un bout	avancée	2	1 3	3-Cd 5-Db
+REM-095	Retoucher un bout dans sa chanson	courante	2	1 3	3-Cd 5-Db
+REM-096	Dupliquer un bout	avancée	2	1 3	3-Cd 5-Db
+REM-098	Ouvrir la page pour partager le morceau	essentielle	14	0 1 2 3 4	1-Ad 1-Ae 1-Hd 2-Df 2-Ic 3-Aa 3-Df 4-Ca 4-Cb 4-Df 5-Ea 5-Ef 5-Gc 5-Gd
+REM-099	Envoyer le morceau terminé à quelqu'un ou à une appli	essentielle	6	0 1 2 3	1-Ec 1-Hd 2-Df 4-Df 4-Ge 5-Ea
+REM-100	Annuler la création du fichier	courante	2	1 2	1-Hd 4-Df
+REM-101	Choisir le nom du fichier, et renommer aussi le morceau	courante	4	0 1 2 4	2-Df 3-Df 5-Ea 5-Ef
+REM-102	Écouter le morceau avant de l'envoyer	courante	2	0 1	2-Df 5-Ea
+REM-103	Choisir combien de mesures envoyer quand le morceau est une boucle	courante	2	1 2	1-Hd 4-Df
+REM-104	Choisir le volume visé (Streaming, Club, Auto, Désactivée)	courante	2	1 2	1-Hd 4-Df
+REM-105	Réentendre les pistes restées coupées ou en solo avant l'envoi	courante	2	1 2	1-Hd 4-Df
+REM-106	Allonger le morceau ou couper la chanson à la fin quand elle dépasse	courante	2	2 3	1-Ec 4-Ge
+REM-107	Régler un autre souci signalé (volume trop fort, morceau à modifier, voir le Mix en Pro)	courante	2	2 3	1-Ec 4-Ge
+REM-108	Choisir le format envoyé : M4A pour partager ou WAV en qualité max	courante	2	0 1	2-Df 5-Ea
+REM-109	Envoyer le morceau modifiable à un autre téléphone (.zip)	courante	2	2 4	3-Df 5-Ef
+REM-110	Retrouver les fichiers déjà créés	courante	4	2 3 4	1-Ec 3-Df 4-Ge 5-Ef
+REM-111	Renvoyer un fichier déjà créé	courante	2	2 3	1-Ec 4-Ge
+REM-112	Créer une vidéo du morceau pour les réseaux	essentielle	5	0 1 2	1-Ab 2-Ab 3-Ac 4-Bc 5-Gf
+REM-113	Choisir la partie du morceau et la longueur de la vidéo	courante	5	0 1 2	1-Ab 2-Ab 3-Ac 4-Bc 5-Gf
+REM-114	Annuler la vidéo en cours	avancée	5	0 1 2	1-Ab 2-Ab 3-Ac 4-Bc 5-Gf
+REM-115	Partager la vidéo prête, ou en refaire une	courante	5	0 1 2	1-Ab 2-Ab 3-Ac 4-Bc 5-Gf
+REM-116	Ouvrir les autres sortes de fichiers (depuis Simple, l'appli passe en Pro)	courante	5	0 1 2	1-Ab 2-Ab 3-Ac 4-Bc 5-Gf
+REM-117	Créer le fichier du morceau dans le téléphone	essentielle	8	2 3 4	1-Ec 1-Ic 2-Ed 3-Ae 3-Ia 4-Ge 5-Ca 5-Eb
+REM-118	Choisir ce qui sort : le morceau entier ou la partie en boucle, et sa longueur	courante	2	3 4	2-Ed 3-Ia
+REM-119	Choisir le format du fichier (M4A, WAV, et FLAC sous Avancé)	courante	2	3 4	2-Ed 3-Ia
+REM-120	Terminer le fichier par un fondu	courante	2	3 4	2-Ed 3-Ia
+REM-121	Créer le fichier MIDI des notes du morceau	courante	2	3 4	3-Ae 5-Ca
+REM-122	Créer un fichier par piste	courante	2	3 4	3-Ae 5-Ca
+REM-123	Choisir les pistes séparées avec ou sans les effets (sortie générale, réverbe, écho)	avancée	2	3 4	3-Ae 5-Ca
+REM-124	Sortir un WAV sans limiteur pour le mastering	avancée	2	3 4	1-Ic 5-Eb
+REM-125	Annuler l'export en cours	avancée	2	3 4	2-Ed 3-Ia
+REM-126	Partager le ou les fichiers qui viennent d'être créés	courante	2	3 4	2-Ed 3-Ia
+REM-130	Écrire le nom de l'artiste dans le fichier	avancée	2	3 4	3-Ae 5-Ca
+RYT-001	Jouer un pad du doigt et le choisir	essentielle	6	0 1 3 4	1-Bf 1-Cf 2-Gb 3-Da 3-Ha 5-Ad
+RYT-002	Ouvrir le choix du son d'un pad sans quitter les pads	essentielle	6	0 1 3 4	1-Bf 1-Ce 2-Be 3-Da 3-Ea 5-Df
+RYT-003	Changer tout le kit de batterie	essentielle	6	0 1 3 4	1-Cf 2-Be 3-Af 3-Ha 4-Fb 5-Df
+RYT-004	Poser ou retirer un coup	essentielle	13	0 1 2 3	1-Bd 1-Cf 1-Ff 2-Bc 2-Dc 3-Ha 4-Ae 4-Ba 4-Bb 4-Fc 5-Ff 5-Ga 5-Hb
+RYT-005	Peindre ou effacer plusieurs coups d'un trait	courante	2	1 2	2-Dc 4-Fc
+RYT-006	Voir et écrire les 16 pads ensemble (touche ou glisser sur une ligne)	courante	2	1 2	2-Dc 4-Fc
+RYT-007	Choisir la longueur du rythme : 1 mesure, 2, 3 ou 4	courante	2	0 1	1-Cf 3-Ha
+RYT-008	Changer de mesure affichée (◀, 1 à 4, ▶)	courante	2	1 2	2-Dc 4-Fc
+RYT-010	Remplir la ligne du pad : tout, 1/2 ou 1/4	courante	2	1 2	2-Dc 4-Fc
+RYT-011	Décaler tous les coups du pad d'une case (⇠ ou ⇢)	avancée	2	2 3	3-Ca 5-Aa
+RYT-012	Effacer tous les coups du pad	courante	2	1 2	2-Dc 4-Fc
+RYT-014	Donner au pad sa propre longueur de boucle (−, +, Comme la boucle)	avancée	2	3 4	3-Af 4-Fb
+RYT-015	Rejouer au sort les coups qui jouent de temps en temps	avancée	2	2 3	3-Ca 5-Aa
+RYT-016	Changer les coups en roulements à la touche (×2, ×3, ×4)	avancée	2	3 4	3-Af 4-Fb
+RYT-019	Régler la force d'un coup à la hauteur du doigt ou au curseur	courante	2	3 4	3-Af 4-Fb
+RYT-020	Avancer ou retarder un coup de quelques millisecondes	avancée	2	3 4	3-Af 4-Fb
+RYT-021	Choisir la force d'un coup : Fort, Moyen, Doux	courante	2	0 1	1-Cf 3-Ha
+RYT-022	Répéter un coup dans sa case (×1 à ×8)	courante	2	2 3	3-Ca 5-Aa
+RYT-023	Faire monter ou descendre un roulement (Montant, Égal, Descendant)	avancée	2	2 3	3-Ca 5-Aa
+RYT-024	Poser un triolet (3 sur 2 cases ; en Pro aussi 6 sur le temps)	avancée	2	2 3	3-Ca 5-Aa
+RYT-029	Régler le swing (−, curseur, +)	courante	2	2 3	3-Ca 5-Aa
+RYT-030	Ouvrir les effets de toute la batterie (« Effets » ou « Toute la batterie »)	courante	2	3 4	3-Af 4-Fb
+RYT-031	Régler le volume du pad	courante	2	1 3	1-Bf 3-Da
+RYT-033	Ouvrir les effets d'un seul pad	courante	2	3 4	2-Gb 5-Ad
+RYT-034	Couper ou remettre un pad	courante	2	0 1	1-Cf 3-Ha
+RYT-036	Prendre un des sons proposés pour le pad, ou son son d'origine	courante	2	1 3	1-Bf 3-Da
+RYT-038	Garder le son du pad dans sa bibliothèque	courante	2	1 3	1-Bf 3-Da
+RYT-039	Ajouter ou retirer un second son pour les frappes fortes	avancée	2	3 4	2-Gb 5-Ad
+RYT-041	Jouer le son du pad au clavier	courante	2	3 4	2-Gb 5-Ad
+RYT-042	Importer un fichier audio sur un pad	courante	4	3 4	2-Be 2-Gb 5-Ad 5-Df
+RYT-043	Enregistrer un son au micro sur un pad (30 s au plus)	courante	2	2 3	3-Bf 4-Ia
+RYT-045	Importer un pack .zip de sons sur les pads suivants	avancée	2	3 4	2-Be 5-Df
+RYT-046	Capturer tout le morceau sur un pad (1, 2 ou 4 mesures)	avancée	2	3 4	2-Be 5-Df
+RYT-047	Rogner le début et la fin du son	courante	2	3 4	2-Gb 5-Ad
+RYT-048	Changer la hauteur du son	courante	2	2 3	3-Bf 4-Ia
+RYT-050	Jouer le son à l'envers	avancée	2	2 3	3-Bf 4-Ia
+RYT-052	Régler l'enveloppe : Volume, Attaque, Décroissance, Maintien, Relâche	avancée	2	2 3	3-Bf 4-Ia
+RYT-053	Faire qu'un pad en coupe un autre (groupe d'étouffement)	avancée	2	2 3	3-Bf 4-Ia
+RYT-055	Découper un son en tranches et les poser sur les pads suivants	courante	2	3 4	2-Be 5-Df
+RYT-058	Faire écrire une ligne 303 par l'appli (« Génère-moi un pattern » en Pro)	essentielle	5	1 2 3	1-Fb 2-Bd 3-Gf 4-Aa 5-Be
+RYT-059	Choisir combien de notes aura la ligne (« Densité » en Pro)	avancée	3	1 2 3	1-Fb 4-Aa 5-Be
+RYT-061	Changer de mesure affichée, ou suivre la lecture	avancée	3	1 2 3	1-Fb 4-Aa 5-Be
+RYT-064	Choisir la note d'une case (touches et octave plus bas ou plus haut)	courante	2	2 3	2-Bd 3-Gf
+RYT-065	Allumer ou taire la note d'une case	courante	2	2 3	2-Bd 3-Gf
+RYT-066	Accentuer une case (« Accent » en Pro)	courante	2	2 3	2-Bd 3-Gf
+RYT-068	Protéger une case de l'écriture automatique (« Verrou » en Pro)	avancée	2	2 3	2-Bd 3-Gf
+RYT-069	Monter ou descendre la note de base de la ligne	avancée	2	2 3	2-Bd 3-Gf
+RYT-070	Tourner un bouton du 303 : Coupure, Réso., Env., Déclin, Accent, Accordage, Onde, Satur., Volume	essentielle	5	1 2 3 4	1-Fb 2-Cb 4-Aa 4-Gd 5-Be
+RYT-071	Remettre un bouton du 303 à son réglage de départ	avancée	2	3 4	2-Cb 4-Gd
+RYT-073	Enregistrer les mouvements d'un bouton pendant la lecture	courante	2	3 4	2-Cb 4-Gd
+RYT-074	Prendre un son 303 tout prêt, rangé par famille	courante	5	1 2 3 4	1-Fb 2-Cb 4-Aa 4-Gd 5-Be
+RYT-075	Tirer un son 303 au hasard	avancée	2	3 4	2-Cb 4-Gd
+RYT-076	Garder son réglage 303 dans ses favoris, avec un nom	courante	2	3 4	2-Cb 4-Gd
+RYT-079	Écouter un son avant de le poser	essentielle	6	0 1 2	1-Ce 1-Id 2-Ga 3-Ea 3-Fe 4-Hf
+RYT-080	Poser un son sur le pad	essentielle	7	0 1 2 3 4	1-Bf 1-De 1-Id 3-Da 3-Fe 4-Af 5-Ge
+RYT-081	Chercher un son par un mot	courante	2	0 2	1-Id 3-Fe
+RYT-083	Parcourir les dossiers : intégrés, style du morceau, packs, bruitages…	courante	2	0 2	1-Id 3-Fe
+RYT-084	Mettre un son en favori ou l'en retirer (☆)	courante	2	0 2	1-Id 3-Fe
+RYT-086	Lancer le morceau pendant qu'on choisit un son	avancée	2	0 2	1-Id 3-Fe
+RYT-087	Ouvrir la bibliothèque sans passer par un pad	courante	2	0 1	1-Ce 3-Ea
+RYT-088	Poser un bout gardé d'une chanson sur le pad	courante	3	2 3 4	1-De 4-Af 5-Ge
+RYT-089	Aller découper une chanson déjà séparée pour en faire des sons	courante	3	2 3 4	1-De 4-Af 5-Ge
+RYT-090	Retrouver, écouter et poser un son gardé	courante	2	0 1	1-Ce 3-Ea
+RYT-091	Renommer un son gardé ou changer sa famille	avancée	2	0 1	1-Ce 3-Ea
+RYT-093	Jouer un son gardé sur les touches d'une piste d'instrument	courante	2	2 3	1-Gd 5-De
+RYT-094	Télécharger un pack de sons, ou annuler	courante	2	1 2	2-Ga 4-Hf
+RYT-095	Télécharger les vrais sons du style du morceau	courante	2	1 2	2-Ga 4-Hf
+RYT-096	Tout télécharger, ou tout compléter quand il y a du neuf	courante	2	1 2	2-Ga 4-Hf
+RYT-098	Mettre à jour un pack	avancée	2	1 2	2-Ga 4-Hf
+RYT-101	Télécharger un pack proposé par la recherche	avancée	2	1 2	2-Ga 4-Hf
+SYN-001	Choisir la piste qu'on joue et qu'on écrit	essentielle	6	1 2 3	1-Bb 1-Cb 2-De 3-Ed 3-He 4-Ic
+SYN-002	Ajouter une piste d'un genre : mélodie, accords, basse, basse 808, arpège (Pro : pluck)	essentielle	10	0 1 2 3	1-Bb 1-Da 1-Gd 2-De 2-Fd 3-He 4-Ic 5-Bf 5-Da 5-De
+SYN-003	Ajouter une piste avec une mélodie déjà écrite dans le style du morceau	courante	2	0 1	2-Fd 5-Bf
+SYN-004	Ajouter la ligne Acid 303 au morceau	courante	3	1 2 3	1-Fb 4-Aa 5-Be
+SYN-005	Ajouter une piste de voix au micro	courante	4	2 3 4	1-Ga 3-Cc 4-Dd 5-Af
+SYN-006	Ajouter une piste vide avec le son de base	avancée	2	2 4	3-Cc 5-Af
+SYN-008	Aller aux réglages du son de la piste (filtre, enveloppe…)	courante	2	2 4	3-Cc 5-Af
+SYN-010	Renommer la piste	courante	2	1 2	2-De 4-Ic
+SYN-012	Dupliquer la piste	courante	2	1 2	2-De 4-Ic
+SYN-013	Vider les notes de la piste dans la partie affichée	courante	2	1 2	2-De 4-Ic
+SYN-014	Geler la piste pour alléger le téléphone	avancée	2	2 4	2-Ge 4-De
+SYN-016	Supprimer la piste (on peut revenir avec Annuler)	courante	2	1 2	2-De 4-Ic
+SYN-018	Jouer des notes au clavier de l'écran	essentielle	6	0 1 2 3	1-Bb 1-Cb 2-Fd 3-Ed 3-He 5-Bf
+SYN-019	Passer du clavier aux notes et revenir (Clavier, Notes)	essentielle	6	1 3 4	1-Cc 1-Hc 3-Ba 3-Db 3-Ff 5-Fb
+SYN-020	Monter ou descendre le clavier d'une octave (Octave plus bas, Octave plus haut)	courante	2	0 1	2-Fd 5-Bf
+SYN-021	Jouer un accord entier avec une seule touche du clavier	courante	2	0 1	2-Fd 5-Bf
+SYN-022	Jouer les accords de la gamme sur huit gros pads	courante	2	1 2	1-Cb 3-Ed
+SYN-023	Choisir la taille du clavier : 2 octaves, 1 octave, ou les seules notes de la gamme	courante	4	0 1 2	1-Cb 2-Fd 3-Ed 5-Bf
+SYN-025	Tordre la note vers le haut ou le bas (Bend)	avancée	2	3 4	3-Bb 5-Ae
+SYN-028	Jouer en arpège : allumer Arpège	courante	2	3 4	3-Bb 5-Ae
+SYN-030	Ranger le clavier flottant en pastille puis le rouvrir (Ranger le clavier, Clavier)	avancée	2	2 4	3-Cc 5-Af
+SYN-033	Choisir la forme d'onde du synthé	courante	2	2 4	3-Cc 5-Af
+SYN-035	Ouvrir ou masquer les réglages avancés du son	avancée	2	2 4	3-Cc 5-Af
+SYN-040	Choisir la source du son : Synthé, Plaits, Sample, Instruments réels, Instruments	courante	2	3 4	3-Bb 5-Ae
+SYN-041	Choisir un modèle de Plaits (24 sons de synthèse)	avancée	2	3 4	3-Bb 5-Ae
+SYN-043	Choisir un instrument réel ou la Basse 808 pour la piste	courante	2	2 3	1-Da 5-Da
+SYN-044	Écouter un instrument réel avant de le choisir	courante	2	2 3	1-Da 5-Da
+SYN-045	Télécharger une banque d'instruments (Télécharger, Annuler, Réessayer)	avancée	2	2 3	1-Da 5-Da
+SYN-047	Jouer un kit de batterie sur la piste	avancée	2	3 4	3-Bb 5-Ae
+SYN-050	Faire un instrument avec un fichier du téléphone	avancée	2	2 3	1-Gd 5-De
+SYN-051	Régler la note d'origine du sample pour qu'il joue juste (−, +)	avancée	2	2 3	1-Gd 5-De
+SYN-054	Ajouter une note en touchant une case vide	essentielle	6	1 2 3 4	1-Cc 1-Gd 2-Ge 3-Db 4-De 5-De
+SYN-055	Écrire une note longue d'un seul geste	courante	2	1 3	1-Cc 3-Db
+SYN-056	Supprimer une note en la touchant	essentielle	6	1 3 4	1-Cc 1-Ge 3-Ba 3-Db 3-Hf 5-Fb
+SYN-059	Copier, dupliquer ou supprimer une note par son menu	courante	2	1 3	1-Cc 3-Db
+SYN-060	Régler la force de chaque note dans le couloir du bas	courante	2	1 3	1-Cc 3-Db
+SYN-061	Écouter une note en touchant son nom à gauche de la grille	courante	2	2 4	2-Ge 4-De
+SYN-062	Écrire un accord entier d'une touche (Accords)	courante	2	2 4	2-Ge 4-De
+SYN-063	Voir la basse en fond pendant qu'on écrit (Basse en fantôme)	avancée	2	2 4	2-Ge 4-De
+SYN-064	Remettre toutes les notes en rythme, à 50 % ou à 100 %	courante	2	2 4	2-Ge 4-De
+SYN-067	Zoomer et dézoomer la grille, ou tout voir (−, +, Tout voir)	courante	2	1 3	1-Hc 3-Ff
+SYN-069	Allonger ou raccourcir la boucle de la piste, de 1 à 16 mesures	courante	2	1 3	1-Hc 3-Ff
+SYN-070	Choisir la longueur des notes qu'on écrit (1/16 à 1/2)	courante	2	1 3	1-Hc 3-Ff
+SYN-072	Choisir des notes une à une ou avec un cadre, puis les glisser ensemble	courante	2	1 3	1-Hc 3-Ff
+SYN-075	Copier les notes choisies et les coller à une mesure, une autre partie ou une autre piste	courante	2	1 3	1-Hc 3-Ff
+SYN-077	Monter ou descendre les notes choisies d'un demi-ton ou d'une octave	courante	2	3 4	1-Ge 3-Hf
+SYN-079	Remettre en rythme les seules notes choisies (et Comme joué)	avancée	2	3 4	1-Ge 3-Hf
+SYN-082	Laisser l'appli deviner la gamme du morceau (Deviner)	avancée	2	3 4	1-Ge 3-Hf
+SYN-084	Verrouiller la gamme pour ne plus écrire de fausse note	courante	2	3 4	1-Ge 3-Hf
+SYN-086	Créer les accords, la ligne de basse ou l'arpège d'une progression choisie	courante	2	2 3	1-Bb 3-He
+SYN-087	Régler le jeu des accords de la piste : arpège, vitesse, strum	avancée	2	2 3	1-Bb 3-He
+SYN-089	Chanter ou siffler une mélodie que l'appli change en notes (Au micro, Terminé)	courante	2	1 2	2-Ec 5-Cf
+SYN-090	Changer un enregistrement en notes (Un son)	avancée	2	1 2	2-Ec 5-Cf
+SYN-091	Importer les notes d'un fichier MIDI	avancée	2	3 4	3-Ba 5-Fb
+SYN-092	Choisir quoi enregistrer : le micro, une mélodie, les pads (ou la 303)	essentielle	6	1 2 3 4	1-Ba 1-Ga 2-Ec 3-Ec 4-Dd 5-Cf
+SYN-093	Enregistrer sa mélodie au clavier, puis Arrêter	essentielle	6	1 2 3 4	1-Ba 1-Cb 3-Ba 3-Ec 3-Ed 5-Fb
+SYN-095	Garder ce qu'on vient de jouer sans avoir enregistré	courante	2	1 2	2-Ec 5-Cf
+SYN-097	Garder la prise ou la refaire (Garder, Refaire ; Enlever pour des notes gardées après coup)	essentielle	6	1 2 3	1-Ba 1-Cb 2-Ec 3-Ec 3-Ed 5-Cf
+SYN-098	Remettre la prise en rythme, choisir la force (50, 75, 100 %) ou revenir à Comme joué	courante	2	2 3	1-Ba 3-Ec
+SYN-101	Ajouter une piste audio (voix, guitare)	courante	2	0 1	1-Ef 3-Eb
+SYN-102	Enregistrer sa voix ou sa guitare, ou une nouvelle prise, puis Arrêter et garder	essentielle	6	0 1 3 4	1-Ef 1-Ga 2-Gd 3-Eb 4-Dd 4-Ib
+SYN-103	Jeter la prise en cours (Annuler, « Jeter cette prise ? »)	courante	2	0 1	1-Ef 3-Eb
+SYN-105	Choisir où la prise s'enregistre : la partie, tout le morceau, ou à partir d'une partie	courante	2	0 1	1-Ef 3-Eb
+SYN-106	Mettre un fichier son sur la piste audio	courante	2	0 1	1-Ef 3-Eb
+SYN-107	Ouvrir les effets de la piste audio (Effets de cette piste)	courante	2	2 4	2-Gc 4-Fd
+SYN-108	Renommer la piste audio ou changer sa couleur	avancée	2	2 4	2-Gc 4-Fd
+SYN-109	Vider ou supprimer la piste audio	courante	2	1 3	2-Gd 4-Ib
+SYN-110	Choisir la meilleure prise, l'écouter seule ou la supprimer	courante	2	1 3	2-Gd 4-Ib
+SYN-111	Couper la prise au passage choisi (Garder la sélection)	courante	2	1 3	2-Gd 4-Ib
+SYN-112	Recaler la prise sur le tempo du morceau	avancée	2	1 3	2-Gd 4-Ib
+SYN-114	Garder la prise dans sa bibliothèque de sons	avancée	2	1 3	2-Gd 4-Ib
+SYN-115	Choisir où la prise joue : tout le morceau, une partie, toutes les parties	courante	2	2 4	2-Gc 4-Fd
+SYN-117	Choisir si la prise rejoue une fois par partie ou toutes les n mesures (Elle rejoue)	avancée	2	2 4	2-Gc 4-Fd
+SYN-118	Écouter le morceau depuis sa prise (▶ Depuis ma prise)	courante	2	2 4	2-Gc 4-Fd
+SYN-119	Régler le volume de la prise et ses fondus au début et à la fin	courante	2	2 4	2-Gc 4-Fd
+SYN-120	Décaler la prise de quelques millisecondes (−50, −5, +5, +50, valeur touchée = zéro)	avancée	2	3 4	1-Ga 4-Dd
+SYN-121	Refaire seulement un passage de la prise (Refaire un passage)	courante	2	3 4	1-Ga 4-Dd
+SYN-122	Accorder sa guitare, sa basse ou sa voix avec l'accordeur	courante	2	3 4	1-Ga 4-Dd
+SYN-128	Allumer ou couper les potards automatiques qui suivent l'écran affiché	avancée	2	3 4	3-Ba 5-Fb
+TUT-002	Choisir le niveau du tuto : Facile ou Pro	essentielle	10	0 1 2 3 4	1-Ja 1-Jc 1-Jf 2-Ja 3-Ja 4-Ja 4-Jd 5-Id 5-Ie 5-Je
+TUT-003	Reprendre plus tard le tuto là où on l'avait laissé	essentielle	5	0 1 2 3 4	1-Ja 2-Ja 3-Ja 4-Jd 5-Ie
+TUT-004	Reprendre un tuto en cours depuis l'écran J'apprends, sans en commencer un neuf	courante	5	0 1 2 3 4	1-Ja 2-Ja 3-Ja 4-Jd 5-Ie
+TUT-005	Apprendre à régler la vitesse et la couleur du morceau	courante	3	0 1 2	1-Jf 4-Ja 5-Je
+TUT-007	Apprendre à poser son premier kick, case par case	essentielle	12	0 1 2 3 4	1-Ja 1-Jc 1-Jf 2-Ja 2-Je 3-Ja 4-Ja 4-Jd 4-Je 5-Id 5-Ie 5-Je
+TUT-009	Apprendre à poser un clap et à l'adoucir (appui long sur la case › Doux)	courante	2	2 3	1-Jc 5-Id
+TUT-011	Apprendre à poser la caisse claire	courante	2	1 2	2-Jf 5-Ib
+TUT-013	Apprendre à poser les charleys	courante	6	1 2 3	1-Jc 2-Jf 3-Jf 5-Ia 5-Ib 5-Id
+TUT-015	Apprendre à monter toute la batterie en un chapitre (21 styles)	essentielle	5	0 1 2 3	1-Jb 2-Jc 3-Jd 5-Ic 5-Ja
+TUT-017	Apprendre un rythme propre au style : dembow (reggaeton), shaker et congas (afrobeats)	courante	2	2 3	2-Je 4-Je
+TUT-018	Apprendre à faire une ligne acide avec la 303 (3 styles acid)	courante	2	1 3	2-Jc 5-Ic
+TUT-020	Apprendre à créer la piste de basse et à poser ses notes	essentielle	6	1 2 3 4	1-Jd 1-Je 3-Jb 3-Jf 5-Ia 5-Jc
+TUT-022	Apprendre à fabriquer le son de la basse : sous-basse, pompe, filtre (10 styles)	courante	2	3 4	1-Je 5-Jc
+TUT-023	Apprendre à poser des accords ou une nappe	courante	8	1 2 3 4	1-Jd 1-Je 3-Jb 3-Jf 4-Jc 5-Ia 5-Jc 5-Jd
+TUT-025	Apprendre à écrire une mélodie ou un riff	essentielle	6	1 2 3	1-Jd 3-Jb 3-Jf 4-Jc 5-Ia 5-Jd
+TUT-027	Apprendre à faire de ses pistes une première partie et à la nommer	courante	6	0 1 2 3	2-Jc 3-Je 4-Jc 5-Ic 5-Jd 5-Jf
+TUT-029	Comprendre à quoi servent les parties d'un morceau, en les écoutant	courante	2	0 2	3-Je 5-Jf
+TUT-031	Apprendre à construire ses parties : intro, montée, drop, break, fin	courante	4	0 2 4	3-Jc 3-Je 5-Jb 5-Jf
+TUT-033	Apprendre à ranger ses parties dans l'ordre et à régler leur durée	courante	4	0 2 4	3-Jc 3-Je 5-Jb 5-Jf
+TUT-035	Apprendre à soigner le passage d'une partie à l'autre	courante	2	2 4	3-Jc 5-Jb
+TUT-037	Découvrir ce que les effets changent, en écoutant	courante	5	1 2 3 4	2-Jb 2-Jd 4-Jb 4-Jf 5-If
+TUT-039	Apprendre à équilibrer les volumes des pistes	courante	5	1 2 3 4	2-Jb 2-Jd 4-Jb 4-Jf 5-If
+TUT-041	Apprendre le mastering : choisir une cible de volume et relire la mesure	courante	2	3 4	2-Jb 4-Jf
+TUT-042	Apprendre à exporter et partager son morceau fini	essentielle	5	1 2 3 4	2-Jb 2-Jd 4-Jb 4-Jf 5-If
+TUT-044	Écouter l'exemple de l'étape (« Écouter l'exemple », « Arrêter l'écoute »)	courante	3	0 1 2	1-Jf 4-Ja 5-Je
+TUT-045	Se faire montrer le geste par le doigt fantôme (« Montre-moi », « Arrêter »)	essentielle	10	0 1 2 4	1-Jb 1-Jf 3-Jc 3-Jd 3-Jf 4-Ja 5-Ia 5-Ja 5-Jb 5-Je
+TUT-047	Aller droit à l'écran où se fait l'étape	courante	2	1 2	2-Jf 5-Ib
+TUT-048	Valider une étape de lecture ou d'écoute (« J'ai compris », « C'est fait »)	essentielle	10	0 1 2 3 4	1-Jb 1-Je 2-Jd 2-Jf 3-Jd 4-Jb 5-Ib 5-If 5-Ja 5-Jc
+TUT-049	Passer à la suite une fois l'étape réussie (« Étape suivante », « Chapitre suivant »)	essentielle	10	0 2 3 4	1-Jc 1-Je 2-Jb 2-Je 3-Je 4-Je 4-Jf 5-Id 5-Jc 5-Jf
+TUT-050	Sauter une étape sans la faire	courante	3	0 1 2	1-Jb 3-Jd 5-Ja
+TUT-052	Écouter ce qu'on vient de faire (« Écouter ton résultat », « Écouter mon morceau »)	courante	4	1 2 3	2-Jf 4-Jc 5-Ib 5-Jd
+TUT-053	Lire tout le texte d'une étape longue, puis le réduire	courante	3	0 1 2	1-Jb 3-Jd 5-Ja
+TUT-055	Replier le volet du tuto pour voir l'écran, puis le déplier	courante	2	2 3	2-Je 4-Je
+TUT-056	Laisser le tuto créer ce qui manque : piste, partie, mesures, nom, durées, copie	essentielle	9	0 1 2 3	1-Jb 1-Jd 2-Jc 3-Jb 3-Jd 4-Jc 5-Ic 5-Ja 5-Jd
+TUT-057	Aller au chapitre où se fabrique ce qui manque	courante	2	1 2	2-Jf 5-Ib
+TUT-058	Télécharger le kit de sons du style et le mettre sur les pads	courante	2	2 3	2-Je 4-Je
+TUT-060	Recopier une mesure du tuto sur les suivantes d'une touche (batterie ou notes)	courante	2	2 3	2-Je 4-Je
+TUT-062	Aller directement à un chapitre du tuto	courante	4	1 2 3 4	2-Jc 3-Jc 5-Ic 5-Jb
+TUT-063	Continuer le tuto facile en Pro avec tous les outils	courante	2	1 2	1-Jd 3-Jb
+TUT-065	Recommencer le tuto dans un nouveau morceau vide	courante	5	0 1 2 3 4	1-Ja 2-Ja 3-Ja 4-Jd 5-Ie
+TUT-066	Quitter le tuto en gardant sa place	courante	5	0 1 2 3 4	1-Ja 2-Ja 3-Ja 4-Jd 5-Ie
+TUT-067	Écouter son morceau entier à la fin du tuto	courante	3	1 2 3	2-Jd 4-Jb 5-If
+TUT-070	Ouvrir et fermer une famille de styles dans la liste	courante	2	0 1	1-Ca 3-Cb
+TUT-072	Choisir le style du morceau à créer	essentielle	7	0 1 2	1-Af 1-Ca 1-Ie 3-Cb 3-Hd 4-Bf 5-Hf
+TUT-073	Créer tout de suite le morceau du style et l'écouter	essentielle	7	0 1 2 3	1-Af 1-Ca 2-Dd 3-Cb 3-Hb 4-Bf 5-Hf
+TUT-074	Créer le morceau sans finir les étapes, avec les choix conseillés	courante	2	1 2	1-Ie 3-Hd
+TUT-075	Changer de mode (Simple ou Pro) pour le morceau à créer	avancée	2	1 2	1-Ie 3-Hd
+TUT-077	Télécharger les sons du style ou un seul pack, et pouvoir annuler	courante	2	1 2	1-Ie 3-Hd
+TUT-079	Choisir l'ambiance et les accords, après écoute	courante	2	0 1	1-Ca 3-Cb
+TUT-080	Commencer sans mélodie	courante	2	2 3	2-Dd 3-Hb
+TUT-082	Choisir la durée du morceau : court, moyen ou complet	essentielle	7	0 1 2 3	1-Af 1-Ca 2-Dd 3-Cb 3-Hb 4-Bf 5-Hf
+TUT-083	Garder ou enlever une ligne de batterie	courante	2	1 3	2-Cc 3-Hc
+TUT-084	Choisir le son d'une ligne de batterie, seul ou avec le rythme	courante	2	1 3	2-Cc 3-Hc
+TUT-085	Garder ou enlever la ligne acide (styles acid)	courante	2	2 3	2-Dd 3-Hb
+TUT-087	Se faire générer une ligne acide, plus ou moins dense, ou reprendre celle du style	courante	2	2 3	2-Dd 3-Hb
+TUT-090	Garder ou enlever une piste de basse, d'accords ou de mélodie	courante	2	1 3	2-Cc 3-Hc
+TUT-091	Choisir le son d'une piste de basse, d'accords ou de mélodie	courante	2	1 3	2-Cc 3-Hc
+TUT-092	Choisir le motif de la basse	courante	2	1 3	2-Cc 3-Hc
+TUT-093	Relire le résumé et créer le morceau	courante	2	1 3	2-Cc 3-Hc
+TUT-094	Faire son premier morceau pas à pas avec le Guide, ou le reprendre	essentielle	6	0 1 2 3	1-Ee 1-Gb 2-If 3-Ge 4-Da 5-Ed
+TUT-095	Ouvrir le Guide et voir où en est le morceau, puis le replier	courante	2	0 1	1-Ee 4-Da
+TUT-096	Comparer sans et avec une proposition du Guide avant de choisir	courante	4	0 1 2 3	1-Ee 2-If 4-Da 5-Ed
+TUT-097	Appliquer une proposition du Guide	essentielle	6	0 1 2 3	1-Ee 1-Gb 2-If 3-Ge 4-Da 5-Ed
+TUT-098	Annuler le choix fait avec le Guide	courante	2	0 1	1-Ee 4-Da
+TUT-099	Remettre une étape du Guide à plus tard ou la sauter	courante	2	1 2	1-Gb 3-Ge
+TUT-101	Ouvrir le vrai réglage dont parle le Guide	courante	2	0 1	1-Ee 4-Da
+TUT-102	Écouter seule la piste dont parle le Guide	courante	2	1 2	1-Gb 3-Ge
+TUT-103	Écouter et lire le mot de musique lié à l'étape	courante	2	1 2	1-Gb 3-Ge
+TUT-104	Comparer deux écoutes : stéréo ou mono, téléphone, référence, avec ou sans l'effet	courante	2	2 3	2-If 5-Ed
+TUT-106	Retirer ou remettre un effet, piste par piste, après l'avoir écouté	courante	2	2 3	2-If 5-Ed
+TUT-108	Voir les étapes avancées laissées de côté en Simple	avancée	2	1 2	1-Gb 3-Ge
+TUT-109	Ouvrir la fiche d'une piste : son, couches, parties, effets, historique	courante	2	2 3	2-Ba 4-Db
+TUT-110	Écouter la piste seule depuis sa fiche	courante	2	2 3	2-Ba 4-Db
+TUT-111	Changer le son de la piste depuis sa fiche	essentielle	8	2 3 4	1-Da 2-Ba 3-Bb 3-Dd 4-Db 5-Ae 5-Cb 5-Da
+TUT-112	Choisir dans quelles parties la piste joue	courante	2	2 3	2-Ba 4-Db
+TUT-113	Aller régler les effets de la piste depuis sa fiche	courante	2	2 3	2-Ba 4-Db
+TUT-114	Garder le son de la piste dans ses favoris	avancée	2	2 3	2-Ba 4-Db
+TUT-115	Réutiliser le motif de la piste dans une autre partie	avancée	2	3 4	3-Fb 5-Bd
+TUT-116	Copier la chaîne d'effets de la piste sur une autre	avancée	2	3 4	3-Fb 5-Bd
+TUT-117	Ramener la piste à un état d'avant, depuis son historique	courante	2	3 4	3-Fb 5-Bd
+TUT-118	Ajouter une couche de son : grave, corps, attaque ou air	avancée	2	3 4	3-Fb 5-Bd
+TUT-119	Écouter les couches ensemble, ou une seule	avancée	2	3 4	3-Fb 5-Bd
+TUT-121	Changer le son d'une couche	avancée	2	3 4	3-Fb 5-Bd
+TUT-130	Décrire un son par une phrase, ou partir d'un exemple, et choisir sa durée	avancée	2	2 3	3-Bf 4-Ia

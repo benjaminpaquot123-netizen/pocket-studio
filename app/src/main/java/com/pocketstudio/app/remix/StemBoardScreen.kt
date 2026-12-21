@@ -198,7 +198,7 @@ fun StemBoard(
                     }
                 }
             }
-            // T12-51, T12-57: the answer never takes more than about half the board; a longer one scrolls in itself.
+            // T12-51, T12-57: the answer's text never takes more than this; a longer one scrolls in itself.
             val answerRoom = maxHeight * 0.4f
             if (maxWidth > maxHeight && maxWidth >= 600.dp) {
                 // Lying down: the curves keep the whole height, the actions go on the side.
@@ -762,7 +762,8 @@ private fun BoardAnswer(
                 }
             } else {
                 // Two buttons beside the text left it a third of a phone: nine short lines at a large text size.
-                text(Modifier.fillMaxWidth())
+                // The weight measures the buttons first: at 200 % on a short board the text gives way, not « Voir » and « OK ».
+                text(Modifier.fillMaxWidth().weight(1f, fill = false))
                 Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = { actions.dismissMessage(); go() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
                     ok()

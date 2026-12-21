@@ -176,7 +176,7 @@ class StemBoardRouter(
                 null
             }
             if (pcm == null || pcm.frames == 0) {
-                _state.update { it.copy(playing = null, playFrame = -1, message = tr("Ce passage n'a pas pu être lu."), placed = null) }
+                _state.update { it.copy(playing = null, playFrame = -1, message = tr("Ce passage n'a pas pu être lu."), placed = null, landed = null) }
                 return@launch
             }
             val me = coroutineContext[Job]

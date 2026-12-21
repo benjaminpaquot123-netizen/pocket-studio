@@ -422,11 +422,13 @@ internal class BenchEngine(
                 if (left <= 0) break
                 Thread.sleep(minOf(50L, left))
             }
-            progress[target] = k / STEPS.toFloat()
+            progress[target] = BEFORE_THE_FILE * k / STEPS
         }
         // B5: with a renderer, the song itself (its commands, its sounds) as the engine renders it; one asked for but not
         // there is refused (never the stand-in tone in its place).
+        // T12-49: 100 % is said once the file is there, as the phone's engine does; until then the number goes on moving.
         if (renderer != null) return renderSong(target, path, frames, tailFrames, fadeOutFrames, autoTail, floatWav, sampleRate, bits)
+            .also { if (it == ExportResult.Ok) progress[target] = 1f }
         if (!saidStandIn) {
             saidStandIn = true
             System.err.println("banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau")
@@ -440,7 +442,11 @@ internal class BenchEngine(
         val fade = Math.round(fadeOutFrames * scale)
         val v = voiceOf(target, sampleRate)
         val g = targetGain(target, v, total, sound, fade)
-        writeWav(File(path), total, sampleRate) { out, from, n -> fill(v, out, from, n, sound, total, fade, g) }
+        writeWav(File(path), total, sampleRate) { out, from, n ->
+            fill(v, out, from, n, sound, total, fade, g)
+            progress[target] = BEFORE_THE_FILE + (0.99f - BEFORE_THE_FILE) * from / total
+        }
+        progress[target] = 1f
         return ExportResult.Ok
     }
 
@@ -459,15 +465,26 @@ internal class BenchEngine(
         }
         // Next to the recorded sounds: the command file names each one by its path relative to it.
         val cmd = File.createTempFile("export-", ".cmdtmp", dir)
+        val said = File.createTempFile("export-", ".log", dir)
         return try {
             sink.exportRender(id, cmd.path, frames, tailFrames, fadeOutFrames, autoTail, floatWav, sampleRate, bits)
             val process = ProcessBuilder(program.absolutePath, "--as-app", cmd.absolutePath, File(path).absolutePath)
-                .redirectErrorStream(true).start()
-            val log = process.inputStream.bufferedReader().readText()
-            if (process.waitFor() == 0 && File(path).isFile) ExportResult.Ok
-            else ExportResult.IoError.also { System.err.println("banc : ps_render a échoué : ${log.takeLast(400)}") }
+                .redirectErrorStream(true).redirectOutput(said).start()
+            // ps_render does not say how far it is: the number creeps up, never to 100 %, and a cancel stops it at once.
+            val from = System.nanoTime()
+            while (!process.waitFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+                if (target in cancelled || cancelAll) {
+                    process.destroyForcibly().waitFor()
+                    return ExportResult.Cancelled
+                }
+                val s = (System.nanoTime() - from) / 1e9f
+                progress[target] = BEFORE_THE_FILE + (0.99f - BEFORE_THE_FILE) * s / (s + 10f)
+            }
+            if (process.exitValue() == 0 && File(path).isFile) ExportResult.Ok
+            else ExportResult.IoError.also { System.err.println("banc : ps_render a échoué : ${said.readText().takeLast(400)}") }
         } finally {
             cmd.delete()
+            said.delete()
         }
     }
 
@@ -1071,6 +1088,8 @@ internal class BenchEngine(
         private const val INSTALL = 1000
         const val RENDER_MS = 1_200L
         private const val STEPS = 24
+        /** T12-49: how far the number goes on the paced steps, before the file itself is made. */
+        private const val BEFORE_THE_FILE = 0.9f
         private const val RATE = OfflineExport.SAMPLE_RATE
         // NativeEngine's own command numbers (its private CMD_… constants).
         private const val CMD_SET_TRANSPORT = 5

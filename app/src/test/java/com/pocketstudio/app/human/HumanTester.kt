@@ -1810,7 +1810,8 @@ abstract class HumanTester(
             }
             "retour" -> { androidx.test.espresso.Espresso.pressBackUnconditionally(); settle(900) }
             "attends" -> {
-                settle(((words.getOrNull(1)?.replace(',', '.')?.toFloatOrNull() ?: 2f) * 1000).toLong().coerceIn(100, 30_000))
+                val ms = ((words.getOrNull(1)?.replace(',', '.')?.toFloatOrNull() ?: 2f) * 1000).toLong().coerceIn(100, 30_000)
+                settle(maxOf(100, ms - exportSeconds(ms)))
                 slowWorkDone()
             }
             // Only looking (scripts/human-act.py answers « regarde » itself; written as a gesture, nothing is touched).
@@ -1925,6 +1926,22 @@ abstract class HumanTester(
             shadowOf(Looper.getMainLooper()).idle()
             if (coroutineWorkersBusy()) quiet = 0 else quiet++
         }
+    }
+
+    /**
+     * T12-49 (tour 16, eight seats): an export under way works in real time, while « attends N » passed N s of the app's
+     * clock at once: « 150 s on 100 % » were a few real seconds. While the export runs, the clock goes at the pace of real
+     * time, for [ms] at most. The part of [ms] spent so.
+     */
+    private fun exportSeconds(ms: Long): Long {
+        var spent = 0L
+        vm() // the song just opened, not the one of the screen before
+        while (spent < ms && lastVm?.export?.value?.running == true) {
+            Thread.sleep(50)
+            pass(50)
+            spent += 50
+        }
+        return spent
     }
 
     /**

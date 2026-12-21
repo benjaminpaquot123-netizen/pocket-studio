@@ -1,0 +1,9 @@
+lang=fr
+device=phone
+font=100
+mode=simple
+fresh=reel
+gestes.max=150
+mission=libre
+timeout.minutes=30
+niveau=X

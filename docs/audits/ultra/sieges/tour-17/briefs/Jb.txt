@@ -1,0 +1,12 @@
+First read and follow docs/audits/ultra/sieges/tour-17/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-17/lotJ/b (seat b, lot J; lang ko, device foldable, font 100, mode pro, options -, mission libre, budget 150 gestures).
+Profile (id t17-Jb): Coréen confirmé qui cherche les réglages cachés, sur téléphone pliable. Zone de départ (60 gestes environ) : les réglages et l'aide ; ensuite, va où tu veux. Act as this person (habits, patience, vocabulary).
+Mission libre; its 3 goals (ids, the bench checks them): son (un son a joué), trace (un changement gardé sur le téléphone : partie, piste, prise, étoile, son retouché, remix) ou partage (un fichier partagé).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=t17-Jb-1 | je sais toujours où je suis
+  - id=t17-Jb-2 | ← me ramène d'où je viens
+  - id=t17-Jb-3 | je retrouve mon morceau après être parti ailleurs
+  - id=t17-Jb-4 | chaque bouton touché a fait ce que son nom disait
+  - id=t17-Jb-5 | rien n'est perdu sans qu'on me prévienne
+Your report docs/audits/ultra/sieges/tour-17/lotJ/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

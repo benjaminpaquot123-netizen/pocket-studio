@@ -2,11 +2,11 @@
 
 Fichier écrit par `inventaire/fonctions.py` : ne pas le modifier à la main. Tiré du code, zone par zone ; les chemins et le nombre de touches sont lus dans le code, **jamais joués** (c'est le travail des testeurs).
 
-- **878 fonctions** relevées (les sept fichiers `inventaire/*.tsv`, avec le fichier et la ligne du code).
-- Regroupées en **631** pour les notes : le même geste vu depuis deux écrans, ou des gestes voisins qui se notent ensemble (`inventaire/fusions.txt`). La colonne « Avec » dit lesquelles : rien n'est perdu.
-- **596 jouables au banc** (423 en entier, 173 en partie : l'écran se juge, pas le son, le micro ni le vrai téléphone) ; **35 non jouables**, listées à la fin pour Benjamin.
-- Importance : **88 A** (5 sièges et deux niveaux au moins), 361 B et 147 C (2 sièges au moins).
-- 99 n'ont **aucun test automatique** : un défaut y passerait sans alarme.
+- **890 fonctions** relevées (les sept fichiers `inventaire/*.tsv`, avec le fichier et la ligne du code).
+- Regroupées en **637** pour les notes : le même geste vu depuis deux écrans, ou des gestes voisins qui se notent ensemble (`inventaire/fusions.txt`). La colonne « Avec » dit lesquelles : rien n'est perdu.
+- **598 jouables au banc** (423 en entier, 175 en partie : l'écran se juge, pas le son, le micro ni le vrai téléphone) ; **39 non jouables**, listées à la fin pour Benjamin.
+- Importance : **88 A** (5 sièges et deux niveaux au moins), 364 B et 146 C (2 sièges au moins).
+- 100 n'ont **aucun test automatique** : un défaut y passerait sans alarme.
 
 Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touches depuis l'accueil ou un morceau ouvert ; banc (oui, partie : pourquoi) ; imp. (A, B, C) ; test automatique qui la couvre déjà.
 
@@ -158,7 +158,7 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | MOR-079 | Mettre ou ôter un fondu au début ou à la fin d'un bout de chanson | Structure, « Ligne du temps », menu « Retoucher » | Pro | appui long sur le bout › Fondu au début (ou Fondu à la fin) | 2 | partie : il faut une chanson séparée en pistes : la durée de la séparation est simulée, le bout change à l'écran | C | aucun | MOR-080 |
 | MOR-081 | Régler le volume d'une piste | Mix, carte « Volumes » | Pro | Mix › glisser le curseur de la piste | 2 | oui | A | L02MixTest |  |
 | MOR-082 | Couper une piste dans le Mix | Mix, carte « Volumes » | Pro | Mix › icône Couper le son de la piste | 2 | oui | B | ScenariosTest | MOR-083 |
-| MOR-084 | Placer une piste à gauche ou à droite | Mix, feuille de la piste | Pro | Mix › toucher le nom de la piste › Place | 3 | oui | B | ScenariosTest |  |
+| MOR-084 | Placer une piste à gauche ou à droite | Mix, feuille de la piste | Pro | Mix › toucher le nom de la piste › Place | 3 | oui | B | ScenariosTest | MOR-138 |
 | MOR-085 | Voir ce qui agit sur une piste, ou aller à ses courbes | Mix, feuille de la piste | Pro | Mix › toucher le nom de la piste › Ce qui joue (ou Courbes) | 3 | oui | C | SpacesTest |  |
 | MOR-086 | Régler les effets d'un seul pad de la batterie | Mix, feuille de la piste (Effets du pad) | Pro | Mix › Voir ses sons (ou Effets du pad) › choisir le pad › choisir une ambiance ou un effet | 4 | oui | B | L02MixTest |  |
 | MOR-087 | Faire tourner la partie en boucle pendant qu'on règle les volumes | Mix (mode Simple) | Simple | Mix › ▶ Partie en boucle (ou ■ Arrêter) | 2 | oui | B | SimpleMixTest |  |
@@ -173,7 +173,7 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | MOR-098 | Écouter une ambiance tant qu'on garde le doigt dessus | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › appui long sur une ambiance | 3 | partie : son simulé : le banc voit « À l'écoute » puis le retour d'avant, pas la différence de son | B | FxBrowseTest |  |
 | MOR-100 | Enlever l'ambiance d'une piste | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › Sans effet | 3 | oui | B | FxBrowseTest |  |
 | MOR-101 | Transformer le son au doigt sur le pad XY | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › glisser sur le pad XY (deux touches : retour au départ) | 3 | oui | B | L02MixTest | MOR-102 |
-| MOR-103 | Régler Couleur, Saleté, Mouvement et Espace d'une piste | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › tourner Couleur (ou Saleté, Mouvement, Espace) | 3 | oui | B | CurvesFindTest |  |
+| MOR-103 | Régler Couleur, Saleté, Mouvement et Espace d'une piste | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › tourner Couleur (ou Saleté, Mouvement, Espace) | 3 | oui | B | CurvesFindTest | MOR-139 |
 | MOR-104 | Envoyer une piste dans la réverbe ou l'écho communs | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › Envoi réverbe (ou Envoi écho) | 3 | oui | B | L02MixTest |  |
 | MOR-105 | Ajouter un effet à une piste (réverbe, écho, disto, hachoir…) | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › Ajouter un effet › choisir l'effet | 4 | oui | A | Tour9EffectAddTest |  |
 | MOR-106 | Régler un effet posé sur une piste | Dialogue « Effets » / feuille de la piste | les deux | Mix › toucher le nom de la piste › toucher l'effet › glisser un réglage | 4 | oui | B | EveryEffectStripSheetTest |  |
@@ -199,7 +199,7 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | MOR-135 | Poser la chaîne d'effets pro sur la sortie | Mix, « Avancé : master pro » | Pro | Mix › Avancé : master pro › Mettre la chaîne pro (réglages dans « Effets ») | 3 | oui | C | HelpCoverageTest |  |
 | MOR-136 | Comparer avec le master, sans le master ou avec une référence | Mix, « Avancé : master pro » | Pro | Mix › Avancé : master pro › Écouter : B · sans le master (et Au même volume) | 3 | partie : son simulé : le banc voit le choix allumé, pas la différence entendue | C | HelpCoverageTest | MOR-137 |
 
-## RYT : Rythme : batterie, 303, sons et packs (70)
+## RYT : Rythme : batterie, 303, sons et packs (71)
 
 | Id | Fonction | Écran | Mode | Chemin | Touches | Banc | Imp. | Test | Avec |
 |---|---|---|---|---|---|---|---|---|---|
@@ -225,7 +225,7 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | RYT-024 | Poser un triolet (3 sur 2 cases ; en Pro aussi 6 sur le temps) | feuille « Coup » (appui long sur une case) | les deux | Rythme › appui long sur une case › 3 sur 2 cases | 3 | oui | C | ScreenshotTest | RYT-025 |
 | RYT-029 | Régler le swing (−, curseur, +) | Rythme, carte du groove | les deux | Rythme › Swing + | 2 | oui | B | Tour9L4SwingTest |  |
 | RYT-030 | Ouvrir les effets de toute la batterie (« Effets » ou « Toute la batterie ») | Rythme, carte du groove et carte « Son du pad » | Pro | Sons › Batterie › Effets | 3 | oui | B | SimpleModeAuditTest |  |
-| RYT-031 | Régler le volume du pad | Rythme, carte « Son du pad » et feuille « Réglages du pad » | les deux | Rythme › glisser « Volume du pad » | 2 | oui | B | aucun | RYT-032 |
+| RYT-031 | Régler le volume du pad | Rythme, carte « Son du pad » et feuille « Réglages du pad » | les deux | Rythme › glisser « Volume du pad » | 2 | oui | B | aucun | RYT-032, RYT-103 |
 | RYT-033 | Ouvrir les effets d'un seul pad | Rythme, carte « Son du pad » | Pro | Sons › Batterie › Effets du pad | 3 | oui | B | SimpleModeAuditTest |  |
 | RYT-034 | Couper ou remettre un pad | feuille « Réglages du pad » | les deux | Rythme › Réglages du pad › Couper ce pad | 3 | oui | B | GestureBudgetTest | RYT-035 |
 | RYT-036 | Prendre un des sons proposés pour le pad, ou son son d'origine | feuille « Réglages du pad » | les deux | Rythme › Réglages du pad › un son | 3 | oui | B | GestureBudgetTest | RYT-037 |
@@ -273,8 +273,9 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | RYT-096 | Tout télécharger, ou tout compléter quand il y a du neuf | « Changer le son », « Packs de sons » et « Nouveaux sons » | les deux | Rythme › Changer le son › Tout télécharger › Télécharger | 4 | partie : durée et réseau du téléchargement : on voit le bouton, la progression et « Annuler », pas toujours le pack arrivé | B | DownloadAllTest | RYT-097 |
 | RYT-098 | Mettre à jour un pack | « Changer le son », « Packs de sons » | les deux | Rythme › Changer le son › Mettre à jour | 3 | partie : il faut un pack installé d'une version passée ; on ne voit le bouton que dans ce cas | C | DownloadAllTest | RYT-099, RYT-100 |
 | RYT-101 | Télécharger un pack proposé par la recherche | « Changer le son », « À télécharger pour « … » » | les deux | Rythme › Changer le son › taper dans « Chercher un son » › Télécharger | 4 | partie : durée et réseau du téléchargement : on voit le bouton, la progression et « Annuler », pas toujours le pack arrivé | C | aucun |  |
+| RYT-102 | Enregistrer un rythme tapé sur les pads, puis le garder ou le refaire | Rythme, barre « Enregistrer mes pads » | les deux | Rythme › Enregistrer mes pads › un pad › Garder | 4 | partie : un seul pad à la fois au banc ; on voit les coups s'écrire, pas s'ils tombent juste à l'oreille | B | C01UndoLastNoteTest |  |
 
-## SYN : Clavier, notes, sons, voix, prises, MIDI (79)
+## SYN : Clavier, notes, sons, voix, prises, MIDI (81)
 
 | Id | Fonction | Écran | Mode | Chemin | Touches | Banc | Imp. | Test | Avec |
 |---|---|---|---|---|---|---|---|---|---|
@@ -303,8 +304,8 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | SYN-035 | Ouvrir ou masquer les réglages avancés du son | Sons, « Réglages du son » | Pro | Sons › puce de la piste › Réglages avancés | 3 | oui | C | aucun | SYN-036, SYN-037 |
 | SYN-040 | Choisir la source du son : Synthé, Plaits, Sample, Instruments réels, Instruments | Sons, carte de l'instrument | Pro | Sons › puce de la piste › Instruments réels | 3 | oui | B | ScreenshotTest |  |
 | SYN-041 | Choisir un modèle de Plaits (24 sons de synthèse) | Sons, source « Plaits » | Pro | Sons › puce de la piste › Plaits › un modèle | 4 | partie : le banc voit le réglage bouger, pas le son qui change | C | T9S3PlaitsDrumsFoldedTest | SYN-042 |
-| SYN-043 | Choisir un instrument réel ou la Basse 808 pour la piste | Sons, source « Instruments réels » | Pro | Sons › puce de la piste › Instruments réels › une tuile | 4 | partie : le téléchargement et sa durée ne se jugent pas ; le banc voit la tuile et le bouton | B | ScreenshotTest |  |
-| SYN-044 | Écouter un instrument réel avant de le choisir | Sons, source « Instruments réels » | Pro | Sons › puce de la piste › Instruments réels › Écouter | 4 | partie : le banc voit l'écoute partir, pas ce qu'on entend | B | InstrumentPreviewTest |  |
+| SYN-043 | Choisir un instrument réel ou la Basse 808 pour la piste | « Son de : … » et Sons, source « Instruments réels » | les deux | Sons › puce de la piste › Instruments réels › une tuile (Simple : Clavier › Changer le son › une tuile) | 4 | partie : le téléchargement et sa durée ne se jugent pas ; le banc voit la tuile et le bouton | B | ScreenshotTest |  |
+| SYN-044 | Écouter un instrument réel avant de le choisir | « Son de : … » et Sons, source « Instruments réels » | les deux | Sons › puce de la piste › Instruments réels › Écouter (Simple : Clavier › Changer le son › Écouter) | 4 | partie : le banc voit l'écoute partir, pas ce qu'on entend | B | InstrumentPreviewTest |  |
 | SYN-045 | Télécharger une banque d'instruments (Télécharger, Annuler, Réessayer) | Sons, source « Instruments » | Pro | Sons › puce de la piste › Instruments › Télécharger | 4 | partie : le téléchargement et sa durée ne se jugent pas ; le banc voit la tuile et le bouton | C | aucun | SYN-046 |
 | SYN-047 | Jouer un kit de batterie sur la piste | Sons, « Kits de batterie » | Pro | Sons › puce de la piste › Instruments › Kits de batterie › un kit | 5 | partie : il faut une banque téléchargée ; le son ne s'entend pas | C | aucun | SYN-048 |
 | SYN-050 | Faire un instrument avec un fichier du téléphone | Sons, source « Sample » | Pro | Sons › puce de la piste › Sample › Un fichier › le fichier | 5 | partie : seule la chanson fournie peut être choisie | C | aucun |  |
@@ -357,6 +358,8 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | SYN-121 | Refaire seulement un passage de la prise (Refaire un passage) | Voix, « Refaire un passage » | les deux | Sons › Voix (Simple : Plus › Enregistrer ma voix) › de la mesure › à la mesure › Refaire mes. a-b | 5 | partie : pas de vrai micro ni d'autorisation : une voix fixe est entendue, la prise apparaît | B | PunchPlaceTest |  |
 | SYN-122 | Accorder sa guitare, sa basse ou sa voix avec l'accordeur | Voix, page « Accordeur » | Pro | Sons › Voix › Accordeur | 3 | partie : le banc voit la page et ses cordes ; sans vrai micro, aucune vraie corde à accorder | B | Tour10PlaceTunerTest | TUT-134 |
 | SYN-128 | Allumer ou couper les potards automatiques qui suivent l'écran affiché | Plus › Clavier MIDI, « Potards automatiques » | Pro | Plus › Clavier MIDI › Potards automatiques | 3 | partie : l'interrupteur se voit, aucun potard ne peut tourner | C | AutoKnobsTest | SYN-129 |
+| SYN-136 | Tirer au hasard un nouveau son pour sa piste | « Son de : … » et Sons, les sons de la piste | les deux | Sons › puce de la piste › Au hasard (Simple : Clavier › Changer le son › Au hasard) | 3 | partie : le banc voit que le son n'a plus de nom connu, pas ce qu'il donne | B | FloatingKeyboardRoomTest |  |
+| SYN-137 | Garder le son de sa piste dans ses favoris, avec un nom | « Son de : … » et Sons, les sons de la piste | les deux | Sons › puce de la piste › Garder ce son › Garder (Simple : Clavier › Changer le son › Garder ce son › Garder) | 4 | oui | B | KeptNameFieldTest | SYN-138, SYN-139, TUT-114 |
 
 ## REM : Remix d'une chanson, partage, export, vidéo (105)
 
@@ -553,7 +556,7 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | LIV-102 | Rejouer le défi ou passer au suivant | Défis, résultat | les deux | Défis › À moi ! › un pad › J'ai fini › Rejouer | 5 | partie : Défi suivant demande un rythme réussi, dur à taper sur le banc ; on voit Rejouer relancer | C | PadLiveChallengeTest |  |
 | LIV-103 | Ralentir ou accélérer un défi | Défis | les deux | Défis › Moins vite | 2 | oui | C | PadLive1ChallengeTempoTest |  |
 
-## TUT : Tutos, assistant, Guide, fiche de piste (84)
+## TUT : Tutos, assistant, Guide, fiche de piste (83)
 
 | Id | Fonction | Écran | Mode | Chemin | Touches | Banc | Imp. | Test | Avec |
 |---|---|---|---|---|---|---|---|---|---|
@@ -633,16 +636,15 @@ Colonnes : mode (Simple, Pro, les deux) ; chemin le plus court et nombre de touc
 | TUT-111 | Changer le son de la piste depuis sa fiche | Fiche de la piste | les deux | Guide › La fiche de la piste › Changer le son | 3 | oui | A | TrackSheetTest | SYN-007 |
 | TUT-112 | Choisir dans quelles parties la piste joue | Fiche de la piste | les deux | Guide › La fiche de la piste › Quand : toucher une partie | 3 | oui | B | TrackSheetTest |  |
 | TUT-113 | Aller régler les effets de la piste depuis sa fiche | Fiche de la piste | les deux | Guide › La fiche de la piste › Régler les effets | 3 | oui | B | aucun | SYN-017 |
-| TUT-114 | Garder le son de la piste dans ses favoris | Fiche de la piste | les deux | Guide › La fiche de la piste › Garder ce son dans mes favoris | 3 | oui | C | aucun |  |
 | TUT-115 | Réutiliser le motif de la piste dans une autre partie | Fiche de la piste | les deux | Guide › La fiche de la piste › Réutiliser ce motif dans une autre partie | 3 | oui | C | aucun |  |
 | TUT-116 | Copier la chaîne d'effets de la piste sur une autre | Fiche de la piste | les deux | Guide › La fiche de la piste › Copier cette chaîne sur… | 3 | oui | C | TrackSheetVmTest |  |
 | TUT-117 | Ramener la piste à un état d'avant, depuis son historique | Fiche de la piste | les deux | Guide › La fiche de la piste › Historique › Ramener | 4 | oui | B | TrackSheetVmTest |  |
 | TUT-118 | Ajouter une couche de son : grave, corps, attaque ou air | Couches de la piste | les deux | Guide › La fiche de la piste › Couches › Ajouter une couche › toucher un son | 5 | oui | C | TrackSheetTest | TUT-120 |
 | TUT-119 | Écouter les couches ensemble, ou une seule | Couches de la piste | les deux | Guide › La fiche de la piste › Couches › Écouter seule | 4 | partie : Son simulé : le banc voit que l'écoute part et s'arrête, pas ce qu'on entend. | C | TrackSheetTest |  |
 | TUT-121 | Changer le son d'une couche | Couches de la piste | les deux | Guide › La fiche de la piste › Couches › Changer le son | 4 | oui | C | LayersVmTest | TUT-122 |
-| TUT-130 | Décrire un son par une phrase, ou partir d'un exemple, et choisir sa durée | Créer un son avec une phrase | Pro | Sons › Audio › Générer › Décris le son | 4 | partie : Le modèle à télécharger n'existe pas au banc : la phrase et la durée se règlent, mais rien ne se crée ensuite. | C | GenerateViewModelTest |  |
+| TUT-130 | Décrire un son par une phrase, ou partir d'un exemple, et choisir sa durée | Créer un son avec une phrase | Pro | Sons › Voix › Générer › Décris le son | 4 | partie : Le modèle à télécharger n'existe pas au banc : la phrase et la durée se règlent, mais rien ne se crée ensuite. | C | GenerateViewModelTest |  |
 
-## À faire par Benjamin sur son téléphone (35)
+## À faire par Benjamin sur son téléphone (39)
 
 Le banc ne peut pas les jouer. Une ligne chacune : faire le geste, dire « oui » ou « non ».
 
@@ -671,13 +673,17 @@ Le banc ne peut pas les jouer. Une ligne chacune : faire le geste, dire « oui �
 - [ ] **SYN-133** Apprendre ses pads ou une autre commande à l'appli (Apprendre mes pads, Terminé). Chemin : Plus › Clavier MIDI › Apprendre mes pads › taper ses pads › Terminé. (Banc : demande un vrai clavier MIDI : sans lui la carte est absente ou grisée.)
 - [ ] **SYN-134** Oublier ses réglages pour cet appareil. Chemin : Plus › Clavier MIDI › Oublier mes réglages pour cet appareil. (Banc : demande un vrai clavier MIDI : sans lui la carte est absente ou grisée.)
 - [ ] **SYN-135** Voir les réglages des potards qu'on tourne et ouvrir leur page depuis le rappel. Chemin : tourner un potard › le rappel (Tout voir). (Banc : demande un vrai contrôleur : le rappel n'apparaît qu'en tournant un potard.)
+- [ ] **SYN-140** Jouer une piste avec un vrai clavier MIDI : force, molettes, pédale. Chemin : brancher le clavier › jouer. (Banc : demande un vrai clavier MIDI.)
+- [ ] **SYN-141** Lancer, arrêter, enregistrer, régler le tempo et les volumes depuis un contrôleur MIDI. Chemin : brancher le contrôleur › son bouton Lecture. (Banc : demande un vrai contrôleur MIDI.)
+- [ ] **SYN-142** Jouer la batterie, les pads live, les briques et Pad Live avec les pads d'un contrôleur MIDI. Chemin : brancher le contrôleur › un de ses pads. (Banc : demande un vrai contrôleur MIDI.)
 - [ ] **REM-008** Relancer une séparation interrompue. Chemin : Sons › Remix › Relancer. (Banc : il faut que le téléphone ferme l'appli pendant la séparation ; le bouton n'apparaît pas sans cela.)
 - [ ] **REM-009** Revérifier la mémoire libre avant de séparer. Chemin : Sons › Remix › Vérifier à nouveau. (Banc : il faut un téléphone à court de mémoire ; le bouton n'apparaît pas sans cela.)
 - [ ] **REM-050** Zoomer dans le tableau des pistes, puis revenir à la vue entière. Chemin : Sons › Remix › Ouvrir le tableau des pistes › écarter deux doigts (retour : Tout voir). (Banc : le banc n'a qu'un doigt, et « Tout voir » n'apparaît qu'après un zoom.)
 - [ ] **REM-066** Zoomer dans la courbe de la chanson. Chemin : Sons › Remix › Découper la chanson › écarter deux doigts sur la courbe. (Banc : le banc n'a qu'un doigt.)
 - [ ] **REM-131** Ajouter une pochette au fichier. Chemin : Partager › Autres fichiers › Avancé › Fichier final › Choisir une pochette. (Banc : il faut choisir une image du téléphone, que le banc ne fournit pas ; on voit le bouton.)
-- [ ] **TUT-128** Télécharger le modèle qui crée les sons, ou annuler. Chemin : Sons › Audio › Générer › Télécharger le modèle. (Banc : Le modèle à télécharger n'existe pas au banc ; on voit seulement le bouton et sa taille.)
-- [ ] **TUT-129** Supprimer le modèle pour libérer de la place. Chemin : Sons › Audio › Générer › Supprimer le modèle. (Banc : Le modèle à télécharger n'existe pas au banc : rien à supprimer.)
-- [ ] **TUT-131** Générer le son, essayer encore ou annuler. Chemin : Sons › Audio › Générer › Générer. (Banc : Le modèle à télécharger n'existe pas au banc : aucun son ne peut être créé.)
-- [ ] **TUT-132** Écouter le son généré, puis le jeter s'il ne va pas. Chemin : Sons › Audio › Générer › Générer › Écouter. (Banc : Le modèle à télécharger n'existe pas au banc : aucun son à écouter.)
-- [ ] **TUT-133** Poser le son généré sur un pad, un pad live ou une piste audio. Chemin : Sons › Audio › Générer › Générer › Pad. (Banc : Le modèle à télécharger n'existe pas au banc : aucun son à poser.)
+- [ ] **REM-133** Annuler un export ou une séparation, ou ouvrir le résultat, depuis la notification. Chemin : lancer un export › (tirer le volet des notifications) › Annuler. (Banc : le banc ne touche pas une notification.)
+- [ ] **TUT-128** Télécharger le modèle qui crée les sons, ou annuler. Chemin : Sons › Voix › Générer › Télécharger le modèle. (Banc : Le modèle à télécharger n'existe pas au banc ; on voit seulement le bouton et sa taille.)
+- [ ] **TUT-129** Supprimer le modèle pour libérer de la place. Chemin : Sons › Voix › Générer › Supprimer le modèle. (Banc : Le modèle à télécharger n'existe pas au banc : rien à supprimer.)
+- [ ] **TUT-131** Générer le son, essayer encore ou annuler. Chemin : Sons › Voix › Générer › Générer. (Banc : Le modèle à télécharger n'existe pas au banc : aucun son ne peut être créé.)
+- [ ] **TUT-132** Écouter le son généré, puis le jeter s'il ne va pas. Chemin : Sons › Voix › Générer › Générer › Écouter. (Banc : Le modèle à télécharger n'existe pas au banc : aucun son à écouter.)
+- [ ] **TUT-133** Poser le son généré sur un pad, un pad live ou une piste audio. Chemin : Sons › Voix › Générer › Générer › Pad. (Banc : Le modèle à télécharger n'existe pas au banc : aucun son à poser.)

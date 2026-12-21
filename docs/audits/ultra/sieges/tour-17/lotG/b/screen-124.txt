@@ -1,0 +1,128 @@
+Écran 124 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ■ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) @ 320,135
+bouton ★ « Challenge » @ 505,135
+bouton « ? » @ 407,135
+bouton [allumé] @ 122,221
+dessin « Pad settings, pad A1 » @ 97,205
+image (curseurs) @ 97,205
+texte « loop » @ 140,203
+texte « Kick loop » @ 120,236
+bouton @ 220,221
+dessin « Pad settings, pad A2 » @ 195,205
+image (curseurs) @ 195,205
+texte « hit » @ 238,204
+texte « Clap » @ 202,236
+bouton @ 318,221
+dessin « Pad settings, pad A3 » @ 293,205
+image (curseurs) @ 293,205
+texte « loop » @ 336,203
+texte « Acid 303 loop » @ 318,238
+bouton @ 416,221
+dessin « Pad settings, pad A4 » @ 391,205
+image (curseurs) @ 391,205
+texte « loop » @ 434,203
+texte « Bass loop » @ 415,236
+bouton ▶ @ 490,221
+bouton @ 122,297
+dessin « Pad settings, pad A5 » @ 97,281
+image (curseurs) @ 97,281
+texte « hit » @ 140,280
+texte « Air horn » @ 117,312
+bouton @ 220,297
+dessin « Pad settings, pad A6 » @ 195,281
+image (curseurs) @ 195,281
+texte « hit » @ 238,280
+texte « Laser » @ 206,312
+bouton @ 318,297
+dessin « Pad settings, pad A7 » @ 293,281
+image (curseurs) @ 293,281
+texte « hit » @ 336,280
+texte « Siren » @ 303,312
+bouton @ 416,297
+dessin « Pad settings, pad A8 » @ 391,281
+image (curseurs) @ 391,281
+texte « hit » @ 434,280
+texte « Shout “Go go go!” » @ 416,314
+bouton ▶ @ 490,297
+bouton @ 122,373
+dessin « Pad settings, pad A9 » @ 97,357
+image (curseurs) @ 97,357
+texte « hit » @ 140,356
+texte « Kick » @ 105,388
+bouton @ 220,373
+dessin « Pad settings, pad A10 » @ 195,357
+image (curseurs) @ 195,357
+texte « hit » @ 238,356
+texte « Snare » @ 207,388
+bouton @ 318,373
+dessin « Pad settings, pad A11 » @ 293,357
+image (curseurs) @ 293,357
+texte « hit » @ 336,356
+texte « Hi-hat » @ 307,388
+bouton @ 416,373
+dessin « Pad settings, pad A12 » @ 391,357
+image (curseurs) @ 391,357
+texte « hit » @ 434,356
+texte « Open hi-hat » @ 416,389
+bouton ▶ @ 490,373
+bouton @ 122,448
+dessin « Pad settings, pad A13 » @ 97,433
+image (curseurs) @ 97,433
+texte « hit » @ 140,432
+texte « Build-up » @ 118,463
+bouton @ 220,448
+dessin « Pad settings, pad A14 » @ 195,433
+image (curseurs) @ 195,433
+texte « hit » @ 238,432
+texte « Impact » @ 210,463
+bouton @ 318,448
+dessin « Pad settings, pad A15 » @ 293,433
+image (curseurs) @ 293,433
+texte « hit » @ 336,432
+texte « Drop » @ 301,463
+bouton @ 416,448
+dessin « Pad settings, pad A16 » @ 391,433
+image (curseurs) @ 391,433
+texte « hit » @ 434,432
+texte « “Go!” » @ 402,463
+bouton ▶ @ 490,448
+icône ✕ @ 516,546
+texte « Challenge 1 · Boom boom » @ 236,546
+bouton « ? » @ 458,546
+texte « Perfect! 4 of 4. » @ 294,609
+bouton ★ « 1 » ★ ★ @ 76,672
+bouton ☆ « 2 » ☆ ☆ @ 163,672
+bouton ☆ « 3 » ☆ ☆ @ 250,672
+bouton ☆ « 4 » ☆ ☆ @ 337,672
+bouton ☆ « 5 » ☆ ☆ @ 424,672
+bouton ☆ « 6 » ☆ ☆ @ 511,672
+dessin « Tempo: 120 BPM » @ 52,750
+dessin « Rhythm · hits: 4 · right: 4 » @ 318,750
+image ★ ★ ★ @ 294,819
+bouton ↻ « Play again » @ 162,894
+bouton → « Next challenge » @ 426,894
+bouton ↶ « Undo » [désactivé] @ 107,996
+bouton (quatre carrés) « Blocks » @ 294,996
+bouton (curseurs) « Effects » @ 481,996
+bouton (cotillons) « Big pads » @ 140,1077
+bouton (trois points reliés) « Share » @ 395,1077
+bouton « ? » @ 548,1077
+bouton ■ « Stop all » @ 66,1167
+bouton « It ends on the bar… » @ 267,1167
+bouton ⌃ « Less » @ 495,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

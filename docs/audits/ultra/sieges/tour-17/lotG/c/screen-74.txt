@@ -1,0 +1,7 @@
+Écran 74 (588x1278)
+texte « Compartir el archivo · Mi-canción-bucle-20261221-214545.m4a · 1 » @ 294,460
+bouton « WhatsApp » @ 294,549
+bouton « Messages » @ 294,621
+bouton « Gmail » @ 294,693
+bouton « Drive » @ 294,765
+bouton « Files » @ 294,837

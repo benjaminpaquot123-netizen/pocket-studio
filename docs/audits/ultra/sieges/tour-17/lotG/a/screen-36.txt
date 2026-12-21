@@ -1,0 +1,13 @@
+Écran 36 (588x1278)
+dessin @ 294,465
+texte « Partager ma perf » @ 258,537
+icône ✕ @ 522,537
+texte « Ta perf : 0:11 · pads joués : 4 » @ 172,606
+texte « Le son » @ 89,678
+texte « Un seul fichier avec tes effets, prêt à partager. » @ 261,721
+bouton « M4A · pour partager » [sélectionné] @ 178,783
+bouton « WAV · qualité max » @ 168,855
+bouton (trois points reliés) «   Partager le son » @ 294,942
+texte « Pistes séparées » @ 143,1059
+texte « Un fichier WAV par pad joué, pour le retravailler dans une autre appli. » @ 294,1116
+bouton (notes sur une pile) «   Partager les pistes » @ 294,1194

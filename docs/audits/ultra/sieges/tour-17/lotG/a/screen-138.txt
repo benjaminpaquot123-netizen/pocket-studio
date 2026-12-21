@@ -1,0 +1,13 @@
+Écran 138 (588x1278)
+bouton (dossier ouvert) → « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » [coupé] @ 294,23
+bouton (quatre vagues) « Remix Séparation des pistes : batterie, basse, voix et le reste. » → @ 294,141
+bouton (grille de pads) « Pad Live NOUVEAU Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite. » → @ 294,321
+bouton ★ ★ ★ « Défis Écoute un rythme, refais-le sur les pads : gagne des étoiles. » → @ 294,501
+bouton (micro) « Enregistrer ma voix ou ma guitare Le micro enregistre par-dessus ta musique, pile en rythme. » → @ 294,687
+bouton (chapeau de diplômé) « Reprendre le tuto Chapitre 1/15 · La vitesse et la couleur du morceau » → @ 294,873
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » → @ 294,1053
+icône (drapeau) « Mon premier morceau, avec le Guide » [coupé] @ 294,1190
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,22 @@
+Écran 55 (588x1278)
+texte « Golpe 12 » @ 258,572
+icône ✕ @ 534,572
+bouton « Fuerte » @ 194,650
+bouton « Medio » @ 336,650
+bouton « Suave » [sélectionné] @ 475,650
+texte « Fuerza » @ 65,650
+texte « Desfase del golpe 12 » @ 252,712
+texte « +0 ms » @ 528,713
+curseur [état « +0 ms », à 50 %, poignée @ 294,775] @ 294,775
+texte « Redoble » @ 74,853
+bouton « ×1 » [sélectionné] @ 182,853
+bouton « ×2 » @ 272,853
+bouton « ×3 » @ 364,853
+bouton « ×4 » @ 458,853
+bouton « ×6 » @ 61,925
+bouton « ×8 » @ 154,925
+texte « Tresillo » @ 68,987
+bouton « 3 en 2 casillas » @ 138,1050
+bouton « ↗ Subiendo » [désactivé] @ 121,1128
+bouton « Igual » [désactivé, sélectionné] @ 289,1128
+bouton « ↘ Bajando » [désactivé] @ 447,1128

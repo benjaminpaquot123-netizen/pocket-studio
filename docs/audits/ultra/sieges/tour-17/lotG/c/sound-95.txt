@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « Pad Live tiene su propio proyecto “Live”: “Mi proyecto 1” te espera en Mis proyectos. ».

@@ -1,0 +1,885 @@
+#0 SIEGE lang=es device=phone font=130 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.4 simule_s=2.4 jvm_s=19.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 517756888b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 742
+#1 DOIGT welcome_learn « Aprender »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 4850ec8522 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 726
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 5040cc21ab | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 294 1100 294 300
+#3 DOIGT tuto_style_acidcore « Acidcore »
+#4 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 89289f0d79 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 294 1100 294 300
+#4 DOIGT tuto_style_uk_garage « UK Garage »
+#5 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE c2584872bd | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 294 1100 294 300
+#5 DOIGT tuto_style_afro_house « Afro house »
+#6 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 8d466d0d24 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 758
+#6 DOIGT tuto_style_disco « Disco / funk »
+#7 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9fda0a3b39 | project=p-d13778a4 tuto=disco/Facile active=true step=ref done=0 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 294 892
+#7 DOIGT tuto_listen «  Escuchar el ejemplo »
+#8 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cd094edf50 | project=p-d13778a4 tuto=disco/Facile active=true step=ref done=0 chapters=- playing=false
+#8 SON Son : l'exemple du tuto joue (encore 7 s).
+#8 > touche 100 823
+#8 DOIGT tuto_why « ▸ ¿Por qué? »
+#9 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 80bedceea3 | project=p-d13778a4 tuto=disco/Facile active=true step=ref done=1 chapters=- playing=false
+#9 SON Son : l'exemple du tuto joue (encore 6 s).
+#9 > touche 72 1061
+#9 DOIGT thumb_undo « Deshacer »
+#10 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 5f1cb62ed4 | project=p-d13778a4 tuto=disco/Facile active=true step=ref done=1 chapters=- playing=false
+#10 SON Son : l'exemple du tuto joue (encore 4 s).
+#10 > touche 466 976
+#10 DOIGT tuto_next « Siguiente  »
+#11 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 4669278941 | project=p-d13778a4 tuto=disco/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 294 783
+#11 DOIGT tuto_do «   Llévame »
+#12 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 546a9b9dda | project=p-d13778a4 tuto=disco/Facile active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « Tempo » over the touchable « Cerrar panel » (82 x 32 dp)
+#12 LAYOUT OVERLAP « ? » over the touchable « Cerrar panel » (9 x 19 dp)
+#12 LAYOUT OVERLAP « Cerrar » over the touchable « Cerrar panel » (59 x 27 dp)
+#12 LAYOUT OVERLAP « 120 » over the touchable « Cerrar panel » (86 x 53 dp)
+#12 LAYOUT OVERLAP «  BPM » over the touchable « Cerrar panel » (50 x 31 dp)
+#12 LAYOUT OVERLAP « Entre 40 y 300 » over the touchable « Cerrar panel » (133 x 27 dp)
+#12 LAYOUT OVERLAP « 70 » over the touchable « Cerrar panel » (25 x 24 dp)
+#12 LAYOUT OVERLAP « 90 » over the touchable « Cerrar panel » (25 x 24 dp)
+#12 LAYOUT OVERLAP « 120 » over the touchable « Cerrar panel » (38 x 24 dp)
+#12 LAYOUT OVERLAP « 140 » over the touchable « Cerrar panel » (38 x 24 dp)
+#12 LAYOUT OVERLAP « 174 » over the touchable « Cerrar panel » (38 x 24 dp)
+#12 LAYOUT OVERLAP « ½ » over the touchable « Cerrar panel » (17 x 31 dp)
+#12 LAYOUT OVERLAP « ×2 » over the touchable « Cerrar panel » (26 x 31 dp)
+#12 LAYOUT OVERLAP « 1 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 2 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 3 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 4 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 5 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 6 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 7 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 8 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 9 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « 0 » over the touchable « Cerrar panel » (16 x 30 dp)
+#12 LAYOUT OVERLAP « OK » over the touchable « Cerrar panel » (37 x 30 dp)
+#12 LAYOUT OVERLAP « Marcar el ritmo » over the touchable « Cerrar panel » (147 x 31 dp)
+#12 LAYOUT OVERLAP « Toca aquí en cada tiempo: el tempo te sigue. » over the touchable « Cerrar panel » (284 x 48 dp)
+#12 > touche 111 818
+#12 DOIGT tempo_key_1 « 1 »
+#13 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 3ba01cb0d8 | project=p-d13778a4 tuto=disco/Facile active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 1 » over the touchable « Cerrar panel » (29 x 53 dp)
+#13 > touche 111 818
+#13 DOIGT tempo_key_1 « 1 »
+#14 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE b67f9618cd | project=p-d13778a4 tuto=disco/Facile active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 11 » over the touchable « Cerrar panel » (57 x 53 dp)
+#14 > touche 477 905
+#14 DOIGT tempo_key_6 « 6 »
+#15 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE c85bebcc06 | project=p-d13778a4 tuto=disco/Facile active=true step=tempo done=1 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « 116 » over the touchable « Cerrar panel » (86 x 53 dp)
+#15 > touche 477 1079
+#15 DOIGT tempo_key_ok « OK »
+#16 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8cf2240186 | project=p-d13778a4 tuto=disco/Facile active=true step=tempo done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 294 965
+#16 DOIGT tuto_next_folded « Conseguido »
+#17 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6ba1ccd92c | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 466 976
+#17 DOIGT tuto_next « Siguiente  »
+#18 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE eab1ecba12 | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 433 881
+#18 DOIGT tuto_show «  Muéstramelo »
+#19 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 114651324c | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Tonalidad del tema » over the touchable « Cerrar panel » (222 x 32 dp)
+#19 LAYOUT OVERLAP « Tonalidad del tema: ninguna » over the touchable « Cerrar panel » (250 x 27 dp)
+#19 LAYOUT OVERLAP « Escala » over the touchable « Cerrar panel » (58 x 27 dp)
+#19 LAYOUT OVERLAP « Mayor » over the touchable « Cerrar panel » (59 x 31 dp)
+#19 LAYOUT OVERLAP « Menor » over the touchable « Cerrar panel » (61 x 31 dp)
+#19 LAYOUT OVERLAP « Dórico » over the touchable « Cerrar panel » (62 x 31 dp)
+#19 LAYOUT OVERLAP « Penta menor » over the touchable « Cerrar panel » (119 x 31 dp)
+#19 LAYOUT OVERLAP « Penta mayor » over the touchable « Cerrar panel » (118 x 31 dp)
+#19 LAYOUT OVERLAP « Blues » over the touchable « Cerrar panel » (52 x 31 dp)
+#19 LAYOUT OVERLAP « Frigio » over the touchable « Cerrar panel » (52 x 31 dp)
+#19 LAYOUT OVERLAP « Menor armónica » over the touchable « Cerrar panel » (154 x 31 dp)
+#19 LAYOUT OVERLAP « Tónica » over the touchable « Cerrar panel » (59 x 27 dp)
+#19 LAYOUT OVERLAP « Do » over the touchable « Cerrar panel » (27 x 31 dp)
+#19 LAYOUT OVERLAP « Do♯ » over the touchable « Cerrar panel » (38 x 31 dp)
+#19 LAYOUT OVERLAP « Re » over the touchable « Cerrar panel » (24 x 31 dp)
+#19 LAYOUT OVERLAP « Mi♭ » over the touchable « Cerrar panel » (29 x 31 dp)
+#19 LAYOUT OVERLAP « Mi » over the touchable « Cerrar panel » (23 x 31 dp)
+#19 LAYOUT OVERLAP « Fa » over the touchable « Cerrar panel » (23 x 31 dp)
+#19 LAYOUT OVERLAP « Fa♯ » over the touchable « Cerrar panel » (34 x 31 dp)
+#19 LAYOUT OVERLAP « Sol » over the touchable « Cerrar panel » (29 x 31 dp)
+#19 LAYOUT OVERLAP « La♭ » over the touchable « Cerrar panel » (29 x 31 dp)
+#19 LAYOUT OVERLAP « La » over the touchable « Cerrar panel » (23 x 31 dp)
+#19 LAYOUT OVERLAP « Si♭ » over the touchable « Cerrar panel » (24 x 31 dp)
+#19 LAYOUT OVERLAP « Si » over the touchable « Cerrar panel » (17 x 31 dp)
+#19 LAYOUT OVERLAP « ¡Logrado! El color de la canción está elegido. » over the touchable « Cerrar panel » (303 x 61 dp)
+#19 LAYOUT OVERLAP « Volver al tutorial » over the touchable « Cerrar panel » (151 x 27 dp)
+#19 > attends 4
+#20 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 7a1cee9e9f | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Tonalidad del tema: La · Dórico » over the touchable « Cerrar panel » (275 x 27 dp)
+#20 LAYOUT OVERLAP « Dórico » over the touchable « Cerrar panel » (64 x 31 dp)
+#20 > attends 5
+#21 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 7a1cee9e9f | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 > retour
+#21 RETOUR
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a841086f8b | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CUT « ¡Listo! Ahora te toca a ti. » ellipsized (« … »)
+#22 > touche 294 965
+#22 DOIGT rien (texte « ¡Listo! Ahora te toca a ti. »)
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f81dc1b085 | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CUT « Sin esta escala, tu bajo y tu guitarra no sonarán funky. Toca otra vez “Siguiente” para saltarlo de todos modos. » ellipsized (« … »)
+#23 > touche 456 965
+#23 DOIGT tuto_demo_do «  Lo hago yo »
+#24 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 114651324c | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 412 434
+#24 DOIGT tuto_scale_Dorian « Dórico »
+#25 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 704fa8809c | project=p-d13778a4 tuto=disco/Facile active=true step=key done=2 chapters=- playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 497 901
+#25 DOIGT tuto_root_9 « La »
+#26 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE c0194c49a4 | project=p-d13778a4 tuto=disco/Facile active=true step=key done=3 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 294 1203
+#26 DOIGT tuto_key_continue « Volver al tutorial »
+#27 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 34d101f860 | project=p-d13778a4 tuto=disco/Facile active=true step=key done=3 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 439 832
+#27 DOIGT tuto_chapters « Capítulos »
+#28 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 0d72672e70 | project=p-d13778a4 tuto=disco/Facile active=true step=key done=3 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#28 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#28 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#28 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#28 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#28 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#28 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#28 > touche 294 286
+#28 DOIGT tuto_chapter_1 « 2 »
+#29 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 018907c2e4 | project=p-d13778a4 tuto=disco/Facile active=true step=ready done=3 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 466 976
+#29 DOIGT tuto_next « Siguiente  »
+#30 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c2a770ef40 | project=p-d13778a4 tuto=disco/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « 1 » 3.58:1 (needs 4.5:1, 12 sp)
+#30 > touche 70 349
+#30 DOIGT step_0 « Bombo de estudio, Paso 1 »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 99aac864f5 | project=p-d13778a4 tuto=disco/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « 2 » 3.58:1 (needs 4.5:1, 12 sp)
+#31 > touche 325 350
+#31 DOIGT step_4 « Bombo de estudio, Paso 5 »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 54b13eba91 | project=p-d13778a4 tuto=disco/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « 3 » 3.58:1 (needs 4.5:1, 12 sp)
+#32 > touche 70 428
+#32 DOIGT step_8 « Bombo de estudio, Paso 9 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ee4ea2a0e4 | project=p-d13778a4 tuto=disco/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « 4 » 3.58:1 (needs 4.5:1, 12 sp)
+#33 > touche 325 429
+#33 DOIGT step_12 « Bombo de estudio, Paso 13 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6ef0e92f20 | project=p-d13778a4 tuto=disco/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Bombo de estudio » 2.11:1 (needs 3.0:1, 14 sp)
+#34 > touche 294 965
+#34 DOIGT rien
+#35 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6ef0e92f20 | project=p-d13778a4 tuto=disco/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 154 881
+#35 DOIGT tuto_play_mine «  Escuchar tu resultado »
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 873a381401 | project=p-d13778a4 tuto=disco/Facile active=true step=kick_do done=5 chapters=1 playing=true
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 432 976
+#36 DOIGT tuto_next_big « Paso siguiente  »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c99884ff2f | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=true
+#37 SON Son : la musique du projet joue en boucle.
+#37 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#37 > touche 325 354
+#37 DOIGT step_4 « Caja, Paso 5 »
+#38 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4e2729fc7c | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=true
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 54 1158
+#38 DOIGT tab_simple_Morceau « Mi canción »
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0b49b2033d | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=true
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT CUT « Te toca: pad “Caja”, toca las casillas punteadas: 2 y 4, y dos golpecitos suaves. » ellipsized (« … »)
+#39 > touche 520 965
+#39 DOIGT tuto_folded_text « Te toca: pad “Caja”, toca las casillas p »
+#40 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 663a180118 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=true
+#40 SON Son : la musique du projet joue en boucle.
+#40 > retour
+#40 RETOUR
+#41 ROUTE launch | MODE simple | EMPREINTE c211565f41 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 482 1164
+#41 DOIGT scroll_hint « ↓ 6 más »
+#42 ROUTE launch | MODE simple | EMPREINTE 66c1504079 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 294 327
+#42 DOIGT rien
+#43 ROUTE launch | MODE simple | EMPREINTE 66c1504079 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#43 SON Son : rien ne joue.
+#43 > glisse 294 1150 294 100
+#43 DOIGT launch_padlive « Pad Live »
+#44 ROUTE launch | MODE simple | EMPREINTE 5462f1a037 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 294 740
+#44 DOIGT launch_tuto_resume « Retomar el tutorial »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a61bfece26 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « Caja » 4.09:1 (needs 4.5:1, 11 sp)
+#45 > touche 433 881
+#45 DOIGT tuto_show «  Muéstramelo »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE dbf5d70340 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « Todos los pads » 1.43:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT CONTRAST « Detener » 3.91:1 (needs 4.5:1, 14 sp)
+#46 > attends 5
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 20bead7a21 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#47 SON Son : le pad « Caja » sonne (3 coups).
+#47 LAYOUT CUT « Listo. Lo dejo como estaba… » ellipsized (« … »)
+#47 > attends 3
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5087258fbb | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 456 965
+#48 DOIGT tuto_demo_do «  Lo hago yo »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5087258fbb | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « 4 » 3.51:1 (needs 4.5:1, 12 sp)
+#49 > touche 325 503
+#49 DOIGT step_12 « Caja, Paso 13 »
+#50 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 684106bb07 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 261 503
+#50 DOIGT step_11 « Caja, Paso 12 »
+#51 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a2207f2aa8 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 517 503
+#51 DOIGT step_15 « Caja, Paso 16 »
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b9e9491635 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « Todos los pads » 1.39:1 (needs 4.5:1, 14 sp)
+#52 > touche 440 711
+#52 DOIGT tuto_text_more « Seguir leyendo »
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 108559d957 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « PASOS: CAJA » 1.21:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « Todos los pads » 1.37:1 (needs 4.5:1, 14 sp)
+#53 > appui-long 261 481
+#53 DOIGT step_11 « Caja, Paso 12 »
+#54 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 6e69230360 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 475 650
+#54 DOIGT roll_force_2 « Suave »
+#55 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 32be3cc84a | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#55 SON Son : rien ne joue.
+#55 > retour
+#55 RETOUR
+#56 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3b99bbb62f | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#56 SON Son : rien ne joue.
+#56 > appui-long 517 465
+#56 DOIGT step_15 « Caja, Paso 16 »
+#57 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 320ab0b94d | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=5 chapters=1 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 475 650
+#57 DOIGT roll_force_2 « Suave »
+#58 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c9a4d90541 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=6 chapters=1 playing=false
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « Todos los pads » 1.41:1 (needs 4.5:1, 14 sp)
+#58 > touche 534 572
+#58 DOIGT rien
+#59 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c9a4d90541 | project=p-d13778a4 tuto=disco/Facile active=true step=snare_do done=6 chapters=1 playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 435 976
+#59 DOIGT tuto_next_big « Paso siguiente  »
+#60 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b9086efcbe | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=6 chapters=1 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 294 783
+#60 DOIGT tuto_do «   Llévame »
+#61 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0da54fccfe | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=6 chapters=1 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT CUT « Te toca: en el pad “Hi-hat abierto”, toca las 4 casillas punteadas, entre los bombos: el famoso “tsss”. » ellipsized (« … »)
+#61 > touche 197 424
+#61 DOIGT step_2 « Hi-hat abierto, Paso 3 »
+#62 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0eeeb4099d | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=6 chapters=1 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 453 424
+#62 DOIGT step_6 « Hi-hat abierto, Paso 7 »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c5063cec15 | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=6 chapters=1 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 197 503
+#63 DOIGT step_10 « Hi-hat abierto, Paso 11 »
+#64 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 73b0fc3453 | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=6 chapters=1 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 453 503
+#64 DOIGT step_14 « Hi-hat abierto, Paso 15 »
+#65 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 49d1f4881e | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 439 853
+#65 DOIGT tuto_chapters « Capítulos »
+#66 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 9bd981252c | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#66 > touche 294 1218
+#66 DOIGT tuto_quit « Salir del tutorial (podrás retomarlo) »
+#67 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a64b033a43 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « Todos los pads » 1.33:1 (needs 4.5:1, 14 sp)
+#67 > touche 534 1158
+#67 DOIGT tab_simple_Envoyer « Compartir »
+#68 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 2af34a80d8 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 294 658
+#68 DOIGT share_go «   Compartir »
+#69 ROUTE dialogue:share_progress | MODE simple | EMPREINTE d78f5d4808 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#69 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#69 > attends 5
+#70 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c46ddb1b7d | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#70 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#70 > attends 5
+#70 PARTAGE Mi-canción-bucle-20261221-214545.m4a
+#71 ROUTE dialogue:« Compartir mi canción · Mi-canc » | MODE simple | EMPREINTE 5c8ccd7959 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 134 257
+#71 DOIGT rien
+#72 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE a37fae3094 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#72 SON Son : rien ne joue.
+#72 LAYOUT CUT « Mi-canción-bucle-20261221-214545.m4a, también hay una copia en Música › BenStudio. » a word split over two lines
+#72 LAYOUT CONTRAST « Archivo M4A: ligero, se reproduce en cualquier dispositivo. » 3.56:1 (needs 4.5:1, 13 sp)
+#72 > touche 322 859
+#72 DOIGT share_bilan_files « Ver mis archivos »
+#73 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 1e64b688e8 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#73 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#73 LAYOUT CONTRAST « 21 dic 2026, 21:45 · 3,0 MB » 2.41:1 (needs 4.5:1, 13 sp)
+#73 > touche 464 719
+#73 DOIGT my_export_send « Compartir »
+#73 PARTAGE 1
+#74 ROUTE dialogue:« Compartir el archivo · Mi-canc » | MODE simple | EMPREINTE e3724b4d94 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#74 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#74 > touche 294 549
+#74 DOIGT vue « WhatsApp »
+#75 ROUTE dialogue:my_exports | MODE simple | EMPREINTE f2650ccc28 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#75 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#75 > touche 489 856
+#75 DOIGT my_exports_close « Cerrar »
+#76 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE bce5f952af | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#76 SON Son : rien ne joue.
+#76 LAYOUT CUT « Guardado en Música › BenStudio:
+⁨Mi-canción-bucle-20261221-214545.m4a⁩ » a word split over two lines
+#76 > touche 134 257
+#76 DOIGT share_more_below « Más abajo »
+#77 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 961358cb1b | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 441 971
+#77 DOIGT tuto_restart_quit « Empezar de nuevo el tutorial »
+#78 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bfd4b213bd | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « Todos los pads » 1.44:1 (needs 4.5:1, 14 sp)
+#78 > touche 439 594
+#78 DOIGT tuto_chapters « Capítulos »
+#79 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 9bd981252c | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 294 1218
+#79 DOIGT tuto_quit « Salir del tutorial (podrás retomarlo) »
+#80 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a64b033a43 | project=p-d13778a4 tuto=disco/Facile active=false step=ohat_do done=7 chapters=1 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 441 971
+#80 DOIGT tuto_restart_quit « Empezar de nuevo el tutorial »
+#81 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bfd4b213bd | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 439 594
+#81 DOIGT tuto_chapters « Capítulos »
+#82 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 9bd981252c | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 294 1117
+#82 DOIGT tuto_restart «  Empezar de nuevo el tutorial (nueva can »
+#83 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bfd4b213bd | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 294 1158
+#83 DOIGT tab_simple_Clavier « Teclado »
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2017aee084 | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#84 SON Son : rien ne joue.
+#84 > touche 160 42
+#84 DOIGT top_projects « Mi proyecto 1 »
+#85 ROUTE dialogue:projects | MODE simple | EMPREINTE 9cca608423 | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT CUT « se guardan 30 días » lines dropped (more lines than room)
+#85 > touche 131 888
+#85 DOIGT project_trash « ▸ Papelera (1) »
+#86 ROUTE dialogue:projects | MODE simple | EMPREINTE 1279dab33a | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 294 698
+#86 DOIGT project_p-d13778a4 « Mi proyecto 1 »
+#87 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 22f94262b1 | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#87 SON Son : rien ne joue.
+#87 LAYOUT CONTRAST « Hi-hat abierto » 4.06:1 (needs 4.5:1, 11 sp)
+#87 > retour
+#87 RETOUR
+#88 ROUTE launch | MODE simple | EMPREINTE b409da6fdf | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#88 SON Son : rien ne joue.
+#88 > glisse 294 1100 294 300
+#88 DOIGT launch_padlive « Pad Live »
+#89 ROUTE launch | MODE simple | EMPREINTE 8209e38189 | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#89 SON Son : rien ne joue.
+#89 LAYOUT CONTRAST « Abrir otra canción, copiarla o renombrarla. » 4.01:1 (needs 4.5:1, 14 sp)
+#89 > touche 294 262
+#89 DOIGT launch_remix « Remix »
+#90 ROUTE dialogue:remix_home | MODE simple | EMPREINTE a56938cc7d | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 294 503
+#90 DOIGT remix_pick « Elegir una canción »
+#91 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 88e7342b2c | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 78 36
+#91 DOIGT rien
+#92 ROUTE dialogue:remix_home | MODE simple | EMPREINTE a56938cc7d | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 78 36
+#92 DOIGT remix_home_back «  Atrás »
+#93 ROUTE launch | MODE simple | EMPREINTE b409da6fdf | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#93 SON Son : rien ne joue.
+#93 > glisse 294 1100 294 300
+#93 DOIGT launch_padlive « Pad Live »
+#94 ROUTE launch | MODE simple | EMPREINTE 8209e38189 | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 294 651
+#94 DOIGT launch_challenges « Retos: escucha un ritmo, repítelo en los »
+#95 ROUTE padlive | MODE simple | EMPREINTE c9da4cf8fa | project=p-aef0cf8d no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT CUT « Pack… » ellipsized (« … »)
+#95 LAYOUT OVERLAP « ? » over « Preparando los pads listos para tocar… » (9 x 9 dp)
+#95 LAYOUT OVERLAP « 124 » over « Los pads del reto están llegando… » (34 x 27 dp)
+#95 LAYOUT OVERLAP « REC » over the touchable « Reproducir esta parte Reproducir esta pa » (33 x 20 dp)
+#95 LAYOUT OVERLAP « A » over the touchable « Cambiar de parte » (15 x 23 dp)
+#95 LAYOUT OVERLAP « B » over the touchable « Cambiar de parte » (13 x 23 dp)
+#95 LAYOUT OVERLAP « C » over the touchable « Cambiar de parte » (4 x 23 dp)
+#95 LAYOUT OVERLAP « + » over the touchable « Cuenta atrás: 1 compás » (18 x 15 dp)
+#95 LAYOUT OVERLAP « Preparando los pads listos para tocar… » over the touchable « Plegar » (160 x 21 dp)
+#95 LAYOUT OVERLAP « Preparando los pads listos para tocar… » over the touchable « ¿Qué es “Paso”? » (30 x 15 dp)
+#95 LAYOUT OVERLAP « Reto » over the touchable « Bombo, Paso 1 Poner o quitar vacío » (37 x 26 dp)
+#95 LAYOUT OVERLAP « ? » over the touchable « Bombo, Paso 7 Poner o quitar vacío » (9 x 19 dp)
+#95 LAYOUT OVERLAP « Los pads del reto están llegando… » over the touchable « Deshacer » (37 x 27 dp)
+#95 LAYOUT OVERLAP « Los pads del reto están llegando… » over the touchable « Rehacer » (57 x 27 dp)
+#95 LAYOUT OVERLAP « Los pads del reto están llegando… » over the touchable « Reproducir la canción Reproducir la canc » (78 x 27 dp)
+#95 LAYOUT OVERLAP « Los pads del reto están llegando… » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (64 x 27 dp)
+#95 LAYOUT OVERLAP « Los pads del reto están llegando… » over the touchable « Más opciones » (56 x 27 dp)
+#95 LAYOUT OVERLAP « Los pads del reto están llegando… » over the touchable « Guía · Pon un ritmo Abrir la Guía plegad » (10 x 27 dp)
+#95 LAYOUT CONTRAST « Tempo » 2.60:1 (needs 4.5:1, 11 sp)
+#95 > attends 5
+#96 ROUTE padlive | MODE simple | EMPREINTE 55371dd132 | project=p-aef0cf8d no tuto
+#96 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#96 LAYOUT CUT « Fiesta » ellipsized (« … »)
+#96 LAYOUT OVERLAP « Caja » over « bucle » (26 x 15 dp)
+#96 LAYOUT OVERLAP « Hi-hat » over « Clap » (22 x 15 dp)
+#96 LAYOUT OVERLAP « Hi-hat abierto » over « Bucle Acid 303 » (40 x 25 dp)
+#96 LAYOUT OVERLAP « ? » over « Escucha el ritmo y luego repítelo en los pads. » (9 x 5 dp)
+#96 LAYOUT OVERLAP « 1 » over « Escucha el ritmo y luego repítelo en los pads. » (7 x 3 dp)
+#96 LAYOUT OVERLAP « 1 » over « Toca: A2 · Clap » (7 x 7 dp)
+#96 LAYOUT OVERLAP « 2 » over « Escucha el ritmo y luego repítelo en los pads. » (9 x 2 dp)
+#96 LAYOUT OVERLAP « Tempo » over « 4 » (13 x 13 dp)
+#96 LAYOUT OVERLAP « Más » over « 5 » (11 x 11 dp)
+#96 LAYOUT OVERLAP « Caja » over the touchable « Bucle Acid 303, bucle, listo, pad A3 » (36 x 21 dp)
+#96 LAYOUT OVERLAP « Hi-hat » over the touchable « Clap, golpe, listo, pad A2 » (51 x 19 dp)
+#96 LAYOUT OVERLAP « Hi-hat abierto » over the touchable « Bucle Acid 303, bucle, listo, pad A3 » (47 x 29 dp)
+#96 LAYOUT OVERLAP « Hi-hat abierto » over the touchable « Bucle de bajo, bucle, listo, pad A4 » (4 x 29 dp)
+#96 LAYOUT OVERLAP « Hi-hat abierto » over the touchable « Sirena, golpe, listo, pad A7 » (47 x 3 dp)
+#96 LAYOUT OVERLAP « Hi-hat abierto » over the touchable « Grito “Go go go!”, golpe, listo, pad A8 » (4 x 3 dp)
+#96 LAYOUT OVERLAP « Hi-hat abierto » over the touchable « Ajustes del pad, pad A8 Ajustes del pad » (4 x 3 dp)
+#96 LAYOUT OVERLAP « 124 » over the touchable « Reto 4 · El contratiempo · estrellas: 0  » (34 x 3 dp)
+#96 LAYOUT OVERLAP « Tempo » over the touchable « Reto 4 · El contratiempo · estrellas: 0  » (45 x 15 dp)
+#96 LAYOUT OVERLAP « Más » over the touchable « Reto 5 · El redoble · estrellas: 0 de 3 » (28 x 17 dp)
+#96 LAYOUT OVERLAP « “Go!” » over the touchable « Cuenta atrás: 1 compás » (49 x 21 dp)
+#96 LAYOUT OVERLAP « Reto 1 · Bum bum » over the touchable « Plegar » (152 x 8 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Plegar » (160 x 17 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « ¿Qué es “Paso”? » (30 x 11 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 1 Poner o quitar vacío » (38 x 27 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 2 Poner o quitar vacío » (38 x 27 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 3 Poner o quitar vacío » (39 x 27 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 4 Poner o quitar vacío » (39 x 27 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 5 Poner o quitar vacío » (39 x 27 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 6 Poner o quitar vacío » (39 x 27 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 7 Poner o quitar vacío » (39 x 27 dp)
+#96 LAYOUT OVERLAP « Escucha el ritmo y luego repítelo en los pads. » over the touchable « Bombo, Paso 8 Poner o quitar vacío » (16 x 27 dp)
+#96 LAYOUT OVERLAP « Toca: A2 · Clap » over the touchable « Bombo, Paso 1 Poner o quitar vacío » (38 x 7 dp)
+#96 LAYOUT OVERLAP « Toca: A2 · Clap » over the touchable « Bombo, Paso 2 Poner o quitar vacío » (38 x 7 dp)
+#96 LAYOUT OVERLAP « Toca: A2 · Clap » over the touchable « Bombo, Paso 3 Poner o quitar vacío » (39 x 7 dp)
+#96 LAYOUT OVERLAP « Toca: A2 · Clap » over the touchable « Bombo, Paso 4 Poner o quitar vacío » (6 x 7 dp)
+#96 LAYOUT OVERLAP « Toca: A2 · Clap » over the touchable « Deshacer » (37 x 19 dp)
+#96 LAYOUT OVERLAP « Toca: A2 · Clap » over the touchable « Rehacer » (57 x 19 dp)
+#96 LAYOUT OVERLAP « Toca: A2 · Clap » over the touchable « Reproducir la canción Reproducir la canc » (41 x 20 dp)
+#96 LAYOUT OVERLAP « 1 » over the touchable « Deshacer » (8 x 13 dp)
+#96 LAYOUT OVERLAP « 2 » over the touchable « Rehacer » (12 x 13 dp)
+#96 LAYOUT OVERLAP « 3 » over the touchable « Reproducir la canción Reproducir la canc » (12 x 13 dp)
+#96 LAYOUT OVERLAP « 4 » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (13 x 13 dp)
+#96 LAYOUT OVERLAP « 5 » over the touchable « Más opciones » (11 x 13 dp)
+#96 LAYOUT OVERLAP « 6 » over the touchable « Guía · Pon un ritmo Abrir la Guía plegad » (12 x 13 dp)
+#96 LAYOUT CONTRAST « 124 » 1.28:1 (needs 3.0:1, 16 sp)
+#96 > glisse 294 1000 294 500
+#96 DOIGT rien (texte « Escucha el ritmo y luego repítelo en los »)
+#97 ROUTE padlive | MODE simple | EMPREINTE 258f82b9c2 | project=p-aef0cf8d no tuto
+#97 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#97 LAYOUT OVERLAP « ♩ 120 » over the touchable « Plegar » (38 x 21 dp)
+#97 LAYOUT OVERLAP « Escuchar » over the touchable « Rehacer » (41 x 26 dp)
+#97 LAYOUT OVERLAP « Escuchar » over the touchable « Reproducir la canción Reproducir la canc » (43 x 27 dp)
+#97 LAYOUT OVERLAP « ¡Me toca! » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (7 x 26 dp)
+#97 LAYOUT OVERLAP « ¡Me toca! » over the touchable « Más opciones » (56 x 26 dp)
+#97 LAYOUT OVERLAP « ¡Me toca! » over the touchable « Guía · Pon un ritmo Abrir la Guía plegad » (20 x 26 dp)
+#97 LAYOUT CONTRAST « 2 » 1.28:1 (needs 4.5:1, 12 sp)
+#97 LAYOUT CONTRAST « Más » 1.28:1 (needs 4.5:1, 11 sp)
+#97 > touche 162 1043
+#97 DOIGT padlive_challenge_listen « Escuchar »
+#98 ROUTE padlive | MODE simple | EMPREINTE a899b38550 | project=p-aef0cf8d no tuto
+#98 SON Son : l'exemple du tuto joue (encore 2 s) ; défi « Boum boum » (exemple en cours) : pulsation ~120 BPM.
+#98 LAYOUT OVERLAP « 124 » over « ¡Me toca! » (34 x 26 dp)
+#98 LAYOUT OVERLAP « 5 » over the touchable « Cuenta atrás: 1 compás » (11 x 9 dp)
+#98 LAYOUT OVERLAP « ¡Me toca! » over the touchable « Reproducir la canción Reproducir la canc » (31 x 27 dp)
+#98 LAYOUT OVERLAP « ¡Me toca! » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (53 x 26 dp)
+#98 LAYOUT CONTRAST « 1 » 1.28:1 (needs 4.5:1, 12 sp)
+#98 > touche 426 1043
+#98 DOIGT padlive_challenge_go « ¡Me toca! »
+#99 ROUTE padlive | MODE simple | EMPREINTE 8a452561d1 | project=p-aef0cf8d no tuto
+#99 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#99 LAYOUT CUT « Volver a escuchar » ellipsized (« … »)
+#99 LAYOUT OVERLAP « 124 » over « He terminado » (12 x 26 dp)
+#99 LAYOUT OVERLAP « Hi-hat » over the touchable « Clap, golpe, listo, pad A2, tócalo ahora » (51 x 19 dp)
+#99 LAYOUT OVERLAP « Volver a escuchar » over the touchable « Rehacer » (57 x 26 dp)
+#99 LAYOUT OVERLAP « Volver a escuchar » over the touchable « Reproducir la canción Reproducir la canc » (59 x 27 dp)
+#99 LAYOUT OVERLAP « He terminado » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (27 x 26 dp)
+#99 LAYOUT OVERLAP « He terminado » over the touchable « Más opciones » (56 x 26 dp)
+#99 LAYOUT OVERLAP « He terminado » over the touchable « Guía · Pon un ritmo Abrir la Guía plegad » (39 x 26 dp)
+#99 > tape 205 340 4 500
+#99 DOIGT padlive_pad_1 « Clap, golpe, listo, pad A2, tócalo ahora »
+#100 ROUTE padlive | MODE simple | EMPREINTE e50f1d7c2e | project=p-aef0cf8d no tuto
+#100 SON Son : défi « Boum boum » : pulsation ~120 BPM ; le pad live 2 (« Clap ») a joué 4 fois.
+#100 LAYOUT CUT « Siguiente reto » ellipsized (« … »)
+#100 LAYOUT OVERLAP « 124 » over « Siguiente reto » (12 x 26 dp)
+#100 LAYOUT OVERLAP « Otra vez » over the touchable « Rehacer » (37 x 26 dp)
+#100 LAYOUT OVERLAP « Otra vez » over the touchable « Reproducir la canción Reproducir la canc » (39 x 27 dp)
+#100 LAYOUT OVERLAP « Siguiente reto » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (27 x 26 dp)
+#100 LAYOUT OVERLAP « Siguiente reto » over the touchable « Más opciones » (56 x 26 dp)
+#100 LAYOUT OVERLAP « Siguiente reto » over the touchable « Guía · Pon un ritmo Abrir la Guía plegad » (31 x 26 dp)
+#100 > touche 516 216
+#100 DOIGT padlive_challenge_open « Reto: repite este ritmo »
+#101 ROUTE padlive | MODE simple | EMPREINTE 16e9f5f7a3 | project=p-aef0cf8d no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT CUT « grave ↔ agudo » ellipsized (« … »)
+#101 LAYOUT OVERLAP « Hi-hat » over « Clap » (22 x 21 dp)
+#101 LAYOUT OVERLAP « Hi-hat abierto » over « Bucle Acid 303 » (40 x 31 dp)
+#101 LAYOUT OVERLAP « ? » over « 124 Tempo » (9 x 7 dp)
+#101 LAYOUT OVERLAP « 124 » over « a la salida » (18 x 14 dp)
+#101 LAYOUT OVERLAP « Tempo » over « a la salida » (23 x 7 dp)
+#101 LAYOUT OVERLAP « Más » over « 1/16 » (28 x 11 dp)
+#101 LAYOUT OVERLAP « Hi-hat » over the touchable « Clap, golpe, listo, pad A2 » (51 x 21 dp)
+#101 LAYOUT OVERLAP « Hi-hat abierto » over the touchable « Bucle Acid 303, bucle, listo, pad A3 » (47 x 35 dp)
+#101 LAYOUT OVERLAP « Hi-hat abierto » over the touchable « Bucle de bajo, bucle, listo, pad A4 » (4 x 35 dp)
+#101 LAYOUT OVERLAP « 124 » over the touchable « Eco · a la salida » (34 x 31 dp)
+#101 LAYOUT OVERLAP « Tempo » over the touchable « Eco · a la salida » (46 x 15 dp)
+#101 LAYOUT OVERLAP « Más » over the touchable « Redoble · 1/16 » (28 x 17 dp)
+#101 LAYOUT OVERLAP « “Go!” » over the touchable « Cuenta atrás: 1 compás » (49 x 27 dp)
+#101 LAYOUT OVERLAP « 124 Tempo » over the touchable « Plegar » (51 x 19 dp)
+#101 LAYOUT OVERLAP « 124 Tempo » over the touchable « ¿Qué es “Paso”? » (30 x 13 dp)
+#101 LAYOUT OVERLAP « EFECTOS LIVE » over the touchable « Bombo, Paso 1 Poner o quitar vacío » (38 x 14 dp)
+#101 LAYOUT OVERLAP « EFECTOS LIVE » over the touchable « Bombo, Paso 2 Poner o quitar vacío » (38 x 14 dp)
+#101 LAYOUT OVERLAP « EFECTOS LIVE » over the touchable « Bombo, Paso 3 Poner o quitar vacío » (19 x 14 dp)
+#101 LAYOUT OVERLAP « ? » over the touchable « Bombo, Paso 3 Poner o quitar vacío » (8 x 11 dp)
+#101 LAYOUT OVERLAP « Pulsa y mantén » over the touchable « Bombo, Paso 6 Poner o quitar vacío » (25 x 14 dp)
+#101 LAYOUT OVERLAP « Pulsa y mantén » over the touchable « Bombo, Paso 7 Poner o quitar vacío » (39 x 14 dp)
+#101 LAYOUT OVERLAP « Pulsa y mantén » over the touchable « Bombo, Paso 8 Poner o quitar vacío » (39 x 14 dp)
+#101 LAYOUT OVERLAP « Filtro » over the touchable « Bombo, Paso 1 Poner o quitar vacío » (38 x 9 dp)
+#101 LAYOUT OVERLAP « Filtro » over the touchable « Deshacer » (39 x 17 dp)
+#101 LAYOUT OVERLAP « Filtro » over the touchable « Rehacer » (7 x 17 dp)
+#101 LAYOUT OVERLAP « grave ↔ agudo » over the touchable « Deshacer » (39 x 16 dp)
+#101 LAYOUT OVERLAP « grave ↔ agudo » over the touchable « Rehacer » (57 x 16 dp)
+#101 LAYOUT OVERLAP « Eco » over the touchable « Bombo, Paso 3 Poner o quitar vacío » (3 x 10 dp)
+#101 LAYOUT OVERLAP « Eco » over the touchable « Bombo, Paso 4 Poner o quitar vacío » (26 x 10 dp)
+#101 LAYOUT OVERLAP « Eco » over the touchable « Reproducir la canción Reproducir la canc » (33 x 17 dp)
+#101 LAYOUT OVERLAP « a la salida » over the touchable « Reproducir la canción Reproducir la canc » (50 x 21 dp)
+#101 LAYOUT OVERLAP « a la salida » over the touchable « Tempo: 124 golpes por minuto Cambiar el  » (32 x 21 dp)
+#101 LAYOUT OVERLAP « Redoble » over the touchable « Bombo, Paso 6 Poner o quitar vacío » (6 x 10 dp)
+#101 LAYOUT OVERLAP « Redoble » over the touchable « Bombo, Paso 7 Poner o quitar vacío » (39 x 10 dp)
+#101 LAYOUT OVERLAP « Redoble » over the touchable « Bombo, Paso 8 Poner o quitar vacío » (22 x 10 dp)
+#101 LAYOUT OVERLAP « Redoble » over the touchable « Más opciones » (45 x 17 dp)
+#101 LAYOUT OVERLAP « Redoble » over the touchable « Guía · Pon un ritmo Abrir la Guía plegad » (29 x 17 dp)
+#101 LAYOUT OVERLAP « 1/16 » over the touchable « Más opciones » (32 x 21 dp)
+#101 > touche 235 1148
+#101 DOIGT padlive_played « Grabar lo que toco »
+#102 ROUTE padlive | MODE simple | EMPREINTE 54f06e75d9 | project=p-aef0cf8d no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 77 340
+#102 DOIGT padlive_pad_0 « Bucle de kick, bucle, listo, pad A1 »
+#103 ROUTE padlive | MODE simple | EMPREINTE 8aba6521e1 | project=p-aef0cf8d no tuto
+#103 SON Son : le pad live 1 joue en boucle.
+#103 LAYOUT CUT « 1 compás · toca para terminar » ellipsized (« … »)
+#103 > attends 4
+#104 ROUTE padlive | MODE simple | EMPREINTE 3d6f1cde4f | project=p-aef0cf8d no tuto
+#104 SON Son : le pad live 1 joue en boucle.
+#104 LAYOUT CUT « 4 compases · toca para terminar » ellipsized (« … »)
+#104 > touche 205 340
+#104 DOIGT padlive_pad_1 « Clap, golpe, listo, pad A2 »
+#105 ROUTE padlive | MODE simple | EMPREINTE 3d4e82cc32 | project=p-aef0cf8d no tuto
+#105 SON Son : le pad live 2 (« Clap ») a joué une fois ; le pad live 1 joue en boucle.
+#105 > touche 235 1148
+#105 DOIGT padlive_played « 5 compases · toca para terminar »
+#106 ROUTE padlive | MODE simple | EMPREINTE 670da374c4 | project=p-aef0cf8d no tuto
+#106 SON Son : le pad live 1 joue en boucle.
+#106 > attends 3
+#107 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE 0888e373b6 | project=p-aef0cf8d no tuto
+#107 SON Son : le pad live 1 joue en boucle.
+#107 LAYOUT OVERLAP « Tu toma: 5 compases » over the touchable « Cerrar panel » (253 x 32 dp)
+#107 LAYOUT OVERLAP « ¿Dónde la pongo? Suena en bucle al tempo de la canción. » over the touchable « Cerrar panel » (323 x 55 dp)
+#107 LAYOUT OVERLAP « En el pad vacío B1 » over the touchable « Cerrar panel » (161 x 27 dp)
+#107 LAYOUT OVERLAP « En un bloque del Live » over the touchable « Cerrar panel » (192 x 27 dp)
+#107 LAYOUT OVERLAP « Descartar la toma » over the touchable « Cerrar panel » (160 x 27 dp)
+#107 > touche 51 45
+#107 COUVERT « Tu toma: 5 compases » couvre « Cerrar panel »
+#107 REFUS doigt couvert : « Tu toma: 5 compases » couvre « Cerrar panel »
+BENCH-FLAG where=gesture:touche n=107 target="#6794 « Cerrar panel »" found=oui covered_by="Tu toma: 5 compases" bounds=0,0,588,1278 why=doigt-couvert at=51,45
+#108 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE 0f38800241 | project=p-aef0cf8d no tuto
+#108 SON Son : le pad live 1 joue en boucle.
+#108 > touche 294 1032
+#108 DOIGT padlive_take_pad « En el pad vacío B1 »
+#109 ROUTE padlive | MODE simple | EMPREINTE 46649de2bb | project=p-aef0cf8d no tuto
+#109 SON Son : le pad live 1 joue en boucle.
+#109 LAYOUT OVERLAP « ? » over « Tu toma está en el pad B1. » (9 x 18 dp)
+#109 LAYOUT OVERLAP « Tu toma está en el pad B1. » over the touchable « Plegar » (160 x 27 dp)
+#109 LAYOUT OVERLAP « Tu toma está en el pad B1. » over the touchable « ¿Qué es “Paso”? » (30 x 23 dp)
+#109 > touche 108 216
+#109 DOIGT padlive_page_B « Página B »
+#110 ROUTE padlive | MODE simple | EMPREINTE 9931d7d9cc | project=p-aef0cf8d no tuto
+#110 SON Son : le pad live 1 joue en boucle.
+#110 LAYOUT OVERLAP « + » over the touchable « Cuenta atrás: 1 compás » (18 x 22 dp)
+#110 > touche 66 1157
+#110 DOIGT padlive_stop_all « Detener todo »
+#111 ROUTE padlive | MODE simple | EMPREINTE 7a33591757 | project=p-aef0cf8d no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 51 45
+#111 DOIGT padlive_back
+#112 ROUTE launch | MODE simple | EMPREINTE e1050eb2f0 | project=p-aef0cf8d no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 294 564
+#112 DOIGT launch_new « Nueva canción »
+#113 ROUTE dialogue:new_project | MODE simple | EMPREINTE e77a6b4f9b | project=p-aef0cf8d no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 294 656
+#113 DOIGT starter_wizard « Hazme un tema »
+#114 ROUTE dialogue:wizard | MODE simple | EMPREINTE c805d6e3b9 | project=p-aef0cf8d no tuto
+#114 SON Son : rien ne joue.
+#114 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#114 > touche 294 507
+#114 DOIGT wizard_family_calm « Tranquilo (Chill, Lo-fi) »
+#115 ROUTE dialogue:wizard | MODE simple | EMPREINTE e71707f73f | project=p-aef0cf8d no tuto
+#115 SON Son : rien ne joue.
+#115 LAYOUT CUT « El hip-hop suavecito de los vídeos de “Lofi Girl”, perfecto para estudiar: acordes de jazz en piano eléctrico, una batería aterciopelada y el crujido de un viejo vinilo. » ellipsized (« … »)
+#115 LAYOUT CUT « Como referencia: Nujabes – Aruarian Dance (2004) » ellipsized (« … »)
+#115 LAYOUT CUT « El house suave y cálido: piano eléctrico aterciopelado, bajo redondo, ambiente de atardecer. » ellipsized (« … »)
+#115 LAYOUT CUT « Como referencia: Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#115 LAYOUT CUT « El house sudafricano más lento: un bajo que rebota como un tambor de madera (el “log drum”) y un piano jazzy. » ellipsized (« … »)
+#115 LAYOUT CUT « El sonido de los 80 vuelto a poner de moda (Stranger Things, Blinding Lights): una caja enorme que resuena, un bajo que pulsa sin parar y notas de sinte en bucle. » ellipsized (« … »)
+#115 > touche 320 868
+#115 DOIGT wizard_style_deep_house « Deep house »
+#116 ROUTE dialogue:wizard | MODE simple | EMPREINTE 39f30857c5 | project=p-aef0cf8d no tuto
+#116 SON Son : rien ne joue.
+#116 > touche 57 820
+#116 DOIGT wizard_style_listen_deep_house
+#117 ROUTE dialogue:wizard | MODE simple | EMPREINTE 587b46a908 | project=p-aef0cf8d no tuto
+#117 SON Son : rien ne joue.
+#117 LAYOUT LABEL « wizard_style_listen_deep_house » touchable without text nor description
+#117 > touche 322 1082
+#117 DOIGT wizard_style_choose_deep_house « Elegir este estilo y seguir »
+#118 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6b330eb2ea | project=p-aef0cf8d no tuto
+#118 SON Son : l'assistant fait écouter un extrait du style « Deep house ».
+#118 LAYOUT CONTRAST « Completo » 4.24:1 (needs 4.5:1, 16 sp)
+#118 > touche 165 471
+#118 DOIGT wizard_length_short « Corto »
+#119 ROUTE dialogue:wizard | MODE simple | EMPREINTE 39a2cb9e7a | project=p-aef0cf8d no tuto
+#119 SON Son : l'assistant fait écouter un extrait du style « Deep house ».
+#119 LAYOUT CONTRAST « Corto » 4.24:1 (needs 4.5:1, 16 sp)
+#119 > touche 436 1224
+#119 DOIGT wizard_next « Siguiente »
+#120 ROUTE dialogue:wizard | MODE simple | EMPREINTE 4441d6de65 | project=p-aef0cf8d no tuto
+#120 SON Son : rien ne joue.
+#120 > touche 294 257
+#120 DOIGT wizard_create_now « Crearla ya con las opciones recomendadas »
+#121 ROUTE dialogue:wizard | MODE simple | EMPREINTE dc9990f2a1 | project=p-aef0cf8d no tuto
+#121 SON Son : rien ne joue.
+#121 > attends 5
+#122 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 71b4de1fc1 | project=p-3627aef6 no tuto
+#122 SON Son : rien ne joue.
+#122 LAYOUT CONTRAST « PARA EMPEZAR » 4.37:1 (needs 4.5:1, 12 sp)
+#122 > touche 294 909
+#122 DOIGT guide_option_drop « Escuchar »
+#123 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fe63e84897 | project=p-3627aef6 no tuto
+#123 SON Son : le morceau joue (partie « A »).
+#123 > attends 4
+#124 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 212ce4f30f | project=p-3627aef6 no tuto
+#124 SON Son : le morceau joue (partie « A »).
+#124 > touche 405 927
+#124 DOIGT guide_alone « Escuchar “Kick” solo, en bucle »
+#125 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 161fdf9c5e | project=p-3627aef6 no tuto
+#125 SON Son : la musique du projet joue en boucle.
+#125 > touche 294 994
+#125 DOIGT guide_more_below « ↓ Más abajo »
+#126 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9cc18ec152 | project=p-3627aef6 no tuto
+#126 SON Son : la musique du projet joue en boucle.
+#126 > touche 294 994
+#126 DOIGT guide_more_below « ↓ Más abajo »
+#127 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5502c115c8 | project=p-3627aef6 no tuto
+#127 SON Son : la musique du projet joue en boucle.
+#127 > glisse 294 880 294 620
+#127 DOIGT rien (texte « Te toca: ¿te gusta? Toca “Guardar este s »)
+#128 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8fc8f32e05 | project=p-3627aef6 no tuto
+#128 SON Son : la musique du projet joue en boucle.
+#128 > touche 294 860
+#128 DOIGT guide_option_keep « Guardar este sonido »
+#129 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ef368f52cc | project=p-3627aef6 no tuto
+#129 SON Son : la musique du projet joue en boucle.
+#129 LAYOUT OVERLAP « Deep house » over « Hecho: Guardar este sonido. » (115 x 25 dp)
+#129 LAYOUT OVERLAP « Simple » over « Hecho: Guardar este sonido. » (22 x 26 dp)
+#129 LAYOUT OVERLAP « esta parte » over « Cancelar » (33 x 7 dp)
+#129 LAYOUT OVERLAP « Deep house » over the touchable « Cerrar » (117 x 25 dp)
+#129 LAYOUT OVERLAP « Simple » over the touchable « Cerrar » (52 x 26 dp)
+#129 LAYOUT OVERLAP « esta parte » over the touchable « Cerrar » (50 x 14 dp)
+#129 LAYOUT OVERLAP « Intro » over the touchable « Cerrar » (42 x 3 dp)
+#129 LAYOUT OVERLAP « Hecho: Guardar este sonido. » over the touchable « Modo Simple. Toca para cambiar de modo.  » (32 x 48 dp)
+#129 LAYOUT OVERLAP « Cancelar » over the touchable « Reproducir esta parte Reproducir esta pa » (35 x 27 dp)
+#129 LAYOUT CONTRAST « esta parte » 4.16:1 (needs 4.5:1, 9 sp)
+#129 LAYOUT CONTRAST « Cancelar » 3.63:1 (needs 4.5:1, 14 sp)
+#129 LAYOUT LABEL « done_bar » touchable without text nor description
+#129 > touche 304 1061
+#129 DOIGT thumb_play « Detener »
+#130 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2a477b2efc | project=p-3627aef6 no tuto
+#130 SON Son : rien ne joue.
+#130 > touche 219 337
+#130 DOIGT simple_track_inst:2 « Lead »
+#131 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 43733515e2 | project=p-3627aef6 no tuto
+#131 SON Son : rien ne joue.
+#131 LAYOUT OVERLAP « Sonido de: Lead » over the touchable « Cerrar panel » (189 x 32 dp)
+#131 LAYOUT OVERLAP « Toca un sonido: sustituye al de esta pista en toda la canción. » over the touchable « Cerrar panel » (354 x 48 dp)
+#131 LAYOUT OVERLAP « Melodías » over the touchable « Cerrar panel » (89 x 31 dp)
+#131 LAYOUT OVERLAP « Melodía » over the touchable « Cerrar panel » (71 x 23 dp)
+#131 LAYOUT OVERLAP « Brillante · sostenido » over the touchable « Cerrar panel » (152 x 21 dp)
+#131 LAYOUT OVERLAP « Melodía cuadrada » over the touchable « Cerrar panel » (160 x 23 dp)
+#131 LAYOUT OVERLAP « Hueco · sostenido » over the touchable « Cerrar panel » (139 x 21 dp)
+#131 LAYOUT OVERLAP « Melodía ácida » over the touchable « Cerrar panel » (124 x 23 dp)
+#131 LAYOUT OVERLAP « Supersaw » over the touchable « Cerrar panel » (90 x 23 dp)
+#131 LAYOUT OVERLAP « Brillante · grueso » over the touchable « Cerrar panel » (130 x 21 dp)
+#131 LAYOUT OVERLAP « Melodía trance » over the touchable « Cerrar panel » (134 x 23 dp)
+#131 LAYOUT OVERLAP « Hoover » over the touchable « Cerrar panel » (65 x 23 dp)
+#131 LAYOUT OVERLAP « Al azar » over the touchable « Cerrar panel » (64 x 27 dp)
+#131 LAYOUT OVERLAP « Guardar este sonido » over the touchable « Cerrar panel » (118 x 55 dp)
+#131 LAYOUT OVERLAP « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » over the touchable « Cerrar panel » (309 x 48 dp)
+#131 LAYOUT OVERLAP « INSTRUMENTOS REALES » over the touchable « Cerrar panel » (211 x 21 dp)
+#131 LAYOUT OVERLAP « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » over the touchable « Cerrar panel » (358 x 54 dp)
+#131 > touche 294 684
+#131 DOIGT synth_sounds_19 « Supersaw »
+#132 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c6ba8f05b3 | project=p-3627aef6 no tuto
+#132 SON Son : 1 note du synthé.
+#132 LAYOUT OVERLAP « Deep house » over « Sonido nuevo: Supersaw » (115 x 25 dp)
+#132 > touche 501 108
+#132 DOIGT rien
+#133 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2a477b2efc | project=p-3627aef6 no tuto
+#133 SON Son : rien ne joue.
+#133 > touche 72 1061
+#133 DOIGT thumb_undo « Deshacer »
+#134 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE dddd2253d8 | project=p-3627aef6 no tuto
+#134 SON Son : rien ne joue.
+#134 > touche 185 1061
+#134 DOIGT thumb_redo « Rehacer »
+#135 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2a477b2efc | project=p-3627aef6 no tuto
+#135 SON Son : rien ne joue.
+#135 > touche 72 1061
+#135 DOIGT thumb_undo « Deshacer »
+#136 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE dddd2253d8 | project=p-3627aef6 no tuto
+#136 SON Son : rien ne joue.
+#136 > touche 414 1158
+#136 DOIGT tab_simple_Mix « Mix »
+#137 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 4cc7932750 | project=p-3627aef6 no tuto
+#137 SON Son : rien ne joue.
+#137 LAYOUT CUT «  · El “chak” que responde al bombo » ellipsized (« … »)
+#137 LAYOUT CONTRAST « Acid 303 » 4.36:1 (needs 4.5:1, 7 sp)
+#137 > glisse 339 688 339 800
+#137 DOIGT mix_fader_2 « Volumen de Bajo »
+#138 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 570b9c0681 | project=p-3627aef6 no tuto
+#138 SON Son : rien ne joue.
+#138 > touche 137 348
+#138 DOIGT mix_reset « ↺ Todo a cero »
+#139 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7c1d500f9c | project=p-3627aef6 no tuto
+#139 SON Son : rien ne joue.
+#139 > touche 527 1061
+#139 DOIGT thumb_more « Más opciones »
+#140 ROUTE plus | MODE simple | EMPREINTE ee1b0967cd | project=p-3627aef6 no tuto
+#140 SON Son : rien ne joue.
+#140 > touche 434 306
+#140 DOIGT plus_projects « Mis proyectos »
+#141 ROUTE dialogue:projects | MODE simple | EMPREINTE 4ccbad2cf1 | project=p-3627aef6 no tuto
+#141 SON Son : rien ne joue.
+#141 > touche 294 1054
+#141 DOIGT project_p-d13778a4 « Mi proyecto 1 »
+#142 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7c5a3ea21b | project=p-d13778a4 tuto=disco/Facile active=true step=ohat_do done=7 chapters=1 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 432 976
+#142 DOIGT tuto_next_big « Paso siguiente  »
+#143 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 71398a7ddb | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#143 SON Son : rien ne joue.
+#143 LAYOUT CONTRAST « 1 » 3.22:1 (needs 4.5:1, 12 sp)
+#143 > touche 70 353
+#143 DOIGT step_0 « Hi-hat, Paso 1 »
+#144 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5c7abf5a04 | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 433 881
+#144 DOIGT tuto_show «  Muéstramelo »
+#145 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f5a54aae99 | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#145 SON Son : rien ne joue.
+#145 > touche 294 783
+#145 DOIGT rien (texte « Toca una casilla para añadir un golpe, d »)
+#146 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3ccdb28baf | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#146 SON Son : le pad « Hi-hat » sonne (2 coups).
+#146 > attends 8
+#147 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 18ac2b29e6 | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#147 SON Son : le pad « Hi-hat » sonne (5 coups).
+#147 > attends 4
+#148 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cd4d5a1f7b | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#148 SON Son : rien ne joue.
+#148 LAYOUT CUT « Te toca: pad “Hi-hat”, toca las casillas punteadas: “tsss-chic” en cada tiempo. » ellipsized (« … »)
+#148 > touche 432 976
+#148 DOIGT tuto_demo_do «  Lo hago yo »
+#149 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cd4d5a1f7b | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#149 SON Son : rien ne joue.
+#149 LAYOUT CONTRAST « 2 » 3.71:1 (needs 4.5:1, 12 sp)
+#149 LAYOUT CONTRAST « 3 » 3.73:1 (needs 4.5:1, 12 sp)
+#149 LAYOUT CONTRAST « 4 » 3.73:1 (needs 4.5:1, 12 sp)
+#149 > touche 456 965
+#149 DOIGT tuto_demo_do «  Lo hago yo »
+#150 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cd4d5a1f7b | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 261 424
+#150 DOIGT step_3 « Hi-hat, Paso 4 »
+#151 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 08d9afd91f | project=p-d13778a4 tuto=disco/Facile active=true step=hat_do done=7 chapters=1 playing=false
+#151 SON Son : rien ne joue.
+#151 LAYOUT CONTRAST « 2 » 3.22:1 (needs 4.5:1, 12 sp)
+#151 > fin
+#151 BENCH-VERDICT ok where=seat.fin
+#151 FIN : fin

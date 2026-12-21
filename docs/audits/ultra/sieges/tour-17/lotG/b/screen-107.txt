@@ -1,0 +1,40 @@
+Écran 107 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « A bar 1/8 » ▾ @ 218,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Vocals Microphone » [coupé] @ 62,183
+onglet « Remix Split » @ 171,183
+bouton « Square lead » @ 321,183
+bouton + «  Track » @ 494,183
+image ← @ 10,184
+onglet « Audio tracks » @ 83,258
+onglet « Remix » @ 233,258
+onglet « Tuner » @ 368,258
+onglet « Generate » [sélectionné] @ 506,258
+image › @ 15,258
+titre « MAKE A SOUND FROM A SENTENCE » @ 271,357
+bouton « ? » @ 479,357
+texte « Type what you want to hear (“drum loop”, “warm pad”…) and the app makes it. First you need the model: 858 MB, just once. Wi-Fi recommended. » @ 294,436
+bouton « Download the model (858 MB) » @ 294,529
+texte « Powered by Stability AI · Stable Audio Open Small, Stability AI Community licence. The sound is made on your device, no internet needed. » @ 294,647
+bouton (boussole) « Guide  · Chain your parts 33 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » [désactivé] @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,104 @@
+Écran 92 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 140 BPM » @ 282,42
+icône + @ 354,42
+texte « 3.1 bar » @ 447,42
+texte « REC » @ 540,42
+icône (flèches en boucle) « Chorus looping bar 1/8 » [désactivé] @ 96,114
+bouton « ? » @ 543,114
+bouton « New version » @ 188,186
+bouton « Add after it » @ 347,186
+texte « The take: » @ 57,186
+bouton « Launch on 1 bar » @ 111,273
+icône − @ 452,273
+icône + @ 540,273
+texte « Cells » @ 389,273
+texte « 8 » @ 496,273
+bouton « ? » @ 231,273
+texte « Drums » @ 122,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 122,396
+texte « Acid 303 » @ 205,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 205,396
+texte « Stabs » @ 288,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 288,396
+texte « Lead » @ 371,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 371,396
+texte « Riser » @ 454,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 454,396
+texte « Vocals » @ 537,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 537,396
+bouton « ? » @ 45,375
+bouton « A Intro » @ 45,471
+dessin @ 122,471
+dessin « Acid 303 · A · Intro · empty » @ 205,471
+dessin @ 288,471
+dessin @ 371,471
+dessin @ 454,471
+dessin @ 537,471
+bouton « B Verse » @ 45,537
+dessin @ 122,537
+dessin « Acid 303 · B · Verse · empty » @ 205,537
+dessin @ 288,537
+dessin @ 371,537
+dessin @ 454,537
+dessin @ 537,537
+bouton « C Chorus » @ 45,603
+dessin [allumé] @ 122,603
+dessin « Acid 303 · C · Chorus · empty » @ 205,603
+dessin [allumé] @ 288,603
+dessin [allumé] @ 371,603
+dessin [allumé] @ 454,603
+dessin [allumé] @ 537,603
+bouton « D Bridge » @ 45,669
+dessin @ 122,669
+dessin « Acid 303 · D · Bridge · empty » @ 205,669
+dessin @ 288,669
+dessin @ 371,669
+dessin @ 454,669
+dessin @ 537,669
+bouton « E Chorus 2 » @ 45,735
+dessin « Drums · E · Chorus 2 · ready » @ 122,735
+dessin « Acid 303 · E · Chorus 2 · empty » @ 205,735
+dessin « Stabs · E · Chorus 2 · ready » @ 288,735
+dessin « Lead · E · Chorus 2 · ready » @ 371,735
+dessin « Riser · E · Chorus 2 · empty » @ 454,735
+dessin « Vocals · E · Chorus 2 · ready » @ 537,735
+bouton « F Verse 2 » @ 45,801
+dessin « Drums · F · Verse 2 · ready » @ 122,801
+dessin « Acid 303 · F · Verse 2 · empty » @ 205,801
+dessin « Stabs · F · Verse 2 · empty » @ 288,801
+dessin « Lead · F · Verse 2 · ready » @ 371,801
+dessin « Riser · F · Verse 2 · ready » @ 454,801
+dessin « Vocals · F · Verse 2 · empty » @ 537,801
+bouton « G Verse 3 » @ 45,867
+dessin « Drums · G · Verse 3 · ready » @ 122,867
+dessin « Acid 303 · G · Verse 3 · empty » @ 205,867
+dessin « Stabs · G · Verse 3 · empty » @ 288,867
+dessin « Lead · G · Verse 3 · ready » @ 371,867
+dessin « Riser · G · Verse 3 · ready » @ 454,867
+dessin « Vocals · G · Verse 3 · empty » @ 537,867
+bouton « ■ All » @ 45,945
+bouton « ■ » @ 122,945
+bouton « ■ » @ 205,945
+bouton « ■ » @ 288,945
+bouton « ■ » @ 371,945
+bouton « ■ » @ 454,945
+bouton « ■ » @ 537,945
+icône (quatre carrés) « Blocks » [sélectionné] @ 61,1044
+icône (neuf points) « Pads » @ 142,1044
+icône (étincelles) « Effects » @ 223,1044
+icône ♪ « Notes » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

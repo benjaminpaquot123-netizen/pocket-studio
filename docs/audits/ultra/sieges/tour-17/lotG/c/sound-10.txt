@@ -1,0 +1,2 @@
+Son : l'exemple du tuto joue (encore 4 s).
+Un petit message s'affiche quelques secondes en bas de l'écran : « Deshecho: la batería ».

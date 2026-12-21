@@ -1,0 +1,13 @@
+Écran 85 (588x1278)
+icône (maison) «  Inicio » @ 95,54
+texte « Mis proyectos » @ 371,54
+bouton (étincelles) «   Hazme un tema » @ 294,147
+bouton + «   Nueva canción: estilo, demo o vacío » @ 294,257
+bouton (boîte, flèche vers le haut) « Importar una canción (.zip) » › @ 294,367
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 271,489
+bouton « ? » @ 547,489
+bouton « Mi proyecto 1 ABIERTO ahora mismo · 116 BPM · Bucle de 1 comp. tutorial en curso » @ 294,698
+icône ⋮ @ 534,698
+icône (trois points reliés) « Compartir mi canción » @ 226,775
+texte « ▸ Papelera (1) se guardan 30 días » @ 131,888
+icône (poubelle et traits) « Vaciar la papelera » @ 407,889

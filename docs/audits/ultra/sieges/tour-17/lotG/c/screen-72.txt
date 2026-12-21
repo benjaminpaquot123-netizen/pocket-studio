@@ -1,0 +1,9 @@
+Écran 72 (588x1278)
+texte « Está listo » @ 121,409
+texte « Mi-canción-bucle-20261221-214545.m4a, también hay una copia en Música › BenStudio. » @ 294,521
+texte « Duración: 17 s » @ 120,607
+texte « Nivel: bastante suave » @ 165,649
+texte « Sin saturación. » @ 125,691
+texte « Archivo M4A: ligero, se reproduce en cualquier dispositivo. » @ 294,751
+texte « Ver mis archivos » @ 322,859
+texte « OK » @ 508,859

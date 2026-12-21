@@ -1,0 +1,20 @@
+Écran 114 (588x1278)
+texte « Hazme un tema » @ 163,36
+icône ✕ @ 546,54
+texte « Paso 1: elige un estilo » @ 153,78
+texte « Esta canción estará en modo Simple. » @ 227,132
+texte « Cambiar » @ 506,132
+texte « Elige un estilo: preparo la batería y luego las partes de la canción. Podrás cambiarlo todo. Toca una tarjeta para leer su descripción, ▶ para escucharla. » @ 294,259
+texte « • BPM: la velocidad de la canción, en pulsos por minuto. » @ 294,395
+bouton (lune) « Tranquilo (Chill, Lo-fi) 6 estilos » ⌄ [état « cerrado »] @ 294,507
+bouton (éclair) « Techno 10 estilos » ⌄ [état « cerrado »] @ 294,619
+bouton (disque) « House 9 estilos » ⌄ [état « cerrado »] @ 294,715
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « cerrado »] @ 294,811
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « cerrado »] @ 294,907
+bouton ♪ « Otros 4 estilos » ⌄ [état « cerrado »] @ 294,1003
+titre « PACKS DESCARGADOS » @ 236,1109
+bouton « ? » @ 407,1109
+texte « Eliminar » @ 473,1180
+texte « Acid techno · 2 sonidos » @ 221,1180
+texte « Afro house · 3 sonidos » [coupé] @ 221,1259
+texte « Eliminar » [coupé] @ 473,1255

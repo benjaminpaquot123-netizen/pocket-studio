@@ -1,0 +1,51 @@
+Écran 78 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône « Parte: A » ▾ @ 89,198
+image ▾ @ 0,0
+bouton « Todos los pads » [coupé] @ 168,246
+texte « Hi-hat abierto » @ 153,317
+bouton « 1 » [état « vacío »] @ 70,401
+bouton [état « vacío »] @ 133,401
+bouton [allumé, état « golpe, fuerza 100 % »] @ 197,402
+bouton [état « vacío »] @ 261,402
+bouton « 2 » [état « vacío »] @ 325,402
+bouton [état « vacío »] @ 389,402
+bouton [état « golpe, fuerza 100 % »] @ 453,402
+bouton [état « vacío »] @ 517,402
+bouton « 3 » [état « vacío »] @ 70,480
+bouton [état « vacío »] @ 133,480
+bouton [état « golpe, fuerza 100 % »] @ 197,481
+bouton [état « vacío »] @ 261,481
+bouton « 4 » [état « vacío »] @ 325,481
+bouton [état « vacío »] @ 389,481
+bouton [état « golpe, fuerza 100 % »] @ 453,481
+bouton [état « vacío »] @ 517,481
+texte « La batería Capítulo 2/13 · Paso 4/8 · Fácil » @ 202,593
+icône (liste) « Capítulos » @ 439,594
+icône ⌄ @ 531,594
+texte « ¡Ya está hecho! » @ 124,679
+texte « Tu tema ya tenía lo que pide este paso: no hay nada que tocar. » @ 294,736
+texte « ▸ ¿Por qué? » @ 294,801
+bouton ▶ «  Escuchar tu resultado » @ 154,881
+bouton ▶ «  Escuchar el ejemplo » @ 433,881
+icône ← «  Anterior » @ 112,976
+bouton « Paso siguiente  » → @ 432,976
+icône ↶ « Deshacer » @ 72,1061
+image ↷ @ 185,1048
+bouton ▶ « la canción » @ 304,1061
+texte « 116 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

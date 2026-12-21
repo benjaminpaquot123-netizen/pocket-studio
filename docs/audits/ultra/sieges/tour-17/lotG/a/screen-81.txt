@@ -1,0 +1,71 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+bouton ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/4 » [désactivé] @ 286,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » @ 103,186
+bouton « Synthé » @ 260,186
+bouton « Ma mélodie » ⋮ @ 429,186
+icône « Son » ♪ [coupé] @ 553,186
+image → @ 577,187
+icône « Partie : A » ▾ @ 82,264
+bouton « Clavier » [sélectionné] @ 78,354
+bouton « Notes » @ 203,354
+icône (poubelle et traits) «  Vider » [désactivé] @ 508,354
+texte « Prêt ? » @ 144,429
+texte « 2 » @ 66,456
+bouton ■ «  Arrêter » @ 482,456
+texte « La prise commence après le décompte. » @ 254,474
+icône − @ 347,582
+icône + @ 510,582
+texte « Octave 3 » @ 428,582
+titre « CLAVIER » @ 130,582
+bouton « ? » @ 197,582
+bouton « Do » @ 60,742
+bouton @ 77,698
+bouton @ 96,742
+bouton @ 113,698
+bouton @ 132,742
+bouton @ 168,742
+bouton @ 185,698
+bouton @ 204,742
+bouton @ 221,698
+bouton @ 240,742
+bouton @ 257,698
+bouton @ 276,742
+bouton « Do » @ 312,742
+bouton @ 329,698
+bouton @ 348,742
+bouton @ 365,698
+bouton @ 384,742
+bouton @ 420,742
+bouton @ 437,698
+bouton @ 456,742
+bouton @ 473,698
+bouton @ 492,742
+bouton @ 509,698
+bouton @ 528,742
+bouton « Accords » @ 109,903
+bouton « Pads d'accords » @ 290,903
+bouton « 2 octaves » [sélectionné] @ 116,987
+bouton « 1 octave » @ 265,987
+bouton « Gamme » @ 404,987
+icône ↶ « Annuler » [désactivé] @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 120 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « Tu as 4 mesures pour jouer ta mélodie, puis elle recommence. » @ 237,186
+texte « Compris » @ 519,186
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

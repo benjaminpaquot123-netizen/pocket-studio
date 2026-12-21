@@ -1,0 +1,44 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ■ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A looping bar 1/1 » [désactivé] @ 233,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » @ 76,183
+onglet « Acid 303 Acid loop » [sélectionné] @ 225,183
+onglet « Vocals Microphone » @ 395,183
+onglet « Remix Split » [coupé] @ 528,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+titre « SOUND » @ 171,319
+bouton « ? » @ 184,319
+bouton « Panel » [sélectionné] @ 362,319
+bouton « Sliders » @ 485,319
+champ (loupe) « Search a sound (snare, conga, siren…) » contenu «  » @ 294,427
+bouton (dossier) « Favourites 1 sound » › @ 294,542
+bouton (vagues) « Classics 3 sounds » › @ 294,641
+bouton (éclair) « Dirty 2 sounds » › @ 294,740
+bouton (nuage) « Soft 2 sounds » › @ 294,839
+bouton (dé) « Random » [coupé] @ 165,924
+bouton ★ « Already in your favourites » [coupé] @ 423,924
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ■ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « Sound kept in your favourites: “My sound 1”. » @ 261,849
+texte « Got it » @ 512,900
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

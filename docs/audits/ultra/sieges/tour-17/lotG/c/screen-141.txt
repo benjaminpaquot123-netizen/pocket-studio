@@ -1,0 +1,17 @@
+Écran 141 (588x1278)
+icône (maison) «  Inicio » @ 95,54
+texte « Mis proyectos » @ 371,54
+bouton (étincelles) «   Hazme un tema » @ 294,147
+bouton + «   Nueva canción: estilo, demo o vacío » @ 294,257
+bouton (boîte, flèche vers le haut) « Importar una canción (.zip) » › @ 294,367
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 271,489
+bouton « ? » @ 547,489
+bouton « Deep house ABIERTO ahora mismo · 120 BPM · 28 comp. · 0:56 » @ 294,680
+icône ⋮ @ 534,680
+icône (trois points reliés) « Compartir mi canción » @ 226,739
+bouton « Live hace 1 min · 124 BPM · Bucle de 1 comp. » @ 294,876
+icône ⋮ @ 534,876
+bouton « Mi proyecto 1 hace 3 min · 116 BPM · Bucle de 1 comp. tutorial en curso » @ 294,1054
+icône ⋮ @ 534,1054
+texte « ▸ Papelera (1) se guardan 30 días » @ 131,1208
+icône (poubelle et traits) « Vaciar la papelera » @ 407,1209

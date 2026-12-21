@@ -1,0 +1,20 @@
+Écran 89 (588x1278)
+icône ← [désactivé] @ 54,48
+texte « New song » @ 330,48
+texte « A style in one touch » @ 299,141
+image ♪ @ 81,171
+texte « Touch a style: a whole song, ready to hear. » @ 343,192
+bouton « Techno » [désactivé] @ 104,276
+bouton « House » [désactivé] @ 236,276
+bouton « Trap » [désactivé] @ 371,276
+dessin @ 342,276
+bouton « Pop » [désactivé] @ 493,276
+bouton « Lo-fi hip-hop » [désactivé] @ 134,360
+bouton « Dubstep » [désactivé] @ 305,360
+bouton (éclair) « Make me a song Pick a style: the app makes the song, the Guide helps you finish it. » → [désactivé] @ 294,510
+texte « Song name: My project 1  ✎ » [désactivé] @ 294,636
+bouton (chapeau de diplômé) « I'm learning You make the whole song yourself, step by step: I explain and I check. » → [désactivé] @ 294,762
+bouton (crayon) « I'll start from scratch No notes yet: a drum kit and a synth are waiting for yours. » → [désactivé] @ 294,927
+texte « Empty song's style: No style ▾ » [désactivé] @ 202,1053
+bouton « Other ways to start All styles · Starter beat · Demos · Remix · Import a song » ⌃ [coupé] @ 294,1137
+bouton « ↓ 1 more » @ 476,1212

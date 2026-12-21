@@ -1,0 +1,40 @@
+Écran 93 (588x1278)
+icône − @ 135,48
+texte « 140 BPM » @ 205,48
+icône + @ 276,48
+bouton ■ [sélectionné] @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « Stop all » @ 535,48
+icône ← @ 45,48
+icône − @ 448,135
+icône + @ 537,135
+texte « Pads » @ 385,135
+texte « 8 » @ 492,135
+texte « Tap: play · long press: change » @ 182,135
+icône ◎ @ 151,297
+texte « Drums » @ 152,310
+texte « 4 bars » @ 152,343
+icône (éclair) @ 436,297
+texte « Stabs » @ 436,310
+texte « 4 bars » @ 437,343
+icône (éclair) @ 151,532
+texte « Lead » @ 152,545
+texte « 4 bars » @ 152,578
+icône (étincelles) @ 436,532
+texte « Impact » @ 436,545
+texte « once » @ 437,578
+icône (tête qui parle) @ 151,767
+texte « Vocals » @ 151,780
+texte « 4 bars » @ 152,813
+icône ♪ @ 436,767
+texte « Song 4 bars » @ 437,780
+texte « 4 bars » @ 437,813
+dessin « Pad 7 · empty » @ 151,1002
+texte « + » @ 152,1002
+dessin « Pad 8 · empty » @ 436,1002
+texte « + » @ 437,1002
+bouton (curseurs) « Live effects » ⌃ @ 294,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

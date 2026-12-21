@@ -1,0 +1,6 @@
+Écran 27 (588x1278)
+dessin @ 294,639
+dessin @ 294,1068
+icône ✕ @ 522,1140
+texte « Partager ma perf » @ 258,1140
+texte « Pas encore de perf gardée : touche ● REC, joue, puis touche Fin. » @ 294,1224

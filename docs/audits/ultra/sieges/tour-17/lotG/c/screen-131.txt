@@ -1,0 +1,18 @@
+Écran 131 (588x1278)
+dessin @ 294,36
+texte « Sonido de: Lead » @ 166,108
+texte « Cerrar » @ 501,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 294,195
+icône ← @ 60,282
+texte « Melodías » @ 330,282
+bouton (éclair) (dents de scie) « Melodía Brillante · sostenido » @ 294,375
+bouton (éclair) (créneaux) « Melodía cuadrada Hueco · sostenido » @ 294,478
+bouton (éclair) (dents de scie) « Melodía ácida Brillante · sostenido » @ 294,581
+bouton (éclair) (dents de scie) « Supersaw Brillante · grueso » @ 294,684
+bouton (éclair) (dents de scie) « Melodía trance Brillante · grueso » @ 294,787
+bouton (éclair) (dents de scie) « Hoover Brillante · grueso » @ 294,890
+bouton (dé) « Al azar » @ 156,1001
+bouton ★ « Guardar este sonido » @ 432,1001
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 294,1102
+titre « INSTRUMENTOS REALES » @ 200,1169
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » [coupé] @ 294,1237

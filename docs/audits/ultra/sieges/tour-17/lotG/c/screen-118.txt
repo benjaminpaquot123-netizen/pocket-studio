@@ -1,0 +1,16 @@
+Écran 118 (588x1278)
+texte « Hazme un tema » @ 163,36
+icône ✕ @ 546,54
+texte « Paso 2 de 12 · Deep house » @ 183,78
+texte « Esta canción estará en modo Simple. » @ 227,132
+texte « Cambiar » @ 506,132
+bouton « Crearla ya con las opciones recomendadas » @ 294,257
+titre « DURACIÓN DE LA CANCIÓN » @ 243,370
+texte « Corto unos 1 min » @ 165,471
+texte « Completo unos 3 min 10 » [sélectionné] @ 423,471
+texte « La canción entera, con sus partes que vuelven, como un tema de verdad. » @ 294,590
+texte « ¿Qué ambiente para la melodía? Elijo la escala y los acordes que van con ella, y bloqueo el teclado en esa escala: imposible tocar una nota falsa, no hace falta solfeo. » @ 294,770
+titre « LOS SONIDOS REALES DEL ESTILO » @ 289,933
+texte « Para que suene de verdad a Deep house: Roland TR-909, Sélection House, Voix découpées, Deep house (8,3 MB). “Hazme un tema” tomará sus sonidos de ahí. » @ 294,1065
+bouton « Atrás » @ 151,1224
+bouton « Siguiente » @ 436,1224

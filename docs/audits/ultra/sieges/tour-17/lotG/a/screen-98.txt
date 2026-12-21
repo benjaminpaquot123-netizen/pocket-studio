@@ -1,0 +1,50 @@
+Écran 98 (588x1278)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « B en boucle mesure 4/4 » ▾ @ 300,114
+bouton « ? » @ 543,114
+texte « 12 mesures · 0:24 » [coupé] @ 294,155
+bouton « Accords du morceau A, C, D · Fin Mi m  Sol  Sol  Sol Touche pour changer les accords de tout le morceau. » @ 294,304
+icône ▶ @ 78,451
+texte « A · Partie 1 4 mes. » @ 330,451
+icône − [désactivé] @ 306,529
+texte « × 1 » @ 372,505
+icône + @ 438,529
+icône ⋮ @ 510,529
+icône ▶ @ 78,619
+texte « C · Partie 3 4 mes. » @ 330,619
+texte « × 1 » @ 372,673
+icône − [désactivé] @ 306,697
+icône + @ 438,697
+icône ⋮ @ 510,697
+icône ▶ @ 78,787
+texte « D · Fin 4 mes. » @ 192,787
+icône − [désactivé] @ 306,787
+icône + @ 438,787
+icône ⋮ @ 510,787
+texte « × 1 » @ 372,787
+texte « Ajouter : » @ 83,856
+bouton « + A » @ 96,919
+bouton « + B » @ 212,919
+bouton « + C » @ 329,919
+bouton (boussole) « Guide  · On enlève pour faire monter l'envie 44 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 120 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+bouton ✓ @ 294,42
+texte « Fait : une fin de 4 mesures, le morceau s'arrête là » @ 257,42
+texte « Annuler » @ 505,42
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

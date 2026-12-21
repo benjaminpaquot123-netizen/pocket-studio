@@ -1,0 +1,19 @@
+Écran 46 (588x1278)
+dessin @ 294,36
+texte « Sound of: Synth » @ 153,108
+texte « Close » @ 516,108
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 294,186
+champ (loupe) « Search a sound (snare, conga, siren…) » contenu «  » @ 294,288
+bouton (vagues) « Basses 16 sounds » › @ 294,403
+bouton (éclair) « Leads 6 sounds » › @ 294,502
+bouton (nuage) « Pads 4 sounds » › @ 294,601
+bouton (points épars) « Pluck 4 sounds » › @ 294,700
+bouton (touches de piano) « Keys 2 sounds » › @ 294,799
+bouton (étincelles) « Effects 2 sounds » › @ 294,898
+bouton (dé) « Random » @ 156,990
+bouton ★ « Keep this sound » @ 432,990
+texte « “Keep this sound” saves it to your favourites, for all your projects. » @ 294,1065
+titre « REAL INSTRUMENTS » @ 146,1119
+texte « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » @ 294,1170
+bouton (touches de piano) « Grand piano To download: 11 MB » [coupé] @ 294,1243
+icône ▶ [coupé] @ 516,1252

@@ -1,0 +1,8 @@
+Écran 74 (588x1278)
+texte « My files » @ 105,477
+texte « Sounds are in Music › BenStudio, videos in Movies › BenStudio, .zip files in Documents › BenStudio, on this device. Newest first. » @ 294,565
+texte « My-first-beat-song-20261221-214730
+.m4a » @ 226,654
+texte « Share » @ 503,667
+texte « Dec 21, 2026, 9:47 PM · 2.9 MB » @ 178,697
+texte « Close » @ 504,789

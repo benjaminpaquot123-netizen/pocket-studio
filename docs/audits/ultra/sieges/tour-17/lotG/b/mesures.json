@@ -1,0 +1,47 @@
+{
+  "siege": "b",
+  "niveau": "X",
+  "options": {
+    "lang": "en",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "150",
+    "mission": "libre",
+    "timeout.minutes": "30",
+    "niveau": "X"
+  },
+  "mesures": {
+    "gestes": 141,
+    "images": 18,
+    "gestes_premier_son": 2,
+    "gestes_premier_partage": 70,
+    "touchers_a_vide": 14,
+    "touchers_desactives": 1,
+    "retours": 20,
+    "retours_immediats": 10,
+    "ecrans": 148,
+    "ecrans_revisites": 39,
+    "defilements_sans_toucher": 4,
+    "appels_aide": 0,
+    "abandon": "abandon : budget (150 gestes, 141 faits, 18 images)",
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 572,
+    "plantage": false,
+    "fin": "abandon : budget (150 gestes, 141 faits, 18 images)",
+    "premier_ecran_s": {
+      "reel": 9.4,
+      "simule": 2.4,
+      "jvm": 19.3,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "libre",
+  "resultat": "non",
+  "pourquoi": "abandon : budget (150 gestes, 141 faits, 18 images)"
+}

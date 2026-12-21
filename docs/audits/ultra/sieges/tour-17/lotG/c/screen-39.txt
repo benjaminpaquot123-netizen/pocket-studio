@@ -1,0 +1,36 @@
+Écran 39 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « esta parte » @ 535,42
+bouton « 116 Tempo » @ 60,123
+icône (flèches en boucle) « A en bucle compás 1/1 » [désactivé] @ 268,123
+bouton « ? » @ 543,123
+titre « MIS PISTAS » @ 140,222
+texte « Toca el nombre de una pista para cambiar su sonido; ▶ para escucharla sola. » @ 294,288
+bouton « Batería Cambiar el sonido » › @ 219,383
+bouton ▶ @ 435,384
+icône (curseurs) @ 510,384
+titre « LA CANCIÓN » @ 170,519
+bouton « ? » @ 276,519
+texte « La línea de tiempo pone tus partes en orden, cada una con su duración en compases. Añádelos en orden. » @ 294,608
+texte « Añadir: » @ 89,694
+bouton « + A » @ 102,767
+texte « La batería Capítulo 2/13 · Paso 3/8 · Fácil » @ 202,852
+icône (liste) « Capítulos » @ 439,853
+icône ⌃ @ 531,853
+icône « Te toca: pad “Caja”, toca las casillas punteadas: 2 y 4, y dos golpecitos suaves. Leer » ⌃ @ 294,965
+icône ↶ « Deshacer » @ 72,1061
+image ↷ @ 185,1048
+bouton ■ « la canción » @ 304,1061
+texte « 116 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

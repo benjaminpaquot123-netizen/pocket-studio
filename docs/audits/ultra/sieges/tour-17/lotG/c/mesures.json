@@ -1,0 +1,47 @@
+{
+  "siege": "c",
+  "niveau": "X",
+  "options": {
+    "lang": "es",
+    "device": "phone",
+    "font": "130",
+    "mode": "simple",
+    "gestes.max": "150",
+    "mission": "libre",
+    "timeout.minutes": "30",
+    "niveau": "X"
+  },
+  "mesures": {
+    "gestes": 137,
+    "images": 25,
+    "gestes_premier_son": 7,
+    "gestes_premier_partage": 64,
+    "touchers_a_vide": 10,
+    "touchers_desactives": 0,
+    "retours": 4,
+    "retours_immediats": 2,
+    "ecrans": 151,
+    "ecrans_revisites": 28,
+    "defilements_sans_toucher": 2,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 1,
+    "constats_layout": 286,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.4,
+      "simule": 2.4,
+      "jvm": 19.6,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "libre",
+  "resultat": "reussie",
+  "pourquoi": "fini par le testeur, 31 écrans différents, premier son en 7 geste(s) ; « Deep house » : 4 partie(s)"
+}

@@ -1,0 +1,31 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+tuto_panel/tab_simple_Rythme
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+dialogue:tuto_chapter_list
+session/tab_simple_Morceau
+tuto_panel/tab_simple_Morceau
+launch
+dialogue:roll_menu
+rhythm/tab_simple_Rythme
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Compartir mi canción · Mi-canc »
+dialogue:share_bilan
+dialogue:my_exports
+dialogue:« Compartir el archivo · Mi-canc »
+tab_simple_Clavier
+dialogue:projects
+dialogue:remix_home
+dialogue:remix_model_ask
+padlive
+dialogue:padlive_take_sheet
+dialogue:new_project
+dialogue:wizard
+tab_simple_Morceau
+dialogue:sound_chooser
+simple_mix/tab_simple_Mix
+plus

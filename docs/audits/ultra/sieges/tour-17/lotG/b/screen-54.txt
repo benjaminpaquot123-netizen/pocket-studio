@@ -1,0 +1,51 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ■ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « B looping bar 1/4 » ▾ @ 246,114
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 440,114
+bouton « ? » @ 543,114
+onglet « Timeline » @ 91,186
+onglet « Parts » [sélectionné] @ 208,186
+icône ▶ [coupé] @ 78,239
+texte « A · Part 1 4 bars » [coupé] @ 192,239
+icône − [désactivé, coupé] @ 306,233
+texte « × 1 » [coupé] @ 372,225
+icône + [coupé] @ 438,233
+icône ⋮ [coupé] @ 510,233
+icône ▶ @ 78,317
+texte « B · Part 2 4 bars » @ 192,317
+icône − [désactivé] @ 306,317
+icône + @ 438,317
+icône ⋮ @ 510,317
+texte « × 1 » @ 372,317
+texte « Add: » @ 65,386
+bouton « + A » @ 96,449
+bouton « + B » @ 212,449
+bouton « + New part (copy of B) » @ 193,530
+bouton « + New empty part » @ 169,611
+texte « − / + : repeats. Grey: fixed length (suggested or Live) or just once. » @ 294,686
+bouton (barres de son) «   What's playing in the song » @ 294,761
+titre « SONG SETTINGS » @ 294,827
+texte « At the end: » @ 95,893
+bouton « stop » [sélectionné] @ 208,893
+bouton « start over » @ 338,893
+bouton « follow the song » [coupé, sélectionné] @ 297,953
+bouton (boussole) « Guide  · Chain your parts 31 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

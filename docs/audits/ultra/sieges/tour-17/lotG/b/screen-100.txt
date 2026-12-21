@@ -1,0 +1,13 @@
+Écran 100 (588x1278)
+icône (maison) «  Home » @ 87,54
+texte « My projects » @ 363,54
+bouton (étincelles) «   Make me a song » @ 294,147
+bouton + «   New song: style, demo or empty » @ 294,243
+bouton (boîte, flèche vers le haut) « Import a song (.zip) » › @ 294,339
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 272,438
+bouton « ? » @ 548,438
+bouton « Trap OPEN just now · 140 BPM · 104 bars · 2:58 » @ 294,577
+icône ⋮ @ 534,578
+icône (trois points reliés) « Share my song » @ 156,609
+bouton « My first beat just now · 120 BPM · 8 bars · 0:16 » @ 294,723
+icône ⋮ @ 534,723

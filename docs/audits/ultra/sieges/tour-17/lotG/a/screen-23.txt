@@ -1,0 +1,6 @@
+Écran 23 (588x1278)
+texte « Fête » @ 351,222
+texte « Techno » @ 351,294
+texte « Trap » @ 351,366
+texte « House » @ 351,438
+texte « Drum & bass » @ 351,510

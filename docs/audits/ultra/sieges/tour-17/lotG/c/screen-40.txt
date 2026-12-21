@@ -1,0 +1,37 @@
+Écran 40 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « esta parte » @ 535,42
+bouton « 116 Tempo » @ 60,123
+icône (flèches en boucle) « A en bucle compás 1/1 » [désactivé] @ 268,123
+bouton « ? » @ 543,123
+titre « MIS PISTAS » @ 140,222
+texte « Toca el nombre de una pista para cambiar su sonido; ▶ para escucharla sola. » @ 294,288
+bouton › « Batería Cambiar el sonido » [coupé] @ 219,343
+bouton ▶ [coupé] @ 435,349
+texte « La batería Capítulo 2/13 · Paso 3/8 · Fácil » @ 202,400
+icône (liste) « Capítulos » @ 439,401
+icône ⌄ @ 531,401
+texte « Te toca: pad “Caja”, toca las casillas punteadas: 2 y 4, y dos golpecitos suaves. » @ 294,535
+texte « • Pad: un cuadrado que tocas para que suene un sonido. » @ 294,649
+texte « ▸ ¿Por qué? » @ 294,714
+bouton (doigt qui touche) «   Llévame » @ 294,783
+bouton ▶ «  Escuchar el ejemplo » @ 154,881
+bouton (œil) «  Muéstramelo » @ 433,881
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 72,1061
+image ↷ @ 185,1048
+bouton ■ « la canción » @ 304,1061
+texte « 116 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

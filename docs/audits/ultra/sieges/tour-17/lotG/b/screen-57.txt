@@ -1,0 +1,19 @@
+Écran 57 (588x1278)
+texte « Part 1 · A · Square lead » @ 138,39
+icône (crayon) « Open in Notes » @ 202,102
+icône − « Mute the track in this part » @ 202,174
+icône ⇅ « Change part… » @ 202,246
+icône + « One time more (× 2) » @ 202,320
+icône − « One time less (× 1) » [désactivé] @ 202,392
+icône ✂ « Split the part » [désactivé] @ 202,464
+icône (deux feuilles) « Duplicate the part » @ 202,536
+icône + « Insert a part after… » @ 202,608
+texte « Transform the part » @ 120,673
+icône (étincelles) « Variation » @ 202,736
+icône (barres de son) « Fill at the end » @ 202,808
+icône ❚❚ « Break after · 4 bars » @ 202,880
+icône (courbe qui monte) « Build-up before · 4 bars » [désactivé] @ 202,952
+icône (haut-parleur et ondes) « Fade in » @ 202,1024
+icône (haut-parleur et une onde) « Fade out » @ 202,1096
+icône (drapeau) « Add an ending » @ 202,1168
+icône (curseurs) « Energy, length, more… » [coupé] @ 202,1235

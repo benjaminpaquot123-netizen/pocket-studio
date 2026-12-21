@@ -1,0 +1,4 @@
+Écran 84 (588x1278)
+texte « Autoriser BenStudio à vous envoyer des notifications ? » @ 294,568
+bouton « Autoriser » @ 294,651
+bouton « Ne pas autoriser » @ 294,723

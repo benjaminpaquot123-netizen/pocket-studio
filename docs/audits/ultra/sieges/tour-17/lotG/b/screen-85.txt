@@ -1,0 +1,48 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « A bar 1/8 » ▾ @ 218,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Loop » [coupé, sélectionné] @ 104,146
+bouton « Per part » [coupé] @ 229,146
+bouton « Song » [coupé] @ 354,146
+texte « For: Square lead » @ 132,206
+bouton « Over 1 bar. » [sélectionné] @ 298,206
+bouton « Over the whole part · 4 bars » @ 220,287
+texte « The same curve on every turn of the loop (16 steps). » @ 291,345
+texte « Smooth » @ 374,404
+bouton (pinceau) « Draw » [sélectionné] @ 117,404
+bouton (courbe) « Line » @ 248,404
+icône (loupe −) [désactivé] @ 90,482
+icône (loupe +) @ 190,482
+texte « ×1 » @ 140,482
+texte « Draw with your finger; a double tap erases a point. “Smooth” evens out a shaky line, “Undo” takes it back. » @ 294,581
+texte « 18.0 kHz » @ 94,655
+texte « 849 Hz » @ 97,745
+texte « 40 Hz » @ 103,836
+texte « beat » @ 93,886
+texte « 1 » @ 145,884
+texte « 2 » @ 246,884
+texte « 3 » @ 345,884
+texte « 4 » @ 444,884
+bouton (boussole) « Guide  · Chain your parts 33 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

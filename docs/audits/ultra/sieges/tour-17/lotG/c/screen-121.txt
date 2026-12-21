@@ -1,0 +1,25 @@
+Écran 121 (588x1278)
+texte « Hazme un tema » @ 163,36
+icône ✕ @ 546,54
+texte « Paso 3 de 12 · Deep house » @ 183,78
+texte « Esta canción estará en modo Simple. » @ 227,132
+texte « Cambiar » @ 506,132
+bouton « Preparando… » [désactivé] @ 294,240
+titre « BOMBO (BOMBO) » @ 148,359
+texte « Usar esta línea » @ 361,359
+bouton [allumé] @ 507,359
+texte « Los cimientos del tema: el latido grave que todo el mundo sigue marcando con el pie. » @ 294,481
+texte « En Deep house: un bombo redondo en cada tiempo, presente pero nunca agresivo. » @ 294,623
+texte « • Tiempo: cada “1, 2, 3, 4” de un compás, donde marcas con el pie. » @ 294,733
+texte « 1 » @ 105,839
+texte « 2 » @ 231,839
+texte « 3 » @ 357,839
+texte « 4 » @ 483,839
+texte « Vista previa: podrás cambiar estas casillas más tarde en la cuadrícula. » @ 294,903
+texte « Suena en Intro, Groove y Drop » @ 250,971
+titre « ELIGE EL SONIDO » @ 149,1094
+bouton ▶ «   Con el ritmo » @ 401,1094
+icône ← [coupé] @ 78,1165
+texte « Sonidos integrados » [coupé] @ 330,1168
+bouton « Atrás » @ 151,1224
+bouton « Siguiente » @ 436,1224

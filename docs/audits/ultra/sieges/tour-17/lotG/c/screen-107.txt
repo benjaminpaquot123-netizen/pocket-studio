@@ -1,0 +1,8 @@
+Écran 107 (588x1278)
+dessin @ 294,639
+dessin @ 294,794
+texte « Tu toma: 5 compases » @ 214,854
+texte « ¿Dónde la pongo? Suena en bucle al tempo de la canción. » @ 294,937
+bouton « En el pad vacío B1 » @ 294,1032
+bouton « En un bloque del Live » @ 294,1122
+texte « Descartar la toma » @ 294,1212

@@ -1,0 +1,8 @@
+Écran 75 (588x1278)
+texte « Mis archivos » @ 155,411
+texte « Los sonidos están en Música › BenStudio, los vídeos en Películas › BenStudio y los .zip en Documentos › BenStudio, en este dispositivo. Los más recientes primero. » @ 294,552
+texte « Mi-canción-bucle-
+20261221-214545.m4a » @ 187,701
+texte « Compartir » @ 464,719
+texte « 21 dic 2026, 21:45 · 3,0 MB » @ 197,760
+texte « Cerrar » @ 489,856

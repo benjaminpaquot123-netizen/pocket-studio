@@ -1,0 +1,77 @@
+Écran 39 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+bouton ● @ 471,42
+bouton ■ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A looping bar 3/4 » [désactivé] @ 233,114
+bouton « ? » @ 543,114
+onglet « Vocals Microphone » [coupé] @ 86,186
+onglet « Remix Split » @ 219,186
+bouton « Synth » ⋮ @ 358,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Part: A » @ 55,249
+bouton « Keyboard » [sélectionné] @ 91,324
+bouton « Notes » @ 229,324
+icône (poubelle et traits) «  Clear » @ 508,324
+texte « Recording » @ 135,399
+icône ↶ @ 384,425
+bouton ■ «  Stop » @ 493,425
+texte « A · bar 3/4 » @ 130,429
+texte « Your take: 4 notes » @ 156,455
+icône − @ 347,550
+icône + @ 510,550
+texte « Octave 4 » @ 428,550
+titre « KEYBOARD » @ 143,550
+bouton « ? » @ 223,550
+bouton « Chords » @ 104,634
+bouton « Chord pads » @ 259,634
+bouton « 2 octaves » [sélectionné] @ 116,718
+bouton « 1 octave » @ 265,718
+bouton « Scale » @ 393,718
+bouton « C » @ 60,878
+bouton @ 77,834
+bouton @ 96,878
+bouton @ 113,834
+bouton @ 132,878
+bouton @ 168,878
+bouton @ 185,834
+bouton @ 204,878
+bouton @ 221,834
+bouton @ 240,878
+bouton @ 257,834
+bouton @ 276,878
+bouton « C » @ 312,878
+bouton @ 329,834
+bouton @ 348,878
+bouton @ 365,834
+bouton @ 384,878
+bouton @ 420,878
+bouton @ 437,834
+bouton @ 456,878
+bouton @ 473,834
+bouton @ 492,878
+bouton @ 509,834
+bouton @ 528,878
+texte « Bend » [coupé] @ 81,1025
+curseur [coupé, état « 0.0 semitone », à 50 %, poignée @ 337,1022] @ 337,1022
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » [désactivé] @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ■ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « You have 4 bars to play your melody, then it starts again. » @ 254,186
+texte « Got it » @ 536,186
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

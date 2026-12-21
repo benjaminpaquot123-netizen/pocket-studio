@@ -1,0 +1,71 @@
+Écran 10 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ■ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A looping bar 1/1 » [désactivé] @ 233,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » @ 76,183
+onglet « Acid 303 Acid loop » [sélectionné] @ 225,183
+onglet « Vocals Microphone » @ 395,183
+onglet « Remix Split » [coupé] @ 528,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+bouton « G » [coupé] @ 70,268
+bouton « E » [coupé] @ 133,268
+bouton « – » [coupé] @ 197,269
+bouton « – » [coupé] @ 261,269
+bouton « G » [coupé] @ 325,269
+bouton « – » [coupé] @ 389,269
+bouton « – » [coupé] @ 453,269
+bouton « – » [coupé] @ 517,269
+bouton « – » @ 70,326
+bouton « C# » @ 133,326
+bouton « C ⌒ » @ 197,327
+bouton « – » @ 261,327
+bouton « G » @ 325,327
+bouton « – » @ 389,327
+bouton « – » @ 453,327
+bouton « G » @ 517,327
+texte « Tap a step to edit it. Solid colour = accent, ⌒ = slide, ↑ = octave up (Up), ↓ = octave down (Down), – = rest, 🔒 = kept by the generator. » @ 294,421
+bouton (cadenas) « Lock » @ 478,561
+titre « STEP 2 » @ 123,561
+bouton « ? » @ 183,561
+texte « E » @ 52,629
+bouton « C » @ 78,733
+bouton « C# » @ 113,703
+bouton « D » @ 150,733
+bouton « D# » @ 185,703
+bouton « E » @ 222,733
+bouton « F » @ 294,733
+bouton « F# » @ 329,703
+bouton « G » @ 366,733
+bouton « G# » @ 401,703
+bouton « A » @ 438,733
+bouton « A# » @ 473,703
+bouton « B » @ 510,733
+bouton « Note » [sélectionné] @ 91,853
+bouton « Accent » @ 209,853
+bouton « Slide » @ 329,853
+icône − [coupé] @ 424,930
+icône + [coupé] @ 510,930
+texte « Octave (Down ↓ / Up ↑) » @ 215,936
+texte « 0 » @ 467,937
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ■ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

@@ -1,0 +1,59 @@
+Écran 95 (588x1278)
+icône − @ 135,48
+texte « 140 BPM » @ 205,48
+icône + @ 276,48
+bouton ■ [sélectionné] @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « Stop all » @ 535,48
+icône ← @ 45,48
+icône − @ 448,135
+icône + @ 537,135
+texte « Pads » @ 385,135
+texte « 8 » @ 492,135
+texte « Tap: play · long press: change » @ 182,135
+icône ◎ @ 80,385
+texte « Drums » @ 80,391
+texte « 4 bars » @ 81,419
+icône (éclair) @ 223,385
+texte « Stabs » @ 224,391
+texte « 4 bars » @ 224,419
+icône (éclair) @ 366,385
+texte « Lead » @ 367,391
+texte « 4 bars » @ 367,419
+icône (étincelles) [allumé] @ 508,385
+texte « Impact » @ 509,391
+texte « once » @ 509,419
+icône (tête qui parle) @ 80,528
+texte « Vocals » @ 81,534
+texte « 4 bars » @ 81,562
+icône ♪ @ 223,528
+texte « Song 4 bars » @ 223,545
+texte « 4 bars » @ 224,576
+dessin « Pad 7 · empty » @ 366,528
+texte « + » @ 367,529
+dessin « Pad 8 · empty » @ 508,528
+texte « + » @ 509,529
+icône ✕ @ 546,651
+texte « Live effects » @ 276,651
+bouton (flèche en rond) « Reset all » @ 180,723
+bouton (cadenas ouvert) « Lock » [état « effects stop when your finger lifts »] @ 423,723
+bouton (roue dentée) @ 537,723
+texte « THE EFFECT » @ 98,781
+bouton « DJ filter » [sélectionné] @ 74,840
+bouton « Space » @ 192,840
+bouton « Drums » @ 400,840
+bouton « Acid 303 » [coupé] @ 522,840
+texte « Tracks: » @ 294,840
+texte « HOW IT PLAYS » @ 110,898
+bouton « Press » [sélectionné] @ 72,954
+texte « Hold » @ 173,954
+texte « Repeat » @ 281,954
+texte « Dub » @ 382,954
+texte « Build-up » @ 496,954
+texte « ↑ Resonance » @ 86,1008
+texte « Let go: it all comes back » @ 368,1008
+dessin @ 294,1113
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

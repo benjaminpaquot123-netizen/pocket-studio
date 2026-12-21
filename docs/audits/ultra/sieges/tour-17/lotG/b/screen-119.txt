@@ -1,0 +1,8 @@
+Écran 119 (588x1278)
+dessin @ 294,639
+dessin @ 294,852
+texte « Your take: 2 bars » @ 158,909
+texte « Where should it go? It loops at the song's tempo. » @ 267,963
+bouton « On empty pad B1 » @ 294,1032
+bouton « In a Live block » @ 294,1122
+texte « Throw it away » @ 294,1212

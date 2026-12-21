@@ -1,0 +1,16 @@
+Écran 82 (588x1278)
+texte « What do you want to move? » @ 289,175
+texte « 1. Choose the track: » @ 150,238
+bouton « Drums » @ 117,307
+bouton « Acid 303 » @ 270,307
+bouton « Square lead » [sélectionné] @ 144,388
+bouton « Remix » @ 310,388
+bouton « Shared reverb and echo » @ 204,469
+texte « 2. What moves on “Square lead”: » @ 218,538
+texte « Square lead » @ 138,589
+bouton « Filter (sweep) Adds a filter to this track and makes it open or close: the effect heard most. » @ 294,670
+bouton « Volume Louder or quieter: fades, entries, cuts. » @ 294,776
+bouton « reverb send More or less reverb: space, distance. » @ 294,869
+bouton « echo send More or less echo: repeats in time. » @ 294,962
+texte « See 1 other setting » [coupé] @ 163,1015
+texte « Close » @ 489,1091

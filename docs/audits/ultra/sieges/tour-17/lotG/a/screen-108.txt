@@ -1,0 +1,5 @@
+Écran 108 (588x1278)
+texte « Autoriser BenStudio à enregistrer des contenus audio ? » @ 294,532
+bouton « Lorsque vous utilisez l'appli » @ 294,615
+bouton « Uniquement cette fois-ci » @ 294,687
+bouton « Ne pas autoriser » @ 294,759

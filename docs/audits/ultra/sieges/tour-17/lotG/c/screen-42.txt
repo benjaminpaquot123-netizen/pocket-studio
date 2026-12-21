@@ -1,0 +1,12 @@
+Écran 42 (588x1278)
+texte « ¿Qué quieres hacer? » [coupé] @ 240,17
+bouton ✓ « Continuar Simple Mi proyecto 1 Bucle de 1 comp. Guardado ahora mismo » → @ 294,188
+bouton (étincelles) « Nueva canción Un estilo con un toque, o “Hazme un tema”. » → @ 294,425
+bouton (dossier ouvert) « Mis proyectos Abrir otra canción, copiarla o renombrarla. » → @ 294,618
+bouton (quatre vagues) « Remix Separación de pistas: batería, bajo, voz y el resto. » → @ 294,832
+bouton (grille de pads) « Pad Live NUEVO Pads listos para tocar, tus sonidos, efectos live. Suena enseguida. » → @ 294,1066
+bouton ★ ★ ★ → « Retos Escucha un ritmo, repítelo en los pads: gana estrellas. » [coupé] @ 294,1206
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

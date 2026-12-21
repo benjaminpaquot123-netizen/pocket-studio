@@ -1,0 +1,35 @@
+welcome
+padlive
+dialogue:padlive_take_sheet
+dialogue:padlive_pick
+dialogue:padlive_pack_fete
+dialogue:perf_share
+padlive_party
+dialogue:share_progress
+dialogue:« Partager mon morceau · Live-mo »
+dialogue:share_bilan
+dialogue:my_exports
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+tuto_panel/tab_simple_Rythme
+dialogue:projects
+rhythm/tab_simple_Rythme
+synth/tab_simple_Clavier
+dialogue:« Autoriser BenStudio à vous env »
+tab_simple_Clavier
+session/tab_simple_Morceau
+dialogue:part_sheet
+audio_tracks
+dialogue:« Autoriser BenStudio à enregist »
+dialogue:permission_settings
+simple_mix/tab_simple_Mix
+dialogue:mode_switch
+mixer/tab_Mix
+live_grid/tab_Live
+share_sheet/tab_simple_Envoyer
+dialogue:video_sheet
+dialogue:« Partager la vidéo · Mon-premie »

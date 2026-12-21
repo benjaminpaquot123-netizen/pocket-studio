@@ -1,0 +1,17 @@
+Écran 115 (588x1278)
+texte « Hazme un tema » @ 163,36
+icône ✕ @ 546,54
+texte « Paso 1: elige un estilo » @ 153,78
+texte « Esta canción estará en modo Simple. » @ 227,132
+texte « Cambiar » @ 506,132
+texte « Elige un estilo: preparo la batería y luego las partes de la canción. Podrás cambiarlo todo. Toca una tarjeta para leer su descripción, ▶ para escucharla. » @ 294,259
+texte « • BPM: la velocidad de la canción, en pulsos por minuto. » @ 294,395
+bouton (lune) « Tranquilo (Chill, Lo-fi) 6 estilos » ⌃ [état « abierto »] @ 294,507
+bouton « Lo-fi hip-hop Hip-hop · 84 BPM El hip-hop suavecito de los vídeos de “Lofi Girl”, perfecto para estudiar: acordes de jazz en piano eléctrico, una batería aterciopelada y el crujido de un viejo vinilo. Como referencia: Nujabes – Aruarian Dance (2004) » ✓ @ 294,670
+icône ▶ @ 57,622
+bouton ✓ « Deep house House · 120 BPM El house suave y cálido: piano eléctrico aterciopelado, bajo redondo, ambiente de atardecer. Como referencia: Ben Böhmer – Beyond Beliefs (2019) » @ 294,868
+icône ▶ @ 57,820
+bouton ✓ « Amapiano House · 112 BPM El house sudafricano más lento: un bajo que rebota como un tambor de madera (el “log drum”) y un piano jazzy. Como referencia: Tyla – Water (2023) » @ 294,1066
+icône ▶ @ 57,1018
+bouton ✓ « Synthwave 105 BPM El sonido de los 80 vuelto a poner de moda (Stranger Things, Blinding Lights): una caja enorme que resuena, un bajo que pulsa sin parar y notas de sinte en bucle. Como referencia: The Weeknd – Blinding Lights (2019) » [coupé] @ 294,1224
+icône ▶ @ 57,1216

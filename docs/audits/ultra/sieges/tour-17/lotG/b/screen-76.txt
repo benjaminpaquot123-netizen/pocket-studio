@@ -1,0 +1,34 @@
+Écran 76 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 114,42
+texte « 0:02 / 0:16 » @ 223,29
+texte « bar 2.1 / 8 » @ 213,56
+icône ↶ @ 402,42
+icône ↷ [désactivé] @ 474,42
+icône (quatre coins) @ 546,42
+bouton » « Follow » [sélectionné] @ 73,123
+bouton (flèches en boucle) « Loop » @ 206,123
+icône ⇕ @ 308,123
+icône (? dans un rond) @ 386,123
+bouton « 120  BPM » @ 73,192
+texte « A bar 2/8 » [désactivé] @ 218,192
+texte « Parts » @ 44,245
+texte « Bars » @ 40,285
+dessin @ 381,262
+texte « Drums » @ 60,374
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,431
+bouton (casque) [état « off »] @ 125,431
+texte « Acid 303 » @ 72,572
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,629
+bouton (casque) [état « off »] @ 125,629
+texte « Square lead » @ 87,770
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 56,827
+bouton (casque) [état « off »] @ 125,827
+dessin « Timeline: 2 parts, 3 tracks » @ 381,600
+icône (loupe +) @ 534,1017
+icône (loupe −) @ 534,1089
+icône (flèches vers les coins) [sélectionné] @ 534,1161
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

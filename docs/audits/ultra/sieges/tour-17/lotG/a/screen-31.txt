@@ -1,0 +1,37 @@
+Écran 31 (588x1278)
+bouton ✕ @ 54,54
+bouton ■ @ 534,54
+onglet « A » @ 177,54
+onglet « B » [sélectionné] @ 255,54
+onglet « C » @ 333,54
+onglet « D » @ 411,54
+bouton « Ma prise 1 » @ 79,226
+bouton « Stabs 6 » @ 222,226
+dessin « vide, pad B3 » @ 365,226
+dessin « vide, pad B4 » @ 508,226
+dessin « vide, pad B5 » @ 79,477
+dessin « vide, pad B6 » @ 222,477
+dessin « vide, pad B7 » @ 365,477
+dessin « vide, pad B8 » @ 508,477
+dessin « vide, pad B9 » @ 79,728
+dessin « vide, pad B10 » @ 222,728
+dessin « vide, pad B11 » @ 365,728
+dessin « vide, pad B12 » @ 508,728
+dessin « vide, pad B13 » @ 79,978
+dessin « vide, pad B14 » @ 222,978
+dessin « vide, pad B15 » @ 365,978
+dessin « vide, pad B16 » @ 508,978
+bouton ■ « Tout couper » @ 63,1156
+bouton @ 194,1157
+texte « Écho » @ 194,1145
+texte « en sortie » @ 194,1172
+bouton @ 348,1157
+texte « Chute » @ 348,1145
+texte « freinage » @ 348,1172
+bouton @ 502,1157
+texte « Bégaie » @ 502,1145
+texte « 1/16 » @ 502,1172
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

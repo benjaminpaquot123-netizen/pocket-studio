@@ -1,0 +1,4 @@
+Écran 109 (588x1278)
+texte « Le micro est refusé : autorise-le dans les réglages de l'appareil (Autorisations › Micro), puis réessaie. » @ 294,585
+texte « Plus tard » @ 245,687
+texte « Ouvrir les réglages » @ 436,687

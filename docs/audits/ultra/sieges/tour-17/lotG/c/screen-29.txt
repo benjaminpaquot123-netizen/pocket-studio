@@ -1,0 +1,40 @@
+Écran 29 (588x1278)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « esta parte » @ 535,42
+bouton « 116 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône « Parte: A » ▾ @ 89,198
+image ▾ @ 0,0
+bouton « Bombo de estudio FX » @ 84,294
+bouton « Bombo 2 » @ 224,294
+bouton « Caja FX » @ 364,294
+bouton « Caja 2 » @ 504,294
+bouton « Palmada FX » [coupé] @ 84,377
+bouton « Hi-hat I 30 » [coupé] @ 224,377
+bouton « Hi-hat abierto D 30 » [coupé] @ 364,377
+bouton « Tom grave » [coupé] @ 504,377
+texte « La batería Capítulo 2/13 · Paso 1/8 · Fácil » @ 202,463
+icône (liste) « Capítulos » @ 439,464
+icône ⌄ @ 531,464
+texte « Antes de empezar: el kit de la disco está cargado, un kit de batería de verdad, seco. No tienes nada que ajustar. » @ 294,621
+texte « • Kit: todos los sonidos de batería en tus pads (bombo, caja, hi-hat…). » @ 294,758
+texte « ▸ ¿Por qué? » @ 294,823
+bouton ✓ «   Entendido » @ 294,892
+icône ← «  Anterior » @ 112,976
+icône « Siguiente  » → @ 466,976
+icône ↶ « Deshacer » @ 72,1061
+image ↷ @ 185,1048
+bouton ▶ « la canción » @ 304,1061
+texte « 116 Tempo » @ 424,1061
+icône ⋮ « Más » @ 527,1061
+onglet (lignes et note) « Mi canción » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartir » @ 534,1158
+texte « ●  REC » @ 356,1248
+texte « ✎  Anotar » @ 454,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 160,1248

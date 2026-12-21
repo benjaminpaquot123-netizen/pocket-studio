@@ -1,0 +1,12 @@
+Écran 20 (588x1278)
+texte « Changer le son » @ 124,369
+texte « Fermer » @ 497,382
+texte « le pad B2 » @ 80,400
+onglet (éclair) « Stabs et hoovers » [sélectionné] @ 157,457
+onglet ◎ « Kicks » @ 351,457
+onglet ○ « Caisses claires » [coupé] @ 488,457
+bouton ★ « Favoris 1 son » › @ 294,539
+bouton (cotillons) « Fête 22 sons » › @ 294,638
+bouton ♪ « Autres 10 sons » › @ 294,737
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad B2. » @ 294,820
+bouton « Bibliothèque de sons » @ 294,895

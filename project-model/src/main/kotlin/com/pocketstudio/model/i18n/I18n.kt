@@ -90,7 +90,12 @@ object I18n {
     /** One translation file per area and language (they are merged). */
     val AREAS = listOf(
         "common", "home", "rhythm", "song", "synth", "audio", "mixer", "tools", "model", "finish", "master", "parts", "record",
-        "write", "instruments", "learn", "nav", "bugreport", "guide", "a11y", "brand", "plurals", "listen", "tuto", "mixsimple", "retours",
+        "write", "instruments", "learn", "nav", "bugreport", "guide", "a11y", "brand",
+        // Repair plan (2026-12-21, REP-TEXTES-0): one file per REP lot, so that no lot touches this list. No file yet = no text.
+        "rep_planche", "rep_coupe", "rep_mix", "rep_partage", "rep_padlive", "rep_rvm", "rep_guide", "rep_synthe", "rep_morceau",
+        "rep_assistant", "rep_aide", "rep_mots", "tuto_rep1", "tuto_rep2", "tuto_rep3", "tuto_rep4", "rep_approot", "rep_barres",
+        "rep_accueil", "tuto_rep5",
+        "plurals", "listen", "tuto", "mixsimple", "retours",
         "remixvoix",
         // Lot AIDE-SYNTH-1 (2026-12-11): new help and piano-roll texts.
         "aide1",

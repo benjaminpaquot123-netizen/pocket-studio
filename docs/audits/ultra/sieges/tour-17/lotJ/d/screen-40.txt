@@ -1,0 +1,13 @@
+Écran 40 (588x1278)
+dessin @ 294,426
+texte « Compartilhar minha performance » @ 258,504
+icône ✕ @ 522,504
+texte « Sua performance: 0:05 · pads tocados: 3 » @ 233,579
+texte « O som » @ 88,651
+texte « Um só arquivo com seus efeitos, pronto para compartilhar. » @ 294,708
+bouton « M4A · para compartilhar » [sélectionné] @ 199,783
+bouton « WAV · qualidade máx. » @ 187,855
+bouton (trois points reliés) «   Compartilhar o som » @ 294,942
+texte « Faixas separadas » @ 153,1059
+texte « Um arquivo WAV por pad tocado, para retrabalhar em outro app. » @ 294,1116
+bouton (notes sur une pile) «   Compartilhar as faixas » @ 294,1194

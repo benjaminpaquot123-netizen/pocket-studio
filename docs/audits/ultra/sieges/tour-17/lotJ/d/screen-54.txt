@@ -1,0 +1,120 @@
+Écran 54 (588x1278)
+icône ← @ 51,45
+bouton ▶ @ 191,45
+icône − @ 269,45
+texte « 124 Andamento » @ 358,45
+icône + @ 447,45
+texte « REC » @ 528,45
+texte « Pad Live » @ 98,45
+bouton « ? » @ 133,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « Trap » ▾ @ 332,135
+bouton ★ « Desafio » @ 517,135
+bouton « ? » @ 430,135
+bouton @ 171,208
+dessin « Ajustes do pad, pad A1 » @ 158,199
+image (curseurs) @ 159,199
+texte « loop » @ 175,203
+texte « Bateria » @ 171,213
+bouton @ 236,208
+dessin « Ajustes do pad, pad A2 » @ 223,199
+image (curseurs) @ 224,199
+texte « loop » @ 240,203
+texte « Pad » @ 230,213
+bouton @ 301,208
+dessin « Ajustes do pad, pad A3 » @ 288,199
+image (curseurs) @ 289,199
+texte « batida » @ 305,203
+texte « Impacto » @ 301,213
+bouton @ 366,208
+dessin « Ajustes do pad, pad A4 » @ 353,199
+image (curseurs) @ 354,199
+texte « loop » @ 370,203
+texte « Voz » @ 360,213
+bouton ▶ @ 424,208
+bouton @ 171,259
+dessin « Ajustes do pad, pad A5 » @ 158,250
+image (curseurs) @ 159,250
+texte « loop » @ 175,254
+texte « Música 4 compassos » @ 171,264
+bouton @ 236,259
+texte « + » @ 237,259
+bouton @ 301,259
+texte « + » @ 302,259
+bouton @ 366,259
+texte « + » @ 367,259
+bouton ▶ @ 424,259
+bouton @ 171,310
+dessin « Ajustes do pad, pad A9 » @ 158,301
+image (curseurs) @ 159,301
+texte « batida » @ 175,305
+texte « Buzina » @ 171,315
+bouton @ 236,310
+dessin « Ajustes do pad, pad A10 » @ 223,301
+image (curseurs) @ 224,301
+texte « batida » @ 240,305
+texte « “Go!” » @ 235,315
+bouton @ 301,310
+dessin « Ajustes do pad, pad A11 » @ 288,301
+image (curseurs) @ 289,301
+texte « batida » @ 305,305
+texte « Queda » @ 301,315
+bouton @ 366,310
+dessin « Ajustes do pad, pad A12 » @ 353,301
+image (curseurs) @ 354,301
+texte « batida » @ 370,305
+texte « Buzina longa » @ 366,315
+bouton ▶ @ 424,310
+bouton @ 171,361
+dessin « Ajustes do pad, pad A13 » @ 158,352
+image (curseurs) @ 159,352
+texte « Impacto » @ 171,366
+texte « batida » @ 175,356
+bouton @ 236,361
+dessin « Ajustes do pad, pad A14 » @ 223,352
+image (curseurs) @ 224,352
+texte « Laser » @ 235,366
+texte « batida » @ 240,356
+bouton @ 301,361
+dessin « Ajustes do pad, pad A15 » @ 288,352
+image (curseurs) @ 289,352
+texte « “Go go go!” » @ 301,366
+texte « batida » @ 305,356
+bouton @ 366,361
+dessin « Ajustes do pad, pad A16 » @ 353,352
+image (curseurs) @ 354,352
+texte « Sirene » @ 366,366
+texte « segurar » @ 370,356
+bouton ▶ @ 424,361
+icône ↶ «  Cancelar » @ 488,429
+texte « Pads do pack Trap » @ 218,429
+icône ✕ @ 516,531
+texte « Desafio 1 · Bum bum » @ 236,531
+bouton « ? » @ 458,531
+texte « Perfeito! 4 de 4. » @ 294,594
+bouton ★ « 1 » ★ ★ @ 76,657
+bouton ☆ « 2 » ☆ ☆ @ 163,657
+bouton ☆ « 3 » ☆ ☆ @ 250,657
+bouton ☆ « 4 » ☆ ☆ @ 337,657
+bouton ☆ « 5 » ☆ ☆ @ 424,657
+bouton ☆ « 6 » ☆ ☆ @ 511,657
+dessin « Tempo: 120 batidas por minuto » @ 52,735
+dessin « Ritmo · batidas: 4 · acertos: 4 » @ 318,735
+image ★ ★ ★ @ 294,804
+bouton ↻ « Jogar de novo » @ 162,879
+bouton → « Próximo desafio » @ 426,879
+bouton ↶ « Desfazer » @ 107,981
+bouton (quatre carrés) « Blocos » @ 294,981
+bouton (curseurs) « Efeitos » @ 481,981
+bouton (cotillons) « Pads grandes » @ 140,1062
+bouton « ? » @ 548,1062
+bouton ■ « Parar tudo » @ 66,1159
+bouton « Gravar o que eu toco » @ 254,1152
+bouton ⌃ « Menos » @ 482,1152
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

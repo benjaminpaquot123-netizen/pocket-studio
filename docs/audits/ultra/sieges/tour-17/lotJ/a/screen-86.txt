@@ -1,0 +1,44 @@
+Écran 86 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ■ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقطع تكرار المازورة 4/8 » ▾ @ 360,126
+bouton « 84  السرعة » @ 521,126
+bouton (flèches en boucle) « تكرار » [allumé, état « يعمل »] @ 141,126
+bouton « ? » @ 45,126
+texte « تسجيلك: نوتتان » @ 498,207
+bouton « حفظ » @ 484,273
+bouton « ضبط على الإيقاع » @ 294,273
+bouton « إعادة » @ 104,273
+texte « المكس » @ 530,359
+texte «  · ليل بيروت » @ 441,359
+bouton « ? » @ 371,359
+bouton « ■ إيقاف » [sélectionné] @ 269,362
+bouton « ? » @ 190,359
+bouton « ↺ إعادة الكل » @ 495,440
+texte « دورك: ارفع ما يجب أن يُسمع، واخفض ما يزعج. المس ▶ لتسمع مسارًا وحده. » @ 291,533
+bouton « الطبول ▸ » [état « مغلق »] @ 513,629
+curseur [état « عادي », à 80 %, poignée @ 504,723] @ 504,806
+texte « Acid 303 » @ 372,629
+curseur [état « عادي », à 80 %, poignée @ 372,723] @ 372,806
+texte « باص » @ 249,629
+curseur [état « عادي », à 80 %, poignée @ 249,723] @ 249,806
+texte « باد » @ 126,629
+curseur [état « عادي », à 80 %, poignée @ 126,723] @ 126,806
+bouton › @ 42,878
+bouton (boussole) « المرشد  · الطبل الكبير («البوم») 38 % » ⌃ [état « مطويّ »] @ 294,986
+icône ↶ « تراجع » @ 516,1060
+image ↷ @ 408,1046
+bouton ▶ « الأغنية » @ 300,1060
+texte « 84 السرعة » @ 186,1060
+icône ⋮ « المزيد » @ 72,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1158
+onglet (curseurs) « المكس » [sélectionné] @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

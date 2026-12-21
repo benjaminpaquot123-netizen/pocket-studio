@@ -1,0 +1,37 @@
+Écran 44 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton ← « 더보기  · 사운드 » @ 517,180
+texte « 테스트 톤 » @ 106,271
+texte « 오디오 엔진이 제대로 소리 나는지 확인하는 순수한 음. » @ 294,338
+titre « 테스트 오실레이터 » @ 149,416
+bouton ▶ « 재생 » [désactivé] @ 517,494
+texte « 피치 » @ 455,599
+texte « A4 · 440 Hz » @ 925,599
+curseur [état « 440 Hz », à 60 %, poignée @ 610,665] @ 517,665
+texte « Volume » @ 493,731
+texte « 50% » @ 962,731
+curseur [état « 50% », à 50 %, poignée @ 517,797] @ 517,797
+titre « 오디오 스트림 » [coupé] @ 130,909
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

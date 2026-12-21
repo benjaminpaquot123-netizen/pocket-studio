@@ -1,0 +1,12 @@
+Écran 76 (540x1170)
+texte « BenStudio » @ 156,72
+texte « Que veux-tu faire ? » @ 220,132
+bouton ✓ « Continuer Simple Mon premier rythme Boucle de 1 mes. Sauvegardé il y a 3 min » → @ 270,318
+bouton (étincelles) « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » → @ 270,568
+bouton (dossier ouvert) « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » → @ 270,754
+bouton (quatre vagues) « Remix Séparation des pistes : batterie, basse, voix et le reste. » → @ 270,931
+bouton « ↓ 6 autres » @ 438,1056
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,20 @@
+Écran 3 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 1 : choisis un style » @ 135,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 270,225
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 270,330
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 270,417
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 270,513
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 270,609
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 270,705
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 270,801
+bouton ♪ « Autres 4 styles » ⌄ [état « fermé »] @ 270,897
+titre « PACKS TÉLÉCHARGÉS » @ 199,1002
+bouton « ? » @ 335,1002
+texte « Supprimer » @ 425,1072
+texte « Acid techno · 2 sons » @ 197,1072
+texte « Supprimer » [coupé] @ 425,1148
+texte « Afro house · 3 sons » [coupé] @ 197,1154

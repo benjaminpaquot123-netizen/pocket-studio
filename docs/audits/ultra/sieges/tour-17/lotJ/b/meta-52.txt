@@ -1,0 +1,2 @@
+route=guide_panel/tab_Structure
+nouvelle=1

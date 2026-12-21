@@ -1,0 +1,51 @@
+Écran 36 (540x1170)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 84  BPM » @ 65,114
+icône « Refrain mes. 12/16 » ▾ @ 212,114
+bouton (flèches en boucle) [état « désactivé »] @ 414,114
+bouton « ? » @ 495,114
+onglet « Ligne du temps » [sélectionné] @ 104,183
+onglet « Parties » @ 247,183
+bouton » [sélectionné] @ 343,183
+bouton (flèches en boucle) @ 415,183
+icône (courbe) [coupé, sélectionné] @ 464,183
+icône (quatre coins) @ 504,183
+texte « Parties » @ 53,245
+texte « Mesures » @ 60,285
+dessin @ 357,262
+icône (loupe +) @ 486,279
+icône (loupe −) @ 486,351
+icône (flèches vers les coins) [sélectionné] @ 486,414
+texte « Batterie » @ 66,327
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,370
+bouton (casque) [état « désactivé »] @ 125,370
+texte « Basse » @ 58,411
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 56,450
+bouton (casque) [coupé, état « désactivé »] @ 125,450
+dessin « Ligne du temps : 5 passages · 3 parties différentes, 7 pistes » [coupé] @ 357,382
+bouton (boussole) « Guide  · Enregistre une mélodie 29 % » ⌄ [état « ouvert »] @ 270,498
+texte « POUR COMMENCER » @ 270,546
+texte « Enregistre une mélodie » @ 226,591
+texte « Touche « ● Enregistrer ma mélodie » et joue quelques notes : le clavier reste dans la gamme, aucune fausse note. » @ 270,669
+texte « → » @ 61,750
+texte « À toi : touche « Ouvrir le clavier ». » @ 277,747
+bouton « ↗ Ouvrir le clavier » @ 270,819
+bouton « ↓ La suite » @ 270,888
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 84 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

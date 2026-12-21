@@ -1,0 +1,16 @@
+Écran 77 (588x1278)
+bouton @ 294,549
+bouton « Bateria · bloco A Esta casa está vazia. O que você coloca nela? » @ 294,759
+bouton ● « Tocar e gravar aqui Toque nos pads ou nas notas. Toque na casa de novo para parar: o loop se encaixa no compasso. » @ 294,637
+bouton ♪ « Um som da minha biblioteca Seus sons guardados, suas gravações, seus loops. » @ 294,792
+bouton (deux feuilles) « Copiar outra casa Depois toque na casa a copiar. » @ 294,921
+texte « Cancelar » @ 294,1023
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

@@ -1,0 +1,20 @@
+Écran 5 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 1 : choisis un style » @ 135,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 270,225
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 270,330
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌃ [état « ouvert »] @ 270,417
+bouton « Lo-fi hip-hop Hip-hop · 84 BPM Le hip-hop tout doux des vidéos « Lofi Girl », parfait pour réviser : des accords jazz au piano électrique, une batterie feutrée et le craquement d'un vieux vinyle. Pour l'idée : Nujabes – Aruarian Dance (2004) » ✓ @ 270,546
+dessin @ 57,516
+dessin @ 57,516
+bouton ✓ « Deep house House · 120 BPM La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » @ 270,708
+icône ▶ @ 57,678
+bouton ✓ « Amapiano House · 112 BPM La house sud-africaine plus lente : une basse qui rebondit comme un tambour de bois (le « log drum ») et un piano jazzy. Pour l'idée : Tyla – Water (2023) » @ 270,870
+icône ▶ @ 57,840
+bouton ✓ « Synthwave 105 BPM Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. Pour l'idée : The Weeknd – Blinding Lights (2019) » @ 270,1032
+icône ▶ @ 57,1002
+bouton ✓ « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : Nekfeu – On verra (2015) » [coupé] @ 270,1144
+icône ▶ [coupé] @ 57,1152

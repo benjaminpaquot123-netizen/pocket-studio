@@ -1,0 +1,60 @@
+Écran 90 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ■ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقطع تكرار المازورة 7/8 » ▾ @ 360,126
+bouton « 84  السرعة » @ 521,126
+bouton (flèches en boucle) « تكرار » [allumé, état « يعمل »] @ 141,126
+bouton « ? » @ 45,126
+bouton « باص 808 1 · Sélection Lo-fi » @ 456,210
+bouton « باد Nappe 1 · Sélection Drill » @ 207,210
+bouton « اللحن لحن مفلتر » [coupé] @ 49,210
+image → @ 10,211
+icône (flèches en boucle) « الجزء: B · مقطع » ▾ @ 474,288
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 378,334
+texte « + » @ 300,407
+texte « − » @ 128,407
+bouton « 1/8 » [coupé, sélectionné] @ 523,407
+bouton « 1/16 » @ 446,407
+texte «   نوتة » @ 373,407
+texte « 8 مازورات » @ 214,407
+texte « تكرار » @ 59,407
+texte « ? » [coupé] @ 544,488
+texte « 100% » @ 492,488
+texte « ضبط 50% » @ 375,488
+bouton « باص شبحي » @ 235,488
+bouton « الكوردات » @ 102,488
+bouton « 8 » @ 516,557
+bouton « 7 » @ 460,557
+bouton « 6 » @ 404,557
+bouton « 5 » @ 348,557
+bouton « 4 » @ 292,557
+bouton « 3 » @ 236,557
+bouton « 2 » @ 180,557
+bouton « 1 » @ 124,557
+texte « مازورة » @ 69,548
+dessin [coupé] @ 321,806
+dessin « صول♭3 » @ 69,620
+dessin « فا3 » @ 69,680
+dessin « مي3 » @ 69,740
+dessin « مي♭3 » @ 69,800
+dessin « ري3 » @ 69,860
+dessin « ري♭3 » @ 69,920
+texte « دو3 » @ 69,980
+dessin « سي2 » [coupé] @ 69,1016
+icône ↶ « تراجع » @ 533,1060
+image ↷ @ 442,1046
+bouton ▶ « الأغنية » @ 351,1060
+texte « 84 السرعة » @ 255,1060
+icône ⋮ « المزيد » @ 158,1060
+icône (boussole) « المرشد 38 % » [état « مطويّ »] @ 61,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

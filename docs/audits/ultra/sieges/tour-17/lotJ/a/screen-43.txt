@@ -1,0 +1,44 @@
+Écran 43 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « النهاية المازورة 61/64 » ▾ @ 369,126
+bouton « 84  BPM » @ 523,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+image (courbe) @ 0,0
+titre « ملفات أخرى » @ 481,210
+bouton (touches de piano) « إنشاء ملف MIDI للنوتات (الأغنية كلها) » › @ 294,282
+texte « محفوظ في Music › BenStudio: ليل-بيروت-الأغنية-20261221-231607.mid » @ 294,366
+texte « ماذا » @ 531,426
+bouton « الأغنية كلها » [sélectionné] @ 478,492
+bouton « الجزء المتكرر » @ 325,492
+texte « كل أجزاء البنية، بالترتيب. » @ 459,556
+texte « الصيغة » @ 520,607
+bouton « ? » @ 472,606
+bouton « M4A · للمشاركة » [sélectionné] @ 454,676
+bouton « WAV · أعلى جودة » @ 254,676
+texte « أصغر بنحو عشر مرات، يعمل على كل الأجهزة: للمشاركة. » @ 357,740
+texte « علوّ الصوت المستهدف » @ 463,791
+bouton « ? » @ 359,790
+bouton « البث · −14 LUFS » @ 447,854
+bouton « Club · −8 LUFS » @ 240,854
+bouton « تلقائي (Lo-fi hip-hop) · −12 LUFS » [coupé, sélectionné] @ 361,930
+bouton « إيقاف » [coupé] @ 120,930
+bouton (boussole) « المرشد  · تغيير صوت 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ▶ « الأغنية » @ 255,1060
+texte « 84 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » [sélectionné] @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

@@ -1,0 +1,5 @@
+Écran 124 (588x1278)
+texte « Esvaziar a lixeira? » @ 191,543
+texte « A música da lixeira e seus sons serão apagados de vez. Não dá para desfazer. » @ 294,621
+texte « Cancelar » @ 367,723
+texte « Limpar » @ 498,723

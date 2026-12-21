@@ -1,0 +1,8 @@
+Écran 69 (540x1170)
+texte « Mes fichiers » @ 143,409
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 270,511
+texte « Mon-premier-son-morceau-
+20261221-231639.m4a » @ 176,613
+texte « Partager » @ 441,626
+texte « 21 déc. 2026 23:16 · 8,4 Mo » @ 162,656
+texte « Fermer » @ 449,748

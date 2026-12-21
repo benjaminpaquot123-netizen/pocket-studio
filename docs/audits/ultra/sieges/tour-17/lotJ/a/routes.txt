@@ -1,0 +1,43 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« شارك أغنيتي · ليل-بيروت-الأغني »
+dialogue:share_bilan
+dialogue:my_exports
+dialogue:« مشاركة الملف · ليل-بيروت-الأغن »
+dialogue:video_sheet
+dialogue:« مشاركة الفيديو · ليل-بيروت-vid »
+dialogue:« مشاركة الأغنية (‎.zip) · ليل-ب »
+console/tab_Mix
+launch
+dialogue:share_sheet
+dialogue:« مشاركة الأغنية · ليل-بيروت-الأ »
+dialogue:projects
+dialogue:project_opening_p-0fcbf1ec
+dialogue:project_delete_p-2f61bf70
+timeline_screen/tab_Structure
+help_labels
+dialogue:mode_switch
+simple_tracks/tab_simple_Morceau
+dialogue:sound_chooser
+dialogue:play_from_menu
+rhythm/tab_simple_Rythme
+tab_simple_Clavier
+synth/tab_simple_Clavier
+tab_simple_Mix
+plus
+settings
+?
+live_grid
+dialogue:live_leave_dialog
+dialogue:versions_sheet
+audio_tracks
+help_page
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+tuto_panel/tab_simple_Rythme
+dialogue:remix_home

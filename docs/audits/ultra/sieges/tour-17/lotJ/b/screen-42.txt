@@ -1,0 +1,33 @@
+Écran 42 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton (drapeau) « 가이드와 함께 내 첫 곡 첫 카드들, 스타일부터 공유까지 » › [coupé] @ 518,167
+bouton (livre ouvert) « 들어 보는 음악 용어 단어마다 소리 예시와 함께 » › @ 518,247
+bouton (roue dentée) « 설정 언어, 테마, 크기, 사운드, 간단 모드 » › @ 518,352
+bouton (interrupteur) « 간단 모드로 전환 탭 다섯 개: 내 곡, 리듬, 건반, 믹스, 공유 » › @ 518,457
+bouton (touches de piano) « MIDI 키보드 키보드 연결, 노브 학습 » › @ 518,562
+bouton (chronomètre) « 레이턴시 박에 맞는 테이크를 위해 마이크 지연 측정 » › @ 518,667
+bouton (casque) « 백그라운드 재생 화면이 꺼져도 음악이 계속돼요 » › @ 518,772
+bouton (haut-parleur et ondes) « 테스트 톤 출력 확인용 440 Hz A음 » › @ 518,874
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

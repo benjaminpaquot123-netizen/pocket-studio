@@ -1,0 +1,29 @@
+Écran 113 (1035x1243)
+dessin @ 518,196
+texte « 신스의 사운드 » @ 156,268
+texte « 닫기 » @ 930,268
+texte « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » @ 291,333
+champ (loupe) contenu « 가야금 » @ 518,404
+icône ✕ @ 938,404
+texte « 사운드를 찾지 못했어요. 다른 단어로 찾거나 아래에서 팩을 더 받으세요. » @ 370,473
+bouton (dé) « 랜덤 » @ 287,549
+bouton ★ « 이 사운드 저장 » @ 749,549
+texte « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » @ 325,611
+titre « 리얼 악기 » @ 119,654
+texte « 노트 하나하나 녹음했어요. 한 번만 받으면 돼요 (Wi-Fi 권장). 그동안 트랙은 신스 사운드로 재생돼요. » @ 453,694
+bouton (touches de piano) « 그랜드 피아노 다운로드 필요: 11 MB » @ 287,768
+icône ▶ @ 464,768
+bouton (touches de piano) « 콘서트 피아노 다운로드 필요: 16 MB » @ 749,768
+icône ▶ @ 926,768
+bouton (vagues) « 스트링 다운로드 필요: 9 MB » @ 287,876
+icône ▶ @ 464,876
+bouton (vagues) « 피치카토 현악 다운로드 필요: 2 MB » @ 749,876
+icône ▶ @ 926,876
+bouton (mégaphone) « 브라스 다운로드 필요: 6 MB » @ 287,984
+icône ▶ @ 464,984
+bouton (souffle) « 목관악기 다운로드 필요: 7 MB » @ 749,984
+icône ▶ @ 926,984
+bouton ♪ « 하프 다운로드 필요: 4 MB » @ 287,1092
+icône ▶ @ 464,1092
+bouton (barres de son) « 808 베이스 노트 사이를 미끄러져요, 다운로드 필요 없음 » @ 749,1087
+texte « 녹음 출처: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, 퍼블릭 도메인), VS Chamber Orchestra (Versilian Studios, CC0). » @ 518,1179

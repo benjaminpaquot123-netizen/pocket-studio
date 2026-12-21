@@ -1,0 +1,17 @@
+Écran 23 (540x1170)
+dessin @ 270,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+champ (loupe) « Chercher un son (caisse, conga, sirène…) » contenu «  » @ 270,288
+bouton (vagues) « Basses 16 sons » › @ 270,403
+bouton (éclair) « Mélodies 6 sons » › @ 270,502
+bouton (nuage) « Nappes 4 sons » › @ 270,601
+bouton (points épars) « Son court 4 sons » › @ 270,700
+bouton (touches de piano) « Claviers 2 sons » › @ 270,799
+bouton (étincelles) « Effets 2 sons » › @ 270,898
+bouton (dé) « Au hasard » @ 144,990
+bouton ★ « Garder ce son » @ 396,990
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,1065
+titre « INSTRUMENTS RÉELS » @ 152,1119
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » [coupé] @ 270,1156

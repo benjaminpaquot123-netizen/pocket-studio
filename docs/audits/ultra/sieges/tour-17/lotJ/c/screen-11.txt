@@ -1,0 +1,30 @@
+Écran 11 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 3 sur 11 · Lo-fi hip-hop » @ 155,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 270,234
+titre « KICK (GROSSE CAISSE) » @ 136,354
+texte « Utiliser cette ligne » @ 325,354
+bouton [allumé] @ 459,354
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 270,456
+texte « En Lo-fi hip-hop : kick doux et peu chargé, qui change un peu d'une mesure à l'autre. » @ 270,552
+texte « • Kick : la grosse caisse, le « boum » grave de la batterie. » @ 270,621
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » @ 270,678
+texte « 1 » @ 69,749
+texte « 2 » @ 124,749
+texte « 3 » @ 180,749
+texte « 4 » @ 236,749
+texte « 1 » @ 303,749
+texte « 2 » @ 358,749
+texte « 3 » @ 414,749
+texte « 4 » @ 470,749
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 270,800
+texte « Joue dans Couplet et Refrain » @ 192,854
+titre « CHOISIS LE SON » @ 134,971
+bouton ▶ «   Avec le rythme » @ 362,971
+icône ← [coupé] @ 78,1049
+texte « Pour ce style » @ 306,1055
+bouton « Retour » @ 139,1116
+bouton « Suivant » @ 400,1116

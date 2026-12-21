@@ -1,0 +1,19 @@
+Écran 23 (588x1278)
+texte « Trocar o som » @ 113,368
+texte « Fechar » @ 498,381
+texte « o pad B3 » @ 77,399
+onglet (éclair) « Stabs e hoovers » @ 153,456
+onglet ◎ « Kicks » [sélectionné] @ 344,456
+onglet ○ « Caixas » @ 484,456
+icône ← @ 72,531
+texte « Sons embutidos » @ 330,531
+bouton ◎ « Kick » @ 294,627
+icône ▶ @ 311,627
+icône ☆ @ 383,627
+bouton « Usar » @ 479,627
+bouton (barres de son) « Kick 2 Tocando… » [sélectionné] @ 294,735
+icône (barres de son) @ 311,735
+icône ☆ @ 383,735
+bouton « Usar » @ 479,735
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad B3. » @ 294,822
+bouton « Biblioteca de sons » @ 294,897

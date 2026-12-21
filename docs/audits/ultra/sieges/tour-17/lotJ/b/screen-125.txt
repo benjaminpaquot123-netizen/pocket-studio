@@ -1,0 +1,49 @@
+Écran 125 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « A 마디 1/2 » ▾ @ 218,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+onglet « 드럼 16패드 » @ 68,183
+onglet « Acid 303 애시드 루프 » @ 209,183
+onglet « 보컬 마이크 » @ 348,183
+onglet « 리믹스 분리 » @ 468,183
+bouton « 신스 » @ 576,183
+bouton + «  트랙 » @ 700,183
+onglet « 오디오 트랙 » @ 86,258
+onglet « 리믹스 » @ 227,258
+onglet « 튜너 » [sélectionné] @ 362,258
+onglet « 생성 » @ 497,258
+titre « 악기 조율하기 » @ 280,363
+bouton « ? » @ 362,363
+texte « 마이크를 열 수 없었어요 (권한 문제, 또는 다른 테이크가 진행 중). » @ 502,415
+texte « — » @ 518,503
+texte « 기타 (표준 튜닝) » @ 241,708
+texte « E2 » @ 229,764
+texte « A2 » @ 344,764
+texte « D3 » @ 459,764
+texte « G3 » @ 574,764
+texte « B3 » @ 690,764
+texte « E4 » @ 806,764
+texte « 오디오 트랙을 녹음하기 전에 기타, 베이스, 목소리를 튜닝하세요. » @ 518,856
+bouton (boussole) « 가이드  · 멜로디 더하기 27 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

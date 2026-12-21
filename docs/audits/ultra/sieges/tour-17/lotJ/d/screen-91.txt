@@ -1,0 +1,13 @@
+Écran 91 (588x1278)
+dessin @ 294,531
+texte « Fechar » @ 510,603
+texte « Som de: Acid 303 » @ 165,603
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 294,681
+icône ← @ 60,759
+texte « Clássicos » @ 330,759
+bouton (vagues) (dents de scie) « Acid básico Brilhante » [sélectionné] @ 294,850
+bouton (vagues) (dents de scie) « Squelchy Brilhante · cortante » @ 294,949
+bouton (vagues) (créneaux) « Da Funk Oco » @ 294,1048
+bouton (dé) « Aleatório » @ 156,1140
+bouton ★ « Guardar este som » @ 432,1140
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 294,1215

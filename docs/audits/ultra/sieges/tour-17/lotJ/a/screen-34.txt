@@ -1,0 +1,37 @@
+Écran 34 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « لازمة 2 المازورة 60/64 » ▾ @ 366,126
+bouton « 84  السرعة » @ 521,126
+bouton « ? » @ 45,126
+bouton « تلقائي (النمط) » [coupé, sélectionné] @ 476,187
+bouton « إيقاف » [coupé] @ 338,187
+bouton « ? » [coupé] @ 260,180
+texte (rond coché) « كل شيء جاهز: لا عزف منفرد مفعّل، ولا مسار مكتوم. » @ 294,242
+bouton (clap de cinéma) «   فيديو لمواقع التواصل · 30 ث » @ 294,314
+bouton (notes sur une pile) « ملفات أخرى مسارًا بمسار، MIDI، FLAC… (ينتقل إلى وضع المحترف) » › @ 315,425
+bouton « ? » @ 51,425
+bouton (boîte, flèche vers le bas) « مشاركة الأغنية (‎.zip) لجهاز آخر أو كنسخة احتياطية » › @ 315,542
+bouton « ? » @ 51,542
+bouton « M4A · للمشاركة » [sélectionné] @ 466,692
+bouton « WAV · أعلى جودة » @ 263,692
+bouton (trois points reliés) «   مشاركة » @ 294,788
+bouton (dossier) « ملفاتي اعثر عليها وشاركها: M4A، WAV، فيديو، ‎.zip » › @ 315,890
+bouton « ? » @ 51,890
+bouton (boussole) « المرشد  · تغيير صوت 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône ↶ « تراجع » @ 516,1060
+image ↷ @ 408,1046
+bouton ■ « الأغنية » @ 300,1060
+texte « 84 السرعة » @ 186,1060
+icône ⋮ « المزيد » @ 72,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

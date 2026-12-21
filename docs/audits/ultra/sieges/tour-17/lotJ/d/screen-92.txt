@@ -1,0 +1,12 @@
+Écran 92 (588x1278)
+dessin @ 294,483
+texte « Som de: Acid 303 » @ 165,555
+texte « Fechar » @ 510,555
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 294,633
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 294,735
+bouton (vagues) « Clássicos 3 sons » › @ 294,850
+bouton (éclair) « Sujos 2 sons » › @ 294,949
+bouton (nuage) « Suave 2 sons » › @ 294,1048
+bouton (dé) « Aleatório » @ 156,1140
+bouton ★ « Guardar este som » @ 432,1140
+texte « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » @ 294,1215

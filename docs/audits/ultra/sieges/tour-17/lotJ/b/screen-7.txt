@@ -1,0 +1,92 @@
+Écran 7 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 298,42
+texte « 프로 » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « Acid 303 애시드 루프 » @ 209,183
+onglet « 보컬 마이크 » @ 348,183
+onglet « 리믹스 분리 » @ 468,183
+bouton « 신스 » @ 576,183
+bouton + «  트랙 » @ 700,183
+texte « 파트: A » @ 51,243
+bouton « 킥 » @ 75,331
+bouton « 킥 2 » @ 200,331
+bouton « 스네어 » @ 325,331
+bouton « 스네어 2 » @ 450,331
+bouton « 클랩 » @ 75,437
+bouton « 하이햇 » @ 200,437
+bouton « 오픈 하이햇 » @ 325,437
+bouton « 로우 탐 » @ 450,437
+bouton « 미드 탐 » @ 75,543
+bouton « 하이 탐 » @ 200,543
+bouton « 림 » @ 325,543
+bouton « 카우벨 » @ 450,543
+bouton « 심벌 » @ 75,649
+bouton « 셰이커 » @ 200,649
+bouton « 콩가 » @ 325,649
+bouton « 잽 » @ 450,649
+bouton « 킷: 클래식 » ▾ @ 100,743
+texte « 패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기. » @ 351,743
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé] @ 413,833
+bouton ● «  내 패드 녹음 » @ 112,833
+icône (chronomètre) «  1 » @ 262,833
+titre « 스텝: 킥 » @ 629,342
+bouton « ? » @ 687,342
+bouton « 모든 패드 » @ 927,343
+bouton « 1 » [état « 히트, 세기 100 % »] @ 575,423
+bouton [état « 비어 있음 »] @ 632,422
+bouton [état « 비어 있음 »] @ 688,422
+bouton [état « 비어 있음 »] @ 744,422
+bouton « 2 » [état « 히트, 세기 100 % »] @ 800,422
+bouton [état « 비어 있음 »] @ 856,422
+bouton [état « 비어 있음 »] @ 912,422
+bouton [état « 비어 있음 »] @ 968,422
+bouton « 3 » [état « 히트, 세기 100 % »] @ 575,493
+bouton [état « 비어 있음 »] @ 632,492
+bouton [état « 비어 있음 »] @ 688,492
+bouton [état « 비어 있음 »] @ 744,492
+bouton « 4 » [état « 히트, 세기 100 % »] @ 800,492
+bouton [état « 비어 있음 »] @ 856,492
+bouton [état « 비어 있음 »] @ 912,492
+bouton [état « 비어 있음 »] @ 968,492
+bouton « 히트 » [sélectionné] @ 594,573
+bouton « 롤 » @ 680,573
+bouton « 팬 » @ 758,573
+bouton « 피치 » @ 844,573
+bouton « 벨로시티 » [coupé] @ 943,573
+texte « 전체 » @ 642,657
+texte « 1/2 » @ 717,657
+texte « 1/4 » @ 792,657
+texte « 채우기 » @ 576,657
+texte « ⇠ » @ 651,729
+texte « ⇢ » @ 726,729
+texte « 지우기 » @ 806,729
+texte « 시프트 » @ 585,729
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 771,804
+bouton « 1마디 » [sélectionné] @ 645,880
+bouton « 2 » @ 739,880
+bouton « 3 » @ 820,880
+bouton « 4 » @ 901,880
+texte « 길이 » @ 569,880
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

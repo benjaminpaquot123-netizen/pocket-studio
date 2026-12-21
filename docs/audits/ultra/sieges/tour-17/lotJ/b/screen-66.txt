@@ -1,0 +1,31 @@
+Écran 66 (1035x1243)
+dessin @ 518,36
+texte « 공유할 준비 됐나요? » @ 203,108
+bouton « ↓ 아래에 더 있어요 » @ 793,107
+icône ✕ @ 932,108
+champ « 이름 » contenu « 내 첫 비트 » @ 518,211
+icône ✕ @ 932,218
+texte « 0:04 » @ 104,298
+texte « 파트 2개 » @ 193,302
+bouton ▶ «  듣기 » @ 896,335
+texte « 볼륨: −13.7, 스트리밍 음악처럼 (−14 LUFS, Spotify와 YouTube의 음량) » @ 440,332
+texte « 자세히 » @ 732,369
+bouton « ? » @ 790,369
+interrupteur « 곡 이름도 바꾸기 » [non coché] @ 518,446
+bouton « 스트리밍 » @ 222,536
+bouton « 클럽 » @ 338,536
+bouton « 자동 (스타일) » @ 474,536
+bouton « 꺼짐 » [sélectionné] @ 611,536
+texte « 목표 음량 » @ 109,536
+bouton « ? » @ 685,536
+texte (rond coché) « 준비 완료: 켜진 솔로도, 뮤트된 트랙도 없어요. » @ 518,606
+bouton (clap de cinéma) «   SNS용 영상 · 30초 » @ 518,676
+bouton (notes sur une pile) « 다른 파일 트랙별, MIDI, FLAC… 믹스에서 » › @ 496,772
+bouton « ? » @ 946,772
+bouton (boîte, flèche vers le bas) « 곡 공유 (.zip) 다른 기기용 또는 백업용 » › @ 496,874
+bouton « ? » @ 946,874
+bouton « M4A · 공유용 » [sélectionné] @ 154,1003
+bouton « WAV · 최고 품질 » @ 351,1003
+bouton (trois points reliés) «   공유 » @ 518,1099
+bouton (dossier) « 내 파일 찾아서 공유하기: M4A, WAV, 영상, .zip » › @ 496,1201
+bouton « ? » @ 946,1201

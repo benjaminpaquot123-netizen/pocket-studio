@@ -1,0 +1,85 @@
+Écran 102 (1035x1243)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 저장됨 » @ 195,42
+texte « 프로 » @ 418,42
+bouton « B · 벌스 » ▾ @ 518,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ▶ « 이 파트 » @ 834,42
+bouton ▶ « 곡 » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 84  BPM » @ 65,114
+icône « 인트로 마디 1/64 » ▾ @ 202,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+onglet « 드럼 16패드 » @ 68,186
+onglet « 보컬 마이크 » @ 188,186
+onglet « 리믹스 분리 » @ 308,186
+bouton « 베이스 808 1 · Sélection Lo-fi » ⋮ @ 494,186
+icône ♪ « 사운드 » @ 682,186
+bouton « 패드 Nappe 1 · Sélection Drill » @ 871,186
+bouton « 리드 필터 » [coupé] @ 1007,186
+image → @ 1024,187
+texte « 파트: B · 벌스 » @ 78,249
+texte « − » @ 130,315
+texte « + » @ 270,315
+texte « 루프 » @ 60,315
+texte « 8마디 » @ 200,315
+texte «   노트 » @ 346,315
+bouton « 1/16 » @ 422,315
+bouton « 1/8 » [sélectionné] @ 516,315
+bouton « 1/4 » @ 605,315
+bouton « 1/2 » @ 695,315
+texte «   그리드 » @ 73,390
+bouton « 1/8 » @ 154,390
+bouton « 1/16 » [sélectionné] @ 247,390
+bouton « 1/16 t » @ 351,390
+bouton « 1/32 » @ 457,390
+bouton « 코드 » @ 86,471
+bouton « 고스트 베이스 » @ 217,471
+texte « 박자 맞춤 50% » @ 391,471
+texte « 100% » @ 529,471
+texte « 지우기 » @ 673,471
+bouton « ? » @ 601,471
+texte « 마디 » @ 84,530
+bouton « 1 » @ 180,540
+bouton « 2 » @ 288,540
+bouton « 3 » @ 396,540
+bouton « 4 » @ 504,540
+bouton « 5 » @ 612,540
+bouton « 6 » @ 720,540
+bouton « 7 » @ 828,540
+bouton « 8 » @ 936,540
+texte « F » @ 84,582
+texte « E » @ 84,601
+texte « E♭ » @ 84,620
+texte « D » @ 84,639
+texte « D♭ » @ 84,658
+texte « C4 » @ 84,677
+texte « B » @ 84,696
+texte « B♭ » @ 84,715
+texte « A » @ 84,734
+texte « A♭ » @ 84,753
+texte « G » @ 84,772
+texte « G♭ » @ 84,791
+texte « F » @ 84,810
+texte « E » @ 84,829
+texte « E♭ » @ 84,848
+texte « D » @ 84,867
+texte « D♭ » @ 84,886
+texte « C3 » @ 84,905
+texte « B » @ 84,924
+texte « B♭ » @ 84,943
+texte « A » @ 84,962
+texte « A♭ » @ 84,981
+dessin « 노트 그리드: 노트 25개 » [coupé] @ 559,782
+bouton (boussole) « 가이드  · 킥: 사운드, 패턴, 재생 위치 31 % » ⌃ [état « 접힘 »] @ 517,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

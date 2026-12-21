@@ -1,0 +1,10 @@
+Écran 47 (540x1170)
+texte « Partie à modifier » @ 124,243
+texte « A Intro » @ 212,300
+texte « B Couplet » @ 212,372
+texte « C Refrain » @ 212,444
+texte « D Pont » @ 212,516
+texte « E Fin » @ 212,588
+texte « F Crash » @ 212,660
+texte « G Fill » @ 212,732
+texte « + Nouvelle partie (copie de E · Fin) » @ 212,806

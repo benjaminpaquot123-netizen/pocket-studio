@@ -1,0 +1,49 @@
+Écran 15 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton ← « 더보기  · 설정 » @ 517,180
+titre « 화면 » @ 84,276
+texte « 이 곡의 모드 » @ 95,321
+bouton « 간단: 탭 5개 » @ 120,385
+bouton « 프로: 모든 도구 » [sélectionné] @ 297,385
+texte « 작업 방식을 바꿔도 곡은 그대로예요. » @ 184,447
+texte « 언어 » @ 61,488
+bouton « 🇰🇷   한국어 » ⌄ @ 126,552
+texte « 테마 » @ 61,615
+bouton « 스튜디오 (회색과 주황) » @ 166,679
+bouton « 밤 (더 어둡게) » @ 128,763
+bouton « 색각 이상 배려 색상 » [sélectionné] @ 151,847
+texte « 인터페이스 크기 » [coupé] @ 111,907
+texte « 사운드 모드 » [coupé] @ 600,228
+bouton « 빠르게 » [sélectionné] @ 603,288
+bouton « 안전 » @ 710,288
+bouton « 매우 안전 » @ 828,288
+texte « “빠르게”는 손가락에 바로 반응해요. 소리가 지직거리면 “안전”으로 바꾸세요: 아주 조금 더 늦지만 지직거림이 사라져요. » @ 771,377
+titre « 도움말 » @ 601,502
+bouton « 빠른 둘러보기 다시 보기 » @ 771,568
+bouton (notes sur une pile) «   들어 보는 음악 용어 » @ 771,652
+bouton « 용어 사전: 음악 용어 설명 » @ 771,736
+texte « 설정 초기화 » @ 771,820
+texte « BenStudio 0.22.1 (dev) » @ 652,881
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

@@ -1,0 +1,37 @@
+Écran 69 (588x1278)
+bouton ✕ @ 54,54
+bouton ▶ @ 534,54
+onglet « A » [sélectionné] @ 177,54
+onglet « B » @ 255,54
+onglet « C » @ 333,54
+onglet « D » @ 411,54
+bouton « Bateria » @ 79,226
+bouton « Pad » @ 222,226
+bouton « Impacto » @ 365,226
+bouton « Voz » @ 508,226
+bouton « Música 4 compassos » @ 79,477
+dessin « vazio, pad A6 » @ 222,477
+dessin « vazio, pad A7 » @ 365,477
+dessin « vazio, pad A8 » @ 508,477
+bouton « Buzina » @ 79,728
+bouton « “Go!” » @ 222,728
+bouton « Queda » @ 365,728
+bouton « Buzina longa » @ 508,728
+bouton « Impacto » @ 79,978
+bouton « Laser » @ 222,978
+bouton « “Go go go!” » @ 365,978
+bouton « Sirene » @ 508,978
+bouton ■ « Parar tudo » @ 63,1156
+bouton @ 194,1157
+texte « Eco » @ 194,1145
+texte « na saída » @ 194,1172
+bouton @ 348,1157
+texte « Queda » @ 348,1145
+texte « freada » @ 348,1172
+bouton @ 502,1157
+texte « Gagueira » @ 502,1145
+texte « 1/16 » @ 502,1172
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

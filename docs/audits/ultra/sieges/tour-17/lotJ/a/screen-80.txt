@@ -1,0 +1,69 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقطع المازورة 13/64 » ▾ @ 366,126
+bouton « 84  السرعة » @ 521,126
+bouton « ? » @ 45,126
+bouton « باد Nappe 1 · Sélection Drill » [coupé] @ 481,210
+bouton « اللحن لحن مفلتر » ⋮ @ 312,210
+icône ♪ « الصوت » @ 170,210
+bouton « لحن مضاد فيبرافون FM » [coupé] @ 62,210
+image ← @ 577,211
+image → @ 10,211
+icône « الجزء: B · مقطع » ▾ @ 489,288
+texte « الأغنية تعمل: انقر على الشبكة ويبقى هذا الجزء تحت أصابعك، في تكرار. » @ 325,334
+bouton « لوحة المفاتيح » [sélectionné] @ 490,411
+bouton « النوتات » @ 348,411
+icône (poubelle et traits) «  مسح » @ 73,411
+bouton ● «  سجّل لحني » @ 473,507
+icône (chronomètre) «  1 » @ 321,507
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » @ 169,507
+bouton « ? » @ 39,507
+icône − @ 238,627
+icône + @ 78,627
+texte « الأوكتاف 3 » @ 158,627
+titre « لوحة المفاتيح » @ 453,627
+bouton « ? » @ 382,627
+dessin « سي 4 » [désactivé, état « خارج سلّم الأغنية »] @ 528,787
+bouton @ 509,743
+bouton @ 492,787
+dessin « صول# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 473,743
+bouton @ 456,787
+dessin « فا# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 437,743
+bouton @ 420,787
+bouton @ 384,787
+dessin « ري# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 365,743
+bouton @ 348,787
+dessin « دو# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 329,743
+bouton « دو » @ 312,787
+dessin « سي 3 » [désactivé, état « خارج سلّم الأغنية »] @ 276,787
+bouton @ 257,743
+bouton @ 240,787
+dessin « صول# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 221,743
+bouton @ 204,787
+dessin « فا# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 185,743
+bouton @ 168,787
+bouton @ 132,787
+dessin « ري# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 113,743
+bouton @ 96,787
+dessin « دو# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 77,743
+bouton « دو » @ 60,787
+bouton « الكوردات » [coupé] @ 486,937
+bouton « بادات الكوردات » [coupé] @ 332,937
+bouton (boussole) « المرشد  · تسجيل لحن 31 % » ⌃ [état « مطويّ »] @ 294,986
+icône ↶ « تراجع » @ 516,1060
+image ↷ @ 408,1046
+bouton ■ « الأغنية » @ 300,1060
+texte « 84 السرعة » @ 186,1060
+icône ⋮ « المزيد » @ 72,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "X",
+  "options": {
+    "lang": "ar",
+    "device": "phone",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "150",
+    "mission": "libre",
+    "timeout.minutes": "30",
+    "niveau": "X"
+  },
+  "mesures": {
+    "gestes": 136,
+    "images": 23,
+    "gestes_premier_son": 4,
+    "gestes_premier_partage": 12,
+    "touchers_a_vide": 9,
+    "touchers_desactives": 1,
+    "retours": 10,
+    "retours_immediats": 8,
+    "ecrans": 145,
+    "ecrans_revisites": 45,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 4,
+    "abandon": null,
+    "gels": 1,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 202,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 13.3,
+      "simule": 2.4,
+      "jvm": 26.4,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "libre",
+  "resultat": "partielle",
+  "pourquoi": "1 gel(s) ; 43 écrans différents"
+}

@@ -1,0 +1,10 @@
+Écran 68 (540x1170)
+texte « C'est prêt » @ 121,391
+texte « Mon-premier-son-morceau-20261221-231639.m4a, une copie est aussi dans Musique › BenStudio. » @ 270,484
+texte « Durée : 46 s » @ 91,548
+texte « Niveau : moins fort que la cible · Auto (style) » @ 237,581
+texte « Volume · −13,6 » @ 103,614
+texte « Pas de saturation. » @ 118,647
+texte « Fichier M4A : léger, lu par tous les appareils. » @ 238,680
+texte « Voir mes fichiers » @ 299,766
+texte « OK » @ 460,766

@@ -1,0 +1,25 @@
+Écran 111 (1035x1243)
+dessin @ 518,36
+texte « 신스의 사운드 » @ 156,108
+texte « 닫기 » @ 930,108
+texte « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » @ 291,173
+champ (loupe) « 사운드 찾기 (스네어, 콩가, 사이렌…) » contenu «  » @ 518,244
+bouton (vagues) « 베이스 사운드 16개 » › @ 518,342
+bouton (éclair) « 리드 사운드 6개 » › @ 518,442
+bouton (nuage) « 패드 사운드 4개 » › @ 518,542
+bouton (points épars) « 플럭 사운드 4개 » › @ 518,642
+bouton (touches de piano) « 건반 사운드 2개 » › @ 518,742
+bouton (étincelles) « 이펙트 사운드 2개 » › @ 518,842
+bouton (dé) « 랜덤 » @ 287,934
+bouton ★ « 이 사운드 저장 » @ 749,934
+texte « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » @ 325,996
+titre « 리얼 악기 » @ 119,1039
+texte « 노트 하나하나 녹음했어요. 한 번만 받으면 돼요 (Wi-Fi 권장). 그동안 트랙은 신스 사운드로 재생돼요. » @ 453,1079
+bouton (touches de piano) « 그랜드 피아노 다운로드 필요: 11 MB » @ 287,1153
+icône ▶ @ 464,1153
+bouton (touches de piano) « 콘서트 피아노 다운로드 필요: 16 MB » @ 749,1153
+icône ▶ @ 926,1153
+bouton (vagues) « 스트링 다운로드 필요: 9 MB » [coupé] @ 287,1228
+icône ▶ [coupé] @ 464,1237
+bouton (vagues) « 피치카토 현악 다운로드 필요: 2 MB » [coupé] @ 749,1228
+icône ▶ [coupé] @ 926,1237

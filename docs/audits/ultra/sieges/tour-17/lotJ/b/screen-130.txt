@@ -1,0 +1,120 @@
+Écran 130 (1035x1243)
+icône ← @ 51,45
+bouton ▶ @ 693,45
+icône − @ 771,45
+texte « 124 BPM » @ 832,45
+icône + @ 894,45
+texte « REC » @ 975,45
+texte « Pad Live » @ 349,45
+bouton « ? » @ 635,45
+onglet « A » [sélectionné] @ 57,135
+onglet « B » @ 126,135
+onglet « C » @ 195,135
+onglet « D » @ 264,135
+bouton (notes sur une pile) « 팩: 파티 » ▾ @ 416,135
+bouton ★ «  도전 » @ 950,135
+bouton « ? » @ 849,135
+bouton @ 132,275
+dessin « 패드 설정, 패드 A1 » @ 39,210
+image (curseurs) @ 39,210
+texte « 루프 » @ 212,209
+texte « 킥 루프 » @ 58,340
+bouton @ 372,275
+dessin « 패드 설정, 패드 A2 » @ 279,210
+image (curseurs) @ 279,210
+texte « 원샷 » @ 452,209
+texte « 클랩 » @ 286,340
+bouton @ 612,275
+dessin « 패드 설정, 패드 A3 » @ 519,210
+image (curseurs) @ 519,210
+texte « 루프 » @ 692,209
+texte « Acid 303 루프 » @ 575,340
+bouton @ 852,275
+dessin « 패드 설정, 패드 A4 » @ 759,210
+image (curseurs) @ 759,210
+texte « 루프 » @ 932,209
+texte « 베이스 루프 » @ 797,340
+bouton ▶ @ 997,275
+bouton @ 132,460
+dessin « 패드 설정, 패드 A5 » @ 39,395
+image (curseurs) @ 39,395
+texte « 원샷 » @ 212,394
+texte « 에어혼 » @ 55,525
+bouton @ 372,460
+dessin « 패드 설정, 패드 A6 » @ 279,395
+image (curseurs) @ 279,395
+texte « 원샷 » @ 452,394
+texte « 레이저 » @ 295,525
+bouton @ 612,460
+dessin « 패드 설정, 패드 A7 » @ 519,395
+image (curseurs) @ 519,395
+texte « 원샷 » @ 692,394
+texte « 사이렌 » @ 535,525
+bouton @ 852,460
+dessin « 패드 설정, 패드 A8 » @ 759,395
+image (curseurs) @ 759,395
+texte « 원샷 » @ 932,394
+texte « 외침 “Go go go!” » @ 828,525
+bouton ▶ @ 997,460
+bouton @ 132,645
+dessin « 패드 설정, 패드 A9 » @ 39,580
+image (curseurs) @ 39,580
+texte « 원샷 » @ 212,579
+texte « 킥 » @ 36,710
+bouton @ 372,645
+dessin « 패드 설정, 패드 A10 » @ 279,580
+image (curseurs) @ 279,580
+texte « 원샷 » @ 452,579
+texte « 스네어 » @ 295,710
+bouton @ 612,645
+dessin « 패드 설정, 패드 A11 » @ 519,580
+image (curseurs) @ 519,580
+texte « 원샷 » @ 692,579
+texte « 하이햇 » @ 535,710
+bouton @ 852,645
+dessin « 패드 설정, 패드 A12 » @ 759,580
+image (curseurs) @ 759,580
+texte « 원샷 » @ 932,579
+texte « 오픈 하이햇 » @ 797,710
+bouton ▶ @ 997,645
+bouton @ 132,830
+dessin « 패드 설정, 패드 A13 » @ 39,765
+image (curseurs) @ 39,765
+texte « 원샷 » @ 212,764
+texte « 빌드업 » @ 55,895
+bouton @ 372,830
+dessin « 패드 설정, 패드 A14 » @ 279,765
+image (curseurs) @ 279,765
+texte « 원샷 » @ 452,764
+texte « 임팩트 » @ 295,895
+bouton @ 612,830
+dessin « 패드 설정, 패드 A15 » @ 519,765
+image (curseurs) @ 519,765
+texte « 원샷 » @ 692,764
+texte « 드롭 » @ 526,895
+bouton @ 852,830
+dessin « 패드 설정, 패드 A16 » @ 759,765
+image (curseurs) @ 759,765
+texte « 원샷 » @ 932,764
+texte « “Go!” » @ 776,896
+bouton ▶ @ 997,830
+bouton « ? » @ 149,954
+texte « 라이브 이펙트 » @ 73,955
+texte « 길게 누르기 » @ 970,955
+bouton @ 180,1033
+texte « 필터 » @ 180,1019
+texte « 저음 ↔ 고음 » @ 180,1049
+bouton @ 517,1033
+texte « 에코 » @ 517,1019
+texte « 나갈 때 » @ 517,1049
+bouton @ 854,1033
+texte « 롤 » @ 854,1021
+texte « 1/16 » @ 854,1049
+bouton ■ « 모두 정지 » @ 66,1132
+bouton « 내가 연주하는 걸 녹음 » @ 457,1132
+bouton ⋯ « 더보기 » @ 936,1132
+bouton « ? » @ 821,1132
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

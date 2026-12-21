@@ -1,0 +1,61 @@
+Écran 96 (1035x1243)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+bouton ● @ 918,42
+bouton ■ « 이 파트 » @ 990,42
+bouton « 84  BPM » @ 65,114
+icône (flèches en boucle) « 벌스 루프 중 마디 3/8 » ▾ @ 225,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+texte « 녹음 » @ 91,174
+icône ↶ @ 846,204
+bouton ■ «  정지 » @ 951,204
+texte « 벌스 · 마디 3/8 » @ 137,207
+texte « 내 테이크: 노트 4개 » @ 146,237
+bouton » [sélectionné] @ 259,302
+bouton (flèches en boucle) @ 331,302
+icône (courbe) [sélectionné] @ 406,302
+icône ⇕ @ 484,302
+onglet « 타임라인 » [sélectionné] @ 72,302
+onglet « 파트 » @ 173,302
+icône (loupe +) @ 711,302
+icône (loupe −) @ 783,302
+icône (flèches vers les coins) @ 855,302
+icône (? dans un rond) @ 927,302
+icône (quatre coins) @ 999,302
+texte « 파트 » @ 36,364
+texte « 마디 » @ 36,404
+dessin @ 658,381
+texte « 드럼 » @ 82,464
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,464
+bouton (casque) [état « 꺼짐 »] @ 243,464
+texte « 베이스 » @ 82,548
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,548
+bouton (casque) [état « 꺼짐 »] @ 243,548
+bouton (courbe) « 볼륨 » @ 141,635
+texte « 패드 » @ 82,722
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,722
+bouton (casque) [état « 꺼짐 »] @ 243,722
+bouton (courbe) « 필터 컷오프 » @ 141,809
+texte « 리드 » @ 82,896
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,896
+bouton (casque) [état « 꺼짐 »] @ 243,896
+bouton (courbe) « 리버브 센드 » [coupé] @ 141,964
+dessin « 타임라인: 17개 구간 · 서로 다른 파트 7개, 트랙 7개 » [coupé] @ 658,706
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ■ « 곡 » @ 557,1027
+texte « 84 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

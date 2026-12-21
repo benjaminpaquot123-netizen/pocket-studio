@@ -1,0 +1,19 @@
+Écran 9 (540x1170)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 498,48
+texte « Étape 2 sur 11 · Lo-fi hip-hop » @ 155,69
+texte « Changer » @ 400,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Pour que ça sonne vraiment Lo-fi hip-hop : Sélection Lo-fi, Lo-fi hip-hop, Piano à queue (17,9 Mo). « Fais-moi un morceau » prendra ses sons dedans. » @ 270,252
+bouton « Télécharger les sons du style » @ 270,360
+texte « Touche une ambiance pour l'entendre : ses quatre accords, joués sur le rythme du style. » @ 270,465
+choix « Sombre / épique Des accords mineurs : mystérieux, intenses ou un peu tristes. » @ 270,579
+icône ▶ @ 78,579
+choix « Joyeux / énergique Des accords lumineux qui donnent la pêche. » @ 270,735
+icône ▶ @ 78,735
+choix « Futuriste / électro Une couleur mineure froide et hypnotique, taillée pour l'électro. » @ 270,891
+icône ▶ @ 78,891
+choix « Rêveur / planant Des accords doux qui flottent : on se laisse porter. » [coupé, sélectionné] @ 270,1026
+icône ▶ @ 78,1045
+bouton « Retour » @ 139,1116
+bouton « Suivant » @ 400,1116

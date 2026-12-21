@@ -1,0 +1,117 @@
+Écran 115 (588x1278)
+icône ← @ 546,42
+bouton ■ @ 465,42
+icône − @ 378,42
+texte « 84 السرعة » @ 306,42
+icône + @ 234,42
+texte « 5.4 مازورة » @ 141,42
+texte « REC » @ 48,42
+icône (flèches en boucle) « لازمة تكرار المازورة 4/8 » [désactivé] @ 498,126
+bouton « ? » @ 45,126
+texte « كُتبت الأغنية: جزء واحد، 0 إعدادات » @ 484,216
+texte « إلغاء » @ 340,216
+texte « استمع » @ 241,216
+texte « النسخ » @ 142,216
+icône ✕ @ 51,216
+bouton « الإطلاق على مازورة واحدة » @ 453,309
+icône − @ 136,309
+icône + @ 48,309
+texte « الخانات » @ 202,309
+texte « 8 » @ 92,309
+bouton « ? » @ 309,309
+texte « الطبول » @ 471,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 471,432
+texte « Acid 303 » @ 399,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 399,432
+texte « باص » @ 327,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 327,432
+texte « باد » @ 255,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 255,432
+texte « اللحن » @ 183,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 183,432
+texte « لحن مضاد » @ 111,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 111,432
+texte « Doublure » @ 40,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 39,432
+bouton › @ 30,371
+bouton « ? » @ 543,411
+bouton « A مقدمة » @ 543,507
+dessin @ 471,507
+dessin « Acid 303 · A · مقدمة · فارغ » @ 399,507
+dessin @ 327,507
+dessin @ 255,507
+dessin @ 183,507
+dessin @ 111,507
+dessin @ 42,507
+bouton « B مقطع » @ 543,573
+dessin @ 471,573
+dessin « Acid 303 · B · مقطع · فارغ » @ 399,573
+dessin @ 327,573
+dessin @ 255,573
+dessin @ 183,573
+dessin @ 111,573
+dessin @ 42,573
+bouton « C لازمة » @ 543,639
+dessin [allumé] @ 471,639
+dessin « Acid 303 · C · لازمة · فارغ » @ 399,639
+dessin [allumé] @ 327,639
+dessin [allumé] @ 255,639
+dessin [allumé] @ 183,639
+dessin [allumé] @ 111,639
+dessin [allumé] @ 42,639
+bouton « D جسر » @ 543,705
+dessin @ 471,705
+dessin « Acid 303 · D · جسر · فارغ » @ 399,705
+dessin @ 327,705
+dessin @ 255,705
+dessin @ 183,705
+dessin @ 111,705
+dessin @ 42,705
+bouton « E مقطع 2 » @ 543,771
+dessin « الطبول · E · مقطع 2 · جاهز » @ 471,771
+dessin « Acid 303 · E · مقطع 2 · فارغ » @ 399,771
+dessin « باص · E · مقطع 2 · جاهز » @ 327,771
+dessin « باد · E · مقطع 2 · جاهز » @ 255,771
+dessin « اللحن · E · مقطع 2 · جاهز » @ 183,771
+dessin « لحن مضاد · E · مقطع 2 · فارغ » @ 111,771
+dessin « Doublure · E · مقطع 2 · فارغ » @ 42,771
+bouton « F مقطع 3 » @ 543,837
+dessin « الطبول · F · مقطع 3 · جاهز » @ 471,837
+dessin « Acid 303 · F · مقطع 3 · فارغ » @ 399,837
+dessin « باص · F · مقطع 3 · جاهز » @ 327,837
+dessin « باد · F · مقطع 3 · جاهز » @ 255,837
+dessin « اللحن · F · مقطع 3 · جاهز » @ 183,837
+dessin « لحن مضاد · F · مقطع 3 · فارغ » @ 111,837
+dessin « Doublure · F · مقطع 3 · فارغ » @ 42,837
+bouton « G لازمة 2 » [coupé] @ 543,888
+dessin « الطبول · G · لازمة 2 · جاهز » [coupé] @ 471,888
+dessin « Acid 303 · G · لازمة 2 · فارغ » [coupé] @ 399,888
+dessin « باص · G · لازمة 2 · جاهز » [coupé] @ 327,888
+dessin « باد · G · لازمة 2 · جاهز » [coupé] @ 255,888
+dessin « اللحن · G · لازمة 2 · جاهز » [coupé] @ 183,888
+dessin « لحن مضاد · G · لازمة 2 · جاهز » [coupé] @ 111,888
+dessin « Doublure · G · لازمة 2 · جاهز » [coupé] @ 42,888
+bouton « ■ الكل » @ 543,945
+bouton « ■ » @ 471,945
+bouton « ■ » @ 399,945
+bouton « ■ » @ 327,945
+bouton « ■ » @ 255,945
+bouton « ■ » @ 183,945
+bouton « ■ » @ 111,945
+bouton « ■ » @ 42,945
+icône (quatre carrés) « الكتل » [sélectionné] @ 526,1044
+icône (neuf points) « بادات » @ 445,1044
+icône (étincelles) « المؤثرات » @ 365,1044
+icône ♪ « النوتات » @ 285,1044
+icône (barres de son) « Acid 303 » @ 205,1044
+icône (quatre coins) @ 129,1044
+icône ⌃ @ 57,1044
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

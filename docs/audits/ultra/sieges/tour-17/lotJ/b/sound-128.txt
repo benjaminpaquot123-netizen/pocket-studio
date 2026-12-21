@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « Pad Live는 자체 “Live” 프로젝트가 있어요: “내 첫 비트”는 내 프로젝트에서 기다려요. ».

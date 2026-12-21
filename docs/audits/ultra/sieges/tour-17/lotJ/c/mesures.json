@@ -1,0 +1,47 @@
+{
+  "siege": "c",
+  "niveau": "X",
+  "options": {
+    "lang": "fr",
+    "device": "phone360",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "150",
+    "mission": "libre",
+    "timeout.minutes": "30",
+    "niveau": "X"
+  },
+  "mesures": {
+    "gestes": 130,
+    "images": 24,
+    "gestes_premier_son": 5,
+    "gestes_premier_partage": 64,
+    "touchers_a_vide": 4,
+    "touchers_desactives": 1,
+    "retours": 9,
+    "retours_immediats": 6,
+    "ecrans": 133,
+    "ecrans_revisites": 38,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 4,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 229,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 13.0,
+      "simule": 2.4,
+      "jvm": 27.0,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "libre",
+  "resultat": "reussie",
+  "pourquoi": "fini par le testeur, 38 écrans différents, premier son en 5 geste(s) ; « Mon premier son » : 5 partie(s)"
+}

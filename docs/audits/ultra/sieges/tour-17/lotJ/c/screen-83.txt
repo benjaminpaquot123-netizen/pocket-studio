@@ -1,0 +1,28 @@
+Écran 83 (540x1170)
+dessin @ 270,36
+texte « Accords du morceau » @ 188,93
+texte « Tonalité : Fa majeure. Les pistes qui suivent changent avec les accords, dans toutes les parties. » @ 270,174
+bouton « Appliquer à tout le morceau » [désactivé] @ 191,276
+bouton « Fermer » @ 443,270
+texte « Touche une progression : tu l'entends tout de suite, sur tout le morceau, avant de l'appliquer. » @ 270,360
+texte « Progression pour tout le morceau » @ 192,417
+bouton « I–V–vi–IV  ·  Fa Do Ré m Si♭ » @ 182,483
+bouton « vi–IV–I–V  ·  Ré m Si♭ Fa Do » @ 182,564
+bouton « ii–V–I–I  ·  Sol m Do Fa Fa » @ 174,645
+bouton « I–vi–iii–V  ·  Fa Ré m La m Do » @ 191,726
+bouton « I–IV–V–I  ·  Fa Si♭ Do Fa » @ 163,807
+texte « Partie par partie (une case = une mesure) » @ 232,873
+texte « A · Intro  ·  trouvés dans tes notes » @ 194,918
+bouton « Sol m » @ 67,975
+bouton « Fa » @ 159,975
+bouton « Fa » @ 249,975
+bouton « Fa » @ 339,975
+texte « C · Refrain  ·  trouvés dans tes notes » @ 207,1041
+bouton « Sol m » @ 67,1098
+bouton « Do » @ 159,1098
+bouton « Fa » @ 249,1098
+bouton « Ré m » @ 339,1098
+bouton « Sol m » @ 430,1098
+bouton « Do » [coupé] @ 66,1155
+bouton « Fa » [coupé] @ 156,1155
+bouton « Ré m » [coupé] @ 246,1155

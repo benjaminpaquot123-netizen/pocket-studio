@@ -1,0 +1,12 @@
+Écran 33 (1035x1243)
+texte « 언어를 골라요 » @ 236,169
+texte « 휴대폰 언어 » @ 185,246
+bouton « 🇰🇷 한국어 » (rond coché) [sélectionné] @ 517,317
+texte « 모든 언어 » @ 177,397
+bouton « 🇮🇩 Bahasa Indonesia 인도네시아어 » @ 517,468
+bouton « 🇩🇪 Deutsch 독일어 » @ 517,567
+bouton « 🇬🇧 English 영어 » @ 517,666
+bouton « 🇪🇸 Español 스페인어 » @ 517,765
+bouton « 🇫🇷 Français 프랑스어 » @ 517,864
+bouton « 🇮🇹 Italiano 이탈리아어 » [coupé] @ 517,955
+texte « 닫기 » @ 857,1065

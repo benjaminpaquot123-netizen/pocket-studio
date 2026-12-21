@@ -1,0 +1,69 @@
+Écran 57 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « B 마디 2/2 » ▾ @ 218,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+onglet « 타임라인 » @ 84,186
+onglet « 파트 » [sélectionné] @ 185,186
+icône ▶ @ 78,256
+texte « B · 파트 2 1마디 » @ 299,256
+icône − [désactivé] @ 244,332
+texte « × 1 » @ 310,308
+icône + @ 376,332
+icône ⋮ @ 448,332
+texte « 추가: » @ 64,395
+bouton « + A » @ 96,459
+bouton « + B » @ 212,459
+bouton « + 새 파트 (B 복사) » @ 159,540
+bouton « + 빈 새 파트 » @ 375,540
+texte « − / + : 반복 횟수. 회색: 길이 고정(추천 또는 Live) 또는 1회뿐. » @ 263,615
+bouton (barres de son) «   곡에서 재생 중인 것 » @ 263,691
+titre « 곡 설정 » @ 263,757
+texte « 끝에서: » @ 73,823
+bouton « 멈추기 » [sélectionné] @ 170,823
+bouton « 다시 시작 » @ 298,823
+texte « 재생 중: » [coupé] @ 76,905
+bouton « 곡 따라가기 » [coupé, sélectionné] @ 198,901
+bouton « 내 파트에 머물기 » [coupé] @ 379,901
+titre « 블록 » @ 613,279
+bouton « ? » @ 655,279
+texte « 블록 = 한 파트의 드럼, 애시드, 노트. 곡의 파트는 블록으로 만들어져요. 탭하면 편집, 길게 눌러 밀면 이동해요. » @ 771,340
+bouton « 8 » [sélectionné] @ 639,416
+bouton « 16 » @ 720,416
+bouton « 24 » @ 803,416
+texte « 보기: » @ 572,416
+bouton « A 1마디 » @ 600,506
+bouton « B 1마디 » @ 714,506
+bouton « C 비어 있음 » @ 828,506
+bouton « D 비어 있음 » @ 942,506
+bouton « E 비어 있음 » @ 600,603
+bouton « F 비어 있음 » @ 714,603
+bouton « G 비어 있음 » @ 828,603
+bouton « H 비어 있음 » @ 942,603
+texte « 파트 B: 파트 A의 사본. 바꿔서 변형을 만들거나 “비우기”. » @ 771,688
+bouton (crayon) « 이름 짓기 » @ 600,770
+bouton + « 새로 » @ 714,770
+bouton (deux feuilles) « 복제 » @ 828,770
+bouton (poubelle et traits) « 비우기 » @ 942,770
+bouton (boussole) « 가이드  · 멜로디 더하기 27 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

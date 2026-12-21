@@ -1,0 +1,44 @@
+Écran 38 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « النهاية المازورة 62/64 » ▾ @ 369,126
+bouton « 84  BPM » @ 523,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+image (courbe) @ 0,0
+titre « ملفات أخرى » @ 481,210
+bouton (touches de piano) « إنشاء ملف MIDI للنوتات (الأغنية كلها) » › @ 294,282
+texte « ماذا » @ 531,354
+bouton « الأغنية كلها » [sélectionné] @ 478,420
+bouton « الجزء المتكرر » @ 325,420
+texte « كل أجزاء البنية، بالترتيب. » @ 459,484
+texte « الصيغة » @ 520,535
+bouton « ? » @ 472,534
+bouton « M4A · للمشاركة » [sélectionné] @ 454,604
+bouton « WAV · أعلى جودة » @ 254,604
+texte « أصغر بنحو عشر مرات، يعمل على كل الأجهزة: للمشاركة. » @ 357,668
+texte « علوّ الصوت المستهدف » @ 463,719
+bouton « ? » @ 359,718
+bouton « البث · −14 LUFS » @ 447,782
+bouton « Club · −8 LUFS » @ 240,782
+bouton « تلقائي (Lo-fi hip-hop) · −12 LUFS » [sélectionné] @ 361,863
+bouton « إيقاف » @ 120,863
+texte « علوّ صوت أغاني هذا الأسلوب (−12 LUFS)، يُقاس على أعلى مقطع. يرتفع الخرج أو ينخفض بهدوء ليصل إليه؛ ويقترب التصدير منه قدر الإمكان دون أن يسحق الصوت. » [coupé] @ 294,927
+bouton (boussole) « المرشد  · تغيير صوت 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 84 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » [sélectionné] @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

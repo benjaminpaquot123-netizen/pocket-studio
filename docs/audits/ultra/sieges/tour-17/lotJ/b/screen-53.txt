@@ -1,0 +1,62 @@
+Écran 53 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « 타임라인 » [désactivé] @ 84,186
+onglet « 파트 » [sélectionné] @ 185,186
+titre « 곡 » @ 96,279
+bouton « ? » @ 128,279
+texte « 타임라인은 파트를 순서대로 놓아요. 각각 마디 단위 길이가 있어요. 순서대로 추가하세요. » @ 263,340
+texte « 추가: » @ 64,395
+bouton « + A » @ 96,459
+bouton « + 새 파트 (A 복사) » @ 276,459
+bouton « + 빈 새 파트 » @ 132,540
+bouton (barres de son) «   곡에서 재생 중인 것 » @ 263,624
+titre « 곡 설정 » @ 263,690
+bouton « 멈추기 » [sélectionné] @ 170,756
+bouton « 다시 시작 » @ 298,756
+texte « 끝에서: » @ 73,756
+texte « 재생 중: » @ 76,840
+bouton « 곡 따라가기 » [sélectionné] @ 198,840
+bouton « 내 파트에 머물기 » @ 379,840
+texte « 화면에 재생 중인 파트가 보여요. » @ 167,902
+titre « 블록 » @ 613,279
+bouton « ? » @ 655,279
+texte « 블록 = 한 파트의 드럼, 애시드, 노트. 곡의 파트는 블록으로 만들어져요. 탭하면 편집, 길게 눌러 밀면 이동해요. » @ 771,340
+bouton « 8 » [sélectionné] @ 639,416
+bouton « 16 » @ 720,416
+bouton « 24 » @ 803,416
+texte « 보기: » @ 572,416
+bouton « A 1마디 » @ 600,506
+bouton « B 비어 있음 » @ 714,506
+bouton « C 비어 있음 » @ 828,506
+bouton « D 비어 있음 » @ 942,506
+bouton « E 비어 있음 » @ 600,603
+bouton « F 비어 있음 » @ 714,603
+bouton « G 비어 있음 » @ 828,603
+bouton « H 비어 있음 » @ 942,603
+bouton (crayon) « 이름 짓기 » @ 600,697
+bouton + « 새로 » @ 714,697
+bouton (deux feuilles) « 복제 » @ 828,697
+bouton (poubelle et traits) « 비우기 » @ 942,697
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

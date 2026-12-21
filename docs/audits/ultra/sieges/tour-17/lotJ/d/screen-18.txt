@@ -1,0 +1,12 @@
+Écran 18 (588x1278)
+texte « Trocar o som » @ 113,369
+texte « Fechar » @ 498,382
+texte « o pad B2 » @ 77,400
+onglet (éclair) « Stabs e hoovers » [sélectionné] @ 153,457
+onglet ◎ « Kicks » @ 344,457
+onglet ○ « Caixas » @ 484,457
+bouton ★ « Favoritos 1 som » › @ 294,539
+bouton (cotillons) « Festa 22 sons » › @ 294,638
+bouton ♪ « Outros 10 sons » › @ 294,737
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad B2. » @ 294,820
+bouton « Biblioteca de sons » @ 294,895

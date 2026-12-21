@@ -1,0 +1,30 @@
+Écran 30 (588x1278)
+dessin @ 294,36
+texte « ? » [coupé] @ 207,74
+texte « Os pads de um mesmo grupo se cortam entre si (chimbal aberto e fechado). » @ 294,125
+bouton « Nenhum » [sélectionné] @ 92,209
+bouton « Grupo 1 » @ 235,209
+bouton « Grupo 2 » @ 376,209
+bouton « Grupo 3 » @ 89,293
+bouton « Grupo 4 » @ 233,293
+texte « Duração do loop » @ 109,362
+bouton « 1 tempo » @ 88,431
+bouton « 2 tempos » @ 236,431
+bouton « 1 comp. » @ 384,431
+bouton « 2 comp. » @ 90,515
+bouton « 4 comp. » @ 234,515
+bouton « 8 comp. » @ 379,515
+texte « Volume » @ 63,584
+curseur [état « 100% », à 50 %, poignée @ 294,653] @ 294,653
+bouton « − » @ 326,743
+bouton « + » @ 520,743
+texte « Altura » @ 147,743
+texte « normal » @ 423,743
+bouton « Ao contrário » @ 112,833
+texte « Ataque: seco » @ 92,909
+bouton « ? » @ 181,908
+curseur [état « seco », à 0 %, poignée @ 30,984] @ 294,984
+texte « Final: seco » @ 80,1053
+curseur [état « seco », à 0 %, poignée @ 30,1122] @ 294,1122
+bouton « Trocar o som » @ 156,1212
+bouton « Limpar » @ 432,1212

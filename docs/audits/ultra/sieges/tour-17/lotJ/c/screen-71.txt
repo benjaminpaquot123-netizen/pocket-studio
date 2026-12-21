@@ -1,0 +1,35 @@
+Écran 71 (540x1170)
+icône (dossier ouvert) ✓ « Mon premier son Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 84  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle 5/8 » ▾ @ 223,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 377,114
+bouton « ? » @ 495,114
+texte « Prêt à partager ? » @ 128,180
+bouton « ↓ La suite » @ 439,180
+texte « Sauvegardé dans Musique › BenStudio :
+⁨Mon-premier-son-morceau-20261221-231639.m4a⁩ » @ 270,261
+champ « Nom » contenu «  » @ 270,373
+texte « Le morceau garde son nom « Mon premier son ». » @ 270,453
+bouton « M4A · pour partager » [sélectionné] @ 157,525
+bouton « WAV · qualité max » @ 147,606
+bouton (trois points reliés) «   Partager » [désactivé] @ 270,702
+bouton (dossier) « Mes fichiers » › @ 248,804
+bouton « ? » @ 488,804
+bouton (boussole) « Guide  · Le kick (le « boum ») 37 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 84 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » [sélectionné] @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,9 @@
+Écran 111 (540x1170)
+icône ← @ 42,42
+texte « Les mots de la musique » @ 264,29
+texte « Touche ▶ pour entendre chaque mot. » @ 248,63
+champ (loupe) contenu « lead » @ 270,129
+icône ✕ @ 486,129
+texte « Mélodie » @ 88,231
+bouton ▶ @ 459,252
+texte « La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste. » @ 222,300

@@ -1,0 +1,57 @@
+Écran 85 (1035x1243)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 84  BPM » @ 65,114
+icône « 인트로 마디 1/64 » ▾ @ 202,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+onglet « 타임라인 » [sélectionné] @ 72,183
+onglet « 파트 » @ 173,183
+bouton » [sélectionné] @ 259,183
+bouton (flèches en boucle) @ 331,183
+icône (courbe) [sélectionné] @ 406,183
+icône ⇕ @ 484,183
+icône (loupe +) @ 711,183
+icône (loupe −) @ 783,183
+icône (flèches vers les coins) @ 855,183
+icône (? dans un rond) @ 927,183
+icône (quatre coins) @ 999,183
+texte « 파트 » @ 36,245
+texte « 마디 » @ 36,285
+dessin @ 658,262
+texte « 드럼 » @ 82,345
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,345
+bouton (casque) [état « 꺼짐 »] @ 243,345
+texte « 베이스 » @ 82,429
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,429
+bouton (casque) [état « 꺼짐 »] @ 243,429
+bouton (courbe) « 볼륨 » @ 141,516
+texte « 패드 » @ 82,603
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,603
+bouton (casque) [état « 꺼짐 »] @ 243,603
+bouton (courbe) « 필터 컷오프 » @ 141,690
+texte « 리드 » @ 82,777
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 174,777
+bouton (casque) [état « 꺼짐 »] @ 243,777
+bouton (courbe) « 리버브 센드 » @ 141,864
+dessin « 타임라인: 17개 구간 · 서로 다른 파트 7개, 트랙 7개 » [coupé] @ 658,611
+bouton (boussole) « 가이드  · 킥: 사운드, 패턴, 재생 위치 31 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ■ « 곡 » @ 557,1027
+texte « 84 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

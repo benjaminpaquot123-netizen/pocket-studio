@@ -1,0 +1,16 @@
+Écran 103 (540x1170)
+bouton @ 270,495
+bouton « Basse · brique A Cette case est vide. Qu'est-ce que tu y mets ? » @ 270,651
+bouton ● « Jouer et enregistrer ici Joue aux pads ou aux notes. Retouche la case pour arrêter : la boucle se cale sur la mesure. » @ 270,529
+bouton ♪ « Un son de ma bibliothèque Tes sons gardés, tes prises, tes boucles. » @ 270,684
+bouton (deux feuilles) « Copier une autre case Touche ensuite la case à copier. » @ 270,813
+texte « Annuler » @ 270,915
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

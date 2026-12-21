@@ -1,0 +1,69 @@
+Écran 129 (1035x1243)
+icône ← @ 51,45
+bouton ▶ @ 693,45
+icône − @ 771,45
+texte « 124 BPM » @ 832,45
+icône + @ 894,45
+texte « REC » @ 975,45
+texte « Pad Live » @ 349,45
+bouton « ? » @ 635,45
+onglet « A » [sélectionné] @ 57,135
+onglet « B » @ 126,135
+onglet « C » @ 195,135
+onglet « D » @ 264,135
+bouton (notes sur une pile) « 팩… » ▾ [désactivé] @ 405,135
+bouton ★ «  도전 » @ 950,135
+bouton « ? » @ 849,135
+bouton @ 165,265
+texte « + » @ 165,265
+bouton @ 383,265
+texte « + » @ 383,265
+bouton @ 601,265
+texte « + » @ 601,265
+bouton @ 819,265
+texte « + » @ 819,265
+bouton @ 165,429
+texte « + » @ 165,429
+bouton @ 383,429
+texte « + » @ 383,429
+bouton @ 601,429
+texte « + » @ 601,429
+bouton @ 819,429
+texte « + » @ 819,429
+bouton @ 165,593
+texte « + » @ 165,593
+bouton @ 383,593
+texte « + » @ 383,593
+bouton @ 601,593
+texte « + » @ 601,593
+bouton @ 819,593
+texte « + » @ 819,593
+bouton @ 165,757
+texte « + » @ 165,757
+bouton @ 383,757
+texte « + » @ 383,757
+bouton @ 601,757
+texte « + » @ 601,757
+bouton @ 819,757
+texte « + » @ 819,757
+texte « 바로 연주할 패드를 준비하는 중… » @ 162,902
+bouton « ? » @ 149,954
+texte « 라이브 이펙트 » @ 73,955
+texte « 길게 누르기 » @ 970,955
+bouton @ 180,1033
+texte « 필터 » @ 180,1019
+texte « 저음 ↔ 고음 » @ 180,1049
+bouton @ 517,1033
+texte « 에코 » @ 517,1019
+texte « 나갈 때 » @ 517,1049
+bouton @ 854,1033
+texte « 롤 » @ 854,1021
+texte « 1/16 » @ 854,1049
+bouton ■ « 모두 정지 » @ 66,1132
+bouton « 내가 연주하는 걸 녹음 » @ 457,1132
+bouton ⋯ « 더보기 » @ 936,1132
+bouton « ? » @ 821,1132
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

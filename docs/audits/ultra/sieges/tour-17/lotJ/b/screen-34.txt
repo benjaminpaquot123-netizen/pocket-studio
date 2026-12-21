@@ -1,0 +1,52 @@
+Écran 34 (1035x1243)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 334,42
+texte « Pro » @ 696,42
+icône ↶ [désactivé] @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « dieser Teil » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton ← « Mehr  · Einstellungen » @ 517,180
+titre « ANZEIGE » @ 110,276
+texte « Modus dieses Songs » @ 145,321
+bouton « Einfach: 5 Tabs » @ 146,384
+bouton « Pro: alle Werkzeuge » [sélectionné] @ 169,465
+texte « Eine andere Arbeitsweise ändert nichts an deinen Songs. » @ 263,540
+texte « Sprache » @ 83,594
+bouton « 🇩🇪   Deutsch » ⌄ @ 141,657
+texte « Design » @ 76,720
+bouton « Studio (grau und orange) » [sélectionné] @ 194,783
+bouton « Nacht (dunkler) » @ 146,867
+titre « SOUND » @ 610,276
+texte « Herzschlag beim Start » @ 676,324
+bouton [allumé] @ 954,365
+texte « Zwei Herzschläge als Vibration beim Öffnen der App. Nichts, wenn das Handy stumm ist. » @ 732,382
+texte « Metronom-Lautstärke: 50 % » @ 690,450
+curseur [état « 50 % », à 50 %, poignée @ 771,513] @ 771,513
+texte « Einzähler vor der Aufnahme » @ 687,576
+bouton « Keiner » @ 607,639
+bouton « 1 Takt » [sélectionné] @ 728,639
+bouton « 2 Takte » @ 853,639
+bouton « Metronom bei Takes » [sélectionné] @ 678,723
+texte « Sound-Modus » @ 620,786
+bouton « Schnell » [sélectionné] @ 613,849
+bouton « Sicher » @ 742,849
+bouton « Sehr sicher » @ 892,849
+texte « „Schnell“ reagiert ohne Verzögerung auf deinen Finger. Wenn der Sound knackt, wechsle zu „Sicher“: ein winziges bisschen mehr Verzögerung, aber kein Knacken mehr. » [coupé] @ 771,908
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 23 % » ⌃ [état « eingeklappt »] @ 517,955
+icône (dossier ouvert) « Songs » @ 48,1027
+icône ↶ « Rückgängig » [désactivé] @ 223,1027
+icône ↷ « Wiederholen » [désactivé] @ 404,1027
+bouton ▶ « der Song » @ 577,1027
+texte « 120 Tempo » @ 744,1027
+icône (trois points reliés) « Teilen » @ 910,1027
+onglet (ligne brisée et points) « Struktur » @ 99,1123
+onglet (touches de piano) « Sounds » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Mehr » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Notieren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback-Modus » @ 385,1213

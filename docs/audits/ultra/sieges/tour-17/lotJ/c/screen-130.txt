@@ -1,0 +1,18 @@
+Écran 130 (540x1170)
+dessin @ 270,36
+texte « Son de : Ma mélodie » @ 185,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+icône ← @ 60,264
+texte « Mélodies » @ 306,264
+bouton (éclair) « Mélodie filtrée Deux oscillateurs et un filtre » @ 270,355
+bouton (éclair) « Mélodie chiptune Les jeux vidéo 8 bits » [sélectionné] @ 270,454
+bouton (éclair) « Voix robot Des voyelles qui chantent » @ 270,553
+bouton (éclair) « Stab métallique Sons numériques des années 80 » @ 270,652
+bouton (dé) « Au hasard » @ 144,744
+bouton ★ « Garder ce son » @ 396,744
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,819
+titre « INSTRUMENTS RÉELS » @ 152,873
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,937
+bouton (touches de piano) « Piano à queue Bientôt disponible » @ 270,1033
+bouton (touches de piano) « Piano de concert Bientôt disponible » @ 270,1129

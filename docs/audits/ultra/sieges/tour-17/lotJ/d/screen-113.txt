@@ -1,0 +1,40 @@
+Écran 113 (588x1278)
+icône (dossier ouvert) ✓ « Trap Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  Andamento » @ 106,114
+icône « Intro compasso 5/104 » ▾ @ 324,114
+bouton « ? » @ 543,114
+icône ← «  Minha música » @ 113,180
+texte « Minha voz » @ 281,180
+icône « Parte: A · Intro » ▾ @ 109,252
+texte « A música está tocando: toque na grade e esta parte fica nas suas mãos, em loop. » @ 294,309
+texte « Gravar em » @ 94,399
+bouton « A parte A · Intro » @ 146,462
+bouton « A música inteira » [sélectionné] @ 366,462
+texte « A partir da parte » @ 117,523
+bouton « 1. A · Intro » [sélectionné] @ 117,585
+bouton « 2. C · Refrão » @ 289,585
+bouton « 3. C · Refrão » @ 466,585
+texte « A música começa depois da contagem; seu take entra no lugar dele na música e toca uma vez só. » @ 294,660
+texte « Coloque fones de ouvido (com fio, de preferência): senão a música é gravada junto com sua voz. » @ 294,726
+icône ⋮ @ 510,852
+texte « Áudio 1 » @ 239,852
+bouton « ? » @ 440,852
+bouton ● «  Gravar » [coupé] @ 294,930
+bouton (boussole) « Guia  · O kick (o “bum”) 26 % » ⌃ [état « recolhido »] @ 294,990
+icône ↶ « Desfazer » @ 71,1062
+image ↷ @ 177,1052
+bouton ■ « a música » @ 284,1062
+texte « 140 Andamento » @ 401,1062
+icône ⋮ « Mais » @ 517,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

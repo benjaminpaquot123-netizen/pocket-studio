@@ -1,0 +1,80 @@
+Écran 92 (1035x1243)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ @ 774,42
+icône ↷ @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 84  BPM » @ 65,114
+icône (flèches en boucle) « 벌스 루프 중 마디 1/8 » ▾ @ 225,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+bouton « ? » @ 95,195
+icône (étincelles) «  패드 이펙트 » @ 412,195
+texte « 볼륨 » @ 55,195
+texte « 드럼 » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 57,358
+bouton (casque) [état « 꺼짐 »] @ 111,358
+curseur [état « -11.4 dB », à 41 %, poignée @ 84,470] @ 84,459
+texte « -11.4 » @ 84,541
+icône (étincelles) « 3 » @ 84,579
+texte « Acid 303 » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 177,358
+bouton (casque) [état « 꺼짐 »] @ 231,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,422] @ 204,459
+texte « +0.0 » @ 204,541
+texte « 베이스 » @ 324,275
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 297,358
+bouton (casque) [état « 꺼짐 »] @ 351,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,422] @ 324,459
+texte « +0.0 » @ 324,541
+icône (étincelles) « 2 » @ 306,579
+image (courbe) @ 339,579
+texte « 1 » @ 357,579
+texte « 패드 » [coupé] @ 426,275
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 417,358
+bouton (casque) [coupé, état « 꺼짐 »] @ 453,358
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 431,422] @ 431,459
+texte « +0.0 » [coupé] @ 442,541
+icône (étincelles) « 7 » @ 426,579
+image (courbe) [coupé] @ 454,579
+bouton › « 소리 보기 » @ 84,645
+bouton › @ 484,451
+image (courbe) @ 60,761
+texte « 곡선과 이펙트 » @ 162,747
+texte « 설정 5개가 저절로 움직여요. » @ 204,779
+bouton « 곡선 보기 » @ 149,841
+bouton « 재생 중인 것 » @ 376,841
+titre « 곡선 » @ 709,222
+bouton « ? » @ 655,222
+bouton ● « 녹음 » @ 931,222
+texte « 설정이 저절로 움직이게 해요: 설정을 고르고 곡선을 그리세요 (손가락으로, 또는 두 번 탭해서 직선). » @ 771,297
+bouton + «  설정 오토메이션 » @ 677,373
+bouton (vagues) «  재생 중인 것 » @ 656,454
+texte « 카운터 멜로디 » @ 638,527
+texte « 비우기 » @ 861,544
+icône (poubelle) @ 957,544
+texte « 볼륨 » @ 569,564
+texte « 크게 또는 작게: 페이드, 등장, 끊기. » @ 879,622
+bouton « 루프 » @ 594,700
+bouton « 파트별 » @ 700,700
+bouton « 곡 » [sélectionné] @ 799,700
+bouton « 마디당 포인트 1개 » [sélectionné] @ 651,781
+bouton « 박당 포인트 1개 (¼마디) » @ 680,862
+texte « 곡 전체 (64마디)에 걸쳐 마디마다 값 하나. 포인트 사이를 부드럽게 이어요. » [coupé] @ 771,913
+bouton (boussole) « 가이드  · 킥: 사운드, 패턴, 재생 위치 31 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » @ 222,1027
+icône ↷ « 다시 실행 » @ 389,1027
+bouton ■ « 곡 » @ 557,1027
+texte « 84 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

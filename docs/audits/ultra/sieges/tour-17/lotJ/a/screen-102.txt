@@ -1,0 +1,114 @@
+Écran 102 (588x1278)
+icône ← @ 546,42
+bouton ■ @ 465,42
+icône − @ 378,42
+texte « 84 السرعة » @ 306,42
+icône + @ 234,42
+texte « 19.1 مازورة » @ 141,42
+bouton « النهاية » @ 48,42
+icône (flèches en boucle) « لازمة تكرار المازورة 1/8 » [désactivé] @ 498,126
+bouton « ? » @ 45,126
+texte « REC 0:00 · المازورة 1 » @ 444,201
+texte « ■ النهاية » @ 70,216
+texte « البادات مسجَّلة، M ليس كذلك: للفاصل استخدم ■. » @ 370,234
+bouton « الإطلاق على مازورة واحدة » @ 453,309
+icône − @ 136,309
+icône + @ 48,309
+texte « الخانات » @ 202,309
+texte « 8 » @ 92,309
+bouton « ? » @ 309,309
+texte « باص » @ 475,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 477,432
+texte « باد » @ 405,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 405,432
+texte « اللحن » @ 333,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 333,432
+texte « لحن مضاد » @ 261,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 261,432
+texte « Doublure » @ 189,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 189,432
+texte « Texture » @ 117,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 117,432
+texte « لحني » @ 45,377
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 45,432
+bouton « ? » @ 543,411
+bouton « A مقدمة » @ 543,507
+dessin @ 474,507
+dessin @ 405,507
+dessin @ 333,507
+dessin @ 261,507
+dessin @ 189,507
+dessin @ 117,507
+dessin @ 45,507
+bouton « B مقطع » @ 543,573
+dessin @ 474,573
+dessin @ 405,573
+dessin @ 333,573
+dessin @ 261,573
+dessin @ 189,573
+dessin @ 117,573
+dessin @ 45,573
+bouton « C لازمة » @ 543,639
+dessin [allumé] @ 474,639
+dessin [allumé] @ 405,639
+dessin [allumé] @ 333,639
+dessin [allumé] @ 261,639
+dessin [allumé] @ 189,639
+dessin [allumé] @ 117,639
+dessin @ 45,639
+bouton « D جسر » @ 543,705
+dessin @ 474,705
+dessin @ 405,705
+dessin @ 333,705
+dessin @ 261,705
+dessin @ 189,705
+dessin @ 117,705
+dessin @ 45,705
+bouton « E مقطع 2 » @ 543,771
+dessin « باص · E · مقطع 2 · جاهز » @ 474,771
+dessin « باد · E · مقطع 2 · جاهز » @ 405,771
+dessin « اللحن · E · مقطع 2 · جاهز » @ 333,771
+dessin « لحن مضاد · E · مقطع 2 · فارغ » @ 261,771
+dessin « Doublure · E · مقطع 2 · فارغ » @ 189,771
+dessin « Texture · E · مقطع 2 · جاهز » @ 117,771
+dessin « لحني · E · مقطع 2 · فارغ » @ 45,771
+bouton « F مقطع 3 » @ 543,837
+dessin « باص · F · مقطع 3 · جاهز » @ 474,837
+dessin « باد · F · مقطع 3 · جاهز » @ 405,837
+dessin « اللحن · F · مقطع 3 · جاهز » @ 333,837
+dessin « لحن مضاد · F · مقطع 3 · فارغ » @ 261,837
+dessin « Doublure · F · مقطع 3 · فارغ » @ 189,837
+dessin « Texture · F · مقطع 3 · جاهز » @ 117,837
+dessin « لحني · F · مقطع 3 · فارغ » @ 45,837
+bouton « G لازمة 2 » [coupé] @ 543,888
+dessin « باص · G · لازمة 2 · جاهز » [coupé] @ 474,888
+dessin « باد · G · لازمة 2 · جاهز » [coupé] @ 405,888
+dessin « اللحن · G · لازمة 2 · جاهز » [coupé] @ 333,888
+dessin « لحن مضاد · G · لازمة 2 · جاهز » [coupé] @ 261,888
+dessin « Doublure · G · لازمة 2 · جاهز » [coupé] @ 189,888
+dessin « Texture · G · لازمة 2 · جاهز » [coupé] @ 117,888
+dessin « لحني · G · لازمة 2 · فارغ » [coupé] @ 45,888
+bouton « ■ الكل » @ 543,945
+bouton « ■ » @ 474,945
+bouton « ■ » @ 405,945
+bouton « ■ » @ 333,945
+bouton « ■ » @ 261,945
+bouton « ■ » @ 189,945
+bouton « ■ » @ 117,945
+bouton « ■ » @ 45,945
+icône (quatre carrés) « الكتل » [sélectionné] @ 526,1044
+icône (neuf points) « بادات » @ 445,1044
+icône (étincelles) « المؤثرات » @ 365,1044
+icône ♪ « النوتات » @ 285,1044
+icône (barres de son) « Acid 303 » @ 205,1044
+icône (quatre coins) @ 129,1044
+icône ⌃ @ 57,1044
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

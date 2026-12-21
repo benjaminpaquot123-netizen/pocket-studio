@@ -1,0 +1,40 @@
+Écran 93 (588x1278)
+icône (dossier ouvert) ✓ « Live Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 124  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/3 » ▾ @ 352,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Loop ácido » [sélectionné] @ 92,183
+bouton « Synth » @ 233,183
+bouton + «  Faixa » @ 374,183
+icône « Parte: A » ▾ @ 76,258
+texte « Acid 303 O baixo que guincha do acid house. Toque em “Escreva uma linha para mim” e depois toque numa casa para mudar a nota. » @ 294,373
+bouton (étincelles) « Escreva uma linha para mim » @ 294,516
+texte « Número de notas » @ 269,588
+texte « 80% » @ 521,588
+curseur [état « 80% », à 80 %, poignée @ 441,654] @ 294,654
+titre « LINHA DE BAIXO · TÔNICA DÓ » @ 240,774
+bouton « ? » @ 416,774
+bouton « Dó Ré Mi » @ 476,832
+bouton « 1 compasso » [sélectionné] @ 215,916
+bouton « 2 » @ 346,916
+bouton « 3 » @ 427,916
+bouton « 4 » @ 508,916
+texte « Duração » @ 81,916
+bouton (boussole) « Guia  · Faça uma segunda parte 22 % » ⌃ [état « recolhido »] @ 294,990
+icône ↶ « Desfazer » @ 71,1062
+image ↷ @ 177,1052
+bouton ■ « a música » @ 284,1062
+texte « 124 Andamento » @ 401,1062
+icône ⋮ « Mais » @ 517,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

@@ -1,0 +1,55 @@
+Écran 57 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقدمة المازورة 1/64 » ▾ @ 376,126
+bouton « 84  BPM » @ 523,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+onglet « الخط الزمني » [sélectionné] @ 505,207
+onglet « الأجزاء » @ 385,207
+bouton » [sélectionné] @ 291,207
+bouton (flèches en boucle) @ 219,207
+icône (courbe) [sélectionné] @ 144,207
+icône ⇕ [coupé] @ 84,207
+icône (quatre coins) @ 36,207
+dessin @ 381,286
+texte « الأجزاء » @ 42,269
+texte « المازورات » @ 50,309
+dessin « الخط الزمني: 17 مقطعًا · 7 أجزاء مختلفة، 7 مسارات » [coupé] @ 381,638
+texte « الطبول » @ 54,351
+bouton (casque) [état « متوقف »] @ 125,394
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,394
+texte « باص » @ 44,435
+bouton (casque) [état « متوقف »] @ 125,478
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,478
+bouton « المستوى » (courbe) @ 87,540
+texte « باد » @ 37,609
+bouton (casque) [état « متوقف »] @ 125,652
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,652
+bouton « فلتر Cutoff » (courbe) @ 87,714
+texte « اللحن » @ 48,783
+bouton (casque) [état « متوقف »] @ 125,826
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,826
+bouton « إرسال صدى المكان » (courbe) @ 87,888
+texte « لحن مضاد » [coupé] @ 67,941
+icône (loupe +) @ 534,749
+icône (loupe −) @ 534,821
+icône (flèches vers les coins) @ 534,893
+bouton (boussole) « المرشد  · تغيير صوت 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » [désactivé] @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ▶ « الأغنية » @ 255,1060
+texte « 84 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » [sélectionné] @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

@@ -1,0 +1,2 @@
+route=dialogue:lang_dialog
+nouvelle=1

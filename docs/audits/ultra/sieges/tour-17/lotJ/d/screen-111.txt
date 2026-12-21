@@ -1,0 +1,42 @@
+Écran 111 (588x1278)
+icône (dossier ouvert) « Trap » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  Andamento » @ 106,114
+icône « Intro compasso 3/104 » ▾ @ 324,114
+bouton « ? » @ 543,114
+titre « MINHAS FAIXAS » @ 148,204
+texte « Toque no nome de uma faixa para trocar o som; ▶ para ouvi-la sozinha. » @ 294,261
+bouton « Bateria Trocar o som » › @ 176,342
+bouton ▶ « Ouvir
+sozinha » @ 392,342
+icône (curseurs) @ 510,342
+bouton « Stabs Trocar o som » › [coupé] @ 176,433
+bouton ▶ « Ouvir
+sozinha » [coupé] @ 392,436
+icône (curseurs) [coupé] @ 510,439
+bouton (boussole) « Guia  · O kick (o “bum”) 26 % » ⌄ [état « aberto »] @ 294,492
+texte « CAPÍTULO 1 · OS SONS E OS PADRÕES » @ 294,570
+texte « O kick (o “bum”) » @ 173,615
+texte « A batida grave que todo mundo acompanha batendo o pé. » @ 294,678
+texte « → » @ 61,744
+texte « Sua vez: ouça este som sozinho e depois decida. » @ 190,777
+bouton ▶ « Ouvir sozinho » @ 429,777
+bouton « Guardar este som » @ 294,882
+texte « Ele cumpre seu papel: vamos para o próximo. » @ 256,937
+bouton « ↓ Mais abaixo » @ 294,996
+icône ↶ « Desfazer » [désactivé] @ 71,1062
+image ↷ @ 177,1052
+bouton ■ « a música » @ 284,1062
+texte « 140 Andamento » @ 401,1062
+icône ⋮ « Mais » @ 517,1062
+onglet (lignes et note) « Minha música » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

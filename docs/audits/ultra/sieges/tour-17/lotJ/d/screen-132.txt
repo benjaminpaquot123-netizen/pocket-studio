@@ -1,0 +1,13 @@
+Écran 132 (588x1278)
+bouton (dossier ouvert) « Meus projetos Abrir outra música, copiar ou renomear. » → [coupé] @ 294,40
+bouton (quatre vagues) « Remix Separação das faixas: bateria, baixo, voz e o resto. » → @ 294,175
+bouton (grille de pads) « Pad Live NOVO Pads prontos para tocar, seus sons, efeitos live. Já sai som na hora. » → @ 294,355
+bouton ★ ★ ★ « Desafios Ouça um ritmo, repita nos pads: ganhe estrelas. » → @ 294,535
+bouton (micro) « Gravar minha voz ou violão O microfone grava por cima da sua música, bem no ritmo. » → @ 294,721
+bouton (chapeau de diplômé) « Estou aprendendo Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » → @ 294,922
+icône (drapeau) « Minha primeira música, com o Guia » @ 294,1068
+icône (casque) « Ouvir uma demo » @ 294,1140
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

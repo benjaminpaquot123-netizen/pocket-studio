@@ -1,0 +1,17 @@
+Écran 135 (1035x1243)
+icône (maison) «  홈 » @ 67,54
+texte « 내 프로젝트 » @ 566,54
+bouton (étincelles) «   곡을 만들어 주세요 » @ 517,147
+bouton + «   새 곡: 스타일, 데모, 빈 곡 » @ 517,243
+bouton (boîte, flèche vers le haut) « 곡 가져오기 (.zip) » › @ 517,339
+bouton (dossier) « 내 파일 찾아서 공유하기: M4A, WAV, 영상, .zip » › @ 496,438
+bouton « ? » @ 995,438
+bouton « Live 열림 방금 · 124 BPM · 1마디 루프 » @ 517,578
+icône ⋮ @ 981,578
+icône (trois points reliés) « 내 곡 공유 » @ 123,610
+bouton « Lo-fi hip-hop 1분 전 · 84 BPM · 64마디 · 3:03 » @ 517,724
+icône ⋮ @ 981,724
+bouton « 내 첫 비트 3분 전 · 120 BPM · 2마디 · 0:04 » @ 517,838
+icône ⋮ @ 981,838
+texte « ▸ 휴지통 (1) 30일 보관 » @ 416,942
+icône (poubelle et traits) « 휴지통 비우기 » @ 916,943

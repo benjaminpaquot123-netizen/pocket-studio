@@ -1,0 +1,26 @@
+Écran 19 (588x1278)
+texte « Trocar o som » @ 127,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Para o pad B2 » @ 88,69
+titre « SONS NOVOS » @ 267,144
+texte « 84 » @ 519,144
+texte « Packs novos: 31 · atualizações: 53 (337,9 MB). » @ 273,189
+bouton « Completar tudo » @ 294,252
+onglet ◎ « Kicks » @ 82,357
+onglet ○ « Caixas » @ 225,357
+onglet (main) « Claps » @ 368,357
+onglet (points en rond) « Hi-hats fechados » [coupé] @ 506,357
+titre « SONS » @ 94,444
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 294,534
+bouton ★ « Favoritos 1 som » › @ 294,649
+bouton (cotillons) « Festa 22 sons » › @ 294,748
+bouton ♪ « Outros 10 sons » › @ 294,847
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad B2. » @ 294,930
+titre « PACKS DE SONS » @ 171,1044
+bouton « ? » @ 278,1044
+texte « Baixe só se quiser; cada pack pode ser excluído com um toque para liberar espaço. » @ 294,1105
+bouton (nuage et flèche) «  Baixar tudo (84 packs, 337,9 MB) » @ 294,1180
+texte « 808 modernos » @ 125,1251
+bouton « Baixar » [coupé] @ 477,1256
+texte « 72 sons · 2 MB » [coupé] @ 109,1273

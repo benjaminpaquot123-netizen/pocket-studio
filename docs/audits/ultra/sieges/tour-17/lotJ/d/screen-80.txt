@@ -1,0 +1,42 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « Live Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 124  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/3 » ▾ @ 352,114
+bouton « ? » @ 543,114
+titre « MINHAS FAIXAS » @ 148,204
+texte « Toque no nome de uma faixa para trocar o som; ▶ para ouvi-la sozinha. » @ 294,261
+bouton « Bateria Trocar o som » › @ 176,342
+bouton ▶ « Ouvir
+sozinha » @ 392,342
+icône (curseurs) @ 510,342
+bouton « Synth Trocar o som » › @ 176,452
+bouton ▶ « Ouvir
+sozinha » @ 392,452
+icône (curseurs) @ 510,452
+bouton « Pads live Abrir a faixa » › @ 176,562
+bouton ▶ « Ouvir
+sozinha » @ 392,562
+icône (curseurs) @ 510,562
+titre « A MÚSICA » @ 139,691
+bouton « ? » @ 214,691
+texte « Toque numa parte para ajustar a duração; ▶ toca a música a partir dela. » @ 294,752
+texte « 9 compassos · 0:17 » @ 294,803
+bouton « Acordes da música A Dó  Dó  Dó Toque para mudar os acordes da música inteira. » [coupé] @ 294,907
+bouton (boussole) « Guia  · Adicione um baixo 14 % » ⌃ [état « recolhido »] @ 294,990
+icône ↶ « Desfazer » @ 71,1062
+image ↷ @ 177,1052
+bouton ■ « a música » @ 284,1062
+texte « 124 Andamento » @ 401,1062
+icône ⋮ « Mais » @ 517,1062
+onglet (lignes et note) « Minha música » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

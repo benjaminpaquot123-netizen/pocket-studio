@@ -1,0 +1,70 @@
+Écran 83 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 405,42
+bouton « بسيط » @ 192,42
+bouton ● @ 117,42
+bouton ■ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقطع تكرار المازورة 3/8 » ▾ @ 360,126
+bouton « 84  السرعة » @ 521,126
+bouton (flèches en boucle) « تكرار » [allumé, état « يعمل »] @ 141,126
+bouton « ? » @ 45,126
+bouton « باد Nappe 1 · Sélection Drill » [coupé] @ 467,210
+bouton « اللحن لحن مفلتر » @ 303,210
+bouton « لحن مضاد فيبرافون FM » @ 168,210
+bouton « Doublure صفارة » [coupé] @ 55,210
+image ← @ 577,211
+image → @ 10,211
+icône (flèches en boucle) « الجزء: B · مقطع » ▾ @ 474,288
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 378,334
+bouton « لوحة المفاتيح » [sélectionné] @ 490,411
+bouton « النوتات » @ 348,411
+icône (poubelle et traits) «  مسح » @ 73,411
+texte « تسجيل » @ 480,489
+icône ↶ @ 203,523
+bouton ■ «  إيقاف » @ 94,523
+texte « مقطع · المازورة 3/8 » @ 429,527
+texte « تسجيلك: نوتة واحدة » @ 441,561
+icône − @ 238,659
+icône + @ 78,659
+texte « الأوكتاف 3 » @ 158,659
+titre « لوحة المفاتيح » @ 453,659
+bouton « ? » @ 382,659
+dessin « سي 4 » [désactivé, état « خارج سلّم الأغنية »] @ 528,819
+bouton @ 509,775
+bouton @ 492,819
+dessin « صول# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 473,775
+bouton @ 456,819
+dessin « فا# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 437,775
+bouton @ 420,819
+bouton @ 384,819
+dessin « ري# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 365,775
+bouton @ 348,819
+dessin « دو# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 329,775
+bouton « دو » @ 312,819
+dessin « سي 3 » [désactivé, état « خارج سلّم الأغنية »] @ 276,819
+bouton @ 257,775
+bouton @ 240,819
+dessin « صول# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 221,775
+bouton @ 204,819
+dessin « فا# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 185,775
+bouton @ 168,819
+bouton @ 132,819
+dessin « ري# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 113,775
+bouton @ 96,819
+dessin « دو# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 77,775
+bouton « دو » @ 60,819
+bouton « الكوردات » @ 486,980
+bouton « بادات الكوردات » @ 332,980
+icône ↶ « تراجع » [désactivé] @ 516,1060
+image ↷ @ 408,1046
+bouton ▶ « الأغنية » @ 300,1060
+texte « 84 السرعة » @ 186,1060
+icône ⋮ « المزيد » @ 72,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

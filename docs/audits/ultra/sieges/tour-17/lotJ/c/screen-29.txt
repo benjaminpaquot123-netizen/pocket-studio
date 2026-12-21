@@ -1,0 +1,23 @@
+Écran 29 (540x1170)
+dessin @ 270,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+icône ← @ 60,264
+texte « Favoris » @ 306,264
+bouton ★ (dents de scie) « Mon son 1 Brillant · tenu » [sélectionné] @ 270,360
+icône ✕ @ 468,360
+bouton (dé) « Au hasard » @ 144,462
+bouton ★ « Déjà dans tes favoris » @ 396,462
+texte « Renommer « Mon son 1 » » @ 270,552
+titre « INSTRUMENTS RÉELS » @ 152,615
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,679
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 270,780
+icône ▶ @ 468,780
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 270,888
+icône ▶ @ 468,888
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 270,996
+icône ▶ @ 468,996
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 270,1104
+icône ▶ @ 468,1104
+bouton « Cuivres À télécharger : 6 Mo » (mégaphone) [coupé] @ 270,1167

@@ -1,0 +1,20 @@
+Écran 98 (540x1170)
+texte « Ma bibliothèque » @ 153,35
+icône ■ @ 426,48
+icône ✕ @ 498,48
+texte « Pour le pad 1 (Kick 4) » @ 121,69
+titre « NOUVEAUX SONS » @ 243,144
+texte « 84 » @ 471,144
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 270,204
+bouton « Tout compléter » @ 270,282
+onglet ◎ « Kicks » [sélectionné] @ 82,387
+onglet ○ « Caisses claires » @ 268,387
+onglet (main) « Claps » @ 454,387
+titre « SONS » @ 94,474
+champ (loupe) « Chercher un son (caisse, conga, sirène…) » contenu «  » @ 270,564
+bouton (horloge et flèche) « Récents 1 son » › @ 270,679
+bouton (neuf points) « Sons intégrés 2 sons » › @ 270,778
+bouton (neuf points) « Autres sons du kit 14 sons » › @ 270,877
+bouton (cotillons) « Fête 22 sons » › @ 270,976
+bouton (éclair) « Techno 9 sons » › @ 270,1075
+bouton ♪ « Autres 23 sons » › [coupé] @ 270,1150

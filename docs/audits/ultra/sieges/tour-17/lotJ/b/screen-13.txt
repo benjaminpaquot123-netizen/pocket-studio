@@ -1,0 +1,38 @@
+Écran 13 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 282,54
+texte « 프로 » @ 600,55
+icône ↶ [désactivé] @ 694,55
+icône ↷ [désactivé] @ 788,55
+icône ● @ 882,55
+bouton ▶ « 이 파트 » @ 976,55
+bouton « 120  BPM » @ 93,148
+bouton « ? » @ 976,148
+bouton ← « 더보기  · 설정 » @ 517,234
+texte « 테마 » [coupé] @ 79,298
+bouton « 스튜디오 (회색과 주황) » @ 217,378
+bouton « 밤 (더 어둡게) » @ 167,488
+bouton « 색각 이상 배려 색상 » [sélectionné] @ 198,598
+texte « 인터페이스 크기 » @ 145,681
+bouton « 85% » @ 117,764
+bouton « 100% » @ 263,764
+bouton « 115% » @ 411,764
+bouton « 130% » [sélectionné] @ 558,764
+texte « 음 이름 » @ 95,847
+bouton « 도레미 » [coupé] @ 124,907
+bouton « C D E » [coupé, sélectionné] @ 275,907
+icône (dossier ouvert) « 곡 » @ 62,962
+icône ↶ « 실행 취소 » [désactivé] @ 209,962
+icône ↷ « 다시 실행 » [désactivé] @ 348,962
+bouton ▶ « 곡 » @ 487,962
+texte « 120 템포 » @ 634,962
+icône (trois points reliés) « 공유 » @ 781,962
+icône (boussole) « 가이드 23 % » [état « 접힘 »] @ 931,962
+onglet (ligne brisée et points) « 구성 » @ 97,1087
+onglet (touches de piano) « 사운드 » @ 308,1087
+onglet (curseurs) « 믹스 » @ 518,1087
+onglet (neuf points) « Live » @ 728,1087
+onglet ⋮ « 더보기 » [sélectionné] @ 938,1087
+texte « ●  REC » @ 737,1204
+texte « ✎  메모 » @ 862,1204
+texte « ⋯ » @ 972,1204
+texte « 피드백 모드 » @ 345,1204

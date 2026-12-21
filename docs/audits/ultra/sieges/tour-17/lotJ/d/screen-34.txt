@@ -1,0 +1,6 @@
+Écran 34 (588x1278)
+dessin @ 294,639
+dessin @ 294,1056
+texte « Compartilhar minha performance » @ 258,1134
+icône ✕ @ 522,1134
+texte « Nenhuma performance salva ainda: toque em ● REC, toque e depois em Fim. » @ 294,1224

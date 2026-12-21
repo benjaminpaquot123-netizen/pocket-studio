@@ -1,0 +1,48 @@
+Écran 58 (540x1170)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 84  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle 2/8 » ▾ @ 223,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 377,114
+bouton « ? » @ 495,114
+bouton « ↺ Tout remettre » [coupé] @ 124,168
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 273,262
+bouton « Batterie ▸ » [état « fermé »] @ 75,370
+curseur [état « Normal », à 80 %, poignée @ 84,464] @ 84,547
+texte « Normal » @ 84,704
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,764
+bouton ▶ @ 109,754
+bouton « Voir ses sons » › [coupé, état « fermé »] @ 84,830
+texte « Acid 303 » @ 216,370
+curseur [état « Normal », à 80 %, poignée @ 216,464] @ 216,547
+texte « Normal » @ 216,704
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 190,764
+bouton ■ [sélectionné] @ 241,754
+texte « Basse » @ 339,370
+curseur [état « Normal », à 80 %, poignée @ 339,464] @ 339,547
+texte « Normal » @ 339,704
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 313,764
+bouton ▶ @ 364,754
+texte « Nappe » [coupé] @ 457,370
+curseur [coupé, état « Normal », à 80 %, poignée @ 444,464] @ 444,547
+texte « Normal » [coupé] @ 452,704
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 436,764
+bouton ▶ [coupé] @ 469,754
+bouton › @ 498,616
+bouton (boussole) « Guide  · Le kick (le « boum ») 37 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 84 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

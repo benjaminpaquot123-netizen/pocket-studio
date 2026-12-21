@@ -1,0 +1,19 @@
+Écran 120 (588x1278)
+icône (maison) «  Início » @ 85,54
+texte « Meus projetos » @ 361,54
+bouton (étincelles) «   Faça uma música pra mim » @ 294,147
+bouton + «   Nova música: estilo, demo ou vazio » @ 294,243
+bouton (boîte, flèche vers le haut) « Importar uma música (.zip) » › @ 294,339
+bouton (dossier) « Meus arquivos Encontrar e compartilhar: M4A, WAV, vídeo, .zip » › @ 272,447
+bouton « ? » @ 548,447
+bouton « Trap ABERTO agora mesmo · 140 BPM · 104 comp. · 2:58 » @ 294,595
+icône ⋮ @ 534,596
+icône (trois points reliés) « Compartilhar minha música » @ 222,627
+bouton « Live agora mesmo · 124 BPM · 9 comp. · 0:17 » @ 294,741
+icône ⋮ @ 534,741
+texte « ▾ Lixeira (1) guardados por 30 dias » @ 166,844
+icône (poubelle et traits) « Esvaziar a lixeira » @ 442,845
+texte « Minha primeira batida » @ 166,926
+texte « Restaurar » @ 430,939
+icône (poubelle et croix) @ 534,939
+texte « excluído há 4 min » @ 119,957

@@ -1,0 +1,12 @@
+Écran 110 (588x1278)
+dessin @ 294,610
+texte « Lead » @ 240,682
+texte « Fechar » @ 510,682
+texte « Volume » @ 256,751
+texte « Normal » @ 526,751
+curseur [état « Normal », à 80 %, poignée @ 452,820] @ 294,820
+bouton ▶ « Ouvir sozinha » @ 140,912
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 305,911
+icône (barres de son) «   Trocar o som » @ 294,1003
+icône (crayon) «   Renomear » @ 294,1090
+icône (poubelle) «   Excluir a faixa (dá para desfazer) » @ 294,1206

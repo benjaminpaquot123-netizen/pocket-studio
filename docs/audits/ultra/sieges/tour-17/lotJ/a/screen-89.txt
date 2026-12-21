@@ -1,0 +1,66 @@
+Écran 89 (588x1278)
+icône (dossier ouvert) ✓ « ليل بيروت » @ 405,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ■ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقطع تكرار المازورة 6/8 » ▾ @ 360,126
+bouton « 84  السرعة » @ 521,126
+bouton (flèches en boucle) « تكرار » [allumé, état « يعمل »] @ 141,126
+bouton « ? » @ 45,126
+bouton « باص 808 1 · Sélection Lo-fi » @ 456,210
+bouton « باد Nappe 1 · Sélection Drill » @ 207,210
+bouton « اللحن لحن مفلتر » [coupé] @ 49,210
+image → @ 10,211
+icône (flèches en boucle) « الجزء: B · مقطع » ▾ @ 474,288
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 378,334
+bouton « لوحة المفاتيح » @ 490,411
+bouton « النوتات » [sélectionné] @ 348,411
+icône (poubelle et traits) «  مسح » @ 73,411
+texte « ضبط صوت المسار ↓ » @ 467,498
+bouton ● «  سجّل لحني » @ 473,594
+icône (chronomètre) «  1 » @ 321,594
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » @ 169,594
+bouton « ? » @ 39,594
+texte « − » [coupé] @ 512,714
+texte «   تكبير » @ 455,714
+bouton « عرض الكل » @ 357,714
+bouton « ⬚ تحديد » @ 222,714
+bouton « ✏ رسم » [sélectionné] @ 98,714
+bouton « 1/8 » [coupé, sélectionné] @ 523,795
+bouton « 1/16 » @ 446,795
+texte « + » @ 300,795
+texte « − » @ 128,795
+texte «   نوتة » @ 373,795
+texte « 8 مازورات » @ 214,795
+texte « تكرار » @ 59,795
+texte « ? » [coupé] @ 544,876
+texte « 100% » @ 492,876
+texte « ضبط 50% » @ 375,876
+bouton « باص شبحي » @ 235,876
+bouton « الكوردات » @ 102,876
+bouton « 8 » @ 516,945
+bouton « 7 » @ 460,945
+bouton « 6 » @ 404,945
+bouton « 5 » @ 348,945
+bouton « 4 » @ 292,945
+bouton « 3 » @ 236,945
+bouton « 2 » @ 180,945
+bouton « 1 » @ 124,945
+texte « مازورة » @ 69,936
+dessin [coupé] @ 321,1000
+dessin « صول♭3 » [coupé] @ 69,1000
+icône ↶ « تراجع » @ 533,1060
+image ↷ @ 442,1046
+bouton ▶ « الأغنية » @ 351,1060
+texte « 84 السرعة » @ 255,1060
+icône ⋮ « المزيد » @ 158,1060
+icône (boussole) « المرشد 38 % » [état « مطويّ »] @ 61,1060
+onglet (lignes et note) « أغنيتي » @ 534,1158
+onglet (quatre carrés) « الإيقاع » @ 414,1158
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1158
+onglet (curseurs) « المكس » @ 174,1158
+onglet (trois points reliés) « مشاركة » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

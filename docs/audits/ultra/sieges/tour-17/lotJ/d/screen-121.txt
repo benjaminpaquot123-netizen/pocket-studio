@@ -1,0 +1,6 @@
+Écran 121 (588x1278)
+texte « Renomear » @ 386,825
+texte « Duplicar » @ 386,897
+texte « Compartilhar a música (.zip) » @ 386,969
+texte « Cópia de antes da última sessão » @ 386,1041
+texte « Excluir » @ 386,1113

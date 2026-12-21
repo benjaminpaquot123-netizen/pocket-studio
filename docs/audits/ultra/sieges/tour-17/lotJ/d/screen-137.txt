@@ -1,0 +1,16 @@
+Écran 137 (588x1278)
+icône ← @ 54,48
+texte « Nova música » @ 330,48
+image ♪ @ 0,0
+bouton (chapeau de diplômé) « Estou aprendendo Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » → [coupé] @ 294,158
+bouton (crayon) « Vou começar do zero Ainda sem notas: uma bateria e um sintetizador esperam as suas. » → @ 294,311
+texte « Estilo da música vazia: Sem estilo ▾ » @ 228,437
+bouton « Outras formas de começar Todos os estilos · Batida inicial · Demos · Remix · Importar uma música » ⌃ @ 294,539
+titre « PARTIR DE UM ESTILO » @ 149,623
+texte « Um toque, uma música completa de 2 a 6 minutos conforme o estilo, pronta para ouvir. » @ 294,680
+bouton (lune) « Calmo (Chill, Lo-fi) 6 estilos » ⌄ [état « fechado »] @ 294,767
+bouton (éclair) « Techno 10 estilos » ⌄ [état « fechado »] @ 294,863
+bouton (disque) « House 9 estilos » ⌄ [état « fechado »] @ 294,959
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « fechado »] @ 294,1055
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « fechado »] @ 294,1151
+bouton ♪ « Outros 4 estilos » ⌄ [coupé, état « fechado »] @ 294,1235

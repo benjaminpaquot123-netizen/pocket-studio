@@ -1,0 +1,131 @@
+Écran 91 (1035x1243)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 434,42
+texte « 84 BPM » @ 506,42
+icône + @ 578,42
+texte « 5.3 마디 » @ 894,42
+texte « REC » @ 987,42
+icône (flèches en boucle) « 후렴 루프 중 마디 1/8 » [désactivé] @ 91,114
+bouton « ? » @ 990,114
+bouton « 새 버전 » @ 132,192
+bouton « 뒤에 추가 » @ 244,192
+texte « 테이크: » @ 44,192
+icône − @ 815,285
+icône + @ 903,285
+texte « 칸 » @ 769,285
+texte « 8 » @ 859,285
+bouton « 실행 시점 1마디 » @ 97,285
+bouton « ? » @ 204,285
+texte « 드럼 » @ 186,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 186,411
+texte « Acid 303 » @ 286,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 286,411
+texte « 베이스 » @ 386,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 386,411
+texte « 패드 » @ 486,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 486,411
+texte « 리드 » @ 586,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 586,411
+texte « 카운터 멜로디 » @ 686,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 686,411
+texte « Doublure » @ 786,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 786,411
+texte « Texture » @ 886,356
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 886,411
+bouton « ? » @ 72,390
+bouton « A 인트로 » @ 72,489
+dessin @ 186,489
+dessin « Acid 303 · A · 인트로 · 비어 있음 » @ 286,489
+dessin @ 386,489
+dessin @ 486,489
+dessin @ 586,489
+dessin @ 686,489
+dessin @ 786,489
+dessin @ 886,489
+bouton « B 벌스 » @ 72,558
+bouton « → » [anneau pâle] @ 186,558
+dessin « Acid 303 · B · 벌스 · 비어 있음 » @ 286,558
+bouton « → » [anneau pâle] @ 386,558
+bouton « → » [anneau pâle] @ 486,558
+bouton « → » [anneau pâle] @ 586,558
+dessin @ 686,558
+dessin @ 786,558
+bouton « → » [anneau pâle] @ 886,558
+bouton « C 후렴 » @ 72,627
+dessin @ 186,627
+dessin « Acid 303 · C · 후렴 · 비어 있음 » @ 286,627
+dessin [allumé] @ 386,627
+dessin [allumé] @ 486,627
+dessin [allumé] @ 586,627
+dessin [allumé] @ 686,627
+dessin [allumé] @ 786,627
+dessin [allumé] @ 886,627
+bouton « D 브리지 » @ 72,696
+dessin @ 186,696
+dessin « Acid 303 · D · 브리지 · 비어 있음 » @ 286,696
+dessin @ 386,696
+dessin @ 486,696
+dessin @ 586,696
+dessin @ 686,696
+dessin @ 786,696
+dessin @ 886,696
+bouton « E 벌스 2 » @ 72,765
+dessin « 드럼 · E · 벌스 2 · 준비됨 » @ 186,765
+dessin « Acid 303 · E · 벌스 2 · 비어 있음 » @ 286,765
+dessin « 베이스 · E · 벌스 2 · 준비됨 » @ 386,765
+dessin « 패드 · E · 벌스 2 · 준비됨 » @ 486,765
+dessin « 리드 · E · 벌스 2 · 준비됨 » @ 586,765
+dessin « 카운터 멜로디 · E · 벌스 2 · 비어 있음 » @ 686,765
+dessin « Doublure · E · 벌스 2 · 비어 있음 » @ 786,765
+dessin « Texture · E · 벌스 2 · 준비됨 » @ 886,765
+bouton « F 벌스 3 » @ 72,834
+dessin « 드럼 · F · 벌스 3 · 준비됨 » @ 186,834
+dessin « Acid 303 · F · 벌스 3 · 비어 있음 » @ 286,834
+dessin « 베이스 · F · 벌스 3 · 준비됨 » @ 386,834
+dessin « 패드 · F · 벌스 3 · 준비됨 » @ 486,834
+dessin « 리드 · F · 벌스 3 · 준비됨 » @ 586,834
+dessin « 카운터 멜로디 · F · 벌스 3 · 비어 있음 » @ 686,834
+dessin « Doublure · F · 벌스 3 · 비어 있음 » @ 786,834
+dessin « Texture · F · 벌스 3 · 준비됨 » @ 886,834
+bouton « G 후렴 2 » @ 72,903
+dessin « 드럼 · G · 후렴 2 · 준비됨 » @ 186,903
+dessin « Acid 303 · G · 후렴 2 · 비어 있음 » @ 286,903
+dessin « 베이스 · G · 후렴 2 · 준비됨 » @ 386,903
+dessin « 패드 · G · 후렴 2 · 준비됨 » @ 486,903
+dessin « 리드 · G · 후렴 2 · 준비됨 » @ 586,903
+dessin « 카운터 멜로디 · G · 후렴 2 · 준비됨 » @ 686,903
+dessin « Doublure · G · 후렴 2 · 준비됨 » @ 786,903
+dessin « Texture · G · 후렴 2 · 준비됨 » @ 886,903
+bouton « H 끝 » [coupé] @ 72,957
+dessin [coupé] @ 186,957
+dessin « Acid 303 · H · 끝 · 비어 있음 » [coupé] @ 286,957
+dessin [coupé] @ 386,957
+dessin [coupé] @ 486,957
+dessin [coupé] @ 586,957
+dessin [coupé] @ 686,957
+dessin [coupé] @ 786,957
+dessin [coupé] @ 886,957
+bouton « ■ 전체 » @ 72,1018
+bouton « ■ » @ 186,1018
+bouton « ■ » @ 286,1018
+bouton « ■ » @ 386,1018
+bouton « ■ » @ 486,1018
+bouton « ■ » @ 586,1018
+bouton « ■ » @ 686,1018
+bouton « ■ » @ 786,1018
+bouton « ■ » @ 886,1018
+icône (quatre coins) @ 993,282
+texte « 패드 » @ 993,363
+texte « 이펙트 » @ 993,444
+texte « 노트 » @ 993,525
+texte « Acid 303 » @ 993,606
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » [sélectionné] @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

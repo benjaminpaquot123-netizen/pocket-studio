@@ -1,0 +1,27 @@
+Écran 110 (1035x1243)
+dessin @ 518,36
+texte « 신스의 사운드 » @ 156,108
+texte « 닫기 » @ 930,108
+texte « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » @ 291,173
+icône ← @ 98,238
+texte « 베이스 » @ 554,238
+bouton (vagues) (dents de scie) « 라운드 베이스 톱니파 · 길게 » @ 287,329
+bouton (vagues) (zigzag) « 서브 베이스 삼각파 · 길게 » @ 749,329
+bouton (vagues) (dents de scie) « 리스 베이스 톱니파 · 길게 » @ 287,428
+bouton (vagues) (dents de scie) « 모던 리스 톱니파 · 5보이스 · 길게 » @ 749,428
+bouton (vagues) (dents de scie) « 워블 베이스 톱니파 · 길게 » @ 287,527
+bouton (vagues) (dents de scie) « 토킹 베이스 톱니파 · 길게 » @ 749,527
+bouton (vagues) (dents de scie) « 그로울 베이스 톱니파 · 3보이스 · 길게 » @ 287,626
+bouton (vagues) (dents de scie) « DnB 리스 톱니파 · 3보이스 · 길게 » @ 749,626
+bouton (vagues) (créneaux) « 리딤 베이스 사각파 · 길게 » @ 287,725
+bouton (vagues) (dents de scie) « 뉴로 베이스 톱니파 · 3보이스 · 길게 » @ 749,725
+bouton (vagues) (zigzag) « 순수 서브 삼각파 · 길게 » @ 287,824
+bouton (vagues) (dents de scie) « 롤링 베이스 톱니파 · 길게 » @ 749,824
+bouton (vagues) (dents de scie) « 플럭 베이스 톱니파 · 짧게 » @ 287,923
+bouton (vagues) (zigzag) « 신스 808 삼각파 · 길게 » @ 749,923
+bouton (vagues) (zigzag) « 동크 삼각파 · 짧게 » @ 287,1022
+bouton (vagues) (zigzag) « 웜 서브 삼각파 · 길게 » @ 749,1022
+bouton (dé) « 랜덤 » @ 287,1114
+bouton ★ « 이 사운드 저장 » @ 749,1114
+texte « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » @ 325,1176
+titre « 리얼 악기 » @ 119,1219

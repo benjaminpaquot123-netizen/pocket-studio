@@ -1,0 +1,27 @@
+Écran 26 (588x1278)
+dessin @ 294,36
+texte « Pad B3: Kick 2 » @ 138,93
+texte « Quando eu toco no pad » @ 143,154
+bouton « ? » @ 284,153
+bouton « Batida: toca uma vez » [sélectionné] @ 155,229
+bouton « Loop: um toque inicia, outro para » @ 218,313
+bouton « Segurar: toca enquanto eu aperto » @ 219,397
+texte « Um de cada vez » @ 105,473
+bouton « ? » @ 207,472
+texte « Os pads de um mesmo grupo se cortam entre si (chimbal aberto e fechado). » @ 294,542
+bouton « Nenhum » [sélectionné] @ 92,626
+bouton « Grupo 1 » @ 235,626
+bouton « Grupo 2 » @ 376,626
+bouton « Grupo 3 » @ 89,710
+bouton « Grupo 4 » @ 233,710
+texte « Volume » @ 63,779
+curseur [état « 100% », à 50 %, poignée @ 294,848] @ 294,848
+bouton « − » @ 326,938
+bouton « + » @ 520,938
+texte « Altura » @ 147,938
+texte « normal » @ 423,938
+bouton « Ao contrário » [sélectionné] @ 112,1028
+texte « Ataque: seco » @ 92,1104
+bouton « ? » @ 181,1103
+curseur [état « seco », à 0 %, poignée @ 30,1179] @ 294,1179
+texte « Final: seco » @ 80,1248

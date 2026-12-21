@@ -1,0 +1,21 @@
+Écran 88 (588x1278)
+dessin @ 294,81
+texte « Acordes da música » @ 175,138
+texte « Tom: Dó maior. As faixas que seguem mudam com os acordes, em todas as partes. » @ 294,204
+bouton « Aplicar à música inteira » [désactivé] @ 216,285
+bouton « Fechar » @ 492,285
+texte « Toque numa progressão: você a ouve na hora, na música inteira, antes de aplicar. » @ 294,363
+texte « Progressão para a música inteira » @ 189,420
+bouton « I–V–vi–IV  ·  Dó Sol Lá m Fá » @ 184,486
+bouton « vi–IV–I–V  ·  Lá m Fá Dó Sol » @ 184,567
+bouton « ii–V–I–I  ·  Ré m Sol Dó Dó » @ 177,648
+bouton « I–vi–iii–V  ·  Dó Lá m Mi m Sol » @ 196,729
+bouton « I–IV–V–I  ·  Dó Fá Sol Dó » @ 168,810
+texte « Parte por parte (um quadrado = um compasso) » @ 260,876
+texte « A  ·  encontrados nas suas notas » @ 191,921
+bouton « Dó » @ 66,978
+bouton « Dó » @ 156,978
+bouton « Dó » @ 246,978
+texte « Faixas que seguem os acordes » @ 180,1044
+texte « As faixas de “Faça uma música pra mim” seguem; as notas que você escreveu ficam como estão, a não ser que você peça aqui. » @ 294,1114
+bouton « Synth » @ 78,1206

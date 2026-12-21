@@ -1,0 +1,42 @@
+Écran 52 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « 타임라인 » [désactivé] @ 84,186
+onglet « 파트 » [sélectionné] @ 185,186
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌄ [état « 열림 »] @ 517,271
+texte « 시작하기 » @ 517,351
+texte « 멜로디 더하기 » @ 136,402
+texte « 트랙의 건반으로 노트를 몇 개 연주해 보세요: 스케일 안에 머물러요. » @ 331,454
+texte « → » @ 61,506
+texte « 내 차례: “건반 열기”를 누르세요. » @ 244,503
+bouton « ↗ 건반 열기 » @ 517,575
+texte « 설정 보기 » @ 81,646
+texte « ↗ 노트 쓰기 » @ 517,708
+icône ▶ @ 78,795
+texte « 단어: 리드 메인 멜로디, 기억에 남고 따라 부르는 그 멜로디. 다른 모든 것보다 앞에 나와요. » @ 553,794
+bouton « ↓ 아래에 더 있어요 » @ 517,886
+bouton « 나중에 » @ 65,952
+bouton « 건너뛰기 » @ 179,952
+bouton « 더 알아보기 » @ 314,952
+bouton « 다시 제안하지 않기 » @ 492,952
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

@@ -1,0 +1,38 @@
+Écran 40 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 337,42
+texte « 프로 » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton ← « 더보기  · 레이턴시 » @ 517,180
+texte « 레이턴시 » @ 102,271
+texte « 손가락에서 귀까지 걸리는 시간. 목표: 20 ms 미만. » @ 278,338
+titre « 측정한 왕복 지연 » @ 165,419
+bouton « ? » @ 260,419
+texte « – ms » @ 127,497
+texte « 기기가 작은 “쉭” 소리를 내고 마이크로 들어요. » @ 229,567
+bouton « 레이턴시 측정 » [désactivé] @ 517,632
+titre « 출력만 (시스템 추정치) » @ 170,755
+texte « 출력 레이턴시 » @ 108,800
+texte « 알 수 없음 » @ 586,800
+texte « 오디오 모드 » @ 98,843
+texte « 스트림 닫힘 » @ 577,843
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ▶ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

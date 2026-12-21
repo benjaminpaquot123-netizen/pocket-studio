@@ -1,0 +1,86 @@
+Écran 33 (588x1278)
+icône ← @ 51,45
+bouton ■ @ 191,45
+icône − @ 269,45
+texte « 124 Andamento » @ 358,45
+icône + @ 447,45
+texte « REC » @ 528,45
+texte « Pad Live » @ 98,45
+bouton « ? » @ 133,45
+onglet « A » @ 51,135
+onglet « B » [sélectionné] @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « Pack… » ▾ @ 332,135
+bouton ★ « Desafio » @ 517,135
+bouton « ? » @ 430,135
+bouton @ 77,244
+dessin « Ajustes do pad, pad B1 » @ 37,207
+image (curseurs) @ 37,207
+texte « loop » @ 98,207
+texte « Minha gravação 1 » @ 77,267
+bouton @ 205,244
+texte « + » @ 205,245
+bouton @ 333,244
+texte « + » @ 333,245
+bouton @ 461,244
+texte « + » @ 461,245
+bouton ▶ @ 550,244
+bouton @ 77,367
+texte « + » @ 77,368
+bouton @ 205,367
+texte « + » @ 205,368
+bouton @ 333,367
+texte « + » @ 333,368
+bouton @ 461,367
+texte « + » @ 461,368
+bouton @ 77,490
+texte « + » @ 77,491
+bouton @ 205,490
+texte « + » @ 205,491
+bouton @ 333,490
+texte « + » @ 333,491
+bouton @ 461,490
+texte « + » @ 461,491
+bouton @ 77,613
+texte « + » @ 77,613
+bouton @ 205,613
+texte « + » @ 205,613
+bouton @ 333,613
+texte « + » @ 333,613
+bouton @ 461,613
+texte « + » @ 461,613
+bouton « ? » @ 170,704
+texte « EFEITOS LIVE » @ 83,704
+texte « Aperte e segure » @ 493,704
+bouton @ 106,783
+texte « Filtro » @ 106,772
+texte « grave ↔ agudo » @ 106,798
+bouton @ 294,783
+texte « Eco » @ 294,771
+texte « na saída » @ 294,798
+bouton @ 482,783
+texte « Rufo » @ 482,771
+texte « 1/16 » @ 482,798
+bouton @ 106,885
+texte « Subida » @ 106,873
+texte « 4 compassos » @ 106,900
+bouton @ 294,885
+texte « Queda » @ 294,873
+texte « freada » @ 294,900
+bouton @ 482,885
+texte « Gagueira » @ 482,873
+texte « 1/16 » @ 482,900
+bouton ↶ « Desfazer » @ 107,981
+bouton (quatre carrés) « Blocos » @ 294,981
+bouton (curseurs) « Efeitos » @ 481,981
+bouton (cotillons) « Pads grandes » @ 140,1062
+bouton (trois points reliés) « Compartilhar » @ 395,1062
+bouton « ? » @ 548,1062
+bouton ■ « Parar tudo » @ 66,1159
+bouton « Gravar o que eu toco » @ 254,1152
+bouton ⌃ « Menos » @ 482,1152
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

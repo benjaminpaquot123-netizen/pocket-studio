@@ -1,0 +1,12 @@
+Écran 35 (1035x1243)
+texte « Wähl deine Sprache » @ 304,170
+texte « SPRACHE DES HANDYS » @ 251,243
+bouton « 🇰🇷 한국어 Koreanisch » @ 517,314
+texte « ALLE SPRACHEN » @ 219,393
+bouton « 🇮🇩 Bahasa Indonesia Indonesisch » @ 517,464
+bouton « 🇩🇪 Deutsch » (rond coché) [sélectionné] @ 517,563
+bouton « 🇬🇧 English Englisch » @ 517,662
+bouton « 🇪🇸 Español Spanisch » @ 517,761
+bouton « 🇫🇷 Français Französisch » @ 517,860
+bouton « 🇮🇹 Italiano Italienisch » [coupé] @ 517,951
+texte « Schließen » @ 830,1061

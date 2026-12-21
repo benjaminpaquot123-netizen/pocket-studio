@@ -1,0 +1,16 @@
+Écran 30 (540x1170)
+dessin @ 270,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+champ (loupe) « Chercher un son (caisse, conga, sirène…) » contenu «  » @ 270,288
+bouton (dossier) « Favoris 1 son » › @ 270,403
+bouton (vagues) « Basses 16 sons » › @ 270,502
+bouton (éclair) « Mélodies 6 sons » › @ 270,601
+bouton (nuage) « Nappes 4 sons » › @ 270,700
+bouton (points épars) « Son court 4 sons » › @ 270,799
+bouton (touches de piano) « Claviers 2 sons » › @ 270,898
+bouton (étincelles) « Effets 2 sons » › @ 270,997
+bouton (dé) « Au hasard » @ 144,1095
+bouton ★ « Déjà dans tes favoris » @ 396,1095
+texte « Renommer « Mon son 1 » » [coupé] @ 270,1159

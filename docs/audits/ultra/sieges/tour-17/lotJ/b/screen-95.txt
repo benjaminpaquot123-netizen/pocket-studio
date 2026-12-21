@@ -1,0 +1,78 @@
+Écran 95 (1035x1243)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 저장됨 » @ 273,42
+texte « 프로 » @ 574,42
+bouton « B · 벌스 » ▾ @ 674,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+bouton ● @ 918,42
+bouton ■ « 이 파트 » @ 990,42
+bouton « 84  BPM » @ 65,114
+icône (flèches en boucle) « 벌스 루프 중 마디 3/8 » ▾ @ 225,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+onglet « 드럼 16패드 » @ 68,186
+onglet « 보컬 마이크 » @ 188,186
+onglet « 리믹스 분리 » @ 308,186
+bouton « 베이스 808 1 · Sélection Lo-fi » ⋮ @ 494,186
+icône ♪ « 사운드 » @ 682,186
+bouton « 패드 Nappe 1 · Sélection Drill » @ 871,186
+bouton « 리드 필터 » [coupé] @ 1007,186
+image → @ 1024,187
+texte « 파트: B · 벌스 » @ 78,249
+bouton « 건반 » [sélectionné] @ 62,325
+bouton « 노트 » @ 159,325
+icône (poubelle et traits) «  비우기 » @ 953,325
+texte « 녹음 » @ 97,400
+icône ↶ @ 840,430
+bouton ■ «  정지 » @ 945,430
+texte « 벌스 · 마디 3/8 » @ 143,433
+texte « 내 테이크: 노트 4개 » @ 152,463
+titre « 건반 » @ 105,558
+bouton « ? » @ 147,558
+icône − @ 808,558
+icône + @ 957,558
+texte « 옥타브 4 » @ 882,558
+bouton « 코드 » @ 86,642
+bouton « 코드 패드 » @ 204,642
+bouton « 2옥타브 » [sélectionné] @ 102,726
+bouton « 1옥타브 » @ 229,726
+bouton « 스케일 » @ 349,726
+bouton « C » [coupé] @ 76,882
+dessin « C# 4 » [désactivé, état « 곡의 스케일 밖 »] @ 109,861
+bouton [coupé] @ 144,882
+dessin « D# 4 » [désactivé, état « 곡의 스케일 밖 »] @ 177,861
+bouton [coupé] @ 212,882
+bouton [coupé] @ 280,882
+dessin « F# 4 » [désactivé, état « 곡의 스케일 밖 »] @ 313,861
+bouton [coupé] @ 348,882
+dessin « G# 4 » [désactivé, état « 곡의 스케일 밖 »] @ 381,861
+bouton [coupé] @ 416,882
+bouton @ 449,861
+dessin « B 4 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 484,882
+bouton « C » [coupé] @ 552,882
+dessin « C# 5 » [désactivé, état « 곡의 스케일 밖 »] @ 585,861
+bouton [coupé] @ 620,882
+dessin « D# 5 » [désactivé, état « 곡의 스케일 밖 »] @ 653,861
+bouton [coupé] @ 688,882
+bouton [coupé] @ 756,882
+dessin « F# 5 » [désactivé, état « 곡의 스케일 밖 »] @ 788,861
+bouton [coupé] @ 824,882
+dessin « G# 5 » [désactivé, état « 곡의 스케일 밖 »] @ 856,861
+bouton [coupé] @ 892,882
+bouton @ 924,861
+dessin « B 5 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 959,882
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » [désactivé] @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ■ « 곡 » @ 557,1027
+texte « 84 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

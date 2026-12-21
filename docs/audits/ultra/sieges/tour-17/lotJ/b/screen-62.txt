@@ -1,0 +1,88 @@
+Écran 62 (1035x1243)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 298,42
+texte « 프로 » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « 이 파트 » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « A 마디 1/2 » ▾ @ 218,114
+bouton (flèches en boucle) « 루프 » [état « 꺼짐 »] @ 893,114
+bouton « ? » @ 990,114
+onglet « 드럼 16패드 » @ 68,183
+onglet « Acid 303 애시드 루프 » [sélectionné] @ 209,183
+onglet « 보컬 마이크 » @ 348,183
+onglet « 리믹스 분리 » @ 468,183
+bouton « 신스 » @ 576,183
+bouton + «  트랙 » @ 700,183
+texte « 파트: A » @ 51,243
+texte « 곡이 재생 중이에요. 그리드를 탭하면 이 파트가 손끝에 남아 루프돼요. » @ 287,273
+texte « Acid 303 » @ 96,332
+bouton (étincelles) « 패턴 만들어 주세요 » @ 263,434
+texte « 밀도 » @ 238,506
+texte « 80% » @ 459,506
+curseur [état « 80% », à 80 %, poignée @ 392,572] @ 263,572
+bouton « C D E » [sélectionné] @ 432,707
+titre « 베이스 라인 · 루트 C » @ 211,707
+bouton « ? » @ 289,707
+bouton « 1마디 » [sélectionné] @ 135,791
+bouton « 2 » @ 229,791
+bouton « 3 » @ 310,791
+bouton « 4 » @ 391,791
+texte « 길이 » @ 60,791
+bouton « 8 » @ 78,863
+bouton « C » [coupé] @ 67,915
+bouton « – » [coupé] @ 123,915
+bouton « – » [coupé] @ 179,915
+bouton « C ⌒ » [coupé] @ 235,915
+bouton « C » [coupé] @ 291,915
+bouton « – » [coupé] @ 347,915
+bouton « G ↑ » [coupé] @ 403,915
+bouton « – » [coupé] @ 459,915
+titre « 스텝 1 » @ 621,371
+bouton « ? » @ 671,371
+bouton (cadenas) « 잠금 » @ 931,371
+texte « C » @ 562,439
+bouton « C » @ 581,543
+bouton « C# » @ 613,513
+bouton « D » @ 644,543
+bouton « D# » @ 677,513
+bouton « E » @ 708,543
+bouton « F » @ 771,543
+bouton « F# » @ 803,513
+bouton « G » @ 834,543
+bouton « G# » @ 866,513
+bouton « A » @ 897,543
+bouton « A# » @ 930,513
+bouton « B » @ 961,543
+bouton « 노트 » [sélectionné] @ 594,663
+bouton « 액센트 » [sélectionné] @ 700,663
+bouton « 슬라이드 » @ 826,663
+icône − @ 871,747
+icône + @ 957,747
+texte « 옥타브 (Down ↓ / Up ↑) » @ 692,747
+texte « 0 » @ 914,747
+icône − @ 870,831
+icône + @ 957,831
+texte « 루트 노트 » @ 692,831
+texte « C » @ 913,831
+bouton ● «  노브 녹음 » [coupé] @ 621,912
+icône (chronomètre) «  1 » [coupé] @ 771,912
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé, coupé] @ 922,912
+bouton (boussole) « 가이드  · 멜로디 더하기 27 % » ⌃ [état « 접힘 »] @ 517,955
+icône (dossier ouvert) « 곡 » @ 48,1027
+icône ↶ « 실행 취소 » @ 222,1027
+icône ↷ « 다시 실행 » [désactivé] @ 389,1027
+bouton ■ « 곡 » @ 557,1027
+texte « 120 템포 » @ 730,1027
+icône (trois points reliés) « 공유 » @ 904,1027
+onglet (ligne brisée et points) « 구성 » @ 99,1123
+onglet (touches de piano) « 사운드 » [sélectionné] @ 309,1123
+onglet (curseurs) « 믹스 » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « 더보기 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  메모 » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « 피드백 모드 » @ 385,1213

@@ -61,6 +61,7 @@ KNOWN_IGNORED = {
     "com.pocketstudio.model.tuto.Preuves1AcidKeyNamesTest": 1,   # 2026-12-11 PREUVES-1: SONS-01 proof, acidcore.json:128 vs AcidScreen.kt:87
 }
 KNOWN_SKIPS = {
+    "com.pocketstudio.app.human.BenchShareMenuPicksTest": 1,  # 2026-12-21 lot REP-BANC-SIEGES: seat (drive) skips outside a seat run (procuration 2026-12-15)
     "com.pocketstudio.app.remix.CutF20bThumbTest": 3,  # 2026-12-08 lot F20-B: seat (drive) + 2 tests, assumeTrue off -Phuman.dir
     "com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest": 1,  # 2026-12-14 lot EC17-S17: seat (drive) skips outside a seat run (Benjamin 1A, 2026-12-15)
     "com.pocketstudio.app.synth.S17TutoRollBringsDottedTest": 1,  # 2026-12-14 lot EC17-S17: seat (drive) skips outside a seat run (Benjamin 1A, 2026-12-15)

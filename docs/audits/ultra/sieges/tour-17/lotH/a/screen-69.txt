@@ -1,0 +1,10 @@
+Écran 69 (1920x1200)
+texte « Fertig » @ 627,421
+texte « Reggaeton-song-20261221-221737.m4a, eine Kopie liegt auch in Musik › BenStudio. » @ 960,499
+texte « Dauer: 3 min 30 s » @ 657,548
+texte « Pegel: leiser als das Ziel · Auto (Stil) » @ 739,581
+texte « Lautstärke · −10,2 » @ 657,614
+texte « Keine Übersteuerung. » @ 675,647
+texte « M4A-Datei: leicht, läuft auf jedem Gerät. » @ 759,680
+texte « Meine Dateien ansehen » @ 1107,766
+texte « OK » @ 1300,766

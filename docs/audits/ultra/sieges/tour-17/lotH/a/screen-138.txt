@@ -1,0 +1,15 @@
+Écran 138 (1920x1200)
+icône (maison) «  Start » @ 502,54
+texte « Meine Projekte » @ 1024,54
+bouton (étincelles) «   Mach mir einen Track » @ 960,147
+bouton + «   Neuer Song: Stil, Demo oder leer » @ 960,243
+bouton (boîte, flèche vers le haut) « Song importieren (.zip) » › @ 960,339
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 938,438
+bouton « ? » @ 1460,438
+bouton « Live OFFEN gerade eben · 124 BPM · Loop von 1 Takt » @ 960,577
+icône ⋮ @ 1446,578
+icône (trois points reliés) « Meinen Song teilen » @ 598,609
+bouton « Mein erster Beat gerade eben · 120 BPM · 2 Takte · 0:04 » @ 960,723
+icône ⋮ @ 1446,723
+bouton « Reggaeton vor 2 Min. · 96 BPM · 84 Takte · 3:30 » @ 960,837
+icône ⋮ @ 1446,837

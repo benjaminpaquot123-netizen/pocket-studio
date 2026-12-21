@@ -1,0 +1,126 @@
+Écran 131 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 121,45
+bouton ▶ @ 237,45
+icône − @ 315,45
+texte « 124 Tempo » @ 381,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 179,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « Fête » ▾ @ 349,135
+bouton ★ « Défi » @ 534,135
+bouton « ? » @ 465,135
+bouton @ 77,237
+dessin « Réglages du pad, pad A1 » @ 37,207
+image (curseurs) @ 37,207
+texte « boucle » @ 95,204
+texte « Boucle de kick » @ 77,252
+bouton @ 205,237
+dessin « Réglages du pad, pad A2 » @ 165,207
+image (curseurs) @ 165,207
+texte « coup » @ 223,207
+texte « Clap » @ 179,264
+bouton @ 333,237
+dessin « Réglages du pad, pad A3 » @ 293,207
+image (curseurs) @ 293,207
+texte « boucle » @ 351,204
+texte « Boucle Acid 303 » @ 333,252
+bouton @ 461,237
+dessin « Réglages du pad, pad A4 » @ 421,207
+image (curseurs) @ 421,207
+texte « boucle » @ 479,204
+texte « Boucle de basse » @ 461,252
+bouton ▶ @ 550,237
+bouton @ 77,345
+dessin « Réglages du pad, pad A5 » @ 37,315
+image (curseurs) @ 37,315
+texte « coup » @ 95,315
+texte « Klaxon » @ 63,372
+bouton @ 205,345
+dessin « Réglages du pad, pad A6 » @ 165,315
+image (curseurs) @ 165,315
+texte « coup » @ 223,315
+texte « Laser » @ 185,372
+bouton @ 333,345
+dessin « Réglages du pad, pad A7 » @ 293,315
+image (curseurs) @ 293,315
+texte « coup » @ 351,315
+texte « Sirène » @ 318,372
+bouton @ 461,345
+dessin « Réglages du pad, pad A8 » @ 421,315
+image (curseurs) @ 421,315
+texte « coup » @ 479,315
+texte « Cri « Go go go! » » @ 461,360
+bouton ▶ @ 550,345
+bouton @ 77,453
+dessin « Réglages du pad, pad A9 » @ 37,423
+image (curseurs) @ 37,423
+texte « coup » @ 95,423
+texte « Kick » @ 51,480
+bouton @ 205,453
+dessin « Réglages du pad, pad A10 » @ 165,423
+image (curseurs) @ 165,423
+texte « coup » @ 223,423
+texte « Caisse » @ 191,480
+bouton @ 333,453
+dessin « Réglages du pad, pad A11 » @ 293,423
+image (curseurs) @ 293,423
+texte « coup » @ 351,423
+texte « Charley » @ 325,480
+bouton @ 461,453
+dessin « Réglages du pad, pad A12 » @ 421,423
+image (curseurs) @ 421,423
+texte « coup » @ 479,423
+texte « Charley ouvert » @ 461,468
+bouton ▶ @ 550,453
+bouton @ 77,561
+dessin « Réglages du pad, pad A13 » @ 37,531
+image (curseurs) @ 37,531
+texte « coup » @ 95,531
+texte « Montée » @ 68,588
+bouton @ 205,561
+dessin « Réglages du pad, pad A14 » @ 165,531
+image (curseurs) @ 165,531
+texte « coup » @ 223,531
+texte « Impact » @ 191,588
+bouton @ 333,561
+dessin « Réglages du pad, pad A15 » @ 293,531
+image (curseurs) @ 293,531
+texte « coup » @ 351,531
+texte « Chute » @ 315,588
+bouton @ 461,561
+dessin « Réglages du pad, pad A16 » @ 421,531
+image (curseurs) @ 421,531
+texte « coup » @ 479,531
+texte « « Go! » » @ 449,588
+bouton ▶ @ 550,561
+icône ✕ @ 516,675
+texte « Défi 1 · Boum boum » @ 236,675
+bouton « ? » @ 458,675
+texte « Écoute le rythme, puis refais-le sur les pads. » @ 294,738
+texte « À taper : A2 · Clap » @ 294,780
+bouton ☆ « 1 » ☆ ☆ @ 76,843
+bouton ☆ « 2 » ☆ ☆ @ 163,843
+bouton ☆ « 3 » ☆ ☆ @ 250,843
+bouton ☆ « 4 » ☆ ☆ @ 337,843
+bouton ☆ « 5 » ☆ ☆ @ 424,843
+bouton ☆ « 6 » ☆ ☆ @ 511,843
+icône − @ 72,927
+texte « ♩ 120 » @ 146,927
+icône + [désactivé] @ 220,927
+dessin « Rythme · coups : 4 » @ 411,927
+image ☆ ☆ ☆ @ 294,1002
+bouton (haut-parleur et ondes) « Écouter » [coupé] @ 162,1069
+bouton (doigt qui touche) « À moi ! » [coupé] @ 426,1069
+bouton ■ « Tout couper » @ 66,1159
+bouton « Enregistrer ce que je joue » @ 242,1152
+bouton ⋯ « Plus » @ 497,1152
+bouton « ? » @ 391,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

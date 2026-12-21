@@ -1,0 +1,7 @@
+Écran 70 (1920x1200)
+texte « Meine Dateien » @ 699,459
+texte « Sounds liegen in Musik › BenStudio, Videos in Filme › BenStudio, .zip-Dateien in Dokumente › BenStudio, auf diesem Gerät. Die neuesten zuerst. » @ 960,534
+texte « Reggaeton-song-20261221-221737.m4a » @ 776,601
+texte « Teilen » @ 1294,615
+texte « 21.12.2026, 22:19 · 38,4 MB » @ 701,629
+texte « Schließen » @ 1273,729

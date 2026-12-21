@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « Pad Live hat sein eigenes Projekt „Live“: „Mein erster Beat“ wartet in Meine Projekte auf dich. ».

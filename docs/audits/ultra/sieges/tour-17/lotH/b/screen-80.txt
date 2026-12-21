@@ -1,0 +1,8 @@
+Écran 80 (588x1278)
+texte « Mes fichiers » @ 143,477
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 294,565
+texte « Valse-de-Paul-morceau-20261221-
+221629.m4a » @ 212,654
+texte « Partager » @ 489,667
+texte « 21 déc. 2026 22:16 · 8,0 Mo » @ 162,697
+texte « Fermer » @ 497,789

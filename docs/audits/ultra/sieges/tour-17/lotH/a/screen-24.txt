@@ -1,0 +1,92 @@
+Écran 24 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A im Loop Takt 1/1 » [désactivé] @ 239,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,180
+onglet « Acid 303 Acid-Loop » [sélectionné] @ 348,180
+onglet « Vocals Mikrofon » @ 506,180
+onglet « Remix Trennen » @ 653,180
+bouton « Synth » @ 781,180
+bouton + «  Spur » @ 919,180
+texte « Acid 303 » @ 216,255
+bouton (étincelles) « Erzeug mir ein Pattern » @ 574,357
+texte « Dichte » @ 547,429
+texte « 80 % » @ 959,429
+curseur [état « 80 % », à 80 %, poignée @ 818,495] @ 574,495
+titre « BASSLINE · GRUNDTON C » @ 523,630
+bouton « ? » @ 491,630
+bouton « C D E » [sélectionné] @ 935,630
+texte « Länge » @ 191,714
+bouton « 1 Takt » [sélectionné] @ 283,714
+bouton « 2 » @ 382,714
+bouton « 3 » @ 463,714
+bouton « 4 » @ 544,714
+bouton « 8 » @ 625,714
+bouton « G ↑ » @ 210,819
+bouton « – » @ 314,819
+bouton « C » @ 418,819
+bouton « – » @ 522,819
+bouton « G ↑ » @ 626,819
+bouton « – » @ 730,819
+bouton « C » @ 834,819
+bouton « – » @ 938,819
+bouton « D ↑ » @ 210,945
+bouton « D# ↑⌒ » @ 314,945
+bouton « – » @ 418,945
+bouton « – » @ 522,945
+bouton « D ↑ » @ 626,945
+bouton « – » @ 730,945
+bouton « C » @ 834,945
+bouton « C » @ 938,945
+texte « Tippe auf einen Step, um ihn zu bearbeiten. Volle Farbe = Akzent, ⌒ = Slide, ↑ = Oktave höher (Up), ↓ = Oktave tiefer (Down), – = Pause, 🔒 = vom Generator behalten. » @ 574,1041
+titre « SOUND » @ 1307,276
+bouton « ? » @ 1195,276
+bouton « Panel » [sélectionné] @ 1623,276
+bouton « Schieberegler » @ 1782,276
+champ (loupe) « Sound suchen (Snare, Conga, Sirene…) » contenu «  » @ 1465,366
+bouton (vagues) « Klassiker 3 Sounds » › @ 1465,463
+bouton (éclair) « Dreckig 2 Sounds » › @ 1465,562
+bouton (nuage) « Sanft 2 Sounds » › @ 1465,661
+bouton (dé) « Zufällig » @ 1256,753
+bouton ★ « Diesen Sound behalten » @ 1674,753
+texte « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » @ 1392,814
+bouton ● « Aufnehmen » @ 1155,876
+texte « Nimm deine Reglerbewegungen beim Abspielen auf. » @ 1574,876
+curseur [état « 35 », à 35 %, poignée @ 1132,957] @ 1136,957
+texte « Cutoff » @ 1135,1008
+texte « 35 » @ 1136,1036
+curseur [état « 70 », à 70 %, poignée @ 1305,957] @ 1301,957
+texte « Reso. » @ 1300,1008
+texte « 70 » @ 1301,1036
+curseur [état « 50 », à 50 %, poignée @ 1466,957] @ 1466,957
+texte « Hüllk. » @ 1465,1008
+texte « 50 » @ 1466,1036
+curseur [état « 30 », à 30 %, poignée @ 1626,957] @ 1631,957
+texte « Decay » @ 1631,1008
+texte « 30 » @ 1631,1036
+curseur [état « 60 », à 60 %, poignée @ 1798,957] @ 1796,957
+texte « Akzent » @ 1795,1008
+texte « 60 » @ 1796,1036
+curseur [coupé, état « +0,0 », à 50 %, poignée @ 1136,1062] @ 1136,1062
+curseur [coupé, état « Säge », à 0 %, poignée @ 1289,1062] @ 1301,1062
+curseur [coupé, état « 30 », à 30 %, poignée @ 1461,1062] @ 1466,1062
+curseur [coupé, état « 48 », à 48 %, poignée @ 1630,1062] @ 1631,1062
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 21 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

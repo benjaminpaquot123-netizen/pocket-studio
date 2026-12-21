@@ -1,0 +1,110 @@
+Écran 94 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 96  BPM » @ 65,114
+icône (flèches en boucle) « Refrain im Loop Takt 3/8 » ▾ @ 237,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+bouton « ? » @ 301,195
+icône (étincelles) «  Pad-Effekte » @ 903,196
+texte « Lautstärken » @ 218,196
+texte « Schieb einen Fader für die Lautstärke; tippe auf einen Spurnamen für Effekte und Kurven. » @ 561,236
+texte « Drums » @ 204,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,391
+bouton (casque) [état « aus »] @ 231,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0,0 » @ 204,713
+icône (étincelles) « 3 » @ 204,751
+texte « Acid 303 » @ 324,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,391
+bouton (casque) [état « aus »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+texte « Stabs » @ 444,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,391
+bouton (casque) [état « aus »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+icône (étincelles) « 7 » @ 426,751
+image (courbe) @ 458,751
+texte « 1 » @ 476,751
+texte « Lead » @ 564,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,391
+bouton (casque) [état « aus »] @ 591,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,482] @ 564,562
+texte « +0,0 » @ 564,713
+icône (étincelles) « 5 » @ 544,751
+image (courbe) @ 577,751
+texte « 2 » @ 597,751
+texte « Gegenstimme » @ 684,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 657,391
+bouton (casque) [état « aus »] @ 711,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,482] @ 684,562
+texte « +0,0 » @ 684,713
+icône (étincelles) « 3 » @ 665,751
+image (courbe) @ 698,751
+texte « 2 » @ 718,751
+texte « Doublure » @ 804,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 777,391
+bouton (casque) [état « aus »] @ 831,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,482] @ 804,562
+texte « +0,0 » @ 804,713
+icône (étincelles) « 3 » @ 804,751
+texte « Texture » [coupé] @ 918,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 897,391
+bouton (casque) [coupé, état « aus »] @ 945,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 922,482] @ 922,562
+texte « +0,0 » @ 924,713
+icône (étincelles) « 1 » @ 924,751
+bouton › « Ihre Klänge zeigen » @ 204,821
+bouton › @ 987,558
+image (courbe) @ 180,942
+texte « Kurven und Effekte » @ 324,928
+texte « 7 Einstellungen bewegen sich von selbst. » @ 400,959
+bouton « Kurven ansehen » @ 365,1021
+bouton « Was spielt » @ 783,1021
+titre « KURVEN » @ 1363,222
+bouton « ? » @ 1206,222
+bouton ● « Aufnehmen » @ 1775,222
+texte « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » @ 1465,297
+bouton + «  Eine Einstellung automatisieren » @ 1272,372
+bouton (vagues) «  Was spielt » @ 1609,372
+texte « Leeren » @ 1740,462
+texte « Riser » @ 1110,445
+icône (poubelle) @ 1842,462
+texte « Filter Cutoff » @ 1113,482
+texte « Öffnet (hell) oder schließt (dumpf) den Sound: der Filter-Sweep. » @ 1573,540
+bouton (curseurs) «  Einstellung zeigen » @ 1200,618
+bouton « Loop » @ 1103,699
+bouton « Pro Teil » @ 1226,699
+bouton « Song » [sélectionné] @ 1349,699
+bouton « 1 Punkt pro Takt » @ 1159,780
+bouton « 1 Punkt pro Schlag (¼ Takt) » [sélectionné] @ 1437,780
+texte « Ein Wert pro Schlag (¼ Takt) über den ganzen Song (84 Takte); er gleitet von Punkt zu Punkt. » @ 1465,852
+texte « Glätten » @ 1579,924
+icône (loupe −) @ 1680,924
+icône (loupe +) @ 1780,924
+bouton (pinceau) « Zeichnen » [sélectionné] @ 1138,924
+bouton (courbe) « Linie » @ 1293,924
+bouton (carré en pointillé) « Bereich » @ 1439,924
+texte « ×2 » @ 1730,924
+icône ← [désactivé] @ 1089,1002
+icône → @ 1308,1002
+texte « Takte 1 bis 42 » @ 1198,1002
+texte « Zeichne mit dem Finger; zweimal schnell tippen löscht einen Punkt. „Glätten“ macht eine zittrige Linie weich, „Rückgängig“ nimmt sie zurück. » [coupé] @ 1465,1057
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 28 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

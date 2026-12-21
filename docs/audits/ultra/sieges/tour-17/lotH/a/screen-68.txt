@@ -1,0 +1,7 @@
+Écran 68 (1920x1200)
+texte « Meinen Song teilen · Reggaeton-song-20261221-221737.m4a » @ 960,421
+bouton « WhatsApp » @ 960,488
+bouton « Messages » @ 960,560
+bouton « Gmail » @ 960,632
+bouton « Drive » @ 960,704
+bouton « Files » @ 960,776

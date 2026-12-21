@@ -1,0 +1,8 @@
+Écran 11 (1920x1200)
+texte « Was sich auf Acid 303 bewegt » @ 791,397
+texte « Alles, was auf den Sound wirkt: Effekte, Sends, bewegte Kurven. „Bearbeiten“ bringt dich dahin, wo man es einstellt. » @ 960,472
+bouton « Ganzer Song » [sélectionné] @ 622,550
+bouton « A » @ 758,550
+texte « Alle Spuren zeigen » @ 645,637
+texte « Hier wirkt nichts auf den Sound: kein Effekt, kein Send, nichts bewegt sich. » @ 900,703
+texte « Schließen » @ 1318,790

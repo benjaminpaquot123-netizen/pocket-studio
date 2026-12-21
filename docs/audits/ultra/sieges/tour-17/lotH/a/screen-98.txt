@@ -1,0 +1,7 @@
+Écran 98 (1920x1200)
+icône ← @ 462,42
+texte « Musikbegriffe » @ 610,29
+texte « Tippe auf ▶, um jedes Wort zu hören. » @ 669,63
+champ (loupe) contenu « Slide » @ 960,129
+icône ✕ @ 1446,129
+texte « Kein Wort passt. Versuch „Kick“ oder „Echo“. » @ 712,225

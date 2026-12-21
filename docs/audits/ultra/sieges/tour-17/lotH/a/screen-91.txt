@@ -1,0 +1,185 @@
+Écran 91 (1920x1200)
+onglet (ligne brisée et points) « Struktur » @ 60,49
+onglet (touches de piano) « Sounds » @ 60,136
+onglet (curseurs) « Mix » @ 60,223
+onglet (neuf points) « Live » [sélectionné] @ 60,310
+onglet ⋮ « Mehr » @ 60,397
+icône ← @ 162,36
+bouton ■ @ 243,36
+icône − @ 936,36
+texte « 96 BPM » @ 1008,36
+icône + @ 1080,36
+texte « 44.1 Takt » @ 1779,36
+texte « REC » @ 1872,36
+icône (flèches en boucle) « Refrain im Loop Takt 1/8 » [désactivé] @ 222,102
+bouton « ? » @ 1875,102
+icône − @ 1028,177
+icône + @ 1116,177
+texte « Felder » @ 959,177
+texte « 8 » @ 1072,177
+bouton « Starten bei 1 Takt » @ 238,177
+bouton « ? » @ 365,177
+texte « Drums » @ 301,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 301,303
+texte « Acid 303 » @ 391,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 391,303
+texte « Stabs » @ 481,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 481,303
+texte « Lead » @ 571,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 571,303
+texte « Gegenstimme » @ 661,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 661,303
+texte « Doublure » @ 751,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 751,303
+texte « Texture » @ 841,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 841,303
+texte « Riser » @ 931,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 931,303
+texte « Meine Melodie » @ 1021,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 1021,303
+texte « Boucle » @ 1111,248
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 1111,303
+bouton « ? » @ 192,282
+bouton « A Intro » @ 192,390
+dessin @ 301,390
+dessin « Acid 303 · A · Intro · leer » @ 391,390
+dessin @ 481,390
+dessin @ 571,390
+dessin @ 661,390
+dessin @ 751,390
+dessin @ 841,390
+dessin @ 931,390
+dessin @ 1021,390
+dessin @ 1111,390
+bouton « B Strophe » @ 192,477
+dessin @ 301,477
+dessin « Acid 303 · B · Strophe · leer » @ 391,477
+dessin @ 481,477
+dessin @ 571,477
+dessin @ 661,477
+dessin @ 751,477
+dessin @ 841,477
+dessin @ 931,477
+dessin @ 1021,477
+dessin @ 1111,477
+bouton « C Refrain » @ 192,564
+dessin [allumé] @ 301,564
+dessin « Acid 303 · C · Refrain · leer » @ 391,564
+dessin [allumé] @ 481,564
+dessin [allumé] @ 571,564
+dessin [allumé] @ 661,564
+dessin [allumé] @ 751,564
+dessin [allumé] @ 841,564
+dessin [allumé] @ 931,564
+dessin @ 1021,564
+dessin [allumé] @ 1111,564
+bouton « D Bridge » @ 192,651
+dessin @ 301,651
+dessin « Acid 303 · D · Bridge · leer » @ 391,651
+dessin @ 481,651
+dessin @ 571,651
+dessin @ 661,651
+dessin @ 751,651
+dessin @ 841,651
+dessin @ 931,651
+dessin @ 1021,651
+dessin @ 1111,651
+bouton « E Pre-Chorus » @ 192,738
+dessin @ 301,738
+dessin « Acid 303 · E · Pre-Chorus · leer » @ 391,738
+dessin @ 481,738
+dessin @ 571,738
+dessin @ 661,738
+dessin @ 751,738
+dessin @ 841,738
+dessin @ 931,738
+dessin @ 1021,738
+dessin @ 1111,738
+bouton « F Refrain 2 » @ 192,825
+dessin « Drums · F · Refrain 2 · bereit » @ 301,825
+dessin « Acid 303 · F · Refrain 2 · leer » @ 391,825
+dessin « Stabs · F · Refrain 2 · bereit » @ 481,825
+dessin « Lead · F · Refrain 2 · bereit » @ 571,825
+dessin « Gegenstimme · F · Refrain 2 · bereit » @ 661,825
+dessin « Doublure · F · Refrain 2 · bereit » @ 751,825
+dessin « Texture · F · Refrain 2 · bereit » @ 841,825
+dessin « Riser · F · Refrain 2 · leer » @ 931,825
+dessin « Meine Melodie · F · Refrain 2 · leer » @ 1021,825
+dessin « Boucle · F · Refrain 2 · bereit » @ 1111,825
+bouton « G Post-Chorus » @ 192,912
+dessin @ 301,912
+dessin « Acid 303 · G · Post-Chorus · leer » @ 391,912
+dessin @ 481,912
+dessin @ 571,912
+dessin @ 661,912
+dessin @ 751,912
+dessin @ 841,912
+dessin @ 931,912
+dessin @ 1021,912
+dessin @ 1111,912
+bouton « H Refrain 3 » @ 192,999
+dessin « Drums · H · Refrain 3 · bereit » @ 301,999
+dessin « Acid 303 · H · Refrain 3 · leer » @ 391,999
+dessin « Stabs · H · Refrain 3 · bereit » @ 481,999
+dessin « Lead · H · Refrain 3 · bereit » @ 571,999
+dessin « Gegenstimme · H · Refrain 3 · bereit » @ 661,999
+dessin « Doublure · H · Refrain 3 · bereit » @ 751,999
+dessin « Texture · H · Refrain 3 · bereit » @ 841,999
+dessin « Riser · H · Refrain 3 · leer » @ 931,999
+dessin « Meine Melodie · H · Refrain 3 · leer » @ 1021,999
+dessin « Boucle · H · Refrain 3 · bereit » @ 1111,999
+bouton « I Ende » [coupé] @ 192,1048
+dessin [coupé] @ 301,1048
+dessin « Acid 303 · I · Ende · leer » [coupé] @ 391,1048
+dessin [coupé] @ 481,1048
+dessin [coupé] @ 571,1048
+dessin [coupé] @ 661,1048
+dessin [coupé] @ 751,1048
+dessin [coupé] @ 841,1048
+dessin [coupé] @ 931,1048
+dessin [coupé] @ 1021,1048
+dessin [coupé] @ 1111,1048
+bouton « ■ Alles » @ 192,1095
+bouton « ■ » @ 301,1095
+bouton « ■ » @ 391,1095
+bouton « ■ » @ 481,1095
+bouton « ■ » @ 571,1095
+bouton « ■ » @ 661,1095
+bouton « ■ » @ 751,1095
+bouton « ■ » @ 841,1095
+bouton « ■ » @ 931,1095
+bouton « ■ » @ 1021,1095
+bouton « ■ » @ 1111,1095
+texte « Bausteine » @ 1269,177
+bouton « Pads » [sélectionné] @ 1413,177
+texte « Effekte » @ 1542,177
+texte « Noten » @ 1678,177
+texte « Acid 303 » @ 1821,177
+icône (quatre coins) @ 1794,252
+icône › @ 1875,252
+texte « PADS » @ 1227,252
+texte « Effekte » @ 1619,351
+icône ■ «  Alle stoppen » @ 1777,351
+titre « LIVE-PADS » @ 1384,351
+bouton « ? » @ 1381,351
+texte « Tippe auf ein Pad, um seinen Sound zu starten, nochmal, um ihn zu stoppen. Alles bleibt im Takt. » @ 1542,426
+bouton « 4 » [désactivé] @ 1303,501
+bouton « 6 » [désactivé] @ 1384,501
+bouton « 8 » [sélectionné] @ 1465,501
+bouton « 12 » @ 1546,501
+bouton « 16 » @ 1627,501
+texte « Pads: » @ 1230,501
+bouton « Drums 4 Takte » @ 1283,621
+bouton « Stabs 4 Takte » @ 1455,621
+bouton « Lead 4 Takte » @ 1627,621
+bouton « Doublure 4 Takte » @ 1800,621
+bouton « Texture 4 Takte » @ 1283,777
+bouton « Impact einmal » @ 1455,777
+bouton « Song 4 Takte 4 Takte » @ 1627,777
+bouton « + » @ 1800,777
+bouton « Pads einrichten » @ 1369,897
+bouton (quatre coins) « Vollbild » @ 1714,897
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

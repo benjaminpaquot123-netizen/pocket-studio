@@ -1,0 +1,52 @@
+Écran 39 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A ループ中 小節 4/4 » [désactivé] @ 238,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 52,186
+onglet « リミックス 分離 » @ 173,186
+bouton « シンセ » ⋮ @ 335,186
+icône ♪ « 音 » @ 460,186
+bouton « エフェクト » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+curseur [coupé, état « 20% », à 20 %, poignée @ 146,277] @ 294,277
+dessin @ 294,331
+texte « ユニゾン（スーパーソウ） » @ 168,331
+bouton « ? » @ 315,331
+texte « 1 ボイス » @ 504,331
+curseur [état « 1 ボイス », à 0 %, poignée @ 48,401] @ 294,401
+dessin @ 294,464
+texte « ユニゾンの広がり » @ 126,464
+texte « 30% » @ 521,464
+curseur [état « 30% », à 30 %, poignée @ 195,528] @ 294,528
+dessin @ 294,591
+texte « 音量 » @ 63,591
+texte « 60% » @ 521,591
+curseur [état « 60% », à 60 %, poignée @ 343,655] @ 294,655
+icône ⌄ « 詳細設定 » @ 121,739
+titre « エフェクト » @ 136,859
+bouton « ? » @ 208,859
+texte « 使用中のエフェクト：0 / 8 » @ 171,908
+bouton (touches de piano) « 鍵盤 » @ 506,977
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 129,1062
+icône ↷ « やり直す » [désactivé] @ 196,1062
+bouton ■ « 曲 » @ 272,1062
+texte « 120 テンポ » @ 362,1062
+icône (trois points reliés) « シェア » @ 443,1062
+icône (boussole) « ガイド 30 % » [état « 折りたたみ »] @ 529,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

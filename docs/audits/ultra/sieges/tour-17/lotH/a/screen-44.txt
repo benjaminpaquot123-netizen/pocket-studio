@@ -1,0 +1,70 @@
+Écran 44 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,180
+onglet « Acid 303 Acid-Loop » @ 348,180
+onglet « Vocals 1 Spur » [sélectionné] @ 498,180
+onglet « Remix Trennen » @ 637,180
+bouton « Synth » @ 765,180
+bouton + «  Spur » @ 903,180
+bouton (boussole) « Guide  · Mach einen zweiten Teil 25 % » ⌄ [état « offen »] @ 1590,180
+texte « EINSTIEG » @ 1590,258
+texte « Mach einen zweiten Teil » @ 1495,303
+texte « Dupliziere deinen Teil und ändere ihn: eine Strophe, ein Refrain. Gib ihnen Namen, damit du dich zurechtfindest. » @ 1590,366
+texte « → » @ 1321,432
+texte « Du bist dran: Tippe auf „Teile ansehen“. » @ 1569,429
+bouton « ↗ Teile ansehen » @ 1590,501
+bouton « Später » @ 1590,588
+texte « Ich schlage es dir am Ende nochmal vor. » @ 1491,640
+icône ▶ @ 1338,717
+texte « Das Wort: Teil Ein Stück Song, das im Loop läuft (oft 4 oder 8 Takte). Der Song reiht die Teile aneinander: ein Teil, dann ein anderer. » @ 1626,717
+bouton « Später » @ 1354,822
+bouton « Überspringen » @ 1503,822
+bouton « Mehr erfahren » @ 1692,822
+bouton « Nicht mehr vorschlagen » @ 1443,897
+icône « Wo wir stehen 21 zu entscheiden » ⌄ @ 1590,1002
+texte « DER PLAN » @ 1327,1065
+bouton « ↓ Weiter unten » @ 1590,1110
+onglet « Audiospuren » [sélectionné] @ 221,252
+onglet « Remix » @ 378,252
+onglet « Stimmgerät » @ 528,252
+onglet « Erzeugen » @ 683,252
+texte « Aufnehmen auf » @ 237,345
+bouton « Teil A » [sélectionné] @ 215,408
+bouton « Ganzer Song » [désactivé] @ 369,408
+texte « Um über den ganzen Song aufzunehmen, erstell zuerst einen Song (Struktur). » @ 410,483
+texte « Setz Kopfhörer auf (am besten mit Kabel): Sonst wird die Musik mit deiner Stimme aufgenommen. » @ 410,549
+icône ⋮ @ 1182,366
+texte « Audio 1 » @ 915,366
+bouton « ? » @ 1112,366
+bouton ● «  Neuer Take » @ 969,450
+bouton « Sounddatei » @ 969,534
+icône (chronomètre) «   Einzähler: 1 Takt » @ 842,618
+texte « Effekte dieser Spur » @ 1085,618
+texte « Take 1 · 12,3 s » @ 783,679
+dessin @ 969,897
+curseur [état « 0.0 », à 0 %, poignée @ 724,930] @ 724,897
+curseur [état « 1.0 », à 100 %, poignée @ 1215,864] @ 1215,897
+bouton « Auswahl behalten » [désactivé] @ 850,981
+bouton « Normalisieren » @ 1097,981
+bouton « Umkehren » [coupé] @ 1216,981
+bouton (marque-page et +) «  In meiner Bibliothek behalten » @ 969,1065
+texte « Beginnt bei Takt » @ 801,1126
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

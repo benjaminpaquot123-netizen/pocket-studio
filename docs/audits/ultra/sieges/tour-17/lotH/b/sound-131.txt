@@ -1,0 +1,2 @@
+Son : défi « Boum boum » : pulsation ~120 BPM.
+Un petit message s'affiche quelques secondes en bas de l'écran : « Pad Live a son propre morceau « Live » : « Valse de Paul » t'attend dans Mes projets. ».

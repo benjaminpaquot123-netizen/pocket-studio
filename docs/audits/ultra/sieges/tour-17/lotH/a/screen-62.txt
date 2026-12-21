@@ -1,0 +1,68 @@
+Écran 62 (1920x1200)
+icône (dossier ouvert) « Reggaeton » @ 717,42
+bouton « Einfach » @ 1479,42
+icône ↶ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône « Strophe Takt 5/84 » ▾ @ 223,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mein Song » [sélectionné] @ 60,193
+onglet (quatre carrés) « Rhythmus » @ 60,280
+onglet (touches de piano) « Tastatur » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Teilen » @ 60,541
+titre « DER SONG » @ 260,207
+bouton « ? » @ 337,207
+texte « Tippe auf einen Teil, um seine Länge einzustellen; ▶ spielt ihn direkt nach dem aktuellen. » @ 409,268
+texte « Plan: Intro → Strophe → Pre-Chorus → Refrain → Post-Chorus → Strophe → Pre-Chorus → Refrain → Bridge → Refrain → Ende » @ 409,352
+texte « 84 Takte · 3:30 » @ 409,421
+bouton « Song-Akkorde A · Intro, E · Pre-Chorus, G · Post-Chorus, I · Ende Hm  G  Hm  Hm B · Strophe, C · Refrain, F · Refrain 2, D · Bridge, H · Refrain 3 Hm  G  Hm  Hm  Hm  G  Hm  Hm Tippe, um die Akkorde des ganzen Songs zu ändern. » @ 409,635
+icône ▶ @ 198,845
+texte « A · Intro 4 Takte » @ 307,845
+icône − [désactivé] @ 417,845
+icône + @ 549,845
+icône ⋮ @ 621,845
+texte « × 1 » @ 483,845
+icône ▶ @ 198,941
+texte « B · Strophe 8 Takte  ·  spielt » @ 445,941
+icône − [désactivé] @ 417,1019
+texte « × 1 » @ 483,995
+icône + @ 549,1019
+icône ⋮ @ 621,1019
+icône ▶ [coupé] @ 198,1103
+texte « E · Pre-Chorus 4 Takte  ·  danach » [coupé] @ 445,1103
+titre « MEINE SPUREN » @ 825,204
+texte « Tippe auf den Namen einer Spur, um ihren Klang zu ändern; ▶, um sie allein zu hören. » @ 970,261
+bouton « Drums Sound ändern » › @ 895,342
+bouton ▶ @ 1107,342
+icône (curseurs) @ 1182,342
+bouton « Stabs Sound ändern » › @ 895,452
+bouton ▶ @ 1107,452
+icône (curseurs) @ 1182,452
+bouton « Lead Sound ändern » › @ 895,562
+bouton ▶ @ 1107,562
+icône (curseurs) @ 1182,562
+bouton « Gegenstimme Sound ändern » › @ 895,672
+bouton ▶ @ 1107,672
+icône (curseurs) @ 1182,672
+bouton « Doublure Sound ändern » › @ 895,782
+bouton ▶ @ 1107,782
+icône (curseurs) @ 1182,782
+bouton « Texture Sound ändern » › @ 895,892
+bouton ▶ @ 1107,892
+icône (curseurs) @ 1182,892
+bouton « Riser Sound ändern » › @ 895,1002
+bouton ▶ @ 1107,1002
+icône (curseurs) @ 1182,1002
+bouton « Boucle Spur öffnen » › [coupé] @ 895,1105
+bouton ▶ [coupé] @ 1107,1108
+icône (curseurs) @ 1182,1111
+bouton (boussole) « Guide » ⌄ [état « offen »] @ 1590,180
+texte « Der Guide liest deinen Song… » @ 1447,240
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

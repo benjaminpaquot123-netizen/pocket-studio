@@ -1,0 +1,32 @@
+launch
+rhythm/tab_Sons
+tab_Sons
+synth/tab_Sons
+dialogue:sound_chooser
+dialogue:« ユニゾン »
+dialogue:track_menu_sheet
+dialogue:track_sheet
+dialogue:synth_sounds_name_dialog
+dialogue:scene_menu
+tab_Structure
+session/tab_Structure
+timeline_screen/tab_Structure
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« 曲をシェア · はじめてのビート-曲-20261221-22 »
+dialogue:share_bilan
+dialogue:my_exports
+mixer/tab_Mix
+live_grid/tab_Live
+dialogue:live_leave_dialog
+dialogue:versions_sheet
+dialogue:projects
+dialogue:new_project
+dialogue:mode_step
+plus/tab_Plus
+dialogue:glossary
+dialogue:mode_switch
+plus
+synth/tab_simple_Clavier
+share_sheet/tab_simple_Envoyer
+tab_simple_Clavier

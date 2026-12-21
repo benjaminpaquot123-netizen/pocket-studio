@@ -1,0 +1,83 @@
+Écran 49 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « A Takt 1/2 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Timeline » @ 211,186
+onglet « Teile » [sélectionné] @ 326,186
+icône ▶ [coupé] @ 198,247
+texte « A · Teil 1 1 Takt  ·  spielt » [coupé] @ 472,247
+icône − [désactivé, coupé] @ 747,241
+texte « × 1 » @ 813,237
+icône + [coupé] @ 879,241
+icône ⋮ [coupé] @ 951,241
+icône ▶ @ 198,333
+texte « B · Teil 2 1 Takt  ·  danach » @ 472,333
+icône − [désactivé] @ 747,333
+icône + @ 879,333
+icône ⋮ @ 951,333
+texte « × 1 » @ 813,333
+texte « Hinzufügen: » @ 222,402
+bouton « + Neuer Teil (Kopie von A) » @ 565,465
+bouton « + A » @ 216,465
+bouton « + B » @ 332,465
+bouton « + Neuer leerer Teil » @ 292,546
+texte « − / + : Wiederholungen. Grau: feste Dauer (empfohlen oder Live) oder nur 1-mal. » @ 526,607
+bouton (barres de son) «   Was in A spielt » @ 574,669
+titre « SONG-EINSTELLUNGEN » @ 574,735
+texte « Am Ende: » @ 209,801
+bouton « stoppen » [sélectionné] @ 334,801
+bouton « neu anfangen » @ 505,801
+bouton « dem Song folgen » [sélectionné] @ 443,885
+bouton « bei meinem Teil bleiben » @ 709,885
+texte « Beim Abspielen: » @ 241,885
+texte « Die Bildschirme zeigen den Teil, der gerade spielt. » @ 392,946
+texte « Schläge pro Takt: » @ 249,994
+bouton « ? » @ 358,993
+bouton « 2/4 » [coupé] @ 204,1053
+bouton « 3/4 » [coupé] @ 298,1053
+bouton « 4/4 » [coupé, sélectionné] @ 393,1053
+bouton « 5/4 » [coupé] @ 487,1053
+bouton « 6/4 » [coupé] @ 581,1053
+bouton « 7/4 » [coupé] @ 675,1053
+titre « BAUSTEINE » @ 1156,279
+bouton « ? » @ 1238,279
+texte « Tippe auf einen Baustein: Er übernimmt im nächsten Takt. » @ 1314,326
+texte « Zeigen: » @ 1089,388
+bouton « 8 » [sélectionné] @ 1171,388
+bouton « 16 » @ 1252,388
+bouton « 24 » @ 1335,388
+bouton « A 1 Takt » @ 1152,499
+bouton « B danach » @ 1361,499
+bouton « C leer » @ 1570,499
+bouton « D leer » @ 1779,499
+bouton « E leer » @ 1152,637
+bouton « F leer » @ 1361,637
+bouton « G leer » @ 1570,637
+bouton « H leer » @ 1779,637
+texte « Teil A: Kopie von Teil B. Ändere ihn für eine Variante, oder „Leeren“. » @ 1385,727
+bouton (crayon) « Benennen » @ 1152,793
+bouton + « Neu » @ 1361,793
+bouton (deux feuilles) « Duplizieren » @ 1570,793
+bouton (poubelle et traits) « Leeren » @ 1779,793
+bouton (boussole) « Guide  · Reih deine Teile aneinander 32 % » ⌃ [état « eingeklappt »] @ 960,1104
+image (boussole) @ 639,900
+texte « Die Einstellung ist hier. Der Guide wartet unten in seiner Leiste auf dich. » @ 981,900
+bouton « Verstanden » @ 1207,984
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

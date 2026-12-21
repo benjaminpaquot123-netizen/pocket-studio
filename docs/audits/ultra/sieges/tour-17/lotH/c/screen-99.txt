@@ -1,0 +1,47 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « B ループ中 小節 1/1 » ▾ @ 251,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+onglet « タイムライン » [sélectionné] @ 96,183
+onglet « パート » @ 234,183
+bouton (flèches en boucle) @ 324,183
+icône ⇕ @ 396,183
+icône (? dans un rond) @ 474,183
+icône (quatre coins) @ 552,183
+texte « パート » @ 47,245
+texte « 小節 » @ 37,285
+dessin @ 381,262
+texte « ドラム » @ 58,374
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 56,431
+bouton (casque) [état « オフ »] @ 125,431
+texte « Acid 303 » @ 72,572
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 56,629
+bouton (casque) [état « オフ »] @ 125,629
+texte « シンセ » @ 58,770
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 56,827
+bouton (casque) [état « オフ »] @ 125,827
+dessin « タイムライン：2 パート、3 トラック » @ 381,600
+icône (loupe +) @ 534,753
+icône (loupe −) @ 534,825
+icône (flèches vers les coins) [sélectionné] @ 534,897
+bouton (boussole) « ガイド  · パートをつなげよう 34 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ■ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,86 @@
+Écran 72 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 609,42
+bouton « Einfach » @ 1263,42
+bouton « G · Post-Chorus » ▾ @ 1425,42
+icône ↶ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône « Post-Chorus Takt 34/84 » ▾ @ 241,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mein Song » @ 60,193
+onglet (quatre carrés) « Rhythmus » @ 60,280
+onglet (touches de piano) « Tastatur » [sélectionné] @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Teilen » @ 60,541
+bouton « Stabs Stab 1 · Sélection Reggaeton et afro » @ 252,183
+bouton « Lead Arpeggio » ⋮ @ 466,183
+icône ♪ « Sound » @ 625,183
+bouton « Gegenstimme Kurzer Sound » @ 790,183
+bouton « Doublure Sample » @ 959,183
+bouton « Texture Whoosh » @ 1099,183
+bouton « Riser Synth » @ 1222,183
+bouton + «  Spur » @ 1360,183
+texte « Teil: G · Post-Chorus » @ 247,243
+texte « Der Song läuft: Tippe auf das Raster und dieser Teil bleibt im Loop unter deinen Fingern. » @ 539,271
+icône − @ 1709,339
+icône + @ 1872,339
+texte « Oktave 4 » @ 1790,339
+bouton « Tastatur » [sélectionné] @ 199,339
+bouton « Noten » @ 330,339
+icône (poubelle et traits) «  Leeren » @ 464,339
+bouton « 3 Oktaven » [sélectionné] @ 619,339
+bouton « 1 Oktave » @ 771,339
+bouton « Tonleiter » @ 918,339
+bouton « Akkorde » @ 1404,339
+bouton « Akkord-Pads » @ 1572,339
+texte « Der Sound der Spur (gleich für alle ihre Noten) » @ 349,403
+titre « DER SOUND » @ 240,474
+texte « Arpeggio » @ 209,522
+bouton « Sound ändern » @ 1020,588
+texte « C » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 162,937
+bouton @ 192,862
+bouton @ 222,937
+dessin « D# 4 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 251,862
+bouton @ 282,937
+dessin « F 4 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 342,937
+bouton @ 371,862
+bouton @ 402,937
+dessin « G# 4 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 430,862
+bouton @ 462,937
+dessin « A# 4 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 490,862
+bouton @ 522,937
+texte « C » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 582,937
+bouton @ 610,862
+bouton @ 642,937
+dessin « D# 5 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 669,862
+bouton @ 702,937
+dessin « F 5 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 762,937
+bouton @ 789,862
+bouton @ 822,937
+dessin « G# 5 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 848,862
+bouton @ 882,937
+dessin « A# 5 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 908,862
+bouton @ 942,937
+texte « C » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 1002,937
+bouton @ 1028,862
+bouton @ 1062,937
+dessin « D# 6 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 1087,862
+bouton @ 1122,937
+dessin « F 6 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 1182,937
+bouton @ 1207,862
+bouton @ 1242,937
+dessin « G# 6 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 1266,862
+bouton @ 1302,937
+dessin « A# 6 » [désactivé, état « Außerhalb der Tonleiter des Songs »] @ 1326,862
+bouton @ 1359,937
+bouton ● «  Meine Melodie aufnehmen » @ 1534,937
+icône (chronomètre) «  1 » @ 1725,937
+icône (horloge et flèche) [désactivé] @ 1817,937
+bouton « ? » @ 1886,937
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

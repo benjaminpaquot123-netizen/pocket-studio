@@ -1,0 +1,84 @@
+Écran 82 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 717,42
+bouton « Einfach » @ 1479,42
+icône ↶ @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Post-Chorus im Loop Takt 1/4 » ▾ @ 258,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mein Song » @ 60,193
+onglet (quatre carrés) « Rhythmus » @ 60,280
+onglet (touches de piano) « Tastatur » @ 60,367
+onglet (curseurs) « Mix » [sélectionné] @ 60,454
+onglet (trois points reliés) « Teilen » @ 60,541
+bouton « ■ Stoppen » [sélectionné] @ 468,192
+bouton « ↺ Alles zurück » @ 700,192
+texte « Mix » @ 168,193
+texte «  · Reggaeton » @ 261,193
+bouton « ? » @ 345,192
+bouton « ? » @ 567,192
+texte « Du bist dran: lauter, was man hören soll, leiser, was stört. Tippe ▶, um eine Spur allein zu hören. » @ 1023,267
+bouton « Drums ▸ » [état « geschlossen »] @ 195,345
+curseur [état « Normal », à 80 %, poignée @ 204,439] @ 204,522
+texte « Normal » @ 204,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,739
+bouton ▶ @ 233,729
+bouton › « Ihre Klänge zeigen » [état « geschlossen »] @ 204,826
+texte « Acid 303 » @ 336,345
+curseur [état « Normal », à 80 %, poignée @ 336,439] @ 336,522
+texte « Normal » @ 336,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 314,739
+bouton ▶ @ 365,729
+texte « Stabs » @ 459,345
+curseur [état « Normal », à 80 %, poignée @ 459,439] @ 459,522
+texte « Normal » @ 459,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 437,739
+bouton ▶ @ 488,729
+texte « Lead » @ 582,345
+curseur [état « Normal », à 80 %, poignée @ 582,439] @ 582,522
+texte « Normal » @ 582,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 560,739
+bouton ▶ @ 611,729
+texte « Gegenstimme » @ 705,345
+curseur [état « Normal », à 80 %, poignée @ 705,439] @ 705,522
+texte « Normal » @ 705,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 683,739
+bouton ▶ @ 734,729
+texte « Doublure » @ 828,345
+curseur [état « Normal », à 80 %, poignée @ 828,439] @ 828,522
+texte « Normal » @ 828,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 806,739
+bouton ▶ @ 857,729
+texte « Texture » @ 951,345
+curseur [état « Normal », à 80 %, poignée @ 951,439] @ 951,522
+texte « Normal » @ 951,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 929,739
+bouton ▶ @ 980,729
+texte « Riser » @ 1074,345
+curseur [état « Normal », à 80 %, poignée @ 1074,439] @ 1074,522
+texte « Normal » @ 1074,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 1052,739
+bouton ▶ @ 1103,729
+texte « Meine Melodie » @ 1197,345
+curseur [état « −11 », à 42 %, poignée @ 1197,542] @ 1197,522
+texte « −11 » @ 1197,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 1175,739
+bouton ▶ @ 1226,729
+texte « Boucle » @ 1320,345
+curseur [état « −6 », à 56 %, poignée @ 1320,503] @ 1320,522
+texte « −6 » @ 1320,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 1298,739
+bouton ▶ @ 1349,729
+texte « Ausgang » @ 1455,345
+curseur [état « −1 », à 76 %, poignée @ 1455,448] @ 1455,522
+texte « Gut » @ 1455,699
+texte « Gerade kein Tipp: vertrau deinen Ohren. » @ 352,918
+bouton (boussole) « Guide  · Die Kick (das „Bumm“) 28 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

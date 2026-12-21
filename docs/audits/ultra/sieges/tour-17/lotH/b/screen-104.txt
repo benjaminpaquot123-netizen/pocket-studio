@@ -1,0 +1,49 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ « Valse de Paul Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 60  Tempo » @ 75,114
+icône « A mesure 1/11 » ▾ @ 239,114
+bouton « ? » @ 543,114
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » [coupé] @ 297,168
+bouton « Batterie ▸ » [état « fermé »] @ 75,256
+curseur [état « Normal », à 80 %, poignée @ 84,350] @ 84,433
+texte « Normal » @ 84,590
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,650
+bouton ▶ @ 109,640
+bouton › « Voir ses sons » [état « fermé »] @ 84,738
+texte « Acid 303 » @ 216,256
+curseur [état « +4 », à 100 %, poignée @ 216,295] @ 216,433
+texte « +4 » @ 216,590
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 190,650
+bouton ▶ @ 241,640
+texte « Piano à queue » @ 339,256
+curseur [état « Normal », à 80 %, poignée @ 339,350] @ 339,433
+texte « Normal » @ 339,590
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 313,650
+bouton ▶ @ 364,640
+texte « Sortie » @ 474,256
+curseur [état « −6 », à 60 %, poignée @ 474,405] @ 474,433
+texte « Lance ▶ » @ 474,610
+bouton › @ 546,502
+texte « ⚠️ La basse et le kick se gênent. » @ 196,831
+bouton « Baisser la basse un peu » @ 178,891
+bouton (boussole) « Guide  · Le volume final 56 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 60 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+bouton ✓ @ 294,42
+texte « Annuler » @ 505,42
+texte « C'est fait : Garder ces places. » @ 257,42
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

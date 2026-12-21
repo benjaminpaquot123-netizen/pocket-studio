@@ -1,0 +1,44 @@
+Écran 102 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 96  BPM » @ 65,114
+icône (flèches en boucle) « Refrain im Loop Takt 7/8 » ▾ @ 237,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » [sélectionné] @ 60,541
+bouton (maison) « Start Weiter, neuer Song, Remix… » › @ 375,210
+bouton (dossier ouvert) « Meine Projekte Song öffnen, erstellen, duplizieren, teilen » › @ 375,321
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 375,438
+bouton (? dans un rond) « Hilfe Kurztour, der Guide, das Glossar » › @ 375,549
+bouton (drapeau) « Mein erster Song, mit dem Guide Seine ersten Karten, vom Stil bis zum Teilen » › @ 375,675
+bouton (livre ouvert) « Musikbegriffe zum Anhören Jedes Wort mit einem Klangbeispiel » › @ 375,807
+bouton (roue dentée) « Einstellungen Sprache, Design, Größe, Sound, einfacher Modus » › @ 375,921
+titre « HILFE » @ 829,204
+bouton « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » @ 1275,274
+bouton « Mein erster Song, mit dem Guide » @ 1275,363
+bouton « Kurztour nochmal ansehen » @ 1275,447
+bouton « Guide meines Songs öffnen » @ 1275,531
+bouton (notes sur une pile) «   Musikbegriffe zum Anhören » @ 1275,615
+texte « Das „?“ am Ende des Streifens unter der oberen Leiste beschriftet den Bildschirm: einmal tippen zum Zeigen, nochmal zum Ausblenden. » @ 1275,690
+texte « Überall in der App erklärt das kleine „?“ neben einem Wort es auch. » @ 1083,742
+texte « Deinen Song auf einem anderen Gerät weitermachen: „Teilen“ › „Song als .zip sichern“ (eine .zip mit allen Sounds), dann auf dem anderen Gerät Meine Projekte › „Song importieren (.zip)“. » @ 1275,795
+titre « FEEDBACK-MODUS » @ 898,906
+texte « Eine Blase, um den Bildschirm mit Ton aufzunehmen und Notizen zu schreiben, die du danach sendest. » @ 1236,972
+bouton [allumé] @ 1734,972
+bouton « Mein Feedback senden » [coupé] @ 1275,1047
+bouton « ↓ 8 weitere » @ 522,1014
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 28 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

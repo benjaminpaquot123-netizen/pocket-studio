@@ -1,0 +1,50 @@
+Écran 45 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A ループ中 小節 1/4 » [désactivé] @ 238,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 52,186
+onglet « リミックス 分離 » @ 173,186
+bouton « シンセ » ⋮ @ 335,186
+icône ♪ « 音 » @ 460,186
+bouton « エフェクト » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+texte « スタイル： » @ 90,285
+bouton « アシッド » [coupé] @ 214,290
+bouton « テクノ » [coupé] @ 346,290
+bouton « DnB » [coupé] @ 457,290
+bouton « ダブステップ » [coupé] @ 529,290
+bouton « 叫ぶリード » @ 119,369
+bouton « 広くて生き生き » [sélectionné] @ 304,369
+bouton « ディープなダブ » @ 139,441
+bouton « ドリーム » @ 312,441
+bouton « ディストーション » @ 150,513
+bouton « 遠く » @ 314,513
+bouton « エフェクトなし » @ 140,585
+texte « 左右に動いて厚みが増す：パッドやコードにぴったり。 » @ 258,669
+icône ☆ @ 510,669
+texte « 雰囲気を押さえている間だけ試聴。離すと元の音に戻ります。 » @ 294,744
+bouton (curseurs) «   XY パッド、マクロ、共通のリバーブとエコー » @ 294,829
+bouton (touches de piano) « 鍵盤 » @ 506,977
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 130,1062
+icône ↷ « やり直す » @ 197,1062
+bouton ■ « 曲 » @ 273,1062
+texte « 120 テンポ » @ 363,1062
+icône (trois points reliés) « シェア » @ 444,1062
+icône (boussole) « ガイド 28 % » [état « 折りたたみ »] @ 530,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

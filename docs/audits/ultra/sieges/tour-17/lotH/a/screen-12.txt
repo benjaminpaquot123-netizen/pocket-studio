@@ -1,0 +1,11 @@
+Écran 12 (1920x1200)
+texte « Was spielt » @ 621,390
+texte « Alles, was auf den Sound wirkt: Effekte, Sends, bewegte Kurven. „Bearbeiten“ bringt dich dahin, wo man es einstellt. » @ 960,465
+bouton « Ganzer Song » [sélectionné] @ 622,543
+bouton « A » @ 758,543
+texte « Kick » @ 969,612
+image (étincelles) @ 561,681
+bouton « Bearbeiten » @ 1291,681
+texte « Effekte und Sends » @ 692,668
+texte « Kompressor · Sättigung » @ 695,699
+texte « Schließen » @ 1318,798

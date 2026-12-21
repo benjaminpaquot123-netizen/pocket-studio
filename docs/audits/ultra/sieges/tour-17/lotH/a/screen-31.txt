@@ -1,0 +1,5 @@
+Écran 31 (1920x1200)
+texte « Acid 303 » @ 655,504
+texte « Der Sound der Roland TB-303, aus dem Acid House entstand: ein Bass, der quietscht, wenn man den Filter öffnet. » @ 960,582
+texte « ▶ Beispiel anhören » @ 1059,684
+texte « Verstanden » @ 1266,684

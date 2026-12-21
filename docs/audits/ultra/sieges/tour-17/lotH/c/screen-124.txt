@@ -1,0 +1,33 @@
+Écran 124 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « A 小節 1/5 » ▾ @ 218,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+bouton (maison) « ホーム 続ける、新しい曲、リミックス… » › @ 294,210
+bouton (dossier ouvert) « マイプロジェクト 曲を開く、作る、複製、シェア » › @ 294,315
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 294,420
+bouton (? dans un rond) « ヘルプ クイックツアー、ガイド、用語集 » › @ 294,525
+bouton (drapeau) « はじめての曲、ガイドと一緒に 最初のカード：スタイル選びからシェアまで » › @ 294,630
+bouton (livre ouvert) « 聴いて覚える音楽の言葉 各言葉に音の例つき » › @ 294,735
+bouton (roue dentée) « 設定 言語、テーマ、サイズ、音、シンプルモード » › @ 294,840
+bouton (interrupteur) « シンプルモードに切り替え 5つのタブ：マイソング、リズム、鍵盤、ミックス、シェア » › [coupé] @ 294,925
+bouton (boussole) « ガイド  · パートをつなげよう 31 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ▶ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

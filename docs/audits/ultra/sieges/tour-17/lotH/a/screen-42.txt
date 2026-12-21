@@ -1,0 +1,48 @@
+Écran 42 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ [désactivé] @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+bouton ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A im Loop Takt 1/1 » [désactivé] @ 239,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,180
+onglet « Acid 303 Acid-Loop » @ 348,180
+onglet « Vocals 1 Spur » [sélectionné] @ 498,180
+onglet « Remix Trennen » @ 637,180
+bouton « Synth » @ 765,180
+bouton + «  Spur » @ 903,180
+onglet « Audiospuren » [sélectionné] @ 221,252
+onglet « Remix » @ 378,252
+onglet « Stimmgerät » @ 528,252
+onglet « Erzeugen » @ 683,252
+icône ⋮ @ 952,366
+texte « Audio 1 » @ 520,366
+bouton « ? » @ 882,366
+image ● @ 204,456
+texte « Aufnahme: 11,8 s » @ 599,456
+texte « Audio 1 · auf Teil A » @ 270,499
+texte (micro) « Mikrofonpegel Gut » [état « Gut »] @ 575,556
+texte « Setz Kopfhörer auf (am besten mit Kabel): Sonst wird die Musik mit deiner Stimme aufgenommen. » @ 575,627
+bouton « Stoppen und behalten » @ 377,702
+bouton « Abbrechen » @ 772,702
+bouton ● «  Aufnehmen » [désactivé] @ 365,810
+bouton « Sounddatei » [désactivé] @ 784,810
+icône (chronomètre) «   Einzähler: 1 Takt » @ 283,894
+texte « Effekte dieser Spur » @ 526,894
+bouton + «   Audiospur » @ 1464,342
+texte « Tipp: Miss einmal die Latenz (Mehr › Latenz), damit deine Takes genau auf dem Schlag landen. » @ 571,982
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

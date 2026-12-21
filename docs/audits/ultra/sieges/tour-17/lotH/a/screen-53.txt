@@ -1,0 +1,95 @@
+Écran 53 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « B » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « B Takt 2/2 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » [sélectionné] @ 196,180
+onglet « Acid 303 Acid-Loop » @ 348,180
+onglet « Vocals 1 Spur » @ 496,180
+onglet « Remix Trennen » @ 633,180
+bouton « Synth » @ 761,180
+bouton + «  Spur » @ 899,180
+bouton « Kick FX » @ 243,321
+bouton « Kick 2 » @ 463,321
+bouton « Snare » @ 684,321
+bouton « Snare 2 » @ 905,321
+bouton « Clap » @ 243,504
+bouton « Hi-Hat » @ 463,504
+bouton « Offene Hi-Hat » @ 684,504
+bouton « Tiefes Tom » @ 905,504
+bouton « Mittleres Tom » @ 243,687
+bouton « Hohes Tom » @ 463,687
+bouton « Rim » @ 684,687
+bouton « Cowbell » @ 905,687
+bouton « Becken » @ 243,870
+bouton « Shaker » @ 463,870
+bouton « Conga » @ 684,870
+bouton « Zap » @ 905,870
+bouton « Kit: Klassisch » ▾ @ 247,1002
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. FX: Das Pad hat eigene Effekte. » @ 690,1002
+bouton ● «  Meine Pads aufnehmen » [coupé] @ 328,1062
+icône (chronomètre) «  1 » [coupé] @ 574,1062
+bouton (horloge et flèche) «  Behalten, was ich gerade gespielt habe » [désactivé, coupé] @ 820,1059
+titre « STEPS: KICK · B » @ 1181,293
+bouton « ? » @ 1287,293
+bouton « Alle Pads » @ 1805,294
+bouton « 1 » [état « Schlag, Stärke 100 % »] @ 1101,402
+bouton [état « leer »] @ 1205,403
+bouton [état « leer »] @ 1309,403
+bouton [état « leer »] @ 1413,403
+bouton « 2 » [état « Schlag, Stärke 100 % »] @ 1517,403
+bouton [état « leer »] @ 1621,403
+bouton [état « leer »] @ 1725,403
+bouton [état « leer »] @ 1829,403
+bouton « 3 » [état « Schlag, Stärke 100 % »] @ 1101,531
+bouton [état « leer »] @ 1205,532
+bouton [état « leer »] @ 1309,532
+bouton [état « leer »] @ 1413,532
+bouton « 4 » [état « Schlag, Stärke 100 % »] @ 1517,532
+bouton [état « leer »] @ 1621,532
+bouton [état « leer »] @ 1725,532
+bouton [état « leer »] @ 1829,532
+bouton « Schläge » [sélectionné] @ 1119,642
+bouton « Rolls » @ 1241,642
+bouton « Panorama » @ 1374,642
+bouton « Tonhöhe » @ 1527,642
+bouton « Velocity » @ 1669,642
+texte « alles » @ 1149,726
+texte « 1/2 » @ 1225,726
+texte « 1/4 » @ 1300,726
+texte « ⇠ » @ 1457,726
+texte « ⇢ » @ 1532,726
+texte « Löschen » @ 1627,726
+texte « Füllen » @ 1081,726
+texte « Versatz » @ 1383,726
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » @ 1465,801
+texte « Länge » @ 1083,876
+bouton « 1 Takt » [sélectionné] @ 1177,876
+bouton « 2 » @ 1276,876
+bouton « 3 » @ 1357,876
+bouton « 4 » @ 1438,876
+texte « − » @ 1323,960
+texte « + » [désactivé] @ 1502,960
+texte « Dieses Pad loopt über » @ 1162,960
+texte « 16 Steps » @ 1413,960
+titre « PAD-SOUND » [coupé] @ 1160,1062
+bouton « ? » [coupé] @ 1246,1062
+bouton (boussole) « Guide  · Reih deine Teile aneinander 32 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

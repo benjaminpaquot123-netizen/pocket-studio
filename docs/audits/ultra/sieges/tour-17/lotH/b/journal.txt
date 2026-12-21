@@ -1,0 +1,1040 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=150 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=10.9 simule_s=2.4 jvm_s=22.5 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3ce4633fb7 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 485 1164
+#1 DOIGT scroll_hint « ↓ 4 autres »
+#2 ROUTE welcome | MODE simple | EMPREINTE 7aaa11e0eb | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 300
+#2 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=2 target="welcome_guided « Fais-moi un morceau »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,300 more="main d'une main, la droite, écran 588x1278"
+#3 ROUTE welcome | MODE simple | EMPREINTE 1d3dccd932 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 450 1050 450 650
+#3 DOIGT welcome_remix « Extraire la voix d'une chanson »
+#4 ROUTE welcome | MODE simple | EMPREINTE 2e78a30dca | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 450 1050 450 650
+#4 DOIGT welcome_voice « Enregistrer ma voix ou ma guitare »
+#5 ROUTE welcome | MODE simple | EMPREINTE 5881e22548 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 450 650 450 1050
+#5 DOIGT welcome_voice « Enregistrer ma voix ou ma guitare »
+#6 ROUTE welcome | MODE simple | EMPREINTE 2e78a30dca | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 400 325
+#6 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=6 target="welcome_demo « Écouter une démo »" found=oui covered_by=- bounds=- why=hors-de-portee at=400,325 more="main d'une main, la droite, écran 588x1278"
+#7 ROUTE welcome | MODE simple | EMPREINTE 79b0bdb9f4 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 450 650 450 1050
+#7 DOIGT welcome_remix « Extraire la voix d'une chanson »
+#8 ROUTE welcome | MODE simple | EMPREINTE 7aaa11e0eb | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 450 700
+#8 DOIGT welcome_demo « Écouter une démo »
+#9 ROUTE mode_step | MODE simple | EMPREINTE b9eaf8bcfa | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 400 720
+#9 DOIGT mode_card_simple « Simple »
+#10 ROUTE dialogue:demo_ready | MODE simple | EMPREINTE a43a116ca0 | project=p-7cebf025 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 455 723
+#10 DOIGT demo_play «  Écouter »
+#11 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bbb5f968c6 | project=p-7cebf025 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > touche 163 42
+#11 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=11 target="top_projects « Démo · Acid house »" found=oui covered_by=- bounds=- why=hors-de-portee at=163,42 more="main d'une main, la droite, écran 588x1278"
+#12 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1759ab377a | project=p-7cebf025 no tuto
+#12 SON Son : le morceau joue (partie « A »).
+#12 > touche 519 1062
+#12 DOIGT thumb_more « Plus de choix »
+#13 ROUTE plus | MODE simple | EMPREINTE c7bc18bd8f | project=p-7cebf025 no tuto
+#13 SON Son : le morceau joue (partie « A »).
+#13 > touche 340 410
+#13 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=13 target="plus_projects « Mes projets »" found=oui covered_by=- bounds=- why=hors-de-portee at=340,410 more="main d'une main, la droite, écran 588x1278"
+#14 ROUTE plus | MODE simple | EMPREINTE d3ed8b6a8a | project=p-7cebf025 no tuto
+#14 SON Son : le morceau joue (partie « A »).
+#14 > touche 365 415
+#14 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=14 target="plus_projects « Mes projets »" found=oui covered_by=- bounds=- why=hors-de-portee at=365,415 more="main d'une main, la droite, écran 588x1278"
+#15 ROUTE plus | MODE simple | EMPREINTE 2c89a48205 | project=p-7cebf025 no tuto
+#15 SON Son : le morceau joue (partie « B »).
+#15 > glisse 480 560 480 900
+#15 DOIGT plus_mine « Ma bibliothèque »
+#16 ROUTE plus | MODE simple | EMPREINTE 182570af23 | project=p-7cebf025 no tuto
+#16 SON Son : le morceau joue (partie « B »).
+#16 > touche 481 520
+#16 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=16 target="plus_mine « Ma bibliothèque »" found=oui covered_by=- bounds=- why=hors-de-portee at=481,520 more="main d'une main, la droite, écran 588x1278"
+#17 ROUTE plus | MODE simple | EMPREINTE ccf8f0df51 | project=p-7cebf025 no tuto
+#17 SON Son : le morceau joue (partie « B »).
+#17 > touche 481 640
+#17 DOIGT tool_Reglages « Réglages »
+#18 ROUTE settings | MODE simple | EMPREINTE 301b40d104 | project=p-7cebf025 no tuto
+#18 SON Son : le morceau joue (partie « A »).
+#18 > glisse 450 1000 450 620
+#18 DOIGT guide_bar « Guide »
+#19 ROUTE settings | MODE simple | EMPREINTE 98188c8d8a | project=p-7cebf025 no tuto
+#19 SON Son : le morceau joue (partie « B »).
+#19 > glisse 500 910 500 580
+#19 DOIGT rien
+#20 ROUTE settings | MODE simple | EMPREINTE aae6e19085 | project=p-7cebf025 no tuto
+#20 SON Son : le morceau joue (partie « B »).
+#20 > glisse 500 910 500 580
+#20 DOIGT rien
+#21 ROUTE settings | MODE simple | EMPREINTE f2b4088b74 | project=p-7cebf025 no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 400 930 400 560
+#21 DOIGT rien (texte « L'écran ne s'éteint pas tant que la musi »)
+#22 ROUTE settings | MODE simple | EMPREINTE f4b25a7322 | project=p-7cebf025 no tuto
+#22 SON Son : rien ne joue.
+#22 > retour
+#22 RETOUR
+#23 ROUTE plus | MODE simple | EMPREINTE fd3422648e | project=p-7cebf025 no tuto
+#23 SON Son : rien ne joue.
+#23 > retour
+#23 RETOUR
+#24 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 30489ff515 | project=p-7cebf025 no tuto
+#24 SON Son : rien ne joue.
+#24 > retour
+#24 RETOUR
+#25 ROUTE launch | MODE simple | EMPREINTE 024fed0192 | project=p-7cebf025 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 480 680
+#25 DOIGT launch_projects « Mes projets »
+#26 ROUTE dialogue:projects | MODE simple | EMPREINTE 2c0d76d03a | project=p-7cebf025 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 200 730
+#26 DOIGT project_trash « ▸ Corbeille (1) »
+#27 ROUTE dialogue:projects | MODE simple | EMPREINTE e0aa86122b | project=p-7cebf025 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 430 825
+#27 DOIGT restore_projet-1@1797891228122 « Restaurer »
+#28 ROUTE dialogue:projects | MODE simple | EMPREINTE 404528c55c | project=p-7cebf025 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 534 620
+#28 DOIGT project_menu_p-7cebf025
+#29 ROUTE dialogue:project_opening_p-7cebf025 | MODE simple | EMPREINTE b348b8a5d6 | project=p-7cebf025 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 413 680
+#29 DOIGT #2209 « Renommer »
+#29 DIALOGUE 0.5 s
+#30 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 4a221cce43 | project=p-7cebf025 no tuto
+#30 SON Son : rien ne joue.
+#30 > ecris Valse de Paul
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE de17627c17 | project=p-7cebf025 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 460 758
+#31 DOIGT project_rename_ok « OK »
+#31 DIALOGUE 0.3 s
+#32 ROUTE dialogue:projects | MODE simple | EMPREINTE beb2c303cd | project=p-7cebf025 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 534 620
+#32 DOIGT project_menu_p-7cebf025
+#32 DIALOGUE 0.3 s
+#33 ROUTE dialogue:project_opening_p-7cebf025 | MODE simple | EMPREINTE b348b8a5d6 | project=p-7cebf025 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 413 752
+#33 DOIGT #2264 « Dupliquer »
+#33 DIALOGUE 0.3 s
+#34 ROUTE dialogue:projects | MODE simple | EMPREINTE f0fd80495f | project=p-7cebf025 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 534 855
+#34 DOIGT project_menu_projet-1
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:project_delete_projet-1 | MODE simple | EMPREINTE 515c538614 | project=p-7cebf025 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 418 1155
+#35 DOIGT project_delete_projet-1 « Supprimer »
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:projects | MODE simple | EMPREINTE 0394c4b1fe | project=p-7cebf025 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST « OK » 3.63:1 (needs 4.5:1, 14 sp)
+#36 > touche 430 555
+#36 DOIGT project_undo_delete « Annuler »
+#36 DIALOGUE 0.2 s
+#37 ROUTE dialogue:projects | MODE simple | EMPREINTE f0fd80495f | project=p-7cebf025 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 534 797
+#37 DOIGT rien
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:projects | MODE simple | EMPREINTE f0fd80495f | project=p-7cebf025 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 534 712
+#38 DOIGT project_menu_p-7cebf025
+#38 DIALOGUE 0.3 s
+#39 ROUTE dialogue:project_opening_p-7cebf025 | MODE simple | EMPREINTE e35a30bd6e | project=p-7cebf025 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 413 1010
+#39 DOIGT project_opening_p-7cebf025 « Copie d'avant cette séance »
+#39 DIALOGUE 0.3 s
+#40 ROUTE dialogue:projects | MODE simple | EMPREINTE 03a495fb86 | project=p-7cebf025 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 534 893
+#40 DOIGT project_menu_p-7cebf025
+#40 DIALOGUE 0.2 s
+#41 ROUTE dialogue:project_opening_p-7cebf025 | MODE simple | EMPREINTE e7f6f34c3b | project=p-7cebf025 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 413 809
+#41 DOIGT project_delete_p-7cebf025 « Supprimer »
+#41 DIALOGUE 0.5 s
+#42 ROUTE dialogue:projects | MODE simple | EMPREINTE 0a32db50c7 | project=p-2a912be9 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CUT « Valse de Paul (avant la séance) » ellipsized (« … »)
+#42 > touche 430 555
+#42 DOIGT project_undo_delete « Annuler »
+#42 DIALOGUE 0.3 s
+#43 ROUTE dialogue:projects | MODE simple | EMPREINTE ed58b7014a | project=p-2a912be9 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 350 870
+#43 DOIGT project_p-7cebf025 « Valse de Paul »
+#43 DIALOGUE 0.5 s
+#44 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 335c18aa5c | project=p-7cebf025 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 407 1062
+#44 DOIGT thumb_tempo « Tempo : 126 battements par minute »
+#45 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 0e9570115d | project=p-7cebf025 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (73 x 28 dp)
+#45 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#45 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#45 LAYOUT OVERLAP « 126 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#45 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (39 x 24 dp)
+#45 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (104 x 20 dp)
+#45 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#45 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#45 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#45 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#45 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#45 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (14 x 24 dp)
+#45 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (21 x 24 dp)
+#45 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#45 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (33 x 27 dp)
+#45 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (128 x 24 dp)
+#45 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (254 x 18 dp)
+#45 > touche 477 939
+#45 DOIGT tempo_key_6 « 6 »
+#46 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 647eee4afb | project=p-7cebf025 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (29 x 53 dp)
+#46 > touche 294 1113
+#46 DOIGT tempo_key_0 « 0 »
+#47 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE f294786b1b | project=p-7cebf025 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT OVERLAP « 60 » over the touchable « Fermer le panneau » (57 x 53 dp)
+#47 > touche 477 1113
+#47 DOIGT tempo_key_ok « OK »
+#48 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 22d0032517 | project=p-7cebf025 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 370 580
+#48 DOIGT simple_track_inst:0 « Synthé »
+#49 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 1be8609ab5 | project=p-7cebf025 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « Son de : Synthé » over the touchable « Fermer le panneau » (167 x 28 dp)
+#49 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (358 x 36 dp)
+#49 LAYOUT OVERLAP « Basses » over the touchable « Fermer le panneau » (55 x 24 dp)
+#49 LAYOUT OVERLAP « Basse ronde » over the touchable « Fermer le panneau » (84 x 17 dp)
+#49 LAYOUT OVERLAP « Brillant · tenu » over the touchable « Fermer le panneau » (80 x 16 dp)
+#49 LAYOUT OVERLAP « Basse sub » over the touchable « Fermer le panneau » (70 x 17 dp)
+#49 LAYOUT OVERLAP « Doux · tenu » over the touchable « Fermer le panneau » (68 x 16 dp)
+#49 LAYOUT OVERLAP « Basse reese » over the touchable « Fermer le panneau » (82 x 17 dp)
+#49 LAYOUT OVERLAP « Reese moderne » over the touchable « Fermer le panneau » (105 x 17 dp)
+#49 LAYOUT OVERLAP « Brillant · épais » over the touchable « Fermer le panneau » (85 x 16 dp)
+#49 LAYOUT OVERLAP « Basse wobble » over the touchable « Fermer le panneau » (94 x 17 dp)
+#49 LAYOUT OVERLAP « Basse qui parle » over the touchable « Fermer le panneau » (104 x 17 dp)
+#49 LAYOUT OVERLAP « Basse growl » over the touchable « Fermer le panneau » (83 x 17 dp)
+#49 LAYOUT OVERLAP « Reese DnB » over the touchable « Fermer le panneau » (72 x 17 dp)
+#49 LAYOUT OVERLAP « Basse riddim » over the touchable « Fermer le panneau » (88 x 17 dp)
+#49 LAYOUT OVERLAP « Creux · tenu » over the touchable « Fermer le panneau » (72 x 16 dp)
+#49 LAYOUT OVERLAP « Basse neuro » over the touchable « Fermer le panneau » (84 x 17 dp)
+#49 > retour
+#49 RETOUR
+#49 DIALOGUE 0.3 s
+#50 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE b6de94f00d | project=p-7cebf025 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « Chercher un son (caisse, conga, sirène…) » over the touchable « Fermer le panneau » (246 x 48 dp)
+#50 LAYOUT OVERLAP « 16 sons » over the touchable « Fermer le panneau » (45 x 18 dp)
+#50 LAYOUT OVERLAP « Mélodies » over the touchable « Fermer le panneau » (70 x 24 dp)
+#50 LAYOUT OVERLAP « 6 sons » over the touchable « Fermer le panneau » (40 x 18 dp)
+#50 LAYOUT OVERLAP « Nappes » over the touchable « Fermer le panneau » (59 x 24 dp)
+#50 LAYOUT OVERLAP « 4 sons » over the touchable « Fermer le panneau » (40 x 18 dp)
+#50 LAYOUT OVERLAP « Son court » over the touchable « Fermer le panneau » (76 x 24 dp)
+#50 LAYOUT OVERLAP « Claviers » over the touchable « Fermer le panneau » (63 x 24 dp)
+#50 LAYOUT OVERLAP « 2 sons » over the touchable « Fermer le panneau » (40 x 18 dp)
+#50 LAYOUT OVERLAP « Effets » over the touchable « Fermer le panneau » (44 x 24 dp)
+#50 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (70 x 20 dp)
+#50 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (96 x 20 dp)
+#50 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (344 x 36 dp)
+#50 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (147 x 16 dp)
+#50 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (329 x 54 dp)
+#50 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (95 x 13 dp)
+#50 > touche 400 799
+#50 DOIGT synth_sounds_folder_Claviers « Claviers »
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 07e215969a | project=p-7cebf025 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « Claviers » over the touchable « Fermer le panneau » (64 x 24 dp)
+#51 LAYOUT OVERLAP « Orgue » over the touchable « Fermer le panneau » (41 x 17 dp)
+#51 LAYOUT OVERLAP « Piano électrique » over the touchable « Fermer le panneau » (109 x 17 dp)
+#51 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (95 x 17 dp)
+#51 LAYOUT OVERLAP « À télécharger : 11 Mo » over the touchable « Fermer le panneau » (124 x 16 dp)
+#51 LAYOUT OVERLAP « Piano de concert » over the touchable « Fermer le panneau » (114 x 17 dp)
+#51 LAYOUT OVERLAP « À télécharger : 16 Mo » over the touchable « Fermer le panneau » (127 x 16 dp)
+#51 LAYOUT OVERLAP « Cordes » over the touchable « Fermer le panneau » (48 x 17 dp)
+#51 LAYOUT OVERLAP « À télécharger : 9 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#51 LAYOUT OVERLAP « Cordes pizzicato » over the touchable « Fermer le panneau » (114 x 17 dp)
+#51 LAYOUT OVERLAP « À télécharger : 2 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#51 LAYOUT OVERLAP « Cuivres » over the touchable « Fermer le panneau » (52 x 17 dp)
+#51 LAYOUT OVERLAP « À télécharger : 6 Mo » over the touchable « Fermer le panneau » (121 x 3 dp)
+#51 LAYOUT CONTRAST « À télécharger : 6 Mo » 1.30:1 (needs 4.5:1, 12 sp)
+#51 > touche 500 470
+#51 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=51 target="synth_sounds_31 « Piano électrique »" found=oui covered_by=- bounds=- why=hors-de-portee at=500,470 more="main d'une main, la droite, écran 588x1278"
+#52 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE c5628ed413 | project=p-7cebf025 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 200 546
+#52 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=52 target="synth_sounds_random « Au hasard »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,546 more="main d'une main, la droite, écran 588x1278"
+#53 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE c5628ed413 | project=p-7cebf025 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 516 840
+#53 DOIGT real_play_instrument_piano_salamander « Écouter »
+#53 DIALOGUE 0.2 s
+#54 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 07e215969a | project=p-7cebf025 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 300 840
+#54 DOIGT real_instrument_piano_salamander « Piano à queue »
+#54 DIALOGUE 0.3 s
+#55 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE f7a3e02c24 | project=p-7cebf025 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « À télécharger : 6 Mo » over the touchable « Fermer le panneau » (121 x 9 dp)
+#55 LAYOUT CONTRAST « Doux · tenu » 3.98:1 (needs 4.5:1, 12 sp)
+#55 LAYOUT LABEL « done_bar » touchable without text nor description
+#55 > attends 20
+#55 DIALOGUE 2.0 s
+#56 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE f5bfd864b0 | project=p-7cebf025 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Un vrai piano à queue, enregistré note par note » over the touchable « Fermer le panneau » (227 x 32 dp)
+#56 > retour
+#56 RETOUR
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 0829a2c4a2 | project=p-7cebf025 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « Un vrai piano à queue, enregistré note par note » 1.22:1 (needs 4.5:1, 12 sp)
+#57 > retour
+#57 RETOUR
+#57 DIALOGUE 0.2 s
+#58 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1d8d7193c9 | project=p-7cebf025 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 288 1055
+#58 DOIGT thumb_play « Jouer le morceau »
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4032e87e97 | project=p-7cebf025 no tuto
+#59 SON Son : le morceau joue (partie « A »).
+#59 > touche 294 1158
+#59 DOIGT tab_simple_Clavier « Clavier »
+#60 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a77e081d70 | project=p-7cebf025 no tuto
+#60 SON Son : le morceau joue (partie « A »).
+#60 LAYOUT TARGET « Do 3 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Ré 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Mi 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Fa 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Sol 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « La 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Si 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Do 4 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Ré 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Mi 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Fa 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Sol 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « La 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Si 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#60 LAYOUT TARGET « Do# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « Ré# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « Fa# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « Sol# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « La# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « Do# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « Ré# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « Fa# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « Sol# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 LAYOUT TARGET « La# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#60 > touche 312 860
+#60 DOIGT key_72 « Do 4 »
+#61 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7d249422a6 | project=p-7cebf025 no tuto
+#61 SON Son : le morceau joue (partie « A ») ; 1 note du synthé.
+#61 > touche 310 525
+#61 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=61 target="record_start « Enregistrer ma mélodie »" found=oui covered_by=- bounds=- why=hors-de-portee at=310,525 more="main d'une main, la droite, écran 588x1278"
+#62 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8743cd142a | project=p-7cebf025 no tuto
+#62 SON Son : le morceau joue (partie « A »).
+#62 > touche 384 920
+#62 DOIGT key_76 « Mi 4 »
+#63 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7d249422a6 | project=p-7cebf025 no tuto
+#63 SON Son : le morceau joue (partie « A ») ; 1 note du synthé.
+#63 > touche 456 920
+#63 DOIGT key_79 « Sol 4 »
+#64 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f3036e16d4 | project=p-7cebf025 no tuto
+#64 SON Son : le morceau joue (partie « B ») ; 1 note du synthé.
+#64 > touche 400 605
+#64 DOIGT keep_played «  Garder ce que je viens de jouer »
+#65 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 360960ee88 | project=p-7cebf025 no tuto
+#65 SON Son : le morceau joue (partie « B »).
+#65 LAYOUT CUT «  · On enlève pour faire monter l'envie » ellipsized (« … »)
+#65 LAYOUT CONTRAST « Remettre en rythme » 3.63:1 (needs 4.5:1, 14 sp)
+#65 > touche 370 578
+#65 DOIGT take_in_time « Remettre en rythme »
+#66 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 145363bd7a | project=p-7cebf025 no tuto
+#66 SON Son : le morceau joue (partie « B »).
+#66 LAYOUT CONTRAST « ✓ Remettre en rythme » 4.30:1 (needs 4.5:1, 14 sp)
+#66 > touche 175 580
+#66 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=66 target="take_keep « Garder »" found=oui covered_by=- bounds=- why=hors-de-portee at=175,580 more="main d'une main, la droite, écran 588x1278"
+#67 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 994028ed78 | project=p-7cebf025 no tuto
+#67 SON Son : le morceau joue (partie « B »).
+#67 > touche 60 1158
+#67 DOIGT tab_simple_Morceau « Mon morceau »
+#68 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 60f6521aa4 | project=p-7cebf025 no tuto
+#68 SON Son : le morceau joue (partie « B »).
+#68 > glisse 350 900 350 570
+#68 DOIGT rien
+#69 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 720f7ff210 | project=p-7cebf025 no tuto
+#69 SON Son : le morceau joue (partie « B »).
+#69 > glisse 350 900 350 570
+#69 DOIGT song_chords « Accords du morceau »
+#70 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 401d56f194 | project=p-7cebf025 no tuto
+#70 SON Son : le morceau joue (partie « B »).
+#70 > touche 75 1062
+#70 DOIGT thumb_undo « Annuler la dernière action »
+#71 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 86e6952189 | project=p-7cebf025 no tuto
+#71 SON Son : le morceau joue (partie « B »).
+#71 LAYOUT CONTRAST « 4 mes.  ·  × 2  ·  joue » 2.99:1 (needs 4.5:1, 14 sp)
+#71 > touche 75 1062
+#71 DOIGT thumb_undo « Annuler la dernière action »
+#72 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9f0894f517 | project=p-7cebf025 no tuto
+#72 SON Son : le morceau joue (partie « B »).
+#72 > touche 180 1062
+#72 DOIGT thumb_redo « Rétablir »
+#73 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ba8fa5a778 | project=p-7cebf025 no tuto
+#73 SON Son : le morceau joue (partie « B »).
+#73 > touche 180 1062
+#73 DOIGT thumb_redo « Rétablir »
+#74 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2653fbcbed | project=p-7cebf025 no tuto
+#74 SON Son : le morceau joue (partie « B »).
+#74 LAYOUT CONTRAST « 4 mes.  ·  × 2  ·  joue » 4.28:1 (needs 4.5:1, 14 sp)
+#74 > touche 534 1158
+#74 DOIGT tab_simple_Envoyer « Partager »
+#75 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 0dbc4e2f2a | project=p-7cebf025 no tuto
+#75 SON Son : le morceau joue (partie « B »).
+#75 > touche 400 728
+#75 DOIGT share_go «   Partager »
+#76 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 24e62a7b89 | project=p-7cebf025 no tuto
+#76 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#76 > attends 10
+#77 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 24e62a7b89 | project=p-7cebf025 no tuto
+#77 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#77 > attends 15
+#77 PARTAGE Valse-de-Paul-morceau-20261221-221629.m4a
+#78 ROUTE dialogue:« Partager mon morceau · Valse-d » | MODE simple | EMPREINTE 68fa2dd1f3 | project=p-7cebf025 no tuto
+#78 SON Son : le morceau joue (partie « B »).
+#78 > touche 294 687
+#78 DOIGT vue « Gmail »
+#79 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE f00da431cb | project=p-7cebf025 no tuto
+#79 SON Son : le morceau joue (partie « B »).
+#79 LAYOUT CONTRAST « Fichier M4A : léger, lu par tous les appareils. » 2.70:1 (needs 4.5:1, 13 sp)
+#79 > touche 347 789
+#79 DOIGT share_bilan_files « Voir mes fichiers »
+#80 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 3c5fcc494c | project=p-7cebf025 no tuto
+#80 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#80 > touche 497 789
+#80 DOIGT my_exports_close « Fermer »
+#81 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 2488f07fa8 | project=p-7cebf025 no tuto
+#81 SON Son : le morceau joue (partie « B »).
+#81 > touche 288 1055
+#81 DOIGT thumb_play « Jouer le morceau »
+#82 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE e0fddfbd81 | project=p-7cebf025 no tuto
+#82 SON Son : le morceau joue (partie « A »).
+#82 > touche 288 1055
+#82 DOIGT thumb_play « Arrêter »
+#83 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 98f2f669d2 | project=p-7cebf025 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 400 990
+#83 DOIGT guide_bar « Guide »
+#84 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 0bcaac35cd | project=p-7cebf025 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « CHAPITRE 4 · L'ARRANGEMENT » 4.30:1 (needs 4.5:1, 12 sp)
+#84 LAYOUT CONTRAST « Les basses et la mélodie n'y jouent plus : elles arrivent au refrain. » 4.14:1 (needs 4.5:1, 13 sp)
+#84 > touche 400 888
+#84 DOIGT guide_option_lighten « Alléger l'intro et le couplet »
+#85 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE bd0d2993ad | project=p-7cebf025 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 294 996
+#85 DOIGT guide_more_below « ↓ La suite »
+#86 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 2bf9aa36b2 | project=p-7cebf025 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « Le début joue moins de pistes que le grand moment. » 1.26:1 (needs 4.5:1, 14 sp)
+#86 LAYOUT CONTRAST « MONTRER LE BOUTON » 3.25:1 (needs 4.5:1, 12 sp)
+#86 > touche 294 996
+#86 DOIGT guide_more_below « ↓ La suite »
+#87 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE a227376ce2 | project=p-7cebf025 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT CONTRAST « ↗ » 3.46:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « Voir ce que joue chaque partie » 4.03:1 (needs 4.5:1, 14 sp)
+#87 > touche 231 911
+#87 DOIGT guide_skip « Sauter »
+#88 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 90509812bc | project=p-7cebf025 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT OVERLAP « Valse de Paul » over « Sauté : le Guide passe à la suite. » (103 x 11 dp)
+#88 LAYOUT OVERLAP « Sauvegardé » over « Sauté : le Guide passe à la suite. » (73 x 9 dp)
+#88 LAYOUT OVERLAP « Simple » over « Sauté : le Guide passe à la suite. » (48 x 20 dp)
+#88 LAYOUT OVERLAP « Valse de Paul » over the touchable « Fermer » (105 x 19 dp)
+#88 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#88 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (48 x 20 dp)
+#88 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#88 LAYOUT OVERLAP « Sauté : le Guide passe à la suite. » over the touchable « Mode Simple. Toucher pour changer de mod » (58 x 20 dp)
+#88 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 20 dp)
+#88 LAYOUT CONTRAST « cette partie » 3.76:1 (needs 4.5:1, 11 sp)
+#88 LAYOUT CONTRAST « Tu l'as fait de ton côté : on passe à la suite. » 3.70:1 (needs 4.5:1, 13 sp)
+#88 > touche 294 891
+#88 DOIGT guide_option_done « C'est fait »
+#89 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 3d0b857224 | project=p-7cebf025 no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT OVERLAP « Valse de Paul » over « C'est fait : C'est fait. » (103 x 11 dp)
+#89 LAYOUT OVERLAP « Sauvegardé » over « C'est fait : C'est fait. » (73 x 9 dp)
+#89 LAYOUT CONTRAST « CHAPITRE 6 · LES VOLUMES » 4.30:1 (needs 4.5:1, 12 sp)
+#89 > touche 174 1158
+#89 DOIGT tab_simple_Rythme « Rythme »
+#90 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE eac1c275f2 | project=p-7cebf025 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 453 915
+#90 DOIGT step_6 « Kick, Pas 7 »
+#91 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 88d9a35bb5 | project=p-7cebf025 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 450 831
+#91 DOIGT all_pads « Tous les pads »
+#92 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1d728ff8f2 | project=p-7cebf025 no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT TARGET « Kick, Pas 1 coup, force 100 % » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 5 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 7 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 9 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 13 coup, force 100 % » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Kick 2, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 2 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 3 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 4 vide » 14 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 6 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 8 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 10 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 11 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 12 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 14 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 15 vide » 15 x 22 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Caisse 2, Pas 16 vide » 15 x 22 dp (touch 48 x 48)
+#92 > touche 320 831
+#92 DOIGT help_Pas « Qu'est-ce que « Pas » ? »
+#92 AIDE help_Pas
+#93 ROUTE dialogue:« Pas » | MODE simple | EMPREINTE 6bdd4f59e9 | project=p-7cebf025 no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT CONTRAST « Compris » 2.19:1 (needs 4.5:1, 14 sp)
+#93 > retour
+#93 RETOUR
+#94 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1d728ff8f2 | project=p-7cebf025 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 414 1158
+#94 DOIGT tab_simple_Mix « Mix »
+#95 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5b83ed71a8 | project=p-7cebf025 no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
+#95 > glisse 339 521 339 640
+#95 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=95 target="mix_fader_2 « Volume de Piano à queue »" found=oui covered_by=- bounds=- why=hors-de-portee at=339,521 more="main d'une main, la droite, écran 588x1278"
+#96 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE e27737d5c5 | project=p-7cebf025 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 364 811
+#96 DOIGT mix_alone_inst:0 « Écouter « Piano à queue » seul, en boucl »
+#97 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5b9f0bcb67 | project=p-7cebf025 no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > glisse 339 640 339 740
+#97 DOIGT mix_fader_2 « Volume de Piano à queue »
+#98 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 023203c7a8 | project=p-7cebf025 no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 > touche 364 811
+#98 DOIGT mix_alone_inst:0 « Arrêter »
+#99 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5b83ed71a8 | project=p-7cebf025 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 294 990
+#99 DOIGT guide_bar « Guide »
+#100 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 14134b5ff4 | project=p-7cebf025 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP « Batterie ▸ » over the touchable « Tempo : 60 battements par minute Changer » (59 x 3 dp)
+#100 LAYOUT OVERLAP « Piano à queue » over the touchable « Jouer depuis une partie » (16 x 4 dp)
+#100 LAYOUT CONTRAST « Sortie » 1.74:1 (needs 4.5:1, 13 sp)
+#100 > touche 294 927
+#100 DOIGT guide_option_balance « Placer chaque piste pour moi »
+#101 ROUTE tab_simple_Mix | MODE simple | EMPREINTE d3fce8a745 | project=p-7cebf025 no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT OVERLAP « Valse de Paul » over « C'est fait : Placer chaque piste pour moi. » (103 x 19 dp)
+#101 LAYOUT OVERLAP « Sauvegardé » over « C'est fait : Placer chaque piste pour moi. » (73 x 18 dp)
+#101 LAYOUT OVERLAP « Simple » over « C'est fait : Placer chaque piste pour moi. » (35 x 20 dp)
+#101 LAYOUT OVERLAP « C'est fait : Placer chaque piste pour moi. » over the touchable « Mode Simple. Toucher pour changer de mod » (45 x 40 dp)
+#101 > attends 3
+#102 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 48083e4021 | project=p-7cebf025 no tuto
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « Si les pistes sont déjà placées, écoute-les au casque : c'est réglé. » 2.71:1 (needs 4.5:1, 13 sp)
+#102 > touche 294 897
+#102 DOIGT guide_option_keep « Garder ces places »
+#103 ROUTE tab_simple_Mix | MODE simple | EMPREINTE c9f5200333 | project=p-7cebf025 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « Valse de Paul » over « C'est fait : Garder ces places. » (103 x 11 dp)
+#103 LAYOUT OVERLAP « Sauvegardé » over « C'est fait : Garder ces places. » (73 x 9 dp)
+#103 LAYOUT OVERLAP « Simple » over « C'est fait : Garder ces places. » (30 x 20 dp)
+#103 LAYOUT OVERLAP « C'est fait : Garder ces places. » over the touchable « Mode Simple. Toucher pour changer de mod » (40 x 20 dp)
+#103 LAYOUT CONTRAST « MONTRER LE BOUTON » 2.65:1 (needs 4.5:1, 12 sp)
+#103 > retour
+#103 RETOUR
+#104 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 78a24ca4a7 | project=p-7cebf025 no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT OVERLAP « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » over the touchable « Tempo : 60 battements par minute Changer » (71 x 4 dp)
+#104 LAYOUT OVERLAP « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » over the touchable « Jouer depuis une partie » (118 x 4 dp)
+#104 LAYOUT OVERLAP « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » over the touchable « Étiqueter l'écran » (11 x 4 dp)
+#104 LAYOUT CONTRAST « Acid 303 » 4.36:1 (needs 4.5:1, 13 sp)
+#104 > touche 178 891
+#104 DOIGT mix_tip_fix « Baisser la basse un peu »
+#105 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE bdfda66d2e | project=p-7cebf025 no tuto
+#105 SON Son : rien ne joue.
+#105 LAYOUT OVERLAP « ▶ Partie en boucle » over the touchable « Tempo : 60 battements par minute Changer » (69 x 4 dp)
+#105 LAYOUT OVERLAP « ▶ Partie en boucle » over the touchable « Jouer depuis une partie » (56 x 4 dp)
+#105 LAYOUT OVERLAP « ? » over the touchable « Jouer depuis une partie » (7 x 4 dp)
+#105 LAYOUT CONTRAST « Acid 303 » 4.38:1 (needs 4.5:1, 13 sp)
+#105 > retour
+#105 RETOUR
+#106 ROUTE launch | MODE simple | EMPREINTE 8786c08fd5 | project=p-7cebf025 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 294 1009
+#106 DOIGT launch_padlive « Pad Live »
+#107 ROUTE padlive | MODE simple | EMPREINTE a7dadab919 | project=p-6646e6fe no tuto
+#107 SON Son : rien ne joue.
+#107 LAYOUT CUT « Pack… » ellipsized (« … »)
+#107 LAYOUT OVERLAP « 124 » over « A » (12 x 8 dp)
+#107 LAYOUT OVERLAP « Plus » over « 1/16 » (16 x 7 dp)
+#107 LAYOUT OVERLAP « ? » over the touchable « vide, pad A15 » (7 x 15 dp)
+#107 LAYOUT OVERLAP « 124 » over the touchable « Page A · vide » (32 x 18 dp)
+#107 LAYOUT OVERLAP « ? » over the touchable « Défi : refais ce rythme » (9 x 24 dp)
+#107 LAYOUT OVERLAP « 124 » over the touchable « Écho · en sortie » (27 x 24 dp)
+#107 LAYOUT OVERLAP « Tempo » over the touchable « Écho · en sortie » (35 x 13 dp)
+#107 LAYOUT OVERLAP « Plus » over the touchable « Roulement · 1/16 » (21 x 13 dp)
+#107 LAYOUT OVERLAP « 124 » over the touchable « Mode Simple. Toucher pour changer de mod » (38 x 24 dp)
+#107 LAYOUT OVERLAP « Tempo » over the touchable « Mode Simple. Toucher pour changer de mod » (43 x 16 dp)
+#107 LAYOUT OVERLAP « REC » over the touchable « Jouer cette partie Jouer cette partie » (26 x 16 dp)
+#107 LAYOUT OVERLAP « A » over the touchable « Tempo : 124 battements par minute Change » (12 x 22 dp)
+#107 LAYOUT OVERLAP « B » over the touchable « Tempo : 124 battements par minute Change » (11 x 22 dp)
+#107 LAYOUT OVERLAP « Défi » over the touchable « Étiqueter l'écran » (26 x 7 dp)
+#107 LAYOUT OVERLAP « + » over the touchable « Décompte : 1 mesure » (17 x 5 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 1 vide » (14 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 2 vide » (14 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 3 vide » (14 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 4 vide » (14 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 5 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 6 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 7 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 8 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick 2, Pas 9 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « ? » over the touchable « Caisse, Pas 1 vide » (7 x 13 dp)
+#107 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Caisse, Pas 10 vide » (11 x 15 dp)
+#107 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Caisse, Pas 11 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Caisse, Pas 12 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Caisse, Pas 13 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Caisse, Pas 14 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Caisse, Pas 15 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Caisse, Pas 16 vide » (15 x 15 dp)
+#107 LAYOUT OVERLAP « Filtre » over the touchable « Annuler la dernière action » (36 x 20 dp)
+#107 LAYOUT OVERLAP « grave ↔ aigu » over the touchable « Annuler la dernière action » (41 x 16 dp)
+#107 LAYOUT OVERLAP « grave ↔ aigu » over the touchable « Rétablir » (43 x 16 dp)
+#107 LAYOUT OVERLAP « Écho » over the touchable « Jouer le morceau Jouer le morceau » (34 x 20 dp)
+#107 LAYOUT OVERLAP « en sortie » over the touchable « Jouer le morceau Jouer le morceau » (45 x 16 dp)
+#107 LAYOUT OVERLAP « en sortie » over the touchable « Tempo : 124 battements par minute Change » (9 x 16 dp)
+#107 LAYOUT OVERLAP « Roulement » over the touchable « Plus de choix » (47 x 20 dp)
+#107 LAYOUT OVERLAP « Roulement » over the touchable « Guide · Pose un rythme Ouvrir le Guide r » (24 x 20 dp)
+#107 LAYOUT OVERLAP « 1/16 » over the touchable « Plus de choix » (26 x 16 dp)
+#107 LAYOUT CONTRAST « 124 » 2.13:1 (needs 3.0:1, 16 sp)
+#107 LAYOUT TARGET « Kick, Pas 1 vide » 14 x 22 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Kick, Pas 5 vide » 15 x 22 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Kick, Pas 7 vide » 15 x 22 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Kick, Pas 9 vide » 15 x 22 dp (touch 48 x 48)
+#107 LAYOUT TARGET « Kick, Pas 13 vide » 15 x 22 dp (touch 48 x 48)
+#107 > attends 4
+#108 ROUTE padlive | MODE simple | EMPREINTE 4222134ce2 | project=p-6646e6fe no tuto
+#108 SON Son : rien ne joue.
+#108 LAYOUT CUT « Fête » ellipsized (« … »)
+#108 LAYOUT OVERLAP « Kick » over « Boucle de kick » (27 x 4 dp)
+#108 LAYOUT OVERLAP « Caisse » over « Boucle Acid 303 » (32 x 4 dp)
+#108 LAYOUT OVERLAP « Clap » over « coup » (24 x 8 dp)
+#108 LAYOUT OVERLAP « Charley » over « coup » (32 x 8 dp)
+#108 LAYOUT OVERLAP « Charley ouvert » over « coup » (32 x 16 dp)
+#108 LAYOUT OVERLAP « ? » over « Chute » (7 x 15 dp)
+#108 LAYOUT OVERLAP « Caisse » over « EFFETS LIVE » (43 x 13 dp)
+#108 LAYOUT OVERLAP « Kick » over the touchable « Boucle de kick, boucle, prêt, pad A1 » (31 x 17 dp)
+#108 LAYOUT OVERLAP « Caisse » over the touchable « Boucle Acid 303, boucle, prêt, pad A3 » (41 x 17 dp)
+#108 LAYOUT OVERLAP « Clap » over the touchable « Klaxon, coup, prêt, pad A5 » (32 x 12 dp)
+#108 LAYOUT OVERLAP « Charley » over the touchable « Laser, coup, prêt, pad A6 » (52 x 12 dp)
+#108 LAYOUT OVERLAP « Charley ouvert » over the touchable « Boucle Acid 303, boucle, prêt, pad A3 » (44 x 5 dp)
+#108 LAYOUT OVERLAP « Charley ouvert » over the touchable « Sirène, coup, prêt, pad A7 » (44 x 20 dp)
+#108 LAYOUT OVERLAP « ? » over the touchable « Chute, coup, prêt, pad A15 » (7 x 15 dp)
+#108 LAYOUT OVERLAP « 124 » over the touchable « Page A » (32 x 18 dp)
+#108 LAYOUT OVERLAP « boucle » over the touchable « Changer de partie » (33 x 10 dp)
+#108 LAYOUT OVERLAP « Montée » over the touchable « Replier » (44 x 20 dp)
+#108 LAYOUT OVERLAP « Impact » over the touchable « Replier » (47 x 20 dp)
+#108 LAYOUT OVERLAP « Chute » over the touchable « Replier » (39 x 20 dp)
+#108 LAYOUT OVERLAP « Chute » over the touchable « Qu'est-ce que « Pas » ? » (29 x 20 dp)
+#108 LAYOUT OVERLAP « coup » over the touchable « Décompte : 1 mesure » (20 x 16 dp)
+#108 LAYOUT OVERLAP « 124 Tempo » over the touchable « Kick, Pas 4 vide » (14 x 17 dp)
+#108 LAYOUT OVERLAP « 124 Tempo » over the touchable « Kick, Pas 5 vide » (15 x 17 dp)
+#108 LAYOUT OVERLAP « 124 Tempo » over the touchable « Kick, Pas 6 vide » (15 x 17 dp)
+#108 LAYOUT OVERLAP « 124 Tempo » over the touchable « Kick, Pas 7 vide » (15 x 17 dp)
+#108 LAYOUT OVERLAP « 124 Tempo » over the touchable « Kick, Pas 8 vide » (15 x 17 dp)
+#108 LAYOUT OVERLAP « 124 Tempo » over the touchable « Kick, Pas 9 vide » (13 x 17 dp)
+#108 LAYOUT CONTRAST « Caisse » 3.44:1 (needs 4.5:1, 14 sp)
+#108 > touche 461 774
+#108 DOIGT padlive_pad_15 « « Go! », coup, prêt, pad A16 »
+#109 ROUTE padlive | MODE simple | EMPREINTE 143c9c2a02 | project=p-6646e6fe no tuto
+#109 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#109 > touche 550 605
+#109 DOIGT padlive_row_2 « Lancer la ligne 3 à la mesure »
+#110 ROUTE padlive | MODE simple | EMPREINTE bb6608cc9b | project=p-6646e6fe no tuto
+#110 SON Son : les pads live 9, 10, 11, 12 ont joué une fois.
+#110 > touche 242 1152
+#110 DOIGT padlive_played « Enregistrer ce que je joue »
+#111 ROUTE padlive | MODE simple | EMPREINTE 148796cde8 | project=p-6646e6fe no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 497 1152
+#111 DOIGT padlive_more « Plus »
+#112 ROUTE padlive | MODE simple | EMPREINTE 31ebd98474 | project=p-6646e6fe no tuto
+#112 SON Son : rien ne joue.
+#112 LAYOUT OVERLAP « Kick » over « Boucle de kick » (27 x 17 dp)
+#112 LAYOUT OVERLAP « Caisse » over « Boucle Acid 303 » (32 x 17 dp)
+#112 LAYOUT OVERLAP « Charley ouvert » over « coup » (32 x 2 dp)
+#112 LAYOUT OVERLAP « Kick » over « Montée » (28 x 3 dp)
+#112 LAYOUT OVERLAP « Kick » over « 4 mesures » (28 x 13 dp)
+#112 LAYOUT OVERLAP « Caisse » over « Annuler » (13 x 8 dp)
+#112 LAYOUT OVERLAP « Clap » over the touchable « Klaxon, coup, prêt, pad A5 » (32 x 17 dp)
+#112 LAYOUT OVERLAP « Charley » over the touchable « Laser, coup, prêt, pad A6 » (52 x 17 dp)
+#112 LAYOUT OVERLAP « Charley ouvert » over the touchable « Sirène, coup, prêt, pad A7 » (44 x 33 dp)
+#112 LAYOUT OVERLAP « ? » over the touchable « Écho · en sortie » (7 x 5 dp)
+#112 LAYOUT OVERLAP « Kick » over the touchable « Montée · 4 mesures » (28 x 16 dp)
+#112 LAYOUT OVERLAP « Appuie et maintiens » over the touchable « Décompte : 1 mesure » (58 x 18 dp)
+#112 LAYOUT OVERLAP « Chute » over the touchable « Kick, Pas 4 vide » (14 x 6 dp)
+#112 LAYOUT OVERLAP « Chute » over the touchable « Kick, Pas 5 vide » (15 x 6 dp)
+#112 LAYOUT OVERLAP « Chute » over the touchable « Kick, Pas 6 vide » (7 x 6 dp)
+#112 LAYOUT OVERLAP « freinage » over the touchable « Kick, Pas 4 vide » (14 x 16 dp)
+#112 LAYOUT OVERLAP « freinage » over the touchable « Kick, Pas 5 vide » (15 x 16 dp)
+#112 LAYOUT OVERLAP « freinage » over the touchable « Kick, Pas 6 vide » (15 x 16 dp)
+#112 LAYOUT OVERLAP « Bégaie » over the touchable « Kick, Pas 11 vide » (8 x 6 dp)
+#112 LAYOUT OVERLAP « Bégaie » over the touchable « Kick, Pas 12 vide » (15 x 6 dp)
+#112 LAYOUT OVERLAP « Bégaie » over the touchable « Kick, Pas 13 vide » (15 x 6 dp)
+#112 LAYOUT OVERLAP « Bégaie » over the touchable « Kick, Pas 14 vide » (4 x 6 dp)
+#112 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Pas 11 vide » (8 x 16 dp)
+#112 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Pas 12 vide » (15 x 16 dp)
+#112 LAYOUT OVERLAP « Annuler » over the touchable « Caisse, Pas 1 vide » (7 x 11 dp)
+#112 LAYOUT OVERLAP « Annuler » over the touchable « Caisse 2, Pas 1 vide » (7 x 5 dp)
+#112 LAYOUT OVERLAP « Briques » over the touchable « Caisse, Pas 6 vide » (14 x 11 dp)
+#112 LAYOUT OVERLAP « Briques » over the touchable « Caisse, Pas 7 vide » (15 x 11 dp)
+#112 LAYOUT OVERLAP « Briques » over the touchable « Caisse, Pas 8 vide » (15 x 11 dp)
+#112 LAYOUT OVERLAP « Briques » over the touchable « Caisse 2, Pas 6 vide » (14 x 5 dp)
+#112 LAYOUT OVERLAP « Briques » over the touchable « Caisse 2, Pas 7 vide » (15 x 5 dp)
+#112 LAYOUT OVERLAP « Briques » over the touchable « Caisse 2, Pas 8 vide » (15 x 5 dp)
+#112 LAYOUT OVERLAP « Effets » over the touchable « Caisse, Pas 14 vide » (15 x 11 dp)
+#112 LAYOUT OVERLAP « Effets » over the touchable « Caisse, Pas 15 vide » (15 x 11 dp)
+#112 LAYOUT OVERLAP « Effets » over the touchable « Caisse 2, Pas 14 vide » (15 x 5 dp)
+#112 LAYOUT OVERLAP « Effets » over the touchable « Caisse 2, Pas 15 vide » (15 x 5 dp)
+#112 LAYOUT OVERLAP « Gros pads » over the touchable « Rétablir » (49 x 18 dp)
+#112 LAYOUT OVERLAP « Gros pads » over the touchable « Jouer le morceau Jouer le morceau » (11 x 18 dp)
+#112 LAYOUT OVERLAP « Partager » over the touchable « Tempo : 124 battements par minute Change » (13 x 18 dp)
+#112 LAYOUT OVERLAP « Partager » over the touchable « Plus de choix » (38 x 18 dp)
+#112 LAYOUT OVERLAP « ? » over the touchable « Guide · Pose un rythme Ouvrir le Guide r » (7 x 15 dp)
+#112 LAYOUT OVERLAP « Annuler » floats over the touchable « Caisse, Pas 1 vide » (14 x 22 dp)
+#112 LAYOUT OVERLAP « Annuler » floats over the touchable « Caisse, Pas 2 vide » (13 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 3 vide » (11 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 4 vide » (14 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 5 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 6 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 7 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 8 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 9 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse, Pas 10 vide » (6 x 22 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse, Pas 11 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse, Pas 12 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse, Pas 13 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse, Pas 14 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse, Pas 15 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse, Pas 16 vide » (15 x 22 dp)
+#112 LAYOUT OVERLAP « Annuler » floats over the touchable « Caisse 2, Pas 1 vide » (14 x 20 dp)
+#112 LAYOUT OVERLAP « Annuler » floats over the touchable « Caisse 2, Pas 2 vide » (13 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 3 vide » (11 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 4 vide » (14 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 5 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 6 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 7 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 8 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 9 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Briques » floats over the touchable « Caisse 2, Pas 10 vide » (6 x 20 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse 2, Pas 11 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse 2, Pas 12 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse 2, Pas 13 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse 2, Pas 14 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse 2, Pas 15 vide » (15 x 20 dp)
+#112 LAYOUT OVERLAP « Effets » floats over the touchable « Caisse 2, Pas 16 vide » (15 x 20 dp)
+#112 LAYOUT CONTRAST « Charley » 3.40:1 (needs 4.5:1, 14 sp)
+#112 LAYOUT CONTRAST « Charley ouvert » 3.70:1 (needs 4.5:1, 14 sp)
+#112 LAYOUT CONTRAST « ? » 2.32:1 (needs 4.5:1, 12 sp)
+#112 LAYOUT CONTRAST « Caisse » 2.73:1 (needs 4.5:1, 12 sp)
+#112 LAYOUT CONTRAST « Tempo » 1.77:1 (needs 4.5:1, 11 sp)
+#112 LAYOUT CONTRAST « Partager » 3.23:1 (needs 4.5:1, 13 sp)
+#112 > touche 461 613
+#112 DOIGT padlive_pad_15 « « Go! », coup, prêt, pad A16 »
+#113 ROUTE padlive | MODE simple | EMPREINTE e94b7617ca | project=p-6646e6fe no tuto
+#113 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#113 LAYOUT OVERLAP « Kick » over « Boucle de kick » (30 x 8 dp)
+#113 LAYOUT OVERLAP « Caisse » over « Boucle Acid 303 » (32 x 8 dp)
+#113 LAYOUT OVERLAP « Clap » over « Klaxon » (26 x 16 dp)
+#113 LAYOUT OVERLAP « Charley » over « Laser » (19 x 16 dp)
+#113 LAYOUT OVERLAP « Charley ouvert » over « Sirène » (18 x 20 dp)
+#113 LAYOUT OVERLAP « Kick » over the touchable « Boucle de kick, boucle, prêt, pad A1 » (31 x 12 dp)
+#113 LAYOUT OVERLAP « Caisse » over the touchable « Boucle Acid 303, boucle, prêt, pad A3 » (41 x 12 dp)
+#113 LAYOUT OVERLAP « Charley ouvert » over the touchable « Sirène, coup, prêt, pad A7 » (44 x 28 dp)
+#113 LAYOUT CONTRAST « Kick » 3.24:1 (needs 4.5:1, 14 sp)
+#113 LAYOUT CONTRAST « Caisse » 3.36:1 (needs 4.5:1, 14 sp)
+#113 LAYOUT CONTRAST « Partager » 2.65:1 (needs 4.5:1, 13 sp)
+#113 > touche 550 367
+#113 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=113 target="padlive_row_1 « Lancer la ligne 2 à la mesure »" found=oui covered_by=- bounds=- why=hors-de-portee at=550,367 more="main d'une main, la droite, écran 588x1278"
+#114 ROUTE padlive | MODE simple | EMPREINTE 125c72efb3 | project=p-6646e6fe no tuto
+#114 SON Son : rien ne joue.
+#114 > touche 258 1152
+#114 DOIGT padlive_played « 1 mesure · touche pour finir »
+#115 ROUTE padlive | MODE simple | EMPREINTE 6a6c5e7ee8 | project=p-6646e6fe no tuto
+#115 SON Son : rien ne joue.
+#115 > attends 4
+#116 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE 17d0e08f35 | project=p-6646e6fe no tuto
+#116 SON Son : rien ne joue.
+#116 LAYOUT OVERLAP « Ta prise : 2 mesures » over the touchable « Fermer le panneau » (211 x 28 dp)
+#116 LAYOUT OVERLAP « Où la mettre ? Elle tourne en boucle au tempo du morceau. » over the touchable « Fermer le panneau » (321 x 40 dp)
+#116 LAYOUT OVERLAP « Sur le pad vide B1 » over the touchable « Fermer le panneau » (120 x 20 dp)
+#116 LAYOUT OVERLAP « Dans une brique du Live » over the touchable « Fermer le panneau » (164 x 20 dp)
+#116 LAYOUT OVERLAP « Jeter la prise » over the touchable « Fermer le panneau » (88 x 20 dp)
+#116 > retour
+#116 RETOUR
+#117 ROUTE padlive | MODE simple | EMPREINTE 122a5efaf9 | project=p-6646e6fe no tuto
+#117 SON Son : rien ne joue.
+#117 LAYOUT OVERLAP « Kick » over « Boucle de kick » (30 x 17 dp)
+#117 > touche 294 981
+#117 DOIGT padlive_live « Briques »
+#118 ROUTE live_grid | MODE simple | EMPREINTE 0c995988a7 | project=p-6646e6fe no tuto
+#118 SON Son : rien ne joue.
+#118 LAYOUT CONTRAST « G » 1.52:1 (needs 3.0:1, 16 sp)
+#118 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#118 > retour
+#118 RETOUR
+#119 ROUTE padlive | MODE simple | EMPREINTE 4222134ce2 | project=p-6646e6fe no tuto
+#119 SON Son : rien ne joue.
+#119 > touche 242 1152
+#119 DOIGT padlive_played « Enregistrer ce que je joue »
+#120 ROUTE padlive | MODE simple | EMPREINTE 148796cde8 | project=p-6646e6fe no tuto
+#120 SON Son : rien ne joue.
+#120 > touche 461 774
+#120 DOIGT padlive_pad_15 « « Go! », coup, prêt, pad A16 »
+#121 ROUTE padlive | MODE simple | EMPREINTE 367215663f | project=p-6646e6fe no tuto
+#121 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#121 LAYOUT OVERLAP « Kick » over « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » (28 x 16 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 1 vide » (14 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 2 vide » (14 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 3 vide » (14 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 4 vide » (14 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 5 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 6 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 7 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 8 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 9 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 10 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 11 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 12 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 13 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 14 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 15 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick, Pas 16 vide » (15 x 22 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 1 vide » (14 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 2 vide » (14 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 3 vide » (14 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 4 vide » (14 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 5 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 6 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 7 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 8 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 9 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 10 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 11 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 12 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 13 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 14 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 15 vide » (15 x 15 dp)
+#121 LAYOUT OVERLAP « La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle. » over the touchable « Kick 2, Pas 16 vide » (15 x 15 dp)
+#121 > attends 3
+#122 ROUTE padlive | MODE simple | EMPREINTE f77be13059 | project=p-6646e6fe no tuto
+#122 SON Son : rien ne joue.
+#122 > touche 242 1152
+#122 DOIGT padlive_played « 3 mesures · touche pour finir »
+#123 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE 004e634dc9 | project=p-6646e6fe no tuto
+#123 SON Son : rien ne joue.
+#123 LAYOUT OVERLAP « Ta prise : 3 mesures » over the touchable « Fermer le panneau » (211 x 28 dp)
+#123 > attends 4
+#124 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE 004e634dc9 | project=p-6646e6fe no tuto
+#124 SON Son : rien ne joue.
+#124 > retour
+#124 RETOUR
+#125 ROUTE padlive | MODE simple | EMPREINTE 4222134ce2 | project=p-6646e6fe no tuto
+#125 SON Son : rien ne joue.
+#125 > touche 497 1152
+#125 DOIGT padlive_more « Plus »
+#126 ROUTE padlive | MODE simple | EMPREINTE 65d6712beb | project=p-6646e6fe no tuto
+#126 SON Son : rien ne joue.
+#126 > retour
+#126 RETOUR
+#127 ROUTE launch | MODE simple | EMPREINTE ea2406ed2f | project=p-6646e6fe no tuto
+#127 SON Son : rien ne joue.
+#127 > touche 294 664
+#127 DOIGT launch_projects « Mes projets »
+#128 ROUTE dialogue:projects | MODE simple | EMPREINTE 9cd3c9f0e3 | project=p-6646e6fe no tuto
+#128 SON Son : rien ne joue.
+#128 > touche 294 741
+#128 DOIGT project_p-7cebf025 « Valse de Paul »
+#129 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5dd44da701 | project=p-7cebf025 no tuto
+#129 SON Son : rien ne joue.
+#129 > retour
+#129 RETOUR
+#130 ROUTE launch | MODE simple | EMPREINTE 8786c08fd5 | project=p-7cebf025 no tuto
+#130 SON Son : rien ne joue.
+#130 > touche 294 1120
+#130 DOIGT launch_challenges « Défis : écoute un rythme, refais-le sur  »
+#131 ROUTE padlive | MODE simple | EMPREINTE 7fc6420061 | project=p-6646e6fe no tuto
+#131 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#131 LAYOUT OVERLAP « Kick » over « Boucle de kick » (31 x 12 dp)
+#131 LAYOUT OVERLAP « Caisse » over « Boucle Acid 303 » (23 x 12 dp)
+#131 LAYOUT OVERLAP « Clap » over « Klaxon » (26 x 13 dp)
+#131 LAYOUT OVERLAP « Charley » over « Laser » (19 x 13 dp)
+#131 LAYOUT OVERLAP « Plus » over « À moi ! » (21 x 13 dp)
+#131 LAYOUT OVERLAP « Kick » over the touchable « Boucle de kick, boucle, prêt, pad A1 » (31 x 16 dp)
+#131 LAYOUT OVERLAP « Caisse » over the touchable « Boucle Acid 303, boucle, prêt, pad A3 » (41 x 16 dp)
+#131 LAYOUT OVERLAP « ? » over the touchable « Défi 4 · Le contretemps · étoiles : 0 su » (7 x 15 dp)
+#131 LAYOUT OVERLAP « Écoute le rythme, puis refais-le sur les pads. » over the touchable « Décompte : 1 mesure » (52 x 20 dp)
+#131 LAYOUT OVERLAP « 1 » over the touchable « Replier » (6 x 20 dp)
+#131 LAYOUT OVERLAP « 2 » over the touchable « Replier » (9 x 20 dp)
+#131 LAYOUT OVERLAP « 3 » over the touchable « Replier » (9 x 20 dp)
+#131 LAYOUT OVERLAP « 4 » over the touchable « Replier » (8 x 20 dp)
+#131 LAYOUT OVERLAP « 4 » over the touchable « Qu'est-ce que « Pas » ? » (8 x 20 dp)
+#131 LAYOUT OVERLAP « ♩ 120 » over the touchable « Kick 2, Pas 1 vide » (10 x 11 dp)
+#131 LAYOUT OVERLAP « ♩ 120 » over the touchable « Caisse, Pas 1 vide » (10 x 3 dp)
+#131 LAYOUT OVERLAP « Écouter » over the touchable « Rétablir » (29 x 20 dp)
+#131 LAYOUT OVERLAP « Écouter » over the touchable « Jouer le morceau Jouer le morceau » (21 x 20 dp)
+#131 LAYOUT OVERLAP « À moi ! » over the touchable « Plus de choix » (47 x 20 dp)
+#131 LAYOUT CONTRAST « Kick » 2.78:1 (needs 4.5:1, 14 sp)
+#131 LAYOUT CONTRAST « 124 » 1.28:1 (needs 3.0:1, 16 sp)
+#131 > touche 426 1069
+#131 DOIGT padlive_challenge_go « À moi ! »
+#132 ROUTE padlive | MODE simple | EMPREINTE 09dcae15de | project=p-6646e6fe no tuto
+#132 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#132 LAYOUT OVERLAP « Plus » over « J'ai fini » (21 x 7 dp)
+#132 LAYOUT OVERLAP « Réécouter » over the touchable « Rétablir » (39 x 20 dp)
+#132 LAYOUT OVERLAP « Réécouter » over the touchable « Jouer le morceau Jouer le morceau » (30 x 20 dp)
+#132 LAYOUT OVERLAP « J'ai fini » over the touchable « Plus de choix » (49 x 20 dp)
+#132 LAYOUT CONTRAST « Plus » 3.03:1 (needs 4.5:1, 11 sp)
+#132 > touche 205 237
+#132 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=132 target="padlive_pad_1 « Clap, coup, prêt, pad A2, à taper mainte »" found=oui covered_by=- bounds=- why=hors-de-portee at=205,237 more="main d'une main, la droite, écran 588x1278"
+#133 ROUTE padlive | MODE simple | EMPREINTE 5f19006a8c | project=p-6646e6fe no tuto
+#133 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#133 > attends 8
+#134 ROUTE padlive | MODE simple | EMPREINTE 09dcae15de | project=p-6646e6fe no tuto
+#134 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#134 > touche 516 675
+#134 DOIGT padlive_challenge_close
+#135 ROUTE padlive | MODE simple | EMPREINTE dc6fbe65bd | project=p-6646e6fe no tuto
+#135 SON Son : rien ne joue.
+#135 > retour
+#135 RETOUR
+#136 ROUTE launch | MODE simple | EMPREINTE ea2406ed2f | project=p-6646e6fe no tuto
+#136 SON Son : rien ne joue.
+#136 > touche 485 1164
+#136 DOIGT scroll_hint « ↓ 4 autres »
+#137 ROUTE launch | MODE simple | EMPREINTE c5fde9881d | project=p-6646e6fe no tuto
+#137 SON Son : rien ne joue.
+#137 > touche 294 1120
+#137 DOIGT launch_challenges « Défis : écoute un rythme, refais-le sur  »
+#138 ROUTE padlive | MODE simple | EMPREINTE 8032c16a73 | project=p-6646e6fe no tuto
+#138 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#138 LAYOUT OVERLAP « ? » over the touchable « Défi 3 · Le galop · étoiles : 0 sur 3 » (7 x 15 dp)
+#138 LAYOUT OVERLAP « ♩ 120 » over the touchable « Kick, Pas 2 Poser ou retirer vide » (26 x 12 dp)
+#138 > fin
+#138 BENCH-VERDICT ok where=seat.fin
+#138 FIN : fin

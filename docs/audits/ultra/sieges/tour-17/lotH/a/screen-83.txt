@@ -1,0 +1,86 @@
+Écran 83 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 717,42
+bouton « Einfach » @ 1479,42
+icône ↶ @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Post-Chorus im Loop Takt 2/4 » ▾ @ 258,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mein Song » @ 60,193
+onglet (quatre carrés) « Rhythmus » @ 60,280
+onglet (touches de piano) « Tastatur » @ 60,367
+onglet (curseurs) « Mix » [sélectionné] @ 60,454
+onglet (trois points reliés) « Teilen » @ 60,541
+bouton « ■ Stoppen » [sélectionné] @ 468,192
+bouton « ↺ Alles zurück » @ 700,192
+texte « Mix » @ 168,193
+texte «  · Reggaeton » @ 261,193
+bouton « ? » @ 345,192
+bouton « ? » @ 567,192
+texte « Du bist dran: lauter, was man hören soll, leiser, was stört. Tippe ▶, um eine Spur allein zu hören. » @ 1023,267
+bouton « Drums ▾ » [coupé, état « offen »] @ 1000,345
+curseur [état « Normal », à 80 %, poignée @ 204,439] @ 204,522
+texte « Studio-Kick » @ 330,409
+curseur [état « −1 », à 77 %, poignée @ 330,475] @ 330,525
+texte « −1 » @ 330,631
+bouton ▶ @ 330,677
+texte « Snare 2 » @ 462,409
+curseur [état « Normal », à 80 %, poignée @ 462,471] @ 462,525
+texte « Normal » @ 462,631
+bouton ▶ @ 462,677
+texte « Clap » @ 594,409
+curseur [état « Normal », à 80 %, poignée @ 594,471] @ 594,525
+texte « Normal » @ 594,631
+bouton ▶ @ 594,677
+texte « Hi-Hat 6 » @ 726,409
+curseur [état « Normal », à 80 %, poignée @ 726,471] @ 726,525
+texte « Normal » @ 726,631
+bouton ▶ @ 726,677
+texte « Offene Hi-Hat » @ 858,410
+curseur [état « Normal », à 80 %, poignée @ 858,472] @ 858,526
+texte « Normal » @ 858,632
+bouton ▶ @ 858,678
+texte « Becken » @ 990,409
+curseur [état « +3 », à 95 %, poignée @ 990,443] @ 990,525
+texte « +3 » @ 990,631
+bouton ▶ @ 990,677
+texte « Tiefes Tom » @ 1122,409
+curseur [état « Normal », à 80 %, poignée @ 1122,471] @ 1122,525
+texte « Normal » @ 1122,631
+bouton ▶ @ 1122,677
+texte « Mittleres Tom » @ 1254,410
+curseur [état « Normal », à 80 %, poignée @ 1254,472] @ 1254,526
+texte « Normal » @ 1254,632
+bouton ▶ @ 1254,678
+texte « Hohes Tom » @ 1386,409
+curseur [état « Normal », à 80 %, poignée @ 1386,471] @ 1386,525
+texte « Normal » @ 1386,631
+bouton ▶ @ 1386,677
+texte « Impact » @ 1518,409
+curseur [état « −1 », à 75 %, poignée @ 1518,479] @ 1518,525
+texte « −1 » @ 1518,631
+bouton ▶ @ 1518,677
+texte « Shaker » @ 1650,409
+curseur [état « Normal », à 80 %, poignée @ 1650,471] @ 1650,525
+texte « Normal » @ 1650,631
+bouton ▶ @ 1650,677
+texte « Conga » @ 1782,409
+curseur [état « Normal », à 80 %, poignée @ 1782,471] @ 1782,525
+texte « Normal » @ 1782,631
+bouton ▶ @ 1782,677
+texte « Caisse claire (snare) + » [coupé] @ 1852,410
+texte « Normal » @ 204,679
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,739
+bouton ▶ @ 233,729
+bouton › « Zuklappen » [état « offen »] @ 204,822
+bouton › @ 1878,585
+texte « Gerade kein Tipp: vertrau deinen Ohren. » @ 352,909
+bouton (boussole) « Guide  · Die Kick (das „Bumm“) 28 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

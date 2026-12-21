@@ -1,0 +1,20 @@
+Écran 57 (1920x1200)
+icône ← @ 474,48
+texte « Neuer Song » @ 996,48
+image ♪ @ 0,0
+bouton « Techno » @ 524,150
+bouton « House » @ 656,150
+bouton « Trap » @ 773,150
+bouton « Pop » @ 877,150
+bouton « Lo-Fi Hip-Hop » @ 1029,150
+bouton « Dubstep » @ 1205,150
+bouton (éclair) « Mach mir einen Track Wähle einen Stil: Die App macht den Track, der Guide hilft dir beim Fertigstellen. » → @ 960,297
+texte « Name des Songs: Mein Projekt 1  ✎ » @ 960,420
+bouton (chapeau de diplômé) « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » → @ 960,543
+bouton (crayon) « Ich fange bei null an Noch keine Noten: Ein Schlagzeug und ein Synthesizer warten auf deine Noten. » → @ 960,702
+texte « Stil des leeren Songs: Ohne Stil ▾ » @ 634,825
+bouton « Andere Wege zu starten Alle Stile · Start-Beat · Demos · Remix · Song importieren » ⌃ @ 960,913
+titre « MIT EINEM STIL STARTEN » @ 588,984
+texte « Ein Tippen, ein ganzer Song von 2 bis 6 Minuten je nach Stil, bereit zum Anhören. » @ 839,1026
+bouton (éclair) « Techno 10 Stile » ⌄ [état « geschlossen »] @ 960,1098
+bouton (disque) « House 9 Stile » ⌄ [coupé, état « geschlossen »] @ 960,1170

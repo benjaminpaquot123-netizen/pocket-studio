@@ -1,0 +1,68 @@
+Écran 123 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « C im Loop Takt 1/1 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » [sélectionné] @ 60,541
+bouton (maison) « Start Weiter, neuer Song, Remix… » › @ 375,210
+bouton (dossier ouvert) « Meine Projekte Song öffnen, erstellen, duplizieren, teilen » › @ 375,321
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 375,438
+bouton (? dans un rond) « Hilfe Kurztour, der Guide, das Glossar » › @ 375,549
+bouton (drapeau) « Mein erster Song, mit dem Guide Seine ersten Karten, vom Stil bis zum Teilen » › @ 375,675
+bouton (livre ouvert) « Musikbegriffe zum Anhören Jedes Wort mit einem Klangbeispiel » › @ 375,807
+bouton (roue dentée) « Einstellungen Sprache, Design, Größe, Sound, einfacher Modus » › @ 375,921
+titre « ANZEIGE » @ 740,204
+texte « Modus dieses Songs » @ 775,249
+bouton « Einfach: 5 Tabs » @ 776,312
+bouton « Pro: alle Werkzeuge » [sélectionné] @ 1016,312
+texte « Eine andere Arbeitsweise ändert nichts an deinen Songs. » @ 931,373
+texte « Sprache » @ 713,414
+bouton « 🇩🇪   Deutsch » ⌄ @ 771,477
+texte « Design » @ 706,540
+bouton « Studio (grau und orange) » [sélectionné] @ 824,603
+bouton « Nacht (dunkler) » @ 776,687
+bouton « Farben für Farbenblinde » @ 819,771
+texte « Größe der Oberfläche » @ 780,834
+bouton « 85 % » @ 723,897
+bouton « 100 % » [sélectionné] @ 839,897
+bouton « 115 % » @ 958,897
+bouton « 130 % » @ 1077,897
+texte « Notennamen » @ 735,960
+bouton « Do Re Mi » @ 741,1023
+bouton « C D E » [sélectionné] @ 871,1023
+titre « SOUND » @ 1368,204
+texte « Herzschlag beim Start » @ 1434,252
+bouton [allumé] @ 1839,279
+texte « Zwei Herzschläge als Vibration beim Öffnen der App. Nichts, wenn das Handy stumm ist. » @ 1554,297
+texte « Metronom-Lautstärke: 50 % » @ 1448,351
+curseur [état « 50 % », à 50 %, poignée @ 1593,414] @ 1593,414
+texte « Einzähler vor der Aufnahme » @ 1445,477
+bouton « Keiner » @ 1365,540
+bouton « 1 Takt » [sélectionné] @ 1486,540
+bouton « 2 Takte » @ 1611,540
+bouton « Metronom bei Takes » [sélectionné] @ 1436,624
+texte « Sound-Modus » @ 1378,687
+bouton « Schnell » [sélectionné] @ 1371,750
+bouton « Sicher » @ 1500,750
+bouton « Sehr sicher » @ 1650,750
+texte « „Schnell“ reagiert ohne Verzögerung auf deinen Finger. Wenn der Sound knackt, wechsle zu „Sicher“: ein winziges bisschen mehr Verzögerung, aber kein Knacken mehr. » @ 1593,838
+titre « HILFE » @ 1360,963
+bouton « Kurztour nochmal ansehen » @ 1593,1029
+bouton « ↓ 8 weitere » @ 522,1014
+bouton (boussole) « Guide  · Reih deine Teile aneinander 32 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

@@ -1,0 +1,13 @@
+Écran 108 (588x1278)
+icône (maison) «  ホーム » @ 88,54
+texte « マイプロジェクト » @ 364,54
+bouton (étincelles) «   曲を作って » @ 294,147
+bouton + «   新しい曲：スタイル、デモ、空 » @ 294,243
+bouton (boîte, flèche vers le haut) « 曲を読み込む（.zip） » › @ 294,339
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,438
+bouton « ? » @ 548,438
+bouton « ハウス オープン たった今 · 122 BPM · 96 小節 · 3:09 » @ 294,578
+icône ⋮ @ 534,578
+icône (trois points reliés) « 曲をシェア » @ 133,610
+bouton « はじめてのビート たった今 · 120 BPM · 5 小節 · 0:10 » @ 294,724
+icône ⋮ @ 534,724

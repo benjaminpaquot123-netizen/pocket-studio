@@ -1,0 +1,83 @@
+Écran 20 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A im Loop Takt 1/1 » [désactivé] @ 239,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+bouton « ? » @ 301,195
+icône (étincelles) «  Pad-Effekte » @ 903,196
+texte « Lautstärken » @ 218,196
+texte « Schieb einen Fader für die Lautstärke; tippe auf einen Spurnamen für Effekte und Kurven. » @ 561,236
+texte « Drums » @ 204,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,391
+bouton (casque) [état « aus »] @ 231,391
+curseur [état « -5,6 dB », à 58 %, poignée @ 204,540] @ 204,562
+texte « -5,6 » @ 204,713
+texte « Acid 303 » @ 324,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,391
+bouton (casque) [état « aus »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+icône (étincelles) « 2 » @ 306,751
+image (courbe) @ 339,751
+texte « 1 » @ 357,751
+texte « Synth » @ 444,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,391
+bouton (casque) [état « aus »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+texte « Remix » @ 564,308
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,391
+bouton (casque) [état « aus »] @ 591,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,482] @ 564,562
+texte « +0,0 » @ 564,713
+bouton › « Ihre Klänge zeigen » @ 204,785
+image (courbe) @ 180,906
+texte « Kurven und Effekte » @ 324,892
+texte « 1 Einstellung bewegt sich von selbst. » @ 380,923
+bouton « Kurven ansehen » @ 365,985
+bouton « Was spielt » @ 783,985
+bouton + «  Eine Einstellung automatisieren » [coupé] @ 1272,165
+bouton (vagues) «  Was spielt » [coupé] @ 1609,165
+texte « Neue Kurve: zeichne sie unten. » @ 1224,225
+texte « Leeren » @ 1728,285
+texte « Acid 303 » @ 1141,268
+icône (poubelle) @ 1830,285
+texte « 303 Cutoff » @ 1119,305
+texte « Öffnet und schließt den Filter der 303: das „Wiu“ von Acid. » @ 1573,363
+bouton (curseurs) «  Regler zeigen » @ 1187,441
+bouton « Loop » @ 1115,522
+bouton « Pro Teil » [sélectionné] @ 1238,522
+bouton « Song » @ 1361,522
+texte « Steps von Teil A (jeder Teil hat seine eigenen). » @ 1275,580
+texte « Glätten » @ 1431,639
+icône (loupe −) [désactivé] @ 1532,639
+icône (loupe +) @ 1632,639
+bouton (pinceau) « Zeichnen » [sélectionné] @ 1150,639
+bouton (courbe) « Linie » @ 1305,639
+texte « ×1 » @ 1582,639
+texte « Zeichne mit dem Finger; zweimal schnell tippen löscht einen Punkt. „Glätten“ macht eine zittrige Linie weich, „Rückgängig“ nimmt sie zurück. » @ 1465,738
+texte « 100 % » @ 1113,813
+texte « 50 % » @ 1118,903
+texte « 0 % » @ 1124,993
+texte « Schlag » @ 1104,1043
+texte « 1 » @ 1156,1041
+texte « 2 » @ 1337,1041
+texte « 3 » @ 1517,1041
+texte « 4 » @ 1696,1041
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 21 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

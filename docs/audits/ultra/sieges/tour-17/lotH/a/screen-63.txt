@@ -1,0 +1,43 @@
+Écran 63 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 717,42
+bouton « Einfach » @ 1479,42
+icône ↶ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône « Strophe Takt 5/84 » ▾ @ 223,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mein Song » @ 60,193
+onglet (quatre carrés) « Rhythmus » @ 60,280
+onglet (touches de piano) « Tastatur » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Teilen » [sélectionné] @ 60,541
+texte « Bereit zum Teilen? » @ 717,183
+bouton « ↓ Weiter unten » @ 1374,183
+champ « Name » contenu « Reggaeton » @ 1020,271
+icône ✕ @ 1434,278
+texte « 3:30 » @ 606,361
+bouton ■ «  Stoppen » @ 1374,374
+texte « 22 Durchgänge · 9 verschiedene Teile » @ 844,366
+texte « Lautstärke: −9,0, die übliche Lautstärke deines Stils » @ 918,394
+interrupteur « Song auch umbenennen » [non coché] @ 1020,464
+bouton « Streaming » @ 780,554
+bouton « Club » @ 914,554
+bouton « Auto (Stil) » [sélectionné] @ 1048,554
+bouton « Aus » @ 1179,554
+texte « Ziel-Lautheit » @ 632,554
+bouton « ? » @ 1254,554
+texte (rond coché) « Alles bereit: kein Solo vergessen, keine Spur stumm. » @ 1020,624
+bouton (clap de cinéma) «   Video für Social Media · 30 s » @ 1020,694
+bouton « M4A · zum Teilen » [sélectionné] @ 683,802
+bouton « WAV · max. Qualität » @ 934,802
+bouton (trois points reliés) «   Teilen » @ 1020,898
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 998,1000
+bouton « ? » @ 1448,1000
+bouton (boussole) « Guide  · Die Kick (das „Bumm“) 28 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

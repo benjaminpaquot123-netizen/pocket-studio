@@ -1,0 +1,78 @@
+Écran 47 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « B im Loop Takt 1/1 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Timeline » @ 211,186
+onglet « Teile » [sélectionné] @ 326,186
+bouton « Song-Akkorde A C Tippe, um die Akkorde des ganzen Songs zu ändern. » [coupé] @ 574,243
+icône ▶ @ 198,325
+texte « A · Teil 1 1 Takt » @ 472,325
+icône − [désactivé] @ 747,325
+icône + @ 879,325
+icône ⋮ @ 951,325
+texte « × 1 » @ 813,325
+texte « Hinzufügen: » @ 222,394
+bouton « + A » @ 216,457
+bouton « + B » @ 332,457
+bouton « + Neuer Teil (Kopie von B) » @ 564,457
+bouton « + Neuer leerer Teil » @ 292,538
+texte « − / + : Wiederholungen. Grau: feste Dauer (empfohlen oder Live) oder nur 1-mal. » @ 526,599
+bouton (barres de son) «   Was im Song spielt » @ 574,661
+titre « SONG-EINSTELLUNGEN » @ 574,727
+bouton « stoppen » [sélectionné] @ 334,793
+bouton « neu anfangen » @ 505,793
+texte « Am Ende: » @ 209,793
+texte « Beim Abspielen: » @ 241,877
+bouton « dem Song folgen » [sélectionné] @ 443,877
+bouton « bei meinem Teil bleiben » @ 709,877
+texte « Die Bildschirme zeigen den Teil, der gerade spielt. » @ 392,938
+texte « Schläge pro Takt: » @ 249,986
+bouton « ? » @ 358,985
+bouton « 2/4 » [coupé] @ 204,1049
+bouton « 3/4 » [coupé] @ 298,1049
+bouton « 4/4 » [coupé, sélectionné] @ 393,1049
+bouton « 5/4 » [coupé] @ 487,1049
+bouton « 6/4 » [coupé] @ 581,1049
+bouton « 7/4 » [coupé] @ 675,1049
+titre « BAUSTEINE » @ 1156,279
+bouton « ? » @ 1238,279
+texte « Ein Baustein = die Drums, Acid und Noten eines Teils. Die Teile des Songs bestehen daraus. Tippe auf einen, um ihn zu bearbeiten, halte und zieh, um ihn zu verschieben. » @ 1465,340
+bouton « 8 » [sélectionné] @ 1171,415
+bouton « 16 » @ 1252,415
+bouton « 24 » @ 1335,415
+texte « Zeigen: » @ 1089,415
+bouton « A 1 Takt » @ 1152,526
+bouton « B 1 Takt » @ 1361,526
+bouton « C leer » @ 1570,526
+bouton « D leer » @ 1779,526
+bouton « E leer » @ 1152,664
+bouton « F leer » @ 1361,664
+bouton « G leer » @ 1570,664
+bouton « H leer » @ 1779,664
+texte « Teil B: Kopie von Teil A. Ändere ihn für eine Variante, oder „Leeren“. » @ 1385,754
+bouton (crayon) « Benennen » @ 1152,820
+bouton + « Neu » @ 1361,820
+bouton (deux feuilles) « Duplizieren » @ 1570,820
+bouton (poubelle et traits) « Leeren » @ 1779,820
+bouton (boussole) « Guide  · Reih deine Teile aneinander 32 % » ⌃ [état « eingeklappt »] @ 960,1104
+image (boussole) @ 639,900
+texte « Die Einstellung ist hier. Der Guide wartet unten in seiner Leiste auf dich. » @ 981,900
+bouton « Verstanden » @ 1207,984
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

@@ -1,0 +1,57 @@
+Écran 36 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A ループ中 小節 1/4 » [désactivé] @ 238,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 52,186
+onglet « リミックス 分離 » @ 173,186
+bouton « シンセ » ⋮ @ 335,186
+icône ♪ « 音 » @ 460,186
+bouton « エフェクト » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+dessin [coupé] @ 294,272
+texte « フィルター・エンベロープ » [coupé] @ 167,272
+curseur [état « 40% », à 40 %, poignée @ 244,322] @ 294,322
+dessin @ 294,385
+texte « アタック » @ 84,385
+texte « 2 ms » @ 520,385
+curseur [état « 2 ms », à 5 %, poignée @ 72,449] @ 294,449
+dessin @ 294,512
+texte « リリース » @ 83,512
+texte « 400 ms » @ 506,512
+curseur [état « 400 ms », à 70 %, poignée @ 394,576] @ 294,576
+dessin @ 294,639
+texte « 厚み（デチューン） » @ 136,639
+texte « 30% » @ 521,639
+curseur [état « 30% », à 30 %, poignée @ 195,703] @ 294,703
+dessin @ 294,766
+texte « サブベース » @ 94,766
+texte « 20% » @ 521,766
+curseur [état « 20% », à 20 %, poignée @ 146,830] @ 294,830
+dessin @ 294,899
+bouton « ? » @ 315,899
+texte « ユニゾン（スーパーソウ） » @ 168,899
+texte « 1 ボイス » @ 504,899
+bouton (touches de piano) « 鍵盤 » @ 506,977
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 129,1062
+icône ↷ « やり直す » [désactivé] @ 196,1062
+bouton ■ « 曲 » @ 272,1062
+texte « 120 テンポ » @ 362,1062
+icône (trois points reliés) « シェア » @ 443,1062
+icône (boussole) « ガイド 30 % » [état « 折りたたみ »] @ 529,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

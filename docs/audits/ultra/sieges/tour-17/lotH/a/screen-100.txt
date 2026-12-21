@@ -1,0 +1,25 @@
+Écran 100 (1920x1200)
+icône ← @ 462,42
+texte « Musikbegriffe » @ 610,29
+texte « Tippe auf ▶, um jedes Wort zu hören. » @ 669,63
+champ (loupe) « Wort suchen (Reverb, Drop…) » contenu «  » @ 960,129
+titre « DIE DRUMS » @ 513,213
+texte « Kick » @ 488,279
+bouton ▶ @ 1419,300
+texte « Die Bassdrum: das tiefe „Bumm“, das die Schläge markiert. Bei House und Techno schlägt sie auf jedem Schlag. » @ 912,333
+texte « Snare » @ 496,441
+bouton ▶ @ 1419,462
+texte « Das trockene „Tschak“ auf den Schlägen 2 und 4. Mit der Kick ist es das Gerüst des Rhythmus. » @ 912,495
+texte « Hi-Hat » @ 499,603
+bouton ▶ @ 1419,624
+texte « Das kleine hohe „Tss“, das zwischen den Schlägen den Takt hält. Geschlossen ist es kurz, offen klingt es länger. » @ 912,657
+texte « Clap » @ 488,765
+bouton ▶ @ 1419,786
+texte « Ein Händeklatschen, oft auf den Schlägen 2 und 4, statt der Snare oder mit ihr zusammen. » @ 907,804
+texte « 808 » @ 485,903
+bouton ▶ @ 1419,924
+texte « Ein sehr tiefer Bass, der wie eine lange Kick klingt, aus der Drum-Machine TR-808. Das Herz von Trap und Rap. » @ 912,957
+titre « DIE INSTRUMENTE » @ 550,1047
+texte « Bass » @ 490,1113
+bouton ▶ @ 1419,1134
+texte « Das tiefste Instrument nach der Kick: Es spielt die Grundtöne der Akkorde und bringt den Körper in Bewegung. » @ 912,1167

@@ -1,0 +1,42 @@
+Écran 100 (588x1278)
+icône (dossier ouvert) « Valse de Paul » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 60  Tempo » @ 75,114
+icône « A mesure 1/11 » ▾ @ 239,114
+bouton « ? » @ 543,114
+bouton « Batterie ▸ » [coupé, état « fermé »] @ 75,154
+curseur [état « Normal », à 80 %, poignée @ 84,229] @ 84,312
+texte « Acid 303 » [coupé] @ 216,146
+curseur [état « Normal », à 80 %, poignée @ 216,229] @ 216,312
+texte « Piano à queue » [coupé] @ 339,151
+curseur [état « Normal », à 80 %, poignée @ 339,229] @ 339,312
+texte « Sortie » [coupé] @ 474,146
+curseur [état « −6 », à 60 %, poignée @ 474,284] @ 474,312
+bouton › @ 546,381
+bouton (boussole) « Guide  · Le volume de chaque piste 44 % » ⌄ [état « ouvert »] @ 294,492
+texte « CHAPITRE 6 · LES VOLUMES » @ 294,570
+texte « Le volume de chaque piste » @ 255,615
+texte « Le kick et la basse d'abord, le reste autour. » @ 255,663
+texte « Le Guide écoute chaque piste… » @ 222,703
+texte « • » @ 52,744
+texte « Tous les faders sont à 0 dB : la balance n'est pas encore faite. » @ 304,759
+texte « → » @ 61,825
+texte « À toi : touche « Placer chaque piste pour moi ». » @ 313,840
+bouton « Placer chaque piste pour moi » @ 294,927
+bouton « ↓ La suite » @ 294,996
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 60 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

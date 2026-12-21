@@ -1,0 +1,39 @@
+Écran 130 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  テンポ » @ 79,114
+icône « A 小節 1/5 » ▾ @ 231,114
+bouton « ? » @ 543,114
+texte « シェアの準備はいい？ » @ 194,187
+bouton « ↓ 下に続きがあります » @ 156,236
+texte « ミュージック › BenStudio に保存：
+⁨はじめてのビート-曲-20261221-221956.m4a⁩ » @ 294,303
+champ « 名前 » contenu « はじめてのビート » @ 294,401
+icône ✕ @ 522,408
+texte « 0:10 » @ 66,488
+texte « 2 パート » @ 158,492
+bouton ▶ «  試聴 » @ 484,529
+texte « 音量：−13.5、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » @ 214,549
+texte « 曲名も変更 » [coupé] @ 294,634
+bouton « M4A · シェア向け » [sélectionné] @ 140,714
+bouton « WAV · 最高品質 » @ 363,714
+bouton (trois points reliés) «   シェア » @ 294,810
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,912
+bouton « ? » @ 536,912
+bouton (boussole) « ガイド  · パートをつなげよう 31 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ▶ « 曲 » @ 288,1062
+texte « 120 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

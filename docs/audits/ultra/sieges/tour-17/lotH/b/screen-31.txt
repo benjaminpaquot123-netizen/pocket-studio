@@ -1,0 +1,6 @@
+Écran 31 (588x1278)
+texte « Renommer » @ 178,507
+champ « Nom du morceau 13/40 » contenu « Valse de Paul » @ 294,620
+icône ✕ @ 468,611
+texte « Annuler » @ 346,758
+texte « OK » @ 460,758

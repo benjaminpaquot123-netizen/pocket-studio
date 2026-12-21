@@ -1,0 +1,29 @@
+Écran 85 (588x1278)
+dessin @ 294,68
+texte « シェアの準備はいい？ » @ 194,129
+icône ✕ @ 522,151
+bouton « ↓ 下に続きがあります » @ 156,178
+texte « ミュージック › BenStudio に保存：
+⁨はじめてのビート-曲-20261221-221757.m4a⁩ » @ 294,245
+champ « 名前 » contenu « はじめてのビート » @ 294,343
+icône ✕ @ 522,350
+texte « 0:10 » @ 66,430
+texte « 2 パート » @ 158,434
+texte « 音量：−12.9、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » @ 214,491
+bouton ▶ «  試聴 » @ 484,518
+texte « 隠す » @ 326,555
+bouton « ? » @ 376,555
+texte « 再生中に測定：−12.9 LUFS · ピーク −9.3 dBTP » @ 214,602
+interrupteur « 曲名も変更 » [non coché] @ 294,680
+bouton « ストリーミング » @ 284,770
+bouton « クラブ » @ 448,770
+texte « 目標ラウドネス » @ 103,770
+bouton « オート（スタイル） » @ 150,851
+bouton « オフ » [sélectionné] @ 325,851
+bouton « ? » @ 401,851
+texte (rond coché) « 準備OK：ソロの消し忘れも、ミュートしたトラックもありません。 » @ 294,935
+bouton « M4A · シェア向け » [sélectionné] @ 140,1038
+bouton « WAV · 最高品質 » @ 363,1038
+bouton (trois points reliés) «   シェア » @ 294,1134
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,1236
+bouton « ? » @ 536,1236

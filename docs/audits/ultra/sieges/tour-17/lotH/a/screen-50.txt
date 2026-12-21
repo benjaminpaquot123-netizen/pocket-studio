@@ -1,0 +1,52 @@
+Écran 50 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 699,42
+texte « Pro » @ 1425,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ■ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « B Takt 2/2 » ▾ @ 218,114
+bouton (flèches en boucle) « Loop » [état « aus »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Sounds » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Timeline » [sélectionné] @ 199,183
+onglet « Teile » @ 314,183
+bouton » « Folgen » [sélectionné] @ 441,183
+bouton (flèches en boucle) « Loop » @ 575,183
+icône ⇕ @ 677,183
+icône (loupe +) @ 1596,183
+icône (loupe −) @ 1668,183
+icône (flèches vers les coins) [sélectionné] @ 1740,183
+icône (? dans un rond) @ 1812,183
+icône (quatre coins) @ 1884,183
+texte « Teile » @ 162,245
+texte « Takte » @ 165,285
+dessin @ 1161,262
+texte « Drums » @ 180,370
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,427
+bouton (casque) [état « aus »] @ 245,427
+texte « Acid 303 » @ 192,561
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,618
+bouton (casque) [état « aus »] @ 245,618
+texte « Synth » @ 176,752
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,809
+bouton (casque) [état « aus »] @ 245,809
+texte « Audio 1 » @ 184,943
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 176,1000
+bouton (casque) [état « aus »] @ 245,1000
+dessin « Timeline: 2 Teile, 4 Spuren » @ 1161,684
+bouton (boussole) « Guide  · Reih deine Teile aneinander 32 % » ⌃ [état « eingeklappt »] @ 960,1104
+image (boussole) @ 639,900
+texte « Die Einstellung ist hier. Der Guide wartet unten in seiner Leiste auf dich. » @ 981,900
+bouton « Verstanden » @ 1207,984
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

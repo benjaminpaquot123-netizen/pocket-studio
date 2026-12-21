@@ -1,0 +1,43 @@
+Écran 21 (588x1278)
+icône (dossier ouvert) ✓ « Démo · Acid house Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 126  Tempo » @ 83,114
+icône « A mesure 1/7 » ▾ @ 248,114
+bouton « ? » @ 543,114
+bouton ← « Plus  · Réglages » @ 294,180
+bouton « Couleurs pour daltoniens » [coupé] @ 196,237
+texte « Taille de l'interface » @ 136,297
+bouton « 85 % » @ 93,360
+bouton « 100 % » [sélectionné] @ 209,360
+bouton « 115 % » @ 328,360
+bouton « 130 % » @ 447,360
+texte « Noms des notes » @ 122,423
+bouton « Do Ré Mi » [sélectionné] @ 111,486
+bouton « C D E » @ 241,486
+titre « TOUCHER » @ 115,606
+texte « Vibrations » @ 99,654
+bouton [allumé] @ 507,681
+texte « Une petite vibration sur les pads et les appuis longs. » @ 255,699
+texte « Battre la mesure en Live » @ 179,756
+bouton @ 507,783
+texte « Une petite vibration à chaque temps pendant que la page Live joue. » @ 255,801
+texte « Écran toujours allumé pendant la lecture » @ 255,876
+bouton [allumé] @ 507,903
+texte « L'écran ne s'éteint pas tant que la musique joue. » [coupé] @ 255,933
+bouton (boussole) « Guide  · Ajoute une mélodie 31 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » [désactivé] @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 126 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

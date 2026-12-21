@@ -1,0 +1,79 @@
+Écran 80 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 609,42
+bouton « Einfach » @ 1263,42
+bouton « G · Post-Chorus » ▾ @ 1425,42
+icône ↶ @ 1569,42
+icône ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Post-Chorus im Loop Takt 4/4 » ▾ @ 258,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mein Song » @ 60,193
+onglet (quatre carrés) « Rhythmus » @ 60,280
+onglet (touches de piano) « Tastatur » [sélectionné] @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Teilen » @ 60,541
+bouton « Stabs Stab 1 · Sélection Reggaeton et afro » @ 252,183
+bouton « Lead Arpeggio » @ 448,183
+bouton « Gegenstimme Kurzer Sound » @ 617,183
+bouton « Doublure Sample » @ 786,183
+bouton « Texture Whoosh » @ 926,183
+bouton « Riser Synth » @ 1049,183
+bouton « Meine Melodie Arpeggio » ⋮ @ 1229,183
+icône ♪ « Sound » @ 1421,183
+bouton + «  Spur » @ 1571,183
+image (flèches en boucle) @ 150,243
+texte « Teil: G · Post-Chorus » @ 277,243
+texte « Er läuft im Loop, während du ihn bearbeitest. ⟳ Loop oben bringt den Song zurück. » @ 516,271
+bouton « Tastatur » @ 199,339
+bouton « Noten » [sélectionné] @ 330,339
+icône (poubelle et traits) «  Leeren » @ 1838,339
+texte « Sound der Spur einstellen ↓ » @ 295,426
+bouton ● «  Meine Melodie aufnehmen » @ 534,519
+icône (chronomètre) «  1 » @ 992,519
+bouton (horloge et flèche) «  Behalten, was ich gerade gespielt habe » [désactivé] @ 1450,519
+bouton « ? » @ 1886,519
+texte « − » @ 811,636
+texte « + » @ 951,636
+bouton « ✏ Zeichnen » [sélectionné] @ 242,636
+bouton « ⬚ Auswählen » @ 431,636
+bouton « Alle zeigen » @ 614,636
+texte «   Zoom » @ 736,636
+texte « 57 % » @ 881,636
+texte « − » @ 255,717
+texte « + » @ 419,717
+bouton « 1/16 » @ 579,717
+bouton « 1/8 » [sélectionné] @ 673,717
+bouton « 1/4 » @ 762,717
+bouton « 1/2 » @ 852,717
+bouton « 1/8 » @ 1019,717
+bouton « 1/16 » [sélectionné] @ 1112,717
+bouton « 1/16 t » @ 1216,717
+bouton « 1/32 » @ 1322,717
+texte « Loop » @ 179,717
+texte « 4 Takte » @ 337,717
+texte «   Note » @ 499,717
+texte «   Raster » @ 935,717
+texte « Im Takt 50 % » @ 552,798
+texte « 100 % » @ 691,798
+texte « Löschen » @ 853,798
+bouton « Akkorde » @ 223,798
+bouton « Ghost-Bass » @ 378,798
+bouton « ? » @ 766,798
+texte « Takt » @ 198,855
+bouton « 1 » @ 445,867
+bouton « 2 » @ 856,867
+bouton « 3 » @ 1267,867
+bouton « 4 » @ 1678,867
+texte « G » @ 198,930
+texte « F♯ » @ 198,990
+texte « F » @ 198,1050
+texte « E » @ 198,1110
+dessin « Notenraster: 5 Noten » [coupé] @ 1062,1020
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

@@ -1,0 +1,82 @@
+Écran 76 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Gespeichert » @ 609,42
+bouton « Einfach » @ 1263,42
+bouton « G · Post-Chorus » ▾ @ 1425,42
+icône ↶ [désactivé] @ 1569,42
+bouton ● @ 1641,42
+bouton ■ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Post-Chorus im Loop Takt 1/4 » ▾ @ 258,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mein Song » @ 60,193
+onglet (quatre carrés) « Rhythmus » @ 60,280
+onglet (touches de piano) « Tastatur » [sélectionné] @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Teilen » @ 60,541
+bouton « Stabs Stab 1 · Sélection Reggaeton et afro » @ 252,183
+bouton « Lead Arpeggio » @ 448,183
+bouton « Gegenstimme Kurzer Sound » @ 617,183
+bouton « Doublure Sample » @ 786,183
+bouton « Texture Whoosh » @ 926,183
+bouton « Riser Synth » @ 1049,183
+bouton « Meine Melodie Arpeggio » ⋮ @ 1229,183
+icône ♪ « Sound » @ 1421,183
+bouton + «  Spur » @ 1571,183
+image (flèches en boucle) @ 150,243
+texte « Teil: G · Post-Chorus » @ 277,243
+texte « Er läuft im Loop, während du ihn bearbeitest. ⟳ Loop oben bringt den Song zurück. » @ 516,271
+icône − @ 1709,339
+icône + @ 1872,339
+texte « Oktave 4 » @ 1790,339
+bouton « Tastatur » [sélectionné] @ 199,339
+bouton « Noten » @ 330,339
+icône (poubelle et traits) «  Leeren » @ 464,339
+bouton « 3 Oktaven » @ 619,339
+bouton « 1 Oktave » @ 771,339
+bouton « Tonleiter » [sélectionné] @ 918,339
+bouton « Akkorde » @ 1404,339
+bouton « Akkord-Pads » @ 1572,339
+texte « Grundton » @ 175,397
+bouton « C » @ 168,456
+bouton « C♯ » @ 251,456
+bouton « D » @ 335,456
+bouton « E♭ » @ 416,456
+bouton « E » @ 497,456
+bouton « F » @ 578,456
+bouton « F♯ » @ 660,456
+bouton « G » @ 742,456
+bouton « A♭ » @ 823,456
+bouton « A » @ 904,456
+bouton « B » @ 985,456
+bouton « H » [sélectionné] @ 1066,456
+texte « Tonleiter » @ 172,514
+bouton « Dur » @ 175,573
+bouton « Moll » [sélectionné] @ 274,573
+bouton « Dorisch » @ 395,573
+bouton « Moll-Penta » @ 550,573
+bouton « Dur-Penta » @ 718,573
+bouton « Blues » @ 857,573
+bouton « Phrygisch » @ 997,573
+bouton « Harmonisch Moll » @ 1195,573
+texte « Der Sound der Spur (gleich für alle ihre Noten) » @ 349,637
+titre « DER SOUND » @ 240,708
+bouton « H 1 » @ 207,937
+bouton « C♯ 2 » @ 364,937
+bouton « D 3 » @ 521,937
+bouton « E 4 » @ 678,937
+bouton « F♯ 5 » @ 836,937
+bouton « G 6 » @ 994,937
+bouton « A 7 » @ 1152,937
+bouton « H 8 » @ 1310,937
+texte « Aufnahme » @ 1515,899
+texte « Post-Chorus · Takt 1/4 » @ 1544,942
+icône ↶ @ 1684,938
+bouton ■ «  Stoppen » @ 1812,938
+texte « Dein Take: 4 Noten » @ 1541,980
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

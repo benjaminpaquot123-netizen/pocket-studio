@@ -1,0 +1,18 @@
+Écran 40 (588x1278)
+icône (maison) «  Accueil » @ 95,54
+texte « Mes projets » @ 371,54
+bouton (étincelles) «   Fais-moi un morceau » @ 294,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 294,243
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 294,339
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,447
+bouton « ? » @ 548,447
+texte « Copie faite : « Valse de Paul (avant la séance) ». Touche-la pour l'ouvrir. » @ 294,540
+bouton « Valse de Paul (avant la séance) à l'instant · 126 BPM · 7 mes. · 0:13 » @ 294,633
+icône ⋮ @ 534,633
+bouton « Valse de Paul (copie) à l'instant · 126 BPM · 7 mes. · 0:13 » @ 294,747
+icône ⋮ @ 534,747
+bouton « Valse de Paul OUVERT à l'instant · 126 BPM · 7 mes. · 0:13 » @ 294,892
+icône ⋮ @ 534,893
+icône (trois points reliés) « Partager mon morceau » @ 196,924
+bouton « Mon premier rythme il y a 1 min · 120 BPM · Boucle de 1 mes. » @ 294,1038
+icône ⋮ @ 534,1038

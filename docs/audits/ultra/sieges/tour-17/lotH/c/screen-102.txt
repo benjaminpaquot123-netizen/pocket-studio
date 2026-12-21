@@ -1,0 +1,44 @@
+Écran 102 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « A 小節 1/5 » ▾ @ 218,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+onglet « タイムライン » @ 108,186
+onglet « パート » [sélectionné] @ 246,186
+titre « 曲 » @ 96,279
+bouton « ? » @ 129,279
+texte « パートをタップして長さを設定。▶でそこから曲を再生。 » @ 290,327
+texte « 曲のバージョン（1） » @ 160,389
+texte « 5 小節 · 0:10 » @ 294,452
+bouton « 曲のコード A Em  G  G  G B Dm タップで曲全体のコードを変更。 » @ 294,626
+icône ▶ @ 78,794
+texte « A · パート 1 4 小節 » @ 330,794
+icône − [désactivé] @ 306,872
+texte « × 1 » @ 372,848
+icône + @ 438,872
+icône ⋮ @ 510,872
+icône ▶ [coupé] @ 78,937
+texte « B · パート 2 1小節 » [coupé] @ 330,937
+bouton (boussole) « ガイド  · パートをつなげよう 34 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ▶ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+bouton ✓ @ 294,42
+texte « 完了：バージョンを戻しました。もう一方はバージョン一覧に残っています。 » @ 245,42
+texte « キャンセル » @ 492,42
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,28 @@
+welcome
+mode_step
+dialogue:demo_ready
+session/tab_simple_Morceau
+plus
+settings
+launch
+dialogue:projects
+dialogue:project_opening_p-7cebf025
+dialogue:project_name_field
+dialogue:project_delete_projet-1
+dialogue:tempo_sheet
+dialogue:sound_chooser
+tab_simple_Clavier
+tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Partager mon morceau · Valse-d »
+dialogue:share_bilan
+dialogue:my_exports
+tab_simple_Envoyer
+rhythm/tab_simple_Rythme
+dialogue:« Pas »
+simple_mix/tab_simple_Mix
+tab_simple_Mix
+padlive
+dialogue:padlive_take_sheet
+live_grid

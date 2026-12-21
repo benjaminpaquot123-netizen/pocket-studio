@@ -1,0 +1,18 @@
+Écran 51 (588x1278)
+dessin @ 294,36
+texte « 音の元：シンセ » @ 139,108
+texte « 閉じる » @ 513,108
+texte « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » @ 282,173
+icône ← @ 60,238
+texte « ベース » @ 330,238
+bouton (vagues) (dents de scie) « 丸いベース ノコギリ波 · ロングトーン » @ 294,329
+bouton (vagues) (zigzag) « サブベース 三角波 · ロングトーン » @ 294,428
+bouton (vagues) (dents de scie) « リースベース ノコギリ波 · ロングトーン » @ 294,527
+bouton (vagues) (dents de scie) « モダン・リース ノコギリ波 · 5 ボイス · ロングトーン » @ 294,626
+bouton (vagues) (dents de scie) « ワブルベース ノコギリ波 · ロングトーン » @ 294,725
+bouton (vagues) (dents de scie) « しゃべるベース ノコギリ波 · ロングトーン » @ 294,824
+bouton (vagues) (dents de scie) « グロウルベース ノコギリ波 · 3 ボイス · ロングトーン » @ 294,923
+bouton (vagues) (dents de scie) « DnB リース ノコギリ波 · 3 ボイス · ロングトーン » @ 294,1022
+bouton (vagues) (créneaux) « リディム・ベース 矩形波 · ロングトーン » @ 294,1121
+bouton (vagues) (dents de scie) « ニューロ・ベース ノコギリ波 · 3 ボイス · ロングトーン » @ 294,1220
+bouton « ピュアなサブ 三角波 · ロングトーン » (vagues) (zigzag) [coupé] @ 294,1277

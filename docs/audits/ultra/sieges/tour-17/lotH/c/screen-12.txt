@@ -1,0 +1,22 @@
+Écran 12 (588x1278)
+dessin @ 294,36
+texte « 音の元：シンセ » @ 139,108
+texte « 閉じる » @ 513,108
+texte « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » @ 282,173
+icône ← @ 60,238
+texte « リード » @ 330,238
+bouton (éclair) (dents de scie) « リード ノコギリ波 · ロングトーン » @ 294,329
+bouton (éclair) (créneaux) « 矩形波リード 矩形波 · ロングトーン » @ 294,428
+bouton (éclair) (dents de scie) « アシッドリード ノコギリ波 · ロングトーン » @ 294,527
+bouton (éclair) (dents de scie) « スーパーソウ ノコギリ波 · 7 ボイス · ロングトーン » @ 294,626
+bouton (éclair) (dents de scie) « トランスリード ノコギリ波 · 4 ボイス · ロングトーン » @ 294,725
+bouton (éclair) (dents de scie) « フーバー ノコギリ波 · 7 ボイス · ロングトーン » @ 294,824
+bouton (dé) « ランダム » @ 156,916
+bouton ★ « この音を残す » @ 432,916
+texte « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » @ 294,991
+titre « リアル楽器 » @ 90,1048
+texte « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » @ 294,1101
+bouton (touches de piano) « グランドピアノ ダウンロード：11 MB » @ 294,1189
+icône ▶ @ 516,1189
+bouton (touches de piano) « コンサートピアノ ダウンロード：16 MB » [coupé] @ 294,1263
+icône ▶ [coupé] @ 516,1272

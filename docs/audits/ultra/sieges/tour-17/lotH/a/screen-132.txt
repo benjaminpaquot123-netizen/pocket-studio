@@ -1,0 +1,123 @@
+Écran 132 (1920x1200)
+icône ← @ 51,45
+bouton ▶ @ 1578,45
+icône − @ 1656,45
+texte « 124 BPM » @ 1717,45
+icône + @ 1779,45
+texte « REC » @ 1860,45
+texte « Pad Live » @ 791,45
+bouton « ? » @ 1520,45
+bouton @ 156,209
+dessin « Pad-Einstellungen, Pad A1 » @ 40,114
+image (curseurs) @ 40,114
+texte « Loop » @ 255,111
+texte « Kick-Loop » @ 80,304
+bouton @ 443,209
+dessin « Pad-Einstellungen, Pad A2 » @ 327,114
+image (curseurs) @ 327,114
+texte « Schlag » @ 532,111
+texte « Clap » @ 338,304
+bouton @ 730,209
+dessin « Pad-Einstellungen, Pad A3 » @ 614,114
+image (curseurs) @ 614,114
+texte « Loop » @ 829,111
+texte « Acid-303-Loop » @ 682,304
+bouton @ 1017,209
+dessin « Pad-Einstellungen, Pad A4 » @ 901,114
+image (curseurs) @ 901,114
+texte « Loop » @ 1116,111
+texte « Bass-Loop » @ 944,304
+bouton ▶ @ 1186,209
+bouton @ 156,453
+dessin « Pad-Einstellungen, Pad A5 » @ 40,358
+image (curseurs) @ 40,358
+texte « Schlag » @ 245,355
+texte « Hupe » @ 55,548
+bouton @ 443,453
+dessin « Pad-Einstellungen, Pad A6 » @ 327,358
+image (curseurs) @ 327,358
+texte « Schlag » @ 532,355
+texte « Laser » @ 344,548
+bouton @ 730,453
+dessin « Pad-Einstellungen, Pad A7 » @ 614,358
+image (curseurs) @ 614,358
+texte « Schlag » @ 819,355
+texte « Sirene » @ 636,548
+bouton @ 1017,453
+dessin « Pad-Einstellungen, Pad A8 » @ 901,358
+image (curseurs) @ 901,358
+texte « Schlag » @ 1106,355
+texte « Ruf „Go go go!“ » @ 969,548
+bouton ▶ @ 1186,453
+bouton @ 156,697
+dessin « Pad-Einstellungen, Pad A9 » @ 40,602
+image (curseurs) @ 40,602
+texte « Schlag » @ 245,599
+texte « Kick » @ 51,792
+bouton @ 443,697
+dessin « Pad-Einstellungen, Pad A10 » @ 327,602
+image (curseurs) @ 327,602
+texte « Schlag » @ 532,599
+texte « Snare » @ 345,792
+bouton @ 730,697
+dessin « Pad-Einstellungen, Pad A11 » @ 614,602
+image (curseurs) @ 614,602
+texte « Schlag » @ 819,599
+texte « Hi-Hat » @ 636,792
+bouton @ 1017,697
+dessin « Pad-Einstellungen, Pad A12 » @ 901,602
+image (curseurs) @ 901,602
+texte « Schlag » @ 1106,599
+texte « Offene Hi-Hat » @ 960,792
+bouton ▶ @ 1186,697
+bouton @ 156,941
+dessin « Pad-Einstellungen, Pad A13 » @ 40,846
+image (curseurs) @ 40,846
+texte « Schlag » @ 245,843
+texte « Build-up » @ 72,1036
+bouton @ 443,941
+dessin « Pad-Einstellungen, Pad A14 » @ 327,846
+image (curseurs) @ 327,846
+texte « Schlag » @ 532,843
+texte « Impact » @ 350,1036
+bouton @ 730,941
+dessin « Pad-Einstellungen, Pad A15 » @ 614,846
+image (curseurs) @ 614,846
+texte « Schlag » @ 819,843
+texte « Drop » @ 627,1036
+bouton @ 1017,941
+dessin « Pad-Einstellungen, Pad A16 » @ 901,846
+image (curseurs) @ 901,846
+texte « Schlag » @ 1106,843
+texte « „Go!“ » @ 918,1036
+bouton ▶ @ 1186,941
+onglet « A » [sélectionné] @ 1263,132
+onglet « B » @ 1332,132
+onglet « C » @ 1401,132
+onglet « D » @ 1470,132
+bouton (notes sur une pile) @ 1574,132
+bouton ★ «  Challenge » @ 1798,132
+bouton « ? » @ 1661,132
+icône ✕ @ 1848,237
+texte « Challenge 1 · Bumm bumm » @ 1505,237
+bouton « ? » @ 1790,237
+texte « Perfekt! 4 von 4. » @ 1563,300
+bouton ★ « 1 » ★ ★ @ 1293,363
+bouton ☆ « 2 » ☆ ☆ @ 1401,363
+bouton ☆ « 3 » ☆ ☆ @ 1509,363
+bouton ☆ « 4 » ☆ ☆ @ 1617,363
+bouton ☆ « 5 » ☆ ☆ @ 1725,363
+bouton ☆ « 6 » ☆ ☆ @ 1833,363
+dessin « Rhythmus · Schläge: 4 · getroffen: 4 » @ 1587,441
+dessin « Tempo: 120 BPM » @ 1258,441
+image ★ ★ ★ @ 1563,510
+bouton ↻ « Nochmal » @ 1399,585
+bouton → « Nächste Challenge » @ 1726,585
+bouton ■ « Alle stoppen » @ 1272,1081
+bouton « Aufnehmen, was ich spiele » @ 1505,1074
+bouton ⋯ « Mehr » @ 1823,1074
+bouton « ? » @ 1711,1081
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

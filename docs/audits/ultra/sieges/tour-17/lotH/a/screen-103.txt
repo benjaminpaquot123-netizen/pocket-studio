@@ -1,0 +1,22 @@
+Écran 103 (1920x1200)
+texte « Song abspielen » @ 74,13
+texte « Meinen Song teilen » @ 92,13
+texte « Meine Projekte » @ 699,91
+texte « Rückgängig » @ 1497,99
+texte « Aufnehmen » @ 1641,99
+texte « Ab einem Teil » @ 414,114
+texte « Tempo » @ 168,171
+texte « Teil loopen » @ 1856,171
+texte « Stoppen » @ 1716,179
+texte « Reihenfolge der Teile » @ 235,258
+texte « Deine Spuren » @ 198,345
+texte « Lautstärken » @ 192,432
+texte « Live spielen » @ 191,519
+texte « Projekte, Hilfe » @ 79,606
+texte « Der Guide: Wo dein Song steht » @ 963,1033
+bouton « Beschriftungen ausblenden » @ 162,1083
+bouton « 🐞 Bug melden » @ 423,1068
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

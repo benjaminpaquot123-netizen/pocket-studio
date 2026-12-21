@@ -1,0 +1,17 @@
+Écran 49 (588x1278)
+dessin @ 294,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 509,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 294,186
+icône ← @ 60,264
+texte « Basses » @ 330,264
+bouton (vagues) (dents de scie) « Basse ronde Brillant · tenu » @ 294,355
+bouton (vagues) (zigzag) « Basse sub Doux · tenu » @ 294,454
+bouton (vagues) (dents de scie) « Basse reese Brillant · tenu » @ 294,553
+bouton (vagues) (dents de scie) « Reese moderne Brillant · épais » @ 294,652
+bouton (vagues) (dents de scie) « Basse wobble Brillant · tenu » @ 294,751
+bouton (vagues) (dents de scie) « Basse qui parle Brillant · tenu » @ 294,850
+bouton (vagues) (dents de scie) « Basse growl Brillant · épais » @ 294,949
+bouton (vagues) (dents de scie) « Reese DnB Brillant · épais » @ 294,1048
+bouton (vagues) (créneaux) « Basse riddim Creux · tenu » @ 294,1147
+bouton (vagues) (dents de scie) « Basse neuro Brillant · épais » [coupé] @ 294,1240

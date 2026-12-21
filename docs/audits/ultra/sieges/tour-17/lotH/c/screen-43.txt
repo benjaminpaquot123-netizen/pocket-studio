@@ -1,0 +1,57 @@
+Écran 43 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A ループ中 小節 3/4 » [désactivé] @ 238,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 52,186
+onglet « リミックス 分離 » @ 173,186
+bouton « シンセ » ⋮ @ 335,186
+icône ♪ « 音 » @ 460,186
+bouton « エフェクト » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+titre « エフェクト » @ 136,292
+bouton « ? » @ 208,292
+texte « 使用中のエフェクト：1 / 8 » @ 169,340
+bouton « 1. コーラス » @ 294,398
+icône ⏻ @ 294,470
+icône ⌃ [désactivé] @ 366,470
+icône ⌄ [désactivé] @ 438,470
+icône ✕ @ 510,470
+bouton + «   エフェクトを追加 » @ 294,548
+texte « すぐ使える雰囲気 » @ 127,620
+bouton « ? » @ 233,620
+bouton « 対象：リード » [sélectionné] @ 130,690
+bouton ★ « お気に入り » @ 316,690
+bouton « アンビエンス » [coupé] @ 480,690
+bouton « アシッド » @ 214,774
+bouton « テクノ » @ 346,774
+bouton « DnB » @ 457,774
+bouton « ダブステップ » [coupé] @ 529,774
+texte « スタイル： » @ 90,774
+bouton « 叫ぶリード » @ 119,858
+bouton « 広くて生き生き » @ 304,858
+bouton « ディープなダブ » [coupé] @ 139,917
+bouton « ドリーム » [coupé] @ 312,917
+bouton (touches de piano) « 鍵盤 » @ 506,977
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 130,1062
+icône ↷ « やり直す » [désactivé] @ 197,1062
+bouton ■ « 曲 » @ 273,1062
+texte « 120 テンポ » @ 363,1062
+icône (trois points reliés) « シェア » @ 444,1062
+icône (boussole) « ガイド 28 % » [état « 折りたたみ »] @ 530,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,24 @@
+Écran 52 (588x1278)
+dessin @ 294,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 509,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 294,186
+icône ← @ 60,264
+texte « Claviers » @ 330,264
+bouton (touches de piano) (créneaux) « Orgue Creux · tenu » @ 294,355
+bouton (touches de piano) (zigzag) « Piano électrique Doux · tenu » @ 294,454
+bouton (dé) « Au hasard » @ 156,546
+bouton ★ « Garder ce son » @ 432,546
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,621
+titre « INSTRUMENTS RÉELS » @ 152,675
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 294,739
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 294,840
+icône ▶ @ 516,840
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 294,948
+icône ▶ @ 516,948
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 294,1056
+icône ▶ @ 516,1056
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 294,1164
+icône ▶ @ 516,1164
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » [coupé] @ 294,1251
+icône ▶ [coupé] @ 516,1260

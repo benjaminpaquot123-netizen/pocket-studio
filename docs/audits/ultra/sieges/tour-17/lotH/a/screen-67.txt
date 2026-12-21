@@ -1,0 +1,5 @@
+Écran 67 (1920x1200)
+texte « Ich bereite deinen Song vor… » @ 827,481
+texte « Prüfung » @ 615,544
+texte « Wähl dann die App, mit der du es sendest. » @ 768,620
+bouton « Abbrechen » @ 1251,706

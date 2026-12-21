@@ -1,0 +1,112 @@
+Écran 36 (1920x1200)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 660,42
+texte « Pro » @ 1347,42
+bouton « A » ▾ @ 1422,42
+icône ↶ @ 1497,42
+icône ↷ [désactivé] @ 1569,42
+icône ● @ 1641,42
+bouton ▶ « dieser Teil » @ 1716,42
+bouton ▶ « der Song » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Mehr » @ 60,541
+onglet « Drums 16 Pads » @ 196,180
+onglet « Acid 303 Acid-Loop » [sélectionné] @ 348,180
+onglet « Vocals Mikrofon » @ 506,180
+onglet « Remix Trennen » @ 653,180
+bouton « Synth » @ 781,180
+bouton + «  Spur » @ 919,180
+texte « Acid 303 » [coupé] @ 216,225
+bouton (étincelles) « Erzeug mir ein Pattern » @ 574,315
+texte « Dichte » @ 547,387
+texte « 80 % » @ 959,387
+curseur [état « 80 % », à 80 %, poignée @ 818,453] @ 574,453
+titre « BASSLINE · GRUNDTON C » @ 523,588
+bouton « ? » @ 491,588
+bouton « C D E » [sélectionné] @ 935,588
+texte « Länge » @ 191,672
+bouton « 1 Takt » [sélectionné] @ 283,672
+bouton « 2 » @ 382,672
+bouton « 3 » @ 463,672
+bouton « 4 » @ 544,672
+bouton « 8 » @ 625,672
+bouton « C » @ 210,777
+bouton « – » @ 314,777
+bouton « C ↑ » @ 418,777
+bouton « – » @ 522,777
+bouton « G ↑ » @ 626,777
+bouton « – » @ 730,777
+bouton « C » @ 834,777
+bouton « D ↑ » @ 938,777
+bouton « C » @ 210,903
+bouton « D# ↑ » @ 314,903
+bouton « – » @ 418,903
+bouton « – » @ 522,903
+bouton « D ↑ » @ 626,903
+bouton « – » @ 730,903
+bouton « – » @ 834,903
+bouton « D ↑ » @ 938,903
+texte « Tippe auf einen Step, um ihn zu bearbeiten. Volle Farbe = Akzent, ⌒ = Slide, ↑ = Oktave höher (Up), ↓ = Oktave tiefer (Down), – = Pause, 🔒 = vom Generator behalten. » @ 574,999
+texte « 35 » [coupé] @ 1136,217
+curseur [état « +0,0 », à 50 %, poignée @ 1136,260] @ 1136,260
+texte « Tuning » @ 1136,311
+texte « +0,0 » @ 1136,339
+texte « 70 » [coupé] @ 1301,217
+curseur [état « Säge », à 0 %, poignée @ 1289,260] @ 1301,260
+texte « Welle » @ 1301,311
+texte « Säge » @ 1300,339
+texte « 50 » [coupé] @ 1466,217
+curseur [état « 30 », à 30 %, poignée @ 1461,260] @ 1466,260
+texte « Drive » @ 1466,311
+texte « 30 » @ 1466,339
+texte « 30 » [coupé] @ 1631,217
+curseur [état « 48 », à 48 %, poignée @ 1630,260] @ 1631,260
+texte « Lautstärke » @ 1630,311
+texte « 48 » @ 1631,339
+texte « 60 » [coupé] @ 1796,217
+texte « Nach oben oder unten wischen zum Drehen; zweimal tippen: Grundeinstellung. » @ 1413,372
+texte « Bewegt sich von selbst (Kurve): Cutoff. Halte den Finger darauf, um zu übernehmen. » @ 1435,411
+titre « EFFEKTE » @ 1143,509
+bouton « ? » @ 1212,509
+texte « Aktive Effekte: 2 von 8 » @ 1167,558
+bouton « 1. Echo » @ 1321,615
+icône ⏻ @ 1626,615
+icône ⌃ [désactivé] @ 1698,615
+icône ⌄ @ 1770,615
+icône ✕ @ 1842,615
+icône ⏻ @ 1626,693
+icône ⌃ @ 1698,693
+icône ⌄ [désactivé] @ 1770,693
+icône ✕ @ 1842,693
+bouton « 2. Reverb » @ 1321,693
+bouton + «   Effekt hinzufügen » @ 1465,771
+bouton « ? » @ 1210,843
+texte « Fertige Vibes » @ 1121,844
+bouton « Für: Acid 303 » [sélectionné] @ 1146,913
+bouton ★ « Favoriten » @ 1332,913
+bouton « Atmosphäre » @ 1512,913
+bouton « Farbe » @ 1661,913
+bouton « Dreck » @ 1778,913
+bouton « Bewegung » [coupé] @ 1860,913
+texte « Stil: » @ 1070,997
+bouton « Acid » @ 1145,997
+bouton « Techno » @ 1265,997
+bouton « DnB » @ 1383,997
+bouton « Dubstep » @ 1505,997
+bouton « House » @ 1640,997
+bouton « Lo-Fi » @ 1758,997
+bouton « Deep Dub » [coupé, sélectionné] @ 1127,1062
+bouton « Fetter Bass » [coupé] @ 1292,1062
+bouton « Dubstep-Wob » [coupé] @ 1478,1062
+bouton « Knusprig » [coupé] @ 1655,1062
+bouton « Düsenjet » [coupé] @ 1806,1062
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 21 % » ⌃ [état « eingeklappt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Notieren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedback-Modus » @ 828,1170

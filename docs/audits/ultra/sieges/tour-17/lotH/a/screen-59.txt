@@ -1,0 +1,20 @@
+Écran 59 (1920x1200)
+icône ← @ 474,48
+texte « Neuer Song » @ 996,48
+image ♪ @ 0,0
+bouton « Andere Wege zu starten Alle Stile · Start-Beat · Demos · Remix · Song importieren » ⌃ [coupé] @ 960,129
+titre « MIT EINEM STIL STARTEN » @ 588,196
+texte « Ein Tippen, ein ganzer Song von 2 bis 6 Minuten je nach Stil, bereit zum Anhören. » @ 839,238
+bouton (éclair) « Techno 10 Stile » ⌄ [état « geschlossen »] @ 960,310
+bouton (disque) « House 9 Stile » ⌄ [état « geschlossen »] @ 960,406
+bouton (enceinte) « Bass Music 7 Stile » ⌄ [état « geschlossen »] @ 960,502
+bouton (micro) « Hip-Hop 7 Stile » ⌄ [état « geschlossen »] @ 960,598
+bouton ♪ « Andere 4 Stile » ⌄ [état « geschlossen »] @ 960,694
+bouton (barres de son) « Start-Beat Ein Beat und eine Acid-Linie, bereit zum Loslegen. » → @ 960,800
+titre « DEMO ANHÖREN » @ 540,895
+bouton « Acid House 126 BPM, zwei Bausteine und ein Song: 4/4-Drums und eine steigende Acid-Linie. » → @ 960,973
+bouton ■ @ 489,973
+bouton « Funk in g-Moll 111 BPM, funkiger Groove, Synth-Akkorde und eine sanfte Acid 303. » → @ 960,1090
+bouton ▶ @ 489,1090
+bouton → « Chill 88 BPM, entspannter Beat und E-Piano über einer melancholischen Akkordfolge. » [coupé] @ 960,1172
+bouton ▶ [coupé] @ 489,1178

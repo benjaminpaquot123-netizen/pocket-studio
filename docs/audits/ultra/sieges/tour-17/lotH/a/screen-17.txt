@@ -1,0 +1,16 @@
+Écran 17 (1920x1200)
+texte « Was willst du bewegen? » @ 738,168
+texte « 1. Wähl die Spur: » @ 615,231
+bouton « Drums » @ 597,300
+bouton « Acid 303 » [sélectionné] @ 750,300
+bouton « Synth » @ 899,300
+bouton « Remix » @ 1034,300
+bouton « Gemeinsames Reverb und Echo » @ 725,381
+texte « 2. Was sich auf „Acid 303“ bewegt: » @ 710,450
+texte « Acid 303 » @ 601,501
+bouton « Filter Cutoff Fügt dieser Spur einen Filter hinzu und lässt ihn auf- oder zugehen: der Effekt, den man am meisten hört. » @ 960,582
+bouton « 303 Cutoff Öffnet und schließt den Filter der 303: das „Wiu“ von Acid. » @ 960,688
+bouton « Lautstärke Lauter oder leiser: Fades, Einsätze, Pausen. » @ 960,781
+bouton « Reverb-Send Mehr oder weniger Reverb: Raum, Ferne. » @ 960,874
+texte « Die 15 anderen Einstellungen zeigen » [coupé] @ 734,936
+texte « Schließen » @ 1318,1020

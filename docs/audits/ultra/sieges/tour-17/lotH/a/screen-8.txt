@@ -1,0 +1,44 @@
+Écran 8 (1920x1200)
+dessin @ 960,36
+texte « Pad-Effekte » @ 889,108
+texte « Schließen » @ 1345,108
+bouton « Pad 1 · Kick » [sélectionné] @ 587,189
+bouton « Pad 2 · Kick 2 » @ 773,189
+bouton « Pad 3 · Snare » @ 968,189
+bouton « Pad 4 · Snare 2 » @ 1170,189
+bouton « Pad 5 · Clap » @ 589,261
+bouton « Pad 6 · Hi-Hat » @ 780,261
+bouton « Pad 7 · Offene Hi-Hat » @ 1017,261
+bouton « Pad 8 · Tiefes Tom » @ 1278,261
+bouton « Pad 9 · Mittleres Tom » @ 636,333
+bouton « Pad 10 · Hohes Tom » @ 902,333
+bouton « Pad 11 · Rim » @ 1121,333
+bouton « Pad 12 · Cowbell » @ 612,405
+bouton « Pad 13 · Becken » @ 834,405
+bouton « Pad 14 · Shaker » @ 1051,405
+bouton « Pad 15 · Conga » @ 1263,405
+bouton « Pad 16 · Zap » @ 590,477
+texte « Effekte · Pad 1 (Kick) » @ 607,543
+texte « Aktive Effekte: 2 von 8 » @ 618,588
+bouton « 1. Kompressor » [sélectionné] @ 816,645
+icône ⏻ @ 1164,645
+icône ⌃ [désactivé] @ 1236,645
+icône ⌄ @ 1308,645
+icône ✕ @ 1380,645
+texte « Reduktion » @ 554,711
+texte « 0 dB » @ 1392,711
+texte « Threshold » @ 922,750
+texte « -22 dB » @ 1378,750
+curseur [état « -22 dB », à 45 %, poignée @ 915,801] @ 960,801
+texte « Ratio » @ 933,852
+texte « 3,9:1 » @ 1389,852
+curseur [état « 3,9:1 », à 45 %, poignée @ 915,903] @ 960,903
+texte « Attack » @ 924,954
+texte « 2,0 ms » @ 1380,954
+curseur [état « 2,0 ms », à 45 %, poignée @ 915,1005] @ 960,1005
+texte « Release » @ 927,1056
+texte « 60 ms » @ 1383,1056
+curseur [état « 60 ms », à 30 %, poignée @ 780,1107] @ 960,1107
+texte « Gain » @ 919,1158
+texte « +0,0 dB » @ 1375,1158
+curseur [coupé, état « +0,0 dB », à 0 %, poignée @ 510,1194] @ 960,1194

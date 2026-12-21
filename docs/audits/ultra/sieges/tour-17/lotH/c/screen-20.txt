@@ -1,0 +1,74 @@
+Écran 20 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A ループ中 小節 4/4 » [désactivé] @ 238,114
+bouton « ? » @ 543,114
+onglet « ボーカル マイク » [coupé] @ 52,186
+onglet « リミックス 分離 » @ 173,186
+bouton « シンセ » ⋮ @ 335,186
+icône ♪ « 音 » @ 460,186
+bouton « エフェクト » [coupé] @ 540,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A » @ 69,249
+bouton « 鍵盤 » [sélectionné] @ 64,325
+bouton « ノート » @ 175,325
+icône (poubelle et traits) «  空にする » @ 493,325
+texte « テイク：3 ノート » @ 115,406
+bouton « 残す » @ 108,470
+bouton « リズムを整える » @ 294,470
+bouton « やり直す » @ 479,470
+titre « 鍵盤 » @ 106,596
+bouton « ? » @ 149,596
+icône − @ 315,596
+icône + @ 510,596
+texte « オクターブ 4 » @ 412,596
+bouton « コード » @ 98,680
+bouton « コードパッド » @ 252,680
+bouton « 2オクターブ » [sélectionné] @ 125,764
+bouton « 1オクターブ » @ 298,764
+bouton « スケール » @ 455,764
+bouton « C » [coupé] @ 60,883
+bouton @ 77,880
+bouton [coupé] @ 96,883
+bouton @ 113,880
+bouton [coupé] @ 132,883
+bouton [coupé] @ 168,883
+bouton @ 185,880
+bouton [coupé] @ 204,883
+bouton @ 221,880
+bouton [coupé] @ 240,883
+bouton @ 257,880
+bouton [coupé] @ 276,883
+bouton « C » [coupé] @ 312,883
+bouton @ 329,880
+bouton [coupé] @ 348,883
+bouton @ 365,880
+bouton [coupé] @ 384,883
+bouton [coupé] @ 420,883
+bouton @ 437,880
+bouton [coupé] @ 456,883
+bouton @ 473,880
+bouton [coupé] @ 492,883
+bouton @ 509,880
+bouton [coupé] @ 528,883
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 30 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ■ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,915 @@
+#0 SIEGE lang=ja device=phone font=100 mode=pro theme=- fresh=non gestes.max=150 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.4 simule_s=2.4 jvm_s=22.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 34253602c0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 489 1164
+#1 DOIGT scroll_hint « ↓ あと5件 »
+#2 ROUTE launch | MODE pro | EMPREINTE 397f1381bd | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1000 294 200
+#2 DOIGT launch_padlive « Pad Live »
+#3 ROUTE launch | MODE pro | EMPREINTE d089117520 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 294 200 294 1000
+#3 DOIGT launch_remix « リミックス »
+#4 ROUTE launch | MODE pro | EMPREINTE 34253602c0 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 305
+#4 DOIGT launch_continue « 続ける »
+#5 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 091b9cb94b | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 533 183
+#5 DOIGT sons_Remix « リミックス »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE d70bf7ab78 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 500 183 100 183
+#6 DOIGT sons_Remix « リミックス »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE 2ed3a66291 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 345 183
+#7 DOIGT track_0 « シンセ »
+#8 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 53f430cd46 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT TARGET « C# 4 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « D# 4 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « F# 4 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « G# 4 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « A# 4 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « C# 5 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « D# 5 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « F# 5 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « G# 5 再生 » 15 x 91 dp (touch 48 x 91)
+#8 LAYOUT TARGET « A# 5 再生 » 15 x 91 dp (touch 48 x 91)
+#8 > touche 168 870
+#8 DOIGT key_65 « F 4 »
+#9 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9bab0e36fa | project=projet-1 no tuto
+#9 SON Son : 1 note du synthé.
+#9 > touche 488 186
+#9 DOIGT track_sound_0 « シンセ の音を変更 »
+#10 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE aefcbe344c | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 音の元：シンセ » over the touchable « パネルを閉じる » (153 x 33 dp)
+#10 LAYOUT OVERLAP « 閉じる » over the touchable « パネルを閉じる » (42 x 21 dp)
+#10 LAYOUT OVERLAP « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » over the touchable « パネルを閉じる » (343 x 19 dp)
+#10 LAYOUT OVERLAP « ベース » over the touchable « パネルを閉じる » (47 x 24 dp)
+#10 LAYOUT OVERLAP « 丸いベース » over the touchable « パネルを閉じる » (69 x 21 dp)
+#10 LAYOUT OVERLAP « ノコギリ波 · ロングトーン » over the touchable « パネルを閉じる » (143 x 19 dp)
+#10 LAYOUT OVERLAP « サブベース » over the touchable « パネルを閉じる » (69 x 21 dp)
+#10 LAYOUT OVERLAP « 三角波 · ロングトーン » over the touchable « パネルを閉じる » (119 x 19 dp)
+#10 LAYOUT OVERLAP « リースベース » over the touchable « パネルを閉じる » (82 x 21 dp)
+#10 LAYOUT OVERLAP « モダン・リース » over the touchable « パネルを閉じる » (97 x 21 dp)
+#10 LAYOUT OVERLAP « ノコギリ波 · 5 ボイス · ロングトーン » over the touchable « パネルを閉じる » (200 x 19 dp)
+#10 LAYOUT OVERLAP « ワブルベース » over the touchable « パネルを閉じる » (83 x 21 dp)
+#10 LAYOUT OVERLAP « しゃべるベース » over the touchable « パネルを閉じる » (97 x 21 dp)
+#10 LAYOUT OVERLAP « グロウルベース » over the touchable « パネルを閉じる » (97 x 21 dp)
+#10 LAYOUT OVERLAP « ノコギリ波 · 3 ボイス · ロングトーン » over the touchable « パネルを閉じる » (201 x 19 dp)
+#10 LAYOUT OVERLAP « DnB リース » over the touchable « パネルを閉じる » (73 x 21 dp)
+#10 LAYOUT OVERLAP « リディム・ベース » over the touchable « パネルを閉じる » (110 x 21 dp)
+#10 LAYOUT OVERLAP « 矩形波 · ロングトーン » over the touchable « パネルを閉じる » (119 x 19 dp)
+#10 LAYOUT OVERLAP « ニューロ・ベース » over the touchable « パネルを閉じる » (111 x 21 dp)
+#10 > touche 60 238
+#10 DOIGT synth_sounds_back
+#10 DIALOGUE 0.5 s
+#11 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 0b013514ca | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 音を探す（スネア、コンガ、サイレン…） » over the touchable « パネルを閉じる » (254 x 48 dp)
+#11 LAYOUT OVERLAP « 16 個の音 » over the touchable « パネルを閉じる » (55 x 19 dp)
+#11 LAYOUT OVERLAP « リード » over the touchable « パネルを閉じる » (48 x 24 dp)
+#11 LAYOUT OVERLAP « 6 個の音 » over the touchable « パネルを閉じる » (50 x 19 dp)
+#11 LAYOUT OVERLAP « パッド » over the touchable « パネルを閉じる » (48 x 24 dp)
+#11 LAYOUT OVERLAP « 4 個の音 » over the touchable « パネルを閉じる » (50 x 19 dp)
+#11 LAYOUT OVERLAP « プラック » over the touchable « パネルを閉じる » (64 x 24 dp)
+#11 LAYOUT OVERLAP « キーボード » over the touchable « パネルを閉じる » (80 x 24 dp)
+#11 LAYOUT OVERLAP « 2 個の音 » over the touchable « パネルを閉じる » (50 x 19 dp)
+#11 LAYOUT OVERLAP « エフェクト » over the touchable « パネルを閉じる » (80 x 24 dp)
+#11 LAYOUT OVERLAP « ランダム » over the touchable « パネルを閉じる » (57 x 21 dp)
+#11 LAYOUT OVERLAP « この音を残す » over the touchable « パネルを閉じる » (85 x 21 dp)
+#11 LAYOUT OVERLAP « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » over the touchable « パネルを閉じる » (357 x 37 dp)
+#11 LAYOUT OVERLAP « リアル楽器 » over the touchable « パネルを閉じる » (64 x 19 dp)
+#11 LAYOUT OVERLAP « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » over the touchable « パネルを閉じる » (354 x 37 dp)
+#11 LAYOUT OVERLAP « グランドピアノ » over the touchable « パネルを閉じる » (97 x 21 dp)
+#11 LAYOUT OVERLAP « ダウンロード：11 MB » over the touchable « パネルを閉じる » (119 x 19 dp)
+#11 > touche 294 478
+#11 DOIGT synth_sounds_folder_Leads « リード »
+#11 DIALOGUE 0.3 s
+#12 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE cce6d6fd26 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « リード » over the touchable « パネルを閉じる » (42 x 21 dp)
+#12 LAYOUT OVERLAP « 矩形波リード » over the touchable « パネルを閉じる » (84 x 21 dp)
+#12 LAYOUT OVERLAP « アシッドリード » over the touchable « パネルを閉じる » (97 x 21 dp)
+#12 LAYOUT OVERLAP « スーパーソウ » over the touchable « パネルを閉じる » (84 x 21 dp)
+#12 LAYOUT OVERLAP « ノコギリ波 · 7 ボイス · ロングトーン » over the touchable « パネルを閉じる » (199 x 19 dp)
+#12 LAYOUT OVERLAP « トランスリード » over the touchable « パネルを閉じる » (98 x 21 dp)
+#12 LAYOUT OVERLAP « ノコギリ波 · 4 ボイス · ロングトーン » over the touchable « パネルを閉じる » (201 x 19 dp)
+#12 LAYOUT OVERLAP « フーバー » over the touchable « パネルを閉じる » (56 x 21 dp)
+#12 LAYOUT OVERLAP « コンサートピアノ » over the touchable « パネルを閉じる » (111 x 7 dp)
+#12 > touche 294 428
+#12 DOIGT synth_sounds_17 « 矩形波リード »
+#12 DIALOGUE 0.5 s
+#13 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2afb0c1cdd | project=projet-1 no tuto
+#13 SON Son : 1 note du synthé.
+#13 LAYOUT OVERLAP « はじめてのビート » over « 新しいサウンド：矩形波リード » (121 x 12 dp)
+#13 LAYOUT OVERLAP « 保存しました » over « 新しいサウンド：矩形波リード » (76 x 9 dp)
+#13 LAYOUT OVERLAP « プロ » over « 新しいサウンド：矩形波リード » (28 x 21 dp)
+#13 LAYOUT OVERLAP « A » over « 新しいサウンド：矩形波リード » (6 x 20 dp)
+#13 LAYOUT OVERLAP « はじめてのビート » over the touchable « 閉じる » (123 x 23 dp)
+#13 LAYOUT OVERLAP « 保存しました » over the touchable « 閉じる » (76 x 19 dp)
+#13 LAYOUT OVERLAP « プロ » over the touchable « 閉じる » (28 x 21 dp)
+#13 LAYOUT OVERLAP « A » over the touchable « 閉じる » (11 x 20 dp)
+#13 LAYOUT OVERLAP « このパート » over the touchable « 閉じる » (44 x 15 dp)
+#13 LAYOUT OVERLAP « 新しいサウンド：矩形波リード » over the touchable « プロモード。タップでモードを変更。 モードを変える » (49 x 21 dp)
+#13 LAYOUT OVERLAP « 新しいサウンド：矩形波リード » over the touchable « 再生中のパート：A。タップでパートを切り替え。 パートを切り替え » (16 x 21 dp)
+#13 LAYOUT OVERLAP « キャンセル » over the touchable « このパートを再生 このパートを再生 » (29 x 21 dp)
+#13 LAYOUT CONTRAST « このパート » 2.10:1 (needs 4.5:1, 11 sp)
+#13 LAYOUT CONTRAST « キャンセル » 3.63:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT LABEL « done_bar » touchable without text nor description
+#13 > touche 540 42
+#13 DOIGT top_play « このパートを再生 »
+#14 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9501d19cd3 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 175 418
+#14 DOIGT record_start «  メロディを録音 »
+#15 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a21448c97b | project=projet-1 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 LAYOUT OVERLAP « ボーカル » over « メロディを弾ける時間は4小節。そのあと最初に戻ります。 » (31 x 19 dp)
+#15 LAYOUT OVERLAP « マイク » over « メロディを弾ける時間は4小節。そのあと最初に戻ります。 » (12 x 17 dp)
+#15 LAYOUT OVERLAP « リミックス » over « メロディを弾ける時間は4小節。そのあと最初に戻ります。 » (70 x 19 dp)
+#15 LAYOUT OVERLAP « 分離 » over « メロディを弾ける時間は4小節。そのあと最初に戻ります。 » (25 x 17 dp)
+#15 LAYOUT OVERLAP « シンセ » over « メロディを弾ける時間は4小節。そのあと最初に戻ります。 » (42 x 21 dp)
+#15 LAYOUT OVERLAP « 音 » over « メロディを弾ける時間は4小節。そのあと最初に戻ります。 » (13 x 21 dp)
+#15 LAYOUT OVERLAP « エフェクト » over « OK » (3 x 20 dp)
+#15 LAYOUT OVERLAP « メロディを弾ける時間は4小節。そのあと最初に戻ります。 » over the touchable « シンセ の音を変更 » (47 x 37 dp)
+#15 LAYOUT OVERLAP « OK » floats over the touchable « シンセ の音を変更 音 » (6 x 40 dp)
+#15 LAYOUT CONTRAST « エフェクト » 2.59:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT TARGET « C 4 C 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « D 4 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « E 4 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « F 4 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « G 4 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « A 4 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « B 4 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « C 5 C 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « D 5 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « E 5 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « F 5 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « G 5 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « A 5 再生 » 21 x 150 dp (touch 48 x 150)
+#15 LAYOUT TARGET « B 5 再生 » 21 x 150 dp (touch 48 x 150)
+#15 > touche 60 920
+#15 DOIGT key_60 « C 4 »
+#16 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e7c1d34933 | project=projet-1 no tuto
+#16 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#16 > touche 132 920
+#16 DOIGT key_64 « E 4 »
+#17 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4daf02451f | project=projet-1 no tuto
+#17 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#17 > touche 204 920
+#17 DOIGT key_67 « G 4 »
+#18 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1c6ef8bfa4 | project=projet-1 no tuto
+#18 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#18 > touche 276 920
+#18 DOIGT key_71 « B 4 »
+#19 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ca32a597bc | project=projet-1 no tuto
+#19 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#19 > touche 496 430
+#19 DOIGT record_stop «  停止 »
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 57237277af | project=projet-1 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 LAYOUT CONTRAST « リズムを整える » 3.63:1 (needs 4.5:1, 13 sp)
+#20 > touche 294 470
+#20 DOIGT take_in_time « リズムを整える »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c733f493c4 | project=projet-1 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 LAYOUT CONTRAST « ✓ リズムを整える » 4.26:1 (needs 4.5:1, 13 sp)
+#21 > touche 108 470
+#21 DOIGT take_keep « 残す »
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ec06918611 | project=projet-1 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 175 325
+#22 DOIGT mode_notes « ノート »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d99b3e1bad | project=projet-1 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 144 412
+#23 DOIGT synth_to_sound « トラックの音を設定 ↓ »
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ea9815fd88 | project=projet-1 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 LAYOUT TARGET « ハンドル：下にスワイプして閉じる 鍵盤をしまう » 360 x 4 dp (touch 360 x 48)
+#24 LAYOUT TARGET « C 4 C 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « D 4 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « E 4 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « F 4 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « G 4 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « A 4 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « B 4 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « C 5 C 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « D 5 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « E 5 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « F 5 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « G 5 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « A 5 再生 » 23 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « B 5 再生 » 19 x 120 dp (touch 48 x 120)
+#24 LAYOUT TARGET « C# 4 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « D# 4 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « F# 4 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « G# 4 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « A# 4 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « C# 5 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « D# 5 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « F# 5 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « G# 5 再生 » 17 x 73 dp (touch 48 x 73)
+#24 LAYOUT TARGET « A# 5 再生 » 17 x 73 dp (touch 48 x 73)
+#24 > glisse 294 720 294 300
+#24 DOIGT synth_sounds_0 « 丸いベース »
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 90d92f7b38 | project=projet-1 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 528 786
+#25 DOIGT float_keyboard_fold
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE aae645aabf | project=projet-1 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > glisse 294 930 294 280
+#26 DOIGT rien
+#27 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f8064ac05d | project=projet-1 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > glisse 294 930 294 280
+#27 DOIGT rien
+#28 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 65d723aafb | project=projet-1 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > glisse 294 930 294 280
+#28 DOIGT rien
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 056b3f89c2 | project=projet-1 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > glisse 294 800 294 280
+#29 DOIGT synth_sounds_5 « しゃべるベース »
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8ea5d977f7 | project=projet-1 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > glisse 294 860 294 280
+#30 DOIGT synth_sounds_11 « ローリング・ベース »
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e2cdfe2bfb | project=projet-1 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > glisse 294 860 294 280
+#31 DOIGT rien (texte « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 »)
+#32 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 27e4f05ee9 | project=projet-1 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT LABEL « knob_8 » long press without text nor description
+#32 LAYOUT LABEL « knob_9 » long press without text nor description
+#32 LAYOUT LABEL « knob_10 » long press without text nor description
+#32 > touche 303 509
+#32 DOIGT dans:synth « 矩形波 »
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bc39a1937f | project=projet-1 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > glisse 318 636 440 636
+#33 DOIGT dans:synth « カットオフ »
+#34 ROUTE synth/tab_Sons | MODE pro | EMPREINTE aabbd19160 | project=projet-1 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > glisse 294 860 294 280
+#34 DOIGT rien
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9ece0c937a | project=projet-1 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 LAYOUT LABEL « knob_15 » long press without text nor description
+#35 LAYOUT LABEL « knob_18 » long press without text nor description
+#35 LAYOUT LABEL « knob_2 » long press without text nor description
+#35 LAYOUT LABEL « knob_5 » long press without text nor description
+#35 LAYOUT LABEL « knob_24 » long press without text nor description
+#35 > glisse 220 576 400 576
+#35 DOIGT dans:synth « リリース »
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f99129df74 | project=projet-1 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 315 899
+#36 DOIGT help_ユニゾン « 「ユニゾン」って何？ »
+#36 AIDE help_
+#37 ROUTE dialogue:« ユニゾン » | MODE pro | EMPREINTE 5e75a386e4 | project=projet-1 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 LAYOUT CONTRAST « OK » 1.30:1 (needs 4.5:1, 14 sp)
+#37 > touche 508 756
+#37 DOIGT #3843 « OK »
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 509ffade11 | project=projet-1 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 294 860 294 280
+#38 DOIGT rien
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4ee8710f92 | project=projet-1 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT LABEL « knob_25 » long press without text nor description
+#39 LAYOUT LABEL « knob_23 » long press without text nor description
+#39 > glisse 294 860 294 280
+#39 DOIGT rien
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2994dc4d03 | project=projet-1 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 304 769
+#40 DOIGT fx_preset_wide_alive « 広くて生き生き »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 974a4eac88 | project=projet-1 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 294 398
+#41 DOIGT fx_chip_2_0 « 1. オートパン »
+#42 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b71fc97085 | project=projet-1 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 510 470
+#42 DOIGT fx_remove_2_0
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 968d44cba2 | project=projet-1 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 130 1062
+#43 DOIGT thumb_undo « 最後の操作を取り消す »
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7ffdcf748f | project=projet-1 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > retour
+#44 RETOUR
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 118d523fcf | project=projet-1 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > retour
+#45 RETOUR
+#46 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3c7dd0694e | project=projet-1 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 294 514
+#46 DOIGT keep_played «  今弾いたものを残す »
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 37a2f236c5 | project=projet-1 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « C 4 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « D 4 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « E 4 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « F 4 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « G 4 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « A 4 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « B 4 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « C 5 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « D 5 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « E 5 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « F 5 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « G 5 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « A 5 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « B 5 再生 » (21 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « C# 4 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « D# 4 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « F# 4 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « G# 4 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « A# 4 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « C# 5 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « D# 5 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « F# 5 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « G# 5 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « A# 5 再生 » (15 x 21 dp)
+#47 LAYOUT OVERLAP « OK » over the touchable « A 5 再生 » (7 x 20 dp)
+#47 LAYOUT OVERLAP « OK » over the touchable « B 5 再生 » (11 x 20 dp)
+#47 LAYOUT OVERLAP « OK » floats over the touchable « G# 5 再生 » (9 x 12 dp)
+#47 LAYOUT OVERLAP « OK » floats over the touchable « A# 5 再生 » (15 x 12 dp)
+#47 > touche 388 186
+#47 DOIGT track_0 « シンセ »
+#48 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 0311177598 | project=projet-1 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 378 267
+#48 DOIGT track_menu_sheet « トラックのシート（レイヤー、履歴） »
+#49 ROUTE dialogue:track_sheet | MODE pro | EMPREINTE 41b70dfa2d | project=projet-1 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT OVERLAP « シート：シンセ » over the touchable « パネルを閉じる » (153 x 33 dp)
+#49 LAYOUT OVERLAP « 音、タイミング、エフェクト、頻度、ほかの場所：このトラックのすべて。 » over the touchable « パネルを閉じる » (292 x 37 dp)
+#49 LAYOUT OVERLAP « 残すものがありません。まずノートを弾いてみよう。 » over the touchable « パネルを閉じる » (293 x 41 dp)
+#49 LAYOUT OVERLAP « ✕ » over the touchable « パネルを閉じる » (14 x 24 dp)
+#49 LAYOUT OVERLAP « 音 » over the touchable « パネルを閉じる » (12 x 19 dp)
+#49 LAYOUT OVERLAP « シンセ » over the touchable « パネルを閉じる » (48 x 24 dp)
+#49 LAYOUT OVERLAP « 単独で聴く » over the touchable « パネルを閉じる » (70 x 21 dp)
+#49 LAYOUT OVERLAP « 音を変更 » over the touchable « パネルを閉じる » (56 x 21 dp)
+#49 LAYOUT OVERLAP « レイヤー（1/4 音） » over the touchable « パネルを閉じる » (123 x 21 dp)
+#49 LAYOUT OVERLAP « タイミング » over the touchable « パネルを閉じる » (64 x 19 dp)
+#49 LAYOUT OVERLAP « まだ曲がありません。トラックはループで鳴ります。 » over the touchable « パネルを閉じる » (307 x 41 dp)
+#49 LAYOUT OVERLAP « スタイルのおすすめ：覚えやすいところを弾く、高めの音。 » over the touchable « パネルを閉じる » (319 x 37 dp)
+#49 LAYOUT OVERLAP « どのエフェクトをどれだけ » over the touchable « パネルを閉じる » (156 x 19 dp)
+#49 LAYOUT OVERLAP « 1. » over the touchable « パネルを閉じる » (11 x 20 dp)
+#49 LAYOUT OVERLAP « オートパン » over the touchable « パネルを閉じる » (81 x 24 dp)
+#49 LAYOUT OVERLAP « 速さ 1/2 » over the touchable « パネルを閉じる » (48 x 19 dp)
+#49 LAYOUT OVERLAP « 音が左右に動きます。 » over the touchable « パネルを閉じる » (126 x 19 dp)
+#49 LAYOUT OVERLAP « 2. » over the touchable « パネルを閉じる » (13 x 20 dp)
+#49 LAYOUT OVERLAP « コーラス » over the touchable « パネルを閉じる » (64 x 24 dp)
+#49 LAYOUT OVERLAP « 速さ 0.20 Hz » over the touchable « パネルを閉じる » (79 x 19 dp)
+#49 LAYOUT OVERLAP « 音を厚く、広くします。 » over the touchable « パネルを閉じる » (139 x 19 dp)
+#49 LAYOUT OVERLAP « センド：リバーブ 0 %、エコー 0 % » over the touchable « パネルを閉じる » (228 x 21 dp)
+#49 LAYOUT OVERLAP « エフェクトを設定 » over the touchable « パネルを閉じる » (113 x 21 dp)
+#49 LAYOUT OVERLAP « 頻度 » over the touchable « パネルを閉じる » (25 x 19 dp)
+#49 LAYOUT OVERLAP « これはチェーン「広くて生き生き」。曲全体に1つだけ。 » over the touchable « パネルを閉じる » (327 x 6 dp)
+#49 LAYOUT CONTRAST « これはチェーン「広くて生き生き」。曲全体に1つだけ。 » 2.90:1 (needs 4.5:1, 14 sp)
+#49 > retour
+#49 RETOUR
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9346c11557 | project=projet-1 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 460 186
+#50 DOIGT track_sound_0 « シンセ の音を変更 »
+#51 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 6c653a1907 | project=projet-1 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 60 238
+#51 DOIGT synth_sounds_back
+#51 DIALOGUE 0.3 s
+#52 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE d6eacc269f | project=projet-1 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 432 970
+#52 DOIGT synth_sounds_save « この音を残す »
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE d0b13eef7d | project=projet-1 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 516 631
+#53 DOIGT name_clear
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE dc8ab2d373 | project=projet-1 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > ecris 夜のリード
+#54 DIALOGUE 0.2 s
+#55 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 95e590eb55 | project=projet-1 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 508 745
+#55 DOIGT désactivé synth_sounds_name_ok « 残す »
+#55 DIALOGUE 0.2 s
+#56 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE dc8ab2d373 | project=projet-1 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 294 624
+#56 DOIGT synth_sounds_name_field « サウンド名 »
+#56 DIALOGUE 0.4 s
+#57 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE dc8ab2d373 | project=projet-1 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > ecris 夜のリード
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 125b7586c5 | project=projet-1 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 508 745
+#58 DOIGT synth_sounds_name_ok « 残す »
+#58 DIALOGUE 0.3 s
+#59 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 8c52f442be | project=projet-1 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT OVERLAP « お気に入り » over the touchable « パネルを閉じる » (80 x 24 dp)
+#59 LAYOUT OVERLAP « 夜のリード » over the touchable « パネルを閉じる » (70 x 21 dp)
+#59 LAYOUT OVERLAP « お気に入りに登録済み » over the touchable « パネルを閉じる » (122 x 20 dp)
+#59 LAYOUT OVERLAP « 「夜のリード」の名前を変更 » over the touchable « パネルを閉じる » (108 x 21 dp)
+#59 LAYOUT OVERLAP « ダウンロード：9 MB » over the touchable « パネルを閉じる » (116 x 19 dp)
+#59 LAYOUT OVERLAP « ピチカート・ストリングス » over the touchable « パネルを閉じる » (168 x 21 dp)
+#59 LAYOUT OVERLAP « ダウンロード：2 MB » over the touchable « パネルを閉じる » (115 x 19 dp)
+#59 LAYOUT OVERLAP « ブラス » over the touchable « パネルを閉じる » (42 x 21 dp)
+#59 LAYOUT OVERLAP « ダウンロード：6 MB » over the touchable « パネルを閉じる » (116 x 19 dp)
+#59 LAYOUT OVERLAP « 木管 » over the touchable « パネルを閉じる » (28 x 21 dp)
+#59 LAYOUT CONTRAST « 矩形波 · ロングトーン » 3.97:1 (needs 4.5:1, 12 sp)
+#59 > touche 60 238
+#59 DOIGT synth_sounds_back
+#59 DIALOGUE 0.2 s
+#60 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 14757339da | project=projet-1 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT OVERLAP « 1 個の音 » over the touchable « パネルを閉じる » (47 x 19 dp)
+#60 LAYOUT OVERLAP « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » over the touchable « パネルを閉じる » (354 x 13 dp)
+#60 > touche 294 478
+#60 DOIGT synth_sounds_folder_Basses « ベース »
+#60 DIALOGUE 0.2 s
+#61 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 6c653a1907 | project=projet-1 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 294 527
+#61 DOIGT synth_sounds_2 « リースベース »
+#61 DIALOGUE 0.3 s
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7b7de0e554 | project=projet-1 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT OVERLAP « はじめてのビート » over « 新しいサウンド：リースベース » (121 x 12 dp)
+#62 LAYOUT OVERLAP « 保存しました » over « 新しいサウンド：リースベース » (76 x 9 dp)
+#62 LAYOUT OVERLAP « プロ » over « 新しいサウンド：リースベース » (28 x 21 dp)
+#62 LAYOUT OVERLAP « A » over « 新しいサウンド：リースベース » (4 x 20 dp)
+#62 LAYOUT OVERLAP « 新しいサウンド：リースベース » over the touchable « プロモード。タップでモードを変更。 モードを変える » (49 x 21 dp)
+#62 LAYOUT OVERLAP « 新しいサウンド：リースベース » over the touchable « 再生中のパート：A。タップでパートを切り替え。 パートを切り替え » (14 x 21 dp)
+#62 LAYOUT OVERLAP « キャンセル » over the touchable « 停止 停止 » (29 x 21 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « C 4 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « D 4 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « E 4 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « F 4 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « G 4 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « A 4 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « B 4 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « C 5 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « D 5 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « E 5 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « F 5 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « G 5 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « A 5 再生 » (21 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « B 5 再生 » (9 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « C# 4 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « D# 4 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « F# 4 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « G# 4 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « A# 4 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « C# 5 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « D# 5 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « F# 5 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « G# 5 再生 » (15 x 41 dp)
+#62 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « A# 5 再生 » (15 x 41 dp)
+#62 LAYOUT CONTRAST « A » 2.89:1 (needs 3.0:1, 14 sp)
+#62 LAYOUT CONTRAST « このパート » 2.07:1 (needs 4.5:1, 11 sp)
+#62 > touche 540 42
+#62 DOIGT top_play « 停止 »
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 42467efcf3 | project=projet-1 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 540 42
+#63 DOIGT top_play « 停止 »
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2363d15f79 | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 252 619
+#64 DOIGT chord_pads_switch « コードパッド »
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a8fd56a13f | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « G 再生 » (80 x 37 dp)
+#65 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « Am 再生 » (79 x 37 dp)
+#65 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « Bdim 再生 » (79 x 37 dp)
+#65 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « C 再生 » (65 x 37 dp)
+#65 LAYOUT OVERLAP « OK » over the touchable « C 再生 » (21 x 12 dp)
+#65 LAYOUT OVERLAP « OK » floats over the touchable « C I C 再生 » (50 x 22 dp)
+#65 > touche 230 751
+#65 DOIGT chord_pad_1 « Dm »
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3d0ff6908c | project=projet-1 no tuto
+#66 SON Son : 3 notes du synthé.
+#66 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « C 再生 » (80 x 41 dp)
+#66 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « Dm 再生 » (79 x 41 dp)
+#66 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « Em 再生 » (79 x 41 dp)
+#66 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « F 再生 » (65 x 41 dp)
+#66 LAYOUT OVERLAP « OK » over the touchable « F 再生 » (21 x 7 dp)
+#66 LAYOUT OVERLAP « OK » over the touchable « C 再生 » (21 x 7 dp)
+#66 LAYOUT OVERLAP « OK » floats over the touchable « F IV F 再生 » (50 x 17 dp)
+#66 > touche 390 42
+#66 DOIGT top_scene « 再生中のパート：A。タップでパートを切り替え。 »
+#67 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE e4d32f3728 | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 298 246
+#67 DOIGT scene_new « 空の新しいパート »
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d1be40ba57 | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 294 514
+#68 DOIGT keep_played «  今弾いたものを残す »
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0bbd424b8c | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « C 再生 » (80 x 38 dp)
+#69 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « Dm 再生 » (79 x 38 dp)
+#69 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « Em 再生 » (79 x 38 dp)
+#69 LAYOUT OVERLAP « エフェクトごとお気に入りに保存しました：「夜のリード」。 » over the touchable « F 再生 » (65 x 38 dp)
+#69 LAYOUT OVERLAP « OK » over the touchable « C 再生 » (21 x 20 dp)
+#69 > touche 54 1158
+#69 DOIGT tab_Structure « 構成 »
+#70 ROUTE tab_Structure | MODE pro | EMPREINTE 47c966c89f | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « リズムを整える » 3.63:1 (needs 4.5:1, 14 sp)
+#70 > touche 104 244
+#70 DOIGT take_keep « 残す »
+#71 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4c057dd7d9 | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 96 459
+#71 DOIGT add_part_0 « + A »
+#72 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9a840be353 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « + A » 3.95:1 (needs 4.5:1, 14 sp)
+#72 > touche 212 459
+#72 DOIGT add_part_1 « + B »
+#73 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3b59b93e08 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « + B » 4.05:1 (needs 4.5:1, 14 sp)
+#73 > touche 108 186
+#73 DOIGT structure_timeline « タイムライン »
+#74 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 46101af792 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 333 1062
+#74 DOIGT thumb_play « 曲を再生 »
+#75 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3f07abb883 | project=projet-1 no tuto
+#75 SON Son : le morceau joue (partie « A »).
+#75 > attends 6
+#76 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 423b168240 | project=projet-1 no tuto
+#76 SON Son : le morceau joue (partie « B »).
+#76 > touche 531 1062
+#76 DOIGT thumb_share « 曲をシェア »
+#76 DIALOGUE 0.4 s
+#77 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 0e8c6e8f1c | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « シェアの準備はいい？ » over the touchable « パネルを閉じる » (218 x 33 dp)
+#77 LAYOUT OVERLAP « ↓ 下に続きがあります » over the touchable « パネルを閉じる » (123 x 17 dp)
+#77 LAYOUT OVERLAP « 名前 » over the touchable « パネルを閉じる » (25 x 19 dp)
+#77 LAYOUT OVERLAP « 0:10 » over the touchable « パネルを閉じる » (48 x 27 dp)
+#77 LAYOUT OVERLAP « 2 パート » over the touchable « パネルを閉じる » (55 x 21 dp)
+#77 LAYOUT OVERLAP « 音量：−12.9、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » over the touchable « パネルを閉じる » (228 x 55 dp)
+#77 LAYOUT OVERLAP « 詳細 » over the touchable « パネルを閉じる » (17 x 11 dp)
+#77 LAYOUT OVERLAP « ? » over the touchable « パネルを閉じる » (7 x 15 dp)
+#77 LAYOUT OVERLAP «  試聴 » over the touchable « パネルを閉じる » (32 x 21 dp)
+#77 LAYOUT OVERLAP « 曲名も変更 » over the touchable « パネルを閉じる » (70 x 21 dp)
+#77 LAYOUT OVERLAP « 目標ラウドネス » over the touchable « パネルを閉じる » (98 x 21 dp)
+#77 LAYOUT OVERLAP « ストリーミング » over the touchable « パネルを閉じる » (99 x 21 dp)
+#77 LAYOUT OVERLAP « クラブ » over the touchable « パネルを閉じる » (42 x 21 dp)
+#77 LAYOUT OVERLAP « オート（スタイル） » over the touchable « パネルを閉じる » (127 x 21 dp)
+#77 LAYOUT OVERLAP « オフ » over the touchable « パネルを閉じる » (28 x 21 dp)
+#77 LAYOUT OVERLAP « 準備OK：ソロの消し忘れも、ミュートしたトラックもありません。 » over the touchable « パネルを閉じる » (314 x 41 dp)
+#77 LAYOUT OVERLAP «   SNS 用の動画 · 30秒 » over the touchable « パネルを閉じる » (69 x 21 dp)
+#77 LAYOUT OVERLAP « M4A · シェア向け » over the touchable « パネルを閉じる » (114 x 21 dp)
+#77 LAYOUT OVERLAP « WAV · 最高品質 » over the touchable « パネルを閉じる » (100 x 21 dp)
+#77 LAYOUT OVERLAP «   シェア » over the touchable « パネルを閉じる » (56 x 24 dp)
+#77 LAYOUT OVERLAP « マイファイル » over the touchable « パネルを閉じる » (84 x 21 dp)
+#77 LAYOUT OVERLAP « 探してシェア：M4A、WAV、動画、.zip » over the touchable « パネルを閉じる » (232 x 19 dp)
+#77 > touche 294 1134
+#77 DOIGT share_go «   シェア »
+#77 DIALOGUE 0.5 s
+#78 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 47bde6b7d8 | project=projet-1 no tuto
+#78 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#78 LAYOUT CONTRAST « キャンセル » 4.18:1 (needs 4.5:1, 14 sp)
+#78 > attends 4
+#78 DIALOGUE 0.4 s
+#79 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 4f7a66b9c5 | project=projet-1 no tuto
+#79 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#79 LAYOUT CONTRAST « キャンセル » 3.83:1 (needs 4.5:1, 14 sp)
+#79 > attends 5
+#79 PARTAGE はじめてのビート-曲-20261221-221757.m4a
+#79 DIALOGUE 2.3 s
+#80 ROUTE dialogue:« 曲をシェア · はじめてのビート-曲-20261221-22 » | MODE pro | EMPREINTE 2bb7dfe309 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 294 836
+#80 DOIGT vue « Files »
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE e6ad60cd1e | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « M4A、48 kHz、256 kb/s · 10秒 » 3.96:1 (needs 4.5:1, 13 sp)
+#81 LAYOUT CONTRAST « 目標：なし（目標ラウドネスはオフ） » 3.96:1 (needs 4.5:1, 13 sp)
+#81 LAYOUT CONTRAST « マイファイルを見る » 1.56:1 (needs 4.5:1, 14 sp)
+#81 > touche 339 777
+#81 DOIGT share_bilan_files « マイファイルを見る »
+#81 DIALOGUE 0.4 s
+#82 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 77c30a6342 | project=projet-1 no tuto
+#82 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#82 > touche 501 793
+#82 DOIGT my_exports_close « 閉じる »
+#82 DIALOGUE 0.2 s
+#83 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 22a3130341 | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 531 1062
+#83 DOIGT thumb_share « 曲をシェア »
+#83 DIALOGUE 0.3 s
+#84 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 73b3affad8 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « ミュージック › BenStudio に保存：
+⁨はじめてのビート-曲-20261221-221757.m4a⁩ » over the touchable « パネルを閉じる » (284 x 41 dp)
+#84 > touche 326 513
+#84 DOIGT share_details « 詳細 »
+#84 DIALOGUE 0.2 s
+#85 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 421ee2983b | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « 隠す » over the touchable « パネルを閉じる » (17 x 11 dp)
+#85 LAYOUT OVERLAP « 再生中に測定：−12.9 LUFS · ピーク −9.3 dBTP » over the touchable « パネルを閉じる » (231 x 32 dp)
+#85 > touche 284 770
+#85 DOIGT share_target_STREAMING « ストリーミング »
+#85 DIALOGUE 0.2 s
+#86 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE adf1302cdf | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT OVERLAP « 音量：−14.0、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » over the touchable « パネルを閉じる » (228 x 55 dp)
+#86 > retour
+#86 RETOUR
+#86 DIALOGUE 0.2 s
+#87 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 22a3130341 | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 294 1158
+#87 DOIGT tab_Mix « ミックス »
+#88 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 31dd21256a | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#88 > glisse 324 430 324 480
+#88 DOIGT volume_2 « シンセ の音量 »
+#89 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7c3e4ede58 | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 200 780
+#89 DOIGT rien (texte « まだ何も動きません。フィルターを開く、音量を上げる… »)
+#90 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7c3e4ede58 | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 147 1062
+#90 DOIGT thumb_undo « 最後の操作を取り消す »
+#91 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 08ebe08fa5 | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 414 1158
+#91 DOIGT tab_Live « Live »
+#92 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 803e7b800e | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « 新しいバージョン » 3.34:1 (needs 4.5:1, 13 sp)
+#92 > touche 51 477
+#92 DOIGT live_row_0 « A »
+#93 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE e959d6cb29 | project=projet-1 no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 540 42
+#93 DOIGT live_record « パフォーマンスを録音 »
+#94 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE a707bd7285 | project=projet-1 no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 LAYOUT CONTRAST « G » 1.67:1 (needs 3.0:1, 16 sp)
+#94 > touche 51 546
+#94 DOIGT live_row_1 « B »
+#95 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 64a01a11e0 | project=projet-1 no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 42 42
+#95 DOIGT live_back
+#96 ROUTE dialogue:live_leave_dialog | MODE pro | EMPREINTE 2da8f9dc8e | project=projet-1 no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 LAYOUT CONTRAST « 残る » 1.37:1 (needs 4.5:1, 14 sp)
+#96 LAYOUT CONTRAST « 退出 » 1.37:1 (needs 4.5:1, 14 sp)
+#96 > touche 508 726
+#96 DOIGT live_leave_confirm « 退出 »
+#97 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d82b4a3220 | project=projet-1 no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 54 1158
+#97 DOIGT tab_Structure « 構成 »
+#98 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fae47b2cf3 | project=projet-1 no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 > glisse 450 183 200 183
+#98 DOIGT timeline_height
+#99 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 90539e1a9e | project=projet-1 no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > touche 234 183
+#99 DOIGT structure_parts « パート »
+#100 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3667e319cf | project=projet-1 no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 > touche 160 389
+#100 DOIGT song_versions « 曲のバージョン（1） »
+#101 ROUTE dialogue:versions_sheet | MODE pro | EMPREINTE 055249145d | project=projet-1 no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 LAYOUT OVERLAP « 曲のバージョン » over the touchable « パネルを閉じる » (152 x 33 dp)
+#101 LAYOUT OVERLAP « Live でテイクを録るたびに新しいバージョンができ、古いものはここに残ります。「戻す」でそれを復元し、今のものは代わりにここに残ります。 » over the touchable « パネルを閉じる » (359 x 55 dp)
+#101 LAYOUT OVERLAP « 今の曲 » over the touchable « パネルを閉じる » (42 x 21 dp)
+#101 LAYOUT OVERLAP « 2 パート · 3 小節 » over the touchable « パネルを閉じる » (109 x 21 dp)
+#101 LAYOUT OVERLAP « 22:18 のテイクの前 » over the touchable « パネルを閉じる » (124 x 21 dp)
+#101 LAYOUT OVERLAP « 2 パート · 5 小節 » over the touchable « パネルを閉じる » (109 x 21 dp)
+#101 LAYOUT OVERLAP « 戻す » over the touchable « パネルを閉じる » (28 x 21 dp)
+#101 LAYOUT CONTRAST « 戻す » 3.63:1 (needs 4.5:1, 14 sp)
+#101 > touche 419 1200
+#101 DOIGT version_restore_0 « 戻す »
+#102 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3806cd837f | project=projet-1 no tuto
+#102 SON Son : rien ne joue.
+#102 LAYOUT CUT « 完了：バージョンを戻しました。もう一方はバージョン一覧に残っています。 » ellipsized (« … »)
+#102 LAYOUT OVERLAP « はじめてのビート » over « 完了：バージョンを戻しました。もう一方はバージョン一覧に残っています。 » (126 x 23 dp)
+#102 LAYOUT OVERLAP « 保存しました » over « 完了：バージョンを戻しました。もう一方はバージョン一覧に残っています。 » (76 x 17 dp)
+#102 LAYOUT OVERLAP « プロ » over « 完了：バージョンを戻しました。もう一方はバージョン一覧に残っています。 » (19 x 21 dp)
+#102 LAYOUT OVERLAP « はじめてのビート » over the touchable « 閉じる » (128 x 25 dp)
+#102 LAYOUT OVERLAP « 完了：バージョンを戻しました。もう一方はバージョン一覧に残っています。 » over the touchable « プロモード。タップでモードを変更。 モードを変える » (29 x 41 dp)
+#102 > touche 182 42
+#102 DOIGT top_projects « はじめてのビート »
+#103 ROUTE session/tab_Structure | MODE pro | EMPREINTE 328e3ef834 | project=projet-1 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 182 42
+#103 DOIGT top_projects « はじめてのビート »
+#104 ROUTE dialogue:projects | MODE pro | EMPREINTE eca4471765 | project=projet-1 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 294 243
+#104 DOIGT project_new «   新しい曲：スタイル、デモ、空 »
+#105 ROUTE dialogue:new_project | MODE pro | EMPREINTE 665b1d4e02 | project=projet-1 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 219 285
+#105 DOIGT one_touch_house « ハウス »
+#106 ROUTE dialogue:mode_step | MODE pro | EMPREINTE f22eeaea4e | project=projet-1 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 294 867
+#106 DOIGT mode_card_pro « プロ »
+#107 ROUTE tab_Structure | MODE pro | EMPREINTE e1a980648b | project=p-0e2616e0 no tuto
+#107 SON Son : le morceau joue (partie « F »).
+#107 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#107 > touche 48 1062
+#107 DOIGT thumb_projects « マイプロジェクト »
+#108 ROUTE dialogue:projects | MODE pro | EMPREINTE 69dccf6610 | project=p-0e2616e0 no tuto
+#108 SON Son : le morceau joue (partie « F »).
+#108 > touche 294 724
+#108 DOIGT project_projet-1 « はじめてのビート »
+#109 ROUTE tab_Structure | MODE pro | EMPREINTE a07b22265b | project=projet-1 no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT CONTRAST « はじめに » 4.24:1 (needs 4.5:1, 12 sp)
+#109 > touche 174 1158
+#109 DOIGT tab_Sons « サウンド »
+#110 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c727e316ea | project=projet-1 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 534 1158
+#110 DOIGT tab_Plus « その他 »
+#111 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 59e285d7bd | project=projet-1 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 294 735
+#111 DOIGT plus_glossary « 聴いて覚える音楽の言葉 »
+#111 DIALOGUE 0.3 s
+#112 ROUTE dialogue:glossary | MODE pro | EMPREINTE d2870c06e3 | project=projet-1 no tuto
+#112 SON Son : rien ne joue.
+#112 LAYOUT CONTRAST « キック » 4.24:1 (needs 4.5:1, 16 sp)
+#112 LAYOUT CONTRAST « スネア » 4.24:1 (needs 4.5:1, 16 sp)
+#112 LAYOUT CONTRAST « ハイハット » 4.24:1 (needs 4.5:1, 16 sp)
+#112 LAYOUT CONTRAST « クラップ » 4.24:1 (needs 4.5:1, 16 sp)
+#112 LAYOUT CONTRAST « 808 » 4.37:1 (needs 4.5:1, 16 sp)
+#112 LAYOUT CONTRAST « ベース » 4.24:1 (needs 4.5:1, 16 sp)
+#112 > touche 294 135
+#112 DOIGT glossary_search « 言葉を探す（リバーブ、ドロップ…） »
+#112 DIALOGUE 0.2 s
+#113 ROUTE dialogue:glossary | MODE pro | EMPREINTE d2870c06e3 | project=projet-1 no tuto
+#113 SON Son : rien ne joue.
+#113 > ecris カットオフ
+#113 DIALOGUE 0.2 s
+#114 ROUTE dialogue:glossary | MODE pro | EMPREINTE c904a47c0e | project=projet-1 no tuto
+#114 SON Son : rien ne joue.
+#114 > retour
+#114 RETOUR
+#114 DIALOGUE 0.2 s
+#115 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 59e285d7bd | project=projet-1 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 531 1062
+#115 DOIGT thumb_share « 曲をシェア »
+#115 DIALOGUE 0.3 s
+#116 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 368af7bd00 | project=projet-1 no tuto
+#116 SON Son : rien ne joue.
+#116 > touche 325 761
+#116 DOIGT share_target_OFF « オフ »
+#116 DIALOGUE 0.2 s
+#117 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 8b2c6b9de2 | project=projet-1 no tuto
+#117 SON Son : rien ne joue.
+#117 LAYOUT OVERLAP « ほかのファイル » over the touchable « パネルを閉じる » (98 x 21 dp)
+#117 > touche 294 1134
+#117 DOIGT share_go «   シェア »
+#117 DIALOGUE 0.4 s
+#118 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 6448435760 | project=projet-1 no tuto
+#118 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#118 LAYOUT CONTRAST «   25% » 3.10:1 (needs 4.5:1, 14 sp)
+#118 > attends 10
+#118 DIALOGUE 0.2 s
+#119 ROUTE dialogue:share_progress | MODE pro | EMPREINTE f03c328cab | project=projet-1 no tuto
+#119 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#119 LAYOUT CONTRAST «   75% » 3.10:1 (needs 4.5:1, 14 sp)
+#119 > attends 6
+#119 PARTAGE はじめてのビート-曲-20261221-221956.m4a
+#119 DIALOGUE 1.9 s
+#120 ROUTE dialogue:« 曲をシェア · はじめてのビート-曲-20261221-22 » | MODE pro | EMPREINTE ae679de7ac | project=projet-1 no tuto
+#120 SON Son : rien ne joue.
+#120 > retour
+#120 RETOUR
+#120 DIALOGUE 0.2 s
+#121 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE d6be575fc6 | project=projet-1 no tuto
+#121 SON Son : rien ne joue.
+#121 LAYOUT CONTRAST « 目標：なし（目標ラウドネスはオフ） » 3.10:1 (needs 4.5:1, 13 sp)
+#121 LAYOUT CONTRAST « マイファイルを見る » 4.41:1 (needs 4.5:1, 14 sp)
+#121 LAYOUT CONTRAST « OK » 3.10:1 (needs 4.5:1, 14 sp)
+#121 > touche 508 777
+#121 DOIGT share_bilan_ok « OK »
+#121 DIALOGUE 0.2 s
+#122 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 7be7ece8a9 | project=projet-1 no tuto
+#122 SON Son : rien ne joue.
+#122 > touche 333 1062
+#122 DOIGT thumb_play « 曲を再生 »
+#123 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 90afd2116a | project=projet-1 no tuto
+#123 SON Son : le morceau joue (partie « A »).
+#123 > attends 12
+#124 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 7be7ece8a9 | project=projet-1 no tuto
+#124 SON Son : rien ne joue.
+#124 > touche 531 1062
+#124 DOIGT thumb_share « 曲をシェア »
+#124 DIALOGUE 0.3 s
+#125 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 907e010a17 | project=projet-1 no tuto
+#125 SON Son : rien ne joue.
+#125 LAYOUT OVERLAP « ミュージック › BenStudio に保存：
+⁨はじめてのビート-曲-20261221-221956.m4a⁩ » over the touchable « パネルを閉じる » (287 x 41 dp)
+#125 LAYOUT OVERLAP « 音量：−13.5、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » over the touchable « パネルを閉じる » (228 x 55 dp)
+#125 > retour
+#125 RETOUR
+#125 DIALOGUE 0.2 s
+#126 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 7be7ece8a9 | project=projet-1 no tuto
+#126 SON Son : rien ne joue.
+#126 > touche 294 925
+#126 DOIGT plus_mode « シンプルモードに切り替え »
+#127 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 7ddba3cc48 | project=projet-1 no tuto
+#127 SON Son : rien ne joue.
+#127 LAYOUT CONTRAST « 曲は変わりません。変わるのは画面と言葉だけ。選んだモードを覚えます。 » 3.10:1 (needs 4.5:1, 16 sp)
+#127 > touche 294 567
+#127 DOIGT mode_card_simple « シンプル »
+#128 ROUTE plus | MODE simple | EMPREINTE 55cdfc8e0b | project=projet-1 no tuto
+#128 SON Son : rien ne joue.
+#128 > touche 294 1158
+#128 DOIGT tab_simple_Clavier « 鍵盤 »
+#129 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f8772aff4b | project=projet-1 no tuto
+#129 SON Son : rien ne joue.
+#129 > touche 481 1158
+#129 DOIGT tab_simple_Envoyer « シェア »
+#130 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE e12751e6fc | project=projet-1 no tuto
+#130 SON Son : rien ne joue.
+#130 > touche 294 1158
+#130 DOIGT tab_simple_Clavier « 鍵盤 »
+#131 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f8772aff4b | project=projet-1 no tuto
+#131 SON Son : rien ne joue.
+#131 > touche 540 42
+#131 DOIGT top_play « このパートを再生 »
+#132 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6171fa921f | project=projet-1 no tuto
+#132 SON Son : la musique du projet joue en boucle.
+#132 > touche 60 790
+#132 DOIGT key_60 « C 4 »
+#133 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 79f2d961c3 | project=projet-1 no tuto
+#133 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#133 > touche 540 42
+#133 DOIGT top_play « 停止 »
+#134 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d04c269ea5 | project=projet-1 no tuto
+#134 SON Son : rien ne joue.
+#134 > touche 375 42
+#134 DOIGT top_mode « シンプルモード。タップでモードを変更。 »
+#135 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 2e33b21e3b | project=projet-1 no tuto
+#135 SON Son : rien ne joue.
+#135 LAYOUT CONTRAST « もっと深く：すべてのツール、構成、音、ミックス、ライブ。 » 2.78:1 (needs 4.5:1, 16 sp)
+#135 > touche 294 801
+#135 DOIGT mode_card_pro « プロ »
+#136 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9430ef40a1 | project=projet-1 no tuto
+#136 SON Son : rien ne joue.
+#136 > touche 540 42
+#136 DOIGT top_play « このパートを再生 »
+#137 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ecac30d104 | project=projet-1 no tuto
+#137 SON Son : la musique du projet joue en boucle.
+#137 > touche 60 900
+#137 DOIGT key_60 « C 4 »
+#138 ROUTE synth/tab_Sons | MODE pro | EMPREINTE beceb9906c | project=projet-1 no tuto
+#138 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#138 > touche 540 42
+#138 DOIGT top_play « 停止 »
+#139 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9430ef40a1 | project=projet-1 no tuto
+#139 SON Son : rien ne joue.
+#139 > fin
+#139 BENCH-VERDICT ok where=seat.fin
+#139 FIN : fin

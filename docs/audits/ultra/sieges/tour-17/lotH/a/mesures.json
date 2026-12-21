@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "X",
+  "options": {
+    "lang": "de",
+    "device": "tablet11Land",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "150",
+    "mission": "libre",
+    "timeout.minutes": "30",
+    "niveau": "X"
+  },
+  "mesures": {
+    "gestes": 130,
+    "images": 16,
+    "gestes_premier_son": 2,
+    "gestes_premier_partage": 62,
+    "touchers_a_vide": 12,
+    "touchers_desactives": 0,
+    "retours": 8,
+    "retours_immediats": 3,
+    "ecrans": 139,
+    "ecrans_revisites": 33,
+    "defilements_sans_toucher": 0,
+    "appels_aide": 4,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 465,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 11.2,
+      "simule": 2.4,
+      "jvm": 22.7,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "libre",
+  "resultat": "reussie",
+  "pourquoi": "fini par le testeur, 32 écrans différents, premier son en 2 geste(s) ; « Live » : 1 défi(s) avec étoiles"
+}

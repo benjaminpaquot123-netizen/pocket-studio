@@ -1,0 +1,14 @@
+Écran 2 (588x1278)
+texte « BenStudio » @ 242,35
+texte « Ton studio de musique, dans ta poche. » @ 330,80
+texte « Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ? » @ 294,155
+bouton (étincelles) « Fais-moi un morceau L'appli compose, tu écoutes et tu changes. » @ 294,293
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,488
+bouton (casque) « Écouter une démo Un morceau déjà prêt, pour découvrir ce qu'on peut faire. » @ 294,683
+bouton + « Partir de zéro Aucune note : une batterie et un synthé attendent les tiennes. » @ 294,863
+bouton (tête qui parle) « Extraire la voix d'une chanson Choisis une chanson du téléphone : l'appli sépare la voix, la batterie, la basse et le reste. » @ 294,1079
+bouton « Pad Live NOUVEAU Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite. » (quatre vagues) → [coupé] @ 294,1217
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

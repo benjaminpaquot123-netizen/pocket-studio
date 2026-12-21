@@ -6,7 +6,7 @@ Base lue : intégration `ccr-80af1a1b-mn0wec` à 32bd4b9ad. Audit de lecture : r
 
 - **183 défauts ouverts** : 0 bloquant, 3 graves, 65 gênes, 115 détails. 89 sont des doutes (« ouvert (doute) ») : le lot commence par les rejouer, et une bonne part sortira « déjà fait » (3 des 4 vieux doutes sondés l'étaient).
 - **27 fiches prêtes** dans `docs/lots/REP-*.md` : 26 lots et un micro-lot d'ouverture (REP-TEXTES-0). Aucun fichier n'est dans deux lots d'une même vague (prouvé par `verifie-fiches.py`).
-- **Recommandation : 10 discussions, chef non compris : 8 lots et 2 discussions d'entrée** (chacune mène un paquet, l'un empilé sur l'autre). Environ 26 h après la fin de la vague du tour 17, 330 à 420 $.
+- **Recommandation : 10 discussions, chef non compris : 8 lots et 2 discussions d'entrée** (chacune mène un paquet, l'un empilé sur l'autre). Environ 25 h après la fin de la vague du tour 17, 330 à 420 $.
 - **Ce qui part tout de suite** : REP-TEXTES-0, puis les 10 lots de la vague 1, pendant que le tour 17 finit. Ils s'écrivent sur leurs branches ; rien n'entre avant la fin de cette vague de testeurs.
 - **Le goulot** n'est pas le nombre de discussions : c'est la chaîne du tuto (5 lots l'un après l'autre) et l'entrée des paquets.
 - Les 3 graves : T16-01 et T16-02 (partage du dernier chapitre du tuto, REP-BANC-SIEGES), T12-51 (« → Pad » : on ne voit pas où est parti le son, REP-PLANCHE). Ils entrent dans le premier paquet.
@@ -14,7 +14,7 @@ Base lue : intégration `ccr-80af1a1b-mn0wec` à 32bd4b9ad. Audit de lecture : r
 Relancer les contrôles :
 ```
 python3 docs/audits/ultra/prep-reparations/verifie-fiches.py            # fiches contre plan, conflits, ordre
-python3 docs/audits/ultra/prep-reparations/verifie-fiches.py selftest   # 5 fautes plantées, 5 vues
+python3 docs/audits/ultra/prep-reparations/verifie-fiches.py selftest   # 10 fautes plantées, 10 vues
 python3 docs/audits/ultra/prep-reparations/simule.py                    # comparaison 4, 6, 8, 10
 scripts/bench/lots-ouverts.sh rep                                       # lots en cours : fichiers communs, branches réelles
 ```
@@ -23,7 +23,7 @@ scripts/bench/lots-ouverts.sh rep                                       # lots e
 
 A/ = `app/src/main/java/com/pocketstudio/app/` ; T/ = `app/src/test/java/com/pocketstudio/app/` ; B/ = `app/src/benTest/java/com/pocketstudio/bentest/` ; BT/ = `app/src/test/java/com/pocketstudio/bentest/` ; PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/` ; TM/ = `project-model/src/test/kotlin/com/pocketstudio/model/` ; I/ = `project-model/src/main/resources/i18n/` ; RS/ = `project-model/src/main/resources/` ; U/ = `ui-components/src/main/java/com/pocketstudio/ui/` ; C/ = `engine/src/main/cpp/core/`.
 
-Preuves complètes, dans `docs/audits/ultra/prep-reparations/` : `R1-tuto.md`, `R2-tuto-details.md`, `R3-instruments.md`, `R4-coquille.md`, `R5-morceau-export.md`, `R6-live-remix-moteur.md`, `R7-promesses-retours.md`, `R8-banc.md`. Défauts déjà faits, avec leur preuve : `DEJA-FAITS.md` (169 lignes) et les lignes « déjà fait » des R1 à R8.
+Preuves complètes, dans `docs/audits/ultra/prep-reparations/` : `R1-tuto.md`, `R2-tuto-details.md`, `R3-instruments.md`, `R4-coquille.md`, `R5-morceau-export.md`, `R6-live-remix-moteur.md`, `R7-promesses-retours.md`, `R8-banc.md`. Défauts déjà faits, avec leur preuve : `DEJA-FAITS.md` (192 lignes) et les lignes « déjà fait » des R1 à R8.
 
 ## 3. Les lots
 
@@ -31,7 +31,7 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 
 | Vague | Lot | Sujet | Défauts | Durée | Prix | Après |
 |---|---|---|---|---|---|---|
-| 0 | [REP-TEXTES-0](../../lots/REP-TEXTES-0.md) | déclarer les 20 fichiers de textes neufs (`I18n.kt`) | 0 | 15 min | 2 $ | rien |
+| 0 | [REP-TEXTES-0](../../lots/REP-TEXTES-0.md) | déclarer les 20 fichiers de textes neufs (`I18n.kt`) ; passer le fil de « Voir » après « → Pad » (T12-51) | 0 | 25 min | 4 $ | rien |
 | 1 | [REP-COUPE](../../lots/REP-COUPE.md) | l'écran Remix et l'écran de découpe | 13 : 4 gênes, 9 détails | 135 min | 19 $ | rien |
 | 1 | [REP-BANC-SIEGES](../../lots/REP-BANC-SIEGES.md) | le banc des sièges : ce que HumanTester fait et lit | 6 : 2 graves, 1 gêne, 3 détails | 135 min | 10 $ | rien |
 | 1 | [REP-GUIDE](../../lots/REP-GUIDE.md) | le Guide | 6 : 3 gênes, 3 détails | 125 min | 10 $ | rien |
@@ -42,7 +42,7 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 | 1 | [REP-PARTAGE](../../lots/REP-PARTAGE.md) | la feuille Partager, le bilan d'export, Mes exports | 7 : 1 gêne, 6 détails | 110 min | 11 $ | rien |
 | 1 | [REP-PADLIVE](../../lots/REP-PADLIVE.md) | Pad Live et ses défis | 10 : 2 gênes, 8 détails | 110 min | 15 $ | rien |
 | 1 | [REP-TUTO-1](../../lots/REP-TUTO-1.md) | le tuto : ce que fait le chapitre (TutoController) | 7 : 7 gênes | 105 min | 11 $ | rien |
-| 2 | [REP-MOTS](../../lots/REP-MOTS.md) | les mots coupés ou étrangers, le Live, les pistes audio | 11 : 2 gênes, 9 détails | 135 min | 16 $ | COUPE, GUIDE, MIX, PARTAGE, RVM |
+| 2 | [REP-MOTS](../../lots/REP-MOTS.md) | les mots coupés ou étrangers, le Live, les pistes audio | 11 : 2 gênes, 9 détails | 135 min | 16 $ | COUPE, GUIDE, MIX, RVM |
 | 2 | [REP-ASSISTANT](../../lots/REP-ASSISTANT.md) | l'assistant « Fais-moi un morceau », Mes sons et les noms donnés d'office | 12 : 3 gênes, 9 détails | 120 min | 17 $ | rien |
 | 2 | [REP-AIDE](../../lots/REP-AIDE.md) | les aides « ? », le projecteur, le glossaire | 8 : 1 gêne, 7 détails | 110 min | 13 $ | GUIDE, MIX, PARTAGE |
 | 2 | [REP-BANC-SCRIPTS](../../lots/REP-BANC-SCRIPTS.md) | les scripts du banc des sièges | 4 : 4 détails | 105 min | 8 $ | rien |
@@ -51,28 +51,33 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 | 2 | [REP-TESTS](../../lots/REP-TESTS.md) | les tests qui tombent sans raison | 5 : 3 gênes, 2 détails | 100 min | 9 $ | rien |
 | 2 | [REP-ECOUTE](../../lots/REP-ECOUTE.md) | l'écoute en direct et le moteur | 4 : 2 gênes, 2 détails | 90 min | 8 $ | rien |
 | 2 | [REP-SYNTHE](../../lots/REP-SYNTHE.md) | la grille des notes, le synthé, l'acid | 6 : 1 gêne, 5 détails | 80 min | 10 $ | RVM |
-| 3 | [REP-TUTO-3](../../lots/REP-TUTO-3.md) | le tuto : les textes des parcours | 8 : 3 gênes, 5 détails | 120 min | 13 $ | BANC-SIEGES, MIX, MOTS, PARTAGE, TUTO-1, TUTO-2 |
+| 3 | [REP-TUTO-3](../../lots/REP-TUTO-3.md) | le tuto : les textes des parcours | 8 : 3 gênes, 5 détails | 120 min | 13 $ | BANC-SIEGES, MIX, MOTS, TUTO-1, TUTO-2 |
 | 3 | [REP-APPROOT](../../lots/REP-APPROOT.md) | la coquille : AppRoot et AppSpaces | 6 : 5 gênes, 1 détail | 115 min | 10 $ | AIDE, MIX |
 | 3 | [REP-BARRES](../../lots/REP-BARRES.md) | les barres du haut et du pouce, Mes projets, le mot « morceau » | 7 : 1 gêne, 6 détails | 105 min | 11 $ | ASSISTANT, MIX, RVM, TESTS |
-| 3 | [REP-ACCUEIL](../../lots/REP-ACCUEIL.md) | l'accueil et la bienvenue | 5 : 1 gêne, 4 détails | 80 min | 9 $ | MOTS, PARTAGE |
+| 3 | [REP-ACCUEIL](../../lots/REP-ACCUEIL.md) | l'accueil et la bienvenue | 5 : 1 gêne, 4 détails | 80 min | 9 $ | rien |
 | 4 | [REP-TUTO-4](../../lots/REP-TUTO-4.md) | le tuto : les gestes de « Fais-le pour moi » à revoir | 6 : 1 gêne, 5 détails | 95 min | 10 $ | ACCUEIL, AIDE, GUIDE, TUTO-1, TUTO-2, TUTO-3 |
 | 5 | [REP-CAPTURES](../../lots/REP-CAPTURES.md) | les captures d'écran périmées | 1 : 1 gêne | 85 min | 4 $ | tous les autres |
 | 5 | [REP-TUTO-5](../../lots/REP-TUTO-5.md) | le tuto : les finitions du panneau | 6 : 6 détails | 85 min | 10 $ | AIDE, BARRES, TUTO-1, TUTO-2, TUTO-3, TUTO-4 |
 
 21 lots sur 26 dépassent les 90 minutes visées (jusqu'à 135). C'est assumé : graves et gênes seules demandent 62 minutes par lot en moyenne, les détails sont en fin de liste, et « rends la main » les coupe sans rien perdre. Quatre lots ont moins de 6 défauts (BANC-SCRIPTS, ECOUTE, ACCUEIL, TESTS), plus REP-CAPTURES qui n'a qu'une tâche : c'est la séparation des fichiers qui l'impose.
 
+`StemBoardScreen.kt` et `RemixScreen.kt` : REP-TEXTES-0 d'abord (un paramètre facultatif, rien de visible), puis REP-PLANCHE pour l'un et REP-COUPE pour l'autre.
+
+Doublons probables, comptés deux fois et toujours dans le même lot : T16-02 et T12-49, T18-STEM et L-R1, T12-85 et SEA-73. Une seule correction chacun.
+
 Un seul propriétaire pour chaque fichier que tout le monde touche : `I18n.kt` = REP-TEXTES-0 ; `RhythmViewModel.kt` = REP-RVM ; `AppRoot.kt` et `AppSpaces.kt` = REP-APPROOT ; `TopBar.kt` = REP-BARRES ; `Spaces.kt` : aucun lot n'en a besoin, il reste libre pour le tour 17. `scripts/ci/shards.py` : REP-BANC-SIEGES, puis REP-TUTO-3.
 
 Textes et captures, pour que dix lots ne se marchent pas dessus :
 - chaque lot écrit ses textes dans son propre fichier `I/<langue>/rep_<lot>.json` (`tuto_repN.json` pour le tuto), déjà déclaré par REP-TEXTES-0 ;
-- une clé devenue orpheline dans le json d'un autre n'est pas retirée par le lot : il la cite dans son « fini », et la discussion d'entrée lance `python3 scripts/i18n/purge-orphans.py` une fois sur le paquet fusionné ;
+- une clé devenue orpheline dans le json d'un autre n'est pas retirée par le lot : il la cite dans son « fini », et la discussion d'entrée lance `python3 scripts/i18n/purge-orphans.py` une fois sur le paquet fusionné, avant le pré-vol. D'ici là, le seul rouge admis dans un lot est `I18nCatalogTest.noTranslationIsLeftUnused`, et seulement pour ces clés-là ;
+- les textes du tuto restent aux seuls lots tuto : la part tuto de REV-L1213 (japonais) et de T12-24 (arabe) est faite par REP-TUTO-3, avec les mots choisis par REP-PARTAGE et REP-MOTS ;
 - aucun lot ne commite de capture (la comparaison de la CI ne bloque pas) ; REP-CAPTURES les refait toutes, en tout dernier.
 
 ## 4. Le tour 17
 
 La vague TOUR-17-LIBRE joue le code 3cae7f63c. Règle : pendant une vague, rien n'entre dans l'appli ni dans le banc.
 
-- **Partent sans l'attendre** : REP-TEXTES-0, les 10 lots de la vague 1 et, dès que leurs prédécesseurs sont entrés, les 9 de la vague 2. Pendant la vague, les lots partent de la tête de `eq/rep-textes-0` (micro-lot testé, non entré), puis fusionnent l'intégration avant leur « fini ».
+- **Partent sans l'attendre** : REP-TEXTES-0, les 10 lots de la vague 1 et 5 de la vague 2 qui n'attendent personne (ASSISTANT, TESTS, ECOUTE, MORCEAU, BANC-SCRIPTS). Les 4 autres (AIDE, MOTS, SYNTHE, TUTO-2) attendent l'entrée d'un lot de la vague 1, donc la fin de la vague de testeurs. Pendant la vague, les lots partent de la tête de `eq/rep-textes-0` (micro-lot testé, non entré), puis fusionnent l'intégration avant leur « fini ».
 - **Attendent son tri** : REP-APPROOT, REP-BARRES, REP-ACCUEIL. Ce sont les fichiers de navigation, donc ceux que le tour 17 visera. Le tri ajoute ses défauts à ces trois fiches **avant** leur ouverture, jamais par message ; au-delà de 15 défauts, un second lot suit le premier.
 - **Places gardées** : après la vague 1, il reste des places libres pour des lots `T17-…` neufs. Avant d'en ouvrir un : `scripts/bench/lots-ouverts.sh --libres <fichiers>`. Un défaut du tour 17 qui tombe dans un fichier d'un lot ouvert attend l'entrée de ce lot.
 - **Un grave du tour 17** passe avant les vagues 2 et 3.
@@ -113,18 +118,18 @@ Calcul par `simule.py`, une prévision et pas une mesure. Hypothèses : durées 
 
 | Discussions | dont lots | Tout fini | Hors tuto et captures | Avec 6 lots du tour 17 | Prix | Fichiers en conflit |
 |---|---|---|---|---|---|---|
-| 4 (1 entrée) | 3 | 32 h | 22 h | 32 h | ~345 $ | 0 |
-| 6 (2 entrées) | 4 | 27 h | 17 h | 27 h | ~355 $ | 0 |
-| 8 (2 entrées) | 6 | 26,5 h | 16 h | 26 h | ~355 $ | 0 |
-| **10 (2 entrées)** | **8** | **26 h** | **15 h** | **27 h** | **~355 $** | **0** |
+| 4 (1 entrée) | 3 | 29 h | 19 h | 32 h | ~345 $ | 0 |
+| 6 (2 entrées) | 4 | 26 h | 15 h | 27 h | ~355 $ | 0 |
+| 8 (2 entrées) | 6 | 27 h | 17 h | 26 h | ~355 $ | 0 |
+| **10 (2 entrées)** | **8** | **24,5 h** | **14 h** | **25 h** | **~355 $** | **0** |
 
 **Réponse recommandée : 10.** Deux vérités à ne pas cacher :
 - de 6 à 10, le gain n'est que d'une à deux heures, dans la marge d'erreur du calcul : le tuto se fait à la file, et les paquets entrent un par un ;
 - 10 ne coûte pas plus cher (mêmes lots, mêmes paquets) et n'ajoute aucun conflit de fichier. Il sert surtout maintenant, pendant que le tour 17 ferme la porte : 10 lots s'écrivent en même temps au lieu d'attendre.
 
-Le levier qui compte plus que le nombre : la deuxième discussion d'entrée (31 h avec une seule, 26 h avec deux, à 10 discussions). Quand il n'y a plus de lot ouvrable, on ne remplit pas les places pour les remplir.
+Le levier qui compte plus que le nombre : la deuxième discussion d'entrée (28 h avec une seule, 24,5 h avec deux, à 10 discussions). Quand il n'y a plus de lot ouvrable, on ne remplit pas les places pour les remplir.
 
-**Prix prévu** : lots 296 $ + REP-TEXTES-0 2 $ + 11 paquets à environ 4 $ (hypothèse) + 4 réparations à 1 à 5 $ (mesuré 0,90 à 4,71 $) : environ 355 $, fourchette 330 à 420 $. Hors lots du tour 17. Les doutes qui sortent « déjà fait » le feront baisser.
+**Prix prévu** : lots 296 $ + REP-TEXTES-0 4 $ + 11 à 14 paquets à environ 4 $ (hypothèse) + 4 réparations à 1 à 5 $ (mesuré 0,90 à 4,71 $) : environ 355 à 365 $, fourchette 330 à 420 $. Hors lots du tour 17. Les doutes qui sortent « déjà fait » le feront baisser.
 
 **Si le quota serre** : la décision du 2026-12-11 (`docs/DECISIONS.md:2018`) ne réparait que bloquants et graves. Ce plan prépare tout, dans l'ordre graves, gênes, détails. S'arrêter après les gênes : 24 lots, environ 154 $ au lieu de 296 $ (REP-BANC-SCRIPTS et REP-TUTO-5 n'ont que des détails). Recommandé : tout faire, parce que rouvrir plus tard 24 discussions pour les mêmes fichiers repaierait leur lecture d'arrivée.
 
@@ -179,7 +184,7 @@ Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-
 1. **Rouge sur un test d'une autre zone** : c'est la cause la plus fréquente des paquets rouges (I18nCatalogTest, KoreanRegisterTest, tuto en arabe). Parade : `garde-transverse.sh` dans chaque fiche, et `:project-model:test` en entier.
 2. **Fiche trop étroite** : un fichier oublié fait dire « bloqué ». Les tests anciens touchés viennent d'une recherche de texte, la liste peut manquer un nom. Le chef vérifie avec `lots-ouverts.sh --libres` avant de réécrire la fiche.
 3. **Doutes déjà faits** : 89 lignes. Un test vert d'emblée ferme la ligne ; il ne faut rien « réparer » pour rien.
-4. **Branches parties d'une base non entrée** pendant le tour 17 : la base n'ajoute que des noms de fichiers à une liste, le risque est faible ; tout lot fusionne l'intégration avant « fini ».
+4. **Branches parties d'une base non entrée** pendant le tour 17 : la base n'ajoute que des noms de fichiers à une liste et un paramètre facultatif sans effet, le risque est faible ; tout lot fusionne l'intégration avant « fini ».
 5. **Chaîne du tuto** : un lot tuto rouge retarde tous les suivants. Ne jamais en ouvrir deux.
 6. **Paquets empilés** : un rouge en bas oblige à refaire celui du dessus. Au-delà de 2 rouges de suite, revenir à un paquet à la fois.
 7. **Le tour 17 peut trouver un grave** dans un fichier d'un lot ouvert : on attend l'entrée du lot, on ne modifie pas sa fiche en route.
@@ -187,15 +192,29 @@ Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-
 ## 11. Ce qui n'a pas pu être vérifié
 
 - Les défauts ont été jugés en lisant le code, les tests et l'historique. Seuls les deux tests rouges du § 7 ont tourné. Aucune CI, aucun self-test du banc, aucun siège, aucune écoute.
-- « Déjà fait » : sondage de 12 lignes sur 165, une seule est tombée (SONS-01, dont le test est `@Ignore` ; elle est rouverte dans REP-TUTO-3). Le reste peut cacher un ou deux cas semblables.
+- « Déjà fait » : sondage de 12 lignes sur les 165 premières, une seule est tombée (SONS-01, dont le test est `@Ignore` ; elle est rouverte dans REP-TUTO-3). Le reste peut cacher un ou deux cas semblables.
 - « Déjà fait » par lecture seulement, sans test qui les nomme : L-T5, « Notes fantômes », TUTOB-49, TUTOB-65, CAP-AIDE, CAP-PLACE, L-B4(c), PROM-112, REV-L691, L1111, L1137, L1197, L1199.
-- `RemixParcoursTelephoneReferenceTest`, cité comme preuve de L-R7, est introuvable dans l'arbre.
 - La justesse des mots (T12-24, T12-26) demande un lecteur de chaque langue. Les défauts d'affichage à 130 % ne se tranchent que sur capture.
 - RET-326 et RET-327 : le geste exact de Benjamin n'est pas connu ; le code permet le saut.
 - Les instables (REP-TESTS) n'ont pas été reproduits. Les 316 captures périmées viennent d'une CI du 2026-12-17.
+- `pre-vol.sh rep <zone>` : essayé dans une copie jetable jusqu'aux contrôles du rapport et de la relecture, acceptés ; son passage complet avec le SDK Android n'a pas été mené.
+- `verifie-fiches.py` ne voit pas : un fichier oublié dans une fiche, une phrase d'acceptation fausse, un conflit de sens entre deux lots sans fichier commun, un nom de test juste mais hors sujet.
+- T12-38 : le message d'annulation ne s'affiche qu'en Simple (`A/ui/AppRoot.kt:3129`) ; le cas Pro reste à trancher.
 - Durées et prix : modèle tiré des coûts passés, pas une mesure. Le prix d'une discussion d'entrée est une hypothèse.
 
 **Ce qui n'est pas vert** : les 3 graves (T12-51, T16-01, T16-02), les 4 instables de REP-TESTS côté CI, les 316 captures périmées.
+
+## Relecture neuve
+
+Faite le 2026-12-21 par un sous-agent qui n'avait rien écrit, sur f63b5867b. Corrigé depuis :
+- T12-51 ne pouvait pas être fini par REP-PLANCHE sans un fichier de REP-COUPE : le fil est posé par REP-TEXTES-0 ;
+- les fiches disent maintenant d'où partir pendant le tour 17, donnent l'appel exact du pré-vol, son rapport et sa relecture, le pré-vol « textes » et le seul rouge admis ;
+- « demander au chef et attendre » contredisait `CLAUDE.md` : un seul message, à la fin ;
+- REP-PARTAGE et REP-MOTS avaient des textes du tuto dans leur zone : retirés ;
+- 34 numéros des tours 9 et 11 n'avaient aucun statut : ajoutés à `DEJA-FAITS.md` avec leur test (F084 et F086 : un rapport seulement) ;
+- cinq contrôles de plus dans `verifie-fiches.py`, chacun avec sa faute plantée.
+
+Ces corrections ont repassé les contrôles automatiques, pas une seconde relecture.
 
 ## 12. Les 183 défauts ouverts
 
@@ -229,7 +248,7 @@ La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est
 | T12-49 | ouvert (doute) | gêne | REP-BANC-SIEGES | Export d'un morceau de 8 pistes : le compteur ne reste pas figé à 100 % ; au banc, l'export finit en temps raisonnable | Tri du tour 16 : 8 sièges (TRI.md:13) et T16-02 « banc ? à prouver » (TRI.md:20, noté grave) ; aucun commit trouvé qui le règle (dernier sur l'export … | R8 |
 | T12-50 | ouvert (doute) | détail | REP-BANC-SIEGES | Banc : après un geste, l'écran s'écrit sans avoir à taper « attends 5 » | Seul le premier écran est attendu (T/human/HumanTester.kt:688, :704 `firstScreen`) ; écran vide après un geste encore noté au tour 9 (t9-07, t9-27) | R8 |
 | T12-48 | ouvert (doute) | détail | REP-BANC-SIEGES | Banc : la vue texte écrit chaque ligne une seule fois et dit les notes pointées | T/human/ScreenText.kt : seul le nombre de notes dessinées est dit (29449adb9), rien sur les pointées ; ligne doublée revue au tour 9, sortie … | R8 |
-| T15-Ia | ouvert (doute) | détail | REP-BANC-SIEGES | Au banc, la feuille « Ta prise » arrive au bon coup, et « Écouter un exemple » du glossaire s'entend | siège Ia, tour 15 : banc soupçonné ; prouver sans banc, sinon le dire au chef | (reste) |
+| T15-Ia | ouvert (doute) | détail | REP-BANC-SIEGES | Au banc, la feuille « Ta prise » arrive au bon coup, et « Écouter un exemple » du glossaire s'entend | siège Ia, tour 15 : banc soupçonné ; prouver sans banc, sinon le dire dans le « fini » | (reste) |
 | T12-47 | ouvert | détail | REP-BANC-SCRIPTS | Banc : une commande autre que human-act lancée par un siège est refusée, ou signalée par la sortie de siège | scripts/bench/sortie-de-siege.py:11-12 ne regarde que les fichiers changés ; rien sur les commandes dans scripts/ ; tri-tour16/TRI.md:13 : 9 sièges | R8 |
 | T12-88 | ouvert | détail | REP-BANC-SCRIPTS | Banc : `mesures.json` existe quand le siège écrit son rapport, et ses buts disent le même verdict que lui | scripts/human-tester.sh:70-79 : seat-metrics.py ne part qu'à la fin du lot (trap EXIT). L'écart de verdict n'est pas rejouable | R8 |
 | T12-89 | ouvert | détail | REP-BANC-SCRIPTS | Banc : le self-test finit dans la limite du shell (10 min), ou reprend où il s'est arrêté | scripts/bench/selftest.sh : 4 passes Gradle enchaînées, sans reprise (seulement `--cas`) ; docs/AIDE-FUSIONS-TESTS.md:100 dit environ 40 min. … | R8 |

@@ -178,3 +178,35 @@ Ajoutés après sondage des vieilles lignes de `docs/REVIEW.md` (R7 les laissait
 | REV-L630 (colonne Remix coupée absente de la frise) | R7 | `PM/Scenes.kt:126` (`shows()`) | `L28RemixMutedColumnTest` |
 | REV-L993 (niveau du Live jamais réestimé) | R7 | 08011ca6c, `watchSoundForLiveDrive` | `LiveDriveEstimateTest` |
 | REV-L1005 (bouton « largeur » qui craque) | R7 | 828793c56, `spreadNow_` dans `Effects.cpp` | `testWidenerSpreadGlides` (`engine/host-tests/leads2_tests.inc:626`) |
+
+Ajoutés après la relecture neuve (listes du tour 9 et du tour 11 qui n'avaient reçu aucun statut) ; commits et classes retrouvés dans le dépôt, rien de rejoué :
+
+| Défaut | Commit | Test |
+|---|---|---|
+| mo1, mo10 | 51107253c, d1cc34105 | Tour11SPartRowWordsTest |
+| mo2 | 43c7809d, 5b83173f | Tour11NoGreenChoiceTest |
+| mo4 (reste) | 4c92ec13, 450954c5 | Tour11NoTechWordTest |
+| mo4 (espaces) | 432e3250, 8a12b570 | Tour11SpacesWordsTest |
+| mo6, mo7 | b824b981, 779a1748 | T11RControllerRowsFadeTest |
+| mo9 (hindi) | 9463d730 | T11T2TextsTest |
+| mo11 | d99a7a1e, c7d851f0 | Tour11R2PadLiveDefiTest |
+| mo12, mo13 | cc385aaf, 4bb17bd2 | T11RPadLiveFitTest |
+| mo15 | 32cb8356, 990fcaa4 | T11RLiveModeBarTest |
+| mo17 | 8067e576, 9820ce5e | T11RRecordBarTest |
+| mo20 | f5d93c56d, 62ea58a1e | Tour11SAcidHeaderTest |
+| mo22 | b48dd7881, 46833b510 | Tour11SMixEntryWordsTest |
+| mo25 | 3b4e893f, 01fa5119, 4d78c8a4, 0c032d9a | Tour11RestesTileNameTest, Tour11TopBarNameTest |
+| mo26 | 5e77a066, 1ba747a6 | Tour11BarsWordTest |
+| mo27 | (test seul) | LinkRowEverywhereTest |
+| MISC-19, A4-L8 | c9451c50, 4126285b | T11RPadNamesOneSizeTest |
+| BANC-2, MISC-15 | (test seul) | Tour9MixCapturesTest |
+| F078 | 60842d8f | Tour9L16TutoOrderNamesTest |
+| F081 | (test seul) | Tour9L16TextsTest |
+| F089, F099 | 77e1c53e, a2ccda05 | Tour9L16ShareTextsTest |
+| F093 | (test seul) | Tour9L16LongPressStateTest |
+| G-2, MISC-03 | f780b356, 282d6e4c | Tour11LaunchLandTest |
+| V11, N17 | (test seul) | Tour9TutoPanelBelowTopTest, Tour9TutoL5aCourseTest |
+| FIN-2 | 6b3382d2, da9733ba | T11Fin2ConsignesFitTest |
+| FIN-3 | 1fbac852, 6e04c58c | T11T2TextsTest |
+
+Même origine, sans test qui les nomme (lecture de `docs/audits/ultra/rapports/i18n.md`) : F084 (non reproduit, l. 9) et F086 (fait, l. 10). mo27 : le bouton de lien n'a pas été recompté écran par écran.

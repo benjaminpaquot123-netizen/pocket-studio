@@ -3,10 +3,12 @@
 
 Proves that no file sits in two lots of the same wave, that each hot file has one lot per wave
 (one lot at all for the six shared ones), that paths exist, that a card holds in 40 lines, that a
-defect is in one lot only, and that the plan's table and the cards agree. Prints, for a rolling
+defect is in one lot only, that a lot outside the tuto holds no tuto text, that the test classes
+and the pre-flight call named by the card are right, and that the plan (lot, length, price) and the
+cards agree. Prints, for a rolling
 opening, which lot must have entered before which other. `selftest` plants faults and must see them.
 """
-import fnmatch, glob, os, re, sys, shutil, tempfile
+import fnmatch, glob, os, re, sys, shutil, subprocess, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 PLAN = os.path.join(ROOT, "docs/audits/ultra/PLAN-REPARATIONS.md")
@@ -30,7 +32,9 @@ def card(path):
     fresh = [q for t in re.findall(r"`([^`]+/[^`]+)`", new) for q in braces(t)]
     fresh += re.findall(r"`(Rep\w+\*Test\.kt)`", new)
     ids = re.findall(r"^\d+\. \*\*([^*]+)\*\*", text, re.M)
-    return dict(name=name, wave=int(wave[1]) if wave else 0, old=pats, new=fresh, ids=ids,
+    end = "\n".join(l for l in text.split("\n") if l.startswith(("Fin :", "Puis :", "`scripts/bench/")))
+    size = re.search(r"Durée prévue (\d+) min, prix prévu (\d+) \$", text)
+    return dict(name=name, end=end, size=size.groups() if size else None, wave=int(wave[1]) if wave else 0, old=pats, new=fresh, ids=ids,
                 lines=text.count("\n") + (not text.endswith("\n")))
 
 
@@ -52,6 +56,8 @@ def shared(a, b):
 
 def check(folder, plan=True):
     bad = []
+    tree = subprocess.run(["git", "-C", ROOT, "ls-files", "*.kt"], capture_output=True, text=True, check=True).stdout
+    known = {os.path.basename(f)[:-3] for f in tree.split()} | {f[:-3] for f in TO_COME}
     cards = [card(p) for p in sorted(glob.glob(os.path.join(folder, "REP-*.md")))]
     for c in cards:
         c["files"] = files(c["old"])
@@ -61,6 +67,15 @@ def check(folder, plan=True):
             bad.append(f"{c['name']} : aucun fichier lu")
         bad += [f"{c['name']} : fichier introuvable {f}" for f in c["files"]
                 if not os.path.exists(os.path.join(ROOT, f)) and os.path.basename(f) not in TO_COME]
+        if "TUTO-" not in c["name"]:
+            bad += [f"{c['name']} : texte du tuto {f}" for f in sorted(c["files"])
+                    if re.search(r"/i18n/[^/]+/tuto[^/]*\.json$|/resources/tutos/", f)]
+        bad += [f"{c['name']} : classe de test introuvable {t}"
+                for t in sorted(set(re.findall(r"(?<![\w*-])[A-Z]\w+Test\b(?!\*)", c["end"])) - known)]
+        if "« fichiers:" not in c["end"]:
+            bad.append(f"{c['name']} : ligne « fichiers: » du rapport non demandée")
+        if f"pre-vol.sh rep {c['name'][4:].lower()}`" not in c["end"]:
+            bad.append(f"{c['name']} : appel du pré-vol absent ou faux")
     order = {}
     for i, a in enumerate(cards):
         for b in cards[i + 1:]:
@@ -85,7 +100,10 @@ def check(folder, plan=True):
                 bad.append(f"{d} : dans {place[d]} et {c['name']}")
             place[d] = c["name"]
     if plan:
-        table = dict(re.findall(r"^\| ([A-Za-z0-9+-]+) \| ouvert[^|]*\|[^|]*\| (REP-[A-Z0-9-]+) \|", open(PLAN, encoding="utf-8").read(), re.M))
+        doc = open(PLAN, encoding="utf-8").read()
+        table = dict(re.findall(r"^\| ([A-Za-z0-9+-]+) \| ouvert[^|]*\|[^|]*\| (REP-[A-Z0-9-]+) \|", doc, re.M))
+        size = {n: (d, p) for n, d, p in re.findall(r"^\| \d \| \[(REP-[A-Z0-9-]+)\].*?\| (\d+) min \| (\d+) \$ \|", doc, re.M)}
+        bad += [f"{c['name']} : durée ou prix, plan {size.get(c['name'])}, fiche {c['size']}" for c in cards if size.get(c["name"]) != c["size"]]
         bad += [f"{d} : plan {table.get(d)}, fiche {place.get(d)}" for d in sorted(set(table) | set(place)) if table.get(d) != place.get(d)]
     return cards, order, bad, place
 
@@ -98,9 +116,14 @@ def selftest():
         "fichier introuvable": ("REP-MIX", "## Fichiers permis\n", "## Fichiers permis\n`app/src/Nulle.kt` ; "),
         "défaut en double": ("REP-MIX", "1. **", "1. **T12-51** x\n2. **"),
         "trop long": ("REP-MIX", "## Interdits", "\n" * 30 + "## Interdits"),
+        "texte du tuto hors tuto": ("REP-MOTS", "/ar/{nav,", "/ar/{tuto,nav,"),
+        "classe de test absente": ("REP-PLANCHE", "et : BoardAnswerInSightTest", "et : NullePartTest"),
+        "pré-vol faux": ("REP-MIX", "pre-vol.sh rep mix`", "pre-vol.sh`"),
+        "rapport sans fichiers": ("REP-MIX", "« fichiers: <ceux de la fiche> », ", ""),
+        "durée changée": ("REP-MIX", "Durée prévue 1", "Durée prévue 9"),
     }
     ok = True
-    base = set(check(src, plan=False)[2])
+    base = set(check(src)[2])
     for what, (lot, a, b) in faults.items():
         with tempfile.TemporaryDirectory() as d:
             for p in glob.glob(os.path.join(src, "REP-*.md")):
@@ -109,7 +132,7 @@ def selftest():
             t = open(p, encoding="utf-8").read()
             assert a in t, (what, a)
             open(p, "w", encoding="utf-8").write(t.replace(a, b, 1))
-            seen = [b for b in check(d, plan=False)[2] if b not in base]
+            seen = [b for b in check(d)[2] if b not in base]
             print(f"{'vu' if seen else 'PAS VU'} : {what} ({seen[0] if seen else '-'})")
             ok &= bool(seen)
     return ok

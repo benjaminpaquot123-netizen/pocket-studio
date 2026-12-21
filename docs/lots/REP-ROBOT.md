@@ -1,6 +1,6 @@
 # REP-ROBOT : le robot de BenStudio Test
 
-Rôle : CORRECTEUR. Vague 1. Branche `eq/rep-robot`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 125 min, prix prévu 10 $.
+Rôle : CORRECTEUR. Vague 1. Branche `eq/rep-robot`, partie de la tête de `eq/rep-textes-0` tant que la vague du tour 17 joue, sinon de l'intégration `ccr-80af1a1b-mn0wec` ; fusionner l'intégration avant la relecture. Durée prévue 125 min, prix prévu 10 $.
 N'attend ni le tour 17 ni un autre lot, sauf REP-TEXTES-0. Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
 
 ## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
@@ -15,14 +15,15 @@ Détail de chaque ligne : `docs/audits/ultra/prep-reparations/R6-live-remix-mote
 
 ## Fichiers permis
 `app/src/benTest/java/com/pocketstudio/bentest/{BenTestActivity,ToutTester,ScenariosTour10,ScenariosRemix,ScenariosRemixMp3,Oreille,Reprise,Recette,Rapport}.kt` ; `app/src/test/java/com/pocketstudio/bentest/{AvantDepartTest,RobotV21Test,Tour10BenTestTest,ScenariosRemixTest,ScenariosRemixDureeTest,BancSonneV36Test,V18BenTestTest,ClassementFauteTest,RapportZipTest,RemixParcoursVraieAppliTest}.kt`
-Neufs : tests `RepRobot*Test.kt` ; notes `docs/decisions/rep-robot.md`.
+Neufs : tests `RepRobot*Test.kt` ; `docs/decisions/rep-robot.md` ; `docs/audits/ultra/rep-robot-rapport.md` et `docs/audits/ultra/rep-robot-relecture.md`.
 ## Interdits
-Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18n.kt`, `scripts/ci/shards.py`. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté.
+Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18n.kt`, `scripts/ci/shards.py`. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté, aucun test neuf qui hérite de `HumanTester`.
 
 ## Travail et tests de fin
 Par défaut : commit « rouge: <sujet> », puis « vert: <même sujet> ». État écrit « tenté », jamais « corrigé ». Les détails passent après tout le reste ; au message « rends la main », finir le défaut en cours et dire ce qui reste.
-Fin : `scripts/bench/gradle-file.sh :app:testDebugUnitTest` avec `--tests` pour `RepRobot*` et : AvantDepartTest, RobotV21Test, Tour10BenTestTest, ScenariosRemixTest, ScenariosRemixDureeTest, BancSonneV36Test, V18BenTestTest, ClassementFauteTest, RapportZipTest, RemixParcoursVraieAppliTest ; `scripts/bench/gradle-file.sh -PbenTest :app:compileReleaseKotlin` ; relecture neuve par un sous-agent ; `scripts/bench/pre-vol.sh`.
+Fin : `scripts/bench/gradle-file.sh :app:testDebugUnitTest` avec `--tests` pour `RepRobot*` et : AvantDepartTest, RobotV21Test, Tour10BenTestTest, ScenariosRemixTest, ScenariosRemixDureeTest, BancSonneV36Test, V18BenTestTest, ClassementFauteTest, RapportZipTest, RemixParcoursVraieAppliTest ; `scripts/bench/gradle-file.sh -PbenTest :app:compileReleaseKotlin` ; `scripts/bench/garde-transverse.sh` en entier.
+Puis : `rep-robot-rapport.md` (« tests: <filtres> » ou « tests: aucun : <raison> », « fichiers: <ceux de la fiche> », « chemin: <écran> | test: Classe#méthode ») ; relecture neuve par un sous-agent, seule dans le dernier commit (`rep-robot-relecture.md` : « relu : <sha> », dernière ligne « Verdict : 0 bloquant, 0 grave ») ; `ANDROID_HOME=/opt/android-sdk scripts/bench/pre-vol.sh rep robot` dit PRÊT, lancé depuis une copie à jour de l'intégration (de `eq/rep-textes-0` tant que ce micro-lot n'est pas entré).
 
-**Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : une ligne au chef (`send_message`), puis tu continues le reste de ta fiche en attendant sa réponse. Jamais de question à Benjamin, jamais de décision hors de ta fiche.
-**Travailler en silence.** Aucun récit, aucun résumé, aucun texte pour Benjamin dans ta discussion. Tu n'écris qu'au chef, une ligne, à trois moments : « prêt », « demande / bloqué », « fini ». Sorties de commandes filtrées (`tail`, `grep`). (Aujourd'hui, `CLAUDE.md` : pas de « prêt ».)
+**Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : tu laisses ce point, tu finis le reste, et tu le dis dans ton seul message. Aucun complément n'arrive par message : le chef réécrit la fiche. Jamais de question à Benjamin, jamais de décision hors de ta fiche.
+**Travailler en silence.** Aucun récit, aucun résumé, aucun texte pour Benjamin dans ta discussion. Un seul message au chef (`send_message`), à la fin, une ligne : « fini <sha> », suivi des points laissés et des clés orphelines, ou « bloqué : … » si rien n'avance. Pas de « prêt ». Sorties de commandes filtrées (`tail`, `grep`).
 **Regrouper ses lectures.** Chaque appel repaie toute ta mémoire. Liste d'abord ce qu'il te faut voir, puis demande tout en un seul appel (plusieurs tranches de fichiers, plusieurs recherches) ; un appel pour une seule lecture seulement quand rien d'autre n'est à lire. Toujours par tranches de lignes ou par recherche : jamais en entier un fichier de plus de 2 000 lignes.

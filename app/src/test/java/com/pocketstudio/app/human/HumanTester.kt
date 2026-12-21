@@ -656,6 +656,8 @@ abstract class HumanTester(
         // Lot PETITS-V37 (BANC-EXPORTRUN): the seat opens as a fresh app, no share running. ExportRun is one per process
         // and a class before this one in the same JVM (a CI shard) may leave it on an export whose test ended mid-way.
         com.pocketstudio.app.export.ExportRun.end(null)
+        // T16-01: likewise the share menu's listener, once per process: Robolectric dropped it with the app of the test before.
+        com.pocketstudio.app.export.ShareSent::class.java.getDeclaredField("listening").apply { isAccessible = true }.setBoolean(null, false)
         options = o ?: SeatOptions()
         if (o != null) {
             org.robolectric.RuntimeEnvironment.setQualifiers(o.qualifiers)
@@ -1645,11 +1647,17 @@ abstract class HumanTester(
         @Suppress("DEPRECATION")
         val title = started.getCharSequenceExtra(Intent.EXTRA_TITLE)?.toString() ?: com.pocketstudio.model.i18n.tr("Partager le morceau")
         val apps = arrayOf("WhatsApp", "Messages", "Gmail", "Drive", "Files")
+        // T16-01: what Android calls back once an app is picked (the app's own sender, given with the menu).
+        @Suppress("DEPRECATION")
+        val picked = started.getParcelableExtra<android.content.IntentSender>(Intent.EXTRA_CHOOSER_RESULT_INTENT_SENDER)
+            ?: started.getParcelableExtra(Intent.EXTRA_CHOSEN_COMPONENT_INTENT_SENDER)
         scenario?.onActivity { a ->
             android.app.AlertDialog.Builder(a)
                 .setTitle("$title · $file")
                 .setItems(apps) { d, which ->
                     note = shareNote(names.map { n -> n to (sharedSize(n) ?: -1L) }, apps[which])
+                    // As Android: the app is told; a menu closed with no app picked tells it nothing.
+                    picked?.sendIntent(app, 0, null, null, null)
                     d.dismiss()
                 }
                 .setOnCancelListener { note = "Menu de partage fermé : rien n'a été envoyé." }

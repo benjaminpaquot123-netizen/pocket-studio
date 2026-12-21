@@ -57,8 +57,9 @@ class RepPlancheRouterTest {
 
     private class Host(val p: Project = beat()) : StemBoardHost {
         val tracks = ArrayList<String>()
+        var unreadable = false
         override fun project() = p
-        override suspend fun <T> withSong(setId: String, block: (StemSource) -> T): T? = block(Source())
+        override suspend fun <T> withSong(setId: String, block: (StemSource) -> T): T? = if (unreadable) null else block(Source())
         override fun busy() = false
         override suspend fun putOnPads(cuts: List<PadCut>) {}
         override suspend fun putOnNewInstrument(pcm: Pcm, name: String): Int? = 1
@@ -154,6 +155,17 @@ class RepPlancheRouterTest {
         assertEquals(null, router.state.value.pick)
         router.send(sel(0), StemDestination.Pad(ask = true))
         assertEquals(16, router.state.value.pick!!.names.size)
+    }
+
+    /** T12-51: « Voir » goes with the piece just put, never with « Ce passage n'a pas pu être lu. ». */
+    @Test
+    fun aPassageThatCannotBeReadOffersNoWayToTheLive() {
+        router.send(sel(0), StemDestination.Pad())
+        assertEquals(Landing.Kind.PAD, router.state.value.landed!!.kind)
+        host.unreadable = true
+        router.play(sel(1))
+        assertEquals("Ce passage n'a pas pu être lu.", router.state.value.message)
+        assertEquals(null, router.state.value.landed)
     }
 
     private companion object {

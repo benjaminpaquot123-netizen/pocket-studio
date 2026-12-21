@@ -52,6 +52,14 @@ class RepPlancheBoardTest {
 
     @Test fun aTrackInProLargeText() = check(onTrack, 1.3f, 360, BoardTestKit.PRO_GUIDE_HEIGHT_DP, song = 1)
 
+    /** The largest text of the phone: the message gives way, never « Voir » and « OK ». */
+    @Test fun aPadInProLargestText() = check(onPad, 2f, 360, BoardTestKit.PRO_GUIDE_HEIGHT_DP, live = 1)
+
+    @Test fun aTrackInProLargestText() = check(onTrack, 2f, 360, BoardTestKit.PRO_GUIDE_HEIGHT_DP, song = 1)
+
+    @Config(qualifiers = "w640dp-h360dp-land-xxhdpi")
+    @Test fun aTrackLyingDownLargestText() = check(onTrack, 2f, 640, 280, song = 1)
+
     @Config(qualifiers = "w640dp-h360dp-land-xxhdpi")
     @Test fun aPadLyingDown() = check(onPad, 1.3f, 640, 280, live = 1)
 
@@ -81,8 +89,13 @@ class RepPlancheBoardTest {
         compose.waitForIdle()
         val frame = compose.onNodeWithTag("frame").wholeBox()
         for (tag in listOf("board_message", "board_message_see", "board_message_ok")) {
-            val box = compose.onNodeWithTag(tag, useUnmergedTree = true).wholeBox()
+            // At the largest text a long message scrolls in itself: what is seen of it is what counts.
+            val node = compose.onNodeWithTag(tag, useUnmergedTree = true)
+            val box = if (tag == "board_message" && scale >= 2f) node.fetchSemanticsNode().boundsInRoot else node.wholeBox()
             assertTrue("$tag $box is not whole in the frame $frame", box.top >= frame.top - 0.5f && box.bottom <= frame.bottom + 0.5f)
+            // Squeezed, a button is still « in the frame »: its own height counts too.
+            val least = with(compose.density) { (if (tag == "board_message") 16.dp else 36.dp).toPx() }
+            assertTrue("$tag is squeezed: $box", box.height >= least)
         }
         compose.onNodeWithTag("board_message_see").performClick()
         compose.runOnIdle { assertEquals("Live, song", live to song, sawLive to sawSong) }

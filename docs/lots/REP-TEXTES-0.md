@@ -3,13 +3,13 @@
 Rôle : CORRECTEUR, lot minuscule, seul, avant la vague 1 (« vague 0 »). Branche `eq/rep-textes-0`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 25 min, prix prévu 4 $. Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`.
 
 ## Travail
-1. Dans `I18n.AREAS`, juste avant `"plurals"` ou à défaut en fin de liste, ajouter `"rep_planche"`, `"rep_coupe"`, `"rep_mix"`, `"rep_partage"`, `"rep_padlive"`, `"rep_rvm"`, `"rep_guide"`, `"rep_synthe"`, `"rep_morceau"`, `"rep_assistant"`, `"rep_aide"`, `"rep_mots"`, `"tuto_rep1"`, `"tuto_rep2"`, `"tuto_rep3"`, `"tuto_rep4"`, `"rep_approot"`, `"rep_barres"`, `"rep_accueil"`, `"tuto_rep5"`. Un fichier absent vaut une table vide (précédent : cdaf9a8ff). But : chaque lot écrit ses textes dans son propre fichier, sans jamais toucher `I18n.kt`.
+1. Dans `I18n.AREAS`, juste avant `"plurals"` ou à défaut en fin de liste, ajouter `"rep_planche"`, `"rep_coupe"`, `"rep_mix"`, `"rep_partage"`, `"rep_padlive"`, `"rep_rvm"`, `"rep_guide"`, `"rep_synthe"`, `"rep_morceau"`, `"rep_assistant"`, `"rep_aide"`, `"rep_mots"`, `"tuto_rep1"`, `"tuto_rep2"`, `"tuto_rep3"`, `"tuto_rep4"`, `"rep_approot"`, `"rep_barres"`, `"rep_accueil"`, `"tuto_rep5"`. Créer aussi, pour ces 20 zones et les 14 dossiers de langue, un fichier `{}` (280 fichiers) : `LangTest#everyLanguageHasItsCatalogAndANativeName` exige un fichier par zone et par langue ; le test ne change pas. But : chaque lot écrit ses textes dans son propre fichier, sans jamais toucher `I18n.kt`.
 2. Passer le fil de « Voir » après « → Pad » (T12-51), sans rien montrer : dans `StemBoardScreen.kt`, ajouter à `StemBoard(...)` un paramètre facultatif `onLive: (() -> Unit)? = null`, après `onSee`, non utilisé ; dans `RemixScreen.kt` (vers la ligne 381), le passer à l'appel : `onLive = actions.openLive` (`RemixActions.openLive` existe et est déjà branché dans `AppRoot.kt`). But : REP-PLANCHE s'en sert sans toucher `RemixScreen.kt`, qui est à REP-COUPE dans la même vague.
 3. Phrase d'acceptation : l'appli affiche et fait exactement la même chose qu'avant, dans les 14 langues.
 
 ## Fichiers permis
 `project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt` ; `app/src/main/java/com/pocketstudio/app/remix/{StemBoardScreen,RemixScreen}.kt`
-Neufs : `docs/audits/ultra/rep-textes-0-rapport.md` et `docs/audits/ultra/rep-textes-0-relecture.md`.
+Neufs : `project-model/src/main/resources/i18n/*/{rep_*,tuto_rep*}.json` (les 280 fichiers `{}`, ajoutés par chemin) ; `docs/audits/ultra/rep-textes-0-rapport.md` et `docs/audits/ultra/rep-textes-0-relecture.md`.
 ## Interdits
 Tout autre fichier. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun test sauté.
 

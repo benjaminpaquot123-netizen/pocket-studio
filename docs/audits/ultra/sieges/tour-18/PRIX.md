@@ -14,10 +14,10 @@ Chiffres sortis de `prix.py` ; le relancer si les sièges changent. **300 siège
 
 | Paquet | Sièges | Gestes (budget) | Discussions | Prix | Par siège | Durée sur 5 machines |
 |---|---|---|---|---|---|---|
-| 1 | 60 | 8240 | 5 | 279 $ | 4.65 $ | 1.8 h |
-| 2 | 60 | 8180 | 5 | 277 $ | 4.62 $ | 1.8 h |
-| 3 | 60 | 8140 | 5 | 276 $ | 4.60 $ | 1.8 h |
-| 4 | 60 | 8240 | 5 | 279 $ | 4.65 $ | 1.8 h |
+| 1 | 60 | 8220 | 5 | 278 $ | 4.64 $ | 1.8 h |
+| 2 | 60 | 8200 | 5 | 278 $ | 4.63 $ | 1.8 h |
+| 3 | 60 | 8120 | 5 | 276 $ | 4.60 $ | 1.8 h |
+| 4 | 60 | 8260 | 5 | 279 $ | 4.65 $ | 1.8 h |
 | 5 | 60 | 9000 | 5 | 298 $ | 4.96 $ | 2.0 h |
 
 Total : 300 sièges, 41800 gestes de budget, 139 par siège, 34276 joués au rythme du tour 16. Si tous les budgets sont joués jusqu'au bout : 1636 $.
@@ -29,13 +29,13 @@ Règle de Benjamin : jusqu'à 10 $ de plus par heure gagnée, sans dépasser +50
 | Plan | Discussions | Durée des sièges | Prix | Surcoût par heure gagnée, contre 1 machine | Contre 5 machines | Ratio |
 |---|---|---|---|---|---|---|
 | 1 machine | 25 | 40.9 h | 1408 $ | - | - | tenu |
-| 5 machines, paquet par paquet | 25 | 9.2 h | 1408 $ | 0 $ | - | tenu |
-| 10 machines, paquet par paquet (6 sièges par machine) | 50 | 6.2 h | 1780 $ | 11 $ | 125 $ | dépassé |
+| 5 machines, paquet par paquet | 25 | 9.1 h | 1408 $ | 0 $ | - | tenu |
+| 10 machines, paquet par paquet (6 sièges par machine) | 50 | 6.2 h | 1780 $ | 11 $ | 126 $ | dépassé |
 | 5 machines pour le paquet 1, puis 10 pour 2+3, puis 10 pour 4+5 | 25 | 5.7 h | 1408 $ | 0 $ | 0 $ | tenu |
 
 **Choix du ratio : 5 machines pour le paquet 1, puis 10 machines pour les paquets 2+3 ensemble, puis 10 pour 4+5.** Le prix ne bouge pas, parce que chaque discussion reste pleine (12 sièges) ; ce qui coûte, c'est d'ouvrir une discussion pour 6 sièges seulement. Mettre 10 machines sur un seul paquet coûte 372 $ de plus pour 3 heures gagnées sur le plan à 5 machines : refusé.
 
-Ce que ce choix fait perdre : le paquet 3 joue la même version que le paquet 2, et le 5 la même que le 4. On corrige donc deux fois en route au lieu de quatre. Pour corriger entre chaque paquet, prendre la ligne « 5 machines » : même prix, 3,5 heures de plus.
+Ce que ce choix fait perdre : le paquet 3 joue la même version que le paquet 2, et le 5 la même que le 4. On corrige donc deux fois en route au lieu de quatre. Pour corriger entre chaque paquet, prendre la ligne « 5 machines » : même prix, 3,4 heures de plus.
 
 ## Ce qui baisse le prix sans perdre de couverture
 
@@ -52,4 +52,4 @@ Les sièges scriptés seuls ne remplacent personne ici : 66 fonctions avancées 
 
 ## La variante plus petite (à côté, sans remplacer les 300)
 
-**Les paquets 1 à 3 : 180 sièges, environ 830 $, 3,7 heures.** 592 fonctions sur 596 vues au moins une fois, les 88 essentielles notées, mais 258 fonctions seulement (43 %) ont les deux avis qu'il faut pour un verdict. Rien à refaire si on veut la suite : les paquets 4 et 5 la complètent.
+**Les paquets 1 à 3 : 180 sièges, environ 830 $, 3,7 heures.** 594 fonctions sur 598 vues au moins une fois, les 88 essentielles notées, mais 263 fonctions seulement (43 %) ont les deux avis qu'il faut pour un verdict. Rien à refaire si on veut la suite : les paquets 4 et 5 la complètent.

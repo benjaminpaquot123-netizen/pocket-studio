@@ -131,3 +131,5 @@ REM-129	Régler les bords du fichier (fondu de début, silences coupés, silence
 REM-130	Écrire le nom de l'artiste dans le fichier	Mix, Autres fichiers, Fichier final	P	Partager › Autres fichiers › Avancé › Fichier final › Artiste	5	oui		C	HelpCoverageTest	export/ExportOptions.kt:226
 REM-131	Ajouter une pochette au fichier	Mix, Autres fichiers, Fichier final	P	Partager › Autres fichiers › Avancé › Fichier final › Choisir une pochette	5	non	il faut choisir une image du téléphone, que le banc ne fournit pas ; on voit le bouton	C	SortieDeLAppliTest	export/ExportOptions.kt:233
 REM-132	Joindre un rapport de mesures au fichier	Mix, Autres fichiers, Fichier final	P	Partager › Autres fichiers › Avancé › Fichier final › Rapport avec le fichier	5	oui		C	HelpCoverageTest	export/ExportOptions.kt:236
+# Ajouts de la relecture neuve (2026-12-21)
+REM-133	Annuler un export ou une séparation, ou ouvrir le résultat, depuis la notification	Notification du système	SP	lancer un export › (tirer le volet des notifications) › Annuler	3	non	le banc ne touche pas une notification	C	aucun	ExportService.kt:207

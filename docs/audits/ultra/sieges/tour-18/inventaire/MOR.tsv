@@ -139,3 +139,6 @@ MOR-134	Régler l'attaque et le relâchement du limiteur	Mix, « Avancé : maste
 MOR-135	Poser la chaîne d'effets pro sur la sortie	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Mettre la chaîne pro (réglages dans « Effets »)	3	oui		C	HelpCoverageTest	MasterPro.kt:375
 MOR-136	Comparer avec le master, sans le master ou avec une référence	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Écouter : B · sans le master (et Au même volume)	3	partie	son simulé : le banc voit le choix allumé, pas la différence entendue	C	HelpCoverageTest	MasterPro.kt:390
 MOR-137	Importer, changer ou retirer un morceau de référence	Mix, « Avancé : master pro »	P	Mix › Avancé : master pro › Importer une référence › choisir le fichier	4	partie	un seul fichier son est fourni au banc : l'import se voit, la comparaison ne s'entend pas	C	SortieDeLAppliTest	MasterPro.kt:405
+# Ajouts de la relecture neuve (2026-12-21)
+MOR-138	Ramener une piste au milieu en touchant deux fois « Place »	Mix, feuille de la piste	P	Mix › toucher le nom de la piste › deux touches sur « Place »	3	oui		C	PanSliderTest	PanSlider.kt:212
+MOR-139	Remettre Couleur, Saleté, Mouvement ou Espace à son réglage de départ	Dialogue « Effets » / feuille de la piste	SP	Mix › toucher le nom de la piste › deux touches sur « Couleur »	3	oui		C	aucun	Knob.kt:114

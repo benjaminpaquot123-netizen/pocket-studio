@@ -40,7 +40,7 @@ m18|34|P|synthe|||M117 M119 M121 M123 M125 T111|Le filtre de ta mélodie doit bo
 m19|34|P|pistes-separees|||M126 M128 M129 M130 M131 M136|Prépare ton {style} pour un club : fort, mais jamais saturé, comparé à un morceau que tu aimes.|P095 ; P096
 m20|34|P|exports|||M126 M133 M134 M135 R117 R124|Prépare le fichier pour l'ingénieur du son d'un label : graves propres, sortie soignée, puis une version sans limiteur.|P101 ; P098
 y01|01|S|premier-morceau|||Y1 Y3 Y4 Y7 Y21 Y34|Invente un rythme {style} de deux mesures qui donne envie de bouger, avec un coup plus fort que les autres.|P026
-y02|12|SP|boucle-imposee|||Y4 Y5 Y6 Y8 Y10 Y12|Écris un rythme {style} de quatre mesures avec des charleys partout, puis allège la dernière mesure.|P026
+y02|12|SP|boucle-imposee|||Y102 Y5 Y6 Y8 Y10 Y12|Tape du doigt un rythme {style} de quatre mesures, mets des charleys partout, puis allège la dernière mesure.|P026
 y03|23|SP|boucle-imposee|||Y11 Y15 Y22 Y23 Y24 Y29|Donne du balancement à ton rythme : roulements, triolets, coups qui ne tombent pas toujours.|P026
 y04|34|P|boucle-imposee|||Y3 Y14 Y16 Y19 Y20 Y30|Écris un rythme {style} qui a l'air joué par un humain : forces, petits retards, un pad qui tourne en trois.|P026
 y05|13|SP|boucle-imposee|||Y1 Y2 Y31 Y36 Y38 Y80|Ton kick ne te plaît pas : essaies-en plusieurs, garde le meilleur pour plus tard et place chaque son.|P082 ; P087
@@ -65,7 +65,7 @@ s07|12|SP|synthe|||S1 S2 S10 S12 S13 S16|Ajoute une basse, fais-en une seconde v
 s08|24|SP|synthe|||S14 S54 S61 S62 S63 S64|Écris des accords qui vont avec ta basse, remets-les en rythme, puis allège le téléphone.|P058
 s09|13|SP|synthe|||S19 S67 S69 S70 S72 S75|Transforme ta mélodie d'une mesure en une phrase de huit mesures, sans tout réécrire.|P028
 s10|34|SP|synthe|||S56 S77 S79 S82 S84 M105|Ta mélodie sonne faux et trop raide : remets-la dans la gamme, monte la fin, rends-la plus humaine, avec un peu d'écho.|P026
-s11|23|SP|synthe|||S1 S2 S86 S87 S18 M96|Fais écrire des accords tristes par l'appli, change leur façon de jouer et leur ambiance, puis joue une mélodie dessus.|P053 ; P058
+s11|23|SP|synthe|||S1 S136 S86 S87 S18 M96|Fais écrire des accords tristes par l'appli, change leur façon de jouer et leur ambiance, puis joue une mélodie dessus avec un son que tu n'aurais jamais choisi.|P053 ; P058
 s12|12|SP|voix|||S89 S90 S92 S95 S97 A7|Tu as un air en tête : siffle-le et fais-en une vraie mélodie de ton {style}.|P035
 s13|23|SP|voix|||S92 S93 S97 S98 A103 A7|Enregistre un rythme aux pads puis une mélodie au clavier, bien calés, en moins de cinq essais.|P035 ; P021 ; P111
 s14|01|SP|voix|||A7 S101 S102 S103 S105 S106|Chante un couplet sur ton morceau, jette la prise ratée, garde la bonne.|P007 ; P052

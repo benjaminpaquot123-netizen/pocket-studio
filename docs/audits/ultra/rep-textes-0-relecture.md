@@ -1,14 +1,16 @@
 # REP-TEXTES-0 : relecture neuve
 
-Relecteur : agent neuf, lecture seule, qui n'a pas écrit le code.
+Relecteur : agent neuf, lecture seule, qui n'a pas écrit le code. Deux passages : 43ab6d07, puis 65ec3376.
 
-relu : 43ab6d07
+relu : 65ec3376
 
-| N° | Gravité | Constat |
-|---|---|---|
-| 1 | bloquant | `LangTest.kt:34-36` exige un fichier par zone et par langue ; les 20 zones neuves n'en ont pas (280 fichiers). Ouvert : remède hors des fichiers permis. |
-| 2 | mineur | Les zones placées après `rep_*` gagnent à la fusion (`I18n.kt`, `table`). Place voulue par la fiche, aucun effet aujourd'hui. |
+| N° | Gravité | Constat | État |
+|---|---|---|---|
+| 1 | bloquant | `LangTest.kt:34-36` exige un fichier par zone et par langue. | corrigé en 65ec3376 (280 fichiers `{}`, test inchangé, vu vert) |
+| 2 | grave | Entrée du lot, pas l'appli : 70 fichiers `tuto_rep*` font du lot un lot du tuto ; le portail exige un siège de contrôle. | ouvert, au chef |
+| 3 | moyen | La ligne « fichiers: » du rapport ne citait pas les 280 fichiers. | corrigé dans le rapport |
+| 4 | mineur | Les zones placées après `rep_*` gagnent à la fusion (`I18n.kt`, `table`). Place voulue par la fiche, aucun effet aujourd'hui. | dit aux lots suivants |
 
-Vérifié sans rien à signaler : les 20 noms et leur ordre, aucun doublon, aucun fichier du même nom ; les textes affichés inchangés ; `onLive` facultatif, jamais lu, appels existants de `StemBoard` intacts ; `RemixActions.openLive` branché dans `AppRoot.kt` ; seuls les 3 fichiers permis changent.
+Vérifié sans rien à signaler : 280 fichiers exactement, noms de `AREAS`, contenu `{}` ; textes affichés inchangés ; `onLive` facultatif, jamais lu ; `RemixActions.openLive` branché ; aucun fichier hors de la fiche.
 
-Verdict : 1 bloquant, 0 grave
+Verdict : 0 bloquant, 1 grave

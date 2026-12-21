@@ -1,0 +1,119 @@
+# Zone RYT : grille de rythme, pads, découpe, Acid 303, bibliothèque de sons. Code lu, rien n'a été joué.
+# Chemins : comptés depuis « Mon morceau » (Simple) ou Structure (Pro) ; une ligne SP donne le chemin du mode Simple ; en Pro, « Rythme » devient « Sons › Batterie » (une touche de plus) et « Clavier › Acid 303 » devient « Sons › Acid 303 ».
+# La puce « Acid 303 » n'est là que si le morceau a une ligne 303 ; sinon « + Piste › Acid 303 ».
+# Pads et kit
+RYT-001	Jouer un pad du doigt et le choisir	Rythme (Pro : Sons, Batterie), les 16 pads	SP	Rythme › un pad	2	partie	moteur simulé : on voit que ça joue, pas comment ça sonne	A	F22GridStillTest	RhythmScreen.kt:637
+RYT-002	Ouvrir le choix du son d'un pad sans quitter les pads	Rythme (Pro : Sons, Batterie), les 16 pads	SP	Rythme › appui long sur un pad	2	oui		A	PadHoldAndTrackDeleteTest	RhythmScreen.kt:637
+RYT-003	Changer tout le kit de batterie	feuille « Kit de batterie »	SP	Batterie (le nom de la piste) › un kit	2	oui		A	KeyActionsGestureTest	KitAndPadSheets.kt:175
+# Grille
+RYT-004	Poser ou retirer un coup	Rythme, la grille du pad choisi	SP	Rythme › une case	2	oui		A	RhythmGrilleTest	RhythmScreen.kt:1101
+RYT-005	Peindre ou effacer plusieurs coups d'un trait	Rythme, la grille du pad choisi	SP	Rythme › glisser le long des cases	2	oui		B	Tour9L4FirstTouchErasesTest	RhythmScreen.kt:988
+RYT-006	Voir et écrire les 16 pads ensemble (touche ou glisser sur une ligne)	Rythme, « Tous les pads »	SP	Rythme › Tous les pads › une case	3	oui		B	Coquille3RtlGridTest	RhythmScreen.kt:901
+RYT-007	Choisir la longueur du rythme : 1 mesure, 2, 3 ou 4	Rythme, la grille du pad choisi	SP	Rythme › 2	2	oui		B	aucun	RhythmScreen.kt:911
+RYT-008	Changer de mesure affichée (◀, 1 à 4, ▶)	Rythme, la grille du pad choisi, rythme de 2 mesures ou plus	SP	Rythme › Mesure 2	2	oui		B	Tour9L4BarArrowTest	RhythmScreen.kt:936
+RYT-009	Faire suivre la lecture par la grille	Rythme, la grille du pad choisi, rythme de 2 mesures ou plus	SP	Rythme › Suivre	2	oui		C	F22GridStillTest	RhythmScreen.kt:940
+RYT-010	Remplir la ligne du pad : tout, 1/2 ou 1/4	Rythme, la grille du pad choisi	SP	Rythme › Remplir 1/4	2	oui		B	Tour9L4FillTest	RhythmScreen.kt:1259
+RYT-011	Décaler tous les coups du pad d'une case (⇠ ou ⇢)	Rythme, la grille du pad choisi	SP	Rythme › Décalage ⇢	2	oui		C	aucun	RhythmScreen.kt:1266
+RYT-012	Effacer tous les coups du pad	Rythme, la grille du pad choisi	SP	Rythme › Effacer	2	oui		B	aucun	RhythmScreen.kt:1270
+RYT-013	Vider une seule mesure du pad	Rythme, la grille du pad choisi, rythme de 2 mesures ou plus	SP	Rythme › Vider · Mesure 1	2	oui		C	Tour9L4ClearBarTest	RhythmScreen.kt:1275
+RYT-014	Donner au pad sa propre longueur de boucle (−, +, Comme la boucle)	Rythme, la grille du pad choisi, « Ce pad boucle sur »	P	Sons › Batterie › Ce pad boucle sur −	3	oui		C	GestureBudgetTest	RhythmScreen.kt:1346
+RYT-015	Rejouer au sort les coups qui jouent de temps en temps	Rythme, la grille du pad choisi (un coup a une chance sous 100 %)	SP	Rythme › Autre tirage des coups au hasard	2	partie	le tirage change au son seulement ; on voit le bouton répondre et « Annuler » l'offrir	C	GestureBudgetTest	RhythmScreen.kt:916
+# Outils de coups en Pro
+RYT-016	Changer les coups en roulements à la touche (×2, ×3, ×4)	Sons, Batterie, outils de la grille	P	Sons › Batterie › Roulements › un coup	4	oui		C	aucun	RhythmScreen.kt:1231
+RYT-017	Placer un coup à gauche ou à droite	Sons, Batterie, outils de la grille	P	Sons › Batterie › Place › un coup › glisser « Place du coup »	5	oui		C	aucun	RhythmScreen.kt:1290
+RYT-018	Changer la hauteur d'un coup	Sons, Batterie, outils de la grille (son importé, enregistré ou généré)	P	Sons › Batterie › Hauteur › un coup › glisser « Hauteur du coup »	5	oui		C	aucun	RhythmScreen.kt:1300
+RYT-019	Régler la force d'un coup à la hauteur du doigt ou au curseur	Sons, Batterie, outils de la grille	P	Sons › Batterie › Force › un coup	4	oui		B	Tour9L4FirstTouchErasesTest	RhythmScreen.kt:1237
+RYT-020	Avancer ou retarder un coup de quelques millisecondes	Sons, Batterie, outils de la grille et feuille « Coup »	SP	Rythme › appui long sur une case › glisser « Décalage du coup »	3	oui		C	Tour9L4HitSheetTest	RhythmScreen.kt:1462
+# Feuille d'un coup
+RYT-021	Choisir la force d'un coup : Fort, Moyen, Doux	feuille « Coup » (appui long sur une case)	SP	Rythme › appui long sur une case › Doux	3	oui		B	RestesAForceSheetStaysTest	RhythmScreen.kt:1458
+RYT-022	Répéter un coup dans sa case (×1 à ×8)	feuille « Coup » (appui long sur une case)	SP	Rythme › appui long sur une case › ×2	3	oui		B	T11RHitSheetFitsTest	RhythmScreen.kt:1468
+RYT-023	Faire monter ou descendre un roulement (Montant, Égal, Descendant)	feuille « Coup » (appui long sur une case)	SP	Rythme › appui long sur une case › ×4 › ↗ Montant	4	oui		C	GestureBudgetTest	RhythmScreen.kt:1487
+RYT-024	Poser un triolet (3 sur 2 cases ; en Pro aussi 6 sur le temps)	feuille « Coup » (appui long sur une case)	SP	Rythme › appui long sur une case › 3 sur 2 cases	3	oui		C	ScreenshotTest	RhythmScreen.kt:1480
+RYT-025	Remplir tout le temps en rafale de 1/32	feuille « Coup » (appui long sur une case)	P	Sons › Batterie › appui long sur une case › Tout le temps en ×2 (rafale de 1/32)	4	oui		C	GestureBudgetTest	RhythmScreen.kt:1496
+RYT-026	Choisir la chance qu'un coup joue	feuille « Coup » (appui long sur une case)	P	Sons › Batterie › appui long sur une case › 50 %	4	oui		C	T11RChanceMarkTest	RhythmScreen.kt:1502
+# Groove
+RYT-027	Entendre ou couper le métronome	Rythme, carte du groove	SP	Rythme › Métronome	2	partie	moteur simulé : on voit que ça joue, pas comment ça sonne ; on voit la puce allumée	B	aucun	RhythmScreen.kt:1367
+RYT-028	Avoir un décompte avant d'enregistrer	Rythme, carte du groove	SP	Rythme › Décompte	2	partie	moteur simulé : on voit que ça joue, pas comment ça sonne ; on voit la puce et le décompte à l'écran	B	aucun	RhythmScreen.kt:1368
+RYT-029	Régler le swing (−, curseur, +)	Rythme, carte du groove	SP	Rythme › Swing +	2	oui		B	Tour9L4SwingTest	RhythmScreen.kt:1420
+RYT-030	Ouvrir les effets de toute la batterie (« Effets » ou « Toute la batterie »)	Rythme, carte du groove et carte « Son du pad »	P	Sons › Batterie › Effets	3	oui		B	SimpleModeAuditTest	RhythmScreen.kt:1372
+# Son du pad
+RYT-031	Régler le volume du pad	Rythme, carte « Son du pad » et feuille « Réglages du pad »	SP	Rythme › glisser « Volume du pad »	2	oui		B	aucun	RhythmScreen.kt:1566
+RYT-032	Placer le pad à gauche ou à droite	Rythme, carte « Son du pad » et feuille « Réglages du pad »	SP	Rythme › Réglages du pad › glisser « Place du pad »	3	oui		B	KickPanJourneyTest	KitAndPadSheets.kt:303
+RYT-033	Ouvrir les effets d'un seul pad	Rythme, carte « Son du pad »	P	Sons › Batterie › Effets du pad	3	oui		B	SimpleModeAuditTest	RhythmScreen.kt:1576
+RYT-034	Couper ou remettre un pad	feuille « Réglages du pad »	SP	Rythme › Réglages du pad › Couper ce pad	3	oui		B	GestureBudgetTest	KitAndPadSheets.kt:307
+RYT-035	Écouter un pad tout seul en boucle	feuille « Réglages du pad »	SP	Rythme › Réglages du pad › Écouter seul	3	partie	moteur simulé : on voit que ça joue, pas comment ça sonne	B	AloneListenVmTest	KitAndPadSheets.kt:281
+RYT-036	Prendre un des sons proposés pour le pad, ou son son d'origine	feuille « Réglages du pad »	SP	Rythme › Réglages du pad › un son	3	oui		B	GestureBudgetTest	KitAndPadSheets.kt:285
+RYT-037	Revenir au son du kit après un son à soi	Rythme, carte « Son du pad »	SP	Rythme › Revenir au son …	2	oui		B	aucun	RhythmScreen.kt:1569
+RYT-038	Garder le son du pad dans sa bibliothèque	Rythme, carte « Son du pad » (pad avec un son à soi)	SP	Rythme › Garder dans ma bibliothèque	2	oui		B	MySoundsJourneyTest	RhythmScreen.kt:1522
+RYT-039	Ajouter ou retirer un second son pour les frappes fortes	feuille « Réglages du pad », « Couches »	P	Sons › Batterie › Réglages du pad › Ajouter une couche › un son (pad avec un son à soi)	5	oui		C	PadLayersTest	KitAndPadSheets.kt:346
+RYT-040	Choisir à partir de quelle force joue la couche	feuille « Réglages du pad », « Couches »	P	Sons › Batterie › Réglages du pad › glisser « dès … »	4	oui		C	PadLayersTest	KitAndPadSheets.kt:340
+RYT-041	Jouer le son du pad au clavier	Rythme, carte « Son du pad » (pad avec un son à soi)	P	Sons › Batterie › Jouer ce sample au clavier	3	oui		B	PadToKeyboardTest	RhythmScreen.kt:1596
+# Mettre son propre son
+RYT-042	Importer un fichier audio sur un pad	Rythme, carte « Son du pad »	P	Sons › Batterie › Importer › un fichier	4	partie	seule la chanson fournie peut être choisie ; on voit son nom arriver sur le pad	A	aucun	RhythmScreen.kt:1644
+RYT-043	Enregistrer un son au micro sur un pad (30 s au plus)	Rythme, carte « Son du pad »	P	Sons › Batterie › Micro › Arrêter	4	partie	pas de vrai micro ni d'autorisation du système ; une voix fixe est entendue et posée	B	aucun	RhythmScreen.kt:1647
+RYT-044	Importer un dossier de sons sur les pads suivants	Rythme, carte « Son du pad »	P	Sons › Batterie › Dossier › un dossier	4	non	le banc n'a pas de dossier de sons à choisir ; on voit le bouton	C	aucun	RhythmScreen.kt:1654
+RYT-045	Importer un pack .zip de sons sur les pads suivants	Rythme, carte « Son du pad »	P	Sons › Batterie › .zip › un fichier	4	partie	le seul .zip fourni est un projet, pas un pack ; on voit le choix et le message	C	ZipPackTest	RhythmScreen.kt:1655
+RYT-046	Capturer tout le morceau sur un pad (1, 2 ou 4 mesures)	Rythme, carte « Son du pad »	P	Sons › Batterie › 1 mesure › Capturer	4	partie	moteur simulé : on voit la capture se poser sur le pad, pas ce qu'elle contient	C	aucun	RhythmScreen.kt:1665
+# Réglages d'un son importé ou enregistré
+RYT-047	Rogner le début et la fin du son	Son du pad, « Régler le son » (pad avec un son à soi)	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › glisser « Début »	4	oui		B	SamplerLogicTest	RhythmScreen.kt:1711
+RYT-048	Changer la hauteur du son	Son du pad, « Régler le son » (pad avec un son à soi)	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › glisser « Hauteur »	4	oui		B	SamplerLogicTest	RhythmScreen.kt:1718
+RYT-049	Caler le son au tempo (Non, ou un nombre de temps)	Son du pad, « Régler le son » (pad avec un son à soi)	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › un nombre de temps	4	oui		B	RvmPadLayerFittedTest	RhythmScreen.kt:1738
+RYT-050	Jouer le son à l'envers	Son du pad, « Régler le son » (pad avec un son à soi)	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › À l'envers	4	oui		C	aucun	RhythmScreen.kt:1743
+RYT-051	Jouer le son en boucle	Son du pad, « Régler le son » (pad avec un son à soi)	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › En boucle	4	oui		C	aucun	RhythmScreen.kt:1744
+RYT-052	Régler l'enveloppe : Volume, Attaque, Décroissance, Maintien, Relâche	Son du pad, « Régler le son » (pad avec un son à soi)	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › Enveloppe, volume, groupe d'étouffement › glisser un curseur	5	oui		C	aucun	RhythmScreen.kt:1754
+RYT-053	Faire qu'un pad en coupe un autre (groupe d'étouffement)	Son du pad, « Régler le son » (pad avec un son à soi)	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › Enveloppe, volume, groupe d'étouffement › 1	5	partie	l'effet s'entend seulement ; on voit la puce choisie	C	aucun	RhythmScreen.kt:1765
+RYT-054	Zoomer sur la forme d'onde	Son du pad, « Régler le son » (pad avec un son à soi) et « Découpe »	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › pincer à deux doigts	4	non	deux doigts à la fois : impossible au banc ; on voit la forme d'onde entière	C	aucun	Waveform.kt:66
+# Découpe
+RYT-055	Découper un son en tranches et les poser sur les pads suivants	Son du pad, « Découpe »	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › Découper en tranches › Sur les pads	5	oui		B	aucun	RhythmScreen.kt:1907
+RYT-056	Choisir la découpe : Attaques (sensibilité) ou Grille (nombre de parts)	Son du pad, « Découpe »	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › Découper en tranches › Grille	5	oui		C	SamplerLogicTest	RhythmScreen.kt:1882
+RYT-057	Ajouter ou retirer une coupe à la main	Son du pad, « Découpe »	P	Sons › Batterie › Régler le son : début, fin, hauteur… (pad avec un son importé ou enregistré) › Découper en tranches › toucher la forme d'onde	5	oui		C	aucun	RhythmScreen.kt:1877
+# Acid 303 : la ligne
+RYT-058	Faire écrire une ligne 303 par l'appli (« Génère-moi un pattern » en Pro)	Acid 303, la ligne	SP	Clavier › Acid 303 › Écris-moi une ligne	3	oui		A	AcidGenerateBringsGridTest	AcidScreen.kt:166
+RYT-059	Choisir combien de notes aura la ligne (« Densité » en Pro)	Acid 303, la ligne	SP	Clavier › Acid 303 › glisser « Nombre de notes »	3	oui		C	aucun	AcidScreen.kt:175
+RYT-060	Choisir la longueur de la ligne : 1 mesure ou plus	Acid 303, la ligne	SP	Clavier › Acid 303 › 2	3	oui		B	Tour11SAcidHeaderTest	AcidScreen.kt:248
+RYT-061	Changer de mesure affichée, ou suivre la lecture	Acid 303, la ligne, ligne de 2 mesures ou plus	SP	Clavier › Acid 303 › Mesure 2	3	oui		C	Tour11SAcidHeaderTest	AcidScreen.kt:264
+RYT-062	Copier une mesure sur la suivante	Acid 303, la ligne, ligne de 2 mesures ou plus	SP	Clavier › Acid 303 › Copier → 2	3	oui		C	Tour11SAcidHeaderTest	AcidScreen.kt:268
+RYT-063	Écrire les notes en Do Ré Mi ou en C D E	Acid 303, la ligne	SP	Clavier › Acid 303 › Do Ré Mi	3	oui		C	NotationTest	AcidScreen.kt:216
+# Acid 303 : une case
+RYT-064	Choisir la note d'une case (touches et octave plus bas ou plus haut)	Acid 303, l'éditeur de la case (« Pas » en Pro)	SP	Clavier › Acid 303 › une case › une touche	4	oui		A	T9L17AcidTapTest	AcidScreen.kt:284
+RYT-065	Allumer ou taire la note d'une case	Acid 303, l'éditeur de la case (« Pas » en Pro)	SP	Clavier › Acid 303 › une case › Note	4	oui		B	T9L17AcidTapTest	AcidScreen.kt:399
+RYT-066	Accentuer une case (« Accent » en Pro)	Acid 303, l'éditeur de la case (« Pas » en Pro)	SP	Clavier › Acid 303 › une case › Plus fort	4	oui		B	aucun	AcidScreen.kt:400
+RYT-067	Lier une case à la suivante (« Slide » en Pro)	Acid 303, l'éditeur de la case (« Pas » en Pro)	SP	Clavier › Acid 303 › une case › Glisse	4	oui		B	aucun	AcidScreen.kt:401
+RYT-068	Protéger une case de l'écriture automatique (« Verrou » en Pro)	Acid 303, l'éditeur de la case (« Pas » en Pro)	SP	Clavier › Acid 303 › une case › Garder	4	oui		C	aucun	AcidScreen.kt:381
+RYT-069	Monter ou descendre la note de base de la ligne	Acid 303, « Note de base »	SP	Clavier › Acid 303 › Base plus aiguë	3	oui		C	V36AcidRootTest	AcidScreen.kt:417
+# Acid 303 : le son
+RYT-070	Tourner un bouton du 303 : Coupure, Réso., Env., Déclin, Accent, Accordage, Onde, Satur., Volume	Acid 303, « Son »	SP	Clavier › Acid 303 › glisser sur « Coupure »	3	oui		A	AcidLanesTest	AcidScreen.kt:573
+RYT-071	Remettre un bouton du 303 à son réglage de départ	Acid 303, « Son », vue Panneau	SP	Clavier › Acid 303 › deux touches sur « Coupure »	3	oui		C	aucun	Knob.kt:114
+RYT-072	Voir les boutons en panneau ou en curseurs	Acid 303, « Son »	SP	Clavier › Acid 303 › Curseurs	3	oui		C	aucun	AcidScreen.kt:447
+RYT-073	Enregistrer les mouvements d'un bouton pendant la lecture	Acid 303, « Son »	P	Sons › Acid 303 › Enregistrer › Lecture › glisser sur « Coupure »	5	partie	moteur simulé : on voit la courbe s'écrire, pas le son bouger	B	AcidFindableTest	AcidScreen.kt:461
+RYT-074	Prendre un son 303 tout prêt, rangé par famille	feuille « Son de : Acid 303 » et Acid 303, les sons	SP	Acid 303 › un dossier › un son	3	oui		A	SoundBrowserCurrentTest	AppRoot.kt:5364
+RYT-075	Tirer un son 303 au hasard	Acid 303, les sons	SP	Acid 303 › Au hasard	2	oui		C	aucun	SoundBrowser.kt:155
+RYT-076	Garder son réglage 303 dans ses favoris, avec un nom	Acid 303, les sons	SP	Acid 303 › Garder ce son › Garder	3	oui		B	KeptNameFieldTest	SoundBrowser.kt:162
+RYT-077	Renommer un son 303 gardé	Acid 303, les sons	SP	Acid 303 › Renommer « … » › taper le nom › Garder	4	oui		C	KeptNameFieldTest	SoundBrowser.kt:176
+RYT-078	Retirer un son 303 gardé	Acid 303, les sons, dossier « Favoris »	SP	Acid 303 › Favoris › ✕	3	oui		C	SoundBrowserCurrentTest	SoundShelfBrowser.kt:535
+# Bibliothèque : chercher, écouter, poser
+RYT-079	Écouter un son avant de le poser	« Changer le son » (« Bibliothèque de sons »)	SP	Rythme › Changer le son › un dossier › un son	4	partie	moteur simulé : on voit que ça joue, pas comment ça sonne ; on voit « En écoute… »	A	V26LibraryPreviewPlaysTest	SoundShelfBrowser.kt:513
+RYT-080	Poser un son sur le pad	« Changer le son » (« Bibliothèque de sons »)	SP	Rythme › Changer le son › un dossier › Poser	4	oui		A	V36PadChangeSoundTest	SoundShelfBrowser.kt:540
+RYT-081	Chercher un son par un mot	« Changer le son » (« Bibliothèque de sons »)	SP	Rythme › Changer le son › taper dans « Chercher un son »	3	oui		B	SoundSearchWordsTest	SoundShelfBrowser.kt:387
+RYT-082	N'afficher qu'une famille de sons	« Changer le son » (« Bibliothèque de sons »), les puces de famille	SP	Rythme › Changer le son › une famille	3	oui		B	F10LibraryTest	LibraryScreen.kt:166
+RYT-083	Parcourir les dossiers : intégrés, style du morceau, packs, bruitages…	« Changer le son » (« Bibliothèque de sons »)	SP	Rythme › Changer le son › un dossier	3	oui		B	LibraryRound2Zone1Test	SoundShelfBrowser.kt:467
+RYT-084	Mettre un son en favori ou l'en retirer (☆)	« Changer le son » (« Bibliothèque de sons »)	SP	Rythme › Changer le son › un dossier › ☆	4	oui		B	ShelfBrowserTest	SoundShelfBrowser.kt:528
+RYT-085	Retrouver ses favoris et ses derniers sons	« Changer le son » (« Bibliothèque de sons »), dossiers « Favoris » et « Récents »	SP	Rythme › Changer le son › Récents	3	oui		B	MyPiecesFolderFirstTest	SoundShelfBrowser.kt:417
+RYT-086	Lancer le morceau pendant qu'on choisit un son	« Changer le son » (« Bibliothèque de sons »)	SP	Rythme › Changer le son › Jouer le morceau	3	partie	moteur simulé : on voit que ça joue, pas comment ça sonne	C	aucun	LibraryScreen.kt:131
+RYT-087	Ouvrir la bibliothèque sans passer par un pad	page « Plus » du mode Simple	S	⋮ (Plus de choix) › Bibliothèque de sons	2	oui		B	PlusSameInBothModesTest	AppSpaces.kt:314
+RYT-088	Poser un bout gardé d'une chanson sur le pad	« Changer le son » (« Bibliothèque de sons »), dossier « Mes bouts »	SP	Rythme › Changer le son › Mes bouts › un bout › Poser	5	partie	il faut avoir gardé un bout de la chanson fournie séparée ; ensuite tout se voit	B	MyPiecesFolderFirstTest	SoundShelfBrowser.kt:404
+RYT-089	Aller découper une chanson déjà séparée pour en faire des sons	« Changer le son » (« Bibliothèque de sons »), « Tes chansons séparées »	SP	Rythme › Changer le son › Découper « … »	3	partie	la séparation est longue ; avec la chanson fournie déjà séparée, on voit l'écran s'ouvrir	B	LibrarySongsTest	LibraryScreen.kt:279
+# Ma bibliothèque
+RYT-090	Retrouver, écouter et poser un son gardé	« Ma bibliothèque »	SP	Rythme › Changer le son › Ma bibliothèque › Poser	4	oui		B	MySoundsJourneyTest	LibraryScreen.kt:350
+RYT-091	Renommer un son gardé ou changer sa famille	« Ma bibliothèque », « Mon son »	SP	Rythme › Changer le son › Ma bibliothèque › Modifier (✎) › taper le nom › Enregistrer	6	oui		C	MySoundsScreenTest	LibraryScreen.kt:396
+RYT-092	Supprimer un son gardé	« Ma bibliothèque », « Mon son »	SP	Rythme › Changer le son › Ma bibliothèque › Modifier (✎) › Supprimer › Supprimer	6	oui		C	MySoundsScreenTest	LibraryScreen.kt:386
+RYT-093	Jouer un son gardé sur les touches d'une piste d'instrument	feuille « Son de : … » d'une piste d'instrument, « Ma bibliothèque »	SP	le nom de la piste › un son de « Ma bibliothèque »	2	oui		B	MySoundsJourneyTest	MySoundsOnKeys.kt:56
+# Packs de sons
+RYT-094	Télécharger un pack de sons, ou annuler	« Changer le son », « Packs de sons »	SP	Rythme › Changer le son › Télécharger	3	partie	durée et réseau du téléchargement : on voit le bouton, la progression et « Annuler », pas toujours le pack arrivé	B	PackInstallTest	LibraryScreen.kt:517
+RYT-095	Télécharger les vrais sons du style du morceau	« Les vrais sons du style »	SP	Rythme › Changer le son › Télécharger les sons du style	3	partie	durée et réseau du téléchargement : on voit le bouton, la progression et « Annuler », pas toujours le pack arrivé	B	LibraryChoicesTest	LibraryScreen.kt:461
+RYT-096	Tout télécharger, ou tout compléter quand il y a du neuf	« Changer le son », « Packs de sons » et « Nouveaux sons »	SP	Rythme › Changer le son › Tout télécharger › Télécharger	4	partie	durée et réseau du téléchargement : on voit le bouton, la progression et « Annuler », pas toujours le pack arrivé	B	DownloadAllTest	LibraryScreen.kt:487
+RYT-097	Arrêter le téléchargement de la bibliothèque	« Téléchargement de la bibliothèque »	SP	Rythme › Changer le son › Tout télécharger › Télécharger › Arrêter	5	partie	durée et réseau du téléchargement : on voit le bouton, la progression et « Annuler », pas toujours le pack arrivé	C	DownloadAllTest	LibraryScreen.kt:583
+RYT-098	Mettre à jour un pack	« Changer le son », « Packs de sons »	SP	Rythme › Changer le son › Mettre à jour	3	partie	il faut un pack installé d'une version passée ; on ne voit le bouton que dans ce cas	C	DownloadAllTest	LibraryScreen.kt:511
+RYT-099	Voir les sons d'un pack installé	« Changer le son », « Packs de sons »	SP	Rythme › Changer le son › Voir ses sons	3	partie	il faut un pack installé, donc un téléchargement réussi ; ensuite tout se voit	C	aucun	LibraryScreen.kt:527
+RYT-100	Supprimer un pack installé	« Changer le son », « Packs de sons »	SP	Rythme › Changer le son › Supprimer › Supprimer	4	partie	il faut un pack installé, donc un téléchargement réussi ; ensuite tout se voit	C	aucun	LibraryScreen.kt:514
+RYT-101	Télécharger un pack proposé par la recherche	« Changer le son », « À télécharger pour « … » »	SP	Rythme › Changer le son › taper dans « Chercher un son » › Télécharger	4	partie	durée et réseau du téléchargement : on voit le bouton, la progression et « Annuler », pas toujours le pack arrivé	C	aucun	LibraryScreen.kt:263

@@ -1,0 +1,36 @@
+# REP-COUPE : l'écran Remix et l'écran de découpe
+
+Rôle : CORRECTEUR. Vague 1. Branche `eq/rep-coupe`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 135 min, prix prévu 19 $.
+N'attend ni le tour 17 ni un autre lot, sauf REP-TEXTES-0. Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
+
+## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
+1. **T12-52** (gêne) Chanson dans le morceau, 360 dp, 130 % : je trouve les haut-parleurs de chaque piste séparée sans chercher. Où : A/remix/RemixScreen.kt:868-881 : les lignes `stem_mute_N` viennent après le placement, la mesure de départ et « Vers le pad ». Les tests les atteignent en défilant (Coquille2SeatTest:148, RemixSongEverywhereTest:104) ; aucun ne vérifie qu'on les voit. Tests anciens : RemixSongEverywhereTest, Coquille2SeatTest, SongPanelOneRowTest.
+2. **T15-R8** (gêne, doute) En espagnol, « Ajustar al tempo » dit ce qu'il fait, et on voit si c'est déjà calé. Où : A/remix/RemixScreen.kt:832-833 (`followTempo`).
+3. **T15-R14** (gêne, doute) Dans la découpe, « ← » ferme au premier appui ; « Coupée » ne s'affiche pas quand rien ne joue. Où : siège Hb ; A/remix/CutScreen.kt.
+4. **T15-R2** (gêne, doute) Découper depuis un projet ouvert ne coupe pas le son des autres parties. Où : réglé depuis la bibliothèque (A8, CutFromLibraryLeavesSongTest) ; chemin « dans le projet » non lu. Tests anciens : CutFromLibraryLeavesSongTest.
+5. **T15-R7** (détail, doute) Remix : une même chanson affiche des longueurs qui concordent (pas « 8 mesures », « Batterie · 10 » et « 4 mesures » pour 19 s). Où : sièges Ic, Gb ; A/remix/RemixScreen.kt et CutModel.kt.
+6. **T15-R10** (détail, doute) La case Remix lancée montre qu'elle attend la mesure, et ne revient pas de « prête » à « vide » après l'envoi au Live. Où : siège Hc ; A/remix/RemixViewModel.kt.
+7. **T15-R11** (détail, doute) Aucune phrase ne nomme « Drop 2 » quand le morceau n'a pas cette partie. Où : siège Hc ; A/remix/, à trouver.
+8. **T15-R12** (détail, doute) Dans la découpe, changer de stem garde mon bout choisi. Où : A/remix/CutModel.kt:189 (`stemCuts`), CutScreen.kt:636-637 ; recommandé : garder le passage, changer seulement la source.
+9. **T15-R16** (détail, doute) Si la voix coupée reste coupée dans le nouveau projet, l'écran le dit. Où : voulu : A/remix/RemixViewModel.kt:115 (`heardFor`) ; une ligne à l'écran suffit.
+10. **DIALOG-20** (détail, doute) En portugais du Brésil, police 200 %, petit téléphone : le bouton du Remix et la phrase juste au-dessus se lisent en entier. Où : Bouton : fait (A/remix/RemixScreen.kt:507, 545, deux lignes et mots entiers ; T/remix/RemixThumbWordsTest.kt). Phrase à moitié cachée derrière le bouton : pas de marge trouvée en bas de la page défilante (RemixScreen.kt:612), non rejoué. Tests anciens : RemixThumbWordsTest.
+11. **CMA-01** (détail, doute) Découpe en arabe, 130 % : le bouton de mode et « Écouter le bout … » se lisent en entier. Où : Corrigé pour fr et pt-BR (A/remix/CutScreen.kt ~722-726, ~783-792 ; 716da1714, fdfc395ea ; CutBigTextTest, CutBoutBigTextTest) ; l'arabe, où le défaut a été vu, n'est pas testé. Tests anciens : CutBoutBigTextTest, CutBigTextTest.
+12. **CMA-07** (détail, doute) Sur la Découpe, les chiffres de la règle des temps se lisent sans repère collé dessus. Où : Les barres blanches du bout partent sous la règle (A/remix/CutWave.kt:443-445, `top = ruler`) : elles ne touchent plus les chiffres. Reste le trait de mesure, à 3 dp seulement à gauche du chiffre (l.477-480), et le triangle orange de la tête de …. Tests anciens : CutScreenReadableTest.
+13. **SONS-12** (détail, doute) Sur la Découpe, la pastille « REC · Noter · ⋯ » ne couvre aucun bouton. Où : `Retours.keepClear` (A/retours/Retours.kt:82) n'est renseigné que par Pad Live (A/padlive/PadLivePages.kt:64-67). À proposer en abandon : Benjamin ne se sert pas de la pastille (CLAUDE.md, Rôles).
+
+Détail de chaque ligne : `docs/audits/ultra/prep-reparations/R4-coquille.md`, `R6-live-remix-moteur.md` (chercher l'identifiant).
+
+## Fichiers permis
+`app/src/main/java/com/pocketstudio/app/remix/{RemixScreen,CutScreen,CutWave,CutModel,RemixViewModel}.kt` ; `app/src/test/java/com/pocketstudio/app/remix/{RemixSongEverywhereTest,SongPanelOneRowTest,CutFromLibraryLeavesSongTest,RemixThumbWordsTest,CutBoutBigTextTest,CutBigTextTest,CutScreenReadableTest}.kt` ; `app/src/test/java/com/pocketstudio/app/ui/Coquille2SeatTest.kt`
+Neufs : tests `RepCoupe*Test.kt` ; textes `project-model/src/main/resources/i18n/*/rep_coupe.json` (14 langues) ; notes `docs/decisions/rep-coupe.md`.
+## Interdits
+Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18n.kt`, `scripts/ci/shards.py`. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté.
+
+## Travail et tests de fin
+Par défaut : commit « rouge: <sujet> », puis « vert: <même sujet> ». État écrit « tenté », jamais « corrigé ». Les détails passent après tout le reste ; au message « rends la main », finir le défaut en cours et dire ce qui reste.
+Textes neufs : dans `rep_coupe.json` seulement (zone déjà déclarée). Clé devenue orpheline dans un json d'un autre lot : lancer `python3 scripts/i18n/purge-orphans.py` pour prouver I18nCatalogTest vert, annuler le changement de ce json, citer la clé dans le « fini ». Captures : les regarder, ne pas les commiter (REP-CAPTURES le fait).
+Fin : `scripts/bench/gradle-file.sh :app:testDebugUnitTest` avec `--tests` pour `RepCoupe*` et : RemixSongEverywhereTest, Coquille2SeatTest, SongPanelOneRowTest, CutFromLibraryLeavesSongTest, RemixThumbWordsTest, CutBoutBigTextTest, CutBigTextTest, CutScreenReadableTest ; `scripts/bench/garde-transverse.sh` en entier ; relecture neuve par un sous-agent ; `scripts/bench/pre-vol.sh`.
+
+**Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : une ligne au chef (`send_message`), puis tu continues le reste de ta fiche en attendant sa réponse. Jamais de question à Benjamin, jamais de décision hors de ta fiche.
+**Travailler en silence.** Aucun récit, aucun résumé, aucun texte pour Benjamin dans ta discussion. Tu n'écris qu'au chef, une ligne, à trois moments : « prêt », « demande / bloqué », « fini ». Sorties de commandes filtrées (`tail`, `grep`). (Aujourd'hui, `CLAUDE.md` : pas de « prêt ».)
+**Regrouper ses lectures.** Chaque appel repaie toute ta mémoire. Liste d'abord ce qu'il te faut voir, puis demande tout en un seul appel (plusieurs tranches de fichiers, plusieurs recherches) ; un appel pour une seule lecture seulement quand rien d'autre n'est à lire. Toujours par tranches de lignes ou par recherche : jamais en entier un fichier de plus de 2 000 lignes.

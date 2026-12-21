@@ -170,3 +170,11 @@ Code lu : `4d3fcdfd8`. Règle : un commit « vert » ou de preuve dans l'histori
 | mo9-Solo | R10 | 063a2aa | `Tour11SoloWordsTest` |
 
 Repris dans les ouverts après sondage : SONS-01 (reste : `project-model/src/main/resources/tutos/acidcore.json:128` écrit « Fa♯ » et « Do♯ », les touches de la 303 affichent « Fa# » et « Do# » ; la preuve `Preuves1AcidKeyNamesTest` est encore `@Ignore`).
+
+Ajoutés après sondage des vieilles lignes de `docs/REVIEW.md` (R7 les laissait « doute ») ; preuves lues, pas rejouées :
+
+| Défaut | Lecteur | Preuve | Test |
+|---|---|---|---|
+| REV-L630 (colonne Remix coupée absente de la frise) | R7 | `PM/Scenes.kt:126` (`shows()`) | `L28RemixMutedColumnTest` |
+| REV-L993 (niveau du Live jamais réestimé) | R7 | 08011ca6c, `watchSoundForLiveDrive` | `LiveDriveEstimateTest` |
+| REV-L1005 (bouton « largeur » qui craque) | R7 | 828793c56, `spreadNow_` dans `Effects.cpp` | `testWidenerSpreadGlides` (`engine/host-tests/leads2_tests.inc:626`) |

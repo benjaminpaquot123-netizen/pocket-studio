@@ -1,0 +1,30 @@
+# REP-TUTO-2 : le tuto : ce que dit le panneau (TutoPanel)
+
+Rôle : CORRECTEUR. Vague 2. Branche `eq/rep-tuto-2`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 105 min, prix prévu 11 $.
+N'ouvre qu'une fois REP-TUTO-1 entré dans l'intégration (le tuto : un lot à la fois). Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
+
+## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
+1. **T12-09** (gêne) Après la dernière case d'une étape (téléphone, ko, Simple), la ligne de la grille me dit en mots la suite, pas seulement un bouton. Où : En partie : le rouleau le dit (A/tuto/TutoPanel.kt:597) ; `TutoGridLine` (429 et suivantes) n'a plus de statut quand il ne reste rien ici, seulement le nom du pad et le bouton. Tests anciens : T11N6OneCopyButtonTest, RhythmHeadTutoTest.
+2. **T12-13** (gêne) Je choisis Fa majeur au lieu de Fa mineur : le tuto me dit quelle gamme il faut. Où : `noteFor` (A/tuto/TutoController.kt:616-627) ne parle que des boutons de synthé et du tempo ; une mauvaise gamme ne dit rien.
+3. **T12-17** (gêne) Quand je rouvre la feuille « Tonalité » du tuto (coréen, téléphone), elle marque la tonalité choisie, et l'en-tête suit mon choix. Où : A/tuto/TutoPanel.kt ~2447-2505 : tant que la tonalité n'est pas celle demandée, aucune puce n'est marquée alors que l'en-tête en nomme une ; l'en-tête ne change qu'une fois note ET gamme choisies. En partie voulu (TUTOA-54, 636e91978) : décision à proposer (marquer la tonalité actuelle, ou en-tête « choisis »). Tests anciens : Tour9TutoKeySheetStillTest, T14N8ShowMeKeyTest. Recommandé : marquer la tonalité actuelle.
+4. **T12-67** (gêne, doute) « Accords du morceau » montre les accords de la tonalité choisie (italien). Où : A/session/SongChords.kt:92-119 calcule tout depuis la tonalité du projet ; si le choix dans la feuille du tuto n'est pas posé (T12-17), elle montre l'ancienne : même cause probable, non prouvée.
+5. **T12-27b** (gêne, doute) À 130 %, le tuto ne coupe aucun mot en deux (« 第 2 小节 »). Où : A/tuto/TutoPanel.kt:1097, 2320 ; A/tuto/TutoResume.kt:44 (part de T12-27).
+6. **TUTOB-51** (détail) Quand je touche « longueurs conseillées » dans le tuto, un message dit les longueurs qui viennent d'être posées. Où : A/tuto/TutoController.kt:757-803 : message pour une partie, un parcours, une basse, rien pour les longueurs (TutoNeed.Lengths). Le vieux message qui restait collé est réparé (Tour9DoneBarGoesTest, e7ee3e6e9, F111).
+7. **TUTOB-58** (détail) Quand je touche pendant une démo, un message me dit que la démo garde la main. Où : A/tuto/TutoPanel.kt:1515-1519 (seulement « Regarde, je le fais… »), :1736, :1746, :1828, :1830 (boutons grisés, sans explication au toucher). Tests anciens : L28TutoShowMeThenDoTest.
+
+Détail de chaque ligne : `docs/audits/ultra/prep-reparations/R1-tuto.md`, `R2-tuto-details.md`, `R5-morceau-export.md` (chercher l'identifiant).
+
+## Fichiers permis
+`app/src/main/java/com/pocketstudio/app/tuto/{TutoController,TutoPanel,TutoResume}.kt` ; `app/src/test/java/com/pocketstudio/app/tuto/{T11N6OneCopyButtonTest,Tour9TutoKeySheetStillTest,T14N8ShowMeKeyTest,L28TutoShowMeThenDoTest}.kt` ; `app/src/test/java/com/pocketstudio/app/rhythm/RhythmHeadTutoTest.kt`
+Neufs : tests `RepTuto2*Test.kt` ; textes `project-model/src/main/resources/i18n/*/tuto_rep2.json` (14 langues) ; notes `docs/decisions/rep-tuto-2.md`.
+## Interdits
+Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18n.kt`, `scripts/ci/shards.py`. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté.
+
+## Travail et tests de fin
+Par défaut : commit « rouge: <sujet> », puis « vert: <même sujet> ». État écrit « tenté », jamais « corrigé ». Les détails passent après tout le reste ; au message « rends la main », finir le défaut en cours et dire ce qui reste.
+Textes neufs : dans `tuto_rep2.json` seulement (zone déjà déclarée). Clé devenue orpheline dans un json d'un autre lot : lancer `python3 scripts/i18n/purge-orphans.py` pour prouver I18nCatalogTest vert, annuler le changement de ce json, citer la clé dans le « fini ». Captures : les regarder, ne pas les commiter (REP-CAPTURES le fait).
+Fin : `scripts/bench/gradle-file.sh :app:testDebugUnitTest` avec `--tests` pour `RepTuto2*` et : T11N6OneCopyButtonTest, RhythmHeadTutoTest, Tour9TutoKeySheetStillTest, T14N8ShowMeKeyTest, L28TutoShowMeThenDoTest ; `scripts/bench/garde-transverse.sh` en entier ; `scripts/bench/tuto-sweep.sh` (0 chapitre bloqué, 0 grave neuf) ; relecture neuve par un sous-agent ; `scripts/bench/pre-vol.sh`.
+
+**Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : une ligne au chef (`send_message`), puis tu continues le reste de ta fiche en attendant sa réponse. Jamais de question à Benjamin, jamais de décision hors de ta fiche.
+**Travailler en silence.** Aucun récit, aucun résumé, aucun texte pour Benjamin dans ta discussion. Tu n'écris qu'au chef, une ligne, à trois moments : « prêt », « demande / bloqué », « fini ». Sorties de commandes filtrées (`tail`, `grep`). (Aujourd'hui, `CLAUDE.md` : pas de « prêt ».)
+**Regrouper ses lectures.** Chaque appel repaie toute ta mémoire. Liste d'abord ce qu'il te faut voir, puis demande tout en un seul appel (plusieurs tranches de fichiers, plusieurs recherches) ; un appel pour une seule lecture seulement quand rien d'autre n'est à lire. Toujours par tranches de lignes ou par recherche : jamais en entier un fichier de plus de 2 000 lignes.

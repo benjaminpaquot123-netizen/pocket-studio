@@ -129,3 +129,5 @@ Notes de style du code écartées : environ 60.
 1. **REV-L530** : T/record/SongVersionsDateTest.kt : `versionTime` d'un autre jour en japonais, allemand et néerlandais suit l'ordre et le séparateur de `shortDate`. Rouge attendu : `dd/MM` partout.
 2. **RET-326/327** : T/tuto/TechnoMapIntro2NotSkippedTest.kt : cours techno, étape `map_intro`, exemple joué jusqu'au bout puis « Suivant » : l'étape est `map_intro2`, sans « Déjà fait ! » ; puis Drop, Break, Montée. S'il est vert d'emblée, ajouter le double toucher de « Suivant » et le toucher d'une case de la carte.
 3. **REV-L1209** : T/rhythm/KitVoicesMatchTest.kt : `KIT_VOICES` égale les 16 noms de `DrumKitInfo.names` en français (garde : vert possible d'emblée, il empêche l'écart futur).
+
+Correction du 2026-12-21 (sondage) : REV-L630, REV-L993 et REV-L1005 sont **déjà faits** (preuves dans `DEJA-FAITS.md`) ; REV-L680 est **confirmé** (`A/rhythm/ProjectOpening.kt:46-58`) ; REV-L617 (volume de cinq styles) reste à mesurer à l'oreille, hors lots.

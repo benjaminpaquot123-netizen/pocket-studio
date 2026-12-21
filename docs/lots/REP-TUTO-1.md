@@ -1,0 +1,30 @@
+# REP-TUTO-1 : le tuto : ce que fait le chapitre (TutoController)
+
+Rôle : CORRECTEUR. Vague 1. Branche `eq/rep-tuto-1`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 105 min, prix prévu 11 $.
+N'attend ni le tour 17 ni un autre lot, sauf REP-TEXTES-0. Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
+
+## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
+1. **RET-326** (gêne) Tuto techno, chapitre « Comprendre les parties », français, téléphone debout : après l'Intro vient l'Intro 2, puis le Drop ; « Déjà fait ! » ne s'affiche que sur une étape vraiment faite, jamais sur le Drop quand je viens d'écouter l'Intro. Où : aucun correctif ni test trouvé (3c224cfa8 n'est que la note). Faute non prouvée ; code qui la permet : A/tuto/TutoController.kt:412-435 (`next()` coche l'exemple non écouté) puis ~1125 (`tick` va à la première étape non faite) ; « Déjà fait ! » : A/tuto/TutoPanel.kt:1198, 1454. Un double toucher de « Suivant » suffirait. Fiche …. Tests anciens : TutoTest. En premier : c'est un retour de Benjamin.
+2. **RET-327** (gêne) Même chapitre : Intro, Intro 2, Drop, Break, Montée s'affichent chacune à leur tour ; la Montée (première case de la deuxième ligne) n'est pas sautée. Où : même cause probable que RET-326, même lot ; l'étape `map_montee` existe dans techno.json.
+3. **T12-11** (gêne) Quand j'ai entendu mon résultat puis l'exemple (toutes langues), « Écoute maintenant l'exemple » disparaît du bandeau Bravo. Où : A/tuto/TutoController.kt:1034-1045 pose `made` ; `tick` (1136) n'efface que la ligne « sauté » ; `BravoBanner` montre `made` d'abord (A/tuto/TutoPanel.kt:1432-1467). La partie « pas de bouton Chapitre suivant » est faite (1527-1612).
+4. **T12-12** (gêne) Je fais une étape, je reviens dessus : le tuto dit « Tu as déjà fait cette étape. », pas « Ton morceau avait déjà… ». Où : `alreadyWords` (A/tuto/TutoPanel.kt:1470-1474) ne distingue pas une étape cochée par mes gestes ; `already` vient de `saved.done` (A/tuto/TutoController.kt vers 1100).
+5. **T15-Ha** (gêne, doute) En allemand, « Takt 2 · 12 Kästchen → » mène à la mesure 2, et le doigt montre encore où taper aux chapitres 3 et 4. Où : siège Ha, tour 15 ; A/tuto/TutoPanel.kt, A/tuto/TutoController.kt.
+6. **T12-14** (gêne, doute) J'écoute l'exemple : mon morceau ne change pas et « Annuler » ne s'allume pas. Où : Lu : `listen` (A/tuto/TutoController.kt:959-1006) ne modifie pas le projet ; mais aucun test ne l'affirme (nom du pad, Annuler).
+7. **TUTOB-43** (gêne, doute) Quand l'étape m'envoie sur Rythme, l'appli m'y emmène (mode simple, depuis Envoyer). Où : Plainte connue par une seule ligne (TRI-BASE.tsv:936). A/tuto/TutoController.kt:488-540 (goFor) semble y mener ; T11DoItOpensTheMixTest prouve le Mix, aucun test trouvé pour Rythme depuis Envoyer. Tests anciens : T11DoItOpensTheMixTest.
+
+Détail de chaque ligne : `docs/audits/ultra/prep-reparations/R1-tuto.md`, `R2-tuto-details.md`, `R7-promesses-retours.md` (chercher l'identifiant).
+
+## Fichiers permis
+`app/src/main/java/com/pocketstudio/app/tuto/{TutoController,TutoPanel}.kt` ; `project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoPlay.kt` ; `project-model/src/main/resources/tutos/techno.json` ; `app/src/test/java/com/pocketstudio/app/tuto/{TutoTest,T11DoItOpensTheMixTest}.kt`
+Neufs : tests `RepTuto1*Test.kt` ; textes `project-model/src/main/resources/i18n/*/tuto_rep1.json` (14 langues) ; notes `docs/decisions/rep-tuto-1.md`.
+## Interdits
+Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18n.kt`, `scripts/ci/shards.py`. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté.
+
+## Travail et tests de fin
+Par défaut : commit « rouge: <sujet> », puis « vert: <même sujet> ». État écrit « tenté », jamais « corrigé ». Les détails passent après tout le reste ; au message « rends la main », finir le défaut en cours et dire ce qui reste.
+Textes neufs : dans `tuto_rep1.json` seulement (zone déjà déclarée). Clé devenue orpheline dans un json d'un autre lot : lancer `python3 scripts/i18n/purge-orphans.py` pour prouver I18nCatalogTest vert, annuler le changement de ce json, citer la clé dans le « fini ». Captures : les regarder, ne pas les commiter (REP-CAPTURES le fait).
+Fin : `scripts/bench/gradle-file.sh :app:testDebugUnitTest` avec `--tests` pour `RepTuto1*` et : TutoTest, T11DoItOpensTheMixTest ; `scripts/bench/gradle-file.sh :project-model:test` ; `scripts/bench/garde-transverse.sh` en entier ; `scripts/bench/tuto-sweep.sh` (0 chapitre bloqué, 0 grave neuf) ; relecture neuve par un sous-agent ; `scripts/bench/pre-vol.sh`.
+
+**Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : une ligne au chef (`send_message`), puis tu continues le reste de ta fiche en attendant sa réponse. Jamais de question à Benjamin, jamais de décision hors de ta fiche.
+**Travailler en silence.** Aucun récit, aucun résumé, aucun texte pour Benjamin dans ta discussion. Tu n'écris qu'au chef, une ligne, à trois moments : « prêt », « demande / bloqué », « fini ». Sorties de commandes filtrées (`tail`, `grep`). (Aujourd'hui, `CLAUDE.md` : pas de « prêt ».)
+**Regrouper ses lectures.** Chaque appel repaie toute ta mémoire. Liste d'abord ce qu'il te faut voir, puis demande tout en un seul appel (plusieurs tranches de fichiers, plusieurs recherches) ; un appel pour une seule lecture seulement quand rien d'autre n'est à lire. Toujours par tranches de lignes ou par recherche : jamais en entier un fichier de plus de 2 000 lignes.

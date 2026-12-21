@@ -245,7 +245,10 @@ class StemBoardRouter(
             is StemDestination.Pad if dest.ask -> ask(listOf(sel))
             is StemDestination.Pad if dest.pad == null -> {
                 alreadyOnLivePad(sel, p)?.let { (pad, name) ->
-                    return say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", DefaultNames.shownSample(name), pad + 1))
+                    // T12-51: a second tap keeps « Voir » (and « Annuler ») of the piece the first one put there.
+                    val landed = _state.value.landed?.takeIf { it.sel == sel && it.kind == Landing.Kind.PAD }
+                    say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", DefaultNames.shownSample(name), pad + 1))
+                    return _state.update { it.copy(landed = landed) }
                 }
                 val pad = freeLivePad(p) ?: return ask(listOf(sel))
                 toLivePad(sel, pad, p, Landing.Kind.PAD)

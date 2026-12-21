@@ -610,8 +610,11 @@ class StemBoardRouter(
     /**
      * Tour 6, seat G a #14 (grave): « 6 phrases sur les pads 9 à 14 » never said those were the drums' pads (the seat looked
      * in Live › Pads). Lot F53, SONS-57: said as the way there, the tab and its chip, « Sons › Batterie ».
+     * T12-86: in the Mode simple those pads are in the tab « Rythme »; « Sons » is not on screen.
      */
-    private fun onDrums(): String = " " + tr("À jouer dans Sons › Batterie.")
+    private fun onDrums(): String = " " + if (simpleMode()) tr("À jouer dans Rythme.") else tr("À jouer dans Sons › Batterie.")
+
+    private fun simpleMode() = com.pocketstudio.app.settings.SettingsStore.state.value.simpleMode
 
     /** No pad free for [pieces]: the user is asked which pad they go on ([pickPad]). */
     private fun ask(pieces: List<StemSelection>) {
@@ -656,7 +659,10 @@ class StemBoardRouter(
         if (refusedBusy()) return
         val p = host.project()
         val free = StemRouting.freePads(p)
-        if (free.isEmpty()) return say(tr("Tous les pads ont déjà un son : vide un pad dans Batterie, puis recommence."))
+        if (free.isEmpty()) return say(
+            if (simpleMode()) tr("Tous les pads ont déjà un son : vide un pad dans Rythme, puis recommence.")
+            else tr("Tous les pads ont déjà un son : vide un pad dans Batterie, puis recommence."),
+        )
         val french = StemRouting.stemFrench(stem)
         val first = StemRouting.nextNumber(p.drums.lanes.mapNotNull { it.sample?.name }, french)
         launchWork(tr("Découpe en phrases…")) {

@@ -26,7 +26,7 @@ tests: aucun : lot du banc seul (scripts et leurs tests Python), aucun code de l
 
 fichiers: scripts/bench/sortie-de-siege.py, scripts/bench/seat-metrics.py, scripts/bench/test_constate.py, scripts/bench/selftest.sh, scripts/human-tester.sh, scripts/human-act.py, docs/AIDE-FUSIONS-TESTS.md, scripts/bench/pre-vol.sh, scripts/bench/test_portail4.py
 
-Les deux endroits où le banc écrit ce que ces scripts lisent, déjà gardés par des tests Kotlin inchangés, joués par le self-test. Les défauts eux-mêmes sont prouvés par les tests Python ci-dessus.
+Deux tests Kotlin inchangés, joués par le self-test, font jouer au banc de vrais sièges sur disque (`cmd-N.txt` lus ; `fin.txt`, `journal.txt`, écrans écrits). Ils gardent le côté banc, pas `human-act.py` ni les sorties de siège : les défauts eux-mêmes sont prouvés par les tests Python ci-dessus.
 
-chemin: banc, premier écran attendu par human-act.py | test: BenchSelfTest#aBlankFirstScreenIsWaitedForOnlyWhenTheBenchIsBusy
-chemin: banc, siège rejoué dont les commandes ne passent pas par human-act.py | test: BenchShortSeatTest#aReplayWithNoBoundIsFaithfulWhenTheOriginIsPlayedOut
+chemin: banc, siège joué depuis ses commandes, fin écrite dans fin.txt | test: BenchTour1Test#nothingChangesIgnoresLooksAndLongWork
+chemin: banc, siège rejoué depuis les commandes d'un autre siège, verdict du rejeu | test: BenchReplayReadableTest#aMovedButtonIsSaidInTheVerdict

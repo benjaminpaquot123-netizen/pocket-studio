@@ -115,22 +115,21 @@ class Cherche18RythmePackSupprimeTest {
         assertEquals("sounds of the deleted pack offered in the pad's sheet", emptyList<String>(), tiles())
     }
 
-    /** What the tile does then: the sheet closes, the pad keeps its sound, nothing is said. */
+    /** A sound offered that cannot be read (its pack still there): the tile closes the sheet, and the screen says why. */
     @Test
-    fun touchingASoundOfADeletedPackIsSaid() {
-        upToTheLibrary()
-        tap("library_delete_c18pack")
-        tap("library_delete_confirm")
-        until("never deleted") { !folder.exists() }
-        backToTheSheet()
-        val i = (0 until 12).firstOrNull { k -> compose.onAllNodesWithTag("pad_sound_$k").fetchSemanticsNodes().any { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().any { "Essai" in it.text } } }
-            ?: return
-        val before = h.vm.project.value.drums.lanes[h.vm.transport.value.selectedPad].sample
+    fun aSoundOfThePadsSheetThatCannotBeReadIsSaid() {
+        h.start(simple = true)
+        tap("tab_simple_Rythme")
+        until("the pack is never seen") { h.vm.packsOnPhone.value.any { it.id == "c18pack" } }
+        File(folder, "kick.flac").delete()
+        tap("pad_settings")
+        h.awaitTag("pad_sheet")
+        val i = (0 until 12).first { k -> compose.onAllNodesWithTag("pad_sound_$k").fetchSemanticsNodes().any { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().any { "Essai" in it.text } } }
         tap("pad_sound_$i")
         repeat(50) { Thread.sleep(20); ShadowLooper.idleMainLooper(); compose.waitForIdle() }
+        assertEquals("nothing can be placed", null, h.vm.project.value.drums.lanes[h.vm.transport.value.selectedPad].sample)
         val said = compose.onAllNodes(hasText("pas pu être lu", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-        val placed = h.vm.project.value.drums.lanes[h.vm.transport.value.selectedPad].sample != before
-        assertTrue("the tile was touched: no sound placed, not a word", said || placed)
+        assertTrue("the tile was touched: no sound placed, not a word", said)
     }
 
     /** Control: the pack left alone is still offered after the library. */

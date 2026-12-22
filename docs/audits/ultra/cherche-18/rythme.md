@@ -1451,7 +1451,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Rythme, fiche du pad (depuis le Guide)
 - Gestes : Au démarrage, toucher dans le Guide « Autre idée de son » du kick avant que les packs soient lus.
 - Vu : La fiche garde sa liste courte, même une fois les packs lus ; il faut la fermer et la rouvrir.
-- Cause : `RhythmScreen.kt:309` : `remember(lane, sample)` ne relit pas `actions.padSounds` quand la liste change.
+- Cause : `RhythmScreen.kt:309` : `remember(lane, sample)` ne relit pas `actions.padSounds` quand la liste change. Lu, pas joué : la même ligne garde les anciens noms alors que `ui/AppRoot.kt:3510-3511` (et `addPadLayer`, 3521) applique le numéro touché à la liste neuve ; un autre son que celui touché peut donc être posé. Une seule liste doit servir à montrer et à choisir.
 - Acceptation : les sons apparaissent dans la fiche ouverte dès qu'ils sont prêts.
 - Test rouge : `Cherche18RythmeListesTest#theOpenSheetShowsTheSoundsOnceRead`
 
@@ -1707,7 +1707,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Rythme, « Tous les pads »
 - Gestes : Boucle de 2 mesures ou plus, la musique joue, « Suivre » allumé (réglage de départ). Ouvrir « Tous les pads » et toucher une case.
 - Vu : La grille passe à la mesure suivante : le coup posé quitte l'écran et le prochain toucher tombe dans une autre mesure. La grille d'un seul pad, elle, garde exprès la mesure touchée.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:966` (`AllPadsGrid` reçoit la mesure sans moyen de la retenir) et `:1988` (toucher une case ne touche pas à `chosenBar`), alors que `:1005-1009` et `:1108-1111` la retiennent pour un seul pad. Voisins : 68 et 69 (autres gestes).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:966` (`AllPadsGrid` reçoit la mesure sans moyen de la retenir) et `:1988` (toucher une case ne touche pas à `chosenBar`), alors que `:1005-1009` et `:1108-1111` la retiennent pour un seul pad. Voisins : 68 et 69 (autres gestes). Lu, pas joué : un glissé le long d'une ligne est coupé de la même façon quand la page tourne (`RhythmScreen.kt:1940`, `pointerInput(lane, bar, …)`) ; la réparation doit couvrir le glissé aussi.
 - Acceptation : Dans « Tous les pads », musique en marche, je touche une case : la mesure que je remplis reste à l'écran, comme avec un seul pad.
 - Test rouge : `Cherche18RythmePageTest#aCellTouchedAmongAllThePadsHoldsItsBar`
 
@@ -3034,24 +3034,24 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 ### C18-rythme-383 (gêne) Un pack supprimé est encore proposé dans « Réglages du pad », et le toucher ne fait rien, sans un mot
 - Écran : Rythme, fiche « Réglages du pad ».
 - Gestes : un pack de sons sur le téléphone ; Rythme, toucher « Réglages du pad » : la tuile « son · pack » est là ; fermer. « Changer le son », « Supprimer » le pack, confirmer, fermer la bibliothèque. « Réglages du pad » de nouveau, toucher la tuile.
-- Vu : la tuile du pack supprimé est toujours proposée ; touchée, la fiche se ferme, le pad garde son ancien son et rien n'est dit (« Ce son n'a pas pu être lu. » attend dans la bibliothèque, fermée). Cela dure jusqu'à ce qu'on quitte l'onglet ou qu'on ouvre « Kit ▾ ».
-- Cause : `ui/AppRoot.kt:3422-3423` ne relit les packs du Rythme (`rhythmVm.refreshPacks()`) qu'à l'entrée dans l'onglet, et la bibliothèque est une fenêtre posée par-dessus ; `library/SoundLibraryViewModel.kt:455-463` (`deletePack`) ne met à jour que sa propre liste ; `rhythm/RhythmScreen.kt` (`sheetOf`) ne relit rien, alors que `RhythmViewModel.kt:7784` dit la liste relue « when « Kit ▾ » or a pad's sheet opens ». L'échec de lecture part dans `_packs.message` (`SoundLibraryViewModel.kt:569-571`), affiché seulement dans la bibliothèque.
+- Vu : la tuile du pack supprimé est toujours proposée ; touchée, la fiche se ferme, le pad garde son ancien son et rien n'est dit : « Ce son n'a pas pu être lu. » est bien écrit, mais l'écran Rythme ne l'affiche pas, et ouvrir la bibliothèque l'efface avant qu'on le lise. Cela dure jusqu'à ce qu'on quitte l'onglet ou qu'on ouvre « Kit ▾ ».
+- Cause : `ui/AppRoot.kt:3422-3423` ne relit les packs du Rythme (`rhythmVm.refreshPacks()`) qu'à l'entrée dans l'onglet, et la bibliothèque est une fenêtre posée par-dessus ; `library/SoundLibraryViewModel.kt:455-463` (`deletePack`) ne met à jour que sa propre liste ; `rhythm/RhythmScreen.kt:275` (`sheetOf`) ne relit rien, alors que `RhythmViewModel.kt:7784` dit la liste relue « when « Kit ▾ » or a pad's sheet opens ». L'échec de lecture part dans `_packs.message` (`SoundLibraryViewModel.kt:569-571`), que l'écran Rythme n'affiche pas et que l'ouverture de la bibliothèque efface (`ui/AppRoot.kt:736`). Même message perdu que 167, autre geste.
 - Acceptation : « Quand je supprime un pack, ses sons ne sont plus proposés dans « Réglages du pad ». Si un son proposé ne peut pas être lu, l'écran où je suis me le dit. »
-- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePackSupprimeTest.kt` : `aDeletedPackIsNoLongerOfferedForThePad`, `touchingASoundOfADeletedPackIsSaid` ; témoin vert `control_aPackKeptIsStillOffered`.
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePackSupprimeTest.kt` : `aDeletedPackIsNoLongerOfferedForThePad`, `aSoundOfThePadsSheetThatCannotBeReadIsSaid` (son illisible d'un pack encore là) ; témoin vert `control_aPackKeptIsStillOffered`.
 
 ### C18-rythme-384 (gêne) 4/4 → 3/4 → 4/4 ajoute des coups quand le quatrième temps était muet
-- Écran : Rythme (et toutes les scènes du morceau).
-- Gestes : boucle d'une mesure, kick sur les temps 1 et 3, rien sur le temps 4. Mesure : 3/4, puis 4/4 de nouveau.
-- Vu : un kick que je n'ai jamais posé apparaît sur le temps 4 (cases 0, 8, 12 au lieu de 0, 8). Avec une seule crash au début d'une boucle de 4 mesures, une deuxième arrive au début de la mesure 4. Toutes les scènes sont touchées, même celles qu'on ne voit pas.
-- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:537-543` : le retour n'est reconnu que si un coup attend au-delà de la fin (`restoring`) ; si la partie cachée était muette partout, le retour passe pour une mesure plus longue et se remplit d'une copie du début. `docs/DECISIONS.md` (2026-10-20) promet l'inverse pour ce trajet : « les coups […] reviennent quand on repasse à l'ancienne mesure (avant : coupés puis remplacés par des copies) ». La répétition de 4/4 → 5/4 est voulue et doit rester.
+- Écran : Morceau, « Réglages du morceau » (hors Mode simple) ; le résultat se voit dans Rythme.
+- Gestes : boucle d'une mesure, kick sur les temps 1 et 3, rien sur le temps 4 sur aucun pad. Morceau, « Réglages du morceau », « Temps par mesure : » 3/4, puis 4/4.
+- Vu : un kick que je n'ai jamais posé apparaît sur le temps 4 (cases 0, 8, 12 au lieu de 0, 8). Avec une seule crash au début d'une boucle de 4 mesures, une deuxième arrive au début de la mesure 4. Chaque scène dont la partie cachée était muette est touchée, même celles qu'on ne voit pas.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:537-543` : le retour n'est reconnu que si un coup attend au-delà de la fin (`restoring`) ; si la partie cachée était muette partout, le retour passe pour une mesure plus longue et se remplit d'une copie du début. `docs/DECISIONS.md:169` promet l'inverse pour ce trajet : les coups « reviennent quand on repasse à l'ancienne mesure (avant : coupés puis remplacés par des copies) ». `docs/DECISIONS.md:189` (répétition voulue pour 4/4 → 5/4, à garder) ne prévoit pas ce cas.
 - Acceptation : « Si j'essaie 3/4 puis que je reviens à 4/4, ma batterie est exactement comme avant, silences compris. »
 - Test rouge : `project-model/src/test/kotlin/com/pocketstudio/model/Cherche18RythmeModelMesureMuetteTest.kt` : `aSilentFourthBeatComesBackSilent`, `oneCrashInFourBarsStaysAlone` ; témoin vert `control_aHitOnTheFourthBeatComesBack`.
 
 ### C18-rythme-385 (gêne) Essayer des tonalités puis revenir à la première laisse la 303 vide une octave plus haut
-- Écran : Sons, « Harmonie » (la « Base » de la ligne acid).
+- Écran : Sons, carte « Gamme et accords » (« Tonique ») ; « Note de base » de la 303.
 - Gestes : 303 sans note, une gamme choisie, tonique Do. Toucher Fa#, puis Do ; ou essayer les douze toniques l'une après l'autre, puis Do.
-- Vu : la tonique est revenue à Do, mais la « Base » de la 303 est passée du Do 36 au Do 48 : la ligne écrite ensuite joue une octave trop haut. Rien ne le dit.
-- Cause : `rhythm/RhythmViewModel.kt:8069-8082` (`setHarmony`) prend la tonique la plus proche de la base actuelle, pas de celle de départ : les pas s'ajoutent (36 → 42 → 48), et l'écart de 6 monte toujours. La règle « la plus proche de là où elle était » est voulue (SONS-21) ; la dérive n'est décrite nulle part.
+- Vu : la tonique est revenue à Do et la « Note de base » de la 303 affiche « Do » comme avant, mais c'est le Do une octave plus haut (36 → 48 dans le projet) : la ligne écrite ensuite joue une octave trop haut. Rien ne le dit, le nom affiché n'a pas d'octave.
+- Cause : `rhythm/RhythmViewModel.kt:8069-8083` (`setHarmony`) prend la tonique la plus proche de la base actuelle, pas de celle de départ : les pas s'ajoutent (36 → 42 → 48 par Fa#, l'écart de 6 montant toujours ; 36, 37 … 47, 48 en essayant les douze à la suite). La règle « la plus proche de là où elle était » est voulue (SONS-21) ; la dérive n'est décrite nulle part.
 - Acceptation : « Si j'essaie d'autres tonalités et que je reviens à la première, la base d'une 303 vide revient à la même note, à la même octave. »
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `aKeyTriedAndSetBackLeavesTheEmpty303InItsOctave`, `theKeysTriedInARowLeaveTheEmpty303InItsOctave` ; témoin vert `control_aNearKeyAndBack`.
 
@@ -3061,7 +3061,23 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Vu : l'appli dit « Fait : kit Studio sur les 16 pads », mais les tranches du kick et de la caisse claire gardent les effets posés par l'autre kit : le kit Studio ne sonne plus comme au début, et rien ne le dit.
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/StudioDrums.kt:308-320` (`withDnbKit`) pose le réglage « Punch » dans la console ; `rhythm/RhythmViewModel.kt:7834-7853` (branche « builtin » de `chooseKit`) remet la version, les sons et les voix, jamais la console. Poser « Punch » avec ce kit est voulu ; qu'il reste après n'est écrit nulle part.
 - Acceptation : « Quand je quitte le kit « Drum & bass », les effets qu'il avait posés partent avec lui ; ceux que j'ai réglés moi-même restent. »
-- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `theStudioKitBackHasNoEffectOfTheKitTried` ; témoin vert `control_theClassicKitAndBack`.
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `theStudioKitBackHasNoEffectOfTheKitTried` ; témoin vert `control_theClassicKitAndBack`. Pas de test pour « ceux que j'ai réglés moi-même restent » : le lot l'ajoute.
+
+### C18-rythme-387 (détail) Choisir le kit « Drum & bass » efface la réverbe et l'écho réglés sur le kick et la caisse claire
+- Écran : Mix (« Réverbe », « Écho » d'un pad) et Rythme, « Kit ▾ ».
+- Gestes : kit Studio, aucun effet sur la caisse claire, sa « Réverbe » montée à 60 % dans le Mix. « Kit ▾ », « Drum & bass ».
+- Vu : l'envoi de la caisse claire vers la réverbe est retombé à 0 : elle devient sèche, et rien ne le dit. « Classique » choisi à la place le garde.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/StudioDrums.kt:308-320` (`withDnbKit`) regarde seulement si la tranche n'a pas d'effet, puis `withFx` (`project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt:218-222`) remplace aussi les envois et les macros par ceux de « Punch », tous à zéro. La règle écrite est de ne toucher que les tranches sans rien à elles. Voisin : 386 (le « Punch » qui reste).
+- Acceptation : « Quand je choisis le kit « Drum & bass », la réverbe et l'écho que j'avais réglés sur le kick et la caisse claire restent. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `theDrumAndBassKitKeepsTheReverbSetOnTheSnare` ; témoin vert `control_theClassicKitKeepsTheReverbSetOnTheSnare`.
+
+### C18-rythme-388 (gêne) La feuille d'un coup reste ouverte quand le morceau passe à la partie suivante, et règle le coup de l'autre partie
+- Écran : Rythme, le morceau joue et les écrans le suivent.
+- Gestes : parties A et B, un kick sur la première case dans les deux. Pendant A, appui long sur ce coup : la feuille « Coup 1 » s'ouvre. Le morceau passe à B. Toucher « Doux ».
+- Vu : la feuille n'a pas bougé, mais c'est le coup de B qui devient doux ; celui de A garde sa force. Si B n'a pas de coup à cette case, la feuille disparaît, puis se rouvre toute seule quand A revient.
+- Cause : `rhythm/RhythmScreen.kt:802` : `rollStep` ne retient que le numéro de la case, pas la partie ; `:1213-1216` montre et règle le coup de la partie affichée à l'instant. La partie change dessous (`RhythmViewModel.kt:4505`), et la garde « l'édition ne bouge plus sous le doigt » (`loopOnEdit`, `docs/DECISIONS.md:421`) ne s'allume qu'à la première modification, pas à l'ouverture de la feuille. Voisin : 68 (la page tourne dans la même partie, la feuille se ferme) ; retenir la page ne suffit pas ici.
+- Acceptation : « La feuille d'un coup règle toujours le coup sur lequel je l'ai ouverte, même si le morceau passe à une autre partie ; elle ne se rouvre jamais seule. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeFeuillePartieTest.kt` : `theSheetNeverSetsTheHitOfAnotherPart`, `theSheetDoesNotOpenAgainByItself` ; témoin vert `control_theSheetSetsItsHit`. Le test rejoue le changement de partie sur l'écran (pas le moteur).
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3116,4 +3132,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 238 gênes, 119 détails, 22 soupçons
+Total : 24 graves, 239 gênes, 120 détails, 22 soupçons

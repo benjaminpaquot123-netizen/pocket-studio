@@ -5,6 +5,7 @@ import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.model.*
+import com.pocketstudio.model.StarterWizard.Role
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -71,4 +72,21 @@ class Cherche18RythmeAllerRetourTest {
     /** Control: the first kit tried, then Studio again. */
     @Test
     fun control_theClassicKitAndBack() = assertEquals(insertsAfter(), insertsAfter("builtin:1", "builtin:3"))
+
+    /** The reverb sent from the snare's strip (no effect on it), after [kit]. */
+    private fun snareReverbAfter(kit: String): Float {
+        val vm = open(Project())
+        val ch = Mixer.padChannel(Role.Snare.lane)
+        vm.chooseKit("builtin:3")
+        vm.setSend(ch, 0, 0.6f)
+        vm.chooseKit(kit)
+        return vm.project.value.mixer.channels[ch].sends[0]
+    }
+
+    @Test
+    fun theDrumAndBassKitKeepsTheReverbSetOnTheSnare() = assertEquals(0.6f, snareReverbAfter("kitdnb:jump_up"), 0.001f)
+
+    /** Control: another built-in kit leaves it alone. */
+    @Test
+    fun control_theClassicKitKeepsTheReverbSetOnTheSnare() = assertEquals(0.6f, snareReverbAfter("builtin:1"), 0.001f)
 }

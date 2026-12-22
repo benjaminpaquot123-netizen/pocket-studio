@@ -270,7 +270,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : le kick, le rumble et les percussions.",
+          "text": "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.",
           "why": "Le DJ cale ton morceau sur le kick.",
           "check": "listen",
           "listen": "part:Intro"

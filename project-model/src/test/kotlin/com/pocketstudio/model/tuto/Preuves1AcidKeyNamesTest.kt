@@ -5,7 +5,6 @@ import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import org.junit.After
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -49,7 +48,6 @@ class Preuves1AcidKeyNamesTest {
         assertTrue("the 303 courses: $styles", styles.containsAll(listOf("acid_house", "acid_techno", "acidcore")))
     }
 
-    @Ignore("red: acidcore/acid_do names Fa♯ and Do♯ (tutos/acidcore.json:128, every language) while the 303's keys show Fa# and Do# (AcidScreen.kt:87 via NoteNames.pitchClass)")
     @Test
     fun everyNoteA303StepNamesIsWrittenAsItsKey() {
         val wrong = mutableListOf<String>()

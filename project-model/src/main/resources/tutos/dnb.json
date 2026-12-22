@@ -177,7 +177,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 2 notes en pointillé de la mesure 1 : elles tombent avec le kick.",
-          "textPro": "À toi : crée la piste Basse (son « Basse reese », effet « Pompe » déjà sur sa tranche). Écris les mesures 1 et 2 dans le piano roll (Fa tenu, puis Fa et le saut d'octave), puis « Copier sur les mesures suivantes » : les mesures 3 et 4 descendent sur Ré♭ et Mi♭, les accords VI et VII.",
+          "textPro": "À toi : crée la piste Basse (un son de basse reese, effet « Pompe » déjà sur sa tranche). Écris les mesures 1 et 2 dans le piano roll (Fa tenu, puis Fa et le saut d'octave), puis « Copier sur les mesures suivantes » : les mesures 3 et 4 descendent sur Ré♭ et Mi♭, les accords VI et VII.",
           "why": "La basse tient longtemps : en drum & bass rapide, ce sont les notes longues qui pèsent.",
           "check": "notes:bass",
           "length": 16,
@@ -270,7 +270,7 @@
         {
           "id": "lead_do",
           "text": "À toi : touche « Créer la piste Mélodie », puis les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Mélodie (un « Supersaw ») et écris son riff : mesures 1 et 2 dans le piano roll, puis « Copier sur les mesures suivantes » : la réponse suit la grille, sur Ré♭ et Mi♭.",
+          "textPro": "À toi : crée la piste Mélodie (un « Pluck ») et écris son riff : mesures 1 et 2 dans le piano roll, puis « Copier sur les mesures suivantes » : la réponse suit la grille, sur Ré♭ et Mi♭.",
           "check": "notes:lead",
           "length": 16,
           "spot": "notes.track",

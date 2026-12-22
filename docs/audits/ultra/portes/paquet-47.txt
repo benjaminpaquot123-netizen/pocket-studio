@@ -221,3 +221,4 @@ correction: 8ca102e476981a71f17b93d2902996bbc6373bdc fusion à la main de eq/paq
 correction: dd0a41192816fc91e8b4a458b8b03e4eabfa63e4 pardons des huit fusions à la main de ce paquet dans garde-integration.sh, accord de Benjamin du 2026-12-22
 zone: rep tuto-3 fb2a29dfb5db02aec7136be6f4fd73a9351cc606
 correction: a3214a5426625d115ff21a063c2b5eb89e167ec2 oracle du rejeu t9-d02-cases-grille mis à jour par REP-TUTO-3, deux phrases seulement : la case se lit « 1 1 » (temps, case) depuis T17-143 ; pas assoupli (« coupé » reste refusé), relu ; demande du chef
+correction: 925e0712740a3a48300cdc6085dc8e6bf1863002 ProjectsSafetyTest ligne 45, un seul mot (« projet » devenu « morceau » avec le lot barres) : le test lit la phrase que l'appli dit vraiment, rien de plus tolérant ; accord du chef, CI 1235

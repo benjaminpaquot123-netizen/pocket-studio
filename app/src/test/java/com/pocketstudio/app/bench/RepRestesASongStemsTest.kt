@@ -32,6 +32,7 @@ import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.time.Duration
 import kotlin.math.PI
 import kotlin.math.log10
 import kotlin.math.sin
@@ -67,7 +68,8 @@ class RepRestesASongStemsTest {
         val until = System.currentTimeMillis() + 60_000
         while (!condition()) {
             check(System.currentTimeMillis() < until) { "waited too long for $what" }
-            shadowOf(Looper.getMainLooper()).idle()
+            // The clock moves on: the copy waits 600 ms for the tempo to settle.
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
             Thread.sleep(5)
         }
     }
@@ -189,7 +191,7 @@ class RepRestesASongStemsTest {
         assertEquals("the cell is a plain sound", 1, text.lines().count { it.startsWith("SAMPLE ") })
         if (renderer == null) return
         val pslive = File(out, "sink.pslive").apply { writeText(text) }
-        run(File(renderer.parentFile, "ps_live"), "--quiet", "--seconds", "1", pslive.path)
+        run(File(renderer.parentFile, "ps_live"), "--quiet", "--seconds", "1", pslive.path, ok = setOf(0, 4))  // 4: played, and nothing heard (no ▶)
     }
 
     private fun run(vararg command: Any, ok: Set<Int> = setOf(0)) {

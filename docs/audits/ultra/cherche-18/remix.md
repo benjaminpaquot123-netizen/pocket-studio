@@ -407,6 +407,48 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je change de chanson, mes cases Remix restent, ou l'appli me dit qu'elles partent. »
 - Test : `Cherche18RemixCalageTest#anotherSongKeepsTheRemixCellsOrSaysTheyGo`
 
+### C18-remix-59 (gêne) : « Découper « B » » depuis « Tes chansons séparées » montre la chanson A
+- Écran : Rythme, « Changer le son », « Tes chansons séparées ». Gestes : laisser ouverte la découpe (ou le tableau, ou l'atelier) de la chanson A dans Remix, aller sur Rythme, toucher « Découper « B » ».
+- On voit : la découpe de A, sans un mot sur B ; celle de B s'ouvre toute seule plus tard, quand on quitte celle de A.
+- Cause : `remix/RemixScreen.kt:411-415` (la demande `cutAsked` est lue après les `return` de l'atelier 331, de la découpe 358 et du tableau 374). Lu aussi : la même demande refaite ne repart pas (`ui/AppRoot.kt:853`, valeur inchangée).
+- Acceptation : « Quand je demande à découper une chanson, c'est elle qui s'ouvre, même si une autre était ouverte. »
+- Test : `Cherche18RemixOuvertureTest#theLibrarysCutOpensThatSongEvenWithAnotherCutOpen`
+
+### C18-remix-60 (gêne) : après le ↶ de la barre du bas, « Retour » rouvre la découpe
+- Écran : découpe de la chanson du morceau. Gestes : « Couper ici » (ou bouger « Fin »), ↶ de la barre du bas de l'appli (pas celui de la découpe), « Retour ».
+- On voit : la découpe se rouvre aussitôt ; il faut un second « Retour ».
+- Cause : `ui/AppRoot.kt:4312` redemande la découpe après ce ↶ ; `remix/RemixScreen.kt:411-415` ne lit la demande qu'une fois la découpe fermée, et la rouvre.
+- Acceptation : « « Retour » quitte la découpe du premier coup, même après ↶. »
+- Test : `Cherche18RemixOuvertureTest#backLeavesTheCutAfterTheBarsUndo`
+
+### C18-remix-61 (gêne) : « Mettre à jour aussi » efface les réglages du pad du Live
+- Écran : Live, puis atelier et découpe. Gestes : mettre un bout sur le pad 5 du Live, baisser son volume et choisir « une fois », atelier, « Retoucher dans la chanson », bouger « Fin », « Mettre à jour aussi ».
+- On voit : « Mis à jour : pad live 5. », mais le pad rejoue à plein volume et en boucle (↶ rend tout).
+- Cause : `remix/StemBoardRouter.kt:345-354` passe par `putOnLivePad`, qui fabrique un pad neuf (`rhythm/RhythmViewModel.kt:7494-7496`) : volume, une fois, tenir, groupe, hauteur, à l'envers, fondus et temps reviennent au départ.
+- Acceptation : « Quand je mets un pad à jour, seul son son change : il garde mes réglages. »
+- Test : `Cherche18RemixMiseAJourTest#updatingALivePadKeepsWhatWasSetOnIt`
+
+### C18-remix-62 (gêne) : quitter la découpe fait oublier que le pad joue l'ancien bout
+- Écran : découpe, bout retouché depuis l'atelier et posé sur un pad. Gestes : bouger « Fin », « Retour » sans toucher « Mettre à jour aussi », puis « Retoucher » encore.
+- On voit : « Il sert à 1 endroit : Pad 5 », sans bouton « Mettre à jour aussi » : tout a l'air à jour, alors que le pad joue l'ancien bout.
+- Cause : `remix/CutScreen.kt:803` (`base` repart des bornes déjà déplacées à chaque ouverture ; celles du pad ne sont gardées nulle part).
+- Acceptation : « Tant que le pad joue l'ancien bout, l'écran me propose de le mettre à jour, même si je suis sorti entre-temps. »
+- Test : `Cherche18RemixMiseAJourTest#theUpdateIsStillOfferedAfterLeavingTheCut`
+
+### C18-remix-63 (détail) : « Déjà sur un pad » pour un envoi annulé
+- Écran : découpe. Gestes : cocher un bout, « Sur un pad », ↶, puis « Sur un pad » encore.
+- On voit : la question « Déjà sur un pad », alors que le bout n'est plus sur aucun pad.
+- Cause : `remix/PadPick.kt:145-155` (la note de l'envoi n'est effacée que par un choix de pad fermé), lue par `remix/CutScreen.kt:1053-1054`.
+- Acceptation : « L'appli ne dit « Déjà sur un pad » que si le bout y est vraiment. »
+- Test : `Cherche18RemixMiseAJourTest#aSendTakenBackIsNoLongerSaidToBeOnAPad`
+
+### C18-remix-64 (détail) : après ↶, « Enlever » retire un autre bout que celui qui est coché
+- Écran : découpe, « Phrases » ou « Mesures ». Gestes : cocher le bout 1, « Couper ici » plus loin, décocher le bout 1, ↶ de la découpe (le bout 1 est de nouveau coché), poser la tête sur le bout 2, « Enlever ».
+- On voit : le bout 2 part, le bout 1 coché reste (↶ le rend).
+- Cause : `remix/CutModel.kt:471-476` (`undo` rend les coches montrées, pas la liste `ticked` de la ligne 124, seule lue par `remove` 240).
+- Acceptation : « « Enlever » retire les bouts que je vois cochés. »
+- Test : `Cherche18RemixCocheTest#removeTakesThePieceTheUndoTickedAgain`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -431,7 +473,6 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Morceau en 3/4 : les notes tirées d'un enregistrement ou d'un fichier MIDI prennent la même liste de longueurs à quatre temps que C18-remix-47 (`PM/Transcription.kt:28`, `PM/MidiFile.kt:329`). Lu, non joué.
 
 ## Pas regardé
-- `generate/T5Tokenizer.kt` (découpage du texte pour le modèle).
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.
 - Rotation : l'appli ne recrée pas l'écran (manifeste, ligne 54), donc pas cherchée plus loin.
 - Le son lui-même (qualité de la séparation, clics aux coupes) : aucun rendu mesuré.

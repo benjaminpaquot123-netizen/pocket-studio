@@ -988,6 +988,9 @@ class TesterFinger(ControlSeatsDepot):
         # Past 15 min the bench is not « starting » any more.
         os.utime(marker, (time.time() - 1000, time.time() - 1000))
         self.assertIn("ne s'est pas ouverte", self.first_look().stdout)
+        # A fifth seat waits for one of the four that play: a queue, not a failure.
+        write(os.path.join(self.lot, "a", "turn"), "7")
+        self.assertIn("démarre encore", self.first_look().stdout)
 
     def test_the_first_look_never_waits_a_minute(self):
         spec = importlib.util.spec_from_file_location("human_act", self.act)

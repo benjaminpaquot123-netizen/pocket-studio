@@ -202,6 +202,33 @@ def report_reminder(seat):
 
 
 END_WAIT = 60
+FIRST_WAIT = 45
+OPENING_MAX = 900
+
+
+def first_screen(seat, word):
+    """T12-87: the first « regarde » answers in under a minute, screen or not. While the bench starts (compiling, the Gradle
+    queue, the seat before in the same fork), it says so and since when, instead of keeping the call up to 15 min."""
+    if turn(seat) > 0:
+        return turn(seat)
+    marker = os.path.join(os.path.dirname(os.path.abspath(seat.rstrip("/"))), ".banc-en-cours")
+    wait = bounded("PS_ATTENTE_PREMIER", FIRST_WAIT)
+    try:
+        since = time.time() + wait - os.path.getmtime(marker)
+    except OSError:
+        since = wait
+    # A fifth or sixth seat has its turn once one of the first four ends: that is a queue, not a bench that fails to open.
+    lot = os.path.dirname(marker)
+    queued = any(turn(os.path.join(lot, s)) > 0 and ended(os.path.join(lot, s)) is None for s in "abcdef")
+    if since > OPENING_MAX and not queued:
+        said = (f"L'appli ne s'est pas ouverte ({OPENING_MAX // 60} min) : écris une ligne « incidents-banc: » et préviens le "
+                "coordinateur du lot.")
+    else:
+        said = (f"Le banc démarre encore (lancé il y a {int(since)} s, pas encore d'écran). Ce n'est ni un défaut de l'appli ni un "
+                "geste : refais « regarde ».")
+    if word != "regarde":
+        said += f" « {word} » n'a pas été joué."
+    return wait_beyond(seat, 0, wait, said)
 
 
 def bounded(name, most):
@@ -257,7 +284,7 @@ def main():
               f"ligne « incidents-banc: » et préviens le coordinateur du lot, qui lance scripts/human-tester.sh {lot} "
               "(après un selftest vert) ; puis refais « regarde ».")
         sys.exit(1)
-    n = wait_beyond(seat, 0, 900, "L'appli ne s'est pas ouverte (15 min).")
+    n = first_screen(seat, words[0])
     if words[0] == "regarde":
         if len(words) > 1 and words[1] == "image":
             ok, why = image_allowed(seat, n)

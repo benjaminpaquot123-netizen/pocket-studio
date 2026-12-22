@@ -6473,7 +6473,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         session.edit { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) AutomationLane(l.target) else l }) }
         pushAutomation()
         pushMixer(project.value)
-        if (project.value.automation != before) saidDone(tr("Courbe effacée."))  // T17-40
+        if (project.value.automation == before) return
+        // T17-40: said with « Annuler », over the screen: the lane's sheet (opened from a knob) would hide both.
+        closeAutomateLane()
+        saidDone(tr("Courbe effacée."))
     }
 
     /** Drawing: [value] 0..1 on [step] (null erases). Consecutive strokes merge into one undo step. */

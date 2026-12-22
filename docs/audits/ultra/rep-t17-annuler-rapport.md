@@ -2,13 +2,13 @@
 
 Branche `eq/rep-t17-annuler`. Contient l'intégration `27794fe57`, `eq/rep-t17-retour` `464d6c71e`, `eq/rep-synthe` `10fc4456d`, `eq/rep-rouges-t17-annuler` `da18b3a5f`.
 État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
-Rouge avant : 15 tests, 14 rouges, 1 vert (T17-81, retiré de la fiche). Vert après : 15 sur 15.
+Rouge avant : 15 tests, 14 rouges, 1 vert (T17-81, retiré de la fiche). Vert après : 15 sur 15. La relecture a ajouté un 16e test (« Vider » d'une courbe ouverte depuis un bouton), rouge puis vert.
 
 | Défaut | État | Preuve (`RepT17AnnulerRougesTest`) |
 |---|---|---|
 | T17-38 | tenté | t17_38_aBlockTouchedSaysTheTrackIsOffInThatPart |
 | T17-39 | tenté | t17_39_clearSaysHowManyNotesWent |
-| T17-40 | tenté | t17_40_theTrashOfACurveSaysSo |
+| T17-40 | tenté | t17_40_theTrashOfACurveSaysSo, t17_40_emptyingACurveOpenedFromAKnobIsSaidWithNoSheetInFront |
 | T17-42 | tenté | t17_42_aNewPatternSaysItTookTheLinesPlace |
 | T17-43 | tenté | t17_43_aKeptSoundRemovedShowsUndoOverTheSheet |
 | T17-44 | tenté | t17_44_poserSaysWhichPadAndWhatItReplaced |
@@ -30,7 +30,10 @@ Rouge avant : 15 tests, 14 rouges, 1 vert (T17-81, retiré de la fiche). Vert ap
 
 ## Non pris
 
-- T17-43, le navigateur de sons de `guide/TrackSheet.kt` (vers la ligne 776) : fichier hors liste. Là, l'« Annuler » d'un son gardé reste derrière la fiche. Les fiches du synthé et de la 303 sont faites.
+- T17-43, le navigateur de sons de `guide/TrackSheet.kt` (vers la ligne 776) : fichier hors liste. D'après la relecture, sa croix ne supprime rien (`deleteFavorite` n'y est pas branché) : un bouton mort, ancien, pour un autre lot. Les fiches du synthé et de la 303 sont faites.
+- Même cause ailleurs, le message passe derrière une fiche restée ouverte : cocher une partie dans la fiche de la piste (`guide/TrackSheet.kt`, l. 515), « Écouter seul » et le choix d'un son pendant l'écoute seule dans la fiche d'un pad (`rhythm/KitAndPadSheets.kt`, l. 249 et 254). Fichiers hors liste.
+- « Vider dans la partie … » du menu d'une piste (`synth/TrackBar.kt`, l. 240) efface les notes sans rien dire. Fichier hors liste.
+- Les autres mineurs sont dans la relecture.
 
 ## Ce qui n'est pas vert
 
@@ -48,6 +51,7 @@ fichiers: app/src/main/java/com/pocketstudio/app/record/RecordChoice.kt, app/src
 chemin: Timeline, toucher un bloc | test: RepT17AnnulerRougesTest#t17_38_aBlockTouchedSaysTheTrackIsOffInThatPart
 chemin: Notes, « Effacer » | test: RepT17AnnulerRougesTest#t17_39_clearSaysHowManyNotesWent
 chemin: Mix, courbe, poubelle | test: RepT17AnnulerRougesTest#t17_40_theTrashOfACurveSaysSo
+chemin: Bouton de réglage, « Automatiser », « Vider » | test: RepT17AnnulerRougesTest#t17_40_emptyingACurveOpenedFromAKnobIsSaidWithNoSheetInFront
 chemin: Acide, « Génère-moi un pattern » | test: RepT17AnnulerRougesTest#t17_42_aNewPatternSaysItTookTheLinesPlace
 chemin: Fiche des sons, son gardé supprimé | test: RepT17AnnulerRougesTest#t17_43_aKeptSoundRemovedShowsUndoOverTheSheet
 chemin: Bibliothèque, « Poser » | test: RepT17AnnulerRougesTest#t17_44_poserSaysWhichPadAndWhatItReplaced

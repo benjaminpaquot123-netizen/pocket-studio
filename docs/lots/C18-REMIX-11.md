@@ -1,7 +1,7 @@
 # C18-REMIX-11 : la chanson dans le morceau : sa place, son tempo, ses notes, ses boucles du Live ; la voix chantée en avance
 
 Rôle : CORRECTEUR. Branche `eq/c18-remix-11`, partie de l'intégration du moment (le chef donne le sha). 1 grave, 12 gênes, 2 détails.
-**Après : C18-REMIX-3 et C18-REMIX-7 (`RemixScreen.kt`, `SongImportSheet.kt`), C18-REMIX-4, 6, 8 et 9 (même `RhythmViewModel.kt`) : partir de leurs têtes finies ; REP-ECOUTE, REP-RESTES-A (`Remix.kt`), REP-PLANCHE, REP-T17-REMIX, REP-T17-PRISES, REP-TEXTES-0.** Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/remix/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, I/ = `project-model/src/main/resources/i18n/`. remix/ et generate/ sont sous A/.
+**Après : C18-REMIX-3, 7 et 10 (`RemixScreen.kt`, `SongImportSheet.kt`), C18-REMIX-4, 6, 8 et 9 (même `RhythmViewModel.kt`) : partir de leurs têtes finies ; REP-ECOUTE, REP-RESTES-A (`Remix.kt`), REP-PLANCHE, REP-T17-REMIX, REP-T17-PRISES, REP-TEXTES-0.** Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/remix/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, I/ = `project-model/src/main/resources/i18n/`. remix/ et generate/ sont sous A/.
 **Aussi dans d'autres rapports C18 (même cause, une seule réparation ; si un autre lot l'a déjà faite, le test est vert d'emblée) :** 126 = rythme-239 ; 127 = rythme-212 ; 77 = rythme-112 ; 54 = rythme-214.
 
 ## Défauts, dans l'ordre (gestes et ce qu'on voit : `docs/audits/ultra/cherche-18/remix.md` ; un test vert d'emblée = « déjà fait »)

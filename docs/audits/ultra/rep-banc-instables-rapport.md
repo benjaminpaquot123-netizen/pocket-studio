@@ -52,6 +52,15 @@ retirée, aucun délai touché.
 - `WizardPlainWordsOrderTest` (ordre fautif, même JVM) : 20 passages de suite, 20 verts, 0 chute.
 - `--tests '*Wizard*'` : 77 tests, 0 rouge, 35 sautés (les captures, sautées hors `recordRoborazzi`, comme avant).
 
+### Après la relecture neuve (grave G1, mineurs M1 et M2)
+Le relecteur a vu juste : en jouant `L35WizardFoldsTest` dans sa JVM, le test d'ordre laissait lui-même le pli du kick
+aux classes suivantes de son lot de CI. Corrigé dans le même fichier : une quatrième classe, `DefaultFoldsOpenAgain`,
+passe en dernier et rouvre toutes les cartes du magasin de plis par défaut (`unfoldAll`). Le test d'ordre refuse aussi
+tout test sauté ou arrêté sur une hypothèse, vérifie que les quatre classes ont tourné dans l'ordre, et donne trois
+lignes du message de chaque échec. Rejoué : 5 passages verts de plus (25 en tout, 0 chute) ; `--tests '*Wizard*'` avec
+la classe neuve : 78 tests, 0 rouge, 35 sautés ; `shards.py selftest` et `policy` : OK ; `garde-transverse.sh` : VERT
+(14 classes, 551 tests).
+
 ### Reste, hors de ma liste (pour le chef)
 La fuite elle-même vit encore : toute autre classe qui montre la carte du kick après ces deux-là, sans magasin à elle,
 tombera pareil. Remède proposé (un lot banc) : `BenchPristine` remet à zéro le magasin de plis par défaut et le cache

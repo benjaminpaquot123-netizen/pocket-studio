@@ -219,17 +219,22 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
             fadeIn_ = fadeInLength_ = crossfade_;
         }
     } else {
+        // A copy of the song already here (another tempo) starts nothing: that song has ended or was
+        // stopped, and stays so until the next "play". Unless not a frame of it was played: picked
+        // where the music was already past its end, and its longer copy still has music there.
+        const bool sameSong = old && bundle && old->song() == bundle->song();
         retire(old);
         bundle_ = bundle;
         // Handed over while the transport runs with nothing playing (the song was still loading
         // at "play", or the other song was picked): it starts now, where the music is, instead of
         // staying silent until the next "play". Past its end, the render stops it at once.
-        if (bundle_ && pendingStart_ < 0 && std::isfinite(steps) && steps >= 0.0 && stepFrames > 1.0) {
+        if (bundle_ && (!sameSong || unheard_) && pendingStart_ < 0 && std::isfinite(steps) && steps >= 0.0 && stepFrames > 1.0) {
             playStart_ = startFrame_;
             startSteps_ = 0.0;
             leadSteps_ = startFrame_ < 0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;
             pos = startFrame_ + static_cast<int64_t>(std::llround(steps * stepFrames));
             playing_ = true;
+            unheard_ = true;
             fadeLeft_ = 0;
             fadeIn_ = fadeInLength_ = fadeLength_;
         }
@@ -405,6 +410,7 @@ void StemPlayer::start(int offset, double steps, double stepFrames) {
 
 void StemPlayer::stop() {
     pendingStart_ = -1;
+    unheard_ = false;
     if (playing_) fadeLeft_ = fadeLength_;
 }
 
@@ -439,6 +445,7 @@ void StemPlayer::render(float* left, float* right, int numFrames) {
         }
         pos_ = startFrame_;
         playStart_ = startFrame_;
+        unheard_ = false;
         startSteps_ = pendingSteps_;
         leadSteps_ = startFrame_ < 0 && pendingStepFrames_ > 1.0 ? static_cast<double>(-startFrame_) / pendingStepFrames_ : 0.0;
         playing_ = true;
@@ -467,6 +474,7 @@ void StemPlayer::renderFrames(float* left, float* right, int from, int to, int w
             // The song comes in later: silence up to its first frame (the fade in waits for it).
             ++pos_;
         } else if (playing_) {
+            unheard_ = false;
             float fade = 1.0f;
             bool last = false;
             if (fadeLeft_ > 0) {

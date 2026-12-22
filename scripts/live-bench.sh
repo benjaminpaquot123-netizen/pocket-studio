@@ -56,6 +56,50 @@ cmake -S "$ROOT/engine/bench" -B "$TOOLS" -DCMAKE_BUILD_TYPE=Release ${CMAKE_EXT
 cmake --build "$TOOLS" -j "$JOBS" --target ps_render ps_live >> "$OUT/cmake.log"
 # The tool checks itself first: a steady sound passes, a click and a silence are flagged.
 python3 -I "$ROOT/scripts/bench/live_selftest.py" "$TOOLS/ps_live" "$OUT/selftest"
+# A piece with a separated song (Remix), made of tones here: heard, through a tempo change too.
+python3 -I - "$TOOLS/ps_live" "$OUT/selftest/stems" <<'PY'
+import array, csv, math, os, subprocess, sys, wave
+ps_live, work = sys.argv[1], sys.argv[2]
+os.makedirs(work, exist_ok=True)
+STEMS = ("drums", "bass", "other", "vocals")
+SONG_S = 8
+for i, name in enumerate(STEMS):
+    x = array.array("h", (int(3277 * math.sin(2 * math.pi * 110 * (i + 1) * n / 48000)) for n in range(48000 * SONG_S) for _ in (0, 1)))
+    if sys.byteorder == "big":
+        x.byteswap()
+    with wave.open(os.path.join(work, name + ".wav"), "wb") as w:
+        w.setnchannels(2), w.setsampwidth(2), w.setframerate(48000)
+        w.writeframes(x.tobytes())
+# Commands as the app numbers them (NativeEngine: 5 transport, 6 tempo, 9 pattern steps).
+LOAD = ["C 6 120.0 0 0", "C 9 0.0 64 0", "SONGSTEMS 1 " + " ".join(n + ".wav" for n in STEMS), "STEMS 1"]
+PLAY = ["WAIT ms 200", "C 5 1.0 0 0"]
+def play(name, lines, seconds):
+    """Exit code, flags, the level of each second (dBFS), what went wrong."""
+    path = os.path.join(work, name + ".pslive")
+    with open(path, "w") as f:
+        f.write("PSCMD 1\n" + "\n".join(lines) + "\n")
+    out = subprocess.run([ps_live, "--quiet", "--seconds", str(seconds), "--csv", path + ".csv", path], capture_output=True, text=True)
+    levels = [float(r["rms_db"]) for r in csv.DictReader(open(path + ".csv"))] if out.returncode in (0, 4) else []
+    return out.returncode, [l[5:] for l in out.stdout.splitlines() if l.startswith("FLAG ")], levels, out.stderr.strip()
+bad = []
+status, found, levels, err = play("song", LOAD + PLAY, 7)
+if status != 0 or len(levels) < 7 or min(levels[1:]) < -40.0:
+    bad.append(f"the separated song is not heard: exit {status} {err} {found} {levels}")
+# Half the tempo 3 s into the song, its copy a little later as the app sends it: the 5 s left last 10 s,
+# so it is heard up to 13.2 s and over at 15 s (from its beginning again it would last past 16 s).
+status, found, levels, err = play("tempo", LOAD + ["SONGSTRETCH 2 1 2.0"] + PLAY + ["WAIT ms 3000", "C 6 60.0 0 0", "WAIT ms 700", "STEMS 2"], 16)
+if len(levels) < 16 or min(levels[1:14]) < -40.0 or max(levels[14:]) > -60.0 or any(not f.startswith("SILENCE") for f in found):
+    bad.append(f"the song does not keep its place through a tempo change: exit {status} {err} {found} {levels}")
+status, found, levels, err = play("cleared", LOAD + PLAY + ["WAIT ms 2000", "STEMS 0"], 7)
+if status != 4 or not any(f.startswith("SILENCE") for f in found):
+    bad.append(f"the song taken away while playing is not a silence: exit {status} {err} {found}")
+status, found, levels, err = play("unknown", LOAD + ["STEMS 7"] + PLAY, 1)
+if status != 2 or "unknown song 7" not in err:
+    bad.append(f"a song never declared is accepted: exit {status} {err}")
+if bad:
+    sys.exit("ps_live self-test FAILED (separated song):\n  " + "\n  ".join(bad))
+print("ps_live self-test: a separated song is heard, through a tempo change too")
+PY
 
 if [ "$RECORD" = 1 ]; then
     echo "== Recording live playback (app test LiveSongRecorder)"

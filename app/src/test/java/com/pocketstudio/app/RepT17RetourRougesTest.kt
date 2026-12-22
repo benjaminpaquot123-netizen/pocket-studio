@@ -327,7 +327,8 @@ class RepT17RetourRougesTest {
         projectCatalog(app).create(Project(name = "Un brouillon"))
         tap("launch_projects")
         val card = "project_$song"
-        setup(shell.reached(10_000) { shell.has(card) }, "la carte de « Ma chanson d'hier » est absente")
+        // The list is « loading » while the install's first project is checked: up to 2 × 10 s (ProjectsViewModel).
+        setup(shell.reached(30_000) { shell.has(card) }, "la carte de « Ma chanson d'hier » est absente")
         compose.onNodeWithTag(card).performScrollTo()
         val at = checkNotNull(shell.bounds(card))
         opensAnotherSong("la carte de « Ma chanson d'hier »") {

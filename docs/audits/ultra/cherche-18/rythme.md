@@ -2229,6 +2229,62 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : tout ce qui n'a pas été gardé est dit, et le reste jusqu'à ce qu'on ferme l'avis.
 - Tests rouges : `Cherche18RythmeRaisonTest#aTakeThatLosesItsPadsAndASettingSaysBoth`, `Cherche18RythmeRaisonTest#theLossOfASettingIsNotReplacedByThePadsBeingKept`
 
+### C18-rythme-285 (grave) la copie de « Basse » se vide quand on vide l'original
+- Écran : Mes pistes, Clavier
+- Gestes : une piste « Basse » avec sa ligne, « Dupliquer » (la copie s'appelle « Basse 2 »), revenir sur « Basse », la vider ou changer ses notes.
+- Vu : « Basse 2 » se vide aussi, ou prend les nouvelles notes, sans un mot : la ligne mise de côté est perdue. La copie d'un « Lead » garde les siennes.
+- Cause : `LinkedNotes.role` (PM/LinkedNotes.kt:67-71) reconnaît la doublure de l'assistant à son seul nom, « Basse 2 » ; `duplicateTrack` (PM/Tracks.kt:217) donne justement ce nom à une copie, et des notes identiques en font une suiveuse (LinkedNotes.kt:25) ; chaque retouche passe par `sync` (RVM:8238, 8283). `DECISIONS.md:708` ne lie que les pistes de l'assistant.
+- Acceptation : la copie d'une piste garde ses notes quoi qu'on fasse à l'original ; la « Basse 2 » de l'assistant suit toujours la sienne.
+- Test rouge : `Cherche18RythmeNouveauNeTest#theCopyOfTheBassKeepsItsNotesWhenTheBassIsEmptied`
+
+### C18-rythme-286 (gêne) « Ma mélodie » naît muette quand la mélodie du morceau est coupée
+- Écran : Mode simple, Clavier
+- Gestes : couper la mélodie du morceau pour jouer la sienne, puis « Enregistrer ma mélodie » et jouer.
+- Vu : la piste « Ma mélodie » est créée muette : on ne s'entend ni en jouant ni à la relecture, et rien ne le dit.
+- Cause : `SimpleMelody.add` (PM/SimpleMelody.kt:23) part de `duplicateTrack`, qui recopie toute la tranche de la table, « muet » compris (PM/Tracks.kt:222) ; seuls le nom, les notes et les accords sont remis à neuf (SimpleMelody.kt:28).
+- Acceptation : « Ma mélodie » s'entend dès la première note, même quand la mélodie du morceau est coupée ; elle garde son son et ses effets.
+- Test rouge : `Cherche18RythmeNouveauNeTest#myMelodyIsHeardWhenTheSongsMelodyIsMuted`
+
+### C18-rythme-287 (gêne) les kits de la banque d'instruments disparaissent à la réouverture de l'appli
+- Écran : Rythme › « Kit ▾ »
+- Gestes : banque d'instruments téléchargée, aucune piste ne joue un de ses instruments ; fermer l'appli, la rouvrir, « Kit ▾ ».
+- Vu : aucun kit de la banque ; sans pack, la feuille conseille même de la télécharger, alors qu'elle est sur le téléphone.
+- Cause : la banque n'est ouverte que par la page des instruments ou une piste qui la joue (`openLibrary` RVM:7658, `loadTrackFonts` RVM:7609, init RVM:10848) ; « Kit ▾ » ne relit que les packs (`refreshPacks`, AppRoot:3532) et `kitChoices` (RVM:7799) lit une banque restée « absente ».
+- Acceptation : une banque présente sur le téléphone montre ses kits dans « Kit ▾ », même juste après l'ouverture de l'appli.
+- Test rouge : `Cherche18RythmeConseilTest#theBankOnThePhoneIsLookedIntoWhenTheKitsOpen`
+
+### C18-rythme-288 (gêne) mode simple : « Kit ▾ » envoie vers « Sons », un onglet qui n'y existe pas
+- Écran : Mode simple, Rythme › « Kit ▾ »
+- Gestes : mode simple, ni pack ni banque ; ouvrir « Kit ▾ » et suivre la dernière phrase.
+- Vu : « … la banque d'instruments dans Sons › une piste › Instruments » : aucun de ces mots n'est à l'écran en mode simple.
+- Cause : KitAndPadSheets.kt:183 ne regarde pas le mode ; en mode simple, le clavier s'arrête à la carte du son (SynthScreen.kt:558).
+- Acceptation : en mode simple, la phrase ne nomme que des endroits qu'on peut toucher ; en mode Pro elle ne change pas.
+- Test rouge : `Cherche18RythmeConseilTest#theKitsOfTheModeSimpleDoNotSendToATabItHasNot`
+
+### C18-rythme-289 (gêne) mode simple : la voix découpée envoie vers « Batterie », un onglet qui n'y existe pas
+- Écran : Mode simple, page Remix
+- Gestes : mode simple, morceau séparé, découper la voix sur les pads ; une fois avec des pads libres, une fois avec les seize pris.
+- Vu : « Pose-les dans Batterie… », « vide un pad dans Batterie… » : l'onglet s'appelle « Rythme » en mode simple.
+- Cause : trois phrases sans regard au mode (RVM:7066, 7081, 7126) ; la planche des pistes séparées, elle, le fait (T12-86, StemBoardRouter.kt:615).
+- Acceptation : en mode simple, ces phrases disent « Rythme » ; en mode Pro, « Batterie ».
+- Tests rouges : `Cherche18RythmeConseilTest#theVoiceCutInTheModeSimpleSendsToRythme`, `#noPadFreeInTheModeSimpleSendsToRythme`
+
+### C18-rythme-290 (gêne) un pack plus long que les pads restants : le reste est laissé sans un mot
+- Écran : Rythme, fiche du pad › « Pack sur les pads suivants »
+- Gestes : choisir le pad 10, importer un .zip de vingt sons.
+- Vu : sept sons se posent (pads 10 à 16), les treize autres sont laissés, et rien ne le dit : l'import a l'air complet.
+- Cause : `importPack` (RVM:8544) ne demande que `PAD_COUNT - first` fichiers à la liste (`take(max)` RVM:8524, `extractAudio` RVM:8532) : le reste n'est jamais compté. La planche des pistes séparées dit « Plus de pad libre pour… » (StemBoardRouter.kt:607).
+- Acceptation : l'import dit combien de sons n'ont pas trouvé de pad.
+- Test rouge : `Cherche18RythmeConseilTest#aPackLongerThanThePadsLeftSaysWhatStayedOut`
+
+### C18-rythme-291 (détail) mode Pro : le son échantillonné envoie vers « Rythme », la puce s'appelle « Batterie »
+- Écran : Sons › une piste › Instrument
+- Gestes : mode Pro, source « échantillon » sans son choisi ; lire la phrase et chercher « Rythme ».
+- Vu : « … d'un pad avec « Jouer ce sample au clavier » dans Rythme » : en Pro, les pads sont sous « Batterie ».
+- Cause : SampledPanel.kt:47 ; lu : même mot dans InstrumentPanel.kt:193 (« sur les 16 pads du Rythme ») et le message de RVM:7772 (« va dans Rythme »).
+- Acceptation : en mode Pro, ces phrases disent « Batterie », le mot de la puce.
+- Test rouge : `Cherche18RythmeConseilTest#theSampledSoundPanelOfTheModeProNamesBatterie`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2273,4 +2329,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 18 graves, 175 gênes, 86 détails, 17 soupçons
+Total : 19 graves, 180 gênes, 87 détails, 17 soupçons

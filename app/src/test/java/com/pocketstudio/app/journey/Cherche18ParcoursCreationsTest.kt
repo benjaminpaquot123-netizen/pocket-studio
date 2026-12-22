@@ -343,6 +343,27 @@ class Cherche18ParcoursCreationsTest {
         assertEquals("my song is no longer the open one, nothing had crashed: ${texts().take(6)}", id, currentId())
     }
 
+    /** 15. Pad Live touched while the list of my songs is still being read: my « Live » opens, not a second one. */
+    @Test
+    fun padLiveTouchedBeforeTheListIsReadOpensMyLive() {
+        launch(); demo()
+        home(); tap("launch_padlive"); await("Pad Live's project") { openName() == "Live" }; val live = currentId()
+        home(); tap("launch_projects"); tap("project_${projectCatalog(app).list().first { it.id != live }.id}")
+        await("my song again") { currentId() != live && currentId() != "no-project" }
+        home()
+        val read = java.util.concurrent.atomic.AtomicBoolean(false)
+        scenario!!.onActivity { a ->
+            ViewModelProvider(a)[com.pocketstudio.app.projects.ProjectsViewModel::class.java].apply {
+                beforeOperationForTest = { while (!read.get()) kotlinx.coroutines.delay(20) }; listNotReadYetForTest(); refresh()
+            }
+        }
+        await("the list is being read") { true }
+        tap("launch_padlive"); read.set(true)
+        await("Pad Live opened") { openName() == "Live" }
+        assertEquals("the home of Pad Live: ${names()}", live, currentId())
+        assertEquals("one « Live » in my list: ${names()}", 1, names().count { it == "Live" })
+    }
+
     private fun allTags() = runCatching {
         compose.onAllNodes(SemanticsMatcher("tagged") { it.config.contains(SemanticsProperties.TestTag) })
             .fetchSemanticsNodes().joinToString(" ") { it.config[SemanticsProperties.TestTag] }

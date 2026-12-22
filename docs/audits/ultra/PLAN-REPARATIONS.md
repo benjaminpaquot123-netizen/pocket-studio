@@ -40,7 +40,7 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 | 1 | [REP-GUIDE](../../lots/REP-GUIDE.md) | le Guide | 6 : 3 gênes, 3 détails | 125 min | 10 $ | rien |
 | 1 | [REP-ROBOT](../../lots/REP-ROBOT.md) | le robot de BenStudio Test | 6 : 4 gênes, 2 détails | 125 min | 10 $ | rien |
 | 1 | [REP-PLANCHE](../../lots/REP-PLANCHE.md) | la planche des stems (Remix), l'import d'une chanson | 7 : 1 grave, 2 gênes, 4 détails | 120 min | 13 $ | rien |
-| 1 | [REP-MIX](../../lots/REP-MIX.md) | la table de mixage, la feuille « Qui joue où », l'export du mixeur | 9 : 4 gênes, 5 détails | 115 min | 14 $ | rien |
+| 1 | [REP-MIX](../../lots/REP-MIX.md) | la table de mixage, la feuille « Qui joue où », l'export du mixeur | 8 : 3 gênes, 5 détails | 115 min | 14 $ | rien |
 | 1 | [REP-RVM](../../lots/REP-RVM.md) | RhythmViewModel : ses messages, ses garde-fous, et le projet illisible | 8 : 5 gênes, 3 détails | 115 min | 13 $ | rien |
 | 1 | [REP-PARTAGE](../../lots/REP-PARTAGE.md) | la feuille Partager, le bilan d'export, Mes exports | 7 : 1 gêne, 6 détails | 110 min | 11 $ | rien |
 | 1 | [REP-PADLIVE](../../lots/REP-PADLIVE.md) | Pad Live et ses défis | 10 : 2 gênes, 8 détails | 110 min | 15 $ | rien |
@@ -66,7 +66,7 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 | 3 | [REP-T17-PARTAGE](../../lots/REP-T17-PARTAGE.md) | le partage et l'export, suite | 8 : 4 gênes, 4 détails | 96 min | 13 $ | AIDE, PARTAGE |
 | 4 | [REP-TUTO-4](../../lots/REP-TUTO-4.md) | le tuto : les gestes de « Fais-le pour moi » à revoir | 7 : 2 gênes, 5 détails | 102 min | 11 $ | ACCUEIL, AIDE, GUIDE, TUTO-1, TUTO-2, TUTO-3 |
 | 4 | [REP-T17-SONS](../../lots/REP-T17-SONS.md) | Mes sons et l'assistant, suite | 8 : 3 gênes, 5 détails | 96 min | 13 $ | APPROOT, ASSISTANT, BARRES, GUIDE, T17-PETITS |
-| 4 | [REP-T17-MIX](../../lots/REP-T17-MIX.md) | le Mix, les courbes et la barre d'enregistrement, suite | 9 : 7 gênes, 2 détails | 103 min | 14 $ | AIDE, APPROOT, MIX, RVM, T17-PRISES |
+| 4 | [REP-T17-MIX](../../lots/REP-T17-MIX.md) | le Mix, les courbes et la barre d'enregistrement, suite | 10 : 8 gênes, 2 détails | 103 min | 14 $ | AIDE, APPROOT, MIX, RVM, T17-PRISES |
 | 4 | [REP-T17-RETOUR](../../lots/REP-T17-RETOUR.md) | la règle du retour dans toute l'appli | 14 : 12 gênes, 2 détails | 138 min | 20 $ | APPROOT, BARRES, T17-REPRISE |
 | 4 | [REP-T17-MOTS](../../lots/REP-T17-MOTS.md) | les mots faux ou étrangers, suite | 13 : 1 gêne, 12 détails | 131 min | 19 $ | PARTAGE |
 | 5 | [REP-TUTO-5](../../lots/REP-TUTO-5.md) | le tuto : les finitions du panneau | 7 : 7 détails | 92 min | 11 $ | AIDE, BARRES, T17-REPRISE, TUTO-1, TUTO-2, TUTO-3, TUTO-4 |
@@ -170,7 +170,7 @@ Six graves ouverts, cinq prouvés en rouge. Les commits des graves d'avant le to
 | T17-03 (REP-T17-REPRISE) | `e49ef0ba360fea576877d26fecdbc511a05b2e69` (même branche) | `T/human/T17TutoRestartTest.kt` | rouge pour la bonne raison |
 | T16-02 (REP-BANC-SIEGES, doute) | aucun | la durée et l'écran d'arrivée ne se rejouent pas en 15 min | à faire par le lot |
 
-Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-11, RET-326, RET-327 (TUTO-1) ; T12-74, T12-41 (MIX) ; SONS-31 (RVM) ; DIALOG-136 (PARTAGE) ; L-R3 (PADLIVE) ; DIALOG-51 (PLANCHE) ; TUTOA-48 (GUIDE) ; V25-07, L-B2, L-B4a (ROBOT) ; L-T8 (SYNTHE) ; T12-25, LP-74, DIALOG-117, REV-L1209 (ASSISTANT) ; L-M1, REV-L530 (MORCEAU) ; DIALOG-97 (MOTS) ; TUTOB-63 (BARRES) ; TUTOA-62 (TUTO-3) ; SEA-73, T12-85 (ACCUEIL).
+Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-11, RET-326, RET-327 (TUTO-1) ; T12-74 (MIX) ; T12-41 (T17-MIX) ; SONS-31 (RVM) ; DIALOG-136 (PARTAGE) ; L-R3 (PADLIVE) ; DIALOG-51 (PLANCHE) ; TUTOA-48 (GUIDE) ; V25-07, L-B2, L-B4a (ROBOT) ; L-T8 (SYNTHE) ; T12-25, LP-74, DIALOG-117, REV-L1209 (ASSISTANT) ; L-M1, REV-L530 (MORCEAU) ; DIALOG-97 (MOTS) ; TUTOB-63 (BARRES) ; TUTOA-62 (TUTO-3) ; SEA-73, T12-85 (ACCUEIL).
 
 ## 8. Décisions prises (option recommandée, le chef peut les renverser avant l'ouverture)
 
@@ -281,7 +281,7 @@ La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est
 | T12-88 | ouvert | détail | REP-BANC-SCRIPTS | Banc : `mesures.json` existe quand le siège écrit son rapport, et ses buts disent le même verdict que lui | scripts/human-tester.sh:70-79 : seat-metrics.py ne part qu'à la fin du lot (trap EXIT). L'écart de verdict n'est pas rejouable | R8 |
 | T12-89 | ouvert | détail | REP-BANC-SCRIPTS | Banc : le self-test finit dans la limite du shell (10 min), ou reprend où il s'est arrêté | scripts/bench/selftest.sh : 4 passes Gradle enchaînées, sans reprise (seulement `--cas`) ; docs/AIDE-FUSIONS-TESTS.md:100 dit environ 40 min. … | R8 |
 | T12-87 | ouvert (doute) | détail | REP-BANC-SCRIPTS | Banc : le premier « regarde » d'un siège répond en moins d'une minute | scripts/human-act.py:185 attend jusqu'à 900 s ; un banc absent est dit tout de suite (:178-184) et le démarrage est mesuré (HumanTester.kt:228), mais … | R8 |
-| T12-41 | ouvert | gêne | REP-MIX | Quand j'ai choisi WAV, « Avancé » fermé ne dit pas « FLAC » ; il dit le format choisi. | A/mixer/MixerScreen.kt:756 : « FLAC » est toujours écrit, choisi ou non (seule la couleur change) | R5 |
+| T12-41 | ouvert | gêne | REP-T17-MIX | Quand j'ai choisi WAV, « Avancé » fermé ne dit pas « FLAC » ; il dit le format choisi. | A/mixer/MixerScreen.kt:756 : « FLAC » est toujours écrit, choisi ou non (seule la couleur change) | R5 |
 | T12-44 | ouvert | gêne | REP-MIX | Export « Piste par piste » : l'aide nomme mes pistes et dit ce que je vais recevoir | A/mixer/MixerScreen.kt:830-833 : liste figée « (batterie, acide, synthé, remix) », quelles que soient mes pistes (voix, pistes audio et instruments … | R6 |
 | T12-74 | ouvert | gêne | REP-MIX | « Qui joue où » ne cite que des pistes qui ont des notes ou un son dans la partie. | A/mixer/WhatPlays.kt:122-133 : seule l'acid vide est écartée ; un synthé vide est cité | R3 |
 | T12-28 | ouvert (doute) | gêne | REP-MIX | En arabe, « L 30 » et « R 45 » se lisent dans le bon ordre et du bon côté du curseur. | A/rhythm/RhythmScreen.kt:1780-1784, A/mixer/AutomationCard.kt:328-329 : aucune marque de sens, alors que `ltrNumber` existe (PM/i18n/I18n.kt:455) … | R3 |

@@ -24,9 +24,16 @@ class Cherche18RemixTropLongTest {
     }
 
     @Test
-    fun theLibraryNeverSpeaksOfAPad() {
-        val said = said(StemDestination.Mine)
-        assertFalse("« Ma bibliothèque » asked, the answer: $said", said.contains("pad"))
+    fun anInstrumentNeverSpeaksOfAPad() {
+        val said = said(StemDestination.Instrument)
+        assertFalse("« Instrument » asked, the answer: $said", said.contains("pad"))
+    }
+
+    /** The project's own song: « Dans le Live » goes in a cell of the Remix column, not on a pad. */
+    @Test
+    fun theLiveCellNeverSpeaksOfAPad() {
+        val said = said(StemDestination.Live)
+        assertFalse("« Dans le Live » asked, the answer: $said", said.contains("pad"))
     }
 
     @Test

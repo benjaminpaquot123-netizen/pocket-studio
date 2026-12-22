@@ -1306,13 +1306,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Je refais une prise sur une autre partie, ou depuis une partie plus tôt : elle est gardée dès son premier temps. »
 - Test : `Cherche18RemixAutrePartieTest#inASongAnEarlierPartIsKeptFromItsFirstBeat`, `#anotherPartIsKeptFromItsFirstBeat` (témoins verts : `#control_inASongTheSamePartSungAgainIsKeptWhole`, `#control_anotherPartIsKeptWholeWhenTheFirstTakeWasNotMoved`, `#control_theSamePartSungAgainKeepsItsPlace`)
 
-### C18-remix-183 (détail) : « Ma bibliothèque » refuse un long bout en parlant d'un pad
+### C18-remix-183 (détail) : « Instrument » et « Dans le Live » refusent un long bout en parlant d'un pad
 
-- Écran : Découpe et tableau des pistes, « Ma bibliothèque ». Gestes : garder un bout de plus de deux minutes, sans jamais toucher à un pad.
-- On voit : « Trop long pour un pad : 120 secondes au plus. Choisis un morceau plus court. » On n'a pas demandé de pad. Contournement : couper le bout en deux.
+- Écran : tableau des pistes (« Instrument », « Dans le Live ») et Découpe (« Dans le Live »), avec la chanson du projet. Gestes : choisir un bout de plus de deux minutes, toucher l'un de ces boutons.
+- On voit : « Trop long pour un pad : 120 secondes au plus. Choisis un morceau plus court. » On n'a pas demandé de pad : l'un fait un instrument, l'autre remplit une case Remix. Contournement : couper le bout en deux.
 - Cause : `remix/StemBoardRouter.kt:233-235` et `:522-523` : tout ce qui n'est pas une piste reçoit la phrase du pad.
-- Acceptation : « Quand un bout est trop long pour ma bibliothèque, l'appli me parle de ma bibliothèque, pas d'un pad. »
-- Test : `Cherche18RemixTropLongTest#theLibraryNeverSpeaksOfAPad` (témoin vert : `#control_aPadSaysItIsTooLongForAPad`)
+- Acceptation : « Quand un bout est trop long pour l'endroit que j'ai choisi, l'appli me parle de cet endroit, pas d'un pad. »
+- Test : `Cherche18RemixTropLongTest#anInstrumentNeverSpeaksOfAPad`, `#theLiveCellNeverSpeaksOfAPad` (témoin vert : `#control_aPadSaysItIsTooLongForAPad`)
+
+### C18-remix-184 (détail) : importer un passage : revenu du bout de la chanson, le départ tombe au milieu d'un groupe de mesures
+- Écran : mettre une chanson dans le projet, « Seulement un passage », « De la mesure ». Gestes : chanson de 30 mesures ; « + » jusqu'au bout, puis « − ».
+- On voit : à l'aller 1, 5, 9 … 29, 30 ; au retour 26, 22, 18 … 2. Les mesures 25, 21, 17 ne reviennent plus, et le passage pris est décalé. Contournement : redescendre à 1, puis remonter.
+- Cause : `remix/SongImportSheet.kt:99` (le bout, 30, n'est pas un départ de la suite ; le « − » part de lui). Voisin du 38 (la longueur, `:102`), mais autre réparation.
+- Acceptation : « Quand je vais au bout de la chanson et que je reviens avec −, je retombe sur les mêmes départs qu'à l'aller. »
+- Test : `Cherche18RemixPassageTest#backFromTheEndTheStartsAreTheSameAsOnTheWay` (témoin vert : départ au milieu, `#control_backFromTheMiddleTheStartsAreTheSame`)
 
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
@@ -1366,6 +1373,16 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 48. Découpe : les coches resteraient après une nouvelle coupe automatique ou « Enlever » (`remix/CutModel.kt:124`, `:237-243`) ; un bout refait aux mêmes bornes repartirait coché.
 49. Fiche d'un bout : « Supprimer » ne garderait pas le nom tapé juste avant ; « Annuler » rendrait l'ancien (`remix/WorkshopPieceSheet.kt:259`).
 50. Accueil, Remix : « Choisir une chanson » annulé, puis l'écran recréé : la question « Que faire de … ? » reviendrait pour la chanson d'avant (`remix/RemixFromHome.kt:222-233`).
+51. « Annuler » pendant la reconnaissance d'une chanson déjà séparée : elle serait dite « séparée » quand même (`remix/SeparationService.kt`, `separate()`).
+52. « Annuler » tout à la fin de « Créer un son » : le son d'avant serait remplacé quand même (`generate/GenerateViewModel.kt:143-150`).
+53. Nom d'un son créé, coupé à 32 caractères : un emoji à cheval laisserait un caractère cassé (`generate/GenerateViewModel.kt:30`) ; même coupe à 40 pour une chanson (`remix/RemixFromHome.kt:82`).
+54. Écoute hors du moteur : le repère de fin posé sur la toute dernière image pourrait ne pas revenir sur certains téléphones, et ■ resterait affiché (`audio/PcmPlayer.kt`).
+55. Découper une chanson à 3 temps : la barre de mesure et les durées dites sont comptées à 4 temps (`remix/CutScreen.kt:652`, `:841` ; `project-model/…/SongCuts.kt:139`).
+56. « Refaire un passage » d'une voix, avec une partie ajoutée avant pendant la prise : les mesures refaites tomberaient à côté (`rhythm/RhythmViewModel.kt`, `Punch.from`).
+57. « Enregistrer » d'une piste audio pendant une performance du Live ou une case en train de s'enregistrer : aucune des deux n'est regardée (`rhythm/RhythmViewModel.kt:2540`).
+58. Fin d'un morceau chanté : la dernière syllabe perdrait la durée de la latence du micro.
+59. Un son généré juste avant que le projet change : il irait dans l'autre projet, comme au 181 (`generate/GenerateViewModel.kt:226`).
+60. « Dans un morceau existant » : la chanson est retirée de l'attente avant d'être lue ; illisible ou supprimée entre-temps, le projet s'ouvrirait sans elle et sans un mot (`ui/AppRoot.kt:1646-1649`) ; si le projet choisi ne s'ouvre pas, elle se proposerait à une ouverture suivante (`remix/RemixFromHome.kt:100-108`).
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

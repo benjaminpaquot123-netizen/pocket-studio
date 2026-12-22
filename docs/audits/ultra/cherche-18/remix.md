@@ -1642,5 +1642,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.
 - Téléphone couché : regardé pour les questions de la zone (162, 165, 166), pas avec de gros textes ; à voir : « Quel modèle ? » et « Supprimer cette chanson ? » (`remix/RemixScreen.kt:724-752`, `:1068-1095`), sans défilement.
-- Le son lui-même (qualité de la séparation, clics aux coupes) : aucun rendu mesuré.
+- La qualité du son séparé et les clics aux coupes : aucun rendu mesuré. Seuls niveaux, tempo et piste coupée au départ sont mesurés sur le moteur (`engine/host-tests/cherche18_remix_*.cpp`).
+- L'export vidéo d'un projet avec chanson, et la place des coupes de l'atelier dans le .zip partagé : pas relus à part.
 - Langues autres que le français : l'arabe en partie seulement (159, 167) ; le reste, et les gros textes, laissés aux lots REP-COUPE et REP-T17-MOTS.
+
+Total : 16 graves, 126 gênes, 68 détails, 88 soupçons

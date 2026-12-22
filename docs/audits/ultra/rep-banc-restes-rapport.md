@@ -95,7 +95,8 @@ robot clôt maintenant la demande avant de donner la réponse, comme le téléph
   `BenchPlaceAndPadLive`) après la fusion : 0 rouge ; 2 sautés, les sièges `drive`, connus.
 - `test_fusion_bases.py`, `test_ci_rouge_relances.py`, `test_stable.py`, `test_portail4.py`, `test_porte_paquet.py`,
   `test_pre_vol.sh`, `test_selftest_couvre.sh`, `controles-rapides.sh` : verts.
-- `selftest.sh` : SELFTEST_ICI
+- `selftest.sh` sur 55a7c255e : vert, 392 verts, 0 rouge, 0 en quarantaine, 168 sautés (tous dans la liste des sauts
+  connus). Coupé trois fois par la limite de 10 minutes de l'outil, repris où il en était.
 
 ## Rouges hérités, notés, non réparés
 `Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade`, `TutoJourneyPart1/2/3Test#theWholeCourse` (réparés

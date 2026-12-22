@@ -1,0 +1,33 @@
+# Rapport du lot REP-COUPE (2026-12-22)
+
+État : « tenté » (un testeur neuf le constatera).
+
+tests: *RepCoupe*, com.pocketstudio.app.remix.*, *Coquille2SeatTest
+fichiers: RemixScreen.kt, CutScreen.kt, CutWave.kt, CutModel.kt, i18n/*/rep_coupe.json, RepCoupePanelTest.kt, RepCoupeCutTest.kt, RepCoupeSongKeepsPlayingTest.kt
+
+## Tentés (rouge puis vert)
+- T12-52 : à 130 % sur 360 × 480 dp, les quatre haut-parleurs sont entiers à l'arrivée.
+  chemin: Remix, chanson dans le projet | test: RepCoupePanelTest#theFourSpeakersAreSeenOnArrival
+- T15-R12 : le bout choisi reste quand on change de piste, même vers une piste qui avait le sien.
+  chemin: Remix, Découper, Un bout | test: RepCoupeCutTest#anotherTrackKeepsMyPiece
+- T15-R14 (« Coupée » à l'arrêt) : « À l'arrêt » tant que rien n'est écouté.
+  chemin: Remix, chansons séparées | test: RepCoupePanelTest#noPartIsSaidMutedWhileNothingWasListenedTo
+- T15-R16 : une ligne nomme les pistes coupées.
+  chemin: Remix, chanson dans le projet | test: RepCoupePanelTest#aMutedVoiceIsSaid
+- CMA-07 : aucun pixel de la ligne orange dans la règle des mesures.
+  chemin: Remix, Découper, Un bout | test: RepCoupeCutTest#thePlayHeadLeavesTheRulerToItsNumbers
+
+## Déjà faits (vert d'emblée, le test est la preuve)
+- T15-R8 : chemin: Remix, tempo | test: RepCoupePanelTest#theTempoSwitchSaysWhatItDoesInSpanish
+- T15-R14 (« ← » au premier appui) : chemin: Remix, Découper | test: RepCoupeCutTest#theArrowClosesAtTheFirstTouch
+- T15-R2 : chemin: Remix, Découper | test: RepCoupeSongKeepsPlayingTest#cuttingTheProjectsSongMutesNothing
+- T15-R7 : chemin: Remix, Découper, Un bout | test: RepCoupeCutTest#barsAndSecondsAgree
+- T15-R11 : chemin: Remix, placement | test: RepCoupePanelTest#onlyPartsOfTheSongAreNamed
+- DIALOG-20 : chemin: Remix, pt-BR 200 % | test: RepCoupePanelTest#theSentenceOverTheButtonReadsWhole
+- CMA-01 : chemin: Remix, Découper, arabe 130 % | test: RepCoupeCutTest#theButtonsReadWholeInArabic
+
+## Non pris
+- T15-R10 : le code est dans `RhythmViewModel.kt` et le Live, hors de la liste du lot.
+- SONS-12 : proposé à l'abandon (la pastille ne sert pas à Benjamin).
+
+Clés orphelines : aucune (I18nCatalogTest vert en entier).

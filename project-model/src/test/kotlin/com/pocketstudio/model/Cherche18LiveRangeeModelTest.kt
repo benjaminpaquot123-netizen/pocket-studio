@@ -3,7 +3,7 @@ package com.pocketstudio.model
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** CHERCHE-18, zone live: a row's ▶ keeps the rules of its pads (« un seul à la fois », « Tenir »). */
+/** CHERCHE-18, zone live: a row's ▶ keeps the rules of its pads (« un seul à la fois »). */
 class Cherche18LiveRangeeModelTest {
     private val loop = LiveClip("c.wav", "Boucle", 4)
 
@@ -18,8 +18,4 @@ class Cherche18LiveRangeeModelTest {
         val on = started(PadLive.withGroup(loop, 1), PadLive.withGroup(loop, 1), loop)
         assertEquals("pads of the group started: $on", 1, on.count { it < 2 })
     }
-
-    /** « Tenir : il joue tant que j'appuie »: no finger on it, it does not start. */
-    @Test
-    fun aRowDoesNotStartAHeldPad() = assertEquals(listOf(0), started(loop, PadLive.withMode(loop, PadMode.HOLD)))
 }

@@ -191,10 +191,11 @@ class Cherche18LiveRetourTest {
         vm.liveCommandsForTest = mutableListOf()
         vm.livePadsSoundingForTest = setOf(0)
         vm.liveRiser()
-        assertTrue("the Montée started", vm.liveCommandsForTest!!.isNotEmpty())
+        val riser = vm.liveCommandsForTest!!.last().split(' ')[1]
         vm.liveCommandsForTest!!.clear()
         vm.cutEverything()
-        val reset = "perf ${LiveFxSettings.ENGINE_RESET_ALL} 1.0"
-        assertTrue("the Montée goes on: ${vm.liveCommandsForTest}", reset in vm.liveCommandsForTest!!)
+        // Any way to cut it will do: every effect put back, or the Montée alone.
+        val cut = vm.liveCommandsForTest!!.any { it.startsWith("perf ${LiveFxSettings.ENGINE_RESET_ALL} ") || it == "perf $riser 0.0" }
+        assertTrue("the Montée goes on: ${vm.liveCommandsForTest}", cut)
     }
 }

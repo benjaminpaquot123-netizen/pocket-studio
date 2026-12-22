@@ -6,12 +6,17 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.lifecycle.Lifecycle
 import com.pocketstudio.app.human.BenchEngine
 import com.pocketstudio.app.human.BenchMic
+import com.pocketstudio.app.midi.ControllerAction
+import com.pocketstudio.app.midi.rhythmKnobHost
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.remix.SongInfo
 import com.pocketstudio.app.remix.StemSet
 import com.pocketstudio.app.remix.StemStore
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.addAudioTrack
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -49,7 +54,7 @@ class Cherche18RythmeQuitteTest {
     fun end() {
         engine.release.countDown()
         if (h.vm.transport.value.playing) h.vm.togglePlay()
-        h.vm.stopNoteRecording(); h.vm.stopRecording()
+        h.vm.stopNoteRecording(); h.vm.stopRecording(); h.vm.stopCellRecording()
         idle(300)
         BenchMic.unplug()
         NativeEngine.sink = null
@@ -78,7 +83,7 @@ class Cherche18RythmeQuitteTest {
     }
 
     /** ▶ touched while the separated song loads, [away] or not when the load ends. */
-    private fun playsOnceLoaded(away: Boolean): Boolean {
+    private fun playsOnceLoaded(away: Boolean, before: () -> Unit = {}): Boolean {
         NativeEngine.sink = engine
         h.start()
         h.vm.useSong(song())
@@ -86,6 +91,7 @@ class Cherche18RythmeQuitteTest {
         h.vm.togglePlay()
         idle()
         assertEquals("▶ waits for the song", false, h.vm.transport.value.playing)
+        before()
         if (away) leave()
         engine.release.countDown()
         waitUntil("the song never loaded") { !h.vm.remixLoading.value }
@@ -121,6 +127,27 @@ class Cherche18RythmeQuitteTest {
     @Test
     fun theMicrophoneOfNotesFromSoundClosesWhenTheAppIsLeft() {
         assertEquals("frames still heard, the app left", 0L, heardOnceLeft { it.recordNotes() })
+    }
+
+    /** « Jouer et enregistrer ici » on the empty cell of an audio track. */
+    @Test
+    fun theMicrophoneOfALiveCellClosesWhenTheAppIsLeft() {
+        assertEquals("frames still heard, the app left", 0L, heardOnceLeft { vm ->
+            vm.session.edit { it.copy(scenes = listOf(Scene("A"), Scene("B"))).sanitized().addAudioTrack("Voix")!! }
+            vm.recordCell(SongPart.audio(vm.project.value.audioTracks.first().id), 1)
+        })
+    }
+
+    /** ■ of a MIDI controller while ▶ still waits for the song. */
+    @Test
+    fun theStopOfAControllerForgetsAPlayWaitingForTheSong() {
+        assertEquals("the song starts after ■", false, playsOnceLoaded(away = false) { rhythmKnobHost(h.vm).act(ControllerAction.Stop) })
+    }
+
+    /** The same with the screen's own stop. */
+    @Test
+    fun control_theStopOfTheAppForgetsAPlayWaitingForTheSong() {
+        assertEquals(false, playsOnceLoaded(away = false) { h.vm.stop() })
     }
 
     @Test

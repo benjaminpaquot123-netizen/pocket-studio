@@ -2101,6 +2101,46 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Un coup joué à peine en avance sur une partie est écrit sur le premier temps de cette partie.
 - Test rouge : `Cherche18RythmeTempoEtPrisesTest#aHitJustAheadOfTheNextPartGoesToItsFirstStep`
 
+### C18-rythme-268 (gêne) Gamme verrouillée, clavier MIDI : deux touches liées sur la même note, la première disparaît de la prise
+- Écran : Clavier, ● avec un clavier MIDI.
+- Gestes : « Do majeur », notes verrouillées sur la gamme. ● puis do, et do dièse (ramené à do) avant de lâcher le do ; lâcher le do, puis le do dièse.
+- Vu : On a entendu deux notes ; la prise n'en garde qu'une, coupée au lâcher de la première touche alors que le son continuait. Sans le verrou, les deux y sont.
+- Cause : `app/src/main/java/com/pocketstudio/app/midi/MidiViewModel.kt:512-521` compte les touches pour le son, mais envoie toujours le lâcher à la prise ; `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9615-9616` (`recordNoteOn`) écrase la note déjà tenue sans l'écrire.
+- Acceptation : Toutes les notes que j'entends en jouant sont dans la prise, avec leur vraie durée.
+- Test rouge : `Cherche18RythmeClavierMidiTest#twoKeysOnTheSameNoteOfTheScaleAreBothInTheTake`
+
+### C18-rythme-269 (gêne) « Garder ce que je viens de jouer » : une touche MIDI lâchée après un changement de piste donne une note interminable
+- Écran : Clavier MIDI, jeu libre, puis « Garder ».
+- Gestes : Tenir une touche MIDI, toucher une autre piste, lâcher la touche. Plus tard, « Garder ce que je viens de jouer ».
+- Vu : Sur la première piste, la note d'un pas dure jusqu'au moment où « Garder » est touché (12 pas dans l'essai).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9747-9750` (`midiNote`) ferme la note sur la piste montrée (`track`) ; la ligne du Live, juste dessous, prend bien la piste où la touche a commencé (`midiKeyTrack`).
+- Acceptation : La note gardée a la durée où j'ai tenu la touche, même si j'ai changé de piste entre-temps.
+- Test rouge : `Cherche18RythmeClavierMidiTest#aKeyLetGoOnAnotherTrackEndsInWhatIsKept`
+
+### C18-rythme-270 (gêne) La pédale du clavier MIDI est oubliée par une case du Live et par « Garder »
+- Écran : Live, « Jouer et enregistrer ici » ; Clavier, « Garder ce que je viens de jouer ».
+- Gestes : Pédale enfoncée, note courte, pédale relevée six pas plus tard, dans une case du Live ou en jeu libre suivi de « Garder ».
+- Vu : La note s'est entendue longue ; elle est écrite courte, coupée au lâcher de la touche. La même chose dans une prise ● est écrite longue.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2976` ne donne la pédale qu'à la prise ● (`recordSustain`) ; `liveNoteReleased` (`:5686`) et la mémoire du jeu libre n'en savent rien.
+- Acceptation : Ce que je joue à la pédale est enregistré comme je l'entends, partout où l'appli enregistre mon jeu.
+- Tests rouges : `Cherche18RythmeClavierMidiTest#thePedalHoldsTheNotesOfALiveCell`, `Cherche18RythmeClavierMidiTest#thePedalHoldsTheNotesThatAreKept`
+
+### C18-rythme-271 (gêne) Quitter l'appli laisse ouvert le micro d'une case audio du Live
+- Écran : Live, « Jouer et enregistrer ici » sur la case d'une piste audio.
+- Gestes : Lancer l'enregistrement de la case, puis revenir à l'accueil du téléphone.
+- Vu : L'appli continue d'écouter une fois quittée, jusqu'à 10 à 180 secondes selon le tempo. Le micro d'un pad, lui, se ferme. (Android peut rendre ce micro muet dehors : non mesurable ici.)
+- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1325` ne ferme que `recorder` (`stopRecording`) ; la case a son propre micro (`cellMic`, `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:5752`), et la notification « micro » ne couvre que les prises des pistes audio (`:10881`).
+- Acceptation : Quand je quitte l'appli, aucun micro ne reste ouvert à mon insu.
+- Test rouge : `Cherche18RythmeQuitteTest#theMicrophoneOfALiveCellClosesWhenTheAppIsLeft`
+
+### C18-rythme-272 (détail) ■ du contrôleur MIDI ne fait rien pendant que ▶ attend la chanson
+- Écran : Morceau séparé en cours de chargement, contrôleur MIDI.
+- Gestes : Ouvrir un morceau séparé, ▶ pendant « Chargement des pistes… », puis ■ sur le contrôleur.
+- Vu : ■ est ignoré : le morceau démarre tout seul à la fin du chargement. Le ■ de l'appli annule bien l'attente.
+- Cause : `app/src/main/java/com/pocketstudio/app/midi/AutoKnobsVm.kt:329` n'agit que si le morceau joue déjà ; même test dans `ui/AppRoot.kt:1464` (Stop d'une horloge MIDI, lu, pas joué).
+- Acceptation : Si j'appuie sur ■, rien ne démarre après.
+- Test rouge : `Cherche18RythmeQuitteTest#theStopOfAControllerForgetsAPlayWaitingForTheSong`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2143,4 +2183,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 18 graves, 164 gênes, 81 détails, 17 soupçons
+Total : 18 graves, 168 gênes, 82 détails, 17 soupçons

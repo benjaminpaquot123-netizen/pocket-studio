@@ -291,7 +291,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Écran : Live, onglet « Acide », gros caractères. Lot : C18-LIVE-3.
 - Gestes : Téléphone de 360 dp de large, taille des caractères à 200 % ; Live, onglet « Acide ».
 - On voit : On lit « Envel », « Duré », « Acce », « Satur », sans points de suspension. À 100 et 130 %, tout est entier.
-- Cause : A/live/LiveAcid.kt:226-229 (`BigSlider` : nom sur une ligne à côté du pourcentage, deux curseurs par ligne, l. 96-103)
+- Cause : A/live/LiveAcid.kt:222-225 (`BigSlider` : nom sur une ligne à côté du pourcentage, deux curseurs par ligne, l. 96-103)
 - Acceptation : Je lis en entier le nom de chaque curseur de la 303, même avec les plus gros caractères du téléphone.
 - Test rouge : `Cherche18LiveAcideMotsTest#theSlidersNamesAreWholeAt200`
 
@@ -433,7 +433,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 
 ### C18-live-54 (gêne) Dans l’exemple d’un défi, un pad fait d’un fichier du téléphone reste muet
 - Écran : Pad Live, « À moi ! », « Écouter ». Lot : C18-LIVE-4.
-- Gestes : Mettre sur un pad un fichier son ordinaire du téléphone (44,1 kHz), ouvrir un défi qui se sert de ce pad, « Écouter ».
+- Gestes : Mettre sur un pad un fichier son ordinaire du téléphone (44,1 kHz), le régler sur « Coup », ouvrir un défi qui se sert de ce pad, « Écouter ».
 - On voit : Le pad s’allume sans bruit : on n’entend pas une partie du rythme à refaire. Si tous les pads du défi sont dans ce cas, « Écouter » passe tout de suite à « À toi », sans son ni message (lu). Touché du doigt, le même pad sonne bien.
 - Cause : A/padlive/Challenge.kt:336 (`if (src.sampleRate != rate) continue` : tout son qui n’est pas à 48 kHz est sauté), puis 339 et 234-237 ; l’import garde la fréquence du fichier (`importLive`, A/rhythm/RhythmViewModel.kt vers 1098-1109)
 - Acceptation : « Écouter » me fait entendre tous les pads du rythme, d’où que viennent leurs sons.
@@ -763,7 +763,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Écran : Pad Live, « Enregistrer ce que je joue » › « Dans une brique ». Lot : C18-LIVE-8.
 - Gestes : Pad Live : « Enregistrer ce que je joue », jouer 5 mesures (ou 3), finir, « Dans une brique », lancer la brique.
 - On voit : Prise de 5 mesures : la cinquième n’est jamais jouée. Prise de 3 mesures : une mesure de silence à chaque tour. Seules les prises de 1, 2, 4, 8 ou 16 mesures tournent juste ; de 9 à 11, la brique s’arrête à 8. « Sur un pad », lui, garde la bonne longueur.
-- Cause : A/padlive/PlayedTake.kt:243 (`placeInBrick` ne transmet pas le nombre de mesures de la prise, que `placeOnPad` utilise l. 218-226) ; A/rhythm/RhythmViewModel.kt:5921-5925 (`placeInCell` devine alors par `loopBars`, PM/LiveCells.kt:69-75, qui ne connaît que 1, 2, 4, 8…, règle faite pour les sons de la bibliothèque)
+- Cause : A/padlive/PlayedTake.kt:243 (`placeInBrick` ne transmet pas le nombre de mesures de la prise, que `placeOnPad` utilise l. 218-226) ; A/rhythm/RhythmViewModel.kt:5921-5925 (`placeInCell` devine alors par `loopBars`, PM/LiveCells.kt:69-75, qui ne connaît que 1, 2, 4, 8…, règle faite pour les sons de la bibliothèque, DECISIONS:952) ; la piste audio ne propose ensuite que 1, 2, 4, 8 ou 16 mesures (AudioTracksScreen.kt:174) : impossible de rattraper à la main
 - Acceptation : Ma prise mise dans une brique tourne en entier, sans rien couper ni ajouter, qu’elle dure 3, 5 ou 8 mesures.
 - Test rouge : `Cherche18LiveBriqueTest#aTakeOfFiveBarsIsHeardWhole`, `Cherche18LiveBriqueTest#aTakeOfThreeBarsLoopsWithoutAHole`
 

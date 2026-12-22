@@ -42,6 +42,25 @@ case "$etape" in ""|controle|fusion|traces) ;; *) echo "PS_PAQUET_ETAPE: control
 # The refusals' rows stay uncommitted until the next traces' commit: the registry is not « uncommitted changes ».
 registry="docs/audits/registre-echecs.tsv"
 note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench/alerte-repetition.py note "$tour-$zone" "$zone" "$1" "" portail > /dev/null 2>&1 || true; }
+# The commit a team's branch is compared with: what it and the integration both hold already. A lot built on another lot
+# that entered since has several common ancestors (FUSION-BASES; pre-vol.sh's common_base, PREVOL-257, same method):
+# « git merge-base » names only one of them, and what the others hold reads as this lot's own. They are put together in
+# memory, as git's own merge does for its base. A text they disagree on keeps its conflict marks there: it differs
+# from the branch, so it is still checked (a binary, or a file one of them deleted, is one version whole: the merge
+# itself stops on it). A git that cannot do it in memory: the single ancestor (stricter, never looser).
+common_base() { # <commit> <commit>
+  local bases one next tree rc
+  bases="$(git merge-base --all "$1" "$2")" || return 1
+  one="$(sed -n 1p <<< "$bases")"
+  for next in $(sed 1d <<< "$bases"); do
+    rc=0
+    tree="$(git merge-tree --write-tree --name-only "$one" "$next" 2> /dev/null)" || rc=$?
+    [ "$rc" -le 1 ] && [ -n "$tree" ] || { git merge-base "$1" "$2"; return; }
+    one="$(GIT_AUTHOR_NAME=portail GIT_AUTHOR_EMAIL=portail@localhost GIT_COMMITTER_NAME=portail GIT_COMMITTER_EMAIL=portail@localhost \
+      git commit-tree "$(sed -n 1p <<< "$tree")" -p "$one" -p "$next" -m "portal: common base")" || return 1
+  done
+  printf '%s\n' "$one"
+}
 zone=""
 trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
 [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF " M $registry")" ] || { echo "The integration workshop has uncommitted changes: commit or set them aside first." >&2; exit 2; }
@@ -87,7 +106,7 @@ for zone in "${zones[@]}"; do
     || { echo "$zone: $merged is not this batch's tested merge of eq/$tour-$zone (no trace written)." >&2; exit 3; }
   before="$(git rev-parse HEAD)"
   avant="$(git rev-parse "$merged^1")"
-  base="$(git merge-base "$avant" "eq/$tour-$zone")"
+  base="$(common_base "$avant" "eq/$tour-$zone")"
   zone_filters=()
   while IFS= read -r f; do [ -z "$f" ] || zone_filters+=("$f"); done < "$PS_PAQUET_LOT/filtres-$zone"
   lot="$PS_PAQUET_LOT"
@@ -103,13 +122,13 @@ for zone in "${zones[@]}"; do
     || { echo "$zone: the review does not name the commit it read (« relu : <sha> »): not merged." >&2; exit 3; }
   # (A file changed after the review only because the team merged fx-int in, i.e. now equal to fx-int's, is not the team's.)
   after=""
+  # fx-int as the team last merged it (the team may be behind today's fx-int), and what the reviewed commit held of it.
+  fx="$(common_base "eq/$tour-$zone" HEAD)"
+  mb="$(common_base "$read_sha" "$fx")"
   for f in $(git diff --name-only "$read_sha" "eq/$tour-$zone" | grep -vxF "$review" || true); do
     git diff --quiet HEAD "eq/$tour-$zone" -- "$f" && continue
     # A file the team changed before the review and fx-int changed since is the plain 3-way merge of both: not the team's.
-    # fx-int as the team last merged it (the team may be behind today's fx-int).
-    fx="$(git merge-base "eq/$tour-$zone" HEAD)"
     git diff --quiet "$fx" "eq/$tour-$zone" -- "$f" && continue
-    mb="$(git merge-base "$read_sha" "$fx")"
     if git cat-file -e "eq/$tour-$zone:$f" 2>/dev/null && git cat-file -e "$read_sha:$f" 2>/dev/null && git cat-file -e "$fx:$f" 2>/dev/null; then
       tdir="$(mktemp -d)"
       git show "$read_sha:$f" > "$tdir/o"; git show "$fx:$f" > "$tdir/t"
@@ -132,7 +151,7 @@ for zone in "${zones[@]}"; do
   [ -z "$after" ] || { echo "$zone: changed after the review ($read_sha): $after: not merged." >&2; exit 3; }
   # Audit « banc crédible » 2, P1: the verdict is the review's LAST line, no table row « bloquant »/« grave » is left
   # without « corrigé », and each replay the branch takes out of rejeux/ is named with its reason (relecture-verdict.py).
-  base="$(git merge-base HEAD "eq/$tour-$zone")"
+  base="$(common_base HEAD "eq/$tour-$zone")"
   removed="$(comm -23 <(replays "$base") <(replays "eq/$tour-$zone"))"
   # Review of the « portail » lot (M5): a replay kept but whose files the branch changes (its oracle, its gestures)
   # needs « rejeu changé : <id> : <raison> » too.

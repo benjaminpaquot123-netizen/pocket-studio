@@ -65,7 +65,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 
 ### C18-live-08 (gêne) Une case de la 303 enregistrée rejoue une autre hauteur que celle jouée
 - Écran : Live, une case de la 303. Lot : C18-LIVE-1.
-- Gestes : Changer la note de base de la 303 (ou la tonalité du morceau) ; ouvrir le menu de la case 303 d’une autre brique, ou d’une brique vide pendant que la musique tourne, « Jouer et enregistrer ici », jouer.
+- Gestes : Changer la note de base de la 303 (ou la tonalité, si aucune brique n’a de note de 303), ou partir d’une chanson de style dont la base n’est pas 36. Pendant que la musique tourne, ouvrir le menu de la case 303 d’une brique non montrée ; ou, même à l’arrêt, celui d’une brique neuve. « Jouer et enregistrer ici », jouer.
 - On voit : Au retour, la case joue d’autres notes : 45 jouée, 54 entendue avec une base passée de 36 à 45.
 - Cause : PM/LiveCells.kt:210 (`acidSteps` compte depuis la base écrite dans la brique, restée à l’ancienne valeur, 36 pour une brique neuve) ; la case se rejoue avec la base du morceau, commune à toutes les briques (`showing`, PM/Scenes.kt:293-295)
 - Acceptation : Ce que je joue sur la 303 dans une case se rejoue à la même hauteur, quelle que soit la note de base.
@@ -434,7 +434,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 ### C18-live-54 (gêne) Dans un morceau très rapide ou très lent, les pads prêts à jouer ne sont pas au tempo
 - Écran : Live › Pads, Pad Live. Lot : C18-LIVE-4.
 - Gestes : Tempo du morceau à 240 (ou 45), pads vides, ouvrir les pads du Live : ils se remplissent tout seuls ; lancer une boucle avec la musique.
-- On voit : La boucle est faite à 200 (ou 60) mais notée au tempo du morceau : elle dure 1,2 s au lieu de 1 s (4 s au lieu de 5,3), se décale à chaque tour, et rien ne la recale ensuite.
+- On voit : La boucle est faite à 200 (ou 60) mais notée au tempo du morceau : 4 temps durent 1,2 s au lieu de 1 s (4 s au lieu de 5,3). Les coups tombent à côté du temps ; à chaque tour la fin est coupée (ou suivie d’un trou). Rien ne la recale ensuite.
 - Cause : A/library/SoundLibraryViewModel.kt:698 (tempo borné à 60-200, alors qu’un morceau va de 40 à 300, PM/Project.kt:265-266) ; le tempo non borné est noté dans le pad (A/padlive/PadLiveController.kt:309, A/rhythm/RhythmViewModel.kt:2365-2413), donc le calage automatique ne voit aucun écart. Les packs de style, eux, sont justes
 - Acceptation : Les pads prêts à jouer tournent avec mon morceau, à tous les tempos de l’appli.
 - Test rouge : `Cherche18LivePageTest#theReadyLoopsLastTheirBeatsInAVeryFastSong`, `Cherche18LivePageTest#theReadyLoopsLastTheirBeatsInAVerySlowSong`
@@ -732,7 +732,6 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - « Gros pads » ouvert pendant un défi ou une prise : ni coup suivant, ni message, ni fiche de prise.
 - « Tout couper » pendant une prise : l’état « fin de prise » pourrait rester (A/padlive/PlayedTake.kt:99-116).
 - Une boucle passée en « Coup » ne suit plus le tempo (peut-être voulu).
-- Des packs changés de nombreuses fois : leurs anciens sons restent sur le disque, rien ne semble appeler `PadSamples.prune` à ce moment-là (lu, pas joué).
 - Si tous les sons prêts à jouer échouent un par un, l’appli les note « déjà proposés » : les pads restent vides, sans message (PM/LiveStarter.kt, `applied`).
 - Un pack touché pendant qu’un autre, demandé aussi, se prépare est ignoré sans un mot (début de `loadPack`, A/padlive/PadLiveController.kt ; peut-être voulu).
 - Un pad de batterie copié sur un pad live devient une boucle, sans doute sans sa hauteur ni sa coupe (`liveFromDrumPad`, A/rhythm/RhythmViewModel.kt:1112).
@@ -767,4 +766,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Très gros projets et parties très longues ou d’un seul pas.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 10 graves, 53 gênes, 23 détails, 43 soupçons
+Total : 10 graves, 53 gênes, 23 détails, 42 soupçons

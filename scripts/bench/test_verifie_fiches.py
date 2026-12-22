@@ -127,6 +127,12 @@ class Sharing(unittest.TestCase):
         self.card("REP-MIX", 1, "app/Never.kt", "app/")
         self.assertEqual(self.faults(), ["REP-MIX : fichier introuvable app/Never.kt"])
 
+    def test_a_card_without_the_heading_of_its_files_is_a_fault_not_a_crash(self):
+        self.card("REP-MIX", 1, "scripts/ci/shards.py")
+        with open(os.path.join(self.cards, "REP-NEUVE.md"), "w", encoding="utf-8") as f:
+            f.write("# REP-NEUVE\n\nSans sa liste.\n")
+        self.assertIn("REP-NEUVE : pas de titre « ## Fichiers permis »", self.faults())
+
 
 if __name__ == "__main__":
     unittest.main()

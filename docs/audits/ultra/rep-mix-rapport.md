@@ -7,6 +7,7 @@ Branche `eq/rep-mix`, partie de `eq/rep-textes-0`. État : « tenté », jamais 
 | T12-44 | tenté | RepMixExportTest, rouge avant, vert après |
 | T12-74 | tenté | RepMixWhoPlaysTest, rouge avant, vert après |
 | T12-74, sons audio et pistes figées (1re relecture) | tenté | RepMixWhoPlaysTest, 3 tests rouges avant, verts après |
+| T12-74, partie sans note (2e relecture) | tenté | RepMixWhoPlaysTest#aPartWithoutNotesDoesNotSayThatNothingIsOn, rouge avant, vert après |
 | T12-43 | tenté | RepMixExportTest, rouge avant, vert après |
 | DIALOG-70 | tenté | RepMixMuteWordTest, rouge avant, vert après (« Activer » au lieu de « Remettre » : `docs/decisions/rep-mix.md`) |
 | DIALOG-70, langues où « Couper » se lisait « Muet » (1re relecture) | tenté | RepMixMuteWordTest#aTrackThatPlaysIsNeverCalledMuted, rouge avant, vert après |
@@ -16,11 +17,12 @@ Branche `eq/rep-mix`, partie de `eq/rep-textes-0`. État : « tenté », jamais 
 | T12-41 | non pris | conflit avec `DisclosureEverywhereTest` (hors liste) ; changement exact dans `docs/decisions/rep-mix.md` |
 | DIALOG-110 | non pris | plainte d'origine introuvable |
 
-Clés orphelines, laissées dans `mixer.json` (14 langues), seul rouge admis (`I18nCatalogTest.noTranslationIsLeftUnused`, vert après `purge-orphans.py`, essai annulé) :
+Clés orphelines, laissées dans `mixer.json` et `f38b.json` (14 langues), seul rouge admis (`I18nCatalogTest.noTranslationIsLeftUnused`, vert après `purge-orphans.py`, essai annulé) :
 - « Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau. »
 - « Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s. »
+- « rien n'est allumé » (celle-ci dans `f38b.json`)
 
-Ce qui n'est pas vert ou pas vérifié : ce rouge admis ; les textes neufs dans les 14 langues n'ont pas été relus par un natif ; rien n'a été vu sur un téléphone ; avec « Sans les envois », les fichiers de réverbe et d'écho ne sont pas nommés dans « Tu recevras… » (l'option le dit elle-même) ; l'alignement du Mix est testé en français, à 800 dp et taille de police normale seulement.
+Ce qui n'est pas vert ou pas vérifié : ce rouge admis ; les textes neufs dans les 14 langues n'ont pas été relus par un natif ; rien n'a été vu sur un téléphone ; avec « Sans les envois », les fichiers de réverbe et d'écho ne sont pas nommés dans « Tu recevras… » (l'option le dit elle-même) ; « Qui joue où » cite une piste dont les notes tombent après la fin d'une partie raccourcie, et ne nomme pas le remix ; la phrase sur les bits reste affichée après un autre choix qui ne les change pas ; l'alignement du Mix est testé en français, à 800 dp et taille de police normale seulement.
 
 tests: --tests '*RepMix*' --tests '*T11AppFlacLimiterTextTest' --tests '*F38BSongHelpTest' --tests '*ExportCardTest' --tests '*Round3Zone2Test' --tests '*HelpCoverageTest' --tests '*PanSliderTest' --tests '*KickPanJourneyTest' --tests '*T13StemBitsTest' --tests '*MuteSoloEverywhereTest' --tests '*SimpleMixWholeWordsTest'
 

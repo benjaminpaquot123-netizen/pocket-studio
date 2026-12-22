@@ -143,5 +143,32 @@ check "review: an empty starting point is a usage error" 2 "usage" tour-9 --depu
 check "review: --branche on an unknown branch is an error, not a green" 2 "introuvable" tour-9 --branche eq/tour-9-faute
 lot accent "$now" "src/é b.txt"
 check "review: a file with an accent is held" 1 "« src/é b.txt »" tour-9 --libres "src/é b.txt"
+# Second fresh review: the middle lot of a chain merges what the first one pushed; the last lot, which only inherits the
+# middle one's old commit on the file, is not refused: it is told to merge the middle lot, which settled the file.
+take() { # <zone> <other zone>: this lot merges the other one's head and settles src/f.txt
+  git checkout -q "eq/tour-9-$1"
+  git merge -q "eq/tour-9-$2" > /dev/null 2>&1 || { git checkout -q --theirs src/f.txt; git add src/f.txt; git commit -q -m "merge $2"; }
+  git checkout -q fx-int
+}
+wipe
+lot un "$now" src/a.txt
+stack deux un src/f.txt
+stack trois deux src/c.txt
+on un src/f.txt
+take deux un
+check "review 2: the middle lot settled the file: the last lot passes" 0 "si eq/tour-9-trois est parti de eq/tour-9-deux, fusionne la tête de eq/tour-9-deux dans eq/tour-9-trois" tour-9 --branche eq/tour-9-trois
+check "review 2: the same, every pair" 0 "aucun fichier commun entre les 3 lot(s)" tour-9
+on trois src/f.txt
+check "review 2: the last lot changes the file itself: refused" 1 "« src/f.txt »" tour-9 --branche eq/tour-9-trois
+wipe
+lot un "$now" src/f.txt src/h.txt
+lot deux "$now" src/f.txt
+stack trois deux src/c.txt
+check "review 2: two lots side by side under a chain: refused" 1 "« src/f.txt »" tour-9 --branche eq/tour-9-deux
+take deux un
+check "review 2: the middle lot merged the other one: the last lot passes" 0 "fusionne la tête de eq/tour-9-deux dans eq/tour-9-trois" tour-9 --branche eq/tour-9-trois
+on trois src/h.txt
+check "review 2: one file settled, another one not: refused on that one" 1 "« src/h.txt »" tour-9 --branche eq/tour-9-trois
+check "review 2: a starting point with no name is a usage error" 2 "usage" tour-9 --depuis origin/ --libres src/a.txt
 echo "lots-ouverts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

@@ -1,0 +1,10 @@
+lang=ja
+device=phone
+font=100
+mode=simple
+theme=daltonien
+main=gauche
+gestes.max=120
+mission=mon-morceau
+timeout.minutes=30
+niveau=2

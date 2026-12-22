@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d2/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d2/lotC/e (seat e, lot C; lang fr, device phone, font 100, mode simple, options -, mission premier-morceau, budget 120 gestures).
+Profile (id t181-Ce): 28 ans, joue au théâtre le week-end ; débutant motivé, a regardé deux vidéos, veut y arriver ; change d'avis souvent. Création : Fais ta petite collection de sons préférés, range-la, puis sers-t'en dans un nouveau rythme. Fonctions : RYT-079 = Écouter un son avant de le poser ; RYT-087 = Ouvrir la bibliothèque sans passer par un pad + ouvrir la bibliothèque de sons ou ses sons gardés, en Simple ; RYT-090 = Retrouver, écouter et poser un son gardé ; RYT-091 = Renommer un son gardé ou changer sa famille + supprimer un son gardé ; RYT-002 = Ouvrir le choix du son d'un pad sans quitter les pads ; ACC-075 = Changer d'onglet en Simple : Mon morceau, Rythme, Clavier, Mix, Partager. Act as this person (habits, patience, vocabulary).
+Mission premier-morceau; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie existe), partage (un fichier est partagé).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P086 | « « %s » est dans ta bibliothèque : tu le retrouves dans « Changer le son », pour tous tes projets. »
+  - id=P087 | « Touche ☆ sur un son pour le retrouver dans « Favoris ». »
+Your report docs/audits/ultra/sieges/tour-18/p1/d2/lotC/e/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

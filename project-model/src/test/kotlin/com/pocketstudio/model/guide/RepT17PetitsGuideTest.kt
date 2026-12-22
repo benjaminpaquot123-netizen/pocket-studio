@@ -1,10 +1,13 @@
 package com.pocketstudio.model.guide
 
+import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
+import com.pocketstudio.model.addTrack
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -96,5 +99,24 @@ class RepT17PetitsGuideTest {
         val found = nothingToChange(twoParts).filter { (_, o, _) -> o.action.type in parts }
         assertTrue("a song of Partie 1 and 2 has such steps", found.isNotEmpty())
         assertEquals(emptyList<String>(), found.filter { (_, _, out) -> "cet effet" in out.problem!! }.map { (c, o, out) -> "${c.id}/${o.id}: ${out.problem}" })
+    }
+
+    /** The song with every fader of the Mix where a new strip starts (0 dB), then channel [ch] at [volume]. */
+    private fun flat(p: Project, ch: Int = -1, volume: Float = 0.8f): Project =
+        p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> c.copy(volume = if (i == ch) volume else 0.8f) }))
+
+    private fun hasFact(p: Project, id: String) = GuideAnalyzer.analyze(p).facts.any { it.id == id }
+
+    /** T17-128: « Tous les faders » are those the Mix shows: the 303's at -4.6 dB, though it plays nothing, is one of them. */
+    @Test
+    fun allTheFadersAreAtZeroOnlyWhenEveryoneOfTheMixIs() {
+        assertTrue("every fader at 0 dB", hasFact(flat(song), "mix.faders_flat"))
+        assertFalse("the 303's fader moved", hasFact(flat(song, 1, 0.6f), "mix.faders_flat"))
+        assertFalse("the drums' fader moved", hasFact(flat(song, 0, 0.6f), "mix.faders_flat"))
+        // An instrument the song does not play yet has its strip in the Mix all the same.
+        val idle = song.addTrack("Idle", 0)!!
+        val ch = InstrumentTrack.mixerChannel(idle.tracks.last().id)
+        assertTrue("an idle track at 0 dB", hasFact(flat(idle), "mix.faders_flat"))
+        assertFalse("the idle track's fader moved", hasFact(flat(idle, ch, 0.6f), "mix.faders_flat"))
     }
 }

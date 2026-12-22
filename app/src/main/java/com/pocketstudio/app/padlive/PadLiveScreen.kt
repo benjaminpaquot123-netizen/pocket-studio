@@ -421,9 +421,11 @@ fun PadLiveScreen(
                             PageRow(ui, actions, onPack)
                             if (!challenged) PadLiveTop(ui, actions, more, held)
                             AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) }
-                            if (more) PadLiveBottomRow(ui, actions, more, twoTakes, toggleMore = { more = !more })
+                            // T17-55: here the line scrolls with the effects (pinned over the red buttons, it hid them).
+                            TwoTakesLine(ui, more)
+                            if (more) PadLiveBottomRow(ui, actions, more, twoTakes = false, toggleMore = { more = !more })
                         }
-                        if (!more) PadLiveBottomRow(ui, actions, more, twoTakes, toggleMore = { more = !more })
+                        if (!more) PadLiveBottomRow(ui, actions, more, twoTakes = false, toggleMore = { more = !more })
                     }
                 }
             }
@@ -605,17 +607,21 @@ private fun PadLiveReachTempo(ui: PadLiveUi, actions: PadLiveActions) {
     }
 }
 
+/** T17-55: two red buttons, two keepsakes: said before a touch, and never moving while a take runs. */
+@Composable
+private fun TwoTakesLine(ui: PadLiveUi, more: Boolean) {
+    if (more || ui.challenge != ChallengeUi.Off) return
+    com.pocketstudio.ui.FitText(
+        tr("● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique"),
+        Modifier.fillMaxWidth().testTag("padlive_two_takes"), MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+        color = Neon.TextSecondary, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+    )
+}
+
 /** « Tout couper », what I play, « ? » and « Plus » / « Moins »: always in sight, by the thumb. */
 @Composable
 private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, twoTakes: Boolean, toggleMore: () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-    // T17-55: two red buttons, two keepsakes: said before a touch, and never moving while a take runs.
-    if (twoTakes && !more && ui.challenge == ChallengeUi.Off) {
-        com.pocketstudio.ui.FitText(
-            tr("● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique"),
-            Modifier.fillMaxWidth().testTag("padlive_two_takes"), MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-            color = Neon.TextSecondary, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
-    }
+    if (twoTakes) TwoTakesLine(ui, more)
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
         StopAllButton(actions.stopAll)

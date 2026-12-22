@@ -5,6 +5,7 @@ file when docs/audits/ultra/PLAN-REPARATIONS.md names both for it, and refuses a
 """
 import importlib.util
 import os
+import subprocess
 import tempfile
 import unittest
 
@@ -86,6 +87,45 @@ class Sharing(unittest.TestCase):
         self.card("REP-APPROOT", 3, ROOT_KT)
         self.card("REP-T17-RETOUR", 4, ROOT_KT)
         self.assertEqual(len(self.faults()), 1)
+
+    # FICHES-TROU (lot « rep-banc-restes-2 »): a card's file that git no longer has.
+    def toy(self):
+        root = os.path.join(os.path.dirname(self.cards), "repo")
+        os.makedirs(os.path.join(root, "app"))
+        self.tool.ROOT = root
+        env = {**os.environ, **{f"GIT_{who}_{what}": "essai@localhost" for who in ("AUTHOR", "COMMITTER") for what in ("NAME", "EMAIL")}}
+        git = lambda *a: subprocess.run(["git", "-C", root, *a], check=True, capture_output=True, text=True, env=env).stdout.strip()
+        git("init", "-q")
+        for name in ("Kept", "Gone", "Old"):
+            with open(os.path.join(root, f"app/{name}.kt"), "w", encoding="utf-8") as f:
+                f.write(f"class {name}\n" * 20)
+        git("add", "app")
+        git("commit", "-qm", "start")
+        return root, git
+
+    def test_a_deleted_file_is_said_with_the_commit_even_when_a_copy_lies_on_the_disk(self):
+        root, git = self.toy()
+        git("rm", "-q", "--cached", "app/Gone.kt")
+        git("commit", "-qm", "gone")
+        self.card("REP-MIX", 1, "app/Kept.kt", "app/Gone.kt")
+        self.assertEqual(self.faults(), [f"REP-MIX : fichier supprimé par {git('rev-parse', '--short', 'HEAD')} app/Gone.kt"])
+
+    def test_a_renamed_file_is_said_with_its_new_name(self):
+        root, git = self.toy()
+        git("mv", "app/Old.kt", "app/New.kt")
+        git("commit", "-qm", "renamed")
+        git("mv", "app/New.kt", "app/Newer.kt")
+        git("commit", "-qm", "renamed again")
+        self.card("REP-MIX", 1, "app/Old.kt")
+        faults = self.faults()
+        self.assertEqual(len(faults), 1, faults)
+        self.assertIn("app/Old.kt", faults[0])
+        self.assertIn("renommé en app/Newer.kt", faults[0])
+
+    def test_a_file_git_never_had_and_a_folder_keep_their_verdicts(self):
+        self.toy()
+        self.card("REP-MIX", 1, "app/Never.kt", "app/")
+        self.assertEqual(self.faults(), ["REP-MIX : fichier introuvable app/Never.kt"])
 
 
 if __name__ == "__main__":

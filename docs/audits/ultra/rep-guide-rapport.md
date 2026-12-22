@@ -37,6 +37,8 @@ Il faut relever un plafond dans `app/src/test/resources/audit/recensement-accept
 
 La première garde avait aussi trouvé back, panel, plan et review rouges, d'un contrôle chacun : « ↓ Les choix ». Corrigé dans `GuidePanel.kt` : les deux lignes « ↓ » portent leur propre explication (`HelpAbout`), comme « ↓ La suite » de la feuille de partage.
 
+Rejoué sur 997166a4 : garde transverse entière, 13 classes vertes sur 14, « spot » seul rouge ; tests de la fiche et tests du guide voisins verts (136 joués, 4 sautés d'avance, même seul rouge).
+
 À savoir aussi :
 - Dans ce morceau, la partie entourée est loin du début (d'après le recensement, vers la fin). Entourer une ligne de section demanderait un repère dans `SessionScreen.kt`.
 - Captures de référence pas refaites (la fiche dit de ne pas les commiter) : `guide_spot` montre encore l'ancien endroit entouré, celles du panneau n'ont sans doute pas « ↓ Les choix ». La CI n'en fait qu'un avertissement.

@@ -139,33 +139,30 @@ class Cherche18LiveNoteTenueTest {
     @Test
     fun aCellEmptiedBeforeTheLaunchIsSilent() = assertEquals(0f, kick(late = false, row = false), 0f)
 
-    /** Witness: a whole row launched gets the change. */
+    /** The same with the whole row launched. */
     @Test
     fun aCellEmptiedWhileItsRowWaitsIsSilent() = assertEquals("the kick of an emptied cell", 0f, kick(late = true, row = true), 0f)
 
     @Test
     fun aCellEmptiedWhileItWaitsIsSilent() = assertEquals("the kick of an emptied cell", 0f, kick(late = true, row = false), 0f)
 
-    /** The kick heard after the line, brick B's drums (no kick) replaced by A's (with it) once waiting ([late]) or before. */
+    /** The kick heard after the line, brick B's row launched with its drums' cell empty, A's drums copied into it once waiting ([late]) or before. */
     private fun kickCopied(late: Boolean): Float {
         val ears = Heard()
         NativeEngine.sink = ears
         val v = song()
         v.clearCell(SongPart.DRUMS, 1)
-        v.selectScene(1)
-        v.toggleHit(1, 6)
-        v.selectScene(0)
         v.togglePlay()
         v.takeClockForTest = 5
         ears.posts.clear()
         fun copy() = assertTrue("copied", v.copyCell(SongPart.DRUMS, 0, SongPart.DRUMS, 1))
         if (!late) copy()
-        v.launchPad(SongPart.DRUMS, 1)
+        v.launchRow(1)
         assertEquals("the drums wait", 1, v.liveGrid.value?.slot(LiveSlots.DRUMS)?.pending)
         if (late) copy()
         assertTrue("B shows the kick", v.project.value.sceneView(1).drums.lanes[0].hits[4] != null)
         ears.line()
-        v.liveLaunchedForTest(LiveSlots.DRUMS, 1, 16)
+        for (slot in 0 until LiveSlots.COUNT) v.liveLaunchedForTest(slot, 1, 16)
         return ears.kickAfterLaunch()
     }
 

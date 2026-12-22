@@ -993,7 +993,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 
 ### C18-live-124 (grave) Une case changée pendant qu’elle attend son tour part avec son ancien contenu
 - Écran : Live, la grille. Lot : C18-LIVE-10.
-- Gestes : La musique tourne ; toucher une case de batterie (ou le ▶ de sa rangée), et la vider avant qu’elle parte. Ou y copier une autre case.
+- Gestes : La musique tourne ; toucher une case de batterie (ou le ▶ de sa rangée), et la vider avant qu’elle parte. Ou : toucher ▶ d’une rangée dont la case de batterie est vide, puis y copier une autre case avant le départ.
 - On voit : La case est vide à l’écran, mais son ancien rythme part quand même et continue. Remplie, c’est encore l’ancien contenu qui part.
 - Cause : A/rhythm/RhythmViewModel.kt:5948-5951 (`cellChanged` renvoie la case seulement si elle joue déjà ; la copie préparée par `armSlots`, l. 5345, n’est pas refaite) ; l. 5430-5445 (`onLaunched` ne renvoie la case que si sa brique est celle montrée)
 - Acceptation : Ce que je change dans une case qui attend est ce qui part : vidée, elle se tait ; remplie, elle joue son nouveau contenu.

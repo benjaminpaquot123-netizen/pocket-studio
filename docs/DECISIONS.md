@@ -2115,3 +2115,4 @@
 - 2026-12-22 : REP-FICHES-RESTES a coûté 19,55 $ pour 37 restes jugés (environ 0,55 $ par reste) : au-dessus de 10 $, sous 3 $ par défaut. Un seul passage de ce genre par vague de lots, jamais un par lot.
 - 2026-12-22 · lot « rvm » (rep) : 7 décision(s) dans `docs/decisions/rep-rvm.md`
 - 2026-12-22 · lot « padlive » (rep) : 7 décision(s) dans `docs/decisions/rep-padlive.md`
+- 2026-12-22 · lot « ecoute » (rep) : 3 décision(s) dans `docs/decisions/rep-ecoute.md`

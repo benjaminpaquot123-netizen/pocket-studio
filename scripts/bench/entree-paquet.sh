@@ -93,13 +93,13 @@ GIT = ("git", "-C", ROOT, "-c", "core.quotePath=false")  # (else « docs/relevé
 
 
 def git(*args):
-    r = subprocess.run([*GIT, *args], capture_output=True, text=True)
+    r = subprocess.run([*GIT, *args], capture_output=True, text=True, errors="replace")
     return r.stdout.strip() if r.returncode == 0 else None
 
 
 def read_git(what, *args, none=()):
     """git's answer, or a refusal: a git that fails is never read as « nothing there ». none: exit codes that say so."""
-    r = subprocess.run([*GIT, *args], capture_output=True, text=True)
+    r = subprocess.run([*GIT, *args], capture_output=True, text=True, errors="replace")
     if r.returncode != 0 and r.returncode not in none:
         raise Stop(2, f"REFUSÉ : git n'a pas pu lire {what} ({(r.stderr.strip().splitlines() or [f'code {r.returncode}'])[-1]}).")
     return r.stdout.strip()
@@ -300,7 +300,7 @@ def fetch_stamps(branch):
 
 def clean_workshop(during=False):
     """A piece plays the pushed head and nothing else: no change, no new file (the failures' own logs aside)."""
-    out = subprocess.run([*GIT, "status", "--porcelain", "--untracked-files=all"], capture_output=True, text=True)
+    out = subprocess.run([*GIT, "status", "--porcelain", "--untracked-files=all"], capture_output=True, text=True, errors="replace")
     if out.returncode != 0:
         raise Stop(2, "REFUSÉ : git status a échoué dans l'atelier.")
     odd = [line[3:] for line in out.stdout.splitlines()
@@ -605,30 +605,38 @@ def forget_old_results():
 REGISTRY = "docs/audits/registre-echecs.tsv"
 
 
-def loose_rows():
-    """The registry's rows not committed yet; None when it was changed otherwise than by rows added at its end."""
-    if not git("status", "--porcelain", "--", REGISTRY):
-        return []
+def rows_since(rev):
+    """The registry's rows added since this commit, committed or not; None when it changed otherwise than at its end."""
     try:
         with open(os.path.join(ROOT, REGISTRY), encoding="utf-8") as f:
             now = f.read().splitlines(keepends=True)
     except OSError:
-        return None
-    old = subprocess.run([*GIT, "show", f"HEAD:{REGISTRY}"], capture_output=True, text=True).stdout.splitlines(keepends=True)
+        now = []
+    old = subprocess.run([*GIT, "show", f"{rev}:{REGISTRY}"], capture_output=True, text=True).stdout.splitlines(keepends=True)
     return now[len(old):] if now[:len(old)] == old else None
 
 
 def back_to(head, held):
-    """The workshop back on this commit, local traces dropped. The registry's rows not committed yet are kept: those
-    from before the piece (held: the traces of a green zone commit them) and the portal's refusals. False when git refuses."""
-    rows = loose_rows()
-    if rows is None or (rows and git("checkout", "-q", "HEAD", "--", REGISTRY) is None):
+    """The workshop back on this commit: local traces dropped, those half written too (it was clean when the piece
+    began). The registry keeps the rows from before the piece (held) and the portal's refusals; its « ok » rows go
+    away with the traces they tell of. False when git refuses: nothing is lost then."""
+    subprocess.run([*GIT, "merge", "--abort"], capture_output=True)
+    rows, full = rows_since(head), os.path.join(ROOT, REGISTRY)
+    if rows is None or rows[:len(held)] != held:
         return False
-    done = git("reset", "-q", "--keep", head) is not None
-    kept = "".join(rows if rows[:len(held)] == held else held + rows)
-    if kept:
-        with open(os.path.join(ROOT, REGISTRY), "a", encoding="utf-8") as f:
-            f.write(kept)
+    if rows:
+        with open(full, encoding="utf-8") as f:
+            was = f.read()
+        if git("checkout", "-q", "HEAD", "--", REGISTRY) is None:
+            return False
+    done = git("reset", "-q", "--keep", head) is not None and git("clean", "-fdq", "--", "docs/audits/ultra/portail") is not None
+    kept = held + [r for r in rows[len(held):] if r.split("\t")[3:4] != ["ok"]]
+    if rows and not done:
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(was)
+    elif kept:
+        with open(full, "a", encoding="utf-8") as f:
+            f.write("".join(kept))
     return done
 
 
@@ -704,6 +712,14 @@ def trace_pass(branch, card, before, tour, zones, log):
     return r.returncode == 0
 
 
+def send_traces(branch, code):
+    if tampon_line("code").strip() != code:
+        raise Stop(2, "REFUSÉ : les traces ont changé du code : rien n'est poussé.")
+    r = subprocess.run(["git", "-C", ROOT, "push", "-q", "origin", f"HEAD:refs/heads/{branch}"], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise Stop(2, f"REFUSÉ : la tête du paquet a bougé pendant les traces, rien n'est poussé ({(r.stderr.strip().splitlines() or ['git push'])[-1]}).")
+
+
 def play(piece, branch):
     """Plays one piece of the packet's gate here and pushes its stamp. 0 green, 1 red."""
     head = fetch_packet(branch)
@@ -717,7 +733,7 @@ def play(piece, branch):
     if none:
         raise Stop(2, "REFUSÉ : " + empty_words(none))
     clean_workshop()
-    held = loose_rows() if piece == TRACES else []
+    held = rows_since(head) if piece == TRACES else []
     if held is None:
         raise Stop(2, f"REFUSÉ : {REGISTRY} a une ligne d'avant changée ou retirée, non commitée : à régler avant les {TRACES}.")
     if piece != TRACES:
@@ -734,8 +750,9 @@ def play(piece, branch):
             if piece == TRACES:
                 try:
                     green = play_traces(branch, card, head, code, log)
-                except (Stop, SystemExit):  # (a second pass refused, or a stop asked for: no local traces left behind)
-                    subprocess.run(["git", "-C", ROOT, "merge", "--abort"], capture_output=True)
+                    if green:
+                        send_traces(branch, code)
+                except (Stop, SystemExit):  # (refused, or a stop asked for: no local traces left behind)
                     if not back_to(head, held):
                         say(f"l'atelier n'a pas pu revenir à {head[:9]} : à remettre à la main")
                     raise
@@ -758,17 +775,8 @@ def play(piece, branch):
             with open(os.path.join(folder, "journal.txt"), "w", encoding="utf-8") as f:
                 f.write("".join(line + "\n" for line in said.splitlines()[-80:]))
         if piece == TRACES:
-            if not green:
-                subprocess.run(["git", "-C", ROOT, "merge", "--abort"], capture_output=True)
-                if not back_to(head, held):
-                    raise Stop(2, f"REFUSÉ : traces rouges, et le retour à {head[:9]} perdrait des changements : à régler à la main.\n" + last_lines(said, "rouge : "))
-            elif tampon_line("code").strip() != code:
-                raise Stop(2, "REFUSÉ : les traces ont changé du code : rien n'est poussé.")
-            else:
-                r = subprocess.run(["git", "-C", ROOT, "push", "-q", "origin", f"HEAD:refs/heads/{branch}"], capture_output=True, text=True)
-                if r.returncode != 0:
-                    back_to(head, held)
-                    raise Stop(2, f"REFUSÉ : la tête du paquet a bougé pendant les traces, rien n'est poussé ({(r.stderr.strip().splitlines() or ['git push'])[-1]}).")
+            if not green and not back_to(head, held):
+                raise Stop(2, f"REFUSÉ : traces rouges, et le retour à {head[:9]} perdrait des changements : à régler à la main.\n" + last_lines(said, "rouge : "))
             before = tampon_line("empreinte")
         elif green:  # (the tests read documents too, and the stamp's own mark leaves docs/ out)
             clean_workshop(during=True)

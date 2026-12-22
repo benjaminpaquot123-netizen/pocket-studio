@@ -186,6 +186,19 @@ class CutModel(
     /** Whether [frame] sits on a beat (or bar) of the song: « sur le temps ». */
     fun onBeat(frame: Long): Boolean = hasGrid && Cuts.magnet(frame, CutMagnet.Beat, beat, firstBeat) == frame
 
+    /**
+     * T15-R12: shows stem [to]. In « Un bout » the piece chosen stays the one on screen: same start, same end on the
+     * new stem. The stem that already holds that very piece keeps it as the workshop knows it.
+     */
+    fun switchStem(to: Int) {
+        val piece = span.takeIf { single }
+        stem = to
+        val there = span
+        if (piece == null || (there != null && there.start == piece.start && there.end == piece.end)) return
+        cuts = cuts.with(stemCuts().copy(span = CutPiece(piece.start, piece.end)))
+        save(shelve = false)
+    }
+
     private fun stemCuts(): StemCuts = cuts.of(stem) ?: StemCuts(stem, Cuts.whole(frames))
 
     /** One undoable change of the stem shown; false (nothing kept) when it changed nothing. */

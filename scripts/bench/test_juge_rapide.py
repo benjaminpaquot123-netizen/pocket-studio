@@ -174,6 +174,14 @@ class AskedOnce(unittest.TestCase):
         self.assertTrue(self.judge.commit_exists(other, new))
         self.assertTrue(self.judge._ancestor(other, self.a, new))
 
+    def test_a_green_without_a_replay_written_costs_no_ancestry(self):
+        """The dearest question to git (54 ms on this history), asked for every green while few have evidence written."""
+        self.git("commit", "-q", "--allow-empty", "-m", "end")
+        self.judge.REPLAYS_UNTIL = self.git("rev-parse", "HEAD")
+        with mock.patch.object(self.judge, "_ancestor", side_effect=AssertionError("ancestry asked")):
+            self.assertIsNone(self.judge.replayed_red(self.root, self.b, []))
+            self.assertFalse(self.judge.mutated_red(self.root, self.b))
+
 
 if __name__ == "__main__":
     unittest.main()

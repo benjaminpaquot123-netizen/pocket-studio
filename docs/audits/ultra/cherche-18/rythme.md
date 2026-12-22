@@ -2597,6 +2597,38 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : « Dupliquer » du menu d’une note dit « Plus de place… » quand une copie ne tient pas dans la boucle, comme la barre.
 - Test rouge : `Cherche18RythmeMenuNoteTest#duplicatingTheLastNoteFromItsMenuSaysThereIsNoRoom` (témoin vert : `Cherche18RythmeMenuNoteTest#control_duplicatingAnEarlyNoteFromItsMenuCopiesIt`)
 
+### C18-rythme-331 (grave) Une partie déplacée pendant qu’elle joue : la prise Live écrit une autre partie que celle entendue
+- Écran : Structure (briques), puis Live.
+- Gestes : trois parties A, B, C ; C joue seule ; la faire glisser sur la case F ; ouvrir Live, enregistrer la performance, puis Stop.
+- Vu : Live allume encore la rangée C, vide, alors que la musique entendue est en F ; la prise remplace le morceau par la partie C (vide, ou l’autre partie si les deux ont été échangées), pas par ce qu’on a entendu.
+- Cause : `followSceneMove` (RVM:3803) traduit la partie entendue et celle qui attend, jamais `_liveGrid` ; `armPerformance` part de `liveNow()` (RVM:4555), qui la lit. Appelants : `moveScene` (RVM:3759), `removeEmptyScene` (RVM:3731), annuler et rétablir.
+- Acceptation : quand je déplace une partie qui joue, Live allume sa nouvelle rangée, et la prise écrit la partie que j’entends.
+- Tests rouges : `Cherche18RythmeNumeroRepriseTest#aLiveTakeAfterAPartMovedWritesThePartHeard`, `Cherche18RythmeNumeroRepriseTest#theLiveGridFollowsAPartMovedWhileItPlays` (témoin vert : `Cherche18RythmeNumeroRepriseTest#control_aLiveTakeWithNothingMovedWritesThePartHeard`)
+
+### C18-rythme-332 (gêne) « Ramener » une version pose la courbe d’une piste supprimée sur la nouvelle piste
+- Écran : « Versions du morceau ».
+- Gestes : une courbe de volume du morceau qui descend à zéro sur « Piste 2 » ; une prise Live remplace le morceau (l’ancienne version est gardée) ; supprimer « Piste 2 », « + Piste » ; « Versions du morceau », « Ramener ».
+- Vu : la piste neuve baisse jusqu’au silence, par une courbe que personne n’a dessinée sur elle.
+- Cause : `restoreVersion` (PM/SongVersions.kt:126-132) vérifie seulement que le numéro de piste existe, et une piste neuve reprend le numéro libéré ; `removeInstrumentTrack` (PM/Tracks.kt:152-161) ne nettoie pas les courbes des versions gardées. Règle écrite dans la fonction : « a lane of a track deleted since stays gone ».
+- Acceptation : « Ramener » une version ne pose jamais sur une piste neuve la courbe d’une piste supprimée.
+- Test rouge : `Cherche18RythmeModelNumeroRepriseTest#aVersionBroughtBackPutsNoCurveOfADeletedTrackOnTheNewOne` (témoin vert : `Cherche18RythmeModelNumeroRepriseTest#control_aVersionBroughtBackGivesTheTrackItsOwnCurve`)
+
+### C18-rythme-333 (gêne) La fiche d’une piste neuve montre l’historique de la piste supprimée, et « Ramener » lui pose sa couche
+- Écran : Guide, fiche d’une piste, « Historique ».
+- Gestes : sur « Piste 2 », ajouter une couche de son puis la retirer ; supprimer la piste, « + Piste » ; ouvrir la fiche de la piste neuve, « Historique », « Ramener » sur la couche retirée.
+- Vu : des lignes d’une piste qui n’existe plus ; « Ramener » ajoute à la piste neuve la couche de l’ancienne, au lieu de « Cette piste n’est plus là : rien à ramener. »
+- Cause : l’historique est rangé par numéro (`inst:1`, PM/guide/GuideState.kt:71) et n’est jamais vidé quand la piste part (PM/Tracks.kt:152-161) ; `tryRevert` (PM/guide/GuideActions.kt:195-198) ne compare que le réglage actuel. Même racine (lu, non joué) : PM/guide/GuideAnalyzer.kt:255, une carte d’effets peut se dire « déjà en place » sur la piste neuve.
+- Acceptation : une piste neuve commence avec un historique vide.
+- Tests rouges : `Cherche18RythmeModelNumeroRepriseTest#aNewTrackHasNoHistoryOfTheDeletedOne`, `Cherche18RythmeModelNumeroRepriseTest#aLineOfTheDeletedTrackPutsNothingOnTheNewOne` (témoin vert : `Cherche18RythmeModelNumeroRepriseTest#control_theTrackThatStaysGetsItsLayerBack`)
+
+### C18-rythme-334 (détail) « Garder ce que je viens de jouer » écrit les notes d’une piste supprimée dans la nouvelle
+- Écran : Sons, « Garder ce que je viens de jouer ».
+- Gestes : jouer quelques touches sur « Piste 2 », la supprimer, « + Piste » aussitôt, « Garder ce que je viens de jouer » (dans les huit mesures).
+- Vu : les notes jouées sur l’ancienne piste arrivent dans la neuve.
+- Cause : `removeTrack` (RVM:1264) n’enlève pas les notes jouées de cette piste, et `keepPlayed` (RVM:10195) vérifie seulement que le numéro existe. Jumeau de 235.
+- Acceptation : « Garder » ne met jamais dans une piste neuve ce qui a été joué sur une piste supprimée.
+- Test rouge : `Cherche18RythmeNumeroRepriseTest#keepingWhatWasPlayedPutsNothingOfADeletedTrackInTheNewOne` (témoin vert : `Cherche18RythmeNumeroRepriseTest#control_keepingWhatWasPlayedOnTheTrackThatStays`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2650,4 +2682,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 199 gênes, 107 détails, 22 soupçons
+Total : 20 graves, 201 gênes, 108 détails, 22 soupçons

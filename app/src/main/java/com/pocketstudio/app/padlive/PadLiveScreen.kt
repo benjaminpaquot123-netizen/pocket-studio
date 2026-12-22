@@ -237,6 +237,11 @@ fun PadLiveScreen(
         if (challenged && !wasChallenged) more = false
         wasChallenged = challenged
     }
+    // T17-64, T17-65: back closes what is open over the pads (« Plus », else the challenge) before it leaves Pad Live.
+    if (androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current != null) {
+        androidx.activity.compose.BackHandler(enabled = challenged) { actions.challengeActions.close() }
+        androidx.activity.compose.BackHandler(enabled = more) { more = false }
+    }
     // Lot F44, LP-48: ▶ says what it starts (the project's music and the lit pads), under the pads, for a moment.
     var playSaid by remember { mutableStateOf<String?>(null) }
     val onPlay = {
@@ -294,6 +299,15 @@ fun PadLiveScreen(
         }
         val onPack: (String) -> Unit = { packUndo.chose(it, ui.pads) }
         val offerShown = packOffer != null && ui.busy == null
+        // T17-28: when the undo leaves (12 s), no other button takes its place under a finger on its way. A performance
+        // kept before stays under « Plus » (the next one says itself); the tempo by the thumb waits for something played.
+        var perfCovered by remember { mutableStateOf(false) }
+        LaunchedEffect(offerShown, ui.takeDone) { if (!ui.takeDone) perfCovered = false else if (offerShown) perfCovered = true }
+        val perfLine = ui.takeDone && !perfCovered
+        val played = Triple(ui.states, ui.playing, ui.page)
+        var heldAt by remember { mutableStateOf<Triple<List<Int>, Boolean, Int>?>(null) }
+        LaunchedEffect(offerShown, played) { if (offerShown) heldAt = played else if (heldAt != played) heldAt = null }
+        val spotHeld = heldAt != null
         // Lot F15, LP-39: right after a take, « Annuler (défaire) » says what it erases and asks first.
         val takeUndo = remember { TakeUndo() }
         LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm) { takeUndo.follow(ui) }
@@ -325,7 +339,8 @@ fun PadLiveScreen(
         val notes: @Composable () -> Unit = {
             // L22 review: the tempo banner (12 s at most) is the only note while it shows, a loading line apart:
             // two notes together outgrew NOTES_ROOM and covered the pads' bottom row (mo12).
-            val bannerOnly = banner != null && ui.busy == null
+            // T17-99: where the take is comes before its tempo.
+            val bannerOnly = banner != null && ui.busy == null && ui.message == null
             if (bannerOnly) banner?.invoke()
             ui.busy?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
@@ -337,15 +352,15 @@ fun PadLiveScreen(
                 val saidShown: () -> Unit = if (ui.message != null) actions.messageShown else ({ playSaid = null })
                 // LP-06, LP-54: with a performance just kept, the word is said in its band (two lines were written over the
                 // last row of pads), and the band stays.
-                if (ui.takeDone) PerfLine(ui, actions, said, saidShown) else said?.let { PadLiveMessage(it, saidShown) }
+                if (perfLine) PerfLine(ui, actions, said, saidShown) else said?.let { PadLiveMessage(it, saidShown) }
             }
         }
         if (!lying) {
-            val notesShown = banner != null || ui.busy != null || ui.message != null || playSaid != null || ui.takeDone || offerShown
+            val notesShown = banner != null || ui.busy != null || ui.message != null || playSaid != null || perfLine || offerShown
             // Lot F45, LP-14: a tall phone held in one hand keeps the tempo right under the pads, in the room kept there
             // for the notes when none shows (the tempo was only at the top, out of the thumb's reach).
             // Challenge open, its frame takes the room under the pads (and says its tempo): no tempo laid over them.
-            val reach = maxHeight >= REACH_TEMPO_FROM && !notesShown && ui.challenge == ChallengeUi.Off
+            val reach = maxHeight >= REACH_TEMPO_FROM && !notesShown && !spotHeld && ui.challenge == ChallengeUi.Off
             PadLiveUpright(
                 bar = { PadLiveBar(ui, actions, record, onPlay) },
                 page = { PageRow(ui, actions, onPack) },
@@ -390,8 +405,10 @@ fun PadLiveScreen(
                     // goes back to the scrolling column's end (pinned, it left the effects too little room).
                     Column(Modifier.width(side).fillMaxHeight().testTag("padlive_side"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            // T17-34: lying down, an open challenge comes first (under the pages, its buttons were below the fold).
+                            if (challenged) PadLiveTop(ui, actions, more, held)
                             PageRow(ui, actions, onPack)
-                            PadLiveTop(ui, actions, more, held)
+                            if (!challenged) PadLiveTop(ui, actions, more, held)
                             AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) }
                             if (more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
                         }
@@ -463,7 +480,7 @@ private fun PadsGrid(
                             pad, clip, colors[pad], state, clock, ui.effectHeld,
                             Modifier.size(width = byWidth.coerceAtMost(side * 1.35f), height = side),
                             touch = actions.touch,
-                            empty = { actions.browse(pad) },
+                            empty = { if (ui.busy == null) actions.browse(pad) }, // T17-29: a sound is on its way there.
                             settings = { settings(pad) },
                             level = if (readLevels != null && ui.challengeLit != pad) ({ levels.of(pad) }) else null,
                             cue = next == pad && clip != null,

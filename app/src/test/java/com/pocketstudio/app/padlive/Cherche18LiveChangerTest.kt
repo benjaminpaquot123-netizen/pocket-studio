@@ -123,7 +123,8 @@ class Cherche18LiveChangerTest {
         ctl.open(1)
         ctl.listen()
         idle()
-        val both = ears.played > 0 && vm.padLive.played.ui.value is PlayedTakeUi.Recording
+        // A take ending on its bar still records: it must be over, not only told to end.
+        val both = ears.played > 0 && vm.padLive.played.ui.value.let { it is PlayedTakeUi.Recording || it is PlayedTakeUi.Ending }
         ctl.close()
         vm.padLive.played.cancel()
         idle()

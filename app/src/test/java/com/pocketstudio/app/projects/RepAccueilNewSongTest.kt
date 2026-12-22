@@ -7,6 +7,8 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import com.pocketstudio.app.library.QuickUi
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
@@ -51,7 +53,6 @@ class RepAccueilNewSongTest {
     private fun wholeInView(tag: String): Boolean {
         val list = compose.onNodeWithTag("new_project_list").fetchSemanticsNode().boundsInRoot
         val node = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().singleOrNull() ?: return false
-        println("RepAccueil: $tag ${node.positionInRoot} ${node.size} in $list")
         return node.positionInRoot.y >= list.top - 1f && node.positionInRoot.y + node.size.height <= list.bottom + 1f
     }
 
@@ -84,6 +85,8 @@ class RepAccueilNewSongTest {
         }
         compose.waitForIdle()
         assertFalse(wholeInView("starter_demo_0"))
+        compose.onNodeWithTag("new_project_list").performTouchInput { swipeUp() }
+        compose.waitForIdle()
         shown.value = false
         compose.waitForIdle()
         DemoShortcut.ask()

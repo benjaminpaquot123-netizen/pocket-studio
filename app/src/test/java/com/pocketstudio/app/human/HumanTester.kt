@@ -706,19 +706,24 @@ abstract class HumanTester(
     private fun firstScreen(launched: Long, clock: Long) {
         val busy = coroutineWorkersBusy()
         val from = System.currentTimeMillis()
-        if (blankScreen() && busy) {
-            while (blankScreen() && coroutineWorkersBusy() && System.currentTimeMillis() - from < FIRST_SCREEN_CAP_MS) {
-                Thread.sleep(50)
-                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
-                runCatching { compose.mainClock.advanceTimeBy(50) }
-            }
-            settle(200)
-        }
+        waitWhileTheBenchWorks { blankScreen() }
         val waited = System.currentTimeMillis() - from
         fun s(ms: Long) = "%.1f".format(java.util.Locale.ROOT, ms / 1000.0)
         firstScreenLine = "reel_s=${s(System.currentTimeMillis() - launched)} simule_s=${s(SystemClock.uptimeMillis() - clock)} " +
             "jvm_s=${s(java.lang.management.ManagementFactory.getRuntimeMXBean().uptime)} travail=${if (busy) "oui" else "non"} " +
             "vide=${if (blankScreen()) "oui" else "non"} attente_s=${s(if (busy) waited else 0)}"
+    }
+
+    /** While [missing] and only while the bench's own workers run: real seconds go by, [FIRST_SCREEN_CAP_MS] at most. */
+    private fun waitWhileTheBenchWorks(missing: () -> Boolean) {
+        if (!missing() || !coroutineWorkersBusy()) return
+        val from = System.currentTimeMillis()
+        while (missing() && coroutineWorkersBusy() && System.currentTimeMillis() - from < FIRST_SCREEN_CAP_MS) {
+            Thread.sleep(50)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+            runCatching { compose.mainClock.advanceTimeBy(50) }
+        }
+        settle(200)
     }
 
     /**
@@ -1716,6 +1721,8 @@ abstract class HumanTester(
         val micTake = kind == "touche" && audioTakeTouched(x, y)
         try {
             gesture(kind, words, cmd)
+            // T12-50: a song opened by a gesture, as the first screen at the launch ([firstScreen]).
+            waitWhileTheBenchWorks { shownOnScreen("project_opening") }
         } finally {
             padNotes(padsBefore)
             // Nothing started though the bench's engine was there (a refusal of the app's own): said, never silent.

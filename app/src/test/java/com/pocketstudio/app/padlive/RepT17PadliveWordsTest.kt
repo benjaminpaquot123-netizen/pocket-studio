@@ -96,7 +96,7 @@ class RepT17PadliveWordsTest {
     }
 
     /** T17-55: before any touch, what REC keeps and what the other red button keeps, and where, whole, in every language. */
-    private fun bothTakesAreSaid() {
+    private fun bothTakesAreSaid(lying: Boolean = false) {
         var lang by mutableStateOf(Lang.FR)
         compose.setContent {
             I18n.lang = lang
@@ -112,6 +112,8 @@ class RepT17PadliveWordsTest {
         for (l in Lang.entries) {
             lang = l
             compose.waitForIdle()
+            if (lying) compose.onNodeWithTag("padlive_two_takes", useUnmergedTree = true).performScrollTo()
+            compose.waitForIdle()
             val n = node("padlive_two_takes")!!
             val b = n.boundsInRoot
             if (texts(n).any { cut(it) }) problems += "${l.code}: ${words(n)}"
@@ -119,6 +121,24 @@ class RepT17PadliveWordsTest {
             if (b.bottom > node("padlive_played")!!.boundsInRoot.top + 1) problems += "${l.code}: over the button"
         }
         assertTrue("cut: $problems", problems.isEmpty())
+    }
+
+    /** T17-55: lying down, the line of both takes comes under the effects, a scroll away, and pushes none of them out of sight. */
+    @Test
+    @Config(qualifiers = "w780dp-h360dp-land-xhdpi")
+    fun lyingDownTheLineLeavesTheEffectsWhole() {
+        show()
+        compose.waitForIdle()
+        val line = compose.onNodeWithTag("padlive_two_takes", useUnmergedTree = true).fetchSemanticsNode()
+        val effects = listOf("filter", "echo", "roll").map { compose.onNodeWithTag("padlive_fx_$it", useUnmergedTree = true).fetchSemanticsNode() }
+        for (e in effects) {
+            assertTrue("an effect is whole: ${e.boundsInRoot} of ${e.size}", e.boundsInRoot.height >= e.size.height - 1)
+            assertTrue("the line is under the effects", line.positionInRoot.y >= e.positionInRoot.y + e.size.height)
+        }
+        compose.onNodeWithTag("padlive_two_takes", useUnmergedTree = true).performScrollTo()
+        compose.waitForIdle()
+        val b = node("padlive_two_takes")!!
+        assertTrue("a scroll shows it whole", b.boundsInRoot.height >= b.size.height - 1)
     }
 
     @Test
@@ -130,7 +150,7 @@ class RepT17PadliveWordsTest {
 
     @Test
     @Config(qualifiers = "w780dp-h360dp-land-xxhdpi")
-    fun bothTakesAreSaidLyingDown() = bothTakesAreSaid()
+    fun bothTakesAreSaidLyingDown() = bothTakesAreSaid(lying = true)
 
     /** T17-55: « Partager ma perf » with no perf: the take of the other button is on its pad or in its brick. */
     @Test

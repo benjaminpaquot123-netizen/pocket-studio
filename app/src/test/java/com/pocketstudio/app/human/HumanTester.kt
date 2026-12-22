@@ -2356,9 +2356,14 @@ abstract class HumanTester(
 
     private var permissionAsked: Any? = null
 
-    /** The answer given to the app as Android does. */
+    /**
+     * The answer given to the app as Android does (`Activity.dispatchRequestPermissionsResult`): its question is closed
+     * first. Left open, the next question of this activity would be turned down at once, with an empty answer the app
+     * reads as a refusal (T17-81).
+     */
     internal object PermissionDelivery {
         fun deliver(a: android.app.Activity, requestCode: Int, perms: Array<String>, results: IntArray) {
+            org.robolectric.util.ReflectionHelpers.setField(android.app.Activity::class.java, a, "mHasCurrentPermissionsRequest", false)
             a.onRequestPermissionsResult(requestCode, perms, results)
         }
     }

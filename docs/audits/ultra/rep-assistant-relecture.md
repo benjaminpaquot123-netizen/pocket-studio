@@ -3,6 +3,7 @@
 relu : f56bd09c
 
 Relecteur : sous-agent neuf, n'a pas écrit le code ; lecture seule, aucun test lancé par lui. Un passage, sur `07d3a80d..f56bd09c`.
+Après la relecture : seulement des textes (fusion de l'intégration, liste de fichiers du rapport) ; code identique.
 
 - Phrases d'acceptation des 13 défauts relues face au code : aucune non tenue.
 - Autres écrans : `PlainWordsLines` sans rôle garde l'ancien comportement (panneau du tuto) ; table coréenne des notes dans le bon ordre.

@@ -27,6 +27,8 @@ En plus : « Tout remettre à normal » tient entier avec une police à 200 % (0
 - Self-test du banc : vert, 391 verts, 0 rouge, 168 sautés ; juge du chantier : 385 écarts.
 - `:project-model:test` entier : joué sur `deda58d3`, pas rejoué depuis (seuls `Spotlight.kt`, son test et des textes de `docs/` ont changé) : 1 627 tests, 2 rouges, expliqués plus bas.
 
+Puis les corrections de REP-MIX (`6c16760c`) et de REP-PARTAGE (`be9db085`) fusionnées sans conflit : `8422d182`. Rejoués dessus : les mêmes tests ciblés et « textes », 21 classes, 131 tests, les 2 mêmes rouges. Pas rejoués dessus : `garde-transverse.sh`, le self-test et `:project-model:test` entier.
+
 ## Clés orphelines (3, dans les 14 langues ; non retirées, l'entrée du paquet les purge)
 
 - `master.json` : « %s LUFS · TP %s »

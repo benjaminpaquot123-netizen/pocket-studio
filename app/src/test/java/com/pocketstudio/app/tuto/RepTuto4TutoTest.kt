@@ -172,7 +172,8 @@ class RepTuto4TutoTest {
                     c.fulfilNeed()
                     idle(300)
                     assertTrue("$style ${step.id}: still one bar", flow.value.drums.steps > blank.stepsPerBar)
-                    assertNotNull("$style $level ${step.id}: no cell once the 2 bars are there", c.hint(flow.value.drums.steps))
+                    await("$style ${step.id}: the bars no longer asked") { c.ui.value!!.need !is TutoNeed.Bars }
+                    assertNotNull("$style $level ${step.id}: no cell once the 2 bars are there (need ${c.ui.value!!.need}, ${c.ui.value!!.current.id})", c.hint(flow.value.drums.steps))
                     seen++
                     flow.value = was
                     idle(300)

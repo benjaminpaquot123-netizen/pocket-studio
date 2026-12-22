@@ -46,7 +46,7 @@ class RepTuto4PlayStripTest {
             Scene("A", DrumPattern(), label = "Intro"), Scene("B", DrumPattern().copy(steps = 32), label = "Refrain"),
             Scene("C", DrumPattern(), label = "Pont"),
         ),
-        song = listOf(SongPart(0), SongPart(1, 41), SongPart(0)),
+        song = listOf(SongPart(0), SongPart(1, 16), SongPart(1, 16), SongPart(1, 9), SongPart(0)),
     ).sanitized()
 
     private fun layout(tag: String): Pair<String, TextLayoutResult> {
@@ -106,7 +106,7 @@ class RepTuto4PlayStripTest {
         for (tag in listOf("top_position_start_word", "top_position_bar")) {
             val (s, l) = layout(tag)
             assertTrue("« $s » is empty ($lang)", s.isNotBlank())
-            assertFalse("« $s » is cut ($lang)", cut(l))
+            assertFalse("« $s » is cut ($lang): ${l.size}, ${l.layoutInput.style.fontSize}, wants ${l.multiParagraph.intrinsics.maxIntrinsicWidth}, high ${l.didOverflowHeight}", cut(l))
         }
         val s = layout("top_position_bar").first.replace(" ", "")
         assertTrue("« $s » lost a figure", "1/84" in s || "١/٨٤" in s)

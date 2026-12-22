@@ -338,7 +338,7 @@ private fun DoneCard(take: NoteTakeUi, grew: Pair<Int, Int>?, actions: RecordBar
         // T17-94: the loop the user plays over got longer: said here, where the keeping is.
         if (grew != null && take.source == TakeSource.CAPTURE) {
             Text(
-                trCount(grew.first, "La boucle s'allonge : 1 mesure, maintenant %2\$d.", "La boucle s'allonge : %1\$d mesures, maintenant %2\$d.", grew.first, grew.second),
+                tr("La boucle s'allonge : %1\$s, maintenant %2\$d.", trCount(grew.first, "1 mesure", "%d mesures"), grew.second),
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("take_loop_grew"),
             )
         }

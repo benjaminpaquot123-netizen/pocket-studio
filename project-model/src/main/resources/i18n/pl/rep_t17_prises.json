@@ -1,11 +1,10 @@
 {
-  "%1$d phrases sur les pads %2$s. Pose-les dans Rythme, sur la partie de ton choix.": "Frazy na padach %2$s: %1$d. Umieść je w zakładce Rytm, w wybranej części.",
-  "1 phrase sur le pad %2$s. Pose-la dans Rythme, sur la partie de ton choix.": "1 fraza na padzie %2$s. Umieść ją w zakładce Rytm, w wybranej części.",
+  "1 phrase sur le pad %s. Pose-la dans Rythme, sur la partie de ton choix.": "1 fraza na padzie %s. Umieść ją w zakładce Rytm, w wybranej części.",
   "Elle n'est encore nulle part : sans place, elle est perdue.": "Nie ma go jeszcze nigdzie: bez miejsca przepadnie.",
   "Garder la prise": "Zachowaj nagranie",
   "Garder ta prise ?": "Zachować nagranie?",
-  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "Pętla się wydłuża, w taktach: %1$d, teraz %2$d.",
-  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "Pętla się wydłuża: 1 takt, teraz %2$d.",
+  "La boucle s'allonge : %1$s, maintenant %2$d.": "Pętla się wydłuża: %1$s, teraz %2$d.",
+  "Tes phrases sont sur les pads %s. Pose-les dans Rythme, sur la partie de ton choix.": "Twoje frazy są na padach %s. Umieść je w zakładce Rytm, w wybranej części.",
   "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "Wszystkie pady są już zajęte: opróżnij pad w zakładce Rytm i spróbuj ponownie.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "„%1$s” zastępuje „%2$s” na padzie %3$d (strzałka cofania go przywraca). Umieść go w zakładce Rytm, w wybranej części."
 }

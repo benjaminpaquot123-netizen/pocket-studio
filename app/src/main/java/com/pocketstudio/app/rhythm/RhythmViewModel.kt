@@ -7135,8 +7135,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 AppLog.add("Remix : ${made.size} phrases de la voix sur les pads $pads")
                 _remixCut.value = RemixCut(
                     made.first().first,
-                    if (simpleMode()) trCount(made.size, "1 phrase sur le pad %2\$s. Pose-la dans Rythme, sur la partie de ton choix.", "%1\$d phrases sur les pads %2\$s. Pose-les dans Rythme, sur la partie de ton choix.", made.size, pads.joinToString(", "))
-                    else trCount(made.size, "1 phrase sur le pad %2\$s. Pose-la dans Batterie, sur la partie de ton choix.", "%1\$d phrases sur les pads %2\$s. Pose-les dans Batterie, sur la partie de ton choix.", made.size, pads.joinToString(", ")),
+                    if (simpleMode()) {
+                        if (made.size == 1) tr("1 phrase sur le pad %s. Pose-la dans Rythme, sur la partie de ton choix.", pads.joinToString(", "))
+                        else tr("Tes phrases sont sur les pads %s. Pose-les dans Rythme, sur la partie de ton choix.", pads.joinToString(", "))
+                    } else trCount(made.size, "1 phrase sur le pad %2\$s. Pose-la dans Batterie, sur la partie de ton choix.", "%1\$d phrases sur les pads %2\$s. Pose-les dans Batterie, sur la partie de ton choix.", made.size, pads.joinToString(", ")),
                 )
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e

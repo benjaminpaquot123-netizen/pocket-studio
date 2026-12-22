@@ -1,11 +1,10 @@
 {
-  "%1$d phrases sur les pads %2$s. Pose-les dans Rythme, sur la partie de ton choix.": "%1$d Phrasen auf den Pads %2$s. Setz sie unter Rhythmus in den Teil deiner Wahl.",
-  "1 phrase sur le pad %2$s. Pose-la dans Rythme, sur la partie de ton choix.": "1 Phrase auf Pad %2$s. Setz sie unter Rhythmus in den Teil deiner Wahl.",
+  "1 phrase sur le pad %s. Pose-la dans Rythme, sur la partie de ton choix.": "1 Phrase auf Pad %s. Setz sie unter Rhythmus in den Teil deiner Wahl.",
   "Elle n'est encore nulle part : sans place, elle est perdue.": "Sie ist noch nirgends: ohne Platz geht sie verloren.",
   "Garder la prise": "Aufnahme behalten",
   "Garder ta prise ?": "Aufnahme behalten?",
-  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "Der Loop wird länger: %1$d Takte, jetzt %2$d.",
-  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "Der Loop wird länger: 1 Takt, jetzt %2$d.",
+  "La boucle s'allonge : %1$s, maintenant %2$d.": "Der Loop wird länger: %1$s, jetzt %2$d.",
+  "Tes phrases sont sur les pads %s. Pose-les dans Rythme, sur la partie de ton choix.": "Deine Phrasen liegen auf den Pads %s. Setz sie unter Rhythmus in den Teil deiner Wahl.",
   "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "Alle Pads sind schon belegt: Leere ein Pad unter Rhythmus und versuch es nochmal.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "„%1$s“ ersetzt „%2$s“ auf Pad %3$d (der Zurück-Pfeil holt es wieder). Setz es unter Rhythmus in den Teil deiner Wahl."
 }

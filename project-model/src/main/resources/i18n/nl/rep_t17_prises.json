@@ -1,11 +1,10 @@
 {
-  "%1$d phrases sur les pads %2$s. Pose-les dans Rythme, sur la partie de ton choix.": "%1$d zinnen op de pads %2$s. Zet ze bij Ritme in het deel dat je wilt.",
-  "1 phrase sur le pad %2$s. Pose-la dans Rythme, sur la partie de ton choix.": "1 zin op pad %2$s. Zet hem bij Ritme in het deel dat je wilt.",
+  "1 phrase sur le pad %s. Pose-la dans Rythme, sur la partie de ton choix.": "1 zin op pad %s. Zet hem bij Ritme in het deel dat je wilt.",
   "Elle n'est encore nulle part : sans place, elle est perdue.": "Hij staat nog nergens: zonder plek is hij weg.",
   "Garder la prise": "Opname houden",
   "Garder ta prise ?": "Je opname houden?",
-  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "De loop wordt langer: %1$d maten, nu %2$d.",
-  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "De loop wordt langer: 1 maat, nu %2$d.",
+  "La boucle s'allonge : %1$s, maintenant %2$d.": "De loop wordt langer: %1$s, nu %2$d.",
+  "Tes phrases sont sur les pads %s. Pose-les dans Rythme, sur la partie de ton choix.": "Je zinnen staan op de pads %s. Zet ze bij Ritme in het deel dat je wilt.",
   "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "Alle pads zijn al in gebruik: maak een pad leeg bij Ritme en probeer het opnieuw.",
   "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "‘%1$s’ vervangt ‘%2$s’ op pad %3$d (de terugpijl zet het terug). Zet het bij Ritme in het deel dat je wilt."
 }

@@ -315,12 +315,13 @@ class RepT17SonsScreenTest {
     fun aPartsSoundsHaveTheirStar() {
         val pack = PackManifest("rep_keys", "Rep", sounds = listOf(PackSound("p.flac", "pad", "Nappe 1"), PackSound("b.flac", "bass", "Basse 1"), PackSound("s.flac", "stab", "Stab 1")))
         var favorites by mutableStateOf(emptyList<String>())
+        val marks = ArrayList<String>()
         val chosen = mutableListOf<StarterWizard.PartSound>()
         val base = wizard()
         val part = base.steps.filterIsInstance<StarterWizard.Step.Melodic>().first().part
         val ui = base.at { it == StarterWizard.Step.Melodic(part) }
         show {
-            CompositionLocalProvider(LocalSoundMarks provides SoundMarksUi(favorites = favorites, toggle = { favorites = com.pocketstudio.model.SoundMarks.toggled(favorites, keyOf(it)!!) })) {
+            CompositionLocalProvider(LocalSoundMarks provides SoundMarksUi(favorites = favorites, toggle = { marks += keyOf(it)!!; favorites = com.pocketstudio.model.SoundMarks.toggled(favorites, keyOf(it)!!) })) {
                 WizardScreen(ui, PacksUi(IndexState.Unavailable, installed = listOf(pack)), null, WizardActions(choosePartSound = { _, s -> chosen += s }))
             }
         }
@@ -330,13 +331,13 @@ class RepT17SonsScreenTest {
             val star = shown("wizard_part_fav_$i")
             assertEquals("${s.name}: a star", s.multi == null, star)
             if (star) {
-                compose.onNodeWithTag("wizard_part_fav_$i", useUnmergedTree = true).performClick()
+                compose.onNodeWithTag("wizard_part_fav_$i", useUnmergedTree = true).performScrollTo().performClick()
                 compose.waitForIdle()
             }
         }
-        assertEquals("each its own mark: $favorites", sounds.count { it.multi == null }, favorites.toSet().size)
+        assertEquals("each its own mark: $favorites", sounds.count { it.multi == null }, marks.toSet().size)
         assertTrue("a star is no choice", chosen.isEmpty())
-        compose.onNodeWithTag("wizard_part_fav_0", useUnmergedTree = true).performClick()
-        assertEquals(sounds.size - 1, favorites.size)
+        compose.onNodeWithTag("wizard_part_fav_0", useUnmergedTree = true).performScrollTo().performClick()
+        assertEquals("a second tap takes it away", marks.size - 2, favorites.size)
     }
 }

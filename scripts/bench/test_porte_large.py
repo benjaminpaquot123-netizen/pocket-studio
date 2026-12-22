@@ -73,6 +73,7 @@ echo "gradle $*" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_ARGS_SEEN:-}" ] || echo "args=${GRADLE_ARGS:-}" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_FRESH_SEEN:-}" ] || echo "opts=${GRADLE_OPTS:-} old=$(ls app/build/test-results 2> /dev/null)" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_EDITS:-}" ] || echo "x" >> app/src/test/java/com/toy/FooTest.kt
+[ -z "${PS_TOY_DOC_EDITS:-}" ] || echo "other words" > docs/LU.md
 [ -z "${PS_TOY_GRADLE_RED:-}" ] || { echo "FooTest > works FAILED"; exit 1; }
 """
 
@@ -398,6 +399,16 @@ class Sentence2(Wide):
         self.assertRefused(self.play("prevol-modele", PS_TOY_GRADLE_EDITS="1"), "a changé pendant")
         self.assertEqual(self.there(self.stamp_ref("prevol-modele")), "")
 
+    def test_a_document_that_moves_during_the_piece_leaves_no_stamp(self):
+        self.opened()
+        self.assertRefused(self.play("prevol-classes", PS_TOY_DOC_EDITS="1"), "a changé pendant", "docs/LU.md")
+        self.assertEqual(self.there(self.stamp_ref("prevol-classes")), "")
+
+    def test_the_self_test_s_load_cannot_be_turned_off(self):
+        self.opened("a")
+        self.played("rejeux-1", PS_SELFTEST_LOAD="00")
+        self.assertNotIn("charge:", self.stamp("rejeux-1")["joue.txt"])
+
     def test_the_environment_cannot_narrow_a_piece(self):
         self.opened()
         code, out, called = self.play("prevol-modele", PS_ENTREE_PREVOL="true", GRADLE_ARGS="--dry-run", PS_TOY_GRADLE_ARGS_SEEN="1")
@@ -457,12 +468,16 @@ class Sentence2(Wide):
         head = self.opened("a", "b", "--", "*FooTest")
         self.played("rejeux-1", "rejeux-2", "filtres")
         git(self.shop, "update-ref", "refs/toy/b", "eq/tour-9-b")
+        with open(registry, "a", encoding="utf-8") as f:
+            f.write("2026-01-01\tx\told row\techec\t\tportail\n")
         code, out, _ = self.play("traces", PS_TOY_MOVE="eq/tour-9-b")
         self.assertEqual(code, 1, out)
         self.assertEqual(self.sha(self.shop), head)
         self.assertIn("verdict: rouge", self.stamp("traces")["tampon.txt"])
         with open(registry, encoding="utf-8") as f:
-            self.assertIn("echec", f.read())
+            rows = f.read()
+        self.assertEqual(rows.count("old row"), 1, rows)
+        self.assertEqual(rows.count("\techec\t"), 2, rows)
         git(self.shop, "update-ref", "refs/heads/eq/tour-9-b", "refs/toy/b")
         self.assertEqual(self.play("traces")[0], 0)
 
@@ -743,6 +758,13 @@ class Sentence3(Wide):
         merge = self.sha(self.shop)
         self.played(*self.ALL)
         self.assertRefused(self.enter(), merge[:9], "zones/c.txt", "sans relecture")
+
+    def test_notes_with_an_accent_in_their_name_are_notes(self):
+        self.whole()
+        self.push_docs("docs/audits/relevé.md")
+        self.played("prevol-controles")
+        code, out, _ = self.enter()
+        self.assertEqual(code, 0, out)
 
     def test_a_correction_written_on_the_card_is_accepted_and_said(self):
         self.opened("a", "--", "*FooTest")

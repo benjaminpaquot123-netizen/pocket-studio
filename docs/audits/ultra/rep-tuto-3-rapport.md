@@ -59,3 +59,16 @@ controle: tuto-sweep | code testé: 82e60366 | bloqués: 0 | graves neufs: 0
 - Cause : 8627cade (REP-TUTO-2, TUTO-DOUBLE). « C'est fait » ignore un toucher à moins de 500 ms du précédent, exprès ; le robot du parcours touchait « C'est fait » 0 à 400 ms après « Suivant ». L'appli n'est pas en faute.
 - Correction bb3272e3, `TutoJourneyTest.kt` seul : le robot laisse passer `TWICE_MS` + 100 ms avant « C'est fait », comme il le fait déjà pour `DEMO_END_GRACE_MS`, et vérifie que l'étape ne s'est pas cochée seule. Aucun code de l'appli changé.
 - Tests : TutoJourneyPart1/2/3Test joués en entier, 74 cours sur 74 verts (25, 25, 24).
+
+## Deuxième rouge du paquet 47 : rejeu t9-d02-cases-grille (2026-12-22)
+
+rejeu changé : t9-d02-cases-grille : acf3f328 (T17-143) ajoute exprès le numéro de la case à celui du temps ; la case 1 se lit « 1 1 » et plus « 1 ». Les deux phrases suivent ce nom, sans rien perdre : la case doit toujours être là, et jamais « [coupé ».
+
+- Rejeu joué sur ma tête par `rejeu-defauts.sh`, self-test compris : « oracle tenu ». Le rouge d'avant est celui du paquet, je ne l'ai pas rejoué.
+- Contraste, corrigé (rouge 461dde64, vert 3517ee2f, `RhythmScreen.kt`) : numéros de case en blanc au lieu du gris ; fond sombre derrière le numéro de case et celui du temps sur une case pointillée (le « 1 » du temps y était à 3,58:1). Aucun changement hors tuto. Mesuré sur les pixels, comme le banc, à 100 % et 200 %, avec et sans coups. Au rejeu, « 2 » à « 8 » ne sont plus signalés.
+- Mon test rouge n'a retrouvé que le « 1 » du temps, pas « 2 » à « 8 » : pour ceux-là, la preuve est le rejeu, avant et après.
+- Tests : `RepTuto3GridTest` 9/9, tout `com.pocketstudio.app.rhythm.*` vert, `garde-transverse.sh` 551 tests VERT, sortie en erreur sur « langues » (`I18nCatalogTest`, la clé orpheline héritée de `mode.json`).
+
+Ce qui n'est pas vert :
+- Le rejeu signale encore « 1 » à 2,82:1 : la rangée du haut est à demi sous le fondu de défilement de la page (vu sur la capture). Ce n'est pas la couleur du numéro ; laissé.
+- Le contraste de « 1 → » en arabe à 200 % n'est pas mesuré. Ancien, hors tuto aussi : sur un coup très doux, le numéro du temps est en encre sombre sur le haut vide de la case.

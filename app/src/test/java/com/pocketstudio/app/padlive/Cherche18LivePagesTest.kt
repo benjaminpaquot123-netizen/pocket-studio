@@ -132,6 +132,12 @@ class Cherche18LivePagesTest {
         waitFor("the pads' track") { vm.project.value.padLive.take != null }
     }
 
+    /** Two seconds of the app's clock, with real time in between for the work done in the background. */
+    private fun settle() = repeat(40) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+        Thread.sleep(25)
+    }
+
     /** A loop at 113 BPM alone on [pad], then the tempo set to 130: is the pad handed its sound again? */
     private fun handedAgainAfterATempoChange(pad: Int): Boolean {
         val vm = RhythmViewModel(app)
@@ -140,10 +146,12 @@ class Cherche18LivePagesTest {
         assertTrue(vm.placeOnLivePad(pad, Pcm(FloatArray((seconds * 48_000).toInt() * 2) { k -> 0.3f * kotlin.math.sin(k * 0.01f) }, 2, 48_000), "Boucle", known = 113.0))
         waitFor("the loop on its pad") { vm.project.value.live.at(pad) != null && vm.sampleTask.value == SampleTask.Idle }
         assertTrue("it follows the tempo", vm.project.value.live.at(pad)!!.follows)
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        // Its first copy handed over (made in the background: a busy machine makes it late), and quiet since.
+        waitFor("the loop's first sound in the engine") { pad in sink.livePads }
+        settle()
         sink.livePads.clear()
         vm.setTempo(130.0)
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        settle()
         return pad in sink.livePads
     }
 

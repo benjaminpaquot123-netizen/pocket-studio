@@ -168,6 +168,21 @@ class Cherche18LivePadsTest {
         assertEquals("$bars bars of 5 beats", bars * 5, vm.project.value.live.at(0)!!.beats)
     }
 
+    /** Slow tempo, never pressed again: the full minute ends the take in mid-bar; the bar begun is left out, not looped with a hole. */
+    @Test
+    fun aTakeEndedByTheFullMinuteKeepsWholeBarsOnly() {
+        val recorder = Recorder(61 * 48_000)
+        val vm = live(bpm = 50.0)
+        vm.padLive.played.sourceForTest = recorder
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        recorder.state = 2  // the buffer is full: the engine ends the take by itself
+        waitFor("the take") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
+        val bars = (vm.padLive.played.ui.value as PlayedTakeUi.Done).bars
+        assertEquals("$bars bars said: as many frames of sound", bars * 230_400, vm.padLive.played.takeForTest!!.frames)
+    }
+
     /** The tempo changed between the take's end and nothing else: a take is counted at the tempo it was played at. */
     @Test
     fun aTempoChangedDuringTheTakeDoesNotMiscountIt() {

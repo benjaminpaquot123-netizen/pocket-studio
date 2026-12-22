@@ -4,10 +4,13 @@ entered since. The branch and the integration then have TWO common ancestors; «
 what the other one holds (the other lot's work, or the integration's) reads as this lot's own: the portal refused
 eq/rep-tuto-parties, merged by hand afterwards. The real portal is played on a toy repository, at its « controle » step
 (every check, no merge, no self-test). Each case is played twice, either ancestor being the one git names.
+CHEMIN-BANC (lot « rep-banc-restes »): a bench lot proven by a Python or shell test of its branch passes the check of
+the zone report (rapport-zone.py), alone and through the portal.
   python3 -I scripts/bench/test_fusion_bases.py"""
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -210,6 +213,85 @@ class Bases(Toy):
                 with self.subTest(bases=2, named=named, file=rel):
                     self.stacked(named, act)
                     self.refused(*self.portal(), rel)
+
+
+class BenchPath(Toy):
+    """« chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), in the report the portal and the pre-flight read."""
+
+    REPORT = "docs/audits/ultra/tour-9-z-rapport.md"
+    PY = "import unittest\n\n\nclass T(unittest.TestCase):\n    def test_holds(self):\n        self.assertTrue(True)\n"
+    SH = "#!/usr/bin/env bash\n[ -f there ] || exit 1\n"
+
+    def said(self, *paths):
+        """The checker's answer on a branch whose report has these « chemin: » lines."""
+        self.write(self.REPORT, "tests: p.MienTest\n" + "".join(f"chemin: le banc | test: {p}\n" for p in paths))
+        self.commit("the report")
+        r = subprocess.run([sys.executable, "-I", self.path("scripts/bench/rapport-zone.py"), LOT, self.REPORT],
+                           cwd=self.repo, capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+    def setUp(self):
+        super().setUp()
+        self.start()
+        self.git("checkout", "-q", "-b", LOT)
+
+    def test_a_script_test_of_the_branch_is_accepted(self):
+        self.write("scripts/bench/test_neuf.py", self.PY)
+        self.write("scripts/son/outils/test_neuf.sh", self.SH)
+        self.write("scripts/ci/test_direct.py", "import sys\nsys.exit(0 if 1 + 1 == 2 else 1)\n")
+        for path in ("scripts/bench/test_neuf.py", "scripts/son/outils/test_neuf.sh", "scripts/ci/test_direct.py"):
+            with self.subTest(path=path):
+                self.assertEqual(self.said(path), (0, "filtre: p.MienTest\n"))
+        self.assertEqual(self.said("scripts/bench/test_neuf.py", "MienTest#itHolds"), (0, "filtre: p.MienTest\n"),
+                         "beside a test of the application; a script never becomes a Gradle filter")
+
+    def test_the_portal_takes_it(self):
+        def act():
+            self.write("scripts/bench/test_neuf.py", self.PY)
+            with open(self.path(self.REPORT), encoding="utf-8") as f:
+                text = f.read()
+            self.write(self.REPORT, text + "chemin: le banc | test: scripts/bench/test_neuf.py\n")
+            read = self.commit("the bench's own test")
+            self.write(REVIEW, f"# Relecture\nrelu : {read}\n\nVerdict : 0 bloquant, 0 grave\n")
+            self.commit("the review again")
+        self.alone(act)
+        code, out = self.portal()
+        self.assertEqual(code, 0, out)
+
+    def test_what_is_no_test_of_the_branch_is_refused(self):
+        self.write("scripts/bench/outil.py", self.PY)
+        self.write("scripts/bench/test_vide.py", "")
+        self.write("scripts/bench/test_vide.sh", "#!/usr/bin/env bash\n# exit 1\necho oui\n")
+        self.write("scripts/bench/test_parle.py", '"""def test_nothing(): assert False"""\nprint("oui")\n')
+        self.write("scripts/bench/test_casse.py", "def test_x(:\n")
+        self.write("scripts/bench/test_saute.py", self.PY.replace("    def test", "    @unittest.skip('un jour')\n    def test"))
+        self.write("scripts/bench/test_donnees.txt", "exit 1\n")
+        self.write("docs/test_ailleurs.py", self.PY)
+        self.write("scripts/bench/dossier/test_dossier.py/lisez.txt", "exit 1\n")
+        os.symlink("../../commun.txt", self.path("scripts/bench/test_lien.sh"))
+        for path in ("scripts/bench/test_absent.py", "scripts/bench/outil.py", "scripts/bench/test_vide.py",
+                     "scripts/bench/test_vide.sh", "scripts/bench/test_parle.py", "scripts/bench/test_casse.py",
+                     "scripts/bench/test_saute.py", "scripts/bench/test_donnees.txt", "docs/test_ailleurs.py",
+                     "scripts/../docs/test_ailleurs.py", "scripts/bench/dossier/test_dossier.py",
+                     "scripts/bench/test_lien.sh", "scripts/bench/"):
+            with self.subTest(path=path):
+                code, out = self.said(path)
+                self.assertEqual(code, 1, out)
+                self.assertIn("scripts/", out)
+
+    def test_a_script_only_on_the_disk_is_refused(self):
+        """The branch is read, never the working files."""
+        self.write("scripts/bench/test_local.py", self.PY)
+        self.write(".git/info/exclude", "scripts/bench/test_local.py\n")
+        code, out = self.said("scripts/bench/test_local.py")
+        self.assertEqual(code, 1, out)
+        self.assertIn("scripts/bench/test_local.py", out)
+
+    def test_a_test_of_the_application_is_judged_as_before(self):
+        self.assertEqual(self.said("MienTest#itHolds"), (0, "filtre: p.MienTest\n"))
+        for path in ("MienTest#absente", "AutreTest#itHolds", "MienTest"):
+            with self.subTest(path=path):
+                self.assertEqual(self.said(path)[0], 1)
 
 
 if __name__ == "__main__":

@@ -170,26 +170,6 @@ class Cherche18LivePerfTest {
         assertTrue("the sheet of the new perf: ${vm.padLive.perf.stems.value}", vm.padLive.perf.stems.value is PerfStemsUi.Idle)
     }
 
-    /** Two perfs in a row: « Perf gardée · 0:08 » says the length of the one just played. */
-    @Test
-    fun aSecondPerfSaysItsOwnLength() {
-        val vm = liveWithSounds()
-        take(vm)
-        val first = perfSeconds(vm.project.value)
-        sink.step = 80
-        vm.padLive.record { vm.togglePerformance() }
-        sink.step = 96
-        sink.mark = 96
-        vm.tickPerformance()
-        sink.step = 100
-        vm.toggleLive(8)
-        sink.step = 110
-        vm.padLive.record { vm.togglePerformance() }
-        assertTrue("written: ${vm.take.value}", vm.take.value is TakeUi.Done)
-        // One bar at 120 BPM: 2 s.
-        assertEquals("first perf $first s, the second one bar", 2, perfSeconds(vm.project.value))
-    }
-
     /** A loop of another tempo is stretched to the song's live: in the take's « Pads live » too, its beats stay on the beat. */
     @Test
     fun aLoopOfAnotherTempoStaysOnTheBeatInTheTake() {

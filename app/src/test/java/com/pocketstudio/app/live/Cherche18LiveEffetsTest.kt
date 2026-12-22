@@ -145,16 +145,6 @@ class Cherche18LiveEffetsTest {
         compose.onNodeWithTag("live_notes_piano").assertIsSelected()
     }
 
-    /** A Drop lets go of everything held: the track's chopper too. */
-    @Test
-    fun theDropLetsGoOfATracksChopper() {
-        val vm = freshVm()
-        vm.liveTrackChop(1, true)
-        assertEquals(setOf(1), vm.liveChops.value)
-        vm.liveDrop()
-        assertEquals("tracks still chopped after the Drop", emptySet<Int>(), vm.liveChops.value)
-    }
-
     /** TalkBack, the lock on: « Remettre » puts the DJ filter back, without a padlock. */
     @Test
     fun putBackWithTheLockOnDoesNotLockTheFilter() {

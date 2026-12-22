@@ -90,6 +90,20 @@ class Cherche18LiveGrilleTest {
         assertTrue(vm.project.value.cellHasContent(SongPart.DRUMS, 2))
     }
 
+    /**
+     * ■, then the cell touched to end it: what was played is written. The music stopped, the clock read
+     * is the wall's since the app opened (playedClock), far past the transport's: here five minutes.
+     */
+    @Test
+    fun aCellEndedAfterStopKeepsWhatWasPlayed() {
+        val vm = recordingCell()
+        vm.playedClockForTest = 32.0
+        if (vm.transport.value.playing) vm.togglePlay()
+        vm.playedClockForTest = 2400.0
+        vm.stopCellRecording()
+        assertTrue("the cell is empty, said: « ${vm.notice.value} »", vm.project.value.cellHasContent(SongPart.DRUMS, 2))
+    }
+
     /** A brick holding a passage of the song is not taken by « Dupliquer ». */
     @Test
     fun duplicatingDoesNotTakeABrickWithASongPassage() {
@@ -166,5 +180,17 @@ class Cherche18LiveGrilleTest {
         vm.toggleHit(0, 0)
         vm.toggleSolo(1) // the 303's strip
         assertTrue("columns shown cut: ${vm.liveCutElsewhere()}", com.pocketstudio.model.SongPart.DRUMS in vm.liveCutElsewhere())
+    }
+
+    /** « ■ Tout », then the page scrolled with a finger put on a cell: the finger's launch alone is taken back, everything still stops. */
+    @Test
+    fun scrollingAfterStopAllStillStopsEverything() {
+        val vm = twoScenes()
+        vm.launchRow(0)
+        vm.stopLiveAll()
+        assertTrue("the finger down", vm.pressLive(SongPart.DRUMS, 1))
+        vm.retractLive(SongPart.DRUMS)
+        for (k in 0 until LiveSlots.COUNT) vm.liveLaunchedForTest(k, -1, 16)
+        assertFalse("nothing plays, the transport runs on in silence", vm.transport.value.playing)
     }
 }

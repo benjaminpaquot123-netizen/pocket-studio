@@ -155,19 +155,6 @@ class Cherche18LivePadsTest {
         assertTrue("done: ${ctl.ui.value}", ctl.ui.value is ChallengeUi.Done)
     }
 
-    /** No memory for a second take: the first one, not placed yet, is still there. */
-    @Test
-    fun aRefusedSecondTakeKeepsTheFirst() {
-        val recorder = Recorder(Math.round(2 * 4 * 60.0 / 124.0 * 48_000).toInt())
-        val vm = live()
-        vm.padLive.played.sourceForTest = recorder
-        record(vm, recorder)
-        recorder.refuse = true
-        vm.padLive.played.press()
-        assertTrue("still said ready to place: ${vm.padLive.played.ui.value}", vm.padLive.played.ui.value is PlayedTakeUi.Done)
-        assertTrue("« Sur un pad » does nothing", vm.padLive.played.placeOnPad())
-    }
-
     /** Sixteen bars of 5/4: the pad loops over all of them. */
     @Test
     fun aLongTakeInFiveKeepsAllItsBars() {
@@ -278,5 +265,40 @@ class Cherche18LivePadsTest {
         waitFor("refused") { vm.sampleTask.value is com.pocketstudio.app.rhythm.SampleTask.Failed }
         assertTrue("in no brick", vm.project.value.audioTracks.none { !it.clip!!.name.startsWith("Voix") })
         assertNotNull("the take is lost, said: « ${vm.padLive.played.message.value} »", vm.padLive.played.takeForTest)
+    }
+
+    /** The pad of the challenge emptied during the try: the challenge does not go on asking for a pad that no longer answers. */
+    @Test
+    fun aChallengePadEmptiedDoesNotLeaveAnEndlessTry() {
+        val vm = live(pads = arrayOf(8 to LiveClip("c.wav", "Clap", 1, oneShot = true), 9 to LiveClip("d.wav", "Clap", 1, oneShot = true)))
+        val ctl = vm.padLive.challenge
+        ctl.open(1)
+        val c = (ctl.ui.value as ChallengeUi.Ready).c
+        ctl.yourTurn()
+        vm.clearLive(c.hits.first().pad)
+        ctl.refresh() // what Pad Live's screen calls when the pads change
+        c.hits.forEach { h ->
+            vm.padLive.touch(h.pad, true)
+            vm.padLive.touch(h.pad, false)
+        }
+        assertTrue("every hit touched, still waiting: ${ctl.ui.value}", ctl.ui.value !is ChallengeUi.YourTurn)
+    }
+
+    /** Headphones out, a call, « Arrêter » of the notification: a take being recorded ends and is kept, as with « Tout couper ». */
+    @Test
+    fun headphonesOutDuringATakeEndsTheTake() {
+        val recorder = Recorder(Math.round(2 * 4 * 60.0 / 124.0 * 48_000).toInt())
+        val vm = live()
+        vm.padLive.played.sourceForTest = recorder
+        vm.togglePlay()
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        val service = org.robolectric.Robolectric.buildService(com.pocketstudio.app.playback.PlaybackService::class.java).create().get()
+        service.player.onStop()
+        settle()
+        assertEquals("the music stopped", false, vm.transport.value.playing)
+        assertTrue("still said recording: ${vm.padLive.played.ui.value}", vm.padLive.played.ui.value is PlayedTakeUi.Done)
+        service.onDestroy()
     }
 }

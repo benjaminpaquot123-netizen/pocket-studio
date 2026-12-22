@@ -1,5 +1,6 @@
 package com.pocketstudio.app.live
 
+import androidx.compose.ui.test.performScrollTo
 import android.app.Application
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -128,5 +129,29 @@ class Cherche18LiveEcranTest {
         compose.waitForIdle()
         assertEquals("the launch was taken back", 1, back)
         assertEquals("nothing launched, but the song is given back in Mix", emptyList<String>(), given)
+    }
+
+    /** A passage of three bars: another stem chosen for it, it still lasts three bars. */
+    @Test
+    fun anotherStemKeepsTheLengthOfThePassage() {
+        val cell = RemixCell(0, "b.wav", "Passage", bars = 3, bpm = 120.0)
+        val p = Project().copy(tempoBpm = 120.0, remix = Remix(setId = "s", name = "Morceau", songBpm = 120.0, seconds = 180.0).withCell(0, cell))
+        val chosen = ArrayList<Int>()
+        compose.setContent { PocketStudioTheme { RemixCellMenu(project = p, track = "Morceau", scene = 0, busy = false, choose = { _, _, bars -> chosen += bars }, clear = {}, cancel = {}) } }
+        compose.onNodeWithTag("remix_cell_stem_0").performScrollTo().performClick()
+        compose.onNodeWithTag("remix_cell_put").performScrollTo().performClick()
+        assertEquals("the bars of the passage", listOf(3), chosen)
+    }
+
+    /** The countdown of a tap that ended with ■ does not come back when the music starts again. */
+    @Test
+    fun aCountdownEndedByStopDoesNotComeBack() {
+        var clock = 100
+        val wait = StartWait { clock }
+        wait.arm(16)
+        clock = -1
+        assertEquals("stopped", null, wait.left())
+        clock = 0
+        assertEquals("nothing waits any more", null, wait.left())
     }
 }

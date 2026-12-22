@@ -286,9 +286,17 @@ class Tour5BloquantsTest : HumanTester("bloquants") {
         // What the seat looked at (its screens 125 and 149): Clavier, the melody's track, its notes in the part shown.
         tap("tab_simple_Clavier")
         val melody = com.pocketstudio.model.SimpleMelody.trackOf(project()!!)
-        if (melody != null && centerOf("track_$melody") != null) tap("track_$melody")
+        assertNotNull("the song has its melody track", melody)
+        // INST-Tour5BloquantsTest: looked for once, a chip not drawn yet left the first track selected, whose grid says « 0 note ».
+        waitFor("the melody's chip on the track bar") { centerOf("track_$melody") != null }
+        // A touch on the chip already selected opens its menu.
+        if (rhythm()!!.selectedTrack.value != melody) tap("track_$melody")
+        waitFor("the melody's track selected") { rhythm()!!.selectedTrack.value == melody }
         tap("mode_notes")
         act("attends 1")
+        // The grid gets the time to draw the take; what it says in the end is judged below, so a real loss stays red.
+        val drawnBy = System.currentTimeMillis() + 20_000L
+        while (notesDrawn() != taken && System.currentTimeMillis() < drawnBy) act("attends 0.5")
         // Lot « réalisme » (R1): the screen in text writes the grid as drawn (no TalkBack words). In sight: the screen in
         // text has the grid's line where the grid is drawn; its notes: the grid node's own count (the notes it draws).
         // Where the screen in text puts the grid: the middle of what is drawn of it (it scrolls sideways, cut by its frame).
@@ -302,9 +310,14 @@ class Tour5BloquantsTest : HumanTester("bloquants") {
         val said = runCatching { compose.onAllNodesWithTag("piano_roll").fetchSemanticsNodes().firstOrNull()
             ?.config?.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString(" ") }.getOrNull()
         // Review m3: as many notes as the take wrote, not merely « not 0 ».
-        val shown = said?.let { Regex("""Grille des notes : (\d+) notes?""").find(it)?.groupValues?.get(1)?.toInt() }
+        val shown = notesDrawn()
         if (taken != shown) assertEquals("the take's notes drawn on the melody's grid: $said ($grid); ${runCatching { whereNotesAre(melody) }.getOrElse { "where: $it" }}", taken, shown)
     }
+
+    /** The notes the grid shown draws, as its node counts them; null without a grid. */
+    private fun notesDrawn(): Int? = runCatching { compose.onAllNodesWithTag("piano_roll").fetchSemanticsNodes().firstOrNull()
+        ?.config?.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ") }.getOrNull()
+        ?.let { Regex("""Grille des notes : (\d+) notes?""").find(it)?.groupValues?.get(1)?.toInt() }
 
     /** Lot L5 (B7): where the notes are when the grid disagrees: per scene, per track; the scene and track shown. */
     private fun whereNotesAre(melody: Int?): String {

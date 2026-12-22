@@ -3,7 +3,7 @@ package com.pocketstudio.app
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.test.isDisplayed
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -49,6 +49,7 @@ class JourneyTest {
     val permissions: GrantPermissionRule = GrantPermissionRule.grant(*RealUse.PERMISSIONS)
 
     @get:Rule(order = 1)
+    // The v2 rule (INST-ProjectGate): v1 recomposed on the worker that set a flow, off the main thread.
     val compose = createEmptyComposeRule()
 
     private val j = Journey(compose) { log(it) }

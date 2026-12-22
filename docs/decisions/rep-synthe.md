@@ -1,0 +1,12 @@
+# Décisions du lot REP-SYNTHE
+
+- 2026-12-22 · T17-58 : le retour d'un dossier de sons ne compte que si la liste des sons est à l'écran (`BackWhenSeen` dans `SynthScreen.kt`, avec l'outil d'AndroidX `rememberNavigationEventDispatcherOwner`). Raison, mesurée dans `Coquille5BackFromNotesTest` : depuis Notes, le premier retour fermait un dossier sous le bord et l'écran restait identique. Le test disait « back() ; back() » pour revenir au clavier, puis jusqu'à deux autres pour en sortir ; il demande maintenant un retour par étape. La fiche disait « à garder » : il est gardé, plus strict. Retour arrière : enlever `BackWhenSeen`, remettre le test.
+- 2026-12-22 · T17-58 : la page ne remonte au clavier que si le clavier est au-dessus de l'écran (`keyboardAbove`) ; s'il est plus bas, remonter ne le montrerait pas. Retour arrière : `SynthScreen.kt`, le `BackHandler` de la page.
+- 2026-12-22 · T17-33 : toucher « Notes » descend la page jusqu'aux outils de la grille ; rien n'est retiré, l'enregistrement et « Régler le son » restent juste au-dessus. Retour arrière : `gridAsked`.
+- 2026-12-22 · T17-73 : « Régler le son de la piste ↓ » va à la carte des réglages ; la liste des sons reste au-dessus d'elle. Retour arrière : `settingsRequester`.
+- 2026-12-22 · T17-04 : une case de la 303 touchée amène « Note, Accent, Slide » en vue, sauf quand le tuto attend des cases (la grille bougerait sous le doigt). Retour arrière : `gridActions` dans `AcidScreen.kt`.
+- 2026-12-22 · SONS-39 : le nombre de mesures devient un menu (choix direct) ; − et + restent. Retour arrière : `LOOP_LENGTHS` dans `PianoRoll.kt`.
+- 2026-12-22 · CMA-34 : clavier et grille prennent le nom de la note dans la gamme choisie (`keyedNote`, `keyedName`). La 303 garde ses dièses : elle n'a pas de gamme. Retour arrière : `ScaleKeys.kt`, `PianoRoll.kt`.
+- 2026-12-22 · MISC-12, ACCORDS-DE : quand la ligne est trop courte, l'octave et les puces passent dessous au lieu de se couper. Le clavier flottant ne change qu'en grandes lettres. Retour arrière : `KeyboardCard`, `FloatingKeyboard.kt`.
+- 2026-12-22 · SONS-31-SUITE : la note réunie est retrouvée par sa place (hauteur et début), côté grille, sans toucher à `NoteEdits.kt` (hors fiche). Retour arrière : `stillChosen`.
+- 2026-12-22 · SONS-45 : la sous-basse se dit « 超低音贝斯 » et « गहरा बेस » ; relu sur texte, sans locuteur. Retour arrière : `zh-CN/synth.json`, `hi/synth.json`.

@@ -93,6 +93,13 @@ class RepT17PartageOrderTest {
         assertOneBlock("LUFS", level)
     }
 
+    // Seen on a capture: the day « 22 » ran into the size « 2.3 » and read « 222.3 ».
+    @Test
+    fun aFilesDateAndSizeAreTwoBlocks() {
+        val said = MyExports.detail(MyExport(file, android.net.Uri.parse("content://a/1"), 2_400_000, 1_766_400_000, null))
+        assertTrue(said, Regex("\u2068[^\u2066-\u2069]+\u2069 · \u2068[^\u2066-\u2069]+\u2069").matches(said))
+    }
+
     @Test
     fun leftToRightTextIsUntouched() {
         I18n.lang = Lang.FR

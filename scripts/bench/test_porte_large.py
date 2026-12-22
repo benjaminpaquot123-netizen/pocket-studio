@@ -37,13 +37,14 @@ for k in ("PS_ENTREE_PREVOL", "GRADLE_ARGS", "PS_SKIP_SELFTEST", "PS_PAQUET_RACI
     ENV.pop(k, None)
 GATE, ENTRY = "scripts/bench/porte-paquet.sh", "scripts/bench/entree-paquet.sh"
 PACKET = "eq/paquet-jouet"
-IDS = [f"r{i:02d}-cas" for i in range(1, 9)]  # with the toy's t1-clavier: nine replays, two batches
+IDS = [f"r{i:02d}-cas" for i in range(1, 19)]  # with the toy's t1-clavier: nineteen replays, two batches
 CARD = "docs/audits/ultra/portes/paquet-jouet.txt"
 
 # The self-test's stand-in leaves what the real one leaves: a summary that names the code, and a stamp that seals it.
 SELFTEST = r"""#!/usr/bin/env bash
 echo "selftest" >> "$PS_TOY_CALLS"
-[ -z "${PS_TOY_SELFTEST_RED:-}" ] || exit 1
+[ -z "${PS_TOY_SELFTEST_RED:-}" ] || { printf '3 verts, 1 rouges, 0 en quarantaine, 0 sautés\nrouge : ToyTest#works : full disk\n' > "$1/selftest-resume.txt"
+  for i in $(seq 30); do echo "vert : ToyTest#n$i"; done >> "$1/selftest-resume.txt"; exit 1; }
 code="$(scripts/bench/tampon.sh code)"
 printf '1 verts, 0 rouges, 0 en quarantaine, 0 sautés\ncode testé : %s\n' "$code" > "$1/selftest-resume.txt"
 { git rev-parse HEAD; echo x; echo "lot: $1"; echo "sieges: x"; echo "resume: $(sha256sum < "$1/selftest-resume.txt" | cut -d' ' -f1)"
@@ -54,7 +55,7 @@ REJEUX = r"""#!/usr/bin/env bash
 echo "rejeux $*" >> "$PS_TOY_CALLS"
 ids=("$@"); [ $# -gt 0 ] || mapfile -t ids < <(ls docs/audits/ultra/rejeux | grep -v '^_')
 lot="$(mktemp -d)"
-scripts/bench/selftest.sh "$lot" || { echo "selftest rouge : rejeux non joués"; exit 1; }
+scripts/bench/selftest.sh "$lot" || { echo "selftest rouge : rejeux non joués"; cat "$lot/selftest-resume.txt"; exit 1; }
 [ -z "${PS_REJEUX_SELFTEST:-}" ] || cp "$lot"/selftest* "$PS_REJEUX_SELFTEST"/
 rc=0
 for id in "${ids[@]}"; do
@@ -172,6 +173,33 @@ class Wide(unittest.TestCase):
         names = git(self.origin, "ls-tree", "--name-only", ref).split()
         return {n: git(self.origin, "show", f"{ref}:{n}") for n in names}
 
+    def forge(self, piece, change, tete=None):
+        """The stamp of a piece with its proofs changed by [change] (a dict of the files), sealed again by hand."""
+        files = self.stamp(piece)
+        change(files)
+        text = files.pop("tampon.txt")
+        if tete:
+            text = re.sub(r"(?m)^tete: .*$", "tete: " + tete, text)
+        lines = [x for x in text.splitlines() if not x.startswith(("fichier: ", "date: ", "sceau: "))]
+        lines += [f"fichier: {n} {hashlib.sha256(t.encode()).hexdigest()}" for n, t in sorted(files.items())] + ["date: x"]
+        body = "\n".join(lines) + "\n"
+        self.restamp(piece, dict(files, **{"tampon.txt": body + "sceau: " + hashlib.sha256(body.encode()).hexdigest() + "\n"}))
+
+    def submodule(self):
+        """A submodule on the integration, not fetched here: (its repository, its commit)."""
+        sub = os.path.join(self.d, "sub")
+        subprocess.run(["git", "init", "-q", sub], check=True, env=ENV)
+        git(sub, "commit", "-q", "--allow-empty", "-m", "one")
+        sha = self.sha(sub)
+        git(self.shop, "update-index", "--add", "--cacheinfo", f"160000,{sha},third")
+        os.makedirs(os.path.join(self.shop, "third"), exist_ok=True)
+        return sub, sha
+
+    def to_integration(self, subject):
+        git(self.shop, "commit", "-q", "-m", subject)
+        git(self.shop, "push", "-q", "origin", "HEAD:fx-int")
+        self.base = self.sha(self.shop)
+
     def restamp(self, piece, files, onto=None):
         """Puts these files as the stamp of a piece, by hand (a copy, a forgery)."""
         rows = ""
@@ -205,9 +233,10 @@ class Wide(unittest.TestCase):
         got, out, called = result
         self.assertEqual(got, code, out)
         self.assertIn("REFUSÉ", out)
+        refusal = out[out.index("REFUSÉ"):]  # never the lines before it: they name the green pieces too
         for w in words:
-            self.assertIn(w, out)
-        return out
+            self.assertIn(w, refusal)
+        return refusal
 
 
 class Sentence1(Wide):
@@ -411,6 +440,89 @@ class Sentence3(Wide):
         self.played("prevol-controles")
         self.assertEqual(self.enter()[0], 0)
 
+    def test_a_submodule_fetched_by_a_piece_or_not_is_the_same_code(self):
+        sub, _ = self.submodule()
+        path = os.path.join(self.shop, "scripts", "bench", "selftest.sh")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        fetch = f'[ -e third/.git ] || git clone -q "{sub}" third\n'
+        write(path, text.replace('} > "$1/selftest.ok"\n', '} > "$1/selftest.ok"\n' + fetch), 0o755)
+        git(self.shop, "add", "scripts/bench/selftest.sh")
+        self.to_integration("toy: a submodule, fetched on the way")
+        self.opened("a", "b", "c", "--", "*FooTest")
+        other = self.machine("m2")
+        self.played("rejeux-1", "rejeux-2", "filtres", root=other)
+        self.assertTrue(os.path.exists(os.path.join(other, "third", ".git")))
+        self.played(*self.ALL[3:])
+        self.assertFalse(os.path.exists(os.path.join(self.shop, "third", ".git")))
+        self.assertEqual(self.enter()[0], 0)
+
+    def test_a_submodule_moved_after_the_pieces_is_another_code(self):
+        self.submodule()
+        self.to_integration("toy: a submodule, never fetched")
+        self.whole()
+        git(self.shop, "update-index", "--cacheinfo", "160000," + "12" * 20 + ",third")
+        git(self.shop, "commit", "-q", "-m", "bump")
+        git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
+        self.played("prevol-controles")
+        self.assertRefused(self.enter(), "prevol-garde : joué sur un autre code", "rejeux-1 : joué sur un autre code")
+
+    def test_a_card_line_that_is_not_read_is_refused(self):
+        self.opened("a", "b", "c", "--", "*FooTest")
+        card = git(self.shop, "show", f"HEAD:{CARD}")
+        self.push_docs(CARD, card.replace("filtre: ", "filtre "))
+        self.assertRefused(self.play("prevol-garde"), "filtre tour-9 a")
+        self.assertRefused(self.enter(), "filtre tour-9 a")
+
+    def test_a_red_piece_whose_stamp_does_not_leave_says_red(self):
+        self.whole()
+        write(os.path.join(self.origin, "hooks", "pre-receive"), "#!/bin/sh\nexit 1\n", 0o755)
+        code, out, _ = self.play("prevol-garde", PS_TOY_GARDE_RED="1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("ROUGE", out)
+        self.assertIn("n'a pas pu être poussé", out)
+
+    def test_a_red_self_test_says_its_red_line(self):
+        self.opened()
+        code, out, _ = self.play("rejeux-1", PS_TOY_SELFTEST_RED="1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("rouge : ToyTest#works", out)
+
+    def test_a_document_named_by_a_built_path_sends_the_gradle_pieces_back(self):
+        write(os.path.join(self.shop, "app/src/test/java/com/toy/TwoTest.kt"),
+              'package com.toy\n\nclass TwoTest {\n    val n = 1\n    val f = "../docs/tour-$n.md"\n}\n')
+        git(self.shop, "add", "app/src/test/java/com/toy/TwoTest.kt")
+        self.to_integration("toy: a built path")
+        self.whole()
+        self.push_docs("docs/tour-1.md")
+        self.played("prevol-controles")
+        self.assertRefused(self.enter(), "prevol-classes : un document lu par les tests a changé depuis (docs/tour-1.md)")
+
+    def test_a_team_branch_that_went_on_here_is_said_and_leaves_no_red_stamp(self):
+        self.opened()
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        git(self.shop, "branch", "-f", "eq/tour-9-a", self.base)
+        self.assertRefused(self.play("traces"), "eq/tour-9-a")
+        self.assertEqual(self.there(self.stamp_ref("traces")), "")
+
+    def test_stamps_that_cannot_be_fetched_are_refused(self):
+        self.whole()
+        other = self.machine("m2")
+        self.assertEqual(self.play("prevol-garde", other, PS_TOY_GARDE_RED="1")[0], 1)
+        lock = os.path.join(self.shop, ".git", "refs", "remotes", "origin", *self.stamp_ref("prevol-garde").split("/")) + ".lock"
+        write(lock, "")
+        self.assertRefused(self.enter(), "n'ont pas pu être lus")
+        os.unlink(lock)
+        self.assertRefused(self.enter(), "prevol-garde : rouge", code=1)
+
+    def test_a_git_that_fails_is_never_read_as_nothing_to_say(self):
+        self.whole()
+        real = shutil.which("git")
+        for verb, words in (("grep -hoIE", "documents lus"), ("log --first-parent --format=%H %s", "histoire")):
+            fake = os.path.join(self.d, "bin", "git")
+            write(fake, f'#!/usr/bin/env bash\ncase " $* " in *" {verb} "*) exit 128 ;; esac\nexec "{real}" "$@"\n', 0o755)
+            self.assertRefused(self.enter(PATH=os.path.dirname(fake) + ":" + ENV.get("PATH", os.environ["PATH"])), words)
+
     def test_a_document_read_by_a_test_sends_the_gradle_pieces_back(self):
         self.whole()
         self.push_docs("docs/LU.md", "changed\n")
@@ -427,13 +539,13 @@ class Sentence3(Wide):
     def test_a_replay_whose_scenario_changed_is_played_again(self):
         self.whole()
         self.push_docs("docs/audits/ultra/rejeux/r01-cas/start.txt", "lang=en\n")
-        self.assertRefused(self.enter(), "rejeux-1", "rejeux-2")
+        self.assertRefused(self.enter(), "rejeux-1 : un rejeu a changé depuis", "rejeux-2 : un rejeu a changé depuis")
 
     def test_a_filter_added_to_the_card_is_never_left_out(self):
         self.whole()
         card = git(self.shop, "show", f"HEAD:{CARD}")
         self.push_docs(CARD, card + "filtre: tour-9 a *OneTest\n")
-        self.assertRefused(self.enter(), "filtres")
+        self.assertRefused(self.enter(), "filtres : n'a pas joué la liste attendue")
 
     def test_a_zone_merged_by_hand_beside_the_card_is_refused(self):
         self.opened("a", "b", "--", "*FooTest")
@@ -486,6 +598,33 @@ class Sentence4(Wide):
         self.assertRefused(self.enter(), "rejeux-1", "selftest.ok")
 
 
+    def test_a_stamp_from_a_commit_out_of_the_packet_is_refused(self):
+        self.whole()
+        tree = git(self.shop, "rev-parse", "HEAD^{tree}").strip()
+        alien = git(self.shop, "commit-tree", tree, "-m", "same files, elsewhere").strip()
+        self.forge("prevol-garde", lambda files: None, tete=alien)
+        self.assertRefused(self.enter(), "prevol-garde : joué sur un commit absent du paquet")
+
+    def test_replays_whose_proofs_do_not_hold_are_refused(self):
+        self.whole()
+        good = self.stamp("rejeux-1")
+
+        def other_code(files):
+            files["selftest.ok"] = re.sub(r"(?m)^code: .*$", "code: " + "0" * 40, files["selftest.ok"])
+
+        def twice(files):
+            files["rejeux.txt"] += "r01-cas : oracle tenu\n"
+
+        def red_summary(files):
+            files["selftest-resume.txt"] = files["selftest-resume.txt"].replace("0 rouges", "1 rouges")
+        for change, words in ((other_code, "le self-test joint n'est pas celui de ce code"), (twice, "r01-cas"),
+                              (red_summary, "pas de résumé vert du self-test")):
+            self.forge("rejeux-1", change)
+            self.assertRefused(self.enter(), "rejeux-1 : ", words)
+            self.restamp("rejeux-1", good)
+        self.assertEqual(self.enter()[0], 0)
+
+
 class Sentence5(Wide):
     """No step of the pre-flight and no replay in zero piece or in two."""
 
@@ -504,7 +643,7 @@ class Sentence5(Wide):
         for p in self.pieces():
             if p.startswith("rejeux-"):
                 got = re.search(r"^rejeux (.*)$", self.play(p)[2], re.M).group(1).split()
-                self.assertLessEqual(len(got), 6)
+                self.assertLessEqual(len(got), 18)
                 ids += got
         self.assertEqual(sorted(ids), sorted(IDS + ["t1-clavier"]))
 

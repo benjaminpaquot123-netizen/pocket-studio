@@ -478,21 +478,21 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixNotificationTest#theNotificationSaysTheSongIsBeingRead`
 
 ### C18-remix-69 (gêne) : changer le tempo fait oublier ce qu'on vient de jouer
-- Écran : clavier ou pads, « Garder ce que je viens de jouer », musique arrêtée. Gestes : appli ouverte depuis dix minutes, jouer quelques notes, baisser le tempo d'un cran (ou le monter de 120 à 126), « Garder ce que je viens de jouer ».
+- Écran : clavier ou pads, « Garder ce que je viens de jouer », musique arrêtée. Gestes : appli ouverte depuis dix minutes, jouer quelques notes, passer le tempo de 120 à 126, « Garder ce que je viens de jouer » ; ou baisser le tempo d'un seul cran et garder dans les 5 secondes.
 - On voit : « Rien à garder : joue quelques notes d'abord. », aucune note gardée. Sans toucher au tempo, les mêmes notes sont gardées (test témoin vert).
-- Cause : `rhythm/RhythmViewModel.kt:10156-10163` (à l'arrêt, `playedClock` multiplie tout le temps depuis l'ouverture par le tempo du moment : au bout de dix minutes, un cran déplace l'horloge de 40 pas) ; `pushTempo` (11135) ne prévient pas la mémoire ; `PM/PlayedMemory.kt:112-118` jette ce qui tombe hors des 8 dernières mesures ou après « maintenant ».
+- Cause : `rhythm/RhythmViewModel.kt:10156-10163` (à l'arrêt, `playedClock` multiplie tout le temps depuis l'ouverture par le tempo du moment : au bout de dix minutes, un cran déplace l'horloge de 40 pas) ; `pushTempo` (11128) ne prévient pas la mémoire ; `PM/PlayedMemory.kt:112-118` jette ce qui tombe hors des 8 dernières mesures ou après « maintenant ».
 - Acceptation : « Je joue, je change le tempo, et « Garder ce que je viens de jouer » garde quand même mes notes. »
 - Test : `Cherche18RemixMemoireTempoTest#oneTouchOfTheTempoDownKeepsWhatWasPlayed`, `#aFasterTempoKeepsWhatWasPlayed`
 
 ### C18-remix-70 (gêne) : tableau des pistes, « Arrêter » disparaît pendant que le passage joue
 - Écran : Remix, tableau des pistes d'une chanson. Gestes : choisir un passage, « Écouter », puis toucher une courbe.
-- On voit : la sélection s'en va avec son bouton « Arrêter », le passage continue (60 s au plus), plus rien sur le tableau ne l'arrête.
+- On voit : la sélection s'en va avec son bouton « Arrêter », le passage continue (60 s au plus) sans bouton d'arrêt : il faut choisir un passage, « Écouter », puis « Arrêter », ou attendre la fin.
 - Cause : `remix/StemBoardScreen.kt:563` (le toucher appelle `clearSelection` sans arrêter l'écoute) ; le bouton n'existe qu'avec une sélection (`:645-675`).
 - Acceptation : « Tant qu'un passage joue, je vois toujours de quoi l'arrêter, ou il s'arrête quand je le lâche. »
 - Test : `Cherche18RemixTableauArretTest#touchingTheWaveNeverLeavesAPassagePlayingWithoutAStop`
 
 ### C18-remix-71 (détail) : la brique garde le nom du passage remplacé
-- Écran : Live, colonne Remix. Gestes : dans la case d'une brique vide, autre que celle qu'on édite, mettre « Voix », puis « Batterie » ; puis « toute la chanson ».
+- Écran : Live, colonne Remix. Gestes : dans la case d'une brique vide, autre que celle qu'on édite, mettre « Voix », puis « Batterie » (appui long sur la case) ; puis « Toute la chanson ici ».
 - On voit : la case dit « Batterie », la brique s'appelle toujours « Voix » ; une fois la case vidée, la brique vide garde « Voix ».
 - Cause : `live/LiveRemixCells.kt:208` (ne nomme la brique que si son nom est vide) ; `:225-230` (n'efface le nom que s'il est celui du passage du moment).
 - Acceptation : « Une brique nommée par l'appli suit son passage ; un nom que j'ai écrit ne change jamais. »
@@ -500,7 +500,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-72 (détail) : modèle abîmé, le message manque quand il faut et reste quand il ne faut plus
 - Écran : « Générer un son », fichier du modèle abîmé mais de la bonne taille (rare). Gestes : « Générer », puis « Télécharger le modèle ».
-- On voit : la carte « Télécharger le modèle » revient sans un mot. Une fois le modèle retéléchargé, « Modèle abîmé, supprimé : retélécharge-le. » s'affiche alors qu'il est bon.
+- On voit : la carte « Télécharger le modèle » revient sans un mot. Une fois le modèle retéléchargé, « Modèle abîmé, supprimé : retélécharge-le. » s'affiche alors qu'il est bon, jusqu'au prochain changement de la phrase ou au prochain « Générer ».
 - Cause : `generate/GenerateScreen.kt:107` montre `ModelCard`, qui ne dit que les erreurs de téléchargement (`:154-176`) ; `generate/GenerateViewModel.kt:135`, `:160`, `:179-188` gardent le message, que rien n'efface à la fin du téléchargement.
 - Acceptation : « Si le modèle est abîmé, l'appli me dit pourquoi elle le redemande, et n'en parle plus une fois qu'il est remplacé. »
 - Test : `Cherche18RemixModeleAbimeTest#theScreenSaysWhyTheModelIsAskedAgain`, `#onceDownloadedAgainTheModelIsNoLongerSaidToBeDamaged`

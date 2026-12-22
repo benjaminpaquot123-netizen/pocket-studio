@@ -324,6 +324,11 @@ abstract class TutoJourneyTest(private val style: String, private val level: Tut
     private fun perform(s: TutoStep, level: TutoLevel) {
         val c = s.check
         if (s.manual) {
+            // REP-TUTO-2, TUTO-DOUBLE: « C'est fait » inside TWICE_MS of the touch that showed the step is the second half
+            // of a double touch and ticks nothing (kept on purpose). Here 0 to 400 ms passed since that touch: a real finger
+            // reads the step first.
+            idle(TutoController.TWICE_MS + 100)
+            assertFalse("${s.id}: ticked before « C'est fait »", s.id in progress().done)
             click("tuto_mark")
             return
         }

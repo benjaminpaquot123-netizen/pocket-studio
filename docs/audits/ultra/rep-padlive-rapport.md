@@ -51,3 +51,12 @@ chemin: Pad Live, message après une prise | test: RepPadliveMessageTest#theWord
 
 - I18nCatalogTest, les filtres ci-dessus, PadLiveTakeTest, CountWordsTest, TutoReadabilityBudgetTest, TutoLot4Test, Coquille2SeatTest : 113 tests, 0 rouge en `52bf9340`.
 - `garde-transverse.sh` : VERT, 14 classes, 551 tests, en `52bf9340`. `selftest.sh` : vert (389 verts, 0 rouge, 167 sautés) en `4808170a`.
+
+## Réparation du paquet 44 (tenté)
+
+- Rouge signalé : `HumanPadLivePersonasTest#karimDjLaunchesRowsHoldsTheFilterAndLooksForTheShare`. Cause prouvée : T12-82, pas LP-23. « Partager » laisse « Plus » ouvert ; au défi, la place gardée aux pads coupait « À moi ! » (30 dp visibles), à 100 BPM sans la ligne LP-23 comme à 125 avec elle. Test : `RepPadlivePadsRoomTest#aChallengeOpenedWithMoreLeftOpenShowsItsButtons`.
+- Trois autres rouges de ce lot, trouvés en rejouant tout Pad Live et non signalés :
+  - `PadLiveTouchCountTest` : le champ du nom (LP-34) poussait « Changer le son » hors de la feuille (4 gestes, budget 3). Champ mis en bas.
+  - `HelpCoverageTest#padLiveSettingsSheet` : ce champ n'avait pas de « ? ». Il en a un (texte neuf, 14 langues).
+  - `PadLive1PartyTakeTest#theKeptTakesBandStaysWhileListening` : LP-06 cachait la bande « Perf gardée » (LP-54). Le message se lit dans la bande.
+- Leçon : le premier « fini » n'avait pas rejoué toutes les classes Pad Live ni `HelpCoverageTest`. Aucun test ancien n'a été changé pour passer au vert.

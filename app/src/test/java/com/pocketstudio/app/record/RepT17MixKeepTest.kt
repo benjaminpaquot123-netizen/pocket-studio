@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.pocketstudio.app.nav.AppHarness
+import androidx.compose.ui.unit.dp
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -46,9 +47,10 @@ class RepT17MixKeepTest {
         h.vm.playedClockForTest = 1.0
     }
 
-    private fun check(tag: String, press: () -> Unit) {
+    private fun check(tag: String, tabs: String? = null, press: () -> Unit) {
         val before = bounds(tag)
         val record = bounds("record_start")
+        assertTrue("$tag is on screen, above the tabs", tabs == null || before.top + 48.dp <= bounds(tabs).top)
         press()
         h.vm.recordPositionForTest = 2.5
         h.vm.playedClockForTest = 2.5
@@ -62,8 +64,8 @@ class RepT17MixKeepTest {
     private fun keys(simple: Boolean, scale: Float) {
         open(if (simple) "tab_simple_Clavier" else "tab_Clavier", simple, scale)
         val key = compose.onAllNodes(keyTag, useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }.first()
-        check(key) {
-            compose.onNodeWithTag(key, useUnmergedTree = true).performTouchInput { down(center) }
+        check(key, tabs = if (simple) "tab_simple_Clavier" else "tab_Clavier") {
+            compose.onNodeWithTag(key, useUnmergedTree = true).performTouchInput { down(androidx.compose.ui.geometry.Offset(centerX, 40f)) }
             h.vm.recordPositionForTest = 2.0
             h.vm.playedClockForTest = 2.0
             compose.onNodeWithTag(key, useUnmergedTree = true).performTouchInput { up() }

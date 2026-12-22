@@ -125,43 +125,44 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
             listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold), keepWords to labels), button, IDLE_READS,
         ) != null
     }
-    // Lot C02-R (a full line always kept under the bar took the keys' and the notes' room on a phone): where the two
-    // do not fit side by side, the second place is a 48 dp square in the row; « Garder ce que je viens de jouer »
-    // takes its own line, in words (G-3), only once there is something to keep, the square's room kept in the row
-    // so « ● Enregistrer » does not move.
-    // Lot CŒUR-R, RECBAR-48 (de and ar at 200 % on a narrow phone: « Akkord-Pads » cut, the square's 48 dp taken from
-    // « ● Enregistrer »): the square (or its room) stays in the row only while « ● Enregistrer » still reads in full
-    // beside it in whole words (G-3's two lines at a size that reads), and on the pads never with large text (ar at
-    // 200 %: the steps' head was cut); else on the pads the second place goes back to its own line, always there.
-    // Lot CŒUR-R2 (synth keys at 200 % cut by that line, CI 1073): on the keys the square's room goes to
-    // « ● Enregistrer » and the second place takes its own line only once there is something to keep or say.
-    val squareFits = sideBySide || run {
+    // Lot REP-T17-MIX, T17-24 (the first note or pad pushed the keys and the grid down 64 dp under the finger, as the line
+    // of « Garder ce que je viens de jouer » came): where the second place stands depends on the room only, never on
+    // whether there is something to keep or to say, so the bar's height never changes.
+    // - side by side while both read in full (G-3);
+    // - on the keys at ordinary text sizes, on a screen tall enough for the keys under it: a line of its own, in words,
+    //   greyed until there is something to keep;
+    // - elsewhere (the pads' short page, large text, a short screen or the display at 130 %, where the line would push the
+    //   keys under the tabs: lots C02-R, CŒUR-R2): a 48 dp square in the row, as long as the words of « ● Enregistrer »
+    //   read in full beside it (RECBAR-48), without its ● on a short screen if they need its room; else the line.
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    val shortScreen = !compact && androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < KEYS_ROOM
+    val besideSquare = run {
         val labels = MaterialTheme.typography.labelLarge
         val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
         val density = androidx.compose.ui.platform.LocalDensity.current
         val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
         val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
-        val button = maxWidth - countIn - help - 48.dp - 16.dp - BUTTON_ICON_ROOM
-        (!compact || density.fontScale < LARGE_TEXT) &&
-            sharedWholeWordsSize(listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold)), button, IDLE_READS) != null
+        maxWidth - countIn - help - 48.dp - 16.dp
     }
-    val ownLine = !sideBySide && (ui.canKeepPlayed || (!squareFits && (compact || ui.empty)))
+    val words = listOf(" " + ui.label to MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold))
+    val squareFits = (!compact || fontScale < LARGE_TEXT) && sharedWholeWordsSize(words, besideSquare - BUTTON_ICON_ROOM, IDLE_READS) != null
+    val tight = !sideBySide && !squareFits && shortScreen && sharedWholeWordsSize(words, besideSquare - TIGHT_ROOM, IDLE_READS) != null
+    val ownLine = !sideBySide && !tight && (!squareFits || (!compact && !shortScreen && fontScale < LARGE_TEXT))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(
             onClick = actions.record, enabled = ui.enabled,
             colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
-            contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+            contentPadding = if (tight) androidx.compose.foundation.layout.PaddingValues(horizontal = TIGHT_ROOM / 2) else ButtonDefaults.ButtonWithIconContentPadding,
             modifier = Modifier.weight(1f).heightIn(min = height).spot("record_start", tr("Enregistrer ici")).testTag("record_start"),
         ) {
-            Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(18.dp))
+            if (!tight) Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(18.dp))
             WholeWordsText(" " + ui.label, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         }
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
         CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
         if (sideBySide) SecondPlace(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
-        else if (ownLine || !squareFits) { if (squareFits) androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp)) }
-        else SecondSquare(ui, actions, keepWords.trim())
+        else if (!ownLine) SecondSquare(ui, actions, keepWords.trim())
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
     if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
@@ -217,6 +218,12 @@ private val BUTTON_ICON_ROOM = 16.dp + 24.dp + 18.dp
 
 /** The record bar's words read at this size or larger (12 sp of 14), or take a line of their own. */
 private const val IDLE_READS = 12f
+
+/** The same without its icon, on a short screen (lot REP-T17-MIX): 6 dp on each side of the words. */
+private val TIGHT_ROOM = 12.dp
+
+/** Under this screen height (dp), the keys have no room for a second line of the bar over them (lot REP-T17-MIX). */
+private const val KEYS_ROOM = 700
 
 /** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */
 private const val LARGE_TEXT = 1.5f

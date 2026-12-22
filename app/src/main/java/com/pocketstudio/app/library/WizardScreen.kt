@@ -1120,7 +1120,8 @@ private fun PartStep(style: StarterWizard.Style, ui: WizardUi, packs: PacksUi, p
         val sounds = StarterWizard.soundsFor(part, style, packs.installed)
         val listening = LocalListening.current
         val marks = LocalSoundMarks.current
-        TileGrid(sounds.size) { i, m ->
+        // As wide as the browsers' starred tiles: in two columns on a phone the ☆ left its line no room.
+        TileGrid(sounds.size, minTileWidth = 260.dp) { i, m ->
             val sound = sounds[i]
             val ref = SoundRef.Melodic(part, sound)
             // T12-35: its ☆, the same mark as in the sound browsers (a multizone instrument has none there either).

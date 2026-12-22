@@ -248,11 +248,32 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_refrain",
+          "text": "Écoute le Refrain : tout joue.",
+          "why": "C'est le cœur du morceau.",
+          "check": "listen",
+          "listen": "part:Refrain"
+        },
+        {
           "id": "map_couplet",
           "text": "Écoute le Couplet : sans le Supersaw. Puis sa 2e moitié, presque nue : kick, clap et basse seulement.",
           "why": "8 mesures pleines, 8 mesures nues : comme « Pulse X », le tout premier grime.",
           "check": "listen",
           "listen": "vs:Couplet:Couplet 2"
+        },
+        {
+          "id": "map_pont",
+          "text": "Écoute le Pont : les stabs et le clic, sans kick ni basse.",
+          "why": "On retire le kick pour créer un manque.",
+          "check": "listen",
+          "listen": "parts:pad,perc"
+        },
+        {
+          "id": "map_outro",
+          "text": "Écoute l'Outro : le kick se tait, le morceau s'éteint.",
+          "why": "L'Outro reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Outro"
         },
         {
           "id": "map_bars",

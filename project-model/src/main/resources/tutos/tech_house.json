@@ -311,6 +311,20 @@
           "listen": "part:Drop"
         },
         {
+          "id": "map_break",
+          "text": "Écoute le Break : sans kick ni basse, l'orgue et la voix restent.",
+          "why": "Sans pause, le Drop suivant ne ferait plus d'effet.",
+          "check": "listen",
+          "listen": "parts:hat,perc,perc2,pad,lead"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
+        },
+        {
           "id": "map_halves",
           "text": "Le Drop dure 32 mesures en deux moitiés : « Drop » (16), puis « Drop B » (16), où une couche de plus arrive.",
           "check": "manual",

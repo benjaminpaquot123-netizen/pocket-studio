@@ -280,6 +280,13 @@
       "why": "Le garage est une chanson : des Couplets où l'on chante, des Refrains où tout le monde joue, un Pont pour respirer.",
       "steps": [
         {
+          "id": "map_intro",
+          "text": "Écoute l'Intro : les charleys, le rim, le shaker et les accords, sans kick ni basse.",
+          "why": "On donne le tempo sans tout montrer : le kick garde sa surprise.",
+          "check": "listen",
+          "listen": "parts:snare,hat,perc,pad"
+        },
+        {
           "id": "map_couplet",
           "text": "Écoute le Couplet : le 2-step, la basse et les accords. Il laisse la place au chant.",
           "check": "listen",
@@ -303,6 +310,13 @@
           "text": "Écoute le Pont : sans kick ni basse, les accords et les voix.",
           "check": "listen",
           "listen": "part:Pont"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : la batterie et les accords, sans la basse.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,snare,clap,hat,open_hat,perc,pad"
         }
       ]
     },

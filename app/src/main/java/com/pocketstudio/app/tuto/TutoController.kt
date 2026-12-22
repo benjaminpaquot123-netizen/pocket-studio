@@ -166,6 +166,8 @@ data class TutoUi(
      * handed over; while it is still to do, its folded line keeps « Je le fais ».
      */
     val shown: String? = null,
+    /** REP-TUTO-1, T12-12: [already], and it was the user's own work on the step (« Tu as déjà fait cette étape »), not what the song held. */
+    val byUser: Boolean = false,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }
@@ -273,6 +275,12 @@ class TutoController(
     private var demoJob: Job? = null
     /** L30-TUTO-2, TUTOB-53: when the demonstration ended and the card came back, and for which step. */
     private var demoEnded: Pair<String, Long>? = null
+    /** REP-TUTO-1: the step « Suivant » showed last, and when ([touchedTwice]). */
+    private var nextShown: Pair<String, Long>? = null
+    /** REP-TUTO-1, T12-12: the steps ticked because the song held them, not by the user's own work on them. */
+    private var heldBySong: Set<String> = emptySet()
+    /** REP-TUTO-1, T12-11: the line saying which of the two (own music, example) is left to hear, as it was said. */
+    private var leftToHear: String? = null
 
     /** The step whose « Suivant » already said what leaving it undone costs (the next touch lets it go). */
     private var skipSaid: String? = null
@@ -405,6 +413,7 @@ class TutoController(
         val s = c.steps.getOrNull(step) ?: return
         save(u.progress.copy(current = s.id))
         _ui.value = _ui.value?.copy(atEnd = false)
+        nextShown = null
         TutoHints.arrivals++
         // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
         // Partager, then the Mélodie's notes): its place is shown, its track's next dotted note brought into view.
@@ -420,6 +429,21 @@ class TutoController(
         // going for « Arrêter » (the card unfolded under it): taken as that, it neither goes on nor counts as a first touch.
         if (by > 0 && touchedAsDemoEnded(u.current.id)) return
         demoEnded = null
+        // REP-TUTO-1, RET-326/327 (the owner, « Comprendre les parties »): the second half of a double touch on « Suivant »
+        // ticked the step just shown, never seen nor heard, and went on past it (after the Intro, the Drop).
+        if (by > 0 && touchedTwice(u)) return
+        val from = u.current.id
+        step(by, u)
+        nextShown = _ui.value?.current?.id?.takeIf { by > 0 && it != from }?.let { it to now() }
+    }
+
+    /** « Suivant » touched again on a step to hear or to read before it had time to be seen, « Suivant » having just shown it. */
+    private fun touchedTwice(u: TutoUi): Boolean {
+        val shown = nextShown?.takeIf { it.first == u.current.id } ?: return false
+        return (u.current.listening || u.current.manual) && u.current.id !in u.progress.done && now() - shown.second < TWICE_MS
+    }
+
+    private fun step(by: Int, u: TutoUi) {
         val flat = u.chapters.flatMap { it.steps }
         val at = flat.indexOf(u.current)
         // Tour 6 (N19, grave): an example left by « Suivant » was never counted, and the end held five of them without a
@@ -477,6 +501,11 @@ class TutoController(
         // L29-TUTO-2, TUTOA-60 (« Bravo » on the step before the last, the last never seen ticked): the steps after this one
         // already done, the chapter's « Bravo » is shown on its last step, reached ticked (« Déjà fait »).
         val tail = c.steps.drop(u.step + 1)
+        // REP-TUTO-1, RET-327: the parts of the map are shown each in its turn, those heard before too ([tick]).
+        if (c.map && tail.size > 1) {
+            tick(setOf(u.current.id), advance = true, bravo = false)
+            return
+        }
         if (ends && tail.isNotEmpty() && tail.all { it.id in u.progress.done }) {
             save(u.progress.copy(done = u.progress.done + u.current.id, current = c.steps.last().id), bravo = true)
             return
@@ -1035,12 +1064,19 @@ class TutoController(
         val now = (heard?.takeIf { it.first == step.id }?.second.orEmpty()) + part
         heard = step.id to now
         val both = !step.hearMine || !mineFor(step, project.value) || (MINE in now && EXAMPLE in now)
-        if (both) tick(setOf(step.id), advance = false, bravo = false)
+        if (both) {
+            tick(setOf(step.id), advance = false, bravo = false)
+            // REP-TUTO-1, T12-11: both heard, « Écoute maintenant l'exemple » is said no more (it stayed under « Bravo »).
+            if (leftToHear != null && _ui.value?.made == leftToHear) _ui.value = _ui.value?.copy(made = null)
+            leftToHear = null
+        }
         // L30-TUTO-2, TUTOB-56 (tour 6, seat D b): « Écouter ton résultat » heard, nothing said the step waits for the
         // example as well (« Suivant » guessed): what is left is said.
-        else if (_ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(made =
-            if (MINE in now) com.pocketstudio.model.i18n.tr("Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.")
-            else com.pocketstudio.model.i18n.tr("L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape."))
+        else if (_ui.value?.current?.id == step.id) {
+            leftToHear = if (MINE in now) com.pocketstudio.model.i18n.tr("Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.")
+            else com.pocketstudio.model.i18n.tr("L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.")
+            _ui.value = _ui.value?.copy(made = leftToHear)
+        }
     }
 
     // ---- inside ----
@@ -1100,6 +1136,7 @@ class TutoController(
             already = if (same) kept!!.already else step.id in saved.done,
             note = noteFor(step, project.value),
             shown = if (same) kept!!.shown else null,
+            byUser = step.id !in heldBySong,
         )
         // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
         TutoHints.partLength = step.check == "song:phrases"
@@ -1126,14 +1163,18 @@ class TutoController(
         val moveOn = advance && u.current.id in ids
         // Testers (lot « tuto 4 »): nothing left after this one, the end (what is left, or « Bravo »), never
         // back to the first step not done without a word.
-        val after = flat.drop(flat.indexOf(u.current) + 1).firstOrNull { it.id !in done }
+        // REP-TUTO-1, RET-326/327: in the chapter of the map, the next part in the song's order, done or not (the Montée
+        // heard before was jumped over).
+        val after = u.chapters[u.chapter].takeIf { it.map }?.steps?.getOrNull(u.step + 1)
+            ?: flat.drop(flat.indexOf(u.current) + 1).firstOrNull { it.id !in done }
         val next = if (moveOn) after ?: u.current else u.current
         // Tour 9, T31 (seat lotT/b): the share ticking the last step under a panel folded by « Je le fais » ended the course
         // folded, one line « Tuto fini : bravo ! » and no way on. The tick that finishes the course opens the end's card.
         val finishes = !u.finished && u.copy(progress = u.progress.copy(done = done)).finished
         save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
         // L29-TUTO-1, TUTOA-34: the step shown, now done, is not said skipped (the line was the step before's).
-        if (!moveOn && u.current.id in ids && u.made == skippedLine()) _ui.value = _ui.value?.copy(made = null)
+        // REP-TUTO-1, T12-11: nor is what was left to hear asked for any more.
+        if (!moveOn && u.current.id in ids && u.made != null && (u.made == skippedLine() || u.made == leftToHear)) _ui.value = _ui.value?.copy(made = null)
     }
 
     /**
@@ -1194,6 +1235,9 @@ class TutoController(
         val found = seen - now.progress.done
         // Never on by itself: the step stays with « Bravo », « Écouter ton résultat » and « Étape suivante ».
         if (found.isNotEmpty()) {
+            // REP-TUTO-1, T12-12: only the step shown, the song changed since it was reached, is the user's own work.
+            val own = _ui.value?.current?.id?.takeIf { it in found && arrived.let { a -> a == null || (a !== p && a != p) } }
+            heldBySong = heldBySong + found - setOfNotNull(own)
             tick(found, advance = false, bravo = true)
             // N20: the step shown ticked with nothing changed since it was reached: the project held it already. The step
             // shown NOW, not the one this look began on (CI 43425565244: a look begun on the step before, answered after
@@ -1469,6 +1513,8 @@ class TutoController(
         const val FADE_MS = 700L
         /** L30-TUTO-2, TUTOB-53: how long after « Montre-moi » hands over a « Suivant » is taken as the finger going for « Arrêter ». */
         const val DEMO_END_GRACE_MS = 1200L
+        /** REP-TUTO-1, RET-326: under this, two touches on « Suivant » are one double touch. */
+        const val TWICE_MS = 500L
         private const val FADE_TICK = 50L
         private const val LISTEN_POLL_MS = 100L
         /** Nothing went out this long after « Écouter l'exemple »: it says so rather than pretend. */

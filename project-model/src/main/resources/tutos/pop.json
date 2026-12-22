@@ -342,6 +342,13 @@
           "why": "On crée un manque juste avant le refrain : il paraît deux fois plus grand."
         },
         {
+          "id": "map_refrain",
+          "text": "Écoute le Refrain : tout joue.",
+          "why": "C'est le cœur du morceau.",
+          "check": "listen",
+          "listen": "part:Refrain"
+        },
+        {
           "id": "map_post",
           "text": "Écoute le Post-refrain : juste après le refrain, la mélodie revient seule sur le rythme, sans les accords.",
           "check": "listen",
@@ -354,6 +361,13 @@
           "check": "listen",
           "listen": "part:Pont",
           "why": "Un passage différent avant le dernier refrain : on respire, pour que le dernier refrain explose."
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : les briques s'en vont, la mélodie reste.",
+          "why": "La Fin reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Fin"
         }
       ]
     },

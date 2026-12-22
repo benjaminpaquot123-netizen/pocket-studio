@@ -1,0 +1,56 @@
+Écran 24 (540x1170)
+icône ✓ « Mon projet 1 Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ▶ « cette partie » @ 487,114
+bouton « 122  BPM » @ 73,186
+bouton « ? » @ 495,186
+onglet « Voix Micro » [coupé] @ 67,258
+onglet « Remix Séparer » @ 187,258
+bouton « Basse ronde » ⋮ @ 335,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+texte « Dupliquer » @ 111,372
+texte « Copier » @ 235,372
+texte « Coller mes. 4 » [désactivé] @ 377,372
+texte « Remettre en rythme » [coupé] @ 482,372
+bouton « Basse · mesure 4/8 Toutes les notes en pointillé sont posées » @ 270,453
+texte « mes. » @ 69,510
+bouton « 3 » [coupé] @ 109,522
+bouton « 4 » @ 312,522
+dessin « La♯0 » [coupé] @ 69,559
+dessin « La0 » @ 69,571
+dessin « Sol♯0 » @ 69,587
+dessin « Sol0 » @ 69,603
+dessin « Fa♯0 » @ 69,619
+dessin « Fa0 » @ 69,635
+dessin « Mi0 » @ 69,651
+dessin « Ré♯0 » @ 69,667
+dessin « Ré0 » @ 69,683
+dessin « Do♯0 » @ 69,699
+dessin « Do0 » @ 69,715
+dessin « Grille des notes : 48 notes » [coupé] @ 297,639
+icône (liste) « Chapitres » @ 396,771
+texte « La basse Chapitre 5/17 · Fait · Pro » @ 183,771
+icône ⌃ @ 483,771
+icône (coupe) « Bravo, chapitre fini ! » @ 152,870
+icône « Chapitre suivant » → @ 401,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 122 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

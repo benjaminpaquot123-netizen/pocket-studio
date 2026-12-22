@@ -1,0 +1,17 @@
+Écran 183 (588x1278)
+icône (maison) «  Accueil » @ 108,54
+texte « Mes projets » @ 384,54
+bouton (étincelles) «   Fais-moi un morceau » @ 294,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 294,257
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 294,367
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 271,489
+bouton « ? » @ 547,489
+bouton « Mon projet 3 OUVERT à l'instant · 120 BPM · Boucle de 1 mes. tuto en cours » @ 294,698
+icône ⋮ @ 534,698
+icône (trois points reliés) « Partager mon morceau » @ 236,775
+bouton « Mon projet 2 à l'instant · 120 BPM · Boucle de 1 mes. tuto en cours » @ 294,930
+icône ⋮ @ 534,930
+bouton « Mon projet 1 il y a 1 min · 138 BPM · 128 mes. · 3:43 tuto en cours » @ 294,1108
+icône ⋮ @ 534,1108
+bouton « Mon premier rythme il y a 9 min · 120 BPM · Boucle de 1 mes. » [coupé] @ 294,1227
+icône ⋮ [coupé] @ 534,1249

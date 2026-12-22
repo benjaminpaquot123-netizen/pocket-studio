@@ -1,0 +1,29 @@
+Écran 51 (540x1170)
+dessin @ 270,36
+texte « Basse » @ 224,108
+texte « Fermer » @ 461,108
+bouton ✕ «   Fermer la liste des effets » @ 270,189
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 270,258
+texte « Distorsion & couleur » @ 129,309
+bouton + « Égaliseur » @ 109,369
+bouton + « Saturation » @ 293,369
+bouton + « Bitcrusher » @ 114,444
+bouton + « EQ paramétrique » @ 335,444
+bouton + « Vieux vinyle » @ 123,519
+bouton + « Talkie-walkie » @ 338,519
+bouton + « Distorsion » @ 114,594
+bouton + « Basse audible » @ 321,594
+texte « Filtres & mouvement » @ 129,654
+bouton + « Chorus » @ 98,714
+bouton + « Filtre » @ 243,714
+bouton + « Flanger » @ 390,714
+bouton + « Phaser » @ 96,789
+bouton + « Trémolo » @ 257,789
+bouton + « Wah-wah » @ 110,864
+bouton + « Auto-pan » @ 290,864
+bouton + « Wobble » @ 99,939
+texte « Espace » @ 62,999
+bouton + « Élargisseur » @ 119,1059
+bouton + « Écho » @ 285,1059
+bouton + « Écho ping-pong » @ 143,1134
+bouton + « Réverbe » @ 349,1134

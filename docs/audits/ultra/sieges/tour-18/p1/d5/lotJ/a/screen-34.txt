@@ -1,0 +1,29 @@
+Écran 34 (540x1170)
+icône ✕ @ 486,261
+texte « الضربة 15 » @ 234,261
+bouton « ناعم » @ 365,339
+bouton « متوسط » @ 262,339
+bouton « قوي » [sélectionné] @ 160,339
+texte « قوة الضربة » @ 63,339
+texte « +0 ms » @ 489,399
+texte « إزاحة الضربة 15 » @ 237,399
+curseur [état « +0 ms », à 50 %, poignée @ 270,459] @ 270,459
+bouton « ×6 » @ 429,537
+bouton « ×4 » @ 346,537
+bouton « ×3 » @ 262,537
+bouton « ×2 » @ 179,537
+bouton « ×1 » [sélectionné] @ 98,537
+texte « رول » @ 34,537
+bouton « ×8 » @ 56,609
+texte « ثلاثية » @ 41,669
+bouton « 6 على النبضة » [désactivé] @ 261,729
+bouton « 3 على خانتين » @ 97,729
+bouton « ↘ هابط » [désactivé] @ 286,807
+bouton « ثابت » [désactivé, sélectionné] @ 181,807
+bouton « ↗ صاعد » [désactivé] @ 75,807
+texte « النبضة كلها ×2 (رشقة 1/32) » @ 152,885
+bouton « 50% » @ 404,963
+bouton « 75% » @ 301,963
+bouton « 100% » [sélectionné] @ 193,963
+texte « احتمال العزف » @ 72,963
+bouton « 25% » @ 66,1035

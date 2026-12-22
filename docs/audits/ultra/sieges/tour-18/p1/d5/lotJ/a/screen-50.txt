@@ -1,0 +1,70 @@
+Écran 50 (540x1170)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 122  BPM » @ 467,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « الغناء الميكروفون » @ 344,207
+onglet « ريمكس تقسيم » @ 216,207
+bouton « سينث » @ 106,207
+bouton «  المسار » + [coupé] @ 36,207
+image → @ 10,208
+texte « الجزء: A » @ 486,270
+bouton « تتبّع » [coupé] @ 82,296
+texte « → » @ 68,337
+texte « 1 » @ 47,337
+bouton [état « فارغ »] @ 472,396
+bouton [état « فارغ »] @ 414,396
+bouton [état « فارغ »] @ 356,396
+bouton « 2 » [état « ضربة، القوة 100 % »] @ 298,396
+bouton [état « فارغ »] @ 240,396
+bouton [état « فارغ »] @ 182,396
+bouton [état « فارغ »] @ 124,396
+bouton « 1 » [état « فارغ »] @ 67,396
+bouton [état « فارغ »] @ 472,467
+bouton [état « فارغ »] @ 414,467
+bouton [état « فارغ »] @ 356,467
+bouton « 4 » [état « ضربة، القوة 100 % »] @ 298,467
+bouton [état « فارغ »] @ 240,467
+bouton [état « فارغ »] @ 182,467
+bouton [état « فارغ »] @ 124,467
+bouton « 3 » [état « فارغ »] @ 67,467
+bouton « قوة الضربة » [coupé] @ 485,548
+bouton « الطبقة » @ 416,548
+bouton « موضع » @ 312,548
+bouton « رولات » @ 210,548
+bouton « الضربات » [sélectionné] @ 99,548
+texte « 1/4 » @ 260,632
+texte « 1/2 » @ 185,632
+texte « الكل » @ 110,632
+texte « ملء » @ 56,632
+texte « مسح · المازورة 2 » @ 409,704
+texte « مسح » @ 289,704
+texte « ⇢ » @ 214,704
+texte « ⇠ » @ 139,704
+texte « الإزاحة » @ 75,704
+texte « اضغط خانة لإضافة ضربة، ومرّر إصبعك لرسم عدة ضربات. ضغطة مطوّلة على ضربة: القوة والرولات (×2 إلى ×8). » @ 270,782
+bouton « 4 » [coupé] @ 460,839
+bouton « 3 » [coupé] @ 379,839
+bouton « 2 » [coupé, sélectionné] @ 298,839
+bouton « مازورة واحدة » [coupé] @ 174,839
+texte « استئناف الدرس » @ 405,878
+texte « إعادة الدرس من البداية » @ 135,878
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ▶ « الأغنية » @ 231,952
+texte « 122 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

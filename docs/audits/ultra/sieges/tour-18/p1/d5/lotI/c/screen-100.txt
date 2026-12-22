@@ -1,0 +1,18 @@
+Écran 100 (1200x540)
+dessin @ 600,36
+texte « details » [coupé] @ 751,86
+bouton « ? » [coupé] @ 815,86
+bouton ▶ «  Luisteren » [coupé] @ 949,76
+interrupteur « Ook het nummer hernoemen » [non coché] @ 600,154
+bouton « Streaming » [coupé] @ 353,227
+bouton « Club » [coupé] @ 487,227
+bouton « Auto (stijl) » [coupé, sélectionné] @ 623,227
+bouton « Uit » [coupé] @ 750,227
+texte « Doelvolume » [coupé] @ 208,237
+bouton « ? » [coupé] @ 819,234
+bouton « M4A · om te delen » @ 267,300
+bouton « WAV · max. kwaliteit » @ 525,300
+bouton « FLAC (verliesvrij, licht) » [sélectionné] @ 807,300
+bouton (trois points reliés) «   Delen » @ 600,396
+bouton (dossier) « Mijn bestanden » › @ 578,498
+bouton « ? » @ 1028,498

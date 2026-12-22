@@ -1,0 +1,31 @@
+Écran 203 (1920x1200)
+dessin @ 960,600
+dessin @ 960,97
+icône ✕ @ 1374,169
+texte « Klaar om te delen? » @ 675,169
+bouton « ↓ Verder omlaag » @ 1203,168
+champ « Naam » contenu « Mijn nummer » @ 960,278
+icône ✕ @ 1374,286
+bouton ▶ «  Luisteren » @ 1292,387
+texte « 0:17 » @ 551,387
+texte « een deel als loop » @ 719,389
+texte « Lengte van de loop » @ 637,461
+bouton « 4 » @ 546,518
+bouton « 8 » [sélectionné] @ 630,518
+bouton « 16 » @ 718,518
+bouton « 32 » @ 812,518
+interrupteur « Het nummer houdt zijn naam ‘Mijn project 2’. » [non coché] @ 960,608
+bouton « Streaming » @ 772,698
+bouton « Club » @ 932,698
+bouton « Auto (stijl) » @ 1091,698
+bouton « Uit » [sélectionné] @ 1239,698
+texte « Doelvolume » @ 589,698
+bouton « ? » @ 1314,698
+image (i dans un rond) @ 525,769
+texte « Nog geen nummer: je deel gaat mee als loop (8 maten). » @ 982,772
+bouton « Nummer aanpassen » @ 728,841
+bouton « M4A · om te delen » @ 659,949
+bouton « WAV · max. kwaliteit » [sélectionné] @ 984,949
+bouton (trois points reliés) «   Delen » @ 960,1045
+bouton (dossier) « Mijn bestanden Terugvinden en delen: M4A, WAV, video, .zip » › @ 937,1152
+bouton « ? » @ 1387,1152

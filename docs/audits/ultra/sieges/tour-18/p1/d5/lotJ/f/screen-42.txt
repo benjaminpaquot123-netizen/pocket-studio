@@ -1,0 +1,53 @@
+Écran 42 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+bouton « ? » @ 495,144
+icône « Partie : A » ▾ @ 121,240
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 197,290
+texte « Charley · Encore 12 cases en pointillé ici » @ 274,354
+bouton « 1 » [état « vide, en pointillé : à toucher »] @ 67,428
+bouton [état « vide, en pointillé : à toucher »] @ 124,428
+bouton [état « vide »] @ 182,428
+bouton [état « vide, en pointillé : à toucher »] @ 240,428
+bouton « 2 » [état « vide, en pointillé : à toucher »] @ 298,428
+bouton [état « vide, en pointillé : à toucher »] @ 356,428
+bouton [état « vide »] @ 414,428
+bouton [état « vide, en pointillé : à toucher »] @ 472,428
+bouton « 3 » [état « vide, en pointillé : à toucher »] @ 67,499
+bouton [état « vide, en pointillé : à toucher »] @ 124,499
+bouton [état « vide »] @ 182,499
+bouton [état « vide, en pointillé : à toucher »] @ 240,499
+bouton « 4 » [état « vide, en pointillé : à toucher »] @ 298,499
+bouton [état « vide, en pointillé : à toucher »] @ 356,499
+bouton [état « vide »] @ 414,499
+bouton [état « vide, en pointillé : à toucher »] @ 472,499
+texte « Remplir » @ 110,580
+texte « tout » @ 232,580
+texte « 1/2 » @ 326,580
+texte « 1/4 » @ 411,580
+texte « Décalage » @ 136,652
+texte « ⇠ » [désactivé] @ 260,652
+texte « ⇢ » [désactivé] @ 335,652
+image (œil) @ 51,813
+texte « Arrêter » @ 361,813
+texte « Regarde, je le fais… » @ 177,813
+icône ⌃ @ 483,813
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+image (doigt qui touche) @ 279,489
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

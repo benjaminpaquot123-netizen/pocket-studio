@@ -1,0 +1,12 @@
+Écran 26 (588x1278)
+dessin @ 294,639
+dessin @ 294,697
+texte « Acid 303 » @ 242,769
+texte « Chiudi » @ 512,769
+texte « Volume » @ 250,838
+texte « Normale » @ 520,838
+curseur [état « Normale », à 80 %, poignée @ 452,907] @ 294,907
+bouton ■ « Ferma » [sélectionné] @ 101,999
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 226,998
+icône (barres de son) «   Cambia il suono » @ 294,1090
+icône (poubelle) «   Elimina la traccia (si può annullare) » @ 294,1206

@@ -1,0 +1,39 @@
+Écran 43 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (잽)용 » @ 81,76
+image ✓ @ 31,123
+texte « 준비됐어요: “808 modernes” 팩이 휴대폰에 있어요. » @ 286,123
+onglet ◎ « 킥 » @ 62,184
+onglet ○ « 스네어 » @ 180,184
+onglet (main) « 클랩 » @ 307,184
+onglet (points en rond) « 클로즈드 하이햇 » @ 470,184
+titre « 사운드 » @ 93,271
+icône ← @ 78,337
+texte « 킷의 다른 사운드 » @ 330,337
+bouton (disque) « 킥 » @ 294,433
+icône ☆ @ 386,433
+bouton « 넣기 » @ 478,433
+bouton (disque) « 킥 2 » @ 294,541
+icône ☆ @ 386,541
+bouton « 넣기 » @ 478,541
+bouton (disque) « 스네어 » @ 294,649
+icône ☆ @ 386,649
+bouton « 넣기 » @ 478,649
+bouton (disque) « 스네어 2 » @ 294,757
+icône ☆ @ 386,757
+bouton « 넣기 » @ 478,757
+bouton (disque) « 클랩 » @ 294,865
+icône ☆ @ 386,865
+bouton « 넣기 » @ 478,865
+bouton (disque) « 하이햇 » @ 294,973
+icône ☆ @ 386,973
+bouton « 넣기 » @ 478,973
+bouton (disque) « 오픈 하이햇 » @ 294,1081
+icône ☆ @ 386,1081
+bouton « 넣기 » @ 478,1081
+bouton (disque) « 심벌 » @ 294,1189
+icône ☆ @ 386,1189
+bouton « 넣기 » @ 478,1189
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 16 (잽)에 넣어요. » @ 254,1263

@@ -1,0 +1,39 @@
+Écran 91 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (Clap (pad 16))용 » @ 134,76
+bouton « Percu 1 Acid house » (disque) [coupé] @ 294,92
+bouton (disque) « Percu 2 Acid house » @ 294,154
+icône ☆ @ 386,154
+bouton « 넣기 » @ 478,154
+bouton (disque) « Percu 3 Acid house » @ 294,262
+icône ☆ @ 386,262
+bouton « 넣기 » @ 478,262
+bouton (disque) « Percu 4 Acid house » @ 294,370
+icône ☆ @ 386,370
+bouton « 넣기 » @ 478,370
+bouton (disque) « Percu 5 Acid house » @ 294,478
+icône ☆ @ 386,478
+bouton « 넣기 » @ 478,478
+bouton (disque) « Percu 7 Acid house » @ 294,586
+icône ☆ @ 386,586
+bouton « 넣기 » @ 478,586
+bouton (disque) « Percu 8 Acid house » @ 294,694
+icône ☆ @ 386,694
+bouton « 넣기 » @ 478,694
+bouton (disque) « Percu 9 Acid house » @ 294,802
+icône ☆ @ 386,802
+bouton « 넣기 » @ 478,802
+bouton (disque) « Percu 10 Acid house » @ 294,910
+icône ☆ @ 386,910
+bouton « 넣기 » @ 478,910
+bouton (disque) « Percu 6 Acid house » @ 294,1018
+icône ☆ @ 386,1018
+bouton « 넣기 » @ 478,1018
+bouton (disque) « Percu 11 Acid house » @ 294,1126
+icône ☆ @ 386,1126
+bouton « 넣기 » @ 478,1126
+bouton (disque) « Percu 12 Acid house » @ 294,1232
+icône ☆ @ 386,1234
+bouton « 넣기 » @ 478,1234

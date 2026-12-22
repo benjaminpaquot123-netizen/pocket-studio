@@ -1,0 +1,31 @@
+Écran 105 (1035x1243)
+dessin @ 518,36
+texte « Gotowe do udostępnienia? » @ 280,108
+icône ✕ @ 932,108
+bouton « ↓ Niżej » @ 839,108
+champ « Nazwa » contenu « Mój pierwszy bit » @ 518,211
+icône ✕ @ 932,218
+texte « 2:40 » @ 104,298
+texte « 10 fragmentów · 8 różnych części » @ 322,303
+texte « Głośność: −14,2, jak muzyka w streamingu (−14 LUFS, poziom Spotify i YouTube) » @ 420,345
+bouton ▶ «  Słuchaj » @ 876,347
+texte « szczegóły » @ 671,394
+bouton « ? » @ 751,393
+interrupteur « Zmień też nazwę utworu » [non coché] @ 518,469
+bouton « Streaming » @ 350,559
+bouton « Klub » @ 484,559
+bouton « Auto (styl) » @ 621,559
+bouton « Wył. » [sélectionné] @ 757,559
+bouton « ? » @ 835,559
+texte « Głośność docelowa » @ 166,559
+texte (rond coché) « Wszystko gra: żadne solo nie jest włączone, żadna ścieżka wyciszona. » @ 518,629
+bouton (clap de cinéma) «   Wideo do social mediów · 30 s » @ 518,699
+bouton (notes sur une pile) « Inne pliki Ścieżka po ścieżce, MIDI, FLAC… w Miksie » › @ 496,795
+bouton « ? » @ 946,795
+bouton (boîte, flèche vers le bas) « Udostępnij utwór (.zip) Na inne urządzenie albo jako kopia zapasowa » › @ 496,897
+bouton « ? » @ 946,897
+bouton « M4A · do udostępniania » [sélectionné] @ 214,1003
+bouton « WAV · maks. jakość » @ 498,1003
+bouton (trois points reliés) «   Udostępnij » @ 518,1099
+bouton (dossier) « Moje pliki Znajdź i udostępnij: M4A, WAV, wideo, .zip » › @ 496,1201
+bouton « ? » @ 946,1201

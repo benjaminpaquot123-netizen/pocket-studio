@@ -1,0 +1,4 @@
+Écran 183 (1920x1200)
+texte « Noot kopiëren » @ 726,876
+texte « Dupliceren » @ 726,948
+texte « Noot verwijderen » @ 726,1020

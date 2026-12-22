@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « Tutorial Pop (Makkelijk) loopt in het nummer „Mijn project 1”. ».

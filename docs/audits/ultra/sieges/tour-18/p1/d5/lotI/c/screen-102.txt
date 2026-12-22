@@ -1,0 +1,17 @@
+Écran 102 (1200x540)
+dessin @ 600,36
+texte « Volume: −14,0, zoals streamingmuziek (−14 LUFS, het niveau van Spotify en YouTube) » [coupé] @ 493,78
+texte « details » @ 751,106
+bouton « ? » @ 815,105
+bouton ▶ «  Luisteren » [coupé] @ 949,83
+interrupteur « Ook het nummer hernoemen » [non coché] @ 600,181
+bouton « Streaming » [sélectionné] @ 353,271
+bouton « Club » @ 487,271
+bouton « Auto (stijl) » @ 623,271
+bouton « Uit » @ 750,271
+bouton « ? » @ 819,271
+texte « Doelvolume » @ 208,271
+texte (rond coché) « Alles klaar: geen vergeten solo, geen gedempt spoor. » @ 600,341
+bouton (clap de cinéma) «   Video voor sociale media · 30 s » @ 600,411
+bouton (notes sur une pile) « Meer bestanden Spoor per spoor, MIDI, FLAC… in Mix » › [coupé] @ 578,502
+bouton « ? » @ 1028,507

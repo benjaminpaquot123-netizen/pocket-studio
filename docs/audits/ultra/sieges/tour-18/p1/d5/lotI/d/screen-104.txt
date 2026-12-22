@@ -1,0 +1,5 @@
+Écran 104 (588x1278)
+texte « Tieni questo suono » @ 199,524
+champ « Nome del suono » contenu «  » @ 294,621
+texte « Annulla » @ 393,742
+texte « Tieni » [désactivé] @ 507,742

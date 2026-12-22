@@ -1,0 +1,38 @@
+Écran 32 (588x1278)
+texte « Cosa suona » @ 152,60
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « Tutto ciò che agisce sul suono: effetti, mandate, curve che si muovono. “Modifica” ti porta dove si regola. » @ 294,148
+texte « Chi suona dove » @ 129,219
+texte « 1. A · Intro : Batteria, Acid 303, Riser » @ 229,264
+texte « 2. E · Groove 2 : Batteria, Acid 303, Riser » @ 254,309
+texte « 3. E · Groove 2 : Batteria, Acid 303, Riser » @ 253,354
+texte « 4. F · Groove 3 : Batteria, Acid 303, Riser » @ 253,399
+texte « 5. F · Groove 3 : Batteria, Acid 303, Riser » @ 252,444
+texte « 6. B · Groove : Batteria, Acid 303, Riser » @ 244,489
+texte « 7. G · Build-up : Batteria, Acid 303, Riser » @ 249,534
+texte « 8. H · Build-up 2 : Batteria, Acid 303, Riser » @ 261,579
+texte « 9. C · Drop : Batteria, Acid 303, Riser » @ 233,624
+texte « 10. C · Drop : Batteria, Acid 303, Riser » @ 237,669
+texte « 11. C · Drop : Batteria, Acid 303, Riser » @ 236,714
+texte « 12. I · Drop 2 : Batteria, Acid 303, Riser » @ 243,759
+texte « 13. I · Drop 2 : Batteria, Acid 303, Riser » @ 242,804
+texte « 14. J · Drop 3 : Batteria, Acid 303, Riser » @ 246,849
+texte « 15. J · Drop 3 : Batteria, Acid 303, Riser » @ 245,894
+texte « 16. J · Drop 3 : Batteria, Acid 303, Riser » @ 245,939
+texte « 17. I · Drop 2 : Batteria, Acid 303, Riser » @ 241,984
+texte « 18. I · Drop 2 : Batteria, Acid 303, Riser » @ 242,1029
+texte « 19. D · Break : Batteria, Acid 303, Riser » @ 242,1074
+texte « 20. G · Build-up : Batteria, Acid 303, Riser » @ 257,1119
+texte « Chiudi » @ 485,1206

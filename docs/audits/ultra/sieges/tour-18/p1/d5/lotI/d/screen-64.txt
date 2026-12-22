@@ -1,0 +1,38 @@
+Écran 64 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 251,108
+texte « Chiudi » @ 512,108
+bouton « Dub profondo » [coupé] @ 119,165
+bouton « Basso grasso » [coupé] @ 317,165
+bouton « Wob dubstep » @ 116,226
+bouton « Croccante » @ 295,226
+bouton « Aereo a reazione » @ 134,298
+bouton « Pompa » @ 314,298
+bouton « Nessun effetto » @ 124,370
+texte « Tocca un'atmosfera per provarla: puoi sempre tornare indietro con Annulla. » @ 294,445
+texte « Tieni il dito su un'atmosfera per ascoltarla; lascia e il suono torna. » @ 294,511
+bouton « ? » @ 195,571
+texte « Pad XY, su-giù: » @ 94,571
+bouton « Spazio » [sélectionné] @ 84,641
+bouton « Sporco » @ 214,641
+bouton « Movimento » @ 367,641
+texte « ↑ Lontano » @ 294,701
+texte « ← Scuro » @ 136,986
+texte « ↓ Secco » @ 293,986
+texte « Brillante → » @ 451,986
+texte « Fai scorrere il dito per strapazzare il suono dal vivo. Doppio tocco: torna al suono di partenza. » @ 294,1037
+curseur [état « Neutro », à 50 %, poignée @ 92,1115] @ 92,1115
+texte « Colore » @ 92,1172
+texte « Neutro » @ 91,1200
+curseur [état « 0 », à 0 %, poignée @ 209,1115] @ 227,1115
+texte « Sporco » @ 227,1172
+texte « 0 » @ 227,1200
+curseur [état « 0 », à 0 %, poignée @ 344,1115] @ 362,1115
+texte « Movimento » @ 361,1172
+texte « 0 » @ 362,1200
+curseur [état « 0 », à 0 %, poignée @ 479,1115] @ 497,1115
+texte « Spazio » @ 497,1172
+texte « 0 » @ 497,1200
+texte « Reverb ed eco comuni » @ 138,1241
+texte « Mandata reverb » [coupé] @ 276,1274
+texte « 0% » [coupé] @ 546,1276

@@ -1,0 +1,53 @@
+Écran 41 (540x1170)
+icône (dossier ouvert) ✓ « إيقاعي الأول » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ■ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 467,126
+icône (flèches en boucle) « A تكرار المازورة 1/1 » [désactivé] @ 313,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « Acid 303 حلقة أسيد » @ 336,207
+onglet « الغناء الميكروفون » @ 189,207
+onglet « ريمكس تقسيم » [coupé] @ 68,207
+image → @ 10,208
+texte « الجزء: A » @ 486,270
+texte « 1/4 » @ 260,326
+texte « 1/2 » @ 185,326
+texte « الكل » @ 110,326
+texte « ملء » @ 56,326
+texte « مسح » @ 289,398
+texte « ⇢ » @ 214,398
+texte « ⇠ » @ 139,398
+texte « الإزاحة » @ 75,398
+texte « اضغط خانة لإضافة ضربة، ومرّر إصبعك لرسم عدة ضربات. ضغطة مطوّلة على ضربة: القوة والرولات (×2 إلى ×8). » @ 270,476
+bouton « 4 » @ 460,554
+bouton « 3 » @ 379,554
+bouton « 2 » @ 298,554
+bouton « مازورة واحدة » [sélectionné] @ 174,554
+texte « الطول » @ 64,554
+texte « + » [désactivé] @ 408,638
+texte « − » @ 238,638
+texte « 16 خطوة » @ 323,638
+texte « هذا الباد يتكرر على » @ 114,638
+titre « صوت الباد » @ 416,755
+bouton « ? » @ 356,755
+texte « طبل كبير (مُركَّب) » @ 270,807
+bouton «  تغيير الصوت » (notes sur une pile) [coupé] @ 270,839
+bouton (boussole) « المرشد  · أضف لحنًا 23 % » ⌃ [état « مطويّ »] @ 270,878
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » [désactivé] @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ■ « الأغنية » @ 231,952
+texte « 120 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

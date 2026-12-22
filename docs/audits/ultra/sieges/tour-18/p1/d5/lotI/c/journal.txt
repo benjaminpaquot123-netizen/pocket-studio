@@ -1,0 +1,589 @@
+#0 SIEGE lang=nl device=phoneLand font=100 mode=pro theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.9 simule_s=2.4 jvm_s=21.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 41fec50093 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « Pro » 4.25:1 (needs 4.5:1, 13 sp)
+#1 > touche 910 229
+#1 DOIGT launch_new « Nieuw nummer »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 924606a29c | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 296 252
+#2 DOIGT one_touch_house « House »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 38746efdd3 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 865 399
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE tab_Structure | MODE pro | EMPREINTE eb190351c8 | project=p-09195d76 no tuto
+#4 SON Son : le morceau joue (partie « F »).
+#4 LAYOUT CUT « Structuur » drawn past its parent's edge (down, 19 dp shown of 24)
+#4 LAYOUT CUT « Klanken » drawn past its parent's edge (down, 19 dp shown of 24)
+#4 LAYOUT CUT « Mix » drawn past its parent's edge (down, 19 dp shown of 24)
+#4 LAYOUT CUT « Live » drawn past its parent's edge (down, 19 dp shown of 24)
+#4 LAYOUT CONTRAST « Structuur » 2.17:1 (needs 4.5:1, 16 sp)
+#4 LAYOUT CONTRAST « Klanken » 1.82:1 (needs 4.5:1, 16 sp)
+#4 LAYOUT CONTRAST « Mix » 2.26:1 (needs 4.5:1, 16 sp)
+#4 LAYOUT CONTRAST « Live » 1.48:1 (needs 4.5:1, 16 sp)
+#4 LAYOUT CONTRAST « Meer » 2.26:1 (needs 4.5:1, 16 sp)
+#4 LAYOUT TARGET « Geluid van Drums Geluid van Drums uit aan » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Spoor Drums solo uit » 40 x 22 dp (touch 48 x 48)
+#4 > touche 60 312
+#4 DOIGT tab_Mix « Mix »
+#5 ROUTE tab_Mix | MODE pro | EMPREINTE 816ef02338 | project=p-09195d76 no tuto
+#5 SON Son : le morceau joue (partie « F »).
+#5 LAYOUT CUT « Structuur » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#5 LAYOUT CUT « Klanken » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#5 LAYOUT CUT « Mix » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#5 LAYOUT CUT « Live » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#5 LAYOUT CONTRAST « Structuur » 1.85:1 (needs 4.5:1, 16 sp)
+#5 LAYOUT CONTRAST « Mix » 3.22:1 (needs 4.5:1, 16 sp)
+#5 LAYOUT CONTRAST « Live » 1.88:1 (needs 4.5:1, 16 sp)
+#5 > glisse 900 390 900 180
+#5 DOIGT automation_add «  Een instelling automatiseren »
+#6 ROUTE tab_Mix | MODE pro | EMPREINTE a140dd54fd | project=p-09195d76 no tuto
+#6 SON Son : le morceau joue (partie « F »).
+#6 LAYOUT OVERLAP « Laat een instelling vanzelf bewegen: kies hem en teken dan de curve (met je vinger, of een lijn in twee tikken). » over the touchable « Het deel herhalen in plaats van het numm » (68 x 4 dp)
+#6 LAYOUT OVERLAP « Laat een instelling vanzelf bewegen: kies hem en teken dan de curve (met je vinger, of een lijn in twee tikken). » over the touchable « Het scherm labelen » (14 x 4 dp)
+#6 LAYOUT CONTRAST « Mix » 3.20:1 (needs 4.5:1, 16 sp)
+#6 LAYOUT CONTRAST « Laat een instelling vanzelf bewegen: kies hem en teken dan de curve (met je vinger, of een lijn in twee tikken). » 3.46:1 (needs 4.5:1, 13 sp)
+#6 > glisse 570 257 150 257
+#6 DOIGT strip_more_5 « Stabs »
+#7 ROUTE tab_Mix | MODE pro | EMPREINTE c07babf7a2 | project=p-09195d76 no tuto
+#7 SON Son : le morceau joue (partie « F »).
+#7 > glisse 570 257 150 257
+#7 DOIGT rien
+#8 ROUTE tab_Mix | MODE pro | EMPREINTE 9124bc2746 | project=p-09195d76 no tuto
+#8 SON Son : le morceau joue (partie « G »).
+#8 LAYOUT CONTRAST « Verdubbeling » 4.04:1 (needs 4.5:1, 13 sp)
+#8 > glisse 345 265 345 160
+#8 DOIGT strip_more_9 « Zang »
+#9 ROUTE tab_Mix | MODE pro | EMPREINTE b34968dea3 | project=p-09195d76 no tuto
+#9 SON Son : le morceau joue (partie « G »).
+#9 LAYOUT CONTRAST « Verdubbeling » 3.99:1 (needs 4.5:1, 13 sp)
+#9 > glisse 285 390 285 160
+#9 DOIGT rien
+#10 ROUTE tab_Mix | MODE pro | EMPREINTE c0fb029c7b | project=p-09195d76 no tuto
+#10 SON Son : le morceau joue (partie « G »).
+#10 > glisse 285 390 285 160
+#10 DOIGT rien
+#11 ROUTE tab_Mix | MODE pro | EMPREINTE 1bb521a670 | project=p-09195d76 no tuto
+#11 SON Son : le morceau joue (partie « G »).
+#11 > glisse 285 390 285 160
+#11 DOIGT automation_entry_overview « Wat speelt »
+#12 ROUTE tab_Mix | MODE pro | EMPREINTE 194615e6fa | project=p-09195d76 no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 LAYOUT OVERLAP « Curven en effecten » over the touchable « Afspelen vanaf een deel » (65 x 4 dp)
+#12 > glisse 900 390 900 160
+#12 DOIGT rien
+#13 ROUTE tab_Mix | MODE pro | EMPREINTE 2f448300f4 | project=p-09195d76 no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 LAYOUT OVERLAP « Wissen » over the touchable « Het deel herhalen in plaats van het numm » (31 x 4 dp)
+#13 LAYOUT CONTRAST « Riser » 1.29:1 (needs 4.5:1, 13 sp)
+#13 > glisse 1150 180 1150 400
+#13 DOIGT dans:auto_lane_0
+#14 ROUTE tab_Mix | MODE pro | EMPREINTE ee7aed6a8b | project=p-09195d76 no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > glisse 1150 180 1150 400
+#14 DOIGT rien
+#15 ROUTE tab_Mix | MODE pro | EMPREINTE 026640f615 | project=p-09195d76 no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > touche 760 222
+#15 DOIGT fold_Courbes « CURVEN »
+#16 ROUTE tab_Mix | MODE pro | EMPREINTE d423680f1c | project=p-09195d76 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > touche 800 328
+#16 DOIGT fold_Sortie générale « HOOFDUITGANG »
+#17 ROUTE tab_Mix | MODE pro | EMPREINTE 366989df1b | project=p-09195d76 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 LAYOUT CONTRAST « Volume −13,7 LUFS · doel: Auto (House) · −8 LUFS » 4.05:1 (needs 4.5:1, 14 sp)
+#17 > glisse 1160 390 1160 200
+#17 DOIGT rien
+#18 ROUTE tab_Mix | MODE pro | EMPREINTE d97bb93666 | project=p-09195d76 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT CUT « Volume −12,8 LUFS · doel: Auto (House) · −8 LUFS » drawn past its parent's edge (down, 8 dp shown of 33)
+#18 LAYOUT CONTRAST « Volume −12,8 LUFS · doel: Auto (House) · −8 LUFS » 4.05:1 (needs 4.5:1, 14 sp)
+#18 > touche 800 165
+#18 DOIGT fold_Sortie générale « HOOFDUITGANG »
+#19 ROUTE tab_Mix | MODE pro | EMPREINTE e0cd8f9c99 | project=p-09195d76 no tuto
+#19 SON Son : le morceau joue (partie « H »).
+#19 > glisse 1046 360 1015 360
+#19 DOIGT master_gain « Hoofdvolume »
+#20 ROUTE tab_Mix | MODE pro | EMPREINTE 68d0edbba2 | project=p-09195d76 no tuto
+#20 SON Son : le morceau joue (partie « H »).
+#20 > glisse 1170 390 1170 180
+#20 DOIGT rien
+#21 ROUTE tab_Mix | MODE pro | EMPREINTE 96c7b29948 | project=p-09195d76 no tuto
+#21 SON Son : le morceau joue (partie « H »).
+#21 > touche 744 285
+#21 DOIGT loudness_details « Details »
+#22 ROUTE tab_Mix | MODE pro | EMPREINTE 248e540426 | project=p-09195d76 no tuto
+#22 SON Son : le morceau joue (partie « H »).
+#22 > glisse 1170 390 1170 180
+#22 DOIGT rien
+#23 ROUTE tab_Mix | MODE pro | EMPREINTE f8dab34500 | project=p-09195d76 no tuto
+#23 SON Son : le morceau joue (partie « H »).
+#23 > glisse 1170 390 1170 180
+#23 DOIGT rien
+#24 ROUTE tab_Mix | MODE pro | EMPREINTE 628e99321b | project=p-09195d76 no tuto
+#24 SON Son : le morceau joue (partie « H »).
+#24 > glisse 1170 390 1170 170
+#24 DOIGT rien
+#25 ROUTE tab_Mix | MODE pro | EMPREINTE bb8c0a5ba5 | project=p-09195d76 no tuto
+#25 SON Son : le morceau joue (partie « H »).
+#25 LAYOUT OVERLAP « Vrij » over the touchable « Het deel herhalen in plaats van het numm » (24 x 4 dp)
+#25 > glisse 1170 390 1170 170
+#25 DOIGT rien
+#26 ROUTE tab_Mix | MODE pro | EMPREINTE 50e142cbe9 | project=p-09195d76 no tuto
+#26 SON Son : le morceau joue (partie « H »).
+#26 LAYOUT OVERLAP « Het volume van nummers in deze stijl (−8 LUFS), gemeten op het luidste stuk. De uitgang gaat zacht omhoog of omlaag om daar te komen; de export komt zo dichtbij als het kan zonder het geluid te pletten. » over the touchable « Het deel herhalen in plaats van het numm » (68 x 4 dp)
+#26 LAYOUT OVERLAP « Het volume van nummers in deze stijl (−8 LUFS), gemeten op het luidste stuk. De uitgang gaat zacht omhoog of omlaag om daar te komen; de export komt zo dichtbij als het kan zonder het geluid te pletten. » over the touchable « Het scherm labelen » (24 x 4 dp)
+#26 > touche 925 341
+#26 DOIGT master_pro « Geavanceerd: pro-master »
+#27 ROUTE tab_Mix | MODE pro | EMPREINTE 7ad218b405 | project=p-09195d76 no tuto
+#27 SON Son : le morceau joue (partie « D »).
+#27 > glisse 1170 390 1170 170
+#27 DOIGT rien
+#28 ROUTE tab_Mix | MODE pro | EMPREINTE 7c5d468429 | project=p-09195d76 no tuto
+#28 SON Son : le morceau joue (partie « D »).
+#28 LAYOUT OVERLAP « Plafond −1,0 dB · attack en release · bas in mono onder 120 Hz · A/B-luisteren · referentie » over the touchable « Het deel herhalen in plaats van het numm » (58 x 4 dp)
+#28 > touche 1090 231
+#28 DOIGT help_Piekplafond « Wat is ‘Piekplafond’? »
+#28 AIDE help_Piekplafond
+#29 ROUTE dialogue:« Piekplafond » | MODE pro | EMPREINTE 96c9f72c49 | project=p-09195d76 no tuto
+#29 SON Son : le morceau joue (partie « D »).
+#29 > touche 916 354
+#29 DOIGT #3534 « Begrepen »
+#30 ROUTE tab_Mix | MODE pro | EMPREINTE 29d3bea119 | project=p-09195d76 no tuto
+#30 SON Son : le morceau joue (partie « D »).
+#30 > glisse 1170 390 1170 170
+#30 DOIGT rien
+#31 ROUTE tab_Mix | MODE pro | EMPREINTE 2fdc3f50b6 | project=p-09195d76 no tuto
+#31 SON Son : le morceau joue (partie « D »).
+#31 > glisse 1170 390 1170 170
+#31 DOIGT rien
+#32 ROUTE tab_Mix | MODE pro | EMPREINTE 0b780370df | project=p-09195d76 no tuto
+#32 SON Son : le morceau joue (partie « D »).
+#32 > touche 847 267
+#32 DOIGT pro_mono_80 « 80 Hz »
+#33 ROUTE tab_Mix | MODE pro | EMPREINTE 84e8b5b58e | project=p-09195d76 no tuto
+#33 SON Son : le morceau joue (partie « D »).
+#33 > glisse 1170 390 1170 170
+#33 DOIGT rien
+#34 ROUTE tab_Mix | MODE pro | EMPREINTE 844f01c577 | project=p-09195d76 no tuto
+#34 SON Son : le morceau joue (partie « F »).
+#34 > glisse 1146 248 1000 248
+#34 DOIGT pro_attack « Attack »
+#35 ROUTE tab_Mix | MODE pro | EMPREINTE 45a5a52245 | project=p-09195d76 no tuto
+#35 SON Son : le morceau joue (partie « F »).
+#35 > glisse 789 365 880 365
+#35 DOIGT pro_release « Release »
+#36 ROUTE tab_Mix | MODE pro | EMPREINTE c8ad41b4ae | project=p-09195d76 no tuto
+#36 SON Son : le morceau joue (partie « F »).
+#36 > glisse 1170 390 1170 170
+#36 DOIGT rien
+#37 ROUTE tab_Mix | MODE pro | EMPREINTE 567db682e7 | project=p-09195d76 no tuto
+#37 SON Son : le morceau joue (partie « F »).
+#37 > touche 925 244
+#37 DOIGT pro_chain « Pro-keten plaatsen (instellingen in “Eff »
+#38 ROUTE tab_Mix | MODE pro | EMPREINTE 032aa9af76 | project=p-09195d76 no tuto
+#38 SON Son : le morceau joue (partie « G »).
+#38 > touche 805 316
+#38 DOIGT help_A/B luisteren « Wat is ‘A/B luisteren’? »
+#38 AIDE help_A
+#39 ROUTE dialogue:« A/B luisteren » | MODE pro | EMPREINTE 2a6442624d | project=p-09195d76 no tuto
+#39 SON Son : le morceau joue (partie « G »).
+#39 > touche 916 369
+#39 DOIGT #3639 « Begrepen »
+#40 ROUTE tab_Mix | MODE pro | EMPREINTE f0be233437 | project=p-09195d76 no tuto
+#40 SON Son : le morceau joue (partie « G »).
+#40 > glisse 1170 170 1170 395
+#40 DOIGT pro_release « Release »
+#41 ROUTE tab_Mix | MODE pro | EMPREINTE ad96ed6d4a | project=p-09195d76 no tuto
+#41 SON Son : le morceau joue (partie « G »).
+#41 > glisse 1170 170 1170 395
+#41 DOIGT rien
+#42 ROUTE tab_Mix | MODE pro | EMPREINTE 798ee91606 | project=p-09195d76 no tuto
+#42 SON Son : le morceau joue (partie « C »).
+#42 > glisse 1170 395 1170 160
+#42 DOIGT rien
+#43 ROUTE tab_Mix | MODE pro | EMPREINTE a8a3dc5b0c | project=p-09195d76 no tuto
+#43 SON Son : le morceau joue (partie « C »).
+#43 > glisse 1170 395 1170 160
+#43 DOIGT rien
+#44 ROUTE tab_Mix | MODE pro | EMPREINTE 197c9e625b | project=p-09195d76 no tuto
+#44 SON Son : le morceau joue (partie « C »).
+#44 > glisse 1170 395 1170 200
+#44 DOIGT rien
+#45 ROUTE tab_Mix | MODE pro | EMPREINTE a3be197bc3 | project=p-09195d76 no tuto
+#45 SON Son : le morceau joue (partie « C »).
+#45 > touche 764 342
+#45 DOIGT pro_compare « Even luid »
+#46 ROUTE tab_Mix | MODE pro | EMPREINTE 3ebeb2bf4c | project=p-09195d76 no tuto
+#46 SON Son : le morceau joue (partie « C »).
+#46 > touche 822 261
+#46 DOIGT pro_listen_1 « B · zonder de master »
+#47 ROUTE tab_Mix | MODE pro | EMPREINTE dacbb22f13 | project=p-09195d76 no tuto
+#47 SON Son : le morceau joue (partie « C »).
+#47 > glisse 1170 395 1170 200
+#47 DOIGT rien
+#48 ROUTE tab_Mix | MODE pro | EMPREINTE 3ce900f433 | project=p-09195d76 no tuto
+#48 SON Son : le morceau joue (partie « C »).
+#48 > touche 1155 42
+#48 DOIGT top_share
+#48 DIALOGUE 0.7 s
+#49 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 80d56371b7 | project=p-09195d76 no tuto
+#49 SON Son : le morceau joue (partie « C »).
+#49 LAYOUT OVERLAP « Klaar om te delen? » over the touchable « Paneel sluiten » (145 x 24 dp)
+#49 LAYOUT OVERLAP « ↓ Verder omlaag » over the touchable « Paneel sluiten » (95 x 17 dp)
+#49 LAYOUT OVERLAP « Naam » over the touchable « Paneel sluiten » (36 x 18 dp)
+#49 LAYOUT OVERLAP « 3:09 » over the touchable « Paneel sluiten » (48 x 27 dp)
+#49 LAYOUT OVERLAP « 19 passages · 10 verschillende delen » over the touchable « Paneel sluiten » (240 x 20 dp)
+#49 LAYOUT OVERLAP « Volume: −8,0, het gebruikelijke volume van je stijl » over the touchable « Paneel sluiten » (298 x 18 dp)
+#49 LAYOUT OVERLAP « details » over the touchable « Paneel sluiten » (35 x 9 dp)
+#49 LAYOUT OVERLAP « ? » over the touchable « Paneel sluiten » (7 x 15 dp)
+#49 LAYOUT OVERLAP «  Stoppen » over the touchable « Paneel sluiten » (61 x 20 dp)
+#49 LAYOUT OVERLAP « Ook het nummer hernoemen » over the touchable « Paneel sluiten » (188 x 20 dp)
+#49 > glisse 1050 480 1050 150
+#49 DOIGT rien
+#49 DIALOGUE 0.3 s
+#50 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE f29d8c0752 | project=p-09195d76 no tuto
+#50 SON Son : le morceau joue (partie « I »).
+#50 LAYOUT OVERLAP « Doelvolume » over the touchable « Paneel sluiten » (78 x 20 dp)
+#50 LAYOUT OVERLAP « Streaming » over the touchable « Paneel sluiten » (70 x 20 dp)
+#50 LAYOUT OVERLAP « Club » over the touchable « Paneel sluiten » (32 x 20 dp)
+#50 LAYOUT OVERLAP « Auto (stijl) » over the touchable « Paneel sluiten » (72 x 20 dp)
+#50 LAYOUT OVERLAP « Uit » over the touchable « Paneel sluiten » (19 x 20 dp)
+#50 LAYOUT OVERLAP « Alles klaar: geen vergeten solo, geen gedempt spoor. » over the touchable « Paneel sluiten » (352 x 20 dp)
+#50 LAYOUT OVERLAP «   Video voor sociale media · 30 s » over the touchable « Paneel sluiten » (65 x 20 dp)
+#50 LAYOUT OVERLAP « Meer bestanden » over the touchable « Paneel sluiten » (109 x 20 dp)
+#50 LAYOUT OVERLAP « Spoor per spoor, MIDI, FLAC… in Mix » over the touchable « Paneel sluiten » (221 x 18 dp)
+#50 > glisse 1050 480 1050 150
+#50 DOIGT rien
+#50 DIALOGUE 0.2 s
+#51 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 05fae6974a | project=p-09195d76 no tuto
+#51 SON Son : le morceau joue (partie « I »).
+#51 LAYOUT OVERLAP « Nummer delen (.zip) » over the touchable « Paneel sluiten » (138 x 20 dp)
+#51 LAYOUT OVERLAP « Voor een ander apparaat of een reservekopie » over the touchable « Paneel sluiten » (274 x 18 dp)
+#51 LAYOUT OVERLAP « M4A · om te delen » over the touchable « Paneel sluiten » (123 x 20 dp)
+#51 LAYOUT OVERLAP « WAV · max. kwaliteit » over the touchable « Paneel sluiten » (139 x 20 dp)
+#51 LAYOUT OVERLAP «   Delen » over the touchable « Paneel sluiten » (53 x 23 dp)
+#51 > touche 525 428
+#51 DOIGT share_format_Wav « WAV · max. kwaliteit »
+#51 DIALOGUE 0.2 s
+#52 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE c74d0c080f | project=p-09195d76 no tuto
+#52 SON Son : le morceau joue (partie « I »).
+#52 > glisse 1050 480 1050 150
+#52 DOIGT rien
+#52 DIALOGUE 0.2 s
+#53 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE d50c02e397 | project=p-09195d76 no tuto
+#53 SON Son : le morceau joue (partie « I »).
+#53 LAYOUT OVERLAP «   Delen » over the touchable « Paneel sluiten » (53 x 24 dp)
+#53 LAYOUT OVERLAP « Mijn bestanden » over the touchable « Paneel sluiten » (104 x 20 dp)
+#53 > glisse 1050 250 1050 400
+#53 DOIGT rien
+#53 DIALOGUE 0.2 s
+#54 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE afe584a985 | project=p-09195d76 no tuto
+#54 SON Son : le morceau joue (partie « I »).
+#54 LAYOUT OVERLAP «   Delen » over the touchable « Paneel sluiten » (53 x 16 dp)
+#54 > touche 500 186
+#54 DOIGT share_other « Meer bestanden »
+#54 DIALOGUE 0.3 s
+#55 ROUTE tab_Mix | MODE pro | EMPREINTE 4264335110 | project=p-09195d76 no tuto
+#55 SON Son : le morceau joue (partie « I »).
+#55 > glisse 1170 395 1170 200
+#55 DOIGT rien
+#56 ROUTE tab_Mix | MODE pro | EMPREINTE 07134d8c1a | project=p-09195d76 no tuto
+#56 SON Son : le morceau joue (partie « I »).
+#56 > glisse 1170 395 1170 200
+#56 DOIGT rien
+#57 ROUTE tab_Mix | MODE pro | EMPREINTE 9cf452a8a4 | project=p-09195d76 no tuto
+#57 SON Son : le morceau joue (partie « I »).
+#57 > glisse 1170 395 1170 200
+#57 DOIGT rien
+#58 ROUTE tab_Mix | MODE pro | EMPREINTE 46e9d6bb4e | project=p-09195d76 no tuto
+#58 SON Son : le morceau joue (partie « A »).
+#58 > glisse 1170 395 1170 200
+#58 DOIGT rien
+#59 ROUTE tab_Mix | MODE pro | EMPREINTE b8a842a8bf | project=p-09195d76 no tuto
+#59 SON Son : le morceau joue (partie « A »).
+#59 > glisse 1170 395 1170 190
+#59 DOIGT rien
+#60 ROUTE tab_Mix | MODE pro | EMPREINTE 2571c6eb63 | project=p-09195d76 no tuto
+#60 SON Son : le morceau joue (partie « A »).
+#60 > glisse 1170 395 1170 200
+#60 DOIGT rien
+#61 ROUTE tab_Mix | MODE pro | EMPREINTE 72367db057 | project=p-09195d76 no tuto
+#61 SON Son : le morceau joue (partie « A »).
+#61 LAYOUT OVERLAP « Lang (8 s) » over the touchable « Het deel herhalen in plaats van het numm » (51 x 4 dp)
+#61 > touche 860 227
+#61 DOIGT export_advanced « Geavanceerd »
+#62 ROUTE tab_Mix | MODE pro | EMPREINTE 64a2f477a4 | project=p-09195d76 no tuto
+#62 SON Son : le morceau joue (partie « A »).
+#62 > glisse 1170 395 1170 200
+#62 DOIGT rien
+#63 ROUTE tab_Mix | MODE pro | EMPREINTE bbdda2cfcc | project=p-09195d76 no tuto
+#63 SON Son : le morceau joue (partie « A »).
+#63 > touche 877 292
+#63 DOIGT export_no_limiter « Zonder limiter (voor mastering) »
+#64 ROUTE tab_Mix | MODE pro | EMPREINTE e4dd28e1ac | project=p-09195d76 no tuto
+#64 SON Son : le morceau joue (partie « A »).
+#64 > touche 860 374
+#64 DOIGT rien (texte « De mix houdt zijn headroom, zonder limit »)
+#65 ROUTE tab_Mix | MODE pro | EMPREINTE 45e9ad51d8 | project=p-09195d76 no tuto
+#65 SON Son : le morceau joue (partie « A »).
+#65 > glisse 1170 395 1170 200
+#65 DOIGT rien
+#66 ROUTE tab_Mix | MODE pro | EMPREINTE 9fb7f0dbdf | project=p-09195d76 no tuto
+#66 SON Son : le morceau joue (partie « J »).
+#66 LAYOUT OVERLAP « Zonder limiter (voor mastering) » over the touchable « Het deel herhalen in plaats van het numm » (19 x 4 dp)
+#66 > touche 860 314
+#66 DOIGT export_final « Eindbestand »
+#67 ROUTE tab_Mix | MODE pro | EMPREINTE 36b18cfce5 | project=p-09195d76 no tuto
+#67 SON Son : le morceau joue (partie « J »).
+#67 > glisse 1170 395 1170 240
+#67 DOIGT rien
+#68 ROUTE tab_Mix | MODE pro | EMPREINTE 40b5f9c3a1 | project=p-09195d76 no tuto
+#68 SON Son : le morceau joue (partie « J »).
+#68 > touche 1030 299
+#68 DOIGT export_rate_96000 « 96 kHz »
+#69 ROUTE tab_Mix | MODE pro | EMPREINTE b5a3110115 | project=p-09195d76 no tuto
+#69 SON Son : le morceau joue (partie « J »).
+#69 > glisse 1170 395 1170 200
+#69 DOIGT rien
+#70 ROUTE tab_Mix | MODE pro | EMPREINTE f978082834 | project=p-09195d76 no tuto
+#70 SON Son : le morceau joue (partie « J »).
+#70 > touche 877 242
+#70 DOIGT export_bits_24 « 24 bits »
+#71 ROUTE tab_Mix | MODE pro | EMPREINTE 716b566827 | project=p-09195d76 no tuto
+#71 SON Son : le morceau joue (partie « J »).
+#71 > touche 801 323
+#71 DOIGT export_bits_32 « 32 bits zwevend »
+#72 ROUTE tab_Mix | MODE pro | EMPREINTE 5db67bf070 | project=p-09195d76 no tuto
+#72 SON Son : le morceau joue (partie « J »).
+#72 > glisse 1170 395 1170 170
+#72 DOIGT rien
+#73 ROUTE tab_Mix | MODE pro | EMPREINTE a6d722b71d | project=p-09195d76 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « Curven en effecten » over the touchable « Afspelen vanaf een deel » (56 x 4 dp)
+#73 LAYOUT OVERLAP « Een deel » over the touchable « Het deel herhalen in plaats van het numm » (19 x 4 dp)
+#73 > glisse 1170 395 1170 170
+#73 DOIGT rien
+#74 ROUTE tab_Mix | MODE pro | EMPREINTE 493bd8d309 | project=p-09195d76 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « Fade-in 0,5 s » over the touchable « Het deel herhalen in plaats van het numm » (24 x 4 dp)
+#74 > glisse 1170 395 1170 170
+#74 DOIGT rien
+#75 ROUTE tab_Mix | MODE pro | EMPREINTE 6fdf39c29a | project=p-09195d76 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 1170 398 1170 150
+#75 DOIGT rien
+#76 ROUTE tab_Mix | MODE pro | EMPREINTE e68a509d8a | project=p-09195d76 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 1170 398 1170 150
+#76 DOIGT rien
+#77 ROUTE tab_Mix | MODE pro | EMPREINTE 010f625fff | project=p-09195d76 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 925 230
+#77 DOIGT export « Bestand van het nummer maken »
+#78 ROUTE tab_Mix | MODE pro | EMPREINTE 3cbc8f0b73 | project=p-09195d76 no tuto
+#78 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#78 > attends 10
+#79 ROUTE tab_Mix | MODE pro | EMPREINTE 027b48698a | project=p-09195d76 no tuto
+#79 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#79 > attends 5
+#80 ROUTE tab_Mix | MODE pro | EMPREINTE 027b48698a | project=p-09195d76 no tuto
+#80 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#80 > attends 25
+#81 ROUTE tab_Mix | MODE pro | EMPREINTE b760f4ca8e | project=p-09195d76 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « Opgeslagen in Muziek › BenStudio: House-nummer-20261222-150021.wav » over the touchable « Het deel herhalen in plaats van het numm » (29 x 4 dp)
+#81 > glisse 1170 395 1170 170
+#81 DOIGT rien
+#82 ROUTE tab_Mix | MODE pro | EMPREINTE 9f397e4d91 | project=p-09195d76 no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 1170 155 1170 402
+#82 DOIGT rien
+#83 ROUTE tab_Mix | MODE pro | EMPREINTE 09e173dfc2 | project=p-09195d76 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST « −17,1 LUFS geïntegreerd · piek −1,4 dBTP » 1.65:1 (needs 4.5:1, 13 sp)
+#83 LAYOUT CONTRAST « ? » 1.21:1 (needs 4.5:1, 12 sp)
+#83 > glisse 1170 155 1170 402
+#83 DOIGT rien
+#84 ROUTE tab_Mix | MODE pro | EMPREINTE b1518da200 | project=p-09195d76 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « Opgeslagen in Muziek › BenStudio: House-nummer-20261222-150021.wav » 2.04:1 (needs 4.5:1, 13 sp)
+#84 > glisse 1170 155 1170 402
+#84 DOIGT rien
+#85 ROUTE tab_Mix | MODE pro | EMPREINTE 55a297ac01 | project=p-09195d76 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « “Stiltes wegknippen”: het bestand begint bij het eerste geluid en stopt bij het laatste (de galmstaart blijft). » over the touchable « Het deel herhalen in plaats van het numm » (68 x 4 dp)
+#85 LAYOUT OVERLAP « “Stiltes wegknippen”: het bestand begint bij het eerste geluid en stopt bij het laatste (de galmstaart blijft). » over the touchable « Het scherm labelen » (24 x 4 dp)
+#85 > glisse 1170 155 1170 402
+#85 DOIGT rien
+#86 ROUTE tab_Mix | MODE pro | EMPREINTE ea47572bb0 | project=p-09195d76 no tuto
+#86 SON Son : rien ne joue.
+#86 > glisse 1170 155 1170 402
+#86 DOIGT rien
+#87 ROUTE tab_Mix | MODE pro | EMPREINTE 8e3e94e18d | project=p-09195d76 no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 1170 155 1170 402
+#87 DOIGT rien
+#88 ROUTE tab_Mix | MODE pro | EMPREINTE 29230f0214 | project=p-09195d76 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 1170 155 1170 402
+#88 DOIGT rien
+#89 ROUTE tab_Mix | MODE pro | EMPREINTE 5d5e298d15 | project=p-09195d76 no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT OVERLAP « Samplefrequentie van het bestand » over the touchable « Het deel herhalen in plaats van het numm » (16 x 4 dp)
+#89 > glisse 1170 155 1170 402
+#89 DOIGT rien
+#90 ROUTE tab_Mix | MODE pro | EMPREINTE 5041891542 | project=p-09195d76 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 860 319
+#90 DOIGT export_final « Eindbestand »
+#91 ROUTE tab_Mix | MODE pro | EMPREINTE 20d06fb1af | project=p-09195d76 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 1170 155 1170 330
+#91 DOIGT rien
+#92 ROUTE tab_Mix | MODE pro | EMPREINTE 280eb88477 | project=p-09195d76 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 834 223
+#92 DOIGT export_format_Flac « FLAC (verliesvrij, licht) »
+#93 ROUTE tab_Mix | MODE pro | EMPREINTE 7a51ea7760 | project=p-09195d76 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 1155 42
+#93 DOIGT top_share
+#93 DIALOGUE 0.3 s
+#94 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 13e2300d0f | project=p-09195d76 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT OVERLAP « FLAC (verliesvrij, licht) » over the touchable « Paneel sluiten » (156 x 20 dp)
+#94 > glisse 1050 480 1050 150
+#94 DOIGT rien
+#94 DIALOGUE 0.2 s
+#95 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 13e2300d0f | project=p-09195d76 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 873 108
+#95 DOIGT share_more_below « Verder omlaag »
+#95 DIALOGUE 0.2 s
+#96 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 4d279d86d0 | project=p-09195d76 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT OVERLAP « Spoor per spoor, MIDI, FLAC… in Mix » over the touchable « Paneel sluiten » (221 x 3 dp)
+#96 > glisse 1055 70 1055 240
+#96 DOIGT rien
+#96 DIALOGUE 0.3 s
+#97 ROUTE tab_Mix | MODE pro | EMPREINTE 7a51ea7760 | project=p-09195d76 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 1155 42
+#97 DOIGT top_share
+#97 DIALOGUE 0.3 s
+#98 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 13e2300d0f | project=p-09195d76 no tuto
+#98 SON Son : rien ne joue.
+#98 > glisse 1055 245 1055 60
+#98 DOIGT rien
+#98 DIALOGUE 0.2 s
+#99 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE ef424d30ce | project=p-09195d76 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT OVERLAP « Naam » over the touchable « Paneel sluiten » (36 x 15 dp)
+#99 LAYOUT CONTRAST « Naam » 2.16:1 (needs 4.5:1, 13 sp)
+#99 > glisse 1055 245 1055 40
+#99 DOIGT rien
+#99 DIALOGUE 0.2 s
+#100 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE d2055c5277 | project=p-09195d76 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP « details » over the touchable « Paneel sluiten » (35 x 6 dp)
+#100 LAYOUT OVERLAP « ? » over the touchable « Paneel sluiten » (7 x 12 dp)
+#100 LAYOUT CONTRAST « details » 1.61:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « ? » 1.66:1 (needs 4.5:1, 12 sp)
+#100 > touche 353 227
+#100 DOIGT share_target_STREAMING « Streaming »
+#100 DIALOGUE 0.3 s
+#101 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE e3cd87c87b | project=p-09195d76 no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT OVERLAP « Volume: −14,0, zoals streamingmuziek (−14 LUFS, het niveau van Spotify en YouTube) » over the touchable « Paneel sluiten » (441 x 8 dp)
+#101 LAYOUT CONTRAST « Spoor per spoor, MIDI, FLAC… in Mix » 2.84:1 (needs 4.5:1, 13 sp)
+#101 > touche 525 300
+#101 DOIGT share_target_CLUB « Club »
+#101 DIALOGUE 1.7 s
+#102 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE e3cd87c87b | project=p-09195d76 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 600 396
+#102 DOIGT share_video «   Video voor sociale media · 30 s »
+#102 DIALOGUE 0.4 s
+#103 ROUTE dialogue:video_sheet | MODE pro | EMPREINTE ac3395b816 | project=p-09195d76 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « Video voor sociale media » over the touchable « Paneel sluiten » (265 x 28 dp)
+#103 LAYOUT OVERLAP « 30 seconden rond ‘Drop’ » over the touchable « Paneel sluiten » (166 x 20 dp)
+#103 LAYOUT OVERLAP « Verticaal (9:16) voor stories, TikTok of Reels: de golfvorm, de namen van de delen, je titel. » over the touchable « Paneel sluiten » (455 x 40 dp)
+#103 LAYOUT OVERLAP « Een kopie komt in Films › BenStudio. » over the touchable « Paneel sluiten » (218 x 18 dp)
+#103 LAYOUT OVERLAP « Welk deel? » over the touchable « Paneel sluiten » (72 x 20 dp)
+#103 > touche 1014 108
+#103 DOIGT video_close
+#103 DIALOGUE 0.2 s
+#104 ROUTE tab_Mix | MODE pro | EMPREINTE 51cfdb625c | project=p-09195d76 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 1155 42
+#104 DOIGT top_share
+#104 DIALOGUE 0.4 s
+#105 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE b0d40a4c9e | project=p-09195d76 no tuto
+#105 SON Son : rien ne joue.
+#105 LAYOUT OVERLAP « Opgeslagen in Muziek › BenStudio:
+⁨House-nummer-20261222-150021.wav⁩ » over the touchable « Paneel sluiten » (259 x 40 dp)
+#105 LAYOUT OVERLAP « Volume: −14,0, zoals streamingmuziek (−14 LUFS, het niveau van Spotify en YouTube) » over the touchable « Paneel sluiten » (441 x 36 dp)
+#105 LAYOUT OVERLAP «  Luisteren » over the touchable « Paneel sluiten » (67 x 20 dp)
+#105 LAYOUT OVERLAP « Ook het nummer hernoemen » over the touchable « Paneel sluiten » (188 x 5 dp)
+#105 > glisse 1055 530 1055 20
+#105 DOIGT rien
+#105 DIALOGUE 0.2 s
+#106 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 399ca102eb | project=p-09195d76 no tuto
+#106 SON Son : rien ne joue.
+#106 > glisse 1055 530 1055 20
+#106 DOIGT rien
+#106 DIALOGUE 0.2 s
+#107 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 4d279d86d0 | project=p-09195d76 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 600 396
+#107 DOIGT share_go «   Delen »
+#107 DIALOGUE 0.3 s
+#108 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 0d9c2d7542 | project=p-09195d76 no tuto
+#108 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#108 LAYOUT CONTRAST « Annuleren » 1.66:1 (needs 4.5:1, 14 sp)
+#108 > attends 50
+#108 PARTAGE House-nummer-streaming-20261222-150148.flac
+#108 DIALOGUE 19.3 s
+#109 ROUTE dialogue:« Mijn nummer delen · House-numm » | MODE pro | EMPREINTE 5d594fc346 | project=p-09195d76 no tuto
+#109 SON Son : rien ne joue.
+#109 > retour
+#109 RETOUR
+#109 DIALOGUE 0.3 s
+#110 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 2eed4625f3 | project=p-09195d76 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 940 403
+#110 DOIGT share_bilan_ok « OK »
+#110 DIALOGUE 0.2 s
+#111 ROUTE tab_Mix | MODE pro | EMPREINTE bcb4685a68 | project=p-09195d76 no tuto
+#111 SON Son : rien ne joue.
+#111 LAYOUT OVERLAP « Opgeslagen in Muziek › BenStudio: House-nummer-streaming-20261222-150148.flac » over the touchable « Het deel herhalen in plaats van het numm » (68 x 4 dp)
+#111 LAYOUT OVERLAP « Opgeslagen in Muziek › BenStudio: House-nummer-streaming-20261222-150148.flac » over the touchable « Het scherm labelen » (19 x 4 dp)
+#111 > touche 1155 42
+#111 DOIGT top_share
+#111 DIALOGUE 0.3 s
+#112 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bb334179e8 | project=p-09195d76 no tuto
+#112 SON Son : rien ne joue.
+#112 LAYOUT OVERLAP « Opgeslagen in Muziek › BenStudio:
+⁨House-nummer-streaming-20261222-150148.flac⁩ » over the touchable « Paneel sluiten » (329 x 40 dp)
+#112 > glisse 1055 530 1055 20
+#112 DOIGT rien
+#112 DIALOGUE 0.2 s
+#113 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 399ca102eb | project=p-09195d76 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 487 139
+#113 DOIGT share_target_CLUB « Club »
+#113 DIALOGUE 0.3 s
+#114 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 6b4b2eabd4 | project=p-09195d76 no tuto
+#114 SON Son : rien ne joue.
+#114 > glisse 1055 530 1055 20
+#114 DOIGT rien
+#114 DIALOGUE 0.2 s
+#115 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 6b4b2eabd4 | project=p-09195d76 no tuto
+#115 SON Son : rien ne joue.
+#115 BENCH-VERDICT ok where=seat.budget
+#115 FIN : abandon : budget (120 gestes, 110 faits, 21 images)

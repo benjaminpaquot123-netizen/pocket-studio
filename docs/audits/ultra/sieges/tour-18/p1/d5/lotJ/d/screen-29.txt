@@ -1,0 +1,15 @@
+Écran 29 (1920x1200)
+texte « Tutorial van A tot Z » @ 924,60
+icône ✕ @ 1860,60
+bouton « 7 De hook » (rond coché) @ 960,155
+bouton « 8 Je eerste deel: het Refrein 1/2 » @ 960,246
+bouton « 9 De delen begrijpen 7/8 » @ 960,337
+bouton « 10 Bouw je delen 0/5 » @ 960,428
+bouton « 11 Zet je delen op volgorde 0/2 » @ 960,519
+bouton « 12 De overgangen 0/3 » @ 960,610
+bouton « 13 De effecten 0/3 » @ 960,701
+bouton « 14 De mix 0/1 » @ 960,792
+bouton « 15 De mastering 0/1 » @ 960,883
+bouton « Terug naar Eenvoudig » @ 960,972
+bouton ↺ «  Tutorial opnieuw beginnen (nieuw leeg nummer) » @ 960,1056
+texte « Tutorial stoppen (je kunt hem hervatten) » @ 960,1140

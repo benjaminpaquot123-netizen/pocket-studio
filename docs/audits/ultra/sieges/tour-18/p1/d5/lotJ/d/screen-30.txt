@@ -1,0 +1,79 @@
+Écran 30 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 652,42
+bouton « Pro » @ 1333,42
+bouton « A » ▾ @ 1411,42
+icône ↶ @ 1487,42
+icône ↷ [désactivé] @ 1559,42
+icône ● @ 1631,42
+bouton ■ « dit deel » @ 1703,42
+bouton ■ « het nummer » @ 1795,42
+icône (trois points reliés) @ 1875,42
+bouton « 116  BPM » @ 83,123
+icône (flèches en boucle) « A in een lus maat 7/8 » [désactivé] @ 300,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Structuur » @ 60,216
+onglet (touches de piano) « Klanken » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Meer » @ 60,600
+onglet « Drums 16 pads » @ 207,201
+onglet « Zang Microfoon » @ 383,201
+onglet « Remix Splitsen » @ 561,201
+bouton « Akkoorden Hoover » @ 744,201
+bouton « Bas Ronde » @ 911,201
+bouton « Melodie Pluck » ⋮ @ 1079,201
+icône ♪ « Geluid » @ 1260,202
+bouton « Effecten » @ 1437,202
+bouton + «  Spoor » @ 1635,202
+bouton « Klavier » @ 204,289
+bouton « Noten » [sélectionné] @ 351,289
+icône (poubelle et traits) «  Wissen » @ 1821,289
+texte « Geluid van het spoor instellen ↓ » @ 368,376
+bouton ● «  Mijn melodie opnemen » @ 534,469
+icône (chronomètre) «  1 » @ 991,469
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 1449,469
+bouton « ? » @ 1885,469
+texte « − » @ 920,586
+texte « + » @ 1085,586
+bouton « ✏ Tekenen » [sélectionné] @ 257,586
+bouton « ⬚ Selecteren » @ 481,586
+bouton « Alles zien » @ 693,586
+texte «   Zoom » @ 835,586
+texte « 100% » @ 1003,586
+texte « − » @ 269,667
+texte « 8 maten » @ 369,667
+texte « + » @ 468,667
+bouton « 1/16 » @ 654,667
+bouton « 1/8 » [sélectionné] @ 760,667
+bouton « 1/4 » @ 861,667
+bouton « 1/2 » @ 961,667
+bouton « 1/8 » @ 1160,667
+bouton « 1/16 » [sélectionné] @ 1266,667
+bouton « 1/16 t » @ 1387,667
+bouton « 1/32 » @ 1510,667
+texte « Loop » @ 186,667
+texte «   Noot » @ 557,667
+texte «   Raster » @ 1060,667
+texte « In de maat 50% » @ 760,748
+texte « 100% » @ 945,748
+texte « Wissen » @ 1122,748
+bouton « Akkoorden » @ 255,748
+bouton « Bas als schaduw » @ 494,748
+bouton « ? » @ 1027,748
+texte « mt » @ 198,809
+bouton « 1 » [coupé] @ 600,811
+bouton « 2 » [coupé] @ 1320,811
+bouton « 3 » [coupé] @ 1783,811
+texte « De hook Hoofdstuk 7/16 · Klaar · Pro » @ 866,880
+icône (liste) « Hoofdstukken » @ 1769,881
+icône ⌄ @ 1863,881
+image (coupe) @ 57,997
+texte « Goed gedaan, hoofdstuk klaar! » @ 300,978
+texte « Luister naar je nummer zoals het nu is en ga dan naar het volgende hoofdstuk: ‘Je eerste deel: het Refrein’. » @ 730,1017
+icône ← « Vorige » @ 60,1092
+bouton ■ «  Stoppen » @ 553,1092
+bouton « Volgend hoofdstuk  » → @ 1172,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

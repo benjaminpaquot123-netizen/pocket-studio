@@ -1,0 +1,56 @@
+Écran 99 (540x1170)
+icône ✓ « Mon projet 1 Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ▶ « cette partie » @ 487,114
+bouton « 122  BPM » @ 73,186
+bouton « ? » @ 495,186
+bouton « Basse Orgue » @ 82,258
+bouton « Sub pur » @ 187,258
+bouton « Accords Hoover » ⋮ @ 323,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+texte « Accords · mesure 4/8 » @ 217,353
+bouton « Copier » @ 430,383
+texte « Motif posé ! « Copier » remplit la suite. » @ 217,395
+texte « mes. » @ 69,446
+bouton « 4 » @ 297,458
+dessin « Sol3 » [coupé] @ 69,497
+dessin « Fa♯3 » @ 69,511
+dessin « Fa3 » @ 69,527
+dessin « Mi3 » @ 69,543
+dessin « Ré♯3 » @ 69,559
+dessin « Ré3 » @ 69,575
+dessin « Do♯3 » @ 69,591
+dessin « Do3 » @ 69,607
+dessin « Si2 » @ 69,623
+dessin « La♯2 » @ 69,639
+dessin « La2 » @ 69,655
+dessin « Sol♯2 » @ 69,671
+dessin « Sol2 » @ 69,687
+dessin « Fa♯2 » @ 69,703
+dessin « Fa2 » [coupé] @ 69,717
+dessin « Grille des notes : 68 notes » [coupé] @ 297,607
+icône (liste) « Chapitres » @ 396,771
+texte « Les stabs de piano Chapitre 7/17 · Étape 3/3 · 2/2 · Pro » @ 183,771
+icône ⌃ @ 483,771
+icône « À toi : touche « Copier sur les mesures suivantes », puis fais les mesures 3 et 4 : un autre accord, celui de Ré. Lire » ⌃ @ 270,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 122 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

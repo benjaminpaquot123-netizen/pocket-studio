@@ -1,0 +1,8 @@
+Écran 99 (1200x540)
+texte « Trzy gesty, które warto znać » @ 256,126
+texte « Przytrzymaj krok lub nutę: głośniej albo ciszej. » @ 292,183
+texte « Na gałce: przesuń w górę lub w dół; dwa dotknięcia ją resetują. » @ 389,237
+texte « Pomyłka? ↶ naprawia wszystko, ile razy chcesz. » @ 306,291
+texte « Pomiń » @ 81,399
+texte « Wstecz » @ 988,399
+bouton « Dalej » @ 1107,399

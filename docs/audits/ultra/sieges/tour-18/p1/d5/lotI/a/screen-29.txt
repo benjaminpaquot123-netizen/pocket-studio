@@ -1,0 +1,12 @@
+Écran 29 (1200x540)
+icône (maison) «  Start » @ 142,54
+texte « Moje projekty » @ 664,54
+bouton (étincelles) «   Zrób mi utwór » @ 248,147
+bouton + «   Nowy utwór » @ 600,147
+bouton (boîte, flèche vers le haut) « Importuj utwór (.zip) » › @ 952,147
+bouton (dossier) « Moje pliki » › @ 578,246
+bouton « ? » @ 1100,246
+bouton « Muzeum mocna przed chwilą · 84 BPM · 64 takty · 3:03 » @ 600,354
+icône ⋮ @ 1086,354
+bouton « Lo-fi hip-hop (copie 2) przed chwilą · 84 BPM · 64 takty · 3:03 » @ 600,468
+icône ⋮ @ 1086,468

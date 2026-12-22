@@ -1,0 +1,4 @@
+Écran 70 (1200x540)
+texte « Moje pliki » @ 299,159
+texte « Znajdź i udostępnij: M4A, WAV, wideo, .zip Dźwięki są w Muzyka › BenStudio, wideo w Filmy › BenStudio, pliki .zip w Dokumenty › BenStudio, na tym urządzeniu. Najnowsze najpierw. » @ 600,252
+texte « Jasne » @ 934,369

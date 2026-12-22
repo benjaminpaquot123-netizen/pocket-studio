@@ -1,0 +1,26 @@
+Écran 92 (1200x540)
+icône (dossier ouvert) ✓ « Muzeum spokojnie Zapisano » @ 363,42
+bouton « Prosty » @ 768,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 70  Tempo » @ 75,114
+icône « Intro takt 1/64 » ▾ @ 223,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Mój utwór » @ 60,180
+onglet (quatre carrés) « Rytm » @ 60,240
+onglet (touches de piano) « Klawiatura » @ 60,300
+onglet (curseurs) « Miks » @ 60,360
+onglet « Udostępnij » (trois points reliés) [coupé] @ 60,396
+bouton ← « Więcej  · Pomoc » @ 660,180
+bouton « Otwórz Przewodnik mojego utworu » [coupé] @ 660,238
+bouton (notes sur une pile) «   Słowa muzyki do posłuchania » @ 660,314
+texte « „?” na końcu paska pod górnym paskiem podpisuje ekran: jedno dotknięcie pokazuje, drugie ukrywa. » @ 622,375
+texte « W całej aplikacji małe „?” obok słowa też je wyjaśnia. » [coupé] @ 405,404
+bouton (boussole) « Przewodnik  · Zmień dźwięk 33 % » ⌃ [état « zwinięte »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

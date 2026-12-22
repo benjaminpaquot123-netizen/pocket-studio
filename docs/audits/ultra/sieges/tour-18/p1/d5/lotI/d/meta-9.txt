@@ -1,0 +1,2 @@
+route=dialogue:acid_sound_sheet
+nouvelle=1

@@ -1,0 +1,16 @@
+Écran 166 (1920x1200)
+dessin @ 960,36
+texte « Geluid van: Synth » @ 660,108
+texte « Sluiten » @ 1350,108
+texte « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » @ 958,177
+champ (loupe) « Zoek een geluid (snare, conga, sirene…) » contenu «  » @ 960,257
+bouton (vagues) « Bassen 16 geluiden » › @ 960,369
+bouton (éclair) « Melodieën 6 geluiden » › @ 960,487
+bouton (nuage) « Pads 4 geluiden » › @ 960,605
+bouton (points épars) « Korte klank 4 geluiden » › @ 960,723
+bouton (touches de piano) « Toetsen 2 geluiden » › @ 960,841
+bouton (étincelles) « Effecten 2 geluiden » › @ 960,959
+bouton (dé) « Willekeurig » @ 729,1060
+bouton ★ « Bewaar dit geluid » @ 1191,1060
+texte « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » @ 881,1126
+titre « ECHTE INSTRUMENTEN » @ 672,1175

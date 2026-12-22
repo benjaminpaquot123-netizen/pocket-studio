@@ -1,0 +1,6 @@
+Écran 109 (1035x1243)
+texte « Przygotowuję twój utwór… » @ 366,500
+texte « Tworzę dźwięk jako WAV, w jakości studyjnej. » @ 360,563
+texte «   14% » @ 873,605
+texte « Potem wybierz aplikację, żeby to wysłać. » @ 322,645
+bouton « Anuluj » @ 831,731

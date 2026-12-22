@@ -1,0 +1,23 @@
+Écran 66 (540x1170)
+dessin @ 270,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+champ (loupe) contenu « orgue » @ 270,270
+icône ✕ @ 480,270
+bouton (touches de piano) (créneaux) « Orgue Carré · tenu » @ 270,367
+bouton (dé) « Au hasard » @ 144,459
+bouton ★ « Garder ce son » @ 396,459
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,534
+titre « INSTRUMENTS RÉELS » @ 152,588
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,652
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 270,753
+icône ▶ @ 468,753
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 270,861
+icône ▶ @ 468,861
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 270,969
+icône ▶ @ 468,969
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 270,1077
+icône ▶ @ 468,1077
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » [coupé] @ 270,1153
+icône ▶ [coupé] @ 468,1162

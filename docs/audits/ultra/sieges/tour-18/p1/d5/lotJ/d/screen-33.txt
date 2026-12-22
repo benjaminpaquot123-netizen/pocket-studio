@@ -1,0 +1,55 @@
+Écran 33 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 652,42
+bouton « Pro » @ 1333,42
+bouton « A » ▾ @ 1411,42
+icône ↶ @ 1487,42
+icône ↷ [désactivé] @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône (trois points reliés) @ 1875,42
+bouton « 116  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Structuur » @ 60,212
+onglet (touches de piano) « Klanken » [sélectionné] @ 60,301
+onglet (curseurs) « Mix » @ 60,390
+onglet (neuf points) « Live » @ 60,479
+onglet ⋮ « Meer » @ 60,567
+onglet « Drums 16 pads » @ 207,201
+onglet « Zang Microfoon » @ 383,201
+onglet « Remix Splitsen » @ 561,201
+bouton « Akkoorden Hoover » @ 744,201
+bouton « Bas Ronde » @ 911,201
+bouton « Melodie Pluck » ⋮ @ 1079,201
+icône ♪ « Geluid » @ 1260,202
+bouton « Effecten » @ 1437,202
+bouton + «  Spoor » @ 1635,202
+bouton « Klavier » @ 204,289
+bouton « Noten » [sélectionné] @ 351,289
+icône (poubelle et traits) «  Wissen » @ 1821,289
+texte « Geluid van het spoor instellen ↓ » @ 368,376
+bouton ● «  Mijn melodie opnemen » @ 534,469
+icône (chronomètre) «  1 » @ 991,469
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 1449,469
+bouton « ? » @ 1885,469
+texte « − » @ 920,585
+texte « + » @ 1085,585
+bouton « ✏ Tekenen » [sélectionné] @ 257,586
+bouton « ⬚ Selecteren » @ 481,586
+bouton « Alles zien » @ 693,586
+texte «   Zoom » @ 835,586
+texte « 100% » @ 1003,586
+texte « Je eerste deel: het Refrein Hoofdstuk 8/16 · Stap 1/2 · Pro » @ 866,667
+icône (liste) « Hoofdstukken » @ 1769,668
+icône ⌄ @ 1863,668
+image (rond coché) @ 36,748
+texte « Luister een paar seconden naar je loop, dan naar het voorbeeld. » @ 509,756
+texte « ▸ Waarom? » @ 960,808
+bouton ▶ «   Luister naar je resultaat » @ 960,927
+bouton ▶ «  Luister naar het voorbeeld » @ 960,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

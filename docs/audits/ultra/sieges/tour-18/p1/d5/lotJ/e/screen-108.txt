@@ -1,0 +1,21 @@
+Écran 108 (540x1170)
+dessin @ 270,36
+bouton (points épars) « Pluck 4 sons » › [coupé] @ 270,96
+bouton (touches de piano) « Claviers 2 sons » › @ 270,176
+bouton (étincelles) « Effets 2 sons » › @ 270,275
+bouton (dé) « Au hasard » @ 144,367
+bouton ★ « Garder ce son » @ 396,367
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,442
+titre « INSTRUMENTS RÉELS » @ 152,496
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,560
+bouton (touches de piano) « Piano à queue Un vrai piano à queue, enregistré note par note » [sélectionné] @ 270,662
+icône ▶ @ 468,662
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 270,771
+icône ▶ @ 468,771
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 270,879
+icône ▶ @ 468,879
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 270,987
+icône ▶ @ 468,987
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 270,1095
+icône ▶ @ 468,1095
+bouton (souffle) « Bois À télécharger : 7 Mo » [coupé] @ 270,1162

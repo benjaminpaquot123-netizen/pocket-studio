@@ -1,0 +1,39 @@
+Écran 64 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (잽)용 » @ 81,76
+onglet ◎ « 킥 » @ 62,135
+onglet ○ « 스네어 » @ 180,135
+onglet (main) « 클랩 » @ 307,135
+onglet (points en rond) « 클로즈드 하이햇 » @ 470,135
+titre « 사운드 » @ 93,222
+icône ← @ 78,288
+texte « 파티 » @ 330,288
+bouton (étincelles) « DJ 에어혼 » @ 294,384
+icône ☆ @ 386,384
+bouton « 넣기 » @ 478,384
+bouton (étincelles) « 댄스홀 혼 » @ 294,492
+icône ☆ @ 386,492
+bouton « 넣기 » @ 478,492
+bouton (étincelles) « 긴 혼 » @ 294,600
+icône ☆ @ 386,600
+bouton « 넣기 » @ 478,600
+bouton (étincelles) « 호루라기 » @ 294,708
+icône ☆ @ 386,708
+bouton « 넣기 » @ 478,708
+bouton (étincelles) « 더브 사이렌 » @ 294,816
+icône ☆ @ 386,816
+bouton « 넣기 » @ 478,816
+bouton (étincelles) « 경보 사이렌 » @ 294,924
+icône ☆ @ 386,924
+bouton « 넣기 » @ 478,924
+bouton (étincelles) « 경찰 사이렌 » @ 294,1032
+icône ☆ @ 386,1032
+bouton « 넣기 » @ 478,1032
+bouton (étincelles) « 레이저 » @ 294,1140
+icône ☆ @ 386,1140
+bouton « 넣기 » @ 478,1140
+bouton (étincelles) « 트리플 레이저 » [coupé] @ 294,1239
+icône ☆ @ 386,1248
+bouton « 넣기 » @ 478,1248

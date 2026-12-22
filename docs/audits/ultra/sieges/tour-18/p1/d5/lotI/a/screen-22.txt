@@ -1,0 +1,5 @@
+Écran 22 (1200x540)
+texte « Zmień nazwę » @ 506,138
+champ « Nazwa utworu 0/40 » contenu «  » @ 600,251
+texte « Anuluj » @ 659,389
+texte « OK » [désactivé] @ 766,389

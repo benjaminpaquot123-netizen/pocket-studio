@@ -1,0 +1,13 @@
+Écran 11 (588x1278)
+dessin @ 294,519
+texte « Suono di: Acid 303 » @ 175,591
+texte « Chiudi » @ 512,591
+texte « Tocca un suono: sostituisce quello di questa traccia in tutto il brano. » @ 294,669
+icône ← @ 60,747
+texte « Classici » @ 330,747
+bouton (vagues) (dents de scie) « Acid di base Brillante » @ 294,838
+bouton (vagues) (dents de scie) « Gorgogliante Brillante · pungente » [sélectionné] @ 294,937
+bouton (vagues) (créneaux) « Da Funk Cavo » @ 294,1036
+bouton (dé) « A caso » @ 156,1134
+bouton ★ « Tieni questo suono » @ 432,1134
+texte « “Tieni questo suono” lo salva nei tuoi preferiti, per tutti i tuoi progetti. » @ 294,1215

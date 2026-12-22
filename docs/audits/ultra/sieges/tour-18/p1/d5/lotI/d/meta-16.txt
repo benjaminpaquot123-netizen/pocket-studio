@@ -1,0 +1,2 @@
+route=dialogue:acid_sounds_name_dialog
+nouvelle=1

@@ -1,0 +1,29 @@
+Écran 59 (1035x1243)
+texte « Golpe 1 » @ 643,210
+icône ✕ @ 981,210
+bouton « Fuerte » [sélectionné] @ 482,288
+bouton « Medio » @ 601,288
+bouton « Suave » @ 720,288
+texte « Fuerza » @ 377,288
+texte « Desfase del golpe 1 » @ 647,345
+texte « +0 ms » @ 984,345
+curseur [état « +0 ms », à 50 %, poignée @ 679,402] @ 679,402
+texte « Redoble » @ 384,480
+bouton « ×1 » [sélectionné] @ 475,480
+bouton « ×2 » @ 556,480
+bouton « ×3 » @ 639,480
+bouton « ×4 » @ 723,480
+bouton « ×6 » @ 806,480
+bouton « ×8 » @ 889,480
+texte « Tresillo » @ 381,537
+bouton « 3 en 2 casillas » @ 440,594
+bouton « 6 en el tiempo » @ 640,594
+bouton « ↗ Subiendo » [désactivé] @ 426,672
+bouton « Igual » [désactivé, sélectionné] @ 567,672
+bouton « ↘ Bajando » [désactivé] @ 700,672
+texte « Todo el tiempo en ×2 (ráfaga de 1/32) » @ 551,750
+bouton « 100 % » [sélectionné] @ 636,828
+bouton « 75 % » @ 749,828
+bouton « 50 % » @ 857,828
+bouton « 25 % » @ 966,828
+texte « Probabilidad de sonar » @ 455,828

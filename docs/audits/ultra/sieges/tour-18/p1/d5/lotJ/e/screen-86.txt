@@ -1,0 +1,58 @@
+Écran 86 (540x1170)
+icône ✓ « Mon projet 1 Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ▶ « cette partie » @ 487,114
+bouton « 122  BPM » @ 73,186
+bouton « ? » @ 495,186
+bouton « Basse Orgue » @ 82,258
+bouton « Sub pur » @ 187,258
+bouton « Accords Hoover » ⋮ @ 323,258
+icône ♪ « Son » @ 468,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+dessin « La3 » [coupé] @ 69,342
+dessin « Sol♯3 » @ 69,351
+dessin « Sol3 » @ 69,367
+dessin « Fa♯3 » @ 69,383
+dessin « Fa3 » @ 69,399
+dessin « Mi3 » @ 69,415
+dessin « Ré♯3 » @ 69,431
+dessin « Ré3 » @ 69,447
+dessin « Do♯3 » @ 69,463
+dessin « Do3 » @ 69,479
+dessin « Si2 » @ 69,495
+dessin « La♯2 » @ 69,511
+dessin « La2 » @ 69,527
+dessin « Sol♯2 » @ 69,543
+dessin « Sol2 » @ 69,559
+dessin « Fa♯2 » @ 69,575
+dessin « Fa2 » @ 69,591
+dessin « Mi2 » @ 69,607
+dessin « Ré♯2 » @ 69,623
+dessin « Ré2 » [coupé] @ 69,633
+dessin « Grille des notes : 16 notes » [coupé] @ 297,489
+bouton « Copier sur les mesures suivantes » → @ 198,702
+icône ⌃ @ 411,702
+icône ⌄ @ 483,702
+bouton ⊕ «   Copier sur les mesures suivantes » @ 270,786
+icône ← «  Précédent » @ 107,870
+icône « Suivant  » → @ 445,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 122 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

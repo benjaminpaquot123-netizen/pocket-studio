@@ -1,0 +1,12 @@
+Écran 22 (588x1278)
+dessin @ 294,438
+texte « Chiudi » @ 512,510
+texte « Suono di: Acid 303 » @ 175,510
+texte « Tocca un suono: sostituisce quello di questa traccia in tutto il brano. » @ 294,588
+champ (loupe) « Cerca un suono (rullante, conga, sirena…) » contenu «  » @ 294,690
+bouton (dossier) « Preferiti 1 suono » › @ 294,805
+bouton (vagues) « Classici 3 suoni » › @ 294,904
+bouton (éclair) « Sporchi 2 suoni » › @ 294,1003
+bouton (nuage) « Morbido 2 suoni » › @ 294,1102
+bouton (dé) « A caso » @ 156,1200
+bouton ★ « Già nei tuoi preferiti » @ 432,1200

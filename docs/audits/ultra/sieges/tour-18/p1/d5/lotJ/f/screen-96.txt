@@ -1,0 +1,58 @@
+Écran 96 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+icône (flèches en boucle) « A en boucle 5/8 » [désactivé] @ 307,144
+bouton « ? » @ 495,144
+bouton « Accords Machine à cordes » [coupé] @ 93,262
+bouton « Basse ronde » ⋮ @ 275,262
+icône ♪ « Son » @ 451,262
+image ← @ 10,263
+image → @ 529,263
+bouton « Basse · mesure 1/8 Encore 4 notes en pointillé à toucher » [coupé] @ 270,327
+texte « mes. » @ 69,368
+bouton « 1 » @ 297,368
+dessin « La2 » @ 69,407
+dessin « Sol♯2 » @ 69,420
+dessin « Sol2 » @ 69,433
+dessin « Fa♯2 » @ 69,446
+dessin « Fa2 » @ 69,459
+dessin « Mi2 » @ 69,472
+dessin « Ré♯2 » @ 69,485
+dessin « Ré2 » @ 69,498
+dessin « Do♯2 » @ 69,511
+dessin « Do2 » @ 69,524
+dessin « Si1 » @ 69,537
+dessin « La♯1 » @ 69,550
+dessin « La1 » @ 69,563
+dessin « Sol♯1 » @ 69,576
+dessin « Sol1 » @ 69,589
+dessin « Fa♯1 » @ 69,602
+dessin « Fa1 » @ 69,615
+dessin « Mi1 » @ 69,628
+dessin « Ré♯1 » @ 69,641
+dessin « Ré1 » @ 69,654
+dessin « Do♯1 » @ 69,667
+dessin « Do1 » @ 69,680
+dessin « Si0 » @ 69,693
+dessin « La♯0 » @ 69,706
+dessin « La0 » [coupé] @ 69,717
+dessin « Grille des notes : 2 notes » [4 en pointillé, pointillé @ 259,563, pointillé @ 309,563, pointillé @ 384,407, pointillé @ 460,563, coupé] @ 297,561
+icône « À toi : touche les 6 notes de la mesure 1 (sur La, avec des sauts vers le haut). Lire » ⌃ @ 234,813
+icône ⌃ @ 483,813
+icône ■ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

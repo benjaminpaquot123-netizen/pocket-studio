@@ -1,0 +1,65 @@
+Écran 148 (1035x1243)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 335,42
+texte « Pro » @ 697,42
+icône ↶ @ 769,42
+icône ↷ [désactivé] @ 841,42
+icône ● @ 913,42
+bouton ▶ « esta parte » @ 987,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 990,114
+image (courbe) @ 0,0
+bouton « ? » @ 174,195
+icône (étincelles) «  Efectos del pad » @ 382,196
+texte « Volúmenes » @ 94,196
+texte « Desliza un fader para el volumen; toca el nombre de una pista para sus efectos y curvas. » @ 263,250
+texte « Batería » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 57,418
+bouton (casque) [état « desactivado »] @ 111,418
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 84,503] @ 84,574
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 177,418
+bouton (casque) [état « desactivado »] @ 231,418
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 204,503] @ 204,574
+texte « Bajo » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 297,418
+bouton (casque) [état « desactivado »] @ 351,418
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 324,503] @ 324,574
+texte « Remix » [coupé] @ 426,335
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 417,418
+bouton (casque) [coupé, état « desactivado »] @ 453,418
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 431,503] @ 431,574
+bouton › @ 484,586
+titre « CURVAS » @ 694,222
+bouton « ? » @ 702,222
+bouton ● « Grabar » @ 915,222
+texte « Haz que un ajuste se mueva solo: elígelo y dibuja su curva (con el dedo, o una línea en dos toques). » @ 771,310
+bouton + «  Automatizar un ajuste » @ 719,399
+bouton (vagues) «  Lo que suena » @ 671,480
+texte « Aún no se mueve nada. Idea: el filtro de un pad que se abre en 8 compases. » @ 771,555
+titre « SALIDA GENERAL » @ 683,666
+bouton « ? » @ 795,666
+texte « Las percusiones Capítulo 2/14 · Paso 3/10 · Pro » @ 431,739
+icône (liste) « Capítulos » @ 892,739
+icône ⌄ @ 978,739
+texte « ¡Ya está hecho! » @ 99,817
+texte « Ya hiciste este paso. » @ 115,845
+texte « ▸ ¿Por qué? » @ 517,883
+icône ← « Anterior » @ 60,943
+bouton ▶ «  Escuchar tu resultado » @ 256,943
+bouton ▶ «  Escuchar el ejemplo » @ 561,943
+bouton « Paso siguiente  » → @ 827,943
+icône (dossier ouvert) « Canciones » @ 51,1027
+icône ↶ « Deshacer » @ 225,1027
+icône ↷ « Rehacer » [désactivé] @ 390,1027
+bouton ▶ « la canción » @ 557,1027
+texte « 122 Tempo » @ 731,1027
+icône (trois points reliés) « Compartir » @ 904,1027
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 385,1213

@@ -1,0 +1,6 @@
+Écran 101 (588x1278)
+texte « Tieni questo suono » @ 199,524
+champ « Nome del suono » contenu « Il mio suono 1 » @ 294,621
+icône ✕ @ 516,628
+texte « Annulla » @ 393,742
+texte « Tieni » @ 507,742

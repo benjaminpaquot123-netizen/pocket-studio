@@ -1,0 +1,23 @@
+Écran 22 (540x1170)
+texte « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés. Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » [coupé] @ 270,124
+texte « • Tonalité : la note de départ du morceau et sa couleur, joyeuse ou sombre. » @ 270,349
+texte « • Dorien : une gamme un peu triste mais douce. » @ 270,508
+image ⌄ @ 505,595
+icône « Réduire » ⌃ @ 270,656
+bouton (doigt qui touche) « Y aller Tonalité du morceau » @ 270,783
+icône ← « Précédent » @ 60,783
+icône → « Suivant » @ 480,783
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

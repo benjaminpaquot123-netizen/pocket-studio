@@ -1,0 +1,8 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d5/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d5/lotI/b (seat b, lot I; lang pl, device foldable, font 100, mode pro, options -, mission projet-vide, budget 120 gestures).
+Profile (id t181-Ib): 45 ans, garde des enfants ; confirmé, connaît les pistes, les effets et le mixage ; cherche d'abord dans les menus. Création : Coupe ta plus longue partie en deux, remplace la seconde moitié et fais entrer la batterie plus tard. Fonctions : MOR-070 = Couper ou remettre une piste dans une partie en touchant son bloc ; MOR-071 = Ouvrir le contenu d'un bloc dans son éditeur ; MOR-072 = Remplacer la partie jouée à un endroit par une autre ; MOR-073 = Couper une partie en deux à la mesure touchée ; MOR-074 = Mettre la lecture en boucle sur une partie ; MOR-075 = Répéter, dupliquer, transformer ou retirer une partie. Act as this person (habits, patience, vocabulary).
+Mission projet-vide; its 3 goals (ids, the bench checks them): pistes (6 pistes qui jouent), parties (8 parties remplies), export (un fichier exporté).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P024 | « Structure : les parties du morceau sur la ligne du temps ; deux touches sur un bloc l'ouvrent. »
+Your report docs/audits/ultra/sieges/tour-18/p1/d5/lotI/b/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

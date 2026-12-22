@@ -1,0 +1,31 @@
+Écran 199 (1920x1200)
+dessin @ 960,36
+texte « Geluid van: Melodie » @ 679,108
+texte « Sluiten » @ 1350,108
+texte « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » @ 958,177
+icône ← @ 540,246
+texte « Korte klank » @ 996,246
+bouton (points épars) (créneaux) « Korte klank Hol · kort » [sélectionné] @ 729,339
+bouton (points épars) (dents de scie) « Futuristische korte klank Helder · dik » @ 1191,339
+bouton (points épars) (créneaux) « Arpeggio Hol · kort » @ 729,442
+bouton (points épars) (zigzag) « Bel Zacht · kort » @ 1191,442
+bouton (dé) « Willekeurig » @ 729,536
+bouton ★ « Bewaar dit geluid » @ 1191,536
+texte « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » @ 881,602
+titre « ECHTE INSTRUMENTEN » @ 672,651
+texte « Noot voor noot opgenomen. Eén keer downloaden (wifi aangeraden); tot dan speelt het spoor een synthgeluid. » @ 960,715
+bouton (touches de piano) « Vleugel Te downloaden: 11 MB » @ 729,811
+icône ▶ @ 906,811
+bouton (touches de piano) « Concertpiano Te downloaden: 16 MB » @ 1191,811
+icône ▶ @ 1368,811
+bouton (vagues) « Strijkers Te downloaden: 9 MB » @ 729,919
+icône ▶ @ 906,919
+bouton (vagues) « Pizzicato-strijkers Te downloaden: 2 MB » @ 1191,919
+icône ▶ @ 1368,919
+bouton (mégaphone) « Koperblazers Te downloaden: 6 MB » @ 729,1027
+icône ▶ @ 906,1027
+bouton (souffle) « Houtblazers Te downloaden: 7 MB » @ 1191,1027
+icône ▶ @ 1368,1027
+bouton ♪ « Harp Te downloaden: 4 MB » @ 729,1135
+icône ▶ @ 906,1135
+bouton (barres de son) « 808-bas Hij glijdt van noot naar noot, niets te downloaden » @ 1191,1143

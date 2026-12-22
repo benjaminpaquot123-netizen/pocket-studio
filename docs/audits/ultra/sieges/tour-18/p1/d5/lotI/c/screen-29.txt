@@ -1,0 +1,4 @@
+Écran 29 (1200x540)
+texte « Piekplafond » @ 319,174
+texte « Het hoogste punt dat de klank mag raken. −1 dBTP houdt marge: het bestand kraakt niet als het gecomprimeerd wordt (M4A, streaming). » @ 600,252
+texte « Begrepen » @ 916,354

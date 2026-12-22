@@ -1,0 +1,73 @@
+Écran 25 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ■ « dit deel » @ 1703,42
+bouton ■ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+icône (flèches en boucle) « A in een lus maat 2/8 » [désactivé] @ 329,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 60,212
+onglet (quatre carrés) « Ritme » @ 60,301
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,390
+onglet (curseurs) « Mix » @ 60,479
+onglet (trois points reliés) « Delen » @ 60,568
+bouton « Akkoorden Hoover » @ 227,201
+bouton « Bas Ronde » @ 394,201
+bouton « Melodie Korte klank » ⋮ @ 576,201
+icône ♪ « Geluid » @ 771,202
+bouton + «  Spoor » @ 948,202
+texte « mt » @ 198,257
+bouton « 2 » @ 600,265
+bouton « 3 » @ 1320,265
+bouton « 4 » [coupé] @ 1783,265
+dessin « F♯5 » [coupé] @ 198,301
+dessin « F5 » @ 198,309
+dessin « E5 » @ 198,318
+dessin « D♯5 » @ 198,327
+dessin « D5 » @ 198,336
+dessin « C♯5 » @ 198,345
+dessin « C5 » @ 198,354
+dessin « B4 » @ 198,363
+dessin « A♯4 » @ 198,372
+dessin « A4 » @ 198,381
+dessin « G♯4 » @ 198,390
+dessin « G4 » @ 198,399
+dessin « F♯4 » @ 198,408
+dessin « F4 » @ 198,417
+dessin « E4 » @ 198,426
+dessin « D♯4 » @ 198,435
+dessin « D4 » @ 198,444
+dessin « C♯4 » @ 198,453
+dessin « C4 » @ 198,462
+dessin « B3 » @ 198,471
+dessin « A♯3 » @ 198,480
+dessin « A3 » @ 198,489
+dessin « G♯3 » @ 198,498
+dessin « G3 » @ 198,507
+dessin « F♯3 » @ 198,516
+dessin « F3 » @ 198,525
+dessin « E3 » @ 198,534
+dessin « D♯3 » @ 198,543
+dessin « D3 » @ 198,552
+dessin « C♯3 » @ 198,561
+dessin « C3 » @ 198,570
+dessin « B2 » [coupé] @ 198,578
+dessin « Notenraster: 36 noten » [coupé] @ 1062,440
+texte « Kracht » @ 198,606
+texte « De melodie Hoofdstuk 7/15 · Stap 4/4 · Makkelijk » @ 866,671
+icône (liste) « Hoofdstukken » @ 1769,672
+icône ⌄ @ 1863,672
+texte « Als je wilt: zing de melodie op het spoor ‘Zang’ (‘la la la’ is genoeg): dat is de ‘topline’, de gezongen melodie bovenop de muziek. Niets verplicht, tik op ‘Het is klaar’ om verder te gaan. » @ 960,783
+texte « ▸ Waarom? » @ 960,858
+bouton (doigt qui touche) «   Ik doe het » @ 960,927
+bouton ✓ «  Het is klaar » @ 960,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

@@ -1,0 +1,48 @@
+{
+  "siege": "a",
+  "niveau": "0",
+  "options": {
+    "lang": "pl",
+    "device": "phoneLand",
+    "font": "100",
+    "mode": "simple",
+    "theme": "daltonien",
+    "gestes.max": "120",
+    "mission": "premier-morceau",
+    "timeout.minutes": "30",
+    "niveau": "0"
+  },
+  "mesures": {
+    "gestes": 107,
+    "images": 17,
+    "gestes_premier_son": 10,
+    "gestes_premier_partage": 75,
+    "touchers_a_vide": 19,
+    "touchers_desactives": 0,
+    "retours": 4,
+    "retours_immediats": 1,
+    "ecrans": 111,
+    "ecrans_revisites": 31,
+    "defilements_sans_toucher": 14,
+    "appels_aide": 5,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 127,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 10.5,
+      "simule": 2.4,
+      "jvm": 21.3,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "premier-morceau",
+  "resultat": "reussie",
+  "pourquoi": "« Muzeum spokojnie » : 17 parties, 219 s ; partagé : Muzeum-spokojnie-utwór-20261222-150037.m4a"
+}

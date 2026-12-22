@@ -1,0 +1,80 @@
+Écran 64 (1035x1243)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « ta część » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « B takt 9/80 » ▾ @ 218,114
+bouton (flèches en boucle) « Pętla » [état « wył. »] @ 886,114
+bouton « ? » @ 990,114
+onglet « Oś czasu » @ 93,186
+onglet « Części » [sélectionné] @ 219,186
+bouton « Akordy utworu A, B, E, C, D, F, G, H G  C  C  C  Em  Em  C  C Dotknij, żeby zmienić akordy całego utworu. » [coupé] @ 263,254
+icône ▶ @ 78,346
+texte « A · Część 1 8 taktów » @ 299,346
+icône − [désactivé] @ 244,424
+texte « × 1 » @ 310,400
+icône + @ 376,424
+icône ⋮ @ 448,424
+icône ▶ @ 78,514
+texte « B 16 taktów  ·  Ukryj kawałki (3) » @ 263,514
+icône ⌃ @ 448,514
+icône ▶ @ 102,610
+texte « Kawałek 1 · B · Część 2 8 taktów » @ 311,610
+icône − [désactivé] @ 244,688
+texte « × 1 » @ 310,664
+icône + @ 376,688
+icône ⋮ @ 448,688
+icône ▶ @ 102,778
+texte « Kawałek 2 · B · Część 2 7 taktów » @ 311,778
+icône − @ 208,856
+texte « 7 taktów » @ 292,832
+icône + @ 376,856
+icône ⋮ @ 448,856
+icône ▶ [coupé] @ 102,911
+texte « Kawałek 3 · B · Część 2 1 takt  ·  mieszanka ścieżek z innych części » [coupé] @ 311,911
+titre « KLOCKI » @ 633,279
+bouton « ? » @ 695,279
+texte « Klocek = perkusja, acid i nuty części. Z nich składają się części utworu. Dotknij jednego, żeby go edytować, przytrzymaj i przeciągnij, żeby go przesunąć. » @ 771,367
+bouton « 8 » [désactivé] @ 663,469
+bouton « 16 » [sélectionné] @ 744,469
+bouton « 24 » @ 827,469
+texte « Pokaż: » @ 584,469
+bouton « A 8 taktów » @ 600,559
+bouton « B 8 taktów » @ 714,559
+bouton « C 8 taktów » @ 828,559
+bouton « D 8 taktów » @ 942,559
+bouton « E 8 taktów » @ 600,656
+bouton « F 8 taktów » @ 714,656
+bouton « G 8 taktów » @ 828,656
+bouton « H 8 taktów » @ 942,656
+bouton « I Przejście 1 takt » @ 600,753
+bouton « J pusty » @ 714,753
+bouton « K pusty » @ 828,753
+bouton « L pusty » @ 942,753
+bouton « M pusty » @ 600,850
+bouton « N pusty » @ 714,850
+bouton « O pusty » @ 828,850
+bouton « P pusty » @ 942,850
+texte « Część B: kopia części A. Zmień ją, żeby zrobić wariację, albo „Wyczyść”. » [coupé] @ 771,912
+bouton (boussole) « Przewodnik  · Styl, tempo i tonacja 43 % » ⌃ [état « zwinięte »] @ 517,955
+icône (dossier ouvert) « Utwory » @ 48,1027
+icône ↶ « Cofnij » @ 220,1027
+icône ↷ « Ponów » [désactivé] @ 386,1027
+bouton ▶ « utwór » @ 552,1027
+texte « 120 Tempo » @ 724,1027
+icône (trois points reliés) « Udostępnij » @ 900,1027
+onglet (ligne brisée et points) « Struktura » [sélectionné] @ 99,1123
+onglet (touches de piano) « Dźwięki » @ 309,1123
+onglet (curseurs) « Miks » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Więcej » @ 936,1123
+bouton ✓ @ 268,42
+texte « Anuluj » @ 460,42
+texte « Gotowe: przejście na końcu B » @ 238,42
+texte « ●  REC » @ 807,1213
+texte « ✎  Zanotuj » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Tryb uwag » @ 385,1213

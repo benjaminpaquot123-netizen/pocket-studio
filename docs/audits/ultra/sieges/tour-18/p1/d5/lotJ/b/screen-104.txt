@@ -1,0 +1,51 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 176,42
+bouton « Pro » @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+texte « Comprendre les parties Chapitre 5/12 · Étape 1/9 · Pro » @ 201,147
+icône (liste) « Chapitres » @ 438,148
+icône ⌄ @ 531,148
+texte « Une brique, c'est la boucle d'un seul instrument (le kick, la basse). Une partie, ce sont plusieurs briques qui jouent ensemble. » @ 294,305
+texte « Énergie » @ 69,422
+texte « Intro » @ 56,517
+texte « 16 » @ 56,549
+texte « Intro 2 » @ 140,517
+texte « 16 » @ 140,549
+texte « Drop » @ 255,517
+texte « 32 » @ 255,549
+texte « Break » @ 365,517
+texte « 12 » @ 365,549
+texte « Montée » @ 463,517
+texte « 4 » @ 463,549
+texte « Drop 2 » @ 87,590
+texte « 32 » @ 87,622
+texte « Fin » @ 189,590
+texte « 16 » @ 189,622
+texte «  Intro » @ 68,662
+texte «  Intro 2 » @ 173,662
+texte «  Drop » @ 280,662
+texte «  Break » @ 383,662
+texte «  Montée » @ 503,662
+texte «  Drop 2 » @ 80,701
+texte «  Fin » @ 178,701
+texte « Chaque nombre : la durée de la partie en mesures. » @ 294,758
+texte « ▸ Pourquoi ? » @ 294,823
+bouton ✓ «   J'ai compris » @ 294,892
+icône ← «  Précédent » @ 127,976
+icône « Suivant  » → @ 480,976
+icône (dossier ouvert) « Morceaux » @ 61,1061
+icône ↶ « Annuler » @ 162,1061
+icône ↷ « Rétablir » [désactivé] @ 240,1061
+bouton ▶ « le morceau » @ 343,1061
+texte « 138 Tempo » @ 455,1061
+icône (trois points reliés) « Partager » @ 542,1061
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

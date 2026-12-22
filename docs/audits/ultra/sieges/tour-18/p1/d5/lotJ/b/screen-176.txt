@@ -1,0 +1,14 @@
+Écran 176 (588x1278)
+icône ← @ 60,48
+texte « J'apprends » @ 203,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,168
+texte « Tuto Trap (Pro) en cours dans le morceau « Mon projet 2 ». » @ 294,311
+texte « Tuto Acid techno (Pro) en cours dans le morceau « Mon projet 1 ». » @ 294,399
+texte « Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux. » @ 294,500
+texte « Choisis ton style » @ 146,610
+bouton « Gabber 175 BPM » → [coupé] @ 294,672
+bouton « Afro house 122 BPM » → @ 294,768
+bouton « Speed garage 130 BPM » → @ 294,901
+bouton « Amapiano 112 BPM » → @ 294,1034
+bouton « Disco / funk 116 BPM » → @ 294,1167
+bouton → « Liquid DnB 174 BPM » [coupé] @ 294,1252

@@ -1,0 +1,672 @@
+#0 SIEGE lang=it device=phone font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=300.5 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE d7a2f6e2bb | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 294 426
+#1 DOIGT welcome_guided « Fammi un brano »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 673ddb5c55 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 669
+#2 DOIGT mode_card_simple « Semplice »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE aa5ea85f58 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 843
+#3 DOIGT wizard_family_Techno « Techno »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE bbcf7d9340 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « La techno dei club di Berlino: una cassa potente su ogni battito, un basso che rulla tra i colpi, loop ipnotici. » ellipsized (« … »)
+#4 LAYOUT CUT « La primissima techno, nata a Detroit: archi malinconici e funky su una drum machine che rulla. » ellipsized (« … »)
+#4 LAYOUT CUT « Per farti un'idea: Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#4 LAYOUT CUT « La techno acid: una linea che squittisce e si contorce (la famosa TB-303 di Roland) gira in loop su una cassa 909 che picchia. » ellipsized (« … »)
+#4 LAYOUT CUT « Per farti un'idea: Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#4 LAYOUT CUT « La techno delle serate di oggi, più veloce e più dura: una cassa distorta seguita da un rumble, e sirene da rave. » ellipsized (« … »)
+#4 LAYOUT CUT « Per farti un'idea: Sara Landry & Alt8 – Heaven (2024) » ellipsized (« … »)
+#4 LAYOUT CUT « La techno più nera: rumori di metallo e di macchine, come una fabbrica, su una cassa distorta che rimbomba. » ellipsized (« … »)
+#4 > glisse 294 1100 294 300
+#4 DOIGT wizard_style_hard_techno « Hard techno »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE bb72f74210 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « I rave belgi e olandesi del 1991: un enorme synth che urla (l'“hoover”) gira in loop su una 909 secca. » ellipsized (« … »)
+#5 LAYOUT CUT « L'hardcore acid: la 303 scatenata su una cassa gabber distorta, a 185 BPM. Suona quasi ogni passo, salta d'ottava, e il suo filtro si apre e si chiude per tutto il brano. » ellipsized (« … »)
+#5 LAYOUT CUT « Una musica elettronica euforica: accordi luminosi suonati in piccoli colpi veloci e una melodia che dà i brividi. » ellipsized (« … »)
+#5 LAYOUT CUT « Una techno fine e ipnotica: piccoli clic precisi, un basso discreto e loop che cambiano a piccoli tocchi. » ellipsized (« … »)
+#5 LAYOUT CUT « Per farti un'idea: Ricardo Villalobos – Fizheuer Zieheuer (2006) » ellipsized (« … »)
+#5 LAYOUT CUT « L'hardcore di Rotterdam, il più veloce di tutti: una cassa ultra-distorta che fa anche il basso, e sirene stridenti. » ellipsized (« … »)
+#5 > touche 294 769
+#5 DOIGT wizard_style_acidcore « Acidcore »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7291b321a0 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 322 907
+#6 DOIGT wizard_style_play_acidcore «  Crea e ascolta »
+#7 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 41eeb29bbd | project=p-6b4419f7 no tuto
+#7 SON Son : le morceau joue (partie « G »).
+#7 > touche 435 452
+#7 DOIGT simple_alone_acid « Ascolta “Acid 303” da solo, in loop »
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9f31ab90e6 | project=p-6b4419f7 no tuto
+#8 SON Son : la musique du projet joue en boucle.
+#8 > touche 200 433
+#8 DOIGT simple_track_acid « Acid 303 »
+#9 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 264ebf98e4 | project=p-6b4419f7 no tuto
+#9 SON Son : la musique du projet joue en boucle.
+#9 LAYOUT OVERLAP « Suono di: Acid 303 » over the touchable « Chiudi pannello » (201 x 28 dp)
+#9 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi pannello » (45 x 20 dp)
+#9 LAYOUT OVERLAP « Tocca un suono: sostituisce quello di questa traccia in tutto il brano. » over the touchable « Chiudi pannello » (358 x 36 dp)
+#9 LAYOUT OVERLAP « Classici » over the touchable « Chiudi pannello » (62 x 24 dp)
+#9 LAYOUT OVERLAP « Acid di base » over the touchable « Chiudi pannello » (83 x 17 dp)
+#9 LAYOUT OVERLAP « Brillante » over the touchable « Chiudi pannello » (50 x 16 dp)
+#9 LAYOUT OVERLAP « Gorgogliante » over the touchable « Chiudi pannello » (88 x 17 dp)
+#9 LAYOUT OVERLAP « Brillante · pungente » over the touchable « Chiudi pannello » (118 x 16 dp)
+#9 LAYOUT OVERLAP « Da Funk » over the touchable « Chiudi pannello » (54 x 17 dp)
+#9 LAYOUT OVERLAP « Cavo » over the touchable « Chiudi pannello » (30 x 16 dp)
+#9 LAYOUT OVERLAP « A caso » over the touchable « Chiudi pannello » (47 x 20 dp)
+#9 LAYOUT OVERLAP « Tieni questo suono » over the touchable « Chiudi pannello » (86 x 40 dp)
+#9 LAYOUT OVERLAP « “Tieni questo suono” lo salva nei tuoi preferiti, per tutti i tuoi progetti. » over the touchable « Chiudi pannello » (334 x 36 dp)
+#9 > touche 294 937
+#9 DOIGT acid_sounds_1 « Gorgogliante »
+#10 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b0a7f9774b | project=p-6b4419f7 no tuto
+#10 SON Son : la musique du projet joue en boucle.
+#10 > touche 200 433
+#10 DOIGT simple_track_acid « Acid 303 »
+#11 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE ec32e7a0e5 | project=p-6b4419f7 no tuto
+#11 SON Son : la musique du projet joue en boucle.
+#11 > touche 60 747
+#11 DOIGT acid_sounds_back
+#11 DIALOGUE 0.3 s
+#12 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 3251d9ca57 | project=p-6b4419f7 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 LAYOUT OVERLAP « Cerca un suono (rullante, conga, sirena…) » over the touchable « Chiudi pannello » (246 x 48 dp)
+#12 LAYOUT OVERLAP « Classici » over the touchable « Chiudi pannello » (60 x 24 dp)
+#12 LAYOUT OVERLAP « 3 suoni » over the touchable « Chiudi pannello » (44 x 18 dp)
+#12 LAYOUT OVERLAP « Sporchi » over the touchable « Chiudi pannello » (60 x 24 dp)
+#12 LAYOUT OVERLAP « 2 suoni » over the touchable « Chiudi pannello » (44 x 18 dp)
+#12 LAYOUT OVERLAP « Morbido » over the touchable « Chiudi pannello » (66 x 24 dp)
+#12 > touche 294 937
+#12 DOIGT acid_sounds_folder_Sales « Sporchi »
+#12 DIALOGUE 0.3 s
+#13 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 78b48a25a8 | project=p-6b4419f7 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 LAYOUT OVERLAP « Sporchi » over the touchable « Chiudi pannello » (61 x 24 dp)
+#13 LAYOUT OVERLAP « Urlatore » over the touchable « Chiudi pannello » (54 x 17 dp)
+#13 LAYOUT OVERLAP « Brillante · distorto » over the touchable « Chiudi pannello » (108 x 16 dp)
+#13 LAYOUT OVERLAP « Quadra saturata » over the touchable « Chiudi pannello » (108 x 17 dp)
+#13 LAYOUT OVERLAP « Cavo · distorto » over the touchable « Chiudi pannello » (88 x 16 dp)
+#13 > touche 294 1036
+#13 DOIGT acid_sounds_4 « Quadra saturata »
+#13 DIALOGUE 0.3 s
+#14 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 06f239eab5 | project=p-6b4419f7 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 > touche 200 433
+#14 DOIGT simple_track_acid « Acid 303 »
+#15 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 2bbbb7ded0 | project=p-6b4419f7 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > touche 432 1134
+#15 DOIGT acid_sounds_save « Tieni questo suono »
+#15 DIALOGUE 0.3 s
+#16 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE c0be081fee | project=p-6b4419f7 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 516 628
+#16 DOIGT name_clear
+#16 DIALOGUE 0.2 s
+#17 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 8aac967531 | project=p-6b4419f7 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 LAYOUT CONTRAST « Nome del suono » 2.19:1 (needs 4.5:1, 16 sp)
+#17 > ecris Basso sporco
+#17 DIALOGUE 0.2 s
+#18 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE e6b1302793 | project=p-6b4419f7 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 294 621
+#18 DOIGT acid_sounds_name_field « Nome del suono »
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 8aac967531 | project=p-6b4419f7 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > ecris Basso sporco
+#19 DIALOGUE 0.2 s
+#20 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 440730abdf | project=p-6b4419f7 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 507 742
+#20 DOIGT acid_sounds_name_ok « Tieni »
+#20 DIALOGUE 0.2 s
+#21 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE f3293be0da | project=p-6b4419f7 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 LAYOUT OVERLAP « Già nei tuoi preferiti » over the touchable « Chiudi pannello » (78 x 40 dp)
+#21 > touche 60 912
+#21 DOIGT acid_sounds_back
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 12e7f2c600 | project=p-6b4419f7 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 LAYOUT OVERLAP « Preferiti » over the touchable « Chiudi pannello » (61 x 24 dp)
+#22 LAYOUT OVERLAP « 1 suono » over the touchable « Chiudi pannello » (45 x 18 dp)
+#22 > touche 294 805
+#22 DOIGT acid_sounds_shelf_mine « Preferiti »
+#22 DIALOGUE 0.3 s
+#23 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 574cc3e6f1 | project=p-6b4419f7 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 LAYOUT OVERLAP « Preferiti » over the touchable « Chiudi pannello » (64 x 24 dp)
+#23 LAYOUT OVERLAP « Basso sporco » over the touchable « Chiudi pannello » (92 x 17 dp)
+#23 > appui-long 250 1098
+#23 DOIGT acid_sounds_fav_0 « Basso sporco »
+#23 DIALOGUE 0.2 s
+#24 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 331bc14843 | project=p-6b4419f7 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 LAYOUT OVERLAP « Suono salvato nei tuoi preferiti: “Basso sporco”. » over the touchable « Cambia il suono di Batteria » (236 x 20 dp)
+#24 LAYOUT OVERLAP « Suono salvato nei tuoi preferiti: “Basso sporco”. » over the touchable « Ascolta “Batteria” da solo, in loop Asco » (44 x 20 dp)
+#24 LAYOUT OVERLAP « Capito » floats over the touchable « Ascolta “Batteria” da solo, in loop Asco » (9 x 4 dp)
+#24 > touche 506 402
+#24 DOIGT notice_close « Capito »
+#25 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4aea82129d | project=p-6b4419f7 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 510 439
+#25 DOIGT simple_volume_acid
+#26 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 4ebe4e2db5 | project=p-6b4419f7 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 LAYOUT OVERLAP « Acid 303 » over the touchable « Chiudi pannello » (95 x 28 dp)
+#26 LAYOUT OVERLAP « Volume » over the touchable « Chiudi pannello » (57 x 24 dp)
+#26 LAYOUT OVERLAP « Normale » over the touchable « Chiudi pannello » (58 x 17 dp)
+#26 LAYOUT OVERLAP « Ferma » over the touchable « Chiudi pannello » (43 x 20 dp)
+#26 LAYOUT OVERLAP «   Cambia il suono » over the touchable « Chiudi pannello » (117 x 20 dp)
+#26 LAYOUT OVERLAP «   Elimina la traccia (si può annullare) » over the touchable « Chiudi pannello » (247 x 20 dp)
+#26 > touche 512 769
+#26 DOIGT dans:simple_track_sheet « Chiudi »
+#27 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 06f239eab5 | project=p-6b4419f7 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 294 492
+#27 DOIGT guide_bar « Guida »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 948a8ad02c | project=p-6b4419f7 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > glisse 294 850 294 250
+#28 DOIGT rien (texte « Piano: Intro → Groove → Build-up → Drop  »)
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9be440f919 | project=p-6b4419f7 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT CUT « A · Intro, E · Groove 2, F · Groove 3, B · Groove, C · Drop, I · Drop 2, J · Drop 3, D · Break, K · Drop 4, L · Fine » ellipsized (« … »)
+#29 LAYOUT OVERLAP « Tocca una parte per regolarne la durata; ▶ suona il brano da lì. » over the touchable « Tempo: 185 battiti al minuto Cambia il t » (77 x 4 dp)
+#29 LAYOUT OVERLAP « Tocca una parte per regolarne la durata; ▶ suona il brano da lì. » over the touchable « Suona da una parte » (155 x 4 dp)
+#29 > touche 510 780
+#29 DOIGT part_menu_1
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 4f980d6dbf | project=p-6b4419f7 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT OVERLAP « Parte 2 · E · Groove 2 » over the touchable « Chiudi pannello » (218 x 28 dp)
+#30 LAYOUT OVERLAP « 7 batt. » over the touchable « Chiudi pannello » (44 x 17 dp)
+#30 LAYOUT OVERLAP « Ritorna in più punti del brano (2). Modifica: » over the touchable « Chiudi pannello » (284 x 20 dp)
+#30 LAYOUT OVERLAP « Solo questa » over the touchable « Chiudi pannello » (81 x 20 dp)
+#30 LAYOUT OVERLAP « Tutte le 2 » over the touchable « Chiudi pannello » (62 x 20 dp)
+#30 LAYOUT OVERLAP « Fill alla fine » over the touchable « Chiudi pannello » (78 x 20 dp)
+#30 LAYOUT OVERLAP « Break dopo · 4 batt. » over the touchable « Chiudi pannello » (98 x 40 dp)
+#30 LAYOUT OVERLAP « Break dopo · 8 batt. » over the touchable « Chiudi pannello » (98 x 40 dp)
+#30 LAYOUT OVERLAP « Build-up prima · 4 batt. » over the touchable « Chiudi pannello » (123 x 40 dp)
+#30 LAYOUT OVERLAP « Build-up prima · 8 batt. » over the touchable « Chiudi pannello » (122 x 40 dp)
+#30 LAYOUT OVERLAP « Fade in » over the touchable « Chiudi pannello » (49 x 20 dp)
+#30 LAYOUT OVERLAP « Fade out » over the touchable « Chiudi pannello » (58 x 20 dp)
+#30 LAYOUT OVERLAP « Aggiungi un finale » over the touchable « Chiudi pannello » (125 x 20 dp)
+#30 LAYOUT OVERLAP « Aggiungi una strofa » over the touchable « Chiudi pannello » (91 x 40 dp)
+#30 LAYOUT OVERLAP « Energia: 3 » over the touchable « Chiudi pannello » (68 x 20 dp)
+#30 LAYOUT OVERLAP « 1 · pad » over the touchable « Chiudi pannello » (43 x 20 dp)
+#30 LAYOUT OVERLAP « 2 · + basso » over the touchable « Chiudi pannello » (75 x 20 dp)
+#30 LAYOUT OVERLAP « 3 · + batteria » over the touchable « Chiudi pannello » (85 x 20 dp)
+#30 LAYOUT OVERLAP « 4 · a tutta » over the touchable « Chiudi pannello » (64 x 20 dp)
+#30 LAYOUT OVERLAP « Lunghezza » over the touchable « Chiudi pannello » (74 x 20 dp)
+#30 LAYOUT OVERLAP « ×2 » over the touchable « Chiudi pannello » (18 x 20 dp)
+#30 LAYOUT OVERLAP « battute » over the touchable « Chiudi pannello » (43 x 18 dp)
+#30 LAYOUT OVERLAP « OK » over the touchable « Chiudi pannello » (21 x 20 dp)
+#30 LAYOUT OVERLAP « Parte » over the touchable « Chiudi pannello » (35 x 20 dp)
+#30 LAYOUT OVERLAP « Rinomina » over the touchable « Chiudi pannello » (65 x 20 dp)
+#30 LAYOUT OVERLAP « Sposta su » over the touchable « Chiudi pannello » (68 x 20 dp)
+#30 LAYOUT OVERLAP « Sposta giù » over the touchable « Chiudi pannello » (73 x 20 dp)
+#30 > glisse 294 1000 294 300
+#30 DOIGT rien
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 82f1a43a32 | project=p-6b4419f7 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 LAYOUT OVERLAP « Duplica » over the touchable « Chiudi pannello » (52 x 20 dp)
+#31 LAYOUT OVERLAP « Inserisci dopo » over the touchable « Chiudi pannello » (97 x 20 dp)
+#31 LAYOUT OVERLAP « Togli » over the touchable « Chiudi pannello » (34 x 20 dp)
+#31 LAYOUT OVERLAP « Cosa suona » over the touchable « Chiudi pannello » (80 x 20 dp)
+#31 > touche 294 1179
+#31 DOIGT part_what_plays_1 « Cosa suona »
+#31 DIALOGUE 0.3 s
+#32 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 9374869773 | project=p-6b4419f7 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 254 309
+#32 DOIGT rien (texte « 2. E · Groove 2 : Batteria, Acid 303, Ri »)
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 9374869773 | project=p-6b4419f7 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > glisse 294 1100 294 150
+#33 DOIGT rien
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:what_plays | MODE simple | EMPREINTE cee8c0d5f5 | project=p-6b4419f7 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > glisse 294 1100 294 150
+#34 DOIGT rien
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 265c3209ca | project=p-6b4419f7 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > glisse 294 1100 294 300
+#35 DOIGT rien (texte « Compressore · Saturazione · Soft clipper »)
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 98b9068f7f | project=p-6b4419f7 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 449 765
+#36 DOIGT act_fx_1_go « Modifica »
+#36 DIALOGUE 0.6 s
+#37 ROUTE dialogue:effects_box_1 | MODE simple | EMPREINTE 200e99e64f | project=p-6b4419f7 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 294 408
+#37 DOIGT fx_chip_1_1 « 2. Eco ping-pong »
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:effects_box_1 | MODE simple | EMPREINTE b5df32c890 | project=p-6b4419f7 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 160 1026 280 1026
+#38 DOIGT fxp_1_1_3 « Mix »
+#38 DIALOGUE 0.6 s
+#39 ROUTE dialogue:effects_box_1 | MODE simple | EMPREINTE f909540162 | project=p-6b4419f7 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 485 1206
+#39 DOIGT fx_close « Chiudi »
+#39 DIALOGUE 3.0 s
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE af3f2b6faf | project=p-6b4419f7 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 414 1158
+#40 DOIGT tab_simple_Mix « Mix »
+#41 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 4027ace574 | project=p-6b4419f7 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 216 486
+#41 DOIGT rien (texte « Acid 303 »)
+#42 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 88348ff3fa | project=p-6b4419f7 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 54 1158
+#42 DOIGT tab_simple_Morceau « Il mio brano »
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE af3f2b6faf | project=p-6b4419f7 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 200 780
+#43 DOIGT song_section_open_1 « B · Groove »
+#44 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 94c64c18b2 | project=p-6b4419f7 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 543 114
+#44 DOIGT help_labels_button « Etichetta la schermata »
+#44 AIDE help_labels_button
+#45 ROUTE help_labels | MODE simple | EMPREINTE 22da1ca871 | project=p-6b4419f7 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 LAYOUT OVERLAP « Tempo » over « Suona, registra » (14 x 13 dp)
+#45 LAYOUT OVERLAP « Suona questa parte » over « I miei progetti » (87 x 18 dp)
+#45 LAYOUT OVERLAP « Suona · pressione lunga: Fill » over the touchable « Suona da questa parte » (48 x 33 dp)
+#45 LAYOUT OVERLAP « Suona · pressione lunga: Fill » over the touchable « Nascondi i pezzi » (46 x 33 dp)
+#45 LAYOUT OVERLAP « La Guida: a che punto è il tuo brano » over the touchable « Altre azioni » (125 x 30 dp)
+#45 LAYOUT OVERLAP « Parti e tracce » over the touchable « Annulla l'ultima azione » (56 x 18 dp)
+#45 LAYOUT OVERLAP « Ritmo » over the touchable « Ripristina » (36 x 18 dp)
+#45 LAYOUT OVERLAP « Suona, registra » over the touchable « Ferma Ferma » (53 x 18 dp)
+#45 LAYOUT OVERLAP « Suona, registra » over the touchable « Tempo: 185 battiti al minuto Cambia il t » (29 x 18 dp)
+#45 LAYOUT OVERLAP « Volumi » over the touchable « Più scelte » (44 x 18 dp)
+#45 LAYOUT OVERLAP « File o video » over the touchable « Più scelte » (56 x 16 dp)
+#45 LAYOUT OVERLAP « Nascondi le etichette » over the touchable « Apri la Guida chiuso » (126 x 9 dp)
+#45 LAYOUT OVERLAP « 🐞 Segnala un bug » over the touchable « Apri la Guida chiuso » (105 x 9 dp)
+#45 LAYOUT CONTRAST « Ritmo » 3.53:1 (needs 4.5:1, 13 sp)
+#45 > touche 171 968
+#45 DOIGT help_labels_hide « Nascondi le etichette »
+#45 AIDE help_labels_hide
+#46 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c9ada5da3f | project=p-6b4419f7 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 516 1062
+#46 DOIGT thumb_more « Più scelte »
+#47 ROUTE plus | MODE simple | EMPREINTE e082cd1e38 | project=p-6b4419f7 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 294 612
+#47 DOIGT tool_Aide « Aiuto »
+#48 ROUTE help_page | MODE simple | EMPREINTE 9ad58876fa | project=p-6b4419f7 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 294 630
+#48 DOIGT help_steps « Apri la Guida del mio brano »
+#48 AIDE help_steps
+#49 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 02b288c83b | project=p-6b4419f7 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > glisse 294 900 294 600
+#49 DOIGT rien
+#50 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1031fea67e | project=p-6b4419f7 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT CUT « Le note che stanno bene insieme in un brano, dalla più grave alla più acuta. Ascolta: una scala suonata nota per nota, salendo. » ellipsized (« … »)
+#50 LAYOUT CONTRAST « Non proporre più » 1.60:1 (needs 4.5:1, 14 sp)
+#50 > touche 294 492
+#50 DOIGT guide_bar « Guida »
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aff441452a | project=p-6b4419f7 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 363 42
+#51 DOIGT top_mode « Modalità Semplice. Tocca per cambiare mo »
+#52 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 94e6087161 | project=p-6b4419f7 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « Per iniziare: 5 schede, pulsanti grandi e parole di tutti i giorni. » 3.27:1 (needs 4.5:1, 16 sp)
+#52 > touche 294 813
+#52 DOIGT mode_card_pro « Pro »
+#53 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 966fb5cf12 | project=p-6b4419f7 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT CONTRAST « Volume » 2.06:1 (needs 4.5:1, 13 sp)
+#53 LAYOUT TARGET « Suono di Batteria Muta Batteria attivo » 40 x 22 dp (touch 48 x 48)
+#53 LAYOUT TARGET « Ascolta solo la traccia Batteria disattivo » 40 x 22 dp (touch 48 x 48)
+#53 LAYOUT TARGET « Suono di Acid 303 Muta Acid 303 attivo » 40 x 22 dp (touch 48 x 48)
+#53 LAYOUT TARGET « Ascolta solo la traccia Acid 303 disattivo » 40 x 22 dp (touch 48 x 48)
+#53 LAYOUT TARGET « Suono di Riser Muta Riser attivo » 40 x 22 dp (touch 48 x 48)
+#53 LAYOUT TARGET « Ascolta solo la traccia Riser disattivo » 40 x 22 dp (touch 48 x 48)
+#53 > touche 72 501
+#53 DOIGT timeline_name_acid « Acid 303 »
+#54 ROUTE dialogue:acid_sound_sheet | MODE pro | EMPREINTE fa22ac5774 | project=p-6b4419f7 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 LAYOUT OVERLAP « Sega · distorto » over the touchable « Chiudi pannello » (87 x 16 dp)
+#54 LAYOUT OVERLAP « Quadra · distorto » over the touchable « Chiudi pannello » (100 x 16 dp)
+#54 > touche 512 756
+#54 DOIGT acid_sound_close « Chiudi »
+#55 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ab31d0efba | project=p-6b4419f7 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > appui-long 72 501
+#55 DOIGT timeline_name_acid « Acid 303 »
+#56 ROUTE dialogue:acid_sound_sheet | MODE pro | EMPREINTE fa22ac5774 | project=p-6b4419f7 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 512 756
+#56 DOIGT acid_sound_close « Chiudi »
+#57 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ab31d0efba | project=p-6b4419f7 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 268 183
+#57 DOIGT structure_parts « Parti »
+#58 ROUTE session/tab_Structure | MODE pro | EMPREINTE dea019bfcd | project=p-6b4419f7 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 174 1158
+#58 DOIGT tab_Sons « Suoni »
+#59 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5ec8dda432 | project=p-6b4419f7 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 239 183
+#59 DOIGT sons_Acide « Acid 303 »
+#60 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 39e220c16d | project=p-6b4419f7 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT CONTRAST « Battuta » 1.22:1 (needs 4.5:1, 13 sp)
+#60 > touche 294 1158
+#60 DOIGT tab_Mix « Mix »
+#61 ROUTE console/tab_Mix | MODE pro | EMPREINTE a07f6435ec | project=p-6b4419f7 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 204 275
+#61 DOIGT strip_more_1 « Acid 303 »
+#62 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ac282a3964 | project=p-6b4419f7 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT OVERLAP « Muto » over the touchable « Chiudi pannello » (35 x 20 dp)
+#62 LAYOUT OVERLAP « Solo » over the touchable « Chiudi pannello » (31 x 20 dp)
+#62 LAYOUT OVERLAP « +0,0 dB » over the touchable « Chiudi pannello » (54 x 17 dp)
+#62 LAYOUT OVERLAP « Pan » over the touchable « Chiudi pannello » (28 x 24 dp)
+#62 LAYOUT OVERLAP « ? » over the touchable « Chiudi pannello » (7 x 15 dp)
+#62 LAYOUT OVERLAP « Centro » over the touchable « Chiudi pannello » (45 x 17 dp)
+#62 LAYOUT OVERLAP «  Cosa si muove (2) » over the touchable « Chiudi pannello » (105 x 40 dp)
+#62 LAYOUT OVERLAP «  Curve » over the touchable « Chiudi pannello » (44 x 20 dp)
+#62 LAYOUT OVERLAP « Effetti » over the touchable « Chiudi pannello » (40 x 20 dp)
+#62 LAYOUT OVERLAP « Effetti presenti: 4 su 8 » over the touchable « Chiudi pannello » (150 x 20 dp)
+#62 LAYOUT OVERLAP « 1. Saturazione » over the touchable « Chiudi pannello » (90 x 20 dp)
+#62 LAYOUT OVERLAP « Suona in: » over the touchable « Chiudi pannello » (55 x 18 dp)
+#62 LAYOUT OVERLAP « Tutto » over the touchable « Chiudi pannello » (35 x 20 dp)
+#62 LAYOUT OVERLAP « A · Intro » over the touchable « Chiudi pannello » (53 x 20 dp)
+#62 LAYOUT OVERLAP « B · Groove » over the touchable « Chiudi pannello » (70 x 20 dp)
+#62 LAYOUT OVERLAP « C · Drop » over the touchable « Chiudi pannello » (6 x 20 dp)
+#62 LAYOUT OVERLAP « 2. Eco ping-pong » over the touchable « Chiudi pannello » (118 x 20 dp)
+#62 LAYOUT OVERLAP « 3. EQ parametrico » over the touchable « Chiudi pannello » (122 x 20 dp)
+#62 LAYOUT OVERLAP « Suona in: » over the touchable « Chiudi pannello » (55 x 12 dp)
+#62 LAYOUT OVERLAP « Tutto » over the touchable « Chiudi pannello » (35 x 13 dp)
+#62 LAYOUT OVERLAP « A · Intro » over the touchable « Chiudi pannello » (53 x 13 dp)
+#62 LAYOUT OVERLAP « B · Groove » over the touchable « Chiudi pannello » (70 x 13 dp)
+#62 LAYOUT OVERLAP « C · Drop » over the touchable « Chiudi pannello » (6 x 13 dp)
+#62 > glisse 40 1150 40 200
+#62 DOIGT rien
+#63 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2b80721e09 | project=p-6b4419f7 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 LAYOUT OVERLAP « 4. Allargatore » over the touchable « Chiudi pannello » (92 x 20 dp)
+#63 LAYOUT OVERLAP « Un effetto può suonare solo in certe parti: tocca le loro lettere. » over the touchable « Chiudi pannello » (328 x 36 dp)
+#63 LAYOUT OVERLAP «   Aggiungi un effetto » over the touchable « Chiudi pannello » (137 x 20 dp)
+#63 LAYOUT OVERLAP « Regolato anche su questo suono: » over the touchable « Chiudi pannello » (228 x 20 dp)
+#63 LAYOUT OVERLAP « Eco comune » over the touchable « Chiudi pannello » (82 x 20 dp)
+#63 LAYOUT OVERLAP « 12% » over the touchable « Chiudi pannello » (33 x 17 dp)
+#63 LAYOUT OVERLAP « Atmosfere già pronte » over the touchable « Chiudi pannello » (142 x 20 dp)
+#63 LAYOUT OVERLAP « Per: Acid 303 » over the touchable « Chiudi pannello » (92 x 20 dp)
+#63 LAYOUT OVERLAP « Preferiti » over the touchable « Chiudi pannello » (54 x 20 dp)
+#63 LAYOUT OVERLAP « Ambiente » over the touchable « Chiudi pannello » (65 x 20 dp)
+#63 LAYOUT OVERLAP « Stile: » over the touchable « Chiudi pannello » (30 x 18 dp)
+#63 LAYOUT OVERLAP « Acid » over the touchable « Chiudi pannello » (31 x 20 dp)
+#63 LAYOUT OVERLAP « Techno » over the touchable « Chiudi pannello » (51 x 20 dp)
+#63 LAYOUT OVERLAP « DnB » over the touchable « Chiudi pannello » (28 x 20 dp)
+#63 LAYOUT OVERLAP « Dubstep » over the touchable « Chiudi pannello » (57 x 20 dp)
+#63 LAYOUT OVERLAP « Dub profondo » over the touchable « Chiudi pannello » (94 x 20 dp)
+#63 LAYOUT OVERLAP « Basso grasso » over the touchable « Chiudi pannello » (93 x 20 dp)
+#63 LAYOUT OVERLAP « Wob dubstep » over the touchable « Chiudi pannello » (90 x 20 dp)
+#63 LAYOUT OVERLAP « Croccante » over the touchable « Chiudi pannello » (70 x 20 dp)
+#63 LAYOUT OVERLAP « Aereo a reazione » over the touchable « Chiudi pannello » (114 x 20 dp)
+#63 LAYOUT OVERLAP « Pompa » over the touchable « Chiudi pannello » (48 x 20 dp)
+#63 > glisse 40 1150 40 200
+#63 DOIGT fx_preset_wob_dubstep « Wob dubstep »
+#64 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 47d6fd8abe | project=p-6b4419f7 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT OVERLAP « Dub profondo » over the touchable « Chiudi pannello » (94 x 11 dp)
+#64 LAYOUT OVERLAP « Basso grasso » over the touchable « Chiudi pannello » (93 x 11 dp)
+#64 LAYOUT OVERLAP « Nessun effetto » over the touchable « Chiudi pannello » (100 x 20 dp)
+#64 LAYOUT OVERLAP « Tocca un'atmosfera per provarla: puoi sempre tornare indietro con Annulla. » over the touchable « Chiudi pannello » (327 x 36 dp)
+#64 LAYOUT OVERLAP « Tieni il dito su un'atmosfera per ascoltarla; lascia e il suono torna. » over the touchable « Chiudi pannello » (359 x 36 dp)
+#64 LAYOUT OVERLAP « Pad XY, su-giù: » over the touchable « Chiudi pannello » (93 x 18 dp)
+#64 LAYOUT OVERLAP « Spazio » over the touchable « Chiudi pannello » (47 x 20 dp)
+#64 LAYOUT OVERLAP « Sporco » over the touchable « Chiudi pannello » (49 x 20 dp)
+#64 LAYOUT OVERLAP « Movimento » over the touchable « Chiudi pannello » (76 x 20 dp)
+#64 LAYOUT OVERLAP « ↑ Lontano » over the touchable « Chiudi pannello » (68 x 16 dp)
+#64 LAYOUT OVERLAP « ← Scuro » over the touchable « Chiudi pannello » (53 x 16 dp)
+#64 LAYOUT OVERLAP « ↓ Secco » over the touchable « Chiudi pannello » (55 x 16 dp)
+#64 LAYOUT OVERLAP « Brillante → » over the touchable « Chiudi pannello » (71 x 16 dp)
+#64 LAYOUT OVERLAP « Fai scorrere il dito per strapazzare il suono dal vivo. Doppio tocco: torna al suono di partenza. » over the touchable « Chiudi pannello » (314 x 36 dp)
+#64 LAYOUT OVERLAP « Colore » over the touchable « Chiudi pannello » (39 x 24 dp)
+#64 LAYOUT OVERLAP « Neutro » over the touchable « Chiudi pannello » (10 x 14 dp)
+#64 LAYOUT OVERLAP « Sporco » over the touchable « Chiudi pannello » (41 x 24 dp)
+#64 LAYOUT OVERLAP « 0 » over the touchable « Chiudi pannello » (7 x 14 dp)
+#64 LAYOUT OVERLAP « Movimento » over the touchable « Chiudi pannello » (65 x 24 dp)
+#64 LAYOUT OVERLAP « Spazio » over the touchable « Chiudi pannello » (40 x 24 dp)
+#64 LAYOUT OVERLAP « Reverb ed eco comuni » over the touchable « Chiudi pannello » (151 x 20 dp)
+#64 LAYOUT OVERLAP « Mandata reverb » over the touchable « Chiudi pannello » (105 x 5 dp)
+#64 > touche 512 108
+#64 DOIGT strip_sheet_close « Chiudi »
+#65 ROUTE console/tab_Mix | MODE pro | EMPREINTE 79b032b3be | project=p-6b4419f7 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 54 1158
+#65 DOIGT tab_Structure « Struttura »
+#66 ROUTE session/tab_Structure | MODE pro | EMPREINTE dea019bfcd | project=p-6b4419f7 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 > touche 120 186
+#66 DOIGT structure_timeline « Linea del tempo »
+#67 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ab31d0efba | project=p-6b4419f7 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 380 535
+#67 DOIGT rien
+#68 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 966fb5cf12 | project=p-6b4419f7 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 147 1062
+#68 DOIGT thumb_undo « Annulla l'ultima azione »
+#69 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 8968d3c346 | project=p-6b4419f7 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > glisse 480 535 200 535
+#69 DOIGT rien
+#70 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE a3bda71944 | project=p-6b4419f7 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > glisse 480 535 200 535
+#70 DOIGT rien
+#71 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 35f34f5dd5 | project=p-6b4419f7 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > glisse 480 535 200 535
+#71 DOIGT rien
+#72 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE a3bda71944 | project=p-6b4419f7 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > glisse 480 535 300 535
+#72 DOIGT rien
+#73 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dca9f6eb47 | project=p-6b4419f7 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 270 535
+#73 DOIGT rien
+#74 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ffa6d78b5a | project=p-6b4419f7 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > touche 387 535
+#74 DOIGT rien
+#75 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 254e80c71c | project=p-6b4419f7 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 460 535
+#75 DOIGT rien
+#76 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 0a41d198f7 | project=p-6b4419f7 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > glisse 480 330 240 330
+#76 DOIGT rien
+#77 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ffa6d78b5a | project=p-6b4419f7 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 398 535
+#77 DOIGT rien
+#78 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d272665958 | project=p-6b4419f7 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 460 535
+#78 DOIGT rien
+#79 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 0a41d198f7 | project=p-6b4419f7 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 294 1158
+#79 DOIGT tab_Mix « Mix »
+#80 ROUTE console/tab_Mix | MODE pro | EMPREINTE 445f6d8e94 | project=p-6b4419f7 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 423 876
+#80 DOIGT automation_entry_overview « Cosa suona »
+#81 ROUTE dialogue:what_plays | MODE pro | EMPREINTE 2b2f77cdc1 | project=p-6b4419f7 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 485 1206
+#81 DOIGT what_plays_close « Chiudi »
+#82 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2646c4ed9a | project=p-6b4419f7 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 534 1158
+#82 DOIGT tab_Plus « Altro »
+#83 ROUTE plus/tab_Plus | MODE pro | EMPREINTE aac7798686 | project=p-6b4419f7 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > glisse 294 900 294 200
+#83 DOIGT tool_Reglages « Impostazioni »
+#84 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 964524ad4b | project=p-6b4419f7 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 LAYOUT OVERLAP « Impostazioni » over the touchable « Tempo: 185 BPM Cambia il tempo » (15 x 4 dp)
+#84 LAYOUT OVERLAP « Impostazioni » over the touchable « Suona da una parte » (67 x 4 dp)
+#84 > touche 294 287
+#84 DOIGT plus_mode « Passa alla modalità Semplice »
+#85 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 9ee2907b2e | project=p-6b4419f7 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 516 1062
+#85 DOIGT rien
+#86 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 757cc3cf5f | project=p-6b4419f7 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > touche 294 287
+#86 DOIGT plus_mode « Passa alla modalità Semplice »
+#87 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 9ee2907b2e | project=p-6b4419f7 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 294 585
+#87 DOIGT mode_card_simple « Semplice »
+#88 ROUTE plus | MODE simple | EMPREINTE eb59b40b7b | project=p-6b4419f7 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 516 1062
+#88 DOIGT thumb_more « Più scelte »
+#89 ROUTE plus | MODE simple | EMPREINTE 73e1616c4f | project=p-6b4419f7 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > touche 481 486
+#89 DOIGT plus_mine « La mia libreria »
+#89 DIALOGUE 0.3 s
+#90 ROUTE dialogue:library | MODE simple | EMPREINTE 56687b25e1 | project=p-6b4419f7 no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 > touche 546 48
+#90 DOIGT library_close
+#90 DIALOGUE 0.2 s
+#91 ROUTE plus | MODE simple | EMPREINTE eb59b40b7b | project=p-6b4419f7 no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 > touche 294 486
+#91 DOIGT plus_library « Libreria suoni »
+#91 DIALOGUE 0.3 s
+#92 ROUTE dialogue:library | MODE simple | EMPREINTE 70ff21fe89 | project=p-6b4419f7 no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 > retour
+#92 RETOUR
+#92 DIALOGUE 0.2 s
+#93 ROUTE plus | MODE simple | EMPREINTE 24d483805d | project=p-6b4419f7 no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 54 1158
+#93 DOIGT tab_simple_Morceau « Il mio brano »
+#94 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c9ada5da3f | project=p-6b4419f7 no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > glisse 294 300 294 900
+#94 DOIGT rien
+#95 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d6151a1458 | project=p-6b4419f7 no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 219 452
+#95 DOIGT simple_track_acid « Acid 303 »
+#96 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE f3293be0da | project=p-6b4419f7 no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 > touche 432 1200
+#96 DOIGT acid_sounds_save « Già nei tuoi preferiti »
+#97 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE f3293be0da | project=p-6b4419f7 no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 60 912
+#97 DOIGT acid_sounds_back
+#97 DIALOGUE 0.2 s
+#98 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 12e7f2c600 | project=p-6b4419f7 no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 > touche 294 805
+#98 DOIGT acid_sounds_shelf_mine « Preferiti »
+#98 DIALOGUE 0.2 s
+#99 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 574cc3e6f1 | project=p-6b4419f7 no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > touche 516 1098
+#99 DOIGT acid_sounds_sound_remove_0
+#99 DIALOGUE 0.2 s
+#100 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 3251d9ca57 | project=p-6b4419f7 no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 > touche 432 1134
+#100 DOIGT acid_sounds_save « Tieni questo suono »
+#100 DIALOGUE 0.2 s
+#101 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE c0be081fee | project=p-6b4419f7 no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 > retour
+#101 RETOUR
+#101 DIALOGUE 0.2 s
+#102 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 3251d9ca57 | project=p-6b4419f7 no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 > touche 432 1134
+#102 DOIGT acid_sounds_save « Tieni questo suono »
+#102 DIALOGUE 0.3 s
+#103 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE c0be081fee | project=p-6b4419f7 no tuto
+#103 SON Son : la musique du projet joue en boucle.
+#103 > touche 516 628
+#103 DOIGT name_clear
+#103 DIALOGUE 0.2 s
+#104 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 8aac967531 | project=p-6b4419f7 no tuto
+#104 SON Son : la musique du projet joue en boucle.
+#104 > touche 250 621
+#104 DOIGT acid_sounds_name_field « Nome del suono »
+#104 DIALOGUE 0.2 s
+#105 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 8aac967531 | project=p-6b4419f7 no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 > ecris Basso cavo sporco
+#105 DIALOGUE 0.2 s
+#106 ROUTE dialogue:acid_sounds_name_dialog | MODE simple | EMPREINTE 309b0c703b | project=p-6b4419f7 no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 507 742
+#106 DOIGT acid_sounds_name_ok « Tieni »
+#106 DIALOGUE 0.2 s
+#107 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 12e7f2c600 | project=p-6b4419f7 no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > retour
+#107 RETOUR
+#107 DIALOGUE 0.2 s
+#108 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 779c58d400 | project=p-6b4419f7 no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 > touche 506 900
+#108 DOIGT notice_close « Capito »
+#109 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 820264456c | project=p-6b4419f7 no tuto
+#109 SON Son : la musique du projet joue en boucle.
+#109 > touche 219 452
+#109 DOIGT simple_track_acid « Acid 303 »
+#110 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE f3293be0da | project=p-6b4419f7 no tuto
+#110 SON Son : la musique du projet joue en boucle.
+#110 > touche 294 805
+#110 COUVERT « Suono di: Acid 303 » couvre « Chiudi pannello »
+#110 REFUS doigt couvert : « Suono di: Acid 303 » couvre « Chiudi pannello »
+BENCH-FLAG where=gesture:touche n=110 target="#21606 « Chiudi pannello »" found=oui covered_by="Suono di: Acid 303" bounds=0,0,588,1278 why=doigt-couvert at=294,805
+#111 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE a80eb500b4 | project=p-6b4419f7 no tuto
+#111 SON Son : la musique du projet joue en boucle.
+#111 > touche 516 1098
+#111 DOIGT acid_sounds_4 « Quadra saturata »
+#112 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 820264456c | project=p-6b4419f7 no tuto
+#112 SON Son : la musique du projet joue en boucle.
+#112 BENCH-VERDICT ok where=seat.budget
+#112 FIN : abandon : budget (120 gestes, 111 faits, 18 images)

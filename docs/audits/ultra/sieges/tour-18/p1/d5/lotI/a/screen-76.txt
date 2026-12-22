@@ -1,0 +1,18 @@
+Écran 76 (1200x540)
+dessin @ 600,68
+texte « Gotowe do udostępnienia? » @ 306,140
+bouton « ↓ Niżej » @ 921,140
+icône ✕ @ 1014,140
+champ « Nazwa » contenu « Muzeum spokojnie » @ 600,243
+icône ✕ @ 1014,250
+texte « 3:39 » @ 186,333
+texte « 17 fragmentów · 7 różnych części » @ 403,338
+bouton ▶ «  Słuchaj » @ 958,346
+texte « Głośność: −12,0, zwykła głośność twojego stylu » @ 502,366
+bouton « Streaming » @ 432,436
+bouton « Klub » @ 566,436
+bouton « Auto (styl) » [sélectionné] @ 703,436
+bouton « Wył. » @ 839,436
+texte « Głośność docelowa » @ 248,436
+bouton « ? » @ 917,436
+texte (rond coché) « Wszystko gra: żadne solo nie jest włączone, żadna ścieżka wyciszona. » @ 600,506

@@ -1,0 +1,75 @@
+Écran 100 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 604,42
+bouton « Eenvoudig » @ 1253,42
+bouton « D · Pre-refrein » ▾ @ 1415,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+icône « Pre-refrein maat 13/100 » ▾ @ 306,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 60,209
+onglet (quatre carrés) « Ritme » [sélectionné] @ 60,291
+onglet (touches de piano) « Klavier » @ 60,373
+onglet (curseurs) « Mix » @ 60,455
+onglet (trois points reliés) « Delen » @ 60,536
+bouton « Kick FX » @ 243,216
+bouton « Kick 2 » @ 463,216
+bouton « Snare FX » @ 684,216
+bouton « Snare 2 » @ 905,216
+bouton « Clap FX » @ 243,297
+bouton « Hi-hat L 30 » @ 463,297
+bouton « Open hi-hat R 30 » @ 684,297
+bouton « Lage tom » @ 905,297
+bouton « Midtom R 45 » @ 243,378
+bouton « Hoge tom » @ 463,378
+bouton « Rim R 50 » @ 684,378
+bouton « Koebel » @ 905,378
+bouton « Bekken FX R 40 » @ 243,459
+bouton « Shaker L 50 » @ 463,459
+bouton « Conga » @ 684,459
+bouton « Zap » @ 905,459
+image ▾ @ 295,558
+texte « Maat » @ 1086,182
+bouton « ? » @ 1141,183
+texte « ◀ » [coupé] @ 1209,187
+bouton « 1 » @ 1290,184
+bouton « 2 » @ 1371,184
+bouton « 3 » @ 1452,184
+bouton « 4 » [sélectionné] @ 1533,184
+texte « ▶ » [désactivé, coupé] @ 1614,187
+bouton « Volgen » @ 1731,184
+texte « Maat 4/4 » @ 1124,254
+texte « Hi-hat » @ 1111,292
+bouton « 1 » [état « slag, kracht 100 % »] @ 1101,391
+bouton [état « leeg »] @ 1205,392
+bouton [état « slag, kracht 49 % »] @ 1309,392
+bouton [état « leeg »] @ 1413,392
+bouton « 2 » [état « slag, kracht 91 % »] @ 1517,392
+bouton [état « leeg »] @ 1621,392
+bouton [état « slag, kracht 44 % »] @ 1725,392
+bouton [état « leeg »] @ 1829,392
+bouton « 3 » [état « slag, kracht 98 % »] @ 1101,520
+bouton [état « leeg »] @ 1205,521
+bouton [état « slag, kracht 48 % »] @ 1309,521
+bouton [état « leeg »] @ 1413,521
+bouton « 4 » [état « leeg »] @ 1517,521
+bouton [état « leeg »] @ 1621,521
+bouton [état « leeg »] @ 1725,521
+bouton [état « leeg »] @ 1829,521
+texte « De overgangen Hoofdstuk 12/15 · Stap 2/3 · Makkelijk » @ 866,633
+icône (liste) « Hoofdstukken » @ 1769,634
+icône ⌄ @ 1863,634
+image (coupe) @ 57,750
+texte « Goed gedaan, het is gelukt! » @ 277,731
+texte « Luister naar je resultaat en tik op ‘Volgende stap’ wanneer je wilt. » @ 480,770
+icône ← « Vorige » @ 60,1092
+bouton ▶ «  Luister naar je resultaat » @ 403,1092
+bouton ▶ «  Luister naar het voorbeeld » @ 1003,1092
+bouton « Volgende stap  » → @ 1441,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

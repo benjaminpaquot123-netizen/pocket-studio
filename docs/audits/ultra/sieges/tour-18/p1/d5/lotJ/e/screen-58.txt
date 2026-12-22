@@ -1,0 +1,15 @@
+Écran 58 (540x1170)
+dessin @ 270,36
+bouton (vagues) (dents de scie) « Basse qui parle Scie · tenu » @ 270,114
+bouton (vagues) (dents de scie) « Basse growl Scie · 3 voix · tenu » @ 270,211
+bouton (vagues) (dents de scie) « Reese DnB Scie · 3 voix · tenu » @ 270,310
+bouton (vagues) (créneaux) « Basse riddim Carré · tenu » @ 270,409
+bouton (vagues) (dents de scie) « Basse neuro Scie · 3 voix · tenu » @ 270,508
+bouton (vagues) (zigzag) « Sub pur Triangle · tenu » @ 270,607
+bouton (vagues) (dents de scie) « Basse roulante Scie · tenu » @ 270,706
+bouton (vagues) (dents de scie) « Basse pluck Scie · court » @ 270,805
+bouton (vagues) (zigzag) « 808 synthé Triangle · tenu » @ 270,904
+bouton (vagues) (zigzag) « Donk Triangle · court » @ 270,1003
+bouton (vagues) (zigzag) « Sub chaud Triangle · tenu » @ 270,1102
+bouton (dé) « Au hasard » [coupé] @ 144,1164
+bouton ★ « Garder ce son » [coupé] @ 396,1164

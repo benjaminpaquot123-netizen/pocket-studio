@@ -1,0 +1,13 @@
+Écran 46 (1200x540)
+icône (maison) «  Start » @ 142,54
+texte « Moje projekty » @ 664,54
+bouton (étincelles) «   Zrób mi utwór » @ 248,147
+bouton + «   Nowy utwór » @ 600,147
+bouton (boîte, flèche vers le haut) « Importuj utwór (.zip) » › @ 952,147
+bouton (dossier) « Moje pliki » › @ 578,246
+bouton « ? » @ 1100,246
+bouton « Muzeum głośno OTWARTE przed chwilą · 120 BPM · 64 takty · 2:08 » @ 600,385
+icône ⋮ @ 1086,386
+icône (trois points reliés) « Udostępnij mój utwór » @ 250,417
+bouton « Lo-fi hip-hop (copie 2) 1 min temu · 84 BPM · 64 takty · 3:03 » [coupé] @ 600,501
+icône ⋮ [coupé] @ 1086,511

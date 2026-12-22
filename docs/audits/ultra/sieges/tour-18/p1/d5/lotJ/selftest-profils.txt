@@ -1,0 +1,6 @@
+lang=ar device=phone360 font=100 mode=pro theme=night
+lang=es device=foldable font=100 mode=pro theme=daltonien
+lang=fr device=phone font=130 mode=pro amenee=tuto:acid_techno:1
+lang=fr device=phone360 font=100 mode=pro amenee=tuto:house:5 theme=night
+lang=fr device=phone360 font=200 mode=simple
+lang=nl device=tablet11Land font=130 mode=simple amenee=tuto:pop:7

@@ -1,0 +1,35 @@
+Écran 36 (588x1278)
+texte « Cosa suona » @ 152,60
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+image (courbe) @ 81,177
+texte « Si muove: Volume » @ 209,124
+texte « Più forte o più piano: fade, entrate, stacchi. Su tutto il brano. Scritta dalla pagina Live. Si sente solo quando suona tutto il brano. Resta al 80 %. Su 8 battute. » @ 313,195
+image (étincelles) @ 81,318
+texte « Effetti e mandate » @ 204,291
+bouton « Modifica » @ 449,318
+texte « Compressore · Saturazione · Soft clipper » @ 231,336
+texte « Acid 303 » @ 266,405
+texte « 2 curve » @ 500,405
+image (courbe) @ 81,497
+texte « Si muove: 303 Cutoff » @ 228,456
+texte « Apre e chiude il filtro della 303: il “uiu” dell'acid. Su tutto il brano. Sale da 40 % a 51 %. Su 8 battute. » @ 313,514
+image (courbe) @ 81,624
+texte « Si muove: 303 Inviluppo » @ 244,597
+texte « Il colpo di filtro su ogni nota. Su tutto il brano. Sale da 60 % a 70 %. Su 8 battute. » @ 313,642
+image (étincelles) @ 81,765
+texte « Effetti e mandate » @ 204,711
+texte « Saturazione · Eco ping-pong · EQ parametrico · Allargatore · eco 12 % » @ 231,783
+bouton « Modifica » @ 449,765
+image (étincelles) @ 0,0
+texte « Riser » @ 266,879
+texte « 2 curve » @ 500,879
+image (courbe) @ 81,998
+texte « Si muove: Filtro Cutoff » @ 234,930
+texte « Apre (brillante) o chiude (cupo) il suono: lo sweep del filtro. Su tutto il brano. Scritta dalla pagina Live. Si sente solo quando suona tutto il brano. Resta al 0 %. Su 8 battute. » @ 313,1015
+image (courbe) @ 0,0
+texte « Si muove: Volume » [coupé] @ 209,1120
+texte « Chiudi » @ 485,1206

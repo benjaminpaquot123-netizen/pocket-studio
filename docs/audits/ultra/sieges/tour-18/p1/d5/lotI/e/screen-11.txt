@@ -1,0 +1,115 @@
+Écran 11 (588x1278)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 186,42
+texte « 간단 » @ 399,42
+icône ● @ 471,42
+bouton ▶ « 이 파트 » @ 543,42
+bouton « 120  템포 » @ 69,114
+bouton « ? » @ 543,114
+icône « 파트: A » ▾ @ 66,180
+bouton « 킥 » @ 84,276
+bouton « 킥 2 » @ 224,276
+bouton « 스네어 » @ 364,276
+bouton « 스네어 2 » @ 504,276
+bouton « 클랩 » @ 84,366
+bouton « 하이햇 » @ 224,366
+bouton « 오픈 하이햇 » @ 364,366
+bouton « 로우 탐 » @ 504,366
+bouton « 미드 탐 » @ 84,456
+bouton « 하이 탐 » @ 224,456
+bouton « 림 » @ 364,456
+bouton « 카우벨 » @ 504,456
+bouton « 심벌 » @ 84,546
+bouton « 셰이커 » @ 224,546
+bouton « 콩가 » @ 364,546
+bouton « 잽 » @ 504,546
+bouton « 킷: 클래식 » ▾ @ 100,630
+texte « 패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기. » @ 382,630
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé] @ 459,720
+bouton ● «  내 패드 녹음 » @ 128,721
+icône (chronomètre) «  1 » @ 293,721
+titre « 스텝: 모든 패드 » @ 153,834
+bouton « ? » @ 242,834
+bouton « 모든 패드 » [sélectionné] @ 480,835
+texte « 킥 » @ 96,900
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 163,899
+bouton [état « 비어 있음 »] @ 187,899
+bouton [état « 비어 있음 »] @ 211,899
+bouton [état « 비어 있음 »] @ 235,899
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 260,899
+bouton [état « 비어 있음 »] @ 285,899
+bouton [état « 비어 있음 »] @ 310,899
+bouton [état « 비어 있음 »] @ 335,899
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 360,899
+bouton [état « 비어 있음 »] @ 385,899
+bouton [état « 비어 있음 »] @ 410,899
+bouton [état « 비어 있음 »] @ 435,899
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 460,899
+bouton [état « 비어 있음 »] @ 485,899
+bouton [état « 비어 있음 »] @ 510,899
+bouton [état « 비어 있음 »] @ 535,899
+texte « 킥 2 » @ 96,936
+bouton [état « 비어 있음 »] @ 163,935
+bouton [état « 비어 있음 »] @ 187,935
+bouton [état « 비어 있음 »] @ 211,935
+bouton [état « 비어 있음 »] @ 235,935
+bouton [état « 비어 있음 »] @ 260,935
+bouton [état « 비어 있음 »] @ 285,935
+bouton [état « 비어 있음 »] @ 310,935
+bouton [état « 비어 있음 »] @ 335,935
+bouton [état « 비어 있음 »] @ 360,935
+bouton [état « 비어 있음 »] @ 385,935
+bouton [état « 비어 있음 »] @ 410,935
+bouton [état « 비어 있음 »] @ 435,935
+bouton [état « 비어 있음 »] @ 460,935
+bouton [état « 비어 있음 »] @ 485,935
+bouton [état « 비어 있음 »] @ 510,935
+bouton [état « 비어 있음 »] @ 535,935
+texte « 스네어 » @ 96,972
+bouton [état « 비어 있음 »] @ 163,971
+bouton [état « 비어 있음 »] @ 187,971
+bouton [état « 비어 있음 »] @ 211,971
+bouton [état « 비어 있음 »] @ 235,971
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 260,971
+bouton [état « 비어 있음 »] @ 285,971
+bouton [état « 비어 있음 »] @ 310,971
+bouton [état « 비어 있음 »] @ 335,971
+bouton [état « 비어 있음 »] @ 360,971
+bouton [état « 비어 있음 »] @ 385,971
+bouton [état « 비어 있음 »] @ 410,971
+bouton [état « 비어 있음 »] @ 435,971
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 460,971
+bouton [état « 비어 있음 »] @ 485,971
+bouton [état « 비어 있음 »] @ 510,971
+bouton [état « 비어 있음 »] @ 535,971
+texte « 스네어 2 » @ 96,1008
+bouton [état « 비어 있음 »] @ 163,1007
+bouton [état « 비어 있음 »] @ 187,1007
+bouton [état « 비어 있음 »] @ 211,1007
+bouton [état « 비어 있음 »] @ 235,1007
+bouton [état « 비어 있음 »] @ 260,1007
+bouton [état « 비어 있음 »] @ 285,1007
+bouton [état « 비어 있음 »] @ 310,1007
+bouton [état « 비어 있음 »] @ 335,1007
+bouton [état « 비어 있음 »] @ 360,1007
+bouton [état « 비어 있음 »] @ 385,1007
+bouton [état « 비어 있음 »] @ 410,1007
+bouton [état « 비어 있음 »] @ 435,1007
+bouton [état « 비어 있음 »] @ 460,1007
+bouton [état « 비어 있음 »] @ 485,1007
+bouton [état « 비어 있음 »] @ 510,1007
+bouton [état « 비어 있음 »] @ 535,1007
+icône ↶ « 실행 취소 » @ 55,1062
+image ↷ @ 145,1050
+bouton ▶ « 곡 » @ 236,1062
+texte « 120 템포 » @ 333,1062
+icône ⋮ « 더보기 » @ 430,1062
+icône (boussole) « 가이드 17 % » [état « 접힘 »] @ 526,1062
+onglet (lignes et note) « 내 곡 » @ 54,1158
+onglet (quatre carrés) « 리듬 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 건반 » @ 294,1158
+onglet (curseurs) « 믹스 » @ 414,1158
+onglet (trois points reliés) « 공유 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

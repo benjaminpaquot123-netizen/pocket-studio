@@ -1,0 +1,26 @@
+Écran 89 (1200x540)
+icône (dossier ouvert) ✓ « Muzeum spokojnie Zapisano » @ 363,42
+bouton « Prosty » @ 768,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 70  Tempo » @ 75,114
+icône « Intro takt 1/64 » ▾ @ 223,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Mój utwór » @ 60,180
+onglet (quatre carrés) « Rytm » @ 60,240
+onglet (touches de piano) « Klawiatura » @ 60,300
+onglet (curseurs) « Miks » @ 60,360
+onglet « Udostępnij » (trois points reliés) [coupé] @ 60,396
+bouton ← « Więcej  · Pomoc » @ 660,180
+texte « Kontynuowanie utworu na innym urządzeniu: „Udostępnij” › „Zapisz utwór jako .zip” (.zip ze wszystkimi dźwiękami), potem na drugim urządzeniu Moje projekty › „Importuj utwór (.zip)”. » [coupé] @ 660,229
+titre « TRYB UWAG » @ 247,327
+bouton [coupé, allumé] @ 1119,388
+texte « Bąbelek do nagrywania ekranu z dźwiękiem i pisania notatek, do wysłania później. » @ 621,393
+bouton (boussole) « Przewodnik  · Zmień dźwięk 33 % » ⌃ [état « zwinięte »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

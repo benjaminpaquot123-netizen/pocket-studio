@@ -1,0 +1,9 @@
+Écran 53 (1200x540)
+dessin @ 600,80
+bouton (boîte, flèche vers le bas) « Nummer delen (.zip) Voor een ander apparaat of een reservekopie » › @ 578,154
+bouton « ? » @ 1028,150
+bouton « M4A · om te delen » @ 267,300
+bouton « WAV · max. kwaliteit » [sélectionné] @ 525,300
+bouton (trois points reliés) «   Delen » @ 600,396
+bouton (dossier) « Mijn bestanden » › @ 578,498
+bouton « ? » @ 1028,498

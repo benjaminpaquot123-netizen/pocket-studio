@@ -1,0 +1,83 @@
+Écran 171 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Akkoorden Elektrische piano » ⋮ @ 325,201
+icône ♪ « Geluid » @ 558,202
+bouton + «  Spoor » @ 735,202
+bouton « Akkoorden · maat 2/8 Alle gestippelde noten staan erin » @ 1042,307
+texte « mt » @ 242,399
+bouton « 1 » @ 644,407
+bouton « 2 » @ 1364,407
+bouton « 3 » [coupé] @ 1805,407
+dessin « F♯5 » [coupé] @ 242,443
+dessin « F5 » @ 242,451
+dessin « E5 » @ 242,460
+dessin « D♯5 » @ 242,469
+dessin « D5 » @ 242,478
+dessin « C♯5 » @ 242,487
+dessin « C5 » @ 242,496
+dessin « B4 » @ 242,505
+dessin « A♯4 » @ 242,514
+dessin « A4 » @ 242,523
+dessin « G♯4 » @ 242,532
+dessin « G4 » @ 242,541
+dessin « F♯4 » @ 242,550
+dessin « F4 » @ 242,559
+dessin « E4 » @ 242,568
+dessin « D♯4 » @ 242,577
+dessin « D4 » @ 242,586
+dessin « C♯4 » @ 242,595
+dessin « C4 » @ 242,604
+dessin « B3 » @ 242,613
+dessin « A♯3 » @ 242,622
+dessin « A3 » @ 242,631
+dessin « G♯3 » @ 242,640
+dessin « G3 » @ 242,649
+dessin « F♯3 » @ 242,658
+dessin « F3 » @ 242,667
+dessin « E3 » @ 242,676
+dessin « D♯3 » @ 242,685
+dessin « D3 » @ 242,694
+dessin « C♯3 » @ 242,703
+dessin « C3 » @ 242,712
+dessin « B2 » @ 242,721
+dessin « A♯2 » @ 242,730
+dessin « A2 » @ 242,739
+dessin « G♯2 » @ 242,748
+dessin « G2 » @ 242,757
+dessin « F♯2 » @ 242,766
+dessin « F2 » @ 242,775
+dessin « E2 » @ 242,784
+dessin « D♯2 » @ 242,793
+dessin « D2 » @ 242,802
+dessin « C♯2 » @ 242,811
+dessin « C2 » @ 242,820
+dessin « B1 » [coupé] @ 242,827
+dessin « Notenraster: 120 noten » [coupé] @ 1084,635
+texte « De 4 akkoorden Hoofdstuk 5/15 · Klaar · Makkelijk » @ 866,880
+icône (liste) « Hoofdstukken » @ 1769,881
+icône ⌄ @ 1863,881
+image (coupe) @ 57,997
+texte « Goed gedaan, hoofdstuk klaar! » @ 300,978
+texte « Luister naar je nummer zoals het nu is en ga dan naar het volgende hoofdstuk: ‘De bas’. » @ 615,1017
+icône ← « Vorige » @ 60,1092
+bouton ▶ «  Mijn nummer beluisteren » @ 403,1092
+bouton ▶ «  Luister naar het voorbeeld » @ 1003,1092
+bouton « Volgend hoofdstuk  » → @ 1472,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

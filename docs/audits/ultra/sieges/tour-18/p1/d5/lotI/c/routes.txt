@@ -1,0 +1,12 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+tab_Structure
+tab_Mix
+dialogue:« Piekplafond »
+dialogue:« A/B luisteren »
+dialogue:share_sheet
+dialogue:video_sheet
+dialogue:share_progress
+dialogue:« Mijn nummer delen · House-numm »
+dialogue:share_bilan

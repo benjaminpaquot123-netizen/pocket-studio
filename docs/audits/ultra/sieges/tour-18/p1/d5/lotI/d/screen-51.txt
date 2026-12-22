@@ -1,0 +1,42 @@
+Écran 51 (588x1278)
+icône (dossier ouvert) ✓ « Acidcore Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 185  Tempo » @ 83,114
+icône (flèches en boucle) « Build-up in loop battuta 4/4 » ▾ @ 283,114
+bouton « ? » @ 543,114
+texte « Tocca una parte per regolarne la durata; ▶ suona il brano da lì. » [coupé] @ 294,167
+texte « Piano: Intro → Groove → Build-up → Drop → Break → Build-up → Drop → Break → Build-up → Drop → Intro → Fine » @ 294,248
+texte « 216 battute · 4:40 » @ 294,317
+bouton « Accordi del brano A · Intro, E · Groove 2, F · Groove 3, B · Groove, C · Drop, I · Drop 2, J · Drop 3, D · Break, K · Drop 4, L · Fine Fa♯ m  Fa♯ m G · Build-up, H · Build-up 2 Fa♯ m  Fa♯ m  Fa♯ m  Fa♯ m Tocca per cambiare gli accordi di tutto il brano. » @ 294,502
+icône ▶ @ 78,684
+texte « A · Intro 32 batt.  ·  × 16 » @ 192,684
+icône − @ 306,684
+icône + [désactivé] @ 438,684
+icône ⋮ @ 510,684
+texte « × 16 » @ 372,684
+icône ▶ @ 78,780
+texte « B · Groove 24 batt.  ·  Nascondi i pezzi (5) » @ 294,780
+icône ⌃ @ 510,780
+icône ▶ @ 102,876
+texte « Pezzo 1 · E · Groove 2 7 batt. » @ 342,876
+icône − [coupé] @ 270,939
+texte « 7 batt. » @ 354,930
+icône + [coupé] @ 438,939
+icône ⋮ [coupé] @ 510,939
+bouton (boussole) « Guida  · Registra una melodia 36 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « il brano » @ 288,1062
+texte « 185 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

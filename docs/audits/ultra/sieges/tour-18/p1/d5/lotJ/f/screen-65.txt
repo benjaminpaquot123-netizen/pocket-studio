@@ -1,0 +1,33 @@
+Écran 65 (540x1170)
+image ▾ @ 0,0
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+bouton « ? » @ 495,144
+texte « La batterie 2/13 » @ 175,252
+icône (liste) « Chapitres » @ 388,252
+icône ⌄ @ 483,252
+texte « Cette étape n'est pas encore faite. Touche encore « Suivant » pour la passer quand même. » [coupé] @ 270,377
+texte « ▸ Pourquoi ? » @ 270,495
+icône « Lire la suite » ⌄ @ 270,558
+bouton (doigt qui touche) «   Y aller » @ 270,633
+bouton ▶ «  Écouter l'exemple » @ 142,734
+bouton (œil) «  Montre-moi » @ 397,734
+icône ← «  Précédent » @ 156,835
+icône « Suivant  » → @ 410,835
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

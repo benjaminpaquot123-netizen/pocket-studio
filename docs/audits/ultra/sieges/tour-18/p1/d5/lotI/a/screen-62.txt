@@ -1,0 +1,19 @@
+Écran 62 (1200x540)
+icône (maison) «  Start » @ 142,54
+texte « Moje projekty » @ 664,54
+bouton (étincelles) «   Zrób mi utwór » @ 248,147
+bouton + «   Nowy utwór » @ 600,147
+bouton (boîte, flèche vers le haut) « Importuj utwór (.zip) » › @ 952,147
+bouton (dossier) « Moje pliki » › @ 578,246
+bouton « ? » @ 1100,246
+texte « Lo-fi hip-hop (copie 2) » @ 230,338
+texte « Przywróć » @ 982,351
+icône (poubelle et croix) @ 1086,351
+texte « usunięto przed chwilą » @ 200,369
+texte « Muzeum głośno (kopia) » @ 236,434
+texte « Przywróć » @ 982,447
+icône (poubelle et croix) @ 1086,447
+texte « usunięto przed chwilą » @ 200,465
+texte « Mój pierwszy bit » [coupé] @ 194,517
+texte « Przywróć » [coupé] @ 982,517
+icône (poubelle et croix) [coupé] @ 1086,517

@@ -1,0 +1,29 @@
+Écran 44 (1200x540)
+icône (dossier ouvert) ✓ « Muzeum mocna Zapisano » @ 363,42
+bouton « Prosty » @ 768,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Tempo » @ 83,114
+icône « Intro takt 1/64 » ▾ @ 239,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Mój utwór » @ 60,180
+onglet « Rytm » (quatre carrés) [coupé] @ 60,215
+bouton (maison) « Start » [coupé] @ 349,169
+bouton (dossier ouvert) « Moje projekty » [coupé] @ 660,169
+bouton (dossier) « Moje pliki » [coupé] @ 971,169
+bouton « Nagraj mój głos » (micro) [coupé] @ 349,214
+bouton « Biblioteka dźwięków » (notes sur une pile) [coupé] @ 660,214
+bouton « Moja biblioteka » ★ [coupé] @ 971,214
+champ « Nazwa utworu 13/40 » contenu « Muzeum głośno » @ 511,297
+icône ✕ @ 969,288
+icône ✕ @ 1047,298
+bouton « OK » @ 1141,298
+texte « „Muzeum głośno” nie jest jeszcze zapisane: OK, aby zachować, jeszcze raz Wstecz, aby odrzucić. » @ 468,382
+bouton (boussole) « Przewodnik  · Nagraj melodię 33 % » ⌃ [état « zwinięte »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

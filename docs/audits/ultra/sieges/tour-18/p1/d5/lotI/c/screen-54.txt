@@ -1,0 +1,10 @@
+Écran 54 (1200x540)
+dessin @ 600,80
+bouton (clap de cinéma) «   Video voor sociale media · 30 s » [coupé] @ 600,121
+bouton (notes sur une pile) « Meer bestanden Spoor per spoor, MIDI, FLAC… in Mix » › @ 578,186
+bouton « ? » @ 1028,186
+bouton (boîte, flèche vers le bas) « Nummer delen (.zip) Voor een ander apparaat of een reservekopie » › @ 578,288
+bouton « ? » @ 1028,288
+bouton « M4A · om te delen » @ 267,438
+bouton « WAV · max. kwaliteit » [sélectionné] @ 525,438
+bouton (trois points reliés) «   Delen » [coupé] @ 600,516

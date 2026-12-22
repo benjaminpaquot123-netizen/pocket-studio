@@ -1,0 +1,9 @@
+lang=ar
+device=phone360
+font=100
+mode=pro
+theme=night
+gestes.max=250
+mission=tuto-pro
+timeout.minutes=30
+niveau=4

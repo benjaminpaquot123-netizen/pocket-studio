@@ -1,0 +1,34 @@
+Écran 73 (1200x540)
+icône (dossier ouvert) ✓ « House Opgeslagen » @ 332,42
+texte « Pro » @ 692,42
+icône ↶ @ 764,42
+icône ↷ [désactivé] @ 836,42
+icône ● @ 908,42
+bouton ▶ « dit deel » @ 980,42
+bouton ▶ « het nummer » @ 1073,42
+icône (trois points reliés) @ 1155,42
+bouton « 122  BPM » @ 73,114
+icône « Intro 2 maat 1/96 » ▾ @ 221,114
+bouton (flèches en boucle) « Lus » [état « uit »] @ 1059,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structuur » @ 60,180
+onglet (touches de piano) « Klanken » @ 60,240
+onglet (curseurs) « Mix » [sélectionné] @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Meer » ⋮ [coupé] @ 60,396
+image (courbe) @ 180,167
+texte « Curven en effecten » [coupé] @ 324,157
+texte « 10 instellingen bewegen vanzelf. » @ 362,184
+bouton « Bekijk de curves » @ 394,246
+bouton « Wat speelt » @ 394,330
+bouton « Het hele nummer » [coupé, sélectionné] @ 805,156
+bouton « Een deel » [coupé] @ 994,156
+bouton « Een selectie » @ 779,226
+texte « Begin en einde » @ 766,289
+bouton « Geen fade-in » [sélectionné] @ 784,352
+bouton « Fade-in 0,5 s » @ 977,352
+bouton (boussole) « Gids  · De kick: klank, patroon, waar hij speelt 28 % » ⌃ [état « ingeklapt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Noteren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedbackmodus » @ 468,510

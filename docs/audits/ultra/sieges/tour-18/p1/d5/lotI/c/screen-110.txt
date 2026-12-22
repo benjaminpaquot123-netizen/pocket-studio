@@ -1,0 +1,8 @@
+Écran 110 (1200x540)
+texte « Het is klaar » @ 313,124
+texte « House-nummer-streaming-20261222-150148.flac, er staat ook een kopie in Muziek › BenStudio. » @ 600,202
+texte « −14,1 LUFS geïntegreerd · piek −1,1 dBTP » @ 399,251
+texte « FLAC, 48 kHz, 24 bits · 3 min 9 s » @ 364,284
+texte « Doel: Streaming · −14 LUFS » @ 340,317
+texte « Mijn bestanden bekijken » @ 741,403
+texte « OK » @ 940,403

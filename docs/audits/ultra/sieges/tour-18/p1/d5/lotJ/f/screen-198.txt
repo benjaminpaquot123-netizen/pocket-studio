@@ -1,0 +1,52 @@
+Écran 198 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+texte « Drop mesure 41/128 » @ 287,144
+bouton « ? » @ 495,144
+icône « Partie : D · Drop » ▾ @ 183,240
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 197,290
+texte « Charley » @ 129,350
+bouton « 1 » [état « coup, force 20 % »] @ 67,420
+bouton [état « coup, force 20 % »] @ 124,420
+bouton [état « vide »] @ 182,420
+bouton [état « coup, force 100 % »] @ 240,420
+bouton « 2 » [état « coup, force 100 % »] @ 298,420
+bouton [état « coup, force 100 % »] @ 356,420
+bouton [état « vide »] @ 414,420
+bouton [état « coup, force 100 % »] @ 472,420
+bouton « 3 » [état « coup, force 100 % »] @ 67,491
+bouton [état « coup, force 100 % »] @ 124,491
+bouton [état « vide »] @ 182,491
+bouton [état « coup, force 100 % »] @ 240,491
+bouton « 4 » [état « coup, force 100 % »] @ 298,491
+bouton [état « coup, force 100 % »] @ 356,491
+bouton [état « vide »] @ 414,491
+bouton [allumé, état « coup, force 100 % »] @ 472,491
+texte « Remplir » @ 110,572
+texte « tout » @ 232,572
+texte « 1/2 » @ 326,572
+texte « 1/4 » @ 411,572
+icône « À toi : sur le pad « Charley », touche les cases en pointillé : un coup fort, un coup doux, sans arrêt. Lire » ⌃ @ 198,742
+icône ⌃ @ 411,742
+icône ⌄ @ 483,742
+icône ← « Précédent » @ 60,844
+bouton (doigt qui touche) «   Y aller » @ 270,844
+icône → « Suivant » @ 480,844
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

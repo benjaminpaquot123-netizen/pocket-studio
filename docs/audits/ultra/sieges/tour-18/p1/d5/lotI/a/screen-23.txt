@@ -1,0 +1,6 @@
+Écran 23 (1200x540)
+texte « Zmień nazwę » @ 506,138
+champ « Nazwa utworu 12/40 » contenu « Muzeum mocna » @ 600,251
+icône ✕ @ 774,242
+texte « Anuluj » @ 659,389
+texte « OK » @ 766,389

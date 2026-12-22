@@ -1,0 +1,61 @@
+Écran 66 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 712,42
+bouton « Eenvoudig » @ 1469,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+icône « Intro maat 1/20 » ▾ @ 288,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+icône ▶ [coupé] @ 242,199
+texte « C · Couplet 8 maten » [coupé] @ 505,199
+icône − [désactivé] @ 769,195
+texte « × 1 » @ 835,195
+icône + @ 901,195
+icône ⋮ @ 973,195
+icône ▶ @ 242,291
+texte « D · Pre-refrein 4 maten » @ 505,291
+icône − [désactivé] @ 769,291
+icône + @ 901,291
+icône ⋮ @ 973,291
+texte « × 1 » @ 835,291
+texte « Toevoegen: » @ 283,365
+bouton « + A · Refrein » @ 327,439
+bouton « + B · Intro » @ 559,439
+bouton « + C · Couplet » @ 797,439
+bouton « + D · Pre-refrein » @ 353,531
+bouton « + E · Post-refrein » @ 661,531
+bouton « + F · Brug » @ 308,623
+bouton « + Nieuw deel (kopie van F · Brug) » @ 680,618
+bouton « + Nieuw leeg deel » @ 366,710
+texte « − / + : herhalingen. Grijs: vaste duur (aangeraden of Live) of maar 1 keer. » @ 607,794
+bouton (barres de son) «   Wat speelt in het nummer » @ 607,878
+titre « MIJN SPOREN » @ 1188,222
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 1476,288
+bouton « Drums Klank wijzigen » › @ 1272,383
+bouton ▶ « Alleen beluisteren » @ 1638,384
+icône (curseurs) @ 1842,384
+bouton « Akkoorden Klank wijzigen » › @ 1272,504
+bouton ▶ « Alleen beluisteren » @ 1638,505
+icône (curseurs) @ 1842,505
+bouton « Bas Klank wijzigen » › @ 1272,625
+bouton ▶ « Alleen beluisteren » @ 1638,626
+icône (curseurs) @ 1842,626
+bouton « Melodie Klank wijzigen » › @ 1272,746
+bouton ▶ « Alleen beluisteren » @ 1638,747
+icône (curseurs) @ 1842,747
+texte « Zet je delen op volgorde Hoofdstuk 11/15 · Stap 1/2 · Makkelijk » @ 866,968
+icône (liste) « Hoofdstukken » @ 1769,969
+icône ⌃ @ 1863,969
+icône « Nog: Refrein, Post-refrein, Couplet, Pre-refrein, Refrein, Brug, Refrein, Einde. Lees » ⌃ @ 960,1081
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

@@ -1,0 +1,31 @@
+Écran 132 (1920x1200)
+dessin @ 960,600
+dessin @ 960,404
+texte « Sluiten » @ 1350,476
+texte « Tempo » @ 566,476
+bouton « ? » @ 650,476
+texte « 116 » @ 922,570
+icône − @ 540,570
+texte «  BPM » @ 1024,575
+icône + @ 1380,570
+texte « Tussen 40 en 300 » @ 960,648
+bouton « 70 » @ 547,717
+bouton « 90 » @ 642,717
+bouton « 120 » @ 746,717
+bouton « 140 » @ 860,717
+bouton « 174 » @ 974,717
+bouton « ½ » @ 1073,717
+bouton « ×2 » @ 1162,717
+bouton « 1 » @ 653,801
+bouton « 2 » @ 960,801
+bouton « 3 » @ 1267,801
+bouton « 4 » @ 653,882
+bouton « 5 » @ 960,882
+bouton « 6 » @ 1267,882
+bouton « 7 » @ 653,963
+bouton « 8 » @ 960,963
+bouton « 9 » @ 1267,963
+bouton ⌫ @ 653,1044
+bouton « 0 » @ 960,1044
+bouton « OK » @ 1267,1044
+bouton (doigt qui touche) « Tik in de maat Tik hier op elke tel: het tempo volgt. » @ 960,1134

@@ -1,0 +1,2 @@
+route=dialogue:tl_pick_0
+nouvelle=1

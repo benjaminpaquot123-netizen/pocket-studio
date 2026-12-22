@@ -1,0 +1,48 @@
+{
+  "siege": "c",
+  "niveau": "4",
+  "options": {
+    "lang": "nl",
+    "device": "phoneLand",
+    "font": "100",
+    "mode": "pro",
+    "theme": "night",
+    "gestes.max": "120",
+    "mission": "exports",
+    "timeout.minutes": "30",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 110,
+    "images": 21,
+    "gestes_premier_son": 3,
+    "gestes_premier_partage": 104,
+    "touchers_a_vide": 59,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 115,
+    "ecrans_revisites": 10,
+    "defilements_sans_toucher": 43,
+    "appels_aide": 2,
+    "abandon": "abandon : budget (120 gestes, 110 faits, 21 images)",
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 97,
+    "plantage": false,
+    "fin": "abandon : budget (120 gestes, 110 faits, 21 images)",
+    "premier_ecran_s": {
+      "reel": 10.9,
+      "simule": 2.4,
+      "jvm": 21.8,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "exports",
+  "resultat": "partielle",
+  "pourquoi": "manque : club (−9,0 LUFS ±1, crête ≤ −1 dBTP) — House-nummer-streaming-20261222-150148.flac −14,1 LUFS, crête −1,2 dBTP"
+}

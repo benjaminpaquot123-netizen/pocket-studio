@@ -1,0 +1,8 @@
+Écran 111 (1035x1243)
+texte « Gotowe » @ 200,476
+texte « Mój-pierwszy-bit-utwór-20261222-150143.wav, kopia jest też w Muzyka › BenStudio. » @ 517,554
+texte « −7,6 LUFS zintegrowane · szczyt −1,1 dBTP » @ 327,603
+texte « WAV, 48 kHz, 24 bit · 2 min 40 s » @ 279,636
+texte « Cel: brak (Głośność docelowa wyłączona) » @ 325,669
+texte « Zobacz moje pliki » @ 692,755
+texte « OK » @ 857,755

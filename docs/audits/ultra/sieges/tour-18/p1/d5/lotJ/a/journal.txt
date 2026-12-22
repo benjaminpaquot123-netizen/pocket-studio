@@ -1,0 +1,436 @@
+#0 SIEGE lang=ar device=phone360 font=100 mode=pro theme=Night fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=12.4 simule_s=2.4 jvm_s=24.7 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 49d3e11745 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 90 1056
+#1 DOIGT scroll_hint « ↓ 5 أخرى »
+#2 ROUTE launch | MODE pro | EMPREINTE 6a8bb8a17d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 270 900 270 300
+#2 DOIGT rien
+#3 ROUTE launch | MODE pro | EMPREINTE 271bd374a9 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « مشاريعي » 1.72:1 (needs 3.0:1, 22 sp)
+#3 > touche 270 996
+#3 DOIGT launch_learn « أتعلّم »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 63f31bf3a2 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 270 923
+#4 DOIGT mode_card_pro « محترف »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 778962fdfa | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 270 1000 270 250
+#5 DOIGT tuto_style_acidcore « Acidcore »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE d911ed0f6d | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 270 487
+#6 DOIGT tuto_style_house « House »
+#7 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 6ea48d48c9 | project=p-568853ea tuto=house/Pro active=true step=ref done=0 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 270 659
+#7 DOIGT tuto_why « ▸ لماذا؟ »
+#8 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 8bd7f84cdd | project=p-568853ea tuto=house/Pro active=true step=ref done=0 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « طبل كبير استوديو » 4.31:1 (needs 4.5:1, 14 sp)
+#8 > touche 316 578
+#8 DOIGT tuto_kit_download « تنزيل الطقم House (2 MB) »
+#9 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 941ae45060 | project=p-568853ea tuto=house/Pro active=true step=ref done=0 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 270 782
+#9 DOIGT tuto_listen «  استمع إلى المثال »
+#10 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 37f3975a94 | project=p-568853ea tuto=house/Pro active=true step=ref done=0 chapters=- playing=false
+#10 SON Son : l'exemple du tuto joue (encore 7 s).
+#10 > attends 8
+#11 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE afd1813cf6 | project=p-568853ea tuto=house/Pro active=true step=ref done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 78 866
+#11 DOIGT tuto_next « التالي  »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE fd5454ab8f | project=p-568853ea tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 467 126
+#12 DOIGT top_tempo « السرعة: 100 BPM »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8e605290ae | project=p-568853ea tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « السرعة » over the touchable « إغلاق اللوحة » (58 x 37 dp)
+#13 LAYOUT OVERLAP « ? » over the touchable « إغلاق اللوحة » (7 x 15 dp)
+#13 LAYOUT OVERLAP « إغلاق » over the touchable « إغلاق اللوحة » (30 x 24 dp)
+#13 LAYOUT OVERLAP « 100 » over the touchable « إغلاق اللوحة » (86 x 53 dp)
+#13 LAYOUT OVERLAP «  BPM » over the touchable « إغلاق اللوحة » (39 x 24 dp)
+#13 LAYOUT OVERLAP « بين 40 و300 » over the touchable « إغلاق اللوحة » (76 x 24 dp)
+#13 LAYOUT OVERLAP « 70 » over the touchable « إغلاق اللوحة » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 90 » over the touchable « إغلاق اللوحة » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « إغلاق اللوحة » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 140 » over the touchable « إغلاق اللوحة » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 174 » over the touchable « إغلاق اللوحة » (32 x 19 dp)
+#13 LAYOUT OVERLAP « ½ » over the touchable « إغلاق اللوحة » (14 x 24 dp)
+#13 LAYOUT OVERLAP « ×2 » over the touchable « إغلاق اللوحة » (21 x 24 dp)
+#13 LAYOUT OVERLAP « 1 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 2 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 3 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 4 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 5 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 6 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 7 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 8 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 9 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 0 » over the touchable « إغلاق اللوحة » (14 x 27 dp)
+#13 LAYOUT OVERLAP « حسنًا » over the touchable « إغلاق اللوحة » (43 x 37 dp)
+#13 LAYOUT OVERLAP « انقر مع الإيقاع » over the touchable « إغلاق اللوحة » (85 x 28 dp)
+#13 LAYOUT OVERLAP « انقر هنا مع كل نبضة: السرعة تتبعك. » over the touchable « إغلاق اللوحة » (64 x 22 dp)
+#13 > touche 437 771
+#13 DOIGT tempo_key_1 « 1 »
+#14 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 4a21a3db2d | project=p-568853ea tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 1 » over the touchable « إغلاق اللوحة » (29 x 53 dp)
+#14 > touche 270 771
+#14 DOIGT tempo_key_2 « 2 »
+#15 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE f3c779e791 | project=p-568853ea tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « 12 » over the touchable « إغلاق اللوحة » (57 x 53 dp)
+#15 > touche 270 771
+#15 DOIGT tempo_key_2 « 2 »
+#16 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 4a076c29df | project=p-568853ea tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « 122 » over the touchable « إغلاق اللوحة » (86 x 53 dp)
+#16 > touche 103 1014
+#16 DOIGT tempo_key_ok « حسنًا »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 8b07fe5988 | project=p-568853ea tuto=house/Pro active=true step=tempo done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 133 866
+#17 DOIGT tuto_next_big « الخطوة التالية  »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE d31b650cf9 | project=p-568853ea tuto=house/Pro active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 270 693
+#18 DOIGT tuto_do « سأفعلها »
+#19 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 59a07d6604 | project=p-568853ea tuto=house/Pro active=true step=key done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « مقام المقطوعة » over the touchable « إغلاق اللوحة » (121 x 37 dp)
+#19 LAYOUT OVERLAP « نغمة المقطوعة: لا شيء » over the touchable « إغلاق اللوحة » (116 x 24 dp)
+#19 LAYOUT OVERLAP « السلّم » over the touchable « إغلاق اللوحة » (29 x 24 dp)
+#19 LAYOUT OVERLAP « كبير » over the touchable « إغلاق اللوحة » (23 x 28 dp)
+#19 LAYOUT OVERLAP « صغير » over the touchable « إغلاق اللوحة » (31 x 28 dp)
+#19 LAYOUT OVERLAP « دوري » over the touchable « إغلاق اللوحة » (30 x 28 dp)
+#19 LAYOUT OVERLAP « خماسي صغير » over the touchable « إغلاق اللوحة » (78 x 28 dp)
+#19 LAYOUT OVERLAP « خماسي كبير » over the touchable « إغلاق اللوحة » (70 x 28 dp)
+#19 LAYOUT OVERLAP « بلوز » over the touchable « إغلاق اللوحة » (22 x 28 dp)
+#19 LAYOUT OVERLAP « فريجي » over the touchable « إغلاق اللوحة » (39 x 28 dp)
+#19 LAYOUT OVERLAP « صغير هارموني » over the touchable « إغلاق اللوحة » (84 x 28 dp)
+#19 LAYOUT OVERLAP « المفتاح » over the touchable « إغلاق اللوحة » (38 x 24 dp)
+#19 LAYOUT OVERLAP « دو » over the touchable « إغلاق اللوحة » (14 x 28 dp)
+#19 LAYOUT OVERLAP « دو♯ » over the touchable « إغلاق اللوحة » (23 x 28 dp)
+#19 LAYOUT OVERLAP « ري » over the touchable « إغلاق اللوحة » (16 x 28 dp)
+#19 LAYOUT OVERLAP « مي♭ » over the touchable « إغلاق اللوحة » (23 x 28 dp)
+#19 LAYOUT OVERLAP « مي » over the touchable « إغلاق اللوحة » (18 x 28 dp)
+#19 LAYOUT OVERLAP « فا » over the touchable « إغلاق اللوحة » (11 x 28 dp)
+#19 LAYOUT OVERLAP « فا♯ » over the touchable « إغلاق اللوحة » (19 x 28 dp)
+#19 LAYOUT OVERLAP « صول » over the touchable « إغلاق اللوحة » (29 x 28 dp)
+#19 LAYOUT OVERLAP « لا♭ » over the touchable « إغلاق اللوحة » (13 x 28 dp)
+#19 LAYOUT OVERLAP « لا » over the touchable « إغلاق اللوحة » (8 x 28 dp)
+#19 LAYOUT OVERLAP « سي♭ » over the touchable « إغلاق اللوحة » (27 x 28 dp)
+#19 LAYOUT OVERLAP « سي » over the touchable « إغلاق اللوحة » (21 x 28 dp)
+#19 LAYOUT OVERLAP « نجحت! تم اختيار لون المقطوعة. » over the touchable « إغلاق اللوحة » (111 x 28 dp)
+#19 LAYOUT OVERLAP « العودة إلى الدرس » over the touchable « إغلاق اللوحة » (92 x 24 dp)
+#19 > touche 256 462
+#19 DOIGT tuto_scale_Dorian « دوري »
+#20 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 622c97dbf1 | project=p-568853ea tuto=house/Pro active=true step=key done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « دوري » over the touchable « إغلاق اللوحة » (31 x 28 dp)
+#20 > touche 101 843
+#20 DOIGT tuto_root_9 « لا »
+#21 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE d8d224a245 | project=p-568853ea tuto=house/Pro active=true step=key done=3 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « نغمة المقطوعة: لا · دوري » over the touchable « إغلاق اللوحة » (126 x 24 dp)
+#21 LAYOUT OVERLAP « لا » over the touchable « إغلاق اللوحة » (9 x 28 dp)
+#21 > touche 270 1095
+#21 DOIGT tuto_key_continue « العودة إلى الدرس »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE b8dbb5d066 | project=p-568853ea tuto=house/Pro active=true step=key done=3 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 103 863
+#22 DOIGT tuto_chapter_next_folded « الفصل التالي »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 5700847219 | project=p-568853ea tuto=house/Pro active=true step=ready done=3 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 270 782
+#23 DOIGT tuto_mark «   فهمت »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE bb87e33960 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 270 629
+#24 DOIGT tuto_text_more « تابع القراءة »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 8b8201d230 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 67 439
+#25 DOIGT step_0 « طبل كبير استوديو, الخطوة 1 »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE d9d0c79a28 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 298 439
+#26 DOIGT step_4 « طبل كبير استوديو, الخطوة 5 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 59233b7271 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 270 629
+#27 DOIGT tuto_text_less « تصغير »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 8e55ba9cb4 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 > touche 67 512
+#28 DOIGT step_8 « طبل كبير استوديو, الخطوة 9 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 6dba8d1426 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 298 512
+#29 DOIGT step_12 « طبل كبير استوديو, الخطوة 13 »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 8473052707 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 270 701
+#30 DOIGT tuto_need «   الانتقال إلى 2 مازورات »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE e4ab6cf657 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CUT « دورك: ضع 4 ضربات في المازورة على مازورتين، مع الضربة الناعمة في الخطوة 15 من المازورة 2: الـ«jack» الخاص بشيكاغو. » ellipsized (« … »)
+#31 > touche 414 680
+#31 DOIGT step_30 « طبل كبير استوديو, الخطوة 15 »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE a841e3b43d | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 270 701
+#32 DOIGT tuto_do «   سأفعلها »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE ead3d48c85 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > appui-long 414 680
+#33 DOIGT step_30 « طبل كبير استوديو, الخطوة 15 »
+#34 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE eb43f8c424 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 365 339
+#34 DOIGT roll_force_2 « ناعم »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 443a5a02d0 | project=p-568853ea tuto=house/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 103 863
+#35 DOIGT tuto_chapter_next_folded « الفصل التالي »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 792bf77224 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « تصفيق · بقيت هنا خانتان منقّطتان » 2.05:1 (needs 3.0:1, 14 sp)
+#36 > touche 298 441
+#36 DOIGT step_4 « تصفيق, الخطوة 5 »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE c0470a084d | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « تصفيق · بقيت هنا خانة منقّطة واحدة (1) » 2.05:1 (needs 3.0:1, 14 sp)
+#37 > retour
+#37 RETOUR
+#38 ROUTE launch | MODE pro | EMPREINTE fe12c960c3 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 270 744
+#38 DOIGT launch_projects « مشاريعي »
+#39 ROUTE dialogue:projects | MODE pro | EMPREINTE 70c529bc4d | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 330 760
+#39 DOIGT project_projet-1 « إيقاعي الأول »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 0aaf503ede | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 45 42
+#40 DOIGT top_play « تشغيل هذا الجزء »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE fc11182917 | project=projet-1 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > retour
+#41 RETOUR
+#42 ROUTE launch | MODE pro | EMPREINTE d05dc490cd | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 270 900 270 200
+#42 DOIGT launch_remix « ريمكس »
+#43 ROUTE launch | MODE pro | EMPREINTE 626396a1b0 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 270 1009
+#43 DOIGT launch_tuto_resume « استئناف الدرس »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 7ade8e0368 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 298 512
+#44 DOIGT step_12 « تصفيق, الخطوة 13 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 9b63097a5b | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « تصفيق » 1.98:1 (needs 3.0:1, 14 sp)
+#45 > touche 385 266
+#45 DOIGT tuto_bar_go « المازورة 2 · خانتان → »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 6ba0a15573 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 298 441
+#46 DOIGT step_20 « تصفيق, الخطوة 5 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 49ab7f276c | project=p-568853ea tuto=house/Pro active=true step=clap_do done=5 chapters=1,2 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 298 512
+#47 DOIGT step_28 « تصفيق, الخطوة 13 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE acc971307b | project=p-568853ea tuto=house/Pro active=true step=clap_do done=6 chapters=1,2,3 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT CUT « الفصل التالي  » wider than its box (by 4.0 dp)
+#48 > touche 129 571
+#48 DOIGT tuto_chapters « الفصول »
+#49 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE edc964ae97 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=6 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 270 1110
+#49 DOIGT tuto_quit « الخروج من الدرس (يمكنك استئنافه) »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 53c2663273 | project=p-568853ea tuto=house/Pro active=false step=clap_do done=6 chapters=1,2,3 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 405 878
+#50 DOIGT tuto_resume « استئناف الدرس »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE f5489733b3 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=6 chapters=1,2,3 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « تتبّع » 3.72:1 (needs 4.5:1, 14 sp)
+#51 > touche 129 638
+#51 DOIGT tuto_chapters « الفصول »
+#52 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE edc964ae97 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=6 chapters=1,2,3 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 270 942
+#52 DOIGT tuto_to_easy « العودة إلى البسيط »
+#53 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 97413b758e | project=p-568853ea tuto=house/Facile active=true step=clap_do done=6 chapters=1,2,3 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 270 942
+#53 DOIGT tuto_to_pro « تابع في وضع المحترف (كل الأدوات) »
+#54 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE edc964ae97 | project=p-568853ea tuto=house/Pro active=true step=clap_do done=6 chapters=1,2,3 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 270 1026
+#54 DOIGT tuto_restart «  إعادة الدرس (أغنية جديدة فارغة) »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE d64479cb57 | project=p-efa0d701 tuto=house/Pro active=true step=ref done=0 chapters=- playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 78 866
+#55 DOIGT tuto_next « التالي  »
+#56 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 91c2d89b4e | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#56 SON Son : rien ne joue.
+#56 LAYOUT CUT « الطبول » drawn past its parent's edge (down, 21 dp shown of 24)
+#56 LAYOUT CUT « الغناء » drawn past its parent's edge (down, 21 dp shown of 24)
+#56 LAYOUT CUT « ريمكس » drawn past its parent's edge (down, 21 dp shown of 24)
+#56 LAYOUT CUT «  المسار » drawn past its parent's edge (down, 5 dp shown of 24)
+#56 LAYOUT TARGET « الطبول 16 باد » 73 x 21 dp (touch 73 x 48)
+#56 LAYOUT TARGET « الغناء الميكروفون » 86 x 21 dp (touch 86 x 48)
+#56 LAYOUT TARGET « ريمكس تقسيم » 73 x 21 dp (touch 73 x 48)
+#56 > touche 142 785
+#56 DOIGT tuto_show «  أرني »
+#57 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8cf57f6f52 | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#57 SON Son : rien ne joue.
+#57 > attends 3
+#58 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8cf57f6f52 | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 67 370
+#58 DOIGT tempo_close « إغلاق »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE b1f08b2c82 | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 57 761
+#59 DOIGT tuto_fold
+#60 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE e0fc58a513 | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 142 785
+#60 DOIGT tuto_show «  أرني »
+#61 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8cf57f6f52 | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#61 SON Son : rien ne joue.
+#61 > attends 6
+#62 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8e605290ae | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#62 SON Son : rien ne joue.
+#62 > retour
+#62 RETOUR
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE b1f08b2c82 | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 85 863
+#63 DOIGT tuto_demo_do «  سأفعلها »
+#64 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8e605290ae | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=1 chapters=- playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 290 606
+#64 DOIGT tempo_preset_120 « 120 »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 2eb13e5210 | project=p-efa0d701 tuto=house/Pro active=true step=tempo done=2 chapters=- playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 270 863
+#65 DOIGT tuto_next_folded « نجحت »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 1290eeec4d | project=p-efa0d701 tuto=house/Pro active=true step=key done=2 chapters=- playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 129 416
+#66 DOIGT tuto_chapters « الفصول »
+#67 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 49bc813401 | project=p-efa0d701 tuto=house/Pro active=true step=key done=2 chapters=- playing=false
+#67 SON Son : rien ne joue.
+#67 > glisse 270 840 270 150
+#67 DOIGT tuto_chapter_8 « 9 »
+#68 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE d041a1244a | project=p-efa0d701 tuto=house/Pro active=true step=key done=2 chapters=- playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 270 874
+#68 DOIGT tuto_chapter_16 « 17 »
+#68 DIALOGUE 0.6 s
+#69 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE cc1daa263e | project=p-efa0d701 tuto=house/Pro active=true step=share done=2 chapters=- playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « جاهز للمشاركة؟ » over the touchable « إغلاق اللوحة » (119 x 37 dp)
+#69 LAYOUT OVERLAP « ↓ المزيد في الأسفل » over the touchable « إغلاق اللوحة » (106 x 21 dp)
+#69 LAYOUT OVERLAP « لا شيء يُسمع بعد: ضع إيقاعًا أو بعض النوتات أولًا. » over the touchable « إغلاق اللوحة » (249 x 24 dp)
+#69 LAYOUT OVERLAP « الاسم » over the touchable « إغلاق اللوحة » (26 x 22 dp)
+#69 LAYOUT OVERLAP « 0:16 » over the touchable « إغلاق اللوحة » (48 x 27 dp)
+#69 LAYOUT OVERLAP « جزء متكرر » over the touchable « إغلاق اللوحة » (53 x 24 dp)
+#69 LAYOUT OVERLAP «  استمع » over the touchable « إغلاق اللوحة » (37 x 24 dp)
+#69 LAYOUT OVERLAP « طول التكرار » over the touchable « إغلاق اللوحة » (61 x 24 dp)
+#69 LAYOUT OVERLAP « 4 » over the touchable « إغلاق اللوحة » (10 x 20 dp)
+#69 LAYOUT OVERLAP « 8 » over the touchable « إغلاق اللوحة » (9 x 20 dp)
+#69 LAYOUT OVERLAP « 16 » over the touchable « إغلاق اللوحة » (16 x 20 dp)
+#69 LAYOUT OVERLAP « 32 » over the touchable « إغلاق اللوحة » (19 x 20 dp)
+#69 LAYOUT OVERLAP « تحتفظ الأغنية باسمها « مشروعي 2 ». » over the touchable « إغلاق اللوحة » (179 x 22 dp)
+#69 LAYOUT OVERLAP « علوّ الصوت المستهدف » over the touchable « إغلاق اللوحة » (110 x 24 dp)
+#69 LAYOUT OVERLAP « البث » over the touchable « إغلاق اللوحة » (23 x 24 dp)
+#69 LAYOUT OVERLAP « Club » over the touchable « إغلاق اللوحة » (33 x 20 dp)
+#69 LAYOUT OVERLAP « تلقائي (النمط) » over the touchable « إغلاق اللوحة » (77 x 24 dp)
+#69 LAYOUT OVERLAP « إيقاف » over the touchable « إغلاق اللوحة » (31 x 24 dp)
+#69 LAYOUT OVERLAP « M4A · للمشاركة » over the touchable « إغلاق اللوحة » (90 x 24 dp)
+#69 LAYOUT OVERLAP « WAV · أعلى جودة » over the touchable « إغلاق اللوحة » (101 x 24 dp)
+#69 LAYOUT OVERLAP «   مشاركة » over the touchable « إغلاق اللوحة » (53 x 28 dp)
+#69 LAYOUT OVERLAP « ملفاتي » over the touchable « إغلاق اللوحة » (35 x 24 dp)
+#69 LAYOUT OVERLAP « اعثر عليها وشاركها: M4A، WAV، فيديو، ‎.zip » over the touchable « إغلاق اللوحة » (190 x 40 dp)
+#69 > touche 270 996
+#69 DOIGT share_go «   مشاركة »
+#69 DIALOGUE 0.3 s
+#70 ROUTE dialogue:share_progress | MODE pro | EMPREINTE adcd1aaf83 | project=p-efa0d701 tuto=house/Pro active=true step=share done=2 chapters=- playing=false
+#70 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#70 LAYOUT CONTRAST «   18% » 1.65:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « إلغاء » 1.20:1 (needs 4.5:1, 14 sp)
+#70 > attends 10
+#70 PARTAGE أغنيتي-تكرار-20261222-154006.m4a
+#70 DIALOGUE 2.1 s
+#71 ROUTE dialogue:« شارك أغنيتي · أغنيتي-تكرار-202 » | MODE pro | EMPREINTE 6470a98118 | project=p-efa0d701 tuto=house/Pro active=true step=share done=2 chapters=- playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 270 788
+#71 DOIGT vue « Files »
+#71 DIALOGUE 0.3 s
+#72 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE ff0c2d2c94 | project=p-efa0d701 tuto=house/Pro active=true step=share done=3 chapters=17 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 79 679
+#72 DOIGT share_bilan_ok « حسنًا »
+#72 DIALOGUE 0.2 s
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 8787f6f879 | project=p-efa0d701 tuto=house/Pro active=true step=share done=3 chapters=17 playing=false
+#73 SON Son : rien ne joue.
+#73 > touche 110 866
+#73 DOIGT tuto_next_big « الخطوة التالية  »
+#74 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE f9a2855a29 | project=p-efa0d701 tuto=house/Pro active=true step=share done=3 chapters=17 playing=false
+#74 SON Son : rien ne joue.
+#74 LAYOUT CUT « دورك: اضبط النغمة على لا الدوري: صغير مع السادسة الكبيرة (فا♯)، التي تعطي رابعة كبيرة. هذا لون بيانو الهاوس. «سأفعلها» يفتح بطاقة «مقام المقطوعة». » ellipsized (« … »)
+#74 LAYOUT CUT « جاهز لك مسبقًا: كيك وتصفيق وهاي هات الـTR-909، باد ‏«ريم» من الـTR-707، كيك مضبوط على النغمة. كل مسار ستنشئه سيأتي بصوته المقترح. » ellipsized (« … »)
+#74 LAYOUT CUT « دورك: ضع التصفيق على 2 و4. التطبيق يعزفه قبل وقته ببضعة أجزاء من الثانية، كما في أسطوانات نيويورك. » ellipsized (« … »)
+#74 > touche 270 462
+#74 DOIGT tuto_left_key « الفصل 1/17 · الإيقاع والمقام »
+#75 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 59a07d6604 | project=p-efa0d701 tuto=house/Pro active=true step=key done=3 chapters=17 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 101 843
+#75 DOIGT tuto_root_9 « لا »
+#76 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 6f8b490de2 | project=p-efa0d701 tuto=house/Pro active=true step=key done=3 chapters=17 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 366 462
+#76 DOIGT tuto_scale_Minor « صغير »
+#77 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 4e83602c32 | project=p-efa0d701 tuto=house/Pro active=true step=key done=3 chapters=17 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « نغمة المقطوعة: لا · صغير » over the touchable « إغلاق اللوحة » (127 x 24 dp)
+#77 LAYOUT OVERLAP « صغير » over the touchable « إغلاق اللوحة » (32 x 28 dp)
+#77 > touche 256 462
+#77 DOIGT tuto_scale_Dorian « دوري »
+#78 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE d8d224a245 | project=p-efa0d701 tuto=house/Pro active=true step=key done=4 chapters=1,17 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 270 1095
+#78 DOIGT tuto_key_continue « العودة إلى الدرس »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 30b8155d9d | project=p-efa0d701 tuto=house/Pro active=true step=key done=4 chapters=1,17 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 139 866
+#79 DOIGT tuto_next_big « الفصل التالي  »
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE ad6194e5ea | project=p-efa0d701 tuto=house/Pro active=true step=ready done=4 chapters=1,17 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 423 42
+#80 DOIGT top_projects « مشروعي 2 »
+#81 ROUTE dialogue:projects | MODE pro | EMPREINTE aeaf2ede01 | project=p-efa0d701 tuto=house/Pro active=true step=ready done=4 chapters=1,17 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 330 786
+#81 DOIGT project_p-568853ea « مشروعي 1 »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE d4191d6baa | project=p-568853ea tuto=house/Pro active=true step=clap_do done=7 chapters=1,2,3,17 playing=false
+#82 SON Son : rien ne joue.
+#82 > fin
+#82 BENCH-VERDICT ok where=seat.fin
+#82 FIN : fin

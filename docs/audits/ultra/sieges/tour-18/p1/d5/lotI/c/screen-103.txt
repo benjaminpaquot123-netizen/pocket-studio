@@ -1,0 +1,15 @@
+Écran 103 (1200x540)
+dessin @ 600,36
+texte « Video voor sociale media » @ 564,108
+icône ✕ @ 1014,108
+image (image) @ 234,311
+texte « 30 seconden rond ‘Drop’ » @ 463,177
+texte « Verticaal (9:16) voor stories, TikTok of Reels: de golfvorm, de namen van de delen, je titel. » @ 694,231
+texte « Een kopie komt in Films › BenStudio. » @ 503,283
+texte « Welk deel? » @ 204,494
+bouton « 1. Intro 2 » [coupé] @ 218,539
+bouton « 2. Intro » [coupé] @ 356,539
+bouton « 3. Intro » [coupé] @ 487,539
+bouton « 4. Groove » [coupé] @ 631,539
+bouton « 5. Opbouw » [coupé] @ 795,539
+bouton « 6. Opbouw 2 » [coupé] @ 967,539

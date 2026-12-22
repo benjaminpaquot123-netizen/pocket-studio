@@ -1,0 +1,69 @@
+Écran 115 (1035x1243)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 296,42
+texte « Pro » @ 619,42
+bouton « A » ▾ @ 694,42
+icône ↶ @ 769,42
+icône ↷ [désactivé] @ 841,42
+icône ● @ 913,42
+bouton ▶ « esta parte » @ 987,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Voz Micro » @ 206,183
+onglet « Remix Separar » @ 336,183
+bouton + «  Pista » @ 489,183
+image ▾ @ 0,0
+bouton « Metrónomo » [coupé] @ 125,229
+bouton « Cuenta atrás » [coupé] @ 310,229
+bouton « ? » [coupé] @ 433,228
+bouton « Efectos » @ 102,285
+texte « Swing » @ 77,355
+bouton « ? » @ 133,354
+texte « 0 % » @ 463,354
+texte « Objetivo: 33 % » @ 110,401
+texte « − » [désactivé] @ 85,463
+curseur [état « 0 % », à 0 %, poignée @ 135,463] @ 263,463
+texte « + » @ 440,463
+bouton « Todos los pads » [coupé] @ 890,234
+bouton « ? » @ 654,306
+texte « ◀ » @ 721,306
+bouton « 1 » @ 802,306
+bouton « 2 » [sélectionné] @ 883,306
+texte « Compás » @ 591,307
+texte « ▶ » [désactivé] @ 586,387
+bouton « Seguir » @ 689,387
+texte « Compás 2/2 » @ 623,455
+texte « Hi-hat abierto » @ 639,484
+bouton « 1 » [coupé, état « vacío »] @ 575,530
+bouton [coupé, état « vacío »] @ 632,530
+bouton [coupé, état « golpe, fuerza 100 % »] @ 688,530
+bouton [coupé, état « vacío »] @ 744,530
+bouton « 2 » [coupé, état « vacío »] @ 800,530
+bouton [coupé, état « vacío »] @ 856,530
+bouton [coupé, état « golpe, fuerza 100 % »] @ 912,530
+bouton [coupé, état « vacío »] @ 968,530
+icône (liste) « Capítulos » @ 892,589
+texte « Las percusiones Capítulo 2/14 · Paso 9/10 · Pro » @ 431,589
+icône ⌄ @ 978,589
+texte « Te toca: pon el swing a 33 %: congas y shaker se arrastran, como tocados a mano. » @ 493,670
+texte « ▸ ¿Por qué? » @ 517,712
+bouton (doigt qui touche) «   Llévame » @ 517,778
+bouton ▶ «  Escuchar el ejemplo » @ 266,862
+bouton (œil) «  Muéstramelo » @ 768,862
+icône ← «  Anterior » @ 97,943
+icône « Siguiente  » → @ 930,943
+icône (dossier ouvert) « Canciones » @ 51,1027
+icône ↶ « Deshacer » @ 225,1027
+icône ↷ « Rehacer » [désactivé] @ 390,1027
+bouton ▶ « la canción » @ 557,1027
+texte « 122 Tempo » @ 731,1027
+icône (trois points reliés) « Compartir » @ 904,1027
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 385,1213

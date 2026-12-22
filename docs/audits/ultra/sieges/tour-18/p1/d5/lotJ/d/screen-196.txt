@@ -1,0 +1,67 @@
+Écran 196 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Akkoorden Elektrische piano » @ 307,201
+bouton « Bas Ronde » ⋮ @ 528,201
+icône ♪ « Geluid » @ 691,202
+bouton + «  Spoor » @ 868,202
+dessin « C♯5 » @ 242,245
+dessin « C5 » @ 242,254
+dessin « B4 » @ 242,263
+dessin « A♯4 » @ 242,272
+dessin « A4 » @ 242,281
+dessin « G♯4 » @ 242,290
+dessin « G4 » @ 242,299
+dessin « F♯4 » @ 242,308
+dessin « F4 » @ 242,317
+dessin « E4 » @ 242,326
+dessin « D♯4 » @ 242,335
+dessin « D4 » @ 242,344
+dessin « C♯4 » @ 242,353
+dessin « C4 » @ 242,362
+dessin « B3 » @ 242,371
+dessin « A♯3 » @ 242,380
+dessin « A3 » @ 242,389
+dessin « G♯3 » @ 242,398
+dessin « G3 » @ 242,407
+dessin « F♯3 » @ 242,416
+dessin « F3 » @ 242,425
+dessin « E3 » @ 242,434
+dessin « D♯3 » @ 242,443
+dessin « D3 » @ 242,452
+dessin « C♯3 » @ 242,461
+dessin « C3 » @ 242,470
+dessin « B2 » @ 242,479
+dessin « A♯2 » @ 242,488
+dessin « A2 » @ 242,497
+dessin « G♯2 » @ 242,506
+dessin « G2 » @ 242,515
+dessin « F♯2 » [coupé] @ 242,520
+dessin « Notenraster: 48 noten » [coupé] @ 1084,381
+texte « Kracht » @ 242,546
+texte « Tik op een vak: voegt een noot toe. Tik op een noot: haalt die weg. Lang drukken: het menu ervan (kopiëren, verwijderen…). Slepen: verplaatst, het eind: verlengt. Nummers bovenaan: een hele maat. Onderste baan: sleep om de kracht te zetten. » @ 1042,659
+texte « De melodie Hoofdstuk 7/15 · Stap 1/4 · Makkelijk » @ 866,798
+icône (liste) « Hoofdstukken » @ 1769,799
+icône ⌄ @ 1863,799
+texte « Luister naar de melodie: twee gelijke noten, dan stijgt hij; het antwoord daalt en landt. » @ 619,887
+texte « ▸ Waarom? » @ 960,939
+bouton ▶ «  Luister naar het voorbeeld » @ 960,1008
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

@@ -1,0 +1,46 @@
+Écran 10 (1200x540)
+icône (dossier ouvert) ✓ « House Opgeslagen » @ 332,42
+texte « Pro » @ 692,42
+icône ↶ [désactivé] @ 764,42
+icône ↷ [désactivé] @ 836,42
+icône ● @ 908,42
+bouton ▶ « dit deel » @ 980,42
+bouton ■ « het nummer » @ 1073,42
+icône (trois points reliés) @ 1155,42
+bouton « 122  BPM » @ 73,114
+icône « Opbouw 2 maat 31/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Lus » [état « uit »] @ 1059,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structuur » @ 60,180
+onglet (touches de piano) « Klanken » @ 60,240
+onglet (curseurs) « Mix » [sélectionné] @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Meer » ⋮ [coupé] @ 60,396
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 142,152] @ 142,166
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 237,166] @ 225,166
+texte « +0,0 » @ 225,207
+icône (étincelles) « 3 » @ 206,245
+texte « 2 » @ 259,245
+image (courbe) @ 239,245
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 357,166] @ 345,166
+texte « +0,0 » @ 345,207
+icône (étincelles) « 1 » @ 345,245
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 477,166] @ 465,166
+texte « +0,0 » @ 465,207
+icône (étincelles) « 2 » @ 465,245
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 597,166] @ 585,166
+texte « +0,0 » @ 585,207
+image (courbe) @ 0,0
+texte « Curven en effecten » [coupé] @ 324,407
+texte « Laat een instelling vanzelf bewegen: kies hem en teken dan de curve (met je vinger, of een lijn in twee tikken). » [coupé] @ 925,148
+bouton + «  Een instelling automatiseren » @ 896,201
+bouton (vagues) «  Wat speelt » @ 799,282
+texte « Wissen » @ 1017,372
+texte « Riser » @ 750,355
+icône (poubelle) @ 1122,372
+texte « Filter Cutoff » @ 753,392
+bouton (boussole) « Gids  · De kick: klank, patroon, waar hij speelt 26 % » ⌃ [état « ingeklapt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Noteren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedbackmodus » @ 468,510

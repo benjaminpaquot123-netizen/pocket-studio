@@ -1,0 +1,79 @@
+Écran 22 (1035x1243)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 296,42
+texte « Pro » @ 619,42
+bouton « A » ▾ @ 694,42
+icône ↶ @ 769,42
+icône ↷ [désactivé] @ 841,42
+icône ● @ 913,42
+bouton ▶ « esta parte » @ 987,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Voz Micro » @ 206,183
+onglet « Remix Separar » @ 336,183
+bouton + «  Pista » @ 489,183
+bouton « Kick de estudio FX » @ 75,288
+bouton « Kick 2 » @ 200,288
+bouton « Caja » @ 325,288
+bouton « Caja 2 » @ 450,288
+bouton « Clap FX » @ 75,394
+bouton « Hi-hat FX I 30 » @ 200,394
+bouton « Hi-hat abierto D 30 » @ 325,394
+bouton « Tom grave » @ 450,394
+bouton « Tom medio D 45 » @ 75,500
+bouton « Tom agudo » @ 200,500
+bouton « Rim D 50 » @ 325,500
+bouton « Cowbell » @ 450,500
+bouton « Platillo FX D 40 » @ 75,606
+bouton « Shaker FX I 50 » @ 200,606
+bouton « Conga » @ 325,606
+bouton « Zap » @ 450,606
+image ▾ @ 222,745
+titre « PASOS: KICK DE ESTUDIO » @ 662,300
+bouton « ? » @ 753,300
+bouton « Todos los pads » @ 890,300
+texte « Kick de estudio » @ 646,384
+bouton « 1 » [état « vacío »] @ 575,464
+bouton [état « vacío »] @ 632,463
+bouton [état « vacío »] @ 688,463
+bouton [état « vacío »] @ 744,463
+bouton « 2 » [état « vacío »] @ 800,463
+bouton [état « vacío »] @ 856,463
+bouton [état « vacío »] @ 912,463
+bouton [état « vacío »] @ 968,463
+bouton « 3 » [état « vacío »] @ 575,534
+bouton [état « vacío »] @ 632,533
+bouton [état « vacío »] @ 688,533
+bouton [état « vacío »] @ 744,533
+bouton « 4 » [état « vacío »] @ 800,533
+bouton [état « vacío »] @ 856,533
+bouton [état « vacío »] @ 912,533
+bouton [état « vacío »] @ 968,533
+bouton « Golpes » [sélectionné] @ 611,614
+bouton « Redobles » @ 750,614
+bouton « Pan » @ 873,614
+bouton « Tono » [coupé] @ 958,614
+texte « todo » @ 664,698
+texte « 1/2 » @ 739,698
+texte « 1/4 » @ 814,698
+texte « Rellenar » @ 587,698
+icône (liste) « Capítulos » @ 892,844
+texte « El tempo y la tonalidad Capítulo 1/14 · Hecho · Pro » @ 431,844
+icône ⌃ @ 978,844
+icône (coupe) « ¡Bravo, capítulo terminado! » @ 396,943
+icône « Capítulo siguiente » → @ 892,943
+icône (dossier ouvert) « Canciones » @ 51,1027
+icône ↶ « Deshacer » @ 225,1027
+icône ↷ « Rehacer » [désactivé] @ 390,1027
+bouton ▶ « la canción » @ 557,1027
+texte « 122 Tempo » @ 731,1027
+icône (trois points reliés) « Compartir » @ 904,1027
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 385,1213

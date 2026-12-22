@@ -1,0 +1,11 @@
+Écran 98 (1200x540)
+texte « Przestrzenie » @ 131,51
+texte « Na dole ekranu albo po lewej, gdy ekran jest poziomo: » @ 337,108
+texte « Mój utwór: części utworu po kolei; dotknij jednej, żeby ją otworzyć. » @ 411,162
+texte « Rytm: perkusja, kratka po kratce. » @ 216,216
+texte « Klawiatura: graj i nagrywaj melodię, zawsze w skali. » @ 324,270
+texte « Udostępnij: sprawdź utwór, potem udostępnij go jako plik albo wideo. » @ 425,324
+texte « ⋮ u góry: twoje projekty, Live, Remix, ustawienia i pomoc. » [coupé] @ 351,372
+texte « Pomiń » @ 81,474
+texte « Wstecz » @ 988,474
+bouton « Dalej » @ 1107,474

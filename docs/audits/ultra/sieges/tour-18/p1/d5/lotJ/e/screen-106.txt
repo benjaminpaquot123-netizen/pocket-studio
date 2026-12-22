@@ -1,0 +1,18 @@
+Écran 106 (540x1170)
+dessin @ 270,36
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,116
+bouton (touches de piano) « Piano à queue Téléchargement… 0 % » [sélectionné] @ 270,212
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 270,316
+icône ▶ @ 468,316
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 270,424
+icône ▶ @ 468,424
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 270,532
+icône ▶ @ 468,532
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 270,640
+icône ▶ @ 468,640
+bouton (souffle) « Bois À télécharger : 7 Mo » @ 270,748
+icône ▶ @ 468,748
+bouton ♪ « Harpe À télécharger : 4 Mo » @ 270,856
+icône ▶ @ 468,856
+bouton (barres de son) « Basse 808 Elle glisse d'une note à l'autre, rien à télécharger » @ 270,965
+texte « Enregistrements : Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domaine public), VS Chamber Orchestra (Versilian Studios, CC0). » @ 270,1080

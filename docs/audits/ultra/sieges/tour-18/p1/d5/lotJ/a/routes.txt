@@ -1,0 +1,14 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tuto_panel/tab_Sons
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+dialogue:projects
+dialogue:tuto_chapter_list
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« شارك أغنيتي · أغنيتي-تكرار-202 »
+dialogue:share_bilan

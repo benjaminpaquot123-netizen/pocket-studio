@@ -1,0 +1,971 @@
+#0 SIEGE lang=fr device=phone font=130 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=tuto:acid_techno:1
+#0 PREMIER ECRAN reel_s=11.8 simule_s=2.4 jvm_s=24.2 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:acid_techno:1
+#0 AMENEE > touche 294 996 (launch_learn)
+#0 AMENEE > touche 294 1096 (mode_card_pro)
+#0 AMENEE > touche 294 641 (tuto_style_acid_techno)
+#0 AMENEE prête (tab_Sons)
+#1 ROUTE tab_Sons | MODE pro | EMPREINTE a9e958777f | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 110 823
+#1 DOIGT tuto_why « ▸ Pourquoi ? »
+#2 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 1aa8c7dab1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#2 SON Son : rien ne joue.
+#2 > touche 294 785
+#2 DOIGT tuto_text_more « Lire la suite »
+#3 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 1be7ebf119 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#3 SON Son : rien ne joue.
+#3 > touche 294 820
+#3 DOIGT tuto_text_less « Réduire »
+#4 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 1aa8c7dab1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 294 892
+#4 DOIGT tuto_listen «  Écouter l'exemple »
+#5 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 6b07520c0a | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : l'exemple du tuto joue (encore 7 s).
+#5 > attends 9
+#6 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 92e372395d | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ref done=1 chapters=- playing=false
+#6 SON Son : rien ne joue.
+#6 > touche 480 976
+#6 DOIGT tuto_next « Suivant  »
+#7 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 19a0ce681e | project=p-5f9000fa tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 433 881
+#7 DOIGT tuto_show «  Montre-moi »
+#8 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE ca7bb878ab | project=p-5f9000fa tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (82 x 32 dp)
+#8 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (9 x 19 dp)
+#8 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (65 x 27 dp)
+#8 LAYOUT OVERLAP « 138 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#8 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (50 x 31 dp)
+#8 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (139 x 27 dp)
+#8 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (25 x 24 dp)
+#8 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (25 x 24 dp)
+#8 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (38 x 24 dp)
+#8 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (38 x 24 dp)
+#8 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (38 x 24 dp)
+#8 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (17 x 31 dp)
+#8 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (26 x 31 dp)
+#8 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#8 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (37 x 30 dp)
+#8 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (161 x 31 dp)
+#8 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (243 x 48 dp)
+#8 > attends 4
+#9 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 09397f0621 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#9 > touche 111 818
+#9 DOIGT tempo_key_1 « 1 »
+#10 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 084a1bb0eb | project=p-5f9000fa tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (29 x 53 dp)
+#10 > touche 477 818
+#10 DOIGT tempo_key_3 « 3 »
+#11 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE f1a568c9cb | project=p-5f9000fa tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 13 » over the touchable « Fermer le panneau » (57 x 53 dp)
+#11 > touche 294 992
+#11 DOIGT tempo_key_8 « 8 »
+#12 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE b450070fe1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 477 1079
+#12 DOIGT tempo_key_ok « OK »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE 46376bf395 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=tempo done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT CUT « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. G 30, D 45 : le son du pad est placé à gauche ou à droite. FX : le pad a ses propres effets. » ellipsized (« … »)
+#13 > touche 294 965
+#13 DOIGT tuto_next_folded « Réussi »
+#14 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE ee370910ce | project=p-5f9000fa tuto=acid_techno/Pro active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 > touche 294 771
+#14 DOIGT tuto_do « Y aller »
+#15 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 4ffc410e9a | project=p-5f9000fa tuto=acid_techno/Pro active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Tonalité du morceau » over the touchable « Fermer le panneau » (241 x 32 dp)
+#15 LAYOUT OVERLAP « Tonalité du morceau : aucune » over the touchable « Fermer le panneau » (264 x 27 dp)
+#15 LAYOUT OVERLAP « Gamme » over the touchable « Fermer le panneau » (69 x 27 dp)
+#15 LAYOUT OVERLAP « Majeure » over the touchable « Fermer le panneau » (76 x 31 dp)
+#15 LAYOUT OVERLAP « Mineure » over the touchable « Fermer le panneau » (76 x 31 dp)
+#15 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer le panneau » (86 x 31 dp)
+#15 LAYOUT OVERLAP « Penta mineure » over the touchable « Fermer le panneau » (135 x 31 dp)
+#15 LAYOUT OVERLAP « Penta majeure » over the touchable « Fermer le panneau » (134 x 31 dp)
+#15 LAYOUT OVERLAP « Blues » over the touchable « Fermer le panneau » (52 x 31 dp)
+#15 LAYOUT OVERLAP « Phrygienne » over the touchable « Fermer le panneau » (107 x 31 dp)
+#15 LAYOUT OVERLAP « Mineure harmonique » over the touchable « Fermer le panneau » (194 x 31 dp)
+#15 LAYOUT OVERLAP « Tonique » over the touchable « Fermer le panneau » (72 x 27 dp)
+#15 LAYOUT OVERLAP « Do » over the touchable « Fermer le panneau » (27 x 31 dp)
+#15 LAYOUT OVERLAP « Do♯ » over the touchable « Fermer le panneau » (38 x 31 dp)
+#15 LAYOUT OVERLAP « Ré » over the touchable « Fermer le panneau » (24 x 31 dp)
+#15 LAYOUT OVERLAP « Mi♭ » over the touchable « Fermer le panneau » (29 x 31 dp)
+#15 LAYOUT OVERLAP « Mi » over the touchable « Fermer le panneau » (23 x 31 dp)
+#15 LAYOUT OVERLAP « Fa » over the touchable « Fermer le panneau » (23 x 31 dp)
+#15 LAYOUT OVERLAP « Fa♯ » over the touchable « Fermer le panneau » (34 x 31 dp)
+#15 LAYOUT OVERLAP « Sol » over the touchable « Fermer le panneau » (29 x 31 dp)
+#15 LAYOUT OVERLAP « La♭ » over the touchable « Fermer le panneau » (29 x 31 dp)
+#15 LAYOUT OVERLAP « La » over the touchable « Fermer le panneau » (23 x 31 dp)
+#15 LAYOUT OVERLAP « Si♭ » over the touchable « Fermer le panneau » (24 x 31 dp)
+#15 LAYOUT OVERLAP « Si » over the touchable « Fermer le panneau » (17 x 31 dp)
+#15 LAYOUT OVERLAP « Réussi ! La couleur du morceau est choisie. » over the touchable « Fermer le panneau » (304 x 61 dp)
+#15 LAYOUT OVERLAP « Revenir au tuto » over the touchable « Fermer le panneau » (138 x 27 dp)
+#15 > touche 135 596
+#15 DOIGT tuto_scale_Phrygian « Phrygienne »
+#16 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 45937cf22e | project=p-5f9000fa tuto=acid_techno/Pro active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « Phrygienne » over the touchable « Fermer le panneau » (113 x 31 dp)
+#16 > touche 497 901
+#16 DOIGT tuto_root_9 « La »
+#17 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 7b73f92b22 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=key done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « Tonalité du morceau : La · Phrygienne » over the touchable « Fermer le panneau » (336 x 27 dp)
+#17 > touche 294 1203
+#17 DOIGT tuto_key_continue « Revenir au tuto »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE ee140af550 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=key done=3 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 445 965
+#18 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#19 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 37d39ceb92 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ready done=3 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 294 797
+#19 DOIGT tuto_text_more « Lire la suite »
+#20 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 874310529a | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ready done=3 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 294 892
+#20 DOIGT tuto_mark «   J'ai compris »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE fe523a3a00 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « 1 » 3.58:1 (needs 4.5:1, 12 sp)
+#21 > touche 70 406
+#21 DOIGT step_0 « Kick, Pas 1 »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE d10572ebd4 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « 2 » 3.58:1 (needs 4.5:1, 12 sp)
+#22 > touche 325 407
+#22 DOIGT step_4 « Kick, Pas 5 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE c302a20f8e | project=p-5f9000fa tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « 3 » 3.58:1 (needs 4.5:1, 12 sp)
+#23 > touche 70 485
+#23 DOIGT step_8 « Kick, Pas 9 »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 6d45e5aee4 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 4 » 3.58:1 (needs 4.5:1, 12 sp)
+#24 > touche 325 486
+#24 DOIGT step_12 « Kick, Pas 13 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE a2dee76a21 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 154 881
+#25 DOIGT tuto_play_mine «  Écouter ton résultat »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE f927433ad1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=kick_do done=5 chapters=1 playing=true
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 431 976
+#26 DOIGT tuto_next_big « Étape suivante  »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 0ac5698d22 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=true
+#27 SON Son : la musique du projet joue en boucle.
+#27 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#27 > touche 433 881
+#27 DOIGT tuto_show «  Montre-moi »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 35f0024a78 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « Tous les pads » 1.33:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Arrêter » 3.91:1 (needs 4.5:1, 14 sp)
+#28 > attends 2
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 3ffee4b3a9 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#29 SON Son : le pad « Clap » sonne (2 coups).
+#29 LAYOUT CUT « Voilà. Je remets comme avant… » ellipsized (« … »)
+#29 > attends 4
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 8ac527ecd1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 469 965
+#30 DOIGT tuto_demo_do «  Je le fais »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE 8ac527ecd1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « 2 » 2.42:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « 4 » 3.50:1 (needs 4.5:1, 12 sp)
+#31 > touche 70 436
+#31 DOIGT step_0 « Clap, Pas 1 »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 6d7d8eb65d | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « 1 » 3.60:1 (needs 4.5:1, 12 sp)
+#32 LAYOUT CONTRAST « 4 » 3.51:1 (needs 4.5:1, 12 sp)
+#32 > touche 162 1061
+#32 DOIGT thumb_undo « Annuler la dernière action »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 03df1481d8 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 325 437
+#33 DOIGT step_4 « Clap, Pas 5 »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 4dedbd0f09 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « 4 » 3.04:1 (needs 4.5:1, 12 sp)
+#34 > touche 325 510
+#34 DOIGT step_12 « Clap, Pas 13 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 9e1eac9d55 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=6 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 294 965
+#35 DOIGT tuto_next_folded « Réussi »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 9e11e69244 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 480 976
+#36 DOIGT tuto_next « Suivant  »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 44e1aa9638 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 480 976
+#37 DOIGT tuto_next « Suivant  »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 6fa1902fcd | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « 1 » 3.22:1 (needs 4.5:1, 12 sp)
+#38 > touche 127 976
+#38 DOIGT tuto_prev «  Précédent »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 9e11e69244 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 480 976
+#39 DOIGT tuto_next « Suivant  »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 44e1aa9638 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 480 976
+#40 DOIGT tuto_next « Suivant  »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 6fa1902fcd | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 294 711
+#41 DOIGT tuto_text_more « Lire la suite »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 0571ca58d0 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#42 SON Son : rien ne joue.
+#42 > glisse 261 355 389 355
+#42 DOIGT step_3 « Charley, Pas 4 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE d20d0b2402 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#43 SON Son : rien ne joue.
+#43 > glisse 261 434 389 434
+#43 DOIGT step_11 « Charley, Pas 12 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE f725a63184 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#44 SON Son : rien ne joue.
+#44 > glisse 70 354 133 354
+#44 DOIGT step_0 « Charley, Pas 1 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE ed66201150 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#45 SON Son : rien ne joue.
+#45 > glisse 70 433 133 433
+#45 DOIGT step_8 « Charley, Pas 9 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 08293dd666 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 517 434
+#46 DOIGT step_15 « Charley, Pas 16 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 62f9efa7be | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=6 chapters=1 playing=false
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « Charley · Encore 1 case en pointillé ici » 1.70:1 (needs 3.0:1, 14 sp)
+#47 > touche 517 355
+#47 DOIGT step_7 « Charley, Pas 8 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 1707c31329 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=hat_do done=7 chapters=1 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « Charley » 1.53:1 (needs 3.0:1, 14 sp)
+#48 > touche 450 962
+#48 DOIGT tuto_next_big « Étape suivante  »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 2aca6ad09b | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ride_do done=7 chapters=1 playing=false
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « 2 » 3.22:1 (needs 4.5:1, 12 sp)
+#49 > touche 110 714
+#49 DOIGT tuto_why « ▸ Pourquoi ? »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 966c8d7e30 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ride_do done=7 chapters=1 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « 2 » 2.72:1 (needs 4.5:1, 12 sp)
+#50 > touche 294 783
+#50 DOIGT tuto_do «   Y aller »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE 9bfd3387ed | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ride_do done=7 chapters=1 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « 2 » 2.55:1 (needs 4.5:1, 12 sp)
+#51 LAYOUT CONTRAST « 3 » 3.71:1 (needs 4.5:1, 12 sp)
+#51 LAYOUT CONTRAST « 4 » 3.71:1 (needs 4.5:1, 12 sp)
+#51 > touche 325 437
+#51 DOIGT step_4 « Crash, Pas 5 »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE f9185d2849 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ride_do done=7 chapters=1 playing=false
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « 3 » 2.55:1 (needs 4.5:1, 12 sp)
+#52 > touche 70 510
+#52 DOIGT step_8 « Crash, Pas 9 »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE e324847ee5 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ride_do done=7 chapters=1 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « 4 » 3.22:1 (needs 4.5:1, 12 sp)
+#53 > touche 325 505
+#53 DOIGT step_12 « Crash, Pas 13 »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 78998a7bbe | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ride_do done=8 chapters=1 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 294 965
+#54 DOIGT tuto_next_folded « Réussi »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 3afb0abf5c | project=p-5f9000fa tuto=acid_techno/Pro active=true step=drums_hear done=8 chapters=1 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « PAS : CRASH » 1.22:1 (needs 4.5:1, 12 sp)
+#55 LAYOUT CONTRAST « Tous les pads » 1.44:1 (needs 4.5:1, 14 sp)
+#55 > touche 294 811
+#55 DOIGT tuto_play_mine «   Écouter ton résultat »
+#56 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE a701ed37b6 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=drums_hear done=8 chapters=1 playing=true
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « PAS : CRASH » 1.26:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « Tous les pads » 1.43:1 (needs 4.5:1, 14 sp)
+#56 > attends 6
+#57 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE a701ed37b6 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=drums_hear done=8 chapters=1 playing=true
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 294 895
+#57 DOIGT tuto_listen «  Écouter l'exemple »
+#58 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 58d296fc95 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=drums_hear done=8 chapters=1 playing=false
+#58 SON Son : l'exemple du tuto joue (encore 3 s).
+#58 > attends 9
+#59 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE cac61dfe65 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=drums_hear done=9 chapters=1 playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 480 976
+#59 DOIGT tuto_next « Suivant  »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 482ad98698 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_hear done=9 chapters=1 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « PAS : CRASH » 1.20:1 (needs 4.5:1, 12 sp)
+#60 > touche 438 545
+#60 DOIGT tuto_chapters « Chapitres »
+#61 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 927de4f71e | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_hear done=9 chapters=1 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#61 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#61 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#61 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#61 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#61 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#61 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#61 > touche 294 240
+#61 DOIGT tuto_chapter_1 « 2 »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE c48ff0ef34 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=ready done=9 chapters=1 playing=false
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « Tous les pads » 1.39:1 (needs 4.5:1, 14 sp)
+#62 > touche 454 962
+#62 DOIGT tuto_next_big « Étape suivante  »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 66fe9b5e78 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=kick_do done=9 chapters=1 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 431 976
+#63 DOIGT tuto_next_big « Étape suivante  »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 684bd37897 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=clap_do done=9 chapters=1 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 431 976
+#64 DOIGT tuto_next_big « Étape suivante  »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 9e11e69244 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=9 chapters=1 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 197 440
+#65 DOIGT step_10 « Charley ouvert, Pas 11 »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 91d26e4d14 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=9 chapters=1 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 453 440
+#66 DOIGT step_14 « Charley ouvert, Pas 15 »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 19e461fb46 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=9 chapters=1 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 197 361
+#67 DOIGT step_2 « Charley ouvert, Pas 3 »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 798244ddd7 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=9 chapters=1 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 453 350
+#68 DOIGT step_6 « Charley ouvert, Pas 7 »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 388dfad9d4 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=open_hat_do done=10 chapters=1,2 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « Charley ouvert » 1.90:1 (needs 3.0:1, 14 sp)
+#69 > touche 420 976
+#69 DOIGT tuto_next_big « Chapitre suivant  »
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 4e4bc29c3b | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_hear done=10 chapters=1,2 playing=false
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « Charley ouvert » 1.99:1 (needs 3.0:1, 14 sp)
+#70 > touche 480 976
+#70 DOIGT tuto_next « Suivant  »
+#71 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE f9bc740bee | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 294 692
+#71 DOIGT tuto_text_more « Lire la suite »
+#72 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 308c7e67d2 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « BPM » over « La 303 » (35 x 3 dp)
+#72 LAYOUT OVERLAP « La 303 » over the touchable « Tempo : 138 BPM Changer le tempo » (42 x 5 dp)
+#72 > touche 294 783
+#72 DOIGT tuto_do «   Y aller »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 83572cd4fb | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#73 SON Son : rien ne joue.
+#73 > glisse 540 740 540 330
+#73 DOIGT acid_notation « Do Ré Mi »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 6e77e2fe40 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 383 404
+#74 DOIGT acid_bars_2 « 2 »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE d452e2a0ed | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#75 SON Son : rien ne joue.
+#75 > glisse 30 680 30 440
+#75 DOIGT rien
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE 6077ecd15b | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 70 492
+#76 DOIGT acid_step_0 « La »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE 6077ecd15b | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « La » 3.79:1 (needs 4.5:1, 12 sp)
+#77 > touche 133 492
+#77 DOIGT acid_step_1 « La⌒ »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE b614482f1a | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT CUT « ⌒ » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 31)
+#78 LAYOUT CONTRAST « La » 4.34:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « La » 3.69:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « ⌒ » 2.42:1 (needs 4.5:1, 11 sp)
+#78 > touche 197 493
+#78 DOIGT acid_step_2 « La!↑ »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE fcb11e80c1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#79 SON Son : rien ne joue.
+#79 LAYOUT CUT « ↑ » drawn past its parent's edge (down, 24 dp shown of 31)
+#79 LAYOUT CONTRAST « La » 4.11:1 (needs 4.5:1, 12 sp)
+#79 LAYOUT CONTRAST « ⌒ » 2.67:1 (needs 4.5:1, 11 sp)
+#79 > touche 325 493
+#79 DOIGT acid_step_4 « La »
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE fcb11e80c1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#80 SON Son : rien ne joue.
+#80 LAYOUT CONTRAST « ⌒ » 2.78:1 (needs 4.5:1, 11 sp)
+#80 LAYOUT CONTRAST « La » 3.66:1 (needs 4.5:1, 12 sp)
+#80 > touche 389 493
+#80 DOIGT acid_step_5 « La↑ »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE a64dd9cec9 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « La » 3.67:1 (needs 4.5:1, 12 sp)
+#81 LAYOUT CONTRAST « ↑ » 2.47:1 (needs 4.5:1, 11 sp)
+#81 > touche 517 493
+#81 DOIGT acid_step_7 « Do! »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE 226c1d20c5 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#82 SON Son : rien ne joue.
+#82 LAYOUT CONTRAST « La » 4.04:1 (needs 4.5:1, 12 sp)
+#82 LAYOUT CONTRAST « ↑ » 2.69:1 (needs 4.5:1, 11 sp)
+#82 > touche 70 587
+#82 DOIGT acid_step_8 « La »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 226c1d20c5 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST « ↑ » 2.84:1 (needs 4.5:1, 11 sp)
+#83 LAYOUT CONTRAST « La » 3.71:1 (needs 4.5:1, 12 sp)
+#83 > touche 197 588
+#83 DOIGT acid_step_10 « La!↑ »
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE cdaf1f886f | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « La » 4.25:1 (needs 4.5:1, 12 sp)
+#84 > touche 261 588
+#84 DOIGT acid_step_11 « La⌒ »
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE 2a8f4eb363 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT CUT « ⌒ » drawn past its parent's edge (down, 24 dp shown of 31)
+#85 LAYOUT CONTRAST « La » 4.40:1 (needs 4.5:1, 12 sp)
+#85 LAYOUT CONTRAST « La » 3.74:1 (needs 4.5:1, 12 sp)
+#85 LAYOUT CONTRAST « ⌒ » 2.46:1 (needs 4.5:1, 11 sp)
+#85 > touche 325 588
+#85 DOIGT acid_step_12 « Sol »
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 2a8f4eb363 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « La » 4.29:1 (needs 4.5:1, 12 sp)
+#86 LAYOUT CONTRAST « Sol » 3.71:1 (needs 4.5:1, 12 sp)
+#86 > touche 453 588
+#86 DOIGT acid_step_14 « La!⌒↑ »
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE b621664c62 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#87 SON Son : rien ne joue.
+#87 LAYOUT CUT « ↑⌒ » drawn past its parent's edge (down, 24 dp shown of 31)
+#87 LAYOUT CONTRAST « ⌒ » 2.82:1 (needs 4.5:1, 11 sp)
+#87 LAYOUT CONTRAST « Sol » 4.08:1 (needs 4.5:1, 12 sp)
+#87 > touche 517 588
+#87 DOIGT acid_step_15 « Mi »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE b621664c62 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « Sol » 4.40:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « Mi » 3.71:1 (needs 4.5:1, 12 sp)
+#88 > touche 135 404
+#88 DOIGT acid_copy_page « Copier → 2 »
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE b621664c62 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#89 SON Son : rien ne joue.
+#89 LAYOUT CONTRAST « Mi » 4.40:1 (needs 4.5:1, 12 sp)
+#89 > touche 260 332
+#89 DOIGT acid_page_1 « 2 »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 200d4c83f8 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 325 588
+#90 DOIGT acid_step_28 « Sol »
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 71e9207f70 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=12 chapters=1,2,3 playing=false
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « La# » 3.82:1 (needs 4.5:1, 12 sp)
+#91 LAYOUT CONTRAST « ↑ » 4.40:1 (needs 4.5:1, 11 sp)
+#91 > touche 531 853
+#91 DOIGT tuto_fold
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 8e057b181c | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=12 chapters=1,2,3 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 162 1061
+#92 DOIGT thumb_undo « Annuler la dernière action »
+#93 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 6bd7c30bdc | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#93 SON Son : rien ne joue.
+#93 LAYOUT CUT « Partie : A » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 27)
+#93 > touche 240 1061
+#93 DOIGT thumb_redo « Rétablir »
+#94 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 7da181abdc | project=p-5f9000fa tuto=acid_techno/Pro active=true step=acid_do done=12 chapters=1,2,3 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 420 976
+#94 DOIGT tuto_next_big « Chapitre suivant  »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE a27fbd400f | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 535 30
+#95 DOIGT top_play « Jouer cette partie »
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE f979809178 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=true
+#96 SON Son : la musique du projet joue en boucle.
+#96 > attends 8
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE f979809178 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=true
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 294 892
+#97 DOIGT tuto_listen «  Écouter l'exemple »
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE 67aca24f05 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=false
+#98 SON Son : l'exemple du tuto joue (encore 3 s).
+#98 > attends 9
+#99 ROUTE tab_Sons | MODE pro | EMPREINTE a69d55f623 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_hear done=13 chapters=1,2,3 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 480 976
+#99 DOIGT tuto_next « Suivant  »
+#100 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 30775f3b09 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_name done=13 chapters=1,2,3 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 294 783
+#100 DOIGT tuto_need «   Nommer la partie « Groove » »
+#101 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE a3e2d1394b | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_name done=14 chapters=1,2,3,4 playing=false
+#101 SON Son : rien ne joue.
+#101 > touche 531 425
+#101 DOIGT tuto_fold
+#102 ROUTE tab_Structure | MODE pro | EMPREINTE 6e7e34ac7a | project=p-5f9000fa tuto=acid_techno/Pro active=true step=groove_name done=14 chapters=1,2,3,4 playing=false
+#102 SON Son : rien ne joue.
+#102 > touche 445 965
+#102 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#103 ROUTE tab_Structure | MODE pro | EMPREINTE ce10b598e1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=brick done=14 chapters=1,2,3,4 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT CUT « Une brique, c'est la boucle d'un seul instrument (le kick, la basse). Une partie, ce sont plusieurs briques qui jouent ensemble. » ellipsized (« … »)
+#103 > touche 531 853
+#103 DOIGT tuto_fold
+#104 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE a5d8c93a4e | project=p-5f9000fa tuto=acid_techno/Pro active=true step=brick done=14 chapters=1,2,3,4 playing=false
+#104 SON Son : rien ne joue.
+#104 LAYOUT OVERLAP « 138 » over « Comprendre les parties » (36 x 11 dp)
+#104 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Tempo : 138 BPM Changer le tempo » (42 x 27 dp)
+#104 LAYOUT OVERLAP « Chapitre 5/12 · Étape 1/9 · Pro » over the touchable « Tempo : 138 BPM Changer le tempo » (42 x 6 dp)
+#104 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#104 LAYOUT CONTRAST « 12 » 4.28:1 (needs 4.5:1, 12 sp)
+#104 LAYOUT CONTRAST « 4 » 3.56:1 (needs 4.5:1, 12 sp)
+#104 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#104 > touche 294 892
+#104 DOIGT tuto_mark «   J'ai compris »
+#105 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 627da81e5d | project=p-5f9000fa tuto=acid_techno/Pro active=true step=map_intro done=15 chapters=1,2,3,4 playing=false
+#105 SON Son : rien ne joue.
+#105 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Intro » (42 x 24 dp)
+#105 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Intro 2 » (57 x 24 dp)
+#105 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Drop » (43 x 24 dp)
+#105 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Break » (51 x 24 dp)
+#105 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Montée » (39 x 24 dp)
+#105 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Drop 2 » (59 x 22 dp)
+#105 LAYOUT OVERLAP « Chaque nombre : la durée de la partie en mesures. » over «  Fin » (29 x 22 dp)
+#105 > touche 294 895
+#105 DOIGT tuto_listen «  Écouter l'exemple »
+#106 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 56709d740b | project=p-5f9000fa tuto=acid_techno/Pro active=true step=map_intro done=15 chapters=1,2,3,4 playing=false
+#106 SON Son : l'exemple du tuto joue (encore 3 s).
+#106 > touche 438 205
+#106 DOIGT tuto_chapters « Chapitres »
+#107 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE c4f6e8562c | project=p-5f9000fa tuto=acid_techno/Pro active=true step=map_intro done=16 chapters=1,2,3,4 playing=false
+#107 SON Son : l'exemple du tuto joue (encore 1 s).
+#107 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#107 > touche 294 686
+#107 DOIGT tuto_chapter_5 « 6 »
+#108 ROUTE tab_Structure | MODE pro | EMPREINTE 76079d2606 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro done=16 chapters=1,2,3,4 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 294 783
+#108 DOIGT tuto_need «   Créer la partie « Intro » »
+#109 ROUTE tab_Structure | MODE pro | EMPREINTE 450f45a46e | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro done=17 chapters=1,2,3,4 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 431 976
+#109 DOIGT tuto_next_big « Étape suivante  »
+#110 ROUTE tab_Structure | MODE pro | EMPREINTE 1891b07f54 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro2 done=17 chapters=1,2,3,4 playing=false
+#110 SON Son : rien ne joue.
+#110 > touche 433 881
+#110 DOIGT tuto_show «  Montre-moi »
+#111 ROUTE tab_Structure | MODE pro | EMPREINTE 4a6eb4512a | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro2 done=17 chapters=1,2,3,4 playing=false
+#111 SON Son : rien ne joue.
+#111 > retour
+#111 RETOUR
+#112 ROUTE launch | MODE pro | EMPREINTE 1d33b20ff2 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro2 done=17 chapters=1,2,3,4 playing=false
+#112 SON Son : rien ne joue.
+#112 > touche 294 327
+#112 DOIGT launch_continue « Continuer »
+#113 ROUTE tab_Structure | MODE pro | EMPREINTE 6cdb3f8392 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro2 done=17 chapters=1,2,3,4 playing=false
+#113 SON Son : rien ne joue.
+#113 > attends 3
+#114 ROUTE tab_Structure | MODE pro | EMPREINTE 1891b07f54 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro2 done=17 chapters=1,2,3,4 playing=false
+#114 SON Son : rien ne joue.
+#114 > touche 294 783
+#114 DOIGT tuto_need «   Créer la partie « Intro 2 » »
+#115 ROUTE tab_Structure | MODE pro | EMPREINTE 964af4f3e1 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_intro2 done=18 chapters=1,2,3,4 playing=false
+#115 SON Son : rien ne joue.
+#115 > touche 431 976
+#115 DOIGT tuto_next_big « Étape suivante  »
+#116 ROUTE tab_Structure | MODE pro | EMPREINTE 0452336411 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_drop done=18 chapters=1,2,3,4 playing=false
+#116 SON Son : rien ne joue.
+#116 > touche 294 783
+#116 DOIGT tuto_need «   Créer la partie « Drop » »
+#117 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE c4944bbb33 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_drop done=19 chapters=1,2,3,4 playing=false
+#117 SON Son : rien ne joue.
+#117 > touche 431 976
+#117 DOIGT tuto_next_big « Étape suivante  »
+#118 ROUTE tab_Structure | MODE pro | EMPREINTE a118641514 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_break done=19 chapters=1,2,3,4 playing=false
+#118 SON Son : rien ne joue.
+#118 > touche 294 783
+#118 DOIGT tuto_need «   Créer la partie « Break » »
+#119 ROUTE tab_Structure | MODE pro | EMPREINTE f11a763479 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_break done=20 chapters=1,2,3,4 playing=false
+#119 SON Son : rien ne joue.
+#119 > touche 431 976
+#119 DOIGT tuto_next_big « Étape suivante  »
+#120 ROUTE tab_Structure | MODE pro | EMPREINTE 613a30e56d | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_montee done=20 chapters=1,2,3,4 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 294 783
+#120 DOIGT tuto_need «   Créer la partie « Montée » »
+#121 ROUTE tab_Structure | MODE pro | EMPREINTE 7dcacac8d5 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_montee done=21 chapters=1,2,3,4 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 431 976
+#121 DOIGT tuto_next_big « Étape suivante  »
+#122 ROUTE tab_Structure | MODE pro | EMPREINTE 13871a9810 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_drop2 done=21 chapters=1,2,3,4 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 294 783
+#122 DOIGT tuto_need «   Créer la partie « Drop 2 » »
+#123 ROUTE tab_Structure | MODE pro | EMPREINTE 832ac4a8d5 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_drop2 done=22 chapters=1,2,3,4 playing=false
+#123 SON Son : rien ne joue.
+#123 > touche 431 976
+#123 DOIGT tuto_next_big « Étape suivante  »
+#124 ROUTE tab_Structure | MODE pro | EMPREINTE 97b5188e36 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_fin done=22 chapters=1,2,3,4 playing=false
+#124 SON Son : rien ne joue.
+#124 > touche 294 783
+#124 DOIGT tuto_need «   Créer la partie « Fin » »
+#125 ROUTE tab_Structure | MODE pro | EMPREINTE c4de7180c5 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=make_fin done=23 chapters=1,2,3,4,6 playing=false
+#125 SON Son : rien ne joue.
+#125 > touche 420 976
+#125 DOIGT tuto_next_big « Chapitre suivant  »
+#126 ROUTE tab_Structure | MODE pro | EMPREINTE 81edd812fa | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#126 SON Son : rien ne joue.
+#126 > touche 294 783
+#126 DOIGT tuto_do «   Y aller »
+#127 ROUTE tab_Structure | MODE pro | EMPREINTE a48ce04242 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#127 SON Son : rien ne joue.
+#127 LAYOUT CUT « À toi : dans « Structure », ajoute dans l'ordre Intro, Intro 2, Drop, Break, Montée, Drop 2 et Fin. » ellipsized (« … »)
+#127 LAYOUT CONTRAST « + A · Groove » 3.28:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « + B · Intro » 3.28:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « + C · Intro 2 » 3.33:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « + D · Drop » 3.33:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « + E · Break » 3.33:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « + F · Montée » 3.33:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « + G · Drop 2 » 3.38:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « + H · Fin » 3.38:1 (needs 4.5:1, 14 sp)
+#127 > touche 395 502
+#127 DOIGT add_part_1 « + B · Intro »
+#128 ROUTE tab_Structure | MODE pro | EMPREINTE fc4fdc3959 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#128 SON Son : rien ne joue.
+#128 LAYOUT CONTRAST « + A · Groove » 3.38:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « + B · Intro » 3.43:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « + C · Intro 2 » 3.38:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « + D · Drop » 3.38:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « + E · Break » 3.42:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « + F · Montée » 3.42:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « + G · Drop 2 » 3.43:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « + H · Fin » 3.43:1 (needs 4.5:1, 14 sp)
+#128 > touche 158 594
+#128 DOIGT add_part_2 « + C · Intro 2 »
+#129 ROUTE tab_Structure | MODE pro | EMPREINTE 4265f0447f | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#129 SON Son : rien ne joue.
+#129 LAYOUT CONTRAST « + C · Intro 2 » 3.95:1 (needs 4.5:1, 14 sp)
+#129 > touche 387 594
+#129 DOIGT add_part_3 « + D · Drop »
+#130 ROUTE tab_Structure | MODE pro | EMPREINTE 660ac28be0 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#130 SON Son : rien ne joue.
+#130 LAYOUT CONTRAST « + D · Drop » 3.95:1 (needs 4.5:1, 14 sp)
+#130 > touche 151 686
+#130 DOIGT add_part_4 « + E · Break »
+#131 ROUTE tab_Structure | MODE pro | EMPREINTE 59f05659fe | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#131 SON Son : rien ne joue.
+#131 LAYOUT CONTRAST « + D · Drop » 4.41:1 (needs 4.5:1, 14 sp)
+#131 > touche 392 686
+#131 DOIGT add_part_5 « + F · Montée »
+#132 ROUTE tab_Structure | MODE pro | EMPREINTE d614a8f4dc | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 159 772
+#132 DOIGT add_part_6 « + G · Drop 2 »
+#133 ROUTE tab_Structure | MODE pro | EMPREINTE ad34f918a4 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=23 chapters=1,2,3,4,6 playing=false
+#133 SON Son : rien ne joue.
+#133 LAYOUT CONTRAST « + F · Montée » 4.43:1 (needs 4.5:1, 14 sp)
+#133 > touche 377 772
+#133 DOIGT add_part_7 « + H · Fin »
+#134 ROUTE tab_Structure | MODE pro | EMPREINTE 7446ac8143 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_order done=24 chapters=1,2,3,4,6 playing=false
+#134 SON Son : rien ne joue.
+#134 LAYOUT CONTRAST « + H · Fin » 4.09:1 (needs 4.5:1, 14 sp)
+#134 > touche 294 965
+#134 DOIGT tuto_next_folded « Réussi »
+#135 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE fa373a9fed | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=24 chapters=1,2,3,4,6 playing=false
+#135 SON Son : rien ne joue.
+#135 > touche 294 811
+#135 DOIGT tuto_need «   Donner les durées conseillées »
+#136 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE d8ee2f0014 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=25 chapters=1,2,3,4,6,7 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 112 204
+#136 DOIGT structure_timeline « Ligne du temps »
+#137 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE a6e0c4a477 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=25 chapters=1,2,3,4,6,7 playing=false
+#137 SON Son : rien ne joue.
+#137 > touche 255 201
+#137 DOIGT structure_parts « Parties »
+#138 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE abfeec428e | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=25 chapters=1,2,3,4,6,7 playing=false
+#138 SON Son : rien ne joue.
+#138 LAYOUT CUT « 16 mes. » lines dropped (more lines than room)
+#138 > touche 531 382
+#138 DOIGT tuto_fold
+#139 ROUTE tab_Structure | MODE pro | EMPREINTE b7f096e331 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=25 chapters=1,2,3,4,6,7 playing=false
+#139 SON Son : rien ne joue.
+#139 > glisse 540 320 540 780
+#139 DOIGT rien
+#140 ROUTE tab_Structure | MODE pro | EMPREINTE 7527539472 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=25 chapters=1,2,3,4,6,7 playing=false
+#140 SON Son : rien ne joue.
+#140 LAYOUT CUT « 12 mes. » lines dropped (more lines than room)
+#140 LAYOUT CUT « 32 mes. » lines dropped (more lines than room)
+#140 > glisse 545 260 545 780
+#140 DOIGT part_open_3 « E · Break »
+#141 ROUTE tab_Structure | MODE pro | EMPREINTE 8bf7bb739d | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=25 chapters=1,2,3,4,6,7 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 438 466
+#141 DOIGT song_section_arrow_0
+#142 ROUTE tab_Structure | MODE pro | EMPREINTE 064645bd8c | project=p-5f9000fa tuto=acid_techno/Pro active=true step=song_phrases done=25 chapters=1,2,3,4,6,7 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 445 965
+#142 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#143 ROUTE tab_Structure | MODE pro | EMPREINTE 086dae033d | project=p-5f9000fa tuto=acid_techno/Pro active=true step=gap done=25 chapters=1,2,3,4,6,7 playing=false
+#143 SON Son : rien ne joue.
+#143 > touche 531 835
+#143 DOIGT tuto_fold
+#144 ROUTE tuto_panel/tab_Structure | MODE pro | EMPREINTE 5503797eac | project=p-5f9000fa tuto=acid_techno/Pro active=true step=gap done=25 chapters=1,2,3,4,6,7 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 294 783
+#144 DOIGT tuto_need «   Aller dans la partie « Montée » »
+#145 ROUTE tab_Sons | MODE pro | EMPREINTE c84844fe3c | project=p-5f9000fa tuto=acid_techno/Pro active=true step=gap done=25 chapters=1,2,3,4,6,7 playing=false
+#145 SON Son : rien ne joue.
+#145 LAYOUT CUT « À toi : dans la partie « Montée », dernière mesure, efface les coups du dernier temps (touche chaque croix rouge) : un temps de silence juste avant le Drop 2. » ellipsized (« … »)
+#145 > touche 325 725
+#145 DOIGT step_60 « Charley, Pas 13 »
+#146 ROUTE tab_Sons | MODE pro | EMPREINTE 2227555c3d | project=p-5f9000fa tuto=acid_techno/Pro active=true step=gap done=25 chapters=1,2,3,4,6,7 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 389 725
+#146 DOIGT step_61 « Charley, Pas 14 »
+#147 ROUTE tab_Sons | MODE pro | EMPREINTE 5674c078c4 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=gap done=25 chapters=1,2,3,4,6,7 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 517 725
+#147 DOIGT step_63 « Charley, Pas 16 »
+#148 ROUTE tab_Sons | MODE pro | EMPREINTE cca9082fba | project=p-5f9000fa tuto=acid_techno/Pro active=true step=gap done=26 chapters=1,2,3,4,6,7 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 294 965
+#148 DOIGT tuto_next_folded « Réussi »
+#149 ROUTE tab_Sons | MODE pro | EMPREINTE 1be2521c69 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=crash done=26 chapters=1,2,3,4,6,7 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 294 783
+#149 DOIGT tuto_need «   Aller dans la partie « Drop » »
+#150 ROUTE tab_Sons | MODE pro | EMPREINTE 9339bb1044 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=crash done=26 chapters=1,2,3,4,6,7 playing=false
+#150 SON Son : rien ne joue.
+#150 LAYOUT CUT « À toi : dans la partie « Drop », touche la toute première case du pad de la cymbale. » ellipsized (« … »)
+#150 LAYOUT CONTRAST « Tous les pads » 1.46:1 (needs 4.5:1, 14 sp)
+#150 > touche 70 561
+#150 DOIGT step_0 « Crash, Pas 1 »
+#151 ROUTE tab_Sons | MODE pro | EMPREINTE 340f13f451 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#151 SON Son : rien ne joue.
+#151 LAYOUT CONTRAST « Tous les pads » 1.38:1 (needs 4.5:1, 14 sp)
+#151 > touche 438 835
+#151 DOIGT tuto_chapters « Chapitres »
+#152 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 273d62c6ef | project=p-5f9000fa tuto=acid_techno/Pro active=true step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#152 SON Son : rien ne joue.
+#152 LAYOUT CONTRAST « 9 » 3.63:1 (needs 4.5:1, 16 sp)
+#152 > glisse 294 800 294 250
+#152 DOIGT tuto_chapter_7 « 8 »
+#153 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 1d95a7c5e9 | project=p-5f9000fa tuto=acid_techno/Pro active=true step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#153 SON Son : rien ne joue.
+#153 LAYOUT CONTRAST « 10 » 3.63:1 (needs 4.5:1, 16 sp)
+#153 LAYOUT CONTRAST « 11 » 3.63:1 (needs 4.5:1, 16 sp)
+#153 LAYOUT CONTRAST « 12 » 3.63:1 (needs 4.5:1, 16 sp)
+#153 > touche 294 1201
+#153 DOIGT tuto_quit « Quitter le tuto (tu pourras le reprendre »
+#154 ROUTE tab_Sons | MODE pro | EMPREINTE 1a42a32a4f | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#154 SON Son : rien ne joue.
+#154 > touche 61 1061
+#154 DOIGT thumb_projects « Mes projets »
+#155 ROUTE dialogue:projects | MODE pro | EMPREINTE 494a3aba75 | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#155 SON Son : rien ne joue.
+#155 > touche 108 54
+#155 DOIGT projects_back «  Accueil »
+#156 ROUTE launch | MODE pro | EMPREINTE 94eb8daac1 | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#156 SON Son : rien ne joue.
+#156 > glisse 294 1000 294 200
+#156 DOIGT launch_remix « Remix »
+#157 ROUTE launch | MODE pro | EMPREINTE 1324988052 | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#157 SON Son : rien ne joue.
+#157 > glisse 294 1000 294 200
+#157 DOIGT launch_voice « Enregistrer ma voix ou ma guitare »
+#158 ROUTE launch | MODE pro | EMPREINTE d276004766 | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 294 848
+#158 DOIGT launch_learn « J'apprends »
+#159 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 943d920bb6 | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#159 SON Son : rien ne joue.
+#159 LAYOUT CONTRAST « Ton dernier choix » 3.69:1 (needs 4.5:1, 13 sp)
+#159 > touche 294 1096
+#159 DOIGT mode_card_pro « Pro »
+#160 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 80ef22c09d | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#160 SON Son : rien ne joue.
+#160 > glisse 294 1200 294 150
+#160 DOIGT tuto_style_industrial_techno « Techno industrielle »
+#161 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 67ac98ccee | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#161 SON Son : rien ne joue.
+#161 > glisse 294 1200 294 150
+#161 DOIGT tuto_style_uk_garage « UK Garage »
+#162 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE cabc11a186 | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#162 SON Son : rien ne joue.
+#162 > glisse 294 1200 294 150
+#162 DOIGT tuto_style_amapiano « Amapiano »
+#163 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 7ddfead744 | project=p-5f9000fa tuto=acid_techno/Pro active=false step=crash done=27 chapters=1,2,3,4,6,7,8 playing=false
+#163 SON Son : rien ne joue.
+#163 > touche 294 966
+#163 DOIGT tuto_style_trap « Trap »
+#164 ROUTE tab_Sons | MODE pro | EMPREINTE c5c6add2ca | project=p-0184feed tuto=trap/Pro active=true step=ref done=0 chapters=- playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 438 453
+#164 DOIGT tuto_chapters « Chapitres »
+#165 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 3832689174 | project=p-0184feed tuto=trap/Pro active=true step=ref done=0 chapters=- playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 294 982
+#165 DOIGT tuto_to_easy « Revenir en Simple »
+#166 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE e1648dad26 | project=p-0184feed tuto=trap/Facile active=true step=ref done=0 chapters=- playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 294 982
+#166 DOIGT tuto_to_pro « Continuer en Pro (tous les outils) »
+#167 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 3832689174 | project=p-0184feed tuto=trap/Pro active=true step=ref done=0 chapters=- playing=false
+#167 SON Son : rien ne joue.
+#167 > touche 294 1201
+#167 DOIGT tuto_quit « Quitter le tuto (tu pourras le reprendre »
+#168 ROUTE tab_Sons | MODE pro | EMPREINTE 44ec2d06fc | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#168 SON Son : rien ne joue.
+#168 > touche 61 1061
+#168 DOIGT thumb_projects « Mes projets »
+#169 ROUTE dialogue:projects | MODE pro | EMPREINTE 04f95a4c65 | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#169 SON Son : rien ne joue.
+#169 > touche 108 54
+#169 DOIGT projects_back «  Accueil »
+#170 ROUTE launch | MODE pro | EMPREINTE 31c2ecbe29 | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#170 SON Son : rien ne joue.
+#170 > glisse 294 1000 294 200
+#170 DOIGT launch_remix « Remix »
+#171 ROUTE launch | MODE pro | EMPREINTE 1324988052 | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#171 SON Son : rien ne joue.
+#171 > glisse 294 1000 294 200
+#171 DOIGT launch_voice « Enregistrer ma voix ou ma guitare »
+#172 ROUTE launch | MODE pro | EMPREINTE b11e6fa337 | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 294 848
+#172 DOIGT launch_learn « J'apprends »
+#173 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 943d920bb6 | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#173 SON Son : rien ne joue.
+#173 > touche 294 1096
+#173 DOIGT mode_card_pro « Pro »
+#174 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 00715f7a32 | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#174 SON Son : rien ne joue.
+#174 > glisse 294 1240 294 60
+#174 DOIGT tuto_style_industrial_techno « Techno industrielle »
+#175 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 3bfac98c1b | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#175 SON Son : rien ne joue.
+#175 > glisse 294 1240 294 60
+#175 DOIGT tuto_style_dnb « Drum & bass »
+#176 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 9990a690fb | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#176 SON Son : rien ne joue.
+#176 > glisse 294 1240 294 60
+#176 DOIGT tuto_style_liquid_dnb « Liquid DnB »
+#177 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 001d215d0b | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#177 SON Son : rien ne joue.
+#177 > glisse 294 1240 294 60
+#177 DOIGT tuto_style_grime « Grime »
+#178 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 6701e18e12 | project=p-0184feed tuto=trap/Pro active=false step=ref done=0 chapters=- playing=false
+#178 SON Son : rien ne joue.
+#178 > touche 294 695
+#178 DOIGT tuto_style_lofi « Lo-fi hip-hop »
+#179 ROUTE tab_Sons | MODE pro | EMPREINTE 77cc1d1e82 | project=p-8fbbd3b5 tuto=lofi/Pro active=true step=ref done=0 chapters=- playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 438 453
+#179 DOIGT rien
+#180 ROUTE tab_Sons | MODE pro | EMPREINTE 2262db52de | project=p-8fbbd3b5 tuto=lofi/Pro active=true step=ref done=0 chapters=- playing=false
+#180 SON Son : rien ne joue.
+#180 > touche 438 499
+#180 DOIGT tuto_chapters « Chapitres »
+#181 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 913fd72e19 | project=p-8fbbd3b5 tuto=lofi/Pro active=true step=ref done=0 chapters=- playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 294 1201
+#181 DOIGT tuto_quit « Quitter le tuto (tu pourras le reprendre »
+#182 ROUTE tab_Sons | MODE pro | EMPREINTE 1f08f1fa44 | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 61 1061
+#182 DOIGT thumb_projects « Mes projets »
+#183 ROUTE dialogue:projects | MODE pro | EMPREINTE 95c8f857da | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 108 54
+#183 DOIGT projects_back «  Accueil »
+#184 ROUTE launch | MODE pro | EMPREINTE 6582c7a52d | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#184 SON Son : rien ne joue.
+#184 > glisse 294 1100 294 60
+#184 DOIGT launch_remix « Remix »
+#185 ROUTE launch | MODE pro | EMPREINTE 8821f4c7c3 | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#185 SON Son : rien ne joue.
+#185 > glisse 294 1100 294 60
+#185 DOIGT launch_tuto_resume « Reprendre le tuto »
+#186 ROUTE launch | MODE pro | EMPREINTE 84c0a44ffa | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#186 SON Son : rien ne joue.
+#186 > touche 294 848
+#186 DOIGT launch_learn « J'apprends »
+#187 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 943d920bb6 | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#187 SON Son : rien ne joue.
+#187 > touche 294 1096
+#187 DOIGT mode_card_pro « Pro »
+#188 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 4d5f1de794 | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#188 SON Son : rien ne joue.
+#188 > glisse 294 1240 294 60
+#188 DOIGT tuto_style_hard_techno « Hard techno »
+#189 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE dcc12448a1 | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#189 SON Son : rien ne joue.
+#189 > glisse 294 1240 294 60
+#189 DOIGT tuto_style_uk_garage « UK Garage »
+#190 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE c304801463 | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#190 SON Son : rien ne joue.
+#190 > glisse 294 1240 294 60
+#190 DOIGT tuto_style_disco « Disco / funk »
+#191 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE fbb07c05c7 | project=p-8fbbd3b5 tuto=lofi/Pro active=false step=ref done=0 chapters=- playing=false
+#191 SON Son : rien ne joue.
+#191 > touche 294 1151
+#191 DOIGT tuto_style_boom_bap « Boom bap »
+#192 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 912f8a6d98 | project=p-48b26e0e tuto=boom_bap/Pro active=true step=ref done=0 chapters=- playing=false
+#192 SON Son : rien ne joue.
+#192 > touche 438 419
+#192 DOIGT tuto_chapters « Chapitres »
+#193 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 7aef398f67 | project=p-48b26e0e tuto=boom_bap/Pro active=true step=ref done=0 chapters=- playing=false
+#193 SON Son : rien ne joue.
+#193 > touche 528 60
+#193 DOIGT dans:tuto_chapter_list
+#194 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 480ce49905 | project=p-48b26e0e tuto=boom_bap/Pro active=true step=ref done=0 chapters=- playing=false
+#194 SON Son : rien ne joue.
+#194 > touche 543 123
+#194 DOIGT help_labels_button « Étiqueter l'écran »
+#194 AIDE help_labels_button
+#195 ROUTE help_labels | MODE pro | EMPREINTE 5cf3da1210 | project=p-48b26e0e tuto=boom_bap/Pro active=true step=ref done=0 chapters=- playing=false
+#195 SON Son : rien ne joue.
+#195 LAYOUT OVERLAP « Tempo » over « Projets, aide » (46 x 13 dp)
+#195 LAYOUT OVERLAP « Partie modifiée » over « Jouer en direct » (127 x 24 dp)
+#195 LAYOUT OVERLAP « Ordre des parties » over the touchable « Mes projets » (71 x 43 dp)
+#195 LAYOUT OVERLAP « Ordre des parties » over the touchable « Annuler la dernière action » (7 x 43 dp)
+#195 LAYOUT OVERLAP « Tes pistes » over the touchable « Rétablir » (25 x 24 dp)
+#195 LAYOUT OVERLAP « Tes pistes » over the touchable « Jouer le morceau Jouer le morceau » (60 x 24 dp)
+#195 LAYOUT OVERLAP « Volumes » over the touchable « Rétablir » (27 x 11 dp)
+#195 LAYOUT OVERLAP « Volumes » over the touchable « Jouer le morceau Jouer le morceau » (46 x 11 dp)
+#195 LAYOUT OVERLAP « Projets, aide » over the touchable « Tempo : 120 BPM Changer le tempo » (56 x 24 dp)
+#195 LAYOUT OVERLAP « Projets, aide » over the touchable « Partager mon morceau » (48 x 24 dp)
+#195 > fin
+#195 BENCH-VERDICT ok where=seat.fin
+#195 FIN : fin

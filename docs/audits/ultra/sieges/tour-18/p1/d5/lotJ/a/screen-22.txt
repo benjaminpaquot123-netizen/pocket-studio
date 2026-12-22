@@ -1,0 +1,50 @@
+Écran 22 (540x1170)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 122  BPM » @ 467,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « الغناء الميكروفون » @ 344,207
+onglet « ريمكس تقسيم » @ 216,207
+bouton + «  المسار » [coupé] @ 86,207
+image → @ 10,208
+bouton « طبل كبير استوديو FX » @ 462,306
+bouton « طبل كبير 2 » @ 333,306
+bouton « سنير » @ 205,306
+bouton « سنير 2 » @ 77,306
+bouton « تصفيق FX » @ 462,396
+bouton « هاي هات L 30 » @ 333,396
+bouton « هاي هات مفتوح R 30 » @ 205,396
+bouton « توم منخفض » @ 77,396
+bouton « توم متوسط R 45 » @ 462,486
+bouton « توم عالٍ » @ 333,486
+bouton « ريم R 50 » @ 205,486
+bouton « كاوبل » @ 77,486
+bouton « صنج R 40 » @ 462,576
+bouton « شيكر L 50 » @ 333,576
+bouton « كونغا » @ 205,576
+bouton « زاب » @ 77,576
+image ▾ @ 346,695
+texte « الإيقاع والمقام الفصل 1/17 · تم · محترف » @ 342,761
+icône (liste) « الفصول » @ 129,761
+icône ⌃ @ 57,761
+icône (coupe) « أحسنت، انتهى الفصل! » @ 352,863
+icône « الفصل التالي » → @ 103,863
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ▶ « الأغنية » @ 231,952
+texte « 122 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

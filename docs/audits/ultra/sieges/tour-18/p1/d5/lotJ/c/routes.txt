@@ -1,0 +1,12 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+mixer/tab_Mix
+tab_Mix
+dialogue:effects_box_2
+dialogue:tuto_ticked_toast
+dialogue:tuto_chapter_list

@@ -1,0 +1,12 @@
+Écran 34 (1200x540)
+dessin @ 600,36
+texte « Zestaw perkusyjny » @ 297,95
+bouton « Zamknij » @ 978,108
+texte « Dotknij zestawu: zastąpi dźwięki 16 padów. Cofnij je przywróci. » @ 434,129
+texte « W aplikacji » @ 199,174
+bouton « Studio » @ 369,246
+bouton « Klasyczny » @ 831,246
+bouton « Trap (808) » @ 369,342
+bouton « Drill (808) » @ 831,342
+bouton « Drum & bass » @ 369,438
+texte « Pobrane paczki » @ 222,510

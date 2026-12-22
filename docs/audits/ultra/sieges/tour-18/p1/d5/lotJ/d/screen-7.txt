@@ -1,0 +1,54 @@
+Écran 7 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Akkoorden Hoover » @ 271,201
+bouton « Bas Ronde » @ 438,201
+bouton « Melodie Korte klank » ⋮ @ 620,201
+icône ♪ « Geluid » @ 815,202
+bouton + «  Spoor » @ 992,202
+texte « − » [coupé] @ 313,242
+texte « + » [coupé] @ 512,242
+bouton « Akkoorden » @ 299,292
+bouton « Bas als schaduw » @ 538,292
+texte « In de maat 50% » @ 804,292
+texte « 100% » @ 989,292
+texte « Wissen » [désactivé] @ 1166,292
+bouton « ? » @ 1071,292
+bouton « Melodie · maat 1/8 Nog 5 gestippelde noten om aan te tikken » @ 1042,403
+texte « mt » @ 242,495
+bouton « 1 » @ 644,503
+bouton « 2 » @ 1364,503
+bouton « 3 » [coupé] @ 1805,503
+texte « C♯ » [coupé] @ 242,537
+texte « C5 » @ 242,559
+texte « B » @ 242,601
+texte « A♯ » @ 242,643
+texte « A » @ 242,685
+texte « G♯ » @ 242,727
+texte « G » @ 242,769
+texte « F♯ » @ 242,811
+texte « F » @ 242,853
+texte « E » @ 242,895
+texte « D♯ » [coupé] @ 242,917
+dessin « Notenraster: 0 noten » [5 en pointillé, pointillé @ 306,727, pointillé @ 396,727, pointillé @ 486,811, pointillé @ 576,895, pointillé @ 756,601, coupé] @ 1084,727
+texte « De melodie Hoofdstuk 7/15 · Stap 2/4 · 2/2 · Makkelijk » @ 866,968
+icône (liste) « Hoofdstukken » @ 1769,969
+icône ⌃ @ 1863,969
+icône « Nu jij: tik de 5 gestippelde noten van maat 1 aan. Lees » ⌃ @ 960,1081
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

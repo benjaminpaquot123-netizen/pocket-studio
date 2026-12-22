@@ -1,0 +1,11 @@
+Écran 10 (1200x540)
+texte « Zrób mi utwór » @ 195,35
+icône ✕ @ 1098,48
+texte « Krok 1: wybierz styl » @ 173,69
+bouton « Zmień » @ 465,120
+texte « Ten utwór będzie w trybie Prosty. » @ 237,120
+bouton (lune) « Spokojnie (Chill, Lo-fi) style: 6 » ⌃ [coupé, état « otwarte »] @ 600,175
+bouton ✓ « Lo-fi hip-hop Hip-hop · 84 BPM Łagodny hip-hop z filmików „Lofi Girl”, idealny do nauki: jazzowe akordy na elektrycznym pianinie, miękka perkusja i trzaski starej płyty. Dla porównania: • Nujabes – Aruarian Dance (2004) • Nujabes feat. Cise Starr & Akin – Feather (2005) • J Dilla – Don't Cry (2006) » [coupé] @ 600,373
+icône ▶ @ 117,251
+bouton ▶ «  Utwórz i posłuchaj » @ 628,365
+bouton « Wybierz ten styl i dalej » @ 628,449

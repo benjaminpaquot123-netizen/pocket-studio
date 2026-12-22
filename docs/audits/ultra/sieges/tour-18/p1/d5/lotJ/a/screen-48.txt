@@ -1,0 +1,60 @@
+Écran 48 (540x1170)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 122  BPM » @ 467,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « الغناء الميكروفون » @ 344,207
+onglet « ريمكس تقسيم » @ 216,207
+bouton + «  المسار » [coupé] @ 86,207
+image → @ 10,208
+image ▾ @ 0,0
+bouton « تتبّع » [coupé] @ 82,248
+texte « المازورة 2/2 » @ 103,296
+texte « تصفيق » @ 85,331
+texte « → » @ 68,382
+texte « 1 » @ 47,382
+bouton [état « فارغ »] @ 472,441
+bouton [état « فارغ »] @ 414,441
+bouton [état « فارغ »] @ 356,441
+bouton « 2 » [état « ضربة، القوة 100 % »] @ 298,441
+bouton [état « فارغ »] @ 240,441
+bouton [état « فارغ »] @ 182,441
+bouton [état « فارغ »] @ 124,441
+bouton « 1 » [état « فارغ »] @ 67,441
+bouton [coupé, état « فارغ »] @ 472,501
+bouton [coupé, état « فارغ »] @ 414,501
+bouton [coupé, état « فارغ »] @ 356,501
+bouton « 4 » [coupé, état « ضربة، القوة 100 % »] @ 298,501
+bouton [coupé, état « فارغ »] @ 240,501
+bouton [coupé, état « فارغ »] @ 182,501
+bouton [coupé, état « فارغ »] @ 124,501
+bouton « 3 » [coupé, état « فارغ »] @ 67,501
+texte « التصفيق الفصل 3/17 · تم · محترف » @ 342,571
+icône (liste) « الفصول » @ 129,571
+icône ⌄ @ 57,571
+image (coupe) @ 483,694
+texte « أحسنت، انتهى الفصل! » @ 364,664
+texte « استمع إلى أغنيتك كما هي الآن، ثم انتقل إلى الفصل التالي: «الهاي هات وحافة الطبل والتأرجح». » @ 244,712
+icône ← « السابق » @ 480,863
+bouton ▶ «  استمع إلى أغنيتي » @ 366,863
+bouton ▶ «  استمع إلى المثال » @ 226,863
+bouton « الفصل التالي  » → @ 86,863
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ▶ « الأغنية » @ 231,952
+texte « 122 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

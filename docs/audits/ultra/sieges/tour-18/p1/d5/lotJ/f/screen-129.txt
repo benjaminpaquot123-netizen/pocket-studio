@@ -1,0 +1,44 @@
+Écran 129 (540x1170)
+texte « Comprendre les parties Chapitre 7/13 · Étape 1/8 · Facile » @ 175,120
+icône (liste) « Chapitres » @ 388,120
+icône ⌄ @ 483,120
+texte « Une brique, c'est la boucle d'un seul instrument (le kick, la basse). Une partie, ce sont plusieurs briques qui jouent ensemble. » [coupé] @ 270,318
+texte « Énergie » @ 95,414
+texte «  Intro » @ 68,416
+texte «  Intro 2 » @ 85,416
+texte «  Drop » @ 70,416
+texte «  Break » @ 78,416
+texte «  Drop 2 » @ 87,416
+texte «  Fin » @ 54,416
+texte « Chaque nombre : la durée de la partie en mesures. » @ 270,442
+texte « Intro » @ 73,525
+texte « 16 » @ 73,573
+texte « Intro 2 » @ 198,525
+texte « 16 » @ 198,573
+texte « Drop » @ 337,525
+texte « 32 » @ 337,573
+texte « Break » @ 83,630
+texte « 16 » @ 83,678
+texte « Drop 2 » @ 220,630
+texte « 24 » @ 221,678
+texte « Fin » @ 330,630
+texte « 16 » @ 330,678
+texte « ▸ Pourquoi ? » @ 270,742
+icône « Lire la suite » ⌄ @ 270,805
+bouton ✓ «   J'ai compris » @ 270,915
+icône ← « Précédent » @ 60,915
+icône → « Suivant » @ 480,915
+icône ▶ « le morceau » @ 242,1047
+texte « 126 Tempo » @ 400,1046
+icône ↶ « Annuler » @ 41,1047
+image ↷ @ 111,1037
+icône ⋮ « Plus » @ 498,1047
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1104
+onglet (quatre carrés) « Rythme » @ 160,1104
+onglet (touches de piano) « Clavier » @ 271,1104
+onglet (curseurs) « Mix » @ 381,1104
+onglet (trois points reliés) « Partager » @ 491,1104
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

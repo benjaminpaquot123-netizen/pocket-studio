@@ -1,0 +1,13 @@
+Écran 50 (1200x540)
+dessin @ 600,80
+interrupteur « Ook het nummer hernoemen » [non coché] @ 600,168
+bouton « Streaming » @ 353,258
+bouton « Club » @ 487,258
+bouton « Auto (stijl) » [sélectionné] @ 623,258
+bouton « Uit » @ 750,258
+texte « Doelvolume » @ 208,258
+bouton « ? » @ 819,258
+texte (rond coché) « Alles klaar: geen vergeten solo, geen gedempt spoor. » @ 600,328
+bouton (clap de cinéma) «   Video voor sociale media · 30 s » @ 600,398
+bouton (notes sur une pile) « Meer bestanden Spoor per spoor, MIDI, FLAC… in Mix » › @ 578,494
+bouton « ? » @ 1028,494

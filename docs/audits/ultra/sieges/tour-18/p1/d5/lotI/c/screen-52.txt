@@ -1,0 +1,9 @@
+Écran 52 (1200x540)
+dessin @ 600,80
+bouton (notes sur une pile) « Meer bestanden Spoor per spoor, MIDI, FLAC… in Mix » › @ 578,176
+bouton « ? » @ 1028,176
+bouton (boîte, flèche vers le bas) « Nummer delen (.zip) Voor een ander apparaat of een reservekopie » › @ 578,278
+bouton « ? » @ 1028,278
+bouton « M4A · om te delen » @ 267,428
+bouton « WAV · max. kwaliteit » [sélectionné] @ 525,428
+bouton (trois points reliés) «   Delen » [coupé] @ 600,511

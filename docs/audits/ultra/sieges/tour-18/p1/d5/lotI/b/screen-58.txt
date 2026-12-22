@@ -1,0 +1,36 @@
+Écran 58 (1035x1243)
+dessin @ 518,36
+texte « Część 3 · B » @ 150,96
+texte « Zamknij » @ 914,108
+texte « 8 taktów » @ 106,129
+texte « Wraca w kilku miejscach utworu (2). Zmień: » @ 278,174
+bouton (étincelles) « Tylko ta » @ 287,246
+bouton (crayon) « Wszystkie (2) » @ 749,246
+bouton (barres de son) « Przejście na końcu » @ 287,345
+bouton ❚❚ « Przerwa po · 4 takty » @ 749,345
+bouton ❚❚ « Przerwa po · 8 taktów » @ 287,444
+bouton (courbe qui monte) « Build-up przed · 4 takty » @ 749,444
+bouton (courbe qui monte) « Build-up przed · 8 taktów » @ 287,543
+bouton (haut-parleur et ondes) « Fade in » @ 749,543
+bouton (haut-parleur et une onde) « Fade out » @ 287,642
+bouton (drapeau) « Dodaj zakończenie » @ 749,642
+bouton + « Dodaj zwrotkę » @ 287,741
+texte « Energia: 3 » @ 113,813
+bouton « 1 · pady » @ 125,879
+bouton « 2 · + bas » @ 266,879
+bouton « 3 · + perkusja » [sélectionné] @ 438,879
+bouton « 4 · na całego » @ 632,879
+texte « Długość » @ 104,945
+champ « takty » contenu « 8 » @ 402,1024
+icône ✕ @ 449,1031
+icône − @ 98,1024
+icône + @ 179,1024
+texte « ×2 » @ 267,1024
+texte « OK » [désactivé] @ 537,1024
+texte « Część » @ 93,1103
+icône (crayon) « Zmień nazwę » @ 166,1169
+icône ↑ « Przesuń w górę » @ 391,1169
+icône ↓ « Przesuń w dół » @ 620,1169
+icône (deux feuilles) « Duplikuj » @ 812,1169
+icône + « Wstaw po » [coupé] @ 148,1224
+icône (poubelle) « Usuń » [coupé] @ 302,1224

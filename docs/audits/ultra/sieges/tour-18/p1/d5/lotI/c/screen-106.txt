@@ -1,0 +1,15 @@
+Écran 106 (1200x540)
+dessin @ 600,36
+texte « Ook het nummer hernoemen » [coupé] @ 600,78
+bouton « Streaming » [sélectionné] @ 353,139
+bouton « Club » @ 487,139
+bouton « Auto (stijl) » @ 623,139
+bouton « Uit » @ 750,139
+texte « Doelvolume » @ 208,139
+bouton « ? » @ 819,139
+texte (rond coché) « Alles klaar: geen vergeten solo, geen gedempt spoor. » @ 600,209
+bouton (clap de cinéma) «   Video voor sociale media · 30 s » @ 600,279
+bouton (notes sur une pile) « Meer bestanden Spoor per spoor, MIDI, FLAC… in Mix » › @ 578,375
+bouton « ? » @ 1028,375
+bouton (boîte, flèche vers le bas) « Nummer delen (.zip) Voor een ander apparaat of een reservekopie » › @ 578,477
+bouton « ? » @ 1028,477

@@ -1,0 +1,28 @@
+Écran 52 (540x1170)
+dessin @ 270,36
+texte « Basse » @ 224,108
+texte « Fermer » @ 461,108
+bouton + « Wah-wah » @ 110,176
+bouton + « Auto-pan » @ 290,176
+bouton + « Wobble » @ 99,251
+texte « Espace » @ 62,311
+bouton + « Élargisseur » @ 119,371
+bouton + « Écho » @ 285,371
+bouton + « Écho ping-pong » @ 143,446
+bouton + « Réverbe » @ 349,446
+texte « Dynamique » @ 83,506
+bouton + « Compresseur » @ 130,566
+bouton + « Pompe » @ 317,566
+bouton + « Noise gate » @ 115,641
+bouton + « OTT multibande » @ 335,641
+bouton + « Écrêteur doux » @ 132,716
+texte « Créatifs » @ 65,776
+bouton + « Robot » @ 91,836
+bouton + « Hachoir » @ 244,836
+bouton + « Décalage de fréquence » @ 178,911
+bouton + « Arrêt de bande » @ 135,986
+bouton « ? » @ 301,1058
+texte « Ambiances toutes prêtes » @ 152,1059
+bouton « Pour : Basse » [sélectionné] @ 113,1128
+bouton ★ « Favoris » @ 285,1128
+bouton « Ambiance » @ 442,1128

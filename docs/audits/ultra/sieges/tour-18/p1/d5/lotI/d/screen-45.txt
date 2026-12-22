@@ -1,0 +1,19 @@
+Écran 45 (588x1278)
+texte « Suona questa parte » @ 94,13
+texte « I miei progetti » @ 66,13
+texte « Registra » @ 452,99
+texte « Tempo » @ 84,211
+texte « Suona da una parte » @ 283,248
+texte « Suona · pressione lunga: Fill » @ 112,761
+texte « La Guida: a che punto è il tuo brano » @ 297,852
+bouton « Nascondi le etichette » @ 171,968
+bouton « 🐞 Segnala un bug » @ 433,968
+texte « File o video » @ 522,1036
+texte « Parti e tracce » @ 75,1076
+texte « Ritmo » @ 189,1076
+texte « Suona, registra » @ 325,1076
+texte « Volumi » @ 515,1076
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

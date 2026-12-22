@@ -1,0 +1,21 @@
+Écran 189 (1920x1200)
+texte « Mijn projecten » @ 672,97
+texte « Ongedaan maken » @ 1407,122
+texte « Dit deel afspelen » @ 1703,125
+texte « Tempo » @ 244,123
+texte « Bewerkt deel » @ 1420,193
+texte « Opnemen » @ 1631,202
+texte « Meer keuzes » @ 1828,202
+texte « Je sporen » @ 569,264
+texte « Nummer afspelen » @ 1795,292
+texte « Onderdelen en sporen » @ 279,308
+texte « Ritme » @ 170,386
+texte « Spelen, opnemen » @ 235,500
+texte « Volumes » @ 189,578
+texte « Bestand of video » @ 112,692
+bouton « De labels verbergen » @ 804,1072
+bouton « 🐞 Een bug melden » @ 1116,1072
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

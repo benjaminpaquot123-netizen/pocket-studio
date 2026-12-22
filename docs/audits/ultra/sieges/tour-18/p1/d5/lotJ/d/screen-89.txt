@@ -1,0 +1,75 @@
+Écran 89 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 712,42
+bouton « Eenvoudig » @ 1469,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+icône « Intro maat 1/80 » ▾ @ 288,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+icône ▶ [coupé] @ 242,174
+texte « C · Couplet 8 maten » [coupé] @ 505,174
+icône − [désactivé, coupé] @ 769,168
+icône + [coupé] @ 901,168
+icône ⋮ [coupé] @ 973,168
+icône ▶ @ 242,241
+texte « D · Pre-refrein 4 maten » @ 505,241
+icône − [désactivé] @ 769,241
+icône + @ 901,241
+icône ⋮ @ 973,241
+texte « × 1 » @ 835,241
+icône ▶ @ 242,337
+texte « A · Refrein 8 maten » @ 505,337
+icône − [désactivé] @ 769,337
+texte « × 1 » @ 835,337
+icône + @ 901,337
+icône ⋮ @ 973,337
+icône ▶ @ 242,433
+texte « F · Brug 8 maten » @ 505,433
+icône − [désactivé] @ 769,433
+icône + @ 901,433
+icône ⋮ @ 973,433
+texte « × 1 » @ 835,433
+icône ▶ @ 242,529
+texte « A · Refrein 8 maten » @ 505,529
+icône − [désactivé] @ 769,529
+icône + @ 901,529
+icône ⋮ @ 973,529
+texte « × 1 » @ 835,529
+icône ▶ @ 242,625
+texte « B · Intro 8 maten » @ 505,625
+icône − [désactivé] @ 769,625
+texte « × 1 » @ 835,625
+icône + @ 901,625
+icône ⋮ @ 973,625
+titre « MIJN SPOREN » @ 1188,222
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 1476,288
+bouton « Drums Klank wijzigen » › @ 1272,383
+bouton ▶ « Alleen beluisteren » @ 1638,384
+icône (curseurs) @ 1842,384
+bouton « Akkoorden Klank wijzigen » › @ 1272,504
+bouton ▶ « Alleen beluisteren » @ 1638,505
+icône (curseurs) @ 1842,505
+bouton « Bas Klank wijzigen » › @ 1272,622
+bouton ▶ « Alleen beluisteren » @ 1638,626
+icône (curseurs) @ 1842,626
+texte « Zet je delen op volgorde Hoofdstuk 11/15 · Stap 2/2 · 1/2 · Makkelijk » @ 866,717
+icône (liste) « Hoofdstukken » @ 1769,718
+icône ⌄ @ 1863,718
+texte « Jouw beurt: tik op ‘Aanbevolen lengtes invullen’. » @ 359,806
+texte « ▸ Waarom? » @ 960,858
+bouton ⊕ «   Aanbevolen lengtes invullen » @ 960,927
+bouton (œil) «  Laat zien » @ 960,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

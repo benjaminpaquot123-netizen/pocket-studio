@@ -1,0 +1,50 @@
+Écran 54 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+bouton « ? » @ 495,144
+icône « Partie : A » ▾ @ 121,240
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 197,290
+texte « Charley · Encore 2 cases en pointillé ici » @ 272,339
+bouton « 1 » [état « coup, force 100 % »] @ 67,398
+bouton [état « coup, force 100 % »] @ 124,398
+bouton [état « vide »] @ 182,398
+bouton [état « coup, force 100 % »] @ 240,398
+bouton « 2 » [état « coup, force 100 % »] @ 298,398
+bouton [état « coup, force 100 % »] @ 356,398
+bouton [état « vide »] @ 414,398
+bouton [état « coup, force 100 % »] @ 472,398
+bouton « 3 » [état « coup, force 100 % »] @ 67,469
+bouton [état « coup, force 100 % »] @ 124,469
+bouton [état « vide »] @ 182,469
+bouton [état « coup, force 100 % »] @ 240,469
+bouton « 4 » [état « coup, force 100 % »] @ 298,469
+bouton [état « vide, en pointillé : à toucher »] @ 356,469
+bouton [état « vide »] @ 414,469
+bouton [état « vide, en pointillé : à toucher »] @ 472,469
+texte « tout » @ 232,550
+texte « 1/2 » @ 326,550
+texte « 1/4 » @ 411,550
+texte « Remplir » @ 110,550
+texte « ⇠ » @ 260,622
+texte « ⇢ » @ 335,622
+texte « Décalage » @ 136,622
+icône « À toi : sur le pad « Charley », touche les cases en pointillé : un coup fort, un coup doux, sans arrêt. Lire » ⌃ @ 234,813
+icône ⌃ @ 483,813
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

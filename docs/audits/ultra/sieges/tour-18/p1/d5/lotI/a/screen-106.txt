@@ -1,0 +1,14 @@
+Écran 106 (1200x540)
+icône ← @ 114,48
+texte « Nowy utwór » @ 636,48
+image ♪ @ 141,159
+texte « Styl jednym dotknięciem » @ 398,144
+texte « Dotknij stylu: cały utwór, gotowy do słuchania. » @ 431,180
+bouton « Techno » @ 164,252
+bouton « House » @ 296,252
+bouton « Trap » @ 413,252
+bouton « Pop » @ 517,252
+bouton « Lo-fi hip-hop » @ 665,252
+bouton « Dubstep » @ 836,252
+bouton (éclair) « Zrób mi utwór Wybierz styl: aplikacja zrobi utwór, Przewodnik pomoże ci go skończyć. » → [coupé] @ 600,379
+bouton « ↓ jeszcze 6 » @ 1013,474

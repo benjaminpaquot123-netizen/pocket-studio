@@ -1,0 +1,31 @@
+Écran 41 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (잽)용 » @ 81,76
+onglet ◎ « 킥 » @ 62,135
+onglet ○ « 스네어 » @ 180,135
+onglet (main) « 클랩 » @ 307,135
+onglet (points en rond) « 클로즈드 하이햇 » @ 470,135
+titre « 사운드 » @ 93,222
+champ (loupe) « 사운드 찾기 (스네어, 콩가, 사이렌…) » contenu «  » @ 294,312
+bouton (neuf points) « 기본 사운드 사운드 8개 » › @ 294,428
+bouton (neuf points) « 킷의 다른 사운드 사운드 8개 » › @ 294,528
+bouton (cotillons) « 파티 사운드 22개 » › @ 294,628
+texte « 사운드의 ☆를 누르면 “즐겨찾기”에서 다시 찾을 수 있어요. » @ 270,698
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 16 (잽)에 넣어요. » @ 254,738
+titre « 사운드 팩 » @ 127,839
+bouton « ? » @ 191,839
+texte « 원할 때만 다운로드하세요. 팩은 지워서 공간을 확보할 수 있어요. » @ 291,887
+bouton (nuage et flèche) «  모두 다운로드 (팩 84개, 337.9 MB) » @ 294,949
+texte « 모던 808 » @ 90,1019
+bouton « 다운로드 » @ 471,1033
+texte « 사운드 72개 · 2 MB » @ 122,1051
+texte « Acid house » @ 106,1103
+bouton « 다운로드 » @ 471,1117
+texte « 사운드 116개 · 2 MB » @ 125,1135
+texte « Acid techno » @ 110,1187
+bouton « 다운로드 » @ 471,1201
+texte « 사운드 128개 · 3 MB » @ 127,1219
+texte « Afro house » [coupé] @ 104,1265
+bouton « 다운로드 » [coupé] @ 471,1266

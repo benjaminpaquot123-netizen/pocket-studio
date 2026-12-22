@@ -1,0 +1,21 @@
+Écran 5 (588x1278)
+texte « Fammi un brano » @ 152,35
+icône ✕ @ 546,48
+texte « Passo 1: scegli uno stile » @ 132,69
+bouton « Cambia » @ 475,120
+texte « Questo brano sarà in modalità Semplice. » @ 209,120
+bouton « Acid techno Techno · 138 BPM La techno acid: una linea che squittisce e si contorce (la famosa TB-303 di Roland) gira in loop su una cassa 909 che picchia. Per farti un'idea: Josh Wink – Higher State of Consciousness (1995) » [coupé] @ 294,176
+bouton « Hard techno Techno · 150 BPM La techno delle serate di oggi, più veloce e più dura: una cassa distorta seguita da un rumble, e sirene da rave. Per farti un'idea: Sara Landry & Alt8 – Heaven (2024) » @ 294,283
+icône ▶ @ 57,253
+bouton « Techno industriale Techno · 136 BPM La techno più nera: rumori di metallo e di macchine, come una fabbrica, su una cassa distorta che rimbomba. Per farti un'idea: I Hate Models – Daydream (2016) » @ 294,445
+icône ▶ @ 57,415
+bouton « Retro techno Techno · 128 BPM I rave belgi e olandesi del 1991: un enorme synth che urla (l'“hoover”) gira in loop su una 909 secca. Per farti un'idea: T99 – Anasthasia (1991) » @ 294,607
+icône ▶ @ 57,577
+bouton « Acidcore Techno · 185 BPM L'hardcore acid: la 303 scatenata su una cassa gabber distorta, a 185 BPM. Suona quasi ogni passo, salta d'ottava, e il suo filtro si apre e si chiude per tutto il brano. Per farti un'idea: Confusion A – Out of World (1997) » @ 294,769
+icône ▶ @ 57,739
+bouton « Trance Techno · 138 BPM Una musica elettronica euforica: accordi luminosi suonati in piccoli colpi veloci e una melodia che dà i brividi. Per farti un'idea: Tiësto – Adagio for Strings (2005) » @ 294,931
+icône ▶ @ 57,901
+bouton « Minimal Techno · 128 BPM Una techno fine e ipnotica: piccoli clic precisi, un basso discreto e loop che cambiano a piccoli tocchi. Per farti un'idea: Ricardo Villalobos – Fizheuer Zieheuer (2006) » @ 294,1093
+icône ▶ @ 57,1063
+bouton « Gabber Techno · 175 BPM L'hardcore di Rotterdam, il più veloce di tutti: una cassa ultra-distorta che fa anche il basso, e sirene stridenti. Per farti un'idea: Rotterdam Termination Source – Poing (1992) » [coupé] @ 294,1229
+icône ▶ @ 57,1225

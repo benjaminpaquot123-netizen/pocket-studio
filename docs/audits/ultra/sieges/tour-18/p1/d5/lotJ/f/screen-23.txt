@@ -1,0 +1,27 @@
+Écran 23 (540x1170)
+dessin @ 270,36
+image (rond coché) @ 0,0
+texte « Tonalité du morceau » @ 184,139
+texte « Fermer » @ 430,139
+texte « Tonalité du morceau : aucune » @ 270,277
+texte « Gamme » @ 96,376
+bouton « Majeure » @ 134,455
+bouton « Mineure » @ 364,455
+bouton « Dorienne » @ 144,536
+bouton « Penta mineure » @ 198,617
+bouton « Penta majeure » @ 197,698
+bouton « Blues » @ 108,779
+bouton « Phrygienne » @ 345,779
+bouton « Mineure harmonique » @ 263,860
+texte « Tonique » @ 100,939
+bouton « Do » @ 79,1018
+bouton « Do♯ » @ 209,1018
+bouton « Ré » @ 338,1018
+bouton « Mi♭ » @ 83,1099
+bouton « Mi » @ 204,1099
+bouton « Fa » @ 316,1099
+bouton « Fa♯ » @ 440,1099
+bouton « Sol » [coupé] @ 83,1157
+bouton « La♭ » [coupé] @ 210,1157
+bouton « La » [coupé] @ 329,1157
+bouton « Si♭ » [coupé] @ 443,1157

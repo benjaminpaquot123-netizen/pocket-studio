@@ -1,0 +1,33 @@
+Écran 74 (1920x1200)
+dessin @ 960,36
+bouton (étincelles) « Variatie » [coupé] @ 729,90
+bouton (crayon) « Alle delen » [désactivé, coupé] @ 1191,90
+bouton (barres de son) « Fill aan het einde » @ 729,166
+bouton ❚❚ « Break erna · 4 maten » @ 1191,166
+bouton ❚❚ « Break erna · 8 maten » @ 729,265
+bouton (courbe qui monte) « Opbouw ervoor · 4 maten » @ 1191,265
+bouton (courbe qui monte) « Opbouw ervoor · 8 maten » @ 729,364
+bouton (haut-parleur et ondes) « Fade-in » @ 1191,364
+bouton (haut-parleur et une onde) « Fade-out » @ 729,463
+bouton (drapeau) « Einde toevoegen » @ 1191,463
+texte « Energie: 3 » @ 573,540
+bouton « 1 · pads » @ 579,612
+bouton « 2 · + bas » @ 746,612
+bouton « 3 · + drums » [sélectionné] @ 939,612
+bouton « 4 · alles erin » @ 1157,612
+texte « Lengte » @ 551,683
+champ « maten » contenu « 8 » @ 844,774
+icône ✕ @ 891,782
+icône − @ 540,774
+icône + @ 621,774
+texte « ×2 » @ 709,774
+texte « OK » [désactivé] @ 979,774
+texte « Deel » @ 534,864
+icône (crayon) « Hernoemen » @ 619,936
+icône ↑ « Omhoog » @ 834,936
+icône ↓ « Omlaag » [désactivé] @ 1021,936
+icône (deux feuilles) « Dupliceren » @ 1224,936
+icône + « Erna invoegen » @ 637,1008
+icône (poubelle) « Verwijderen » @ 893,1008
+bouton (poubelle) « Deel uit het nummer halen » @ 960,1095
+bouton (curseurs) « Wat speelt » › [coupé] @ 960,1173

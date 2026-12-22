@@ -1,0 +1,37 @@
+Écran 121 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 712,42
+bouton « Eenvoudig » @ 1469,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+icône « Refrein maat 21/100 » ▾ @ 306,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » [sélectionné] @ 60,598
+texte « Klaar om te delen? » @ 727,203
+bouton « ↓ Verder omlaag » @ 1357,203
+texte « Opgeslagen in Muziek › BenStudio: ⁨Mijn-nummer-20261222-155034.m4a⁩ » @ 1042,286
+champ « Naam » contenu « Mijn nummer » [coupé] @ 1042,350
+bouton « M4A · om te delen » [sélectionné] @ 741,410
+bouton « WAV · max. kwaliteit » @ 1066,410
+bouton (trois points reliés) «   Delen » @ 1042,506
+bouton (dossier) « Mijn bestanden » › @ 1019,608
+bouton « ? » @ 1469,608
+texte « Exporteer je nummer Bijna klaar! · Makkelijk » @ 866,700
+icône (liste) « Hoofdstukken » @ 1769,701
+icône ⌄ @ 1863,701
+texte « Bijna klaar! » @ 101,789
+bouton ▶ «  Mijn nummer beluisteren » @ 960,857
+texte « Nog 1 stap te gaan. Tik erop om erheen te gaan: » @ 339,922
+bouton « Hoofdstuk 15/15 · Exporteer je nummer Nu jij: deel je nummer, de app maakt er een geluidsbestand van. ‘M4A’ maakt een licht bestand voor je vrienden, ‘WAV’ houdt de studiokwaliteit. » → @ 960,999
+bouton ← «  Terug naar de stap » @ 960,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

@@ -1,0 +1,4 @@
+Écran 74 (616x1371)
+texte « Lagu » @ 79,544
+texte « Bagian-bagian lagumu, sesuai urutan mainnya, masing-masing diulang sebanyak yang kamu mau. Sentuh sebuah bagian untuk mengatur panjangnya; “Yang sedang main” menunjukkan siapa yang bermain di tiap bagian. » @ 308,667
+texte « Oke, paham » @ 500,814

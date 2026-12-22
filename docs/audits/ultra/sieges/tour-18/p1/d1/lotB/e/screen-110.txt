@@ -1,0 +1,21 @@
+Écran 110 (1920x1200)
+texte « Nommer la partie E » @ 753,319
+texte « Quel moment du morceau est-ce ? » @ 806,390
+bouton « Intro » @ 632,459
+bouton « Couplet » @ 776,459
+bouton « Pré-refrain » @ 963,459
+bouton « Refrain » @ 1145,459
+bouton « Post-refrain » @ 682,531
+bouton « Pont » @ 854,531
+bouton « Groove » @ 993,531
+bouton « Montée » @ 1153,531
+bouton « Faux drop » @ 668,603
+bouton « Break » @ 833,603
+bouton « Drop » @ 963,603
+bouton « Fin » @ 1074,603
+bouton « Fill » @ 1171,603
+champ « Ou un autre nom 7/20 » contenu « Intro 2 » @ 960,724
+icône ✕ @ 1308,712
+texte « Sans nom » @ 969,870
+texte « Annuler » @ 1127,870
+texte « Valider » @ 1278,870

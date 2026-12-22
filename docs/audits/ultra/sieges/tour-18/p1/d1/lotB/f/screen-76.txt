@@ -1,0 +1,16 @@
+Écran 76 (588x1278)
+dessin @ 294,456
+bouton « Fechar » @ 492,528
+texte « Pad 6 · Hi-hat » @ 213,528
+bouton ▶ « Ouvir sozinho » @ 141,615
+texte « Som » @ 47,681
+bouton ✓ « Hi-hat » [sélectionné] @ 156,753
+bouton « Shaker » @ 432,753
+bouton (notes sur une pile) « Todos os sons… » @ 294,849
+texte « Volume do pad » @ 269,921
+texte « 66% » @ 539,921
+curseur [état « 66% », à 65 %, poignée @ 376,987] @ 294,987
+texte « Pan do pad » @ 260,1053
+texte « Centro » @ 530,1053
+curseur [état « Centro », à 50 %, poignée @ 294,1119] @ 294,1119
+bouton « Silenciar este pad » @ 140,1206

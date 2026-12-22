@@ -1,0 +1,44 @@
+Écran 73 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône « Reff birama 25/104 » ▾ @ 266,114
+bouton « ? » @ 571,114
+bouton › « Stab Ganti suara » [coupé] @ 233,155
+bouton ▶ [coupé] @ 463,152
+icône (curseurs) [coupé] @ 538,149
+bouton « Lead Ganti suara » › @ 233,234
+bouton ▶ @ 463,234
+icône (curseurs) @ 538,234
+bouton « Counter-melody Ganti suara » › @ 233,344
+bouton ▶ @ 463,344
+icône (curseurs) @ 538,344
+bouton « Dobel Ganti suara » › @ 233,454
+bouton ▶ @ 463,454
+icône (curseurs) @ 538,454
+bouton « Vokal Ganti suara » › @ 233,564
+bouton ▶ @ 463,564
+icône (curseurs) @ 538,564
+titre « LAGUNYA » @ 136,693
+bouton « ? » @ 208,693
+texte « Sentuh bagian untuk mengatur panjangnya; ▶ memutar lagu mulai dari situ. » @ 308,754
+texte « Rencana: Intro → Verse → Reff → Build-up → Drop → Break → Build-up → Drop → Intro → Akhir » @ 308,823
+texte « 104 birama · 3:28 » @ 308,877
+bouton « Akor lagu E · Intro 2, J · Akhir Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm A · Intro, B · Verse, R · Reff, C · Drop, H · Drop 2, D · Break, I · Drop 3 Fm  Fm  B♭  B♭  Fm  Fm  B♭  B♭ F · Build-up, G · Build-up 2 Fm  Fm  B♭  B♭ Sentuh untuk mengganti akor seluruh lagu. » [coupé] @ 308,991
+bouton (boussole) « Panduan  · Ganti satu suara 27 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ▶ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

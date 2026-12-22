@@ -1,0 +1,15 @@
+Écran 50 (588x1278)
+texte « Adicionar uma faixa » @ 188,51
+bouton (étincelles) «   Escrever uma melodia para mim » @ 294,126
+texte « Uma faixa Melodia com 4 compassos já escritos no tom da música. “Desfazer” a remove. » @ 294,207
+bouton (vagues) « Acid 303 O baixo que guincha do acid house, casa por casa » @ 294,301
+texte « Ou uma faixa para você mesmo preencher, com o som certo: » @ 294,398
+bouton (éclair) « Melodia (lead) Um som agudo para uma pequena melodia » @ 294,489
+bouton (nuage) « Acordes (pad) Acordes sustentados para o clima » @ 294,588
+bouton (vagues) « Baixo As notas graves debaixo da bateria » @ 294,687
+bouton (vagues) « Baixo 808 O baixo do trap que desliza de uma nota para outra » @ 294,792
+bouton (points épars) « Arpejo Segure um acorde: as notas uma a uma » @ 294,896
+bouton (points épars) « Pluck / percussivo Um som curto e estalado » @ 294,995
+bouton (micro) «   Voz (microfone): cantar ou rimar sobre a música » @ 294,1099
+texte « Faixa vazia (som básico) » @ 294,1195
+texte « Cancelar » [coupé] @ 294,1266

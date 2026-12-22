@@ -1,0 +1,11 @@
+Écran 82 (1920x1200)
+texte « Ligne du temps » @ 719,173
+texte « • Toucher une case : couper ou remettre la piste dans cette partie. » @ 960,265
+texte « • Deux touches sur une case : l'ouvrir dans son éditeur, sur cette partie. » @ 960,362
+texte « • Toucher le nom d'une piste : changer son son (le kit pour la batterie). » @ 960,459
+texte « • Appui long sur un drapeau de partie : sa feuille (Fill, Break, Montée…). » @ 960,556
+texte « • Appui long sur une case : l'ouvrir, changer de partie, répéter, couper, dupliquer. » @ 960,653
+texte « • Toucher la règle : jouer depuis cette partie. » @ 873,729
+texte « • Appui long puis glisser : sur un drapeau, déplacer la partie ; sur les mesures, boucler. » @ 960,806
+texte « • Deux doigts : zoomer. Un doigt qui fait défiler arrête « Suivre », Lecture le remet. » @ 960,903
+texte « Compris » @ 1268,1016

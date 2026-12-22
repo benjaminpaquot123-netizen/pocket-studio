@@ -1,0 +1,45 @@
+Écran 47 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 专业 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton ← « 更多  · 设置 » @ 294,180
+bouton « 85% » @ 90,239
+bouton « 100% » [sélectionné] @ 202,239
+bouton « 115% » @ 316,239
+bouton « 130% » @ 429,239
+texte « 音名 » @ 63,301
+bouton « Do Re Mi » @ 111,365
+bouton « C D E » [sélectionné] @ 241,365
+titre « 点击 » @ 85,485
+texte « 振动 » @ 66,537
+bouton [allumé] @ 507,551
+texte « 在打击垫和长按时轻微振动。 » @ 167,569
+texte « 在 Live 里感受节拍 » @ 144,621
+bouton @ 507,635
+texte « Live 页面播放时每一拍轻微振动。 » @ 189,653
+texte « 播放时屏幕常亮 » @ 126,705
+bouton [allumé] @ 507,719
+texte « 音乐播放时屏幕不会熄灭。 » @ 157,737
+titre « 音色 » @ 85,839
+texte « 启动时的心跳 » @ 114,887
+bouton [allumé] @ 507,915
+texte « 打开应用时以振动传来两下心跳。手机静音时不振动。 » [coupé] @ 255,929
+bouton (boussole) « 向导  · 加一条贝斯 14 % » ⌃ [état « 已收起 »] @ 294,990
+icône (dossier ouvert) « 歌曲 » @ 48,1062
+icône ↶ « 撤销 » @ 147,1062
+icône ↷ « 重做 » [désactivé] @ 240,1062
+bouton ▶ « 歌曲 » @ 333,1062
+texte « 120 速度 » @ 432,1062
+icône (trois points reliés) « 分享 » @ 531,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 更多 » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

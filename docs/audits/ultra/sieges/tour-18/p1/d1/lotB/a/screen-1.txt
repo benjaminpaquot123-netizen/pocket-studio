@@ -1,0 +1,14 @@
+Écran 1 (588x1278)
+texte « BenStudio » @ 156,72
+texte « 你想做什么？ » @ 155,136
+bouton ✓ « 继续 专业 我的第一个节奏 1 小节 的循环 已保存 刚刚 » → @ 294,305
+bouton (étincelles) « 新歌曲 一键选风格，或者“帮我做一首”。 » → @ 294,510
+bouton (dossier ouvert) « 我的项目 打开另一首歌，复制或重命名它。 » → @ 294,666
+bouton (quatre vagues) « Remix 分轨：鼓、贝斯、人声和其余部分。 » → @ 294,827
+bouton (grille de pads) « Pad Live 新 即弹即用的打击垫、你的声音、Live 效果。马上就有声音。 » → @ 294,993
+bouton ★ ★ ★ → « 挑战 听一段节奏，在打击垫上照着打：赢星星。 » [coupé] @ 294,1105
+bouton « ↓ 还有 4 个 » @ 483,1164
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

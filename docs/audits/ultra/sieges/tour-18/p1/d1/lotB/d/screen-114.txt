@@ -1,0 +1,63 @@
+Écran 114 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 353,42
+bouton « シンプル » @ 750,42
+icône ↷ @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  テンポ » @ 79,114
+bouton « ? » @ 990,114
+bouton « フューチャーベースのコード 夜のコード » ⋮ @ 132,186
+icône ♪ « 音 » @ 304,186
+bouton + «  トラック » @ 452,186
+icône « パート：A » ▾ @ 84,264
+bouton « 鍵盤 » [sélectionné] @ 64,354
+bouton « ノート » @ 175,354
+icône (poubelle et traits) «  空にする » @ 940,354
+bouton ● «  メロディを録音 » @ 226,447
+icône (chronomètre) «  1 » @ 489,447
+bouton (horloge et flèche) «  今弾いたものを残す » [désactivé] @ 753,447
+bouton « ? » @ 995,447
+icône − @ 762,564
+icône + @ 957,564
+texte « オクターブ 4 » @ 859,564
+titre « 鍵盤 » @ 106,564
+bouton « ? » @ 149,564
+bouton « C » @ 76,754
+bouton @ 109,699
+bouton @ 144,754
+bouton @ 177,699
+bouton @ 212,754
+bouton @ 280,754
+bouton @ 313,699
+bouton @ 348,754
+bouton @ 381,699
+bouton @ 416,754
+bouton @ 449,699
+bouton @ 484,754
+bouton « C » @ 552,754
+bouton @ 585,699
+bouton @ 620,754
+bouton @ 653,699
+bouton @ 688,754
+bouton @ 756,754
+bouton @ 788,699
+bouton @ 824,754
+bouton @ 856,699
+bouton @ 892,754
+bouton @ 924,699
+bouton @ 959,754
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 18 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône ↶ « 元に戻す » @ 147,1027
+icône ↷ « やり直す » @ 329,1027
+bouton ▶ « 曲 » @ 512,1027
+texte « 120 テンポ » @ 700,1027
+icône ⋮ « その他 » @ 889,1027
+onglet (lignes et note) « マイソング » @ 99,1123
+onglet (quatre carrés) « リズム » @ 309,1123
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 518,1123
+onglet (curseurs) « ミックス » @ 727,1123
+onglet (trois points reliés) « シェア » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

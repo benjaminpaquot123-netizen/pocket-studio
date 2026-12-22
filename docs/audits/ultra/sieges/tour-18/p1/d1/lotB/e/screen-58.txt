@@ -1,0 +1,85 @@
+Écran 58 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 705,42
+bouton « Simple » @ 1455,42
+icône ↶ @ 1545,42
+icône ● @ 1617,42
+bouton ■ « cette partie » @ 1696,42
+bouton ▶ « le morceau » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 136  Tempo » @ 98,123
+icône (flèches en boucle) « Pont en boucle mesure 2/8 » ▾ @ 362,123
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1744,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,216
+onglet (quatre carrés) « Rythme » @ 60,312
+onglet (touches de piano) « Clavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Partager » @ 60,600
+icône − [désactivé] @ 442,198
+texte « × 1 » @ 508,179
+icône + @ 574,198
+icône ⋮ @ 646,198
+icône ▶ @ 249,288
+texte « V · Couplet 2 8 mes. » @ 483,288
+icône − [désactivé] @ 442,366
+texte « × 1 » @ 508,347
+icône + @ 574,366
+icône ⋮ @ 646,366
+icône ▶ @ 249,456
+texte « W · Pont 8 mes. » @ 483,456
+texte « × 1 » @ 508,515
+icône − [désactivé] @ 442,534
+icône + @ 574,534
+icône ⋮ @ 646,534
+icône ▶ @ 249,624
+texte « C · Refrain 8 mes. » @ 483,624
+icône − [désactivé] @ 442,702
+texte « × 1 » @ 508,683
+icône + @ 574,702
+icône ⋮ @ 646,702
+icône ▶ @ 249,792
+texte « M · Fin 8 mes. » @ 483,792
+icône − [désactivé] @ 442,870
+texte « × 1 » @ 508,851
+icône + @ 574,870
+icône ⋮ @ 646,870
+texte « Ajouter : » @ 269,938
+bouton « + A · Intro » @ 316,1012
+bouton « + B · Couplet » @ 553,1012
+bouton « + C · Refrain » @ 334,1104
+titre « MES PISTES » @ 849,222
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 983,306
+bouton « Batterie Changer le son » › @ 908,419
+bouton ▶ @ 1107,420
+icône (curseurs) @ 1182,420
+bouton « Nappe Changer le son » › @ 908,540
+bouton ▶ @ 1107,541
+icône (curseurs) @ 1182,541
+bouton « Lead Changer le son » › @ 908,661
+bouton ▶ @ 1107,662
+icône (curseurs) @ 1182,662
+bouton « Souffle montant Changer le son » › @ 908,782
+bouton ▶ @ 1107,783
+icône (curseurs) @ 1182,783
+bouton « Sub drop Changer le son » › @ 908,903
+bouton ▶ @ 1107,904
+icône (curseurs) @ 1182,904
+bouton (boussole) « Guide  · Le kick (le « boum ») 30 % » ⌄ [état « ouvert »] @ 1590,198
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 1590,280
+texte « Le kick (le « boum ») » @ 1485,332
+texte « Le battement grave que tout le monde suit en tapant du pied. » @ 1590,409
+texte « → » @ 1321,489
+texte « À toi : écoute ce son tout seul, puis décide. » @ 1473,534
+bouton ▶ « Écouter seul » @ 1748,534
+bouton « Garder ce son » @ 1590,654
+texte « Il tient son rôle : on passe au suivant. » @ 1531,714
+texte « MONTRER LE BOUTON » @ 1441,766
+texte « ↗ La fiche de la piste « Kick » » @ 1590,830
+texte « ↗ Autre idée de son » @ 1590,914
+texte « ↗ Où il joue » @ 1590,998
+texte « ↗ Garder ce son dans mes favoris » [coupé] @ 1590,1063
+texte « ↓ La suite » @ 1590,1110
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

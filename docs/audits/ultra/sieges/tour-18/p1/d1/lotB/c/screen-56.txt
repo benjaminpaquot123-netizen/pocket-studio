@@ -1,0 +1,20 @@
+Écran 56 (616x1371)
+texte « A Intro » [coupé] @ 195,36
+texte « B Verse » @ 195,97
+texte « C Drop » @ 195,169
+texte « D Break » @ 195,241
+texte « E Intro 2 » @ 195,313
+texte « F Build-up » @ 195,385
+texte « G Build-up 2 » @ 195,457
+texte « H Drop 2 » @ 195,529
+texte « I Drop 3 » @ 195,601
+texte « J Akhir » @ 195,673
+texte « K Crash » @ 195,745
+texte « L Crash » @ 195,817
+texte « M Fill » @ 195,889
+texte « N Fill » @ 195,961
+texte « O Fill » @ 195,1033
+texte « P Fill » @ 195,1105
+texte « Q Fill » @ 195,1177
+texte « R Reff » @ 195,1249
+texte « + Bagian baru (salinan R · Reff) » @ 195,1323

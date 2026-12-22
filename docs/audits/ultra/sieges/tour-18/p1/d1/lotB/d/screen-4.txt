@@ -1,0 +1,93 @@
+Écran 4 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 294,42
+bouton « プロ » @ 617,42
+bouton « A » ▾ @ 693,42
+icône ↶ [désactivé] @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « ドラム 16パッド » [sélectionné] @ 79,183
+onglet « ボーカル マイク » @ 225,183
+onglet « リミックス 分離 » @ 384,183
+bouton « シンセ » @ 528,183
+bouton + «  トラック » @ 687,183
+texte « パート：A » @ 69,243
+bouton « キック » @ 75,331
+bouton « キック 2 » @ 200,331
+bouton « スネア » @ 325,331
+bouton « スネア 2 » @ 450,331
+bouton « クラップ » @ 75,437
+bouton « ハイハット » @ 200,437
+bouton « オープン- ハイハット » @ 325,437
+bouton « ロータム » @ 450,437
+bouton « ミッドタム » @ 75,543
+bouton « ハイタム » @ 200,543
+bouton « リム » @ 325,543
+bouton « カウベル » @ 450,543
+bouton « シンバル » @ 75,649
+bouton « シェイカー » @ 200,649
+bouton « コンガ » @ 325,649
+bouton « Zap » @ 450,649
+bouton « キット：クラシック » ▾ @ 151,743
+texte « パッドで鳴らし、マスにヒットを記録。長押し：音を変更。 » @ 402,743
+bouton ● «  パッドを録音 » @ 171,827
+icône (chronomètre) «  1 » @ 380,827
+icône (horloge et flèche) [désactivé] @ 472,827
+bouton « メトロノーム » [coupé] @ 130,915
+bouton « カウント » [coupé] @ 297,915
+texte « ? » [coupé] @ 397,916
+titre « ステップ：キック » @ 673,342
+bouton « ? » @ 775,342
+bouton « 全パッド » @ 926,343
+bouton « 1 » [état « 空 »] @ 575,423
+bouton [état « 空 »] @ 632,422
+bouton [état « 空 »] @ 688,422
+bouton [état « 空 »] @ 744,422
+bouton « 2 » [état « 空 »] @ 800,422
+bouton [état « 空 »] @ 856,422
+bouton [état « 空 »] @ 912,422
+bouton [état « 空 »] @ 968,422
+bouton « 3 » [état « 空 »] @ 575,493
+bouton [état « 空 »] @ 632,492
+bouton [état « 空 »] @ 688,492
+bouton [état « 空 »] @ 744,492
+bouton « 4 » [état « 空 »] @ 800,492
+bouton [état « 空 »] @ 856,492
+bouton [état « 空 »] @ 912,492
+bouton [état « 空 »] @ 968,492
+bouton « ヒット » [sélectionné] @ 606,573
+bouton « ロール » @ 725,573
+bouton « パン » @ 834,573
+bouton « ピッチ » @ 940,573
+texte « すべて » @ 655,657
+texte « 1/2 » @ 737,657
+texte « 1/4 » @ 812,657
+texte « 埋める » @ 579,657
+texte « ⇠ » [désactivé] @ 657,729
+texte « ⇢ » [désactivé] @ 732,729
+texte « 消去 » [désactivé] @ 807,729
+texte « シフト » @ 588,729
+texte « マスをタップでヒットを追加、指をすべらせてまとめて塗れます。ヒットを長押し：強さとロール（×2〜×8）。 » @ 771,818
+texte « 長さ » [coupé] @ 571,905
+bouton « 1小節 » [coupé, sélectionné] @ 651,901
+bouton « 2 » [coupé] @ 747,901
+bouton « 3 » [coupé] @ 828,901
+bouton « 4 » [coupé] @ 909,901
+bouton (boussole) « ガイド » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » [désactivé] @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ▶ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » [sélectionné] @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

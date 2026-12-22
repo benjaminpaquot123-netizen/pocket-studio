@@ -1,0 +1,19 @@
+Écran 24 (616x1371)
+texte « Beri nama bagian R » @ 202,383
+texte « Ini bagian lagu yang mana? » @ 171,446
+bouton « Intro » @ 84,509
+bouton « Verse » @ 196,509
+bouton « Pre-chorus » @ 341,509
+bouton « Reff » @ 478,509
+bouton « Post-chorus » @ 124,581
+bouton « Bridge » @ 280,581
+bouton « Groove » @ 408,581
+bouton « Build-up » @ 105,653
+bouton « Drop palsu » @ 264,653
+bouton « Break » @ 408,653
+bouton « Drop » @ 520,653
+bouton « Akhir » @ 88,725
+bouton « Fill » @ 189,725
+champ « Atau nama lain 0/20 » contenu «  » @ 308,838
+texte « Batal » @ 436,976
+texte « OK » @ 536,976

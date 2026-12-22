@@ -1,0 +1,21 @@
+Écran 5 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1: pilih gaya » @ 120,69
+bouton « Ganti » @ 408,120
+texte « Lagu ini akan dalam mode Simpel. » @ 181,120
+texte « Pilih gaya: aku siapkan drumnya, lalu bagian-bagian lagunya. Nanti kamu bisa ubah semuanya. Sentuh kartu untuk baca deskripsinya, ▶ untuk dengar. » @ 308,210
+texte « • BPM: kecepatan lagu, dalam ketukan per menit. » @ 242,286
+bouton (lune) « Santai (Chill, Lo-fi) 6 gaya » ⌄ [état « tertutup »] @ 308,360
+bouton (éclair) « Techno 10 gaya » ⌄ [état « tertutup »] @ 308,456
+bouton (disque) « House 9 gaya » ⌃ [état « terbuka »] @ 308,552
+bouton « House 122 BPM House klasik, lahir di Chicago: piano ceria, kick di tiap ketukan, dan bunyi “tss” di antara pukulan. Sebagai gambaran: MK & Dom Dolla – Rhyme Dust (2023) » @ 308,681
+icône ▶ @ 57,651
+bouton ✓ « Deep house House · 120 BPM House yang lembut dan hangat: piano elektrik yang halus, bass bulat, suasana matahari terbenam. Sebagai gambaran: Ben Böhmer – Beyond Beliefs (2019) » @ 308,843
+icône ■ @ 57,813
+bouton ✓ « Tech house House · 126 BPM House klub besar masa kini: beat kering yang bergulir, bass yang nempel di kepala, hampir tanpa akor. Sebagai gambaran: John Summit & Hayla – Where You Are (2023) » @ 308,1005
+icône ▶ @ 57,975
+bouton « Acid house House · 130 BPM Acid masa kini, lahir di Chicago tahun 1987: mesin kecil ajaib, TB-303, membuat garis bass yang berputar “mencicit” dan terbuka, di atas kick 909 yang menghentak. Sebagai gambaran: Charlotte de Witte – Doppler (2020) » @ 308,1167
+icône ▶ @ 57,1137
+bouton ✓ « UK Garage House · 132 BPM “2-step” Inggris akhir tahun 90-an: kick yang melompati ketukan, hi-hat yang bergoyang, organ jazzy, dan potongan vokal. Namanya berasal dari sebuah klub di New York. Sebagai gambaran: Jorja Smith – Little Things (2023) » [coupé] @ 308,1312
+icône ▶ @ 57,1299

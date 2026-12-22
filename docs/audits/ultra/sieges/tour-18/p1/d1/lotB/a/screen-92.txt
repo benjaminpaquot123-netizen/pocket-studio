@@ -1,0 +1,31 @@
+Écran 92 (588x1278)
+icône ✓ « 我的项目 1 已保存 » @ 299,47
+texte « 简单 » @ 528,47
+icône (dossier ouvert) @ 200,149
+bouton ▶ « 这个段落 » @ 529,149
+icône ● @ 435,149
+bouton « 120  速度 » @ 90,242
+bouton « ? » @ 529,242
+icône ← «  我的歌曲 » @ 107,328
+texte « 我的声音 » @ 268,328
+icône « 段落：A » ▾ @ 94,422
+texte « 录到 » @ 81,543
+bouton « 段落 A » [sélectionné] @ 127,626
+bouton « 整首歌 » [désactivé] @ 286,626
+texte « 想在整首歌上录音，先创建一首歌（结构）。 » @ 294,725
+texte « 戴上耳机（最好是有线的）：不然音乐会和你的声音一起被录进去。 » @ 294,814
+bouton (boussole) « 向导  · 加一条贝斯 17 % » ⌃ [état « 已收起 »] @ 294,903
+icône ↶ « 撤销 » @ 64,997
+image ↷ @ 175,981
+bouton ▶ « 歌曲 » @ 286,997
+texte « 120 速度 » @ 404,997
+icône ⋮ « 更多 » @ 523,997
+onglet (lignes et note) « 我的歌曲 » @ 52,1122
+onglet (quatre carrés) « 节奏 » @ 172,1122
+onglet (touches de piano) « 键盘 » @ 293,1122
+onglet (curseurs) « 混音 » @ 414,1122
+onglet (trois points reliés) « 分享 » @ 535,1122
+texte « ●  REC » @ 290,1239
+texte « ✎  记一笔 » @ 415,1239
+texte « ⋯ » @ 525,1239
+texte « 反馈模式 » @ 122,1239

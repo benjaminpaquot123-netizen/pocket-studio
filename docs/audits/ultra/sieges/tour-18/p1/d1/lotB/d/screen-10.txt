@@ -1,0 +1,25 @@
+Écran 10 (1035x1243)
+dessin @ 518,36
+texte « 音の元：シンセ » @ 177,108
+texte « 閉じる » @ 923,108
+texte « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » @ 320,173
+champ (loupe) « 音を探す（スネア、コンガ、サイレン…） » contenu «  » @ 518,244
+bouton (vagues) « ベース 16 個の音 » › @ 518,342
+bouton (éclair) « リード 6 個の音 » › @ 518,442
+bouton (nuage) « パッド 4 個の音 » › @ 518,542
+bouton (points épars) « プラック 4 個の音 » › @ 518,642
+bouton (touches de piano) « キーボード 2 個の音 » › @ 518,742
+bouton (étincelles) « エフェクト 2 個の音 » › @ 518,842
+bouton (dé) « ランダム » @ 287,934
+bouton ★ « この音を残す » @ 749,934
+texte « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » @ 377,996
+titre « リアル楽器 » @ 128,1039
+texte « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » @ 451,1079
+bouton (touches de piano) « グランドピアノ ダウンロード：11 MB » @ 287,1153
+icône ▶ @ 464,1153
+bouton (touches de piano) « コンサートピアノ ダウンロード：16 MB » @ 749,1153
+icône ▶ @ 926,1153
+bouton (vagues) « ストリングス ダウンロード：9 MB » [coupé] @ 287,1228
+icône ▶ [coupé] @ 464,1237
+bouton (vagues) « ピチカート・ストリングス ダウンロード：2 MB » [coupé] @ 749,1228
+icône ▶ [coupé] @ 926,1237

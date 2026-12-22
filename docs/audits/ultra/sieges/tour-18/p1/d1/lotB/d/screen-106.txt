@@ -1,0 +1,37 @@
+Écran 106 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 353,42
+bouton « シンプル » @ 750,42
+icône ↷ @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  テンポ » @ 79,114
+bouton « ? » @ 990,114
+icône ← « 戻る  · その他 » @ 518,198
+bouton (maison) « ホーム » @ 207,379
+bouton (dossier ouvert) « マイプロジェクト » @ 518,379
+bouton (dossier) « マイファイル » @ 829,379
+bouton (micro) « 声を録音 » @ 207,496
+bouton (notes sur une pile) « サウンドライブラリ » @ 518,496
+bouton ★ « マイライブラリ » @ 829,496
+bouton (insecte) « バグを報告 » @ 207,613
+bouton (? dans un rond) « ヘルプ » @ 518,613
+bouton (roue dentée) « 設定 » @ 829,613
+bouton (interrupteur) « プロモードに切り替え » @ 207,730
+bouton (disque) « リミックス » @ 518,730
+bouton (neuf points) « Live：ライブ演奏 » @ 829,730
+bouton (liste cochée) « テスト項目 » @ 207,847
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 18 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône ↶ « 元に戻す » @ 147,1027
+icône ↷ « やり直す » @ 329,1027
+bouton ▶ « 曲 » @ 512,1027
+texte « 120 テンポ » @ 700,1027
+icône ⋮ « その他 » @ 889,1027
+onglet (lignes et note) « マイソング » @ 99,1123
+onglet (quatre carrés) « リズム » @ 309,1123
+onglet (touches de piano) « 鍵盤 » @ 518,1123
+onglet (curseurs) « ミックス » @ 727,1123
+onglet (trois points reliés) « シェア » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

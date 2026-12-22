@@ -1,0 +1,24 @@
+Écran 30 (588x1278)
+texte « Trocar o som » @ 127,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Para o pad 1 (Kick 2 (pad 1)) » @ 153,69
+image ✓ @ 31,117
+texte « Pronto: o pack “808 modernes” está no seu celular. » @ 309,117
+onglet ◎ « Kicks » [sélectionné] @ 82,177
+onglet ○ « Caixas » @ 225,177
+onglet (main) « Claps » @ 368,177
+onglet (points en rond) « Hi-hats fechados » [coupé] @ 506,177
+titre « SONS » @ 94,264
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 294,354
+bouton (horloge et flèche) « Recentes 1 som » › @ 294,469
+bouton ★ « Favoritos 1 som » › @ 294,568
+bouton (neuf points) « Sons embutidos 2 sons » › @ 294,667
+bouton (neuf points) « Outros sons do kit 14 sons » › @ 294,766
+bouton (cotillons) « Festa 22 sons » › @ 294,865
+bouton (étoile à pointes) « Sons atuais 32 sons » › @ 294,964
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 1 (Kick 2 (pad 1)). » @ 294,1047
+titre « PACKS DE SONS » @ 171,1161
+bouton « ? » @ 278,1161
+texte « Baixe só se quiser; cada pack pode ser excluído para liberar espaço. » @ 294,1222
+bouton (nuage et flèche) «  Baixar tudo (83 packs, 336,1 MB) » [coupé] @ 294,1272

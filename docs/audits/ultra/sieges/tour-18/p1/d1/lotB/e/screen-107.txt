@@ -1,0 +1,53 @@
+Écran 107 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 705,42
+bouton « Simple » @ 1455,42
+icône ↶ @ 1545,42
+icône ● @ 1617,42
+bouton ▶ « cette partie » @ 1696,42
+bouton ▶ « le morceau » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 136  Tempo » @ 98,123
+icône « Intro 4 mesure 17/216 » ▾ @ 324,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,216
+onglet (quatre carrés) « Rythme » @ 60,312
+onglet (touches de piano) « Clavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Partager » @ 60,600
+texte « Plan : Intro → Couplet → Montée → Refrain → Drop 2 → Drop 3 → Drop 2 → Break → Montée → Refrain → Drop 4 → Drop 3 → Drop 4 → Intro → Couplet → Refrain → Couplet 2 → Pont → Refrain → Fin » [coupé] @ 612,172
+texte « 216 mesures · 6:21 » @ 612,212
+bouton « Accords du morceau E · Intro 2, F · Intro 3, G · Intro 4, A · Intro, M · Fin Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m B · Couplet, C · Refrain, J · Drop 2, K · Drop 3, D · Break, L · Drop 4, V · Couplet 2 Sol m  Sol m  Sol m  La♭  Sol m  Sol m  Sol m  La♭ H · Montée, I · Montée 2 Sol m  Sol m  Sol m  La♭ W · Pont Mi♭  Mi♭  Mi♭  Mi♭  Mi♭  Mi♭  Mi♭  Mi♭ Touche pour changer les accords de tout le morceau. » @ 612,527
+icône ▶ @ 249,834
+texte « A · Intro 32 mes.  ·  Voir les bouts (5) » @ 576,834
+icône ⌄ @ 904,834
+icône ⋮ @ 976,834
+icône ▶ @ 249,930
+texte « B · Couplet 24 mes.  ·  Voir les bouts (5) » @ 576,930
+icône ⌄ @ 904,930
+icône ⋮ @ 976,930
+icône ▶ @ 249,1026
+texte « H · Montée 8 mes.  ·  Voir les bouts (2) » @ 576,1026
+icône ⌄ @ 904,1026
+icône ⋮ @ 976,1026
+titre « MES PISTES » @ 1179,222
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 1478,288
+bouton « Batterie Changer le son » › @ 1306,383
+bouton ▶ « Écouter seule » @ 1670,384
+icône (curseurs) @ 1842,384
+bouton « Nappe Changer le son » › @ 1306,504
+bouton ▶ « Écouter seule » @ 1670,505
+icône (curseurs) @ 1842,505
+bouton « Lead Changer le son » › @ 1306,625
+bouton ▶ « Écouter seule » @ 1670,626
+icône (curseurs) @ 1842,626
+bouton « Souffle montant Changer le son » › @ 1306,746
+bouton ▶ « Écouter seule » @ 1670,747
+icône (curseurs) @ 1842,747
+bouton « Sub drop Changer le son » › @ 1306,867
+bouton ▶ « Écouter seule » @ 1670,868
+icône (curseurs) @ 1842,868
+bouton (boussole) « Guide  · Le kick (le « boum ») 30 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

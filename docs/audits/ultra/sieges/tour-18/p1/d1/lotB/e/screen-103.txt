@@ -1,0 +1,40 @@
+Écran 103 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 705,42
+bouton « Simple » @ 1455,42
+icône ↶ @ 1545,42
+icône ● @ 1617,42
+bouton ▶ « cette partie » @ 1696,42
+bouton ▶ « le morceau » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 136  Tempo » @ 98,123
+icône « Intro 4 mesure 17/216 » ▾ @ 324,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mon morceau » @ 85,216
+onglet (quatre carrés) « Rythme » @ 60,312
+onglet (touches de piano) « Clavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Partager » @ 60,600
+icône ← « Retour  · Plus » @ 426,216
+bouton (maison) « Accueil Continuer, nouveau morceau, Remix… » › @ 426,329
+bouton (dossier ouvert) « Mes projets Ouvrir, créer, dupliquer, partager un morceau » › @ 426,475
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 426,621
+bouton (micro) « Enregistrer ma voix Le micro enregistre par-dessus ta musique, pile en rythme. » › @ 426,785
+bouton (notes sur une pile) « Bibliothèque de sons Écouter et choisir des sons » › [coupé] @ 426,926
+titre « AIDE » @ 857,222
+bouton « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 1301,302
+bouton « Mon premier morceau, avec le Guide » @ 1301,401
+bouton « Revoir la visite rapide » @ 1301,485
+bouton « Ouvrir le Guide de mon morceau » @ 1301,569
+bouton (notes sur une pile) «   Les mots de la musique, à écouter » @ 1301,653
+texte « Le « ? » au bout du bandeau sous la barre du haut étiquette l'écran : un toucher pour voir, un autre pour cacher. » @ 1301,737
+texte « Partout dans l'appli, le petit « ? » à côté d'un mot l'explique aussi. » @ 1196,803
+texte « Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ». » @ 1301,887
+titre « MODE RETOURS » @ 931,1025
+texte « Une bulle pour filmer l'écran avec le son et écrire des notes, à envoyer ensuite. » [coupé] @ 1262,1061
+bouton [coupé, allumé] @ 1760,1067
+bouton « ↓ 9 autres » @ 560,1014
+bouton (boussole) « Guide  · Le kick (le « boum ») 30 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

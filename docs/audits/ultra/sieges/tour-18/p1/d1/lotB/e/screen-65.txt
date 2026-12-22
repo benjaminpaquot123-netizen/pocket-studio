@@ -1,0 +1,18 @@
+Écran 65 (1920x1200)
+texte « I · Montée 2 » [coupé] @ 1516,23
+texte « J · Drop 2 » @ 1516,70
+texte « K · Drop 3 » @ 1516,142
+texte « L · Drop 4 » @ 1516,214
+texte « M · Fin » @ 1516,286
+texte « N · Crash » @ 1516,358
+texte « O · Crash » @ 1516,430
+texte « P · Fill » @ 1516,502
+texte « Q · Fill » @ 1516,574
+texte « R · Fill » @ 1516,646
+texte « S · Fill » @ 1516,718
+texte « T · Fill » @ 1516,790
+texte « U · Fill » @ 1516,862
+texte « V · Couplet 2 » @ 1516,934
+icône ✓ « W · Pont » @ 1516,1006
+icône + « Nouvelle partie vide » @ 1516,1080
+icône (crayon) « Renommer » @ 1516,1152

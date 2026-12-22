@@ -1,0 +1,36 @@
+Écran 38 (616x1371)
+dessin @ 308,36
+texte « Bagian 5 · R · Reff » @ 163,96
+texte « Tutup » @ 543,108
+texte « 8 birama » @ 69,129
+bouton (étincelles) « Variasi » @ 163,201
+bouton (crayon) « Semua bagian » [désactivé] @ 453,201
+bouton (barres de son) « Fill di akhir » @ 163,300
+bouton ❚❚ « Break sesudah · 4 birama » @ 453,300
+bouton ❚❚ « Break sesudah · 8 birama » @ 163,399
+bouton (courbe qui monte) « Build-up sebelum · 4 birama » @ 453,399
+bouton (courbe qui monte) « Build-up sebelum · 8 birama » @ 163,498
+bouton (haut-parleur et ondes) « Fade-in » @ 453,498
+bouton (haut-parleur et une onde) « Fade-out » @ 163,597
+bouton (drapeau) « Tambah penutup » @ 453,597
+bouton + « Tambah bait » @ 163,696
+texte « Energi: 3 » @ 69,768
+bouton « 1 · pad » @ 81,834
+bouton « 2 · + bass » @ 222,834
+bouton « 3 · + drum » [sélectionné] @ 382,834
+bouton « 4 · full » @ 525,834
+texte « Panjang » @ 65,900
+champ « birama » contenu « 8 » @ 364,979
+icône ✕ @ 411,986
+icône − @ 60,979
+icône + @ 141,979
+texte « ×2 » @ 229,979
+texte « OK » [désactivé] @ 499,979
+texte « Bagian » @ 59,1058
+icône (crayon) « Ganti nama » @ 117,1124
+icône ↑ « Naikkan » @ 294,1124
+icône ↓ « Turunkan » @ 461,1124
+icône (deux feuilles) « Duplikat » @ 102,1196
+icône + « Sisipkan sesudah » @ 312,1196
+icône (poubelle) « Hapus » @ 513,1196
+bouton (curseurs) « Yang sedang main » › @ 308,1289

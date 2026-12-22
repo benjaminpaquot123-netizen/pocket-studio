@@ -1,0 +1,21 @@
+Écran 55 (616x1371)
+texte « Bagian yang diedit » @ 133,33
+texte « A Intro » @ 195,90
+texte « B Verse » @ 195,162
+texte « C Drop » @ 195,234
+texte « D Break » @ 195,306
+texte « E Intro 2 » @ 195,378
+texte « F Build-up » @ 195,450
+texte « G Build-up 2 » @ 195,522
+texte « H Drop 2 » @ 195,594
+texte « I Drop 3 » @ 195,666
+texte « J Akhir » @ 195,738
+texte « K Crash » @ 195,810
+texte « L Crash » @ 195,882
+texte « M Fill » @ 195,954
+texte « N Fill » @ 195,1026
+texte « O Fill » @ 195,1098
+texte « P Fill » @ 195,1170
+texte « Q Fill » @ 195,1242
+texte « R Reff » @ 195,1314
+texte « + Bagian baru (salinan R · Reff) » [coupé] @ 195,1355

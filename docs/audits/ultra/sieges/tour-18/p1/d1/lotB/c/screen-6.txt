@@ -1,0 +1,19 @@
+Écran 6 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1: pilih gaya » @ 120,69
+bouton « Ganti » @ 408,120
+texte « Lagu ini akan dalam mode Simpel. » @ 181,120
+texte « Pilih gaya: aku siapkan drumnya, lalu bagian-bagian lagunya. Nanti kamu bisa ubah semuanya. Sentuh kartu untuk baca deskripsinya, ▶ untuk dengar. » @ 308,210
+texte « • BPM: kecepatan lagu, dalam ketukan per menit. » @ 242,286
+bouton (lune) « Santai (Chill, Lo-fi) 6 gaya » ⌄ [état « tertutup »] @ 308,360
+bouton (éclair) « Techno 10 gaya » ⌄ [état « tertutup »] @ 308,456
+bouton (disque) « House 9 gaya » ⌃ [état « terbuka »] @ 308,552
+bouton « House 122 BPM House klasik, lahir di Chicago: piano ceria, kick di tiap ketukan, dan bunyi “tss” di antara pukulan. Sebagai gambaran: MK & Dom Dolla – Rhyme Dust (2023) » @ 308,681
+icône ▶ @ 57,651
+bouton ✓ « Deep house House · 120 BPM House yang lembut dan hangat: piano elektrik yang halus, bass bulat, suasana matahari terbenam. Sebagai gambaran: • Ben Böhmer – Beyond Beliefs (2019) • Lane 8 – Brightest Lights (2020) • Mr. Fingers – Can You Feel It (1986) • Kerri Chandler – Bar A Thym (2005) • Pepe Braddock – Deep Burnt (1999) • Mr. Fingers – Mystery of Love (1985) » @ 308,1021
+icône ■ @ 57,813
+bouton ▶ «  Buat dan dengarkan » @ 336,927
+bouton « Pilih gaya ini dan lanjut » @ 336,1011
+bouton ✓ « Tech house House · 126 BPM House klub besar masa kini: beat kering yang bergulir, bass yang nempel di kepala, hampir tanpa akor. Sebagai gambaran: John Summit & Hayla – Where You Are (2023) » [coupé] @ 308,1329
+icône ▶ @ 57,1332

@@ -1,0 +1,43 @@
+Écran 33 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 专业 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 时间线 » [désactivé] @ 77,186
+onglet « 段落 » [sélectionné] @ 174,186
+titre « 歌曲 » @ 106,279
+bouton « ? » @ 149,279
+texte « 时间线把你的段落按顺序排好，每段都有以小节计的长度。 按顺序添加。 » @ 294,340
+texte « 添加： » @ 73,395
+bouton « + A » @ 96,459
+bouton « + 新段落（复制 A） » @ 289,459
+bouton « + 新的空段落 » @ 141,540
+bouton (barres de son) «   歌曲中正在播放的内容 » @ 294,624
+titre « 歌曲设置 » @ 294,690
+bouton « 停止 » [sélectionné] @ 184,756
+bouton « 重新开始 » @ 306,756
+texte « 在结尾： » @ 84,756
+texte « 播放时： » @ 84,840
+bouton « 跟随歌曲 » [sélectionné] @ 205,840
+bouton « 停留在我的段落 » @ 379,840
+texte « 界面显示正在播放的段落。 » @ 157,902
+texte « 每小节拍数： » [coupé] @ 105,944
+bouton « ? » [coupé] @ 189,941
+bouton (boussole) « 向导  · 加一条贝斯 14 % » ⌃ [état « 已收起 »] @ 294,990
+icône (dossier ouvert) « 歌曲 » @ 48,1062
+icône ↶ « 撤销 » @ 147,1062
+icône ↷ « 重做 » [désactivé] @ 240,1062
+bouton ▶ « 歌曲 » @ 333,1062
+texte « 120 速度 » @ 432,1062
+icône (trois points reliés) « 分享 » @ 531,1062
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 54,1158
+onglet (touches de piano) « 音色 » @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

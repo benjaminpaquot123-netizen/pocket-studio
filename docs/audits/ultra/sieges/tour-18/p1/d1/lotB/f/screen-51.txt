@@ -1,0 +1,75 @@
+Écran 51 (588x1278)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Voz Microfone » [coupé] @ 24,186
+onglet « Remix Separar » @ 101,186
+bouton « Synth » @ 227,186
+bouton « Baixo redondo » ⋮ @ 369,186
+icône ♪ « Som » @ 513,186
+image ← @ 10,187
+image → @ 577,187
+texte « Parte: A » @ 61,249
+bouton « Teclado » [sélectionné] @ 83,324
+bouton « Notas » @ 213,324
+icône (poubelle et traits) «  Limpar » [désactivé] @ 499,324
+bouton ● «  Gravar minha melodia » @ 175,417
+icône (chronomètre) «  1 » @ 387,417
+icône (horloge et flèche) [désactivé] @ 479,417
+bouton « ? » @ 548,417
+icône − @ 353,534
+icône + @ 510,534
+texte « Oitava 3 » @ 431,534
+titre « TECLADO » @ 135,534
+bouton « ? » @ 207,534
+bouton « Acordes » @ 109,618
+bouton « Pads de acordes » @ 295,618
+bouton « 2 oitavas » [sélectionné] @ 113,702
+bouton « 1 oitava » @ 256,702
+bouton « Escala » @ 386,702
+bouton « Dó » @ 60,852
+bouton @ 77,818
+bouton @ 96,852
+bouton @ 113,818
+bouton @ 132,852
+bouton @ 168,852
+bouton @ 185,818
+bouton @ 204,852
+bouton @ 221,818
+bouton @ 240,852
+bouton @ 257,818
+bouton @ 276,852
+bouton « Dó » @ 312,852
+bouton @ 329,818
+bouton @ 348,852
+bouton @ 365,818
+bouton @ 384,852
+bouton @ 420,852
+bouton @ 437,818
+bouton @ 456,852
+bouton @ 473,818
+bouton @ 492,852
+bouton @ 509,818
+bouton @ 528,852
+bouton (boussole) « Guia  · Adicione uma melodia 23 % » ⌃ [état « recolhido »] @ 294,990
+icône (dossier ouvert) « Músicas » @ 48,1062
+icône ↶ « Desfazer » @ 144,1062
+icône ↷ « Refazer » [désactivé] @ 233,1062
+bouton ▶ « a música » @ 323,1062
+texte « 100 Andamento » @ 422,1062
+icône (trois points reliés) « Compartilhar » @ 528,1062
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mais » @ 534,1158
+texte « “Kick 31” está na sua biblioteca (Kicks): encontre em “Trocar o som”, para todos os seus projetos. » @ 294,834
+texte « Entendi » @ 500,900
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

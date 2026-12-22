@@ -1,0 +1,71 @@
+Écran 33 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « Reff loop birama 4/8 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,171
+texte « F · Build-up 8 birama  ·  Lihat bagian (2) » [coupé] @ 272,171
+icône ⌄ [coupé] @ 466,165
+icône ⋮ [coupé] @ 538,165
+icône ▶ @ 78,252
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,252
+icône ⌄ @ 466,252
+icône ⋮ @ 538,252
+icône ▶ @ 78,354
+texte « D · Break 1 birama  ·  campuran trek dari bagian lain » @ 188,353
+icône − [désactivé] @ 298,354
+texte « 1 birama » @ 382,353
+icône + @ 466,354
+icône ⋮ @ 538,354
+icône ▶ @ 78,455
+texte « R · Reff 8 birama » @ 206,455
+icône − [désactivé] @ 334,455
+icône + @ 466,455
+icône ⋮ @ 538,455
+texte « × 1 » @ 400,455
+icône ▶ @ 78,557
+texte « D · Break 7 birama  ·  campuran trek dari bagian lain » @ 188,556
+icône − @ 298,557
+icône + @ 466,557
+icône ⋮ @ 538,557
+texte « 7 birama » @ 382,556
+icône ▶ @ 78,658
+texte « F · Build-up 8 birama  ·  Lihat bagian (2) » @ 272,658
+icône ⌄ @ 466,658
+icône ⋮ @ 538,658
+icône ▶ @ 78,754
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,754
+icône ⌄ @ 466,754
+icône ⋮ @ 538,754
+icône ▶ @ 78,850
+texte « A · Intro 8 birama » @ 206,850
+icône − [désactivé] @ 334,850
+icône + @ 466,850
+icône ⋮ @ 538,850
+texte « × 1 » @ 400,850
+icône ▶ @ 78,946
+texte « J · Akhir 8 birama » @ 206,946
+icône − [désactivé] @ 334,946
+icône + @ 466,946
+icône ⋮ @ 538,946
+texte « × 1 » @ 400,946
+texte « Tambah: » @ 85,1015
+bouton (boussole) « Panduan  · Ganti satu suara 29 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ▶ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

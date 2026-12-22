@@ -1,0 +1,71 @@
+Écran 79 (588x1278)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ■ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+icône (flèches en boucle) « A em loop comp. 1/1 » [désactivé] @ 249,114
+bouton « ? » @ 543,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Loop ácido » @ 231,183
+onglet « Voz Microfone » @ 398,183
+onglet « Remix Separar » [coupé] @ 526,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton ● «  Gravar meus pads » [coupé] @ 128,273
+icône (chronomètre) «  1 » [coupé] @ 293,270
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [coupé] @ 459,273
+titre « PASSOS: HI-HAT » @ 172,353
+bouton « ? » @ 280,353
+bouton « Todos os pads » @ 446,354
+bouton « 1 » [état « batida, intensidade 100% »] @ 70,437
+bouton [état « vazio »] @ 133,437
+bouton [état « batida, intensidade 100% »] @ 197,438
+bouton [état « vazio »] @ 261,438
+bouton « 2 » [état « batida, intensidade 100% »] @ 325,438
+bouton [état « vazio »] @ 389,438
+bouton [état « batida, intensidade 100% »] @ 453,438
+bouton [état « vazio »] @ 517,438
+bouton « 3 » [état « batida, intensidade 100% »] @ 70,516
+bouton [état « vazio »] @ 133,516
+bouton [état « batida, intensidade 100% »] @ 197,517
+bouton [état « vazio »] @ 261,517
+bouton « 4 » [état « batida, intensidade 100% »] @ 325,517
+bouton [état « vazio »] @ 389,517
+bouton [allumé, état « batida, intensidade 100% »] @ 453,517
+bouton [état « vazio »] @ 517,517
+bouton « Batidas » [sélectionné] @ 105,602
+bouton « Rufos » @ 229,602
+bouton « Pan » @ 334,602
+bouton « Altura » @ 440,602
+bouton « Intensidade » [coupé] @ 524,602
+texte « tudo » @ 175,686
+texte « 1/2 » @ 250,686
+texte « 1/4 » @ 325,686
+texte « Preencher » @ 89,686
+texte « ⇠ » @ 222,758
+texte « ⇢ » @ 297,758
+texte « Limpar » @ 384,758
+texte « Deslocamento » @ 117,758
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 294,846
+bouton « 1 compasso » [coupé, sélectionné] @ 221,932
+bouton « 2 » [coupé] @ 352,932
+bouton « 3 » [coupé] @ 433,932
+texte « Duração » @ 84,935
+bouton (boussole) « Guia  · Faça uma segunda parte 31 % » ⌃ [état « recolhido »] @ 294,990
+icône (dossier ouvert) « Músicas » @ 48,1062
+icône ↶ « Desfazer » @ 144,1062
+icône ↷ « Refazer » [désactivé] @ 233,1062
+bouton ■ « a música » @ 323,1062
+texte « 100 Andamento » @ 422,1062
+icône (trois points reliés) « Compartilhar » @ 528,1062
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mais » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

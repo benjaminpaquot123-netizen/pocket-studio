@@ -1,0 +1,15 @@
+welcome
+mode_step
+dialogue:wizard
+simple_tracks/tab_simple_Morceau
+rhythm/tab_simple_Rythme
+dialogue:part_header_menu
+session/tab_simple_Morceau
+dialogue:part_sheet
+dialogue:section_Intro
+simple_mix/tab_simple_Mix
+synth/tab_simple_Clavier
+launch
+dialogue:« Lagu »
+help_labels
+dialogue:tempo_sheet

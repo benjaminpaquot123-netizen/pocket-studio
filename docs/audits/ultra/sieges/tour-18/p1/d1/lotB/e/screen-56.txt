@@ -1,0 +1,31 @@
+Écran 56 (1920x1200)
+dessin @ 960,36
+texte « Son de : Lead » @ 623,108
+texte « Fermer » @ 1348,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 920,177
+icône ← @ 540,246
+texte « Son court » @ 996,246
+bouton (points épars) (créneaux) « Son court Creux · court » @ 729,339
+bouton (points épars) (dents de scie) « Son court futur Brillant · épais » @ 1191,339
+bouton (points épars) (créneaux) « Arpège Creux · court » @ 729,442
+bouton (points épars) (zigzag) « Cloche Doux · court » [sélectionné] @ 1191,442
+bouton (dé) « Au hasard » @ 729,536
+bouton ★ « Garder ce son » @ 1191,536
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 895,602
+titre « INSTRUMENTS RÉELS » @ 660,651
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 960,715
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 729,811
+icône ▶ @ 906,811
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 1191,811
+icône ▶ @ 1368,811
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 729,919
+icône ▶ @ 906,919
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 1191,919
+icône ▶ @ 1368,919
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » @ 729,1027
+icône ▶ @ 906,1027
+bouton (souffle) « Bois À télécharger : 7 Mo » @ 1191,1027
+icône ▶ @ 1368,1027
+bouton ♪ « Harpe À télécharger : 4 Mo » @ 729,1135
+icône ▶ @ 906,1135
+bouton (barres de son) « Basse 808 Elle glisse d'une note à l'autre, rien à télécharger » @ 1191,1143

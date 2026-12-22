@@ -1,0 +1,21 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+rhythm/tab_Sons
+synth/tab_Sons
+dialogue:« 鍵盤 »
+dialogue:sound_chooser
+dialogue:« 鍵盤で録音する »
+dialogue:synth_sounds_name_dialog
+help_labels
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:guide
+guide_panel/tab_Structure
+session/tab_Structure
+dialogue:track_menu_sheet
+dialogue:mode_switch
+plus_tiles_compact
+tab_simple_Clavier
+help_page
+synth/tab_simple_Clavier

@@ -1,0 +1,76 @@
+Écran 97 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 294,42
+bouton « プロ » @ 617,42
+bouton « A » ▾ @ 693,42
+icône ↶ @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « ドラム 16パッド » @ 79,186
+onglet « ボーカル マイク » @ 225,186
+onglet « リミックス 分離 » @ 384,186
+bouton « フューチャーベースのコード 夜のコード » ⋮ @ 593,186
+icône ♪ « 音 » @ 765,186
+bouton « エフェクト » @ 907,186
+bouton + «  トラック » [coupé] @ 1010,186
+image → @ 1024,187
+texte « パート：A » @ 69,249
+bouton « 鍵盤 » [sélectionné] @ 64,325
+bouton « ノート » @ 175,325
+icône (poubelle et traits) «  空にする » @ 940,325
+texte « テイク：2 ノート » @ 115,406
+bouton « 残す » @ 176,470
+bouton « リズムを整える » @ 518,470
+bouton « やり直す » @ 859,470
+titre « 鍵盤 » @ 106,596
+bouton « ? » @ 149,596
+icône − @ 762,596
+icône + @ 957,596
+texte « オクターブ 4 » @ 859,596
+bouton « コード » @ 98,680
+bouton « コードパッド » @ 252,680
+bouton « 2オクターブ » [sélectionné] @ 125,764
+bouton « 1オクターブ » @ 298,764
+bouton « スケール » @ 455,764
+bouton « C » [coupé] @ 76,865
+bouton [coupé] @ 109,865
+bouton [coupé] @ 144,865
+bouton [coupé] @ 177,865
+bouton [coupé] @ 212,865
+bouton [coupé] @ 280,865
+bouton [coupé] @ 313,865
+bouton [coupé] @ 348,865
+bouton [coupé] @ 381,865
+bouton [coupé] @ 416,865
+bouton [coupé] @ 449,865
+bouton [coupé] @ 484,865
+bouton « C » [coupé] @ 552,865
+bouton [coupé] @ 585,865
+bouton [coupé] @ 620,865
+bouton [coupé] @ 653,865
+bouton [coupé] @ 688,865
+bouton [coupé] @ 756,865
+bouton [coupé] @ 788,865
+bouton [coupé] @ 824,865
+bouton [coupé] @ 856,865
+bouton [coupé] @ 892,865
+bouton [coupé] @ 924,865
+bouton [coupé] @ 959,865
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 18 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ▶ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » [sélectionné] @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

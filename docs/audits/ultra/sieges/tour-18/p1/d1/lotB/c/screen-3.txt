@@ -1,0 +1,26 @@
+Écran 3 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1: pilih gaya » @ 120,69
+bouton « Ganti » @ 408,120
+texte « Lagu ini akan dalam mode Simpel. » @ 181,120
+texte « Pilih gaya: aku siapkan drumnya, lalu bagian-bagian lagunya. Nanti kamu bisa ubah semuanya. Sentuh kartu untuk baca deskripsinya, ▶ untuk dengar. » @ 308,210
+texte « • BPM: kecepatan lagu, dalam ketukan per menit. » @ 242,286
+bouton (lune) « Santai (Chill, Lo-fi) 6 gaya » ⌄ [état « tertutup »] @ 308,360
+bouton (éclair) « Techno 10 gaya » ⌄ [état « tertutup »] @ 308,456
+bouton (disque) « House 9 gaya » ⌄ [état « tertutup »] @ 308,552
+bouton (enceinte) « Bass music 7 gaya » ⌄ [état « tertutup »] @ 308,648
+bouton (micro) « Hip-hop 7 gaya » ⌄ [état « tertutup »] @ 308,744
+bouton ♪ « Lainnya 4 gaya » ⌄ [état « tertutup »] @ 308,840
+titre « PACK TERUNDUH » @ 175,945
+bouton « ? » @ 286,945
+texte « Hapus » @ 522,1015
+texte « Acid techno · 2 suara » @ 256,1015
+texte « Hapus » @ 522,1099
+texte « Afro house · 3 suara » @ 256,1099
+texte « Afrobeats · 2 suara » @ 256,1183
+texte « Hapus » @ 522,1183
+texte « Hapus » @ 522,1267
+texte « Akai MPC60 · 1 suara » @ 256,1267
+texte « Hapus » [coupé] @ 522,1346
+texte « Amapiano · 2 suara » @ 256,1351

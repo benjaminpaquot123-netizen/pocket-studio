@@ -1,0 +1,57 @@
+Écran 53 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 294,42
+bouton « プロ » @ 617,42
+bouton « A » ▾ @ 693,42
+icône ↶ @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « ドラム 16パッド » @ 79,186
+onglet « ボーカル マイク » @ 225,186
+onglet « リミックス 分離 » @ 384,186
+bouton « フューチャーベースのコード » ⋮ @ 593,186
+icône ♪ « 音 » @ 765,186
+bouton « エフェクト » @ 907,186
+bouton + «  トラック » [coupé] @ 1010,186
+image → @ 1024,187
+texte « パート：A » @ 69,249
+bouton « i Am » [coupé] @ 157,306
+bouton « ii° Bdim » [coupé] @ 397,306
+bouton « III C » [coupé] @ 637,306
+bouton « iv Dm » [coupé] @ 877,306
+bouton « v Em » @ 157,412
+bouton « VI F » @ 397,412
+bouton « VII G » @ 637,412
+bouton « i Am » @ 877,412
+curseur [état « 0.0半音 », à 50 %, poignée @ 561,523] @ 561,523
+texte « ベンド » @ 81,523
+curseur [état « 0% », à 0 %, poignée @ 135,595] @ 561,595
+texte « Mod. » @ 81,595
+bouton « サステイン » @ 119,667
+bouton « アルペジオ » @ 283,667
+texte « トラックの音（全ノート共通） » @ 158,762
+titre « 楽器 » @ 106,836
+bouton « ? » @ 149,836
+onglet (curseurs) « シンセ » [sélectionné] @ 109,894
+onglet (rond relié à des points) « Plaits » @ 249,894
+onglet (barres de son) « サンプル » @ 399,894
+onglet (touches de piano) « リアル楽器 » @ 573,894
+onglet (notes sur une pile) « 楽器 » @ 726,894
+bouton (boussole) « ガイド  · ビートを置こう 9 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ▶ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » [sélectionné] @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

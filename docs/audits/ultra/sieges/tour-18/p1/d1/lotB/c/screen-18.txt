@@ -1,0 +1,71 @@
+Écran 18 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « R loop birama 5/8 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+icône (flèches en boucle) « Bagian: R » ▾ @ 97,180
+texte « Bagian ini di-loop selama kamu edit. ⟳ Loop, di atas, untuk kembali ke lagu. » @ 308,237
+bouton ● «  Rekam pad-ku » [coupé] @ 216,291
+icône (chronomètre) «  1 » [coupé] @ 470,291
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » @ 308,360
+titre « STEP: CLAP 1 · R » @ 173,467
+bouton « ? » @ 283,467
+bouton « Semua pad » @ 492,468
+texte « Birama » @ 76,553
+bouton « ? » @ 132,552
+texte « ◀ » [désactivé] @ 199,552
+bouton « 1 » [sélectionné] @ 280,552
+bouton « 2 » @ 361,552
+bouton « 3 » @ 442,552
+bouton « 4 » @ 523,552
+texte « ▶ » @ 78,633
+bouton « Ikuti » @ 170,633
+bouton « 1 » [état « kosong »] @ 73,720
+bouton [état « kosong »] @ 141,720
+bouton [état « pukulan, kekuatan 100 % »] @ 208,719
+bouton [état « kosong »] @ 275,719
+bouton « 2 » [état « pukulan, kekuatan 62 % »] @ 342,719
+bouton [état « kosong »] @ 409,719
+bouton [état « kosong »] @ 476,719
+bouton [état « kosong »] @ 543,719
+bouton « 3 » [état « kosong »] @ 73,804
+bouton [état « kosong »] @ 141,804
+bouton [état « kosong »] @ 208,803
+bouton [état « kosong »] @ 275,803
+bouton « 4 » [état « pukulan, kekuatan 61 % »] @ 342,803
+bouton [état « kosong »] @ 409,803
+bouton [allumé, état « pukulan, kekuatan 100 % »] @ 476,803
+bouton [état « kosong »] @ 543,803
+texte « semua » @ 114,891
+texte « 1/2 » @ 200,891
+texte « 1/4 » @ 275,891
+texte « ⇠ » @ 417,891
+texte « ⇢ » @ 492,891
+texte « Isi » @ 53,891
+texte « Geser » @ 350,891
+texte « Hapus » @ 88,963
+texte « Kosongkan · Birama 1 » @ 259,963
+texte « Sentuh kotak untuk menambah pukulan, geser jari untuk mengecat beberapa. Tekan lama pukulan: kekuatan dan roll (×2 sampai ×8). » @ 308,1051
+bouton « 1 birama » [coupé] @ 197,1117
+bouton « 2 » [coupé] @ 309,1117
+bouton « 3 » [coupé] @ 390,1117
+bouton « 4 » [coupé, sélectionné] @ 471,1117
+icône ↶ « Urungkan » @ 55,1155
+image ↷ @ 146,1145
+bouton ▶ « lagu » @ 237,1155
+texte « 120 Tempo » @ 334,1155
+icône ⋮ « Lainnya » @ 431,1155
+icône (boussole) « Panduan 29 % » [état « diciutkan »] @ 541,1155
+onglet (lignes et note) « Laguku » @ 56,1251
+onglet (quatre carrés) « Ritme » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

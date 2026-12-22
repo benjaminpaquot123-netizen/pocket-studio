@@ -1,0 +1,78 @@
+Écran 19 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 705,42
+bouton « Simple » @ 1455,42
+icône ↶ @ 1545,42
+icône ● @ 1617,42
+bouton ▶ « cette partie » @ 1696,42
+bouton ■ « le morceau » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 136  Tempo » @ 98,123
+icône « Refrain mesure 67/176 » ▾ @ 324,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,216
+onglet (quatre carrés) « Rythme » @ 60,312
+onglet (touches de piano) « Clavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Partager » @ 60,600
+bouton « Accords du morceau E · Intro 2, F · Intro 3, G · Intro 4, A · Intro, M · Fin Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m B · Couplet, C · Refrain, J · Drop 2, K · Drop 3, D · Break, L · Drop 4 Sol m  Sol m  Sol m  La♭  Sol m  Sol m  Sol m  La♭ H · Montée, I · Montée 2 Sol m  Sol m  Sol m  La♭ Touche pour changer les accords de tout le morceau. » [coupé] @ 447,309
+icône ▶ @ 249,522
+texte « A · Intro 32 mes.  ·  Voir les bouts (5) » @ 411,522
+icône ⌄ @ 574,522
+icône ⋮ @ 646,522
+texte « B · Couplet 24 mes.  ·  Voir les bouts (5) » @ 411,640
+icône ▶ @ 249,640
+icône ⌄ @ 574,640
+icône ⋮ @ 646,640
+icône ▶ @ 249,758
+texte « H · Montée 8 mes.  ·  Voir les bouts (2) » @ 411,758
+icône ⌄ @ 574,758
+icône ⋮ @ 646,758
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3)  ·  joue » @ 411,893
+icône ▶ @ 249,893
+icône ⌄ @ 574,893
+icône ⋮ @ 646,893
+icône ▶ @ 249,1028
+texte « J · Drop 2 8 mes.  ·  Voir les bouts (2) » @ 411,1028
+icône ⌄ @ 574,1028
+icône ⋮ @ 646,1028
+texte « K · Drop 3 8 mes.  ·  Voir les bouts (3) » [coupé] @ 411,1116
+icône ▶ [coupé] @ 249,1122
+icône ⌄ [coupé] @ 574,1128
+icône ⋮ [coupé] @ 646,1128
+titre « MES PISTES » @ 849,222
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 983,306
+bouton « Batterie Changer le son » › @ 908,419
+bouton ▶ @ 1107,420
+icône (curseurs) @ 1182,420
+bouton « Nappe Changer le son » › @ 908,540
+bouton ▶ @ 1107,541
+icône (curseurs) @ 1182,541
+bouton « Lead Changer le son » › @ 908,661
+bouton ▶ @ 1107,662
+icône (curseurs) @ 1182,662
+bouton « Souffle montant Changer le son » › @ 908,782
+bouton ▶ @ 1107,783
+icône (curseurs) @ 1182,783
+bouton « Sub drop Changer le son » › @ 908,903
+bouton ▶ @ 1107,904
+icône (curseurs) @ 1182,904
+bouton (boussole) « Guide  · Change un son 19 % » ⌄ [état « ouvert »] @ 1590,198
+texte « POUR COMMENCER » @ 1590,280
+texte « Change un son » @ 1435,332
+texte « Fais-le tien : un autre son pour la mélodie ou pour la batterie. » @ 1590,409
+texte « → » @ 1321,489
+texte « À toi : touche « Le son de la mélodie ». » @ 1609,511
+bouton « ↗ Le son de la mélodie » @ 1590,605
+texte « MONTRER LE BOUTON » @ 1441,678
+texte « ↗ Une autre batterie » @ 1590,742
+texte « Le mot : Mélodie La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste. » @ 1626,855
+icône ▶ @ 1338,856
+bouton « Plus tard » @ 1380,975
+bouton « Sauter » @ 1531,975
+bouton « En savoir plus » @ 1716,975
+bouton « Ne plus proposer » @ 1437,1047
+texte « ↓ La suite » @ 1590,1110
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

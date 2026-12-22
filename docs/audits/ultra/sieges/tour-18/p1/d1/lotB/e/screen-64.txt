@@ -1,0 +1,18 @@
+Écran 64 (1920x1200)
+texte « Partie à modifier » @ 1463,37
+texte « A · Intro » @ 1516,98
+texte « B · Couplet » @ 1516,170
+texte « C · Refrain » @ 1516,242
+texte « D · Break » @ 1516,314
+texte « E · Intro 2 » @ 1516,386
+texte « F · Intro 3 » @ 1516,458
+texte « G · Intro 4 » @ 1516,530
+texte « H · Montée » @ 1516,602
+texte « I · Montée 2 » @ 1516,674
+texte « J · Drop 2 » @ 1516,746
+texte « K · Drop 3 » @ 1516,818
+texte « L · Drop 4 » @ 1516,890
+texte « M · Fin » @ 1516,962
+texte « N · Crash » @ 1516,1034
+texte « O · Crash » @ 1516,1106
+texte « P · Fill » [coupé] @ 1516,1165

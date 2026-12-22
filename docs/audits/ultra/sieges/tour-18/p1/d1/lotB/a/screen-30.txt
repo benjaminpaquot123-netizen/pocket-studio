@@ -1,0 +1,200 @@
+Écran 30 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 146,42
+bouton « 专业 » @ 320,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 鼓 16 个打击垫 » [sélectionné] @ 91,183
+onglet « 人声 麦克风 » @ 236,183
+onglet « Remix 分离 » @ 359,183
+bouton « 合成器 » @ 481,183
+bouton + «  音轨 » [coupé] @ 556,183
+image → @ 577,184
+texte « 段落：A » @ 58,243
+bouton « 中音嗵鼓 » [coupé] @ 84,272
+bouton « 高音嗵鼓 » [coupé] @ 224,272
+bouton « 鼓边 » [coupé] @ 364,272
+bouton « 牛铃 » [coupé] @ 504,272
+bouton « 镲片 » @ 84,327
+bouton « 沙锤 » @ 224,327
+bouton « 康加鼓 » @ 364,327
+bouton « Zap » @ 504,327
+bouton « 鼓组：经典 » ▾ @ 109,411
+texte « 打击垫只发声，格子保存打击。长按：更换音色。 » @ 391,411
+bouton ● «  录下我的打击垫 » @ 128,495
+icône (chronomètre) «  1 » @ 293,495
+bouton (horloge et flèche) «  保留我刚弹的 » [désactivé] @ 459,495
+titre « 步进：所有打击垫 » @ 165,602
+bouton « ? » @ 267,602
+bouton « 所有打击垫 » [sélectionné] @ 468,603
+texte « 底鼓 » @ 96,668
+bouton [sélectionné, état « 打击，力度 100% »] @ 163,667
+bouton [état « 空 »] @ 187,667
+bouton [état « 空 »] @ 211,667
+bouton [état « 空 »] @ 235,667
+bouton [état « 空 »] @ 260,667
+bouton [état « 空 »] @ 285,667
+bouton [état « 空 »] @ 310,667
+bouton [état « 空 »] @ 335,667
+bouton [sélectionné, état « 打击，力度 100% »] @ 360,667
+bouton [état « 空 »] @ 385,667
+bouton [état « 空 »] @ 410,667
+bouton [état « 空 »] @ 435,667
+bouton [état « 空 »] @ 460,667
+bouton [état « 空 »] @ 485,667
+bouton [état « 空 »] @ 510,667
+bouton [état « 空 »] @ 535,667
+texte « 底鼓 2 » @ 96,704
+bouton [état « 空 »] @ 163,703
+bouton [état « 空 »] @ 187,703
+bouton [état « 空 »] @ 211,703
+bouton [état « 空 »] @ 235,703
+bouton [état « 空 »] @ 260,703
+bouton [état « 空 »] @ 285,703
+bouton [état « 空 »] @ 310,703
+bouton [état « 空 »] @ 335,703
+bouton [état « 空 »] @ 360,703
+bouton [état « 空 »] @ 385,703
+bouton [état « 空 »] @ 410,703
+bouton [état « 空 »] @ 435,703
+bouton [état « 空 »] @ 460,703
+bouton [état « 空 »] @ 485,703
+bouton [état « 空 »] @ 510,703
+bouton [état « 空 »] @ 535,703
+texte « 军鼓 » @ 96,740
+bouton [état « 空 »] @ 163,739
+bouton [état « 空 »] @ 187,739
+bouton [état « 空 »] @ 211,739
+bouton [état « 空 »] @ 235,739
+bouton [état « 空 »] @ 260,739
+bouton [état « 空 »] @ 285,739
+bouton [état « 空 »] @ 310,739
+bouton [état « 空 »] @ 335,739
+bouton [état « 空 »] @ 360,739
+bouton [état « 空 »] @ 385,739
+bouton [état « 空 »] @ 410,739
+bouton [état « 空 »] @ 435,739
+bouton [état « 空 »] @ 460,739
+bouton [état « 空 »] @ 485,739
+bouton [état « 空 »] @ 510,739
+bouton [état « 空 »] @ 535,739
+texte « 军鼓 2 » @ 96,776
+bouton [état « 空 »] @ 163,775
+bouton [état « 空 »] @ 187,775
+bouton [état « 空 »] @ 211,775
+bouton [état « 空 »] @ 235,775
+bouton [état « 空 »] @ 260,775
+bouton [état « 空 »] @ 285,775
+bouton [état « 空 »] @ 310,775
+bouton [état « 空 »] @ 335,775
+bouton [état « 空 »] @ 360,775
+bouton [état « 空 »] @ 385,775
+bouton [état « 空 »] @ 410,775
+bouton [état « 空 »] @ 435,775
+bouton [état « 空 »] @ 460,775
+bouton [état « 空 »] @ 485,775
+bouton [état « 空 »] @ 510,775
+bouton [état « 空 »] @ 535,775
+texte « 拍手 » @ 96,812
+bouton [état « 空 »] @ 163,811
+bouton [état « 空 »] @ 187,811
+bouton [état « 空 »] @ 211,811
+bouton [état « 空 »] @ 235,811
+bouton [état « 空 »] @ 260,811
+bouton [état « 空 »] @ 285,811
+bouton [état « 空 »] @ 310,811
+bouton [état « 空 »] @ 335,811
+bouton [état « 空 »] @ 360,811
+bouton [état « 空 »] @ 385,811
+bouton [état « 空 »] @ 410,811
+bouton [état « 空 »] @ 435,811
+bouton [état « 空 »] @ 460,811
+bouton [état « 空 »] @ 485,811
+bouton [état « 空 »] @ 510,811
+bouton [état « 空 »] @ 535,811
+texte « 踩镲 » @ 96,848
+bouton [état « 空 »] @ 163,847
+bouton [état « 空 »] @ 187,847
+bouton [état « 空 »] @ 211,847
+bouton [état « 空 »] @ 235,847
+bouton [état « 空 »] @ 260,847
+bouton [état « 空 »] @ 285,847
+bouton [état « 空 »] @ 310,847
+bouton [état « 空 »] @ 335,847
+bouton [état « 空 »] @ 360,847
+bouton [état « 空 »] @ 385,847
+bouton [état « 空 »] @ 410,847
+bouton [état « 空 »] @ 435,847
+bouton [état « 空 »] @ 460,847
+bouton [état « 空 »] @ 485,847
+bouton [état « 空 »] @ 510,847
+bouton [état « 空 »] @ 535,847
+texte « 开镲 » @ 96,884
+bouton [état « 空 »] @ 163,883
+bouton [état « 空 »] @ 187,883
+bouton [état « 空 »] @ 211,883
+bouton [état « 空 »] @ 235,883
+bouton [état « 空 »] @ 260,883
+bouton [état « 空 »] @ 285,883
+bouton [état « 空 »] @ 310,883
+bouton [état « 空 »] @ 335,883
+bouton [état « 空 »] @ 360,883
+bouton [état « 空 »] @ 385,883
+bouton [état « 空 »] @ 410,883
+bouton [état « 空 »] @ 435,883
+bouton [état « 空 »] @ 460,883
+bouton [état « 空 »] @ 485,883
+bouton [état « 空 »] @ 510,883
+bouton [état « 空 »] @ 535,883
+texte « 低音嗵鼓 » @ 96,920
+bouton [état « 空 »] @ 163,919
+bouton [état « 空 »] @ 187,919
+bouton [état « 空 »] @ 211,919
+bouton [état « 空 »] @ 235,919
+bouton [état « 空 »] @ 260,919
+bouton [état « 空 »] @ 285,919
+bouton [état « 空 »] @ 310,919
+bouton [état « 空 »] @ 335,919
+bouton [état « 空 »] @ 360,919
+bouton [état « 空 »] @ 385,919
+bouton [état « 空 »] @ 410,919
+bouton [état « 空 »] @ 435,919
+bouton [état « 空 »] @ 460,919
+bouton [état « 空 »] @ 485,919
+bouton [état « 空 »] @ 510,919
+bouton [état « 空 »] @ 535,919
+texte « 中音嗵鼓 » [coupé] @ 96,948
+bouton [coupé, état « 空 »] @ 163,946
+bouton [coupé, état « 空 »] @ 187,946
+bouton [coupé, état « 空 »] @ 211,946
+bouton [coupé, état « 空 »] @ 235,946
+bouton [coupé, état « 空 »] @ 260,946
+bouton [coupé, état « 空 »] @ 285,946
+bouton [coupé, état « 空 »] @ 310,946
+bouton [coupé, état « 空 »] @ 335,946
+bouton [coupé, état « 空 »] @ 360,946
+bouton [coupé, état « 空 »] @ 385,946
+bouton [coupé, état « 空 »] @ 410,946
+bouton [coupé, état « 空 »] @ 435,946
+bouton [coupé, état « 空 »] @ 460,946
+bouton [coupé, état « 空 »] @ 485,946
+bouton [coupé, état « 空 »] @ 510,946
+bouton [coupé, état « 空 »] @ 535,946
+bouton (boussole) « 向导  · 加一条贝斯 14 % » ⌃ [état « 已收起 »] @ 294,990
+icône (dossier ouvert) « 歌曲 » @ 48,1062
+icône ↶ « 撤销 » @ 147,1062
+icône ↷ « 重做 » [désactivé] @ 240,1062
+bouton ▶ « 歌曲 » @ 333,1062
+texte « 120 速度 » @ 432,1062
+icône (trois points reliés) « 分享 » @ 531,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » [sélectionné] @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

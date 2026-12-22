@@ -1,0 +1,80 @@
+Écran 84 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 591,42
+bouton « Pro » @ 1211,42
+bouton « F · Intro 3 » ▾ @ 1343,42
+icône ↶ @ 1473,42
+icône ↷ [désactivé] @ 1545,42
+icône ● @ 1617,42
+bouton ▶ « cette partie » @ 1696,42
+bouton ■ « le morceau » @ 1795,42
+icône (trois points reliés) @ 1875,42
+bouton « 136  BPM » @ 83,123
+icône « Intro 2 mes. 8/216 » ▾ @ 267,123
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1744,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Structure » @ 60,216
+onglet (touches de piano) « Sons » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Plus » @ 60,600
+onglet « Batterie 16 pads » @ 211,201
+onglet « Voix Micro » @ 362,201
+onglet « Remix Séparer » @ 510,201
+bouton « Nappe Essaim » @ 663,201
+bouton « Lead Pluck future » ⋮ @ 856,201
+icône ♪ « Son » @ 1039,202
+bouton « Souffle montant Synthé » @ 1235,201
+bouton « Sub drop pur » @ 1459,201
+bouton « Effets » @ 1629,202
+bouton + «  Piste » @ 1802,202
+texte « Partie : F · Intro 3 » @ 255,267
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 622,306
+bouton « Clavier » @ 204,378
+bouton « Notes » [sélectionné] @ 351,378
+icône (poubelle et traits) «  Vider » [désactivé] @ 1836,378
+texte « Régler le son de la piste ↓ » @ 328,465
+bouton ● «  Enregistrer ma mélodie » @ 534,558
+icône (chronomètre) «  1 » @ 991,558
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » [désactivé] @ 1449,558
+bouton « ? » @ 1885,558
+texte « − » @ 935,675
+texte « + » @ 1107,675
+bouton « ✏ Dessiner » [sélectionné] @ 259,675
+bouton « ⬚ Sélectionner » @ 496,675
+bouton « Tout voir » @ 715,675
+texte «   Zoom » @ 850,675
+texte « 100 % » @ 1021,675
+texte « − » @ 291,756
+texte « 8 mes. » @ 381,756
+texte « + » @ 471,756
+bouton « 1/16 » @ 657,756
+bouton « 1/8 » [sélectionné] @ 763,756
+bouton « 1/4 » @ 864,756
+bouton « 1/2 » @ 964,756
+bouton « 1/8 » @ 1150,756
+bouton « 1/16 » [sélectionné] @ 1256,756
+bouton « 1/16 t » @ 1377,756
+bouton « 1/32 » @ 1500,756
+texte « Boucle » @ 197,756
+texte «   Note » @ 560,756
+texte «   Grille » @ 1057,756
+texte « En rythme 50 % » @ 745,837
+texte « 100 % » @ 936,837
+texte « Effacer » [désactivé] @ 1116,837
+bouton « Accords » @ 237,837
+bouton « Basse en fantôme » @ 468,837
+bouton « ? » @ 1022,837
+texte « mes. » @ 198,898
+bouton « 1 » @ 600,906
+bouton « 2 » @ 1320,906
+bouton « 3 » [coupé] @ 1783,906
+texte « Mi » @ 198,960
+texte « Mi♭ » @ 198,1002
+texte « Ré » @ 198,1044
+texte « Ré♭ » @ 198,1086
+texte « Do4 » [coupé] @ 198,1123
+dessin « Grille des notes : 0 note » [coupé] @ 1062,1039
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

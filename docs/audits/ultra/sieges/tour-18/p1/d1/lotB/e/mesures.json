@@ -1,0 +1,48 @@
+{
+  "siege": "e",
+  "niveau": "1",
+  "options": {
+    "lang": "fr",
+    "device": "tablet11Land",
+    "font": "130",
+    "mode": "simple",
+    "theme": "night",
+    "gestes.max": "120",
+    "mission": "mon-morceau",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 108,
+    "images": 14,
+    "gestes_premier_son": 5,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 17,
+    "touchers_desactives": 3,
+    "retours": 3,
+    "retours_immediats": 2,
+    "ecrans": 113,
+    "ecrans_revisites": 31,
+    "defilements_sans_toucher": 8,
+    "appels_aide": 6,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 148,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.7,
+      "simule": 2.4,
+      "jvm": 335.9,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "mon-morceau",
+  "resultat": "reussie",
+  "pourquoi": "« Techno industrielle » : son, mélodie et structure changés"
+}

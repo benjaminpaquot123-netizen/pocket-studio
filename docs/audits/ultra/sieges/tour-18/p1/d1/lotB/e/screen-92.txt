@@ -1,0 +1,10 @@
+Écran 92 (1920x1200)
+texte « La barre du haut » @ 173,354
+texte « 📁 Le nom du morceau : touche-le pour ouvrir, créer ou partager tes morceaux. » @ 588,419
+texte « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » @ 449,483
+texte « ● Enregistrer : ce que tu joues (clavier, pads, clavier MIDI) s'écrit en rythme. » @ 566,547
+texte « ▶ Jouer et arrêter, sur tous les écrans. » @ 302,611
+texte « ▶ joue tout le morceau ; « ⟳ Boucler », juste dessous, boucle la partie affichée. Touche le tempo pour le changer, garde le doigt sur le nom pour le renommer. » @ 960,698
+texte « Passer » @ 95,834
+texte « Retour » @ 1651,834
+bouton « Suivant » @ 1802,834

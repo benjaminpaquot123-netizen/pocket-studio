@@ -1,0 +1,414 @@
+#0 SIEGE lang=fr device=phone font=100 mode=pro theme=- fresh=non gestes.max=140 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=20.4 simule_s=2.4 jvm_s=40.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 08e5bd9dc0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 829
+#1 DOIGT launch_remix « Remix »
+#2 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 60a6717e39 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 373
+#2 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=2 target="remix_pick « Choisir une chanson »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,373 more="main d'une main, la gauche, écran 588x1278"
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE a444a83a88 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 150 385
+#3 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=3 target="remix_pick « Choisir une chanson »" found=oui covered_by=- bounds=- why=hors-de-portee at=150,385 more="main d'une main, la gauche, écran 588x1278"
+#4 ROUTE dialogue:remix_home | MODE pro | EMPREINTE a444a83a88 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 1227
+#4 DOIGT remix_download_thumb « Télécharger le modèle (174 Mo) »
+#5 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE e3eb8609aa | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « Plus tard » 2.38:1 (needs 4.5:1, 14 sp)
+#5 > touche 454 819
+#5 DOIGT remix_model_ask_ok « Télécharger »
+#6 ROUTE dialogue:remix_home | MODE pro | EMPREINTE faf891ac90 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 385
+#6 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=6 target="remix_cancel « Annuler »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,385 more="main d'une main, la gauche, écran 588x1278"
+#7 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 4018f85fc0 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 70 385
+#7 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=7 target="remix_cancel « Annuler »" found=oui covered_by=- bounds=- why=hors-de-portee at=70,385 more="main d'une main, la gauche, écran 588x1278"
+#8 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 41d457e8dc | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > attends 5
+#9 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 906c78e055 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages. » 4.14:1 (needs 4.5:1, 13 sp)
+#9 LAYOUT CONTRAST « Conseillé » 2.35:1 (needs 4.5:1, 12 sp)
+#9 > touche 294 457
+#9 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=9 target="remix_dest_new « Dans un nouveau morceau »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,457 more="main d'une main, la gauche, écran 588x1278"
+#10 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 9956c2e1cc | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 100 505
+#10 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=10 target="remix_dest_new « Dans un nouveau morceau »" found=oui covered_by=- bounds=- why=hors-de-portee at=100,505 more="main d'une main, la gauche, écran 588x1278"
+#11 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 9956c2e1cc | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 493 972
+#11 DOIGT remix_dest_back « Annuler »
+#12 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7d2870b1fb | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 138 520
+#12 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=12 target="listen_3a02635f77d71cd9a979f25b « Écouter »" found=oui covered_by=- bounds=- why=hors-de-portee at=138,520 more="main d'une main, la gauche, écran 588x1278"
+#13 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 8edba3f606 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 486 610
+#13 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=13 target="stem_3a02635f77d71cd9a979f25b_vocals « Voix »" found=oui covered_by=- bounds=- why=hors-de-portee at=486,610 more="main d'une main, la gauche, écran 588x1278"
+#14 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 8edba3f606 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 90 635
+#14 DOIGT stem_3a02635f77d71cd9a979f25b_drums « Batterie »
+#15 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 37aac5076a | project=projet-1 no tuto
+#15 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie seule (0:01 / 0:40).
+#15 > touche 294 1140
+#15 DOIGT remix_pick_thumb «  Choisir une chanson »
+#16 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7b2f40fd66 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > retour
+#16 RETOUR
+#17 ROUTE launch | MODE pro | EMPREINTE 8b12d6fa20 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 100 555
+#17 DOIGT launch_new « Nouveau morceau »
+#18 ROUTE dialogue:new_project | MODE pro | EMPREINTE 5462b0c7cb | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 294 957
+#18 DOIGT start_empty « Je pars de zéro »
+#19 ROUTE dialogue:mode_step | MODE pro | EMPREINTE f1cf09e982 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 294 933
+#19 DOIGT mode_card_pro « Pro »
+#20 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 524fb32258 | project=p-e68a7b00 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 70 940
+#20 DOIGT step_0 « Kick, Pas 1 »
+#21 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6ed08aa517 | project=p-e68a7b00 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 345 183
+#21 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=21 target="sons_Remix « Remix »" found=oui covered_by=- bounds=- why=hors-de-portee at=345,183 more="main d'une main, la gauche, écran 588x1278"
+#22 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bde4bd19bd | project=p-e68a7b00 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 534 1158
+#22 DOIGT tab_Plus « Plus »
+#23 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 8942dc2aa9 | project=p-e68a7b00 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 54 1158
+#23 DOIGT tab_Structure « Structure »
+#24 ROUTE session/tab_Structure | MODE pro | EMPREINTE c6447eb551 | project=p-e68a7b00 no tuto
+#24 SON Son : rien ne joue.
+#24 > retour
+#24 RETOUR
+#25 ROUTE launch | MODE pro | EMPREINTE 879fe60f37 | project=p-e68a7b00 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 294 829
+#25 DOIGT launch_remix « Remix »
+#26 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7d2870b1fb | project=p-e68a7b00 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 294 1140
+#26 DOIGT remix_pick_thumb «  Choisir une chanson »
+#27 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7b2f40fd66 | project=p-e68a7b00 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 60 295
+#27 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=27 target="rien (texte « Que faire de « Ma chanson préférée » ? »)" found=non covered_by=- bounds=- why=hors-de-portee at=60,295 more="main d'une main, la gauche, écran 588x1278"
+#28 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 9956c2e1cc | project=p-e68a7b00 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « Conseillé » 3.10:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « Faire un morceau à partir de cette chanson » 1.71:1 (needs 3.0:1, 14 sp)
+#28 > touche 294 792
+#28 DOIGT remix_dest_build « Conseillé »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 82398b2f92 | project=p-e79e72a1 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#29 LAYOUT CUT « Chanson : Ma chanson préférée » ellipsized (« … »)
+#29 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Effets » 4.24:1 (needs 4.5:1, 14 sp)
+#29 > touche 335 1062
+#29 DOIGT thumb_play « Jouer le morceau »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 63aca45338 | project=p-e79e72a1 no tuto
+#30 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#30 > touche 294 903
+#30 DOIGT remix_cut_thumb «  Découper la chanson »
+#31 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE ec7aa64ee9 | project=p-e79e72a1 no tuto
+#31 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#31 > touche 118 1009
+#31 DOIGT cut_to_pads « Sur un pad »
+#32 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE fe77e040a2 | project=p-e79e72a1 no tuto
+#32 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#32 > touche 294 948
+#32 DOIGT cut_to_track « Dans le morceau »
+#33 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 0990d6a36b | project=p-e79e72a1 no tuto
+#33 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#33 > retour
+#33 RETOUR
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 8c9ec6b05c | project=p-e79e72a1 no tuto
+#34 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#34 > glisse 200 830 200 430
+#34 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=34 target="rien (texte « Chanson : Ma chanson préférée »)" found=non covered_by=- bounds=- why=hors-de-portee at=200,430 more="main d'une main, la gauche, écran 588x1278"
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE cb02c94697 | project=p-e79e72a1 no tuto
+#35 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#35 > glisse 150 830 150 650
+#35 DOIGT rien (texte « Glisse la chanson sur ton morceau, ou pl »)
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 5e47124463 | project=p-e79e72a1 no tuto
+#36 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#36 LAYOUT CONTRAST « Tonalité : ton morceau en La mineur, la chanson en La mineur » 2.50:1 (needs 4.5:1, 13 sp)
+#36 > glisse 150 830 150 650
+#36 DOIGT rien
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 7fcee853de | project=p-e79e72a1 no tuto
+#37 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#37 > glisse 150 850 150 650
+#37 DOIGT rien
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 3500fa1f0f | project=p-e79e72a1 no tuto
+#38 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#38 > glisse 150 850 150 650
+#38 DOIGT stem_volume_3 « Volume de Voix »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 49ae446b13 | project=p-e79e72a1 no tuto
+#39 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#39 > glisse 60 850 60 650
+#39 DOIGT rien
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 9b949dd265 | project=p-e79e72a1 no tuto
+#40 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#40 > glisse 60 850 60 650
+#40 DOIGT rien
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 4bc68247ca | project=p-e79e72a1 no tuto
+#41 SON Son : le morceau joue (partie « A ») ; avec la batterie seule de « Ma chanson préférée ».
+#41 > touche 240 846
+#41 DOIGT stem_mute_2 « Son de Reste »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE d2aadd6e2d | project=p-e79e72a1 no tuto
+#42 SON Son : le morceau joue (partie « A ») ; avec la batterie et les autres sons de « Ma chanson préférée ».
+#42 > touche 240 622
+#42 DOIGT stem_mute_1 « Son de Basse »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 6e5ae1067d | project=p-e79e72a1 no tuto
+#43 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#43 > retour
+#43 RETOUR
+#44 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 1af6fd01a3 | project=p-e79e72a1 no tuto
+#44 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#44 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#44 LAYOUT CUT « chanson · 4 pistes » ellipsized (« … »)
+#44 LAYOUT TARGET « Son de Batterie Couper le son de Batterie activé » 40 x 22 dp (touch 48 x 48)
+#44 LAYOUT TARGET « Écouter la piste Batterie seule désactivé » 40 x 22 dp (touch 48 x 48)
+#44 LAYOUT TARGET « Son de Synthé Couper le son de Synthé activé » 40 x 22 dp (touch 48 x 48)
+#44 LAYOUT TARGET « Écouter la piste Synthé seule désactivé » 40 x 22 dp (touch 48 x 48)
+#44 LAYOUT TARGET « Son de Voix 1 Couper le son de Voix 1 activé » 40 x 22 dp (touch 48 x 48)
+#44 LAYOUT TARGET « Écouter la piste Voix 1 seule désactivé » 40 x 22 dp (touch 48 x 48)
+#44 LAYOUT TARGET « Son de Ma chanson préférée Couper le son de Ma chanson préférée activé » 40 x 18 dp (touch 48 x 48)
+#44 LAYOUT TARGET « Écouter la piste Ma chanson préférée seule désactivé » 40 x 18 dp (touch 48 x 48)
+#44 > retour
+#44 RETOUR
+#45 ROUTE launch | MODE pro | EMPREINTE b73425b889 | project=p-e79e72a1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 294 829
+#45 DOIGT launch_remix « Remix »
+#46 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7d2870b1fb | project=p-e79e72a1 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 220 640
+#46 DOIGT stem_3a02635f77d71cd9a979f25b_bass « Basse »
+#47 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 35bc459e04 | project=p-e79e72a1 no tuto
+#47 SON Son : le Remix fait écouter « Ma chanson préférée » : la basse seule (0:01 / 0:40).
+#47 > touche 294 1227
+#47 DOIGT build_3a02635f77d71cd9a979f25b « Faire un morceau avec cette chanson »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 8a76461185 | project=p-5d5348f7 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.46:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST « Effets » 4.30:1 (needs 4.5:1, 14 sp)
+#48 > touche 335 1062
+#48 DOIGT thumb_play « Jouer le morceau »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 1be7502ea7 | project=p-5d5348f7 no tuto
+#49 SON Son : le morceau joue (partie « A ») ; avec la basse seule de « Ma chanson préférée ».
+#49 > touche 294 816
+#49 DOIGT rien (texte « Glisse la chanson sur ton morceau, ou pl »)
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 832f3350b2 | project=p-5d5348f7 no tuto
+#50 SON Son : le morceau joue (partie « A ») ; avec la basse seule de « Ma chanson préférée ».
+#50 > touche 335 1062
+#50 DOIGT thumb_play « Arrêter »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE 7096d6ba4e | project=p-5d5348f7 no tuto
+#51 SON Son : rien ne joue.
+#51 > retour
+#51 RETOUR
+#52 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 84bb6e039a | project=p-5d5348f7 no tuto
+#52 SON Son : rien ne joue.
+#52 > retour
+#52 RETOUR
+#53 ROUTE launch | MODE pro | EMPREINTE b729b10d9f | project=p-5d5348f7 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 294 829
+#53 DOIGT launch_remix « Remix »
+#54 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7d2870b1fb | project=p-5d5348f7 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 294 1140
+#54 DOIGT remix_pick_thumb «  Choisir une chanson »
+#55 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 7b2f40fd66 | project=p-5d5348f7 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 45 311
+#55 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=55 target="remix_cancel « Annuler »" found=oui covered_by=- bounds=- why=hors-de-portee at=45,311 more="main d'une main, la gauche, écran 588x1278"
+#56 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 8f9a0b45bc | project=p-5d5348f7 no tuto
+#56 SON Son : rien ne joue.
+#56 > attends 1
+#57 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 301a348b32 | project=p-5d5348f7 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « Dans un morceau existant » 2.82:1 (needs 3.0:1, 14 sp)
+#57 LAYOUT CONTRAST « Faire un morceau à partir de cette chanson » 2.77:1 (needs 3.0:1, 14 sp)
+#57 LAYOUT CONTRAST « Un nouveau morceau à son tempo et dans sa tonalité (120 BPM, La mineur), avec ses pistes prêtes. » 2.87:1 (needs 4.5:1, 13 sp)
+#57 LAYOUT CONTRAST « Annuler » 3.61:1 (needs 4.5:1, 14 sp)
+#57 > attends 2
+#58 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 301a348b32 | project=p-5d5348f7 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 150 645
+#58 DOIGT remix_dest_existing « Dans un morceau existant »
+#59 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 6e28b6a59e | project=p-5d5348f7 no tuto
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « 120 BPM · a déjà une chanson : elle sera remplacée » 2.82:1 (needs 4.5:1, 13 sp)
+#59 LAYOUT CONTRAST « Mon projet 1 » 1.67:1 (needs 3.0:1, 14 sp)
+#59 LAYOUT CONTRAST « 120 BPM » 2.89:1 (needs 4.5:1, 13 sp)
+#59 > touche 294 702
+#59 DOIGT remix_dest_project_p-e68a7b00 « Mon projet 1 »
+#60 ROUTE dialogue:song_import | MODE pro | EMPREINTE bb3e5228c8 | project=p-e68a7b00 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « Ma chanson préférée est en La mineur. » 4.14:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « Mes synthés et basses jouent en La mineur » 1.25:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « Juste la voix sur mon beat » 1.60:1 (needs 4.5:1, 14 sp)
+#60 > touche 335 1062
+#60 DOIGT import_go « Mettre dans mon projet »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 70768f4b83 | project=p-e68a7b00 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 294 903
+#61 COUVERT « Ta boucle devient un morceau aussi long que la chanson (0:40). ↶ Annuler la remet comme avant. » couvre «  Découper la chanson »
+#61 REFUS doigt couvert : « Ta boucle devient un morceau aussi long que la chanson (0:40). ↶ Annuler la remet comme avant. » couvre «  Découper la chanson »
+BENCH-FLAG where=gesture:touche n=61 target="remix_cut_thumb « Découper la chanson »" found=oui covered_by="Ta boucle devient un morceau aussi long que la chanson (0:40). ↶ Annuler la remet comme avant." bounds=18,864,570,942 why=doigt-couvert at=294,903
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 89e9461294 | project=p-e68a7b00 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 495 900
+#62 DOIGT notice_close « Compris »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE eb43a3b467 | project=p-e68a7b00 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 335 1062
+#63 DOIGT thumb_play « Jouer le morceau »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 8450100e7e | project=p-e68a7b00 no tuto
+#64 SON Son : le morceau joue (partie « B ») ; avec la basse seule de « Ma chanson préférée ».
+#64 > glisse 60 840 60 640
+#64 DOIGT remix_place_0 « Début »
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 4f56bca0ce | project=p-e68a7b00 no tuto
+#65 SON Son : le morceau joue (partie « B ») ; avec la basse seule de « Ma chanson préférée ».
+#65 > glisse 60 840 60 640
+#65 DOIGT rien (texte « Partir de la mesure 1 de la chanson »)
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE d70880eee2 | project=p-e68a7b00 no tuto
+#66 SON Son : le morceau joue (partie « B ») ; avec la basse seule de « Ma chanson préférée ».
+#66 > glisse 60 840 60 640
+#66 DOIGT rien
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 386414742a | project=p-e68a7b00 no tuto
+#67 SON Son : le morceau joue (partie « B ») ; avec la basse seule de « Ma chanson préférée ».
+#67 > touche 240 844
+#67 DOIGT stem_mute_0 « Son de Batterie »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 449a7e510f | project=p-e68a7b00 no tuto
+#68 SON Son : le morceau joue (partie « B ») ; avec la batterie et la basse de « Ma chanson préférée ».
+#68 > touche 240 618
+#68 DOIGT stem_mute_3 « Son de Voix »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 4359ccbec4 | project=p-e68a7b00 no tuto
+#69 SON Son : le morceau joue (partie « B ») ; avec la batterie, la basse et la voix de « Ma chanson préférée » — la voix chante en ce moment.
+#69 > touche 294 903
+#69 DOIGT remix_cut_thumb «  Découper la chanson »
+#70 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE e6dc085ca2 | project=p-e68a7b00 no tuto
+#70 SON Son : le morceau joue (partie « B ») ; avec la batterie, la basse et la voix de « Ma chanson préférée » — la voix chante en ce moment.
+#70 > touche 118 1009
+#70 DOIGT cut_to_pads « Sur un pad »
+#71 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 7797656ee6 | project=p-e68a7b00 no tuto
+#71 SON Son : le morceau joue (partie « B ») ; avec la batterie, la basse et la voix de « Ma chanson préférée » — la voix ne chante pas à cet instant.
+#71 > retour
+#71 RETOUR
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 8c9db2373e | project=p-e68a7b00 no tuto
+#72 SON Son : le morceau joue (partie « B ») ; avec la batterie, la basse et la voix de « Ma chanson préférée » — la voix chante en ce moment.
+#72 > retour
+#72 RETOUR
+#73 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 87dd80f291 | project=p-e68a7b00 no tuto
+#73 SON Son : le morceau joue (partie « B ») ; avec la batterie, la basse et la voix de « Ma chanson préférée » — la voix chante en ce moment.
+#73 > retour
+#73 RETOUR
+#74 ROUTE launch | MODE pro | EMPREINTE 113707eacc | project=p-e68a7b00 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 100 555
+#74 DOIGT launch_new « Nouveau morceau »
+#75 ROUTE dialogue:new_project | MODE pro | EMPREINTE 5462b0c7cb | project=p-e68a7b00 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 294 1185
+#75 DOIGT start_others « Autres façons de commencer »
+#76 ROUTE dialogue:new_project | MODE pro | EMPREINTE 280d22b571 | project=p-e68a7b00 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 476 1212
+#76 DOIGT scroll_hint « ↓ 1 autre »
+#77 ROUTE dialogue:new_project | MODE pro | EMPREINTE a4afbe7580 | project=p-e68a7b00 no tuto
+#77 SON Son : rien ne joue.
+#77 > glisse 100 1200 100 700
+#77 DOIGT rien (texte « Une touche, un morceau complet de 2 à 6  »)
+#78 ROUTE dialogue:new_project | MODE pro | EMPREINTE 0da22d7d8c | project=p-e68a7b00 no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 100 1200 100 700
+#78 DOIGT quick_family_Autres « Autres »
+#79 ROUTE dialogue:new_project | MODE pro | EMPREINTE a82a527299 | project=p-e68a7b00 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CONTRAST « Tous les styles · Rythme de départ · Démos · Remix · Importer un morceau » 1.98:1 (needs 4.5:1, 13 sp)
+#79 > glisse 60 1200 60 650
+#79 DOIGT rien
+#80 ROUTE dialogue:new_project | MODE pro | EMPREINTE 3c56c36192 | project=p-e68a7b00 no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 60 1200 60 650
+#80 DOIGT starter_import « Importer un morceau (.zip) »
+#81 ROUTE dialogue:new_project | MODE pro | EMPREINTE 3c56c36192 | project=p-e68a7b00 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 294 1048
+#81 DOIGT starter_remix « Extraire la voix d'une chanson »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE eb43a3b467 | project=p-e68a7b00 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 49 1062
+#82 DOIGT thumb_projects « Mes projets »
+#83 ROUTE dialogue:projects | MODE pro | EMPREINTE e08b15addd | project=p-e68a7b00 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 294 969
+#83 DOIGT project_projet-1 « Mon premier rythme »
+#84 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE dd08498bd3 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 > retour
+#84 RETOUR
+#85 ROUTE launch | MODE pro | EMPREINTE 32e1e93183 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 100 555
+#85 DOIGT launch_new « Nouveau morceau »
+#86 ROUTE dialogue:new_project | MODE pro | EMPREINTE 642354b6d0 | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 294 1185
+#86 DOIGT start_others « Autres façons de commencer »
+#87 ROUTE dialogue:new_project | MODE pro | EMPREINTE 634a9344e2 | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 60 1190 60 640
+#87 DOIGT rien
+#88 ROUTE dialogue:new_project | MODE pro | EMPREINTE 634a9344e2 | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 60 1190 60 640
+#88 DOIGT rien
+#89 ROUTE dialogue:new_project | MODE pro | EMPREINTE 634a9344e2 | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 RIEN NE CHANGE (3 écrans identiques)
+#89 > glisse 60 1190 60 640
+#89 DOIGT rien
+#90 ROUTE dialogue:new_project | MODE pro | EMPREINTE 634a9344e2 | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 60 1190 60 640
+#90 DOIGT rien
+#91 ROUTE dialogue:new_project | MODE pro | EMPREINTE 634a9344e2 | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 RIEN NE CHANGE (5 écrans identiques)
+#91 BENCH-FLAG where=seat.rien-ne-change want="un écran qui change" saw="5 écrans identiques" waited=293967 screen=dialogue:new_project
+#91 BENCH-VERDICT fail where=seat.rien-ne-change why="rien ne change (5 écrans identiques)"
+#91 FIN : rien ne change (5 écrans identiques)

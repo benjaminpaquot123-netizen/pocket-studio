@@ -1,0 +1,42 @@
+Écran 83 (588x1278)
+icône ✓ « 我的项目 1 已保存 » @ 299,50
+texte « 简单 » @ 434,51
+bouton ▶ « 歌曲 » @ 529,51
+bouton ▶ « 这个段落 » @ 435,156
+bouton (dossier ouvert) @ 106,156
+icône ↶ @ 247,156
+icône ● @ 341,156
+icône ⋮ @ 529,156
+bouton « 120  速度 » @ 90,249
+bouton « ? » @ 529,249
+bouton « 合成器 » @ 87,343
+bouton « 我的旋律 旋律 » ⋮ @ 279,343
+icône ♪ « 音色 » @ 467,343
+bouton + «  音轨 » [coupé] @ 553,343
+image → @ 574,343
+icône « 段落：A » ▾ @ 94,445
+bouton « 保留 » @ 114,544
+bouton « 对齐节奏 » @ 294,544
+bouton « 重来 » @ 474,544
+icône − @ 315,709
+icône + @ 487,709
+texte « 八度 4 » @ 401,709
+titre « 键盘 » @ 137,709
+bouton « ? » @ 192,709
+bouton « C 1 » @ 80,908
+bouton « D 2 » @ 141,908
+bouton « E 3 » @ 202,908
+bouton « F 4 » @ 263,908
+bouton « G 5 » @ 324,908
+bouton « A 6 » @ 385,908
+bouton « B 7 » @ 446,908
+bouton « C 8 » @ 507,908
+onglet (lignes et note) « 我的歌曲 » @ 52,1122
+onglet (quatre carrés) « 节奏 » @ 172,1122
+onglet (touches de piano) « 键盘 » [sélectionné] @ 293,1122
+onglet (curseurs) « 混音 » @ 414,1122
+onglet (trois points reliés) « 分享 » @ 535,1122
+texte « ●  REC » @ 290,1239
+texte « ✎  记一笔 » @ 415,1239
+texte « ⋯ » @ 525,1239
+texte « 反馈模式 » @ 122,1239

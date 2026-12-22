@@ -1,0 +1,49 @@
+Écran 8 (1920x1200)
+icône (dossier ouvert) « Techno industrielle » @ 705,42
+bouton « Simple » @ 1455,42
+icône ↶ [désactivé] @ 1545,42
+icône ● @ 1617,42
+bouton ▶ « cette partie » @ 1696,42
+bouton ■ « le morceau » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 136  Tempo » @ 98,123
+icône « Montée mesure 57/176 » ▾ @ 324,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,216
+onglet (quatre carrés) « Rythme » @ 60,312
+onglet (touches de piano) « Clavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Partager » @ 60,600
+titre « LE MORCEAU » @ 345,226
+bouton « ? » @ 454,226
+texte « Touche une partie pour régler sa longueur ; ▶ la joue juste après celle en cours. » @ 447,315
+texte « Plan : Intro → Groove → Montée → Drop → Break → Montée → Drop → Intro → Fin » @ 447,442
+texte « 176 mesures · 5:11 » @ 447,533
+bouton « Accords du morceau E · Intro 2, F · Intro 3, G · Intro 4, A · Intro, M · Fin Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m B · Groove, C · Drop, J · Drop 2, K · Drop 3, D · Break, L · Drop 4 Sol m  Sol m  Sol m  La♭  Sol m  Sol m  Sol m  La♭ H · Montée, I · Montée 2 Sol m  Sol m  Sol m  La♭ Touche pour changer les accords de tout le morceau. » @ 447,842
+icône ▶ [coupé] @ 249,1126
+texte « A · Intro 32 mes.  ·  Voir les bouts (5) » [coupé] @ 411,1121
+icône ⌄ [coupé] @ 574,1132
+icône ⋮ [coupé] @ 646,1132
+titre « MES PISTES » @ 849,222
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 983,306
+bouton « Batterie Changer le son » › @ 908,419
+bouton ▶ @ 1107,420
+icône (curseurs) @ 1182,420
+bouton « Nappe Changer le son » › @ 908,540
+bouton ▶ @ 1107,541
+icône (curseurs) @ 1182,541
+bouton « Lead Changer le son » › @ 908,661
+bouton ▶ @ 1107,662
+icône (curseurs) @ 1182,662
+bouton « Souffle montant Changer le son » › @ 908,782
+bouton ▶ @ 1107,783
+icône (curseurs) @ 1182,783
+bouton « Sub drop Changer le son » › @ 908,903
+bouton ▶ @ 1107,904
+icône (curseurs) @ 1182,904
+bouton (boussole) « Guide » ⌄ [état « ouvert »] @ 1590,198
+texte « Le Guide lit ton morceau… » @ 1462,263
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

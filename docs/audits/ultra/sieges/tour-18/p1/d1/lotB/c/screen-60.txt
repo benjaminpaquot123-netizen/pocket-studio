@@ -1,0 +1,51 @@
+Écran 60 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « Verse loop birama 4/8 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+icône (flèches en boucle) « Bagian: B · Verse » ▾ @ 137,180
+texte « Di-loop (⟳ Loop). ▶ memutar bagian ini saja. » @ 225,223
+texte « Isi » [coupé] @ 53,254
+texte « semua » [coupé] @ 114,262
+texte « 1/2 » [coupé] @ 200,262
+texte « 1/4 » [coupé] @ 275,262
+texte « Geser » [coupé] @ 350,254
+texte « ⇠ » [coupé] @ 417,262
+texte « ⇢ » [coupé] @ 492,262
+texte « Hapus » @ 88,324
+texte « Kosongkan · Birama 1 » @ 259,324
+texte « Sentuh kotak untuk menambah pukulan, geser jari untuk mengecat beberapa. Tekan lama pukulan: kekuatan dan roll (×2 sampai ×8). » @ 308,412
+bouton « 1 birama » @ 197,501
+bouton « 2 » @ 309,501
+bouton « 3 » @ 390,501
+bouton « 4 » [sélectionné] @ 471,501
+texte « Panjang » @ 81,501
+titre « SUARA PAD » @ 146,618
+bouton « ? » @ 229,618
+texte « Clap 1 » @ 308,667
+bouton (notes sur une pile) «  Ganti suara » @ 308,730
+bouton (curseurs) «  Pengaturan pad » @ 308,814
+texte « Volume pad » @ 283,877
+texte « 80% » @ 549,877
+curseur [état « 80% », à 80 %, poignée @ 464,940] @ 308,940
+bouton (marque-page et +) «  Simpan di pustakaku » @ 308,1024
+texte « Kembali ke suara Clap » [coupé] @ 174,1098
+icône ↶ « Urungkan » @ 55,1155
+image ↷ @ 147,1145
+bouton ▶ « lagu » @ 238,1155
+texte « 120 Tempo » @ 334,1155
+icône ⋮ « Lainnya » @ 431,1155
+icône (boussole) « Panduan 27 % » [état « diciutkan »] @ 541,1155
+onglet (lignes et note) « Laguku » @ 56,1251
+onglet (quatre carrés) « Ritme » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

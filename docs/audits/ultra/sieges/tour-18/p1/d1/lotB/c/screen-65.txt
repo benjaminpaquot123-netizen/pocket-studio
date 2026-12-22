@@ -1,0 +1,62 @@
+Écran 65 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône « Build-up birama 34/104 » ▾ @ 266,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,168
+texte « F · Build-up 8 birama  ·  Lihat bagian (2)  ·  main » [coupé] @ 272,168
+icône ⌄ [coupé] @ 466,162
+icône ⋮ [coupé] @ 538,162
+icône ▶ @ 78,246
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,246
+icône ⌄ @ 466,246
+icône ⋮ @ 538,246
+icône ▶ @ 78,342
+texte « D · Break 8 birama  ·  Lihat bagian (2) » @ 272,342
+icône ⌄ @ 466,342
+icône ⋮ @ 538,342
+icône ▶ @ 78,438
+texte « F · Build-up 8 birama  ·  Lihat bagian (2) » @ 272,438
+icône ⌄ @ 466,438
+icône ⋮ @ 538,438
+icône ▶ @ 78,534
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,534
+icône ⌄ @ 466,534
+icône ⋮ @ 538,534
+icône ▶ @ 78,630
+texte « A · Intro 8 birama » @ 206,630
+icône − [désactivé] @ 334,630
+icône + @ 466,630
+icône ⋮ @ 538,630
+texte « × 1 » @ 400,630
+icône ▶ @ 78,726
+texte « J · Akhir 8 birama » @ 206,726
+icône − [désactivé] @ 334,726
+icône + @ 466,726
+icône ⋮ @ 538,726
+texte « × 1 » @ 400,726
+texte « Tambah: » @ 85,795
+bouton « + A · Intro » @ 128,858
+bouton « + B · Verse » @ 315,858
+bouton « + C · Drop » @ 129,939
+bouton « + D · Break » @ 317,939
+bouton « + E · Intro 2 » @ 136,1018
+bouton « + F · Build-up » @ 345,1018
+bouton (boussole) « Panduan  · Ganti satu suara 27 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ■ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

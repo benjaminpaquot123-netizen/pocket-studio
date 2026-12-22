@@ -1,0 +1,47 @@
+Écran 19 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « R loop birama 6/8 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+titre « TREKKU » @ 107,204
+texte « Ketuk nama trek untuk mengganti suaranya; ▶ untuk mendengarnya sendiri. » @ 308,261
+bouton « Drum Ganti suara » › @ 233,342
+bouton ▶ @ 463,342
+icône (curseurs) @ 538,342
+bouton « Bass Ganti suara » › @ 233,452
+bouton ▶ @ 463,452
+icône (curseurs) @ 538,452
+bouton « Stab Ganti suara » › @ 233,562
+bouton ▶ @ 463,562
+icône (curseurs) @ 538,562
+bouton « Lead Ganti suara » › @ 233,672
+bouton ▶ @ 463,672
+icône (curseurs) @ 538,672
+bouton « Counter-melody Ganti suara » › @ 233,782
+bouton ▶ @ 463,782
+icône (curseurs) @ 538,782
+bouton « Dobel Ganti suara » › @ 233,892
+bouton ▶ @ 463,892
+icône (curseurs) @ 538,892
+bouton « Vokal Ganti suara » › @ 233,1002
+bouton ▶ @ 463,1002
+icône (curseurs) @ 538,1002
+bouton (boussole) « Panduan  · Ganti satu suara 29 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ▶ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

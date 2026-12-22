@@ -1,0 +1,72 @@
+Écran 26 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 146,42
+bouton « 专业 » @ 320,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 鼓 16 个打击垫 » [sélectionné] @ 91,183
+onglet « 人声 麦克风 » @ 236,183
+onglet « Remix 分离 » @ 359,183
+bouton « 合成器 » @ 481,183
+bouton + «  音轨 » [coupé] @ 556,183
+image → @ 577,184
+texte « 段落：A » @ 58,243
+bouton ● «  录下我的打击垫 » [coupé] @ 128,269
+icône (chronomètre) «  1 » [coupé] @ 293,269
+bouton (horloge et flèche) «  保留我刚弹的 » [désactivé, coupé] @ 459,269
+titre « 步进：ZAP » @ 137,344
+bouton « ? » @ 211,344
+bouton « 所有打击垫 » @ 468,345
+bouton « 1 » [état « 空 »] @ 70,428
+bouton [état « 空 »] @ 133,428
+bouton [état « 空 »] @ 197,429
+bouton [état « 空 »] @ 261,429
+bouton « 2 » [état « 打击，力度 90% »] @ 325,429
+bouton [état « 空 »] @ 389,429
+bouton [état « 空 »] @ 453,429
+bouton [état « 空 »] @ 517,429
+bouton « 3 » [état « 空 »] @ 70,507
+bouton [état « 空 »] @ 133,507
+bouton [état « 空 »] @ 197,508
+bouton [état « 空 »] @ 261,508
+bouton « 4 » [état « 打击，力度 90% »] @ 325,508
+bouton [état « 空 »] @ 389,508
+bouton [état « 空 »] @ 453,508
+bouton [état « 空 »] @ 517,508
+bouton « 打击 » [sélectionné] @ 88,593
+bouton « 滚奏 » @ 186,593
+bouton « 声像 » @ 284,593
+bouton « 音高 » @ 382,593
+bouton « 力度 » @ 480,593
+texte « 全部 » @ 121,677
+texte « 1/2 » @ 196,677
+texte « 1/4 » @ 271,677
+texte « ⇠ » @ 398,677
+texte « ⇢ » @ 473,677
+texte « 填充 » @ 62,677
+texte « 偏移 » @ 339,677
+texte « 清除 » @ 78,749
+texte « 点一格添加打击，滑动手指可以一次画好几格。长按一个打击：力度和滚奏（×2 到 ×8）。 » @ 294,824
+bouton « 1 小节 » [sélectionné] @ 146,900
+bouton « 2 » @ 244,900
+bouton « 3 » @ 325,900
+bouton « 4 » @ 406,900
+texte « 长度 » @ 63,900
+bouton (boussole) « 向导  · 加一条贝斯 10 % » ⌃ [état « 已收起 »] @ 294,990
+icône (dossier ouvert) « 歌曲 » @ 48,1062
+icône ↶ « 撤销 » @ 147,1062
+icône ↷ « 重做 » [désactivé] @ 240,1062
+bouton ▶ « 歌曲 » @ 333,1062
+texte « 120 速度 » @ 432,1062
+icône (trois points reliés) « 分享 » @ 531,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » [sélectionné] @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

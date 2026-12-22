@@ -36,3 +36,11 @@ Le rejeu du projet enregistré par les deux outils ne tourne qu'avec `-Pbench.re
 - JA-PACKS : `ja/home.json:222` garde l'ancienne phrase ; sa clé est orpheline, l'entrée du paquet la purge.
 - Les styles dont la première partie seule est à la 2e ligne (house, par exemple) gardent cette partie comme cible : `RepGuideScreenTest.kt:104` d'un lot précédent le demande.
 - `BenchEngine` (`app/src/test/.../human`) ne donne pas ses propres pistes séparées à l'enregistreur : ses cases Remix sortent « absent du rendu ».
+- Relecture, deux points mineurs laissés dans `RecordingSink.kt` : une copie étirée plusieurs fois de suite aurait une durée fausse (l'appli n'étire que l'original) ; deux enregistrements en direct depuis le même enregistreur ne redéclarent pas la chanson au second.
+
+## Vérifications de fin
+
+- Moteur (`scripts/host-tests.sh`) : aucun échec. Écoute en direct (`scripts/live-bench.sh`) : 37 lignes ok, aucune alerte.
+- Tests ciblés de l'appli : 178, un rouge, `WizardPlainWordsTest#inTheModeSimpleTheKickStepExplainsTwoStepAndHidesTheLetters`, le défaut WIZARD-INSTABLE lui-même (non pris).
+- Garde transverse : verte. `:project-model:test` entier : un rouge hérité, `I18nCatalogTest.noTranslationIsLeftUnused`, une clé orpheline d'un autre lot dans `home.json` (14 langues) : « À télécharger seulement si tu veux ; chaque pack se supprime d'un geste pour libérer la place. ». Purgée à l'essai par `scripts/i18n/purge-orphans.py` : `I18nCatalogTest` vert ; purge annulée, laissée à l'entrée du paquet.
+- Self-test du banc : 391 verts, 0 rouge, 168 sautés.

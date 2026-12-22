@@ -2654,12 +2654,12 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Test rouge : `Cherche18RythmeModelAllerRetourMesureTest#aVoiceLateInItsBarComesBackWhereItWas` (témoin vert : `#control_aVoiceOnTheBarLineOrEarlyInItComesBack`)
 
 ### C18-rythme-338 (gêne) Pads : « Ajouter une couche » sur un pad rogné coupe aussi le son ajouté, aux marques d'un autre son
-- Écran : Kit, réglages d'un pad, « Couches » (Pro).
-- Gestes : un son posé sur un pad, « Début » et « Fin » réglés pour n'en garder qu'un bout ; « Ajouter une couche » avec un autre son ; frapper fort.
+- Écran : Batterie (Pro), carte du pad › « Régler le son : début, fin, hauteur… », puis « Réglages du pad » › « Couches ».
+- Gestes : un son posé sur un pad, « Début » et « Fin » réglés pour n'en garder qu'un bout (ou un pad rempli par « Découper en tranches ») ; « Ajouter une couche » avec un autre son ; frapper fort.
 - Vu : le deuxième son est coupé aux marques du premier. Mesuré au moteur : pad gardé de la moitié aux trois quarts, couche d'une seconde, on en entend 0,25 s (1,00 s sur un pad entier), et ni son début ni sa fin. Rien ne le dit, alors que le pad calé au tempo, lui, prévient.
-- Cause : `Sampler::start` choisit la couche puis `shape` lui applique le début et la fin du pad (Sampler.cpp:225 et 252) ; `PadSamples.pushPads` n'envoie qu'une région par pad (PadSamples.kt:156-170), `PadLayer` n'en a pas (PM/Project.kt:631) et `addPadLayer` ne le regarde pas (RVM:11013).
+- Cause : `Sampler::start` choisit la couche puis `shape` lui applique le début et la fin du pad (Sampler.cpp:225-226 et 253-258) ; `PadSamples.pushPads` n'envoie qu'une région par pad (PadSamples.kt:156-170), `PadLayer` n'en a pas (PM/Project.kt:631) et `addPadLayer` ne le regarde pas (RVM:11013).
 - Acceptation : « J'ajoute une couche à un pad rogné : en frappant fort, j'entends mon deuxième son en entier (ou l'appli me dit pourquoi elle ne le prend pas). »
-- Test rouge : `Cherche18RythmeCouchesRogneesTest#aLayerOfATrimmedPadIsNotCutAtItsMarks` (témoin vert : `control_aLayerOfAWholePadIsHeardWhole`)
+- Test rouge : `Cherche18RythmeCouchesRogneesTest#aLayerOfATrimmedPadIsNotCutAtItsMarks` (témoin vert : `#control_aLayerOfAWholePadIsHeardWhole`). Le test recalcule la coupe d'après les réglages envoyés : une réparation dans le moteur (région par couche) demande un test hôte à côté de `testPadLayers` (engine/host-tests/studio_tests.inc:634) ; un refus doit être dit.
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 

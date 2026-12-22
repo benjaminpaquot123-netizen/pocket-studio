@@ -90,8 +90,10 @@ class Cherche18RythmeCouchesRogneesTest {
         val said = vm.notice.value
         val taken = vm.addPadLayer(2, tone(24_000), "Fort")
         waitUntil("the layer never ended") { vm.sampleTask.value !is SampleTask.Busy }
-        if (!taken || vm.project.value.drums.lanes[2].sample!!.layers.isEmpty()) return null
-        if (vm.notice.value != null && vm.notice.value != said) return null
+        if (!taken || vm.project.value.drums.lanes[2].sample!!.layers.isEmpty()) {
+            assertTrue("a refusal is said", vm.notice.value != null && vm.notice.value != said)
+            return null
+        }
         waitUntil("the layer never reached the engine") { sink.hard[2] != null }
         return sink.played(2)
     }

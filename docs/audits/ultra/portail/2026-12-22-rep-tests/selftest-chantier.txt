@@ -1,0 +1,22 @@
+T5-Ca-14 : garde_id T5-DEFI-COULEURS porté par aucune de ses preuves (@KnownDefect("T5-DEFI-COULEURS") ou test moteur known_defect_t5_defi_couleurs)
+T5-Ad-13 : verdict « banc » sans garde Bench*
+T5-Ca-1 : verdict « appli » dont la preuve n'est ni @KnownDefect ni un essai ❌ daté (un test vert ne prouve pas un défaut ouvert)
+T5-DEFI-TENDANCE : garde_id T5-DEFI-TENDANCE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-TENDANCE") ou test moteur known_defect_t5_defi_tendance)
+T5-DEFI-TENDANCE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_go|incompris)
+T5-DEFI-ECOUTE : garde_id T5-DEFI-ECOUTE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-ECOUTE") ou test moteur known_defect_t5_defi_ecoute)
+T5-DEFI-ECOUTE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_listen|rien)
+T5-VOIR-REGLAGE : garde_id CACHE-B20 porté par aucune de ses preuves (@KnownDefect("CACHE-B20") ou test moteur known_defect_cache_b20)
+T5-VOIR-REGLAGE : « corrigé » absent de base.tsv (mixer_automation|auto_show|reglage-hors-vue)
+D17 : verdict « appli » sans preuve (ni test sans banc existant, ni essai ❌ daté)
+D17 : « corrigé » absent de base.tsv (tuto_kit_download|kit|telechargement)
+36b98ac7c « vert: remix sheet, compact workshop card and cut layout on short phone » : vert sans rouge du même test avant lui
+538d35756 « vert: the refused tempo figure passes the counted-words guard, report » : vert sans rouge du même test avant lui
+90363dcb3 « vert: the Remix robot listens to its songs over time, the cut loop as  » : vert sans rouge du même test avant lui
+8e2eb7b69 « vert: seats look once, too early (INST-Tour5BloquantsTest) » : vert sans rouge du même test avant lui
+070849ca6 « vert: the damaged pack's name is counted in its message alone (INST-Hu » : vert sans rouge du même test avant lui
+2b42578b2 « rouge: the board answers in sight after a send to a pad (T12-51, T12-5 » : rouge sans vert du même test après lui
+8ae638610 « rouge: the Remix robot listens to its songs over time (L-B1, L-R7) » : rouge sans vert du même test après lui
+651bccd13 « rouge: the cut loop is heard as a preview and must stop (L-B2) » : rouge sans vert du même test après lui
+1e9201e4a « rouge: seats look once, too early (INST-Tour5BloquantsTest, INST-Human » : rouge sans vert du même test après lui
+515813a43 « rouge: the damaged pack's name is counted over the whole screen (INST- » : rouge sans vert du même test après lui
+chantier : 21 écarts

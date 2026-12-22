@@ -2032,7 +2032,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-259 (gêne) ▶ touché pendant « Chargement des pistes… », puis l'appli quittée : le morceau démarre tout seul
 - Écran : Remix, puis l'accueil du téléphone (ou un appel, l'écran éteint).
 - Gestes : Choisir une chanson séparée, toucher ▶ pendant « Chargement des pistes… », quitter l'appli avant la fin du chargement.
-- Vu : Le chargement fini, la lecture démarre alors que l'appli n'est plus à l'écran : la notification de lecture apparaît, et au retour le morceau joue déjà.
+- Vu : Le chargement fini, l'appli se met en lecture alors qu'elle n'est plus à l'écran (sans son : il est fermé en sortant) ; au retour, le morceau est déjà lancé. Le son au retour est lu dans le code, pas joué.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10476` (`playWhenStemsReady`) attend la fin du chargement, et `:10500-10505` (`stemsLoadEnded`) démarre sans regarder si l'appli est là ; la sortie de l'appli (`app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1315-1330`) coupe tout sauf cette attente. `stop()` (`:10697`), lui, l'annule exprès.
 - Acceptation : Si je quitte l'appli pendant le chargement, rien ne démarre tout seul ; je retouche ▶ à mon retour.
 - Test rouge : `Cherche18RythmeQuitteTest#aPlayStillWaitingForTheSongIsForgottenWhenTheAppIsLeft`
@@ -2040,13 +2040,13 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-260 (gêne) « Notes depuis le son · Au micro » : le micro reste ouvert quand l'appli est quittée
 - Écran : Notes, « Notes depuis le son ».
 - Gestes : « Au micro », puis l'accueil du téléphone sans toucher « Arrêter ».
-- Vu : Le micro écoute encore, jusqu'à 30 secondes, l'appli quittée ; des notes venues de n'importe quel bruit sont ensuite écrites dans la piste, ou « Rien n'a été entendu » s'affiche au retour.
-- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1325` (« never keep the microphone open in the background ») n'arrête que `recorder` (app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8631`) ; l'écoute des notes a le sien, `noteRecorder` (`:8172`), que seul le bouton de sa carte arrête (`:8182`).
+- Vu : L'écoute reste ouverte, jusqu'à 30 secondes, l'appli quittée ; ce qui a été capté est ensuite écrit dans la piste, ou « Rien n'a été entendu » s'affiche au retour. (Android peut rendre ce micro muet dehors : non mesurable ici.)
+- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1325` (« never keep the microphone open in the background ») n'arrête que `recorder` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8631`) ; l'écoute des notes a le sien, `noteRecorder` (`:8172`), que seul le bouton de sa carte arrête (`:8182`).
 - Acceptation : Dès que je quitte l'appli, elle n'écoute plus rien au micro.
 - Test rouge : `Cherche18RythmeQuitteTest#theMicrophoneOfNotesFromSoundClosesWhenTheAppIsLeft`
 
 ### C18-rythme-261 (gêne) « Sustain » du clavier tient la note à l'oreille, mais la prise ● l'écrit courte
-- Écran : Clavier, pendant une prise ●.
+- Écran : Clavier (hors Mode simple), pendant une prise ●.
 - Gestes : Allumer « Sustain » (avant ou pendant la prise), jouer une note, lever le doigt, éteindre « Sustain » plus tard.
 - Vu : La note a sonné cinq pas ; la prise n'en garde qu'un, le temps du doigt. Avec une pédale MIDI, la même note est écrite entière.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2928-2931` (`setSustain`) prévient le moteur et l'écran, pas la prise ; seule la pédale MIDI (`:2976`) appelle `recordSustain` (`:9628`), que `recordNoteOff` (`:9649`) regarde.
@@ -2054,7 +2054,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Tests rouges : `Cherche18RythmeSustainTest#theSustainButtonHoldsTheNoteWritten`, `#theSustainButtonLitBeforeTheTakeHoldsTheNoteWritten`
 
 ### C18-rythme-262 (gêne) Un coup ajouté n'est pas entendu dans la partie suivante qui joue la même batterie
-- Écran : Rythme, le morceau en lecture, réglage « rester sur ma partie ».
+- Écran : Rythme (hors Mode simple), le morceau en lecture, réglage « rester sur ma partie ».
 - Gestes : Un morceau A puis B, où la batterie de B est celle de A (« Changer de partie… »). ▶ le morceau, puis ajouter un coup pendant que A joue.
 - Vu : Le coup s'entend dans A ; B, qui joue la même batterie, passe tout son tour sans lui. Au tour d'après il y est.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:4325-4327` (`restageIfEditingUpcoming`) ne renvoie la partie en attente que si sa scène principale est celle de l'écran ; une piste empruntée à cette scène (`part.play`) n'est pas regardée, là non plus que dans la même question reposée 150 ms après.
@@ -2072,10 +2072,34 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-264 (détail) Lecteur d'écran : « − » et « + » de « Ce pad boucle sur » ne disent pas ce qu'ils changent
 - Écran : Rythme, carte du pad.
 - Gestes : TalkBack allumé, un pad choisi, aller sur « − » puis « + » de la longueur du pad.
-- Vu : Seulement « moins », « plus » : rien ne dit que c'est la boucle du pad. Les boutons voisins du décalage et du swing se nomment.
+- Vu : Ces deux boutons n'ont aucun nom : seulement le signe « − » ou « + », sans dire que c'est la boucle du pad. Les boutons voisins du décalage et du swing se nomment.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1346` et `:1348` (`PadLoopRow`) : un simple texte, sans `contentDescription`, au contraire de `:1266` et `:1397`.
 - Acceptation : TalkBack dit que ces deux boutons raccourcissent ou allongent la boucle du pad.
 - Test rouge : `Cherche18RythmeLongueurDiteTest#theButtonsOfThePadsLoopSayWhatTheyChange`
+
+### C18-rythme-265 (gêne) Le tempo change, les boucles des pages B, C et D de Pad Live restent à l'ancien
+- Écran : Pad Live, pages B à D.
+- Gestes : Poser une boucle de la bibliothèque sur un pad de la page B (aucune boucle au tempo en page A ni en piste audio), puis changer le tempo.
+- Vu : La batterie prend le nouveau tempo ; la boucle de la page B garde l'ancien et se décale. La même boucle en page A suit.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11131` (`pushTempo`) ne renvoie les boucles que si `live.clips` en a une qui suit le tempo : ce sont les seuls pads de la page A. `pushLive` (`:884`), lui, parcourt bien toutes les pages (`live.all`).
+- Acceptation : Quand je change le tempo, toutes mes boucles Pad Live suivent, quelle que soit leur page.
+- Test rouge : `Cherche18RythmeTempoEtPrisesTest#aNewTempoReachesTheLoopsOfPageB`
+
+### C18-rythme-266 (gêne) ● Clavier allonge la boucle de la partie montrée, pas celle de la partie entendue où vont les notes
+- Écran : Clavier, le morceau en lecture, réglage « rester sur ma partie ».
+- Gestes : L'écran reste sur A, le morceau joue B, les deux mélodies font 1 mesure. ● et jouer une phrase de plusieurs mesures.
+- Vu : La mélodie de A passe à 4 mesures alors que rien n'y est enregistré ; dans B, où les notes s'écrivent, elle reste à 1 mesure et la phrase se replie sur elle-même.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9452-9461` (`toggleRecord`) agrandit `currentTrack` par `editNotes`, la partie montrée ; `recordNoteOn` écrit dans la partie entendue (`recordAt`, `:9577-9597`).
+- Acceptation : Quand j'enregistre pendant une partie, c'est cette partie qui gagne la place pour ma phrase, et l'autre ne change pas.
+- Test rouge : `Cherche18RythmeTempoEtPrisesTest#aKeysTakeMakesRoomInThePartHeard`
+
+### C18-rythme-267 (détail) ● Pads : un coup joué un poil avant la partie suivante s'écrit au début de la partie d'avant
+- Écran : Rythme, ● pendant le morceau.
+- Gestes : Un morceau A puis B. ● et taper un pad juste en avance sur le « 1 » de B (moins d'un demi-pas).
+- Vu : Le coup manque au « 1 » de B et apparaît au « 1 » de A : il s'entend chaque fois que A revient.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9697-9699` (`recordPad`) arrondit au pas le plus proche puis replie dans la même partie, même quand une autre suit. Arrivé un instant après le changement, le même coup va bien au « 1 » de B.
+- Acceptation : Un coup joué à peine en avance sur une partie est écrit sur le premier temps de cette partie.
+- Test rouge : `Cherche18RythmeTempoEtPrisesTest#aHitJustAheadOfTheNextPartGoesToItsFirstStep`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2119,4 +2143,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 18 graves, 162 gênes, 80 détails, 17 soupçons
+Total : 18 graves, 164 gênes, 81 détails, 17 soupçons

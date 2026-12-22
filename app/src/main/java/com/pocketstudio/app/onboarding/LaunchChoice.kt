@@ -62,7 +62,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -128,6 +127,7 @@ class LaunchGate(open: Boolean, back: Boolean = false) {
     fun choose(comeBack: Boolean = false) {
         open = false
         back = comeBack
+        HomeHeight.leaving(comeBack)
     }
 
     /** The screen opened from it closed with Retour: the chooser again (true) when it came from it. */
@@ -135,6 +135,7 @@ class LaunchGate(open: Boolean, back: Boolean = false) {
         if (!back) return false
         back = false
         open = true
+        HomeHeight.returned()
         return true
     }
 
@@ -142,6 +143,7 @@ class LaunchGate(open: Boolean, back: Boolean = false) {
     fun ask() {
         open = true
         back = false
+        HomeHeight.leaving(false)
     }
 
     /** Something done in the project itself (another project opened, the song shared): no way back here. */
@@ -330,6 +332,31 @@ fun LaunchChoice(show: Boolean, ui: LaunchUi, actions: LaunchActions, inline: Bo
 }
 
 /**
+ * Lot REP-ACCUEIL, T17-23: the height the home was left at, for « Retour » from the page it opened (Remix, Pad Live, a
+ * new song). Asked for again any other way, the home opens at its top.
+ */
+internal object HomeHeight {
+    private var height = 0
+    private var leaving = false
+    private var wanted = false
+
+    /** The home closes: [comeBack] when « Retour » leads back to it. */
+    fun leaving(comeBack: Boolean) { height = 0; leaving = comeBack; wanted = false }
+
+    /** The home left the screen, scrolled to [at]. */
+    fun left(at: Int) { if (leaving) height = at }
+
+    fun returned() { leaving = false; wanted = true }
+
+    /** The height to open at, once. */
+    fun take(): Int = (if (wanted) height else 0).also { wanted = false }
+}
+
+/** Whether [name] says [word] already, as a whole word. */
+private fun saysWord(name: String, word: String): Boolean =
+    Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(word) + "(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE).containsMatchIn(name)
+
+/**
  * The screen: « Continuer » first and biggest (one touch), then « Nouveau morceau » and « Mes
  * projets », then the Remix, then the missions, smaller. The mode is no longer here (owner,
  * 2026-10-29): each project has its own, chosen when it starts and shown in its top bar. Side by side when the screen is wide and low
@@ -342,7 +369,10 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
         val wide = maxWidth >= 680.dp && maxWidth > maxHeight
         val screenHeight = maxHeight
         // Rule 17 (hands-on audit G9; Benjamin, 2026-11-06: « la carte suivante est coupée en bas mais rien ne le signale »).
-        val hint = com.pocketstudio.ui.rememberScrollHint()
+        // T17-23: « Retour » from a page opened here shows the home where it was left.
+        val scroll = androidx.compose.foundation.rememberScrollState(androidx.compose.runtime.remember { HomeHeight.take() })
+        androidx.compose.runtime.DisposableEffect(scroll) { onDispose { HomeHeight.left(scroll.value) } }
+        val hint = com.pocketstudio.ui.rememberScrollHint(scroll)
         com.pocketstudio.ui.ReadingWidth(maxWidth = if (wide) 960.dp else 600.dp) {
           com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize()) {
             Column(
@@ -430,7 +460,8 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
                 // Lot F07, SEA-75: the whole name (two lines cut a long one, in Turkish « … »).
                 modifier = Modifier.testTag("launch_name"),
             )
-            listOfNotNull(ui.style, ui.length).takeIf { it.isNotEmpty() }?.let {
+            // T17-153: « Techno 2 » already says its style.
+            listOfNotNull(ui.style?.takeUnless { saysWord(ui.name, it) }, ui.length).takeIf { it.isNotEmpty() }?.let {
                 Text(it.joinToString(" · "), style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary.copy(alpha = 0.85f), modifier = Modifier.testTag("launch_details"))
             }
             ui.edited?.let {
@@ -527,7 +558,7 @@ internal fun ChallengeCard(onClick: () -> Unit) {
             Text(tr("Défis"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
             Text(
                 tr("Écoute un rythme, refais-le sur les pads : gagne des étoiles."),
-                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
             )
         }
         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.testTag("launch_challenges_arrow"))
@@ -596,7 +627,7 @@ internal fun PadLiveCard(onClick: () -> Unit) {
             }
             Text(
                 tr("Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite."),
-                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
             )
         }
         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = color, modifier = Modifier.testTag("launch_padlive_arrow"))
@@ -624,7 +655,7 @@ private fun RemixCard(onClick: () -> Unit) {
             Text(tr("Remix"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
             Text(
                 tr("Séparation des pistes : batterie, basse, voix et le reste."),
-                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
             )
         }
         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = color, modifier = Modifier.testTag("launch_remix_arrow"))

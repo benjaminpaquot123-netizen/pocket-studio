@@ -105,7 +105,9 @@ internal fun NewProjectPage(
     androidx.compose.runtime.LaunchedEffect(pending != null) { if (pending != null) actions.stopDemo() }
     // Before the steps below: « Autres façons de commencer » stays open on the way back from them.
     // Lot F07, SEA-28: the home's « Écouter une démo » opens the page on its demos.
-    var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(DemoShortcut.take()) }
+    // T17-98: and those demos come first on the page, in view without a scroll.
+    val demosFirst = androidx.compose.runtime.saveable.rememberSaveable { DemoShortcut.take() }
+    var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(demosFirst) }
     // CS-G2: the style of the empty project (null: none, as before).
     var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
@@ -139,8 +141,12 @@ internal fun NewProjectPage(
         com.pocketstudio.ui.ScrollHintBox(hint, Modifier.weight(1f)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(hint.scroll).testTag("new_project_list"),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            // T12-16: tight enough for « J'apprends » to be whole in view on a short phone (360 x 640 dp) in Korean.
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            if (demosFirst) Column(Modifier.scrollHintItem(hint), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Demos(starters, quick, actions, busy) { pending = it }
+            }
             // Hands-on audit G11: the home screen's promise « Un style en une touche » kept here, one touch on a style.
             // Lot ACCUEIL-1, SEA-77: first on the page, so a large font keeps them in view as it opens (they were under
             // « J'apprends » and « Fais-moi un morceau », below the fold).
@@ -149,7 +155,7 @@ internal fun NewProjectPage(
             // keeps it in view too (the styles first had pushed it below the fold).
             BigChoice(Icons.Filled.Bolt, tr("Fais-moi un morceau"), tr("Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir."),
                 Neon.Cyan, !busy, "starter_wizard", Modifier.scrollHintItem(hint)) { pending = START_WIZARD }
-            NameField(name, !busy, Modifier.scrollHintItem(hint)) { name = it }
+            NameField(name, name == defaultName, !busy, Modifier.scrollHintItem(hint)) { name = it }
             BigChoice(Icons.Filled.School, tr("J'apprends"), tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."),
                 Neon.Acid, !busy, "start_learn", Modifier.scrollHintItem(hint)) { pending = START_LEARN }
             BigChoice(Icons.Filled.Edit, tr("Je pars de zéro"), tr("Aucune note : une batterie et un synthé attendent les tiennes."),
@@ -167,14 +173,14 @@ internal fun NewProjectPage(
                 listOfNotNull(
                     com.pocketstudio.ui.Hidden(tr("Tous les styles")),
                     com.pocketstudio.ui.Hidden(tr("Rythme de départ")),
-                    com.pocketstudio.ui.Hidden(tr("Démos")),
+                    com.pocketstudio.ui.Hidden(tr("Démos")).takeIf { !demosFirst },
                     actions.remix?.let { com.pocketstudio.ui.Hidden(tr("Remix")) },
                     com.pocketstudio.ui.Hidden(tr("Importer un morceau")),
                 ),
                 open = open, onToggle = { if (!busy) others = !others },
                 modifier = Modifier.scrollHintItem(hint).testTag("start_others"),
             )
-            if (open) OtherStarts(starters, quick, actions, busy, leave) { pending = it }
+            if (open) OtherStarts(starters, quick, actions, busy, !demosFirst, leave) { pending = it }
         }
         }
     }
@@ -232,28 +238,32 @@ private fun typedName(name: String, defaultName: String) = name.trim().takeIf { 
  * starting beat or a style in one touch takes it. No step more: one touch still makes the song.
  */
 @Composable
-private fun NameField(name: String, enabled: Boolean, modifier: Modifier, change: (String) -> Unit) {
+private fun NameField(name: String, untouched: Boolean, enabled: Boolean, modifier: Modifier, change: (String) -> Unit) {
     // A row that opens a small window, as « Renommer » in « Mes projets »: no text field inside the scrolling list (its
     // focus scrolls the list by an animation, and a stray touch would bring up the keyboard).
     var editing by androidx.compose.runtime.remember { mutableStateOf(false) }
+    // T17-47: what is typed outlives the window closed by « Retour » or a touch beside it; « Annuler » drops it.
+    var draft by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // T17-85: a style's song takes its style's name, only the others take the name written in.
+    val line = if (untouched) tr("Nom du morceau : celui du style, ou « %s »", name) else tr("Nom du morceau : %s", name)
     TextButton(onClick = { editing = true }, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("new_project_name")) {
-        Text(tr("Nom du morceau : %s", name) + "  ✎", style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary,
-            maxLines = 2, modifier = Modifier.fillMaxWidth())
+        Text(line + "  ✎", style = MaterialTheme.typography.bodyLarge, color = Neon.TextPrimary,
+            modifier = Modifier.fillMaxWidth())
     }
     if (editing) {
-        var typed by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(name) }
+        val typed = draft ?: name
         com.pocketstudio.ui.ScaledAlertDialog(
             onDismissRequest = { editing = false },
             title = { Text(tr("Nom du morceau")) },
             text = {
-                com.pocketstudio.app.ui.NameField(typed, { typed = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
+                com.pocketstudio.app.ui.NameField(typed, { draft = it }, com.pocketstudio.model.ProjectCatalog.MAX_NAME, tr("Nom du morceau"),
                     modifier = Modifier.testTag("new_project_name_field"))
             },
             confirmButton = {
-                TextButton(onClick = { change(typed.trim()); editing = false }, enabled = typed.isNotBlank(),
+                TextButton(onClick = { change(typed.trim()); draft = null; editing = false }, enabled = typed.isNotBlank(),
                     modifier = Modifier.testTag("new_project_name_ok")) { Text(tr("OK")) }
             },
-            dismissButton = { TextButton(onClick = { editing = false }) { Text(tr("Annuler")) } },
+            dismissButton = { TextButton(onClick = { draft = null; editing = false }) { Text(tr("Annuler")) } },
         )
     }
 }
@@ -334,7 +344,7 @@ private fun OneTouchStyles(quick: QuickUi, busy: Boolean, modifier: Modifier, pi
         modifier.fillMaxWidth()
             .showcasePanel(shape, accent = accent.copy(alpha = 0.8f), edge = 1.5.dp, wash = 0.17f)
             .padding(16.dp).testTag("one_touch_styles"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             com.pocketstudio.app.ui.IconMedallion(Icons.Filled.MusicNote, accent, 52.dp, 30.dp, filled = true)
@@ -381,6 +391,15 @@ private fun OneTouchChip(s: StarterWizard.Style, preparing: Boolean, enabled: Bo
     }
 }
 
+/** The demos under their heading, in the order of Demos.ALL: their position in the group is their index there. */
+@Composable
+private fun Demos(starters: List<ProjectStarter>, quick: QuickUi, actions: ProjectsActions, busy: Boolean, ask: (String) -> Unit) {
+    val demos = starters.withIndex().filter { it.value.group == StarterGroup.Demo }
+    if (demos.isEmpty()) return
+    SectionLabel(StarterGroup.Demo.title, Modifier.padding(top = 12.dp))
+    demos.forEachIndexed { demo, (i, s) -> DemoRow(s, demo, quick, actions, !busy) { ask(START_STARTER + i) } }
+}
+
 /**
  * « Autres façons de commencer »: the assistant's styles (the same list, families and order;
  * every family folded at first) made whole in one touch or opened step by step, the starting
@@ -388,7 +407,7 @@ private fun OneTouchChip(s: StarterWizard.Style, preparing: Boolean, enabled: Bo
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions: ProjectsActions, busy: Boolean, leave: () -> Unit, ask: (String) -> Unit) {
+private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions: ProjectsActions, busy: Boolean, demos: Boolean, leave: () -> Unit, ask: (String) -> Unit) {
     SectionLabel(StarterGroup.Style.title, Modifier.padding(top = 4.dp))
     Text(
         // Lot 2: the real lengths (a Techno lasts 5 to 6 minutes), each style says its own.
@@ -405,19 +424,14 @@ private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions:
         calm = com.pocketstudio.app.settings.observedSettings().simpleMode)
     // The other starters under their headings (the starting beat closes the styles' group; the empty project is above).
     StarterGroup.entries.filter { it != StarterGroup.Empty }.forEach { group ->
+        if (group == StarterGroup.Demo) {
+            if (demos) Demos(starters, quick, actions, busy, ask)
+            return@forEach
+        }
         val inGroup = starters.withIndex().filter { it.value.group == group }
         if (inGroup.isEmpty()) return@forEach
         if (group != StarterGroup.Style) SectionLabel(group.title, Modifier.padding(top = 12.dp))
-        var demo = 0
-        inGroup.forEach { (i, s) ->
-            if (group == StarterGroup.Demo) {
-                // The demos keep the order of Demos.ALL: their position in the group is their index there.
-                DemoRow(s, demo, quick, actions, !busy) { ask(START_STARTER + i) }
-                demo++
-            } else {
-                StarterRow(s, Icons.Filled.GraphicEq, !busy) { ask(START_STARTER + i) }
-            }
-        }
+        inGroup.forEach { (i, s) -> StarterRow(s, Icons.Filled.GraphicEq, !busy) { ask(START_STARTER + i) } }
     }
     actions.remix?.let { remix ->
         StarterRow(tr("Extraire la voix d'une chanson"), tr("L'appli sépare une chanson en batterie, basse, voix et le reste : rejoue-la à ta façon."), "remix",

@@ -39,9 +39,9 @@ class RepAccueilSoundNameTest {
 
     private fun typed(): String = compose.onNodeWithTag("s_name_field").fetchSemanticsNode().config[SemanticsProperties.EditableText].text
 
-    @Test
-    fun theTypedSoundNameIsStillThereAfterBack() {
-        var kept = ""
+    private var kept = ""
+
+    private fun open() {
         compose.setContent {
             PocketStudioTheme {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -52,20 +52,41 @@ class RepAccueilSoundNameTest {
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
         press("s_save")
-        compose.onNodeWithTag("s_name_field").performTextReplacement("Pluie")
-        settle()
+    }
+
+    /** No [settle] after it: once drawn, the typed field's cursor blinks for ever and the next touch would wait on it. */
+    private fun type(name: String) = compose.onNodeWithTag("s_name_field").performTextReplacement(name)
+
+    private fun back() {
         compose.runOnUiThread { (ShadowDialog.getLatestDialog() as ComponentDialog).onBackPressedDispatcher.onBackPressed() }
         settle()
         assertEquals("the window is still open", 0, compose.onAllNodesWithTag("s_name_field").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun theTypedSoundNameIsStillThereAfterBack() {
+        open()
+        type("Pluie")
+        back()
         press("s_save")
         assertEquals("Pluie", typed())
-        // « Annuler » is a no.
+    }
+
+    /** « Annuler » is a no: the next time, the sound's own next name. */
+    @Test
+    fun cancelDropsTheTypedName() {
+        open()
+        type("Pluie")
         press("s_name_cancel")
         press("s_save")
         assertEquals("Mon son 1", typed())
-        // Back, then kept: the next sound starts from its own name.
-        compose.onNodeWithTag("s_name_field").performTextReplacement("Orage")
-        settle()
+    }
+
+    /** Kept: the next sound starts from its own name. */
+    @Test
+    fun aKeptNameIsNotOfferedAgain() {
+        open()
+        type("Orage")
         press("s_name_ok")
         assertEquals("Orage", kept)
         press("s_save")

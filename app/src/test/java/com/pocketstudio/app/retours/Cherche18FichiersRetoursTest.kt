@@ -83,4 +83,16 @@ class Cherche18FichiersRetoursTest {
         Retours.flush()
         assertTrue("lost without a word", Retours.notes.value.isNotEmpty() || said != null)
     }
+
+    /** The app killed while filming: the file it left has no index, no player opens it. Not offered as « Vidéo 1 ». */
+    @Test
+    fun aVideoLeftUnfinishedIsNotOfferedAsAVideo() {
+        val videos = Retours.videosDir()!!.apply { mkdirs() }
+        // As a killed muxer leaves it: the « ftyp » box, then sound and pictures, never a « moov ».
+        File(videos, SegmentNames.name("20261028-101500", 1)).writeBytes(byteArrayOf(0, 0, 0, 24) + "ftypmp42".toByteArray() + ByteArray(12) + byteArrayOf(0, 0, 16, 0) + "mdat".toByteArray() + ByteArray(4088))
+        Retours.resetForTests()
+        Retours.attach(context)
+        Retours.flush()
+        assertTrue("offered as a whole video, said: ${Retours.message.value}", Retours.videos().isEmpty() || Retours.message.value != null)
+    }
 }

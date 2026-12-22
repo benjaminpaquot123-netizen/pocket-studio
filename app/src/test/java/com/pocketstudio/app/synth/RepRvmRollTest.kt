@@ -41,7 +41,8 @@ class RepRvmRollTest {
     private fun show(notes: List<Note>, selection: Set<Note> = emptySet()) {
         clip = NoteClip(steps = 16, notes = notes).sanitized()
         val actions = PianoRollActions(
-            change = { old, new -> clip = clip.replace(old, new) },
+            // As the app does (RhythmViewModel.changeNote): a note dragged elsewhere forgets where it was played.
+            change = { old, new -> clip = clip.replace(old, if (new.start != old.start) new.copy(played = null) else new) },
             replaceClip = { c, _ -> clip = c.sanitized() },
         )
         compose.setContent {
@@ -50,15 +51,15 @@ class RepRvmRollTest {
         idle()
     }
 
-    /** Step [step]'s x and row 72's y, in the grid's own coordinates. */
-    private fun at(step: Float): Offset {
-        val key = compose.onNodeWithTag("roll_key_72", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+    /** Step [step]'s x and row [pitch]'s y, in the grid's own coordinates. */
+    private fun at(step: Float, pitch: Int = 72): Offset {
+        val key = compose.onNodeWithTag("roll_key_$pitch", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         val grid = compose.onNodeWithTag("piano_roll", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         return Offset(grid.width / clip.steps * step, key.center.y - grid.top)
     }
 
-    private fun drag(from: Float, to: Float) {
-        val (a, b) = at(from) to at(to)
+    private fun drag(from: Float, to: Float, toPitch: Int = 72) {
+        val (a, b) = at(from) to at(to, toPitch)
         compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput { swipe(a, b, 600) }
         idle()
     }
@@ -67,6 +68,10 @@ class RepRvmRollTest {
 
     private fun chosen() = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("selection_count"), useUnmergedTree = true).fetchSemanticsNodes().size
 
+    private fun count(words: String) = compose.onAllNodes(
+        androidx.compose.ui.test.hasTestTag("selection_count") and androidx.compose.ui.test.hasText(words), useUnmergedTree = true,
+    ).fetchSemanticsNodes().size
+
     @Test
     fun aGroupDroppedOnAHeldNoteCutsIt() {
         val group = setOf(Note(0, 2 * t, 72), Note(0, 2 * t, 74))
@@ -74,7 +79,7 @@ class RepRvmRollTest {
         drag(0.5f, 6.5f)
         assertEquals("the held note stops where the dropped one starts", listOf(4 to 6, 6 to 8), steps(72))
         assertEquals("the other note of the group follows", listOf(6 to 8), steps(74))
-        assertEquals("the group stays chosen", 1, chosen())
+        assertEquals("the group stays chosen", 1, count("2 notes"))
     }
 
     @Test
@@ -114,6 +119,29 @@ class RepRvmRollTest {
         idle()
         drag(3.7f, 11.7f)
         assertEquals("cut at the next one", listOf(2 to 8, 8 to 10), steps(72))
+        assertEquals("still chosen", 1, chosen())
+    }
+
+    @Test
+    fun aGroupDraggedAcrossARowSparesItsNotes() {
+        val group = setOf(Note(0, 2 * t, 72), Note(0, 2 * t, 74))
+        show(group.toList() + Note(4 * t, 4 * t, 72), group)
+        drag(0.5f, 4.5f, toPitch = 73)
+        assertEquals("the note left alone is still there, whole", listOf(4 to 8), steps(72))
+        assertEquals("the group moved in time and in pitch", listOf(4 to 6) to listOf(4 to 6), steps(73) to steps(75))
+        assertEquals("the group stays chosen", 1, count("2 notes"))
+    }
+
+    @Test
+    fun aNotePutInTimeStaysChosenWhenDragged() {
+        show(listOf(Note(2 * t, 2 * t, 72, played = 2 * t + 1)))
+        val on = at(2.5f)
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput { longClick(on) }
+        idle()
+        androidx.test.espresso.Espresso.pressBack()
+        idle()
+        drag(2.5f, 6.5f)
+        assertEquals("moved", listOf(6 to 8), steps(72))
         assertEquals("still chosen", 1, chosen())
     }
 }

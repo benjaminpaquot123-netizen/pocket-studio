@@ -3,7 +3,7 @@
 État : « tenté » (un testeur neuf le constatera).
 
 tests: *RepCoupe*, com.pocketstudio.app.remix.*, *Coquille2SeatTest
-fichiers: RemixScreen.kt, CutScreen.kt, CutWave.kt, CutModel.kt, i18n/*/rep_coupe.json, RepCoupePanelTest.kt, RepCoupeCutTest.kt, RepCoupeSongKeepsPlayingTest.kt
+fichiers: app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt, app/src/main/java/com/pocketstudio/app/remix/CutWave.kt, app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, project-model/src/main/resources/i18n/*/rep_coupe.json, app/src/test/java/com/pocketstudio/app/remix/RepCoupePanelTest.kt, app/src/test/java/com/pocketstudio/app/remix/RepCoupeCutTest.kt, app/src/test/java/com/pocketstudio/app/remix/RepCoupeSongKeepsPlayingTest.kt
 
 ## Tentés (rouge puis vert)
 - T12-52 : à 130 % sur 360 × 480 dp, les quatre haut-parleurs sont entiers à l'arrivée.

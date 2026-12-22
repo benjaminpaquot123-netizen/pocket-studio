@@ -48,13 +48,17 @@ Sur 268a5449 (code de f6d17e40, intégration fusionnée) ; seuls des textes de `
 - Juge du chantier : 3 écarts viennent de ce lot. CHIMBAL et MOTS-MORTS partagent un seul commit rouge (1057474a) pour deux commits verts (8902ffce, f6d17e40), donc le juge ne les apparie pas. Le rouge a bien été joué avant ; l'historique n'est pas réécrit.
 - Images de référence (Roborazzi) : pas comparées ni refaites ; celles de la feuille d'une partie et des courbes peuvent différer.
 
+## Endroits gardés par `:project-model:test` (le portail n'admet en « chemin » que des tests de `app/src/test`)
+
+- Structure, aperçu des notes d'une partie : `RepRestesCPreviewTest#bothPreviewsAreTheSame`
+- Pads et tuto en portugais du Brésil : `RepRestesCWordsTest#theHiHatHasOneNameInBrazilianPortuguese`
+- Guide et tuto techno en chinois : `RepRestesCWordsTest#eachTechnoStyleHasOneNameInChinese`
+- Mots morts : `RepRestesCWordsTest#noFrenchWordIsDead`, `L34WordsTest`
+
 ## Pour le portail
-tests: *RepRestesC*, *L34WordsTest, *SongTimelineTest, *F38PartSheetStaysTest, *L27SessionSheetTest, *CurvesFindTest, *T13AutomationDrawTest, *ScenariosRemiseTest
+tests: *RepRestesC*, *F38PartSheetStaysTest, *L27SessionSheetTest, *CurvesFindTest, *T13AutomationDrawTest, *ScenariosRemiseTest
 fichiers: app/src/benTest/java/com/pocketstudio/bentest/Remise.kt, app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt, app/src/main/java/com/pocketstudio/app/session/PartSheet.kt, app/src/test/java/com/pocketstudio/app/mixer/RepRestesCCurveWordsTest.kt, app/src/test/java/com/pocketstudio/app/session/RepRestesCPartContrastTest.kt, app/src/test/java/com/pocketstudio/bentest/RepRestesCRemiseTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/SongTimeline.kt, project-model/src/main/kotlin/com/pocketstudio/model/i18n/FrenchWords.kt, project-model/src/main/resources/i18n/pt-BR/audit1z56.json, project-model/src/main/resources/i18n/pt-BR/padlive.json, project-model/src/main/resources/i18n/pt-BR/restes.json, project-model/src/main/resources/i18n/pt-BR/tuto.json, project-model/src/test/kotlin/com/pocketstudio/model/RepRestesCPreviewTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/SongTimelineTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/i18n/L34WordsTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/i18n/RepRestesCWordsTest.kt, docs/decisions/rep-restes-c.md, docs/audits/ultra/rep-restes-c-rapport.md, docs/audits/ultra/rep-restes-c-relecture.md
 chemin: Pad Live, feuille d'une prise (robot) | test: RepRestesCRemiseTest#theTakeSheetIsClosedByItsOwnButtonAndKeepsNothing
-chemin: Structure, aperçu des notes d'une partie | test: RepRestesCPreviewTest#bothPreviewsAreTheSame
 chemin: Structure, fiche d'une partie, « ×2 » | test: RepRestesCPartContrastTest#doubleReads
 chemin: Structure, fiche d'une partie, « OK » | test: RepRestesCPartContrastTest#okReadsBeforeAndAfterALengthIsTyped
 chemin: Mix, Courbes | test: RepRestesCCurveWordsTest#theButtonSaysWhatTheGuideSays
-chemin: Pads et tuto en portugais du Brésil | test: RepRestesCWordsTest#theHiHatHasOneNameInBrazilianPortuguese
-chemin: Guide et tuto techno en chinois | test: RepRestesCWordsTest#eachTechnoStyleHasOneNameInChinese

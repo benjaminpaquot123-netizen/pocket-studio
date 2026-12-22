@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.settings.KeyLayout
 import com.pocketstudio.app.sounds.SoundBrowserUi
 import com.pocketstudio.model.Harmony
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Project
@@ -51,7 +53,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.Duration
 
-/** Lot REP-SYNTHE, the synth's page: T17-33, T17-73, T17-58, MISC-12 and the keys' part of CMA-34. */
+/** Lot REP-SYNTHE, the synth's page: T17-33, T17-73, T17-58, MISC-12, ACCORDS-DE and the keys' part of CMA-34. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w392dp-h852dp-port-xhdpi")
@@ -178,6 +180,33 @@ class RepSyntheScreenTest {
             val title = compose.onNode(hasText("Clavier", substring = true), useUnmergedTree = true).fetchSemanticsNode()
             val lines = ArrayList<TextLayoutResult>().also { title.config[SemanticsActions.GetTextLayoutResult].action?.invoke(it) }.first().lineCount
             assertEquals("« Clavier » is broken over lines", 1, lines)
+        }
+    }
+
+    // ACCORDS-DE: German at 200 %: « Akkord-Pads » whole, on one line, on its chip and as the card's title.
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-port-xhdpi", fontScale = 2f)
+    fun theChordPadsWordIsWholeInGerman() {
+        I18n.lang = Lang.DE
+        try {
+            show(simple = true)
+            shot("rep_synthe_akkord_chip.png")
+            oneLine("Akkord-Pads", "chip")
+            compose.onNodeWithTag("chord_pads_switch").performScrollTo().performClick()
+            idle()
+            shot("rep_synthe_akkord_pads.png")
+            oneLine("Akkord-Pads", "chip and title", ignoreCase = true)
+        } finally { I18n.lang = Lang.FR }
+    }
+
+    private fun oneLine(word: String, where: String, ignoreCase: Boolean = false) {
+        val nodes = compose.onAllNodes(hasText(word, ignoreCase = ignoreCase), useUnmergedTree = true).fetchSemanticsNodes()
+            .filter { it.config.getOrNull(SemanticsActions.GetTextLayoutResult) != null }
+        assertTrue("$where: no « $word »", nodes.isNotEmpty())
+        nodes.forEach { n ->
+            val l = ArrayList<TextLayoutResult>().also { n.config[SemanticsActions.GetTextLayoutResult].action?.invoke(it) }.first()
+            assertEquals("$where: « $word » is broken over lines", 1, l.lineCount)
+            assertTrue("$where: « $word » is cut (${l.size}, right ${l.getLineRight(0)}, node ${n.size})", !l.isLineEllipsized(0) && l.getLineRight(0) <= n.size.width + 1f)
         }
     }
 

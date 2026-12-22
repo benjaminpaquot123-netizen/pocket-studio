@@ -57,7 +57,6 @@ class Cherche18RemixDoigtDecoupeTest {
         error("the page of the cut screen does not scroll")
     }
 
-
     /** One finger on [tag], moved straight up 120 dp in twelve steps, then lifted. */
     private fun slideUp(tag: String) {
         compose.onNodeWithTag(tag, useUnmergedTree = true).performTouchInput {
@@ -112,7 +111,7 @@ class Cherche18RemixDoigtDecoupeTest {
     private class Wave(val model: CutModel, val view: StemBoardView, val saved: MutableList<SongCuts>)
 
     /** Three minutes cut every bar, zoomed in until the line of bar 30 stands alone. */
-    private fun wave(): Wave {
+    private fun wave(zoom: Float = 60f): Wave {
         val song = 180L * BOARD_RATE
         val bars = (0 until song / bar).map { CutPiece(it * bar, (it + 1) * bar) }
         val saved = mutableListOf<SongCuts>()
@@ -124,7 +123,7 @@ class Cherche18RemixDoigtDecoupeTest {
             }
         }
         compose.waitForIdle()
-        compose.runOnIdle { v.zoomBy(60f, v.x(30 * bar)) }
+        compose.runOnIdle { v.zoomBy(zoom, v.x(30 * bar)) }
         compose.waitForIdle()
         return Wave(m, v, saved)
     }
@@ -174,5 +173,32 @@ class Cherche18RemixDoigtDecoupeTest {
         compose.waitForIdle()
         assertTrue(w.model.pieces[29].end < 30 * bar)
         assertTrue(w.model.canUndo)
+    }
+
+    /** The finger lands [offDp] beside the line of bar 30, thirty-odd dp a bar, and goes straight up. */
+    private fun upBesideTheLine(offDp: Int): Wave {
+        val w = wave(15f)
+        val at = w.view.x(30 * bar) + offDp * compose.density.density
+        compose.onNodeWithTag("cut_wave").performTouchInput {
+            down(Offset(at, height * 0.8f))
+            repeat(12) { moveBy(Offset(0f, -10.dp.toPx())) }
+            up()
+        }
+        compose.waitForIdle()
+        return w
+    }
+
+    @Test
+    fun slidingUpBesideALineLeavesTheCutsAsTheyWere() {
+        val w = upBesideTheLine(10)
+        assertEquals("the end of the piece, in beats", 120.0, w.model.pieces[29].end / 24_000.0, 0.01)
+        assertTrue("a cut was saved", w.saved.isEmpty())
+    }
+
+    @Test
+    fun slidingUpFarFromAnyLineLeavesTheCutsAsTheyWere() {
+        val w = upBesideTheLine(17)
+        assertEquals(120.0, w.model.pieces[29].end / 24_000.0, 0.01)
+        assertTrue(w.saved.isEmpty())
     }
 }

@@ -1207,6 +1207,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Le bout que je porte est celui qui est posé, même si un autre doigt touche un autre bout ou son « ⋯ ». »
 - Test : `Cherche18RemixDeuxDoigtsTest#thePieceCarriedIsTheOnePutEvenWhenAnotherFingerTouchesAnotherPiece` (témoins verts : `thePieceCarriedIsTheOnePutWhenAnotherFingerTouchesNothing`, `thePieceCarriedAloneIsTheOnePut`)
 
+### C18-remix-169 (gêne) : découpe : glisser vers le haut depuis une courbe ne fait pas défiler la page, et peut déplacer une coupe
+- Écran : « Découper la chanson », quand la page défile (jusqu'à 800 dp de place ; le téléphone de référence en laisse 700). Gestes : glisser le doigt vers le haut en partant de la grande courbe ou de la vue d'ensemble.
+- On voit : la page n'avance pas du tout (0 dp pour 120 dp de doigt). Parti juste à côté d'un trait, le même geste déplace la coupe d'un temps, et c'est enregistré. Contournement : défiler depuis la ligne « Mes. x à y » ; ↶ rend la coupe.
+- Cause : `remix/CutWave.kt:239-249` (distance parcourue, sans regarder la direction ; `moveTo` suit le doigt, puis le geste est gardé dans tous les cas) ; `:110-128` (la vue d'ensemble se recentre dès l'appui et garde le geste). Même famille que le 163.
+- Acceptation : « Glisser vers le haut fait défiler la page, même depuis la grande courbe, un trait ou la vue d'ensemble, et rien ne change dans mes coupes ; glisser de côté déplace toujours la chanson ou le trait. »
+- Test : `Cherche18RemixDoigtDecoupeTest#slidingUpFromTheBigCurveMovesThePage`, `#slidingUpFromTheBigCurveMovesThePageOnTheReferencePhone`, `#slidingUpFromTheWholeSongMovesThePage`, `#slidingUpBesideALineLeavesTheCutsAsTheyWere` (témoins verts : `slidingUpFromTheLineAboveTheCurveMovesThePage`, `slidingUpFromTheLineAboveTheCurveMovesThePageOnTheReferencePhone`, `slidingUpFarFromAnyLineLeavesTheCutsAsTheyWere`, `oneFingerAloneStillMovesTheLine`)
+
+### C18-remix-170 (détail) : découpe : pincer après avoir glissé un doigt sur un trait laisse la coupe déplacée
+- Écran : « Découper la chanson ». Gestes : un doigt se pose sur un trait et glisse un peu, le second arrive, on écarte pour zoomer.
+- On voit : l'image zoome, et la coupe est restée déplacée d'un temps (119 au lieu de 120). Contournement : ↶.
+- Cause : `remix/CutWave.kt:231-235` : le second doigt appelle `model.endMove()` (`remix/CutModel.kt:458`), qui enregistre le déplacement au lieu de le rendre. L'en-tête de `CutZoomGestureTest` promet l'inverse (« none of it leaves an undo step or a save behind »). Même famille que le 164.
+- Acceptation : « Zoomer à deux doigts ne change jamais mes coupes, même si le premier doigt a glissé sur un trait ; il n'y a rien à annuler. »
+- Test : `Cherche18RemixDoigtDecoupeTest#aPinchAfterASmallSlideOnALineLeavesTheCutsAsTheyWere` (témoins verts : `aPinchWithoutASlideLeavesTheCutsAsTheyWere`, `oneFingerAloneStillMovesTheLine`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

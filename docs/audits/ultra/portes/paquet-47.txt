@@ -187,3 +187,13 @@ filtre: rep restes-c *L27SessionSheetTest
 filtre: rep restes-c *CurvesFindTest
 filtre: rep restes-c *T13AutomationDrawTest
 filtre: rep restes-c *ScenariosRemiseTest
+zone: rep tuto-3 d1dfc38c37903895dc9fb887f970bb7fc371e0a0
+filtre: rep tuto-3 *RepTuto3*
+filtre: rep tuto-3 *RepTuto1*
+filtre: rep tuto-3 *RepTutoParties*
+filtre: rep tuto-3 *RhythmHeadTutoTest
+filtre: rep tuto-3 *TutoLot4Test
+filtre: rep tuto-3 com.pocketstudio.app.CountWordsTest
+filtre: rep tuto-3 *TutoReadabilityBudgetTest
+filtre: rep tuto-3 *Coquille2SeatTest
+filtre: rep tuto-3 com.pocketstudio.app.rhythm.*

@@ -1,0 +1,41 @@
+Écran 51 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  BPM » @ 73,114
+icône « A mes. 1/20 » ▾ @ 221,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+bouton ← « Plus  · Réglages » @ 294,180
+texte « Écran toujours allumé pendant la lecture » [coupé] @ 255,246
+bouton [allumé] @ 507,267
+texte « L'écran ne s'éteint pas tant que la musique joue. » @ 255,303
+titre « SON » @ 88,414
+texte « Battement à l'ouverture » @ 174,462
+texte « Deux battements de cœur en vibration quand l'appli s'ouvre. Rien si le téléphone est en silencieux. » @ 255,520
+bouton [allumé] @ 507,503
+texte « Volume du métronome : 50 % » @ 188,588
+curseur [état « 50 % », à 50 %, poignée @ 294,651] @ 294,651
+texte « Décompte avant d'enregistrer » @ 189,714
+bouton « Aucun » @ 100,777
+bouton « 1 mesure » [sélectionné] @ 237,777
+bouton « 2 mesures » @ 394,777
+bouton « Métronome pendant les prises » [sélectionné] @ 222,861
+texte « Mode du son » @ 107,924
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 120 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

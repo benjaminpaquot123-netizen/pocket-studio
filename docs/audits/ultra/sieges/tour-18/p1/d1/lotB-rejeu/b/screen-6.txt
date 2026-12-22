@@ -1,0 +1,7 @@
+Écran 6 (588x1278)
+texte « D'abord le modèle de séparation » @ 294,471
+texte « Pour séparer une chanson, l'appli télécharge d'abord son modèle : 174 Mo, une seule fois. » @ 294,573
+texte « Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix. » @ 294,645
+texte « Tu n'es pas en Wi-Fi : ces 174 Mo seront pris sur ton forfait mobile. » @ 294,717
+texte « Plus tard » @ 281,819
+bouton « Télécharger » @ 454,819

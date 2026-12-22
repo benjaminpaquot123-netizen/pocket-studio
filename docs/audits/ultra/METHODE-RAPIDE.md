@@ -118,7 +118,7 @@ Principe : **le quota achète du temps, jamais de la sécurité.** Tout ce qui a
 - **R3. Les tests rouges d'avance.** Pendant qu'un lot de la chaîne s'écrit, une discussion « tests seulement » écrit les tests rouges du lot suivant, sur la branche de ce lot (réglage « rouge d'abord », `docs/REGLES-CHEF.md`, ligne « Tri « rouge d'abord » (V6) »). Le réparateur les reprend tels quels. Gain prévu : 25 min par lot enchaîné (hypothèse). Et en fin de lot, la relecture neuve part en sous-agent dès le dernier « vert », pendant le self-test et la garde transverse ; si un contrôle fait changer le code, on relit le seul changement.
 - **R4. Moins de rouges.** Lots banc côte à côte, fichiers disjoints : relance des seules classes rouges dans le même job, dans un dossier de résultats à part (réglage 2), avec le nom d'artefact par tentative ; garde transverse par étiquette (réglage 4) ; `LiveSongRecorder` et `Coquille3SeatTest` stabilisés ; la garde de l'intégration jugée avant de lancer la CI ; jamais deux CI complètes sur le même sha.
 - **R5. Les fichiers chauds, juste après.** La découpe d'`AppRoot.kt` et de `RhythmViewModel.kt` reste après les réparations (`PLAN-REPARATIONS.md:199` tient : la faire au milieu coûterait plus que les 2 h qu'elle rendrait). Mais c'est le premier lot d'après : c'est elle qui empêche la prochaine série d'être lente.
-- **R6. Le lot coincé.** 45 min sans commit, ou deux fois le même échec : « rends la main », une discussion neuve reprend la branche ; cause pas claire : Fable (question 1 à Benjamin). Un lot se rend parce qu'il est coincé, jamais parce qu'il est cher.
+- **R6. Le lot coincé.** 45 min sans commit, ou deux fois le même échec : « rends la main », une discussion neuve reprend la branche ; cause pas claire : Fable, sans attendre (accord permanent de Benjamin, 2026-12-22, texte P7 au § 4). Un lot se rend parce qu'il est coincé, jamais parce qu'il est cher.
 - **R7. Le quota ne freine plus.** Le mode économie, le ratio et les seuils de coût cessent de décider (§ 4). Le prix se mesure et s'écrit toujours.
 
 Ce qui ne bouge pas : rien sur une base rouge ; rouge puis vert ; self-test, pré-vol, garde transverse, relecture neuve ; tester, trier et réparer jamais mélangés ; dix réparateurs au plus ; lots pleins ; deux équipes au plus par machine ; le chef ne travaille pas ; aucune APK ni BenStudio Test sans le « go » de Benjamin ; CI complète verte avant toute fusion vers main.
@@ -144,7 +144,7 @@ Plancher : la plus longue chaîne d'écriture, 13,1 h sans tests d'avance. À re
 - **P5, lots banc côte à côte** (`docs/REGLES-CHEF.md`, « Ordre à la reprise » : « un lot banc à la fois par une discussion neuve ») : « plusieurs lots banc à la fois quand leurs fichiers sont disjoints (`scripts/bench/lots-ouverts.sh --libres`), hors vague de testeurs (2026-12-22) ».
 - **P6, à l'essai, sans texte encore** : quatre ouvertures d'un coup, une fois ; sans 429 dans les journaux de départ, « toujours deux par deux » se retire par une ligne dans `docs/DECISIONS.md`.
 - **Ligne de fiche pour un lot en relais** (gabarit `GABARIT-FICHES-V3.md`) : « Base : intégration <sha> + têtes finies de <lot A> (<sha>), <lot B> (<sha>). Si l'un d'eux pousse une correction, fusionne sa tête avant ton « fini ». »
-- **Fable** : texte seulement après la réponse de Benjamin à la question 1.
+- **P7, Fable, accord permanent** (`docs/REGLES-CHEF.md`, « Chef d'orchestre », à la place de la fin de la ligne « Plafond à la reprise ») : « Fable (Benjamin, 2026-12-22 : « 1a » à la question « Fable quand un lot est coincé ou qu'une cause n'est pas claire : A) accord permanent, on te le signale en une ligne à chaque fois ») : quand un lot est coincé (même rouge ou même refus deux fois, 45 min sans commit) ou qu'une cause n'est pas claire après une vraie recherche, le chef ouvre Fable sans attendre, sur une discussion neuve à fiche courte, et le signale à Benjamin en une ligne. Hors de ces deux cas, son accord reste demandé. » Ancien texte à citer : « Fable : seulement sur une discussion neuve à fiche courte, après l'accord de Benjamin, signalée en une ligne. » et, dans « Rôles », « proposer Fable sur telle discussion pour tel sujet ; il décide (2026-11-14) ». Retour arrière : l'accord demandé à chaque fois.
 
 ## 5. À faire tout de suite par le chef, dans cet ordre
 
@@ -154,10 +154,10 @@ Plancher : la plus longue chaîne d'écriture, 13,1 h sans tests d'avance. À re
 4. Une discussion « tests seulement » écrit d'avance les tests rouges du lot suivant de la chaîne `AppRoot.kt`.
 5. Mesurer : durée de chaque porte et attente de chaque lot fini, dans `EN-COURS.md`, sur les trois premiers paquets ; comparer aux prévisions du § 3. Sans gain mesuré, la règle se retire par une ligne dans `docs/DECISIONS.md`.
 
-## 6. Questions pour Benjamin (lui seul peut répondre)
+## 6. Questions posées à Benjamin, et ses réponses (2026-12-22)
 
-1. Fable sur un lot coincé ou une cause pas claire : A) accord permanent, signalé en une ligne à chaque fois (recommandé : plus d'attente de sa réponse) ; B) accord demandé à chaque fois, comme aujourd'hui.
-2. GitHub Pro, environ 4 $ par mois : A) il le prend : 40 places de CI au lieu de 20, trois CI de front ne se ralentissent plus (47 min à plusieurs contre 24 seule) ; B) on reste à 20 : rien ne casse, les CI de fond sont plus lentes. Gain modeste : la CI tourne derrière l'entrée.
+1. « Fable quand un lot est coincé ou qu'une cause n'est pas claire : A) accord permanent, on te le signale en une ligne à chaque fois (recommandé : plus personne n'attend ta réponse) ; B) on te demande à chaque fois, comme aujourd'hui. » Réponse de Benjamin : **« 1a »**. Texte de règle proposé : P7 au § 4.
+2. « GitHub Pro, environ 4 dollars par mois : A) on reste comme ça (recommandé : le gain est petit, les vérifications de fond sont juste plus lentes) ; B) tu le prends : deux fois plus de places, les vérifications lancées ensemble ne se ralentissent plus. » Pas de réponse : l'option recommandée vaut (`docs/REGLES-CHEF.md`, « prends les décisions pour moi ») : on reste à 20 places. Retour arrière : il prend GitHub Pro quand il veut (47 min à plusieurs contre 24 seule, § 1.8).
 
 ## 7. Ce qui n'est pas vert
 

@@ -45,7 +45,16 @@ Vérifié dans les résultats : chacun des 38 filtres de `garde-classes.txt` (li
 
 L'attribution est celle mesurée par PAQUET-43 (même test, même message) ; elle n'a pas été rejouée ici.
 
-**Pas encore joués ici** : `TutoJourneyPart1Test`, `TutoJourneyPart2Test`, `TutoJourneyPart3Test` et `Coquille2SeatTest`, entrés dans `garde-classes.txt` après cette tête (18 rouges hérités du paquet 42, chez REP-CI-42), et `Tour10MotsTest` (rouge de REP-PARTAGE, vu par PAQUET-43).
+**Pas joués dans ce pré-vol** : `TutoJourneyPart1Test`, `TutoJourneyPart2Test`, `TutoJourneyPart3Test` et `Coquille2SeatTest`, entrés dans `garde-classes.txt` après cette tête (18 rouges hérités du paquet 42, chez REP-CI-42), et `Tour10MotsTest` (rouge de REP-PARTAGE, vu par PAQUET-43).
+
+## Fusion d'essai, jamais poussée : VERTE
+
+`7a7505209` plus `eq/rep-ci-42` `13c99d7f3`, `eq/rep-mix` `6c16760cf`, `eq/rep-partage` `be9db085f` et `eq/rep-coupe` `82f8a85c0`, sans conflit. Les trois lots de ce paquet passent avec les corrections attendues :
+
+- `:project-model:test` en entier : 0 rouge, 410 classes, 1 630 tests, 2 sautés.
+- `TutoJourneyPart1/2/3Test`, `Coquille2SeatTest`, `AccessibilityScanTest`, `Tour10MotsTest`, `RepMix*`, `RepPartage*`, `RepCoupe*` : 0 rouge, 16 classes, 170 tests, 1 sauté.
+
+Cet essai ne remplace pas le pré-vol entier, dû sur la vraie tête.
 
 ## À faire, dans l'ordre
 

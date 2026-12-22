@@ -1,1 +1,7 @@
-{}
+{
+  "Tu recevras un fichier %1$s par piste, sur tout le morceau : %2$s.": "Tüm şarkı boyunca her kanal için bir %1$s dosyası alacaksın: %2$s.",
+  "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "%2$s boyunca her kanal için bir %1$s dosyası alacaksın: %3$s.",
+  "Tu recevras un fichier %s par piste qui joue.": "Çalan her kanal için bir %s dosyası alacaksın.",
+  "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "Alınacak dosya yok: tüm kanallar boş ya da sessiz.",
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "Bu seçimle dışa aktarma %1$s yerine %2$s olur."
+}

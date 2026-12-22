@@ -2,6 +2,7 @@
 
 package com.pocketstudio.app.mixer
 
+import com.pocketstudio.model.partView
 import com.pocketstudio.model.i18n.inSentence
 import com.pocketstudio.ui.ScaledAlertDialog
 
@@ -118,7 +119,10 @@ fun laneModeText(lane: AutomationLane): String {
     return (listOf(mode) + extra).joinToString(" ")
 }
 
-/** F38-B, DIALOG-140: who plays where, each part of the song in order with the tracks lit in it. */
+/**
+ * F38-B, DIALOG-140: who plays where, each part of the song in order with the tracks heard in it: lit there, and with
+ * notes or a sound in that part (lot REP-MIX, T12-74: an empty track was said to play).
+ */
 fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> {
     val all = p.allScenes
     val acid = all.any { s -> s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } }
@@ -128,9 +132,25 @@ fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> {
     ) + p.instrumentTracks.map { com.pocketstudio.model.SongPart.inst(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) } +
         p.audioTracks.map { com.pocketstudio.model.SongPart.audio(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) }
     return p.song.mapIndexed { i, part ->
+        val filled = filledKeys(p, part)
         val label = all.getOrNull(part.scene)?.label?.takeIf { it.isNotBlank() }?.let { " · " + com.pocketstudio.model.Scene.shownLabel(it) }.orEmpty()
-        "${i + 1}. " + com.pocketstudio.model.Scene.NAMES.getOrElse(part.scene) { "?" } + label to tracks.filter { part.plays(it.first) }.map { it.second }
+        "${i + 1}. " + com.pocketstudio.model.Scene.NAMES.getOrElse(part.scene) { "?" } + label to tracks.filter { part.plays(it.first) && it.first in filled }.map { it.second }
     }
+}
+
+/** The keys of the tracks with something to play in [part]: a hit, a note, a sound; a frozen track plays through its audio track. */
+private fun filledKeys(p: Project, part: com.pocketstudio.model.SongPart): Set<String> {
+    val v = p.partView(part)
+    val frozen = com.pocketstudio.model.Freeze.frozenIds(p)
+    val keys = HashSet<String>()
+    if (v.drums.lanes.any { lane -> lane.hits.keys.any { it < v.drums.steps } }) keys += com.pocketstudio.model.SongPart.DRUMS
+    if (v.acid.steps.take(v.acid.length.coerceAtLeast(0)).any { it.gate }) keys += com.pocketstudio.model.SongPart.ACID
+    p.instrumentTracks.forEach { t ->
+        val notes = if (t.id == 0) v.synthNotes else v.tracks.firstOrNull { it.id == t.id }?.notes
+        if (t.id !in frozen && notes?.notes?.isNotEmpty() == true) keys += com.pocketstudio.model.SongPart.inst(t.id)
+    }
+    p.audioTracks.forEach { if (it.clip != null) keys += com.pocketstudio.model.SongPart.audio(it.id) }
+    return keys
 }
 
 /**

@@ -1,1 +1,7 @@
-{}
+{
+  "Tu recevras un fichier %1$s par piste, sur tout le morceau : %2$s.": "곡 전체를 트랙마다 %1$s 파일 하나씩 받아요: %2$s.",
+  "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "%2$s 길이로 트랙마다 %1$s 파일 하나씩 받아요: %3$s.",
+  "Tu recevras un fichier %s par piste qui joue.": "소리 나는 트랙마다 %s 파일 하나씩 받아요.",
+  "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "받을 파일이 없어요: 모든 트랙이 비었거나 뮤트됐어요.",
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "이렇게 고르면 내보내기가 %1$s에서 %2$s로 바뀌어요."
+}

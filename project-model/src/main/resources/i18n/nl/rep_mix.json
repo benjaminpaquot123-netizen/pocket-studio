@@ -1,1 +1,7 @@
-{}
+{
+  "Tu recevras un fichier %1$s par piste, sur tout le morceau : %2$s.": "Je krijgt één %1$s-bestand per spoor, over het hele nummer: %2$s.",
+  "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "Je krijgt één %1$s-bestand per spoor, over %2$s: %3$s.",
+  "Tu recevras un fichier %s par piste qui joue.": "Je krijgt één %s-bestand per spoor dat speelt.",
+  "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "Geen bestand te krijgen: alle sporen zijn leeg of gedempt.",
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "Met deze keuze gaat de export van %1$s naar %2$s."
+}

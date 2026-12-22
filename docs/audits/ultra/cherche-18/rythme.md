@@ -2661,6 +2661,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : « J'ajoute une couche à un pad rogné : en frappant fort, j'entends mon deuxième son en entier (ou l'appli me dit pourquoi elle ne le prend pas). »
 - Test rouge : `Cherche18RythmeCouchesRogneesTest#aLayerOfATrimmedPadIsNotCutAtItsMarks` (témoin vert : `#control_aLayerOfAWholePadIsHeardWhole`). Le test recalcule la coupe d'après les réglages envoyés : une réparation dans le moteur (région par couche) demande un test hôte à côté de `testPadLayers` (engine/host-tests/studio_tests.inc:634) ; un refus doit être dit.
 
+### C18-rythme-339 (gêne) « Réglages du son » reste affiché sur une piste jouée par un sample ou la 808, et ne change rien
+- Écran : Sons, Mode Pro, une piste jouée par un sample, un vrai instrument ou la 808.
+- Gestes : Choisir un sample (ou « Basse 808 ») pour la piste, descendre à « Réglages du son », tourner « Coupure » ou changer « Forme d'onde ». Même chemin par le menu de la piste, « Régler le son (filtre, enveloppe…) ».
+- Vu : Toute la carte est là, les curseurs bougent, une étape d'annulation s'ajoute, mais le son entendu ne change pas : ce sont les réglages du synthé, qui ne joue pas. Avec Plaits, la même carte est bien rangée.
+- Cause : `synth/SynthScreen.kt:565` (`SoundSections`) ne range la carte que pour Plaits (`synthEngine != 1`), pas pour 2 (sample), 3 (vrai instrument) ni 4 (808) ; `rhythm/RhythmViewModel.kt:9760` (`setSynthParam`) n'écrit que `track.synth` ; `engine/src/main/cpp/core/InstrumentTrack.h:110-115` (`noteOn`) joue le sample, l'instrument ou la 808 à la place du synthé. `applySynthPreset`, juste après `setSynthParam`, connaît le cas et ramène la piste au synthé. Limite : une piste « Sample » sans son choisi joue encore son synthé, la carte doit y rester.
+- Acceptation : Quand ma piste joue un sample, un vrai instrument ou la 808, je ne vois plus de réglages qui ne changent rien ; je vois ceux du son que j'entends.
+- Tests rouges : `Cherche18RythmeReglagesMuetsTest#aTrackPlayedByASoundFileDoesNotShowTheSynthsSettings`, `#aTrackPlayedByThe808DoesNotShowTheSynthsSettings` (témoins verts : synthé, Plaits, sample sans son)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2713,4 +2721,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 20 graves, 203 gênes, 110 détails, 21 soupçons
+Total : 20 graves, 204 gênes, 110 détails, 21 soupçons

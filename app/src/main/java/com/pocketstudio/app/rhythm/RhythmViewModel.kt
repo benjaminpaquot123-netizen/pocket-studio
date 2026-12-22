@@ -9468,6 +9468,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val countsIn = !_transport.value.playing && countIn > 0 && (NativeEngine.isAvailable || liveCountInForTest)
         _recording.value = true
         if (!countsIn) _liveTaking.value = true
+        takeStartedPlay = !_transport.value.playing
         AppLog.add("Enregistrement en direct")
         if (!_transport.value.playing) {
             _transport.value = _transport.value.copy(playing = true)
@@ -9479,6 +9480,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             PlaybackService.start(getApplication())
         }
     }
+
+    /** T12-69: the live take started the music: its « Arrêter » stops both. Music already playing goes on. */
+    private var takeStartedPlay = false
 
     /** REV-66: the live take really records (a take started stopped counts in first: its chronometer waits). */
     private val _liveTaking = MutableStateFlow(false)
@@ -9836,6 +9840,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun recordTake(source: com.pocketstudio.app.record.TakeSource, melody: Boolean = false) {
         if (_recording.value) {
             stopRecordingTake()
+            if (takeStartedPlay && _transport.value.playing) togglePlay()
             return
         }
         if (_audioRecording.value != null || performanceTaking) return

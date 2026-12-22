@@ -311,7 +311,9 @@ fun MixerScreen(
             LimiterLine { meters().getOrElse(LIMITER_METER) { 1f } }
             // With a target the limiter works on purpose: lowering the master would only raise its gain.
             if (target == com.pocketstudio.model.TargetChoice.OFF) LimiterHint({ meters().getOrElse(LIMITER_METER) { 1f } }, masterDb, actions.setMasterDb)
-            MasterLoudnessPanel(loudness, target, freeLufs, styleLufs, actions.chooseTarget, styleName)
+            MasterLoudnessPanel(loudness, target, freeLufs, styleLufs, actions.chooseTarget, styleName) {
+                (automation.playStep?.invoke() ?: -1) >= 0 || (automation.playSongStep?.invoke() ?: -1) >= 0
+            }
             MasterProPanel(actions.pro) { meters().getOrElse(LIMITER_METER) { 1f } }
             var open by rememberSaveable { mutableStateOf(false) }
             // Tour 14, N34: a tutorial step asking for a master effect unfolds them (the user may fold them again).
@@ -905,7 +907,7 @@ internal fun ExportCard(
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         // Audit ultra round 3 (n° 10, seats A d 4, F b 26): the target chosen here too, not five swipes away in the master's card.
-        if (export.what != ExportWhat.Stems) target?.let { TargetPicker(it, { c -> actions.chooseTarget(c, null) }, "export_target", enabled = !export.running) }
+        if (export.what != ExportWhat.Stems) target?.let { TargetPicker(it, { c -> actions.chooseTarget(c, null) }, "export_target", enabled = !export.running, loop = export.what == ExportWhat.Loop) }
         if (export.what != ExportWhat.Stems) {
             Text(tr("Fondu de fin"), style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -970,7 +972,8 @@ internal fun ExportCard(
                 export.noLimiter -> tr("Le mix garde sa marge, sans limiteur. En WAV, fichier 32 bits flottants : rien n'est écrêté.")
                 else -> null
             }
-            pro?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
+            // Packet 43: a running export locks these choices: their explanation folds, « Annuler » comes up whole.
+            pro?.takeIf { !export.running }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
             // Lot E: the file's final form (rate, bits, dither, range, start and end, stems, tags, report).
             com.pocketstudio.app.export.ExportOptionsPanel(export, hasSong, actions.pro)
         }

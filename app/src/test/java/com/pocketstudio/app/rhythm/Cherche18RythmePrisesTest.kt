@@ -7,6 +7,8 @@ import com.pocketstudio.app.live.TakeUi
 import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.model.*
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -273,5 +275,107 @@ class Cherche18RythmePrisesTest {
         vm.recordCell(SongPart.audio(vm.project.value.audioTracks.last().id), 1)
         assertNull("no recording", vm.cellRecording.value)
         assertTrue("nothing said, music started: ${vm.transport.value.playing}", vm.notice.value != null)
+    }
+
+    /** « Écrire une mélodie pour moi »: as many bars as the message says. */
+    @Test
+    fun theMelodyWrittenForMeHasTheBarsItSays() {
+        val vm = vm()
+        vm.addTrackOf(TrackKind.Melody, write = true)
+        val said = Regex("(\\d+) mesures").find(vm.notice.value.orEmpty())?.groupValues?.get(1)?.toInt()
+        assertNotNull("said: ${vm.notice.value}", said)
+        val p = vm.project.value
+        assertEquals("bars written against bars said", said, p.instrumentTracks.last().notes.steps / p.stepsPerBar)
+    }
+
+    /** The same in 3/4: the clip holds whole bars. */
+    @Test
+    fun theMelodyWrittenForMeInThreeFourHoldsWholeBars() {
+        val vm = vm { it.copy(beatsPerBar = 3) }
+        vm.addTrackOf(TrackKind.Melody, write = true)
+        val p = vm.project.value
+        assertEquals("steps past the last whole bar", 0, p.instrumentTracks.last().notes.steps % p.stepsPerBar)
+    }
+
+    /** Three parts, « Jouer depuis » the third, stopped. */
+    private fun songFromItsThirdPart(): RhythmViewModel {
+        val vm = vm()
+        vm.playingForTest = false
+        vm.toggleHit(0, 0); vm.duplicateScene()
+        vm.toggleHit(0, 4); vm.duplicateScene()
+        vm.toggleHit(0, 8); vm.selectScene(0)
+        listOf(0, 1, 2).forEach(vm::addSongPart)
+        vm.playSongPart(2)
+        assertEquals(2, vm.playFrom.value)
+        return vm
+    }
+
+    private fun threeScenes(p: Project) = p.copy(scenes = listOf(
+        Scene("A", p.drums.toggle(0, 0)), Scene("B", p.drums.toggle(1, 4)), Scene("C", p.drums.toggle(2, 8))), scene = 0, drums = p.drums.toggle(0, 0)).sanitized()
+
+    /** A part put in before the start point: ▶ still starts from the same part. */
+    @Test
+    fun thePlayPointFollowsItsPartWhenOneIsPutInBefore() {
+        val vm = songFromItsThirdPart()
+        vm.insertSongPart(0, 0)
+        assertEquals(listOf(0, 0, 1, 2), vm.project.value.song.map { it.scene })
+        assertEquals("▶ starts from the part of scene", 2, vm.project.value.song[vm.playFrom.value].scene)
+    }
+
+    /** A part removed before the start point: ▶ still starts from the same part. */
+    @Test
+    fun thePlayPointFollowsItsPartWhenOneIsRemovedBefore() {
+        val vm = songFromItsThirdPart()
+        vm.removeSongPart(0)
+        val starts = mutableListOf<String>()
+        vm.playStartsForTest = starts
+        vm.togglePlay()
+        assertEquals(listOf("song 1"), starts)
+    }
+
+    /** The mod wheel learnt on a setting: listed, it moves the setting. */
+    @Test
+    fun aLearntModWheelMovesItsSetting() {
+        val vm = vm()
+        vm.learn(AutoTarget(AutoTarget.VOLUME, 0))
+        vm.midiControl(0, 1, 64)
+        assertTrue("not learnt", vm.project.value.midiMap.any { it.controller == 1 })
+        vm.midiControl(0, 1, 0)
+        assertEquals(0f, vm.project.value.mixer.channels[0].volume, 0.01f)
+    }
+
+    /** The same with an ordinary knob. */
+    @Test
+    fun control_aLearntKnobMovesItsSetting() {
+        val vm = vm()
+        vm.learn(AutoTarget(AutoTarget.VOLUME, 0))
+        vm.midiControl(0, 20, 64)
+        vm.midiControl(0, 20, 0)
+        assertEquals(0f, vm.project.value.mixer.channels[0].volume, 0.01f)
+    }
+
+    /** The first track deleted, then the track shown: the screen shows a track that exists. */
+    @Test
+    fun deletingTheTrackShownNeverShowsTheDeletedFirstTrack() {
+        val vm = vm { p -> p.addTrack("Deux", 0)!!.addTrack("Trois", 0)!! }
+        val (second, third) = vm.project.value.instrumentTracks.map { it.id }.filter { it != 0 }
+        vm.deleteTrack(0)
+        assertTrue("the first track is gone from the lists", vm.project.value.firstTrackDeleted)
+        assertEquals("another track is shown", second, vm.selectedTrack.value)
+        vm.selectTrack(third)
+        vm.deleteTrack(third)
+        assertEquals("the track shown", second, vm.selectedTrack.value)
+    }
+
+    /** « À partir de la partie … » then this part moved: the take starts from the part chosen. */
+    @Test
+    fun recordingFromAPartFollowsThisPartOnceMoved() {
+        val vm = vm(::threeScenes)
+        vm.session.edit { it.copy(song = listOf(SongPart(0), SongPart(1), SongPart(2))) }
+        vm.setRecordTarget(RecordTarget(true, 2)); pass(100)
+        vm.moveSongPart(2, 0)
+        assertEquals("the order of the scenes", listOf(2, 0, 1), vm.project.value.song.map { it.scene })
+        pass(100)
+        assertEquals("the part the take starts from", 2, vm.project.value.song[runBlocking { vm.recordTarget.first() }.fromPart].scene)
     }
 }

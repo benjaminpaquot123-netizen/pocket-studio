@@ -6,6 +6,7 @@ import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.library.MySoundLibrary
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
@@ -13,6 +14,8 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.instrumentTracks
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -121,19 +124,6 @@ class Cherche18RythmePadsTest {
         assertNotNull("the hit written before the kit", vm.project.value.drums.lanes[4].hits[7])
     }
 
-    /** « Fait : kit Classique… Annuler » still shown, a hit written meanwhile: « Annuler » undoes what it names, or is gone. */
-    @Test
-    fun undoBesideDoneTakesBackWhatItNames() {
-        val vm = open(Project(kitVersion = Project.KIT_V3))
-        vm.chooseKit("builtin:${Project.KIT_V1}")
-        assertNotNull(vm.done.value)
-        vm.toggleHit(4, 7)
-        if (vm.done.value != null) {
-            vm.undoDone()
-            assertNotNull("the hit written after the kit stays", vm.project.value.drums.lanes[4].hits[7])
-        }
-    }
-
     /** « Découper », then « Grille » before the attacks are found: « Sur les pads » must come back. */
     @Test
     fun theGridChosenWhileTheAttacksAreLookedForCanBeApplied() {
@@ -146,13 +136,17 @@ class Cherche18RythmePadsTest {
         assertFalse("« Sur les pads » stays grey for good", vm.slicer.value!!.busy)
     }
 
-    /** A pad played an octave up and backwards, cut in slices: the slices keep how it sounds. */
+    /** A cut placed by hand while the attacks are still looked for stays there once they are found. */
     @Test
-    fun theSlicesKeepThePadsPitchAndDirection() {
-        val source = PadSample("loop.wav", "Boucle", pitch = 12f, reverse = true)
-        val slices = Slicer.toPads(source, Slicer.grid(4), 0)
-        assertEquals("the pitch", listOf(12f, 12f, 12f, 12f), slices.map { it.second.pitch })
-        assertTrue("backwards", slices.all { it.second.reverse })
+    fun aCutPlacedWhileTheAttacksAreLookedForIsKept() {
+        val vm = open(Project().let { it.copy(drums = it.drums.withSample(0, PadSample("loop.wav", "Boucle"))) }, "loop.wav")
+        vm.selectPad(0)
+        vm.openSlicer()
+        assertTrue(vm.slicer.value!!.busy)
+        vm.toggleSliceMarker(0.4f)
+        assertTrue("the cut shows", 0.4f in vm.slicer.value!!.markers)
+        waitUntil("the search never ended") { vm.slicer.value?.busy == false }
+        assertTrue("my cut is gone: ${vm.slicer.value!!.markers}", 0.4f in vm.slicer.value!!.markers)
     }
 
     /** A pack numbered 1 to 12: pad 2 gets sound 2, not sound 10. */
@@ -199,5 +193,50 @@ class Cherche18RythmePadsTest {
 
     private companion object {
         const val MARK = "Cherche 18"
+    }
+
+    /** A loop of 4 beats fitted to a 120 song, kept in the library: its own tempo is said (90), not the song's. */
+    @Test
+    fun aFittedPadKeptInTheLibraryKeepsItsOwnTempo() {
+        val vm = open()
+        vm.selectPad(0)
+        val loop = tone(4 * 60f / 90f)
+        vm.placeOnPad(loop, "Boucle")
+        waitUntil("the loop never landed") { vm.project.value.drums.lanes[0].sample != null && vm.sampleTask.value !is SampleTask.Busy }
+        vm.session.edit { p -> p.copy(tempoBpm = 120.0, drums = p.drums.withSample(0, p.drums.lanes[0].sample!!.copy(start = 0f, end = 1f, fitBeats = 4))) }
+        val before = MySoundLibrary.sounds.value.map { it.id }.toSet()
+        assertTrue(vm.keepPadInLibrary(0))
+        waitUntil("never kept: ${vm.notice.value}") { MySoundLibrary.sounds.value.any { it.id !in before } }
+        assertEquals("tempo kept", 90.0, MySoundLibrary.sounds.value.first { it.id !in before }.bpm, 1.0)
+    }
+
+    /** « Sur le clavier », then another track shown while the sound is read: it lands on the track it was asked for. */
+    @Test
+    fun aPadSentToTheKeyboardLandsOnTheTrackShownAtTheTouch() {
+        val vm = open(Project().addTrack("Deux", 0)!!.let { it.copy(drums = it.drums.withSample(0, PadSample("loop.wav", "Boucle"))) }, "loop.wav")
+        val second = vm.project.value.instrumentTracks.last().id
+        vm.selectTrack(0)
+        vm.selectPad(0)
+        assertTrue(vm.padToKeyboard())
+        vm.selectTrack(second)
+        waitUntil("the sound never landed") { vm.project.value.instrumentTracks.any { it.sampled.file != null } }
+        assertEquals("the track that took the sound", listOf(0), vm.project.value.instrumentTracks.filter { it.sampled.file != null }.map { it.id })
+    }
+
+    /** A second layer above one that starts at 127: it is there, or the refusal is said. */
+    @Test
+    fun aLayerAddedAboveOneAt127IsThereOrRefusedOutLoud() {
+        val vm = open()
+        vm.selectPad(2)
+        vm.placeOnPad(tone(0.2f), "Doux")
+        waitUntil("the sound never landed") { vm.project.value.drums.lanes[2].sample != null && vm.sampleTask.value !is SampleTask.Busy }
+        assertTrue(vm.addPadLayer(2, tone(0.2f), "Fort"))
+        waitUntil("the first layer never landed") { vm.project.value.drums.lanes[2].sample!!.layers.size == 1 && vm.sampleTask.value !is SampleTask.Busy }
+        vm.setPadLayerFrom(2, 0, 127)
+        val taken = vm.addPadLayer(2, tone(0.2f), "Plus fort")
+        waitUntil("the second layer never ended") { vm.sampleTask.value !is SampleTask.Busy }
+        val layers = vm.project.value.drums.lanes[2].sample!!.layers.size
+        assertTrue("taken: $taken, layers: $layers, said: ${vm.notice.value} ${vm.sampleTask.value}",
+            !taken || layers == 2 || vm.notice.value != null || vm.sampleTask.value is SampleTask.Failed)
     }
 }

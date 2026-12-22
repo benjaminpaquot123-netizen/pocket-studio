@@ -5,15 +5,20 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.pinch
 import com.pocketstudio.app.instruments.InstrumentPanel
 import com.pocketstudio.app.instruments.InstrumentUi
 import com.pocketstudio.model.MultiInstruments
@@ -27,6 +32,7 @@ import com.pocketstudio.model.Hit
 import com.pocketstudio.model.InstrumentChoice
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.StudioDrums
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
@@ -95,6 +101,48 @@ class Cherche18RythmeEcransTest {
         assertFalse("said « $said » while it stops", said == tr("Écouter"))
     }
 
+    /** Where in the sound the last touch of the wave fell. */
+    private var touchedAt = -1f
+
+    /** « Découper » on two halves, the wave pinched [times] times around its middle, then touched at [x] of its width. */
+    private fun cutsAfterATouch(times: Int, x: Float): List<Float> {
+        val project = Project(drums = DrumPattern().withSample(0, PadSample("b.wav", "Boucle")))
+        val info = SampleInfo(2.0, FloatArray(4096) { if (it % 2 == 0) -0.5f else 0.5f })
+        var cuts by mutableStateOf(listOf(0f, 0.5f))
+        touchedAt = -1f
+        compose.setContent {
+            PocketStudioTheme {
+                PadSoundCard(project, 0, PadSoundUi(mapOf("b.wav" to info), slicer = SlicerUi("b.wav", markers = cuts)),
+                    RhythmActions(toggleSliceMarker = { touchedAt = it; cuts = Slicer.toggle(cuts, it) }))
+            }
+        }
+        repeat(times) {
+            compose.onNodeWithTag("slicer_wave").performTouchInput {
+                pinch(Offset(centerX - 40f, centerY), Offset(20f, centerY), Offset(centerX + 40f, centerY), Offset(right - 20f, centerY))
+            }
+            compose.waitForIdle()
+        }
+        compose.onNodeWithTag("slicer_wave").performTouchInput { click(Offset(width * x, centerY)) }
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
+        return cuts
+    }
+
+    /** Zoomed on a cut, a touch a quarter of the screen beside it adds a cut there: the first one stays. */
+    @Test
+    fun zoomedInATouchBesideACutKeepsIt() {
+        val cuts = cutsAfterATouch(times = 6, x = 0.75f)
+        assertTrue("zoomed: $touchedAt", touchedAt > 0.5f && touchedAt < 0.6f)
+        assertTrue("touched at $touchedAt, the cut a quarter of the screen away is gone: $cuts", 0.5f in cuts)
+    }
+
+    /** The same place of the wave, not zoomed. */
+    @Test
+    fun control_aTouchBesideACutAddsOne() {
+        val cuts = cutsAfterATouch(times = 0, x = 0.75f)
+        assertTrue("$cuts", 0.5f in cuts && cuts.size == 3)
+    }
+
     private fun pads(change: (DrumLane) -> DrumLane): Project {
         val lanes = List(DrumPattern().lanes.size) { DrumLane() }.toMutableList()
         lanes[1] = change(lanes[1])
@@ -134,5 +182,80 @@ class Cherche18RythmeEcransTest {
         compose.waitForIdle()
         compose.onNodeWithTag("resample_confirm").assertExists()
         compose.onNodeWithText("« ${padName(p, 1)} »", substring = true).assertExists()
+    }
+
+    private var now by mutableStateOf(4)
+
+    /** Two bars playing, « Suivre » on, a hit on the first step of each. */
+    private fun twoBarsPlaying() {
+        val lanes = List(DrumPattern().lanes.size) { if (it == 0) DrumLane(mapOf(0 to Hit(), 16 to Hit())) else DrumLane() }
+        compose.setContent {
+            PocketStudioTheme {
+                RhythmScreen(project = Project(drums = DrumPattern(steps = 32, lanes = lanes)), transport = TransportUi(playing = true, selectedPad = 0),
+                    live = { LiveUi(currentStep = now) }, canUndo = false, canRedo = false, actions = RhythmActions())
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun count(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().size
+
+    /** A hit's settings opened while the music plays stay open when the playhead enters the next bar. */
+    @Test
+    fun aHitsSettingsStayOpenWhileTheMusicPlays() {
+        twoBarsPlaying()
+        compose.onNodeWithTag("step_0").performScrollTo().performTouchInput { longClick() }
+        compose.waitForIdle()
+        assertEquals("the sheet opens", 1, count("roll_menu"))
+        now = 20
+        compose.waitForIdle()
+        assertEquals("the sheet closed by itself", 1, count("roll_menu"))
+    }
+
+    /** « Force »: the bar touched stays under the finger, as with the other tools. */
+    @Test
+    fun theForceToolHoldsTheBarTouched() {
+        twoBarsPlaying()
+        compose.onNodeWithText(tr("Force")).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("step_0").performScrollTo().performTouchInput { click() }
+        now = 20
+        compose.waitForIdle()
+        assertEquals("the page turned under the finger", 1, count("step_0"))
+    }
+
+    /** An ordinary touch on a cell holds its bar. */
+    @Test
+    fun control_aCellTouchedHoldsItsBar() {
+        twoBarsPlaying()
+        compose.onNodeWithTag("step_0").performScrollTo().performTouchInput { click() }
+        now = 20
+        compose.waitForIdle()
+        assertEquals(1, count("step_0"))
+    }
+
+    private fun padSound(project: Project, lane: Int, slicer: SlicerUi? = null) = compose.setContent {
+        PocketStudioTheme {
+            PadSoundCard(project, lane, PadSoundUi(mapOf("b.wav" to SampleInfo(2.0, FloatArray(4096) { if (it % 2 == 0) -0.5f else 0.5f })), slicer = slicer), RhythmActions())
+        }
+    }
+
+    /** « Découper » on the last pad with eight slices drawn: never « one slice, add cuts ». */
+    @Test
+    fun slicingTheLastPadDoesNotAskForMoreCuts() {
+        val last = DrumPattern.PAD_COUNT - 1
+        padSound(Project(drums = DrumPattern().withSample(last, PadSample("b.wav", "Boucle"))), last,
+            SlicerUi("b.wav", markers = Slicer.grid(8), mode = SliceMode.Grid))
+        compose.onNodeWithText(tr("Une seule tranche : ajoute des coupes.")).assertDoesNotExist()
+    }
+
+    /** « Revenir au son … » names the sound that comes back. */
+    @Test
+    fun goingBackNamesTheSoundThatComesBack() {
+        val kit = StudioDrums.with808Kit(Project(), "trap")!!
+        val lane = kit.padVoices.keys.first { padName(kit, it) != tr(DrumKitInfo.names[it]) }
+        padSound(kit.copy(drums = kit.drums.withSample(lane, PadSample("b.wav", "Ma voix"))), lane)
+        val said = compose.onNodeWithTag("remove_sample").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
+        assertEquals(tr("Revenir au son %s", padName(kit, lane)), said)
     }
 }

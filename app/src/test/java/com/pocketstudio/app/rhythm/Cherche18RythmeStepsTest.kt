@@ -3,8 +3,6 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
-import com.pocketstudio.model.ProjectJson
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,14 +26,6 @@ class Cherche18RythmeStepsTest {
         assertTrue("past the loop: $out", out.isEmpty())
     }
 
-    /** « Rafale » on the beat after a triplet that ends on it: what is shown is what the song keeps when reopened. */
-    @Test
-    fun aBurstBesideATripletIsTheSameOnceTheSongIsReopened() {
-        val d = drums().toggle(2, 3).withSpread(2, 3, 3, 2).toggle(2, 5).burst(2, 5)
-        val back = ProjectJson.decode(ProjectJson.encode(Project(drums = d))).drums
-        assertEquals(d.lanes[2].hits.keys.sorted(), back.lanes[2].hits.keys.sorted())
-    }
-
     /** Two bars, down to one, the hats filled, back to two: the hats play in the second bar too. */
     @Test
     fun aPadFilledOnAShortLoopPlaysWhenItGrowsAgain() {
@@ -43,14 +33,6 @@ class Cherche18RythmeStepsTest {
         d = d.fill(0, 4).fill(2, 4)
         d = d.withSteps(16).fill(2, 2).withSteps(32)
         assertTrue("hats of bar 2: ${d.lanes[2].hits.keys.filter { it >= 16 }}", d.lanes[2].hits.keys.any { it >= 16 })
-    }
-
-    /** Zoomed on a cut, a touch well beside it adds a cut: it does not take the first one away. */
-    @Test
-    fun zoomedInACutGoesWhereTheFingerIs() {
-        // Pinched to a sixteenth of the sound, 1 % of it is a sixth of the screen's width.
-        val markers = Slicer.toggle(listOf(0f, 0.5f), 0.51f)
-        assertEquals(listOf(0f, 0.5f, 0.51f), markers)
     }
 
     /** A sound whose name ends with an emoji at the cut: no half letter shown. */

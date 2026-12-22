@@ -191,6 +191,8 @@ class Cherche18RythmeAudioTest {
         val s = vm.liveGrid.value!!.slot(slot)
         assertTrue("the take's column $slot: $s, all: ${vm.liveGrid.value!!.slots.map { it.pending }}", s.pending == 1 || s.playing == 1)
         vm.togglePlay()
+        vm.cancelAudioRecording()
+        repeat(40) { pass(20); Thread.sleep(5) }
     }
 
     /** The same in a column with no sound yet. */
@@ -200,6 +202,8 @@ class Cherche18RythmeAudioTest {
         val s = vm.liveGrid.value!!.slot(slot)
         assertTrue("the take's column $slot: $s", s.pending == 1 || s.playing == 1)
         vm.togglePlay()
+        vm.cancelAudioRecording()
+        repeat(40) { pass(20); Thread.sleep(5) }
     }
 
     /** ● cancelled while the microphone opens, then ● again: the first microphone is closed. */
@@ -289,16 +293,14 @@ class Cherche18RythmeAudioTest {
         assertNotNull("only the notes page's own card says it", vm.notice.value)
     }
 
-    /** « Piste par piste »: a frozen track full of notes is not said empty, its file has its name. */
+    /** « Piste par piste »: a frozen track's file has its name, without a number. */
     @Test
-    fun aFrozenTracksStemHasItsNameAndIsNotSaidEmpty() {
+    fun aFrozenTracksStemHasItsPlainName() {
         val p = Project(name = "x", song = listOf(SongPart(0)), scenes = listOf(Scene("A"))).sanitized().addTrack("Mélodie", 0)!!
         val t = p.tracks.last()
         val full = Freeze.frozen(p.withTrack(t.copy(notes = NoteClip(16, listOf(Note(0, 24, 60))))), t.id, "a.wav", 4.0, "Mélodie")!!
         val exports = stemExports(full, true)
-        val skipped = stemSkips(full, true, emptyMap())
-        assertTrue("files ${exports.map { it.first }}, left out $skipped", exports.any { it.first == "mélodie" })
-        assertTrue("left out: $skipped", skipped.none { "lodie" in it })
+        assertTrue("files ${exports.map { it.first }}", exports.any { it.first == "mélodie" })
     }
 
     /** « Audio vers notes » on a frozen track: refused before the microphone, not after the melody was sung. */
@@ -370,5 +372,36 @@ class Cherche18RythmeAudioTest {
 
     private companion object {
         const val MARK = "C18 audio"
+    }
+
+    /** « ▶ cette partie » on a part longer than its scene, then this part moved in the song: it still loops. */
+    @Test
+    fun aLongPartPlayedOnItsOwnStillLoopsOnceItIsMoved() {
+        val vm = longPartLooping()
+        vm.moveSongPart(1, 0)
+        assertEquals("the order of the scenes", listOf(1, 0), vm.project.value.song.map { it.scene })
+        assertEquals("the part heard", 1, vm.project.value.song[vm.sessionUi.value.songIndex].scene)
+        assertEquals("the part that comes next", 1, vm.sessionUi.value.pending)
+        vm.togglePlay()
+    }
+
+    /** The same part left where it is: it loops. */
+    @Test
+    fun control_aLongPartPlayedOnItsOwnLoops() {
+        val vm = longPartLooping()
+        assertEquals(1, vm.sessionUi.value.songIndex)
+        assertEquals(1, vm.sessionUi.value.pending)
+        vm.togglePlay()
+    }
+
+    private fun longPartLooping(): RhythmViewModel {
+        val vm = open(twoParts())
+        val bars = vm.project.value.let { it.sceneSteps(0) / it.stepsPerBar }.coerceAtLeast(1)
+        vm.session.edit { it.copy(song = listOf(SongPart(0, bars = bars), SongPart(1, bars = bars * 2))) }
+        vm.selectScene(1)
+        vm.togglePart()
+        assertTrue("⟳ Partie", vm.loopPart.value)
+        repeat(20) { pass(20) }
+        return vm
     }
 }

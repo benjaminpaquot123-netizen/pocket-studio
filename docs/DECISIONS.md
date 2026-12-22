@@ -2172,3 +2172,4 @@
 - 2026-12-22 · lot « restes-a » (rep) : 6 décision(s) dans `docs/decisions/rep-restes-a.md`
 - 2026-12-22 · lot « restes-c » (rep) : 8 décision(s) dans `docs/decisions/rep-restes-c.md`
 - 2026-12-22 · lot « tuto-3 » (rep) : 12 décision(s) dans `docs/decisions/rep-tuto-3.md`
+- 2026-12-22 · lot « synthe » (rep) : 12 décision(s) dans `docs/decisions/rep-synthe.md`

@@ -1157,6 +1157,54 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : une version ramenée joue chaque voix sur sa partie.
 - Test rouge : `Cherche18RythmeModelOublisTest#aVersionPutBackAfterASwapKeepsTheVoiceOnItsPart` (témoin vert : `#control_theVoiceStaysWithItsPart`).
 
+### C18-rythme-149 (gêne) Ajouter ou supprimer une piste pendant la lecture fait jouer en double un instrument gelé
+- Écran : Sons, pendant que la chanson joue
+- Gestes : geler le Synthé (« Geler »), lancer la chanson, toucher « + Piste » (ou dupliquer, ou supprimer une autre piste)
+- Vu : le synthé se remet à jouer par-dessus son propre son gelé : deux fois le même instrument, plus fort
+- Cause : `pushTracks` (`RhythmViewModel.kt:1320`) envoie les notes telles quelles ; seul `pushPart` (`RhythmViewModel.kt:4393`) fait taire les pistes gelées. Appelé par `addTrack`, `addTrackOf`, `duplicateTrack`, `removeTrack`, `removeFirstTrack`
+- Acceptation : un instrument gelé s'entend une seule fois, même quand j'ajoute, je duplique ou je supprime une piste pendant la lecture
+- Tests rouges : `Cherche18RythmeGelTest#aFrozenInstrumentStaysSilentWhenATrackIsAdded`, `#aFrozenInstrumentStaysSilentWhenATrackIsDeleted`
+
+### C18-rythme-150 (gêne) Un projet revenu de la sauvegarde du téléphone propose des prises qui n'ont plus de son
+- Écran : Sons, piste audio, « Prises »
+- Gestes : enregistrer trois prises de voix, changer de téléphone, laisser la sauvegarde rendre le projet, ouvrir « Prises »
+- Vu : la prise jouée est bien retirée, mais les deux anciennes restent proposées ; en choisir une donne une piste muette
+- Cause : `ProjectCatalog.kt:180` retire les sons de `sampleFiles`, qui ne compte pas les anciennes prises (`previousTakeFiles`, `AudioTracks.kt:307`)
+- Acceptation : après un changement de téléphone, « Prises » ne propose que des prises qui s'entendent
+- Test rouge : `Cherche18RythmeModelSauvegardeTest#theOtherTakesGoWithTheirSounds`
+
+### C18-rythme-151 (gêne) Un son gardé sans effets garde les effets du son gardé d'avant
+- Écran : Sons, « Changer le son », « Favoris »
+- Gestes : garder « Sec » (sans effet) et « Ma basse » (avec compresseur et envoi) ; toucher « Ma basse », puis « Sec »
+- Vu : « Sec » joue avec le compresseur et l'envoi de « Ma basse » ; l'appli ne le reconnaît plus et propose de le garder encore
+- Cause : `withKeptFx` (`RhythmViewModel.kt:1690`, `fx ?: return null`) ne touche à rien quand le son gardé n'a pas d'effets ; appelé par `applySynthFavorite` (1720) et `applyPlaitsFavorite` (1732)
+- Acceptation : un son gardé revient tel que je l'ai gardé, sans les effets d'un autre
+- Tests rouges : `Cherche18RythmeSonsChoisisTest#aKeptSoundWithoutEffectsDoesNotKeepTheLastOnes`, `#aKeptPlaitsSoundWithoutEffectsDoesNotKeepTheLastOnes`
+
+### C18-rythme-152 (gêne) Choisir un son Plaits sur une piste qui joue un vrai instrument ne change rien à ce qu'on entend
+- Écran : Sons, « Changer le son »
+- Gestes : sur une piste Plaits, prendre un piano dans une banque ; rouvrir « Changer le son » et toucher un son de la liste
+- Vu : « Nouveau son » est annoncé, mais le piano joue toujours
+- Cause : `applyPlaits` (`RhythmViewModel.kt:10336`) et `applyPlaitsFavorite` (1732) laissent `instrument` en place, alors que `applySynthPreset` (9773) l'enlève ; le moteur préfère l'instrument
+- Acceptation : le son que je touche est celui que j'entends, quel que soit le moteur de la piste
+- Test rouge : `Cherche18RythmeSonsChoisisTest#aPlaitsSoundTakesThePianosPlace`
+
+### C18-rythme-153 (détail) « Note d'origine introuvable » reste affiché une fois la note réglée
+- Écran : Sons, piste qui joue un sample
+- Gestes : jouer un bruit au clavier (« Jouer ce sample au clavier ») ; le message demande de régler la note ; toucher +
+- Vu : le message reste là ; il suit même sur les autres pistes à sample
+- Cause : `_trackSoundBusy` (`RhythmViewModel.kt:3022`) n'est lié à aucune piste ; ni `editSampled` (3200) ni `selectTrack` (1182) ne l'effacent ; montré par `SampledPanel.kt:63`
+- Acceptation : une fois la note réglée, le message s'en va ; il ne parle que de la piste concernée
+- Test rouge : `Cherche18RythmeSonsChoisisTest#theMessageAboutTheNoteGoesOnceTheNoteIsSet`
+
+### C18-rythme-154 (détail) Un son gardé fait d'un son tout prêt n'est ni marqué ni renommable
+- Écran : Sons, « Changer le son »
+- Gestes : prendre un son tout prêt, lui ajouter un effet, « Garder ce son » sous le nom « Ma basse », rouvrir la liste
+- Vu : le bouton dit « Déjà dans tes favoris », mais la liste marque le son tout prêt et « Renommer » n'apparaît pas
+- Cause : `trackSoundBrowser` (`AppRoot.kt:5258`) prend le premier son égal sans regarder les effets ; `SoundBrowser.kt:126` et `SoundBrowser.kt:173` ne lisent pas `keptAs`
+- Acceptation : le son que j'ai gardé est marqué dans « Favoris », et je peux le renommer
+- Tests rouges : `Cherche18RythmeSonGardeRepriseTest#aKeptReadyMadeSoundCanBeRenamed`, `#aKeptReadyMadeSoundIsTheOneMarked`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1191,4 +1239,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 12 graves, 87 gênes, 46 détails, 16 soupçons
+Total : 12 graves, 91 gênes, 48 détails, 16 soupçons

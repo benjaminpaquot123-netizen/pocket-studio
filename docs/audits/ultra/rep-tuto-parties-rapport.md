@@ -22,7 +22,7 @@ chemin: Tuto, « Comprendre les parties », House | test: RepTutoPartiesCounterT
 - Appli, sur 8c177545 : 40 tests ciblés, 0 rouge.
 - `garde-transverse.sh` entier, sur 8c177545 : VERT, 14 classes, 551 tests.
 - Robot du tuto, sur dde6818a (intégration fusionnée, textes et docs seulement) : 0 chapitre bloqué, 0 grave ; finitions : 8 deja-fait-faux, 5 nom-cite-absent, 19 texte-coupe, les mêmes nombres qu'à REP-TUTO-1.
-- 37 phrases neuves, traduites en 14 langues. Aucune clé orpheline.
+- 38 phrases neuves, traduites en 14 langues. Aucune clé orpheline.
 
 controle: tuto-sweep | code testé: dde6818a | bloqués: 0 | graves neufs: 0
 

@@ -1123,6 +1123,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je touche le numéro d'un bout, même près d'une coupe, il se coche et la ligne orange ne bouge pas. »
 - Test : `Cherche18RemixNumeroTest#aTouchOnTheNumbersEdgeStillTicksThePiece` (témoin vert : `controlATouchOnTheNumbersMiddleTicksThePiece`)
 
+### C18-remix-157 (gêne) : « Fichier son » fait disparaître la prise chantée qui jouait
+- Écran : « Voix ». Gestes : une piste avec deux prises, la 2 joue ; toucher « Fichier son » et choisir un fichier.
+- On voit : le fichier joue, la prise 2 n'est plus dans « Prises », et rien ne le dit. « Nouvelle prise », juste à côté, la garde. Avec une seule prise, elle part de même.
+- Cause : `rhythm/RhythmViewModel.kt:2246` (`putClip` remplace le son sans le ranger dans `previous` ni `older`) ; `withTake` (`PM/Takes.kt:82-84`) et `chooseTake` (`PM/AudioTracks.kt:322`) le rangent. `DECISIONS.md:475` : « toutes les prises sont gardées ». ↶ la rend tant que le projet reste ouvert.
+- Acceptation : « Quand je pose un fichier son sur une piste où j'ai chanté, ma prise reste dans « Prises ». »
+- Test : `Cherche18RemixSonSurPisteTest#theTakePlayingStaysInTheTakesUnderASoundFile` (témoin vert : `controlTheTakePlayingStaysUnderANewTake`)
+
+### C18-remix-158 (gêne) : un son posé sur la piste d'un instrument gelé rend l'instrument muet dans tout le morceau
+- Écran : « Voix », « Générer un son ». Gestes : geler le synthé, puis « Fichier son » sur sa piste « ❄ » ; ou bien « Vider la piste », puis générer un son et « Piste audio ».
+- On voit : le nouveau son joue, le synthé se tait dans le morceau et dans l'export ; sa pastille dit encore « ❄ Gelée ». « Dégeler » enlèverait le son posé.
+- Cause : `rhythm/RhythmViewModel.kt:2246` et `:2238` (`putClip` et `clearAudioClip` gardent `frozenFrom`) ; `PM/Freeze.kt:26-36` tient pour gelé tout son de cette piste ; `:4393` retire alors les notes. Une prise au micro, elle, efface `frozenFrom` (`PM/Takes.kt:83`, « no longer the frozen sound »).
+- Acceptation : « Quand je pose un autre son sur la piste d'un instrument gelé, l'instrument rejoue ses notes. »
+- Test : `Cherche18RemixSonSurPisteTest#aSoundFileOverTheFrozenSoundGivesTheNotesBack`, `#aGeneratedSoundOnTheEmptiedTrackDoesNotSilenceTheSynth` (témoins verts : `controlFrozenThenEmptiedTheNotesComeBack`, `controlATakeOverTheFrozenSoundGivesTheNotesBack`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1186,6 +1200,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Pad Live, pages B à D : quand la page A n'a aucune boucle calée, changer le tempo ne recalerait pas celles des autres pages (`rhythm/RhythmViewModel.kt:11131`, `live.clips` au lieu de `live.all`). Lu, non joué.
 - Zone 3 (`notes`), Notes › « Importer des notes » › « Un fichier MIDI », ouvert depuis la piste 2 : le premier canal irait toujours sur la piste 1 et remplacerait son air, hors de l'écran, sans un mot ; la carte parle pourtant du piano roll montré. ↶ le rendrait (`ui/AppRoot.kt:3720`, `rhythm/RhythmViewModel.kt:12801-12820`, `PM/MidiFile.kt:318`). À regarder en premier. Lu, non joué.
 - Zone 3 (`notes`), même carte : ce qui dépasse 16 mesures (un son long, un .mid de 20 mesures, « Au micro » au-dessus de 128 BPM) serait jeté sans un mot (`PM/Transcription.kt:28-29`, `rhythm/RhythmViewModel.kt:8208-8210`). La limite est voulue, pas le silence. Lu, non joué.
+- Zone 4 (morceau), « Voix » : poser un autre fichier sur une piste réglée sur « Tout le morceau » (mesure 9, volume, fondus) la remet en boucle à la mesure 1, réglages perdus, et l'avis « boucle au bout de 64 mesures » se tait, car il regarde l'ancien son (`rhythm/RhythmViewModel.kt:2246` et `:2307`). Lu, non joué.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

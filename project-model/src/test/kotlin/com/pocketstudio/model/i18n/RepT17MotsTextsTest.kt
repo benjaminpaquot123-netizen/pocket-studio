@@ -62,17 +62,21 @@ class RepT17MotsTextsTest {
         I18n.lang = Lang.ZH_CN
         assertEquals("底鼓", tr("Kick (grosse caisse)"))
         val twice = Regex("""(?<![\p{L}\p{M}])(\p{L}[\p{L}\p{M} -]*?)\s*[(（]\1[)）]""", RegexOption.IGNORE_CASE)
+        val all = StringBuilder()
         for (l in foreign) {
             I18n.lang = l
-            val bad = every(l).map { EverydayWords.apply(l, it.second) }.filter { twice.containsMatchIn(it) }
-            assertTrue("${l.code}: $bad", bad.isEmpty())
+            // « octave up (Up) » names a button as it is written: only what the everyday words themselves repeat counts.
+            val bad = every(l).filterNot { twice.containsMatchIn(it.second) }.map { EverydayWords.apply(l, it.second) }.filter { twice.containsMatchIn(it) }
+            if (bad.isNotEmpty()) all.append("${l.code}: $bad\n")
         }
+        assertEquals("", all.toString())
     }
 
     /** T17-142, the other way: a parenthesis that says something else, or one the person wrote, stays. */
     @Test
     fun otherParenthesesStay() {
         assertEquals("Bombo (grave)", EverydayWords.apply(Lang.ES, "Kick (grave)"))
+        assertEquals("El bombo es el motor", EverydayWords.apply(Lang.ES, "El kick (el bombo) es el motor"))
         assertEquals("Bombo de Ana (ana)", EverydayWords.apply(Lang.ES, "Kick de Ana (ana)"))
         assertEquals("Ana (ana) y el bombo", EverydayWords.apply(Lang.ES, "Ana (ana) y el kick"))
     }

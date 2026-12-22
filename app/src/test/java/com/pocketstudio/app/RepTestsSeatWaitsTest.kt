@@ -29,12 +29,17 @@ class RepTestsSeatWaitsTest {
         assertTrue("the melody's track is checked selected before its grid is read", selected in 0 until body.indexOf("piano_roll"))
     }
 
-    /** INST-HumanLucasBugsTest: the message about the damaged pack is waited for, then read. */
+    /**
+     * INST-HumanLucasBugsTest: the message about the damaged pack is waited for, then read. The pack's name is counted in
+     * the message alone: until the new song is saved the top bar says « Boom bap » too (then « Boom bap Sauvegardé »), so an
+     * early look at the whole screen counted two (the red of 2026-12-18 was that count, line 272).
+     */
     @Test
     fun theSeatWaitsForTheMessageAboutTheDamagedPack() {
         val body = method("HumanLucasBugsTest", "aPackIsNamedOnceWhenItsSoundsCannotBeRead")
         assertFalse("a fixed wait before the message is read", "act(\"attends" in body)
         val waited = Regex("""waitFor\([^\n]*pas pu être lu""").find(body)?.range?.first ?: -1
         assertTrue("the message is waited for before the screen is read", waited in 0 until body.indexOf("val said"))
+        assertFalse("the pack's name is counted over the whole screen, the song's title included", Regex("""val said = screenLines\(\)\.joinToString""").containsMatchIn(body))
     }
 }

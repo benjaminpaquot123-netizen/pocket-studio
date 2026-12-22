@@ -129,6 +129,10 @@ for zone in "${zones[@]}"; do
   fx="$(common_base "eq/$tour-$zone" HEAD)"
   mb="$(common_base "$read_sha" "$fx")"
   to_read="$(differ "$read_sha" "eq/$tour-$zone")"
+  # What fx-int brought since, of a file the team had not touched, and that is not in the branch: dropped or put back
+  # during or after the merge, it is as the review saw it, so it is not in the list above (pre-vol.sh « after_review »).
+  brought="$(comm -23 <(printf '%s\n' "$(differ "$mb" "$fx")") <(printf '%s\n' "$(differ "$mb" "$read_sha")"))"
+  lost="$(comm -12 <(printf '%s\n' "$brought") <(printf '%s\n' "$(differ "$fx" "eq/$tour-$zone")"))"
   # The integration's own version (fx-int's as last merged, or today's) of a file the team had not changed when it was
   # read: a merge brought it. When the team had changed it, the integration's text alone means that the reviewed change
   # was undone since: only the plain 3-way merge of both sides goes on (below; pre-vol.sh « came_by_merge », same rule).
@@ -137,7 +141,7 @@ for zone in "${zones[@]}"; do
     by_hand="$({ differ "$side" "eq/$tour-$zone"; differ "$side_base" "$read_sha"; } | sort -u)"
     to_read="$(comm -12 <(printf '%s\n' "$to_read") <(printf '%s\n' "$by_hand"))"
   done
-  for f in $(grep -vxF "$review" <<< "$to_read" || true); do
+  for f in $(printf '%s\n' "$to_read" "$lost" | grep -vxF "$review" | sort -u || true); do
     if git cat-file -e "eq/$tour-$zone:$f" 2>/dev/null && git cat-file -e "$read_sha:$f" 2>/dev/null && git cat-file -e "$fx:$f" 2>/dev/null; then
       tdir="$(mktemp -d)"
       git show "$read_sha:$f" > "$tdir/o"; git show "$fx:$f" > "$tdir/t"

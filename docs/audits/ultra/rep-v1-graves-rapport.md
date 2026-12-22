@@ -6,7 +6,7 @@ Branche `eq/rep-v1-graves`, partie de `eq/rep-t17-retour` (`464d6c71e`), intégr
 |---|---|---|
 | V1-002 | tenté | `RepV1VideoSheetStaysTest` : backInTheSheetWhileTheVideoIsMadeKeepsIt, swipingDownWhileTheVideoIsMadeKeepsIt, touchingBesideWhileTheVideoIsMadeKeepsIt, onceTheVideoStopsASwipeClosesTheSheet, aSwipeAsksTheOwnerOfNowNotTheOneOfTheOpening |
 | V1-001 | tenté | `RepV1WholeSongCellTest`#aPassageInABrickLeavesTheSongInTheOthers ; `F12LiveTest`#aRemixBrickWithNoPassageKeepsTheSongAndIsLaunched ; `RepV1RemixCellTest` (project-model) |
-| V1-003 | tenté | `RepV1WholeSongCellTest`#theWholeSongHereIsShownPlayedUndoneAndSaved, theWholeSongStaysInABrickThatAPassageMade, theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft ; `RepV1RemixCellTest` (project-model) |
+| V1-003 | tenté | `RepV1WholeSongCellTest`#theWholeSongHereIsShownPlayedUndoneAndSaved, theWholeSongStaysInABrickThatAPassageMade, theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft, aPassageStaysInTheBrickBeingEditedOnceItIsLeft, theWholeSongMakesTheBrickAPassageHadLost ; `RepV1RemixCellTest` (project-model) |
 
 ## Ce qui a changé
 
@@ -20,7 +20,8 @@ Branche `eq/rep-v1-graves`, partie de `eq/rep-t17-retour` (`464d6c71e`), intégr
 
 Un passage posé dans une ligne sans brique crée la brique et lui donne son nom. « Toute la chanson ici » effaçait ce nom : la brique, vide et en fin de liste, était rangée, et la case redisait « vide ».
 La brique prend maintenant le nom de la chanson (« Chanson » si elle n'en a pas, texte existant) : elle reste, la case affiche « prêt » et joue la chanson entière, y compris après enregistrement. ↶ rend le passage et l'ancien nom en un geste. Une brique qui a des notes, ou un nom choisi par l'utilisateur, garde le sien. La brique A, toujours présente, perd seulement le nom du passage, comme avant.
-Même soin pour la brique ouverte sans nom : elle ne disparaît plus quand on en ouvre une autre.
+Trouvé par la relecture de `48a3ec76`, corrigé ensuite (`2259e325`) : un passage posé dans la brique ouverte, sans nom, ne la nommait pas ; dès qu'on ouvrait une autre brique, elle était rangée, la case disait « vide » et « Toute la chanson ici » n'y changeait rien. Le passage nomme maintenant aussi la brique ouverte (sauf A, jamais rangée). Pour un projet déjà enregistré avec un passage sans brique, « Toute la chanson ici » recrée la brique.
+Reste, mineur : après un second passage dans la même brique, ou une chanson renommée, le nom de la brique peut être périmé ; la case, elle, dit et joue juste.
 
 ## Anciens tests remplacés
 
@@ -43,8 +44,8 @@ Même soin pour la brique ouverte sans nom : elle ne disparaît plus quand on en
 
 ## Mesuré
 
-- Sur `4a2fc884` : self-test 391 verts, 0 rouge, 168 sautés ; garde transverse rejouée, même résultat ; `RepV1…`, `F12LiveTest`, `LiveRemixCellTest`, `RestesARemoveSceneTest`, `HumanThreeTouches…`, `SameSendWordsEverywhereTest` et les tests de la recette : verts.
-- Rouge avant la suite de V1-003 : 3 tests sur 9.
+- Sur `2259e325` : self-test 391 verts, 0 rouge, 168 sautés ; garde transverse rejouée, même résultat ; `RepV1…`, `F12LiveTest`, `LiveRemixCellTest`, `RestesARemoveSceneTest`, `HumanThreeTouches…`, `SameSendWordsEverywhereTest` et les tests de la recette : verts.
+- Rouge avant la suite de V1-003 : 3 tests sur 9 ; avant la correction de la relecture : 2 sur 6.
 - `:project-model:test` en entier et la ligne suivante : mesurés sur `6d5531fd` ; `project-model` n'a pas changé depuis.
 - Tests ciblés et voisins du Live, du panneau vidéo et des panneaux : 230 tests, dont 137 images de `LiveRemixCellScreenshotTest` sautées hors enregistrement ; un seul rouge, mon test neuf qui laissait la musique jouer, réparé puis rejoué vert avec `RepV1…` et `F12LiveTest`.
 - Aucun texte neuf.
@@ -67,3 +68,5 @@ chemin: Live, colonne Remix, toucher une case sans passage | test: F12LiveTest#a
 chemin: Live, menu de la case Remix, « Toute la chanson ici » | test: RepV1WholeSongCellTest#theWholeSongHereIsShownPlayedUndoneAndSaved
 chemin: Live, « Toute la chanson ici » dans une brique créée par le passage | test: RepV1WholeSongCellTest#theWholeSongStaysInABrickThatAPassageMade
 chemin: Live, « Toute la chanson ici » dans la brique ouverte, puis une autre brique | test: RepV1WholeSongCellTest#theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft
+chemin: Live, passage posé dans la brique ouverte, puis une autre brique | test: RepV1WholeSongCellTest#aPassageStaysInTheBrickBeingEditedOnceItIsLeft
+chemin: Live, « Toute la chanson ici » sur un passage dont la brique a disparu | test: RepV1WholeSongCellTest#theWholeSongMakesTheBrickAPassageHadLost

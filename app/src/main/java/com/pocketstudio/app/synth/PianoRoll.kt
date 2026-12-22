@@ -180,6 +180,32 @@ internal fun pasteBarInSight(clip: NoteClip, board: com.pocketstudio.model.NoteC
 }
 
 /**
+ * Lot REP-RVM (SONS-31): [r], a group of notes dropped, copied or lengthened in [clip], without two notes of one pitch
+ * overlapping ([NoteClip.laidOver]); the chosen notes stay chosen, cut or not. Not for ◀ ▶ and ▲ ▼: a group walks over
+ * the notes on its way a step at a time, and would cut each one it passes.
+ */
+internal fun laidDown(clip: NoteClip, r: NoteEdits.Result): NoteEdits.Result {
+    val laid = r.clip.laidOver(clip)
+    val spots = r.selection.mapTo(HashSet()) { it.start to it.pitch }
+    return NoteEdits.Result(laid, laid.notes.filter { (it.start to it.pitch) in spots }.toSet(), r.dropped)
+}
+
+/**
+ * Lot REP-RVM (SONS-31): [group] of [clip] dragged by [ticks] and [semitones] in ONE move ([NoteEdits.shift]'s and
+ * [NoteEdits.transpose]'s limits). One after the other, a note crossing another's place on the way was merged with it.
+ */
+internal fun carried(clip: NoteClip, group: Set<Note>, ticks: Int, semitones: Int): NoteEdits.Result {
+    val by = ticks.coerceIn(NoteEdits.shiftRange(clip, group))
+    val up = if (semitones in NoteEdits.transposeRange(group)) semitones else 0
+    if (by == 0) return NoteEdits.transpose(clip, group, up)
+    if (up == 0) return NoteEdits.shift(clip, group, by)
+    val moved = group.associateWith { it.copy(start = it.start + by, pitch = it.pitch + up, played = null) }
+    // The whole clip chosen: its notes past a shortened loop's end change key too, as [NoteEdits.transpose] does.
+    val past = if (group.containsAll(clip.notes)) clip.hidden.map { if (it.pitch + up in 0..127) it.copy(pitch = it.pitch + up) else it } else clip.hidden
+    return NoteEdits.Result(clip.copy(notes = clip.notes.map { moved[it] ?: it }, hidden = past).sanitized(), moved.values.toSet())
+}
+
+/**
  * Lot F47 (SONS-43): [board] pasted on [bar], in the place of the notes there it would overlap (same pitch): never one
  * on top of the other (the tester got overlapping notes). Undone in one touch like any paste.
  */
@@ -679,7 +705,7 @@ private fun SelectionBar(
                     // Like a paste: copies that do not fit in the loop are said, not silently lost.
                     val copied = NoteEdits.duplicate(clip, selection)
                     noRoom = copied.dropped > 0
-                    if (copied.selection.isNotEmpty()) apply(copied, null)
+                    if (copied.selection.isNotEmpty()) apply(laidDown(clip, copied), null)
                 },
                 enabled = any, modifier = Modifier.testTag("sel_duplicate"),
             ) { Text(tr("Dupliquer")) }
@@ -696,7 +722,7 @@ private fun SelectionBar(
             if (selection.any { it.played != null }) {
                 TextButton(onClick = { apply(NoteEdits.asPlayed(clip, selection), null) }) { Text(tr("Comme joué")) }
             }
-            TextButton(onClick = { apply(NoteEdits.legato(clip, selection), null) }, enabled = any) { Text(tr("Legato (notes liées)")) }
+            TextButton(onClick = { apply(laidDown(clip, NoteEdits.legato(clip, selection)), null) }, enabled = any) { Text(tr("Legato (notes liées)")) }
             TextButton(onClick = { apply(NoteEdits.humanize(clip, selection), null) }, enabled = any) { Text(tr("Humaniser (temps moins raide)")) }
             TextButton(onClick = { apply(NoteEdits.delete(clip, selection), null) }, enabled = any, modifier = Modifier.testTag("sel_delete")) {
                 Text(tr("Supprimer"), color = if (any) Neon.Red else Neon.TextSecondary)
@@ -1271,8 +1297,7 @@ private fun Grid(
                                         select(if (found in selection) selection - found else selection + found)
                                     }
                                 } else {
-                                    val shifted = NoteEdits.shift(clip, moving, delta.first)
-                                    apply(NoteEdits.transpose(shifted.clip, shifted.selection, delta.second), null)
+                                    apply(laidDown(clip, carried(clip, moving, delta.first, delta.second)), null)
                                 }
                                 return@awaitEachGesture
                             }
@@ -1417,7 +1442,10 @@ private fun Grid(
                             when {
                                 moved -> {
                                     if (result != note) actions.change(note, result)
-                                    if (note in selection) select(selection - note + result)
+                                    // The note as it was laid: cut short by the next one of its pitch, it stays chosen.
+                                    val laid = clip.replace(note, if (result.start != note.start) result.copy(played = null) else result)
+                                        .notes.firstOrNull { it.start == result.start && it.pitch == result.pitch } ?: result
+                                    if (note in selection) select(selection - note + laid)
                                 }
                                 held > 450 -> {
                                     haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
@@ -1545,7 +1573,7 @@ private fun Grid(
                         )
                         androidx.compose.material3.DropdownMenuItem(
                             text = { Text(tr("Dupliquer")) },
-                            onClick = { menu = null; NoteEdits.duplicate(clip, chosen).takeIf { it.selection.isNotEmpty() }?.let { apply(it, null) } },
+                            onClick = { menu = null; NoteEdits.duplicate(clip, chosen).takeIf { it.selection.isNotEmpty() }?.let { apply(laidDown(clip, it), null) } },
                             modifier = Modifier.testTag("roll_note_duplicate"),
                         )
                         androidx.compose.material3.DropdownMenuItem(

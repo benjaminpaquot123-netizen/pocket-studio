@@ -17,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicLong
@@ -117,6 +118,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
     private fun framesPerBar(bpm: Double = vm.project.value.tempoBpm): Double =
         60.0 / bpm.coerceAtLeast(1.0) * vm.project.value.beatsPerBar * ResampleSource.RATE
 
+    /** LP-45: the bars begun after [frames] (a bar just full is one bar, not two), as the take will say them. */
+    private fun barsBegun(frames: Long): Int = ceil((frames - 1).coerceAtLeast(0) / framesPerBar()).toInt().coerceAtLeast(1)
+
     private fun arm() {
         take = null
         val seconds = ceil(minOf(MAX_SECONDS.toDouble(), MAX_BARS * framesPerBar() / ResampleSource.RATE)).toInt() + 1
@@ -134,7 +138,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 val status = source.status(h) ?: break
                 when (status[0].toInt()) {
                     1 -> if (_ui.value !is PlayedTakeUi.Ending) {
-                        _ui.value = PlayedTakeUi.Recording((status[1] / framesPerBar()).toInt() + 1)
+                        _ui.value = PlayedTakeUi.Recording(barsBegun(status[1]))
                     }
                     2 -> break
                 }
@@ -224,6 +228,10 @@ class PlayedTake(private val vm: RhythmViewModel) {
             vm.pushLive()
             _message.value = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(target)], target % PadLive.PAGE_SIZE + 1)
             AppLog.add("Pad Live : prise sur le pad $target ($bars mesures)")
+            // LP-40: undone (or emptied), the take is on no pad: its word goes with it.
+            val said = _message.value
+            vm.project.first { it.live.at(target)?.file != sample.file }
+            _message.compareAndSet(said, null)
         }
         return true
     }

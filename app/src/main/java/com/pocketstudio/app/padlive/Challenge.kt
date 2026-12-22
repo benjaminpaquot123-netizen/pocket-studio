@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
@@ -65,6 +66,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -162,11 +165,21 @@ class ChallengeController(private val vm: RhythmViewModel) {
             else -> ChallengeUi.NoShots
         }
         if (c != null) waitingLevel = null
+        waiting?.cancel()
+        waiting = if (_ui.value == ChallengeUi.Preparing) waitForPads() else null
         AppLog.add(if (c == null) "Défi : aucun pad « coup » (${_ui.value})" else "Défi ${c.level} prêt")
     }
 
     /** The level asked while the pads were being made ([ChallengeUi.Preparing]). */
     private var waitingLevel: Int? = null
+    private var waiting: Job? = null
+
+    /** L-R3: the kit or the pack ended (failed too, no pad came to ask again): asked once more, « Les pads du défi arrivent… » ends. */
+    private fun waitForPads(): Job = vm.viewModelScope.launch {
+        combine(vm.liveStarting, vm.padLive.busy) { starting, busy -> starting || busy != null }.first { !it }
+        waiting = null
+        refresh()
+    }
 
     /** Audit ultra round 1, n° 9: « il faut des pads coup » stayed after a pack brought them: asked again as the pads change. */
     fun refresh() {
@@ -174,6 +187,8 @@ class ChallengeController(private val vm: RhythmViewModel) {
     }
 
     fun close() {
+        waiting?.cancel()
+        waiting = null
         stopExample()
         taps.clear()
         _ui.value = ChallengeUi.Off
@@ -418,10 +433,21 @@ internal fun ChallengePanel(
             else -> null
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("padlive_challenge_title"),
-            )
+            Column(Modifier.weight(1f).heightIn(max = 48.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f))) {
+                Text(
+                    c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_challenge_title"),
+                )
+                // LP-23: the project's tempo is out of the challenge's (80 to 120): the panel says why it plays at another
+                // one. Beside ✕, in the title's height: a line of its own pushed « À moi ! » out of the finger's reach.
+                val played = screenBpm?.let(::challengeBpm)
+                if (c != null && played != null && Math.round(screenBpm) != Math.round(played)) {
+                    com.pocketstudio.ui.FitText(
+                        tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (ui is ChallengeUi.Ready) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
+                        Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 16.sp), color = Neon.TextSecondary, maxLines = 2, min = 8.sp,
+                    )
+                }
+            }
             com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_CHALLENGE, about = listOf("padlive_challenge_slower", "padlive_challenge_faster", "padlive_challenge_listen", "padlive_challenge_go", "padlive_challenge_finish", "padlive_challenge_again", "padlive_challenge_next") + (1..PadChallenge.LEVELS.size).map { "padlive_challenge_level_$it" })
             IconButton(onClick = actions.close, modifier = Modifier.size(48.dp).testTag("padlive_challenge_close")) {
                 Icon(Icons.Filled.Close, contentDescription = tr("Fermer le défi"), tint = Neon.TextSecondary)
@@ -630,7 +656,7 @@ internal fun TempoLight(bpm: Double, on: Boolean, screenBpm: Double? = null) {
         // Audit ultra round 3 (zone 1 note, CI 242 n° 9): « ♩ 120 » beside the screen's 124. The challenge is played at the
         // project's tempo kept between 80 and 120 (PadChallenge.MAX_BPM, a child keeps up): slowed, its number would contradict
         // the tempo on screen. The number shows only when it is the screen's; the light beats what is played, TalkBack says it.
-        if (screenBpm == null || screenBpm.toInt() == kotlin.math.round(bpm).toInt()) {
+        if (screenBpm == null || Math.round(screenBpm) == Math.round(bpm)) {
             Text("♩ ${kotlin.math.round(bpm).toInt()}", style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1, modifier = Modifier.testTag("padlive_challenge_bpm"))
         }
     }

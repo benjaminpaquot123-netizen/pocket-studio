@@ -8,6 +8,7 @@ import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.songSections
 
 /**
  * Where « Voir le réglage » goes (an option of a card that opens a screen,
@@ -99,7 +100,11 @@ object GuideNav {
             "tempo" -> GuideGo.Tempo
             "key" -> GuideGo.Chords
             // n° 19: in the Mode simple no switch; an empty song: where parts are added.
-            "song.parts" -> GuideGo.Tab(AppTab.Morceau, listOf("part_play_0", "structure_switch", "song_add", "timeline_ruler"), partsView = !simple)
+            // T12-20: the first part with a line of its own. The first of the song may be folded in its section's line (« Intro ×2 »),
+            // that has no ▶ of a part: the Guide then lit the « Ajouter : » buttons for « touche une partie ».
+            // REP-CI-42: that one part only, never every part of the song: once the first had scrolled away, the next one, half
+            // under the page's head, became the place a tuto step and « Montre-moi »'s finger pointed at (17 courses red).
+            "song.parts" -> GuideGo.Tab(AppTab.Morceau, listOf("part_play_${p.songSections().firstOrNull { it.count() == 1 }?.first ?: 0}", "structure_switch", "song_add", "timeline_ruler"), partsView = !simple)
             "song.add" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add"), partsView = !simple)
             "song.make" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add", "part_play_0", "structure_switch", "timeline_ruler"), partsView = !simple)
             "sounds.track", "sounds.favorite" -> soundOf(track) ?: structure

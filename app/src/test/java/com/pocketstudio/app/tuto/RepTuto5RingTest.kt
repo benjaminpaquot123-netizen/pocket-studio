@@ -89,9 +89,32 @@ class RepTuto5RingTest {
             val said = told().singleOrNull().orEmpty()
             assertTrue("${l.code}: « $said »", said.isNotBlank() && "_" !in said)
         }
+        // The controls the tutorial lights without a name in the registry: a synth knob, a strip.
+        I18n.lang = Lang.FR
+        spots.put("synth_knob_${com.pocketstudio.model.SynthPatch.CUTOFF}", this, Rect(10f, 100f, 90f, 160f), null)
+        TutoHints.stripNamed = 3 to "Accords"
+        ids = listOf("mix_strip_3"); compose.waitForIdle()
+        assertEquals(listOf("Le tuto montre : Accords"), told())
+        ids = listOf("synth_knob_${com.pocketstudio.model.SynthPatch.CUTOFF}"); compose.waitForIdle()
+        assertEquals(listOf("Le tuto montre : Coupure"), told())
         // The control under the ring stays the finger's.
         compose.onNodeWithTag("under").performClick()
         assertEquals(1, touched)
+    }
+
+    /** An Arabic screen is laid out from the right: the words stay on the control, never off the screen. */
+    @Test
+    fun theWordsAreOnTheControlFromTheRightToo() {
+        val spots = SpotRegistry()
+        spots.put("tab_mix", this, Rect(200f, 100f, 280f, 160f), "Mixeur")
+        compose.setContent {
+            CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
+                PocketStudioTheme { SpotRingOverlay(spots, listOf("tab_mix")) }
+            }
+        }
+        compose.waitForIdle()
+        val at = compose.onNodeWithTag("tuto_spot_said").fetchSemanticsNode().positionInRoot
+        assertEquals(androidx.compose.ui.geometry.Offset(200f, 100f), at)
     }
 
     private class Player : GuideListenPlayer {
@@ -129,6 +152,9 @@ class RepTuto5RingTest {
         c.doIt()
         shadowOf(Looper.getMainLooper()).idle()
         assertTrue("no screen opened by the touch itself", goes.isNotEmpty())
+        // The strip it lights is named for TalkBack.
+        assertEquals(goes.last().strip, TutoHints.stripNamed?.first)
+        assertTrue("the lit strip has no name", TutoHints.stripNamed?.second?.isNotBlank() == true)
         assertTrue("the panel still covers it", c.ui.value?.open == false)
     }
 }

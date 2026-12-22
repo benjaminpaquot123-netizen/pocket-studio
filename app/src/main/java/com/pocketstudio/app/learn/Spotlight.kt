@@ -628,13 +628,14 @@ fun SpotRingOverlay(registry: SpotRegistry, targets: List<String>) {
     val target = lit?.let { registry.find(it) }?.translate(-origin.x, -origin.y)
     // REP-TUTO-5, TUTOA-55: the ring was only drawn: TalkBack says what it shows. The words come a few frames after their
     // node: a polite region is read when it changes, not when it appears.
-    val words = lit?.let { id -> registry.labelOf(id)?.let { tr("Le tuto montre : %s", it) } ?: tr("Le contrôle à toucher est entouré.") }
+    val words = lit?.let { id -> (registry.labelOf(id) ?: com.pocketstudio.app.tuto.TutoHints.nameOf(id))?.let { tr("Le tuto montre : %s", it) } ?: tr("Le contrôle à toucher est entouré.") }
     var said by remember { mutableStateOf<String?>(null) }
     androidx.compose.runtime.LaunchedEffect(words) {
         repeat(RING_SAID_FRAMES) { androidx.compose.runtime.withFrameNanos { } }
         said = words
     }
-    Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }) {
+    // From the window's left in every language: the target's place is, and in Arabic a plain TopStart is the right edge.
+    Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }, contentAlignment = androidx.compose.ui.AbsoluteAlignment.TopLeft) {
         com.pocketstudio.app.tuto.TutoSpotRing(target)
         // One dp, without touches: it hides nothing of the control under the ring, from the finger or from TalkBack.
         Box(

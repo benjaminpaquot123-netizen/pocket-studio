@@ -209,6 +209,16 @@ object TutoHints {
     var knobs by mutableStateOf<Set<Int>>(emptySet())
     /** The mixer strip a step points at ([TutoGo.strip]): the simple Mix opens its drums when it is a drum sound's. */
     var strip by mutableStateOf<Int?>(null)
+    /** The strip « Je le fais » lights (mixer channel, its name as shown): the strips have no words of their own ([nameOf]). */
+    var stripNamed by mutableStateOf<Pair<Int, String>?>(null)
+
+    /** REP-TUTO-5, TUTOA-55: the name of a ringed control that gives the registry none (a synth knob, a strip); null: unknown. */
+    fun nameOf(spot: String): String? = when {
+        spot.startsWith("synth_knob_") -> spot.removePrefix("synth_knob_").toIntOrNull()?.let { com.pocketstudio.app.synth.synthKnobName(it) }?.takeIf { it != "?" }
+        spot.startsWith("mix_strip_") || spot.startsWith("console_strip_") -> stripNamed?.takeIf { (ch, _) -> spot.substringAfterLast('_') == "$ch" }?.second
+        else -> null
+    }
+
     /**
      * L28 (SEA-09): a step giving the parts their length (« Touche une partie, puis sous « Longueur » »): the frame on
      * the song's first part goes on its name (a touch opens its sheet, « Longueur » in it), not on ▶ (a touch plays).
@@ -324,7 +334,7 @@ object TutoHints {
     fun reset() {
         partLength = false
         swing = null; cells = null; longPress = emptySet(); notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
-        erase = null; knobs = emptySet(); strip = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
+        erase = null; knobs = emptySet(); strip = null; stripNamed = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; cellsRowBottom = Float.NaN; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
     }
 }
@@ -2409,6 +2419,8 @@ fun TutoChooser(
         val hint = com.pocketstudio.ui.rememberScrollHint()
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         var familiesTop by remember { mutableIntStateOf(0) }
+        // The scrolled column's top fades over 24 dp ([com.pocketstudio.ui.fadingVerticalEdges]): the families stop under it.
+        val fadePx = with(androidx.compose.ui.platform.LocalDensity.current) { 24.dp.roundToPx() }
         com.pocketstudio.ui.ScrollHintBox(hint, Modifier.weight(1f)) { Column(Modifier.fillMaxWidth().verticalScroll(hint.scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."), style = MaterialTheme.typography.bodyLarge)
@@ -2437,7 +2449,7 @@ fun TutoChooser(
             FlowRow(Modifier.fillMaxWidth().onPlaced { familiesTop = it.positionInParent().y.toInt() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 (listOf(null) + StarterWizard.FAMILIES.filter { f -> ready.any { it.family == f } }).forEach { f ->
                     androidx.compose.material3.FilterChip(
-                        selected = family == f, onClick = { family = f; scope.launch { hint.scroll.scrollTo(familiesTop) } }, label = { Text(if (f == null) tr("Tous") else tutoText(f)) },
+                        selected = family == f, onClick = { family = f; scope.launch { hint.scroll.scrollTo((familiesTop - fadePx).coerceAtLeast(0)) } }, label = { Text(if (f == null) tr("Tous") else tutoText(f)) },
                         modifier = Modifier.testTag("tuto_family_${f ?: "all"}"),
                     )
                 }

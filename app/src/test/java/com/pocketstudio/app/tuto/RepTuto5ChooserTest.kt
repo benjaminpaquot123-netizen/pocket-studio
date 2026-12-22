@@ -48,7 +48,7 @@ class RepTuto5ChooserTest {
     fun theListSaysMoreStylesAreBelow() {
         show()
         compose.waitForIdle()
-        assertTrue("no style in sight on arrival", compose.onNodeWithTag("tuto_style_" + StarterWizard.STYLES.first { it.id in TutoCourse.STYLES }.id).fetchSemanticsNode().boundsInWindow.height >= 48f)
+        assertTrue("no style in sight on arrival", compose.onNodeWithTag("tuto_style_" + StarterWizard.STYLES.first { it.id in TutoCourse.STYLES }.id).fetchSemanticsNode().boundsInWindow.height / 2f >= 48f)
         assertTrue("nothing says the list goes on", there("scroll_hint"))
         // At the end of the list, nothing is left to announce.
         compose.onNodeWithTag("tuto_style_" + StarterWizard.STYLES.last { it.id in TutoCourse.STYLES }.id).performScrollTo()

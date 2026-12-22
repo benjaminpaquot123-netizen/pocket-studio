@@ -87,6 +87,39 @@ class Workflow(unittest.TestCase):
         self.change(CI, "./gradlew :app:assembleRelease", "./gradlew :app:testDebugUnitTest -Ptest.retry :app:assembleRelease")
         self.refused("FR-6")
 
+    # The fresh review's altered copies (rep-banc-relance-relecture.md, 2).
+    def altered(self, rule, *changes):
+        for rel, old, new in changes:
+            with self.subTest(new):
+                self.setUp()
+                self.change(rel, old, new)
+                self.refused(rule)
+
+    def test_a_setting_hidden_doubled_or_dead_is_refused(self):
+        self.altered("FR-6",
+                     (GRADLE, "maxRetries.set(1)", "maxRetries.set(3) // maxRetries.set(1)"),
+                     (GRADLE, "maxRetries.set(1)", "/* maxRetries.set(1) */ maxRetries.set(3)"),
+                     (GRADLE, "maxRetries.set(1)", "maxRetries.set(1)\n                        maxRetries.set(3)"),
+                     (GRADLE, "failOnSkippedAfterRetry.set(true)", "if (false) failOnSkippedAfterRetry.set(true)"))
+
+    def test_a_list_whose_red_is_lost_in_its_command_is_refused(self):
+        end = "--source app/src/sharedTest/java"
+        self.altered("FR-6", (CI, f"{end}\n", f"{end}; true\n"), (CI, f"{end}\n", f"{end} | cat\n"))
+
+    def test_the_retry_flag_in_two_words_is_seen(self):
+        self.altered("FR-6", (CI, "./gradlew :app:assembleRelease", "./gradlew -P test.retry :app:assembleRelease"))
+
+    def test_a_red_of_the_shards_or_of_their_check_swallowed_is_refused(self):
+        line = '[ "${{ needs.tests.result }}" = "success" ]'
+        check = "--ignores-from-source app/src/test/java --ignores-from-source app/src/sharedTest/java"
+        self.altered("FR-7",
+                     (CI, "\n  tests:\n", "\n  tests:\n    continue-on-error: true\n"),
+                     (CI, "- name: Unit tests and screenshots (this shard)\n",
+                      "- name: Unit tests and screenshots (this shard)\n        continue-on-error: true\n"),
+                     (CI, "- name: Every shard green\n", "- name: Every shard green\n        continue-on-error: true\n"),
+                     (CI, line, "# " + line), (CI, line, "true || " + line),
+                     (CI, check, check + " || true"))
+
     # FR-7: an attempt's artifacts carry its number.
     def test_an_artifact_without_its_attempt_is_refused(self):
         with open(os.path.join(ROOT, CI), encoding="utf-8") as f:

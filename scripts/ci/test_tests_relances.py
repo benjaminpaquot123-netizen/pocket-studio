@@ -146,12 +146,35 @@ class Reprise(Base):
         self.assertEqual(self.text("out/all.txt"), "", out)
         self.assertIn("rerunFailure", self.text(f"shards/2/{XML}/TEST-com.x.S2Test.xml"))
 
-    def test_a_test_red_then_absent_from_the_rerun_is_not_called_flaky(self):
+    def test_a_test_red_then_skipped_or_absent_in_the_next_attempt_reddens(self):
         self.shard(1, 1, a=GREEN)
-        self.shard(2, 1, b=RED_TWICE, c=RED_TWICE)
-        self.shard(2, 2, c=ASSUMED)
-        _, out = self.reprise(2)
+        self.shard(2, 1, b=RED_TWICE, c=RED_TWICE, d=GREEN)
+        self.shard(2, 2, c=ASSUMED, d=GREEN)
+        rc, out = self.reprise(2)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("#b", out)
+        self.assertIn("#c", out)
+        self.assertNotIn("#d", out)
         self.assertEqual(self.text("out/all.txt"), "", out)
+        self.assertTrue(os.path.isdir(os.path.join(self.dir, "shards/2")))  # « shards.py check » still names the rest
+
+    def test_a_class_whose_set_up_was_red_then_plays_is_named(self):
+        for red in ("classMethod", "initializationError"):
+            with self.subTest(red):
+                self.setUp()
+                self.shard(1, 1, **{red: RED})
+                self.shard(1, 2, a=GREEN)
+                self.shard(2, 1, b=GREEN)
+                rc, out = self.reprise(2)
+                self.assertEqual(rc, 0, out)
+                self.assertIn(f"#{red}\t(rouge à la tentative 1)", self.text("out/all.txt"))
+
+    def test_a_class_whose_set_up_was_red_then_only_skips_reddens(self):
+        self.shard(1, 1, classMethod=RED)
+        self.shard(1, 2, a=ASSUMED)
+        self.shard(2, 1, b=GREEN)
+        rc, out = self.reprise(2)
+        self.assertEqual(rc, 1, out)
 
     def test_ten_attempts_sort_as_numbers(self):
         self.shard(1, 9, a=RED)

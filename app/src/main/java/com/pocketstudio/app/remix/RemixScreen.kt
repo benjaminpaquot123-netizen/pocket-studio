@@ -311,6 +311,9 @@ fun RemixScreen(
     // Remix audit 1215, W1/W3: the workshop (every piece cut, song by song) takes the whole page; « ← » or Back
     // closes it. The value is the song shown open ("": the one cut last).
     var workshopOpen by rememberSaveable { mutableStateOf<String?>(null) }
+    // T17-106: the workshop belongs to the project it was opened in: another song made or opened does not start on it.
+    val projectNow = com.pocketstudio.app.projects.CurrentProject.get(androidx.compose.ui.platform.LocalContext.current)
+    var workshopIn by rememberSaveable { mutableStateOf(projectNow) }
     // Audit ultra round 1, n° 1 (above the workshop: its « Retoucher dans la chanson › » goes through it too): a card's « Découper ce que je veux »: the cut screen opens once the song's stems are in.
     var cutFor by rememberSaveable { mutableStateOf<String?>(null) }
     androidx.compose.runtime.LaunchedEffect(cutFor, ui.board?.setId) {
@@ -328,6 +331,11 @@ fun RemixScreen(
     }
     // Remix audit 1215, X5: the song whose cut was opened from a piece's sheet; the cut's « Retour » comes back to it.
     var cutBack by rememberSaveable { mutableStateOf<String?>(null) }
+    if (workshopIn != projectNow) {
+        workshopOpen = null
+        cutBack = null
+        workshopIn = projectNow
+    }
     workshopOpen?.let { asked ->
         val project = ui.remix.setId.takeIf { !ui.home }
         TallPage(always = true)
@@ -423,9 +431,9 @@ fun RemixScreen(
     val thumbBuild = remixThumbBuild(ui)
     // EC17 (tour 6, pt-BR phone at 200 %): on a short page the thumb row scrolls at the page's end, out of the thumb's
     // reach and out of sight under the cards: the song's card then keeps its own « Découper ce que je veux ».
-    val thumbRow: @Composable (fixed: Boolean) -> Unit = { fixed ->
+    val thumbRow: @Composable (fixed: Boolean, tight: Boolean) -> Unit = { fixed, tight ->
         RemixThumbRow(
-            ui, pick, download, cut = thumbCut,
+            ui, pick, download, cut = thumbCut, tight = tight,
             song = thumbSong?.takeIf { fixed }?.let { set -> ThumbSong(set.id, waiting = cutFor == set.id && ui.remix.setId == set.id) { cutSong(set) } },
             build = thumbBuild?.let { set -> ThumbBuild(set.id) { actions.buildSong(set) } },
         )
@@ -435,16 +443,17 @@ fun RemixScreen(
         // the songs a window of a few lines. On a short page its buttons scroll with the page, at its end.
         // v37.6, D2: not the song's « Découper la chanson »: one button, the page's next gesture, stays under the thumb
         // (at the end of a short page it was out of sight and out of reach without scrolling).
-        val short = thumbCut == null && maxHeight < SHORT_PAGE * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val low = maxHeight < SHORT_PAGE * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val short = thumbCut == null && low
         Column(Modifier.fillMaxSize()) {
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
                 RemixPanes(
                     ui, actions, openBoard, openCut, cutSong, cutFor, pick, download, thumbSong = thumbSong?.id?.takeIf { !short },
-                    thumbBuild = thumbBuild?.id, tail = (@Composable { thumbRow(false) }).takeIf { short },
+                    thumbBuild = thumbBuild?.id, tail = (@Composable { thumbRow(false, false) }).takeIf { short },
                     openWorkshop = { workshopOpen = it },
                 )
             }
-            if (!short) thumbRow(true)
+            if (!short) thumbRow(true, low)
         }
     }
 }
@@ -489,18 +498,43 @@ private fun remixThumbBuild(ui: RemixUi): StemSet? {
 
 /** The model's download, « Choisir une chanson » or (a song in the project) « Découper la chanson », at the bottom, while nothing is under way. */
 @Composable
-private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, cut: (() -> Unit)? = null, song: ThumbSong? = null, build: ThumbBuild? = null) {
+private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, cut: (() -> Unit)? = null, song: ThumbSong? = null, build: ThumbBuild? = null, tight: Boolean = false) {
     // v37.6, D2: a song already separated is cut whatever memory is left (the memory's word is about separating one):
     // on a phone short of memory the row was gone, and « Découper la chanson » with it.
     if (!remixThumbIdle(ui) && !(cut != null && remixNothingUnderWay(ui))) return
     androidx.compose.foundation.layout.Box(
         Modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 12.dp, vertical = 8.dp).testTag("remix_thumb"),
     ) {
+        val pickContent: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+            Icon(Icons.Filled.Add, contentDescription = null)
+            Text(" " + tr("Choisir une chanson"), maxLines = 2, autoSize = thumbWords())
+        }
         // A song in the project: its cutting, the page's next gesture.
         if (cut != null) {
-            Button(onClick = cut, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("remix_cut_thumb")) {
-                Icon(Icons.Filled.ContentCut, contentDescription = null)
-                Text(" " + tr("Découper la chanson"), maxLines = 2, autoSize = thumbWords())
+            val cutButton: @Composable (Modifier) -> Unit = { m ->
+                Button(onClick = cut, modifier = m.heightIn(min = 52.dp).testTag("remix_cut_thumb")) {
+                    Icon(Icons.Filled.ContentCut, contentDescription = null)
+                    Text(" " + tr("Découper la chanson"), maxLines = 2, autoSize = thumbWords())
+                }
+            }
+            // T17-36: another song is picked from here too, without scrolling; side by side on a short page.
+            val pickButton: @Composable (Modifier) -> Unit = { m ->
+                androidx.compose.foundation.layout.Box(m.testTag("remix_pick")) {
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = pick, modifier = Modifier.fillMaxWidth().heightIn(min = if (tight) 52.dp else 48.dp).testTag("remix_pick_thumb"), content = pickContent,
+                    )
+                }
+            }
+            when {
+                !ui.modelInstalled || !remixThumbIdle(ui) -> cutButton(Modifier.fillMaxWidth())
+                tight -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    pickButton(Modifier.weight(1f))
+                    cutButton(Modifier.weight(1f))
+                }
+                else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pickButton(Modifier.fillMaxWidth())
+                    cutButton(Modifier.fillMaxWidth())
+                }
             }
         } else if (!ui.modelInstalled) {
             Button(onClick = download, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("remix_download_thumb")) {
@@ -512,10 +546,6 @@ private fun RemixThumbRow(ui: RemixUi, pick: () -> Unit, download: () -> Unit, c
                 // F53-C, SONS-60: a song to cut below it, the page's main gesture: this one then steps back (outlined).
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().testTag("remix_pick")) {
                     val pickModifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("remix_pick_thumb")
-                    val pickContent: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
-                        Icon(Icons.Filled.Add, contentDescription = null)
-                        Text(" " + tr("Choisir une chanson"), maxLines = 2, autoSize = thumbWords())
-                    }
                     if (song != null || build != null) androidx.compose.material3.OutlinedButton(onClick = pick, modifier = pickModifier, content = pickContent)
                     else Button(onClick = pick, modifier = pickModifier.heightIn(min = 52.dp), content = pickContent)
                 }
@@ -694,8 +724,9 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                         Text(tr("C'est prêt : le modèle est sur ton téléphone. Choisis une chanson."), color = Neon.Acid, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
-                // Tour 7, lot 2 D3: with the model in and no song to cut, the thumb row below holds « Choisir une chanson ».
-                val thumbPicks = ui.modelInstalled && !(ui.board != null && !ui.home && ui.remix.setId != null)
+                // Tour 7, lot 2 D3: with the model in, the thumb row below holds « Choisir une chanson » (T17-36: beside
+                // « Découper la chanson » too, unless the memory's word keeps that one alone there).
+                val thumbPicks = ui.modelInstalled && (remixThumbIdle(ui) || !(ui.board != null && !ui.home && ui.remix.setId != null))
                 if (!thumbPicks) {
                     Button(onClick = pick, modifier = Modifier.fillMaxWidth().testTag("remix_pick")) {
                         Text(tr("Choisir une chanson"))

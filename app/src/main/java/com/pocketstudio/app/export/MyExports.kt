@@ -116,7 +116,7 @@ object MyExports {
             .format(Instant.ofEpochSecond(e.addedSeconds).atZone(ZoneId.systemDefault()))
         val mb = e.bytes / 1_048_576.0
         val size = if (mb >= 1) tr("%s Mo", String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", mb)) else tr("%d Ko", (e.bytes / 1024).coerceAtLeast(1))
-        return "$date · ${wholeFigures(size)}"
+        return "${wholeName(date)} · ${wholeName(size)}"
     }
 
     /**

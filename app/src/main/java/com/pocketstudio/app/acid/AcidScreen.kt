@@ -218,7 +218,7 @@ private fun StepGrid(
         }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val chipText = if (english) "C D E" else tr("Do Ré Mi")
-            val titleRoom = maxWidth - TITLE_EXTRAS
+            val titleRoom = maxWidth - titleExtras()
             when {
                 titleFits(title, titleRoom - (textWidth(chipText, MaterialTheme.typography.labelLarge) + CHIP_EXTRAS)) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -636,8 +636,16 @@ private fun NoteKeys(selected: Int, english: Boolean, onPick: (Int) -> Unit) {
     }
 }
 
-/** The section title's bar and its gap (12 dp), its chevron and « ? » (43 dp): the room a [SectionLabel] takes beside its words. */
-private val TITLE_EXTRAS = 56.dp
+/**
+ * The room a [SectionLabel] takes beside its words: its bar (3 dp), two gaps (8 dp each), its chevron (12 dp), its
+ * « ? » (28 dp), a hair of air, and what the « ? »'s ring grows by with the phone's font (HelpDot: 15 sp across, never
+ * under 18 dp). Counted short, a title a few dp too long was thought to fit and wrapped (Korean at 200 %).
+ */
+@Composable
+private fun titleExtras(): androidx.compose.ui.unit.Dp {
+    val ring = with(androidx.compose.ui.platform.LocalDensity.current) { 12.sp.toDp() } * 1.25f
+    return 60.dp + (ring - 18.dp).coerceAtLeast(0.dp)
+}
 
 /** A filter chip's padding beside its label's words (32 dp) and a hair of air. */
 private val CHIP_EXTRAS = 34.dp

@@ -135,6 +135,36 @@ def image_allowed(seat, n):
                    "L'image du dernier écran reste permise après « fin ».")
 
 
+RECORD = "gestes-human-act.tsv"
+
+
+def calling_shell():
+    """The shell call this gesture was typed in, « pid:start », when its command line itself names human-act.py or a script
+    file: two gestures with the same one were played in one call. "" when unknown (no /proc, a shell kept open from call
+    to call, a tool that starts this script directly): never told then."""
+    try:
+        pid = os.getppid()
+        with open(f"/proc/{pid}/cmdline", encoding="utf-8", errors="replace") as f:
+            argv = f.read().rstrip("\0").split("\0")
+        with open(f"/proc/{pid}/stat", encoding="utf-8", errors="replace") as f:
+            began = f.read().rsplit(")", 1)[1].split()[19]
+    except (OSError, IndexError):
+        return ""
+    if os.path.basename(argv[0]).lstrip("-") not in ("bash", "sh", "dash", "zsh"):
+        return ""
+    script_file = len(argv) > 1 and not argv[1].startswith("-") and os.path.isfile(argv[1])
+    if not script_file and not any("human-act.py" in a for a in argv[1:]):
+        return ""
+    return f"{pid}:{began}"
+
+
+def record_command(seat, n, cmd):
+    """T12-47: each command written here is noted (number, text, call), so that the seat exit
+    (scripts/bench/sortie-de-siege.py) tells a cmd-N.txt that came from anything else."""
+    with open(os.path.join(seat, RECORD), "a", encoding="utf-8") as f:
+        f.write(f"{n}\t{' '.join(cmd.split())}\t{calling_shell()}\n")
+
+
 def show_text(seat, n):
     print(f"Siège {seat_label(seat)} · écran {n}")
     print(read(os.path.join(seat, f"screen-{n}.txt"), f"Écran {n} : pas de texte.").rstrip())
@@ -207,6 +237,7 @@ def main():
     tmp = os.path.join(seat, f"cmd-{n}.tmp")
     with open(tmp, "w") as f:
         f.write(cmd)
+    record_command(seat, n, cmd)
     os.rename(tmp, os.path.join(seat, f"cmd-{n}.txt"))
     if cmd == "fin":
         print("Fin du test.")

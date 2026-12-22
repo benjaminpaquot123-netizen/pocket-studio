@@ -1,6 +1,6 @@
 # REP-TUTO-4 : rapport
 
-Branche `eq/rep-tuto-4`, code testé `a0f194fff`.
+Branche `eq/rep-tuto-4`, code testé `83a8d9b0e` (tête de REP-TUTO-3 a3214a542 fusionnée).
 
 | Défaut | État | Preuve |
 |---|---|---|
@@ -25,19 +25,21 @@ chemin: Tuto, démonstration du tempo | test: RepTuto4TutoTest#theTempoIsBackAft
 chemin: Panneau Guide en japonais | test: RepTuto4GuidePanelTest#japaneseWhole
 chemin: Panneau Guide en turc | test: RepTuto4GuidePanelTest#turkishWhole
 
-- Appli, sur a0f194fff : toutes les classes de `com.pocketstudio.app.tuto` et `com.pocketstudio.app.guide` sauf `TutoJourney*`, `*PlayStrip*`, `CountWordsTest`, `Coquille2SeatTest` : 820 tests, 89 sautés (sauts déjà présents), 2 rouges, dans `Tour9L5bTutoWordsTest` (voir plus bas).
-- `:project-model:test` entier, sur 7b82f628 : 2 rouges, `F58HindiSimpleTest` et `I18nCatalogTest.noTranslationIsLeftUnused`. Rejoué sur c2de03f89 après `purge-orphans.py` (changement annulé ensuite) : 1666 tests, 1 sauté, 1 rouge, `F58HindiSimpleTest`. Aucun fichier de `project-model` n'a changé entre c2de03f89 et a0f194fff.
-- `garde-transverse.sh` entier, sur a0f194fff : « 14 classes, 551 tests : VERT », mais le script sort en erreur : « ROUGE langues », à cause des clés orphelines.
-- Robot du tuto, sur a0f194fff : 0 chapitre bloqué, 0 grave ; finitions : 8 deja-fait-faux, 5 nom-cite-absent, 19 texte-coupe, les mêmes nombres qu'à REP-TUTO-3.
+- Appli, sur 83a8d9b0e : toutes les classes de `com.pocketstudio.app.tuto` et `com.pocketstudio.app.guide` sauf `TutoJourney*`, `*PlayStrip*`, `CountWordsTest`, `Coquille2SeatTest` : 820 tests, 89 sautés (sauts déjà présents), 2 rouges, dans `Tour9L5bTutoWordsTest` (voir plus bas).
+- `:project-model:test` entier, sur 7b82f628 : 2 rouges, `F58HindiSimpleTest` et `I18nCatalogTest.noTranslationIsLeftUnused`. Rejoué sur c2de03f89 après `purge-orphans.py` (changement annulé ensuite) : 1666 tests, 1 sauté, 1 rouge, `F58HindiSimpleTest`. Aucun fichier de `project-model` n'a changé entre c2de03f89 et 83a8d9b0e.
+- `garde-transverse.sh` entier, sur 83a8d9b0e : « 14 classes, 551 tests : VERT », mais le script sort en erreur : « ROUGE langues », à cause des clés orphelines.
+- Robot du tuto, sur 83a8d9b0e : 0 chapitre bloqué, 0 grave ; finitions : 8 deja-fait-faux, 5 nom-cite-absent, 19 texte-coupe, les mêmes nombres qu'à REP-TUTO-3.
+- Parcours : `TutoJourneyPart1Test`, `Part2Test`, `Part3Test` et `TutoJourneyLoadedTest`, avec `Barre5PlayPositionTest`, `PlaySongFromStartTest`, `Tour11BarsWordTest` et `RepTuto4*`, verts sur 6a67f8b8a.
+- `RepTuto3GridTest` et `RepTuto4*` rejoués et verts après la dernière fusion de REP-TUTO-3 (un test changé, aucun code de l'appli).
 - Captures regardées, non commitées, sur e880bdb5 : bande et panneau du tuto en français (100 % et 200 %), arabe (200 %), allemand (130 %) ; panneau Guide en japonais et en turc.
 
-controle: tuto-sweep | code testé: a0f194fff | bloqués: 0 | graves neufs: 0
+controle: tuto-sweep | code testé: 83a8d9b0e | bloqués: 0 | graves neufs: 0
 
 ## Ce qui n'est pas vert
 - `F58HindiSimpleTest` : hérité, annoncé par la consigne. `AccessibilityScanTest` mixer_export, annoncé aussi, n'a pas été joué à part.
 - Clés orphelines d'autres lots, donc `I18nCatalogTest.noTranslationIsLeftUnused` rouge : `master.json` « %s LUFS · TP %s » ; `mode.json` « La basse qui couine de l'acid house, case par case » ; `ultra1z1.json` « L'appli sépare une chanson en 4 pistes… » ; `ultra3z5.json` « Pad Live a 4 pages de 16 pads, A à D : … ». Aucune de `tuto_rep4.json`.
 - `Tour9L5bTutoWordsTest#f088ArabicSoundNamesAreMusicWords` et `#f098TurkishUnderTheSliderReadsRight` : rouges non annoncés. Les mots refusés viennent de REP-TUTO-3 : « الكلاب » dans `ar/tuto_rep3.json` (02ae0274c), « Sürgünün altında » dans les tutos turcs (a6e78be90). Textes hors liste, non touchés.
-- `TutoJourneyLoadedTest` et les 25 parcours de `TutoJourneyPart1Test` : rouges non annoncés, tous à l'étape `ready` (« ready: ticked once done: not in time »), les 25 joués sur 0c9311ce3. `TutoJourneyLoadedTest` était déjà rouge avant le premier commit du lot (3e1899db2), et sa cause est prouvée : la garde du double toucher dans `markDone` (8627cade7, REP-TUTO-3) ; sans elle, il est vert. Le robot touche « C'est fait » moins de 500 ms après « Suivant ». Pour les 25 autres, même étape et même message, mais ils n'ont pas été rejoués sans la garde. `TutoJourneyPart2Test` et `TutoJourneyPart3Test` n'ont pas été joués. `TutoJourneyTest.kt` est hors liste.
+- Rouge vu puis réglé par REP-TUTO-3, pas par ce lot : `TutoJourneyLoadedTest` et les 25 parcours de `TutoJourneyPart1Test` tombaient à l'étape `ready` (« ticked once done: not in time ») sur 0c9311ce3 : le robot touchait « C'est fait » dans les 500 ms de la garde du double toucher (8627cade7). Corrigé par bb3272e3, fusionné ici.
 - Restes de la relecture neuve, lus dans le code et non reproduits, non corrigés : une gêne, `elsewhere` (`TutoController.kt:812`) compare le nom de la partie sans accepter son nom traduit, donc « Je le fais » peut rester muet si la partie porte ce nom traduit ; des détails : la phrase peut rester si l'on retouche « Je le fais » juste après être passé dans la bonne partie, ou se mêler au « Bravo » ; sur la page Live, « départ » peut nommer une partie que le ▶ de cette page ne jouera pas. T12-64 est prouvé par la destination demandée, pas par l'écran affiché. Liste entière : `rep-tuto-4-relecture.md`.
 - TUTOB-48 reste à faire (voir le tableau).
 - En allemand à 130 %, panneau du tuto déplié, la phrase « Ce geste se fait dans la partie… » s'arrête en route, la suite par « Weiterlesen » (mécanisme existant). La ligne repliée est entière en français et en arabe.

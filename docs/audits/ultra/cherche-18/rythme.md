@@ -1757,6 +1757,46 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : J'annule une prise : elle ne revient pas toute seule, même si le téléphone était plein quand je l'ai faite.
 - Test rouge : Cherche18RythmeFermeTest#aTakeUndoneStaysUndoneAfterAFullPhone
 
+### C18-rythme-224 (grave) Accords seulement essayés : ils s'enregistrent dans le morceau dès que la musique passe à la partie suivante
+- Écran : « Accords du morceau » (Session)
+- Gestes : Morceau de deux parties, une piste qui suit les accords. Toucher une progression (la musique part toute seule), laisser le morceau arriver à la deuxième partie, passer à une autre appli ; Android ferme Pocket Studio. Rouvrir.
+- Vu : Les accords essayés sont dans le morceau, sans « Appliquer » ; aucun ↶ ne rend les notes d'avant.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11561` : la session n'écrit le morceau d'avant que si le projet est exactement l'essai (`p === chordCandidate`) ; suivre la partie jouée change ce projet (`:4505`, aussi `:4295` et `:11314`). G2 de `docs/REVIEW.md:860` (même perte, corrigée pour une seule partie) revient donc dès qu'il y en a deux.
+- Acceptation : J'essaie des accords pendant que tout le morceau joue et je quitte sans « Appliquer » : je retrouve mes accords d'avant.
+- Test rouge : Cherche18RythmeAccordsEssayesTest#chordsOnlyTriedAreNotSavedWhenTheSongMovesOn
+
+### C18-rythme-225 (gêne) Un son qui arrive sur un pad pendant un essai d'accords est effacé par « Annuler », et ↶ ramène les accords refusés
+- Écran : « Accords du morceau » (Session), Pads
+- Gestes : Envoyer un son sur un pad, ouvrir aussitôt « Accords du morceau » et toucher une progression ; le son arrive ; « Annuler ». Puis ↶.
+- Vu : Le son placé a disparu sans un mot. ↶ remet les accords qui viennent d'être refusés.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11659` (et `:11591` au deuxième essai) : « Annuler » remet le projet entier d'avant l'essai, alors que le son est entré entre-temps comme une vraie étape (`:8780`, un kit en `:7758`), dont la version d'avant contient les accords essayés.
+- Acceptation : Je refuse des accords : seuls les accords reviennent en arrière, le son que j'ai placé reste, et ↶ ne ramène jamais les accords refusés.
+- Tests rouges : `Cherche18RythmeAccordsEssayesTest#theSoundLandedDuringTheTryStays`, `Cherche18RythmeAccordsEssayesTest#undoNeverBringsBackRefusedChords`
+
+### C18-rythme-226 (détail) Un son en route vers une piste audio supprimée se pose sur la piste créée après
+- Écran : Pistes audio
+- Gestes : Envoyer un son sur une piste audio, supprimer cette piste avant qu'il arrive, en ajouter une neuve.
+- Vu : Le son atterrit sur la piste neuve, que personne n'a visée.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2133` : la piste est retrouvée par son numéro seul, et une piste neuve reprend le premier numéro libre (`AudioTracks.kt:253`).
+- Acceptation : Je supprime la piste qui attendait un son : ma piste neuve reste vide.
+- Test rouge : Cherche18RythmeAccordsEssayesTest#aSoundWhoseTrackIsGoneIsNotPlacedOnAnotherTrack
+
+### C18-rythme-227 (gêne) Deuxième progression essayée : le morceau se met à tourner en boucle sur sa première partie
+- Écran : « Accords du morceau » (Session)
+- Gestes : Morceau de deux parties, musique arrêtée. Toucher une progression (le morceau part), puis en toucher une autre pour comparer.
+- Vu : « ⟳ Partie » s'allume toute seule derrière la feuille : la suite du morceau ne vient plus, alors que la feuille dit « tu l'entends tout de suite, sur tout le morceau ».
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3499-3509` (`loopOnEdit`, appelé en `:10844`) : l'essai passe pour une note modifiée à la main dans la partie affichée. DECISIONS:421 ne parle que d'un coup, d'un pas ou d'une note touchés.
+- Acceptation : Je compare deux progressions pendant que le morceau joue : il continue jusqu'au bout, partie après partie.
+- Test rouge : Cherche18RythmeAccordsEssayesTest#theSongMovesOnAfterASecondTry
+
+### C18-rythme-228 (gêne) « Piste par piste » dit « (vide) » d'une piste gelée pleine de notes
+- Écran : Mix, « Exporter », « Piste par piste »
+- Gestes : Morceau avec une piste « Basse » qui a des notes ; « Geler la piste » ; « Exporter », « Piste par piste ».
+- Vu : « Sans fichier : Basse (vide) » : la piste n'est pas vide, son son est dans le fichier de sa piste gelée.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt:55-59` compte une piste gelée comme sans son, et `stemSkips` (`:94-112`) n'a que deux mots : « (coupée) » ou « (vide) ».
+- Acceptation : J'exporte piste par piste avec une piste gelée : on ne me dit jamais qu'elle est vide.
+- Test rouge : Cherche18RythmeGeleeTest#aFrozenTrackFullOfNotesIsNotSaidEmpty
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1777,6 +1817,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S19. Une prise Live sans aucune partie écrite peut laisser des notes très douces sans étape d'annulation (`finishPerformance`).
 - S20. « Importer des notes » tombe sur une autre piste si on en change pendant le choix du fichier (même famille que 65).
 - S21. « Notes depuis le son » écrit sa mélodie dans la partie et la piste montrées à l'arrivée, pas dans celles du départ (`RhythmViewModel.kt:8210`, même famille que 212) : la reconnaissance ne tourne pas sur machine, donc pas joué.
+- S22. « Calé au tempo : 4 temps » reste affiché quand le calage d'un son trop court a échoué (seul le journal le dit : RVM:8303-8324, texte `RhythmScreen.kt:1722-1739`) : la bibliothèque de calage n'est pas sur machine, la durée limite n'est pas mesurée.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
@@ -1798,4 +1839,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 16 graves, 138 gênes, 66 détails, 16 soupçons
+Total : 17 graves, 141 gênes, 67 détails, 17 soupçons

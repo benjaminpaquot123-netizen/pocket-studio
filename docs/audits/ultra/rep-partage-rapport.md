@@ -7,7 +7,7 @@ Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre e
 ## Fait
 | Défaut | État | Ce que voit l'utilisateur |
 |---|---|---|
-| DIALOG-136 | tenté | Le « ? » de « Mes fichiers » dit où sont les fichiers, comment les renvoyer et comment les supprimer. |
+| DIALOG-136 | tenté | Le « ? » de « Mes fichiers » dit où sont les fichiers, comment les partager de nouveau et comment les supprimer. |
 | T12-79 | tenté | Partager, détails du Mix, bilan : crête en chiffres, ou une phrase (« touche « Écouter » pour la mesurer »), jamais « — » seul. |
 | REV-L1213 | tenté / déjà fait | Japonais : リズム補正 dit dans l'aide de Caler, « ベースを薄く表示 » pour la basse en fantôme, シンセ「Plaits」. Déjà faits : 小節 et Plaits au glossaire, nom du morceau au-dessus de M4A/WAV. |
 | CMA-76 | déjà fait | Aucune image au coin haut gauche : page et feuille regardées entières, boucle et morceau, 360 dp. |
@@ -40,3 +40,5 @@ chemin: Partager, bilan du fichier | test: RepPartageTest#theReportExplainsAPeak
 - `garde-transverse.sh` : VERT, 14 classes, 551 tests, rejouée entière en `9fe74800`.
 - `selftest.sh` : rejoué entier en `e0fd1261` (intégration `8020c3ce` fusionnée) : vert, 389 verts, 0 rouge, 167 sautés (sauts connus du banc).
 - Après cette fusion, tests du lot (`RepPartageTest`, `MyFilesBenchClockTest`, `CountWordsTest`, `Tour9L8ShareWordsTest`, `MasterLoudnessUnitsTest`, `I18nCatalogTest`, `LangTest`, `F58HindiSimpleTest`) rejoués en `73d74b69` : verts.
+- Suite du pré-vol du paquet 43 (`87921097` fusionné) : « Renvoyer un fichier » refusé par `Tour10MotsTest#mo5_shareIsTheOneVerb` (un seul verbe dans l'appli, « Partager »). La phrase dit maintenant « Partager de nouveau un fichier », dans les 14 langues aussi. Rouge dans le commit « rouge » avant `d861bb12`, vert dans `d861bb12`.
+- En `d861bb12` : `Tour10MotsTest`, `RepPartageTest`, `*MyFiles*`, `Tour9L8ShareWordsTest`, `MasterLoudnessUnitsTest`, `CountWordsTest`, `I18nCatalogTest` verts ; `garde-transverse.sh` VERT (14 classes, 551 tests) ; `:project-model:test` entier : 1627 tests, 1 rouge, hors de ce lot : `F58HindiSimpleTest`, « म्यूट » dans `hi/rep_coupe.json` (REP-COUPE, corrigé par ce lot dans `82f8a85c0`, à entrer). Self-test pas rejoué.

@@ -99,7 +99,7 @@ class RepPartageTest {
         compose.waitForIdle()
         val shown = texts()
         assertTrue(shown, "Musique › BenStudio" in shown)
-        assertTrue("how to send a file again: $shown", "Renvoyer" in shown && "« Partager »" in shown)
+        assertTrue("how to send a file again: $shown", "Partager de nouveau un fichier : « Partager » sur sa ligne" in shown && "envoy" !in shown)
         assertTrue("how to delete one: $shown", "Supprimer" in shown && "Fichiers" in shown)
     }
 

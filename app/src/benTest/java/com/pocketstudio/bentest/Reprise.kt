@@ -109,13 +109,20 @@ object Reprise {
     fun garderJournal(garde: File, lines: List<Carnet.Ligne>, journal: () -> String) {
         val cle = cle(coupe(lines) ?: return)
         if (garde.isFile && garde.useLines { it.firstOrNull() } == cle) return
-        val text = journal().ifBlank { return }.replace(NOMS, "$1 …")
+        val text = journal().ifBlank { return }.let(::sansNoms)
         garde.parentFile?.mkdirs()
         garde.writeText("$cle\n$text")
     }
 
-    /** The app's lines that write a track's, a pack's or a sound's name without « »: the name stays on the phone. */
-    private val NOMS = Regex("(Piste ajoutée|[Pp]iste supprimée|Packs? |[Ss]on de pack illisible|Son au clavier|Aperçu illisible|Écoute impossible|Instrument |Pads prêts à jouer).*")
+    /** The app's lines that write a track's, a pack's or a sound's name without « »: the name stays on the phone, not the cause. */
+    private val NOMS = Regex(
+        "(Piste ajoutée|[Pp]iste supprimée|Piste gelée|\\b[Pp]acks?\\b|[Ss]on de pack illisible|Son au clavier|Aperçu illisible|" +
+            "Écoute impossible|Instrument |Pads prêts à jouer|Banque|Bibliothèque|Téléchargement de|\\bKit\\b|son du kit|Son illisible).*",
+    )
+    private val CAUSE = Regex("mémoire (libre )?insuffisante|échec|aucun son")
+
+    private fun sansNoms(journal: String): String =
+        NOMS.replace(journal) { m -> listOfNotNull(m.groupValues[1].trim() + " …", CAUSE.find(m.value)?.value).joinToString(" ") }
 
     /** What [garderJournal] kept, when the test it stopped is one of this run's ([lines]); empty otherwise. */
     fun journalGarde(garde: File, lines: List<Carnet.Ligne>): String {

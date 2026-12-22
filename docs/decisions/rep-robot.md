@@ -16,3 +16,4 @@
 - Journal joint : les lignes de l'appli qui écrivent un nom de piste, de pack ou de son sans « » sont coupées après leur libellé (`Reprise.NOMS`). Limite : une ligne neuve de l'appli qui écrirait un nom sans « » est à ajouter à cette liste. Un essai arrêté exprès sans ligne de fin joindrait un journal sans rapport avec lui.
 - `p_batterie_basse` : le pad posé en live est écouté 8 s (« @bout » : la lecture du morceau n'y tourne pas forcément).
 - Limites de l'écoute (vraie musique) : une intro presque muette de 2 s, une boucle très percussive ou une fin de morceau très douce (4 s) peuvent donner un faux rouge ; un bout de plus de 8 s environ, joué une seule fois au lieu de tourner, passe encore au vert.
+- Un morceau plus court que l'écoute s'arrête seul (la boucle du morceau est éteinte par défaut) : faux rouge possible. `p_batterie_basse` écoute le premier pad live ; si la basse s'est posée sur un autre pad, c'est un autre son qui est entendu.

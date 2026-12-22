@@ -135,6 +135,7 @@ for zone in "${zones[@]}"; do
   # during or after the merge, it is as the review saw it, so it is not in the list above (pre-vol.sh « after_review »).
   brought="$(comm -23 <(printf '%s\n' "$(differ "$mb" "$fx")") <(printf '%s\n' "$(differ "$mb" "$read_sha")"))"
   lost="$(comm -12 <(printf '%s\n' "$brought") <(printf '%s\n' "$(differ "$fx" "eq/$tour-$zone")"))"
+  to_read="$(printf '%s\n' "$to_read" "$lost" | sort -u)"
   # The integration's own version (fx-int's as last merged, or today's) of a file the team had not changed when it was
   # read: a merge brought it. When the team had changed it, the integration's text alone means that the reviewed change
   # was undone since: only the plain 3-way merge of both sides goes on (below; pre-vol.sh « came_by_merge », same rule).
@@ -167,7 +168,7 @@ for zone in "${zones[@]}"; do
     # Boost mode: screenshots are re-checked by the tests after the merge.
     if [ "${PS_JUGE_BOOST:-0}" = 1 ]; then case "$f" in *.png) continue ;; esac; fi
     after="$after $f"
-  done <<< "$(printf '%s\n' "$to_read" "$lost" | grep -vxF "$review" | sort -u || true)"
+  done <<< "$(grep -vxF "$review" <<< "$to_read" || true)"
   [ -z "$after" ] || { echo "$zone: changed after the review ($read_sha): $after: not merged." >&2; exit 3; }
   # Audit « banc crédible » 2, P1: the verdict is the review's LAST line, no table row « bloquant »/« grave » is left
   # without « corrigé », and each replay the branch takes out of rejeux/ is named with its reason (relecture-verdict.py).

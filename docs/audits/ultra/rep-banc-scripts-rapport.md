@@ -25,3 +25,8 @@ Fiche : `docs/lots/REP-BANC-SCRIPTS.md`. Branche : `eq/rep-banc-scripts`. Rien n
 tests: aucun : lot du banc seul (scripts et leurs tests Python), aucun code de l'appli ni test Gradle changé ; banc : `python3 -I scripts/bench/test_constate.py`, `python3 -I scripts/bench/test_portail4.py`, `scripts/bench/selftest.sh`
 
 fichiers: scripts/bench/sortie-de-siege.py, scripts/bench/seat-metrics.py, scripts/bench/test_constate.py, scripts/bench/selftest.sh, scripts/human-tester.sh, scripts/human-act.py, docs/AIDE-FUSIONS-TESTS.md, scripts/bench/pre-vol.sh, scripts/bench/test_portail4.py
+
+Les deux endroits où le banc écrit ce que ces scripts lisent, déjà gardés par des tests Kotlin inchangés, joués par le self-test. Les défauts eux-mêmes sont prouvés par les tests Python ci-dessus.
+
+chemin: banc, premier écran attendu par human-act.py | test: BenchSelfTest#aBlankFirstScreenIsWaitedForOnlyWhenTheBenchIsBusy
+chemin: banc, siège rejoué dont les commandes ne passent pas par human-act.py | test: BenchShortSeatTest#aReplayWithNoBoundIsFaithfulWhenTheOriginIsPlayedOut

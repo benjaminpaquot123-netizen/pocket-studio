@@ -41,11 +41,11 @@ class F63TextsTest {
     @Test
     fun turkishGuideTitlesReadNaturally() {
         all(Lang.TR, "Voir le réglage").forEach { assertEquals("Oraya git", it) }
-        all(Lang.TR, "Voir le réglage : %s").forEach { assertEquals("Oraya git: %s", it) }
+        all(Lang.TR, "Ouvrir l'écran : %s").forEach { assertEquals("Ekranı aç: %s", it) }
         all(Lang.TR, "Le réglage est ici. Le Guide t'attend dans sa barre, en bas.").forEach {
             assertTrue(it, it.startsWith("Burası."))
         }
-        val keys = listOf("Voir le réglage", "Voir le réglage : %s", "Le réglage est ici. Le Guide t'attend dans sa barre, en bas.")
+        val keys = listOf("Voir le réglage", "Ouvrir l'écran : %s", "Le réglage est ici. Le Guide t'attend dans sa barre, en bas.")
         keys.forEach { k -> all(Lang.TR, k).forEach { assertFalse(it, Regex("""(?i)(?<!\p{L})ayar""").containsMatchIn(it)) } }
     }
 

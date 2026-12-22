@@ -16,3 +16,4 @@ com.pocketstudio.app.restes.RestesAAppRootSongWordTest
 *.PadLive1PartyTakeTest
 *.HelpCoverageTest
 com.pocketstudio.app.acid.Tour11SAcidHeaderTest
+*.Tour9L5bTutoWordsTest

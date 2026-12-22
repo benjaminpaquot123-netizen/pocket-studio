@@ -6,7 +6,10 @@ Run: python3 -I scripts/bench/test_entree_paquet.py"""
 import importlib.util
 import json
 import os
+import re
 import stat
+import subprocess
+import sys
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -255,7 +255,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le kick, les toms, le shaker et le bois.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,hat,perc2,tom"
         },
         {
           "id": "map_groove",
@@ -333,7 +333,7 @@
         },
         {
           "id": "make_fin",
-          "text": "À toi : crée la Fin : les percussions et le kick, pour le DJ.",
+          "text": "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.",
           "check": "part:Fin:less+nobass",
           "spot": "song.parts",
           "keep": "kick,perc,hat,perc2,tom",

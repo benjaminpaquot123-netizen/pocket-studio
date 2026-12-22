@@ -247,7 +247,7 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la 909 seule.",
+          "text": "Écoute l'Intro : le kick, les charleys et le zap.",
           "check": "listen",
           "listen": "parts:kick,hat,open_hat,perc"
         },

@@ -281,7 +281,7 @@
       "steps": [
         {
           "id": "make_intro",
-          "text": "À toi : crée l'Intro : le kick et les charleys.",
+          "text": "À toi : crée l'Intro : le kick, le clap et les charleys.",
           "check": "part:Intro:less",
           "spot": "song.parts",
           "keep": "kick,open_hat,hat,clap",

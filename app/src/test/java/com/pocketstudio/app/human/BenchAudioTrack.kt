@@ -80,7 +80,7 @@ class BenchAudioTrack : ShadowAudioTrack() {
         private val outings = java.util.concurrent.CopyOnWriteArrayList<Outing>()
 
         /**
-         * Tour 18 (BenchListenedToTest): the sounds Android's player let out since the last call, those that still play
+         * Tour 18 (BenchRecetteTest): the sounds Android's player let out since the last call, those that still play
          * included (they come again at the next call): a library sound of 0.2 s is over before the screen is taken.
          */
         @JvmStatic fun heardSince(): List<Outing> {

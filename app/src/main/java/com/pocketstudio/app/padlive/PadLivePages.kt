@@ -308,6 +308,11 @@ internal class PackUndo {
         asked = null
         offered = null
     }
+
+    /** « Annuler » would undo something newer: the offer leaves, a pack still on its way keeps its own. */
+    fun withdraw() {
+        offered = null
+    }
 }
 
 /** T17-46: the names of my takes (« Ma prise 1 ») that [before] had and [now] has no more. */

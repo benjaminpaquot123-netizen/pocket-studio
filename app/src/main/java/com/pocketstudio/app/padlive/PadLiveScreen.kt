@@ -313,7 +313,13 @@ fun PadLiveScreen(
         // T17-28: when the undo leaves (12 s), no other button takes its place under a finger on its way. A performance
         // kept before stays under « Plus » (the next one says itself); the tempo by the thumb waits for something played.
         var perfCovered by remember { mutableStateOf(false) }
-        LaunchedEffect(offerShown, ui.takeDone) { if (!ui.takeDone) perfCovered = false else if (offerShown) perfCovered = true }
+        // A performance made while the undo shows: « Annuler » would take that one away unasked, so it leaves at once.
+        var perfSeen by remember { mutableStateOf(ui.takeDone) }
+        LaunchedEffect(offerShown, ui.takeDone) {
+            if (!ui.takeDone) perfCovered = false
+            else if (offerShown) if (perfSeen) perfCovered = true else packUndo.withdraw()
+            perfSeen = ui.takeDone
+        }
         val perfLine = ui.takeDone && !perfCovered
         val played = Triple(ui.states, ui.playing, ui.page)
         var heldAt by remember { mutableStateOf<Triple<List<Int>, Boolean, Int>?>(null) }
@@ -391,7 +397,7 @@ fun PadLiveScreen(
                 }
                 },
                 top = { PadLiveTop(ui, actions, more, held, roomed = true) },
-                more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) } },
+                more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) } },
                 bottom = { PadLiveBottomRow(ui, actions, more, twoTakes, toggleMore = { more = !more }) },
                 // T12-82: « Plus » open, its row takes the room first, but the pads keep a size a finger can touch.
                 minPads = when {
@@ -420,7 +426,7 @@ fun PadLiveScreen(
                             if (challenged) PadLiveTop(ui, actions, more, held)
                             PageRow(ui, actions, onPack)
                             if (!challenged) PadLiveTop(ui, actions, more, held)
-                            AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) }
+                            AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
                             // T17-55: here the line scrolls with the effects (pinned over the red buttons, it hid them).
                             TwoTakesLine(ui, more)
                             if (more) PadLiveBottomRow(ui, actions, more, twoTakes = false, toggleMore = { more = !more })
@@ -1131,7 +1137,7 @@ private val ROW_BUTTON = 26.dp
  * « Fête » (the pads on the whole screen) and « Partager » (ma perf).
  */
 @Composable
-private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit, undo: () -> Unit = actions.undo) {
+private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit, perfSaid: Boolean, undo: () -> Unit = actions.undo) {
     // Two rows of three (lot B3: six buttons on one row cut « Briques » in two on a 360 dp phone).
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1142,7 +1148,7 @@ private fun MoreRow(ui: PadLiveUi, actions: PadLiveActions, party: () -> Unit, u
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MoreButton(Icons.Filled.Celebration, tr("Gros pads"), "padlive_party_open", Modifier.weight(1f), party)
             // Audit lot 6, R10: a kept take's line has its own « Partager » (the same sheet): one only on the screen.
-            if (ui.takeDone) Spacer(Modifier.weight(1f))
+            if (perfSaid) Spacer(Modifier.weight(1f))
             else MoreButton(Icons.Filled.Share, tr("Partager"), "padlive_share", Modifier.weight(1f), actions.share)
             com.pocketstudio.ui.HelpDot(
                 com.pocketstudio.app.help.ScreenHelp.PADLIVE_MORE, Modifier.align(Alignment.CenterVertically),

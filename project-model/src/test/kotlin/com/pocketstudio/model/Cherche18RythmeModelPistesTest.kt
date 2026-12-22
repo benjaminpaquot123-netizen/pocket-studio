@@ -56,4 +56,18 @@ class Cherche18RythmeModelPistesTest {
         val copy = d.tracks.map { it.id }.first { n -> p.tracks.none { it.id == n } }
         assertEquals("the copy's", 1, d.automation.count { it.target.ch == InstrumentTrack.mixerChannel(copy) })
     }
+
+    /** A melody of four bars and its curve « Sur toute la partie », in 4/4 then in 3/4: both last four bars. */
+    private fun fourBarsIn3(): Project {
+        val lane = AutomationLane(AutoTarget(AutoTarget.VOLUME, 2), List(AutomationLane.STEPS) { 0.2f }, loopSteps = 64)
+        val p = Project(synthNotes = NoteClip(steps = 64), automation = listOf(lane)).sanitized()
+        assertEquals("the curve in 4/4", 64, p.automation.single().loopSteps)
+        return p.withBeatsPerBar(3)
+    }
+
+    @Test
+    fun aCurveOverTheWholePartFollowsTheNewMetre() = assertEquals(48, fourBarsIn3().automation.single().loopSteps)
+
+    @Test
+    fun control_theMelodyFollowsTheNewMetre() = assertEquals(48, fourBarsIn3().synthNotes.steps)
 }

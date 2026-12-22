@@ -805,6 +805,62 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : quand je retire un instrument comme le message le demande, l'instrument refusé se met à jouer et le message ne revient pas.
 - Test rouge : `Cherche18RythmeInstrumentsTest#theOtherTrackDeletedTheRefusedInstrumentPlays`, `Cherche18RythmeInstrumentsTest#theOtherTrackBackOnTheSynthTheRefusedInstrumentPlays` (témoin vert : `Cherche18RythmeInstrumentsTest#control_roomMadeThenTheInstrumentChosenAgainPlays`)
 
+### C18-rythme-105 (gêne) « Mettre … dans mon projet » en prenant le tempo de la chanson laisse les boucles du projet à l'ancien tempo
+- Écran : Remix, « Mettre … dans mon projet » ; Pistes audio et cases du Live.
+- Gestes : projet avec une boucle qui suit le tempo ; mettre la chanson dans le projet en prenant son tempo ; ▶.
+- Vu : le tempo affiché change, la batterie aussi ; la boucle garde l'ancienne vitesse et se décale, jusqu'à une autre modification qui la renvoie.
+- Cause : `useSong` (RVM:6876-6879) envoie le tempo à la main et oublie `pushAudio()` et `pushLive()`, que `pushTempo` (RVM:11128) fait.
+- Acceptation : quand le projet prend le tempo de la chanson, mes boucles le prennent aussi.
+- Test rouge : `Cherche18RythmePartiesTest#theSongsTempoTakenMovesTheLoopsToo` (témoin vert : `Cherche18RythmePartiesTest#control_theTempoTypedMovesTheLoops`)
+
+### C18-rythme-106 (gêne) « Enregistrer » des Courbes n'enregistre ni les réglages rapides, ni le pad XY, ni les réglages du synthé, sans le dire
+- Écran : Mix, carte « Courbes ».
+- Gestes : « Enregistrer », ▶, tourner un réglage rapide (ou un réglage du synthé).
+- Vu : rien ne s'écrit et rien n'est dit, alors que la carte promet « bouge un réglage : il s'enregistre pas à pas sur la boucle » et propose ces réglages dans sa liste.
+- Cause : `recordAutomation` (RVM:6469) n'est appelé ni par `setMacros` (RVM:9245), ni par `setSynthParam` (RVM:9760), ni par `setPlaitsParam` (RVM:3416 ; lu, pas joué) ; les cibles MACRO, SYNTH et PLAITS existent.
+- Acceptation : tout réglage que la liste des courbes propose s'enregistre quand je le bouge.
+- Test rouge : `Cherche18RythmePartiesTest#aQuickKnobTurnedIsRecorded`, `Cherche18RythmePartiesTest#aSynthKnobTurnedIsRecorded` (témoin vert : `Cherche18RythmePartiesTest#control_aPanTurnedIsRecorded`)
+
+### C18-rythme-107 (gêne) La piste ajoutée après la suppression de la première est muette là où l'ancienne l'était
+- Écran : Mes pistes ; frise du morceau.
+- Gestes : couper la première piste dans une partie du morceau ; « Supprimer la piste » ; « Ajouter une piste » ; écrire des notes ; ▶ le morceau.
+- Vu : la piste neuve se tait dans cette partie, sans que personne l'ait demandé.
+- Cause : `removeFirstTrack` (PM/Tracks.kt:168-179) ne vide pas `song[].muted`, `play` et `from` pour `inst:0` ; `intoFirstTrack` (Tracks.kt:197) y met la piste neuve.
+- Acceptation : une piste que je viens d'ajouter s'entend dans tout le morceau.
+- Test rouge : `Cherche18RythmePartiesTest#theTrackAddedAfterTheFirstIsDeletedIsHeardEverywhere`
+
+### C18-rythme-108 (gêne) Dupliquer une partie oublie son passage de la chanson
+- Écran : Live et parties, « Dupliquer » / « + Copie ».
+- Gestes : mettre un passage de la chanson dans la case Remix de la partie A ; dupliquer A ; ▶.
+- Vu : la batterie et les notes suivent, le passage non : la copie joue la chanson entière.
+- Cause : `copySceneTo` (PM/Scenes.kt, vers 394-408) ne copie pas `remix.cells` ; déplacer une partie, lui, l'emmène (RVM:3744, 3773).
+- Acceptation : la copie d'une partie joue le même passage de la chanson que l'original.
+- Test rouge : `Cherche18RythmePartiesTest#aPartCopiedKeepsItsPassage`
+
+### C18-rythme-109 (détail) Annuler une partie copiée dit « Annulé : les accords »
+- Écran : Partout, « ↶ Annuler » en mode simple.
+- Gestes : « Dupliquer » une partie ; ↶.
+- Vu : « Annulé : les accords », alors qu'aucun accord n'a changé.
+- Cause : `undoneWhat` (RVM:13127) compare les listes d'accords des parties avant leur nombre : des listes de tailles différentes ne sont jamais égales.
+- Acceptation : le message d'annulation nomme ce qui a vraiment été annulé : la structure du morceau.
+- Test rouge : `Cherche18RythmePartiesTest#theUndoOfACopiedPartDoesNotSayChords` (témoin vert : `Cherche18RythmePartiesTest#control_theUndoOfAHitSaysTheDrums`)
+
+### C18-rythme-110 (détail) Le Live écrit « inst:0 » au lieu du nom de la première piste
+- Écran : Live, haut-parleur d'une colonne.
+- Gestes : couper « Synthé » dans Mix ; toucher le haut-parleur de sa colonne dans le Live.
+- Vu : « « inst:0 » était coupé dans Mix : il joue de nouveau. »
+- Cause : `liveColumnName` (RVM:4795-4801) cherche la première piste dans `p.tracks`, où elle n'est jamais, et rend la clé brute.
+- Acceptation : le message dit le nom de ma piste.
+- Test rouge : `Cherche18RythmePartiesTest#theFirstTrackGivenBackIsNamed` (témoin vert : `Cherche18RythmePartiesTest#control_theDrumsGivenBackAreNamed`)
+
+### C18-rythme-111 (détail) Une courbe « Sur toute la partie » garde son ancienne longueur quand la mesure change
+- Écran : Mix, carte « Courbes » ; réglage de la mesure.
+- Gestes : partie de 4 mesures en 4/4 avec une courbe « Sur toute la partie » ; passer en 3/4.
+- Vu : la partie dure 48 pas, la courbe 64 : elle glisse un peu plus à chaque tour.
+- Cause : `withBeatsPerBar` (PM/Arrangement.kt:529) convertit batterie, notes, 303 et sons, pas `AutomationLane.loopSteps` (Automation.kt:200).
+- Acceptation : après un changement de mesure, la courbe dure toujours toute la partie.
+- Test rouge : `Cherche18RythmeModelPistesTest#aCurveOverTheWholePartFollowsTheNewMetre` (témoin vert : `Cherche18RythmeModelPistesTest#control_theMelodyFollowsTheNewMetre`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -839,4 +895,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 10 graves, 59 gênes, 32 détails, 16 soupçons
+Total : 10 graves, 63 gênes, 35 détails, 16 soupçons

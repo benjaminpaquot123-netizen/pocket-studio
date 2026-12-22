@@ -71,6 +71,19 @@ cas_scripts() {
   return "$rc"
 }
 if [ "${1:-}" = "--cas" ]; then cas_scripts; exit; fi
+# Lot REP-BANC-REJEUX: the stamp names the folders it covers, « dossier: <sha256> <name> » for each folder of the lot with
+# a start.txt: that file and its gestures (cmd-*.txt, oracle.txt), names and contents. rejeu-defauts.sh reads them again
+# before each batch (the « sieges: » line covers the start.txt's contents only, not the names nor the gestures).
+#   scripts/bench/selftest.sh --dossiers <lot folder>   -> those lines only
+folders() {
+  local st
+  for st in "$1"/*/start.txt; do
+    [ -f "$st" ] || continue
+    (cd "$(dirname "$st")" && printf 'dossier: %s %s\n' "$(for f in start.txt oracle.txt cmd-*.txt; do
+      [ ! -f "$f" ] || sha256sum "$f"; done | sha256sum | cut -d' ' -f1)" "${PWD##*/}")
+  done
+}
+if [ "${1:-}" = "--dossiers" ]; then folders "$(cd "${2:?usage: scripts/bench/selftest.sh --dossiers <lot folder>}" && pwd)"; exit; fi
 lot="$(cd "${1:?usage: scripts/bench/selftest.sh <lot folder>}" && pwd)"
 cd "$(dirname "$0")/../.."
 fail() { echo "SELFTEST ROUGE : $*" >&2; rm -f "$lot/selftest.ok"; exit 1; }
@@ -89,6 +102,7 @@ rm -f "$lot/selftest.ok"
 scripts/bench/tampon.sh empreinte > "$lot/selftest-empreinte.txt"
 # Audit « banc crédible » 2, P3: the code tested, named in the summary (the judge reads a summary of THIS code only).
 scripts/bench/tampon.sh code > "$lot/selftest-code.txt"
+folders "$lot" > "$lot/selftest-dossiers.txt"
 # T12-89: what the kept steps were played on; anything else starts again. The lot's own files aside (a lot may lie in docs/).
 resume_dir="$lot/.selftest-reprise"
 work_tree() {
@@ -143,6 +157,8 @@ script_test "scripts du banc" python3 -I scripts/bench/test_ultra_bench.py
 [ ! -f scripts/bench/test_lots_ouverts.sh ] || script_test "scripts du banc, lots ouverts" bash scripts/bench/test_lots_ouverts.sh
 [ ! -f scripts/bench/test_juge_voulus.py ] || script_test "scripts du banc, juge voulus" python3 -I scripts/bench/test_juge_voulus.py
 [ ! -f scripts/bench/test_verdicts_fermes.py ] || script_test "scripts du banc, verdicts fermés" python3 -I scripts/bench/test_verdicts_fermes.py
+# Lot REP-BANC-REJEUX: the replays behind one self-test, and the stamps they refuse (≈ 30 s, a stand-in for Gradle).
+[ ! -f scripts/bench/test_rejeu_defauts.sh ] || script_test "scripts du banc, rejeux" bash scripts/bench/test_rejeu_defauts.sh
 # SELF-REL (tour 11): the release-signing gate on toy promise files (≈ 75 s, Gradle offline).
 [ ! -f scripts/bench/test_release_demandee.sh ] || script_test "scripts du banc, release demandée" bash scripts/bench/test_release_demandee.sh
 # test_pre_vol.sh (≈ 6 min) is not played here: its place is the CI « Quick checks », through pre-vol.sh --ci --rapide
@@ -254,6 +270,8 @@ judge() {
 mapfile -t held < <(sed -n 's/^quarantaine rouge : \([^ ]*\) :.*/\1/p' "$lot/selftest-resume.txt")
 [ "$(scripts/bench/tampon.sh empreinte)" = "$(cat "$lot/selftest-empreinte.txt")" ] || fail "le code a changé pendant le selftest : relancer"
 scripts/bench/tampon.sh ecris "$lot" "$lot/selftest-empreinte.txt" "${held[@]}" || fail "tampon refusé"
+# The folders as they were BEFORE the tests: one changed while they ran is not named as it is now.
+cat "$lot/selftest-dossiers.txt" >> "$lot/selftest.ok"
 # The judge after the stamp: the summary it reads is sealed for this code.
 judge
 echo "Selftest vert : $lot/selftest.ok ($(head -1 "$lot/selftest-resume.txt"))"

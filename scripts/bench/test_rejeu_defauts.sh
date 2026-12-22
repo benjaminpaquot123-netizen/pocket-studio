@@ -39,8 +39,8 @@ echo "# none" > "$w/scripts/bench/selftest-quarantaine.txt"
 echo "BenchFooTest#drive | seat entry point | 2026-11-09 | test" > "$w/scripts/bench/selftest-sauts-connus.txt"
 printf 'package com.x.app.human\nabstract class HumanTester(val name: String) {\n  fun drive() {}\n}\n' > "$w/app/src/test/java/com/x/app/human/HumanTester.kt"
 printf 'package com.x.app.human\nclass BenchFooTest : HumanTester("foo") {\n  fun guardsIt() {}\n}\n' > "$w/app/src/test/java/com/x/app/human/BenchFooTest.kt"
-# Gradle: a self-test pass (« -Ptest.results.dir= ») or a batch of seats (« -Phuman.dir= »). $PS_TOY/avant-lot, if any, is
-# run at the end of the self-test's last pass or before a batch reads its seats: what someone does meanwhile.
+# Gradle: a self-test pass (« -Ptest.results.dir= ») or a batch of seats (« -Phuman.dir= »). $PS_TOY/apres-lot.sh, if any,
+# is run at the end of a batch: what someone does before the next one.
 cat > "$w/scripts/bench/gradle-file.sh" <<'TOY'
 #!/usr/bin/env bash
 for a in "$@"; do case "$a" in -Phuman.dir=*) d="${a#-Phuman.dir=}" ;; -Ptest.results.dir=*) r="${a#-Ptest.results.dir=}" ;; esac; done
@@ -129,7 +129,7 @@ refused "tampon qui ne nomme pas le dossier joué" "ne nomme pas le dossier" 'se
 refused "tampon sans aucun dossier nommé" "ne nomme pas le dossier" 'sed -i "/^dossier: /d" "$lot/selftest.ok"'
 refused "gestes changés depuis le self-test" "ne nomme pas le dossier" 'echo "touche autre" > "$lot/t1-09/cmd-1.txt"'
 refused "geste ajouté depuis le self-test" "ne nomme pas le dossier" 'echo "touche autre" > "$lot/t1-09/cmd-2.txt"'
-refused "options changées depuis le self-test" "start.txt" 'echo "lang=en" >> "$lot/t1-09/start.txt"'
+refused "options changées depuis le self-test" "ne nomme pas le dossier" 'echo "lang=en" >> "$lot/t1-09/start.txt"'
 
 echo "rejeu-defauts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

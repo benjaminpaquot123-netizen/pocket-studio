@@ -11,6 +11,8 @@ check() { # <label> <command…>
 }
 check "selftest.sh runs test_release_demandee.sh" \
   bash -c "grep -v '^[[:space:]]*#' scripts/bench/selftest.sh | grep -Eq 'bash scripts/bench/test_release_demandee\.sh'"
+check "selftest.sh runs test_rejeu_defauts.sh" \
+  bash -c "grep -v '^[[:space:]]*#' scripts/bench/selftest.sh | grep -Eq 'bash scripts/bench/test_rejeu_defauts\.sh'"
 check "selftest.sh writes where test_pre_vol.sh runs" \
   grep -Eq '^#.*test_pre_vol\.sh.*(pre-vol\.sh|Quick checks)' scripts/bench/selftest.sh
 check "pre-vol.sh --ci (the CI quick job) still runs test_pre_vol.sh" \

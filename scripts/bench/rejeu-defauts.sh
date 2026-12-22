@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Audit method v2 (META-AUDIT change 5): plays the replay tests of fixed defects, before every merge of a team's branch.
 #   scripts/bench/rejeu-defauts.sh [<id> …]      (all of docs/audits/ultra/rejeux/ when none is given)
-# Six at a time (one Gradle run, seats a-f), through the one Gradle queue. Prints one line per test:
+# One self-test for all of them (lot REP-BANC-REJEUX), then six at a time (one Gradle run, seats a-f), through the one
+# Gradle queue. Prints one line per test:
 # « <id> : oracle tenu » or « <id> : oracle non tenu … »; exits 1 when one is not held.
-# PS_REJEUX_SELFTEST=<folder>: the first batch's self-test is copied there (fusion-equipes.sh, PLAN-RESTE 7.7).
+# PS_REJEUX_SELFTEST=<folder>: that self-test is copied there (fusion-equipes.sh, PLAN-RESTE 7.7).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 dir="${PS_REJEUX_DIR:-$root/docs/audits/ultra/rejeux}"
@@ -47,6 +48,44 @@ tag_proof() {
   done
   echo "oracle tenu"
 }
+# Lot REP-BANC-REJEUX: the lot of the self-test holds every replay asked, a folder each under its own name: its gestures,
+# and its options with its oracle.
+lot="$work/lot"
+mkdir -p "$lot"
+for id in "${ids[@]}"; do
+  mkdir -p "$lot/$id"
+  cp "$dir/$id/"*.txt "$lot/$id/"
+  # PLAN-RESTE 7.5: the seat the replay was made from (oracle.txt's « source=<folder> (…) »), for a verdict that says
+  # what differs from it (the last different screen, a button no longer under the finger).
+  src="$(sed -n 's/^source=//p' "$dir/$id/oracle.txt" | head -1 | sed 's/ (.*//')"
+  case "$src" in /*) ;; ?*) src="$root/$src" ;; esac
+  { cat "$dir/$id/start.txt"; if [ -n "$src" ] && [ -d "$src" ]; then echo "rejeu.origine=$src"; fi
+    grep -v '^source=' "$dir/$id/oracle.txt"; } > "$lot/$id/start.txt"
+done
+# Banc fiable 1.2 and the external audit: no replay without a green self-test on ITS seats: a red one plays none.
+"$root/scripts/bench/selftest.sh" "$lot" > "$lot/selftest.log" 2>&1 || {
+  echo "selftest rouge : rejeux non joués"; cat "$lot/selftest-resume.txt" 2>/dev/null || tail -5 "$lot/selftest.log"
+  # Dry run 7.6: the bench's scripts' own log goes with the lot (removed on exit): its failures are shown here.
+  if [ -f "$lot/selftest-scripts.log" ]; then grep -E '^(FAIL|Traceback|AssertionError)' "$lot/selftest-scripts.log" | head -5 || true; fi
+  exit 1; }
+# PLAN-RESTE 7.7: the self-test (summary, stamp, judge, JUnit results: all a sealed summary needs) is left in
+# $PS_REJEUX_SELFTEST: the portal keeps it as its own instead of running the Bench* tests a second time.
+if [ -n "${PS_REJEUX_SELFTEST:-}" ]; then
+  cp -r "$lot"/selftest* "$lot/junit" "${PS_REJEUX_SELFTEST:?}/"
+fi
+# Exit 0 when the lot's stamp names each of these replays as it is now (selftest.sh's « dossier: » lines: its options and
+# gestures). The rest of the stamp (its commit, its lot, its results) is checked by human-tester.sh (tampon.sh verifie)
+# before every batch: a stamp without its « lot: » line is refused there, so it is not read here.
+named() {
+  local id now line
+  grep -q '^lot: ' "$lot/selftest.ok" 2>/dev/null || return 0
+  now="$("$root/scripts/bench/selftest.sh" --dossiers "$lot")" || { echo "tampon : les dossiers de $lot ne se lisent pas"; return 1; }
+  for id in "$@"; do
+    line="$(grep -E "^dossier: [0-9a-f]{64} " <<< "$now" | awk -v id="$id" '$3 == id')"
+    [ -n "$line" ] && grep -qxF -- "$line" "$lot/selftest.ok" \
+      || { echo "tampon : il ne nomme pas le dossier $id tel qu'il est (options ou gestes)"; return 1; }
+  done
+}
 seats=(a b c d e f)
 for ((start = 0; start < ${#ids[@]}; start += 6)); do
   run="$work/run-$start"
@@ -54,30 +93,19 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
   for ((k = 0; k < 6 && start + k < ${#ids[@]}; k++)); do
     id="${ids[start + k]}"; s="${seats[k]}"
     mkdir -p "$run/$s"
-    # PLAN-RESTE 7.5: the seat the replay was made from (oracle.txt's « source=<folder> (…) »), for a verdict that says
-    # what differs from it (the last different screen, a button no longer under the finger).
-    src="$(sed -n 's/^source=//p' "$dir/$id/oracle.txt" | head -1 | sed 's/ (.*//')"
-    case "$src" in /*) ;; ?*) src="$root/$src" ;; esac
-    { cat "$dir/$id/start.txt"; echo "rejeu=$dir/$id"; if [ -n "$src" ] && [ -d "$src" ]; then echo "rejeu.origine=$src"; fi
-      grep -v '^source=' "$dir/$id/oracle.txt"; } > "$run/$s/start.txt"
+    # The seat is the lot's folder replayed, nothing more: human-tester.sh then asks for the stamp of that lot.
+    { cat "$lot/$id/start.txt"; echo "rejeu=$lot/$id"; } > "$run/$s/start.txt"
     echo "$id" > "$run/$s/id.txt"
   done
-  # Banc fiable 1.2 and the external audit: each batch of replays is a lot, gated like any lot on ITS seats (a stamp
-  # names its lot: one copied from another folder is refused).
-  "$root/scripts/bench/selftest.sh" "$run" > "$run/selftest.log" 2>&1 || {
-    echo "selftest rouge : rejeux non joués"; cat "$run/selftest-resume.txt" 2>/dev/null || tail -5 "$run/selftest.log"
-    # Dry run 7.6: the bench's scripts' own log goes with the lot (removed on exit): its failures are shown here.
-    if [ -f "$run/selftest-scripts.log" ]; then grep -E '^(FAIL|Traceback|AssertionError)' "$run/selftest-scripts.log" | head -5 || true; fi
-    exit 1; }
-  # PLAN-RESTE 7.7: the first batch's self-test (summary, stamp, judge, JUnit results: all a sealed summary needs) is
-  # left in $PS_REJEUX_SELFTEST: the portal keeps it as its own instead of running the Bench* tests a second time.
-  if [ "$start" -eq 0 ] && [ -n "${PS_REJEUX_SELFTEST:-}" ]; then
-    cp -r "$run"/selftest* "$run/junit" "${PS_REJEUX_SELFTEST:?}/"
-  fi
   # BANC-REJEUX (t9-75-kit): PackStore copies the styles' default sounds once per JVM (a static flag), so only the first seat
   # of each test JVM (up to 4 per batch) had them: a replay's screens hung on its place in the batch. Replays run with none, every seat alike.
   # Provisional (2026-12-14): a phone has them since d79007d81; this flag goes once HumanTester resets them per seat.
-  GRADLE_ARGS="${GRADLE_ARGS:-} -Pdefault.sounds=0" "$root/scripts/human-tester.sh" "$run" > "$run/gradle.log" 2>&1 || true
+  # Every folder of the lot, not only this batch's: one changed, and nothing more is played on that stamp.
+  if named "${ids[@]}" > "$run/gradle.log"; then
+    GRADLE_ARGS="${GRADLE_ARGS:-} -Pdefault.sounds=0" "$root/scripts/human-tester.sh" "$run" > "$run/gradle.log" 2>&1 || true
+  fi
+  # A refused stamp: said, no seat of this batch is played (« pas de verdict (banc) » for each).
+  grep '^tampon : ' "$run/gradle.log" || true
   for s in "${seats[@]}"; do
     [ -f "$run/$s/id.txt" ] || continue
     id="$(cat "$run/$s/id.txt")"
@@ -90,7 +118,7 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
     rm -rf "${keepj:?}"; mkdir -p "$keepj"
     cp "$run/$s/journal.txt" "$run/$s/rejeu.txt" "$run/$s/start.txt" "$keepj/" 2>/dev/null || true
     if [ "$verdict" = "oracle tenu" ]; then
-      verdict="$(tag_proof "$dir/$id" "$run/$s/journal.txt")"
+      verdict="$(tag_proof "$lot/$id" "$run/$s/journal.txt")"
     fi
     echo "$verdict" > "$keepj/verdict.txt"
     echo "$id : $verdict"
@@ -105,7 +133,8 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
       # No journal: the seat never started; the bench's own log says why.
       [ -f "$run/$s/journal.txt" ] || tail -40 "$run/gradle.log" > "$keep/gradle-fin.log" 2>/dev/null || true
       echo "  gardé : ${keep#"$root"/}"
-      tail -10 "$run/$s/journal.txt" 2>/dev/null | sed 's/^/  | /'
+      # Without a journal, « tail » fails: that must not end the run before the other replays are said.
+      tail -10 "$run/$s/journal.txt" 2>/dev/null | sed 's/^/  | /' || true
     fi
   done
 done

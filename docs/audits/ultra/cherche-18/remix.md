@@ -435,7 +435,8 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - On voit : « Il sert à 1 endroit : Pad 5 », sans bouton « Mettre à jour aussi » : tout a l'air à jour, alors que le pad joue l'ancien bout.
 - Cause : `remix/CutScreen.kt:803` (`base` repart des bornes déjà déplacées à chaque ouverture ; celles du pad ne sont gardées nulle part).
 - Acceptation : « Tant que le pad joue l'ancien bout, l'écran me propose de le mettre à jour, même si je suis sorti entre-temps. »
-- Test : `Cherche18RemixMiseAJourTest#theUpdateIsStillOfferedAfterLeavingTheCut`
+- Même chose sans quitter l'écran : bouger « Fin ici », toucher « Batterie », puis « Voix » : le bouton a disparu aussi (`base` est jeté dès que la rangée sort de l'écran).
+- Tests : `Cherche18RemixMiseAJourTest#theUpdateIsStillOfferedAfterLeavingTheCut`, `Cherche18RemixMiseAJourPisteTest#theUpdateIsStillOfferedAfterALookAtTheDrums` (témoin vert : `theUpdateIsOfferedOnceThePieceIsMoved`)
 
 ### C18-remix-63 (détail) : « Déjà sur un pad » pour un envoi annulé
 - Écran : découpe. Gestes : cocher un bout, « Sur un pad », ↶ de la barre de l'appli (pas celui de la découpe), puis « Sur un pad » encore.
@@ -1093,6 +1094,13 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Cause : `PM/CutShelf.kt:351-358` (`retouch` range une piste jamais coupée avec une liste vide) ; `remix/CutModel.kt:166` (`cutYet` la prend pour une piste déjà coupée, car elle n'est pas égale à la piste entière) ; `remix/CutScreen.kt:281` et le choix du menu (vers `:305`) ne lancent donc aucune coupe. Même cause pour les autres pistes.
 - Acceptation : « Après avoir retouché un bout, Mesures me montre les mesures de toute la chanson. »
 - Test : `Cherche18RemixRetoucheCoupesTest#theBarsAreThereAfterARetouch` (témoin vert : `#theBarsAreThereWhenNothingWasRetouched`). Le test part de l'atelier déjà rempli ; le passage par le vieux projet a été lu, pas joué.
+
+### C18-remix-153 (détail) : le champ du nom garde un nom que le bout n'a pas pris
+- Écran : atelier, fiche d'un bout. Gestes : avec un bout « Refrain » et un bout « Refrain 2 », ouvrir le second, écrire « Refrain », OK.
+- On voit : le champ dit « Refrain », alors que le bout s'appelle toujours « Refrain 2 » (vrai nom de retour quand on rouvre la fiche). Rien n'est perdu.
+- Cause : `remix/WorkshopPieceSheet.kt:171` (le champ ne se recale que si le nom du bout change) et `PM/CutShelf.kt:228-230` (le nom libre redonne « Refrain 2 » : rien ne change, le champ n'est pas prévenu).
+- Acceptation : « Après OK, le champ dit toujours le nom que le bout porte vraiment. »
+- Test : `Cherche18RemixNomDuBoutTest#theFieldSaysTheNameThePieceKept` (témoin vert : `theFieldSaysTheNumberANewNameWasGiven`)
 
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.

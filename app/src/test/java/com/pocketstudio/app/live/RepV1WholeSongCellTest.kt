@@ -242,10 +242,9 @@ class RepV1WholeSongCellTest {
         assertEquals(before.allScenes.map { it.label }, vm.project.value.allScenes.map { it.label })
     }
 
-    /** The same on the brick being edited, which has no name yet: it stays once another brick is opened. */
-    @Test
-    fun theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft() {
-        val vm = studio("rep-v1-003c-${System.nanoTime()}", bricks = 1)
+    /** Brick B, empty and unnamed, is being edited; a passage goes into its cell. */
+    private fun passageInTheBrickBeingEdited(id: String): RhythmViewModel {
+        val vm = studio(id, bricks = 1)
         vm.undo() // brick B's passage goes, and the brick with it
         assertEquals(1, vm.project.value.allScenes.size)
         vm.selectScene(1)
@@ -253,11 +252,58 @@ class RepV1WholeSongCellTest {
         var placed = false
         vm.viewModelScope.launch { vm.liveRemix.place(1, pcm, "Voix", 120.0, 3, 0.0); placed = true }
         waitUntil("the passage placed") { placed }
-        assertEquals("", vm.project.value.allScenes[1].label)
+        return vm
+    }
+
+    private fun touchPlaysTheWholeSong(vm: RhythmViewModel) {
+        vm.togglePlay()
+        sink.clear()
+        compose.onNodeWithTag(pad(1)).performScrollTo().performClick()
+        compose.onNodeWithTag("remix_cell_menu").assertDoesNotExist()
+        assertEquals("it plays the whole song", listOf(-1), sink.remixCells())
+        vm.togglePlay()
+    }
+
+    /** The same on the brick being edited: it stays once another brick is opened. */
+    @Test
+    fun theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft() {
+        val vm = passageInTheBrickBeingEdited("rep-v1-003c-${System.nanoTime()}")
         vm.liveRemix.clear(1)
         vm.selectScene(0)
         grid(vm)
         assertEquals(0, vm.project.value.scene)
         assertEquals("prêt", said(1))
+    }
+
+    /** The brick is left while it still has its passage: the passage stays launchable, then the song takes its place. */
+    @Test
+    fun aPassageStaysInTheBrickBeingEditedOnceItIsLeft() {
+        val vm = passageInTheBrickBeingEdited("rep-v1-003d-${System.nanoTime()}")
+        vm.selectScene(0)
+        grid(vm)
+        assertEquals("the passage can be launched", "prêt", said(1))
+        compose.onNodeWithTag(pad(1)).performScrollTo().performTouchInput { longClick() }
+        compose.onNodeWithTag("remix_cell_clear").performScrollTo().performClick()
+        assertEquals("the cell shows the whole song", "prêt", said(1))
+        touchPlaysTheWholeSong(vm)
+    }
+
+    /** A project saved with a passage in a row that lost its brick: « Toute la chanson ici » makes the brick again. */
+    @Test
+    fun theWholeSongMakesTheBrickAPassageHadLost() {
+        val vm = studio("rep-v1-003e-${System.nanoTime()}", bricks = 1)
+        vm.session.edit { p -> p.copy(scenes = p.allScenes.map { it.copy(label = "") }) }
+        assertEquals("the row has no brick left", 1, vm.project.value.allScenes.size)
+        val before = vm.project.value
+        assertNotNull(before.remix.cell(1))
+        val depth = vm.session.undoDepth
+        grid(vm)
+        compose.onNodeWithTag(pad(1)).performScrollTo().performTouchInput { longClick() }
+        compose.onNodeWithTag("remix_cell_clear").performScrollTo().performClick()
+        assertEquals("the cell shows the whole song", "prêt", said(1))
+        touchPlaysTheWholeSong(vm)
+        assertEquals(depth + 1, vm.session.undoDepth)
+        vm.undo()
+        assertEquals(before.remix.cells, vm.project.value.remix.cells)
     }
 }

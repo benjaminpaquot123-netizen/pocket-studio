@@ -45,3 +45,4 @@ com.pocketstudio.bentest.RemixBancV374Test
 *.PadLiveTouchCountTest
 *.PadLive1PartyTakeTest
 *.HelpCoverageTest
+*.Tour10MotsTest

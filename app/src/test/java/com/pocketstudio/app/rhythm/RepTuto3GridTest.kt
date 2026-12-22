@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import com.pocketstudio.app.audit.LayoutScan
 import com.pocketstudio.app.tuto.TutoHints
 import com.pocketstudio.model.Hit
 import com.pocketstudio.model.Project
@@ -88,6 +89,32 @@ class RepTuto3GridTest {
     fun theNumbersStayWholeAt200() {
         grid(tuto = true, LayoutDirection.Ltr, 2f)
         everyCellShowsItsNumber("1")
+    }
+
+    /**
+     * Packet 47, replay t9-d02-cases-grille: the cells' small numbers were drawn at 3.7 to 4.0:1 (thin strokes, grey), small
+     * type asks for 4.5:1. Measured on the pixels, as the bench does.
+     */
+    private fun everyNumberIsReadable(font: Float, project: Project = Project()) {
+        grid(tuto = true, LayoutDirection.Ltr, font, project)
+        for (step in 0 until 16) compose.onNodeWithTag("cell_no_$step", useUnmergedTree = true).assertExists()
+        val faint = LayoutScan.scan(compose, compose.density.density, setOf(LayoutScan.Kind.CONTRAST)).filter { it.what.toIntOrNull() in 1..16 }
+        assertTrue("numbers too faint: $faint", faint.isEmpty())
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi")
+    fun theNumbersAreReadable() = everyNumberIsReadable(1f)
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi")
+    fun theNumbersAreReadableAt200() = everyNumberIsReadable(2f)
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi")
+    fun theNumbersOverHitsAreReadableAt200() {
+        val p = Project()
+        everyNumberIsReadable(2f, p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(hits = mapOf(0 to Hit(1f), 5 to Hit(0.4f))) else l })))
     }
 
     @Test

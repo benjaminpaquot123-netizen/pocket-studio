@@ -35,7 +35,7 @@ class RepRobotPoliceTest {
         assertTrue(demandent.map { it.id }.toString(), demandent.size >= 6)
         ouvrir()
         val texte = compose.onNodeWithTag("bentest_police").performScrollTo()
-        demandent.forEach { texte.assertTextContains(Scenarios.clair(it.label), substring = true) }
+        demandent.forEach { texte.assertTextContains(Scenarios.phrase(Scenarios.clair(it.label)), substring = true) }
         texte.assertTextContains("Taille de la police au maximum", substring = true)
         // The checklist's control that Benjamin judges himself (DIALOG-14) needs it too.
         texte.assertTextContains("un dossier de sons", substring = true)
@@ -48,7 +48,7 @@ class RepRobotPoliceTest {
         ouvrir(listOf(Robot.Candidat(grand.id, grand.label, null, true, ""), Robot.Candidat(autre.id, autre.label, null, true, "")))
         compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
         compose.onNodeWithTag("bentest_retest").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_police").performScrollTo().assertTextContains(Scenarios.clair(grand.label), substring = true)
+        compose.onNodeWithTag("bentest_police").performScrollTo().assertTextContains(Scenarios.phrase(Scenarios.clair(grand.label)), substring = true)
         compose.onNodeWithTag("bentest_retest_${grand.id}").performScrollTo().performClick()
         compose.onNodeWithTag("bentest_police").assertDoesNotExist()
     }

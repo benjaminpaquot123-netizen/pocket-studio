@@ -420,10 +420,34 @@ class ScenariosTour10(
         const val TABLETTE_DP = 600
 
         /** The gesture Benjamin does once (v21, D6): Android lets no app set the font size, the robot cannot do it. */
-        const val GESTE_POLICE = "Réglages du téléphone › Affichage › Taille de la police au maximum, puis relance ce test"
+        const val REGLAGE_POLICE = "Réglages du téléphone › Affichage › Taille de la police au maximum"
+        const val GESTE_POLICE = "$REGLAGE_POLICE, puis relance ce test"
 
         /** The grey light of a test meant for the big font, played with [echelle]: what to do to play it. */
         fun grandePolice(echelle: Float?): String = "à faire avec la grande police (police à ${echelle ?: "?"}) : $GESTE_POLICE"
+
+        /** V25-07: whether a scenario is only played with the big font (its recipe asks for it, whichever family wrote it). */
+        fun demandeGrandePolice(s: Scenarios.Scenario): Boolean =
+            s.geste.orEmpty().substringAfter('|').split(';').any { it.trim() == "grand" }
+
+        /** V25-07: the checklist's controls Benjamin judges himself with the big font (the robot never plays them). */
+        private val AVEC_TES_YEUX: List<Recette.Controle>
+            get() = RecetteReprise.CONTROLES.filter { it.id !in RecetteRobot.RECETTES && "grande police" in it.geste }
+
+        /**
+         * V25-07: what the robot says before it starts when the phone's font ([echelle]) is too small: every test of [ids]
+         * (null: all of them, and the checklist's own) that would end grey for it, and the setting. Null: nothing to say.
+         */
+        fun annoncePolice(echelle: Float?, ids: Set<String>? = null): String? {
+            if (echelle != null && echelle >= GRANDE_POLICE) return null
+            val tests = Scenarios.TOUTES.filter { (ids == null || it.id in ids) && demandeGrandePolice(it) }.distinctBy { it.id }
+            if (tests.isEmpty()) return null
+            val yeux = if (ids == null) AVEC_TES_YEUX else emptyList()
+            return "Ces tests demandent la grande police ; avec ta police actuelle, ils resteront gris :\n" +
+                tests.joinToString("\n") { "• " + Scenarios.phrase(Scenarios.clair(it.label)) } +
+                (if (yeux.isEmpty()) "" else "\nEt dans la recette, à juger toi-même :\n" + yeux.joinToString("\n") { "• " + it.geste }) +
+                "\nPour les jouer : $REGLAGE_POLICE, puis reviens ici."
+        }
         private val PARTIE = Regex("part_(?:open|play)_(\\d+)")
         private val ATTENTE = Regex("(.+)@(\\d+)")
         private val GROUPE = Regex("song_section_open_(\\d+)")

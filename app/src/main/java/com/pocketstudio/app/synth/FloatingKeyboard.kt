@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.pocketstudio.app.synth
 
 import com.pocketstudio.model.i18n.tr
@@ -119,15 +121,28 @@ internal fun FloatingKeyboard(
                 ) {
                     Box(Modifier.width(40.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Neon.TextSecondary.copy(alpha = 0.5f)))
                 }
-                Row(dragToFold, verticalAlignment = Alignment.CenterVertically) {
+                val title: @Composable (Modifier) -> Unit = { m ->
                     Icon(Icons.Filled.Piano, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
-                    Text(
-                        if (chordPads) tr("  Pads d'accords") else tr("  Clavier"),
-                        style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, modifier = Modifier.weight(1f),
-                    )
+                    Text(if (chordPads) tr("  Pads d'accords") else tr("  Clavier"), style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, modifier = m)
+                }
+                val octaveAndFold: @Composable () -> Unit = {
                     OctaveControl(octave, actions)
                     IconButton(onClick = { onFold(true) }, modifier = Modifier.testTag("float_keyboard_fold")) {
                         Icon(Icons.Filled.KeyboardArrowDown, contentDescription = tr("Ranger le clavier"))
+                    }
+                }
+                // MISC-12: with big letters the title broke in three beside « Octave 4 »: it has its own line when both do not fit.
+                if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= BIG_LETTERS) {
+                    androidx.compose.foundation.layout.FlowRow(
+                        dragToFold.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) { title(Modifier) }
+                        Row(verticalAlignment = Alignment.CenterVertically) { octaveAndFold() }
+                    }
+                } else {
+                    Row(dragToFold, verticalAlignment = Alignment.CenterVertically) {
+                        title(Modifier.weight(1f))
+                        octaveAndFold()
                     }
                 }
                 if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = keysHeight, tag = "float_chord_pads")

@@ -44,3 +44,16 @@ est écrite pendant la composition du titre (`Components.kt:288-290`), après qu
 ### Rouge
 `app/src/test/java/com/pocketstudio/app/library/WizardPlainWordsOrderTest.kt` joue les trois classes dans l'ordre
 fautif, dans sa JVM : rouge (1 test, 1 échec, 17 s).
+
+### Vert
+`app/src/test/java/com/pocketstudio/app/library/WizardPlainWordsTest.kt` : ses trois écrans reçoivent leur propre
+magasin de plis (`OwnFolds`, un `MemoryFoldStore` neuf), comme `FoldTest` et `L34ScreenWordsTest`. Aucune vérification
+retirée, aucun délai touché.
+- `WizardPlainWordsOrderTest` (ordre fautif, même JVM) : 20 passages de suite, 20 verts, 0 chute.
+- `--tests '*Wizard*'` : 77 tests, 0 rouge, 35 sautés (les captures, sautées hors `recordRoborazzi`, comme avant).
+
+### Reste, hors de ma liste (pour le chef)
+La fuite elle-même vit encore : toute autre classe qui montre la carte du kick après ces deux-là, sans magasin à elle,
+tombera pareil. Remède proposé (un lot banc) : `BenchPristine` remet à zéro le magasin de plis par défaut et le cache
+`headerBottoms` entre deux tests (il faut une porte d'accès dans `ui-components`), ou `L35WizardFoldsTest` joue avec
+son propre `MemoryFoldStore`.

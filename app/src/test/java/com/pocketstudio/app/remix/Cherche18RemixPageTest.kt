@@ -75,12 +75,15 @@ class Cherche18RemixPageTest {
             Thread.sleep(50)
             compose.waitForIdle()
             gone = compose.onAllNodesWithTag("delete_$SET", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
-            said = texts().filter { it.isNotBlank() && it !in before }
+            said = texts().filter { it !in before && ANSWER.containsMatchIn(it) }
         }
         assertTrue("« Supprimer » touched: the song is still there and nothing says why (on disk: ${StemStore.dirFor(h.app, SET).isDirectory})", gone || said.isNotEmpty())
     }
 
     private companion object {
         const val SET = "song-kept"
+
+        // Any wording of an answer about the song; never the tip chip, which changes by itself.
+        val ANSWER = Regex("Boys|supprim|effac|gard|annul|↶", RegexOption.IGNORE_CASE)
     }
 }

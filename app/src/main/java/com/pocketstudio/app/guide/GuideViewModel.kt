@@ -196,6 +196,8 @@ class GuideViewModel(
     @Volatile private var report: GuideReport? = null
     @Volatile private var fullReport: GuideReport? = null
     private var job: Job? = null
+    /** T17-61: the percentage shown, which what is added does not bring down. */
+    private val progress = com.pocketstudio.model.guide.GuideProgress()
 
     /** How many analyses ran (tests). */
     @Volatile var analyses = 0
@@ -232,7 +234,7 @@ class GuideViewModel(
                 analyses++
                 report = r
                 fullReport = full
-                _ui.value = uiOf(r, p, full, now, levels).copy(lang = lang, measuring = busy, measured = fresh)
+                _ui.value = uiOf(r, p, full, now, levels).copy(percent = progress.shown(p, r.parcours.style, r.percent), lang = lang, measuring = busy, measured = fresh)
             }
         }
     }
@@ -276,11 +278,17 @@ class GuideViewModel(
                     if (!measureNow()) return@launch
                 }
                 // The faders moved: the song's loudness, its sections and mono are measured again, as any measure.
-                edit(cardId, "apply:$optionId", after = { measure() }, done = tr("C'est fait : %s.", option.labelFor(report?.simple ?: false))) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+                edit(cardId, "apply:$optionId", after = { measure() }, done = doneWords(option)) { GuideActions.tryApply(it, cardId, optionId, clock()) }
             }
             return
         }
-        edit(cardId, "apply:$optionId", done = tr("C'est fait : %s.", option.labelFor(report?.simple ?: false))) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+        edit(cardId, "apply:$optionId", done = doneWords(option)) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+    }
+
+    /** What choice [option] is answered with. T17-63: the one named « C'est fait » is not repeated (« C'est fait : C'est fait. »). */
+    private fun doneWords(option: com.pocketstudio.model.guide.GuideProposal): String {
+        val label = option.labelFor(report?.simple ?: false)
+        return if (label == tr("C'est fait")) tr("C'est fait.") else tr("C'est fait : %s.", label)
     }
 
     /** The song's measures are those of the song as it is. */
@@ -432,6 +440,8 @@ class GuideViewModel(
             session.edit(tag = GuideEdit(cardId, what)) { cur -> if (cur === now) out.project.also { applied = true } else cur }
             // L24, REV-228: overtaken by another change (the edit's own beforeChange included), nothing went in: nothing said.
             if (!applied || session.project.value === now) return@launch
+            // T17-62: the step passed over for want of anything to change: its problem is said, nothing was done.
+            if (out.problem != null) return@launch
             onEdited(now)
             done?.let(said)
             edits++
@@ -490,7 +500,7 @@ class GuideViewModel(
         val plan = planOf(applicable, r.simple)
         // The Mode simple's « Aller plus loin »: the stages it leaves out, as the full app has them.
         val furtherCards = full?.cards?.filter { it.applicable && it.card.stage !in GuideStages.SIMPLE }.orEmpty()
-        // Audit final: « Étape n/N » counts the cards settled (the same count as the % and « à décider »), not the card's place in the plan.
+        // Audit final: « Étape n/N » counts the cards settled (the same count as « à décider » and as the plan's %, which GuideProgress may hold higher), not the card's place in the plan.
         val step = r.next?.takeIf { n -> applicable.any { it.card.id == n.card.id } }?.let { applicable.count { it.settled } + 1 } ?: 0
         val back = p.guide.lastUsed > 0 && now - p.guide.lastUsed >= GuideAnalyzer.DAY_MS
         return GuideUi(

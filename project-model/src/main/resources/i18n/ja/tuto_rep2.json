@@ -1,1 +1,8 @@
-{}
+{
+  "La suite est sur %s": "続きは %s",
+  "La suite est dans la mesure %d": "続きは %d 小節目",
+  "La démo garde la main.": "今はデモが操作中です。",
+  "Le tuto demande : %1$s · %2$s.": "チュートリアルの指定：%1$s · %2$s。",
+  "Longueurs posées, en mesures : %s.": "長さを設定しました（小節数）：%s。",
+  "actuelle": "現在"
+}

@@ -10,6 +10,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.currentSceneContent
 import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.track
 import com.pocketstudio.model.tuto.TutoChapter
 import com.pocketstudio.model.tuto.TutoChecks
@@ -451,7 +452,7 @@ class TutoController(
         // Tour 9 (T19, blocker): a step only the user can tick (« Regarde la carte ») left by « Suivant » stayed undone
         // without a word: chapter 9 counted missing, no « Bravo » at the end. « Suivant » there is the user's « C'est fait ».
         if (by > 0 && (u.current.listening || u.current.manual) && u.current.id !in u.progress.done) {
-            markDone()
+            mark()
             // Tour 7 (D7): counted, and said so (« Weiter » on an example never heard ticked it without a word).
             // Tour 9, T1: not when it plays, is being made, or began to play (« Suivant » while listening said it was skipped).
             // L29-TUTO-1, TUTOA-34 (t9-23, t9-33): the user's own music heard on a « ta boucle, puis l'exemple » step counts too.
@@ -489,8 +490,18 @@ class TutoController(
     /** « Il te reste… » closed: back to the step shown. */
     fun leaveEnd() { _ui.value = _ui.value?.copy(atEnd = false) }
 
-    /** « C'est fait » / « J'ai compris »: a step only the user can tick. */
+    /**
+     * « C'est fait » / « J'ai compris »: a step only the user can tick. REP-TUTO-2, TUTO-DOUBLE: a second quick touch
+     * falls on the step just brought in, never seen: it ticks nothing (as « Suivant », [touchedTwice]).
+     */
     fun markDone() {
+        val u = _ui.value ?: return
+        if (touchedTwice(u)) return
+        mark()
+        nextShown = _ui.value?.current?.id?.takeIf { it != u.current.id }?.let { it to now() }
+    }
+
+    private fun mark() {
         val u = _ui.value ?: return
         val c = u.chapters[u.chapter]
         // Tour 6 (N10): the chapter's last step (or the one that finishes it) stays with its « Bravo » (chapter 9 of the
@@ -650,6 +661,9 @@ class TutoController(
                 com.pocketstudio.model.i18n.tr("%1\$s : encore +%2\$d", com.pocketstudio.app.synth.SYNTH_LABELS.firstOrNull { it.first == k }?.second ?: "?", left)
             }.ifEmpty { null }
         }
+        // REP-TUTO-2, T12-13: another key than the step's was chosen (F major for F minor): the one it asks for, by name.
+        if (s.check == "key" && p.harmony.scale != com.pocketstudio.model.Scale.Off && !TutoChecks.done(s, p, t))
+            return keyAsked(t.harmony, com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes)
         if (s.check != "tempo" || TutoChecks.done(s, p, t)) return null
         return com.pocketstudio.model.i18n.tr("Un morceau neuf démarre à %d BPM : c'est toi qui lui donnes la vitesse du style.", kotlin.math.round(t.startTempo).toInt())
     }
@@ -815,6 +829,13 @@ class TutoController(
         // L29, SONS-78: in a 303 style, the « Basse » track made sits next to « Acid 303 »; which bass the steps mean, in words.
         else if (need is TutoNeed.Track && need.role == "bass" && p !== before && t.acid != null) _ui.value = _ui.value?.copy(
             made = com.pocketstudio.model.i18n.tr("Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse."),
+        )
+        // REP-TUTO-2, TUTOB-51: « Donner les durées conseillées » says which lengths it gave, part by part.
+        else if (need is TutoNeed.Lengths && p !== before) _ui.value = _ui.value?.copy(
+            made = com.pocketstudio.model.i18n.tr(
+                "Longueurs posées, en mesures : %s.",
+                listed(TutoChecks.runs(p).map { "${com.pocketstudio.model.Scene.shownLabel(p.sceneLabel(it.scene))} ${it.bars}" }),
+            ),
         )
         val go = made?.let { TutoGo(notes = it, spot = false) } ?: goFor(step, p, spot = false)
         go?.let { _goes.tryEmit(it) }

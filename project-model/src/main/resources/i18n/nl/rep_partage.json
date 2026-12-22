@@ -3,6 +3,7 @@
   "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · piek: tik op ‘Luisteren’ om die te meten",
   "%s LUFS · crête pas encore mesurée": "%s LUFS · piek nog niet gemeten",
   "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Gemeten tijdens het luisteren: %s LUFS · piek nog niet gemeten",
-  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Een bestand opnieuw sturen: ‘Delen’ op zijn regel. Verwijderen: open de app Bestanden van je apparaat, ga naar die map, houd het bestand ingedrukt en kies ‘Verwijderen’.",
-  "Volume et crête : touche ▶ pour les mesurer": "Volume en piek: tik op ▶ om ze te meten"
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Een bestand opnieuw sturen: ‘Delen’ op zijn regel. Verwijderen: open de app Bestanden van je apparaat, ga naar zijn map, houd het bestand ingedrukt en kies ‘Verwijderen’.",
+  "Volume et crête : touche ▶ pour les mesurer": "Volume en piek: tik op ▶ om ze te meten",
+  "Volume pas encore mesuré · crête %s dBTP": "Volume nog niet gemeten · piek %s dBTP"
 }

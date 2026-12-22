@@ -3,6 +3,7 @@
   "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · puncak: ketuk “Dengar” untuk mengukurnya",
   "%s LUFS · crête pas encore mesurée": "%s LUFS · puncak belum diukur",
   "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Diukur saat mendengarkan: %s LUFS · puncak belum diukur",
-  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Kirim ulang file: “Bagikan” di barisnya. Menghapusnya: buka aplikasi File di perangkatmu, masuk ke folder itu, tekan lama file-nya, lalu “Hapus”.",
-  "Volume et crête : touche ▶ pour les mesurer": "Volume dan puncak: ketuk ▶ untuk mengukurnya"
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Kirim ulang file: “Bagikan” di barisnya. Menghapusnya: buka aplikasi File di perangkatmu, masuk ke foldernya, tekan lama file-nya, lalu “Hapus”.",
+  "Volume et crête : touche ▶ pour les mesurer": "Volume dan puncak: ketuk ▶ untuk mengukurnya",
+  "Volume pas encore mesuré · crête %s dBTP": "Volume belum diukur · puncak %s dBTP"
 }

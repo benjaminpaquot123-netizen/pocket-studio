@@ -60,6 +60,7 @@ internal fun loudnessDetailsText(values: FloatArray): String {
     // T12-79: before a reading, words that say how to get one; a peak never reads as a bare « — ».
     return when {
         lufs == "—" && peak == "—" -> tr("Volume et crête : touche ▶ pour les mesurer")
+        lufs == "—" -> tr("Volume pas encore mesuré · crête %s dBTP", peak)
         peak == "—" -> tr("%s LUFS · crête pas encore mesurée", lufs)
         else -> tr("%s LUFS · TP %s", lufs, "$peak dBTP")
     }

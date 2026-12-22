@@ -3,6 +3,7 @@
   "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · 피크: “듣기”를 누르면 측정해요",
   "%s LUFS · crête pas encore mesurée": "%s LUFS · 피크는 아직 측정 전",
   "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "듣는 동안 측정: %s LUFS · 피크는 아직 측정 전",
-  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "파일 다시 보내기: 해당 줄의 “공유”. 삭제하기: 기기의 파일 앱을 열고 그 폴더로 가서 파일을 길게 누른 다음 “삭제”.",
-  "Volume et crête : touche ▶ pour les mesurer": "음량과 피크: ▶를 누르면 측정해요"
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "파일 다시 보내기: 해당 줄의 “공유”. 삭제하기: 기기의 파일 앱을 열고 파일이 있는 폴더로 가서 파일을 길게 누른 다음 “삭제”.",
+  "Volume et crête : touche ▶ pour les mesurer": "볼륨과 피크: ▶를 누르면 측정해요",
+  "Volume pas encore mesuré · crête %s dBTP": "볼륨은 아직 측정 전 · 피크 %s dBTP"
 }

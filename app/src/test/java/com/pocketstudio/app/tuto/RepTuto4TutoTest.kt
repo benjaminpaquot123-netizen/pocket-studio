@@ -138,7 +138,8 @@ class RepTuto4TutoTest {
             idle(200)
             c.markDone()
             idle(200)
-            if (c.ui.value!!.chapter == 3) c.next()
+            // « Suivant » as a user does: the blank song does not hold the step ticked, so the first touch may say what is missed.
+            repeat(2) { if (c.ui.value!!.chapter == 3) { c.next(); idle(200) } }
             idle(200)
             val step = c.ui.value!!.current
             assertEquals("$style $level", chapters[4].steps.first().id, step.id)

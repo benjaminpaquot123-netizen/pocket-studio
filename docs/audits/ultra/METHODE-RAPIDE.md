@@ -2,7 +2,7 @@
 
 Demande de Benjamin (2026-12-22) : « Trouve une méthode pour qu'on sache réparer beaucoup plus rapidement j'ai pas de limite de quotat ».
 
-État : **en cours d'écriture** (Petit Poucet : les trouvailles s'écrivent ici au fur et à mesure). Ce fichier est une proposition : il ne devient une règle que quand le chef l'écrit, datée, dans `CLAUDE.md` ou `docs/REGLES-CHEF.md`.
+État : **fini le 2026-12-22** (écrit en Petit Poucet ; miettes au § 1, méthode au § 3, textes proposés au § 4, à faire tout de suite au § 5). Ce fichier est une proposition : il ne devient une règle que quand le chef l'écrit, datée, dans `CLAUDE.md` ou `docs/REGLES-CHEF.md`.
 
 Code lu : têtes de l'intégration `17c2afc68` (2026-12-22 06 h 23 UTC) puis `064cf5b2a` (07 h 32 UTC, paquet 42 entré). Rien n'a été lancé, compilé ni modifié dans l'appli ou le banc : lectures, mesures sur l'historique de git et de la CI, et un calcul avec le modèle du plan (`docs/audits/ultra/prep-reparations/simule.py`, non modifié).
 
@@ -100,3 +100,70 @@ Heures UTC, lues par `list_sessions` (création et dernière activité de chaque
 - Taille des lots : 6 défauts ou moins = 2,0 h et 26 min par défaut ; 7 ou plus = 2,0 h et 13 min par défaut. Les lots pleins restent le bon choix.
 - Déjà changé par le chef cette nuit (`docs/DECISIONS.md:2100` à `:2119`) : boost jusqu'au 2026-12-23 23 h 59, paquets empilés d'avance, `porte-paquet.sh` pour les paquets suivants, le retardataire sort du paquet, TUTO-PARTIES parti de la tête de TUTO-1.
 - « Un fichier = un lot » a été remis le 2026-11-19 (`docs/DECISIONS.md:1551`, « boost éco ») pour une raison de quota (un lot de 3 défauts coûtait 4,6 $ par défaut). Cette raison ne tient plus.
+
+## 2. Diagnostic
+
+1. **Les réparateurs vont vite.** Un lot s'écrit en 1,9 h (médiane), quelle que soit sa taille. Ce n'est pas là que le temps part, et plus de dix réparateurs ne font rien gagner dans le calcul.
+2. **La porte est le goulot.** Un passage au portail prend 84 min, à la file, sur une machine ; cette nuit un paquet de trois lots a pris 135 min, un paquet joué lot par lot 330 min. Seize lots finis attendaient à 07 h.
+3. **« Après = entré » fait attendre toute la chaîne.** Un lot qui partage un fichier avec un autre attend que l'autre soit écrit, puis qu'il passe la porte. À chaque maillon, on repaie la file.
+4. **Une CI complète sur deux est rouge au premier passage** (52 %), et vingt de ces trente-deux rouges ne viennent pas d'un vrai défaut du code (tests instables, gardes).
+5. **Des règles d'économie freinent encore** : mode économie par défaut, ratio temps contre quota, seuils de coût, un seul lot banc à la fois, Fable sur accord au cas par cas.
+
+## 3. La méthode rapide
+
+Principe : **le quota achète du temps, jamais de la sécurité.** Tout ce qui attend ou se joue à la file pour une raison de prix passe côte à côte ; tout ce qui garde l'appli juste reste tel quel.
+
+- **R1. Le relais.** Un lot dont la colonne « Après » nomme d'autres lots s'ouvre dès qu'ils ont dit « fini <sha> », sans attendre leur entrée. Il part de leurs têtes finies : une seule, sa branche part d'elle ; plusieurs, elle part de l'intégration et fusionne chaque tête. Sa fiche nomme ces têtes avec leur sha et porte d'office : « si un précédent pousse une correction, fusionne sa tête avant ton « fini » (jamais de rebase) ». Il entre avec ou après ses précédents, jamais avant (c'est automatique : il les contient). Deux lots ne sont jamais au travail en même temps sur un même fichier : la règle « un fichier = un seul lot ouvert » garde son sens, on ne change que le moment où le suivant peut partir. Le tuto reste une seule zone, en relais lui aussi. Préalable : le lot banc BANC-RELAIS (§ 5).
+- **R2. La porte large.** Toujours trois lots ensemble par `porte-paquet.sh` ; un guichet libre prend aussitôt les lots finis, trois au plus, sans attendre un troisième. Trois guichets, comptés à part des dix réparateurs. Un seul self-test pour tous les rejeux (lot banc). Le pré-vol du paquet sur une deuxième machine pendant le self-test et les rejeux (lot banc). Repli en 30 min au plus : dès qu'un lot est désigné fautif, le paquet repart sans lui. But mesuré : moins de 60 min du premier merge à l'entrée pour un paquet de trois, sur trois paquets de suite.
+- **R3. Les tests rouges d'avance.** Pendant qu'un lot de la chaîne s'écrit, une discussion « tests seulement » écrit les tests rouges du lot suivant, sur la branche de ce lot (réglage « rouge d'abord », `docs/REGLES-CHEF.md`, ligne « Tri « rouge d'abord » (V6) »). Le réparateur les reprend tels quels. Gain prévu : 25 min par lot enchaîné (hypothèse). Et en fin de lot, la relecture neuve part en sous-agent dès le dernier « vert », pendant le self-test et la garde transverse ; si un contrôle fait changer le code, on relit le seul changement.
+- **R4. Moins de rouges.** Lots banc côte à côte, fichiers disjoints : relance des seules classes rouges dans le même job, dans un dossier de résultats à part (réglage 2), avec le nom d'artefact par tentative ; garde transverse par étiquette (réglage 4) ; `LiveSongRecorder` et `Coquille3SeatTest` stabilisés ; la garde de l'intégration jugée avant de lancer la CI ; jamais deux CI complètes sur le même sha.
+- **R5. Les fichiers chauds, juste après.** La découpe d'`AppRoot.kt` et de `RhythmViewModel.kt` reste après les réparations (`PLAN-REPARATIONS.md:199` tient : la faire au milieu coûterait plus que les 2 h qu'elle rendrait). Mais c'est le premier lot d'après : c'est elle qui empêche la prochaine série d'être lente.
+- **R6. Le lot coincé.** 45 min sans commit, ou deux fois le même échec : « rends la main », une discussion neuve reprend la branche ; cause pas claire : Fable (question 1 à Benjamin). Un lot se rend parce qu'il est coincé, jamais parce qu'il est cher.
+- **R7. Le quota ne freine plus.** Le mode économie, le ratio et les seuils de coût cessent de décider (§ 4). Le prix se mesure et s'écrit toujours.
+
+Ce qui ne bouge pas : rien sur une base rouge ; rouge puis vert ; self-test, pré-vol, garde transverse, relecture neuve ; tester, trier et réparer jamais mélangés ; dix réparateurs au plus ; lots pleins ; deux équipes au plus par machine ; le chef ne travaille pas ; aucune APK ni BenStudio Test sans le « go » de Benjamin ; CI complète verte avant toute fusion vers main.
+
+Gain prévu pour ce qui reste (prévisions du modèle, § 1.7) :
+
+| Étape | Durée restante |
+|---|---|
+| Rythme réel de cette nuit | environ 40 h |
+| + le relais (R1) | environ 23 h |
+| + la porte large (R2), porte de 60 à 90 min | 16 à 17 h |
+| + moins de rouges (R4), porte de 45 min | environ 14 h |
+| + relais au dernier « vert » et tests rouges d'avance (R3) | 10 à 11 h |
+
+Plancher : la plus longue chaîne d'écriture, 13,1 h sans tests d'avance. À retirer du gain : 2 à 3 h pour faire entrer BANC-RELAIS avant le premier relais.
+
+## 4. Textes de règles proposés (le chef les écrit, datés ; chaque ligne de `docs/DECISIONS.md` cite l'ancien texte)
+
+- **P1, relais** (`CLAUDE.md`, « Travail à plusieurs discussions », ligne ajoutée sous « Un fichier = un seul lot ouvert ») : « Relais (Benjamin, 2026-12-22 : « Trouve une méthode pour qu'on sache réparer beaucoup plus rapidement j'ai pas de limite de quotat » ; mesures : `docs/audits/ultra/METHODE-RAPIDE.md`) : un lot dont la colonne « Après » nomme d'autres lots s'ouvre dès que chacun a dit « fini <sha> », sans attendre son entrée. Il part de leurs têtes finies, nommées avec leur sha dans sa fiche ; si un précédent pousse une correction, il fusionne sa tête avant son « fini », sans rebase ; il entre avec ou après eux. C'est l'exception voulue à « Un fichier = un seul lot ouvert » : deux lots ne sont jamais au travail ensemble sur un même fichier, sauf un lot empilé sur la tête finie de l'autre. Le tuto reste une seule zone : un seul de ses lots au travail à la fois. » Ancien texte à citer : `PLAN-REPARATIONS.md:31` (« « Après » = lots qui tiennent un fichier commun et doivent être **entrés** avant l'ouverture. ») et `:107` (« le premier lot dont la colonne « Après » est entrée s'ouvre »), qui passent à « finis » et « finie ». Retour arrière : « Après = entré ».
+- **P2, mode vitesse** (`CLAUDE.md`, « Rôles », à la place de « Mode économie de quota (par défaut, permanent) : … une seule relecture par version, messages courts, pas de vérifications inutiles. ») : « Mode vitesse (Benjamin, 2026-12-22 : « j'ai pas de limite de quotat ») : entre deux façons de faire également sûres, on prend la plus rapide, sans plafond de prix. Le prix se mesure encore (`get_session`) et s'écrit ; il ne décide plus. Restent : une relecture neuve par lot, messages courts, tests ciblés chez les équipes. Retour au mode économie : sur un mot de Benjamin. »
+- **P3, ratio et coûts** (`docs/REGLES-CHEF.md`, lignes « Ratio temps contre quota », « Coût » et « Coût, complément ») : le ratio (« une heure gagnée vaut jusqu'à 10 $ de plus, sans dépasser +50 % … au-dessus, ou si le gain est de moins de 30 minutes, on reste économe : une discussion à la fois ») est levé ; le coût d'un lot se note toujours à sa fermeture, mais n'ouvre plus de ligne dans `docs/DECISIONS.md`, ne change plus la taille des lots et ne déclenche plus « rends la main ». Texte : « « Rends la main » se dit à un lot coincé (45 min sans commit, même échec deux fois), jamais à un lot cher (2026-12-22). »
+- **P4, guichets** (`docs/REGLES-CHEF.md`, « Chef d'orchestre », ligne ajoutée) : « Guichets (2026-12-22) : les discussions de paquet ne comptent pas dans les dix : dix réparateurs, plus trois guichets au plus. Un guichet libre prend aussitôt les lots finis, trois au plus, par `scripts/bench/porte-paquet.sh` ; repli en 30 min au plus quand un lot est désigné fautif. La durée de chaque porte (premier merge → entrée) s'écrit dans `EN-COURS.md`. » Complète le plafond de `CLAUDE.md` (« jusqu'à 10 discussions au travail en plus du chef »).
+- **P5, lots banc côte à côte** (`docs/REGLES-CHEF.md`, « Ordre à la reprise » : « un lot banc à la fois par une discussion neuve ») : « plusieurs lots banc à la fois quand leurs fichiers sont disjoints (`scripts/bench/lots-ouverts.sh --libres`), hors vague de testeurs (2026-12-22) ».
+- **P6, à l'essai, sans texte encore** : quatre ouvertures d'un coup, une fois ; sans 429 dans les journaux de départ, « toujours deux par deux » se retire par une ligne dans `docs/DECISIONS.md`.
+- **Ligne de fiche pour un lot en relais** (gabarit `GABARIT-FICHES-V3.md`) : « Base : intégration <sha> + têtes finies de <lot A> (<sha>), <lot B> (<sha>). Si l'un d'eux pousse une correction, fusionne sa tête avant ton « fini ». »
+- **Fable** : texte seulement après la réponse de Benjamin à la question 1.
+
+## 5. À faire tout de suite par le chef, dans cet ordre
+
+1. Ouvrir **BANC-RELAIS** et le faire entrer en priorité, seul si besoin. Fichier : `scripts/bench/lots-ouverts.sh` et son test. Acceptation : « deux lots ouverts qui changent un même fichier passent le contrôle quand la tête de l'un est un ancêtre de l'autre ; deux lots côte à côte sur un même fichier sont toujours refusés ; `--libres` dit « libre » pour un fichier tenu seulement par les lots dont le nouveau lot part. » Test rouge d'abord. Tant qu'il n'est pas dans l'intégration, n'ouvrir aucun successeur sur un même fichier : sa branche poussée ferait refuser le pré-vol du précédent.
+2. En même temps, les lots banc de R2 et R4 (fichiers disjoints, à vérifier par `--libres`) : un seul self-test pour tous les rejeux (`rejeu-defauts.sh`, `selftest.sh` ; acceptation : « les 13 rejeux se jouent derrière un seul self-test, dont le tampon nomme tous leurs dossiers ; un tampon copié d'ailleurs reste refusé ») ; pré-vol du paquet à côté (`entree-paquet.sh`, `porte-paquet.sh` ; acceptation : « le pré-vol du paquet tourne sur une deuxième machine pendant le self-test et les rejeux, sur la même tête ; l'entrée exige les deux verts sur le même sha ») ; réglage 2 avec le nom d'artefact par tentative (`ci.yml`) ; réglage 4.
+3. Dès BANC-RELAIS entré : ouvrir en relais tous les lots dont les précédents sont finis, la plus longue chaîne d'abord (AIDE, puis APPROOT, T17-RETOUR, T17-ANNULER, T17-FEUILLES) et TUTO-2 sur la tête de TUTO-PARTIES. Chaque branche part d'une intégration qui contient BANC-RELAIS.
+4. Une discussion « tests seulement » écrit d'avance les tests rouges du lot suivant de la chaîne `AppRoot.kt`.
+5. Mesurer : durée de chaque porte et attente de chaque lot fini, dans `EN-COURS.md`, sur les trois premiers paquets ; comparer aux prévisions du § 3. Sans gain mesuré, la règle se retire par une ligne dans `docs/DECISIONS.md`.
+
+## 6. Questions pour Benjamin (lui seul peut répondre)
+
+1. Fable sur un lot coincé ou une cause pas claire : A) accord permanent, signalé en une ligne à chaque fois (recommandé : plus d'attente de sa réponse) ; B) accord demandé à chaque fois, comme aujourd'hui.
+2. GitHub Pro, environ 4 $ par mois : A) il le prend : 40 places de CI au lieu de 20, trois CI de front ne se ralentissent plus (47 min à plusieurs contre 24 seule) ; B) on reste à 20 : rien ne casse, les CI de fond sont plus lentes. Gain modeste : la CI tourne derrière l'entrée.
+
+## 7. Ce qui n'est pas vert
+
+- Tous les gains sont des prévisions du modèle du plan ; aucun n'est mesuré. Mesure prévue au § 5, point 5.
+- Le relais sur un même fichier ne marche pas avant l'entrée de BANC-RELAIS (2 à 3 h).
+- Les 42 min de self-tests en double par portail sont déduites du code, pas chronométrées.
+- « Deux par deux » inutile : hypothèse, à prouver par l'essai P6.
+- La porte à 60 min demande deux lots banc qui n'existent pas encore ; d'ici là elle reste vers 135 min par paquet de trois.
+- Ce fichier est une proposition : aucune règle n'est changée tant que le chef ne l'a pas écrite, datée.

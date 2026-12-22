@@ -203,5 +203,252 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : le coup est écrit après la fin de la boucle du pad : muet.
 - Cause : `PlayedMemory.kt:194` ; même calcul dans RVM:9695-9699 (`recordPad`).
 - Acceptation : tout coup joué puis gardé s'entend.
-- Test rouge : `Cherche18RythmeModelTest#keptHitsOnAPadWithItsOwnLoopAreHeard`
+- Tests rouges : `Cherche18RythmeModelTest#keptHitsOnAPadWithItsOwnLoopAreHeard`, `Cherche18RythmePrisesTest#aHitRecordedOnAPadWithItsOwnLoopIsHeard`
 
+### C18-rythme-27 (grave) « Garder ce que je viens de jouer » perd tout si le tempo a bougé
+- Écran : Clavier, Rythme.
+- Gestes : jouer quelques notes, musique arrêtée ou en marche, changer le tempo, « Garder ».
+- Vu : « Rien à garder : joue quelques notes d'abord. », alors qu'on vient de jouer.
+- Cause : mémoire de jeu vidée au changement de tempo (RVM, `keepPlayed` et `project-model/.../PlayedMemory.kt`).
+- Acceptation : ce qui vient d'être joué se garde, même après un changement de tempo.
+- Test rouge : `Cherche18RythmePrisesTest#keptAfterATempoChangeHoldsWhatWasJustPlayed` (témoin vert : `control_keptWithoutATempoChange`)
+
+### C18-rythme-28 (grave) Une note tenue pendant qu'on change de piste disparaît de la prise
+- Écran : Clavier, prise en cours.
+- Gestes : ● Enregistrer, tenir une note, choisir une autre piste, lâcher.
+- Vu : la note n'est écrite nulle part.
+- Cause : RVM, `writeNoteOff` (vers 9654) cherche la note sur la piste choisie au lâcher ; `docs/REVIEW.md:415` promet le contraire.
+- Acceptation : une note tenue pendant un changement de piste est écrite sur la piste où elle a commencé.
+- Test rouge : `Cherche18RythmePrisesTest#aNoteHeldWhileTheTrackChangesIsInTheTake`
+
+### C18-rythme-29 (grave) Reprendre ce qu'on a gardé efface aussi une ancienne note
+- Écran : Clavier.
+- Gestes : un clip a déjà une note ; jouer la même par-dessus, « Garder », puis retirer ce qui a été gardé.
+- Vu : l'ancienne note part avec les nouvelles (il reste 48, il fallait 48 et 55).
+- Cause : RVM:9995-10002 : la reprise ôte les notes par leur place et leur hauteur, pas celles que la prise a écrites.
+- Acceptation : retirer ce qui a été gardé rend le clip exactement comme avant.
+- Test rouge : `Cherche18RythmePrisesTest#takingBackWhatWasKeptLeavesMyOldNotes`
+
+### C18-rythme-30 (gêne) Une note tenue plus longtemps que la boucle devient minuscule
+- Écran : Clavier, prise en cours.
+- Gestes : boucle de 64 pas, tenir une note 65 pas.
+- Vu : la note écrite dure 1 pas.
+- Cause : RVM:9654 (`writeNoteOff`) : la longueur est prise modulo la boucle.
+- Acceptation : une note tenue plus d'un tour dure toute la boucle.
+- Test rouge : `Cherche18RythmePrisesTest#aNoteHeldLongerThanTheLoopIsLong`
+
+### C18-rythme-31 (gêne) « Refaire » après avoir déplacé une partie efface un coup d'une autre partie
+- Écran : Rythme, Morceau.
+- Gestes : enregistrer des pads dans la partie A, déplacer les parties, « Refaire la prise ».
+- Vu : le coup écrit à la main dans la partie B disparaît.
+- Cause : RVM:9995 et suivantes : la prise retient le numéro de la partie, `moveScene` (RVM:3759) ne le suit pas.
+- Acceptation : « Refaire » n'enlève que la prise, où que soit passée sa partie.
+- Test rouge : `Cherche18RythmePrisesTest#redoAfterThePartsMovedOnlyTakesTheTakeBack`
+
+### C18-rythme-32 (détail) « Comme je l'ai joué » ne rend pas toutes les notes
+- Écran : Clavier, après une prise.
+- Gestes : jouer deux notes proches de même hauteur, « au tempo », puis « comme je l'ai joué ».
+- Vu : deux notes jouées, une seule rendue.
+- Cause : RVM:9978 (`takeInTime`) réunit les deux notes, RVM:9985 (`takeAsPlayed`) ne peut plus les séparer.
+- Acceptation : « comme je l'ai joué » rend chaque note jouée.
+- Test rouge : `Cherche18RythmePrisesTest#asPlayedGivesEveryNoteBack`
+
+### C18-rythme-33 (détail) « Refaire » laisse les notes jouées très doucement
+- Écran : Clavier.
+- Gestes : jouer une note à peine touchée pendant une prise, « Refaire la prise ».
+- Vu : la note reste dans le clip.
+- Cause : RVM:9995 et suivantes : la force comparée (0,03) n'est pas celle écrite (0,05).
+- Acceptation : « Refaire » enlève toutes les notes de la prise.
+- Test rouge : `Cherche18RythmePrisesTest#redoTakesAGhostNoteBackToo`
+
+### C18-rythme-34 (grave) ■ pendant l'enregistrement d'une case du Live jette ce qu'on a joué
+- Écran : Live.
+- Gestes : ● sur une case, jouer, ■.
+- Vu : « Rien n'a été joué : la case reste vide. » ; la case reste en enregistrement.
+- Cause : RVM:10635-10673 (`toggleTransport`) ne finit pas la prise de case (`stopCellRecording`, RVM:5842).
+- Acceptation : ■ termine l'enregistrement de la case et garde ce qui a été joué.
+- Tests rouges : `Cherche18RythmePrisesTest#stopWhileACellRecordsKeepsWhatWasPlayed`, `#stopEndsTheCellsRecording`
+
+### C18-rythme-35 (gêne) L'accord joué sur le tout premier temps d'une prise Live perd des notes
+- Écran : Live.
+- Gestes : ● sur une case, plaquer un accord sur le premier temps.
+- Vu : une seule note de l'accord est écrite.
+- Cause : RVM, écriture des notes d'une case (vers 5736).
+- Acceptation : l'accord entier est écrit.
+- Test rouge : `Cherche18RythmePrisesTest#aChordOnTheVeryFirstBeatOfALiveTakeIsWritten`
+
+### C18-rythme-36 (détail) Une courbe effacée revient le long du morceau
+- Écran : Live, Morceau.
+- Gestes : effacer une courbe de réglage, jouer le morceau.
+- Vu : la courbe n'est pas effacée partout.
+- Cause : RVM:6453-6454.
+- Acceptation : une courbe effacée ne revient pas.
+- Test rouge : `Cherche18RythmePrisesTest#aClearedCurveStaysAlongTheSong`
+
+### C18-rythme-37 (détail) Un balayage du filtre s'annule en plusieurs fois
+- Écran : Live.
+- Gestes : un seul geste sur le filtre, Annuler.
+- Vu : il faut toucher Annuler plusieurs fois.
+- Cause : RVM:6430-6436 : pas de clé de regroupement.
+- Acceptation : un geste, un Annuler.
+- Test rouge : `Cherche18RythmePrisesTest#theFilterSweepIsUndoneInOneStep`
+
+### C18-rythme-38 (gêne) En 3/4, « Accords » et la basse proposée ne tombent pas sur les mesures
+- Écran : Clavier.
+- Gestes : morceau en 3/4, « Accords », puis la ligne de basse.
+- Vu : accords aux pas 0, 16, 32, 48 au lieu des débuts de mesure ; basse de 64 pas, qui n'est pas un nombre entier de mesures.
+- Cause : RVM:8091, 8098, 8105 : 16 pas par mesure écrits en dur.
+- Acceptation : en 3/4, chaque accord commence une mesure et la boucle tient des mesures entières.
+- Tests rouges : `Cherche18RythmePrisesTest#chordsInAWaltzFallOnItsBars`, `#theBassLineOfAWaltzLastsWholeBars`
+
+### C18-rythme-39 (gêne) Ajouter une note à un clip plein en efface une autre, sans un mot
+- Écran : Clavier.
+- Gestes : clip de 512 notes, en ajouter une.
+- Vu : la dernière note du clip disparaît.
+- Cause : RVM:8263 (`addNote`) ; `NoteClip.sanitized` coupe à `MAX_NOTES`.
+- Acceptation : rien ne s'efface ; l'appli dit que le clip est plein.
+- Test rouge : `Cherche18RythmePrisesTest#aNoteAddedToAFullClipDropsNoOther`
+
+### C18-rythme-40 (détail) ● sur une case audio pendant qu'un son se prépare : rien n'est dit
+- Écran : Live.
+- Gestes : préparer un son, toucher ● d'une case audio aussitôt.
+- Vu : la musique part, rien ne s'enregistre, aucun message.
+- Cause : RVM:5736-5749, sortie muette en 5764.
+- Acceptation : l'appli dit pourquoi rien ne s'enregistre.
+- Test rouge : `Cherche18RythmePrisesTest#recordingAnAudioCellWhileASoundIsPreparedSaysWhy`
+
+### C18-rythme-41 (grave) « Refaire mes. » musique en marche enregistre sur la mauvaise partie
+- Écran : Pistes audio.
+- Gestes : la partie A joue ; un clip est dans la partie B ; « Refaire mes. ».
+- Vu : la prise part avec la partie A : on chante sur la mauvaise musique.
+- Cause : RVM:2528 : `selectScene` ne fait que demander la partie B, et l'arrêt qui suit (RVM:2551, `_sessionUi` vidé dans `toggleTransport`) efface la demande.
+- Acceptation : « Refaire mes. » joue la partie du clip, musique en marche ou non.
+- Test rouge : `Cherche18RythmeAudioTest#redoingBarsWhileAnotherPartPlaysPlaysTheClipsPart` (témoin vert, musique arrêtée : `control_redoingBarsWithTheMusicStoppedPlaysTheClipsPart`)
+
+### C18-rythme-42 (gêne) Annuler puis relancer vite une prise laisse un micro ouvert
+- Écran : Pistes audio.
+- Gestes : ● , annuler pendant que le micro s'ouvre, ● tout de suite sur la même piste, puis arrêter.
+- Vu : le deuxième micro n'est jamais refermé.
+- Cause : RVM:2589-2592 ne compare que la piste ; `recordHandle` est écrasé (RVM:2604).
+- Acceptation : tout micro ouvert se referme, même après deux touches rapides.
+- Test rouge : `Cherche18RythmeAudioTest#aTakeCancelledWhileTheMicrophoneOpensClosesIt`
+
+### C18-rythme-43 (gêne) Un fichier posé sur l'audio d'une piste figée rend l'instrument muet
+- Écran : Pistes audio.
+- Gestes : figer une piste, puis mettre un autre fichier à la place de son audio.
+- Vu : l'instrument reste muet, un autre son joue à sa place.
+- Cause : RVM:2246 (`putClip`) garde le figeage.
+- Acceptation : l'instrument retrouve sa voix, ou l'appli refuse et le dit.
+- Test rouge : `Cherche18RythmeAudioTest#aFileOnAFrozenTracksAudioGivesTheInstrumentBack`
+
+### C18-rythme-44 (gêne) Remplacer le fichier d'un clip du morceau le ramène au début
+- Écran : Pistes audio, Morceau.
+- Gestes : un clip posé sur le morceau à la mesure 9 ; choisir un autre fichier.
+- Vu : le clip devient une boucle de partie, au pas 0.
+- Cause : RVM:2291-2314.
+- Acceptation : le nouveau son garde la place de l'ancien.
+- Test rouge : `Cherche18RythmeAudioTest#aFileInPlaceOfASongClipKeepsItsPlace`
+
+### C18-rythme-45 (gêne) Une retouche longue d'un clip écrase ce qu'on a changé pendant ce temps
+- Écran : Pistes audio.
+- Gestes : lancer une retouche du clip ; pendant qu'elle travaille, baisser le volume, ou vider le clip.
+- Vu : le volume revient, le clip vidé réapparaît.
+- Cause : RVM:2867-2873 (`editClipAudio`) réécrit le clip lu au départ.
+- Acceptation : la retouche ne change que le son ; un clip vidé reste vide.
+- Tests rouges : `Cherche18RythmeAudioTest#theVolumeMovedDuringAClipEditStays`, `#aClipEmptiedDuringItsEditStaysEmpty`
+
+### C18-rythme-46 (gêne) Importer un MIDI sur une piste figée remplace ses notes sans rien dire
+- Écran : Clavier, MIDI.
+- Gestes : piste figée, importer un fichier MIDI.
+- Vu : les notes changent, on entend toujours l'ancien son figé, aucun message.
+- Cause : RVM:12801-12828 ; les autres outils refusent (RVM:8221-8227).
+- Acceptation : l'appli refuse et dit de défiger, comme les autres outils.
+- Test rouge : `Cherche18RythmeAudioTest#aMidiFileOnAFrozenTrackIsRefusedLikeTheOtherTools`
+
+### C18-rythme-47 (gêne) Un fichier MIDI abîmé ne dit rien depuis la page MIDI
+- Écran : MIDI.
+- Gestes : importer un fichier MIDI illisible.
+- Vu : rien à l'écran : l'erreur n'est dite que sur la carte des notes d'une autre page.
+- Cause : RVM:12801-12828 n'écrit que `_transcription`, montré seulement en `ui/AppRoot.kt:3619` et `:3711`.
+- Acceptation : l'appli dit que le fichier est illisible, sur la page où on est.
+- Test rouge : `Cherche18RythmeAudioTest#aBrokenMidiFileIsSaidOnAnyPage`
+
+### C18-rythme-48 (détail) La piste séparée d'une piste figée sort avec un nom en « -2 »
+- Écran : Export, pistes séparées.
+- Gestes : figer la piste « mélodie », exporter les pistes séparées.
+- Vu : un seul fichier, nommé « mélodie-2 ».
+- Cause : `rhythm/StemExports.kt:46-66` : le nom est réservé par la piste figée, puis repris.
+- Acceptation : chaque fichier porte le nom de sa piste.
+- Test rouge : `Cherche18RythmeAudioTest#aFrozenTracksStemHasItsNameAndIsNotSaidEmpty`
+
+### C18-rythme-49 (gêne) « Notes depuis le son » sur une piste figée ouvre le micro pour rien
+- Écran : Clavier.
+- Gestes : piste figée, enregistrer un air pour en faire des notes.
+- Vu : le micro s'ouvre et rien n'est dit ; le refus existe pourtant pour les autres outils.
+- Cause : RVM:8161, 8170 ; contrôle seulement en 8221.
+- Acceptation : l'appli refuse avant d'ouvrir le micro et dit pourquoi.
+- Test rouge : `Cherche18RythmeAudioTest#notesFromAudioOnAFrozenTrackAreRefusedAtOnce`
+
+### C18-rythme-50 (gêne) « Réessayer » après un manque de mémoire retélécharge toute la banque
+- Écran : Instruments.
+- Gestes : ouvrir une banque quand la mémoire manque, « Réessayer ».
+- Vu : la banque, déjà sur le téléphone, se télécharge de nouveau.
+- Cause : RVM:7694-7700 ; `instruments/InstrumentPanel.kt:147-150`.
+- Acceptation : « Réessayer » rouvre la banque déjà là.
+- Test rouge : `Cherche18RythmeAudioTest#tryingAgainAfterALackOfMemoryDoesNotDownloadAgain`
+
+### C18-rythme-51 (gêne) Une banque choisie pendant qu'une autre s'ouvre montre l'erreur de l'autre
+- Écran : Instruments.
+- Gestes : ouvrir une banque abîmée, en choisir aussitôt une autre.
+- Vu : « La bibliothèque était abîmée » s'affiche sous la banque qui n'a rien.
+- Cause : RVM:7651-7691 : le résultat n'est pas rattaché à sa banque.
+- Acceptation : chaque banque montre son propre état.
+- Test rouge : `Cherche18RythmeAudioTest#aBankChosenWhileAnotherOpensShowsItsOwnState`
+
+### C18-rythme-52 (gêne) La banque montrée n'est pas celle que joue la piste
+- Écran : Instruments.
+- Gestes : une piste joue un instrument de la deuxième banque ; ouvrir le panneau.
+- Vu : la première banque est montrée choisie.
+- Cause : RVM:7577.
+- Acceptation : le panneau montre la banque de l'instrument joué.
+- Test rouge : `Cherche18RythmeAudioTest#theBankShownIsTheOneTheTrackPlays`
+
+### C18-rythme-53 (gêne) « Instruments réels » ne fait rien quand la piste joue une banque
+- Écran : Instruments.
+- Gestes : piste qui joue un instrument de banque ; toucher « Instruments réels ».
+- Vu : rien ne change à l'écran.
+- Cause : `InstrumentPanel.kt:103-107` et `:113` : la liste n'est montrée que sans instrument de banque.
+- Acceptation : toucher « Instruments réels » montre leur liste.
+- Test rouge : `Cherche18RythmeEcransTest#realInstrumentsAreShownFromATrackPlayingABank` (témoin vert : `control_realInstrumentsAreShownFromASynthTrack`)
+
+### C18-rythme-54 (gêne) Le panneau garde la source choisie sur la piste d'avant
+- Écran : Instruments.
+- Gestes : ouvrir « Instruments » sur une piste, passer à une piste « Plaits ».
+- Vu : les banques restent affichées ; les réglages de la piste manquent.
+- Cause : `InstrumentPanel.kt:87` : choix gardé sans lien avec la piste (appel : `synth/SynthScreen.kt:562`).
+- Acceptation : le panneau montre la source de la piste choisie.
+- Test rouge : `Cherche18RythmeEcransTest#anotherTracksOwnSourceIsShown`
+
+### C18-rythme-55 (détail) Le bouton qui arrête l'écoute d'un instrument réel se lit « Écouter »
+- Écran : Instruments, lecteur d'écran.
+- Gestes : écouter un instrument réel, relire le bouton.
+- Vu : l'icône est un carré, le lecteur d'écran dit « Écouter ».
+- Cause : `instruments/RealInstruments.kt:121-123`.
+- Acceptation : le bouton se lit « Arrêter » pendant l'écoute.
+- Test rouge : `Cherche18RythmeEcransTest#theStopOfAnInstrumentsPreviewSaysStop`
+
+### C18-rythme-56 (gêne) « Tous les pads » montre les noms d'usine, pas mes sons
+- Écran : Rythme, « Tous les pads ».
+- Gestes : mettre sa voix sur le pad 2, ouvrir « Tous les pads ».
+- Vu : la ligne s'appelle « Kick 2 » ; le pad s'appelle « Ma voix ».
+- Cause : `rhythm/RhythmScreen.kt:1932`, `:1934`, `:1991`.
+- Acceptation : chaque ligne porte le nom du son de son pad.
+- Test rouge : `Cherche18RythmeEcransTest#allPadsNamesAPadByItsSound`
+
+### C18-rythme-57 (détail) « Tous les pads » dit vide une case prise par un triolet
+- Écran : Rythme, « Tous les pads ».
+- Gestes : un triolet sur deux cases ; lire la deuxième.
+- Vu : « vide » ; la grille du pad dit « dans le triolet » (`RhythmScreen.kt:1141`).
+- Cause : `rhythm/RhythmScreen.kt:1994`.
+- Acceptation : la case se lit comme sur la grille du pad.
+- Test rouge : `Cherche18RythmeEcransTest#allPadsDoesNotSayATripletsCellEmpty`

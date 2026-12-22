@@ -833,6 +833,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je choisis une autre prise après avoir changé le morceau, elle part au même endroit que celle que j'entendais. »
 - Test : `Cherche18RemixAutresPrisesTest#theOtherTakesFollowThePartsPutBefore`, `#theOtherTakesFollowTheMetre`
 
+### C18-remix-119 (gêne) : un bout posé « à la mesure 80 » tombe à la mesure 64
+- Écran : Remix, « Découper la chanson ». Gestes : dans « Morceau », retirer toutes les parties (la chanson séparée reste dans le projet), puis découper un bout de la mesure 80 et toucher « Dans le morceau ».
+- On voit : le message dit « à la mesure 80 », mais le son est posé sur la toute fin de la mesure 64 et s'entend seize mesures trop tôt. Avant la mesure 64, tout va bien.
+- Cause : sans partie, `rhythm/RhythmViewModel.kt:7461` pose un son de brique (`song = false`), dont le départ est borné à 1023 pas (`PM/AudioTracks.kt:160`, `MAX_START` `:224`) ; `remix/StemBoardRouter.kt:767` annonce le pas demandé, pas celui obtenu.
+- Acceptation : « Un bout envoyé dans le morceau se pose à la mesure que l'appli m'annonce, même tard dans la chanson. »
+- Test : `Cherche18RemixLoinTest#aPieceOfBarEightyIsPutOnTheBarSaid`
+
+### C18-remix-120 (détail) : l'atelier tout replié après avoir supprimé la chanson ouverte
+- Écran : Remix, atelier, au moins deux chansons. Gestes : ouvrir une chanson en touchant son nom, la supprimer (poubelle, confirmer).
+- On voit : toutes les chansons restantes sont repliées, aucun bout à l'écran. Si l'on supprime la chanson ouverte d'office, sans l'avoir touchée, la suivante s'ouvre bien.
+- Cause : `remix/WorkshopScreen.kt:141-145` (`else -> open` ne vérifie pas que la chanson existe encore) ; `:263` la supprime sans oublier `open`. Lu, non joué : même suite en enlevant le dernier bout de la chanson ouverte (`:139`).
+- Acceptation : « Quand je supprime la chanson ouverte dans l'atelier, la suivante s'ouvre et je vois ses bouts. »
+- Test : `Cherche18RemixAtelierSuiteTest#theNextSongOpensWhenTheOneTouchedIsDeleted`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -867,6 +881,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 30. Atelier : un bout et sa copie aux mêmes bornes s'allumeraient ensemble, et toucher la copie arrêterait le bout au lieu de la jouer (`remix/WorkshopScreen.kt:163-168`, `:404` : reconnu par ses bornes).
 31. Clavier, « Arpège » allumé pendant une prise : les touches tenues sont écrites, pas l'arpège entendu (`rhythm/RhythmViewModel.kt:10171`) ; voulu ou non, à trancher.
 32. « Nouvelle prise » sur une piste qui portait une boucle de la bibliothèque : la voix garderait le réglage « suit le tempo » et serait étirée (`PM/AudioTracks.kt`, `withTake`, `fit` gardé) ; voulu ou non, à trancher.
+33. Séparer une chanson dont le fichier n'a pas d'extension mais un point dans son titre : le nom serait coupé au point (`remix/RemixViewModel.kt:85`, `substringBeforeLast('.')`).
+34. Couper le début ou la fin d'une voix qui tourne en boucle : la longueur de la boucle ne changerait pas, d'où un blanc (`rhythm/RhythmViewModel.kt:2899-2905`, `loopSteps` gardé) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

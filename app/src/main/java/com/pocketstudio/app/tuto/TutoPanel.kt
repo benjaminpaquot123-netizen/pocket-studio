@@ -451,7 +451,7 @@ fun TutoGridLine(
     val status = listOfNotNull(said, count).joinToString(" · ").ifEmpty { null }
     // F048 (tour 9): the pad is on the line right over the cells, with what to do there, so it stays in sight even
     // when the screen's fixed head covers the bar line above it, and while a message shows.
-    val near = if (status != null && pad.isNotBlank() && status.contains(pad)) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")
+    val near = if (status != null && pad.isNotBlank() && said?.contains(pad) == true) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")
     val big = androidx.compose.ui.platform.LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
     // Lot TUTO-ECRANS (360 dp at 200 %, fr and ja): without a button the line is no touch target; its 48 dp and its words
     // on two lines left the cells' row under the panel. Its words on one line (a size smaller) and its own height then.
@@ -541,6 +541,12 @@ internal fun glued(text: String): String = when (com.pocketstudio.model.i18n.I18
     else -> text
 }
 
+/** As [com.pocketstudio.ui.splitsAWord], in a [glued] text: a word wider than its line is cut in spite of the glue. */
+private fun cutsGluedWord(layout: androidx.compose.ui.text.TextLayoutResult, text: String): Boolean = (0 until layout.lineCount - 1).any { line ->
+    val end = layout.getLineEnd(line).coerceIn(0, text.length)
+    text.substring(0, end).trimEnd(GLUE[0]).lastOrNull()?.isLetterOrDigit() == true && text.substring(end).trimStart(GLUE[0]).firstOrNull()?.isLetterOrDigit() == true
+}
+
 /** The font scale from which the tutorial's grid line wraps its words a size smaller (as the spotlight's big font). */
 internal const val TUTO_LINE_BIG_FONT = 1.5f
 
@@ -587,13 +593,14 @@ private fun OneLineIfItFits(text: String, style: androidx.compose.ui.text.TextSt
     // Measured in one layout pass (no state ping-pong between frames): the size is picked from the width it is given.
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val laid = androidx.compose.runtime.remember { arrayOfNulls<androidx.compose.ui.text.TextLayoutResult>(1) }
+    val drawn = remember(text, com.pocketstudio.model.i18n.I18n.lang) { glued(text) }
     androidx.compose.ui.layout.Layout(
         modifier = modifier
             .semantics { this.text = androidx.compose.ui.text.AnnotatedString(text) }
             .drawBehind { laid[0]?.let { r -> drawText(r) } },
     ) { _, constraints ->
         fun at(scale: Float) = measurer.measure(
-            text, style.copy(fontSize = style.fontSize * scale, lineHeight = style.lineHeight * scale),
+            drawn, style.copy(fontSize = style.fontSize * scale, lineHeight = style.lineHeight * scale),
             constraints = androidx.compose.ui.unit.Constraints(maxWidth = constraints.maxWidth),
         )
         var scale = 1f
@@ -1105,7 +1112,7 @@ fun TutoPanel(
             if (shedAt < 1 && cellShed < 2) Row(verticalAlignment = Alignment.CenterVertically) {
                 // Tour 6 (N22 fallout): the school icon (22 dp and 8 dp, decorative) gave its room to « Chapitres »: the title
                 // and the chapter's line keep the room they had beside the bare list icon.
-                Column(Modifier.weight(1f).clickable(onClick = actions.toggle).testTag("tuto_toggle")) {
+                Column(Modifier.weight(1f).clickable { demoTouched = false; actions.toggle() }.testTag("tuto_toggle")) {
                     // The chapter's whole title (testers: « Le tempo et la ton… »), on two lines when it needs them.
                     // n° 38 (200 %): three lines at most, a little smaller rather than cut.
                     // Tour 9 (T36, Spanish at 200 %): the counter's line shed for the room, a short « 8/15 » stays beside the
@@ -2160,7 +2167,7 @@ private class SharedFit(private val top: Float, private val floor: Float, privat
         while (size > min) {
             val layout = performLayout(constraints, text, size.sp)
             val blankFirst = layout.lineCount > 1 && text.text.substring(0, layout.getLineEnd(0)).isBlank()
-            if (!layout.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(layout, text.text) && !blankFirst) break
+            if (!layout.hasVisualOverflow && !cutsGluedWord(layout, text.text) && !blankFirst) break
             size -= 0.5f
         }
         val chosen = size.coerceAtLeast(min)
@@ -2546,7 +2553,7 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
         val pickedScale = scale
         val now = when {
             !demo && pickedRoot != null && pickedScale == null -> "${com.pocketstudio.model.NoteNames.key(pickedRoot, english)} · ?"
-            !demo && pickedRoot == null && pickedScale != null -> "? · ${tr(pickedScale.label)}"
+            !demo && pickedRoot == null && pickedScale != null -> "? · ${pickedScale.let { sc -> tr(sc.label) }}"
             off || rootLater -> tr("aucune")
             else -> "${com.pocketstudio.model.NoteNames.key(harmony.root, english)} · ${tr(harmony.scale.label)}"
         }
@@ -2610,7 +2617,7 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
 
 /** The key a step asks for, by name. */
 internal fun keyAsked(wanted: com.pocketstudio.model.Harmony, english: Boolean): String =
-    tr("Le tuto demande : %1\$s · %2\$s.", com.pocketstudio.model.NoteNames.key(wanted.root, english), tr(wanted.scale.label))
+    tr("Le tuto demande : %1\$s · %2\$s.", com.pocketstudio.model.NoteNames.key(wanted.root, english), wanted.scale.let { sc -> tr(sc.label) })
 
 /** [TutoKeySheetContent] in a sheet over the screen. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)

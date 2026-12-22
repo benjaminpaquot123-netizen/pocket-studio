@@ -45,9 +45,11 @@ class RepTuto2WholeWordsTest {
 
     /** The line breaks that cut a word: inside a run of letters or digits, « 第 2 小节 » apart from its number, a hangul word. */
     private fun cuts(l: TextLayoutResult): List<String> {
-        val t = l.layoutInput.text.text
+        // Judged as read: without the zero-width glue, which would hide a cut from the letters on its two sides.
+        val drawn = l.layoutInput.text.text
+        val t = drawn.replace("\uFEFF", "").replace('\u00A0', ' ')
         return (0 until l.lineCount - 1).mapNotNull { i ->
-            val e = l.getLineEnd(i)
+            val e = drawn.substring(0, l.getLineEnd(i).coerceAtMost(drawn.length)).count { it != '\uFEFF' }
             if (e <= 0 || e >= t.length) return@mapNotNull null
             val a = t[e - 1]; val b = t[e]
             val hangul = a in '가'..'힣' && b in '가'..'힣'

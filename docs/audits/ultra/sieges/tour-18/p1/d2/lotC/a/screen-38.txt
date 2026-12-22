@@ -1,0 +1,16 @@
+Écran 38 (540x1170)
+dessin @ 270,36
+texte « 리드의 사운드 » @ 130,108
+texte « 닫기 » @ 471,108
+texte « 사운드를 탭하세요. 곡 전체에서 이 트랙의 사운드를 바꿔요. » @ 270,195
+icône ← @ 60,283
+texte « 멜로디 » @ 306,283
+bouton (éclair) (dents de scie) « 멜로디 밝게 · 길게 » @ 270,380
+bouton (éclair) (créneaux) « 사각파 멜로디 텅 빈 · 길게 » [sélectionné] @ 270,491
+bouton (éclair) (dents de scie) « 애시드 멜로디 밝게 · 길게 » @ 270,602
+bouton (éclair) (dents de scie) « 슈퍼소우 밝게 · 두꺼운 » @ 270,713
+bouton (éclair) (dents de scie) « 트랜스 멜로디 밝게 · 두꺼운 » @ 270,824
+bouton (éclair) (dents de scie) « 후버 밝게 · 두꺼운 » @ 270,935
+bouton (dé) « 랜덤 » @ 144,1050
+bouton ★ « 이 사운드 저장 » @ 396,1050
+texte « “이 사운드 저장”을 누르면 즐겨찾기에 넣어 모든 프로젝트에서 써요. » [coupé] @ 270,1142

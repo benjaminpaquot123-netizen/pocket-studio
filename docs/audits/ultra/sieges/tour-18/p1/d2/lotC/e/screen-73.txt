@@ -1,0 +1,33 @@
+Écran 73 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 12 (Klaxon de DJ) » @ 159,69
+onglet (disque) « Percussions » [sélectionné] @ 117,129
+onglet (tête qui parle) « Voix » @ 283,129
+onglet ◎ « Kicks » @ 414,129
+onglet ○ « Caisses claires » [coupé] @ 528,129
+titre « SONS » @ 94,216
+icône ← @ 78,282
+texte « Ma bibliothèque » @ 330,282
+titre « MON SON » @ 140,372
+champ « Nom » contenu « Klaxon de DJ » @ 294,451
+icône ✕ @ 486,458
+texte « Famille » @ 103,527
+onglet (tête qui parle) « Voix » @ 124,581
+onglet (flèches en rond) « Boucles » @ 267,581
+onglet ◎ « Kicks » @ 417,581
+onglet « Caisses claires » ○ [coupé] @ 506,581
+texte « 0,5 s » @ 88,633
+texte « Supprimer » @ 138,695
+texte « Annuler » @ 277,695
+bouton « Enregistrer » @ 429,695
+titre « MA BIBLIOTHÈQUE » @ 154,779
+bouton (disque) « Klaxon de DJ À moi · 0,5 s » @ 294,890
+icône (crayon) @ 491,854
+bouton « Poser » @ 490,926
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 12 (Klaxon de DJ). » @ 294,1013
+titre « PACKS DE SONS » @ 171,1127
+bouton « ? » @ 278,1127
+texte « À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place. » @ 294,1188
+bouton (nuage et flèche) «  Tout télécharger (84 packs, 337,9 Mo) » [coupé] @ 294,1255

@@ -1,0 +1,15 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:library
+plus
+audio_tracks
+dialogue:library_mine_delete_confirm
+dialogue:part_header_menu
+session/tab_simple_Morceau
+synth/tab_simple_Clavier
+simple_mix/tab_simple_Mix
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Partager mon morceau · Mon-mor »
+dialogue:share_bilan

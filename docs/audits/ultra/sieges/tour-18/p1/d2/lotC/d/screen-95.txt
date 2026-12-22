@@ -1,0 +1,26 @@
+Écran 95 (588x1278)
+dessin @ 294,36
+texte « Ficha: 808 » @ 108,93
+texte « Cerrar » @ 513,120
+texte « Sonido, cuándo, qué efectos, cuántas veces, en otro sitio: todo sobre esta pista. » @ 243,141
+titre « SONIDO » @ 112,228
+bouton ▶ « Escuchar sola » @ 423,294
+texte « 808 » @ 171,294
+bouton « Cambiar el sonido » @ 177,378
+bouton « Capas (1/4 sonidos) » @ 187,459
+titre « CUÁNDO » @ 116,579
+texte « Suena en 26 partes de 26. » @ 178,624
+bouton « 1 Intro » [allumé, sélectionné] @ 90,693
+bouton « 2 Estribillo » [allumé, sélectionné] @ 180,693
+bouton « 3 Estribillo » [allumé, sélectionné] @ 270,693
+bouton « 4 Estribillo » [allumé, sélectionné] @ 360,693
+bouton « 5 Estribillo 2 » [allumé, sélectionné] @ 450,693
+bouton « 6 Estribillo 2 » [coupé, allumé, sélectionné] @ 519,693
+texte « → 21 más » @ 495,760
+texte « El estilo recomienda: Es el 808: un bajo muy grave que golpea con el kick y luego se desliza hacia el agudo. » @ 294,826
+titre « QUÉ EFECTO Y CUÁNTO » @ 195,951
+texte « Ningún efecto: el sonido pasa tal cual. » @ 237,996
+texte « Envíos: reverb 0 %, eco 0 % » @ 189,1038
+bouton « Ajustar los efectos » @ 181,1101
+titre « CUÁNTAS VECES » @ 158,1221
+texte « Una sola cadena para toda la canción. » @ 239,1264

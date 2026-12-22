@@ -1,0 +1,29 @@
+Écran 62 (540x1170)
+dessin @ 270,36
+bouton ❚❚ « 뒤에 브레이크 · 8마디 » [coupé] @ 144,73
+bouton (courbe qui monte) « 앞에 빌드업 · 4마디 » [désactivé, coupé] @ 396,73
+bouton (courbe qui monte) « 앞에 빌드업 · 8마디 » [désactivé] @ 144,143
+bouton (haut-parleur et ondes) « 페이드 인 » @ 396,132
+bouton (haut-parleur et une onde) « 페이드 아웃 » @ 144,253
+bouton (drapeau) « 끝 더하기 » @ 396,253
+bouton + « 벌스 추가 » @ 144,352
+texte « 에너지: 3 » @ 79,429
+bouton « 1 · 패드 » @ 92,501
+bouton « 2 · + 베이스 » @ 267,501
+bouton « 3 · + 드럼 » [sélectionné] @ 109,582
+bouton « 4 · 풀파워 » @ 288,582
+texte « 길이 » @ 50,653
+champ « 마디 » contenu « 8 » @ 364,744
+icône ✕ @ 411,752
+texte « 확인 » [désactivé] @ 486,744
+icône − @ 60,744
+icône + @ 141,744
+texte « ×2 » @ 229,744
+texte « 파트 » @ 50,834
+icône (crayon) « 이름 바꾸기 » @ 128,906
+icône ↑ « 위로 » [désactivé] @ 299,906
+icône ↓ « 아래로 » @ 441,906
+icône (deux feuilles) « 복제 » @ 85,978
+icône + « 뒤에 넣기 » @ 244,978
+icône (poubelle) « 빼기 » @ 402,978
+bouton (curseurs) « 재생 중인 것 » › @ 270,1071

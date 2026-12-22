@@ -1,0 +1,16 @@
+Écran 11 (540x1170)
+texte « 곡을 만들어 주세요 » @ 168,40
+icône ✕ @ 498,59
+texte « 1단계: 스타일을 고르세요 » @ 156,86
+texte « 이 곡은 간단 모드로 만들어져요. » @ 191,141
+bouton « 바꾸기 » @ 440,142
+bouton ✓ « Retro techno Techno · 128 BPM 1991년 벨기에와 네덜란드 레이브: 건조한 909 위로 루프되는 거대하게 울부짖는 신스 (“후버”). 참고용: T99 – Anasthasia (1991) » [coupé] @ 270,222
+bouton « Acidcore Techno · 185 BPM 애시드 하드코어: 185 BPM 디스토션 개버 킥 위에서 미쳐 날뛰는 303. 거의 모든 스텝을 치고, 옥타브를 뛰고, 필터가 곡 내내 열렸다 닫혀요. 참고용: Confusion A – Out of World (1997) » @ 270,372
+icône ▶ @ 57,323
+bouton ✓ « Trance Techno · 138 BPM 황홀한 일렉트로닉 음악: 빠르고 짧게 치는 밝은 코드와 소름 돋는 멜로디. 참고용: Tiësto – Adagio for Strings (2005) » @ 270,573
+icône ▶ @ 57,524
+bouton ✓ « Minimal Techno · 128 BPM 섬세하고 최면적인 테크노: 정확한 작은 클릭, 은은한 베이스, 조금씩 바뀌는 루프. 참고용: Ricardo Villalobos – Fizheuer Zieheuer (2006) » @ 270,774
+icône ▶ @ 57,725
+bouton ✓ « Gabber Techno · 175 BPM 가장 빠른 로테르담 하드코어: 베이스까지 치는 초디스토션 킥과 날카로운 사이렌. 참고용: Rotterdam Termination Source – Poing (1992) » @ 270,975
+icône ■ @ 57,926
+bouton (disque) « House 스타일 9개 » ⌄ [état « 닫힘 »] @ 270,1124

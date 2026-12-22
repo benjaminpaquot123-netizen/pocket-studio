@@ -1,0 +1,57 @@
+Écran 66 (588x1278)
+icône (dossier ouvert) ✓ « Trap Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « C » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Estribillo en bucle 1/8 » ▾ @ 232,114
+bouton (flèches en boucle) « Bucle » [allumé, état « activado »] @ 436,114
+bouton « ? » @ 543,114
+bouton « Riser Sinte » [coupé] @ 43,186
+bouton « Voz robot » @ 124,186
+bouton « 808 » ⋮ @ 244,186
+icône ♪ « Sonido » @ 383,186
+bouton « Efectos » [coupé] @ 513,186
+image ← @ 10,187
+image → @ 577,187
+image (flèches en boucle) @ 30,249
+texte « Parte: C · Estribillo » @ 147,249
+texte « En bucle (⟳ Bucle). ▶ toca solo esta parte. » @ 213,277
+curseur [coupé, état « 10 % », à 10 %, poignée @ 97,301] @ 294,301
+dessin @ 294,347
+texte « Envolvente del filtro » @ 140,347
+texte « 20 % » @ 518,347
+curseur [état « 20 % », à 20 %, poignée @ 146,410] @ 294,410
+dessin @ 294,473
+texte « Attack » @ 74,473
+texte « 2 ms » @ 520,473
+curseur [état « 2 ms », à 5 %, poignée @ 72,536] @ 294,536
+dessin @ 294,599
+texte « Release » @ 81,599
+texte « 4 ms » @ 520,599
+curseur [état « 4 ms », à 15 %, poignée @ 121,662] @ 294,662
+dessin @ 294,725
+texte « Grosor (desafinación) » @ 151,725
+texte « 30 % » @ 518,725
+curseur [état « 30 % », à 30 %, poignée @ 195,788] @ 294,788
+dessin [coupé] @ 294,847
+texte « Sub bajo » [coupé] @ 86,847
+texte « 90 % » [coupé] @ 518,848
+bouton (touches de piano) « Teclado » @ 486,906
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 32 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 140 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

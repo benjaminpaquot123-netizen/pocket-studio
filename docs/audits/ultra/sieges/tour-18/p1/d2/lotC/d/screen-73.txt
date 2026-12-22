@@ -1,0 +1,17 @@
+Écran 73 (588x1278)
+dessin @ 294,36
+bouton (vagues) (dents de scie) « Reese DnB Sierra · 3 voces · sostenido » @ 294,113
+bouton (vagues) (créneaux) « Bajo riddim Cuadrado · sostenido » @ 294,209
+bouton (vagues) (dents de scie) « Bajo neuro Sierra · 3 voces · sostenido » @ 294,308
+bouton (vagues) (zigzag) « Sub puro Triángulo · sostenido » @ 294,407
+bouton (vagues) (dents de scie) « Bajo rodante Sierra · sostenido » @ 294,506
+bouton (vagues) (dents de scie) « Bajo pluck Sierra · corto » @ 294,605
+bouton (vagues) (zigzag) « 808 de sinte Triángulo · sostenido » @ 294,704
+bouton (vagues) (zigzag) « Donk Triángulo · corto » @ 294,803
+bouton (vagues) (zigzag) « Sub cálido Triángulo · sostenido » @ 294,902
+bouton (dé) « Al azar » @ 156,1000
+bouton ★ « Guardar este sonido » @ 432,1000
+titre « INSTRUMENTOS REALES » @ 167,1069
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,1133
+bouton (touches de piano) « Piano de cola Un piano de cola real, grabado nota a nota » @ 294,1232
+icône ▶ @ 516,1235

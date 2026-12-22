@@ -1,0 +1,23 @@
+Écran 92 (588x1278)
+dessin @ 294,36
+texte « Suena en 26 partes de 26. » [coupé] @ 178,82
+bouton « 1 Intro » [allumé, sélectionné] @ 90,147
+bouton « 2 Estribillo » [allumé, sélectionné] @ 180,147
+bouton « 3 Estribillo » [allumé, sélectionné] @ 270,147
+bouton « 4 Estribillo » [allumé, sélectionné] @ 360,147
+bouton « 5 Estribillo 2 » [allumé, sélectionné] @ 450,147
+bouton « 6 Estribillo 2 » [coupé, allumé, sélectionné] @ 519,147
+texte « → 21 más » @ 495,214
+texte « El estilo recomienda: Es el 808: un bajo muy grave que golpea con el kick y luego se desliza hacia el agudo. » @ 294,280
+titre « QUÉ EFECTO Y CUÁNTO » @ 195,405
+texte « Ningún efecto: el sonido pasa tal cual. » @ 237,450
+texte « Envíos: reverb 0 %, eco 0 % » @ 189,492
+bouton « Ajustar los efectos » @ 181,555
+titre « CUÁNTAS VECES » @ 158,675
+texte « Una sola cadena para toda la canción. » @ 239,720
+texte « Ninguna curva la mueve. » @ 161,760
+titre « ¿EN OTRO SITIO? » @ 161,858
+texte « ↗ Reutilizar este patrón en otra parte » @ 294,924
+texte « ↗ Copiar esta cadena en… » @ 294,1008
+titre « HISTORIAL » @ 126,1128
+texte « Nada todavía: cada elección hecha aquí o por la Guía se anota aquí, y se recupera con un gesto. » @ 294,1188

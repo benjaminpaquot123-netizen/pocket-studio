@@ -1,0 +1,22 @@
+Écran 10 (588x1278)
+dessin @ 294,36
+texte « Sonido de: Lead » @ 153,108
+texte « Cerrar » @ 513,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 294,186
+icône ← @ 60,264
+texte « Bajos » @ 330,264
+bouton (vagues) « Bajo analógico El sinte clásico » @ 294,355
+bouton (vagues) « Bajo FM Campanas y metal » @ 294,454
+bouton (vagues) « Bajo pulsado Guitarra, arpa, cuerdas pulsadas » [sélectionné] @ 294,553
+bouton (vagues) « Log drum Kick analógico » @ 294,652
+bouton (dé) « Al azar » @ 156,750
+bouton ★ « Guardar este sonido » @ 432,750
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 294,831
+titre « INSTRUMENTOS REALES » @ 167,885
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,949
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » @ 294,1050
+icône ▶ @ 516,1050
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 294,1158
+icône ▶ @ 516,1158
+bouton (vagues) « Cuerdas Para descargar: 9 MB » [coupé] @ 294,1248
+icône ▶ [coupé] @ 516,1257

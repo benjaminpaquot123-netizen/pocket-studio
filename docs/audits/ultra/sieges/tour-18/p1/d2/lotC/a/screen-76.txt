@@ -1,0 +1,17 @@
+Écran 76 (540x1170)
+texte « 곡을 만들어 주세요 » @ 168,40
+icône ✕ @ 498,59
+texte « 1단계: 스타일을 고르세요 » @ 156,86
+texte « 이 곡은 간단 모드로 만들어져요. » @ 191,141
+bouton « 바꾸기 » @ 440,142
+bouton ✓ « Detroit techno Techno · 126 BPM 디트로이트에서 태어난 최초의 테크노: 구르는 드럼 머신 위의 쓸쓸하고 펑키한 스트링. 참고용: Rhythim Is Rhythim – Strings of Life (1987) » [coupé] @ 270,214
+bouton « Acid techno Techno · 138 BPM 애시드 테크노: 끽끽대며 뒤틀리는 라인 (Roland의 유명한 TB-303)이 쿵쿵대는 909 킥 위에서 돌아요. 참고용: Josh Wink – Higher State of Consciousness (1995) » ✓ @ 270,356
+icône ▶ @ 57,307
+bouton « Hard techno Techno · 150 BPM 요즘 파티 테크노, 더 빠르고 더 세게: 디스토션 킥 뒤의 럼블, 레이브 사이렌. 참고용: Sara Landry & Alt8 – Heaven (2024) » ✓ @ 270,557
+icône ▶ @ 57,508
+bouton « Industrial techno Techno · 136 BPM 가장 어두운 테크노: 공장 같은 금속과 기계 소리, 으르렁대는 디스토션 킥 위로. 참고용: I Hate Models – Daydream (2016) » ✓ @ 270,758
+icône ▶ @ 57,709
+bouton « Retro techno Techno · 128 BPM 1991년 벨기에와 네덜란드 레이브: 건조한 909 위로 루프되는 거대하게 울부짖는 신스 (“후버”). 참고용: T99 – Anasthasia (1991) » ✓ @ 270,959
+icône ▶ @ 57,910
+bouton « Acidcore Techno · 185 BPM 애시드 하드코어: 185 BPM 디스토션 개버 킥 위에서 미쳐 날뛰는 303. 거의 모든 스텝을 치고, 옥타브를 뛰고, 필터가 곡 내내 열렸다 닫혀요. 참고용: Confusion A – Out of World (1997) » [coupé] @ 270,1118
+icône ▶ @ 57,1111

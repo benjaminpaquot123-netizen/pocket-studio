@@ -1,0 +1,25 @@
+Écran 31 (540x1170)
+texte « 곡을 만들어 주세요 » @ 168,40
+icône ✕ @ 498,59
+texte « 4/11단계 · Gabber » @ 125,86
+texte « 이 곡은 간단 모드로 만들어져요. » @ 191,141
+bouton « 바꾸기 » @ 440,142
+texte « 1 » [coupé] @ 99,212
+texte « 2 » [coupé] @ 213,212
+texte « 3 » [coupé] @ 327,212
+texte « 4 » [coupé] @ 441,212
+texte « 미리보기: 이 칸들은 나중에 그리드에서 바꿀 수 있어요. » @ 270,267
+texte « 드롭에서 재생 » @ 130,336
+titre « 사운드를 고르세요 » @ 270,441
+bouton ▶ «   비트와 함께 » @ 173,507
+icône ← @ 78,591
+texte « 이 스타일용 » @ 306,591
+bouton (points en rond) « Charley ouvert 1 Gabber » [sélectionné] @ 270,687
+icône ☆ @ 450,687
+bouton (points en rond) « Charley ouvert 2 Roland TR-909 » @ 270,795
+icône ☆ @ 450,795
+texte « 사운드를 탭해서 듣고 고르세요. “비트와 함께”는 이미 고른 라인과 같이 들려줘요. » @ 270,891
+titre « 이 스타일의 진짜 사운드 » @ 193,1012
+texte « 진짜 Gabber 느낌을 내려면: Sélection Hard, Roland TR-909, Gabber (4.4 MB). “곡을 만들어 주세요”가 여기서 사운드를 가져와요. » [coupé] @ 270,1058
+bouton « 뒤로 » @ 139,1116
+bouton « 다음 » @ 400,1116

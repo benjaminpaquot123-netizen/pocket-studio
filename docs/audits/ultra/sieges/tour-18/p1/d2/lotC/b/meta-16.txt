@@ -1,0 +1,2 @@
+route=dialogue:« Klavye »
+nouvelle=1

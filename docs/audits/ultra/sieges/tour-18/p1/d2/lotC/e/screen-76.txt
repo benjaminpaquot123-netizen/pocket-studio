@@ -1,0 +1,44 @@
+Écran 76 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Partie : A » ▾ @ 82,180
+texte « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » [coupé] @ 294,230
+bouton « 1 mesure » [sélectionné] @ 215,293
+bouton « 2 » @ 330,293
+bouton « 3 » @ 411,293
+bouton « 4 » @ 492,293
+texte « Longueur » @ 89,293
+titre « SON DU PAD » @ 151,410
+bouton « ? » @ 239,410
+texte « Klaxon de DJ » @ 294,459
+bouton (notes sur une pile) «  Changer le son » @ 294,522
+bouton (curseurs) «  Réglages du pad » @ 294,606
+texte « Volume du pad » @ 266,669
+texte « 80 % » @ 518,669
+curseur [état « 80 % », à 80 %, poignée @ 441,732] @ 294,732
+bouton (marque-page et +) «  Garder dans ma bibliothèque » @ 294,816
+texte « Revenir au son Cowbell » @ 180,900
+bouton « Métronome » [coupé] @ 125,1017
+bouton « Décompte » [coupé] @ 296,1017
+bouton « ? » [coupé] @ 406,1018
+icône ↶ « Annuler » @ 53,1062
+image ↷ @ 142,1052
+bouton ▶ « le morceau » @ 239,1062
+texte « 120 Tempo » @ 343,1062
+icône ⋮ « Plus » @ 438,1062
+icône (boussole) « Guide 9 % » [état « replié »] @ 531,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « « Klaxon de DJ » est dans ta bibliothèque (Percussions) : tu le retrouves dans « Changer le son », pour tous tes projets. » @ 294,891
+texte « Compris » @ 495,972
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

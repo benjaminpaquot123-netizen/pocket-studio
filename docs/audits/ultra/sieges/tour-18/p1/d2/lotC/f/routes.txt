@@ -1,0 +1,22 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:roll_menu
+dialogue:« Step »
+dialogue:part_header_menu
+dialogue:library
+dialogue:pad_sheet
+dialogue:kit_sheet
+help_labels
+plus
+help_page
+dialogue:guide
+simple_mix/tab_simple_Mix
+synth/tab_simple_Clavier
+session/tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Bagikan laguku · Laguku-lagu-2 »
+dialogue:share_bilan
+dialogue:« Keyboard »
+dialogue:roll_note_menu

@@ -1,0 +1,62 @@
+Écran 44 (540x1170)
+icône (dossier ouvert) ✓ « Gabber » @ 156,42
+bouton « 간단 » @ 345,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 175 템포 » @ 46,123
+texte « 인트로 13/120마디 » @ 165,123
+bouton « ? » @ 495,123
+bouton « 스탭 Stab 4 · Gabber » @ 132,205
+bouton « 리드 후버 » ⋮ @ 329,205
+icône ♪ « 사운드 » [coupé] @ 462,206
+image → @ 529,206
+icône « 파트: A · 인트로 » ▾ @ 129,285
+texte « 곡이 재생 중이에요. 그리드를 탭하면 이 파트가 손끝에 남아 루프돼요. » @ 270,351
+bouton ● «  내 멜로디 녹음 » @ 150,454
+icône (chronomètre) «  1 » @ 337,454
+icône (horloge et flèche) [désactivé] @ 429,454
+bouton « ? » @ 499,454
+texte « C » [désactivé, état « 곡의 스케일 밖 »] @ 36,623
+bouton @ 53,579
+dessin « D 4 » [désactivé, état « 곡의 스케일 밖 »] @ 72,623
+bouton @ 89,579
+dessin « E 4 » [désactivé, état « 곡의 스케일 밖 »] @ 108,623
+bouton @ 144,623
+bouton @ 161,579
+dessin « G 4 » [désactivé, état « 곡의 스케일 밖 »] @ 180,623
+bouton @ 197,579
+dessin « A 4 » [désactivé, état « 곡의 스케일 밖 »] @ 216,623
+bouton @ 233,579
+bouton @ 252,623
+texte « C » [désactivé, état « 곡의 스케일 밖 »] @ 288,623
+bouton @ 305,579
+dessin « D 5 » [désactivé, état « 곡의 스케일 밖 »] @ 324,623
+bouton @ 341,579
+dessin « E 5 » [désactivé, état « 곡의 스케일 밖 »] @ 360,623
+bouton @ 396,623
+bouton @ 413,579
+dessin « G 5 » [désactivé, état « 곡의 스케일 밖 »] @ 432,623
+bouton @ 449,579
+dessin « A 5 » [désactivé, état « 곡의 스케일 밖 »] @ 468,623
+bouton @ 485,579
+bouton @ 504,623
+titre « 건반 » @ 111,811
+bouton « ? » @ 157,811
+icône − [coupé] @ 286,806
+texte « 옥타브 4 » @ 374,811
+icône + [coupé] @ 462,806
+bouton (boussole) « 가이드  · 멜로디 녹음 32 % » ⌃ [état « 접힘 »] @ 270,874
+icône ↶ « 실행 취소 » @ 66,950
+image ↷ @ 172,934
+bouton ■ « 곡 » @ 274,950
+texte « 175 템포 » @ 377,950
+icône ⋮ « 더보기 » @ 479,950
+onglet (lignes et note) « 내 곡 » @ 49,1050
+onglet (quatre carrés) « 리듬 » @ 160,1050
+onglet (touches de piano) « 건반 » [sélectionné] @ 271,1050
+onglet (curseurs) « 믹스 » @ 381,1050
+onglet (trois points reliés) « 공유 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

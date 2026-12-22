@@ -1,0 +1,55 @@
+Écran 48 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 252,108
+texte « Cerrar » @ 513,108
+icône ⏻ [coupé] @ 312,173
+icône ⌃ [coupé] @ 384,173
+icône ⌄ [coupé] @ 456,173
+icône ✕ [coupé] @ 528,173
+texte « Suena en: » @ 69,241
+bouton « Todo » [sélectionné] @ 174,241
+bouton « A · Intro » @ 298,241
+bouton « B · Estrofa » @ 449,241
+bouton « C · Estribillo » [coupé] @ 549,241
+bouton « 5. EQ paramétrico » @ 294,319
+icône ⏻ @ 312,391
+icône ⌃ @ 384,391
+icône ⌄ @ 456,391
+icône ✕ @ 528,391
+bouton « Todo » [sélectionné] @ 174,469
+bouton « A · Intro » @ 298,469
+bouton « B · Estrofa » @ 449,469
+bouton « C · Estribillo » [coupé] @ 549,469
+texte « Suena en: » @ 69,469
+bouton « 6. Ensanchador » @ 294,547
+icône ⏻ @ 312,619
+icône ⌃ @ 384,619
+icône ⌄ @ 456,619
+icône ✕ @ 528,619
+bouton « Todo » [sélectionné] @ 174,697
+bouton « A · Intro » @ 298,697
+bouton « B · Estrofa » @ 449,697
+bouton « C · Estribillo » [coupé] @ 549,697
+texte « Suena en: » @ 69,697
+bouton « 7. Vinilo viejo » [sélectionné] @ 150,775
+icône ⏻ @ 312,775
+icône ⌃ @ 384,775
+icône ⌄ [désactivé] @ 456,775
+icône ✕ @ 528,775
+texte « Suena en: » @ 69,853
+bouton « Todo » [sélectionné] @ 174,853
+bouton « A · Intro » @ 298,853
+bouton « B · Estrofa » @ 449,853
+bouton « C · Estribillo » [coupé] @ 549,853
+texte « Un disco gastado: ondula, cruje, suena apagado. Perfecto para lofi. » @ 294,922
+texte « Wow » @ 266,964
+texte « 40 % » @ 536,964
+curseur [état « 40 % », à 40 %, poignée @ 241,1015] @ 294,1015
+texte « Crujidos » @ 266,1066
+texte « 17 % » @ 536,1066
+curseur [état « 17 % », à 17 %, poignée @ 122,1117] @ 294,1117
+texte « Edad » @ 266,1168
+texte « 50 % » @ 536,1168
+curseur [état « 50 % », à 50 %, poignée @ 294,1219] @ 294,1219
+texte « Mezcla » [coupé] @ 259,1266
+texte « 100 % » [coupé] @ 529,1268

@@ -1,0 +1,6 @@
+Écran 32 (1035x1243)
+texte « Festa » @ 399,222
+texte « Techno » @ 399,294
+texte « Trap » @ 399,366
+texte « House » @ 399,438
+texte « Drum & bass » @ 399,510

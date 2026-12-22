@@ -1,0 +1,13 @@
+Écran 62 (900x1509)
+dessin @ 450,754
+dessin @ 450,987
+texte « Kit drum » @ 93,1046
+bouton « Tutup » @ 809,1059
+texte « Sentuh kit: menggantikan suara 16 pad. Urungkan mengembalikannya. » @ 344,1080
+texte « Di aplikasi » @ 76,1125
+bouton « Studio » @ 234,1197
+bouton « Klasik » @ 666,1197
+bouton « Trap (808) » @ 234,1293
+bouton « Drill (808) » @ 666,1293
+bouton « Drum & bass » @ 234,1389
+texte « Kit lain: unduh pack di pustaka suara, atau bank instrumen di Suara › satu trek › Instrumen. » @ 434,1459

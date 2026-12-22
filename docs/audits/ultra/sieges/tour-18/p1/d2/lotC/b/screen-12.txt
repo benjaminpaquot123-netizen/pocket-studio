@@ -1,0 +1,64 @@
+Écran 12 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » @ 90,186
+onglet « Remix Ayrıştır » @ 232,186
+bouton « Kare lead » ⋮ @ 395,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+bouton « 2 oktav » @ 104,330
+bouton « 1 oktav » @ 235,330
+bouton « Gam » [sélectionné] @ 352,330
+texte « Ton » @ 59,391
+bouton « Do » [sélectionné] @ 81,453
+bouton « Do♯ » @ 174,453
+bouton « Re » @ 265,453
+bouton « Mi♭ » @ 353,453
+bouton « Mi » @ 440,453
+bouton « Fa » @ 523,453
+bouton « Fa♯ » @ 84,534
+bouton « Sol » @ 177,534
+bouton « La♭ » @ 268,534
+bouton « La » @ 355,534
+bouton « Si♭ » @ 439,534
+bouton « Si » @ 523,534
+texte « Gam » @ 64,595
+bouton « Majör » @ 96,657
+bouton « Minör » [sélectionné] @ 213,657
+bouton « Dorian » @ 335,657
+bouton « Minör penta » @ 128,738
+bouton « Majör penta » @ 308,738
+bouton « Blues » @ 456,738
+bouton « Frigyen » @ 105,819
+bouton « Harmonik minör » @ 284,819
+bouton « Do 1 » [coupé] @ 73,957
+bouton « Re 2 » [coupé] @ 141,957
+bouton « Mi♭ 3 » [coupé] @ 208,957
+bouton « Fa 4 » [coupé] @ 275,957
+bouton « Sol 5 » [coupé] @ 342,957
+bouton « La♭ 6 » [coupé] @ 409,957
+bouton « Si♭ 7 » [coupé] @ 476,957
+bouton « Do 8 » [coupé] @ 543,957
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 308,1083
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 152,1155
+icône ↷ « Yinele » [désactivé] @ 249,1155
+bouton ▶ « şarkı » @ 347,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Paylaş » @ 554,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

@@ -1,0 +1,24 @@
+Écran 78 (588x1278)
+dessin @ 294,36
+champ (loupe) contenu « guitarra » @ 294,114
+icône ✕ @ 528,114
+texte « No se encontró ningún sonido: prueba otra palabra o descarga más packs abajo. » @ 294,198
+bouton (dé) « Al azar » @ 156,294
+bouton ★ « Guardar este sonido » @ 432,294
+titre « INSTRUMENTOS REALES » @ 167,363
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,427
+bouton (touches de piano) « Piano de cola Un piano de cola real, grabado nota a nota » @ 294,529
+icône ▶ @ 516,529
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 294,638
+icône ▶ @ 516,638
+bouton (vagues) « Cuerdas Para descargar: 9 MB » @ 294,746
+icône ▶ @ 516,746
+bouton (vagues) « Cuerdas pizzicato Las cuerdas pulsadas, cortas » @ 294,854
+icône ▶ @ 516,854
+bouton (mégaphone) « Metales Para descargar: 6 MB » @ 294,962
+icône ▶ @ 516,962
+bouton (souffle) « Maderas Para descargar: 7 MB » @ 294,1070
+icône ▶ @ 516,1070
+bouton ♪ « Arpa Un arpa de concierto » @ 294,1178
+icône ▶ @ 516,1178
+bouton (barres de son) « Bajo 808 Se desliza de una nota a otra, nada que descargar » [coupé, sélectionné] @ 294,1258

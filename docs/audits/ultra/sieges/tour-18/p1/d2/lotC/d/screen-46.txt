@@ -1,0 +1,45 @@
+Écran 46 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 252,108
+texte « Cerrar » @ 513,108
+icône ⏻ [coupé] @ 312,173
+icône ⌃ [coupé] @ 384,173
+icône ⌄ [coupé] @ 456,173
+icône ✕ [coupé] @ 528,173
+texte « Suena en: » @ 69,241
+bouton « Todo » [sélectionné] @ 174,241
+bouton « A · Intro » @ 298,241
+bouton « B · Estrofa » @ 449,241
+bouton « C · Estribillo » [coupé] @ 549,241
+bouton « 5. EQ paramétrico » @ 294,319
+icône ⏻ @ 312,391
+icône ⌃ @ 384,391
+icône ⌄ @ 456,391
+icône ✕ @ 528,391
+bouton « Todo » [sélectionné] @ 174,469
+bouton « A · Intro » @ 298,469
+bouton « B · Estrofa » @ 449,469
+bouton « C · Estribillo » [coupé] @ 549,469
+texte « Suena en: » @ 69,469
+bouton « 6. Ensanchador » @ 294,547
+icône ⏻ @ 312,619
+icône ⌃ @ 384,619
+icône ⌄ [désactivé] @ 456,619
+icône ✕ @ 528,619
+bouton « Todo » [sélectionné] @ 174,697
+bouton « A · Intro » @ 298,697
+bouton « B · Estrofa » @ 449,697
+bouton « C · Estribillo » [coupé] @ 549,697
+texte « Suena en: » @ 69,697
+texte « Un efecto puede sonar solo en algunas partes: toca sus letras. » @ 294,766
+bouton ✕ «   Cerrar la lista de efectos » @ 294,835
+texte « Toca los efectos que quieras: se añaden uno tras otro, en orden. » @ 294,904
+texte « Distorsión y color » @ 115,955
+bouton + « Ecualizador » @ 121,1015
+bouton + « Saturación » @ 320,1015
+bouton + « Bitcrusher » @ 114,1090
+bouton + « EQ paramétrico » @ 329,1090
+bouton + « Vinilo viejo » @ 118,1165
+bouton + « Walkie-talkie » @ 325,1165
+bouton + « Distorsión » @ 114,1240
+bouton + « Bajo audible » @ 313,1240

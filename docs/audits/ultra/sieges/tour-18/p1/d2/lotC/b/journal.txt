@@ -1,0 +1,643 @@
+#0 SIEGE lang=tr device=phone411 font=100 mode=pro theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=11.9 simule_s=2.4 jvm_s=24.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 25a7567a71 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « Pro » 4.18:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 294
+#1 DOIGT launch_continue « Devam et »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b96e8d4645 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 540 183 100 183
+#2 DOIGT sons_Remix « Remix »
+#3 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e9bc8c6a7d | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 379 183
+#3 DOIGT track_0 « Synth »
+#4 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e264d4fc76 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT TARGET « Do 3 Do Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Re 3 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Mi 3 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Fa 3 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Sol 3 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « La 3 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Si 3 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Do 4 Do Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Re 4 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Mi 4 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Fa 4 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Sol 4 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « La 4 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Si 4 Çal » 23 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « Do# 3 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Re# 3 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Fa# 3 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Sol# 3 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « La# 3 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Do# 4 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Re# 4 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Fa# 4 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Sol# 4 Çal » 16 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « La# 4 Çal » 16 x 91 dp (touch 48 x 91)
+#4 > touche 531 186
+#4 DOIGT track_sound_0 « Synth sesini değiştir »
+#5 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b5a93dd78d | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Sesi: Synth » over the touchable « Paneli kapat » (121 x 28 dp)
+#5 LAYOUT OVERLAP « Kapat » over the touchable « Paneli kapat » (40 x 20 dp)
+#5 LAYOUT OVERLAP « Bir sese dokun: tüm şarkıda bu kanalın sesinin yerini alır. » over the touchable « Paneli kapat » (341 x 18 dp)
+#5 LAYOUT OVERLAP « Baslar » over the touchable « Paneli kapat » (49 x 24 dp)
+#5 LAYOUT OVERLAP « Yuvarlak bas » over the touchable « Paneli kapat » (88 x 17 dp)
+#5 LAYOUT OVERLAP « Testere · uzun » over the touchable « Paneli kapat » (85 x 16 dp)
+#5 LAYOUT OVERLAP « Sub bas » over the touchable « Paneli kapat » (55 x 17 dp)
+#5 LAYOUT OVERLAP « Üçgen · uzun » over the touchable « Paneli kapat » (78 x 16 dp)
+#5 LAYOUT OVERLAP « Reese bas » over the touchable « Paneli kapat » (69 x 17 dp)
+#5 LAYOUT OVERLAP « Modern reese » over the touchable « Paneli kapat » (92 x 17 dp)
+#5 LAYOUT OVERLAP « Testere · 5 ses · uzun » over the touchable « Paneli kapat » (127 x 16 dp)
+#5 LAYOUT OVERLAP « Wobble bas » over the touchable « Paneli kapat » (79 x 17 dp)
+#5 LAYOUT OVERLAP « Konuşan bas » over the touchable « Paneli kapat » (88 x 17 dp)
+#5 LAYOUT OVERLAP « Growl bas » over the touchable « Paneli kapat » (68 x 17 dp)
+#5 LAYOUT OVERLAP « Testere · 3 ses · uzun » over the touchable « Paneli kapat » (128 x 16 dp)
+#5 LAYOUT OVERLAP « DnB reese » over the touchable « Paneli kapat » (68 x 17 dp)
+#5 LAYOUT OVERLAP « Riddim bas » over the touchable « Paneli kapat » (75 x 17 dp)
+#5 LAYOUT OVERLAP « Kare · uzun » over the touchable « Paneli kapat » (67 x 16 dp)
+#5 LAYOUT OVERLAP « Neuro bas » over the touchable « Paneli kapat » (69 x 17 dp)
+#5 LAYOUT OVERLAP « Saf sub » over the touchable « Paneli kapat » (51 x 17 dp)
+#5 > touche 60 237
+#5 DOIGT synth_sounds_back
+#5 DIALOGUE 0.4 s
+#6 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 7be2102534 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « Ses ara (trampet, conga, siren…) » over the touchable « Paneli kapat » (248 x 24 dp)
+#6 LAYOUT OVERLAP « 16 ses » over the touchable « Paneli kapat » (38 x 18 dp)
+#6 LAYOUT OVERLAP « Lead'ler » over the touchable « Paneli kapat » (63 x 24 dp)
+#6 LAYOUT OVERLAP « 6 ses » over the touchable « Paneli kapat » (32 x 18 dp)
+#6 LAYOUT OVERLAP « Pad'ler » over the touchable « Paneli kapat » (55 x 24 dp)
+#6 LAYOUT OVERLAP « 4 ses » over the touchable « Paneli kapat » (32 x 18 dp)
+#6 LAYOUT OVERLAP « Pluck » over the touchable « Paneli kapat » (43 x 24 dp)
+#6 LAYOUT OVERLAP « Klavyeler » over the touchable « Paneli kapat » (72 x 24 dp)
+#6 LAYOUT OVERLAP « 2 ses » over the touchable « Paneli kapat » (32 x 18 dp)
+#6 LAYOUT OVERLAP « Efektler » over the touchable « Paneli kapat » (60 x 24 dp)
+#6 LAYOUT OVERLAP « Rastgele » over the touchable « Paneli kapat » (60 x 20 dp)
+#6 LAYOUT OVERLAP « Bu sesi sakla » over the touchable « Paneli kapat » (91 x 20 dp)
+#6 LAYOUT OVERLAP « “Bu sesi sakla” onu tüm projelerin için favorilerine ekler. » over the touchable « Paneli kapat » (335 x 18 dp)
+#6 LAYOUT OVERLAP « GERÇEK ENSTRÜMANLAR » over the touchable « Paneli kapat » (174 x 16 dp)
+#6 LAYOUT OVERLAP « Nota nota kaydedildi. Yalnızca bir kez indirilir (Wi-Fi önerilir); o zamana kadar kanal bir synth sesi çalar. » over the touchable « Paneli kapat » (370 x 36 dp)
+#6 LAYOUT OVERLAP « Kuyruklu piyano » over the touchable « Paneli kapat » (110 x 17 dp)
+#6 LAYOUT OVERLAP « İndirilecek: 11 MB » over the touchable « Paneli kapat » (104 x 16 dp)
+#6 LAYOUT OVERLAP « Konser piyanosu » over the touchable « Paneli kapat » (114 x 17 dp)
+#6 LAYOUT OVERLAP « İndirilecek: 16 MB » over the touchable « Paneli kapat » (107 x 16 dp)
+#6 LAYOUT OVERLAP « Yaylılar » over the touchable « Paneli kapat » (50 x 9 dp)
+#6 > touche 308 439
+#6 DOIGT synth_sounds_folder_Leads « Lead'ler »
+#6 DIALOGUE 0.3 s
+#7 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE a96a9ea024 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Lead'ler » over the touchable « Paneli kapat » (64 x 24 dp)
+#7 LAYOUT OVERLAP « Lead » over the touchable « Paneli kapat » (33 x 17 dp)
+#7 LAYOUT OVERLAP « Kare lead » over the touchable « Paneli kapat » (63 x 17 dp)
+#7 LAYOUT OVERLAP « Asit lead » over the touchable « Paneli kapat » (59 x 17 dp)
+#7 LAYOUT OVERLAP « Supersaw » over the touchable « Paneli kapat » (68 x 17 dp)
+#7 LAYOUT OVERLAP « Testere · 7 ses · uzun » over the touchable « Paneli kapat » (126 x 16 dp)
+#7 LAYOUT OVERLAP « Trance lead » over the touchable « Paneli kapat » (79 x 17 dp)
+#7 LAYOUT OVERLAP « Testere · 4 ses · uzun » over the touchable « Paneli kapat » (128 x 16 dp)
+#7 LAYOUT OVERLAP « Hoover » over the touchable « Paneli kapat » (49 x 17 dp)
+#7 LAYOUT OVERLAP « Yaylılar » over the touchable « Paneli kapat » (50 x 17 dp)
+#7 > touche 308 427
+#7 DOIGT synth_sounds_17 « Kare lead »
+#7 DIALOGUE 0.4 s
+#8 ROUTE synth/tab_Sons | MODE pro | EMPREINTE aad7c36363 | project=projet-1 no tuto
+#8 SON Son : 1 note du synthé.
+#8 LAYOUT OVERLAP « İlk ritmim » over « Yeni ses: Kare lead » (72 x 11 dp)
+#8 LAYOUT OVERLAP « Kaydedildi » over « Yeni ses: Kare lead » (65 x 9 dp)
+#8 LAYOUT OVERLAP « İlk ritmim » over the touchable « Kapat » (74 x 19 dp)
+#8 LAYOUT OVERLAP « Kaydedildi » over the touchable « Kapat » (65 x 18 dp)
+#8 LAYOUT OVERLAP « Pro » over the touchable « Kapat » (24 x 20 dp)
+#8 LAYOUT OVERLAP « A » over the touchable « Kapat » (11 x 20 dp)
+#8 LAYOUT OVERLAP « bu bölüm » over the touchable « Kapat » (39 x 13 dp)
+#8 LAYOUT OVERLAP « İptal » over the touchable « Bu bölümü çal Bu bölümü çal » (24 x 20 dp)
+#8 LAYOUT LABEL « done_bar » touchable without text nor description
+#8 > touche 352 702
+#8 DOIGT key_layout_Scale « Gam »
+#9 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 29690da497 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > glisse 308 960 308 480
+#9 DOIGT rien
+#10 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c4594657f2 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « 1 » 3.15:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 2 » 3.40:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 3 » 3.31:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 4 » 3.22:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 5 » 3.31:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 6 » 3.31:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 7 » 3.27:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « 8 » 3.16:1 (needs 4.5:1, 12 sp)
+#10 > touche 213 561
+#10 DOIGT key_scale_Minor « Minör »
+#11 ROUTE synth/tab_Sons | MODE pro | EMPREINTE fcfbf7cb37 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 208 883
+#11 DOIGT key_63 « Mi♭ 3 »
+#12 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 220ca5aa5e | project=projet-1 no tuto
+#12 SON Son : 1 note du synthé.
+#12 > glisse 590 560 590 1040
+#12 DOIGT rien
+#13 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8541a70d92 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 191 534
+#13 DOIGT keep_played «  Az önce çaldığımı sakla »
+#14 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b0f91e1e10 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 503 468
+#14 DOIGT take_redo « Kaldır »
+#15 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b4300e06e4 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 191 534
+#15 DOIGT help_Klavye « “Klavye” nedir? »
+#15 AIDE help_Klavye
+#16 ROUTE dialogue:« Klavye » | MODE pro | EMPREINTE 66659f79cc | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 486 754
+#16 DOIGT #2553 « Anladım »
+#17 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b4300e06e4 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 104 702
+#17 DOIGT key_layout_TwoOctaves « 2 oktav »
+#18 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 012374da97 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 576 417
+#18 DOIGT help_Klavyeyle kaydetmek « “Klavyeyle kaydetmek” nedir? »
+#18 AIDE help_Klavyeyle
+#19 ROUTE dialogue:« Klavyeyle kaydetmek » | MODE pro | EMPREINTE 80638367d8 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « Anladım » 2.13:1 (needs 4.5:1, 14 sp)
+#19 > touche 519 814
+#19 DOIGT #2600 « Anladım »
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 012374da97 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 137 862
+#20 DOIGT key_64 « Mi 3 »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 122ea6e6f1 | project=projet-1 no tuto
+#21 SON Son : 1 note du synthé.
+#21 > touche 208 324
+#21 DOIGT mode_notes « Notalar »
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 06f8d07f1b | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT TARGET « Mi4 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Mi♭4 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Re4 Çal » 36 x 20 dp (touch 48 x 48)
+#22 LAYOUT TARGET « Re♭4 Çal » 36 x 20 dp (touch 48 x 48)
+#22 > touche 77 324
+#22 DOIGT mode_keyboard « Klavye »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 769f911db0 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 208 324
+#23 DOIGT mode_notes « Notalar »
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 06f8d07f1b | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 302 798
+#24 DOIGT loop_plus « + »
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 281a6f9e8b | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 306 798
+#25 DOIGT loop_plus « + »
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d7c3ae11df | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 30 1000 30 480
+#26 DOIGT rien
+#27 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d46a57a8b1 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT TARGET « Do4 Do4 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Si3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Si♭3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « La3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « La♭3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Sol3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Sol♭3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Fa3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Mi3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Mi♭3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Re3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Re♭3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Do3 Do3 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Si2 Çal » 36 x 20 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Si♭2 Çal » 36 x 20 dp (touch 48 x 48)
+#27 > touche 306 290
+#27 DOIGT loop_plus « + »
+#28 ROUTE synth/tab_Sons | MODE pro | EMPREINTE de9bc48955 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 127 608
+#28 DOIGT rien
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 08bc86c04f | project=projet-1 no tuto
+#29 SON Son : 1 note du synthé.
+#29 > glisse 247 518 420 518
+#29 DOIGT rien
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5ed650f3e4 | project=projet-1 no tuto
+#30 SON Son : 1 note du synthé.
+#30 > glisse 150 608 120 608
+#30 DOIGT rien
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c90ccd32d0 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 470 608
+#31 DOIGT rien
+#32 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e9a4c86e44 | project=projet-1 no tuto
+#32 SON Son : 1 note du synthé.
+#32 > touche 545 668
+#32 DOIGT rien
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f9ab337717 | project=projet-1 no tuto
+#33 SON Son : 1 note du synthé.
+#33 > glisse 419 518 360 518
+#33 DOIGT rien
+#34 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0804135380 | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 520 440 120 440
+#34 DOIGT roll_bar_0 « 1 »
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bd789ce8ef | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 197 728 375 728
+#35 DOIGT rien
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 38fcc13ab2 | project=projet-1 no tuto
+#36 SON Son : 1 note du synthé.
+#36 > touche 435 758
+#36 DOIGT rien
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 452d77d7c1 | project=projet-1 no tuto
+#37 SON Son : 1 note du synthé.
+#37 > touche 497 668
+#37 DOIGT rien
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c75ebd6f24 | project=projet-1 no tuto
+#38 SON Son : 1 note du synthé.
+#38 > glisse 210 668 180 668
+#38 DOIGT rien
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e33988786f | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 540 440 80 440
+#39 DOIGT roll_bar_1 « 2 »
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c6d767d84d | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 230 608
+#40 DOIGT rien
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c41272e4f4 | project=projet-1 no tuto
+#41 SON Son : 1 note du synthé.
+#41 > touche 290 548
+#41 DOIGT rien
+#42 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 63eccecfc6 | project=projet-1 no tuto
+#42 SON Son : 1 note du synthé.
+#42 > glisse 350 518 495 518
+#42 DOIGT rien
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e10ea2f346 | project=projet-1 no tuto
+#43 SON Son : 1 note du synthé.
+#43 > glisse 540 440 80 440
+#43 DOIGT roll_bar_2 « 3 »
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1519274f1c | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 260 758
+#44 DOIGT rien
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3e1cbf051d | project=projet-1 no tuto
+#45 SON Son : 1 note du synthé.
+#45 > glisse 320 608 500 608
+#45 DOIGT rien
+#46 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a0ad661c03 | project=projet-1 no tuto
+#46 SON Son : 1 note du synthé.
+#46 > appui-long 270 758
+#46 DOIGT rien
+#47 ROUTE dialogue:roll_note_menu | MODE pro | EMPREINTE f2ae17eabb | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 364 955
+#47 DOIGT roll_note_duplicate « Çoğalt »
+#48 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1efc0cd9a9 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > appui-long 330 833
+#48 DOIGT rien
+#49 ROUTE dialogue:roll_note_menu | MODE pro | EMPREINTE 9bfc792fc1 | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 424 883
+#49 DOIGT roll_note_copy « Notayı kopyala »
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1d452b1d90 | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 379 446
+#50 DOIGT sel_paste « 5. ölçüye yapıştır »
+#51 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b9c919dc6a | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 132 1155
+#51 DOIGT thumb_undo « Geri al »
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e612f83551 | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > appui-long 330 839
+#52 DOIGT rien
+#53 ROUTE dialogue:roll_note_menu | MODE pro | EMPREINTE 9bfc792fc1 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 424 1027
+#53 DOIGT roll_note_delete « Notayı sil »
+#54 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a35cc4c076 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 530 749
+#54 DOIGT rien
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b0db014479 | project=projet-1 no tuto
+#55 SON Son : 1 note du synthé.
+#55 > touche 540 749
+#55 DOIGT rien
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a35cc4c076 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 30 900 30 500
+#56 DOIGT rien
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7dc8400883 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 311 775 311 812
+#57 DOIGT rien
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7dc8400883 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 571 42
+#58 DOIGT top_play « Bu bölümü çal »
+#59 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3bd5ea575f | project=projet-1 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > attends 4
+#60 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 40a482a9be | project=projet-1 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 571 42
+#60 DOIGT top_play « Durdur »
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2836b10010 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > glisse 590 560 590 1080
+#61 DOIGT rien
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 70cf018af2 | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 590 560 590 1080
+#62 DOIGT rien
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b9cd1bd39d | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 366 621
+#63 DOIGT roll_fit « Tümünü gör »
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 195fc3ca7d | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 30 1080 30 560
+#64 DOIGT rien
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6f1a490316 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 590 500 590 1090
+#65 DOIGT rien
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 195fc3ca7d | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 155 411
+#66 DOIGT synth_to_sound « Kanalın sesini ayarla ↓ »
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 089d97aa05 | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « Kare · uzun » 4.08:1 (needs 4.5:1, 12 sp)
+#67 LAYOUT TARGET « Tutamaç: kapatmak için aşağı kaydır Klavyeyi kaldır » 379 x 4 dp (touch 379 x 48)
+#67 LAYOUT TARGET « Si 4 Çal » 21 x 120 dp (touch 48 x 120)
+#67 LAYOUT TARGET « Do# 3 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « Re# 3 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « Fa# 3 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « Sol# 3 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « La# 3 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « Do# 4 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « Re# 4 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « Fa# 4 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « Sol# 4 Çal » 17 x 73 dp (touch 48 x 73)
+#67 LAYOUT TARGET « La# 4 Çal » 17 x 73 dp (touch 48 x 73)
+#67 > glisse 20 800 20 330
+#67 DOIGT rien
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5abffdcae1 | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 20 800 20 330
+#68 DOIGT rien
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e4486166a6 | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT LABEL « knob_8 » long press without text nor description
+#69 LAYOUT LABEL « knob_9 » long press without text nor description
+#69 > glisse 453 750 330 750
+#69 DOIGT dans:synth « Cutoff »
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE df796df808 | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 126 1005
+#70 DOIGT float_key_64 « Mi 3 »
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 649e9e1ed0 | project=projet-1 no tuto
+#71 SON Son : 1 note du synthé.
+#71 > touche 444 360
+#71 DOIGT synth_sounds_21 « Hoover »
+#72 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7ca762fafa | project=projet-1 no tuto
+#72 SON Son : 1 note du synthé.
+#72 LAYOUT OVERLAP « İlk ritmim » over « Yeni ses: Hoover » (72 x 11 dp)
+#72 LAYOUT OVERLAP « Kaydedildi » over « Yeni ses: Hoover » (65 x 9 dp)
+#72 LAYOUT CONTRAST « Testere · 7 ses · uzun » 4.07:1 (needs 4.5:1, 12 sp)
+#72 > touche 548 42
+#72 DOIGT top_play « Bu bölümü çal »
+#73 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 423e52f16a | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 444 456
+#73 DOIGT synth_sounds_save « Bu sesi sakla »
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 06bbdae981 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « İptal » 1.23:1 (needs 4.5:1, 14 sp)
+#74 > retour
+#74 RETOUR
+#74 DIALOGUE 0.3 s
+#75 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 423e52f16a | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 444 456
+#75 DOIGT synth_sounds_save « Bu sesi sakla »
+#75 DIALOGUE 0.3 s
+#76 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 06bbdae981 | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > ecris Otobüs lead
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 1c81cff28d | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 544 674
+#77 DOIGT name_clear
+#77 DIALOGUE 0.3 s
+#78 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE fda525c59d | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 250 667
+#78 DOIGT synth_sounds_name_field « Ses adı »
+#78 DIALOGUE 0.4 s
+#79 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE fda525c59d | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > ecris Otobüs lead
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 1ab1f67a98 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 533 788
+#80 DOIGT synth_sounds_name_ok « Sakla »
+#80 DIALOGUE 0.3 s
+#81 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 099fc2ef11 | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Do 3 Çal » (14 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Re 3 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Mi 3 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Fa 3 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Sol 3 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « La 3 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Si 3 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Do 4 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Re 4 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Mi 4 Çal » (21 x 20 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Do# 3 Çal » (17 x 17 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Re# 3 Çal » (17 x 17 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Fa# 3 Çal » (17 x 17 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Sol# 3 Çal » (17 x 17 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « La# 3 Çal » (17 x 17 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Do# 4 Çal » (17 x 17 dp)
+#81 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Re# 4 Çal » (17 x 17 dp)
+#81 LAYOUT OVERLAP « Anladım » over the touchable « Sol 4 Çal » (21 x 20 dp)
+#81 LAYOUT OVERLAP « Anladım » over the touchable « La 4 Çal » (25 x 20 dp)
+#81 LAYOUT OVERLAP « Anladım » over the touchable « Si 4 Çal » (5 x 20 dp)
+#81 LAYOUT LABEL « knob_10 » long press without text nor description
+#81 LAYOUT LABEL « knob_15 » long press without text nor description
+#81 > touche 525 1065
+#81 COUVERT « Ses favorilerine eklendi: “Otobüs lead”. » couvre « La 4 »
+#81 REFUS doigt couvert : « Ses favorilerine eklendi: “Otobüs lead”. » couvre « La 4 »
+BENCH-FLAG where=gesture:touche n=81 target="float_key_81 « La 4 »" found=oui covered_by="Ses favorilerine eklendi: “Otobüs lead”." bounds=518,915,555,1095 why=doigt-couvert at=525,1065
+#82 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9e8092b2b1 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 552 1155
+#82 DOIGT guide_bar « Rehber · İkinci bir bölüm yap »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 9f70b47ef3 | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Do# 3 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Re# 3 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Fa# 3 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Sol# 3 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « La# 3 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Do# 4 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Ses favorilerine eklendi: “Otobüs lead”. » over the touchable « Re# 4 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Anladım » over the touchable « Sol# 4 Çal » (17 x 20 dp)
+#83 LAYOUT OVERLAP « Anladım » over the touchable « La# 4 Çal » (17 x 20 dp)
+#83 LAYOUT CONTRAST « Sonunda tekrar önereceğim. » 3.65:1 (needs 4.5:1, 13 sp)
+#83 LAYOUT TARGET « Si 4 Çal » 21 x 81 dp (touch 48 x 81)
+#83 > touche 525 457
+#83 COUVERT « Ses favorilerine eklendi: “Otobüs lead”. » couvre « La 4 »
+#83 REFUS doigt couvert : « Ses favorilerine eklendi: “Otobüs lead”. » couvre « La 4 »
+BENCH-FLAG where=gesture:touche n=83 target="float_key_81 « La 4 »" found=oui covered_by="Ses favorilerine eklendi: “Otobüs lead”." bounds=518,366,555,487 why=doigt-couvert at=525,457
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 75e1602f17 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 308 547
+#84 DOIGT guide_bar « Rehber »
+#85 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 099fc2ef11 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > attends 6
+#86 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 099fc2ef11 | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 > glisse 20 290 20 830
+#86 DOIGT rien
+#87 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 184c0202ed | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > attends 8
+#88 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 184c0202ed | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 20 290 20 830
+#88 DOIGT rien
+#89 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 60bbb46b78 | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 525 1065
+#89 COUVERT « Ses favorilerine eklendi: “Otobüs lead”. » couvre « La 4 »
+#89 REFUS doigt couvert : « Ses favorilerine eklendi: “Otobüs lead”. » couvre « La 4 »
+BENCH-FLAG where=gesture:touche n=89 target="float_key_81 « La 4 »" found=oui covered_by="Ses favorilerine eklendi: “Otobüs lead”." bounds=518,915,555,1095 why=doigt-couvert at=525,1065
+#90 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 75918f0268 | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 590 290 590 830
+#90 DOIGT rien
+#91 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9338d2cf50 | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « ENSTRÜMAN » 4.43:1 (needs 4.5:1, 12 sp)
+#91 LAYOUT CONTRAST « ? » 1.41:1 (needs 4.5:1, 12 sp)
+#91 > glisse 590 290 590 830
+#91 DOIGT rien
+#92 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d2685095ab | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT OVERLAP « Anladım » floats over the touchable « Arpej » (50 x 5 dp)
+#92 LAYOUT CONTRAST « Dorian » 4.06:1 (needs 4.5:1, 14 sp)
+#92 > touche 525 1065
+#92 DOIGT notice_close « Anladım »
+#93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dc8629d0bc | project=projet-1 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 535 794
+#93 DOIGT scale_lock « Gamı kilitle »
+#94 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a1394ea7af | project=projet-1 no tuto
+#94 SON Son : rien ne joue.
+#94 > glisse 590 290 590 1090
+#94 DOIGT rien
+#95 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b70c21997e | project=projet-1 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 590 290 590 1090
+#95 DOIGT rien
+#96 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3e9153e435 | project=projet-1 no tuto
+#96 SON Son : rien ne joue.
+#96 > glisse 20 290 20 1090
+#96 DOIGT keep_played «  Az önce çaldığımı sakla »
+#97 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5c58a38550 | project=projet-1 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 77 324
+#97 DOIGT mode_keyboard « Klavye »
+#98 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e9fa10dc37 | project=projet-1 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 571 114
+#98 DOIGT help_labels_button « Ekranı etiketle »
+#98 AIDE help_labels_button
+#99 ROUTE help_labels | MODE pro | EMPREINTE 3ca4b7e199 | project=projet-1 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT OVERLAP « Tempo » over « Seviyeler » (26 x 13 dp)
+#99 LAYOUT OVERLAP « Bu bölümü çal » over « Düzenlenen bölüm » (90 x 18 dp)
+#99 LAYOUT OVERLAP « Rehber: şarkın ne durumda » over the touchable « Sol 3 Çal » (13 x 36 dp)
+#99 LAYOUT OVERLAP « Rehber: şarkın ne durumda » over the touchable « Do 4 Çal » (23 x 36 dp)
+#99 LAYOUT OVERLAP « Rehber: şarkın ne durumda » over the touchable « Re 4 Çal » (20 x 36 dp)
+#99 LAYOUT OVERLAP « Rehber: şarkın ne durumda » over the touchable « Sol# 3 Çal » (16 x 36 dp)
+#99 LAYOUT OVERLAP « Rehber: şarkın ne durumda » over the touchable « La# 3 Çal » (16 x 36 dp)
+#99 LAYOUT OVERLAP « Rehber: şarkın ne durumda » over the touchable « Re# 4 Çal » (4 x 36 dp)
+#99 LAYOUT OVERLAP « Bölümlerin sırası » over the touchable « Projelerim » (53 x 18 dp)
+#99 LAYOUT OVERLAP « Bölümlerin sırası » over the touchable « Geri al » (41 x 18 dp)
+#99 LAYOUT OVERLAP « Kanalların » over the touchable « Yinele » (26 x 18 dp)
+#99 LAYOUT OVERLAP « Kanalların » over the touchable « Şarkıyı çal Şarkıyı çal » (29 x 18 dp)
+#99 LAYOUT OVERLAP « Seviyeler » over the touchable « Şarkıyı çal Şarkıyı çal » (7 x 18 dp)
+#99 LAYOUT OVERLAP « Seviyeler » over the touchable « Tempo: 120 BPM Tempoyu değiştir » (41 x 18 dp)
+#99 LAYOUT OVERLAP « Canlı çal » over the touchable « Şarkımı paylaş » (49 x 18 dp)
+#99 LAYOUT OVERLAP « Projeler, yardım » over the touchable « Tempo: 120 BPM Tempoyu değiştir » (30 x 16 dp)
+#99 LAYOUT OVERLAP « Projeler, yardım » over the touchable « Şarkımı paylaş » (56 x 16 dp)
+#99 LAYOUT OVERLAP « Etiketleri gizle » over the touchable « Rehberi aç daraltıldı » (74 x 9 dp)
+#99 LAYOUT OVERLAP « 🐞 Hata bildir » over the touchable « Rehberi aç daraltıldı » (64 x 9 dp)
+#99 LAYOUT CONTRAST « Notalar » 3.26:1 (needs 4.5:1, 14 sp)
+#99 > touche 211 1061
+#99 DOIGT help_labels_hide « Etiketleri gizle »
+#99 AIDE help_labels_hide
+#100 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e9fa10dc37 | project=projet-1 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 308 1083
+#100 DOIGT guide_bar « Rehber »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE 2396360cfe | project=projet-1 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 308 1089
+#101 DOIGT rien
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 2396360cfe | project=projet-1 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 308 547
+#102 DOIGT guide_bar « Rehber »
+#103 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e9fa10dc37 | project=projet-1 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 137 1000
+#103 DOIGT rien
+#104 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e9fa10dc37 | project=projet-1 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 208 324
+#104 DOIGT mode_notes « Notalar »
+#105 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5c58a38550 | project=projet-1 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 516 1029
+#105 DOIGT roll_bar_3 « 4 »
+#106 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ac97179c73 | project=projet-1 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 210 954
+#106 DOIGT sel_copy « Kopyala »
+#107 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 82cc49451a | project=projet-1 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 379 954
+#107 DOIGT sel_paste « 5. ölçüye yapıştır »
+#108 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 939d3cd0c4 | project=projet-1 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 132 1155
+#108 DOIGT thumb_undo « Geri al »
+#109 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e5b964b396 | project=projet-1 no tuto
+#109 SON Son : rien ne joue.
+#109 > fin
+#109 BENCH-VERDICT ok where=seat.fin
+#109 FIN : fin

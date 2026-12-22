@@ -1,0 +1,44 @@
+Écran 85 (588x1278)
+icône (dossier ouvert) ✓ « Trap Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Estribillo en bucle 1/8 » ▾ @ 232,114
+bouton (flèches en boucle) « Bucle » [allumé, état « activado »] @ 436,114
+bouton « ? » @ 543,114
+bouton ← « Más  · Ajustes » @ 294,180
+texte « Pantalla siempre encendida al reproducir » [coupé] @ 255,244
+bouton [allumé] @ 507,264
+texte « La pantalla no se apaga mientras suena la música. » @ 255,300
+titre « SONIDO » @ 106,411
+texte « Latido al abrir » @ 120,459
+bouton [allumé] @ 507,486
+texte « Dos latidos en vibración al abrir la app. Nada si el teléfono está en silencio. » @ 255,504
+texte « Volumen del metrónomo: 50 % » @ 194,558
+curseur [état « 50 % », à 50 %, poignée @ 294,621] @ 294,621
+texte « Cuenta atrás antes de grabar » @ 187,684
+bouton « Ninguno » @ 110,747
+bouton « 1 compás » [sélectionné] @ 261,747
+bouton « 2 compases » @ 430,747
+bouton « Metrónomo durante las tomas » [sélectionné] @ 219,831
+texte « Modo de sonido » @ 123,894
+bouton « Rápido » [coupé, sélectionné] @ 102,943
+bouton « Seguro » [coupé] @ 233,943
+bouton « Muy seguro » [coupé] @ 389,943
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 32 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 140 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,7 @@
+Écran 92 (900x1509)
+texte « Bagikan laguku · Laguku-lagu-20261222-145647.m4a » @ 450,575
+bouton « WhatsApp » @ 450,644
+bouton « Messages » @ 450,716
+bouton « Gmail » @ 450,788
+bouton « Drive » @ 450,860
+bouton « Files » @ 450,932

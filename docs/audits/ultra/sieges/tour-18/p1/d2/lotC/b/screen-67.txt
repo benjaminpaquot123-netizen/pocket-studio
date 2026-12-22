@@ -1,0 +1,74 @@
+Écran 67 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » @ 90,186
+onglet « Remix Ayrıştır » @ 232,186
+bouton « Kare lead » ⋮ @ 395,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+texte « Kanalın sesi (tüm notaları için aynı) » @ 184,289
+titre « ENSTRÜMAN » @ 153,363
+bouton « ? » @ 243,363
+onglet (curseurs) « Synth » [sélectionné] @ 107,424
+onglet (rond relié à des points) « Plaits » @ 245,424
+onglet (barres de son) « Sample » @ 391,424
+onglet (touches de piano) « Gerçek enstrümanlar » [coupé] @ 524,424
+titre « ÇALMAYA HAZIR SESLER » @ 193,532
+icône ← @ 78,598
+texte « Lead'ler » @ 344,598
+bouton (éclair) (dents de scie) « Lead Testere · uzun » @ 308,689
+bouton (éclair) (créneaux) « Kare lead Kare · uzun » [coupé, sélectionné] @ 308,782
+image (touches de piano) @ 22,879
+dessin @ 308,840
+icône − @ 333,879
+icône + @ 484,879
+texte « Oktav 3 » @ 408,879
+icône ⌄ @ 556,879
+texte «   Klavye » @ 174,879
+bouton « Do » @ 44,1005
+bouton @ 65,970
+bouton @ 85,1005
+bouton @ 105,970
+bouton @ 126,1005
+bouton @ 167,1005
+bouton @ 186,970
+bouton @ 208,1005
+bouton @ 227,970
+bouton @ 249,1005
+bouton @ 267,970
+bouton @ 290,1005
+bouton « Do » @ 331,1005
+bouton @ 349,970
+bouton @ 372,1005
+bouton @ 389,970
+bouton @ 413,1005
+bouton @ 454,1005
+bouton @ 470,970
+bouton @ 495,1005
+bouton @ 511,970
+bouton @ 536,1005
+bouton @ 551,970
+bouton @ 574,1005
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 132,1155
+icône ↷ « Yinele » [désactivé] @ 205,1155
+bouton ▶ « şarkı » @ 284,1155
+texte « 120 Tempo » @ 374,1155
+icône (trois points reliés) « Paylaş » @ 458,1155
+icône (boussole) « Rehber 30 % » [état « daraltıldı »] @ 552,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

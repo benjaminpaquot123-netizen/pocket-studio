@@ -1,0 +1,2 @@
+route=dialogue:layers_editor
+nouvelle=1

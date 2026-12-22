@@ -1,0 +1,22 @@
+Écran 30 (900x1509)
+icône ✕ @ 566,688
+texte « Pukulan 9 » @ 295,688
+texte « Velocity » @ 102,766
+bouton « Kuat » @ 205,766
+bouton « Sedang » [sélectionné] @ 322,766
+bouton « Lembut » @ 455,766
+texte « Geser pukulan 9 » @ 298,823
+texte « +0 ms » @ 569,823
+curseur [état « +0 ms », à 50 %, poignée @ 331,880] @ 331,880
+bouton « ×1 » [sélectionné] @ 149,958
+bouton « ×2 » @ 230,958
+bouton « ×3 » @ 313,958
+bouton « ×4 » @ 397,958
+bouton « ×6 » @ 480,958
+bouton « ×8 » @ 563,958
+texte « Roll » @ 80,958
+texte « Triplet » @ 93,1015
+bouton « 3 dalam 2 kotak » @ 165,1072
+bouton « ↗ Naik » [désactivé] @ 118,1150
+bouton « Rata » [désactivé, sélectionné] @ 230,1150
+bouton « ↘ Turun » [désactivé] @ 349,1150

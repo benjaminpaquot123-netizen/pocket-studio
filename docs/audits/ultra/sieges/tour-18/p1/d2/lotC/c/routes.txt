@@ -1,0 +1,8 @@
+welcome
+padlive
+dialogue:padlive_pack_fete
+dialogue:padlive_take_sheet
+dialogue:padlive_pick
+dialogue:library
+padlive_party
+launch

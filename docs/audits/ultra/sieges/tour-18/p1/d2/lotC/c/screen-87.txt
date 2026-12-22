@@ -1,0 +1,72 @@
+Écran 87 (1035x1243)
+icône ← @ 51,45
+bouton ▶ @ 638,45
+icône − @ 716,45
+texte « 124 Andamento » @ 805,45
+icône + @ 894,45
+texte « REC » @ 975,45
+texte « Pad Live » @ 321,45
+bouton « ? » @ 580,45
+onglet « A » @ 57,135
+onglet « B » [sélectionné] @ 126,135
+onglet « C » @ 195,135
+onglet « D » @ 264,135
+bouton (notes sur une pile) « Pack… » ▾ @ 416,135
+bouton ★ «  Desafio » @ 927,135
+bouton « ? » @ 804,135
+bouton @ 132,274
+dessin « Ajustes do pad, pad B1 » @ 39,210
+image (curseurs) @ 39,210
+texte « loop » @ 209,207
+texte « Minha gravação 1 » @ 116,338
+bouton @ 372,274
+texte « + » @ 372,274
+bouton @ 612,274
+texte « + » @ 612,274
+bouton @ 852,274
+texte « + » @ 852,274
+bouton ▶ @ 997,274
+bouton @ 132,456
+texte « + » @ 132,456
+bouton @ 372,456
+texte « + » @ 372,456
+bouton @ 612,456
+texte « + » @ 612,456
+bouton @ 852,456
+texte « + » @ 852,456
+bouton @ 132,638
+texte « + » @ 132,638
+bouton @ 372,638
+texte « + » @ 372,638
+bouton @ 612,638
+texte « + » @ 612,638
+bouton @ 852,638
+texte « + » @ 852,638
+bouton @ 132,819
+texte « + » @ 132,819
+bouton @ 372,819
+texte « + » @ 372,819
+bouton @ 612,819
+texte « + » @ 612,819
+bouton @ 852,819
+texte « + » @ 852,819
+texte « EFEITOS LIVE » @ 83,939
+bouton « ? » @ 170,939
+texte « Aperte e segure » @ 940,939
+bouton @ 180,1018
+texte « Filtro » @ 180,1006
+texte « grave ↔ agudo » @ 180,1033
+bouton @ 517,1018
+texte « Eco » @ 517,1006
+texte « na saída » @ 517,1033
+bouton @ 854,1018
+texte « Rufo » @ 854,1006
+texte « 1/16 » @ 854,1033
+bouton ■ « Parar tudo » @ 66,1124
+bouton « Gravar o que eu toco » @ 462,1117
+bouton ⋯ « Mais » @ 941,1117
+bouton « ? » @ 832,1124
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentários » @ 385,1213

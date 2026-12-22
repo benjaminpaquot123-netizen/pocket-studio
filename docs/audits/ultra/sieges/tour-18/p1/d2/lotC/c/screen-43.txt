@@ -1,0 +1,31 @@
+Écran 43 (1035x1243)
+texte « Trocar o som » @ 127,35
+icône ▶ @ 921,48
+icône ✕ @ 993,48
+texte « Para o pad B7 » @ 88,69
+titre « SONS NOVOS » @ 491,144
+texte « 84 » @ 966,144
+texte « Packs novos: 31 · atualizações: 53 (337,9 MB). » @ 273,189
+bouton « Completar tudo » @ 517,252
+onglet ◎ « Kicks » @ 82,357
+onglet ○ « Caixas » @ 225,357
+onglet (main) « Claps » @ 368,357
+onglet (points en rond) « Hi-hats fechados » @ 566,357
+onglet (points en rond) « Hi-hats abertos » @ 814,357
+onglet (disque) « Percussão » [coupé] @ 978,357
+titre « SONS » @ 94,444
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 517,516
+bouton (cotillons) « Festa 22 sons » › @ 517,613
+bouton ♪ « Outros 10 sons » › @ 517,712
+texte « Toque em ☆ num som para achá-lo em “Favoritos”. » @ 276,781
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad B7. » @ 317,820
+titre « PACKS DE SONS » @ 171,921
+bouton « ? » @ 278,921
+texte « Baixe só se quiser; cada pack pode ser excluído para liberar espaço. » @ 356,968
+bouton (nuage et flèche) «  Baixar tudo (84 packs, 337,9 MB) » @ 517,1030
+texte « 808 modernos » @ 125,1101
+bouton « Baixar » @ 924,1114
+texte « 72 sons · 2 MB » @ 109,1132
+texte « Acid house » @ 106,1185
+bouton « Baixar » @ 924,1198
+texte « 116 sons · 2 MB » @ 112,1216

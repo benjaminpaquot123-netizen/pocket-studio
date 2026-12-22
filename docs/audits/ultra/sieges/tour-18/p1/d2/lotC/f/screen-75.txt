@@ -1,0 +1,11 @@
+Écran 75 (900x1509)
+texte « Ruang-ruang » @ 136,511
+texte « Di bawah layar, atau di kiri saat layar miring: » @ 278,568
+texte « Laguku: bagian-bagian lagu, berurutan; sentuh salah satu untuk membukanya. » @ 450,640
+texte « Ritme: drum, kotak demi kotak. » @ 205,712
+texte « Keyboard: mainkan dan rekam melodimu, selalu di tangga nada. » @ 391,766
+texte « Bagikan: cek lagunya, lalu bagikan sebagai file atau video. » @ 359,820
+texte « ⋮ di atas: proyekmu, Live, Remix, pengaturan, dan bantuan. » @ 360,874
+texte « Lewati » @ 82,982
+texte « Kembali » @ 626,982
+bouton « Berikutnya » @ 778,982

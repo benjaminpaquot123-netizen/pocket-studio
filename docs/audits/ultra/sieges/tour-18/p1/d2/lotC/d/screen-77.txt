@@ -1,0 +1,18 @@
+Écran 77 (588x1278)
+dessin @ 294,36
+champ (loupe) « Buscar un sonido (caja, conga, sirena…) » contenu «  » @ 294,132
+bouton (dossier) « Favoritos 1 sonido » › @ 294,247
+bouton (vagues) « Bajos 16 sonidos » › @ 294,346
+bouton (éclair) « Leads 6 sonidos » › @ 294,445
+bouton (nuage) « Pads 4 sonidos » › @ 294,544
+bouton (points épars) « Pluck 4 sonidos » › @ 294,643
+bouton (touches de piano) « Teclados 2 sonidos » › @ 294,742
+bouton (étincelles) « Efectos 2 sonidos » › @ 294,841
+bouton (dé) « Al azar » @ 156,939
+bouton ★ « Guardar este sonido » @ 432,939
+titre « INSTRUMENTOS REALES » @ 167,1008
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,1072
+bouton (touches de piano) « Piano de cola Un piano de cola real, grabado nota a nota » @ 294,1174
+icône ▶ @ 516,1174
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » [coupé] @ 294,1256
+icône ▶ [coupé] @ 516,1265

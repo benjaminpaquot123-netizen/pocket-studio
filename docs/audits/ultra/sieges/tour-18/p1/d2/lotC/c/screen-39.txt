@@ -1,0 +1,15 @@
+Écran 39 (1035x1243)
+texte « Trocar o som » @ 113,395
+texte « Fechar » @ 945,408
+texte « o pad B7 » @ 77,426
+onglet (éclair) « Stabs e hoovers » [sélectionné] @ 153,483
+onglet ◎ « Kicks » @ 344,483
+onglet ○ « Caixas » @ 487,483
+onglet (main) « Claps » @ 630,483
+onglet (points en rond) « Hi-hats fechados » @ 828,483
+onglet « Hi-hats abertos » (points en rond) [coupé] @ 980,483
+bouton (cotillons) « Festa 22 sons » › @ 517,565
+bouton ♪ « Outros 10 sons » › @ 517,664
+texte « Toque em ☆ num som para achá-lo em “Favoritos”. » @ 270,733
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad B7. » @ 311,772
+bouton « Biblioteca de sons » @ 517,834

@@ -1,0 +1,64 @@
+Écran 109 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône « A birama 1/4 » ▾ @ 245,114
+bouton « ? » @ 855,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Suara » @ 225,186
+bouton + «  Trek » @ 370,186
+icône « Bagian: B » ▾ @ 82,264
+texte « A♯ » [coupé] @ 84,305
+dessin « Grid not: 1 not » [coupé] @ 492,305
+texte « Velocity » @ 84,331
+texte « Sentuh kotak: menambah not. Sentuh not: menghapusnya. Tekan lama: menunya (salin, hapus…). Geser: memindah, ujungnya: memanjangkan. Angka di atas: satu birama penuh. Lajur bawah: geser untuk mengatur velocity. » @ 450,452
+icône − @ 674,592
+icône + @ 822,592
+texte « Oktaf 4 » @ 748,592
+titre « KEYBOARD » @ 122,592
+bouton « C » @ 71,730
+bouton @ 100,695
+bouton @ 129,730
+bouton @ 158,695
+bouton @ 187,730
+bouton @ 245,730
+bouton @ 274,695
+bouton @ 303,730
+bouton @ 333,695
+bouton @ 361,730
+bouton @ 391,695
+bouton @ 419,730
+bouton « C » @ 477,730
+bouton @ 508,695
+bouton @ 535,730
+bouton @ 566,695
+bouton @ 593,730
+bouton @ 651,730
+bouton @ 682,695
+bouton @ 709,730
+bouton @ 741,695
+bouton @ 767,730
+bouton @ 799,695
+bouton @ 825,730
+titre « IMPOR NOT » @ 125,901
+texte « Nyanyikan, siulkan, atau mainkan melodi (atau pilih rekaman, atau file MIDI): notnya menggantikan not di piano roll. Urungkan mengembalikannya. » @ 450,958
+bouton (micro) «   Mikrofon » @ 243,1033
+bouton (feuille et flèche) «   Suara » @ 657,1033
+bouton (feuille et flèche) «   File MIDI (.mid) » @ 450,1117
+bouton (boussole) « Panduan  · Tambah bass 31 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ▶ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

@@ -1,0 +1,23 @@
+Écran 25 (588x1278)
+dessin @ 294,36
+bouton (dé) « Al azar » [coupé] @ 156,83
+bouton ★ « Guardar este sonido » [coupé] @ 432,83
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 294,133
+titre « INSTRUMENTOS REALES » @ 167,187
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,251
+bouton (touches de piano) « Piano de cola Un piano de cola real, grabado nota a nota » [sélectionné] @ 294,353
+icône ▶ @ 516,353
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 294,462
+icône ▶ @ 516,462
+bouton (vagues) « Cuerdas Para descargar: 9 MB » @ 294,570
+icône ▶ @ 516,570
+bouton (vagues) « Cuerdas pizzicato Las cuerdas pulsadas, cortas » @ 294,678
+icône ▶ @ 516,678
+bouton (mégaphone) « Metales Para descargar: 6 MB » @ 294,786
+icône ▶ @ 516,786
+bouton (souffle) « Maderas Para descargar: 7 MB » @ 294,894
+icône ▶ @ 516,894
+bouton ♪ « Arpa Un arpa de concierto » @ 294,1002
+icône ▶ @ 516,1002
+bouton (barres de son) « Bajo 808 Se desliza de una nota a otra, nada que descargar » @ 294,1105
+texte « Grabaciones: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, dominio público), VS Chamber Orchestra (Versilian Studios, CC0). » @ 294,1201

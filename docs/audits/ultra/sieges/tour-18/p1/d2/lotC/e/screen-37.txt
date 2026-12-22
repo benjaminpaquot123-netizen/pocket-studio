@@ -1,0 +1,33 @@
+Écran 37 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 1 (Sifflet) » @ 119,69
+onglet ◎ « Kicks » [sélectionné] @ 82,129
+onglet ○ « Caisses claires » @ 268,129
+onglet (main) « Claps » @ 454,129
+onglet « Charleys fermés » (points en rond) [coupé] @ 549,129
+titre « SONS » @ 94,216
+icône ← @ 78,282
+texte « Ma bibliothèque » @ 330,282
+titre « MON SON » @ 140,372
+champ « Nom » contenu « Entrée en scène » @ 294,451
+icône ✕ @ 486,458
+texte « Famille » @ 103,527
+onglet (tête qui parle) « Voix » [sélectionné] @ 124,581
+onglet (flèches en rond) « Boucles » @ 267,581
+onglet ◎ « Kicks » @ 417,581
+onglet « Caisses claires » ○ [coupé] @ 506,581
+texte « 0,5 s » @ 88,633
+texte « Supprimer » @ 138,695
+texte « Annuler » @ 277,695
+bouton « Enregistrer » @ 429,695
+titre « MA BIBLIOTHÈQUE » @ 154,779
+bouton ◎ « Sifflet À moi · 0,5 s » @ 294,890
+icône (crayon) @ 491,854
+bouton « Poser » @ 490,926
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 1 (Sifflet). » @ 294,1013
+titre « PACKS DE SONS » @ 171,1127
+bouton « ? » @ 278,1127
+texte « À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place. » @ 294,1188
+bouton (nuage et flèche) «  Tout télécharger (84 packs, 337,9 Mo) » [coupé] @ 294,1255

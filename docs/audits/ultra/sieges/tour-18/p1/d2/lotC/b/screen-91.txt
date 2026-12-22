@@ -1,0 +1,65 @@
+Écran 91 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » [coupé] @ 81,186
+onglet « Remix Ayrıştır » @ 214,186
+bouton « Kare lead Otobüs lead » ⋮ @ 386,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+texte « Klavye, akor pad'leri ve MIDI yalnızca gamdaki notaları çalar: yanlış nota yok. » [coupé] @ 269,292
+bouton [coupé] @ 535,280
+texte « Gamı değiştirmek önceden konmuş notaları kaydırmaz. » @ 293,339
+bouton « i–v–VI–iv » [sélectionné] @ 269,401
+bouton « VI–iv–i–v » @ 419,401
+bouton « iv–v–i–i » [coupé] @ 536,401
+texte « Progresyon » @ 94,401
+bouton « ? » @ 168,401
+texte « Akorlar » @ 224,485
+texte « Bas çizgisi » @ 363,485
+texte « Arpej » @ 493,485
+texte « Oluştur » @ 75,485
+texte « Seçili kanalın notalarını değiştirir (Geri al onları geri getirir). Rol başına bir kanal: bas, akorlar, arpej. » @ 308,560
+texte « Akor çalımı » @ 99,623
+texte « Akorlara etki eder (aynı anda birkaç nota). » @ 233,663
+bouton « Hayır » [sélectionné] @ 220,725
+bouton « ↑ » [désactivé] @ 317,725
+bouton « ↓ » [désactivé] @ 398,725
+bouton « ↑↓ » [désactivé] @ 487,725
+bouton « Rastgele » [désactivé, coupé] @ 557,725
+texte « Arpej » @ 67,725
+bouton « ? » @ 113,725
+bouton « Hayır » [sélectionné] @ 220,809
+bouton « Hafif » [désactivé] @ 331,809
+bouton « Orta » [désactivé] @ 436,809
+bouton « Yavaş » [désactivé, coupé] @ 533,809
+texte « Strum » @ 69,809
+texte « Bu notalarda akor yok: burada değiştirilecek bir şey yok. Ses ise tüm kanal için aynı ve aşağıda ayarlanır. » @ 308,884
+texte « Kanalın sesini ayarla » @ 167,959
+texte « Kanalın sesi (tüm notaları için aynı) » @ 184,1053
+titre « ENSTRÜMAN » [coupé] @ 153,1112
+bouton « ? » [coupé] @ 243,1112
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 132,1155
+icône ↷ « Yinele » @ 205,1155
+bouton ▶ « şarkı » @ 284,1155
+texte « 120 Tempo » @ 374,1155
+icône (trois points reliés) « Paylaş » @ 458,1155
+icône (boussole) « Rehber 30 % » [état « daraltıldı »] @ 552,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « Ses favorilerine eklendi: “Otobüs lead”. » @ 234,1014
+texte « Anladım » @ 525,1065
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

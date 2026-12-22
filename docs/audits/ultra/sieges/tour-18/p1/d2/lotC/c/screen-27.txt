@@ -1,0 +1,8 @@
+Écran 27 (1035x1243)
+dessin @ 517,621
+dessin @ 518,817
+texte « Sua gravação: 8 compassos » @ 284,874
+texte « Onde colocar? Ela toca em loop no tempo da música. » @ 327,928
+bouton « No pad vazio B1 » @ 518,997
+bouton « Num bloco do Live » @ 518,1087
+texte « Descartar o take » @ 518,1177

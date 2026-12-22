@@ -1,0 +1,53 @@
+Écran 43 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 252,108
+texte « Cerrar » @ 513,108
+bouton « 3. Chorus » [coupé] @ 150,156
+icône ⏻ [coupé] @ 312,159
+icône ⌃ [coupé] @ 384,159
+icône ⌄ [coupé] @ 456,159
+icône ✕ [coupé] @ 528,159
+bouton « Todo » [sélectionné] @ 174,213
+bouton « A · Intro » @ 298,213
+bouton « B · Estrofa » @ 449,213
+bouton « C · Estribillo » [coupé] @ 549,213
+texte « Suena en: » @ 69,213
+bouton « 4. Eco ping-pong » @ 294,291
+icône ⏻ @ 312,363
+icône ⌃ @ 384,363
+icône ⌄ @ 456,363
+icône ✕ @ 528,363
+texte « Suena en: » @ 69,441
+bouton « Todo » [sélectionné] @ 174,441
+bouton « A · Intro » @ 298,441
+bouton « B · Estrofa » @ 449,441
+bouton « C · Estribillo » [coupé] @ 549,441
+bouton « 5. EQ paramétrico » @ 294,519
+icône ⏻ @ 312,591
+icône ⌃ @ 384,591
+icône ⌄ @ 456,591
+icône ✕ @ 528,591
+bouton « Todo » [sélectionné] @ 174,669
+bouton « A · Intro » @ 298,669
+bouton « B · Estrofa » @ 449,669
+bouton « C · Estribillo » [coupé] @ 549,669
+texte « Suena en: » @ 69,669
+bouton « 6. Ensanchador » @ 294,747
+icône ⏻ @ 312,819
+icône ⌃ @ 384,819
+icône ⌄ [désactivé] @ 456,819
+icône ✕ @ 528,819
+bouton « Todo » [sélectionné] @ 174,897
+bouton « A · Intro » @ 298,897
+bouton « B · Estrofa » @ 449,897
+bouton « C · Estribillo » [coupé] @ 549,897
+texte « Suena en: » @ 69,897
+texte « Un efecto puede sonar solo en algunas partes: toca sus letras. » @ 294,966
+bouton + «   Añadir un efecto » @ 294,1035
+texte « Ajustado también en este sonido: » @ 196,1101
+texte « Reverb compartida » @ 266,1134
+texte « 30 % » @ 536,1134
+curseur [état « 30 % », à 30 %, poignée @ 188,1188] @ 294,1188
+texte « Eco compartido » @ 266,1242
+texte « 15 % » @ 536,1242
+curseur [coupé, état « 15 % », à 15 %, poignée @ 109,1276] @ 294,1276

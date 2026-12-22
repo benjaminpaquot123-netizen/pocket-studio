@@ -1,0 +1,48 @@
+Écran 108 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône « A birama 1/4 » ▾ @ 245,114
+bouton « ? » @ 855,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Suara » @ 225,186
+bouton + «  Trek » @ 370,186
+icône « Bagian: B » ▾ @ 82,264
+texte « E » @ 84,330
+texte « D♯ » @ 84,372
+texte « D » @ 84,414
+texte « C♯ » @ 84,456
+texte « C5 » @ 84,498
+texte « B » @ 84,540
+texte « A♯ » @ 84,582
+texte « A » @ 84,624
+texte « G♯ » @ 84,666
+texte « G » @ 84,708
+texte « F♯ » @ 84,750
+texte « F » @ 84,792
+texte « E » @ 84,834
+texte « D♯ » @ 84,876
+texte « D » @ 84,918
+texte « C♯ » @ 84,960
+texte « C4 » @ 84,1002
+texte « B » @ 84,1044
+texte « A♯ » [coupé] @ 84,1081
+dessin « Grid not: 1 not » [coupé] @ 492,703
+texte « Velocity » @ 84,1119
+bouton (boussole) « Panduan  · Tambah bass 31 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ▶ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

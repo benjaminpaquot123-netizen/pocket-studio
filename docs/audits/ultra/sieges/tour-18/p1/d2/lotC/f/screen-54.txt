@@ -1,0 +1,114 @@
+Écran 54 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A loop birama 1/2 » [désactivé] @ 256,114
+bouton « ? » @ 855,114
+icône « Bagian: A » ▾ @ 83,180
+texte « Simbal » [coupé] @ 96,226
+bouton [coupé, état « kosong »] @ 174,228
+bouton [coupé, état « kosong »] @ 219,228
+bouton [coupé, état « kosong »] @ 264,228
+bouton [coupé, état « kosong »] @ 309,228
+bouton [coupé, état « kosong »] @ 353,228
+bouton [coupé, état « kosong »] @ 397,228
+bouton [coupé, état « kosong »] @ 441,228
+bouton [coupé, état « kosong »] @ 485,228
+bouton [coupé, état « kosong »] @ 529,228
+bouton [coupé, état « kosong »] @ 573,228
+bouton [coupé, état « kosong »] @ 617,228
+bouton [coupé, état « kosong »] @ 661,228
+bouton [coupé, état « kosong »] @ 705,228
+bouton [coupé, état « kosong »] @ 749,228
+bouton [coupé, état « kosong »] @ 793,228
+bouton [coupé, état « kosong »] @ 837,228
+texte « Shaker » @ 96,261
+bouton [état « kosong »] @ 174,260
+bouton [état « kosong »] @ 219,260
+bouton [état « kosong »] @ 264,260
+bouton [état « kosong »] @ 309,260
+bouton [état « kosong »] @ 353,260
+bouton [état « kosong »] @ 397,260
+bouton [état « kosong »] @ 441,260
+bouton [état « kosong »] @ 485,260
+bouton [état « kosong »] @ 529,260
+bouton [état « kosong »] @ 573,260
+bouton [état « kosong »] @ 617,260
+bouton [état « kosong »] @ 661,260
+bouton [état « kosong »] @ 705,260
+bouton [état « kosong »] @ 749,260
+bouton [état « kosong »] @ 793,260
+bouton [état « kosong »] @ 837,260
+texte « Conga » @ 96,297
+bouton [état « kosong »] @ 174,296
+bouton [état « kosong »] @ 219,296
+bouton [état « kosong »] @ 264,296
+bouton [état « kosong »] @ 309,296
+bouton [état « kosong »] @ 353,296
+bouton [état « kosong »] @ 397,296
+bouton [état « kosong »] @ 441,296
+bouton [état « kosong »] @ 485,296
+bouton [état « kosong »] @ 529,296
+bouton [état « kosong »] @ 573,296
+bouton [état « kosong »] @ 617,296
+bouton [état « kosong »] @ 661,296
+bouton [état « kosong »] @ 705,296
+bouton [état « kosong »] @ 749,296
+bouton [état « kosong »] @ 793,296
+bouton [état « kosong »] @ 837,296
+texte « Zap » @ 96,333
+bouton [état « kosong »] @ 174,332
+bouton [état « kosong »] @ 219,332
+bouton [état « kosong »] @ 264,332
+bouton [état « kosong »] @ 309,332
+bouton [état « kosong »] @ 353,332
+bouton [état « kosong »] @ 397,332
+bouton [état « kosong »] @ 441,332
+bouton [état « kosong »] @ 485,332
+bouton [état « kosong »] @ 529,332
+bouton [état « kosong »] @ 573,332
+bouton [état « kosong »] @ 617,332
+bouton [état « kosong »] @ 661,332
+bouton [état « kosong »] @ 705,332
+bouton [état « kosong »] @ 749,332
+bouton [état « kosong »] @ 793,332
+bouton [état « kosong »] @ 837,332
+bouton « 1 birama » @ 197,397
+bouton « 2 » [sélectionné] @ 309,397
+bouton « 3 » @ 390,397
+bouton « 4 » @ 471,397
+texte « Panjang » @ 81,397
+titre « SUARA PAD » @ 146,514
+bouton « ? » @ 229,514
+texte « Clap (disintesis) » @ 450,563
+bouton (notes sur une pile) «  Ganti suara » @ 450,626
+bouton (curseurs) «  Pengaturan pad » @ 450,710
+texte « Volume pad » @ 425,773
+texte « 80% » @ 833,773
+curseur [état « 80% », à 80 %, poignée @ 691,836] @ 450,836
+bouton « Metronom » @ 119,968
+bouton « Hitungan » @ 280,968
+bouton « ? » @ 385,968
+texte « Swing » @ 77,1038
+bouton « ? » @ 133,1037
+texte « 0% » @ 840,1037
+texte « − » [désactivé] @ 85,1107
+texte « + » @ 814,1107
+curseur [état « 0% », à 0 %, poignée @ 135,1107] @ 450,1107
+bouton (boussole) « Panduan  · Tambah bass 20 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ■ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

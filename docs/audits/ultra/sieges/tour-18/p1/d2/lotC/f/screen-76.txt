@@ -1,0 +1,8 @@
+Écran 76 (900x1509)
+texte « Tiga gerakan yang perlu kamu tahu » @ 311,610
+texte « Tekan lama step atau not: lebih keras atau lebih pelan. » @ 337,667
+texte « Di knob: geser ke atas atau bawah; ketuk dua kali untuk reset. » @ 380,721
+texte « Salah? ↶ memperbaiki semuanya, sebanyak yang kamu mau. » @ 377,775
+texte « Lewati » @ 82,883
+texte « Kembali » @ 626,883
+bouton « Berikutnya » @ 778,883

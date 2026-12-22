@@ -1,0 +1,6 @@
+Écran 73 (900x1509)
+texte « Selamat datang di BenStudio » @ 260,619
+texte « Bikin musik dengan perangkatmu: beat, Acid 303, synth, bahkan remix lagu favoritmu. » @ 450,694
+texte « Semuanya tersimpan otomatis, di setiap gerakan. » @ 308,766
+texte « Lewati » @ 82,874
+bouton « Berikutnya » @ 778,874

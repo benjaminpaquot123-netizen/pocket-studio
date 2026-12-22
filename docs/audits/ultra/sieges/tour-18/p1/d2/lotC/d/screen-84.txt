@@ -1,0 +1,45 @@
+Écran 84 (588x1278)
+icône (dossier ouvert) ✓ « Trap Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Estribillo en bucle 1/8 » ▾ @ 232,114
+bouton (flèches en boucle) « Bucle » [allumé, état « activado »] @ 436,114
+bouton « ? » @ 543,114
+bouton ← « Más  · Ajustes » @ 294,180
+bouton « Colores para daltónicos » @ 188,273
+texte « Tamaño de la interfaz » @ 150,336
+bouton « 85 % » @ 93,399
+bouton « 100 % » [sélectionné] @ 209,399
+bouton « 115 % » @ 328,399
+bouton « 130 % » @ 447,399
+texte « Nombres de las notas » @ 150,462
+bouton « Do Re Mi » [sélectionné] @ 111,525
+bouton « C D E » @ 241,525
+titre « TOCAR » @ 101,645
+texte « Vibraciones » @ 109,693
+bouton [allumé] @ 507,720
+texte « Una pequeña vibración en los pads y al mantener pulsado. » @ 255,738
+texte « Marcar el pulso en Live » @ 174,795
+bouton @ 507,822
+texte « Una pequeña vibración en cada tiempo mientras suena la página Live. » @ 255,840
+texte « Pantalla siempre encendida al reproducir » @ 255,915
+bouton [coupé, allumé] @ 507,936
+texte « La pantalla no se apaga mientras suena la música. » [coupé] @ 255,952
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 32 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 140 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

@@ -1,0 +1,18 @@
+Écran 2 (588x1278)
+icône ← @ 54,48
+texte « Nueva canción » @ 330,48
+texte « Un estilo en un toque » @ 309,141
+image ♪ @ 81,171
+texte « Toca un estilo: una canción completa, lista para escuchar. » @ 343,192
+bouton « Techno » @ 104,276
+bouton « House » @ 236,276
+bouton « Trap » @ 353,276
+bouton « Pop » @ 457,276
+bouton « Lo-fi hip-hop » @ 134,360
+bouton « Dubstep » @ 305,360
+bouton (éclair) « Hazme un tema Elige un estilo: la app hace el tema, la Guía te ayuda a terminarlo. » → @ 294,510
+texte « Nombre de la canción: Mi proyecto 1  ✎ » @ 294,636
+bouton (chapeau de diplômé) « Aprender Haces todo el tema tú mismo, paso a paso: yo te explico y lo compruebo. » → @ 294,777
+bouton (crayon) « Empiezo de cero Aún sin notas: una batería y un sintetizador esperan las tuyas. » → @ 294,957
+texte « Estilo del tema vacío: Sin estilo ▾ » @ 213,1083
+bouton « Otras formas de empezar Todos los estilos · Ritmo inicial · Demos · Remix · Importar una canción » ⌄ @ 294,1185

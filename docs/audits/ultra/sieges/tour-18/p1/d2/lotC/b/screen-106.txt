@@ -1,0 +1,69 @@
+Écran 106 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » [coupé] @ 81,186
+onglet « Remix Ayrıştır » @ 214,186
+bouton « Kare lead Otobüs lead » ⋮ @ 386,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+bouton « Klavye » @ 77,324
+bouton « Notalar » [sélectionné] @ 208,324
+icône (poubelle et traits) «  Temizle » @ 523,324
+texte « Kanalın sesini ayarla ↓ » @ 155,411
+bouton ● «  Melodimi kaydet » @ 189,504
+icône (chronomètre) «  1 » @ 415,504
+bouton « ? » @ 576,504
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » @ 308,600
+bouton « ✏ Çiz » [sélectionné] @ 97,717
+bouton « ⬚ Seç » @ 215,717
+bouton « Tümünü gör » @ 366,717
+texte « − » [coupé] @ 571,717
+texte «   Yakınlaştır » @ 515,717
+texte « − » @ 155,798
+texte « + » @ 307,798
+texte « Döngü » @ 72,798
+texte « 4 ölçü » @ 231,798
+texte «   Nota » @ 387,798
+bouton « 1/16 » @ 467,798
+bouton « 1/8 » [coupé, sélectionné] @ 547,798
+texte « Tümü » @ 151,879
+texte « Hiçbiri » @ 255,879
+texte « ▲ ½ ton » @ 371,879
+texte « ▼ ½ ton » @ 495,879
+texte « ▲ oktav » [coupé] @ 566,879
+texte « 2 nota » @ 71,879
+texte « Çoğalt » @ 94,954
+texte « Kopyala » @ 210,954
+texte « 4. ölçüye yapıştır » @ 380,954
+texte « Ritme oturt » [coupé] @ 532,954
+texte « ölçü » @ 69,1011
+bouton « 1 » @ 156,1023
+bouton « 2 » @ 276,1023
+bouton « 3 » @ 396,1023
+bouton « 4 » @ 516,1023
+dessin « Mi4 » @ 69,1082
+dessin « Mi♭4 » [coupé] @ 69,1113
+dessin « Nota ızgarası: 12 nota » [coupé] @ 335,1087
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 132,1155
+icône ↷ « Yinele » [désactivé] @ 205,1155
+bouton ▶ « şarkı » @ 284,1155
+texte « 120 Tempo » @ 374,1155
+icône (trois points reliés) « Paylaş » @ 458,1155
+icône (boussole) « Rehber 30 % » [état « daraltıldı »] @ 552,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

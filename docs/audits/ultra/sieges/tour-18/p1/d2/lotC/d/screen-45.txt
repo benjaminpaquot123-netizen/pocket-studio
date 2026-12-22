@@ -1,0 +1,48 @@
+Écran 45 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 252,108
+texte « Cerrar » @ 513,108
+icône ⏻ [coupé] @ 312,173
+icône ⌃ [coupé] @ 384,173
+icône ⌄ [coupé] @ 456,173
+icône ✕ [coupé] @ 528,173
+texte « Suena en: » @ 69,241
+bouton « Todo » [sélectionné] @ 174,241
+bouton « A · Intro » @ 298,241
+bouton « B · Estrofa » @ 449,241
+bouton « C · Estribillo » [coupé] @ 549,241
+bouton « 5. EQ paramétrico » @ 294,319
+icône ⏻ @ 312,391
+icône ⌃ @ 384,391
+icône ⌄ @ 456,391
+icône ✕ @ 528,391
+bouton « Todo » [sélectionné] @ 174,469
+bouton « A · Intro » @ 298,469
+bouton « B · Estrofa » @ 449,469
+bouton « C · Estribillo » [coupé] @ 549,469
+texte « Suena en: » @ 69,469
+bouton « 6. Ensanchador » @ 294,547
+icône ⏻ @ 312,619
+icône ⌃ @ 384,619
+icône ⌄ [désactivé] @ 456,619
+icône ✕ @ 528,619
+bouton « Todo » [sélectionné] @ 174,697
+bouton « A · Intro » @ 298,697
+bouton « B · Estrofa » @ 449,697
+bouton « C · Estribillo » [coupé] @ 549,697
+texte « Suena en: » @ 69,697
+texte « Un efecto puede sonar solo en algunas partes: toca sus letras. » @ 294,766
+bouton + «   Añadir un efecto » @ 294,835
+texte « Ajustado también en este sonido: » @ 196,901
+texte « Reverb compartida » @ 266,934
+texte « 30 % » @ 536,934
+curseur [état « 30 % », à 30 %, poignée @ 188,988] @ 294,988
+texte « Eco compartido » @ 266,1042
+texte « 15 % » @ 536,1042
+curseur [état « 15 % », à 15 %, poignée @ 109,1096] @ 294,1096
+bouton « ? » @ 248,1168
+texte « Ambientes ya listos » @ 125,1169
+bouton « Para: Lead » [sélectionné] @ 103,1238
+bouton ★ « Favoritos » @ 275,1238
+bouton « Ambiente » @ 441,1238
+bouton « Color » [coupé] @ 544,1238

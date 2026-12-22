@@ -1,0 +1,10 @@
+Écran 90 (588x1278)
+texte « Ficha de la pista (capas, historial) » @ 214,267
+texte « Cambiar el sonido » @ 214,339
+texte « Ajustar el sonido (filtro, envolvente…) » @ 214,411
+texte « Renombrar » @ 214,483
+texte « Color » @ 214,555
+texte « Duplicar » @ 214,627
+texte « Vaciar en la parte C · Estribillo » [désactivé] @ 214,699
+texte « Congelar la pista (render de audio, menos cálculo) » @ 214,771
+texte « Eliminar (se puede deshacer) » @ 214,843

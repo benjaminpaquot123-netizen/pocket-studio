@@ -1,0 +1,77 @@
+Écran 8 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » @ 90,186
+onglet « Remix Ayrıştır » @ 232,186
+bouton « Kare lead » ⋮ @ 395,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+bouton « Klavye » [sélectionné] @ 77,324
+bouton « Notalar » @ 208,324
+icône (poubelle et traits) «  Temizle » [désactivé] @ 523,324
+bouton ● «  Melodimi kaydet » @ 189,417
+icône (chronomètre) «  1 » @ 415,417
+icône (horloge et flèche) [désactivé] @ 507,417
+bouton « ? » @ 576,417
+icône − @ 387,534
+icône + @ 538,534
+texte « Oktav 3 » @ 462,534
+titre « KLAVYE » @ 127,534
+bouton « ? » @ 191,534
+bouton « Akorlar » @ 104,618
+bouton « Akor pad'leri » @ 265,618
+bouton « 2 oktav » [sélectionné] @ 104,702
+bouton « 1 oktav » @ 235,702
+bouton « Gam » @ 352,702
+bouton « Do » @ 61,862
+bouton @ 80,818
+bouton @ 99,862
+bouton @ 118,818
+bouton @ 137,862
+bouton @ 175,862
+bouton @ 194,818
+bouton @ 213,862
+bouton @ 232,818
+bouton @ 251,862
+bouton @ 270,818
+bouton @ 289,862
+bouton « Do » @ 327,862
+bouton @ 346,818
+bouton @ 365,862
+bouton @ 384,818
+bouton @ 403,862
+bouton @ 441,862
+bouton @ 460,818
+bouton @ 479,862
+bouton @ 498,818
+bouton @ 517,862
+bouton @ 536,818
+bouton @ 555,862
+curseur [état « 0,0 yarım ton », à 50 %, poignée @ 351,1023] @ 351,1023
+texte « Bend » @ 81,1023
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 308,1083
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 152,1155
+icône ↷ « Yinele » [désactivé] @ 249,1155
+bouton ▶ « şarkı » @ 347,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Paylaş » @ 554,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+bouton ✓ @ 308,42
+texte « İptal » @ 548,42
+texte « Yeni ses: Kare lead » @ 287,42
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

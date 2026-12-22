@@ -1,0 +1,52 @@
+Écran 4 (588x1278)
+icône (dossier ouvert) « Trap » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  BPM » @ 73,114
+icône « Intro comp. 1/104 » ▾ @ 235,114
+bouton (flèches en boucle) [état « desactivado »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Línea de tiempo » [sélectionné] @ 108,183
+onglet « Partes » @ 251,183
+bouton » [sélectionné] @ 343,183
+bouton (flèches en boucle) @ 415,183
+icône (courbe) [sélectionné] @ 488,183
+icône (quatre coins) @ 552,183
+texte « Partes » @ 50,245
+texte « Compases » @ 69,285
+dessin @ 381,262
+texte « Batería » @ 62,327
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,370
+bouton (casque) [état « desactivado »] @ 125,370
+texte « Pad » @ 46,411
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,454
+bouton (casque) [état « desactivado »] @ 125,454
+bouton (courbe) « Filtro Corte » @ 87,516
+bouton (courbe) « Corte » @ 87,606
+texte « Lead » @ 51,675
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 56,718
+bouton (casque) [état « desactivado »] @ 125,718
+bouton (courbe) « Envío reverb » @ 87,778
+dessin « Línea de tiempo: 26 pasajes · 9 partes distintas, 5 pistas » [coupé] @ 381,562
+icône (loupe +) @ 534,621
+icône (loupe −) @ 534,693
+icône (flèches vers les coins) @ 534,765
+bouton (boussole) « Guía » ⌄ [état « abierto »] @ 294,858
+texte « La Guía está leyendo tu canción… » @ 209,918
+texte « ↓ Más abajo » @ 294,996
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » [désactivé] @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ■ « la canción » @ 334,1062
+texte « 140 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

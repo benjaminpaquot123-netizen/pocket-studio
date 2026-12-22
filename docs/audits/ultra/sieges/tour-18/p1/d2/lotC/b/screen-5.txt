@@ -1,0 +1,18 @@
+Écran 5 (616x1371)
+dessin @ 308,36
+texte « Sesi: Synth » @ 115,108
+texte « Kapat » @ 543,108
+texte « Bir sese dokun: tüm şarkıda bu kanalın sesinin yerini alır. » @ 280,172
+icône ← @ 60,237
+texte « Baslar » @ 344,237
+bouton (vagues) (dents de scie) « Yuvarlak bas Testere · uzun » @ 308,328
+bouton (vagues) (zigzag) « Sub bas Üçgen · uzun » @ 308,427
+bouton (vagues) (dents de scie) « Reese bas Testere · uzun » @ 308,526
+bouton (vagues) (dents de scie) « Modern reese Testere · 5 ses · uzun » @ 308,625
+bouton (vagues) (dents de scie) « Wobble bas Testere · uzun » @ 308,724
+bouton (vagues) (dents de scie) « Konuşan bas Testere · uzun » @ 308,823
+bouton (vagues) (dents de scie) « Growl bas Testere · 3 ses · uzun » @ 308,922
+bouton (vagues) (dents de scie) « DnB reese Testere · 3 ses · uzun » @ 308,1021
+bouton (vagues) (créneaux) « Riddim bas Kare · uzun » @ 308,1120
+bouton (vagues) (dents de scie) « Neuro bas Testere · 3 ses · uzun » @ 308,1219
+bouton (vagues) (zigzag) « Saf sub Üçgen · uzun » @ 308,1318

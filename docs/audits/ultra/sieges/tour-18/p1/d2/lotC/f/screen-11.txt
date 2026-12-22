@@ -1,0 +1,4 @@
+Écran 11 (900x1509)
+texte « Step » @ 106,643
+texte « Satu kotak di grid: seperenambelas birama. Sentuh kotak untuk menaruh pukulan, sentuh lagi untuk menghapusnya; geser jari untuk menaruh beberapa. Tekan lama sebuah pukulan: kekuatan dan roll-nya. » @ 450,736
+texte « Oke, paham » @ 754,853

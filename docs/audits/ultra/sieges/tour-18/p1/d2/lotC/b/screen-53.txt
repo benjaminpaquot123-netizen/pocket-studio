@@ -1,0 +1,4 @@
+Écran 53 (616x1371)
+texte « Notayı kopyala » @ 424,883
+texte « Çoğalt » @ 424,955
+texte « Notayı sil » @ 424,1027

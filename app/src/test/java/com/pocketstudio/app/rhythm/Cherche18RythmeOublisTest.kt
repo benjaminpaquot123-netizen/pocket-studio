@@ -97,7 +97,7 @@ class Cherche18RythmeOublisTest {
     }
 
     @Test
-    fun followIsBackAfterTheStructurePageStop() {
+    fun followIsBackAfterTheTimelineStop() {
         val vm = newPartWhilePlaying()
         vm.toggleSong()
         assertFalse(vm.transport.value.playing)

@@ -139,6 +139,19 @@ class Cherche18RythmeDeuxTravauxTest {
     }
 
     @Test
+    fun theFailureOfAPackIsStillSaidAfterALaterFreeze() {
+        val vm = open(Project(synthNotes = NoteClip(notes = listOf(Note(0, 96, 60))), song = listOf(SongPart(0))))
+        val zip = File(app.cacheDir, "c18-broken.zip").apply { writeBytes(ByteArray(64) { 7 }) }
+        vm.importZip(android.net.Uri.fromFile(zip))
+        waitUntil("the import never failed: ${vm.sampleTask.value}") { vm.sampleTask.value is SampleTask.Failed }
+        vm.freezeTrack(0)
+        waitUntil("never frozen") { vm.freezing.value == null && Freeze.isFrozen(vm.project.value, 0) }
+        idle(500)
+        val said = ((vm.sampleTask.value as? SampleTask.Failed)?.message ?: vm.notice.value).orEmpty()
+        assertTrue("nothing says the pack failed: « $said »", said.contains("zip"))
+    }
+
+    @Test
     fun control_theFailureOfAPackIsSaid() {
         val said = afterABrokenPack(freezing = false)
         assertTrue("« $said »", said.contains("zip"))

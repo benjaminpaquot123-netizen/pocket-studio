@@ -2421,35 +2421,35 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Quand la chanson est enlevée pendant son chargement, « Chargement des pistes… » disparaît ; le ▶ en attente part sans elle ou s’éteint, jamais bloqué.
 - Test rouge : `Cherche18RythmeEchecTest#aWaitingPlayStartsWhenTheSongIsTakenAwayDuringItsLoad` ; témoin vert `#control_theSongChosenWhileAnotherLoadsIsLoadedAndPlays`
 
-### C18-rythme-309 (gêne) un gros instrument choisi pendant que le précédent de la même piste se lit est refusé, et ne vient jamais
+### C18-rythme-309 (détail) un gros instrument choisi pendant que le précédent de la même piste se lit est refusé, et reste au synthé jusqu’au ■ suivant
 - Écran : Clavier, Instruments réels
-- Gestes : D’autres pistes jouent déjà de gros instruments. Toucher un instrument réel, changer d’avis pendant « Préparation… » et en toucher un autre, aussi gros.
-- Vu : « Trop d’instruments à la fois : « B » joue son son de synthé. Retire un instrument d’une autre piste. » alors que le premier n’est plus dans le morceau et que B tient. B reste au synthé jusqu’à ce qu’on le choisisse de nouveau.
-- Cause : `rhythm/RhythmViewModel.kt:3297-3361` (`loadMultiBanks`) : l’instrument abandonné compte encore dans `reservedMulti`, et la sortie qui le jette (« Not needed any more ») ne redemande pas celui qui a été refusé. Même message que 104, autre chemin.
+- Gestes : D’autres pistes jouent déjà de gros instruments (rare : quatre ou cinq). Toucher un instrument réel, changer d’avis pendant « Préparation… » et en toucher un autre, aussi gros.
+- Vu : « Trop d’instruments à la fois : « B » joue son son de synthé. Retire un instrument d’une autre piste. » alors que le premier n’est plus dans le morceau et que B tient. B reste au synthé jusqu’au prochain renvoi au moteur (■, ▶ du morceau, changement de partie, Annuler) ou jusqu’à ce qu’on le choisisse de nouveau.
+- Cause : `rhythm/RhythmViewModel.kt:3297-3350` (`loadMultiBanks`) : l’instrument abandonné compte encore dans `reservedMulti`, et la sortie qui le jette (« Not needed any more ») ne redemande pas celui qui a été refusé. Même message que 104, autre chemin.
 - Acceptation : Quand je change d’avis pendant « Préparation… », c’est le dernier instrument choisi qui joue, dès que le premier est lâché.
 - Test rouge : `Cherche18RythmeDeuxTravauxTest#theInstrumentChosenWhileAnotherIsReadPlays` ; témoin vert `#control_theInstrumentChosenOnceTheOtherIsReadyPlays`
 
 ### C18-rythme-310 (gêne) l’échec d’un pack est effacé par la fin de « Geler la piste »
-- Écran : Batterie (import d’un pack), Clavier (« Geler la piste »)
-- Gestes : Importer un pack abîmé, passer au Clavier et geler une piste pendant ce temps, revenir à la Batterie.
+- Écran : Batterie en Mode Pro (import d’un pack), Clavier (« Geler la piste »)
+- Gestes : Projet avec un morceau. Importer un pack abîmé, passer au Clavier, geler une piste (pendant l’import, ou après son échec sans l’avoir lu), revenir à la Batterie une fois le gel fini.
 - Vu : Rien : le message qui disait que le pack n’a pas pu être lu a disparu, aucun son n’est venu et rien n’explique pourquoi.
-- Cause : `rhythm/RhythmViewModel.kt:2470-2486` (`audioJob`) : avec `always = true` (gel, `:11706`), il écrit son état dans `_sampleTask` déjà pris par l’import, puis le remet à `Idle` à la fin, sans regarder qui l’a écrit en dernier ; l’échec de l’import (`:8567-8574`) est perdu.
-- Acceptation : Un pack qui n’a pas pu être lu le dit, même si une piste se gèle en même temps.
-- Test rouge : `Cherche18RythmeDeuxTravauxTest#theFailureOfAPackIsStillSaidAfterAFreezeEnds` ; témoin vert `#control_theFailureOfAPackIsSaid`
+- Cause : `rhythm/RhythmViewModel.kt:2470-2487` (`audioJob`) : avec `always = true` (gel, `:11706`), il écrit son état dans `_sampleTask` déjà pris par l’import, puis le remet à `Idle` à la fin, sans regarder qui l’a écrit en dernier ; l’échec de l’import (`:8567-8574`) est perdu. Même écriture par les deux autres appels `always = true` : une prise (`:2746`) et les pads du Live (`:6016`).
+- Acceptation : Un pack qui n’a pas pu être lu le dit, même si une piste se gèle pendant ou après l’import, jusqu’à ce qu’on l’ait lu ou relancé.
+- Test rouge : `Cherche18RythmeDeuxTravauxTest#theFailureOfAPackIsStillSaidAfterAFreezeEnds`, `#theFailureOfAPackIsStillSaidAfterALaterFreeze` ; témoin vert `#control_theFailureOfAPackIsSaid`
 
 ### C18-rythme-311 (gêne) après une nouvelle partie vide, l’écran ne suit plus le morceau si la lecture s’arrête autrement que par le ■ général
-- Écran : Structure, puis tous les écrans
-- Gestes : Le morceau joue ; ajouter une nouvelle partie vide ; laisser finir le morceau, ou l’arrêter par le ■ de la page Structure ; ▶.
-- Vu : L’écran reste sur la partie montrée et ne suit plus celle qui joue. Le Mode simple n’a pas de bouton pour rallumer « Suivre » ; il ne revient qu’après un ■ général.
-- Cause : `rhythm/RhythmViewModel.kt:3916-3920` (`newSongPart`) éteint « Suivre » et lève `followOffForNewPart` ; seul `togglePlay` (`:10469`) le rallume. `songEnded` (`:4520`) et `toggleSong` (`:4215`) appellent `toggleTransport` sans le faire, malgré le commentaire de `:3632` (« on again when ▶ stops »).
+- Écran : Structure (« + Nouvelle partie vide »), Ligne du temps, puis tous les écrans
+- Gestes : Le morceau joue ; ajouter une nouvelle partie vide ; laisser finir le morceau (Simple et Pro), ou l’arrêter par le ■ de la Ligne du temps en plein écran (Pro) ; ▶.
+- Vu : L’écran reste sur la partie montrée et ne suit plus celle qui joue. En Mode simple, rien ne le rallume qu’un ■ général ; en Pro, aussi « Réglages du morceau », « suivre le morceau ».
+- Cause : `rhythm/RhythmViewModel.kt:3916-3920` (`newSongPart`) éteint « Suivre » et lève `followOffForNewPart` ; seul `togglePlay` (`:10469`) le rallume. `songEnded` (`:4520`), `toggleSong` (`:4215`), `listenFromDrop` (`:4235`) et `listenFromStart` (`:4243`) arrêtent par `toggleTransport` sans le faire, malgré le commentaire de `:3631` (« on again when ▶ stops »).
 - Acceptation : Après une nouvelle partie vide, dès que la lecture s’arrête, quelle que soit la façon, l’écran suit de nouveau le morceau au ▶ suivant.
-- Tests rouges : `Cherche18RythmeOublisTest#followIsBackOnceTheSongHasEnded`, `#followIsBackAfterTheStructurePageStop` ; témoin vert `#control_followIsBackAfterTheGeneralStop`
+- Tests rouges : `Cherche18RythmeOublisTest#followIsBackOnceTheSongHasEnded`, `#followIsBackAfterTheTimelineStop` ; témoin vert `#control_followIsBackAfterTheGeneralStop`
 
 ### C18-rythme-312 (gêne) « Remplacer » un son gardé par un nouveau : pas d’« Annuler », l’ancien son est perdu
 - Écran : Clavier, garder un son
 - Gestes : Garder un son sous un nom ; tourner un bouton ; garder de nouveau sous le même nom ; « Remplacer ».
 - Vu : Le message « gardé » s’affiche sans « Annuler » : le premier son est perdu. Le même remplacement fait par « Renommer » offre bien « Annuler ».
-- Cause : `rhythm/RhythmViewModel.kt:1666-1681` (`resolveKeptNameClash`, sortie « Remplacer ») ne pose pas `favoritesDelete`, que la sortie du renommage pose (`:1656-1661`).
+- Cause : `rhythm/RhythmViewModel.kt:1666-1681` (`resolveKeptNameClash`, sortie « Remplacer ») ne pose pas `favoritesDelete`, que la sortie du renommage pose (`:1656-1661`). Vaut pour le synthé, Plaits et l’Acid.
 - Acceptation : Quand un son gardé en remplace un autre, le message offre « Annuler », qui rend l’ancien.
 - Test rouge : `Cherche18RythmeOublisTest#aKeptSoundReplacedByAnotherCanBeBroughtBack` ; témoin vert `#control_aKeptSoundReplacedByARenameCanBeBroughtBack`
 
@@ -2457,9 +2457,25 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Guide (« Montre-moi »), Batterie
 - Gestes : Projet sans structure. « Montre-moi » montre un coup ; pendant sa dernière image, toucher une case d’un autre pad ; ▶.
 - Vu : La grille est juste, mais le coup montré par la démonstration s’entend, jusqu’au ■ suivant.
-- Cause : `rhythm/RhythmViewModel.kt:1844-1849` (`endTutoDemoShown`) remet le projet sans renvoyer le son au moteur ; `tutoDemo(null)` sort ensuite avant son `syncEngine()` (`:1862`), et la touche n’envoie que son propre pad.
+- Cause : `rhythm/RhythmViewModel.kt:1844-1849` (`endTutoDemoShown`) remet le projet sans renvoyer le son au moteur ; `tutoDemo(null)` sort ensuite (`:1861`) avant son `syncEngine()` (`:1866`), et la touche n’envoie que son propre pad.
 - Acceptation : Après « Montre-moi », on n’entend que ce que la grille montre, même si on a touché une case pendant la démonstration.
 - Test rouge : `Cherche18RythmeOublisTest#aDemonstrationCutByAnEditIsNoLongerHeard` ; témoin vert `#control_aDemonstrationClosedIsNoLongerHeard`
+
+### C18-rythme-314 (gêne) l’« Annuler » du bandeau « Tempo calé sur … » reprend un tempo choisi depuis
+- Écran : Tous (bandeau de tempo), feuille du tempo
+- Gestes : Projet vide à 120 ; poser une première boucle à 113 (« Tempo calé sur « Boucle » : 113 · Annuler ») ; pendant que le bandeau est là, choisir 100 dans la feuille du tempo ; toucher « Annuler » du bandeau.
+- Vu : Le bandeau annonce toujours 113 alors que le projet joue à 100 ; son « Annuler » met 120 : le 100 choisi à la main est perdu (la flèche ↶ du haut le rend).
+- Cause : `rhythm/RhythmViewModel.kt:964-969` (`undoTempoSet`) remet le tempo d’avant sans regarder si celui du projet est encore celui que le bandeau a posé ; aucun réglage du tempo (`nudgeTempo` `:11100`, `tapTempo`, `setSheetTempo` `:11152`) n’efface `_tempoSet`. 75 est le même bandeau après ↶, autre chemin.
+- Acceptation : Quand j’ai choisi un autre tempo, le bandeau ne me le reprend pas.
+- Test rouge : `Cherche18RythmeBandeauxTest#aTempoChosenSinceIsNotTakenAwayByTheBanner` ; témoin vert `#control_theBannerGivesTheTempoBeforeBack`
+
+### C18-rythme-315 (détail) « Revenir au son … » laisse en rouge l’échec du fichier refusé
+- Écran : Batterie, carte du pad (Mode Pro)
+- Gestes : Pad qui a son propre son ; « Importer » un fichier illisible : le refus s’affiche en rouge ; « Revenir au son … ».
+- Vu : Le son du kit est revenu, mais « Ce fichier n’a pas pu être lu… » reste en rouge sur la carte. Les voisins (« Importer », « Micro », « Dossier », « .zip », « Capturer ») l’effacent.
+- Cause : `rhythm/RhythmScreen.kt:1692` : seul bouton de la carte qui n’appelle pas `dismissSampleError()` ; `removeSample` (`RhythmViewModel.kt:8636`) ne touche pas à `_sampleTask`.
+- Acceptation : Revenir au son du kit efface aussi le message du fichier refusé.
+- Test rouge : `Cherche18RythmeBandeauxTest#theRefusalGoesWithTheReturnToTheKitsSound` ; témoin vert `#control_theRefusalIsShownAndTheMicrophoneClearsIt`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2512,4 +2528,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 190 gênes, 99 détails, 21 soupçons
+Total : 19 graves, 190 gênes, 101 détails, 21 soupçons

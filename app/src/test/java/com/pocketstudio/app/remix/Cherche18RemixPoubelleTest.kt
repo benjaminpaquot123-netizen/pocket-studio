@@ -19,6 +19,7 @@ import com.pocketstudio.app.nav.appViewModelsOfThisTest
 import com.pocketstudio.app.projects.AppViewModels
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -140,5 +141,17 @@ class Cherche18RemixPoubelleTest {
 
     private companion object {
         const val SET = "song-binned"
+    }
+
+    /** One project plays it, the open one, saved: named once. */
+    @Test
+    fun theOnlyProjectThatPlaysTheSongIsNamedOnce() {
+        page(Remix(setId = SET, name = "Boys", songBpm = 120.0, seconds = 64.0))
+        val remix = ViewModelProvider(AppViewModels.of(h.app))[RemixViewModel::class.java]
+        until("the project is known to play it") { remix.sets.value.any { it.id == SET && it.usedBy.isNotEmpty() } }
+        assertEquals("one project plays it", 1, usersOnDisk().size)
+        bin()
+        val said = texts().single { "joue dans" in it }
+        assertFalse("two songs named for one: $said", "le morceau ouvert, «" in said)
     }
 }

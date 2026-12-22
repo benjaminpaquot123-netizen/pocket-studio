@@ -145,4 +145,17 @@ class Cherche18RemixCalageTest {
         val said = vm.notice.value.orEmpty()
         assertEquals("the Remix cell went without a word (notice: « $said »)", true, kept || said.contains("Remix"))
     }
+
+    /** From the home, « Dans un morceau existant » on the project that plays this song already. */
+    @Test
+    fun theSameSongPutAgainKeepsItsCellsAndItsVolumes() {
+        val vm = open()
+        vm.fillCell()
+        vm.setStemVolume(0, 0.4f)
+        idle(20)
+        vm.useSong(song("song-c18", "Ma chanson"))
+        idle(40)
+        val remix = vm.project.value.remix
+        assertEquals("cell kept, volume of the drums", true to 0.4f, (remix.cell(1) != null) to remix.stems[0].volume)
+    }
 }

@@ -43,4 +43,23 @@ class Cherche18RemixDestinationTest {
             said.any { compose.onAllNodesWithText(it, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() },
         )
     }
+
+    private fun lineOf(usedBy: List<String>) {
+        val playing = ProjectInfo("un", "Morceau un", 1L, 120.0, 8, 1, hasRemix = true, unreadable = false)
+        compose.setContent { PocketStudioTheme { RemixDestinationDialog(set.copy(usedBy = usedBy), listOf(playing), null, {}, {}, {}) } }
+        compose.onNodeWithTag("remix_dest_existing").performClick()
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun aProjectThatPlaysThisVerySongIsNotSaidToLoseIt() {
+        lineOf(listOf("Morceau un"))
+        compose.onAllNodesWithText("a déjà une chanson : elle sera remplacée", substring = true, useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun aProjectThatPlaysAnotherSongIsSaidToLoseIt() {
+        lineOf(emptyList())
+        compose.onAllNodesWithText("a déjà une chanson : elle sera remplacée", substring = true, useUnmergedTree = true).assertCountEquals(1)
+    }
 }

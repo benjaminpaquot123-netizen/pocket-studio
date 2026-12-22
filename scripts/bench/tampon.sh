@@ -34,11 +34,22 @@ here() {
 }
 seats() { cat "$1"/*/start.txt 2>/dev/null | sha256sum | cut -d' ' -f1; }
 sum() { sha256sum < "$1" | cut -d' ' -f1; }
-# The tree of the working files but docs/ (a temporary index: the repository's own index is not touched).
+# The tree of the working files but docs/ (a temporary index: the repository's own index is not touched). A submodule is
+# its commit, fetched or not: « git add » sees none in an empty folder, so the repository's own index names it there (else
+# a replay that fetches the engine's submodules on its way would play « another code » than the machine beside it).
 code_of() {
-  local idx rc=0
+  local idx rc=0 meta path
   idx="$(mktemp -u)"
-  { GIT_INDEX_FILE="$idx" git add -A -- . ':!docs' >/dev/null 2>&1 && GIT_INDEX_FILE="$idx" git write-tree; } || rc=1
+  {
+    GIT_INDEX_FILE="$idx" git add -A -- . ':!docs' >/dev/null 2>&1 \
+      && while IFS=$'\t' read -r -d '' meta path; do
+        case "$meta" in 160000\ *) ;; *) continue ;; esac
+        [ -d "$path" ] && [ -z "$(GIT_INDEX_FILE="$idx" git ls-files -- "$path")" ] || continue
+        meta="${meta#* }"
+        GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "160000,${meta%% *},$path" || return 1
+      done < <(git ls-files -s -z -- . ':!docs') \
+      && GIT_INDEX_FILE="$idx" git write-tree
+  } || rc=1
   rm -f "$idx"
   return "$rc"
 }

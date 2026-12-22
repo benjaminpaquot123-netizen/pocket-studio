@@ -188,7 +188,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le kick et les charleys.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,hat"
         },
         {
           "id": "map_intro2",

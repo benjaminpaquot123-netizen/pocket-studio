@@ -249,7 +249,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : la 909 seule.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,hat,open_hat,perc"
         },
         {
           "id": "map_intro2",

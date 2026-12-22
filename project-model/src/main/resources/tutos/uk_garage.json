@@ -281,7 +281,7 @@
       "steps": [
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : les charleys et les accords, sans kick ni basse.",
+          "text": "Écoute l'Intro : les charleys, le rim, le shaker et les accords, sans kick ni basse.",
           "why": "On donne le tempo sans tout montrer : le kick garde sa surprise.",
           "check": "listen",
           "listen": "parts:snare,hat,perc,pad"

@@ -251,7 +251,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le kick, le rumble et le charley.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,rumble,hat"
         },
         {
           "id": "map_intro2",

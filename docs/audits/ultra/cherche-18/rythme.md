@@ -2907,6 +2907,34 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
   - `Cherche18RythmeFantomeTest#aVoiceFollowsItsPartWhenTheDrumsBeforeItGrow`
   - `Cherche18RythmeFantomeTest#aVoiceFollowsItsPartWhenTheNotesBeforeItGrow`
 
+### C18-rythme-369 (gêne) La première voix enregistrée sur une partie est rejouée sans « Voix claire », que la table montre
+- Écran : Studio, piste audio, enregistrement au micro sur une partie (pas de morceau)
+- Gestes : Projet neuf sans morceau ; piste audio sans prise ni effet ; enregistrer ; « Arrêter et garder » ; ▶.
+- Vu : La table affiche les deux effets de « Voix claire » sur la piste, mais la voix est entendue sans eux. ■ puis ▶ : les effets arrivent. Dans un morceau, rien à signaler : ▶ y renvoie tout le projet.
+- Cause : `RhythmViewModel.kt:2763-2791` (`placeTake`) : `withFirstTakeLevel` pose les effets de la piste, puis seul `pushAudio()` est appelé, jamais `pushMixer()`. La même prise posée dans une cellule du Live appelle les deux (`RhythmViewModel.kt:5807`).
+- Acceptation : Dès le premier ▶ après une première prise de voix, la voix est entendue avec les effets que la table montre, morceau ou pas.
+- Test rouge : `Cherche18RythmePremierePriseTest#theFirstTakeOfAPartIsHeardWithTheVoiceSoundTheMixerShows` (témoins verts : `#control_inASongTheFirstTakeHasItsVoiceSound`, `#control_stoppedAndPlayedAgainTheVoiceSoundIsThere`)
+
+### C18-rythme-370 (gêne) Le tempo change pendant qu'une partie tourne : la voix est coupée avant sa fin, ou ne revient qu'un tour sur deux
+- Écran : Studio, partie seule en boucle avec une prise de voix (sans « suit le tempo »)
+- Gestes : Une prise de voix sur une piste audio, pas de morceau ; ▶ ; changer le tempo pendant l'écoute.
+- Vu : Tempo monté : la voix repart avant d'être finie. Tempo baissé : elle laisse passer un tour muet avant de revenir. ■ puis ▶ remet la bonne longueur.
+- Cause : `RhythmViewModel.kt:11128-11138` (`pushTempo`) n'appelle `pushAudio()` que si un son « suit le tempo ». Or le nombre de pas avant le retour d'une prise ordinaire dépend du tempo (`engineLoopSteps`, `AudioTracks.kt`) et reste celui de l'ancien. Même ligne que C18-rythme-265 : à réparer ensemble.
+- Acceptation : Quand je change le tempo pendant l'écoute, la voix va jusqu'à sa fin et revient au premier tour où elle tient, comme après ■ ▶.
+- Tests rouges : 
+  - `Cherche18RythmePremierePriseTest#aVoicePlayedAloneIsNotCutWhenTheTempoGoesUp`
+  - `Cherche18RythmePremierePriseTest#aVoicePlayedAloneComesBackAtOnceWhenTheTempoGoesDown` (témoin vert : `#control_stoppedAndPlayedAgainTheVoiceHasItsLength`)
+
+### C18-rythme-371 (gêne) « Écouter seul » pendant le morceau, puis l'éteindre : le morceau ne continue pas, une partie tourne sans fin
+- Écran : Studio ou table, « Écouter seul » pendant l'écoute du morceau
+- Gestes : Morceau de deux parties ou plus ; « ▶ le morceau » ; « Écouter seul » sur un son ; l'éteindre.
+- Vu : Tous les sons reviennent, mais la musique reste sur une seule partie, en boucle ; le morceau n'avance plus. Il faut ■ puis ▶.
+- Cause : `RhythmViewModel.kt:10720-10765` : `toggleAlone` arrête le morceau et relance une partie seule (`songIndex` à -1) ; `stopAlone` ne remet que la table. L'enchaînement des parties (`RhythmViewModel.kt:4474`) demande `songIndex >= 0`. Le texte de `stopAlone` promet que la musique qui jouait continue. `AloneListenVmTest#turningTheSoundAloneOffWhileTheMusicPlayedKeepsItPlaying` ne le voit pas : son morceau n'a qu'une partie.
+- Acceptation : Quand j'éteins « Écouter seul », le morceau que j'écoutais continue, partie après partie.
+- Tests rouges : 
+  - `Cherche18RythmeMorceauSeulTest#theSongGoesOnAfterASoundWasHeardAlone`
+  - `Cherche18RythmeMorceauSeulTest#theSongGoesOnAfterASoundOfAnotherPartWasHeardAlone` (témoin vert : `#control_theSongGoesOnByItself`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2960,4 +2988,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 222 gênes, 117 détails, 22 soupçons
+Total : 24 graves, 225 gênes, 117 détails, 22 soupçons

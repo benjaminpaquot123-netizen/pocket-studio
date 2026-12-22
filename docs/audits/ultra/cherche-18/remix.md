@@ -139,6 +139,49 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si je jette un son par erreur, je peux le reprendre, ou l'appli m'a demandé avant. »
 - Test : `Cherche18RemixGenererTest#throwingTheSoundAwayAsksFirst`
 
+### C18-remix-20 (gêne) : un bout repris avec ↶ ne peut plus être reposé si un autre a pris sa place
+- Écran : découpe, tableau des pistes, atelier. Gestes : poser le bout A sur un pad, ↶ de l'appli, poser le bout B (même nom « Voix 1 », même pad), puis reposer A.
+- On voit : « « Voix 1 » est déjà sur le pad live 1 : pas de copie. » alors que A n'est sur aucun pad ; A reste refusé tant que B est là.
+- Cause : `remix/StemBoardRouter.kt:376-377` (`alreadyOnLivePad` ne compare que le pad et le nom ; `onLivePads` n'oublie jamais un envoi annulé), appelé à la ligne 247.
+- Acceptation : « Un bout que j'ai annulé se repose quand je veux ; “déjà sur le pad” ne se dit que si ce son y est vraiment. »
+- Test : `Cherche18RemixRenvoiTest#aPieceTakenBackCanBePutAfterAnotherOne`
+
+### C18-remix-21 (détail) : un bout muet refusé est dit « Déjà sur un pad »
+- Écran : découpe. Gestes : « Sur un pad » sur un bout muet, puis encore « Sur un pad ».
+- On voit : d'abord « Ce bout de la piste est muet : rien n'a été posé. », puis la question « Déjà sur un pad » : c'est faux.
+- Cause : `remix/CutScreen.kt:1053-1054` (l'envoi est noté avant d'avoir réussi), `remix/PadPick.kt:146-155` (seul un choix de pad fermé efface la note).
+- Acceptation : « Un envoi refusé ne compte pas : l'appli ne me dit pas que le bout est déjà sur un pad. »
+- Test : `Cherche18RemixRenvoiTest#aSilentPieceRefusedIsNotSaidToBeOnAPad`
+
+### C18-remix-22 (détail) : « Découper la voix en phrases » laisse des phrases sans le dire
+- Écran : tableau des pistes, voix. Gestes : « Découper la voix en phrases » sur une voix de douze phrases.
+- On voit : « 8 phrases sur les pads 9 à 16. » ; les quatre dernières phrases manquent, aucun mot.
+- Cause : `remix/StemEditor.kt:136-139` (`take(max)`), `remix/StemBoardRouter.kt:673-685` (`left` ne compte que les phrases sans pad libre, pas celles au-delà de huit).
+- Acceptation : « S'il y a plus de phrases que de pads, le message dit combien sont restées de côté. »
+- Test : `Cherche18RemixRenvoiTest#phrasesLeftOutAreSaid`
+
+### C18-remix-23 (détail) : l'écoute d'un long passage s'arrête à une minute sans le dire
+- Écran : tableau des pistes. Gestes : choisir 90 secondes, « Écouter ».
+- On voit : le son s'arrête à 60 s ; avec « Boucle », seule la première minute tourne ; aucun mot. L'envoi, lui, n'est pas coupé ici.
+- Cause : `remix/StemBoardRouter.kt:169-170` et `:749` (`PLAY_MAX_SECONDS`, limite de mémoire voulue, jamais dite).
+- Acceptation : « J'entends tout le passage choisi, ou l'écran me dit que l'écoute s'arrête à une minute. »
+- Test : `Cherche18RemixRenvoiTest#aLongStretchIsHeardToItsEndOrTheScreenSaysNo`
+
+### C18-remix-24 (gêne) : « Mettre à jour aussi » disparaît même quand la mise à jour a été refusée
+- Écran : découpe, bout retouché depuis l'atelier et posé sur un pad. Gestes : bouger la fin du bout, « Mettre à jour aussi » pendant qu'un autre son se prépare.
+- On voit : « Patiente un instant, un son est en cours de préparation. », et le bouton n'est plus là : le pad garde l'ancien son, il faut rebouger le bout pour retrouver le bouton.
+- Cause : `remix/CutScreen.kt:824-827` (`base` avance sans regarder la réponse de l'envoi).
+- Acceptation : « Si la mise à jour est refusée, le bouton reste et je peux le retoucher. »
+- Test : `Cherche18RemixGardeTest#anUpdateRefusedCanBeAskedAgain`
+
+### C18-remix-25 (grave) : stockage plein, les bouts de l'atelier se perdent sans un mot
+- Écran : découpe et atelier. Gestes : téléphone plein, découper des bouts, les nommer, fermer l'appli, revenir.
+- On voit : les bouts sont montrés comme gardés ; au redémarrage ils n'y sont plus (l'atelier revient à la dernière liste écrite) ; rien n'a été dit avant ni après.
+- Cause : `remix/CutShelfStore.kt:207` (la réponse de `CutShelfFile.save`, faux en cas d'échec, est jetée) ; l'atelier ne sait montrer que les listes abîmées (`remix/WorkshopScreen.kt:289-300`).
+- Preuve : écriture refusée par le système de fichiers dans le test (même chemin que le disque plein), pas un vrai téléphone plein.
+- Acceptation : « Si mes bouts ne peuvent pas être gardés, l'appli me le dit tout de suite, avec la raison. »
+- Test : `Cherche18RemixGardeTest#piecesThatCouldNotBeSavedAreSaid`
+
 ## Soupçons
 
 ## Vu ailleurs

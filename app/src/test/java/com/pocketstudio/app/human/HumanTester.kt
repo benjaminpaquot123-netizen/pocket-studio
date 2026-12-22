@@ -1431,6 +1431,17 @@ abstract class HumanTester(
         }
     }
 
+    /** T15-Ia: « Écouter un exemple » of a help or of the glossary: its own player, as its button shows it. */
+    private fun exampleHeard(): String? {
+        var play: com.pocketstudio.app.learn.GlossaryPlay? = null
+        runCatching { scenario?.onActivity { play = ViewModelProvider(it)[com.pocketstudio.app.learn.LearnViewModel::class.java].playing.value } }
+        val now = play ?: return null
+        val word = com.pocketstudio.model.learn.SoundGlossary.ALL.firstOrNull { it.key == now.key }
+        val name = "l'exemple du mot « ${word?.term ?: now.key} »"
+        if (now.preparing) return "$name se prépare (rien ne sonne encore)"
+        return "$name joue" + (word?.example()?.labels?.getOrNull(now.take)?.let { " (« $it »)" } ?: "")
+    }
+
     /** The song whose stems the bench last asked the view model to load (see [engineDone]). */
     private var syncedFor: String? = null
 
@@ -2397,6 +2408,7 @@ abstract class HumanTester(
         }
         previewHeard()?.let(::add)
         libraryHeard()?.let(::add)
+        exampleHeard()?.let(::add)
         // Round 1 (lot banc): « Écouter le bout » of the cut screen (and the stem board's « Écouter ») plays through Android's
         // player on the bench (the engine's preview player falls back to it): heard, as on a phone.
         v?.let { pieceHeard(it) }?.let(::add)

@@ -380,6 +380,13 @@
           "why": "Une surprise garde le public en éveil : en jump up, la 2e basse est un classique."
         },
         {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
+        },
+        {
           "id": "map_phrases",
           "text": "Regarde la carte : chaque case est une partie, avec sa durée en mesures (de 4 à 32). La courbe montre l'énergie.",
           "check": "manual",

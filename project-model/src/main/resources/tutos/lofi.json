@@ -269,6 +269,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_refrain",
+          "text": "Écoute le Refrain : tout joue.",
+          "why": "C'est le cœur du morceau.",
+          "check": "listen",
+          "listen": "part:Refrain"
+        },
+        {
           "id": "map_couplet",
           "text": "Écoute le Couplet : sans la mélodie, la place de la voix.",
           "check": "listen",
@@ -280,6 +287,13 @@
           "why": "Une pause sans batterie, et son retour fait du bien.",
           "check": "listen",
           "listen": "part:Pont"
+        },
+        {
+          "id": "map_outro",
+          "text": "Écoute l'Outro : le kick se tait, le morceau s'éteint.",
+          "why": "L'Outro reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Outro"
         }
       ]
     },

@@ -43,8 +43,9 @@ après la relecture reste refusé, même sur un fichier que l'intégration a aus
 Le pré-vol est plus sévère que le portail sur un cas : un fichier apporté par l'intégration, puis retiré ou remis par
 l'équipe après la relecture. `fusion-equipes.sh` ne le voit pas ; il est hors liste, donc « bloqué » pour cette part.
 
-Après la première relecture (rouge 4ca62e68, vert c6813730) : un correctif relu puis défait, un fichier relu puis retiré
-et un changement de droits seul sont refusés aussi, que l'intégration ait bougé ou non. Le contrôle de relecture du portail
+Après la relecture (rouges 4ca62e68 et b02ee3d2, vert c6813730 et le suivant) : un correctif relu puis défait, un fichier relu puis retiré
+et un changement de droits seul sont refusés aussi, que l'intégration ait bougé ou non, même dans un
+fichier changé des deux côtés (un conflit résolu en gardant tout le côté intégration demande donc une relecture). Le contrôle de relecture du portail
 (`fusion-equipes.sh`, hors liste) garde ces trous ; le pré-vol passe avant lui.
 
 ## FAUX-FIGE

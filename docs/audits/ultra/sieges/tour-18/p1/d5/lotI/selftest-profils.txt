@@ -1,0 +1,6 @@
+lang=hi device=phone360 font=100 mode=simple
+lang=it device=phone font=100 mode=simple theme=night
+lang=ko device=phone font=100 mode=simple main=une
+lang=nl device=phoneLand font=100 mode=pro theme=night
+lang=pl device=foldable font=100 mode=pro
+lang=pl device=phoneLand font=100 mode=simple theme=daltonien

@@ -1,0 +1,12 @@
+Écran 85 (1035x1243)
+texte « Graj od… » @ 215,177
+icône ▶ « Cały utwór, od początku » @ 318,234
+texte « 1 · A » @ 318,306
+texte « 2 · B » @ 318,378
+texte « 3 · E » @ 318,450
+texte « 4 · C » @ 318,522
+texte « 5 · D » @ 318,594
+texte « 6 · E » @ 318,666
+texte « 7 · F » @ 318,738
+texte « 8 · G » @ 318,810
+texte « 9 · H » @ 318,882

@@ -1,0 +1,39 @@
+Écran 34 (588x1278)
+texte « Cosa suona » @ 152,60
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « 19. D · Break : Batteria, Acid 303, Riser » @ 242,136
+texte « 20. G · Build-up : Batteria, Acid 303, Riser » @ 257,181
+texte « 21. H · Build-up 2 : Batteria, Acid 303, Riser » @ 265,226
+texte « 22. C · Drop : Batteria, Acid 303, Riser » @ 240,271
+texte « 23. C · Drop : Batteria, Acid 303, Riser » @ 239,316
+texte « 24. C · Drop : Batteria, Acid 303, Riser » @ 240,361
+texte « 25. I · Drop 2 : Batteria, Acid 303, Riser » @ 244,406
+texte « 26. I · Drop 2 : Batteria, Acid 303, Riser » @ 244,451
+texte « 27. K · Drop 4 : Batteria, Acid 303, Riser » @ 247,496
+texte « 28. K · Drop 4 : Batteria, Acid 303, Riser » @ 249,541
+texte « 29. K · Drop 4 : Batteria, Acid 303, Riser » @ 249,586
+texte « 30. K · Drop 4 : Batteria, Acid 303, Riser » @ 249,631
+texte « 31. K · Drop 4 : Batteria, Acid 303, Riser » @ 247,676
+texte « 32. D · Break : Batteria, Acid 303, Riser » @ 244,721
+texte « 33. G · Build-up : Batteria, Acid 303, Riser » @ 258,766
+texte « 34. H · Build-up 2 : Batteria, Acid 303, Riser » @ 267,811
+texte « 35. C · Drop : Batteria, Acid 303, Riser » @ 239,856
+texte « 36. C · Drop : Batteria, Acid 303, Riser » @ 239,901
+texte « 37. C · Drop : Batteria, Acid 303, Riser » @ 238,946
+texte « 38. K · Drop 4 : Batteria, Acid 303, Riser » @ 249,991
+texte « 39. K · Drop 4 : Batteria, Acid 303, Riser » @ 249,1036
+texte « 40. J · Drop 3 : Batteria, Acid 303, Riser » @ 248,1081
+texte « 41. J · Drop 3 : Batteria, Acid 303, Riser » [coupé] @ 246,1122
+texte « Chiudi » @ 485,1206

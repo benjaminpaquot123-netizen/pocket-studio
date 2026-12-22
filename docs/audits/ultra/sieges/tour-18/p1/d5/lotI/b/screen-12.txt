@@ -1,0 +1,79 @@
+Écran 12 (1035x1243)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « ta część » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Perkusja 16 padów » [coupé] @ 45,186
+onglet « Acid 303 Pętla acid » @ 155,186
+onglet « Wokal Mikrofon » @ 311,186
+onglet « Remix Rozdziel » @ 460,186
+bouton « Syntezator » @ 615,186
+bouton « Melodia Lead » ⋮ @ 785,186
+icône ♪ « Dźwięk » @ 945,186
+image ← @ 10,187
+image → @ 1024,187
+texte « Część: A » @ 65,249
+bouton « Klawiatura » [sélectionné] @ 98,324
+bouton « Nuty » @ 236,324
+icône (poubelle et traits) «  Wyczyść » @ 935,324
+bouton ● «  Nagraj moją melodię » @ 226,417
+icône (chronomètre) «  1 » @ 489,417
+bouton (horloge et flèche) «  Zachowaj to, co właśnie zagrane » @ 753,417
+bouton « ? » @ 995,417
+icône − @ 787,534
+icône + @ 957,534
+texte « Oktawa 4 » @ 872,534
+titre « KLAWIATURA » @ 155,534
+bouton « ? » @ 246,534
+bouton « Akordy » @ 103,618
+bouton « Pady akordów » @ 270,618
+bouton « 2 oktawy » [sélectionné] @ 113,702
+bouton « 1 oktawa » @ 263,702
+bouton « Skala » @ 395,702
+bouton « C » [coupé] @ 76,834
+bouton @ 109,834
+bouton [coupé] @ 144,834
+bouton @ 177,834
+bouton [coupé] @ 212,834
+bouton [coupé] @ 280,834
+bouton @ 313,834
+bouton [coupé] @ 348,834
+bouton @ 381,834
+bouton [coupé] @ 416,834
+bouton @ 449,834
+bouton [coupé] @ 484,834
+bouton « C » [coupé] @ 552,834
+bouton @ 585,834
+bouton [coupé] @ 620,834
+bouton @ 653,834
+bouton [coupé] @ 688,834
+bouton [coupé] @ 756,834
+bouton @ 788,834
+bouton [coupé] @ 824,834
+bouton @ 856,834
+bouton [coupé] @ 892,834
+bouton @ 924,834
+bouton [coupé] @ 959,834
+bouton (boussole) « Przewodnik  · Zrób drugą część 30 % » ⌃ [état « zwinięte »] @ 517,955
+icône (dossier ouvert) « Utwory » @ 48,1027
+icône ↶ « Cofnij » @ 220,1027
+icône ↷ « Ponów » [désactivé] @ 386,1027
+bouton ▶ « utwór » @ 552,1027
+texte « 120 Tempo » @ 724,1027
+icône (trois points reliés) « Udostępnij » @ 900,1027
+onglet (ligne brisée et points) « Struktura » @ 99,1123
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 309,1123
+onglet (curseurs) « Miks » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Więcej » @ 936,1123
+texte « Melodia napisana: 4 takty w tonacji utworu, w części A. Cofnij ją usuwa. » @ 399,814
+texte « Jasne » @ 955,865
+texte « ●  REC » @ 807,1213
+texte « ✎  Zanotuj » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Tryb uwag » @ 385,1213

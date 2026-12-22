@@ -1,0 +1,47 @@
+Écran 63 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 251,108
+texte « Chiudi » @ 512,108
+bouton « 3. EQ parametrico » @ 294,185
+icône ⏻ @ 312,257
+icône ⌃ @ 384,257
+icône ⌄ @ 456,257
+icône ✕ @ 528,257
+texte « Suona in: » @ 66,335
+bouton « Tutto » [sélectionné] @ 169,335
+bouton « A · Intro » @ 293,335
+bouton « B · Groove » @ 444,335
+bouton « C · Drop » [coupé] @ 547,335
+bouton « 4. Allargatore » @ 150,413
+icône ⏻ @ 312,413
+icône ⌃ @ 384,413
+icône ⌄ [désactivé] @ 456,413
+icône ✕ @ 528,413
+bouton « Tutto » [sélectionné] @ 169,491
+bouton « A · Intro » @ 293,491
+bouton « B · Groove » @ 444,491
+bouton « C · Drop » [coupé] @ 547,491
+texte « Suona in: » @ 66,491
+texte « Un effetto può suonare solo in certe parti: tocca le loro lettere. » @ 294,560
+bouton + «   Aggiungi un effetto » @ 294,629
+texte « Regolato anche su questo suono: » @ 195,695
+texte « Eco comune » @ 269,728
+texte « 12% » @ 539,728
+curseur [état « 12% », à 12 %, poignée @ 93,782] @ 294,782
+texte « Atmosfere già pronte » @ 131,855
+bouton « ? » @ 260,854
+bouton « Per: Acid 303 » [sélectionné] @ 118,924
+bouton ★ « Preferiti » @ 298,924
+bouton « Ambiente » @ 458,924
+bouton « Colore » [coupé] @ 552,924
+bouton « Acid » @ 127,1008
+bouton « Techno » @ 247,1008
+bouton « DnB » @ 365,1008
+bouton « Dubstep » @ 487,1008
+texte « Stile: » @ 47,1008
+bouton « Dub profondo » @ 119,1092
+bouton « Basso grasso » @ 317,1092
+bouton « Wob dubstep » @ 116,1164
+bouton « Croccante » @ 295,1164
+bouton « Aereo a reazione » @ 134,1236
+bouton « Pompa » @ 314,1236

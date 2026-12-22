@@ -1,0 +1,44 @@
+Écran 35 (588x1278)
+texte « Cosa suona » @ 152,60
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « 39. K · Drop 4 : Batteria, Acid 303, Riser » [coupé] @ 249,110
+texte « 40. J · Drop 3 : Batteria, Acid 303, Riser » @ 248,143
+texte « 41. J · Drop 3 : Batteria, Acid 303, Riser » @ 246,188
+texte « 42. J · Drop 3 : Batteria, Acid 303, Riser » @ 248,233
+texte « 43. K · Drop 4 : Batteria, Acid 303, Riser » @ 249,278
+texte « 44. K · Drop 4 : Batteria, Acid 303, Riser » @ 250,323
+texte « 45. A · Intro : Batteria, Acid 303, Riser » @ 237,368
+texte « 46. L · Fine : Batteria, Acid 303, Riser » @ 234,413
+bouton « Tutto il brano » @ 143,479
+bouton « A · Intro » @ 308,479
+bouton « B · Groove » @ 459,479
+bouton « C · Drop » @ 116,557
+bouton « D · Break » @ 261,557
+bouton « E · Groove 2 » [sélectionné] @ 426,557
+bouton « F · Groove 3 » @ 136,635
+bouton « G · Build-up » @ 317,635
+bouton « H · Build-up 2 » @ 146,713
+bouton « I · Drop 2 » @ 320,713
+bouton « J · Drop 3 » @ 124,791
+bouton « K · Drop 4 » @ 281,791
+bouton « L · Fine » @ 426,791
+texte « Batteria » @ 268,860
+texte « 1 curva » @ 502,860
+image (courbe) @ 81,965
+texte « Si muove: Volume » @ 209,911
+texte « Più forte o più piano: fade, entrate, stacchi. Su tutto il brano. Scritta dalla pagina Live. Si sente solo quando suona tutto il brano. Resta al 80 %. Su 8 battute. » @ 313,983
+image (étincelles) @ 81,1106
+texte « Effetti e mandate » @ 204,1079
+bouton « Modifica » [coupé] @ 449,1102
+texte « Compressore · Saturazione · Soft clipper » [coupé] @ 231,1115
+texte « Chiudi » @ 485,1206

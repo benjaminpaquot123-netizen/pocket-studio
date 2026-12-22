@@ -1,0 +1,31 @@
+Écran 108 (1200x540)
+icône (dossier ouvert) ✓ « Muzeum głośno Zapisano » @ 363,42
+bouton « Prosty » @ 768,42
+icône ↶ [désactivé] @ 855,42
+icône ● @ 927,42
+bouton ▶ « ta część » @ 999,42
+bouton ▶ « utwór » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Tempo » @ 83,114
+icône « Intro takt 1/64 » ▾ @ 239,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 60,180
+onglet (quatre carrés) « Rytm » @ 60,240
+onglet (touches de piano) « Klawiatura » @ 60,300
+onglet (curseurs) « Miks » @ 60,360
+onglet « Udostępnij » (trois points reliés) [coupé] @ 60,396
+titre « UTWÓR » @ 245,207
+bouton « ? » @ 307,207
+texte « Dotknij części, żeby ustawić jej długość; ▶ zagra utwór od niej. » @ 394,268
+texte « Plan: Intro → Refren → Zwrotka → Refren → Zwrotka → Refren 2 → Koniec » @ 394,337
+texte « 64 takty · 2:08 » @ 394,391
+titre « MOJE ŚCIEŻKI » @ 790,204
+texte « Dotknij nazwy ścieżki, aby zmienić jej brzmienie; ▶, aby posłuchać jej osobno. » @ 925,261
+bouton « Perkusja Zmień dźwięk » › @ 850,342
+bouton ▶ @ 1047,342
+icône (curseurs) @ 1122,342
+bouton (boussole) « Przewodnik  · Nagraj melodię 38 % » ⌃ [état « zwinięte »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

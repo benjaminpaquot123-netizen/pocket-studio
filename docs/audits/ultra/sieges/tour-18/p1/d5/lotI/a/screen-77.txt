@@ -1,0 +1,9 @@
+Écran 77 (1200x540)
+dessin @ 600,68
+bouton (boîte, flèche vers le bas) « Udostępnij utwór (.zip) Na inne urządzenie albo jako kopia zapasowa » › @ 578,150
+bouton « ? » @ 1028,150
+bouton « M4A · do udostępniania » [sélectionné] @ 296,300
+bouton « WAV · maks. jakość » @ 580,300
+bouton (trois points reliés) «   Udostępnij » @ 600,396
+bouton (dossier) « Moje pliki » › @ 578,498
+bouton « ? » @ 1028,498

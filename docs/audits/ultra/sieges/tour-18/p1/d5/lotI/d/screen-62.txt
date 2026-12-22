@@ -1,0 +1,47 @@
+Écran 62 (588x1278)
+dessin @ 294,36
+texte « Acid 303 » @ 251,108
+texte « Chiudi » @ 512,108
+bouton « Muto » @ 75,189
+bouton « Solo » @ 186,189
+texte « Volume » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 530,399
+curseur [état « Centro », à 50 %, poignée @ 294,472] @ 294,472
+bouton (barres de son) «  Cosa si muove (2) » @ 156,565
+bouton (courbe) «  Curve » @ 432,559
+texte « Effetti » @ 54,637
+texte « Effetti presenti: 4 su 8 » @ 137,682
+bouton « 1. Saturazione » @ 150,739
+icône ⏻ @ 312,739
+icône ⌃ [désactivé] @ 384,739
+icône ⌄ @ 456,739
+icône ✕ @ 528,739
+texte « Suona in: » @ 66,817
+bouton « Tutto » [sélectionné] @ 169,817
+bouton « A · Intro » @ 293,817
+bouton « B · Groove » @ 444,817
+bouton « C · Drop » [coupé] @ 547,817
+bouton « 2. Eco ping-pong » @ 294,895
+icône ⏻ @ 312,967
+icône ⌃ @ 384,967
+icône ⌄ @ 456,967
+icône ✕ @ 528,967
+bouton « Tutto » [sélectionné] @ 169,1045
+bouton « A · Intro » @ 293,1045
+bouton « B · Groove » @ 444,1045
+bouton « C · Drop » [coupé] @ 547,1045
+texte « Suona in: » @ 66,1045
+bouton « 3. EQ parametrico » @ 294,1123
+icône ⏻ @ 312,1195
+icône ⌃ @ 384,1195
+icône ⌄ @ 456,1195
+icône ✕ @ 528,1195
+bouton « Tutto » [coupé, sélectionné] @ 169,1263
+bouton « A · Intro » [coupé] @ 293,1263
+bouton « B · Groove » [coupé] @ 444,1263
+bouton « C · Drop » [coupé] @ 547,1263
+texte « Suona in: » [coupé] @ 66,1269

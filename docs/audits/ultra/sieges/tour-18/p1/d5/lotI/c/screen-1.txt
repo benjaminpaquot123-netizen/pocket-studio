@@ -1,0 +1,11 @@
+Écran 1 (1200x540)
+texte « BenStudio » @ 156,54
+texte « Wat wil je doen? » @ 192,114
+bouton ✓ « Doorgaan Pro Mijn eerste beat Loop van 1 maat Opgeslagen zojuist » → [coupé] @ 329,271
+bouton (étincelles) « Nieuw nummer Een stijl met één tik, of ‘Maak een nummer voor me’. » → @ 910,229
+bouton (dossier ouvert) « Mijn projecten Open een ander nummer, kopieer of hernoem het. » → [coupé] @ 910,351
+bouton « ↓ nog 8 » @ 1110,426
+texte « ●  REC » @ 972,510
+texte « ✎  Noteren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedbackmodus » @ 468,510

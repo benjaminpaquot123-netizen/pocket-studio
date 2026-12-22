@@ -1,0 +1,13 @@
+Écran 49 (1200x540)
+icône (maison) «  Start » @ 142,54
+texte « Moje projekty » @ 664,54
+bouton (étincelles) «   Zrób mi utwór » @ 248,147
+bouton + «   Nowy utwór » @ 600,147
+bouton (boîte, flèche vers le haut) « Importuj utwór (.zip) » › @ 952,147
+bouton (dossier) « Moje pliki » › @ 578,246
+bouton « ? » @ 1100,246
+bouton « Muzeum głośno (kopia) przed chwilą · 120 BPM · 64 takty · 2:08 » @ 600,354
+icône ⋮ @ 1086,354
+bouton « Muzeum głośno OTWARTE przed chwilą · 120 BPM · 64 takty · 2:08 » [coupé] @ 600,469
+icône ⋮ [coupé] @ 1086,496
+icône (trois points reliés) « Udostępnij mój utwór » [coupé] @ 250,511

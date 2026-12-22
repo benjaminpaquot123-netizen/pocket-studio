@@ -1,0 +1,93 @@
+Écran 6 (1035x1243)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « ta część » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Perkusja 16 padów » [sélectionné] @ 86,183
+onglet « Acid 303 Pętla acid » @ 245,183
+onglet « Wokal Mikrofon » @ 401,183
+onglet « Remix Rozdziel » @ 550,183
+bouton « Syntezator » @ 705,183
+bouton + «  Ścieżka » @ 885,183
+texte « Część: A » @ 65,243
+bouton « Kick » @ 75,330
+bouton « Kick 2 » @ 200,330
+bouton « Werbel » @ 325,330
+bouton « Werbel 2 » @ 450,330
+bouton « Clap » @ 75,436
+bouton « Hi-hat » @ 200,436
+bouton « Otwarty hi-hat » @ 325,436
+bouton « Niski tom » @ 450,436
+bouton « Średni tom » @ 75,542
+bouton « Wysoki tom » @ 200,542
+bouton « Rim » @ 325,542
+bouton « Cowbell » @ 450,542
+bouton « Talerz » @ 75,648
+bouton « Shaker » @ 200,648
+bouton « Conga » @ 325,648
+bouton « Zap » @ 450,648
+texte « Pady grają dźwięk, komórki trzymają uderzenia. Przytrzymaj: zmień dźwięk. » @ 404,773
+bouton « Zestaw: Klasyczny » ▾ @ 153,774
+bouton ● «  Nagraj moje pady » @ 171,886
+icône (chronomètre) «  1 » @ 380,886
+titre « KROKI: WERBEL » @ 659,342
+bouton « ? » @ 747,342
+bouton « Wszystkie pady » @ 887,342
+texte « Takt » @ 572,427
+bouton « ? » @ 615,426
+texte « ◀ » [désactivé] @ 682,426
+bouton « 1 » [sélectionné] @ 763,426
+bouton « 2 » @ 844,426
+bouton « 3 » @ 925,426
+bouton « 4 » @ 586,507
+texte « ▶ » @ 667,507
+bouton « Podążaj » [sélectionné] @ 778,507
+bouton « 1 » [état « pusty »] @ 575,587
+bouton [état « pusty »] @ 632,586
+bouton [état « pusty »] @ 688,586
+bouton [état « pusty »] @ 744,586
+bouton « 2 » [état « uderzenie, siła 100 % »] @ 800,586
+bouton [état « pusty »] @ 856,586
+bouton [état « pusty »] @ 912,586
+bouton [état « pusty »] @ 968,586
+bouton « 3 » [état « pusty »] @ 575,657
+bouton [état « pusty »] @ 632,656
+bouton [état « pusty »] @ 688,656
+bouton [état « pusty »] @ 744,656
+bouton « 4 » [état « uderzenie, siła 100 % »] @ 800,656
+bouton [état « pusty »] @ 856,656
+bouton [état « pusty »] @ 912,656
+bouton [état « pusty »] @ 968,656
+bouton « Uderzenia » [sélectionné] @ 626,737
+bouton « Rolki » @ 759,737
+bouton « Pan » @ 860,737
+bouton « Wysokość » [coupé] @ 952,737
+texte « wszystko » @ 697,821
+texte « 1/2 » @ 798,821
+texte « 1/4 » @ 873,821
+texte « Wypełnij » @ 591,821
+texte « ⇠ » @ 717,891
+texte « ⇢ » @ 792,891
+texte « Wyczyść » @ 890,891
+texte « Przesunięcie » @ 618,893
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 517,955
+icône (dossier ouvert) « Utwory » @ 48,1027
+icône ↶ « Cofnij » @ 220,1027
+icône ↷ « Ponów » [désactivé] @ 386,1027
+bouton ▶ « utwór » @ 552,1027
+texte « 120 Tempo » @ 724,1027
+icône (trois points reliés) « Udostępnij » @ 900,1027
+onglet (ligne brisée et points) « Struktura » @ 99,1123
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 309,1123
+onglet (curseurs) « Miks » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Więcej » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Zanotuj » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Tryb uwag » @ 385,1213

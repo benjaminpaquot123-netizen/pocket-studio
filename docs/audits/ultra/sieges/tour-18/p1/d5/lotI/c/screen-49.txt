@@ -1,0 +1,14 @@
+Écran 49 (1200x540)
+dessin @ 600,80
+icône ✕ @ 1014,152
+texte « Klaar om te delen? » @ 259,152
+bouton « ↓ Verder omlaag » @ 873,152
+champ « Naam » contenu « House » @ 600,255
+icône ✕ @ 1014,262
+texte « 3:09 » @ 186,342
+texte « 19 passages · 10 verschillende delen » @ 417,347
+bouton ■ «  Stoppen » @ 954,377
+texte « Volume: −8,0, het gebruikelijke volume van je stijl » @ 498,375
+texte « details » @ 761,411
+bouton « ? » @ 825,410
+interrupteur « Ook het nummer hernoemen » [non coché] @ 600,486

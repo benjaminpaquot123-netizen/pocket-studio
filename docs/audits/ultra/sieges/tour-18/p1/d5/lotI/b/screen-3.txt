@@ -1,0 +1,61 @@
+Écran 3 (1035x1243)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « ta część » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Oś czasu » [désactivé] @ 93,186
+onglet « Części » [sélectionné] @ 219,186
+titre « UTWÓR » @ 125,279
+bouton « ? » @ 187,279
+texte « Oś czasu układa twoje części po kolei, każdą z jej długością w taktach. Dodaj je po kolei. » @ 263,340
+texte « Dodaj: » @ 74,394
+bouton « + A » @ 96,457
+bouton « + Nowa część (kopia A) » @ 316,457
+bouton « + Nowa pusta część » @ 182,538
+bouton (barres de son) «   Co gra w utworze » @ 263,622
+titre « USTAWIENIA UTWORU » @ 263,688
+bouton « zatrzymaj » [sélectionné] @ 230,754
+bouton « od nowa » @ 383,754
+texte « Na końcu: » @ 92,754
+texte « Podczas odtwarzania: » @ 153,817
+bouton « podążaj za utworem » [sélectionné] @ 170,868
+bouton « zostań na mojej części » [coupé] @ 183,917
+titre « KLOCKI » @ 633,279
+bouton « ? » @ 695,279
+texte « Klocek = perkusja, acid i nuty części. Z nich składają się części utworu. Dotknij jednego, żeby go edytować, przytrzymaj i przeciągnij, żeby go przesunąć. » @ 771,367
+bouton « 8 » [sélectionné] @ 663,469
+bouton « 16 » @ 744,469
+bouton « 24 » @ 827,469
+texte « Pokaż: » @ 584,469
+bouton « A 1 takt » @ 600,559
+bouton « B pusty » @ 714,559
+bouton « C pusty » @ 828,559
+bouton « D pusty » @ 942,559
+bouton « E pusty » @ 600,656
+bouton « F pusty » @ 714,656
+bouton « G pusty » @ 828,656
+bouton « H pusty » @ 942,656
+bouton (crayon) « Nazwa » @ 600,750
+bouton + « Nowy » @ 714,750
+bouton (deux feuilles) « Duplikuj » @ 828,750
+bouton (poubelle et traits) « Wyczyść » @ 942,750
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 517,955
+icône (dossier ouvert) « Utwory » @ 48,1027
+icône ↶ « Cofnij » [désactivé] @ 220,1027
+icône ↷ « Ponów » [désactivé] @ 386,1027
+bouton ▶ « utwór » @ 552,1027
+texte « 120 Tempo » @ 724,1027
+icône (trois points reliés) « Udostępnij » @ 900,1027
+onglet (ligne brisée et points) « Struktura » [sélectionné] @ 99,1123
+onglet (touches de piano) « Dźwięki » @ 309,1123
+onglet (curseurs) « Miks » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Więcej » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Zanotuj » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Tryb uwag » @ 385,1213

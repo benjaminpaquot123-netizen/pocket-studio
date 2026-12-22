@@ -1,0 +1,37 @@
+Écran 101 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (Clap (pad 16))용 » @ 134,76
+onglet ◎ « 킥 » @ 62,135
+onglet ○ « 스네어 » @ 180,135
+onglet (main) « 클랩 » @ 307,135
+onglet (points en rond) « 클로즈드 하이햇 » @ 470,135
+titre « 사운드 » @ 93,222
+icône ← @ 78,288
+texte « 킷의 다른 사운드 » @ 330,288
+bouton (disque) « 킥 » @ 294,384
+icône ☆ @ 386,384
+bouton « 넣기 » @ 478,384
+bouton (disque) « 킥 2 » @ 294,492
+icône ☆ @ 386,492
+bouton « 넣기 » @ 478,492
+bouton (disque) « 스네어 » @ 294,600
+icône ☆ @ 386,600
+bouton « 넣기 » @ 478,600
+bouton (disque) « 스네어 2 » @ 294,708
+icône ☆ @ 386,708
+bouton « 넣기 » @ 478,708
+bouton (disque) « 클랩 » @ 294,816
+icône ★ @ 386,816
+bouton « 넣기 » @ 478,816
+bouton (disque) « 하이햇 » @ 294,924
+icône ☆ @ 386,924
+bouton « 넣기 » @ 478,924
+bouton (disque) « 오픈 하이햇 » @ 294,1032
+icône ☆ @ 386,1032
+bouton « 넣기 » @ 478,1032
+bouton (disque) « 심벌 » @ 294,1140
+icône ☆ @ 386,1140
+bouton « 넣기 » @ 478,1140
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 16 (Clap (pad 16))에 넣어요. » @ 294,1227

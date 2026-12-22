@@ -1,0 +1,33 @@
+Écran 30 (588x1278)
+dessin @ 294,36
+texte « Parte 2 · E · Groove 2 » @ 188,96
+texte « Chiudi » @ 512,108
+texte « 7 batt. » @ 57,129
+texte « Ritorna in più punti del brano (2). Modifica: » @ 237,174
+bouton (étincelles) « Solo questa » @ 156,246
+bouton (crayon) « Tutte le 2 » @ 432,246
+bouton (barres de son) « Fill alla fine » @ 156,345
+bouton ❚❚ « Break dopo · 4 batt. » @ 432,345
+bouton ❚❚ « Break dopo · 8 batt. » @ 156,444
+bouton (courbe qui monte) « Build-up prima · 4 batt. » @ 432,444
+bouton (courbe qui monte) « Build-up prima · 8 batt. » @ 156,543
+bouton (haut-parleur et ondes) « Fade in » @ 432,543
+bouton (haut-parleur et une onde) « Fade out » @ 156,642
+bouton (drapeau) « Aggiungi un finale » @ 432,642
+bouton + « Aggiungi una strofa » @ 156,741
+texte « Energia: 3 » @ 75,813
+bouton « 1 · pad » @ 81,879
+bouton « 2 · + basso » @ 229,879
+bouton « 3 · + batteria » [sélectionné] @ 407,879
+bouton « 4 · a tutta » @ 96,960
+texte « Lunghezza » @ 80,1026
+champ « battute » contenu « 7 » @ 364,1105
+icône ✕ @ 411,1112
+icône − @ 60,1105
+icône + @ 141,1105
+texte « ×2 » @ 229,1105
+texte « OK » [désactivé] @ 499,1105
+texte « Parte » @ 50,1184
+icône (crayon) « Rinomina » [coupé] @ 108,1246
+icône ↑ « Sposta su » [coupé] @ 284,1246
+icône ↓ « Sposta giù » [coupé] @ 467,1246

@@ -1,0 +1,25 @@
+Écran 96 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (Clap (pad 16))용 » @ 134,76
+bouton ★ « 즐겨찾기 사운드 2개 » › @ 294,132
+bouton (neuf points) « 기본 사운드 사운드 8개 » › @ 294,230
+bouton (neuf points) « 킷의 다른 사운드 사운드 8개 » › @ 294,330
+bouton (cotillons) « 파티 사운드 22개 » › @ 294,430
+bouton (disque) « House 사운드 20개 » › @ 294,530
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 16 (Clap (pad 16))에 넣어요. » @ 294,613
+titre « 사운드 팩 » @ 127,728
+bouton « ? » @ 191,728
+texte « 원할 때만 다운로드하세요. 팩은 지워서 공간을 확보할 수 있어요. » @ 291,776
+bouton (nuage et flèche) «  모두 다운로드 (팩 82개, 334.1 MB) » @ 294,838
+texte « 모던 808 » @ 90,908
+texte « 삭제 » @ 502,922
+texte « 사운드 72개 · 기기에 1.8 MB » @ 157,940
+bouton (notes sur une pile) « 소리 보기 » › @ 294,1012
+texte « Acid house » @ 106,1088
+texte « 삭제 » @ 502,1102
+texte « 사운드 116개 · 기기에 1.9 MB » @ 159,1120
+bouton (notes sur une pile) « 소리 보기 » › @ 294,1192
+texte « Acid techno » [coupé] @ 110,1264
+bouton « 다운로드 » [coupé] @ 471,1265

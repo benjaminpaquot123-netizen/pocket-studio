@@ -1,0 +1,609 @@
+#0 SIEGE lang=pl device=phoneLand font=100 mode=simple theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.5 simule_s=2.4 jvm_s=21.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE fe42e6a602 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 941 426
+#1 DOIGT scroll_hint « ↓ jeszcze 8 »
+#2 ROUTE welcome | MODE simple | EMPREINTE 460adc936d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 600 440 600 120
+#2 DOIGT rien
+#3 ROUTE welcome | MODE simple | EMPREINTE cc018be9dc | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 600 440 600 120
+#3 DOIGT rien
+#4 ROUTE welcome | MODE simple | EMPREINTE 439a841b92 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 600 120 600 440
+#4 DOIGT rien
+#5 ROUTE welcome | MODE simple | EMPREINTE cc018be9dc | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 600 61
+#5 DOIGT welcome_guided « Zrób mi utwór »
+#6 ROUTE mode_step | MODE simple | EMPREINTE f5a36c5c81 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 319 279
+#6 DOIGT mode_card_simple « Prosty »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 41c3f734f1 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 600 330
+#7 DOIGT wizard_family_calm « Spokojnie (Chill, Lo-fi) »
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE d2ddc5f962 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 600 470
+#8 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#9 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0f2b1922cc | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Lo-fi hip-hop » 4.22:1 (needs 4.5:1, 16 sp)
+#9 > glisse 600 440 600 250
+#9 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#10 ROUTE dialogue:wizard | MODE simple | EMPREINTE bd026cf726 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 628 365
+#10 DOIGT wizard_style_play_lofi «  Utwórz i posłuchaj »
+#11 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE cb31755731 | project=p-5a6d9d25 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 LAYOUT CUT « Mój utwór » drawn past its parent's edge (down, 19 dp shown of 24)
+#11 LAYOUT CUT « Rytm » drawn past its parent's edge (down, 19 dp shown of 24)
+#11 LAYOUT CUT « Klawiatura » drawn past its parent's edge (down, 19 dp shown of 24)
+#11 LAYOUT CUT « Miks » drawn past its parent's edge (down, 19 dp shown of 24)
+#11 LAYOUT CONTRAST « Mój utwór » 2.12:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Rytm » 3.01:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Klawiatura » 3.37:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Miks » 3.08:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Udostępnij » 2.55:1 (needs 4.5:1, 16 sp)
+#11 > touche 363 42
+#11 DOIGT top_projects « Lo-fi hip-hop »
+#12 ROUTE dialogue:projects | MODE simple | EMPREINTE d2070c3dad | project=p-5a6d9d25 no tuto
+#12 SON Son : le morceau joue (partie « A »).
+#12 LAYOUT CONTRAST « Udostępnij mój utwór » 4.22:1 (needs 4.5:1, 14 sp)
+#12 > touche 1086 386
+#12 DOIGT project_menu_p-5a6d9d25
+#13 ROUTE dialogue:project_opening_p-5a6d9d25 | MODE simple | EMPREINTE 33510e3637 | project=p-5a6d9d25 no tuto
+#13 SON Son : le morceau joue (partie « A »).
+#13 > touche 985 204
+#13 DOIGT #1937 « Duplikuj »
+#14 ROUTE dialogue:projects | MODE simple | EMPREINTE d2070c3dad | project=p-5a6d9d25 no tuto
+#14 SON Son : le morceau joue (partie « A »).
+#14 > glisse 600 440 600 200
+#14 DOIGT project_p-5a6d9d25 « Lo-fi hip-hop »
+#15 ROUTE dialogue:projects | MODE simple | EMPREINTE d988b97b92 | project=p-5a6d9d25 no tuto
+#15 SON Son : le morceau joue (partie « A »).
+#15 > attends 3
+#16 ROUTE dialogue:projects | MODE simple | EMPREINTE d988b97b92 | project=p-5a6d9d25 no tuto
+#16 SON Son : le morceau joue (partie « A »).
+#16 > touche 1086 347
+#16 DOIGT project_menu_p-5a6d9d25
+#17 ROUTE dialogue:project_opening_p-5a6d9d25 | MODE simple | EMPREINTE cc178ba19d | project=p-5a6d9d25 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 985 204
+#17 DOIGT #1990 « Duplikuj »
+#18 ROUTE dialogue:projects | MODE simple | EMPREINTE 50f43b0c0e | project=p-5a6d9d25 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 > glisse 600 440 600 150
+#18 DOIGT rien
+#19 ROUTE dialogue:projects | MODE simple | EMPREINTE 386f490241 | project=p-5a6d9d25 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 > touche 1086 378
+#19 DOIGT project_menu_p-70c46177
+#20 ROUTE dialogue:project_delete_p-70c46177 | MODE simple | EMPREINTE bdb6708b39 | project=p-5a6d9d25 no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 > touche 985 204
+#20 DOIGT #2043 « Zmień nazwę »
+#20 DIALOGUE 0.7 s
+#21 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE cc0e6c6fd1 | project=p-5a6d9d25 no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 > touche 774 242
+#21 DOIGT name_clear
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 594de7e475 | project=p-5a6d9d25 no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 > ecris Muzeum mocna
+#22 DIALOGUE 0.2 s
+#23 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE e4127e1f07 | project=p-5a6d9d25 no tuto
+#23 SON Son : le morceau joue (partie « C »).
+#23 > touche 766 389
+#23 DOIGT project_rename_ok « OK »
+#23 DIALOGUE 0.4 s
+#24 ROUTE dialogue:projects | MODE simple | EMPREINTE 7c62c34591 | project=p-5a6d9d25 no tuto
+#24 SON Son : le morceau joue (partie « C »).
+#24 > glisse 600 330 600 480
+#24 DOIGT project_p-5a6d9d25 « Lo-fi hip-hop »
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:projects | MODE simple | EMPREINTE 2f05128987 | project=p-5a6d9d25 no tuto
+#25 SON Son : le morceau joue (partie « C »).
+#25 > glisse 600 330 600 520
+#25 DOIGT project_p-c5af066e « Lo-fi hip-hop (copie 2) »
+#25 DIALOGUE 0.3 s
+#26 ROUTE dialogue:projects | MODE simple | EMPREINTE fd7834925c | project=p-5a6d9d25 no tuto
+#26 SON Son : le morceau joue (partie « C »).
+#26 > touche 1086 468
+#26 DOIGT project_menu_p-c5af066e
+#26 DIALOGUE 0.3 s
+#27 ROUTE dialogue:project_delete_p-c5af066e | MODE simple | EMPREINTE 7fca0014fc | project=p-5a6d9d25 no tuto
+#27 SON Son : le morceau joue (partie « C »).
+#27 > touche 985 384
+#27 DOIGT project_delete_p-c5af066e « Usuń »
+#27 DIALOGUE 0.3 s
+#28 ROUTE dialogue:projects | MODE simple | EMPREINTE 9f815c467f | project=p-5a6d9d25 no tuto
+#28 SON Son : le morceau joue (partie « C »).
+#28 LAYOUT CONTRAST « Anuluj » 3.29:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « OK » 3.29:1 (needs 4.5:1, 14 sp)
+#28 > touche 983 339
+#28 DOIGT project_undo_delete « Anuluj »
+#28 DIALOGUE 0.2 s
+#29 ROUTE dialogue:projects | MODE simple | EMPREINTE fd7834925c | project=p-5a6d9d25 no tuto
+#29 SON Son : le morceau joue (partie « C »).
+#29 > attends 2
+#29 DIALOGUE 0.2 s
+#30 ROUTE dialogue:projects | MODE simple | EMPREINTE fd7834925c | project=p-5a6d9d25 no tuto
+#30 SON Son : le morceau joue (partie « C »).
+#30 > touche 400 354
+#30 DOIGT project_p-70c46177 « Muzeum mocna »
+#30 DIALOGUE 0.7 s
+#31 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9cfc4d0702 | project=p-70c46177 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Zrób go po swojemu: inny dźwięk melodii albo perkusji. » 3.03:1 (needs 4.5:1, 14 sp)
+#31 > touche 75 114
+#31 DOIGT top_tempo « Tempo: 84 uderzeń na minutę »
+#32 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 922e3f23c8 | project=p-70c46177 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT OVERLAP « Tempo » over the touchable « Zamknij panel » (73 x 28 dp)
+#32 LAYOUT OVERLAP « ? » over the touchable « Zamknij panel » (7 x 15 dp)
+#32 LAYOUT OVERLAP « 84 » over the touchable « Zamknij panel » (47 x 43 dp)
+#32 LAYOUT OVERLAP «  BPM » over the touchable « Zamknij panel » (39 x 24 dp)
+#32 LAYOUT OVERLAP « Zamknij » over the touchable « Zamknij panel » (55 x 20 dp)
+#32 LAYOUT OVERLAP « 1 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 2 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 3 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 4 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 5 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 6 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 7 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 8 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 9 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « 0 » over the touchable « Zamknij panel » (14 x 27 dp)
+#32 LAYOUT OVERLAP « OK » over the touchable « Zamknij panel » (33 x 27 dp)
+#32 LAYOUT OVERLAP « Od 40 do 300 » over the touchable « Zamknij panel » (93 x 20 dp)
+#32 LAYOUT OVERLAP « 70 » over the touchable « Zamknij panel » (21 x 19 dp)
+#32 LAYOUT OVERLAP « 90 » over the touchable « Zamknij panel » (21 x 19 dp)
+#32 LAYOUT OVERLAP « 120 » over the touchable « Zamknij panel » (32 x 19 dp)
+#32 LAYOUT OVERLAP « 140 » over the touchable « Zamknij panel » (32 x 19 dp)
+#32 LAYOUT OVERLAP « 174 » over the touchable « Zamknij panel » (32 x 19 dp)
+#32 LAYOUT OVERLAP « ½ » over the touchable « Zamknij panel » (14 x 24 dp)
+#32 LAYOUT OVERLAP « ×2 » over the touchable « Zamknij panel » (21 x 24 dp)
+#32 LAYOUT OVERLAP « Wystukaj tempo » over the touchable « Zamknij panel » (125 x 24 dp)
+#32 LAYOUT OVERLAP « Dotykaj tu na każde uderzenie: tempo się dopasuje. » over the touchable « Zamknij panel » (229 x 36 dp)
+#32 LAYOUT CONTRAST « Zamknij » 4.22:1 (needs 4.5:1, 14 sp)
+#32 > touche 838 297
+#32 DOIGT tempo_preset_120 « 120 »
+#33 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6992a207cf | project=p-70c46177 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 316 342
+#33 DOIGT simple_track_drums « Perkusja »
+#34 ROUTE dialogue:kit_sheet | MODE simple | EMPREINTE beef48d0e2 | project=p-70c46177 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « Zestaw perkusyjny » over the touchable « Zamknij panel » (203 x 28 dp)
+#34 LAYOUT OVERLAP « Dotknij zestawu: zastąpi dźwięki 16 padów. Cofnij je przywróci. » over the touchable « Zamknij panel » (385 x 18 dp)
+#34 LAYOUT OVERLAP « W aplikacji » over the touchable « Zamknij panel » (74 x 20 dp)
+#34 LAYOUT OVERLAP « Studio » over the touchable « Zamknij panel » (43 x 20 dp)
+#34 LAYOUT OVERLAP « Klasyczny » over the touchable « Zamknij panel » (68 x 20 dp)
+#34 LAYOUT OVERLAP « Trap (808) » over the touchable « Zamknij panel » (72 x 20 dp)
+#34 LAYOUT OVERLAP « Drill (808) » over the touchable « Zamknij panel » (67 x 20 dp)
+#34 LAYOUT OVERLAP « Drum & bass » over the touchable « Zamknij panel » (85 x 20 dp)
+#34 LAYOUT OVERLAP « Pobrane paczki » over the touchable « Zamknij panel » (104 x 20 dp)
+#34 > touche 369 438
+#34 DOIGT kit_choice_kitdnb:jump_up « Drum & bass »
+#35 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 587ec0e937 | project=p-70c46177 no tuto
+#35 SON Son : le pad « Kick studyjny » sonne.
+#35 LAYOUT OVERLAP « Muzeum mocna » over « Gotowe: zestaw Drum & bass na 16 padach » (123 x 19 dp)
+#35 LAYOUT OVERLAP « Zapisano » over « Gotowe: zestaw Drum & bass na 16 padach » (58 x 18 dp)
+#35 LAYOUT OVERLAP « Muzeum mocna » over the touchable « Zamknij » (125 x 19 dp)
+#35 LAYOUT OVERLAP « Zapisano » over the touchable « Zamknij » (58 x 18 dp)
+#35 LAYOUT CONTRAST « Dotknij „● Nagraj moją melodię” i zagraj kilka nut: klawiatura zostaje w skali, żadnej fałszywej nuty. » 2.61:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT LABEL « done_bar » touchable without text nor description
+#35 > touche 542 42
+#35 DOIGT done_undo « Anuluj »
+#36 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ef2d5cdab3 | project=p-70c46177 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « NA POCZĄTEK » 3.90:1 (needs 4.5:1, 12 sp)
+#36 > touche 783 42
+#36 DOIGT top_redo
+#37 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE aebafc4ec9 | project=p-70c46177 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 1155 42
+#37 DOIGT top_more
+#38 ROUTE ? | MODE simple | EMPREINTE 54cafe8e98 | project=p-70c46177 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CUT « Mój utwór » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#38 LAYOUT CUT « Rytm » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#38 LAYOUT CUT « Klawiatura » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#38 LAYOUT CUT « Miks » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#38 LAYOUT CONTRAST « Mój utwór » 3.15:1 (needs 4.5:1, 16 sp)
+#38 LAYOUT CONTRAST « Klawiatura » 3.42:1 (needs 4.5:1, 16 sp)
+#38 > glisse 660 390 660 230
+#38 DOIGT rien
+#39 ROUTE ? | MODE simple | EMPREINTE 1b8b6376c5 | project=p-70c46177 no tuto
+#39 SON Son : rien ne joue.
+#39 > appui-long 180 30
+#39 DOIGT top_projects « Muzeum mocna »
+#39 DIALOGUE 0.3 s
+#40 ROUTE ? | MODE simple | EMPREINTE 279a6bc643 | project=p-70c46177 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CUT « Rytm » lines cut (taller than its box)
+#40 LAYOUT CONTRAST « Nazwa utworu » 4.22:1 (needs 4.5:1, 13 sp)
+#40 > ecris Muzeum głośno
+#40 DIALOGUE 0.2 s
+#41 ROUTE ? | MODE simple | EMPREINTE 5eb08e7a70 | project=p-70c46177 no tuto
+#41 SON Son : rien ne joue.
+#41 > retour
+#41 RETOUR
+#41 DIALOGUE 0.3 s
+#42 ROUTE ? | MODE simple | EMPREINTE 5eb08e7a70 | project=p-70c46177 no tuto
+#42 SON Son : rien ne joue.
+#42 > retour
+#42 RETOUR
+#43 ROUTE ? | MODE simple | EMPREINTE 5eb08e7a70 | project=p-70c46177 no tuto
+#43 SON Son : rien ne joue.
+#43 RIEN NE CHANGE (3 écrans identiques)
+#43 > retour
+#43 RETOUR
+#44 ROUTE ? | MODE simple | EMPREINTE ea281db4f4 | project=p-70c46177 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 1141 298
+#44 DOIGT rename_project_ok « OK »
+#45 ROUTE ? | MODE simple | EMPREINTE 6cb17835dc | project=p-70c46177 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 40 42
+#45 DOIGT top_projects « Muzeum głośno »
+#46 ROUTE dialogue:projects | MODE simple | EMPREINTE 94c177588e | project=p-70c46177 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 1086 386
+#46 DOIGT project_menu_p-70c46177
+#47 ROUTE dialogue:project_opening_p-70c46177 | MODE simple | EMPREINTE c81452a7f2 | project=p-70c46177 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 985 204
+#47 DOIGT #3229 « Duplikuj »
+#48 ROUTE dialogue:projects | MODE simple | EMPREINTE 94c177588e | project=p-70c46177 no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 600 330 600 510
+#48 DOIGT project_p-70c46177 « Muzeum głośno »
+#49 ROUTE dialogue:projects | MODE simple | EMPREINTE 0e453ddd05 | project=p-70c46177 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 1086 354
+#49 DOIGT project_menu_p-0608bb5f
+#50 ROUTE dialogue:project_delete_p-0608bb5f | MODE simple | EMPREINTE 8b19098044 | project=p-70c46177 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 985 420
+#50 DOIGT project_delete_p-0608bb5f « Usuń »
+#51 ROUTE dialogue:projects | MODE simple | EMPREINTE a427bec8aa | project=p-70c46177 no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 600 500 600 160
+#51 DOIGT project_p-70c46177 « Muzeum głośno »
+#52 ROUTE dialogue:projects | MODE simple | EMPREINTE 7899ef6874 | project=p-70c46177 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 600 400 600 490
+#52 DOIGT project_p-5a6d9d25 « Lo-fi hip-hop »
+#53 ROUTE dialogue:projects | MODE simple | EMPREINTE be9a7e95ac | project=p-70c46177 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 1086 482
+#53 DOIGT project_menu_p-5a6d9d25
+#54 ROUTE dialogue:project_opening_p-5a6d9d25 | MODE simple | EMPREINTE 6fd0bad5fa | project=p-70c46177 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 962 132
+#54 DOIGT #3326 « Zmień nazwę »
+#54 DIALOGUE 0.3 s
+#55 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 9a9857251d | project=p-70c46177 no tuto
+#55 SON Son : rien ne joue.
+#55 > ecris Muzeum spokojnie
+#55 DIALOGUE 0.2 s
+#56 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 90fbe0949e | project=p-70c46177 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 766 389
+#56 DOIGT project_rename_ok « OK »
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:projects | MODE simple | EMPREINTE 3f304a270f | project=p-70c46177 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 1086 402
+#57 DOIGT project_menu_p-c5af066e
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:project_delete_p-c5af066e | MODE simple | EMPREINTE 8b19098044 | project=p-70c46177 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 985 420
+#58 DOIGT project_delete_p-c5af066e « Usuń »
+#58 DIALOGUE 0.3 s
+#59 ROUTE dialogue:projects | MODE simple | EMPREINTE b652bf82c1 | project=p-70c46177 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 170 470
+#59 DOIGT project_trash « ▸ Kosz (3) »
+#59 DIALOGUE 0.2 s
+#60 ROUTE dialogue:projects | MODE simple | EMPREINTE d35466c280 | project=p-70c46177 no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 600 480 600 330
+#60 DOIGT project_trash « ▾ Kosz (3) »
+#60 DIALOGUE 0.2 s
+#61 ROUTE dialogue:projects | MODE simple | EMPREINTE f5efe79a64 | project=p-70c46177 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « Przywróć » 4.22:1 (needs 4.5:1, 14 sp)
+#61 > touche 1078 339
+#61 DOIGT dans:project_deleted « OK »
+#61 DIALOGUE 0.2 s
+#62 ROUTE dialogue:projects | MODE simple | EMPREINTE 7d501dd812 | project=p-70c46177 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « Mój pierwszy bit » 2.92:1 (needs 4.5:1, 16 sp)
+#62 > glisse 600 480 600 330
+#62 DOIGT rien
+#62 DIALOGUE 0.2 s
+#63 ROUTE dialogue:projects | MODE simple | EMPREINTE 73a900beca | project=p-70c46177 no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 600 310 600 530
+#63 DOIGT rien
+#63 DIALOGUE 0.2 s
+#64 ROUTE dialogue:projects | MODE simple | EMPREINTE 8067ab9861 | project=p-70c46177 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 600 310 600 530
+#64 DOIGT project_p-70c46177 « Muzeum głośno »
+#64 DIALOGUE 0.2 s
+#65 ROUTE dialogue:projects | MODE simple | EMPREINTE 6e9f4e2806 | project=p-70c46177 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 400 341
+#65 DOIGT project_p-5a6d9d25 « Muzeum spokojnie »
+#65 DIALOGUE 2.7 s
+#66 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 612ee932ca | project=p-5a6d9d25 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#66 > touche 75 114
+#66 DOIGT top_tempo « Tempo: 84 uderzeń na minutę »
+#67 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 922e3f23c8 | project=p-5a6d9d25 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 652 297
+#67 DOIGT tempo_preset_70 « 70 »
+#68 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 909ed2a2ac | project=p-5a6d9d25 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 40 42
+#68 DOIGT top_projects « Muzeum spokojnie »
+#69 ROUTE dialogue:projects | MODE simple | EMPREINTE fe17fbb00d | project=p-5a6d9d25 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 1100 246
+#69 DOIGT help_Moje pliki « Co to jest „Moje pliki”? »
+#69 AIDE help_Moje
+#70 ROUTE dialogue:« Moje pliki » | MODE simple | EMPREINTE 85b4617ecf | project=p-5a6d9d25 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 934 369
+#70 DOIGT #4082 « Jasne »
+#71 ROUTE dialogue:projects | MODE simple | EMPREINTE fe17fbb00d | project=p-5a6d9d25 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 400 360
+#71 DOIGT project_p-5a6d9d25 « Muzeum spokojnie »
+#72 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 909ed2a2ac | project=p-5a6d9d25 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 1155 114
+#72 DOIGT help_labels_button « Podpisz ekran »
+#72 AIDE help_labels_button
+#73 ROUTE help_labels | MODE simple | EMPREINTE 131548ac7c | project=p-5a6d9d25 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CUT « Przewodnik: na jakim etapie jest twój utwór » ellipsized (« … »)
+#73 LAYOUT OVERLAP « Więcej opcji » over « Plik albo wideo » (77 x 18 dp)
+#73 LAYOUT OVERLAP « Części i ścieżki » over the touchable « Zwiń » (79 x 7 dp)
+#73 LAYOUT OVERLAP « Rytm » over the touchable « Tempo: 70 uderzeń na minutę Zmień tempo » (32 x 10 dp)
+#73 LAYOUT OVERLAP « Przewodnik: na jakim etapie jest twój utwór » over the touchable « Zmień dźwięk: Perkusja » (8 x 25 dp)
+#73 LAYOUT OVERLAP « Ukryj podpisy » over the touchable « Otwórz Przewodnik zwinięte » (69 x 10 dp)
+#73 LAYOUT OVERLAP « 🐞 Zgłoś błąd » over the touchable « Otwórz Przewodnik zwinięte » (64 x 10 dp)
+#73 LAYOUT CONTRAST « Zmień dźwięk » 3.26:1 (needs 4.5:1, 13 sp)
+#73 > touche 363 91
+#73 DOIGT rien (texte « Moje projekty »)
+#74 ROUTE help_labels | MODE simple | EMPREINTE 131548ac7c | project=p-5a6d9d25 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 363 42
+#74 DOIGT rien
+#75 ROUTE dialogue:projects | MODE simple | EMPREINTE 13d61ef3d4 | project=p-5a6d9d25 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 250 417
+#75 DOIGT project_share_song « Udostępnij mój utwór »
+#75 DIALOGUE 0.6 s
+#76 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE 1ea81b587e | project=p-5a6d9d25 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « Gotowe do udostępnienia? » over the touchable « Zamknij panel » (209 x 24 dp)
+#76 LAYOUT OVERLAP « ↓ Niżej » over the touchable « Zamknij panel » (35 x 17 dp)
+#76 LAYOUT OVERLAP « Nazwa » over the touchable « Zamknij panel » (42 x 18 dp)
+#76 LAYOUT OVERLAP « 3:39 » over the touchable « Zamknij panel » (48 x 27 dp)
+#76 LAYOUT OVERLAP « 17 fragmentów · 7 różnych części » over the touchable « Zamknij panel » (221 x 20 dp)
+#76 LAYOUT OVERLAP « Głośność: −12,0, zwykła głośność twojego stylu » over the touchable « Zamknij panel » (289 x 18 dp)
+#76 LAYOUT OVERLAP «  Słuchaj » over the touchable « Zamknij panel » (55 x 20 dp)
+#76 LAYOUT OVERLAP « Głośność docelowa » over the touchable « Zamknij panel » (130 x 20 dp)
+#76 LAYOUT OVERLAP « Streaming » over the touchable « Zamknij panel » (70 x 20 dp)
+#76 LAYOUT OVERLAP « Klub » over the touchable « Zamknij panel » (32 x 20 dp)
+#76 LAYOUT OVERLAP « Auto (styl) » over the touchable « Zamknij panel » (72 x 20 dp)
+#76 LAYOUT OVERLAP « Wył. » over the touchable « Zamknij panel » (31 x 20 dp)
+#76 LAYOUT OVERLAP « Wszystko gra: żadne solo nie jest włączone, żadna ścieżka wyciszona. » over the touchable « Zamknij panel » (471 x 20 dp)
+#76 LAYOUT CONTRAST « ? » 2.78:1 (needs 4.5:1, 12 sp)
+#76 > touche 921 140
+#76 DOIGT share_more_below « Niżej »
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE b7484bc792 | project=p-5a6d9d25 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « Udostępnij utwór (.zip) » over the touchable « Zamknij panel » (155 x 20 dp)
+#77 LAYOUT OVERLAP « Na inne urządzenie albo jako kopia zapasowa » over the touchable « Zamknij panel » (278 x 18 dp)
+#77 LAYOUT OVERLAP « M4A · do udostępniania » over the touchable « Zamknij panel » (163 x 20 dp)
+#77 LAYOUT OVERLAP « WAV · maks. jakość » over the touchable « Zamknij panel » (134 x 20 dp)
+#77 LAYOUT OVERLAP «   Udostępnij » over the touchable « Zamknij panel » (93 x 24 dp)
+#77 LAYOUT OVERLAP « Moje pliki » over the touchable « Zamknij panel » (65 x 20 dp)
+#77 > touche 600 396
+#77 DOIGT share_go «   Udostępnij »
+#77 DIALOGUE 0.3 s
+#78 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 1c34475573 | project=p-5a6d9d25 no tuto
+#78 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#78 LAYOUT CONTRAST «   11% » 1.49:1 (needs 4.5:1, 14 sp)
+#78 > attends 20
+#78 PARTAGE Muzeum-spokojnie-utwór-20261222-150037.m4a
+#78 DIALOGUE 25.4 s
+#79 ROUTE dialogue:« Udostępnij mój utwór · Muzeum- » | MODE simple | EMPREINTE 95e07438b7 | project=p-5a6d9d25 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 600 158
+#79 DOIGT vue « WhatsApp »
+#79 DIALOGUE 0.3 s
+#80 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 9cbf32bda4 | project=p-5a6d9d25 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 940 436
+#80 DOIGT share_bilan_ok « OK »
+#80 DIALOGUE 0.2 s
+#81 ROUTE help_labels | MODE simple | EMPREINTE 2e975fa0ae | project=p-5a6d9d25 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « Przewodnik: na jakim etapie jest twój utwór » over « Plik albo wideo » (95 x 18 dp)
+#81 > touche 1155 42
+#81 DOIGT rien
+#82 ROUTE help_labels | MODE simple | EMPREINTE 3f339eddb6 | project=p-5a6d9d25 no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « Rytm » over « Plik albo wideo » (32 x 7 dp)
+#82 LAYOUT OVERLAP « Części i ścieżki » over the touchable « Kontynuuj, nowy utwór, Remix… » (55 x 7 dp)
+#82 LAYOUT OVERLAP « Głośności » over the touchable « Otwieraj, twórz, duplikuj, udostępniaj u » (18 x 18 dp)
+#82 LAYOUT OVERLAP « Głośności » over the touchable « Znajdź i udostępnij: M4A, WAV, wideo, .z » (40 x 18 dp)
+#82 LAYOUT OVERLAP « Plik albo wideo » over the touchable « Kontynuuj, nowy utwór, Remix… » (53 x 18 dp)
+#82 LAYOUT CONTRAST « Głośności » 2.08:1 (needs 4.5:1, 13 sp)
+#82 > touche 106 438
+#82 DOIGT help_labels_hide « Ukryj podpisy »
+#82 AIDE help_labels_hide
+#83 ROUTE ? | MODE simple | EMPREINTE be9c339b7c | project=p-5a6d9d25 no tuto
+#83 SON Son : rien ne joue.
+#83 > glisse 660 390 660 230
+#83 DOIGT rien
+#84 ROUTE ? | MODE simple | EMPREINTE 72c759f875 | project=p-5a6d9d25 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 660 397
+#84 DOIGT tool_Aide « Pomoc »
+#85 ROUTE ? | MODE simple | EMPREINTE 024e909847 | project=p-5a6d9d25 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « Więcej » 4.22:1 (needs 4.5:1, 14 sp)
+#85 > glisse 660 390 660 170
+#85 DOIGT rien
+#86 ROUTE ? | MODE simple | EMPREINTE 300218df8b | project=p-5a6d9d25 no tuto
+#86 SON Son : rien ne joue.
+#86 > glisse 660 390 660 170
+#86 DOIGT help_steps « Otwórz Przewodnik mojego utworu »
+#86 AIDE help_steps
+#87 ROUTE ? | MODE simple | EMPREINTE ffff733435 | project=p-5a6d9d25 no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 660 390 660 170
+#87 DOIGT rien
+#88 ROUTE ? | MODE simple | EMPREINTE 6493506d45 | project=p-5a6d9d25 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 660 210 660 390
+#88 DOIGT plus_back « Więcej »
+#89 ROUTE ? | MODE simple | EMPREINTE 6493506d45 | project=p-5a6d9d25 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 660 210 660 390
+#89 DOIGT plus_back « Więcej »
+#90 ROUTE ? | MODE simple | EMPREINTE 6493506d45 | project=p-5a6d9d25 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT CONTRAST « Więcej » 3.80:1 (needs 4.5:1, 14 sp)
+#90 RIEN NE CHANGE (3 écrans identiques)
+#90 > glisse 700 300 700 400
+#90 DOIGT rien
+#91 ROUTE ? | MODE simple | EMPREINTE 8972cafec3 | project=p-5a6d9d25 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « TRYB UWAG » 1.33:1 (needs 4.5:1, 12 sp)
+#91 > glisse 700 260 700 435
+#91 DOIGT rien
+#92 ROUTE ? | MODE simple | EMPREINTE ef7a0eede0 | project=p-5a6d9d25 no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « W całej aplikacji małe „?” obok słowa też je wyjaśnia. » 2.48:1 (needs 4.5:1, 13 sp)
+#92 > glisse 700 260 700 390
+#92 DOIGT rien
+#93 ROUTE ? | MODE simple | EMPREINTE 3d4840ce4f | project=p-5a6d9d25 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 660 264
+#93 DOIGT help_guide « Zobacz ponownie szybkie wprowadzenie »
+#93 AIDE help_guide
+#94 ROUTE dialogue:guide | MODE simple | EMPREINTE 95332e53de | project=p-5a6d9d25 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST « Twórz muzykę na swoim urządzeniu: bity, Acid 303, syntezator, a nawet remiksy ulubionych piosenek. » 3.37:1 (needs 4.5:1, 16 sp)
+#94 LAYOUT CONTRAST « Wszystko zapisuje się samo, przy każdym ruchu. » 4.22:1 (needs 4.5:1, 16 sp)
+#94 LAYOUT CONTRAST « Dalej » 1.74:1 (needs 4.5:1, 14 sp)
+#94 > touche 1107 390
+#94 DOIGT guide_next « Dalej »
+#95 ROUTE dialogue:guide | MODE simple | EMPREINTE b882520714 | project=p-5a6d9d25 no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT CONTRAST « ↶ ↷ Cofnij i ponów: zawsze można wrócić. » 4.22:1 (needs 4.5:1, 16 sp)
+#95 LAYOUT CONTRAST « ● Nagrywanie: to, co grasz (klawiatura, pady, klawiatura MIDI), zapisuje się w rytmie. » 1.60:1 (needs 4.5:1, 16 sp)
+#95 LAYOUT CONTRAST « ▶ Graj i zatrzymuj, na każdym ekranie. » 1.94:1 (needs 4.5:1, 16 sp)
+#95 LAYOUT CONTRAST « Pomiń » 3.21:1 (needs 4.5:1, 14 sp)
+#95 LAYOUT CONTRAST « Wstecz » 3.21:1 (needs 4.5:1, 14 sp)
+#95 LAYOUT CONTRAST « Dalej » 3.21:1 (needs 4.5:1, 14 sp)
+#95 > touche 1107 390
+#95 DOIGT rien
+#96 ROUTE dialogue:guide | MODE simple | EMPREINTE b882520714 | project=p-5a6d9d25 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 1107 390
+#96 DOIGT rien
+#97 ROUTE dialogue:guide | MODE simple | EMPREINTE b882520714 | project=p-5a6d9d25 no tuto
+#97 SON Son : rien ne joue.
+#97 RIEN NE CHANGE (3 écrans identiques)
+#97 > touche 1107 471
+#97 DOIGT guide_next « Dalej »
+#98 ROUTE dialogue:guide | MODE simple | EMPREINTE 3655be8fd2 | project=p-5a6d9d25 no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT CONTRAST « Pomiń » 4.22:1 (needs 4.5:1, 14 sp)
+#98 LAYOUT CONTRAST « Wstecz » 4.22:1 (needs 4.5:1, 14 sp)
+#98 > touche 1107 471
+#98 DOIGT guide_next « Dalej »
+#99 ROUTE dialogue:guide | MODE simple | EMPREINTE 56f37c70d9 | project=p-5a6d9d25 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT CONTRAST « Na gałce: przesuń w górę lub w dół; dwa dotknięcia ją resetują. » 4.17:1 (needs 4.5:1, 16 sp)
+#99 LAYOUT CONTRAST « Pomyłka? ↶ naprawia wszystko, ile razy chcesz. » 1.60:1 (needs 4.5:1, 16 sp)
+#99 LAYOUT CONTRAST « Wstecz » 1.76:1 (needs 4.5:1, 14 sp)
+#99 LAYOUT CONTRAST « Dalej » 1.76:1 (needs 4.5:1, 14 sp)
+#99 > touche 1107 399
+#99 DOIGT guide_next « Dalej »
+#100 ROUTE dialogue:guide | MODE simple | EMPREINTE 10fd016840 | project=p-5a6d9d25 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT CONTRAST « To wprowadzenie znajdziesz znowu w ⋮ › Pomoc. » 1.60:1 (needs 4.5:1, 16 sp)
+#100 LAYOUT CONTRAST « Jazda! » 1.76:1 (needs 4.5:1, 14 sp)
+#100 > touche 1099 399
+#100 DOIGT guide_next « Jazda! »
+#101 ROUTE ? | MODE simple | EMPREINTE 3d4840ce4f | project=p-5a6d9d25 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 1155 42
+#101 DOIGT top_more
+#102 ROUTE ? | MODE simple | EMPREINTE be9c339b7c | project=p-5a6d9d25 no tuto
+#102 SON Son : rien ne joue.
+#102 > glisse 660 390 660 170
+#102 DOIGT rien
+#103 ROUTE ? | MODE simple | EMPREINTE 51c309f26b | project=p-5a6d9d25 no tuto
+#103 SON Son : rien ne joue.
+#103 > glisse 660 390 660 170
+#103 DOIGT tool_Aide « Pomoc »
+#104 ROUTE ? | MODE simple | EMPREINTE e1c5eb52f2 | project=p-5a6d9d25 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 40 42
+#104 DOIGT top_projects « Muzeum spokojnie »
+#105 ROUTE dialogue:projects | MODE simple | EMPREINTE 59ade2f508 | project=p-5a6d9d25 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 600 147
+#105 DOIGT project_new «   Nowy utwór »
+#106 ROUTE dialogue:new_project | MODE simple | EMPREINTE 51660de7c5 | project=p-5a6d9d25 no tuto
+#106 SON Son : rien ne joue.
+#106 > retour
+#106 RETOUR
+#107 ROUTE dialogue:projects | MODE simple | EMPREINTE 59ade2f508 | project=p-5a6d9d25 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 300 495
+#107 DOIGT project_p-70c46177 « Muzeum głośno »
+#108 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 257dfd7f3c | project=p-70c46177 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 1083 35
+#108 DOIGT top_song « Graj utwór »
+#109 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8ef374c1d5 | project=p-70c46177 no tuto
+#109 SON Son : le morceau joue (partie « A »).
+#109 > touche 1155 42
+#109 DOIGT top_more
+#110 ROUTE ? | MODE simple | EMPREINTE 74f6682e4d | project=p-70c46177 no tuto
+#110 SON Son : le morceau joue (partie « A »).
+#110 > appui-long 660 288
+#110 DOIGT plus_projects « Moje projekty »
+#111 ROUTE dialogue:projects | MODE simple | EMPREINTE efd06a122b | project=p-70c46177 no tuto
+#111 SON Son : le morceau joue (partie « A »).
+#111 > fin
+#111 BENCH-VERDICT ok where=seat.fin
+#111 FIN : fin

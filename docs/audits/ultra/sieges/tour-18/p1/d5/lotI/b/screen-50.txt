@@ -1,0 +1,11 @@
+Écran 50 (1035x1243)
+texte « Część 3: co gra Perkusja » @ 387,477
+bouton « A » @ 218,561
+bouton « B » @ 317,561
+bouton « C » @ 417,561
+bouton « D » @ 517,561
+bouton « E » @ 616,561
+bouton « F » @ 715,561
+bouton « G » @ 815,561
+bouton « H » @ 218,645
+texte « Anuluj » @ 808,753

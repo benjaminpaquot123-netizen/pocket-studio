@@ -1,0 +1,10 @@
+Écran 96 (1200x540)
+texte « Górny pasek » @ 131,54
+texte « 📁 Nazwa projektu: dotknij jej, żeby otwierać, tworzyć lub udostępniać projekty. » @ 484,111
+texte « ↶ ↷ Cofnij i ponów: zawsze można wrócić. » @ 279,165
+texte « ● Nagrywanie: to, co grasz (klawiatura, pady, klawiatura MIDI), zapisuje się w rytmie. » @ 515,219
+texte « ▶ Graj i zatrzymuj, na każdym ekranie. » @ 249,273
+texte « ▶ gra cały utwór; „⟳ Pętla” tuż pod nim zapętla część na ekranie. Dotknij tempa, żeby je zmienić, przytrzymaj nazwę projektu, żeby ją zmienić. » @ 600,345
+texte « Pomiń » @ 81,471
+texte « Wstecz » @ 988,471
+bouton « Dalej » @ 1107,471

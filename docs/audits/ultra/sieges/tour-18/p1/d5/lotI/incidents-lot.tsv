@@ -1,0 +1,76 @@
+siege	geste	attente	vu
+a	21	-	lotI/a : 2 gestes en un seul appel : cmd-21.txt, cmd-22.txt
+a	23	-	lotI/a : 2 gestes en un seul appel : cmd-23.txt, cmd-24.txt
+a	28	-	lotI/a : 2 gestes en un seul appel : cmd-28.txt, cmd-29.txt
+a	54	-	lotI/a : 2 gestes en un seul appel : cmd-54.txt, cmd-55.txt
+a	59	-	lotI/a : 2 gestes en un seul appel : cmd-59.txt, cmd-60.txt
+a	61	-	lotI/a : 2 gestes en un seul appel : cmd-61.txt, cmd-62.txt
+a	63	-	lotI/a : 2 gestes en un seul appel : cmd-63.txt, cmd-64.txt
+a	65	-	lotI/a : 3 gestes en un seul appel : cmd-65.txt, cmd-66.txt, cmd-67.txt
+a	68	-	lotI/a : 2 gestes en un seul appel : cmd-68.txt, cmd-69.txt
+a	70	-	lotI/a : 3 gestes en un seul appel : cmd-70.txt, cmd-71.txt, cmd-72.txt
+a	77	-	lotI/a : 2 gestes en un seul appel : cmd-77.txt, cmd-78.txt
+a	80	-	lotI/a : 2 gestes en un seul appel : cmd-80.txt, cmd-81.txt
+a	85	-	lotI/a : 3 gestes en un seul appel : cmd-85.txt, cmd-86.txt, cmd-87.txt
+a	88	-	lotI/a : 2 gestes en un seul appel : cmd-88.txt, cmd-89.txt
+a	94	-	lotI/a : 3 gestes en un seul appel : cmd-94.txt, cmd-95.txt, cmd-96.txt
+a	97	-	lotI/a : 2 gestes en un seul appel : cmd-97.txt, cmd-98.txt
+a	100	-	lotI/a : 4 gestes en un seul appel : cmd-100.txt, cmd-101.txt, cmd-102.txt, cmd-103.txt
+a	104	-	lotI/a : 3 gestes en un seul appel : cmd-104.txt, cmd-105.txt, cmd-106.txt
+a	107	-	lotI/a : 4 gestes en un seul appel : cmd-107.txt, cmd-108.txt, cmd-109.txt, cmd-110.txt
+b	32	-	lotI/b : 2 gestes en un seul appel : cmd-32.txt, cmd-33.txt
+c	29	-	lotI/c : 2 gestes en un seul appel : cmd-29.txt, cmd-30.txt
+c	32	-	lotI/c : 2 gestes en un seul appel : cmd-32.txt, cmd-33.txt
+c	34	-	lotI/c : 3 gestes en un seul appel : cmd-34.txt, cmd-35.txt, cmd-36.txt
+c	39	-	lotI/c : 3 gestes en un seul appel : cmd-39.txt, cmd-40.txt, cmd-41.txt
+c	42	-	lotI/c : 3 gestes en un seul appel : cmd-42.txt, cmd-43.txt, cmd-44.txt
+c	45	-	lotI/c : 3 gestes en un seul appel : cmd-45.txt, cmd-46.txt, cmd-47.txt
+c	51	-	lotI/c : 2 gestes en un seul appel : cmd-51.txt, cmd-52.txt
+c	55	-	lotI/c : 2 gestes en un seul appel : cmd-55.txt, cmd-56.txt
+c	57	-	lotI/c : 2 gestes en un seul appel : cmd-57.txt, cmd-58.txt
+c	59	-	lotI/c : 2 gestes en un seul appel : cmd-59.txt, cmd-60.txt
+c	61	-	lotI/c : 2 gestes en un seul appel : cmd-61.txt, cmd-62.txt
+c	63	-	lotI/c : 3 gestes en un seul appel : cmd-63.txt, cmd-64.txt, cmd-65.txt
+c	66	-	lotI/c : 2 gestes en un seul appel : cmd-66.txt, cmd-67.txt
+c	68	-	lotI/c : 2 gestes en un seul appel : cmd-68.txt, cmd-69.txt
+c	70	-	lotI/c : 3 gestes en un seul appel : cmd-70.txt, cmd-71.txt, cmd-72.txt
+c	73	-	lotI/c : 2 gestes en un seul appel : cmd-73.txt, cmd-74.txt
+c	75	-	lotI/c : 2 gestes en un seul appel : cmd-75.txt, cmd-76.txt
+c	77	-	lotI/c : 2 gestes en un seul appel : cmd-77.txt, cmd-78.txt
+c	82	-	lotI/c : 5 gestes en un seul appel : cmd-82.txt, cmd-83.txt, cmd-84.txt, cmd-85.txt, cmd-86.txt
+c	87	-	lotI/c : 2 gestes en un seul appel : cmd-87.txt, cmd-88.txt
+c	90	-	lotI/c : 2 gestes en un seul appel : cmd-90.txt, cmd-91.txt
+c	93	-	lotI/c : 2 gestes en un seul appel : cmd-93.txt, cmd-94.txt
+c	97	-	lotI/c : 2 gestes en un seul appel : cmd-97.txt, cmd-98.txt
+c	100	-	lotI/c : 3 gestes en un seul appel : cmd-100.txt, cmd-101.txt, cmd-102.txt
+c	104	-	lotI/c : 2 gestes en un seul appel : cmd-104.txt, cmd-105.txt
+c	107	-	lotI/c : 2 gestes en un seul appel : cmd-107.txt, cmd-108.txt
+c	113	-	lotI/c : 2 gestes en un seul appel : cmd-113.txt, cmd-114.txt
+d	10	-	lotI/d : 2 gestes en un seul appel : cmd-10.txt, cmd-11.txt
+d	13	-	lotI/d : 2 gestes en un seul appel : cmd-13.txt, cmd-14.txt
+d	16	-	lotI/d : 2 gestes en un seul appel : cmd-16.txt, cmd-17.txt
+d	18	-	lotI/d : 3 gestes en un seul appel : cmd-18.txt, cmd-19.txt, cmd-20.txt
+d	24	-	lotI/d : 2 gestes en un seul appel : cmd-24.txt, cmd-25.txt
+d	26	-	lotI/d : 2 gestes en un seul appel : cmd-26.txt, cmd-27.txt
+d	33	-	lotI/d : 2 gestes en un seul appel : cmd-33.txt, cmd-34.txt
+d	38	-	lotI/d : 2 gestes en un seul appel : cmd-38.txt, cmd-39.txt
+d	42	-	lotI/d : 2 gestes en un seul appel : cmd-42.txt, cmd-43.txt
+d	45	-	lotI/d : 2 gestes en un seul appel : cmd-45.txt, cmd-46.txt
+d	48	-	lotI/d : 2 gestes en un seul appel : cmd-48.txt, cmd-49.txt
+d	50	-	lotI/d : 2 gestes en un seul appel : cmd-50.txt, cmd-51.txt
+d	54	-	lotI/d : 2 gestes en un seul appel : cmd-54.txt, cmd-55.txt
+d	56	-	lotI/d : 2 gestes en un seul appel : cmd-56.txt, cmd-57.txt
+d	62	-	lotI/d : 2 gestes en un seul appel : cmd-62.txt, cmd-63.txt
+d	64	-	lotI/d : 4 gestes en un seul appel : cmd-64.txt, cmd-65.txt, cmd-66.txt, cmd-67.txt
+d	68	-	lotI/d : 5 gestes en un seul appel : cmd-68.txt, cmd-69.txt, cmd-70.txt, cmd-71.txt, cmd-72.txt
+d	73	-	lotI/d : 4 gestes en un seul appel : cmd-73.txt, cmd-74.txt, cmd-75.txt, cmd-76.txt
+d	77	-	lotI/d : 4 gestes en un seul appel : cmd-77.txt, cmd-78.txt, cmd-79.txt, cmd-80.txt
+d	81	-	lotI/d : 2 gestes en un seul appel : cmd-81.txt, cmd-82.txt
+d	84	-	lotI/d : 2 gestes en un seul appel : cmd-84.txt, cmd-85.txt
+d	86	-	lotI/d : 3 gestes en un seul appel : cmd-86.txt, cmd-87.txt, cmd-88.txt
+d	90	-	lotI/d : 4 gestes en un seul appel : cmd-90.txt, cmd-91.txt, cmd-92.txt, cmd-93.txt
+d	100	-	lotI/d : 2 gestes en un seul appel : cmd-100.txt, cmd-101.txt
+d	102	-	lotI/d : 4 gestes en un seul appel : cmd-102.txt, cmd-103.txt, cmd-104.txt, cmd-105.txt
+d	106	-	lotI/d : 2 gestes en un seul appel : cmd-106.txt, cmd-107.txt
+d	108	-	lotI/d : 5 gestes en un seul appel : cmd-108.txt, cmd-109.txt, cmd-110.txt, cmd-111.txt, cmd-112.txt
+f	5	-	lotI/f : 2 gestes en un seul appel : cmd-5.txt, cmd-6.txt

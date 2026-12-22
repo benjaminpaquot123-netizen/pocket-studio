@@ -1,0 +1,11 @@
+Écran 1 (1200x540)
+bouton « 🇵🇱   Polski » ⌄ @ 933,78
+texte « BenStudio » @ 392,168
+texte « Twoje studio muzyczne w kieszeni. » @ 463,213
+texte « Witaj! Twórz muzykę na swoim urządzeniu. Od czego zaczynamy? » @ 600,270
+bouton (étincelles) « Zrób mi utwór Aplikacja komponuje, ty słuchasz i zmieniasz. » [coupé] @ 600,348
+bouton « ↓ jeszcze 8 » @ 941,426
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

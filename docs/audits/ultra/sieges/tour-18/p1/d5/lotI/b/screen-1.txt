@@ -1,0 +1,14 @@
+Écran 1 (1035x1243)
+texte « BenStudio » @ 224,72
+texte « Co chcesz zrobić? » @ 283,132
+bouton ✓ « Kontynuuj Pro Mój pierwszy bit Pętla 1 takt Zapisano przed chwilą » → @ 518,294
+bouton (étincelles) « Nowy utwór Styl jednym dotknięciem albo „Zrób mi utwór”. » → @ 518,495
+bouton (dossier ouvert) « Moje projekty Otwórz inny utwór, skopiuj go lub zmień nazwę. » → @ 518,651
+bouton (quatre vagues) « Remix Rozdzielanie ścieżek: perkusja, bas, wokal i reszta. » → @ 518,807
+bouton (grille de pads) « Pad Live NOWOŚĆ Pady gotowe do gry, twoje dźwięki, efekty live. Gra od razu. » → @ 518,963
+bouton ★ ★ ★ → « Wyzwania Posłuchaj rytmu, powtórz go na padach: zdobywaj gwiazdki. » [coupé] @ 518,1070
+bouton « ↓ jeszcze 4 » @ 858,1129
+texte « ●  REC » @ 807,1213
+texte « ✎  Zanotuj » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Tryb uwag » @ 385,1213

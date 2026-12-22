@@ -1,0 +1,14 @@
+Écran 99 (1200x540)
+dessin @ 600,36
+champ « Naam » contenu « House » @ 600,118
+icône ✕ @ 1014,123
+texte « 3:09 » @ 186,203
+texte « 19 passages · 10 verschillende delen » @ 417,208
+bouton ▶ «  Luisteren » [coupé] @ 949,224
+texte « Volume: −8,0, het gebruikelijke volume van je stijl » [coupé] @ 493,234
+bouton « M4A · om te delen » @ 267,300
+bouton « WAV · max. kwaliteit » @ 525,300
+bouton « FLAC (verliesvrij, licht) » [sélectionné] @ 807,300
+bouton (trois points reliés) «   Delen » @ 600,396
+bouton (dossier) « Mijn bestanden » › @ 578,498
+bouton « ? » @ 1028,498

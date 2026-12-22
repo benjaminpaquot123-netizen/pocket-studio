@@ -1,0 +1,6 @@
+Écran 47 (1200x540)
+texte « Zmień nazwę » @ 985,132
+texte « Duplikuj » @ 985,204
+texte « Udostępnij utwór (.zip) » @ 985,276
+texte « Kopia sprzed tej sesji » @ 985,348
+texte « Usuń » @ 985,420

@@ -1,0 +1,16 @@
+Écran 32 (540x1170)
+dessin @ 270,36
+texte « इसका साउंड: सिंथ » @ 145,108
+texte « बंद करो » @ 466,108
+texte « एक साउंड पर टैप करो: ये पूरे गाने में इस ट्रैक का साउंड बदल देगा। » @ 249,172
+icône ← @ 60,237
+texte « बेस » @ 306,237
+bouton (vagues) (dents de scie) « गोल बेस ब्राइट · लंबा खिंचा » @ 270,328
+bouton (vagues) (zigzag) « सब बेस सॉफ़्ट · लंबा खिंचा » @ 270,427
+bouton (vagues) (dents de scie) « Reese बेस ब्राइट · लंबा खिंचा » @ 270,526
+bouton (vagues) (dents de scie) « मॉडर्न reese ब्राइट · भारी » @ 270,625
+bouton (vagues) (dents de scie) « Wobble बेस ब्राइट · लंबा खिंचा » @ 270,724
+bouton (vagues) (dents de scie) « बोलता बेस ब्राइट · लंबा खिंचा » @ 270,823
+bouton (vagues) (dents de scie) « Growl बेस ब्राइट · भारी » @ 270,922
+bouton (vagues) (dents de scie) « DnB reese ब्राइट · भारी » @ 270,1021
+bouton (vagues) (créneaux) « Riddim बेस खोखला · लंबा खिंचा » @ 270,1120

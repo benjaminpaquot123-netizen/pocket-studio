@@ -1,0 +1,13 @@
+Écran 59 (1035x1243)
+texte « Wstaw po części 3 » @ 325,477
+bouton « A » @ 208,561
+bouton « B » @ 307,561
+bouton « C » @ 407,561
+bouton « D » @ 507,561
+bouton « E » @ 606,561
+bouton « F » @ 705,561
+bouton « G » @ 805,561
+bouton « H » @ 208,645
+bouton « + Nowa część (kopia B) » @ 422,645
+bouton « + Nowa pusta część » @ 731,645
+texte « Anuluj » @ 819,753

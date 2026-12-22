@@ -1,0 +1,15 @@
+Écran 112 (1200x540)
+dessin @ 600,36
+icône ✕ @ 1014,108
+texte « Klaar om te delen? » @ 259,108
+bouton « ↓ Verder omlaag » @ 873,108
+texte « Opgeslagen in Muziek › BenStudio: ⁨House-nummer-streaming-20261222-150148.flac⁩ » @ 600,192
+champ « Naam » contenu « House » @ 600,289
+icône ✕ @ 1014,296
+texte « 3:09 » @ 186,376
+texte « 19 passages · 10 verschillende delen » @ 417,381
+bouton ▶ «  Luisteren » @ 949,425
+texte « Volume: −14,0, zoals streamingmuziek (−14 LUFS, het niveau van Spotify en YouTube) » @ 493,423
+texte « details » @ 751,472
+bouton « ? » @ 815,471
+texte « Ook het nummer hernoemen » [coupé] @ 600,525

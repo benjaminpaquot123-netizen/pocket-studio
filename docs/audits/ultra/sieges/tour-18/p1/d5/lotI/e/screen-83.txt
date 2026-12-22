@@ -1,0 +1,39 @@
+Écran 83 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (잽)용 » @ 81,76
+bouton « 808 32 모던 808 » (enceinte) [coupé] @ 294,93
+bouton (enceinte) « 808 33 모던 808 » @ 294,156
+icône ☆ @ 386,156
+bouton « 넣기 » @ 478,156
+bouton (enceinte) « 808 34 모던 808 » @ 294,264
+icône ☆ @ 386,264
+bouton « 넣기 » @ 478,264
+bouton (enceinte) « 808 35 모던 808 » @ 294,372
+icône ☆ @ 386,372
+bouton « 넣기 » @ 478,372
+bouton (enceinte) « 808 36 모던 808 » @ 294,480
+icône ☆ @ 386,480
+bouton « 넣기 » @ 478,480
+bouton (enceinte) « 808 37 모던 808 » @ 294,588
+icône ☆ @ 386,588
+bouton « 넣기 » @ 478,588
+bouton (enceinte) « 808 38 모던 808 » @ 294,696
+icône ☆ @ 386,696
+bouton « 넣기 » @ 478,696
+bouton (enceinte) « 808 39 모던 808 » @ 294,804
+icône ☆ @ 386,804
+bouton « 넣기 » @ 478,804
+bouton (enceinte) « 808 40 모던 808 » @ 294,912
+icône ☆ @ 386,912
+bouton « 넣기 » @ 478,912
+bouton ◎ « 킥 17 모던 808 » @ 294,1020
+icône ☆ @ 386,1020
+bouton « 넣기 » @ 478,1020
+bouton ◎ « 킥 18 모던 808 » @ 294,1128
+icône ☆ @ 386,1128
+bouton « 넣기 » @ 478,1128
+bouton ◎ « 킥 19 모던 808 » @ 294,1233
+icône ☆ @ 386,1236
+bouton « 넣기 » @ 478,1236

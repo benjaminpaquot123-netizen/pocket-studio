@@ -1,0 +1,16 @@
+Écran 64 (1200x540)
+icône (maison) «  Start » @ 142,54
+texte « Moje projekty » @ 664,54
+bouton (étincelles) «   Zrób mi utwór » @ 248,147
+bouton + «   Nowy utwór » @ 600,147
+bouton (boîte, flèche vers le haut) « Importuj utwór (.zip) » › @ 952,147
+bouton (dossier) « Moje pliki » › @ 578,246
+bouton « ? » @ 1100,246
+bouton « Muzeum głośno OTWARTE przed chwilą · 120 BPM · 64 takty · 2:08 » [coupé] @ 600,326
+icône (trois points reliés) « Udostępnij mój utwór » [coupé] @ 250,315
+texte « ▾ Kosz (3) przechowywane 30 dni » @ 488,401
+icône (poubelle et traits) « Opróżnij kosz » @ 1010,402
+texte « Lo-fi hip-hop (copie 2) » @ 230,483
+texte « Przywróć » @ 982,494
+icône (poubelle et croix) @ 1086,494
+texte « usunięto przed chwilą » [coupé] @ 200,511

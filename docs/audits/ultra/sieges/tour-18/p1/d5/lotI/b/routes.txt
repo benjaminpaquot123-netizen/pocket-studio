@@ -1,0 +1,18 @@
+launch
+rhythm/tab_Sons
+session/tab_Structure
+acid/tab_Sons
+dialogue:track_add_sheet
+synth/tab_Sons
+dialogue:sound_chooser
+timeline_screen/tab_Structure
+dialogue:part_sheet
+dialogue:tl_open
+dialogue:tl_pick_0
+dialogue:pick_scene_0
+dialogue:timeline_help_text
+dialogue:play_from_menu
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Udostępnij mój utwór · Mój-pie »
+dialogue:share_bilan

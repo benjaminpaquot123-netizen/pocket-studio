@@ -1,0 +1,16 @@
+Écran 114 (1200x540)
+dessin @ 600,36
+bouton « Streaming » @ 353,112
+bouton « Club » [sélectionné] @ 487,112
+bouton « Auto (stijl) » @ 623,112
+bouton « Uit » @ 750,112
+texte « Doelvolume » @ 208,112
+bouton « ? » @ 819,112
+texte (rond coché) « Alles klaar: geen vergeten solo, geen gedempt spoor. » @ 600,182
+bouton (clap de cinéma) «   Video voor sociale media · 30 s » [coupé] @ 600,231
+bouton « M4A · om te delen » @ 267,300
+bouton « WAV · max. kwaliteit » @ 525,300
+bouton « FLAC (verliesvrij, licht) » [sélectionné] @ 807,300
+bouton (trois points reliés) «   Delen » @ 600,396
+bouton (dossier) « Mijn bestanden » › @ 578,498
+bouton « ? » @ 1028,498

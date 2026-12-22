@@ -1,0 +1,12 @@
+Écran 99 (588x1278)
+dessin @ 294,639
+dessin @ 294,774
+texte « Suono di: Acid 303 » @ 175,846
+texte « Chiudi » @ 512,846
+texte « Tocca un suono: sostituisce quello di questa traccia in tutto il brano. » @ 294,924
+icône ← @ 60,1002
+texte « Preferiti » @ 330,1002
+bouton ★ (créneaux) « Basso sporco Cavo · distorto » @ 294,1098
+icône ✕ @ 516,1098
+bouton (dé) « A caso » @ 156,1200
+bouton ★ « Già nei tuoi preferiti » @ 432,1200

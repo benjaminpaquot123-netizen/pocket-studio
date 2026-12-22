@@ -1,0 +1,51 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « Acidcore Salvato » @ 137,42
+texte « Pro » @ 302,42
+bouton « G » ▾ @ 377,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « Build-up in loop batt. 2/4 » ▾ @ 249,114
+bouton (flèches en boucle) [état « disattivo »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batteria 16 pad » @ 79,183
+onglet « Acid 303 Loop acido » [sélectionné] @ 235,183
+onglet « Voce Microfono » @ 402,183
+onglet « Remix Separa » [coupé] @ 528,183
+image → @ 577,184
+texte « Parte: G · Build-up » @ 114,243
+texte « Acid 303 » @ 96,303
+bouton (étincelles) « Generami un pattern » @ 294,405
+texte « Densità » @ 269,477
+texte « 80% » @ 521,477
+curseur [état « 80% », à 80 %, poignée @ 441,543] @ 294,543
+titre « LINEA DI BASSO · BASE FA# » @ 231,663
+bouton « ? » @ 398,663
+bouton « Do Re Mi » @ 476,721
+bouton « 1 battuta » @ 221,805
+bouton « 2 » @ 334,805
+bouton « 3 » @ 415,805
+bouton « 4 » [sélectionné] @ 496,805
+texte « Lunghezza » @ 93,805
+bouton « 8 » @ 78,877
+texte « Battuta » [coupé] @ 74,951
+bouton « 1 » [coupé] @ 152,945
+bouton « 2 » [coupé, sélectionné] @ 233,945
+bouton « 3 » [coupé] @ 314,945
+bouton « 4 » [coupé] @ 395,945
+bouton (boussole) « Guida  · Registra una melodia 36 % » ⌃ [état « chiuso »] @ 294,990
+icône (dossier ouvert) « Brani » @ 48,1062
+icône ↶ « Annulla » @ 147,1062
+icône ↷ « Ripristina » [désactivé] @ 240,1062
+bouton ■ « il brano » @ 333,1062
+texte « 185 Tempo » @ 432,1062
+icône (trois points reliés) « Condividi » @ 531,1062
+onglet (ligne brisée et points) « Struttura » @ 54,1158
+onglet (touches de piano) « Suoni » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Altro » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

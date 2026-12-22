@@ -1,0 +1,19 @@
+Écran 49 (1035x1243)
+texte « Część 3 · B · Perkusja » @ 642,39
+icône (crayon) « Otwórz w Rytmie » @ 694,102
+icône − « Wycisz ścieżkę w tej części » @ 694,174
+icône ⇅ « Zmień część… » @ 694,246
+icône + « Raz więcej (× 2) » @ 694,320
+icône − « Raz mniej (× 1) » [désactivé] @ 694,392
+icône ✂ « Podziel część » [désactivé] @ 694,464
+icône (deux feuilles) « Duplikuj część » @ 694,536
+icône + « Wstaw część po… » @ 694,608
+texte « Przekształć część » @ 624,673
+icône (étincelles) « Tylko ta » @ 694,736
+icône (barres de son) « Przejście na końcu » @ 694,808
+icône ❚❚ « Przerwa po · 4 takty » @ 694,880
+icône (courbe qui monte) « Build-up przed · 4 takty » @ 694,952
+icône (haut-parleur et ondes) « Fade in » @ 694,1024
+icône (haut-parleur et une onde) « Fade out » @ 694,1096
+icône (drapeau) « Dodaj zakończenie » @ 694,1168
+icône (curseurs) « Energia, długość, więcej… » [coupé] @ 694,1217

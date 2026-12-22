@@ -1,0 +1,36 @@
+Écran 38 (588x1278)
+texte « Effetti · Acid 303 » @ 194,60
+texte « Effetti presenti: 4 su 8 » @ 164,123
+bouton « 1. Saturazione » @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ @ 429,252
+icône ✕ @ 501,252
+texte « Suona in: » @ 93,330
+bouton « Tutto » [sélectionné] @ 196,330
+bouton « A · Intro » @ 320,330
+bouton « B · Groove » @ 465,330
+bouton « 2. Eco ping-pong » [sélectionné] @ 294,408
+icône ⏻ @ 285,480
+icône ⌃ @ 357,480
+icône ⌄ @ 429,480
+icône ✕ @ 501,480
+bouton « Tutto » [sélectionné] @ 196,558
+bouton « A · Intro » @ 320,558
+bouton « B · Groove » @ 465,558
+texte « Suona in: » @ 93,558
+texte « Un'eco che rimbalza da sinistra a destra, a tempo: larga e viva. » @ 294,627
+texte « Time » @ 234,669
+texte « 1/8 puntata » @ 477,669
+curseur [état « 1/8 puntata », à 42 %, poignée @ 258,720] @ 294,720
+texte « Ripetizioni » @ 269,771
+texte « 30% » @ 512,771
+curseur [état « 30% », à 30 %, poignée @ 205,822] @ 294,822
+texte « Tono » @ 254,873
+texte « 2,3 kHz » @ 497,873
+curseur [état « 2,3 kHz », à 35 %, poignée @ 227,924] @ 294,924
+texte « Mix » @ 269,975
+texte « 20% » @ 512,975
+curseur [état « 20% », à 20 %, poignée @ 160,1026] @ 294,1026
+bouton « 3. EQ parametrico » @ 294,1104
+texte « Chiudi » @ 485,1206

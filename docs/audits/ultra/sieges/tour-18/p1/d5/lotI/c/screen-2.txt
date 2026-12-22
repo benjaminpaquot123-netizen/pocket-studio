@@ -1,0 +1,14 @@
+Écran 2 (1200x540)
+icône ← @ 114,48
+texte « Nieuw nummer » @ 636,48
+image ♪ @ 141,159
+texte « Een stijl met één tik » @ 355,144
+texte « Tik op een stijl: een heel nummer, klaar om te luisteren. » @ 472,180
+bouton « Techno » @ 164,252
+bouton « House » @ 296,252
+bouton « Trap » @ 413,252
+bouton « Pop » @ 517,252
+bouton « Lo-fi hiphop » @ 660,252
+bouton « Dubstep » @ 826,252
+bouton (éclair) « Maak een nummer voor me Kies een stijl: de app maakt het nummer, de Gids helpt je het af te maken. » → [coupé] @ 600,379
+bouton « ↓ nog 6 » @ 1032,474

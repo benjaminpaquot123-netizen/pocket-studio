@@ -1,0 +1,4 @@
+Écran 39 (1200x540)
+texte « A/B luisteren » @ 327,159
+texte « A met de master, B zonder, om te vergelijken. ‘Even luid’ zet ze op hetzelfde niveau: je beoordeelt de klank, niet de luidheid. Een referentie is een nummer dat je mooi vindt, even luid om te vergelijken. » @ 600,252
+texte « Begrepen » @ 916,369

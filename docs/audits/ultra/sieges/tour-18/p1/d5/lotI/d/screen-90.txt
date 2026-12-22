@@ -1,0 +1,19 @@
+Écran 90 (588x1278)
+texte « La mia libreria » @ 135,35
+icône ■ @ 474,48
+icône ✕ @ 546,48
+texte « Da mettere sul pad 1 (Kick duro) » @ 170,69
+onglet ◎ « Kick » [sélectionné] @ 76,129
+onglet ○ « Rullanti » @ 217,129
+onglet (main) « Clap » @ 359,129
+onglet (points en rond) « Hi-hat chiusi » [coupé] @ 498,129
+titre « SUONI » @ 98,216
+champ (loupe) « Cerca un suono (rullante, conga, sirena…) » contenu «  » @ 294,306
+bouton (neuf points) « Suoni integrati 2 suoni » › @ 294,421
+bouton (neuf points) « Altri suoni del kit 14 suoni » › @ 294,520
+bouton (cotillons) « Festa 22 suoni » › @ 294,619
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 260,688
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad 1 (Kick duro). » @ 294,741
+titre « PACK DI SUONI » @ 165,855
+bouton « ? » @ 266,855
+texte « Caricamento della lista… » @ 182,907

@@ -1,0 +1,51 @@
+Écran 6 (1200x540)
+icône (dossier ouvert) ✓ « House Opgeslagen » @ 332,42
+texte « Pro » @ 692,42
+icône ↶ [désactivé] @ 764,42
+icône ↷ [désactivé] @ 836,42
+icône ● @ 908,42
+bouton ▶ « dit deel » @ 980,42
+bouton ■ « het nummer » @ 1073,42
+icône (trois points reliés) @ 1155,42
+bouton « 122  BPM » @ 73,114
+icône « Opbouw maat 27/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Lus » [état « uit »] @ 1059,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structuur » @ 60,180
+onglet (touches de piano) « Klanken » @ 60,240
+onglet (curseurs) « Mix » [sélectionné] @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Meer » ⋮ [coupé] @ 60,396
+image (courbe) @ 0,0
+bouton « ? » @ 268,177
+icône (étincelles) «  Pad-effecten » @ 537,178
+texte « Volumes » @ 201,178
+texte « Drums » @ 204,257
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 177,340
+bouton (casque) [état « uit »] @ 231,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 216,393] @ 204,393
+texte « Acid 303 » @ 324,257
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 297,340
+bouton (casque) [état « uit »] @ 351,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 336,393] @ 324,393
+texte « Bas » @ 444,257
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 417,340
+bouton (casque) [état « uit »] @ 471,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 456,393] @ 444,393
+texte « Stabs » [coupé] @ 558,257
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 537,340
+bouton (casque) [coupé, état « uit »] @ 585,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 574,393] @ 562,393
+bouton › [coupé] @ 627,401
+texte « Laat een instelling vanzelf bewegen: kies hem en teken dan de curve (met je vinger, of een lijn in twee tikken). » [coupé] @ 925,148
+bouton + «  Een instelling automatiseren » @ 896,201
+bouton (vagues) «  Wat speelt » @ 799,282
+texte « Wissen » @ 1017,372
+texte « Riser » @ 750,355
+icône (poubelle) @ 1122,372
+texte « Filter Cutoff » @ 753,392
+bouton (boussole) « Gids  · De kick: klank, patroon, waar hij speelt 26 % » ⌃ [état « ingeklapt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Noteren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedbackmodus » @ 468,510

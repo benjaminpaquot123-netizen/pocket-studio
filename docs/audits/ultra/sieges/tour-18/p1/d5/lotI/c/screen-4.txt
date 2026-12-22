@@ -1,0 +1,43 @@
+Écran 4 (1200x540)
+icône (dossier ouvert) « House » @ 332,42
+texte « Pro » @ 692,42
+icône ↶ [désactivé] @ 764,42
+icône ↷ [désactivé] @ 836,42
+icône ● @ 908,42
+bouton ▶ « dit deel » @ 980,42
+bouton ■ « het nummer » @ 1073,42
+icône (trois points reliés) @ 1155,42
+bouton « 122  BPM » @ 73,114
+icône « Opbouw maat 25/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Lus » [état « uit »] @ 1059,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structuur » [sélectionné] @ 60,182
+onglet (touches de piano) « Klanken » @ 60,247
+onglet (curseurs) « Mix » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Meer » @ 60,442
+onglet « Tijdlijn » [sélectionné] @ 189,183
+onglet « Onderdelen » @ 330,183
+bouton » [sélectionné] @ 458,183
+bouton (flèches en boucle) @ 530,183
+icône (courbe) [sélectionné] @ 605,183
+icône ⇕ [coupé] @ 662,183
+icône (quatre coins) @ 708,183
+texte « Onderdelen » @ 195,245
+texte « Maten » @ 169,285
+dessin @ 519,262
+icône (loupe +) @ 690,279
+icône (loupe −) @ 690,351
+icône (flèches vers les coins) @ 690,423
+texte « Drums » @ 180,327
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 176,370
+bouton (casque) [état « uit »] @ 245,370
+bouton (courbe) « Volume » @ 207,432
+texte « Bas » [coupé] @ 166,478
+dessin « Tijdlijn: 19 passages · 10 verschillende delen, 8 sporen » [coupé] @ 519,391
+bouton (boussole) « Gids » ⌄ [état « open »] @ 972,180
+texte « De Gids leest je nummer… » @ 911,240
+texte « ●  REC » @ 972,510
+texte « ✎  Noteren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedbackmodus » @ 468,510

@@ -1,0 +1,5 @@
+Écran 27 (1200x540)
+texte « Zmień nazwę » @ 985,168
+texte « Duplikuj » @ 985,240
+texte « Udostępnij utwór (.zip) » @ 985,312
+texte « Usuń » @ 985,384

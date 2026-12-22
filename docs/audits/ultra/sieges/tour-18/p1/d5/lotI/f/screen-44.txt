@@ -1,0 +1,45 @@
+Écran 44 (540x1170)
+icône (dossier ouvert) ✓ « Pop सेव हो गया » @ 157,42
+bouton « सिंपल » @ 346,42
+icône ● @ 423,42
+bouton ■ « यह पार्ट » @ 495,42
+bouton « 116  टेम्पो » @ 67,126
+icône (flèches en boucle) « प्री-कोरस 2 लूप में बार 1/4 » ▾ @ 217,126
+bouton (flèches en boucle) « लूप » [allumé, état « ऑन »] @ 403,126
+bouton « ? » @ 495,126
+bouton « गाने के कॉर्ड्स A · इंट्रो, J · अंत G♯m  G♯m  G♯m  B B · अंतरा, C · मुखड़ा, G · मुखड़ा 2, I · मुखड़ा 3, D · ब्रिज C♯m  A  E  B  C♯m  A  E  B E · प्री-कोरस, H · पोस्ट-कोरस C♯m  A  E  B F · प्री-कोरस 2 C♯m  A  E  E पूरे गाने के कॉर्ड्स बदलने के लिए टैप करो। » [coupé] @ 270,285
+icône ▶ @ 78,456
+texte « A · इंट्रो 4 बार » @ 168,456
+icône − [désactivé] @ 258,456
+icône + @ 390,456
+icône ⋮ @ 462,456
+texte « × 1 » @ 324,456
+icône ▶ @ 78,552
+texte « B · अंतरा 16 बार  ·  × 2 » @ 306,552
+icône − @ 258,630
+texte « × 2 » @ 324,606
+icône + @ 390,630
+icône ⋮ @ 462,630
+icône ▶ @ 78,720
+texte « E · प्री-कोरस 8 बार  ·  टुकड़े दिखाएँ (2) » @ 234,720
+icône ⌄ @ 390,720
+icône ⋮ @ 462,720
+icône ▶ [coupé] @ 78,811
+texte « C · मुखड़ा 16 बार  ·  टुकड़े दिखाएँ (5) » [coupé] @ 234,810
+icône ⌄ @ 390,817
+icône ⋮ @ 462,817
+bouton (boussole) « गाइड  · किक (“बूम”) 31 % » ⌃ [état « समेटा हुआ »] @ 270,882
+icône ↶ « पूर्ववत करो » @ 64,954
+image ↷ @ 164,942
+bouton ▶ « गाना » @ 264,954
+texte « 116 टेम्पो » @ 370,954
+icône ⋮ « और » @ 476,954
+onglet (lignes et note) « मेरा गाना » [sélectionné] @ 49,1050
+onglet (quatre carrés) « रिदम » @ 160,1050
+onglet (touches de piano) « कीबोर्ड » @ 271,1050
+onglet (curseurs) « मिक्स » @ 381,1050
+onglet (trois points reliés) « शेयर करो » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  नोट करो » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « प्रतिक्रिया मोड » @ 138,1140

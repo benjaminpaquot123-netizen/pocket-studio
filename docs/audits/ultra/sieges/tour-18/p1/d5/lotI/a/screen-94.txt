@@ -1,0 +1,6 @@
+Écran 94 (1200x540)
+texte « Witaj w BenStudio » @ 176,135
+texte « Twórz muzykę na swoim urządzeniu: bity, Acid 303, syntezator, a nawet remiksy ulubionych piosenek. » @ 600,210
+texte « Wszystko zapisuje się samo, przy każdym ruchu. » @ 308,282
+texte « Pomiń » @ 81,390
+bouton « Dalej » @ 1107,390

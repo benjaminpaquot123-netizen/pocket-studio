@@ -1,0 +1,42 @@
+Écran 37 (588x1278)
+texte « Effetti · Acid 303 » @ 194,60
+texte « Effetti presenti: 4 su 8 » @ 164,123
+bouton « 1. Saturazione » @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ @ 429,252
+icône ✕ @ 501,252
+texte « Suona in: » @ 93,330
+bouton « Tutto » [sélectionné] @ 196,330
+bouton « A · Intro » @ 320,330
+bouton « B · Groove » @ 465,330
+bouton « 2. Eco ping-pong » @ 294,408
+icône ⏻ @ 285,480
+icône ⌃ @ 357,480
+icône ⌄ @ 429,480
+icône ✕ @ 501,480
+bouton « Tutto » [sélectionné] @ 196,558
+bouton « A · Intro » @ 320,558
+bouton « B · Groove » @ 465,558
+texte « Suona in: » @ 93,558
+bouton « 3. EQ parametrico » @ 294,636
+icône ⏻ @ 285,708
+icône ⌃ @ 357,708
+icône ⌄ @ 429,708
+icône ✕ @ 501,708
+texte « Suona in: » @ 93,786
+bouton « Tutto » [sélectionné] @ 196,786
+bouton « A · Intro » @ 320,786
+bouton « B · Groove » @ 465,786
+bouton « 4. Allargatore » @ 294,864
+icône ⏻ @ 285,936
+icône ⌃ @ 357,936
+icône ⌄ [désactivé] @ 429,936
+icône ✕ @ 501,936
+texte « Suona in: » @ 93,1014
+bouton « Tutto » [sélectionné] @ 196,1014
+bouton « A · Intro » @ 320,1014
+bouton « B · Groove » @ 465,1014
+texte « Un effetto può suonare solo in certe parti: tocca le loro lettere. » @ 294,1083
+bouton + «   Aggiungi un effetto » [coupé] @ 294,1125
+texte « Chiudi » @ 485,1206

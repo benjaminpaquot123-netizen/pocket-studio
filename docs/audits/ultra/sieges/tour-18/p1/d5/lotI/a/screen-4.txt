@@ -1,0 +1,9 @@
+Écran 4 (1200x540)
+bouton (casque) « Posłuchaj demo Gotowy utwór, żeby odkryć, co możesz zrobić. » @ 600,57
+bouton + « Zacznij od zera Jeszcze bez nut: perkusja i syntezator czekają na twoje. » @ 600,201
+bouton (tête qui parle) « Wyodrębnij wokal z piosenki Wybierz piosenkę z telefonu: aplikacja oddzieli wokal, perkusję, bas i resztę. » @ 600,366
+bouton « Pad Live NOWOŚĆ Pady gotowe do gry, twoje dźwięki, efekty live. Gra od razu. » (quatre vagues) → [coupé] @ 600,474
+texte « ●  REC » @ 972,510
+texte « ✎  Zanotuj » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Tryb uwag » @ 468,510

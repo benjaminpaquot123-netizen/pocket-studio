@@ -1,0 +1,34 @@
+Écran 11 (1035x1243)
+dessin @ 518,36
+texte « Dźwięk: Melodia » @ 194,108
+texte « Zamknij » @ 914,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 341,172
+icône ← @ 98,237
+texte « Leady » @ 554,237
+bouton (éclair) (dents de scie) « Lead Piła · trzymany » [sélectionné] @ 287,328
+bouton (éclair) (créneaux) « Kwadratowy lead Kwadrat · trzymany » @ 749,328
+bouton (éclair) (dents de scie) « Lead acid Piła · trzymany » @ 287,427
+bouton (éclair) (dents de scie) « Supersaw Piła · 7 głosów · trzymany » @ 749,427
+bouton (éclair) (dents de scie) « Lead trance Piła · 4 głosy · trzymany » @ 287,526
+bouton (éclair) (dents de scie) « Hoover Piła · 7 głosów · trzymany » @ 749,526
+bouton (dé) « Losowo » @ 287,618
+bouton ★ « Zachowaj ten dźwięk » @ 749,618
+texte « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » @ 441,679
+titre « PRAWDZIWE INSTRUMENTY » @ 222,720
+texte « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » @ 518,771
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » @ 287,858
+icône ▶ @ 464,858
+bouton (touches de piano) « Fortepian koncertowy Do pobrania: 16 MB » @ 749,858
+icône ▶ @ 926,858
+bouton (vagues) « Smyczki Do pobrania: 9 MB » @ 287,966
+icône ▶ @ 464,966
+bouton (vagues) « Smyczki pizzicato Do pobrania: 2 MB » @ 749,966
+icône ▶ @ 926,966
+bouton (mégaphone) « Blacha Do pobrania: 6 MB » @ 287,1074
+icône ▶ @ 464,1074
+bouton (souffle) « Dęte drewniane Do pobrania: 7 MB » @ 749,1074
+icône ▶ @ 926,1074
+bouton ♪ « Harfa Do pobrania: 4 MB » @ 287,1182
+icône ▶ @ 464,1182
+bouton (barres de son) « Bas 808 Ślizga się z nuty na nutę, nic do pobrania » @ 749,1177
+texte « Nagrania: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domena publiczna), VS Chamber Orchestra (Versilian Studios, CC0). » [coupé] @ 518,1242

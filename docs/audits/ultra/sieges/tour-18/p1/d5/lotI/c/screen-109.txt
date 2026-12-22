@@ -1,0 +1,7 @@
+Écran 109 (1200x540)
+texte « Mijn nummer delen · House-nummer-streaming-20261222-150148.flac » @ 600,91
+bouton « WhatsApp » @ 600,158
+bouton « Messages » @ 600,230
+bouton « Gmail » @ 600,302
+bouton « Drive » @ 600,374
+bouton « Files » @ 600,446

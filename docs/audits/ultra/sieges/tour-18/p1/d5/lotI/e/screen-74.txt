@@ -1,0 +1,39 @@
+Écran 74 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (잽)용 » @ 81,76
+onglet ◎ « 킥 » @ 62,135
+onglet ○ « 스네어 » @ 180,135
+onglet (main) « 클랩 » @ 307,135
+onglet (points en rond) « 클로즈드 하이햇 » @ 470,135
+titre « 사운드 » @ 93,222
+champ (loupe) contenu « 808 modernes » @ 294,294
+icône ✕ @ 510,294
+bouton (enceinte) « 808 1 모던 808 » @ 294,396
+icône ☆ @ 386,396
+bouton « 넣기 » @ 478,396
+bouton (enceinte) « 808 2 모던 808 » @ 294,504
+icône ☆ @ 386,504
+bouton « 넣기 » @ 478,504
+bouton (enceinte) « 808 3 모던 808 » @ 294,612
+icône ☆ @ 386,612
+bouton « 넣기 » @ 478,612
+bouton (enceinte) « 808 4 모던 808 » @ 294,720
+icône ☆ @ 386,720
+bouton « 넣기 » @ 478,720
+bouton (enceinte) « 808 5 모던 808 » @ 294,828
+icône ☆ @ 386,828
+bouton « 넣기 » @ 478,828
+bouton (enceinte) « 808 6 모던 808 » @ 294,936
+icône ☆ @ 386,936
+bouton « 넣기 » @ 478,936
+bouton (enceinte) « 808 7 모던 808 » @ 294,1044
+icône ☆ @ 386,1044
+bouton « 넣기 » @ 478,1044
+bouton (enceinte) « 808 8 모던 808 » @ 294,1152
+icône ☆ @ 386,1152
+bouton « 넣기 » @ 478,1152
+bouton (enceinte) « 808 9 모던 808 » [coupé] @ 294,1245
+icône ☆ [coupé] @ 386,1254
+bouton « 넣기 » [coupé] @ 478,1254

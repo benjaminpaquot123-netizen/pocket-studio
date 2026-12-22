@@ -1,0 +1,89 @@
+Écran 8 (1035x1243)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « ta część » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Perkusja 16 padów » @ 85,183
+onglet « Acid 303 Pętla acid » [sélectionné] @ 243,183
+onglet « Wokal Mikrofon » @ 399,183
+onglet « Remix Rozdziel » @ 548,183
+bouton « Syntezator » @ 703,183
+bouton + «  Ścieżka » @ 883,183
+texte « Część: A » @ 65,243
+titre « LINIA BASU · PODSTAWA C » @ 225,359
+bouton « ? » @ 387,359
+bouton « C D E » [sélectionné] @ 432,417
+bouton « 1 takt » [sélectionné] @ 178,501
+bouton « 2 » @ 274,501
+bouton « 3 » @ 355,501
+bouton « 4 » @ 436,501
+texte « Długość » @ 80,501
+bouton « 8 » @ 78,573
+bouton « C » @ 67,656
+bouton « – » @ 123,656
+bouton « – » @ 179,656
+bouton « – » @ 235,656
+bouton « C ⌒ » @ 291,656
+bouton « – » @ 347,656
+bouton « – » @ 403,656
+bouton « – » @ 459,656
+bouton « C » @ 67,739
+bouton « – » @ 123,739
+bouton « – » @ 179,739
+bouton « – » @ 235,739
+bouton « C ⌒ » @ 291,739
+bouton « – » @ 347,739
+bouton « C » @ 403,739
+bouton « C ↑ » @ 459,739
+texte « Dotknij kroku, żeby go edytować. Pełny kolor = akcent, ⌒ = slide, ↑ = oktawa wyżej (Up), ↓ = oktawa niżej (Down), – = pauza, 🔒 = zachowany przez generator. » @ 263,841
+titre « KROK 1 » @ 632,342
+bouton « ? » @ 693,342
+bouton (cadenas) « Blokada » @ 909,342
+texte « C » @ 562,410
+bouton « C » @ 581,514
+bouton « C# » @ 613,484
+bouton « D » @ 644,514
+bouton « D# » @ 677,484
+bouton « E » @ 708,514
+bouton « F » @ 771,514
+bouton « F# » @ 803,484
+bouton « G » @ 834,514
+bouton « G# » @ 866,484
+bouton « A » @ 897,514
+bouton « A# » @ 930,484
+bouton « B » @ 961,514
+bouton « Nuta » [sélectionné] @ 599,634
+bouton « Akcent » [sélectionné] @ 717,634
+bouton « Slide » @ 837,634
+texte « Oktawa (Down ↓ / Up ↑) » @ 692,718
+icône − @ 871,718
+icône + @ 957,718
+texte « 0 » @ 914,718
+icône − @ 870,802
+icône + @ 957,802
+texte « Nuta podstawowa » @ 692,802
+texte « C » @ 913,802
+bouton ● «  Nagraj gałki » [coupé] @ 680,898
+icône (chronomètre) «  1 » [coupé] @ 889,898
+icône (horloge et flèche) [désactivé, coupé] @ 981,904
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 517,955
+icône (dossier ouvert) « Utwory » @ 48,1027
+icône ↶ « Cofnij » @ 220,1027
+icône ↷ « Ponów » [désactivé] @ 386,1027
+bouton ▶ « utwór » @ 552,1027
+texte « 120 Tempo » @ 724,1027
+icône (trois points reliés) « Udostępnij » @ 900,1027
+onglet (ligne brisée et points) « Struktura » @ 99,1123
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 309,1123
+onglet (curseurs) « Miks » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Więcej » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Zanotuj » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Tryb uwag » @ 385,1213

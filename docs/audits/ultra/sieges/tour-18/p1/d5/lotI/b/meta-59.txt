@@ -1,0 +1,2 @@
+route=dialogue:pick_scene_0
+nouvelle=1

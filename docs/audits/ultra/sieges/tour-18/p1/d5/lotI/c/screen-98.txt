@@ -1,0 +1,13 @@
+Écran 98 (1200x540)
+dessin @ 600,36
+icône ✕ @ 1014,108
+texte « Klaar om te delen? » @ 259,108
+bouton « ↓ Verder omlaag » @ 873,108
+texte « Opgeslagen in Muziek › BenStudio: ⁨House-nummer-20261222-150021.wav⁩ » @ 600,192
+champ « Naam » contenu « House » [coupé] @ 600,243
+bouton « M4A · om te delen » @ 267,300
+bouton « WAV · max. kwaliteit » @ 525,300
+bouton « FLAC (verliesvrij, licht) » [sélectionné] @ 807,300
+bouton (trois points reliés) «   Delen » @ 600,396
+bouton (dossier) « Mijn bestanden » › @ 578,498
+bouton « ? » @ 1028,498

@@ -1,0 +1,6 @@
+Écran 78 (1200x540)
+texte « Przygotowuję twój utwór… » @ 449,148
+texte « Tworzę dźwięk, potem kompresuję go do M4A. » @ 451,211
+texte «   11% » @ 958,253
+texte « Potem wybierz aplikację, żeby to wysłać. » @ 405,293
+bouton « Anuluj » @ 914,379

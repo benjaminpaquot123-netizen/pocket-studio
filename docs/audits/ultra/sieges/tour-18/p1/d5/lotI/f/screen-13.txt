@@ -1,0 +1,18 @@
+Écran 13 (540x1170)
+texte « मेरे लिए एक ट्रैक बनाओ » @ 174,35
+icône ✕ @ 498,49
+texte « स्टेप 1: एक स्टाइल चुनो » @ 104,71
+bouton « बदलो » @ 289,121
+texte « यह गाना सिंपल मोड में होगा। » @ 123,121
+bouton (micro) ⌄ « Hip-hop 7 स्टाइल » [coupé, état « बंद »] @ 270,165
+bouton ♪ « बाकी 4 स्टाइल » ⌃ [état « खुला »] @ 270,228
+bouton « Reggaeton 96 BPM लैटिन रिदम जो हर जगह सबको नचाती है: dembow का “बूम-चि-बूम-चि”, गोल बेस और झूमते कॉर्ड्स। आइडिया के लिए: Bad Bunny – Tití Me Preguntó (2022) » @ 270,357
+icône ▶ @ 57,327
+bouton « Afrobeats 105 BPM नाइजीरिया और घाना से आया पॉप: लचीला, नाचने वाला ग्रूव, एक-दूसरे को जवाब देते पर्कशन और धूप भरी मेलोडी। आइडिया के लिए: Rema & Selena Gomez – Calm Down (2022) » @ 270,519
+icône ▶ @ 57,489
+bouton « Synthwave 105 BPM 80s का साउंड फिर से फ़ैशन में (Stranger Things, Blinding Lights): गूँजता बहुत बड़ा स्नेयर, बिना रुके धड़कता बेस और लूप में घूमते सिंथ नोट्स। आइडिया के लिए: The Weeknd – Blinding Lights (2019) » @ 270,681
+icône ▶ @ 57,651
+bouton « Pop 116 BPM आज का रेडियो pop: सीधी बीट जो हिलने पर मजबूर करे, वो चार कॉर्ड्स जो हर जगह सुनते हो और एक मेलोडी जो दिमाग़ में बैठ जाए। बस तुम्हारी आवाज़ की कमी है! आइडिया के लिए: • Sabrina Carpenter – Espresso (2024) • Taylor Swift – Anti-Hero (2022) • The Weeknd – Blinding Lights (2019) • Dua Lipa – Don't Start Now (2019) • Angèle – Balance ton quoi (2019) • Ed Sheeran – Shape of You (2017) » [coupé] @ 270,969
+icône ▶ @ 57,813
+bouton ▶ «  बनाओ और सुनो » @ 298,954
+bouton « यह स्टाइल चुनो और आगे बढ़ो » @ 298,1038

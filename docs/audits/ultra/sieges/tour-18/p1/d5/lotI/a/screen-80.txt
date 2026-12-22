@@ -1,0 +1,10 @@
+Écran 80 (1200x540)
+texte « Gotowe » @ 283,91
+texte « Muzeum-spokojnie-utwór-20261222-150037.m4a, kopia jest też w Muzyka › BenStudio. » @ 600,169
+texte « Długość: 3 min 39 s » @ 307,218
+texte « Poziom: ciszej niż cel · Auto (styl) » @ 369,251
+texte « Głośność · −14,2 » @ 291,284
+texte « Bez przesterowania. » @ 309,317
+texte « Plik M4A: lekki, działa na każdym urządzeniu. » @ 424,350
+texte « Zobacz moje pliki » @ 775,436
+texte « OK » @ 940,436

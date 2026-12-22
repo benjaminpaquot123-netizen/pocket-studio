@@ -1,0 +1,50 @@
+Écran 42 (588x1278)
+icône (dossier ouvert) ✓ « Acidcore Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 185  Tempo » @ 83,114
+icône (flèches en boucle) « Build-up in loop battuta 3/4 » ▾ @ 283,114
+bouton « ? » @ 543,114
+bouton « ▶ Parte in loop » @ 353,192
+texte « Mix » @ 48,193
+texte «  · Acidcore » @ 132,193
+bouton « ? » @ 207,192
+bouton « ? » @ 475,192
+bouton « ↺ Tutto a zero » @ 114,273
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » @ 297,378
+bouton « Batteria ▸ » [état « chiuso »] @ 75,486
+curseur [état « Normale », à 80 %, poignée @ 84,580] @ 84,663
+texte « Normale » @ 84,820
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,880
+bouton ▶ @ 113,870
+bouton « Mostra i suoi suoni » › [coupé, état « chiuso »] @ 84,942
+texte « Acid 303 » @ 216,486
+curseur [état « Normale », à 80 %, poignée @ 216,580] @ 216,663
+texte « Normale » @ 216,820
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 194,880
+bouton ▶ @ 245,870
+texte « Riser » @ 339,486
+curseur [état « Normale », à 80 %, poignée @ 339,580] @ 339,663
+texte « Normale » @ 339,820
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 317,880
+bouton ▶ @ 368,870
+texte « Uscita » @ 474,486
+curseur [état « −1 », à 76 %, poignée @ 474,589] @ 474,663
+texte « Bene » @ 474,840
+bouton › @ 546,732
+bouton (boussole) « Guida  · Registra una melodia 36 % » ⌃ [état « chiuso »] @ 294,990
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « il brano » @ 288,1062
+texte « 185 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

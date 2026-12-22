@@ -1,0 +1,12 @@
+Écran 15 (588x1278)
+dessin @ 294,618
+texte « Chiudi » @ 512,690
+texte « Suono di: Acid 303 » @ 175,690
+texte « Tocca un suono: sostituisce quello di questa traccia in tutto il brano. » @ 294,768
+icône ← @ 60,846
+texte « Sporchi » @ 330,846
+bouton (éclair) (dents de scie) « Urlatore Brillante · distorto » @ 294,937
+bouton (éclair) (créneaux) « Quadra saturata Cavo · distorto » [sélectionné] @ 294,1036
+bouton (dé) « A caso » @ 156,1134
+bouton ★ « Tieni questo suono » @ 432,1134
+texte « “Tieni questo suono” lo salva nei tuoi preferiti, per tutti i tuoi progetti. » @ 294,1215

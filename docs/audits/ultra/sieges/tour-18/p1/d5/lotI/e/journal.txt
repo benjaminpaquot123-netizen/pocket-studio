@@ -1,0 +1,785 @@
+#0 SIEGE lang=ko device=phone font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=296.5 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 5fd1acbdf2 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 989
+#1 DOIGT welcome_empty « 처음부터 시작 »
+#2 ROUTE mode_step | MODE simple | EMPREINTE c7a23d3427 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 669
+#2 DOIGT mode_card_simple « 간단 »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 377dcc3109 | project=p-e11e9852 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 70 918
+#3 DOIGT step_0 « 킥, 스텝 1 »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5fb2a829da | project=p-e11e9852 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 325 919
+#4 DOIGT step_4 « 킥, 스텝 5 »
+#5 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 99db31fbc9 | project=p-e11e9852 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 70 994
+#5 DOIGT step_8 « 킥, 스텝 9 »
+#6 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7808d0c5a0 | project=p-e11e9852 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 325 994
+#6 DOIGT step_12 « 킥, 스텝 13 »
+#7 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a3b568ad4c | project=p-e11e9852 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 480 835
+#7 DOIGT all_pads « 모든 패드 »
+#8 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1a2b94c7c8 | project=p-e11e9852 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT TARGET « 킥, 스텝 1 히트, 세기 100 % » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 5 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 9 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 13 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 킥 2, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « 스네어 2, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#8 > touche 260 971
+#8 DOIGT cell_2_4 « 스네어, 스텝 5 »
+#9 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d164a2c973 | project=p-e11e9852 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « 스네어, 스텝 5 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 > touche 460 971
+#9 DOIGT cell_2_12 « 스네어, 스텝 13 »
+#10 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d0525b759a | project=p-e11e9852 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT TARGET « 스네어, 스텝 13 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#10 > glisse 60 800 60 500
+#10 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=10 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=60,500 more="main d'une main, la droite, écran 588x1278"
+#11 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b6728d26dc | project=p-e11e9852 no tuto
+#11 SON Son : rien ne joue.
+#11 > glisse 340 960 340 640
+#11 DOIGT cell_2_7 « 스네어, 스텝 8 »
+#12 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 188d98e1ec | project=p-e11e9852 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT TARGET « 클랩, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 클랩, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이햇, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 오픈 하이햇, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 로우 탐, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 미드 탐, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 하이 탐, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 림, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « 카우벨, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#12 > touche 163 771
+#12 DOIGT cell_5_0 « 하이햇, 스텝 1 »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE db8ff03824 | project=p-e11e9852 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT TARGET « 하이햇, 스텝 1 히트, 세기 100 % » 14 x 22 dp (touch 48 x 48)
+#13 > touche 211 771
+#13 DOIGT cell_5_2 « 하이햇, 스텝 3 »
+#14 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 9492972091 | project=p-e11e9852 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT TARGET « 하이햇, 스텝 3 히트, 세기 100 % » 14 x 22 dp (touch 48 x 48)
+#14 > touche 260 771
+#14 DOIGT cell_5_4 « 하이햇, 스텝 5 »
+#15 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7784a77fe5 | project=p-e11e9852 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT TARGET « 하이햇, 스텝 5 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#15 > touche 310 771
+#15 DOIGT cell_5_6 « 하이햇, 스텝 7 »
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 08f57b45ba | project=p-e11e9852 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT TARGET « 하이햇, 스텝 7 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#16 > touche 360 771
+#16 DOIGT cell_5_8 « 하이햇, 스텝 9 »
+#17 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 086cc8e02c | project=p-e11e9852 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT TARGET « 하이햇, 스텝 9 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#17 > touche 410 771
+#17 DOIGT cell_5_10 « 하이햇, 스텝 11 »
+#18 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 07ed583c0e | project=p-e11e9852 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT TARGET « 하이햇, 스텝 11 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#18 > touche 460 771
+#18 DOIGT cell_5_12 « 하이햇, 스텝 13 »
+#19 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 617a232ecb | project=p-e11e9852 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT TARGET « 하이햇, 스텝 13 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#19 > touche 510 771
+#19 DOIGT cell_5_14 « 하이햇, 스텝 15 »
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f2fff8b320 | project=p-e11e9852 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT TARGET « 하이햇, 스텝 15 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#20 > touche 426 1062
+#20 DOIGT thumb_more « 더 많은 선택 »
+#21 ROUTE plus | MODE simple | EMPREINTE d3b619f153 | project=p-e11e9852 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 294 531
+#21 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=21 target="plus_library « 사운드 라이브러리 »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,531 more="main d'une main, la droite, écran 588x1278"
+#22 ROUTE plus | MODE simple | EMPREINTE 248fc97185 | project=p-e11e9852 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 370 574
+#22 DOIGT plus_library « 사운드 라이브러리 »
+#22 DIALOGUE 0.4 s
+#23 ROUTE dialogue:library | MODE simple | EMPREINTE a6f17c58a7 | project=p-e11e9852 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 330 148
+#23 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=23 target="library_kind_clap « 클랩 »" found=oui covered_by=- bounds=- why=hors-de-portee at=330,148 more="main d'une main, la droite, écran 588x1278"
+#24 ROUTE dialogue:library | MODE simple | EMPREINTE 47993b0511 | project=p-e11e9852 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#24 > touche 530 325
+#24 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=24 target="library_search « 사운드 찾기 (스네어, 콩가, 사이렌…) »" found=oui covered_by=- bounds=- why=hors-de-portee at=530,325 more="main d'une main, la droite, écran 588x1278"
+#25 ROUTE dialogue:library | MODE simple | EMPREINTE 053e3e6ee4 | project=p-e11e9852 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « 다운로드 » 3.86:1 (needs 4.5:1, 14 sp)
+#25 > glisse 450 720 450 1100
+#25 DOIGT rien
+#25 DIALOGUE 0.2 s
+#26 ROUTE dialogue:library | MODE simple | EMPREINTE f167850dec | project=p-e11e9852 no tuto
+#26 SON Son : rien ne joue.
+#26 > retour
+#26 RETOUR
+#26 DIALOGUE 0.2 s
+#27 ROUTE plus | MODE simple | EMPREINTE d3b619f153 | project=p-e11e9852 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 402 1055
+#27 DOIGT thumb_tempo « 템포: 분당 120박 »
+#28 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 1e079ac190 | project=p-e11e9852 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « 템포 » over the touchable « 패널 닫기 » (40 x 33 dp)
+#28 LAYOUT OVERLAP « ? » over the touchable « 패널 닫기 » (7 x 15 dp)
+#28 LAYOUT OVERLAP « 닫기 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#28 LAYOUT OVERLAP « 120 » over the touchable « 패널 닫기 » (86 x 53 dp)
+#28 LAYOUT OVERLAP «  BPM » over the touchable « 패널 닫기 » (39 x 24 dp)
+#28 LAYOUT OVERLAP « 40~300 사이 » over the touchable « 패널 닫기 » (83 x 21 dp)
+#28 LAYOUT OVERLAP « 70 » over the touchable « 패널 닫기 » (21 x 19 dp)
+#28 LAYOUT OVERLAP « 90 » over the touchable « 패널 닫기 » (21 x 19 dp)
+#28 LAYOUT OVERLAP « 120 » over the touchable « 패널 닫기 » (32 x 19 dp)
+#28 LAYOUT OVERLAP « 140 » over the touchable « 패널 닫기 » (32 x 19 dp)
+#28 LAYOUT OVERLAP « 174 » over the touchable « 패널 닫기 » (32 x 19 dp)
+#28 LAYOUT OVERLAP « ½ » over the touchable « 패널 닫기 » (14 x 24 dp)
+#28 LAYOUT OVERLAP « ×2 » over the touchable « 패널 닫기 » (21 x 24 dp)
+#28 LAYOUT OVERLAP « 1 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 2 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 3 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 4 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 5 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 6 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 7 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 8 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 9 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 0 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#28 LAYOUT OVERLAP « 확인 » over the touchable « 패널 닫기 » (40 x 33 dp)
+#28 LAYOUT OVERLAP « 박자에 맞춰 탭 » over the touchable « 패널 닫기 » (96 x 24 dp)
+#28 LAYOUT OVERLAP « 박마다 여기를 탭하세요. 템포가 따라와요. » over the touchable « 패널 닫기 » (215 x 19 dp)
+#28 > touche 111 852
+#28 DOIGT tempo_key_1 « 1 »
+#29 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE c62a20531a | project=p-e11e9852 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « 1 » over the touchable « 패널 닫기 » (29 x 53 dp)
+#29 > touche 294 1113
+#29 DOIGT tempo_key_0 « 0 »
+#30 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE f36aa74406 | project=p-e11e9852 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « 10 » over the touchable « 패널 닫기 » (57 x 53 dp)
+#30 > touche 294 1113
+#30 DOIGT tempo_key_0 « 0 »
+#31 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 76e7d1a170 | project=p-e11e9852 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT OVERLAP « 100 » over the touchable « 패널 닫기 » (86 x 53 dp)
+#31 > touche 477 1113
+#31 DOIGT tempo_key_ok « 확인 »
+#32 ROUTE plus | MODE simple | EMPREINTE 47f9ac8b7f | project=p-e11e9852 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 174 1158
+#32 DOIGT tab_simple_Rythme « 리듬 »
+#33 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a3fa46d68d | project=p-e11e9852 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 460 735
+#33 DOIGT cell_4_12 « 클랩, 스텝 13 »
+#34 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 41053444cb | project=p-e11e9852 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT TARGET « 클랩, 스텝 13 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#34 > appui-long 110 738
+#34 DOIGT rien (texte « 클랩 »)
+#35 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 41053444cb | project=p-e11e9852 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 110 738
+#35 DOIGT rien (texte « 클랩 »)
+#36 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 41053444cb | project=p-e11e9852 no tuto
+#36 SON Son : rien ne joue.
+#36 RIEN NE CHANGE (3 écrans identiques)
+#36 > glisse 400 680 400 1010
+#36 DOIGT rien
+#37 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6c56fc5589 | project=p-e11e9852 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 480 835
+#37 DOIGT all_pads « 모든 패드 »
+#38 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1f3806119b | project=p-e11e9852 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 125 836
+#38 DOIGT fold_Pas « 스텝: 킥 »
+#39 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 006084ac37 | project=p-e11e9852 no tuto
+#39 SON Son : rien ne joue.
+#39 > appui-long 120 385
+#39 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:appui-long n=39 target="pad_4 « 클랩 »" found=oui covered_by=- bounds=- why=hors-de-portee at=120,385 more="main d'une main, la droite, écran 588x1278"
+#40 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f484e23a31 | project=p-e11e9852 no tuto
+#40 SON Son : rien ne joue.
+#40 > appui-long 510 555
+#40 DOIGT pad_15 « 잽 »
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:library | MODE simple | EMPREINTE fbd1286db5 | project=p-e11e9852 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 471 1033
+#41 DOIGT library_download_modern_808 « 다운로드 »
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:library | MODE simple | EMPREINTE 42f90d27a9 | project=p-e11e9852 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « 취소 » 4.37:1 (needs 4.5:1, 14 sp)
+#42 > touche 510 550
+#42 DOIGT library_folder_Autres sons du kit « 킷의 다른 사운드 »
+#42 DIALOGUE 0.5 s
+#43 ROUTE dialogue:library | MODE simple | EMPREINTE d8356946b8 | project=p-e11e9852 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 480 58
+#43 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=43 target="library_play" found=oui covered_by=- bounds=- why=hors-de-portee at=480,58 more="main d'une main, la droite, écran 588x1278"
+#44 ROUTE dialogue:library | MODE simple | EMPREINTE f35a693d5c | project=p-e11e9852 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 294 865
+#44 DOIGT library_sound_4 « 클랩 »
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:library | MODE simple | EMPREINTE d8356946b8 | project=p-e11e9852 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 386 865
+#45 DOIGT library_sound_fav_4
+#45 DIALOGUE 0.2 s
+#46 ROUTE dialogue:library | MODE simple | EMPREINTE ce0f4af61a | project=p-e11e9852 no tuto
+#46 SON Son : rien ne joue.
+#46 > retour
+#46 RETOUR
+#46 DIALOGUE 0.2 s
+#47 ROUTE dialogue:library | MODE simple | EMPREINTE 9c59504a90 | project=p-e11e9852 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#47 > touche 294 1232
+#47 DOIGT library_show_modern_808 « 소리 보기 »
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:library | MODE simple | EMPREINTE 0875c86005 | project=p-e11e9852 no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 330 1180 330 620
+#48 DOIGT library_result_7 « 808 8 »
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:library | MODE simple | EMPREINTE ea096298d1 | project=p-e11e9852 no tuto
+#49 SON Son : rien ne joue.
+#49 > glisse 330 1180 330 620
+#49 DOIGT library_result_12 « 808 13 »
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:library | MODE simple | EMPREINTE 4b9d9c99c3 | project=p-e11e9852 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 420 1240 420 540
+#50 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=50 target="library_result_11 « 808 12 »" found=oui covered_by=- bounds=- why=hors-de-portee at=420,540 more="main d'une main, la droite, écran 588x1278"
+#51 ROUTE dialogue:library | MODE simple | EMPREINTE 1ec94a02af | project=p-e11e9852 no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 420 1240 420 540
+#51 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=51 target="library_result_11 « 808 12 »" found=oui covered_by=- bounds=- why=hors-de-portee at=420,540 more="main d'une main, la droite, écran 588x1278"
+#52 ROUTE dialogue:library | MODE simple | EMPREINTE 1ec94a02af | project=p-e11e9852 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 540 1250 540 560
+#52 DOIGT library_result_18 « 808 19 »
+#52 DIALOGUE 0.2 s
+#53 ROUTE dialogue:library | MODE simple | EMPREINTE 4fa0a38b35 | project=p-e11e9852 no tuto
+#53 SON Son : rien ne joue.
+#53 > glisse 540 1250 540 560
+#53 DOIGT library_result_24 « 킥 5 »
+#53 DIALOGUE 0.2 s
+#54 ROUTE dialogue:library | MODE simple | EMPREINTE 174124a785 | project=p-e11e9852 no tuto
+#54 SON Son : rien ne joue.
+#54 > glisse 540 1250 540 560
+#54 DOIGT library_result_more « 더 보기 (30) »
+#54 DIALOGUE 0.2 s
+#55 ROUTE dialogue:library | MODE simple | EMPREINTE 6d1c74fd76 | project=p-e11e9852 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 540 650 540 1050
+#55 DOIGT rien
+#55 DIALOGUE 0.2 s
+#56 ROUTE dialogue:library | MODE simple | EMPREINTE 14a95b1f98 | project=p-e11e9852 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « 넣기 » 1.30:1 (needs 4.5:1, 14 sp)
+#56 > touche 294 931
+#56 DOIGT library_result_more « 더 보기 (30) »
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:library | MODE simple | EMPREINTE 240fab0dce | project=p-e11e9852 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 540 1250 540 560
+#57 DOIGT library_result_33 « 킥 14 »
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:library | MODE simple | EMPREINTE 176f28efac | project=p-e11e9852 no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 540 1250 540 560
+#58 DOIGT library_result_39 « 808 24 »
+#58 DIALOGUE 0.2 s
+#59 ROUTE dialogue:library | MODE simple | EMPREINTE 08222fb0a4 | project=p-e11e9852 no tuto
+#59 SON Son : rien ne joue.
+#59 > glisse 540 1250 540 560
+#59 DOIGT library_result_45 « 808 30 »
+#59 DIALOGUE 0.2 s
+#60 ROUTE dialogue:library | MODE simple | EMPREINTE 58fc5bf3b0 | project=p-e11e9852 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « 808 26 » 1.60:1 (needs 4.5:1, 14 sp)
+#60 > retour
+#60 RETOUR
+#60 DIALOGUE 0.2 s
+#61 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8f880676f0 | project=p-e11e9852 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 234 1055
+#61 DOIGT thumb_play « 곡 재생 »
+#62 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 288f028e80 | project=p-e11e9852 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 294 1014
+#62 DOIGT open_library «  사운드 바꾸기 »
+#62 DIALOGUE 0.3 s
+#63 ROUTE dialogue:library | MODE simple | EMPREINTE 3e16df2acf | project=p-e11e9852 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 330 740
+#63 DOIGT library_folder_Fête « 파티 »
+#63 DIALOGUE 0.2 s
+#64 ROUTE dialogue:library | MODE simple | EMPREINTE ae4dbe7afd | project=p-e11e9852 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 540 1250 540 560
+#64 DOIGT library_sound_8 « 트리플 레이저 »
+#64 DIALOGUE 0.2 s
+#65 ROUTE dialogue:library | MODE simple | EMPREINTE 883cc8192e | project=p-e11e9852 no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 540 1250 540 560
+#65 DOIGT library_sound_14 « “Go go go!” »
+#65 DIALOGUE 0.2 s
+#66 ROUTE dialogue:library | MODE simple | EMPREINTE d83fb1d938 | project=p-e11e9852 no tuto
+#66 SON Son : rien ne joue.
+#66 > retour
+#66 RETOUR
+#66 DIALOGUE 0.2 s
+#67 ROUTE dialogue:library | MODE simple | EMPREINTE 694f0c1135 | project=p-e11e9852 no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 540 620 540 1250
+#67 DOIGT rien
+#67 DIALOGUE 0.2 s
+#68 ROUTE dialogue:library | MODE simple | EMPREINTE c96da92789 | project=p-e11e9852 no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 540 620 540 1250
+#68 DOIGT library_download_acid_techno « 다운로드 »
+#68 DIALOGUE 0.2 s
+#69 ROUTE dialogue:library | MODE simple | EMPREINTE 65877b52d4 | project=p-e11e9852 no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 540 700 540 1000
+#69 DOIGT rien
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:library | MODE simple | EMPREINTE 3e16df2acf | project=p-e11e9852 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 530 555
+#70 DOIGT library_folder_Sons intégrés « 기본 사운드 »
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:library | MODE simple | EMPREINTE d919fa6142 | project=p-e11e9852 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « ✓ 지금 이 패드에 » 4.18:1 (needs 4.5:1, 12 sp)
+#71 > retour
+#71 RETOUR
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:library | MODE simple | EMPREINTE 3e16df2acf | project=p-e11e9852 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 540 455
+#72 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=72 target="library_favorites « 즐겨찾기 »" found=oui covered_by=- bounds=- why=hors-de-portee at=540,455 more="main d'une main, la droite, écran 588x1278"
+#73 ROUTE dialogue:library | MODE simple | EMPREINTE 7d7f6c9035 | project=p-e11e9852 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 330 1183
+#73 DOIGT library_show_modern_808 « 소리 보기 »
+#73 DIALOGUE 0.3 s
+#74 ROUTE dialogue:library | MODE simple | EMPREINTE 1b51db392b | project=p-e11e9852 no tuto
+#74 SON Son : rien ne joue.
+#74 > glisse 540 1250 540 560
+#74 DOIGT library_result_8 « 808 9 »
+#74 DIALOGUE 0.2 s
+#75 ROUTE dialogue:library | MODE simple | EMPREINTE 6916f105a5 | project=p-e11e9852 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 540 1250 540 560
+#75 DOIGT library_result_14 « 808 15 »
+#75 DIALOGUE 0.2 s
+#76 ROUTE dialogue:library | MODE simple | EMPREINTE ab7bfaab11 | project=p-e11e9852 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 540 1250 540 560
+#76 DOIGT rien
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:library | MODE simple | EMPREINTE 46f7c11ed6 | project=p-e11e9852 no tuto
+#77 SON Son : rien ne joue.
+#77 > glisse 540 1250 540 560
+#77 DOIGT library_result_27 « 킥 8 »
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:library | MODE simple | EMPREINTE 14fb32efb4 | project=p-e11e9852 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 330 912
+#78 DOIGT library_result_more « 더 보기 (30) »
+#78 DIALOGUE 0.2 s
+#79 ROUTE dialogue:library | MODE simple | EMPREINTE d770b9d32e | project=p-e11e9852 no tuto
+#79 SON Son : rien ne joue.
+#79 > glisse 540 1250 540 560
+#79 DOIGT library_result_33 « 킥 14 »
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:library | MODE simple | EMPREINTE dff27a92a2 | project=p-e11e9852 no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 540 1250 540 560
+#80 DOIGT library_result_39 « 808 24 »
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:library | MODE simple | EMPREINTE cdcdefa1ce | project=p-e11e9852 no tuto
+#81 SON Son : rien ne joue.
+#81 > glisse 540 1250 540 560
+#81 DOIGT library_result_46 « 808 31 »
+#81 DIALOGUE 0.2 s
+#82 ROUTE dialogue:library | MODE simple | EMPREINTE 48a5862ecf | project=p-e11e9852 no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 540 1250 540 560
+#82 DOIGT library_result_52 « 808 37 »
+#82 DIALOGUE 0.2 s
+#83 ROUTE dialogue:library | MODE simple | EMPREINTE 3f36845e61 | project=p-e11e9852 no tuto
+#83 SON Son : rien ne joue.
+#83 > retour
+#83 RETOUR
+#83 DIALOGUE 0.2 s
+#84 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8f880676f0 | project=p-e11e9852 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 294 1014
+#84 DOIGT open_library «  사운드 바꾸기 »
+#84 DIALOGUE 0.3 s
+#85 ROUTE dialogue:library | MODE simple | EMPREINTE 3e16df2acf | project=p-e11e9852 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 471 1258
+#85 DOIGT library_download_acid_house « 다운로드 »
+#85 DIALOGUE 0.2 s
+#86 ROUTE dialogue:library | MODE simple | EMPREINTE 25ccf3c941 | project=p-e11e9852 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 330 640
+#86 DOIGT library_folder_Autres sons du kit « 킷의 다른 사운드 »
+#86 DIALOGUE 0.4 s
+#87 ROUTE dialogue:library | MODE simple | EMPREINTE 1128792162 | project=p-e11e9852 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 478 865
+#87 DOIGT library_sound_use_4 « 넣기 »
+#87 DIALOGUE 0.3 s
+#88 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE bc9574f4c9 | project=p-e11e9852 no tuto
+#88 SON Son : le pad « Clap (pad 16) » sonne.
+#88 > touche 294 1014
+#88 DOIGT open_library «  사운드 바꾸기 »
+#88 DIALOGUE 0.3 s
+#89 ROUTE dialogue:library | MODE simple | EMPREINTE 3df7d78a46 | project=p-e11e9852 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 540 1250 540 900
+#89 DOIGT library_download_all «  모두 다운로드 (팩 82개, 334.1 MB) »
+#89 DIALOGUE 0.2 s
+#90 ROUTE dialogue:library | MODE simple | EMPREINTE 9f6a099265 | project=p-e11e9852 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 400 605
+#90 DOIGT library_folder_House « House »
+#90 DIALOGUE 0.2 s
+#91 ROUTE dialogue:library | MODE simple | EMPREINTE 0178444dbb | project=p-e11e9852 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 540 1250 540 560
+#91 DOIGT library_sound_11 « Percu 12 »
+#91 DIALOGUE 0.2 s
+#92 ROUTE dialogue:library | MODE simple | EMPREINTE fd68a15eda | project=p-e11e9852 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 294 772
+#92 DOIGT library_sound_13 « Percu 14 »
+#92 DIALOGUE 0.3 s
+#93 ROUTE dialogue:library | MODE simple | EMPREINTE fd68a15eda | project=p-e11e9852 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 386 772
+#93 DOIGT library_sound_fav_13
+#93 DIALOGUE 0.2 s
+#94 ROUTE dialogue:library | MODE simple | EMPREINTE 48d9107c92 | project=p-e11e9852 no tuto
+#94 SON Son : rien ne joue.
+#94 > retour
+#94 RETOUR
+#94 DIALOGUE 0.2 s
+#95 ROUTE dialogue:library | MODE simple | EMPREINTE 2966f335c9 | project=p-e11e9852 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 540 620 540 1250
+#95 DOIGT rien
+#95 DIALOGUE 0.2 s
+#96 ROUTE dialogue:library | MODE simple | EMPREINTE fa191db449 | project=p-e11e9852 no tuto
+#96 SON Son : rien ne joue.
+#96 > glisse 540 620 540 1250
+#96 DOIGT rien (texte « 사운드를 탭해서 듣고, “넣기”로 패드 16 (Clap (pad 16)) »)
+#96 DIALOGUE 0.2 s
+#97 ROUTE dialogue:library | MODE simple | EMPREINTE ad8392b47c | project=p-e11e9852 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 545 545
+#97 DOIGT library_favorites « 즐겨찾기 »
+#97 DIALOGUE 0.2 s
+#98 ROUTE dialogue:library | MODE simple | EMPREINTE 0a1856a8f0 | project=p-e11e9852 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 495 505
+#98 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=98 target="library_sound_use_1 « 넣기 »" found=oui covered_by=- bounds=- why=hors-de-portee at=495,505 more="main d'une main, la droite, écran 588x1278"
+#99 ROUTE dialogue:library | MODE simple | EMPREINTE ae7df9fb96 | project=p-e11e9852 no tuto
+#99 SON Son : rien ne joue.
+#99 > retour
+#99 RETOUR
+#99 DIALOGUE 0.2 s
+#100 ROUTE dialogue:library | MODE simple | EMPREINTE ad8392b47c | project=p-e11e9852 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 330 735
+#100 DOIGT library_folder_Autres sons du kit « 킷의 다른 사운드 »
+#100 DIALOGUE 0.2 s
+#101 ROUTE dialogue:library | MODE simple | EMPREINTE 349601a50d | project=p-e11e9852 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 386 816
+#101 DOIGT library_sound_fav_4
+#101 DIALOGUE 0.2 s
+#102 ROUTE dialogue:library | MODE simple | EMPREINTE 795d16a151 | project=p-e11e9852 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 386 816
+#102 DOIGT library_sound_fav_4
+#102 DIALOGUE 0.2 s
+#103 ROUTE dialogue:library | MODE simple | EMPREINTE 349601a50d | project=p-e11e9852 no tuto
+#103 SON Son : rien ne joue.
+#103 > retour
+#103 RETOUR
+#103 DIALOGUE 0.2 s
+#104 ROUTE dialogue:library | MODE simple | EMPREINTE ad8392b47c | project=p-e11e9852 no tuto
+#104 SON Son : rien ne joue.
+#104 > retour
+#104 RETOUR
+#104 DIALOGUE 0.2 s
+#105 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c005d07439 | project=p-e11e9852 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 234 1055
+#105 DOIGT thumb_play « 곡 재생 »
+#106 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 342a8e734a | project=p-e11e9852 no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > appui-long 510 555
+#106 DOIGT pad_15 « Clap (pad 16) »
+#106 DIALOGUE 0.3 s
+#107 ROUTE dialogue:library | MODE simple | EMPREINTE ad8392b47c | project=p-e11e9852 no tuto
+#107 SON Son : rien ne joue.
+#107 > retour
+#107 RETOUR
+#107 DIALOGUE 0.2 s
+#108 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c005d07439 | project=p-e11e9852 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 294 1158
+#108 DOIGT tab_simple_Clavier « 건반 »
+#109 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c62e402eaa | project=p-e11e9852 no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT TARGET « C 4 C 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « D 4 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « E 4 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « F 4 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « G 4 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « A 4 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « B 4 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « C 5 C 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « D 5 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « E 5 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « F 5 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « G 5 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « A 5 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « B 5 재생 » 21 x 150 dp (touch 48 x 150)
+#109 LAYOUT TARGET « C# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « D# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « F# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « G# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « A# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « C# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « D# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « F# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « G# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#109 LAYOUT TARGET « A# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#109 > touche 330 990
+#109 DOIGT guide_bar « 가이드 »
+#110 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b7369a72ad | project=p-e11e9852 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT CONTRAST « 시작하기 » 4.30:1 (needs 4.5:1, 12 sp)
+#110 LAYOUT CONTRAST « ↗ » 1.39:1 (needs 4.5:1, 14 sp)
+#110 LAYOUT CONTRAST « 건반으로 베이스 연주 » 1.54:1 (needs 4.5:1, 14 sp)
+#110 > fin
+#110 BENCH-VERDICT ok where=seat.fin
+#110 FIN : fin

@@ -1,0 +1,328 @@
+#0 SIEGE lang=hi device=phone360 font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.7 simule_s=2.4 jvm_s=320.8 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 8ae68638fe | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 426
+#1 DOIGT welcome_guided « मेरे लिए एक ट्रैक बनाओ »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 5000c16b83 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 635
+#2 DOIGT mode_card_simple « सिंपल »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE d7b0e9ccf6 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 1119
+#3 DOIGT wizard_family_Autres « बाकी »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE bae5b1e07c | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « आइडिया के लिए: Bad Bunny – Tití Me Preguntó (2022) » ellipsized (« … »)
+#4 > glisse 270 1000 270 400
+#4 DOIGT wizard_style_reggaeton « Reggaeton »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE a319264fff | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « आइडिया के लिए: Rema & Selena Gomez – Calm Down (2022) » ellipsized (« … »)
+#5 LAYOUT CUT « 80s का साउंड फिर से फ़ैशन में (Stranger Things, Blinding Lights): गूँजता बहुत बड़ा स्नेयर, बिना रुके धड़कता बेस और लूप में घूमते सिंथ नोट्स। » ellipsized (« … »)
+#5 LAYOUT CUT « आइडिया के लिए: The Weeknd – Blinding Lights (2019) » ellipsized (« … »)
+#5 LAYOUT CUT « आज का रेडियो pop: सीधी बीट जो हिलने पर मजबूर करे, वो चार कॉर्ड्स जो हर जगह सुनते हो और एक मेलोडी जो दिमाग़ में बैठ जाए। बस तुम्हारी आवाज़ की कमी है! » ellipsized (« … »)
+#5 LAYOUT CUT « आइडिया के लिए: Sabrina Carpenter – Espresso (2024) » ellipsized (« … »)
+#5 > touche 57 1056
+#5 DOIGT wizard_style_listen_pop
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE bfc17308dd | project=projet-1 no tuto
+#6 SON Son : l'assistant fait écouter un extrait du style « Pop ».
+#6 > touche 300 1086
+#6 DOIGT wizard_style_pop « Pop »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE de27271016 | project=projet-1 no tuto
+#7 SON Son : l'assistant fait écouter un extrait du style « Pop ».
+#7 > glisse 270 1000 270 400
+#7 DOIGT rien
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2bb4c23a0d | project=projet-1 no tuto
+#8 SON Son : l'assistant fait écouter un extrait du style « Pop ».
+#8 > touche 289 121
+#8 DOIGT wizard_mode_change « बदलो »
+#9 ROUTE dialogue:mode_step | MODE simple | EMPREINTE 03696248d3 | project=projet-1 no tuto
+#9 SON Son : l'assistant fait écouter un extrait du style « Pop ».
+#9 LAYOUT CONTRAST « तुम्हारी पिछली पसंद » 3.85:1 (needs 4.5:1, 13 sp)
+#9 > touche 270 833
+#9 DOIGT mode_card_pro « प्रो »
+#10 ROUTE dialogue:wizard | MODE pro | EMPREINTE 9893fcc72a | project=projet-1 no tuto
+#10 SON Son : l'assistant fait écouter un extrait du style « Pop ».
+#10 > glisse 270 1050 270 250
+#10 DOIGT wizard_style_afrobeats « Afrobeats »
+#11 ROUTE dialogue:wizard | MODE pro | EMPREINTE 4dff60db56 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 263 121
+#11 DOIGT wizard_mode_change « बदलो »
+#12 ROUTE dialogue:mode_step | MODE pro | EMPREINTE a129d3abc8 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « तुम्हारी पिछली पसंद » 3.82:1 (needs 4.5:1, 13 sp)
+#12 > touche 270 635
+#12 DOIGT mode_card_simple « सिंपल »
+#13 ROUTE dialogue:wizard | MODE simple | EMPREINTE 887d3e84a8 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 298 1038
+#13 DOIGT wizard_style_choose_pop « यह स्टाइल चुनो और आगे बढ़ो »
+#14 ROUTE dialogue:wizard | MODE simple | EMPREINTE ebeaed1be9 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « पूरा » 4.37:1 (needs 4.5:1, 16 sp)
+#14 > touche 270 904
+#14 DOIGT wizard_style_packs_download « स्टाइल के साउंड डाउनलोड करो »
+#15 ROUTE dialogue:wizard | MODE simple | EMPREINTE 365d918052 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 90 961
+#15 DOIGT wizard_mood_dark « डार्क / एपिक »
+#16 ROUTE dialogue:wizard | MODE simple | EMPREINTE d8822184a8 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT LABEL « wizard_mood_listen_dark » touchable without text nor description
+#16 > glisse 270 1000 270 600
+#16 DOIGT wizard_mood_happy « ख़ुश / एनर्जेटिक »
+#17 ROUTE dialogue:wizard | MODE simple | EMPREINTE 134184d34e | project=projet-1 no tuto
+#17 SON Son : l'assistant fait écouter les accords de l'ambiance « Sombre / épique » sur le rythme du style.
+#17 > touche 300 654
+#17 DOIGT wizard_mood_happy « ख़ुश / एनर्जेटिक »
+#18 ROUTE dialogue:wizard | MODE simple | EMPREINTE 5dfda7f1e3 | project=projet-1 no tuto
+#18 SON Son : l'assistant fait écouter les accords de l'ambiance « Sombre / épique » sur le rythme du style.
+#18 LAYOUT LABEL « wizard_mood_listen_happy » touchable without text nor description
+#18 > glisse 270 500 270 1000
+#18 DOIGT wizard_mood_dark « डार्क / एपिक »
+#19 ROUTE dialogue:wizard | MODE simple | EMPREINTE f46d21fcfd | project=projet-1 no tuto
+#19 SON Son : l'assistant fait écouter les accords de l'ambiance « Joyeux / énergique » sur le rythme du style.
+#19 > touche 498 49
+#19 DOIGT wizard_close
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c72c7765e5 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 157 42
+#20 DOIGT top_projects « मेरी पहली बीट »
+#21 ROUTE dialogue:projects | MODE simple | EMPREINTE aebe662c1d | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 270 147
+#21 DOIGT project_wizard «   मेरे लिए एक ट्रैक बनाओ »
+#22 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3d42ee8e58 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 434 1100
+#22 DOIGT wizard_delete_pop « डिलीट करो »
+#23 ROUTE dialogue:wizard | MODE simple | EMPREINTE 87a94eb7a6 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 270 841
+#23 DOIGT wizard_family_Autres « बाकी »
+#24 ROUTE dialogue:wizard | MODE simple | EMPREINTE bae5b1e07c | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 270 1000 270 400
+#24 DOIGT wizard_style_reggaeton « Reggaeton »
+#25 ROUTE dialogue:wizard | MODE simple | EMPREINTE 8b6a4aecb6 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 300 868
+#25 DOIGT wizard_style_pop « Pop »
+#26 ROUTE dialogue:wizard | MODE simple | EMPREINTE 02b927c302 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 298 1063
+#26 DOIGT wizard_style_choose_pop « यह स्टाइल चुनो और आगे बढ़ो »
+#27 ROUTE dialogue:wizard | MODE simple | EMPREINTE 24f6b1edc1 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 270 874
+#27 DOIGT wizard_style_packs_download « स्टाइल के साउंड डाउनलोड करो »
+#28 ROUTE dialogue:wizard | MODE simple | EMPREINTE 091e89b56e | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 270 229
+#28 DOIGT wizard_create_now « सुझाए गए चुनावों के साथ अभी बनाओ »
+#29 ROUTE dialogue:? | MODE simple | EMPREINTE 6a8cb41c98 | project=p-635c2b06 no tuto
+#29 SON Son : rien ne joue.
+#29 > attends 3
+#30 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9245d0546a | project=p-635c2b06 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « शुरुआत के लिए » 4.30:1 (needs 4.5:1, 12 sp)
+#30 LAYOUT CONTRAST « सुनो » 1.46:1 (needs 3.0:1, 16 sp)
+#30 > touche 270 843
+#30 DOIGT guide_option_drop « सुनो »
+#31 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 00dd4434e3 | project=p-635c2b06 no tuto
+#31 SON Son : le morceau joue (partie « E »).
+#31 LAYOUT CONTRAST « चैप्टर 1 · साउंड और पैटर्न » 4.30:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « ये साउंड रखो » 2.22:1 (needs 3.0:1, 16 sp)
+#31 > touche 164 440
+#31 DOIGT simple_track_inst:0 « बेस »
+#32 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE c2d630105c | project=p-635c2b06 no tuto
+#32 SON Son : le morceau joue (partie « E »).
+#32 LAYOUT OVERLAP « इसका साउंड: सिंथ » over the touchable « पैनल बंद करें » (161 x 31 dp)
+#32 LAYOUT OVERLAP « बंद करो » over the touchable « पैनल बंद करें » (41 x 20 dp)
+#32 LAYOUT OVERLAP « एक साउंड पर टैप करो: ये पूरे गाने में इस ट्रैक का साउंड बदल देगा। » over the touchable « पैनल बंद करें » (300 x 18 dp)
+#32 LAYOUT OVERLAP « बेस » over the touchable « पैनल बंद करें » (22 x 24 dp)
+#32 LAYOUT OVERLAP « गोल बेस » over the touchable « पैनल बंद करें » (46 x 20 dp)
+#32 LAYOUT OVERLAP « ब्राइट · लंबा खिंचा » over the touchable « पैनल बंद करें » (81 x 16 dp)
+#32 LAYOUT OVERLAP « सब बेस » over the touchable « पैनल बंद करें » (42 x 20 dp)
+#32 LAYOUT OVERLAP « सॉफ़्ट · लंबा खिंचा » over the touchable « पैनल बंद करें » (84 x 16 dp)
+#32 LAYOUT OVERLAP « Reese बेस » over the touchable « पैनल बंद करें » (64 x 20 dp)
+#32 LAYOUT OVERLAP « मॉडर्न reese » over the touchable « पैनल बंद करें » (72 x 20 dp)
+#32 LAYOUT OVERLAP « ब्राइट · भारी » over the touchable « पैनल बंद करें » (55 x 16 dp)
+#32 LAYOUT OVERLAP « Wobble बेस » over the touchable « पैनल बंद करें » (74 x 20 dp)
+#32 LAYOUT OVERLAP « बोलता बेस » over the touchable « पैनल बंद करें » (59 x 20 dp)
+#32 LAYOUT OVERLAP « Growl बेस » over the touchable « पैनल बंद करें » (63 x 20 dp)
+#32 LAYOUT OVERLAP « DnB reese » over the touchable « पैनल बंद करें » (68 x 17 dp)
+#32 LAYOUT OVERLAP « Riddim बेस » over the touchable « पैनल बंद करें » (70 x 20 dp)
+#32 LAYOUT OVERLAP « खोखला · लंबा खिंचा » over the touchable « पैनल बंद करें » (94 x 16 dp)
+#32 > touche 270 328
+#32 DOIGT synth_sounds_0 « गोल बेस »
+#33 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4f64ac097d | project=p-635c2b06 no tuto
+#33 SON Son : le morceau joue (partie « E »).
+#33 LAYOUT OVERLAP « Pop » over « नई आवाज़: गोल बेस » (29 x 11 dp)
+#33 LAYOUT OVERLAP « सेव हो गया » over « नई आवाज़: गोल बेस » (55 x 9 dp)
+#33 LAYOUT OVERLAP « Pop » over the touchable « बंद करो » (31 x 19 dp)
+#33 LAYOUT OVERLAP « सेव हो गया » over the touchable « बंद करो » (55 x 18 dp)
+#33 LAYOUT OVERLAP « सिंपल » over the touchable « बंद करो » (34 x 20 dp)
+#33 LAYOUT OVERLAP « यह पार्ट » over the touchable « बंद करो » (20 x 15 dp)
+#33 LAYOUT OVERLAP « रद्द करो » over the touchable « यह पार्ट बजाओ यह पार्ट बजाओ » (25 x 20 dp)
+#33 LAYOUT CONTRAST « रद्द करो » 3.63:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT LABEL « done_bar » touchable without text nor description
+#33 > touche 511 498
+#33 DOIGT guide_bar « गाइड »
+#34 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 4bea3bc74c | project=p-635c2b06 no tuto
+#34 SON Son : le morceau joue (partie « E »).
+#34 > touche 271 1050
+#34 DOIGT tab_simple_Clavier « कीबोर्ड »
+#35 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e8844b7e67 | project=p-635c2b06 no tuto
+#35 SON Son : le morceau joue (partie « F »).
+#35 LAYOUT TARGET « C# 4 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « D# 4 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « F# 4 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « G# 4 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « C# 5 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « D# 5 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « F# 5 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « G# 5 बजाओ » 14 x 91 dp (touch 48 x 91)
+#35 > touche 179 432
+#35 DOIGT mode_notes « नोट्स »
+#36 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 458e51c85e | project=p-635c2b06 no tuto
+#36 SON Son : le morceau joue (partie « F »).
+#36 > glisse 270 850 270 330
+#36 DOIGT rien
+#37 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ea6837b19f | project=p-635c2b06 no tuto
+#37 SON Son : le morceau joue (partie « F »).
+#37 LAYOUT TARGET « A6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « G♯6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « G6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « F♯6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « F6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « E6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « D♯6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « D6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « C♯6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « C6 C6 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « B5 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « A♯5 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « A5 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « G♯5 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « G5 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 LAYOUT TARGET « F♯5 बजाओ » 36 x 17 dp (touch 48 x 48)
+#37 > touche 210 758
+#37 DOIGT rien
+#38 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ba13b462a7 | project=p-635c2b06 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 49 1050
+#38 DOIGT tab_simple_Morceau « मेरा गाना »
+#39 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE aca4007532 | project=p-635c2b06 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > glisse 150 820 150 220
+#39 DOIGT simple_track_inst:3 « राइज़र »
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 703077e51f | project=p-635c2b06 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT CONTRAST « ? » 4.31:1 (needs 4.5:1, 12 sp)
+#40 > glisse 270 820 270 200
+#40 DOIGT song_chords « गाने के कॉर्ड्स »
+#41 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 769b5593d5 | project=p-635c2b06 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 390 630
+#41 DOIGT dans:part_1
+#42 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE da13866d19 | project=p-635c2b06 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 270 285
+#42 DOIGT song_chords « गाने के कॉर्ड्स »
+#43 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE d0215086bc | project=p-635c2b06 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 LAYOUT OVERLAP « गाने के कॉर्ड्स » over the touchable « पैनल बंद करें » (118 x 31 dp)
+#43 LAYOUT OVERLAP « Key: E मेजर। फ़ॉलो करने वाले ट्रैक्स कॉर्ड्स के साथ बदलते हैं, हर पार्ट में। » over the touchable « पैनल बंद करें » (315 x 40 dp)
+#43 LAYOUT OVERLAP « पूरे गाने पर लगाओ » over the touchable « पैनल बंद करें » (100 x 20 dp)
+#43 LAYOUT OVERLAP « एक प्रोग्रेशन पर टैप करो: लगाने से पहले ही तुम इसे पूरे गाने पर तुरंत सुनते हो। » over the touchable « पैनल बंद करें » (308 x 36 dp)
+#43 LAYOUT OVERLAP « पूरे गाने के लिए प्रोग्रेशन » over the touchable « पैनल बंद करें » (125 x 20 dp)
+#43 LAYOUT OVERLAP « I–V–vi–IV  ·  E B C♯m A » over the touchable « पैनल बंद करें » (151 x 20 dp)
+#43 LAYOUT OVERLAP « vi–IV–I–V  ·  C♯m A E B » over the touchable « पैनल बंद करें » (151 x 20 dp)
+#43 LAYOUT OVERLAP « ii–V–I–I  ·  F♯m B E E » over the touchable « पैनल बंद करें » (133 x 20 dp)
+#43 LAYOUT OVERLAP « I–vi–iii–V  ·  E C♯m G♯m B » over the touchable « पैनल बंद करें » (171 x 20 dp)
+#43 LAYOUT OVERLAP « I–IV–V–I  ·  E A B E » over the touchable « पैनल बंद करें » (121 x 20 dp)
+#43 LAYOUT OVERLAP « पार्ट-दर-पार्ट (एक खाना = एक बार) » over the touchable « पैनल बंद करें » (189 x 20 dp)
+#43 LAYOUT OVERLAP « A · इंट्रो  ·  तुम्हारे नोट्स में मिले » over the touchable « पैनल बंद करें » (165 x 20 dp)
+#43 LAYOUT OVERLAP « G♯m » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#43 LAYOUT OVERLAP « B » over the touchable « पैनल बंद करें » (9 x 20 dp)
+#43 LAYOUT OVERLAP « B · अंतरा  ·  तुम्हारे नोट्स में मिले » over the touchable « पैनल बंद करें » (176 x 20 dp)
+#43 LAYOUT OVERLAP « C♯m » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#43 LAYOUT OVERLAP « A » over the touchable « पैनल बंद करें » (10 x 20 dp)
+#43 LAYOUT OVERLAP « E » over the touchable « पैनल बंद करें » (9 x 20 dp)
+#43 > retour
+#43 RETOUR
+#44 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9dcc69f8e1 | project=p-635c2b06 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 164 954
+#44 DOIGT désactivé thumb_redo_room « फिर से करो »
+#45 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0db621d8ee | project=p-635c2b06 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 157 42
+#45 DOIGT top_projects « Pop »
+#46 ROUTE dialogue:projects | MODE simple | EMPREINTE cba7538492 | project=p-635c2b06 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 270 147
+#46 DOIGT project_wizard «   मेरे लिए एक ट्रैक बनाओ »
+#47 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3d42ee8e58 | project=p-635c2b06 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 270 361
+#47 DOIGT wizard_family_calm « शांत (Chill, Lo-fi) »
+#48 ROUTE dialogue:wizard | MODE simple | EMPREINTE 4c76bf7920 | project=p-635c2b06 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CUT « “Lofi Girl” वीडियोज़ वाला हल्का hip-hop, पढ़ाई के लिए परफ़ेक्ट: इलेक्ट्रिक पियानो पर jazz कॉर्ड्स, नरम ड्रम्स और पुराने विनाइल की चटचटाहट। » ellipsized (« … ») + drawn past its parent's edge (across, 274 dp shown of 277)
+#48 LAYOUT CUT « आइडिया के लिए: Nujabes – Aruarian Dance (2004) » ellipsized (« … »)
+#48 LAYOUT CUT « आइडिया के लिए: Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#48 > touche 300 490
+#48 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#49 ROUTE dialogue:wizard | MODE simple | EMPREINTE c3701090be | project=p-635c2b06 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 298 685
+#49 DOIGT wizard_style_choose_lofi « यह स्टाइल चुनो और आगे बढ़ो »
+#50 ROUTE dialogue:wizard | MODE simple | EMPREINTE 774fbcdf6a | project=p-635c2b06 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « पूरा » 4.44:1 (needs 4.5:1, 16 sp)
+#50 > touche 270 877
+#50 DOIGT wizard_style_packs_download « स्टाइल के साउंड डाउनलोड करो »
+#51 ROUTE dialogue:wizard | MODE simple | EMPREINTE ee91f44df8 | project=p-635c2b06 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 90 934
+#51 DOIGT wizard_mood_dark « डार्क / एपिक »
+#52 ROUTE dialogue:wizard | MODE simple | EMPREINTE 822ba23500 | project=p-635c2b06 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 139 1116
+#52 DOIGT wizard_back « वापस »
+#53 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7576c08bda | project=p-635c2b06 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CUT « आज का रैप, अटलांटा में पैदा हुआ: हिला देने वाला 808, बहुत तेज़ रोल करते हाई-हैट्स, भारी क्लैप और घूमती मेलोडी। » ellipsized (« … »)
+#53 > touche 270 388
+#53 DOIGT wizard_family_calm « शांत (Chill, Lo-fi) »
+#54 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0461b55ea3 | project=p-635c2b06 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 298 628
+#54 DOIGT wizard_style_play_lofi «  बनाओ और सुनो »
+#55 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8e856e8ef0 | project=p-ccd943cf no tuto
+#55 SON Son : le morceau joue (partie « A »).
+#55 LAYOUT CONTRAST « 4 बार  ·  बज रहा है » 4.26:1 (needs 4.5:1, 14 sp)
+#55 > attends 3
+#56 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE aa8f077117 | project=p-ccd943cf no tuto
+#56 SON Son : le morceau joue (partie « A »).
+#56 > touche 157 42
+#56 DOIGT top_projects « Lo-fi hip-hop »
+#57 ROUTE dialogue:projects | MODE simple | EMPREINTE ec8d4eaa21 | project=p-ccd943cf no tuto
+#57 SON Son : le morceau joue (partie « A »).
+#57 > touche 170 827
+#57 DOIGT project_trash « ▸ ट्रैश (1) »
+#58 ROUTE dialogue:projects | MODE simple | EMPREINTE e1f464cd2a | project=p-ccd943cf no tuto
+#58 SON Son : le morceau joue (partie « A »).
+#58 > touche 270 723
+#58 DOIGT project_p-635c2b06 « Pop »
+#59 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 72a17f8dc5 | project=p-635c2b06 no tuto
+#59 SON Son : rien ne joue.
+#59 > fin
+#59 BENCH-VERDICT ok where=seat.fin
+#59 FIN : fin

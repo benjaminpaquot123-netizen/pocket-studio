@@ -1,0 +1,41 @@
+Écran 66 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (잽)용 » @ 81,76
+bouton (étincelles) « 빌드업 » [coupé] @ 294,123
+icône ☆ [coupé] @ 386,114
+bouton « 넣기 » [coupé] @ 478,114
+bouton (étincelles) « 짧은 빌드업 » @ 294,216
+icône ☆ @ 386,216
+bouton « 넣기 » @ 478,216
+bouton (étincelles) « 드롭 » @ 294,324
+icône ☆ @ 386,324
+bouton « 넣기 » @ 478,324
+bouton (étincelles) « 임팩트 » @ 294,432
+icône ☆ @ 386,432
+bouton « 넣기 » @ 478,432
+bouton (tête qui parle) « “Go go go!” » @ 294,540
+icône ☆ @ 386,540
+bouton « 넣기 » @ 478,540
+bouton (tête qui parle) « “Go!” » @ 294,648
+icône ☆ @ 386,648
+bouton « 넣기 » @ 478,648
+bouton (tête qui parle) « “Ready” » @ 294,756
+icône ☆ @ 386,756
+bouton « 넣기 » @ 478,756
+bouton (tête qui parle) « “Level up!” » @ 294,864
+icône ☆ @ 386,864
+bouton « 넣기 » @ 478,864
+bouton (tête qui parle) « “Power up!” » @ 294,972
+icône ☆ @ 386,972
+bouton « 넣기 » @ 478,972
+bouton (tête qui parle) « “Fire in the hole!” » @ 294,1080
+icône ☆ @ 386,1080
+bouton « 넣기 » @ 478,1080
+bouton (tête qui parle) « “You win!” » @ 294,1188
+icône ☆ @ 386,1188
+bouton « 넣기 » @ 478,1188
+bouton (tête qui parle) « “Hurry up!” » [coupé] @ 294,1263
+icône ☆ [coupé] @ 386,1272
+bouton « 넣기 » [coupé] @ 478,1272

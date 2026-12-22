@@ -1,0 +1,33 @@
+Écran 43 (1035x1243)
+dessin @ 518,36
+bouton (étincelles) « Wariacja » [coupé] @ 287,85
+bouton (crayon) « Wszystkie części » [désactivé, coupé] @ 749,85
+bouton (barres de son) « Przejście na końcu » @ 287,155
+bouton ❚❚ « Przerwa po · 4 takty » @ 749,155
+bouton ❚❚ « Przerwa po · 8 taktów » @ 287,254
+bouton (courbe qui monte) « Build-up przed · 4 takty » @ 749,254
+bouton (courbe qui monte) « Build-up przed · 8 taktów » @ 287,353
+bouton (haut-parleur et ondes) « Fade in » @ 749,353
+bouton (haut-parleur et une onde) « Fade out » @ 287,452
+bouton (drapeau) « Dodaj zakończenie » @ 749,452
+bouton + « Dodaj zwrotkę » @ 287,551
+texte « Energia: 3 » @ 113,623
+bouton « 1 · pady » @ 125,689
+bouton « 2 · + bas » @ 266,689
+bouton « 3 · + perkusja » [sélectionné] @ 438,689
+bouton « 4 · na całego » @ 632,689
+texte « Długość » @ 104,755
+champ « takty » contenu « 16 » @ 402,834
+icône ✕ @ 449,841
+icône − @ 98,834
+icône + @ 179,834
+texte « ×2 » @ 267,834
+texte « OK » [désactivé] @ 537,834
+texte « Część » @ 93,913
+icône (crayon) « Zmień nazwę » @ 166,979
+icône ↑ « Przesuń w górę » @ 391,979
+icône ↓ « Przesuń w dół » @ 620,979
+icône (deux feuilles) « Duplikuj » @ 812,979
+icône + « Wstaw po » @ 148,1051
+icône (poubelle) « Usuń » @ 302,1051
+bouton (curseurs) « Co gra » › @ 518,1144

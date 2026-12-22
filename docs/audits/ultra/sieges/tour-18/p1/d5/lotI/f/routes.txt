@@ -1,0 +1,13 @@
+welcome
+mode_step
+dialogue:wizard
+dialogue:mode_step
+rhythm/tab_simple_Rythme
+dialogue:projects
+dialogue:?
+tab_simple_Morceau
+dialogue:sound_chooser
+simple_tracks/tab_simple_Morceau
+tab_simple_Clavier
+session/tab_simple_Morceau
+dialogue:song_chords_sheet

@@ -1,0 +1,41 @@
+Écran 27 (588x1278)
+icône (dossier ouvert) ✓ « Acidcore Salvato » @ 160,42
+bouton « Semplice » @ 363,42
+icône ● @ 452,42
+bouton ▶ « questa parte » @ 533,42
+bouton « 185  Tempo » @ 83,114
+icône (flèches en boucle) « Build-up in loop battuta 2/4 » ▾ @ 283,114
+bouton « ? » @ 543,114
+titre « LE MIE TRACCE » @ 145,204
+texte « Tocca il nome di una traccia per cambiarne il suono; ▶ per ascoltarla da sola. » @ 294,261
+bouton « Batteria Cambia il suono » › @ 219,342
+bouton ▶ @ 435,342
+icône (curseurs) @ 510,342
+bouton « Acid 303 Cambia il suono » › [coupé] @ 219,433
+bouton ■ [coupé, sélectionné] @ 435,436
+icône (curseurs) [coupé] @ 510,439
+bouton (boussole) « Guida  · Registra una melodia 30 % » ⌄ [état « aperto »] @ 294,492
+texte « PER INIZIARE » @ 294,570
+texte « Registra una melodia » @ 209,615
+texte « Tocca “● Registra la mia melodia” e suona qualche nota: la tastiera resta nella scala, nessuna nota sbagliata. » @ 294,693
+texte « → » @ 61,774
+texte « Tocca a te: tocca “Apri la tastiera”. » @ 280,771
+bouton « ↗ Apri la tastiera » @ 294,843
+texte « VEDI IL PARAMETRO » @ 142,912
+texte « ↗ Vedi le note » [coupé] @ 294,951
+texte « ↓ Più in basso » @ 146,996
+texte « ↓ Le scelte » @ 441,996
+icône ↶ « Annulla » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « il brano » @ 288,1062
+texte « 185 Tempo » @ 402,1062
+icône ⋮ « Altro » @ 516,1062
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Tastiera » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Condividi » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Annota » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modalità feedback » @ 162,1248

@@ -1,0 +1,11 @@
+Écran 74 (1035x1243)
+texte « Oś czasu » @ 213,368
+texte « • Dotknij pola: wycisz lub przywróć ścieżkę w tej części. » @ 414,431
+texte « • Dwa dotknięcia na polu: otwiera je w edytorze, na tej części. » @ 442,476
+texte « • Dotknij nazwy ścieżki: zmień jej dźwięk (zestaw dla perkusji). » @ 447,521
+texte « • Przytrzymaj flagę części: jej karta (Przejście, Break, Build-up…). » @ 461,566
+texte « • Przytrzymaj pole: otwórz je, zmień jego część, powtórz, przytnij, zduplikuj. » @ 515,611
+texte « • Dotknij linijki: graj od tej części. » @ 298,656
+texte « • Przytrzymaj i przesuń: na fladze przesuwasz część; na taktach – pętla. » @ 494,701
+texte « • Dwa palce: zoom. Przewijanie palcem wyłącza „Podążaj”, Graj włącza je z powrotem. » @ 517,761
+texte « Jasne » @ 851,863

@@ -1,0 +1,47 @@
+{
+  "siege": "b",
+  "niveau": "3",
+  "options": {
+    "lang": "pl",
+    "device": "foldable",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "120",
+    "mission": "projet-vide",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 106,
+    "images": 19,
+    "gestes_premier_son": 4,
+    "gestes_premier_partage": 105,
+    "touchers_a_vide": 19,
+    "touchers_desactives": 2,
+    "retours": 6,
+    "retours_immediats": 4,
+    "ecrans": 111,
+    "ecrans_revisites": 39,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 153,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 10.8,
+      "simule": 2.4,
+      "jvm": 21.7,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "projet-vide",
+  "resultat": "reussie",
+  "pourquoi": "« Mon premier rythme » : 6 pistes, 8 parties ; exporté : Mój-pierwszy-bit-utwór-20261222-150143.wav"
+}

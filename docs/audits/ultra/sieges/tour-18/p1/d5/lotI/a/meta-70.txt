@@ -1,0 +1,2 @@
+route=dialogue:« Moje pliki »
+nouvelle=1

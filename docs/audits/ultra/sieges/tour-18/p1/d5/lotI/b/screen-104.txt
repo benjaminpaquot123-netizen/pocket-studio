@@ -1,0 +1,60 @@
+Écran 104 (1035x1243)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « ta część » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « B takt 9/80 » ▾ @ 218,114
+bouton (flèches en boucle) « Pętla » [état « wył. »] @ 886,114
+bouton « ? » @ 990,114
+onglet « Oś czasu » [sélectionné] @ 81,183
+onglet « Części » @ 207,183
+bouton » [sélectionné] @ 310,183
+bouton (flèches en boucle) @ 382,183
+icône ⇕ @ 457,183
+icône (loupe +) @ 711,183
+icône (loupe −) @ 783,183
+icône (flèches vers les coins) @ 855,183
+icône (? dans un rond) @ 927,183
+icône (quatre coins) @ 999,183
+texte « Kopia „E” dodana tuż po. Jest połączona: zmiana jednej zmienia drugą („Tylko ta” ją rozdziela). » @ 517,241
+texte « Części » @ 51,284
+texte « Takty » @ 45,324
+dessin @ 658,301
+texte « Perkusja » @ 82,390
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 174,390
+bouton (casque) [état « wył. »] @ 243,390
+texte « Acid 303 » @ 82,486
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 174,486
+bouton (casque) [état « wył. »] @ 243,486
+texte « Syntezator » @ 82,582
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 174,582
+bouton (casque) [état « wył. »] @ 243,582
+texte « Melodia » @ 82,678
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 174,678
+bouton (casque) [état « wył. »] @ 243,678
+texte « Akordy » @ 82,774
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 174,774
+bouton (casque) [état « wył. »] @ 243,774
+texte « Arpeggio » @ 82,870
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 174,870
+bouton (casque) [état « wył. »] @ 243,870
+dessin « Oś czasu: 10 fragmentów · 8 różnych części, 6 ścieżek » @ 658,629
+bouton (boussole) « Przewodnik  · Styl, tempo i tonacja 43 % » ⌃ [état « zwinięte »] @ 517,955
+icône (dossier ouvert) « Utwory » @ 48,1027
+icône ↶ « Cofnij » @ 220,1027
+icône ↷ « Ponów » [désactivé] @ 386,1027
+bouton ▶ « utwór » @ 552,1027
+texte « 120 Tempo » @ 724,1027
+icône (trois points reliés) « Udostępnij » @ 900,1027
+onglet (ligne brisée et points) « Struktura » [sélectionné] @ 99,1123
+onglet (touches de piano) « Dźwięki » @ 309,1123
+onglet (curseurs) « Miks » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Więcej » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Zanotuj » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Tryb uwag » @ 385,1213

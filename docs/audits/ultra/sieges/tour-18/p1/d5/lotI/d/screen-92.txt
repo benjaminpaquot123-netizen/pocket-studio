@@ -1,0 +1,23 @@
+Écran 92 (588x1278)
+texte « Libreria suoni » @ 132,35
+icône ■ @ 474,48
+icône ✕ @ 546,48
+texte « Da mettere sul pad 1 (Kick duro) » @ 170,69
+titre « I VERI SUONI DELLO STILE » @ 201,144
+texte « Altri suoni Acidcore: Gabber, Roland TR-909 (4,3 MB), da scaricare solo se vuoi. » @ 294,204
+bouton « Scarica i suoni dello stile » @ 294,282
+onglet ◎ « Kick » [sélectionné] @ 76,387
+onglet ○ « Rullanti » @ 217,387
+onglet (main) « Clap » @ 359,387
+onglet (points en rond) « Hi-hat chiusi » [coupé] @ 498,387
+titre « SUONI » @ 98,474
+champ (loupe) « Cerca un suono (rullante, conga, sirena…) » contenu «  » @ 294,564
+bouton (neuf points) « Suoni integrati 2 suoni » › @ 294,679
+bouton (neuf points) « Altri suoni del kit 14 suoni » › @ 294,778
+bouton (cotillons) « Festa 22 suoni » › @ 294,877
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 260,946
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad 1 (Kick duro). » @ 294,999
+titre « PACK DI SUONI » @ 165,1113
+bouton « ? » @ 266,1113
+texte « Da scaricare solo se vuoi; ogni pack si può eliminare per liberare spazio. » @ 294,1174
+bouton (nuage et flèche) «  Scarica tutto (84 pack, 337,9 MB) » @ 294,1248

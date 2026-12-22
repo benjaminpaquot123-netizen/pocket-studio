@@ -1,0 +1,7 @@
+Écran 100 (1200x540)
+texte « Co dalej? » @ 103,126
+texte « Na start: dotknij ▶, potem kratek w Rytmie. » @ 275,183
+texte « Żeby udostępnić: zakładka Udostępnij. » @ 250,237
+texte « To wprowadzenie znajdziesz znowu w ⋮ › Pomoc. » @ 308,291
+texte « Wstecz » @ 971,399
+bouton « Jazda! » @ 1099,399

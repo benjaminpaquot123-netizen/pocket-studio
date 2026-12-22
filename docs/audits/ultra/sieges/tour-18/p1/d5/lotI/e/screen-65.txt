@@ -1,0 +1,38 @@
+Écran 65 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (잽)용 » @ 81,76
+bouton (étincelles) « 더브 사이렌 » @ 294,138
+icône ☆ @ 386,138
+bouton « 넣기 » @ 478,138
+bouton (étincelles) « 경보 사이렌 » @ 294,246
+icône ☆ @ 386,246
+bouton « 넣기 » @ 478,246
+bouton (étincelles) « 경찰 사이렌 » @ 294,354
+icône ☆ @ 386,354
+bouton « 넣기 » @ 478,354
+bouton (étincelles) « 레이저 » @ 294,462
+icône ☆ @ 386,462
+bouton « 넣기 » @ 478,462
+bouton (étincelles) « 트리플 레이저 » @ 294,570
+icône ☆ @ 386,570
+bouton « 넣기 » @ 478,570
+bouton (étincelles) « 전기 잽 » @ 294,678
+icône ☆ @ 386,678
+bouton « 넣기 » @ 478,678
+bouton (étincelles) « 빌드업 » @ 294,786
+icône ☆ @ 386,786
+bouton « 넣기 » @ 478,786
+bouton (étincelles) « 짧은 빌드업 » @ 294,894
+icône ☆ @ 386,894
+bouton « 넣기 » @ 478,894
+bouton (étincelles) « 드롭 » @ 294,1002
+icône ☆ @ 386,1002
+bouton « 넣기 » @ 478,1002
+bouton (étincelles) « 임팩트 » @ 294,1110
+icône ☆ @ 386,1110
+bouton « 넣기 » @ 478,1110
+bouton (tête qui parle) « “Go go go!” » @ 294,1218
+icône ☆ @ 386,1218
+bouton « 넣기 » @ 478,1218

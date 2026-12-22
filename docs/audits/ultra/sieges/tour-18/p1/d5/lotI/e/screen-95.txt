@@ -1,0 +1,41 @@
+Écran 95 (588x1278)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 474,51
+icône ✕ @ 546,51
+texte « 패드 16 (Clap (pad 16))용 » @ 134,76
+titre « 사운드 팩 » @ 127,111
+bouton « ? » @ 191,111
+texte « 원할 때만 다운로드하세요. 팩은 지워서 공간을 확보할 수 있어요. » @ 291,158
+bouton (nuage et flèche) «  모두 다운로드 (팩 82개, 334.1 MB) » @ 294,220
+texte « 모던 808 » @ 90,290
+texte « 삭제 » @ 502,304
+texte « 사운드 72개 · 기기에 1.8 MB » @ 157,322
+bouton (notes sur une pile) « 소리 보기 » › @ 294,394
+texte « Acid house » @ 106,470
+texte « 삭제 » @ 502,484
+texte « 사운드 116개 · 기기에 1.9 MB » @ 159,502
+bouton (notes sur une pile) « 소리 보기 » › @ 294,574
+texte « Acid techno » @ 110,650
+bouton « 다운로드 » @ 471,664
+texte « 사운드 128개 · 3 MB » @ 127,682
+texte « Afro house » @ 104,734
+bouton « 다운로드 » @ 471,748
+texte « 사운드 100개 · 2 MB » @ 127,766
+texte « Afrobeats » @ 98,818
+bouton « 다운로드 » @ 471,832
+texte « 사운드 108개 · 2 MB » @ 127,850
+texte « Akai MPC60 » @ 112,902
+bouton « 다운로드 » @ 471,916
+texte « 사운드 104개 · 2 MB » @ 127,934
+texte « Amapiano » @ 98,986
+bouton « 다운로드 » @ 471,1000
+texte « 사운드 104개 · 2 MB » @ 127,1018
+texte « 무료 베이스 » @ 100,1070
+bouton « 다운로드 » @ 471,1084
+texte « 사운드 19개 · 3 MB » @ 120,1102
+texte « 목관악기 » @ 86,1154
+bouton « 다운로드 » @ 471,1168
+texte « 사운드 1개 · 7 MB » @ 114,1186
+texte « Boom bap » @ 100,1238
+bouton « 다운로드 » @ 471,1250
+texte « 사운드 120개 · 3 MB » [coupé] @ 127,1267

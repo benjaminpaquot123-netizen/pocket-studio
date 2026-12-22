@@ -51,6 +51,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 root="${PS_PAQUET_RACINE:-$(cd "$here/../.." && pwd)}"
 exec python3 -I - "$here" "$root" "$@" <<'PY'
 import datetime
+import glob
 import hashlib
 import json
 import os
@@ -269,7 +270,7 @@ def pieces_of(rev, card):
     union = list(dict.fromkeys(f for _, _, f in card["filtres"]))
     if union:
         out.append(("filtres", [["bash", "scripts/bench/gradle-file.sh", ":app:testDebugUnitTest", *(a for f in union for a in ("--tests", f))]]))
-    out.append((TRACES, [[*PORTAL, tour, *(z for t, z, _ in card["zones"] if t == tour)]
+    out.append((TRACES, [[*PORTAL, tour, *dict.fromkeys(z for t, z, _ in card["zones"] if t == tour)]
                          for tour in dict.fromkeys(t for t, _, _ in card["zones"])]))
     pre = preflight_pieces(rev)
     out += [p for p in pre if p[0] != "prevol-controles"] + [p for p in pre if p[0] == "prevol-controles"]
@@ -435,10 +436,26 @@ def stamp_subject(branch, piece, verdict, code):
     return f"Gate piece {piece} of {branch}: {verdict} (code {code[:12]})"
 
 
+def lines_gone(branch, base, head):
+    """The « zone: » and « filtre: » lines of the card's past versions that today's no longer has: a line taken off
+    would take its piece off the list with it. A filter no class answers to any more may leave."""
+    path = card_path(branch)
+    today = set((git("show", f"{head}:{path}") or "").splitlines())
+    gone = {}
+    for sha in read_git("l'histoire de la fiche", "log", "--full-history", "--reverse", "--format=%H", f"{base}..{head}", "--", path).split():
+        for line in (git("show", f"{sha}:{path}") or "").splitlines():
+            if line.startswith(("zone: ", "filtre: ")) and line not in today:
+                gone[line] = sha
+    filters = [line.split(" ", 3)[-1] for line in gone if line.startswith("filtre: ")]
+    empty = set(empty_filters(head, filters)) if filters else set()
+    return [f"la ligne « {line} » a disparu de la fiche {path} (elle y était à {sha[:9]}) : l'y remettre"
+            for line, sha in gone.items() if line.startswith("zone: ") or line.split(" ", 3)[-1] not in empty]
+
+
 def packet_faults(branch, card, base, head):
     """The card against the history: every zone of the packet is on the card, merged, and traced; no other
     code came in, save the integration's own and the corrections the card tells."""
-    out = []
+    out = lines_gone(branch, base, head)
     known = set(card["zones"])
     merges = {m for _, _, m in card["zones"]}
     for line in read_git("l'histoire du paquet", "log", "--first-parent", "--format=%H %s", f"{base}..{head}").splitlines():
@@ -457,6 +474,10 @@ def packet_faults(branch, card, base, head):
             moved = read_git("le code d'un commit du paquet", "diff", "--name-only", "--no-renames", f"{sha}^1", sha, "--", ".", ":!docs").split("\n")
         moved = [n for n in moved if n]
         if not moved:
+            continue
+        if second and subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", f"{sha}^1", base], capture_output=True).returncode == 0:
+            out.append(f"la fusion {sha[:9]} (« {subject} ») a mis le paquet dans l'intégration : refaire l'inverse, sur la branche "
+                       "du paquet, « git merge » de l'intégration")
             continue
         why = next((reason for c, reason in card["corrections"] if sha.startswith(c)), None)
         if why:
@@ -549,11 +570,19 @@ def piece_env(**more):
            if not (k.startswith(("PS_", "ORG_GRADLE_PROJECT_")) or k == "GRADLE_ARGS") or k.startswith(KEPT)}
     if env.get("PS_SELFTEST_LOAD") == "0":  # (the self-test without its load test: not the whole piece)
         del env["PS_SELFTEST_LOAD"]
+    env["GRADLE_OPTS"] = (env.get("GRADLE_OPTS", "") + " -Dorg.gradle.caching=false").strip()
     return dict(env, **more)
 
 
 def boost():
     return {"PS_JUGE_BOOST": "1"} if os.environ.get("PS_JUGE_BOOST") == "1" else {}
+
+
+def forget_old_results():
+    """The tests read documents (docs/) that Gradle does not know as their inputs: results left here by an earlier
+    play would answer « up to date » for a test that never read today's text. (Its cache: piece_env, GRADLE_OPTS.)"""
+    for folder in glob.glob(os.path.join(glob.escape(ROOT), "*", "build", "test-results")):
+        shutil.rmtree(folder)
 
 
 def play_traces(branch, card, head, code, log):
@@ -565,38 +594,54 @@ def play_traces(branch, card, head, code, log):
     wrong = [(p, piece_fault(branch, p, pieces[p], head, code)[0]) for p in before]
     if any(w for _, w in wrong):
         raise Stop(2, f"REFUSÉ : {TRACES} se joue après les rejeux et les filtres, verts sur ce code : " + " ; ".join(f"{p} : {w}" for p, w in wrong if w))
+    heads, was = {}, {}  # (each zone's branch: the heads merged, in order; where it stands here)
     for tour, zone, merge in card["zones"]:
-        local = git("rev-parse", "-q", "--verify", f"refs/heads/eq/{tour}-{zone}")
-        if local and local != git("rev-parse", f"{merge}^2"):
-            raise Stop(2, f"REFUSÉ : la branche locale eq/{tour}-{zone} ({local[:9]}) n'est pas à la tête fusionnée dans le paquet : la renommer ici, puis rejouer {TRACES}.")
+        heads.setdefault(f"eq/{tour}-{zone}", []).append(git("rev-parse", f"{merge}^2"))
+    for name, merged in heads.items():
+        was[name] = git("rev-parse", "-q", "--verify", f"refs/heads/{name}")
+        if was[name] and was[name] not in merged:
+            raise Stop(2, f"REFUSÉ : la branche locale {name} ({was[name][:9]}) n'est pas à la tête fusionnée dans le paquet : la renommer ici, puis rejouer {TRACES}.")
     kept = [z for t, z, m in card["zones"] if traced("HEAD", t, z, m)]
     if kept:
         say(f"traces gardées, pas refaites (le self-test qu'elles portent est celui de leur premier passage) : {' '.join(kept)}")
-    for tour in dict.fromkeys(t for t, _, _ in card["zones"]):
-        zones = [(z, m) for t, z, m in card["zones"] if t == tour and not traced("HEAD", t, z, m)]
-        if not zones:
-            continue
-        with tempfile.TemporaryDirectory() as lot:
-            def put(name, text):
-                with open(os.path.join(lot, name), "w", encoding="utf-8") as f:
-                    f.write(text)
-            # (The other rounds' merges still without traces are owed too: the judge must not count them as new gaps.)
-            put("fusions", "".join(f"{z} {m}\n" for z, m in zones)
-                + "".join(f"{t}/{z} {m}\n" for t, z, m in card["zones"] if t != tour and not traced("HEAD", t, z, m)))
-            put("tete", git("rev-parse", "HEAD") + "\n")
-            put("rejeux.txt", "".join((git("show", f"origin/{stamp_ref(branch, p)}:rejeux.txt") or "") + "\n" for p in before if p != "filtres"))
-            with tempfile.TemporaryDirectory() as got:
-                stamp_files(f"origin/{stamp_ref(branch, 'rejeux-1')}", got)
-                unpack(got, lot)
+    # (A zone repaired and merged again has two merges: the portal takes one per zone, so one pass per rank.)
+    passes, rank = {}, {}
+    for t, z, m in card["zones"]:
+        rank[(t, z)] = rank.get((t, z), 0) + 1
+        if not traced("HEAD", t, z, m):
+            passes.setdefault((rank[(t, z)], t), []).append((z, m))
+    try:
+        for (_, tour), zones in sorted(passes.items(), key=lambda p: p[0][0]):
             for z, m in zones:
-                put(f"filtres-{z}", "".join(f + "\n" for t, zone, f in card["filtres"] if (t, zone) == (tour, z)))
-                if not git("rev-parse", "-q", "--verify", f"refs/heads/eq/{tour}-{z}"):
-                    git("branch", "-q", "--no-track", f"eq/{tour}-{z}", f"{m}^2")
-            r = subprocess.run([*PORTAL, tour, *(z for z, _ in zones), "--"], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                               env=piece_env(PS_PAQUET_ETAPE="traces", PS_PAQUET_LOT=lot, **boost()))
-        if r.returncode != 0:
-            return False
+                git("update-ref", f"refs/heads/eq/{tour}-{z}", f"{m}^2")
+            if not trace_pass(branch, card, before, tour, zones, log):
+                return False
+    finally:
+        for name, merged in heads.items():
+            git("update-ref", f"refs/heads/{name}", was[name] or merged[-1])
     return True
+
+
+def trace_pass(branch, card, before, tour, zones, log):
+    """One call of the portal's « traces » step: one merge of each of these zones of one round. True when green."""
+    now = [(tour, z, m) for z, m in zones]
+    with tempfile.TemporaryDirectory() as lot:
+        def put(name, text):
+            with open(os.path.join(lot, name), "w", encoding="utf-8") as f:
+                f.write(text)
+        # (The other merges still without traces are owed too: the judge must not count them as new gaps.)
+        put("fusions", "".join(f"{z} {m}\n" for z, m in zones)
+            + "".join(f"{t}/{z} {m}\n" for t, z, m in card["zones"] if (t, z, m) not in now and not traced("HEAD", t, z, m)))
+        put("tete", git("rev-parse", "HEAD") + "\n")
+        put("rejeux.txt", "".join((git("show", f"origin/{stamp_ref(branch, p)}:rejeux.txt") or "") + "\n" for p in before if p != "filtres"))
+        with tempfile.TemporaryDirectory() as got:
+            stamp_files(f"origin/{stamp_ref(branch, 'rejeux-1')}", got)
+            unpack(got, lot)
+        for z, _ in zones:
+            put(f"filtres-{z}", "".join(f + "\n" for t, zone, f in card["filtres"] if (t, zone) == (tour, z)))
+        r = subprocess.run([*PORTAL, tour, *(z for z, _ in zones), "--"], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                           env=piece_env(PS_PAQUET_ETAPE="traces", PS_PAQUET_LOT=lot, **boost()))
+    return r.returncode == 0
 
 
 def play(piece, branch):
@@ -612,6 +657,8 @@ def play(piece, branch):
     if none:
         raise Stop(2, "REFUSÉ : " + empty_words(none))
     clean_workshop()
+    if piece != TRACES:
+        forget_old_results()
     before, code = tampon_line("empreinte"), tampon_line("code").strip()
     say(f"{piece} de {branch} ({head[:9]}) : en route")
     t = time.time()
@@ -638,6 +685,9 @@ def play(piece, branch):
                     archive.add(os.path.join(work, "junit"), "junit", filter=lambda i: i if i.isdir() or i.name.endswith(".xml") else None)
             fault = replays_fault(folder, pieces[piece][0][2:], code) if green else None
             green = green and not fault
+        else:
+            with open(os.path.join(folder, "journal.txt"), "w", encoding="utf-8") as f:
+                f.write("".join(line + "\n" for line in said.splitlines()[-80:]))
         if piece == TRACES:
             if not green:
                 subprocess.run(["git", "-C", ROOT, "merge", "--abort"], capture_output=True)

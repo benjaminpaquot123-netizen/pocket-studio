@@ -62,9 +62,6 @@ if [ -n "$packet" ]; then
     git merge-base --is-ancestor "$there" HEAD || refuse "la branche $packet a, sur origin, des commits absents d'ici (${there:0:9}) : pars de sa tête, ou prends un autre nom de paquet."
   fi
   [ -z "$(git diff --cached --name-only)" ] || refuse "l'index de l'atelier n'est pas vide."
-  for zone in "${zones[@]}"; do
-    ! grep -q "^zone: $tour $zone " "$card" 2> /dev/null || refuse "la zone $zone ($tour) est déjà dans le paquet $packet ($card)."
-  done
 fi
 for zone in "${zones[@]}"; do
   b="eq/$tour-$zone"
@@ -73,6 +70,13 @@ for zone in "${zones[@]}"; do
   git fetch -q origin "refs/heads/$b:refs/heads/$b" 2> /dev/null || refuse "la branche $b n'existe ni ici ni sur origin."
   echo "$b : créée depuis origin"
 done
+if [ -n "$packet" ]; then
+  # (A zone repaired after a red piece comes back by the portal, like the first time: its branch has something new.)
+  for zone in "${zones[@]}"; do
+    grep -q "^zone: $tour $zone " "$card" 2> /dev/null && git merge-base --is-ancestor "eq/$tour-$zone" HEAD || continue
+    refuse "la zone $zone ($tour) est déjà dans le paquet $packet ($card), et sa branche n'a ici rien de neuf ($(git rev-parse --short "eq/$tour-$zone")). Si l'équipe l'a réparée : mettre à jour la branche locale eq/$tour-$zone depuis origin, puis relancer."
+  done
+fi
 prevol_out="$(bash scripts/bench/pre-vol.sh "$tour" "${zones[@]}" 2>&1 || true)"
 printf '%s\n' "$prevol_out" | grep -q 'PRÉ-VOL : PRÊT' || { printf '%s\n' "$prevol_out" >&2; refuse "PRÉ-VOL pas PRÊT (ci-dessus)."; }
 paquet="$(mktemp -d)"
@@ -147,7 +151,8 @@ if [ -n "$packet" ]; then
     merged="$(awk -v z="$zone" '$1 == z { sha = $2 } END { print sha }' "$paquet/fusions")"
     [ -n "$merged" ] || back "la fusion de $zone n'est pas notée"
     echo "zone: $tour $zone $merged" >> "$card"
-    awk -v h="filtre: $tour $zone " 'NF && !seen[$0]++ { print h $0 }' "$paquet/filtres-$zone" >> "$card"
+    awk -v h="filtre: $tour $zone " 'NR == FNR { seen[$0] = 1; next } NF && !seen[h $0]++ { print h $0 }' "$card" "$paquet/filtres-$zone" > "$paquet/fiche-$zone"
+    cat "$paquet/fiche-$zone" >> "$card"
   done
   git add -- "$card"
   git commit -q -m "Wide gate: card of $packet (${zones[*]})" -- "$card" || back "la fiche du paquet n'a pas pu être commitée"

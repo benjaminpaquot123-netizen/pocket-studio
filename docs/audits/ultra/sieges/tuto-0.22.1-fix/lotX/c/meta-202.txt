@@ -1,2 +1,0 @@
-route=dialogue:« Compartilhar minha música · Mi »
-nouvelle=0

@@ -2120,7 +2120,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_audioRecording.value?.track == made.id) return
         val track = project.value.audioTracks.firstOrNull { it.id == made.id } ?: return
         if (track.clip != null) return
-        if (session.undoDepth == made.depth && project.value == made.after) session.undo()
+        if (session.undoDepth == made.depth && project.value == made.after) stepBack()
         else session.edit { it.removeAudioTrack(made.id) }
         if (lastRecordTrack == made.id) lastRecordTrack = -1
         pushAudio()
@@ -2740,7 +2740,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // (03 G2; one undo step with the take). A retake keeps the volume chosen.
         val first = project.value.audioTracks.firstOrNull { it.id == r.take.track }?.clip == null
         val gain = if (first) withContext(Dispatchers.Default) { AudioEdits.voiceLevelGain(r.pcm, AudioClip.MAX_GAIN) } else 1f
+        val top = session.undoTop
         session.edit { p -> p.withTake(r.take).let { if (first) it.withFirstTakeLevel(r.take.track, r.take.file, gain) else it } }
+        if (session.undoTop !== top) markTakeStep()
         // The ninth take: the oldest leaves the take picker (its sound waits a week aside; Annuler brings it back).
         if (forgotten != null) {
             AppLog.add("Prise : la plus ancienne (${forgotten.file}) quitte les prises gardées")
@@ -2786,6 +2788,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(spliced, old.name) }
         padSamples.register(prepared)
+        val top = session.undoTop
         session.edit { p ->
             val t = p.audioTracks.firstOrNull { it.id == id } ?: return@edit p
             if (t.clip?.file != old.file) return@edit p
@@ -2793,6 +2796,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             // Round 2, n° 18: the passage sung again is a take of its own, numbered after the others.
             p.withAudioTrack(t.copy(clip = old.copy(file = sample.file, seconds = spliced.seconds, take = t.nextTake()), previous = kept.first(), older = kept.drop(1)))
         }
+        if (session.undoTop !== top) markTakeStep()
         AppLog.add("Prise audio : mesures ${punch.from / project.value.stepsPerBar + 1} à ${punch.until / project.value.stepsPerBar} refaites")
         if (withContext(NonCancellable) { session.flush() }) {
             withContext(Dispatchers.IO) { PendingTakes.remove(store.folder(projectId), r.take.file) }
@@ -6081,6 +6085,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Its undo step takes the take back, not the tempo, mixer or effects changed meanwhile.
         val undoTo = project.value.takeUndoTarget(before, t.gestureTargets)
         session.commitQuietEdits(undoTo, performanceDepth)
+        markTakeStep()
         performanceDoneDepth = session.undoDepth
         dropTakeJournalOnceSaved(t.id)
         // The live pads it played: one more audio track, written in the background.
@@ -9483,7 +9488,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _liveTaking.value = false
         val before = recordBefore
         before?.let { followTakeNotes(it) }
+        val top = session.undoTop
         before?.let { session.commitQuietEdits(it, recordDepth) }
+        if (session.undoTop !== top) markTakeStep()
         recordBefore = null
         takeEnded(before)
     }
@@ -11124,6 +11131,34 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     var undoneSaid: String? = null
         private set
 
+    /**
+     * T12-38 (« Quand Annuler efface ma prise, le message dit “ta prise” »): the undo steps that are takes, by their
+     * depth (it stays through a rebase, unlike [ProjectSession.undoTop]), and for each redo step whether it is one.
+     */
+    private val takeSteps = HashSet<Int>()
+    private val redoTakes = ArrayDeque<Boolean>()
+
+    /** The last undo step is a take just written. */
+    private fun markTakeStep() {
+        takeSteps.removeAll { it > session.undoDepth }
+        takeSteps += session.undoDepth
+    }
+
+    /** The session's undo; whether the step was a take goes to its redo step ([redoTakes]' last). */
+    private fun stepBack(): Any? {
+        if (!session.canUndo.value) return session.undo()
+        if (!session.canRedo.value) redoTakes.clear()  // an edit since dropped the redo steps
+        redoTakes.addLast(takeSteps.remove(session.undoDepth))
+        return session.undo()
+    }
+
+    private fun stepForward(): Any? {
+        val take = session.canRedo.value && redoTakes.removeLastOrNull() == true
+        val tag = session.redo()
+        if (take) takeSteps += session.undoDepth else takeSteps -= session.undoDepth
+        return tag
+    }
+
     fun undo() {
         undoneSaid = null
         // A take ends first: a live one then undoes in one step; a mic take keeps its track.
@@ -11144,9 +11179,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)
         val exported = before.mixer.takeIf { fresh && sameTarget }
         // A scene move undone: the scene playing goes on from its old place (not the one now there).
-        var tag = session.undo()
+        var tag = stepBack()
         if (exported != null) {
-            while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = session.undo()
+            while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = stepBack()
             if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
         } else if (fresh && e.targetChoice != com.pocketstudio.model.TargetChoice.OFF) {
             val back = com.pocketstudio.model.LoudnessTargets.choose(project.value.mixer, e.targetChoice, e.targetLufs?.toFloat())
@@ -11166,7 +11201,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Audit ultra round 3, zone 1, n° 4 (seat E d 22): « “Voix 2” remplace “Tom aigu”… » stayed on screen once undone.
         stemBoardMade?.dismissMessage()
         _remixCut.value = null
-        if (could) undoneSaid = tr("Annulé : %s", undoneWhat(before, project.value))
+        if (could) undoneSaid = if (redoTakes.lastOrNull() == true) tr("Annulé : ta prise. Touche ↷ pour la retrouver.")
+            else tr("Annulé : %s", undoneWhat(before, project.value))
     }
 
     fun redo() {
@@ -11175,7 +11211,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         keepNoteTake()
         val heard = sceneHeard()
         val before = project.value
-        val move = session.redo() as? SceneMove
+        val move = stepForward() as? SceneMove
         move?.let { followSceneMove(it::forward) }
         keepListenChoice()
         keepLiveSettings(before)

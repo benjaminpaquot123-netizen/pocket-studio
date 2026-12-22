@@ -34,3 +34,28 @@ filtre: rep tests *HumanLucasBugsTest
 filtre: rep tests *RecetteVraieAppliTest
 correction: fb616de948f390a777d839f1f7bb5fd95bbb770d lot REP-BANC-PORTE-LARGE, relu, voir rep-banc-porte-large-relecture.md
 correction: 55d27edebe31287c77ddb6c5467832238f1bb3aa fusion à la main du socle du paquet 43 (87921097b306d7fe81ac2cbc17a5546072a71a8d) : ses traces, écrites par le portail, font refuser à tort mix, coupe, partage et les lots qui en descendent ; ces zones repassent toutes par la porte
+zone: rep mix cbe558c6a63c18aacac845677de95af3d2d77de9
+filtre: rep mix *RepMix*
+filtre: rep mix *T11AppFlacLimiterTextTest
+filtre: rep mix *F38BSongHelpTest
+filtre: rep mix *ExportCardTest
+filtre: rep mix *Round3Zone2Test
+filtre: rep mix *HelpCoverageTest
+filtre: rep mix *PanSliderTest
+filtre: rep mix *KickPanJourneyTest
+filtre: rep mix *T13StemBitsTest
+filtre: rep mix *MuteSoloEverywhereTest
+filtre: rep mix *SimpleMixWholeWordsTest
+filtre: rep mix *AccessibilityScanTest
+filtre: rep mix *Coquille7GuideOnMixTest
+zone: rep coupe dcb667a39afbb223dca8944cf1365bdda2c9be79
+filtre: rep coupe *RepCoupe*
+filtre: rep coupe com.pocketstudio.app.remix.*
+filtre: rep coupe *Coquille2SeatTest
+zone: rep partage 8c883711a04686125b5ef56f4c8e06f4c60905b5
+filtre: rep partage *RepPartage*
+filtre: rep partage *MyFilesBenchClockTest
+filtre: rep partage com.pocketstudio.app.CountWordsTest
+filtre: rep partage *TutoReadabilityBudgetTest
+filtre: rep partage *TutoLot4Test
+filtre: rep partage *Coquille2SeatTest

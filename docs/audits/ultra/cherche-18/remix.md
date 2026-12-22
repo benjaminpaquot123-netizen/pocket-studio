@@ -1102,6 +1102,27 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Après OK, le champ dit toujours le nom que le bout porte vraiment. »
 - Test : `Cherche18RemixNomDuBoutTest#theFieldSaysTheNameThePieceKept` (témoin vert : `theFieldSaysTheNumberANewNameWasGiven`)
 
+### C18-remix-154 (gêne) : « Faire un kit avec la batterie » fait taire la basse 808 du morceau
+- Écran : page Remix. Gestes : dans un morceau dont la basse est l'808 du pad 2 (assistant trap, drill, phonk ; « Kit ▾ »), importer une chanson à la batterie marquée, toucher « Faire un kit avec la batterie ».
+- On voit : « Kit « … » sur les pads 1, 2 : tes pas le jouent déjà. » La ligne de basse est devenue une ligne de kicks ; rien ne dit que l'808 est partie. ↶ la rend.
+- Cause : `rhythm/RhythmViewModel.kt:7147-7200` (`drumsToKit` pose un second kick sur la ligne 2 sans regarder `padVoices`) ; `engine/src/main/cpp/core/Engine.cpp:1080` (un son posé passe avant la voix). `DECISIONS.md:987` met bien le kit sur « Kick 2 », sans parler de l'808. Le relecteur l'aurait mis au bas des graves.
+- Acceptation : « Faire un kit avec la batterie garde ma basse 808, ou me dit qu'il la remplace. »
+- Test : `Cherche18RemixKitBatterieTest#theBassOf808IsNotSilencedWithoutAWord` (témoin vert : `controlWithoutAn808BothKicksLand`)
+
+### C18-remix-155 (détail) : « tes pas le jouent déjà » alors qu'il n'y a aucun pas
+- Écran : page Remix. Gestes : importer une chanson dans un morceau neuf, sans batterie, toucher « Faire un kit avec la batterie », puis ▶ du Rythme.
+- On voit : « … tes pas le jouent déjà. », mais la grille est vide et rien ne joue le kit.
+- Cause : `rhythm/RhythmViewModel.kt:7190` (la phrase ne regarde pas les pas).
+- Acceptation : « Quand ma grille est vide, l'appli ne dit pas que mes pas jouent déjà le kit. »
+- Test : `Cherche18RemixKitBatterieTest#withoutAnyStepNothingIsSaidToPlayIt` (témoin vert : `controlWithStepsTheySayTheyPlayIt`)
+
+### C18-remix-156 (gêne) : le numéro d'un bout étroit ne se coche qu'en son plein milieu
+- Écran : « Découper la chanson ». Gestes : zoomer jusqu'à des bouts larges comme un doigt (environ 30 dp), toucher le numéro d'un bout un peu à côté de son milieu.
+- On voit : le bout n'est pas coché, et la ligne orange se déplace.
+- Cause : `remix/CutWave.kt:204` (le trait de coupe se saisit à 12 dp sur toute la hauteur, bande des numéros comprise) et `:263` (`onNumber` exige qu'aucun trait ne soit saisi). `DECISIONS.md:1300` veut que le numéro coche « sans bouger la tête orange ».
+- Acceptation : « Quand je touche le numéro d'un bout, même près d'une coupe, il se coche et la ligne orange ne bouge pas. »
+- Test : `Cherche18RemixNumeroTest#aTouchOnTheNumbersEdgeStillTicksThePiece` (témoin vert : `controlATouchOnTheNumbersMiddleTicksThePiece`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

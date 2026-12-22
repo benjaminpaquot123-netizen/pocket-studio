@@ -1,6 +1,6 @@
 # REP-ECOUTE (rapport)
 
-Base : `ccr-80af1a1b-mn0wec`. Branche : `eq/rep-ecoute`. Tout est « tenté » (pas encore constaté par un testeur neuf).
+Base : `ccr-80af1a1b-mn0wec`. Branche : `eq/rep-ecoute`. Aucun « corrigé » : L-R1 et L-R2 sont « tentés » (pas encore constatés par un testeur neuf), T18-STEM et REV-L1091 « déjà faits ».
 
 - L-R2 : tenté, en partie. `ps_live` joue une chanson séparée et sa copie au nouveau tempo ; `scripts/live-bench.sh` le vérifie à chaque passage, avec une chanson de sons purs. Un vrai projet Remix enregistré par l'appli n'y passe pas encore (voir la fin). Rouge 8693c655, vert 96a44474.
 - T18-STEM : déjà fait par les chemins de l'appli : stem coupé (Mute) ou tout arrêté, puis tempo changé, rien ne revient (`remixson_cut_stem_stays_cut_across_tempo`, vert d'emblée, joué par `Engine`). En plus, `StemPlayer` seul relançait un lecteur arrêté si on lui donnait une position, un état que l'appli n'atteint pas : fermé aussi, rouge 1121ea59, vert 72181791.
@@ -32,3 +32,4 @@ Ce test est celui que lance `scripts/live-bench.sh` : il enregistre les styles, 
 - `ps_render` (`engine/bench/ps_render.cpp:207`), l'export du banc, ne sait toujours que vider les stems.
 - T18-STEM est prouvé dans le moteur, pas rejoué sur l'écran.
 - `RepEcouteTrioletTest` refait le calcul de l'envoi avec `Hit.within` ; il ne passe pas par `RhythmViewModel.pushHitNow`.
+- Défaut plus ancien que le lot, vu à la relecture, lu dans le code et pas rejoué : projet plus lent que la chanson, copie encore en calcul, ▶ lancé loin dans le morceau. `remixStemStart` (`project-model/src/main/kotlin/com/pocketstudio/model/Remix.kt:143`) compte déjà au tempo du projet, et `StemPlayer::install` multiplie encore ce départ par le rapport : la copie jouerait trop loin jusqu'au prochain ▶. À prouver par un test rouge, dans un autre lot.

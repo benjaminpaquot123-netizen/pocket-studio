@@ -2110,3 +2110,5 @@
 - 2026-12-22 : trois paquets empilés (42, 43, 44) au lieu de deux, et REP-ECOUTE passe de P5 au paquet 44. Raison : le 44 libère REP-T17-PRISES (T17-01 et T17-02, graves), aucun conflit entre ses lots, environ 45 minutes gagnées pour au pire un pré-vol rejoué. Retour arrière : revenir à deux au premier paquet rouge pour une vraie faute.
 - 2026-12-22 : REP-RVM a coûté 16,32 $ pour 8 défauts (2 $ par défaut), sous le seuil de 3 $ par défaut. La taille des lots ne change pas.
 - 2026-12-22 : REP-ASSISTANT a coûté 14,37 $ pour 13 défauts (1,10 $ par défaut), sous le seuil de 3 $ par défaut. La taille des lots ne change pas.
+- 2026-12-22 : REP-ROBOT a coûté 15,82 $ pour 6 défauts (2,64 $ par défaut), sous le seuil de 3 $ par défaut. La taille des lots ne change pas.
+- 2026-12-22 : REP-TUTO-PARTIES a coûté 16,90 $ pour 4 défauts, au-dessus du seuil (12 $). Raison : balayage complet du robot du tuto et textes en toutes les langues, des frais fixes que la taille du lot ne change pas. Règle gardée pour la suite : les lots TUTO-2 à TUTO-5 partent pleins, jamais à 4 défauts.

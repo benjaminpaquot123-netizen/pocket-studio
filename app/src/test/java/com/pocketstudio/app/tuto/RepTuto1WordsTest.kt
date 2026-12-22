@@ -45,6 +45,19 @@ class RepTuto1WordsTest {
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
 
+    /** T12-11: my result heard, the example let go by « Suivant »: the step is done, the banner asks for it no more. */
+    @Test
+    fun theExampleLetGoIsAskedForNoMore() {
+        val t = RepTuto1Course(scope, "techno", TutoLevel.Facile, blank = false)
+        t.goTo("drums_hear")
+        t.c.heardMine(); t.idle()
+        val asked = t.ui.made
+        assertNotNull("what is left is said", asked)
+        t.next()
+        assertTrue("« Suivant » ticks it", "drums_hear" in t.ui.progress.done)
+        assertTrue("still « $asked » at ${t.at}", t.ui.made != asked)
+    }
+
     /** T12-12: a step I made, come back to: « Tu as déjà fait cette étape. » */
     @Test
     fun aStepMadeByHandIsSaidDoneByMe() {

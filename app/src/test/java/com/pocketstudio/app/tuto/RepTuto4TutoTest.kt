@@ -113,7 +113,7 @@ class RepTuto4TutoTest {
         assertTrue("nothing names the Drop: « ${c.ui.value!!.made} »", "Drop" in c.ui.value!!.made.orEmpty())
         // The Drop shown: nothing more to say.
         flow.value = flow.value.switchScene(drop)
-        idle(300)
+        await("the line is still there with the Drop shown") { "Drop" !in c.ui.value!!.made.orEmpty() }
         stepOf(c, "reverb")
         stepOf(c, "filter")
         c.doIt()

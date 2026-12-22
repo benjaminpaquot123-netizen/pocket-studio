@@ -1,0 +1,124 @@
+package com.pocketstudio.app.remix
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * CHERCHE-18, zone remix, pass 43: the finger on the curves of the « Tableau des pistes ». Its page scrolls
+ * (Pro, Guide open, 640 dp phone: [BoardTestKit.PRO_GUIDE_HEIGHT_DP]), and two fingers zoom.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w411dp-h640dp-xxhdpi")
+class Cherche18RemixDoigtTableauTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val beat = 24_000L
+
+    private fun show(height: Int): StemBoardView {
+        val view = StemBoardView(BoardTestKit.FRAMES)
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.size(411.dp, height.dp)) {
+                    StemBoard(BoardTestKit.ui(), BoardTestKit.Actions(), onClose = {}, view = view, onCut = {})
+                }
+            }
+        }
+        compose.waitForIdle()
+        return view
+    }
+
+    private fun choose(view: StemBoardView, from: Int, to: Int) {
+        compose.runOnIdle { view.select(3, from * beat, to * beat) }
+        compose.waitForIdle()
+    }
+
+    private fun chosen(v: StemBoardView) = Triple(v.selStem, v.selStart / beat, v.selEnd / beat)
+
+    /** How far the page holding the curves has scrolled, in px. */
+    private fun pageScroll(): Float {
+        var n: SemanticsNode? = compose.onNodeWithTag("board_track_1", useUnmergedTree = true).fetchSemanticsNode()
+        while (n != null) {
+            n.config.getOrElseNullable(SemanticsProperties.VerticalScrollAxisRange) { null }?.let { return it.value() }
+            n = n.parent
+        }
+        error("the page of the board does not scroll")
+    }
+
+    /** One finger on the second curve, moved straight ([dx], [dy] dp in all, four steps), then lifted. */
+    private fun drag(dx: Float, dy: Float) {
+        compose.onNodeWithTag("board_track_1").performTouchInput {
+            down(center)
+            repeat(4) { moveBy(Offset(dx.dp.toPx() / 4, dy.dp.toPx() / 4)) }
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun slidingThePageUpWithAFingerOnACurveKeepsTheStretchChosen() {
+        val view = show(BoardTestKit.PRO_GUIDE_HEIGHT_DP)
+        choose(view, 4, 40)
+        assertEquals(0f, pageScroll(), 0f)
+        drag(0f, -120f)
+        assertEquals("the stretch chosen (stem, first beat, end beat)", Triple(3, 4L, 40L), chosen(view))
+        assertTrue("the page scrolled under the finger", pageScroll() > 0f)
+    }
+
+    @Test
+    fun slidingAlongACurveOnTheSamePageStillChooses() {
+        val view = show(BoardTestKit.PRO_GUIDE_HEIGHT_DP)
+        choose(view, 4, 40)
+        drag(120f, 0f)
+        assertEquals(1, view.selStem)
+        assertEquals(0f, pageScroll(), 0f)
+    }
+
+    /** A first finger lands ([near] px from the end handle), slides a little, then a second one comes and they part. */
+    private fun pinchFrom(view: StemBoardView, x: Float) {
+        compose.onNodeWithTag("board_track_3").performTouchInput {
+            down(0, Offset(x, centerY))
+            repeat(3) { moveBy(0, Offset(14.dp.toPx(), 0f)) }
+            down(1, Offset(x - 120.dp.toPx(), centerY))
+            repeat(3) { moveBy(1, Offset(-10.dp.toPx(), 0f)) }
+            up(1)
+            up(0)
+        }
+        compose.waitForIdle()
+        assertTrue("the board zoomed", view.framesPerPx < view.frames / view.width.toDouble() - 1)
+    }
+
+    @Test
+    fun aPinchBegunNearAHandleLeavesTheStretchAsItWas() {
+        val view = show(640)
+        choose(view, 20, 70)
+        pinchFrom(view, view.x(70 * beat) + 4f)
+        assertEquals("the stretch chosen (stem, first beat, end beat)", Triple(3, 20L, 70L), chosen(view))
+    }
+
+    @Test
+    fun aPinchBegunAwayFromTheHandlesLeavesTheStretchAsItWas() {
+        val view = show(640)
+        choose(view, 20, 110)
+        pinchFrom(view, view.x(70 * beat) + 4f)
+        assertEquals(Triple(3, 20L, 110L), chosen(view))
+    }
+}

@@ -339,7 +339,7 @@ for zone in "$@"; do
     removed="$(comm -23 <(replays "$base") <(replays "$branch"))"
     changed="$(comm -12 <(replays "$base") <(replays "$branch") | while read -r id; do
       git diff --quiet "$base" "$branch" -- "docs/audits/ultra/rejeux/$id" || echo "changé:$id"; done)"
-    evidence="$(git diff --name-only "$base" "$branch" -- docs/audits/ultra/rouges-constates \
+    evidence="$(git diff --name-only --no-renames "$base" "$branch" -- docs/audits/ultra/rouges-constates \
       | sed -n 's#^docs/audits/ultra/rouges-constates/\([^/]*\)/.*#\1#p' | sort -u | while read -r sha; do
         echo "constat:$sha:$(git rev-parse -q --verify "$sha^1" 2>/dev/null || true)"; done)"
     # shellcheck disable=SC2086
@@ -353,9 +353,9 @@ for zone in "$@"; do
   fi
 
   # 3. What a team branch never brings.
-  touched="$(git diff --name-only "$base" "$branch" -- "$traces_root" | tr '\n' ' ')"
+  touched="$(git diff --name-only --no-renames "$base" "$branch" -- "$traces_root" | tr '\n' ' ')"
   [ -z "$touched" ] || bad "la branche touche aux traces du portail : $touched" "retirer ces fichiers de la branche : seul le portail les écrit"
-  decisions="$(git diff --name-only "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ')"
+  decisions="$(git diff --name-only --no-renames "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ')"
   [ -z "$decisions" ] || rule_from 2 "décisions écrites ailleurs que dans docs/decisions/$tour-$zone.md (docs/DECISIONS.md ou le fichier d'un autre lot) : $decisions" \
     "déplacer ces lignes dans docs/decisions/$tour-$zone.md (une ligne par choix) ; le portail le liste lui-même dans docs/DECISIONS.md après la fusion"
   git diff --quiet "$base" "$branch" -- scripts/bench/portail-paquet.txt || rule_from 2 "la branche change le paquet en cours (scripts/bench/portail-paquet.txt)" \
@@ -418,7 +418,7 @@ for zone in "$@"; do
   # G4: every file of the diff (docs/ excepted) is on the report's « fichiers: » line(s): paths, folders « dir/ » or
   # patterns « src/*.kt », separated by commas or spaces.
   listed="$(printf '%s\n' "$report_text" | sed -n 's/^[-* ]*[Ff]ichiers *: *//p' | tr ',`' '  ' | tr -s ' ' '\n' | grep .)"
-  changed_files="$(git diff --name-only "$base" "$branch" | grep -v '^docs/')"
+  changed_files="$(git diff --name-only --no-renames "$base" "$branch" | grep -v '^docs/')"
   if [ -n "$changed_files" ] && [ -z "$listed" ]; then
     rule_lot "pas de ligne « fichiers: » dans $report : la liste des fichiers du lot n'est pas écrite" \
       "ajouter « fichiers: <chemin>, <dossier/>, … » (les fichiers de la fiche) dans $report, commité dans la branche"
@@ -436,15 +436,18 @@ for zone in "$@"; do
       "retirer ces changements de la branche, ou écrire « bloqué » au chef : il réécrit la fiche (hors liste, on ne touche à rien)"
   fi
   # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »). (grep reads to the end, as above.)
-  if [ -n "$(git diff --name-only "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -iE '^[-* ]*mesure avant *:' >/dev/null; then
+  if [ -n "$(git diff --name-only --no-renames "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -iE '^[-* ]*mesure avant *:' >/dev/null; then
     rule_lot "le lot touche engine/ sans ligne « mesure avant: » dans $report" \
       "mesurer AVANT de changer le moteur (scripts/live-bench.sh, export, test du moteur) et écrire « mesure avant: <ce qui a été mesuré, chiffre> » dans $report"
   fi
   # G6 (at once): no audio outside the white list, no file over 5 MB, no secret in an added line. Our own check:
   # gitleaks (MIT), git-secrets and trufflehog are not installed here nor in the CI and know nothing of audio files.
   # White list (frozen 2026-12-01): audio the integration already tracks, and docs/sons/kicks-libres/ (eq/kicks-libres-moteur).
+  # (A file only moved, not one byte changed, brings nothing the integration does not hold already; a copy is refused.)
+  moved="$(git -c core.quotePath=false diff --name-only -M100% --diff-filter=R "$base" "$branch")"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
+    ! grep -qxF -- "$f" <<< "$moved" || continue
     size="$(git cat-file -s "$branch:$f" 2>/dev/null || echo 0)"
     [ "$size" -le 5242880 ] || bad "fichier de plus de 5 Mo : $f ($((size / 1048576)) Mo)" "le retirer de la branche et de son historique : le dépôt est public, rien de lourd n'y entre"
     case "${f,,}" in
@@ -453,7 +456,7 @@ for zone in "$@"; do
           bad "fichier audio hors liste blanche : $f" "le retirer de la branche et de son historique : dépôt public, jamais une chanson de Benjamin, un son de pack ou un nom de vendeur"
         fi ;;
     esac
-  done < <(git diff --name-only --diff-filter=AM "$base" "$branch")
+  done < <(git -c core.quotePath=false diff --name-only --no-renames --diff-filter=AM "$base" "$branch")
   secret_re='gh''p_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE ''KEY-----|SIGNING_''PASSWORD *[=:] *["'"'"']?[^$"'"'"'[:space:]{]{6,}'
   secret="$(git diff "$base" "$branch" | grep '^+' | grep -v '^+++' | grep -cE "$secret_re")"
   [ "$secret" -eq 0 ] || bad "motif de secret dans $secret ligne(s) ajoutée(s) (jeton GitHub, clé privée ou SIGNING_PASSWORD écrit en clair)" \

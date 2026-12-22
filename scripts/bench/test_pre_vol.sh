@@ -615,6 +615,7 @@ renames renwav "src/ren/" docs/sons/pris.wav src/ren/chanson.wav "un son de plus
 expect "an audio file renamed and changed: refused" 1 "fichier audio hors liste blanche : src/ren/chanson.wav" non tour-9 renwav
 renames renpermis "docs/sons/" docs/sons/permis.wav docs/sons/deplace.wav
 expect "an audio file already there, only moved, is ready" 0 "PRÊT" non tour-9 renpermis
+git checkout -q fx-int && git branch -q -D eq/tour-9-renvieux   # two open lots on one file: G3
 renames renok "src/ren/" src/ren/vieux.txt src/ren/neuf.txt
 expect "a renamed file, both names listed, is ready" 0 "PRÊT" non tour-9 renok
 # G11: engine/ without « mesure avant: ».

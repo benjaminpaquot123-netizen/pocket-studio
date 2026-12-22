@@ -92,9 +92,10 @@ private fun remixStemExports(p: Project): List<Pair<String, Int>> =
  * [names]: each strip's shown name by mixer channel.
  */
 internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List<String> {
-    val made = stemExports(p, song).map { it.second }.toSet()
+    val files = stemExports(p, song).map { it.second }
+    val made = files.toSet()
     val strips = stripSounds(p, song).filter { it.first.second in names }
-    return strips.flatMap { (stem, sounds) ->
+    val skipped = strips.flatMap { (stem, sounds) ->
         val ch = stem.second
         val name = names.getValue(ch)
         val muted = p.mixer.channels.getOrNull(ch)?.mute == true
@@ -109,6 +110,25 @@ internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List
             else -> listOf(com.pocketstudio.model.i18n.tr("%s (vide)", name))
         }
     }
+    return StemPlan(skipped, files.mapNotNull { stemShownName(it, names) })
+}
+
+/**
+ * Lot REP-MIX, T12-44: a « Piste par piste » export told before it is made. The list itself is the tracks without a file
+ * ([stemSkips]); [made] is the tracks that get one, by the names the user reads on them, in the files' order.
+ */
+internal class StemPlan(private val skipped: List<String>, val made: List<String>) : List<String> by skipped {
+    override fun equals(other: Any?): Boolean = skipped == other && (other !is StemPlan || made == other.made)
+    override fun hashCode(): Int = skipped.hashCode()
+    override fun toString(): String = skipped.toString()
+}
+
+/** The file of channel [ch] in [stemExports] in the user's words: its track, a stem of the remix's song, or the Live page's sounds. */
+private fun stemShownName(ch: Int, names: Map<Int, String>): String? {
+    if (ch == LIVE_FX_STEM) return com.pocketstudio.model.i18n.tr("Effets live")
+    val stem = remixStemOf(ch) ?: return names[ch]
+    val label = com.pocketstudio.app.remix.StemRouting.stemLabel(stem)
+    return names[com.pocketstudio.model.Remix.STRIP]?.let { "$label ($it)" } ?: label
 }
 
 /** The « Effets live » file's channel in [stemExports]: no strip, the Live page's own sounds alone. */

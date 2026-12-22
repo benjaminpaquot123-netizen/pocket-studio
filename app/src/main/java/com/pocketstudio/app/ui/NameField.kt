@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -43,6 +44,7 @@ fun NameField(
     autoFocus: Boolean = false,
 ) {
     val focus = remember { FocusRequester() }
+    val typeAgain = keyboardBack(focus)
     if (autoFocus) LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     var field by remember { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     if (field.text != name) field = TextFieldValue(name, TextRange(name.length))
@@ -70,7 +72,7 @@ fun NameField(
         },
         singleLine = true,
         label = { Text(label) },
-        trailingIcon = clearButton(field.text) { field = TextFieldValue(""); full = false; onName("") },
+        trailingIcon = clearButton(field.text) { field = TextFieldValue(""); full = false; onName(""); typeAgain() },
         supportingText = {
             Text(
                 if (full) tr("%d caractères au plus", max) else "${field.text.length}/$max",
@@ -106,6 +108,8 @@ fun SelectAllTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     supportingText: (@Composable () -> Unit)? = null,
 ) {
+    val focus = remember { FocusRequester() }
+    val typeAgain = keyboardBack(focus)
     var field by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     if (field.text != value) field = TextFieldValue(value, TextRange(value.length))
     // The focus just came (a touch on the field): the touch's own cursor does not undo the selection.
@@ -128,11 +132,11 @@ fun SelectAllTextField(
         enabled = enabled,
         singleLine = singleLine,
         label = label,
-        trailingIcon = if (enabled) clearButton(field.text) { field = TextFieldValue(""); onValueChange("") } else null,
+        trailingIcon = if (enabled) clearButton(field.text) { field = TextFieldValue(""); onValueChange(""); typeAgain() } else null,
         supportingText = supportingText,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
-        modifier = modifier.onFocusChanged { f ->
+        modifier = modifier.focusRequester(focus).onFocusChanged { f ->
             if (f.isFocused) {
                 field = field.copy(selection = TextRange(0, field.text.length))
                 focusing = true
@@ -151,6 +155,16 @@ private fun clearButton(text: String, clear: () -> Unit): (@Composable () -> Uni
             androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Clear, contentDescription = tr("Effacer"))
         }
     })
+
+/** T12-36: ✕ empties the field to type another name, so the field takes the focus and the keyboard comes up with it. */
+@Composable
+private fun keyboardBack(focus: FocusRequester): () -> Unit {
+    val keyboard = LocalSoftwareKeyboardController.current
+    return {
+        runCatching { focus.requestFocus() }
+        keyboard?.show()
+    }
+}
 
 /** How long after a focus the touch's own cursor may still come (it comes in the same frames). */
 private const val TOUCH_CURSOR_MS = 300L

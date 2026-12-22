@@ -606,8 +606,7 @@ fun ShareSheetContent(
                         if (details && !simple) {
                             Text(
                                 // Tour 9, F121 (seat t9-22): the reading is the one heard while listening, not the file's.
-                                shareSigned(ui.lufs?.let { heard -> tr("Mesuré pendant l'écoute : %s LUFS · crête %s dBTP", LoudnessTargets.format(heard), ui.truePeakDb?.let { LoudnessTargets.format(it) } ?: "—") }
-                                    ?: tr("%s LUFS · crête %s dBTP", LoudnessTargets.format(lufs), ui.truePeakDb?.let { LoudnessTargets.format(it) } ?: "—")),
+                                shareSigned(shareLevelDetails(lufs, ui.lufs, ui.truePeakDb)),
                                 style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextSecondary, modifier = Modifier.testTag("share_loudness_details"),
                             )
                         }
@@ -1193,4 +1192,19 @@ internal fun shareDoneLine(export: com.pocketstudio.app.rhythm.ExportUi, project
     val sounds = export.files.filterNot { it.name.endsWith(".txt", ignoreCase = true) }
     if (sounds.isEmpty() || export.staleFor(project)) return null
     return exportDoneText(sounds.map { it.name }, export.savedInMusic)
+}
+
+/**
+ * The figures under « détails »: [heard] while listening with its [peak], else the volume aimed at ([lufs]).
+ * T12-79: a peak not measured yet is said in words, with the button that measures it, never by a bare « — ».
+ */
+private fun shareLevelDetails(lufs: Double, heard: Double?, peak: Double?): String {
+    val level = LoudnessTargets.format(heard ?: lufs)
+    val top = peak?.let { LoudnessTargets.format(it) }
+    return when {
+        heard != null && top != null -> tr("Mesuré pendant l'écoute : %s LUFS · crête %s dBTP", level, top)
+        heard != null -> tr("Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée", level)
+        top != null -> tr("%s LUFS · crête %s dBTP", level, top)
+        else -> tr("%s LUFS · crête : touche « Écouter » pour la mesurer", level)
+    }
 }

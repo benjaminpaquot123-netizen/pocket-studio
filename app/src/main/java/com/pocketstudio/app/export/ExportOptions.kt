@@ -252,5 +252,8 @@ internal fun finalFileSummary(export: com.pocketstudio.app.rhythm.ExportUi): Str
     val bits = export.pro.bitsFor(export.format, export.limited, export.bits16)
     // Audit ultra round 2 (n° 10, seat A d): an M4A says its bit rate, never « 16 bits » (AAC has no bits per sample).
     if (export.format == ExportFormat.M4a) return rateLabel(rate) + " · " + tr("%d kb/s", AacEncoder.BIT_RATE / 1000)
-    return rateLabel(rate) + " · " + if (bits == 32) tr("32 bits flottants") else tr("%d bits", bits)
+    return rateLabel(rate) + " · " + bitsLabel(bits)
 }
+
+/** A file's bits per sample in words. */
+internal fun bitsLabel(bits: Int): String = if (bits == 32) tr("32 bits flottants") else tr("%d bits", bits)

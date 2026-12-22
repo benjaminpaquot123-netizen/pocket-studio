@@ -4,7 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.content.pm.ActivityInfo
 import android.content.Intent
 import android.content.res.Configuration
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -16,7 +16,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import com.pocketstudio.app.RealUse.log
-import com.pocketstudio.app.RealUse.waitFor
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.journey.Journey
 import com.pocketstudio.app.library.SoundLibraryViewModel
@@ -51,9 +50,18 @@ class EnduranceTest {
     val permissions: GrantPermissionRule = GrantPermissionRule.grant(*RealUse.PERMISSIONS)
 
     @get:Rule(order = 1)
+    // The v2 rule (INST-ProjectGate): v1 recomposed on the worker that set a flow, off the main thread.
     val compose = createEmptyComposeRule()
 
     private val j = Journey(compose) { log(it) }
+
+    /** One frame of the test's clock: under the v2 rule the screens recompose, and their effects run, only as it moves. */
+    private fun frame() {
+        if (compose.mainClock.autoAdvance) compose.mainClock.advanceTimeByFrame()
+    }
+
+    /** [RealUse.waitFor] with the compose clock moving, as in [JourneyTest]. */
+    private fun waitFor(what: String, seconds: Int, condition: () -> Boolean) = RealUse.waitFor(what, seconds, ::frame, condition)
     private val app get() = RealUse.app
 
     @After
@@ -105,7 +113,7 @@ class EnduranceTest {
             }
             // The test's clock moves while waiting: the jump up opens in half a second, and without
             // frames its « Ouverture du projet… » never gives way to the app, whose start opens the sound.
-            waitFor("the audio stream", 20, tick = { compose.mainClock.advanceTimeByFrame() }) {
+            waitFor("the audio stream", 20) {
                 NativeEngine.streamInfo().let { it.running && it.callbacks > 0 }
             }
             RealUse.describeStream()

@@ -1,5 +1,7 @@
 package com.pocketstudio.bentest
 
+import java.io.File
+
 /**
  * v18 (Benjamin's « Tout tester », 2026-12-04): what a restart plays again and why a crash happened.
  * A test that failed because of the robot itself (a control played outside its list, a touch under another
@@ -88,7 +90,46 @@ object Reprise {
             16 -> "tuée par Android : paquet mis à jour"
             else -> "tuée par Android (raison $reason)"
         }
-        return description?.takeIf { it.isNotBlank() }?.let { "$why : ${it.take(200)}" } ?: why
+        // L-B4a: Android's own sentence is English (« stop … due to installPackage »): never shown.
+        return why
+    }
+
+    /** The last test begun and never ended in [lines] (the app stopped in it), or null. */
+    private fun coupe(lines: List<Carnet.Ligne>): Carnet.Ligne? {
+        val i = lines.indexOfLast { it.kind == Carnet.DEBUT }
+        return lines.getOrNull(i)?.takeIf { d -> lines.drop(i + 1).none { it.step == d.step && it.kind in ENDS } }
+    }
+
+    private fun cle(debut: Carnet.Ligne) = "${debut.atMs}\t${debut.step}"
+
+    /**
+     * L-B4b: the app stopped in a test: its [journal] (the session before this one, song names out) is kept in [garde],
+     * under a first line that names that test. Once per stop: the next start's journal says nothing of it.
+     */
+    fun garderJournal(garde: File, lines: List<Carnet.Ligne>, journal: () -> String) {
+        val cle = cle(coupe(lines) ?: return)
+        if (garde.isFile && garde.useLines { it.firstOrNull() } == cle) return
+        val text = journal().ifBlank { return }.let(::sansNoms)
+        garde.parentFile?.mkdirs()
+        garde.writeText("$cle\n$text")
+    }
+
+    /** The app's lines that write a track's, a pack's or a sound's name without « »: the name stays on the phone, not the cause. */
+    private val NOMS = Regex(
+        "(Piste ajoutée|[Pp]iste supprimée|Piste gelée|\\b[Pp]acks?\\b|[Ss]on de pack illisible|Son au clavier|Aperçu illisible|" +
+            "Écoute impossible|Instrument |Pads prêts à jouer|Banque|Bibliothèque|Téléchargement de|\\bKit\\b|son du kit|Son illisible).*",
+    )
+    private val CAUSE = Regex("mémoire (libre )?insuffisante|échec|aucun son")
+
+    private fun sansNoms(journal: String): String =
+        NOMS.replace(journal) { m -> listOfNotNull(m.groupValues[1].trim() + " …", CAUSE.find(m.value)?.value).joinToString(" ") }
+
+    /** What [garderJournal] kept, when the test it stopped is one of this run's ([lines]); empty otherwise. */
+    fun journalGarde(garde: File, lines: List<Carnet.Ligne>): String {
+        if (!garde.isFile) return ""
+        val text = garde.readText()
+        val cle = text.substringBefore('\n')
+        return if (lines.any { it.kind == Carnet.DEBUT && cle(it) == cle }) text.substringAfter('\n', "") else ""
     }
 
     /** Lot R2 (D10): the app closed by the phone (swiped from the recent apps or cleaned), never a crash. */

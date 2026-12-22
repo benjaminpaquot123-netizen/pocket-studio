@@ -88,7 +88,7 @@ if status != 0 or len(levels) < 7 or min(levels[1:]) < -40.0:
 # Half the tempo 3 s into the song, its copy a little later as the app sends it: the 5 s left last 10 s,
 # so it is heard up to 13.2 s and over at 15 s (from its beginning again it would last past 16 s).
 status, found, levels, err = play("tempo", LOAD + ["SONGSTRETCH 2 1 2.0"] + PLAY + ["WAIT ms 3000", "C 6 60.0 0 0", "WAIT ms 700", "STEMS 2"], 16)
-if len(levels) < 16 or min(levels[1:13]) < -40.0 or max(levels[14:]) > -60.0 or any(not f.startswith("SILENCE") for f in found):
+if len(levels) < 16 or min(levels[1:14]) < -40.0 or max(levels[14:]) > -60.0 or any(not f.startswith("SILENCE") for f in found):
     bad.append(f"the song does not keep its place through a tempo change: exit {status} {err} {found} {levels}")
 status, found, levels, err = play("cleared", LOAD + PLAY + ["WAIT ms 2000", "STEMS 0"], 7)
 if status != 4 or not any(f.startswith("SILENCE") for f in found):

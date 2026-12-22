@@ -84,6 +84,8 @@ public:
     // `steps`, `stepFrames`: where the transport is now (Sequencer::position) and its step length:
     // a copy for the tempo playing now picks up there (not where the old copy, which played on at
     // the old tempo while the copy was made, had got to). NaN: no transport (the preview).
+    // With nothing playing, a song starts there at once; a copy of a song that has ended or was
+    // stopped does not (the next "play" starts it), unless no frame of that song was played.
     void install(StemBundle* bundle, double steps = std::numeric_limits<double>::quiet_NaN(), double stepFrames = 0.0);
     void setParam(int stem, int param, float value);
     // Step 5b: a field of piece `clip` of `stem`'s next edits (kept aside until committed).

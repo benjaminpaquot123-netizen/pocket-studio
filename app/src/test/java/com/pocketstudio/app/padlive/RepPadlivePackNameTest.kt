@@ -74,6 +74,12 @@ class RepPadlivePackNameTest {
         return r.multiParagraph.maxIntrinsicWidth > r.size.width + 0.5f || r.didOverflowHeight || r.isLineEllipsized(0)
     }
 
+    private fun lines(n: SemanticsNode): Int {
+        val results = ArrayList<TextLayoutResult>()
+        n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
+        return results.first().lineCount
+    }
+
     private fun texts(n: SemanticsNode): List<SemanticsNode> =
         (if (n.config.getOrNull(SemanticsProperties.Text) != null) listOf(n) else emptyList()) + n.children.flatMap { texts(it) }
 
@@ -97,6 +103,8 @@ class RepPadlivePackNameTest {
             val button = node("padlive_pack")
             val name = texts(button)
             if (name.isEmpty()) problems += "${l.code} ${pack.id}: no name" else if (name.any { cut(it) }) problems += "${l.code} ${words(button)}"
+            // One word stays on one line (in Japanese, its last letter went alone under it).
+            if (name.any { ' ' !in words(it) && lines(it) > 1 }) problems += "${l.code} ${words(button)}: split"
         }
         assertTrue("pack names cut: $problems", problems.isEmpty())
     }

@@ -102,11 +102,33 @@ class RepPadliveMessageTest {
             val b = n.boundsInRoot
             if (b.left / density < 12f) problems += "${l.code}: ${b.left / density} dp from the edge"
             if (n.size.height - b.height > 1f || n.size.width - b.width > 1f) problems += "${l.code}: hidden in part"
-            val results = ArrayList<TextLayoutResult>()
-            n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
-            val r = results.first()
-            if (r.hasVisualOverflow) problems += "${l.code}: overflows"
-            if ((0 until r.lineCount).any { r.getLineLeft(it) < 0f || r.getLineRight(it) > r.size.width + 0.5f }) problems += "${l.code}: letters outside"
+            if (cut(n)) problems += "${l.code}: cut"
+        }
+        assertTrue("$problems", problems.isEmpty())
+    }
+
+    /** A performance just kept, then a take placed: the message was written over the last row of pads. */
+    @Test
+    fun theWordAfterATakeIsNeverWrittenOverThePads() {
+        RuntimeEnvironment.setFontScale(1.3f)
+        compose.setContent {
+            I18n.lang = lang
+            androidx.compose.runtime.key(lang) {
+                PocketStudioTheme {
+                    PadLiveScreen(
+                        ui(message = com.pocketstudio.model.i18n.tr("Ta prise est sur le pad %1\$s%2\$d.", "B", 1), takeDone = true),
+                        PadLiveActions(), clockOf = { -1 }, still = true,
+                    )
+                }
+            }
+        }
+        val problems = ArrayList<String>()
+        for (l in Lang.entries) {
+            lang = l
+            compose.waitForIdle()
+            val under = (0 until PadLive.PAGE_SIZE).maxOf { node("padlive_pad_$it").boundsInRoot.bottom }
+            val top = node("padlive_message").boundsInRoot.top
+            if (top < under) problems += "${l.code}: ${(under - top) / density} dp over the pads"
         }
         assertTrue("$problems", problems.isEmpty())
     }

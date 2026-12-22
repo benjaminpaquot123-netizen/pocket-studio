@@ -42,13 +42,13 @@ object LogTail {
         .replace(query, "?…")
 
     /** A name between quote marks: « » as the app writes them, or those of the interface's language (two download messages are logged as shown). */
-    private val quotedName = Regex("«[^»]*»|„[^“”\\n]*[“”]|“[^”\\n]*”|「[^」\\n]*」|‘[^\\n]*?’(?![\\p{L}\\p{N}])")
+    private val quotedName = Regex("«[^»]*»|„[^“”\\n]*[“”]|“[^”\\n]*”|「[^」\\n]*」|‘[^\\n]*?’(?![\\p{L}\\p{N}])|[«„“「‘][^»“”」\\n]*\\?…")
     /** kotlinx.serialization copies the input it choked on (a project's JSON: track and song names). */
     private val jsonInput = Regex("(JSON input:)[^\\n]*")
     /** The end of a file's name that [path] left behind: it stops at a comma or a bracket, which a name can hold. */
-    private val pathRest = Regex("<chemin>[,;()\\[\\]][^\\n:]*?\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b", RegexOption.IGNORE_CASE)
+    private val pathRest = Regex("<chemin>[,;()\\[\\]][^\\n:]*?(?:\\?…|\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b)", RegexOption.IGNORE_CASE)
     /** The packs a download could not bring, in brackets before « touche … », in any language ([quotedName] already cut). */
-    private val packsMissing = Regex("([;；؛。][^(（\\n]*[(（])[^\\n]*([)）]\\s?[:：][^\\n«]*«…»)")
+    private val packsMissing = Regex("([;；؛。][^(（\\n]*[(（])[^\\n]*(?:([)）]\\s?[:：][^\\n«]*«…»)|\\?…)")
 
     /**
      * The lines of [AppLog] that write a name with no quote marks around it: what comes before the
@@ -80,8 +80,13 @@ object LogTail {
         named("(?:instrument absent|zone illisible) : ", "\\)(?:,|$)|$"),
     )
 
+    /**
+     * The journal is written through [redact]: a « ? » in a name has eaten what follows it, up to the next
+     * space, often with the mark that ends the name (« Tu viens ?, 12.5 s » is « Tu viens ?… 12.5 s »).
+     * With no end left to find, the name goes up to that « ?… » (same rule in the expressions above).
+     */
     private fun named(before: String, after: String = "$") =
-        Regex("(?<![\\p{L}\\p{N}])($before)[^\\n]*?(?=$after)", RegexOption.MULTILINE)
+        Regex("(?<![\\p{L}\\p{N}])($before)(?:[^\\n]*?(?=$after)|[^\\n]*\\?…)", RegexOption.MULTILINE)
 
     /**
      * For what goes to a PUBLIC GitHub issue (checklist, problem, crash): [redact], plus the names

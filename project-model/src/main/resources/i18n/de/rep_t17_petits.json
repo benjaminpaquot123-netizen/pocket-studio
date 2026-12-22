@@ -1,1 +1,8 @@
-{}
+{
+  "Rien à changer ici : le morceau n'a pas la partie qu'il faut, ou c'est déjà fait.": "Hier gibt es nichts zu ändern: Dem Song fehlt der passende Teil oder es ist schon erledigt.",
+  "Le Guide passe à la suite.": "Der Guide macht weiter.",
+  "Pistes à placer : %s.": "Zu platzierende Spuren: %s.",
+  "C'est fait.": "Erledigt.",
+  "Une note jouée plus fort et plus brillante que les autres : elle fait rebondir la ligne. La même ligne, d'abord sans accents, puis avec.": "Eine Note, die lauter und heller klingt als die anderen: Sie lässt die Linie federn. Dieselbe Linie, erst ohne Akzente, dann mit.",
+  "La note rejoint la suivante en glissant, sans s'arrêter (« slide » en anglais) : le son typique de l'acide. La même ligne, d'abord sans, puis avec.": "Die Note gleitet ohne Pause in die nächste (auch „Slide“ genannt): der typische Acid-Klang. Dieselbe Linie, erst ohne, dann mit."
+}

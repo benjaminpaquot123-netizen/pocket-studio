@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.i18n.tr
@@ -71,11 +72,11 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
         val tiny = maxWidth < 420.dp
         // The lying phone's side column (about 280 dp; a 320 dp portrait phone leaves 296 dp and keeps one line): pages, « ? » and the challenge with its word did not fit on one line
         // (« Uitdaging » lost its line in Dutch): pages and « ? » on top, the pack and « Défi » under them.
-        // Lot F43, LP-47: a row too full even for the pack's icon alone (Turkish « Défi » at 360 dp squeezed the button
+        // Lot F43, LP-47: a row too full for the pack's name (LP-25) (Turkish « Défi » at 360 dp squeezed the button
         // to nothing, an empty box between « D » and « ? ») shows the challenge as its star alone (it still says its word).
         var squeezed by androidx.compose.runtime.remember(maxWidth, com.pocketstudio.model.i18n.I18n.lang) { mutableStateOf(false) }
         val narrow = maxWidth < 290.dp
-        val packMin = with(androidx.compose.ui.platform.LocalDensity.current) { PACK_ICON_MIN.roundToPx() }
+        val packMin = with(androidx.compose.ui.platform.LocalDensity.current) { PACK_NAME_MIN.roundToPx() }
         val pages: @Composable () -> Unit = {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 PadLive.PAGE_NAMES.forEachIndexed { page, letter ->
@@ -117,7 +118,7 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
                 }
             }
         } else {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp)) {
                 pages()
                 Box(Modifier.weight(1f).onGloballyPositioned { if (it.size.width < packMin) squeezed = true }) { PackPicker(ui, actions, compact, onPack) }
                 help()
@@ -160,10 +161,10 @@ private fun ChallengeButton(ui: PadLiveUi, actions: PadLiveActions, compact: Boo
 }
 
 /** Lot F43, LP-47: under this width, the pack button shows its icon alone (its name and arrow no longer fit beside it). */
-private val PACK_WORDS_MIN = 76.dp
+private val PACK_WORDS_MIN = 140.dp
 
-/** Lot F43, LP-47: the pack button's narrowest, its icon alone (under it, the challenge shows its star alone). */
-private val PACK_ICON_MIN = 28.dp
+/** LP-25: from this width to [PACK_WORDS_MIN], the pack's name goes whole under its icon (as « Défi » under its star). */
+private val PACK_NAME_MIN = 44.dp
 
 @Composable
 private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean = false, onPack: (String) -> Unit = {}) {
@@ -171,25 +172,40 @@ private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean 
     val current = PadLive.pack(ui.pack)
     androidx.compose.foundation.layout.BoxWithConstraints {
         // Lot F43, LP-47: too narrow for its name (an empty box between « D » and « ? »), the button keeps its icon.
-        val iconOnly = maxWidth < PACK_WORDS_MIN
+        val iconOnly = maxWidth < PACK_NAME_MIN
+        val under = !iconOnly && maxWidth < PACK_WORDS_MIN
         Row(
             Modifier.heightIn(min = 52.dp).widthIn(min = if (compact) 80.dp else 120.dp).clip(RoundedCornerShape(14.dp)).background(Neon.Surface)
                 .clickable(enabled = ui.busy == null, role = Role.Button) { open = true }
                 // Lot F43, LP-47: the button says its pack (TalkBack, the bench) and wears the packs' icon, even squeezed.
                 .semantics { contentDescription = current?.let { tr("Pack : %s", packName(it)) } ?: tr("Pack…") }
-                .padding(start = if (iconOnly) 2.dp else 10.dp, end = if (iconOnly) 2.dp else 14.dp).testTag("padlive_pack"),
+                .padding(start = if (iconOnly || under) 2.dp else 10.dp, end = if (iconOnly || under) 2.dp else 14.dp).testTag("padlive_pack"),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.spacedBy(6.dp),
+            horizontalArrangement = if (iconOnly || under) Arrangement.Center else Arrangement.spacedBy(6.dp),
         ) {
-            Icon(
-                Icons.Filled.LibraryMusic, contentDescription = null, tint = Neon.TextSecondary,
-                modifier = Modifier.size(22.dp).testTag("padlive_pack_icon"),
-            )
-            if (!iconOnly) {
-                Text(
+            val icon: @Composable () -> Unit = {
+                Icon(
+                    Icons.Filled.LibraryMusic, contentDescription = null, tint = Neon.TextSecondary,
+                    modifier = Modifier.size(22.dp).testTag("padlive_pack_icon"),
+                )
+            }
+            if (under) {
+                androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    icon()
+                    // One word stays on one line (in Japanese, its last letter went alone under it).
+                    val name = current?.let { packName(it) } ?: tr("Pack…")
+                    com.pocketstudio.ui.FitText(
+                        name, style = MaterialTheme.typography.labelMedium, color = Neon.TextPrimary, maxLines = if (' ' in name) 2 else 1,
+                        min = 8.sp,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                }
+            } else icon()
+            if (!iconOnly && !under) {
+                // LP-25: the name whole (two lines, then smaller) before anything is cut.
+                com.pocketstudio.ui.FitText(
                     current?.let { if (compact) packName(it) else tr("Pack : %s", packName(it)) } ?: tr("Pack…"),
-                    style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                    Modifier.weight(1f, fill = false), MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 2,
                 )
                 Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.TextSecondary)
             }

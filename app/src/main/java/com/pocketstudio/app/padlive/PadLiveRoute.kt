@@ -139,6 +139,7 @@ fun PadLiveRoute(
                 setMode = vm.padLive::setMode,
                 setGroup = vm.padLive::setGroup,
                 setBeats = vm::setLiveBeats,
+                setName = vm.padLive::rename,
                 setGain = vm::setLiveGain,
                 clear = vm::clearLive,
                 stopAll = vm::cutEverything,

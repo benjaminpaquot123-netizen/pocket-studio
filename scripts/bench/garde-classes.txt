@@ -12,3 +12,6 @@ com.pocketstudio.app.restes.RestesAAppRootSongWordTest
 *.TutoJourneyPart2Test
 *.TutoJourneyPart3Test
 *.Coquille2SeatTest
+*.PadLiveTouchCountTest
+*.PadLive1PartyTakeTest
+*.HelpCoverageTest

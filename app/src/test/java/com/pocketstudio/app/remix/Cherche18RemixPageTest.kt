@@ -46,13 +46,13 @@ class Cherche18RemixPageTest {
         .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes()
         .flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } }
 
-    /** A song kept by the last undo steps (taken out of the project a moment ago): « Supprimer » promises, then nothing. */
+    /** A song still kept for ↶ (it came into the project, then another replaced it): « Supprimer » promises, then nothing. */
     @Test
     fun aSongThatCannotBeDeletedYetSaysWhy() {
         val dir = StemStore.dirFor(h.app, SET).apply { mkdirs() }
         listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
         StemStore.commit(dir, "Boys", 64.0, SongInfo(bpm = 120.0, firstBeat = 0.0))
-        // What the app does itself when the song comes into the project and when it is taken out of it.
+        // What useSong does when the song comes into the project; only « Retirer du morceau » lets it go.
         StemStore.pin(h.app, SET)
         val remix = ViewModelProvider(AppViewModels.of(h.app))[RemixViewModel::class.java]
         remix.refreshSets()
@@ -61,11 +61,12 @@ class Cherche18RemixPageTest {
         compose.waitForIdle()
         awaitSongOnRemixPage(h, SET)
 
+        val page = texts().toSet()
         compose.onNodeWithTag("delete_$SET", useUnmergedTree = true).performScrollTo().performClick()
         compose.waitForIdle()
         val asked = texts()
         assertTrue("« Supprimer ce morceau ? » is asked: $asked", asked.any { it.contains("seront effacées") })
-        val before = texts().toSet()
+        val before = page + texts()
         compose.onNodeWithTag("delete_stems_confirm", useUnmergedTree = true).performClick()
         val until = System.currentTimeMillis() + 6_000
         var gone = false
@@ -74,7 +75,7 @@ class Cherche18RemixPageTest {
             Thread.sleep(50)
             compose.waitForIdle()
             gone = compose.onAllNodesWithTag("delete_$SET", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
-            said = texts().filter { it !in before && it.contains("Boys") }
+            said = texts().filter { it.isNotBlank() && it !in before }
         }
         assertTrue("« Supprimer » touched: the song is still there and nothing says why (on disk: ${StemStore.dirFor(h.app, SET).isDirectory})", gone || said.isNotEmpty())
     }

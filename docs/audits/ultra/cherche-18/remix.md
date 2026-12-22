@@ -1,7 +1,7 @@
 # CHERCHE-18, zone « remix »
 
 Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`). Tests rouges neufs, dans
-`app/src/test/java/com/pocketstudio/app/`. Rien n'est réparé. Chemins courts : `remix/…` = `app/src/main/java/com/pocketstudio/app/remix/…`,
+`app/src/test/java/com/pocketstudio/app/`. Rien n'est réparé. Les défauts 01 à 26 ont été relus par une relecture neuve (le 13, réfuté, est sorti de la liste : l'écran n'a pas ce bouton « Annuler »). Chemins courts : `remix/…` = `app/src/main/java/com/pocketstudio/app/remix/…`,
 `PM/…` = `project-model/src/main/kotlin/com/pocketstudio/model/…`.
 
 ## Défauts prouvés
@@ -15,7 +15,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-02 (grave) : recouper le début fait disparaître les bouts de la fin
 - Écran : « Découper la chanson ». Gestes : 60 bouts, zoom sur les 8 premières mesures, « Attaques » (32 bouts trouvés).
-- On voit : le début est recoupé ; hors de l'écran, les 20 derniers bouts de la chanson ont disparu, aucun mot.
+- On voit : le début est recoupé ; hors de l'écran, les 20 derniers bouts de la chanson ont disparu, aucun mot (de l'atelier aussi). ↶ les rend tant que la découpe reste ouverte, mais rien ne dit qu'il le faut.
 - Cause : `PM/SongCuts.kt:173` (`ordered` jette ce qui dépasse 64, depuis la fin), appelé par `replaceIn` `:271`.
 - Acceptation : « Quand je recoupe un passage, mes bouts des autres passages restent ; s'il y en a trop, l'écran le dit et ne jette rien. »
 - Test : `Cherche18RemixPlafondTest#attacksOnTheBeginningKeepTheEndsPieces`
@@ -44,7 +44,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-06 (gêne) : « Début » et « Fin » laissent un bout de 50 ms
 - Écran : « Découper la chanson », aimant « Au temps ». Gestes : phrase qui commence ou finit entre deux temps, tête dedans près de ce bord, « Fin » (ou « Début »).
 - On voit : la phrase devient une miette de 50 ms.
-- Cause : `remix/CutModel.kt:223` et `:230` (temps le plus proche hors du bout), `PM/SongCuts.kt:197` et `:206` (`coerceIn` au minimum).
+- Cause : `remix/CutModel.kt:226` et `:233` (temps le plus proche hors du bout), `PM/SongCuts.kt:200` et `:209` (`coerceIn` au minimum).
 - Acceptation : « Fin et Début posent le bord là où est la tête ou sur un temps à l'intérieur du bout, jamais une miette. »
 - Tests : `Cherche18RemixOutilsTest#endOnAPhraseOffTheBeatNeverLeavesASliver`, `#startNearTheEndOfAPhraseOffTheBeatNeverLeavesASliver`
 
@@ -70,39 +70,32 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixCoupesPresseesTest#theLastAutoCutAskedIsTheOneKept`
 
 ### C18-remix-10 (gêne) : une coupe faite à la main pendant la première recherche est effacée
-- Écran : « Découper la chanson », piste jamais coupée. Gestes : ouvrir, « Couper ici » pendant que l'appli cherche.
+- Écran : « Découper la chanson », piste jamais coupée, mode « Phrases », « Mesures » ou « Attaques » (« Couper ici » n'est pas montré en « Un bout »). Gestes : « Couper ici » pendant que l'appli cherche.
 - On voit : la coupe apparaît, puis disparaît quand les coupes automatiques arrivent.
 - Cause : `remix/CutScreen.kt:263-275`, `remix/CutModel.kt:257` (`firstCuts` remplace sans regarder ce qui a été fait entre-temps).
 - Acceptation : « Ce que je coupe pendant que l'appli cherche reste. »
 - Test : `Cherche18RemixCoupesPresseesTest#aCutMadeByHandWhileTheFirstCutsAreSoughtStays`
 
-### C18-remix-11 (grave) : « Mettre à jour aussi » écrase un autre son du pad
+### C18-remix-11 (gêne) : « Mettre à jour aussi » écrase un autre son du pad
 - Écran : « Découper la chanson » (retouche d'un bout). Gestes : bout envoyé sur le pad live 5 ; dans un autre projet (ou après avoir mis « Mon solo » sur ce pad), « Mettre à jour aussi ».
-- On voit : « Mon solo » est remplacé, sans question.
+- On voit : « Mon solo » est remplacé, sans question ; le message dit « Mis à jour », pas qu'un autre son est parti. ↶ le rend.
 - Cause : `remix/StemBoardRouter.kt:345` (branche `LivePads` : ne regarde pas ce que le pad contient) ; `PM/CutShelf.kt:44` (l'usage ne dit pas de quel projet).
 - Acceptation : « Mettre à jour ne remplace que ce même bout ; si le pad tient autre chose, on me demande. »
 - Test : `Cherche18RemixEnvoisTest#anUpdateNeverCoversAnotherSoundOnThePad`
 
 ### C18-remix-12 (gêne) : plusieurs bouts, pads presque pleins : la question n'en garde qu'un
-- Écran : « Découper la chanson » ou atelier. Gestes : cocher 5 bouts, « Vers les pads », 2 pads libres.
+- Écran : « Découper la chanson ». Gestes : cocher 5 bouts, « Sur un pad », 2 pads libres.
 - On voit : 2 posés, puis « quel pad ? » pour le seul dernier bout ; les deux autres sont oubliés sans un mot.
 - Cause : `remix/StemBoardRouter.kt:513` (`sendPieces` : une route par bout), `:620` (`ask` écrase la question d'avant).
 - Acceptation : « Tous les bouts sans pad libre me sont demandés, ou l'appli me dit combien n'ont pas trouvé de place. »
 - Test : `Cherche18RemixEnvoisTest#morePiecesThanEmptyPadsAsksForAllTheOnesLeft`
 
-### C18-remix-13 (gêne) : « Annuler » après plusieurs bouts n'en retire qu'un
-- Écran : « Découper la chanson ». Gestes : 4 bouts vers les pads, « Annuler » sur le message.
-- On voit : un seul pad se vide, trois bouts restent.
-- Cause : `remix/StemBoardRouter.kt:513` (4 étapes d'annulation), `:440` (`undoLast` en défait une).
-- Acceptation : « Annuler reprend tout ce que mon geste a posé. »
-- Test : `Cherche18RemixEnvoisTest#undoAfterSeveralPiecesTakesThemAllBack`
-
-### C18-remix-14 (gêne) : plusieurs bouts « sur une piste » : ni « Annuler », ni marque dans l'atelier
-- Écran : « Découper la chanson » ou atelier. Gestes : deux bouts, « Vers une piste ».
-- On voit : ils entrent dans le morceau, mais sans « Annuler », et l'atelier ne dit pas où ils sont ; un bout seul a les deux.
-- Cause : `remix/StemBoardRouter.kt:528-547` (ni `landed`, ni `use`).
-- Acceptation : « Plusieurs bouts mis dans le morceau ont le même Annuler et la même marque qu'un seul. »
-- Test : `Cherche18RemixEnvoisTest#severalPiecesInTheSongCanBeTakenBackAndSayWhereInTheWorkshop`
+### C18-remix-14 (détail) : plusieurs bouts « Dans le morceau » : l'atelier ne dit pas où ils sont
+- Écran : « Découper la chanson », puis atelier. Gestes : cocher deux bouts, « Dans le morceau », ouvrir l'atelier.
+- On voit : aucune marque sur ces deux bouts ; un bout mis seul a la sienne.
+- Cause : `remix/StemBoardRouter.kt:528-547` (pas de `use`, contrairement à un seul bout, `:281-299`).
+- Acceptation : « Plusieurs bouts mis dans le morceau ont dans l'atelier la même marque qu'un seul. »
+- Test : `Cherche18RemixEnvoisTest#severalPiecesInTheSongSayWhereInTheWorkshop`
 
 ### C18-remix-15 (gêne) : la chanson choisie juste après « Annuler » est jetée
 - Écran : Remix. Gestes : « Annuler » pendant une séparation, puis choisir une autre chanson tout de suite.
@@ -112,7 +105,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Tests : `Cherche18RemixSeparationTest#aSongChosenRightAfterCancelIsNotAnsweredWithAModelDownload`, `Cherche18RemixSeparationTest#aSongChosenRightAfterCancelIsSeparatedOnceThePassEnds`
 
 ### C18-remix-16 (gêne) : la suppression d'une chanson peut être refusée sans un mot
-- Écran : Remix. Gestes : préparer une chanson pour le morceau, la retirer, puis poubelle, « Supprimer » (dans les 24 h).
+- Écran : Remix. Gestes : mettre la chanson A dans le morceau, la remplacer par la chanson B (ou l'enlever avec ↶), puis poubelle de A, « Supprimer » (dans les 24 h). « Retirer du morceau », lui, ne bloque pas.
 - On voit : la fenêtre promet l'effacement, se ferme, et la chanson est toujours là ; rien n'est dit.
 - Cause : `remix/RemixViewModel.kt:222` (le refus ne va qu'au journal), `remix/StemStore.kt:182-184` (chanson épinglée 24 h, ou un projet illisible) ; la fenêtre ne regarde que les projets (`remix/RemixScreen.kt`, `DeleteStemsDialog`). Même chemin depuis l'atelier (non joué).
 - Acceptation : « Quand une chanson ne peut pas être supprimée, l'écran me dit pourquoi et quand elle pourra l'être. »
@@ -132,7 +125,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Avant d'effacer un gros téléchargement, l'appli me demande si je suis sûr. »
 - Test : `Cherche18RemixGenererTest#deletingTheSoundModelAsksFirst`
 
-### C18-remix-19 (détail) : « Jeter ce son » perd le son fabriqué, sans retour
+### C18-remix-19 (gêne) : « Jeter ce son » perd le son fabriqué, sans retour
 - Écran : Générer un son. Gestes : un toucher sur « Jeter ce son », sous « Pad live » et « Piste audio ».
 - On voit : le son, long à fabriquer, disparaît ; ni question, ni « Annuler ».
 - Cause : `generate/GenerateScreen.kt:246`, `generate/GenerateViewModel.kt:171`.
@@ -155,7 +148,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-22 (détail) : « Découper la voix en phrases » laisse des phrases sans le dire
 - Écran : tableau des pistes, voix. Gestes : « Découper la voix en phrases » sur une voix de douze phrases.
-- On voit : « 8 phrases sur les pads 9 à 16. » ; les quatre dernières phrases manquent, aucun mot.
+- On voit : « 8 phrases sur les pads 9 à 16. » ; les quatre phrases les plus courtes manquent, aucun mot.
 - Cause : `remix/StemEditor.kt:136-139` (`take(max)`), `remix/StemBoardRouter.kt:673-685` (`left` ne compte que les phrases sans pad libre, pas celles au-delà de huit).
 - Acceptation : « S'il y a plus de phrases que de pads, le message dit combien sont restées de côté. »
 - Test : `Cherche18RemixRenvoiTest#phrasesLeftOutAreSaid`
@@ -175,19 +168,55 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixGardeTest#anUpdateRefusedCanBeAskedAgain`
 
 ### C18-remix-25 (grave) : stockage plein, les bouts de l'atelier se perdent sans un mot
-- Écran : découpe et atelier. Gestes : téléphone plein, découper des bouts, les nommer, fermer l'appli, revenir.
+- Écran : découpe et atelier. Gestes : téléphone plein, découper des bouts, les nommer, fermer l'appli avant qu'une écriture ait réussi, revenir.
 - On voit : les bouts sont montrés comme gardés ; au redémarrage ils n'y sont plus (l'atelier revient à la dernière liste écrite) ; rien n'a été dit avant ni après.
 - Cause : `remix/CutShelfStore.kt:207` (la réponse de `CutShelfFile.save`, faux en cas d'échec, est jetée) ; l'atelier ne sait montrer que les listes abîmées (`remix/WorkshopScreen.kt:289-300`).
 - Preuve : écriture refusée par le système de fichiers dans le test (même chemin que le disque plein), pas un vrai téléphone plein.
+- À savoir pour réparer : ne pas passer par `health` (`StemStore.prune` ne nettoierait plus un téléphone déjà plein) ; un état « pas gardé » à part, et le test s'adapte.
 - Acceptation : « Si mes bouts ne peuvent pas être gardés, l'appli me le dit tout de suite, avec la raison. »
 - Test : `Cherche18RemixGardeTest#piecesThatCouldNotBeSavedAreSaid`
 
 ### C18-remix-26 (détail) : un morceau illisible manque dans « Dans quel morceau ? », et on lit « Aucun morceau pour l'instant. »
 - Écran : Remix, « Que faire de cette chanson ? ». Gestes : avoir un morceau abîmé, choisir « Dans un morceau existant ».
 - On voit : le morceau manque dans la liste, sans explication ; s'ils sont tous abîmés, « Aucun morceau pour l'instant. », alors que l'accueil les montre.
-- Cause : `remix/RemixFromHome.kt:124` (filtre) et `:144-148` (la phrase).
+- Cause : `remix/RemixFromHome.kt:125` (filtre) et `:143-144` (la phrase).
 - Acceptation : « Un morceau qui ne peut pas recevoir la chanson est dit, avec la raison ; l'appli ne dit jamais que je n'en ai aucun si j'en ai. »
 - Tests : `Cherche18RemixDestinationTest#aProjectLeftOutOfTheListIsSaid`, `Cherche18RemixDestinationTest#projectsThatCannotBeReadAreNotSaidToBeNone`
+
+### C18-remix-27 (gêne) : « Annuler » dans « Mettre dans mon projet » n'annule pas
+- Écran : fenêtre « Mettre … dans mon projet », morceau vide (« Faire des briques » coché). Gestes : « Mettre dans mon projet » pendant « Je cherche les parties… », puis « Annuler ».
+- On voit : la fenêtre se ferme, puis la chanson entre quand même, sans ses parties, et peut changer le tempo et la tonalité.
+- Cause : `remix/SongImportSheet.kt:148` (`runCatching` avale l'arrêt demandé par la fermeture, `put` part quand même). Même promesse que DIALOG-73, chemin oublié.
+- Acceptation : « Si je touche Annuler pendant que l'appli cherche les parties, la chanson n'entre pas dans mon projet. »
+- Test : `Cherche18RemixImportTest#cancelWhileThePartsAreSoughtAddsNothing`
+
+### C18-remix-28 (gêne) : « Android a arrêté la séparation » s'efface aussitôt
+- Écran : Remix. Gestes : séparation arrêtée par la limite d'Android (temps maximum par jour, Android 15 et plus).
+- On voit : la barre disparaît, la page revient à « Choisir une chanson », sans la raison.
+- Cause : `remix/SeparationService.kt:159-167` (`onTimeout` dit l'échec), puis `:141` (la passe qui finit écrit `Idle` par-dessus). Lu, non joué : même chose pour le modèle de sons (`:91`).
+- Acceptation : « Quand Android arrête la séparation, l'écran me dit pourquoi et le message reste. »
+- Test : `Cherche18RemixServiceTest#aSeparationStoppedByAndroidsDailyLimitKeepsSayingSo`
+
+### C18-remix-29 (gêne) : sans réseau, l'erreur est un texte technique en anglais
+- Écran : Remix. Gestes : télécharger le modèle quand la connexion échoue.
+- On voit : « Échec : Connection refused (connect failed). » (texte du test ; sur téléphone, un autre texte du système, en anglais lui aussi).
+- Cause : `remix/SeparationService.kt:125-127` (`e.message` montré tel quel) ; `:82-84` pour le modèle de sons (lu, non joué).
+- Acceptation : « Sans connexion, l'appli me dit en français que je n'ai pas de réseau et quoi faire, sans texte technique. »
+- Test : `Cherche18RemixServiceTest#aDownloadWithoutNetworkIsSaidInPlainFrench`
+
+### C18-remix-30 (détail) : sans aucun réseau, la question du modèle dit « Tu es en Wi-Fi. »
+- Écran : Remix, modèle absent. Gestes : mode avion, « Choisir une chanson ».
+- On voit : « Tu es en Wi-Fi. » ; l'échec ne vient qu'après avoir choisi la chanson.
+- Cause : `remix/RemixScreen.kt:717-720` (`onMobileData` répond non quand il n'y a pas de réseau), `:735`.
+- Acceptation : « Sans connexion, la question du modèle me dit que je n'ai pas de réseau, jamais que je suis en Wi-Fi. »
+- Test : `Cherche18RemixImportTest#withoutAnyNetworkTheModelsQuestionNeverSaysWifi`
+
+### C18-remix-31 (détail) : écouter une chanson séparée joue par-dessus la musique d'une autre appli
+- Écran : Remix. Gestes : musique dans une autre appli, puis « Écouter » une chanson séparée.
+- On voit : les deux jouent ensemble. « Générer un son » a déjà été réparé pour cela (REV-30), pas Remix.
+- Cause : `remix/RemixViewModel.kt:118`, `:131`, `:144` (aucune demande du son au téléphone).
+- Acceptation : « Quand j'écoute une chanson séparée, la musique de l'autre appli se tait ou baisse, et revient quand j'arrête. »
+- Test : `Cherche18RemixEcouteTest#listeningToASeparatedSongAsksForTheSound`
 
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.

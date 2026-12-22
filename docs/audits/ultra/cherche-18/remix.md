@@ -990,6 +990,46 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « J'enregistre une case puis une autre à la suite : ■ Fin coupe le micro tout de suite, et chaque case garde juste ce que j'y ai chanté. »
 - Test : `Cherche18RemixDeuxCasesMicroTest#finStopsTheMicrophoneOfTheSecondCell`, `#theSecondCellHoldsWhatWasSungIntoIt` (témoins verts : `#control_oneCellAlone`, `#control_oneCellAfterTheOther`)
 
+### C18-remix-140 (gêne) : ▶ sur un bout court : environ 1,5 s de silence avant le son
+
+- Écran : découpe, tableau des pistes, « Mes bouts », atelier, avec la chanson du projet. Gestes : « Écouter le bout », ou relâcher « Début » / « Fin », ou toucher un bout.
+- On voit : le bouton dit que ça joue, mais rien ne sort pendant une seconde et demie ; puis le bout part. Vrai pour les bouts courts : ceux que le PC prépare en moins de 30 ms (jusqu'à 8 à 10 s de musique, mesuré ; 3 à 5 s sur un téléphone, estimé). « Boucle » et « Tes bouts » n'ont pas ce défaut (ils ont le 65), ni les bouts d'une autre chanson.
+- Cause : `remix/StemBoardRouter.kt:883` (`PlayFirst.play` appelle `remixVm::stop`, branché à `ui/AppRoot.kt:3894` et `:4201`) ; `remix/RemixViewModel.kt:170-195` et `:245` : `stop()` rend toujours la place 30 ms plus tard, même si rien ne jouait, et vide la pré-écoute du moteur où le bout vient d'être posé. Le lecteur du téléphone prend le relais après 1500 ms (`guide/GuideListen.kt:89-165`).
+- Acceptation : « Je touche ▶ sur un bout : il part tout de suite. »
+- Test : `Cherche18RemixTravauxCroisesTest#aPieceJustPlayedStaysInTheEngine` (témoin vert : `#withoutTheRemixToStopThePieceStays`)
+
+### C18-remix-141 (grave) : « Retirer du morceau » pendant « Calage de la chanson au tempo… » fige l'écran
+
+- Écran : page Remix. Gestes : ajouter une chanson à un projet qui garde son tempo (ou changer le tempo, ou rouvrir le projet) ; pendant « Calage de la chanson au tempo… », toucher « Retirer du morceau » ou choisir une autre chanson.
+- On voit : plus rien ne répond jusqu'à la fin du calage. Mesuré sur PC : 17 à 22 s pour une chanson de 4 min, 6 s pour 1 min. Au-delà de 5 s, le téléphone peut dire que l'appli ne répond pas. Seules les 600 premières ms y échappent.
+- Cause : `engine/src/main/java/com/pocketstudio/engine/NativeStems.kt:16-43` : `extract`, `peaks`, `stretched` et `close` partagent un verrou, tenu pendant tout le calage ; `rhythm/RhythmViewModel.kt:6664`, `:6878` et `:6887` appellent `close()` sur le fil de l'écran. Le bouton n'est jamais grisé (`remix/RemixScreen.kt:922`). Lu, non joué : ouvrir un autre projet (`RhythmViewModel.kt:820`) passe par la même fermeture, et ▶ du tableau attend le même verrou.
+- Acceptation : « Je retire ou je change la chanson pendant le calage : l'écran répond tout de suite. »
+- Test : `Cherche18RemixTravauxCroisesTest#takingTheSongOffWhileItIsFittedDoesNotFreezeTheScreen` (témoin vert : `#takingTheSongOffOnceItPlaysIsImmediate`)
+
+### C18-remix-142 (grave) : une prise au micro dans une case du Live est perdue sans un mot si un autre son est en train d'être posé
+
+- Écran : Live, pistes audio. Gestes : « Jouer et enregistrer ici » sur une case vide ; toucher une autre case vide, « Un son de ma bibliothèque », choisir le son ; « ■ Fin » aussitôt.
+- On voit : l'autre son arrive, la case chantée reste vide, aucun message. La fenêtre est courte pour une boucle (0,1 à 1,5 s, estimé), plusieurs secondes pour un long fichier. Lu, non joué : même perte en quittant le Live (`rhythm/RhythmViewModel.kt:5188`).
+- Cause : `rhythm/RhythmViewModel.kt:5801` : `placeMicTake` appelle `audioJob` sans `always = true` et ne regarde pas son refus (`:2470-2471`), alors que le commentaire dit qu'une prise ne doit jamais être jetée.
+- Acceptation : « Ce que j'ai chanté dans une case est toujours gardé, même si un autre son se pose en même temps. »
+- Test : `Cherche18RemixCasePoseeTest#aTakeEndedWhileAnotherSoundIsPlacedIsKept` (témoin vert : `#aTakeEndedAloneIsKept`)
+
+### C18-remix-143 (détail) : une chanson choisie pendant qu'une autre, illisible, se charge n'est jamais chargée
+
+- Écran : page Remix, « Jouer avec mon morceau ». Gestes : choisir une chanson abîmée, puis une bonne pendant le chargement. Rare : il faut une chanson dont une piste est illisible, ou un manque de mémoire.
+- On voit : la bonne chanson est dans le projet, mais sans son dessin, muette sur ▶, sans aucun message. Un réglage de la chanson (volume, muet, « Caler au tempo ») ou rouvrir le projet la charge enfin.
+- Cause : `rhythm/RhythmViewModel.kt:6731-6738` : quand la première échoue, la branche sort sans relancer (`pushRemix()`), contrairement à la branche voisine (`:6739-6742`).
+- Acceptation : « La chanson que je choisis se charge, même si celle d'avant était abîmée. »
+- Test : `Cherche18RemixTravauxCroisesTest#theSecondSongLoadsThoughTheFirstCannotBeRead` (témoin vert : `#theSecondSongLoadsAfterTheFirst`)
+
+### C18-remix-144 (gêne) : un bout envoyé pendant « Calage de la chanson au tempo… » est posé au tempo de la chanson
+
+- Écran : découpe ou tableau des pistes, chanson et projet de tempos différents. Gestes : pendant le calage (17 à 22 s pour 4 min, sur PC), envoyer un bout sur un pad de batterie choisi, sur une piste d'instrument ou sur une piste audio.
+- On voit : le message de réussite habituel, mais le bout dure 2,0 s au lieu de 2,4 s : il joue hors mesure, et rien ne le recale tout seul. Seule la piste audio le signale (« Enregistrée à 120 BPM… », avec « Recaler sur le tempo »). Ni la découpe ni le tableau ne montrent que le calage est en cours. Un pad live le recale bien.
+- Cause : `rhythm/RhythmViewModel.kt:7376-7384` : sans copie calée, le bout est lu tel quel ; `busy()` (`:7398`) ignore le calage en cours ; `remix/StemBoardRouter.kt` ne regarde pas le tempo lu pour ces destinations. `docs/DECISIONS.md:810` promet « il tombe en mesure ».
+- Acceptation : « Un bout envoyé pendant le calage arrive au tempo de mon morceau, ou l'appli me demande d'attendre. »
+- Test : `Cherche18RemixEnvoiCalageTest#aPieceSentToAPadDuringTheFittingIsInTime`, `#aPieceSentToTheKeyboardDuringTheFittingIsInTime`, `#aPieceSentToATrackDuringTheFittingIsInTime` (témoins verts : les trois `…AfterTheFittingIsInTime`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

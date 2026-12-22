@@ -38,3 +38,10 @@ com.pocketstudio.app.tuto.TutoReadabilityBudgetTest
 com.pocketstudio.bentest.BoutonsV37Test
 com.pocketstudio.app.remix.RemixRecipesV36Test
 com.pocketstudio.bentest.RemixBancV374Test
+*.TutoJourneyPart1Test
+*.TutoJourneyPart2Test
+*.TutoJourneyPart3Test
+*.Coquille2SeatTest
+*.PadLiveTouchCountTest
+*.PadLive1PartyTakeTest
+*.HelpCoverageTest

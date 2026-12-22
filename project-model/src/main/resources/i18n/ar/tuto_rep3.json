@@ -1,1 +1,22 @@
-{}
+{
+  "À toi : crée l'Intro : le kick, le clap et les charleys.": "دورك: أنشئ المقدمة: الكيك والكلاب والهاي هات.",
+  "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.": "دورك: أنشئ النهاية: الخلفية الهادئة والهاي هات والإيقاعية، للانتهاء في الأجواء.",
+  "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.": "دورك: أنشئ النهاية: الكيك والشيكر والإيقاعيات، للـDJ.",
+  "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.": "دورك: أنشئ النهاية: الكيك والشيكر والكلاب والإيقاعيات، بلا log drum.",
+  "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.": "دورك: أنشئ الجسر: بلا كيك ولا 808 ولا كوردات: الأصوات والهاي هات والـ«طق».",
+  "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.": "دورك: أنشئ ما قبل اللازمة: بلا كيك ولا 808 ولا كوردات، مازورتان قبل كل لازمة مباشرة.",
+  "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.": "دورك: أنشئ ما قبل اللازمة من اللازمة: بلا كيك ولا 808 ولا كوردات، لمازورتين قبل كل لازمة مباشرة.",
+  "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.": "دورك: في «المخرج الرئيسي»، اضبط «علوّ الصوت المستهدف» على «البث» ‏(−14 LUFS): Spotify أو YouTube يخفضان على أي حال المقطوعات الأعلى، فالأفضل الإبقاء على ضربات السنير حية.",
+  "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa# et son octave, avec Sol, La, Do# et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.": "دورك: افتح تبويب «Acid 303» واكتب خط المازورتين: كل الخانات تقريبًا، على فا# وأوكتافها، مع: صول، لا، دو#، مي. ثم الـaccents (!) والـslides (⌒) المنقّطة. المازورة 2 تبدأ مثل الأولى ثم تذهب بعيدًا في منتصفها.",
+  "Écoute l'Intro : la 303 et les charleys, sans kick.": "استمع إلى المقدمة: الـ303 والهاي هات، بلا كيك.",
+  "Écoute l'Intro : la nappe sombre et les charleys.": "استمع إلى المقدمة: الخلفية الهادئة الداكنة والهاي هات.",
+  "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.": "استمع إلى المقدمة: الخلفية الهادئة والجرس والهاي هات والإيقاعيات، بلا باص.",
+  "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.": "استمع إلى المقدمة: الكيك والـrumble والهاي هات والإيقاعيات.",
+  "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.": "استمع إلى النهاية: لا يبقى إلا الكيك والهاي هات واللحن.",
+  "Écoute la Fin : il ne reste que le shaker, les accords et la mélodie.": "استمع إلى النهاية: لا يبقى إلا الشيكر والكوردات واللحن.",
+  "Écoute la Fin : il ne reste que les charleys, la basse, les accords et la mélodie.": "استمع إلى النهاية: لا يبقى إلا الهاي هات والباص والكوردات واللحن.",
+  "Écoute la Fin : il ne reste que les charleys, les accords et la mélodie.": "استمع إلى النهاية: لا يبقى إلا الهاي هات والكوردات واللحن.",
+  "Écoute la Fin : la nappe, les charleys et les percussions.": "استمع إلى النهاية: الخلفية الهادئة والهاي هات والإيقاعيات.",
+  "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.": "استمع إلى الجسر: بلا كيك ولا 808 ولا كوردات: الأصوات والهاي هات والـ«طق»، ثم يعود كل شيء.",
+  "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.": "استمع إلى ما قبل اللازمة: بلا كيك ولا 808 ولا كوردات، مازورتان قبل اللازمة مباشرة."
+}

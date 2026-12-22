@@ -312,10 +312,10 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la nappe et les charleys, sans la basse.",
+          "text": "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.",
           "why": "Avec sa Montée, elle fait 24 mesures : le décor se pose.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:hat,perc,pad,lead"
         },
         {
           "id": "map_montee",
@@ -347,7 +347,7 @@
         },
         {
           "id": "map_fin",
-          "text": "Écoute la Fin : la nappe et les charleys.",
+          "text": "Écoute la Fin : la nappe, les charleys et les percussions.",
           "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
           "check": "listen",
           "listen": "parts:hat,perc,pad"
@@ -415,7 +415,7 @@
         },
         {
           "id": "make_fin",
-          "text": "À toi : crée la Fin : la nappe et les charleys, pour finir dans l'ambiance.",
+          "text": "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.",
           "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
           "check": "part:Fin:less",
           "spot": "song.parts",

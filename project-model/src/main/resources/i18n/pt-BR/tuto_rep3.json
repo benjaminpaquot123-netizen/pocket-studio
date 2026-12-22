@@ -1,1 +1,22 @@
-{}
+{
+  "À toi : crée l'Intro : le kick, le clap et les charleys.": "Sua vez: crie a Intro: o kick, o clap e os hi-hats.",
+  "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.": "Sua vez: crie o Fim: o pad, os hi-hats e a percussão, para terminar no clima.",
+  "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.": "Sua vez: crie o Fim: o kick, o shaker e as percussões, para o DJ.",
+  "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.": "Sua vez: crie o Fim: o kick, o shaker, o clap e as percussões, sem log drum.",
+  "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.": "Sua vez: crie a Ponte: sem kick, sem 808 e sem acordes: as vozes, os hi-hats e o toc.",
+  "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.": "Sua vez: crie o Pré-refrão: sem kick, sem 808 e sem acordes, 2 compassos logo antes de cada Refrão.",
+  "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.": "Sua vez: crie o Pré-refrão a partir do Refrão: sem kick, sem 808 e sem acordes, por 2 compassos logo antes de cada Refrão.",
+  "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.": "Sua vez: em “Saída master”, ajuste o “Volume-alvo” para “Streaming” (−14 LUFS): o Spotify ou o YouTube abaixam de qualquer jeito as músicas mais altas, então é melhor manter as batidas de caixa vivas.",
+  "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa# et son octave, avec Sol, La, Do# et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.": "Sua vez: abra a aba “Acid 303” e escreva a linha de 2 compassos: quase todas as casas, em Fá# e na oitava dele, com Sol, Lá, Dó# e Mi. Depois os acentos (!) e os slides (⌒) pontilhados. O compasso 2 começa como o 1º e muda de rumo no meio do caminho.",
+  "Écoute l'Intro : la 303 et les charleys, sans kick.": "Ouça a Intro: a 303 e os hi-hats, sem kick.",
+  "Écoute l'Intro : la nappe sombre et les charleys.": "Ouça a Intro: o pad escuro e os hi-hats.",
+  "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.": "Ouça a Intro: o pad, o sino, os hi-hats e as percussões, sem o baixo.",
+  "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.": "Ouça a Intro: o kick, o rumble, os hi-hats e as percussões.",
+  "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.": "Ouça o Fim: só restam o kick, os hi-hats e a melodia.",
+  "Écoute la Fin : il ne reste que le shaker, les accords et la mélodie.": "Ouça o Fim: só restam o shaker, os acordes e a melodia.",
+  "Écoute la Fin : il ne reste que les charleys, la basse, les accords et la mélodie.": "Ouça o Fim: só restam os hi-hats, o baixo, os acordes e a melodia.",
+  "Écoute la Fin : il ne reste que les charleys, les accords et la mélodie.": "Ouça o Fim: só restam os hi-hats, os acordes e a melodia.",
+  "Écoute la Fin : la nappe, les charleys et les percussions.": "Ouça o Fim: o pad, os hi-hats e as percussões.",
+  "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.": "Ouça a Ponte: sem kick, sem 808 e sem acordes: as vozes, os hi-hats e o toc, depois tudo volta.",
+  "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.": "Ouça o Pré-refrão: sem kick, sem 808 e sem acordes, dois compassos logo antes do Refrão."
+}

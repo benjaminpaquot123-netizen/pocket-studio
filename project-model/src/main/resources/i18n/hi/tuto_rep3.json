@@ -1,1 +1,22 @@
-{}
+{
+  "À toi : crée l'Intro : le kick, le clap et les charleys.": "तुम्हारी बारी: इंट्रो बनाओ: kick, clap और hi-hats।",
+  "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.": "तुम्हारी बारी: अंत बनाओ: pad, hi-hats और पर्कशन, माहौल में ख़त्म करने के लिए।",
+  "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.": "तुम्हारी बारी: अंत बनाओ: kick, shaker और पर्कशन, DJ के लिए।",
+  "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.": "तुम्हारी बारी: अंत बनाओ: kick, shaker, clap और पर्कशन, बिना log drum के।",
+  "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.": "तुम्हारी बारी: ब्रिज बनाओ: बिना kick, बिना 808 और बिना कॉर्ड्स के: आवाज़ें, hi-hats और टॉक।",
+  "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.": "तुम्हारी बारी: प्री-कोरस बनाओ: बिना kick, बिना 808 और बिना कॉर्ड्स के, हर मुखड़ा से ठीक पहले 2 बार।",
+  "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.": "तुम्हारी बारी: मुखड़ा से प्री-कोरस बनाओ: बिना kick, बिना 808 और बिना कॉर्ड्स के, हर मुखड़ा से ठीक पहले 2 बार के लिए।",
+  "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.": "तुम्हारी बारी: “मास्टर आउटपुट” में “टारगेट लाउडनेस” को “स्ट्रीमिंग” (−14 LUFS) पर रखो: Spotify या YouTube वैसे भी ज़्यादा तेज़ गानों को धीमा कर देते हैं, तो बेहतर है snare के हिट्स ज़िंदा रहें।",
+  "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa# et son octave, avec Sol, La, Do# et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.": "तुम्हारी बारी: “Acid 303” टैब खोलो और 2 बार की लाइन लिखो: लगभग हर खाना, F# और उसके ऑक्टेव पर, साथ में G, A, C# और E। फिर डॉटेड एक्सेंट (!) और slides (⌒)। बार 2 पहले जैसा शुरू होता है और आधे रास्ते में कहीं और चला जाता है।",
+  "Écoute l'Intro : la 303 et les charleys, sans kick.": "इंट्रो सुनो: 303 और hi-hats, बिना kick के।",
+  "Écoute l'Intro : la nappe sombre et les charleys.": "इंट्रो सुनो: डार्क pad और hi-hats।",
+  "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.": "इंट्रो सुनो: pad, bell, hi-hats और पर्कशन, बिना बेस के।",
+  "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.": "इंट्रो सुनो: kick, rumble, hi-hats और पर्कशन।",
+  "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.": "अंत सुनो: सिर्फ़ kick, hi-hats और मेलोडी बचते हैं।",
+  "Écoute la Fin : il ne reste que le shaker, les accords et la mélodie.": "अंत सुनो: सिर्फ़ shaker, कॉर्ड्स और मेलोडी बचते हैं।",
+  "Écoute la Fin : il ne reste que les charleys, la basse, les accords et la mélodie.": "अंत सुनो: सिर्फ़ hi-hats, बेस, कॉर्ड्स और मेलोडी बचते हैं।",
+  "Écoute la Fin : il ne reste que les charleys, les accords et la mélodie.": "अंत सुनो: सिर्फ़ hi-hats, कॉर्ड्स और मेलोडी बचते हैं।",
+  "Écoute la Fin : la nappe, les charleys et les percussions.": "अंत सुनो: pad, hi-hats और पर्कशन।",
+  "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.": "ब्रिज सुनो: बिना kick, बिना 808 और बिना कॉर्ड्स के: आवाज़ें, hi-hats और टॉक, फिर सब लौटता है।",
+  "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.": "प्री-कोरस सुनो: बिना kick, बिना 808 और बिना कॉर्ड्स के, मुखड़े से ठीक पहले दो बार।"
+}

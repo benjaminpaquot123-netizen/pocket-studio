@@ -268,7 +268,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : la voix robot seule.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:lead"
         },
         {
           "id": "map_refrain",

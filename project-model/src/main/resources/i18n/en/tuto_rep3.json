@@ -1,1 +1,22 @@
-{}
+{
+  "À toi : crée l'Intro : le kick, le clap et les charleys.": "Your turn: create the Intro: the kick, the clap and the hi-hats.",
+  "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.": "Your turn: create the End: the pad, the hi-hats and the percussion, to finish in the mood.",
+  "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.": "Your turn: create the End: the kick, the shaker and the percussion, for the DJ.",
+  "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.": "Your turn: create the End: the kick, the shaker, the clap and the percussion, no log drum.",
+  "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.": "Your turn: create the Bridge: no kick, no 808 and no chords: the voices, the hi-hats and the tock.",
+  "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.": "Your turn: create the Pre-chorus: no kick, no 808 and no chords, 2 bars just before each Chorus.",
+  "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.": "Your turn: create the Pre-chorus from the Chorus: no kick, no 808 and no chords, for 2 bars just before each Chorus.",
+  "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.": "Your turn: in “Master output”, set “Target loudness” to “Streaming” (-14 LUFS): Spotify or YouTube turn louder songs down anyway, so you might as well keep the snare hits alive.",
+  "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa# et son octave, avec Sol, La, Do# et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.": "Your turn: open the “Acid 303” tab and write the 2-bar line: almost every cell, on F# and its octave, with G, A, C# and E. Then the dotted accents (!) and slides (⌒). Bar 2 starts like bar 1 and goes elsewhere halfway.",
+  "Écoute l'Intro : la 303 et les charleys, sans kick.": "Listen to the Intro: the 303 and the hi-hats, no kick.",
+  "Écoute l'Intro : la nappe sombre et les charleys.": "Listen to the Intro: the dark pad and the hi-hats.",
+  "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.": "Listen to the Intro: the pad, the bell, the hi-hats and the percussion, without the bass.",
+  "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.": "Listen to the Intro: the kick, the rumble, the hi-hats and the percussion.",
+  "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.": "Listen to the End: only the kick, the hi-hats and the melody are left.",
+  "Écoute la Fin : il ne reste que le shaker, les accords et la mélodie.": "Listen to the End: only the shaker, the chords and the melody are left.",
+  "Écoute la Fin : il ne reste que les charleys, la basse, les accords et la mélodie.": "Listen to the End: only the hi-hats, the bass, the chords and the melody are left.",
+  "Écoute la Fin : il ne reste que les charleys, les accords et la mélodie.": "Listen to the End: only the hi-hats, the chords and the melody are left.",
+  "Écoute la Fin : la nappe, les charleys et les percussions.": "Listen to the End: the pad, the hi-hats and the percussion.",
+  "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.": "Listen to the Bridge: no kick, no 808 and no chords: the voices, the hi-hats and the tock, then everything comes back.",
+  "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.": "Listen to the Pre-chorus: no kick, no 808 and no chords, two bars just before the Chorus."
+}

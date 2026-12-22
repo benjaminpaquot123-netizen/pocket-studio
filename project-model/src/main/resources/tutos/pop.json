@@ -324,7 +324,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le piano et un avant-goût de la mélodie, sans batterie.",
           "check": "listen",
-          "listen": "part:Intro",
+          "listen": "parts:pad,lead",
           "why": "Une intro pop dure moins de 15 secondes : on donne envie, puis on chante."
         },
         {
@@ -364,7 +364,7 @@
         },
         {
           "id": "map_fin",
-          "text": "Écoute la Fin : les briques s'en vont, la mélodie reste.",
+          "text": "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.",
           "why": "La Fin reprend l'Intro : le morceau se referme comme il s'est ouvert.",
           "check": "listen",
           "listen": "part:Fin"
@@ -557,7 +557,7 @@
       "steps": [
         {
           "id": "loudness",
-          "text": "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants. Il paraîtra un peu moins fort que la démo de « Fais-moi un morceau » : c'est normal, c'est le niveau des plateformes.",
+          "text": "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.",
           "check": "loudness:STREAMING",
           "spot": "mixer.master",
           "listen": "song"

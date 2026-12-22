@@ -348,7 +348,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro (le début du morceau) : batterie et ambiance, sans la basse.",
           "check": "listen",
-          "listen": "part:Intro",
+          "listen": "parts:kick,snare,clap,hat,perc,pad",
           "why": "Avec sa Montée, elle fait 32 mesures : le DJ a le temps de la mélanger avec le morceau d'avant."
         },
         {

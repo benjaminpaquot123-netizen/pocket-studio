@@ -244,7 +244,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : les voix et les charleys, sans kick.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:lead,hat"
         },
         {
           "id": "map_refrain",
@@ -268,9 +268,9 @@
         },
         {
           "id": "map_pont",
-          "text": "Écoute le Pont : plus de kick, les voix seules, puis tout revient.",
+          "text": "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.",
           "check": "listen",
-          "listen": "part:Pont"
+          "listen": "parts:lead,hat,perc"
         },
         {
           "id": "map_outro",
@@ -314,7 +314,7 @@
         },
         {
           "id": "make_pont",
-          "text": "À toi : crée le Pont : sans kick ni 808, les voix, les charleys et le toc.",
+          "text": "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.",
           "check": "part:Pont:nokick+nobass",
           "spot": "song.parts",
           "listen": "vs:Pont:Refrain",

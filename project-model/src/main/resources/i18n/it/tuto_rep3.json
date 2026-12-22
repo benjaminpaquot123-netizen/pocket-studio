@@ -1,1 +1,22 @@
-{}
+{
+  "À toi : crée l'Intro : le kick, le clap et les charleys.": "Tocca a te: crea l'Intro: la cassa, il clap e gli hi-hat.",
+  "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.": "Tocca a te: crea la Fine: il pad, gli hi-hat e la percussione, per finire nell'atmosfera.",
+  "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.": "Tocca a te: crea la Fine: la cassa, lo shaker e le percussioni, per il DJ.",
+  "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.": "Tocca a te: crea la Fine: la cassa, lo shaker, il clap e le percussioni, senza log drum.",
+  "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.": "Tocca a te: crea il Bridge: senza cassa, senza 808 e senza accordi: le voci, gli hi-hat e il toc.",
+  "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.": "Tocca a te: crea il Pre-ritornello: senza cassa, senza 808 e senza accordi, 2 battute subito prima di ogni Ritornello.",
+  "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.": "Tocca a te: crea il Pre-ritornello a partire dal Ritornello: senza cassa, senza 808 e senza accordi, per 2 battute subito prima di ogni Ritornello.",
+  "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.": "Tocca a te: in “Uscita generale”, imposta “Volume obiettivo” su “Streaming” (−14 LUFS): Spotify o YouTube abbassano comunque i brani più forti, tanto vale tenere vivi i colpi di rullante.",
+  "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa# et son octave, avec Sol, La, Do# et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.": "Tocca a te: apri la scheda “Acid 303” e scrivi la linea di 2 battute: quasi tutte le caselle, su Fa# e la sua ottava, con Sol, La, Do# e Mi. Poi gli accenti (!) e gli slide (⌒) tratteggiati. La battuta 2 inizia come la 1ª e a metà va altrove.",
+  "Écoute l'Intro : la 303 et les charleys, sans kick.": "Ascolta l'Intro: la 303 e gli hi-hat, senza cassa.",
+  "Écoute l'Intro : la nappe sombre et les charleys.": "Ascolta l'Intro: il pad cupo e gli hi-hat.",
+  "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.": "Ascolta l'Intro: il pad, la campana, gli hi-hat e le percussioni, senza il basso.",
+  "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.": "Ascolta l'Intro: la cassa, il rumble, gli hi-hat e le percussioni.",
+  "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.": "Ascolta la Fine: restano solo la cassa, gli hi-hat e la melodia.",
+  "Écoute la Fin : il ne reste que le shaker, les accords et la mélodie.": "Ascolta la Fine: restano solo lo shaker, gli accordi e la melodia.",
+  "Écoute la Fin : il ne reste que les charleys, la basse, les accords et la mélodie.": "Ascolta la Fine: restano solo gli hi-hat, il basso, gli accordi e la melodia.",
+  "Écoute la Fin : il ne reste que les charleys, les accords et la mélodie.": "Ascolta la Fine: restano solo gli hi-hat, gli accordi e la melodia.",
+  "Écoute la Fin : la nappe, les charleys et les percussions.": "Ascolta la Fine: il pad, gli hi-hat e le percussioni.",
+  "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.": "Ascolta il Bridge: senza cassa, senza 808 e senza accordi: le voci, gli hi-hat e il toc, poi torna tutto.",
+  "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.": "Ascolta il Pre-ritornello: senza cassa, senza 808 e senza accordi, due battute subito prima del Ritornello."
+}

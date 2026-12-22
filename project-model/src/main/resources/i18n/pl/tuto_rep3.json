@@ -1,1 +1,22 @@
-{}
+{
+  "À toi : crée l'Intro : le kick, le clap et les charleys.": "Twoja kolej: utwórz Intro: kick, clap i hi-haty.",
+  "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.": "Twoja kolej: utwórz Koniec: pad, hi-haty i perkusjonalia, żeby skończyć w atmosferze.",
+  "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.": "Twoja kolej: utwórz Koniec: kick, shaker i perkusjonalia, dla DJ-a.",
+  "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.": "Twoja kolej: utwórz Koniec: kick, shaker, clap i perkusjonalia, bez log drumu.",
+  "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.": "Twoja kolej: utwórz Bridge: bez kicka, bez 808 i bez akordów: wokale, hi-haty i „tok”.",
+  "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.": "Twoja kolej: utwórz Pre-chorus: bez kicka, bez 808 i bez akordów, 2 takty tuż przed każdym Refrenem.",
+  "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.": "Twoja kolej: utwórz Pre-chorus z Refrenu: bez kicka, bez 808 i bez akordów, na 2 takty tuż przed każdym Refrenem.",
+  "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.": "Twoja kolej: w „Wyjście główne” ustaw „Głośność docelowa” na „Streaming” (−14 LUFS): Spotify czy YouTube i tak ściszają głośniejsze utwory, lepiej zachować żywe uderzenia werbla.",
+  "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa# et son octave, avec Sol, La, Do# et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.": "Twoja kolej: otwórz kartę „Acid 303” i napisz linię na 2 takty: prawie wszystkie pola, na F# i jego oktawie, z G, A, C# i E. Potem kropkowane akcenty (!) i slide'y (⌒). Takt 2 zaczyna się jak pierwszy i w połowie idzie gdzie indziej.",
+  "Écoute l'Intro : la 303 et les charleys, sans kick.": "Posłuchaj Intro: 303 i hi-haty, bez kicka.",
+  "Écoute l'Intro : la nappe sombre et les charleys.": "Posłuchaj Intro: mroczny pad i hi-haty.",
+  "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.": "Posłuchaj Intro: pad, dzwon, hi-haty i perkusjonalia, bez basu.",
+  "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.": "Posłuchaj Intro: kick, rumble, hi-haty i perkusjonalia.",
+  "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.": "Posłuchaj Końca: zostają tylko kick, hi-haty i melodia.",
+  "Écoute la Fin : il ne reste que le shaker, les accords et la mélodie.": "Posłuchaj Końca: zostają tylko shaker, akordy i melodia.",
+  "Écoute la Fin : il ne reste que les charleys, la basse, les accords et la mélodie.": "Posłuchaj Końca: zostają tylko hi-haty, bas, akordy i melodia.",
+  "Écoute la Fin : il ne reste que les charleys, les accords et la mélodie.": "Posłuchaj Końca: zostają tylko hi-haty, akordy i melodia.",
+  "Écoute la Fin : la nappe, les charleys et les percussions.": "Posłuchaj Końca: pad, hi-haty i perkusjonalia.",
+  "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.": "Posłuchaj Bridge'u: bez kicka, bez 808 i bez akordów: wokale, hi-haty i „tok”, potem wszystko wraca.",
+  "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.": "Posłuchaj Pre-chorusa: bez kicka, bez 808 i bez akordów, dwa takty tuż przed Refrenem."
+}

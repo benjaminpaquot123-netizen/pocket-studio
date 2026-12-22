@@ -333,7 +333,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le piano seul, comme une menace.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:lead"
         },
         {
           "id": "map_refrain",
@@ -349,7 +349,7 @@
         },
         {
           "id": "map_pre",
-          "text": "Écoute le Pré-refrain : sans kick ni 808, deux mesures juste avant le Refrain.",
+          "text": "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.",
           "why": "On retire le kick pour créer un manque.",
           "check": "listen",
           "listen": "parts:snare,hat,perc,lead"
@@ -395,7 +395,7 @@
         },
         {
           "id": "make_pre",
-          "text": "À toi : crée le Pré-refrain : sans kick ni 808, 2 mesures juste avant chaque Refrain.",
+          "text": "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.",
           "why": "Couper la 808 deux mesures avant le refrain, c'est le grand classique de la drill : tout le monde attend son retour.",
           "check": "part:Pré-refrain:nokick+nobass",
           "spot": "song.parts",

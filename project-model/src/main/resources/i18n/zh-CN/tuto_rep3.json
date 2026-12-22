@@ -1,1 +1,22 @@
-{}
+{
+  "À toi : crée l'Intro : le kick, le clap et les charleys.": "轮到你：创建前奏：底鼓、拍手和踩镲。",
+  "À toi : crée la Fin : la nappe, les charleys et la percussion, pour finir dans l'ambiance.": "轮到你：创建结束：Pad、踩镲和打击乐，在氛围中结束。",
+  "À toi : crée la Fin : le kick, le shaker et les percussions, pour le DJ.": "轮到你：创建结束：底鼓、沙锤和打击乐，留给 DJ。",
+  "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.": "轮到你：创建结束：底鼓、沙锤、拍手和打击乐，没有 Log Drum。",
+  "À toi : crée le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc.": "轮到你：创建桥段：没有底鼓、没有 808，也没有和弦：只有人声、踩镲和“哒”。",
+  "À toi : crée le Pré-refrain : sans kick, sans 808 et sans accords, 2 mesures juste avant chaque Refrain.": "轮到你：创建预副歌：没有底鼓、没有 808，也没有和弦，在每段副歌之前 2 小节。",
+  "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.": "轮到你：从副歌创建预副歌：没有底鼓、没有 808，也没有和弦，在每段副歌之前 2 小节。",
+  "À toi : dans « Sortie générale », règle « Volume visé » sur « Streaming » (−14 LUFS) : Spotify ou YouTube baissent de toute façon les morceaux plus forts, autant garder les coups de caisse vivants.": "轮到你：在“总输出”里，把“目标响度”设为“流媒体”（−14 LUFS）：反正 Spotify 或 YouTube 都会把更响的曲子调小，不如保留军鼓打击的活力。",
+  "À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa# et son octave, avec Sol, La, Do# et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin.": "轮到你：打开“Acid 303”标签页，写 2 小节的线条：几乎每一格，在 F# 和它的八度上，再加 G、A、C# 和 E。然后在虚线处加重音（!）和滑音（⌒）。第 2 小节开头和第 1 小节一样，到一半转向别处。",
+  "Écoute l'Intro : la 303 et les charleys, sans kick.": "听前奏：303 和踩镲，没有底鼓。",
+  "Écoute l'Intro : la nappe sombre et les charleys.": "听前奏：阴暗的 Pad 和踩镲。",
+  "Écoute l'Intro : la nappe, la cloche, les charleys et les percussions, sans la basse.": "听前奏：Pad、钟、踩镲和打击乐，没有贝斯。",
+  "Écoute l'Intro : le kick, le rumble, les charleys et les percussions.": "听前奏：底鼓、Rumble、踩镲和打击乐。",
+  "Écoute la Fin : il ne reste que le kick, les charleys et la mélodie.": "听结束：只剩下底鼓、踩镲和旋律。",
+  "Écoute la Fin : il ne reste que le shaker, les accords et la mélodie.": "听结束：只剩下沙锤、和弦和旋律。",
+  "Écoute la Fin : il ne reste que les charleys, la basse, les accords et la mélodie.": "听结束：只剩下踩镲、贝斯、和弦和旋律。",
+  "Écoute la Fin : il ne reste que les charleys, les accords et la mélodie.": "听结束：只剩下踩镲、和弦和旋律。",
+  "Écoute la Fin : la nappe, les charleys et les percussions.": "听结束：Pad、踩镲和打击乐。",
+  "Écoute le Pont : sans kick, sans 808 et sans accords : les voix, les charleys et le toc, puis tout revient.": "听桥段：没有底鼓、没有 808，也没有和弦：只有人声、踩镲和“哒”，然后一切都回来。",
+  "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.": "听预副歌：没有底鼓、没有 808，也没有和弦，就在副歌之前的两小节。"
+}

@@ -6,28 +6,36 @@ tests: *RepT17Mots*, *T11RRecordBarTest, *AideRestes1RecetteHindiTest
 fichiers: project-model/src/main/kotlin/com/pocketstudio/model/i18n/EverydayWords.kt, app/src/main/java/com/pocketstudio/app/studio/StudioScreen.kt, app/src/main/assets/recette.json, project-model/src/main/resources/i18n/ar/{record,learn,partage,model}.json, project-model/src/main/resources/i18n/en/record.json, project-model/src/main/resources/i18n/es/{record,guide}.json, project-model/src/main/resources/i18n/id/{record,learn,partage}.json, project-model/src/main/resources/i18n/it/{learn,partage}.json, project-model/src/main/resources/i18n/ja/{record,nav,song}.json, project-model/src/main/resources/i18n/ko/tour10mots.json, project-model/src/main/resources/i18n/nl/{record,song}.json, project-model/src/main/resources/i18n/pt-BR/{record,model}.json, project-model/src/test/kotlin/com/pocketstudio/model/i18n/RepT17MotsTextsTest.kt, app/src/test/java/com/pocketstudio/app/studio/RepT17MotsScreensTest.kt
 
 ## Tentés (rouge puis vert)
+« chemin » : prouvé à l'écran ; « catalogue » : prouvé sur le texte traduit, dans `project-model`, sans test d'écran.
 - T17-89 : « Refaire » et « Rétablir » ont chacun leur mot dans les 14 langues ; « Refaire » se lit en entier à 360 dp et 130 % dans les sept langues changées.
-  chemin: Enregistrer, prise finie | test: RepT17MotsTextsTest#takeAgainIsNotRedo, RepT17MotsScreensTest#redoReadsInFull…
+  catalogue: Enregistrer, prise finie | test (project-model): RepT17MotsTextsTest#takeAgainIsNotRedo
+  chemin: Enregistrer, prise finie, arabe | test: RepT17MotsScreensTest#redoReadsInFullArabic
+  chemin: Enregistrer, prise finie, anglais | test: RepT17MotsScreensTest#redoReadsInFullEnglish
+  chemin: Enregistrer, prise finie, espagnol | test: RepT17MotsScreensTest#redoReadsInFullSpanish
+  chemin: Enregistrer, prise finie, indonésien | test: RepT17MotsScreensTest#redoReadsInFullIndonesian
+  chemin: Enregistrer, prise finie, japonais | test: RepT17MotsScreensTest#redoReadsInFullJapanese
+  chemin: Enregistrer, prise finie, néerlandais | test: RepT17MotsScreensTest#redoReadsInFullDutch
+  chemin: Enregistrer, prise finie, portugais | test: RepT17MotsScreensTest#redoReadsInFullPortuguese
 - T17-90 : « recommencer » ne se lit plus comme « Rétablir » (ja, nl).
-  chemin: Morceau, « À la fin » | test: RepT17MotsTextsTest#startingOverIsNotRedo
+  catalogue: Morceau, « À la fin » | test (project-model): RepT17MotsTextsTest#startingOverIsNotRedo
 - T17-114 : 4音中1音, « 1 son sur 4 ».
-  chemin: Couches, japonais | test: RepT17MotsTextsTest#japaneseLayersReadOneOutOfFour
+  catalogue: Couches, japonais | test (project-model): RepT17MotsTextsTest#japaneseLayersReadOneOutOfFour
 - T17-120 (en partie) : plus de « chimbal » dans model.json.
-  chemin: Sons et styles, portugais | test: RepT17MotsTextsTest#portugueseModelSaysHiHatOnly
+  catalogue: Sons et styles, portugais | test (project-model): RepT17MotsTextsTest#portugueseModelSaysHiHatOnly
 - T17-138 (en partie : le français) : plus de jalon de chantier ni de compte dans le titre du suivi.
   chemin: Suivi des essais | test: RepT17MotsScreensTest#theChecklistShowsNoSiteMilestone
 - T17-140 : « Añádelas ».
-  chemin: Guide, espagnol | test: RepT17MotsTextsTest#spanishPartsAreFeminine
+  catalogue: Guide, espagnol | test (project-model): RepT17MotsTextsTest#spanishPartsAreFeminine
 - T17-142 : « Bombo » une seule fois ; le même doublon part aussi de « El bombo (el bombo) » et de « 底鼓（底鼓） ».
-  chemin: Assistant, Mode simple | test: RepT17MotsTextsTest#theSimpleModeNeverRepeatsAWordInParentheses, #otherParenthesesStay
+  catalogue: Assistant, Mode simple | test (project-model): RepT17MotsTextsTest#theSimpleModeNeverRepeatsAWordInParentheses, RepT17MotsTextsTest#otherParenthesesStay
 - T17-147 : « الأفلام » en arabe, « Film » en indonésien et en italien, comme les dossiers voisins de la phrase.
-  chemin: Partager, Mes fichiers | test: RepT17MotsTextsTest#theVideosFolderIsNamedLikeItsNeighbours
+  catalogue: Partager, Mes fichiers | test (project-model): RepT17MotsTextsTest#theVideosFolderIsNamedLikeItsNeighbours
 - T17-149 : « Industrial techno » ; « Retro techno » avait le même mélange.
-  chemin: Styles, arabe | test: RepT17MotsTextsTest#arabicTechnoStylesUseOneScript
+  catalogue: Styles, arabe | test (project-model): RepT17MotsTextsTest#arabicTechnoStylesUseOneScript
 - T17-150 : « Volume » traduit, le mot et le nom du curseur.
   chemin: Son de test | test: RepT17MotsScreensTest#volumeIsInTheAppsLanguage
 - T17-152 : un seul nom pour le .zip en coréen.
-  chemin: Partager, coréen | test: RepT17MotsTextsTest#koreanZipHasOneName
+  catalogue: Partager, coréen | test (project-model): RepT17MotsTextsTest#koreanZipHasOneName
 
 ## Déjà faits
 Aucun.

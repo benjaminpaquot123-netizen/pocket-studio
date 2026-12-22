@@ -1328,6 +1328,41 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si je change les parties d'avant pendant que je chante, ma voix reste sur la partie où je l'ai chantée (ou l'appli me demande d'abord d'arrêter). »
 - Test : `Cherche18RemixMorceauBougeTest#aPartInsertedBeforeWhileSingingKeepsTheVoiceOnItsPart`, `#aPartRemovedBeforeWhileSingingKeepsTheVoiceOnItsPart`, `#aPartLengthenedBeforeWhileSingingKeepsTheVoiceOnItsPart` (témoins verts : `#control_theSongUntouchedTheVoiceIsOnItsPart`, `#control_aPartInsertedOnceTheTakeIsPlacedMovesTheVoiceWithItsPart`)
 
+### C18-remix-186 (gêne) : un passage de 8 mesures fait un morceau de 9 mesures
+- Écran : Remix, « Mettre … dans mon projet », projet sans parties. Gestes : « Seulement un passage », « 8 mesures », « Mettre dans mon projet ».
+- On voit : environ une fois sur deux, selon le tempo et le premier temps de la chanson (45 tempos ronds sur 96 entre 80 et 175 dans le test), la partie créée fait 9 mesures : la chanson se tait toute la neuvième, à chaque tour et dans l'export. Contournement : raccourcir la partie à la main dans Morceau.
+- Cause : `PM/SongSections.kt:150-155` coupe en secondes exactes, `PM/Remix.kt:78` et `:88` arrondissent à l'échantillon, et `:126-136` (`ceil(… - 1e-6)`) compte alors un pas de trop, que `:220-229` monte à une mesure entière. `PM/RemixOverrun.kt` admet déjà ce pas d'arrondi, pas ici.
+- Acceptation : « Quand je prends 8 mesures d'une chanson, mon morceau fait 8 mesures, quels que soient son tempo et son premier temps. »
+- Test : `Cherche18RemixMesuresTest#eightBarsAt110MakeASongOfEightBars`, `#eightBarsMakeASongOfEightBarsWhateverTheTempo` (témoin vert : `#control_eightBarsAt120MakeASongOfEightBars`)
+
+### C18-remix-187 (détail) : en 3/4, un passage de 8 mesures fait un morceau de 11 mesures
+- Écran : Remix, « Mettre … dans mon projet », projet sans parties réglé sur 3 temps par mesure. Gestes : « Seulement un passage », « 8 mesures », « Mettre dans mon projet ».
+- On voit : une partie de 11 mesures, dont le dernier temps est muet ; la feuille ne dit pas qu'elle compte des mesures de 4 temps. Contournement : demander moins de mesures et raccourcir la partie.
+- Cause : `PM/SongSections.kt:151` et `remix/SongImportSheet.kt:58`, `:99`, `:102` comptent toujours 4 temps. Distinct du 186 (un arrondi, en 4/4 aussi) ; même famille que le 114 (les briques) : à trancher ensemble.
+- Acceptation : « En 3/4, quand je prends 8 mesures d'une chanson, mon morceau fait 8 mesures et la chanson les remplit. »
+- Test : `Cherche18RemixMesuresTest#inThreeBeatsABarEightBarsMakeASongOfEightBars` (témoin vert : `#control_eightBarsAt120MakeASongOfEightBars`)
+
+### C18-remix-188 (détail) : la tonalité prise à la chanson laisse la 303 vide sur Do
+- Écran : Remix, puis Acid 303. Gestes : projet vide, « Mettre dans mon projet » avec « Mes synthés et basses jouent en Fa mineur » coché (ou, de l'accueil, un nouveau morceau avec cette chanson) ; ouvrir la 303.
+- On voit : « Note de base » Do, alors que le projet est en Fa mineur ; la même tonalité choisie à la main met la base sur Fa. Contournement : choisir la note de base, ou « Générer », qui se recale.
+- Cause : `rhythm/RhythmViewModel.kt:6849` et `remix/RemixFromHome.kt:84` écrivent l'harmonie sans le recalage de `setHarmony` (`:8069-8083`, règle SONS-21).
+- Acceptation : « Quand mon projet prend la tonalité de la chanson, une 303 encore vide part de cette note, comme quand je choisis la tonalité moi-même. »
+- Test : `Cherche18RemixMesuresTest#theEmpty303StartsFromTheSongsKey`, `#theEmpty303StartsFromTheSongsKeyFromHome` (témoin vert : `#control_theEmpty303StartsFromTheKeyChosenByHand`)
+
+### C18-remix-189 (détail) : « Morceau calé » annonce une tonalité que le projet n'a pas prise
+- Écran : Remix, le message après « Mettre dans mon projet ». Gestes : le projet prend le tempo de la chanson, la case « Mes synthés et basses jouent en La mineur » n'est pas cochée.
+- On voit : « Morceau calé : 113 BPM, La mineur », alors que la tonalité du projet n'a pas bougé. Contournement : regarder le panneau Harmonie.
+- Cause : `ui/AppRoot.kt:1630-1633` ajoute toujours la tonalité de la chanson, sans regarder `choice.setKey`.
+- Acceptation : « Le message ne cite que ce que mon projet a vraiment pris : la tonalité seulement si je l'ai laissée cochée. »
+- Test : `Cherche18RemixTonaliteDiteTest#aKeyLeftOutIsNotNamed` (témoin vert : `#control_aKeyTakenIsNamed`)
+
+### C18-remix-190 (gêne) : changer de partie pendant que je chante : la musique part ailleurs, ma voix reste sur l'ancienne partie
+- Écran : Pistes audio, prise au micro en cours. Gestes : a) sans morceau, enregistrer sur la partie A, toucher B dans la puce du haut (Mode simple : « Partie : A »), arrêter ; b) prise sur tout le morceau : « Jouer depuis » une autre partie, la puce du haut, ou « ⟳ Partie » (celle-ci seulement si la partie ne se répète pas).
+- On voit : la musique passe à l'autre partie (à la mesure suivante, ou à la fin de la partie en cours pour « Jouer depuis »), l'appli laisse faire sans un mot ; à l'arrêt, la voix est posée d'un bloc sur A, ou d'un trait dans le morceau : ce qui a été chanté sur B sonne sur autre chose. Contournement : arrêter, et refaire la prise sans toucher aux parties.
+- Cause : la place de la prise est figée au départ (`rhythm/RhythmViewModel.kt:2566`, rendue telle quelle `:2661-2687`) ; `selectScene` (`:3691`), `playSongPart` (`:4262`) et `setLoopPart` (`:3454`) ne regardent pas la prise, alors que `moveScene` (`:3764`) et `partIntent` (`:3984`) refusent ; la prise du morceau n'écarte que les boucles (`:4452`), pas la partie demandée. Boutons : `ui/AppRoot.kt:2839`, `:2877`, `:2900`, `:5189-5191`, `:5243`, `ui/TopBar.kt:731`, `ui/UnderTopBar.kt:70-75`. Même famille que le 185 (là, le morceau est modifié ; ici, la lecture est déplacée).
+- Acceptation : « Pendant que je chante, la musique reste sur la partie (ou le morceau) où ma voix sera posée ; si je touche une autre partie, l'appli me dit d'arrêter d'abord. »
+- Test : `Cherche18RemixPartieToucheeTest#anotherPartTouchedWhileSingingTheVoiceIsWhereTheMusicWas`, `#playFromAnotherPartWhileSingingTheSongKeepsTheSongInOrder`, `#anotherPartTouchedWhileSingingTheSongKeepsTheSongInOrder`, `#loopThePartWhileSingingTheSongKeepsTheSongInOrder` (témoins verts : `#control_nothingTouchedTheVoiceIsOnItsPart`, `#control_nothingTouchedTheSongGoesOnInOrder`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1390,6 +1425,16 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 58. Fin d'un morceau chanté : la dernière syllabe perdrait la durée de la latence du micro.
 59. Un son généré juste avant que le projet change : il irait dans l'autre projet, comme au 181 (`generate/GenerateViewModel.kt:226`).
 60. « Dans un morceau existant » : la chanson est retirée de l'attente avant d'être lue ; illisible ou supprimée entre-temps, le projet s'ouvrirait sans elle et sans un mot (`ui/AppRoot.kt:1646-1649`) ; si le projet choisi ne s'ouvre pas, elle se proposerait à une ouverture suivante (`remix/RemixFromHome.kt:100-108`).
+61. Tonalité cochée dans un projet qui a déjà des notes : seul le panneau d'harmonie change (`rhythm/RhythmViewModel.kt:6849`), malgré « Mes synthés et basses jouent en … » ; peut-être voulu.
+62. Nouvelle partie ou nouvelle place dans le morceau pendant une prise : aucune garde (`rhythm/RhythmViewModel.kt:3810`, `newScene` ; `newSongPart`) ; même famille que les 185 et 190.
+63. ● puis « Au micro » juste après une prise longue : ce chemin n'attend pas l'écriture de la prise d'avant, le bouton direct si (`ui/AppRoot.kt:2893` contre `:2874`) ; fenêtre courte.
+64. Morceau, ↶ pendant « Écriture de la prise… » : il resterait coloré et ne ferait rien, sans un mot (`ui/AppRoot.kt`, vers 5173 ; `rhythm/RhythmViewModel.kt:11226`).
+65. Le ↶ du 7 pourrait aussi effacer les premières coupes automatiques de la piste montrée (`remix/CutScreen.kt`, `LaunchedEffect(model.stem)` ; `remix/CutModel.kt:257-264`).
+66. Casque touché sur une piste coupée : elle se réentend sans l'avis « La chanson dépasse la fin… », que le haut-parleur donne (`rhythm/RhythmViewModel.kt:6925` contre `:6894-6900`).
+67. Boucle sans morceau et chanson de plus de 256 mesures : « Allonger le morceau » s'arrêterait à une partie de 256 mesures (`rhythm/RhythmViewModel.kt:6977-6979`).
+68. Générer, « Sur le Live » : son posé sans tempo, il ne suivrait pas un tempo changé après (`rhythm/RhythmViewModel.kt:2350`, `:8765`) ; même famille que le 94.
+69. Générer : « Une séparation ou un téléchargement est en cours » resterait affiché après la fin de ce travail, jusqu'à un nouveau texte.
+70. Générer, « Annuler » : rien ne changerait à l'écran tant que le calcul n'a pas rendu la main ; durée à mesurer sur un téléphone.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

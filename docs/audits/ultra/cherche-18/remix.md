@@ -417,14 +417,14 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-60 (gêne) : après le ↶ de la barre du bas, « Retour » rouvre la découpe
 - Écran : découpe de la chanson du morceau. Gestes : « Couper ici » (ou bouger « Fin »), ↶ de la barre du bas de l'appli (pas celui de la découpe), « Retour ».
 - On voit : la découpe se rouvre aussitôt ; il faut un second « Retour ».
-- Cause : `ui/AppRoot.kt:4312` redemande la découpe après ce ↶ ; `remix/RemixScreen.kt:411-415` ne lit la demande qu'une fois la découpe fermée, et la rouvre.
+- Cause : `ui/AppRoot.kt:4312` redemande la découpe après ce ↶ ; `remix/RemixScreen.kt:411-415` ne lit la demande qu'une fois la découpe fermée, et la rouvre. Lu : ↷ passe par le même chemin.
 - Acceptation : « « Retour » quitte la découpe du premier coup, même après ↶. »
 - Test : `Cherche18RemixOuvertureTest#backLeavesTheCutAfterTheBarsUndo`
 
 ### C18-remix-61 (gêne) : « Mettre à jour aussi » efface les réglages du pad du Live
 - Écran : Live, puis atelier et découpe. Gestes : mettre un bout sur le pad 5 du Live, baisser son volume et choisir « une fois », atelier, « Retoucher dans la chanson », bouger « Fin », « Mettre à jour aussi ».
 - On voit : « Mis à jour : pad live 5. », mais le pad rejoue à plein volume et en boucle (↶ rend tout).
-- Cause : `remix/StemBoardRouter.kt:345-354` passe par `putOnLivePad`, qui fabrique un pad neuf (`rhythm/RhythmViewModel.kt:7494-7496`) : volume, une fois, tenir, groupe, hauteur, à l'envers, fondus et temps reviennent au départ.
+- Cause : `remix/StemBoardRouter.kt:345-354` passe par `putOnLivePad`, qui fabrique un pad neuf (`rhythm/RhythmViewModel.kt:7494-7496`) : volume, une fois, tenir, groupe, hauteur, à l'envers et fondus reviennent au départ.
 - Acceptation : « Quand je mets un pad à jour, seul son son change : il garde mes réglages. »
 - Test : `Cherche18RemixMiseAJourTest#updatingALivePadKeepsWhatWasSetOnIt`
 
@@ -436,15 +436,15 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixMiseAJourTest#theUpdateIsStillOfferedAfterLeavingTheCut`
 
 ### C18-remix-63 (détail) : « Déjà sur un pad » pour un envoi annulé
-- Écran : découpe. Gestes : cocher un bout, « Sur un pad », ↶, puis « Sur un pad » encore.
+- Écran : découpe. Gestes : cocher un bout, « Sur un pad », ↶ de la barre de l'appli (pas celui de la découpe), puis « Sur un pad » encore.
 - On voit : la question « Déjà sur un pad », alors que le bout n'est plus sur aucun pad.
 - Cause : `remix/PadPick.kt:145-155` (la note de l'envoi n'est effacée que par un choix de pad fermé), lue par `remix/CutScreen.kt:1053-1054`.
 - Acceptation : « L'appli ne dit « Déjà sur un pad » que si le bout y est vraiment. »
 - Test : `Cherche18RemixMiseAJourTest#aSendTakenBackIsNoLongerSaidToBeOnAPad`
 
 ### C18-remix-64 (détail) : après ↶, « Enlever » retire un autre bout que celui qui est coché
-- Écran : découpe, « Phrases » ou « Mesures ». Gestes : cocher le bout 1, « Couper ici » plus loin, décocher le bout 1, ↶ de la découpe (le bout 1 est de nouveau coché), poser la tête sur le bout 2, « Enlever ».
-- On voit : le bout 2 part, le bout 1 coché reste (↶ le rend).
+- Écran : découpe, « Phrases » ou « Mesures ». Gestes : cocher le bout 1 (sa case), écouter le bout 2, « Couper ici » pendant qu'il joue, décocher le bout 1, ↶ de la découpe (le bout 1 est de nouveau coché, seul), « Enlever ».
+- On voit : le bout 2 part, le bout 1, seul coché, reste (↶ le rend).
 - Cause : `remix/CutModel.kt:471-476` (`undo` rend les coches montrées, pas la liste `ticked` de la ligne 124, seule lue par `remove` 240).
 - Acceptation : « « Enlever » retire les bouts que je vois cochés. »
 - Test : `Cherche18RemixCocheTest#removeTakesThePieceTheUndoTickedAgain`

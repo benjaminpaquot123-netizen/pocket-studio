@@ -2170,3 +2170,4 @@
 - 2026-12-22 · lot « t17-live » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-live.md`
 - 2026-12-22 · lot « tuto-2 » (rep) : 8 décision(s) dans `docs/decisions/rep-tuto-2.md`
 - 2026-12-22 · lot « restes-a » (rep) : 6 décision(s) dans `docs/decisions/rep-restes-a.md`
+- 2026-12-22 · lot « restes-c » (rep) : 8 décision(s) dans `docs/decisions/rep-restes-c.md`

@@ -2,8 +2,8 @@
 
 Code cherché : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Branche `eq/cherche-live`. Rien n'est réparé : chaque défaut a son test rouge joué, relu par un relecteur neuf qui a cherché à le réfuter.
 Chemins : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`.
-Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; cinquante-deux tests témoins de ces classes sont verts.
-Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
+Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; soixante et un tests témoins de ces classes sont verts.
+Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-9.md`.
 
 ## Défauts prouvés
 
@@ -879,9 +879,112 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Acceptation : Je lis nettement le numéro de chaque touche.
 - Test rouge : `Cherche18LiveMotsTest#theKeysNumbersAreReadable`
 
+### C18-live-110 (grave) Changer la mesure du morceau change la vitesse et la hauteur des passages de Remix
+- Écran : Live, une case de Remix, puis la mesure du morceau. Lot : C18-LIVE-7.
+- Gestes : Mettre un passage de chanson de 2 mesures dans une case de Remix, passer le morceau de 4 à 3 temps, relancer la brique.
+- On voit : Le passage joue 1,33 fois trop vite, donc plus aigu : une voix devient une voix de dessin animé. De 3 à 4 temps, c’est l’inverse, trop lent et trop grave.
+- Cause : A/live/LiveRemixCells.kt:64 (`loopSteps(p.stepsPerBar)` suit la nouvelle mesure alors que le son, lui, a été coupé à l’ancienne) ; PM/Remix.kt:252 ; le moteur étire alors le son sur la boucle (engine/src/main/cpp/core/StemPlayer.cpp:665-690)
+- Acceptation : Je change la mesure du morceau : la chanson mise dans une case garde sa vitesse et sa hauteur.
+- Test rouge : `Cherche18LiveRemixTest#aPassageKeepsItsSpeedWhenTheBarChanges`
+
+### C18-live-111 (gêne) « Remettre » ne fait rien sur le pavé « Espace » d’une piste
+- Écran : Live, onglet « Effets », une piste, avec TalkBack. Lot : C18-LIVE-3.
+- Gestes : TalkBack ; Live, « Effets », choisir une piste, monter « Espace », puis l’action « Remettre ».
+- On voit : L’action est annoncée, rien ne change : la réverbe et l’écho restent. Le pavé voisin, lui, se remet bien. « Wobble » a le même code (lu, pas joué).
+- Cause : A/live/LiveFx.kt vers 671 et 689 (`hold = {}` et pas de `doubleTap`) ; A/live/LiveXy.kt:377-381 (sans `onDouble`, « Remettre » appelle seulement `onHold(false)`)
+- Acceptation : « Remettre » remet le pavé que je viens d’entendre nommer, sur tous les pavés.
+- Test rouge : `Cherche18LivePavesTest#putBackWorksOnTheSpacePadOfATrack`
+
+### C18-live-112 (gêne) Changer de piste d’un autre doigt envoie le geste en cours sur l’autre piste
+- Écran : Live, onglet « Effets », pavés d’une piste. Lot : C18-LIVE-3.
+- Gestes : Garder un doigt sur un pavé de la première piste, toucher de l’autre main la deuxième piste, continuer à glisser.
+- On voit : C’est la deuxième piste qui change, à la place où se trouve le doigt ; la première reste où elle était.
+- Cause : A/live/LiveXy.kt:359 (`pointerInput(Unit)` et `rememberUpdatedState`) ; A/live/LiveFx.kt:115 (`TrackFx` appelé sans `key`)
+- Acceptation : Un geste commencé sur une piste ne touche que cette piste, jusqu’à ce que je lève le doigt.
+- Test rouge : `Cherche18LivePavesTest#theDragStaysOnItsTrack`
+
+### C18-live-113 (détail) Le texte envoie vers une colonne « Acide » qui n’existe pas
+- Écran : Live, onglet « Acide », 303 arrêtée. Lot : C18-LIVE-3.
+- Gestes : Arrêter la 303, ouvrir l’onglet « Acide ».
+- On voit : On lit « Basse arrêtée : relance-la depuis la colonne Acide. » ; la colonne s’appelle « Acid 303 ».
+- Cause : A/live/LiveAcid.kt:88-94 ; le nom de la colonne : A/live/LiveScreen.kt:166
+- Acceptation : Le texte nomme la colonne comme elle est écrite sur la grille.
+- Test rouge : `Cherche18LivePavesTest#theStoppedBassNamesItsColumn`
+
+### C18-live-114 (détail) ▶ d’une rangée encore vide a l’air d’un vrai bouton et ne fait rien
+- Écran : Live, la grille, une rangée sans brique. Lot : C18-LIVE-9.
+- Gestes : Morceau d’une ou deux briques, en lecture : toucher ▶ sur une rangée du bas, encore vide.
+- On voit : Rien ne se lance, rien n’est dit ; le ▶ n’est pas grisé.
+- Cause : A/rhythm/RhythmViewModel.kt:4675 (`launchRow` sort sans un mot si la brique n’existe pas) ; A/live/LiveScreen.kt:1123 et 1217 (`liveRowsShown` montre ces rangées avec le même bouton)
+- Acceptation : Je touche ▶ sur une rangée sans brique : on me dit qu’elle est vide.
+- Test rouge : `Cherche18LivePavesTest#anEmptyRowTouchedIsSaid`
+
+### C18-live-115 (détail) Le fond qui ferme le menu d’une case pleine ne le dit pas
+- Écran : Live, menu d’une case pleine, avec TalkBack. Lot : C18-LIVE-7.
+- Gestes : TalkBack ; appui long sur une case pleine, aller sur le fond du menu.
+- On voit : Le menu d’une case vide annonce « Fermer » ; celui d’une case pleine n’annonce rien.
+- Cause : A/live/LiveCellMenu.kt:116-119 (`live_full_cell_scrim` sans libellé, au contraire de `EmptyCellMenu`)
+- Acceptation : Avec TalkBack, le fond du menu dit « Fermer », case vide ou pleine.
+- Test rouge : `Cherche18LivePavesTest#theFullCellMenusScrimIsSaid`
+
+### C18-live-116 (détail) « Toute la chanson ici » touché pendant une coupe est défait tout seul
+- Écran : Live, menu d’une case de Remix. Lot : C18-LIVE-7.
+- Gestes : Case de Remix déjà remplie : choisir un autre passage, « Mettre dans la case », puis aussitôt « Toute la chanson ici ».
+- On voit : La case se vide, puis le passage qu’on vient d’abandonner s’y pose quand même.
+- Cause : A/live/LiveRemixCells.kt:182-187 (`clear` n’arrête pas la coupe en cours) ; A/live/LiveRemixCellMenu.kt:147 (le bouton reste actif, au contraire de « Mettre dans la case »)
+- Acceptation : Ce que je choisis en dernier reste : la case joue toute la chanson.
+- Test rouge : `Cherche18LiveRemixTest#theWholeSongAskedDuringACutStays`
+
+### C18-live-117 (grave) Dans un morceau en 3 temps, les boucles des packs sont faites en 4 temps
+- Écran : Pad Live, packs de pads, morceau en 3 temps. Lot : C18-LIVE-9.
+- Gestes : Morceau en 3 temps, Pad Live, « Changer », choisir un pack de style, lancer des boucles avec le morceau.
+- On voit : Toutes les boucles du pack durent 16 temps, soit 5 mesures et un tiers : à chaque tour elles repartent un temps plus loin que la mesure du morceau.
+- Cause : A/padlive/PadLiveController.kt:303-335 (`make` reçoit `beatsPerBar` et ne s’en sert pas) ; PM/PadLive.kt:271-276 (`packSong` bâtit toujours un style en 4 temps)
+- Acceptation : Dans un morceau en 3 temps, les boucles d’un pack durent des mesures entières de ce morceau.
+- Test rouge : `Cherche18LivePackTest#aPacksLoopsLastWholeBarsInThreeBeats`
+
+### C18-live-118 (gêne) Pendant qu’un Drop attend, « Bruit qui monte » montre son décompte et ne joue jamais
+- Écran : Live, « Effets » › « Montée ». Lot : C18-LIVE-9.
+- Gestes : Musique en route ; Live, « Effets », « Montée », « Drop », puis « ↗ Bruit qui monte » avant la mesure.
+- On voit : Le bouton se vide comme d’habitude jusqu’à la mesure, puis rien : aucun son, aucun mot. « Bruit qui descend » et les deux « Lancer » passent par le même code (lu).
+- Cause : A/rhythm/RhythmViewModel.kt:4935 et 5107 (`cutByDrop` : le bruit part sur la mesure suivante, celle du Drop, donc toujours refusé ; refus voulu, mais muet) ; A/live/LiveFx.kt:469-486 (`TapButton` arme son décompte sans savoir si le geste est pris)
+- Acceptation : Si le bruit ne peut pas partir à cause du Drop, le bouton ne fait pas semblant : pas de décompte, et on me le dit.
+- Test rouge : `Cherche18LiveBruitTest#theNoiseTouchedWhileADropWaitsIsPlayedOrSaid`
+
+### C18-live-119 (gêne) Quitter Pad Live laisse « Enregistrer ce que je joue » tourner sans rien à l’écran
+- Écran : Pad Live, « Enregistrer ce que je joue », ←. Lot : C18-LIVE-9.
+- Gestes : « Enregistrer ce que je joue », jouer, puis ← sans toucher « Fin ».
+- On voit : On arrive à l’accueil, la prise continue d’enregistrer jusqu’à sa limite et rien ne le montre ; au retour dans Pad Live, elle contient ce qui a sonné entre-temps.
+- Cause : A/ui/AppRoot.kt:4590-4596 (`close`) ; A/rhythm/RhythmViewModel.kt:6271 (`leaveLiveEndingTake` ne connaît que la prise ●, alors que sa propre note dit qu’une prise ne continue jamais « unseen behind another page »)
+- Acceptation : Quand je quitte Pad Live, la prise s’arrête et je la retrouve, comme avec ●.
+- Test rouge : `Cherche18LiveQuitterTest#leavingPadLiveEndsTheTakeOfWhatIsPlayed`
+
+### C18-live-120 (détail) À la deuxième perf, le mot de l’annulation donne la durée du morceau entier
+- Écran : Pad Live, après ● REC. Lot : C18-LIVE-9.
+- Gestes : Pad Live : une perf de 6 secondes, puis une autre de 2 secondes, ↶.
+- On voit : On lit « Annuler efface ta perf (0:08) du morceau. » alors que ↶ ne retire que les 2 dernières secondes : on croit perdre tout.
+- Cause : A/padlive/PadLivePages.kt:318, A/padlive/PadLiveRoute.kt:121 et A/padlive/PerfShare.kt:324 (`perfSeconds` : tout le morceau) ; A/padlive/PadLiveController.kt:283-293 (la perf s’ajoute à la suite)
+- Acceptation : La durée annoncée est celle de la perf que « Annuler » va effacer.
+- Test rouge : `Cherche18LiveDureeTest#theSecondPerfIsSaidWithItsOwnLength`
+
+### C18-live-121 (détail) Les pistes séparées oublient la place gauche-droite de « Pads live »
+- Écran : Pad Live, « Partager », « Pistes séparées ». Lot : C18-LIVE-9.
+- Gestes : Mettre la tranche « Pads live » à gauche dans Mix, partager la perf en pistes séparées.
+- On voit : Le volume de la tranche est gardé, sa place non : les fichiers sont au centre.
+- Cause : A/padlive/PerfShare.kt:161-170 (`gain` seulement, jamais `pan`)
+- Acceptation : Mes pistes séparées sont placées à gauche ou à droite comme je les entends.
+- Test rouge : `Cherche18LiveDureeTest#theStemsKeepTheSideOfTheStrip`
+
+### C18-live-122 (détail) Un pack raté propose quand même « Annuler » si on a touché un pad en attendant
+- Écran : Pad Live, « Changer » les pads. Lot : C18-LIVE-9.
+- Gestes : Choisir un pack qui échoue, et changer un pad à la main pendant qu’il se prépare.
+- On voit : Le bandeau parle des pads du pack et propose « Annuler », qui effacerait le pad changé à la main.
+- Cause : A/padlive/PadLivePages.kt:252-268 (`PackUndo.follow` : des pads différents après l’attente suffisent, quel que soit celui qui les a changés)
+- Acceptation : « Annuler » après un pack n’apparaît que si le pack a vraiment posé ses pads.
+- Test rouge : `Cherche18LivePackTest#aFailedPackIsNotOfferedBack`
+
 ## Soupçons (sans preuve jouée, non comptés)
 - Un pad « Coup » passé en « Boucle » pendant qu’il résonne (ou qui reçoit une boucle de la bibliothèque) se mettrait à tourner sans être touché (`setMode`, A/padlive/PadLiveController.kt:205, n’arrête que les pads « Tenir »).
-- « Pistes séparées » garde le volume de la piste « Pads live » mais pas sa place gauche-droite (A/padlive/PerfShare.kt:161-163).
 - La lumière « Fête » ne suit que les pads de la page montrée (A/padlive/PartyMode.kt:156).
 - Une piste qui porte le même nom que la « Montée » serait prise pour un « Coup » dans une prise (`LivePadPlan.isOneShot`).
 - Case de Remix posée près de la fin de la chanson : la longueur du passage n’est pas bornée (`choose`, `place`, A/live/LiveRemixCells.kt).
@@ -889,25 +992,21 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Brique déplacée, ou ↶, pendant « Copier une autre case » : la case visée est retenue par son numéro, la copie peut tomber dans la brique voisine (A/live/LiveScreen.kt:408).
 - Toucher une case vide pendant « Copier une autre case » ferme la copie sans un mot (A/live/LiveScreen.kt:427-430).
 - « Basse arrêtée : relance-la… » s’afficherait aussi quand la brique n’a pas de 303 (A/live/LiveAcid.kt:70, 88-94).
-- ▶ d’une brique neuve et vide ne fait rien et ne dit rien (`launchRow`, A/rhythm/RhythmViewModel.kt:4676).
 - Le menu des packs ne montre ni ne dit lequel est chargé (`PackPicker`, A/padlive/PadLivePages.kt).
 - L’offre « Pads du pack … · Annuler » se perdrait si l’écran est refait (taille des caractères, thème sombre ou langue changés ; tourner le téléphone ne refait pas l’écran).
 - « Sur un pad » (prise jouée) ne revérifie pas que le pad est resté vide après l’écriture du fichier : un son posé pendant ce court moment serait écrasé (A/padlive/PlayedTake.kt:210-236 ; ↶ le rend).
 - « Ramener » une version d’avant une prise laisse la piste « Pads live » de cette prise jouer par-dessus. Joué rouge (`Cherche18LiveCoupeeTest#theVersionBeforeATakeComesBackWithoutItsPads`), mais non compté : PM/SongVersions.kt:5-11 dit que les pistes restent celles du projet. À trancher avec C18-live-09 ; ne pas supprimer la piste, elle doit voyager avec sa version.
 - « Ramener » une version pendant qu’une case du Live enregistre : la garde (A/rhythm/RhythmViewModel.kt:6292) ne regarde pas cet enregistrement.
 - L’appli fermée pendant l’enregistrement d’une case : rien n’en est gardé (`onCleared`, A/rhythm/RhythmViewModel.kt:12852-12904).
-- « Enregistrer ce que je joue » continue, sans rien à l’écran, quand on quitte Pad Live par ← (`leaveLiveEndingTake`, A/rhythm/RhythmViewModel.kt:6271, ne connaît que la prise du Live).
 - Le ▶ d’une rangée lance aussi un pad « Tenir », sans doigt dessus : il boucle jusqu’à ce qu’on le touche et le lâche. À trancher : l’aide dit « tant que ton doigt reste » (« Sirène » des packs Techno, Trap, Drum & bass est en « Tenir »), mais `PadLiveMidiTest#aRowGoesToTheEngineAsOneCommandOnTheBar` attend l’inverse (PM/PadLive.kt:132-137).
 - Changer le tempo pendant qu’une case audio s’enregistre au micro pourrait fausser sa longueur (`placeMicTake`, A/rhythm/RhythmViewModel.kt:5791-5811), comme pour les prises de « Rejouer sur un pad ».
 - Drop laisse « Hachoir de voie » allumé (peut-être voulu, DECISIONS:288 ; contre : A/live/LiveFx.kt:743-746 et DECISIONS:276).
-- « Annuler efface ta perf (m:ss) » (A/padlive/PadLivePages.kt:318) annonce la longueur du morceau entier alors que seule la dernière prise s’en va.
 - Montée ou Souffle touchés pendant qu’un Drop attend : un compte à rebours, puis rien (A/live/LiveFx.kt vers 469 ; A/rhythm/RhythmViewModel.kt:4935 `cutByDrop`).
 - Un effet tenu dont le bouton disparaît sous le doigt pourrait rester ouvert (HeldFx.kt:77-83).
 - Une demande d’arrêt de la notification envoyée quand personne n’écoute est perdue (`PlaybackService.stops`, SharedFlow sans rejeu).
 - `EnginePackMaker` ramène en silence les temps demandés dans ses limites.
 - La question « Annuler la prise ? » de la bannière de prise ne survivrait pas à un changement de taille des caractères, de thème ou de langue (`confirmUndo`, A/live/LiveScreen.kt:811).
 - Page « Fond » : « Autoriser » peut ne rien faire la première fois si les notifications ont déjà été refusées.
-- Pavé XY tenu pendant qu’un second doigt change de piste : l’autre piste est modifiée (A/live/LiveXy.kt:359).
 - La note de ▶ du Pad Live ne dit pas tout ce que lance la ligne (A/padlive/PadLiveScreen.kt:242-247).
 - `placeInBrick` rend faux sans message quand un échantillon est en cours (A/rhythm/RhythmViewModel.kt:5913).
 - « Pistes séparées » échouées ou annulées : les copies déjà rangées dans Musique y restent.
@@ -920,8 +1019,6 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Tablette : l’aide dit « Effets » alors que la 303 est affichée (`onTab`).
 - Défi prêt, puis page changée ou pack chargé : le défi garde ses anciens pads (`refresh`, A/padlive/Challenge.kt:185-187) ; près de C18-live-52.
 - Ouvrir un autre projet pendant la coupe d’un passage de chanson : le passage pourrait tomber dans le nouveau (`place`, A/live/LiveRemixCells.kt:161-174, ne revérifie pas la chanson).
-- Le texte de la 303 dit « la colonne Acide » alors que la colonne s’appelle « Acid 303 » (A/live/LiveAcid.kt:90).
-- Menu d’une case pleine : le fond qui le ferme ne le dit pas à TalkBack, celui de la case vide si (A/live/LiveCellMenu.kt, `FullCellMenu`).
 - ↶ après avoir enlevé une brique vide pendant qu’une autre attend son tour : le numéro de celle qui attend n’est pas décalé (même cause que C18-live-22).
 - Défi : le temps zéro est le premier toucher ; premier coup oublié ou toucher de trop avant, et tout le reste est compté faux (PM/PadChallenge.kt:84 ; peut-être voulu).
 - Un pack qui échoue pendant qu’on règle un pad : « Pads du pack X · Annuler » pourrait s’afficher à tort (`PackUndo.follow`, A/padlive/PadLivePages.kt:249-262).
@@ -965,4 +1062,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Très gros projets et parties très longues ou d’un seul pas.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 11 graves, 66 gênes, 32 détails, 54 soupçons
+Total : 13 graves, 70 gênes, 39 détails, 47 soupçons

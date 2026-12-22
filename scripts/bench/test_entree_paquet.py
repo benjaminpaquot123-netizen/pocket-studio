@@ -391,5 +391,21 @@ class WaitWithALightRun(Toy):
         self.assertIn("CI 450 verte", out)
 
 
+class TheWideGate(unittest.TestCase):
+    """test_porte_large.py, one process per class: the quick checks play this file, so they play that one too."""
+
+    def test_every_class_of_test_porte_large_is_green(self):
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_porte_large.py")
+        with open(path, encoding="utf-8") as f:
+            names = re.findall(r"^class (\w+)\(Wide\):", f.read(), re.M)
+        self.assertGreaterEqual(len(names), 7)
+        runs = [(n, subprocess.Popen([sys.executable, "-I", path, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+                for n in names]
+        said = [(n, r.communicate()[0], r.returncode) for n, r in runs]
+        for name, out, code in said:
+            self.assertEqual(code, 0, name + "\n" + out)
+            self.assertRegex(out, r"Ran [1-9]\d* tests? in", name)
+
+
 if __name__ == "__main__":
     unittest.main()

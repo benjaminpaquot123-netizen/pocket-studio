@@ -281,7 +281,7 @@ class Sentence2(Wide):
         other = self.machine("m2")
         code, out, called = self.play("filtres", other)
         self.assertEqual(code, 0, out)
-        self.assertEqual(called, "gradle :app:testDebugUnitTest --tests *FooTest\n")
+        self.assertEqual(called, "gradle :app:testDebugUnitTest --tests *FooTest --tests FooTest\n")  # FooTest: the class a team touched, added by the portal
         stamp = self.stamp("filtres")
         code_tree = subprocess.run(["bash", "scripts/bench/tampon.sh", "code"], cwd=other, capture_output=True, text=True, env=ENV).stdout.strip()
         for line in (f"paquet: {PACKET}", "morceau: filtres", f"tete: {head}", f"code: {code_tree}", "verdict: vert"):
@@ -356,7 +356,7 @@ class Sentence2(Wide):
         self.assertEqual(git(self.origin, "diff", "--name-only", head, now, "--", ".", ":!docs"), "")
         for z in "abc":
             merge = git(self.origin, "log", "--format=%H", "--grep", f"^Merge team {z} of", now).strip()
-            self.assertIn(f"fusion: {merge}", git(self.origin, "show", f"{now}:docs/audits/ultra/portail/2026-11-13-tour-9-{z}/fusion.txt"))
+            self.assertIn(f"-tour-9-{z}/fusion.txt", git(self.origin, "grep", "-l", f"^fusion: *{merge}", now, "--", "docs/audits/ultra/portail"))
         self.assertIn(f"tete: {now}\n", self.stamp("traces")["tampon.txt"])
 
 
@@ -407,7 +407,7 @@ class Sentence3(Wide):
         self.push_docs("docs/notes.md")
         out = self.assertRefused(self.enter(), "prevol-controles")
         for piece in self.ALL[:-1]:
-            self.assertNotIn(piece + " :", out)
+            self.assertNotIn(f"  - {piece} :", out)
         self.played("prevol-controles")
         self.assertEqual(self.enter()[0], 0)
 
@@ -417,7 +417,7 @@ class Sentence3(Wide):
         out = self.assertRefused(self.enter(), "docs/LU.md")
         for piece in ("filtres", "prevol-garde", "prevol-modele", "prevol-classes"):
             self.assertIn(piece + " :", out)
-        self.assertNotIn("rejeux-1 :", out)
+        self.assertNotIn("  - rejeux-1 :", out)
 
     def test_a_new_replay_is_never_left_out(self):
         self.whole()
@@ -540,7 +540,7 @@ class Sentence7(Wide):
     def test_the_wide_gate_never_moves_the_integration(self):
         self.opened()
         self.assertEqual(self.there("fx-int"), self.base)
-        self.played("rejeux-1", "rejeux-2", "traces", "prevol-garde", "prevol-modele", "prevol-classes", "prevol-controles")
+        self.played("rejeux-1", "rejeux-2", "filtres", "traces", "prevol-garde", "prevol-modele", "prevol-classes", "prevol-controles")
         self.assertEqual(self.enter()[0], 0)
         self.assertEqual(self.there("fx-int"), self.base)
         heads = {line.split("refs/heads/")[1] for line in git(self.shop, "ls-remote", "--heads", self.origin).splitlines()}

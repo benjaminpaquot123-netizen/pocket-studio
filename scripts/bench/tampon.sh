@@ -18,6 +18,12 @@
 #   scripts/bench/tampon.sh code [<root>]        -> the code's tree id (1 line)
 #   scripts/bench/tampon.sh resultats <lot> [<root> [<summary>]] -> exit 0 when the stamp seals the lot's JUnit results, and they
 #                                                   give its green summary (classes expected: those of root's sources)
+# Lot REP-BANC-PORTE-LARGE: the stamp of one piece of a packet's gate, played on any machine (entree-paquet.sh --morceau).
+#   scripts/bench/tampon.sh morceau-ecris <folder> <fingerprint file> <packet> <piece> <vert|rouge>  -> <folder>/tampon.txt
+#   scripts/bench/tampon.sh morceau-verifie <folder> <packet> <piece> <code>  -> 0 green; 3 red; 1 refused (the reason, said)
+# It names the packet, the piece, the commit (« tete: ») and the code played, the verdict, and the sha256 of every other
+# file of the folder (the piece's proofs); « sceau: » seals the lines above it. No stamp when the code moved since the
+# fingerprint was taken, before the piece.
 set -euo pipefail
 [ -n "${2:-}" ] && lot_abs="$(cd "$2" && pwd)"
 cd "$(dirname "$0")/../.."
@@ -58,7 +64,8 @@ green_summary() {
   [ "$rc" -eq 0 ] || echo "tampon : le résumé de $lot n'est pas le verdict vert de ses résultats JUnit" >&2
   return "$rc"
 }
-case "${1:?empreinte|code|ecris|verifie|resultats}" in
+piece_files() { (cd "$1" && for f in *; do [ -f "$f" ] && [ "$f" != tampon.txt ] || continue; echo "fichier: $f $(sum "$f")"; done); }
+case "${1:?empreinte|code|ecris|verifie|resultats|morceau-ecris|morceau-verifie}" in
   empreinte) here ;;
   code) cd "${lot_abs:-.}" && code_of ;;
   ecris) lot="$lot_abs"; fp="${3:?fingerprint file}"; shift 3
@@ -82,5 +89,23 @@ case "${1:?empreinte|code|ecris|verifie|resultats}" in
       || no "le résumé du selftest de $lot_abs a changé ou manque : relance scripts/bench/selftest.sh $lot_abs"
     grep -qxF "junit: $(junit_sum "$lot_abs")" "$stamp" || no "les résultats JUnit de $lot_abs ne sont plus ceux du tampon : relance scripts/bench/selftest.sh $lot_abs"
     green_summary "$lot_abs" ;;
-  *) echo "empreinte|code|ecris|verifie|resultats" >&2; exit 2 ;;
+  morceau-ecris) fp="${3:?fingerprint file}"; verdict="${6:?vert|rouge}"
+    case "$verdict" in vert|rouge) ;; *) echo "vert|rouge" >&2; exit 2 ;; esac
+    [ "$(cat "$fp")" = "$(here)" ] || { echo "tampon : le code a changé pendant le morceau $5 : pas de tampon" >&2; exit 1; }
+    code="$(code_of)"
+    { echo "paquet: $4"; echo "morceau: $5"; echo "tete: $(head -1 "$fp")"; echo "code: $code"; echo "verdict: $verdict"
+      piece_files "$lot_abs"; echo "date: $(date -u +%FT%TZ)"; } > "$lot_abs/tampon.txt"
+    echo "sceau: $(sum "$lot_abs/tampon.txt")" >> "$lot_abs/tampon.txt" ;;
+  morceau-verifie) stamp="$lot_abs/tampon.txt"; packet="${3:?packet}"; piece="${4:?piece}"; code="${5:?code}"
+    no() { echo "$*"; exit 1; }
+    field() { sed -n "s/^$1: //p" "$stamp" | head -1; }
+    [ -f "$stamp" ] || no "tampon absent"
+    [ "$(tail -1 "$stamp")" = "sceau: $(head -n -1 "$stamp" | sha256sum | cut -d' ' -f1)" ] || no "tampon modifié (son sceau ne tient pas)"
+    [ "$(field paquet)" = "$packet" ] || no "tampon d'un autre paquet ($(field paquet))"
+    [ "$(field morceau)" = "$piece" ] || no "tampon d'un autre morceau ($(field morceau))"
+    odd="$(diff <(grep '^fichier: ' "$stamp") <(piece_files "$lot_abs") | sed -n 's/^[<>] fichier: \([^ ]*\) .*/\1/p' | sort -u | tr '\n' ' ' || true)"
+    [ -z "$odd" ] || no "preuve changée ou absente depuis le tampon : ${odd% }"
+    [ "$(field code)" = "$code" ] || no "joué sur un autre code ($(field tete | cut -c1-9)) : à rejouer sur la tête du paquet"
+    [ "$(field verdict)" = vert ] || { echo "rouge (joué sur $(field tete | cut -c1-9))"; exit 3; } ;;
+  *) echo "empreinte|code|ecris|verifie|resultats|morceau-ecris|morceau-verifie" >&2; exit 2 ;;
 esac

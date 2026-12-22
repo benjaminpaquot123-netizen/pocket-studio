@@ -49,11 +49,11 @@ val GUIDE_PAGES: List<GuidePage> get() = listOf(
     GuidePage(
         tr("La barre du haut"),
         listOf(
-            tr("📁 Le nom du projet : touche-le pour ouvrir, créer ou partager tes projets."),
+            tr("📁 Le nom du morceau : touche-le pour ouvrir, créer ou partager tes morceaux."),
             tr("↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière."),
             tr("● Enregistrer : ce que tu joues (clavier, pads, clavier MIDI) s'écrit en rythme."),
             tr("▶ Jouer et arrêter, sur tous les écrans."),
-            tr("▶ joue tout le morceau ; « ⟳ Boucler », juste dessous, boucle la partie affichée. Touche le tempo pour le changer, garde le doigt sur le nom pour le renommer."),
+            tr("▶ joue tout le morceau ; « ⟳ Boucler », juste dessous, boucle la partie affichée. Touche le tempo pour le changer, garde le doigt sur le nom du morceau pour le renommer."),
         ),
     ),
     GuidePage(
@@ -64,8 +64,8 @@ val GUIDE_PAGES: List<GuidePage> get() = listOf(
             tr("Sons : la batterie, l'Acid 303, la voix et chaque piste d'instrument, en puces en haut."),
             tr("Mix : les volumes côte à côte, les effets, les courbes et le partage."),
             tr("Live : jouer les parties en direct, avec les pads et les effets."),
-            tr("Plus : tes projets, l'aide, les réglages, le clavier MIDI."),
-            tr("Le Mode simple (Réglages) n'en garde que quatre : Mon morceau, Rythme, Clavier, Partager."),
+            tr("Plus : tes morceaux, l'aide, les réglages, le clavier MIDI."),
+            tr("Le Mode simple (Réglages) n'en garde que cinq : Mon morceau, Rythme, Clavier, Mix, Partager."),
         ),
     ),
     GuidePage(
@@ -80,15 +80,15 @@ val GUIDE_PAGES: List<GuidePage> get() = listOf(
         tr("Et ensuite ?"),
         listOf(
             tr("Pour commencer : touche ▶, puis les pads dans Sons › Batterie."),
-            tr("Pour partager : ⤴ tout en haut à droite, sur chaque écran."),
+            tr("Pour partager : ⤴, juste au-dessus des onglets ; écran couché ou tablette : tout en haut."),
             tr("Cette visite se retrouve dans Plus › Aide."),
         ),
     ),
 )
 
 /**
- * Audit (textes): the first steps of the Mode simple, which has neither Structure, Sons, Mix nor
- * Plus: the same pages with its four tabs and its ⋮ menu.
+ * Audit (textes): the first steps of the Mode simple, which has neither Structure, Sons nor
+ * Plus: the same pages with its five tabs (SimpleTab, Mix included: T17-116) and its ⋮ menu.
  */
 val GUIDE_PAGES_SIMPLE: List<GuidePage> get() = GUIDE_PAGES.let { full ->
     listOf(
@@ -100,8 +100,9 @@ val GUIDE_PAGES_SIMPLE: List<GuidePage> get() = GUIDE_PAGES.let { full ->
                 tr("Mon morceau : les parties du morceau, dans l'ordre ; touche-en une pour l'ouvrir."),
                 tr("Rythme : la batterie, case par case."),
                 tr("Clavier : joue et enregistre ta mélodie, toujours dans la gamme."),
+                tr("Mix, pour régler le volume de chaque piste."),
                 tr("Partager : vérifier le morceau, puis le partager en fichier ou en vidéo."),
-                tr("⋮ en haut : tes projets, le Live, le Remix, les réglages et l'aide."),
+                tr("⋮, juste au-dessus des onglets (tout en haut si l'écran est couché) : tes morceaux, le Live, le Remix, les réglages et l'aide."),
             ),
         ),
         full[3],

@@ -138,6 +138,7 @@ class Cherche18NotesRollTest {
     fun aPinchKeepsTheSelection() {
         val chosen = setOf(Note(0, t, 72), Note(2 * t, t, 72))
         show(chosen.toList(), selection = chosen)
+        assertEquals("witness: two notes chosen before the pinch", 1, said("2 notes"))
         val (a, b) = at(8f, 66) to at(12f, 66)
         compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
             down(0, a); advanceEventTime(30); down(1, b); advanceEventTime(350)
@@ -145,7 +146,7 @@ class Cherche18NotesRollTest {
             up(1); up(0)
         }
         idle()
-        assertEquals(1, said("2 notes"))
+        assertEquals("the pinch emptied the choice", 1, said("2 notes"))
     }
 
     /** The long press menu's « Dupliquer » with no room left says so, as the bar's own « Dupliquer » does. */
@@ -187,5 +188,16 @@ class Cherche18NotesRollTest {
         clip = NoteClip(steps = 16, notes = listOf(n, Note(8 * t, t, 67)))
         idle()
         assertEquals("the other track's note is chosen", 0, compose.onAllNodes(hasTestTag("selection_count") and hasText("1 note"), useUnmergedTree = true).fetchSemanticsNodes().size)
+    }
+
+    /** One note of a chord up a semitone onto its neighbour, then down again: the chord is whole. */
+    @Test
+    fun upThenDownASemitoneKeepsTheChord() {
+        val c = Note(0, t, 72, 0.8f)
+        val cis = Note(0, t, 73, 0.8f)
+        val start = NoteClip(steps = 16, notes = listOf(c, cis))
+        val up = com.pocketstudio.model.NoteEdits.transpose(start, setOf(c), 1)
+        val down = com.pocketstudio.model.NoteEdits.transpose(up.clip, up.selection, -1)
+        assertEquals("a note of the chord is gone", start.notes.size, down.clip.notes.size)
     }
 }

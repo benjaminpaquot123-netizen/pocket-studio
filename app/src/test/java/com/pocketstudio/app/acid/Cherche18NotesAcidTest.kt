@@ -112,4 +112,16 @@ class Cherche18NotesAcidTest {
         val again = screens.open { RhythmViewModel(app) }
         assertEquals("the base note changed by itself on reopening", heard, again.project.value.acid.root)
     }
+
+    /** « Note de base » at its lowest: − does nothing, so it is grey. */
+    @Test
+    fun theBaseNoteIsGreyAtItsLowest() {
+        val vm = open(Project(name = "Acid", acid = AcidPattern(root = 24).withStep(0, AcidStep(note = 0, gate = true))).sanitized())
+        vm.shiftAcidRoot(-1)
+        assertEquals("witness: it goes no lower", 24, vm.project.value.acid.root)
+        show(AcidStep(note = 3, gate = true))
+        acid = vm.project.value.acid
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Base plus grave").performScrollTo().assertIsNotEnabled()
+    }
 }

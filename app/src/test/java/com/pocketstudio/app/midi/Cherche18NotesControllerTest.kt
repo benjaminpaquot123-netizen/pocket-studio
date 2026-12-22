@@ -132,4 +132,18 @@ class Cherche18NotesControllerTest {
         learnTheFader(knobsOn = false)
         assertTrue("the fader moves, the app still waits for it", !shown("controller_learning"))
     }
+
+    /** A fader « MIDI learn » already gave to the 303's cutoff, then taught as « Fader 1 »: the card hears it (or says it is taken). */
+    @Test
+    fun aFaderAlreadyLinkedToASettingIsHeardByTheCard() {
+        midiPage()
+        compose.runOnIdle { h.vm.learn(com.pocketstudio.model.AutoTarget(com.pocketstudio.model.AutoTarget.VOLUME, ch = 0)) }
+        send(0xB0, 82, 64)
+        assertTrue("witness: the fader is linked", h.vm.project.value.midiMap.any { it.controller == 82 })
+        compose.onNodeWithTag("controller_learn_fader_0").performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertTrue("witness: it waits for the fader", shown("controller_learning"))
+        send(0xB0, 82, 70)
+        assertTrue("the fader moves, the app still waits for it", !shown("controller_learning"))
+    }
 }

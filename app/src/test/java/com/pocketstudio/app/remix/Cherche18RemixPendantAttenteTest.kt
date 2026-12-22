@@ -219,6 +219,8 @@ class Cherche18RemixPendantAttenteTest {
     }
 
     @Test fun theTempoChangedDuringATrackByTrackExportLeavesTheSongAsItWas() = trackByTrack(90.0).forEach { assertEquals("the copy at 100 BPM", 8L, it) }
+    /** Back to the song's own tempo: the fitted copy goes at once, no waiting needed. */
+    @Test fun theSongsOwnTempoSetDuringATrackByTrackExportLeavesTheSongAsItWas() = trackByTrack(120.0).forEach { assertEquals("the copy at 100 BPM", 8L, it) }
     @Test fun theSameExportLeftAloneKeepsTheSong() = trackByTrack(null).forEach { assertEquals("the copy at 100 BPM", 8L, it) }
 
     /** « → Pad », its pad chosen, while the song is read or after: whether a sound was made or a word said. */

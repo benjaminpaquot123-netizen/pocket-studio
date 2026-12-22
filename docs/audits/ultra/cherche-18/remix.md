@@ -1030,6 +1030,30 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Un bout envoyé pendant le calage arrive au tempo de mon morceau, ou l'appli me demande d'attendre. »
 - Test : `Cherche18RemixEnvoiCalageTest#aPieceSentToAPadDuringTheFittingIsInTime`, `#aPieceSentToTheKeyboardDuringTheFittingIsInTime`, `#aPieceSentToATrackDuringTheFittingIsInTime` (témoins verts : les trois `…AfterTheFittingIsInTime`)
 
+### C18-remix-145 (grave) : « Partager » pendant que la chanson se lit ou se cale : le fichier sort sans elle, ou à son ancien tempo, et l'appli dit « C'est prêt »
+
+- Écran : fenêtre « Partager », et exporter. Gestes : ouvrir un projet qui contient une chanson et toucher « Partager » aussitôt ; ou changer le tempo (« Caler au tempo » actif), puis partager dans les secondes qui suivent.
+- On voit : « Je prépare ton morceau… », puis « C'est prêt », sans avertissement. Le fichier n'a pas la chanson du tout (elle se lisait encore), ou l'a à son tempo d'origine ou d'avant (elle se calait encore) : elle ne va plus avec le reste. Mesuré sur PC avec le moteur, chanson de 4 min : 15,3 s de lecture à chaque ouverture, puis 17 à 29 s de calage. Non mesuré sur un téléphone. « Chargement des pistes… » et « Calage de la chanson au tempo… » ne se voient que sur la page Remix. Lu, non joué : la vidéo 9:16 passe par la même attente (`rhythm/RhythmViewModel.kt:12385`).
+- Cause : `rhythm/RhythmViewModel.kt:12204-12216` : `awaitSoundsLoaded` attend 15 s en tout, lecture et calage ensemble, puis rend la main comme si tout était prêt ; `startExport` (`:12485`) continue ; `pushRemix` (`:6639`) donne alors au rendu aucune chanson, ou la mauvaise copie (`playRatio`, `:6597`). `docs/DECISIONS.md:515` veut l'inverse : jamais un son remplaçant dans le rendu.
+- Acceptation : « Je partage juste après avoir ouvert mon projet ou changé le tempo : le fichier contient ma chanson, au bon tempo, ou l'appli me dit d'attendre. »
+- Test : `Cherche18RemixPendantAttenteTest#aSongSharedWhileItIsReadIsInTheFile`, `#aSongSharedWhileItIsFittedIsInTime` (témoins verts : `#aSongSharedOnceReadIsInTheFile`, `#aSongSharedOnceFittedIsInTime`)
+
+### C18-remix-146 (gêne) : changer le tempo pendant un export « Piste par piste » : les pistes de la chanson ne vont plus avec les autres
+
+- Écran : page Mix, carte d'export, « Piste par piste ». Gestes : une chanson calée au tempo du projet ; lancer l'export ; pendant qu'il tourne, changer le tempo dans la barre du haut. Ramener le tempo à celui de la chanson suffit, sans aucun délai.
+- On voit : batterie et instruments sortent au tempo du départ, les pistes de la chanson faites ensuite au nouveau tempo. À la fin, la carte dit « Le morceau a changé depuis cet export », mais pas que les pistes ne vont pas ensemble ; elles sont déjà copiées dans Musique.
+- Cause : `rhythm/RhythmViewModel.kt:6639-6650` : le projet est figé au départ, mais `pushRemix(p)` relit à chaque piste la copie calée du direct (`stretched`, `stretchedFor`) ; `setTempo` (`:11106`) ne regarde pas l'export en cours.
+- Acceptation : « Je touche au tempo pendant un export piste par piste : toutes les pistes restent au tempo du départ. »
+- Test : `Cherche18RemixPendantAttenteTest#theTempoChangedDuringATrackByTrackExportLeavesTheSongAsItWas`, `#theSongsOwnTempoSetDuringATrackByTrackExportLeavesTheSongAsItWas` (témoin vert : `#theSameExportLeftAloneKeepsTheSong`)
+
+### C18-remix-147 (gêne) : pendant « Chargement des pistes… », « → Pad » fait choisir un pad, puis rien n'arrive
+
+- Écran : page Remix, carte de la chanson, juste après l'ouverture du projet (15 s pour 4 min, sur PC). Gestes : « → Pad », choisir le pad.
+- On voit : la question se ferme, aucun son sur le pad, aucun message ; il faut tout refaire plus tard. La ligne « Chargement des pistes… » est plus haut sur la carte, sans lien avec le bouton. Lu, non joué : même silence pour « → Live », « Mettre la voix sur les pads », « Faire un kit avec la batterie », « Rejouer la basse en notes », « Rejouer la basse sur l'Acid 303 » et « Rejouer la voix en notes ».
+- Cause : `val source = stems ?: return` sans un mot : `rhythm/RhythmViewModel.kt:7040`, `:7076`, `:7148`, `:7214`, `:7329` ; aucun de ces boutons n'est grisé (`remix/RemixScreen.kt:877-913`).
+- Acceptation : « Je touche "→ Pad" pendant le chargement : le bout arrive quand la chanson est prête, ou l'appli me dit d'attendre. »
+- Test : `Cherche18RemixPendantAttenteTest#aCutAskedWhileTheSongIsReadIsAnswered` (témoin vert : `#aCutAskedOnceTheSongIsReadIsAnswered`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

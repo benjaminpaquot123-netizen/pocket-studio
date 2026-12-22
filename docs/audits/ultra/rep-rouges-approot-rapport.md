@@ -99,6 +99,13 @@ T17-56 : la phrase « Enregistre tes mouvements de bouton pendant la lecture. »
 - T17-124 : « Crash » et « Fill » sont comparés par le code (PartIntents 245, Scenes 229, TutoChecks 2167) : changer l'affichage, pas les constantes. Le test attend « cymbale », et « roulement », « transition » ou « relance ».
 - T17-91 : le test attend une phrase avec « gard… » et le nom de la piste ou « Audio ». T17-118 vaut pour toute première piste renommée.
 
+## Après relecture : à savoir avant de réparer
+
+- T17-59 : le test veut le dernier morceau **ouvert**. Le choix fait pour la voix (AppRoot.kt:1936-1937) prend le premier de la liste, triée par date de modification (ProjectCatalog.kt:42) : le recopier tel quel resterait rouge.
+- T17-38 : la première moitié (« éteinte ») échoue aujourd'hui, la seconde (« rallumée ») ne tourne donc pas encore. Un essai jetable l'a jouée seule : rouge aussi, « touché encore, la piste joue de nouveau : aucune phrase ne le dit ».
+- T17-57 : le message se mesure là où il est écrit ; le passer en message système (Toast) reste rouge.
+- Les messages sont reconnus par des mots : une bonne phrase qui resterait refusée est un mot à ajouter au test, avec une ligne au rapport du lot (listes connues dans la relecture, « Petits restants »).
+
 ## Bilan
 
 52 défauts dans les quatre fiches, 57 tests : 50 rouges, 7 verts. « Déjà fait » : T12-37, REV-L1157, T17-81. Non reproduit : T17-154. Aucun défaut sans test.

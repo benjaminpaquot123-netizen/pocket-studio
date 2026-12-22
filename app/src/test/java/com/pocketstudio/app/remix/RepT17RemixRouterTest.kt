@@ -116,6 +116,6 @@ class RepT17RemixRouterTest {
         val before = (8..9).map { padName(host.project(), it) }
         r.chop("a", VOCALS_STEM, 8)
         assertEquals(listOf(8, 9), host.pads.map { it.lane })
-        assertEquals("2 phrases sur les pads 9 et 10. À la place de : ${before[0]}, ${before[1]}. À jouer dans Sons › Batterie.", r.state.value.message)
+        assertEquals("2 phrases sur les pads 9 à 10. À la place de : ${before[0]}, ${before[1]}. À jouer dans Sons › Batterie.", r.state.value.message)
     }
 }

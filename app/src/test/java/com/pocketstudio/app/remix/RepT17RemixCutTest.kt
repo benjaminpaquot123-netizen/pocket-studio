@@ -4,7 +4,6 @@ import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.SongCuts
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -74,19 +73,47 @@ class RepT17RemixCutTest {
 
     // --- COUPE-DOUBLE: « Quand j'annule un envoi puis que je déplace le morceau, l'atelier n'en garde pas deux » ---
 
+    private val pad = PieceUse(PieceUse.PAD, pad = 3)
+
+    /** The send as the app does it: the router says where it is put, then the screen hears of it. */
+    private fun send(m: CutModel): StemSelection = m.spanSelection()!!.also { sel ->
+        m.sent(listOf(sel))
+        shelf.use("song", sel.stem, sel.startFrame, sel.endFrame, pad)
+        m.arrived(sel)
+    }
+
+    /** « Annuler » on the banner, as the router does it. */
+    private fun undoSend(sel: StemSelection) = shelf.unuse("song", sel.stem, sel.startFrame, sel.endFrame, pad)
+
+    private fun moveEnd(m: CutModel, bars: Int) {
+        m.cursor = bars * bar
+        m.setEnd()
+    }
+
+    private fun bounds(stem: Int) = shelf.pieces("song", stem).map { it.start / bar to it.end / bar }
+
     @Test
     fun aSendUndoneThenMovedLeavesOnePiece() {
         val m = passage()
-        val sel = m.spanSelection()!!
-        m.sent(listOf(sel))
-        m.arrived(sel)
-        assertTrue(shelf.pieces("song", VOCALS_STEM).single().free)
-        m.undo()
-        m.cursor = 9 * bar
-        m.setEnd()
+        val sel = send(m)
+        val sent = shelf.pieces("song", VOCALS_STEM).single()
+        assertTrue(sent.free)
+        undoSend(sel)
+        moveEnd(m, 9)
         val kept = shelf.pieces("song", VOCALS_STEM)
-        assertEquals("one piece in the workshop: ${kept.map { it.start / bar to it.end / bar }}", 1, kept.size)
+        assertEquals("one piece in the workshop: ${bounds(VOCALS_STEM)}", 1, kept.size)
         assertEquals(m.span!!.start to m.span!!.end, kept.single().let { it.start to it.end })
+        assertEquals("the same piece, moved", sent.id to sent.name, kept.single().let { it.id to it.name })
+    }
+
+    /** The same, with the cut screen's ↶ in between. */
+    @Test
+    fun aSendUndoneThenTheCutUndoneThenMovedLeavesOnePiece() {
+        val m = passage()
+        undoSend(send(m))
+        m.undo()
+        moveEnd(m, 9)
+        assertEquals("one piece in the workshop: ${bounds(VOCALS_STEM)}", 1, shelf.pieces("song", VOCALS_STEM).size)
     }
 
     /** The passage put by the send itself (it followed from another track), undone: the same. */
@@ -94,15 +121,44 @@ class RepT17RemixCutTest {
     fun aPassagePlacedByASendUndoneThenMovedLeavesOnePiece() {
         val m = passage()
         m.switchStem(1)
-        m.cursor = 7 * bar
-        m.setEnd()
-        val sel = m.spanSelection()!!
-        m.sent(listOf(sel))
-        m.arrived(sel)
+        undoSend(send(m))
+        moveEnd(m, 9)
+        assertEquals("one piece on the track: ${bounds(1)}", 1, shelf.pieces("song", 1).size)
+        assertEquals("the voice keeps none twice", 1, shelf.pieces("song", VOCALS_STEM).size)
+    }
+
+    /** The track had a piece of its own: moving the passage over it, then ↶, then moving that piece, keeps it once. */
+    @Test
+    fun aPieceSetAsideThenUndoneThenMovedLeavesOnePiece() {
+        val m = passage()
+        m.switchStem(1)
+        moveEnd(m, 7)
+        val own = shelf.pieces("song", 1).single()
+        m.switchStem(VOCALS_STEM)
+        moveEnd(m, 5)
+        m.switchStem(1)
+        moveEnd(m, 8)
+        assertEquals("the piece the track had is set aside", 2, shelf.pieces("song", 1).size)
         m.undo()
-        m.cursor = 9 * bar
-        m.setEnd()
-        assertEquals(1, shelf.pieces("song", 1).size)
-        assertNull("the voice keeps none twice", shelf.pieces("song", VOCALS_STEM).drop(1).firstOrNull())
+        assertEquals("back alone: ${bounds(1)}", listOf(own.id), shelf.pieces("song", 1).map { it.id })
+        m.undo()
+        moveEnd(m, 9)
+        val kept = shelf.pieces("song", 1)
+        assertEquals("one piece on the track: ${bounds(1)}", 1, kept.size)
+        assertEquals(Triple(own.id, own.name, 9 * bar), kept.single().let { Triple(it.id, it.name, it.end) })
+        assertEquals("the voice keeps none twice: ${bounds(VOCALS_STEM)}", 1, shelf.pieces("song", VOCALS_STEM).size)
+    }
+
+    /** The promise of before stands: a piece sent and not undone stays, whatever the cut screen does next. */
+    @Test
+    fun aSendKeptStaysWhateverTheCutDoes() {
+        val m = passage()
+        send(m)
+        val sent = shelf.pieces("song", VOCALS_STEM).single()
+        m.undo()
+        moveEnd(m, 9)
+        val all = shelf.pieces("song", VOCALS_STEM)
+        assertEquals(sent, all.single { it.id == sent.id })
+        assertEquals(2, all.size)
     }
 }

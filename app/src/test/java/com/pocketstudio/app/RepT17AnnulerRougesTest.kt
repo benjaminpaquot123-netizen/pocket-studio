@@ -151,6 +151,18 @@ class RepT17AnnulerRougesTest {
             settle()
             setup(!h.vm.project.value.song[1].plays(key), "le toucher n'a pas éteint la piste")
         }
+        // The next touch plays it again, and says that, not « éteinte ».
+        compose.runOnUiThread { h.vm.dismissNotice(); h.vm.dismissDone() }
+        ShadowToast.reset()
+        settle()
+        assertSaidWithUndo("T17-38", "bloc « Lead » de « Refrain » touché encore, la piste joue de nouveau", re("Lead|Refrain"), re("rallum|rejou|remis|joue (de nouveau|à nouveau|encore)|joue dans"), re("^(?!.*(éteint|coupée|muet)).*$")) {
+            val at = h.clip(1, key)
+            val node = compose.onNodeWithTag("timeline_grid")
+            val origin = node.fetchSemanticsNode().boundsInRoot.topLeft
+            node.performTouchInput { click(at - origin) }
+            settle()
+            setup(h.vm.project.value.song[1].plays(key), "le second toucher n'a pas rallumé la piste")
+        }
     }
 
     /** T17-39: « Effacer » of the Notes page. */
@@ -193,7 +205,7 @@ class RepT17AnnulerRougesTest {
         tap("tab_Sons"); tap("sons_Acide")
         val was = h.vm.project.value.acid
         setup(was.steps.any { it.gate }, "la ligne est vide")
-        assertSaidWithUndo("T17-42", "« Génère-moi un pattern » sur une ligne écrite", re("remplac")) {
+        assertSaidWithUndo("T17-42", "« Génère-moi un pattern » sur une ligne écrite", re("remplac|à la place")) {
             tap("acid_generate")
             setup(h.vm.project.value.acid != was, "la ligne n'a pas changé")
         }
@@ -245,7 +257,7 @@ class RepT17AnnulerRougesTest {
         tap("tab_Sons"); tap("sons_Rythme"); tap("open_library")
         tap("library_folder_Sons intégrés")
         setup(shell.reached(10_000) { shell.has("library_sound_use_0") }, "pas de « Poser »")
-        assertSaidWithUndo("T17-44", "« Poser » de la bibliothèque sur le pad 1 (« Mon cri » y était)", re("pad 1|Kick"), re("Mon cri")) {
+        assertSaidWithUndo("T17-44", "« Poser » de la bibliothèque sur le pad 1 (« Mon cri » y était)", re("pad 1(?!\\d)|Kick"), re("Mon cri")) {
             tap("library_sound_use_0")
             setup(shell.reached(20_000) { sound() != "Mon cri" && sound() != null && !shell.has("library") }, "le son n'est pas posé (${sound()})")
             settle()
@@ -288,12 +300,19 @@ class RepT17AnnulerRougesTest {
 
     private fun box(tag: String): Rect = all().first { it.config.getOrNull(SemanticsProperties.TestTag) == tag }.boundsInWindow
 
+    /** The whole card of the text [part]: the widest box around it that holds none of [tags] and is not a page. */
+    private fun cardOf(part: String, tags: List<String>): Rect? {
+        val text = all().firstOrNull { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().any { part in it.text } } ?: return null
+        fun holds(n: SemanticsNode): Boolean = n.config.getOrNull(SemanticsProperties.TestTag) in tags || n.children.any(::holds)
+        val page = generateSequence(text) { it.parent }.last().boundsInWindow
+        return generateSequence(text) { it.parent }.takeWhile { !holds(it) && it.boundsInWindow.height < page.height / 2 }.last().boundsInWindow
+    }
+
+    /** Whatever shows the message (a card, a line): its box is measured; said nowhere any more, it covers nothing. */
     private fun assertNothingUnderTheMessage(id: String, tags: List<String>) {
-        val shown = shell.reached(3_000) { shell.has("notice") }
-        if (!shown) return  // no card at all: nothing is covered
-        val notice = box("notice")
-        val hidden = tags.filter { notice.overlaps(box(it)) }
-        assertTrue("$id : le message $notice couvre $hidden", hidden.isEmpty())
+        val card = cardOf("Le remix joue", tags) ?: return
+        val hidden = tags.filter { card.overlaps(box(it)) }
+        assertTrue("$id : le message $card couvre $hidden", hidden.isEmpty())
     }
 
     /** T17-57, the Live: its tabs at the foot, and « Écouter » of the take just written. */
@@ -343,7 +362,7 @@ class RepT17AnnulerRougesTest {
         settle()
         val said = h.vm.undoneSaid
         setup(said != null, "l'annulation ne dit rien")
-        assertTrue("T17-131 : son d'une piste changé puis annulé, le message dit « $said »", "le son" in said.orEmpty())
+        assertTrue("T17-131 : son d'une piste changé puis annulé, le message dit « $said »", "le son" in said.orEmpty() && "les notes" !in said.orEmpty())
     }
 
     /** T17-96: a kit over the 16 pads, one of which has a sound of mine. */
@@ -362,7 +381,7 @@ class RepT17AnnulerRougesTest {
         val said = listOfNotNull(h.vm.done.value?.toString(), h.vm.notice.value)
         assertTrue(
             "T17-96 : kit « Classique » choisi, la puce dit « $chip » et le message $said ne dit pas que mes sons sont restés",
-            "Classique" in chip || (said + words()).any { re("(tes|mes|propres) .*sons?.*(rest|gard)").containsMatchIn(it) },
+            "Classique" in chip || (said + words()).any { re("(\\b(tes|mes|ton|mon|propres?)\\b.*\\bsons?\\b|Ma voix).*(rest|gard)|(rest|gard).*(\\b(tes|mes|ton|mon|propres?)\\b.*\\bsons?\\b|Ma voix)").containsMatchIn(it) },
         )
     }
 

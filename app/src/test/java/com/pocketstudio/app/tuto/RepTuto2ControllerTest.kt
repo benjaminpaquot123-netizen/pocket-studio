@@ -94,6 +94,5 @@ class RepTuto2ControllerTest {
         val shown = t.at
         t.next(after = 200)
         assertEquals(shown, t.at)
-        t.goTo("meters")
     }
 }

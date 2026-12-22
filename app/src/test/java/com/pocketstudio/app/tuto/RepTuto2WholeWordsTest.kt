@@ -56,7 +56,9 @@ class RepTuto2WholeWordsTest {
             val word = latin.matches(a.toString()) && latin.matches(b.toString())
             // A number and its counter: 第 2 小节, 8小節.
             val count = Regex("""第 ?$|第 ?\d+ ?$""").containsMatchIn(t.substring(0, e)) || (a.isDigit() || t.substring(0, e).trimEnd().lastOrNull()?.isDigit() == true) && b.code > 0x2E80
-            if (hangul || word || count) "…${t.substring((e - 14).coerceAtLeast(0), e)} | ${t.substring(e, (e + 10).coerceAtMost(t.length))}…" else null
+            // Inside the counter itself: 第 2 小|节.
+            val counter = Regex("""\d ?小$""").containsMatchIn(t.substring(0, e)) && b in "节節"
+            if (hangul || word || count || counter) "…${t.substring((e - 14).coerceAtLeast(0), e)} | ${t.substring(e, (e + 10).coerceAtMost(t.length))}…" else null
         }
     }
 

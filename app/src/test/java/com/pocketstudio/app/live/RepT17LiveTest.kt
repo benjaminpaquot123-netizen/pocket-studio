@@ -244,6 +244,20 @@ class RepT17LiveTest {
 
     @Test @Config(qualifiers = "w316dp-h640dp-xxhdpi") fun theWrittenLineIsWholeOnASmallPhone() = writtenLine()
 
+    /** T17-133: where the sentence fits whole beside its buttons, the line stays one row and takes nothing from the tools below. */
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-xxhdpi")
+    fun theWrittenLineStaysOneRowWhereItFits() {
+        show(LiveScreenUi(song, take = TakeUi.Done(7, 3, 0)))
+        val done = bounds("live_take_done")
+        val listen = bounds("live_take_listen")
+        assertTrue("the sentence $done is above its buttons $listen", listen.top < done.bottom)
+        val line = bounds("live_take")
+        assertTrue("the line is ${line.bottom - line.top} tall", line.bottom - line.top <= 72.dp)
+        val cut = CutWords.under(compose, "live_take")
+        assertTrue(cut.toString(), cut.isEmpty())
+    }
+
     // --- T17-136 ----------------------------------------------------------------------------------------------------
 
     /** T17-136: « Le message de prise au Live nomme le bouton « M » (muet) en clair. » */

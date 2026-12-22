@@ -2,10 +2,14 @@ package com.pocketstudio.app.human
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.activity.compose.setContent
+import com.pocketstudio.app.learn.LearnLayer
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
+import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.app.tuto.PrefsTutoStore
 import com.pocketstudio.app.tuto.TutoTestHooks
+import com.pocketstudio.app.ui.AppRoot
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.tuto.TutoChecks
@@ -13,6 +17,7 @@ import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoTarget
+import com.pocketstudio.ui.PocketStudioTheme
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -53,16 +58,23 @@ class RepT17RepriseTest {
     private fun restartsAfresh(button: String, kept: Map<String, TutoProgress>) {
         val before = h.vm.projectId
         shell.tap(button)
-        assertTrue("$button: the same song is still open", shell.reached { h.vm.projectId != before })
-        assertTrue("$button: an older song opened instead of a new one", h.vm.projectId !in kept)
-        shell.idle(1500)
-        val now = PrefsTutoStore(h.app).load(h.vm.projectId)
+        // Another song is another activity and ViewModel: [h]'s one keeps its id, CurrentProject says which is open.
+        assertTrue("$button: the same song is still open", shell.reached { CurrentProject.get(h.app) != before })
+        val id = CurrentProject.get(h.app)
+        assertTrue("$button: an older song opened instead of a new one", id !in kept)
+        val now = PrefsTutoStore(h.app).load(id)
         assertNotNull("$button: no tutorial in the new song", now)
         assertEquals("$button: steps already done", emptySet<String>(), now!!.done)
-        assertTrue("$button: not at the first chapter: ${now.current}", now.current.isEmpty() || now.current == steps.first().id)
         assertEquals("$button: another course", "house" to TutoLevel.Facile, now.style to now.level)
-        assertTrue("$button: the song is not empty", hits(h.vm.project.value) == 0 && TutoChecks.blankFirst(h.vm.project.value))
-        for ((id, p) in kept) assertEquals("$button: progress lost in the song left", p.done, PrefsTutoStore(h.app).load(id)?.done)
+        val song = ProjectStore(File(h.app.filesDir, "projects")).load(id)!!
+        assertTrue("$button: the song is not empty", hits(song) == 0 && TutoChecks.blankFirst(song))
+        // The rebuilt activity shows the app again, as MainActivity does: its tutorial is at the first chapter.
+        compose.activityRule.scenario.onActivity { it.setContent { PocketStudioTheme { LearnLayer { AppRoot() } } } }
+        assertTrue("$button: the tutorial is not on screen", shell.reached { shell.has("tuto_chapters") })
+        val chapters = TutoCourse.of("house")!!.chaptersFor(TutoLevel.Facile).size
+        val words = shell.nodes().flatMap(Tour6Shell::textsOf).filter { "/$chapters" in it }.distinct()
+        assertTrue("$button: not at chapter 1: $words", words.isNotEmpty() && words.all { "1/$chapters" in it })
+        for ((left, p) in kept) assertEquals("$button: progress lost in the song left", p.done, PrefsTutoStore(h.app).load(left)?.done)
     }
 
     @Test

@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
+import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.app.tuto.PrefsTutoStore
 import com.pocketstudio.app.tuto.TutoTestHooks
 import com.pocketstudio.model.tuto.TutoCourse
@@ -46,11 +47,15 @@ class T17TutoRestartTest {
         assertTrue("the restart button", shell.reached { shell.has("tuto_restart_quit") })
         val before = h.vm.projectId
         shell.tap("tuto_restart_quit")
-        // Taken up again or started afresh: either way the tutorial is open once more.
-        assertTrue("the tutorial is back", shell.reached { h.vm.projectId != before || !shell.has("tuto_restart_quit") })
-        shell.idle(1500)
-        val now = PrefsTutoStore(h.app).load(h.vm.projectId)
+        // The song open is read from CurrentProject: another song is another activity and ViewModel, [h]'s one keeps its id.
+        // Taken up again (the same activity, the line gone) or started afresh (another song): the tutorial is open once more.
+        assertTrue("the tutorial is back", shell.reached {
+            // No screen at all while the activity is rebuilt on the new song: not an answer, looked at again.
+            CurrentProject.get(h.app) != before || runCatching { !shell.has("tuto_restart_quit") }.getOrDefault(false)
+        })
+        val opened = CurrentProject.get(h.app)
+        val now = PrefsTutoStore(h.app).load(opened)
         assertEquals("steps already done after « Recommencer »", emptySet<String>(), now?.done)
-        assertTrue("the same song is still open", h.vm.projectId != before)
+        assertTrue("the same song is still open", opened != before)
     }
 }

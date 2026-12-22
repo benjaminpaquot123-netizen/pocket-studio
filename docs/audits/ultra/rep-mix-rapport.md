@@ -6,8 +6,10 @@ Branche `eq/rep-mix`, partie de `eq/rep-textes-0`. État : « tenté », jamais 
 |---|---|---|
 | T12-44 | tenté | RepMixExportTest, rouge avant, vert après |
 | T12-74 | tenté | RepMixWhoPlaysTest, rouge avant, vert après |
+| T12-74, sons audio et pistes figées (1re relecture) | tenté | RepMixWhoPlaysTest, 3 tests rouges avant, verts après |
 | T12-43 | tenté | RepMixExportTest, rouge avant, vert après |
 | DIALOG-70 | tenté | RepMixMuteWordTest, rouge avant, vert après (« Activer » au lieu de « Remettre » : `docs/decisions/rep-mix.md`) |
+| DIALOG-70, langues où « Couper » se lisait « Muet » (1re relecture) | tenté | RepMixMuteWordTest#aTrackThatPlaysIsNeverCalledMuted, rouge avant, vert après |
 | CMA-74 | tenté | RepMixSimpleAlignTest, rouge avant, vert après ; capture 800 × 780 dp regardée en entier : 4 colonnes entières, mêmes hauts et mêmes bas |
 | T12-28 | déjà fait | RepMixPanArabicTest, vert sans toucher à l'appli |
 | T12-45 | déjà fait | RepMixOtherFilesTest, vert sans toucher à l'appli |
@@ -18,7 +20,7 @@ Clés orphelines, laissées dans `mixer.json` (14 langues), seul rouge admis (`I
 - « Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau. »
 - « Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s. »
 
-Ce qui n'est pas vert ou pas vérifié : ce rouge admis ; les textes neufs dans les 14 langues n'ont pas été relus par un natif ; rien n'a été vu sur un téléphone.
+Ce qui n'est pas vert ou pas vérifié : ce rouge admis ; les textes neufs dans les 14 langues n'ont pas été relus par un natif ; rien n'a été vu sur un téléphone ; avec « Sans les envois », les fichiers de réverbe et d'écho ne sont pas nommés dans « Tu recevras… » (l'option le dit elle-même) ; l'alignement du Mix est testé en français, à 800 dp et taille de police normale seulement.
 
 tests: --tests '*RepMix*' --tests '*T11AppFlacLimiterTextTest' --tests '*F38BSongHelpTest' --tests '*ExportCardTest' --tests '*Round3Zone2Test' --tests '*HelpCoverageTest' --tests '*PanSliderTest' --tests '*KickPanJourneyTest' --tests '*T13StemBitsTest' --tests '*MuteSoloEverywhereTest' --tests '*SimpleMixWholeWordsTest'
 
@@ -29,6 +31,8 @@ chemin: Mix, carte Export, morceau remix | test: RepMixExportTest#theRemixStemsA
 chemin: Mix, carte Export, toutes les pistes vides ou coupées | test: RepMixExportTest#nothingToReceiveIsSaid
 chemin: Mix, carte Export, Avancé, bits | test: RepMixExportTest#theBitsChangedByTrackByTrackAreSaid
 chemin: Morceau, « Qui joue où » | test: RepMixWhoPlaysTest#eachPartNamesTheTracksWithSomethingInIt
+chemin: Morceau, « Qui joue où », prise d'une seule partie | test: RepMixWhoPlaysTest#aTakeOfOnePartIsNotNamedInTheOthers
+chemin: Morceau, « Qui joue où », piste figée | test: RepMixWhoPlaysTest#aFrozenTrackIsNamedWhereItsNotesAre
 chemin: Mix en mode Simple, colonnes | test: RepMixSimpleAlignTest#everyColumnStartsAndEndsOnTheSameLines
 chemin: tout bouton muet en mode Simple | test: RepMixMuteWordTest#theWordSaysWhatATouchDoes
 chemin: réglage gauche-droite en arabe | test: RepMixPanArabicTest#theSideIsReadBeforeTheFigure

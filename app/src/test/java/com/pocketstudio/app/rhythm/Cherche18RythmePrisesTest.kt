@@ -10,6 +10,7 @@ import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -396,11 +397,29 @@ class Cherche18RythmePrisesTest {
     @Test
     fun theTakeCardCountsTheNotesThereAre() {
         val vm = vm()
-        val turn = vm.project.value.synthNotes.steps.toDouble()
+        val turn = 64.0  // a whole number of turns, whatever the loop's length up to four bars
         vm.recordTake(TakeSource.KEYS)
         vm.key(60, 0.0, 1.0)
         vm.key(60, turn, turn + 1)
         vm.recordTake(TakeSource.KEYS)
-        assertEquals("notes said", vm.project.value.synthNotes.notes.size, vm.noteTake.value!!.notes)
+        assertEquals("one note there (loop of $turn): ${vm.project.value.synthNotes.notes}", 1, vm.project.value.synthNotes.notes.size)
+        assertEquals("notes said", 1, vm.noteTake.value!!.notes)
+    }
+
+    /** A pads take that only plays hits already there, stronger: it changed them, so it is not « Rien n'a été joué ». */
+    @Test
+    fun aPadsTakeOverHitsAlreadyThereIsNotSaidEmpty() {
+        val vm = vm()
+        vm.setHitVelocityForTest(9, 4)
+        vm.recordTake(TakeSource.PADS)
+        vm.at(4.0); vm.hitPad(9)
+        vm.recordTake(TakeSource.PADS)
+        assertTrue("the hit is stronger", vm.project.value.drums.lanes[9].hits[4]!!.velocity > 0.5f)
+        assertFalse("« Rien n'a été joué » said", vm.takeEmpty.value)
+        assertNotNull("no card: nothing to take it back", vm.noteTake.value)
+    }
+
+    private fun RhythmViewModel.setHitVelocityForTest(lane: Int, step: Int) = session.edit { p ->
+        p.copy(drums = p.drums.copy(lanes = p.drums.lanes.toMutableList().also { it[lane] = it[lane].copy(hits = mapOf(step to com.pocketstudio.model.Hit(0.3f))) }))
     }
 }

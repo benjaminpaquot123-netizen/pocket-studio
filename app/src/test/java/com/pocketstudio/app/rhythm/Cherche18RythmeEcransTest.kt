@@ -8,7 +8,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -257,5 +261,51 @@ class Cherche18RythmeEcransTest {
         padSound(kit.copy(drums = kit.drums.withSample(lane, PadSample("b.wav", "Ma voix"))), lane)
         val said = compose.onNodeWithTag("remove_sample").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
         assertEquals(tr("Revenir au son %s", padName(kit, lane)), said)
+    }
+
+    /** The bright pixels of « Tous les pads » with the playhead at [step]. */
+    private fun allPadsPixels(p: Project, step: Int): IntArray {
+        shownStep = step
+        compose.waitForIdle()
+        val b = compose.onNodeWithTag("cell_1_8").captureToImage().asAndroidBitmap().copy(android.graphics.Bitmap.Config.ARGB_8888, false)
+        return IntArray(b.width * b.height).also { b.getPixels(it, 0, b.width, 0, 0, b.width, b.height) }
+    }
+
+    private var shownStep by mutableStateOf(-1)
+
+    private fun lights(p: Project): Boolean {
+        compose.setContent { PocketStudioTheme { AllPadsGrid(p, 0, shownStep, RhythmActions()) } }
+        val dark = allPadsPixels(p, -1)
+        return !dark.contentEquals(allPadsPixels(p, 8))
+    }
+
+    /** « Tous les pads »: a cell past a pad's own 6-step loop never sounds, so it never lights. */
+    @Test
+    fun allPadsDoesNotLightACellPastThePadsOwnLoop() {
+        assertFalse(lights(pads { it.copy(hits = mapOf(8 to Hit(1f)), length = 6) }))
+    }
+
+    /** Control: the same hit on a pad of the full length lights. */
+    @Test
+    fun control_allPadsLightsTheCellThatSounds() {
+        assertTrue(lights(pads { it.copy(hits = mapOf(8 to Hit(1f))) }))
+    }
+
+    /** « Vidéo pour les réseaux » stays while the video is being made, whatever the swipe (its own comment says so). */
+    @Test
+    fun theVideoSheetStaysWhileTheVideoIsMade() {
+        compose.setContent {
+            PocketStudioTheme {
+                com.pocketstudio.app.export.video.VideoSheet(
+                    com.pocketstudio.app.export.video.VideoSheetUi("Drop", 20.0, run = com.pocketstudio.app.export.video.VideoExportUi(running = true)),
+                    com.pocketstudio.app.export.video.VideoSheetActions(),
+                )
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("video_sheet").assertIsDisplayed()
+        compose.onNodeWithTag("video_sheet").performTouchInput { swipeDown(startY = 5f, endY = height * 3f, durationMillis = 120) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("video_sheet").assertIsDisplayed()
     }
 }

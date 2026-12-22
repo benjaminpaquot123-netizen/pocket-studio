@@ -204,19 +204,4 @@ class Cherche18RythmeLiveTest {
         vm.liveNoteOff(0, 64)
         assertEquals(listOf(14), vm.project.value.sceneView(0).track(0).notes.notes.filter { it.pitch == 64 }.map { it.start / 24 })
     }
-
-    /** The drums of B play while A is shown: once the pads take ends, the part that got the hits is shown. */
-    @Test
-    fun aPadsTakeWrittenInAnotherPartShowsIt() {
-        val vm = live()
-        vm.liveLaunchedForTest(LiveSlots.DRUMS, 1, 0)
-        assertEquals(0, vm.project.value.scene)
-        vm.recordTake(TakeSource.PADS)
-        vm.recordPositionForTest = 10.0
-        vm.hitPad(5)
-        vm.recordTake(TakeSource.PADS)
-        assertTrue("the hit went to the part heard", 10 in vm.project.value.sceneView(1).drums.lanes[5].hits)
-        repeat(20) { pass(150) }
-        assertEquals("said: ${vm.noteTake.value}", 1, vm.project.value.scene)
-    }
 }

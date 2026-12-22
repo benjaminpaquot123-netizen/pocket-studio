@@ -359,7 +359,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         if (!saved(saveFirst)) return@io
         val app = getApplication<Application>()
         // Dated like the audio exports (old ones cleaned): a share still reading an earlier export is never overwritten.
-        val file = com.pocketstudio.app.export.WavExporter.newFile(app, com.pocketstudio.model.DefaultNames.shown(name).ifBlank { "projet" })
+        val file = com.pocketstudio.app.export.WavExporter.newFile(app, com.pocketstudio.model.DefaultNames.shown(name).ifBlank { "morceau" })
             .let { File(it.parentFile, it.name.removeSuffix(".wav") + ".pocketstudio.zip") }
         val missing = file.outputStream().use { catalog.exportZip(id, it) }
         AppLog.add("Projet exporté : ${file.length() / 1024} Ko, sons absents : $missing")
@@ -375,7 +375,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun exportRaw(info: ProjectInfo, then: (File) -> Unit) = io(tr("Sauvegarder le morceau en .zip")) {
         val app = getApplication<Application>()
-        val file = com.pocketstudio.app.export.WavExporter.newFile(app, "projet-illisible")
+        val file = com.pocketstudio.app.export.WavExporter.newFile(app, "morceau-illisible")
             .let { File(it.parentFile, it.name.removeSuffix(".wav") + ".zip") }
         file.outputStream().use { catalog.exportRawZip(info.id, it) }
         AppLog.add("Projet illisible envoyé tel quel : ${file.length() / 1024} Ko")

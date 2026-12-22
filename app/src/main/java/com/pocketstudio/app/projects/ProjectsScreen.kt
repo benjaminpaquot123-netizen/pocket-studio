@@ -155,7 +155,10 @@ fun ProjectsScreen(
     // A deletion for good is asked first: the trash entry (or EMPTY_ALL for the whole trash).
     var confirmingDelete by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // T17-93: « Annuler » after the open song was deleted opens it again, once it is back in the list.
-    val back = ui.reopen?.takeIf { !ui.busy }?.let { id -> ui.projects.firstOrNull { it.id == id } }
+    // One already asked when the screen opens dates from an earlier visit, left meanwhile: nothing opens by itself.
+    var stale by remember { mutableStateOf(ui.reopen) }
+    androidx.compose.runtime.LaunchedEffect(ui.reopen) { if (ui.reopen != stale) stale = null }
+    val back = ui.reopen?.takeIf { !ui.busy && it != stale }?.let { id -> ui.projects.firstOrNull { it.id == id } }
     androidx.compose.runtime.LaunchedEffect(back?.id) {
         if (back != null) {
             actions.dismissDeleted()
@@ -238,7 +241,7 @@ fun ProjectsScreen(
                     Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(tr("« %s » est dans la corbeille (30 jours).", name), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                         TextButton(onClick = actions.undoDelete, enabled = !ui.busy, modifier = Modifier.testTag("project_undo_delete")) { Text(tr("Annuler")) }
-                        TextButton(onClick = actions.dismissDeleted) { Text(tr("OK")) }
+                        TextButton(onClick = actions.dismissDeleted, enabled = !ui.busy, modifier = Modifier.testTag("project_dismiss_deleted")) { Text(tr("OK")) }
                     }
                     // T17-93: the open song deleted opened another one: which one is said here too, on the whole width.
                     val nowOpen = if (ui.deletedWasOpen) ui.projects.firstOrNull { it.id == currentId } else null

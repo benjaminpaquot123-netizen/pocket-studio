@@ -5,6 +5,7 @@ import android.os.Looper
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -140,6 +141,32 @@ class RepBarresProjectsTest {
         assertTrue("the old one opened again", within(5_000) { compose.waitForIdle(); opened.isNotEmpty() })
         assertEquals("once", listOf(old), opened)
         assertNull(vm.state.value.deleted)
+    }
+
+    /** The fresh review: « Annuler », then the screen left before the song is back: the next visit opens nothing by itself. */
+    @Test
+    fun theNextVisitOpensNothingByItself() {
+        val open = song("Jeune pousse")
+        val old = card("vieux", "Vieux tube", 1_000)
+        val opened = mutableListOf<String>()
+        compose.setContent {
+            PocketStudioTheme {
+                ProjectsScreen(ProjectsUi(projects = listOf(old), reopen = "vieux"), open, emptyList(), ProjectsActions(open = { opened += it.id }), System.currentTimeMillis())
+            }
+        }
+        compose.waitForIdle()
+        assertEquals("opened without a touch", emptyList<String>(), opened)
+    }
+
+    /** The fresh review: « OK » waits while the song comes back, as « Annuler » does: it dropped the reopening. */
+    @Test
+    fun okWaitsWhileTheSongComesBack() {
+        compose.setContent {
+            PocketStudioTheme {
+                ProjectsScreen(ProjectsUi(deleted = "x" to "Vieux tube", deletedWasOpen = true, busy = true), "autre", emptyList(), ProjectsActions(), System.currentTimeMillis())
+            }
+        }
+        compose.onNodeWithTag("project_dismiss_deleted").assertIsNotEnabled()
     }
 
     @Test

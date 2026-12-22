@@ -113,7 +113,9 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
             if (states.isNotEmpty()) seen += states
             // VOIX-REMIX: the first look never counts. On a loaded machine it comes before the page is drawn again.
             if (looks++ > 0 && centerOf("remix_progress") != null) seen += "progress shown"
-            act("attends 1")
+            // « attends » holds until the whole slow work ends (download and separation): it would be the only look.
+            // « regarde » lets the page draw and comes back at once, until the progress has been seen.
+            act(if ("progress shown" in seen) "attends 1" else "regarde")
         }
         sampling.set(false)
         sampler.join()

@@ -2167,16 +2167,16 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-277 (détail) Un son envoyé « → Live » quand la grille est pleine : il faut deux ↶
 - Écran : Son généré ou Remix, « → Live ».
-- Gestes : une grille du Live de 8 pads tous pris ; envoyer un son ; ↶.
+- Gestes : une grille du Live de 8 cases toutes prises ; envoyer un son généré ; ↶.
 - Vu : le son part, la grille reste à 12 cases ; un second ↶ la rend à 8.
-- Cause : `placeOnLive` (RVM:2342) et `stemToLive` (RVM:7328) agrandissent la grille par `setLiveSize`, puis posent le son : deux pas d'annulation. La planche le fait en un seul (RVM:7484).
+- Cause : `placeOnLive` (RVM:2342, joué) et `stemToLive` (RVM:7328, même code, lu) agrandissent la grille par `setLiveSize`, puis posent le son : deux pas d'annulation. La planche le fait en un seul (RVM:7484).
 - Acceptation : un seul ↶ enlève le son et rend la grille à sa taille d'avant.
 - Test rouge : `Cherche18RythmeVersLiveTest#oneUndoTakesBackTheSoundAndTheGrownGrid`
 
 ### C18-rythme-278 (gêne) « Fondu de sortie » ou « Fondu d'entrée » touché deux fois : « les 16 courbes sont prises », alors qu'il y en a une
 - Écran : Morceau, fiche d'une partie.
 - Gestes : « Fondu de sortie » ; le même bouton encore.
-- Vu : « Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix. », dans la fiche et en bas. Une seule courbe existe, et le fondu est bien là.
+- Vu : « Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix. », dans la fiche, puis en bas une fois la fiche fermée. Une seule courbe existe, et le fondu est bien là.
 - Cause : `refusal()` (PartSheet.kt:165) ne connaît qu'une raison ; `partIntent` (RVM:3977) et `saidIn` (PartSheet.kt:244) la disent dès que rien ne change.
 - Acceptation : un fondu déjà là se dit déjà là ; personne n'est envoyé retirer une courbe pour rien.
 - Tests rouges : `Cherche18RythmeFicheDePartieTest#aFadeOutAskedTwiceDoesNotSayTheCurvesAreAllTaken`, `Cherche18RythmeFicheDePartieTest#aFadeInAskedTwiceDoesNotSayTheCurvesAreAllTaken`
@@ -2184,7 +2184,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-279 (gêne) Pendant un enregistrement, la fiche d'une partie dit « Fait » et rien n'est fait
 - Écran : Morceau, fiche d'une partie.
 - Gestes : ● ; Morceau, ⋮ sur une partie, « Fondu de sortie ».
-- Vu : la fiche écrit « Fait : fondu de sortie sur … » ; l'avis du bas dit d'arrêter d'abord l'enregistrement ; le morceau n'a pas changé.
+- Vu : la fiche écrit « Fait : fondu de sortie sur … » et le morceau n'a pas changé ; l'avis qui dit d'arrêter d'abord l'enregistrement est derrière la fiche. Pareil pour tous les autres boutons de la fiche.
 - Cause : la fiche calcule sa phrase avant l'action (`saidIn`, PartSheet.kt:244 et 292) ; `partIntent` (RVM:3977) refuse pendant une prise.
 - Acceptation : pendant un enregistrement, la fiche ne dit pas « Fait » ; elle dit d'arrêter d'abord.
 - Test rouge : `Cherche18RythmeFicheDePartieTest#theSheetDoesNotSayDoneWhileARecordingRefusesTheChange`
@@ -2192,22 +2192,22 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-280 (détail) Le ✓ du clavier sur une longueur inchangée annonce un morceau plein
 - Écran : Morceau, fiche d'une partie, champ « mesures ».
 - Gestes : toucher le champ ; ✓ du clavier sans rien changer.
-- Vu : « Rien n'a changé : il n'y a plus de place pour une partie (24 au plus, 128 dans le morceau). Vide-en une pour continuer. », sur un morceau de trois parties.
-- Cause : `onDone` (PartSheet.kt:369) envoie la longueur même égale, alors que « OK » est grisé ; `partIntent` (RVM:3977) dit le refus général.
+- Vu : la fiche ne dit rien ; une fois fermée, un avis : « Rien n'a changé : il n'y a plus de place pour une partie (24 au plus, 128 dans le morceau). Vide-en une pour continuer. », sur un morceau de trois parties.
+- Cause : `onDone` (PartSheet.kt:369) envoie la longueur même égale, alors que « OK » est grisé ; `partIntent` (RVM:3977) dit le refus général. À réparer avec 278 (même `refusal`).
 - Acceptation : ✓ sans changement ne dit rien.
 - Test rouge : `Cherche18RythmeFicheDePartieTest#theKeyboardsTickOnTheSameLengthDoesNotSayTheSongIsFull`
 
 ### C18-rythme-281 (gêne) « Montée avant » après une partie sans batterie : la montée ramène la batterie coupée
 - Écran : Morceau, fiche d'une partie.
-- Gestes : couper la batterie d'une partie (« Ce qui joue ») ; sur la suivante, « Montée avant · 4 mes. ».
+- Gestes : sur la frise, couper la piste Batterie dans une partie ; sur la partie suivante, « Montée avant · 4 mes. ».
 - Vu : la partie ajoutée joue la batterie qu'on venait de couper juste avant.
-- Cause : `buildUpWithRoom` (PartSheet.kt:137) insère la scène nue de la partie d'avant : ses coupures sont perdues.
+- Cause : `buildUpWithRoom` (PartSheet.kt:137) insère la scène nue de la partie d'avant : ses coupures (`muted`) et son mélange (`play`) sont perdus. Proche de 205 (Break et Fin), autre bouton : à réparer ensemble.
 - Acceptation : la montée joue ce que jouait la partie d'avant, avec ses coupures.
 - Test rouge : `Cherche18RythmeFicheDePartieTest#aBuildUpAfterAPartWithoutDrumsHasNoDrums`
 
 ### C18-rythme-282 (détail) Énergie déjà choisie, une mélodie coupée : « Fait : énergie 3 » et rien ne change
 - Écran : Morceau, fiche d'une partie, « Énergie ».
-- Gestes : couper une mélodie de la partie (« Ce qui joue ») ; toucher le niveau 3, déjà allumé.
+- Gestes : sur la frise, couper une mélodie (ni nappe, ni piste audio) dans une partie ; dans sa fiche, toucher le niveau 3, déjà allumé.
 - Vu : la fiche écrit « Fait : énergie 3 sur … » ; rien n'est écrit, la mélodie reste coupée.
 - Cause : `saidIn` (PartSheet.kt:244) voit que l'énergie rendrait la mélodie ; `partIntent` (RVM:3977) sort avant, car le niveau est déjà le bon.
 - Acceptation : la fiche ne dit « Fait » que si quelque chose a changé.

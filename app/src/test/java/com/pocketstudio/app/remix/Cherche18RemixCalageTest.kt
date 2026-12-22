@@ -1,0 +1,148 @@
+package com.pocketstudio.app.remix
+
+import android.app.Application
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.engine.CommandSink
+import com.pocketstudio.engine.ExportResult
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.DrumPattern
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.Scene
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
+import java.time.Duration
+
+/** CHERCHE-18, zone remix (red tests, nothing repaired): the project's tempo moved while a separated song is there. */
+@RunWith(RobolectricTestRunner::class)
+class Cherche18RemixCalageTest {
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    /** An engine stand-in holding a 20 s song; [cells] = the live Remix cells installed (index, sample). */
+    private class Sink : CommandSink {
+        private var next = 100L
+        val frames = 48_000L * 20
+        val cells = ArrayList<Pair<Int, Long>>()
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
+        override fun scheduleFrom(target: Long, frame: Long) = Unit
+        @Synchronized override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) {
+            if (kind == CommandSink.Install.RemixCell && target == 0L) cells += (index and 0xFF) to sample
+        }
+        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
+        override fun sampleFrames(handle: Long): Long = 4800L
+        override fun sampleRelease(handle: Long) = Unit
+        @Synchronized override fun exportCreate(): Long = next++
+        override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int): ExportResult =
+            ExportResult.Cancelled
+        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
+        override fun exportDestroy(target: Long) = Unit
+        @Synchronized override fun stemsLoad(paths: Array<String>): Long = next++
+        override fun stemsFrames(handle: Long): Long = frames
+        override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray =
+            FloatArray(maxOf(0L, minOf(count, frames - start)).toInt() * 2) { 0.3f }
+        override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets) { 0.5f }
+        override fun stemsStretched(handle: Long, ratio: Double): Long = 9_000L
+        override fun stemsRelease(handle: Long): Boolean = true
+        override fun stemPosition(): Long = -1L
+        @Synchronized fun installs(cell: Int) = cells.filter { it.first == cell && it.second != 0L }.size
+    }
+
+    private val sink = Sink()
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+        CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    private fun idle(times: Int) = repeat(times) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+        Thread.sleep(5)
+    }
+
+    private fun waitUntil(what: String, check: () -> Boolean) {
+        val until = System.currentTimeMillis() + 60_000
+        while (!check()) {
+            assertTrue("never: $what", System.currentTimeMillis() < until)
+            idle(1)
+        }
+    }
+
+    private fun song(id: String, name: String): StemSet {
+        val dir = StemStore.dirFor(app, id)
+        dir.mkdirs()
+        listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
+        return StemStore.commit(dir, name, 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
+    }
+
+    /** Two bricks at 120 BPM and a separated song at 120 BPM too. */
+    private fun open(): RhythmViewModel {
+        val id = "c18-calage-${System.nanoTime()}"
+        val drums = DrumPattern(steps = 16).toggle(0, 0).toggle(2, 4)
+        ProjectStore(File(app.filesDir, "projects"))
+            .save(id, Project(name = id, tempoBpm = 120.0, drums = drums, scenes = listOf(Scene("A", drums), Scene("B", drums)), scene = 0).sanitized())
+        CurrentProject.set(app, id)
+        NativeEngine.sink = sink
+        val vm = RhythmViewModel(app)
+        waitUntil("the project opened") { vm.project.value.name == id }
+        vm.useSong(song("song-c18", "Ma chanson"))
+        waitUntil("the stems loaded") { vm.stemOverview.value != null }
+        return vm
+    }
+
+    /** The voice of bars 2 and 3 in brick B's Remix cell. */
+    private fun RhythmViewModel.fillCell() {
+        liveRemix.choose(1, 3, 1, 2)
+        waitUntil("the passage cut") { project.value.remix.cell(1) != null && liveRemix.busy.value == null }
+        waitUntil("the passage in the engine") { sink.installs(1) > 0 }
+    }
+
+    @Test
+    fun theFittingMessageGoesWhenTheTempoComesBack() {
+        val vm = open()
+        vm.setTempo(100.0)
+        vm.setRemixFollowTempo(true)
+        waitUntil("the song fitted at 100") { !vm.remixStretching.value }
+        idle(40)
+        // « + » then « − » : back where the song is fitted already.
+        vm.setTempo(105.0)
+        assertTrue("a new fit starts", vm.remixStretching.value)
+        vm.setTempo(100.0)
+        idle(200)  // ten seconds
+        assertFalse("« Calage de la chanson au tempo… » is still there with nothing left to fit", vm.remixStretching.value)
+    }
+
+    @Test
+    fun aRemixCellIsFittedAgainWhenTheTempoMoves() {
+        val vm = open()
+        assertFalse("the song keeps its own tempo", vm.project.value.remix.followTempo)
+        vm.fillCell()
+        idle(20)
+        val before = sink.installs(1)
+        vm.setTempo(100.0)
+        idle(100)
+        assertTrue("the cell keeps the copy made at 120 BPM: slowed down, it plays lower", sink.installs(1) > before)
+    }
+
+    @Test
+    fun anotherSongKeepsTheRemixCellsOrSaysTheyGo() {
+        val vm = open()
+        vm.fillCell()
+        vm.dismissNotice()
+        vm.useSong(song("song-c18-other", "Une autre"))
+        idle(40)
+        val kept = vm.project.value.remix.cell(1) != null
+        val said = vm.notice.value.orEmpty()
+        assertEquals("the Remix cell went without a word (notice: « $said »)", true, kept || said.contains("Remix"))
+    }
+}

@@ -63,6 +63,7 @@ common_base() { # <commit> <commit>
 }
 # The files that are not the same in two commits (sorted, as comm reads them).
 differ() { git diff --name-only "$1" "$2" | sort; }
+mode_of() { git ls-tree --full-tree "$1" -- "$2" | cut -d ' ' -f 1; } # <commit> <file> (nothing: not there)
 zone=""
 trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
 [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF " M $registry")" ] || { echo "The integration workshop has uncommitted changes: commit or set them aside first." >&2; exit 2; }
@@ -142,8 +143,12 @@ for zone in "${zones[@]}"; do
       git show "$read_sha:$f" > "$tdir/o"; git show "$fx:$f" > "$tdir/t"
       git show "$mb:$f" > "$tdir/b" 2>/dev/null || : > "$tdir/b"
       git show "eq/$tour-$zone:$f" > "$tdir/l"
+      # The mode a merge gives: the side that changed it. Any other one was set by hand after the review.
+      mode="$(mode_of "$read_sha" "$f")"
+      [ "$mode" != "$(mode_of "$mb" "$f")" ] || mode="$(mode_of "$fx" "$f")"
       same=0
-      if [ "$f" = docs/audits/ultra/corrections.tsv ]; then
+      if [ "$(mode_of "eq/$tour-$zone" "$f")" != "$mode" ]; then :
+      elif [ "$f" = docs/audits/ultra/corrections.tsv ]; then
         # The register is a set of lines: the team's copy must hold all of fx-int's lines and nothing beyond fx-int's and the reviewed ones.
         sort -u "$tdir/t" > "$tdir/ts"; sort -u "$tdir/o" "$tdir/t" > "$tdir/us"; sort -u "$tdir/l" > "$tdir/ls"
         [ -z "$(comm -23 "$tdir/ts" "$tdir/ls")" ] && [ -z "$(comm -23 "$tdir/ls" "$tdir/us")" ] && same=1

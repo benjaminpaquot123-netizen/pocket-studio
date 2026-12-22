@@ -42,7 +42,6 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.i18n.tr
@@ -274,6 +273,12 @@ internal class SpotNode(
 /** How many steps a « ? » label may slide each way along a side of its control. */
 private const val SLIDES = 6
 
+/** How many orders the « ? » labels are placed in, the best one kept. */
+private const val ORDERS = 6
+
+/** How many widths are tried between a « ? » label's widest and its narrowest. */
+private const val WIDTHS = 12
+
 /** How thick the stroke from a « ? » label to its control is. */
 private val LINE = 2.dp
 
@@ -361,7 +366,8 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                 sorted.forEach { item ->
                     Text(
                         item.second, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.Black,
-                        maxLines = 3, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        // T17-80: as many lines as its words take (a narrow shape is taller): never ended by « … ».
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         modifier = Modifier.testTag("help_label_" + (ids[item] ?: "")).widthIn(max = 150.dp)
                             .background(Neon.Amber, RoundedCornerShape(8.dp)).padding(horizontal = 5.dp, vertical = 3.dp),
                     )
@@ -389,12 +395,13 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
             val loose = Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight)
             val frames = sorted.mapIndexed { i, (r, _) -> measurables[i].measure(Constraints.fixed(r.width.roundToInt(), r.height.roundToInt())) }
             val texts = measurables.subList(2 * sorted.size, measurables.size - 1)
-            // A label's shapes: its words on as few lines as they take, else as narrow as its longest word (a tab, a small button).
+            // A label's shapes: its words on as few lines as they take, then the narrowest of each number of lines more,
+            // down to its longest word (a tab, a small button).
             val shapes = texts.map { t ->
                 fun shape(w: Int) = Size(w.toFloat(), t.minIntrinsicHeight(w).toFloat())
                 val wide = min(t.maxIntrinsicWidth(Constraints.Infinity), 150.dp.roundToPx())
                 val narrow = min(t.minIntrinsicWidth(Constraints.Infinity) + 1, wide)
-                listOf(shape(wide), shape((wide + narrow) / 2), shape(narrow)).distinct()
+                (0..WIDTHS).map { shape(wide - (wide - narrow) * it / WIDTHS) }.groupBy { it.height }.values.map { same -> same.minBy { it.width } }
             }
             val chips = measurables.last().measure(loose)
             val width = constraints.maxWidth.toFloat()
@@ -466,7 +473,11 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                 }
             }.map { it.translate(it.left.roundToInt() - it.left, it.top.roundToInt() - it.top) }
             // Else over a corner of another control at most: never on its middle, where its icon or word is.
-            fun middle(o: Rect) = o.deflate(max(0f, min(o.width, o.height) * 0.3f - 3.dp.toPx()))
+            // A wide bar's words start at its end (the Guide's): its ends are kept too.
+            fun middle(o: Rect) = max(0f, min(o.width, o.height) * 0.3f - 3.dp.toPx()).let { edge ->
+                val side = if (o.width > 3 * o.height) 0f else edge
+                Rect(o.left + side, o.top + edge, o.right - side, o.bottom - edge)
+            }
             val middles = controls.map(::middle)
             // The « ? » that shows and hides the labels: kept whole.
             val otherMiddles = unlabelled.map { (id, r) -> if (id == HELP_BUTTON) r else middle(r) }
@@ -477,37 +488,52 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
             fun free(i: Int, c: Rect) = controls.indices.none { j -> j != i && controls[j].overlaps(c) } && others.none { it.overlaps(c) }
             // T12-75: a place beside the control, even over another's corner, before a free one further out.
             val near = texts.indices.map { i -> beside(i).filter { fits(i, it) }.partition { free(i, it) }.let { (a, b) -> a + b.sortedBy { c -> price(i, c) } } }
-            val spots = arrayOfNulls<Rect>(texts.size)
-            // The label with the fewest places left goes first (the bar's tabs, a corner's button: audit ultra round 3, n° 34, « Volumes »).
-            val left = texts.indices.associateWithTo(HashMap()) { near[it] }
-            while (left.isNotEmpty()) {
-                val i = left.keys.minWith(compareBy({ left.getValue(it).size }, { it }))
-                val spot = left.remove(i)!!.firstOrNull() ?: continue
-                spots[i] = spot
-                left.keys.toList().forEach { j -> left[j] = left.getValue(j).filter { !it.overlaps(spot) } }
-            }
             // Else further out, tied to its control by a stroke that crosses no other label.
             val around = texts.indices.map { i -> lazy(LazyThreadSafetyMode.NONE) { (near[i] + further(i, REACH.toPx()).filter { fits(i, it) }).map { it to price(i, it) }.sortedBy { it.second }.map { it.first } } }
             fun nearest(i: Int, taken: Array<Rect?>, places: List<Rect> = around[i].value): Rect? {
                 val open = places.asSequence().filter { c -> taken.none { it?.overlaps(c) == true } }
                 return open.firstOrNull { c -> linkBetween(c, controls[i]).let { (from, to) -> taken.none { it != null && crosses(from, to, it) } } } ?: open.firstOrNull()
             }
-            for (i in spots.indices) if (spots[i] == null) spots[i] = nearest(i, spots) ?: nearest(i, spots, further(i, null).filter { fits(i, it) }.sortedBy { apart(i, it) })
-            // The last ones placed went far: closer, when the labels in the way find other places without losing more.
+            // The labels [first] choose before the others, then the one with the fewest places left (the bar's tabs, a corner's
+            // button: audit ultra round 3, n° 34, « Volumes »).
+            fun placed(first: List<Int>): Array<Rect?> {
+                val at = arrayOfNulls<Rect>(texts.size)
+                val left = texts.indices.associateWithTo(HashMap()) { near[it] }
+                while (left.isNotEmpty()) {
+                    val i = first.firstOrNull { it in left } ?: left.keys.minWith(compareBy({ left.getValue(it).size }, { it }))
+                    val spot = left.remove(i)!!.firstOrNull() ?: continue
+                    at[i] = spot
+                    left.keys.toList().forEach { j -> left[j] = left.getValue(j).filter { !it.overlaps(spot) } }
+                }
+                for (i in at.indices) if (at[i] == null) at[i] = nearest(i, at) ?: nearest(i, at, further(i, null).filter { fits(i, it) }.sortedBy { apart(i, it) })
+                return at
+            }
             fun cost(at: Array<Rect?>) = at.indices.sumOf { i -> at[i]?.let { c -> price(i, c).let { (it * it).toDouble() } } ?: 1e9 }
+            fun far(at: Array<Rect?>) = at.indices.filter { j -> at[j].let { it == null || price(j, it) > 2 * gap } }.sortedByDescending { j -> at[j]?.let { price(j, it) } ?: Float.MAX_VALUE }
+            // The worst off chooses first the next time (« Plus » lying down: the Guide's label sat in its only place); the best try is kept.
+            var spots = placed(emptyList())
+            var tried = spots
+            val first = ArrayDeque<Int>()
+            for (turn in 1 until ORDERS) {
+                val worst = far(tried).firstOrNull { it !in first } ?: break
+                first.addFirst(worst)
+                tried = placed(first)
+                if (cost(tried) < cost(spots)) spots = tried
+            }
+            // The last ones placed went far: closer, when the labels in the way find other places without losing more.
             repeat(ROUNDS) {
-                for (i in spots.indices.filter { j -> spots[j].let { it == null || price(j, it) > 2 * gap } }.sortedByDescending { j -> spots[j]?.let { price(j, it) } ?: Float.MAX_VALUE }) {
+                for (i in far(spots)) {
                     val now = spots[i]?.let { price(i, it) } ?: Float.MAX_VALUE
                     var best = cost(spots)
                     for (c in around[i].value.asSequence().takeWhile { price(i, it) < now }.take(TRIES)) {
-                        val tried = spots.copyOf().also { it[i] = c }
+                        val moved = spots.copyOf().also { it[i] = c }
                         val inTheWay = spots.indices.filter { j -> j != i && spots[j]?.overlaps(c) == true }
-                        inTheWay.forEach { tried[it] = null }
-                        inTheWay.sortedBy { around[it].value.size }.forEach { tried[it] = nearest(it, tried) }
-                        val total = cost(tried)
+                        inTheWay.forEach { moved[it] = null }
+                        inTheWay.sortedBy { around[it].value.size }.forEach { moved[it] = nearest(it, moved) }
+                        val total = cost(moved)
                         if (total < best) {
                             best = total
-                            tried.copyInto(spots)
+                            moved.copyInto(spots)
                         }
                     }
                 }

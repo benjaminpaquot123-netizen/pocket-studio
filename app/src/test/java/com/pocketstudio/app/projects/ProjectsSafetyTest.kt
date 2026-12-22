@@ -42,7 +42,7 @@ class ProjectsSafetyTest {
         waitFor("the refusal") { vm.state.value.message != null }
         // FIX-L34: the words follow the catalogue (L34 says « morceau »), the refusal itself is what counts.
         assertEquals(
-            com.pocketstudio.model.i18n.tr("Le projet n'a pas pu être sauvegardé (appareil plein ?) : libère de la place (la corbeille peut se vider), puis réessaie."),
+            com.pocketstudio.model.i18n.tr("Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place (la corbeille peut se vider), puis réessaie."),
             vm.state.value.message,
         )
         assertTrue(vm.state.value.message!!.startsWith("Le morceau n'a pas pu être sauvegardé"))

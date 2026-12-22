@@ -15,6 +15,7 @@ N'attend pas le tour 17 ; part quand les lots de la vague d'avant qui tiennent l
 9. **T10-Acid** (détail, doute) Sur tablette couchée, l'écran Acid remplit la largeur, sans case géante ni texte coupé. Où : Code présent (A/acid/AcidScreen.kt:328-329, 476), aucun test en tablette couchée. Tests anciens : Tour11SAcidHeaderTest.
 10. **SONS-45** (détail, doute) En chinois et en hindi, le lecteur d'écran dit un nom parlant pour la sous-basse. Où : Chaque curseur a un nom (A/synth/SynthScreen.kt:957, U/Components.kt:432) ; restent « Sub 贝斯 » (I/zh-CN/synth.json:213) et « Sub बेस ».
 11. **SONS-31-SUITE** (détail) Quand deux notes n'en font plus qu'une après un déplacement, la note qui reste est encore choisie. Où : A/synth/PianoRoll.kt:439 ne garde dans la sélection que les notes identiques ; la note réunie a une autre longueur ou une autre force (PM/Notes.kt `merged`, vers 118, à lire seulement). Tests anciens : les `RepRvm*Test` de SONS-31 à garder verts.
+12. **ACCORDS-DE** (détail, reste de REP-BARRES) En allemand, police à 200 %, « Akkord-Pads » se lit en entier. Où : A/synth/SynthScreen.kt:609.
 
 Détail de chaque ligne : `T17-…` dans `docs/audits/ultra/tri-tour17/TRI.md` ; les autres dans `docs/audits/ultra/prep-reparations/R1-tuto.md`, `R3-instruments.md` (chercher l'identifiant).
 

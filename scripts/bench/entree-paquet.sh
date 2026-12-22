@@ -34,7 +34,9 @@
 # pieces: rejeux-1…n (18 replays at most each, with one self-test), filtres (the zones' test filters), traces (after
 # those: the portal's traces, pushed on the packet), prevol-garde, prevol-modele, prevol-classes, and prevol-controles,
 # last, on the final head (it reads docs/). A later commit of notes alone keeps the other pieces, unless a replay or a
-# document that a Gradle test reads changed.
+# document that a Gradle test (or, for the replays, the self-test) reads changed.
+# Code of the packet that came by no zone and not by the integration is refused, unless the packet's card says why:
+# « correction: <sha> <raison> », a line written by hand in docs/audits/ultra/portes/<packet>.txt.
 # Exit: 0 green; 1 red (pre-flight, CI after its one rerun, judge, screenshots; with --nuit, a red night); 2 refused or
 # usage; 3 the CI did not appear or is still running after PS_CI_ATTENTE_MAX minutes; 4 GitHub could not be read.
 # Green: the last lines give the merge to type (« Merge package <branch> <sha> (CI <n> green) into integration »): the
@@ -57,6 +59,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 
@@ -170,9 +173,9 @@ def preflight_steps(text):
              ["bash", "scripts/bench/gradle-file.sh", ":app:testDebugUnitTest", *tests, "--continue"])]
 
 
-def last_lines(text):
+def last_lines(text, *also):
     lines = text.strip().splitlines()
-    red = [line for line in lines if "ROUGE" in line or line.startswith("rouge : ") or line.rstrip().endswith("FAILED")]
+    red = [line for line in lines if "ROUGE" in line or line.startswith(also) or line.rstrip().endswith("FAILED")]
     return "\n".join((red or lines)[-25:])
 
 
@@ -199,6 +202,11 @@ BATCH = 18  # one self-test (about 20 min) serves them all: a second piece pays 
 TRACES = "traces"
 PORTAL = ["bash", "scripts/bench/fusion-equipes.sh"]
 PROOFS = ("selftest.ok", "selftest-resume.txt", "selftest-chantier.txt")
+GRADLE_RED, JUNIT = "selftest-gradle-echecs.txt", "junit.tar.gz"
+# The repository's real documents that the self-test's own Python tests read (corrections.tsv, read too, is left out: the
+# portal's traces write it).
+SELFTEST_READS = ("docs/audits/ultra/verdicts.tsv", "docs/audits/ultra/carte-ecrans.tsv", "docs/AIDE-FUSIONS-TESTS.md",
+                  "docs/audits/GABARIT-RAPPORT-TESTEUR.md", "docs/audits/ultra/tour-5-")
 # The gate's own knobs that change where a step waits, never what it plays (PS_TOY_: the tests' stand-ins). Every other
 # PS_ variable is taken out of a piece's environment.
 KEPT = ("PS_GRADLE_LOCK", "PS_MEM_MIN_GB", "PS_STALL_MIN", "PS_SELFTEST_LOAD", "PS_INTEGRATION", "PS_PAQUET_DATE", "PS_TOY_")
@@ -217,17 +225,22 @@ def stamp_ref(branch, piece):
 
 
 def read_card(rev, branch):
-    """The packet's card at that commit: {"zones": [(tour, zone, merge)], "filtres": [(tour, zone, filter)]}."""
+    """The packet's card at that commit: {"zones": [(tour, zone, merge)], "filtres": [(tour, zone, filter)],
+    "corrections": [(sha, reason)]}."""
     text = git("show", f"{rev}:{card_path(branch)}")
     if text is None:
         raise Stop(2, f"REFUSÉ : le paquet n'a pas de fiche ({card_path(branch)}) : l'ouvrir par scripts/bench/porte-paquet.sh --large {branch} <tour> <zones>.")
     lines = [line for line in text.splitlines() if line.strip() and not line.startswith("#")]
-    odd = [line for line in lines if not re.match(r"(paquet|depart|zone|filtre): \S", line)]
+    odd = [line for line in lines if not re.match(r"(paquet|depart|zone|filtre|correction): \S", line)]
     if odd:
         raise Stop(2, f"REFUSÉ : la fiche {card_path(branch)} a une ligne qui ne se lit pas (« {odd[0]} »).")
     rows = [line.split(": ", 1) for line in lines]
     card = {"zones": [tuple(v.split()) for k, v in rows if k == "zone"],
-            "filtres": [tuple(v.split(" ", 2)) for k, v in rows if k == "filtre"]}
+            "filtres": [tuple(v.split(" ", 2)) for k, v in rows if k == "filtre"],
+            "corrections": [tuple(v.split(" ", 1)) for k, v in rows if k == "correction"]}
+    vague = [c for c in card["corrections"] if len(c) != 2 or not re.fullmatch(r"[0-9a-f]{7,40}", c[0]) or not c[1].strip()]
+    if vague:
+        raise Stop(2, f"REFUSÉ : la fiche {card_path(branch)} a une correction sans son commit ou sans sa raison (« correction: {' '.join(vague[0])} »).")
     if [v for k, v in rows if k == "paquet"] != [branch] or not card["zones"] or any(len(z) != 3 for z in card["zones"] + card["filtres"]):
         raise Stop(2, f"REFUSÉ : la fiche {card_path(branch)} n'est pas celle de {branch}, ou elle est illisible.")
     return card
@@ -301,6 +314,28 @@ def tampon_line(verb):
     return r.stdout
 
 
+def stamp_files(ref, folder):
+    """Writes the files of a stamp's commit in that folder, byte for byte."""
+    for row in read_git(f"le tampon {ref}", "ls-tree", ref).splitlines():
+        meta, name = row.split("\t", 1)
+        if meta.split()[1] == "blob":
+            with open(os.path.join(folder, name), "wb") as f:
+                f.write(subprocess.run(["git", "-C", ROOT, "cat-file", "blob", meta.split()[2]], capture_output=True).stdout)
+
+
+def unpack(folder, lot):
+    """A lot as the self-test left it, from the proofs of a stamp; False without its JUnit results."""
+    for name in (*PROOFS, GRADLE_RED):
+        if os.path.isfile(os.path.join(folder, name)):
+            shutil.copy(os.path.join(folder, name), os.path.join(lot, name))
+    try:
+        with tarfile.open(os.path.join(folder, JUNIT)) as t:
+            t.extractall(lot, filter="data")
+    except (OSError, EOFError, tarfile.TarError):
+        return False
+    return os.path.isdir(os.path.join(lot, "junit"))
+
+
 def replays_fault(folder, ids, code):
     """Why the proofs of a replay piece do not hold, or None."""
     def text(name):
@@ -315,7 +350,33 @@ def replays_fault(folder, ids, code):
         return "pas de résumé vert du self-test (selftest-resume.txt)"
     if not {f"resume: {seal}", f"code: {code}"} <= set(text("selftest.ok").splitlines()):
         return "le self-test joint n'est pas celui de ce code (selftest.ok)"
+    with tempfile.TemporaryDirectory() as lot:
+        if not unpack(folder, lot) or tampon("resultats", lot).returncode != 0:
+            return "les résultats du self-test (junit) manquent ou ne donnent pas ce résumé vert"
     return None
+
+
+def empty_filters(rev, patterns):
+    """The test filters no class of that commit answers to (the opening's own check, scripts/bench/porte-paquet.sh)."""
+    found = read_git("les classes de tests", "grep", "-I", "-E",
+                     r"^(package |\s*((abstract|open|internal|private|public|data|sealed|final|static)\s+)*(class|object)\s+[A-Z])",
+                     rev, "--", "app/src/test*/**.kt", "app/src/test*/**.java", none=(1,))
+    decl = re.compile(r"^\s*(?:(?:abstract|open|internal|private|public|data|sealed|final|static)\s+)*(?:class|object)\s+([A-Z]\w*)")
+    rows = [line.split(":", 2)[1:] for line in found.splitlines()]
+    package = {path: text[8:].strip().rstrip(";").strip("`") + "." for path, text in rows if text.startswith("package ")}
+    classes = {package.get(path, "") + m.group(1) for path, text in rows for m in [decl.match(text)] if m}
+
+    def matches(p):
+        head, _, last = p.rpartition(".")
+        forms = [p] + ([head] if head and last[:1].islower() and "*" not in last else [])  # « class.method »: the class part
+        regexes = [re.compile(".*".join(re.escape(x) for x in f.split("*"))) for f in forms]
+        simple = p.split(".")[0] if "*" not in p and p[:1].isupper() else None
+        return any(any(r.fullmatch(c) for r in regexes) or simple == c.rsplit(".", 1)[-1] for c in classes)
+    return [p for p in dict.fromkeys(patterns) if not matches(p)]
+
+
+def empty_words(patterns):
+    return "filtre(s) de tests sans aucune classe : " + " ".join(f"« {p} »" for p in patterns)
 
 
 def documents_read(rev):
@@ -330,11 +391,7 @@ def piece_fault(branch, piece, cmds, head, code):
     if not git("rev-parse", "-q", "--verify", f"{ref}^{{commit}}"):
         return "pas joué", False
     with tempfile.TemporaryDirectory() as d:
-        for row in read_git(f"le tampon de {piece}", "ls-tree", ref).splitlines():
-            meta, name = row.split("\t", 1)
-            if meta.split()[1] == "blob":
-                with open(os.path.join(d, name), "wb") as f:
-                    f.write(subprocess.run(["git", "-C", ROOT, "cat-file", "blob", meta.split()[2]], capture_output=True).stdout)
+        stamp_files(ref, d)
         r = tampon("morceau-verifie", d, branch, piece, code)
         if r.returncode != 0:
             return (r.stdout.strip() or r.stderr.strip() or "tampon illisible"), r.returncode == 3
@@ -348,6 +405,7 @@ def piece_fault(branch, piece, cmds, head, code):
             if fault:
                 return fault, False
         took = next((line[7:] for line in said if line.startswith("duree: ")), "?")
+        took += ", mode boost" if any(line.startswith("boost: ") for line in said) else ""
     if subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", played_on, head], capture_output=True).returncode != 0:
         return f"joué sur un commit absent du paquet ({played_on[:9]})", False
     if piece == "prevol-controles" and played_on != head:
@@ -360,6 +418,9 @@ def piece_fault(branch, piece, cmds, head, code):
         moved = [n for n in changed if n.startswith(REPLAYS + "/") and not n.startswith(REPLAYS + "/_")]
         if moved:
             return f"un rejeu a changé depuis ({moved[0]}) : à rejouer", False
+        read = [n for n in changed if n.startswith(SELFTEST_READS)]
+        if read:
+            return f"un document lu par le self-test a changé depuis ({read[0]}) : à rejouer", False
     elif piece != TRACES:
         read = documents_read(head)
         moved = [n for n in changed if n.startswith(tuple(read))]
@@ -375,13 +436,37 @@ def stamp_subject(branch, piece, verdict, code):
 
 
 def packet_faults(branch, card, base, head):
-    """The card against the history: every zone of the packet is on the card, merged, and traced."""
+    """The card against the history: every zone of the packet is on the card, merged, and traced; no other
+    code came in, save the integration's own and the corrections the card tells."""
     out = []
     known = set(card["zones"])
+    merges = {m for _, _, m in card["zones"]}
     for line in read_git("l'histoire du paquet", "log", "--first-parent", "--format=%H %s", f"{base}..{head}").splitlines():
         m = re.match(r"(\w+) Merge team (\S+) of (\S+) \(audit ultra\)", line)
         if m and (m.group(3), m.group(2), m.group(1)) not in known:
             out.append(f"la zone {m.group(2)} ({m.group(3)}) est fusionnée ({m.group(1)[:9]}) sans être dans la fiche du paquet")
+            continue
+        sha, _, subject = line.partition(" ")
+        if sha in merges:
+            continue
+        second = git("rev-parse", "-q", "--verify", f"{sha}^2")
+        if second and subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", second, base], capture_output=True).returncode == 0:
+            # The integration merged into the packet: only what the merge itself wrote (a conflict settled by hand) is new.
+            moved = read_git("une fusion de l'intégration", "show", "--remerge-diff", "--format=", "--name-only", sha, "--", ".", ":!docs").split("\n")
+        else:
+            moved = read_git("le code d'un commit du paquet", "diff", "--name-only", "--no-renames", f"{sha}^1", sha, "--", ".", ":!docs").split("\n")
+        moved = [n for n in moved if n]
+        if not moved:
+            continue
+        why = next((reason for c, reason in card["corrections"] if sha.startswith(c)), None)
+        if why:
+            say(f"correction directe {sha[:9]} déclarée dans la fiche : {why}")
+        else:
+            out.append(f"le commit {sha[:9]} (« {subject} ») change du code ({moved[0]}) sans relecture ni portail : le passer par "
+                       f"une zone, ou le déclarer dans {card_path(branch)} (« correction: {sha[:9]} <raison> »)")
+    none = empty_filters(head, [f for _, _, f in card["filtres"]])
+    if none:
+        out.append(empty_words(none))
     for tour, zone, merge in card["zones"]:
         if subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", merge, head], capture_output=True).returncode != 0:
             out.append(f"la zone {zone} ({tour}) de la fiche n'est pas dans le paquet")
@@ -462,11 +547,18 @@ def push_stamp(branch, piece, folder, head, verdict, code):
 def piece_env(**more):
     env = {k: v for k, v in os.environ.items()
            if not (k.startswith(("PS_", "ORG_GRADLE_PROJECT_")) or k == "GRADLE_ARGS") or k.startswith(KEPT)}
+    if env.get("PS_SELFTEST_LOAD") == "0":  # (the self-test without its load test: not the whole piece)
+        del env["PS_SELFTEST_LOAD"]
     return dict(env, **more)
 
 
+def boost():
+    return {"PS_JUGE_BOOST": "1"} if os.environ.get("PS_JUGE_BOOST") == "1" else {}
+
+
 def play_traces(branch, card, head, code, log):
-    """The portal's own « traces » step on the packet's merges, from the stamps of the replays; pushes the packet."""
+    """The portal's own « traces » step on the packet's merges, from the stamps of the replays; pushes the packet.
+    The boost mode (PS_JUGE_BOOST) reaches this piece alone: the portal itself wants its live line in EN-COURS.md."""
     fetch_stamps(branch)
     pieces = pieces_of(head, card)
     before = [p for p in pieces if p.startswith("rejeux-") or p == "filtres"]
@@ -477,6 +569,9 @@ def play_traces(branch, card, head, code, log):
         local = git("rev-parse", "-q", "--verify", f"refs/heads/eq/{tour}-{zone}")
         if local and local != git("rev-parse", f"{merge}^2"):
             raise Stop(2, f"REFUSÉ : la branche locale eq/{tour}-{zone} ({local[:9]}) n'est pas à la tête fusionnée dans le paquet : la renommer ici, puis rejouer {TRACES}.")
+    kept = [z for t, z, m in card["zones"] if traced("HEAD", t, z, m)]
+    if kept:
+        say(f"traces gardées, pas refaites (le self-test qu'elles portent est celui de leur premier passage) : {' '.join(kept)}")
     for tour in dict.fromkeys(t for t, _, _ in card["zones"]):
         zones = [(z, m) for t, z, m in card["zones"] if t == tour and not traced("HEAD", t, z, m)]
         if not zones:
@@ -485,19 +580,20 @@ def play_traces(branch, card, head, code, log):
             def put(name, text):
                 with open(os.path.join(lot, name), "w", encoding="utf-8") as f:
                     f.write(text)
-            put("fusions", "".join(f"{z} {m}\n" for z, m in zones))
+            # (The other rounds' merges still without traces are owed too: the judge must not count them as new gaps.)
+            put("fusions", "".join(f"{z} {m}\n" for z, m in zones)
+                + "".join(f"{t}/{z} {m}\n" for t, z, m in card["zones"] if t != tour and not traced("HEAD", t, z, m)))
             put("tete", git("rev-parse", "HEAD") + "\n")
             put("rejeux.txt", "".join((git("show", f"origin/{stamp_ref(branch, p)}:rejeux.txt") or "") + "\n" for p in before if p != "filtres"))
-            for name in PROOFS:
-                text = git("show", f"origin/{stamp_ref(branch, 'rejeux-1')}:{name}")
-                if text is not None:
-                    put(name, text + "\n")
+            with tempfile.TemporaryDirectory() as got:
+                stamp_files(f"origin/{stamp_ref(branch, 'rejeux-1')}", got)
+                unpack(got, lot)
             for z, m in zones:
                 put(f"filtres-{z}", "".join(f + "\n" for t, zone, f in card["filtres"] if (t, zone) == (tour, z)))
                 if not git("rev-parse", "-q", "--verify", f"refs/heads/eq/{tour}-{z}"):
                     git("branch", "-q", "--no-track", f"eq/{tour}-{z}", f"{m}^2")
             r = subprocess.run([*PORTAL, tour, *(z for z, _ in zones), "--"], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                               env=piece_env(PS_PAQUET_ETAPE="traces", PS_PAQUET_LOT=lot))
+                               env=piece_env(PS_PAQUET_ETAPE="traces", PS_PAQUET_LOT=lot, **boost()))
         if r.returncode != 0:
             return False
     return True
@@ -512,6 +608,9 @@ def play(piece, branch):
     pieces = pieces_of(head, card)
     if piece not in pieces:
         raise Stop(2, f"REFUSÉ : « {piece} » n'est pas un morceau de {branch} (les morceaux : {' '.join(pieces)}).")
+    none = empty_filters(head, [f for _, _, f in card["filtres"]]) if piece == "filtres" else []
+    if none:
+        raise Stop(2, "REFUSÉ : " + empty_words(none))
     clean_workshop()
     before, code = tampon_line("empreinte"), tampon_line("code").strip()
     say(f"{piece} de {branch} ({head[:9]}) : en route")
@@ -531,16 +630,19 @@ def play(piece, branch):
         with open(out, encoding="utf-8", errors="replace") as f:
             said = f.read()
         if piece.startswith("rejeux-"):
-            for name in PROOFS:
+            for name in (*PROOFS, GRADLE_RED):
                 if os.path.isfile(os.path.join(work, name)):
                     shutil.copy(os.path.join(work, name), os.path.join(folder, name))
+            if os.path.isdir(os.path.join(work, "junit")):
+                with tarfile.open(os.path.join(folder, JUNIT), "w:gz") as archive:
+                    archive.add(os.path.join(work, "junit"), "junit", filter=lambda i: i if i.isdir() or i.name.endswith(".xml") else None)
             fault = replays_fault(folder, pieces[piece][0][2:], code) if green else None
             green = green and not fault
         if piece == TRACES:
             if not green:
                 subprocess.run(["git", "-C", ROOT, "merge", "--abort"], capture_output=True)
                 if subprocess.run(["git", "-C", ROOT, "reset", "-q", "--keep", head]).returncode != 0:
-                    raise Stop(2, f"REFUSÉ : traces rouges, et le retour à {head[:9]} perdrait des changements : à régler à la main.\n" + last_lines(said))
+                    raise Stop(2, f"REFUSÉ : traces rouges, et le retour à {head[:9]} perdrait des changements : à régler à la main.\n" + last_lines(said, "rouge : "))
             elif tampon_line("code").strip() != code:
                 raise Stop(2, "REFUSÉ : les traces ont changé du code : rien n'est poussé.")
             else:
@@ -551,12 +653,13 @@ def play(piece, branch):
             before = tampon_line("empreinte")
         seconds = int(time.time() - t)
         with open(os.path.join(folder, "joue.txt"), "w", encoding="utf-8") as f:
-            f.write("".join(f"joue: {shlex.join(c)}\n" for c in pieces[piece]) + f"duree: {seconds} s\n")
+            f.write("".join(f"joue: {shlex.join(c)}\n" for c in pieces[piece]) + f"duree: {seconds} s\n"
+                    + ("boost: actif (PS_JUGE_BOOST)\n" if piece == TRACES and boost() else ""))
         mark = os.path.join(work, "empreinte")
         with open(mark, "w", encoding="utf-8") as f:
             f.write(before)
         verdict = "vert" if green else "rouge"
-        r = tampon("morceau-ecris", folder, mark, branch, piece, verdict)
+        r = tampon("morceau-ecris", folder, mark, branch, piece, verdict, code)
         if r.returncode != 0:
             raise Stop(2, f"REFUSÉ : {(r.stderr.strip().splitlines() or ['tampon.sh a échoué'])[-1]}")
         try:
@@ -565,9 +668,9 @@ def play(piece, branch):
             if green:
                 raise
             raise Stop(1, f"ROUGE : {piece} de {branch}, en {seconds} s, et son tampon rouge n'est pas parti (un ancien tampon vert "
-                          f"peut rester : ne pas lancer l'entrée avant de l'avoir rejoué).\n{e.text}\n" + (fault or last_lines(said)))
+                          f"peut rester : ne pas lancer l'entrée avant de l'avoir rejoué).\n{e.text}\n" + (fault or last_lines(said, "rouge : ")))
     if not green:
-        raise Stop(1, f"ROUGE : {piece} de {branch}, en {seconds} s, tampon rouge poussé :\n" + (fault or last_lines(said)))
+        raise Stop(1, f"ROUGE : {piece} de {branch}, en {seconds} s, tampon rouge poussé :\n" + (fault or last_lines(said, "rouge : ")))
     say(f"VERT : {piece} de {branch}, en {seconds} s, tampon poussé sur {stamp_ref(branch, piece)}")
     return 0
 
@@ -613,7 +716,10 @@ def night(launch_it=True):
 def entry(branch, together, wide=False):
     if wide:
         fetch_packet(branch)
-        subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", f"+refs/heads/{INTEGRATION}:refs/remotes/origin/{INTEGRATION}"], capture_output=True)
+        r = subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", f"+refs/heads/{INTEGRATION}:refs/remotes/origin/{INTEGRATION}"],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise Stop(2, f"REFUSÉ : origin ne donne pas {INTEGRATION} ({(r.stderr.strip().splitlines() or ['git fetch'])[-1]}).")
     if wide or os.environ.get("PS_ENTREE_SANS_FETCH") != "1":
         r = subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", INTEGRATION, branch], capture_output=True, text=True)
         if r.returncode != 0:

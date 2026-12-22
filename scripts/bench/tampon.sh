@@ -19,7 +19,8 @@
 #   scripts/bench/tampon.sh resultats <lot> [<root> [<summary>]] -> exit 0 when the stamp seals the lot's JUnit results, and they
 #                                                   give its green summary (classes expected: those of root's sources)
 # Lot REP-BANC-PORTE-LARGE: the stamp of one piece of a packet's gate, played on any machine (entree-paquet.sh --morceau).
-#   scripts/bench/tampon.sh morceau-ecris <folder> <fingerprint file> <packet> <piece> <vert|rouge>  -> <folder>/tampon.txt
+#   scripts/bench/tampon.sh morceau-ecris <folder> <fingerprint file> <packet> <piece> <vert|rouge> [<code before>]  -> <folder>/tampon.txt
+#     (the code changed during the piece: a green one gets no stamp; a red one is written with the code it started on)
 #   scripts/bench/tampon.sh morceau-verifie <folder> <packet> <piece> <code>  -> 0 green; 3 red; 1 refused (the reason, said)
 # It names the packet, the piece, the commit (« tete: ») and the code played, the verdict, and the sha256 of every other
 # file of the folder (the piece's proofs); « sceau: » seals the lines above it. No stamp when the code moved since the
@@ -46,7 +47,7 @@ code_of() {
         case "$meta" in 160000\ *) ;; *) continue ;; esac
         [ -d "$path" ] && [ -z "$(GIT_INDEX_FILE="$idx" git ls-files -- "$path")" ] || continue
         meta="${meta#* }"
-        GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "160000,${meta%% *},$path" || return 1
+        GIT_INDEX_FILE="$idx" git update-index --add --cacheinfo "160000,${meta%% *},$path" || { rm -f "$idx"; return 1; }
       done < <(git ls-files -s -z -- . ':!docs') \
       && GIT_INDEX_FILE="$idx" git write-tree
   } || rc=1
@@ -102,8 +103,9 @@ case "${1:?empreinte|code|ecris|verifie|resultats|morceau-ecris|morceau-verifie}
     green_summary "$lot_abs" ;;
   morceau-ecris) fp="${3:?fingerprint file}"; verdict="${6:?vert|rouge}"
     case "$verdict" in vert|rouge) ;; *) echo "vert|rouge" >&2; exit 2 ;; esac
-    [ "$(cat "$fp")" = "$(here)" ] || { echo "tampon : le code a changé pendant le morceau $5 : pas de tampon" >&2; exit 1; }
-    code="$(code_of)"
+    if [ "$(cat "$fp")" = "$(here)" ]; then code="$(code_of)"
+    elif [ "$verdict" = rouge ] && [ -n "${7:-}" ]; then code="$7"
+    else echo "tampon : le code a changé pendant le morceau $5 : pas de tampon" >&2; exit 1; fi
     { echo "paquet: $4"; echo "morceau: $5"; echo "tete: $(head -1 "$fp")"; echo "code: $code"; echo "verdict: $verdict"
       piece_files "$lot_abs"; echo "date: $(date -u +%FT%TZ)"; } > "$lot_abs/tampon.txt"
     echo "sceau: $(sum "$lot_abs/tampon.txt")" >> "$lot_abs/tampon.txt" ;;

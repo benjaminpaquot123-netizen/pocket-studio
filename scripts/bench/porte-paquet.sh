@@ -137,6 +137,7 @@ if [ -n "$packet" ]; then
   back() {
     git merge --abort 2> /dev/null || true
     git reset -q --keep "$start" || refuse "$1 ; retour à ${start:0:9} impossible sans perdre des changements (ci-dessus) : à régler à la main."
+    git cat-file -e "$start:$card" 2> /dev/null || rm -f "$card"
     refuse "$1 ; retour à ${start:0:9}, rien n'est poussé."
   }
   PS_PAQUET_ETAPE=fusion PS_PAQUET_LOT="$paquet" "${portal[@]}" || back "une fusion a échoué (la zone est nommée ci-dessus)"

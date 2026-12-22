@@ -156,6 +156,8 @@ class PadLiveActions(
     val setMode: (pad: Int, PadMode) -> Unit = { _, _ -> },
     val setGroup: (pad: Int, Int) -> Unit = { _, _ -> },
     val setBeats: (pad: Int, Int) -> Unit = { _, _ -> },
+    /** LP-34: the pad's own name (a take renamed). */
+    val setName: (pad: Int, String) -> Unit = { _, _ -> },
     val setGain: (pad: Int, Float) -> Unit = { _, _ -> },
     val clear: (pad: Int) -> Unit = {},
     val stopAll: () -> Unit = {},
@@ -324,7 +326,8 @@ fun PadLiveScreen(
             if (!bannerOnly && offerShown) PackUndoLine(packOffer!!.first) { packUndo.drop(); actions.undo() }
             if (!bannerOnly && !offerShown && ui.busy == null) ui.message?.let { PadLiveMessage(it, actions.messageShown) }
             if (!bannerOnly && !offerShown && ui.busy == null && ui.message == null) playSaid?.let { PadLiveMessage(it) { playSaid = null } }
-            if (!bannerOnly && !offerShown && ui.takeDone) PerfLine(ui, actions)
+            // LP-06: a message has the room alone while it lasts (with this line, it was written over the last row of pads).
+            if (!bannerOnly && !offerShown && ui.takeDone && (ui.busy != null || ui.message == null && playSaid == null)) PerfLine(ui, actions)
         }
         if (!lying) {
             val notesShown = banner != null || ui.busy != null || ui.message != null || playSaid != null || ui.takeDone || offerShown
@@ -353,8 +356,13 @@ fun PadLiveScreen(
                 top = { PadLiveTop(ui, actions, more, held, roomed = true) },
                 more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) } },
                 bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
-                // « Plus » open, its row takes the room first: the challenge keeps its whole height, as before.
-                minPads = if (ui.challenge != ChallengeUi.Off && !more) padsKept(LocalDensity.current.fontScale) else 0.dp,
+                // T12-82: « Plus » open, its row takes the room first, but the pads keep a size a finger can touch.
+                minPads = when {
+                    ui.challenge == ChallengeUi.Off -> 0.dp
+                    more -> PADS_TOUCH_ROW * 4 + 8.dp * 3 + if (notesShown) NOTES_ROOM else 0.dp
+                    else -> padsKept(LocalDensity.current.fontScale)
+                },
+                minTop = if (ui.challenge != ChallengeUi.Off && more) CHALLENGE_KEPT else 0.dp,
             )
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -385,7 +393,7 @@ fun PadLiveScreen(
     settingsOf?.let { pad ->
         val clip = ui.pads.at(pad)
         if (clip == null) settingsOf = null
-        else PadSettingsSheet(pad, clip, actions, close = { settingsOf = null })
+        else PadSettingsSheet(pad, clip, actions, beatsPerBar = ui.beatsPerBar, close = { settingsOf = null })
     }
     (ui.played as? PlayedTakeUi.Done)?.let { PlayedTakeSheet(it.bars, ui.emptyPad, actions) }
 }
@@ -474,6 +482,12 @@ private fun padsKept(fontScale: Float): Dp = PADS_KEPT_ROW * fontScale.coerceAtL
 
 private val PADS_KEPT_ROW = 64.dp
 
+/** T12-82: the least height of a pad under a finger, whatever is open around. */
+private val PADS_TOUCH_ROW = 48.dp
+
+/** T12-82: what the challenge keeps in sight then, its title and its close button (the rest scrolls). */
+private val CHALLENGE_KEPT = 58.dp
+
 /**
  * Upright: the bar, the pages, the pads, then under them the effects or the challenge ([top]), « Plus » and the big red
  * button's row. Lot F45, LP-58: the challenge (scrolling) gives the pads at least [minPads] (it squeezed them until their
@@ -488,9 +502,10 @@ private fun PadLiveUpright(
     more: @Composable () -> Unit,
     bottom: @Composable () -> Unit,
     minPads: Dp,
+    /** The room [top] keeps before [minPads] is served (a very large text). */
+    minTop: Dp = 0.dp,
 ) {
     androidx.compose.ui.layout.Layout(contents = listOf(bar, page, pads, top, more, bottom), modifier = Modifier.fillMaxSize()) { parts, c ->
-        val gap = 10.dp.roundToPx()
         val w = c.maxWidth
         val loose = androidx.compose.ui.unit.Constraints(maxWidth = w, maxHeight = c.maxHeight)
         val bars = parts[0].map { it.measure(loose) }
@@ -499,8 +514,12 @@ private fun PadLiveUpright(
         val bottoms = parts[5].map { it.measure(loose) }
         val fixed = listOf(bars, pages, mores, bottoms)
         val shown = fixed.count { l -> l.any { it.height > 0 } } + 2
-        val rest = (c.maxHeight - fixed.sumOf { l -> l.maxOfOrNull { it.height } ?: 0 } - gap * (shown - 1)).coerceAtLeast(0)
-        val tops = parts[3].map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceAtLeast(0))) }
+        val left = c.maxHeight - fixed.sumOf { l -> l.maxOfOrNull { it.height } ?: 0 }
+        // T12-82: too short for the pads and [top] both, the rows come closer before the pads get too small.
+        val short = minTop > 0.dp && left - 10.dp.roundToPx() * (shown - 1) < minPads.roundToPx() + minTop.roundToPx()
+        val gap = (if (short) 5.dp else 10.dp).roundToPx()
+        val rest = (left - gap * (shown - 1)).coerceAtLeast(0)
+        val tops = parts[3].map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
         val topH = tops.maxOfOrNull { it.height } ?: 0
         val padsH = (rest - topH).coerceAtLeast(0)
         val grid = parts[2].map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, padsH)) }
@@ -662,7 +681,7 @@ private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions) {
             Modifier.clickable(role = Role.Button, onClick = actions.openTempo).testTag("padlive_tempo"),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("${ui.tempoBpm.toInt()}", style = MonoStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = Neon.Amber)
+            Text("${Math.round(ui.tempoBpm)}", style = MonoStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = Neon.Amber)
             Text(tr("BPM"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary)
         }
         IconButton(onClick = { actions.nudgeTempo(1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_more")) {
@@ -1110,25 +1129,36 @@ private val STOP_ALL_WIDTH = 64.dp
 @Composable
 private fun PerfLine(ui: PadLiveUi, actions: PadLiveActions) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 8.dp)
             .testTag("padlive_perf"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         // Audit ultra round 1, n° 10: « Performan… » was cut (pt-BR, 360 dp): two lines that get smaller before any cut.
         com.pocketstudio.ui.FitText(
-            tr("Perf gardée · %s", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), Modifier.weight(1f).testTag("padlive_perf_text"),
+            tr("Perf gardée · %s", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), Modifier.weight(1.35f).testTag("padlive_perf_text"),
             MaterialTheme.typography.bodyMedium, color = Neon.Acid, fontWeight = FontWeight.Bold, maxLines = 2,
         )
-        androidx.compose.material3.TextButton(onClick = actions.listenTake, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_perf_listen")) {
-            Text(tr("Écouter"), maxLines = 1)
-        }
-        androidx.compose.material3.TextButton(onClick = actions.share, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_perf_share")) {
-            Text(tr("Partager"), maxLines = 1, fontWeight = FontWeight.Bold, color = Neon.Amber)
-        }
+        // LP-55: drawn as buttons (words alone did not look like something to touch).
+        PerfButton(tr("Écouter"), "padlive_perf_listen", main = false, Modifier.weight(0.85f), actions.listenTake)
+        PerfButton(tr("Partager"), "padlive_perf_share", main = true, Modifier.weight(1.1f), actions.share)
         IconButton(onClick = actions.dismissTake, modifier = Modifier.size(44.dp).testTag("padlive_perf_close")) {
             Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
         }
+    }
+}
+
+@Composable
+private fun PerfButton(label: String, tag: String, main: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    val tint = if (main) Neon.Amber else Neon.TextPrimary
+    Box(
+        modifier.height(48.dp).clip(shape).background(if (main) Neon.Amber.copy(alpha = 0.18f) else Neon.Surface)
+            .border(1.dp, tint.copy(alpha = 0.5f), shape)
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 4.dp).testTag(tag),
+        contentAlignment = Alignment.Center,
+    ) {
+        com.pocketstudio.ui.FitText(label, style = MaterialTheme.typography.labelLarge, color = tint, fontWeight = if (main) FontWeight.Bold else null)
     }
 }
 

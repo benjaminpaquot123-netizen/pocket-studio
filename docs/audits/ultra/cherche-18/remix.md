@@ -1377,6 +1377,34 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si le calage a raté faute de mémoire, rallumer « Caler au tempo » réessaie, et me le redit si ça rate encore. »
 - Test : `Cherche18RemixCalageRateTest#switchedOffAndOnItTriesAgain`, `#stillNoMemoryItSaysSoAgain` (témoins verts : `#controlAVolumeMovedTriesNothing`, `#controlWithoutFailureItIsFittedAgain`)
 
+### C18-remix-193 (gêne) : la batterie glisse à côté de la chanson quand son tempo n'est pas rond
+- Écran : Remix, puis Rythme. Gestes : dans un projet vide, choisir une chanson dont le tempo tombe entre deux dixièmes (vieux disque, morceau ralenti ou accéléré : 93,75 BPM), poser une batterie, écouter jusqu'au bout.
+- On voit : calée au début, la batterie s'écarte peu à peu : 128 ms au bout de 4 minutes à 93,75 BPM, 118 ms à 101,25, 94 ms à 127,55 (écart calculé sur le tempo lu par le moteur, l'appli n'est pas jouée ; plus le tempo est lent, plus ça glisse). Une chanson à 90 ou 124 ne bouge pas. Contournement : aucun réglage du tempo lu ; changer le tempo du projet garde l'erreur.
+- Cause : `engine/src/main/cpp/core/Analysis.cpp:100` (tempo arrondi à 0,1 BPM alors que `:65-97` a mesuré une période précise) ; repris tel quel par `rhythm/RhythmViewModel.kt:6849-6853` et `PM/Remix.kt:78`. Sans cette ligne, la même mesure donne 0 ms partout. À la réparation : garder une décimale à l'écran, ne coller au nombre rond que s'il est très proche, revoir les seuils de 0,05 (`PM/Remix.kt:85`, `remix/RemixScreen.kt:823`). Pas C18-remix-108 (pas de 8 échantillons, « Phrases »).
+- Acceptation : « Je mets une chanson dans un projet vide et j'ajoute une batterie : à la fin de la chanson, elle tombe toujours sur le temps. »
+- Test : `engine/host-tests/cherche18_remix_tempo_precis.cpp` (mesure à lancer seule, commande en tête du fichier ; témoins verts : 90 et 124 BPM)
+
+### C18-remix-194 (détail) : « Dans quelle partie ? » montre deux boutons identiques
+- Écran : Remix, atelier des bouts. Gestes : un morceau Intro, Refrain, Couplet, Refrain ; choisir un bout, « Dans une piste ».
+- On voit : deux boutons « Refrain », sans numéro ni mesure, qui mènent à deux endroits ; TalkBack dit deux fois la même chose. Contournement : compter les boutons, ou lire la mesure dite après la pose puis « Annuler ».
+- Cause : `remix/StemBoardRouter.kt:435-438` ne donne que le nom et `remix/WorkshopDock.kt:240-268` l'affiche tel quel ; les autres choix de partie numérotent (`audiotracks/AudioTracksScreen.kt:295`, `:632`, `export/video/VideoSheet.kt:244`). Numéroter dans `DockParts` : `DropOnPartTest` attend les noms seuls de `songParts()`.
+- Acceptation : « Quand une partie revient dans mon morceau, chaque bouton de « Dans quelle partie ? » dit laquelle c'est, avec son numéro. »
+- Test : `Cherche18RemixPartiesJumellesTest#aPartThatComesBackIsToldFromItsTwin` (témoin vert : `#controlTheSecondRefrainIsItsOwnPlace`)
+
+### C18-remix-195 (gêne) : un modèle se télécharge sans regarder s'il y a la place
+- Écran : « Générer » (environ 858 Mo) et Remix (174 Mo). Gestes : téléphone presque plein, lancer le téléchargement du modèle.
+- On voit : le téléchargement démarre sans rien dire et s'arrêtera en route une fois le téléphone plein, le bout déjà reçu restant sur l'appareil (lu, pas joué sur un disque vraiment plein). Contournement : libérer de la place, puis relancer.
+- Cause : `remix/SeparationService.kt:185` (`ensureModel`) et `:196` (`downloadGeneration`) ne regardent jamais la place ; les packs (`library/PackStore.kt:196-199`) et la séparation elle-même (`SeparationService.kt:231`, trop tard) le font. À la réparation : ne compter que ce qui reste à recevoir, sinon une reprise serait refusée à tort. Le texte technique de l'échec est C18-remix-29.
+- Acceptation : « S'il n'y a pas la place pour le modèle, l'appli me le dit avant de commencer, avec le nombre de Mo à libérer. »
+- Test : `Cherche18RemixPlaceModeleTest#theSoundGeneratorsModelIsNotStartedWithoutTheRoomForIt`, `#theSeparationsModelIsNotStartedWithoutTheRoomForIt` (témoin vert : `#controlWithTheRoomTheDownloadStarts`)
+
+### C18-remix-196 (gêne) : l'appli fermée pendant que je refais une mesure, ma voix devient le petit bout chanté
+- Écran : Voix. Gestes : une prise de plusieurs mesures, « Refaire mes. 1-1 », fermer l'appli (balayée) pendant que ça enregistre, rouvrir le projet.
+- On voit : la piste ne joue plus que le bout chanté (1 s au lieu de 6), et le message dit seulement que la dernière prise a été gardée. Contournement : la voix entière est dans « Prises ». Quitter pour l'accueil ou un autre projet attend la fin de la prise, donc rien à craindre là (lu).
+- Cause : ni `TakeVault.Request` ni `PendingTake` (`PM/Takes.kt:27-42`) ne savent que c'est un passage refait ; `rhythm/RhythmViewModel.kt:12881-12886` (`onCleared`) le note comme une prise entière et `rhythm/ProjectOpening.kt:71-90` le pose par `withTake` (`PM/Takes.kt:51-85`), qui remplace tout. Même fin par « ■ » puis appli fermée avant `placePunch`, et par le service (`playback/PlaybackService.kt:183-189`) (lu).
+- Acceptation : « Si l'appli se ferme pendant que je refais un passage de ma voix, je retrouve ma voix entière sur la piste, et ce que je venais de chanter n'est pas perdu. »
+- Test : `Cherche18RemixPassageFermeTest#theWholeTakeStillPlaysWhenTheAppGoesWhileOneBarIsSungAgain` (témoin vert : `#controlAPlainTakeLeftTheSameWayIsOnItsTrack`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1449,6 +1477,10 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 68. Générer, « Sur le Live » : son posé sans tempo, il ne suivrait pas un tempo changé après (`rhythm/RhythmViewModel.kt:2350`, `:8765`) ; même famille que le 94.
 69. Générer : « Une séparation ou un téléchargement est en cours » resterait affiché après la fin de ce travail, jusqu'à un nouveau texte.
 70. Générer, « Annuler » : rien ne changerait à l'écran tant que le calcul n'a pas rendu la main ; durée à mesurer sur un téléphone.
+71. Modèle de « Générer » téléchargé à moitié puis abandonné : « Supprimer le modèle » ne paraît que s'il est complet, la place prise n'est pas rendue (`generate/GenerateScreen.kt:145`, `GenerateFooter`).
+72. Séparer avec un téléphone presque plein : la chanson est décodée dans le cache (`remix/SeparationService.kt:223`) avant que la place soit regardée (`:231`) : texte technique au lieu de « Stockage plein ».
+73. « Versions du morceau » touché juste après une prise ne regarde pas si elle est encore en train de s'écrire (`rhythm/RhythmViewModel.kt:6291`), au contraire de ses voisins ; fenêtre très courte.
+74. « Générer » écrit un tempo entier dans son exemple (« 93 BPM » pour un projet à 93,8 : `GenerateUi.projectBpm`).
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

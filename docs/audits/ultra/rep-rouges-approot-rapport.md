@@ -100,7 +100,7 @@ T17-56 : la phrase « Enregistre tes mouvements de bouton pendant la lecture. »
 
 ## Bilan
 
-54 défauts dans les quatre fiches, 57 tests : 50 rouges, 7 verts. « Déjà fait » : T12-37, REV-L1157, T17-81. Non reproduit : T17-154. Aucun défaut sans test.
+52 défauts dans les quatre fiches, 57 tests : 50 rouges, 7 verts. « Déjà fait » : T12-37, REV-L1157, T17-81. Non reproduit : T17-154. Aucun défaut sans test.
 Ce qui n'est pas vert : les 50 rouges, voulus. Aucune CI ni suite entière lancée : seulement les quatre classes, chacune sur sa branche.
 
 tests: `:app:testDebugUnitTest --tests '*RepApprootRougesTest'` (16 : 12 rouges), `'*RepT17RetourRougesTest'` (16 : 15 rouges), `'*RepT17AnnulerRougesTest'` (15 : 14 rouges), `'*RepT17FeuillesRougesTest'` (10 : 9 rouges)

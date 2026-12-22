@@ -2630,10 +2630,10 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Test rouge : `Cherche18RythmeNumeroRepriseTest#keepingWhatWasPlayedPutsNothingOfADeletedTrackInTheNewOne` (témoin vert : `Cherche18RythmeNumeroRepriseTest#control_keepingWhatWasPlayedOnTheTrackThatStays`)
 
 ### C18-rythme-335 (gêne) La carte de la dernière découpe reste après le départ du son, et taille le son suivant
-- Écran : Sons › Remix, la carte sous « Mettre sur un pad ».
-- Gestes : Poser un bout de voix sur le pad 9 ; retirer le son du pad (ou y mettre un autre son) ; revenir au Remix ; bouger « Début ».
-- Vu : la carte dit toujours « Voix 1 » remplace « Tom médium » sur le pad 9 ; avec un autre son sur le pad, Début, Fin et Fondu coupent cet autre son.
-- Cause : `_remixCut` (RVM:7008) ne retient que le pad et la phrase ; seuls une nouvelle découpe et ↶ (RVM:11264) l’effacent, jamais `removeSample` (8636), un nouveau son (8780) ni un kit (7830) ; `editCut` (7316) agit sur le pad sans regarder ce qu’il porte.
+- Écran : Remix, la carte sous les boutons de « Piocher dans la chanson ».
+- Gestes : Poser un bout de voix sur le pad 9 ; dans Batterie, toucher « Revenir au son Tom médium » (ou donner un autre son au pad) ; revenir au Remix.
+- Vu : son retiré : la phrase « Voix 1 » remplace « Tom médium » sur le pad 9 reste ; autre son : Début, Fin, Fondu et ▶ agissent sur cet autre son.
+- Cause : `_remixCut` (RVM:7010) ne retient que le pad et la phrase ; seuls une nouvelle découpe et ↶ (RVM:11264) l’effacent, jamais `removeSample` (8636), `removeSampleOf` (11002), un nouveau son (8780) ni un kit entier (`putKit`, 7892) ; `editCut` (7316) agit sur le pad sans regarder ce qu’il porte.
 - Acceptation : La carte disparaît dès que le pad ne porte plus la découpe qu’elle nomme ; ses poignées ne touchent jamais un autre son.
 - Tests rouges : `Cherche18RythmeCarteCoupeTest#theCardGoesWhenThePadsSoundIsTakenOff`, `#theCardNeverTrimsAnotherSoundPutOnThePad` (témoin vert : `#control_theCardTrimsItsOwnCut`)
 
@@ -2645,13 +2645,21 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Quitter la page MIDI arrête l’attente : un bouton tourné ensuite garde son rôle.
 - Test rouge : `Cherche18RythmeAssocierTest#aKnobTurnedAfterLeavingThePageIsNotTiedForGood` (témoin vert : `#control_aKnobTurnedOnThePageIsTied`)
 
-### C18-rythme-337 (gêne) Essayer 3/4 puis revenir à 4/4 avance une voix qui commence tard dans sa mesure
+### C18-rythme-337 (détail) Essayer 3/4 puis revenir à 4/4 avance une voix qui commence tard dans sa mesure
 - Écran : Réglages du morceau, la mesure.
 - Gestes : Une voix qui commence au 15e des 16 pas de la mesure (début coupé avec « Garder la sélection ») ; 3/4 ; 4/4.
-- Vu : la voix entre 3 pas trop tôt (0,37 s à 120 BPM) et y reste ; la batterie, elle, retrouve sa place.
+- Vu : la voix entre 3 pas trop tôt (0,37 s à 120 BPM) et y reste, si elle partait dans le dernier temps de la mesure ; la batterie, elle, retrouve sa place.
 - Cause : `withBeatsPerBar` (PM/Scenes.kt:549) ramène la place dans la mesure au dernier pas de la mesure courte et n’en garde rien : 14, 11, 11. Même fonction que 143 (longueurs), autre ligne.
 - Acceptation : Essayer une mesure puis revenir remet chaque enregistrement exactement où il était.
 - Test rouge : `Cherche18RythmeModelAllerRetourMesureTest#aVoiceLateInItsBarComesBackWhereItWas` (témoin vert : `#control_aVoiceOnTheBarLineOrEarlyInItComesBack`)
+
+### C18-rythme-338 (gêne) Pads : « Ajouter une couche » sur un pad rogné coupe aussi le son ajouté, aux marques d'un autre son
+- Écran : Kit, réglages d'un pad, « Couches » (Pro).
+- Gestes : un son posé sur un pad, « Début » et « Fin » réglés pour n'en garder qu'un bout ; « Ajouter une couche » avec un autre son ; frapper fort.
+- Vu : le deuxième son est coupé aux marques du premier. Mesuré au moteur : pad gardé de la moitié aux trois quarts, couche d'une seconde, on en entend 0,25 s (1,00 s sur un pad entier), et ni son début ni sa fin. Rien ne le dit, alors que le pad calé au tempo, lui, prévient.
+- Cause : `Sampler::start` choisit la couche puis `shape` lui applique le début et la fin du pad (Sampler.cpp:225 et 252) ; `PadSamples.pushPads` n'envoie qu'une région par pad (PadSamples.kt:156-170), `PadLayer` n'en a pas (PM/Project.kt:631) et `addPadLayer` ne le regarde pas (RVM:11013).
+- Acceptation : « J'ajoute une couche à un pad rogné : en frappant fort, j'entends mon deuxième son en entier (ou l'appli me dit pourquoi elle ne le prend pas). »
+- Test rouge : `Cherche18RythmeCouchesRogneesTest#aLayerOfATrimmedPadIsNotCutAtItsMarks` (témoin vert : `control_aLayerOfAWholePadIsHeardWhole`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2678,7 +2686,6 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S24. Un instrument téléchargé mis à jour pendant qu'une piste le joue garderait ses anciens sons jusqu'à la réouverture du projet (`loadMultiBanks`, RVM:3297-3361 : un pack déjà en mémoire n'est jamais relu). Pas atteignable aujourd'hui : tous les instruments du dépôt sont en version 1.
 - S25. Clavier : pendant « Écoute des notes… » (un son long), un fichier MIDI importé depuis la page MIDI efface la progression ; l’écoute continue sans se montrer, puis ses notes remplacent celles de la piste (`rhythm/RhythmViewModel.kt:12801-12826` écrit `_transcription`, l’état de l’écoute). Pas de preuve : le décodage ne se retient pas sur la JVM.
 - S26. Clavier, « Sample » : un second fichier importé pendant que le premier se prépare est ignoré sans un mot (`rhythm/RhythmViewModel.kt:3185-3198` ne regarde pas la réponse de `useAsTrackSound`). Pas de preuve : fenêtre d’une seconde ou deux, non mesurée.
-- S27. Réglages MIDI : « Associer un bouton », puis quitter la page sans tourner de bouton : l’attente reste armée, et le prochain bouton tourné est associé au lieu de jouer (`rhythm/RhythmViewModel.kt:2959`, levée seulement en `:2980` ou par « Annuler », `midi/MidiScreen.kt:229`). Pas de preuve : lu, pas joué.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
@@ -2706,4 +2713,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 20 graves, 203 gênes, 109 détails, 22 soupçons
+Total : 20 graves, 203 gênes, 110 détails, 21 soupçons

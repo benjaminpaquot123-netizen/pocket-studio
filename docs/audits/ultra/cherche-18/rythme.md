@@ -2725,6 +2725,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Sur un pad en boucle, « Relâche » agit à l'arrêt de la boucle, ou n'est pas proposée.
 - Test rouge : `Cherche18RythmeRelacheBoucleTest#aLoopingSoundOffersNoSilentRelease` (témoin vert : `#control_aSoundPlayedOnceHasBoth`)
 
+### C18-rythme-347 (détail) 303 : une « Glisse » suivie d’un pas vide dure deux fois et demie trop longtemps dans le fichier MIDI
+- Écran : Acid 303, puis « Créer le fichier MIDI des notes » (Mix)
+- Gestes : Une note avec « Glisse » au pas 1, le pas 2 vide ; créer le fichier MIDI et l’ouvrir dans un autre logiciel. Sans rien régler : la recette « Rétro techno » a deux glisses de ce genre (pas 9 et 15).
+- Vu : Dans l’appli la note s’arrête à la moitié du pas. Dans le fichier elle déborde sur le silence (30 tics au lieu de 12). « Basse en fantôme », dans la grille de notes, la dessine aussi sur un pas entier.
+- Cause : Le moteur ne tient la note que si le pas suivant a une note (`engine/src/main/cpp/core/AcidTrack.cpp:129-136`, `s.slide && next.gate`) ; `acidNotes` (`PM/MidiFile.kt:141`) et `ghostsOf` (`PM/Notes.kt:290`) ne regardent que la glisse. Même oubli dans l’aperçu de la ligne du temps (`acidPreview`, `PM/SongTimeline.kt:80`), non joué.
+- Acceptation : Dans le fichier MIDI comme dans la grille de notes, une note de la 303 s’arrête là où je l’entends s’arrêter.
+- Tests rouges : `Cherche18RythmeModelGlisseTest#aSlideIntoAnEmptyStepStopsInTheFileWhereItIsHeardToStop`, `#theGhostOfASlideIntoAnEmptyStepIsHalfAStep` (témoins verts : note sans glisse, glisse vers une note)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2777,4 +2785,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 20 graves, 209 gênes, 112 détails, 21 soupçons
+Total : 20 graves, 209 gênes, 113 détails, 21 soupçons

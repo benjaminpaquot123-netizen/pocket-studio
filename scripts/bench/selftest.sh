@@ -120,8 +120,7 @@ machine="machine : ${free_gb} Go disque, ${mem_gb} Go mémoire, ${daemons:-0} d�
 # One test of the bench's scripts, once a run (T12-89): « script_test <what> <command…> ».
 script_test() {
   local what="$1" mark; shift
-  mark="$resume_dir/$(printf '%s' "$*" | tr -c 'A-Za-z0-9_
-' '-')"
+  mark="$resume_dir/$(printf '%s' "$*" | tr -c 'A-Za-z0-9_' '-')"
   if [ -f "$mark" ]; then echo "reprise : $what, déjà vert avant la coupure"; return; fi
   "$@" >>"$lot/selftest-scripts.log" 2>&1 || fail "$what (voir $lot/selftest-scripts.log)"
   : > "$mark"

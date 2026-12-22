@@ -26,6 +26,7 @@ import com.pocketstudio.app.projects.ProjectsViewModel
 import com.pocketstudio.app.projects.projectCatalog
 import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.app.ui.AppRoot
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.PadLive
@@ -418,5 +419,60 @@ class RepT17RetourRougesTest {
         val said = words().map { it.lowercase() }
         val missing = listOf("Latence", "Lecture en arrière-plan", "Son de test", "Clavier MIDI").filter { w -> said.none { it.startsWith(w.lowercase()) } }
         assertEquals("T17-72 : absents de Réglages", emptyList<String>(), missing)
+    }
+
+    // --- Found by the fresh review of the lot -------------------------------------------------------
+
+    /** T17-10, its other ways in: the Mode simple's own link of a voice (its row in « Mon morceau »). */
+    @Test
+    fun t17_10_backFromAVoiceOpenedInTheModeSimpleGivesTheSongBack() {
+        h.start(simple = true) { songWithTracks(); addAudioTrack() }
+        tap("tab_simple_Morceau")
+        val row = "simple_track_audio:" + h.vm.project.value.audioTracks.last().id
+        setup(shell.has(row), "la voix n'a pas sa ligne dans « Mon morceau »")
+        play()
+        compose.onNodeWithTag(row).performScrollTo()
+        tap(row)
+        setup(!shell.has(row), "la piste de la voix ne s'ouvre pas")
+        back()
+        assertTrue("T17-10 : voix ouverte de « Mon morceau » en Mode simple, le retour ne le rend pas ; à l'écran : ${seen()}", on(row))
+        assertPlaying("T17-10")
+    }
+
+    /** T17-12, shared from « Mes projets » in the Mode simple: them again, and the mode with them. */
+    @Test
+    fun t17_12_backFromTheOtherFilesGivesMyProjectsBackInTheModeSimple() {
+        h.start(simple = true, launchChoice = true)
+        tap("launch_projects")
+        tap("project_share_song")
+        setup(on("share_sheet"), "« Partager mon morceau » n'ouvre pas la feuille")
+        tap("share_other")
+        setup(!SettingsStore.state.value.simpleMode, "« Autres fichiers » ne passe pas en mode complet")
+        back()
+        assertTrue("T17-12 : « Autres fichiers » ouvert de « Mes projets », le retour ne les rend pas ; à l'écran : ${seen()}", on("projects"))
+        assertTrue("T17-12 : de retour à « Mes projets », le Mode simple est perdu", SettingsStore.state.value.simpleMode)
+    }
+
+    /** T17-12, « Envoyer » of the Mode simple: its « Modifier le morceau » is a button too. */
+    @Test
+    fun t17_12_backFromChangeTheSongGivesTheSendPageBack() {
+        h.start(simple = true) { songWithTracks(); session.edit { it.copy(song = emptyList()) } }
+        tap("tab_simple_Envoyer")
+        setup(on("share_fix_structure"), "« Modifier le morceau » n'est pas offert")
+        compose.onNodeWithTag("share_fix_structure").performScrollTo()
+        tap("share_fix_structure")
+        setup(!shell.has("share_fix_structure"), "« Modifier le morceau » n'ouvre rien")
+        back()
+        assertTrue("T17-12 : « Modifier le morceau » touché dans « Envoyer », le retour ne rend pas « Envoyer » ; à l'écran : ${seen()}", on("share_fix_structure"))
+    }
+
+    /** T17-08: the music of Pad Live stops with it, as it did on the way home. */
+    @Test
+    fun t17_08_theMusicOfPadLiveStopsOnTheWayToMyProjects() {
+        padLiveFromMyProjects()
+        play()
+        tap("padlive_back")
+        setup(on("projects"), "« ← » ne rend pas « Mes projets »")
+        assertTrue("T17-08 : de retour à « Mes projets », la musique de Pad Live joue encore", shell.reached(5_000) { !h.vm.transport.value.playing })
     }
 }

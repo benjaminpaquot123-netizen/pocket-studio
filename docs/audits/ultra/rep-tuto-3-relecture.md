@@ -45,3 +45,13 @@ Suite de la relecture de b8db75ea par le même relecteur ; ici, tout ce qui a ch
 Aucun constat neuf. Non faits et déclarés : n° 7, onglet Mix du n° 15, guide néerlandais du n° 11. Rouges hérités déclarés : `F58HindiSimpleTest`, `I18nCatalogTest.noTranslationIsLeftUnused` (« ROUGE langues » dans la garde transverse).
 
 Verdict : 0 bloquant, 0 grave
+
+## Relecture neuve de bb3272e3 (rouge du paquet 47, 2026-12-22)
+
+0 bloquant, 0 grave, 0 gêne, 2 remarques. Test non affaibli ; la garde reste testée par `RepTuto2ControllerTest` (deux touchers à 200 ms). Remarques : commentaire inexact sur le délai (corrigé) ; la limite de 500 ms et le vrai bouton ne sont pas essayés en double toucher (laissé).
+
+## Relecture neuve de a231fe9e..a3214a54 (deuxième rouge du paquet 47, 2026-12-22)
+
+rejeu changé : t9-d02-cases-grille : relu, l'oracle n'est pas assoupli (« 1 1 » = temps 1 et case 1 ; « [état « » juste après le nom refuse toujours « coupé »). Aucun autre oracle ne cite une case par son chiffre.
+
+0 bloquant, 0 grave, 4 remarques. Le « 1 » à 2,82:1 du rejeu : expliqué ensuite par la capture (fondu de défilement). Test qui pouvait passer sans numéro à l'écran : réglé, les 16 numéros sont exigés. Contraste de « 1 → » en arabe non mesuré, et numéro du temps sur un coup très doux (ancien) : laissés, dits dans le rapport. Relu sans lancer de test.

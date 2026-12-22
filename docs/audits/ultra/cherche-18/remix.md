@@ -847,6 +847,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je supprime la chanson ouverte dans l'atelier, la suivante s'ouvre et je vois ses bouts. »
 - Test : `Cherche18RemixAtelierSuiteTest#theNextSongOpensWhenTheOneTouchedIsDeleted`
 
+### C18-remix-121 (détail) : le modèle arrêté par Android repart de zéro
+- Écran : Remix, « Télécharger le modèle ». Gestes : Android arrête le téléchargement (Android 15 et plus : 6 h de travail sans rouvrir l'appli, donc très rare), puis relancer.
+- On voit : tout repart de 0 % (174 Mo), alors qu'une connexion coupée, elle, reprend où elle en était. Lu, non joué : même chose pour le fichier en cours du modèle de « Générer un son » (359 Mo au plus).
+- Cause : `remix/SeparationService.kt:160` (`onTimeout` lève le même drapeau que « Annuler »), puis `download/VerifiedDownload.kt:57-59` et `:83` (une annulation jette ce qui est arrivé).
+- Acceptation : « Quand Android arrête le téléchargement du modèle, relancer reprend où il en était. »
+- Test : `Cherche18RemixLimiteTest#whatCameBeforeAndroidsDailyLimitIsKept`
+
+### C18-remix-122 (détail) : la recherche de l'atelier dit qu'un bout n'existe pas, alors qu'un filtre le cache
+- Écran : Remix, atelier. Gestes : toucher « Batterie » (ou « Récents », ou un autre filtre), puis chercher le nom d'un bout de voix.
+- On voit : « Aucun bout ne s'appelle « … » », ce qui est faux. « Tout montrer » efface aussi la recherche : il faut retaper le nom.
+- Cause : `remix/WorkshopScreen.kt:149-151` (le filtre ET le nom), `:342` (la phrase ne parle que du nom), `:178` (« Tout montrer » vide les deux).
+- Acceptation : « Quand un filtre cache le bout que je cherche, l'appli me le dit au lieu de dire qu'il n'existe pas. »
+- Test : `Cherche18RemixAtelierChercheTest#aPieceHiddenByAFilterIsNotSaidMissing`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

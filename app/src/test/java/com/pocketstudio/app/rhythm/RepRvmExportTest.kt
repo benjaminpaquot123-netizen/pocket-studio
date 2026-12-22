@@ -57,12 +57,17 @@ class RepRvmExportTest {
         override fun exportDestroy(target: Long) = Unit
     }
 
+    private val opened = ArrayList<RhythmViewModel>()
+
     @After
     fun end() {
+        // A share still going when its test ends meets the real engine once the stand-in is gone (red one time in three).
+        val shareLeft = opened.any { it.export.value.running }
         letGo.countDown()
         ClosingSaves.awaitIdleBlocking(15_000)
         NativeEngine.sink = null
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+        assertFalse("the share outlives its test", shareLeft)
     }
 
     private fun idle(ms: Long = 50) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
@@ -81,7 +86,7 @@ class RepRvmExportTest {
         ProjectStore(File(app.filesDir, "projects")).save(id, p)
         CurrentProject.set(app, id)
         NativeEngine.sink = Held()
-        val vm = RhythmViewModel(app)
+        val vm = RhythmViewModel(app).also { opened += it }
         waitUntil("the project never opened") { vm.project.value.name == p.name }
         return vm
     }
@@ -127,6 +132,7 @@ class RepRvmExportTest {
         vm.shareSong(title = "Mon tube")
         assertEquals("Mon tube", vm.project.value.name)
         assertFalse("sharing lights no « Annuler »", vm.session.canUndo.value)
+        waitUntil("the share never rendered") { rendering.count == 0L }
         vm.cancelExport()
     }
 
@@ -138,6 +144,7 @@ class RepRvmExportTest {
         vm.renameProject("Mon tube")
         vm.shareSong(title = "Mon tube")
         assertEquals(depth, vm.session.undoDepth)
+        waitUntil("the share never rendered") { rendering.count == 0L }
         vm.cancelExport()
         vm.undo()
         assertEquals("Mon tube", vm.project.value.name)
@@ -164,6 +171,7 @@ class RepRvmExportTest {
         Thread.sleep(700)
         vm.shareSong(title = "Mon tube")
         assertTrue(vm.session.canUndo.value)
+        waitUntil("the share never rendered") { rendering.count == 0L }
         vm.cancelExport()
         vm.undo()
         assertEquals("Avant", vm.project.value.name)

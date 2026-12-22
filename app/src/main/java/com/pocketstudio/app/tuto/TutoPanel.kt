@@ -2445,6 +2445,11 @@ fun TutoChooser(
                     Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
                 Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                // The sentence says what the families do: no « ? » to add (ScreenScanTest census, HELP).
+                Text(
+                    tr("Touche une famille pour ne voir que ses styles."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                    modifier = Modifier.semantics { set(com.pocketstudio.ui.HelpAbout, (listOf("all") + StarterWizard.FAMILIES).map { "tuto_family_$it" }) },
+                )
             }
             FlowRow(Modifier.fillMaxWidth().onPlaced { familiesTop = it.positionInParent().y.toInt() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 (listOf(null) + StarterWizard.FAMILIES.filter { f -> ready.any { it.family == f } }).forEach { f ->

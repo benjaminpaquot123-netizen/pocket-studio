@@ -122,5 +122,6 @@ class Cherche18RemixBordsDePriseTest {
         vm.recordTake(TakeSource.KEYS)
         val after = vm.project.value.synthNotes.notes
         assertTrue("the last note of the loop is gone, unsaid (card ${vm.noteTake.value})", last in after)
+        if (after.none { it.pitch == 72 }) assertTrue("the note played has no room, and nobody says it", vm.notice.value != null)
     }
 }

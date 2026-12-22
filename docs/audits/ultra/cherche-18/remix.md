@@ -609,32 +609,74 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixNotificationGenererTest#theGenerationModelsNotificationDoesNotOpenTheRemixPage`
 
 ### C18-remix-87 (gêne) : « Enlever » après « Garder » emporte aussi mes notes d'avant
-- Écran : Clavier ou « Ma mélodie », carte de la prise. Gestes : écrire une note, rejouer la même touche au même endroit dans une phrase, « Garder ce que je viens de jouer », puis « Enlever ». Ou : garder une phrase plus longue que la boucle, puis « Enlever ».
+- Écran : Clavier ou « Ma mélodie », carte de la prise. Gestes : écrire une note, rejouer la même touche au même endroit, tenue plus longtemps ou frappée plus fort, dans une phrase, « Garder ce que je viens de jouer », puis « Enlever ». Ou : garder une phrase plus longue que la boucle, puis « Enlever ».
 - On voit : la phrase part, et ma note d'avant part avec elle ; dans le second cas, la note rangée après la fin de la boucle est perdue aussi.
-- Cause : `rhythm/RhythmViewModel.kt:10216` (`keepPlayed` tient pour ajouté tout ce qui diffère), `:10230` (`takeReplaced` vidé : la note remplacée n'est pas retenue), `:10002` (`removeTake` enlève sans rendre) ; `PM/Notes.kt:118` (`merged`) et `:137` (`withSteps` ramène les notes cachées).
+- Cause : `rhythm/RhythmViewModel.kt:10217` (`keepPlayed` tient pour ajouté tout ce qui diffère), `:10230` (`takeReplaced` vidé : la note remplacée n'est pas retenue), `:10002` (`removeTake` enlève sans rendre) ; `PM/Notes.kt:118` (`merged`) et `:137` (`withSteps` ramène les notes cachées).
 - Acceptation : « « Enlever » ne retire que la phrase gardée : toutes les notes que j'avais avant sont là. »
 - Test : `Cherche18RemixEnleverGardeTest#takingAwayAPhraseOnTheSameKeyLeavesTheNoteThatWasThere`, `#takingAwayALongPhraseLeavesTheNotesKeptPastTheLoop`
 
 ### C18-remix-88 (gêne) : après une intro, « Garder » pose ma phrase deux mesures trop loin
 - Écran : Clavier, morceau en lecture. Gestes : intro de 2 mesures, puis un couplet dont la mélodie boucle sur 4 mesures ; jouer dans la première mesure du couplet, « Garder ce que je viens de jouer ».
 - On voit : la note est rangée dans la troisième mesure de la boucle, pas dans la première où je l'ai jouée. Avec ●, elle est bien dans la première.
-- Cause : `rhythm/RhythmViewModel.kt:10156-10160` (`playedClock` compte depuis le début du morceau, jamais depuis le début de la partie) ; `PM/PlayedMemory.kt:174` (et `:190` pour les pads) en tire la place dans la boucle. ● se sert de la position de la partie (`:9560`).
+- Cause : `rhythm/RhythmViewModel.kt:10156-10160` (`playedClock` compte depuis le début du morceau, jamais depuis le début de la partie) ; `PM/PlayedMemory.kt:174` (et `:190` pour les pads) en tire la place dans la boucle. ● se sert de la position de la partie (`playPosition`, `:9567`). `docs/DECISIONS.md:474` : « chaque note garde sa place dans la boucle entendue ».
 - Acceptation : « Une phrase gardée tombe sur la mesure de la boucle où je l'ai jouée, quelle que soit la longueur de ce qui précède. »
 - Test : `Cherche18RemixMemoirePartieTest#afterAnIntroOfTwoBarsTheNoteKeptIsInTheFirstBar`
 
 ### C18-remix-89 (gêne) : chanson retirée du morceau comme demandé, toujours impossible à supprimer
-- Écran : Remix, carte d'une chanson séparée. Gestes : la chanson joue dans le morceau ouvert ; poubelle (« Retire-la d'abord… « Retirer du morceau » »), OK, « Retirer du morceau », le morceau s'enregistre, poubelle à nouveau.
+- Écran : Remix, carte d'une chanson séparée. Gestes : ouvrir l'appli sur un morceau enregistré où la chanson joue ; poubelle (« Retire-la d'abord… « Retirer du morceau » »), OK, « Retirer du morceau », le morceau s'enregistre, poubelle à nouveau.
 - On voit : la même fenêtre, avec seulement « OK ». Il faut redémarrer l'appli, séparer une autre chanson ou passer par la page Remix de l'accueil.
-- Cause : `remix/RemixViewModel.kt:44-51` (la liste n'est relue qu'au départ et à la fin d'une séparation), `:61` (`refreshSets` n'est appelé que par `remix/RemixFromHome.kt:223`) ; la fenêtre croit l'ancienne liste (`remix/RemixScreen.kt:1068-1080`), alors que `remix/StemStore.kt:182` accepterait.
+- Cause : `remix/RemixViewModel.kt:44-51` (la liste n'est relue qu'au départ et à la fin d'une séparation), `:61` (`refreshSets` n'est appelé que par `remix/RemixFromHome.kt:223`) ; la fenêtre croit l'ancienne liste (`remix/RemixScreen.kt:1068-1080`), alors que `remix/StemStore.kt:182` accepterait. `docs/DECISIONS.md:176` ne veut ce refus que tant qu'un projet s'en sert.
 - Acceptation : « Quand j'ai retiré la chanson du morceau comme l'appli me le demande, je peux la supprimer. »
 - Test : `Cherche18RemixPoubelleTest#onceTakenOutOfTheProjectTheSongCanBeDeleted`
 
 ### C18-remix-90 (gêne) : supprimer une chanson rend ses bouts muets sans prévenir
 - Écran : Remix, carte d'une chanson avec « L'atelier · 3 bouts ». Gestes : poubelle, « Supprimer ».
 - On voit : la fenêtre ne parle que des pistes séparées. Les bouts restent dans l'atelier et dans « Mes bouts », et ne jouent plus.
-- Cause : `remix/RemixScreen.kt:1068-1080` et `:1139`, `remix/RemixViewModel.kt:218-226` (`delete` ne regarde pas l'atelier) ; la poubelle de l'atelier, elle, compte les bouts et les emporte (`remix/WorkshopScreen.kt:258-265`).
+- Cause : `remix/RemixScreen.kt:1068-1080` et `:1139`, `remix/RemixViewModel.kt:218-226` (`delete` ne regarde pas l'atelier) ; la poubelle de l'atelier, elle, compte les bouts et les emporte (`remix/WorkshopScreen.kt:258-265`). Reste noté et jamais fermé : `docs/decisions/tour-9-atelier-rangement.md:43` (« Va avec W12 »), que W12 n'a fait que pour l'atelier.
 - Acceptation : « Avant de supprimer une chanson, l'appli me dit ce que deviennent mes bouts ; aucun bout muet ne reste. »
 - Test : `Cherche18RemixPoubelleTest#deletingASongSaysWhatBecomesOfItsPieces`
+
+### C18-remix-91 (gêne) : un pad joué un cheveu avant la partie suivante s'écrit au début de celle qui finit
+- Écran : pads, morceau en lecture, ● allumé. Gestes : au dernier tour d'une partie, frapper le « 1 » de la suivante moins d'une demi-double-croche trop tôt.
+- On voit : le coup est écrit au premier pas de la partie qui finit, celui de la suivante reste vide. Fenêtre étroite : dès que le moteur a changé de partie, c'est juste.
+- Cause : `rhythm/RhythmViewModel.kt:9699` (`recordPad` arrondit 15,7 à 16, puis `floorMod` ramène à 0, dans la même partie) ; `:9577-9593` (`recordAt` ne traite que la partie d'avant). `docs/DECISIONS.md:346` : seul un coup « à plus d'une demi-double-croche avant » reste à la partie d'avant.
+- Acceptation : « Un « 1 » frappé un cheveu trop tôt s'écrit au début de la partie qui commence. »
+- Test : `Cherche18RemixBordsDePriseTest#aHitAHairBeforeTheNextPartIsOnItsFirstStep`
+
+### C18-remix-92 (gêne) : changer de piste avec une touche tenue perd la note de la prise
+- Écran : Clavier, prise en cours. Gestes : tenir une touche, changer de piste (gros bouton du clavier MIDI, ou un autre doigt), relâcher.
+- On voit : la note entendue n'est sur aucune piste, et rien ne le dit.
+- Cause : `rhythm/RhythmViewModel.kt:1184-1185` (`selectTrack` vide `heldNotes` et `sustained`) ; `:9655-9659` (`writeNoteOff` ne trouve plus la note). `docs/REVIEW.md:415` promet qu'elle « s'enregistre sur la piste où elle a commencé ».
+- Acceptation : « Une note tenue pendant que je change de piste est écrite sur la piste où je l'ai commencée. »
+- Test : `Cherche18RemixBordsDePriseTest#aNoteHeldWhileAnotherTrackIsChosenIsWritten`
+
+### C18-remix-93 (détail) : sur une piste pleine, une prise efface une ancienne note sans le dire
+- Écran : Clavier, prise. Gestes : piste à 512 notes, enregistrer une note de plus.
+- On voit : la dernière note de la boucle a disparu ; la carte dit seulement « 1 note ».
+- Cause : `rhythm/RhythmViewModel.kt:9684-9690` (`writeNoteOff` ajoute puis `sanitized()`) ; `PM/Notes.kt:91-93` (tri, puis coupe à 512). `docs/REVIEW.md:844` a traité la même coupe pour coller, dupliquer et « Garder », pas pour la prise.
+- Acceptation : « Quand la piste est pleine, l'appli me le dit et ne retire jamais une note déjà là. »
+- Test : `Cherche18RemixBordsDePriseTest#aTakeOnAFullTrackNeverDropsANoteAlreadyThere`
+
+### C18-remix-94 (gêne) : « → Live » de la page Remix pose une boucle qui ne suit pas le tempo
+- Écran : Remix, une piste de la chanson. Gestes : « → Live », puis un projet à un autre tempo que la chanson.
+- On voit : le pad du Live reste à la longueur de la chanson (4,0 s relancées toutes les 4,8 s à 100 BPM : un trou à chaque tour, déduit des durées). La même boucle envoyée depuis le tableau des pistes suit le tempo.
+- Cause : `rhythm/RhythmViewModel.kt:7345` (`stemToLive` appelle `sampleJob` sans tempo), `:8765` (`bpm = 0.0`) ; `PM/LivePads.kt:42` (`follows`). Bon chemin : `putOnLivePad`, `:7484-7500`. `docs/DECISIONS.md:963` : « les pads du morceau suivent aussi ».
+- Acceptation : « Une boucle de la chanson envoyée dans le Live suit le tempo de mon projet, d'où que je l'envoie. »
+- Test : `Cherche18RemixVersLeLiveTest#aLoopOfTheSongFollowsTheProjectsTempo`
+
+### C18-remix-95 (gêne) : « Remettre » une version laisse les passages de la chanson sur les mauvaises briques
+- Écran : Live, « Versions du morceau ». Gestes : garder une version, déplacer une brique qui porte un passage de la chanson, « Remettre ».
+- On voit : les briques reprennent leur ordre, le passage reste au numéro d'arrivée : il joue sur une autre brique.
+- Cause : `PM/SongVersions.kt:110` (`restoreVersion` remet les briques sans toucher `remix.cells`, rangées par numéro ; `SongVersion`, `:12-21`, ne les garde pas) ; `rhythm/RhythmViewModel.kt:6291-6296`. Déplacer ou retirer une brique, lui, emporte sa case (REV-216).
+- Acceptation : « Quand je remets une version, chaque passage de la chanson est sur la brique où il était. »
+- Test : `Cherche18RemixVersionCaseTest#aVersionPutBackLeavesThePassageOnItsBrick`
+
+### C18-remix-96 (détail) : « → Live » sur un neuvième pad demande deux ↶
+- Écran : Remix, puis Live. Gestes : les 8 pads du Live sont pris, « → Live », puis ↶.
+- On voit : le son part, mais la grille reste à 12 pads ; un second ↶ la remet.
+- Cause : `rhythm/RhythmViewModel.kt:7344` (`setLiveSize` fait sa propre étape, `:1079`, avant celle du son). `putOnLivePad` fait les deux en une (`:7485-7488`).
+- Acceptation : « Un seul ↶ défait tout l'envoi : le son et la grille agrandie. »
+- Test : `Cherche18RemixVersLeLiveTest#oneUndoTakesTheWholeGestureBack`
 
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.

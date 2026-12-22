@@ -95,6 +95,10 @@ Avant de dire « j'ai fini » :
 
 Le portail relance `fuse-reports.py docs/audits/ultra/sieges/<tour-N> --tour <tour-N> --maj-base` (les nouvelles clés vont dans `base.tsv`) puis `tableau-de-bord.py` sur tous les tours, et met ce qu'ils écrivent (`base.tsv`, `clusters*.md`, `promesses.tsv`, `incidents-banc.tsv`, `tableau-de-bord.md`) dans le commit des traces. Si l'un d'eux échoue, la fusion est annulée comme pour toute trace.
 
+## Le self-test coupé par la limite du shell (T12-89)
+
+`scripts/bench/selftest.sh <lot>` dépasse la limite de 10 minutes d'une commande. Deux façons de faire, au choix : le lancer en arrière-plan, ou relancer **la même commande** après la coupure, autant de fois qu'il faut. Il reprend où il s'est arrêté et dit chaque étape gardée (« reprise : … »). Il repart de zéro si le commit, un fichier (docs/ compris) ou les sièges du lot ont changé ; un rouge vu avant la coupure reste rouge ; un verdict rendu, vert ou rouge, ferme la reprise. « un self-test tourne déjà pour ce lot » : l'ancien n'est pas mort, attendre sa fin.
+
 ## Ce que le pré-vol ne voit pas
 
 La qualité d'une correction, un test qui ne prouve rien, un test capricieux, la fumée sur émulateur, et le selftest avec ses rejeux joués après la fusion (environ 40 minutes de Gradle). Le portail reste le juge ; le pré-vol évite seulement de le déranger pour rien.

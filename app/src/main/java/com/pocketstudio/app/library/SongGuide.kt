@@ -1,14 +1,46 @@
 package com.pocketstudio.app.library
 
-import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.app.settings.GuidePage
 import com.pocketstudio.model.StarterWizard
+import com.pocketstudio.model.guide.GuidePageText
+import com.pocketstudio.model.guide.SongGuideRecipe
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.tr
 
-/** G5: the song's guide kept with the song ([com.pocketstudio.model.guide.GuideState.songGuide]), read from the Guide's first card. */
-fun List<GuidePage>.toSongGuide(): List<com.pocketstudio.model.guide.GuidePageText> = map { com.pocketstudio.model.guide.GuidePageText(it.title, it.lines) }
+/**
+ * G5: the song's guide kept with the song ([com.pocketstudio.model.guide.GuideState.songGuide]), read from the Guide's
+ * first card; with what writes it again in another language ([SongGuideRecipe]).
+ */
+fun List<GuidePage>.toSongGuide(): List<GuidePageText> = map { GuidePageText(it.title, it.lines.toList(), (it.lines as? RecipeLines)?.recipe) }
 
-/** The pages as the guide's dialog shows them. */
-fun List<com.pocketstudio.model.guide.GuidePageText>.toGuidePages(): List<GuidePage> = map { GuidePage(it.title, it.lines) }
+/**
+ * The pages as the guide's dialog shows them, in the language of the moment (REV-L1032): written again from the
+ * song's recipe when they were written in another one; an older app's guide has none and stays as written.
+ */
+fun List<GuidePageText>.toGuidePages(): List<GuidePage> =
+    firstNotNullOfOrNull { it.recipe }?.takeIf { it.lang != I18n.lang.code }?.pages() ?: map { GuidePage(it.title, it.lines) }
+
+/** A page's lines that carry the guide's recipe to [toSongGuide] ([GuidePage] has only texts). */
+private class RecipeLines(private val lines: List<String>, val recipe: SongGuideRecipe) : AbstractList<String>() {
+    override val size: Int get() = lines.size
+    override fun get(index: Int): String = lines[index]
+}
+
+/** This recipe's guide in the language of the moment; null when it names something this app does not know. */
+private fun SongGuideRecipe.pages(): List<GuidePage>? {
+    val made = StarterWizard.STYLES.firstOrNull { it.id == style } ?: return null
+    val plan = StarterWizard.ScenePlan(
+        lines = lines.entries.associate { (k, v) -> (StarterWizard.Role.entries.firstOrNull { it.name == k } ?: return null) to v.toSet() },
+        parts = parts.entries.associate { (k, v) -> (StarterWizard.Part.entries.firstOrNull { it.name == k } ?: return null) to v.toSet() },
+        acid = acid.toSet(),
+        form = StarterWizard.SongForm.entries.firstOrNull { it.name == form } ?: return null,
+        hasBreak = hasBreak,
+        rollLine = StarterWizard.Role.entries.firstOrNull { it.name == roll },
+        riser = riser,
+        counter = counter,
+    )
+    return pagesOf(made.name, plan, inKey, if (summary) songSummary(made, plan) else "", acidLine, acidMoves, sweeps, drops)
+}
 
 /**
  * "Intro → Couplet → Pré-refrain → Refrain → … → Fin : environ 3 min 10." (a variant of a section counts
@@ -47,6 +79,22 @@ fun duration(seconds: Double): String {
 fun songGuide(
     styleName: String, plan: StarterWizard.ScenePlan, inKey: Boolean, song: String = "", acid: Boolean = false, acidMoves: Boolean = false,
     sweeps: Boolean = false,
+): List<GuidePage> {
+    val drops = plan.variants.isNotEmpty()
+    val pages = pagesOf(styleName, plan, inKey, song, acid, acidMoves, sweeps, drops)
+    val style = StarterWizard.STYLES.firstOrNull { it.name == styleName } ?: return pages
+    val recipe = SongGuideRecipe(
+        lang = I18n.lang.code, style = style.id, form = plan.form.name,
+        lines = plan.lines.entries.associate { (k, v) -> k.name to v.sorted() }, parts = plan.parts.entries.associate { (k, v) -> k.name to v.sorted() },
+        acid = plan.acid.sorted(), roll = plan.rollLine?.name.orEmpty(), hasBreak = plan.hasBreak, riser = plan.riser, counter = plan.counter,
+        drops = drops, inKey = inKey, summary = song.isNotBlank(), acidLine = acid, acidMoves = acidMoves, sweeps = sweeps,
+    )
+    return pages.mapIndexed { i, page -> if (i == 0) GuidePage(page.title, RecipeLines(page.lines, recipe)) else page }
+}
+
+/** [songGuide]'s texts; [drops]: the plan has variants, so a silence comes before each Drop. */
+private fun pagesOf(
+    styleName: String, plan: StarterWizard.ScenePlan, inKey: Boolean, song: String, acid: Boolean, acidMoves: Boolean, sweeps: Boolean, drops: Boolean,
 ): List<GuidePage> {
     fun scene(index: Int): String {
         val what = plan.contents(index).joinToString(com.pocketstudio.model.i18n.listComma()) { it.substringBefore(" (").substringBefore(" / ") }
@@ -100,7 +148,7 @@ fun songGuide(
                 tr("Contre-chant : une petite réponse aux accords arrive au milieu du premier %s, puis joue dans tout le suivant : le deuxième sonne plus plein.", plan.title(2)).takeIf { plan.counter },
                 // The arrangement's drop (S2): the kick and the bass stop before it, a beat of silence, then everything lands.
                 (if (plan.form.sung) tr("Avant chaque Refrain, le kick et la basse se coupent un instant, puis un temps de silence : le Refrain tombe d'un coup.")
-                else tr("Montée : avant chaque Drop, le kick et la basse se coupent 2 mesures, la caisse claire roule, puis un temps de silence : tout tombe d'un coup.")).takeIf { plan.variants.isNotEmpty() },
+                else tr("Montée : avant chaque Drop, le kick et la basse se coupent 2 mesures, la caisse claire roule, puis un temps de silence : tout tombe d'un coup.")).takeIf { drops },
             ),
         ),
         GuidePage(

@@ -656,6 +656,8 @@ abstract class HumanTester(
         // Lot PETITS-V37 (BANC-EXPORTRUN): the seat opens as a fresh app, no share running. ExportRun is one per process
         // and a class before this one in the same JVM (a CI shard) may leave it on an export whose test ended mid-way.
         com.pocketstudio.app.export.ExportRun.end(null)
+        // T16-01: likewise the share menu's listener, once per process: Robolectric dropped it with the app of the test before.
+        com.pocketstudio.app.export.ShareSent::class.java.getDeclaredField("listening").apply { isAccessible = true }.setBoolean(null, false)
         options = o ?: SeatOptions()
         if (o != null) {
             org.robolectric.RuntimeEnvironment.setQualifiers(o.qualifiers)
@@ -704,19 +706,30 @@ abstract class HumanTester(
     private fun firstScreen(launched: Long, clock: Long) {
         val busy = coroutineWorkersBusy()
         val from = System.currentTimeMillis()
-        if (blankScreen() && busy) {
-            while (blankScreen() && coroutineWorkersBusy() && System.currentTimeMillis() - from < FIRST_SCREEN_CAP_MS) {
-                Thread.sleep(50)
-                shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
-                runCatching { compose.mainClock.advanceTimeBy(50) }
-            }
-            settle(200)
-        }
+        waitWhileTheBenchWorks { blankScreen() }
         val waited = System.currentTimeMillis() - from
         fun s(ms: Long) = "%.1f".format(java.util.Locale.ROOT, ms / 1000.0)
         firstScreenLine = "reel_s=${s(System.currentTimeMillis() - launched)} simule_s=${s(SystemClock.uptimeMillis() - clock)} " +
             "jvm_s=${s(java.lang.management.ManagementFactory.getRuntimeMXBean().uptime)} travail=${if (busy) "oui" else "non"} " +
             "vide=${if (blankScreen()) "oui" else "non"} attente_s=${s(if (busy) waited else 0)}"
+    }
+
+    /** Real seconds the last gesture waited for a song's opening (0: nothing to wait for). */
+    internal var openingWaited = 0.0
+        private set
+
+    /** While [missing] and only while the bench's own workers run: real time goes by, [FIRST_SCREEN_CAP_MS] at most: how long (ms). */
+    private fun waitWhileTheBenchWorks(missing: () -> Boolean): Long {
+        if (!missing() || !coroutineWorkersBusy()) return 0
+        val from = System.currentTimeMillis()
+        while (missing() && coroutineWorkersBusy() && System.currentTimeMillis() - from < FIRST_SCREEN_CAP_MS) {
+            Thread.sleep(50)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+            runCatching { compose.mainClock.advanceTimeBy(50) }
+        }
+        val waited = System.currentTimeMillis() - from
+        settle(200)
+        return waited
     }
 
     /**
@@ -1424,6 +1437,17 @@ abstract class HumanTester(
         }
     }
 
+    /** T15-Ia: « Écouter un exemple » of a help or of the glossary: its own player, as its button shows it. */
+    private fun exampleHeard(): String? {
+        var play: com.pocketstudio.app.learn.GlossaryPlay? = null
+        runCatching { scenario?.onActivity { play = ViewModelProvider(it)[com.pocketstudio.app.learn.LearnViewModel::class.java].playing.value } }
+        val now = play ?: return null
+        val word = com.pocketstudio.model.learn.SoundGlossary.ALL.firstOrNull { it.key == now.key }
+        val name = "l'exemple du mot « ${word?.term ?: now.key} »"
+        if (now.preparing) return "$name se prépare (rien ne sonne encore)"
+        return "$name joue" + (word?.example()?.labels?.getOrNull(now.take)?.let { " (« $it »)" } ?: "")
+    }
+
     /** The song whose stems the bench last asked the view model to load (see [engineDone]). */
     private var syncedFor: String? = null
 
@@ -1645,11 +1669,17 @@ abstract class HumanTester(
         @Suppress("DEPRECATION")
         val title = started.getCharSequenceExtra(Intent.EXTRA_TITLE)?.toString() ?: com.pocketstudio.model.i18n.tr("Partager le morceau")
         val apps = arrayOf("WhatsApp", "Messages", "Gmail", "Drive", "Files")
+        // T16-01: what Android calls back once an app is picked (the app's own sender, given with the menu).
+        @Suppress("DEPRECATION")
+        val picked = started.getParcelableExtra<android.content.IntentSender>(Intent.EXTRA_CHOOSER_RESULT_INTENT_SENDER)
+            ?: started.getParcelableExtra(Intent.EXTRA_CHOSEN_COMPONENT_INTENT_SENDER)
         scenario?.onActivity { a ->
             android.app.AlertDialog.Builder(a)
                 .setTitle("$title · $file")
                 .setItems(apps) { d, which ->
                     note = shareNote(names.map { n -> n to (sharedSize(n) ?: -1L) }, apps[which])
+                    // As Android: the app is told; a menu closed with no app picked tells it nothing.
+                    picked?.sendIntent(app, 0, null, null, null)
                     d.dismiss()
                 }
                 .setOnCancelListener { note = "Menu de partage fermé : rien n'a été envoyé." }
@@ -1708,6 +1738,10 @@ abstract class HumanTester(
         val micTake = kind == "touche" && audioTakeTouched(x, y)
         try {
             gesture(kind, words, cmd)
+            // T12-50: a song opened by a gesture, as the first screen at the launch ([firstScreen]).
+            val waited = waitWhileTheBenchWorks { shownOnScreen("project_opening") } / 1000.0
+            openingWaited = waited
+            if (waited >= OPENING_WAIT_SAID_S) benchSay("BANC écran attendu ${"%.1f".format(java.util.Locale.ROOT, waited)} s (vraies) après « $cmd » : ouverture du projet, ouvriers occupés")
         } finally {
             padNotes(padsBefore)
             // Nothing started though the bench's engine was there (a refusal of the app's own): said, never silent.
@@ -1802,7 +1836,8 @@ abstract class HumanTester(
             }
             "retour" -> { androidx.test.espresso.Espresso.pressBackUnconditionally(); settle(900) }
             "attends" -> {
-                settle(((words.getOrNull(1)?.replace(',', '.')?.toFloatOrNull() ?: 2f) * 1000).toLong().coerceIn(100, 30_000))
+                val ms = ((words.getOrNull(1)?.replace(',', '.')?.toFloatOrNull() ?: 2f) * 1000).toLong().coerceIn(100, 30_000)
+                settle(maxOf(100, ms - exportSeconds(ms)))
                 slowWorkDone()
             }
             // Only looking (scripts/human-act.py answers « regarde » itself; written as a gesture, nothing is touched).
@@ -1917,6 +1952,23 @@ abstract class HumanTester(
             shadowOf(Looper.getMainLooper()).idle()
             if (coroutineWorkersBusy()) quiet = 0 else quiet++
         }
+    }
+
+    /**
+     * T12-49 (tour 16, eight seats): an export under way works in real time, while « attends N » passed N s of the app's
+     * clock at once: « 150 s on 100 % » were a few real seconds. While the export runs, the clock goes at the pace of real
+     * time, for [ms] of real time at most (a loaded machine: fewer turns, the caller passes the rest). The app's time passed so.
+     */
+    private fun exportSeconds(ms: Long): Long {
+        var spent = 0L
+        val from = System.nanoTime()
+        vm() // the song just opened, not the one of the screen before
+        while (spent < ms && System.nanoTime() - from < ms * 1_000_000 && lastVm?.export?.value?.running == true) {
+            Thread.sleep(50)
+            pass(50)
+            spent += 50
+        }
+        return spent
     }
 
     /**
@@ -2365,6 +2417,7 @@ abstract class HumanTester(
         }
         previewHeard()?.let(::add)
         libraryHeard()?.let(::add)
+        exampleHeard()?.let(::add)
         // Round 1 (lot banc): « Écouter le bout » of the cut screen (and the stem board's « Écouter ») plays through Android's
         // player on the bench (the engine's preview player falls back to it): heard, as on a phone.
         v?.let { pieceHeard(it) }?.let(::add)
@@ -2706,6 +2759,8 @@ abstract class HumanTester(
         const val STILL_MS = 15_000L
         /** PLAN-RESTE 4.6: a blank first screen waited for this long at most, and only while the bench's workers are busy. */
         const val FIRST_SCREEN_CAP_MS = 30_000L
+        /** A wait for a song's opening after a gesture is written in the journal from here (real seconds). */
+        const val OPENING_WAIT_SAID_S = 0.5
         private val NOT_IDLE = setOf("AppNotIdleException", "ComposeNotIdleException", "IdlingResourceTimeoutException")
 
         internal val ENGINE_ALWAYS: Boolean get() = System.getProperty("ps.human.moteur", "toujours") != "liste"

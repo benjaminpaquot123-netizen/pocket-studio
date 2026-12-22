@@ -140,7 +140,7 @@ class Cherche18LiveSuiteTest {
         assertEquals("the microphone still listens after « Fin »", closed, BenchMic.delivered)
     }
 
-    /** No maximum length (DECISIONS, 2026-10-30): 45 s sung without touching the cell, it still records. */
+    /** No maximum length (DECISIONS, 2026-10-30): 60 s sung without touching the cell, it still records. */
     @Test
     fun aLongMicTakeIsNotPlacedBeforeTheCellIsTouched() {
         val (vm, key) = audioReady()

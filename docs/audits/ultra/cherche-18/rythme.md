@@ -3031,6 +3031,38 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Des notes montées d'une octave puis redescendues sonnent exactement comme avant, et « Note d'origine » est revenue à sa valeur de départ.
 - Tests rouges : `Cherche18RythmeModelOctaveAllerRetourTest#anOctaveUpThenDownSoundsAsBefore`, `#anOctaveDownThenUpSoundsAsBefore` (témoins verts `#control_aSemitoneUpThenDown`, `#control_theOriginalPitchIsKeptAtTheStart`)
 
+### C18-rythme-383 (gêne) Un pack supprimé est encore proposé dans « Réglages du pad », et le toucher ne fait rien, sans un mot
+- Écran : Rythme, fiche « Réglages du pad ».
+- Gestes : un pack de sons sur le téléphone ; Rythme, toucher « Réglages du pad » : la tuile « son · pack » est là ; fermer. « Changer le son », « Supprimer » le pack, confirmer, fermer la bibliothèque. « Réglages du pad » de nouveau, toucher la tuile.
+- Vu : la tuile du pack supprimé est toujours proposée ; touchée, la fiche se ferme, le pad garde son ancien son et rien n'est dit (« Ce son n'a pas pu être lu. » attend dans la bibliothèque, fermée). Cela dure jusqu'à ce qu'on quitte l'onglet ou qu'on ouvre « Kit ▾ ».
+- Cause : `ui/AppRoot.kt:3422-3423` ne relit les packs du Rythme (`rhythmVm.refreshPacks()`) qu'à l'entrée dans l'onglet, et la bibliothèque est une fenêtre posée par-dessus ; `library/SoundLibraryViewModel.kt:455-463` (`deletePack`) ne met à jour que sa propre liste ; `rhythm/RhythmScreen.kt` (`sheetOf`) ne relit rien, alors que `RhythmViewModel.kt:7784` dit la liste relue « when « Kit ▾ » or a pad's sheet opens ». L'échec de lecture part dans `_packs.message` (`SoundLibraryViewModel.kt:569-571`), affiché seulement dans la bibliothèque.
+- Acceptation : « Quand je supprime un pack, ses sons ne sont plus proposés dans « Réglages du pad ». Si un son proposé ne peut pas être lu, l'écran où je suis me le dit. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePackSupprimeTest.kt` : `aDeletedPackIsNoLongerOfferedForThePad`, `touchingASoundOfADeletedPackIsSaid` ; témoin vert `control_aPackKeptIsStillOffered`.
+
+### C18-rythme-384 (gêne) 4/4 → 3/4 → 4/4 ajoute des coups quand le quatrième temps était muet
+- Écran : Rythme (et toutes les scènes du morceau).
+- Gestes : boucle d'une mesure, kick sur les temps 1 et 3, rien sur le temps 4. Mesure : 3/4, puis 4/4 de nouveau.
+- Vu : un kick que je n'ai jamais posé apparaît sur le temps 4 (cases 0, 8, 12 au lieu de 0, 8). Avec une seule crash au début d'une boucle de 4 mesures, une deuxième arrive au début de la mesure 4. Toutes les scènes sont touchées, même celles qu'on ne voit pas.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:537-543` : le retour n'est reconnu que si un coup attend au-delà de la fin (`restoring`) ; si la partie cachée était muette partout, le retour passe pour une mesure plus longue et se remplit d'une copie du début. `docs/DECISIONS.md` (2026-10-20) promet l'inverse pour ce trajet : « les coups […] reviennent quand on repasse à l'ancienne mesure (avant : coupés puis remplacés par des copies) ». La répétition de 4/4 → 5/4 est voulue et doit rester.
+- Acceptation : « Si j'essaie 3/4 puis que je reviens à 4/4, ma batterie est exactement comme avant, silences compris. »
+- Test rouge : `project-model/src/test/kotlin/com/pocketstudio/model/Cherche18RythmeModelMesureMuetteTest.kt` : `aSilentFourthBeatComesBackSilent`, `oneCrashInFourBarsStaysAlone` ; témoin vert `control_aHitOnTheFourthBeatComesBack`.
+
+### C18-rythme-385 (gêne) Essayer des tonalités puis revenir à la première laisse la 303 vide une octave plus haut
+- Écran : Sons, « Harmonie » (la « Base » de la ligne acid).
+- Gestes : 303 sans note, une gamme choisie, tonique Do. Toucher Fa#, puis Do ; ou essayer les douze toniques l'une après l'autre, puis Do.
+- Vu : la tonique est revenue à Do, mais la « Base » de la 303 est passée du Do 36 au Do 48 : la ligne écrite ensuite joue une octave trop haut. Rien ne le dit.
+- Cause : `rhythm/RhythmViewModel.kt:8069-8082` (`setHarmony`) prend la tonique la plus proche de la base actuelle, pas de celle de départ : les pas s'ajoutent (36 → 42 → 48), et l'écart de 6 monte toujours. La règle « la plus proche de là où elle était » est voulue (SONS-21) ; la dérive n'est décrite nulle part.
+- Acceptation : « Si j'essaie d'autres tonalités et que je reviens à la première, la base d'une 303 vide revient à la même note, à la même octave. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `aKeyTriedAndSetBackLeavesTheEmpty303InItsOctave`, `theKeysTriedInARowLeaveTheEmpty303InItsOctave` ; témoin vert `control_aNearKeyAndBack`.
+
+### C18-rythme-386 (détail) Kit « Drum & bass » essayé puis « Studio » : le « Punch » reste sur le kick et la caisse claire
+- Écran : Rythme, « Kit ▾ » ; Mix.
+- Gestes : kit Studio, aucun effet sur le kick ni la caisse claire. « Kit ▾ », « Drum & bass », puis « Kit ▾ », « Studio ».
+- Vu : l'appli dit « Fait : kit Studio sur les 16 pads », mais les tranches du kick et de la caisse claire gardent les effets posés par l'autre kit : le kit Studio ne sonne plus comme au début, et rien ne le dit.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/StudioDrums.kt:308-320` (`withDnbKit`) pose le réglage « Punch » dans la console ; `rhythm/RhythmViewModel.kt:7834-7853` (branche « builtin » de `chooseKit`) remet la version, les sons et les voix, jamais la console. Poser « Punch » avec ce kit est voulu ; qu'il reste après n'est écrit nulle part.
+- Acceptation : « Quand je quitte le kit « Drum & bass », les effets qu'il avait posés partent avec lui ; ceux que j'ai réglés moi-même restent. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `theStudioKitBackHasNoEffectOfTheKitTried` ; témoin vert `control_theClassicKitAndBack`.
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3084,4 +3116,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 235 gênes, 118 détails, 22 soupçons
+Total : 24 graves, 238 gênes, 119 détails, 22 soupçons

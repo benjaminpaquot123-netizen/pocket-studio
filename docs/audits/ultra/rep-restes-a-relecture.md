@@ -1,6 +1,6 @@
 # Relecture neuve : lot REP-RESTES-A
 
-relu : 9ea858471
+relu : 77c25be41
 
 Relecteur : sous-agent neuf, n'a pas écrit le code ; lecture seule, aucun test lancé par lui. Lu à 225bbcf80 ; depuis, seuls des textes de `docs/` ont changé, aucun code.
 

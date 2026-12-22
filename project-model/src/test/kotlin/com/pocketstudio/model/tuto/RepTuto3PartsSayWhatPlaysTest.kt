@@ -49,7 +49,9 @@ class RepTuto3PartsSayWhatPlaysTest {
         val covered = words.flatMap { all.getValue(it) }.toSet()
         for (r in plays) {
             val drum = r !in setOf("acid", "bass", "pad", "lead")
-            if (r !in covered && !(drum && whole)) out += "does not say $r"
+            // The « 909 » alone is its own kit: the zap on a percussion pad is none of it.
+            val inKit = drum && whole && (r !in setOf("perc", "perc2") || kit.any { it != "909" && it in here })
+            if (r !in covered && !inKit) out += "does not say $r"
         }
         for (w in said(gone, all.keys)) if (w !in words && all.getValue(w).all { it in plays } && w != "charley") out += "says no « $w »"
         return out

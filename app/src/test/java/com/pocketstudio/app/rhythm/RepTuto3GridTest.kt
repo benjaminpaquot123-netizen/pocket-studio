@@ -102,6 +102,15 @@ class RepTuto3GridTest {
     }
 
     @Test
+    fun aCellATripletCoversHasNoNumberOverIt() {
+        val p = Project()
+        val spread = p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(hits = mapOf(4 to Hit(1f, repeats = 3, span = 2))) else l }))
+        grid(tuto = true, LayoutDirection.Ltr, 1f, spread)
+        for (step in 4..5) compose.onNodeWithTag("cell_no_$step", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("cell_no_6", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
     fun theArabicFirstCellSaysWhereToStartAt200() {
         grid(tuto = true, LayoutDirection.Rtl, 2f)
         everyCellShowsItsNumber("1 →")

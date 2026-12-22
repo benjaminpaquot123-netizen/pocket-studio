@@ -563,7 +563,7 @@ internal fun LaneBlock(
         if (show != null && hasControl(lane.target)) {
             OutlinedButton(onClick = { show(lane.target) }, modifier = Modifier.heightIn(min = 48.dp).testTag("auto_show_$i")) {
                 Icon(Icons.Filled.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(" " + if (lane.target.kind == AutoTarget.ACID) tr("Voir le potard") else tr("Voir le réglage"))
+                Text(" " + if (lane.target.kind == AutoTarget.ACID) tr("Voir le potard") else tr("Ouvrir l'écran du réglage"))
             }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -1,4 +1,4 @@
-# Paquet 44 (réparations) : pré-vol vert, CI complète à suivre
+# Paquet 44 (réparations) : entré, CI complète ROUGE sur un seul test, qui ne vient pas des lots
 
 Branche `eq/paquet-44`, partie de l'intégration après le paquet 41. Elle porte l'intégration `7e0296c61` (paquet 42) et REP-CI-42. Elle passe **avant** le paquet 43 (chef, 10:39Z) : aucun de ses lots n'est ici.
 
@@ -57,13 +57,17 @@ Les 18 rouges sont ceux hérités du paquet 42 et confiés à REP-CI-42 : 17 `Tu
 
 `scripts/bench/test_pre_vol.sh`, cas « a branch already in the integration is said, git stays quiet » : rouge une fois, pendant que Gradle tournait à côté, vert rejoué seul. La sortie du passage rouge contient pourtant la phrase cherchée. Piste non prouvée : `printf | grep -q` sous `set -o pipefail` (lignes 6 et 132) ; un essai de 2 000 tours ne l'a pas reproduit. REP-BANC-RELAIS a vu un rouge inexpliqué du même fichier, sur un autre cas (G4).
 
-## À faire, dans l'ordre
+## CI complète (paquets 41, 42 et 44) : ROUGE, un seul test
 
-1. L'entrée, par avance rapide (le chef).
-2. La CI complète, qui couvrira les paquets 41, 42 et 44.
+Run 51054405548 (CI 1231), sur l'intégration `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Rouge au premier essai et à la seule relance : `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` (`HumanLucasBugsTest.kt:272`), lot 9/9 (2 826 tests, 1 rouge à chaque essai). « Build, unit tests, screenshots » n'est rouge que par lui ; « Publish APK » est sauté. Les 18 autres travaux sont verts. Aucun test n'est passé de rouge à vert à la relance.
+
+- **Aucun lot des paquets 42 et 44 en cause** : même rouge, même ligne, dans la CI 1228 (`6f2db7e99`), avant eux.
+- **Ce qui est rouge** : le test, pas le message de l'appli. Il compte « Boom bap » sur tout l'écran et en veut un ; le message ne le dit qu'une fois, le second est le nom du morceau dans la barre du haut. L'attente trop courte notée dans `INSTABLES.md` n'explique pas ce rouge : le message était bien affiché.
+- **Réparation déjà faite, jamais entrée** : `eq/rep-tests` (`f1ef782818474e0d9659f290c225cddeb56b430e`, finie et relue) ne lit plus que la ligne du message. Rejoué ici, le test seul : version de l'intégration 3 rouges sur 3, version de REP-TESTS 3 verts sur 3.
+- Il était pourtant vert dans le pré-vol (il est dans `garde-classes.txt`) : il dépend du moment où le morceau est enregistré.
 
 ## Ce qui n'est pas vert, ce qui reste
 
-- **CI complète** : pas encore jouée.
+- **CI complète** : rouge, tant que REP-TESTS n'est pas entrée.
 - **Siège de contrôle du tuto** : pas joué (mode boost). Il reste dû à la vérification de fin, avant toute BenStudio Test.
 - **Juge** : 473 → 903 écarts à l'entrée de REP-RVM, puis 903 avec la première PADLIVE ; à l'entrée de PADLIVE réparée, 911, contre 1 449 à la trace de REP-GUIDE. Dit, non refusé (boost). La hausse de 473 à 903 n'est pas expliquée ici.

@@ -1,47 +1,55 @@
 # REP-PARTAGE : relecture neuve
 
-relu : 72c25067
+relu : b4cd98be
 
-Dernière retouche : 72c25067 (rapport seul). Lecture seule : aucun test rejoué par moi, rien compilé. Cette fois, j'ai lu les résultats du self-test et du dernier passage des tests du lot.
-Chemins abrégés : A = `app/src/main/java/com/pocketstudio/app`, T = `app/src/test/java/com/pocketstudio/app`, I = `project-model/src/main/resources/i18n`.
+Portée de cette passe : `git diff 87921097 b4cd98be` (17 fichiers : `MyExports.kt`, `RepPartageTest.kt`, le rapport, 14 catalogues). `d861bb12..b4cd98be` ne touche que le rapport. Lecture seule : je n'ai lancé aucun test, j'ai lu des journaux et des résultats JUnit.
 
 ## Constats
 
-### La retouche 72c25067
-- Depuis 73d74b69, seuls ont changé le rapport et `rep-partage-relecture.md` (ma passe précédente, 59658391). Aucun code, aucun texte d'appli, aucun test.
-- Ligne « fichiers: » : les 23 fichiers du lot hors `docs/` (écart avec l'intégration 8020c3ce) sont tous couverts, et aucune entrée n'est de trop. Le motif `I/*/rep_partage.json` reste ; le pré-vol accepte ces motifs (`scripts/bench/pre-vol.sh:366-379`). Pré-vol non lancé.
-- Self-test : confirmé. Le résumé dit « 389 verts, 0 rouges, 0 en quarantaine, 167 sautés » ; les fichiers JUnit donnent 556 tests, 0 échec, 0 erreur, 167 sautés. Le code testé a les mêmes `app`, `project-model` et `scripts` que HEAD. Seule différence hors `docs/` : les 8 sous-modules d'`engine` et de `separation`, non téléchargés sur cette machine.
-- Tests du lot après la fusion : confirmés. Les 8 classes citées ont leurs résultats JUnit, 45 tests, 0 échec, 0 saut, joués vers 02:02-02:03, entre le commit 73d74b69 (02:01:42) et le suivant (02:04:12). `r10.log` finit par « BUILD SUCCESSFUL » mais ne nomme ni les classes ni le commit.
+### La retouche « Partager de nouveau un fichier »
+- Phrase française (`export/MyExports.kt:133`) : correcte. Le verbe est celui du bouton, sans « renvoy » ni « envoy ». Le mot « Partager » y revient deux fois ; c'est voulu par la règle du verbe unique.
+- 14 traductions : sens correct partout. Le mot entre guillemets est identique au bouton « Partager » (et « Supprimer ») des autres catalogues. Guillemets propres à chaque langue.
+- Clés de `rep_partage.json` : 7 par langue, aucune orpheline, aucune en double avec un autre catalogue, aucun écart de `%s`.
+- `RepPartageTest.kt:102` : durci, pas assoupli. Il exige la phrase « Partager de nouveau un fichier : « Partager » sur sa ligne » et refuse « envoy ».
+- Par lecture, `Tour10MotsTest#mo5_shareIsTheOneVerb` ne trouve plus « renvoy » ni « export » dans les `tr("…")` de `MyExports.kt`.
+- À mon compte : mes quatre passes précédentes n'avaient pas vu que « Renvoyer » heurtait ce test transverse.
 
-### Réglés
-- Tiret nu au Mix quand la crête est lue avant le volume (gêne) : `A/mixer/MasterLoudness.kt:63`, avec son test (`T/export/RepPartageTest.kt:148`).
-- « va dans ce dossier » (mineur) : « son dossier », `A/export/MyExports.kt:133` et les 14 langues.
-- Italien, coréen et turc (mineurs) : corrigés.
-- Rapport (mineurs) : compte de tests, contrôles sans sha, second couple rouge/vert.
-- Self-test pas rejoué après la correction (mineur) : réglé, rejoué après la fusion.
-- Aucun test annoncé après la fusion : réglé pour les tests du lot.
+### Pour le chef : rouge hors de ce lot
+- `:project-model:test` est rouge sur cette branche : 1627 tests, 1 échec, 2 sautés (`pm4.log`, `garde3.log` et JUnit de 09:08). C'est `F58HindiSimpleTest`, « म्यूट » dans `hi/rep_coupe.json`.
+- Ce lot n'en est pas la cause : `rep_coupe.json` est inchangé depuis 87921097 (dernier commit : dd0563eb).
+- Le rapport le dit et cite la correction `82f8a85c0`. **Ce commit n'existe pas dans ce dépôt local : je n'ai pas pu vérifier la correction.** Tant qu'elle n'est pas entrée, le pré-vol du paquet reste rouge.
 
-### Encore ouverts (tous mineurs)
-- `A/mixer/MasterLoudness.kt:62` et `A/export/ShareSheet.kt:1208` : le conseil « touche ▶ » / « touche « Écouter » » s'affiche aussi quand la lecture tourne déjà sans mesure. Dans Partager, le bouton dit alors « Arrêter » (`ShareSheet.kt:627`).
-- `A/mixer/MasterLoudness.kt:63` et `:65` : la même mesure s'appelle « crête … dBTP » avant la lecture du volume, puis « TP … » juste après. Le « TP » est antérieur au lot.
-- `A/export/ExportBilan.kt:30-32` : la crête −100 d'un fichier muet serait dite « non mesurée ». Le sens exact de −100 dans ce cas n'est pas vérifié.
-- `A/export/ExportBilan.kt:30` : « — LUFS intégrés » resterait possible avec un volume null. Non atteignable aujourd'hui.
-- `RepPartageTest`, `noEmptyBandUnderTheSheetsButtons` : mesure le contenu seul avec 24 dp de tolérance, pas la vraie feuille.
-- `RepPartageTest`, `aReadingWithoutItsPeakSaysSo` et `theReportExplainsAPeakItDoesNotHave` : n'exigent que le mot « crête » et l'absence de « — ».
+### Neufs, mineurs
+- `Tour10MotsTest` n'est pas dans `scripts/bench/garde-classes.txt`. La règle y fait entrer toute classe rouge en CI ; ici c'est le pré-vol qui l'a prise, donc à proposer au chef. Fichier hors de la liste du lot.
+- Le rapport situe le rouge « dans le commit « rouge » avant `d861bb12` » sans donner son sha (`0642d396`).
 
-### Neuf (mineur)
-- Le rapport écrit « rejoué entier en `e0fd1261` » comme si c'était un commit. C'est l'empreinte du code donnée par `tampon.sh code` : `git show` n'y montre pas un commit. Le commit testé est 59658391, écrit dans `selftest.ok`. Une précision suffirait.
+### Encore ouverts, mineurs (passes précédentes)
+- « touche ▶ » (`MasterLoudness.kt:62`) et « touche « Écouter » » (`ShareSheet.kt:1208`) peuvent s'afficher pendant une lecture sans mesure ; dans la feuille, le bouton dit alors « Arrêter » (`ShareSheet.kt:627`).
+- La même mesure se dit « crête … dBTP » puis « TP … » (`MasterLoudness.kt:63` et `:65` ; « TP » est antérieur au lot).
+- La crête −100 d'un fichier muet est dite « non mesurée » (`ExportBilan.kt:30-32`, sens non vérifié).
+- « — LUFS intégrés » si le volume est null (`ExportBilan.kt:30`, non atteignable à ma lecture).
+- `noEmptyBandUnderTheSheetsButtons` ne mesure que le contenu, avec 24 dp de tolérance.
+- `aReadingWithoutItsPeakSaysSo` et `theReportExplainsAPeakItDoesNotHave` n'exigent que « crête » et l'absence de « — ».
+- Le rapport (ligne 41) présente toujours `e0fd1261` comme un commit. C'est l'empreinte du code ; le commit testé est 59658391.
+
+### Réglés (passes précédentes)
+- Tiret nu au Mix ; « ce dossier » devenu « son dossier » ; italien, coréen, turc.
+- Rapport : compte de tests, sha des contrôles, second couple rouge/vert.
+- Self-test et tests du lot rejoués après la fusion de l'intégration.
+
+### Tests : ce que j'ai vérifié
+- `garde-transverse.sh` : VERT, 14 classes, 551 tests (`garde3.log`). Les JUnit des 14 classes datent de 08:55 à 09:02, après `d861bb12` (08:49), avec 0 échec.
+- `:project-model:test` : la suite entière a tourné de 09:05 à 09:10, `F58HindiSimpleTest` est le seul échec. `I18nCatalogTest` est donc vert.
+- Self-test : 389 verts, 0 rouge, 167 sautés, mais **avant** ce changement de phrase. Non rejoué depuis, le rapport le dit.
 
 ### Non vérifié
-- `garde-transverse.sh` (551 tests), `:project-model:test` entier et les voisins : annoncés verts en 9fe74800 ou avant, journaux non lus. Rien n'annonce qu'ils aient été rejoués entiers après la fusion ; c'est le travail du pré-vol du paquet.
-- CMA-76 n'a pas de test (le rapport le dit) ; il se juge à l'œil sur les captures.
-- Le geste d'appui long décrit dans l'aide dépend de l'appli Fichiers du téléphone.
+- Le vert en `d861bb12` de `Tour10MotsTest`, `RepPartageTest`, `*MyFiles*`, `Tour9L8ShareWordsTest`, `MasterLoudnessUnitsTest` et `CountWordsTest`. Leurs JUnit ne sont plus là et les journaux ne nomment pas les classes. `r13.log` (08:48:57, juste avant le commit) finit en BUILD SUCCESSFUL avec les tests de l'appli « UP-TO-DATE » : compatible avec le rapport, sans prouver quelles classes ont tourné.
+- Le rouge annoncé : `r11.log` (08:45) montre 17 tests, 2 échecs, sans leurs noms.
+- CMA-76 n'a pas de test (dit dans le rapport). L'appui long dépend de l'appli Fichiers du téléphone.
+- Les autres lots fusionnés dans 87921097 ne sont pas relus.
 
 ### Vérifié sans défaut
-- Des passes précédentes, code inchangé depuis :
-  - fusion 73d74b69 : fichiers du lot intacts, aucune clé du lot en double dans les 14 langues, aucun écart de `%s`, `rep_partage` toujours déclaré dans `I18n.kt` ;
-  - sens des deux textes neufs correct dans les 14 langues (lecture, sans locuteur natif) ;
-  - les quatre cas de `shareLevelDetails`, null, NaN, −100 et valeurs non finies écartés avant l'écran, noms des boutons cités, mots japonais repris, REV-L1153 confirmé par `docs/RETOURS.md:197`.
-- Dépôt public : ni secret, ni audio, ni nom de vendeur dans les fichiers du lot. Le contenu des autres lots arrivés par la fusion n'a pas été relu.
+- Passes précédentes : fusion 73d74b69 propre ; quatre cas de `shareLevelDetails` ; valeurs null, NaN, −100 et non finies écartées avant l'écran ; noms des boutons cités ; `rep_partage` déclaré dans `I18n.kt` ; REV-L1153 confirmé par `docs/RETOURS.md:197`.
+- Dépôt public : ni secret, ni audio, ni nom de vendeur dans les fichiers du lot, retouche comprise.
 
 Verdict : 0 bloquant, 0 grave

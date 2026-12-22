@@ -119,7 +119,7 @@ class SimpleMixActions(
     val holdAlone: () -> (() -> Unit) = { {} },
     /** « ▶ Partie en boucle » (again: stop). */
     val loop: () -> Unit = {},
-    /** « ↺ Tout à zéro »: back to the assistant's levels. */
+    /** « ↺ Tout remettre à normal »: back to the assistant's levels. */
     val resetAll: () -> Unit = {},
     val applyTip: (MixTip) -> Unit = {},
     /** The drum sounds shown with a meter (empty: none). */
@@ -177,7 +177,7 @@ internal fun meterPosition(peak: Float): Float {
 
 /**
  * The Mode simple's « Mix » tab (owner's mock-up « 1A, en version pro »): « Mix · projet », the
- * loop and « Tout à zéro », a line « À toi », every track's strip side by side (its colour, a big
+ * loop and « Tout remettre à normal », a line « À toi », every track's strip side by side (its colour, a big
  * fader with its dB marks and its live meter, M and ▶ alone), the drums opening on their sounds,
  * the « Sortie » saying in words how loud it is, one tip at a time with its button.
  * The meters are read only when drawn: a reading recomposes nothing.
@@ -223,7 +223,7 @@ fun SimpleMixScreen(
             Row(Modifier.align(Alignment.CenterVertically).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Mix"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(" · " + ui.projectName, style = MaterialTheme.typography.titleSmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                // Hands-on audit M5: the faders, the output's words and « Tout à zéro » explained.
+                // Hands-on audit M5: the faders, the output's words and « Tout remettre à normal » explained.
                 com.pocketstudio.ui.HelpDot(
                     com.pocketstudio.app.help.ScreenHelp.SIMPLE_MIX,
                     about = listOf("mix_fader_#", "mix_pad_fader_#", "mix_out_fader", "mix_out_words", "mix_reset"),
@@ -233,7 +233,7 @@ fun SimpleMixScreen(
                 Pill(if (ui.looping) "■ " + tr("Arrêter") else "▶ " + tr("Partie en boucle"), filled = true, tag = "mix_loop", selected = ui.looping, onClick = actions.loop)
                 com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.MIX_LOOP, about = listOf("mix_loop"))
             }
-            Pill("↺ " + tr("Tout à zéro"), filled = false, tag = "mix_reset", onClick = actions.resetAll)
+            Pill("↺ " + tr("Tout remettre à normal"), filled = false, tag = "mix_reset", onClick = actions.resetAll)
         }
         Text(
             tr("À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule."),
@@ -288,7 +288,9 @@ private fun Pill(text: String, filled: Boolean, tag: String, selected: Boolean =
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1,
+            text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+            // Whole at a font of 200 % (« Tout remettre à normal » is wider than a small phone then): over two lines, never cut.
+            maxLines = 2,
             color = if (filled) Neon.OnAccent else Neon.TextPrimary,
             modifier = Modifier.clip(shape).background(if (filled) Neon.Cyan else Neon.SurfaceHigh).padding(horizontal = 14.dp, vertical = 8.dp),
         )

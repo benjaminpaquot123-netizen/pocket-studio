@@ -78,7 +78,21 @@ fun LearnLayer(content: @Composable () -> Unit) {
             key != null && now?.key == key
         }
     }
-    CompositionLocalProvider(LocalLearn provides host, LocalHelpListen provides listen, LocalHelpPlaying provides helpPlaying) {
+    // L-C4: read when the help closes, not when it was last drawn (« Compris » right after « ▶ »).
+    val helpStop: (com.pocketstudio.ui.Help) -> Unit = remember {
+        { help -> learnVm.playing.value?.let { now -> if (now.key == wordOf(help)?.key) learnVm.stop() } }
+    }
+    // L-C11: « Brique » reads by the mode; its help already open follows a change of mode.
+    val helpNow: @Composable (com.pocketstudio.ui.Help) -> com.pocketstudio.ui.Help = remember {
+        { help ->
+            val brick = com.pocketstudio.app.help.Glossary.brickFor(com.pocketstudio.app.settings.observedSettings().simpleMode)
+            if (help.term == brick.term) brick else help
+        }
+    }
+    CompositionLocalProvider(
+        LocalLearn provides host, LocalHelpListen provides listen, LocalHelpPlaying provides helpPlaying,
+        com.pocketstudio.ui.LocalHelpStop provides helpStop, com.pocketstudio.ui.LocalHelpNow provides helpNow,
+    ) {
         content()
         query?.let { q ->
             val playing by learnVm.playing.collectAsStateWithLifecycle()

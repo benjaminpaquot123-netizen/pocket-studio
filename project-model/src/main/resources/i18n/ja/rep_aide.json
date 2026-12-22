@@ -1,1 +1,17 @@
-{}
+{
+  "%s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent tous les morceaux.": "ループ全体で %s LUFS：Spotify と YouTube がすべての曲をそろえる音量です。",
+  "%s LUFS sur toute la boucle : le volume où Apple Music ramène les morceaux.": "ループ全体で %s LUFS：Apple Music が曲をそろえる音量です。",
+  "%s LUFS sur toute la boucle, la valeur que tu choisis.": "ループ全体で %s LUFS、あなたが選んだ値です。",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "目標ラウドネス（LUFS）：0 に近いほど大きい音。目標はプロジェクトごとに一つで、ミックスでもシェアのときも同じです。Auto（%1$s LUFS、あなたのスタイルの音量）と Club（%2$s LUFS）はいちばん大きい部分で、%3$sは曲全体で測ります。音がつぶれそうなら、アプリは手前で止めてお知らせします。",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "目標ラウドネス（LUFS）：0 に近いほど大きい音。目標はプロジェクトごとに一つで、ミックスでもシェアのときも同じです。Auto（%1$s LUFS、あなたのスタイルの音量）と Club（%2$s LUFS）はいちばん大きい部分で、%3$sはループ全体で測ります。音がつぶれそうなら、アプリは手前で止めてお知らせします。",
+  "Streaming (−14 LUFS)": "ストリーミング（−14 LUFS）",
+  "Apple Music (−16)": "Apple Music（−16）",
+  "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "聞かせたいもののスライダーを上げ、じゃまなものを下げよう。「出力」の下の言葉が最終的な音量を判定します。「良い」か「大きくてクリア」ならシェアの準備OK、「音割れ」なら出力を下げて。「すべて標準に戻す」は最初の音量に戻します。",
+  "Tout remettre à normal": "すべて標準に戻す",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », le bouton s'appelle %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "アプリは曲を4つのトラック(ドラム、ベース、ボーカル、その他)に分けます。曲の下の「%1$s」（ライブラリの「%2$s」では、ボタン名は %3$s）で部分を選び、パッドやLive、トラックに置こう。または Live の Remix マスでフレーズを鳴らそう。",
+  "Volume et crête : en cours de mesure, attends un instant": "音量とピーク：測定中です。少し待ってね",
+  "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · ピークを測定中：少し待ってね",
+  "Ouvrir l'écran du réglage": "設定の画面を開く",
+  "Ouvrir l'écran : %s": "画面を開く：%s",
+  "Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension.": "フィルターがどこで音を切るかを決めます。低くするとこもり、高くすると明るさが戻ります。鳴らしながら動かすと緊張感が高まります。"
+}

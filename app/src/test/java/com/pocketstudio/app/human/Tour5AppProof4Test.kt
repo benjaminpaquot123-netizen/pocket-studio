@@ -140,6 +140,9 @@ class Tour5AppProof4Test {
     fun theStreamingTargetIsMeasuredOnTheWholeExportedFile() {
         val hint = com.pocketstudio.app.mixer.targetHint(TargetChoice.STREAMING, -14f)
         assertTrue(hint, "sur tout le morceau" in hint)
+        // SEA-59: only the loop is exported, its whole length is what is measured, and the hint names it.
+        val loopHint = com.pocketstudio.app.mixer.targetHint(TargetChoice.STREAMING, -14f, loop = true)
+        assertTrue(loopHint, "sur toute la boucle" in loopHint && "sur tout le morceau" !in loopHint)
         assertTrue("Auto: the loudest passage", "passage le plus fort" in com.pocketstudio.app.mixer.targetHint(TargetChoice.AUTO, -8f))
         assertTrue("Streaming aims at the whole file", LoudnessTargets.wholeSong(Project().mixer.copy(target = LoudnessTarget.STREAMING)))
         val loop = ExportBilan(lufs = -14.0, truePeakDb = -1.0, format = "M4A", seconds = 16.0, choice = TargetChoice.STREAMING, targetLufs = -14.0,

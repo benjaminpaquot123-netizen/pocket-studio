@@ -39,7 +39,7 @@ import com.pocketstudio.ui.pillColors
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions, close: () -> Unit) {
+internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions, beatsPerBar: Int = 4, close: () -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val chips = pillColors()
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("padlive_settings")) {

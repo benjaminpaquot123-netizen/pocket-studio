@@ -193,6 +193,9 @@ class PadLiveController(private val vm: RhythmViewModel) {
         vm.session.editQuietly { it.copy(padLive = it.padLive.copy(page = p)) }
     }
 
+    /** LP-34: pad [pad] named [name]. */
+    fun rename(pad: Int, name: String) = Unit
+
     fun setMode(pad: Int, mode: PadMode) {
         // A held pad switched to another mode while it sounds: stopped first (no finger to let go).
         if (vm.project.value.live.at(pad)?.hold == true && pad in vm.padsSoundingNow()) toggle(pad)

@@ -156,6 +156,8 @@ class PadLiveActions(
     val setMode: (pad: Int, PadMode) -> Unit = { _, _ -> },
     val setGroup: (pad: Int, Int) -> Unit = { _, _ -> },
     val setBeats: (pad: Int, Int) -> Unit = { _, _ -> },
+    /** LP-34: the pad's own name (a take renamed). */
+    val setName: (pad: Int, String) -> Unit = { _, _ -> },
     val setGain: (pad: Int, Float) -> Unit = { _, _ -> },
     val clear: (pad: Int) -> Unit = {},
     val stopAll: () -> Unit = {},
@@ -385,7 +387,7 @@ fun PadLiveScreen(
     settingsOf?.let { pad ->
         val clip = ui.pads.at(pad)
         if (clip == null) settingsOf = null
-        else PadSettingsSheet(pad, clip, actions, close = { settingsOf = null })
+        else PadSettingsSheet(pad, clip, actions, beatsPerBar = ui.beatsPerBar, close = { settingsOf = null })
     }
     (ui.played as? PlayedTakeUi.Done)?.let { PlayedTakeSheet(it.bars, ui.emptyPad, actions) }
 }

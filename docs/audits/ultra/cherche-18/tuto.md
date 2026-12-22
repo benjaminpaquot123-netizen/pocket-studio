@@ -27,3 +27,67 @@ Code testé : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` (branche partie de `341
 - Cause : `setLevel` et `save` (`TutoController.kt:387`, ~1072) gardent les étapes cochées par leur nom sans les revérifier ; seule l'étape courante l'est.
 - Acceptation : une étape n'est cochée que si ce qu'elle demande à mon niveau est vraiment dans mon morceau.
 - Test rouge : `Cherche18TutoNiveauTest#unMorceauDeLigneNestPasLaLigneEnPro`.
+
+### C18-tuto-04 : le ▶ d'une carte du Guide avalé par la mesure (gêne)
+- Écran : le Guide, cartes du chapitre 6 qui ont une écoute (« Stéréo / Mono », « Tel quel / Téléphone », « Sans / Avec », référence).
+- Gestes : ouvrir la carte, toucher ▶ pendant que le Guide mesure tout seul le morceau.
+- On voit : le bouton se prépare, puis plus rien : ni son, ni message.
+- Cause : la mesure écrit dans le projet (`GuideViewModel.kt:331`, lancée par `GuidePanel.kt:441`) ; `GuideListen.kt:250-254` compare l'identité du projet et abandonne l'écoute dès qu'elle a changé.
+- Acceptation : quand je touche ▶ sur une carte du Guide, j'entends l'exemple, même si le Guide mesure en même temps.
+- Test rouge : `Cherche18TutoGuideTest#uneEcouteDemandeePendantLaMesureSEntend`.
+
+### C18-tuto-05 : « Placer chaque piste pour moi » abandonné sans un mot (gêne)
+- Écran : le Guide, carte du mixage.
+- Gestes : toucher « Placer chaque piste pour moi », puis replier le Guide ou lancer la musique avant la fin de la mesure.
+- On voit : rien n'est placé, rien n'est dit.
+- Cause : `cancelMeasure()` annule aussi le choix en attente (`GuideViewModel.kt:272-281`, 306-308 ; appelée par `AppRoot.kt:2518` et 2571-2573).
+- Acceptation : quand je demande un réglage au Guide, il se fait, ou l'appli me dit pourquoi il ne s'est pas fait.
+- Test rouge : `Cherche18TutoGuideTest#placerChaquePisteAbandonneLeDit`.
+
+### C18-tuto-06 : même bouton, un réglage touché pendant la mesure (gêne)
+- Écran : le Guide, carte du mixage.
+- Gestes : toucher « Placer chaque piste pour moi », puis bouger un volume ou un bouton du son avant la fin.
+- On voit : rien n'est placé, rien n'est dit.
+- Cause : `if (!same) return false` sans message (`GuideViewModel.kt:330`), puis retour muet ligne 276.
+- Acceptation : la même qu'en C18-tuto-05.
+- Test rouge : `Cherche18TutoGuideTest#placerChaquePistePendantUnReglageLeDit`.
+
+### C18-tuto-07 : même bouton touché deux fois : un message faux (détail)
+- Écran : le Guide, carte du mixage.
+- Gestes : toucher deux fois « Placer chaque piste pour moi » pendant la mesure.
+- On voit : le réglage est fait, mais un message orange dit « Rien à changer ici : la piste n'a pas cet effet ou il est déjà réglé. »
+- Cause : `GuideViewModel.apply` (l. 272-281) lance deux attentes ; le bouton reste actif pendant la mesure (`GuidePanel.kt:556`).
+- Acceptation : quand je touche deux fois un choix du Guide, il se fait une fois et l'appli ne dit que ce qui s'est passé.
+- Test rouge : `Cherche18TutoGuideTest#placerChaquePisteToucheDeuxFoisNeDitPasDeMesurer`.
+
+### C18-tuto-08 : le panneau du tuto reste plié à l'étape suivante (gêne)
+- Écran : le tuto, tous les écrans ; joué en Pro, neurofunk, chapitre « Le mix ».
+- Gestes : panneau ouvert sur une étape à faire, toucher soi-même l'onglet Mix, faire l'étape, « Suivant ».
+- On voit : l'étape suivante, à lire, arrive panneau plié : ses mots ne se voient pas. Avec « Je le fais », la même étape s'ouvre (témoin vert).
+- Cause : `AppRoot.kt:2422-2427` plie le panneau par `tuto.toggleOpen()`, qui note `userFolded` comme si l'utilisateur l'avait plié (`TutoController.kt:396-400`) ; puis `open = !userFolded || atEnd` (l. 1094). Voisin d'un retour de Benjamin (`docs/RETOURS.md:116`).
+- Acceptation : si c'est l'appli qui a plié le panneau pour me montrer l'écran, l'étape suivante se rouvre toute seule.
+- Test rouge : `Cherche18TutoPliTest#apresUnOngletToucheLEtapeSuivanteSOuvre`.
+
+### C18-tuto-09 : la copie d'un morceau en tuto perd son tuto (détail)
+- Écran : « Mes projets ».
+- Gestes : « Dupliquer » un morceau dont le tuto est en cours, ouvrir la copie.
+- On voit : la copie garde le mode Simple ou Pro, mais plus aucun « Reprendre le tuto ».
+- Cause : `ProjectsViewModel.kt:244-251` copie `ProjectModes`, jamais `PrefsTutoStore`. « La version d'avant la séance » (l. 369-375) fait pareil, lu et non joué.
+- Acceptation : la copie d'un morceau en tuto reprend au même chapitre que l'original.
+- Test rouge : `Cherche18TutoCopieTest#laCopieDunMorceauEnTutoGardeSonTuto`.
+
+### C18-tuto-10 : téléphone plein au premier lancement : la carte touchée ne répond plus (gêne)
+- Écran : la bienvenue (premier lancement).
+- Gestes : stockage plein, « Partir de zéro », « Pro » ; faire de la place ; retoucher « Partir de zéro ».
+- On voit : la bienvenue reste là et la carte ne fait plus rien. Même garde pour la démo, le Remix, Pad Live, les défis et la voix (lu). « Plus tard » marche encore.
+- Cause : `Welcome.kt:118-121` pose `leaving = true` avant la création, et rien ne le remet à faux quand elle échoue.
+- Acceptation : si mon premier morceau n'a pas pu être créé, je peux retoucher n'importe quelle carte de la bienvenue et elle marche.
+- Test rouge : `Cherche18TutoPleinTest#bienvenueSurUnTelephonePleinLesCartesRepondentEncore`.
+
+### C18-tuto-11 : téléphone plein : ni la bienvenue ni « J'apprends » ne disent pourquoi rien ne s'ouvre (gêne)
+- Écran : la bienvenue ; accueil › « J'apprends » › un style.
+- Gestes : stockage plein, choisir « Partir de zéro », ou un style du tuto.
+- On voit : pour le tuto, un fond vide 5 secondes puis l'ancien morceau ; aucun mot dans les deux cas.
+- Cause : l'échec va dans `ProjectsUi.message` (`ProjectsViewModel.kt:455-458`), affiché seulement par « Mes projets » (`ProjectsScreen.kt:238`) ; les appels de `AppRoot.kt` (vers 1064 et 1251-1262) ne donnent rien à faire en cas d'échec.
+- Acceptation : si un morceau n'a pas pu être créé, l'appli me dit pourquoi, là où je suis.
+- Test rouge : `Cherche18TutoPleinTest#bienvenueSurUnTelephonePleinLeDit`, `#leTutoSurUnTelephonePleinLeDit`.

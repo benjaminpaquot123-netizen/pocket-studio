@@ -1817,7 +1817,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme, carte du pad (Mode pro)
 - Gestes : Pad 1 : importer un fichier que l'appli ne sait pas lire. Toucher le pad 2.
 - Vu : La carte du pad 2 dit en rouge « Ce fichier n'a pas pu être lu », alors que rien n'y a été essayé.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10910` et `:10959` : changer de pad ferme la découpe mais garde l'erreur, qui ne dit pas son pad.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10914` (`hitPad`) et `:10963` (`selectPad`) : changer de pad ferme la découpe mais garde l'erreur, qui ne dit pas son pad.
 - Acceptation : Une erreur ne se lit que sur le pad où j'ai essayé.
 - Test rouge : Cherche18RythmeCarteDuPadTest#anErrorOfOnePadIsNotShownOnAnother
 
@@ -1825,9 +1825,41 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme, « Réglages du pad »
 - Gestes : Ouvrir la feuille du pad 6, passer dans une autre appli assez longtemps pour qu'Android ferme Pocket Studio, revenir, choisir un son dans la feuille.
 - Vu : La feuille dit « Pad 6 », et c'est le pad 1 qui change de son.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:273` : la feuille est retenue, pas le pad choisi (`RhythmViewModel.kt:524` repart au premier), et le son choisi va sur le pad choisi, pas sur celui de la feuille (`:2322`).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:273` : la feuille est retenue, pas le pad choisi (`RhythmViewModel.kt:524` repart au premier), et le son choisi va sur le pad choisi, pas sur celui de la feuille (`:2322` ; `AppRoot.kt:3510-3514` reçoit le pad de la feuille et ne le transmet pas).
 - Acceptation : Un son choisi dans la feuille du pad 6 va sur le pad 6, même après un long détour par une autre appli.
 - Test rouge : Cherche18RythmeCarteDuPadTest#aSheetBroughtBackStillChangesItsPad
+
+### C18-rythme-233 (gêne) « Refaire » laisse une note de l'ancienne prise si je l'ai retouchée
+- Écran : Clavier, carte de la prise finie
+- Gestes : Enregistrer une mélodie au clavier. Dans le piano roll du même écran, déplacer une de ses notes. Toucher « Refaire » sur la carte.
+- Vu : La note retouchée reste, et la nouvelle prise s'enregistre par-dessus. Lu, non joué : la note que la prise avait remplacée revient en plus.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10014` : les notes de la prise sont cherchées à l'identique dans `takeNotes`, que `changeNote` (`:8271`) ne met pas à jour.
+- Acceptation : quand je touche « Refaire », il ne reste rien de l'ancienne prise, même d'une note que j'ai retouchée ; ou la carte se ferme quand je retouche.
+- Test rouge : Cherche18RythmeCarteDePriseTest#redoTakesTheWholeTakeAwayEvenTouchedUp
+
+### C18-rythme-234 (gêne) « Refaire » après une version remise efface un coup de la version
+- Écran : Rythme, carte de la prise finie ; « Versions du morceau »
+- Gestes : Enregistrer un coup de pad. Remettre une ancienne version du morceau. Revenir aux pads et toucher « Refaire ».
+- Vu : Le coup que la version remise avait au même pas du même pad disparaît, sans un mot.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6291` (`restoreSongVersion`) ferme la carte de la prise du Live, pas celle des notes ; `removeTake` (`:10002`) enlève ensuite par numéro de partie et de pas. Annuler et Rétablir, eux, ferment la carte.
+- Acceptation : une version remise garde tous ses coups ; la carte d'une prise d'avant n'est plus proposée.
+- Test rouge : Cherche18RythmeCarteDePriseTest#redoLeavesTheVersionPutBackAlone
+
+### C18-rythme-235 (détail) « Refaire » écrit les notes d'une piste supprimée dans une piste neuve
+- Écran : Clavier, carte de la prise finie ; « Mes pistes »
+- Gestes : Sur une piste ajoutée qui a déjà une note, enregistrer par-dessus la même touche. Supprimer la piste, en ajouter une autre, toucher « Refaire ».
+- Vu : Les anciennes notes de la piste supprimée apparaissent dans la piste neuve, qui était vide.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1264` (`removeTrack`) laisse la carte et ses notes remplacées ; la piste neuve reprend le même numéro et `removeTake` (`:10002`) ne regarde que ce numéro.
+- Acceptation : une piste neuve reste vide tant que je n'y joue rien.
+- Test rouge : Cherche18RythmeCarteDePriseTest#redoWritesNothingInANewTrack
+
+### C18-rythme-236 (gêne) Une ambiance tenue pendant le chargement de la chanson se trompe de lecture
+- Écran : Remix, effets d'une piste
+- Gestes : Pendant « Chargement des pistes… », tenir une ambiance puis la lâcher. Ou : toucher ▶ pendant le chargement, puis tenir et lâcher une ambiance.
+- Vu : Dans le premier cas, la chanson part toute seule à la fin du chargement, le doigt levé depuis longtemps. Dans le second, le ▶ demandé est oublié et rien ne part.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9308` : `auditionFx` appelle `togglePlay()`, qui pendant le chargement arme ou annule l'attente (`:10470-10481`) ; au lâcher, `playing` est faux et rien n'est défait (`:9315`).
+- Acceptation : tenir puis lâcher une ambiance ne lance jamais la chanson plus tard, et n'annule pas un ▶ qui attend.
+- Tests rouges : `Cherche18RythmeAmbianceChargeTest#anAmbienceLetGoDoesNotStartTheSongLater` ; `Cherche18RythmeAmbianceChargeTest#anAmbienceHeldDoesNotCallOffAWaitingPlay`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -1871,4 +1903,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 17 graves, 143 gênes, 69 détails, 17 soupçons
+Total : 17 graves, 146 gênes, 70 détails, 17 soupçons

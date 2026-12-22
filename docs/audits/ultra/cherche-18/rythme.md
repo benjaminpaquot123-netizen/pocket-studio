@@ -684,3 +684,43 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Cause : `noteTaken` (RVM:10064) ajoute toujours ; la note de la prise remplacée au tour suivant reste dans `takeNotes`.
 - Acceptation : la carte dit le nombre de notes qui sont vraiment là.
 - Test rouge : `Cherche18RythmePrisesTest#theTakeCardCountsTheNotesThereAre`
+
+## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
+
+RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
+
+- S01. « Fait : … · Annuler » peut rester après une modification qui ne touche pas la page visée (import MIDI, feuille dans sa propre fenêtre) ; reste du défaut 04, retiré.
+- S02. Un kit de pack qui ne remplit pas tous les pads laisse les voix de studio du kit d'avant sur les pads vides (`putKit`, RVM:7892).
+- S03. Un son nommé « v1.2 kick » perd la fin de son nom, prise pour une extension (`PadSamples.kt:222`).
+- S04. Live : deux cases enregistrées au micro coup sur coup, la seconde ne s'arrête plus (RVM:5768-5784, `cellMic = null`).
+- S05. « Accords » choisi après « Arpège » continue d'arpéger.
+- S06. Un clip à 512 notes perd sa dernière note sur une prise (même cause que 39).
+- S07. La feuille du son d'un pad ouverte par le Guide n'a pas les sons des packs (`RhythmScreen.kt:309`).
+- S08. « Tous les pads » : une case au-delà de la boucle de la batterie reste touchable (`RhythmScreen.kt:1988`), et un coup au-delà de la boucle du pad est dessiné à pleine force.
+- S09. Un message technique brut peut s'afficher quand un kit refuse de s'ouvrir (`loadKit` RVM:7737, `loadPackKit` RVM:8013).
+- S10. Manque de mémoire non rattrapé dans `loadKit`, `loadPackKit` et `importPack` : l'appli se fermerait.
+- S11. `importSample` ne regarde pas si un autre son se prépare déjà ; `loadKit` ne regarde pas si on enregistre.
+- S12. « Découper » un pad dont le son n'est pas chargé n'ouvre rien et ne dit rien (`openSlicer`).
+- S13. Changer de banque pendant qu'un kit se charge pourrait fermer la banque en usage (`releaseUnusedFonts`, RVM:7643).
+- S14. Changer la sensibilité de la découpe efface les coupes posées à la main, sans retour.
+- S15. « Vider · Mesure N » change de mesure sous le doigt quand la grille suit la musique (`RhythmScreen.kt`, vers 1270).
+- S16. Figer une piste peut finir sans figer et sans rien dire (RVM, vers 11680, `?: q`).
+- S17. « Refaire mes. » sur une piste à huit prises jette la plus vieille sans le dire (RVM:2790-2835, alors que `placeTake` 2766-2777 le dit).
+- S18. La pédale MIDI tenue quand on débranche le clavier reste enfoncée (`midi/MidiViewModel.kt:262-274`, RVM:9620-9629).
+- S19. Une prise Live sans aucune partie écrite peut laisser des notes très douces sans étape d'annulation (`finishPerformance`).
+- S20. « Importer des notes » tombe sur une autre piste si on en change pendant le choix du fichier (même famille que 65).
+
+## Vu ailleurs (hors de ma zone, pour le chef)
+
+- Export, vidéo (prouvé rouge) : la feuille « Vidéo » se ferme d'un glissement vers le bas pendant que la vidéo se fabrique, alors que le commentaire du code dit qu'elle doit rester. Cause : `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt:109-114` (`rememberModalBottomSheetState` sans `confirmValueChange`). Acceptation : « Pendant que la vidéo se fabrique, la feuille reste ; elle ne se ferme que par son bouton. » Test rouge : `Cherche18RythmeEcransTest#theVideoSheetStaysWhileTheVideoIsMade`.
+
+## Pas regardé
+
+- Le vrai téléphone : latence, coupures de son, appel entrant réel, Bluetooth, clavier MIDI branché pour de bon. Tout est joué par des tests sur machine, avec un moteur de remplacement.
+- L'écoute : aucun son n'a été jugé à l'oreille ; les défauts de son sont prouvés par les commandes envoyées au moteur ou par le projet écrit.
+- L'appli tuée par le système pendant une écriture de fichier, hors des reprises de prise (85).
+- Les traductions des textes de la zone et l'écriture de droite à gauche.
+- Les chapitres du tuto qui passent par le Rythme et les Instruments.
+- Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
+
+Total : 8 graves, 52 gênes, 26 détails, 20 soupçons

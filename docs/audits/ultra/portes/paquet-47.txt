@@ -180,3 +180,10 @@ filtre: rep restes-a RepRestesASongStemsTest
 filtre: rep restes-a RepRestesASendsTest
 filtre: rep restes-a RepRestesAGuidePartTest
 filtre: rep restes-a GuideNavTest
+zone: rep restes-c 089568523e3f3774776d814f1b0cce8734bd73ae
+filtre: rep restes-c *RepRestesC*
+filtre: rep restes-c *F38PartSheetStaysTest
+filtre: rep restes-c *L27SessionSheetTest
+filtre: rep restes-c *CurvesFindTest
+filtre: rep restes-c *T13AutomationDrawTest
+filtre: rep restes-c *ScenariosRemiseTest

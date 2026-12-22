@@ -168,6 +168,19 @@ data class NoteClip(
     }
 
     /**
+     * SONS-31, several notes at once (a group dropped, copied or lengthened): this clip with every note that was not in
+     * [before] (same start, length and pitch) laid as [add] lays one, so none is over another of its pitch. The notes
+     * that were there already keep the overlaps they had, a changed strength cuts nothing.
+     */
+    fun laidOver(before: NoteClip): NoteClip {
+        fun spot(n: Note) = Triple(n.start, n.length, n.pitch)
+        val was = (before.notes + before.hidden).mapTo(HashSet(), ::spot)
+        // In order of start: a note is only cut by one that starts later, never after it was laid whole.
+        return notes.filter { spot(it) !in was }.sortedBy { it.start }
+            .fold(this) { clip, n -> clip.copy(notes = placed(clip.notes.filter { it != n }, n)) }.sanitized()
+    }
+
+    /**
      * [tick] folded into the loop: a note quantized onto the loop's end (the next « 1 ») starts the
      * loop, as it is heard, instead of sitting a tick before it.
      */

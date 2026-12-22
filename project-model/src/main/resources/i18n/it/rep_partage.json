@@ -1,8 +1,8 @@
 {
   "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS integrati · picco non misurato in questo file",
-  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · picco: tocca «Ascolta» per misurarlo",
+  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · picco: tocca “Ascolta” per misurarlo",
   "%s LUFS · crête pas encore mesurée": "%s LUFS · picco non ancora misurato",
   "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Misurato durante l'ascolto: %s LUFS · picco non ancora misurato",
-  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Rinviare un file: «Condividi» sulla sua riga. Eliminarlo: apri l'app File del tuo dispositivo, vai in quella cartella, tieni premuto il file, poi «Elimina».",
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Rinviare un file: “Condividi” sulla sua riga. Eliminarlo: apri l'app File del tuo dispositivo, vai in quella cartella, tieni premuto il file, poi “Elimina”.",
   "Volume et crête : touche ▶ pour les mesurer": "Volume e picco: tocca ▶ per misurarli"
 }

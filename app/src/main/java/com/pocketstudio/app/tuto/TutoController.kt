@@ -413,6 +413,7 @@ class TutoController(
         val s = c.steps.getOrNull(step) ?: return
         save(u.progress.copy(current = s.id))
         _ui.value = _ui.value?.copy(atEnd = false)
+        nextShown = null
         TutoHints.arrivals++
         // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
         // Partager, then the Mélodie's notes): its place is shown, its track's next dotted note brought into view.
@@ -433,7 +434,7 @@ class TutoController(
         if (by > 0 && touchedTwice(u)) return
         val from = u.current.id
         step(by, u)
-        if (by > 0) nextShown = _ui.value?.current?.id?.takeIf { it != from }?.let { it to now() }
+        nextShown = _ui.value?.current?.id?.takeIf { by > 0 && it != from }?.let { it to now() }
     }
 
     /** « Suivant » touched again on a step to hear or to read before it had time to be seen, « Suivant » having just shown it. */

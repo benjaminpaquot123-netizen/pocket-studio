@@ -68,6 +68,7 @@ class BenTestActivity : ComponentActivity() {
         enableEdgeToEdge()
         // Lot MENU-TEST-1215 (M3): the first start of this version wipes the old reports and results, once.
         Robot.nettoyerUneFois(this)
+        garderJournal()
         Robot.look(this)
         reprendre(intent)
         setContent {
@@ -149,6 +150,13 @@ class BenTestActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         reprendre(intent)
+    }
+
+    /** L-B4b: back after the app stopped in a test: its journal is kept for the report (never while a test runs: it did not stop). */
+    private fun garderJournal() {
+        val garde = java.io.File(Robot.dir(this), "journal-avant.txt")
+        Rapport.journalDAvant = { lines -> Reprise.journalGarde(garde, lines) }
+        if (!Robot.etat.value.running) runCatching { Reprise.garderJournal(garde, Robot.carnet(this).lines()) { com.pocketstudio.app.report.AppLog.previous(filesDir) } }
     }
 
     /** Relaunched by the run's guard after the app died in a step ([Garde]): the run picks up by itself, the next step reopening the studio. */

@@ -162,7 +162,7 @@ fun StemBoard(
     onCut: ((Int) -> Unit)? = null,
     /** Remix audit 1215, P8: « Voir » after « Sur une piste » (the song, where the piece went); null: no button. */
     onSee: (() -> Unit)? = null,
-    /** T12-51: « Voir » after « → Pad » (the Live, where the piece went); passed here, not shown yet (lot REP-PLANCHE). */
+    /** T12-51: « Voir » after « → Pad » (the Live, where the piece went); null: no button. */
     onLive: (() -> Unit)? = null,
 ) {
     val state = view
@@ -198,6 +198,8 @@ fun StemBoard(
                     }
                 }
             }
+            // T12-51, T12-57: the answer's text never takes more than this; a longer one scrolls in itself.
+            val answerRoom = maxHeight * 0.4f
             if (maxWidth > maxHeight && maxWidth >= 600.dp) {
                 // Lying down: the curves keep the whole height, the actions go on the side.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -205,8 +207,11 @@ fun StemBoard(
                         BoardHeader(ui, state, grid, onClose)
                         board(Modifier.weight(1f))
                     }
-                    Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                        BoardActionsBar(ui, state, actions, work, null, onCut, onSee)
+                    Column(Modifier.width(320.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                            BoardActionsBar(ui, state, actions, work, null, onCut)
+                        }
+                        BoardAnswer(actions, work, answerRoom, onSee, onLive)
                     }
                 }
             } else {
@@ -228,11 +233,12 @@ fun StemBoard(
                             ) {
                                 board(Modifier.height(room.coerceAtLeast(BOARD_MIN_HEIGHT)))
                                 Box(Modifier.onSizeChanged { actionsHeight = it.height }) {
-                                    BoardActionsBar(ui, state, actions, work, hint, onCut, onSee)
+                                    BoardActionsBar(ui, state, actions, work, hint, onCut)
                                 }
                             }
                         }
                     }
+                    BoardAnswer(actions, work, answerRoom, onSee, onLive)
                 }
             }
         }
@@ -630,15 +636,11 @@ private suspend fun AwaitPointerEventScope.transform(state: StemBoardView) {
 @Composable
 private fun BoardActionsBar(
     ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?, onCut: ((Int) -> Unit)?,
-    onSee: (() -> Unit)?,
 ) {
     // Each action is one of the things « ↓ N autres » counts, under the board on a phone.
     val item: @Composable (Modifier) -> Modifier = { m -> if (hint != null) m.scrollHintItem(hint) else m }
     val sel = state.selection(ui.setId)
     val playing by remember(work) { derivedStateOf { work.value.playing } }
-    val busy by remember(work) { derivedStateOf { work.value.busy } }
-    val message by remember(work) { derivedStateOf { work.value.message } }
-    val placed by remember(work) { derivedStateOf { work.value.placed != null } }
     NeonCard(accent = if (sel != null) Neon.Cyan else Neon.Outline, modifier = Modifier.testTag("board_actions")) {
         if (sel == null) {
             // R8: one line while it fits at the smallest size (as HeldFx's title); two lines, words whole, past that.
@@ -724,16 +726,48 @@ private fun BoardActionsBar(
                 Text(" " + tr("Découper la chanson"))
             }
         }
-        // What is being prepared, then what was done (or why not), until « OK ».
+    }
+}
+
+/**
+ * T12-51, T12-57: what is being prepared, then what was done (or why not), until « OK ». Under the page that scrolls,
+ * never in it: it was the last line under a dozen actions, out of sight on every phone. « Voir » goes where the
+ * piece went: the song's timeline ([onSee]) or the Live ([onLive]). A text over [room] scrolls; its buttons never leave.
+ */
+@Composable
+private fun BoardAnswer(
+    actions: StemBoardActions, work: State<StemBoardState>, room: androidx.compose.ui.unit.Dp, onSee: (() -> Unit)?, onLive: (() -> Unit)?,
+) {
+    val busy by remember(work) { derivedStateOf { work.value.busy } }
+    val message by remember(work) { derivedStateOf { work.value.message } }
+    val placed by remember(work) { derivedStateOf { work.value.placed != null } }
+    val live by remember(work) { derivedStateOf { work.value.landed?.kind.let { it == Landing.Kind.PAD || it == Landing.Kind.LIVE } } }
+    if (busy == null && message == null) return
+    val go = if (placed) onSee else onLive.takeIf { live }
+    NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("board_answer")) {
         busy?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("board_busy")) }
         message?.let { said ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).testTag("board_message"))
-                // Remix audit 1215, P8: « Voir » after « Sur une piste »: the song, where the piece went.
-                if (placed && onSee != null) {
-                    TextButton(onClick = { actions.dismissMessage(); onSee() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
+            val text: @Composable (Modifier) -> Unit = { m ->
+                Box(m.heightIn(max = room).verticalScroll(remember(said) { androidx.compose.foundation.ScrollState(0) })) {
+                    Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("board_message"))
                 }
+            }
+            val ok: @Composable () -> Unit = {
                 TextButton(onClick = actions::dismissMessage, modifier = Modifier.testTag("board_message_ok")) { Text(tr("OK")) }
+            }
+            if (go == null) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    text(Modifier.weight(1f))
+                    ok()
+                }
+            } else {
+                // Two buttons beside the text left it a third of a phone: nine short lines at a large text size.
+                // The weight measures the buttons first: at 200 % on a short board the text gives way, not « Voir » and « OK ».
+                text(Modifier.fillMaxWidth().weight(1f, fill = false))
+                Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { actions.dismissMessage(); go() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
+                    ok()
+                }
             }
         }
     }

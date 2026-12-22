@@ -11403,6 +11403,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         renamed = Renamed(key, old, clean, session.undoTop, System.currentTimeMillis())
     }
 
+    /** T12-81: renames the open project for a video made from « Partager »: part of that sharing, no undo step. */
+    fun renameForShare(name: String) {
+        renameProject(name)
+        shareTakesRename(name.trim().take(com.pocketstudio.model.ProjectCatalog.MAX_NAME))
+    }
+
     private class Renamed(val key: String, val old: String, val name: String, val step: Any?, val at: Long)
     private var renamed: Renamed? = null
     private var renames = 0

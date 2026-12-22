@@ -158,3 +158,4 @@ filtre: rep t17-live *LiveScreenTest
 filtre: rep t17-live *LiveWholeWordsTest
 filtre: rep t17-live *LiveArabicTitlesTest
 filtre: rep t17-live *LiveTopBarTest
+correction: dbb5ddd255a9f258264a1a15dfe0e7fe6495d70e lot REP-ACID-COREEN 836b6fc45ea490f0dde614a6c07ac6b5cb0e4dfd, relu 0/0, fusionné à la main : seul refus de la porte, AcidScreen.kt partagé avec synthe, qui entre en dernier (ordre du chef) ; fusion sans conflit

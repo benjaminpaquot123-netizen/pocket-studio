@@ -5,17 +5,28 @@
 tests: *RepT17Remix*, *RepCoupe*, com.pocketstudio.app.remix.*, *ShelfUndoTest
 fichiers: app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/remix/WorkshopScreen.kt, app/src/main/java/com/pocketstudio/app/remix/CutShelfStore.kt, app/src/main/java/com/pocketstudio/app/remix/MyPieces.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt, app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, project-model/src/main/resources/i18n/*/rep_t17_remix.json, app/src/test/java/com/pocketstudio/app/remix/RepT17RemixCutTest.kt, app/src/test/java/com/pocketstudio/app/remix/RepT17RemixMyPiecesTest.kt, app/src/test/java/com/pocketstudio/app/remix/RepT17RemixNamesTest.kt, app/src/test/java/com/pocketstudio/app/remix/RepT17RemixPickTest.kt, app/src/test/java/com/pocketstudio/app/remix/RepT17RemixRouterTest.kt, app/src/test/java/com/pocketstudio/app/remix/RepT17RemixWorkshopTest.kt
 
+chemin: Remix, chanson dans le projet | test: RepT17RemixPickTest#anotherSongIsPickedWithoutScrolling
+chemin: Remix, atelier, puis pads, pistes, case et Live | test: RepT17RemixNamesTest#aPieceKeepsItsNameWhereverItIsPut
+chemin: Mon morceau et Structure, avec des bouts | test: RepT17RemixMyPiecesTest#nothingIsUnderItInMySong
+chemin: Remix, atelier, autre morceau | test: RepT17RemixWorkshopTest#anotherSongOpensWithoutTheOldWorkshop
+chemin: Remix, → Live et case Remix | test: RepT17RemixRouterTest#aPhraseLongerThanItsPadsLoopIsSaidCut
+chemin: Remix, écouter un bout pendant la musique | test: RepT17RemixRouterTest#listeningSaysTheMusicPaused
+chemin: Remix, Découper, Un bout | test: RepT17RemixCutTest#aRefusedSendPutsNothingOnTheTrackLookedAt
+chemin: découpe quittée avant l'arrivée de l'envoi | test: RepT17RemixCutTest#aSendThatLandsOnceTheScreenIsLeftKeepsThePiece
+chemin: bout mis à jour sur ses pads live | test: RepT17RemixRouterTest#aPhraseUpdatedOnItsPadsIsSaidCutToo
+chemin: Remix, Découper, Un bout, Annuler | test: RepT17RemixCutTest#aSendUndoneThenMovedLeavesOnePiece
+
 ## Tentés (rouge puis vert)
-- T17-36 : chemin: Remix, chanson dans le projet | test: RepT17RemixPickTest#anotherSongIsPickedWithoutScrolling
-- T17-103 : chemin: Remix, atelier, puis pads, pistes, case et Live | test: RepT17RemixNamesTest#aPieceKeepsItsNameWhereverItIsPut (nom lu entier sur la tuile à 100 % et 130 % : #theNumberIsReadOnEachTile, #theNumberIsReadInBigLettersToo)
-- T17-104 : chemin: Mon morceau et Structure, avec des bouts | test: RepT17RemixMyPiecesTest#nothingIsUnderItInMySong
-- T17-106 : chemin: Remix, atelier, autre morceau | test: RepT17RemixWorkshopTest#anotherSongOpensWithoutTheOldWorkshop
-- T17-105 : chemin: Remix, → Live et case Remix | test: RepT17RemixRouterTest#aPhraseLongerThanItsPadsLoopIsSaidCut
-- T17-100 : chemin: Remix, écouter un bout pendant la musique | test: RepT17RemixRouterTest#listeningSaysTheMusicPaused
-- COUPE-ENVOI : chemin: Remix, Découper, Un bout | test: RepT17RemixCutTest#aRefusedSendPutsNothingOnTheTrackLookedAt
-- COUPE-ENVOI, suite (relecture, M1) : découpe quittée avant l'arrivée de l'envoi | test: RepT17RemixCutTest#aSendThatLandsOnceTheScreenIsLeftKeepsThePiece, #aSendThatLandsOnceTheScreenIsLeftBringsItsSong
-- T17-105, suite (relecture, M3) : bout mis à jour sur ses pads live | test: RepT17RemixRouterTest#aPhraseUpdatedOnItsPadsIsSaidCutToo
-- COUPE-DOUBLE : chemin: Remix, Découper, Un bout, Annuler | test: RepT17RemixCutTest#aSendUndoneThenMovedLeavesOnePiece
+- T17-36 : `RepT17RemixPickTest#anotherSongIsPickedWithoutScrolling`
+- T17-103 : `RepT17RemixNamesTest#aPieceKeepsItsNameWhereverItIsPut` (nom lu entier sur la tuile à 100 % et 130 % : #theNumberIsReadOnEachTile, #theNumberIsReadInBigLettersToo)
+- T17-104 : `RepT17RemixMyPiecesTest#nothingIsUnderItInMySong`
+- T17-106 : `RepT17RemixWorkshopTest#anotherSongOpensWithoutTheOldWorkshop`
+- T17-105 : `RepT17RemixRouterTest#aPhraseLongerThanItsPadsLoopIsSaidCut`
+- T17-100 : `RepT17RemixRouterTest#listeningSaysTheMusicPaused`
+- COUPE-ENVOI : `RepT17RemixCutTest#aRefusedSendPutsNothingOnTheTrackLookedAt`
+- COUPE-ENVOI, suite (relecture, M1) : `RepT17RemixCutTest#aSendThatLandsOnceTheScreenIsLeftKeepsThePiece`, #aSendThatLandsOnceTheScreenIsLeftBringsItsSong
+- T17-105, suite (relecture, M3) : `RepT17RemixRouterTest#aPhraseUpdatedOnItsPadsIsSaidCutToo`
+- COUPE-DOUBLE : `RepT17RemixCutTest#aSendUndoneThenMovedLeavesOnePiece`
 
 ## Déjà faits (vert d'emblée, le test est la preuve)
 - T17-100, moitié « poser ne coupe pas la musique » : test: RepT17RemixRouterTest#puttingAPieceNeverPausesTheMusic. C'est l'écoute du bout qui l'arrête.

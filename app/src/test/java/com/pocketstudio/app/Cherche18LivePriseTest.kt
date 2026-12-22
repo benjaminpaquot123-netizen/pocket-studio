@@ -3,7 +3,6 @@ package com.pocketstudio.app
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.live.TakeUi
-import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.pocketstudio.model.AutoTarget
@@ -24,27 +23,6 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 class Cherche18LivePriseTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
-
-    /** In the engine's place for the sounds (their handles only). */
-    private class Sink : com.pocketstudio.engine.CommandSink {
-        private var next = 1L
-        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
-        override fun scheduleFrom(target: Long, frame: Long) = Unit
-        override fun install(target: Long, kind: com.pocketstudio.engine.CommandSink.Install, index: Int, sample: Long) = Unit
-        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
-        override fun sampleFrames(handle: Long): Long = 48_000L
-        override fun sampleRelease(handle: Long) = Unit
-        @Synchronized override fun exportCreate(): Long = next++
-        override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int) =
-            com.pocketstudio.engine.ExportResult.Cancelled
-        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
-        override fun exportDestroy(target: Long) = Unit
-    }
-
-    @org.junit.After
-    fun noSink() {
-        com.pocketstudio.engine.NativeEngine.sink = null
-    }
 
     @Before
     fun fresh() {
@@ -131,33 +109,6 @@ class Cherche18LivePriseTest {
         vm.takeClockForTest = 20
         vm.tickPerformance()
         assertNull((vm.take.value as TakeUi.Recording).warning)
-    }
-
-    /** A loop of another tempo, stretched live, is stretched in « Pads live » too: its last beat stays on the beat. */
-    @Test
-    fun aLoopOfAnotherTempoStaysOnTheBeatInTheTake() {
-        com.pocketstudio.engine.NativeEngine.sink = Sink()
-        val vm = recording()
-        val rate = 48_000
-        val own = 90.0
-        val beat = (60.0 / own * rate).toInt()
-        // Four beats at 90 BPM: a short burst on the third beat only.
-        val pcm = Pcm(FloatArray(beat * 4) { k -> if (k - 2 * beat in 0 until 480) 0.8f else 0f }, 1, rate)
-        val (sample, prepared) = vm.padSamples.add(pcm, "Boucle")
-        vm.padSamples.register(prepared)
-        vm.session.edit { p -> p.copy(live = p.live.withAt(0, LiveClip(sample.file, "Boucle", 4, oneShot = false, bpm = own))) }
-        vm.takeClockForTest = 16
-        vm.toggleLive(0)
-        vm.takeClockForTest = 48
-        vm.togglePerformance()
-        val end = System.currentTimeMillis() + 10_000
-        while (vm.project.value.audioTracks.none { it.clip?.song == true } && System.currentTimeMillis() < end) {
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); Thread.sleep(20)
-        }
-        val written = vm.padSamples.read(vm.project.value.audioTracks.first { it.clip?.song == true }.clip!!.file)
-        val first = (0 until written.frames).first { kotlin.math.abs(written.data[it * written.channels]) > 0.1f }
-        val beats = first / (60.0 / vm.project.value.tempoBpm * rate)
-        assertEquals("the burst of beat 3, in beats from the take's start (tempo ${vm.project.value.tempoBpm})", 2.0, beats, 0.1)
     }
 
     /** A loop tapped just before ●, still waiting for its line: it plays in the take, so it is in the take. */

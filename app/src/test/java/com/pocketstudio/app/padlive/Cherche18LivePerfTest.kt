@@ -32,6 +32,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
+import kotlin.math.abs
 /** CHERCHE-18, zone live: red proofs on « Partager ma perf » (set-up as in [PerfStemsStripVolumeTest]). */
 @RunWith(RobolectricTestRunner::class)
 class Cherche18LivePerfTest {
@@ -187,6 +188,38 @@ class Cherche18LivePerfTest {
         assertTrue("written: ${vm.take.value}", vm.take.value is TakeUi.Done)
         // One bar at 120 BPM: 2 s.
         assertEquals("first perf $first s, the second one bar", 2, perfSeconds(vm.project.value))
+    }
+
+    /** A loop of another tempo is stretched to the song's live: in the take's « Pads live » too, its beats stay on the beat. */
+    @Test
+    fun aLoopOfAnotherTempoStaysOnTheBeatInTheTake() {
+        val vm = liveWithSounds()
+        val own = 90.0
+        val beat = (60.0 / own * 48_000).toInt()
+        // Four beats at 90 BPM, a burst on the third one only; the song is at 120.
+        val (sample, prepared) = vm.padSamples.add(Pcm(FloatArray(beat * 4) { k -> if (k - 2 * beat in 0 until 480) 0.8f else 0f }, 1, 48_000), "Boucle")
+        vm.padSamples.register(prepared)
+        vm.session.edit { p -> p.copy(live = p.live.withAt(0, LiveClip(sample.file, "Boucle", 4, bpm = own))) }
+        assertTrue("stretched live", vm.project.value.live.at(0)!!.follows)
+        vm.togglePlay()
+        sink.step = 5
+        vm.togglePerformance()
+        sink.step = 16
+        sink.mark = 16
+        vm.tickPerformance()
+        sink.step = 18
+        vm.toggleLive(0)  // on the bar line, step 32
+        sink.step = 48
+        vm.toggleLive(0)  // its four beats played
+        sink.step = 60
+        vm.togglePerformance()
+        waitFor("the pads' track") { vm.project.value.padLive.take != null }
+        val p = vm.project.value
+        val record = PerfExport.takeOf(p)!!
+        val whole = vm.padSamples.read(p.audioTracks.first { it.id == record.track }.clip!!.file)
+        // The take starts at step 16 and the loop at step 32 (beat 4 of the take): its third beat is beat 6.
+        val hit = (0 until whole.frames).firstOrNull { abs(whole.data[it * whole.channels]) > 0.2f } ?: error("nothing heard: $record")
+        assertEquals("the third beat of the loop, in beats of the take", 6.0, hit / 24_000.0, 0.1)
     }
 
     private fun settleShort() = repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }

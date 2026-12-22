@@ -80,12 +80,14 @@ class Cherche18RythmeOublisTest {
         assertEquals("Drop", vm.shown())
     }
 
-    /** « Vide » taken out while « Drop » plays, then Annuler: « Drop » still plays and shows. */
+    /** « Vide » shown and taken out while stopped, « Drop » then played, then Annuler: « Drop » still plays and shows. */
     @Test
     fun undoingARemovedEmptyPartKeepsThePartPlaying() {
-        val vm = threeParts(2)
-        vm.playingForTest = true
+        val vm = threeParts(1)
         vm.removeEmptyScene(1)
+        // The part heard takes the screen while playing without a step of its own.
+        vm.session.editQuietly { p -> p.switchScene(p.allScenes.indexOfFirst { it.label == "Drop" }) }
+        vm.playingForTest = true
         assertEquals("Drop", vm.shown())
         vm.undo()
         assertEquals(3, vm.project.value.allScenes.size)

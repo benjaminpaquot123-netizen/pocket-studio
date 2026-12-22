@@ -1119,31 +1119,31 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-144 (grave) « Copie d’avant la dernière séance » revient sans le son qu’on voulait retrouver
 - Écran : Mes projets, ⋮ du projet.
-- Gestes : retirer (ou remplacer) le son d’un pad ; quitter ; rouvrir le projet une fois ; Mes projets, ⋮, copie d’avant la dernière séance ; ouvrir la copie.
-- Vu : « Copie faite », mais le pad est muet dans la copie : son fichier n’y est pas.
+- Gestes : retirer (ou remplacer) le son d’un pad ; quitter ; rouvrir le projet une fois sans rien modifier ; en ouvrir un autre ; Mes projets, ⋮ du premier, « Copie d’avant la dernière séance » ; ouvrir la copie.
+- Vu : « Copie faite », mais le pad y joue le son de batterie, pas le sien : son fichier n’est pas dans la copie, et rien ne permet d’aller le chercher.
 - Cause : à l'ouverture, `loadPadSamples` (RVM:8335) range de côté tout son que le projet n'emploie plus, sans garder ceux de `project.open.json` ; `restoreOpening` (PM/ProjectCatalog.kt:80) ne copie que le dossier `samples`, pas les sons mis de côté.
 - Acceptation : la copie d’avant la séance joue tous les sons que le projet avait alors.
 - Test rouge : `Cherche18RythmeOublisTest#theCopyBeforeTheSessionKeepsItsSoundOnceTheProjectWasOpenedAgain` (témoin vert : `#control_theCopyBeforeTheSessionHasItsSound`).
 
 ### C18-rythme-145 (gêne) Annuler « Supprimer » d’une partie vide pendant la lecture saute sur la partie vide
 - Écran : Rythme, menu des parties.
-- Gestes : trois parties, celle du milieu vide ; la troisième joue ; supprimer la vide ; Annuler.
-- Vu : la partie vide revient et c’est elle qui se montre et joue : silence.
+- Gestes : trois parties, celle du milieu vide ; à l’arrêt, montrer la vide, « Supprimer » ; montrer l’ancienne troisième, lecture ; Annuler.
+- Vu : la partie vide revient et c’est elle qui se montre et joue : silence. Lu, non joué : pendant la chanson, la lecture cesse de suivre le morceau.
 - Cause : `removeEmptyScene` (RVM:3742) écrit son pas d'historique sans l'étiquette `SceneMove` que `moveScene` (RVM:3772) pose ; `undo` (RVM:11253) garde donc l'ancien numéro de la partie entendue. `redo` fait l'erreur inverse.
 - Acceptation : Annuler rend la partie vide sans changer ce qui joue ni ce qui est montré.
 - Test rouge : `Cherche18RythmeOublisTest#undoingARemovedEmptyPartKeepsThePartPlaying` (témoin vert : `#control_undoingAMoveKeepsThePartPlaying`).
 
 ### C18-rythme-146 (gêne) Une autre prise choisie après un changement du morceau joue à l’ancienne place
 - Écran : Pistes audio, « Prises » ; Structure.
-- Gestes : deux prises d’une voix dans le morceau ; insérer (ou retirer, déplacer) une partie avant elle ; « Prises », choisir l’autre.
+- Gestes : deux prises d’une voix enregistrées sur « Tout le morceau » ; insérer (ou retirer, déplacer) une partie avant elle ; « Prises », choisir l’autre.
 - Vu : la prise choisie joue une partie trop tôt, alors que celle qui jouait a suivi.
 - Cause : `followArrangement` (PM/Arrangement.kt:37) ne déplace que `clip`, jamais `previous` ni `older` ; `chooseTake` (PM/AudioTracks.kt:317) remet la prise avec son ancien départ. Même oubli que le 96, pour les parties au lieu de la mesure.
 - Acceptation : les prises d’une voix se remplacent au même endroit du morceau, même après un changement de parties.
 - Test rouge : `Cherche18RythmeModelOublisTest#theOtherTakeFollowsThePartPutBeforeIt` (témoin vert : `#control_theTakePlayingFollowsThePartPutBeforeIt`).
 
 ### C18-rythme-147 (gêne) « Dupliquer » ou « Nouvelle partie » se pose sur une partie qui porte un passage Remix
-- Écran : Rythme, menu des parties.
-- Gestes : une partie sans notes qui porte un passage Remix ; sur une autre partie, « Dupliquer ».
+- Écran : Structure, « Briques » ; Rythme, menu des parties.
+- Gestes : une partie sans notes qui porte un passage Remix (« Découper la chanson » en laisse) ; sur une autre partie, « Dupliquer » dans Structure, ou « Nouvelle partie vide » du menu.
 - Vu : la copie joue en plus le passage de l’autre partie.
 - Cause : `firstEmptyScene` (PM/Scenes.kt:433) et `scenesInUse` (PM/Scenes.kt:382) ne regardent pas `remix.cells`, alors que `removeEmptyScene` tient cette partie pour occupée (REV-216).
 - Acceptation : une partie neuve ou copiée ne joue que ce qu’on y a mis ; le passage Remix reste sur la sienne.
@@ -1151,7 +1151,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-148 (gêne) Une version ramenée après un échange de parties met la voix sur la mauvaise
 - Écran : Structure, « Versions ».
-- Gestes : une voix posée sur la partie A, une version gardée ; échanger A et B ; « Ramener » la version.
+- Gestes : une voix posée sur la partie A, une version gardée (après une prise du Live, par exemple) ; échanger A et B, ou supprimer une partie vide placée avant ; « Ramener » la version.
 - Vu : la voix de A joue sur B.
 - Cause : `restoreVersion` (PM/SongVersions.kt:110) remet les scènes dans leur ancien ordre, mais `AudioClip.scene` garde le numéro d'aujourd'hui, et `moveScene` (PM/Scenes.kt:336) ne convertit pas `songVersions` ; à la lecture, même chose pour les effets par partie et les passages Remix.
 - Acceptation : une version ramenée joue chaque voix sur sa partie.

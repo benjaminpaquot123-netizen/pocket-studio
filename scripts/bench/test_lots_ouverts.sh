@@ -195,5 +195,14 @@ take d c
 check "review 3: the same, both started from one third lot" 1 "« src/f.txt » : eq/tour-9-b et eq/tour-9-c" tour-9
 on b src/ailleurs.txt
 check "review 4: the same, both started from one third lot" 1 "« src/f.txt » : eq/tour-9-b et eq/tour-9-c" tour-9
+# Fifth fresh review: the last lot of a chain merged the first one itself; the middle one is still told to merge the first.
+wipe
+lot un "$now" src/f.txt
+stack deux un src/f.txt
+stack trois deux src/c.txt
+on un src/f.txt
+take trois un
+on deux src/d.txt
+check "review 5: the last lot merged the first one: the middle lot is told to merge the first one" 1 "si eq/tour-9-deux est parti de eq/tour-9-un, fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9 --branche eq/tour-9-deux
 echo "lots-ouverts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

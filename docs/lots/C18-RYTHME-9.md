@@ -2,7 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-rythme-9`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`. Les lignes citées sont celles du code figé `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` : les retrouver par le nom de la fonction.
-Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (d8ef66db) et partir d'eux.
+Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (c8640b0d) et partir d'eux.
 **Après :** C18-RYTHME-8 (fichiers communs) ; REP-RVM (RhythmViewModel) ; REP-T17-ANNULER (RhythmViewModel) ; REP-T17-PARTAGE (RhythmViewModel) ; REP-T17-PRISES (RhythmViewModel) ; REP-T17-SONS (Tracks). Un lot déjà entré ne compte plus.
 
 ## Défauts, dans l'ordre (rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
@@ -18,7 +18,7 @@ Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (d8ef
 10. **C18-rythme-76** (détail) Le message parle de supprimer une partie. Où : RVM:3735 : une seule phrase pour les deux gestes. Test : `Cherche18RythmePrisesTest#takingOutAnEmptyPartDuringATakeSaysTheRightThing`.
 11. **C18-rythme-109** (détail) Le message d'annulation nomme ce qui a vraiment été annulé : la structure du morceau. Où : `undoneWhat` (RVM:13127) compare les listes d'accords des parties avant leur nombre : des listes de tailles différentes ne sont jamais égales. Test : `Cherche18RythmePartiesTest#theUndoOfACopiedPartDoesNotSayChords`. Même fonction (`undoneWhat`) que T17-131 (REP-T17-ANNULER) : partir de sa version.
 12. **C18-rythme-121** (détail) Supprimer une piste oublie les boutons appris dessus ; « Annuler » les rend. Où : `removeInstrumentTrack` (PM/Tracks.kt:152-161) et `removeFirstTrack` (168) enlèvent courbes et son gelé, jamais `midiMap` ; la nouvelle piste reprend le même numéro. Test : `Cherche18RythmeModelTracesTest#aKnobLearnedOnADeletedTrackDoesNotMoveTheNextOne`.
-13. **C18-rythme-122** (détail) « Tout à zéro » remet une piste ajoutée au niveau qu'elle avait à l'ajout. Où : `removeInstrumentTrack` (PM/Tracks.kt:152-161) remet la tranche à neuf mais laisse son `startVolumes` ; `resetMixLevels` (RVM:8994) le relit. Test : `Cherche18RythmeModelTracesTest#aNewTrackDoesNotTakeTheDeletedOnesStartVolume`.
+13. **C18-rythme-122** (détail) Après « Tout à zéro », une piste ajoutée à la place d’une piste supprimée est à 0 dB, jamais au niveau de l’ancienne. Où : `removeInstrumentTrack` (PM/Tracks.kt:152-161) remet la tranche à neuf mais laisse son `startVolumes` ; `resetMixLevels` (RVM:8994) le relit. Test : `Cherche18RythmeModelTracesTest#aNewTrackDoesNotTakeTheDeletedOnesStartVolume`.
 
 Détail (écran, gestes, ce qu'on voit) et témoins verts : `docs/audits/ultra/cherche-18/rythme.md` (chercher le numéro).
 

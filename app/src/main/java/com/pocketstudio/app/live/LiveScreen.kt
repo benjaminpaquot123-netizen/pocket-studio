@@ -971,12 +971,22 @@ private fun TakeRow(
                     TakeText(written, ghost, Modifier.weight(1f).testTag("live_take_done"), style = style, maxLines = 1, rolling = true)
                     choices()
                     dismiss()
-                } else Column(Modifier.weight(1f)) {
-                    // T17-133: the sentence on its own line, never squeezed by the buttons into a cut word.
-                    TakeText(written, ghost, Modifier.padding(top = 4.dp).testTag("live_take_done"), style = style)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        FlowRow(Modifier.weight(1f)) { choices() }
+                } else BoxWithConstraints(Modifier.weight(1f)) {
+                    // T17-133: beside its buttons where its words stay whole (the tools below keep their room), else on
+                    // its own line above them, never squeezed into a cut word.
+                    val labels = listOfNotNull(
+                        tr("Annuler").takeIf { ui.takeUndoable }, tr("Écouter"), tr("Versions").takeIf { ui.project.songVersions.isNotEmpty() },
+                    )
+                    if (besideButtons(written, style, labels, maxWidth)) Row(verticalAlignment = Alignment.CenterVertically) {
+                        TakeText(written, ghost, Modifier.weight(1f).testTag("live_take_done"), style = style)
+                        choices()
                         dismiss()
+                    } else Column {
+                        TakeText(written, ghost, Modifier.padding(top = 4.dp).testTag("live_take_done"), style = style)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            FlowRow(Modifier.weight(1f)) { choices() }
+                            dismiss()
+                        }
                     }
                 }
             }
@@ -986,6 +996,21 @@ private fun TakeRow(
             // Ready or armed: where the take goes, while it can still change.
             else -> TakeChoices(ui, actions, armed = true, openVersions, ghost, inline)
         }
+    }
+}
+
+/** Whether [text] holds in three lines, each broken at a space (Chinese, Japanese: one line), in what text buttons named [labels] and a 48 dp ✕ leave of [width]. */
+@Composable
+private fun besideButtons(text: String, style: TextStyle, labels: List<String>, width: Dp): Boolean {
+    val measurer = rememberTextMeasurer()
+    val base = LocalTextStyle.current
+    val button = MaterialTheme.typography.labelLarge
+    return with(LocalDensity.current) {
+        val taken = labels.sumOf { maxOf(measurer.measure(it, button, maxLines = 1).size.width + 24.dp.roundToPx(), ButtonDefaults.MinWidth.roundToPx()) }
+        val room = width.roundToPx() - taken - 50.dp.roundToPx()
+        if (room <= 0) return@with false
+        val laid = measurer.measure(text, base.merge(style), constraints = Constraints(maxWidth = room))
+        laid.lineCount <= 3 && (0 until laid.lineCount - 1).all { text[laid.getLineEnd(it) - 1].isWhitespace() }
     }
 }
 

@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d5/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d5/lotI/a (seat a, lot I; lang pl, device phoneLand, font 100, mode simple, options theme=daltonien, mission premier-morceau, budget 120 gestures).
+Profile (id t181-Ia): 33 ans, travaille dans un musée ; curieux, jamais fait de musique, abandonne vite ; pose le téléphone sur la table. Création : Tu prépares deux versions du même morceau : une calme, une forte. Range ta liste et jette l'essai raté, puis regrette-le. Fonctions : ACC-035 = Créer un nouveau morceau ; ACC-034 = Ouvrir un autre morceau + ouvrir la liste de mes projets ; ACC-038 = Dupliquer un morceau ; ACC-036 = Renommer un morceau + renommer le morceau ouvert, sans quitter l'écran ; ACC-043 = Supprimer un morceau ; ACC-044 = Annuler la suppression d'un morceau juste après + annuler tout de suite une action que l'appli vient de faire. Act as this person (habits, patience, vocabulary).
+Mission premier-morceau; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie existe), partage (un fichier est partagé).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P010 | « Mes projets : ouvrir un autre morceau, le copier ou le renommer. »
+  - id=P019 | « Tout est sauvegardé tout seul, à chaque geste. » / « Pas besoin de sauvegarder : tout est gardé tout seul. »
+Your report docs/audits/ultra/sieges/tour-18/p1/d5/lotI/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

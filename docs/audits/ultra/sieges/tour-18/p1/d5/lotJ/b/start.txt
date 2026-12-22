@@ -1,0 +1,9 @@
+lang=fr
+device=phone
+font=130
+mode=pro
+amenee=tuto:acid_techno:1
+gestes.max=250
+mission=tuto-pro
+timeout.minutes=30
+niveau=2

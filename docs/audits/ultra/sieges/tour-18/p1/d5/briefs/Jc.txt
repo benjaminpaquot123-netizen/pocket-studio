@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d5/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d5/lotJ/c (seat c, lot J; lang es, device foldable, font 100, mode pro, options theme=daltonien, mission tuto-pro, budget 250 gestures).
+Profile (id t181-Jc): 33 ans, livre des colis ; confirmé, connaît les pistes, les effets et le mixage ; cherche toujours un raccourci. Création : Tu sais déjà un peu : apprends à faire un vrai morceau afro house avec tous les outils. Fonctions : ACC-008 = Lancer le tuto guidé « J'apprends » + commencer un tuto dans l'un des 37 styles + lancer le tuto ; TUT-002 = Choisir le niveau du tuto : Facile ou Pro ; TUT-007 = Apprendre à poser son premier kick, case par case + apprendre à poser le kick et ses variantes de force ; TUT-009 = Apprendre à poser un clap et à l'adoucir + apprendre à poser le clap et à régler la force des coups ; TUT-013 = Apprendre à poser les charleys + apprendre à poser charleys et percussions, avec force et décalage ; TUT-049 = Passer à la suite une fois l'étape réussie. Act as this person (habits, patience, vocabulary).
+Mission tuto-pro; its 3 goals (ids, the bench checks them): chap1 (1er chapitre fini), chap3 (3e chapitre fini), bravo (« Bravo » du tuto).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P002 | « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. »
+  - id=P063 | « Le mode choisit aussi le niveau du tuto. » / « Avec le tuto Facile »
+  - id=P059 | « Bravo, c'est réussi ! » / « Réussi » / « Fait » (le tuto dit que l'étape est bonne)
+Your report docs/audits/ultra/sieges/tour-18/p1/d5/lotJ/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

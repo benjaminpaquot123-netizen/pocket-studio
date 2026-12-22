@@ -29,6 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class T13DoneBarSparesMenuTest : HumanTester("t13-done-bar-menu") {
     // Lot BARRE-1, DIALOG-79: the line now goes after 2.5 s, and closing the part sheet here (a bench touch settles a
     // second) takes longer than that; these gestures keep the six seconds the line had, its own time is Barre1DoneBarQuickTest's.

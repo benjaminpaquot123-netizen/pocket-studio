@@ -28,6 +28,7 @@ import java.io.File
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 open class ScenariosVraisEcransTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

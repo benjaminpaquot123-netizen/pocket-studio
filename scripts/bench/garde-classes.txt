@@ -1,43 +1,13 @@
 # One test class per line: app classes that went red in CI and are not covered by garde-transverse.sh.
 # Run on the merged head of every paquet before its CI (docs/audits/ultra/ACCELERER.md).
+# Short since the label (lot REP-BANC-ETIQUETTE, 2026-12-22): a class gets @com.pocketstudio.app.GardeTransverse in its
+# source and leaves this list in the same commit. A line stays, or is added by hand, while an open lot holds the file.
+# RestesAAppRootSongWordTest is the anchor: never label it nor remove its line. With no line at all, entree-paquet.sh
+# would ask Gradle for the whole app (scripts/bench/test_garde_transverse.sh keeps it).
 *.Tour5BloquantsTest
-*.ThumbBarBigTextTest
-*.Coquille3SeatTest
-*.Tour8KeyboardBigFontTest
-*.Tour6TutoPadNamesTest
-*.BenchRecetteTest
-*.StillPadsEverywhereTest
 *.HumanLucasBugsTest
-*.KeyActionsGestureTest
-*.KeyActionsGuideOpenTest
-*.RecetteRepriseTest
-com.pocketstudio.app.tuto.T4BarPagesInSightTest
-com.pocketstudio.app.rhythm.F02TutoKitWholeTest
-com.pocketstudio.app.rhythm.Lot6VmTutoKitNameTest
 com.pocketstudio.app.ui.Tour8PlusRowsFitTest
-com.pocketstudio.app.remix.CutLeftThumbD2Test
-com.pocketstudio.app.AppContractsTest
-com.pocketstudio.app.nav.Tour6GuideCoversTest
-com.pocketstudio.app.remix.CutF20bThumbTest
-com.pocketstudio.app.tuto.Tour6TutoFlechesRollTest
-com.pocketstudio.app.tuto.T4GhostLongPressMenuTest
-com.pocketstudio.app.guide.Tour7Guide2LookTest
-com.pocketstudio.app.human.HumanPadLivePersonasTest
-com.pocketstudio.app.rhythm.T11RTutoCrossSaidTest
-com.pocketstudio.app.human.BenchTour4Test
-com.pocketstudio.app.nav.SpacesTest
 com.pocketstudio.app.restes.RestesAAppRootSongWordTest
-com.pocketstudio.app.tuto.Tour9TutoDoItLeavesTheGestureTest
-com.pocketstudio.app.tuto.Tour8TutoGesturesDoItTest
-com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest
-com.pocketstudio.app.synth.S17TutoRollBringsDottedTest
-com.pocketstudio.app.audit.AccessibilityScanTest
-*.AideRestes1RecetteHindiTest
-com.pocketstudio.app.coquille.Coquille7GuideOnMixTest
-com.pocketstudio.app.tuto.TutoReadabilityBudgetTest
-com.pocketstudio.bentest.BoutonsV37Test
-com.pocketstudio.app.remix.RemixRecipesV36Test
-com.pocketstudio.bentest.RemixBancV374Test
 *.TutoJourneyPart1Test
 *.TutoJourneyPart2Test
 *.TutoJourneyPart3Test

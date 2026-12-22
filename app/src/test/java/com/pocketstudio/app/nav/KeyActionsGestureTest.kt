@@ -31,6 +31,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 open class KeyActionsGestureTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -282,6 +283,7 @@ open class KeyActionsGestureTest {
 
 /** G6 (§4.5 « Jamais bloquant »): the 15 key actions within the same budgets with the Guide's panel open (a third of the phone). */
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 class KeyActionsGuideOpenTest : KeyActionsGestureTest() {
     override val guideOpen = true
 }

@@ -20,6 +20,7 @@ import java.io.File
  * 100 % OPEN). The ones that do not yet are frozen in `tuto/readability-facile-exceptions.txt`: the list only shrinks
  * (blocs 1 to 4 empty it). Pro is a ratchet: the count of consignes out of budget only goes down.
  */
+@com.pocketstudio.app.GardeTransverse
 class TutoReadabilityBudgetTest {
     @After fun french() { I18n.lang = Lang.FR }
 

@@ -36,11 +36,11 @@ class RepTuto2ControllerTest {
             assertNull("no key chosen yet: nothing is wrong", t.ui.note)
             val wrong = if (wanted.scale == Scale.Major) Scale.Minor else Scale.Major
             t.project.value = t.project.value.copy(harmony = Harmony(root = wanted.root, scale = wrong, lock = true))
-            t.idle()
+            runCatching { t.await("a word on the key") { t.ui.note != null } }
             val note = t.ui.note.orEmpty()
             assertTrue("${level.name}: « $note »", note.contains(wanted.scale.label) && note.contains(NoteNames.key(wanted.root, false)))
             t.project.value = t.project.value.copy(harmony = wanted.copy(lock = true))
-            t.idle()
+            t.await("the key ticked") { key.id in t.ui.progress.done }
             assertNull("the right key: the word goes", t.ui.note)
         }
     }

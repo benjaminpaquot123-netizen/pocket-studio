@@ -20,6 +20,7 @@ import com.pocketstudio.app.tuto.TutoHints
 import com.pocketstudio.model.Harmony
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.NoteEdits
 import com.pocketstudio.model.Scale
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.PocketStudioTheme
@@ -72,7 +73,7 @@ class RepSyntheRollTest {
     }
 
     private fun oneChosen() = assertTrue(
-        "the note left is not chosen",
+        "the note left is not chosen: " + compose.onAllNodes(hasTestTag("selection_count"), useUnmergedTree = true).fetchSemanticsNodes().map { it.config[androidx.compose.ui.semantics.SemanticsProperties.Text] },
         compose.onAllNodes(hasTestTag("selection_count") and hasText("1 note"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty(),
     )
 
@@ -117,6 +118,17 @@ class RepSyntheRollTest {
         idle()
         assertEquals("the move did not make one note: ${clip.notes}", 1, clip.notes.size)
         oneChosen()
+    }
+
+    // « Remettre en rythme »: two notes put on the same step are one, still chosen.
+    @Test
+    fun theNoteLeftByPuttingInTimeIsStillChosen() {
+        val late = Note(2, 2 * t, 72, 0.9f)
+        val other = Note(0, 4 * t, 72, 0.5f)
+        val clip = NoteClip(steps = 16, notes = listOf(other, late))
+        val r = stillChosen(NoteEdits.quantize(clip, setOf(late), t), spotsOf(setOf(late)) { NoteEdits.quantize(clip.copy(notes = listOf(it)), setOf(it), t) })
+        assertEquals(1, r.clip.notes.size)
+        assertEquals(r.clip.notes.toSet(), r.selection)
     }
 
     private fun toSixteenBars() {

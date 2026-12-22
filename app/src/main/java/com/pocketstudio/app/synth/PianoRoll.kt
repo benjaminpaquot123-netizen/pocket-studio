@@ -209,13 +209,25 @@ internal fun laidDown(clip: NoteClip, r: NoteEdits.Result): NoteEdits.Result {
 internal fun carried(clip: NoteClip, group: Set<Note>, ticks: Int, semitones: Int): NoteEdits.Result {
     val by = ticks.coerceIn(NoteEdits.shiftRange(clip, group))
     val up = if (semitones in NoteEdits.transposeRange(group)) semitones else 0
-    if (by == 0) return NoteEdits.transpose(clip, group, up)
-    if (up == 0) return NoteEdits.shift(clip, group, by)
+    val spots = group.mapTo(HashSet()) { (it.start + by) to (it.pitch + up) }
+    if (by == 0) return stillChosen(NoteEdits.transpose(clip, group, up), spots)
+    if (up == 0) return stillChosen(NoteEdits.shift(clip, group, by), spots)
     val moved = group.associateWith { it.copy(start = it.start + by, pitch = it.pitch + up, played = null) }
     // The whole clip chosen: its notes past a shortened loop's end change key too, as [NoteEdits.transpose] does.
     val past = if (group.containsAll(clip.notes)) clip.hidden.map { if (it.pitch + up in 0..127) it.copy(pitch = it.pitch + up) else it } else clip.hidden
-    return NoteEdits.Result(clip.copy(notes = clip.notes.map { moved[it] ?: it }, hidden = past).sanitized(), moved.values.toSet())
+    return stillChosen(NoteEdits.Result(clip.copy(notes = clip.notes.map { moved[it] ?: it }, hidden = past).sanitized(), moved.values.toSet()), spots)
 }
+
+/**
+ * Lot REP-SYNTHE (SONS-31-SUITE): [r] with every note standing on [spots] (start, pitch) chosen. A note moved onto
+ * another one is made one with it, the longer and louder of the two: not the note that was moved, it left the choice.
+ */
+internal fun stillChosen(r: NoteEdits.Result, spots: Set<Pair<Int, Int>>): NoteEdits.Result =
+    r.copy(selection = r.clip.notes.filter { (it.start to it.pitch) in spots }.toSet())
+
+/** Where [edit] puts each note of [group] when it is alone in the clip: the spots [stillChosen] asks for. */
+internal fun spotsOf(group: Set<Note>, edit: (Note) -> NoteEdits.Result): Set<Pair<Int, Int>> =
+    group.flatMapTo(HashSet()) { n -> edit(n).selection.map { it.start to it.pitch } }
 
 /**
  * Lot F47 (SONS-43): [board] pasted on [bar], in the place of the notes there it would overlap (same pitch): never one
@@ -704,12 +716,12 @@ private fun SelectionBar(
                 style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, modifier = Modifier.testTag("selection_count"))
             TextButton(onClick = { select(clip.notes.toSet()) }, modifier = Modifier.testTag("select_all")) { Text(tr("Tout")) }
             TextButton(onClick = { select(emptySet()) }, enabled = any) { Text(tr("Aucune")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, 1), "sel-pitch") }, enabled = any, modifier = Modifier.testTag("sel_up")) { Text(tr("▲ ½ ton")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, -1), "sel-pitch") }, enabled = any) { Text(tr("▼ ½ ton")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, 12), "sel-pitch") }, enabled = any) { Text(tr("▲ octave")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, -12), "sel-pitch") }, enabled = any) { Text(tr("▼ octave")) }
-            TextButton(onClick = { apply(NoteEdits.shift(clip, selection, -grid), "sel-move") }, enabled = any) { Text("◀") }
-            TextButton(onClick = { apply(NoteEdits.shift(clip, selection, grid), "sel-move") }, enabled = any) { Text("▶") }
+            TextButton(onClick = { apply(carried(clip, selection, 0, 1), "sel-pitch") }, enabled = any, modifier = Modifier.testTag("sel_up")) { Text(tr("▲ ½ ton")) }
+            TextButton(onClick = { apply(carried(clip, selection, 0, -1), "sel-pitch") }, enabled = any) { Text(tr("▼ ½ ton")) }
+            TextButton(onClick = { apply(carried(clip, selection, 0, 12), "sel-pitch") }, enabled = any) { Text(tr("▲ octave")) }
+            TextButton(onClick = { apply(carried(clip, selection, 0, -12), "sel-pitch") }, enabled = any) { Text(tr("▼ octave")) }
+            TextButton(onClick = { apply(carried(clip, selection, -grid, 0), "sel-move") }, enabled = any) { Text("◀") }
+            TextButton(onClick = { apply(carried(clip, selection, grid, 0), "sel-move") }, enabled = any) { Text("▶") }
         }
         ToolRow(wrap, spacing = 2.dp) {
             TextButton(
@@ -730,9 +742,9 @@ private fun SelectionBar(
                 },
                 enabled = clipboard != null, modifier = Modifier.testTag("sel_paste"),
             ) { Text(tr("Coller mes. %d", pasteBar + 1)) }
-            TextButton(onClick = { apply(NoteEdits.quantize(clip, selection, grid), null) }, enabled = any) { Text(tr("Remettre en rythme")) }
+            TextButton(onClick = { apply(stillChosen(NoteEdits.quantize(clip, selection, grid), spotsOf(selection) { NoteEdits.quantize(clip.copy(notes = listOf(it)), setOf(it), grid) }), null) }, enabled = any) { Text(tr("Remettre en rythme")) }
             if (selection.any { it.played != null }) {
-                TextButton(onClick = { apply(NoteEdits.asPlayed(clip, selection), null) }) { Text(tr("Comme joué")) }
+                TextButton(onClick = { apply(stillChosen(NoteEdits.asPlayed(clip, selection), spotsOf(selection) { NoteEdits.asPlayed(clip.copy(notes = listOf(it)), setOf(it)) }), null) }) { Text(tr("Comme joué")) }
             }
             TextButton(onClick = { apply(laidDown(clip, NoteEdits.legato(clip, selection)), null) }, enabled = any) { Text(tr("Legato (notes liées)")) }
             TextButton(onClick = { apply(NoteEdits.humanize(clip, selection), null) }, enabled = any) { Text(tr("Humaniser (temps moins raide)")) }

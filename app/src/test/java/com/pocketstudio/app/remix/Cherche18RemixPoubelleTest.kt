@@ -116,6 +116,9 @@ class Cherche18RemixPoubelleTest {
         until("the saved project no longer plays it") { usersOnDisk().isEmpty() }
         repeat(20) { Thread.sleep(50); compose.waitForIdle() }
         bin()
+        // The window may look again once open: it gets the time to.
+        val end = System.currentTimeMillis() + 5_000
+        while (!has("delete_stems_confirm") && System.currentTimeMillis() < end) { Thread.sleep(50); compose.waitForIdle() }
         assertTrue("done as asked, and still refused: ${texts().filter { "Boys" in it }}", has("delete_stems_confirm"))
     }
 
@@ -132,7 +135,7 @@ class Cherche18RemixPoubelleTest {
         compose.onNodeWithTag("delete_stems_confirm", useUnmergedTree = true).performClick()
         until("the stems are gone") { !StemStore.dirFor(h.app, SET).isDirectory }
         val left = CutShelfStore.of(h.app).shelf.value.song(SET)?.pieces?.size ?: 0
-        assertTrue("$left pieces stay without a sound, and the window never named them: $asked", left == 0 || asked.any { "bout" in it })
+        assertTrue("$left pieces stay without a sound, and the window never named them: $asked", left == 0 || asked.any { "3 bouts" in it })
     }
 
     private companion object {

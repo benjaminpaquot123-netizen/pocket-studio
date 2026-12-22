@@ -1530,16 +1530,16 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : Écouter la chanson, « Enregistrer » les gestes, bouger le volume d'une piste à la deuxième mesure.
 - Vu : La première mesure, jouée avant le geste, prend elle aussi le nouveau volume (0,3 au lieu de 0,8) à la réécoute.
 - Cause : `RhythmViewModel.kt:6469-6500` `recordGesture` écrit un seul point ; la courbe tient sa première valeur avant lui. `writeTake` (`Performance.kt:400-432`) pose, lui, le point d'avant. À revoir avec le correctif : `BenchEngineTest#aKnobMovedWhileTheSongPlaysWritesOnTheSongsBar` attend un seul point.
-- Acceptation : Un volume bougé pendant l'enregistrement change la chanson à partir du geste ; ce qui est avant reste comme on l'a entendu.
+- Acceptation : Un volume bougé pendant l'enregistrement change la chanson à partir de la mesure du geste (du temps, pour une courbe au temps) ; les mesures d'avant restent comme on les a entendues.
 - Test rouge : Cherche18RythmeGesteTest#theBarBeforeTheGestureKeepsItsVolume
 
-### C18-rythme-196 (gêne) « Variation » fait taire la voix enregistrée de la partie
+### C18-rythme-196 (gêne) « Variation » et « Break » font taire la voix enregistrée de la partie
 - Écran : Structure, fiche d'une partie
-- Gestes : Une prise de voix posée sur une scène jouée deux fois → sur la seconde partie, « Variation » (ou « Celle-ci seulement »).
+- Gestes : Une prise de voix posée sur une scène → sur une partie de cette scène, « Variation » (ou « Celle-ci seulement »), ou « Break » après elle.
 - Vu : La voix ne joue plus dans cette partie, sans un mot ; batterie et instruments y sont toujours.
-- Cause : `PartIntents.kt:195-200` `variationOfPart` : la partie passe sur une scène neuve, la prise reste attachée à l'ancienne (`AudioTracks.kt:300` `audioPlays`).
+- Cause : `PartIntents.kt:195-200` `variationOfPart` et `:252-263` `breakAfter` (sa note promet pourtant que les voix restent) : la partie passe sur une scène neuve, la prise reste attachée à l'ancienne (`AudioTracks.kt:300` `audioPlays`). À regarder avec : « Fin » (`withEnding`) et « + Copie ».
 - Acceptation : Une partie qu'on rend différente garde tout ce qu'on y entendait, la voix comprise.
-- Test rouge : Cherche18RythmeModelMesureTest#aPartMadeItsOwnKeepsItsVoice
+- Test rouge : `Cherche18RythmeModelMesureTest#aPartMadeItsOwnKeepsItsVoice`, `#theBreakAfterAPartKeepsItsVoice`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 

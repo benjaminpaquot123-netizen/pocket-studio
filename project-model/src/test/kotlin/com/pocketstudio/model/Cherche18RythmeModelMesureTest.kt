@@ -11,7 +11,11 @@ class Cherche18RythmeModelMesureTest {
         return p.copy(song = listOf(SongPart(0, 4), SongPart(1, 4), SongPart(0, last))).sanitized()
     }
 
-    private fun Project.levels(): List<Float> = automation.first { it.target == AutoTarget.masterVolume() }.songCurve(songBars)
+    /** The mix's level at the start of each bar, as the song plays it (whatever the curve's points: per bar or per beat). */
+    private fun Project.levels(): List<Float> {
+        val l = automation.first { it.target == AutoTarget.masterVolume() }
+        return List(songBars) { l.songValueAtStep(it * stepsPerBar, songBars * l.pointsPerBar(beatsPerBar), stepsPerBar)!! }
+    }
 
     private fun beforeStaysHeard(p: Project, index: Int) {
         val f = p.fadeOut(index)
@@ -51,5 +55,13 @@ class Cherche18RythmeModelMesureTest {
         val v = p.variationOfPart(2)
         assertTrue("a scene of its own", v.song[2].scene != p.song[2].scene)
         assertTrue("the voice went silent on the part made its own", v.audioPlays(id, v.song[2]))
+    }
+
+    @Test
+    fun theBreakAfterAPartKeepsItsVoice() {
+        val (p, id) = withVoice()
+        val v = p.breakAfter(0)
+        assertTrue("one part more", v.song.size == p.song.size + 1)
+        assertTrue("the voice went silent in the break", v.audioPlays(id, v.song[1]))
     }
 }

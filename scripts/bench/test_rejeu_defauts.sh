@@ -35,7 +35,9 @@ for f in rejeu-defauts.sh selftest.sh tampon.sh selftest-attendus.py selftest-ve
 for f in test_ultra_bench.py verifie-chantier.py sortie-de-siege.py seat-metrics.py; do echo "import sys" > "$w/scripts/bench/$f"; done
 # The bench's scripts red on demand (sentence 3).
 echo 'import os, sys
-if os.path.exists(os.environ["PS_TOY"] + "/scripts-rouges"): sys.exit("FAIL: the toy bench script")' > "$w/scripts/bench/test_ultra_bench.py"
+if os.path.exists(os.environ["PS_TOY"] + "/scripts-rouges"): sys.exit("FAIL: the toy bench script")
+# What someone does while the self-test runs.
+if os.path.exists(os.environ["PS_TOY"] + "/pendant-selftest.sh"): os.system("bash " + os.environ["PS_TOY"] + "/pendant-selftest.sh")' > "$w/scripts/bench/test_ultra_bench.py"
 echo "# none" > "$w/scripts/bench/selftest-quarantaine.txt"
 echo "BenchFooTest#drive | seat entry point | 2026-11-09 | test" > "$w/scripts/bench/selftest-sauts-connus.txt"
 printf 'package com.x.app.human\nabstract class HumanTester(val name: String) {\n  fun drive() {}\n}\n' > "$w/app/src/test/java/com/x/app/human/HumanTester.kt"
@@ -111,28 +113,57 @@ has "self-test rouge : c'est dit" "selftest rouge : rejeux non joués" "$out"
 has "self-test rouge : la raison est montrée" "FAIL: the toy bench script" "$out"
 
 # 2: the stamp is checked before EVERY batch. After the first one, someone touches it (\$lot: the stamped folder): the
-# seven replays left are refused, with the reason; the six played keep their verdict.
-refused() { # <label> <needle> <what is done after the first batch>
+# seven replays left are refused, with the reason. The six played keep their verdict, unless the folders themselves are no
+# longer those of the self-test: they may have changed under the running batch, so it has no verdict either (13).
+refused() { # <label> <needle> <what is done after the first batch> <replays without a verdict>
   { echo 'src1="$(sed -n "s/^rejeu=//p" "$d/a/start.txt" | tail -1)"; lot="$(dirname "$src1")"'
     echo '[ "$(wc -l < "$PS_TOY/lots.txt")" -eq 1 ] || return 0'
     echo "$3"; } > "$t/apres-lot.sh"
   play
   rm -f "$t/apres-lot.sh"
   is "$1 : six rejeux joués, pas un de plus" 6 "$(wc -l < "$t/joues.txt")"
-  is "$1 : les sept autres sans verdict tenu" 7 "$(verdicts | grep -c 'pas de verdict (banc)')"
+  is "$1 : les rejeux sans verdict" "$4" "$(verdicts | grep -c 'pas de verdict (banc)')"
   is "$1 : la commande est rouge" 1 "$rc"
   has "$1 : la raison est dite" "$2" "$out"
 }
-refused "tampon copié d'ailleurs" "celui d'un autre lot" 'cp "$PS_TOY/garde/selftest.ok" "$lot/selftest.ok"'
-refused "tampon d'un autre commit" "le code a changé" 'git -C "$PS_TOY/w" commit -q --allow-empty -m other'
-refused "code changé sans commit" "le code a changé" 'echo x >> "$PS_TOY/w/app/neuf.txt"'
+refused "tampon copié d'ailleurs" "celui d'un autre lot" 'cp "$PS_TOY/garde/selftest.ok" "$lot/selftest.ok"' 7
+refused "tampon d'un autre commit" "le code a changé" 'git -C "$PS_TOY/w" commit -q --allow-empty -m other' 7
+refused "code changé sans commit" "le code a changé" 'echo x >> "$PS_TOY/w/app/neuf.txt"' 7
 rm -f "$w/app/neuf.txt"
-refused "tampon effacé" "aucun selftest.ok" 'rm -f "$lot/selftest.ok"'
-refused "tampon qui ne nomme pas le dossier joué" "ne nomme pas le dossier" 'sed -i "/^dossier: .* t1-09\$/d" "$lot/selftest.ok"'
-refused "tampon sans aucun dossier nommé" "ne nomme pas le dossier" 'sed -i "/^dossier: /d" "$lot/selftest.ok"'
-refused "gestes changés depuis le self-test" "ne nomme pas le dossier" 'echo "touche autre" > "$lot/t1-09/cmd-1.txt"'
-refused "geste ajouté depuis le self-test" "ne nomme pas le dossier" 'echo "touche autre" > "$lot/t1-09/cmd-2.txt"'
-refused "options changées depuis le self-test" "ne nomme pas le dossier" 'echo "lang=en" >> "$lot/t1-09/start.txt"'
+refused "tampon effacé" "aucun selftest.ok" 'rm -f "$lot/selftest.ok"' 7
+refused "tampon qui ne nomme pas le dossier joué" "ne nomme pas le dossier" 'sed -i "/^dossier: .* t1-09\$/d" "$lot/selftest.ok"' 13
+refused "tampon sans aucun dossier nommé" "ne nomme pas le dossier" 'sed -i "/^dossier: /d" "$lot/selftest.ok"' 13
+refused "gestes changés depuis le self-test" "ne nomme pas le dossier" 'echo "touche autre" > "$lot/t1-09/cmd-1.txt"' 13
+refused "geste ajouté depuis le self-test" "ne nomme pas le dossier" 'echo "touche autre" > "$lot/t1-09/cmd-2.txt"' 13
+refused "options changées depuis le self-test" "ne nomme pas le dossier" 'echo "lang=en" >> "$lot/t1-09/start.txt"' 13
+refused "le rejeu du dépôt changé entre deux séries" "ont changé depuis le self-test" 'echo "touche autre" > "$PS_TOY/w/docs/audits/ultra/rejeux/t1-02/cmd-1.txt"' 13
+git -C "$w" checkout -q -- docs
+
+# The last batch is checked after it too: no next batch would see the change.
+none() { # <label> <needle>: nothing held, the reason said
+  is "$1 : aucun rejeu tenu" 0 "$(verdicts | grep -c 'oracle tenu')"
+  is "$1 : la commande est rouge" 1 "$rc"
+  has "$1 : la raison est dite" "$2" "$out"
+}
+echo 'echo "touche autre" > "$(sed -n "s/^rejeu=//p" "$d/a/start.txt" | tail -1)/cmd-1.txt"' > "$t/apres-lot.sh"
+play t1-02 t1-05; rm -f "$t/apres-lot.sh"
+none "gestes changés pendant la seule série" "ne nomme pas le dossier"
+
+# Changed while the self-test runs: the stamp names the folders as they were at its start.
+echo 'for f in "$TMPDIR"/*/lot/t1-05/cmd-1.txt; do echo "touche autre" > "$f"; done' > "$t/pendant-selftest.sh"
+play t1-02 t1-05; rm -f "$t/pendant-selftest.sh"
+none "gestes changés pendant le self-test" "ne nomme pas le dossier"
+is "gestes changés pendant le self-test : aucun rejeu joué" "" "$(cat "$t/joues.txt")"
+echo 'echo "touche autre" > "$PS_TOY/w/docs/audits/ultra/rejeux/t1-05/cmd-1.txt"' > "$t/pendant-selftest.sh"
+play t1-02 t1-05; rm -f "$t/pendant-selftest.sh"; git -C "$w" checkout -q -- docs
+none "le rejeu du dépôt corrigé pendant le self-test" "ont changé depuis le self-test"
+
+# A replay named by the shell's completion, or inside a kept folder: played, as before.
+mkdir -p "$rejeux/_garde"; cp -r "$rejeux/t1-02" "$rejeux/_garde/t1-02"
+play t1-05/ _garde/t1-02
+is "un nom avec « / » : joué" "t1-05 : oracle tenu
+_garde/t1-02 : oracle tenu" "$(printf '%s\n' "$out" | grep ' : oracle' || true)"
+rm -rf "$rejeux/_garde"
 
 echo "rejeu-defauts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

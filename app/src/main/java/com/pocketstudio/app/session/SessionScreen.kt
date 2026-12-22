@@ -1286,7 +1286,7 @@ private fun SceneGrid(ui: SessionScreenUi, shown: Int, actions: SessionActions) 
 
 /** A scene dropped on another one: swap them, or replace it (Annuler brings it back), or nothing. */
 @Composable
-private fun MoveSceneDialog(from: Int, to: Int, ui: SessionScreenUi, onChoose: (replace: Boolean) -> Unit, onDismiss: () -> Unit) {
+internal fun MoveSceneDialog(from: Int, to: Int, ui: SessionScreenUi, onChoose: (replace: Boolean) -> Unit, onDismiss: () -> Unit) {
     ScaledAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(tr("Déplacer %s sur %s", ui.title(from), ui.title(to))) },

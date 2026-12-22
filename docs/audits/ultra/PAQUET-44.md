@@ -1,4 +1,4 @@
-# Paquet 44 (réparations) : entré, CI complète ROUGE sur un seul test, qui ne vient pas des lots
+# Paquet 44 (réparations) : entré ; REP-TESTS ajoutée ensuite, pré-vol VERT sur `53bd7beac`, à faire entrer
 
 Branche `eq/paquet-44`, partie de l'intégration après le paquet 41. Elle porte l'intégration `7e0296c61` (paquet 42) et REP-CI-42. Elle passe **avant** le paquet 43 (chef, 10:39Z) : aucun de ses lots n'est ici.
 
@@ -66,8 +66,28 @@ Run 51054405548 (CI 1231), sur l'intégration `3d7ac8d15d30e19d5bdab0566cf1ba6e2
 - **Réparation déjà faite, jamais entrée** : `eq/rep-tests` (`f1ef782818474e0d9659f290c225cddeb56b430e`, finie et relue) ne lit plus que la ligne du message. Rejoué ici, le test seul : version de l'intégration 3 rouges sur 3, version de REP-TESTS 3 verts sur 3.
 - Il était pourtant vert dans le pré-vol (il est dans `garde-classes.txt`) : il dépend du moment où le morceau est enregistré.
 
+## Suite : REP-TESTS seule (demande du chef, 13:07Z)
+
+`eq/rep-tests` `f1ef782818474e0d9659f290c225cddeb56b430e` : elle répare le seul test rouge de la CI 1231. Aucune fusion de lot à la main, aucun conflit. Hors `docs/`, elle ne change que des tests (4 fichiers d'émulateur, 5 classes de l'appli).
+
+- Base : `e42129705f14da41abe34e0bec574b9b3117fbbd` (intégration `6aed87ca8`, textes seuls).
+- Portail (`porte-paquet.sh --limite 120`, `PS_JUGE_BOOST=1`) : fusion `5f27c2c54`, traces `e9f39b8bc7c9b686cad430da02c81edbf1d882f7` (`portail/2026-12-22-rep-tests`). Self-test vert, 13 rejeux tenus sur 13, tests du lot verts. Juge : 919 écarts (1 453 à la trace de REP-BANC-RELAIS).
+- Pendant la porte, le paquet 45 est entré, avec du code. L'intégration `f87a7c9da` est donc refusionnée après la porte : `53bd7beac66200d3ec5a5425ba2afbef46fc7081`, sans conflit. Le pré-vol a été joué en entier avant et après ; seul le second compte pour l'entrée.
+
+| Étape | Avant (`e9f39b8bc`) | Tête à faire entrer (`53bd7beac`) |
+|---|---|---|
+| `controles-rapides.sh` | vert | vert |
+| `garde-transverse.sh` | vert, 551 tests | vert, 14 classes, 551 tests |
+| `:project-model:test` en entier | vert, rendu par le cache | vert, passage réel, 1 642 tests, 2 sautés |
+| Dossier synth, `garde-classes.txt`, classes des lots | vert, 115 classes, 525 tests, 17 sautés | vert, 123 classes, 562 tests, 19 sautés |
+
+`HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` a tourné et est vert dans les deux.
+
+Durées (`PS_STALL_MIN=75`) : porte 97 min (13:07 à 14:44Z) ; premier pré-vol 40 min (14:44 à 15:24Z) ; second environ 45 min (15:24 à 16:10Z), dont garde transverse 14, project-model 7, classes de l'appli environ 25.
+
 ## Ce qui n'est pas vert, ce qui reste
 
-- **CI complète** : rouge, tant que REP-TESTS n'est pas entrée.
+- **CI complète** : pas encore jouée avec REP-TESTS. Un rouge y est attendu : `Tour11SAcidHeaderTest` (paquet 45, déjà rouge dans la CI 1233), réparé par `eq/rep-acid-coreen`, qui n'est pas ici.
+- **Quatre tests d'émulateur de REP-TESTS** : ils ne tournent que dans la CI, donc pas constatés ici.
 - **Siège de contrôle du tuto** : pas joué (mode boost). Il reste dû à la vérification de fin, avant toute BenStudio Test.
 - **Juge** : 473 → 903 écarts à l'entrée de REP-RVM, puis 903 avec la première PADLIVE ; à l'entrée de PADLIVE réparée, 911, contre 1 449 à la trace de REP-GUIDE. Dit, non refusé (boost). La hausse de 473 à 903 n'est pas expliquée ici.

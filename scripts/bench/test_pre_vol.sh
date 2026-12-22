@@ -43,7 +43,7 @@ team() { # <zone>
   git commit -q -m "work of $1"
 }
 # Does this text hold this pattern? <text> <grep's options and pattern…>
-shows() { local text="$1"; shift; printf '%s\n' "$text" | grep -q "$@"; }
+shows() { local text="$1"; shift; grep -q "$@" <<< "$text"; }   # no pipe: nobody to kill
 # The test's own reading first (PREVOL-G4): a line found early in a long answer is found, every time. Behind a pipe,
 # « grep -q » leaves at the first match, the writer dies of SIGPIPE and pipefail made « found » read as « missing »:
 # now and then for a short answer on a loaded machine (4 times in 24000), always for this one.

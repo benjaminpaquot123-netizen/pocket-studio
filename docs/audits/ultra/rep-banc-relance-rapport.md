@@ -21,3 +21,18 @@ Un test sonde, retiré depuis, joué à côté de vraies classes par `:app:testD
 Cause de la raison perdue : Gradle ne reconnaît le relanceur que par son nom de classe et lui cache les échecs d'`assume`. `KeepAssumptionReason` (`app/build.gradle.kts`) se place entre les deux.
 
 ## Contrôles de fin
+- `test_garde_workflow.py` (18 tests), `test_tests_relances.py` (17), `test_etendue.py` (53), `shards.py policy` et `selftest` : verts.
+- `controles-rapides.sh` : vert. `pre-vol.sh` : PRÊT avant la relecture.
+- `liste` jouée sur les vrais XML de l'appli : l'instable est nommé, le vrai rouge ne l'est pas.
+
+## Après la première relecture (f778496b → 20f5dbab)
+- Grave : un test rouge à la tentative 1, puis sauté ou absent à la tentative 2, disparaissait. `reprise` le nomme maintenant et rougit.
+- Moyen : les copies abîmées que la garde acceptait (réglage doublé ou mort, sortie avalée, `continue-on-error`, drapeau en deux mots) sont refusées, un test par famille.
+
+## Ce qui n'est pas vert ou pas mesuré
+- Aucune vraie CI n'a joué ce code : ni une relance GitHub à deux tentatives, ni le téléchargement par numéro.
+- Une classe qui échoue à sa mise en place puis passe est jouée sur le projet jouet et de faux XML, pas sur l'appli.
+- Plus de 10 rouges dans un lot : la règle du relanceur est de ne rien relancer ; pas rejoué.
+- `shards.py durations` compterait deux fois un lot joué à deux tentatives (fichier interdit ici) : il fausse le partage, jamais le verdict.
+- `ci-rouge.sh` lit l'alias `unit-test-reports` : sur une CI devenue verte à la tentative 2, il montre encore les rouges de la première.
+- La raison gardée tient à l'intérieur de Gradle et du relanceur : si une mise à jour les déplace, `liste` rougit.

@@ -131,4 +131,21 @@ class RepPadliveChallengeWhyTest {
         assertTrue("the bar: ${words(node("padlive_tempo"))}", "100" in words(node("padlive_tempo")))
         assertEquals(0, nodes("padlive_challenge_why").size)
     }
+
+    /** The line takes no room of its own: « À moi ! » stays where it is without it (BenchAmeneesTest could no longer touch it). */
+    @Test
+    fun theLineDoesNotPushTheChallengeButtonsDown() {
+        show()
+        val problems = ArrayList<String>()
+        for (l in Lang.entries) {
+            shown = l to 120.0
+            compose.waitForIdle()
+            val before = node("padlive_challenge_go").positionInRoot.y
+            shown = l to 150.0
+            compose.waitForIdle()
+            val moved = (node("padlive_challenge_go").positionInRoot.y - before) / density
+            if (moved > 2f) problems += "${l.code}: $moved dp lower"
+        }
+        assertTrue("$problems", problems.isEmpty())
+    }
 }

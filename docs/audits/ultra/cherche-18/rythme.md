@@ -1905,17 +1905,65 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Mon morceau › « Versions du morceau »
 - Gestes : Lancer une prise de notes, de pads, de 303 ou de micro (●), ouvrir « Versions du morceau », toucher « Ramener ».
 - Vu : La feuille se ferme comme quand ça marche, le morceau n'a pas changé, et aucune phrase ne le dit. Déplacer une partie pendant la même prise dit, lui, d'arrêter d'abord l'enregistrement.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6291-6292` : `restoreSongVersion` sort sans un mot pendant une prise (`moveScene`, `:3764`, parle) ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1797` et `:5037` ferment la feuille avant de demander.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6291-6292` : `restoreSongVersion` sort sans un mot pendant une prise (`moveScene`, `:3764`, parle) ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1797` et `:5037`, `app/src/main/java/com/pocketstudio/app/live/LiveScreen.kt:401` ferment la feuille avant de demander.
 - Acceptation : Je touche « Ramener » : la version revient, ou l'appli me dit d'arrêter d'abord l'enregistrement.
 - Test rouge : `Cherche18RythmeVersionPriseTest#aVersionAskedForDuringATakeComesBackOrSaysWhy`
 
 ### C18-rythme-243 (détail) « Solo actif… Tout désactiver » casse « Écouter seule » sur la même piste : tout s'entend, le bouton reste allumé
-- Écran : Bandeau « Solo actif » sous la barre du haut, avec Mix simple ou une piste audio à plusieurs prises
-- Gestes : Mettre une piste en solo (casque), toucher « Écouter seule » sur cette même piste, puis « Tout désactiver » sur le bandeau.
-- Vu : Toute la musique revient alors que « Écouter seule » est encore allumé. Enlever le même solo par le casque de la piste, lui, laisse la piste seule.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8972-8981` : `clearSolos` retire le solo du moteur sans rappeler `applyAlone()`, que `pushStrip` (`:9074`) rappelle.
+- Écran : Bandeau « Solo actif » sous la barre du haut (pastille en paysage), « Écouter seule » allumé dans Mix simple ou sur une piste audio à plusieurs prises
+- Gestes : En Mode avancé, mettre une piste en solo (casque du Mixeur ou de la ligne du temps) ; ouvrir Pistes audio (piste à plusieurs prises), ou passer en Mode simple › Mix simple ; toucher « Écouter seule » sur cette même piste, puis « Tout désactiver » sur le bandeau.
+- Vu : Toute la musique revient alors que « Écouter seule » est encore allumé. Enlever le même solo par « Seule ✓ » dans les réglages de la piste laisse, lui, la piste seule.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8972-8980` : `clearSolos` retire le solo du moteur sans rappeler `applyAlone()`, que `pushStrip` (`:9074`) rappelle.
 - Acceptation : Tant que « Écouter seule » est allumé, je n'entends que cette piste.
 - Test rouge : `Cherche18RythmeSoloSeulTest#theBannerLeavesTheTrackListenedAloneAlone`
+
+### C18-rythme-244 (détail) Un son que l'appli a nommé elle-même reste en français sur le clavier quand l'appli est dans une autre langue
+- Écran : Synthé › le son joué au clavier (« Sample »), et le nom du son sur la piste.
+- Gestes : Appli en anglais ; enregistrer un son au micro sur un pad, puis « Jouer ce sample au clavier ».
+- Vu : Le pad dit « Mic 21:14:05 », le clavier et la piste disent « Micro 21:14:05 » : deux noms pour le même son.
+- Cause : `app/src/main/java/com/pocketstudio/app/instruments/SampledPanel.kt:48` et `project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt:62` montrent le nom gardé tel quel ; le pad passe par `DefaultNames.shownSample`.
+- Acceptation : Dans une autre langue, un son nommé par l'appli porte le même nom traduit sur le pad, sur la piste et sur le clavier ; un nom que j'ai écrit ne change pas.
+- Tests rouges : `Cherche18RythmeNomTraduitTest#theKeyboardPanelNamesTheSoundAsThePadDoes`, `#theTracksSoundIsNamedAsThePadIs`
+
+### C18-rythme-245 (détail) Le petit voyant d'un pad reste allumé quand son seul coup est après la fin de sa propre boucle
+- Écran : Rythme, les 16 pads.
+- Gestes : Un coup au pas 13 d'un pad, puis « Ce pad boucle sur » 12 pas.
+- Vu : Le voyant (« ce pad a des coups ») reste allumé alors que le pad ne joue plus jamais.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:471` compare à la longueur du motif (`project.drums.steps`) et pas à celle du pad (`DrumLane.loopSteps`).
+- Acceptation : Le voyant d'un pad n'est allumé que si le pad joue au moins un coup dans sa boucle.
+- Test rouge : `Cherche18RythmeVoyantTest#aPadWhoseOnlyHitIsPastItsLoopHasNoLight`
+
+### C18-rythme-246 (gêne) Un pad écouté seul se tait après l'essai d'une ambiance, alors que l'écran dit qu'il joue seul
+- Écran : Guide › la fiche d'un pad › « Écouter seule », puis « Régler les effets ».
+- Gestes : Écouter un pad sans effet à lui (le kick) tout seul, ouvrir ses effets, tenir une ambiance, la lâcher.
+- Vu : Plus rien ne sonne, le bouton est toujours sur « ■ ». Le son revient seulement au réglage de mixage suivant.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9324-9329` (`pushHeard`) rend le pad au bus de la batterie sans regarder l'écoute seule, qui a mis ce pad en solo ; ce solo coupe le bus (`engine/src/main/cpp/core/Mixer.cpp:492`).
+- Acceptation : Quand je lâche une ambiance essayée sur un pad écouté seul, j'entends encore ce pad seul, comme avant l'essai.
+- Test rouge : `Cherche18RythmeMoteurTest#aPadHeardAloneIsStillHeardOnceTheAmbienceIsLetGo`
+
+### C18-rythme-247 (gêne) Une courbe enlevée ou vidée pendant la lecture laisse le bouton de la 303 ou du synthé là où elle l'avait mis
+- Écran : Mix › Automation (bouton de la 303, du Synthé ou de Plaits).
+- Gestes : Une courbe qui ferme le filtre de la 303, ▶, puis la corbeille ou « Vider » pendant que ça joue.
+- Vu : Le son reste fermé alors que le bouton montre sa valeur d'origine. ■ puis ▶ le répare. Le même geste sur un volume rend le volume.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6447-6457` ne renvoie que le mixeur (`pushMixer`), jamais les boutons de la 303, du Synthé et de Plaits, que la courbe écrit pourtant dans le moteur.
+- Acceptation : Une courbe enlevée ou vidée pendant la lecture rend tout de suite au bouton le son que l'écran montre, pour la 303, le Synthé et Plaits comme pour un volume.
+- Tests rouges : `Cherche18RythmeMoteurTest#a303KnobComesBackWhenItsCurveIsRemoved`, `#a303KnobComesBackWhenItsCurveIsEmptied`, `#aSynthsKnobComesBackWhenItsCurveIsRemoved`
+
+### C18-rythme-248 (gêne) Changer le son d'une couche écoutée seule éteint « Écouter seule » à l'écran, mais on n'entend toujours qu'elle
+- Écran : La fiche d'une piste › « Couches ».
+- Gestes : « Écouter seule » sur une couche, ▶, puis « Changer le son » de cette couche.
+- Vu : Plus aucun bouton allumé, et pourtant les autres couches restent muettes.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1429` ne lâche l'écoute que si le son ET le rôle changent (`&&`) ; l'écran l'éteint si l'un OU l'autre change (`app/src/main/java/com/pocketstudio/app/guide/TrackSheet.kt:807-810`).
+- Acceptation : Ce que le bouton « Écouter seule » montre est ce que j'entends : éteint, toutes les couches jouent.
+- Test rouge : `Cherche18RythmeMoteurTest#aLayersNewSoundLetsGoOfItsListening`
+
+### C18-rythme-249 (détail) Le dernier point d'une courbe effacé pendant la lecture laisse le réglage à la valeur de ce point
+- Écran : Mix › Automation.
+- Gestes : Une courbe de volume avec un seul point à 0, ▶, deux touches rapides sur le point.
+- Vu : La piste reste muette alors que son curseur montre 80 %. « Vider » la même courbe rend le volume.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6460-6468` (et `:6408-6427`) n'envoie que le point effacé, jamais la valeur du réglage ; le moteur saute une courbe vide et garde la dernière valeur.
+- Acceptation : Quand j'efface le dernier point d'une courbe, le réglage reprend tout de suite la valeur que l'écran montre.
+- Test rouge : `Cherche18RythmeMoteurTest#aVolumeComesBackWhenTheLastPointOfItsCurveIsErased`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -1959,4 +2007,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 17 graves, 151 gênes, 72 détails, 17 soupçons
+Total : 17 graves, 154 gênes, 75 détails, 17 soupçons

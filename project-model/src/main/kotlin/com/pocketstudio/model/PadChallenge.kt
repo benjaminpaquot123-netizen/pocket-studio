@@ -60,7 +60,7 @@ object PadChallenge {
 
     /**
      * Level [level] (1-based, clamped to the levels there are) on [shots], the « coup » pads of the
-     * page in order; null when the page has none.
+     * page, the easiest to reach first ([shotsOf]); null when the page has none.
      */
     fun make(level: Int, shots: List<Int>, tempoBpm: Double): Challenge? {
         if (shots.isEmpty()) return null
@@ -70,9 +70,23 @@ object PadChallenge {
         return Challenge(n, l.name, bpm, l.notes.map { Hit(shots[it.voice % shots.size], it.beat) })
     }
 
-    /** The « coup » pads of [page] (the ones a touch plays once). */
+    /**
+     * The « coup » pads of [page] (the ones a touch plays once), the easiest to reach first: T17-05, the phone held in
+     * one hand, the thumb has the lower rows, so the kick leads (« Boum boum » is a kick, T17-121), then the lower rows,
+     * then the pads on top.
+     */
     fun shotsOf(pads: LivePads, page: Int): List<Int> =
-        (0 until PadLive.PAGE_SIZE).map { PadLive.pad(page, it) }.filter { pads.at(it)?.let { c -> PadLive.modeOf(c) == PadMode.SHOT } == true }
+        (0 until PadLive.PAGE_SIZE).filter { slot -> pads.at(PadLive.pad(page, slot))?.let { PadLive.modeOf(it) == PadMode.SHOT } == true }
+            .sortedBy { slot ->
+                when {
+                    KICK.containsMatchIn(pads.at(PadLive.pad(page, slot))!!.name) -> 0
+                    slot >= PadLive.HITS_FROM -> 1
+                    else -> 2
+                }
+            }
+            .map { PadLive.pad(page, it) }
+
+    private val KICK = Regex("kick|grosse caisse", RegexOption.IGNORE_CASE)
 
     /**
      * [taps] played back against [c]. Each hit, in order, takes the first touch left on its pad

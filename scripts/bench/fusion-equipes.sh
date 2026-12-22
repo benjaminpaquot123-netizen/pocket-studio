@@ -210,8 +210,9 @@ for zone in "${zones[@]}"; do
   # (scripts/bench/reparations.py --lot).
   states_out=""
   # Boost mode (Benjamin, 2026-11-19): tour 9's sorter wrote no register lines, so a lot's own « tenté » / « pas pris »
-  # lines go in; a line that says a reserved state (« corrigé », « rejoué », « constaté ») is still refused.
-  boost_states_ok() { [ "${PS_JUGE_BOOST:-}" = 1 ] && ! printf '%s' "$states_out" | grep -q 'says « \(corrigé\|rejoué\|constaté\) »' && echo "$zone: the lot writes its own register lines, accepted in boost mode"; }
+  # lines go in; a line that says a reserved state (« corrigé », « rejoué », « constaté ») is still refused. (grep reads to
+  # the end: « -q » left at the first match, printf died of it and, with pipefail, the reserved state went in.)
+  boost_states_ok() { [ "${PS_JUGE_BOOST:-}" = 1 ] && ! printf '%s' "$states_out" | grep 'says « \(corrigé\|rejoué\|constaté\) »' >/dev/null && echo "$zone: the lot writes its own register lines, accepted in boost mode"; }
   if from_paquet 8 && ! states_out="$(python3 -I scripts/bench/reparations.py --lot "eq/$tour-$zone" "base:$base" "tete:$(git rev-parse HEAD)")" && ! boost_states_ok; then echo "$zone: the lot gives itself a state of the repairs register: $(printf '%s' "$states_out" | tr '\n' ';'): not merged." >&2; exit 11; fi
   zone_filters=("${filters[@]}")
   while IFS= read -r f; do [ -z "$f" ] || zone_filters+=("$f"); done < <(printf '%s\n' "$report_out" | sed -n 's/^filtre: //p')

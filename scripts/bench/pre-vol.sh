@@ -403,8 +403,8 @@ for zone in "$@"; do
     [ -z "$outside" ] || rule_lot "fichier(s) hors de la liste « fichiers: » du rapport :$outside" \
       "retirer ces changements de la branche, ou écrire « bloqué » au chef : il réécrit la fiche (hors liste, on ne touche à rien)"
   fi
-  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »).
-  if [ -n "$(git diff --name-only "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -qiE '^[-* ]*mesure avant *:'; then
+  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »). (grep reads to the end, as above.)
+  if [ -n "$(git diff --name-only "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -iE '^[-* ]*mesure avant *:' >/dev/null; then
     rule_lot "le lot touche engine/ sans ligne « mesure avant: » dans $report" \
       "mesurer AVANT de changer le moteur (scripts/live-bench.sh, export, test du moteur) et écrire « mesure avant: <ce qui a été mesuré, chiffre> » dans $report"
   fi

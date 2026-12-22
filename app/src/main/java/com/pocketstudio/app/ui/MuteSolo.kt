@@ -57,7 +57,9 @@ object MuteSolo {
      * The Mode simple's word under the icon: what a touch does (lot REP-MIX, DIALOG-70: « Son » under a button that cuts
      * the sound said neither); the icon and its colour say the state.
      */
-    fun muteCaption(muted: Boolean): String = if (muted) tr("Activer") else tr("Couper")
+    fun muteCaption(muted: Boolean): String =
+        // « couper », its own entry: many languages translate « Couper » by the very word of « Muet » (« Stumm », « Muto »).
+        if (muted) tr("Activer") else tr("couper").replaceFirstChar { it.uppercase(com.pocketstudio.model.i18n.I18n.lang.locale) }
 
     fun soloCaption(): String = tr("Seule")
 }

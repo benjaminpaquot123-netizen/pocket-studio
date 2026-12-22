@@ -48,6 +48,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.audioSpans
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.shapeIn
@@ -131,25 +132,35 @@ fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> {
         (com.pocketstudio.model.SongPart.ACID to com.pocketstudio.model.DefaultNames.shown(com.pocketstudio.model.DefaultNames.ACID)).takeIf { acid },
     ) + p.instrumentTracks.map { com.pocketstudio.model.SongPart.inst(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) } +
         p.audioTracks.map { com.pocketstudio.model.SongPart.audio(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) }
+    val spans = p.audioTracks.associate { it.id to p.audioSpans(it.id) }
     return p.song.mapIndexed { i, part ->
-        val filled = filledKeys(p, part)
+        val filled = filledKeys(p, part, spans.filterValues { it.getOrNull(i).orEmpty().isNotEmpty() }.keys)
         val label = all.getOrNull(part.scene)?.label?.takeIf { it.isNotBlank() }?.let { " · " + com.pocketstudio.model.Scene.shownLabel(it) }.orEmpty()
         "${i + 1}. " + com.pocketstudio.model.Scene.NAMES.getOrElse(part.scene) { "?" } + label to tracks.filter { part.plays(it.first) && it.first in filled }.map { it.second }
     }
 }
 
-/** The keys of the tracks with something to play in [part]: a hit, a note, a sound; a frozen track plays through its audio track. */
-private fun filledKeys(p: Project, part: com.pocketstudio.model.SongPart): Set<String> {
+/**
+ * The keys of the tracks with something to play in [part]: a hit, a note, a sound. [sounding]: the audio
+ * tracks whose clip is heard in that part. A frozen track plays through its audio track, a sound as long
+ * as the song, silences included: it counts where its notes are.
+ */
+private fun filledKeys(p: Project, part: com.pocketstudio.model.SongPart, sounding: Set<Int>): Set<String> {
     val v = p.partView(part)
-    val frozen = com.pocketstudio.model.Freeze.frozenIds(p)
     val keys = HashSet<String>()
     if (v.drums.lanes.any { lane -> lane.hits.keys.any { it < v.drums.steps } }) keys += com.pocketstudio.model.SongPart.DRUMS
     if (v.acid.steps.take(v.acid.length.coerceAtLeast(0)).any { it.gate }) keys += com.pocketstudio.model.SongPart.ACID
-    p.instrumentTracks.forEach { t ->
-        val notes = if (t.id == 0) v.synthNotes else v.tracks.firstOrNull { it.id == t.id }?.notes
-        if (t.id !in frozen && notes?.notes?.isNotEmpty() == true) keys += com.pocketstudio.model.SongPart.inst(t.id)
+    val frozen = com.pocketstudio.model.Freeze.frozenIds(p)
+    val withNotes = p.instrumentTracks.map { it.id }.filter { id ->
+        val notes = if (id == 0) v.synthNotes else v.tracks.firstOrNull { it.id == id }?.notes
+        notes?.notes?.isNotEmpty() == true
     }
-    p.audioTracks.forEach { if (it.clip != null) keys += com.pocketstudio.model.SongPart.audio(it.id) }
+    withNotes.forEach { if (it !in frozen) keys += com.pocketstudio.model.SongPart.inst(it) }
+    p.audioTracks.forEach { t ->
+        val from = t.frozenFrom?.takeIf { it in frozen }
+        val heard = from == null || (from in withNotes && part.plays(com.pocketstudio.model.SongPart.inst(from)))
+        if (t.id in sounding && heard) keys += com.pocketstudio.model.SongPart.audio(t.id)
+    }
     return keys
 }
 

@@ -3,5 +3,6 @@
   "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "ستحصل على ملف %1$s لكل مسار، على %2$s: %3$s.",
   "Tu recevras un fichier %s par piste qui joue.": "ستحصل على ملف %s لكل مسار يعزف.",
   "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "لا ملفات لاستلامها: كل المسارات فارغة أو مكتومة.",
-  "Avec ce choix, l'export passe de %1$s à %2$s.": "بهذا الاختيار ينتقل التصدير من %1$s إلى %2$s."
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "بهذا الاختيار ينتقل التصدير من %1$s إلى %2$s.",
+  "couper": "كتم"
 }

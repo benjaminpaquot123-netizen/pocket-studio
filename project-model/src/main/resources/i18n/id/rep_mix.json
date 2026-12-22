@@ -3,5 +3,6 @@
   "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "Kamu akan menerima satu berkas %1$s per trek, sepanjang %2$s: %3$s.",
   "Tu recevras un fichier %s par piste qui joue.": "Kamu akan menerima satu berkas %s per trek yang berbunyi.",
   "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "Tidak ada berkas: semua trek kosong atau senyap.",
-  "Avec ce choix, l'export passe de %1$s à %2$s.": "Dengan pilihan ini, ekspor berubah dari %1$s ke %2$s."
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "Dengan pilihan ini, ekspor berubah dari %1$s ke %2$s.",
+  "couper": "Matikan"
 }

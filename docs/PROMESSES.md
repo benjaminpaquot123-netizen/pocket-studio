@@ -128,3 +128,4 @@
 - [x] 2026-12-18 : envoyer la BenStudio Test v37.7 (Remix : les deux chansons enfin audibles pendant la lecture, Mes bouts et Découpe sur petit téléphone) dès le go de Benjamin (« A »). État : TENU le 2026-12-18 13:05Z (eq/bentest-v377 f182b1e1, versionCode 44, sha256 fad97c1a…79e7).
 - [ ] 2026-12-21 : tester 12 fois la navigation en action libre (tour 17), trier, puis corriger, en autonomie. État : testeurs lancés.
 - [ ] 2026-12-21 : préparer la fiche de 300 testeurs IA qui essaient et notent toutes les fonctions en créant des choses (tour 18) ; la montrer avec son prix ; la lancer quand Benjamin dit « continue ». État : audit de préparation lancé.
+- [ ] 2026-12-22 Lancer les 300 testeurs IA (tour 18) juste après l'entrée des réparations, sans attendre un nouveau « continue ».

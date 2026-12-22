@@ -19,6 +19,8 @@ class OpenedProject(
     val id: String, val project: Project, val notice: String? = null, val rescued: Boolean = false,
     /** The install's first project was made and written just now (audit ultra round 2, n° 14: [CurrentProject.rememberStarter]). */
     val starterMade: Boolean = false,
+    /** False when the project could not be read nor moved aside (REV-L680): its folder is never written then. */
+    val writable: Boolean = true,
 )
 
 /**
@@ -29,8 +31,9 @@ class OpenedProject(
 class ProjectOpener(private val id: String, private val store: ProjectStore, private val journals: TakeJournalStore) {
     private var notice: String? = null
     private var starterMade = false
+    private var writable = true
 
-    fun open(): OpenedProject = loadOrCreate().let { OpenedProject(id, it, notice, starterMade = starterMade) }
+    fun open(): OpenedProject = loadOrCreate().let { OpenedProject(id, it, notice, starterMade = starterMade, writable = writable) }
 
     private fun loadOrCreate(): Project {
         if (CurrentProject.isNone(id)) return RhythmViewModel.starterProject()
@@ -52,7 +55,10 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             notice = if (moved) {
                 tr("Le projet n'a pas pu être relu. Il est mis de côté (%s) et un nouveau projet commence.", aside.name)
             } else {
-                tr("Le projet n'a pas pu être relu ; un nouveau projet commence.")
+                // Not moved aside: not written over either (like the favourites' file).
+                writable = false
+                tr("Le projet n'a pas pu être relu ; un nouveau projet commence.") + " " +
+                    tr("L'ancien reste tel quel : ce que tu fais ici ne sera pas enregistré, commence un projet dans « Mes projets » pour le garder.")
             }
         }
         return RhythmViewModel.starterProject()
@@ -161,7 +167,7 @@ object ProjectOpening {
                     if (o.starterMade) runCatching { projectStore(app).load(o.id) }.getOrNull()?.let { com.pocketstudio.app.projects.CurrentProject.rememberStarter(app, o.id, it) }
                 }.let { o ->
                     // Audit ultra §5 bis: a phone set up again says once that its projects came back without their sounds.
-                    if (restored > 0 && o.notice == null) OpenedProject(o.id, o.project, restoredNotice(restored), o.rescued) else o
+                    if (restored > 0 && o.notice == null) OpenedProject(o.id, o.project, restoredNotice(restored), o.rescued, writable = o.writable) else o
                 }
             }
         }

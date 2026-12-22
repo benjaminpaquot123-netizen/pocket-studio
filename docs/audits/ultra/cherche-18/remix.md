@@ -966,6 +966,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « En 3/4, la basse de ma chanson rejouée sur l'Acid 303 reste calée sur les mesures jusqu'au bout de la brique. »
 - Test : `Cherche18RemixBasseTroisTempsTest#inThreeBeatsTheBassOfALongBrickLoopsOnTheBar` (témoin vert : `#control_inThreeBeatsTheBassOfAShortBrickLoopsOnTheBar`, `#control_inFourBeatsTheBassOfALongBrickLoopsOnTheBar`)
 
+### C18-remix-137 (gêne) : la chanson placée sur le Drop n'y reste pas quand le morceau change avant lui
+
+- Écran : Remix, « place-la au début de : Drop », puis Morceau. Gestes : poser la chanson séparée au début du Drop, puis allonger l'Intro, insérer une partie avant le Drop, ou enlever l'Intro.
+- On voit : le Drop se déplace, la chanson reste à son ancienne mesure. Intro passée de 8 à 12 passages : elle entre quatre mesures avant le Drop ; Intro enlevée : huit mesures après. Une voix enregistrée au même endroit suit, elle. Rien n'est dit ; seuls le texte de Remix (« La chanson entre à la mesure… ») et la bande du Morceau le montrent.
+- Cause : `PM/Arrangement.kt:23-114` (`followArrangement`) déplace les pistes audio et les courbes, jamais `remix.atStep` ; la lecture compte depuis cette place (`PM/Remix.kt:145`, `rhythm/RhythmViewModel.kt:6691-6697`). L'export et le déplacement d'une partie passent par le même calcul (lu, non joué). Une chanson placée au tout début (`atStep` 0) doit y rester.
+- Acceptation : « Quand j'ai placé ma chanson au début du Drop, elle entre toujours au début du Drop, même si j'allonge, j'ajoute ou j'enlève une partie avant lui. »
+- Test : `Cherche18RemixPlaceSuitTest#aLongerIntroKeepsTheSongOnTheDrop`, `#aPartInsertedBeforeKeepsTheSongOnTheDrop`, `#aRemovedIntroKeepsTheSongOnTheDrop` (témoin vert : `#control_aRecordedVoiceFollowsTheDrop`, `#control_aPartAddedAfterKeepsTheSongOnTheDrop`)
+
+### C18-remix-138 (gêne) : « Fill » et « Couper » font repartir du début le passage de chanson d'une brique
+
+- Écran : Morceau, feuille d'une partie, « Fill » ; ou « Couper » sur une partie réglée à sa propre longueur. Gestes : une brique qui boucle un passage de la chanson sur quatre mesures, une partie de huit mesures, puis « Fill ».
+- On voit : sur la dernière mesure, l'Acid 303 continue où il en était (mesure 8), mais le passage de la chanson repart de sa première mesure. Pareil à la coupe d'une partie de six mesures après la deuxième. Quand la coupe tombe sur un multiple de la boucle, rien ne s'entend.
+- Cause : `PM/PartIntents.kt:230-233` (`fillAtEnd`) et `PM/SongTimeline.kt:183-185` (`splitSongPart`) retiennent où en est chaque piste d'après `partKeys`, qui ne contient pas `SongPart.REMIX`. Le reste sait le faire : `PM/Scenes.kt:145` garde cette valeur pour le Remix et `rhythm/RhythmViewModel.kt:4406` l'envoie au moteur (lu jusqu'au moteur, son non mesuré).
+- Acceptation : « Quand j'ajoute un Fill ou que je coupe une partie, le passage de ma chanson continue où il en était, comme les autres pistes. »
+- Test : `Cherche18RemixPlaceSuitTest#aPassageOfTheSongGoesOnUnderTheFill`, `#aPassageOfTheSongGoesOnWhenThePartIsCut` (témoin vert : `#control_theAcidLineGoesOnUnderTheFill`, `#control_theAcidLineGoesOnWhenThePartIsCut`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1022,6 +1038,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Pads, « Garder dans ma bibliothèque » d'un son « Calé au tempo » : gardé avec le tempo du projet, alors que le fichier gardé est à son tempo d'origine (`rhythm/RhythmViewModel.kt:3113-3115`). Lu, non joué.
 - Pads, « Découpe » : toucher « Grille » avant la fin de l'analyse laisserait « Sur les pads » gris (`rhythm/RhythmViewModel.kt:8674-8678`, `:8708-8724`). Lu, non joué.
 - Remix, Mode simple : après l'ajout d'une chanson, le message « Ta boucle devient un morceau aussi long que la chanson… » se pose sur « Découper la chanson » et prend le toucher jusqu'à « Compris » (place des messages dans `ui/AppRoot.kt`, même famille que T17-57).
+- Morceau, couper en deux une partie répétée : une voix de brique réglée « une fois par partie » se rejouerait au début de la seconde moitié (`PM/SongTimeline.kt:187-190`, rien n'est retenu dans ce cas ; `rhythm/RhythmViewModel.kt:4406`). Lu, non joué.
+- Morceau, après la coupe d'une partie à sa propre longueur : la forme d'onde d'une voix de brique serait dessinée là où rien ne joue (`PM/AudioTracks.kt:343-368`, `audioSpans` ne regarde pas `fromBars`). Lu, non joué.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

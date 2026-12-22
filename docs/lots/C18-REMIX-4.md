@@ -2,6 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-remix-4`, partie de l'intégration du moment (le chef donne le sha). 0 grave, 10 gênes, 4 détails.
 **Après : REP-RVM, REP-T17-PRISES, REP-T17-ANNULER, REP-T17-PARTAGE (tiennent `RhythmViewModel.kt`), REP-SYNTHE.** Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/remix/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, I/ = `project-model/src/main/resources/i18n/`. remix/ et generate/ sont sous A/.
+**Aussi dans d'autres rapports C18 (même cause, une seule réparation ; si un autre lot l'a déjà faite, le test est vert d'emblée) :** 41 = rythme-88 ; 44 = rythme-261 ; 52 = rythme-26 ; 53 = rythme-114 ; 55 = rythme-31 ; 66 = rythme-233 ; 84 = rythme-161 ; 91 = rythme-267 ; 92 = rythme-28 ; 42 = rythme-89 ; 45 = rythme-32 ; 46 = rythme-30.
 
 ## Défauts, dans l'ordre (gestes et ce qu'on voit : `docs/audits/ultra/cherche-18/remix.md` ; un test vert d'emblée = « déjà fait »)
 1. **C18-remix-41** (gêne) « Quand je rejoue par-dessus un rythme déjà écrit, ma prise n'est pas dite vide, et je peux la garder ou la refaire. » Où : `rhythm/RhythmViewModel.kt:9715` (un coup rejoué n'est pas noté) et `:9914` (`takeReplacedHits` pas regardé). Test : `Cherche18RemixPriseTest#aTakeThatReplaysHitsAlreadyThereIsNotSaidToBeEmpty`. La carte doit compter les coups rejoués, sinon elle dirait 0.

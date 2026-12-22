@@ -2,6 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-remix-10`, partie de l'intégration du moment (le chef donne le sha). 0 grave, 7 gênes, 6 détails.
 **Après : C18-REMIX-3 (`WorkshopScreen.kt`), C18-REMIX-2 et C18-REMIX-7 (même `StemBoardRouter.kt` : partir de leurs têtes finies ; le 7 tient aussi `CutScreen.kt`), REP-PLANCHE, REP-T17-REMIX, REP-COUPE ; pour `AppRoot.kt` (132) : REP-APPROOT et tout lot REP encore ouvert dessus ; pour le 138 : REP-MORCEAU, REP-RESTES-C et REP-T17-FEUILLES.** Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/remix/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, I/ = `project-model/src/main/resources/i18n/`. remix/ et generate/ sont sous A/.
+**Aussi dans d'autres rapports C18 (même cause, une seule réparation ; si un autre lot l'a déjà faite, le test est vert d'emblée) :** 138 = rythme-201.
 
 ## Défauts, dans l'ordre (gestes et ce qu'on voit : `docs/audits/ultra/cherche-18/remix.md` ; un test vert d'emblée = « déjà fait »)
 1. **C18-remix-12** (gêne) « Tous les bouts sans pad libre me sont demandés, ou l'appli me dit combien n'ont pas trouvé de place. » Où : `remix/StemBoardRouter.kt:513` (`sendPieces` : une route par bout), `:620` (`ask` écrase la question d'avant). Test : `Cherche18RemixEnvoisTest#morePiecesThanEmptyPadsAsksForAllTheOnesLeft`. Dire combien n'ont pas trouvé de place suffit.

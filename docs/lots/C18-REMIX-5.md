@@ -2,6 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-remix-5`, partie de l'intégration du moment (le chef donne le sha). 1 grave, 6 gênes, 7 détails.
 **Après : aucun lot (aucune fiche REP ne nomme ces fichiers).** Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/remix/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, I/ = `project-model/src/main/resources/i18n/`. remix/ et generate/ sont sous A/.
+**Aussi dans d'autres rapports C18 (même cause, une seule réparation ; si un autre lot l'a déjà faite, le test est vert d'emblée) :** 114 = rythme-209.
 
 ## Défauts, dans l'ordre (gestes et ce qu'on voit : `docs/audits/ultra/cherche-18/remix.md` ; un test vert d'emblée = « déjà fait »)
 1. **C18-remix-97** (grave) « Quand je mets juste la voix sur mon beat, ▶ joue mon beat sous la voix, sans rien décocher. » Où : `PM/SongSections.kt:102-117` (`withSongSections` ne prend que des briques vides), `PM/SongSections.kt:144` (case cochée dès que le morceau n'a pas de parties). Test : `Cherche18RemixVoixSurMonBeatTest#theVoiceAloneOnMyBeatIsHeardWithMyBeat` ; `#theWholeSongFromBriqueAIsHeardWithMyBeat`. La case décochée par défaut, ou des briques qui reprennent le beat : les deux passent ; garder `SongSectionsTest`. Réparer 114 et 113 dans la même fonction.

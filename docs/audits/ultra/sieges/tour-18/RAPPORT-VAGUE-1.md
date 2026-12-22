@@ -4,7 +4,7 @@
 2. Autres neufs : 119 gênes et 147 détails.
 3. Connus retrouvés : 87 défauts (dont T16-01, grave, sur le banc), aucun compté comme neuf.
 4. Missions réussies / en partie / non, par niveau : curieux 1/1/0, débutant motivé 7/6/0, moyen 11/5/2, confirmé 4/11/1, pro 5/6/0.
-5. Total des missions : 28 réussies, 29 en partie, 3 non, sur 60. Une des 29 (Gd) est faussée par le banc.
+5. Total des missions : 28 réussies, 29 en partie, 3 non, sur 60. Deux des 29 (Gd, Jd) sont faussées par le banc.
 6. Fonctions touchées : 278, avec 358 notes. 42 bonnes, 24 à améliorer, 0 cassée, **212 pas jugées**.
 7. Banc : une panne neuve a faussé le partage de 3 sièges dans 3 discussions (Ae, Gd, Jd). À réparer avant la suite.
 8. Coût : environ 310 $, estimation (section 13).
@@ -517,7 +517,8 @@ Poids : A essentielle, B courante, C rare.
 | LIV-077 | Hf | gestes groupés, écrans pas lus |
 | RYT-079, RYT-081, RYT-086 | Ie | écoute que le banc n'entend pas (079) ; boutons vus mais hors du pouce (081, 086) |
 | TUT-096 | Ee | faite, mais le banc disait « rien ne joue » pendant l'écoute |
-| TUT-015 (moitié), LIV-029, LIV-033, LIV-037 | tutos, Fb, Gb | faites en partie seulement |
+| TUT-015, LIV-037 | Jb, Fb | faites en partie seulement |
+| LIV-029, LIV-033 | Fb | bien notées au rejeu, pas jugées au premier passage coupé : il manque un second avis |
 
 ## 8. Créations et missions
 
@@ -604,7 +605,7 @@ Poids : A essentielle, B courante, C rare.
   - Ce qui le montre : quand deux sièges se suivent dans la même machine Java, le second échoue si le premier a déjà partagé. C'est le cas de ces 3 sièges. Les 8 autres seconds sièges qui ont ouvert le menu suivaient un siège qui n'avait rien partagé. L'ordre des sièges est déduit des heures et des compteurs du journal.
   - Cause très probable, lue dans le code : `FileProvider` d'Android garde en mémoire les dossiers du premier siège, et refuse le fichier du second. Plusieurs tests du projet vident déjà cette mémoire (`Tour9ShareEveryEntryTest.kt`, `BenchShareTest.kt`), pas `HumanTester.kt`. Pas réparé non plus sur `rep-banc-sieges` ni `paquet-47`.
   - Sur un vrai téléphone, une seule appli tourne par processus : ce cas ne peut pas arriver.
-  - Effet : la mission de Gd est notée « en partie » alors qu'il ne lui manquait que le partage. Les chiffres du rapport restent ceux du juge, sans correction.
+  - Effet : deux missions sont notées « en partie » alors qu'il ne leur manquait que le partage : Gd (premier morceau) et Jd (tuto, chapitre 15 et Bravo). Les chiffres du rapport restent ceux du juge, sans correction.
   - Reste côté appli : si le menu d'Android ne peut pas s'ouvrir, rien ne le dit (`WavExporter.kt:108-134`). Noté ici, pas compté.
   - Réparation attendue : un test rouge avec deux sièges qui partagent l'un après l'autre, puis vider cette mémoire entre deux sièges.
 - Sièges coupés par la conduite puis rejoués : Bb, Eb (à 91 gestes), Fb (à 26 gestes, appuis longs en série).

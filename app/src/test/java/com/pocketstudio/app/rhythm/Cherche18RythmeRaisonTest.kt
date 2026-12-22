@@ -95,7 +95,7 @@ class Cherche18RythmeRaisonTest {
     }
 
     /** One take of four bars from step [from], with pad [pad] tapped in it (null: none). */
-    private fun take(vm: RhythmViewModel, from: Int, pad: Int?, volume: Boolean = false) {
+    private fun take(vm: RhythmViewModel, from: Int, pad: Int?, send: Boolean = false) {
         sink.clock = from + 5
         vm.togglePerformance()
         sink.clock = from + 16
@@ -104,7 +104,7 @@ class Cherche18RythmeRaisonTest {
         assertTrue("the take runs: ${vm.take.value}", vm.take.value is TakeUi.Recording)
         sink.clock = from + 17
         if (pad != null) vm.toggleLive(pad)
-        if (volume) vm.setChannelVolume(0, 0.3f)
+        if (send) vm.setSend(0, 0, 0.6f)
         sink.clock = from + 80
         vm.togglePerformance()
         assertTrue("written: ${vm.take.value}", vm.take.value is TakeUi.Done)
@@ -136,6 +136,7 @@ class Cherche18RythmeRaisonTest {
         val (done, notice) = copyVoice(8)
         assertFalse(done)
         assertFalse("it IS the same track: « $notice »", notice.orEmpty().contains("même piste"))
+        assertTrue("the room: « $notice »", notice.orEmpty().contains("huit pistes audio"))
     }
 
     @Test
@@ -146,7 +147,7 @@ class Cherche18RythmeRaisonTest {
     fun aTakeThatLosesItsPadsAndASettingSaysBoth() {
         val vm = live { v -> v.session.edit { allCurves(full(it, 8)) } }
         assertEquals(16, vm.project.value.automation.size)
-        take(vm, 0, pad = 0, volume = true)
+        take(vm, 0, pad = 0, send = true)
         val said = vm.notice.value.orEmpty()
         assertTrue("the setting: « $said »", said.contains("Plus de place pour d'autres réglages"))
         assertTrue("the pads: « $said »", said.contains("pads live de cette prise"))
@@ -163,7 +164,7 @@ class Cherche18RythmeRaisonTest {
     @Test
     fun theLossOfASettingIsNotReplacedByThePadsBeingKept() {
         val vm = live { v -> v.session.edit(transform = ::allCurves) }
-        take(vm, 0, pad = 0, volume = true)
+        take(vm, 0, pad = 0, send = true)
         assertTrue("said first: « ${vm.notice.value} »", vm.notice.value.orEmpty().contains("Plus de place"))
         settle(vm) { vm.project.value.audioTracks.any { it.name == "Pads live" } && vm.sampleTask.value is SampleTask.Idle }
         assertTrue("the pads are kept", vm.project.value.audioTracks.any { it.name == "Pads live" })

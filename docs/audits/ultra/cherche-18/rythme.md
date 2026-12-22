@@ -2215,7 +2215,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-283 (gêne) Huit pistes audio pleines : l'appli conseille la même piste, alors que c'est la même piste
 - Écran : Live, grille, case vide d'une piste audio.
-- Gestes : huit pistes audio, chacune avec un son ; case vide de la première (partie B), « Copier une autre case », choisir le son de cette même piste (partie A).
+- Gestes : huit pistes audio, chacune avec un son ; case vide de la première (partie B), « Copier une autre case », toucher la case pleine de cette même piste (partie A).
 - Vu : « Cette case ne va pas ici : choisis une case de la même piste ou du même genre. » C'est la même piste, et aucune autre case audio n'ira non plus.
 - Cause : `copyCell` (RVM:5882) n'a qu'une phrase pour tous les refus ; ici `withAudioInCell` (LiveCells.kt:286) n'a plus de piste audio libre. Les voisins le disent bien (RVM:5805 et 5936).
 - Acceptation : la phrase dit que les huit pistes audio sont prises et qu'il faut en vider une.
@@ -2223,9 +2223,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-284 (gêne) Fin de prise : quand deux choses sont perdues, une seule est dite
 - Écran : Live, fin d'une prise (●).
-- Gestes : les seize courbes prises ; prise où l'on tape des pads live et bouge un volume ; arrêter. Une fois avec les huit pistes audio pleines, une fois avec une piste libre.
+- Gestes : les seize courbes prises ; prise où l'on tape des pads live et bouge un envoi ; arrêter. Une fois avec les huit pistes audio pleines, une fois avec une piste libre.
 - Vu : pistes pleines : « Plus de place pour d'autres réglages… » seulement ; que les pads live n'ont pas été gardés n'est jamais dit. Piste libre : cette phrase disparaît toute seule, remplacée par « Les pads live de ta prise sont sur la piste audio… ».
-- Cause : un seul avis, trois écritures qui s'écrasent : `bouncePerformancePads` (RVM:6011), la fin de `finishPerformance` (RVM:6131, sous le commentaire « Never silently ») et la fin de l'écriture des pads (RVM:6049).
+- Cause : un seul avis, trois écritures qui s'écrasent : `bouncePerformancePads` (RVM:6011), la fin de `finishPerformance` (RVM:6131, sous le commentaire « Never silently ») et la fin de l'écriture des pads (RVM:6049). Lu : pareil pour « Le morceau est plein… » et « Les effets joués après la mesure… ». `DECISIONS.md:479` veut que ce soit dit.
 - Acceptation : tout ce qui n'a pas été gardé est dit, et le reste jusqu'à ce qu'on ferme l'avis.
 - Tests rouges : `Cherche18RythmeRaisonTest#aTakeThatLosesItsPadsAndASettingSaysBoth`, `Cherche18RythmeRaisonTest#theLossOfASettingIsNotReplacedByThePadsBeingKept`
 

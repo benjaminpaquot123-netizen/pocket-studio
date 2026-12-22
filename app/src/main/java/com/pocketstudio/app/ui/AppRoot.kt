@@ -1043,10 +1043,11 @@ fun AppRoot() {
         if (id == rhythmVm.projectId) tutoResumeHere = true else { rhythmVm.stop(); openProject(id) }
     }
     // « Tuto de A à Z »: an empty project whose tutorial starts at once (its level sets the Mode simple or not).
-    val startTuto: (String, com.pocketstudio.model.tuto.TutoLevel) -> Unit = start@{ style, level ->
+    // [fresh] (T17-03): « Recommencer le tuto » asked for a new song, a course under way is not taken up.
+    val startTuto: (String, com.pocketstudio.model.tuto.TutoLevel, Boolean) -> Unit = start@{ style, level, fresh ->
         // Audit ultra round 3, n° 19 (seat E b): that course already under way in a project: taken up there, said.
         val tutoStore = com.pocketstudio.app.tuto.PrefsTutoStore(context)
-        com.pocketstudio.app.tuto.TutoResume.pick(projectsVm.state.value.projects, tutoStore::load, style, level)?.let { (id, progress) ->
+        if (!fresh) com.pocketstudio.app.tuto.TutoResume.pick(projectsVm.state.value.projects, tutoStore::load, style, level)?.let { (id, progress) ->
             resumeTutoIn(id, progress)
             Toast.makeText(context, tr("Ton tuto reprend là où tu l'avais laissé."), Toast.LENGTH_LONG).show()
             return@start
@@ -1078,7 +1079,7 @@ fun AppRoot() {
                 // Opened once « Simple ou Pro ? » is answered: the mode just chosen is the level.
                 val tutoSimple = simple
                 com.pocketstudio.app.tuto.TutoChooser(
-                    start = { style, level -> tutoChooserOpen = false; startTuto(style, level) },
+                    start = { style, level -> tutoChooserOpen = false; startTuto(style, level, false) },
                     close = { tutoChooserOpen = false },
                     simple = tutoSimple,
                     fixedLevel = if (tutoSimple) com.pocketstudio.model.tuto.TutoLevel.Facile else com.pocketstudio.model.tuto.TutoLevel.Pro,
@@ -1145,7 +1146,7 @@ fun AppRoot() {
                             rhythmVm.stop()
                             libraryVm.openWizard()
                         },
-                        learn = { style, level -> startTuto(style, level) },
+                        learn = { style, level -> startTuto(style, level, false) },
                         remix = if (noProject) null else ({
                             showProjects = false
                             projectsNewOnly = false
@@ -2341,7 +2342,7 @@ fun AppRoot() {
         }
     }
     // « Recommencer le tuto » (owner, 2A): a new empty project, the same style and level; this one is kept.
-    val restartTuto: () -> Unit = { tuto.saved?.let { startTuto(it.style, it.level) } }
+    val restartTuto: () -> Unit = { tuto.saved?.let { startTuto(it.style, it.level, true) } }
     // The key step's own sheet, and the control « Je le fais » rings a moment.
     var tutoKeySheet by rememberSaveable { mutableStateOf(false) }
     var tutoSpot by remember { mutableStateOf<List<String>?>(null) }

@@ -162,6 +162,8 @@ class RepV1WholeSongCellTest {
         compose.onNodeWithTag(pad(2)).performScrollTo().performClick()
         compose.onNodeWithTag("remix_cell_menu").assertDoesNotExist()
         assertEquals("brick C plays the whole song", listOf(-1), sink.remixCells())
+        // Stopped: the next test starts with no launch still watched.
+        vm.togglePlay()
     }
 
     @Test

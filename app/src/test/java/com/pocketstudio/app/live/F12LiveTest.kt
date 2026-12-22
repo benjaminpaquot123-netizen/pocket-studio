@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 /**
  * Lot F12 (Live lane):
  * - CMA-102: a remix cell launched while Mix cuts the remix gives its sound back (once);
- * - LP-16: a remix brick with no passage says « vide » and a touch picks its passage, never launches;
+ * - LP-16, replaced by REP-V1-GRAVES (V1-001): a remix brick with no passage keeps the whole song, a touch launches it;
  * - LP-22: « Annuler » on the take asks before wiping the song and its « Pads live » track;
  * - CMA-103: from ● to ■ Fin (armed, recording, a limit said, writing) the grid never moves, upright or lying down.
  */

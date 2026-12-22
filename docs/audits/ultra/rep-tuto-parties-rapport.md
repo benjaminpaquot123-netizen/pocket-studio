@@ -32,5 +32,5 @@ controle: tuto-sweep | code testé: 2ab924d1 | bloqués: 0 | graves neufs: 0
 - Techno sans étape pour son Drop 2 et sa Fin.
 - Pendant une étape écoutée par ses briques (quatre Intros, les Intro 2, certaines Fins et Montées), aucun bloc ne s'allume seul sur la carte.
 - Drop 2 de neuf tutos et Montée de trois tutos : l'écoute garde une brique que « À toi » enlève (`docs/decisions/rep-tuto-parties.md`).
-- Pop : l'Intro (texte d'avant ce lot) dit « sans batterie » alors que le kick et les charleys y jouent ; pas corrigé.
+- Pop, reggaeton, synthwave : l'Intro (texte d'avant ce lot) dit « sans batterie » alors que les charleys y jouent, et le kick aussi en pop ; pas corrigé.
 - Les traductions n'ont pas été relues par un natif.

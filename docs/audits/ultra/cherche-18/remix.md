@@ -505,6 +505,27 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si le modèle est abîmé, l'appli me dit pourquoi elle le redemande, et n'en parle plus une fois qu'il est remplacé. »
 - Test : `Cherche18RemixModeleAbimeTest#theScreenSaysWhyTheModelIsAskedAgain`, `#onceDownloadedAgainTheModelIsNoLongerSaidToBeDamaged`
 
+### C18-remix-73 (gêne) : la bande « où la chanson entre » ne suit plus le doigt
+- Écran : page Remix, chanson posée dans un morceau en parties. Gestes : toucher la bande du morceau, toucher « Drop » (la chanson dépasse alors la fin du morceau), toucher ou glisser de nouveau la bande.
+- On voit : la chanson se pose avant l'endroit touché (3 mesures plus tôt dans le test : 336 au lieu de 384 doubles croches). Un premier toucher, lui, tombe juste (test témoin vert).
+- Cause : `remix/RemixScreen.kt:981` (l'échelle `total` change avec la place de la chanson) ; `:995-996` (les deux gestes gardent l'échelle du premier toucher, le dessin prend la neuve).
+- Acceptation : « Où que je touche la bande, la chanson se pose sous mon doigt, à chaque fois. »
+- Test : `Cherche18RemixBandeTest#aLaterTouchStillLandsUnderTheFinger`
+
+### C18-remix-74 (gêne) : « Garder ce que je viens de jouer » perd tout si on réfléchit vingt secondes
+- Écran : clavier ou pads, musique arrêtée. Gestes : jouer quelques notes, attendre 20 secondes (à 120), toucher « Garder ce que je viens de jouer », encore allumé.
+- On voit : « Rien à garder : joue quelques notes d'abord. », le bouton s'éteint. Avec une attente plus courte, seul le début manque, sans un mot.
+- Cause : `PM/PlayedMemory.kt:112-118` compte les 8 mesures (16 s à 120) depuis le toucher du bouton, pas depuis la dernière note ; `rhythm/RhythmViewModel.kt:10156-10164` fait avancer l'horloge pendant le silence ; rien n'éteint le bouton quand la fenêtre est passée.
+- Acceptation : « Tant que le bouton est allumé, il garde les 8 dernières mesures que j'ai jouées, même si j'ai attendu avant de le toucher. »
+- Test : `Cherche18RemixMemoireAttenteTest#theButtonStillOnAfterTwentySecondsKeepsTheNotes`
+
+### C18-remix-75 (détail) : garder au clavier fait oublier les pads joués juste avant
+- Écran : Rythme et clavier, musique arrêtée. Gestes : frapper des pads, aller au clavier, y jouer ou non, « Garder ce que je viens de jouer », revenir sur Rythme (l'inverse aussi).
+- On voit : le bouton est éteint sur Rythme, les coups de pads ne peuvent plus être gardés.
+- Cause : `rhythm/RhythmViewModel.kt:10195-10227` (`keepPlayed` ne prend que l'instrument de l'écran, mais efface la mémoire et éteint le bouton pour tous). Voisin de T17-92 (le bouton offert à tort), à réparer ensemble.
+- Acceptation : « Garder au clavier ne touche pas à ce que j'ai joué sur les pads : je peux encore le garder. »
+- Test : `Cherche18RemixMemoireAttenteTest#keepingTheKeysLeavesThePadsToKeep`, `#nothingOnTheKeysDoesNotTakeThePadsButtonAway`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

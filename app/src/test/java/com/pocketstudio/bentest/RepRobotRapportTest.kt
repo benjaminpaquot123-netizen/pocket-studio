@@ -53,7 +53,7 @@ class RepRobotRapportTest {
         Robot.nettoyerUneFois(app)
         Robot.carnet(app).add(Carnet.DEBUT, "s")
         if (fin == Carnet.REUSSI) Robot.carnet(app).add(fin, "s", "ok")
-        journal.writeText("12:00 ouvre « Ma chanson.mp3 »\n12:00 Piste supprimée : Titre perso\n12:00 Packs installés : Marque perso\n12:00 Pack marque-perso : aucun son\n12:01 le dernier geste avant l'arret\n")
+        journal.writeText("12:00 ouvre « Ma chanson.mp3 »\n12:00 Piste supprimée : Titre perso\n12:00 Packs installés : Marque perso\n12:00 Pack marque-perso : mémoire insuffisante\n12:00 Piste gelée : Titre perso, 3.0 s\n12:00 2 packs installés ; 1 n'a pas pu venir (Marque perso)\n12:01 le dernier geste avant l'arret\n")
         demarre()
         if (fin == Carnet.PLANTAGE) Robot.carnet(app).add(fin, "s", "plantage (exception Java)")
         entre()
@@ -66,6 +66,7 @@ class RepRobotRapportTest {
         assertTrue(md, "le dernier geste avant l'arret" in md)
         assertTrue(md, "applog-previous.txt" in md)
         for (nom in listOf("Ma chanson", "Titre perso", "Marque perso", "marque-perso")) assertFalse("« $nom » part dans le rapport", nom in md)
+        assertTrue("la cause est coupée avec le nom : $md", "Pack … mémoire insuffisante" in md)
     }
 
     /** The app closed and opened again before the report is sent: the crash's journal is the one that goes. */

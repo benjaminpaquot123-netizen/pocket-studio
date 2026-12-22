@@ -118,3 +118,6 @@ La fiche « du relecteur » de `docs/AIDE-FUSIONS-TESTS.md`, avec ces lignes en 
 Avant le « fini », tout lot qui touche un texte ou une traduction lance, en une commande :
 `./gradlew :project-model:test --tests '*I18nCatalogTest' :app:testDebugUnitTest --tests 'com.pocketstudio.app.CountWordsTest' --tests '*TutoReadabilityBudgetTest' --tests '*TutoLot4Test' --tests '*Coquille2SeatTest'`.
 Phrase reformulée : chercher l'ancienne dans toutes les zones (`grep -rn` sous `project-model/src/main/resources/i18n/`) et recopier les traductions déjà là ; `plurals.json` et les cliquets : couloir 0 seulement, sinon « bloqué : ».
+
+## Lot en relais (2026-12-22)
+Une ligne de plus dans la fiche : « Base : intégration <sha> + têtes finies de <lot A> (<sha>), <lot B> (<sha>). Si l'un d'eux pousse une correction, fusionne sa tête avant ton « fini ». »

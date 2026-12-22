@@ -74,6 +74,9 @@ import com.pocketstudio.model.guide.GuideTrack
 import com.pocketstudio.model.guide.guideText
 import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.guide.shownName
+import com.pocketstudio.model.Macros
+import com.pocketstudio.model.i18n.listComma
+import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.fadingEdges
@@ -295,7 +298,7 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
     val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
     NeonCard(Modifier.testTag("track_sheet_chain")) {
         SectionLabel(tr("Quel effet et combien"), foldKey = "sheet.chain")
-        if (sheet.chain.isEmpty()) Text(tr("Aucun effet : le son passe tel quel."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+        if (sheet.chain.isEmpty()) Text(noEffectWords(sheet.macros), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
         sheet.chain.forEachIndexed { n, e ->
             Column(Modifier.fillMaxWidth().testTag("track_sheet_effect_$n"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -317,6 +320,20 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
         actions.effects?.let { OutlinedButton(onClick = it, modifier = Modifier.heightIn(min = 48.dp).testTag("track_sheet_effects")) { Text(tr("Régler les effets")) } }
     }
 }
+
+/**
+ * What the sheet says of a chain with no effect. TUTOA-48: « Petite pièce », « Croustillant », « Distorsion » and « Sous
+ * l'eau » add none and turn the track's [macros] only: « Aucun effet » beside « C'est la chaîne « Petite pièce » » was false.
+ */
+internal fun noEffectWords(macros: List<Float>): String {
+    // The words of Macros.NAMES, in its order, written out: the catalogue's test reads them here.
+    val names = listOf(tr("Couleur"), tr("Saleté"), tr("Mouvement"), tr("Espace"))
+    val turned = macros.withIndex().filter { (i, v) -> i < names.size && percentOf(v) != percentOf(Macros.DEFAULTS[i]) }
+    if (turned.isEmpty()) return tr("Aucun effet : le son passe tel quel.")
+    return tr("Pas d'effet ajouté ; ces réglages changent le son : %s.", turned.joinToString(listComma()) { (i, v) -> names[i] + " " + percent(percentOf(v)) })
+}
+
+private fun percentOf(v: Float): Int = (v * 100).roundToInt()
 
 /** « Combien de fois »: one chain for the song (the ready-made one it is), the curves that move the track, part by part. */
 @Composable

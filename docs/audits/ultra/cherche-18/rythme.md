@@ -1632,7 +1632,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-208 (gêne) « Humaniser » arrête l'arpège (ou le balayage) d'une piste d'accords
 - Écran : Piano roll
 - Gestes : Une piste d'accords, « Jeu des accords » sur un arpège ou un balayage → tout sélectionner → « Humaniser (temps moins raide) ».
-- Vu : L'arpège s'arrête : les notes de l'accord sont tenues presque ensemble, et les boutons du jeu des accords passent au gris comme s'il n'y avait plus d'accord.
+- Vu : L'arpège s'arrête ou perd des notes ; s'il ne reste plus deux notes au même départ, les boutons du jeu des accords passent au gris, comme s'il n'y avait plus d'accord.
 - Cause : `NoteEdits.kt:78-85` `humanize` décale chaque note au hasard, une par une ; or le jeu des accords (`Harmony.kt:226-228`) et `hasChords` (`NoteEdits.kt:166`) demandent des débuts strictement égaux. L'humaniseur de l'assistant (`MelodyBuilder.kt`) fait déjà un seul décalage par position.
 - Acceptation : Après « Humaniser », un accord reste un accord : son arpège ou son balayage continue de jouer.
 - Test rouge : Cherche18RythmeModelBriquesTest#aHumanisedChordStillPlaysItsArpeggio
@@ -1640,30 +1640,30 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-209 (gêne) Une chanson mise en briques dans un projet en 3/4 : la fin manque et les parties tombent à côté
 - Écran : Mettre une chanson dans mon projet (« briques »)
 - Gestes : Projet en 3/4 (ou 5/4) sans structure → « Mettre … dans mon projet », chanson entière, « briques » cochée.
-- Vu : En 3/4, chaque brique dure les trois quarts de sa partie : « Refrain » commence avant le refrain et le dernier quart de la chanson n'est jamais joué ; en 5/4, du silence à la fin.
-- Cause : `SongSections.kt:115` recopie les mesures de quatre temps de la chanson comme des mesures du projet ; sans briques, la conversion est faite (`Remix.kt:226`). Appelé par `useSong` (`RhythmViewModel.kt:6862`). Arrondir chaque frontière cumulée, pas chaque longueur.
+- Vu : En 3/4, chaque brique dure les trois quarts de sa partie : « Refrain » commence avant le refrain et le dernier quart de la chanson n'est pas joué, alors que la feuille promet « Ton morceau va s'allonger pour durer autant que la chanson » ; en 5/4, du silence à la fin.
+- Cause : `SongSections.kt:115` recopie les mesures de quatre temps de la chanson comme des mesures du projet ; sans briques, la conversion est faite (`Remix.kt:226`). Appelé par `useSong` (`RhythmViewModel.kt:6862`). Arrondir chaque frontière cumulée, la dernière vers le haut, une mesure au moins par partie.
 - Acceptation : Dans un projet qui ne compte pas quatre temps, les briques tiennent toute la chanson et chacune commence avec sa partie, à une mesure près.
 - Tests rouges : `Cherche18RythmeModelBriquesTest#inThreeTheBricksHoldTheWholeSong`, `#inThreeTheChorusBrickStartsOnTheChorus`
 
 ### C18-rythme-210 (gêne) « Piste par piste » fabrique un fichier muet pour une prise d'une autre scène
 - Écran : Partager, « Piste par piste »
-- Gestes : Une voix enregistrée sur la scène B → afficher la scène A (ou un morceau qui ne joue que A) → Partager → « Piste par piste ».
+- Gestes : Une voix enregistrée sur la scène B → afficher la scène A dans un projet sans morceau (ou un morceau qui ne joue que A) → Partager → « Piste par piste ».
 - Vu : Un fichier « voix » entièrement silencieux au milieu des autres, et la ligne « Sans fichier : … (vide) » ne nomme pas la voix.
-- Cause : `StemExports.kt` `stripSounds` (vers `:58`) regarde seulement si la piste a une prise, jamais la scène de cette prise, alors que l'écoute la suit (`AudioTracks.kt:300-304` `audioPlays`).
+- Cause : `StemExports.kt:59` `stripSounds` regarde seulement si la piste a une prise, jamais la scène de cette prise, alors que l'écoute la suit (`AudioTracks.kt:300-304` `audioPlays`). « Prêt à partager ? » lit la même liste (`ShareSheet.kt:241`).
 - Acceptation : « Piste par piste » ne fait un fichier que pour les pistes qu'on entend ; les autres sont nommées « (vide) ».
 - Tests rouges : `Cherche18RythmeFichiersTest#aVoiceOfAnotherSceneMakesNoSilentFile`, `#aVoiceOfASceneTheSongNeverPlaysMakesNoSilentFile`
 
 ### C18-rythme-211 (détail) « Piste par piste » fabrique un fichier « effets-live » muet pour une montée dessinée dans une autre scène
 - Écran : Partager, « Piste par piste »
-- Gestes : Une courbe de riser (ou de montée) « par scène », remplie sur la scène B seulement → afficher la scène A → « Piste par piste ».
+- Gestes : Une courbe de riser (ou de montée) gardée d'une prise Live, passée « Par partie » dans Mix › Courbes, remplie sur la scène B seulement → afficher la scène A → « Piste par piste ».
 - Vu : Un fichier « effets-live » entièrement silencieux.
 - Cause : `StemExports.kt:122-127` `hasLiveNoises` accepte la valeur de n'importe quelle scène ; la lecture ne prend que celle de la scène jouée (`Automation.kt:221` `valuesFor`).
 - Acceptation : Le fichier « effets-live » n'existe que si la scène ou le morceau exporté fait entendre un de ces effets.
 - Test rouge : Cherche18RythmeFichiersTest#aRiserOfAnotherSceneMakesNoSilentFile
 
-### C18-rythme-212 (gêne) « Basse en notes » écrit dans une autre partie si on change de partie pendant le calcul
+### C18-rythme-212 (gêne) « Rejouer la basse en notes » écrit dans une autre partie si la partie affichée change pendant le calcul
 - Écran : Remix
-- Gestes : « Basse en notes » (ou « Voix en notes », ou vers l'Acid 303) dans la partie A → passer à la partie B avant la fin du calcul.
+- Gestes : « Rejouer la basse en notes » (ou la voix, ou « Rejouer la basse sur l'Acid 303 ») dans la partie A → passer à la partie B avant la fin ; avec « Suivre » allumé, la lecture change de partie toute seule.
 - Vu : Les notes arrivent dans la partie B, et la partie A n'a rien ; vers l'Acid 303, c'est le motif de la partie B qui est remplacé.
 - Cause : `RhythmViewModel.kt:7214-7292` `stemToNotes` choisit la longueur et le passage d'après la partie du départ, puis écrit dans la partie affichée à l'arrivée. Une prise de notes, elle, reste dans la partie où elle a commencé (`:9658`).
 - Acceptation : Les notes tirées de la chanson arrivent dans la partie où on les a demandées, même si une autre est affichée entre-temps.

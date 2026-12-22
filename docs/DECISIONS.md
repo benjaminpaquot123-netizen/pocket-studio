@@ -2118,3 +2118,4 @@
 - 2026-12-22 : PAQUET-46 ouvert aussi d'avance (cinq en préparation), même raison que le 45 : aucun lot ouvrable, le portail se joue pendant que les paquets de devant finissent. L'ordre d'entrée reste 42, 43, 44, 45, 46. Retour arrière : premier paquet vraiment rouge = deux de front.
 - 2026-12-22 · lot « morceau » (rep) : 7 décision(s) dans `docs/decisions/rep-morceau.md`
 - 2026-12-22 · lot « robot » (rep) : 12 décision(s) dans `docs/decisions/rep-robot.md`
+- 2026-12-22 · lot « tests » (rep) : 5 décision(s) dans `docs/decisions/rep-tests.md`

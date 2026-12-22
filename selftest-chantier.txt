@@ -905,6 +905,7 @@ b03ed4fe3 « rouge: L-T8, SONS-31-SUITE, SONS-39, CMA-34 piano roll » : rouge s
 8ca3e26f5 « rouge: T17-33, T17-73, T17-58, MISC-12, CMA-34 synth screen » : rouge sans vert du même test après lui
 67d13e490 « rouge: T17-04 303 step marks (T10-Acid green from the start) » : rouge sans vert du même test après lui
 9b863d3e6 « rouge: SONS-45 sub bass name in zh-CN and hi » : rouge sans vert du même test après lui
+cd7c438d3 « rouge: the line of both takes flashes while Plus folds (placed, not on » : rouge sans vert du même test après lui
 journal, ligne cochée A.4 : paire rouge 004e366 / vert 7f5a0ce : commit introuvable
 journal, ligne cochée A.10 : paire rouge c3eebf7 / vert 7e33ec5 : commit introuvable
 journal, ligne cochée A.12 : paire rouge 03c768c / vert 8180d82 : commit introuvable
@@ -966,32 +967,8 @@ journal, ligne cochée 6.2 : paire rouge f37a1827 / vert b116d4e0 : commit intro
 journal, ligne cochée 6.5 : paire rouge 4423d09f / vert 10db41c8 : commit introuvable
 journal, ligne cochée 6.3 : paire rouge ae1eda78 / vert 88e36490 : commit introuvable
 journal, ligne cochée 6.3 : paire rouge 338748e3 / vert a563a6dd : commit introuvable
-fb2a29dfb « Merge team tuto-3 of rep (audit ultra) » : fusion sans trace du portail
-3d27e4249 « Merge team synthe of rep (audit ultra) » : fusion sans trace du portail
-d1dfc38c3 « Merge team tuto-3 of rep (audit ultra) » : fusion sans trace du portail
-089568523 « Merge team restes-c of rep (audit ultra) » : fusion sans trace du portail
-18fd637c4 « Merge team restes-a of rep (audit ultra) » : fusion sans trace du portail
-554ad6ece « Merge team tuto-2 of rep (audit ultra) » : fusion sans trace du portail
-24be4a252 « Merge team t17-live of rep (audit ultra) » : fusion sans trace du portail
-61de32f36 « Merge team barres of rep (audit ultra) » : fusion sans trace du portail
-90405b0b4 « Merge team t17-partage of rep (audit ultra) » : fusion sans trace du portail
-9afc7e349 « Merge team t17-padlive of rep (audit ultra) » : fusion sans trace du portail
-9e332b0c9 « Merge team t17-remix of rep (audit ultra) » : fusion sans trace du portail
-87df11e80 « Merge team t17-mots of rep (audit ultra) » : fusion sans trace du portail
-b762410ff « Merge team mots of rep (audit ultra) » : fusion sans trace du portail
-bd40124ed « Merge team aide of rep (audit ultra) » : fusion sans trace du portail
-8467d8535 « Merge team t17-prises of rep (audit ultra) » : fusion sans trace du portail
-d5c4442af « Merge team accueil of rep (audit ultra) » : fusion sans trace du portail
-5856d8fad « Merge team t17-petits of rep (audit ultra) » : fusion sans trace du portail
-8c883711a « Merge team partage of rep (audit ultra) » : fusion sans trace du portail
-dcb667a39 « Merge team coupe of rep (audit ultra) » : fusion sans trace du portail
-cbe558c6a « Merge team mix of rep (audit ultra) » : fusion sans trace du portail
-4edbfee9f « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
-be6d47036 « Merge team robot of rep (audit ultra) » : fusion sans trace du portail
-6cef10592 « Merge team morceau of rep (audit ultra) » : fusion sans trace du portail
-e1190e8a2 « Merge team banc-instables of rep (audit ultra) » : fusion sans trace du portail
-0dcbaf960 « Merge team banc-relance of rep (audit ultra) » : fusion sans trace du portail
-b57ac7a96 « Merge team banc-rejeux of rep (audit ultra) » : fusion sans trace du portail
+4a557fac0 « Merge team t17-padlive of rep (audit ultra) » : fusion sans trace du portail
+02555f5ec « Merge team aide of rep (audit ultra) » : fusion sans trace du portail
 5f27c2c54 « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 868163725 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2 « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1441,4 +1418,4 @@ scripts/bench/juge-ecarts-voulus.tsv, ligne 273 : fa22bdff6 introuvable
 scripts/bench/juge-ecarts-voulus.tsv, ligne 274 : 8f7493ae7 écrit après le gel : un écart neuf se répare
 scripts/bench/juge-ecarts-voulus.tsv, ligne 275 : 8ee635e44 introuvable
 scripts/bench/juge-ecarts-voulus.tsv, ligne 276 : ea294587a introuvable
-chantier : 1443 écarts
+chantier : 1420 écarts

@@ -288,12 +288,37 @@ class RepV1WholeSongCellTest {
         touchPlaysTheWholeSong(vm)
     }
 
-    /** A project saved with a passage in a row that lost its brick: « Toute la chanson ici » makes the brick again. */
+    /** A brick there only for its passage loses its name: it stays (V1-004), and « Toute la chanson ici » plays the song in it. */
     @Test
-    fun theWholeSongMakesTheBrickAPassageHadLost() {
+    fun theWholeSongStaysInABrickThatLostItsName() {
         val vm = studio("rep-v1-003e-${System.nanoTime()}", bricks = 1)
         vm.session.edit { p -> p.copy(scenes = p.allScenes.map { it.copy(label = "") }) }
-        assertEquals("the row has no brick left", 1, vm.project.value.allScenes.size)
+        assertEquals("the row keeps its brick", 2, vm.project.value.allScenes.size)
+        wholeSongTakesThePassagesPlace(vm)
+    }
+
+    /** A project saved before this fix, its file with a passage in a row that had lost its brick: opened, the brick is back. */
+    @Test
+    fun aSavedPassageThatHadLostItsBrickOpensWithItAndGivesTheSongBack() {
+        val made = studio("rep-v1-003f-${System.nanoTime()}", bricks = 1).project.value
+        val id = "rep-v1-003g-${System.nanoTime()}"
+        val lost = made.copy(name = id, scene = 0, scenes = emptyList())
+        assertEquals("the file has one brick", 1, lost.allScenes.size)
+        assertNotNull("and a passage in the second row", lost.remix.cell(1))
+        store.save(id, lost)
+        CurrentProject.set(app, id)
+        val vm = RhythmViewModel(app)
+        waitUntil("the project opened") { vm.project.value.name == id }
+        assertEquals("opened, the row has its brick back", 2, vm.project.value.allScenes.size)
+        // The song's file is read at the first ▶: the cell is touched once it is there.
+        vm.togglePlay()
+        waitUntil("the stems loaded") { vm.stemOverview.value != null }
+        vm.togglePlay()
+        wholeSongTakesThePassagesPlace(vm)
+    }
+
+    /** « Toute la chanson ici » on brick B, by hand: shown, played, and one ↶ gives the passage back. */
+    private fun wholeSongTakesThePassagesPlace(vm: RhythmViewModel) {
         val before = vm.project.value
         assertNotNull(before.remix.cell(1))
         val depth = vm.session.undoDepth

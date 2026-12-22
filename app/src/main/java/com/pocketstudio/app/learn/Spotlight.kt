@@ -460,24 +460,28 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
             // What a place costs: its distance, and how much of the label lies on other labelled controls (it would seem to name them).
             fun price(i: Int, c: Rect): Float {
                 var over = 0f
-                controls.forEachIndexed { j, o -> if (j != i && o.overlaps(c)) over += o.intersect(c).let { it.width * it.height } }
-                return apart(i, c) + OVER.toPx() * over / (c.width * c.height)
+                var ends = 0
+                controls.forEachIndexed { j, o ->
+                    if (j != i && o.overlaps(c)) {
+                        over += o.intersect(c).let { it.width * it.height }
+                        // A wide bar's words start at its end (the Guide's): a label there only when nowhere else will do.
+                        val edge = o.height * 0.3f - 3.dp.toPx()
+                        if (o.width > 3 * o.height && c.bottom > o.top + edge && c.top < o.bottom - edge) ends++
+                    }
+                }
+                return apart(i, c) + OVER.toPx() * (over / (c.width * c.height) + ends)
             }
             // Further out, the nearest first: the places [reach] around the control (null: the whole screen), a few dp apart.
             fun further(i: Int, reach: Float?): List<Rect> = shapes[i].flatMap { (w, h) ->
                 val area = Rect(0f, 0f, width, height).let { if (reach == null) it else it.intersect(controls[i].inflate(reach)) }
-                val stepY = max(6.dp.toPx(), h / 3f)
+                val stepY = min(8.dp.toPx(), max(6.dp.toPx(), h / 3f)) // Fine enough for a tall label to find the one gap it fits in.
                 val stepX = max(6.dp.toPx(), w / 6f)
                 (0..((area.height - h) / stepY).toInt()).flatMap { row ->
                     (0..((area.width - w) / stepX).toInt()).map { col -> Rect(area.left + col * stepX, area.top + row * stepY, area.left + col * stepX + w, area.top + row * stepY + h) }
                 }
             }.map { it.translate(it.left.roundToInt() - it.left, it.top.roundToInt() - it.top) }
             // Else over a corner of another control at most: never on its middle, where its icon or word is.
-            // A wide bar's words start at its end (the Guide's): its ends are kept too.
-            fun middle(o: Rect) = max(0f, min(o.width, o.height) * 0.3f - 3.dp.toPx()).let { edge ->
-                val side = if (o.width > 3 * o.height) 0f else edge
-                Rect(o.left + side, o.top + edge, o.right - side, o.bottom - edge)
-            }
+            fun middle(o: Rect) = o.deflate(max(0f, min(o.width, o.height) * 0.3f - 3.dp.toPx()))
             val middles = controls.map(::middle)
             // The « ? » that shows and hides the labels: kept whole.
             val otherMiddles = unlabelled.map { (id, r) -> if (id == HELP_BUTTON) r else middle(r) }
@@ -490,6 +494,7 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
             val near = texts.indices.map { i -> beside(i).filter { fits(i, it) }.partition { free(i, it) }.let { (a, b) -> a + b.sortedBy { c -> price(i, c) } } }
             // Else further out, tied to its control by a stroke that crosses no other label.
             val around = texts.indices.map { i -> lazy(LazyThreadSafetyMode.NONE) { (near[i] + further(i, REACH.toPx()).filter { fits(i, it) }).map { it to price(i, it) }.sortedBy { it.second }.map { it.first } } }
+            val anywhere = texts.indices.map { i -> lazy(LazyThreadSafetyMode.NONE) { further(i, null).filter { fits(i, it) }.sortedBy { apart(i, it) } } }
             fun nearest(i: Int, taken: Array<Rect?>, places: List<Rect> = around[i].value): Rect? {
                 val open = places.asSequence().filter { c -> taken.none { it?.overlaps(c) == true } }
                 return open.firstOrNull { c -> linkBetween(c, controls[i]).let { (from, to) -> taken.none { it != null && crosses(from, to, it) } } } ?: open.firstOrNull()
@@ -505,7 +510,7 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                     at[i] = spot
                     left.keys.toList().forEach { j -> left[j] = left.getValue(j).filter { !it.overlaps(spot) } }
                 }
-                for (i in at.indices) if (at[i] == null) at[i] = nearest(i, at) ?: nearest(i, at, further(i, null).filter { fits(i, it) }.sortedBy { apart(i, it) })
+                for (i in first + (at.indices - first.toSet())) if (at[i] == null) at[i] = nearest(i, at) ?: nearest(i, at, anywhere[i].value)
                 return at
             }
             fun cost(at: Array<Rect?>) = at.indices.sumOf { i -> at[i]?.let { c -> price(i, c).let { (it * it).toDouble() } } ?: 1e9 }
@@ -525,11 +530,15 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                 for (i in far(spots)) {
                     val now = spots[i]?.let { price(i, it) } ?: Float.MAX_VALUE
                     var best = cost(spots)
-                    for (c in around[i].value.asSequence().takeWhile { price(i, it) < now }.take(TRIES)) {
+                    val missing = spots[i] == null // A full screen (a font of 130 %): the whole of it is searched, for this label and those it moves.
+                    // The nearest places, then some further out, evenly spread (a full screen: every near one may cost another label its own).
+                    val closer = if (missing) around[i].value + anywhere[i].value else around[i].value.takeWhile { price(i, it) < now }
+                    val spread = closer.drop(TRIES).let { rest -> rest.filterIndexed { k, _ -> k % (rest.size / TRIES + 1) == 0 } }
+                    for (c in closer.take(TRIES) + spread) {
                         val moved = spots.copyOf().also { it[i] = c }
                         val inTheWay = spots.indices.filter { j -> j != i && spots[j]?.overlaps(c) == true }
                         inTheWay.forEach { moved[it] = null }
-                        inTheWay.sortedBy { around[it].value.size }.forEach { moved[it] = nearest(it, moved) }
+                        inTheWay.sortedBy { around[it].value.size }.forEach { moved[it] = nearest(it, moved) ?: if (missing) nearest(it, moved, anywhere[it].value) else null }
                         val total = cost(moved)
                         if (total < best) {
                             best = total

@@ -2733,6 +2733,62 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Dans le fichier MIDI comme dans la grille de notes, une note de la 303 s’arrête là où je l’entends s’arrêter.
 - Tests rouges : `Cherche18RythmeModelGlisseTest#aSlideIntoAnEmptyStepStopsInTheFileWhereItIsHeardToStop`, `#theGhostOfASlideIntoAnEmptyStepIsHalfAStep` (témoins verts : note sans glisse, glisse vers une note)
 
+### C18-rythme-348 (grave) Changer les accords d’un morceau de rap laisse la 808 sur les anciens accords
+- Écran : « Accords du morceau »
+- Gestes : « Fais-moi un morceau », style Trap avec les sons proposés ; ouvrir « Accords du morceau », choisir une autre suite, « Appliquer ».
+- Vu : Les accords et la mélodie changent, la 808 (la basse du morceau) rejoue les notes d’avant : dans les quatre mesures du test, elle ne joue jamais la note de l’accord affiché. Rien ne le dit : la feuille annonce que les pistes de « Fais-moi un morceau » suivent, et la 808 n’est pas dans la liste.
+- Cause : Dans les styles à 808, la basse est écrite en coups accordés sur le pad 808 (`PM/StarterWizard.kt:752`, `StudioDrums.bassOn808`) ; `ChordTrack.withChordsOf` (`PM/ChordTrack.kt:151-170`) ne déplace que les accords, les pistes de notes et la 303, jamais `Scene.drums`. La liste « Pistes qui suivent les accords » (`app/src/main/java/com/pocketstudio/app/session/SongChords.kt:109-117`) n’a pas de ligne pour elle.
+- Acceptation : Quand je change les accords d’un morceau de trap, la 808 suit comme le ferait une basse, ou la feuille me montre qu’elle ne suit pas et me laisse choisir.
+- Test rouge : `Cherche18RythmeModelBasse808Test#theBassOnThe808PadFollowsTheNewChords` (témoin vert : en house, la piste « Basse » suit)
+
+### C18-rythme-349 (gêne) Dans un morceau à 808, les accords affichés ne sont pas ceux du morceau
+- Écran : « Accords du morceau »
+- Gestes : « Fais-moi un morceau », style Trap ou Drill, sans toucher aux accords ; ouvrir « Accords du morceau » et lire les accords du Couplet.
+- Vu : En drill, le Couplet affiche huit fois le premier accord alors que la suite en a quatre différents ; en trap, il affiche d’autres accords que ceux écrits. En choisir de nouveaux déplace alors les notes à partir d’un mauvais départ.
+- Cause : `ChordTrack.guess` (`PM/ChordTrack.kt:82-95`) lit les accords dans les pistes d’instruments ; la fondamentale est jouée par la 808 sur son pad, qu’il ne lit pas. Avec le même style et une basse sur une piste, la lecture est juste.
+- Acceptation : Dans un morceau de trap ou de drill que l’appli vient de me faire, « Accords du morceau » montre les accords qu’elle a écrits.
+- Tests rouges : `Cherche18RythmeModelBasse808Test#theChordsOfAnAssistantTrapAreReadOnItsProgression`, `#theChordsOfAnAssistantDrillAreReadOnItsProgression` (témoins verts : les deux mêmes morceaux avec leur basse sur une piste)
+
+### C18-rythme-350 (gêne) 303 : « Générer » dans une partie change la hauteur de la ligne des autres parties
+- Écran : Acid 303
+- Gestes : Écrire une ligne dans la partie A (note de base Do), mettre le morceau en La mineur ; aller dans la partie B, vide, et toucher « Générer » ; réécouter A.
+- Vu : La ligne de A joue trois demi-tons plus bas, sans que je l’aie touchée.
+- Cause : `WizardAcid.generateFor` (`PM/WizardAcid.kt:110`, `onKeyRoot`) change la note de base, commune à toutes les parties (`PM/Scenes.kt:294`), sans réécrire les autres lignes ; `setHarmony` (RVM:8069-8078) refuse pourtant ce déplacement dès qu’une ligne existe (décision HARMONIE-303 : une ligne écrite n’est jamais déplacée en douce). Appel : RVM:10388.
+- Acceptation : Quand je génère une ligne dans une partie, les lignes des autres parties sonnent exactement comme avant.
+- Test rouge : `Cherche18RythmeModelBasse808Test#generateInOnePartLeavesTheLineOfTheOthers` (témoin vert : morceau déjà sur la note de base)
+
+### C18-rythme-351 (détail) 303 : une mesure cachée en raccourcissant la ligne revient sur les anciens accords
+- Écran : Acid 303, « Accords du morceau »
+- Gestes : Une ligne de 303 de deux mesures ; la raccourcir à une mesure ; changer les accords ; la rallonger à deux mesures.
+- Vu : La première mesure suit les nouveaux accords, la deuxième joue encore les anciens. Sur une piste de notes, la partie cachée suit.
+- Cause : `reharmonizedAcid` (`PM/ChordTrack.kt:274`) laisse tels quels les pas au-delà de la longueur ; `reharmonized` (`PM/ChordTrack.kt:242`) déplace aussi les notes cachées, exprès.
+- Acceptation : Quand je rallonge une ligne de 303, ce qui revient est dans les accords du moment.
+- Test rouge : `Cherche18RythmeModelBasse808Test#aBarHiddenByShorteningThe303ComesBackOnTheNewChords` (témoin vert : la note cachée d’une mélodie)
+
+### C18-rythme-352 (gêne) « Les mots de la musique » : les exemples à écouter jouent des notes fausses
+- Écran : « Les mots de la musique, à écouter »
+- Gestes : Ouvrir le mot « Refrain » (ou « Basse », « Drop », « Mixage ») et toucher ▶.
+- Vu : La basse tient un Fa♯, étranger à La mineur, pendant toute la première mesure ; l’exemple qui doit montrer un refrain sonne faux. Une dizaine de mots ont une note hors de leur gamme.
+- Cause : `PM/learn/SoundGlossary.kt:245-246` donne à `octaveRoot` un La (33, 57) alors que `Harmony.degreeRoot` (`PM/Harmony.kt:79`) attend un Do et ajoute la tonique : elle est comptée deux fois.
+- Acceptation : Chaque exemple des « mots de la musique » joue dans sa tonalité : la basse du « Refrain » commence sur La.
+- Tests rouges : `Cherche18RythmeModelExemplesTest#theChorusExampleStartsOnTheKeysNote`, `#theExamplesOfTheGlossaryStayInTheirKey` (témoin vert : l’exemple « Gamme »)
+
+### C18-rythme-353 (détail) La démo « Funk en Sol mineur » ne joue pas la suite d’accords prévue et finit sur un accord diminué
+- Écran : Nouveau morceau, « Écouter une démo »
+- Gestes : Écouter la démo « Funk en Sol mineur », ou l’ouvrir et regarder la piste « Orgue ».
+- Vu : Les accords sont Si♭, Sol m, Ré m, La diminué au lieu de Mi♭, Do m, Sol m, Ré m : la boucle finit sur l’accord bancal que l’appli évite partout ailleurs.
+- Cause : `PM/Demos.kt:37` : même erreur que le 352, `octaveRoot = 55` (un Sol) au lieu d’un Do.
+- Acceptation : La démo en Sol mineur joue sa suite de quatre accords, sans accord diminué.
+- Tests rouges : `Cherche18RythmeModelExemplesTest#theFunkDemoPlaysTheProgressionItAsksFor`, `#theFunkDemoHasNoDiminishedChord` (témoin vert : la démo « Chill »)
+
+### C18-rythme-354 (gêne) Plaits : choisir un autre modèle garde le renfort caché du son d’avant (jusqu’à +26 dB)
+- Écran : Synthé, moteur Plaits
+- Gestes : Choisir le son prêt « Basse pincée », puis toucher le modèle « Analogique » et jouer une note.
+- Vu : « Analogique » reçoit un renfort de 26 dB, mesuré pour la seule corde pincée ; aucun bouton ne montre ce renfort ni ne permet de l’enlever.
+- Cause : `setPlaitsModel` (RVM:3404) ne change que `model` ; `gain` reste celui de `SoundLibrary.PLAITS_GAIN_DB` (`PM/SoundLibrary.kt:56`), que le moteur applique (`engine/src/main/cpp/core/PlaitsSynth.cpp:134`).
+- Acceptation : Le même modèle sonne aussi fort quel que soit le son choisi juste avant.
+- Test rouge : `Cherche18RythmeGainPlaitsTest#aModelTappedAfterThePluckedBassDoesNotKeepItsCorrection` (témoin vert : après un son sans renfort)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2758,6 +2814,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S24. Un instrument téléchargé mis à jour pendant qu'une piste le joue garderait ses anciens sons jusqu'à la réouverture du projet (`loadMultiBanks`, RVM:3297-3361 : un pack déjà en mémoire n'est jamais relu). Pas atteignable aujourd'hui : tous les instruments du dépôt sont en version 1.
 - S25. Clavier : pendant « Écoute des notes… » (un son long), un fichier MIDI importé depuis la page MIDI efface la progression ; l’écoute continue sans se montrer, puis ses notes remplacent celles de la piste (`rhythm/RhythmViewModel.kt:12801-12826` écrit `_transcription`, l’état de l’écoute). Pas de preuve : le décodage ne se retient pas sur la JVM.
 - S26. Clavier, « Sample » : un second fichier importé pendant que le premier se prépare est ignoré sans un mot (`rhythm/RhythmViewModel.kt:3185-3198` ne regarde pas la réponse de `useAsTrackSound`). Pas de preuve : fenêtre d’une seconde ou deux, non mesurée.
+- S28. Même double compte de la tonique que 352 dans `vocalNotes` (`PM/StarterWizard.kt:1371-1372`) : la « quinte » de la voix (dnb, jump up, phonk, en Fa) est la tonique à l’octave ; reste dans la gamme, à corriger avec 352 et 353.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
@@ -2785,4 +2842,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 20 graves, 209 gênes, 113 détails, 21 soupçons
+Total : 21 graves, 213 gênes, 115 détails, 22 soupçons

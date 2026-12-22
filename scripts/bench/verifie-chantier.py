@@ -454,11 +454,19 @@ def closure_gaps(verdicts, trials=None):
     return gaps
 
 
+_EXISTING = set()  # (root, full sha) already found: a commit does not leave a repository while the judge reads it
+
+
 def commit_exists(root, sha):
+    if (root, sha) in _EXISTING:
+        return True
     try:
-        return subprocess.run(["git", "-C", root, "cat-file", "-e", sha + "^{commit}"], capture_output=True, timeout=60).returncode == 0
+        found = subprocess.run(["git", "-C", root, "cat-file", "-e", sha + "^{commit}"], capture_output=True, timeout=60).returncode == 0
     except (subprocess.SubprocessError, OSError):
         return False
+    if found and re.fullmatch(r"[0-9a-f]{40}", sha):
+        _EXISTING.add((root, sha))
+    return found
 
 
 TRACES = ("selftest-resume.txt", "selftest.ok", "selftest-chantier.txt")
@@ -678,12 +686,29 @@ def red_topics(root, sha, subject):
     found = set()
     for f in files:
         text = _show(root, sha, f) or ""
-        found |= {t for t in wanted if re.search(r"\b(?:class|object|fun|def)\s+`?" + re.escape(t), text)}
+        found |= {t for t in wanted if t in text and _declaration(t).search(text)}
     return found
 
 
+# One expression a name, compiled once a run (JUGE-RAPIDE): re keeps 512 of them only, and the judge looks for
+# thousands of names in thousands of messages. « name in text » first: what it refuses, the expression refuses too.
+@lru_cache(maxsize=None)
+def _declaration(name):
+    return re.compile(r"\b(?:class|object|fun|def)\s+`?" + re.escape(name))
+
+
+@lru_cache(maxsize=None)
+def _whole(name):
+    return re.compile(r"(?<![A-Za-z0-9_])" + re.escape(name) + r"(?![A-Za-z0-9_])")
+
+
+@lru_cache(maxsize=None)
+def _whole_pair(cls, method):
+    return re.compile(r"(?<![A-Za-z0-9_])" + re.escape(cls) + r"[#.]" + re.escape(method) + r"(?![A-Za-z0-9_])")
+
+
 def _named_in(message, name):
-    return re.search(r"(?<![A-Za-z0-9_])" + re.escape(name) + r"(?![A-Za-z0-9_])", message) is not None
+    return name in message and _whole(name).search(message) is not None
 
 
 def same_test(red, green):
@@ -866,8 +891,16 @@ def _guard_commits(root):
         return ()
 
 
+_ANCESTRY = {}  # (root, a, b) -> git's answer, full shas only (« sha^ » too): it never changes
+
+
 def _ancestor(root, a, b):
-    return subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", a, b], capture_output=True).returncode == 0
+    if (root, a, b) in _ANCESTRY:
+        return _ANCESTRY[root, a, b]
+    rc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", a, b], capture_output=True).returncode
+    if rc in (0, 1) and all(re.fullmatch(r"[0-9a-f]{40}\^?", x) for x in (a, b)):  # 128: git could not tell
+        _ANCESTRY[root, a, b] = rc == 0
+    return rc == 0
 
 
 def guard_origin(root, sha, test):
@@ -1531,7 +1564,7 @@ def names(message, test):
     """The message names « Class#method » (or « Class.method »), the class too: a method name alone matches any
     class that has one (review of the « pads-live » lot, moyen)."""
     cls, _, method = test.partition("#")
-    return re.search(r"(?<![A-Za-z0-9_])" + re.escape(cls) + r"[#.]" + re.escape(method) + r"(?![A-Za-z0-9_])", message) is not None
+    return cls in message and method in message and _whole_pair(cls, method).search(message) is not None
 
 
 def red_green_pairs(root):

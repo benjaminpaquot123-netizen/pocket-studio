@@ -32,7 +32,7 @@ class Cherche18RemixCalageRateTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
     private val store = ProjectStore(File(app.filesDir, "projects"))
 
-    /** The song: 20 s at 48 kHz, the voice (stem 3) sings from 2 s, 8 s and 14 s after the first beat. */
+    /** The song: 180 s at 48 kHz, the voice (stem 3) sings from 2 s, 8 s and 14 s after the first beat. */
     private class Sink : CommandSink {
         private var next = 100L
         val frames = 48_000L * SECONDS

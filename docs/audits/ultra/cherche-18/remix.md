@@ -1363,6 +1363,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Pendant que je chante, la musique reste sur la partie (ou le morceau) où ma voix sera posée ; si je touche une autre partie, l'appli me dit d'arrêter d'abord. »
 - Test : `Cherche18RemixPartieToucheeTest#anotherPartTouchedWhileSingingTheVoiceIsWhereTheMusicWas`, `#playFromAnotherPartWhileSingingTheSongKeepsTheSongInOrder`, `#anotherPartTouchedWhileSingingTheSongKeepsTheSongInOrder`, `#loopThePartWhileSingingTheSongKeepsTheSongInOrder` (témoins verts : `#control_nothingTouchedTheVoiceIsOnItsPart`, `#control_nothingTouchedTheSongGoesOnInOrder`)
 
+### C18-remix-191 (détail) : chanson sans tempo trouvé : « Partir de la mesure 5 » s'affiche, mais elle part toujours du même endroit
+- Écran : page Remix, chanson du morceau dont l'appli n'a trouvé aucun tempo (piste batterie muette ; rare : le plus souvent un tempo est trouvé, même faux). Gestes : « Mesure suivante » quatre fois, puis toucher une forme d'onde au milieu.
+- On voit : « Partir de la mesure 5 de la chanson », alors que le départ n'a pas bougé (chaque appui ajoute pourtant un pas d'annulation) ; la forme d'onde touchée ne fait rien, sans un mot, sous le texte « touche une forme d'onde pour partir de là ». Contournement : aucun trouvé sur cette page.
+- Cause : `PM/Remix.kt:78` (sans tempo, une mesure vaut 0) et `:88` (le départ ne bouge donc pas) ; `remix/RemixScreen.kt:843-854` montre la ligne sans condition, alors que « Caler au tempo » se cache (`:823`) ; `rhythm/RhythmViewModel.kt:6634` sort sans un mot. Même cause (tempo 0) que les soupçons 13 et 36.
+- Acceptation : « Quand l'appli ne connaît pas le tempo de la chanson, je peux quand même choisir d'où elle part, ou l'écran me dit que ce n'est pas possible ; il n'affiche jamais une mesure qu'on n'entend pas. »
+- Test : `Cherche18RemixSansTempoTest#aBarThatIsNotHeardIsNotShown`, `#aWaveTouchedMovesTheStartOrSaysWhy` (témoins verts à 120 BPM : `#controlAt120TheStartMoves`, `#controlAt120AWaveTouchedMovesTheStart`)
+
+### C18-remix-192 (gêne) : calage raté une fois faute de mémoire : rallumer « Caler au tempo » ne réessaie pas et ne dit rien
+- Écran : page Remix, « Caler au tempo ». Gestes : une chanson à un autre tempo que le morceau, mémoire presque pleine : l'appli dit que le calage n'a pas pu se faire ; fermer d'autres applis, éteindre puis rallumer « Caler au tempo ».
+- On voit : aucun nouvel essai, aucun message ; la chanson joue toujours à son tempo, décalée. Contournement à deviner : changer le tempo du morceau (lu, non joué) ou relancer l'appli. Le texte « se cale sur le tempo » resté affiché est compté au 125.
+- Cause : `rhythm/RhythmViewModel.kt:6544`, `:6570` : l'échec est retenu et jamais oublié ; `:6548` sort sans un mot, `:6644` écarte la copie ; `setRemixFollowTempo` (`:6616`) ne l'efface pas. Ne pas réessayer quand on bouge un volume est voulu (commentaire de `:6548`).
+- Acceptation : « Si le calage a raté faute de mémoire, rallumer « Caler au tempo » réessaie, et me le redit si ça rate encore. »
+- Test : `Cherche18RemixCalageRateTest#switchedOffAndOnItTriesAgain`, `#stillNoMemoryItSaysSoAgain` (témoins verts : `#controlAVolumeMovedTriesNothing`, `#controlWithoutFailureItIsFittedAgain`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

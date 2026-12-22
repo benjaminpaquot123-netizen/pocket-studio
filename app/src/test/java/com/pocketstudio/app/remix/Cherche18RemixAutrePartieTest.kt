@@ -14,6 +14,7 @@ import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -101,12 +102,12 @@ class Cherche18RemixAutrePartieTest {
     private fun RhythmViewModel.audio(id: Int): AudioTrack = project.value.audioTracks.first { it.id == id }
 
     /** A project of two parts, its part A sung over once: the track's first take, more than two bars long. */
-    private fun sung(): Pair<RhythmViewModel, Int> {
+    private fun sung(song: List<SongPart> = emptyList(), firstOn: Int = 0): Pair<RhythmViewModel, Int> {
         NativeEngine.sink = MicEngine()
         val p = Project(
             name = "Voix",
             scenes = listOf(Scene("A", DrumPattern().toggle(0, 0)), Scene("B", DrumPattern().toggle(0, 4))),
-            scene = 0, drums = DrumPattern().toggle(0, 0),
+            scene = 0, drums = DrumPattern().toggle(0, 0), song = song,
         ).sanitized()
         val id = "mic-" + System.nanoTime()
         store.save(id, p)
@@ -115,6 +116,7 @@ class Cherche18RemixAutrePartieTest {
         until("the project never opened") { vm.project.value.scenes.size == 2 }
         vm.addAudioTrack()
         val track = vm.project.value.audioTracks.last().id
+        if (firstOn != 0) { vm.showSceneToEdit(firstOn); pass(300) }
         take(vm, track)
         until("the first take never came: ${vm.notice.value}") { vm.audio(track).clip != null && !vm.takeSaving.value }
         return vm to track
@@ -164,4 +166,21 @@ class Cherche18RemixAutrePartieTest {
         take(vm, id)
         assertEquals(32, vm.audio(id).clip!!.start)
     }
+
+    /** In a song (A twice, B twice), the first take sung on part [first], then « Nouvelle prise » on part A. */
+    private fun songThenPartA(first: Int) {
+        val (vm, id) = sung(listOf(SongPart(0, repeats = 2), SongPart(1, repeats = 2)), firstOn = first)
+        assertEquals("the first take sits on its part", first * 32, vm.audio(id).clip!!.start)
+        vm.showSceneToEdit(0)
+        pass(300)
+        take(vm, id)
+        val clip = vm.audio(id).clip!!
+        assertTrue("sung more than 5 s from the « 1 » of part A, ${clip.seconds} s kept, from step ${clip.start} (said: ${vm.notice.value})", clip.seconds > 4.5 && clip.start == 0)
+    }
+
+    @Test
+    fun inASongAnEarlierPartIsKeptFromItsFirstBeat() = songThenPartA(first = 1)
+
+    @Test
+    fun control_inASongTheSamePartSungAgainIsKeptWhole() = songThenPartA(first = 0)
 }

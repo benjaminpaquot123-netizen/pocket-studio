@@ -1298,6 +1298,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si je débranche mon casque pendant « Écouter », la chanson s'arrête, comme avec ▶. »
 - Test : `Cherche18RemixCasqueTest#headphonesOutStopsTheSongListenedTo` (témoin vert : `ChaosAndroidTest#headphonesOutOrACallStopTheSongButANotificationDoesNot`)
 
+### C18-remix-182 (grave) : « Nouvelle prise » sur une partie plus tôt coupe et perd le début de ce qu'on chante
+
+- Écran : Voix (pistes audio), « Nouvelle prise », avec ou sans morceau. Gestes, dans un morceau : montrer le Refrain, « Enregistrer », chanter, ■ ; montrer l'Intro, « Nouvelle prise » sur la même piste, chanter dès le « 1 », ■. Sans morceau : prise sur la partie A, « Commence à la mesure » 3, montrer la partie B, « Nouvelle prise », chanter, ■.
+- On voit : tout ce qui est chanté avant la place de l'ancienne prise disparaît. Sur un peu plus de 5 secondes chantées, il reste 1,06 s, posée à la place de l'ancienne. L'écran avait pourtant dit « la prise commence sur le premier temps », et ne dit rien à la fin. Ni ↶ ni « Prises » ne rendent le début : il n'est jamais écrit. Si l'on s'arrête avant la place de l'ancienne prise, plus rien n'est gardé (lu, non joué). Contournement : chanter sur une piste vide, ou prendre le ● du haut.
+- Cause : `PM/Takes.kt:18-19` (`takeStart`) garde le début de l'ancienne prise dès qu'il est après le départ, sans regarder si c'est la même partie ; `TakeAnchor` (`PM/Takes.kt:11`) ne la connaît pas. `rhythm/RhythmViewModel.kt:2565` s'en sert, puis `cutFrames` (`:2680`) coupe le chant avant de l'écrire (`rhythm/TakeVault.kt:126-143`). Garder la place est voulu pour le même passage rechanté (`PM/Takes.kt:14-17`, `docs/DECISIONS.md:216`), pas pour un autre. Différent du 133 : pas besoin de partir en avance, et « Nouvelle prise » ne passe pas par `micTrackFor`.
+- Acceptation : « Je refais une prise sur une autre partie, ou depuis une partie plus tôt : elle est gardée dès son premier temps. »
+- Test : `Cherche18RemixAutrePartieTest#inASongAnEarlierPartIsKeptFromItsFirstBeat`, `#anotherPartIsKeptFromItsFirstBeat` (témoins verts : `#control_inASongTheSamePartSungAgainIsKeptWhole`, `#control_anotherPartIsKeptWholeWhenTheFirstTakeWasNotMoved`, `#control_theSamePartSungAgainKeepsItsPlace`)
+
+### C18-remix-183 (détail) : « Ma bibliothèque » refuse un long bout en parlant d'un pad
+
+- Écran : Découpe et tableau des pistes, « Ma bibliothèque ». Gestes : garder un bout de plus de deux minutes, sans jamais toucher à un pad.
+- On voit : « Trop long pour un pad : 120 secondes au plus. Choisis un morceau plus court. » On n'a pas demandé de pad. Contournement : couper le bout en deux.
+- Cause : `remix/StemBoardRouter.kt:233-235` et `:522-523` : tout ce qui n'est pas une piste reçoit la phrase du pad.
+- Acceptation : « Quand un bout est trop long pour ma bibliothèque, l'appli me parle de ma bibliothèque, pas d'un pad. »
+- Test : `Cherche18RemixTropLongTest#theLibraryNeverSpeaksOfAPad` (témoin vert : `#control_aPadSaysItIsTooLongForAPad`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

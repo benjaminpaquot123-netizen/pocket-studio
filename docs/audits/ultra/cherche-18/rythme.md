@@ -2992,10 +2992,10 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `engine/host-tests/cherche18_rythme_main.cpp`, `aFrozenTrackRingsOnAfterTheSongLikeTheTrack` (témoin vert dans le même programme ; hors de `CMakeLists.txt` exprès, commande en tête de ce rapport)
 
 ### C18-rythme-378 (gêne) Une mesure rechantée après « Normaliser » revient bien plus basse que ses voisines
-- Écran : Rythme, piste audio, « Normaliser » puis « Refaire un passage »
+- Écran : Rythme, piste audio, « Normaliser » (« Volume au max » en Mode simple) puis « Refaire un passage »
 - Gestes : Enregistrer une prise douce, toucher « Normaliser », puis refaire une seule mesure à la même distance du téléphone.
 - Vu : La mesure rechantée est 11 dB sous les autres (0,25 contre 0,89 mesurés). Le volume du clip monte les deux ensemble : rien à l'écran ne rattrape l'écart.
-- Cause : « Normaliser » amplifie le fichier et ne garde nulle part le gain appliqué (`audio/AudioEdits.kt:8-13`, `RhythmViewModel.kt:2896`) ; `placePunch` (vers `:2808-2816`) colle ensuite le micro brut dans ce fichier amplifié, et `AudioEdits.punch` (`:99-132`) ne fait que des fondus. Voisin 374 (volume du clip multiplié) : le réparer en touchant au volume plutôt qu'au fichier règlerait les deux.
+- Cause : « Normaliser » amplifie le fichier et ne garde nulle part le gain appliqué (`audio/AudioEdits.kt:8-13`, `RhythmViewModel.kt:2896`) ; `placePunch` (`:2808-2816`) colle ensuite le micro brut dans ce fichier amplifié, et `AudioEdits.punch` (`:99-132`) ne fait que des fondus. Voisin 374 (volume du clip multiplié) : à réparer ensemble. Passer par le volume du clip règlerait l'écart, mais il plafonne à ×4 (une prise sous 0,22 n'atteint pas 0,89) et les tests attendent un nouveau fichier ; sinon, noter le gain appliqué et le donner aussi au passage refait
 - Acceptation : Après « Normaliser », une mesure refaite à la même distance s'entend au niveau des mesures gardées.
 - Test rouge : `Cherche18RythmeCoupeTest#aBarSungAgainAfterNormaliseIsAsLoudAsItsNeighbours` (témoin vert `#control_aBarSungAgainAlone`)
 
@@ -3003,9 +3003,33 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Rythme, piste audio, « Garder la sélection »
 - Gestes : Projet à 90 BPM ; une boucle de deux mesures faite à 120, « suit le tempo » ; ne garder que sa deuxième moitié.
 - Vu : La mesure gardée ne joue plus à sa place : elle part au pas 12 au lieu du pas 16, une noire trop tôt.
-- Cause : `trimAudio` (`RhythmViewModel.kt:2899-2905`) compte la coupe en secondes du fichier non étiré, et `afterCutStart` (`PM/AudioTracks.kt:183-190`) la convertit au tempo du projet sans regarder `fit`, contre sa KDoc (« what remains stays where it was heard »). Voisin 22 (`fit` oublié ailleurs) ; signalé non joué par la zone remix, « Vu ailleurs ».
+- Cause : `trimAudio` (`RhythmViewModel.kt:2899-2905`) compte la coupe en secondes du fichier non étiré, et `afterCutStart` (`PM/AudioTracks.kt:183-194`) la convertit au tempo du projet sans regarder `fit`, contre sa KDoc (« what remains stays where it was heard »). N'étirer la coupe que si la boucle l'est vraiment (`follows` et `AutoTempo.canFit`, de ½ à ×2) : au-delà, elle joue à sa vitesse et le calcul actuel est juste. Voisin 22 (`fit` oublié ailleurs) ; signalé non joué par la zone remix, « Vu ailleurs »
 - Acceptation : Après « Garder la sélection », ce qui reste d'une boucle qui suit le tempo joue exactement où on l'entendait, à tout tempo.
 - Test rouge : `Cherche18RythmeCoupeTest#theHalfKeptOfALoopThatFollowsTheTempoStaysOnItsBar` (témoin vert `#control_atTheLoopsOwnTempo`)
+
+### C18-rythme-380 (gêne) Essayer un résultat de recherche dans « Sons prêts à jouer » efface la recherche
+- Écran : Instruments, « Sons prêts à jouer » (Clavier ; Acid 303 › Son)
+- Gestes : Une basse joue ; ← jusqu'aux familles, taper « future », toucher « Accords future bass » (famille Nappes).
+- Vu : Le son est mis, mais le mot tapé et la liste disparaissent et le dossier « Nappes » s'ouvre : pour essayer « Pluck future », il faut remonter et retaper. Si le résultat est de la famille déjà jouée, la recherche reste.
+- Cause : La clé d'état suit la famille du son joué (`sounds/SoundBrowser.kt:130-142`, `stateKey = "${ui.tag}:$start"`) : le choix de l'utilisateur la change, et `at` et `query` repartent de zéro (`library/SoundShelfBrowser.kt:346-347`). Cette remise à zéro n'est voulue que pour un son venu d'ailleurs (commentaire `SoundBrowser.kt:128-129`)
+- Acceptation : Après avoir essayé un résultat, la recherche et ses autres résultats sont toujours là ; changer de piste ouvre toujours le dossier de son son.
+- Test rouge : `Cherche18RythmeDossierDeSonsTest#aResultTriedLeavesTheSearchOpen` (témoin vert `#control_aResultOfTheFamilyAlreadyPlaying`)
+
+### C18-rythme-381 (gêne) Acid 303 : tourner un potard change le dossier de sons, et le potard file sous le doigt
+- Écran : Instruments, Acid 303 › Son
+- Gestes : Choisir « Hurleur » (dossier « Sales »), puis tourner Cutoff.
+- Vu : Au premier mouvement, la liste passe de « Sales » à « Classiques », plus haute d'une ligne : le potard descend de 66 points pendant qu'on le tient (mesuré, 808 à 874, écran de 400 × 890).
+- Cause : `acidSoundBrowser` (`ui/AppRoot.kt:5359-5363`) ne donne plus de son joué dès qu'un potard bouge ; `SoundBrowser.kt:133` retombe alors sur la première famille. Même défaut que SYNTH-6 / SONS-35, réparé pour le synthé seul : `steadyFamily` (`synth/SynthScreen.kt:722`) manque dans `acid/AcidScreen.kt:456`
+- Acceptation : Quand je tourne un potard de l'acid, la liste des sons garde son dossier et le potard reste sous mon doigt.
+- Tests rouges : `Cherche18RythmeDossierDeSonsTest#turningAnAcidKnobLeavesTheKnobsUnderTheFinger`, `#turningAnAcidKnobLeavesTheFolderOpen` (témoin vert `#control_aSoundOfTheFirstFolder`)
+
+### C18-rythme-382 (gêne) « ▲ octave » puis « ▼ octave » rend les notes, mais le son reste une octave plus bas
+- Écran : Piano roll d'une piste jouée par un son « au clavier »
+- Gestes : Son dont la note d'origine est La 3 (57), notes autour de Do 4 (60) ; « Tout », « ▲ octave », puis « ▼ octave » ; ■ puis ▶, réouverture ou export.
+- Vu : Les notes sont celles du départ, mais le son est lu une octave plus bas et « Note d'origine » est passée à La 4 sans qu'on y touche. Dans l'autre sens (origine 64), une octave plus haut. « Annuler », lui, rend tout.
+- Cause : À chaque retouche, le recalage (`PM/Tracks.kt:300-311`, appelé par `PM/Project.kt:217`) suit les notes au-delà d'une octave, mais ne revient pas quand elles reviennent (écart de 9, sous le seuil de 12). Le recalage est voulu (`docs/DECISIONS.md:163`), pas cet aller sans retour. Voisin 355 (son pas envoyé au moteur) : autre cause, ne règle pas celui-ci
+- Acceptation : Des notes montées d'une octave puis redescendues sonnent exactement comme avant, sans que « Note d'origine » ait changé.
+- Tests rouges : `Cherche18RythmeModelOctaveAllerRetourTest#anOctaveUpThenDownSoundsAsBefore`, `#anOctaveDownThenUpSoundsAsBefore` (témoins verts `#control_aSemitoneUpThenDown`, `#control_theOriginalPitchIsKeptAtTheStart`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3060,4 +3084,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 232 gênes, 118 détails, 22 soupçons
+Total : 24 graves, 235 gênes, 118 détails, 22 soupçons

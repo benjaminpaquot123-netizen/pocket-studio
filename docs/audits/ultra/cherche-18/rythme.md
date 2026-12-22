@@ -1461,17 +1461,17 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : en 3/4, ce que je chantonne sur une mesure boucle sur 3 temps.
 - Test rouge : Cherche18RythmeModelLongueurTest#aHummedBarOfThreeFourIsOneBar
 
-### C18-rythme-187 (grave) Dans un morceau fait par l'assistant, « Fondu de sortie », « Fondu d'entrée » et « Fin » baissent le son au mauvais endroit
+### C18-rythme-187 (grave) Dans un morceau fait par l'assistant, « Fondu de sortie », « Fondu d'entrée » et « Ajouter une fin » baissent le son au mauvais endroit
 - Écran : Chanson, fiche d'une partie
-- Gestes : Créer un morceau avec l'assistant (house par exemple), ouvrir la fiche de la dernière partie, « Fondu de sortie » (ou « Fin »), écouter le morceau.
+- Gestes : Créer un morceau avec l'assistant (house par exemple), ouvrir la fiche de la dernière partie, « Fondu de sortie » (ou « Ajouter une fin »), écouter le morceau.
 - Vu : La fin joue plein volume, sans fondu ; à la place, le son s'effondre vers le quart du morceau (mesuré : mesure 24 sur 96, alors que la dernière partie commence mesure 89).
-- Cause : `withSongLane` (`PartIntents.kt:161-172`) garde la courbe telle quelle et `fade` (`PartIntents.kt:306-330`) y écrit des numéros de mesure, alors que la courbe du volume de l'assistant a un point par temps (`WizardMix.kt:888`, `songPerBeat = true`). Même faute par lecture seule dans `songValueAt` (:182), `buildUpBefore` (:273-298), l'impact de « Fin » (:364-374) et l'énergie (:482-485). Le reste du code multiplie par `pointsPerBar` (`Arrangement.kt:60-61`).
-- Acceptation : « Fondu de sortie », « Fondu d'entrée » et « Fin » agissent sur leur partie et sur elle seule, dans tout morceau, même fait par l'assistant.
+- Cause : `fade` (`PartIntents.kt:306-330`) écrit, et efface par `clearSongRange`, des numéros de mesure dans la courbe que `withSongLane` (:161-172) garde telle quelle, alors que la courbe du volume de l'assistant a un point par temps (`WizardMix.kt:888`, `songPerBeat = true`). Même faute dans `songValueAt` (:182), l'impact de « Ajouter une fin » (:364-374) et le filtre du riser de `buildUpBefore` (:285-297) ; l'énergie (:479-485) seulement si sa courbe est passée à un point par temps (prise du Live, « 1 point par temps »). Le reste du code multiplie par `pointsPerBar` (`Arrangement.kt:60-61`).
+- Acceptation : « Fondu de sortie », « Fondu d'entrée » et « Ajouter une fin » agissent sur leur partie et sur elle seule, dans tout morceau, même fait par l'assistant.
 - Tests rouges : `Cherche18RythmeModelFondusTest#theFadeOutOfTheAssistantsSongIsAtItsEnd`, `#theFinOfTheAssistantsSongFades`, `#aFadeOutOnACurveOfOnePointPerBeatFallsOnItsPart` (témoin vert : `#control_aFadeOutOnACurveOfOnePointPerBarFallsOnItsPart`)
 
 ### C18-rythme-188 (gêne) « Allonger le morceau » après une « Fin » ou un « Fondu de sortie » ajoute des mesures presque muettes
 - Écran : « Prêt à partager ? », morceau avec un Remix
-- Gestes : Dernière partie en « Fin » (ou « Fondu de sortie »), chanson du Remix plus longue que le morceau, « Allonger le morceau », écouter.
+- Gestes : « Ajouter une fin » (ou « Fondu de sortie » sur la dernière partie), chanson du Remix plus longue que le morceau, « Allonger le morceau », écouter.
 - Vu : Le morceau a la bonne longueur, mais tout ce qui est ajouté joue au plus bas du fondu, chanson du Remix comprise ; après « Fin », c'est « Fin » qui est recopiée.
 - Cause : `withSongLengthenedForRemix` (`RemixOverrun.kt:37-52`) recopie la dernière partie sans regarder `songEndPlace()` ni la courbe du volume, dont le dernier point (0,08) tient jusqu'au bout.
 - Acceptation : Après « Allonger le morceau », la chanson du Remix s'entend jusqu'au bout, et le fondu ou la « Fin » reste à la fin.
@@ -1481,13 +1481,13 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Table de mixage, carte des courbes
 - Gestes : « Par partie », dessiner une courbe sur la partie A ; toucher « Morceau » (ou « Boucle ») pour voir, puis « Par partie » de nouveau.
 - Vu : La courbe dessinée a disparu, remplacée par celle de la boucle, sans un mot (« Annuler » la rend).
-- Cause : `setAutomationMode` (RVM:6400) réécrit `sceneValues` depuis la boucle à chaque passage en « Par partie », même quand elles sont déjà dessinées ; les deux autres sens gardent tout.
+- Cause : `setAutomationMode` (RVM:6399) réécrit `sceneValues` depuis la boucle à chaque passage en « Par partie », même quand elles sont déjà dessinées ; les deux autres sens gardent tout.
 - Acceptation : Aller voir « Morceau » ou « Boucle » puis revenir à « Par partie » rend les courbes de chaque partie comme on les a dessinées.
 - Tests rouges : `Cherche18RythmeCourbeTest#theCurvesOfThePartsAreStillThereAfterLookingAtTheSong`, `#theCurvesOfThePartsAreStillThereAfterLookingAtTheLoop` (témoin vert : `#control_theFirstTimeEachPartStartsFromTheLoop`)
 
 ### C18-rythme-190 (gêne) Une prise du Live « Ajouter à la suite » d'une « Fin » ou d'un « Fondu de sortie » est presque muette
 - Écran : Live, enregistrement d'une prise
-- Gestes : Morceau qui finit par « Fin » (ou un « Fondu de sortie »), Live, « Ajouter à la suite », enregistrer, arrêter, écouter le morceau.
+- Gestes : Morceau qui finit par « Ajouter une fin » (ou un « Fondu de sortie »), Live, « Ajouter à la suite », enregistrer, arrêter, écouter le morceau.
 - Vu : Les parties ajoutées sont là mais jouent au plus bas du fondu : on ne les entend presque pas.
 - Cause : `writeTake(append = true)` (`Performance.kt:341` et suite) ajoute les parties après la dernière sans toucher à la courbe du volume, qui garde sa dernière valeur (0,08).
 - Acceptation : Une prise ajoutée à la suite s'entend au niveau du morceau, même si le morceau finissait par un fondu.
@@ -1497,7 +1497,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme, « Réglages du pad »
 - Gestes : Toucher un pad qui n'a de coup dans aucune partie, « Réglages du pad », « Écouter seul ».
 - Vu : Tout se tait (la musique aussi, si elle jouait) et la ligne verte dit « Joue en boucle, tout seul : change le son pour comparer. »
-- Cause : `toggleAlone` (RVM:10726) ne vérifie que le pad est nommé, pas qu'il joue quelque part ; `sceneIn` (`AloneListen.kt:64`) retombe sur la partie montrée ; la phrase ne dépend que de `ui.alone` (`KitAndPadSheets.kt:282`).
+- Cause : `toggleAlone` (RVM:10726) ne vérifie que le pad est nommé, pas qu'il joue quelque part ; `sceneIn` (`AloneListen.kt:63`) retombe sur la partie montrée ; la phrase ne dépend que de `ui.alone` (`KitAndPadSheets.kt:282`, même phrase `GuidePanel.kt:609`).
 - Acceptation : « Écouter seul » sur un pad sans coup dit qu'il n'a pas encore de coup ; il n'annonce jamais une boucle quand rien ne joue.
 - Tests rouges : `Cherche18RythmeMuetTest#aPadWithoutAnyHitIsNotSaidToPlayInALoop` (témoin vert : `#control_aPadWithAHitLoops`)
 

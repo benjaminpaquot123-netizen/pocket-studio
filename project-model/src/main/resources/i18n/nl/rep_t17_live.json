@@ -1,1 +1,6 @@
-{}
+{
+  "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "Verlaten stopt de opname: die vervangt je nummer. Het oude is niet weg, het blijft bewaard in ‘%s’.",
+  "Quitter et garder les deux": "Verlaten, beide bewaren",
+  "Des boucles tournent": "Er spelen loops",
+  "Pads enregistrés, pas le bouton M (muet). Pour un break : ■.": "De pads worden opgenomen, de knop M (stil) niet. Voor een break: ■."
+}

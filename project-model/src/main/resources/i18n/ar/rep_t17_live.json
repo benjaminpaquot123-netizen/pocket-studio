@@ -1,1 +1,6 @@
-{}
+{
+  "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "المغادرة توقف التسجيل، وهو يحل محل أغنيتك. القديمة لا تضيع، بل تبقى محفوظة في «%s».",
+  "Quitter et garder les deux": "مغادرة والاحتفاظ بالاثنتين",
+  "Des boucles tournent": "التكرارات تعمل",
+  "Pads enregistrés, pas le bouton M (muet). Pour un break : ■.": "البادات تُسجَّل، أما زر M (كتم) فلا. للفاصل: ■."
+}

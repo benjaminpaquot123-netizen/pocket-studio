@@ -1,1 +1,6 @@
-{}
+{
+  "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "나가면 테이크가 멈추고 지금 곡을 대신해요. 이전 곡은 사라지지 않고 ‘%s’에 남아요.",
+  "Quitter et garder les deux": "둘 다 두고 나가기",
+  "Des boucles tournent": "루프가 재생 중",
+  "Pads enregistrés, pas le bouton M (muet). Pour un break : ■.": "패드는 녹음되고 M(뮤트) 버튼은 녹음되지 않아요. 브레이크는 ■."
+}

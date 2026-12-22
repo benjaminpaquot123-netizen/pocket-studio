@@ -1,1 +1,6 @@
-{}
+{
+  "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "Sair para o take: ele substitui sua música. A antiga não se perde, fica guardada em “%s”.",
+  "Quitter et garder les deux": "Sair e guardar as duas",
+  "Des boucles tournent": "Há loops tocando",
+  "Pads enregistrés, pas le bouton M (muet). Pour un break : ■.": "Os pads são gravados, o botão M (mudo) não. Para um break: ■."
+}

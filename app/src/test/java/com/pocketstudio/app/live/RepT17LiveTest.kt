@@ -289,6 +289,6 @@ class RepT17LiveTest {
             val drawn = compose.onAllNodes(texts and (hasTestTag(tag) or hasAnyAncestor(hasTestTag(tag))), useUnmergedTree = true)
                 .fetchSemanticsNodes().flatMap { n -> n.config[SemanticsProperties.Text].map { t -> t.text.removePrefix("■ ") } }
             if (drawn.isNotEmpty() && drawn.all { t -> t == tr("Arrêter") && t != tr("Fin") }) emptyList() else listOf("$tag reads $drawn")
-        }
+        } + (CutWords.under(compose, "live_top_bar") + CutWords.under(compose, "live_take")).map { c -> c.toString() }
     }
 }

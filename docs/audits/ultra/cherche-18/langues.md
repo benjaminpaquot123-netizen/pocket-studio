@@ -1,8 +1,8 @@
 # Cherche 18, zone « langues » (code figé 3d7ac8d15)
 
-Rien n'est réparé. Chaque défaut a son test rouge, joué sur cette branche. Sauf mention, l'écran fait 360 dp de large et la taille de texte est normale (100 %). Les chemins sans module partent de `app/src/main/java/com/pocketstudio/app/`.
+Rien n'est réparé. Chaque défaut a son test rouge, joué sur cette branche (dernière fois le 2026-12-22 : 51 tests, 51 rouges). Relu ensuite par un relecteur neuf : ce qu'il a réfuté est retiré (voir « Retirés à la relecture »). Sauf mention, l'écran fait 360 dp de large et la taille de texte est normale (100 %). Les chemins sans module partent de `app/src/main/java/com/pocketstudio/app/`.
 
-Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`, `…Lecture`, `…Formats`), `…/nav/` (`…Couche`), `project-model/src/test/kotlin/com/pocketstudio/model/i18n/` (`…Nombres`, `…BoutonsCites`). Les listes de langues viennent de la sonde (324 écrans dessinés par réglage) ; le test joue celles qu'il nomme.
+Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`, `…Decompte`, `…Lecture`, `…Formats`), `…/nav/` (`…Couche`), `project-model/src/test/kotlin/com/pocketstudio/model/i18n/` (`…Nombres`, `…BoutonsCites`). Les listes de langues viennent de la sonde (324 écrans dessinés par réglage) ; le test joue celles qu'il nomme.
 
 ## Défauts
 
@@ -15,16 +15,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Téléphone couché, je lis le nom de chaque espace sous son icône, sans loupe, dans les deux modes. »
 - Test rouge : `Cherche18LanguesCoucheTest#theSpacesKeepReadableNames_fullMode`, `#theSpacesKeepReadableNames_simpleMode` (vraie appli entière).
 
-### C18-langues-02 · Téléphone couché : le Pad Live perd ses mots
-
-- Gravité : gêne. Écran : Pad Live.
-- Gestes : Téléphone couché, français, taille normale ; ouvrir le Pad Live.
-- Vu : Bouton rouge : « E… » ; effet Filtre : « grave ↔ a… » ; coins des pads : « bou… », « cou… ».
-- Cause : `padlive/PlayedTakeSheet.kt:67-72`, `padlive/PadLiveScreen.kt:823-831` et `:906`.
-- Acceptation : « Téléphone couché, je lis « Enregistrer ce que je joue », « grave ↔ aigu » et « boucle » / « coup · 1 » en entier. »
-- Test rouge : `Cherche18LanguesCoupesTest#lyingDownThePadLiveRecordButtonSaysWhatItDoes`, `#lyingDownThePadSaysWhatItsHeightDoes`, `#lyingDownThePadSaysHowItPlays`.
-
-### C18-langues-03 · Panneau du sampler : gros boutons sans leur mot
+### C18-langues-02 · Panneau du sampler : gros boutons sans leur mot
 
 - Gravité : gêne. Écran : Instrument échantillonné (Sons).
 - Gestes : 360 dp, taille normale, français ; ouvrir l'instrument.
@@ -33,34 +24,34 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Dans les 14 langues, je lis « Bibliothèque » et « Un fichier » en entier sur leurs boutons (360 dp, 100 % ; français à 130 %). »
 - Test rouge : `Cherche18LanguesCoupesTest#theSamplerButtonsSayWhereTheSoundComesFrom_french`, `#theSamplerButtonsSayWhereTheSoundComesFrom_dutch`.
 
-### C18-langues-04 · Pad Live debout : comment joue le pad, coupé
+### C18-langues-03 · Pad Live debout : comment joue le pad, coupé
 
 - Gravité : gêne. Écran : Pad Live.
 - Gestes : 360 dp, taille normale ; ouvrir le Pad Live.
 - Vu : « bou… », « cou… » en français ; mots coupés aussi en de, nl, it, pl, ja, tr, pt-BR, id, zh-CN.
-- Cause : `padlive/PadLiveScreen.kt:823-831` (8 sp au plus petit, puis points de suspension). `PadWordWholeTest` promet le mot entier mais ne joue que 400 dp en français ; la règle `padlive` de `CaptureMatrixTest` (`Allowed`) tolère la coupe.
+- Cause : `padlive/PadLiveScreen.kt:823-831` (8 sp au plus petit, puis points de suspension). `PadWordWholeTest` promet le mot entier mais ne joue que 400 dp en français ; la règle `padlive` de `CaptureMatrixTest` (`Allowed`) ne tolère la coupe que couché ou « Plus » ouvert (raison écrite) : ici le téléphone est debout, « Plus » fermé.
 - Acceptation : « À 360 dp, dans chaque langue, je lis en entier le mot du pad (« boucle », « coup », « coup · 1 »). »
 - Test rouge : `Cherche18LanguesCoupesTest#thePadSaysHowItPlays_french`, `#thePadSaysHowItPlays_otherLanguages`.
 
-### C18-langues-05 · Pad Live : le bouton rouge et la prise en cours, coupés à taille normale
+### C18-langues-04 · Pad Live : le bouton rouge et la prise en cours, coupés à taille normale
 
 - Gravité : gêne. Écran : Pad Live.
-- Gestes : 360 dp, taille normale ; regarder le bouton rouge, puis enregistrer.
-- Vu : de, it, id, pl, tr, pt-BR : « Enregistrer ce que je joue » coupé. Prise en cours, en français et en allemand : « 3 mesures · touche pour… » : on ne lit plus comment finir. (Déjà connu dans LP-PETITS, à 130 % seulement, en de et fr.)
+- Gestes : 360 dp, taille normale (et téléphone couché, en français) ; regarder le bouton rouge, puis enregistrer.
+- Vu : de, it, id, pl, tr, pt-BR : « Enregistrer ce que je joue » coupé. Prise en cours, en français et en allemand : « 3 mesures · touche pour… » : on ne lit plus comment finir. Téléphone couché, en français, le bouton rouge ne dit plus que « E… ». Suite de LP-PETITS (REP-T17-PADLIVE), qui ne connaît que 130 % : à réparer avec lui.
 - Cause : `padlive/PlayedTakeSheet.kt:42-48, 67-72` (deux lignes, 10 sp au plus petit).
-- Acceptation : « À 360 dp et taille normale, dans chaque langue, je lis en entier le bouton rouge, et pendant la prise comment la finir. »
-- Test rouge : `Cherche18LanguesCoupesTest#theRecordButtonOfThePadsIsWhole`, `#theRunningTakeSaysHowToFinish_french`, `#theRunningTakeSaysHowToFinish_german`.
+- Acceptation : « À 360 dp et taille normale, dans chaque langue, debout comme couché, je lis en entier le bouton rouge, et pendant la prise comment la finir. »
+- Test rouge : `Cherche18LanguesCoupesTest#theRecordButtonOfThePadsIsWhole`, `#lyingDownThePadLiveRecordButtonSaysWhatItDoes`, `#theRunningTakeSaysHowToFinish_french`, `#theRunningTakeSaysHowToFinish_german`.
 
-### C18-langues-06 · Écran de coupe : les outils perdent leur nom
+### C18-langues-05 · Écran de coupe : les outils perdent leur nom
 
 - Gravité : gêne. Écran : Couper une piste (Remix).
 - Gestes : 360 dp ; allemand à taille normale, ou français à 130 % ; ouvrir la coupe.
 - Vu : « Couper ici », « Enlever », « Boucle », « Au temps » finissent en « … » (aussi nl, id, pl).
-- Cause : `remix/CutScreen.kt:734-742` (cinq outils sur une ligne) et `:667`.
+- Cause : `remix/CutScreen.kt:734-742` et `:883-895` (cinq outils sur une ligne, sans ajustement) ; « Au temps » est le menu de l'aimant, `:667`.
 - Acceptation : « À 360 dp, en allemand et en français à 130 %, je lis le nom entier de chaque outil de la coupe. »
 - Test rouge : `Cherche18LanguesCoupesTest#theCuttingToolsAreWhole_german`, `#theCuttingToolsAreWhole_frenchLargeText`.
 
-### C18-langues-07 · « Tout remettre » devient « Tout »
+### C18-langues-06 · « Tout remettre » devient « Tout »
 
 - Gravité : gêne. Écran : Pads du Live en plein écran, effets.
 - Gestes : 360 dp ; de, nl, es, pl à taille normale, français à 130 % ; ouvrir les effets.
@@ -69,7 +60,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Je lis « Tout remettre » en entier sur son bouton, en allemand et en français à 130 %. »
 - Test rouge : `Cherche18LanguesCoupesTest#resetEverythingIsWhole_german`, `#resetEverythingIsWhole_frenchLargeText`.
 
-### C18-langues-08 · « Tout couper » écrasé pendant une prise
+### C18-langues-07 · « Tout couper » écrasé pendant une prise
 
 - Gravité : gêne. Écran : Pads du Live en plein écran.
 - Gestes : 360 dp, français, taille normale ; lancer l'enregistrement.
@@ -78,7 +69,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Pendant une prise, je lis « Tout couper » en entier. »
 - Test rouge : `Cherche18LanguesCoupesTest#stopEverythingIsWholeWhileRecording`.
 
-### C18-langues-09 · Consigne des pads du Live : « appui long » perdu
+### C18-langues-08 · Consigne des pads du Live : « appui long » perdu
 
 - Gravité : gêne. Écran : Pads du Live en plein écran.
 - Gestes : 360 dp, français à 130 % ; lancer l'enregistrement.
@@ -87,7 +78,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « À 130 %, je lis la consigne jusqu'à « changer », même pendant une prise. »
 - Test rouge : `Cherche18LanguesCoupesTest#theLiveHintKeepsItsLongPress`.
 
-### C18-langues-10 · Pad du Live « en attente » devient « en »
+### C18-langues-09 · Pad du Live « en attente » devient « en »
 
 - Gravité : gêne. Écran : Pads du Live en plein écran.
 - Gestes : Français : 360 dp à 130 %, ou téléphone couché à taille normale ; lancer un pad pendant la lecture.
@@ -96,7 +87,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Un pad qui attend son tour affiche « en attente » en entier, debout à 130 % comme couché. »
 - Test rouge : `Cherche18LanguesCoupesTest#aWaitingPadSaysSo_frenchLargeText`, `#lyingDownAWaitingPadSaysSo`.
 
-### C18-langues-11 · Enregistrer une case : comment arrêter, coupé
+### C18-langues-10 · Enregistrer une case : comment arrêter, coupé
 
 - Gravité : gêne. Écran : Grille du Live.
 - Gestes : 360 dp ; de, pl, tr à taille normale, français à 130 % ; enregistrer dans une case.
@@ -105,7 +96,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Je lis la phrase jusqu'à « pour arrêter », en allemand et en français à 130 %. »
 - Test rouge : `Cherche18LanguesCoupesTest#recordingACellSaysHowToStop_german`, `#recordingACellSaysHowToStop_frenchLargeText`.
 
-### C18-langues-12 · Copier une case : où la poser, coupé
+### C18-langues-11 · Copier une case : où la poser, coupé
 
 - Gravité : gêne. Écran : Grille du Live.
 - Gestes : 360 dp, taille normale, de, pl, tr, en, id ; appui long sur une case, copier.
@@ -114,16 +105,16 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « En allemand à 360 dp, je lis la consigne de copie en entier. »
 - Test rouge : `Cherche18LanguesCoupesTest#copyingACellSaysWhereToPutIt`.
 
-### C18-langues-13 · Prise du Live en polonais : le conseil perd sa solution
+### C18-langues-12 · Prise du Live en polonais : le conseil perd sa solution
 
 - Gravité : détail. Écran : Pads du Live en plein écran.
 - Gestes : 360 dp, polonais, taille normale ; enregistrer.
-- Vu : La phrase s'arrête avant « użyj ■ ».
+- Vu : La phrase s'arrête avant « użyj ■ ». Même texte que T17-136 (REP-T17-LIVE) : à réparer ensemble.
 - Cause : `live/LiveScreen.kt:891-895` ; texte `i18n/pl/record.json`.
 - Acceptation : « En polonais, je lis le conseil jusqu'à « ■ ». »
 - Test rouge : `Cherche18LanguesCoupesTest#thePolishRecordingAdviceIsWhole`.
 
-### C18-langues-14 · Morceaux d'une chanson épelés lettre par lettre
+### C18-langues-13 · Morceaux d'une chanson épelés lettre par lettre
 
 - Gravité : gêne. Écran : Remix dans un projet.
 - Gestes : 360 dp ; français à 130 %, ou polonais à taille normale.
@@ -132,25 +123,25 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Je lis « Voix » et « Batterie » d'un seul tenant, en français à 130 % et en polonais. »
 - Test rouge : `Cherche18LanguesCoupesTest#theSongPiecesAreNotSpelledLetterByLetter_frenchLargeText`, `#theSongPiecesAreNotSpelledLetterByLetter_polish`.
 
-### C18-langues-15 · Clavier branché : son nom coupé
+### C18-langues-14 · Clavier branché : son nom coupé
 
-- Gravité : gêne. Écran : Réglages MIDI.
+- Gravité : détail. Écran : Réglages MIDI.
 - Gestes : 360 dp, français à 130 % ; brancher un clavier.
-- Vu : « Arturia MiniLab 3 » et « Clavier Bluetooth » perdent des mots, sans « … ».
+- Vu : « Arturia MiniLab 3 » et « Clavier Bluetooth » perdent des mots, sans « … ». Le nom complet se lit plus haut, mais seulement pour le clavier connecté.
 - Cause : `midi/MidiScreen.kt:108` (une ligne, sans ajustement).
 - Acceptation : « À 130 %, je lis le nom entier de chaque clavier branché. »
 - Test rouge : `Cherche18LanguesCoupesTest#thePluggedKeyboardKeepsItsName_frenchLargeText`.
 
-### C18-langues-16 · Effets tenus : noms cassés
+### C18-langues-15 · Effets tenus : noms cassés
 
 - Gravité : gêne. Écran : Effets du Live.
 - Gestes : 360 dp, français à 130 % ; ouvrir les effets tenus.
-- Vu : « Rembobiner », « Demi-tempo », « Sans graves », « Sans médiums » coupés ou cassés (nl dès 100 %).
+- Vu : « Rembobiner », « Demi-tempo », « Sans graves », « Sans médiums » coupés ou cassés (nl dès 100 %). La lecture d'écran, elle, dit le nom entier.
 - Cause : `live/LiveFx.kt:335-350`.
 - Acceptation : « À 130 %, je lis le nom entier de chaque effet tenu. »
 - Test rouge : `Cherche18LanguesCoupesTest#theHeldEffectsKeepTheirNames_frenchLargeText`.
 
-### C18-langues-17 · Corbeille : le compte et les jours coupés
+### C18-langues-16 · Corbeille : le compte et les jours coupés
 
 - Gravité : détail. Écran : Mes morceaux, corbeille.
 - Gestes : 360 dp, français à 130 % ; jeter un morceau.
@@ -159,16 +150,16 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « À 130 %, je lis « Corbeille (2) » et « gardés 30 jours » en entier. »
 - Test rouge : `Cherche18LanguesCoupesTest#theBinKeepsItsCountAndItsDays_frenchLargeText`.
 
-### C18-langues-18 · Prise : l'avertissement du décompte coupé
+### C18-langues-17 · Prise : l'avertissement du décompte coupé
 
 - Gravité : détail. Écran : Barre d'enregistrement.
 - Gestes : 360 dp, français à 130 % ; lancer une prise avec décompte.
-- Vu : « La prise commence après le décompte. » et « Enregistrement » ne tiennent pas.
+- Vu : « La prise commence après le décompte. » perd sa fin, même quand la barre a toute la hauteur qu'elle veut.
 - Cause : `record/RecordBar.kt:269-272`.
-- Acceptation : « À 130 %, je lis les deux textes en entier. »
-- Test rouge : `Cherche18LanguesCoupesTest#theTakeWarningIsWhole_frenchLargeText`.
+- Acceptation : « À 130 %, je lis « La prise commence après le décompte. » en entier. »
+- Test rouge : `Cherche18LanguesDecompteTest#theCountInBarIsWhole_frenchLargeText` (la barre seule).
 
-### C18-langues-19 · Mes sons : « Enregi / strer »
+### C18-langues-18 · Mes sons : « Enregi / strer »
 
 - Gravité : détail. Écran : Mes sons, modifier un son.
 - Gestes : 360 dp, français, taille normale (nl aussi).
@@ -177,7 +168,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Je lis « Enregistrer » d'un seul tenant. »
 - Test rouge : `Cherche18LanguesCoupesTest#theRecordButtonOfMySoundsIsOneWord`.
 
-### C18-langues-20 · Longueur d'une partie : « O / K »
+### C18-langues-19 · Longueur d'une partie : « O / K »
 
 - Gravité : détail. Écran : Fiche d'une partie.
 - Gestes : 360 dp, français, taille normale (ar aussi) ; ouvrir une partie.
@@ -186,7 +177,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Je lis « OK » sur une ligne. »
 - Test rouge : `Cherche18LanguesCoupesTest#theOkOfThePartLengthIsOneWord`.
 
-### C18-langues-21 · Tous les pads : deux noms coupés
+### C18-langues-20 · Tous les pads : deux noms coupés
 
 - Gravité : détail. Écran : Rythme, « Tous les pads ».
 - Gestes : 360 dp, français, taille normale.
@@ -195,7 +186,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Je lis les 16 noms en entier. »
 - Test rouge : `Cherche18LanguesCoupesTest#theSixteenPadsKeepTheirNames_french`.
 
-### C18-langues-22 · Réglage de lecture en allemand : titre cassé
+### C18-langues-21 · Réglage de lecture en allemand : titre cassé
 
 - Gravité : détail. Écran : Lecture en arrière-plan.
 - Gestes : 360 dp, allemand, taille normale.
@@ -204,7 +195,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « En allemand, le titre ne se coupe qu'entre deux mots. »
 - Test rouge : `Cherche18LanguesCoupesTest#theNotificationTitleIsNotSplit_german`.
 
-### C18-langues-23 · « Modul. » cassé
+### C18-langues-22 · « Modul. » cassé
 
 - Gravité : détail. Écran : Panneau de jeu du synthé.
 - Gestes : 360 dp, français à 130 %.
@@ -213,7 +204,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « À 130 %, je lis « Modul. » d'un seul tenant. »
 - Test rouge : `Cherche18LanguesCoupesTest#theModulationKeepsItsName_frenchLargeText`.
 
-### C18-langues-24 · « Ce qui joue dans le mo… »
+### C18-langues-23 · « Ce qui joue dans le mo… »
 
 - Gravité : détail. Écran : Structure, cartes repliées.
 - Gestes : 360 dp, français à 130 %.
@@ -222,16 +213,16 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « À 130 %, je lis « Ce qui joue dans le morceau » en entier. »
 - Test rouge : `Cherche18LanguesCoupesTest#whatPlaysKeepsItsEnd_frenchLargeText`.
 
-### C18-langues-25 · Neuf aides envoient à un bouton qui porte un autre nom
+### C18-langues-24 · Huit phrases envoient à un mot qui n'est pas celui du bouton
 
 - Gravité : gêne. Écran : Aide, tuto, Partager, Défis, Acid, coupe.
 - Gestes : Changer de langue, lire la consigne, chercher le bouton.
-- Vu : Le bouton et la phrase ne disent pas le même mot : Arrêt (ar, ko), Effets (hi, ko), Force (ar), Partager (hi, ja), Vider (nl), coup (pt-BR, ja, ko), Écouter le bout (ja, zh-CN), Écris-moi une ligne (ko), Volume (tr). Le détail sort du test.
-- Cause : Catalogues : `model.json`, `masterpro.json`, `tools.json`, `restes.json`, `song.json`, `padlive.json`, `remixbout.json`, `guide.json` et `mode.json`, `tuto_techno.json` des langues citées.
+- Vu : Le bouton et la phrase ne disent pas le même mot : Arrêt (ar, ko), Effets (ko), Force (ar), Partager (ja), Vider (nl), coup (pt-BR, ja, ko ; le mot écrit sur le pad), Écouter le bout (ja, zh-CN), Volume (tr). Le détail sort du test.
+- Cause : la phrase, dans `i18n/` : `ar/model.json`, `ko/model.json`, `ko/masterpro.json`, `ar/tools.json`, `ja/restes.json`, `nl/song.json`, `pt-BR/padlive.json`, `ja/padlive.json`, `ko/padlive.json`, `ja/remixbout.json`, `zh-CN/remixbout.json`, `tr/tuto_techno.json`.
 - Acceptation : « Dans chaque langue, une aide nomme le bouton par le mot écrit dessus. »
-- Test rouge : `Cherche18LanguesBoutonsCitesTest` : les neuf méthodes.
+- Test rouge : `Cherche18LanguesBoutonsCitesTest` : les huit méthodes.
 
-### C18-langues-26 · « Tes chansons séparées » cite un bouton absent
+### C18-langues-25 · « Tes chansons séparées » cite un bouton absent
 
 - Gravité : gêne. Écran : Bibliothèque, chansons séparées.
 - Gestes : Lire la carte, puis ouvrir la coupe.
@@ -240,16 +231,16 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Chaque bouton nommé par la carte existe, sous ce nom, dans l'écran de coupe. »
 - Test rouge : `Cherche18LanguesLectureTest#theSeparatedSongsCardNamesAButtonOfTheCutScreen`.
 
-### C18-langues-27 · Piano roll : quatre boutons muets à la lecture d'écran
+### C18-langues-26 · Piano roll : six boutons muets à la lecture d'écran
 
 - Gravité : gêne. Écran : Piano roll.
-- Gestes : Lecture d'écran ; choisir des notes.
-- Vu : −, +, ◀, ▶ sont lus comme de simples signes : rien ne dit qu'ils changent ou déplacent les notes.
-- Cause : `synth/PianoRoll.kt:497, 501, 508, 511` et `:699-700`.
-- Acceptation : « Avec la lecture d'écran, chaque bouton des notes choisies dit ce qu'il fait. »
+- Gestes : Lecture d'écran ; parcourir les outils, puis choisir des notes.
+- Vu : −, +, ◀, ▶ sont lus comme de simples signes : − et + deux fois (zoom, puis longueur de la boucle), ◀ et ▶ (déplacer les notes choisies).
+- Cause : `synth/PianoRoll.kt:497, 501` (zoom), `:508, 511` (boucle), `:699-700` (déplacer).
+- Acceptation : « Avec la lecture d'écran, chacun de ces six boutons dit ce qu'il fait : zoom, longueur de la boucle, déplacer les notes. »
 - Test rouge : `Cherche18LanguesLectureTest#everyButtonOfTheChosenNotesHasASpokenName`.
 
-### C18-langues-28 · Puce « Plaits » pas traduite
+### C18-langues-27 · Puce « Plaits » pas traduite
 
 - Gravité : détail. Écran : Choix de l'instrument.
 - Gestes : Langue autre que le français.
@@ -258,7 +249,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « La puce porte le même nom que dans la fiche de piste et le lexique. »
 - Test rouge : `Cherche18LanguesLectureTest#theEngineChipUsesTheCataloguesName`.
 
-### C18-langues-29 · Guide : « 1 pistes »
+### C18-langues-28 · Guide : « 1 pistes »
 
 - Gravité : détail. Écran : Guide, en-tête.
 - Gestes : Projet à une piste ; ouvrir le Guide.
@@ -267,7 +258,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Avec une piste, je lis « 1 piste ». »
 - Test rouge : `Cherche18LanguesNombresTest#theGuideHeaderSaysOneTrackInTheSingular`.
 
-### C18-langues-30 · Téléphone réglé en arabe d'Égypte : deux sortes de chiffres
+### C18-langues-29 · Téléphone réglé en arabe d'Égypte : deux sortes de chiffres
 
 - Gravité : détail. Écran : Guide, en-tête ; Partager, durée.
 - Gestes : Téléphone en ar-EG ; ouvrir le Guide, puis Partager.
@@ -276,7 +267,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Une même ligne n'a qu'une sorte de chiffres. »
 - Test rouge : `Cherche18LanguesNombresTest#theGuideHeaderKeepsOneSetOfDigitsOnAnArabicPhone`, `Cherche18LanguesFormatsTest#theShareLengthKeepsTheAppsDigitsOnAnArabicPhone`.
 
-### C18-langues-31 · « 44,1 kHz » à la française partout
+### C18-langues-30 · « 44,1 kHz » à la française partout
 
 - Gravité : détail. Écran : Partager, vérification du fichier.
 - Gestes : en, ja, ko, zh-CN ou hi ; lire le bilan.
@@ -285,16 +276,7 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Le bilan écrit la fréquence avec le séparateur de ma langue. »
 - Test rouge : `Cherche18LanguesFormatsTest#theExportReportWritesTheRateAsTheLanguageDoes`.
 
-### C18-langues-32 · « Les 1 derniers écrans et gestes »
-
-- Gravité : détail. Écran : Signaler un problème.
-- Gestes : Un seul geste noté ; ouvrir la feuille.
-- Vu : Pluriel avec 1.
-- Cause : `report/BugReportSheet.kt:376-381`.
-- Acceptation : « Avec un seul geste, la phrase est au singulier. »
-- Test rouge : `Cherche18LanguesFormatsTest#theBugReportSaysOneGestureInTheSingular`.
-
-### C18-langues-33 · « Tout télécharger (1 packs…) »
+### C18-langues-31 · « Tout télécharger (1 packs…) »
 
 - Gravité : détail. Écran : Bibliothèque.
 - Gestes : Ne laisser qu'un pack à télécharger.
@@ -303,20 +285,17 @@ Dossier des tests : `app/src/test/java/com/pocketstudio/app/audit/` (`…Coupes`
 - Acceptation : « Avec un seul pack, je lis « 1 pack ». »
 - Test rouge : `Cherche18LanguesFormatsTest#onePackLeftIsSaidInTheSingular`.
 
-### C18-langues-34 · Versions d'un morceau : date à la française partout
-
-- Gravité : détail. Écran : Versions du morceau.
-- Gestes : nl, de, pl, tr, ja, zh-CN ou ko ; ouvrir les versions.
-- Vu : « 23/10 14:32 » alors que Mes morceaux écrit la date comme la langue (23.10.2026, 2026/10/23…).
-- Cause : `record/SongVersionsSheet.kt:45-50`, à comparer à `projects/ProjectsScreen.kt:487-497`.
-- Acceptation : « Les deux écrans écrivent la date dans le même ordre, celui de ma langue. »
-- Test rouge : `Cherche18LanguesFormatsTest#aSongVersionsDayIsWrittenAsTheProjectsDate`.
-
 ## Complément à un défaut connu (non compté)
 * MISC-12 (REP-SYNTHE, « ouvert, doute », prévu à 200 %) : prouvé dès 130 % en français sur les pads d'accords, « Octave 3 » est coupé et le « + » sort de l'écran. Même brique `synth/SynthScreen.kt:876-891`. Test rouge à reprendre : `Cherche18LanguesCoupesTest#theOctaveOfTheChordPadsIsWhole_frenchLargeText`.
+* REV-L530 (REP-MORCEAU) : la date des versions d'un morceau est aussi à la française en polonais, turc et chinois (`record/SongVersionsSheet.kt:49`). Retrouvé ici, déjà connu.
+
+## Retirés à la relecture
+* Pad Live couché, « grave ↔ a… », « bou… », « cou… » : accepté par écrit (règle `padlive` de `CaptureMatrixTest.kt`). Le bouton rouge couché est rejoint au défaut du bouton rouge.
+* « Effets » et « Partager » en hindi, « Écris-moi une ligne » en coréen : même mot, seuls le pluriel ou la politesse changent.
 
 ## Soupçons
 Pas de preuve jouée, ou preuve insuffisante : à ne pas compter comme défauts.
+- « Les 1 derniers écrans et gestes » dans Signaler un problème, `report/BugReportSheet.kt:376-381` : la phrase est fautive avec 1, mais ouvrir la feuille compte déjà des gestes ; pas atteint par un vrai chemin.
 - Pluriels polonais (2-4, 5 et plus) et duel arabe là où `trCount` ne sert pas : `projects/ProjectsScreen.kt:310`, `mixer/MixerScreen.kt:1007`, `synth/PianoRoll.kt:1571, 1580`, `rhythm/RhythmScreen.kt:1823`, `guide/TrackSheet.kt:438`.
 - Autres « 1 … s » possibles : `library/StyleFamilies.kt:117`, `rhythm/RhythmViewModel.kt:7254, 7281, 7282, 8568`, `projects/ProjectsViewModel.kt:346, 386`, `GuideAnalyzer.kt:567`, `remix/StemBoardRouter.kt:779, 782`.
 - Chiffres arabes d'un téléphone ar-EG (même cause que le défaut des deux sortes de chiffres) dans une vingtaine d'autres `format` sans langue : `padlive/PadLiveScreen.kt:1156`, `ui/AppRoot.kt:1630, 1632`, `library/LibraryScreen.kt:310`, `remix/RemixScreen.kt:1105, 1129, 1130, 1229`, `remix/CutWave.kt:668`, etc. `grep '".format('` les donne tous.
@@ -341,4 +320,4 @@ Pas de preuve jouée, ou preuve insuffisante : à ne pas compter comme défauts.
 * TalkBack réel, vraies barres du système, appel entrant, appli tuée, stockage plein : pas de téléphone ici.
 * Tablettes ; 200 % hors français ; relecture par un natif de chaque langue.
 
-Total : 0 grave, 18 gênes, 16 détails, 9 soupçons
+Total : 0 grave, 16 gênes, 15 détails, 10 soupçons

@@ -122,9 +122,6 @@ class Cherche18LanguesCoupesTest {
     fun theBinKeepsItsCountAndItsDays_frenchLargeText() = whole("ScreenshotTest.projectsTrash", "fr", 1.3f, "Corbeille (%d)", "gardés 30 jours")
 
     @Test
-    fun theTakeWarningIsWhole_frenchLargeText() = whole("RecordScreenshotTest.recordStates", "fr", 1.3f, "La prise commence après le décompte.", "Enregistrement")
-
-    @Test
     fun theRecordButtonOfMySoundsIsOneWord() = whole("MySoundsScreenshotTest.mySoundsEdit", "fr", 1f, "Enregistrer")
 
     @Test
@@ -158,12 +155,6 @@ class Cherche18LanguesCoupesTest {
 
     @Test
     fun lyingDownThePadLiveRecordButtonSaysWhatItDoes() = whole("PadLiveScreenshotTest.padLive", "fr", 1f, "Enregistrer ce que je joue", qualifiers = LYING)
-
-    @Test
-    fun lyingDownThePadSaysWhatItsHeightDoes() = whole("PadLiveScreenshotTest.padLive", "fr", 1f, "grave ↔ aigu", qualifiers = LYING)
-
-    @Test
-    fun lyingDownThePadSaysHowItPlays() = whole("PadLiveScreenshotTest.padLive", "fr", 1f, "boucle", "coup · #", qualifiers = LYING)
 
     @Test
     fun lyingDownAWaitingPadSaysSo() = whole("ScreenshotTest.livePadsFullFx", "fr", 1f, "en attente", qualifiers = LYING)

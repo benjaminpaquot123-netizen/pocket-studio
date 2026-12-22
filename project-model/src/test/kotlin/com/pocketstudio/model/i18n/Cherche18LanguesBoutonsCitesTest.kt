@@ -9,10 +9,10 @@ import org.junit.Test
  * the button shows in that language. Red on purpose (nothing repaired here): docs/audits/ultra/cherche-18/langues.md.
  */
 class Cherche18LanguesBoutonsCitesTest {
-    /** The languages whose [sentence] says another word than the one shown by [button] (« %s » cut off). */
-    private fun check(button: String, sentence: String) {
+    /** The languages whose [sentence] says another word than the one shown by [button]; [sameWord]: read and judged the same word (plural, politeness). */
+    private fun check(button: String, sentence: String, vararg sameWord: Lang) {
         assertTrue("the French sentence itself names the button", "« $button »" in sentence)
-        val wrong = Lang.entries.filter { it != Lang.FR }.mapNotNull { l ->
+        val wrong = Lang.entries.filter { it != Lang.FR && it !in sameWord }.mapNotNull { l ->
             val table = I18n.table(l)
             val shown = table[button] ?: return@mapNotNull null
             val said = table[sentence] ?: return@mapNotNull null
@@ -29,7 +29,7 @@ class Cherche18LanguesBoutonsCitesTest {
     )
 
     @Test
-    fun theProChainButtonNamesTheEffects() = check("Effets", "Mettre la chaîne pro (réglages dans « Effets »)")
+    fun theProChainButtonNamesTheEffects() = check("Effets", "Mettre la chaîne pro (réglages dans « Effets »)", Lang.HI)
 
     @Test
     fun theStrengthHelpNamesItsTool() = check(
@@ -39,7 +39,7 @@ class Cherche18LanguesBoutonsCitesTest {
     )
 
     @Test
-    fun theRenameLineNamesTheShareButton() = check("Partager", "« Partager » renomme « %s » en « %s ».")
+    fun theRenameLineNamesTheShareButton() = check("Partager", "« Partager » renomme « %s » en « %s ».", Lang.HI)
 
     @Test
     fun theCopiedPartNamesTheEmptyButton() =
@@ -54,10 +54,6 @@ class Cherche18LanguesBoutonsCitesTest {
         "Glisse les barres Début et Fin, ou touche la courbe puis « Début ici » ou « Fin ici » : l'aimant les pose sur les temps de la règle. " +
             "Le gros ▶ joue la piste depuis la ligne orange, « Écouter le bout » juste le bout. Puis envoie-le. Coupes › Phrases, Attaques ou Mesures : plein de bouts.",
     )
-
-    @Test
-    fun theAcidHelpNamesTheWriteButton() =
-        check("Écris-moi une ligne", "La basse qui couine de l'acid house. Touche « Écris-moi une ligne », puis touche une case pour changer sa note.")
 
     /** The share sheet's line is « Volume : … » (« Seviye: … » in Turkish). */
     @Test

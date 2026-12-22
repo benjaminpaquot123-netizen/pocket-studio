@@ -13,11 +13,7 @@ import com.pocketstudio.app.library.PacksUi
 import com.pocketstudio.app.mixer.AutomationActions
 import com.pocketstudio.app.mixer.AutomationCard
 import com.pocketstudio.app.mixer.AutomationUi
-import com.pocketstudio.app.projects.shortDate
-import com.pocketstudio.app.record.versionTime
-import com.pocketstudio.app.report.BugReportState
 import com.pocketstudio.app.report.Journal
-import com.pocketstudio.app.report.bugSummary
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.Channel
@@ -72,30 +68,6 @@ class Cherche18LanguesFormatsTest {
             ExportSummary(seconds = 60.0, lufs = -14.0, truePeakDb = -1.5, sampleRate = 44100, bits = 16).formatLine().takeIf { "44,1" in it }?.let { "${l.code}: $it" }
         }
         assertEquals("", wrong.joinToString("\n"))
-    }
-
-    /** The song's versions and « Mes projets » write the same day in the same order. */
-    @Test
-    fun aSongVersionsDayIsWrittenAsTheProjectsDate() {
-        val at = java.util.GregorianCalendar(2026, 9, 23, 14, 32).timeInMillis
-        val later = at + 3 * 86_400_000L
-        val wrong = Lang.entries.mapNotNull { l ->
-            I18n.lang = l
-            // The day and month as « Mes projets » writes them, its year taken off.
-            val project = shortDate(at, l).replace("2026", "").trim('/', '.', '-', ' ')
-            val version = versionTime(at, later)
-            if (version.startsWith(project)) null else "${l.code}: « $version » against « ${shortDate(at, l)} »"
-        }
-        assertEquals("", wrong.joinToString("\n"))
-    }
-
-    /** One gesture since the app opened: « Les 1 derniers écrans et gestes ». */
-    @Test
-    fun theBugReportSaysOneGestureInTheSingular() {
-        Journal.clear()
-        Journal.action("▶ Lecture")
-        val line = bugSummary(BugReportState(), null).first { "écrans et gestes" in it || "geste" in it }
-        assertFalse(line, "Les 1 derniers" in line)
     }
 
     /** A single pack left to download: « 1 pack », on the button and in its question. */

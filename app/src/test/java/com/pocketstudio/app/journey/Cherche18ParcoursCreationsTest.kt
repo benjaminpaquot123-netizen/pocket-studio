@@ -308,6 +308,41 @@ class Cherche18ParcoursCreationsTest {
         killedAndReopened(); assertTrue("still Pro", shown("tab_Mix"))
     }
 
+    /** 12. « Mes missions » from the home screen, Back on the assistant it opens: the home screen. */
+    @Test
+    fun backFromMissionsGivesTheHomeScreenBack() {
+        launch(); tap("welcome_empty"); if (shown("mode_card_pro")) tap("mode_card_pro")
+        await("in") { !shown("welcome") }
+        home(); tap("launch_missions"); await("the assistant") { shown("wizard") }
+        back(); if (shown("wizard")) back()
+        assertTrue("Back from « Mes missions » does not give the home screen back: ${tags().split(" ").take(8)}", shown("launch"))
+    }
+
+    /** 13. My only song thrown away, « Annuler »: it is my open song again, the home screen offers « Continuer ». */
+    @Test
+    fun undoingTheThrowAwayOfMyOpenSongOpensItAgain() {
+        launch(); demo()
+        home(); tap("launch_projects"); val id = currentId()
+        menuOf(id, "Supprimer"); await("gone") { names().isEmpty() && shown("project_undo_delete") }
+        tap("project_undo_delete"); await("back in the list") { names().size == 1 }
+        back(); await("home") { shown("launch") }
+        assertTrue("« Annuler » gave the song back, but the home screen has no « Continuer »: ${tags().split(" ").take(12)}", shown("launch_continue"))
+    }
+
+    /** 14. The app opened then left at once by its user, twice, without any crash: my song opens as usual the third time. */
+    @Test
+    fun leavingTheAppQuicklyTwiceIsNotTakenForACrash() {
+        launch(); demo(); val id = currentId()
+        compose.mainClock.advanceTimeBy(4_000)
+        repeat(3) {
+            scenario!!.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)  // on the phone: Home, then swiped away
+            scenario!!.onActivity { it.viewModelStore.clear(); it.recreate() }
+            scenario!!.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+            await("opened again") { shown("thumb_bar") || shown("launch") || shown("projects") }
+        }
+        assertEquals("my song is no longer the open one, nothing had crashed: ${texts().take(6)}", id, currentId())
+    }
+
     private fun allTags() = runCatching {
         compose.onAllNodes(SemanticsMatcher("tagged") { it.config.contains(SemanticsProperties.TestTag) })
             .fetchSemanticsNodes().joinToString(" ") { it.config[SemanticsProperties.TestTag] }

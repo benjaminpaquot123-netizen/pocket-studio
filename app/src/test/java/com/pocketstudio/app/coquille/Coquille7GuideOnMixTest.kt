@@ -27,6 +27,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 class Coquille7GuideOnMixTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

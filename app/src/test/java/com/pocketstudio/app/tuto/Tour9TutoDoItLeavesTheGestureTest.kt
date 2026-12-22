@@ -29,6 +29,7 @@ import java.time.Duration
  * laisse faire le geste ; rien n'est coché avant que je le fasse.
  */
 @RunWith(RobolectricTestRunner::class)
+@com.pocketstudio.app.GardeTransverse
 class Tour9TutoDoItLeavesTheGestureTest {
     private class MemoryStore : TutoStore {
         val saved = HashMap<String, TutoProgress>()

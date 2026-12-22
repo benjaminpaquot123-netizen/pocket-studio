@@ -11,6 +11,7 @@ import java.io.File
 
 /** Lot AIDE-RESTES-1, LP-71: in Hindi, the checklist and « Quoi de neuf » are in Hindi; else the French files. */
 @RunWith(RobolectricTestRunner::class)
+@com.pocketstudio.app.GardeTransverse
 class AideRestes1RecetteHindiTest {
     private val assets = File("src/main/assets")
     private fun read(name: String): String? = File(assets, name).takeIf { it.isFile }?.readText()

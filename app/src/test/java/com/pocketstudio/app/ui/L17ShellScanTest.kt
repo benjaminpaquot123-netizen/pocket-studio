@@ -27,6 +27,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 class L17ShellScanTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val h = AppHarness(compose)

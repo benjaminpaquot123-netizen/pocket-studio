@@ -15,6 +15,18 @@ Fiche : `docs/lots/REP-MORCEAU.md`. Branche : `eq/rep-morceau`. Rien n'est « co
 
 À savoir : `theOpeningZoomDrawsTheNotesNotABand` a changé entre le rouge et le vert : sa première version mesurait à côté des notes. La nouvelle, rejouée sur l'ancien écran, est rouge (« both notes are drawn: low [], high [] »).
 
+## Limites, après la relecture neuve
+
+- L-M1 : un écran large de moins de 600 dp de haut dont le corps en faisait 480 ou plus perd ses grandes pistes (choix écrit dans les décisions). Le déplié couché de 1006 × 528 dp n'en avait déjà pas : sous la barre d'outils (52 dp au moins), il reste 476 dp au plus. Calcul sur le code, pas de capture. Sont donc touchés les écrans d'environ 532 à 600 dp de haut.
+- REV-L1155 : `PartSheet.kt` (« ×2 », « OK »), hors de la fiche, garde la couleur du thème : ni corrigé ni mesuré. Les deux listes de choix d'une partie sont corrigées sans test. La mesure des dialogues prend l'encre la plus contrastée, donc un peu optimiste.
+- T12-30 : le message « trop grand » se perd à la rotation ; OK pose les trois chiffres tapés.
+- SEA-69 : le test compare les nombres calculés pour chaque écran, pas les quatre écrans affichés ensemble.
+- T17-97 : une note plus fine que le pas est dessinée au début de son pas ; très dézoomé, un rythme serré devient presque une bande. Aucune mesure de fluidité.
+
+## Résultats de fin
+
+`:project-model:test`, tests ciblés et tests des textes : verts. `garde-transverse.sh` : 14 classes, 551 tests, vert.  `selftest.sh` : 389 verts, 0 rouge, 167 sautés connus (sièges du banc).
+
 ## Tests et chemins
 
 tests: *RepMorceau* *F04TimelineUnfoldedTest *NameFieldTest *Barre5TempoSheetTest *NameFieldKeyboardFocusTest *TempoTypingStaysTest *TimelineHitTest

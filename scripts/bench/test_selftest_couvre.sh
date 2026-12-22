@@ -10,18 +10,18 @@ check() { # <label> <command…>
   if "$@" > /dev/null 2>&1; then echo "vert  $label"; else reds=$((reds + 1)); echo "ROUGE $label"; fi
 }
 check "selftest.sh runs test_release_demandee.sh" \
-  bash -c "grep -v '^[[:space:]]*#' scripts/bench/selftest.sh | grep -Eq 'bash scripts/bench/test_release_demandee\.sh'"
+  bash -c "grep -v '^[[:space:]]*#' scripts/bench/selftest.sh | grep -E 'bash scripts/bench/test_release_demandee\.sh' > /dev/null"
 check "selftest.sh runs test_rejeu_defauts.sh" \
-  bash -c "grep -v '^[[:space:]]*#' scripts/bench/selftest.sh | grep -Eq 'bash scripts/bench/test_rejeu_defauts\.sh'"
+  bash -c "grep -v '^[[:space:]]*#' scripts/bench/selftest.sh | grep -E 'bash scripts/bench/test_rejeu_defauts\.sh' > /dev/null"
 check "selftest.sh writes where test_pre_vol.sh runs" \
   grep -Eq '^#.*test_pre_vol\.sh.*(pre-vol\.sh|Quick checks)' scripts/bench/selftest.sh
 check "pre-vol.sh --ci (the CI quick job) still runs test_pre_vol.sh" \
-  bash -c "grep -v '^[[:space:]]*#' scripts/bench/pre-vol.sh | grep -q 'bash scripts/bench/test_pre_vol.sh'"
+  bash -c "grep -v '^[[:space:]]*#' scripts/bench/pre-vol.sh | grep 'bash scripts/bench/test_pre_vol.sh' > /dev/null"
 # Lot « file-rapide »: the CI plays the bench tests by one script (scripts/ci/controles-rapides.sh), which a packet's
 # entry plays too; the pre-flight is one line of that script.
 check "the CI still runs the bench tests' script" grep -q 'run: scripts/ci/controles-rapides.sh' .github/workflows/ci.yml
 check "that script still runs pre-vol.sh --ci --rapide" \
-  bash -c "grep -v '^[[:space:]]*#' scripts/ci/controles-rapides.sh | grep -q 'scripts/bench/pre-vol.sh --ci --rapide'"
+  bash -c "grep -v '^[[:space:]]*#' scripts/ci/controles-rapides.sh | grep 'scripts/bench/pre-vol.sh --ci --rapide' > /dev/null"
 # TESTS-JOUES (lot « rep-banc-restes »): a new test of the bench is played every time, by the self-test or by the CI's list.
 played() { grep -Eq "^[^#]*(python3 -I|bash) $2([[:space:]]|\$)" "$1"; }
 for t in test_fusion_bases.py test_ci_rouge_relances.py test_verifie_fiches.py; do

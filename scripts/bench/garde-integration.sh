@@ -120,7 +120,7 @@ d51ab149297401acc82a93144f03f845c7e58286"
 # A text is a .md at the root or under docs/ (the same rule as scripts/ci/etendue.py): a .md that ships inside the app
 # or sits beside a script is read by the app or by a test, it is code here. A .md of docs/ that a test reads still
 # passes this guard; the CI's scope does not let it by (etendue.py: a full run).
-not_a_text() { grep -Eqv '^([^/]+|docs/.+)\.md$'; } # stdin: file names; true when one of them is not a text
+not_a_text() { grep -Ev '^([^/]+|docs/.+)\.md$' > /dev/null; } # stdin: file names; true when one of them is not a text
 texts_only() { # <merge>
   local files
   files="$(git diff --name-only "$1^1" "$1" 2> /dev/null)" || return 1
@@ -136,8 +136,8 @@ texts_only() { # <merge>
 # tied to the code that enters, and scripts/bench/paquet-verifie.sh can be asked about that very commit.
 package_entry() { # <merge> <subject>
   local files second word named=1
-  printf '%s\n' "$2" | grep -Eqi '(package|paquet) ' || return 1
-  printf '%s\n' "$2" | grep -Eq 'CI [0-9]+ green' || return 1
+  grep -Eqi '(package|paquet) ' <<< "$2" || return 1
+  grep -Eq 'CI [0-9]+ green' <<< "$2" || return 1
   second="$(git rev-parse -q --verify "$1^2^{commit}" 2> /dev/null)" || return 1
   # Word by word: a branch name that ends in a date (eq/paquet-20261215) must not eat the space before the sha.
   for word in $(printf '%s\n' "$2" | tr -c '0-9a-zA-Z' '\n' | grep -Ex '[0-9a-f]{7,40}'); do
@@ -153,7 +153,7 @@ if [ -n "$bad" ]; then
   while IFS= read -r line; do
     h="${line%% *}"
     full="$(git rev-parse -q --verify "$h^{commit}" 2> /dev/null || true)"
-    if [ -n "$full" ] && printf '%s\n' $pardons | grep -qx "$full"; then
+    if [ -n "$full" ] && printf '%s\n' $pardons | grep -x "$full" > /dev/null; then
       echo "garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : $line"
     elif [ -n "$full" ] && texts_only "$full"; then
       echo "garde-integration : fusion à la main de textes seuls : $line"

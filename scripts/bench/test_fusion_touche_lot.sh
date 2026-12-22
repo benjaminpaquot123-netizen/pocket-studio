@@ -17,7 +17,7 @@ reds=0
 check() { # <name> <expected exit> <pattern> [<ref>]
   local out rc
   out="$(bash "$s" lot ${4:-main} 2>&1)"; rc=$?
-  if [ "$rc" -eq "$2" ] && printf '%s\n' "$out" | grep -qE -- "$3"; then echo "ok    $1"
+  if [ "$rc" -eq "$2" ] && grep -qE -- "$3" <<< "$out"; then echo "ok    $1"
   else reds=$((reds + 1)); echo "ROUGE $1 (exit $rc)"; printf '%s\n' "$out" | sed 's/^/    /'; fi
 }
 git checkout -q main

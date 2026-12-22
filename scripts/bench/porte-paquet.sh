@@ -78,7 +78,7 @@ if [ -n "$packet" ]; then
   done
 fi
 prevol_out="$(bash scripts/bench/pre-vol.sh "$tour" "${zones[@]}" 2>&1 || true)"
-printf '%s\n' "$prevol_out" | grep -q 'PRÉ-VOL : PRÊT' || { printf '%s\n' "$prevol_out" >&2; refuse "PRÉ-VOL pas PRÊT (ci-dessus)."; }
+grep -q 'PRÉ-VOL : PRÊT' <<< "$prevol_out" || { printf '%s\n' "$prevol_out" >&2; refuse "PRÉ-VOL pas PRÊT (ci-dessus)."; }
 paquet="$(mktemp -d)"
 keep=0
 trap '[ "$keep" = 1 ] || rm -rf "${paquet:?}"' EXIT

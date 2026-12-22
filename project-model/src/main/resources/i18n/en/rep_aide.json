@@ -1,1 +1,17 @@
-{}
+{
+  "%s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent tous les morceaux.": "%s LUFS over the whole loop: the loudness Spotify and YouTube bring every song to.",
+  "%s LUFS sur toute la boucle : le volume où Apple Music ramène les morceaux.": "%s LUFS over the whole loop: the loudness Apple Music brings songs to.",
+  "%s LUFS sur toute la boucle, la valeur que tu choisis.": "%s LUFS over the whole loop, the value you pick.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "The target loudness, in LUFS: closer to 0 is louder. One target per project, the same in Mix and when you share. Auto (%1$s LUFS, your style's loudness) and Club (%2$s LUFS) are measured on the loudest passage; %3$s over the whole song. If the sound would get crushed, the app stops before and tells you.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "The target loudness, in LUFS: closer to 0 is louder. One target per project, the same in Mix and when you share. Auto (%1$s LUFS, your style's loudness) and Club (%2$s LUFS) are measured on the loudest passage; %3$s over the whole loop. If the sound would get crushed, the app stops before and tells you.",
+  "Streaming (−14 LUFS)": "Streaming (−14 LUFS)",
+  "Apple Music (−16)": "Apple Music (−16)",
+  "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "Raise the slider of what must be heard, lower what gets in the way. Under “Output”, a word judges the final volume: “Good” or “Loud and clean” means ready to share; “Clipping” means lower the output. “Put all back to normal” brings back the starting volumes.",
+  "Tout remettre à normal": "Put all back to normal",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », le bouton s'appelle %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "The app splits a song into 4 tracks (drums, bass, vocals, the rest). Under the song, “%1$s” (in the library, under “%2$s”, the button is called %3$s): pick pieces and put them on your pads, your Live or a track. Or play passages in the Live's Remix cells.",
+  "Volume et crête : en cours de mesure, attends un instant": "Volume and peak: being measured, wait a moment",
+  "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · peak being measured: wait a moment",
+  "Ouvrir l'écran du réglage": "Open the setting's screen",
+  "Ouvrir l'écran : %s": "Open the screen: %s",
+  "Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension.": "Sets where the filter cuts: lower, the sound gets dull; higher, it gets bright again. Moving it while it plays builds tension."
+}

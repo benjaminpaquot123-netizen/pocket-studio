@@ -606,7 +606,7 @@ fun ShareSheetContent(
                         if (details && !simple) {
                             Text(
                                 // Tour 9, F121 (seat t9-22): the reading is the one heard while listening, not the file's.
-                                shareSigned(shareLevelDetails(lufs, ui.lufs, ui.truePeakDb)),
+                                shareSigned(shareLevelDetails(lufs, ui.lufs, ui.truePeakDb, ui.playing)),
                                 style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextSecondary, modifier = Modifier.testTag("share_loudness_details"),
                             )
                         }
@@ -1197,14 +1197,16 @@ internal fun shareDoneLine(export: com.pocketstudio.app.rhythm.ExportUi, project
 /**
  * The figures under « détails »: [heard] while listening with its [peak], else the volume aimed at ([lufs]).
  * T12-79: a peak not measured yet is said in words, with the button that measures it, never by a bare « — ».
+ * AIDE-MESURE: [playing] already, its button reads « Arrêter »: the words say to wait instead.
  */
-private fun shareLevelDetails(lufs: Double, heard: Double?, peak: Double?): String {
+private fun shareLevelDetails(lufs: Double, heard: Double?, peak: Double?, playing: Boolean): String {
     val level = LoudnessTargets.format(heard ?: lufs)
     val top = peak?.let { LoudnessTargets.format(it) }
     return when {
         heard != null && top != null -> tr("Mesuré pendant l'écoute : %s LUFS · crête %s dBTP", level, top)
         heard != null -> tr("Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée", level)
         top != null -> tr("%s LUFS · crête %s dBTP", level, top)
+        playing -> tr("%s LUFS · crête en cours de mesure : attends un instant", level)
         else -> tr("%s LUFS · crête : touche « Écouter » pour la mesurer", level)
     }
 }

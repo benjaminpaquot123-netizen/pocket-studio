@@ -150,10 +150,16 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
-                // New packs or richer versions published: one touch brings them all.
-                AllPacksNews(ui, actions)
-                // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
-                StylePackOffer(ui, actions)
+                // T15-Hb1: news that comes while one reads (the catalogue downloaded after the opening) never pushes the
+                // list down under the finger: it then goes under the sounds, above the packs.
+                val newsAtTop = androidx.compose.runtime.remember { ui.packs.index is IndexState.Ready }
+                val news: @Composable () -> Unit = {
+                    // New packs or richer versions published: one touch brings them all.
+                    AllPacksNews(ui, actions)
+                    // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
+                    StylePackOffer(ui, actions)
+                }
+                if (newsAtTop) news()
                 // Audit ultra round 1, n° 3 (two testers looked here for their song's voice): the songs separated
                 // on the phone, each one touch from its cut screen (the pieces then come back as sounds).
                 if (ui.songs.isNotEmpty()) SeparatedSongs(ui.songs, actions.cutSong)
@@ -216,6 +222,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", ui.target),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
+                if (!newsAtTop) news()
                 PackList(ui, actions, show = { name ->
                     // Audit ultra round 1, n° 12: a pack on the phone shows its sounds (the search, at the top).
                     searchAsked = name
@@ -478,7 +485,7 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
             IndexState.Unavailable -> Text(tr("Aucun pack à télécharger : les sons intégrés sont tous là, prêts à servir."), color = Neon.TextSecondary)
             is IndexState.Failed -> Text(index.message, color = Neon.Amber)
             is IndexState.Ready -> {
-                Text(tr("À télécharger seulement si tu veux ; chaque pack se supprime d'un geste pour libérer la place."),
+                Text(tr("À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 val all = packs.toDownload
                 if (all.isNotEmpty() && packs.queue == null) {

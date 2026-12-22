@@ -144,7 +144,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (« Basse 808 ») : Fa1 sous les 4 premiers kicks, Fa2 sous le 5e, notes courtes. « Copier » : Fa, Fa, puis Mi♭ et Ré♭ (VII et VI), le long de la gamme.",
+          "textPro": "À toi : crée la piste Basse (« 808 ») : Fa1 sous les 4 premiers kicks, Fa2 sous le 5e, notes courtes. « Copier » : Fa, Fa, puis Mi♭ et Ré♭ (VII et VI), le long de la gamme.",
           "check": "notes:bass",
           "length": 16,
           "spot": "notes.track",

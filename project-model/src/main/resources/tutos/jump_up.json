@@ -130,7 +130,7 @@
         {
           "id": "hat_vel",
           "levels": "p",
-          "text": "À toi : sur le pad « Charley », mesure 1, mets en « Doux » les 4 coups sur les temps (les cases numérotées 1, 2, 3, 4) : appui long sur le coup, puis « Doux ». Puis « Copier sur les mesures suivantes » : la mesure 2 se balance pareil. Ceux entre les temps restent « Fort ».",
+          "text": "À toi : sur le pad « Charley », mesure 1, mets en « Doux » les 4 coups sur les temps (cases 1, 5, 9, 13) : appui long sur le coup, puis « Doux ». Puis « Copier sur les mesures suivantes » : la mesure 2 se balance pareil. Ceux entre les temps restent « Fort ».",
           "check": "velocity:hat",
           "spot": "rhythm.pattern",
           "target": "hat",

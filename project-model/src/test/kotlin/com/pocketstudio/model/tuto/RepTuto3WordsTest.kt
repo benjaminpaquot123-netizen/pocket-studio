@@ -95,11 +95,11 @@ class RepTuto3WordsTest {
         none("other words", (tuto("tr") + ("guide.json" to guide("tr"))).flatMap { (f, m) -> m.values.filter { v -> wrong.any { it.containsMatchIn(v) } }.map { "$f: $it" } })
     }
 
-    /** TUTOA-49: the Dutch texts name things as the app does (« Zang », « Galm », « loop ») and « antwoordt op de ». */
+    /** TUTOA-49: the Dutch texts name things as the app does (« Zang », « Galm », « loop »). The guide's come from make_guides.py (its test holds them). */
     @Test
     fun theDutchTextsUseTheAppsWords() {
         val wrong = listOf(Regex("(?<!gated )\\b[Rr]everb"), Regex("tabblad ‘Stem’"), Regex("\\b[Ll]us\\b"))
-        none("other words", (tuto("nl") + ("guide.json" to guide("nl"))).flatMap { (f, m) -> m.values.filter { v -> wrong.any { it.containsMatchIn(v) } }.map { "$f: $it" } })
+        none("other words", tuto("nl").flatMap { (f, m) -> m.values.filter { v -> wrong.any { it.containsMatchIn(v) } }.map { "$f: $it" } })
     }
 
     /** T12-24: « nappe » is « خلفية هادئة » in Arabic, as in the rest of the app; « باد » stays the pad one taps. */

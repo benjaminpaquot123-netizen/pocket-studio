@@ -58,6 +58,7 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import tarfile
@@ -207,7 +208,8 @@ GRADLE_RED, JUNIT = "selftest-gradle-echecs.txt", "junit.tar.gz"
 # The repository's real documents that the self-test's own Python tests read (corrections.tsv, read too, is left out: the
 # portal's traces write it).
 SELFTEST_READS = ("docs/audits/ultra/verdicts.tsv", "docs/audits/ultra/carte-ecrans.tsv", "docs/AIDE-FUSIONS-TESTS.md",
-                  "docs/audits/GABARIT-RAPPORT-TESTEUR.md", "docs/audits/ultra/tour-5-")
+                  "docs/audits/GABARIT-RAPPORT-TESTEUR.md", "docs/audits/ultra/tour-5-",
+                  "docs/audits/ultra/tour-6-portail3-rapport.md")
 # The gate's own knobs that change where a step waits, never what it plays (PS_TOY_: the tests' stand-ins). Every other
 # PS_ variable is taken out of a piece's environment.
 KEPT = ("PS_GRADLE_LOCK", "PS_MEM_MIN_GB", "PS_STALL_MIN", "PS_SELFTEST_LOAD", "PS_INTEGRATION", "PS_PAQUET_DATE", "PS_TOY_")
@@ -406,6 +408,7 @@ def piece_fault(branch, piece, cmds, head, code):
             if fault:
                 return fault, False
         took = next((line[7:] for line in said if line.startswith("duree: ")), "?")
+        took += "".join(f", test de charge réglé à {line[8:]}" for line in said if line.startswith("charge: "))
         took += ", mode boost" if any(line.startswith("boost: ") for line in said) else ""
     if subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", played_on, head], capture_output=True).returncode != 0:
         return f"joué sur un commit absent du paquet ({played_on[:9]})", False
@@ -452,6 +455,12 @@ def lines_gone(branch, base, head):
             for line, sha in gone.items() if line.startswith("zone: ") or line.split(" ", 3)[-1] not in empty]
 
 
+def replay_touched(name, before):
+    """A file of a replay that was already there: taken off or changed, it proves less. (A new replay only adds.)"""
+    m = re.match(re.escape(REPLAYS) + r"/([^_/][^/]*)/", name)
+    return bool(m) and git("rev-parse", "-q", "--verify", f"{before}:{REPLAYS}/{m.group(1)}") is not None
+
+
 def packet_faults(branch, card, base, head):
     """The card against the history: every zone of the packet is on the card, merged, and traced; no other
     code came in, save the integration's own and the corrections the card tells."""
@@ -469,10 +478,10 @@ def packet_faults(branch, card, base, head):
         second = git("rev-parse", "-q", "--verify", f"{sha}^2")
         if second and subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", second, base], capture_output=True).returncode == 0:
             # The integration merged into the packet: only what the merge itself wrote (a conflict settled by hand) is new.
-            moved = read_git("une fusion de l'intégration", "show", "--remerge-diff", "--format=", "--name-only", sha, "--", ".", ":!docs").split("\n")
+            moved = read_git("une fusion de l'intégration", "show", "--remerge-diff", "--format=", "--name-only", sha).splitlines()
         else:
-            moved = read_git("le code d'un commit du paquet", "diff", "--name-only", "--no-renames", f"{sha}^1", sha, "--", ".", ":!docs").split("\n")
-        moved = [n for n in moved if n]
+            moved = read_git("le code d'un commit du paquet", "diff", "--name-only", "--no-renames", f"{sha}^1", sha).splitlines()
+        moved = [n for n in moved if n and (not n.startswith("docs/") or replay_touched(n, f"{sha}^1"))]
         if not moved:
             continue
         if second and subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", f"{sha}^1", base], capture_output=True).returncode == 0:
@@ -483,7 +492,7 @@ def packet_faults(branch, card, base, head):
         if why:
             say(f"correction directe {sha[:9]} déclarée dans la fiche : {why}")
         else:
-            out.append(f"le commit {sha[:9]} (« {subject} ») change du code ({moved[0]}) sans relecture ni portail : le passer par "
+            out.append(f"le commit {sha[:9]} (« {subject} ») change du code ou un rejeu ({moved[0]}) sans relecture ni portail : le passer par "
                        f"une zone, ou le déclarer dans {card_path(branch)} (« correction: {sha[:9]} <raison> »)")
     none = empty_filters(head, [f for _, _, f in card["filtres"]])
     if none:
@@ -567,7 +576,7 @@ def push_stamp(branch, piece, folder, head, verdict, code):
 
 def piece_env(**more):
     env = {k: v for k, v in os.environ.items()
-           if not (k.startswith(("PS_", "ORG_GRADLE_PROJECT_")) or k == "GRADLE_ARGS") or k.startswith(KEPT)}
+           if not (k.startswith(("PS_", "ORG_GRADLE_PROJECT_")) or k in ("GRADLE_ARGS", "langues")) or k.startswith(KEPT)}
     if env.get("PS_SELFTEST_LOAD") == "0":  # (the self-test without its load test: not the whole piece)
         del env["PS_SELFTEST_LOAD"]
     env["GRADLE_OPTS"] = (env.get("GRADLE_OPTS", "") + " -Dorg.gradle.caching=false").strip()
@@ -582,7 +591,29 @@ def forget_old_results():
     """The tests read documents (docs/) that Gradle does not know as their inputs: results left here by an earlier
     play would answer « up to date » for a test that never read today's text. (Its cache: piece_env, GRADLE_OPTS.)"""
     for folder in glob.glob(os.path.join(glob.escape(ROOT), "*", "build", "test-results")):
-        shutil.rmtree(folder)
+        try:
+            shutil.rmtree(folder)
+        except OSError as e:
+            raise Stop(2, f"REFUSÉ : les anciens résultats de tests de cet atelier ne s'effacent pas ({e}).")
+
+
+def back_to(head):
+    """The workshop back on this commit, local traces dropped; the registry's rows not committed yet (the portal's
+    refusals) are kept. False when git refuses."""
+    path = "docs/audits/registre-echecs.tsv"
+    kept, full = "", os.path.join(ROOT, path)
+    if git("status", "--porcelain", "--", path):
+        with open(full, encoding="utf-8") as f:
+            now = f.read().splitlines(keepends=True)
+        old = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{path}"], capture_output=True, text=True).stdout.splitlines(keepends=True)
+        if now[:len(old)] != old or git("checkout", "-q", "HEAD", "--", path) is None:
+            return False
+        kept = "".join(now[len(old):])
+    done = git("reset", "-q", "--keep", head) is not None
+    if kept:
+        with open(full, "a", encoding="utf-8") as f:
+            f.write(kept)
+    return done
 
 
 def play_traces(branch, card, head, code, log):
@@ -610,15 +641,28 @@ def play_traces(branch, card, head, code, log):
         rank[(t, z)] = rank.get((t, z), 0) + 1
         if not traced("HEAD", t, z, m):
             passes.setdefault((rank[(t, z)], t), []).append((z, m))
+    put, none = {}, "0" * 40  # (what this piece itself wrote on a branch: only that is ever taken back)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # (so that the branches come back then too)
     try:
         for (_, tour), zones in sorted(passes.items(), key=lambda p: p[0][0]):
             for z, m in zones:
-                git("update-ref", f"refs/heads/eq/{tour}-{z}", f"{m}^2")
+                name, to = f"eq/{tour}-{z}", git("rev-parse", f"{m}^2")
+                now = put.get(name, was[name])
+                if now == to:
+                    continue
+                if git("update-ref", f"refs/heads/{name}", to, now or none) is None:
+                    raise Stop(2, f"REFUSÉ : la branche locale {name} a bougé pendant les traces : rejouer {TRACES}.")
+                put[name] = to
             if not trace_pass(branch, card, before, tour, zones, log):
                 return False
     finally:
-        for name, merged in heads.items():
-            git("update-ref", f"refs/heads/{name}", was[name] or merged[-1])
+        for name, to in put.items():
+            back = ("update-ref", f"refs/heads/{name}", was[name], to) if was[name] else ("update-ref", "-d", f"refs/heads/{name}", to)
+            if git(*back) is None:
+                say(f"la branche locale {name} a bougé pendant les traces : laissée où elle est")
+        for name in was:
+            if name not in put and (git("rev-parse", "-q", "--verify", f"refs/heads/{name}") or None) != was[name]:
+                say(f"la branche locale {name} a bougé pendant les traces : laissée où elle est")
     return True
 
 
@@ -691,20 +735,22 @@ def play(piece, branch):
         if piece == TRACES:
             if not green:
                 subprocess.run(["git", "-C", ROOT, "merge", "--abort"], capture_output=True)
-                if subprocess.run(["git", "-C", ROOT, "reset", "-q", "--keep", head]).returncode != 0:
+                if not back_to(head):
                     raise Stop(2, f"REFUSÉ : traces rouges, et le retour à {head[:9]} perdrait des changements : à régler à la main.\n" + last_lines(said, "rouge : "))
             elif tampon_line("code").strip() != code:
                 raise Stop(2, "REFUSÉ : les traces ont changé du code : rien n'est poussé.")
             else:
                 r = subprocess.run(["git", "-C", ROOT, "push", "-q", "origin", f"HEAD:refs/heads/{branch}"], capture_output=True, text=True)
                 if r.returncode != 0:
-                    subprocess.run(["git", "-C", ROOT, "reset", "-q", "--keep", head])
+                    back_to(head)
                     raise Stop(2, f"REFUSÉ : la tête du paquet a bougé pendant les traces, rien n'est poussé ({(r.stderr.strip().splitlines() or ['git push'])[-1]}).")
             before = tampon_line("empreinte")
         seconds = int(time.time() - t)
+        load = piece_env().get("PS_SELFTEST_LOAD")
         with open(os.path.join(folder, "joue.txt"), "w", encoding="utf-8") as f:
             f.write("".join(f"joue: {shlex.join(c)}\n" for c in pieces[piece]) + f"duree: {seconds} s\n"
-                    + ("boost: actif (PS_JUGE_BOOST)\n" if piece == TRACES and boost() else ""))
+                    + ("boost: actif (PS_JUGE_BOOST)\n" if piece == TRACES and boost() else "")
+                    + (f"charge: {load}\n" if piece.startswith("rejeux-") and load else ""))
         mark = os.path.join(work, "empreinte")
         with open(mark, "w", encoding="utf-8") as f:
             f.write(before)

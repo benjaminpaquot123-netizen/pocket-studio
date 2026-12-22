@@ -105,6 +105,16 @@ class RelancesTest(unittest.TestCase):
         self.assertIn("sauté ou absent à la tentative 2 : toujours un rouge", out)
         self.assertIn("2 test(s) rouge(s)", out)
 
+    def test_a_green_rerun_in_between_does_not_clear_an_older_red(self):
+        for last in ({"u": ""}, {"u": "", "t": SKIP}, {"u": "", "t": ""}):
+            with self.subTest(last=last):
+                self.attempt(1, 3, "a.One", True, t=RED.format("boom"), u="")
+                self.attempt(2, 3, "a.One", True, t=FLAKY.format("late"), u=RED.format("other"))
+                self.attempt(3, 3, "a.One", False, **last)
+                out = self.read(GH_ATTEMPTS="3")
+                self.assertIn(("INSTABLE" if last.get("t") == "" else "ROUGE") + " a.One#t", out)
+                self.assertIn("INSTABLE a.One#u", out)
+
     def test_red_then_skipped_inside_its_job_stays_red(self):
         self.attempt(1, 3, "a.One", True, t=FLAKY.format("late") + SKIP)
         out = self.read()

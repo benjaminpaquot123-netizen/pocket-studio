@@ -39,6 +39,7 @@ class Toy(unittest.TestCase):
         self.write("scripts/bench/portail-paquet.txt", "paquet: 12\n")
         self.write("docs/audits/ultra/rejeux/r1/oracle.txt", "oracle\n")
         self.write("commun.txt", FIVE)
+        self.write("voisin.txt", "voisin\n")
         self.write("app/src/test/java/p/MienTest.kt", "package p\nclass MienTest {\n    @Test\n    fun itHolds() {}\n}\n")
         self.commit("the bench")
 
@@ -259,6 +260,20 @@ class AfterReview(Toy):
 
     def test_a_reviewed_file_dropped_is_refused(self):
         self.everywhere(self.shell(["rm", "-q", "app/mien.kt"]), "app/mien.kt", "commun.txt")
+
+    def test_a_mode_changed_after_the_review_is_refused(self):
+        """The text is the merge's, only the mode was set by hand."""
+        self.everywhere(self.shell(["update-index", "--chmod=+x", "commun.txt"], ["checkout-index", "-f", "commun.txt"]), "commun.txt", "app/")
+
+    def test_a_mode_the_integration_changed_passes(self):
+        moves = self.integration_moves
+
+        def with_mode():
+            os.chmod(self.path("commun.txt"), 0o755)
+            os.chmod(self.path("voisin.txt"), 0o755)
+            moves()
+        self.integration_moves = with_mode
+        self.accepted()
 
 
 class BenchPath(Toy):

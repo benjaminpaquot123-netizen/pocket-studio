@@ -799,9 +799,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-104 (gêne) « Trop d'instruments à la fois… Retire un instrument d'une autre piste » : je le retire, l'instrument refusé reste muet, et le message revient
 - Écran : Mes pistes, « Instruments réels » (gros instruments, près des 200 Mo).
-- Gestes : choisir un instrument de trop ; lire le message ; supprimer l'autre piste, ou la remettre sur le synthé.
+- Gestes : plusieurs pistes ou couches avec de gros instruments différents (rare : il en faut environ cinq des plus lourds) ; choisir un instrument de trop ; lire le message ; supprimer une autre piste, ou la remettre sur le synthé.
 - Vu : piste supprimée : le même message revient ; piste remise sur le synthé : rien n'est dit. Dans les deux cas l'instrument voulu garde son son de synthé jusqu'à ce qu'on le choisisse à nouveau.
-- Cause : `removeTrack` (RVM:1264) recharge les instruments sans avoir libéré celui de la piste supprimée (`releaseUnusedMulti` jamais appelé ; `loadMultiBanks` RVM:3307 le compte encore) ; `selectSynthEngine` (RVM:3221), `use808` (RVM:3389) et `applySynthPreset` (RVM:9773) libèrent sans relancer `loadMultiBanks`.
+- Cause : `removeTrack` (RVM:1264) et `removeFirstTrack` (RVM:1282-1290, lu) rechargent les instruments sans avoir libéré celui de la piste supprimée (`releaseUnusedMulti` jamais appelé ; `loadMultiBanks` RVM:3307 le compte encore) ; `selectSynthEngine` (RVM:3221), `use808` (RVM:3389) et `applySynthPreset` (RVM:9773) libèrent sans relancer `loadMultiBanks`. Le test atteint la limite avec des instruments factices de 120 Mo.
 - Acceptation : quand je retire un instrument comme le message le demande, l'instrument refusé se met à jouer et le message ne revient pas.
 - Test rouge : `Cherche18RythmeInstrumentsTest#theOtherTrackDeletedTheRefusedInstrumentPlays`, `Cherche18RythmeInstrumentsTest#theOtherTrackBackOnTheSynthTheRefusedInstrumentPlays` (témoin vert : `Cherche18RythmeInstrumentsTest#control_roomMadeThenTheInstrumentChosenAgainPlays`)
 
@@ -816,9 +816,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-106 (gêne) « Enregistrer » des Courbes n'enregistre ni les réglages rapides, ni le pad XY, ni les réglages du synthé, sans le dire
 - Écran : Mix, carte « Courbes ».
 - Gestes : « Enregistrer », ▶, tourner un réglage rapide (ou un réglage du synthé).
-- Vu : rien ne s'écrit et rien n'est dit, alors que la carte promet « bouge un réglage : il s'enregistre pas à pas sur la boucle » et propose ces réglages dans sa liste.
-- Cause : `recordAutomation` (RVM:6469) n'est appelé ni par `setMacros` (RVM:9245), ni par `setSynthParam` (RVM:9760), ni par `setPlaitsParam` (RVM:3416 ; lu, pas joué) ; les cibles MACRO, SYNTH et PLAITS existent.
-- Acceptation : tout réglage que la liste des courbes propose s'enregistre quand je le bouge.
+- Vu : rien ne s'écrit et rien n'est dit, alors que la carte promet « bouge un réglage : il s'enregistre pas à pas sur la boucle ». Les réglages du synthé ont pourtant une courbe (appui long, « Automatiser »).
+- Cause : `recordAutomation` (RVM:6469) n'est appelé ni par `setMacros` (RVM:9245), ni par `setSynthParam` (RVM:9760), ni par `setPlaitsParam` (RVM:3416 ; lu, pas joué).
+- Acceptation : quand « Enregistrer » est allumé, un réglage rapide ou un réglage du synthé que je bouge s'écrit sur sa courbe, ou l'appli me dit qu'il ne s'enregistre pas.
 - Test rouge : `Cherche18RythmePartiesTest#aQuickKnobTurnedIsRecorded`, `Cherche18RythmePartiesTest#aSynthKnobTurnedIsRecorded` (témoin vert : `Cherche18RythmePartiesTest#control_aPanTurnedIsRecorded`)
 
 ### C18-rythme-107 (gêne) La piste ajoutée après la suppression de la première est muette là où l'ancienne l'était
@@ -832,7 +832,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-108 (gêne) Dupliquer une partie oublie son passage de la chanson
 - Écran : Live et parties, « Dupliquer » / « + Copie ».
 - Gestes : mettre un passage de la chanson dans la case Remix de la partie A ; dupliquer A ; ▶.
-- Vu : la batterie et les notes suivent, le passage non : la copie joue la chanson entière.
+- Vu : la batterie et les notes suivent, le passage non : la copie joue la chanson entière, et sa case du Live est dite vide.
 - Cause : `copySceneTo` (PM/Scenes.kt, vers 394-408) ne copie pas `remix.cells` ; déplacer une partie, lui, l'emmène (RVM:3744, 3773).
 - Acceptation : la copie d'une partie joue le même passage de la chanson que l'original.
 - Test rouge : `Cherche18RythmePartiesTest#aPartCopiedKeepsItsPassage`
@@ -849,15 +849,15 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Live, haut-parleur d'une colonne.
 - Gestes : couper « Synthé » dans Mix ; toucher le haut-parleur de sa colonne dans le Live.
 - Vu : « « inst:0 » était coupé dans Mix : il joue de nouveau. »
-- Cause : `liveColumnName` (RVM:4795-4801) cherche la première piste dans `p.tracks`, où elle n'est jamais, et rend la clé brute.
+- Cause : `liveColumnName` (RVM:4793-4799) cherche la première piste dans `p.tracks`, où elle n'est jamais, et rend la clé brute.
 - Acceptation : le message dit le nom de ma piste.
 - Test rouge : `Cherche18RythmePartiesTest#theFirstTrackGivenBackIsNamed` (témoin vert : `Cherche18RythmePartiesTest#control_theDrumsGivenBackAreNamed`)
 
 ### C18-rythme-111 (détail) Une courbe « Sur toute la partie » garde son ancienne longueur quand la mesure change
 - Écran : Mix, carte « Courbes » ; réglage de la mesure.
 - Gestes : partie de 4 mesures en 4/4 avec une courbe « Sur toute la partie » ; passer en 3/4.
-- Vu : la partie dure 48 pas, la courbe 64 : elle glisse un peu plus à chaque tour.
-- Cause : `withBeatsPerBar` (PM/Arrangement.kt:529) convertit batterie, notes, 303 et sons, pas `AutomationLane.loopSteps` (Automation.kt:200).
+- Vu : la partie dure 48 pas, la courbe 64 : quand la partie tourne en boucle, elle glisse un peu plus à chaque tour ; jouée une fois, elle est coupée avant sa fin.
+- Cause : `withBeatsPerBar` (PM/Scenes.kt:529) convertit batterie, notes, 303 et sons, pas `AutomationLane.loopSteps` (Automation.kt:200).
 - Acceptation : après un changement de mesure, la courbe dure toujours toute la partie.
 - Test rouge : `Cherche18RythmeModelPistesTest#aCurveOverTheWholePartFollowsTheNewMetre` (témoin vert : `Cherche18RythmeModelPistesTest#control_theMelodyFollowsTheNewMetre`)
 

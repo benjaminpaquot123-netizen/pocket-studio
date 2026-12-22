@@ -183,4 +183,47 @@ class RepT17MixBarHeightTest {
             assertTrue("something to keep: $now, the bar is $tall dp tall", tall < 2 * 48f)
         }
     }
+
+    /**
+     * Third reading, n° 10, 12, 13: in the row, « Garder ce que je viens de jouer » is an icon and its word, and an empty
+     * take says so in a word too; at 200 % the bar still takes one line, not a second one always kept over the keys.
+     */
+    @Test
+    @Config(qualifiers = "w392dp-h852dp-hdpi")
+    fun theSquareInTheRowSaysItsWord() {
+        var case by mutableStateOf(Case("Enregistrer ma mélodie", false, 336, 1f, true, Lang.FR))
+        var empty by mutableStateOf(false)
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, case.scale)) {
+                PocketStudioTheme {
+                    key(case) {
+                        Column(Modifier.width(case.width.dp).testTag("bar_box")) {
+                            RecordBar(RecordBarUi(null, tr(case.label), canKeepPlayed = true, empty = empty, help = if (case.help) Help("?", "?") else null), RecordBarActions(), compact = case.compact)
+                        }
+                    }
+                }
+            }
+        }
+        val mute = ArrayList<String>()
+        for (lang in listOf(Lang.FR, Lang.DE, Lang.EN)) for (w in listOf(336, 360)) for (s in listOf(1f, 1.3f, 2f)) for (compact in listOf(false, true)) {
+            if (compact && s == 2f) continue // lying down or Rythme in huge text: the words on their own line (RECBAR-48)
+            I18n.lang = lang
+            empty = false
+            case = Case(if (compact) "Enregistrer mes pads" else "Enregistrer ma mélodie", compact, w, s, !compact, lang)
+            compose.waitForIdle()
+            val row = compose.onNodeWithTag("record_bar").getUnclippedBoundsInRoot()
+            val box = compose.onNodeWithTag("bar_box").getUnclippedBoundsInRoot()
+            if (box.bottom - box.top > row.bottom - row.top + 1.dp) mute += "$case: a second line, ${box.bottom - box.top}"
+            for ((now, tag) in listOf(false to "keep_word", true to "empty_word")) {
+                empty = now
+                compose.waitForIdle()
+                val word = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
+                val whole = compose.onAllNodes(androidx.compose.ui.test.hasText(tr("Garder ce que je viens de jouer"), substring = true) , useUnmergedTree = true).fetchSemanticsNodes()
+                if (word.isEmpty() && whole.isEmpty()) mute += "$case: no $tag"
+                if (word.isNotEmpty() && word[0].boundsInRoot.let { it.width < 1f || it.height < 1f }) mute += "$case: $tag has no room"
+            }
+        }
+        assertEquals("${mute.size}: ${mute.take(6)}", 0, mute.size)
+    }
 }

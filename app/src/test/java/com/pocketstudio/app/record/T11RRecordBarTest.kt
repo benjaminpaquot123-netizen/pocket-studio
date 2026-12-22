@@ -9,6 +9,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -99,10 +104,13 @@ class T11RRecordBarTest {
 
     @Composable private fun idle() = RecordBar(RecordBarUi(null, tr("Enregistrer ma mélodie"), canKeepPlayed = true, help = com.pocketstudio.ui.Help("?", "?")), RecordBarActions())
 
-    /** « Garder ce que je viens de jouer »: read in full, or (lot REP-T17-MIX) the square in the row that says its whole name. */
+    /** « Garder ce que je viens de jouer »: read in full, or (lot REP-T17-MIX) its icon and its word in the row, 48 dp at least. */
     private fun assertKeepSaid() {
-        val said = compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(tr("Garder ce que je viens de jouer")) and hasAnyAncestor(hasTestTag("record_bar")), useUnmergedTree = true)
-        if (said.fetchSemanticsNodes().isEmpty()) assertReadInFull("keep_played")
+        val word = compose.onAllNodes(hasTestTag("keep_word") and hasAnyAncestor(hasTestTag("record_bar")), useUnmergedTree = true)
+        if (word.fetchSemanticsNodes().isEmpty()) return assertReadInFull("keep_played")
+        word[0].assertIsDisplayed()
+        compose.onNodeWithTag("keep_played").assertIsDisplayed().assertContentDescriptionEquals(tr("Garder ce que je viens de jouer"))
+            .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
     }
 
     @Test fun keysBarAt130() {

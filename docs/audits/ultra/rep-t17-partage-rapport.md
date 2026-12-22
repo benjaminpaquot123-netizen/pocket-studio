@@ -1,6 +1,6 @@
 # REP-T17-PARTAGE : rapport
 
-Branche `eq/rep-t17-partage`, code `09f8de07` (intégration `340f3476`, `eq/rep-t17-prises` `4f0a536e` et `eq/rep-aide` `6b72ab23` fusionnées). État : neuf points « tenté », un « déjà fait », une moitié de T17-83 non prise.
+Branche `eq/rep-t17-partage`, code `09f8de07`, tête fusionnée `54f93b36` (intégration `340f3476`, `eq/rep-t17-prises` `4f0a536e` et `eq/rep-aide` `6b72ab23` fusionnées). État : neuf points « tenté », un « déjà fait », une moitié de T17-83 non prise.
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |

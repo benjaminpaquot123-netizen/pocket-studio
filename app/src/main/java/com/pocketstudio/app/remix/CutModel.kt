@@ -516,7 +516,11 @@ class CutModel(
         cuts = before
         // The passage that follows goes back with the piece it comes from.
         follow = followed?.takeIf { it.stem == stem }
-            ?: following()?.let { f -> before.of(f.from)?.span?.let { f.copy(piece = CutPiece(it.start, it.end)) } ?: f }
+            ?: following()?.let { f ->
+                val was = followed?.takeIf { it.stem == f.from }?.piece ?: before.of(f.from)?.span ?: f.piece
+                val own = before.of(stem)?.span
+                if (own != null && own.start == was.start && own.end == was.end) null else f.copy(piece = CutPiece(was.start, was.end))
+            }
         save()
     }
 

@@ -117,6 +117,8 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
     keepj="$dir/_journaux/$id"
     rm -rf "${keepj:?}"; mkdir -p "$keepj"
     cp "$run/$s/journal.txt" "$run/$s/rejeu.txt" "$run/$s/start.txt" "$keepj/" 2>/dev/null || true
+    # The lot goes on exit: a kept start.txt names the replay's own folder, still there tomorrow.
+    [ ! -f "$keepj/start.txt" ] || sed -i "s|^rejeu=$lot/|rejeu=$dir/|" "$keepj/start.txt"
     if [ "$verdict" = "oracle tenu" ]; then
       verdict="$(tag_proof "$lot/$id" "$run/$s/journal.txt")"
     fi
@@ -130,6 +132,7 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
       keep="$dir/_echecs/$(date +%F)/$id"
       mkdir -p "$keep"
       cp "$run/$s/"*.txt "$keep/" 2>/dev/null || true
+      [ ! -f "$keepj/start.txt" ] || cp "$keepj/start.txt" "$keep/"
       # No journal: the seat never started; the bench's own log says why.
       [ -f "$run/$s/journal.txt" ] || tail -40 "$run/gradle.log" > "$keep/gradle-fin.log" 2>/dev/null || true
       echo "  gardé : ${keep#"$root"/}"

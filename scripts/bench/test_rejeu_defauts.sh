@@ -19,7 +19,8 @@ is() { # <label> <expected> <found>
   if [ "$2" = "$3" ]; then ok "$1"; else red "$1 : attendu « $2 », vu « $3 »"; fi
 }
 has() { # <label> <needle> <text>
-  if printf '%s' "$3" | grep -qF -- "$2"; then ok "$1"; else red "$1 : « $2 » absent de : $3"; fi
+  # No « printf | grep -q »: grep leaves at the first match and « pipefail » then reads the broken pipe as « absent ».
+  if [[ "$3" == *"$2"* ]]; then ok "$1"; else red "$1 : « $2 » absent de : $3"; fi
 }
 # The machine's checks answered by stand-ins (disk, daemons, orphans): the test is about the replays.
 printf '#!/usr/bin/env bash\necho Avail; echo 50G\n' > "$t/outils/df"
@@ -91,6 +92,8 @@ is "six à la fois au plus" "lot 6 lot 6 lot 1" "$(tr '\n' ' ' < "$t/lots.txt" |
 is "les 13 verdicts, les mêmes qu'avant" "$(for i in 01 02 03 04 05 06 07 08 09 10 11 12 13; do
   if [ "$i" = 08 ]; then echo "t1-08 : oracle non tenu (« x » absent)"; else echo "t1-$i : oracle tenu"; fi; done)" "$(verdicts)"
 is "un rejeu non tenu rend la commande rouge" 1 "$rc"
+is "la trace gardée nomme le dossier du rejeu, pas la copie effacée" "rejeu=$rejeux/t1-08" \
+  "$(grep -h '^rejeu=' "$rejeux"/_journaux/t1-08/start.txt "$rejeux"/_echecs/*/t1-08/start.txt | sort -u)"
 for f in selftest.ok selftest-resume.txt selftest-chantier.txt junit/banc/TEST-x.xml; do
   if [ -e "$t/garde/$f" ]; then ok "le self-test gardé pour le paquet : $f"; else red "le self-test gardé pour le paquet : $f manque"; fi
 done

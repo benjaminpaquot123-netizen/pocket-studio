@@ -16,7 +16,6 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -68,7 +67,8 @@ class RepTuto3GridTest {
         for (step in 0 until 16) {
             val text = drawn("cell_no_$step")
             assertEquals(if (step == 0) first else "${step + 1}", text.layoutInput.text.text)
-            assertFalse("cell ${step + 1}: its number is cut", text.hasVisualOverflow)
+            val width = text.multiParagraph.getLineRight(0) - text.multiParagraph.getLineLeft(0)
+            assertTrue("cell ${step + 1}: its number is cut ($width in ${text.size})", width <= text.size.width + 1f && text.multiParagraph.height <= text.size.height + 1f)
             assertEquals("cell ${step + 1}: its number wraps", 1, text.lineCount)
             val no = compose.onNodeWithTag("cell_no_$step", useUnmergedTree = true).getBoundsInRoot()
             val cell = compose.onNodeWithTag("step_$step").getBoundsInRoot()

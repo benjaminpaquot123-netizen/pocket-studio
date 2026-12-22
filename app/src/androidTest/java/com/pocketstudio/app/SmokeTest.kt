@@ -2,7 +2,7 @@ package com.pocketstudio.app
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -45,6 +45,7 @@ class SmokeTest {
     val mic: GrantPermissionRule = GrantPermissionRule.grant(android.Manifest.permission.RECORD_AUDIO)
 
     @get:Rule(order = 2)
+    // The v2 rule (INST-ProjectGate): v1 recomposed on the worker that set a flow, off the main thread.
     val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
@@ -85,7 +86,7 @@ class SmokeTest {
         compose.onNodeWithTag("rhythm").assertIsDisplayed()
         compose.onNodeWithTag("top_play").performClick()
         // RealUse.waitFor: on a timeout, it says what the app went through (the CI emulator).
-        runCatching { RealUse.waitFor("the transport", 5) { NativeEngine.currentStep() >= 0 } }.onFailure {
+        runCatching { RealUse.waitFor("the transport", 5, tick = { compose.mainClock.advanceTimeByFrame() }) { NativeEngine.currentStep() >= 0 } }.onFailure {
             throw IllegalStateException("${it.message}\nscreen:\n${RealUse.screenTree(compose)}")
         }
         var heard = false

@@ -119,7 +119,13 @@ fun LiveFx(
                     // (big text, all the tools open) each slider keeps its full height instead of being squeezed or cut.
                     state.page == LivePage.DUB -> Scrolled { DubPage(ui, actions, state, clock) }
                     state.page == LivePage.BUILD -> Scrolled { BuildPage(ui, actions, clock) }
-                    state.page == LivePage.SETTINGS -> Scrolled { SettingsPage(ui.project.liveFx, actions.setFxSettings) }
+                    state.page == LivePage.SETTINGS -> {
+                        // T17-19: back closes the settings, not the Live page.
+                        if (androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current != null) {
+                            androidx.activity.compose.BackHandler { state.page = LivePage.PAD }
+                        }
+                        Scrolled { SettingsPage(ui.project.liveFx, actions.setFxSettings) }
+                    }
                     else -> Scrolled { PadPage(ui, actions, state) }
                 }
             }

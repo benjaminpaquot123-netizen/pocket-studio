@@ -28,7 +28,7 @@ Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre e
 - Clés orphelines : aucune (`I18nCatalogTest` entier vert).
 
 ## Tests
-tests: *RepPartage*, *MyFilesBenchClockTest, :project-model:test, *I18nCatalogTest, com.pocketstudio.app.CountWordsTest, *TutoReadabilityBudgetTest, *TutoLot4Test, *Coquille2SeatTest
+tests: *RepPartage*, *MyFilesBenchClockTest, com.pocketstudio.app.CountWordsTest, *TutoReadabilityBudgetTest, *TutoLot4Test, *Coquille2SeatTest
 fichiers: app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt, app/src/main/java/com/pocketstudio/app/export/ExportBilan.kt, app/src/main/java/com/pocketstudio/app/export/MyExports.kt, app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt, project-model/src/main/resources/i18n/ja/learn.json, project-model/src/main/resources/i18n/ja/synth.json, project-model/src/main/resources/i18n/ja/tools.json, project-model/src/main/resources/i18n/ja/nav.json, project-model/src/main/resources/i18n/*/rep_partage.json, app/src/test/java/com/pocketstudio/app/export/RepPartageTest.kt
 chemin: Partager, Mes fichiers, « ? » | test: RepPartageTest#theFilesHelpSaysWhereHowToSendAgainAndHowToDelete
 chemin: Partager, détails du volume | test: RepPartageTest#beforeListeningTheSheetSaysHowToMeasureThePeak

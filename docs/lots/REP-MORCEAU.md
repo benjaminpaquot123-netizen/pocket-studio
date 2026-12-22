@@ -1,6 +1,6 @@
 # REP-MORCEAU : le Morceau, la frise, le Rythme, les pistes audio
 
-Rôle : CORRECTEUR. Vague 2. Branche `eq/rep-morceau`, partie de la tête de `eq/rep-textes-0` tant que la vague du tour 17 joue, sinon de l'intégration `ccr-80af1a1b-mn0wec` ; fusionner l'intégration avant la relecture. Durée prévue 105 min, prix prévu 11 $.
+Rôle : CORRECTEUR. Vague 2. Branche `eq/rep-morceau`, partie de la tête de `eq/rep-textes-0` tant que la vague du tour 17 joue, sinon de l'intégration `ccr-80af1a1b-mn0wec` ; fusionner l'intégration avant la relecture. Durée prévue 112 min, prix prévu 12 $.
 N'attend pas le tour 17 ; part quand les lots de la vague d'avant qui tiennent les mêmes fichiers sont entrés. Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
 
 ## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
@@ -11,8 +11,9 @@ N'attend pas le tour 17 ; part quand les lots de la vague d'avant qui tiennent l
 5. **T12-30** (détail) Quand je tape un 4e chiffre au tempo, l'appli me dit qu'il est trop grand. Où : A/ui/TempoSheet.kt:77 ignore le 4e chiffre sans rien dire ; « Entre 40 et 300 » est toujours affiché et passe en ambre hors limites (234-242). Tests anciens : Barre5TempoSheetTest, TempoTypingStaysTest.
 6. **REV-L530** (détail) « Versions du morceau » en japonais, allemand, néerlandais ou coréen : la date suit l'ordre de la langue (12/21 et non 21/12 en japonais). Où : A/record/SongVersionsSheet.kt:49 : `dd/MM HH:mm` pour toutes les langues ; « Mes projets » est déjà juste (A/projects/ProjectsScreen.kt:485-497). (Les textes traduits deux fois : sans effet).
 7. **SEA-69** (détail, doute) Quand je compare Structure, Ligne du temps, la barre de lecture et « Mes projets », le nombre de mesures du morceau est le même partout. Où : Trois calculs séparés : A/session/SessionScreen.kt:182 et 520 (`barsOf`), PM/Scenes.kt:690 (`songBars`, arrondi au-dessus : Ligne du temps, A/ui/PlayStrip.kt:103), PM/SongLength.kt:23 (arrondi au-dessous par partie : Mes projets). Même nombre attendu quand chaque partie fait des mesures entières ; aucun test ne compare les ….
+8. **T17-97** (détail, doute) Sur la Ligne du temps, un bloc qui contient des notes les montre. Où : cause non trouvée. Le dessin prend les notes par partie (PM/SongTimeline.kt:42-55) et les trace (A/session/TimelineScreen.kt:1701-1740) : rien lu n'explique le vide.
 
-Détail de chaque ligne : `docs/audits/ultra/prep-reparations/R3-instruments.md`, `R5-morceau-export.md`, `R7-promesses-retours.md` (chercher l'identifiant).
+Détail de chaque ligne : `T17-…` dans `docs/audits/ultra/tri-tour17/TRI.md` ; les autres dans `docs/audits/ultra/prep-reparations/R3-instruments.md`, `R5-morceau-export.md`, `R7-promesses-retours.md` (chercher l'identifiant).
 
 ## Fichiers permis
 `app/src/main/java/com/pocketstudio/app/ui/{NameField,TempoSheet}.kt` ; `app/src/main/java/com/pocketstudio/app/session/{TimelineScreen,SessionScreen}.kt` ; `app/src/main/java/com/pocketstudio/app/record/SongVersionsSheet.kt` ; `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt` ; `app/src/test/java/com/pocketstudio/app/session/{F04TimelineUnfoldedTest,TimelineHitTest}.kt` ; `app/src/test/java/com/pocketstudio/app/ui/{NameFieldTest,Barre5TempoSheetTest,NameFieldKeyboardFocusTest,TempoTypingStaysTest}.kt`

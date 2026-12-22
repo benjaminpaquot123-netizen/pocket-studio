@@ -182,7 +182,9 @@ class Cherche18RemixPassageLongTest {
         val CAP: Long by lazy {
             val source = listOf("../engine", "engine").map { File(it, "src/main/cpp/android/JniBridge.cpp") }.first { it.isFile }.readText()
             val body = source.substringAfter("NativeEngine_stemsExtract(").substringBefore("JNIEXPORT")
-            Regex("""min<jlong>\(count, (\d+)LL \* (\d+)\)""").find(body)?.destructured?.let { (a, b) -> a.toLong() * b.toLong() } ?: Long.MAX_VALUE
+val cap = Regex("""min<jlong>\(count, (\d+)LL \* (\d+)\)""").find(body)?.destructured?.let { (a, b) -> a.toLong() * b.toLong() }
+            check(cap != null || "min" !in body) { "a cap written another way: read it here too" }
+            cap ?: Long.MAX_VALUE
         }
     }
 }

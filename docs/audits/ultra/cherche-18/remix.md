@@ -155,7 +155,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-23 (détail) : l'écoute d'un long passage s'arrête à une minute sans le dire
 - Écran : tableau des pistes. Gestes : choisir 90 secondes, « Écouter ».
-- On voit : le son s'arrête à 60 s ; avec « Boucle », seule la première minute tourne ; aucun mot. L'envoi, lui, n'est pas coupé ici.
+- On voit : le son s'arrête à 60 s ; avec « Boucle », seule la première minute tourne ; aucun mot. L'envoi est coupé au même endroit, pour une autre raison : C18-remix-204.
 - Cause : `remix/StemBoardRouter.kt:169-170` et `:749` (`PLAY_MAX_SECONDS`, limite de mémoire voulue, jamais dite).
 - Acceptation : « J'entends tout le passage choisi, ou l'écran me dit que l'écoute s'arrête à une minute. »
 - Test : `Cherche18RemixRenvoiTest#aLongStretchIsHeardToItsEndOrTheScreenSaysNo`
@@ -1454,6 +1454,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Après « Allonger le morceau », j'entends la chanson jusqu'à sa fin. »
 - Test : `Cherche18RemixPassageDansMorceauTest#theMorceauMadeLongerPlaysTheEndOfTheSong` (témoin vert : `#control_theMorceauMadeLongerWithoutAPassagePlaysTheEndOfTheSong`)
 
+### C18-remix-204 (grave) : un passage de plus d'une minute envoyé dans le morceau est coupé à 60 s, sans un mot
+
+- Écran : Remix, tableau des pistes et écran de coupe. Gestes : chanson séparée, glisser le doigt sur la courbe de la voix sur deux minutes (ou « Découper la chanson » › « Un bout », « Début ici », « Fin ici »), « Dans le morceau ». Pareil vers un pad avec 90 s ; et avec 55 s de la chanson du morceau, à 120, quand elle suit le tempo d'un morceau à 100 (66 s une fois calée).
+- On voit : « « Voix 1 » est sur une nouvelle piste audio, à la mesure 1 » ; la piste s'arrête au bout de 60 s, la suite manque. L'appli annonce pourtant cinq minutes au plus sur une piste et deux sur un pad, et refuse seulement au-delà. L'écoute s'arrête aussi à une minute (C18-remix-23) : elle ne révèle rien. Contournement : couper le passage en bouts de moins d'une minute, les cocher ensemble, « Dans le morceau ».
+- Cause : `engine/src/main/cpp/android/JniBridge.cpp:292-303` (`stemsExtract` rend 60 s au plus par lecture) ; `rhythm/RhythmViewModel.kt:7562-7569` (`StemReading.read`) demande tout en une fois ; `remix/StemBoardRouter.kt:708` (`cutOf`) prend la longueur rendue sans la comparer. Les limites acceptées sont dans `StemBoardRouter.kt:233-239` et `:522-531`, écrites dans `docs/DECISIONS.md:102` et `:217`.
+- Acceptation : « Quand j'envoie un passage de deux minutes dans mon morceau, je l'entends en entier, ou l'appli me dit qu'elle l'a coupé. »
+- Test : `Cherche18RemixPassageLongTest#twoMinutesOfVoiceInTheMorceauLastTwoMinutes`, `#ninetySecondsOnAPadLastNinetySeconds`, `#aPassageUnderAMinuteInASlowerMorceauKeepsItsEnd` (témoins verts : `#control_fortySecondsInTheMorceauLastFortySeconds`, `#control_aShortPassageInASlowerMorceauKeepsItsEnd`). Le faux moteur lit son plafond dans `JniBridge.cpp` : lire en plusieurs fois ou lever le plafond le rend vert ; les gestes à l'écran sont lus, non joués.
+
+### C18-remix-205 (détail) : la poubelle d'une chanson nomme deux fois le morceau ouvert
+
+- Écran : Remix, chansons séparées. Gestes : une chanson jouée par le morceau ouvert et déjà enregistré, rouvrir l'appli dessus, page Remix, toucher la poubelle de la chanson.
+- On voit : « « Boys » joue dans le morceau ouvert, « Mon premier rythme » » : un seul morceau, dit comme deux. Juste après avoir mis la chanson, avant que la liste soit relue, le message est juste. Contournement : aucun besoin, il suffit de la retirer du morceau ouvert.
+- Cause : `remix/RemixScreen.kt:1069` ajoute « le morceau ouvert » à `usedBy`, qui le compte déjà (`remix/StemStore.kt:59-88`, `ProjectCatalog.kt:206-217`) ; `distinct()` compare deux textes différents.
+- Acceptation : « Quand une chanson joue dans mon morceau ouvert, la poubelle me le nomme une seule fois. »
+- Test : `Cherche18RemixPoubelleTest#theOpenProjectIsNamedOnce` (témoin vert : `#aSongPlayedByOneProjectNamesIt`).
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1534,6 +1550,9 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 76. Dupliquer un projet dont la dernière voix attend encore d'être rangée (appli fermée pendant l'enregistrement) : la copie n'a pas cette voix (`PM/ProjectCatalog.kt:113-120` ne copie que `samples/`) ; l'original la garde.
 77. Le nom d'un bout en train d'être écrit se perd si la fenêtre s'en va (même famille que le soupçon 49).
 78. Une deuxième séparation demandée pendant la première ne dit rien ; aucun chemin simple trouvé pour y arriver.
+79. « Sur un pad » refusé faute de pad libre : le bout serait quand même noté « déjà sur un pad », et l'envoi suivant poserait la question à tort (`remix/CutScreen.kt:996`, `:1054` notent avant de savoir). Voisin du soupçon 75.
+80. Atelier : deux fois de suite la même phrase, la deuxième disparaîtrait trop vite, les 6 s ne repartent pas (`remix/WorkshopDock.kt:104-109`, l'effet suit le texte).
+81. « Relancer » une séparation interrompue pendant le téléchargement du modèle de génération : refusée, et l'accès au fichier est rendu (`remix/SeparationService.kt:146-151`, `remix/RemixViewModel.kt:99-105`) ; il faudrait rechoisir la chanson.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

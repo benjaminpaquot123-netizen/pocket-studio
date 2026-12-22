@@ -74,14 +74,22 @@ internal fun PageRow(ui: PadLiveUi, actions: PadLiveActions, onPack: (String) ->
         // (« Uitdaging » lost its line in Dutch): pages and « ? » on top, the pack and « Défi » under them.
         // Lot F43, LP-47: a row too full for the pack's name (LP-25) (Turkish « Défi » at 360 dp squeezed the button
         // to nothing, an empty box between « D » and « ? ») shows the challenge as its star alone (it still says its word).
-        var squeezed by androidx.compose.runtime.remember(maxWidth, com.pocketstudio.model.i18n.I18n.lang) { mutableStateOf(false) }
+        var squeezed by androidx.compose.runtime.remember(maxWidth, com.pocketstudio.model.i18n.I18n.lang, ui.pack) { mutableStateOf(false) }
         val narrow = maxWidth < 290.dp
-        val packMin = with(androidx.compose.ui.platform.LocalDensity.current) { PACK_NAME_MIN.roundToPx() }
+        // T17-84: also when the name, one word under the icon at its smallest, is wider than that (Japanese « Drum & bass »).
+        val name = PadLive.pack(ui.pack)?.let { packName(it) }.orEmpty()
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        val packStyle = MaterialTheme.typography.labelMedium.copy(fontSize = PACK_NAME_SP)
+        val packMin = with(androidx.compose.ui.platform.LocalDensity.current) {
+            val words = if (' ' in name) 0 else measurer.measure(name, packStyle, maxLines = 1, softWrap = false).size.width
+            maxOf(PACK_NAME_MIN.roundToPx(), words + 5.dp.roundToPx())
+        }
         val pages: @Composable () -> Unit = {
             Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 PadLive.PAGE_NAMES.forEachIndexed { page, letter ->
                     val chosen = page == ui.page
-                    val filled = PadLive.filled(ui.pads, page) > 0
+                    // T17-87: a page whose pack comes at the first look is not « vide ».
+                    val filled = PadLive.filled(ui.pads, page) > 0 || page in ui.reserved
                     Box(
                         Modifier.size(width = if (compact) 36.dp else 44.dp, height = 44.dp).clip(RoundedCornerShape(10.dp)).background(if (chosen) Neon.SurfaceHigh else Neon.Surface)
                             .clickable(role = Role.Tab) { actions.setPage(page) }
@@ -166,6 +174,9 @@ private val PACK_WORDS_MIN = 140.dp
 /** LP-25: from this width to [PACK_WORDS_MIN], the pack's name goes whole under its icon (as « Défi » under its star). */
 private val PACK_NAME_MIN = 44.dp
 
+/** The smallest the pack's name gets under its icon. */
+private val PACK_NAME_SP = 8.sp
+
 @Composable
 private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean = false, onPack: (String) -> Unit = {}) {
     var open by rememberSaveable { mutableStateOf(false) }
@@ -196,7 +207,7 @@ private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean 
                     val name = current?.let { packName(it) } ?: tr("Pack…")
                     com.pocketstudio.ui.FitText(
                         name, style = MaterialTheme.typography.labelMedium, color = Neon.TextPrimary, maxLines = if (' ' in name) 2 else 1,
-                        min = 8.sp,
+                        min = PACK_NAME_SP,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     )
                 }
@@ -226,9 +237,13 @@ private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean 
     }
 }
 
+/** What « Annuler » under the pads gives back: a pack's pads (T17-46: and the takes that left with the old ones), or a pad cleared. */
+internal class UndoOffer(val pads: LivePads, val pack: String? = null, val takes: List<String> = emptyList(), val pad: Int? = null)
+
 /**
  * Lot F15, LP-46: a pack chosen, then the pads it brought. « Annuler » (one undo step) gives the pads of before back while
  * nothing else changed since: a failed pack (same pads after the wait), another edit, a tempo change or an undo end the offer.
+ * T17-45: a pad cleared from its settings is offered back the same way.
  */
 @androidx.compose.runtime.Stable
 internal class PackUndo {
@@ -236,8 +251,12 @@ internal class PackUndo {
     private var sawBusy = false
     private var tempo = 0.0
 
-    /** The pack id and the pads it brought, while « Annuler » gives the old ones back. */
-    var offered by mutableStateOf<Pair<String, LivePads>?>(null)
+    /** T17-45: the settings of this pad just closed, over these pads: « Vider » closes them, then empties the pad. */
+    var closed by mutableStateOf<Pair<Int, LivePads>?>(null)
+        private set
+
+    /** What « Annuler » gives back now (null: nothing). */
+    var offered by mutableStateOf<UndoOffer?>(null)
         private set
 
     fun chose(pack: String, pads: LivePads) {
@@ -246,7 +265,28 @@ internal class PackUndo {
         offered = null
     }
 
+    fun closing(pad: Int, pads: LivePads) {
+        closed = pad to pads
+    }
+
+    /** The settings closed without « Vider ». */
+    fun forgetClosed() {
+        closed = null
+    }
+
     fun follow(busy: Boolean, pads: LivePads, canUndo: Boolean, tempoBpm: Double) {
+        val c = closed
+        if (c != null && pads != c.second) {
+            val cleared = pads == c.second.withAt(c.first, null)
+            if (cleared && !canUndo) return
+            closed = null
+            if (cleared) {
+                asked = null
+                offered = UndoOffer(pads, pad = c.first)
+                tempo = tempoBpm
+                return
+            }
+        }
         val a = asked
         if (a != null) {
             if (busy) {
@@ -254,39 +294,73 @@ internal class PackUndo {
                 return
             }
             if (pads != a.second && canUndo) {
-                offered = a.first to pads
+                offered = UndoOffer(pads, pack = a.first, takes = takesGone(a.second, pads))
                 tempo = tempoBpm
                 asked = null
             } else if (sawBusy) asked = null
             return
         }
         val o = offered ?: return
-        if (busy || !canUndo || pads != o.second || tempoBpm != tempo) offered = null
+        if (busy || !canUndo || pads != o.pads || tempoBpm != tempo) offered = null
     }
 
     fun drop() {
         asked = null
         offered = null
     }
+
+    /** « Annuler » would undo something newer: the offer leaves, a pack still on its way keeps its own. */
+    fun withdraw() {
+        offered = null
+    }
 }
+
+/** T17-46: the names of my takes (« Ma prise 1 ») that [before] had and [now] has no more. */
+internal fun takesGone(before: LivePads, now: LivePads): List<String> {
+    val kept = now.all.mapNotNull { it?.file }.toSet()
+    return before.all.filterNotNull().filter { it.file !in kept && isTakeName(it.name) }.map { it.name }.distinct()
+}
+
+private val DIGITS = Regex("\\p{Nd}+")
+
+private fun isTakeName(name: String): Boolean =
+    DIGITS.findAll(name).mapNotNull { it.value.toIntOrNull() }.any { n -> name == tr("Ma prise %d", n) || name == "Ma prise $n" }
+
+/**
+ * T17-87: the pages of a « Live » project that hold nothing yet but fill themselves with their pack as soon as they are
+ * shown (the rule of [PadLiveController.fillShownPage]): they are not said « vide ».
+ */
+internal fun reservedPages(p: com.pocketstudio.model.Project): Set<Int> =
+    if (!p.padLive.home) emptySet()
+    else (1 until PadLive.PAGE_NAMES.size).filter { page ->
+        PadLive.filled(p.live, page) == 0 && p.padLive.packOf(page).isEmpty() && PadLive.FIRST_PACKS.getOrNull(page) != null
+    }.toSet()
 
 /** Lot F15, LP-46: how long « Pads du pack … · Annuler » stays under the pads. */
 internal const val PACK_UNDO_MS = 12_000L
 
-/** Lot F15, LP-46: « Pads du pack Techno · ↶ Annuler », under the pads. */
+/** Lot F15, LP-46: « Pads du pack Techno · ↶ Annuler », under the pads; T17-45: « Pad A2 vidé · ↶ Annuler ». */
 @Composable
-internal fun PackUndoLine(pack: String, undo: () -> Unit) {
+internal fun PackUndoLine(offer: UndoOffer, undo: () -> Unit) {
+    val name = if (offer.pad != null) "clear" else "pack"
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp)
-            .testTag("padlive_pack_offer"),
+            .testTag("padlive_${name}_offer"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        val pack = offer.pack.orEmpty().let { id -> PadLive.pack(id)?.let { packName(it) } ?: id }
+        // Two names at most: the line keeps its two lines under the pads.
+        val takes = offer.takes.take(2).joinToString(", ") + if (offer.takes.size > 2) " +${offer.takes.size - 2}" else ""
         com.pocketstudio.ui.FitText(
-            tr("Pads du pack %s", PadLive.pack(pack)?.let { packName(it) } ?: pack), Modifier.weight(1f),
-            MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 2,
+            when {
+                offer.pad != null -> tr("Pad %s vidé", padName(offer.pad))
+                offer.takes.isNotEmpty() -> tr("Pads du pack %1\$s · retiré aussi : %2\$s", pack, takes)
+                else -> tr("Pads du pack %s", pack)
+            },
+            Modifier.weight(1f), MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 2,
         )
-        androidx.compose.material3.TextButton(onClick = undo, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_pack_undo")) {
+        androidx.compose.material3.TextButton(onClick = undo, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_${name}_undo")) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(18.dp))
             Text(" " + tr("Annuler"), maxLines = 1, fontWeight = FontWeight.Bold, color = Neon.Amber)
         }

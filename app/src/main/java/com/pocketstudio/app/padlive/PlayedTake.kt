@@ -108,7 +108,19 @@ class PlayedTake(private val vm: RhythmViewModel) {
      * that sounds and none comes, so a word says how to start it.
      */
     fun hitWithoutBars() {
-        if (_ui.value == PlayedTakeUi.Armed) _message.value = tr("La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.")
+        if (_ui.value != PlayedTakeUi.Armed) return
+        val said = tr("La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.")
+        hint = said
+        _message.value = said
+    }
+
+    /** T17-130: the word of [hitWithoutBars], while it is worth something. */
+    private var hint: String? = null
+
+    /** T17-130: the take counts its bars (or is over): « appuie sur ▶ » goes, another word stays. */
+    private fun hintDone() {
+        hint?.let { _message.compareAndSet(it, null) }
+        hint = null
     }
 
     /** « Tout couper »: the same as the button when a take is armed or recording; nothing otherwise (never arms one). */
@@ -140,11 +152,13 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 when (status[0].toInt()) {
                     1 -> if (_ui.value !is PlayedTakeUi.Ending) {
                         _ui.value = PlayedTakeUi.Recording(barsBegun(status[1]))
+                        hintDone()
                     }
                     2 -> break
                 }
                 delay(POLL_MS)
             }
+            hintDone()
             collect(h)
         }
     }
@@ -178,6 +192,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         if (h != 0L) vm.viewModelScope.launch(NonCancellable + Dispatchers.IO) { source.finish(h) }
         take = null
         _ui.value = PlayedTakeUi.Ready
+        hintDone()
     }
 
     /**
@@ -197,7 +212,10 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val p = vm.project.value
         val page = p.padLive.shownPage
         val shown = (0 until PadLive.PAGE_SIZE).map { PadLive.pad(page, it) }
-        return shown.firstOrNull { p.live.at(it) == null } ?: (0 until LivePads.ALL).firstOrNull { p.live.at(it) == null }
+        val all = shown + (0 until LivePads.ALL)
+        // T17-87: a page whose pack is still to come plays at the first touch: its pads are not « vides », they come last.
+        val reserved = reservedPages(p)
+        return all.firstOrNull { p.live.at(it) == null && it / PadLive.PAGE_SIZE !in reserved } ?: all.firstOrNull { p.live.at(it) == null }
     }
 
     private fun takeName(): String {

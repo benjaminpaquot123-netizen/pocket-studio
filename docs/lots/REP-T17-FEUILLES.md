@@ -4,6 +4,7 @@ Rôle : CORRECTEUR. Vague 6. Branche `eq/rep-t17-feuilles`, partie de l'intégra
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
 X20 (« Crash », « Fill ») : changer l'affichage seul, jamais la constante, que le code compare (`PartIntents.kt:245`, `TutoChecks.kt:2167`).
 
+Tests rouges déjà écrits : fusionner d'abord `origin/eq/rep-rouges-t17-feuilles` (560c27626c0d3f1052b640d4627c80d9c0124244) et partir d'eux.
 ## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
 1. **T17-118** (gêne) Je touche « Basse » : la feuille s'appelle « Son de : Basse ». Où : A/ui/AppRoot.kt:5335 : le nom vient de la liste tracks, où la piste 0 manque, d'où le repli « Synthé » ; titre vers :5344. Tests anciens : TrackSoundNameTest à relire.
 2. **T17-132** (gêne) Seule la copie dit « Copie de la partie A » ; la partie A ne se dit pas copie de B. Où : A/ui/AppRoot.kt:4687, copyOf PM/Scenes.kt:422-426 : symétrique, rend la première partie identique. Clé song.json:263, français et 14 langues. Tests anciens : non trouvé.

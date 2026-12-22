@@ -11,7 +11,6 @@
   "Ajouter une capture": "Ekran görüntüsü ekle",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "%1$d / %2$d görsel eklendi. “Ekran görüntüsü al”: göstermek istediğin ekrana git, sonra 📸'e dokun.",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d görsel: azami sayı bu.",
-  "Joindre le projet": "Projeyi ekle",
   "« %s » : le fichier du morceau, sans ses sons": "“%s”: şarkının dosyası, sesleri olmadan",
   "Ce qui sera envoyé": "Gönderilecekler",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "Hiçbir şey kendiliğinden gitmez: “Paylaş” Android menüsünü açar, kime göndereceğini sen seçersin.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "Son %1$d ekran ve hareket, ve %2$d hata",
   "Le rapport du plantage de la dernière fois": "Geçen seferki çökmenin raporu",
   "Captures d'écran : %d": "Ekran görüntüleri: %d",
-  "Le projet « %s » (sans ses sons)": "“%s” projesi (sesleri olmadan)",
   "La capture n'a pas marché.": "Ekran görüntüsü alınamadı.",
   "Une image n'a pas pu être ajoutée.": "Bir görsel eklenemedi.",
   "Rapport de bug": "Hata raporu",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "Rapor hazırlanamadı.",
   "Voir le rapport tel qu'il partira": "Raporu gideceği haliyle gör",
   "Masquer le rapport": "Raporu gizle",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "Açık projenin adı ve ayarları (stil, tempo, konum)",
   "%d images au plus : les autres ne sont pas ajoutées.": "En fazla %d görsel: diğerleri eklenmez."
 }

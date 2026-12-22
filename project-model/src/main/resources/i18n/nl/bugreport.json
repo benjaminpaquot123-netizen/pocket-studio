@@ -11,7 +11,6 @@
   "Ajouter une capture": "Afbeelding toevoegen",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "%1$d / %2$d afbeeldingen toegevoegd. „Schermafbeelding maken”: ga naar het scherm dat je wilt tonen en raak 📸 aan.",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d afbeeldingen: dat is het maximum.",
-  "Joindre le projet": "Project bijvoegen",
   "« %s » : le fichier du morceau, sans ses sons": "„%s”: het bestand van het nummer, zonder de geluiden",
   "Ce qui sera envoyé": "Wat er verstuurd wordt",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "Niets vertrekt vanzelf: „Delen” opent het Android-menu en jij kiest naar wie het gaat.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "De laatste %1$d schermen en gebaren, en %2$d fouten",
   "Le rapport du plantage de la dernière fois": "Het rapport van de crash van de vorige keer",
   "Captures d'écran : %d": "Schermafbeeldingen: %d",
-  "Le projet « %s » (sans ses sons)": "Het project „%s” (zonder de geluiden)",
   "La capture n'a pas marché.": "De schermafbeelding is mislukt.",
   "Une image n'a pas pu être ajoutée.": "Een afbeelding kon niet worden toegevoegd.",
   "Rapport de bug": "Bugrapport",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "Het rapport kon niet worden voorbereid.",
   "Voir le rapport tel qu'il partira": "Het rapport bekijken zoals het vertrekt",
   "Masquer le rapport": "Rapport verbergen",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "De naam en instellingen van het open project (stijl, tempo, positie)",
   "%d images au plus : les autres ne sont pas ajoutées.": "Hoogstens %d afbeeldingen: de andere worden niet toegevoegd."
 }

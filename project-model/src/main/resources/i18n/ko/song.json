@@ -144,8 +144,6 @@
   "Le morceau n'a pas pu être calé au tempo (mémoire insuffisante) : il garde son tempo.": "곡을 템포에 맞출 수 없었어요 (메모리 부족). 원래 템포를 유지해요.",
   "Le moteur audio n'a pas démarré : ferme l'appli puis rouvre-la.": "오디오 엔진이 시작되지 않았어요. 앱을 닫았다가 다시 열어 보세요.",
   "Le pack n'a pas pu être lu (%s).": "팩을 읽을 수 없었어요 (%s).",
-  "Le projet n'a pas pu être relu ; un nouveau projet commence.": "프로젝트를 읽을 수 없었어요. 새 프로젝트를 시작해요.",
-  "Le projet n'a pas pu être relu. Il est mis de côté (%s) et un nouveau projet commence.": "프로젝트를 읽을 수 없었어요. 따로 보관하고 (%s) 새 프로젝트를 시작해요.",
   "Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place avant d'en ouvrir un autre.": "프로젝트를 저장할 수 없었어요 (저장 공간 부족?). 다른 프로젝트를 열기 전에 공간을 확보하세요.",
   "Le rendu a été interrompu.": "렌더링이 중단됐어요.",
   "Le téléchargement a échoué (%s). Vérifie la connexion et réessaie.": "다운로드 실패 (%s). 연결을 확인하고 다시 해 보세요.",

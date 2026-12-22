@@ -226,7 +226,7 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
         label = { androidx.compose.material3.Text(tr("Artiste")) },
         modifier = Modifier.fillMaxWidth().testTag("export_artist"),
     )
-    androidx.compose.material3.Text(tr("Titre, tempo et tonalité viennent du projet."), style = small, color = com.pocketstudio.ui.Neon.TextSecondary)
+    androidx.compose.material3.Text(tr("Titre, tempo et tonalité viennent du morceau."), style = small, color = com.pocketstudio.ui.Neon.TextSecondary)
     actions.controller?.let { c ->
         val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(c::setCover) }
         row {

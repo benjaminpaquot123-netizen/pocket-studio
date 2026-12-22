@@ -78,4 +78,24 @@ class RepV1RemixCellTest {
         assertEquals(2, song().withClearedCell(SongPart.DRUMS, 2)!!.sanitized().allScenes.size)
         assertEquals(2, song(passage(1)).withClearedCell(SongPart.DRUMS, 2)!!.sanitized().allScenes.size)
     }
+
+    /** The brick moved to a far slot, its passage with it (as the app does in one edit): the cell keeps its brick. */
+    @Test
+    fun aBrickWithOnlyAPassageKeepsItWhenMoved() {
+        val p = song(passage(2)).withClearedCell(SongPart.DRUMS, 2)!!.sanitized()
+        val moved = p.moveScene(2, 5).let { it.copy(remix = it.remix.copy(cells = listOf(passage(5)))) }.sanitized()
+        assertEquals(6, moved.allScenes.size)
+        assertFalse(moved.remixCellEmpty(5))
+        assertEquals(5, moved.remixCellOf(5))
+    }
+
+    /** A project saved with a passage whose brick had been tidied away gets the brick back, even down to one brick. */
+    @Test
+    fun aSavedPassageThatLostItsBrickGetsItBack() {
+        val p = Project(drums = drums, remix = song().remix.copy(cells = listOf(passage(1)))).sanitized()
+        assertEquals(2, p.allScenes.size)
+        assertEquals(drums.lanes[0].hits, p.allScenes[0].drums.lanes[0].hits)
+        assertEquals(1, p.remixCellOf(1))
+        assertEquals("only brick A's passage: still one brick", 1, p.copy(scenes = emptyList(), remix = p.remix.copy(cells = listOf(passage(0)))).sanitized().allScenes.size)
+    }
 }

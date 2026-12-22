@@ -78,3 +78,52 @@ Tests rouges : `Cherche18MorceauPartsModelTest` (module `project-model`), `Cherc
 - Cause : `APP/session/PartSheet.kt` (`saidIn`) ne connaît que le projet ; le refus est dans `APP/rhythm/RhythmViewModel.kt` (`partIntent`).
 - Acceptation : « Pendant que j'enregistre, la feuille me dit que c'est refusé, jamais “Fait”. »
 - Rouge : `Cherche18MorceauAppSheetTest#theTimelinesSheetNeverSaysDoneWhileRecording`.
+
+### C18-morceau-11 · gêne · Courbe « Par partie » : toucher « Boucle » pour comparer efface les dessins de toutes les parties
+- Écran : Mix, une courbe. Gestes : « Par partie », dessiner sur deux parties, toucher « Boucle », puis de nouveau « Par partie ».
+- On voit : les deux dessins ont disparu, chaque partie porte le dessin de la boucle ; aucun mot. (« Annuler » les rend.)
+- Cause : `APP/rhythm/RhythmViewModel.kt:6399-6400` remplit `sceneValues` avec la boucle à chaque passage, même quand les parties ont déjà leur dessin.
+- Acceptation : « Je passe de Par partie à Boucle et je reviens : mes dessins sont toujours là. »
+- Rouge : `Cherche18MorceauCurvesTest#comparingWithTheLoopKeepsEachPartsDrawing`.
+
+### C18-morceau-12 · gêne · « Vider » une courbe change aussi son genre et vide les autres parties
+- Écran : Mix, une courbe, « Vider ».
+- On voit : (a) une courbe « Tout le morceau », un point par temps, redevient « Boucle », un point par mesure : le prochain dessin de volume se répète à chaque mesure ; (b) « Par partie », vider la partie montrée vide aussi les autres.
+- Cause : `APP/rhythm/RhythmViewModel.kt:6454` (`clearAutomation`) refait une `AutomationLane(l.target)` neuve.
+- Acceptation : « Vider enlève le dessin que je vois, et la courbe garde ses réglages. »
+- Rouge : `Cherche18MorceauCurvesTest#emptyingASongCurveKeepsItAlongTheSong`, `#emptyingAPartsCurveKeepsTheOtherParts`.
+
+### C18-morceau-13 · gêne · Lecture depuis une partie : une courbe « Sur toute la partie » repart de la mauvaise valeur
+- Écran : Morceau, ▶ depuis la 2e partie ; une courbe « Sur toute la partie » finit à 90 % dans la 1re.
+- On entend : le réglage part de la valeur de la 1re mesure (20 %), pas de celle où le morceau entier l'aurait laissé.
+- Cause : `project-model/.../Automation.kt:363-370` (`automationBefore`) lit la boucle de la batterie et ignore `lane.loopSteps` ; appelé par `APP/rhythm/RhythmViewModel.kt:4298`.
+- Acceptation : « Je lance le morceau depuis une partie : elle sonne comme quand je l'écoute depuis le début. »
+- Rouge : `Cherche18MorceauCurvesModelTest#aCurveOverTheWholePartIsLeftAtItsLastPoint` (témoin vert : `#aLoopCurveIsLeftAtItsLastPoint`).
+
+### C18-morceau-14 · gêne · « Ligne » commencée puis laissée : le toucher suivant trace une ligne que personne n'a voulue
+- Écran : Mix, une courbe « Tout le morceau ». Gestes : « Ligne », un toucher, « Dessiner », « Ligne », un toucher (ou « Ligne », un toucher, « Zone », un toucher).
+- On voit : ce seul toucher trace une ligne (20 points) ou remplit une zone, depuis un départ oublié.
+- Cause : `APP/mixer/AutomationCard.kt:899` : `anchor` n'est pas remis à zéro quand l'outil change.
+- Acceptation : « Quand je change d'outil, ma ligne commencée est oubliée. »
+- Rouge : `Cherche18MorceauMixTest#aLineLeftHalfwayDoesNotEndAtTheNextTouch`, `#aLineLeftHalfwayIsNotAZonesFirstTouch`.
+
+### C18-morceau-15 · gêne · « Filtre (balayage) » : un seul « Annuler » laisse le filtre sur la piste
+- Écran : Mix, « Automatiser », « Filtre (balayage) », puis « Annuler ».
+- On voit : la courbe part, le filtre reste ; il faut un 2e « Annuler ».
+- Cause : `APP/rhythm/RhythmViewModel.kt:6434-6435` : deux `session.edit` pour un geste.
+- Acceptation : « Un seul Annuler enlève le filtre et sa courbe. »
+- Rouge : `Cherche18MorceauCurvesTest#oneUndoTakesBackAFilterSweep`.
+
+### C18-morceau-16 · gêne · « Effets du pad » (Mix Pro) nomme les sons du kit d'origine, pas ceux du projet
+- Écran : Mix Pro, « Effets du pad ». Un pad porte un autre son (« Mon bidon » sur le pad 3).
+- On voit : « Pad 3 · Caisse » ; partout ailleurs le pad porte le nom de son son.
+- Cause : `APP/mixer/Console.kt:126` a les noms du kit par défaut, et `APP/mixer/MixerScreen.kt` appelle `Console` sans `padNames`.
+- Acceptation : « Dans Effets du pad, chaque pad porte le nom du son que j'y ai mis. »
+- Rouge : `Cherche18MorceauPadNamesTest#thePadsEffectsNameTheSoundOnThePad`.
+
+### C18-morceau-17 · détail · Mix du Mode simple : le vumètre d'une piste coupée bouge encore
+- Écran : Mix (Simple), « Muet » sur une piste pendant la lecture.
+- On voit : son vumètre continue de monter, comme si elle jouait ; dans le Mix Pro il est à zéro (CMA-69).
+- Cause : `APP/mixer/SimpleMix.kt:387` donne le niveau brut du moteur ; le garde de `Console.kt:257` n'y est pas.
+- Acceptation : « Une piste muette a son vumètre à zéro, en Simple comme en Pro. »
+- Rouge : `Cherche18MorceauMixTest#aMutedTracksMeterStaysDownInTheSimpleMix`.

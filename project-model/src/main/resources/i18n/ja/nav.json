@@ -194,7 +194,7 @@
   "Couche ajoutée : %s": "レイヤーを追加：%s",
   "Couche retirée : %s": "レイヤーを削除：%s",
   "Couche réglée : %s": "レイヤーを設定：%s",
-  "Couches (%1$d/%2$d sons)": "レイヤー（%1$d/%2$d 音）",
+  "Couches (%1$d/%2$d sons)": "レイヤー（%2$d音中%1$d音）",
   "Couches de : %s": "レイヤー：%s",
   "Couches": "レイヤー",
   "Coupée": "ミュート中",

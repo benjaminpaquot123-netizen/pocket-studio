@@ -61,6 +61,8 @@ common_base() { # <commit> <commit>
   done
   printf '%s\n' "$one"
 }
+# The files that are not the same in two commits (sorted, as comm reads them).
+differ() { git diff --name-only "$1" "$2" | sort; }
 zone=""
 trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
 [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF " M $registry")" ] || { echo "The integration workshop has uncommitted changes: commit or set them aside first." >&2; exit 2; }
@@ -125,10 +127,16 @@ for zone in "${zones[@]}"; do
   # fx-int as the team last merged it (the team may be behind today's fx-int), and what the reviewed commit held of it.
   fx="$(common_base "eq/$tour-$zone" HEAD)"
   mb="$(common_base "$read_sha" "$fx")"
-  for f in $(git diff --name-only "$read_sha" "eq/$tour-$zone" | grep -vxF "$review" || true); do
-    git diff --quiet HEAD "eq/$tour-$zone" -- "$f" && continue
-    # A file the team changed before the review and fx-int changed since is the plain 3-way merge of both: not the team's.
-    git diff --quiet "$fx" "eq/$tour-$zone" -- "$f" && continue
+  to_read="$(differ "$read_sha" "eq/$tour-$zone")"
+  # The integration's own version (fx-int's as last merged, or today's) of a file the team had not changed when it was
+  # read: a merge brought it. When the team had changed it, the integration's text alone means that the reviewed change
+  # was undone since: only the plain 3-way merge of both sides goes on (below; pre-vol.sh « came_by_merge », same rule).
+  for side in "$fx" HEAD; do
+    side_base="$(common_base "$read_sha" "$side")"
+    by_hand="$({ differ "$side" "eq/$tour-$zone"; differ "$side_base" "$read_sha"; } | sort -u)"
+    to_read="$(comm -12 <(printf '%s\n' "$to_read") <(printf '%s\n' "$by_hand"))"
+  done
+  for f in $(grep -vxF "$review" <<< "$to_read" || true); do
     if git cat-file -e "eq/$tour-$zone:$f" 2>/dev/null && git cat-file -e "$read_sha:$f" 2>/dev/null && git cat-file -e "$fx:$f" 2>/dev/null; then
       tdir="$(mktemp -d)"
       git show "$read_sha:$f" > "$tdir/o"; git show "$fx:$f" > "$tdir/t"

@@ -5530,10 +5530,12 @@ private fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Unit
         kept.plaits.forEachIndexed { i, s ->
             row(s.name, track, "library_kept_plaits_$i") {
                 val engine = com.pocketstudio.model.InstrumentTrack.ENGINE_PLAITS
-                val playsIt = vm.project.value.track(vm.selectedTrack.value).engine == engine
-                // The track may play another engine: the sound first, then the engine that plays it.
+                fun shown() = vm.project.value.track(vm.selectedTrack.value)
+                val playsIt = shown().engine == engine && shown().instrument == null
+                // The track may play another engine or an instrument: the sound first, then the engine that plays it,
+                // unless the sound was refused (its effects past the limit): the track then keeps its own.
                 vm.applyPlaitsFavorite(i, confirmed = !playsIt)
-                if (!playsIt) vm.selectSynthEngine(engine)
+                if (!playsIt && shown().plaits.sanitized() == s.sound.sanitized()) vm.selectSynthEngine(engine)
             }
         }
         kept.acid.forEachIndexed { i, s ->

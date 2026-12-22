@@ -500,7 +500,10 @@ internal fun LaneBlock(
     asked: Any? = null,
 ) = com.pocketstudio.ui.LeftToRight {
     val focus = remember { BringIntoViewRequester() }
-    LaunchedEffect(ui.focusLane, asked) { if (ui.focusLane == i) focus.bringIntoView() }
+    // Lot REP-T17-MIX, T17-32: a lane taller than the screen left the grid « Nouvelle courbe : dessine-la » speaks of under
+    // the edge: the grid itself comes last, on screen whatever the lane's height.
+    val grid = remember { BringIntoViewRequester() }
+    LaunchedEffect(ui.focusLane, asked) { if (ui.focusLane == i) { focus.bringIntoView(); grid.bringIntoView() } }
     val lit = ui.focusLane == i
     val shape = RoundedCornerShape(12.dp)
     val song = lane.mode == AutomationLane.SONG
@@ -620,13 +623,6 @@ internal fun LaneBlock(
             },
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
-        // A loop repeats every bar or so: a change over a part of the song is the song's curve.
-        if (!song && ui.songBars > 0 && !lane.hasPoints) {
-            Text(
-                tr("Pour changer ce réglage sur une partie du morceau (plus fort au début…), choisis « Morceau »."),
-                style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("auto_song_tip_$i"),
-            )
-        }
         var chosenTool by rememberSaveable(i) { mutableIntStateOf(TOOL_DRAW) }
         val tool = if (!song && chosenTool == TOOL_ZONE) TOOL_DRAW else chosenTool
         var zoom by rememberSaveable(i, song) { mutableIntStateOf(if (song && count > 32) 2 else 1) }
@@ -651,7 +647,7 @@ internal fun LaneBlock(
                 actions.edit(i, null) { l, p -> if (l.mode == AutomationLane.SONG) l.withSongSmoothed() else l.withStepsSmoothed(p.scene) }
             },
         )
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.bringIntoViewRequester(grid), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row {
                 CurveEditor(
                     lead = { ValueAxis(lane.target, channels, master) },
@@ -694,6 +690,14 @@ internal fun LaneBlock(
                     PartAxis(ui.parts, first, visible, perBar, Modifier.weight(1f).testTag("auto_parts_$i"))
                 }
             }
+        }
+        // A loop repeats every bar or so: a change over a part of the song is the song's curve. Lot REP-T17-MIX, T17-26: said
+        // under the grid: above it, the sentence gone at the first point pulled the grid up from under the finger.
+        if (!song && ui.songBars > 0 && !lane.hasPoints) {
+            Text(
+                tr("Pour changer ce réglage sur une partie du morceau (plus fort au début…), choisis « Morceau »."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("auto_song_tip_$i"),
+            )
         }
     }
 }

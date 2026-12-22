@@ -2,7 +2,7 @@
 
 Code cherché : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Branche `eq/cherche-live`. Rien n'est réparé : chaque défaut a son test rouge joué, relu par un relecteur neuf qui a cherché à le réfuter.
 Chemins : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`.
-Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; onze tests témoins de ces classes sont verts.
+Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; douze tests témoins de ces classes sont verts.
 Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 
 ## Défauts prouvés
@@ -431,7 +431,15 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : « Tout couper » coupe tout, la « Montée » aussi, même sans lecture.
 - Test rouge : `Cherche18LiveRetourTest#cutEverythingAlsoCutsTheRiserWhenPadsPlayAlone`
 
-### C18-live-54 (grave) « Dans une brique » perd la prise et dit qu’elle est rangée
+### C18-live-54 (gêne) Les boucles des pages B à D ne suivent pas un changement de tempo
+- Écran : Pad Live, pages B à D. Lot : C18-LIVE-5.
+- Gestes : Page A sans boucle qui suit le tempo (ni piste audio qui le suit), une boucle sur la page B, la lancer, puis « + » ou « − » du tempo.
+- On voit : La boucle garde la copie faite pour l’ancien tempo (plus lent : un trou à chaque tour ; plus vite : sa fin coupée ; lu dans le moteur, pas écouté) jusqu’à ■, ↶ ou la retouche d’un pad. La même sur la page A se recale.
+- Cause : A/rhythm/RhythmViewModel.kt:11131 (`pushTempo` ne regarde que `live.clips`, la page A, au lieu de `live.all`)
+- Acceptation : Je change le tempo : mes boucles suivent, quelle que soit leur page.
+- Test rouge : `Cherche18LivePagesTest#aLoopOnPageBIsRefittedWhenTheTempoMoves`
+
+### C18-live-55 (grave) « Dans une brique » perd la prise et dit qu’elle est rangée
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Les huit pistes audio prises, jouer une prise, « Dans une brique ».
 - On voit : L’appli dit « Ta prise est dans une brique du Live » ; elle n’est nulle part.
@@ -439,7 +447,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : Si ma prise ne peut pas être rangée, l’appli me le dit et je l’ai encore.
 - Test rouge : `Cherche18LivePadsTest#aTakeRefusedByTheBricksIsKept`
 
-### C18-live-55 (grave) Téléphone plein : « Sur un pad » ferme l’appli et perd la prise
+### C18-live-56 (grave) Téléphone plein : « Sur un pad » ferme l’appli et perd la prise
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Mémoire du téléphone pleine, « Sur un pad ».
 - On voit : Erreur non rattrapée, rien n’est dit, la prise est perdue.
@@ -447,7 +455,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : Téléphone plein : l’appli me le dit, reste ouverte et garde ma prise.
 - Test rouge : `Cherche18LivePadsTest#aFullPhoneDoesNotLoseTheTake`
 
-### C18-live-56 (gêne) Une longue prise à 5 temps est coupée
+### C18-live-57 (gêne) Une longue prise à 5 temps est coupée
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Morceau à 5 temps, prise de 16 mesures, « Sur un pad ».
 - On voit : Le pad boucle au bout de 64 temps au lieu de 80 : la fin manque.
@@ -455,7 +463,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : Le pad joue toute ma prise, ou l’appli me dit avant qu’elle est trop longue.
 - Test rouge : `Cherche18LivePadsTest#aLongTakeInFiveKeepsAllItsBars`
 
-### C18-live-57 (gêne) Changer le tempo pendant la prise fausse sa longueur
+### C18-live-58 (gêne) Changer le tempo pendant la prise fausse sa longueur
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Jouer quatre mesures, toucher le tempo avant la fin.
 - On voit : L’appli annonce 6 mesures au lieu de 4 : la boucle ne tombe plus juste.
@@ -463,7 +471,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : Quatre mesures jouées font quatre mesures.
 - Test rouge : `Cherche18LivePadsTest#aTempoChangedDuringTheTakeDoesNotMiscountIt`
 
-### C18-live-58 (gêne) Casque débranché ou « Arrêter » de la notification : la prise ne se termine pas
+### C18-live-59 (gêne) Casque débranché ou « Arrêter » de la notification : la prise ne se termine pas
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : « Enregistrer ce que je joue », puis débrancher le casque ou « Arrêter » dans la notification.
 - On voit : Le son s’arrête mais la prise continue et enregistre du silence, jusqu’à ce qu’on touche le bouton ou que la place manque. « Tout couper », lui, termine bien la prise.
@@ -471,7 +479,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : Casque débranché : ma prise s’arrête et m’attend.
 - Test rouge : `Cherche18LivePadsTest#headphonesOutDuringATakeEndsTheTake`
 
-### C18-live-59 (gêne) ▶ pendant un appel joue par-dessus
+### C18-live-60 (gêne) ▶ pendant un appel joue par-dessus
 - Écran : Lecture, partout. Lot : C18-LIVE-5.
 - Gestes : Appel en cours, toucher ▶.
 - On voit : Android refuse le son à l’appli, la musique part quand même.
@@ -479,7 +487,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : Pendant un appel, la musique ne part pas par-dessus.
 - Test rouge : `Cherche18LiveAppelTest#playDuringACallDoesNotPlayOverIt`
 
-### C18-live-60 (gêne) Un pad dont le son est perdu manque sans un mot
+### C18-live-61 (gêne) Un pad dont le son est perdu manque sans un mot
 - Écran : Pad Live, « Pistes séparées ». Lot : C18-LIVE-5.
 - Gestes : Jouer deux pads, le fichier d’un des deux a disparu, « Pistes séparées ».
 - On voit : « C’est prêt », avec un fichier de moins.
@@ -487,7 +495,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : L’appli me dit quel pad manque.
 - Test rouge : `Cherche18LivePerfTest#aPadWithoutItsSoundIsNamed`
 
-### C18-live-61 (détail) Téléphone plein : un chemin de fichier s’affiche
+### C18-live-62 (détail) Téléphone plein : un chemin de fichier s’affiche
 - Écran : Pad Live, « Pistes séparées ». Lot : C18-LIVE-5.
 - Gestes : « Pistes séparées » quand les fichiers ne peuvent pas être écrits.
 - On voit : Un chemin du téléphone et des mots anglais du système.
@@ -495,7 +503,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : L’appli me dit en mots simples ce qui bloque.
 - Test rouge : `Cherche18LivePerfTest#aFullPhoneIsSaidInWords`
 
-### C18-live-62 (détail) Une nouvelle perf montre les fichiers de l’ancienne
+### C18-live-63 (détail) Une nouvelle perf montre les fichiers de l’ancienne
 - Écran : Pad Live, « Pistes séparées ». Lot : C18-LIVE-5.
 - Gestes : « Pistes séparées », puis jouer une autre perf et rouvrir la feuille.
 - On voit : « C’est prêt » avec les fichiers d’avant.
@@ -503,7 +511,15 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : La feuille d’une nouvelle perf repart de zéro.
 - Test rouge : `Cherche18LivePerfTest#aNewPerfDoesNotShowTheFilesOfTheOld`
 
-### C18-live-63 (détail) Deux prises rangées en briques portent le même nom
+### C18-live-64 (détail) Les pads d’une prise supprimée sont reproposés dès qu’un autre son prend le numéro de sa piste
+- Écran : « Partager ma perf ». Lot : C18-LIVE-5.
+- Gestes : Prise avec des pads, supprimer la piste « Pads live », poser un autre son sur une piste audio neuve, puis « Partager ma perf ».
+- On voit : « Partager les pistes » se rallume et donne les pads de la prise supprimée, au volume de la nouvelle piste. De même en remplaçant le son de la piste « Pads live » (lu, pas joué).
+- Cause : A/padlive/PerfShare.kt:90 (`takeOf` ne compare que le numéro de piste), PM/AudioTracks.kt:253 (le plus petit numéro libre resservi)
+- Acceptation : J’ai supprimé les pads de ma prise : l’appli ne me les propose plus.
+- Test rouge : `Cherche18LivePagesTest#aTakeWhoseTrackIsGoneIsNotSharedOnceAnotherSoundTakesItsNumber`
+
+### C18-live-65 (détail) Deux prises rangées en briques portent le même nom
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Ranger deux prises « Dans une brique ».
 - On voit : Deux fois « Ma prise 1 ».
@@ -556,4 +572,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Très gros projets et parties très longues ou d’un seul pas ; projet ouvert pendant que le Live joue.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 10 graves, 37 gênes, 16 détails, 24 soupçons
+Total : 10 graves, 38 gênes, 17 détails, 24 soupçons

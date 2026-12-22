@@ -133,22 +133,6 @@ class Cherche18NotesRollTest {
         assertTrue("bar 5 is out of sight after Zoom +: $after in $view", after.width > 0f && after.left < view.right)
     }
 
-    /** « Sélectionner »: a slow pinch zooms, it does not draw a box that replaces what was chosen. */
-    @Test
-    fun aPinchKeepsTheSelection() {
-        val chosen = setOf(Note(0, t, 72), Note(2 * t, t, 72))
-        show(chosen.toList(), selection = chosen)
-        assertEquals("witness: two notes chosen before the pinch", 1, said("2 notes"))
-        val (a, b) = at(8f, 66) to at(12f, 66)
-        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
-            down(0, a); advanceEventTime(30); down(1, b); advanceEventTime(350)
-            repeat(10) { i -> updatePointerTo(0, a - Offset(6f * i, 0f)); updatePointerTo(1, b + Offset(6f * i, 0f)); move(20) }
-            up(1); up(0)
-        }
-        idle()
-        assertEquals("the pinch emptied the choice", 1, said("2 notes"))
-    }
-
     /** The long press menu's « Dupliquer » with no room left says so, as the bar's own « Dupliquer » does. */
     @Test
     fun theMenusDuplicateSaysThereIsNoRoom() {

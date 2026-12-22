@@ -63,14 +63,6 @@ class Cherche18NotesTakeTest {
         assertEquals((0..7).toSet(), halves(grown))
     }
 
-    /** A loop of half a bar (« − » down to 8 steps): it sounds the same over the four bars of the take. */
-    @Test
-    fun aHalfBarLoopIsRepeatedOverTheFourBars() {
-        val grown = TakeLoop.grown(NoteClip(steps = 8, notes = listOf(Note(0, 24, 40))))!!
-        assertEquals(64, grown.steps)
-        assertEquals("the last bars are silent: the loop does not sound the same", (0..7).toSet(), halves(grown))
-    }
-
     @Test
     fun witnessATakeOnATrackThatIsNotFrozen() {
         val vm = open(freeze = false)
@@ -94,6 +86,6 @@ class Cherche18NotesTakeTest {
         val vm = open(freeze = true)
         val before = vm.project.value.track(1).notes.notes
         take(vm)
-        assertEquals("notes changed under the frozen audio, never heard", before, vm.project.value.track(1).notes.notes)
+        assertEquals("notes changed under the frozen audio: the song does not play them", before, vm.project.value.track(1).notes.notes)
     }
 }

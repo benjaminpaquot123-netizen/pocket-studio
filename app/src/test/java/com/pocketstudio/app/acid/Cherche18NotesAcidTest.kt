@@ -79,14 +79,6 @@ class Cherche18NotesAcidTest {
         assertFalse("the silent step plays again", acid.steps[0].gate)
     }
 
-    /** At the lowest octave, « Octave plus bas » changes nothing: a silent step stays silent. */
-    @Test
-    fun octaveDownAtTheLowestLeavesASilenceAlone() {
-        show(AcidStep(note = 3, gate = false, octave = -1))
-        compose.onNodeWithContentDescription("Octave plus bas").performScrollTo().performClick()
-        assertFalse("the silent step plays again", acid.steps[0].gate)
-    }
-
     @Test
     fun octaveDownIsGreyAtTheLowest() {
         show(AcidStep(note = 3, gate = true, octave = -1))

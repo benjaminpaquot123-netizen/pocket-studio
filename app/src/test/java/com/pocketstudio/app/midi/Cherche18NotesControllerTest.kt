@@ -133,7 +133,7 @@ class Cherche18NotesControllerTest {
         assertTrue("the fader moves, the app still waits for it", !shown("controller_learning"))
     }
 
-    /** A fader « MIDI learn » already gave to the 303's cutoff, then taught as « Fader 1 »: the card hears it (or says it is taken). */
+    /** A fader « MIDI learn » already gave to a track's volume, then taught as « Fader 1 »: the card hears it (or says it is taken). */
     @Test
     fun aFaderAlreadyLinkedToASettingIsHeardByTheCard() {
         midiPage()

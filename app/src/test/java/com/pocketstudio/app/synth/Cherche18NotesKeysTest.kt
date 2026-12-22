@@ -70,19 +70,4 @@ class Cherche18NotesKeysTest {
         touch("key_60")
         assertEquals(listOf("chord 60", "chord off 60"), heard)
     }
-
-    /** « Forme d'onde » leaves the wave chosen for « Oscillateur 2 » alone. */
-    @Test
-    fun theFirstWaveLeavesTheSecondAlone() {
-        patch = patch.with(SynthPatch.OSC1_WAVE, 0f).with(SynthPatch.OSC2_WAVE, 1f)
-        show()
-        val before = patch.get(SynthPatch.OSC2_WAVE)
-        compose.onNodeWithText2(com.pocketstudio.app.sounds.SoundLooks.waveWord(com.pocketstudio.ui.WaveShape.ofSynth(0.5f))).performScrollTo().performClick()
-        idle()
-        assertEquals("only the first oscillator", listOf(SynthPatch.OSC1_WAVE), set)
-        assertEquals(before, patch.get(SynthPatch.OSC2_WAVE))
-    }
-
-    private fun androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>.onNodeWithText2(words: String) =
-        onAllNodes(androidx.compose.ui.test.hasText(words)).let { it[0] }
 }

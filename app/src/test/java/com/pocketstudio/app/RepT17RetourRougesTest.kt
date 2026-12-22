@@ -337,7 +337,11 @@ class RepT17RetourRougesTest {
         setup(on("padlive") && CurrentProject.get(app) != song, "Pad Live ne s'ouvre pas")
         val padLive = compose.activity
         compose.runOnUiThread { padLive.onBackPressedDispatcher.onBackPressed() }
-        ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        val left = System.currentTimeMillis() + 5_000
+        while (compose.activity === padLive && !(shell.has("launch_name") && "Ma chanson d'hier" in shell.textOf("launch_name")) && System.currentTimeMillis() < left) {
+            ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS)
+            Thread.sleep(5)
+        }
         if (compose.activity !== padLive) show()  // a way to keep the promise: the song open again as Pad Live is left
         setup(shell.reached(10_000) { shell.has("launch_name") }, "le retour de Pad Live ne mène pas à l'accueil")
         settle()

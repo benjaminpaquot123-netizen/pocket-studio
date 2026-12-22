@@ -1,0 +1,35 @@
+# Rapport du lot REP-MIX (réparateur)
+
+Branche `eq/rep-mix`, partie de `eq/rep-textes-0`. État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
+
+| Défaut | État | Preuve |
+|---|---|---|
+| T12-44 | tenté | RepMixExportTest, rouge avant, vert après |
+| T12-74 | tenté | RepMixWhoPlaysTest, rouge avant, vert après |
+| T12-43 | tenté | RepMixExportTest, rouge avant, vert après |
+| DIALOG-70 | tenté | RepMixMuteWordTest, rouge avant, vert après (« Activer » au lieu de « Remettre » : `docs/decisions/rep-mix.md`) |
+| CMA-74 | tenté | RepMixSimpleAlignTest, rouge avant, vert après ; capture 800 × 780 dp regardée en entier : 4 colonnes entières, mêmes hauts et mêmes bas |
+| T12-28 | déjà fait | RepMixPanArabicTest, vert sans toucher à l'appli |
+| T12-45 | déjà fait | RepMixOtherFilesTest, vert sans toucher à l'appli |
+| T12-41 | non pris | conflit avec `DisclosureEverywhereTest` (hors liste) ; changement exact dans `docs/decisions/rep-mix.md` |
+| DIALOG-110 | non pris | plainte d'origine introuvable |
+
+Clés orphelines, laissées dans `mixer.json` (14 langues), seul rouge admis (`I18nCatalogTest.noTranslationIsLeftUnused`, vert après `purge-orphans.py`, essai annulé) :
+- « Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau. »
+- « Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s. »
+
+Ce qui n'est pas vert ou pas vérifié : ce rouge admis ; les textes neufs dans les 14 langues n'ont pas été relus par un natif ; rien n'a été vu sur un téléphone.
+
+tests: --tests '*RepMix*' --tests '*T11AppFlacLimiterTextTest' --tests '*F38BSongHelpTest' --tests '*ExportCardTest' --tests '*Round3Zone2Test' --tests '*HelpCoverageTest' --tests '*PanSliderTest' --tests '*KickPanJourneyTest' --tests '*T13StemBitsTest' --tests '*MuteSoloEverywhereTest' --tests '*SimpleMixWholeWordsTest'
+
+fichiers: app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt, app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt, app/src/main/java/com/pocketstudio/app/mixer/WhatPlays.kt, app/src/main/java/com/pocketstudio/app/ui/MuteSolo.kt, app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt, app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt, app/src/test/java/com/pocketstudio/app/mixer/RepMixExportTest.kt, app/src/test/java/com/pocketstudio/app/mixer/RepMixSimpleAlignTest.kt, app/src/test/java/com/pocketstudio/app/mixer/RepMixWhoPlaysTest.kt, app/src/test/java/com/pocketstudio/app/nav/RepMixOtherFilesTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepMixPanArabicTest.kt, app/src/test/java/com/pocketstudio/app/ui/RepMixMuteWordTest.kt, project-model/src/main/resources/i18n/, docs/decisions/rep-mix.md, docs/audits/ultra/rep-mix-rapport.md, docs/audits/ultra/rep-mix-relecture.md
+
+chemin: Mix, carte Export, aide de « Piste par piste » | test: RepMixExportTest#trackByTrackNamesMyTracksAndWhatIWillGet
+chemin: Mix, carte Export, morceau remix | test: RepMixExportTest#theRemixStemsAreNamedWithTheirSong
+chemin: Mix, carte Export, toutes les pistes vides ou coupées | test: RepMixExportTest#nothingToReceiveIsSaid
+chemin: Mix, carte Export, Avancé, bits | test: RepMixExportTest#theBitsChangedByTrackByTrackAreSaid
+chemin: Morceau, « Qui joue où » | test: RepMixWhoPlaysTest#eachPartNamesTheTracksWithSomethingInIt
+chemin: Mix en mode Simple, colonnes | test: RepMixSimpleAlignTest#everyColumnStartsAndEndsOnTheSameLines
+chemin: tout bouton muet en mode Simple | test: RepMixMuteWordTest#theWordSaysWhatATouchDoes
+chemin: réglage gauche-droite en arabe | test: RepMixPanArabicTest#theSideIsReadBeforeTheFigure
+chemin: Envoyer, « Plus de fichiers » | test: RepMixOtherFilesTest#theSendPageSaysItLeadsToTheTracks

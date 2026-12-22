@@ -251,7 +251,14 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le kick, le rumble et le charley.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,rumble,hat"
+        },
+        {
+          "id": "map_intro2",
+          "text": "Écoute l'Intro 2 : les toms et la caisse arrivent.",
+          "why": "Une brique de plus toutes les 8 ou 16 mesures : l'énergie monte sans qu'on s'en rende compte.",
+          "check": "listen",
+          "listen": "parts:kick,rumble,tom,hat,snare"
         },
         {
           "id": "map_drop",
@@ -265,6 +272,20 @@
           "why": "Dans les pauses, le kick sort mais le grondement reste : la menace ne s'arrête jamais.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
         },
         {
           "id": "map_phrases",

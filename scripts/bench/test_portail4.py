@@ -694,6 +694,72 @@ class Registry(unittest.TestCase):
         self.assertTrue("index+=(\"$registry\")" in text and "registry=\"docs/audits/registre-echecs.tsv\"" in text, "the registry goes into the traces' commit")
 
 
+class TwoAncestors(Toy):
+    """PREVOL-257 (docs/audits/ultra/PAQUET-41.md): the lot was built on another lot, which entered since. The lot's
+    branch and the integration then have two common ancestors, and the older one does not hold the other lot's work:
+    read against it, the other lot's files were « hors de la liste » of this one."""
+
+    MINE = "app/src/main/java/p/mien.kt"
+    OTHER = "app/src/main/java/p/autre.kt"
+
+    def setUp(self):
+        super().setUp()
+        git(self.repo, "checkout", "-q", "int")
+        for name in ("pre-vol.sh", "fusion-equipes.sh", "relecture-verdict.py", "rapport-zone.py", "verifie-chantier.py", "reparations.py"):
+            shutil.copy(os.path.join(HERE, name), os.path.join(self.repo, "scripts", "bench"))
+        write(self.path("scripts/bench/portail-paquet.txt"), "paquet: 12\n")
+        write(self.path("docs/audits/ultra/rejeux/r1/oracle.txt"), "oracle\n")
+        write(self.path("app/src/test/java/p/MienTest.kt"), "package p\nclass MienTest {\n    @Test\n    fun itHolds() {}\n}\n")
+        os.makedirs(os.path.join(self.tmp, "sdk", "platforms"))
+        self.commit("the bench")
+        # The other lot, on its own branch.
+        git(self.repo, "checkout", "-q", "-b", "eq/tour-9-autre")
+        write(self.path(self.OTHER), "l'autre lot\n")
+        self.commit("the other lot")
+        # The integration moves; this lot starts from there and takes the other lot in.
+        git(self.repo, "checkout", "-q", "int")
+        write(self.path("docs/note.md"), "une note\n")
+        self.commit("the integration moves")
+        git(self.repo, "checkout", "-q", "-B", BRANCH)
+        git(self.repo, "merge", "-q", "--no-ff", "-m", "takes the other lot", "eq/tour-9-autre")
+        write(self.path(self.MINE), "ce lot\n")
+        self.report(f"fichiers: {self.MINE}", "chemin: Mien | test: MienTest#itHolds")
+        # The other lot enters.
+        git(self.repo, "checkout", "-q", "int")
+        git(self.repo, "merge", "-q", "--no-ff", "-m", "the other lot enters", "eq/tour-9-autre")
+
+    def preflight(self):
+        self.assertEqual(len(git(self.repo, "merge-base", "--all", "int", BRANCH).split()), 2, "the toy has its two ancestors")
+        r = subprocess.run(["bash", "scripts/bench/pre-vol.sh", "--avant-relecture", "tour-9", "z"], cwd=self.repo,
+                           env=dict(os.environ, ANDROID_HOME=os.path.join(self.tmp, "sdk")), capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+    def on_the_lot(self, path, text):
+        git(self.repo, "checkout", "-q", BRANCH)
+        write(self.path(path), text)
+        self.commit(f"writes {path}")
+        git(self.repo, "checkout", "-q", "int")
+
+    def test_a_lot_that_entered_is_not_charged_to_the_lot_built_on_it(self):
+        code, out = self.preflight()
+        self.assertNotIn("hors de la liste", out)
+        self.assertEqual(code, 0, out)
+
+    def test_a_file_out_of_the_list_is_still_refused(self):
+        self.on_the_lot("app/src/main/java/p/intrus.kt", "hors liste\n")
+        code, out = self.preflight()
+        self.assertEqual(code, 1, out)
+        line = next(x for x in out.splitlines() if "hors de la liste" in x)
+        self.assertIn("intrus.kt", line)
+        self.assertNotIn("autre.kt", line)
+
+    def test_a_change_to_the_file_of_the_lot_that_entered_is_still_refused(self):
+        self.on_the_lot(self.OTHER, "l'autre lot, retouché ici\n")
+        code, out = self.preflight()
+        self.assertEqual(code, 1, out)
+        self.assertIn("autre.kt", next(x for x in out.splitlines() if "hors de la liste" in x))
+
+
 class Hooks(unittest.TestCase):
     """This file is run where the bench's other script tests are: the self-test and pre-vol.sh --ci."""
 

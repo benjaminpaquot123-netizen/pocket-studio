@@ -74,7 +74,7 @@ class Tour8PlusRowsFitTest : HumanTester("t8-plus-rows") {
         if (centerOf("mode_card_simple") != null) tap("mode_card_simple")
         for (t in listOf("wizard_family_Techno", "wizard_style_techno", "wizard_style_choose_techno", "wizard_create_now")) {
             if (t == "wizard_create_now" && slow) busy(4_000)
-            if (reachTag(t) != null) tap(t) else assertTrue("the wizard's « $t » never came\n" + screenLines().joinToString("\n"), t != "wizard_create_now")
+            tap(t)
         }
         // The song's ⋮ shows under the wizard while it still makes the song; touched then, the song, once made, comes
         // on its own page over Plus (CI 1108). The song made first: the wizard gone.

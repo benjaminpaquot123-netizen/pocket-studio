@@ -168,6 +168,9 @@ object StarterWizard {
             const val BREAK_ROLE_WITH_BASS = "une pause sans kick, la basse continue"
             const val GROOVE_ROLE_NO_BASS = "le groove, la basse attend le Drop"
 
+            /** DIALOG-117: a rap verse whose chords play (a boom bap's, a lo-fi's) never says « sans accords ». */
+            const val VERSE_ROLE_WITH_CHORDS = "la place de la voix : kick, basse et mélodie, avec les accords"
+
             /** The section a song (not club music) has in place of the Break: the Pont, without kick nor bass. */
             const val BRIDGE_LABEL = "Pont"
 
@@ -1945,6 +1948,7 @@ object StarterWizard {
             return when {
                 index == 3 -> if (bass && bassIn(3)) SongForm.BREAK_ROLE_WITH_BASS else SongForm.BREAK_ROLE
                 form == SongForm.Club && index == 1 && bass && !bassIn(1) -> SongForm.GROOVE_ROLE_NO_BASS
+                form == SongForm.Rap && index == 1 && 1 in parts[Part.Pad].orEmpty() -> SongForm.VERSE_ROLE_WITH_CHORDS
                 else -> form.roles[index]
             }
         }

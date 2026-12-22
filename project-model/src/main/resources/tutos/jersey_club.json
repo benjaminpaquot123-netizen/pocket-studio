@@ -253,10 +253,31 @@
           "listen": "part:Refrain"
         },
         {
+          "id": "map_couplet",
+          "text": "Écoute le Couplet : sans le clap ni le charley ouvert.",
+          "why": "Moins de briques au Couplet : la voix passe devant.",
+          "check": "listen",
+          "listen": "parts:kick,hat,perc,bass,lead"
+        },
+        {
+          "id": "map_pre",
+          "text": "Écoute le Pré-refrain : les voix seules, une mesure.",
+          "why": "On retire le kick pour créer un manque.",
+          "check": "listen",
+          "listen": "parts:lead"
+        },
+        {
           "id": "map_pont",
           "text": "Écoute le Pont : plus de kick, les voix seules, puis tout revient.",
           "check": "listen",
           "listen": "part:Pont"
+        },
+        {
+          "id": "map_outro",
+          "text": "Écoute l'Outro : le kick se tait, le morceau s'éteint.",
+          "why": "L'Outro reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Outro"
         }
       ]
     },

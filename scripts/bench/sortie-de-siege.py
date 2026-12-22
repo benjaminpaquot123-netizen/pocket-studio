@@ -25,6 +25,13 @@ Method v3 (docs/audits/AUDIT-ULTRA.md §13.1, §13.4, §13.9): the bench itself 
                                      # that the bench never recorded; and (tour 10, G10) a seat with a mission whose
                                      # mesures.json holds no verdict of it: it stopped before its oracle
 
+T12-47: a seat plays with scripts/human-act.py only, one gesture a call. human-act.py notes each command it writes
+(<seat>/gestes-human-act.tsv: number, text, call); `apres` tells, seat by seat, each cmd-N.txt that is not in it or says
+something else (« commande autre que human-act ») and the gestures played in one shell call, in incidents-lot.tsv and in
+lot.json's « commandes_hors_human_act ». Told, not refused: the report stays. The commands the bench replays itself
+(rejeu=, up to rejeu.n) are not the tester's. Limit: a command that leaves nothing in the seat's folder (a file read,
+another tool) is not seen here.
+
 « joué par » is the seat's start.txt key « joue.par= », else the environment's PS_JOUE_PAR, else « sous-agent neuf ».
 A line the tester wrote himself is never rewritten: a « code testé » that names another commit is refused, not fixed.
 
@@ -238,6 +245,66 @@ def stopped_before_oracle(lot):
     return out
 
 
+GESTURES = "gestes-human-act.tsv"
+
+
+def start_keys(lot, seat):
+    out = {}
+    try:
+        with open(os.path.join(lot, seat, "start.txt"), encoding="utf-8") as f:
+            for line in f:
+                k, eq, v = line.partition("=")
+                if eq:
+                    out[k.strip()] = v.strip()
+    except OSError:
+        pass
+    return out
+
+
+def replayed_up_to(lot, seat):
+    """The last command the bench plays itself in this seat: 0 for a tester's seat, None when it plays them all."""
+    keys = start_keys(lot, seat)
+    if not keys.get("rejeu"):
+        return 0
+    if not keys.get("rejeu.puis"):
+        return None
+    return int(keys["rejeu.n"]) if keys.get("rejeu.n", "").isdigit() else None
+
+
+def foreign_commands(lot):
+    """T12-47: [(seat, command number, what)] of the commands scripts/human-act.py did not write, and of the gestures
+    played several in one call."""
+    out = []
+    for seat in seat_dirs(lot):
+        folder, last = os.path.join(lot, seat), replayed_up_to(lot, seat)
+        if last is None:
+            continue
+        noted, calls = {}, {}
+        try:
+            with open(os.path.join(folder, GESTURES), encoding="utf-8") as f:
+                for line in f:
+                    n, _, rest = line.rstrip("\n").partition("\t")
+                    cmd, _, call = rest.rpartition("\t")
+                    if n.isdigit():
+                        noted.setdefault(int(n), set()).add(cmd)
+                        if call:
+                            calls.setdefault(call, []).append(int(n))
+        except OSError:
+            pass
+        played = sorted(int(m.group(1)) for m in (re.fullmatch(r"cmd-(\d+)\.txt", x) for x in os.listdir(folder)) if m)
+        for n in played:
+            if n <= last:
+                continue
+            with open(os.path.join(folder, f"cmd-{n}.txt"), encoding="utf-8", errors="replace") as f:
+                cmd = " ".join(f.read().split())
+            if cmd not in noted.get(n, ()):
+                out.append((seat, n, f"commande autre que human-act : cmd-{n}.txt « {cmd[:80]} »"))
+        for ns in calls.values():
+            if len(ns) > 1:
+                out.append((seat, ns[0], f"{len(ns)} gestes en un seul appel : " + ", ".join(f"cmd-{n}.txt" for n in ns)))
+    return out
+
+
 def main(argv):
     depot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if len(argv) == 4 and argv[2] == "--depot":
@@ -273,6 +340,8 @@ def main(argv):
     meta_path = os.path.join(lot, "lot.json")
     meta = json.load(open(meta_path, encoding="utf-8")) if os.path.isfile(meta_path) else {}
     meta["fichiers_hors_lot"] = new
+    commands = foreign_commands(lot)
+    meta["commandes_hors_human_act"] = [f"{seat_name(lot, seat)} : {what}" for seat, _, what in commands]
     # Method v3: the two heading lines put back where a tester's file lost them, then the reports checked. A lot the
     # bench recorded nothing for (an old one) is left as it was.
     bad = []
@@ -287,7 +356,11 @@ def main(argv):
         f.write("siege\tgeste\tattente\tvu\n")
         for r in new:
             f.write(f"lot\t-\t-\tfichier écrit hors des sièges : {r}\n")
+        for seat, n, what in commands:
+            f.write(f"{seat}\t{n}\t-\t{seat_name(lot, seat)} : {what}\n")
     print(f"sortie de siège : {len(new)} fichier(s) hors des sièges" + (" : " + ", ".join(new) if new else ""))
+    for line in meta["commandes_hors_human_act"]:
+        print(f"siège à regarder : {line}")
     for line in bad:
         print(f"rapport refusé : {line}")
     return 1 if bad else 0

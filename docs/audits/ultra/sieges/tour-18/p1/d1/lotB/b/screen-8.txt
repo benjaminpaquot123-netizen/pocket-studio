@@ -1,0 +1,8 @@
+Écran 8 (588x1278)
+icône ← «  Retour » @ 74,36
+texte « Remix » @ 179,36
+titre « SÉPARER UNE CHANSON » @ 214,135
+bouton « ? » @ 364,135
+texte « Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste. Compte quelques minutes ; tu peux éteindre l'écran. » @ 294,214
+texte « Téléchargement du modèle… 98 % » @ 242,289
+bouton « Annuler » @ 294,385

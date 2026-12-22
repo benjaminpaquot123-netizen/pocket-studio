@@ -1,0 +1,433 @@
+#0 SIEGE lang=fr device=phone font=130 mode=- theme=- fresh=reel gestes.max=120 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=1.1 simule_s=2.4 jvm_s=328.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE ce2c4f3fac | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 467 1164
+#1 DOIGT scroll_hint « ↓ 5 autres »
+#2 ROUTE welcome | MODE simple | EMPREINTE b8a305ce30 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 371
+#2 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=2 target="welcome_guided « Fais-moi un morceau »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,371 more="main d'une main, la gauche, écran 588x1278"
+#3 ROUTE welcome | MODE simple | EMPREINTE ef25130396 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 200 600 200 900
+#3 DOIGT welcome_learn « J'apprends »
+#4 ROUTE welcome | MODE simple | EMPREINTE ce2c4f3fac | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 200 560
+#4 DOIGT welcome_guided « Fais-moi un morceau »
+#5 ROUTE mode_step | MODE simple | EMPREINTE 8b960f07e9 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 250 767
+#5 DOIGT mode_card_simple « Simple »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 38572b0663 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 250 1035
+#6 DOIGT wizard_family_Bass music « Bass music »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE cc5e86841e | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM. » ellipsized (« … »)
+#7 LAYOUT CUT « Pour l'idée : Chase & Status x Bou – Baddadan (2023) » ellipsized (« … »)
+#7 LAYOUT CUT « Jump up DnB » ellipsized (« … »)
+#7 LAYOUT CUT « La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM. » ellipsized (« … »)
+#7 > glisse 200 1150 200 500
+#7 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=7 target="wizard_family_calm « Calme (Chill, Lo-fi) »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,500 more="main d'une main, la gauche, écran 588x1278"
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE 377cae6f01 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > glisse 200 1200 200 640
+#8 DOIGT wizard_style_jump_up « Jump up DnB »
+#9 ROUTE dialogue:wizard | MODE simple | EMPREINTE 1c9cda6e67 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex. » ellipsized (« … »)
+#9 LAYOUT CUT « Pour l'idée : Skrillex – Scary Monsters and Nice Sprites (2010) » ellipsized (« … »)
+#9 LAYOUT CUT « La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde. » ellipsized (« … »)
+#9 LAYOUT CUT « Pour l'idée : Netsky – Memory Lane (2010) » ellipsized (« … »)
+#9 LAYOUT CUT « La drum & bass la plus sombre, façon science-fiction : une batterie sèche comme une machine et une basse qui rugit et se tord sans arrêt. » ellipsized (« … »)
+#9 > glisse 200 1200 200 640
+#9 DOIGT wizard_style_neurofunk « Neurofunk »
+#10 ROUTE dialogue:wizard | MODE simple | EMPREINTE cb42dbb595 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae. » ellipsized (« … »)
+#10 LAYOUT CUT « Pour l'idée : M-Beat feat. General Levy – Incredible (1994) » ellipsized (« … »)
+#10 LAYOUT CUT « Le dubstep réduit à l'essentiel : une basse qui grogne comme un robot répète la même petite formule, entre des silences. La batterie tape à mi-vitesse : on la sent deux fois plus lente que son tempo. » ellipsized (« … »)
+#10 LAYOUT CUT « Pour l'idée : Marshmello & Svdden Death – Sell Out (2019) » ellipsized (« … »)
+#10 > touche 250 1248
+#10 DOIGT wizard_family_Autres « Autres »
+#11 ROUTE dialogue:wizard | MODE simple | EMPREINTE 1a1f2ac78f | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > glisse 200 1200 200 620
+#11 DOIGT wizard_family_Hip-hop « Hip-hop »
+#12 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7d5621f092 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CUT « Le rythme latino qui fait danser partout : le « boum-tchi-boum-tchi » du dembow, une basse ronde et des accords qui chaloupent. » ellipsized (« … »)
+#12 LAYOUT CUT « Pour l'idée : Bad Bunny – Tití Me Preguntó (2022) » ellipsized (« … »)
+#12 LAYOUT CUT « La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées. » ellipsized (« … »)
+#12 LAYOUT CUT « Pour l'idée : Rema & Selena Gomez – Calm Down (2022) » ellipsized (« … »)
+#12 LAYOUT CUT « Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. » ellipsized (« … »)
+#12 > glisse 200 1200 200 850
+#12 DOIGT wizard_style_synthwave « Synthwave »
+#13 ROUTE dialogue:wizard | MODE simple | EMPREINTE 93e3cb13d8 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CUT « Pour l'idée : The Weeknd – Blinding Lights (2019) » ellipsized (« … »)
+#13 LAYOUT CUT « La pop des radios d'aujourd'hui : un rythme simple qui donne envie de bouger, les quatre accords qu'on entend partout et une mélodie qu'on retient. Il ne manque plus que ta voix ! » ellipsized (« … »)
+#13 LAYOUT CUT « Pour l'idée : Sabrina Carpenter – Espresso (2024) » ellipsized (« … »)
+#13 > glisse 200 650 200 950
+#13 DOIGT wizard_style_reggaeton « Reggaeton »
+#14 ROUTE dialogue:wizard | MODE simple | EMPREINTE d9895b0a26 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 250 639
+#14 DOIGT wizard_family_Hip-hop « Hip-hop »
+#15 ROUTE dialogue:wizard | MODE simple | EMPREINTE 122737e566 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CUT « Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. » ellipsized (« … »)
+#15 LAYOUT CUT « La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. » ellipsized (« … »)
+#15 LAYOUT CUT « Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. » ellipsized (« … »)
+#15 LAYOUT CUT « Pour l'idée : Kordhell – Murder in My Mind (2022) » ellipsized (« … »)
+#15 > glisse 200 1240 200 640
+#15 DOIGT wizard_style_phonk « Phonk »
+#16 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7c3985e837 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CUT « Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. » ellipsized (« … »)
+#16 LAYOUT CUT « Le rap électronique de Londres, rapide et brut : une batterie sèche pleine de trous, une basse carrée qui grogne et de petits accords glacés. » ellipsized (« … »)
+#16 LAYOUT CUT « La musique de danse du New Jersey, star de TikTok : cinq coups de kick qui rebondissent, des petits bouts de voix répétés et plein d'énergie. » ellipsized (« … »)
+#16 LAYOUT CUT « Pour l'idée : Lil Uzi Vert – Just Wanna Rock (2022) » ellipsized (« … »)
+#16 > touche 57 1128
+#16 DOIGT wizard_style_listen_jersey_club
+#17 ROUTE dialogue:wizard | MODE simple | EMPREINTE af9bc10129 | project=projet-1 no tuto
+#17 SON Son : l'assistant fait écouter un extrait du style « Jersey club ».
+#17 > touche 250 1200
+#17 DOIGT wizard_style_jersey_club « Jersey club »
+#18 ROUTE dialogue:wizard | MODE simple | EMPREINTE a6de7e0a39 | project=projet-1 no tuto
+#18 SON Son : l'assistant fait écouter un extrait du style « Jersey club ».
+#18 > glisse 200 1150 200 640
+#18 DOIGT wizard_style_jersey_club « Jersey club »
+#19 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7cffcf3463 | project=projet-1 no tuto
+#19 SON Son : l'assistant fait écouter un extrait du style « Jersey club ».
+#19 > touche 250 928
+#19 DOIGT wizard_style_choose_jersey_club « Choisir ce style et continuer »
+#20 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7e82eb803a | project=projet-1 no tuto
+#20 SON Son : l'assistant fait écouter un extrait du style « Jersey club ».
+#20 LAYOUT CONTRAST « Complet » 4.24:1 (needs 4.5:1, 16 sp)
+#20 > touche 165 471
+#20 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=20 target="wizard_length_short « Court »" found=oui covered_by=- bounds=- why=hors-de-portee at=165,471 more="main d'une main, la gauche, écran 588x1278"
+#21 ROUTE dialogue:wizard | MODE simple | EMPREINTE 99e0d0e3f3 | project=projet-1 no tuto
+#21 SON Son : l'assistant fait écouter un extrait du style « Jersey club ».
+#21 > touche 100 520
+#21 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=21 target="wizard_length_short « Court »" found=oui covered_by=- bounds=- why=hors-de-portee at=100,520 more="main d'une main, la gauche, écran 588x1278"
+#22 ROUTE dialogue:wizard | MODE simple | EMPREINTE 99e0d0e3f3 | project=projet-1 no tuto
+#22 SON Son : l'assistant fait écouter un extrait du style « Jersey club ».
+#22 > touche 150 295
+#22 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=22 target="wizard_create_now « Créer tout de suite avec les choix conse »" found=oui covered_by=- bounds=- why=hors-de-portee at=150,295 more="main d'une main, la gauche, écran 588x1278"
+#23 ROUTE dialogue:wizard | MODE simple | EMPREINTE 99e0d0e3f3 | project=projet-1 no tuto
+#23 SON Son : l'assistant fait écouter un extrait du style « Jersey club ».
+#23 RIEN NE CHANGE (3 écrans identiques)
+#23 > glisse 200 1150 200 700
+#23 DOIGT rien (texte « Pour que ça sonne vraiment Jersey club : »)
+#24 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6b47ebf271 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Sombre / épique » 4.24:1 (needs 4.5:1, 16 sp)
+#24 > touche 400 1224
+#24 DOIGT wizard_next « Suivant »
+#25 ROUTE dialogue:wizard | MODE simple | EMPREINTE e9a27fa74c | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 150 1224
+#25 DOIGT wizard_back « Retour »
+#26 ROUTE dialogue:wizard | MODE simple | EMPREINTE f84f4f05d7 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 150 1224
+#26 DOIGT wizard_back « Retour »
+#27 ROUTE dialogue:wizard | MODE simple | EMPREINTE 68d4ade26d | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 200 1200 200 620
+#27 DOIGT wizard_style_drill « Drill »
+#28 ROUTE dialogue:wizard | MODE simple | EMPREINTE 633ede0420 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 200 1200 200 620
+#28 DOIGT wizard_style_grime « Grime »
+#29 ROUTE dialogue:wizard | MODE simple | EMPREINTE a8a2a9e72b | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 250 1069
+#29 DOIGT wizard_style_play_jersey_club «  Créer et écouter »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d53b6dca55 | project=p-2cf376e9 no tuto
+#30 SON Son : le morceau joue (partie « A »).
+#30 > attends 60
+#31 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 12ee179457 | project=p-2cf376e9 no tuto
+#31 SON Son : le morceau joue (partie « E »).
+#31 LAYOUT CONTRAST « POUR COMMENCER » 4.37:1 (needs 4.5:1, 12 sp)
+#31 > attends 60
+#32 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5ffd5479fc | project=p-2cf376e9 no tuto
+#32 SON Son : le morceau joue (partie « H »).
+#32 > attends 60
+#33 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c4a18a032a | project=p-2cf376e9 no tuto
+#33 SON Son : le morceau joue (partie « B »).
+#33 > touche 250 897
+#33 DOIGT guide_open_melody « Montrer le bouton : Le son de la mélodie »
+#34 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 020369df26 | project=p-2cf376e9 no tuto
+#34 SON Son : le morceau joue (partie « B »).
+#34 LAYOUT OVERLAP « Son de : Synthé » over the touchable « Fermer le panneau » (184 x 32 dp)
+#34 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (65 x 27 dp)
+#34 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (333 x 48 dp)
+#34 LAYOUT OVERLAP « Mélodies » over the touchable « Fermer le panneau » (89 x 31 dp)
+#34 LAYOUT OVERLAP « Mélodie filtrée » over the touchable « Fermer le panneau » (130 x 23 dp)
+#34 LAYOUT OVERLAP « Deux oscillateurs et un filtre » over the touchable « Fermer le panneau » (214 x 21 dp)
+#34 LAYOUT OVERLAP « Mélodie chiptune » over the touchable « Fermer le panneau » (155 x 23 dp)
+#34 LAYOUT OVERLAP « Les jeux vidéo 8 bits » over the touchable « Fermer le panneau » (156 x 21 dp)
+#34 LAYOUT OVERLAP « Voix robot » over the touchable « Fermer le panneau » (91 x 23 dp)
+#34 LAYOUT OVERLAP « Des voyelles qui chantent » over the touchable « Fermer le panneau » (197 x 21 dp)
+#34 LAYOUT OVERLAP « Stab métallique » over the touchable « Fermer le panneau » (139 x 23 dp)
+#34 LAYOUT OVERLAP « Sons numériques des années 80 » over the touchable « Fermer le panneau » (251 x 21 dp)
+#34 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (92 x 27 dp)
+#34 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (90 x 55 dp)
+#34 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (348 x 48 dp)
+#34 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (185 x 21 dp)
+#34 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (353 x 72 dp)
+#34 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (127 x 23 dp)
+#34 LAYOUT OVERLAP « À télécharger : 11 Mo » over the touchable « Fermer le panneau » (158 x 21 dp)
+#34 LAYOUT OVERLAP « Piano de concert » over the touchable « Fermer le panneau » (152 x 23 dp)
+#34 LAYOUT OVERLAP « À télécharger : 16 Mo » over the touchable « Fermer le panneau » (161 x 6 dp)
+#34 LAYOUT CONTRAST « Des voyelles qui chantent » 4.29:1 (needs 4.5:1, 12 sp)
+#34 > touche 250 684
+#34 DOIGT plaits_sounds_14 « Stab métallique »
+#35 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5d3c40ff80 | project=p-2cf376e9 no tuto
+#35 SON Son : le morceau joue (partie « B »).
+#35 LAYOUT OVERLAP « Jersey club » over « Nouveau son : Stab métallique » (112 x 25 dp)
+#35 LAYOUT OVERLAP « Simple » over « Nouveau son : Stab métallique » (12 x 26 dp)
+#35 LAYOUT OVERLAP « cette partie » over « Annuler » (33 x 6 dp)
+#35 LAYOUT OVERLAP « Jersey club » over the touchable « Fermer » (114 x 25 dp)
+#35 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (52 x 26 dp)
+#35 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#35 LAYOUT OVERLAP « Couplet » over the touchable « Fermer » (73 x 3 dp)
+#35 LAYOUT OVERLAP « Nouveau son : Stab métallique » over the touchable « Mode Simple. Toucher pour changer de mod » (22 x 48 dp)
+#35 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 27 dp)
+#35 LAYOUT CONTRAST « cette partie » 3.15:1 (needs 4.5:1, 8 sp)
+#35 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT LABEL « done_bar » touchable without text nor description
+#35 > attends 105
+#36 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE acf5f45dc4 | project=p-2cf376e9 no tuto
+#36 SON Son : le morceau joue (partie « C »).
+#36 > attends 10
+#37 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 356ca5b1ba | project=p-2cf376e9 no tuto
+#37 SON Son : le morceau joue (partie « H »).
+#37 > attends 35
+#38 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9eb6cdf248 | project=p-2cf376e9 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 200 850 200 600
+#38 DOIGT rien
+#39 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1751d7f82d | project=p-2cf376e9 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT CUT « La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste. » ellipsized (« … »)
+#39 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « Une autre batterie » 3.97:1 (needs 4.5:1, 14 sp)
+#39 > touche 291 1050
+#39 DOIGT thumb_play « Jouer le morceau »
+#40 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8fb136a20c | project=p-2cf376e9 no tuto
+#40 SON Son : le morceau joue (partie « A »).
+#40 > touche 291 1050
+#40 DOIGT thumb_play « Arrêter »
+#41 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1751d7f82d | project=p-2cf376e9 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 100 994
+#41 DOIGT guide_more_below « ↓ La suite »
+#42 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f6c1ffd6e0 | project=p-2cf376e9 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 100 994
+#42 DOIGT guide_more_below « ↓ La suite »
+#43 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 65bf79ec0c | project=p-2cf376e9 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 100 994
+#43 DOIGT guide_more_below « ↓ La suite »
+#44 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e226790688 | project=p-2cf376e9 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 90 505
+#44 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=44 target="guide_bar « Guide »" found=oui covered_by=- bounds=- why=hors-de-portee at=90,505 more="main d'une main, la gauche, écran 588x1278"
+#45 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f604c08837 | project=p-2cf376e9 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 100 994
+#45 DOIGT guide_more_below « ↓ La suite »
+#46 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6fc7b09b6d | project=p-2cf376e9 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#46 > touche 294 1145
+#46 DOIGT tab_simple_Clavier « Clavier »
+#47 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE cc9831c708 | project=p-2cf376e9 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT TARGET « Do 3 Do Jouer » 23 x 150 dp (touch 48 x 150)
+#47 LAYOUT TARGET « Fa 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#47 LAYOUT TARGET « Sol 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#47 LAYOUT TARGET « Do 4 Do Jouer » 23 x 150 dp (touch 48 x 150)
+#47 LAYOUT TARGET « Fa 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#47 LAYOUT TARGET « Sol 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#47 LAYOUT TARGET « Do# 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Ré# 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Sol# 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « La# 3 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Do# 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Ré# 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « Sol# 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 LAYOUT TARGET « La# 4 Jouer » 17 x 91 dp (touch 48 x 91)
+#47 > glisse 40 920 40 640
+#47 DOIGT rien
+#48 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 7c8a13bbf6 | project=p-2cf376e9 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 237 850
+#48 DOIGT mode_notes « Notes »
+#49 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE cd45e15370 | project=p-2cf376e9 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT TARGET « La♭5 Jouer » 36 x 20 dp (touch 48 x 48)
+#49 LAYOUT TARGET « Sol5 Jouer » 36 x 20 dp (touch 48 x 48)
+#49 > glisse 30 900 30 640
+#49 DOIGT rien
+#50 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e33c54a432 | project=p-2cf376e9 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT TARGET « Sol♭5 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 LAYOUT TARGET « Fa5 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 LAYOUT TARGET « Mi5 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 LAYOUT TARGET « Mi♭5 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 LAYOUT TARGET « Ré5 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 LAYOUT TARGET « Ré♭5 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 LAYOUT TARGET « Do5 Do5 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 LAYOUT TARGET « Si4 Jouer » 36 x 20 dp (touch 48 x 48)
+#50 > touche 208 813
+#50 DOIGT rien
+#51 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 06e064c2c3 | project=p-2cf376e9 no tuto
+#51 SON Son : 1 note du synthé.
+#51 > touche 320 873
+#51 DOIGT rien
+#52 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 633ac0abb4 | project=p-2cf376e9 no tuto
+#52 SON Son : 1 note du synthé.
+#52 > touche 414 1140
+#52 DOIGT tab_simple_Mix « Mix »
+#53 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 047957bc9b | project=p-2cf376e9 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 54 1140
+#53 DOIGT tab_simple_Morceau « Mon morceau »
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE dc59ed75fc | project=p-2cf376e9 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CUT « A · Intro, C · Refrain, E · Refrain 2, B · Couplet, H · Refrain 3, D · Pont, I · Fin » ellipsized (« … »)
+#54 LAYOUT CUT « Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m  Fa m » ellipsized (« … »)
+#54 > glisse 200 920 200 560
+#54 DOIGT song_chords « Accords du morceau »
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cd5c2a5b10 | project=p-2cf376e9 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 438 747
+#55 DOIGT dans:part_0
+#56 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 71639df833 | project=p-2cf376e9 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 524 1050
+#56 DOIGT thumb_more « Plus de choix »
+#57 ROUTE plus | MODE simple | EMPREINTE e5aa8fa701 | project=p-2cf376e9 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 153 874
+#57 DOIGT tool_Reglages « Réglages »
+#58 ROUTE settings | MODE simple | EMPREINTE 932668dda4 | project=p-2cf376e9 no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 30 930 30 580
+#58 DOIGT rien
+#59 ROUTE settings | MODE simple | EMPREINTE acb341c433 | project=p-2cf376e9 no tuto
+#59 SON Son : rien ne joue.
+#59 > glisse 30 930 30 580
+#59 DOIGT rien
+#60 ROUTE settings | MODE simple | EMPREINTE cb41f81058 | project=p-2cf376e9 no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 30 950 30 570
+#60 DOIGT rien
+#61 ROUTE settings | MODE simple | EMPREINTE e09ad2dc09 | project=p-2cf376e9 no tuto
+#61 SON Son : rien ne joue.
+#61 > glisse 30 950 30 570
+#61 DOIGT rien
+#62 ROUTE settings | MODE simple | EMPREINTE 0ea2c9ac29 | project=p-2cf376e9 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 507 782
+#62 DOIGT intro_sound « Battement à l'ouverture »
+#63 ROUTE settings | MODE simple | EMPREINTE f0e7bae68b | project=p-2cf376e9 no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 30 950 30 570
+#63 DOIGT rien
+#64 ROUTE settings | MODE simple | EMPREINTE 7602bcbd90 | project=p-2cf376e9 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 524 1050
+#64 DOIGT thumb_more « Plus de choix »
+#65 ROUTE plus | MODE simple | EMPREINTE e5aa8fa701 | project=p-2cf376e9 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 120 345
+#65 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=65 target="plus_home « Accueil »" found=oui covered_by=- bounds=- why=hors-de-portee at=120,345 more="main d'une main, la gauche, écran 588x1278"
+#66 ROUTE plus | MODE simple | EMPREINTE 34223a3184 | project=p-2cf376e9 no tuto
+#66 SON Son : rien ne joue.
+#66 > retour
+#66 RETOUR
+#67 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 71639df833 | project=p-2cf376e9 no tuto
+#67 SON Son : rien ne joue.
+#67 > retour
+#67 RETOUR
+#68 ROUTE launch | MODE simple | EMPREINTE 51472bdafd | project=p-2cf376e9 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 250 670
+#68 DOIGT launch_new « Nouveau morceau »
+#69 ROUTE dialogue:new_project | MODE simple | EMPREINTE 6572138d12 | project=p-2cf376e9 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 400 1212
+#69 DOIGT scroll_hint « ↓ 4 autres »
+#70 ROUTE dialogue:new_project | MODE simple | EMPREINTE 2823bb0309 | project=p-2cf376e9 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 250 661
+#70 DOIGT starter_wizard « Fais-moi un morceau »
+#71 ROUTE dialogue:wizard | MODE simple | EMPREINTE 38572b0663 | project=p-2cf376e9 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 250 939
+#71 DOIGT wizard_family_House « House »
+#72 ROUTE dialogue:wizard | MODE simple | EMPREINTE 540ac1f6ae | project=p-2cf376e9 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CUT « La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups. » ellipsized (« … »)
+#72 LAYOUT CUT « Pour l'idée : MK & Dom Dolla – Rhyme Dust (2023) » ellipsized (« … »)
+#72 LAYOUT CUT « La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. » ellipsized (« … »)
+#72 LAYOUT CUT « Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#72 LAYOUT CUT « La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. » ellipsized (« … »)
+#72 LAYOUT CUT « Pour l'idée : John Summit & Hayla – Where You Are (2023) » ellipsized (« … »)
+#72 > touche 250 1124
+#72 DOIGT rien
+#73 ROUTE dialogue:wizard | MODE simple | EMPREINTE 540ac1f6ae | project=p-2cf376e9 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 250 850
+#73 DOIGT wizard_style_house « House »
+#74 ROUTE dialogue:wizard | MODE simple | EMPREINTE a2f7396284 | project=p-2cf376e9 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 250 1044
+#74 DOIGT wizard_style_choose_house « Choisir ce style et continuer »
+#75 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3b9f6d838d | project=p-2cf376e9 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 80 530
+#75 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=75 target="wizard_length_short « Court »" found=oui covered_by=- bounds=- why=hors-de-portee at=80,530 more="main d'une main, la gauche, écran 588x1278"
+#76 ROUTE dialogue:wizard | MODE simple | EMPREINTE 91af913de6 | project=p-2cf376e9 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 60 300
+#76 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=76 target="wizard_create_now « Créer tout de suite avec les choix conse »" found=oui covered_by=- bounds=- why=hors-de-portee at=60,300 more="main d'une main, la gauche, écran 588x1278"
+#77 ROUTE dialogue:wizard | MODE simple | EMPREINTE 91af913de6 | project=p-2cf376e9 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 150 1224
+#77 DOIGT wizard_back « Retour »
+#78 ROUTE dialogue:wizard | MODE simple | EMPREINTE b481ffb099 | project=p-2cf376e9 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 250 987
+#78 DOIGT wizard_style_play_house «  Créer et écouter »
+#79 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 567d2974ad | project=p-2d2699c5 no tuto
+#79 SON Son : le morceau joue (partie « F »).
+#79 > attends 5
+#80 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ed8f8603a1 | project=p-2d2699c5 no tuto
+#80 SON Son : le morceau joue (partie « F »).
+#80 LAYOUT CONTRAST « CHAPITRE 1 · LES SONS ET LES MOTIFS » 4.37:1 (needs 4.5:1, 12 sp)
+#80 > touche 217 1050
+#80 DOIGT rien
+#81 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d171e36b23 | project=p-2d2699c5 no tuto
+#81 SON Son : le morceau joue (partie « G »).
+#81 > fin
+#81 BENCH-VERDICT ok where=seat.fin
+#81 FIN : fin

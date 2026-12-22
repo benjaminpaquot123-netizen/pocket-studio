@@ -1,0 +1,769 @@
+#0 SIEGE lang=id device=tablet8 font=100 mode=pro theme=Night fresh=non gestes.max=160 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=1.0 simule_s=2.4 jvm_s=947.0 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 5823aa1287 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « Pro » 4.01:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 495
+#1 DOIGT launch_new « Lagu baru »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 5c5cc23c47 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 450 528
+#2 DOIGT new_project_name « Nama lagu: Proyekku 1  ✎ »
+#2 DIALOGUE 0.3 s
+#3 ROUTE dialogue:new_project_name_field | MODE pro | EMPREINTE c523ddd66e | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 624 727
+#3 DOIGT name_clear
+#3 DIALOGUE 0.3 s
+#4 ROUTE dialogue:new_project_name_field | MODE pro | EMPREINTE 836136ec09 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > ecris Phonk Malam
+#4 DIALOGUE 0.2 s
+#5 ROUTE dialogue:new_project_name_field | MODE pro | EMPREINTE 5aef07e9eb | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 450 736
+#5 DOIGT new_project_name_field « Nama lagu »
+#5 DIALOGUE 0.4 s
+#6 ROUTE dialogue:new_project_name_field | MODE pro | EMPREINTE 836136ec09 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > ecris Phonk Malam
+#6 DIALOGUE 0.2 s
+#7 ROUTE dialogue:new_project_name_field | MODE pro | EMPREINTE 15318f708e | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 616 874
+#7 DOIGT new_project_name_ok « OK »
+#7 DIALOGUE 0.2 s
+#8 ROUTE dialogue:new_project | MODE pro | EMPREINTE 9257e89de2 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 214 939
+#8 DOIGT start_empty_style « Gaya lagu kosong: Tanpa gaya ▾ »
+#8 DIALOGUE 0.3 s
+#9 ROUTE dialogue:start_empty_style_none | MODE pro | EMPREINTE 9fcfc1f8b6 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > glisse 144 1300 144 300
+#9 DOIGT start_empty_style_minimal « Minimal »
+#9 DIALOGUE 0.2 s
+#10 ROUTE dialogue:start_empty_style_uk_garage | MODE pro | EMPREINTE cde536392b | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 144 1148
+#10 DOIGT start_empty_style_phonk « Phonk »
+#10 DIALOGUE 0.2 s
+#11 ROUTE dialogue:new_project | MODE pro | EMPREINTE 4be9b946bb | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 450 816
+#11 DOIGT start_empty « Aku mulai dari nol »
+#11 DIALOGUE 0.2 s
+#12 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 4f5c65078d | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 450 1143
+#12 DOIGT mode_card_pro « Pro »
+#12 DIALOGUE 0.6 s
+#13 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2d31729a88 | project=p-198f04d5 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 108 796
+#13 DOIGT kit_chip « Kit: Klasik »
+#14 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE 8875df5304 | project=p-198f04d5 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Kit drum » over the touchable « Tutup panel » (91 x 28 dp)
+#14 LAYOUT OVERLAP « Sentuh kit: menggantikan suara 16 pad. Urungkan mengembalikannya. » over the touchable « Tutup panel » (426 x 18 dp)
+#14 LAYOUT OVERLAP « Tutup » over the touchable « Tutup panel » (39 x 20 dp)
+#14 LAYOUT OVERLAP « Di aplikasi » over the touchable « Tutup panel » (70 x 20 dp)
+#14 LAYOUT OVERLAP « Studio » over the touchable « Tutup panel » (43 x 20 dp)
+#14 LAYOUT OVERLAP « Klasik » over the touchable « Tutup panel » (43 x 20 dp)
+#14 LAYOUT OVERLAP « Trap (808) » over the touchable « Tutup panel » (72 x 20 dp)
+#14 LAYOUT OVERLAP « Drill (808) » over the touchable « Tutup panel » (67 x 20 dp)
+#14 LAYOUT OVERLAP « Drum & bass » over the touchable « Tutup panel » (85 x 20 dp)
+#14 LAYOUT OVERLAP « Kit lain: unduh pack di pustaka suara, atau bank instrumen di Suara › satu trek › Instrumen. » over the touchable « Tutup panel » (546 x 18 dp)
+#14 > touche 234 1293
+#14 DOIGT kit_choice_kit808:trap « Trap (808) »
+#15 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 50d8baa81c | project=p-198f04d5 no tuto
+#15 SON Son : le pad « 808 » sonne.
+#15 LAYOUT OVERLAP « Phonk Malam » over « Selesai: kit Trap (808) di 16 pad » (105 x 19 dp)
+#15 LAYOUT OVERLAP « Tersimpan » over « Selesai: kit Trap (808) di 16 pad » (66 x 18 dp)
+#15 LAYOUT OVERLAP « Phonk Malam » over the touchable « Tutup » (107 x 19 dp)
+#15 LAYOUT OVERLAP « Tersimpan » over the touchable « Tutup » (66 x 18 dp)
+#15 LAYOUT LABEL « done_bar » touchable without text nor description
+#15 > touche 90 983
+#15 DOIGT step_0 « Kick, Step 1 »
+#16 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 395bd7c7c5 | project=p-198f04d5 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 397 983
+#16 DOIGT step_3 « Kick, Step 4 »
+#17 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8f13377af5 | project=p-198f04d5 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 294 1064
+#17 DOIGT step_10 « Kick, Step 11 »
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE eab61b0b3e | project=p-198f04d5 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 559 338
+#18 DOIGT pad_2 « Snare »
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a518bb4725 | project=p-198f04d5 no tuto
+#19 SON Son : le pad « Snare » sonne.
+#19 > touche 500 983
+#19 DOIGT rien
+#20 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 963d7295f0 | project=p-198f04d5 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 500 1064
+#20 DOIGT step_4 « Snare, Step 5 »
+#21 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ae50d0f4f0 | project=p-198f04d5 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 500 1148
+#21 DOIGT step_12 « Snare, Step 13 »
+#22 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE daa2fa3495 | project=p-198f04d5 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 146 981
+#22 DOIGT fold_Pas « STEP: SNARE »
+#23 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE aec8a08ab4 | project=p-198f04d5 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 146 981
+#23 DOIGT fold_Pas « STEP: SNARE »
+#24 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE daa2fa3495 | project=p-198f04d5 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 777 574
+#24 DOIGT pad_11 « Cowbell »
+#25 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 888597f67e | project=p-198f04d5 no tuto
+#25 SON Son : le pad « Cowbell » sonne.
+#25 > touche 90 1067
+#25 DOIGT step_0 « Cowbell, Step 1 »
+#26 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 36ae87a548 | project=p-198f04d5 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 294 1067
+#26 DOIGT step_2 « Cowbell, Step 3 »
+#27 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3600585868 | project=p-198f04d5 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 397 1067
+#27 DOIGT step_3 « Cowbell, Step 4 »
+#28 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7b8e37a86d | project=p-198f04d5 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 706 1067
+#28 DOIGT step_6 « Cowbell, Step 7 »
+#29 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 18a274ab10 | project=p-198f04d5 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 294 1148
+#29 DOIGT step_10 « Cowbell, Step 11 »
+#30 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a08e7ba78f | project=p-198f04d5 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 603 1148
+#30 DOIGT step_13 « Cowbell, Step 14 »
+#31 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f320402342 | project=p-198f04d5 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 341 456
+#31 DOIGT pad_5 « Hi-hat »
+#32 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 234a84d688 | project=p-198f04d5 no tuto
+#32 SON Son : le pad « Hi-hat » sonne.
+#32 > touche 294 1067
+#32 DOIGT step_2 « Hi-hat, Step 3 »
+#33 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8ac59bae2c | project=p-198f04d5 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 706 1067
+#33 DOIGT step_6 « Hi-hat, Step 7 »
+#34 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6c4eee1633 | project=p-198f04d5 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 294 1148
+#34 DOIGT step_10 « Hi-hat, Step 11 »
+#35 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 98395810ac | project=p-198f04d5 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 706 1148
+#35 DOIGT step_14 « Hi-hat, Step 15 »
+#36 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 1407fe1210 | project=p-198f04d5 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 854 42
+#36 DOIGT top_play « Putar bagian ini »
+#37 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0e7bc7238b | project=p-198f04d5 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 341 338
+#37 DOIGT pad_1 « 808 »
+#38 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b4ed458fce | project=p-198f04d5 no tuto
+#38 SON Son : la musique du projet joue en boucle ; le pad « 808 » sonne.
+#38 > touche 90 1067
+#38 DOIGT step_0 « 808, Step 1 »
+#39 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 1fb9729831 | project=p-198f04d5 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 706 1067
+#39 DOIGT step_6 « 808, Step 7 »
+#40 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 59f4e49e85 | project=p-198f04d5 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 493 183
+#40 DOIGT track_0 « Synth »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a61a5d58e3 | project=p-198f04d5 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 655 186
+#41 DOIGT track_sound_0 « Ganti suara Synth »
+#42 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 00bc3873c0 | project=p-198f04d5 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT OVERLAP « Suara dari: Synth » over the touchable « Tutup panel » (183 x 28 dp)
+#42 LAYOUT OVERLAP « Sentuh suara: ia menggantikan suara trek ini di seluruh lagu. » over the touchable « Tutup panel » (364 x 18 dp)
+#42 LAYOUT OVERLAP « Bass » over the touchable « Tutup panel » (37 x 24 dp)
+#42 LAYOUT OVERLAP « Bass bulat » over the touchable « Tutup panel » (71 x 17 dp)
+#42 LAYOUT OVERLAP « Saw · ditahan » over the touchable « Tutup panel » (80 x 16 dp)
+#42 LAYOUT OVERLAP « Sub bass » over the touchable « Tutup panel » (63 x 17 dp)
+#42 LAYOUT OVERLAP « Triangle · ditahan » over the touchable « Tutup panel » (103 x 16 dp)
+#42 LAYOUT OVERLAP « Bass reese » over the touchable « Tutup panel » (74 x 17 dp)
+#42 LAYOUT OVERLAP « Reese modern » over the touchable « Tutup panel » (97 x 17 dp)
+#42 LAYOUT OVERLAP « Saw · 5 suara · ditahan » over the touchable « Tutup panel » (133 x 16 dp)
+#42 LAYOUT OVERLAP « Bass wobble » over the touchable « Tutup panel » (86 x 17 dp)
+#42 LAYOUT OVERLAP « Bass yang bicara » over the touchable « Tutup panel » (115 x 17 dp)
+#42 LAYOUT OVERLAP « Bass growl » over the touchable « Tutup panel » (75 x 17 dp)
+#42 LAYOUT OVERLAP « Saw · 3 suara · ditahan » over the touchable « Tutup panel » (134 x 16 dp)
+#42 LAYOUT OVERLAP « Reese DnB » over the touchable « Tutup panel » (72 x 17 dp)
+#42 LAYOUT OVERLAP « Bass riddim » over the touchable « Tutup panel » (80 x 17 dp)
+#42 LAYOUT OVERLAP « Square · ditahan » over the touchable « Tutup panel » (97 x 16 dp)
+#42 LAYOUT OVERLAP « Bass neuro » over the touchable « Tutup panel » (76 x 17 dp)
+#42 LAYOUT OVERLAP « Sub murni » over the touchable « Tutup panel » (69 x 17 dp)
+#42 LAYOUT OVERLAP « Bass rolling » over the touchable « Tutup panel » (80 x 17 dp)
+#42 LAYOUT OVERLAP « Bass pluck » over the touchable « Tutup panel » (74 x 17 dp)
+#42 LAYOUT OVERLAP « Saw · pendek » over the touchable « Tutup panel » (80 x 16 dp)
+#42 LAYOUT OVERLAP « 808 synth » over the touchable « Tutup panel » (68 x 17 dp)
+#42 LAYOUT OVERLAP « Donk » over the touchable « Tutup panel » (35 x 17 dp)
+#42 LAYOUT OVERLAP « Triangle · pendek » over the touchable « Tutup panel » (103 x 16 dp)
+#42 LAYOUT OVERLAP « Sub hangat » over the touchable « Tutup panel » (77 x 17 dp)
+#42 LAYOUT OVERLAP « Acak » over the touchable « Tutup panel » (35 x 20 dp)
+#42 LAYOUT OVERLAP « Simpan suara ini » over the touchable « Tutup panel » (115 x 20 dp)
+#42 LAYOUT OVERLAP « “Simpan suara ini” menyimpannya di favoritmu, untuk semua proyekmu. » over the touchable « Tutup panel » (436 x 18 dp)
+#42 LAYOUT OVERLAP « INSTRUMEN ASLI » over the touchable « Tutup panel » (117 x 16 dp)
+#42 LAYOUT OVERLAP « Direkam not demi not. Unduh sekali saja (disarankan Wi-Fi); sementara itu, trek memainkan suara synth. » over the touchable « Tutup panel » (553 x 36 dp)
+#42 LAYOUT OVERLAP « Grand piano » over the touchable « Tutup panel » (83 x 17 dp)
+#42 LAYOUT OVERLAP « Perlu diunduh: 11 MB » over the touchable « Tutup panel » (124 x 16 dp)
+#42 LAYOUT OVERLAP « Piano konser » over the touchable « Tutup panel » (88 x 17 dp)
+#42 LAYOUT OVERLAP « Perlu diunduh: 16 MB » over the touchable « Tutup panel » (127 x 16 dp)
+#42 LAYOUT OVERLAP « String » over the touchable « Tutup panel » (41 x 17 dp)
+#42 LAYOUT OVERLAP « Perlu diunduh: 9 MB » over the touchable « Tutup panel » (121 x 16 dp)
+#42 LAYOUT OVERLAP « String pizzicato » over the touchable « Tutup panel » (106 x 17 dp)
+#42 LAYOUT OVERLAP « Perlu diunduh: 2 MB » over the touchable « Tutup panel » (120 x 16 dp)
+#42 > touche 666 922
+#42 DOIGT synth_sounds_13 « 808 synth »
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 194f1bbfd9 | project=p-198f04d5 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 LAYOUT OVERLAP « Phonk Malam » over « Suara baru: 808 synth » (105 x 11 dp)
+#43 LAYOUT OVERLAP « Tersimpan » over « Suara baru: 808 synth » (66 x 9 dp)
+#43 > touche 827 108
+#43 DOIGT help_labels_button « Beri label layar »
+#43 AIDE help_labels_button
+#44 ROUTE help_labels | MODE pro | EMPREINTE 77f1bbb56a | project=p-198f04d5 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 LAYOUT OVERLAP « Urungkan » over « Trekmu » (3 x 13 dp)
+#44 LAYOUT OVERLAP « Tempo » over « Main live » (35 x 13 dp)
+#44 LAYOUT OVERLAP « Stop » over « Bagian yang diedit » (29 x 18 dp)
+#44 LAYOUT OVERLAP « Urutan bagian » over the touchable « Proyekku » (49 x 18 dp)
+#44 LAYOUT OVERLAP « Trekmu » over the touchable « Urungkan » (7 x 18 dp)
+#44 LAYOUT OVERLAP « Volume » over the touchable « Stop Stop » (26 x 18 dp)
+#44 LAYOUT OVERLAP « Main live » over the touchable « Tempo: 130 BPM Ubah tempo » (55 x 18 dp)
+#44 LAYOUT OVERLAP « Proyek, bantuan » over the touchable « Bagikan laguku » (56 x 18 dp)
+#44 LAYOUT OVERLAP « Sembunyikan label » over the touchable « Buka Panduan diciutkan » (110 x 9 dp)
+#44 LAYOUT OVERLAP « 🐞 Laporkan bug » over the touchable « Buka Panduan diciutkan » (94 x 9 dp)
+#44 > touche 336 1199
+#44 DOIGT help_labels_hide « Sembunyikan label »
+#44 AIDE help_labels_hide
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3895c33e81 | project=p-198f04d5 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 217 324
+#45 DOIGT mode_notes « Not »
+#46 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d957194800 | project=p-198f04d5 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 145 981
+#46 DOIGT rien
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6210b5dd7a | project=p-198f04d5 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 285 981
+#47 DOIGT rien
+#48 ROUTE synth/tab_Sons | MODE pro | EMPREINTE df1e3857dc | project=p-198f04d5 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 515 1149
+#48 DOIGT rien
+#49 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e55267f238 | project=p-198f04d5 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 700 1065
+#49 DOIGT rien
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4f530aa28d | project=p-198f04d5 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 562 42
+#50 DOIGT top_scene « Bagian sekarang: A. Sentuh untuk ganti b »
+#51 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE e8f2ddc447 | project=p-198f04d5 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > retour
+#51 RETOUR
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4f530aa28d | project=p-198f04d5 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 85 1389
+#52 DOIGT tab_Structure « Struktur »
+#53 ROUTE session/tab_Structure | MODE pro | EMPREINTE 83c557cf4d | project=p-198f04d5 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 325 457
+#53 DOIGT add_part_new_copy « + Bagian baru (salinan A) »
+#54 ROUTE session/tab_Structure | MODE pro | EMPREINTE db92c7ee4c | project=p-198f04d5 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 190 538
+#54 DOIGT add_part_new_empty « + Bagian baru kosong »
+#55 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5a28c48311 | project=p-198f04d5 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 822 317
+#55 DOIGT part_menu_2
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 4bee0d4b41 | project=p-198f04d5 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT OVERLAP « Bagian 3 · C · Verse » over the touchable « Tutup panel » (204 x 28 dp)
+#56 LAYOUT OVERLAP « 1 birama » over the touchable « Tutup panel » (60 x 17 dp)
+#56 LAYOUT OVERLAP « Variasi » over the touchable « Tutup panel » (47 x 20 dp)
+#56 LAYOUT OVERLAP « Semua bagian » over the touchable « Tutup panel » (97 x 20 dp)
+#56 LAYOUT OVERLAP « Fill di akhir » over the touchable « Tutup panel » (75 x 20 dp)
+#56 LAYOUT OVERLAP « Break sesudah · 4 birama » over the touchable « Tutup panel » (173 x 20 dp)
+#56 LAYOUT OVERLAP « Break sesudah · 8 birama » over the touchable « Tutup panel » (172 x 20 dp)
+#56 LAYOUT OVERLAP « Build-up sebelum · 4 birama » over the touchable « Tutup panel » (193 x 20 dp)
+#56 LAYOUT OVERLAP « Build-up sebelum · 8 birama » over the touchable « Tutup panel » (192 x 20 dp)
+#56 LAYOUT OVERLAP « Fade-in » over the touchable « Tutup panel » (52 x 20 dp)
+#56 LAYOUT OVERLAP « Fade-out » over the touchable « Tutup panel » (62 x 20 dp)
+#56 LAYOUT OVERLAP « Tambah penutup » over the touchable « Tutup panel » (115 x 20 dp)
+#56 LAYOUT OVERLAP « Energi: 3 » over the touchable « Tutup panel » (60 x 20 dp)
+#56 LAYOUT OVERLAP « 1 · pad » over the touchable « Tutup panel » (43 x 20 dp)
+#56 LAYOUT OVERLAP « 2 · + bass » over the touchable « Tutup panel » (66 x 20 dp)
+#56 LAYOUT OVERLAP « 3 · + drum » over the touchable « Tutup panel » (69 x 20 dp)
+#56 LAYOUT OVERLAP « 4 · full » over the touchable « Tutup panel » (43 x 20 dp)
+#56 LAYOUT OVERLAP « Panjang » over the touchable « Tutup panel » (55 x 20 dp)
+#56 LAYOUT OVERLAP « ×2 » over the touchable « Tutup panel » (18 x 20 dp)
+#56 LAYOUT OVERLAP « birama » over the touchable « Tutup panel » (42 x 18 dp)
+#56 LAYOUT OVERLAP « OK » over the touchable « Tutup panel » (21 x 20 dp)
+#56 LAYOUT OVERLAP « Bagian » over the touchable « Tutup panel » (47 x 20 dp)
+#56 LAYOUT OVERLAP « Ganti nama » over the touchable « Tutup panel » (78 x 20 dp)
+#56 LAYOUT OVERLAP « Naikkan » over the touchable « Tutup panel » (56 x 20 dp)
+#56 LAYOUT OVERLAP « Turunkan » over the touchable « Tutup panel » (65 x 20 dp)
+#56 LAYOUT OVERLAP « Duplikat » over the touchable « Tutup panel » (57 x 20 dp)
+#56 LAYOUT OVERLAP « Sisipkan sesudah » over the touchable « Tutup panel » (122 x 20 dp)
+#56 LAYOUT OVERLAP « Hapus » over the touchable « Tutup panel » (44 x 20 dp)
+#56 LAYOUT OVERLAP « Yang sedang main » over the touchable « Tutup panel » (124 x 20 dp)
+#56 > touche 117 1245
+#56 DOIGT part_rename_2 « Ganti nama »
+#56 DIALOGUE 0.3 s
+#57 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 54c8328c1d | project=p-198f04d5 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT CONTRAST « 5/20 » 2.19:1 (needs 4.5:1, 13 sp)
+#57 > touche 114 614
+#57 DOIGT section_Intro « Intro »
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 0082517687 | project=p-198f04d5 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 790 1009
+#58 DOIGT scene_name_ok « OK »
+#58 DIALOGUE 0.2 s
+#59 ROUTE session/tab_Structure | MODE pro | EMPREINTE 8453995eb7 | project=p-198f04d5 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 822 317
+#59 DOIGT part_menu_2
+#59 DIALOGUE 0.3 s
+#60 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 2a0c974b5b | project=p-198f04d5 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT OVERLAP « Bagian 3 · C · Intro » over the touchable « Tutup panel » (191 x 28 dp)
+#60 LAYOUT OVERLAP « Tambah bait » over the touchable « Tutup panel » (84 x 20 dp)
+#60 > touche 294 1245
+#60 DOIGT part_up_2 « Naikkan »
+#60 DIALOGUE 0.3 s
+#61 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE a658ad9c7a | project=p-198f04d5 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT OVERLAP « Bagian 2 · C · Intro » over the touchable « Tutup panel » (191 x 28 dp)
+#61 > touche 294 1245
+#61 DOIGT part_up_1 « Naikkan »
+#61 DIALOGUE 0.2 s
+#62 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 9a954c9d64 | project=p-198f04d5 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT OVERLAP « Bagian 1 · C · Intro » over the touchable « Tutup panel » (186 x 28 dp)
+#62 > touche 229 1100
+#62 DOIGT part_double « ×2 »
+#62 DIALOGUE 0.2 s
+#63 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE ed307f9270 | project=p-198f04d5 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 LAYOUT OVERLAP « 2 birama  ·  × 2 » over the touchable « Tutup panel » (103 x 17 dp)
+#63 LAYOUT OVERLAP « Selesai: panjang baru untuk C · Intro » over the touchable « Tutup panel » (239 x 20 dp)
+#63 > touche 229 1100
+#63 DOIGT part_double « ×2 »
+#63 DIALOGUE 0.2 s
+#64 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 28ae317de3 | project=p-198f04d5 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT OVERLAP « 4 birama  ·  × 4 » over the touchable « Tutup panel » (103 x 17 dp)
+#64 > touche 827 283
+#64 DOIGT part_sheet_close « Tutup »
+#64 DIALOGUE 0.2 s
+#65 ROUTE session/tab_Structure | MODE pro | EMPREINTE d3a14a8b51 | project=p-198f04d5 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > glisse 340 600 340 900
+#65 DOIGT song_what_plays «   Yang main di lagu »
+#66 ROUTE session/tab_Structure | MODE pro | EMPREINTE d1134e0456 | project=p-198f04d5 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 > touche 822 509
+#66 DOIGT part_menu_1
+#66 DIALOGUE 0.4 s
+#67 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 62d3cbea77 | project=p-198f04d5 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 LAYOUT OVERLAP « Bagian 2 · A » over the touchable « Tutup panel » (126 x 28 dp)
+#67 > touche 229 1100
+#67 DOIGT part_double « ×2 »
+#67 DIALOGUE 0.3 s
+#68 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE a3f55804f7 | project=p-198f04d5 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 LAYOUT OVERLAP « Selesai: panjang baru untuk A » over the touchable « Tutup panel » (196 x 20 dp)
+#68 > touche 229 1100
+#68 DOIGT part_double « ×2 »
+#68 DIALOGUE 0.2 s
+#69 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 3e5fcbee4a | project=p-198f04d5 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 629 1245
+#69 DOIGT part_duplicate_1 « Duplikat »
+#69 DIALOGUE 0.2 s
+#70 ROUTE session/tab_Structure | MODE pro | EMPREINTE a2e2dc31b3 | project=p-198f04d5 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 750 605
+#70 DOIGT dans:part_3
+#71 ROUTE session/tab_Structure | MODE pro | EMPREINTE b1aa308b00 | project=p-198f04d5 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 750 605
+#71 DOIGT dans:part_3
+#72 ROUTE session/tab_Structure | MODE pro | EMPREINTE b1d8d01940 | project=p-198f04d5 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 750 605
+#72 DOIGT dans:part_3
+#73 ROUTE session/tab_Structure | MODE pro | EMPREINTE 920c8f192f | project=p-198f04d5 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 361 821
+#73 DOIGT add_part_2 « + C · Intro »
+#74 ROUTE session/tab_Structure | MODE pro | EMPREINTE bc9ad7a316 | project=p-198f04d5 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > touche 91 186
+#74 DOIGT structure_timeline « Timeline »
+#75 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE be2094a0e7 | project=p-198f04d5 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 268 1389
+#75 DOIGT tab_Sons « Suara »
+#76 ROUTE synth/tab_Sons | MODE pro | EMPREINTE db29e2da0a | project=p-198f04d5 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > touche 71 186
+#76 DOIGT sons_Rythme « Drum »
+#77 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 74fedc610a | project=p-198f04d5 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 777 600
+#77 DOIGT pad_11 « Cowbell »
+#78 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 78b63c9e82 | project=p-198f04d5 no tuto
+#78 SON Son : la musique du projet joue en boucle ; le pad « Cowbell » sonne.
+#78 > touche 90 1066
+#78 DOIGT step_0 « Cowbell, Step 1 »
+#79 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 751cb040c2 | project=p-198f04d5 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 294 1066
+#79 DOIGT step_2 « Cowbell, Step 3 »
+#80 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c75049902b | project=p-198f04d5 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 706 1066
+#80 DOIGT step_6 « Cowbell, Step 7 »
+#81 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 73ed2e3039 | project=p-198f04d5 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 294 1147
+#81 DOIGT step_10 « Cowbell, Step 11 »
+#82 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f2af694a4d | project=p-198f04d5 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 131 243
+#82 DOIGT rien (texte « Bagian: C · Intro »)
+#83 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0d29edf68e | project=p-198f04d5 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 530 42
+#83 DOIGT top_scene « Bagian sekarang: C · Intro. Sentuh untuk »
+#84 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE c1fe1c27f7 | project=p-198f04d5 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 608 240
+#84 DOIGT scene_pick_1 « B »
+#85 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 32fa4e81e5 | project=p-198f04d5 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 294 1066
+#85 DOIGT step_2 « Cowbell, Step 3 »
+#86 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE dec43d6e58 | project=p-198f04d5 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > touche 809 1147
+#86 DOIGT step_15 « Cowbell, Step 16 »
+#87 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE cddd05cede | project=p-198f04d5 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 123 472
+#87 DOIGT pad_4 « Clap »
+#88 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE cf5cff15f9 | project=p-198f04d5 no tuto
+#88 SON Son : la musique du projet joue en boucle ; le pad « Clap » sonne.
+#88 > touche 500 1066
+#88 DOIGT step_4 « Clap, Step 5 »
+#89 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ca23699191 | project=p-198f04d5 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > touche 500 1147
+#89 DOIGT step_12 « Clap, Step 13 »
+#90 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE efd123864b | project=p-198f04d5 no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 > touche 249 114
+#90 DOIGT top_position « B »
+#91 ROUTE dialogue:play_from_menu | MODE pro | EMPREINTE 173ad48d4a | project=p-198f04d5 no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 > retour
+#91 RETOUR
+#92 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE efd123864b | project=p-198f04d5 no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 > touche 490 1293
+#92 DOIGT thumb_play « Putar lagu »
+#93 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b70ded5ed6 | project=p-198f04d5 no tuto
+#93 SON Son : le morceau joue (partie « C »).
+#93 > attends 10
+#94 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d2572a2878 | project=p-198f04d5 no tuto
+#94 SON Son : le morceau joue (partie « A »).
+#94 > touche 490 1293
+#94 DOIGT thumb_play « Stop »
+#95 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 78276790ae | project=p-198f04d5 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 791 1293
+#95 DOIGT thumb_share « Bagikan laguku »
+#95 DIALOGUE 0.4 s
+#96 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 498c0832c8 | project=p-198f04d5 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT OVERLAP « Siap dibagikan? » over the touchable « Tutup panel » (168 x 28 dp)
+#96 LAYOUT OVERLAP « Nama » over the touchable « Tutup panel » (36 x 18 dp)
+#96 LAYOUT OVERLAP « 0:31 » over the touchable « Tutup panel » (48 x 27 dp)
+#96 LAYOUT OVERLAP « 5 bagian lagu · 3 bagian berbeda » over the touchable « Tutup panel » (218 x 20 dp)
+#96 LAYOUT OVERLAP « Volume: −13,8, seperti musik streaming (−14 LUFS, level Spotify dan YouTube) » over the touchable « Tutup panel » (413 x 36 dp)
+#96 LAYOUT OVERLAP « detail » over the touchable « Tutup panel » (28 x 9 dp)
+#96 LAYOUT OVERLAP « ? » over the touchable « Tutup panel » (7 x 15 dp)
+#96 LAYOUT OVERLAP «  Dengar » over the touchable « Tutup panel » (53 x 20 dp)
+#96 LAYOUT OVERLAP « Target loudness » over the touchable « Tutup panel » (106 x 20 dp)
+#96 LAYOUT OVERLAP « Streaming » over the touchable « Tutup panel » (70 x 20 dp)
+#96 LAYOUT OVERLAP « Klub » over the touchable « Tutup panel » (32 x 20 dp)
+#96 LAYOUT OVERLAP « Otomatis (gaya) » over the touchable « Tutup panel » (109 x 20 dp)
+#96 LAYOUT OVERLAP « Mati » over the touchable « Tutup panel » (30 x 20 dp)
+#96 LAYOUT OVERLAP « Semua siap: tidak ada solo yang tertinggal, tidak ada trek yang di-mute. » over the touchable « Tutup panel » (476 x 20 dp)
+#96 LAYOUT OVERLAP «   Video untuk medsos · 30 dtk » over the touchable « Tutup panel » (58 x 20 dp)
+#96 LAYOUT OVERLAP « File lain » over the touchable « Tutup panel » (52 x 20 dp)
+#96 LAYOUT OVERLAP « Trek demi trek, MIDI, FLAC… di Mix » over the touchable « Tutup panel » (211 x 18 dp)
+#96 LAYOUT OVERLAP « Bagikan lagu (.zip) » over the touchable « Tutup panel » (126 x 20 dp)
+#96 LAYOUT OVERLAP « Untuk perangkat lain atau salinan cadangan » over the touchable « Tutup panel » (266 x 18 dp)
+#96 LAYOUT OVERLAP « M4A · untuk berbagi » over the touchable « Tutup panel » (139 x 20 dp)
+#96 LAYOUT OVERLAP « WAV · kualitas maks » over the touchable « Tutup panel » (139 x 20 dp)
+#96 LAYOUT OVERLAP «   Bagikan » over the touchable « Tutup panel » (71 x 24 dp)
+#96 LAYOUT OVERLAP « File-ku » over the touchable « Tutup panel » (47 x 20 dp)
+#96 LAYOUT OVERLAP « Temukan dan bagikan: M4A, WAV, video, .zip » over the touchable « Tutup panel » (273 x 18 dp)
+#96 > touche 450 1365
+#96 DOIGT share_go «   Bagikan »
+#96 DIALOGUE 0.3 s
+#97 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 1606a20d42 | project=p-198f04d5 no tuto
+#97 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#97 LAYOUT CONTRAST « Batal » 2.41:1 (needs 4.5:1, 14 sp)
+#97 > touche 771 864
+#97 DOIGT share_cancel « Batal »
+#97 DIALOGUE 0.2 s
+#98 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 78276790ae | project=p-198f04d5 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 451 1389
+#98 DOIGT tab_Mix « Mix »
+#99 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6efc5c5492 | project=p-198f04d5 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 204 312
+#99 DOIGT strip_more_1 « Acid 303 »
+#100 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1e58d3f3de | project=p-198f04d5 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP « Acid 303 » over the touchable « Tutup panel » (95 x 28 dp)
+#100 LAYOUT OVERLAP « Senyap » over the touchable « Tutup panel » (51 x 20 dp)
+#100 LAYOUT OVERLAP « Solo » over the touchable « Tutup panel » (31 x 20 dp)
+#100 LAYOUT OVERLAP « Volume » over the touchable « Tutup panel » (57 x 24 dp)
+#100 LAYOUT OVERLAP « +0,0 dB » over the touchable « Tutup panel » (54 x 17 dp)
+#100 LAYOUT OVERLAP « Pan » over the touchable « Tutup panel » (28 x 24 dp)
+#100 LAYOUT OVERLAP « Tengah » over the touchable « Tutup panel » (51 x 17 dp)
+#100 LAYOUT OVERLAP «  Yang sedang main » over the touchable « Tutup panel » (88 x 20 dp)
+#100 LAYOUT OVERLAP «  Kurva » over the touchable « Tutup panel » (43 x 20 dp)
+#100 LAYOUT OVERLAP « Efek » over the touchable « Tutup panel » (30 x 20 dp)
+#100 LAYOUT OVERLAP « Efek terpasang: 0 dari 8 » over the touchable « Tutup panel » (162 x 20 dp)
+#100 LAYOUT OVERLAP « Belum ada: tambah efek, atau sentuh nuansa siap pakai. » over the touchable « Tutup panel » (341 x 18 dp)
+#100 LAYOUT OVERLAP «   Tambah efek » over the touchable « Tutup panel » (95 x 20 dp)
+#100 LAYOUT OVERLAP « Nuansa siap pakai » over the touchable « Tutup panel » (126 x 20 dp)
+#100 LAYOUT OVERLAP « Untuk: Acid 303 » over the touchable « Tutup panel » (110 x 20 dp)
+#100 LAYOUT OVERLAP « Favorit » over the touchable « Tutup panel » (47 x 20 dp)
+#100 LAYOUT OVERLAP « Ambience » over the touchable « Tutup panel » (69 x 20 dp)
+#100 LAYOUT OVERLAP « Warna » over the touchable « Tutup panel » (44 x 20 dp)
+#100 LAYOUT OVERLAP « Kotor » over the touchable « Tutup panel » (37 x 20 dp)
+#100 LAYOUT OVERLAP « Gerak » over the touchable « Tutup panel » (35 x 20 dp)
+#100 LAYOUT OVERLAP « Gaya: » over the touchable « Tutup panel » (35 x 18 dp)
+#100 LAYOUT OVERLAP « Acid » over the touchable « Tutup panel » (31 x 20 dp)
+#100 LAYOUT OVERLAP « Techno » over the touchable « Tutup panel » (51 x 20 dp)
+#100 LAYOUT OVERLAP « DnB » over the touchable « Tutup panel » (28 x 20 dp)
+#100 LAYOUT OVERLAP « Dubstep » over the touchable « Tutup panel » (57 x 20 dp)
+#100 LAYOUT OVERLAP « House » over the touchable « Tutup panel » (44 x 20 dp)
+#100 LAYOUT OVERLAP « Lo-fi » over the touchable « Tutup panel » (33 x 20 dp)
+#100 LAYOUT OVERLAP « Dub dalam » over the touchable « Tutup panel » (73 x 20 dp)
+#100 LAYOUT OVERLAP « Bass tebal » over the touchable « Tutup panel » (71 x 20 dp)
+#100 LAYOUT OVERLAP « Wob dubstep » over the touchable « Tutup panel » (90 x 20 dp)
+#100 LAYOUT OVERLAP « Renyah » over the touchable « Tutup panel » (51 x 20 dp)
+#100 LAYOUT OVERLAP « Pesawat jet » over the touchable « Tutup panel » (79 x 20 dp)
+#100 LAYOUT OVERLAP « Pump » over the touchable « Tutup panel » (40 x 20 dp)
+#100 LAYOUT OVERLAP « Tanpa efek » over the touchable « Tutup panel » (75 x 20 dp)
+#100 LAYOUT OVERLAP « Suara apa adanya: tanpa efek, makro diam. » over the touchable « Tutup panel » (263 x 18 dp)
+#100 LAYOUT OVERLAP « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » over the touchable « Tutup panel » (457 x 18 dp)
+#100 LAYOUT OVERLAP « Pad XY, atas-bawah: » over the touchable « Tutup panel » (128 x 18 dp)
+#100 LAYOUT OVERLAP « Ruang » over the touchable « Tutup panel » (44 x 20 dp)
+#100 LAYOUT OVERLAP « Gerak » over the touchable « Tutup panel » (40 x 20 dp)
+#100 LAYOUT OVERLAP « ↑ Jauh » over the touchable « Tutup panel » (47 x 16 dp)
+#100 > touche 827 108
+#100 DOIGT strip_sheet_close « Tutup »
+#101 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6efc5c5492 | project=p-198f04d5 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 324 312
+#101 DOIGT strip_more_2 « 808 synth »
+#102 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 03669359a3 | project=p-198f04d5 no tuto
+#102 SON Son : rien ne joue.
+#102 LAYOUT OVERLAP « 808 synth » over the touchable « Tutup panel » (108 x 28 dp)
+#102 LAYOUT OVERLAP « Untuk: 808 synth » over the touchable « Tutup panel » (118 x 20 dp)
+#102 LAYOUT OVERLAP « Gerak » over the touchable « Tutup panel » (27 x 20 dp)
+#102 LAYOUT OVERLAP « Growl » over the touchable « Tutup panel » (41 x 20 dp)
+#102 LAYOUT OVERLAP « Reese DnB » over the touchable « Tutup panel » (73 x 20 dp)
+#102 LAYOUT OVERLAP « Pump EDM » over the touchable « Tutup panel » (75 x 20 dp)
+#102 LAYOUT OVERLAP « Distorsi » over the touchable « Tutup panel » (53 x 20 dp)
+#102 > touche 102 1070
+#102 DOIGT fx_preset_fat_bass « Bass tebal »
+#103 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 6a6be74818 | project=p-198f04d5 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « Efek terpasang: 2 dari 8 » over the touchable « Tutup panel » (162 x 20 dp)
+#103 LAYOUT OVERLAP « 1. Distorsi » over the touchable « Tutup panel » (68 x 20 dp)
+#103 LAYOUT OVERLAP « Main di: » over the touchable « Tutup panel » (48 x 18 dp)
+#103 LAYOUT OVERLAP « Semua » over the touchable « Tutup panel » (47 x 20 dp)
+#103 LAYOUT OVERLAP « A » over the touchable « Tutup panel » (10 x 20 dp)
+#103 LAYOUT OVERLAP « B » over the touchable « Tutup panel » (9 x 20 dp)
+#103 LAYOUT OVERLAP « C · Intro » over the touchable « Tutup panel » (53 x 20 dp)
+#103 LAYOUT OVERLAP « 2. OTT multiband » over the touchable « Tutup panel » (119 x 20 dp)
+#103 LAYOUT OVERLAP « Efek bisa main di bagian tertentu saja: sentuh hurufnya. » over the touchable « Tutup panel » (335 x 18 dp)
+#103 > touche 827 108
+#103 DOIGT strip_sheet_close « Tutup »
+#104 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0ff1efa78c | project=p-198f04d5 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 791 1293
+#104 DOIGT thumb_share « Bagikan laguku »
+#104 DIALOGUE 0.7 s
+#105 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 498c0832c8 | project=p-198f04d5 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 450 1365
+#105 DOIGT share_go «   Bagikan »
+#105 DIALOGUE 0.4 s
+#106 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 6dc6914fb1 | project=p-198f04d5 no tuto
+#106 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#106 > attends 10
+#106 DIALOGUE 5.3 s
+#107 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f95d474bc1 | project=p-198f04d5 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 450 1149
+#107 DOIGT share « Bagikan »
+#108 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f95d474bc1 | project=p-198f04d5 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 791 1293
+#108 DOIGT thumb_share « Bagikan laguku »
+#108 DIALOGUE 0.4 s
+#109 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 2ee6eeba73 | project=p-198f04d5 no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT OVERLAP « Disimpan di Music › BenStudio:
+⁨Phonk-Malam-lagu-20261222-152732.m4a⁩ » over the touchable « Tutup panel » (286 x 40 dp)
+#109 > touche 428 1467
+#109 DOIGT share_my_exports « File-ku »
+#109 DIALOGUE 0.3 s
+#110 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 99ffc4c4cc | project=p-198f04d5 no tuto
+#110 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#110 LAYOUT CONTRAST « 22 Des 2026 15.27 · 5,7 MB » 1.50:1 (needs 4.5:1, 13 sp)
+#110 > touche 774 769
+#110 DOIGT my_export_send « Bagikan »
+#110 PARTAGE 1
+#110 DIALOGUE 0.3 s
+#111 ROUTE dialogue:« Bagikan file · Phonk-Malam-lag » | MODE pro | EMPREINTE 479bc6bfcd | project=p-198f04d5 no tuto
+#111 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#111 > touche 785 883
+#111 DOIGT vue « Drive »
+#111 DIALOGUE 0.2 s
+#112 ROUTE dialogue:my_exports | MODE pro | EMPREINTE ba0eea191b | project=p-198f04d5 no tuto
+#112 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#112 > touche 785 883
+#112 DOIGT my_exports_close « Tutup »
+#112 DIALOGUE 0.2 s
+#113 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 2ee6eeba73 | project=p-198f04d5 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 450 1365
+#113 DOIGT share_go «   Bagikan »
+#113 DIALOGUE 0.3 s
+#114 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 6dc6914fb1 | project=p-198f04d5 no tuto
+#114 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#114 > attends 3
+#114 DIALOGUE 3.3 s
+#115 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 1606a20d42 | project=p-198f04d5 no tuto
+#115 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#115 > attends 2
+#115 DIALOGUE 0.8 s
+#116 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5c90efd62f | project=p-198f04d5 no tuto
+#116 SON Son : rien ne joue.
+#116 > attends 3
+#117 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5c90efd62f | project=p-198f04d5 no tuto
+#117 SON Son : rien ne joue.
+#117 > touche 450 1149
+#117 DOIGT share « Bagikan »
+#118 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5c90efd62f | project=p-198f04d5 no tuto
+#118 SON Son : rien ne joue.
+#118 > touche 48 1293
+#118 DOIGT thumb_projects « Proyekku »
+#119 ROUTE dialogue:projects | MODE pro | EMPREINTE 0d02a6a986 | project=p-198f04d5 no tuto
+#119 SON Son : rien ne joue.
+#119 > touche 159 609
+#119 DOIGT project_share_song « Bagikan laguku »
+#119 DIALOGUE 0.4 s
+#120 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE aa26e8faf1 | project=p-198f04d5 no tuto
+#120 SON Son : rien ne joue.
+#120 LAYOUT OVERLAP « Disimpan di Music › BenStudio:
+⁨Phonk-Malam-lagu-20261222-152805.m4a⁩ » over the touchable « Tutup panel » (286 x 40 dp)
+#120 > touche 834 396
+#120 DOIGT share_close
+#120 DIALOGUE 0.2 s
+#121 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0ff1efa78c | project=p-198f04d5 no tuto
+#121 SON Son : rien ne joue.
+#121 > touche 48 1293
+#121 DOIGT thumb_projects « Proyekku »
+#122 ROUTE dialogue:projects | MODE pro | EMPREINTE 0d02a6a986 | project=p-198f04d5 no tuto
+#122 SON Son : rien ne joue.
+#122 > touche 99 54
+#122 DOIGT projects_back «  Beranda »
+#123 ROUTE launch | MODE pro | EMPREINTE 0c08211884 | project=p-198f04d5 no tuto
+#123 SON Son : rien ne joue.
+#123 > touche 450 294
+#123 DOIGT launch_continue « Lanjut »
+#124 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0ff1efa78c | project=p-198f04d5 no tuto
+#124 SON Son : rien ne joue.
+#124 > touche 85 1389
+#124 DOIGT tab_Structure « Struktur »
+#125 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 9bcc6f698c | project=p-198f04d5 no tuto
+#125 SON Son : rien ne joue.
+#125 > touche 815 1389
+#125 DOIGT tab_Plus « Lainnya »
+#126 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 62b9956c5b | project=p-198f04d5 no tuto
+#126 SON Son : rien ne joue.
+#126 > touche 450 525
+#126 DOIGT tool_Aide « Bantuan »
+#127 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 85e40737e5 | project=p-198f04d5 no tuto
+#127 SON Son : rien ne joue.
+#127 > touche 450 546
+#127 DOIGT help_guide « Lihat lagi tur singkat »
+#127 AIDE help_guide
+#128 ROUTE dialogue:guide | MODE pro | EMPREINTE f1d0132b5a | project=p-198f04d5 no tuto
+#128 SON Son : rien ne joue.
+#128 LAYOUT CONTRAST « Lewati » 1.63:1 (needs 4.5:1, 14 sp)
+#128 LAYOUT CONTRAST « Berikutnya » 1.63:1 (needs 4.5:1, 14 sp)
+#128 > touche 82 874
+#128 DOIGT guide_skip « Lewati »
+#129 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 85e40737e5 | project=p-198f04d5 no tuto
+#129 SON Son : rien ne joue.
+#129 > touche 791 1293
+#129 DOIGT thumb_share « Bagikan laguku »
+#129 DIALOGUE 0.4 s
+#130 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE aa26e8faf1 | project=p-198f04d5 no tuto
+#130 SON Son : rien ne joue.
+#130 > touche 450 1365
+#130 DOIGT share_go «   Bagikan »
+#130 DIALOGUE 0.3 s
+#131 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 1606a20d42 | project=p-198f04d5 no tuto
+#131 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#131 > attends 4
+#131 DIALOGUE 4.2 s
+#132 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 6dc6914fb1 | project=p-198f04d5 no tuto
+#132 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#132 > attends 2
+#132 DIALOGUE 0.3 s
+#133 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 85e40737e5 | project=p-198f04d5 no tuto
+#133 SON Son : rien ne joue.
+#133 > fin
+#133 BENCH-VERDICT ok where=seat.fin
+#133 FIN : fin

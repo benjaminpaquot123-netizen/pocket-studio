@@ -1,0 +1,46 @@
+Écran 27 (588x1278)
+icône (dossier ouvert) ✓ « Afrobeats सेव हो गया » @ 181,42
+bouton « सिंपल » @ 394,42
+icône ● @ 471,42
+bouton ▶ « यह पार्ट » @ 543,42
+bouton « 105  टेम्पो » @ 67,126
+icône « प्री-कोरस बार 13/92 » ▾ @ 206,126
+bouton « ? » @ 543,126
+icône ▶ @ 78,210
+texte « I · अंत 4 बार » @ 192,210
+icône − [désactivé] @ 306,210
+icône + @ 438,210
+icône ⋮ @ 510,210
+texte « × 1 » @ 372,210
+texte « जोड़ो: » @ 64,279
+bouton « + A · इंट्रो » @ 118,342
+bouton « + B · अंतरा » @ 289,342
+bouton « + C · मुखड़ा » @ 131,423
+bouton « + D · ब्रिज » @ 309,423
+bouton « + E · प्री-कोरस » @ 141,504
+bouton « + F · मुखड़ा 2 » @ 346,504
+bouton « + G · पोस्ट-कोरस » @ 152,585
+bouton « + H · मुखड़ा 3 » @ 371,585
+bouton « + I · अंत » @ 115,666
+bouton « + J · क्रैश » @ 276,666
+bouton « + K · क्रैश » @ 442,666
+bouton « + L · फ़िल » @ 122,747
+bouton « + M · फ़िल » @ 296,747
+bouton « + N · फ़िल » @ 124,828
+bouton « + O · फ़िल » @ 298,828
+bouton « + P · फ़िल » @ 123,909
+bouton (boussole) « गाइड  · किक (“बूम”) 29 % » ⌃ [état « समेटा हुआ »] @ 294,990
+icône ↶ « पूर्ववत करो » @ 72,1062
+image ↷ @ 180,1050
+bouton ■ « गाना » @ 288,1062
+texte « 105 टेम्पो » @ 402,1062
+icône ⋮ « और » @ 516,1062
+onglet (lignes et note) « मेरा गाना » [sélectionné] @ 54,1158
+onglet (quatre carrés) « रिदम » @ 174,1158
+onglet (touches de piano) « कीबोर्ड » @ 294,1158
+onglet (curseurs) « मिक्स » @ 414,1158
+onglet (trois points reliés) « शेयर करो » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

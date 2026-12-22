@@ -1,0 +1,14 @@
+padlive
+dialogue:padlive_settings
+dialogue:« Diğer »
+dialogue:effects_box_3
+padlive_party
+dialogue:padlive_take_sheet
+dialogue:perf_share
+dialogue:share_progress
+dialogue:« Şarkımı paylaş · Live-şarkı-20 »
+dialogue:share_bilan
+dialogue:« Kanallarımı paylaş · Live-a1-k »
+dialogue:« Çaldığımı kaydet »
+live_grid/tab_Live
+dialogue:« Pad Live »

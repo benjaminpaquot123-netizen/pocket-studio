@@ -1,0 +1,59 @@
+Écran 10 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « Groove loop birama 1/8 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+icône (flèches en boucle) « Bagian: B · Groove » ▾ @ 144,180
+texte « Bagian ini di-loop selama kamu edit. ⟳ Loop, di atas, untuk kembali ke lagu. » @ 308,237
+bouton « Kick studio FX » @ 87,330
+bouton « Kick 2 » @ 235,330
+bouton « Snare » @ 382,330
+bouton « Impact FX R 40 » @ 529,330
+bouton « Clap 1 FX » @ 87,420
+bouton « Hi-hat 2 L 30 » @ 235,420
+bouton « Hi-hat terbuka R 30 » @ 382,420
+bouton « Tom rendah » @ 529,420
+bouton « Tom tengah R 45 » @ 87,510
+bouton « Tom tinggi » @ 235,510
+bouton « Conga R 50 » @ 382,510
+bouton « Cowbell » @ 529,510
+bouton « Simbal FX R 40 » @ 87,600
+bouton « Shaker L 50 » @ 235,600
+bouton « Conga » @ 382,600
+bouton « Zap » @ 529,600
+texte « Pad bunyi, kotak menyimpan pukulan. Tekan lama: ganti suara. L 30, R 45: suara pad ditempatkan di kiri atau kanan. FX: pad punya efeknya sendiri. » @ 412,702
+bouton « Kit: Kustom » ▾ @ 116,702
+bouton ● «  Rekam pad-ku » @ 216,804
+icône (chronomètre) «  1 » @ 470,804
+icône (horloge et flèche) [désactivé] @ 562,804
+titre « STEP: KICK STUDIO · GROOVE » @ 220,912
+bouton « ? » @ 376,912
+bouton « Semua pad » @ 492,912
+texte « ◀ » @ 199,996
+texte « Birama » @ 76,997
+bouton « ? » @ 132,996
+bouton « 1 » @ 280,996
+bouton « 2 » @ 361,996
+bouton « 3 » [sélectionné] @ 442,996
+bouton « 4 » @ 523,996
+texte « ▶ » @ 78,1077
+bouton « Ikuti » [sélectionné] @ 170,1077
+icône ↶ « Urungkan » [désactivé] @ 55,1155
+image ↷ @ 146,1145
+bouton ▶ « lagu » @ 237,1155
+texte « 120 Tempo » @ 333,1155
+icône ⋮ « Lainnya » @ 430,1155
+icône (boussole) « Panduan 24 % » [état « diciutkan »] @ 540,1155
+onglet (lignes et note) « Laguku » @ 56,1251
+onglet (quatre carrés) « Ritme » [sélectionné] @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

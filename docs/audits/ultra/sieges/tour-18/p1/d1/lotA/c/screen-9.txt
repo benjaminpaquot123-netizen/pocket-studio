@@ -1,0 +1,32 @@
+Écran 9 (900x1509)
+dessin @ 450,36
+texte « Pada dokunduğumda » @ 168,95
+bouton « ? » @ 335,95
+bouton « Vuruş: bir kez çalar » [sélectionné] @ 180,172
+bouton « Döngü: bir dokunuş başlatır, diğeri durdurur » @ 345,256
+bouton « Basılı tut: bastığım sürece çalar » @ 261,340
+bouton « ? » @ 291,416
+texte « Aynı anda bir tane » @ 146,416
+texte « Aynı gruptaki padler birbirini keser (açık ve kapalı hi-hat). » @ 404,477
+bouton « Hiçbiri » [sélectionné] @ 92,552
+bouton « Grup 1 » @ 240,552
+bouton « Grup 2 » @ 390,552
+bouton « Grup 3 » @ 542,552
+bouton « Grup 4 » @ 696,552
+texte « Seviye » @ 70,626
+curseur [état « %100 », à 50 %, poignée @ 450,701] @ 450,701
+texte « Perde » @ 248,791
+bouton « − » @ 531,791
+texte « +2 yarım ton » @ 680,791
+bouton « + » @ 830,791
+bouton « Ters » [sélectionné] @ 78,881
+bouton « ? » @ 220,957
+texte « Atak: 0,18 sn » @ 111,957
+curseur [état « 0,18 sn », à 17 %, poignée @ 178,1034] @ 450,1034
+texte « Bırakma: 0,48 sn » @ 139,1108
+curseur [état « 0,48 sn », à 23 %, poignée @ 230,1183] @ 450,1183
+bouton « Sesi değiştir » @ 234,1273
+bouton « Temizle » @ 666,1273
+champ « Ad 19/24 » contenu « Bağırış “Go go go!” » @ 427,1403
+icône ✕ @ 795,1390
+bouton « ? » @ 853,1403

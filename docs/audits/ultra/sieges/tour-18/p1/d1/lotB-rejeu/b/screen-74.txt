@@ -1,0 +1,44 @@
+Écran 74 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée 3 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  BPM » @ 73,114
+icône « A mes. 1/20 » ▾ @ 221,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Voix Micro » @ 210,183
+onglet « Ma chanson préférée Chanson » [sélectionné] @ 395,183
+bouton « Synthé » [coupé] @ 545,183
+image → @ 577,184
+onglet « Pistes audio » @ 98,258
+onglet « Remix » [sélectionné] @ 252,258
+onglet « Accordeur » @ 397,258
+onglet « Générer » [coupé] @ 531,258
+image › @ 573,258
+titre « Chanson : Ma chanson préférée » @ 167,372
+bouton ▶ «  Jouer » @ 375,372
+texte « Effets » @ 502,372
+texte « Tonalité : ton morceau en La mineur, la chanson en La mineur » @ 294,447
+texte « La chanson entre à la mesure 1, au début de « A ». » @ 291,501
+texte « Glisse la chanson sur ton morceau, ou place-la au début de : » @ 294,651
+bouton « Début » [sélectionné] @ 97,726
+bouton + «  Choisir une chanson » @ 294,816
+bouton ✂ «  Découper ce que je veux » @ 294,903
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » [désactivé] @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 120 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

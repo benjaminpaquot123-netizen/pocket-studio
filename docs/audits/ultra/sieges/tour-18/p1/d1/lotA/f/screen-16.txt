@@ -1,0 +1,17 @@
+Écran 16 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Trap Hip-hop · 140 BPM Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. Pour l'idée : Travis Scott – FE!N (2023) » [coupé] @ 294,223
+bouton « Drill Hip-hop · 142 BPM La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. Pour l'idée : Central Cee – Doja (2022) » @ 294,384
+icône ▶ @ 57,336
+bouton « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » @ 294,582
+icône ▶ @ 57,534
+bouton « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : Nekfeu – On verra (2015) » @ 294,780
+icône ▶ @ 57,732
+bouton « Grime Hip-hop · 140 BPM Le rap électronique de Londres, rapide et brut : une batterie sèche pleine de trous, une basse carrée qui grogne et de petits accords glacés. Pour l'idée : Stormzy – Shut Up (2015) » @ 294,978
+icône ▶ @ 57,930
+bouton « Jersey club Hip-hop · 140 BPM La musique de danse du New Jersey, star de TikTok : cinq coups de kick qui rebondissent, des petits bouts de voix répétés et plein d'énergie. Pour l'idée : Lil Uzi Vert – Just Wanna Rock (2022) » @ 294,1176
+icône ▶ @ 57,1128

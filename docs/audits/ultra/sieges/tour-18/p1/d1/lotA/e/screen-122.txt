@@ -1,0 +1,13 @@
+Écran 122 (900x1509)
+icône (maison) «  Beranda » @ 99,54
+texte « Proyekku » @ 531,54
+bouton (étincelles) «   Buatkan aku lagu » @ 450,147
+bouton + «   Lagu baru: gaya, demo, atau kosong » @ 450,243
+bouton (boîte, flèche vers le haut) « Impor lagu (.zip) » › @ 450,339
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 428,438
+bouton « ? » @ 860,438
+bouton « Phonk Malam TERBUKA baru saja · 130 BPM · 17 birama · 0:31 » @ 450,577
+icône ⋮ @ 846,578
+icône (trois points reliés) « Bagikan laguku » @ 159,609
+bouton « Beat pertamaku 5 menit lalu · 120 BPM · Loop 1 birama » @ 450,723
+icône ⋮ @ 846,723

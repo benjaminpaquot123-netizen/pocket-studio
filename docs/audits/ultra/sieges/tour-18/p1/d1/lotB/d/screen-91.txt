@@ -1,0 +1,70 @@
+Écran 91 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 294,42
+bouton « プロ » @ 617,42
+bouton « A » ▾ @ 693,42
+icône ↶ @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « ドラム 16パッド » @ 79,186
+onglet « ボーカル マイク » @ 225,186
+onglet « リミックス 分離 » @ 384,186
+bouton « フューチャーベースのコード 夜のコード » ⋮ @ 593,186
+icône ♪ « 音 » @ 765,186
+bouton « エフェクト » @ 907,186
+bouton + «  トラック » [coupé] @ 1010,186
+image → @ 1024,187
+texte « パート：A » @ 69,249
+bouton « コード » @ 98,293
+bouton « コードパッド » @ 252,293
+bouton « 2オクターブ » @ 125,375
+bouton « 1オクターブ » @ 298,375
+bouton « スケール » [sélectionné] @ 455,375
+texte « キー » @ 62,437
+bouton « C » @ 78,499
+bouton « C♯ » @ 161,499
+bouton « D » @ 245,499
+bouton « E♭ » @ 326,499
+bouton « E » @ 407,499
+bouton « F » @ 488,499
+bouton « F♯ » @ 570,499
+bouton « G » @ 652,499
+bouton « A♭ » @ 733,499
+bouton « A » [sélectionné] @ 814,499
+bouton « B♭ » @ 895,499
+bouton « B » @ 78,580
+texte « スケール » @ 81,642
+bouton « メジャー » @ 108,704
+bouton « マイナー » [sélectionné] @ 251,704
+bouton « ドリアン » @ 393,704
+bouton « マイナーペンタ » @ 567,704
+bouton « メジャーペンタ » @ 773,704
+bouton « ブルース » @ 108,785
+bouton « フリジアン » @ 261,785
+bouton « ハーモニックマイナー » @ 477,785
+bouton « A 1 » [coupé] @ 98,876
+bouton « B 2 » [coupé] @ 217,876
+bouton « C 3 » [coupé] @ 336,876
+bouton « D 4 » [coupé] @ 456,876
+bouton « E 5 » [coupé] @ 576,876
+bouton « F 6 » [coupé] @ 696,876
+bouton « G 7 » [coupé] @ 816,876
+bouton « A 8 » [coupé] @ 936,876
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 18 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ▶ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » [sélectionné] @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

@@ -1,0 +1,78 @@
+Écran 106 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 705,42
+bouton « Simple » @ 1455,42
+icône ↶ @ 1545,42
+icône ● @ 1617,42
+bouton ▶ « cette partie » @ 1696,42
+bouton ▶ « le morceau » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 136  Tempo » @ 98,123
+icône « Intro 4 mesure 17/216 » ▾ @ 324,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 85,216
+onglet (quatre carrés) « Rythme » @ 60,312
+onglet (touches de piano) « Clavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Partager » @ 60,600
+icône ▶ [coupé] @ 249,188
+texte « H · Montée 8 mes.  ·  Voir les bouts (2) » [coupé] @ 576,188
+icône ⌄ [coupé] @ 904,182
+icône ⋮ [coupé] @ 976,182
+icône ▶ @ 249,269
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 576,269
+icône ⌄ @ 904,269
+icône ⋮ @ 976,269
+icône ▶ @ 249,365
+texte « J · Drop 2 8 mes.  ·  Voir les bouts (2) » @ 576,365
+icône ⌄ @ 904,365
+icône ⋮ @ 976,365
+icône ▶ @ 249,461
+texte « K · Drop 3 8 mes.  ·  Voir les bouts (3) » @ 576,461
+icône ⌄ @ 904,461
+icône ⋮ @ 976,461
+icône ▶ @ 249,557
+texte « J · Drop 2 8 mes.  ·  Voir les bouts (2) » @ 576,557
+icône ⌄ @ 904,557
+icône ⋮ @ 976,557
+icône ▶ @ 249,653
+texte « D · Break 16 mes.  ·  Voir les bouts (4) » @ 576,653
+icône ⌄ @ 904,653
+icône ⋮ @ 976,653
+icône ▶ @ 249,749
+texte « H · Montée 8 mes.  ·  Voir les bouts (2) » @ 576,749
+icône ⌄ @ 904,749
+icône ⋮ @ 976,749
+icône ▶ @ 249,845
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 576,845
+icône ⌄ @ 904,845
+icône ⋮ @ 976,845
+icône ▶ @ 249,941
+texte « L · Drop 4 8 mes.  ·  Voir les bouts (2) » @ 576,941
+icône ⌄ @ 904,941
+icône ⋮ @ 976,941
+icône ▶ [coupé] @ 249,1031
+texte « K · Drop 3 8 mes.  ·  Voir les bouts (3) » [coupé] @ 576,1031
+icône ⌄ @ 904,1037
+icône ⋮ @ 976,1037
+titre « MES PISTES » @ 1179,222
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 1478,288
+bouton « Batterie Changer le son » › @ 1306,383
+bouton ▶ « Écouter seule » @ 1670,384
+icône (curseurs) @ 1842,384
+bouton « Nappe Changer le son » › @ 1306,504
+bouton ▶ « Écouter seule » @ 1670,505
+icône (curseurs) @ 1842,505
+bouton « Lead Changer le son » › @ 1306,625
+bouton ▶ « Écouter seule » @ 1670,626
+icône (curseurs) @ 1842,626
+bouton « Souffle montant Changer le son » › @ 1306,746
+bouton ▶ « Écouter seule » @ 1670,747
+icône (curseurs) @ 1842,747
+bouton « Sub drop Changer le son » › @ 1306,867
+bouton ▶ « Écouter seule » @ 1670,868
+icône (curseurs) @ 1842,868
+bouton (boussole) « Guide  · Le kick (le « boum ») 30 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

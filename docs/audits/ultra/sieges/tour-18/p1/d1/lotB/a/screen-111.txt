@@ -1,0 +1,12 @@
+Écran 111 (588x1278)
+texte « BenStudio » @ 204,94
+texte « 你想做什么？ » @ 200,177
+bouton ✓ « 继续 简单 我的项目 1 4 小节 的循环 已保存 刚刚 » → @ 294,397
+bouton (étincelles) « 新歌曲 一键选风格，或者“帮我做一首”。 » → @ 294,673
+bouton (dossier ouvert) « 我的项目 打开另一首歌，复制或重命名它。 » → @ 294,896
+bouton (quatre vagues) → « Remix 分轨：鼓、贝斯、人声和其余部分。 » [coupé] @ 294,1049
+bouton « ↓ 还有 6 个 » @ 453,1130
+texte « ●  REC » @ 290,1239
+texte « ✎  记一笔 » @ 415,1239
+texte « ⋯ » @ 525,1239
+texte « 反馈模式 » @ 122,1239

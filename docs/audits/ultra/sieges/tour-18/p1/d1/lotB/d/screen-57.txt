@@ -1,0 +1,61 @@
+Écran 57 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 294,42
+bouton « プロ » @ 617,42
+bouton « A » ▾ @ 693,42
+icône ↶ @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ■ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A ループ中 小節 1/4 » [désactivé] @ 238,114
+bouton « ? » @ 990,114
+onglet « ドラム 16パッド » @ 79,186
+onglet « ボーカル マイク » @ 225,186
+onglet « リミックス 分離 » @ 384,186
+bouton « フューチャーベースのコード » ⋮ @ 593,186
+icône ♪ « 音 » @ 765,186
+bouton « エフェクト » @ 907,186
+bouton + «  トラック » [coupé] @ 1010,186
+image → @ 1024,187
+texte « パート：A » @ 69,249
+bouton (nuage) (dents de scie) « フューチャーベースのコード ノコギリ波 · 7 ボイス · ロングトーン » [coupé, sélectionné] @ 276,280
+bouton (nuage) (dents de scie) « ストリングス ノコギリ波 · ゆっくり上昇 » [coupé] @ 758,280
+bouton (dé) « ランダム » @ 276,337
+bouton ★ « この音を残す » @ 758,337
+texte « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » @ 357,399
+titre « 音の設定 » @ 104,494
+texte « 波形 » @ 63,539
+bouton (dents de scie) « ノコギリ波 » [sélectionné] @ 133,603
+bouton (créneaux) « 矩形波 » @ 303,603
+bouton (zigzag) « 三角波 » @ 452,603
+dessin @ 273,666
+texte « カットオフ » @ 94,666
+texte « 586 Hz » @ 467,666
+dessin @ 761,666
+texte « レゾナンス » @ 581,666
+texte « 30% » @ 968,666
+curseur [état « 586 Hz », à 49 %, poignée @ 271,730] @ 273,730
+curseur [état « 30% », à 30 %, poignée @ 670,730] @ 761,730
+dessin @ 273,793
+texte « フィルター・エンベロープ » @ 167,793
+texte « 30% » @ 480,793
+dessin @ 761,793
+texte « アタック » @ 571,793
+texte « 5 ms » @ 967,793
+bouton (touches de piano) « 鍵盤 » @ 953,870
+bouton (boussole) « ガイド  · ビートを置こう 9 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ■ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » [sélectionné] @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

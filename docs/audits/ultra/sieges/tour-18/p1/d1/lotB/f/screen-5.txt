@@ -1,0 +1,38 @@
+Écran 5 (588x1278)
+texte « Trocar o som » @ 127,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Para o pad 1 (Kick) » @ 110,69
+onglet ◎ « Kicks » [sélectionné] @ 82,129
+onglet ○ « Caixas » @ 225,129
+onglet (main) « Claps » @ 368,129
+onglet (points en rond) « Hi-hats fechados » [coupé] @ 506,129
+titre « SONS » @ 94,216
+icône ← @ 78,282
+texte « Sons embutidos » @ 330,282
+bouton ◎ « Kick ✓ No pad agora » [sélectionné] @ 294,378
+icône ☆ @ 377,378
+bouton « Usar » @ 473,378
+bouton ◎ « Kick 2 » @ 294,486
+icône ☆ @ 377,486
+bouton « Usar » @ 473,486
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 1 (Kick). » @ 294,573
+titre « PACKS DE SONS » @ 171,687
+bouton « ? » @ 278,687
+texte « Baixe só se quiser; cada pack pode ser excluído para liberar espaço. » @ 294,748
+bouton (nuage et flèche) «  Baixar tudo (84 packs, 337,9 MB) » @ 294,823
+texte « 808 modernos » @ 125,894
+bouton « Baixar » @ 477,907
+texte « 72 sons · 2 MB » @ 109,925
+texte « Acid house » @ 106,978
+bouton « Baixar » @ 477,991
+texte « 116 sons · 2 MB » @ 112,1009
+texte « Acid techno » @ 110,1062
+bouton « Baixar » @ 477,1075
+texte « 128 sons · 3 MB » @ 114,1093
+texte « Afro house » @ 104,1146
+bouton « Baixar » @ 477,1159
+texte « 100 sons · 2 MB » @ 114,1177
+texte « Afrobeats » @ 98,1230
+bouton « Baixar » @ 477,1243
+texte « 108 sons · 2 MB » @ 114,1261

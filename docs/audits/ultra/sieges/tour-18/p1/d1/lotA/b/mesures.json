@@ -1,0 +1,49 @@
+{
+  "siege": "b",
+  "niveau": "2",
+  "options": {
+    "lang": "hi",
+    "device": "phone",
+    "font": "100",
+    "mode": "simple",
+    "theme": "night",
+    "main": "une",
+    "gestes.max": "120",
+    "mission": "exports",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 82,
+    "images": 15,
+    "gestes_premier_son": 16,
+    "gestes_premier_partage": 51,
+    "touchers_a_vide": 11,
+    "touchers_desactives": 0,
+    "retours": 8,
+    "retours_immediats": 4,
+    "ecrans": 98,
+    "ecrans_revisites": 18,
+    "defilements_sans_toucher": 17,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 6,
+    "constats_layout": 38,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 22.0,
+      "simule": 2.4,
+      "jvm": 39.5,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "exports",
+  "resultat": "non",
+  "pourquoi": "aucun fichier audio lisible : Afrobeats-video-20261222-151121.mp4, Afrobeats-video-20261222-151419.mp4, Afrobeats-video-20261222-151648.mp4"
+}

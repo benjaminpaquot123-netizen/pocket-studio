@@ -1,0 +1,45 @@
+Écran 16 (900x1509)
+texte « Efektler · Pad Live » @ 216,62
+texte « Yerindeki efektler: 2 / 8 » @ 211,133
+bouton « 1. Eko » @ 306,196
+icône ⏻ @ 597,196
+icône ⌃ [désactivé] @ 669,196
+icône ⌄ @ 741,196
+icône ✕ @ 813,196
+bouton « 2. Reverb » @ 306,274
+icône ⏻ @ 597,274
+icône ⌃ @ 669,274
+icône ⌄ [désactivé] @ 741,274
+icône ✕ @ 813,274
+bouton + «   Efekt ekle » @ 450,352
+texte « Hazır havalar » @ 141,425
+bouton « ? » @ 253,425
+bouton « Şunun için: Audio » [sélectionné] @ 194,496
+bouton ★ « Favoriler » @ 443,496
+bouton « Ambiyans » @ 640,496
+bouton « Renk » @ 795,496
+bouton « Asit » @ 156,580
+bouton « Techno » @ 291,580
+bouton « DnB » @ 427,580
+bouton « Dubstep » @ 570,580
+bouton « House » @ 729,580
+bouton « Lo-fi » [coupé] @ 828,580
+texte « Stil: » @ 73,580
+bouton « Rap vokali » @ 145,664
+bouton « Net vokal » @ 337,664
+bouton « Küçük oda » @ 531,664
+bouton « Derin dub » [sélectionné] @ 727,664
+bouton « Eski radyo » @ 146,736
+bouton « Telefon » @ 326,736
+bouton « Büyük katedral » @ 537,736
+bouton « Efektsiz » @ 751,736
+texte « Reverb'e gömülmüş, uzun süre dönen karanlık bir eko. » @ 414,820
+icône ☆ @ 813,820
+texte « Dinlemek için parmağını bir havanın üstünde tut; bırakınca sesin geri gelir. » @ 450,904
+bouton « ? » @ 340,974
+texte « XY pad, yukarı-aşağı: » @ 180,975
+bouton « Alan » [sélectionné] @ 106,1045
+bouton « Kir » @ 214,1045
+bouton « Hareket » @ 345,1045
+texte « ↑ Uzak » @ 450,1109
+texte « Kapat » @ 790,1437

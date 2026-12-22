@@ -1,0 +1,10 @@
+launch
+rhythm/tab_Sons
+dialogue:library
+dialogue:pad_sheet
+pad_sound/tab_Sons
+dialogue:tempo_sheet
+dialogue:track_add_sheet
+synth/tab_Sons
+session/tab_Structure
+dialogue:effects_box_21

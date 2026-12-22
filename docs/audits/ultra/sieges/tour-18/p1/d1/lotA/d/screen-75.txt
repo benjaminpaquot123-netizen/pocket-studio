@@ -1,0 +1,111 @@
+Écran 75 (616x1371)
+icône ← @ 42,42
+bouton ▶ @ 123,42
+icône − @ 224,42
+texte « 120 BPM » @ 296,42
+icône + @ 368,42
+texte « ■ 已停止 » @ 475,42
+texte « REC » @ 568,42
+texte « A 小节 1/20 » [désactivé] @ 81,114
+bouton « ? » @ 571,114
+bouton « 新版本 » @ 133,192
+bouton « 在后面添加 » @ 257,192
+texte « 录音： » @ 44,192
+icône − @ 480,285
+icône + @ 568,285
+texte « 格子 » @ 422,285
+texte « 8 » @ 524,285
+bouton « 触发于 1 小节 » @ 93,285
+bouton « ? » @ 195,285
+texte « 鼓 » @ 124,353
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 124,408
+texte « Acid 303 » @ 211,353
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 211,408
+texte « 合成器 » @ 298,353
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 298,408
+texte « 人声 1 » @ 385,353
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 385,408
+texte « 人声 2 » @ 472,353
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 472,408
+texte « Ma chanson préférée » @ 559,353
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 559,408
+bouton « ? » @ 45,387
+bouton « A » @ 45,484
+dessin @ 124,484
+dessin « Acid 303 · A · 空 » @ 211,484
+dessin @ 298,484
+dessin « 人声 1 · A · 就绪 » @ 385,484
+dessin « 人声 2 · A · 就绪 » @ 472,484
+dessin @ 559,484
+bouton « B » @ 45,552
+dessin @ 124,552
+dessin « Acid 303 · B · 空 » @ 211,552
+dessin @ 298,552
+dessin « 人声 1 · B · 空 » @ 385,552
+dessin « 人声 2 · B · 空 » @ 472,552
+dessin @ 559,552
+bouton « C » @ 45,620
+dessin @ 124,620
+dessin « Acid 303 · C · 空 » @ 211,620
+dessin @ 298,620
+dessin « 人声 1 · C · 空 » @ 385,620
+dessin « 人声 2 · C · 空 » @ 472,620
+dessin @ 559,620
+bouton « D » @ 45,688
+dessin @ 124,688
+dessin « Acid 303 · D · 空 » @ 211,688
+dessin @ 298,688
+dessin « 人声 1 · D · 空 » @ 385,688
+dessin « 人声 2 · D · 空 » @ 472,688
+dessin @ 559,688
+bouton « E » @ 45,756
+dessin @ 124,756
+dessin « Acid 303 · E · 空 » @ 211,756
+dessin @ 298,756
+dessin « 人声 1 · E · 空 » @ 385,756
+dessin « 人声 2 · E · 空 » @ 472,756
+dessin @ 559,756
+bouton « F » @ 45,824
+dessin @ 124,824
+dessin « Acid 303 · F · 空 » @ 211,824
+dessin @ 298,824
+dessin « 人声 1 · F · 空 » @ 385,824
+dessin « 人声 2 · F · 空 » @ 472,824
+dessin @ 559,824
+bouton « G » @ 45,892
+dessin @ 124,892
+dessin « Acid 303 · G · 空 » @ 211,892
+dessin @ 298,892
+dessin « 人声 1 · G · 空 » @ 385,892
+dessin « 人声 2 · G · 空 » @ 472,892
+dessin @ 559,892
+bouton « H » @ 45,960
+dessin @ 124,960
+dessin « Acid 303 · H · 空 » @ 211,960
+dessin @ 298,960
+dessin « 人声 1 · H · 空 » @ 385,960
+dessin « 人声 2 · H · 空 » @ 472,960
+dessin @ 559,960
+bouton « ■ 全部 » @ 45,1033
+bouton « ■ » @ 124,1033
+bouton « ■ » @ 211,1033
+bouton « ■ » @ 298,1033
+bouton « ■ » @ 385,1033
+bouton « ■ » @ 472,1033
+bouton « ■ » @ 559,1033
+icône (quatre carrés) « 积木 » [sélectionné] @ 64,1137
+icône (neuf points) « 打击垫 » @ 150,1137
+icône (étincelles) « 效果 » @ 236,1137
+icône ♪ « 音符 » @ 322,1137
+icône (barres de son) « Acid 303 » @ 408,1137
+icône (quatre coins) @ 487,1137
+icône ⌃ @ 559,1137
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » [sélectionné] @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  记一笔 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 176,1341

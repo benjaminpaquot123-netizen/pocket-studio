@@ -1,0 +1,8 @@
+Écran 91 (900x1509)
+texte « Putar dari… » @ 228,177
+icône ▶ « Seluruh lagu, dari awal » @ 311,234
+texte « 1 · Intro » @ 311,306
+texte « 2 · A » @ 311,378
+texte « 3 · A » @ 311,450
+texte « 4 · B » @ 311,522
+texte « 5 · Intro » @ 311,594

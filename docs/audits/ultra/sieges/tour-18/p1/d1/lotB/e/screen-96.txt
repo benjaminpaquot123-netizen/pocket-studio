@@ -1,0 +1,7 @@
+Écran 96 (1920x1200)
+texte « Et ensuite ? » @ 133,441
+texte « Pour commencer : touche ▶, puis les pads dans Sons › Batterie. » @ 481,506
+texte « Pour partager : ⤴ tout en haut à droite, sur chaque écran. » @ 432,570
+texte « Cette visite se retrouve dans Plus › Aide. » @ 314,634
+texte « Retour » @ 1594,747
+bouton « C'est parti ! » @ 1774,747

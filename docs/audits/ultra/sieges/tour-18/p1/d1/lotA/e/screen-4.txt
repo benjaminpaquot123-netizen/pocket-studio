@@ -1,0 +1,5 @@
+Écran 4 (900x1509)
+texte « Nama lagu » @ 332,623
+champ « Nama lagu 0/40 » contenu «  » @ 450,736
+texte « Batal » @ 516,874
+texte « OK » [désactivé] @ 616,874

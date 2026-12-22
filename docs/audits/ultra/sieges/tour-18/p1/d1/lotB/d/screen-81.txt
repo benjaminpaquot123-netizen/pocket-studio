@@ -1,0 +1,60 @@
+Écran 81 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 333,42
+bouton « プロ » @ 695,42
+icône ↶ @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « タイムライン » [désactivé] @ 108,186
+onglet « パート » [sélectionné] @ 246,186
+titre « 曲 » @ 96,279
+bouton « ? » @ 129,279
+texte « タイムラインはパートを順番に並べる。それぞれの長さは小節数。 順番に足してね。 » @ 263,340
+texte « 追加： » @ 73,395
+bouton « + A » @ 96,459
+bouton « + 新しいパート（Aのコピー） » @ 223,540
+bouton « + 新しい空のパート » @ 173,621
+bouton (barres de son) «   曲で鳴っているもの » @ 263,705
+titre « 曲の設定 » @ 263,771
+texte « 最後に： » @ 84,837
+bouton « 止める » [sélectionné] @ 194,837
+bouton « やり直す » @ 327,837
+bouton « 曲に追従 » [coupé, sélectionné] @ 205,908
+texte « 再生中： » [coupé] @ 84,912
+titre « ブロック » @ 634,279
+bouton « ? » @ 696,279
+texte « ブロック＝パートのドラム、アシッド、ノート。曲のパートはブロックでできています。タップで編集、長押ししてドラッグで移動。 » @ 771,354
+texte « 表示： » @ 581,443
+bouton « 8 » [sélectionné] @ 658,443
+bouton « 16 » @ 739,443
+bouton « 24 » @ 822,443
+bouton « A 4 小節 » @ 600,533
+bouton « B 空 » @ 714,533
+bouton « C 空 » @ 828,533
+bouton « D 空 » @ 942,533
+bouton « E 空 » @ 600,630
+bouton « F 空 » @ 714,630
+bouton « G 空 » @ 828,630
+bouton « H 空 » @ 942,630
+bouton (crayon) « 名前を付ける » @ 600,724
+bouton + « 新規 » @ 714,724
+bouton (deux feuilles) « 複製 » @ 828,724
+bouton (poubelle et traits) « 空にする » @ 942,724
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 18 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ▶ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » [sélectionné] @ 99,1123
+onglet (touches de piano) « サウンド » @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

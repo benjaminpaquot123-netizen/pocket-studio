@@ -1,0 +1,52 @@
+Écran 67 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône « Build-up Reff: berikutnya » ▾ @ 266,114
+bouton « ? » @ 571,114
+bouton « Akor lagu E · Intro 2, J · Akhir Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm A · Intro, B · Verse, R · Reff, C · Drop, H · Drop 2, D · Break, I · Drop 3 Fm  Fm  B♭  B♭  Fm  Fm  B♭  B♭ F · Build-up, G · Build-up 2 Fm  Fm  B♭  B♭ Sentuh untuk mengganti akor seluruh lagu. » @ 308,335
+icône ▶ @ 78,550
+texte « A · Intro 16 birama  ·  Lihat bagian (3) » @ 272,550
+icône ⌄ @ 466,550
+icône ⋮ @ 538,550
+icône ▶ @ 78,646
+texte « B · Verse 8 birama » @ 206,646
+icône − [désactivé] @ 334,646
+icône + @ 466,646
+icône ⋮ @ 538,646
+texte « × 1 » @ 400,646
+icône ▶ @ 78,742
+texte « R · Reff 8 birama  ·  berikutnya » @ 206,742
+icône − [désactivé] @ 334,742
+icône + @ 466,742
+icône ⋮ @ 538,742
+texte « × 1 » @ 400,742
+icône ▶ @ 78,838
+texte « F · Build-up 8 birama  ·  Lihat bagian (2)  ·  main » @ 272,838
+icône ⌄ @ 466,838
+icône ⋮ @ 538,838
+icône ▶ @ 78,934
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,934
+icône ⌄ @ 466,934
+icône ⋮ @ 538,934
+icône ▶ [coupé] @ 78,1017
+texte « D · Break 8 birama  ·  Lihat bagian (2) » [coupé] @ 272,1017
+icône ⌄ [coupé] @ 466,1023
+icône ⋮ [coupé] @ 538,1023
+bouton (boussole) « Panduan  · Ganti satu suara 27 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ■ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

@@ -1,0 +1,666 @@
+#0 SIEGE lang=zh-CN device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=20.4 simule_s=2.4 jvm_s=40.5 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE ae12f8e233 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 305
+#1 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=1 target="launch_continue « 继续 »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,305 more="main d'une main, la droite, écran 588x1278"
+#2 ROUTE launch | MODE pro | EMPREINTE e9e7346157 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 500 395
+#2 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=2 target="launch_continue « 继续 »" found=oui covered_by=- bounds=- why=hors-de-portee at=500,395 more="main d'une main, la droite, écran 588x1278"
+#3 ROUTE launch | MODE pro | EMPREINTE e9e7346157 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 500 545
+#3 DOIGT launch_new « 新歌曲 »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 9f99eb26be | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 400 928
+#4 DOIGT start_empty « 我从零开始 »
+#5 ROUTE dialogue:mode_step | MODE pro | EMPREINTE c5ae0bf366 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > attends 1
+#6 ROUTE dialogue:mode_step | MODE pro | EMPREINTE c5ae0bf366 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 400 867
+#6 DOIGT mode_card_pro « 专业 »
+#7 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 03daca40cf | project=p-d6f84dfc no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 471 42
+#7 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=7 target="top_record" found=oui covered_by=- bounds=- why=hors-de-portee at=471,42 more="main d'une main, la droite, écran 588x1278"
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5dcc0d176f | project=p-d6f84dfc no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 293 763
+#8 DOIGT record_count_in « 预备拍：1 小节 »
+#9 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8664506d7b | project=p-d6f84dfc no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 293 763
+#9 DOIGT record_count_in « 预备拍：2 小节 »
+#10 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 75d6df7a97 | project=p-d6f84dfc no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 293 763
+#10 DOIGT record_count_in « 预备拍：无 »
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 03daca40cf | project=p-d6f84dfc no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 160 763
+#11 DOIGT record_start «  录下我的打击垫 »
+#12 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8069373d4b | project=p-d6f84dfc no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 > tape 84 355 8 500
+#12 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:tape n=12 target="pad_0 « 底鼓 »" found=oui covered_by=- bounds=- why=hors-de-portee at=84,355 more="main d'une main, la droite, écran 588x1278"
+#13 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 141d36ebe6 | project=p-d6f84dfc no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > tape 364 595 8 500
+#13 DOIGT pad_14 « 康加鼓 »
+#14 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 348011b41b | project=p-d6f84dfc no tuto
+#14 SON Son : la musique du projet joue en boucle ; le pad « 康加鼓 » sonne (8 coups).
+#14 LAYOUT CONTRAST « 康加鼓 » 4.27:1 (needs 4.5:1, 14 sp)
+#14 > touche 496 781
+#14 DOIGT record_stop «  停止 »
+#15 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ef31fc417d | project=p-d6f84dfc no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 427 821
+#15 DOIGT take_redo « 重来 »
+#16 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7196cddbb3 | project=p-d6f84dfc no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > attends 1
+#17 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 21c6f4a204 | project=p-d6f84dfc no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > tape 364 595 4 500
+#17 DOIGT pad_14 « 康加鼓 »
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2325d52da6 | project=p-d6f84dfc no tuto
+#18 SON Son : la musique du projet joue en boucle ; le pad « 康加鼓 » sonne (4 coups).
+#18 > tape 504 595 4 1000
+#18 DOIGT pad_15 « Zap »
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 40286dba16 | project=p-d6f84dfc no tuto
+#19 SON Son : la musique du projet joue en boucle ; le pad « Zap » sonne (4 coups).
+#19 > touche 496 781
+#19 DOIGT record_stop «  停止 »
+#20 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE fbc435fd44 | project=p-d6f84dfc no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 230 821
+#20 DOIGT take_keep « 保留 »
+#21 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 023c454b3d | project=p-d6f84dfc no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 481 200
+#21 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=21 target="track_0 « 合成器 »" found=oui covered_by=- bounds=- why=hors-de-portee at=481,200 more="main d'une main, la droite, écran 588x1278"
+#22 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bed982aac8 | project=p-d6f84dfc no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 400 870 400 560
+#22 DOIGT all_pads « 所有打击垫 »
+#23 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ab1d3b359d | project=p-d6f84dfc no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « ⇠ » 4.27:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « ⇢ » 4.42:1 (needs 4.5:1, 14 sp)
+#23 > glisse 440 880 440 560
+#23 DOIGT rotate_right « 偏移 +1 »
+#24 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f07f9593b7 | project=p-d6f84dfc no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 步进：ZAP » 1.28:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « ? » 1.32:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « 所有打击垫 » 1.58:1 (needs 4.5:1, 14 sp)
+#24 > glisse 440 880 440 560
+#24 DOIGT désactivé pad_len_plus « + »
+#25 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6a728fd7b0 | project=p-d6f84dfc no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « 全部 » 4.24:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « 1/2 » 3.16:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « 1/4 » 3.01:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « ⇠ » 2.88:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « ⇢ » 3.02:1 (needs 4.5:1, 14 sp)
+#25 > glisse 480 560 480 960
+#25 DOIGT rien
+#26 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8a110ad14c | project=p-d6f84dfc no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 480 560 480 830
+#26 DOIGT rien
+#27 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 169a53cf13 | project=p-d6f84dfc no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 468 603
+#27 DOIGT all_pads « 所有打击垫 »
+#28 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ebcd547e94 | project=p-d6f84dfc no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT TARGET « 底鼓, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 底鼓 2, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 军鼓 2, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 拍手, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 踩镲, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 开镲, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 1 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 2 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 3 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 4 步 空 » 14 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 5 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 6 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 7 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 8 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 9 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 10 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 11 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 12 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 13 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 14 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 15 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 LAYOUT TARGET « 低音嗵鼓, 第 16 步 空 » 15 x 22 dp (touch 48 x 48)
+#28 > touche 163 668
+#28 DOIGT cell_0_0 « 底鼓, 第 1 步 »
+#29 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 49e69ed068 | project=p-d6f84dfc no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT TARGET « 底鼓, 第 1 步 打击，力度 100% » 14 x 22 dp (touch 48 x 48)
+#29 > touche 360 668
+#29 DOIGT cell_0_8 « 底鼓, 第 9 步 »
+#30 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ac000df00d | project=p-d6f84dfc no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT TARGET « 底鼓, 第 9 步 打击，力度 100% » 15 x 22 dp (touch 48 x 48)
+#30 > touche 54 1158
+#30 DOIGT tab_Structure « 结构 »
+#31 ROUTE session/tab_Structure | MODE pro | EMPREINTE 162b6ba7a7 | project=p-d6f84dfc no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 400 624
+#31 DOIGT song_what_plays «   歌曲中正在播放的内容 »
+#32 ROUTE dialogue:what_plays | MODE pro | EMPREINTE ea4b123ab3 | project=p-d6f84dfc no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 493 840
+#32 DOIGT what_plays_close « 关闭 »
+#33 ROUTE session/tab_Structure | MODE pro | EMPREINTE 162b6ba7a7 | project=p-d6f84dfc no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 440 990
+#33 DOIGT guide_bar « 向导 »
+#34 ROUTE tab_Structure | MODE pro | EMPREINTE f1b339f2e3 | project=p-d6f84dfc no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « 开始 » 4.24:1 (needs 4.5:1, 12 sp)
+#34 > touche 330 955
+#34 DOIGT guide_open_notes « 查看设置：在键盘上弹贝斯 »
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9edb814b47 | project=p-d6f84dfc no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT TARGET « C# 4 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « D# 4 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « F# 4 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « G# 4 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « A# 4 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « C# 5 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « D# 5 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « F# 5 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « G# 5 播放 » 15 x 91 dp (touch 48 x 91)
+#35 LAYOUT TARGET « A# 5 播放 » 15 x 91 dp (touch 48 x 91)
+#35 > touche 310 435
+#35 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=35 target="record_start « 录下我的旋律 »" found=oui covered_by=- bounds=- why=hors-de-portee at=310,435 more="main d'une main, la droite, écran 588x1278"
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9e1c7b423e | project=p-d6f84dfc no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 364 703
+#36 DOIGT key_layout_Scale « 音阶 »
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f954855560 | project=p-d6f84dfc no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 534 1158
+#37 DOIGT tab_Plus « 更多 »
+#38 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 82769fb466 | project=p-d6f84dfc no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 400 840
+#38 DOIGT tool_Reglages « 设置 »
+#39 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 4ac4b7fb22 | project=p-d6f84dfc no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « 🇨🇳 » 2.94:1 (needs 3.0:1, 20 sp)
+#39 > glisse 480 930 480 400
+#39 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=39 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=480,400 more="main d'une main, la droite, écran 588x1278"
+#40 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 2c2153c79f | project=p-d6f84dfc no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 480 930 480 400
+#40 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=40 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=480,400 more="main d'une main, la droite, écran 588x1278"
+#41 ROUTE settings/tab_Plus | MODE pro | EMPREINTE 2c2153c79f | project=p-d6f84dfc no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 480 930 480 550
+#41 DOIGT rien
+#42 ROUTE settings/tab_Plus | MODE pro | EMPREINTE fe2c4dc5c4 | project=p-d6f84dfc no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 480 930 480 550
+#42 DOIGT haptics « 振动 »
+#43 ROUTE settings/tab_Plus | MODE pro | EMPREINTE dfa99cb079 | project=p-d6f84dfc no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 414 1158
+#43 DOIGT tab_Live « Live »
+#44 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 05a255947f | project=p-d6f84dfc no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « G » 1.52:1 (needs 3.0:1, 16 sp)
+#44 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#44 > touche 174 1158
+#44 DOIGT tab_Sons « 音色 »
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f954855560 | project=p-d6f84dfc no tuto
+#45 SON Son : rien ne joue.
+#45 > glisse 480 640 480 900
+#45 DOIGT rien
+#46 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f954855560 | project=p-d6f84dfc no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 534 1158
+#46 DOIGT tab_Plus « 更多 »
+#47 ROUTE settings/tab_Plus | MODE pro | EMPREINTE dfa99cb079 | project=p-d6f84dfc no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 400 920
+#47 DOIGT rien (texte « 打开应用时以振动传来两下心跳。手机静音时不振动。 »)
+#48 ROUTE settings/tab_Plus | MODE pro | EMPREINTE dfa99cb079 | project=p-d6f84dfc no tuto
+#48 SON Son : rien ne joue.
+#48 > retour
+#48 RETOUR
+#49 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 82769fb466 | project=p-d6f84dfc no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 400 925
+#49 DOIGT plus_mode « 切换到简单模式 »
+#50 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 36a4b55e8a | project=p-d6f84dfc no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « 你的歌曲不会改变：只有界面和用词会变。它会记住所选模式。 » 3.10:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 当前模式 » 3.10:1 (needs 4.5:1, 13 sp)
+#50 > touche 440 600
+#50 DOIGT mode_card_simple « 简单 »
+#51 ROUTE plus | MODE simple | EMPREINTE cf9b6a4b9d | project=p-d6f84dfc no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 178 572
+#51 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=51 target="plus_voice « 录下我的声音 »" found=oui covered_by=- bounds=- why=hors-de-portee at=178,572 more="main d'une main, la droite, écran 588x1278"
+#52 ROUTE plus | MODE simple | EMPREINTE 3cfa8e9a8f | project=p-d6f84dfc no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 294 1158
+#52 DOIGT tab_simple_Clavier « 键盘 »
+#53 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 935d134de0 | project=p-d6f84dfc no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « 1 » 3.10:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 2 » 3.40:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 3 » 3.31:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 4 » 3.22:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 5 » 3.31:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 6 » 3.31:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 7 » 3.27:1 (needs 4.5:1, 12 sp)
+#53 LAYOUT CONTRAST « 8 » 3.10:1 (needs 4.5:1, 12 sp)
+#53 > touche 516 1062
+#53 DOIGT thumb_more « 更多选择 »
+#54 ROUTE plus | MODE simple | EMPREINTE cf9b6a4b9d | project=p-d6f84dfc no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 481 660
+#54 DOIGT tool_Reglages « 设置 »
+#55 ROUTE settings | MODE simple | EMPREINTE 88918965ca | project=p-d6f84dfc no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 429 948
+#55 DOIGT rien
+#56 ROUTE settings | MODE simple | EMPREINTE 88918965ca | project=p-d6f84dfc no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 294 1158
+#56 DOIGT tab_simple_Clavier « 键盘 »
+#57 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 935d134de0 | project=p-d6f84dfc no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 516 1062
+#57 DOIGT thumb_more « 更多选择 »
+#58 ROUTE plus | MODE simple | EMPREINTE cf9b6a4b9d | project=p-d6f84dfc no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 480 900 480 650
+#58 DOIGT rien
+#59 ROUTE plus | MODE simple | EMPREINTE cf9b6a4b9d | project=p-d6f84dfc no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 481 660
+#59 DOIGT tool_Reglages « 设置 »
+#60 ROUTE settings | MODE simple | EMPREINTE 88918965ca | project=p-d6f84dfc no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 480 900 480 650
+#60 DOIGT rien
+#61 ROUTE settings | MODE simple | EMPREINTE 5e112ff486 | project=p-d6f84dfc no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 429 736
+#61 DOIGT scale_130 « 130% »
+#62 ROUTE ? | MODE simple | EMPREINTE 4de7943cd1 | project=p-d6f84dfc no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « 🇨🇳 » 2.73:1 (needs 3.0:1, 20 sp)
+#62 > touche 293 1122
+#62 DOIGT tab_simple_Clavier « 键盘 »
+#63 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE da62567cb9 | project=p-d6f84dfc no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 300 683
+#63 DOIGT record_start «  录下我的旋律 »
+#64 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 679702f391 | project=p-d6f84dfc no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT OVERLAP « 合成器 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (54 x 27 dp)
+#64 LAYOUT OVERLAP « 我的旋律 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (72 x 27 dp)
+#64 LAYOUT OVERLAP « 旋律 » over « 你有 4 小节来弹你的旋律，然后它会重新开始。 » (32 x 22 dp)
+#64 LAYOUT OVERLAP « 音色 » over « 知道了 » (29 x 27 dp)
+#64 LAYOUT OVERLAP « 你有 4 小节来弹你的旋律，然后它会重新开始。 » over the touchable « 更换 我的旋律 的音色 » (21 x 49 dp)
+#64 LAYOUT OVERLAP « 知道了 » over the touchable « 更换 我的旋律 的音色 » (41 x 27 dp)
+#64 LAYOUT OVERLAP « 知道了 » floats over the touchable « 更换 我的旋律 的音色 音色 » (56 x 52 dp)
+#64 > attends 1
+#65 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a1dcbc9ef2 | project=p-d6f84dfc no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > tape 324 975 2 500
+#65 DOIGT key_67 « G 4 »
+#66 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 86ac946fb8 | project=p-d6f84dfc no tuto
+#66 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#66 > tape 446 980 2 500
+#66 DOIGT dans:synth
+#67 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 41c4346db2 | project=p-d6f84dfc no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 385 980
+#67 DOIGT rien
+#68 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2333760872 | project=p-d6f84dfc no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 470 705
+#68 DOIGT record_stop «  停止 »
+#69 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 434a21e13d | project=p-d6f84dfc no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « 对齐节奏 » 3.63:1 (needs 4.5:1, 14 sp)
+#69 > touche 487 917
+#69 DOIGT dans:synth
+#70 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f1e9ad1df8 | project=p-d6f84dfc no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 474 752
+#70 DOIGT take_redo « 重来 »
+#71 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bf99c896af | project=p-d6f84dfc no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > attends 1
+#72 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6ddaf54b91 | project=p-d6f84dfc no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > tape 324 1048 2 500
+#72 DOIGT tab_simple_Clavier « 键盘 »
+#73 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE cb23a91236 | project=p-d6f84dfc no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > tape 446 1048 2 500
+#73 DOIGT tab_simple_Mix « 混音 »
+#74 ROUTE tab_simple_Mix | MODE simple | EMPREINTE fbd693d758 | project=p-d6f84dfc no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT CONTRAST « Acid 303 » 4.35:1 (needs 4.5:1, 13 sp)
+#74 > tape 385 1048 2 500
+#74 DOIGT tab_simple_Mix « 混音 »
+#75 ROUTE tab_simple_Mix | MODE simple | EMPREINTE e0548e7d19 | project=p-d6f84dfc no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 470 725
+#75 DOIGT mix_fader_2 « 合成器 的音量 »
+#76 ROUTE tab_simple_Mix | MODE simple | EMPREINTE bc2c84d796 | project=p-d6f84dfc no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > touche 293 1115
+#76 DOIGT tab_simple_Clavier « 键盘 »
+#77 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE cb23a91236 | project=p-d6f84dfc no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > glisse 555 800 555 580
+#77 DOIGT rien
+#78 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bd0fe137c3 | project=p-d6f84dfc no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT CONTRAST « 1 » 3.01:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 2 » 3.36:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 7 » 3.26:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 8 » 3.08:1 (needs 4.5:1, 12 sp)
+#78 > tape 324 920 2 500
+#78 DOIGT key_67 « G 4 »
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c37650ad23 | project=p-d6f84dfc no tuto
+#79 SON Son : la musique du projet joue en boucle ; 2 notes du synthé.
+#79 > tape 446 930 2 500
+#79 DOIGT key_71 « B 4 »
+#80 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 015201f475 | project=p-d6f84dfc no tuto
+#80 SON Son : la musique du projet joue en boucle ; 2 notes du synthé.
+#80 > tape 385 930 2 500
+#80 DOIGT key_69 « A 4 »
+#81 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b49761c4b9 | project=p-d6f84dfc no tuto
+#81 SON Son : la musique du projet joue en boucle ; 2 notes du synthé.
+#81 > touche 470 540
+#81 DOIGT record_stop «  停止 »
+#82 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 91dac7d55a | project=p-d6f84dfc no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT CONTRAST « 1 » 3.04:1 (needs 4.5:1, 12 sp)
+#82 LAYOUT CONTRAST « 4 » 3.26:1 (needs 4.5:1, 12 sp)
+#82 > touche 320 570
+#82 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=82 target="take_in_time « 对齐节奏 »" found=oui covered_by=- bounds=- why=hors-de-portee at=320,570 more="main d'une main, la droite, écran 588x1278"
+#83 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 18452d2604 | project=p-d6f84dfc no tuto
+#83 SON Son : rien ne joue.
+#83 > glisse 555 700 555 900
+#83 DOIGT rien
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 86b3b4800c | project=p-d6f84dfc no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 330 752
+#84 DOIGT take_in_time « 对齐节奏 »
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f19d2a3da2 | project=p-d6f84dfc no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « ✓ 对齐节奏 » 4.26:1 (needs 4.5:1, 14 sp)
+#85 > touche 405 842
+#85 DOIGT take_strength_75 « 75% »
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f995d68d49 | project=p-d6f84dfc no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 150 842
+#86 DOIGT take_as_played « 按原样 »
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9b8664753a | project=p-d6f84dfc no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 140 936
+#87 DOIGT take_strength_100 « 100% »
+#88 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f19d2a3da2 | project=p-d6f84dfc no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 165 745
+#88 DOIGT take_keep « 保留 »
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 027340c679 | project=p-d6f84dfc no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 414 1112
+#89 DOIGT tab_simple_Mix « 混音 »
+#90 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 1bdf3dc790 | project=p-d6f84dfc no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « 轮到你了：把该听清的调大，把碍事的调小。点 ▶ 单独听一条音轨。 » over the touchable « 速度：每分钟 120 拍 修改速度 » (81 x 5 dp)
+#90 LAYOUT OVERLAP « 轮到你了：把该听清的调大，把碍事的调小。点 ▶ 单独听一条音轨。 » over the touchable « 标注界面 » (33 x 5 dp)
+#90 > touche 516 1010
+#90 DOIGT thumb_more « 更多选择 »
+#91 ROUTE ? | MODE simple | EMPREINTE 76731fb62e | project=p-d6f84dfc no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 450 635
+#91 DOIGT plus_voice « 录下我的声音 »
+#92 ROUTE ? | MODE simple | EMPREINTE 0b11912cc7 | project=p-d6f84dfc no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 540 840 540 600
+#92 DOIGT rien
+#93 ROUTE ? | MODE simple | EMPREINTE 3db5f76ed6 | project=p-d6f84dfc no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 330 838
+#93 DOIGT audio_record_0 «  录音 »
+#94 ROUTE ? | MODE simple | EMPREINTE f858917efa | project=p-d6f84dfc no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > attends 5
+#95 ROUTE ? | MODE simple | EMPREINTE ee3dc8582e | project=p-d6f84dfc no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 340 790
+#95 DOIGT audio_stop « 停止并保留 »
+#96 ROUTE ? | MODE simple | EMPREINTE 8204d1618e | project=p-d6f84dfc no tuto
+#96 SON Son : rien ne joue.
+#96 > glisse 540 840 540 560
+#96 DOIGT rien
+#97 ROUTE ? | MODE simple | EMPREINTE f539e9a177 | project=p-d6f84dfc no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 286 990
+#97 DOIGT thumb_play « 播放歌曲 »
+#98 ROUTE ? | MODE simple | EMPREINTE b9ea341e37 | project=p-d6f84dfc no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 > glisse 540 840 540 540
+#98 DOIGT rien
+#99 ROUTE ? | MODE simple | EMPREINTE 497e15328d | project=p-d6f84dfc no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > glisse 545 760 545 460
+#99 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=99 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=545,460 more="main d'une main, la droite, écran 588x1278"
+#100 ROUTE ? | MODE simple | EMPREINTE 73c21ff9a7 | project=p-d6f84dfc no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 > glisse 540 640 540 840
+#100 DOIGT rien
+#101 ROUTE ? | MODE simple | EMPREINTE 7e1a7c55a1 | project=p-d6f84dfc no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 > touche 240 714
+#101 DOIGT record_count_in « 预备拍：1 小节 »
+#102 ROUTE ? | MODE simple | EMPREINTE 64ee978c50 | project=p-d6f84dfc no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 LAYOUT CONTRAST «   预备拍：2 小节 » 3.82:1 (needs 4.5:1, 14 sp)
+#102 > touche 414 1112
+#102 DOIGT tab_simple_Mix « 混音 »
+#103 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 1bdf3dc790 | project=p-d6f84dfc no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 534 701
+#103 DOIGT mix_more_right « 查看其他音轨 »
+#104 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 91821dc568 | project=p-d6f84dfc no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT CONTRAST « 输出 » 4.22:1 (needs 4.5:1, 13 sp)
+#104 > touche 333 849
+#104 DOIGT mix_alone_audio:0 « 单独循环播放“音频 1” »
+#105 ROUTE tab_simple_Mix | MODE simple | EMPREINTE ab973cbd7c | project=p-d6f84dfc no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 LAYOUT OVERLAP « 轮到你了：把该听清的调大，把碍事的调小。点 ▶ 单独听一条音轨。 » over the touchable « 从某个段落开始播放 » (163 x 5 dp)
+#105 > attends 1
+#106 ROUTE tab_simple_Mix | MODE simple | EMPREINTE e5c90a9a92 | project=p-d6f84dfc no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 286 990
+#106 DOIGT thumb_play « 停止 »
+#107 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 91821dc568 | project=p-d6f84dfc no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 286 990
+#107 DOIGT thumb_play « 播放歌曲 »
+#108 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 136df3d0f6 | project=p-d6f84dfc no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 > retour
+#108 RETOUR
+#109 ROUTE launch | MODE simple | EMPREINTE 5b95143c2b | project=p-d6f84dfc no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 440 560
+#109 DOIGT rien
+#110 ROUTE launch | MODE simple | EMPREINTE e537dab6de | project=p-d6f84dfc no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 420 470
+#110 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=110 target="launch_continue « 继续 »" found=oui covered_by=- bounds=- why=hors-de-portee at=420,470 more="main d'une main, la droite, écran 588x1278"
+#111 ROUTE launch | MODE simple | EMPREINTE bd2ecae46b | project=p-d6f84dfc no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 420 900
+#111 DOIGT launch_projects « 我的项目 »
+#112 ROUTE dialogue:projects | MODE simple | EMPREINTE b059674691 | project=p-d6f84dfc no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 390 765
+#112 DOIGT project_p-d6f84dfc « 我的项目 1 »
+#113 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 221e21fe92 | project=p-d6f84dfc no tuto
+#113 SON Son : rien ne joue.
+#113 > glisse 540 850 540 600
+#113 DOIGT rien
+#114 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE db01225f6e | project=p-d6f84dfc no tuto
+#114 SON Son : rien ne joue.
+#114 LAYOUT OVERLAP « 更换音色 » over the touchable « 速度：每分钟 120 拍 修改速度 » (32 x 5 dp)
+#114 > touche 270 700
+#114 DOIGT simple_track_audio:0 « 音频 1 »
+#115 ROUTE ? | MODE simple | EMPREINTE 6943289c64 | project=p-d6f84dfc no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 286 990
+#115 DOIGT thumb_play « 播放歌曲 »
+#116 ROUTE ? | MODE simple | EMPREINTE cd34d029db | project=p-d6f84dfc no tuto
+#116 SON Son : la musique du projet joue en boucle.
+#116 > touche 414 1112
+#116 DOIGT tab_simple_Mix « 混音 »
+#117 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 4901dd37c6 | project=p-d6f84dfc no tuto
+#117 SON Son : la musique du projet joue en boucle.
+#117 > fin
+#117 BENCH-VERDICT ok where=seat.fin
+#117 FIN : fin

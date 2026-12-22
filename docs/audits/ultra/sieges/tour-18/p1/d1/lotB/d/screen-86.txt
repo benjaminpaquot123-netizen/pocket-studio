@@ -1,0 +1,60 @@
+Écran 86 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 294,42
+bouton « プロ » @ 617,42
+bouton « A » ▾ @ 693,42
+icône ↶ @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « ドラム 16パッド » @ 79,186
+onglet « ボーカル マイク » @ 225,186
+onglet « リミックス 分離 » @ 384,186
+bouton « フューチャーベースのコード 夜のコード » ⋮ @ 593,186
+icône ♪ « 音 » @ 765,186
+bouton « エフェクト » @ 907,186
+bouton + «  トラック » [coupé] @ 1010,186
+image → @ 1024,187
+texte « パート：A » @ 69,249
+bouton (dé) « ランダム » [coupé] @ 276,283
+bouton ★ « お気に入りに登録済み » [coupé] @ 758,283
+texte « 「夜のコード」の名前を変更 » @ 517,343
+titre « 音の設定 » @ 104,460
+texte « 波形 » @ 63,505
+bouton (dents de scie) « ノコギリ波 » [sélectionné] @ 133,569
+bouton (créneaux) « 矩形波 » @ 303,569
+bouton (zigzag) « 三角波 » @ 452,569
+dessin @ 273,632
+texte « カットオフ » @ 94,632
+texte « 586 Hz » @ 467,632
+dessin @ 761,632
+texte « レゾナンス » @ 581,632
+texte « 30% » @ 968,632
+curseur [état « 586 Hz », à 49 %, poignée @ 271,696] @ 273,696
+curseur [état « 30% », à 30 %, poignée @ 670,696] @ 761,696
+dessin @ 273,759
+texte « フィルター・エンベロープ » @ 167,759
+texte « 30% » @ 480,759
+dessin @ 761,759
+texte « アタック » @ 571,759
+texte « 5 ms » @ 967,759
+curseur [coupé, état « 30% », à 30 %, poignée @ 183,812] @ 273,812
+curseur [coupé, état « 5 ms », à 20 %, poignée @ 625,812] @ 761,812
+bouton (touches de piano) « 鍵盤 » @ 953,870
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 18 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ▶ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » [sélectionné] @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

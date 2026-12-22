@@ -1,0 +1,20 @@
+Écran 12 (616x1371)
+texte « Bagian yang diedit » @ 133,37
+texte « A Intro » @ 211,94
+texte « B Groove » @ 211,166
+texte « C Drop » @ 211,238
+texte « D Break » @ 211,310
+texte « E Intro 2 » @ 211,382
+texte « F Build-up » @ 211,454
+texte « G Build-up 2 » @ 211,526
+texte « H Drop 2 » @ 211,598
+texte « I Drop 3 » @ 211,670
+texte « J Akhir » @ 211,742
+texte « K Crash » @ 211,814
+texte « L Crash » @ 211,886
+texte « M Fill » @ 211,958
+texte « N Fill » @ 211,1030
+texte « O Fill » @ 211,1102
+texte « P Fill » @ 211,1174
+texte « Q Fill » @ 211,1246
+texte « + Bagian baru (salinan B · Groove) » @ 211,1320

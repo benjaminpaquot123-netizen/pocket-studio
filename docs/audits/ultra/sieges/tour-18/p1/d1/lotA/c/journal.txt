@@ -1,0 +1,635 @@
+#0 SIEGE lang=tr device=tablet8 font=130 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=padlive
+#0 PREMIER ECRAN reel_s=22.7 simule_s=2.4 jvm_s=43.5 travail=non vide=non attente_s=0.0
+#0 AMENEE padlive
+#0 AMENEE > touche 450 1106 (launch_padlive)
+#0 AMENEE prête (padlive)
+#1 ROUTE padlive | MODE pro | EMPREINTE cb6ccb8528 | project=p-c4f24668 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT OVERLAP « Kick » over « Kick döngüsü » (37 x 23 dp)
+#1 LAYOUT OVERLAP « Trampet » over « Acid 303 döngüsü » (42 x 23 dp)
+#1 LAYOUT OVERLAP « Clap » over « vuruş » (18 x 5 dp)
+#1 LAYOUT OVERLAP « Hi-hat » over « vuruş » (34 x 5 dp)
+#1 LAYOUT OVERLAP « Açık hi-hat » over « vuruş » (47 x 5 dp)
+#1 LAYOUT OVERLAP « 124 » over « A » (15 x 17 dp)
+#1 LAYOUT OVERLAP « ? » over «  Meydan okuma » (9 x 21 dp)
+#1 LAYOUT OVERLAP « 124 » over « Roll » (34 x 14 dp)
+#1 LAYOUT OVERLAP « 124 » over « 1/16 » (32 x 17 dp)
+#1 LAYOUT OVERLAP « Kick » over the touchable « Kick döngüsü, döngü, hazır, pad A1 » (41 x 23 dp)
+#1 LAYOUT OVERLAP « Trampet » over the touchable « Acid 303 döngüsü, döngü, hazır, pad A3 » (77 x 23 dp)
+#1 LAYOUT OVERLAP « Clap » over the touchable « Korna, vuruş, hazır, pad A5 » (42 x 23 dp)
+#1 LAYOUT OVERLAP « Hi-hat » over the touchable « Lazer, vuruş, hazır, pad A6 » (57 x 23 dp)
+#1 LAYOUT OVERLAP « Açık hi-hat » over the touchable « Siren, vuruş, hazır, pad A7 » (93 x 23 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « Darbe, vuruş, hazır, pad A14 » (9 x 19 dp)
+#1 LAYOUT OVERLAP « A » over the touchable « Çal » (14 x 27 dp)
+#1 LAYOUT OVERLAP « 124 » over the touchable « Sayfa A » (38 x 24 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « Meydan okuma: bu ritmi tekrar çal » (11 x 31 dp)
+#1 LAYOUT OVERLAP « 124 » over the touchable « Roll · 1/16 » (34 x 31 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « Pro modu. Mod değiştirmek için dokun. Mo » (9 x 19 dp)
+#1 LAYOUT OVERLAP « REC » over the touchable « Bu bölümü çal Bu bölümü çal » (33 x 20 dp)
+#1 LAYOUT OVERLAP « A » over the touchable « Tempo: 124 BPM Tempoyu değiştir » (15 x 29 dp)
+#1 LAYOUT OVERLAP « B » over the touchable « Tempo: 124 BPM Tempoyu değiştir » (13 x 29 dp)
+#1 LAYOUT OVERLAP «  Meydan okuma » over the touchable « Ekranı etiketle » (28 x 29 dp)
+#1 LAYOUT OVERLAP « vuruş » over the touchable « Daralt » (47 x 20 dp)
+#1 LAYOUT OVERLAP « Yükseliş » over the touchable « Kick, Adım 9 Ekle veya kaldır boş » (64 x 27 dp)
+#1 LAYOUT OVERLAP « Darbe » over the touchable « Kick, Adım 10 Ekle veya kaldır boş » (4 x 27 dp)
+#1 LAYOUT OVERLAP « Darbe » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (47 x 27 dp)
+#1 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (4 x 27 dp)
+#1 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 13 Ekle veya kaldır boş » (49 x 27 dp)
+#1 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (4 x 27 dp)
+#1 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (43 x 27 dp)
+#1 LAYOUT OVERLAP « CANLI EFEKTLER » over the touchable « Rehberi aç daraltıldı » (141 x 17 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « Rehberi aç daraltıldı » (9 x 14 dp)
+#1 LAYOUT OVERLAP « Bas ve basılı tut » over the touchable « Rehberi aç daraltıldı » (131 x 17 dp)
+#1 LAYOUT OVERLAP « Filtre » over the touchable « Rehberi aç daraltıldı » (46 x 13 dp)
+#1 LAYOUT OVERLAP « Filtre » over the touchable « Projelerim » (45 x 14 dp)
+#1 LAYOUT OVERLAP « pes ↔ tiz » over the touchable « Projelerim » (45 x 21 dp)
+#1 LAYOUT OVERLAP « Eko » over the touchable « Rehberi aç daraltıldı » (33 x 13 dp)
+#1 LAYOUT OVERLAP « Eko » over the touchable « Yinele » (33 x 14 dp)
+#1 LAYOUT OVERLAP « çıkışta » over the touchable « Yinele » (45 x 21 dp)
+#1 LAYOUT OVERLAP « Roll » over the touchable « Rehberi aç daraltıldı » (34 x 13 dp)
+#1 LAYOUT OVERLAP « Roll » over the touchable « Tempo: 124 BPM Tempoyu değiştir » (34 x 14 dp)
+#1 LAYOUT OVERLAP « 1/16 » over the touchable « Tempo: 124 BPM Tempoyu değiştir » (32 x 21 dp)
+#1 LAYOUT CONTRAST « Kick » 3.54:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT CONTRAST « Clap » 3.18:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT CONTRAST « Hi-hat » 2.67:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT CONTRAST « Açık hi-hat » 3.42:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT CONTRAST « Diğer » 2.06:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 116 303
+#1 DOIGT padlive_pad_0 « Kick döngüsü, döngü, hazır, pad A1 »
+#2 ROUTE padlive | MODE pro | EMPREINTE fd10b5d463 | project=p-c4f24668 no tuto
+#2 SON Son : le pad live 1 joue en boucle.
+#2 LAYOUT OVERLAP « Kick » over the touchable « Kick döngüsü, döngü, çalıyor, pad A1 » (41 x 23 dp)
+#2 LAYOUT OVERLAP « A » over the touchable « Durdur » (14 x 27 dp)
+#2 LAYOUT CONTRAST « Kick » 2.67:1 (needs 4.5:1, 14 sp)
+#2 > touche 658 448
+#2 DOIGT padlive_mode_7 « Pad ayarları, pad A8 »
+#2 DIALOGUE 1.1 s
+#3 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 4e0a1ca4e3 | project=p-c4f24668 no tuto
+#3 SON Son : le pad live 1 joue en boucle.
+#3 LAYOUT OVERLAP « Pad A8: Bağırış “Go go go!” » over the touchable « Paneli kapat » (324 x 32 dp)
+#3 LAYOUT OVERLAP « Pada dokunduğumda » over the touchable « Paneli kapat » (192 x 27 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « Paneli kapat » (9 x 19 dp)
+#3 LAYOUT OVERLAP « Vuruş: bir kez çalar » over the touchable « Paneli kapat » (175 x 27 dp)
+#3 LAYOUT OVERLAP « Döngü: bir dokunuş başlatır, diğeri durdurur » over the touchable « Paneli kapat » (396 x 27 dp)
+#3 LAYOUT OVERLAP « Basılı tut: bastığım sürece çalar » over the touchable « Paneli kapat » (283 x 27 dp)
+#3 LAYOUT OVERLAP « Aynı anda bir tane » over the touchable « Paneli kapat » (162 x 27 dp)
+#3 LAYOUT OVERLAP « Aynı gruptaki padler birbirini keser (açık ve kapalı hi-hat). » over the touchable « Paneli kapat » (506 x 27 dp)
+#3 LAYOUT OVERLAP « Hiçbiri » over the touchable « Paneli kapat » (58 x 27 dp)
+#3 LAYOUT OVERLAP « Grup 1 » over the touchable « Paneli kapat » (57 x 27 dp)
+#3 LAYOUT OVERLAP « Grup 2 » over the touchable « Paneli kapat » (61 x 27 dp)
+#3 LAYOUT OVERLAP « Grup 3 » over the touchable « Paneli kapat » (61 x 27 dp)
+#3 LAYOUT OVERLAP « Grup 4 » over the touchable « Paneli kapat » (62 x 27 dp)
+#3 LAYOUT OVERLAP « Seviye » over the touchable « Paneli kapat » (61 x 27 dp)
+#3 LAYOUT OVERLAP « Perde » over the touchable « Paneli kapat » (53 x 27 dp)
+#3 LAYOUT OVERLAP « − » over the touchable « Paneli kapat » (13 x 27 dp)
+#3 LAYOUT OVERLAP « normal » over the touchable « Paneli kapat » (67 x 31 dp)
+#3 LAYOUT OVERLAP « + » over the touchable « Paneli kapat » (13 x 27 dp)
+#3 LAYOUT OVERLAP « Ters » over the touchable « Paneli kapat » (40 x 27 dp)
+#3 LAYOUT OVERLAP « Atak: keskin » over the touchable « Paneli kapat » (111 x 27 dp)
+#3 LAYOUT OVERLAP « Bırakma: keskin » over the touchable « Paneli kapat » (143 x 27 dp)
+#3 LAYOUT OVERLAP « Sesi değiştir » over the touchable « Paneli kapat » (112 x 27 dp)
+#3 LAYOUT OVERLAP « Temizle » over the touchable « Paneli kapat » (71 x 27 dp)
+#3 LAYOUT OVERLAP « Ad » over the touchable « Paneli kapat » (21 x 24 dp)
+#3 > touche 830 856
+#3 DOIGT padlive_pitch_up « + »
+#3 DIALOGUE 0.4 s
+#4 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 54e489f98c | project=p-c4f24668 no tuto
+#4 SON Son : le pad live 1 joue en boucle.
+#4 LAYOUT OVERLAP « +1 yarım ton » over the touchable « Paneli kapat » (118 x 31 dp)
+#4 > touche 830 856
+#4 DOIGT padlive_pitch_up « + »
+#4 DIALOGUE 0.3 s
+#5 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 30517472b4 | project=p-c4f24668 no tuto
+#5 SON Son : le pad live 1 joue en boucle.
+#5 LAYOUT OVERLAP « +2 yarım ton » over the touchable « Paneli kapat » (122 x 31 dp)
+#5 > touche 78 946
+#5 DOIGT padlive_reverse « Ters »
+#5 DIALOGUE 0.4 s
+#6 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE a1e29699b7 | project=p-c4f24668 no tuto
+#6 SON Son : le pad live 1 joue en boucle.
+#6 > glisse 30 1099 200 1099
+#6 DOIGT padlive_attack « Atak »
+#6 DIALOGUE 0.9 s
+#7 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 0365de8509 | project=p-c4f24668 no tuto
+#7 SON Son : le pad live 1 joue en boucle.
+#7 LAYOUT OVERLAP « Atak: 0,18 sn » over the touchable « Paneli kapat » (115 x 27 dp)
+#7 > glisse 30 1248 250 1248
+#7 DOIGT padlive_release « Bitiş »
+#7 DIALOGUE 0.9 s
+#8 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 994339a3b5 | project=p-c4f24668 no tuto
+#8 SON Son : le pad live 1 joue en boucle.
+#8 LAYOUT OVERLAP « Bırakma: 0,48 sn » over the touchable « Paneli kapat » (153 x 27 dp)
+#8 > glisse 450 1380 450 700
+#8 DOIGT rien
+#8 DIALOGUE 0.3 s
+#9 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 9d9d8772a0 | project=p-c4f24668 no tuto
+#9 SON Son : le pad live 1 joue en boucle.
+#9 LAYOUT OVERLAP « 19/24 » over the touchable « Paneli kapat » (44 x 24 dp)
+#9 > retour
+#9 RETOUR
+#9 DIALOGUE 0.4 s
+#10 ROUTE padlive | MODE pro | EMPREINTE fd10b5d463 | project=p-c4f24668 no tuto
+#10 SON Son : le pad live 1 joue en boucle.
+#10 > touche 734 538
+#10 DOIGT padlive_pad_7 « Bağırış “Go go go!”, vuruş, hazır, pad A »
+#11 ROUTE padlive | MODE pro | EMPREINTE 3e9ef1b94d | project=p-c4f24668 no tuto
+#11 SON Son : le pad live 8 (« Cri « Go go go! » ») a joué une fois ; le pad live 1 joue en boucle.
+#11 > touche 794 1375
+#11 DOIGT padlive_more « Diğer »
+#12 ROUTE padlive | MODE pro | EMPREINTE a2159e28aa | project=p-c4f24668 no tuto
+#12 SON Son : le pad live 1 joue en boucle.
+#12 LAYOUT OVERLAP « Kick » over « vuruş » (17 x 7 dp)
+#12 LAYOUT OVERLAP « Trampet » over « vuruş » (47 x 7 dp)
+#12 LAYOUT OVERLAP « Clap » over « Korna » (11 x 7 dp)
+#12 LAYOUT OVERLAP « Hi-hat » over « Lazer » (7 x 7 dp)
+#12 LAYOUT OVERLAP « Açık hi-hat » over « Siren » (17 x 7 dp)
+#12 LAYOUT OVERLAP « Geri al » over « Büyük pad'ler » (43 x 5 dp)
+#12 LAYOUT OVERLAP « 124 » over « Paylaş » (34 x 23 dp)
+#12 LAYOUT OVERLAP « Kick » over the touchable « Kick döngüsü, döngü, çalıyor, pad A1 » (41 x 3 dp)
+#12 LAYOUT OVERLAP « Kick » over the touchable « Korna, vuruş, hazır, pad A5 » (41 x 11 dp)
+#12 LAYOUT OVERLAP « Trampet » over the touchable « Acid 303 döngüsü, döngü, hazır, pad A3 » (77 x 3 dp)
+#12 LAYOUT OVERLAP « Trampet » over the touchable « Siren, vuruş, hazır, pad A7 » (77 x 11 dp)
+#12 LAYOUT OVERLAP « Düşüş » over the touchable « Geri sayım: 1 ölçü » (5 x 7 dp)
+#12 LAYOUT OVERLAP « CANLI EFEKTLER » over the touchable « Daralt » (125 x 17 dp)
+#12 LAYOUT OVERLAP « ? » over the touchable « Daralt » (9 x 15 dp)
+#12 LAYOUT OVERLAP « Filtre » over the touchable « Kick, Adım 1 Ekle veya kaldır boş » (40 x 16 dp)
+#12 LAYOUT OVERLAP « pes ↔ tiz » over the touchable « Kick, Adım 1 Ekle veya kaldır boş » (64 x 21 dp)
+#12 LAYOUT OVERLAP « pes ↔ tiz » over the touchable « Kick, Adım 2 Ekle veya kaldır boş » (8 x 21 dp)
+#12 LAYOUT OVERLAP « Eko » over the touchable « Kick, Adım 3 Ekle veya kaldır boş » (12 x 16 dp)
+#12 LAYOUT OVERLAP « Eko » over the touchable « Kick, Adım 4 Ekle veya kaldır boş » (17 x 16 dp)
+#12 LAYOUT OVERLAP « çıkışta » over the touchable « Kick, Adım 3 Ekle veya kaldır boş » (12 x 21 dp)
+#12 LAYOUT OVERLAP « çıkışta » over the touchable « Kick, Adım 4 Ekle veya kaldır boş » (39 x 21 dp)
+#12 LAYOUT OVERLAP « Roll » over the touchable « Kick, Adım 6 Ekle veya kaldır boş » (23 x 16 dp)
+#12 LAYOUT OVERLAP « Roll » over the touchable « Kick, Adım 7 Ekle veya kaldır boş » (6 x 16 dp)
+#12 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Adım 6 Ekle veya kaldır boş » (23 x 21 dp)
+#12 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Adım 7 Ekle veya kaldır boş » (5 x 21 dp)
+#12 LAYOUT OVERLAP « Yükseliş » over the touchable « Kick, Adım 10 Ekle veya kaldır boş » (4 x 27 dp)
+#12 LAYOUT OVERLAP « 4 ölçü » over the touchable « Kick, Adım 9 Ekle veya kaldır boş » (45 x 15 dp)
+#12 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (12 x 27 dp)
+#12 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (41 x 27 dp)
+#12 LAYOUT OVERLAP « frenleme » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (12 x 15 dp)
+#12 LAYOUT OVERLAP « frenleme » over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (58 x 15 dp)
+#12 LAYOUT OVERLAP « Kekeleme » over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (23 x 27 dp)
+#12 LAYOUT OVERLAP « Kekeleme » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (64 x 27 dp)
+#12 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (23 x 15 dp)
+#12 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (5 x 15 dp)
+#12 LAYOUT OVERLAP « Geri al » over the touchable « Rehberi aç daraltıldı » (54 x 24 dp)
+#12 LAYOUT OVERLAP « Bloklar » over the touchable « Rehberi aç daraltıldı » (57 x 24 dp)
+#12 LAYOUT OVERLAP « Efektler » over the touchable « Rehberi aç daraltıldı » (65 x 24 dp)
+#12 LAYOUT OVERLAP « Büyük pad'ler » over the touchable « Geri al » (56 x 24 dp)
+#12 LAYOUT OVERLAP « Büyük pad'ler » over the touchable « Yinele » (9 x 24 dp)
+#12 LAYOUT OVERLAP « Paylaş » over the touchable « Tempo: 124 BPM Tempoyu değiştir » (54 x 24 dp)
+#12 LAYOUT CONTRAST « Açık hi-hat » 2.72:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « Geri al » 2.74:1 (needs 4.5:1, 11 sp)
+#12 LAYOUT CONTRAST « Paylaş » 2.04:1 (needs 4.5:1, 11 sp)
+#12 > touche 859 1285
+#12 DOIGT help_Diğer « “Diğer” nedir? »
+#12 AIDE help_Di
+#13 ROUTE dialogue:« Diğer » | MODE pro | EMPREINTE 7c2314c5dd | project=p-c4f24668 no tuto
+#13 SON Son : le pad live 1 joue en boucle.
+#13 LAYOUT CONTRAST « Diğer » 2.65:1 (needs 4.5:1, 13 sp)
+#13 > touche 760 913
+#13 DOIGT #2260 « Anladım »
+#14 ROUTE padlive | MODE pro | EMPREINTE a2159e28aa | project=p-c4f24668 no tuto
+#14 SON Son : le pad live 1 joue en boucle.
+#14 > touche 741 1204
+#14 DOIGT padlive_effects « Efektler »
+#15 ROUTE dialogue:effects_box_3 | MODE pro | EMPREINTE 86c4ae7d6e | project=p-c4f24668 no tuto
+#15 SON Son : le pad live 1 joue en boucle.
+#15 LAYOUT CONTRAST « Yerindeki efektler: 0 / 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT CONTRAST « Hazır havalar » 3.63:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#15 LAYOUT CONTRAST « Kapat » 3.63:1 (needs 4.5:1, 14 sp)
+#15 > touche 727 550
+#15 DOIGT fx_preset_dub_deep « Derin dub »
+#16 ROUTE dialogue:effects_box_3 | MODE pro | EMPREINTE 0afc6a4b5b | project=p-c4f24668 no tuto
+#16 SON Son : le pad live 1 joue en boucle.
+#16 LAYOUT CONTRAST « Yerindeki efektler: 2 / 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#16 > touche 790 1437
+#16 DOIGT fx_close « Kapat »
+#17 ROUTE padlive | MODE pro | EMPREINTE a2159e28aa | project=p-c4f24668 no tuto
+#17 SON Son : le pad live 1 joue en boucle.
+#17 > touche 218 1285
+#17 DOIGT padlive_party_open « Büyük pad'ler »
+#18 ROUTE padlive_party | MODE pro | EMPREINTE 0fff696cc0 | project=p-c4f24668 no tuto
+#18 SON Son : le pad live 1 joue en boucle.
+#18 LAYOUT OVERLAP « Açık hi-hat » over the touchable « Siren, vuruş, hazır, pad A7 » (99 x 23 dp)
+#18 LAYOUT OVERLAP « A » over the touchable « Sayfa D » (7 x 27 dp)
+#18 LAYOUT OVERLAP « C » over the touchable « Pro modu. Mod değiştirmek için dokun. Mo » (15 x 31 dp)
+#18 LAYOUT OVERLAP « D » over the touchable « Geçerli bölüm: A. Bölüm değiştirmek için » (15 x 25 dp)
+#18 LAYOUT OVERLAP « Yükseliş » over the touchable « Rehberi aç daraltıldı » (80 x 5 dp)
+#18 LAYOUT OVERLAP « Darbe » over the touchable « Rehberi aç daraltıldı » (57 x 5 dp)
+#18 LAYOUT OVERLAP « Düşüş » over the touchable « Rehberi aç daraltıldı » (60 x 5 dp)
+#18 LAYOUT OVERLAP « “Go!” » over the touchable « Rehberi aç daraltıldı » (51 x 5 dp)
+#18 LAYOUT CONTRAST « Kick » 1.30:1 (needs 4.5:1, 14 sp)
+#18 > touche 63 1383
+#18 DOIGT padlive_party_stop_all « Hepsini durdur »
+#19 ROUTE padlive_party | MODE pro | EMPREINTE 9b64c9720c | project=p-c4f24668 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 672 1479
+#19 DOIGT retours_rec « Ekranı sesle kaydet »
+#20 ROUTE padlive_party | MODE pro | EMPREINTE 3ace32fc06 | project=p-c4f24668 no tuto
+#20 SON Son : rien ne joue.
+#20 > attends 3
+#21 ROUTE padlive_party | MODE pro | EMPREINTE 3ace32fc06 | project=p-c4f24668 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 54 54
+#21 DOIGT padlive_party_leave « Büyük pad'lerden çık »
+#22 ROUTE padlive | MODE pro | EMPREINTE 8b61c5c356 | project=p-c4f24668 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 392 1375
+#22 DOIGT padlive_played « Çaldığımı kaydet »
+#23 ROUTE padlive | MODE pro | EMPREINTE 8a243133c3 | project=p-c4f24668 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 794 1375
+#23 DOIGT padlive_more « Diğer »
+#24 ROUTE padlive | MODE pro | EMPREINTE 7bd3199f8d | project=p-c4f24668 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT OVERLAP « Kick » over the touchable « Kick döngüsü, döngü, hazır, pad A1 » (41 x 3 dp)
+#24 > touche 218 1285
+#24 DOIGT padlive_party_open « Büyük pad'ler »
+#25 ROUTE padlive_party | MODE pro | EMPREINTE 3ace32fc06 | project=p-c4f24668 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 118 253
+#25 DOIGT padlive_party_pad_0 « Kick döngüsü, döngü, hazır, pad A1 »
+#26 ROUTE padlive_party | MODE pro | EMPREINTE 5f274d4ba2 | project=p-c4f24668 no tuto
+#26 SON Son : le pad live 1 joue en boucle.
+#26 > attends 4
+#27 ROUTE padlive_party | MODE pro | EMPREINTE 5f274d4ba2 | project=p-c4f24668 no tuto
+#27 SON Son : le pad live 1 joue en boucle.
+#27 > touche 781 253
+#27 DOIGT padlive_party_pad_3 « Bas döngüsü, döngü, hazır, pad A4 »
+#28 ROUTE padlive_party | MODE pro | EMPREINTE cdc1278822 | project=p-c4f24668 no tuto
+#28 SON Son : le pad live 1 joue en boucle ; le pad live 4 attend sa ligne (le prochain temps, ou la prochaine mesure).
+#28 > tape 339 865 8 242
+#28 DOIGT padlive_party_pad_9 « Trampet, vuruş, hazır, pad A10 »
+#29 ROUTE padlive_party | MODE pro | EMPREINTE 83d24d9e31 | project=p-c4f24668 no tuto
+#29 SON Son : le pad live 10 (« Caisse ») a joué 4 fois ; les pads live 1, 4 jouent en boucle.
+#29 > touche 560 253
+#29 DOIGT padlive_party_pad_2 « Acid 303 döngüsü, döngü, hazır, pad A3 »
+#30 ROUTE padlive_party | MODE pro | EMPREINTE 24c6331b21 | project=p-c4f24668 no tuto
+#30 SON Son : les pads live 1, 3, 4 jouent en boucle.
+#30 LAYOUT OVERLAP « Trampet » over the touchable « Acid 303 döngüsü, döngü, çalıyor, pad A3 » (77 x 23 dp)
+#30 LAYOUT CONTRAST « Trampet » 1.45:1 (needs 4.5:1, 14 sp)
+#30 > attends 12
+#31 ROUTE padlive_party | MODE pro | EMPREINTE 24c6331b21 | project=p-c4f24668 no tuto
+#31 SON Son : les pads live 1, 3, 4 jouent en boucle.
+#31 > touche 781 559
+#31 DOIGT padlive_party_pad_7 « Bağırış “Go go go!”, vuruş, hazır, pad A »
+#32 ROUTE padlive_party | MODE pro | EMPREINTE cfdb183783 | project=p-c4f24668 no tuto
+#32 SON Son : le pad live 8 (« Cri « Go go go! » ») a joué une fois ; les pads live 1, 3, 4 jouent en boucle.
+#32 > appui-long 762 1383
+#32 DOIGT padlive_fx_party_stutter « Kekeleme · 1/16 »
+#33 ROUTE padlive_party | MODE pro | EMPREINTE 24c6331b21 | project=p-c4f24668 no tuto
+#33 SON Son : les pads live 1, 3, 4 jouent en boucle.
+#33 > attends 20
+#34 ROUTE padlive_party | MODE pro | EMPREINTE 24c6331b21 | project=p-c4f24668 no tuto
+#34 SON Son : les pads live 1, 3, 4 jouent en boucle.
+#34 > touche 339 1171
+#34 DOIGT padlive_party_pad_13 « Darbe, vuruş, hazır, pad A14 »
+#35 ROUTE padlive_party | MODE pro | EMPREINTE b42ed03fce | project=p-c4f24668 no tuto
+#35 SON Son : le pad live 14 (« Impact ») a joué une fois ; les pads live 1, 3, 4 jouent en boucle.
+#35 > attends 15
+#36 ROUTE padlive_party | MODE pro | EMPREINTE 24c6331b21 | project=p-c4f24668 no tuto
+#36 SON Son : les pads live 1, 3, 4 jouent en boucle.
+#36 > touche 54 54
+#36 DOIGT padlive_party_leave « Büyük pad'lerden çık »
+#37 ROUTE dialogue:padlive_take_sheet | MODE pro | EMPREINTE 7eb8ddcf6d | project=p-c4f24668 no tuto
+#37 SON Son : les pads live 1, 3, 4 jouent en boucle.
+#37 LAYOUT OVERLAP « Kaydın: 16 ölçü » over the touchable « Paneli kapat » (178 x 32 dp)
+#37 LAYOUT OVERLAP « Nereye koyalım? Şarkının temposunda döngüde çalar. » over the touchable « Paneli kapat » (477 x 27 dp)
+#37 LAYOUT OVERLAP « Boş pad B1 üzerine » over the touchable « Paneli kapat » (171 x 27 dp)
+#37 LAYOUT OVERLAP « Bir Live bloğuna » over the touchable « Paneli kapat » (145 x 27 dp)
+#37 LAYOUT OVERLAP « Kaydı sil » over the touchable « Paneli kapat » (75 x 27 dp)
+#37 > touche 450 1263
+#37 DOIGT padlive_take_pad « Boş pad B1 üzerine »
+#38 ROUTE padlive | MODE pro | EMPREINTE 5a033b7e6c | project=p-c4f24668 no tuto
+#38 SON Son : les pads live 1, 3, 4 jouent en boucle.
+#38 LAYOUT OVERLAP « Hi-hat » over the touchable « Geri sayım: 1 ölçü » (4 x 27 dp)
+#38 LAYOUT OVERLAP « Yükseliş » over the touchable « Kick, Adım 1 Ekle veya kaldır boş » (64 x 20 dp)
+#38 LAYOUT OVERLAP « Yükseliş » over the touchable « Kick, Adım 9 Ekle veya kaldır boş » (64 x 3 dp)
+#38 LAYOUT OVERLAP « Darbe » over the touchable « Kick, Adım 2 Ekle veya kaldır boş » (4 x 20 dp)
+#38 LAYOUT OVERLAP « Darbe » over the touchable « Kick, Adım 3 Ekle veya kaldır boş » (47 x 20 dp)
+#38 LAYOUT OVERLAP « Darbe » over the touchable « Kick, Adım 10 Ekle veya kaldır boş » (4 x 3 dp)
+#38 LAYOUT OVERLAP « Darbe » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (47 x 3 dp)
+#38 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 4 Ekle veya kaldır boş » (4 x 20 dp)
+#38 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 5 Ekle veya kaldır boş » (49 x 20 dp)
+#38 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (4 x 3 dp)
+#38 LAYOUT OVERLAP « Düşüş » over the touchable « Kick, Adım 13 Ekle veya kaldır boş » (49 x 3 dp)
+#38 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Adım 6 Ekle veya kaldır boş » (4 x 20 dp)
+#38 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Adım 7 Ekle veya kaldır boş » (43 x 20 dp)
+#38 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (4 x 3 dp)
+#38 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (43 x 3 dp)
+#38 LAYOUT OVERLAP « Kaydın B1 padinde. » over the touchable « Kick, Adım 9 Ekle veya kaldır boş » (64 x 14 dp)
+#38 LAYOUT OVERLAP « Kaydın B1 padinde. » over the touchable « Kick, Adım 10 Ekle veya kaldır boş » (64 x 14 dp)
+#38 LAYOUT OVERLAP « Kaydın B1 padinde. » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (16 x 14 dp)
+#38 LAYOUT CONTRAST « Açık hi-hat » 3.33:1 (needs 4.5:1, 14 sp)
+#38 > touche 66 1386
+#38 DOIGT padlive_stop_all « Hepsini durdur »
+#39 ROUTE padlive | MODE pro | EMPREINTE 997499a680 | project=p-c4f24668 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 840 47
+#39 DOIGT live_record « Performansı kaydet »
+#40 ROUTE padlive | MODE pro | EMPREINTE aaa36bc647 | project=p-c4f24668 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT OVERLAP « A » over « C » (3 x 5 dp)
+#40 LAYOUT OVERLAP « A » over the touchable « Sayfa C · boş » (14 x 12 dp)
+#40 LAYOUT OVERLAP « Bitiş » over the touchable « Durdur Durdur » (36 x 20 dp)
+#40 LAYOUT OVERLAP « C » over the touchable « Bir bölümden çal » (15 x 30 dp)
+#40 LAYOUT OVERLAP « D » over the touchable « Bir bölümden çal » (15 x 30 dp)
+#40 LAYOUT OVERLAP « Parti » over the touchable « Bir bölümden çal » (26 x 15 dp)
+#40 > touche 794 1375
+#40 DOIGT padlive_more « Diğer »
+#41 ROUTE padlive | MODE pro | EMPREINTE 0b0fe0d5a7 | project=p-c4f24668 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 218 1285
+#41 DOIGT padlive_party_open « Büyük pad'ler »
+#42 ROUTE padlive_party | MODE pro | EMPREINTE 40fb461df7 | project=p-c4f24668 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT OVERLAP « A » over the touchable « Kick döngüsü, döngü, hazır, pad A1 » (13 x 10 dp)
+#42 > touche 118 253
+#42 DOIGT padlive_party_pad_0 « Kick döngüsü, döngü, hazır, pad A1 »
+#43 ROUTE padlive_party | MODE pro | EMPREINTE 64a9910758 | project=p-c4f24668 no tuto
+#43 SON Son : la musique du projet joue en boucle ; le pad live 1 joue en boucle.
+#43 LAYOUT OVERLAP « A » over the touchable « Kick döngüsü, döngü, çalıyor, pad A1 » (13 x 10 dp)
+#43 > attends 10
+#44 ROUTE padlive_party | MODE pro | EMPREINTE 64a9910758 | project=p-c4f24668 no tuto
+#44 SON Son : la musique du projet joue en boucle ; le pad live 1 joue en boucle.
+#44 > touche 781 253
+#44 DOIGT padlive_party_pad_3 « Bas döngüsü, döngü, hazır, pad A4 »
+#45 ROUTE padlive_party | MODE pro | EMPREINTE 53cac2dc44 | project=p-c4f24668 no tuto
+#45 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#45 > touche 781 559
+#45 DOIGT padlive_party_pad_7 « Bağırış “Go go go!”, vuruş, hazır, pad A »
+#46 ROUTE padlive_party | MODE pro | EMPREINTE af66ecea31 | project=p-c4f24668 no tuto
+#46 SON Son : la musique du projet joue en boucle ; le pad live 8 (« Cri « Go go go! » ») a joué une fois ; les pads live 1, 4 jouent en boucle.
+#46 > attends 15
+#47 ROUTE padlive_party | MODE pro | EMPREINTE 53cac2dc44 | project=p-c4f24668 no tuto
+#47 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle.
+#47 > touche 560 253
+#47 DOIGT padlive_party_pad_2 « Acid 303 döngüsü, döngü, hazır, pad A3 »
+#48 ROUTE padlive_party | MODE pro | EMPREINTE e66340bc16 | project=p-c4f24668 no tuto
+#48 SON Son : la musique du projet joue en boucle ; les pads live 1, 4 jouent en boucle ; le pad live 3 attend sa ligne (le prochain temps, ou la prochaine mesure).
+#48 LAYOUT OVERLAP « Trampet » over the touchable « Acid 303 döngüsü, döngü, beklemede, pad  » (77 x 23 dp)
+#48 > attends 20
+#49 ROUTE padlive_party | MODE pro | EMPREINTE 6d0381d58a | project=p-c4f24668 no tuto
+#49 SON Son : la musique du projet joue en boucle ; les pads live 1, 3, 4 jouent en boucle.
+#49 > touche 63 1383
+#49 DOIGT padlive_party_stop_all « Hepsini durdur »
+#50 ROUTE padlive_party | MODE pro | EMPREINTE 11cb711714 | project=p-c4f24668 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « A » over the touchable « Kick döngüsü, döngü, hazır, pad A1 » (14 x 10 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Kick, Adım 9 Ekle veya kaldır boş » (64 x 24 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Kick, Adım 10 Ekle veya kaldır boş » (64 x 24 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (65 x 24 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (65 x 24 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Kick, Adım 13 Ekle veya kaldır boş » (65 x 24 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (65 x 24 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (18 x 24 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Yükseliş, vuruş, hazır, pad A13 » (119 x 27 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Darbe, vuruş, hazır, pad A14 » (137 x 27 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Düşüş, vuruş, hazır, pad A15 » (137 x 27 dp)
+#50 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « “Go!”, vuruş, hazır, pad A16 » (4 x 27 dp)
+#50 LAYOUT OVERLAP « Anladım » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (10 x 15 dp)
+#50 LAYOUT OVERLAP « Anladım » over the touchable « Kick, Adım 16 Ekle veya kaldır boş » (59 x 15 dp)
+#50 LAYOUT OVERLAP « Anladım » over the touchable « “Go!”, vuruş, hazır, pad A16 » (73 x 27 dp)
+#50 LAYOUT OVERLAP « Anladım » floats over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (22 x 23 dp)
+#50 LAYOUT OVERLAP « Anladım » floats over the touchable « Kick, Adım 16 Ekle veya kaldır boş » (65 x 23 dp)
+#50 > touche 54 54
+#50 DOIGT padlive_party_leave « Büyük pad'lerden çık »
+#51 ROUTE padlive | MODE pro | EMPREINTE 668131b0d8 | project=p-c4f24668 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « A » over « C » (9 x 5 dp)
+#51 LAYOUT OVERLAP « Paylaş » over the touchable « Roll · 1/16 » (43 x 17 dp)
+#51 LAYOUT OVERLAP «  Meydan okuma » over the touchable « Şarkıyı çalmak yerine bölümü döngüye al  » (103 x 29 dp)
+#51 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Yükseliş, vuruş, hazır, pad A13 » (114 x 11 dp)
+#51 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Darbe, vuruş, hazır, pad A14 » (129 x 11 dp)
+#51 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « Düşüş, vuruş, hazır, pad A15 » (129 x 11 dp)
+#51 LAYOUT OVERLAP « Kaydının canlı pad'leri “Pads live” ses kanalında. » over the touchable « “Go!”, vuruş, hazır, pad A16 » (32 x 11 dp)
+#51 LAYOUT OVERLAP « Dinle » floats over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (64 x 35 dp)
+#51 LAYOUT OVERLAP « Dinle » floats over the touchable « Kick, Adım 13 4 Ekle veya kaldır boş » (64 x 35 dp)
+#51 LAYOUT OVERLAP « Paylaş » floats over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (65 x 35 dp)
+#51 LAYOUT OVERLAP « Paylaş » floats over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (65 x 35 dp)
+#51 LAYOUT OVERLAP « Paylaş » floats over the touchable « Kick, Adım 16 Ekle veya kaldır boş » (33 x 35 dp)
+#51 LAYOUT CONTRAST « A » 1.76:1 (needs 3.0:1, 14 sp)
+#51 > touche 449 1116
+#51 COUVERT « Kaydının canlı pad'leri “Pads live” ses kanalında. » couvre « Dinle »
+#51 REFUS doigt couvert : « Kaydının canlı pad'leri “Pads live” ses kanalında. » couvre « Dinle »
+BENCH-FLAG where=gesture:touche n=51 target="padlive_perf_listen « Dinle »" found=oui covered_by="Kaydının canlı pad'leri “Pads live” ses kanalında." bounds=350,1080,548,1152 why=doigt-couvert at=449,1116
+#52 ROUTE padlive | MODE pro | EMPREINTE c72d465be0 | project=p-c4f24668 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 796 1129
+#52 DOIGT notice_close « Anladım »
+#53 ROUTE padlive | MODE pro | EMPREINTE 40311f3ead | project=p-c4f24668 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « Performans kaydedildi · 1:13 » over the touchable « Kick, Adım 9 Ekle veya kaldır boş » (64 x 35 dp)
+#53 LAYOUT OVERLAP « Performans kaydedildi · 1:13 » over the touchable « Kick, Adım 10 Ekle veya kaldır boş » (64 x 35 dp)
+#53 LAYOUT OVERLAP « Performans kaydedildi · 1:13 » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (43 x 35 dp)
+#53 LAYOUT OVERLAP « Dinle » over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (21 x 24 dp)
+#53 LAYOUT OVERLAP « Dinle » over the touchable « Kick, Adım 13 Ekle veya kaldır boş » (21 x 24 dp)
+#53 LAYOUT OVERLAP « Paylaş » over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (11 x 24 dp)
+#53 LAYOUT OVERLAP « Paylaş » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (46 x 24 dp)
+#53 > touche 449 1116
+#53 DOIGT padlive_perf_listen « Dinle »
+#54 ROUTE padlive | MODE pro | EMPREINTE 55550a40a0 | project=p-c4f24668 no tuto
+#54 SON Son : le morceau joue (partie « A »).
+#54 LAYOUT OVERLAP « Kick » over « vuruş » (17 x 17 dp)
+#54 LAYOUT OVERLAP « Trampet » over « vuruş » (47 x 17 dp)
+#54 LAYOUT OVERLAP « Kick » over the touchable « Korna, vuruş, hazır, pad A5 » (41 x 21 dp)
+#54 LAYOUT OVERLAP « Trampet » over the touchable « Siren, vuruş, hazır, pad A7 » (77 x 21 dp)
+#54 LAYOUT CONTRAST « Açık hi-hat » 2.94:1 (needs 4.5:1, 14 sp)
+#54 > attends 8
+#55 ROUTE padlive | MODE pro | EMPREINTE 55550a40a0 | project=p-c4f24668 no tuto
+#55 SON Son : le morceau joue (partie « A »).
+#55 > touche 682 1116
+#55 DOIGT padlive_perf_share « Paylaş »
+#56 ROUTE dialogue:perf_share | MODE pro | EMPREINTE e742bb97b7 | project=p-c4f24668 no tuto
+#56 SON Son : le morceau joue (partie « A »).
+#56 LAYOUT OVERLAP « Performansımı paylaş » over the touchable « Paneli kapat » (258 x 32 dp)
+#56 LAYOUT OVERLAP « Performansın: 1:13 · çalınan pad: 4 » over the touchable « Paneli kapat » (304 x 27 dp)
+#56 LAYOUT OVERLAP « Ses » over the touchable « Paneli kapat » (37 x 31 dp)
+#56 LAYOUT OVERLAP « Efektlerinle tek dosya, paylaşmaya hazır. » over the touchable « Paneli kapat » (324 x 24 dp)
+#56 LAYOUT OVERLAP « M4A · paylaşmak için » over the touchable « Paneli kapat » (193 x 27 dp)
+#56 LAYOUT OVERLAP « WAV · en yüksek kalite » over the touchable « Paneli kapat » (207 x 27 dp)
+#56 LAYOUT OVERLAP «   Sesi paylaş » over the touchable « Paneli kapat » (115 x 27 dp)
+#56 LAYOUT OVERLAP « Ayrı kanallar » over the touchable « Paneli kapat » (120 x 31 dp)
+#56 LAYOUT OVERLAP « Çalınan her pad için bir WAV dosyası, başka bir uygulamada düzenlemek için. » over the touchable « Paneli kapat » (475 x 48 dp)
+#56 LAYOUT OVERLAP «   Kanalları paylaş » over the touchable « Paneli kapat » (157 x 27 dp)
+#56 > touche 450 1145
+#56 DOIGT perf_share_sound «   Sesi paylaş »
+#57 ROUTE dialogue:share_progress | MODE pro | EMPREINTE e7a314dc01 | project=p-c4f24668 no tuto
+#57 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#57 LAYOUT CONTRAST « Sonra göndermek için uygulamayı seç. » 3.74:1 (needs 4.5:1, 13 sp)
+#57 > touche 768 882
+#57 DOIGT share_cancel « İptal »
+#58 ROUTE padlive | MODE pro | EMPREINTE 55550a40a0 | project=p-c4f24668 no tuto
+#58 SON Son : le morceau joue (partie « A »).
+#58 > touche 682 1116
+#58 DOIGT padlive_perf_share « Paylaş »
+#59 ROUTE dialogue:perf_share | MODE pro | EMPREINTE e742bb97b7 | project=p-c4f24668 no tuto
+#59 SON Son : le morceau joue (partie « A »).
+#59 > touche 450 1145
+#59 DOIGT perf_share_sound «   Sesi paylaş »
+#60 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 5dbedecfdd | project=p-c4f24668 no tuto
+#60 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > attends 10
+#60 PARTAGE Live-şarkı-20261222-151103.m4a
+#61 ROUTE dialogue:« Şarkımı paylaş · Live-şarkı-20 » | MODE pro | EMPREINTE 375dcca09d | project=p-c4f24668 no tuto
+#61 SON Son : le morceau joue (partie « A »).
+#61 > touche 450 645
+#61 DOIGT vue « WhatsApp »
+#62 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE b159364bd9 | project=p-c4f24668 no tuto
+#62 SON Son : le morceau joue (partie « A »).
+#62 LAYOUT CONTRAST « M4A, 48 kHz, 256 kb/s · 1 dk 14 sn » 3.68:1 (needs 4.5:1, 13 sp)
+#62 LAYOUT CONTRAST « Hedef: yok (Hedef ses yüksekliği kapalı) » 3.23:1 (needs 4.5:1, 13 sp)
+#62 > touche 766 915
+#62 DOIGT share_bilan_ok « Tamam »
+#63 ROUTE padlive | MODE pro | EMPREINTE 55550a40a0 | project=p-c4f24668 no tuto
+#63 SON Son : le morceau joue (partie « A »).
+#63 > touche 682 1116
+#63 DOIGT padlive_perf_share « Paylaş »
+#64 ROUTE dialogue:perf_share | MODE pro | EMPREINTE e742bb97b7 | project=p-c4f24668 no tuto
+#64 SON Son : le morceau joue (partie « A »).
+#64 > touche 450 1425
+#64 DOIGT perf_share_stems «   Kanalları paylaş »
+#64 PARTAGE Live-a1-kick-döngüsü-20261222-151132.wav
+#64 PARTAGE Live-a3-acid-303-döngüsü-20261222-151132.wav
+#64 PARTAGE Live-a4-bas-döngüsü-20261222-151132.wav
+#64 PARTAGE Live-a8-bağırış-go-go-go-20261222-151132.wav
+#65 ROUTE dialogue:« Kanallarımı paylaş · Live-a1-k » | MODE pro | EMPREINTE dee85f716d | project=p-c4f24668 no tuto
+#65 SON Son : le morceau joue (partie « A »).
+#65 > attends 10
+#66 ROUTE dialogue:« Kanallarımı paylaş · Live-a1-k » | MODE pro | EMPREINTE dee85f716d | project=p-c4f24668 no tuto
+#66 SON Son : le morceau joue (partie « A »).
+#66 > touche 450 880
+#66 DOIGT vue « Drive »
+#67 ROUTE dialogue:perf_share | MODE pro | EMPREINTE 8bc88056a3 | project=p-c4f24668 no tuto
+#67 SON Son : le morceau joue (partie « A »).
+#67 LAYOUT OVERLAP « Hazır (dosya: 4). Bir kopyası da Müzik › BenStudio’da. » over the touchable « Paneli kapat » (427 x 24 dp)
+#67 > touche 834 734
+#67 DOIGT perf_share_close
+#68 ROUTE padlive | MODE pro | EMPREINTE 55550a40a0 | project=p-c4f24668 no tuto
+#68 SON Son : le morceau joue (partie « A »).
+#68 > touche 66 1386
+#68 DOIGT padlive_stop_all « Hepsini durdur »
+#69 ROUTE padlive | MODE pro | EMPREINTE 40311f3ead | project=p-c4f24668 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 849 1116
+#69 DOIGT padlive_perf_close
+#70 ROUTE padlive | MODE pro | EMPREINTE 8b61c5c356 | project=p-c4f24668 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 672 1386
+#70 DOIGT help_Çaldığımı kaydet « “Çaldığımı kaydet” nedir? »
+#70 AIDE help_
+#71 ROUTE dialogue:« Çaldığımı kaydet » | MODE pro | EMPREINTE f8d3696d08 | project=p-c4f24668 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 760 872
+#71 DOIGT #4069 « Anladım »
+#72 ROUTE padlive | MODE pro | EMPREINTE 8b61c5c356 | project=p-c4f24668 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 382 1375
+#72 DOIGT padlive_played « Çaldığımı kaydet »
+#73 ROUTE padlive | MODE pro | EMPREINTE 8a243133c3 | project=p-c4f24668 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 116 303
+#73 DOIGT padlive_pad_0 « Kick döngüsü, döngü, hazır, pad A1 »
+#74 ROUTE padlive | MODE pro | EMPREINTE 116693c292 | project=p-c4f24668 no tuto
+#74 SON Son : le pad live 1 joue en boucle.
+#74 > attends 20
+#75 ROUTE padlive | MODE pro | EMPREINTE 34316842af | project=p-c4f24668 no tuto
+#75 SON Son : le pad live 1 joue en boucle.
+#75 > attends 20
+#76 ROUTE dialogue:padlive_take_sheet | MODE pro | EMPREINTE ee3484e349 | project=p-c4f24668 no tuto
+#76 SON Son : le pad live 1 joue en boucle.
+#76 LAYOUT OVERLAP « Boş pad B2 üzerine » over the touchable « Paneli kapat » (174 x 27 dp)
+#76 > touche 450 1443
+#76 DOIGT padlive_take_drop « Kaydı sil »
+#77 ROUTE padlive | MODE pro | EMPREINTE c9970da258 | project=p-c4f24668 no tuto
+#77 SON Son : le pad live 1 joue en boucle.
+#77 > touche 794 1375
+#77 DOIGT padlive_more « Diğer »
+#78 ROUTE padlive | MODE pro | EMPREINTE 03317aeb21 | project=p-c4f24668 no tuto
+#78 SON Son : le pad live 1 joue en boucle.
+#78 > touche 627 1285
+#78 DOIGT padlive_share « Paylaş »
+#79 ROUTE dialogue:perf_share | MODE pro | EMPREINTE b2281b9a1a | project=p-c4f24668 no tuto
+#79 SON Son : le pad live 1 joue en boucle.
+#79 > touche 834 782
+#79 DOIGT perf_share_close
+#80 ROUTE padlive | MODE pro | EMPREINTE 03317aeb21 | project=p-c4f24668 no tuto
+#80 SON Son : le pad live 1 joue en boucle.
+#80 > touche 66 1386
+#80 DOIGT padlive_stop_all « Hepsini durdur »
+#81 ROUTE padlive | MODE pro | EMPREINTE 01d32c001f | project=p-c4f24668 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 546 47
+#81 DOIGT padlive_play « Çal »
+#82 ROUTE padlive | MODE pro | EMPREINTE c83273f1a1 | project=p-c4f24668 no tuto
+#82 SON Son : le morceau joue (partie « A ») ; le pad live 2 (« Clap ») a joué une fois ; les pads live 1, 3, 4 jouent en boucle.
+#82 LAYOUT OVERLAP « Kick » over « Korna » (15 x 5 dp)
+#82 LAYOUT OVERLAP « Trampet » over « Siren » (6 x 5 dp)
+#82 LAYOUT OVERLAP « Clap » over « vuruş » (15 x 21 dp)
+#82 LAYOUT OVERLAP « Hi-hat » over « vuruş » (34 x 21 dp)
+#82 LAYOUT OVERLAP « Açık hi-hat » over « vuruş » (47 x 21 dp)
+#82 LAYOUT OVERLAP « Kick » over the touchable « Korna, vuruş, hazır, pad A5 » (41 x 23 dp)
+#82 LAYOUT OVERLAP « Trampet » over the touchable « Siren, vuruş, hazır, pad A7 » (77 x 23 dp)
+#82 LAYOUT OVERLAP « Clap » over the touchable « Kick, vuruş, hazır, pad A9 » (42 x 23 dp)
+#82 LAYOUT OVERLAP « Hi-hat » over the touchable « Trampet, vuruş, hazır, pad A10 » (57 x 23 dp)
+#82 LAYOUT OVERLAP « Açık hi-hat » over the touchable « Hi-hat, vuruş, hazır, pad A11 » (91 x 23 dp)
+#82 LAYOUT OVERLAP « Düşüş » over the touchable « Geri sayım: 1 ölçü » (5 x 13 dp)
+#82 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Geri sayım: 1 ölçü » (58 x 31 dp)
+#82 > touche 450 1204
+#82 DOIGT padlive_live « Bloklar »
+#83 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 7e8101fd8a | project=p-c4f24668 no tuto
+#83 SON Son : le morceau joue (partie « A ») ; les pads live 1, 3, 4 jouent en boucle.
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Davul · D · boş » (75 x 24 dp)
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Acid 303 · D · boş » (120 x 24 dp)
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Synth · D · boş » (120 x 24 dp)
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Canlı pad'ler · D · boş » (69 x 24 dp)
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Davul · E · boş » (75 x 25 dp)
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Acid 303 · E · boş » (120 x 25 dp)
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Synth · E · boş » (120 x 25 dp)
+#83 LAYOUT OVERLAP « İlk döngün çalıyor. Oraya ses eklemek için bir noktaya dokun. » over the touchable « Canlı pad'ler · E · boş » (69 x 25 dp)
+#83 LAYOUT CONTRAST « Yeni sürüm » 3.34:1 (needs 4.5:1, 13 sp)
+#83 > retour
+#83 RETOUR
+#84 ROUTE padlive | MODE pro | EMPREINTE 99bce096f3 | project=p-c4f24668 no tuto
+#84 SON Son : le morceau joue (partie « A ») ; les pads live 1, 3, 4 jouent en boucle.
+#84 LAYOUT OVERLAP « Kick » over « vuruş » (17 x 9 dp)
+#84 LAYOUT OVERLAP « Trampet » over « vuruş » (47 x 9 dp)
+#84 LAYOUT OVERLAP « Kick » over the touchable « Korna, vuruş, hazır, pad A5 » (41 x 13 dp)
+#84 LAYOUT OVERLAP « Trampet » over the touchable « Siren, vuruş, hazır, pad A7 » (77 x 13 dp)
+#84 LAYOUT CONTRAST « Açık hi-hat » 3.17:1 (needs 4.5:1, 14 sp)
+#84 > touche 66 1386
+#84 DOIGT padlive_stop_all « Hepsini durdur »
+#85 ROUTE padlive | MODE pro | EMPREINTE 8b61c5c356 | project=p-c4f24668 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 546 47
+#85 DOIGT padlive_play « Çal »
+#86 ROUTE padlive | MODE pro | EMPREINTE f950c45e2f | project=p-c4f24668 no tuto
+#86 SON Son : le morceau joue (partie « A ») ; le pad live 2 (« Clap ») a joué une fois ; les pads live 1, 3, 4 jouent en boucle.
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 9 Ekle veya kaldır boş » (64 x 41 dp)
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 10 Ekle veya kaldır boş » (64 x 41 dp)
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 11 Ekle veya kaldır boş » (65 x 41 dp)
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 12 Ekle veya kaldır boş » (65 x 41 dp)
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 13 Ekle veya kaldır boş » (65 x 41 dp)
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 14 Ekle veya kaldır boş » (65 x 41 dp)
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 15 Ekle veya kaldır boş » (65 x 41 dp)
+#86 LAYOUT OVERLAP « ▶ projenin müziğini ve yanan padleri çalar. Başlatmak için bir pade dokun. » over the touchable « Kick, Adım 16 Ekle veya kaldır boş » (48 x 41 dp)
+#86 > touche 487 46
+#86 DOIGT help_Pad Live « “Pad Live” nedir? »
+#86 AIDE help_Pad
+#87 ROUTE dialogue:« Pad Live » | MODE pro | EMPREINTE df7888432a | project=p-c4f24668 no tuto
+#87 SON Son : le morceau joue (partie « A ») ; les pads live 1, 3, 4 jouent en boucle.
+#87 > touche 760 1077
+#87 DOIGT #5364 « Anladım »
+#88 ROUTE padlive | MODE pro | EMPREINTE 99bce096f3 | project=p-c4f24668 no tuto
+#88 SON Son : le morceau joue (partie « A ») ; les pads live 1, 3, 4 jouent en boucle.
+#88 > touche 66 1386
+#88 DOIGT padlive_stop_all « Hepsini durdur »
+#89 ROUTE padlive | MODE pro | EMPREINTE 8b61c5c356 | project=p-c4f24668 no tuto
+#89 SON Son : rien ne joue.
+#89 > fin
+#89 BENCH-VERDICT ok where=seat.fin
+#89 FIN : fin

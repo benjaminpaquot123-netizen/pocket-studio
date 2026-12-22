@@ -1,0 +1,81 @@
+Écran 76 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 198,42
+texte « Pro » @ 424,42
+bouton « C · Intro » ▾ @ 530,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône (flèches en boucle) « Intro loop birama 1/1 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Drum 16 pad » @ 71,186
+onglet « Vokal Mikrofon » @ 210,186
+onglet « Remix Pisahkan » @ 361,186
+bouton « 808 synth » ⋮ @ 537,186
+icône ♪ « Suara » @ 701,186
+bouton « Efek » @ 825,186
+image → @ 889,187
+image (flèches en boucle) @ 30,249
+texte « Bagian: C · Intro » @ 131,249
+texte « Di-loop (⟳ Loop). ▶ memutar bagian ini saja. » @ 225,277
+icône (poubelle et traits) «  Kosongkan » [désactivé] @ 789,351
+bouton « Keyboard » @ 91,351
+bouton « Not » [sélectionné] @ 217,351
+texte « Atur suara trek ↓ » @ 124,438
+bouton ● «  Rekam melodiku » @ 192,531
+icône (chronomètre) «  1 » @ 422,531
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » @ 652,531
+bouton « ? » @ 860,531
+bouton « ✏ Gambar » [sélectionné] @ 121,648
+bouton « ⬚ Pilih » @ 267,648
+bouton « Lihat semua » @ 421,648
+texte « − » @ 623,648
+texte « + » @ 769,648
+texte «   Zoom » @ 548,648
+texte « 102% » @ 696,648
+texte « − » [désactivé] @ 141,729
+texte « + » @ 314,729
+texte « Loop » @ 65,729
+texte « 1 birama » @ 228,729
+texte «   Not » @ 388,729
+bouton « 1/16 » @ 463,729
+bouton « 1/8 » [sélectionné] @ 557,729
+bouton « 1/4 » @ 646,729
+bouton « 1/2 » @ 736,729
+texte «   Grid » @ 67,804
+bouton « 1/8 » @ 141,804
+bouton « 1/16 » [sélectionné] @ 234,804
+bouton « 1/16 t » @ 338,804
+bouton « 1/32 » @ 444,804
+bouton « Akor » @ 90,885
+bouton « Ghost bass » @ 225,885
+texte « Sesuai irama 50% » @ 423,885
+texte « 100% » @ 586,885
+texte « Hapus » [désactivé] @ 735,885
+bouton « ? » @ 658,885
+texte « birama » @ 84,942
+bouton « 1 » @ 492,954
+texte « A » @ 84,1008
+texte « G♯ » @ 84,1050
+texte « G » @ 84,1092
+texte « F♯ » @ 84,1134
+texte « F » [coupé] @ 84,1170
+dessin « Grid not: 0 not » [coupé] @ 492,1086
+bouton (boussole) « Panduan  · Untuk di mana: ponsel, streaming, atau klub? 13 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ▶ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Suara » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

@@ -1,0 +1,41 @@
+Écran 34 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 185,42
+bouton « 专业 » @ 398,42
+icône ● @ 471,42
+bouton ▶ « 这个段落 » @ 543,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 时间线 » [désactivé] @ 77,186
+onglet « 段落 » [sélectionné] @ 174,186
+titre « 歌曲 » @ 106,279
+bouton « ? » @ 149,279
+texte « 时间线把你的段落按顺序排好，每段都有以小节计的长度。 按顺序添加。 » @ 294,340
+texte « 添加： » @ 73,395
+bouton « + A » [coupé] @ 96,442
+bouton « + 新段落（复制 A） » [coupé] @ 289,439
+bouton (boussole) « 向导  · 加一条贝斯 14 % » ⌄ [état « 已打开 »] @ 294,492
+texte « 开始 » @ 294,572
+texte « 加一条贝斯 » @ 124,623
+texte « 一条低音线：生成一条 Acid 303 低音线，或在某条音轨的键盘上弹低音。 » @ 294,690
+texte « → » @ 61,757
+texte « 轮到你了：点“生成一条 Acid 303 低音线”。 » @ 313,772
+bouton « ↗ 生成一条 Acid 303 低音线 » @ 294,856
+texte « 显示设置 » @ 80,927
+texte « ↗ 在键盘上弹贝斯 » [coupé] @ 294,959
+texte « ↓ 下面还有 » @ 146,996
+texte « ↓ 选项 » @ 441,996
+icône (dossier ouvert) « 歌曲 » @ 48,1062
+icône ↶ « 撤销 » @ 147,1062
+icône ↷ « 重做 » [désactivé] @ 240,1062
+bouton ▶ « 歌曲 » @ 333,1062
+texte « 120 速度 » @ 432,1062
+icône (trois points reliés) « 分享 » @ 531,1062
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 54,1158
+onglet (touches de piano) « 音色 » @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

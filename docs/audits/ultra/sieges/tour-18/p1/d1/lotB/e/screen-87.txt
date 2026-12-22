@@ -1,0 +1,55 @@
+Écran 87 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 684,42
+bouton « Pro » @ 1398,42
+icône ↶ @ 1473,42
+icône ↷ [désactivé] @ 1545,42
+icône ● @ 1617,42
+bouton ▶ « cette partie » @ 1696,42
+bouton ■ « le morceau » @ 1795,42
+icône (trois points reliés) @ 1875,42
+bouton « 136  BPM » @ 83,123
+icône « Intro 3 mes. 11/216 » ▾ @ 276,123
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1744,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 60,216
+onglet (touches de piano) « Sons » @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Plus » @ 60,600
+onglet « Ligne du temps » [sélectionné] @ 261,201
+onglet « Parties » @ 460,201
+bouton » « Suivre » [sélectionné] @ 620,201
+bouton (flèches en boucle) « Boucle » @ 783,201
+icône (courbe) [sélectionné] @ 905,201
+icône ⇕ @ 983,201
+icône (loupe +) @ 1596,201
+icône (loupe −) @ 1668,201
+icône (flèches vers les coins) @ 1740,201
+icône (? dans un rond) @ 1812,201
+icône (quatre coins) @ 1884,201
+texte « Parties » @ 182,263
+texte « Mesures » @ 192,303
+dessin @ 1161,280
+texte « Batterie » @ 202,363
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 294,363
+bouton (casque) [état « désactivé »] @ 363,363
+bouton (courbe) « Volume » @ 261,450
+texte « Nappe » @ 202,537
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 294,537
+bouton (casque) [état « désactivé »] @ 363,537
+bouton (courbe) « Filtre Coupure » @ 261,624
+texte « Lead » @ 202,711
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 294,711
+bouton (casque) [état « désactivé »] @ 363,711
+bouton (courbe) « Volume » @ 261,798
+bouton (courbe) « Envoi réverbe » @ 261,888
+bouton (courbe) « Coupure » @ 261,978
+texte « Souffle montant » [coupé] @ 202,1054
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 294,1054
+bouton (casque) [coupé, état « désactivé »] @ 363,1054
+dessin « Ligne du temps : 46 passages · 15 parties différentes, 5 pistes » [coupé] @ 1161,694
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 30 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

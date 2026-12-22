@@ -1,0 +1,54 @@
+Écran 66 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  BPM » @ 73,114
+icône « Refrain mes. 4/20 » ▾ @ 221,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Voix Micro » @ 210,183
+onglet « Ma chanson préférée Chanson » [sélectionné] @ 395,183
+bouton « Synthé » [coupé] @ 545,183
+image → @ 577,184
+icône ← «  Mon morceau » @ 105,258
+onglet « Pistes audio » @ 98,330
+onglet « Remix » [sélectionné] @ 252,330
+onglet « Accordeur » @ 397,330
+onglet « Générer » [coupé] @ 531,330
+image › @ 573,330
+texte « Glisse la chanson sur ton morceau, ou place-la au début de : » @ 294,395
+bouton « Début » [sélectionné] @ 97,470
+icône − [désactivé] @ 438,554
+icône + @ 510,554
+texte « Une mesure plus tôt ou plus tard » @ 222,554
+icône − [désactivé] @ 438,638
+icône + @ 510,638
+texte « Partir de la mesure 1 de la chanson » @ 222,638
+bouton « 1 mes. » [sélectionné] @ 222,722
+bouton « 2 mes. » @ 347,722
+bouton « 4 mes. » @ 474,722
+texte « Vers le pad : » @ 99,722
+texte « Voix » @ 135,806
+bouton (haut-parleur barré) [état « désactivé »] @ 240,806
+bouton (casque) [état « désactivé »] @ 300,806
+texte « → Pad » @ 384,806
+texte « → Live » @ 493,806
+bouton ✂ «  Découper la chanson » @ 294,903
+bouton (boussole) « Guide  · Ajoute une basse 14 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 120 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

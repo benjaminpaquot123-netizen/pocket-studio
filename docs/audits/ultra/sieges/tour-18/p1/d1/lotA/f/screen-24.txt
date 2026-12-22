@@ -1,0 +1,16 @@
+Écran 24 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 2 sur 12 · Jersey club » @ 188,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « Quelle ambiance pour la mélodie ? Je choisis la gamme et les accords qui vont avec, et je verrouille le clavier sur cette gamme : impossible de jouer une fausse note, pas besoin de solfège. » @ 294,332
+titre « LES VRAIS SONS DU STYLE » @ 243,495
+texte « Pour que ça sonne vraiment Jersey club : Roland TR-808, Voix découpées, Voix : ad-libs rap, Jersey club (5,5 Mo). « Fais-moi un morceau » prendra ses sons dedans. » @ 294,627
+bouton « Télécharger les sons du style » @ 294,778
+texte « Touche une ambiance pour l'entendre : ses quatre accords, joués sur le rythme du style. » @ 294,892
+choix « Sombre / épique Des accords mineurs : mystérieux, intenses ou un peu tristes. » [sélectionné] @ 294,1047
+icône ▶ @ 78,1047
+choix « Joyeux / énergique Des accords lumineux qui donnent la pêche. » [coupé] @ 294,1174
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,27 @@
+Écran 9 (1035x1243)
+dessin @ 518,36
+texte « 音の元：シンセ » @ 177,108
+texte « 閉じる » @ 923,108
+texte « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » @ 320,173
+icône ← @ 98,238
+texte « ベース » @ 554,238
+bouton (vagues) (dents de scie) « 丸いベース ノコギリ波 · ロングトーン » @ 287,329
+bouton (vagues) (zigzag) « サブベース 三角波 · ロングトーン » @ 749,329
+bouton (vagues) (dents de scie) « リースベース ノコギリ波 · ロングトーン » @ 287,428
+bouton (vagues) (dents de scie) « モダン・リース ノコギリ波 · 5 ボイス · ロングトーン » @ 749,428
+bouton (vagues) (dents de scie) « ワブルベース ノコギリ波 · ロングトーン » @ 287,527
+bouton (vagues) (dents de scie) « しゃべるベース ノコギリ波 · ロングトーン » @ 749,527
+bouton (vagues) (dents de scie) « グロウルベース ノコギリ波 · 3 ボイス · ロングトーン » @ 287,626
+bouton (vagues) (dents de scie) « DnB リース ノコギリ波 · 3 ボイス · ロングトーン » @ 749,626
+bouton (vagues) (créneaux) « リディム・ベース 矩形波 · ロングトーン » @ 287,725
+bouton (vagues) (dents de scie) « ニューロ・ベース ノコギリ波 · 3 ボイス · ロングトーン » @ 749,725
+bouton (vagues) (zigzag) « ピュアなサブ 三角波 · ロングトーン » @ 287,824
+bouton (vagues) (dents de scie) « ローリング・ベース ノコギリ波 · ロングトーン » @ 749,824
+bouton (vagues) (dents de scie) « プラック・ベース ノコギリ波 · 短い » @ 287,923
+bouton (vagues) (zigzag) « シンセ 808 三角波 · ロングトーン » @ 749,923
+bouton (vagues) (zigzag) « ドンク 三角波 · 短い » @ 287,1022
+bouton (vagues) (zigzag) « ウォーム・サブ 三角波 · ロングトーン » @ 749,1022
+bouton (dé) « ランダム » @ 287,1114
+bouton ★ « この音を残す » @ 749,1114
+texte « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » @ 377,1176
+titre « リアル楽器 » @ 128,1219

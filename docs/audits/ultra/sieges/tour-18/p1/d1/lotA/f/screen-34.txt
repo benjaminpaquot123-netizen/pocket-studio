@@ -1,0 +1,20 @@
+Écran 34 (588x1278)
+dessin @ 294,36
+texte « Son de : Synthé » @ 163,108
+texte « Fermer » @ 496,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 294,195
+icône ← @ 60,282
+texte « Mélodies » @ 330,282
+bouton (éclair) « Mélodie filtrée Deux oscillateurs et un filtre » @ 294,375
+bouton (éclair) « Mélodie chiptune Les jeux vidéo 8 bits » @ 294,478
+bouton (éclair) « Voix robot Des voyelles qui chantent » [sélectionné] @ 294,581
+bouton (éclair) « Stab métallique Sons numériques des années 80 » @ 294,684
+bouton (dé) « Au hasard » @ 156,795
+bouton ★ « Garder ce son » @ 432,795
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 294,896
+titre « INSTRUMENTS RÉELS » @ 180,963
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 294,1045
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 294,1159
+icône ▶ @ 516,1159
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » [coupé] @ 294,1248
+icône ▶ [coupé] @ 516,1257

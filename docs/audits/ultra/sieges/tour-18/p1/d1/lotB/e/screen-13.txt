@@ -1,0 +1,22 @@
+Écran 13 (1920x1200)
+texte « Nommer la partie B » @ 754,272
+texte « Cette partie joue 5 fois dans le morceau : le nouveau nom change partout. » @ 960,364
+texte « Quel moment du morceau est-ce ? » @ 806,437
+bouton « Intro » @ 632,506
+bouton « Couplet » [sélectionné] @ 776,506
+bouton « Pré-refrain » @ 963,506
+bouton « Refrain » @ 1145,506
+bouton « Post-refrain » @ 682,578
+bouton « Pont » @ 854,578
+bouton « Groove » @ 993,578
+bouton « Montée » @ 1153,578
+bouton « Faux drop » @ 668,650
+bouton « Break » @ 833,650
+bouton « Drop » @ 963,650
+bouton « Fin » @ 1074,650
+bouton « Fill » @ 1171,650
+champ « Ou un autre nom 7/20 » contenu « Couplet » @ 960,771
+icône ✕ @ 1308,759
+texte « Sans nom » @ 969,917
+texte « Annuler » @ 1127,917
+texte « Valider » @ 1278,917

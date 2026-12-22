@@ -1,0 +1,18 @@
+Écran 28 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 sur 12 · Jersey club » @ 186,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 294,238
+bouton (micro) « Hip-hop 7 styles » ⌃ [état « ouvert »] @ 294,334
+bouton « Trap Hip-hop · 140 BPM Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. Pour l'idée : Travis Scott – FE!N (2023) » @ 294,481
+icône ▶ @ 57,433
+bouton « Drill Hip-hop · 142 BPM La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. Pour l'idée : Central Cee – Doja (2022) » @ 294,679
+icône ▶ @ 57,631
+bouton « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » @ 294,877
+icône ▶ @ 57,829
+bouton « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : Nekfeu – On verra (2015) » @ 294,1075
+icône ▶ @ 57,1027
+bouton « Grime Hip-hop · 140 BPM Le rap électronique de Londres, rapide et brut : une batterie sèche pleine de trous, une basse carrée qui grogne et de petits accords glacés. Pour l'idée : Stormzy – Shut Up (2015) » [coupé] @ 294,1229
+icône ▶ @ 57,1225

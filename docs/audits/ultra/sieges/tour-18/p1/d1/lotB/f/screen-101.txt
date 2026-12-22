@@ -1,0 +1,31 @@
+Écran 101 (588x1278)
+texte « Efeitos · pad 6 (Hi-hat) » @ 245,60
+texte « Efeitos no lugar: 0 de 8 » @ 169,123
+texte « Nenhum por enquanto: adicione um efeito ou toque num clima pronto. » @ 294,171
+bouton + «   Adicionar um efeito » @ 294,240
+texte « Climas prontos » @ 129,313
+bouton « ? » @ 229,312
+bouton « Para: Bateria » [sélectionné] @ 141,382
+bouton ★ « Favoritos » @ 324,382
+bouton « Ambiência » [coupé] @ 477,382
+bouton « Acid » @ 163,466
+bouton « Techno » @ 283,466
+bouton « DnB » @ 401,466
+bouton « Dubstep » [coupé] @ 496,466
+texte « Estilo: » @ 78,466
+bouton « Punch » @ 108,550
+bouton « Pump EDM » @ 256,550
+bouton « Crocante » @ 417,550
+bouton « Lo-Fi Tape » @ 130,622
+bouton « Sala pequena » @ 312,622
+bouton « Rumble » @ 114,694
+bouton « Sem efeito » [sélectionné] @ 266,694
+texte « O som do jeito que está: sem efeitos, macros em repouso. » @ 294,769
+texte « Segure o dedo num clima para ouvi-lo; solte e seu som volta. » @ 294,835
+bouton « ? » @ 267,895
+texte « Pad XY, cima-baixo: » @ 144,895
+bouton « Espaço » [sélectionné] @ 113,965
+bouton « Sujeira » @ 245,965
+bouton « Movimento » @ 397,965
+texte « ↑ Distante » @ 294,1025
+texte « Fechar » @ 483,1206

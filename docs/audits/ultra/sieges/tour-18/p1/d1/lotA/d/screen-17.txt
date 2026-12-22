@@ -1,0 +1,56 @@
+Écran 17 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée 已保存 » @ 199,42
+bouton « 专业 » @ 426,42
+icône ● @ 499,42
+bouton ▶ « 这个段落 » @ 571,42
+bouton « 120  BPM » @ 73,114
+icône « A 小节 1/20 » ▾ @ 218,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 472,114
+bouton « ? » @ 571,114
+onglet « 鼓 16 个打击垫 » @ 91,183
+onglet « 人声 麦克风 » @ 236,183
+onglet « Ma chanson préférée 歌曲 » [sélectionné] @ 421,183
+bouton « 合成器 » [coupé] @ 572,183
+image → @ 605,184
+onglet « 音频轨 » @ 79,258
+onglet « Remix » [sélectionné] @ 214,258
+onglet « 调音器 » @ 349,258
+onglet « 生成 » @ 484,258
+texte « 切分歌曲 » @ 144,330
+bouton ▶ @ 556,345
+icône ← @ 42,345
+bouton « ? » @ 232,330
+texte « Ma chanson préférée · 0:40 » @ 215,370
+titre « 第 2 至 5 小节 » @ 100,484
+texte « 双指缩放 » @ 555,483
+dessin « 片段 1 » @ 250,547
+dessin « 片段 2 » [coupé] @ 577,547
+bouton « ↓ 还有 6 个 » @ 499,638
+bouton ✂ ▾ « 乐句 » @ 125,734
+bouton (aimant) ▾ « 按拍 » @ 347,734
+bouton « ? » @ 484,734
+icône ↶ [désactivé] @ 562,734
+bouton « 人声 » [sélectionné] @ 70,812
+bouton « 鼓 » @ 177,812
+bouton « 贝斯 » @ 283,812
+bouton « 其余 » @ 400,812
+texte « 勾选片段，就能放到打击垫或音轨上。 » @ 308,896
+bouton (quatre carrés) « 放到一个打击垫 » [désactivé] @ 123,969
+bouton (bandes empilées) « 放进曲子 » [désactivé] @ 308,969
+bouton (bandes) « 放进 Live » [désactivé] @ 493,969
+bouton (boussole) « 向导  · 放一个节奏 5 % » ⌃ [état « 已收起 »] @ 308,1083
+icône (dossier ouvert) « 歌曲 » @ 48,1155
+icône ↶ « 撤销 » [désactivé] @ 152,1155
+icône ↷ « 重做 » [désactivé] @ 249,1155
+bouton ▶ « 歌曲 » @ 347,1155
+texte « 120 速度 » @ 451,1155
+icône (trois points reliés) « 分享 » @ 554,1155
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  记一笔 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 176,1341

@@ -1,0 +1,39 @@
+Écran 15 (900x1509)
+texte « Efektler · Pad Live » @ 216,62
+texte « Yerindeki efektler: 0 / 8 » @ 212,133
+texte « Henüz yok: bir efekt ekle ya da hazır bir havaya dokun. » @ 380,178
+bouton + «   Efekt ekle » @ 450,238
+texte « Hazır havalar » @ 141,311
+bouton « ? » @ 253,311
+bouton « Şunun için: Audio » [sélectionné] @ 194,382
+bouton ★ « Favoriler » @ 443,382
+bouton « Ambiyans » @ 640,382
+bouton « Renk » @ 795,382
+texte « Stil: » @ 73,466
+bouton « Asit » @ 156,466
+bouton « Techno » @ 291,466
+bouton « DnB » @ 427,466
+bouton « Dubstep » @ 570,466
+bouton « House » @ 729,466
+bouton « Lo-fi » [coupé] @ 828,466
+bouton « Rap vokali » @ 145,550
+bouton « Net vokal » @ 337,550
+bouton « Küçük oda » @ 531,550
+bouton « Derin dub » @ 727,550
+bouton « Eski radyo » @ 146,622
+bouton « Telefon » @ 326,622
+bouton « Büyük katedral » @ 537,622
+bouton « Efektsiz » [sélectionné] @ 751,622
+texte « Sesin kendisi: efekt yok, makrolar dinlenmede. » @ 450,706
+texte « Dinlemek için parmağını bir havanın üstünde tut; bırakınca sesin geri gelir. » @ 450,790
+texte « XY pad, yukarı-aşağı: » @ 180,861
+bouton « ? » @ 340,860
+bouton « Alan » [sélectionné] @ 106,931
+bouton « Kir » @ 214,931
+bouton « Hareket » @ 345,931
+texte « ↑ Uzak » @ 450,995
+texte « ← Karanlık » @ 227,1288
+texte « ↓ Kuru » @ 450,1288
+texte « Parlak → » @ 673,1288
+texte « Sesi canlı bozmak için parmağını kaydır. İki kez dokun: başlangıç sesine dönüş. » [coupé] @ 450,1340
+texte « Kapat » @ 790,1437

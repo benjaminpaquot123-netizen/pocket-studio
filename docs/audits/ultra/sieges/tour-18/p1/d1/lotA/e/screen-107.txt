@@ -1,0 +1,54 @@
+Écran 107 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 269,42
+texte « Pro » @ 565,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône « A birama 5/17 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 752,114
+bouton « ? » @ 855,114
+image (courbe) @ 0,0
+bouton « M4A · untuk berbagi » [sélectionné] @ 171,187
+bouton « WAV · kualitas maks » @ 437,187
+texte « Sekitar sepuluh kali lebih kecil, bisa diputar di semua perangkat: untuk berbagi. » @ 403,248
+texte « Target loudness » @ 122,296
+bouton « ? » @ 223,295
+bouton « Streaming · −14 LUFS » @ 176,359
+bouton « Klub · −8 LUFS » @ 419,359
+bouton « Otomatis (Phonk) · −8,5 LUFS » @ 218,440
+bouton « Mati » [sélectionné] @ 451,440
+texte « Loudness tetap seperti yang kamu atur; output hanya dilindungi dari distorsi. » @ 391,495
+texte « Fade-out » @ 87,536
+bouton « Tidak ada » @ 117,599
+bouton « Pendek (3 dtk) » [sélectionné] @ 300,599
+bouton « Panjang (8 dtk) » @ 512,599
+bouton « Lanjutan Trek demi trek · FLAC · 48 kHz · 256 kb/s » ⌄ @ 450,684
+bouton « Buat berkas lagu » @ 450,770
+texte « Disimpan di Music › BenStudio: Phonk-Malam-lagu-20261222-152732.m4a » @ 385,831
+texte « ✓ Siap dibagikan » @ 129,872
+texte « Durasi: 31 dtk » @ 104,903
+texte « Level: seperti musik streaming (−14) » @ 208,933
+texte « Puncak: di bawah batas, tidak clipping » @ 219,963
+texte « M4A, 48 kHz, 256 kb/s » @ 146,993
+bouton « ? » @ 453,1040
+texte « −14,6 LUFS terintegrasi · puncak −2,1 dBTP » @ 237,1040
+texte « Target: tidak ada (Target kerasan mati) » @ 218,1087
+bouton « Bagikan » @ 450,1149
+bouton (boussole) « Panduan  · Untuk di mana: ponsel, streaming, atau klub? 21 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ▶ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Suara » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

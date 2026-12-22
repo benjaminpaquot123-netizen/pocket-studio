@@ -1,0 +1,38 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « Jersey club » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140 Tempo » @ 60,123
+icône « Intro mesure 1/112 » ▾ @ 240,123
+bouton « ? » @ 543,123
+bouton ← « Plus  · Réglages » @ 294,198
+bouton « Nuit (plus sombre) » @ 191,260
+bouton « Couleurs pour daltoniens » @ 238,344
+texte « Taille de l'interface » @ 167,412
+bouton « 85 % » @ 102,481
+bouton « 100 % » [sélectionné] @ 237,481
+bouton « 115 % » @ 376,481
+bouton « 130 % » @ 108,562
+texte « Noms des notes » @ 150,630
+bouton « Do Ré Mi » [sélectionné] @ 126,699
+bouton « C D E » @ 281,699
+titre « TOUCHER » @ 128,819
+texte « Vibrations » @ 113,872
+texte « Une petite vibration sur les pads et les appuis longs. » [coupé] @ 255,923
+bouton [allumé] @ 507,908
+bouton (boussole) « Guide  · Change un son 33 % » ⌃ [état « replié »] @ 294,988
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ▶ « le morceau » @ 291,1061
+texte « 140 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « … » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

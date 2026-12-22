@@ -1,0 +1,7 @@
+Écran 66 (900x1509)
+texte « Kanallarımı paylaş · Live-a1-kick-döngüsü-20261222-151132.wav, Live-a3-acid-303-döngüsü-20261222-151132.wav, Live-a4-bas-döngüsü-20261222-151132.wav, Live-a8-bağırış-go-go-go-20261222-151132.wav » @ 450,575
+bouton « WhatsApp » @ 450,664
+bouton « Messages » @ 450,736
+bouton « Gmail » @ 450,808
+bouton « Drive » @ 450,880
+bouton « Files » @ 450,952

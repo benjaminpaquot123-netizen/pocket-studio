@@ -1,0 +1,55 @@
+Écran 50 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône « Reff birama 25/104 » ▾ @ 266,114
+bouton « ? » @ 571,114
+bouton « ▶ Bagian diulang » @ 393,192
+texte « Mix » @ 48,193
+texte «  · Deep house » @ 146,193
+bouton « ? » @ 236,192
+bouton « ? » @ 525,192
+bouton « ↺ Semua ke nol » @ 122,273
+texte « Giliranmu: naikkan yang harus terdengar, turunkan yang mengganggu. Ketuk ▶ untuk mendengar satu trek saja. » @ 311,378
+bouton « Drum ▸ » [état « tertutup »] @ 75,486
+curseur [état « Normal », à 80 %, poignée @ 84,580] @ 84,663
+texte « Normal » @ 84,820
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 55,880
+bouton ▶ @ 111,870
+bouton › « Lihat suaranya » [état « tertutup »] @ 84,968
+texte « Acid 303 » @ 216,486
+curseur [état « Normal », à 80 %, poignée @ 216,580] @ 216,663
+texte « Normal » @ 216,820
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 192,880
+bouton ▶ @ 243,870
+texte « Bass » @ 339,486
+curseur [état « −11 », à 42 %, poignée @ 339,683] @ 339,663
+texte « −11 » @ 339,820
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 315,880
+bouton ▶ @ 366,870
+texte « Stab » @ 462,486
+curseur [état « Normal », à 80 %, poignée @ 462,580] @ 462,663
+texte « Normal » @ 462,820
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 438,880
+bouton ▶ @ 489,870
+curseur [coupé, état « Normal », à 80 %, poignée @ 543,580] @ 543,663
+bouton (haut-parleur et ondes) [coupé, allumé, état « aktif »] @ 543,880
+bouton › @ 574,732
+texte « Belum ada saran: percayai telingamu. » [coupé] @ 218,1046
+bouton (boussole) « Panduan  · Ganti satu suara 27 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ▶ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

@@ -1,0 +1,36 @@
+Écran 20 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house » @ 181,42
+bouton « Eenvoudig » @ 408,42
+icône ● @ 498,42
+bouton ▶ « dit deel » @ 570,42
+bouton « 126  Tempo » @ 98,123
+icône (flèches en boucle) « B in een lus maat 1/1 » ▾ @ 342,123
+bouton « ? » @ 571,123
+icône ← « Terug  · Meer » @ 308,216
+bouton (maison) « Start » @ 160,306
+bouton (dossier ouvert) « Mijn projecten » @ 455,306
+bouton (dossier) « Mijn bestanden » @ 160,423
+bouton (micro) « Mijn stem opnemen » @ 455,423
+bouton (notes sur une pile) « Geluidenbibliotheek » @ 160,560
+bouton ★ « Mijn bibliotheek » @ 455,560
+bouton (insecte) « Een bug melden » @ 160,697
+bouton (? dans un rond) « Hulp » @ 455,697
+bouton (roue dentée) « Instellingen » @ 160,814
+bouton (interrupteur) « Naar de Pro-modus » @ 455,814
+bouton (disque) « Remix » @ 160,931
+bouton (neuf points) « Live: live spelen » @ 455,931
+bouton (boussole) « Gids  · Voeg een melodie toe 31 % » ⌃ [état « ingeklapt »] @ 308,1081
+icône ↶ « Ongedaan maken » [désactivé] @ 77,1154
+image ↷ @ 198,1141
+icône ■ « het nummer » @ 328,1154
+texte « 126 Tempo » @ 456,1154
+icône ⋮ « Meer » @ 557,1154
+onglet (lignes et note) « Mijn nummer » @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Klavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Delen » @ 559,1251
+texte « ●  REC » @ 373,1341
+texte « ✎  Noteren » @ 476,1341
+texte « ⋯ » @ 568,1341
+texte « Feedbackmodus » @ 168,1341

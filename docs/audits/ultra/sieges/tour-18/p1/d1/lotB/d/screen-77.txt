@@ -1,0 +1,35 @@
+Écran 77 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 333,42
+bouton « プロ » @ 695,42
+icône ↶ @ 768,42
+icône ↷ [désactivé] @ 840,42
+icône ● @ 912,42
+bouton ▶ « このパート » @ 987,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton ← « その他  · ヘルプ » @ 517,180
+titre « ヘルプ » @ 95,276
+bouton « 学ぶ 曲をまるごと自分で作る、一歩ずつ。説明とチェックはまかせて。 » @ 517,347
+bouton « はじめての曲、ガイドと一緒に » @ 517,437
+bouton « クイックツアーをもう一度見る » @ 517,521
+bouton « 曲のガイドを開く » @ 517,605
+bouton (notes sur une pile) «   聴いて覚える音楽の言葉 » @ 517,689
+texte « 上のバーの下の帯の端にある「?」で画面にラベルを表示：1回タップで表示、もう1回で非表示。 » @ 457,751
+texte « アプリのどこでも、言葉の横の小さな「?」でも説明が見られます。 » @ 333,791
+texte « 別の端末で曲を続けるには：「シェア」›「曲を .zip で保存」（すべての音が入った .zip）、そのあと別の端末でマイプロジェクト ›「曲を読み込む（.zip）」。 » @ 517,844
+bouton (boussole) « ガイド  · ビートを置こう 9 % » ⌃ [état « 折りたたみ »] @ 517,955
+icône (dossier ouvert) « 曲 » @ 48,1027
+icône ↶ « 元に戻す » @ 222,1027
+icône ↷ « やり直す » [désactivé] @ 389,1027
+bouton ▶ « 曲 » @ 557,1027
+texte « 120 テンポ » @ 730,1027
+icône (trois points reliés) « シェア » @ 904,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

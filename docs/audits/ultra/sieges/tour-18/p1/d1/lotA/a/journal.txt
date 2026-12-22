@@ -1,0 +1,305 @@
+#0 SIEGE lang=nl device=phone411 font=130 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=21.0 simule_s=2.4 jvm_s=38.6 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 1ecb894bef | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 308 497
+#1 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=1 target="welcome_guided « Maak een nummer voor me »" found=oui covered_by=- bounds=- why=hors-de-portee at=308,497 more="main d'une main, la droite, écran 616x1371"
+#2 ROUTE welcome | MODE simple | EMPREINTE 85c4d54f5d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 500 590
+#2 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=2 target="welcome_guided « Maak een nummer voor me »" found=oui covered_by=- bounds=- why=hors-de-portee at=500,590 more="main d'une main, la droite, écran 616x1371"
+#3 ROUTE welcome | MODE simple | EMPREINTE 85c4d54f5d | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 400 800 400 1200
+#3 DOIGT welcome_learn « Ik leer »
+#4 ROUTE welcome | MODE simple | EMPREINTE 1ecb894bef | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 512 1257
+#4 DOIGT scroll_hint « ↓ nog 5 »
+#5 ROUTE welcome | MODE simple | EMPREINTE 5633e49994 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 400 880
+#5 DOIGT welcome_demo « Een demo beluisteren »
+#6 ROUTE mode_step | MODE simple | EMPREINTE 02d666e0c0 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 400 800
+#6 DOIGT mode_card_simple « Eenvoudig »
+#7 ROUTE dialogue:demo_ready | MODE simple | EMPREINTE 812bb75bd9 | project=p-67ee8017 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 458 803
+#7 DOIGT demo_play «  Luisteren »
+#8 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7ec010facd | project=p-67ee8017 no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 LAYOUT CUT « Eenvoudig » ellipsized (« … »)
+#8 > touche 538 505
+#8 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=8 target="simple_volume_acid" found=oui covered_by=- bounds=- why=hors-de-portee at=538,505 more="main d'une main, la droite, écran 616x1371"
+#9 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6b9ac1ecce | project=p-67ee8017 no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 > touche 433 1251
+#9 DOIGT tab_simple_Mix « Mix »
+#10 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE c9884dbccd | project=p-67ee8017 no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 LAYOUT TARGET « ‘Acid 303’ apart beluisteren, in een lus » 15 x 40 dp (touch 48 x 48)
+#10 LAYOUT TARGET « ‘Synth’ apart beluisteren, in een lus » 15 x 40 dp (touch 48 x 48)
+#10 > glisse 216 619 216 760
+#10 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=10 target="mix_fader_1 « Volume van Acid 303 »" found=oui covered_by=- bounds=- why=hors-de-portee at=216,619 more="main d'une main, la droite, écran 616x1371"
+#11 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2caf86aa2e | project=p-67ee8017 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > glisse 216 760 216 815
+#11 DOIGT mix_fader_1 « Volume van Acid 303 »
+#12 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f1ed53a2c9 | project=p-67ee8017 no tuto
+#12 SON Son : le morceau joue (partie « B »).
+#12 > glisse 339 619 339 780
+#12 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=12 target="mix_fader_2 « Volume van Synth »" found=oui covered_by=- bounds=- why=hors-de-portee at=339,619 more="main d'une main, la droite, écran 616x1371"
+#13 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f8f5905efb | project=p-67ee8017 no tuto
+#13 SON Son : le morceau joue (partie « B »).
+#13 > touche 216 800
+#13 DOIGT mix_fader_1 « Volume van Acid 303 »
+#14 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ed687ee691 | project=p-67ee8017 no tuto
+#14 SON Son : le morceau joue (partie « B »).
+#14 > touche 84 1013
+#14 DOIGT mix_drums_open « Toon zijn klanken »
+#15 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 132944c242 | project=p-67ee8017 no tuto
+#15 SON Son : le morceau joue (partie « A »).
+#15 > touche 210 863
+#15 DOIGT mix_pad_alone_0 « ‘Kick’ apart beluisteren, in een lus »
+#16 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 21bc8cb3ad | project=p-67ee8017 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 56 1251
+#16 DOIGT tab_simple_Morceau « Mijn nummer »
+#17 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 919e3c3f1e | project=p-67ee8017 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > glisse 400 950 400 650
+#17 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=17 target="simple_track_inst:0 « Synth »" found=oui covered_by=- bounds=- why=hors-de-portee at=400,650 more="main d'une main, la droite, écran 616x1371"
+#18 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b53b63804f | project=p-67ee8017 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > glisse 450 1030 450 770
+#18 DOIGT song_chords « Akkoorden van het nummer »
+#19 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 19cbd89284 | project=p-67ee8017 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 557 1154
+#19 DOIGT thumb_more « Meer keuzes »
+#20 ROUTE plus | MODE simple | EMPREINTE 9b2779c119 | project=p-67ee8017 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 200 830
+#20 DOIGT tool_Reglages « Instellingen »
+#21 ROUTE settings | MODE simple | EMPREINTE 0fde1ba224 | project=p-67ee8017 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > glisse 450 1040 450 740
+#21 DOIGT rien
+#22 ROUTE settings | MODE simple | EMPREINTE 7e1ac2fc8e | project=p-67ee8017 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > glisse 450 1040 450 740
+#22 DOIGT rien
+#23 ROUTE settings | MODE simple | EMPREINTE 51ace109e7 | project=p-67ee8017 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 307 1251
+#23 DOIGT tab_simple_Clavier « Klavier »
+#24 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a5052c9c20 | project=p-67ee8017 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 LAYOUT TARGET « C# 4 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « D# 4 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « F# 4 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « G# 4 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « A# 4 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « C# 5 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « D# 5 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « F# 5 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « G# 5 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 LAYOUT TARGET « A# 5 Afspelen » 18 x 91 dp (touch 48 x 91)
+#24 > touche 56 1251
+#24 DOIGT tab_simple_Morceau « Mijn nummer »
+#25 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 19cbd89284 | project=p-67ee8017 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 538 626
+#25 DOIGT rien
+#26 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 19cbd89284 | project=p-67ee8017 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > glisse 500 700 500 1040
+#26 DOIGT rien (texte « 7 maten · 0:13 »)
+#27 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 919e3c3f1e | project=p-67ee8017 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 538 632
+#27 DOIGT simple_volume_inst:0
+#28 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 4d0d242066 | project=p-67ee8017 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 LAYOUT OVERLAP « Synth » over the touchable « Paneel sluiten » (70 x 32 dp)
+#28 LAYOUT OVERLAP « Sluiten » over the touchable « Paneel sluiten » (63 x 27 dp)
+#28 LAYOUT OVERLAP « Volume » over the touchable « Paneel sluiten » (70 x 31 dp)
+#28 LAYOUT OVERLAP « Normaal » over the touchable « Paneel sluiten » (76 x 23 dp)
+#28 LAYOUT OVERLAP « Alleen beluisteren » over the touchable « Paneel sluiten » (169 x 27 dp)
+#28 LAYOUT OVERLAP «   Klank wijzigen » over the touchable « Paneel sluiten » (142 x 27 dp)
+#28 LAYOUT OVERLAP «   Hernoemen » over the touchable « Paneel sluiten » (117 x 27 dp)
+#28 LAYOUT OVERLAP «   Spoor verwijderen (kan ongedaan worden gemaakt) » over the touchable « Paneel sluiten » (317 x 55 dp)
+#28 > glisse 474 874 330 874
+#28 DOIGT simple_track_volume « Volume van Synth »
+#29 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 76ae0a0cff | project=p-67ee8017 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT OVERLAP « −6 » over the touchable « Paneel sluiten » (24 x 23 dp)
+#29 > touche 308 1062
+#29 DOIGT dans:simple_track_sheet «   Klank wijzigen »
+#30 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 36934dd123 | project=p-67ee8017 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT OVERLAP « Geluid van: Synth » over the touchable « Paneel sluiten » (208 x 32 dp)
+#30 LAYOUT OVERLAP « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » over the touchable « Paneel sluiten » (366 x 48 dp)
+#30 LAYOUT OVERLAP « Bassen » over the touchable « Paneel sluiten » (72 x 31 dp)
+#30 LAYOUT OVERLAP « Ronde bas » over the touchable « Paneel sluiten » (94 x 23 dp)
+#30 LAYOUT OVERLAP « Helder · aangehouden » over the touchable « Paneel sluiten » (170 x 21 dp)
+#30 LAYOUT OVERLAP « Subbas » over the touchable « Paneel sluiten » (67 x 23 dp)
+#30 LAYOUT OVERLAP « Zacht · aangehouden » over the touchable « Paneel sluiten » (162 x 21 dp)
+#30 LAYOUT OVERLAP « Reese-bas » over the touchable « Paneel sluiten » (97 x 23 dp)
+#30 LAYOUT OVERLAP « Moderne reese » over the touchable « Paneel sluiten » (137 x 23 dp)
+#30 LAYOUT OVERLAP « Helder · dik » over the touchable « Paneel sluiten » (87 x 21 dp)
+#30 LAYOUT OVERLAP « Wobblebas » over the touchable « Paneel sluiten » (101 x 23 dp)
+#30 LAYOUT OVERLAP « Pratende bas » over the touchable « Paneel sluiten » (118 x 23 dp)
+#30 LAYOUT OVERLAP « Growlbas » over the touchable « Paneel sluiten » (85 x 23 dp)
+#30 LAYOUT OVERLAP « DnB-reese » over the touchable « Paneel sluiten » (96 x 23 dp)
+#30 LAYOUT OVERLAP « Riddimbas » over the touchable « Paneel sluiten » (93 x 23 dp)
+#30 LAYOUT OVERLAP « Hol · aangehouden » over the touchable « Paneel sluiten » (143 x 21 dp)
+#30 LAYOUT OVERLAP « Neurobas » over the touchable « Paneel sluiten » (87 x 23 dp)
+#30 > touche 400 890
+#30 DOIGT synth_sounds_5 « Pratende bas »
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 94358ed4cf | project=p-67ee8017 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 LAYOUT OVERLAP « Demo · Acid house » over « Nieuw geluid: Pratende bas » (174 x 24 dp)
+#31 LAYOUT OVERLAP « Eenvoudig » over « Nieuw geluid: Pratende bas » (16 x 26 dp)
+#31 LAYOUT OVERLAP « Eenvoudig » over « Annuleren » (4 x 23 dp)
+#31 LAYOUT OVERLAP « dit deel » over « Annuleren » (24 x 8 dp)
+#31 LAYOUT OVERLAP « Demo · Acid house » over the touchable « Sluiten » (176 x 24 dp)
+#31 LAYOUT OVERLAP « Eenvoudig » over the touchable « Sluiten » (46 x 26 dp)
+#31 LAYOUT OVERLAP « dit deel » over the touchable « Sluiten » (41 x 17 dp)
+#31 LAYOUT OVERLAP « B » over the touchable « Sluiten » (13 x 3 dp)
+#31 LAYOUT OVERLAP « Nieuw geluid: Pratende bas » over the touchable « Modus Eenvoudig. Tik om van modus te wis » (26 x 48 dp)
+#31 LAYOUT OVERLAP « Annuleren » over the touchable « Modus Eenvoudig. Tik om van modus te wis » (20 x 27 dp)
+#31 LAYOUT OVERLAP « Annuleren » over the touchable « Dit deel afspelen Dit deel afspelen » (26 x 27 dp)
+#31 LAYOUT LABEL « done_bar » touchable without text nor description
+#31 > touche 538 632
+#31 DOIGT simple_volume_inst:0
+#32 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 7e5a4e4cd3 | project=p-67ee8017 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT OVERLAP « Pratende bas » over the touchable « Paneel sluiten » (156 x 32 dp)
+#32 > touche 308 1282
+#32 DOIGT simple_track_delete «   Spoor verwijderen (kan ongedaan worden »
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0785748edc | project=p-67ee8017 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT OVERLAP « Demo · Acid house » over « Spoor ‘Pratende bas’ verwijderd. » (174 x 24 dp)
+#33 LAYOUT OVERLAP « Spoor ‘Pratende bas’ verwijderd. » over the touchable « Modus Eenvoudig. Tik om van modus te wis » (5 x 48 dp)
+#33 > touche 77 1154
+#33 DOIGT thumb_undo « Ongedaan maken »
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7b390800a1 | project=p-67ee8017 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 77 1154
+#34 DOIGT thumb_undo « Ongedaan maken »
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d1f3321a09 | project=p-67ee8017 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 77 1154
+#35 DOIGT thumb_undo « Ongedaan maken »
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 61c6ec6053 | project=p-67ee8017 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 538 632
+#36 DOIGT simple_volume_inst:0
+#37 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 4d0d242066 | project=p-67ee8017 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > retour
+#37 RETOUR
+#38 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9dbfa0aac1 | project=p-67ee8017 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 198 1154
+#38 DOIGT thumb_redo « Opnieuw »
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5e735db350 | project=p-67ee8017 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 198 1154
+#39 DOIGT thumb_redo « Opnieuw »
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 61ef5c068e | project=p-67ee8017 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 198 1154
+#40 DOIGT thumb_redo « Opnieuw »
+#41 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 79e72d1468 | project=p-67ee8017 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 77 1154
+#41 DOIGT thumb_undo « Ongedaan maken »
+#42 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7b390800a1 | project=p-67ee8017 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 198 1154
+#42 DOIGT thumb_redo « Opnieuw »
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 79e72d1468 | project=p-67ee8017 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 433 1251
+#43 DOIGT tab_simple_Mix « Mix »
+#44 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 6146b541a8 | project=p-67ee8017 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > glisse 474 651 474 730
+#44 DOIGT mix_pad_fader_5 « Volume van Hi-hat »
+#45 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 546a7aad0b | project=p-67ee8017 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 84 1013
+#45 DOIGT mix_drums_open « Inklappen »
+#46 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3204ce4ab9 | project=p-67ee8017 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 202 925
+#46 DOIGT mix_mute_1 « Geluid van Acid 303 »
+#47 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7e2db2011c | project=p-67ee8017 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 77 1154
+#47 DOIGT thumb_undo « Ongedaan maken »
+#48 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 4aa54aa37f | project=p-67ee8017 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 56 1251
+#48 DOIGT tab_simple_Morceau « Mijn nummer »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6f07deab9b | project=p-67ee8017 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > glisse 500 1035 500 660
+#49 DOIGT song_chords « Akkoorden van het nummer »
+#50 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a488e29965 | project=p-67ee8017 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > glisse 500 1035 500 660
+#50 DOIGT rien
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f996c753e1 | project=p-67ee8017 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 260 1027
+#51 DOIGT add_part_new_copy « + Nieuw deel (kopie van B) »
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 52f509d82a | project=p-67ee8017 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « A, B, C » 3.37:1 (needs 4.5:1, 14 sp)
+#52 > tape 466 810 2 200
+#52 DOIGT dans:part_4
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2c057c0f50 | project=p-67ee8017 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 328 1140
+#53 DOIGT thumb_play « Stoppen »
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 54c50126cc | project=p-67ee8017 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 328 1140
+#54 DOIGT thumb_play « Nummer afspelen »
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f5d03f1589 | project=p-67ee8017 no tuto
+#55 SON Son : le morceau joue (partie « A »).
+#55 LAYOUT CONTRAST « + A » 3.90:1 (needs 4.5:1, 14 sp)
+#55 > attends 15
+#56 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 602fec5d25 | project=p-67ee8017 no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 500 650 500 1040
+#56 DOIGT rien
+#57 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 925c0f6b7e | project=p-67ee8017 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 500 650 500 1040
+#57 DOIGT song_chords « Akkoorden van het nummer »
+#58 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7e97bfdfdd | project=p-67ee8017 no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 500 650 500 1040
+#58 DOIGT rien (texte « Tik op een deel om de lengte in te stell »)
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d5d2d08064 | project=p-67ee8017 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 545 520
+#59 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=59 target="simple_volume_acid" found=oui covered_by=- bounds=- why=hors-de-portee at=545,520 more="main d'une main, la droite, écran 616x1371"
+#60 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1ccaa8c125 | project=p-67ee8017 no tuto
+#60 SON Son : rien ne joue.
+#60 > fin
+#60 BENCH-VERDICT ok where=seat.fin
+#60 FIN : fin

@@ -1,0 +1,12 @@
+Écran 94 (1920x1200)
+texte « Les espaces » @ 141,313
+texte « En bas de l'écran, ou à gauche quand l'écran est couché : » @ 437,378
+texte « Structure : les parties du morceau sur la ligne du temps ; deux touches sur un bloc l'ouvrent. » @ 678,442
+texte « Sons : la batterie, l'Acid 303, la voix et chaque piste d'instrument, en puces en haut. » @ 619,506
+texte « Mix : les volumes côte à côte, les effets, les courbes et le partage. » @ 492,570
+texte « Live : jouer les parties en direct, avec les pads et les effets. » @ 443,634
+texte « Plus : tes morceaux, l'aide, les réglages, le clavier MIDI. » @ 418,698
+texte « Le Mode simple (Réglages) n'en garde que quatre : Mon morceau, Rythme, Clavier, Partager. » @ 679,762
+texte « Passer » @ 95,875
+texte « Retour » @ 1651,875
+bouton « Suivant » @ 1802,875

@@ -1,0 +1,78 @@
+Écran 99 (1035x1243)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 216,42
+bouton « プロ » @ 461,42
+bouton « A » ▾ @ 537,42
+icône ↶ @ 612,42
+icône ↷ [désactivé] @ 684,42
+icône ● @ 756,42
+bouton ▶ « このパート » @ 831,42
+bouton ▶ « 曲 » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « ドラム 16パッド » @ 79,186
+onglet « ボーカル マイク » @ 225,186
+onglet « リミックス 分離 » @ 384,186
+bouton « フューチャーベースのコード 夜のコード » ⋮ @ 593,186
+icône ♪ « 音 » @ 765,186
+bouton « エフェクト » @ 907,186
+bouton + «  トラック » [coupé] @ 1010,186
+image → @ 1024,187
+texte « パート：A » @ 69,249
+texte « − » @ 152,316
+texte « + » @ 302,316
+texte « ループ » @ 71,316
+texte « 4 小節 » @ 227,316
+texte «   ノート » @ 389,316
+bouton « 1/16 » @ 477,316
+bouton « 1/8 » [sélectionné] @ 571,316
+bouton « 1/4 » @ 660,316
+bouton « 1/2 » @ 750,316
+texte «   グリッド » @ 86,391
+bouton « 1/8 » @ 179,391
+bouton « 1/16 » [sélectionné] @ 272,391
+bouton « 1/16 t » @ 376,391
+bouton « 1/32 » @ 482,391
+bouton « コード » @ 98,472
+bouton « ベースの影 » @ 235,472
+texte « リズム補正 50% » @ 413,472
+texte « 100% » @ 563,472
+texte « 消去 » @ 703,472
+bouton « ? » @ 635,472
+texte « 小節 » @ 84,531
+bouton « 1 » @ 234,541
+bouton « 2 » @ 451,541
+bouton « 3 » @ 668,541
+bouton « 4 » @ 885,541
+texte « E♭ » @ 84,584
+texte « D » @ 84,604
+texte « D♭ » @ 84,624
+texte « C6 » @ 84,644
+texte « B » @ 84,664
+texte « B♭ » @ 84,684
+texte « A » @ 84,704
+texte « A♭ » @ 84,724
+texte « G » @ 84,744
+texte « G♭ » @ 84,764
+texte « F » @ 84,784
+texte « E » @ 84,804
+texte « E♭ » @ 84,824
+texte « D » @ 84,844
+texte « D♭ » @ 84,864
+texte « C5 » @ 84,884
+texte « B » @ 84,904
+texte « B♭ » @ 84,924
+texte « A » @ 84,944
+texte « A♭ » @ 84,964
+texte « G » [coupé] @ 84,982
+dessin « ノートグリッド：14 ノート » [coupé] @ 559,782
+bouton (boussole) « ガイド  · 2つ目のパートを作ろう 18 % » ⌃ [état « 折りたたみ »] @ 517,1027
+onglet (ligne brisée et points) « 構成 » @ 99,1123
+onglet (touches de piano) « サウンド » [sélectionné] @ 309,1123
+onglet (curseurs) « ミックス » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « その他 » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  メモ » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « フィードバックモード » @ 385,1213

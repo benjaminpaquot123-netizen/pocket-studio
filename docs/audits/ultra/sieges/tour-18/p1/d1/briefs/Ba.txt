@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d1/lotB/a (seat a, lot B; lang zh-CN, device phone, font 100, mode pro, options main=une, mission voix, budget 120 gestures).
+Profile (id t181-Ba): 41 ans, répare des vélos ; confirmé, connaît les pistes, les effets et le mixage ; essaie tout, même ce qui ne sert à rien. Création : Enregistre un rythme aux pads puis une mélodie au clavier, bien calés, en moins de cinq essais. Fonctions : SYN-092 = Choisir quoi enregistrer : le micro, une mélodie, les pads + lancer un enregistrement par le bouton ● ; SYN-093 = Enregistrer sa mélodie au clavier, puis Arrêter ; SYN-097 = Garder la prise ou la refaire ; SYN-098 = Remettre la prise en rythme, choisir la force ou revenir à Comme joué ; ACC-103 = Choisir le décompte avant d'enregistrer + avoir un décompte avant d'enregistrer + choisir le décompte avant la prise : aucun, 1 ou 2 mesures ; ACC-007 = Aller enregistrer sa voix ou sa guitare + aller enregistrer sa voix, en Simple. Act as this person (habits, patience, vocabulary).
+Mission voix; its 3 goals (ids, the bench checks them): prise (une prise de voix existe), ecoute (elle s'entend dans le morceau), garde (elle est encore là après Retour).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P035 | « Enregistre une mélodie : touche « ● Enregistrer ma mélodie » et joue quelques notes : le clavier reste dans la gamme, aucune fausse note. »
+  - id=P021 | « ● Enregistrer : ce que tu joues (clavier, pads, clavier MIDI) s'écrit en rythme. »
+  - id=P111 | « Décompte » (une mesure de clics avant le départ) / « Prêt ? »
+Your report docs/audits/ultra/sieges/tour-18/p1/d1/lotB/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

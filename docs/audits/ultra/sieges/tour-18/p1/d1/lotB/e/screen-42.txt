@@ -1,0 +1,19 @@
+Écran 42 (1920x1200)
+texte « Nommer la partie V » @ 756,317
+texte « Quel moment du morceau est-ce ? » @ 806,388
+bouton « Intro » @ 632,457
+bouton « Couplet » @ 776,457
+bouton « Pré-refrain » @ 963,457
+bouton « Refrain » @ 1145,457
+bouton « Post-refrain » @ 682,529
+bouton « Pont » @ 854,529
+bouton « Groove » @ 993,529
+bouton « Montée » @ 1153,529
+bouton « Faux drop » @ 668,601
+bouton « Break » @ 833,601
+bouton « Drop » @ 963,601
+bouton « Fin » @ 1074,601
+bouton « Fill » @ 1171,601
+champ « Ou un autre nom 0/20 » contenu «  » @ 960,725
+texte « Annuler » @ 1127,873
+texte « Valider » @ 1278,873

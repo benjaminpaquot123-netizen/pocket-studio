@@ -1,0 +1,31 @@
+Écran 90 (616x1371)
+dessin @ 308,88
+texte « 准备好分享了吗？ » @ 161,160
+bouton « ↓ 下面还有 » @ 441,159
+icône ✕ @ 550,160
+texte « 已保存到 音乐 › BenStudio： ⁨Ma-chanson-préférée-歌曲-20261222-152345.m4a⁩ » @ 308,244
+image (i dans un rond) @ 45,310
+texte « 已静音，所以文件里不会有：贝斯 (Ma chanson préférée), 其余 (Ma chanson préférée)。 » @ 330,323
+bouton « 全部重新听到 » @ 175,402
+champ « 名称 » contenu « Ma chanson préférée » @ 308,505
+icône ✕ @ 550,512
+texte « 0:40 » @ 66,592
+texte « 1 个段落 » @ 156,596
+bouton ▶ «  试听 » @ 512,643
+texte « 音量：−13.5，与流媒体音乐相当（−14 LUFS，Spotify 和 YouTube 的音量） » @ 228,639
+texte « 详情 » @ 354,690
+bouton « ? » @ 404,690
+bouton « 流媒体 » @ 179,767
+bouton « 俱乐部 » @ 301,767
+bouton « 自动（按风格） » @ 465,767
+texte « 目标响度 » @ 72,767
+bouton « 关闭 » [sélectionné] @ 76,848
+bouton « ? » @ 152,848
+bouton (clap de cinéma) «   社交媒体视频 · 30 秒 » @ 308,938
+bouton « M4A · 适合分享 » [sélectionné] @ 130,1046
+bouton « WAV · 最高品质 » @ 342,1046
+image (i dans un rond) @ 42,1134
+texte « “Ma chanson préférée”归作者所有：这个混音请仅供个人使用。 » @ 324,1133
+bouton (trois points reliés) «   分享 » @ 308,1227
+bouton (dossier) « 我的文件 找到并分享：M4A、WAV、视频、.zip » › @ 286,1329
+bouton « ? » @ 564,1329

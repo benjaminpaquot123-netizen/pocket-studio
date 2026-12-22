@@ -1,0 +1,20 @@
+Écran 79 (588x1278)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 330,48
+image ♪ @ 0,0
+bouton ⌃ « Autres façons de commencer Tous les styles · Rythme de départ · Démos · Remix · Importer un morceau » [coupé] @ 294,112
+titre « PARTIR D'UN STYLE » @ 138,162
+texte « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. » @ 294,219
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 294,306
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 294,402
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 294,498
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 294,594
+bouton ♪ « Autres 4 styles » ⌄ [état « fermé »] @ 294,690
+bouton (barres de son) « Rythme de départ Un rythme et une ligne d'acide prêts à tourner. » → @ 294,810
+titre « ÉCOUTER UNE DÉMO » @ 142,918
+bouton « Acid house 126 BPM, deux briques et un morceau : batterie 4/4 et ligne acide qui monte. » → @ 294,1002
+bouton ▶ @ 69,1002
+bouton « Funk en Sol mineur 111 BPM, groove funky, accords au synthé et Acid 303 douce. » → @ 294,1131
+bouton ▶ @ 69,1131
+bouton « Chill 88 BPM, rythme posé et piano électrique sur une progression mélancolique. » → [coupé] @ 294,1234
+bouton ▶ [coupé] @ 69,1243

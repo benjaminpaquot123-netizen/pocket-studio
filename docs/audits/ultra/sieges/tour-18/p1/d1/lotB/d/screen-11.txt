@@ -1,0 +1,32 @@
+Écran 11 (1035x1243)
+dessin @ 518,53
+texte « 音の元：シンセ » @ 177,125
+texte « 閉じる » @ 923,125
+texte « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » @ 320,190
+icône ← @ 98,255
+texte « パッド » @ 554,255
+bouton (nuage) (dents de scie) « パッド ノコギリ波 · ゆっくり上昇 » @ 287,346
+bouton (nuage) (zigzag) « ウォームパッド 三角波 · ゆっくり上昇 » @ 749,346
+bouton (nuage) (dents de scie) « フューチャーベースのコード ノコギリ波 · 7 ボイス · ロングトーン » @ 287,445
+bouton (nuage) (dents de scie) « ストリングス ノコギリ波 · ゆっくり上昇 » @ 749,445
+bouton (dé) « ランダム » @ 287,537
+bouton ★ « この音を残す » @ 749,537
+texte « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » @ 377,599
+titre « リアル楽器 » @ 128,642
+texte « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » @ 451,682
+bouton (touches de piano) « グランドピアノ ダウンロード：11 MB » @ 287,756
+icône ▶ @ 464,756
+bouton (touches de piano) « コンサートピアノ ダウンロード：16 MB » @ 749,756
+icône ▶ @ 926,756
+bouton (vagues) « ストリングス ダウンロード：9 MB » @ 287,864
+icône ▶ @ 464,864
+bouton (vagues) « ピチカート・ストリングス ダウンロード：2 MB » @ 749,864
+icône ▶ @ 926,864
+bouton (mégaphone) « ブラス ダウンロード：6 MB » @ 287,972
+icône ▶ @ 464,972
+bouton (souffle) « 木管 ダウンロード：7 MB » @ 749,972
+icône ▶ @ 926,972
+bouton ♪ « ハープ ダウンロード：4 MB » @ 287,1080
+icône ▶ @ 464,1080
+bouton (barres de son) « 808 ベース ノートからノートへグライド、ダウンロード不要 » @ 749,1086
+texte « 収録音源：Salamander Grand Piano V3（Alexander Holm、CC BY 3.0）、Splendid Grand Piano（Akai、パブリックドメイン）、VS Chamber Orchestra（Versilian Studios、CC0）。 » @ 518,1179

@@ -1,0 +1,86 @@
+Écran 59 (1920x1200)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 618,42
+bouton « Simple » @ 1281,42
+bouton « W · Pont » ▾ @ 1422,42
+icône ↶ @ 1545,42
+icône ● @ 1617,42
+bouton ■ « cette partie » @ 1696,42
+bouton ▶ « le morceau » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 136  Tempo » @ 98,123
+icône (flèches en boucle) « Pont en boucle mesure 3/8 » ▾ @ 362,123
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1744,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mon morceau » @ 85,216
+onglet (quatre carrés) « Rythme » @ 60,312
+onglet (touches de piano) « Clavier » [sélectionné] @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Partager » @ 60,600
+bouton « Nappe Essaim » @ 250,201
+bouton « Lead Son court futur » ⋮ @ 461,201
+icône ♪ « Son » @ 662,202
+bouton « Souffle montant Synthé » @ 858,201
+bouton « Sub drop pur » @ 1082,201
+bouton + «  Piste » @ 1263,202
+texte « Partie : W · Pont » @ 330,267
+image (flèches en boucle) @ 201,268
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 771,306
+bouton « Clavier » [sélectionné] @ 255,378
+bouton « Notes » @ 402,378
+icône (poubelle et traits) «  Vider » [désactivé] @ 548,378
+bouton « 3 octaves » [sélectionné] @ 720,378
+bouton « 1 octave » @ 900,378
+bouton « Gamme » @ 1067,378
+bouton « Accords » @ 1284,378
+bouton « Pads d'accords » @ 1503,378
+icône − @ 1677,378
+icône + @ 1872,378
+texte « Octave 3 » @ 1774,378
+texte « Le son de la piste (le même pour toutes ses notes) » @ 492,447
+titre « LE SON » @ 278,522
+texte « Son court futur » @ 314,575
+bouton « Changer le son » @ 1045,646
+bouton « Do » @ 211,945
+dessin « Do# 3 » [désactivé, état « Hors de la gamme du morceau »] @ 240,874
+bouton @ 268,945
+bouton @ 297,874
+dessin « Mi 3 » [désactivé, état « Hors de la gamme du morceau »] @ 325,945
+bouton @ 382,945
+dessin « Fa# 3 » [désactivé, état « Hors de la gamme du morceau »] @ 412,874
+bouton @ 439,945
+bouton @ 469,874
+dessin « La 3 » [désactivé, état « Hors de la gamme du morceau »] @ 496,945
+bouton @ 526,874
+dessin « Si 3 » [désactivé, état « Hors de la gamme du morceau »] @ 553,945
+bouton « Do » @ 610,945
+dessin « Do# 4 » [désactivé, état « Hors de la gamme du morceau »] @ 641,874
+bouton @ 667,945
+bouton @ 698,874
+dessin « Mi 4 » [désactivé, état « Hors de la gamme du morceau »] @ 724,945
+bouton @ 781,945
+dessin « Fa# 4 » [désactivé, état « Hors de la gamme du morceau »] @ 813,874
+bouton @ 838,945
+bouton @ 870,874
+dessin « La 4 » [désactivé, état « Hors de la gamme du morceau »] @ 895,945
+bouton @ 927,874
+dessin « Si 4 » [désactivé, état « Hors de la gamme du morceau »] @ 952,945
+bouton « Do » @ 1009,945
+dessin « Do# 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1042,874
+bouton @ 1066,945
+bouton @ 1099,874
+dessin « Mi 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1123,945
+bouton @ 1180,945
+dessin « Fa# 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1214,874
+bouton @ 1237,945
+bouton @ 1271,874
+dessin « La 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1294,945
+bouton @ 1328,874
+dessin « Si 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1351,945
+bouton ● «  Enregistrer ma mélodie » @ 1533,946
+icône (chronomètre) «  1 » @ 1723,946
+icône (horloge et flèche) [désactivé] @ 1815,946
+bouton « ? » @ 1885,946
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

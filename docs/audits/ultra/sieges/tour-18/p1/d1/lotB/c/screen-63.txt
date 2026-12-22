@@ -1,0 +1,45 @@
+Écran 63 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône « Build-up birama 33/104 » ▾ @ 266,114
+bouton « ? » @ 571,114
+bouton « + A · Intro » [coupé] @ 128,168
+bouton « + B · Verse » [coupé] @ 315,168
+bouton « + C · Drop » @ 129,243
+bouton « + D · Break » @ 317,243
+bouton « + E · Intro 2 » @ 136,324
+bouton « + F · Build-up » @ 345,324
+bouton « + G · Build-up 2 » @ 159,405
+bouton « + H · Drop 2 » @ 382,405
+bouton « + I · Drop 3 » @ 134,486
+bouton « + J · Akhir » @ 323,486
+bouton « + K · Crash » @ 135,567
+bouton « + L · Crash » @ 328,567
+bouton « + M · Fill » @ 122,648
+bouton « + N · Fill » @ 289,648
+bouton « + O · Fill » @ 455,648
+bouton « + P · Fill » @ 119,729
+bouton « + Q · Fill » @ 284,729
+bouton « + R · Reff » @ 455,729
+bouton « + Bagian baru (salinan F · Build-up) » @ 260,810
+bouton « + Bagian baru kosong » @ 190,891
+texte « − / + : ulangan. Abu: durasi tetap (saran atau Live) atau 1 kali. » @ 308,966
+bouton (barres de son) «   Yang main di lagu » [coupé] @ 308,1026
+bouton (boussole) « Panduan  · Ganti satu suara 27 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ▶ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

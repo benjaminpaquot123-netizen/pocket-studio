@@ -1,0 +1,22 @@
+Écran 25 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 3 sur 12 · Jersey club » @ 188,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « KICK (GROSSE CAISSE) » @ 255,388
+bouton [allumé] @ 507,388
+texte « Utiliser cette ligne » @ 294,456
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 294,558
+texte « En Jersey club : les cinq coups « boum, boum, boum-boum-boum » : c'est la signature du style. » @ 294,700
+texte « 1 » @ 105,832
+texte « 2 » @ 231,832
+texte « 3 » @ 357,832
+texte « 4 » @ 483,832
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,896
+texte « Joue dans Couplet et Refrain » @ 241,964
+titre « CHOISIS LE SON » @ 294,1069
+bouton ▶ «   Avec le rythme » @ 206,1135
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

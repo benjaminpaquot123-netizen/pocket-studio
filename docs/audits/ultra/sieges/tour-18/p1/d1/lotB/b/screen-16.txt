@@ -1,0 +1,18 @@
+Écran 16 (588x1278)
+icône ← «  Retour » @ 74,36
+texte « Remix » @ 179,36
+titre « SÉPARER UNE CHANSON » @ 214,135
+bouton « ? » @ 364,135
+texte « Lecture de « Ma chanson préférée »… » @ 259,187
+bouton « Annuler » @ 294,283
+titre « Ma chanson préférée » @ 174,408
+icône (poubelle) @ 510,421
+texte « 0:40 · 120 BPM · La mineur » @ 163,439
+bouton (étincelles) « Faire un morceau avec cette chanson » @ 294,508
+texte « Autres choix… » @ 294,595
+bouton ▶ «  Écouter » @ 138,679
+texte « Allume ou coupe chaque piste, même en pleine lecture. » @ 396,679
+bouton « Batterie » [état « Coupée »] @ 102,769
+bouton « Basse » [état « Coupée »] @ 230,769
+bouton « Reste » [état « Coupée »] @ 358,769
+bouton « Voix » [état « Coupée »] @ 486,769

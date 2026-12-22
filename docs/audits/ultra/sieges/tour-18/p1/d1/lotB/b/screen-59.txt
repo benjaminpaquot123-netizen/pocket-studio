@@ -1,0 +1,7 @@
+Écran 59 (588x1278)
+texte « Dans quel morceau ? » @ 216,300
+icône (dossier ouvert) « Ma chanson préférée 2 morceau ouvert · 120 BPM · a déjà une chanson : elle sera remplacée » @ 294,415
+icône (dossier ouvert) « Ma chanson préférée 120 BPM · a déjà une chanson : elle sera remplacée » @ 294,562
+icône (dossier ouvert) « Mon projet 1 120 BPM » @ 294,702
+icône (dossier ouvert) « Mon premier rythme 120 BPM » @ 294,834
+icône ← «  Retour » @ 483,966

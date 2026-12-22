@@ -1,0 +1,19 @@
+Écran 14 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Neurofunk Bass music · 174 BPM La drum & bass la plus sombre, façon science-fiction : une batterie sèche comme une machine et une basse qui rugit et se tord sans arrêt. Pour l'idée : Noisia – Stigma (2010) » [coupé] @ 294,172
+bouton « Jungle Bass music · 165 BPM L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae. Pour l'idée : M-Beat feat. General Levy – Incredible (1994) » @ 294,282
+icône ▶ @ 57,234
+bouton « Riddim Bass music · 140 BPM Le dubstep réduit à l'essentiel : une basse qui grogne comme un robot répète la même petite formule, entre des silences. La batterie tape à mi-vitesse : on la sent deux fois plus lente que son tempo. Pour l'idée : Marshmello & Svdden Death – Sell Out (2019) » @ 294,480
+icône ▶ @ 57,432
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 294,627
+bouton ♪ « Autres 4 styles » ⌃ [état « ouvert »] @ 294,723
+bouton « Reggaeton 96 BPM Le rythme latino qui fait danser partout : le « boum-tchi-boum-tchi » du dembow, une basse ronde et des accords qui chaloupent. Pour l'idée : Bad Bunny – Tití Me Preguntó (2022) » @ 294,870
+icône ▶ @ 57,822
+bouton « Afrobeats 105 BPM La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées. Pour l'idée : Rema & Selena Gomez – Calm Down (2022) » @ 294,1068
+icône ▶ @ 57,1020
+bouton « Synthwave 105 BPM Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. Pour l'idée : The Weeknd – Blinding Lights (2019) » [coupé] @ 294,1225
+icône ▶ @ 57,1218

@@ -1,0 +1,428 @@
+#0 SIEGE lang=hi device=phone font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=22.0 simule_s=2.4 jvm_s=39.5 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 50e168d43d | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 294 426
+#1 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=1 target="welcome_guided « मेरे लिए एक ट्रैक बनाओ »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,426 more="main d'une main, la droite, écran 588x1278"
+#2 ROUTE welcome | MODE simple | EMPREINTE 602e5d04b9 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 440 485
+#2 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=2 target="welcome_guided « मेरे लिए एक ट्रैक बनाओ »" found=oui covered_by=- bounds=- why=hors-de-portee at=440,485 more="main d'une main, la droite, écran 588x1278"
+#3 ROUTE welcome | MODE simple | EMPREINTE 602e5d04b9 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 400 700 400 1000
+#3 DOIGT rien
+#4 ROUTE welcome | MODE simple | EMPREINTE 50e168d43d | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 501 1164
+#4 DOIGT scroll_hint « ↓ 4 और »
+#5 ROUTE welcome | MODE simple | EMPREINTE 176d94d8ad | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 440 720
+#5 DOIGT welcome_demo « एक डेमो सुनो »
+#6 ROUTE mode_step | MODE simple | EMPREINTE b8f9ad4b5a | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 440 690
+#6 DOIGT mode_card_simple « सिंपल »
+#7 ROUTE dialogue:demo_ready | MODE simple | EMPREINTE 0a667e0695 | project=p-2f09feca no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 346 724
+#7 DOIGT dans:demo_ready « बाद में »
+#8 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1e7fbc7f5f | project=p-2f09feca no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 516 1055
+#8 DOIGT thumb_more « और विकल्प »
+#9 ROUTE plus | MODE simple | EMPREINTE e57a94b02d | project=p-2f09feca no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 340 425
+#9 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=9 target="plus_projects « मेरे प्रोजेक्ट »" found=oui covered_by=- bounds=- why=hors-de-portee at=340,425 more="main d'une main, la droite, écran 588x1278"
+#10 ROUTE plus | MODE simple | EMPREINTE 2fe402040d | project=p-2f09feca no tuto
+#10 SON Son : rien ne joue.
+#10 > retour
+#10 RETOUR
+#11 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1e7fbc7f5f | project=p-2f09feca no tuto
+#11 SON Son : rien ne joue.
+#11 > retour
+#11 RETOUR
+#12 ROUTE launch | MODE simple | EMPREINTE d3551ba9fd | project=p-2f09feca no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « सिंपल » 4.37:1 (needs 4.5:1, 13 sp)
+#12 > touche 470 560
+#12 DOIGT launch_new « नया गाना »
+#13 ROUTE dialogue:new_project | MODE simple | EMPREINTE 27c4551148 | project=p-2f09feca no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 470 540
+#13 DOIGT starter_wizard « मेरे लिए एक ट्रैक बनाओ »
+#14 ROUTE dialogue:wizard | MODE simple | EMPREINTE 38591fbb1d | project=p-2f09feca no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 450 811
+#14 DOIGT wizard_family_Autres « बाकी »
+#15 ROUTE dialogue:wizard | MODE simple | EMPREINTE 6914f395d5 | project=p-2f09feca no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CUT « आइडिया के लिए: Rema & Selena Gomez – Calm Down (2022) » ellipsized (« … »)
+#15 LAYOUT CUT « 80s का साउंड फिर से फ़ैशन में (Stranger Things, Blinding Lights): गूँजता बहुत बड़ा स्नेयर, बिना रुके धड़कता बेस और लूप में घूमते सिंथ नोट्स। » ellipsized (« … »)
+#15 > touche 350 1090
+#15 DOIGT wizard_style_afrobeats « Afrobeats »
+#16 ROUTE dialogue:wizard | MODE simple | EMPREINTE 5a46eb9044 | project=p-2f09feca no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 322 1186
+#16 DOIGT wizard_style_play_afrobeats «  बनाओ और सुनो »
+#17 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 37df9022e8 | project=p-c0a3bed2 no tuto
+#17 SON Son : le morceau joue (partie « B »).
+#17 > touche 440 858
+#17 DOIGT guide_bar « गाइड »
+#18 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 0012546862 | project=p-c0a3bed2 no tuto
+#18 SON Son : le morceau joue (partie « B »).
+#18 > glisse 350 830 350 380
+#18 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=18 target="simple_alone_drums « “ड्रम्स” को अकेले, बार-बार सुनो »" found=oui covered_by=- bounds=- why=hors-de-portee at=350,380 more="main d'une main, la droite, écran 588x1278"
+#19 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE fc1d83d34b | project=p-c0a3bed2 no tuto
+#19 SON Son : le morceau joue (partie « B »).
+#19 > glisse 440 950 440 560
+#19 DOIGT simple_alone_inst:4 « “डबल” को अकेले, बार-बार सुनो »
+#20 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE d78495d3ea | project=p-c0a3bed2 no tuto
+#20 SON Son : le morceau joue (partie « B »).
+#20 > glisse 440 950 440 560
+#20 DOIGT rien
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE fcea9a10f6 | project=p-c0a3bed2 no tuto
+#21 SON Son : le morceau joue (partie « B »).
+#21 > glisse 440 950 440 560
+#21 DOIGT song_chords « गाने के कॉर्ड्स »
+#22 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5bd7386d3c | project=p-c0a3bed2 no tuto
+#22 SON Son : le morceau joue (partie « B »).
+#22 > glisse 440 940 440 550
+#22 DOIGT rien
+#23 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 47b6e4db1b | project=p-c0a3bed2 no tuto
+#23 SON Son : le morceau joue (partie « B »).
+#23 LAYOUT CONTRAST « 8 बार  ·  बज रहा है » 3.52:1 (needs 4.5:1, 14 sp)
+#23 > glisse 440 940 440 550
+#23 DOIGT song_section_arrow_3
+#24 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 817d388837 | project=p-c0a3bed2 no tuto
+#24 SON Son : le morceau joue (partie « B »).
+#24 > glisse 440 940 440 550
+#24 DOIGT part_open_10 « E · प्री-कोरस »
+#25 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7d1be665ba | project=p-c0a3bed2 no tuto
+#25 SON Son : le morceau joue (partie « B »).
+#25 > glisse 440 940 440 550
+#25 DOIGT song_section_arrow_16
+#26 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e3725313ed | project=p-c0a3bed2 no tuto
+#26 SON Son : le morceau joue (partie « B »).
+#26 > touche 170 862
+#26 DOIGT add_part_2 « + C · मुखड़ा »
+#27 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aaf6675d9e | project=p-c0a3bed2 no tuto
+#27 SON Son : le morceau joue (partie « E »).
+#27 > glisse 440 560 440 870
+#27 DOIGT add_part_7 « + H · मुखड़ा 3 »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 28506d4315 | project=p-c0a3bed2 no tuto
+#28 SON Son : le morceau joue (partie « E »).
+#28 LAYOUT CONTRAST « + I · अंत » 3.35:1 (needs 4.5:1, 14 sp)
+#28 > touche 534 1158
+#28 DOIGT tab_simple_Envoyer « शेयर करो »
+#29 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE e8e9715a33 | project=p-c0a3bed2 no tuto
+#29 SON Son : le morceau joue (partie « E »).
+#29 > glisse 440 940 440 550
+#29 DOIGT rien
+#30 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 21e2dbee0d | project=p-c0a3bed2 no tuto
+#30 SON Son : le morceau joue (partie « E »).
+#30 > glisse 540 830 540 540
+#30 DOIGT rien
+#31 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 52c53a1510 | project=p-c0a3bed2 no tuto
+#31 SON Son : le morceau joue (partie « E »).
+#31 > glisse 300 830 300 620
+#31 DOIGT rien
+#32 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE ddf892fdc0 | project=p-c0a3bed2 no tuto
+#32 SON Son : le morceau joue (partie « C »).
+#32 > glisse 555 605 555 510
+#32 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=32 target="share_rename_project « गाने का नाम भी बदलें »" found=oui covered_by=- bounds=- why=hors-de-portee at=555,510 more="main d'une main, la droite, écran 588x1278"
+#33 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c98bb5e52a | project=p-c0a3bed2 no tuto
+#33 SON Son : le morceau joue (partie « C »).
+#33 > glisse 480 606 480 535
+#33 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=33 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=480,535 more="main d'une main, la droite, écran 588x1278"
+#34 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c98bb5e52a | project=p-c0a3bed2 no tuto
+#34 SON Son : le morceau joue (partie « C »).
+#34 > glisse 530 612 530 548
+#34 DOIGT share_target_AUTO « ऑटो (स्टाइल) »
+#35 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 6916bc3ef1 | project=p-c0a3bed2 no tuto
+#35 SON Son : le morceau joue (partie « C »).
+#35 > glisse 530 613 530 547
+#35 DOIGT rien
+#36 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 921fbf5066 | project=p-c0a3bed2 no tuto
+#36 SON Son : le morceau joue (partie « C »).
+#36 > glisse 530 613 530 547
+#36 DOIGT rien (texte « सब तैयार: कोई सोलो ऑन नहीं छूटा, कोई ट्र »)
+#37 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE e4b64fdb92 | project=p-c0a3bed2 no tuto
+#37 SON Son : le morceau joue (partie « C »).
+#37 > glisse 530 613 530 547
+#37 DOIGT share_video «   सोशल मीडिया के लिए वीडियो · 30 s »
+#38 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 0d1972dde3 | project=p-c0a3bed2 no tuto
+#38 SON Son : le morceau joue (partie « C »).
+#38 LAYOUT CONTRAST « 23 हिस्से · 9 अलग पार्ट » 2.04:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST «  रोको » 3.53:1 (needs 4.5:1, 14 sp)
+#38 > glisse 530 613 530 547
+#38 DOIGT share_video «   सोशल मीडिया के लिए वीडियो · 30 s »
+#39 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE c140918456 | project=p-c0a3bed2 no tuto
+#39 SON Son : le morceau joue (partie « C »).
+#39 > touche 450 560
+#39 DOIGT share_video «   सोशल मीडिया के लिए वीडियो · 30 s »
+#40 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 28c219f146 | project=p-c0a3bed2 no tuto
+#40 SON Son : le morceau joue (partie « C »).
+#40 LAYOUT OVERLAP « सोशल मीडिया के लिए वीडियो » over the touchable « पैनल बंद करें » (257 x 31 dp)
+#40 LAYOUT OVERLAP « एक कॉपी Movies › BenStudio में जाती है। » over the touchable « पैनल बंद करें » (216 x 18 dp)
+#40 LAYOUT OVERLAP « कौन सा पार्ट? » over the touchable « पैनल बंद करें » (69 x 20 dp)
+#40 LAYOUT OVERLAP « 1. इंट्रो » over the touchable « पैनल बंद करें » (33 x 20 dp)
+#40 LAYOUT OVERLAP « 2. अंतरा · तुम्हारी आवाज़ » over the touchable « पैनल बंद करें » (138 x 20 dp)
+#40 LAYOUT OVERLAP « 3. प्री-कोरस » over the touchable « पैनल बंद करें » (67 x 20 dp)
+#40 LAYOUT OVERLAP « 15 s » over the touchable « पैनल बंद करें » (26 x 20 dp)
+#40 LAYOUT OVERLAP « 30 s » over the touchable « पैनल बंद करें » (30 x 20 dp)
+#40 LAYOUT OVERLAP « 60 s » over the touchable « पैनल बंद करें » (30 x 20 dp)
+#40 LAYOUT OVERLAP «   वीडियो बनाओ » over the touchable « पैनल बंद करें » (100 x 24 dp)
+#40 LAYOUT OVERLAP « आमतौर पर एक मिनट से कम। » over the touchable « पैनल बंद करें » (137 x 18 dp)
+#40 > glisse 480 987 200 987
+#40 DOIGT dans:video_parts « 3. प्री-कोरस »
+#41 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE ba40acb9ba | project=p-c0a3bed2 no tuto
+#41 SON Son : le morceau joue (partie « C »).
+#41 LAYOUT OVERLAP « 2. अंतरा · तुम्हारी आवाज़ » over the touchable « पैनल बंद करें » (48 x 20 dp)
+#41 LAYOUT OVERLAP « 4. मुखड़ा » over the touchable « पैनल बंद करें » (52 x 20 dp)
+#41 LAYOUT OVERLAP « 5. मुखड़ा » over the touchable « पैनल बंद करें » (52 x 20 dp)
+#41 > touche 358 987
+#41 DOIGT dans:video_parts « 4. मुखड़ा »
+#42 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE d2c34aea68 | project=p-c0a3bed2 no tuto
+#42 SON Son : le morceau joue (partie « C »).
+#42 > touche 85 1077
+#42 DOIGT dans:video_lengths « 15 s »
+#43 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 61968e0705 | project=p-c0a3bed2 no tuto
+#43 SON Son : le morceau joue (partie « F »).
+#43 > touche 294 1173
+#43 DOIGT video_create «   वीडियो बनाओ »
+#44 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 57f2cc168b | project=p-c0a3bed2 no tuto
+#44 SON Son : le morceau joue (partie « F »).
+#44 LAYOUT OVERLAP « “मुखड़ा” के आस-पास 15 सेकंड » over the touchable « पैनल बंद करें » (176 x 20 dp)
+#44 LAYOUT OVERLAP « वर्टिकल (9:16) stories, TikTok या Reels के लिए: वेवफ़ॉर्म, पार्ट्स के नाम, तुम्हारा टाइटल। » over the touchable « पैनल बंद करें » (199 x 60 dp)
+#44 LAYOUT OVERLAP « रद्द करो » over the touchable « पैनल बंद करें » (39 x 20 dp)
+#44 > touche 294 1224
+#44 DOIGT video_cancel « रद्द करो »
+#45 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE ae8cf8f794 | project=p-c0a3bed2 no tuto
+#45 SON Son : le morceau joue (partie « F »).
+#45 > touche 175 1077
+#45 DOIGT dans:video_lengths « 30 s »
+#46 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE fdd29ebf4e | project=p-c0a3bed2 no tuto
+#46 SON Son : le morceau joue (partie « F »).
+#46 > touche 294 1173
+#46 DOIGT video_create «   वीडियो बनाओ »
+#47 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 7e6c0afd73 | project=p-c0a3bed2 no tuto
+#47 SON Son : le morceau joue (partie « F »).
+#47 LAYOUT OVERLAP « “मुखड़ा” के आस-पास 30 सेकंड » over the touchable « पैनल बंद करें » (179 x 20 dp)
+#47 LAYOUT OVERLAP « तुम्हारे वीडियो की आवाज़ बना रहा हूँ: 7 %. » over the touchable « पैनल बंद करें » (219 x 20 dp)
+#47 > attends 20
+#48 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 735aaf2b40 | project=p-c0a3bed2 no tuto
+#48 SON Son : le morceau joue (partie « B »).
+#48 LAYOUT OVERLAP « तुम्हारे वीडियो की आवाज़ बना रहा हूँ: 36 %. » over the touchable « पैनल बंद करें » (229 x 20 dp)
+#48 > retour
+#48 RETOUR
+#49 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 91685a5193 | project=p-c0a3bed2 no tuto
+#49 SON Son : le morceau joue (partie « B »).
+#49 > attends 60
+#50 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 907e31d927 | project=p-c0a3bed2 no tuto
+#50 SON Son : le morceau joue (partie « C »).
+#50 > retour
+#50 RETOUR
+#51 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 907e31d927 | project=p-c0a3bed2 no tuto
+#51 SON Son : le morceau joue (partie « C »).
+#51 > touche 450 888
+#51 DOIGT #3183 « पैनल बंद करें »
+#52 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 907e31d927 | project=p-c0a3bed2 no tuto
+#52 SON Son : le morceau joue (partie « C »).
+#52 > attends 30
+#53 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 907e31d927 | project=p-c0a3bed2 no tuto
+#53 SON Son : le morceau joue (partie « C »).
+#53 > touche 54 1158
+#53 DOIGT #3183 « पैनल बंद करें »
+#54 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 907e31d927 | project=p-c0a3bed2 no tuto
+#54 SON Son : le morceau joue (partie « C »).
+#54 > touche 294 1062
+#54 DOIGT #3183 « पैनल बंद करें »
+#55 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 907e31d927 | project=p-c0a3bed2 no tuto
+#55 SON Son : le morceau joue (partie « C »).
+#55 > attends 120
+#56 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 907e31d927 | project=p-c0a3bed2 no tuto
+#56 SON Son : le morceau joue (partie « C »).
+#56 > attends 120
+#56 PARTAGE Afrobeats-video-20261222-151121.mp4
+#57 ROUTE dialogue:« वीडियो शेयर करो · Afrobeats-vi » | MODE simple | EMPREINTE 7e12e1bbf5 | project=p-c0a3bed2 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 400 560
+#57 DOIGT vue « WhatsApp »
+#58 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE b142962d4c | project=p-c0a3bed2 no tuto
+#58 SON Son : rien ne joue.
+#58 > attends 3
+#59 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 7a21929d24 | project=p-c0a3bed2 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 450 890
+#59 DOIGT #3183 « पैनल बंद करें »
+#60 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1e4961f64a | project=p-c0a3bed2 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 450 560
+#60 DOIGT share_video «   सोशल मीडिया के लिए वीडियो · 30 s »
+#61 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 7efbc25b22 | project=p-c0a3bed2 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 85 1077
+#61 DOIGT dans:video_lengths « 15 s »
+#62 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE c19fbb786a | project=p-c0a3bed2 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 294 1173
+#62 DOIGT video_create «   वीडियो बनाओ »
+#63 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 73b58249cb | project=p-c0a3bed2 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT OVERLAP « तुम्हारे वीडियो की आवाज़ बना रहा हूँ: 6 %. » over the touchable « पैनल बंद करें » (220 x 20 dp)
+#63 > attends 60
+#64 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 0f5d046316 | project=p-c0a3bed2 no tuto
+#64 SON Son : rien ne joue.
+#64 > attends 60
+#65 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 0f5d046316 | project=p-c0a3bed2 no tuto
+#65 SON Son : rien ne joue.
+#65 > attends 60
+#66 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE cd58928eef | project=p-c0a3bed2 no tuto
+#66 SON Son : rien ne joue.
+#66 > attends 60
+#66 PARTAGE Afrobeats-video-20261222-151419.mp4
+#67 ROUTE dialogue:« वीडियो शेयर करो · Afrobeats-vi » | MODE simple | EMPREINTE 3f30a5d39f | project=p-c0a3bed2 no tuto
+#67 SON Son : rien ne joue.
+#67 > retour
+#67 RETOUR
+#68 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE b600dc2964 | project=p-c0a3bed2 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « तुम्हारा वीडियो तैयार है। » over the touchable « पैनल बंद करें » (117 x 20 dp)
+#68 LAYOUT OVERLAP «   वीडियो शेयर करो » over the touchable « पैनल बंद करें » (116 x 24 dp)
+#68 LAYOUT OVERLAP « एक और बनाओ » over the touchable « पैनल बंद करें » (86 x 20 dp)
+#68 > touche 294 1128
+#68 DOIGT video_share «   वीडियो शेयर करो »
+#68 PARTAGE Afrobeats-video-20261222-151419.mp4
+#69 ROUTE dialogue:« वीडियो शेयर करो · Afrobeats-vi » | MODE simple | EMPREINTE 3f30a5d39f | project=p-c0a3bed2 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 350 617
+#69 DOIGT vue « Messages »
+#70 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 483be9f162 | project=p-c0a3bed2 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 522 667
+#70 DOIGT video_close
+#71 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1e4961f64a | project=p-c0a3bed2 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 450 560
+#71 DOIGT share_video «   सोशल मीडिया के लिए वीडियो · 30 s »
+#72 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE c19fbb786a | project=p-c0a3bed2 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 85 1077
+#72 DOIGT dans:video_lengths « 15 s »
+#73 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE c19fbb786a | project=p-c0a3bed2 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 294 1173
+#73 DOIGT video_create «   वीडियो बनाओ »
+#74 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 617bdcd760 | project=p-c0a3bed2 no tuto
+#74 SON Son : rien ne joue.
+#74 > retour
+#74 RETOUR
+#75 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 7a21929d24 | project=p-c0a3bed2 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 54 1158
+#75 DOIGT #4092 « पैनल बंद करें »
+#76 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 7a21929d24 | project=p-c0a3bed2 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 450 888
+#76 DOIGT #4092 « पैनल बंद करें »
+#77 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 7a21929d24 | project=p-c0a3bed2 no tuto
+#77 SON Son : rien ne joue.
+#77 > attends 120
+#78 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE 7a21929d24 | project=p-c0a3bed2 no tuto
+#78 SON Son : rien ne joue.
+#78 > attends 60
+#78 PARTAGE Afrobeats-video-20261222-151648.mp4
+#79 ROUTE dialogue:« वीडियो शेयर करो · Afrobeats-vi » | MODE simple | EMPREINTE 2ec32eb968 | project=p-c0a3bed2 no tuto
+#79 SON Son : rien ne joue.
+#79 > retour
+#79 RETOUR
+#80 ROUTE dialogue:« सोशल मीडिया के लिए वीडियो » | MODE simple | EMPREINTE ae3bfb5c67 | project=p-c0a3bed2 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 350 1200
+#80 DOIGT #4092 « पैनल बंद करें »
+#81 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1e4961f64a | project=p-c0a3bed2 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 430 606
+#81 DOIGT share_other « और फ़ाइलें »
+#82 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0f1a03415c | project=p-c0a3bed2 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 200 772
+#82 DOIGT export_target_STREAMING « स्ट्रीमिंग · −14 LUFS »
+#83 ROUTE console/tab_Mix | MODE pro | EMPREINTE e6e32c5870 | project=p-c0a3bed2 no tuto
+#83 SON Son : rien ne joue.
+#83 > glisse 440 940 440 560
+#83 DOIGT rien
+#84 ROUTE console/tab_Mix | MODE pro | EMPREINTE eedf49cb35 | project=p-c0a3bed2 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 350 807
+#84 DOIGT export « गाने की फ़ाइल बनाओ »
+#85 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7f9cdfbcfb | project=p-c0a3bed2 no tuto
+#85 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#85 > attends 60
+#86 ROUTE console/tab_Mix | MODE pro | EMPREINTE 25a92974ca | project=p-c0a3bed2 no tuto
+#86 SON Son : rien ne joue.
+#86 > glisse 440 600 440 800
+#86 DOIGT rien (texte « पूरे गाने पर −14 LUFS: वह लाउडनेस जिस पर »)
+#87 ROUTE console/tab_Mix | MODE pro | EMPREINTE d8f74242d1 | project=p-c0a3bed2 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 390 644
+#87 DOIGT export_target_CLUB « क्लब · −8 LUFS »
+#88 ROUTE console/tab_Mix | MODE pro | EMPREINTE c98b8a9e55 | project=p-c0a3bed2 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « लंबा (8 s) » 3.62:1 (needs 4.5:1, 14 sp)
+#88 > glisse 440 900 440 700
+#88 DOIGT rien
+#89 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6a431a51e6 | project=p-c0a3bed2 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 350 930
+#89 DOIGT export « गाने की फ़ाइल बनाओ »
+#90 ROUTE console/tab_Mix | MODE pro | EMPREINTE 08e1008422 | project=p-c0a3bed2 no tuto
+#90 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#90 > attends 60
+#91 ROUTE console/tab_Mix | MODE pro | EMPREINTE 788ac251bc | project=p-c0a3bed2 no tuto
+#91 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#91 > glisse 440 900 440 650
+#91 DOIGT export_cancel « रद्द करो »
+#92 ROUTE console/tab_Mix | MODE pro | EMPREINTE 788ac251bc | project=p-c0a3bed2 no tuto
+#92 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#92 > attends 20
+#93 ROUTE console/tab_Mix | MODE pro | EMPREINTE ab71b8c825 | project=p-c0a3bed2 no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 440 900 440 650
+#93 DOIGT share « शेयर करो »
+#94 ROUTE console/tab_Mix | MODE pro | EMPREINTE a234740d8a | project=p-c0a3bed2 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 400 870
+#94 DOIGT export_my_exports « मेरी फ़ाइलें »
+#95 ROUTE dialogue:my_exports | MODE pro | EMPREINTE be77d7179f | project=p-c0a3bed2 no tuto
+#95 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#95 LAYOUT CONTRAST « 22 दिस॰ 2026, 3:22 pm · 38.5 MB » 2.83:1 (needs 4.5:1, 13 sp)
+#95 LAYOUT CONTRAST « बंद करो » 1.64:1 (needs 4.5:1, 14 sp)
+#95 > touche 502 983
+#95 DOIGT my_exports_close « बंद करो »
+#96 ROUTE console/tab_Mix | MODE pro | EMPREINTE a234740d8a | project=p-c0a3bed2 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 414 1158
+#96 DOIGT tab_Live « Live »
+#97 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 1ad0f28e9b | project=p-c0a3bed2 no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT OVERLAP « डबल » over the touchable « बाकी ट्रैक्स देखो » (14 x 12 dp)
+#97 LAYOUT CONTRAST « नया वर्ज़न » 3.75:1 (needs 4.5:1, 13 sp)
+#97 LAYOUT CONTRAST « Acid 303 » 3.36:1 (needs 4.5:1, 13 sp)
+#97 LAYOUT TARGET « बाकी ट्रैक्स देखो » 24 x 20 dp (touch 48 x 48)
+#97 > retour
+#97 RETOUR
+#98 ROUTE console/tab_Mix | MODE pro | EMPREINTE 825772bd7f | project=p-c0a3bed2 no tuto
+#98 SON Son : rien ne joue.
+#98 > fin
+#98 BENCH-VERDICT ok where=seat.fin
+#98 FIN : fin

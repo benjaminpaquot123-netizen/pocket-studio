@@ -1,0 +1,81 @@
+Écran 41 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 230,42
+texte « Pro » @ 487,42
+bouton « A » ▾ @ 562,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône (flèches en boucle) « A loop birama 1/1 » [désactivé] @ 235,114
+bouton « ? » @ 855,114
+onglet « Drum 16 pad » @ 71,186
+onglet « Vokal Mikrofon » @ 210,186
+onglet « Remix Pisahkan » @ 361,186
+bouton « Synth » ⋮ @ 514,186
+icône ♪ « Suara » @ 655,186
+bouton « Efek » @ 784,186
+bouton + «  Trek » [coupé] @ 865,186
+image → @ 889,187
+texte « Bagian: A » @ 68,249
+bouton « Keyboard » [sélectionné] @ 91,324
+bouton « Not » @ 217,324
+icône (poubelle et traits) «  Kosongkan » [désactivé] @ 789,324
+bouton ● «  Rekam melodiku » @ 192,417
+icône (chronomètre) «  1 » @ 422,417
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » @ 652,417
+bouton « ? » @ 860,417
+icône − @ 674,534
+icône + @ 822,534
+texte « Oktaf 4 » @ 748,534
+titre « KEYBOARD » @ 143,534
+bouton « ? » @ 223,534
+bouton « Akor » @ 90,618
+bouton « Pad akor » @ 217,618
+bouton « 2 oktaf » [sélectionné] @ 102,702
+bouton « 1 oktaf » @ 230,702
+bouton « Tangga nada » @ 388,702
+bouton « C » @ 71,892
+bouton @ 100,837
+bouton @ 129,892
+bouton @ 158,837
+bouton @ 187,892
+bouton @ 245,892
+bouton @ 274,837
+bouton @ 303,892
+bouton @ 333,837
+bouton @ 361,892
+bouton @ 391,837
+bouton @ 419,892
+bouton « C » @ 477,892
+bouton @ 508,837
+bouton @ 535,892
+bouton @ 566,837
+bouton @ 593,892
+bouton @ 651,892
+bouton @ 682,837
+bouton @ 709,892
+bouton @ 741,837
+bouton @ 767,892
+bouton @ 799,837
+bouton @ 825,892
+texte « Bend » @ 81,1083
+curseur [état « 0,0 semiton », à 50 %, poignée @ 493,1083] @ 493,1083
+texte « Mod. » @ 81,1155
+curseur [état « 0% », à 0 %, poignée @ 135,1155] @ 493,1155
+bouton (boussole) « Panduan  · Durasi dan grid 8 birama 4 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ■ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Suara » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

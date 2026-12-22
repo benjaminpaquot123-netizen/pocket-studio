@@ -1,0 +1,57 @@
+Écran 41 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « Reff loop birama 4/8 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+bouton « Akor lagu E · Intro 2, J · Akhir Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm A · Intro, B · Groove, R · Reff, C · Drop, H · Drop 2, D · Break, I · Drop 3 Fm  Fm  B♭  B♭  Fm  Fm  B♭  B♭ F · Build-up, G · Build-up 2 Fm  Fm  B♭  B♭ Sentuh untuk mengganti akor seluruh lagu. » [coupé] @ 308,256
+icône ▶ @ 78,422
+texte « A · Intro 16 birama  ·  Lihat bagian (3) » @ 272,422
+icône ⌄ @ 466,422
+icône ⋮ @ 538,422
+icône ▶ @ 78,518
+texte « B · Groove 8 birama » @ 206,518
+icône − [désactivé] @ 334,518
+icône + @ 466,518
+icône ⋮ @ 538,518
+texte « × 1 » @ 400,518
+icône ▶ @ 78,614
+texte « R · Reff 8 birama » @ 206,614
+icône − [désactivé] @ 334,614
+icône + @ 466,614
+icône ⋮ @ 538,614
+texte « × 1 » @ 400,614
+icône ▶ @ 78,710
+texte « F · Build-up 8 birama  ·  Lihat bagian (2) » @ 272,710
+icône ⌄ @ 466,710
+icône ⋮ @ 538,710
+icône ▶ @ 78,806
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,806
+icône ⌄ @ 466,806
+icône ⋮ @ 538,806
+icône ▶ @ 78,902
+texte « D · Break 8 birama  ·  Lihat bagian (2) » @ 272,902
+icône ⌄ @ 466,902
+icône ⋮ @ 538,902
+icône ▶ @ 78,998
+texte « F · Build-up 8 birama  ·  Lihat bagian (2) » @ 272,998
+icône ⌄ @ 466,998
+icône ⋮ @ 538,998
+bouton (boussole) « Panduan  · Ganti satu suara 27 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+icône ↷ « Ulangi » @ 190,1155
+bouton ▶ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

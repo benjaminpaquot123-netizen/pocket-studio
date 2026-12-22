@@ -1,0 +1,55 @@
+Écran 72 (588x1278)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ■ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+icône (flèches en boucle) « A em loop comp. 1/1 » [désactivé] @ 249,114
+bouton « ? » @ 543,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Loop ácido » @ 231,183
+onglet « Voz Microfone » @ 398,183
+onglet « Remix Separar » [coupé] @ 526,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+bouton « Kick 31 FX » @ 84,324
+bouton « Kick 2 » @ 224,324
+bouton « Caixa » @ 364,324
+bouton « Caixa 2 » @ 504,324
+bouton « Clap » @ 84,414
+bouton « Hi-hat » @ 224,414
+bouton « Hi-hat aberto » @ 364,414
+bouton « Tom grave » @ 504,414
+bouton « Tom médio » @ 84,504
+bouton « Tom agudo » @ 224,504
+bouton « Rim » @ 364,504
+bouton « Cowbell » @ 504,504
+bouton « Prato » @ 84,594
+bouton « Shaker » @ 224,594
+bouton « Conga » @ 364,594
+bouton « Zap » @ 504,594
+texte « Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som. FX: o pad tem efeitos próprios. » @ 432,696
+bouton « Kit: Personalizado » ▾ @ 150,696
+bouton ● «  Gravar meus pads » @ 128,804
+icône (chronomètre) «  1 » @ 293,804
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » @ 459,804
+titre « PASSOS: HI-HAT » @ 172,917
+bouton « ? » @ 280,917
+bouton « Todos os pads » @ 446,918
+bouton (boussole) « Guia  · Faça uma segunda parte 31 % » ⌃ [état « recolhido »] @ 294,990
+icône (dossier ouvert) « Músicas » @ 48,1062
+icône ↶ « Desfazer » @ 144,1062
+icône ↷ « Refazer » [désactivé] @ 233,1062
+bouton ■ « a música » @ 323,1062
+texte « 100 Andamento » @ 422,1062
+icône (trois points reliés) « Compartilhar » @ 528,1062
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mais » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

@@ -1,0 +1,6 @@
+Écran 102 (1920x1200)
+texte « Mode de ce morceau » @ 758,291
+texte « Ton morceau ne change pas : seuls les écrans et les mots changent. Il garde le mode choisi. » @ 960,382
+bouton « Simple Pour débuter : 5 onglets, de gros boutons et des mots de tous les jours. » @ 960,545
+bouton « Pro En ce moment Pour aller loin : tous les outils, structure, sons, mix et live. » @ 960,762
+texte « Fermer » @ 1288,910

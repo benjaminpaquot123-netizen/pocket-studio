@@ -1,0 +1,10 @@
+lang=nl
+device=phone411
+font=130
+mode=simple
+theme=night
+main=une
+gestes.max=120
+mission=simple
+timeout.minutes=30
+niveau=2

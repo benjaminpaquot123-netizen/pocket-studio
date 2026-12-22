@@ -1,0 +1,41 @@
+Écran 33 (588x1278)
+texte « Découper la chanson » @ 246,37
+bouton « ? » @ 436,36
+bouton ▶ @ 528,51
+icône ← @ 42,51
+texte « Ma chanson préférée · 0:40 » @ 215,73
+texte « Place Début et Fin, puis mets ce bout sur un pad ou dans le morceau. » @ 294,168
+dessin [état « 0:04.00 »] @ 82,345
+dessin [état « 0:07.00 »] @ 394,345
+bouton ✂ « Un bout » ▾ @ 131,528
+bouton (aimant) « Au temps » ▾ @ 365,528
+icône ↶ [désactivé] @ 534,528
+bouton (barre, onglet à gauche) « Début ici » @ 84,624
+bouton (barre, onglet à droite) « Fin ici » @ 227,624
+bouton (casque) « Écouter le bout 6 temps · 0:03.0 » @ 436,624
+bouton « Voix » [sélectionné] @ 72,720
+bouton « Batterie » @ 208,720
+bouton « Basse » @ 353,720
+bouton « Reste » @ 488,720
+texte « « Voix 1 » est sur une nouvelle piste audio, à la mesure 3, dans « A ». » @ 207,846
+texte « Voir » @ 421,846
+texte « OK » @ 508,846
+bouton (quatre carrés) « Sur un pad » @ 118,948
+bouton (bandes empilées) « Dans le morceau » @ 294,948
+bouton (bandes) « Dans le Live » @ 470,948
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 131,1062
+icône ↷ « Rétablir » [désactivé] @ 196,1062
+bouton ▶ « le morceau » @ 279,1062
+texte « 120 Tempo » @ 377,1062
+icône (trois points reliés) « Partager » @ 457,1062
+icône (boussole) « Guide 5 % » [état « replié »] @ 536,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

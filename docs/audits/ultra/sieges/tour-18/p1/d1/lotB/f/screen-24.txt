@@ -1,0 +1,21 @@
+Écran 24 (588x1278)
+dessin @ 294,242
+bouton « Fechar » @ 492,314
+texte « Pad 1 · Kick 2 (pad 1) » @ 213,314
+bouton ▶ « Ouvir sozinho » @ 141,401
+texte « Som » @ 47,467
+bouton « Som original » @ 156,539
+bouton « Kick » @ 432,539
+bouton « Kick 2 » @ 156,635
+bouton (notes sur une pile) « Todos os sons… » @ 432,635
+texte « Volume do pad » @ 269,707
+texte « 89% » @ 539,707
+curseur [état « 89% », à 88 %, poignée @ 499,773] @ 294,773
+texte « Pan do pad » @ 270,839
+texte « E 30 » @ 540,839
+curseur [état « E 30 », à 35 %, poignée @ 219,905] @ 294,905
+bouton « Silenciar este pad » @ 140,992
+bouton « ? » @ 140,1064
+texte « Camadas » @ 71,1065
+texte « Batida forte: outro som. O som do pad fica com as batidas leves. » @ 294,1128
+bouton « Adicionar uma camada » @ 178,1206

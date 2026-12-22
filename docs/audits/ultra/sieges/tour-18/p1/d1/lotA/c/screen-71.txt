@@ -1,0 +1,4 @@
+Écran 71 (900x1509)
+texte « Çaldığımı kaydet » @ 222,626
+texte « Pad'lerde çaldığını tam ölçüler halinde kaydeder; sonra boş bir pad'e ya da Live'daki bir bloğa koy. Üstteki REC, bütün performansını kaydedip şarkı yapar. » @ 450,738
+texte « Anladım » @ 760,872

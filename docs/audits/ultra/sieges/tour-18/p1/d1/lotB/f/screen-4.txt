@@ -1,0 +1,19 @@
+Écran 4 (588x1278)
+texte « Trocar o som » @ 127,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Para o pad 1 (Kick) » @ 110,69
+onglet ◎ « Kicks » [sélectionné] @ 82,129
+onglet ○ « Caixas » @ 225,129
+onglet (main) « Claps » @ 368,129
+onglet (points en rond) « Hi-hats fechados » [coupé] @ 506,129
+titre « SONS » @ 94,216
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 294,306
+bouton (neuf points) « Sons embutidos 2 sons » › @ 294,421
+bouton (neuf points) « Outros sons do kit 14 sons » › @ 294,520
+bouton (cotillons) « Festa 22 sons » › @ 294,619
+texte « Toque em ☆ num som para achá-lo em “Favoritos”. » @ 276,688
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 1 (Kick). » @ 294,741
+titre « PACKS DE SONS » @ 171,855
+bouton « ? » @ 278,855
+texte « Carregando a lista… » @ 156,907

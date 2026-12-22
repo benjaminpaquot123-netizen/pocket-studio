@@ -1,0 +1,47 @@
+Écran 75 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 269,42
+texte « Pro » @ 565,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône (flèches en boucle) « Intro loop birama 1/1 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Timeline » [sélectionné] @ 79,183
+onglet « Bagian » @ 204,183
+bouton » « Ikuti » [sélectionné] @ 329,183
+bouton (flèches en boucle) « Loop » @ 450,183
+icône ⇕ @ 552,183
+icône (? dans un rond) @ 630,183
+icône (quatre coins) @ 864,183
+texte « Bagian » @ 51,245
+texte « Birama » @ 51,285
+dessin @ 591,262
+texte « Drum » @ 54,425
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 56,482
+bouton (casque) [état « mati »] @ 125,482
+texte « 808 synth » @ 78,725
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 56,782
+bouton (casque) [état « mati »] @ 125,782
+dessin « Timeline: 5 bagian lagu · 3 bagian berbeda, 2 trek » @ 591,603
+icône (loupe +) @ 846,984
+icône (loupe −) @ 846,1056
+icône (flèches vers les coins) [sélectionné] @ 846,1128
+bouton (boussole) « Panduan  · Untuk di mana: ponsel, streaming, atau klub? 13 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ▶ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 85,1389
+onglet (touches de piano) « Suara » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

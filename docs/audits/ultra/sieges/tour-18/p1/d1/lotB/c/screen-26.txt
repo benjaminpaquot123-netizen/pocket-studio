@@ -1,0 +1,67 @@
+Écran 26 (616x1371)
+icône (dossier ouvert) ✓ « Deep house Tersimpan » @ 183,42
+bouton « Simpel » @ 409,42
+icône ● @ 497,42
+bouton ■ « bagian ini » @ 570,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « Reff loop birama 5/8 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 468,114
+bouton « ? » @ 571,114
+icône ▶ [coupé] @ 78,156
+texte « F · Build-up 8 birama  ·  Lihat bagian (2) » [coupé] @ 272,156
+icône ⌄ [coupé] @ 466,150
+icône ⋮ [coupé] @ 538,150
+icône ▶ @ 78,222
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,222
+icône ⌄ @ 466,222
+icône ⋮ @ 538,222
+icône ▶ @ 78,318
+texte « D · Break 8 birama  ·  Lihat bagian (2) » @ 272,318
+icône ⌄ @ 466,318
+icône ⋮ @ 538,318
+icône ▶ @ 78,414
+texte « F · Build-up 8 birama  ·  Lihat bagian (2) » @ 272,414
+icône ⌄ @ 466,414
+icône ⋮ @ 538,414
+icône ▶ @ 78,510
+texte « C · Drop 16 birama  ·  Lihat bagian (5) » @ 272,510
+icône ⌄ @ 466,510
+icône ⋮ @ 538,510
+icône ▶ @ 78,606
+texte « A · Intro 8 birama » @ 206,606
+icône − [désactivé] @ 334,606
+icône + @ 466,606
+icône ⋮ @ 538,606
+texte « × 1 » @ 400,606
+icône ▶ @ 78,702
+texte « R · Reff 8 birama » @ 206,702
+icône − [désactivé] @ 334,702
+icône + @ 466,702
+icône ⋮ @ 538,702
+texte « × 1 » @ 400,702
+icône ▶ @ 78,798
+texte « J · Akhir 8 birama » @ 206,798
+icône − [désactivé] @ 334,798
+icône + @ 466,798
+icône ⋮ @ 538,798
+texte « × 1 » @ 400,798
+texte « Tambah: » @ 85,867
+bouton « + A · Intro » @ 128,930
+bouton « + B · Groove » @ 323,930
+bouton « + C · Drop » @ 129,1011
+bouton « + D · Break » @ 317,1011
+bouton (boussole) « Panduan  · Ganti satu suara 27 % » ⌃ [état « diciutkan »] @ 308,1083
+icône ↶ « Urungkan » @ 77,1155
+image ↷ @ 190,1145
+bouton ▶ « lagu » @ 303,1155
+texte « 120 Tempo » @ 421,1155
+icône ⋮ « Lainnya » @ 540,1155
+onglet (lignes et note) « Laguku » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Keyboard » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Bagikan » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

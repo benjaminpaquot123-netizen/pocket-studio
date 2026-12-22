@@ -1,0 +1,8 @@
+Écran 62 (900x1509)
+texte « Hazır » @ 116,584
+texte « Live-şarkı-20261222-151103.m4a, bir kopyası da Müzik › BenStudio içinde. » @ 450,676
+texte « −14,9 LUFS entegre · tepe −2,2 dBTP » @ 288,741
+texte « M4A, 48 kHz, 256 kb/s · 1 dk 14 sn » @ 274,783
+texte « Hedef: yok (Hedef ses yüksekliği kapalı) » @ 309,825
+texte « Dosyalarımı gör » @ 561,915
+texte « Tamam » @ 766,915

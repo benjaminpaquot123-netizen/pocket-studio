@@ -1,0 +1,52 @@
+Écran 33 (588x1278)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Acid 303 Loop ácido » @ 231,183
+onglet « Voz Microfone » @ 398,183
+onglet « Remix Separar » [coupé] @ 526,183
+image → @ 577,184
+texte « Parte: A » @ 61,243
+texte « Preencher » [coupé] @ 89,273
+texte « tudo » [coupé] @ 175,281
+texte « 1/2 » [coupé] @ 250,281
+texte « 1/4 » [coupé] @ 325,281
+texte « ⇠ » @ 222,340
+texte « ⇢ » @ 297,340
+texte « Limpar » @ 384,340
+texte « Deslocamento » @ 117,340
+texte « Toque num quadrado para adicionar uma batida, deslize o dedo para pintar várias. Toque e segure uma batida: intensidade e rufos (×2 a ×8). » @ 294,428
+texte « Duração » @ 84,517
+bouton « 1 compasso » [sélectionné] @ 221,517
+bouton « 2 » @ 352,517
+bouton « 3 » @ 433,517
+bouton « 4 » @ 78,598
+texte « − » @ 305,682
+texte « + » [désactivé] @ 501,682
+texte « Este pad faz loop em » @ 147,682
+texte « 16 passos » @ 403,682
+titre « SOM DO PAD » @ 153,799
+bouton « ? » @ 243,799
+texte « Kick 31 » @ 294,848
+bouton (notes sur une pile) «  Trocar o som » @ 294,911
+bouton (boussole) « Guia  · A corrigir: O grave não está no centro 23 % » ⌃ [état « recolhido »] @ 294,990
+icône (dossier ouvert) « Músicas » @ 48,1062
+icône ↶ « Desfazer » @ 144,1062
+icône ↷ « Refazer » [désactivé] @ 233,1062
+bouton ▶ « a música » @ 323,1062
+texte « 120 Andamento » @ 422,1062
+icône (trois points reliés) « Compartilhar » @ 528,1062
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mais » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

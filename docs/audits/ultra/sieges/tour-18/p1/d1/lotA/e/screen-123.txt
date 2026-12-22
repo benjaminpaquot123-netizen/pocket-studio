@@ -1,0 +1,15 @@
+Écran 123 (900x1509)
+texte « BenStudio » @ 156,72
+texte « Mau bikin apa? » @ 179,132
+bouton ✓ « Lanjut Pro Phonk Malam Phonk · 17 birama · 0:31 Tersimpan baru saja » → @ 450,294
+bouton (étincelles) « Lagu baru Satu gaya dengan satu sentuhan, atau “Buatkan aku lagu”. » → @ 450,495
+bouton (dossier ouvert) « Proyekku Buka lagu lain, salin, atau ganti namanya. » → @ 450,651
+bouton (quatre vagues) « Remix Pemisahan trek: drum, bass, vokal, dan sisanya. » → @ 450,807
+bouton (grille de pads) « Pad Live BARU Pad siap dimainkan, suaramu, efek live. Langsung berbunyi. » → @ 450,963
+bouton ★ ★ ★ « Tantangan Dengarkan ritme, mainkan lagi di pad: kumpulkan bintang. » → @ 450,1119
+bouton (micro) « Rekam suara atau gitarku Mikrofon merekam di atas musikmu, pas dengan ketukan. » → @ 450,1275
+bouton « ↓ 2 lagi » @ 811,1395
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

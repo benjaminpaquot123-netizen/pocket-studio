@@ -1,0 +1,7 @@
+Écran 69 (588x1278)
+texte « वीडियो शेयर करो · Afrobeats-video-20261222-151419.mp4 » @ 294,460
+bouton « WhatsApp » @ 294,545
+bouton « Messages » @ 294,617
+bouton « Gmail » @ 294,689
+bouton « Drive » @ 294,761
+bouton « Files » @ 294,833

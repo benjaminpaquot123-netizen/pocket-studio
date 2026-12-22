@@ -1,0 +1,32 @@
+Écran 109 (1920x1200)
+dessin @ 960,36
+bouton (étincelles) « Variation » [coupé] @ 729,90
+bouton (crayon) « Toutes les parties » [désactivé, coupé] @ 1191,90
+bouton (barres de son) « Fill à la fin » @ 729,166
+bouton ❚❚ « Break après · 4 mes. » @ 1191,166
+bouton ❚❚ « Break après · 8 mes. » @ 729,265
+bouton (courbe qui monte) « Montée avant · 4 mes. » [désactivé] @ 1191,265
+bouton (courbe qui monte) « Montée avant · 8 mes. » [désactivé] @ 729,364
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 1191,364
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 729,463
+bouton (drapeau) « Ajouter une fin » @ 1191,463
+texte « Énergie : 3 » @ 576,540
+bouton « 1 · nappes » @ 596,612
+bouton « 2 · + basse » @ 797,612
+bouton « 3 · + batterie » [sélectionné] @ 1017,612
+bouton « 4 · à fond » @ 1227,612
+texte « Longueur » @ 569,683
+champ « mesures » contenu « 8 » @ 844,774
+icône ✕ @ 891,782
+icône − @ 540,774
+icône + @ 621,774
+texte « ×2 » @ 709,774
+texte « OK » [désactivé] @ 979,774
+texte « Partie » @ 544,864
+icône (crayon) « Renommer » @ 613,936
+icône ↑ « Monter » [désactivé] @ 812,936
+icône ↓ « Descendre » @ 1012,936
+icône (deux feuilles) « Dupliquer » @ 1228,936
+icône + « Insérer après » @ 629,1008
+icône (poubelle) « Retirer » @ 842,1008
+bouton (curseurs) « Ce qui joue » › @ 960,1101

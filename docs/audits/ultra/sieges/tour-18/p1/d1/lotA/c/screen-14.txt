@@ -1,0 +1,134 @@
+Écran 14 (900x1509)
+icône ← @ 51,47
+bouton ■ @ 546,47
+icône − @ 624,47
+texte « 124 BPM » @ 691,46
+icône + @ 759,47
+texte « REC » @ 840,47
+texte « Pad Live » @ 274,47
+bouton « ? » @ 487,46
+onglet « A » [sélectionné] @ 57,138
+onglet « B » @ 126,138
+onglet « C » @ 195,138
+onglet « D » @ 264,138
+bouton (notes sur une pile) « Parti » @ 405,138
+bouton ★ «  Meydan okuma » @ 725,138
+bouton « ? » @ 533,138
+bouton [allumé] @ 116,273
+dessin « Pad ayarları, pad A1 » @ 40,213
+image (curseurs) @ 40,213
+texte « döngü » @ 158,214
+texte « Kick döngüsü » @ 116,307
+bouton @ 322,273
+dessin « Pad ayarları, pad A2 » @ 246,213
+image (curseurs) @ 246,213
+texte « vuruş » @ 368,214
+texte « Clap » @ 265,327
+bouton @ 528,273
+dessin « Pad ayarları, pad A3 » @ 452,213
+image (curseurs) @ 452,213
+texte « döngü » @ 570,214
+texte « Acid 303 döngüsü » @ 528,307
+bouton @ 734,273
+dessin « Pad ayarları, pad A4 » @ 658,213
+image (curseurs) @ 658,213
+texte « döngü » @ 776,214
+texte « Bas döngüsü » @ 734,307
+bouton ▶ @ 862,273
+bouton @ 116,447
+dessin « Pad ayarları, pad A5 » @ 40,387
+image (curseurs) @ 40,387
+texte « vuruş » @ 162,388
+texte « Korna » @ 68,501
+bouton @ 322,447
+dessin « Pad ayarları, pad A6 » @ 246,387
+image (curseurs) @ 246,387
+texte « vuruş » @ 368,388
+texte « Lazer » @ 272,501
+bouton @ 528,447
+dessin « Pad ayarları, pad A7 » @ 452,387
+image (curseurs) @ 452,387
+texte « vuruş » @ 574,388
+texte « Siren » @ 475,501
+bouton @ 734,447
+dessin « Pad ayarları, pad A8 » @ 658,387
+image (curseurs) @ 658,387
+texte « vuruş » @ 780,388
+texte « Bağırış “Go go go!” » @ 734,481
+bouton ▶ @ 862,447
+bouton @ 116,621
+dessin « Pad ayarları, pad A9 » @ 40,561
+image (curseurs) @ 40,561
+texte « vuruş » @ 162,562
+texte « Kick » @ 58,675
+bouton @ 322,621
+dessin « Pad ayarları, pad A10 » @ 246,561
+image (curseurs) @ 246,561
+texte « vuruş » @ 368,562
+texte « Trampet » @ 292,675
+bouton @ 528,621
+dessin « Pad ayarları, pad A11 » @ 452,561
+image (curseurs) @ 452,561
+texte « vuruş » @ 574,562
+texte « Hi-hat » @ 482,675
+bouton @ 734,621
+dessin « Pad ayarları, pad A12 » @ 658,561
+image (curseurs) @ 658,561
+texte « vuruş » @ 780,562
+texte « Açık hi-hat » @ 720,675
+bouton ▶ @ 862,621
+bouton @ 116,794
+dessin « Pad ayarları, pad A13 » @ 40,735
+image (curseurs) @ 40,735
+texte « vuruş » @ 162,736
+texte « Yükseliş » @ 86,848
+bouton @ 322,794
+dessin « Pad ayarları, pad A14 » @ 246,735
+image (curseurs) @ 246,735
+texte « vuruş » @ 368,736
+texte « Darbe » @ 275,848
+bouton @ 528,794
+dessin « Pad ayarları, pad A15 » @ 452,735
+image (curseurs) @ 452,735
+texte « vuruş » @ 574,736
+texte « Düşüş » @ 483,848
+bouton @ 734,794
+dessin « Pad ayarları, pad A16 » @ 658,735
+image (curseurs) @ 658,735
+texte « vuruş » @ 780,736
+texte « “Go!” » @ 684,848
+bouton ▶ @ 862,794
+texte « CANLI EFEKTLER » @ 124,913
+bouton « ? » @ 253,912
+texte « Bas ve basılı tut » @ 783,913
+bouton @ 158,995
+texte « Filtre » @ 158,979
+texte « pes ↔ tiz » @ 158,1016
+bouton @ 450,995
+texte « Eko » @ 450,979
+texte « çıkışta » @ 450,1016
+bouton @ 742,995
+texte « Roll » @ 742,979
+texte « 1/16 » @ 742,1016
+bouton @ 158,1104
+texte « Yükseliş » @ 158,1088
+texte « 4 ölçü » @ 158,1125
+bouton @ 450,1104
+texte « Düşüş » @ 450,1088
+texte « frenleme » @ 450,1125
+bouton @ 742,1104
+texte « Kekeleme » @ 742,1088
+texte « 1/16 » @ 742,1125
+bouton ↶ « Geri al » @ 159,1204
+bouton (quatre carrés) « Bloklar » @ 450,1204
+bouton (curseurs) « Efektler » @ 741,1204
+bouton (cotillons) « Büyük pad'ler » @ 218,1285
+bouton (trois points reliés) « Paylaş » @ 627,1285
+bouton « ? » @ 859,1285
+bouton ■ « Hepsini durdur » @ 66,1386
+bouton « Çaldığımı kaydet » @ 392,1375
+bouton ⌃ « Daha az » @ 776,1375
+texte « ●  REC » @ 672,1479
+texte « ✎  Not al » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Geri bildirim modu » @ 318,1479

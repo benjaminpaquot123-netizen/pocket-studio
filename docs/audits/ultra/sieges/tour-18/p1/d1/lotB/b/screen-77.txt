@@ -1,0 +1,19 @@
+Écran 77 (588x1278)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 330,48
+image ♪ @ 0,0
+bouton « Techno » @ 104,145
+bouton « House » @ 236,145
+bouton « Trap » @ 353,145
+bouton « Pop » @ 457,145
+bouton « Lo-fi hip-hop » @ 134,229
+bouton « Dubstep » @ 305,229
+bouton (éclair) « Fais-moi un morceau Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir. » → @ 294,379
+texte « Nom du morceau : Mon projet 1  ✎ » @ 294,505
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » → @ 294,646
+bouton (crayon) « Je pars de zéro Aucune note : une batterie et un synthé attendent les tiennes. » → @ 294,826
+texte « Style du morceau vide : Sans style ▾ » @ 231,952
+bouton « Autres façons de commencer Tous les styles · Rythme de départ · Démos · Remix · Importer un morceau » ⌃ @ 294,1054
+titre « PARTIR D'UN STYLE » @ 138,1138
+texte « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. » @ 294,1195
+bouton (éclair) « Techno 10 styles » ⌄ [coupé, état « fermé »] @ 294,1253

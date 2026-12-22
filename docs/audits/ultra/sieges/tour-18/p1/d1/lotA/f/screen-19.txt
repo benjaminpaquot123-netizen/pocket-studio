@@ -1,0 +1,17 @@
+Écran 19 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » [coupé] @ 294,172
+bouton « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : Nekfeu – On verra (2015) » @ 294,282
+icône ▶ @ 57,234
+bouton « Grime Hip-hop · 140 BPM Le rap électronique de Londres, rapide et brut : une batterie sèche pleine de trous, une basse carrée qui grogne et de petits accords glacés. Pour l'idée : Stormzy – Shut Up (2015) » @ 294,480
+icône ▶ @ 57,432
+bouton « Jersey club Hip-hop · 140 BPM La musique de danse du New Jersey, star de TikTok : cinq coups de kick qui rebondissent, des petits bouts de voix répétés et plein d'énergie. Pour l'idée : • Lil Uzi Vert – Just Wanna Rock (2022) • Drake – Sticky (2022) • Cookiee Kawaii – Vibe (If I Back It Up) (2019) » @ 294,897
+icône ■ @ 57,630
+bouton ▶ «  Créer et écouter » @ 322,844
+bouton « Choisir ce style et continuer » @ 322,928
+bouton « Lo-fi hip-hop Hip-hop · 84 BPM Le hip-hop tout doux des vidéos « Lofi Girl », parfait pour réviser : des accords jazz au piano électrique, une batterie feutrée et le craquement d'un vieux vinyle. Pour l'idée : Nujabes – Aruarian Dance (2004) » [coupé] @ 294,1250
+icône ▶ [coupé] @ 57,1257

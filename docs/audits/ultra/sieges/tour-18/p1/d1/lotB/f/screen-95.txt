@@ -1,0 +1,65 @@
+Écran 95 (588x1278)
+icône (dossier ouvert) ✓ « Minha primeira batida Salvo » @ 144,42
+texte « Pro » @ 316,42
+bouton « A » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Remix Separar » [coupé] @ 22,186
+bouton « Synth » @ 84,186
+bouton « Baixo redondo » @ 208,186
+bouton « Acordes Pad » ⋮ @ 365,186
+icône ♪ « Som » @ 513,186
+image ← @ 10,187
+image → @ 577,187
+texte « Parte: A » @ 61,249
+bouton ● «  Gravar minha melodia » [coupé] @ 175,294
+icône (chronomètre) «  1 » [coupé] @ 387,294
+icône (horloge et flèche) [désactivé, coupé] @ 479,288
+bouton « ? » [coupé] @ 548,284
+bouton « ✏ Desenhar » [sélectionné] @ 129,393
+bouton « ⬚ Selecionar » @ 316,393
+bouton « Ver tudo » @ 480,393
+texte « − » [désactivé] @ 141,474
+texte « + » @ 308,474
+texte « Loop » @ 65,474
+texte « 1 comp. » @ 225,474
+texte «   Nota » @ 388,474
+bouton « 1/16 » @ 468,474
+bouton « 1/8 » [coupé, sélectionné] @ 534,474
+bouton « Acordes » @ 109,555
+bouton « Baixo fantasma » @ 284,555
+texte « No ritmo 50% » [coupé] @ 468,555
+texte « comp. » @ 69,612
+bouton « 1 » @ 321,624
+dessin « Fá4 » @ 69,672
+dessin « Mi4 » @ 69,702
+dessin « Ré#4 » @ 69,732
+dessin « Ré4 » @ 69,762
+dessin « Dó#4 » @ 69,792
+texte « Dó4 » @ 69,822
+dessin « Si3 » @ 69,852
+dessin « Lá#3 » @ 69,882
+dessin « Lá3 » @ 69,912
+dessin « Sol#3 » @ 69,942
+dessin « Sol3 » @ 69,972
+dessin « Fá#3 » @ 69,1002
+dessin « Fá3 » [coupé] @ 69,1021
+dessin « Grade de notas: 6 notas » [coupé] @ 321,841
+icône (dossier ouvert) « Músicas » @ 48,1062
+icône ↶ « Desfazer » @ 131,1062
+icône ↷ « Refazer » [désactivé] @ 201,1062
+bouton ▶ « a música » @ 278,1062
+texte « 100 Andamento » @ 372,1062
+icône (trois points reliés) « Compartilhar » @ 459,1062
+icône (boussole) « Guia 31 % » [état « recolhido »] @ 538,1062
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mais » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

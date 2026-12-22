@@ -1,0 +1,14 @@
+launch
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+dialogue:new_project
+dialogue:mode_step
+rhythm/tab_Sons
+plus/tab_Plus
+session/tab_Structure
+tab_Sons
+cut_screen/tab_Sons
+timeline_screen/tab_Structure
+dialogue:song_import
+dialogue:projects

@@ -219,3 +219,4 @@ correction: eaf60bd6b1489e19b9337cb1eda1108558d637a4 fusion à la main de eq/paq
 correction: 36e173905242a53772808043750ed68828fc2426 fusion à la main de eq/paquet-44 53bd7beac66200d3ec5a5425ba2afbef46fc7081, demande du chef : textes seuls ; nos traces du portail gardées
 correction: 8ca102e476981a71f17b93d2902996bbc6373bdc fusion à la main de eq/paquet-43 daa95ae5c34a2c25252f5b20eb644f3ca3a13e05, demande du chef : un seul texte (PAQUET-43.md)
 correction: dd0a41192816fc91e8b4a458b8b03e4eabfa63e4 pardons des huit fusions à la main de ce paquet dans garde-integration.sh, accord de Benjamin du 2026-12-22
+zone: rep tuto-3 fb2a29dfb5db02aec7136be6f4fd73a9351cc606

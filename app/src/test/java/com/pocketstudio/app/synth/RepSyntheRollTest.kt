@@ -146,4 +146,14 @@ class RepSyntheRollTest {
         assertTrue("Mi♭ is not said:\n$said", "Mi♭" in said)
         assertTrue("Ré♯ is still said", "Ré♯" !in said)
     }
+
+    // The step's own rule: a sixteenth of any length counts, a longer one within half a sixteenth.
+    @Test
+    fun theDotsFollowTheStepsOwnRule() {
+        val long = Note(0, 8 * t, 72, 0.8f)
+        val short = Note(0, t, 74, 0.8f)
+        assertEquals(emptyList<Note>(), dottedLeft(listOf(long, short), listOf(long.copy(length = 8 * t - t / 2), short.copy(length = t / 2))))
+        assertEquals(listOf(long), dottedLeft(listOf(long, short), listOf(long.copy(length = 8 * t - t / 2 - 1), short)))
+        assertEquals(listOf(long), dottedLeft(listOf(long), listOf(long.copy(pitch = 73))))
+    }
 }

@@ -125,13 +125,25 @@ internal fun writeDotted(chord: List<Note>, clip: NoteClip, actions: PianoRollAc
 /** A bar of the piano roll (its lines are drawn every 16 sixteenths). */
 
 /**
+ * L-T8: the tutorial's dotted notes still to write, by its step's own rule ([com.pocketstudio.model.tuto.TutoChecks]):
+ * a dotted sixteenth waits for a note of any length, a longer one for a note as long, give or take half a sixteenth.
+ * A note drawn too short on a long dotted one leaves the dots there: they show how far to stretch it.
+ */
+internal fun dottedLeft(hints: List<Note>, notes: List<Note>): List<Note> = hints.filter { h ->
+    notes.none { n ->
+        n.pitch == h.pitch && n.start == h.start &&
+            (h.length <= NoteClip.TICKS_PER_STEP || n.length >= h.length - NoteClip.TICKS_PER_STEP / 2)
+    }
+}
+
+/**
  * The notes a touch on the tutorial's dotted note [dotted] writes: itself, or with « Accords » on its
  * whole dotted chord, the dotted notes at its start not written yet (testers, lot « tuto 5 »: « toucher
  * la note du bas pose les 3 », and it wrote one).
  */
 internal fun dottedTouch(dotted: Note, hints: List<Note>, clip: NoteClip, chordMode: Boolean): List<Note> =
     if (!chordMode) listOf(dotted)
-    else hints.filter { h -> h.start == dotted.start && clip.notes.none { it.pitch == h.pitch && it.start == h.start } }.ifEmpty { listOf(dotted) }
+    else dottedLeft(hints, clip.notes).filter { it.start == dotted.start }.ifEmpty { listOf(dotted) }
 
 /**
  * Tour 9 (F118, seat t9-27): the bar a paste goes on. While playing, the bar playing; else the bar chosen (or the one
@@ -631,7 +643,7 @@ fun PianoRoll(
                     val strayKeys = com.pocketstudio.app.tuto.TutoHints.strays?.second.orEmpty().map { it.pitch to it.start }.toSet()
                     val strays = if (strayKeys.isEmpty()) 0 else clip.notes.count { (it.pitch to it.start) in strayKeys }
                     TutoNotesLeft(
-                        hints.filter { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }, hScroll, stepWidth, barSteps, strays = strays,
+                        dottedLeft(hints, clip.notes), hScroll, stepWidth, barSteps, strays = strays,
                         bars = ((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1), trackName = trackName, copy = copyMotif,
                         vScroll = rollV, rowHeight = rowHeight, high = maxOf(HIGH, clip.notes.maxOfOrNull { it.pitch } ?: HIGH),
                         low = minOf(LOW, clip.notes.minOfOrNull { it.pitch } ?: LOW),
@@ -643,7 +655,7 @@ fun PianoRoll(
                     if (selection.isNotEmpty() || selectMode) (if (board != null) pasteBar else targetBar) else -1, barSteps) { bar ->
                     // Tour 9, T8: while the tutorial waits for dotted notes, a bar touched does not choose its notes (the
                     // selection's tools would push the line and the grid down under the finger).
-                    if (tutoOn && !selectMode && selection.isEmpty() && hints.any { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }) return@BarRuler
+                    if (tutoOn && !selectMode && selection.isEmpty() && dottedLeft(hints, clip.notes).isNotEmpty()) return@BarRuler
                     // A bar touched: its notes chosen (Copier, Supprimer…), and the bar a paste goes on.
                     targetBar = bar
                     selection = NoteEdits.inBar(clip, bar, barTicks)
@@ -950,7 +962,7 @@ private fun Grid(
     // « Tuto de A à Z » (testers, lot « tuto 3 »): the dotted notes still to touch. Lot « tuto 5 »: the roll goes to the
     // next one only when asked (a touch on « Encore 3 notes… » or « Je le fais »), lit a moment; never after a note.
     val left = remember(hints, clip.notes) {
-        hints.filter { h -> h.pitch in low..high && clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }.sortedWith(compareBy({ it.start }, { -it.pitch }))
+        dottedLeft(hints, clip.notes).filter { it.pitch in low..high }.sortedWith(compareBy({ it.start }, { -it.pitch }))
     }
     val inSight = sight?.value
     // Tour 6 repairs: the rows in sight once they have stopped moving (0.2 s; null while the roll has not one row in
@@ -1307,7 +1319,7 @@ private fun Grid(
                             // a touch's own reach (tutoTapTarget: a step aside, a row off), or a finger landing just beside the
                             // drawn note scrolled where a touch there writes it (bench replay of S17).
                             val drawn = if (found == null && selection.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty()) {
-                                tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } })
+                                tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), dottedLeft(hints, clip.notes))
                             } else null
                             if (drawn != null) {
                                 while (true) {
@@ -1379,7 +1391,7 @@ private fun Grid(
                                     val tick = tickAt(down.position.x)
                                     // While the tutorial shows dotted notes, a tap snaps to the one it means even if the finger
                                     // was a hair off a note drawn as a sliver at the edge; else the exact note under the tap.
-                                    val waiting = if (com.pocketstudio.app.tuto.TutoHints.active) hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
+                                    val waiting = if (com.pocketstudio.app.tuto.TutoHints.active) dottedLeft(hints, clip.notes) else emptyList()
                                     val dotted = if (com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty())
                                         tutoTapTarget(tick, pitchAt(down.position.y), waiting)
                                     else hints.firstOrNull { it.pitch == pitchAt(down.position.y) && tick in it.start until it.end }
@@ -1404,7 +1416,7 @@ private fun Grid(
                             // place and the line, the bar numbers and the grid jumped down; the next taps missed the dotted
                             // notes. A tap writes the dotted note in its reach (if any); a long press opens the note's menu.
                             val tutoLeft = if (selection.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty())
-                                hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
+                                dottedLeft(hints, clip.notes) else emptyList()
                             val keepStill = tutoLeft.isNotEmpty()
                             down.consume()
                             val nearEnd = onRightEdge(down.position.x, note.start / TICK.toFloat() * stepPx, note.end / TICK.toFloat() * stepPx, edgePx)
@@ -1497,7 +1509,7 @@ private fun Grid(
                 }
                 // The tutorial's notes still to write: a soft fill and a dashed outline that stand out on the grid.
                 val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 3.dp.toPx()))
-                hints.filter { it.pitch in low..high && clip.notes.none { n -> n.pitch == it.pitch && n.start == it.start } }.forEach { h ->
+                dottedLeft(hints, clip.notes).filter { it.pitch in low..high }.forEach { h ->
                     val (o, sz) = noteRect(h)
                     drawRoundRect(tutoHint.copy(alpha = 0.22f), o, sz, CornerRadius(4f))
                     drawRoundRect(tutoHint, o, sz, CornerRadius(4f), style = Stroke(2.dp.toPx(), pathEffect = dash))

@@ -11,6 +11,7 @@ self-test, the replays, Gradle and GitHub are stand-ins. No Gradle:  python3 -I 
 (scripts/bench/test_entree_paquet.py, on the CI's quick list, plays this file too.)
 """
 import importlib.util
+import hashlib
 import json
 import os
 import re
@@ -131,6 +132,75 @@ class Wide(unittest.TestCase):
         self.assertEqual(code, 0, out)
         return self.there(PACKET)
 
+    def pieces(self, root=None):
+        code, out, _ = self.do(root or self.shop, ENTRY, "--morceaux", PACKET)
+        self.assertEqual(code, 0, out)
+        return re.findall(r"--morceau (\S+) " + re.escape(PACKET) + "$", out, re.M)
+
+    def machine(self, name):
+        """Another machine: a clone of the packet's branch alone."""
+        root = os.path.join(self.d, name)
+        subprocess.run(["git", "clone", "-q", "--single-branch", "--branch", PACKET, self.origin, root], check=True, env=ENV)
+        return root
+
+    def follow(self, root):
+        git(root, "fetch", "-q", "origin", f"+refs/heads/{PACKET}:refs/remotes/origin/{PACKET}")
+        git(root, "reset", "-q", "--hard", f"origin/{PACKET}")
+
+    def play(self, piece, root=None, **env):
+        return self.do(root or self.shop, ENTRY, "--morceau", piece, PACKET, **env)
+
+    def played(self, *pieces, root=None, **env):
+        for p in pieces:
+            code, out, _ = self.play(p, root, **env)
+            self.assertEqual(code, 0, p + "\n" + out)
+
+    ALL = ("rejeux-1", "rejeux-2", "filtres", "traces", "prevol-garde", "prevol-modele", "prevol-classes", "prevol-controles")
+
+    def whole(self):
+        """A packet whose every piece is green, on one workshop."""
+        self.opened("a", "b", "c", "--", "*FooTest")
+        self.played(*self.ALL)
+        return self.there(PACKET)
+
+    def stamp_ref(self, piece, packet="paquet-jouet"):
+        return f"eq/porte/{packet}/{piece}"
+
+    def stamp(self, piece):
+        """{file: text} of a stamp, read on origin."""
+        ref = "refs/heads/" + self.stamp_ref(piece)
+        names = git(self.origin, "ls-tree", "--name-only", ref).split()
+        return {n: git(self.origin, "show", f"{ref}:{n}") for n in names}
+
+    def restamp(self, piece, files, onto=None):
+        """Puts these files as the stamp of a piece, by hand (a copy, a forgery)."""
+        rows = ""
+        for n, text in files.items():
+            blob = subprocess.run(["git", "-C", self.origin, "hash-object", "-w", "--stdin"], input=text, text=True,
+                                  capture_output=True, check=True, env=ENV).stdout.strip()
+            rows += f"100644 blob {blob}\t{n}\n"
+        tree = subprocess.run(["git", "-C", self.origin, "mktree"], input=rows, text=True, capture_output=True, check=True, env=ENV).stdout.strip()
+        commit = git(self.origin, "commit-tree", tree, "-m", "by hand").strip()
+        git(self.origin, "update-ref", "refs/heads/" + (onto or self.stamp_ref(piece)), commit)
+
+    def push_docs(self, path, text="x\n"):
+        write(os.path.join(self.shop, path), text)
+        git(self.shop, "add", path)
+        git(self.shop, "commit", "-q", "-m", "change " + path)
+        git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
+
+    def enter(self, *args, **env):
+        self.ci()
+        return self.do(self.shop, ENTRY, *(args or ("--large",)), PACKET, **env)
+
+    def ci(self):
+        """GitHub's stand-in: the packet's CI is green, the base has its proof."""
+        base, head = self.there("fx-int"), self.there(PACKET)
+        run = {"event": "workflow_dispatch", "attempt": 1, "polls": 0, "plan": ["success"]}
+        write(os.path.join(self.gh_dir, "etat.json"), json.dumps(
+            {"heads": {PACKET: head, "fx-int": base}, "plan": ["success"], "polls": 0, "nights": [],
+             "runs": [dict(run, id=400, run_number=400, head_sha=base), dict(run, id=500, run_number=500, head_sha=head)]}))
+
     def assertRefused(self, result, *words, code=2):
         got, out, called = result
         self.assertEqual(got, code, out)
@@ -203,12 +273,279 @@ class Sentence1(Wide):
         self.assertEqual(code, 0, out)
 
 
+class Sentence2(Wide):
+    """Each piece leaves a stamp that names the packet, the piece, the code played and its verdict, on an eq/… branch."""
+
+    def test_a_piece_plays_alone_on_another_machine_and_its_stamp_reaches_origin(self):
+        head = self.opened("a", "b", "c", "--", "*FooTest")
+        other = self.machine("m2")
+        code, out, called = self.play("filtres", other)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(called, "gradle :app:testDebugUnitTest --tests *FooTest\n")
+        stamp = self.stamp("filtres")
+        code_tree = subprocess.run(["bash", "scripts/bench/tampon.sh", "code"], cwd=other, capture_output=True, text=True, env=ENV).stdout.strip()
+        for line in (f"paquet: {PACKET}", "morceau: filtres", f"tete: {head}", f"code: {code_tree}", "verdict: vert"):
+            self.assertIn(line + "\n", stamp["tampon.txt"])
+        self.assertIn("--tests '*FooTest'", stamp["joue.txt"])
+        self.assertRegex(stamp["joue.txt"], r"(?m)^duree: \d+ s$")
+        self.assertEqual(git(other, "status", "--porcelain"), "")
+        self.assertEqual(self.there(PACKET), head)
+
+    def test_a_replay_piece_plays_its_ids_with_one_selftest_and_joins_the_proofs(self):
+        self.opened()
+        code, out, called = self.play("rejeux-1", self.machine("m2"))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(called.count("selftest\n"), 1)
+        stamp = self.stamp("rejeux-1")
+        ids = re.search(r"^rejeux (.*)$", called, re.M).group(1).split()
+        self.assertEqual(re.findall(r"^(\S+) : oracle tenu$", stamp["rejeux.txt"], re.M), ids)
+        self.assertIn("selftest.ok", stamp)
+        self.assertIn("selftest-resume.txt", stamp)
+
+    def test_a_red_piece_leaves_a_red_stamp(self):
+        self.opened()
+        code, out, _ = self.play("prevol-garde", PS_TOY_GARDE_RED="1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("ROUGE", out)
+        self.assertIn("verdict: rouge\n", self.stamp("prevol-garde")["tampon.txt"])
+        self.played("prevol-garde")
+        self.assertIn("verdict: vert\n", self.stamp("prevol-garde")["tampon.txt"])
+
+    def test_a_replay_that_said_nothing_is_a_red_piece(self):
+        self.opened()
+        code, out, _ = self.play("rejeux-1", PS_TOY_REJEU_MUET="r01-cas")
+        self.assertEqual(code, 1, out)
+        self.assertIn("r01-cas", out)
+
+    def test_a_piece_is_refused_off_the_pushed_head_or_with_changes(self):
+        self.opened()
+        kt = os.path.join(self.shop, "app/src/test/java/com/toy/FooTest.kt")
+        with open(kt, "a") as f:
+            f.write("// changed\n")
+        self.assertRefused(self.play("prevol-garde"), "FooTest.kt")
+        git(self.shop, "checkout", "-q", "--", ".")
+        write(os.path.join(self.shop, "app", "New.kt"), "class New\n")
+        self.assertRefused(self.play("prevol-garde"), "app/New.kt")
+        os.unlink(os.path.join(self.shop, "app", "New.kt"))
+        git(self.shop, "commit", "-q", "--allow-empty", "-m", "not pushed")
+        self.assertRefused(self.play("prevol-garde"), "tête poussée")
+        git(self.shop, "reset", "-q", "--hard", "HEAD^")
+        self.assertRefused(self.play("inconnu"), "inconnu")
+        self.assertEqual(self.there(self.stamp_ref("prevol-garde")), "")
+
+    def test_a_code_that_moves_during_the_piece_leaves_no_stamp(self):
+        self.opened()
+        self.assertRefused(self.play("prevol-modele", PS_TOY_GRADLE_EDITS="1"), "a changé pendant")
+        self.assertEqual(self.there(self.stamp_ref("prevol-modele")), "")
+
+    def test_the_environment_cannot_narrow_a_piece(self):
+        self.opened()
+        code, out, called = self.play("prevol-modele", PS_ENTREE_PREVOL="true", GRADLE_ARGS="--dry-run", PS_TOY_GRADLE_ARGS_SEEN="1")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(called, "gradle :project-model:test\nargs=\n")
+
+    def test_the_traces_are_a_piece_too(self):
+        head = self.opened("a", "b", "c", "--", "*FooTest")
+        other = self.machine("m2")
+        self.assertRefused(self.play("traces", other), "rejeux-1", "rejeux-2", "filtres")
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        code, out, _ = self.play("traces", other)
+        self.assertEqual(code, 0, out)
+        now = self.there(PACKET)
+        self.assertNotEqual(now, head)
+        self.assertEqual(git(self.origin, "diff", "--name-only", head, now, "--", ".", ":!docs"), "")
+        for z in "abc":
+            merge = git(self.origin, "log", "--format=%H", "--grep", f"^Merge team {z} of", now).strip()
+            self.assertIn(f"fusion: {merge}", git(self.origin, "show", f"{now}:docs/audits/ultra/portail/2026-11-13-tour-9-{z}/fusion.txt"))
+        self.assertIn(f"tete: {now}\n", self.stamp("traces")["tampon.txt"])
+
+
+class Sentence3(Wide):
+    """Green only when every expected piece is green on the same code; else the piece is named and the entry refused."""
+
+    def test_every_piece_green_from_three_machines_lets_the_packet_go_to_its_ci(self):
+        self.opened("a", "b", "c", "--", "*FooTest")
+        m1, m2, m3 = (self.machine(f"m{i}") for i in (1, 2, 3))
+        self.played("rejeux-1", "prevol-garde", root=m1)
+        self.played("rejeux-2", "prevol-modele", root=m2)
+        self.played("filtres", "prevol-classes", root=m3)
+        self.played("traces", root=m1)
+        self.follow(m2)
+        self.played("prevol-controles", root=m2)
+        self.follow(self.shop)
+        code, out, called = self.enter()
+        self.assertEqual(code, 0, out)
+        self.assertIn("VERT", out)
+        self.assertEqual(called, "", "the entry itself plays nothing")
+        for p in self.ALL:
+            self.assertIn(p, out)
+
+    def test_a_missing_piece_is_named(self):
+        self.whole()
+        for piece in self.ALL:
+            tip = self.there(self.stamp_ref(piece))
+            git(self.origin, "update-ref", "-d", "refs/heads/" + self.stamp_ref(piece))
+            out = self.assertRefused(self.enter(), f"{piece} : pas joué")
+            self.assertNotIn("CI 500", out)
+            git(self.origin, "update-ref", "refs/heads/" + self.stamp_ref(piece), tip)
+        self.assertEqual(self.enter()[0], 0)
+
+    def test_a_red_piece_is_named(self):
+        self.whole()
+        self.assertEqual(self.play("prevol-garde", PS_TOY_GARDE_RED="1")[0], 1)
+        self.assertRefused(self.enter(), "prevol-garde : rouge", code=1)
+
+    def test_pieces_played_on_an_older_code_are_named(self):
+        self.whole()
+        self.push_docs("app/build.txt")
+        out = self.assertRefused(self.enter(), "autre code")
+        for piece in self.ALL:
+            self.assertIn(piece, out)
+
+    def test_notes_alone_keep_the_pieces_but_the_quick_checks(self):
+        self.whole()
+        self.push_docs("docs/notes.md")
+        out = self.assertRefused(self.enter(), "prevol-controles")
+        for piece in self.ALL[:-1]:
+            self.assertNotIn(piece + " :", out)
+        self.played("prevol-controles")
+        self.assertEqual(self.enter()[0], 0)
+
+    def test_a_document_read_by_a_test_sends_the_gradle_pieces_back(self):
+        self.whole()
+        self.push_docs("docs/LU.md", "changed\n")
+        out = self.assertRefused(self.enter(), "docs/LU.md")
+        for piece in ("filtres", "prevol-garde", "prevol-modele", "prevol-classes"):
+            self.assertIn(piece + " :", out)
+        self.assertNotIn("rejeux-1 :", out)
+
+    def test_a_new_replay_is_never_left_out(self):
+        self.whole()
+        self.push_docs("docs/audits/ultra/rejeux/z99-neuf/start.txt")
+        self.assertRefused(self.enter(), "rejeux-1", "rejeux-2")
+
+    def test_a_replay_whose_scenario_changed_is_played_again(self):
+        self.whole()
+        self.push_docs("docs/audits/ultra/rejeux/r01-cas/start.txt", "lang=en\n")
+        self.assertRefused(self.enter(), "rejeux-1", "rejeux-2")
+
+    def test_a_filter_added_to_the_card_is_never_left_out(self):
+        self.whole()
+        card = git(self.shop, "show", f"HEAD:{CARD}")
+        self.push_docs(CARD, card + "filtre: tour-9 a *OneTest\n")
+        self.assertRefused(self.enter(), "filtres")
+
+    def test_a_zone_merged_by_hand_beside_the_card_is_refused(self):
+        self.opened("a", "b", "--", "*FooTest")
+        git(self.shop, "merge", "-q", "--no-ff", "-m", "Merge team c of tour-9 (audit ultra)", "eq/tour-9-c")
+        git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
+        self.assertRefused(self.enter(), "zone c")
+
+    def test_a_packet_without_a_card_is_refused(self):
+        git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
+        self.assertRefused(self.enter(), CARD)
+
+    def test_the_wide_entry_and_the_side_by_side_ci_do_not_mix(self):
+        self.whole()
+        self.assertEqual(self.enter("--large", "--ensemble")[0], 2)
+
+
+class Sentence4(Wide):
+    """A stamp copied from another packet or another commit is refused."""
+
+    def test_a_stamp_of_another_packet_is_refused(self):
+        self.whole()
+        mine = self.stamp("prevol-garde")
+        text = mine["tampon.txt"].replace(PACKET, "eq/paquet-autre")
+        self.restamp("prevol-garde", dict(mine, **{"tampon.txt": text}))
+        self.assertRefused(self.enter(), "prevol-garde", "sceau")
+        body = text[:text.index("sceau: ")]
+        sealed = body + "sceau: " + hashlib.sha256(body.encode()).hexdigest() + "\n"
+        self.restamp("prevol-garde", dict(mine, **{"tampon.txt": sealed}))
+        self.assertRefused(self.enter(), "prevol-garde", "eq/paquet-autre")
+
+    def test_a_stamp_of_another_piece_is_refused(self):
+        self.whole()
+        self.restamp("prevol-garde", self.stamp("prevol-modele"))
+        self.assertRefused(self.enter(), "prevol-garde", "prevol-modele")
+
+    def test_a_stamp_of_another_commit_is_refused(self):
+        self.whole()
+        old = self.stamp("prevol-garde")
+        self.push_docs("app/build.txt")
+        self.played("prevol-garde")
+        self.restamp("prevol-garde", old)
+        self.assertRefused(self.enter(), "prevol-garde : joué sur un autre code")
+
+    def test_a_proof_changed_after_the_stamp_is_refused(self):
+        self.whole()
+        s = self.stamp("rejeux-1")
+        self.restamp("rejeux-1", dict(s, **{"rejeux.txt": s["rejeux.txt"] + "r99 : oracle tenu\n"}))
+        self.assertRefused(self.enter(), "rejeux-1", "rejeux.txt")
+        self.restamp("rejeux-1", {k: v for k, v in s.items() if k != "selftest.ok"})
+        self.assertRefused(self.enter(), "rejeux-1", "selftest.ok")
+
+
+class Sentence5(Wide):
+    """No step of the pre-flight and no replay in zero piece or in two."""
+
+    def test_the_pieces_play_what_one_machine_plays_each_step_once(self):
+        self.opened("a", "b", "c", "--", "*FooTest")
+        names = self.pieces()
+        self.assertEqual(sorted(names), sorted(self.ALL))
+        one = self.enter("--ensemble")[2]
+        wide = "".join(self.play(p)[2] for p in names if p.startswith("prevol-"))
+        self.assertEqual(sorted(wide.splitlines()), sorted(one.splitlines()))
+        self.assertEqual(len(one.splitlines()), 4)
+
+    def test_every_replay_is_in_one_piece(self):
+        self.opened()
+        ids = []
+        for p in self.pieces():
+            if p.startswith("rejeux-"):
+                got = re.search(r"^rejeux (.*)$", self.play(p)[2], re.M).group(1).split()
+                self.assertLessEqual(len(got), 6)
+                ids += got
+        self.assertEqual(sorted(ids), sorted(IDS + ["t1-clavier"]))
+
+    def test_the_real_repository_is_covered(self):
+        """The same two proofs on this repository's own lists, read without playing anything."""
+        real = os.path.normpath(os.path.join(HERE, "..", ".."))
+        r = subprocess.run(["bash", os.path.join(HERE, "entree-paquet.sh"), "--couverture"], capture_output=True, text=True, env=ENV)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        rows = [json.loads(line) for line in r.stdout.splitlines()]
+        steps = [c for x in rows for c in x["commandes"] if x["morceau"].startswith("prevol-")]
+        one = [c for x in rows for c in x["commandes"] if x["morceau"] == "une seule machine"]
+        self.assertEqual(sorted(steps), sorted(one))
+        self.assertEqual(len(steps), len({json.dumps(c) for c in steps}))
+        played = [i for x in rows for c in x["commandes"] if x["morceau"].startswith("rejeux-") for i in c[2:]]
+        folder = os.path.join(real, "docs", "audits", "ultra", "rejeux")
+        want = [n for n in os.listdir(folder) if not n.startswith("_") and os.path.isdir(os.path.join(folder, n))]
+        self.assertEqual(sorted(played), sorted(want))
+
+
+class Sentence6(Wide):
+    """Without an option, one machine does what it did: the old tests stay as they are; the two ways do not mix."""
+
+    def test_without_large_the_entry_reads_no_stamp_and_plays_the_preflight(self):
+        self.opened()
+        code, out, called = self.enter("--ensemble")
+        self.assertEqual(code, 0, out)
+        self.assertEqual([c.split()[0] for c in called.splitlines()], ["controles", "garde", "gradle", "gradle"])
+
+
 class Sentence7(Wide):
     """Neither merge nor push on the integration."""
 
     def test_the_wide_gate_never_moves_the_integration(self):
         self.opened()
         self.assertEqual(self.there("fx-int"), self.base)
+        self.played("rejeux-1", "rejeux-2", "traces", "prevol-garde", "prevol-modele", "prevol-classes", "prevol-controles")
+        self.assertEqual(self.enter()[0], 0)
+        self.assertEqual(self.there("fx-int"), self.base)
+        heads = {line.split("refs/heads/")[1] for line in git(self.shop, "ls-remote", "--heads", self.origin).splitlines()}
+        self.assertEqual({h for h in heads if not h.startswith("eq/porte/paquet-jouet/")},
+                         {"fx-int", PACKET, "eq/tour-9-a", "eq/tour-9-b", "eq/tour-9-c"})
 
 
 if __name__ == "__main__":

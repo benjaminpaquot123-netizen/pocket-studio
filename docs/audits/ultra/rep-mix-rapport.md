@@ -24,7 +24,7 @@ Clés orphelines, laissées dans `mixer.json` et `f38b.json` (14 langues), seul 
 
 Ce qui n'est pas vert ou pas vérifié : ce rouge admis ; les textes neufs dans les 14 langues n'ont pas été relus par un natif ; rien n'a été vu sur un téléphone ; avec « Sans les envois », les fichiers de réverbe et d'écho ne sont pas nommés dans « Tu recevras… » (l'option le dit elle-même) ; « Qui joue où » cite une piste dont les notes tombent après la fin d'une partie raccourcie, et ne nomme pas le remix ; la phrase sur les bits reste affichée après un autre choix qui ne les change pas ; l'alignement du Mix est testé en français, à 800 dp et taille de police normale seulement.
 
-tests: --tests '*RepMix*' --tests '*T11AppFlacLimiterTextTest' --tests '*F38BSongHelpTest' --tests '*ExportCardTest' --tests '*Round3Zone2Test' --tests '*HelpCoverageTest' --tests '*PanSliderTest' --tests '*KickPanJourneyTest' --tests '*T13StemBitsTest' --tests '*MuteSoloEverywhereTest' --tests '*SimpleMixWholeWordsTest'
+tests: --tests '*RepMix*' --tests '*T11AppFlacLimiterTextTest' --tests '*F38BSongHelpTest' --tests '*ExportCardTest' --tests '*Round3Zone2Test' --tests '*HelpCoverageTest' --tests '*PanSliderTest' --tests '*KickPanJourneyTest' --tests '*T13StemBitsTest' --tests '*MuteSoloEverywhereTest' --tests '*SimpleMixWholeWordsTest' --tests '*AccessibilityScanTest' --tests '*Coquille7GuideOnMixTest'
 
 fichiers: app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt, app/src/main/java/com/pocketstudio/app/mixer/SimpleMix.kt, app/src/main/java/com/pocketstudio/app/mixer/WhatPlays.kt, app/src/main/java/com/pocketstudio/app/ui/MuteSolo.kt, app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt, app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt, app/src/test/java/com/pocketstudio/app/mixer/RepMixExportTest.kt, app/src/test/java/com/pocketstudio/app/mixer/RepMixSimpleAlignTest.kt, app/src/test/java/com/pocketstudio/app/mixer/RepMixWhoPlaysTest.kt, app/src/test/java/com/pocketstudio/app/nav/RepMixOtherFilesTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepMixPanArabicTest.kt, app/src/test/java/com/pocketstudio/app/ui/RepMixMuteWordTest.kt, project-model/src/main/resources/i18n/, docs/decisions/rep-mix.md, docs/audits/ultra/rep-mix-rapport.md, docs/audits/ultra/rep-mix-relecture.md
 
@@ -39,3 +39,13 @@ chemin: Mix en mode Simple, colonnes | test: RepMixSimpleAlignTest#everyColumnSt
 chemin: tout bouton muet en mode Simple | test: RepMixMuteWordTest#theWordSaysWhatATouchDoes
 chemin: réglage gauche-droite en arabe | test: RepMixPanArabicTest#theSideIsReadBeforeTheFigure
 chemin: Envoyer, « Plus de fichiers » | test: RepMixOtherFilesTest#theSendPageSaysItLeadsToTheTracks
+
+## Suite : le rouge du paquet 43 (2026-12-22)
+
+- Rouge : `AccessibilityScanTest.screenFits[mixer_export]`, « Annuler » vu sur 14 dp de haut. Reproduit sur la tête du paquet (87921097).
+- Cause mesurée : le nouveau texte de « Piste par piste » est plus court de 36 dp. Le bouton est donc remonté, pas descendu. Avant le lot, il était entièrement sous le cadre du test, qui ne le voyait pas : le vert d'avant ne prouvait rien. Le cadre du test ne défile pas ; dans l'appli, la page défile et amène « Annuler » à l'écran au départ de l'export.
+- Correction (tenté) : pendant l'export, les choix sont figés, leur explication se replie. « Annuler » est entier dans la capture (bouton dessiné de 40 dp de haut, zone de toucher de 48 dp). Le test n'a pas été touché.
+- Test ajouté : `RepMixExportTest.aRunningExportBringsCancelUpInsteadOfExplainingLockedChoices`, rouge avant, vert après.
+- Rejoué sur 930b9d02 : `AccessibilityScanTest` entier (29) et `Coquille7GuideOnMixTest` (4) verts ; garde transverse verte (14 classes, 551 tests) ; les autres tests ciblés du lot verts.
+- Deux rouges, pas de ce lot : `Coquille2SeatTest#n2` échoue avec la même erreur quand `MixerScreen.kt` est remis comme avant la correction (REP-CI-42) ; `F58HindiSimpleTest` vise un mot de `hi/rep_coupe.json` (REP-COUPE, réparé dans 82f8a85c0 d'après le rapport du paquet 43). `:project-model:test` n'est donc pas vert en entier ici : 1627 tests, ce seul échec.
+- Restent, mineurs : le repli touche les quatre explications d'« Avancé », pas la seule de « Piste par piste » ; après « Annuler », l'explication revient et ce qui la suit redescend d'autant.

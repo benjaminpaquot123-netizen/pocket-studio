@@ -323,6 +323,23 @@ fun TopBar(
 }
 
 /**
+ * T17-137: two parts of the same name are told apart in the list: « B · Fill », « D · Fill » read « B · Fill 1 »,
+ * « D · Fill 2 » (a number another part already has is skipped). Shown only: the project keeps its names (the chip, the
+ * rename dialog, Scene.label).
+ */
+internal fun numberedTitles(titles: List<String>): List<String> {
+    val names = titles.map { it.substringAfter(" · ", "") }
+    val taken = names.toMutableSet()
+    return titles.mapIndexed { i, title ->
+        val name = names[i]
+        if (name.isEmpty() || names.count { it == name } < 2) return@mapIndexed title
+        val n = generateSequence(1) { it + 1 }.first { "$name $it" !in taken }
+        taken += "$name $n"
+        "$title $n"
+    }
+}
+
+/**
  * A part's saved name from its title as the bar shows it (Scene.shownLabel in the interface's language): « Ritornello 2 »
  * back to « Refrain 2 », « Drop + » kept, any name typed as it is. Review G1: the project keeps its names in French.
  */
@@ -388,7 +405,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
             // At least that high: a big text (the phone's font at 200 %) makes the name taller than 24 dp, never cut.
             Modifier.fillMaxWidth().heightIn(min = if (songOnTop) 52.dp else if (ui.mode != null && !layout.modeInRow) 48.dp else 24.dp)
                 .padding(start = 12.dp, end = if (songOnTop || (ui.mode != null && !layout.modeInRow)) 6.dp else 12.dp)
-                .combinedClickable(onClick = actions.projects, onLongClick = actions.rename, onLongClickLabel = tr("Renommer le projet"))
+                .combinedClickable(onClick = actions.projects, onLongClick = actions.rename, onLongClickLabel = tr("Renommer le morceau"))
                 .testTag("top_project_line"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -423,7 +440,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     ) {
         Row(
             Modifier.weight(1f).widthIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-                .combinedClickable(onClick = actions.projects, onLongClick = actions.rename, onLongClickLabel = tr("Renommer le projet"))
+                .combinedClickable(onClick = actions.projects, onLongClick = actions.rename, onLongClickLabel = tr("Renommer le morceau"))
                 .padding(vertical = 6.dp, horizontal = 4.dp)
                 .spot("top_projects", tr("Mes projets"))
                 .testTag("top_projects"),
@@ -715,7 +732,7 @@ private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: 
                 tr("Partie à modifier"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
             )
-            scene.titles.forEachIndexed { i, t ->
+            numberedTitles(scene.titles).forEachIndexed { i, t ->
                 val current = i == scene.current
                 DropdownMenuItem(
                     text = {

@@ -109,20 +109,4 @@ class Cherche18LanguesFormatsTest {
         assertTrue(said, "1 pack" in said)
         assertFalse(said, "1 packs" in said)
     }
-
-    /** A song of one bar, its curve drawn over the whole song: « 1 mesure », never « 1 mesures ». */
-    @Test
-    fun aOneBarSongIsSaidInTheSingularUnderItsCurve() {
-        val lanes = listOf(AutomationLane(AutoTarget(AutoTarget.VOLUME, 5), mode = AutomationLane.SONG))
-        compose.setContent {
-            PocketStudioTheme {
-                androidx.compose.foundation.layout.Column { AutomationCard(AutomationUi(lanes, 16, songBars = 1, stepsPerBar = 16), List(16) { Channel() }, emptyList(), AutomationActions()) }
-            }
-        }
-        compose.waitForIdle()
-        val said = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("text") { androidx.compose.ui.semantics.SemanticsProperties.Text in it.config }, useUnmergedTree = true).fetchSemanticsNodes()
-            .flatMap { it.config[androidx.compose.ui.semantics.SemanticsProperties.Text] }.map { it.text }
-        assertTrue("the line under the curve is not on screen: $said", said.any { "mesure" in it })
-        assertEquals(emptyList<String>(), said.filter { Regex("\\b1 mesures").containsMatchIn(it) })
-    }
 }

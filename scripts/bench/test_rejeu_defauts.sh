@@ -163,7 +163,23 @@ mkdir -p "$rejeux/_garde"; cp -r "$rejeux/t1-02" "$rejeux/_garde/t1-02"
 play t1-05/ _garde/t1-02
 is "un nom avec « / » : joué" "t1-05 : oracle tenu
 _garde/t1-02 : oracle tenu" "$(printf '%s\n' "$out" | grep ' : oracle' || true)"
-rm -rf "$rejeux/_garde"
+play ./t1-02 t1-05//
+is "« ./ » et deux barres finales : joués" "t1-02 : oracle tenu
+t1-05 : oracle tenu" "$(printf '%s\n' "$out" | grep ' : oracle' || true)"
+# Two names a replaced « / » would make one: each its own gestures, its own verdict.
+mkdir -p "$rejeux/_garde/t1-08"; cp "$rejeux/t1-08/"*.txt "$rejeux/_garde/t1-08/"; cp -r "$rejeux/t1-02" "$rejeux/_garde__t1-08"
+play _garde/t1-08 _garde__t1-08
+is "deux noms proches : chacun son verdict" "_garde/t1-08 : oracle non tenu (« x » absent)
+_garde__t1-08 : oracle tenu" "$(printf '%s\n' "$out" | grep ' : oracle' || true)"
+rm -rf "$rejeux/_garde" "$rejeux/_garde__t1-08"
+play ../ailleurs
+has "un nom qui sort du dossier des rejeux : refusé" "PS_REJEUX_DIR" "$out"
+is "un nom qui sort du dossier des rejeux : aucun self-test" "" "$(cat "$t/passes.txt" 2>/dev/null)"
+
+# The stamp erased with a gesture changed during the last batch: nothing vouches for it any more.
+echo 'l="$(dirname "$(sed -n "s/^rejeu=//p" "$d/a/start.txt" | tail -1)")"; echo "touche autre" > "$l/t1-05/cmd-1.txt"; rm -f "$l/selftest.ok"' > "$t/apres-lot.sh"
+play t1-02 t1-05; rm -f "$t/apres-lot.sh"
+none "tampon effacé pendant la dernière série" "plus là"
 
 echo "rejeu-defauts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

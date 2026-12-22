@@ -1433,6 +1433,27 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand j'envoie un deuxième passage de voix dans le Live, le message dit le nom que je lis sur la case : « Voix 2 ». »
 - Test : `Cherche18RemixNomDeCaseTest#aSecondVoiceIsSaidByTheNameOfItsCell` (témoin vert : `#control_anotherStemIsSaidByTheNameOfItsCell`)
 
+### C18-remix-201 (grave) : j'envoie un petit bout « Dans le Live », et mon morceau ne joue plus que ce bout à la place de la chanson
+- Écran : Remix, tableau des pistes séparées, page de découpe ou atelier. Gestes : projet vide, y mettre une chanson séparée en entier (elle fait le morceau, sur la brique A), choisir une mesure de Voix, « Dans le Live », puis jouer le morceau.
+- On voit : le message dit seulement « « Voix » est dans la case Remix de la brique A. » ; le morceau boucle cette mesure de voix du début à la fin, la chanson ne s'entend plus. Le partage passe par le même code (lu). Avec la découpe en briques proposée à l'import, seules les parties de la brique A sont remplacées (lu). Contournement : ↶, ou appui long sur la case du Live, « Toute la chanson ici », ou envoyer sur un pad du Live.
+- Cause : `remix/StemBoardRouter.kt:323` prend la première brique libre (`PM/Remix.kt:292`, `firstFreeRemixCell`) sans regarder si le morceau la joue, alors que `withRemixPlaced` (`PM/Remix.kt:223-232`) a justement mis la chanson sur A ; `rhythm/RhythmViewModel.kt:4408-4410` envoie alors la case et `Engine.cpp:1403` coupe la chanson. « La première brique libre » est voulu (`docs/DECISIONS.md:1110`, `docs/lots/D2.md:9`), et qu'un passage remplace la chanson dans sa brique aussi (`:1108`) ; l'effet sur le morceau n'est écrit nulle part. À la réparation : première brique libre que le morceau ne joue pas, ou le dire et demander ; les tests anciens `StemBoardVmTest#aStretchInTheLivesRemixColumn`, `StemBoardRouterTest` et `RemixCellTest` attendent la brique A.
+- Acceptation : « Quand j'envoie un bout « Dans le Live », mon morceau continue de jouer ma chanson comme avant. »
+- Test : `Cherche18RemixPassageDansMorceauTest#aPassageSentToTheLiveLeavesTheSongInTheMorceau`, `#theSongIsStillWhatTheEnginePlaysAfterASendToTheLive` (témoins verts : `#control_theSongIsWhatTheEnginePlaysBeforeTheSend`, `#control_theSamePassageOnALivePadLeavesTheSong`)
+
+### C18-remix-202 (gêne) : une partie qui ne joue qu'un passage est dessinée avec toute la chanson et ses quatre pistes
+- Écran : page du morceau, la Structure. Gestes : un passage de voix dans la case Remix de la brique B, B dans le morceau ; regarder cette partie.
+- On voit : le dossier de la chanson et ses quatre pistes, avec leurs ondes, comme si la chanson jouait là ; on n'entend que le passage de voix. La grille du Live, elle, dit « Voix » et ses mesures. Contournement : regarder la grille du Live.
+- Cause : `PM/Remix.kt:197-210` (`remixSpans`) et `PM/StemEdits.kt:120-135` (`remixStemSpans`) ne regardent que si la partie joue la colonne Remix, jamais la case (`remixCellOf`) ; dessiné par `ui/AppRoot.kt:4790-4815` (`remixRows`). Mêmes fonctions que C18-remix-125.
+- Acceptation : « Dans une partie qui joue un passage, la frise montre ce passage, pas les quatre pistes de la chanson. »
+- Test : `Cherche18RemixPassageDansMorceauTest#theStructureShowsThePassageNotTheFourTracksOfTheSong` (témoin vert : `#control_theStructureShowsTheFourTracksWhereTheSongIsHeard`)
+
+### C18-remix-203 (gêne) : « Allonger le morceau » rejoue un passage en boucle, et la fin de la chanson ne s'entend jamais
+- Écran : « Prêt à partager ? » (ou l'avis sur la chanson qui dépasse). Gestes : une chanson plus longue que le morceau, la dernière partie sur une brique qui a un passage dans sa case Remix, « Allonger le morceau ».
+- On voit : les parties ajoutées bouclent le passage, la fin de la chanson n'est nulle part, et l'avertissement disparaît comme si c'était réglé. Contournement : ↶, ou « Toute la chanson ici » sur cette brique.
+- Cause : `PM/RemixOverrun.kt:37-50` (`withSongLengthenedForRemix`) recopie la dernière partie avec sa brique et n'enlève que les coupures du son ; `:14-20` (`remixOverrunSteps`) ne compare que des longueurs. Le commentaire promet pourtant la chanson entendue là. Sans morceau, la boucle devenue morceau (`rhythm/RhythmViewModel.kt:6975-6980`) a le même trou (lu, non joué). Réparer le 201 ne suffit pas : un passage peut être posé depuis le Live.
+- Acceptation : « Après « Allonger le morceau », j'entends la chanson jusqu'à sa fin. »
+- Test : `Cherche18RemixPassageDansMorceauTest#theMorceauMadeLongerPlaysTheEndOfTheSong` (témoin vert : `#control_theMorceauMadeLongerWithoutAPassagePlaysTheEndOfTheSong`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

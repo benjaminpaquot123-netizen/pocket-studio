@@ -32,7 +32,7 @@ Aucun point n'était « déjà fait ».
 ## TUYAU-SUITE
 Les endroits de la liste lisent le tuyau jusqu'au bout. `test_selftest_couvre.sh` refuse tout nouveau `| grep -q` dans
 un script sous `pipefail` de `scripts/bench` et `scripts/ci`.
-- Hors liste, non touchés : les `| head` de `fusion-equipes.sh` (26, 95, 120, 214, 316, 331) et de `lots-ouverts.sh` (100).
+- Hors liste, non touchés : les `| head` de `fusion-equipes.sh` (26, 95, 120, 316, 331) et de `lots-ouverts.sh` (100).
 - `| head -1` et `grep -m1` dans un `$( … )` donnent un texte, pas un verdict : laissés.
 - Le tuyau changé de `check-jni.sh` n'a pas été exercé : ici le script s'arrête avant (« NativeEngine.class not found »).
 - En plus : `test_garde_transverse.sh` ne lisait plus qu'une moitié du pré-vol depuis PORTE-LARGE. Réparé (9b4aadfd).
@@ -42,6 +42,10 @@ La boucle « après » ne compte plus un fichier que seule la fusion de l'intég
 après la relecture reste refusé, même sur un fichier que l'intégration a aussi changé.
 Le pré-vol est plus sévère que le portail sur un cas : un fichier apporté par l'intégration, puis retiré ou remis par
 l'équipe après la relecture. `fusion-equipes.sh` ne le voit pas ; il est hors liste, donc « bloqué » pour cette part.
+
+Après la première relecture (rouge 4ca62e68, vert c6813730) : un correctif relu puis défait, un fichier relu puis retiré
+et un changement de droits seul sont refusés aussi, que l'intégration ait bougé ou non. Le contrôle de relecture du portail
+(`fusion-equipes.sh`, hors liste) garde ces trous ; le pré-vol passe avant lui.
 
 ## FAUX-FIGE
 `gradle-file.sh` regarde le temps processeur des processus de test : s'il avance, il attend. Sans processeur, le test
@@ -79,6 +83,11 @@ Mineurs 7.2 à 7.6 de la relecture de PORTE-LARGE compris. Sans test à eux : le
 La cause est dans le test. « attends » patiente jusqu'à la fin du téléchargement et de la séparation : la progression
 n'était regardée qu'une seule fois, parfois avant que la page soit redessinée sur une machine chargée. Le test regarde
 maintenant jusqu'à la voir. L'exigence n'a pas baissé : sans progression montrée, il échoue toujours.
+
+## Relevés par la relecture, laissés (mineurs)
+- Machine arrêtée pendant un git du portail : `.git/index.lock` reste, la porte refuse et demande la main.
+- Une modification faite dans l'atelier, pendant les traces, à un fichier que le portail écrit lui-même est effacée sans copie.
+- Paquet supprimé d'origin juste après l'envoi de traces coupées : la porte refuse tant que la marque reste.
 
 ## Contrôles joués
 Verts : `test_porte_large.py` (73), `test_entree_paquet.py` (26), `test_porte_paquet.py` (21, dont 1 sauté par lui-même),

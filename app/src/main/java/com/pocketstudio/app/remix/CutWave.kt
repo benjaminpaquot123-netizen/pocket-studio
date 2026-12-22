@@ -395,13 +395,15 @@ internal fun CutZoom(
                         }
                         }
                         // The play head the tools act at: an orange line, a small triangle on top.
+                        // CMA-07: under « Un bout »'s ruler, whose numbers it hid.
+                        val top = if (model.single) ruler else 0f
                         val hx = view.x(model.cursor)
                         if (hx in 0f..size.width) {
-                            drawLine(head, Offset(hx, 0f), Offset(hx, if (model.single) size.height else size.height - bottom), strokeWidth = lineW)
+                            drawLine(head, Offset(hx, top), Offset(hx, if (model.single) size.height else size.height - bottom), strokeWidth = lineW)
                             tri.rewind()
-                            tri.moveTo(hx - 7.dp.toPx(), 0f)
-                            tri.lineTo(hx + 7.dp.toPx(), 0f)
-                            tri.lineTo(hx, 9.dp.toPx())
+                            tri.moveTo(hx - 7.dp.toPx(), top)
+                            tri.lineTo(hx + 7.dp.toPx(), top)
+                            tri.lineTo(hx, top + 9.dp.toPx())
                             tri.close()
                             drawPath(tri, head)
                         }
@@ -477,7 +479,7 @@ private fun DrawScope.drawBarRuler(
                 drawLine(tick, Offset(x, height * 0.45f), Offset(x, height), strokeWidth = hair)
                 drawLine(Color.White.copy(alpha = 0.07f), Offset(x, height), Offset(x, size.height), strokeWidth = hair)
             }
-            if (big) label(bar)?.let { drawText(it, topLeft = Offset(x + 3 * hair, 0f)) }
+            if (big) label(bar)?.let { drawText(it, topLeft = Offset(x + 5 * hair, 0f)) }
         } else if (beatPx >= minTick) {
             drawLine(tick, Offset(x, height * 0.75f), Offset(x, height), strokeWidth = hair)
         }

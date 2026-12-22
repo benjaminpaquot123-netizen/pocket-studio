@@ -579,10 +579,12 @@ private fun PadLiveUpright(
         val topH = tops.maxOfOrNull { it.height } ?: 0
         val room = (rest - topH).coerceAtLeast(0)
         // T17-55: the line of both takes leaves the pads as still as without it when a note shows (« Perf gardée »): on a
-        // phone where it would take the room kept for the notes, it is not placed (never moving with the note itself).
+        // phone where it would take the room kept for the notes, it is not placed (never moving with the note itself). Said
+        // for the room once « Plus » is folded: while it folds, the line would show for a moment, then go.
         val lines = parts[6].map { it.measure(loose) }
         val lineH = lines.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + 6.dp.roundToPx() } ?: 0
-        val said = lineH in 1 until room && noteCost(w.toDp(), (room - lineH).toDp()) <= noteCost(w.toDp(), room.toDp()) + 0.1.dp
+        val folded = room + (mores.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + gap } ?: 0)
+        val said = lineH in 1 until room && noteCost(w.toDp(), (folded - lineH).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
         val padsH = if (said) room - lineH else room
         val grid = parts[2].map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, padsH)) }
         layout(w, c.maxHeight) {

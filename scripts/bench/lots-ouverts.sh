@@ -91,7 +91,7 @@ for f in "${from[@]}"; do
 done
 
 # Each lot's own commits and files: what neither the base nor the open lots it is stacked on hold.
-declare -A under=() stacked=() log=() files=() head=()
+declare -A under=() log=() files=() head=()
 for name in "${open[@]}"; do head[$name]="$(git rev-parse "${ref[$name]}^{commit}")"; done
 own() { git -c core.quotePath=false log --no-merges --format='commit %H' --name-only "$@"; }
 files_of() { grep -v '^commit ' <<< "$1" | grep . | grep -v -e '^docs/audits/' -e '^docs/decisions/' | sort -u; }
@@ -106,7 +106,6 @@ for name in "${open[@]}"; do
     # Same head (a relay just opened): neither hides the other's files from a third lot.
     [ "${head[$o]}" = "${head[$name]}" ] || below+=("${ref[$o]}")
   done
-  stacked[$name]="${below[*]}"
   log[$name]="$(own "${ref[$name]}" --not "$base" "${below[@]}")"
   files[$name]="$(files_of "${log[$name]}")"
 done
@@ -154,17 +153,21 @@ while read -r pair; do share[$pair]=1; done < <(
         }
       }
     }' | sort -u)
-# The open lot that already settled <file> between <a> and <b>, if any: it holds all of one, and every commit by which the
-# other changes the file. The other one only inherits these commits: it started from that lot, which has moved since.
-# A lot that holds both entirely settles nothing: these two are side by side, and refused.
+# The advice when an open lot <k> already holds every commit by which <a> and <b> change <file>, and one of the two may
+# have started from it (their last common commit is one <k> did not get by a merge): that head is the one to merge.
+# Only an advice, never a pass: git shows the same graph for a chain whose middle lot merged the first one, and for two
+# lots side by side that a third one merged.
 settled() { # <a> <b> <file>
-  local k x y
+  local k x at
   for k in "${open[@]}"; do
-    for x in "$1 $2" "$2 $1"; do
-      y="${x#* }"; x="${x% *}"
-      [ "$k" != "$x" ] && [ -z "${under["$x $k"]:-}" ] && [ -n "${under["$y $k"]:-}" ] || continue
-      # shellcheck disable=SC2086  # stacked: a list of refs, which hold no space
-      grep -qxF -- "$3" <<< "$(files_of "$(own "${ref[$x]}" --not "$base" ${stacked[$x]} "${ref[$k]}")")" || { echo "$k"; return 0; }
+    [ "$k" != "$1" ] && [ "$k" != "$2" ] || continue
+    ! grep -qxF -- "$3" <<< "$(files_of "$(own "${ref[$1]}" "${ref[$2]}" --not "$base" "${ref[$k]}")")" || continue
+    for x in "$1" "$2"; do
+      [ -z "${under["$x $k"]:-}" ] || continue
+      at="$(git merge-base "${ref[$x]}" "${ref[$k]}")" || continue
+      grep -qxF -- "$at" <<< "$(git rev-list --first-parent "${ref[$k]}" --not "$base")" || continue
+      echo "$k tient déjà ce fichier des deux lots : si $x est parti de $k, fusionne la tête de $k dans $x"
+      return 0
     done
   done
   return 1
@@ -186,15 +189,12 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       shared="$(common_all "$shared" "$(files_of "$(own "${ref[$a]}" --not "$base" "${ref[$b]}")")")"
       shared="$(common_all "$shared" "$(files_of "$(own "${ref[$b]}" --not "$base" "${ref[$a]}")")")"
     fi
-    by=""
-    while read -r f; do
-      [ -n "$f" ] || continue
-      by="$(settled "$a" "$b" "$f")" && continue
+    f="$(head -1 <<< "$shared")"
+    if [ -n "$f" ]; then
+      ! by="$(settled "$a" "$b" "$f")" || advice="$by"
       echo "lots-ouverts : deux lots ouverts touchent « $f » : $a et $b ; ${advice:+$advice ; sinon, }un fichier = un seul lot ouvert, le second attend l'entrée du premier"
       exit 1
-    done <<< "$shared"
-    # Settled by a third lot: that lot's own pair says which head to merge.
-    [ -z "$by" ] || continue
+    fi
     [ -z "$advice" ] || notes+=("lots-ouverts : à savoir : $advice")
   done
 done

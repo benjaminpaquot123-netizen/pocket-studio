@@ -1269,5 +1269,178 @@ class Cards(unittest.TestCase):
         self.assertNotIn("phrase d'acceptation", out, "the reader gives facts, not the sentence")
 
 
+RESUME_GRADLE = """#!/usr/bin/env bash
+# A stand-in for the Gradle queue: one green XML per class asked for; $PS_TOY_CUT = the pass during which the shell's
+# limit falls (the self-test killed, nothing written); $PS_TOY_RED = the class whose test is red.
+dir=""; classes=(); prev=""
+for a in "$@"; do
+  case "$a" in -Ptest.results.dir=*) dir="${a#-Ptest.results.dir=}" ;; esac
+  [ "$prev" = --tests ] && classes+=("$a"); prev="$a"
+done
+name="$(basename "$dir")"
+echo "$name ${classes[*]}" >> "$PS_TOY_CALLS"
+if [ "${PS_TOY_CUT:-}" = "$name" ]; then kill -9 "$PPID"; exit 1; fi
+rc=0
+for f in app/src/test/java/com/pocketstudio/app/*/*Test.kt; do
+  cls="com.pocketstudio.app.$(basename "$(dirname "$f")").$(basename "$f" .kt)"
+  for want in "${classes[@]}"; do
+    case "$cls" in $want)
+      body=""; [ "${PS_TOY_RED:-}" != "${cls##*.}" ] || { body='<failure message="broken"/>'; rc=1; }
+      printf '<testsuite><testcase classname="%s" name="works">%s</testcase></testsuite>' "$cls" "$body" > "$dir/TEST-$cls.xml"
+      break ;;
+    esac
+  done
+done
+exit "$rc"
+"""
+
+
+class SelfTestResumes(unittest.TestCase):
+    """T12-89 « le self-test finit dans la limite du shell (10 min), ou reprend où il s'est arrêté ». The real
+    selftest.sh on a toy repository; the shell's limit is a real kill of the script in the middle of a pass."""
+
+    CLASSES = ("human/BenchFooTest", "human/BenchAmeneeTest", "human/Tour3NameIdleTest", "pads/ChallengeTest")
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix="constate-reprise-")
+        self.addCleanup(shutil.rmtree, self.dir, True)
+        self.root = os.path.join(self.dir, "depot")
+        self.bench = os.path.join(self.root, "scripts", "bench")
+        self.lot = os.path.join(self.dir, "lot")
+        self.calls = os.path.join(self.dir, "appels.txt")
+        for name in ("selftest.sh", "tampon.sh", "selftest-attendus.py", "selftest-verdict.py"):
+            write(os.path.join(self.bench, name), read(os.path.join(HERE, name)))
+        write(os.path.join(self.bench, "verifie-chantier.py"), "print('chantier : 0 écarts')\n")
+        write(os.path.join(self.bench, "test_ultra_bench.py"),
+              "import os\nopen(os.environ['PS_TOY_CALLS'], 'a').write('scripts\\n')\n")
+        write(os.path.join(self.bench, "gradle-file.sh"), RESUME_GRADLE)
+        for name in ("selftest-quarantaine.txt", "selftest-sauts-connus.txt"):
+            write(os.path.join(self.bench, name), "# none\n")
+        for name in ("selftest.sh", "tampon.sh", "gradle-file.sh"):
+            os.chmod(os.path.join(self.bench, name), 0o755)
+        for name in self.CLASSES:
+            self.add_class(name)
+        write(os.path.join(self.root, "docs", "note.md"), "a note\n")
+        git(self.root, "init", "-q")
+        self.commit()
+        write(os.path.join(self.lot, "a", "start.txt"), "lang=fr\n")
+        tools = os.path.join(self.dir, "outils")
+        for name, body in (("df", "echo Avail; echo 50G"), ("pgrep", "echo 0"), ("ps", "true")):
+            write(os.path.join(tools, name), "#!/usr/bin/env bash\n" + body + "\n")
+            os.chmod(os.path.join(tools, name), 0o755)
+        self.path = tools + os.pathsep + os.environ["PATH"]
+
+    def add_class(self, name):
+        package, cls = name.split("/")
+        mark = "    @KnownDefect(\"K1\", \"m\")\n" if package == "pads" else ""
+        write(os.path.join(self.root, "app", "src", "test", "java", "com", "pocketstudio", "app", package, cls + ".kt"),
+              f"package com.pocketstudio.app.{package}\nclass {cls} {{\n{mark}    @Test\n    fun works() {{}}\n}}\n")
+
+    def commit(self):
+        git(self.root, "add", "app", "docs", "scripts")
+        git(self.root, "commit", "-q", "-m", "toy")
+
+    def play(self, **env):
+        """(exit code, output, [the passes asked of Gradle, and « scripts »]) of one call of the self-test."""
+        write(self.calls, "")
+        said = os.path.join(self.dir, "sortie.txt")
+        with open(said, "w", encoding="utf-8") as out:  # (a file: a loop left behind by a cut run would hold a pipe open)
+            r = subprocess.Popen(["bash", os.path.join(self.bench, "selftest.sh"), self.lot], stdout=out, stderr=out, start_new_session=True,
+                                 env=dict(os.environ, PATH=self.path, PS_TOY_CALLS=self.calls, PS_SELFTEST_LOAD="1", **env))
+            code = r.wait(60)
+        for _ in range(30):
+            left = subprocess.run(["pgrep", "-g", str(r.pid)], capture_output=True, text=True).stdout.split()
+            if not left:
+                break
+            time.sleep(0.1)
+        for pid in left:
+            os.kill(int(pid), 9)
+        self.left = left
+        self.asked = read(self.calls).splitlines()
+        return code, read(said), [line.split()[0] for line in self.asked]
+
+    def cut(self, name, **env):
+        code, out, passes = self.play(PS_TOY_CUT=name, **env)
+        self.assertEqual(code, -9, out)
+        self.assertFalse(os.path.exists(os.path.join(self.lot, "selftest.ok")), "no stamp for a run that was cut")
+        return passes
+
+    def stamped(self):
+        return subprocess.run(["bash", os.path.join(self.bench, "tampon.sh"), "verifie", self.lot], capture_output=True).returncode == 0
+
+    def test_a_run_that_was_cut_goes_on_where_it_stopped(self):
+        self.assertEqual(self.cut("charge"), ["scripts", "banc", "renommage", "charge"])
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["charge", "defauts"]), out)
+        self.assertIn("reprise", out)
+        self.assertTrue(self.stamped(), out)
+        self.assertTrue(read(os.path.join(self.lot, "selftest-resume.txt")).startswith("5 verts, 0 rouges"), out)
+
+    def test_a_cut_run_leaves_no_loop_of_the_loaded_pass_behind(self):
+        self.cut("charge")
+        self.assertEqual(self.left, [], "the loops that load the processors outlive the run that was cut")
+
+    def test_a_finished_run_is_never_taken_again(self):
+        self.play()
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"])
+
+    def test_another_code_starts_again(self):
+        self.cut("charge")
+        write(os.path.join(self.root, "app", "src", "main", "A.kt"), "class A\n")
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"], "a file of the app added")
+        self.cut("charge")
+        write(os.path.join(self.root, "docs", "note.md"), "another note\n")
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"], "the scripts' tests read docs/")
+
+    def test_results_touched_by_hand_are_played_again(self):
+        self.cut("charge")
+        xml = os.path.join(self.lot, "junit", "banc", "TEST-com.pocketstudio.app.human.BenchFooTest.xml")
+        write(xml, read(xml).replace("works", "invented"))
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["banc", "charge", "defauts"]), out)
+        self.assertNotIn("invented", read(os.path.join(self.lot, "selftest-resume.txt")))
+
+    def test_other_seats_play_the_passes_that_read_them_again(self):
+        self.cut("charge")
+        write(os.path.join(self.lot, "b", "start.txt"), "lang=en\n")
+        self.assertEqual(self.play()[2], ["banc", "charge", "defauts"])
+
+    def test_a_red_seen_before_the_cut_stays_red(self):
+        self.cut("charge", PS_TOY_RED="BenchFooTest")
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (1, ["charge", "defauts"]), out)
+        self.assertIn("rouge : BenchFooTest#works", read(os.path.join(self.lot, "selftest-resume.txt")))
+        self.assertFalse(self.stamped())
+
+    def test_a_long_pass_is_cut_into_parts_each_kept(self):
+        for n in range(40):
+            self.add_class(f"human/BenchMany{n:02d}Test")
+        self.commit()
+        self.cut("banc-2")
+        first = self.asked[1].split()[1:]
+        code, out, passes = self.play()
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("banc", passes, "the first part is kept")
+        self.assertIn("banc-2", passes)
+        played = first + [c for line in self.asked if line.startswith("banc-") for c in line.split()[1:]]
+        self.assertEqual(sorted(played), sorted(f"com.pocketstudio.app.human.{c}" for c in
+                         ["BenchFooTest", "BenchAmeneeTest"] + [f"BenchMany{n:02d}Test" for n in range(40)]),
+                         "every class once, none lost between two parts")
+        self.assertTrue(self.stamped())
+
+    def test_two_runs_never_share_a_lot(self):
+        busy = subprocess.Popen(["bash", "-c", "exec -a selftest.sh sleep 60"])
+        self.addCleanup(busy.wait)
+        self.addCleanup(busy.kill)
+        write(os.path.join(self.lot, ".selftest-en-cours"), f"{busy.pid}\n")
+        for _ in range(50):
+            if "selftest.sh" in read(f"/proc/{busy.pid}/cmdline"):
+                break
+            time.sleep(0.1)
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (1, []), out)
+        self.assertIn("tourne déjà", out)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

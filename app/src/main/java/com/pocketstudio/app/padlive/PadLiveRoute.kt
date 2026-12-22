@@ -121,6 +121,7 @@ fun PadLiveRoute(
         challengeStars = p.padLive.stars,
         takeDone = live.take is com.pocketstudio.app.live.TakeUi.Done,
         perfSeconds = perfSeconds(p),
+        reserved = reservedPages(p),
     )
     Box(
         Modifier.fillMaxSize()

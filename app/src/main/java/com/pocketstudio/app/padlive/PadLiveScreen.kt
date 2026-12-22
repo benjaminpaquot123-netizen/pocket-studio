@@ -128,6 +128,8 @@ class PadLiveUi(
     /** Lot B3: a Live take (● REC) just kept: « Perf gardée » with Écouter and Partager; its song lasts [perfSeconds]. */
     val takeDone: Boolean = false,
     val perfSeconds: Int = 0,
+    /** T17-87: pages with no sound yet that fill themselves as soon as they are shown ([reservedPages]). */
+    val reserved: Set<Int> = emptySet(),
 )
 
 /**
@@ -251,6 +253,8 @@ fun PadLiveScreen(
         act()
     }
     var settingsOf by rememberSaveable { mutableStateOf<Int?>(null) }
+    // Lot F15, LP-46: after a pack, a visible « Annuler » under the pads (it was only under « Plus »); T17-45: after « Vider » too.
+    val packUndo = remember { PackUndo() }
     val held = remember { HeldFx() }
     val clock = remember { PadClock() }
     val statesNow by rememberUpdatedState(ui.states)
@@ -287,14 +291,21 @@ fun PadLiveScreen(
             .testTag("padlive"),
     ) {
         val lying = padLiveLying(maxWidth, maxHeight)
-        // Lot F15, LP-46: after a pack, a visible « Annuler » under the pads (it was only under « Plus »).
-        val packUndo = remember { PackUndo() }
         LaunchedEffect(ui.busy, ui.pads, ui.canUndo, ui.tempoBpm) { packUndo.follow(ui.busy != null, ui.pads, ui.canUndo, ui.tempoBpm) }
         val packOffer = packUndo.offered
         LaunchedEffect(packOffer) {
             if (packOffer != null) {
                 kotlinx.coroutines.delay(PACK_UNDO_MS)
                 packUndo.drop()
+            }
+        }
+        // T17-55: on a short screen with a big text, the pads' names need this room first (« Partager ma perf » says it too).
+        val twoTakes = maxHeight >= 700.dp || LocalDensity.current.fontScale <= 1.15f
+        // The settings closed without « Vider »: a later change of that pad is another story.
+        LaunchedEffect(packUndo.closed) {
+            if (packUndo.closed != null) {
+                kotlinx.coroutines.delay(1_000)
+                packUndo.forgetClosed()
             }
         }
         val onPack: (String) -> Unit = { packUndo.chose(it, ui.pads) }
@@ -346,7 +357,7 @@ fun PadLiveScreen(
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
             }
             // One note at a time under the pads (NOTES_ROOM): the pack's « Annuler » first, while it lasts.
-            if (!bannerOnly && offerShown) PackUndoLine(packOffer!!.first) { packUndo.drop(); actions.undo() }
+            if (!bannerOnly && offerShown) PackUndoLine(packOffer!!) { packUndo.drop(); actions.undo() }
             if (!bannerOnly && !offerShown) {
                 val said = if (ui.busy != null) null else ui.message ?: playSaid
                 val saidShown: () -> Unit = if (ui.message != null) actions.messageShown else ({ playSaid = null })
@@ -381,7 +392,7 @@ fun PadLiveScreen(
                 },
                 top = { PadLiveTop(ui, actions, more, held, roomed = true) },
                 more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) } },
-                bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
+                bottom = { PadLiveBottomRow(ui, actions, more, twoTakes, toggleMore = { more = !more }) },
                 // T12-82: « Plus » open, its row takes the room first, but the pads keep a size a finger can touch.
                 minPads = when {
                     ui.challenge == ChallengeUi.Off -> 0.dp
@@ -410,9 +421,9 @@ fun PadLiveScreen(
                             PageRow(ui, actions, onPack)
                             if (!challenged) PadLiveTop(ui, actions, more, held)
                             AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, undo = askUndo) }
-                            if (more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
+                            if (more) PadLiveBottomRow(ui, actions, more, twoTakes, toggleMore = { more = !more })
                         }
-                        if (!more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
+                        if (!more) PadLiveBottomRow(ui, actions, more, twoTakes, toggleMore = { more = !more })
                     }
                 }
             }
@@ -421,7 +432,10 @@ fun PadLiveScreen(
     settingsOf?.let { pad ->
         val clip = ui.pads.at(pad)
         if (clip == null) settingsOf = null
-        else PadSettingsSheet(pad, clip, actions, beatsPerBar = ui.beatsPerBar, close = { settingsOf = null })
+        else PadSettingsSheet(pad, clip, actions, beatsPerBar = ui.beatsPerBar, close = {
+            settingsOf = null
+            packUndo.closing(pad, ui.pads)
+        })
     }
     (ui.played as? PlayedTakeUi.Done)?.let { PlayedTakeSheet(it.bars, ui.emptyPad, actions) }
 }
@@ -480,7 +494,7 @@ private fun PadsGrid(
                             pad, clip, colors[pad], state, clock, ui.effectHeld,
                             Modifier.size(width = byWidth.coerceAtMost(side * 1.35f), height = side),
                             touch = actions.touch,
-                            empty = { if (ui.busy == null) actions.browse(pad) }, // T17-29: a sound is on its way there.
+                            empty = { actions.browse(pad) },
                             settings = { settings(pad) },
                             level = if (readLevels != null && ui.challengeLit != pad) ({ levels.of(pad) }) else null,
                             cue = next == pad && clip != null,
@@ -593,7 +607,15 @@ private fun PadLiveReachTempo(ui: PadLiveUi, actions: PadLiveActions) {
 
 /** « Tout couper », what I play, « ? » and « Plus » / « Moins »: always in sight, by the thumb. */
 @Composable
-private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit) {
+private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, twoTakes: Boolean, toggleMore: () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // T17-55: two red buttons, two keepsakes: said before a touch, and never moving while a take runs.
+    if (twoTakes && !more && ui.challenge == ChallengeUi.Off) {
+        com.pocketstudio.ui.FitText(
+            tr("● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique"),
+            Modifier.fillMaxWidth().testTag("padlive_two_takes"), MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+            color = Neon.TextSecondary, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
+    }
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
         StopAllButton(actions.stopAll)

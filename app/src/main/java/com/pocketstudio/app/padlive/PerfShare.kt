@@ -144,7 +144,7 @@ class PerfShare(private val vm: RhythmViewModel) {
         val p = vm.project.value
         val record = PerfExport.takeOf(p)
         if (record == null) {
-            _stems.value = PerfStemsUi.Failed(tr("Pas encore de perf gardée : touche ● REC, joue, puis touche Fin."))
+            _stems.value = PerfStemsUi.Failed(noPerfYet())
             return
         }
         val app = context.applicationContext
@@ -241,6 +241,10 @@ fun PerfShareSheet(ui: PerfShareUi, actions: PerfShareActions) {
     ScaledBottomSheet(onDismissRequest = actions.close, sheetState = state, containerColor = Neon.Surface) { PerfShareContent(ui, actions) }
 }
 
+/** T17-55: no performance yet: how to make one, and where a take of the other red button is. */
+private fun noPerfYet(): String = tr("Pas encore de perf gardée : touche ● REC, joue, puis touche Fin.") + " " +
+    tr("Une prise faite avec « Enregistrer ce que je joue » est sur son pad ou dans sa brique.")
+
 /** The sheet's content (captured on its own by the screenshots: a sheet is a window of its own). */
 @Composable
 fun PerfShareContent(ui: PerfShareUi, actions: PerfShareActions) {
@@ -257,7 +261,7 @@ fun PerfShareContent(ui: PerfShareUi, actions: PerfShareActions) {
                 }
             }
             if (ui.seconds <= 0) {
-                Text(tr("Pas encore de perf gardée : touche ● REC, joue, puis touche Fin."), style = MaterialTheme.typography.bodyMedium,
+                Text(noPerfYet(), style = MaterialTheme.typography.bodyMedium,
                     color = Neon.TextPrimary, modifier = Modifier.testTag("perf_share_none"))
                 return@Column
             }

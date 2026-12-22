@@ -9,7 +9,7 @@ import kotlin.math.ceil
  * stars. Pure: the app plays the example and times the touches.
  *
  * A level's rhythm is written with « voices » (0, 1, 2): the first, second and third « coup » pad
- * of the page; a page with fewer of them uses them again in turn.
+ * of the page in the order of [shotsOf]; a page with fewer of them uses them again in turn.
  */
 object PadChallenge {
     /** A hit of the rhythm: [voice] (0..2) on beat [beat] of the bar (quarter notes from 0). */

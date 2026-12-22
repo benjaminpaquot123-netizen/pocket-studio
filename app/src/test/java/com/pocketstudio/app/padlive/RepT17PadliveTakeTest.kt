@@ -75,6 +75,7 @@ class RepT17PadliveTakeTest {
         recorder.state = 1
         waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
         assertNull(vm.padLive.played.message.value)
+        vm.padLive.played.cancel()
     }
 
     /** T17-130: given up before the music, the word goes too. */

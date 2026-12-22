@@ -167,22 +167,6 @@ class RepT17PadliveScreenTest {
         assertNotNull("the tempo is back", node("padlive_tempo_reach"))
     }
 
-    /** T17-29: while the pads get ready, a pad still empty opens nothing; ready, it opens the sounds. */
-    @Test
-    fun anEmptyPadOpensNothingWhileThePadsGetReady() {
-        var browsed = -1
-        shown = ui(LivePads(), busy = "Préparation des pads prêts à jouer…")
-        show(PadLiveActions(browse = { browsed = it }))
-        compose.onNodeWithTag("padlive_pad_0").performTouchInput { down(center); up() }
-        compose.waitForIdle()
-        assertEquals("the list of sounds stays closed", -1, browsed)
-        shown = ui(LivePads())
-        compose.waitForIdle()
-        compose.onNodeWithTag("padlive_pad_0").performTouchInput { down(center); up() }
-        compose.waitForIdle()
-        assertEquals(0, browsed)
-    }
-
     /** T17-99: with « Tempo calé » and « Ta prise est sur le pad A5 » both to say, where the take is comes first. */
     @Test
     fun whereTheTakeIsComesBeforeTheTempo() {

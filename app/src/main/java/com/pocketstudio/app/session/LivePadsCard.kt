@@ -44,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -291,10 +292,7 @@ private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, Stri
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (clip != null) {
-                OutlinedButton(onClick = { actions.clear(pad) }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.Delete, contentDescription = null)
-                    Text(" " + tr("Vider"))
-                }
+                ClearPadButton(pad, Modifier.weight(1f)) { actions.clear(pad) }
             }
             OutlinedButton(onClick = { actions.edit(null) }, modifier = Modifier.weight(1f).testTag("live_done")) { Text(tr("Terminé")) }
         }
@@ -304,3 +302,17 @@ private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, Stri
 private val EDITOR_PADDING = 12.dp
 private val EDITOR_ICON = 18.dp
 private val EDITOR_BUTTON = androidx.compose.foundation.layout.PaddingValues(horizontal = EDITOR_PADDING, vertical = 8.dp)
+
+/**
+ * T17-45: « Vider » beside no « Annuler » (these pads have none at hand): the first touch asks « Vider ? », the second
+ * empties the pad.
+ */
+@Composable
+internal fun ClearPadButton(pad: Int, modifier: Modifier, clear: () -> Unit) {
+    var asked by androidx.compose.runtime.remember(pad) { androidx.compose.runtime.mutableStateOf(false) }
+    val tint = if (asked) Neon.RedText else androidx.compose.ui.graphics.Color.Unspecified
+    OutlinedButton(onClick = { if (asked) { asked = false; clear() } else asked = true }, modifier = modifier) {
+        Icon(Icons.Filled.Delete, contentDescription = null, tint = if (asked) Neon.RedText else androidx.compose.material3.LocalContentColor.current)
+        com.pocketstudio.ui.FitText(" " + if (asked) tr("Vider ?") else tr("Vider"), style = MaterialTheme.typography.labelLarge, color = tint)
+    }
+}

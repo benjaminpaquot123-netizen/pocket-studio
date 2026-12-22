@@ -378,7 +378,7 @@ fun RemixScreen(
         // P7: the stretch chosen stays while the board is open (a mode switch, a visit to the cut and back).
         val made = rememberStemBoardView(board)
         val view = remember(made, actions.board) { CutVisits.boardView(actions.board, board.setId, made) }
-        StemBoard(board, actions.board, view = view, onClose = { CutVisits.dropBoardView(actions.board); boardOpen = false }, onSee = actions.seeSong, onCut = { stem ->
+        StemBoard(board, actions.board, view = view, onClose = { CutVisits.dropBoardView(actions.board); boardOpen = false }, onSee = actions.seeSong, onLive = actions.openLive, onCut = { stem ->
             if (stem >= 0) CutVisits.keep(actions.board, board.setId, CutVisits.last(actions.board, board.setId)?.first ?: com.pocketstudio.model.AutoCut.Selection, stem)
             cutOpen = true
         })

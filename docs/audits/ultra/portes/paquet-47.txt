@@ -32,3 +32,5 @@ filtre: rep tests com.pocketstudio.app.RepTests*
 filtre: rep tests *Tour5BloquantsTest
 filtre: rep tests *HumanLucasBugsTest
 filtre: rep tests *RecetteVraieAppliTest
+correction: fb616de948f390a777d839f1f7bb5fd95bbb770d lot REP-BANC-PORTE-LARGE, relu, voir rep-banc-porte-large-relecture.md
+correction: 55d27edebe31287c77ddb6c5467832238f1bb3aa fusion à la main du socle du paquet 43 (87921097b306d7fe81ac2cbc17a5546072a71a8d) : ses traces, écrites par le portail, font refuser à tort mix, coupe, partage et les lots qui en descendent ; ces zones repassent toutes par la porte

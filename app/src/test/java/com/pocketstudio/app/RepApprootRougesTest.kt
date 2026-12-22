@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -40,15 +41,11 @@ import com.pocketstudio.app.remix.StemBoardState
 import com.pocketstudio.app.remix.StemSelection
 import com.pocketstudio.app.remix.WorkshopTestKit
 import com.pocketstudio.app.rhythm.AudioRecordingUi
-import com.pocketstudio.app.sounds.SoundBrowser
-import com.pocketstudio.app.sounds.SoundBrowserUi
 import com.pocketstudio.model.AcidPattern
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.SongPart
-import com.pocketstudio.model.SoundCategories
-import com.pocketstudio.model.SoundLibrary
 import com.pocketstudio.ui.PocketStudioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
@@ -218,9 +215,9 @@ class RepApprootRougesTest {
         h.start(simple = true)
         setup(h.vm.project.value.audioTracks.isEmpty(), "le morceau a déjà une piste audio")
         val canUndo = h.vm.session.canUndo.value
-        tap("tab_simple_Rythme")
-        tap("top_record")
-        tap("record_choice_mic")
+        // « Plus » › « Ma voix » only opens the page; « ● » › the microphone starts a take, which rightly has its track.
+        tap("thumb_more")
+        tap("plus_voice")
         setup(shell.has("audio_tracks"), "la page voix ne s'ouvre pas")
         back()
         val after = h.vm.project.value
@@ -278,7 +275,11 @@ class RepApprootRougesTest {
         settle()
         setup(h.vm.takeLoopGrown.value && h.vm.recording.value, "la boucle n'a pas grandi")
         setup(shell.has("take_loop_grown"), "aucune ligne pendant la prise")
-        val longer = Regex("allong|plus long|rallong|agrandi|passe (de|à) .*mesure|passée? (de|à) .*mesure", RegexOption.IGNORE_CASE)
+        val longer = Regex(
+            "allong|plus long|rallong|agrandi|passée? (de|à) .*mesure|(fait|dure|a|ont|font) (maintenant |désormais )4 mesures|" +
+                "4 mesures (maintenant|désormais|au lieu)|(maintenant|désormais),? .*(fait|dure|font) 4 mesures|boucle (fait|dure) 4 mesures",
+            RegexOption.IGNORE_CASE,
+        )
         assertTrue("T12-68 : la boucle est passée de 1 à 4 mesures ; ce qui est dit : « ${shell.textOf("take_loop_grown")} »", longer.containsMatchIn(said().joinToString("\n")))
     }
 
@@ -398,16 +399,35 @@ class RepApprootRougesTest {
         assertTrue("T17-21 : le retour n'est pas remonté aux dossiers", shell.has("b_favorites"))
     }
 
-    /** T12-35: the synth's ready-made sounds. */
+    /** T12-35: the sheet of sounds of a synth track; the star of a tile puts that sound with the favourites. */
     @Test
     fun t12_35_aStarOnEverySynthSound() {
-        compose.setContent {
-            PocketStudioTheme { SoundBrowser(SoundBrowserUi(SoundCategories.SYNTH, SoundLibrary.SYNTH, emptyList(), current = null, tag = "synth_sounds")) }
+        h.appViewModelsOfThisTest()
+        h.start(simple = false)
+        tap("tab_Structure")
+        tap("timeline_name_" + h.inst("Lead"))
+        setup(shell.reached(5_000) { shell.has("sound_chooser_title") }, "la feuille des sons ne s'ouvre pas")
+        val tile = Regex("(synth|plaits)_sounds_\\d+")
+        fun tiles() = shell.nodes().filter { n -> Tour6Shell.tagOf(n)?.let(tile::matches) == true }
+        fun under(n: SemanticsNode): List<SemanticsNode> = n.children + n.children.flatMap(::under)
+        /** The button of [n]'s star: what carries the words, or the button around it, never the tile itself. */
+        fun star(n: SemanticsNode): SemanticsNode? = under(n)
+            .firstOrNull { d -> d.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().any { "favori" in it.lowercase() } }
+            ?.let { d -> generateSequence(d) { it.parent }.takeWhile { it.id != n.id }.firstOrNull { it.config.getOrNull(SemanticsActions.OnClick) != null } }
+        setup(tiles().isNotEmpty(), "aucun son de synthé montré")
+        assertEquals("T12-35 : sons de synthé montrés ${tiles().size}, étoiles ☆ sur leurs tuiles", tiles().size, tiles().count { star(it) != null })
+        val first = tiles().first()
+        val name = under(first).firstNotNullOf { n -> n.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
+        val tag = Tour6Shell.tagOf(first)!!.substringBeforeLast('_')
+        compose.runOnUiThread { star(first)!!.config[SemanticsActions.OnClick].action!!.invoke() }
+        settle()
+        tap("${tag}_back")
+        val folder = shell.nodes().firstOrNull { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == "Favoris" } }
+        assertTrue("T12-35 : « $name » a son étoile touchée, et aucun dossier « Favoris » ; à l'écran : ${words()}", folder != null)
+        compose.runOnUiThread {
+            generateSequence(folder) { it.parent }.first { it.config.getOrNull(SemanticsActions.OnClick) != null }.config[SemanticsActions.OnClick].action!!.invoke()
         }
         settle()
-        val tiles = shell.nodes().mapNotNull(Tour6Shell::tagOf).filter { Regex("synth_sounds_\\d+").matches(it) }
-        setup(tiles.isNotEmpty(), "aucun son de synthé montré")
-        val stars = shell.nodes().mapNotNull(Tour6Shell::tagOf).count { it.startsWith("synth_sounds_sound_fav_") }
-        assertEquals("T12-35 : sons de synthé montrés ${tiles.size}, étoiles ☆ sur leurs tuiles", tiles.size, stars)
+        assertTrue("T12-35 : « $name » a son étoile touchée, et n'est pas dans « Favoris » ; à l'écran : ${words()}", name in words())
     }
 }

@@ -2108,3 +2108,4 @@
 - 2026-12-22 : lot neuf REP-TUTO-PARTIES (4 points, 12 $ prévus), hors des 39 du plan. Raison : l'Intro 2 et la Montée manquent dans huit tutos, dont ceux que Benjamin suivait très probablement (RET-326, RET-327). Il part d'eq/rep-tuto-1 et entre avec lui. Retour arrière : ne pas fusionner eq/rep-tuto-parties.
 - 2026-12-22 : REP-COUPE (12,27 $, 2 défauts non pris), REP-PARTAGE (12,08 $) et REP-TUTO-1 (12,71 $, sous 3 $ par défaut) dépassent un peu 10 $. Raison : démarrage et vérifications de fin, presque les mêmes pour tout lot. La taille des lots ne change pas. Retour arrière : sans objet.
 - 2026-12-22 · lot « mix » (rep) : 8 décision(s) dans `docs/decisions/rep-mix.md`
+- 2026-12-22 · lot « coupe » (rep) : 6 décision(s) dans `docs/decisions/rep-coupe.md`

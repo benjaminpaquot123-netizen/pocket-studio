@@ -271,6 +271,11 @@ class ShelfBrowserUi(
     val searchAsked: String? = null,
     /** Remix audit 1215, X2: the workshop's pieces, a folder before « Récents » (null: not offered here). */
     val pieces: PiecesFolderUi? = null,
+    /**
+     * T12-35: whether a sound without a key of its own ([keyOf]: the ready-made synth sounds) is starred, its ☆ drawn on
+     * its tile; null for the sounds that take none. The starred ones are the caller's [mine] (one « Favoris », not two).
+     */
+    val starred: ((SoundOption) -> Boolean?)? = null,
 )
 
 /** Remix audit 1215, X2: « Mes bouts », the pieces cut in the workshop: how many, and what the open folder shows. */
@@ -412,8 +417,9 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { go(FAVORITES) }
                         if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { go(MINE) }
                         ui.shelves.forEach { s -> FolderRow(s.title, shelfTitle(s.title), s.count, "${ui.tag}_folder_${s.id}") { go(s.id) } }
-                        // DIALOG-84 (lot BIBLIO-2): said only where the tiles have a ☆ (the ready-made synth sounds have none).
-                        if (favorites.isEmpty() && all.isNotEmpty()) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
+                        // DIALOG-84 (lot BIBLIO-2): said only where the tiles have a ☆ (T12-35: the ready-made synth sounds too).
+                        val starsToCome = ui.starred != null && ui.mine.isNullOrEmpty()
+                        if (favorites.isEmpty() && (all.isNotEmpty() || starsToCome)) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     else -> {
@@ -508,7 +514,7 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
         val look = SoundLooks.of(ui.kindOf(option) ?: ui.kind)
         val playing = ui.heard?.invoke(option) ?: (ui.playing == option.ref)
         val chosen = ui.chosen == option.ref
-        val key = keyOf(option.ref)
+        val starred = ui.starred?.invoke(option) ?: keyOf(option.ref)?.let { it in favorites }
         val source = option.name.substringAfter(" · ", "").takeIf { it.isNotBlank() }?.let { pack -> tr(pack) }
         SoundTile(
             title = tr(option.name.substringBefore(" · ")), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
@@ -527,8 +533,7 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
                                 tint = if (playing) look.color else Neon.TextSecondary)
                         }
                     }
-                    if (key != null) {
-                        val fav = key in favorites
+                    starred?.let { fav ->
                         IconButton(onClick = { actions.toggleFavorite(option) }, modifier = Modifier.testTag("${tag}_fav_$i")) {
                             Icon(if (fav) Icons.Filled.Star else Icons.Filled.StarBorder,
                                 contentDescription = if (fav) tr("Retirer des favoris") else tr("Ajouter aux favoris"),

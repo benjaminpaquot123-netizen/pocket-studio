@@ -903,6 +903,13 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je refais un passage et que la piste a déjà huit prises, l'appli me dit laquelle est oubliée et qu'Annuler la ramène. »
 - Test : `Cherche18RemixHuitPrisesTest#aPassageSungAgainOnAFullTrackSaysWhichTakeGoes`
 
+### C18-remix-129 (gêne) : ce que je change pendant « Normaliser » est défait, et la prise que je viens de choisir s'en va
+- Écran : Voix, une longue prise. Gestes : « Normaliser » ; pendant que « Normalisation… » s'affiche, choisir l'autre prise dans « Prises », ou bouger le volume, ou « Vider la piste ».
+- On voit : à la fin, la prise choisie n'est plus ni sur la piste ni dans « Prises » (il reste la première, brute et normalisée, sous le même numéro) ; le volume revient à son ancienne valeur ; la piste vidée se remplit. Rien n'est dit. ↶ ramène tout, jusqu'à la fermeture du projet. « Inverser », « Garder la sélection » et « Recaler sur le tempo » suivent le même chemin (lu). La fenêtre est courte : une demi-seconde à deux secondes pour trois minutes de voix (estimé, non mesuré), presque rien pour une prise courte.
+- Cause : `rhythm/RhythmViewModel.kt:2867-2905` (le réglage garde le son lu au toucher) et `:2241-2246` (`putClip` le remet entier, sans regarder si la piste a changé) ; boutons jamais gris (`audiotracks/AudioTracksScreen.kt:404`, `:584-588`).
+- Acceptation : « Ce que je change sur une piste pendant qu'un son se prépare reste comme je l'ai mis, et aucune prise ne disparaît. »
+- Test : `Cherche18RemixPendantNormaliserTest#theTakeChosenWhileNormaliserWorksIsNotLost`, `#theVolumeSetWhileNormaliserWorksStays`, `#aTrackEmptiedWhileNormaliserWorksStaysEmpty`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -939,6 +946,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 32. « Nouvelle prise » sur une piste qui portait une boucle de la bibliothèque : la voix garderait le réglage « suit le tempo » et serait étirée (`PM/AudioTracks.kt`, `withTake`, `fit` gardé) ; voulu ou non, à trancher.
 33. Séparer une chanson dont le fichier n'a pas d'extension mais un point dans son titre : le nom serait coupé au point (`remix/RemixViewModel.kt:85`, `substringBeforeLast('.')`).
 34. Couper le début ou la fin d'une voix qui tourne en boucle : la longueur de la boucle ne changerait pas, d'où un blanc (`rhythm/RhythmViewModel.kt:2899-2905`, `loopSteps` gardé) ; voulu ou non, à trancher.
+- « Dans le morceau » pour un seul bout, dans un projet sans morceau dont la brique tourne depuis un moment : le bout se poserait au nombre de pas joués depuis ▶ (mesure 25 par exemple), donc très loin ; avec deux bouts, à la mesure 1 (`remix/StemBoardRouter.kt:286` et `:535`). Le message donne la mesure, et un test ancien protège ce choix quand il y a un morceau. Lu, non joué.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

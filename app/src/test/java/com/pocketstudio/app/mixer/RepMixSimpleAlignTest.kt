@@ -1,5 +1,6 @@
 package com.pocketstudio.app.mixer
 
+import androidx.compose.foundation.background
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -32,15 +33,18 @@ class RepMixSimpleAlignTest {
     @Test
     fun everyColumnStartsAndEndsOnTheSameLines() {
         val song = acidTechnoSong()
-        val tracks = simpleTracks(song)
+        // One track cut: its word is « Activer », the others' « Couper ».
+        val tracks = simpleTracks(song).mapIndexed { i, t -> if (i == 1) com.pocketstudio.app.ui.SimpleTrack(t.key, t.ch, t.name, t.color, t.volume, true, t.solo, t.pads, t.deletable) else t }
         val meters = FloatArray(NativeEngine.METERS)
         val loudness = FloatArray(NativeEngine.LOUDNESS) { NativeEngine.LOUDNESS_NONE }
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        com.pocketstudio.app.settings.SettingsStore.update(app) { it.copy(simpleMode = true) }
         compose.setContent {
             PocketStudioTheme {
-                SimpleMixScreen(
+                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.background(com.pocketstudio.ui.Neon.Background)) { SimpleMixScreen(
                     SimpleMixUi(DefaultNames.shown(song.name), tracks, emptyMap(), 0f, false, null, MixTips.of(song).firstOrNull()),
                     { meters }, { loudness }, SimpleMixActions(), words = { OutputWords.LOUD },
-                )
+                ) }
             }
         }
         compose.waitForIdle()

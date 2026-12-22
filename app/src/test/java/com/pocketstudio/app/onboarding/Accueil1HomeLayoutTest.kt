@@ -58,6 +58,10 @@ class Accueil1HomeLayoutTest {
             "Un style en une touche, ou « Fais-moi un morceau ».", "Ouvrir un autre morceau, le copier ou le renommer.",
             "Le micro enregistre par-dessus ta musique, pile en rythme.",
             "Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie.",
+            // Lot REP-ACCUEIL, SEA-73 and T12-85: the three cards cut at three lines.
+            "Séparation des pistes : batterie, basse, voix et le reste.",
+            "Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite.",
+            "Écoute un rythme, refais-le sur les pads : gagne des étoiles.",
         )
         for (fr in lines) {
             val shown = tr(fr)

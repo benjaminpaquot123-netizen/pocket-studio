@@ -193,7 +193,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
                 Box(Modifier.size(60.dp), contentAlignment = Alignment.Center) { BenStudioMark(120.dp, Modifier.requiredSize(120.dp)) }
                 Column(Modifier.weight(1f)) {
                     BenStudioWordmark(sizeSp = 28)
-                    Text(tr("Ton studio de musique, dans ta poche."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+                    Text(tr("Crée ta musique sur ton téléphone ou ta tablette."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                 }
             }
             // Tour 11, A4-L9: two lines at most up to 130 % (three in Dutch): the words shrink a little, never cut; past
@@ -225,7 +225,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
             // Remix testers (Sarah installed the app for this and found it nowhere): one way in, under the others.
             { Choice(
                 Icons.Filled.RecordVoiceOver, tr("Extraire la voix d'une chanson"),
-                tr("Choisis une chanson du téléphone : l'appli sépare la voix, la batterie, la basse et le reste."),
+                tr("Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste."),
                 Neon.Cyan, onClick = actions.remix, tag = "welcome_remix",
             ) },
             // Lot B3 (persona Léo, 8): Pad Live was only on « Que veux-tu faire ? », never on the first launch.
@@ -249,7 +249,7 @@ fun WelcomeScreen(actions: WelcomeActions, simple: Boolean = true) {
                     Text(tr("Plus tard : voir le rythme de départ"), color = Neon.TextSecondary)
                 }
             }
-            Text(if (simple) tr("La visite rapide reste dans ⋮ › Aide.") else tr("La visite rapide reste dans Plus › Aide."), style = MaterialTheme.typography.bodySmall,
+            Text(if (simple) tr("Dans l'appli, la visite rapide reste dans ⋮ › Aide.") else tr("Dans l'appli, la visite rapide reste dans Plus › Aide."), style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary, modifier = Modifier.align(Alignment.CenterHorizontally))
         }
         }

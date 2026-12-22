@@ -50,7 +50,7 @@ class Cherche18RythmeLangueTest {
         @Synchronized override fun exportCreate(): Long = next++
         override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int): ExportResult =
             ExportResult.Cancelled
-        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
+        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(frames.toInt() * 2) { 0.1f }
         override fun exportDestroy(target: Long) = Unit
         @Synchronized override fun stemsLoad(paths: Array<String>): Long = next++
         override fun stemsFrames(handle: Long): Long = frames
@@ -209,13 +209,27 @@ class Cherche18RythmeLangueTest {
         assertEquals("${tr("Klaxon de DJ")} (pad 10)", place(vm, 9, "Klaxon de DJ"))
     }
 
-    /** A track frozen in French, the app then in English. */
-    @Test
-    fun aFrozenTrackFollowsTheLanguageLikeItsTrack() {
-        I18n.lang = Lang.EN
-        assertEquals("the control: the track", "Bass", DefaultNames.shown("Basse"))
-        assertEquals("❄ Bass", DefaultNames.shown("❄ Basse"))
+    /** The bass track, frozen while the app speaks [frozenIn], read in [readIn]: its frozen twin's name. */
+    private fun frozenName(frozenIn: Lang, readIn: Lang): String {
+        val p = Project(tempoBpm = 120.0, scenes = listOf(Scene("A")), scene = 0, song = listOf(SongPart(0))).addTrack("Basse")!!.sanitized()
+        val id = p.instrumentTracks.last().id
+        val q = p.withTrack(p.track(id).copy(notes = NoteClip(16, listOf(Note(0, 4, 40)))))
+        I18n.lang = frozenIn
+        val vm = open(q)
+        vm.freezeTrack(id)
+        waitUntil({ "never frozen: ${vm.notice.value}" }) { vm.project.value.audioTracks.any { it.frozenFrom == id } }
+        I18n.lang = readIn
+        return DefaultNames.shown(vm.project.value.audioTracks.first { it.frozenFrom == id }.name)
     }
+
+    @Test
+    fun aTrackFrozenInFrenchReadsInEnglish() = assertEquals("❄ Bass", frozenName(Lang.FR, Lang.EN))
+
+    @Test
+    fun aTrackFrozenInEnglishReadsInFrench() = assertEquals("❄ Basse", frozenName(Lang.EN, Lang.FR))
+
+    @Test
+    fun control_aTrackFrozenAndReadInEnglish() = assertEquals("❄ Bass", frozenName(Lang.EN, Lang.EN))
 
     /** A track called « Melody » (typed in English), the app in German: it reads « Melodie », and is the melody track. */
     @Test
@@ -227,4 +241,23 @@ class Cherche18RythmeLangueTest {
         assertEquals("the screen says", tr("Mélodie"), DefaultNames.shown("Melody"))
         assertEquals(id, open(p).melodyTrackId())
     }
+
+    /** « Ma mélodie » made next to a track « Melody » with a sound of its own, the app in [lang]: has it that sound? */
+    private fun myMelodyTakesItsSound(lang: Lang): Boolean {
+        val p = Project(tempoBpm = 120.0).addTrack("Melody")!!
+        val id = p.instrumentTracks.last().id
+        val sound = SynthPatch().with(0, 0.13f)
+        I18n.lang = lang
+        val vm = open(p.withTrack(p.track(id).copy(synth = sound)))
+        vm.selectTrack(0)
+        val mine = vm.simpleMelodyTrack()!!
+        assertNotEquals(id, mine)
+        return vm.project.value.track(mine).synth == sound
+    }
+
+    @Test
+    fun myMelodyTakesTheSoundOfTheMelodyNamedInEnglish() = assertTrue("a French app gives another sound", myMelodyTakesItsSound(Lang.FR))
+
+    @Test
+    fun control_inEnglishMyMelodyTakesThatSound() = assertTrue(myMelodyTakesItsSound(Lang.EN))
 }

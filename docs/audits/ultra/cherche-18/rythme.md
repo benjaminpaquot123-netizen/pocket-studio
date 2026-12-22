@@ -2345,57 +2345,57 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Remix, puis Batterie et Live
 - Gestes : Appli dans une autre langue que le français, chanson séparée. Découper la 4e piste (« Rest ») vers un pad de la batterie.
 - Vu : Le pad dit « Reste 1 », à côté de « Vocals 1 » ou « Drums 1 ».
-- Cause : `project-model/…/DefaultNames.kt:56` : les noms de pistes connus sont « Batterie, Basse, Autres, Voix », alors que l’appli écrit « Reste » (`rhythm/RhythmViewModel.kt:12976`, enregistré vers `:7049`, et `:7348` pour le Live). « Reste » est pourtant traduit dans les 14 langues.
-- Acceptation : Un son découpé dans « Reste » porte un nom dans la langue de l’appli, comme ceux des trois autres pistes. Un ancien projet qui dit « Autres » reste traduit.
+- Cause : `project-model/…/DefaultNames.kt:130-144` (`shown`) ôte le numéro puis cherche « Reste » parmi les noms connus (`EXACT`), où il manque ; « Reste · chanson » (Live, `rhythm/RhythmViewModel.kt:7348`) passe, lui, par la liste `STEMS` (`:56`), qui dit encore « Autres ». L’appli écrit « Reste » en `RhythmViewModel.kt:7049` et `:12976`, et dans `remix/StemBoardRouter.kt:758`. DECISIONS.md:983 : la 4e piste s’appelle « Reste » partout.
+- Acceptation : Un son découpé dans « Reste » (« Reste 1 », « Reste · chanson ») porte un nom dans la langue de l’appli, comme ceux des trois autres pistes. Une piste que l’utilisateur a lui-même appelée « Reste » n’est pas traduite.
 - Test rouge : `Cherche18RythmeLangueTest#aCutOfTheRestIsTranslatedLikeTheOtherStems` ; témoin vert `#control_aCutOfTheVoiceIsTranslated`
 
-### C18-rythme-300 (gêne) un morceau de « Reste » posé sur un pad libre rebaptise le kit « Perso »
+### C18-rythme-300 (détail) un morceau de « Reste » posé sur un pad libre rebaptise le kit « Perso »
 - Écran : Remix, puis Batterie
 - Gestes : En français, chanson séparée. Découper « Reste » vers un pad libre, puis regarder le nom du kit.
 - Vu : Le kit « Classique » (ou « Studio ») s’appelle maintenant « Perso ». Avec un morceau de « Voix », il garde son nom.
 - Cause : `project-model/…/RemixVoice.kt:48-52` : `isCut` ne connaît pas « Reste » (la liste dit encore « Autres »), donc `kitName` (`rhythm/KitAndPadSheets.kt:73-98`) prend le morceau pour un son choisi par l’utilisateur.
-- Acceptation : Un son découpé dans une chanson, quelle que soit la piste, ne change jamais le nom du kit.
+- Acceptation : Un son découpé dans une chanson et posé sur un pad libre, quelle que soit la piste, ne change pas le nom du kit.
 - Test rouge : `Cherche18RythmeLangueTest#aCutOfTheRestDoesNotRenameTheKit` ; témoin vert `#control_aCutOfTheVoiceDoesNotRenameTheKit`
 
-### C18-rythme-301 (détail) appli en anglais : « La batterie en kit » pose des pads « Caisse · … » et « Charley · … »
+### C18-rythme-301 (détail) appli en anglais : « Faire un kit avec la batterie » pose des pads « Caisse · … » et « Charley · … »
 - Écran : Remix, puis Batterie
-- Gestes : Appli dans une autre langue, chanson séparée, « La batterie en kit ».
+- Gestes : Appli dans une autre langue, chanson séparée, « Faire un kit avec la batterie ».
 - Vu : Les pads de caisse claire et de charley portent leur nom français suivi du nom de la chanson.
 - Cause : `rhythm/RhythmViewModel.kt:7170-7175` écrit « Caisse · chanson » ; `DefaultNames.shownSample` (`project-model/…/DefaultNames.kt:151-162`) ne traduit que « piste · chanson » et « kit · son », jamais « son · chanson ».
 - Acceptation : Les pads faits avec la batterie d’une chanson portent des noms dans la langue de l’appli.
-- Test rouge : `Cherche18RythmeLangueTest#aKitPadNamedAfterTheSongIsTranslated`
+- Test rouge : `Cherche18RythmeLangueTest#aKitPadNamedAfterTheSongIsTranslated` (le nom que `drumsToKit` enregistre, tel que le pad l’affiche ; le geste entier est lu, pas joué)
 
-### C18-rythme-302 (détail) appli en anglais : la piste de « La basse en notes » garde son nom français
+### C18-rythme-302 (détail) appli en anglais : la piste de « Rejouer la basse en notes » garde son nom français
 - Écran : Remix, puis Synthé, Mix et Live
-- Gestes : Appli dans une autre langue, chanson séparée, « La basse en notes » (ou « La voix en notes »).
+- Gestes : Appli dans une autre langue, chanson séparée, « Rejouer la basse en notes » (ou « Rejouer la voix en notes »).
 - Vu : La nouvelle piste s’appelle « Basse · … » (ou « Voix · … »), alors que le même nom posé sur un pad est traduit.
 - Cause : `rhythm/RhythmViewModel.kt:7267` donne à la piste un nom de découpe ; les pistes sont affichées par `DefaultNames.shown` (`:130-144`), qui ne connaît pas la forme « piste · chanson ».
-- Acceptation : La piste faite avec la basse ou la voix d’une chanson porte un nom dans la langue de l’appli, partout où on la voit.
+- Acceptation : La piste faite avec la basse ou la voix d’une chanson porte un nom dans la langue de l’appli, partout où on la voit. Une piste nommée par l’utilisateur (« Basse · live ») reste telle quelle.
 - Test rouge : `Cherche18RythmeLangueTest#theTrackOfTheBassInNotesIsTranslated` ; témoin vert `#control_theSameNameOnAPadIsTranslated`
 
-### C18-rythme-303 (gêne) appli en anglais : un son du kit posé sur un autre pad s’affiche en français
+### C18-rythme-303 (détail) appli en anglais : un son du kit posé sur un autre pad s’affiche en français
 - Écran : Batterie, « Changer le son »
 - Gestes : Appli dans une autre langue. Choisir un pad, « Changer le son », « Autres sons du kit », toucher « Open hi-hat ». Pareil avec un son de fête posé sur un deuxième pad.
 - Vu : Le pad affiche « Charley ouvert (pad 9) », ou « Klaxon de DJ (pad 10) », alors que la liste montrait le nom traduit.
 - Cause : `rhythm/RhythmViewModel.kt:2332-2338` (`nameOfItsOwn`) colle « (pad N) » derrière le nom français enregistré, et `DefaultNames.shown` ne reconnaît plus le nom ainsi allongé. Un son du kit porte presque toujours le nom d’un autre pad, donc le suffixe vient presque à chaque fois.
-- Acceptation : Un son de l’appli posé sur un deuxième pad garde son nom dans la langue de l’appli, suivi du numéro du pad. Le nom d’un fichier de l’utilisateur n’est jamais traduit.
+- Acceptation : Un son de l’appli posé sur un deuxième pad garde son nom dans la langue de l’appli, suivi du numéro du pad (voulu, L26) ; vrai pour les 16 sons du kit et les sons de fête. Le nom d’un fichier de l’utilisateur n’est jamais traduit.
 - Tests rouges : `Cherche18RythmeLangueTest#aKitSoundPutOnAnotherPadStaysTranslated`, `#theSecondPadOfAPartySoundIsTranslatedToo` ; témoin vert `#control_aKitSoundPutOnItsOwnPadIsTranslated`
 
 ### C18-rythme-304 (détail) une piste gelée garde la langue du jour où elle a été gelée
 - Écran : Pistes audio, Live
 - Gestes : Geler la piste « Basse », puis passer l’appli en anglais.
-- Vu : La piste dit « Bass » et sa version gelée « ❄ Basse ».
+- Vu : La piste dit « Bass » et sa version gelée « ❄ Basse ». Dans l’autre sens, une appli française montre « ❄ Bass ».
 - Cause : `rhythm/RhythmViewModel.kt:11702` enregistre « ❄ » suivi du nom affiché ce jour-là ; `DefaultNames.shown` ne connaît pas la forme « ❄ nom ».
-- Acceptation : La piste gelée porte le même nom que sa piste, dans la langue du moment.
-- Test rouge : `Cherche18RythmeLangueTest#aFrozenTrackFollowsTheLanguageLikeItsTrack`
+- Acceptation : La piste gelée garde son nom, dans la langue du moment ; une piste gelée que l’utilisateur a renommée reste telle quelle.
+- Test rouge : `Cherche18RythmeLangueTest#aTrackFrozenInFrenchReadsInEnglish`, `#aTrackFrozenInEnglishReadsInFrench` ; témoin vert `#control_aTrackFrozenAndReadInEnglish`
 
-### C18-rythme-305 (détail) mode simple : la piste de mélodie n’est plus reconnue dans une troisième langue
+### C18-rythme-305 (gêne) mode simple : une mélodie nommée dans une autre langue n’est plus reconnue, et « Ma mélodie » prend un autre son
 - Écran : Synthé, mode simple
-- Gestes : Une piste nommée « Melody » (tapé à la main, appli en anglais), puis l’appli en allemand et l’onglet Synthé du mode simple.
-- Vu : L’écran nomme la piste « Melodie », mais l’onglet ne s’ouvre pas dessus : pour l’appli, le morceau n’a pas de mélodie.
-- Cause : `rhythm/RhythmViewModel.kt:13094-13102` (`isMelodyName`) cherche le français du nom dans la seule langue du moment, alors que l’affichage reconnaît les noms de toutes les langues (`DefaultNames.french`).
+- Gestes : Appli en anglais, une piste « Melody » avec son propre son. Repasser l’appli en français (ou en allemand), ouvrir l’onglet Synthé du mode simple, puis « Enregistrer ma mélodie ».
+- Vu : L’écran nomme la piste « Mélodie », mais l’onglet ne s’ouvre pas dessus, et « Ma mélodie » naît avec un autre son que le sien. En anglais, elle prend bien ce son.
+- Cause : `rhythm/RhythmViewModel.kt:13094-13102` (`isMelodyName`) cherche le français du nom dans la seule langue du moment, alors que l’affichage reconnaît les noms de toutes les langues (`DefaultNames.french`) ; sert à `melodyTrackId` (`:1135`) et `simpleMelodyTrack` (`:1143-1156`). Le nom traduit vient d’une frappe, ou de « Renommer » puis OK (294).
 - Acceptation : Une piste que l’écran nomme « Mélodie » est la piste de mélodie, quelle que soit la langue où elle a été nommée.
-- Test rouge : `Cherche18RythmeLangueTest#aMelodyTrackNamedInAnotherLanguageIsStillTheMelody`
+- Test rouge : `Cherche18RythmeLangueTest#aMelodyTrackNamedInAnotherLanguageIsStillTheMelody`, `#myMelodyTakesTheSoundOfTheMelodyNamedInEnglish` ; témoin vert `#control_inEnglishMyMelodyTakesThatSound`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2445,4 +2445,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 184 gênes, 97 détails, 19 soupçons
+Total : 19 graves, 183 gênes, 98 détails, 19 soupçons

@@ -227,3 +227,4 @@ filtre: rep aide *GlossaryTest
 zone: rep t17-padlive 4a557fac0c6b1324135658b3ccb0f543603f1b7e
 filtre: rep t17-padlive *Lot6PadKeptBandTest
 correction: 855c97ca96f34bb54d1adc916c0988f4cb5ba341 les trois classes rouges de la CI 1235 (Lot6PadKeptBandTest, GlossaryTest, ProjectsSafetyTest) entrent dans garde-classes.txt, demande du chef
+correction: c2e2063e9ab22b958bdbad651fec041b11b2b836 test_garde_transverse.sh lit aussi preflight_steps(), raccord entre banc-etiquette et la porte large (7 rouges avant, 0 après, aucun contrôle assoupli)

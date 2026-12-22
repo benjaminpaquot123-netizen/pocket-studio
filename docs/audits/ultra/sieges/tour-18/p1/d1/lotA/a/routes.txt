@@ -1,0 +1,10 @@
+welcome
+mode_step
+dialogue:demo_ready
+session/tab_simple_Morceau
+simple_mix/tab_simple_Mix
+plus
+settings
+synth/tab_simple_Clavier
+dialogue:simple_track_sheet
+dialogue:sound_chooser

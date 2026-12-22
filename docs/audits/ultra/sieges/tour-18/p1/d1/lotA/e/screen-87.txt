@@ -1,0 +1,75 @@
+Écran 87 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 230,42
+texte « Pro » @ 487,42
+bouton « B » ▾ @ 562,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône (flèches en boucle) « B loop birama 1/1 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Drum 16 pad » [sélectionné] @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Remix Pisahkan » @ 361,183
+bouton « 808 synth » @ 515,183
+bouton + «  Trek » @ 673,183
+image (flèches en boucle) @ 30,243
+texte « Bagian: B » @ 97,243
+texte « Di-loop (⟳ Loop). ▶ memutar bagian ini saja. » @ 225,271
+bouton « Kick » @ 123,361
+bouton « 808 FX » @ 341,361
+bouton « Snare » @ 559,361
+bouton « Snare 2 » @ 777,361
+bouton « Clap » @ 123,472
+bouton « Hi-hat » @ 341,472
+bouton « Hi-hat terbuka » @ 559,472
+bouton « Tom rendah » @ 777,472
+bouton « Tom tengah » @ 123,583
+bouton « Tom tinggi » @ 341,583
+bouton « Rim » @ 559,583
+bouton « Cowbell » @ 777,583
+bouton « Simbal » @ 123,694
+bouton « Shaker » @ 341,694
+bouton « Conga » @ 559,694
+bouton « Zap » @ 777,694
+bouton ● «  Rekam pad-ku » @ 489,789
+icône (chronomètre) «  1 » @ 754,789
+bouton « Kit: Studio + 808 » ▾ @ 142,831
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » @ 580,873
+titre « STEP: COWBELL · B » @ 187,980
+bouton « ? » @ 311,980
+bouton « Semua pad » @ 776,981
+bouton « 1 » [état « pukulan, kekuatan 100 % »] @ 90,1066
+bouton [état « kosong »] @ 192,1066
+bouton [état « kosong »] @ 294,1066
+bouton [état « pukulan, kekuatan 100 % »] @ 397,1066
+bouton « 2 » [état « kosong »] @ 500,1066
+bouton [état « kosong »] @ 603,1066
+bouton [état « pukulan, kekuatan 100 % »] @ 706,1066
+bouton [état « kosong »] @ 809,1066
+bouton « 3 » [état « kosong »] @ 90,1147
+bouton [état « kosong »] @ 192,1147
+bouton [état « pukulan, kekuatan 100 % »] @ 294,1147
+bouton [état « kosong »] @ 397,1147
+bouton « 4 » [état « kosong »] @ 500,1147
+bouton [état « pukulan, kekuatan 100 % »] @ 603,1147
+bouton [état « kosong »] @ 706,1147
+bouton [état « pukulan, kekuatan 100 % »] @ 809,1147
+bouton (boussole) « Panduan  · Untuk di mana: ponsel, streaming, atau klub? 13 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ▶ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Suara » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

@@ -1,0 +1,8 @@
+Écran 76 (900x1509)
+dessin @ 450,754
+dessin @ 450,1066
+texte « Kaydın: 16 ölçü » @ 158,1126
+texte « Nereye koyalım? Şarkının temposunda döngüde çalar. » @ 381,1188
+bouton « Boş pad B2 üzerine » @ 450,1263
+bouton « Bir Live bloğuna » @ 450,1353
+texte « Kaydı sil » @ 450,1443

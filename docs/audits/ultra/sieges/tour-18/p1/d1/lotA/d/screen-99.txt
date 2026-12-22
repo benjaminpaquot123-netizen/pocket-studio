@@ -1,0 +1,18 @@
+Écran 99 (616x1371)
+icône ← «  返回 » @ 62,36
+texte « Remix » @ 154,36
+titre « 分离一首歌 » @ 136,135
+bouton « ? » @ 208,135
+texte « 正在读取“Ma chanson préférée”… » @ 231,187
+bouton « 取消 » @ 308,283
+titre « Ma chanson préférée » @ 174,407
+icône (poubelle) @ 538,421
+texte « 0:40 · 120 BPM · A 小调 » @ 146,439
+bouton (étincelles) « 用这首歌做一首曲目 » @ 308,508
+texte « 其他选择… » @ 308,595
+bouton ▶ «  试听 » @ 120,679
+texte « 打开或关闭每条音轨，播放中也可以。 » @ 392,679
+bouton « 鼓 » [état « 已静音 »] @ 105,769
+bouton « 贝斯 » [état « 已静音 »] @ 241,769
+bouton « 其余 » [état « 已静音 »] @ 376,769
+bouton « 人声 » [état « 已静音 »] @ 511,769

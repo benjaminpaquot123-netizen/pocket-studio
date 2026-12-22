@@ -1,0 +1,59 @@
+Écran 53 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house » @ 181,42
+bouton « Eenvoudig » @ 408,42
+icône ● @ 498,42
+bouton ▶ « dit deel » @ 570,42
+bouton « 126  Tempo » @ 98,123
+icône (flèches en boucle) « C in een lus maat 1/1 » ▾ @ 342,123
+bouton « ? » @ 571,123
+bouton « Akkoorden van het nummer A, B, C C Tik om de akkoorden van het hele nummer te wijzigen. » [coupé] @ 308,234
+texte « A · Deel 1 2 maten  ·  × 2 » @ 206,371
+icône ▶ @ 78,371
+icône − @ 334,371
+icône + @ 466,371
+icône ⋮ @ 538,371
+texte « × 2 » @ 400,371
+icône ▶ @ 78,489
+texte « B · Deel 2 2 maten  ·  × 2 » @ 206,489
+icône − @ 334,489
+icône + @ 466,489
+icône ⋮ @ 538,489
+texte « × 2 » @ 400,489
+icône ▶ @ 78,596
+texte « A · Deel 1 1 maat » @ 206,596
+icône − [désactivé] @ 334,596
+icône + @ 466,596
+icône ⋮ @ 538,596
+texte « × 1 » @ 400,596
+icône ▶ @ 78,703
+texte « B · Deel 2 2 maten  ·  × 2 » @ 206,703
+icône − @ 334,703
+icône + @ 466,703
+icône ⋮ @ 538,703
+texte « × 2 » @ 400,703
+texte « C · Deel 3 3 maten  ·  × 3 » @ 206,821
+icône ▶ @ 78,821
+icône − @ 334,821
+icône + @ 466,821
+icône ⋮ @ 538,821
+texte « × 3 » @ 400,821
+texte « Toevoegen: » @ 119,906
+bouton « + A » @ 102,980
+bouton « + B » @ 230,980
+bouton « + C » @ 358,980
+bouton « + Nieuw deel (kopie van C) » [coupé] @ 262,1038
+bouton (boussole) « Gids  · Voeg een melodie toe 31 % » ⌃ [état « ingeklapt »] @ 308,1081
+icône ↶ « Ongedaan maken » @ 77,1154
+image ↷ @ 198,1141
+icône ■ « het nummer » @ 328,1154
+texte « 126 Tempo » @ 456,1154
+icône ⋮ « Meer » @ 557,1154
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Klavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Delen » @ 559,1251
+texte « ●  REC » @ 373,1341
+texte « ✎  Noteren » @ 476,1341
+texte « ⋯ » @ 568,1341
+texte « Feedbackmodus » @ 168,1341

@@ -1,0 +1,4 @@
+Écran 87 (900x1509)
+texte « Pad Live » @ 144,421
+texte « ▶: projenin müziğini ve yanan padleri ritimle başlatır. ■ her şeyi durdurur. Tempoyu ayarla : Tempo şarkının hızıdır. Yaz ya da her vuruşta “Ritimde dokun”a dokun. MIDI ile başka bir cihaza bağlıysa uygulama onun temposunu takip edebilir: MIDI sayfası, “MIDI clock'u takip et”. Performansımı kaydet : Live'da REC çaldığın her şeyi kaydeder (kutular, pad'ler, efektler, notalar). Durunca kaydın şarkın olur: yeni bir sürüm ya da arkasına eklenmiş. “İptal” onu bir seferde geri alır; eski şarkı “Sürümler”de kalır. » @ 450,738
+texte « Anladım » @ 760,1077

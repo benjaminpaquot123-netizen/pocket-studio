@@ -1,0 +1,7 @@
+Écran 88 (616x1371)
+texte « 我的文件 » @ 108,535
+texte « 声音在 音乐 › BenStudio，视频在 影片 › BenStudio，.zip 在 文档 › BenStudio，都在这台设备上。最新的在前。 » @ 308,613
+texte « Ma-chanson-préférée-歌曲-20261222- 152345.m4a » @ 230,689
+texte « 分享 » @ 536,703
+texte « 2026年12月22日 15:23 · 7.3 MB » @ 176,734
+texte « 关闭 » @ 536,826

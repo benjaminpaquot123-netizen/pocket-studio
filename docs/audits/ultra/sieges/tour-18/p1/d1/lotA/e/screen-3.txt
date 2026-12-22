@@ -1,0 +1,6 @@
+Écran 3 (900x1509)
+texte « Nama lagu » @ 332,623
+champ « Nama lagu 10/40 » contenu « Proyekku 1 » @ 450,736
+icône ✕ @ 624,727
+texte « Batal » @ 516,874
+texte « OK » @ 616,874

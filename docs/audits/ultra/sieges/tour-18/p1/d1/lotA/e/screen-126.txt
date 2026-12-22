@@ -1,0 +1,37 @@
+Écran 126 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 269,42
+texte « Pro » @ 565,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône « A birama 5/17 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 752,114
+bouton « ? » @ 855,114
+bouton (maison) « Beranda Lanjut, lagu baru, Remix… » › @ 450,210
+bouton (dossier ouvert) « Proyekku Buka, buat, duplikat, bagikan lagu » › @ 450,315
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 450,420
+bouton (? dans un rond) « Bantuan Tur singkat, Panduan, kamus istilah » › @ 450,525
+bouton (drapeau) « Lagu pertamaku, bersama Panduan Kartu-kartu pertamanya, dari gaya sampai berbagi » › @ 450,630
+bouton (livre ouvert) « Istilah musik dan contoh suaranya Tiap kata dengan contoh suara » › @ 450,735
+bouton (roue dentée) « Pengaturan Bahasa, tema, ukuran, suara, mode simpel » › @ 450,840
+bouton (interrupteur) « Pindah ke mode Simpel Lima tab: Laguku, Ritme, Keyboard, Mix, Bagikan » › @ 450,945
+bouton (touches de piano) « Keyboard MIDI Hubungkan keyboard, pelajari knob » › @ 450,1050
+bouton (chronomètre) « Latensi Ukur jeda mikrofon supaya rekaman pas di ketukan » › [coupé] @ 450,1146
+bouton (boussole) « Panduan  · Untuk di mana: ponsel, streaming, atau klub? 21 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ▶ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Suara » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

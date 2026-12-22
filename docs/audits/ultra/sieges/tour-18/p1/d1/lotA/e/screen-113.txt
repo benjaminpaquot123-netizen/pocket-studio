@@ -1,0 +1,30 @@
+Écran 113 (900x1509)
+dessin @ 450,324
+texte « Siap dibagikan? » @ 157,396
+icône ✕ @ 834,396
+texte « Disimpan di Music › BenStudio: ⁨Phonk-Malam-lagu-20261222-152732.m4a⁩ » @ 450,480
+champ « Nama » contenu « Phonk Malam » @ 450,577
+icône ✕ @ 834,584
+texte « 0:31 » @ 66,664
+texte « 5 bagian lagu · 3 bagian berbeda » @ 280,669
+bouton ▶ «  Dengar » @ 780,713
+texte « Volume: −13,8, seperti musik streaming (−14 LUFS, level Spotify dan YouTube) » @ 354,711
+texte « detail » @ 598,760
+bouton « ? » @ 657,759
+bouton « Streaming » @ 276,835
+bouton « Klub » @ 410,835
+bouton « Otomatis (gaya) » @ 574,835
+bouton « Mati » [sélectionné] @ 737,835
+texte « Target loudness » @ 110,835
+bouton « ? » @ 814,835
+texte (rond coché) « Semua siap: tidak ada solo yang tertinggal, tidak ada trek yang di-mute. » @ 450,905
+bouton (clap de cinéma) «   Video untuk medsos · 30 dtk » @ 450,975
+bouton (notes sur une pile) « File lain Trek demi trek, MIDI, FLAC… di Mix » › @ 428,1071
+bouton « ? » @ 848,1071
+bouton (boîte, flèche vers le bas) « Bagikan lagu (.zip) Untuk perangkat lain atau salinan cadangan » › @ 428,1173
+bouton « ? » @ 848,1173
+bouton « M4A · untuk berbagi » [sélectionné] @ 159,1269
+bouton « WAV · kualitas maks » @ 428,1269
+bouton (trois points reliés) «   Bagikan » @ 450,1365
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 428,1467
+bouton « ? » @ 848,1467

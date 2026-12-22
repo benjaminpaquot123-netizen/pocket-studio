@@ -1,0 +1,40 @@
+Écran 36 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house » @ 181,42
+bouton « Eenvoudig » @ 408,42
+icône ● @ 498,42
+bouton ▶ « dit deel » @ 570,42
+bouton « 126  Tempo » @ 98,123
+icône (flèches en boucle) « B in een lus maat 1/1 » ▾ @ 342,123
+bouton « ? » @ 571,123
+titre « MIJN SPOREN » @ 155,222
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 308,288
+bouton « Drums Klank wijzigen » › @ 233,383
+bouton ▶ @ 463,384
+icône (curseurs) @ 538,384
+bouton « Acid 303 Klank wijzigen » › @ 233,504
+bouton ▶ @ 463,505
+icône (curseurs) @ 538,505
+bouton « Synth Klank wijzigen » › @ 233,625
+bouton ▶ @ 463,626
+icône (curseurs) @ 538,626
+titre « HET NUMMER » @ 176,761
+bouton « ? » @ 288,761
+texte « Tik op een deel om de lengte in te stellen; ▶ speelt het nummer vanaf daar. » @ 308,832
+texte « Plan: A → B → A → B » @ 181,900
+texte « 7 maten · 0:13 » @ 308,950
+bouton « Akkoorden van het nummer A, B C Tik om de akkoorden van het hele nummer te wijzigen. » [coupé] @ 308,1028
+bouton (boussole) « Gids  · Voeg een melodie toe 31 % » ⌃ [état « ingeklapt »] @ 308,1081
+icône ↶ « Ongedaan maken » [désactivé] @ 77,1154
+icône ↷ « Opnieuw » @ 198,1154
+icône ■ « het nummer » @ 328,1154
+texte « 126 Tempo » @ 456,1154
+icône ⋮ « Meer » @ 557,1154
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Klavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Delen » @ 559,1251
+texte « ●  REC » @ 373,1341
+texte « ✎  Noteren » @ 476,1341
+texte « ⋯ » @ 568,1341
+texte « Feedbackmodus » @ 168,1341

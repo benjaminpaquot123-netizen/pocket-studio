@@ -1,0 +1,8 @@
+Écran 87 (616x1371)
+texte « 好了 » @ 72,538
+texte « Ma-chanson-préférée-歌曲-20261222-152345.m4a，副本也在 音乐 › BenStudio 里。 » @ 308,619
+texte « 整体 −21.7 LUFS · 峰值 −16.6 dBTP » @ 190,670
+texte « M4A，48 kHz，256 kb/s · 40 秒 » @ 181,704
+texte « 目标：无（目标响度已关闭） » @ 161,738
+texte « 查看我的文件 » @ 399,824
+texte « 好 » @ 536,824

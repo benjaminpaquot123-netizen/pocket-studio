@@ -1,0 +1,18 @@
+Écran 13 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Riddim Bass music · 140 BPM Le dubstep réduit à l'essentiel : une basse qui grogne comme un robot répète la même petite formule, entre des silences. La batterie tape à mi-vitesse : on la sent deux fois plus lente que son tempo. Pour l'idée : Marshmello & Svdden Death – Sell Out (2019) » [coupé] @ 294,226
+icône ▶ [coupé] @ 57,171
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 294,339
+bouton ♪ « Autres 4 styles » ⌃ [état « ouvert »] @ 294,435
+bouton « Reggaeton 96 BPM Le rythme latino qui fait danser partout : le « boum-tchi-boum-tchi » du dembow, une basse ronde et des accords qui chaloupent. Pour l'idée : Bad Bunny – Tití Me Preguntó (2022) » @ 294,582
+icône ▶ @ 57,534
+bouton « Afrobeats 105 BPM La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées. Pour l'idée : Rema & Selena Gomez – Calm Down (2022) » @ 294,780
+icône ▶ @ 57,732
+bouton « Synthwave 105 BPM Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. Pour l'idée : The Weeknd – Blinding Lights (2019) » @ 294,978
+icône ▶ @ 57,930
+bouton « Pop 116 BPM La pop des radios d'aujourd'hui : un rythme simple qui donne envie de bouger, les quatre accords qu'on entend partout et une mélodie qu'on retient. Il ne manque plus que ta voix ! Pour l'idée : Sabrina Carpenter – Espresso (2024) » @ 294,1176
+icône ▶ @ 57,1128

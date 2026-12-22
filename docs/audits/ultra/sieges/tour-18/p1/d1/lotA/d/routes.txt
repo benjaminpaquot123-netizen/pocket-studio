@@ -1,0 +1,19 @@
+launch
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_auto_0
+timeline_screen/tab_Structure
+dialogue:projects
+remix_project/tab_Sons
+dialogue:pad_pick
+live_grid/tab_Live
+live_screen/tab_Live
+live_pads_grid
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« 分享我的歌 · Ma-chanson-préférée-歌曲 »
+dialogue:share_bilan
+dialogue:my_exports

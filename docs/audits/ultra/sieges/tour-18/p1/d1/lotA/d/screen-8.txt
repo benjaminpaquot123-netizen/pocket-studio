@@ -1,0 +1,50 @@
+Écran 8 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée 已保存 » @ 199,42
+bouton « 专业 » @ 426,42
+icône ● @ 499,42
+bouton ▶ « 这个段落 » @ 571,42
+bouton « 120  BPM » @ 73,114
+icône « A 小节 1/20 » ▾ @ 218,114
+interrupteur (flèches en boucle) « 循环 » [non coché, état « 关 »] @ 472,114
+bouton « ? » @ 571,114
+onglet « 鼓 16 个打击垫 » @ 91,183
+onglet « 人声 麦克风 » @ 236,183
+onglet « Ma chanson préférée 歌曲 » [sélectionné] @ 421,183
+bouton « 合成器 » [coupé] @ 572,183
+image → @ 605,184
+onglet « 音频轨 » @ 79,258
+onglet « Remix » [sélectionné] @ 214,258
+onglet « 调音器 » @ 349,258
+onglet « 生成 » @ 484,258
+titre « 歌曲：Ma chanson préférée » @ 182,356
+bouton ▶ «  播放 » @ 411,372
+texte « 效果 » @ 530,372
+texte « 0:00 / 0:40 · 开始 » @ 130,387
+texte « 调性：你的歌曲为 A 小调，导入的歌为 A 小调 » @ 238,434
+bouton (barres de son) «  打开音轨面板 » @ 308,496
+texte « 歌曲从第 1 小节进入，在“A”的开头。 » @ 213,559
+texte « 把歌曲拖到你的作品上，或放到以下段落的开头： » @ 253,697
+bouton « 开始 » [sélectionné] @ 88,759
+icône − [désactivé] @ 466,843
+icône + @ 538,843
+texte « 早一小节或晚一小节 » @ 236,843
+icône − [désactivé, coupé] @ 466,921
+icône + [coupé] @ 538,921
+texte « 从歌曲的第 1 小节开始 » @ 236,927
+bouton ✂ «  切分歌曲 » @ 308,996
+bouton (boussole) « 向导  · 放一个节奏 5 % » ⌃ [état « 已收起 »] @ 308,1083
+icône (dossier ouvert) « 歌曲 » @ 48,1155
+icône ↶ « 撤销 » [désactivé] @ 152,1155
+icône ↷ « 重做 » [désactivé] @ 249,1155
+bouton ▶ « 歌曲 » @ 347,1155
+texte « 120 速度 » @ 451,1155
+icône (trois points reliés) « 分享 » @ 554,1155
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  记一笔 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 176,1341

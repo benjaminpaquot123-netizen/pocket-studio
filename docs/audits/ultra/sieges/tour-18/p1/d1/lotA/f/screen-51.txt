@@ -1,0 +1,65 @@
+Écran 51 (588x1278)
+icône (dossier ouvert) ✓ « Jersey club » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140 Tempo » @ 60,123
+icône « Intro mesure 1/104 » ▾ @ 240,123
+bouton « ? » @ 543,123
+bouton « Lead Stab métallique » ⋮ @ 150,204
+icône ♪ « Son » @ 355,205
+bouton « Contre-chant Son court » [coupé] @ 494,204
+image → @ 577,205
+icône « Partie : A · Intro » ▾ @ 140,283
+bouton ● «  Enregistrer ma mélodie » [coupé] @ 174,344
+icône (chronomètre) «  1 » [coupé] @ 385,338
+icône (horloge et flèche) [désactivé, coupé] @ 477,332
+bouton « ? » [coupé] @ 547,329
+bouton « ✏ Dessiner » [sélectionné] @ 145,444
+bouton « ⬚ Sélectionner » @ 382,444
+bouton « Tout voir » [coupé] @ 531,444
+texte « − » @ 177,525
+texte « + » @ 357,525
+bouton « 1/16 » [coupé] @ 519,525
+texte « Boucle » @ 83,525
+texte « 8 mes. » @ 267,525
+texte «   Note » @ 446,525
+texte « En rythme 50 % » [coupé] @ 525,606
+bouton « Accords » @ 123,606
+bouton « Basse en fantôme » @ 354,606
+texte « mes. » @ 69,667
+bouton « 1 » @ 124,675
+bouton « 2 » @ 180,675
+bouton « 3 » @ 236,675
+bouton « 4 » @ 292,675
+bouton « 5 » @ 348,675
+bouton « 6 » @ 404,675
+bouton « 7 » @ 460,675
+bouton « 8 » @ 516,675
+dessin « La♭5 » @ 69,723
+dessin « Sol5 » @ 69,753
+dessin « Sol♭5 » @ 69,783
+dessin « Fa5 » @ 69,813
+dessin « Mi5 » @ 69,843
+dessin « Mi♭5 » @ 69,873
+dessin « Ré5 » @ 69,903
+dessin « Ré♭5 » @ 69,933
+texte « Do5 » @ 69,963
+dessin « Si4 » @ 69,993
+dessin « Si♭4 » [coupé] @ 69,1016
+dessin « Grille des notes : 30 notes » [coupé] @ 321,866
+icône ↶ « Annuler » @ 43,1061
+image ↷ @ 117,1049
+bouton ▶ « le morceau » @ 217,1061
+texte « 140 Tempo » @ 329,1061
+icône ⋮ « Plus » @ 414,1061
+icône (boussole) « Guide 28 % » [état « replié »] @ 516,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « … » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,12 @@
+Écran 29 (616x1371)
+dessin @ 308,654
+texte « Sluiten » @ 526,726
+texte « Synth » @ 242,726
+texte « Volume » @ 290,800
+texte « −6 » @ 574,800
+curseur [état « −6 », à 56 %, poignée @ 343,874] @ 308,874
+bouton ▶ « Alleen beluisteren » @ 195,968
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 414,968
+icône (barres de son) «   Klank wijzigen » @ 308,1062
+icône (crayon) «   Hernoemen » @ 308,1149
+icône (poubelle) «   Spoor verwijderen (kan ongedaan worden gemaakt) » @ 308,1282

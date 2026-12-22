@@ -1,0 +1,36 @@
+Écran 42 (900x1509)
+dessin @ 450,36
+texte « Suara dari: Synth » @ 161,108
+texte « Tutup » @ 827,108
+texte « Sentuh suara: ia menggantikan suara trek ini di seluruh lagu. » @ 298,172
+icône ← @ 60,237
+texte « Bass » @ 486,237
+bouton (vagues) (dents de scie) « Bass bulat Saw · ditahan » @ 234,328
+bouton (vagues) (zigzag) « Sub bass Triangle · ditahan » @ 666,328
+bouton (vagues) (dents de scie) « Bass reese Saw · ditahan » @ 234,427
+bouton (vagues) (dents de scie) « Reese modern Saw · 5 suara · ditahan » @ 666,427
+bouton (vagues) (dents de scie) « Bass wobble Saw · ditahan » @ 234,526
+bouton (vagues) (dents de scie) « Bass yang bicara Saw · ditahan » @ 666,526
+bouton (vagues) (dents de scie) « Bass growl Saw · 3 suara · ditahan » @ 234,625
+bouton (vagues) (dents de scie) « Reese DnB Saw · 3 suara · ditahan » @ 666,625
+bouton (vagues) (créneaux) « Bass riddim Square · ditahan » @ 234,724
+bouton (vagues) (dents de scie) « Bass neuro Saw · 3 suara · ditahan » @ 666,724
+bouton (vagues) (zigzag) « Sub murni Triangle · ditahan » @ 234,823
+bouton (vagues) (dents de scie) « Bass rolling Saw · ditahan » @ 666,823
+bouton (vagues) (dents de scie) « Bass pluck Saw · pendek » @ 234,922
+bouton (vagues) (zigzag) « 808 synth Triangle · ditahan » @ 666,922
+bouton (vagues) (zigzag) « Donk Triangle · pendek » @ 234,1021
+bouton (vagues) (zigzag) « Sub hangat Triangle · ditahan » @ 666,1021
+bouton (dé) « Acak » @ 234,1113
+bouton ★ « Simpan suara ini » @ 666,1113
+texte « “Simpan suara ini” menyimpannya di favoritmu, untuk semua proyekmu. » @ 351,1174
+titre « INSTRUMEN ASLI » @ 130,1215
+texte « Direkam not demi not. Unduh sekali saja (disarankan Wi-Fi); sementara itu, trek memainkan suara synth. » @ 450,1266
+bouton (touches de piano) « Grand piano Perlu diunduh: 11 MB » @ 234,1353
+icône ▶ @ 396,1353
+bouton (touches de piano) « Piano konser Perlu diunduh: 16 MB » @ 666,1353
+icône ▶ @ 828,1353
+bouton (vagues) « String Perlu diunduh: 9 MB » @ 234,1461
+icône ▶ @ 396,1461
+bouton (vagues) « String pizzicato Perlu diunduh: 2 MB » @ 666,1461
+icône ▶ @ 828,1461

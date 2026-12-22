@@ -1,0 +1,39 @@
+Écran 22 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house » @ 181,42
+bouton « Eenvoudig » @ 408,42
+icône ● @ 498,42
+bouton ▶ « dit deel » @ 570,42
+bouton « 126  Tempo » @ 98,123
+icône (flèches en boucle) « B in een lus maat 1/1 » ▾ @ 342,123
+bouton « ? » @ 571,123
+bouton ← « Meer  · Instellingen » @ 308,198
+texte « Een andere manier van werken verandert niets aan je nummers. » @ 308,290
+texte « Taal » @ 69,358
+bouton « 🇳🇱   Nederlands » ⌄ @ 183,427
+texte « Thema » @ 88,495
+bouton « Studio (grijs en oranje) » @ 220,564
+bouton « Nacht (donkerder) » [sélectionné] @ 191,648
+bouton « Kleurenblindvriendelijk » @ 224,732
+texte « Grootte van de interface » @ 203,800
+bouton « 85% » @ 98,869
+bouton « 100% » [sélectionné] @ 227,869
+bouton « 115% » @ 358,869
+bouton « 130% » @ 490,869
+texte « Nootnamen » @ 119,937
+bouton « Do Re Mi » @ 126,1006
+bouton « C D E » [sélectionné] @ 281,1006
+bouton (boussole) « Gids  · Voeg een melodie toe 31 % » ⌃ [état « ingeklapt »] @ 308,1081
+icône ↶ « Ongedaan maken » [désactivé] @ 77,1154
+image ↷ @ 198,1141
+icône ■ « het nummer » @ 328,1154
+texte « 126 Tempo » @ 456,1154
+icône ⋮ « Meer » @ 557,1154
+onglet (lignes et note) « Mijn nummer » @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Klavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Delen » @ 559,1251
+texte « ●  REC » @ 373,1341
+texte « ✎  Noteren » @ 476,1341
+texte « ⋯ » @ 568,1341
+texte « Feedbackmodus » @ 168,1341

@@ -1,0 +1,545 @@
+#0 SIEGE lang=zh-CN device=phone411 font=100 mode=pro theme=- fresh=non gestes.max=160 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=1.1 simule_s=2.4 jvm_s=229.0 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 7a9c35c9e7 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 822
+#1 DOIGT launch_remix « Remix »
+#2 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 67fff493c8 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 318
+#2 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=2 target="remix_pick « 选择一首歌 »" found=oui covered_by=- bounds=- why=hors-de-portee at=308,318 more="main d'une main, la droite, écran 616x1371"
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 9a2190f5ce | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 1320
+#3 DOIGT remix_download_thumb « 下载模型（174 MB） »
+#4 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE 01f648fec1 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « 你没有连 Wi-Fi：这 174 MB 会用你的移动数据。 » 3.94:1 (needs 4.5:1, 14 sp)
+#4 > touche 522 816
+#4 DOIGT remix_model_ask_ok « 下载 »
+#5 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 4399f05f5e | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > attends 30
+#6 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE eeda50ddd5 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « 一首空歌曲；导入的歌在 Remix 里等你从中截取段落。 » 4.14:1 (needs 4.5:1, 13 sp)
+#6 LAYOUT CONTRAST « 选一个：歌曲会进入它的 Remix。 » 2.37:1 (needs 4.5:1, 13 sp)
+#6 LAYOUT CONTRAST « 推荐 » 2.41:1 (needs 4.5:1, 12 sp)
+#6 LAYOUT CONTRAST « 一首新歌曲，用它的速度和调性（120 BPM, A 小调），各分轨都已备好。 » 3.55:1 (needs 4.5:1, 13 sp)
+#6 > touche 308 831
+#6 DOIGT remix_dest_build « 推荐 »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE c94351e405 | project=p-c9917f43 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#7 LAYOUT CONTRAST « 歌曲：Ma chanson préférée » 3.46:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « 效果 » 4.37:1 (needs 4.5:1, 14 sp)
+#7 > glisse 420 1000 420 500
+#7 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=7 target="remix_open_board « 打开音轨面板 »" found=oui covered_by=- bounds=- why=hors-de-portee at=420,500 more="main d'une main, la droite, écran 616x1371"
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 4ef059f1c7 | project=p-c9917f43 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « 歌曲：Ma chanson préférée » 3.36:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « 效果 » 4.24:1 (needs 4.5:1, 14 sp)
+#8 > glisse 400 1040 400 700
+#8 DOIGT rien
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE e88d752582 | project=p-c9917f43 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 308 996
+#9 DOIGT remix_cut_thumb «  切分歌曲 »
+#10 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE cb005ed688 | project=p-c9917f43 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « 全局视图 » 2.74:1 (needs 4.5:1, 14 sp)
+#10 > touche 457 856
+#10 DOIGT cut_span_play « 试听片段 »
+#11 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 80143c2a71 | project=p-c9917f43 no tuto
+#11 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#11 > glisse 450 900 450 640
+#11 DOIGT cut_span_play « 停止 »
+#12 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 797ed2783d | project=p-c9917f43 no tuto
+#12 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#12 > touche 138 567
+#12 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=12 target="cut_auto « 切分： 单个片段 »" found=oui covered_by=- bounds=- why=hors-de-portee at=138,567 more="main d'une main, la droite, écran 616x1371"
+#13 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 5d6095799a | project=p-c9917f43 no tuto
+#13 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#13 > glisse 450 700 450 900
+#13 DOIGT cut_span_play « 试听片段 »
+#14 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 92c445b572 | project=p-c9917f43 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « 全局视图 » 3.57:1 (needs 4.5:1, 14 sp)
+#14 > touche 138 760
+#14 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=14 target="cut_auto « 切分： 单个片段 »" found=oui covered_by=- bounds=- why=hors-de-portee at=138,760 more="main d'une main, la droite, écran 616x1371"
+#15 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 2fc54852fd | project=p-c9917f43 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 222 758
+#15 DOIGT cut_auto « 切分： 单个片段 »
+#16 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 341760f2eb | project=p-c9917f43 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 150 911
+#16 DOIGT cut_auto_1 « 乐句 »
+#17 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE dc8c9675b5 | project=p-c9917f43 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 380 560
+#17 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=17 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=380,560 more="main d'une main, la droite, écran 616x1371"
+#18 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d15fe2771d | project=p-c9917f43 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 499 638
+#18 DOIGT scroll_hint « ↓ 还有 6 个 »
+#19 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d4999bcb71 | project=p-c9917f43 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « 0:03.0 » 3.27:1 (needs 4.5:1, 14 sp)
+#19 LAYOUT CONTRAST « 0:03.0 » 3.42:1 (needs 4.5:1, 14 sp)
+#19 LAYOUT CONTRAST « 0:04.0 » 4.16:1 (needs 4.5:1, 14 sp)
+#19 > touche 365 590
+#19 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=19 target="cut_piece_4 « 片段 5 »" found=oui covered_by=- bounds=- why=hors-de-portee at=365,590 more="main d'une main, la droite, écran 616x1371"
+#20 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 956fc9dca5 | project=p-c9917f43 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 562 590
+#20 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=20 target="cut_piece_5 « 片段 6 »" found=oui covered_by=- bounds=- why=hors-de-portee at=562,590 more="main d'une main, la droite, écran 616x1371"
+#21 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 956fc9dca5 | project=p-c9917f43 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 562 464
+#21 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=21 target="cut_piece_2 « 片段 3 »" found=oui covered_by=- bounds=- why=hors-de-portee at=562,464 more="main d'une main, la droite, écran 616x1371"
+#22 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 956fc9dca5 | project=p-c9917f43 no tuto
+#22 SON Son : rien ne joue.
+#22 RIEN NE CHANGE (3 écrans identiques)
+#22 > glisse 480 655 480 700
+#22 DOIGT cut_piece_play_5 « 人声 6 »
+#23 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 3a57928bb9 | project=p-c9917f43 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « 0:04.0 » 3.52:1 (needs 4.5:1, 14 sp)
+#23 > touche 562 626
+#23 DOIGT cut_piece_5 « 片段 6 »
+#24 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 4e42d13720 | project=p-c9917f43 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 365 632
+#24 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=24 target="cut_magnet « 磁吸： 按拍 »" found=oui covered_by=- bounds=- why=hors-de-portee at=365,632 more="main d'une main, la droite, écran 616x1371"
+#25 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 5c530fa1d6 | project=p-c9917f43 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 536 792
+#25 DOIGT cut_shelved_ok « 好 »
+#26 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 91243f9ece | project=p-c9917f43 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « 0:03.0 » 1.31:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « 0:02.0 » 1.32:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « 0:04.0 » 1.24:1 (needs 4.5:1, 14 sp)
+#26 > touche 365 632
+#26 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=26 target="cut_piece_4 « 片段 5 »" found=oui covered_by=- bounds=- why=hors-de-portee at=365,632 more="main d'une main, la droite, écran 616x1371"
+#27 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 2b15710f6b | project=p-c9917f43 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 123 969
+#27 DOIGT cut_to_pads « 放到一个打击垫 »
+#28 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 71285858b0 | project=p-c9917f43 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 308 969
+#28 DOIGT cut_to_track « 放进曲子 »
+#29 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE f23a872891 | project=p-c9917f43 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 449 792
+#29 DOIGT cut_message_see « 查看 »
+#30 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 166d66681b | project=p-c9917f43 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#30 LAYOUT TARGET « 鼓 更换 鼓 的音色 » 15 x 32 dp (touch 48 x 48)
+#30 LAYOUT TARGET « Ma chanson préférée 的声音 静音 Ma chanson préférée 开 » 40 x 21 dp (touch 48 x 48)
+#30 LAYOUT TARGET « 独奏音轨 Ma chanson préférée 关 » 40 x 21 dp (touch 48 x 48)
+#30 > touche 71 832
+#30 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=30 target="timeline_mute_remix:0 « 鼓 的声音 »" found=oui covered_by=- bounds=- why=hors-de-portee at=71,832 more="main d'une main, la droite, écran 616x1371"
+#31 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6beea958ed | project=p-c9917f43 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 71 925
+#31 DOIGT timeline_mute_remix:1 « 贝斯 的声音 »
+#32 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ded4cd5504 | project=p-c9917f43 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 71 1018
+#32 DOIGT timeline_mute_remix:2 « 其余 的声音 »
+#33 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE a5a033b700 | project=p-c9917f43 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 96 850
+#33 DOIGT timeline_mute_remix:0 « 鼓 的声音 »
+#34 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 0edc87bb04 | project=p-c9917f43 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 48 1155
+#34 DOIGT thumb_projects « 我的项目 »
+#35 ROUTE dialogue:projects | MODE pro | EMPREINTE 82c0daf9d7 | project=p-c9917f43 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 78 54
+#35 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=35 target="projects_back « 首页 »" found=oui covered_by=- bounds=- why=hors-de-portee at=78,54 more="main d'une main, la droite, écran 616x1371"
+#36 ROUTE dialogue:projects | MODE pro | EMPREINTE d48d653844 | project=p-c9917f43 no tuto
+#36 SON Son : rien ne joue.
+#36 > retour
+#36 RETOUR
+#37 ROUTE launch | MODE pro | EMPREINTE ea19fac3c5 | project=p-c9917f43 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 308 816
+#37 DOIGT launch_remix « Remix »
+#38 ROUTE dialogue:remix_home | MODE pro | EMPREINTE b6bc78c6c5 | project=p-c9917f43 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 185 470
+#38 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=38 target="listen_3a02635f77d71cd9a979f25b « 试听 »" found=oui covered_by=- bounds=- why=hors-de-portee at=185,470 more="main d'une main, la droite, écran 616x1371"
+#39 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d7af0c3742 | project=p-c9917f43 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 420 700 420 1000
+#39 DOIGT rien
+#40 ROUTE dialogue:remix_home | MODE pro | EMPREINTE b6bc78c6c5 | project=p-c9917f43 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 565 592
+#40 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=40 target="stem_3a02635f77d71cd9a979f25b_vocals « 人声 »" found=oui covered_by=- bounds=- why=hors-de-portee at=565,592 more="main d'une main, la droite, écran 616x1371"
+#41 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d7af0c3742 | project=p-c9917f43 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 308 1233
+#41 DOIGT remix_pick_thumb «  选择一首歌 »
+#42 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 8c07166b70 | project=p-c9917f43 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT TARGET « 鼓 的声音 静音 鼓 开 » 40 x 22 dp (touch 48 x 48)
+#42 LAYOUT TARGET « 独奏音轨 鼓 关 » 40 x 22 dp (touch 48 x 48)
+#42 LAYOUT TARGET « 合成器 的声音 静音 合成器 开 » 40 x 22 dp (touch 48 x 48)
+#42 LAYOUT TARGET « 独奏音轨 合成器 关 » 40 x 22 dp (touch 48 x 48)
+#42 LAYOUT TARGET « 人声 1 的声音 静音 人声 1 开 » 40 x 22 dp (touch 48 x 48)
+#42 LAYOUT TARGET « 独奏音轨 人声 1 关 » 40 x 22 dp (touch 48 x 48)
+#42 LAYOUT TARGET « Ma chanson préférée 的声音 静音 Ma chanson préférée 开 » 40 x 15 dp (touch 48 x 48)
+#42 LAYOUT TARGET « 独奏音轨 Ma chanson préférée 关 » 40 x 15 dp (touch 48 x 48)
+#42 > touche 511 769
+#42 DOIGT rien
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 3926dab54b | project=p-7048612f no tuto
+#43 SON Son : rien ne joue.
+#43 > attends 3
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 73e6f0ca18 | project=p-7048612f no tuto
+#44 SON Son : rien ne joue.
+#44 > retour
+#44 RETOUR
+#45 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 570f4e81e0 | project=p-7048612f no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 48 1155
+#45 DOIGT thumb_projects « 我的项目 »
+#46 ROUTE dialogue:projects | MODE pro | EMPREINTE cdebbace58 | project=p-7048612f no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 420 730
+#46 DOIGT project_p-c9917f43 « Ma chanson préférée »
+#47 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 52b3c1e13d | project=p-c9917f43 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 181 1251
+#47 DOIGT tab_Sons « 音色 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 76dd8f6ab9 | project=p-c9917f43 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 308 909
+#48 DOIGT remix_pick_thumb «  选择一首歌 »
+#49 ROUTE remix_project/tab_Sons | MODE pro | EMPREINTE 77122f0fce | project=p-c9917f43 no tuto
+#49 SON Son : rien ne joue.
+#49 > attends 5
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 76dd8f6ab9 | project=p-c9917f43 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 420 800 420 600
+#50 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=50 target="rien (texte « 把歌曲拖到你的作品上，或放到以下段落的开头： »)" found=non covered_by=- bounds=- why=hors-de-portee at=420,600 more="main d'une main, la droite, écran 616x1371"
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE ce14f4ea2d | project=p-c9917f43 no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 480 840 480 655
+#51 DOIGT désactivé remix_bar_prev
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 5d83ac5a1c | project=p-c9917f43 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 480 840 480 655
+#52 DOIGT stem_live_3 « → Live »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE b2498fa9ff | project=p-c9917f43 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 268 833
+#53 DOIGT stem_mute_0 « 鼓 的声音 »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE bdbf3ee65b | project=p-c9917f43 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 412 832
+#54 DOIGT rien
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 2842109f83 | project=p-c9917f43 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 347 1155
+#55 DOIGT thumb_play « 播放歌曲 »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 152f8e9137 | project=p-c9917f43 no tuto
+#56 SON Son : le morceau joue (partie « A ») ; avec la batterie et la voix de « Ma chanson préférée », depuis sa mesure 14 — la voix ne chante pas à cet instant.
+#56 > attends 4
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE a719d7063c | project=p-c9917f43 no tuto
+#57 SON Son : le morceau joue (partie « A ») ; avec la batterie et la voix de « Ma chanson préférée », depuis sa mesure 14 — la voix chante en ce moment.
+#57 > touche 347 1155
+#57 DOIGT thumb_play « 停止 »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 2842109f83 | project=p-c9917f43 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 152 1155
+#58 DOIGT thumb_undo « 撤销 »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 83194e9d49 | project=p-c9917f43 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 412 749
+#59 DOIGT stem_pad_3 « → Pad »
+#60 ROUTE dialogue:pad_pick | MODE pro | EMPREINTE e5b074c0b4 | project=p-c9917f43 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « 军鼓 2 » 3.05:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 拍手 » 1.71:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 踩镲 » 3.63:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 开镲 » 1.71:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 低音嗵鼓 » 1.71:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 取消 » 3.57:1 (needs 4.5:1, 14 sp)
+#60 > touche 515 819
+#60 DOIGT pad_pick_15 « 打击垫 16：Zap »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 9d15b90470 | project=p-c9917f43 no tuto
+#61 SON Son : le pad « 人声 1 » sonne.
+#61 > glisse 480 840 480 655
+#61 DOIGT rien
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 2fd6759364 | project=p-c9917f43 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 308 996
+#62 DOIGT remix_cut_thumb «  切分歌曲 »
+#63 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d79c79b6b1 | project=p-c9917f43 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 222 758
+#63 DOIGT cut_auto « 切分： 单个片段 »
+#64 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 182805822a | project=p-c9917f43 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 150 911
+#64 DOIGT cut_auto_1 « 乐句 »
+#65 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE e5bcdbac77 | project=p-c9917f43 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 499 638
+#65 DOIGT rien
+#66 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE e5bcdbac77 | project=p-c9917f43 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 540 627
+#66 DOIGT scroll_hint « ↓ 还有 6 个 »
+#67 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 00b6ee5f1f | project=p-c9917f43 no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 575 628 575 648
+#67 DOIGT cut_piece_play_5 « 人声 6 »
+#68 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d7c343affa | project=p-c9917f43 no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 575 628 575 785
+#68 DOIGT cut_piece_play_5 « 人声 6 »
+#69 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d486486aa3 | project=p-c9917f43 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « 0:03.0 » 3.67:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « 0:02.0 » 3.00:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « 0:04.0 » 3.97:1 (needs 4.5:1, 14 sp)
+#69 > glisse 575 640 575 670
+#69 DOIGT cut_piece_play_2 « 人声 3 »
+#70 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE dfa6c8e694 | project=p-c9917f43 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « 0:03.0 » 1.39:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « 0:02.0 » 1.45:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « 0:04.0 » 1.72:1 (needs 4.5:1, 14 sp)
+#70 > touche 566 630
+#70 DOIGT cut_piece_2 « 片段 3 »
+#71 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE f6c20709fc | project=p-c9917f43 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « 0:04.0 » 1.38:1 (needs 4.5:1, 14 sp)
+#71 > touche 123 969
+#71 DOIGT cut_to_pads « 放到一个打击垫 »
+#72 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE aac3de8e51 | project=p-c9917f43 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « 你的片段 · 6 » 3.88:1 (needs 4.5:1, 12 sp)
+#72 LAYOUT CONTRAST « ? » 3.43:1 (needs 4.5:1, 12 sp)
+#72 LAYOUT CONTRAST « 全选 » 3.41:1 (needs 4.5:1, 14 sp)
+#72 > touche 308 969
+#72 DOIGT cut_to_track « 放进曲子 »
+#73 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 822e7ac189 | project=p-c9917f43 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « 你的片段 · 6 » 1.54:1 (needs 4.5:1, 12 sp)
+#73 LAYOUT CONTRAST « ? » 1.44:1 (needs 4.5:1, 12 sp)
+#73 LAYOUT CONTRAST « 全选 » 1.48:1 (needs 4.5:1, 14 sp)
+#73 > touche 449 792
+#73 DOIGT cut_message_see « 查看 »
+#74 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d16bc46fda | project=p-c9917f43 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT TARGET « 人声 2 的声音 静音 人声 2 开 » 40 x 22 dp (touch 48 x 48)
+#74 LAYOUT TARGET « 独奏音轨 人声 2 关 » 40 x 22 dp (touch 48 x 48)
+#74 > touche 433 1251
+#74 DOIGT tab_Live « Live »
+#75 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 395f5311b4 | project=p-c9917f43 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT CONTRAST « 新版本 » 3.34:1 (needs 4.5:1, 13 sp)
+#75 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#75 > touche 554 1155
+#75 DOIGT live_panel_fold
+#76 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE d32378ad0e | project=p-c9917f43 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#76 > touche 568 786
+#76 DOIGT live_panel_fold
+#77 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 395f5311b4 | project=p-c9917f43 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 150 1137
+#77 DOIGT live_tab_Pads « 打击垫 »
+#78 ROUTE live_pads_grid | MODE pro | EMPREINTE 4f6fb4f11e | project=p-c9917f43 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « REC » over « 全部停止 » (26 x 13 dp)
+#78 LAYOUT OVERLAP « 人声 2 » over « 人声 2 » (23 x 8 dp)
+#78 LAYOUT OVERLAP « 人声 2 » over « 2 小节 » (20 x 4 dp)
+#78 LAYOUT OVERLAP « REC » over the touchable « 全部停止 全部停止 » (26 x 16 dp)
+#78 LAYOUT OVERLAP « 8 » over the touchable « 人声 2 · 就绪 » (11 x 19 dp)
+#78 LAYOUT OVERLAP « 人声 1 » over the touchable « 人声 2 · 就绪 » (22 x 12 dp)
+#78 LAYOUT OVERLAP « 人声 2 » over the touchable « 人声 2 · 就绪 » (23 x 12 dp)
+#78 LAYOUT OVERLAP « 全部停止 » over the touchable « 录制表演 » (50 x 16 dp)
+#78 LAYOUT OVERLAP « 点按：演奏 · 长按：更换 » over the touchable « 从某个段落开始播放 » (86 x 20 dp)
+#78 LAYOUT OVERLAP « 人声 1 » over the touchable « “触发于和格子”是什么？ » (19 x 7 dp)
+#78 LAYOUT OVERLAP « 人声 3 » over the touchable « 鼓 · B · 空 » (36 x 33 dp)
+#78 LAYOUT OVERLAP « 人声 3 » over the touchable « Acid 303 · B · 空 » (23 x 33 dp)
+#78 LAYOUT OVERLAP « 2 小节 » over the touchable « 鼓 · B · 空 » (23 x 6 dp)
+#78 LAYOUT OVERLAP « 2 小节 » over the touchable « Acid 303 · B · 空 » (10 x 6 dp)
+#78 LAYOUT OVERLAP « 2 小节 » over the touchable « 鼓 · C · 空 » (23 x 9 dp)
+#78 LAYOUT OVERLAP « 2 小节 » over the touchable « Acid 303 · C · 空 » (10 x 9 dp)
+#78 LAYOUT OVERLAP « + » over the touchable « 人声 2 · B · 空 » (24 x 43 dp)
+#78 LAYOUT OVERLAP « + » over the touchable « 鼓 · E · 空 » (16 x 44 dp)
+#78 LAYOUT OVERLAP « + » over the touchable « Acid 303 · E · 空 » (4 x 44 dp)
+#78 LAYOUT OVERLAP « + » over the touchable « 人声 2 · E · 空 » (24 x 44 dp)
+#78 LAYOUT OVERLAP « + » over the touchable « 鼓 · H · 空 » (16 x 41 dp)
+#78 LAYOUT OVERLAP « + » over the touchable « Acid 303 · H · 空 » (4 x 41 dp)
+#78 LAYOUT OVERLAP « + » over the touchable « 人声 2 · H · 空 » (24 x 41 dp)
+#78 LAYOUT CONTRAST « 人声 2 » 1.46:1 (needs 4.5:1, 8 sp)
+#78 LAYOUT CONTRAST « 2 小节 » 4.42:1 (needs 4.5:1, 13 sp)
+#78 > retour
+#78 RETOUR
+#79 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 395f5311b4 | project=p-c9917f43 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 56 1251
+#79 DOIGT tab_Structure « 结构 »
+#80 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d16bc46fda | project=p-c9917f43 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 554 1155
+#80 DOIGT thumb_share « 分享我的歌 »
+#80 DIALOGUE 0.6 s
+#81 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE cf246b5502 | project=p-c9917f43 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « 准备好分享了吗？ » over the touchable « 关闭面板 » (175 x 33 dp)
+#81 LAYOUT OVERLAP « ↓ 下面还有 » over the touchable « 关闭面板 » (55 x 17 dp)
+#81 LAYOUT OVERLAP « 已静音，所以文件里不会有：贝斯 (Ma chanson préférée), 其余 (Ma chanson préférée)。 » over the touchable « 关闭面板 » (300 x 41 dp)
+#81 LAYOUT OVERLAP « 全部重新听到 » over the touchable « 关闭面板 » (85 x 21 dp)
+#81 LAYOUT OVERLAP « 名称 » over the touchable « 关闭面板 » (25 x 19 dp)
+#81 LAYOUT OVERLAP « 0:40 » over the touchable « 关闭面板 » (48 x 27 dp)
+#81 LAYOUT OVERLAP « 1 个段落 » over the touchable « 关闭面板 » (52 x 21 dp)
+#81 LAYOUT OVERLAP « 音量：−13.5，与流媒体音乐相当（−14 LUFS，Spotify 和 YouTube 的音量） » over the touchable « 关闭面板 » (221 x 37 dp)
+#81 LAYOUT OVERLAP « 详情 » over the touchable « 关闭面板 » (17 x 11 dp)
+#81 LAYOUT OVERLAP « ? » over the touchable « 关闭面板 » (7 x 15 dp)
+#81 LAYOUT OVERLAP «  试听 » over the touchable « 关闭面板 » (32 x 21 dp)
+#81 LAYOUT OVERLAP « 目标响度 » over the touchable « 关闭面板 » (56 x 21 dp)
+#81 LAYOUT OVERLAP « 流媒体 » over the touchable « 关闭面板 » (42 x 21 dp)
+#81 LAYOUT OVERLAP « 俱乐部 » over the touchable « 关闭面板 » (42 x 21 dp)
+#81 LAYOUT OVERLAP « 自动（按风格） » over the touchable « 关闭面板 » (99 x 21 dp)
+#81 LAYOUT OVERLAP « 关闭 » over the touchable « 关闭面板 » (28 x 21 dp)
+#81 LAYOUT OVERLAP «   社交媒体视频 · 30 秒 » over the touchable « 关闭面板 » (57 x 21 dp)
+#81 LAYOUT OVERLAP « 更多文件 » over the touchable « 关闭面板 » (56 x 21 dp)
+#81 LAYOUT OVERLAP « M4A · 适合分享 » over the touchable « 关闭面板 » (100 x 21 dp)
+#81 LAYOUT OVERLAP « WAV · 最高品质 » over the touchable « 关闭面板 » (100 x 21 dp)
+#81 LAYOUT OVERLAP « “Ma chanson préférée”归作者所有：这个混音请仅供个人使用。 » over the touchable « 关闭面板 » (343 x 37 dp)
+#81 LAYOUT OVERLAP «   分享 » over the touchable « 关闭面板 » (40 x 24 dp)
+#81 LAYOUT OVERLAP « 我的文件 » over the touchable « 关闭面板 » (56 x 21 dp)
+#81 LAYOUT OVERLAP « 找到并分享：M4A、WAV、视频、.zip » over the touchable « 关闭面板 » (220 x 19 dp)
+#81 > touche 308 1227
+#81 DOIGT share_go «   分享 »
+#81 DIALOGUE 0.4 s
+#82 ROUTE dialogue:share_progress | MODE pro | EMPREINTE dcdf9a43ec | project=p-c9917f43 no tuto
+#82 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#82 LAYOUT CONTRAST « 取消 » 4.29:1 (needs 4.5:1, 14 sp)
+#82 > attends 20
+#82 PARTAGE Ma-chanson-préférée-歌曲-20261222-152345.m4a
+#82 DIALOGUE 6.3 s
+#83 ROUTE dialogue:« 分享我的歌 · Ma-chanson-préférée-歌曲 » | MODE pro | EMPREINTE d548036b8d | project=p-c9917f43 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 308 667
+#83 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=83 target="vue « Messages »" found=oui covered_by=- bounds=- why=hors-de-portee at=308,667 more="main d'une main, la droite, écran 616x1371"
+#84 ROUTE dialogue:« 分享我的歌 · Ma-chanson-préférée-歌曲 » | MODE pro | EMPREINTE 263d7148cb | project=p-c9917f43 no tuto
+#84 SON Son : rien ne joue.
+#84 > attends 3
+#84 DIALOGUE 0.2 s
+#85 ROUTE dialogue:« 分享我的歌 · Ma-chanson-préférée-歌曲 » | MODE pro | EMPREINTE d548036b8d | project=p-c9917f43 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 420 672
+#85 DOIGT vue « Messages »
+#85 DIALOGUE 0.3 s
+#86 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE eee46ab25c | project=p-c9917f43 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « M4A，48 kHz，256 kb/s · 40 秒 » 3.96:1 (needs 4.5:1, 13 sp)
+#86 LAYOUT CONTRAST « 目标：无（目标响度已关闭） » 3.96:1 (needs 4.5:1, 13 sp)
+#86 > attends 3
+#86 DIALOGUE 0.2 s
+#87 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE f8fee2a66e | project=p-c9917f43 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 399 824
+#87 DOIGT share_bilan_files « 查看我的文件 »
+#87 DIALOGUE 0.3 s
+#88 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 24085d650f | project=p-c9917f43 no tuto
+#88 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#88 LAYOUT CONTRAST « 2026年12月22日 15:23 · 7.3 MB » 3.96:1 (needs 4.5:1, 13 sp)
+#88 LAYOUT CONTRAST « 分享 » 1.33:1 (needs 4.5:1, 14 sp)
+#88 > touche 536 826
+#88 DOIGT my_exports_close « 关闭 »
+#88 DIALOGUE 0.2 s
+#89 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d16bc46fda | project=p-c9917f43 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 554 1155
+#89 DOIGT thumb_share « 分享我的歌 »
+#89 DIALOGUE 0.4 s
+#90 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 32c0511b2a | project=p-c9917f43 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « 已保存到 音乐 › BenStudio：
+⁨Ma-chanson-préférée-歌曲-20261222-152345.m4a⁩ » over the touchable « 关闭面板 » (340 x 41 dp)
+#90 > retour
+#90 RETOUR
+#90 DIALOGUE 0.2 s
+#91 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d16bc46fda | project=p-c9917f43 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 48 1155
+#91 DOIGT thumb_projects « 我的项目 »
+#92 ROUTE dialogue:projects | MODE pro | EMPREINTE 41200020c8 | project=p-c9917f43 no tuto
+#92 SON Son : rien ne joue.
+#92 > retour
+#92 RETOUR
+#93 ROUTE launch | MODE pro | EMPREINTE ea19fac3c5 | project=p-c9917f43 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 400 816
+#93 DOIGT launch_remix « Remix »
+#94 ROUTE dialogue:remix_home | MODE pro | EMPREINTE b6bc78c6c5 | project=p-c9917f43 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 228 480
+#94 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=94 target="rien (texte « 打开或关闭每条音轨，播放中也可以。 »)" found=non covered_by=- bounds=- why=hors-de-portee at=228,480 more="main d'une main, la droite, écran 616x1371"
+#95 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d7af0c3742 | project=p-c9917f43 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 480 720 480 1100
+#95 DOIGT rien
+#96 ROUTE dialogue:remix_home | MODE pro | EMPREINTE b6bc78c6c5 | project=p-c9917f43 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 530 590
+#96 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=96 target="stem_3a02635f77d71cd9a979f25b_vocals « 人声 »" found=oui covered_by=- bounds=- why=hors-de-portee at=530,590 more="main d'une main, la droite, écran 616x1371"
+#97 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d7af0c3742 | project=p-c9917f43 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 445 383
+#97 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=97 target="use_3a02635f77d71cd9a979f25b « 其他选择… »" found=oui covered_by=- bounds=- why=hors-de-portee at=445,383 more="main d'une main, la droite, écran 616x1371"
+#98 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d7af0c3742 | project=p-c9917f43 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 308 1233
+#98 DOIGT remix_pick_thumb «  选择一首歌 »
+#99 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 8c07166b70 | project=p-c9917f43 no tuto
+#99 SON Son : rien ne joue.
+#99 > attends 8
+#100 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE eb37261e86 | project=p-c9917f43 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT CONTRAST « 放进已有歌曲 » 1.61:1 (needs 3.0:1, 14 sp)
+#100 LAYOUT CONTRAST « 用这首歌做一首曲子 » 1.49:1 (needs 3.0:1, 14 sp)
+#100 LAYOUT CONTRAST « 取消 » 2.77:1 (needs 4.5:1, 14 sp)
+#100 > touche 536 986
+#100 DOIGT remix_dest_back « 取消 »
+#101 ROUTE dialogue:remix_home | MODE pro | EMPREINTE b6bc78c6c5 | project=p-c9917f43 no tuto
+#101 SON Son : rien ne joue.
+#101 > fin
+#101 BENCH-VERDICT ok where=seat.fin
+#101 FIN : fin

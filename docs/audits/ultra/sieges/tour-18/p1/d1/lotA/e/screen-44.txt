@@ -1,0 +1,23 @@
+Écran 44 (900x1509)
+texte « Stop » @ 22,13
+texte « Bagian yang diedit » @ 89,13
+texte « Proyekku » @ 389,91
+texte « Urungkan » @ 637,99
+texte « Rekam » @ 774,99
+texte « Trekmu » @ 450,243
+texte « Tempo » @ 73,251
+texte « Putar dari bagian » @ 236,248
+texte « Not-notnya » @ 329,324
+texte « Rekam di sini » @ 192,480
+texte « Panduan: sampai mana lagumu » @ 453,1083
+bouton « Sembunyikan label » @ 336,1199
+bouton « 🐞 Laporkan bug » @ 577,1199
+texte « Urutan bagian » @ 85,1307
+texte « Trekmu » @ 268,1307
+texte « Volume » @ 451,1307
+texte « Main live » @ 633,1307
+texte « Proyek, bantuan » @ 810,1307
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

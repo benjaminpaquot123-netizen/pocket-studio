@@ -1,0 +1,4 @@
+Écran 13 (900x1509)
+texte « Diğer » @ 117,585
+texte « Hepsini durdur (alttaki kırmızı kare) her şeyi durdurur: pad'leri, müziği ve zamanı. Bloklar tam Live'ı açar (kanallar, notalar, Acid 303). Efektler pad'lerin efektlerini ayarlar. Büyük pad'ler pad'leri tüm ekranda gösterir, birlikte çalmak için. Paylaş performansını dosyaya çevirir. » @ 450,738
+texte « Anladım » @ 760,913

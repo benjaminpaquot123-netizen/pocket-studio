@@ -1,0 +1,19 @@
+Écran 9 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « House 9 styles » (disque) ⌄ [coupé, état « fermé »] @ 294,172
+bouton (enceinte) « Bass music 7 styles » ⌃ [état « ouvert »] @ 294,231
+bouton « Drum & bass Bass music · 174 BPM Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 294,378
+icône ▶ @ 57,330
+bouton « Jump up DnB Bass music · 174 BPM La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 294,576
+icône ▶ @ 57,528
+bouton « Dubstep Bass music · 140 BPM Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex. Pour l'idée : Skrillex – Scary Monsters and Nice Sprites (2010) » @ 294,774
+icône ▶ @ 57,726
+bouton « Liquid DnB Bass music · 174 BPM La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde. Pour l'idée : Netsky – Memory Lane (2010) » @ 294,972
+icône ▶ @ 57,924
+bouton « Neurofunk Bass music · 174 BPM La drum & bass la plus sombre, façon science-fiction : une batterie sèche comme une machine et une basse qui rugit et se tord sans arrêt. Pour l'idée : Noisia – Stigma (2010) » @ 294,1170
+icône ▶ @ 57,1122
+bouton « Jungle Bass music · 165 BPM L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae. Pour l'idée : M-Beat feat. General Levy – Incredible (1994) » [coupé] @ 294,1276

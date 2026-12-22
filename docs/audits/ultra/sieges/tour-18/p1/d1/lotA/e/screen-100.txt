@@ -1,0 +1,49 @@
+Écran 100 (900x1509)
+dessin @ 450,36
+texte « Acid 303 » @ 410,108
+texte « Tutup » @ 827,108
+bouton « Senyap » @ 87,189
+bouton « Solo » @ 210,189
+texte « Volume » @ 409,258
+texte « +0,0 dB » @ 835,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 702,327] @ 450,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Tengah » @ 838,399
+curseur [état « Tengah », à 50 %, poignée @ 450,472] @ 450,472
+bouton (barres de son) «  Yang sedang main » @ 234,559
+bouton (courbe) «  Kurva » @ 666,559
+texte « Efek » @ 46,625
+texte « Efek terpasang: 0 dari 8 » @ 146,670
+texte « Belum ada: tambah efek, atau sentuh nuansa siap pakai. » @ 280,704
+bouton + «   Tambah efek » @ 450,760
+texte « Nuansa siap pakai » @ 119,833
+bouton « ? » @ 235,832
+bouton « Untuk: Acid 303 » [sélectionné] @ 131,902
+bouton ★ « Favorit » @ 318,902
+bouton « Ambience » @ 475,902
+bouton « Warna » @ 618,902
+bouton « Kotor » @ 737,902
+bouton « Gerak » [coupé] @ 837,902
+bouton « Acid » @ 135,986
+bouton « Techno » @ 255,986
+bouton « DnB » @ 373,986
+bouton « Dubstep » @ 495,986
+bouton « House » @ 630,986
+bouton « Lo-fi » @ 746,986
+texte « Gaya: » @ 51,986
+bouton « Dub dalam » @ 103,1070
+bouton « Bass tebal » @ 270,1070
+bouton « Wob dubstep » @ 449,1070
+bouton « Renyah » @ 613,1070
+bouton « Pesawat jet » @ 769,1070
+bouton « Pump » @ 78,1142
+bouton « Tanpa efek » [sélectionné] @ 223,1142
+texte « Suara apa adanya: tanpa efek, makro diam. » @ 450,1217
+texte « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » @ 367,1269
+bouton « ? » @ 247,1316
+texte « Pad XY, atas-bawah: » @ 120,1316
+bouton « Ruang » [sélectionné] @ 81,1386
+bouton « Kotor » @ 200,1386
+bouton « Gerak » @ 317,1386
+texte « ↑ Jauh » @ 450,1446

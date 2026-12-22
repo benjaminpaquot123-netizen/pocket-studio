@@ -1,0 +1,18 @@
+Écran 30 (616x1371)
+dessin @ 308,36
+texte « Geluid van: Synth » @ 180,108
+texte « Sluiten » @ 526,108
+texte « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » @ 308,195
+icône ← @ 60,282
+texte « Bassen » @ 344,282
+bouton (vagues) (dents de scie) « Ronde bas Helder · aangehouden » @ 308,375
+bouton (vagues) (zigzag) « Subbas Zacht · aangehouden » @ 308,478
+bouton (vagues) (dents de scie) « Reese-bas Helder · aangehouden » @ 308,581
+bouton (vagues) (dents de scie) « Moderne reese Helder · dik » @ 308,684
+bouton (vagues) (dents de scie) « Wobblebas Helder · aangehouden » @ 308,787
+bouton (vagues) (dents de scie) « Pratende bas Helder · aangehouden » @ 308,890
+bouton (vagues) (dents de scie) « Growlbas Helder · dik » @ 308,993
+bouton (vagues) (dents de scie) « DnB-reese Helder · dik » @ 308,1096
+bouton (vagues) (créneaux) « Riddimbas Hol · aangehouden » @ 308,1199
+bouton (vagues) (dents de scie) « Neurobas Helder · dik » @ 308,1302
+bouton « Zuivere sub Zacht · aangehouden » (vagues) (zigzag) [coupé] @ 308,1365

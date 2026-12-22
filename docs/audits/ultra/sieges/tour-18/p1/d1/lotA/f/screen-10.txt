@@ -1,0 +1,18 @@
+Écran 10 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Dubstep Bass music · 140 BPM Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex. Pour l'idée : Skrillex – Scary Monsters and Nice Sprites (2010) » [coupé] @ 294,243
+icône ▶ [coupé] @ 57,188
+bouton « Liquid DnB Bass music · 174 BPM La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde. Pour l'idée : Netsky – Memory Lane (2010) » @ 294,424
+icône ▶ @ 57,376
+bouton « Neurofunk Bass music · 174 BPM La drum & bass la plus sombre, façon science-fiction : une batterie sèche comme une machine et une basse qui rugit et se tord sans arrêt. Pour l'idée : Noisia – Stigma (2010) » @ 294,622
+icône ▶ @ 57,574
+bouton « Jungle Bass music · 165 BPM L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae. Pour l'idée : M-Beat feat. General Levy – Incredible (1994) » @ 294,820
+icône ▶ @ 57,772
+bouton « Riddim Bass music · 140 BPM Le dubstep réduit à l'essentiel : une basse qui grogne comme un robot répète la même petite formule, entre des silences. La batterie tape à mi-vitesse : on la sent deux fois plus lente que son tempo. Pour l'idée : Marshmello & Svdden Death – Sell Out (2019) » @ 294,1018
+icône ▶ @ 57,970
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 294,1165
+bouton ♪ « Autres 4 styles » ⌄ [coupé, état « fermé »] @ 294,1248

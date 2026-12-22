@@ -1,0 +1,10 @@
+Écran 6 (616x1371)
+icône ← @ 54,48
+texte « Eenvoudig of Pro? » @ 344,48
+texte « Hoe wil je dit nummer zien? Je kunt het altijd veranderen met het label bovenaan. » @ 308,171
+bouton « Eenvoudig Om te beginnen: 5 tabbladen, grote knoppen en gewone woorden. » @ 308,788
+bouton « Pro Om verder te gaan: alle gereedschappen, structuur, klanken, mix en live. » @ 308,1051
+texte « ●  REC » @ 373,1341
+texte « ✎  Noteren » @ 476,1341
+texte « ⋯ » @ 568,1341
+texte « Feedbackmodus » @ 168,1341

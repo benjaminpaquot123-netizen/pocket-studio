@@ -1,0 +1,67 @@
+Écran 24 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house » @ 181,42
+bouton « Eenvoudig » @ 408,42
+icône ● @ 498,42
+bouton ▶ « dit deel » @ 570,42
+bouton « 126  Tempo » @ 98,123
+icône (flèches en boucle) « B in een lus maat 1/1 » ▾ @ 342,123
+bouton « ? » @ 571,123
+onglet « Acid 303 Acid-loop » @ 101,204
+bouton « Synth » ⋮ @ 281,204
+icône ♪ « Geluid » @ 445,205
+bouton «  Spoor » + [coupé] @ 561,205
+image → @ 605,205
+icône « Deel: B » ▾ @ 83,283
+bouton ● «  Mijn melodie opnemen » @ 188,390
+icône (chronomètre) «  1 » @ 413,390
+icône (horloge et flèche) [désactivé] @ 505,390
+bouton « ? » @ 575,390
+bouton « C » @ 38,570
+bouton @ 59,526
+bouton @ 79,570
+bouton @ 101,526
+bouton @ 120,570
+bouton @ 161,570
+bouton @ 183,526
+bouton @ 202,570
+bouton @ 225,526
+bouton @ 243,570
+bouton @ 266,526
+bouton @ 284,570
+bouton « C » @ 325,570
+bouton @ 349,526
+bouton @ 366,570
+bouton @ 391,526
+bouton @ 407,570
+bouton @ 448,570
+bouton @ 473,526
+bouton @ 489,570
+bouton @ 515,526
+bouton @ 530,570
+bouton @ 556,526
+bouton @ 571,570
+titre « KLAVIER » @ 143,758
+bouton « ? » @ 221,758
+icône − @ 348,758
+icône + @ 538,758
+texte « Octaaf 4 » @ 443,758
+bouton « Akkoorden » @ 141,842
+bouton « Akkoordpads » @ 363,842
+bouton « 2 octaven » [sélectionné] @ 133,926
+bouton « 1 octaaf » @ 312,926
+bouton « Toonladder » @ 143,1007
+bouton (boussole) « Gids  · Voeg een melodie toe 31 % » ⌃ [état « ingeklapt »] @ 308,1081
+icône ↶ « Ongedaan maken » [désactivé] @ 77,1154
+image ↷ @ 198,1141
+icône ■ « het nummer » @ 328,1154
+texte « 126 Tempo » @ 456,1154
+icône ⋮ « Meer » @ 557,1154
+onglet (lignes et note) « Mijn nummer » @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Klavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Delen » @ 559,1251
+texte « ●  REC » @ 373,1341
+texte « ✎  Noteren » @ 476,1341
+texte « ⋯ » @ 568,1341
+texte « Feedbackmodus » @ 168,1341

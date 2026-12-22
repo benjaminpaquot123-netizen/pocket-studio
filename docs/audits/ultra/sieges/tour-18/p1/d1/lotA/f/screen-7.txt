@@ -1,0 +1,18 @@
+Écran 7 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 294,259
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 294,395
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 294,491
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 294,587
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 294,683
+bouton (enceinte) « Bass music 7 styles » ⌃ [état « ouvert »] @ 294,779
+bouton « Drum & bass Bass music · 174 BPM Une batterie très rapide qui roule, sur une basse énorme qui gronde : la musique des clubs londoniens, à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 294,926
+icône ▶ @ 57,878
+bouton « Jump up DnB Bass music · 174 BPM La drum & bass des gros dancefloors : une basse grasse qui grogne comme en dubstep, sur une batterie rapide à 174 BPM. Pour l'idée : Chase & Status x Bou – Baddadan (2023) » @ 294,1124
+icône ▶ @ 57,1076
+bouton « Dubstep Bass music · 140 BPM Une basse qui fait « wob wob » sur un rythme lourd qui semble joué au ralenti : le dubstep d'origine, né à Londres vers 2005, plus sombre et plus lent que celui de Skrillex. Pour l'idée : Skrillex – Scary Monsters and Nice Sprites (2010) » [coupé] @ 294,1253
+icône ▶ [coupé] @ 57,1261

@@ -1,0 +1,12 @@
+Écran 68 (588x1278)
+texte « BenStudio » @ 169,78
+texte « Que veux-tu faire ? » @ 224,146
+bouton ✓ « Continuer Simple Jersey club Jersey club · 112 mes. · 3:12 Sauvegardé à l'instant » → @ 294,350
+bouton (étincelles) « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » → @ 294,655
+bouton (dossier ouvert) « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » → @ 294,913
+bouton (quatre vagues) → « Remix Séparation des pistes : batterie, basse, voix et le reste. » [coupé] @ 294,1082
+bouton « ↓ 6 autres » @ 467,1164
+texte « … » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

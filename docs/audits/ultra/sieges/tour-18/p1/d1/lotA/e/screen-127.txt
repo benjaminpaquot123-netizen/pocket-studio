@@ -1,0 +1,41 @@
+Écran 127 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 269,42
+texte « Pro » @ 565,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône « A birama 5/17 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 752,114
+bouton « ? » @ 855,114
+bouton ← « Lainnya  · Bantuan » @ 450,180
+titre « BANTUAN » @ 116,276
+bouton « Aku belajar Kamu membuat seluruh lagu sendiri, langkah demi langkah: aku menjelaskan dan memeriksa. » @ 450,360
+bouton « Lagu pertamaku, bersama Panduan » @ 450,462
+bouton « Lihat lagi tur singkat » @ 450,546
+bouton « Buka Panduan laguku » @ 450,630
+bouton (notes sur une pile) «   Istilah musik dan contoh suaranya » @ 450,714
+texte « “?” di ujung strip di bawah bilah atas memberi label pada layar: sentuh sekali untuk lihat, sekali lagi untuk sembunyikan. » @ 450,789
+texte « Di mana pun di aplikasi, tanda “?” kecil di samping kata juga menjelaskannya. » @ 396,841
+texte « Melanjutkan lagumu di perangkat lain: “Bagikan” › “Simpan lagu sebagai .zip” (.zip berisi semua suaranya), lalu di perangkat lain, Proyekku › “Impor lagu (.zip)”. » @ 450,894
+titre « MODE MASUKAN » @ 152,1005
+texte « Gelembung untuk merekam layar dengan suara dan menulis catatan, lalu dikirim. » @ 411,1071
+bouton [allumé] @ 819,1071
+bouton « Kirim masukanku » @ 450,1155
+bouton (boussole) « Panduan  · Untuk di mana: ponsel, streaming, atau klub? 21 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ▶ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » @ 85,1389
+onglet (touches de piano) « Suara » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

@@ -1,0 +1,7 @@
+Écran 110 (900x1509)
+texte « File-ku » @ 126,613
+texte « Suara ada di Musik › BenStudio, video di Movies › BenStudio, file .zip di Dokumen › BenStudio, di perangkat ini. Yang terbaru lebih dulu. » @ 450,688
+texte « Bagikan » @ 774,769
+texte « Phonk-Malam-lagu-20261222-152732.m4a » @ 281,755
+texte « 22 Des 2026 15.27 · 5,7 MB » @ 190,783
+texte « Tutup » @ 785,883

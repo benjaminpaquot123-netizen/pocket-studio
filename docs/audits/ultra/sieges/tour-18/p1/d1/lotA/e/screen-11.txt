@@ -1,0 +1,18 @@
+Écran 11 (900x1509)
+icône ← @ 54,48
+texte « Lagu baru » @ 486,48
+image ♪ @ 81,159
+texte « Satu gaya, satu sentuhan » @ 343,144
+texte « Sentuh satu gaya: lagu utuh, siap didengar. » @ 354,180
+bouton « Techno » @ 104,252
+bouton « House » @ 236,252
+bouton « Trap » @ 353,252
+bouton « Pop » @ 457,252
+bouton « Lo-fi hip-hop » @ 605,252
+bouton « Dubstep » @ 776,252
+bouton (éclair) « Buatkan aku lagu Pilih gaya: aplikasi membuat lagunya, Panduan membantumu menyelesaikannya. » → @ 450,402
+texte « Nama lagu: Phonk Malam  ✎ » @ 450,528
+bouton (chapeau de diplômé) « Aku belajar Kamu membuat seluruh lagu sendiri, langkah demi langkah: aku menjelaskan dan memeriksa. » → @ 450,654
+bouton (crayon) « Aku mulai dari nol Belum ada not: drum dan synth menunggu not darimu. » → @ 450,816
+texte « Gaya lagu kosong: Phonk ▾ » @ 187,939
+bouton « Cara lain untuk memulai Semua gaya · Beat awal · Demo · Remix · Impor lagu » ⌄ @ 450,1027

@@ -1,0 +1,115 @@
+Écran 97 (588x1278)
+icône ← @ 42,42
+bouton ▶ @ 123,42
+icône − @ 210,42
+texte « 105 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ रुका हुआ » @ 447,42
+texte « REC » @ 540,42
+texte « इंट्रो बार 1/92 » [désactivé] @ 81,126
+bouton « ? » @ 543,126
+bouton « नया वर्ज़न » @ 114,210
+bouton « इसके बाद जोड़ो » @ 259,210
+texte « टेक: » @ 30,210
+bouton « यहाँ लॉन्च करो 1 बार » @ 113,297
+icône − @ 452,297
+icône + @ 540,297
+texte « खाने » @ 396,297
+texte « 8 » @ 496,297
+bouton « ? » @ 236,297
+texte « ड्रम्स » @ 117,365
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 117,420
+texte « Acid 303 » @ 189,365
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 189,420
+texte « बेस » @ 261,365
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 261,420
+texte « Stabs » @ 333,365
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 333,420
+texte « Lead » @ 405,365
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 405,420
+texte « काउंटर-मेलोडी » @ 477,365
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 477,420
+texte « डबल » @ 547,365
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 549,420
+bouton › @ 558,359
+bouton « ? » @ 45,399
+bouton « A इंट्रो » @ 45,495
+dessin @ 117,495
+dessin « Acid 303 · A · इंट्रो · खाली » @ 189,495
+dessin @ 261,495
+dessin @ 333,495
+dessin @ 405,495
+dessin @ 477,495
+dessin @ 546,495
+bouton « B अंतरा » @ 45,561
+dessin @ 117,561
+dessin « Acid 303 · B · अंतरा · खाली » @ 189,561
+dessin @ 261,561
+dessin @ 333,561
+dessin @ 405,561
+dessin @ 477,561
+dessin @ 546,561
+bouton « C मुखड़ा » @ 45,627
+dessin @ 117,627
+dessin « Acid 303 · C · मुखड़ा · खाली » @ 189,627
+dessin @ 261,627
+dessin @ 333,627
+dessin @ 405,627
+dessin @ 477,627
+dessin @ 546,627
+bouton « D ब्रिज » @ 45,693
+dessin @ 117,693
+dessin « Acid 303 · D · ब्रिज · खाली » @ 189,693
+dessin @ 261,693
+dessin @ 333,693
+dessin @ 405,693
+dessin @ 477,693
+dessin @ 546,693
+bouton « E प्री-कोरस » @ 45,759
+dessin @ 117,759
+dessin « Acid 303 · E · प्री-कोरस · खाली » @ 189,759
+dessin @ 261,759
+dessin @ 333,759
+dessin @ 405,759
+dessin @ 477,759
+dessin @ 546,759
+bouton « F मुखड़ा 2 » @ 45,825
+dessin « ड्रम्स · F · मुखड़ा 2 · तैयार » @ 117,825
+dessin « Acid 303 · F · मुखड़ा 2 · खाली » @ 189,825
+dessin « बेस · F · मुखड़ा 2 · तैयार » @ 261,825
+dessin « Stabs · F · मुखड़ा 2 · तैयार » @ 333,825
+dessin « Lead · F · मुखड़ा 2 · तैयार » @ 405,825
+dessin « काउंटर-मेलोडी · F · मुखड़ा 2 · तैयार » @ 477,825
+dessin « डबल · F · मुखड़ा 2 · तैयार » @ 546,825
+bouton « G पोस्ट-कोरस » [coupé] @ 45,882
+dessin [coupé] @ 117,882
+dessin « Acid 303 · G · पोस्ट-कोरस · खाली » [coupé] @ 189,882
+dessin [coupé] @ 261,882
+dessin [coupé] @ 333,882
+dessin [coupé] @ 405,882
+dessin [coupé] @ 477,882
+dessin [coupé] @ 546,882
+bouton « ■ सब » @ 45,945
+bouton « ■ » @ 117,945
+bouton « ■ » @ 189,945
+bouton « ■ » @ 261,945
+bouton « ■ » @ 333,945
+bouton « ■ » @ 405,945
+bouton « ■ » @ 477,945
+bouton « ■ » @ 546,945
+icône (quatre carrés) « ब्लॉक्स » [sélectionné] @ 61,1044
+icône (neuf points) « पैड्स » @ 142,1044
+icône (étincelles) « इफ़ेक्ट्स » @ 223,1044
+icône ♪ « नोट्स » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

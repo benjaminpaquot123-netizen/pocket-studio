@@ -1,0 +1,7 @@
+Écran 61 (900x1509)
+texte « Şarkımı paylaş · Live-şarkı-20261222-151103.m4a » @ 450,575
+bouton « WhatsApp » @ 450,645
+bouton « Messages » @ 450,717
+bouton « Gmail » @ 450,789
+bouton « Drive » @ 450,861
+bouton « Files » @ 450,933

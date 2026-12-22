@@ -1,0 +1,35 @@
+Écran 64 (588x1278)
+icône (dossier ouvert) ✓ « Jersey club » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140 Tempo » @ 60,123
+icône « Intro mesure 1/112 » ▾ @ 240,123
+bouton « ? » @ 543,123
+bouton ← « Plus  · Réglages » @ 294,198
+titre « SON » @ 93,289
+texte « Battement à l'ouverture » @ 207,342
+texte « Deux battements de cœur en vibration quand l'appli s'ouvre. Rien si le téléphone est en silencieux. » @ 255,437
+bouton @ 507,414
+texte « Volume du métronome : 50 % » @ 241,541
+curseur [état « 50 % », à 50 %, poignée @ 294,610] @ 294,610
+texte « Décompte avant d'enregistrer » @ 239,678
+bouton « Aucun » @ 110,747
+bouton « 1 mesure » [sélectionné] @ 273,747
+bouton « 2 mesures » @ 137,828
+bouton « Métronome pendant les prises » [sélectionné] @ 274,912
+bouton (boussole) « Guide  · Change un son 33 % » ⌃ [état « replié »] @ 294,988
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ▶ « le morceau » @ 291,1061
+texte « 140 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « … » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

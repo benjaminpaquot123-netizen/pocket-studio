@@ -1,0 +1,7 @@
+Écran 111 (900x1509)
+texte « Bagikan file · Phonk-Malam-lagu-20261222-152732.m4a · 1 » @ 450,575
+bouton « WhatsApp » @ 450,642
+bouton « Messages » @ 450,714
+bouton « Gmail » @ 450,786
+bouton « Drive » @ 450,858
+bouton « Files » @ 450,930

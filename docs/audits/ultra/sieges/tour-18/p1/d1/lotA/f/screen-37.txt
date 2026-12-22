@@ -1,0 +1,37 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Jersey club » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140 Tempo » @ 60,123
+icône « Refrain 3 mesure 94/104 » ▾ @ 249,123
+bouton « ? » @ 543,123
+titre « MES PISTES » @ 143,222
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 294,288
+bouton « Batterie Changer le son » › @ 219,383
+bouton ▶ @ 435,384
+icône (curseurs) @ 510,384
+bouton (boussole) « Guide  · Change un son 26 % » ⌄ [état « ouvert »] @ 294,490
+texte « POUR COMMENCER » @ 294,572
+texte « Change un son » @ 175,624
+texte « Fais-le tien : un autre son pour la mélodie ou pour la batterie. » @ 294,701
+texte « → » @ 61,781
+texte « À toi : touche « Le son de la mélodie ». » @ 313,803
+bouton « ↗ Le son de la mélodie » @ 294,897
+texte « MONTRER LE BOUTON » [coupé] @ 181,959
+texte « ↓ La suite » @ 146,994
+texte « ↓ Les choix » @ 441,994
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ■ « le morceau » @ 291,1061
+texte « 140 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « … » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,37 @@
+Écran 43 (900x1509)
+bouton ✕ @ 54,54
+bouton ■ @ 846,54
+onglet « A » [sélectionné] @ 333,54
+onglet « B » @ 411,54
+onglet « C » @ 489,54
+onglet « D » @ 567,54
+bouton « Kick döngüsü » [allumé] @ 118,253
+bouton « Clap » @ 339,253
+bouton « Acid 303 döngüsü » @ 560,253
+bouton « Bas döngüsü » @ 781,253
+bouton « Korna » @ 118,559
+bouton « Lazer » @ 339,559
+bouton « Siren » @ 560,559
+bouton « Bağırış “Go go go!” » @ 781,559
+bouton « Kick » @ 118,865
+bouton « Trampet » @ 339,865
+bouton « Hi-hat » @ 560,865
+bouton « Açık hi-hat » @ 781,865
+bouton « Yükseliş » @ 118,1171
+bouton « Darbe » @ 339,1171
+bouton « Düşüş » @ 560,1171
+bouton « “Go!” » @ 781,1171
+bouton ■ « Hepsini durdur » @ 63,1383
+bouton @ 246,1383
+texte « Eko » @ 246,1367
+texte « çıkışta » @ 246,1404
+bouton @ 504,1383
+texte « Düşüş » @ 504,1367
+texte « frenleme » @ 504,1404
+bouton @ 762,1383
+texte « Kekeleme » @ 762,1367
+texte « 1/16 » @ 762,1404
+texte « … » @ 672,1479
+texte « ✎  Not al » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Geri bildirim modu » @ 318,1479

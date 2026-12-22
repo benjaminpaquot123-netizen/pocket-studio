@@ -1,0 +1,19 @@
+Écran 15 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Neurofunk Bass music · 174 BPM La drum & bass la plus sombre, façon science-fiction : une batterie sèche comme une machine et une basse qui rugit et se tord sans arrêt. Pour l'idée : Noisia – Stigma (2010) » [coupé] @ 294,172
+bouton « Jungle Bass music · 165 BPM L'ancêtre de la drum & bass, au milieu des années 90 : une batterie découpée dans de vieux disques funk, très rapide, sur une basse profonde venue du reggae. Pour l'idée : M-Beat feat. General Levy – Incredible (1994) » @ 294,282
+icône ▶ @ 57,234
+bouton « Riddim Bass music · 140 BPM Le dubstep réduit à l'essentiel : une basse qui grogne comme un robot répète la même petite formule, entre des silences. La batterie tape à mi-vitesse : on la sent deux fois plus lente que son tempo. Pour l'idée : Marshmello & Svdden Death – Sell Out (2019) » @ 294,480
+icône ▶ @ 57,432
+bouton (micro) « Hip-hop 7 styles » ⌃ [état « ouvert »] @ 294,627
+bouton « Trap Hip-hop · 140 BPM Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. Pour l'idée : Travis Scott – FE!N (2023) » @ 294,774
+icône ▶ @ 57,726
+bouton « Drill Hip-hop · 142 BPM La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. Pour l'idée : Central Cee – Doja (2022) » @ 294,972
+icône ▶ @ 57,924
+bouton « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » @ 294,1170
+icône ▶ @ 57,1122
+bouton « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : Nekfeu – On verra (2015) » [coupé] @ 294,1276

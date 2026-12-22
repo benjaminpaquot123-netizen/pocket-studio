@@ -1,0 +1,27 @@
+launch
+dialogue:new_project
+dialogue:new_project_name_field
+dialogue:start_empty_style_none
+dialogue:start_empty_style_uk_garage
+dialogue:mode_step
+rhythm/tab_Sons
+dialogue:kit_sheet
+synth/tab_Sons
+dialogue:sound_chooser
+help_labels
+dialogue:scene_menu
+session/tab_Structure
+dialogue:part_sheet
+dialogue:section_Intro
+timeline_screen/tab_Structure
+dialogue:play_from_menu
+dialogue:share_sheet
+dialogue:share_progress
+mixer/tab_Mix
+dialogue:strip_sheet
+dialogue:my_exports
+dialogue:« Bagikan file · Phonk-Malam-lag »
+dialogue:projects
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:guide

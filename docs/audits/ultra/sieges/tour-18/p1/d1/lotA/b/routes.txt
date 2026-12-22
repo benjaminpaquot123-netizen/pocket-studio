@@ -1,0 +1,16 @@
+welcome
+mode_step
+dialogue:demo_ready
+session/tab_simple_Morceau
+plus
+launch
+dialogue:new_project
+dialogue:wizard
+simple_tracks/tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:video_sheet
+dialogue:« सोशल मीडिया के लिए वीडियो »
+dialogue:« वीडियो शेयर करो · Afrobeats-vi »
+console/tab_Mix
+dialogue:my_exports
+live_grid/tab_Live

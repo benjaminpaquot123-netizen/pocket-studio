@@ -1,0 +1,14 @@
+Écran 67 (900x1509)
+dessin @ 450,662
+texte « Performansımı paylaş » @ 414,734
+icône ✕ @ 834,734
+texte « Performansın: 1:13 · çalınan pad: 4 » @ 258,808
+texte « Ses » @ 78,891
+texte « Efektlerinle tek dosya, paylaşmaya hazır. » @ 294,944
+bouton « M4A · paylaşmak için » [sélectionné] @ 220,1010
+bouton « WAV · en yüksek kalite » @ 581,1010
+bouton (trois points reliés) «   Sesi paylaş » @ 450,1097
+texte « Ayrı kanallar » @ 141,1219
+texte « Çalınan her pad için bir WAV dosyası, başka bir uygulamada düzenlemek için. » @ 450,1290
+texte « Hazır (dosya: 4). Bir kopyası da Müzik › BenStudio’da. » @ 372,1356
+bouton (notes sur une pile) «   Kanalları paylaş » @ 450,1425

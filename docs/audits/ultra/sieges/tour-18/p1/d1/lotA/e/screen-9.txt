@@ -1,0 +1,22 @@
+Écran 9 (900x1509)
+texte « Tanpa gaya » @ 144,48
+texte « Techno » @ 144,120
+texte « Techno Detroit » @ 144,192
+texte « Acid techno » @ 144,264
+texte « Hard techno » @ 144,336
+texte « Techno industrial » @ 144,408
+texte « Techno retro » @ 144,480
+texte « Acidcore » @ 144,552
+texte « Trance » @ 144,624
+texte « House » @ 144,696
+texte « Deep house » @ 144,768
+texte « Tech house » @ 144,840
+texte « Acid house » @ 144,912
+texte « UK Garage » @ 144,984
+texte « Drum & bass » @ 144,1056
+texte « Jump-up DnB » @ 144,1128
+texte « Dubstep » @ 144,1200
+texte « Minimal » @ 144,1272
+texte « Gabber » @ 144,1344
+texte « Afro house » @ 144,1416
+texte « Speed garage » [coupé] @ 144,1474

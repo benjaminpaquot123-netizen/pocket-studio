@@ -1,0 +1,5 @@
+Écran 7 (616x1371)
+texte « Je demo is klaar » @ 187,557
+texte « Luister hem helemaal, en kijk dan in Mijn nummer hoe hij in elkaar zit: je kunt alles veranderen. » @ 308,669
+texte « Later » @ 270,803
+bouton ▶ «  Luisteren » @ 458,803

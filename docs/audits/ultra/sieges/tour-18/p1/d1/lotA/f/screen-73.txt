@@ -1,0 +1,17 @@
+Écran 73 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 294,259
+texte « • BPM : la vitesse du morceau, en battements par minute. » @ 294,395
+bouton (lune) « Calme (Chill, Lo-fi) 6 styles » ⌄ [état « fermé »] @ 294,491
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 294,587
+bouton (disque) « House 9 styles » ⌃ [état « ouvert »] @ 294,683
+bouton « House 122 BPM La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups. Pour l'idée : MK & Dom Dolla – Rhyme Dust (2023) » @ 294,830
+icône ▶ @ 57,782
+bouton « Deep house House · 120 BPM La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » @ 294,1028
+icône ▶ @ 57,980
+bouton « Tech house House · 126 BPM La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. Pour l'idée : John Summit & Hayla – Where You Are (2023) » [coupé] @ 294,1205
+icône ▶ @ 57,1178

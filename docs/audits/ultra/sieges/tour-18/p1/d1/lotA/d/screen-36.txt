@@ -1,0 +1,13 @@
+Écran 36 (616x1371)
+icône (maison) «  首页 » @ 78,54
+texte « 我的项目 » @ 368,54
+bouton (étincelles) «   帮我做一首 » @ 308,147
+bouton + «   新歌曲：风格、Demo 或空白 » @ 308,243
+bouton (boîte, flèche vers le haut) « 导入歌曲（.zip） » › @ 308,339
+bouton (dossier) « 我的文件 找到并分享：M4A、WAV、视频、.zip » › @ 286,438
+bouton « ? » @ 576,438
+bouton « Ma chanson préférée 已打开 刚刚 · 120 BPM · 20 小节 · 0:40 · remix » @ 308,578
+icône ⋮ @ 562,578
+icône (trois points reliés) « 分享我的歌 » @ 133,610
+bouton « 我的第一个节奏 10 分钟前 · 120 BPM · 1 小节 的循环 » @ 308,724
+icône ⋮ @ 562,724

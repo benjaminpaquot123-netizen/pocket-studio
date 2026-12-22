@@ -1,0 +1,13 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+tab_simple_Morceau
+dialogue:sound_chooser
+tab_simple_Clavier
+synth/tab_simple_Clavier
+simple_mix/tab_simple_Mix
+plus
+settings
+launch
+dialogue:new_project

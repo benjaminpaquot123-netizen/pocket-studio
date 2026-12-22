@@ -1,0 +1,50 @@
+Écran 44 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house » @ 181,42
+bouton « Eenvoudig » @ 408,42
+icône ● @ 498,42
+bouton ▶ « dit deel » @ 570,42
+bouton « 126  Tempo » @ 98,123
+icône (flèches en boucle) « B in een lus maat 1/1 » ▾ @ 342,123
+bouton « ? » @ 571,123
+texte « Mix » @ 51,198
+texte «  · Demo · Acid house » @ 221,198
+bouton « ? » @ 381,198
+bouton « ▶ Deel in een lus » @ 158,267
+bouton « ↺ Alles terug » @ 471,267
+bouton « ? » @ 321,267
+texte « Jouw beurt: zet harder wat je moet horen, zachter wat stoort. Tik op ▶ om een spoor alleen te horen. » @ 311,388
+bouton « Drums ▾ » [coupé, état « open »] @ 288,519
+curseur [état « Normaal », à 80 %, poignée @ 84,619] @ 84,702
+texte « Kick » @ 210,589
+curseur [état « Normaal », à 80 %, poignée @ 210,651] @ 210,705
+texte « Normaal » @ 210,814
+bouton ▶ @ 210,863
+texte « Clap » @ 342,589
+curseur [état « Normaal », à 80 %, poignée @ 342,651] @ 342,705
+texte « Normaal » @ 342,814
+bouton ▶ @ 342,863
+texte « Hi-hat » @ 474,589
+curseur [état « Normaal », à 80 %, poignée @ 474,651] @ 474,705
+texte « Normaal » @ 474,814
+bouton ▶ @ 474,863
+texte « Open hi-hat » [coupé] @ 546,597
+texte « Normaal » @ 84,863
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 61,930
+bouton ▶ @ 121,917
+bouton › « Inklappen » [état « open »] @ 84,1013
+bouton › @ 574,766
+bouton (boussole) « Gids  · Voeg een melodie toe 31 % » ⌃ [état « ingeklapt »] @ 308,1081
+icône ↶ « Ongedaan maken » @ 77,1154
+image ↷ @ 198,1141
+icône ■ « het nummer » @ 328,1154
+texte « 126 Tempo » @ 456,1154
+icône ⋮ « Meer » @ 557,1154
+onglet (lignes et note) « Mijn nummer » @ 56,1251
+onglet (quatre carrés) « Ritme » @ 181,1251
+onglet (touches de piano) « Klavier » @ 307,1251
+onglet (curseurs) « Mix » [sélectionné] @ 433,1251
+onglet (trois points reliés) « Delen » @ 559,1251
+texte « ●  REC » @ 373,1341
+texte « ✎  Noteren » @ 476,1341
+texte « ⋯ » @ 568,1341
+texte « Feedbackmodus » @ 168,1341

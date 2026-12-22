@@ -1,0 +1,7 @@
+Écran 84 (616x1371)
+texte « 分享我的歌 · Ma-chanson-préférée-歌曲-20261222-152345.m4a » @ 308,507
+bouton « WhatsApp » @ 308,595
+bouton « Messages » @ 308,667
+bouton « Gmail » @ 308,739
+bouton « Drive » @ 308,811
+bouton « Files » @ 308,883

@@ -1,0 +1,6 @@
+Écran 7 (900x1509)
+texte « Nama lagu » @ 332,623
+champ « Nama lagu 11/40 » contenu « Phonk Malam » @ 450,736
+icône ✕ @ 624,727
+texte « Batal » @ 516,874
+texte « OK » @ 616,874

@@ -1,0 +1,65 @@
+Écran 54 (900x1509)
+icône (dossier ouvert) ✓ « Phonk Malam Tersimpan » @ 269,42
+texte « Pro » @ 565,42
+icône ↶ @ 637,42
+icône ↷ [désactivé] @ 709,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 130  BPM » @ 73,114
+icône (flèches en boucle) « B loop birama 1/1 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Timeline » @ 91,186
+onglet « Bagian » [sélectionné] @ 216,186
+icône ▶ [coupé] @ 78,243
+texte « A · Bagian 1 1 birama » [coupé] @ 348,243
+icône − [désactivé, coupé] @ 618,237
+texte « × 1 » @ 684,229
+icône + [coupé] @ 750,237
+icône ⋮ [coupé] @ 822,237
+icône ▶ @ 78,325
+texte « B · Bagian 2 1 birama » @ 348,325
+icône − [désactivé] @ 618,325
+icône + @ 750,325
+icône ⋮ @ 822,325
+texte « × 1 » @ 684,325
+texte « Tambah: » @ 85,394
+bouton « + A » @ 96,457
+bouton « + B » @ 212,457
+bouton « + Bagian baru (salinan B) » @ 440,457
+bouton « + Bagian baru kosong » @ 190,538
+texte « − / + : ulangan. Abu: durasi tetap (saran atau Live) atau 1 kali. » @ 320,599
+bouton (barres de son) «   Yang main di lagu » @ 450,661
+titre « PENGATURAN LAGU » @ 450,727
+bouton « berhenti » [sélectionné] @ 202,793
+bouton « mulai ulang » @ 363,793
+texte « Di akhir: » @ 82,793
+texte « Selama diputar: » @ 119,877
+bouton « ikuti lagu » [sélectionné] @ 281,877
+bouton « tetap di bagianku » @ 475,877
+texte « Layar menampilkan bagian yang sedang main. » @ 255,938
+texte « Ketukan per birama: » @ 142,986
+bouton « ? » @ 263,985
+bouton « 2/4 » @ 84,1055
+bouton « 3/4 » @ 178,1055
+bouton « 4/4 » [sélectionné] @ 273,1055
+bouton « 5/4 » @ 367,1055
+bouton « 6/4 » @ 461,1055
+bouton « 7/4 » @ 555,1055
+texte « 4/4 untuk kebanyakan lagu, 3/4 untuk waltz, 6/4 atau 7/4 untuk ritme yang lebih jarang. » @ 440,1116
+bouton (boussole) « Panduan  · Durasi dan grid 8 birama 9 % » ⌃ [état « diciutkan »] @ 450,1221
+icône (dossier ouvert) « Lagu » @ 48,1293
+icône ↶ « Urungkan » @ 199,1293
+icône ↷ « Ulangi » [désactivé] @ 345,1293
+bouton ▶ « lagu » @ 490,1293
+texte « 130 Tempo » @ 640,1293
+icône (trois points reliés) « Bagikan » @ 791,1293
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 85,1389
+onglet (touches de piano) « Suara » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Lainnya » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

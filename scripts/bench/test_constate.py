@@ -12,12 +12,15 @@ only when a tester saw it. Seconds, no Gradle, no network (toy repositories and 
 """
 import importlib.util
 import io
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from contextlib import redirect_stdout
 
@@ -738,9 +741,8 @@ done
 """
 
 
-class ControlSeats(unittest.TestCase):
-    """Point 3 (plan § 4.3): the bench accepts a control folder wherever it accepts lot<X>/<a-f> (B a of round 6 had to
-    be played in a lot of its own, then copied; three control seats had no mesures.json and guessed their goals)."""
+class ControlSeatsDepot(unittest.TestCase):
+    """A toy repository with the bench's scripts and a Gradle stand-in, holding a control seat."""
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="constate-siege-")
@@ -768,6 +770,11 @@ class ControlSeats(unittest.TestCase):
         r = subprocess.run(["bash", os.path.join(self.depot, "scripts", "human-tester.sh"), folder], cwd=self.depot,
                            capture_output=True, text=True, env=dict(os.environ, PS_JOUE_PAR="sous-agent neuf"))
         return r.returncode, r.stdout + r.stderr
+
+
+class ControlSeats(ControlSeatsDepot):
+    """Point 3 (plan § 4.3): the bench accepts a control folder wherever it accepts lot<X>/<a-f> (B a of round 6 had to
+    be played in a lot of its own, then copied; three control seats had no mesures.json and guessed their goals)."""
 
     def test_the_bench_plays_a_control_folder_and_writes_its_head_and_its_measures(self):
         code, out = self.bench(self.control)
@@ -825,6 +832,94 @@ class ControlSeats(unittest.TestCase):
         code, out = script("sortie-de-siege.py", "verifie", self.control)
         self.assertEqual(code, 1, out)
         self.assertIn("controle/Ba/a : pas de rapport.md", out)
+
+
+class TesterFinger(ControlSeatsDepot):
+    """Lot « rep-banc-scripts »: what a seat may run (T12-47)."""
+
+    def setUp(self):
+        super().setUp()
+        self.lot = os.path.join(self.round, "lotB")
+        self.seat = os.path.join(self.lot, "c")
+        self.act = os.path.join(self.depot, "scripts", "human-act.py")
+        write(os.path.join(self.seat, "start.txt"), "lang=fr\nmission=simple\n")
+
+    def before(self):
+        code, out = script("sortie-de-siege.py", "avant", self.lot, "--depot", self.depot)
+        self.assertEqual(code, 0, out)
+
+    def after(self):
+        _, out = script("sortie-de-siege.py", "apres", self.lot, "--depot", self.depot)
+        return out, read(os.path.join(self.lot, "incidents-lot.tsv"))
+
+    def screens(self, last):
+        """A bench that answers each command with the next screen, up to screen `last`."""
+        self.screen(1)
+
+        def play():
+            end = time.time() + 30
+            n = 1
+            while n < last and time.time() < end:
+                if os.path.isfile(os.path.join(self.seat, f"cmd-{n}.txt")):
+                    n += 1
+                    self.screen(n)
+                time.sleep(0.02)
+        t = threading.Thread(target=play, daemon=True)
+        t.start()
+        self.addCleanup(t.join, 31)
+
+    def screen(self, n):
+        write(os.path.join(self.seat, f"screen-{n}.txt"), f"Écran {n}")
+        write(os.path.join(self.seat, "turn.new"), str(n))
+        os.replace(os.path.join(self.seat, "turn.new"), os.path.join(self.seat, "turn"))
+
+    def finger(self, *words):
+        return subprocess.run([sys.executable, self.act, self.seat, *words], capture_output=True, text=True, timeout=60)
+
+    def test_a_command_the_tester_s_finger_did_not_write_is_told_at_the_exit(self):
+        self.before()
+        self.screens(3)
+        self.assertEqual(self.finger("touche", "10", "10").returncode, 0)
+        write(os.path.join(self.seat, "cmd-2.txt"), "touche 20\t20\nencore")
+        out, incidents = self.after()
+        self.assertIn("lotB/c", incidents, out)
+        self.assertIn("cmd-2.txt", incidents)
+        self.assertNotIn("cmd-1.txt", incidents, "a gesture of human-act.py is not an incident")
+        self.assertTrue(all(len(l.split("\t")) == 4 for l in incidents.splitlines()), incidents)
+        self.assertIn("commande autre que human-act", out, "the bench says it, not only the table")
+        with open(os.path.join(self.lot, "lot.json"), encoding="utf-8") as f:
+            self.assertEqual(len(json.load(f)["commandes_hors_human_act"]), 1)
+
+    def test_a_command_changed_after_the_finger_wrote_it_is_told(self):
+        self.before()
+        self.screens(2)
+        self.finger("touche", "10", "10")
+        write(os.path.join(self.seat, "cmd-1.txt"), "touche 99 99")
+        self.assertIn("cmd-1.txt", self.after()[1])
+
+    def test_two_gestures_in_one_call_are_told_and_two_calls_are_not(self):
+        one = f"{sys.executable} {self.act} {self.seat} touche "
+        for calls, told in (([one + "1 1; " + one + "2 2; true"], True), ([one + "1 1; true", one + "2 2; true"], False)):
+            with self.subTest(calls=len(calls)):
+                for f in os.listdir(self.seat):
+                    if f != "start.txt":
+                        os.remove(os.path.join(self.seat, f))
+                self.before()
+                self.screens(3)
+                for c in calls:
+                    r = subprocess.run(["bash", "-c", c], capture_output=True, text=True, timeout=60)
+                    self.assertIn("écran", r.stdout, r.stdout + r.stderr)
+                out, incidents = self.after()
+                self.assertEqual("en un seul appel" in incidents, told, out + incidents)
+
+    def test_a_replayed_seat_plays_its_commands_without_the_finger(self):
+        write(os.path.join(self.seat, "start.txt"), "lang=fr\nrejeu=/ailleurs/lotA/a\nrejeu.n=2\nrejeu.puis=main\n")
+        self.before()
+        for n in (1, 2, 3):
+            write(os.path.join(self.seat, f"cmd-{n}.txt"), "touche 1 1")
+        incidents = self.after()[1]
+        self.assertNotIn("cmd-2.txt", incidents, "the bench replayed it")
+        self.assertIn("cmd-3.txt", incidents, "handed over to a tester: his gestures go through human-act.py")
 
 
 SEAT_REPORT = """siege: a | profil: t6-Ba gaucher | lang: es | device: phone | font: 100 | mode: simple

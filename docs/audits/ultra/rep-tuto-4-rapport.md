@@ -1,0 +1,45 @@
+# REP-TUTO-4 : rapport
+
+Branche `eq/rep-tuto-4`, code testé `a0f194fff`.
+
+| Défaut | État | Preuve |
+|---|---|---|
+| 1 T17-30 | tenté : à l'arrêt, sur une autre partie, « départ » s'écrit à côté de la mesure | `RepTuto4PlayStripTest#stoppedOnAnotherPartItSaysTheNameIsTheStart` : rouge bfde4ffc, vert e880bdb5 |
+| 2 DIALOG-61 | tenté : « Je le fais » dit « Ce geste se fait dans la partie « X ». », la partie choisie ne change pas ; la phrase s'efface quand la bonne partie est montrée | `RepTuto4TutoTest#doItSaysThePartItWorksInAndLeavesTheOneShown` : rouges bfde4ffc et 3aec421c2, verts e880bdb5 et 86556c21c |
+| 3 TUTOB-35 | tenté | `RepTuto4PlayStripTest#aPartOutOfTheSongDoesNotReadAsAnother` : rouge bfde4ffc, vert e880bdb5 |
+| 4 T12-64 | déjà fait, vert d'emblée | `RepTuto4TutoTest#chapterFiveBringsItsOwnScreenInChinese` |
+| 5 TUTOB-48 | non pris, bloqué : `Tour6TutoCellsPanel100Test`, hors liste, exige les pointillés sur la grille d'une mesure à l'étape du kick, donc le contraire de la phrase d'acceptation. Code écrit (bfde4ffc, e880bdb5, 607ccb4e5, 4f9c416fd) puis retiré en 9528a46c0, avec son test | `Tour6TutoCellsPanel100Test` : rouge avec le code (4f9c416fd), vert sans |
+| 6 DIALOG-91 | déjà fait, vert d'emblée | `RepTuto4TutoTest#theTempoIsBackAfterItsDemonstration` |
+| 7 DIALOG-72 | tenté : plus de texte rogné dans le panneau Guide | `RepTuto4GuidePanelTest#japaneseWhole`, `#turkishWhole` : rouge bfde4ffc, vert e880bdb5 |
+
+## Tests
+tests: *RepTuto4*, *Tour9TutoDoItLeavesTheGestureTest, *Tour8TutoGesturesDoItTest, *T11N20ChapterFiveTest, *GuideBarWholeTextTest, *Tour7Guide2LookTest, *Tour9PlayStripTest, *T14N7DoItShowsTheBarTest, *Tour6TutoCellsPanel100Test, com.pocketstudio.app.CountWordsTest, *TutoReadabilityBudgetTest, *TutoLot4Test, *Coquille2SeatTest
+fichiers: app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt, app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt, app/src/main/java/com/pocketstudio/app/ui/PlayStrip.kt, app/src/test/java/com/pocketstudio/app/tuto/RepTuto4TutoTest.kt, app/src/test/java/com/pocketstudio/app/guide/RepTuto4GuidePanelTest.kt, app/src/test/java/com/pocketstudio/app/ui/RepTuto4PlayStripTest.kt, docs/decisions/rep-tuto-4.md, docs/audits/ultra/rep-tuto-4-rapport.md, docs/audits/ultra/rep-tuto-4-relecture.md, project-model/src/main/resources/i18n/ar/tuto_rep4.json, project-model/src/main/resources/i18n/de/tuto_rep4.json, project-model/src/main/resources/i18n/en/tuto_rep4.json, project-model/src/main/resources/i18n/es/tuto_rep4.json, project-model/src/main/resources/i18n/hi/tuto_rep4.json, project-model/src/main/resources/i18n/id/tuto_rep4.json, project-model/src/main/resources/i18n/it/tuto_rep4.json, project-model/src/main/resources/i18n/ja/tuto_rep4.json, project-model/src/main/resources/i18n/ko/tuto_rep4.json, project-model/src/main/resources/i18n/nl/tuto_rep4.json, project-model/src/main/resources/i18n/pl/tuto_rep4.json, project-model/src/main/resources/i18n/pt-BR/tuto_rep4.json, project-model/src/main/resources/i18n/tr/tuto_rep4.json, project-model/src/main/resources/i18n/zh-CN/tuto_rep4.json
+chemin: Bande du haut, à l'arrêt sur une autre partie | test: RepTuto4PlayStripTest#stoppedOnAnotherPartItSaysTheNameIsTheStart
+chemin: Bande du haut, partie absente du morceau | test: RepTuto4PlayStripTest#aPartOutOfTheSongDoesNotReadAsAnother
+chemin: Bande du haut à 200 % | test: RepTuto4PlayStripTest#wholeWithBigText
+chemin: Bande du haut en arabe à 200 % | test: RepTuto4PlayStripTest#wholeInArabicWithBigText
+chemin: Tuto, « Je le fais » sur le geste d'une autre partie | test: RepTuto4TutoTest#doItSaysThePartItWorksInAndLeavesTheOneShown
+chemin: Tuto, chapitre 5 en chinois | test: RepTuto4TutoTest#chapterFiveBringsItsOwnScreenInChinese
+chemin: Tuto, démonstration du tempo | test: RepTuto4TutoTest#theTempoIsBackAfterItsDemonstration
+chemin: Panneau Guide en japonais | test: RepTuto4GuidePanelTest#japaneseWhole
+chemin: Panneau Guide en turc | test: RepTuto4GuidePanelTest#turkishWhole
+
+- Appli, sur a0f194fff : toutes les classes de `com.pocketstudio.app.tuto` et `com.pocketstudio.app.guide` sauf `TutoJourney*`, `*PlayStrip*`, `CountWordsTest`, `Coquille2SeatTest` : 820 tests, 89 sautés (sauts déjà présents), 2 rouges, dans `Tour9L5bTutoWordsTest` (voir plus bas).
+- `:project-model:test` entier, sur 7b82f628 : 2 rouges, `F58HindiSimpleTest` et `I18nCatalogTest.noTranslationIsLeftUnused`. Rejoué sur c2de03f89 après `purge-orphans.py` (changement annulé ensuite) : 1666 tests, 1 sauté, 1 rouge, `F58HindiSimpleTest`. Aucun fichier de `project-model` n'a changé entre c2de03f89 et a0f194fff.
+- `garde-transverse.sh` entier, sur a0f194fff : « 14 classes, 551 tests : VERT », mais le script sort en erreur : « ROUGE langues », à cause des clés orphelines.
+- Robot du tuto, sur a0f194fff : 0 chapitre bloqué, 0 grave ; finitions : 8 deja-fait-faux, 5 nom-cite-absent, 19 texte-coupe, les mêmes nombres qu'à REP-TUTO-3.
+- Captures regardées, non commitées, sur e880bdb5 : bande et panneau du tuto en français (100 % et 200 %), arabe (200 %), allemand (130 %) ; panneau Guide en japonais et en turc.
+
+controle: tuto-sweep | code testé: a0f194fff | bloqués: 0 | graves neufs: 0
+
+## Ce qui n'est pas vert
+- `F58HindiSimpleTest` : hérité, annoncé par la consigne. `AccessibilityScanTest` mixer_export, annoncé aussi, n'a pas été joué à part.
+- Clés orphelines d'autres lots, donc `I18nCatalogTest.noTranslationIsLeftUnused` rouge : `master.json` « %s LUFS · TP %s » ; `mode.json` « La basse qui couine de l'acid house, case par case » ; `ultra1z1.json` « L'appli sépare une chanson en 4 pistes… » ; `ultra3z5.json` « Pad Live a 4 pages de 16 pads, A à D : … ». Aucune de `tuto_rep4.json`.
+- `Tour9L5bTutoWordsTest#f088ArabicSoundNamesAreMusicWords` et `#f098TurkishUnderTheSliderReadsRight` : rouges non annoncés. Les mots refusés viennent de REP-TUTO-3 : « الكلاب » dans `ar/tuto_rep3.json` (02ae0274c), « Sürgünün altında » dans les tutos turcs (a6e78be90). Textes hors liste, non touchés.
+- `TutoJourneyLoadedTest`, et au moins 12 parcours de `TutoJourneyPart1Test`, rouges non annoncés. `TutoJourneyLoadedTest` était déjà rouge avant le premier commit du lot (3e1899db2). Sa cause est prouvée : la garde du double toucher dans `markDone` (8627cade7, REP-TUTO-3) ; sans elle, il est vert. Le robot touche « C'est fait » moins de 500 ms après « Suivant ». Les parcours de `TutoJourneyPart1Test` tombent au même endroit du robot, sans que leur cause ait été rejouée ; `TutoJourneyPart2Test` et `TutoJourneyPart3Test` n'ont pas été joués. `TutoJourneyTest.kt` est hors liste.
+- TUTOB-48 reste à faire (voir le tableau).
+- En allemand à 130 %, panneau du tuto déplié, la phrase « Ce geste se fait dans la partie… » s'arrête en route, la suite par « Weiterlesen » (mécanisme existant). La ligne repliée est entière en français et en arabe.
+- Commits : le vert e880bdb5 a aussi ajusté un test rouge (morceau de test à parties de 16 mesures au plus). Le vert 4f9c416fd a rendu stable `chapterFiveBringsItsOwnScreenInChinese`, qui dépendait de la vitesse de la machine : il touche « Suivant » une seconde fois.
+- Une fusion de l'intégration a demandé de garder les lignes des deux côtés dans `docs/audits/registre-echecs.tsv`.
+- Rien n'a été vu sur un téléphone, aucun siège joué, aucune traduction relue par un locuteur natif.

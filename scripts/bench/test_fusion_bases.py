@@ -332,6 +332,22 @@ class AfterReview(Toy):
         for sha in (one, two):
             self.assertIn(f"red evidence rouges-constates/{sha} brought without", out)
 
+    def test_a_long_review_is_read_to_its_end(self):
+        """« … | head -1 » leaves at the first line: with more than a pipe holds behind it, the writer dies of SIGPIPE and,
+        under pipefail and set -e, the portal with it, saying nothing."""
+        def act():
+            read = self.git("rev-parse", "HEAD")
+            self.write(REVIEW, "# Relecture\n" + f"relu : {read}\n" * 20000 + "\nVerdict : 0 bloquant, 0 grave\n")
+            self.commit("a long review")
+        self.accepted(act)
+
+    def test_no_pipe_of_the_portal_ends_in_head(self):
+        """The same leak where no toy goes: the traces step, the judge's previous trace."""
+        for name in ("fusion-equipes.sh", "fusion-touche-lot.sh"):
+            with open(os.path.join(HERE, name), encoding="utf-8") as f:
+                found = [f"{name}:{n}" for n, line in enumerate(f, 1) if re.search(r"\|\s*head\b", line.partition(" # ")[0])]
+            self.assertEqual(found, [])
+
 
 class BenchPath(Toy):
     """« chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), in the report the portal and the pre-flight read."""

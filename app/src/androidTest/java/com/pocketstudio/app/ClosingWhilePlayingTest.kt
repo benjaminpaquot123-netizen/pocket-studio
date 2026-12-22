@@ -3,7 +3,7 @@ package com.pocketstudio.app
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.foundation.ComposeFoundationFlags
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -15,7 +15,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import com.pocketstudio.app.RealUse.log
-import com.pocketstudio.app.RealUse.waitFor
 import com.pocketstudio.app.journey.Journey
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.settings.SettingsStore
@@ -44,9 +43,18 @@ class ClosingWhilePlayingTest {
     val permissions: GrantPermissionRule = GrantPermissionRule.grant(*RealUse.PERMISSIONS)
 
     @get:Rule(order = 1)
+    // The v2 rule (INST-ProjectGate): v1 recomposed on the worker that set a flow, off the main thread.
     val compose = createEmptyComposeRule()
 
     private val j = Journey(compose) { log(it) }
+
+    /** One frame of the test's clock: under the v2 rule the screens recompose, and their effects run, only as it moves. */
+    private fun frame() {
+        if (compose.mainClock.autoAdvance) compose.mainClock.advanceTimeByFrame()
+    }
+
+    /** [RealUse.waitFor] with the compose clock moving, as in [JourneyTest]. */
+    private fun waitFor(what: String, seconds: Int, condition: () -> Boolean) = RealUse.waitFor(what, seconds, ::frame, condition)
 
     @After
     fun cleanUp() {

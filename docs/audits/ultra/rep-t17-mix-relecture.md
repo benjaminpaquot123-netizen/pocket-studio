@@ -5,7 +5,7 @@ Relecteur : sous-agent neuf, n'a pas écrit le code. Lecture seule : aucun test 
 
 | N° | Gravité | Constat | État |
 |---|---|---|---|
-| 1 | Grave | « Voir ses sons » (Pro) montrait les noms d'usine des pads, pas ceux du projet. | tenté, `f7648aca3` |
+| 1 | Grave | « Voir ses sons » (Pro) montrait les noms d'usine des pads, pas ceux du projet. | corrigé en `f7648aca3`, revu : `RepT17MixConsoleTest#aSoundIPutOnAPadIsListedByItsName` |
 | 2 | Mineur | Dans la feuille « Automatiser », la grille descendait au premier point. | tenté, `f7648aca3` |
 | 3 | Mineur | Une courbe créée par « Automatiser » sur un bouton dit encore « Écrite depuis la page Live ». | limite notée |
 | 4 | Mineur | Une prise Live par-dessus une courbe de l'assistant ne dit plus qu'elle vient du Live. | limite notée |
@@ -14,7 +14,7 @@ Relecteur : sous-agent neuf, n'a pas écrit le code. Lecture seule : aucun test 
 | 7 | Mineur | Les résultats des tests manquaient au rapport. | fait, `5526f872c`, mis à jour en `667df2a4c` |
 | 8 | Mineur | Une courbe prenant la place d'une courbe vide retirée gardait un blanc sous sa grille. | tenté, `25a9a2335` |
 | 9 | Mineur | Téléphone tourné pendant une prise : la barre gardait l'ancienne hauteur. | tenté, `25a9a2335` (largeur simulée, pas une vraie rotation) |
-| 10 | Grave | « Garder ce que je viens de jouer » n'était plus qu'une horloge sans mot. | tenté, `1357a66dd` |
+| 10 | Grave | « Garder ce que je viens de jouer » n'était plus qu'une horloge sans mot. | corrigé en `1357a66dd`, revu : `RepT17MixBarHeightTest#theSquareInTheRowSaysItsWord` |
 | 11 | Mineur | Le test assoupli de la barre ne protège pas la phrase entière là où elle tient. | tenté pour l'essentiel, `1357a66dd` ; le cas large manque, écrit au rapport |
 | 12 | Mineur | À 200 % sur un écran étroit, les mots les plus longs gardent une deuxième ligne au clavier. | tenté en partie, `1357a66dd` ; le reste noté en limite |
 | 13 | Mineur | Après une prise vide, il ne restait qu'un ⓘ sans mot. | tenté (« Vide »), `1357a66dd` |

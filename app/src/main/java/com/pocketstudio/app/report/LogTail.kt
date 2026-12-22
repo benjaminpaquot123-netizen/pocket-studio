@@ -42,7 +42,7 @@ object LogTail {
         .replace(query, "?…")
 
     /** A name between quote marks: « » as the app writes them, or those of the interface's language (two download messages are logged as shown). */
-    private val quotedName = Regex("«[^»\\n]*»|„[^“”\\n]*[“”]|“[^”\\n]*”|「[^」\\n]*」|‘[^\\n]*?’(?![\\p{L}\\p{N}])|[«„“「‘][^»“”」\\n]*\\?…")
+    private val quotedName = Regex("«[^»\\n]*»|«[^«»]*»|„[^“”\\n]*[“”]|“[^”\\n]*”|「[^」\\n]*」|‘[^\\n]*?’(?![\\p{L}\\p{N}])|[«„“「‘][^»“”」\\n]*\\?…")
     /** kotlinx.serialization copies the input it choked on (a project's JSON: track and song names). */
     private val jsonInput = Regex("(JSON input:)[^\\n]*")
     /** The end of a file's name that [path] left behind: it stops at a comma or a bracket, which a name can hold. */

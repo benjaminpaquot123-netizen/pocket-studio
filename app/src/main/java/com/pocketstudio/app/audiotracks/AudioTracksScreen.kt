@@ -5,7 +5,6 @@ import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.ScaledDropdownMenu
 
 import com.pocketstudio.ui.fadingHorizontalScroll
-import com.pocketstudio.app.help.Glossary
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -187,7 +187,7 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
         ui.task?.let { Text(it, color = Neon.Amber, style = MaterialTheme.typography.bodySmall) }
         if (ui.tracks.isEmpty()) {
             NeonCard {
-                SectionLabel(tr("Pistes audio"), help = Glossary.AUDIO_TRACK)
+                SectionLabel(tr("Pistes audio"), help = audioTrackHelp())
                 Text(
                     tr("Enregistre ta voix, une guitare, des claquements de mains… par-dessus ta musique, ou ajoute un fichier son.") + " " +
                         tr("Une prise sur une partie joue une fois à chaque passage de cette partie ; une prise sur tout le morceau joue d'un bout à l'autre."),
@@ -270,13 +270,20 @@ private fun MonitorChoice(ui: AudioTracksUi, actions: AudioTracksActions) {
 }
 
 /** « Enregistrer sur »: the scene shown, or the whole song (from a part). */
+/** T12-39: this screen's help speaks of what it shows, each control by the name it bears here (the Lexique keeps its own words). */
+private fun audioTrackHelp() = com.pocketstudio.ui.Help(
+    tr("Piste audio"),
+    tr("Une piste qui joue ton enregistrement (micro ou fichier son). Choisis d'abord où dans « %1\$s » : une partie (la prise revient à chaque passage) ou tout le morceau. Puis touche « %2\$s » : un décompte, et tu chantes ou tu joues. Mets des écouteurs.", tr("Enregistrer sur"), tr("Enregistrer")),
+)
+
 @Composable
 private fun TargetCard(ui: AudioTracksUi, actions: AudioTracksActions) {
     val chip = pillColors()
     val song = ui.target.song && ui.songParts.isNotEmpty()
     NeonCard(modifier = Modifier.testTag("audio_target")) {
         Text(tr("Enregistrer sur"), style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
+        // CMA-83: the second choice goes under the first when both do not fit; it was off the screen at 200 %.
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(
                 selected = !song, onClick = { actions.setTarget(ui.target.copy(song = false)) },
                 label = { Text(tr("La partie %s", ui.sceneTitle)) }, colors = chip, modifier = Modifier.testTag("audio_target_scene"),
@@ -395,7 +402,7 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
             Box(Modifier.size(12.dp).background(color, CircleShape))
             Text(shownName, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             // Audit ultra round 3 (integration): the track's « ? » for its controls (takes, count-in, alone, recording), which had none.
-            com.pocketstudio.ui.HelpDot(Glossary.AUDIO_TRACK, about = listOf("audio_*", "record_count_in"))
+            com.pocketstudio.ui.HelpDot(audioTrackHelp(), about = listOf("audio_*", "record_count_in"))
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = tr("Options de %s", shownName)) }
                 ScaledDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -726,7 +733,7 @@ private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: Audio
     Button(
         onClick = { actions.punch(id, from, to) }, enabled = canPunch,
         colors = ButtonDefaults.buttonColors(containerColor = Neon.Red),
-        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("audio_punch_$id"),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("audio_punch_$id"),
     ) {
         Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(16.dp))
         Text(" " + if (from == to) tr("Refaire la mes. %d", from) else tr("Refaire mes. %1\$d-%2\$d", from, to))

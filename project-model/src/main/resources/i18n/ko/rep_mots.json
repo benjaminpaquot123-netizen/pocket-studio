@@ -1,1 +1,4 @@
-{}
+{
+  "La basse qui couine de l'acid house": "애시드 하우스의 끽끽대는 베이스",
+  "Une piste qui joue ton enregistrement (micro ou fichier son). Choisis d'abord où dans « %1$s » : une partie (la prise revient à chaque passage) ou tout le morceau. Puis touche « %2$s » : un décompte, et tu chantes ou tu joues. Mets des écouteurs.": "내 녹음(마이크나 소리 파일)을 재생하는 트랙이에요. 먼저 ‘%1$s’에서 어디에 넣을지 고르세요: 파트(파트가 돌아올 때마다 재생) 또는 곡 전체. 그다음 ‘%2$s’을 누르면 카운트인이 나오고, 노래하거나 연주하면 돼요. 이어폰을 끼세요."
+}

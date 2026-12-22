@@ -1,1 +1,4 @@
-{}
+{
+  "La basse qui couine de l'acid house": "アシッドハウスのキュンと鳴くベース",
+  "Une piste qui joue ton enregistrement (micro ou fichier son). Choisis d'abord où dans « %1$s » : une partie (la prise revient à chaque passage) ou tout le morceau. Puis touche « %2$s » : un décompte, et tu chantes ou tu joues. Mets des écouteurs.": "自分の録音（マイクか音声ファイル）を鳴らすトラック。まず「%1$s」で場所を選びます：パート（そのパートが来るたびに鳴る）か、曲全体。次に「%2$s」を押すとカウントが鳴るので、歌うか演奏します。ヘッドホンを付けてください。"
+}

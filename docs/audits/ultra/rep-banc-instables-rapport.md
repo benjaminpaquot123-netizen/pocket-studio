@@ -57,3 +57,49 @@ La fuite elle-même vit encore : toute autre classe qui montre la carte du kick 
 tombera pareil. Remède proposé (un lot banc) : `BenchPristine` remet à zéro le magasin de plis par défaut et le cache
 `headerBottoms` entre deux tests (il faut une porte d'accès dans `ui-components`), ou `L35WizardFoldsTest` joue avec
 son propre `MemoryFoldStore`.
+
+## I1 : `LiveSongRecorder#recordsTheLivePlaybackOfEveryStyle` (page de cause)
+
+### Ce que dit la ligne rouge
+`BenchPristine.kt:240` (le vrai fichier : `app/src/test/java/com/pocketstudio/app/human/BenchPristine.kt:240` ; le chemin
+`bench/BenchPristine.kt` de la fiche n'existe pas) est l'`AssertionError` de `uncaughtError` : « uncaught exception(s) of
+coroutines during it (or after the test before it ended) ». Ce n'est donc pas le son qui tombe : une coroutine de
+l'appli a jeté une exception que personne n'a attrapée, pendant l'enregistrement (ou juste avant), et le banc la rend
+rouge. Laquelle ? C'est toute la question.
+
+### Les trois CI, lues
+`scripts/bench/ci-rouge.sh <run>` ne sert pas ici : il passe par `gh run download` (refusé dans cette machine) et cherche
+l'artefact `unit-test-reports`, que le job « Sound benches (live listening) » ne produit pas (seul le run 1183 en a un,
+et `LiveSongRecorder` y est simplement sauté, faute de `-Pbench.live`). Les artefacts `live-bench` ont été téléchargés
+par `gh api …/actions/artifacts/<id>/zip` et lus à la main.
+
+| CI | run | sha | date | tentative 1 | tentative 2 |
+|---|---|---|---|---|---|
+| 1146 | 49135489412 | d7b2c2755 | 2026-12-13 | rouge, 6 min 4 s | verte, 5 min 47 s |
+| 1154 | 49576354352 | 6c51a7235 | 2026-12-15 | rouge, 5 min 13 s | verte, 7 min 39 s |
+| 1183 | 49755392513 | 5743fabe4 | 2026-12-16 08:38 | rouge, 6 min 15 s | verte pour ce job, 5 min 21 s |
+
+- L'artefact de chaque tentative rouge (21 Ko environ) ne contient **que `gradle.log`** : ni `log/`, ni `report.md`.
+- Les trois `gradle.log` rouges disent la même chose, et rien de plus : `LiveSongRecorder >
+  recordsTheLivePlaybackOfEveryStyle FAILED`, `java.lang.AssertionError at BenchPristine.kt:240`, `2 tests completed,
+  1 failed`. Gradle n'écrit pas le message de l'exception dans son journal, et le XML JUnit du job n'est pas gardé.
+- Les durées rouges (5 à 6 min) valent les durées vertes : la chute arrive à la fin de l'enregistrement, pas au début
+  (pas un arrêt net au premier morceau).
+- Conclusion : **l'identité de l'exception est perdue pour les trois chutes**. Aucune des trois ne dit le morceau, la
+  classe de l'exception ni sa pile.
+
+### Ce qui a changé depuis
+- `4af287441` (2026-12-16 22:15, lot S0 v37) : chaque morceau vérifie les exceptions non attrapées après son nettoyage
+  (`LiveSongRecorder.kt:162`), le test en vérifie le reste à la fin (`:165`), et le texte entier (classe, message, pile)
+  s'écrit dans `OUT/log/uncaught.txt` (`:171-178`), dossier que l'artefact `live-bench` garde. Les trois chutes sont
+  **antérieures** à ce commit : c'est pour cela qu'elles sont muettes.
+- `c9be81c99` (2026-12-16 18:20, lot BANC-PRISTINE-V36) : tout test Robolectric part avec le catalogue des packs épinglé
+  (`StrictTestApplication.kt:24`, `PinnedPackCatalogue.byDefault()`), donc plus aucun appel à github.com pendant
+  l'enregistrement. Les trois chutes sont antérieures à ce commit aussi.
+
+### Ce qui a été mesuré
+- CI, depuis la dernière chute : les 47 runs qui suivent le 1183 (n° 1184 à 1230), job « Sound benches (live
+  listening) », toutes tentatives : 57 passages relevés = **44 verts, 0 rouge**, 7 sautés (étendue de la CI), 6 annulés
+  (1195, 1209, 1218, 1219, 1220, 1223).
+- Lot S0 (2026-12-16, `docs/audits/ultra/INSTABLES.md`) : 0 rouge sur 19 passages (sous 3 et 7 boucles CPU, sur un seul
+  cœur, catalogue lent de 7 s, catalogue réel), puis 20 sur 20 avec `4af287441`.

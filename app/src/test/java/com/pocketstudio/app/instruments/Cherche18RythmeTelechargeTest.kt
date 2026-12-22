@@ -1,0 +1,170 @@
+package com.pocketstudio.app.instruments
+
+import android.app.Application
+import android.os.Looper
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.library.IndexState
+import com.pocketstudio.app.library.PackStore
+import com.pocketstudio.app.library.PacksUi
+import com.pocketstudio.app.library.QueueUi
+import com.pocketstudio.app.library.SoundLibraryViewModel
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.ui.SoundChooserSheet
+import com.pocketstudio.app.ui.realInstrumentsUi
+import com.pocketstudio.model.*
+import com.pocketstudio.ui.PocketStudioTheme
+import com.sun.net.httpserver.HttpServer
+import java.io.File
+import java.net.InetSocketAddress
+import java.time.Duration
+import java.util.concurrent.Executors
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** CHERCHE-18, « rythme »: a real instrument asked for while it downloads, during a queue, or offline. Red on the frozen code. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w400dp-h890dp-xxhdpi")
+class Cherche18RythmeTelechargeTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val app: Application = ApplicationProvider.getApplicationContext()
+    private val piano = MultiInstruments.KNOWN.first()
+    private lateinit var server: HttpServer
+    private val threads = Executors.newCachedThreadPool()
+    @Volatile private var over = false
+
+    @Before
+    fun start() {
+        File(app.filesDir, "projects").deleteRecursively()
+        server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.executor = threads
+        // A slow line: the pack's bytes come one by one.
+        server.createContext("/") { ex ->
+            runCatching {
+                ex.sendResponseHeaders(200, SIZE)
+                var sent = 0L
+                while (sent < SIZE && !over) { ex.responseBody.write(1); ex.responseBody.flush(); sent++; Thread.sleep(20) }
+            }
+            ex.close()
+        }
+        server.start()
+        PackStore.releasesBase = "http://127.0.0.1:${server.address.port}/"
+        PackStore.dir(app).deleteRecursively()
+        PackStore.catalogueForTest = { published() }
+    }
+
+    @After
+    fun stop() {
+        over = true
+        server.stop(0)
+        threads.shutdownNow()
+        PackStore.catalogueForTest = null
+        PackStore.releasesBase = "https://github.com/benjaminpaquot123-netizen/pocket-studio/releases/download/"
+    }
+
+    private fun idle(ms: Long = 100) = repeat((ms / 50).toInt()) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+        Thread.sleep(10)
+    }
+
+    private fun published() = PackIndex(listOf(PackEntry(piano.pack, piano.name, "${piano.pack}.zip", "a".repeat(64), SIZE, family = MultiInstruments.FAMILY)))
+
+    private fun packs(lib: SoundLibraryViewModel): MutableStateFlow<PacksUi> {
+        @Suppress("UNCHECKED_CAST")
+        return SoundLibraryViewModel::class.java.getDeclaredField("_packs").apply { isAccessible = true }.get(lib) as MutableStateFlow<PacksUi>
+    }
+
+    private fun waitFor(what: String, done: () -> Boolean) {
+        val until = System.currentTimeMillis() + 20_000
+        while (!done()) { assertTrue("never: $what", System.currentTimeMillis() < until); idle() }
+        compose.waitForIdle()
+    }
+
+    /** « Changer le son » on the first track. */
+    private fun chooser(lib: SoundLibraryViewModel): RhythmViewModel {
+        val vm = RhythmViewModel(app)
+        compose.setContent { PocketStudioTheme { SoundChooserSheet(vm, 0, {}, real = realInstrumentsUi(vm, lib, 0) {}) } }
+        compose.waitForIdle()
+        return vm
+    }
+
+    private fun touch() {
+        compose.onNodeWithTag("real_${piano.pack}").performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    /** Is the piano still on its way after [touches] touches? */
+    private fun onItsWay(touches: Int): Boolean {
+        val lib = SoundLibraryViewModel(app)
+        val vm = chooser(lib)
+        waitFor("the list") { lib.packs.value.index is IndexState.Ready }
+        touch()
+        waitFor("the download") { piano.pack in lib.packs.value.downloading }
+        repeat(touches - 1) { touch() }
+        idle(1500)
+        assertEquals("control: the track is the piano's", piano.pack, vm.project.value.track(0).multi.pack)
+        return piano.pack in lib.packs.value.downloading
+    }
+
+    @Test
+    fun touchingAnInstrumentTwiceDoesNotThrowItsDownloadAway() = assertTrue("the download is gone", onItsWay(2))
+
+    @Test
+    fun control_oneTouchDownloadsTheInstrument() = assertTrue(onItsWay(1))
+
+    /** « Tout compléter » at work on other packs: the piano asked for comes, waits its turn, or says why not. */
+    @Test
+    fun anInstrumentAskedForDuringTheQueueIsNotForgotten() {
+        val lib = SoundLibraryViewModel(app)
+        val vm = chooser(lib)
+        waitFor("the list") { lib.packs.value.index is IndexState.Ready }
+        val packs = packs(lib)
+        packs.value = packs.value.copy(queue = QueueUi(0, 3, "House", 0f), seen = setOf(piano.pack))
+        touch()
+        idle(500)
+        assertEquals("control: the track is the piano's", piano.pack, vm.project.value.track(0).multi.pack)
+        // The queue ends: what it left behind.
+        packs.value = packs.value.copy(queue = null)
+        idle(1000)
+        val now = lib.packs.value
+        assertTrue(
+            "nothing comes, nothing is said (${now.message}, ${vm.notice.value})",
+            piano.pack in now.downloading || now.message != null || vm.notice.value.orEmpty().contains(piano.name),
+        )
+    }
+
+    private fun soon(offline: Boolean): Int {
+        PackStore.catalogueForTest = { if (offline) throw java.io.IOException("offline") else PackIndex(emptyList()) }
+        val lib = SoundLibraryViewModel(app)
+        chooser(lib)
+        waitFor("the list's answer") { if (offline) lib.packs.value.index is IndexState.Failed else lib.packs.value.index is IndexState.Ready }
+        return compose.onAllNodesWithText("Bientôt disponible", substring = true, useUnmergedTree = true).fetchSemanticsNodes().size
+    }
+
+    @Test
+    fun offlineTheRealInstrumentsAreNotSaidToComeSoon() = assertEquals(0, soon(offline = true))
+
+    @Test
+    fun control_anInstrumentNotPublishedIsSaidToComeSoon() = assertTrue(soon(offline = false) > 0)
+
+    private companion object {
+        const val SIZE = 1000L
+    }
+}

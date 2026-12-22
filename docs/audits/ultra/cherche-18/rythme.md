@@ -1381,6 +1381,86 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : une piste dupliquée ou ajoutée se creuse à chaque kick, comme les autres ; « Sub drop » et sa copie restent à part.
 - Tests rouges : `Cherche18RythmeModelValseTest#aDuplicatedTrackOfTheAssistantsSongStillDucksUnderTheKick`, `#aTrackAddedToTheAssistantsSongDucksUnderTheKick` ; témoin `#control_aSubDropStaysOut`.
 
+### C18-rythme-177 (gêne) Une prise de 3 ou 5 mesures mise dans une brique du Live boucle sur 4
+- Écran : Pads live, prise « Enregistrer ce que je joue »
+- Gestes : Jouer 3 mesures, « Dans une brique du Live » ; recommencer avec 5 mesures.
+- Vu : À 3 mesures, la brique en dure 4 : une mesure de silence à chaque tour. À 5 mesures, elle en dure 4 : la cinquième n'est jamais entendue. Rien ne le dit, alors que l'appli vient d'annoncer « 3 mesures ».
+- Cause : `PlayedTake.kt:243` ne transmet pas le nombre de mesures, pourtant connu ; `placeInCell` (RVM:5922) le redevine par `LiveCells.loopBars` (`LiveCells.kt:69-75`), qui n'accepte que 1, 2, 4, 8….
+- Acceptation : ma prise de 3 mesures boucle sur 3 mesures dans sa brique, et celle de 5 mesures s'entend jusqu'au bout.
+- Tests rouges : `Cherche18RythmeLongueursTest#aTakeOfThreeBarsLoopsOnThreeBarsInItsBrick`, `aTakeOfFiveBarsKeepsItsFifthBarInItsBrick`
+
+### C18-rythme-178 (gêne) En 3/4 ou 5/4, une boucle d'une mesure posée sur un pad live tourne sur 4 temps
+- Écran : Son envoyé sur un pad live
+- Gestes : Morceau en 3/4 à 120, envoyer une boucle d'une mesure sur un pad live.
+- Vu : En 3/4 : un temps de silence à chaque tour. En 5/4 : le dernier temps est coupé. Le pad se décale du reste du morceau.
+- Cause : `LivePads.beatsFor` (`LivePads.kt:139-146`) ne connaît que 1, 2, 4, 8, 16 ou 32 temps et ne reçoit pas la mesure du morceau ; appelé en RVM:1115, 7494, 8770.
+- Acceptation : en 3/4, une boucle d'une mesure posée sur un pad live tourne sur 3 temps, et sur 5 temps en 5/4.
+- Tests rouges : `Cherche18RythmeLongueursTest#aBarOfThreeFourLoopsOnThreeBeats`, `aBarOfFiveFourLoopsOnFiveBeats`
+
+### C18-rythme-179 (gêne) 303 : « Générer » change la longueur de la ligne en 3/4 et en 5/4
+- Écran : Acide
+- Gestes : Projet de l'assistant (style à phrase de deux mesures) passé en 5/4, ligne d'une mesure (20 pas), « Générer ». Même chose en 3/4 avec deux mesures (24 pas).
+- Vu : La ligne passe à 32 pas : elle ne tombe plus avec les mesures du morceau. En 4/4, sa longueur est gardée.
+- Cause : `WizardAcid.kt:112` et `Acid.kt:153` comptent une mesure = 16 pas (`STEPS_PER_PAGE`) ; appel en RVM:10390.
+- Acceptation : « Générer » change les notes, jamais la longueur de ma ligne, quelle que soit la mesure du morceau.
+- Tests rouges : `Cherche18RythmeModelLongueurTest#oneBarOfFiveFourStaysOneBar`, `twoBarsOfThreeFourStayTwoBars`
+
+### C18-rythme-180 (gêne) Toucher deux fois un vrai instrument annule son téléchargement sans rien dire
+- Écran : Changer le son, vrais instruments
+- Gestes : Toucher un piano à télécharger ; comme rien ne sonne encore, le retoucher.
+- Vu : Le téléchargement est arrêté et ce qui était reçu est jeté, sans question ni message. La piste porte le nom du piano et joue le synthé de remplacement.
+- Cause : `RealInstruments.kt:104-110` : un toucher sur la tuile en téléchargement appelle `cancel` ; `cancelDownload` et la branche `CancelledException` (SLVM:427) ne disent rien.
+- Acceptation : retoucher un instrument qui se télécharge ne l'annule pas ; pour l'arrêter, il y a un bouton à part ou une question.
+- Test rouge : Cherche18RythmeTelechargeTest#touchingAnInstrumentTwiceDoesNotThrowItsDownloadAway
+
+### C18-rythme-181 (gêne) Pendant « Tout compléter », un vrai instrument choisi n'arrive jamais
+- Écran : Changer le son, vrais instruments
+- Gestes : Bibliothèque, « Tout compléter » ; pendant ce temps, choisir un piano que la file ne contient pas.
+- Vu : La piste prend le nom du piano et joue le synthé de remplacement ; rien ne se télécharge, ni tout de suite ni à la fin de la file, et rien n'est dit.
+- Cause : `downloadPack` (SLVM) sort sans un mot quand une file tourne : `if (_packs.value.queue != null) return` ; l'appel de `AppRoot.kt:5320-5324` n'en sait rien.
+- Acceptation : l'instrument choisi pendant un gros téléchargement arrive à son tour, ou l'appli dit pourquoi il attend.
+- Test rouge : Cherche18RythmeTelechargeTest#anInstrumentAskedForDuringTheQueueIsNotForgotten
+
+### C18-rythme-182 (gêne) Sans réseau, tous les vrais instruments sont dits « Bientôt disponible »
+- Écran : Changer le son, vrais instruments
+- Gestes : Couper le réseau, ouvrir « Changer le son ».
+- Vu : Pianos, cordes et cuivres affichent « Bientôt disponible » et ne répondent pas au toucher : on croit qu'ils n'existent pas encore.
+- Cause : `AppRoot.kt:5312` ne garde que `IndexState.Ready` ; liste en panne ou en chargement = `RealState.Unavailable` (`RealInstruments.kt:41, 98-104`).
+- Acceptation : sans réseau, l'appli dit qu'il faut une connexion pour télécharger les vrais instruments, et propose de réessayer.
+- Test rouge : Cherche18RythmeTelechargeTest#offlineTheRealInstrumentsAreNotSaidToComeSoon
+
+### C18-rythme-183 (détail) Fiche d'un pad : plusieurs sons cochés « sur le pad » en même temps
+- Écran : Rythme, fiche du pad
+- Gestes : Avoir deux packs qui portent un son du même nom ; ouvrir la fiche du pad qui le joue.
+- Vu : Deux ou trois tuiles sont allumées, cochées et lues « sur le pad » : impossible de savoir laquelle joue.
+- Cause : `KitAndPadSheets.kt:286` compare le nom sans le pack : `name.substringBefore(" · ") == ui.name`.
+- Acceptation : dans la fiche du pad, une seule tuile est marquée : celle que j'entends.
+- Test rouge : Cherche18RythmeListesTest#oneSoundOnlyIsMarkedOnThePad
+
+### C18-rythme-184 (détail) Mode simple : un son gardé « Basse FM » s'affiche « Basse »
+- Écran : Changer le son, mes sons
+- Gestes : Garder un son sous le nom « Basse FM », passer en Mode simple.
+- Vu : Le nom donné est changé ; deux sons gardés « Basse » et « Basse FM » deviennent impossibles à distinguer.
+- Cause : `presetOption` (`SoundBrowser.kt:243-248`) passe aussi mes noms par `plainName`, fait pour les sons fournis.
+- Acceptation : un son que j'ai gardé porte partout le nom que je lui ai donné.
+- Test rouge : Cherche18RythmeListesTest#aSoundIKeptHasTheNameIGaveItInSimpleMode
+
+### C18-rythme-185 (détail) Fiche d'un pad ouverte trop tôt : les sons n'y arrivent jamais
+- Écran : Rythme, fiche du pad (depuis le Guide)
+- Gestes : Au démarrage, toucher dans le Guide « Autre idée de son » du kick avant que les packs soient lus.
+- Vu : La fiche garde sa liste courte, même une fois les packs lus ; il faut la fermer et la rouvrir.
+- Cause : `RhythmScreen.kt:309` : `remember(lane, sample)` ne relit pas `actions.padSounds` quand la liste change.
+- Acceptation : les sons apparaissent dans la fiche ouverte dès qu'ils sont prêts.
+- Test rouge : Cherche18RythmeListesTest#theOpenSheetShowsTheSoundsOnceRead
+
+### C18-rythme-186 (gêne) En 3/4, une mesure chantonnée devient une boucle de 4 temps
+- Écran : Piano roll, « Chantonner »
+- Gestes : Morceau en 3/4, chantonner une mesure.
+- Vu : Le motif obtenu dure 16 pas au lieu de 12 : un temps de silence à chaque tour, et la piste se décale.
+- Cause : `Transcription.toClip` (`Transcription.kt:28`) arrondit à des mesures de 16 pas ; appel en RVM:8209.
+- Acceptation : en 3/4, ce que je chantonne sur une mesure boucle sur 3 temps.
+- Test rouge : Cherche18RythmeModelLongueurTest#aHummedBarOfThreeFourIsOneBar
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1408,6 +1488,8 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 - Bibliothèque, « Supprimer le pack ? » (prouvé rouge) : pour un vrai instrument, le message promet « Tes projets gardent ceux qu'ils utilisent », alors qu'un projet ne garde que le nom de l'instrument et retombe sur le synthé (`multiManifest`, RVM:3309). Cause : `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt:547`. Acceptation : supprimer un vrai instrument dit que les pistes qui l'utilisent joueront leur synthé jusqu'au prochain téléchargement (phrase neuve à traduire dans `project-model/src/main/resources/i18n/*/home.json`). Test rouge : `Cherche18RythmeVraisInstrumentsTest#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt`.
 
+- Pads live (prouvé rouge) : en 5/4, 6/4 ou 7/4, une prise de 16 mesures mise sur un pad est coupée à 64 temps, donc avant sa fin, sans un mot. Cause : `app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt:226` borne à `LivePads.MAX_BEATS`, alors que la prise accepte 16 mesures (`:255`). Acceptation : ma prise s'entend jusqu'à sa dernière mesure. Test : `Cherche18RythmeLongueursTest#aLongTakeInFiveFourKeepsItsLastBarsOnItsPad`.
+
 ## Pas regardé
 
 - Le vrai téléphone : latence, coupures de son, appel entrant réel, Bluetooth, clavier MIDI branché pour de bon. Tout est joué par des tests sur machine, avec un moteur de remplacement.
@@ -1417,4 +1499,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 13 graves, 105 gênes, 55 détails, 16 soupçons
+Total : 13 graves, 112 gênes, 58 détails, 16 soupçons

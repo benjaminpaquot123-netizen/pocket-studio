@@ -28,7 +28,7 @@ Preuves complètes, dans `docs/audits/ultra/prep-reparations/` : `R1-tuto.md`, `
 
 ## 3. Les lots
 
-Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 min par défaut). Prix = 3 $ + 1,2 $ par défaut (mesuré dans `EN-COURS.md` : environ 7 $ pour 4 défauts, 1,5 $ par défaut dans un lot de 14). « Après » = lots qui tiennent un fichier commun et doivent être **entrés** avant l'ouverture.
+Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 min par défaut). Prix = 3 $ + 1,2 $ par défaut (mesuré dans `EN-COURS.md` : environ 7 $ pour 4 défauts, 1,5 $ par défaut dans un lot de 14). « Après » = lots qui tiennent un fichier commun et doivent être **finis** (« fini <sha> » ; relais, 2026-12-22) avant l'ouverture.
 
 | Vague | Lot | Sujet | Défauts | Durée | Prix | Après |
 |---|---|---|---|---|---|---|
@@ -96,7 +96,7 @@ Textes et captures, pour que dix lots ne se marchent pas dessus :
 La vague TOUR-17-LIBRE joue le code 3cae7f63c. Règle : pendant une vague, rien n'entre dans l'appli ni dans le banc.
 
 - **Partent sans l'attendre** : REP-TEXTES-0, les 10 lots de la vague 1 et 5 de la vague 2 qui n'attendent personne (ASSISTANT, TESTS, ECOUTE, MORCEAU, BANC-SCRIPTS). Les 4 autres (AIDE, MOTS, SYNTHE, TUTO-2) attendent l'entrée d'un lot de la vague 1, donc la fin de la vague de testeurs. Pendant la vague, les lots partent de la tête de `eq/rep-textes-0` (micro-lot testé, non entré), puis fusionnent l'intégration avant leur « fini ».
-- **Tri fait** (2026-12-21, `docs/audits/ultra/tri-tour17/TRI.md`) : 154 défauts, dont 36 ajoutés aux fiches pas encore ouvertes (APPROOT, BARRES, ACCUEIL, SYNTHE, AIDE, ASSISTANT, MORCEAU, TUTO-2 à 5) et 118 dans 13 lots neufs `REP-T17-…`. REP-APPROOT, REP-BARRES et REP-ACCUEIL peuvent s'ouvrir quand leur colonne « Après » est entrée.
+- **Tri fait** (2026-12-21, `docs/audits/ultra/tri-tour17/TRI.md`) : 154 défauts, dont 36 ajoutés aux fiches pas encore ouvertes (APPROOT, BARRES, ACCUEIL, SYNTHE, AIDE, ASSISTANT, MORCEAU, TUTO-2 à 5) et 118 dans 13 lots neufs `REP-T17-…`. REP-APPROOT, REP-BARRES et REP-ACCUEIL peuvent s'ouvrir quand leur colonne « Après » est finie.
 - **Aucun lot `REP-T17-…` avant REP-T17-TEXTES-0**, sauf REP-T17-REPRISE (aucun texte neuf). REP-T17-TEXTES-0 part de la tête de `eq/rep-textes-0` ou de l'intégration quand REP-TEXTES-0 y est.
 - **REP-T17-RETOUR** applique la règle du retour proposée dans TRI.md, sauf à trois écrans que Benjamin a lui-même choisis (N6b, N6c, N7a ; `docs/DECISIONS.md:907` et 595) : aucun lot ne les a. S'il veut la règle partout, un second lot vient après celui-ci.
 - **Les graves du tour 17** passent avant les vagues 2 et 3.
@@ -104,7 +104,7 @@ La vague TOUR-17-LIBRE joue le code 3cae7f63c. Règle : pendant une vague, rien 
 
 ## 5. Vagues et entrées
 
-Ouverture **en continu**, pas par vagues fermées : une place se libère, le premier lot dont la colonne « Après » est entrée s'ouvre. Toujours deux par deux, 10 min entre deux paires (Maven Central répond 429 au-delà).
+Ouverture **en continu**, pas par vagues fermées : une place se libère, le premier lot dont la colonne « Après » est finie s'ouvre. Toujours deux par deux, 10 min entre deux paires (Maven Central répond 429 au-delà).
 
 Ordre d'ouverture de la vague 1 : T17-REPRISE + T17-TEXTES-0, PLANCHE + BANC-SIEGES, puis RVM + PADLIVE (ils tiennent T17-PRISES, deux graves), GUIDE + MIX, PARTAGE + COUPE, TUTO-1 + ROBOT. Tant que le tour 17 empêche toute entrée, les deux places d'entrée servent à deux lots : les 10 lots partent d'un coup, les deux petits du tour 17 en tête.
 Ensuite, dès qu'une place est libre : T17-PRISES en premier, ASSISTANT, TESTS, ECOUTE, MORCEAU, BANC-SCRIPTS (aucun prédécesseur), puis les autres selon « Après ».

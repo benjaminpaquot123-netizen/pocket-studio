@@ -1,11 +1,14 @@
 package com.pocketstudio.model.guide
 
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.Buses
 import com.pocketstudio.model.ChordTrack
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
+import com.pocketstudio.model.InstrumentTrack
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LoudnessTarget
 import com.pocketstudio.model.LoudnessTargets
 import com.pocketstudio.model.MelodyMetrics
@@ -15,6 +18,7 @@ import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneSteps
@@ -386,7 +390,11 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         val faders = (melodic + song.tracks.filter { it.key == GuideTrack.DRUMS }).mapNotNull { p.mixer.channels.getOrNull(it.channel)?.volume }
         // Audit final: a balance means at least half of the faders moved (one fader moved is not a balance).
         predicates["faders"] = faders.isNotEmpty() && faders.count { abs(it - 0.8f) > 0.005f } * 2 >= faders.size
-        if (faders.isNotEmpty() && faders.all { abs(it - 0.8f) <= 0.005f }) fact("mix.faders_flat", GuideSeverity.WARN, tr("Tous les faders sont à 0 dB : la balance n'est pas encore faite."))
+        // T17-128: « Tous les faders » are the Mix's own strips, the ones that play nothing too, not only the tracks heard.
+        val strips = listOf(0, 1, LiveSlots.REMIX_CHANNEL) + p.audioTracks.map { AudioTrack.mixerChannel(it.id) } +
+            p.instrumentTracks.filter { !(p.firstTrackDeleted && it.id == 0) }.map { InstrumentTrack.mixerChannel(it.id) }
+        val allFlat = strips.all { ch -> p.mixer.channels.getOrNull(ch)?.let { abs(it.volume - 0.8f) <= 0.005f } != false }
+        if (faders.isNotEmpty() && faders.all { abs(it - 0.8f) <= 0.005f } && allFlat) fact("mix.faders_flat", GuideSeverity.WARN, tr("Tous les faders sont à 0 dB : la balance n'est pas encore faite."))
         val busy = song.tracks.filter { t -> moving(t.channel).size > 2 }
         if (busy.isNotEmpty()) fact("curves.too_many", GuideSeverity.WARN, tr("Plus de deux courbes sur : %s. Le mix bouge peut-être trop.", names(busy)), busy.map { it.key })
 

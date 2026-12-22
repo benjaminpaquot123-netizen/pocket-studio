@@ -1,11 +1,9 @@
 package com.pocketstudio.model.guide
 
-import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
-import com.pocketstudio.model.addTrack
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -114,8 +112,8 @@ class RepT17PetitsGuideTest {
         assertFalse("the 303's fader moved", hasFact(flat(song, 1, 0.6f), "mix.faders_flat"))
         assertFalse("the drums' fader moved", hasFact(flat(song, 0, 0.6f), "mix.faders_flat"))
         // An instrument the song does not play yet has its strip in the Mix all the same.
-        val idle = song.addTrack("Idle", 0)!!
-        val ch = InstrumentTrack.mixerChannel(idle.tracks.last().id)
+        val idle = song.withoutLead()
+        val ch = song.guideTracks().first { it.role == GuideRoles.LEAD }.channel
         assertTrue("an idle track at 0 dB", hasFact(flat(idle), "mix.faders_flat"))
         assertFalse("the idle track's fader moved", hasFact(flat(idle, ch, 0.6f), "mix.faders_flat"))
     }

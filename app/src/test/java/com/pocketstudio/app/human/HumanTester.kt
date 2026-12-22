@@ -1733,7 +1733,10 @@ abstract class HumanTester(
         try {
             gesture(kind, words, cmd)
             // T12-50: a song opened by a gesture, as the first screen at the launch ([firstScreen]).
+            val from = System.nanoTime()
             waitWhileTheBenchWorks { shownOnScreen("project_opening") }
+            val waited = (System.nanoTime() - from) / 1e9
+            if (waited >= OPENING_WAIT_SAID_S) benchSay("BANC écran attendu ${"%.1f".format(java.util.Locale.ROOT, waited)} s (vraies) après « $cmd » : ouverture du projet, ouvriers occupés")
         } finally {
             padNotes(padsBefore)
             // Nothing started though the bench's engine was there (a refusal of the app's own): said, never silent.
@@ -1949,12 +1952,13 @@ abstract class HumanTester(
     /**
      * T12-49 (tour 16, eight seats): an export under way works in real time, while « attends N » passed N s of the app's
      * clock at once: « 150 s on 100 % » were a few real seconds. While the export runs, the clock goes at the pace of real
-     * time, for [ms] at most. The part of [ms] spent so.
+     * time, for [ms] of real time at most (a loaded machine: fewer turns, the caller passes the rest). The app's time passed so.
      */
     private fun exportSeconds(ms: Long): Long {
         var spent = 0L
+        val from = System.nanoTime()
         vm() // the song just opened, not the one of the screen before
-        while (spent < ms && lastVm?.export?.value?.running == true) {
+        while (spent < ms && System.nanoTime() - from < ms * 1_000_000 && lastVm?.export?.value?.running == true) {
             Thread.sleep(50)
             pass(50)
             spent += 50
@@ -2750,6 +2754,8 @@ abstract class HumanTester(
         const val STILL_MS = 15_000L
         /** PLAN-RESTE 4.6: a blank first screen waited for this long at most, and only while the bench's workers are busy. */
         const val FIRST_SCREEN_CAP_MS = 30_000L
+        /** A wait for a song's opening after a gesture is written in the journal from here (real seconds). */
+        const val OPENING_WAIT_SAID_S = 1.0
         private val NOT_IDLE = setOf("AppNotIdleException", "ComposeNotIdleException", "IdlingResourceTimeoutException")
 
         internal val ENGINE_ALWAYS: Boolean get() = System.getProperty("ps.human.moteur", "toujours") != "liste"

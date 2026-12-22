@@ -270,12 +270,13 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
         } ?: return null
         val clip = keys.firstNotNullOf { it as? NoteClip }
         val stepPx = keys.firstNotNullOfOrNull { it as? Float } ?: return null
-        val left = (keys.lastOrNull() as? List<*>)?.filterIsInstance<Note>().orEmpty()
-            .filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } }
-        if (left.isEmpty()) return null
         val rows = everything().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag)?.takeIf { t -> t.startsWith("roll_key_") }?.removePrefix("roll_key_")?.toIntOrNull() }
         val high = rows.maxOrNull() ?: return null
-        val rowPx = n.size.height.toFloat() / (high - rows.min() + 1)
+        val low = rows.min()
+        val left = (keys.lastOrNull() as? List<*>)?.filterIsInstance<Note>().orEmpty()
+            .filter { h -> h.pitch in low..high && clip.notes.none { it.pitch == h.pitch && it.start == h.start } }
+        if (left.isEmpty()) return null
+        val rowPx = n.size.height.toFloat() / (high - low + 1)
         val shift = r.topLeft - n.boundsInWindow.topLeft
         val origin = n.positionInWindow + shift
         val places = left.map { Offset(origin.x + (it.start + minOf(it.length, NoteClip.TICKS_PER_STEP) / 2f) / NoteClip.TICKS_PER_STEP * stepPx, origin.y + (high - it.pitch + 0.5f) * rowPx) }

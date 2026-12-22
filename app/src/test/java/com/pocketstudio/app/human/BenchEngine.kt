@@ -466,23 +466,31 @@ internal class BenchEngine(
         // Next to the recorded sounds: the command file names each one by its path relative to it.
         val cmd = File.createTempFile("export-", ".cmdtmp", dir)
         val said = File.createTempFile("export-", ".log", dir)
+        var process: Process? = null
         return try {
             sink.exportRender(id, cmd.path, frames, tailFrames, fadeOutFrames, autoTail, floatWav, sampleRate, bits)
-            val process = ProcessBuilder(program.absolutePath, "--as-app", cmd.absolutePath, File(path).absolutePath)
-                .redirectErrorStream(true).redirectOutput(said).start()
+            val render = ProcessBuilder(program.absolutePath, "--as-app", cmd.absolutePath, File(path).absolutePath)
+                .redirectErrorStream(true).redirectOutput(said).start().also { process = it }
             // ps_render does not say how far it is: the number creeps up, never to 100 %, and a cancel stops it at once.
             val from = System.nanoTime()
-            while (!process.waitFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+            while (!render.waitFor(50, java.util.concurrent.TimeUnit.MILLISECONDS)) {
                 if (target in cancelled || cancelAll) {
-                    process.destroyForcibly().waitFor()
+                    render.destroyForcibly().waitFor()
                     return ExportResult.Cancelled
                 }
                 val s = (System.nanoTime() - from) / 1e9f
+                // The number moves by itself, so the app's own watch (a render stuck) cannot see this one: the bench stops it.
+                if (s * 1000 > renderCapMs) {
+                    render.destroyForcibly().waitFor()
+                    System.err.println("banc : ps_render bloqué, arrêté après ${s.toInt()} s : ${said.readText().takeLast(400)}")
+                    return ExportResult.IoError
+                }
                 progress[target] = BEFORE_THE_FILE + (0.99f - BEFORE_THE_FILE) * s / (s + 10f)
             }
-            if (process.exitValue() == 0 && File(path).isFile) ExportResult.Ok
+            if (render.exitValue() == 0 && File(path).isFile) ExportResult.Ok
             else ExportResult.IoError.also { System.err.println("banc : ps_render a échoué : ${said.readText().takeLast(400)}") }
         } finally {
+            process?.takeIf { it.isAlive }?.destroyForcibly()
             cmd.delete()
             said.delete()
         }

@@ -77,20 +77,15 @@ class RepMotsWordsTest {
         assertTrue(text, "अध्याय" in text && "चैप्टर" !in text)
     }
 
-    /** T12-24: the tab and the texts that send to it say the same everyday word, « المزج » (mixing), not « المكس » (the trade's « mix »). */
+    /**
+     * T12-24: « Mixeur » is not said « المكسر » (it reads « the broken one »). The tab keeps « المكس »: the tuto names it
+     * so, and its everyday word « المزج » enters with the tuto (REP-TUTO-3, docs/decisions/rep-mots.md).
+     */
     @Test
-    fun theArabicMixTabHasAnEverydayWord() {
+    fun theArabicMixerIsNotTheBrokenOne() {
         for (simple in listOf(true, false)) {
             I18n.everyday = simple
-            assertEquals("المزج", said(Lang.AR, "Mix"))
-            for (key in listOf(
-                "Voir dans Mix", "Les cinq espaces : Structure, Sons, Mix, Live, Plus", "Modifier la courbe dans Mix",
-                "Mix : les volumes côte à côte, les effets, les courbes et le partage.", "Un effet de la page Live, sur tout le mélange.",
-            )) {
-                val text = said(Lang.AR, key)
-                assertTrue("« $key » : $text", "المزج" in text && "المكس" !in text)
-            }
-            assertFalse(said(Lang.AR, "Mixeur"), "المكسر" in said(Lang.AR, "Mixeur"))
+            assertEquals("لوحة المكس", said(Lang.AR, "Mixeur"))
         }
     }
 

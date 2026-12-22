@@ -269,13 +269,13 @@ private fun MonitorChoice(ui: AudioTracksUi, actions: AudioTracksActions) {
     }
 }
 
-/** « Enregistrer sur »: the scene shown, or the whole song (from a part). */
 /** T12-39: this screen's help speaks of what it shows, each control by the name it bears here (the Lexique keeps its own words). */
 private fun audioTrackHelp() = com.pocketstudio.ui.Help(
     tr("Piste audio"),
     tr("Une piste qui joue ton enregistrement (micro ou fichier son). Choisis d'abord où dans « %1\$s » : une partie (la prise revient à chaque passage) ou tout le morceau. Puis touche « %2\$s » : un décompte, et tu chantes ou tu joues. Mets des écouteurs.", tr("Enregistrer sur"), tr("Enregistrer")),
 )
 
+/** « Enregistrer sur »: the scene shown, or the whole song (from a part). */
 @Composable
 private fun TargetCard(ui: AudioTracksUi, actions: AudioTracksActions) {
     val chip = pillColors()

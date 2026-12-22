@@ -1,5 +1,8 @@
 package com.pocketstudio.app.mixer
 
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
@@ -11,6 +14,7 @@ import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.partView
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -18,6 +22,9 @@ import org.robolectric.RobolectricTestRunner
 /** Lot REP-MIX, T12-74: « Qui joue où » names only the tracks with notes or a sound in that part. */
 @RunWith(RobolectricTestRunner::class)
 class RepMixWhoPlaysTest {
+    @get:Rule
+    val compose = createComposeRule()
+
     @Test
     fun anEmptyProjectPlaysNothing() {
         val who = whoPlaysWhere(Project().copy(song = listOf(SongPart(0))).sanitized())
@@ -71,5 +78,16 @@ class RepMixWhoPlaysTest {
         val song = base.copy(song = listOf(SongPart(with), SongPart(without)))
         val p = requireNotNull(Freeze.frozen(song, id, "gele.wav", 600.0, "Gelée"))
         assertEquals(listOf(true, false), partsOf(p, "Gelée"))
+    }
+
+    /** Second review: the tracks are on, only empty (or the remix alone plays): « rien n'est allumé » was untrue. */
+    @Test
+    fun aPartWithoutNotesDoesNotSayThatNothingIsOn() {
+        compose.setContent {
+            com.pocketstudio.ui.PocketStudioTheme {
+                WhatPlaysContent(emptyList(), null, null, emptyList(), {}, {}, {}, who = listOf("1. A" to emptyList()))
+            }
+        }
+        compose.onNodeWithTag("what_plays_who_0").assertTextEquals("1. A : aucune de tes pistes n'y joue")
     }
 }

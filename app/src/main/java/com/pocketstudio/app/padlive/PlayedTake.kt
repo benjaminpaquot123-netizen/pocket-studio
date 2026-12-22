@@ -17,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -240,10 +241,20 @@ class PlayedTake(private val vm: RhythmViewModel) {
     fun placeInBrick(): Boolean {
         val pcm = take ?: return false
         val p = vm.project.value
-        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, takeName(), known = takeBpm)) return false
+        val name = takeName()
+        val before = p.audioTracks.mapNotNull { it.clip?.file }.toSet()
+        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, name, known = takeBpm)) return false
         take = null
         _ui.value = PlayedTakeUi.Ready
-        _message.value = tr("Ta prise est dans une brique du Live (Plus › Briques).")
+        val said = tr("Ta prise est dans une brique du Live (Plus › Briques).")
+        _message.value = said
+        // LP-40-SUITE: undone (or emptied, or never placed), the take is in no brick: its word goes with it.
+        vm.viewModelScope.launch {
+            vm.sampleTask.first { it !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+            val file = vm.project.value.audioTracks.mapNotNull { it.clip }.firstOrNull { it.name == name && it.file !in before }?.file
+            combine(vm.project, _message) { q, shown -> shown != said || q.audioTracks.none { it.clip != null && it.clip?.file == file } }.first { it }
+            _message.compareAndSet(said, null)
+        }
         return true
     }
 

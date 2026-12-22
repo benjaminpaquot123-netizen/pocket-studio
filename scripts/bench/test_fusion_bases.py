@@ -275,6 +275,18 @@ class AfterReview(Toy):
         self.integration_moves = with_mode
         self.accepted()
 
+    def test_a_file_put_back_after_the_merge_is_refused(self):
+        """What the integration brought, put back as the review saw it: the same text on both sides of the review."""
+        moves = self.integration_moves
+
+        def with_neighbour():
+            self.write("voisin.txt", "voisin réparé\n")
+            moves()
+        self.integration_moves = with_neighbour
+        self.accepted()
+        self.everywhere(self.team("voisin.txt", "voisin\n"), "voisin.txt", "commun.txt", "app/")
+        self.everywhere(self.shell(["rm", "-q", "app/tiers.kt"]), "app/tiers.kt", "commun.txt", "voisin.txt")
+
 
 class BenchPath(Toy):
     """« chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), in the report the portal and the pre-flight read."""

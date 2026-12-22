@@ -664,12 +664,12 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Une boucle de la chanson envoyée dans le Live suit le tempo de mon projet, d'où que je l'envoie. »
 - Test : `Cherche18RemixVersLeLiveTest#aLoopOfTheSongFollowsTheProjectsTempo`
 
-### C18-remix-95 (gêne) : « Remettre » une version laisse les passages de la chanson sur les mauvaises briques
-- Écran : Live, « Versions du morceau ». Gestes : garder une version, déplacer une brique qui porte un passage de la chanson, « Remettre ».
-- On voit : les briques reprennent leur ordre, le passage reste au numéro d'arrivée : il joue sur une autre brique.
-- Cause : `PM/SongVersions.kt:110` (`restoreVersion` remet les briques sans toucher `remix.cells`, rangées par numéro ; `SongVersion`, `:12-21`, ne les garde pas) ; `rhythm/RhythmViewModel.kt:6291-6296`. Déplacer ou retirer une brique, lui, emporte sa case (REV-216).
-- Acceptation : « Quand je remets une version, chaque passage de la chanson est sur la brique où il était. »
-- Test : `Cherche18RemixVersionCaseTest#aVersionPutBackLeavesThePassageOnItsBrick`
+### C18-remix-95 (gêne) : « Ramener » une version laisse les passages de la chanson et les voix sur les mauvaises briques
+- Écran : Morceau ou Live, « Versions du morceau ». Gestes : une prise du Live garde une version ; échanger deux briques dont l'une porte un passage de la chanson ou une voix (« Échanger les parties ») ; « Ramener ».
+- On voit : les briques reprennent leur ordre, le passage et la voix restent au numéro d'arrivée : ils jouent sur une autre brique.
+- Cause : `PM/SongVersions.kt:110` (`restoreVersion` remet les briques sans toucher ce qui les désigne par leur numéro : `remix.cells`, `AudioClip.scene` ; `SongVersion`, `:12-21`, ne les garde pas) ; `rhythm/RhythmViewModel.kt:6291-6296`. Déplacer une brique, lui, emporte tout (`PM/Scenes.kt:336-359`). Même chose à lire, sans test : « Joue dans » d'un effet (`Insert.scenes`), les courbes par partie.
+- Acceptation : « Quand je ramène une version, chaque passage de la chanson et chaque voix est sur la brique où il était. »
+- Test : `Cherche18RemixVersionCaseTest#aVersionPutBackLeavesThePassageOnItsBrick`, `Cherche18RemixVersionsTest#aVersionPutBackLeavesTheVoiceOnItsBrick`
 
 ### C18-remix-96 (détail) : « → Live » sur un neuvième pad demande deux ↶
 - Écran : Remix, puis Live. Gestes : les 8 pads du Live sont pris, « → Live », puis ↶.
@@ -812,6 +812,27 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « La feuille n'annonce une coupe que si la chanson sera coupée. »
 - Test : `Cherche18RemixFinDeChansonTest#theSheetDoesNotAnnounceACutTheBricksAvoid`
 
+### C18-remix-116 (gêne) : « Ramener » une version gardée en 4/4 dans un morceau passé en 3/4 : un trou après chaque brique
+- Écran : Morceau, « Versions du morceau ». Gestes : morceau en 4/4, prise du Live (une version est gardée), « Réglages du morceau » › « Temps par mesure : » › « 3/4 », puis « Ramener ».
+- On voit : chaque brique d'une mesure en dure deux, dont une grande partie en silence. Avant même de ramener, la liste annonce deux fois trop de mesures (« 4 mes. » pour 2).
+- Cause : `PM/Scenes.kt:563-573` (`withBeatsPerBar` convertit briques et pistes, jamais `songVersions`) ; `PM/SongVersions.kt:110` ne convertit pas non plus, et une version ne retient pas sa mesure. Une boucle de 16 pas dans des mesures de 12 est arrondie à 24 (`PM/Scenes.kt:34`).
+- Acceptation : « Quand je ramène une version après avoir changé la mesure, ses briques gardent leur nombre de mesures, et la liste annonce le bon. »
+- Test : `Cherche18RemixVersionsTest#aVersionKeptIn44PutBackIn34HasBarsOfThreeBeats`, `#theListOfVersionsKeepsItsCountOfBars`
+
+### C18-remix-117 (gêne) : « Ramener » une version rend la courbe d'un effet ou d'une piste retirés à ce qui a pris leur place
+- Écran : Morceau, « Versions du morceau ». Gestes : un Filtre avec une courbe sur tout le morceau, prise du Live, « Retirer l'effet », ajouter un Chorus, « Ramener ». Ou bien : piste ajoutée avec une courbe de volume, prise du Live, « Supprimer la piste », « Ajouter une piste », « Ramener ».
+- On voit : l'ancienne courbe du filtre bouge les réglages du chorus ; celle de la piste supprimée monte et baisse la piste neuve.
+- Cause : `PM/SongVersions.kt:126-131` (`withSongCurvesOf`, `exists` ne regarde que le numéro de la piste, jamais l'effet) ; `addTrack` reprend le premier numéro libre (`PM/Tracks.kt:131`). Contraire à DECISIONS.md:179 et à `withoutStaleInsertLanes` (`PM/Automation.kt:342`).
+- Acceptation : « Quand je ramène une version, une courbe ne revient que sur l'effet et la piste pour lesquels je l'ai dessinée. »
+- Test : `Cherche18RemixVersionsTest#aVersionPutBackDoesNotDriveAnotherEffect`, `#aVersionPutBackDoesNotDriveANewTrack`
+
+### C18-remix-118 (gêne) : l'autre prise d'une voix ne suit pas le morceau
+- Écran : Voix (pistes audio). Gestes : deux prises sur « Tout le morceau » à partir de la mesure 2, « Insérer après la partie 1 » (ou passer en 3/4), puis « Prises (2) » et choisir l'autre.
+- On voit : l'autre prise part à l'ancienne place, une mesure trop tôt (en 3/4 : au milieu d'une mesure). Celle qu'on entendait avait bien suivi.
+- Cause : `PM/Arrangement.kt:38-51` et `PM/Scenes.kt:572` ne déplacent que `t.clip`, ni `previous` ni `older` ; `chooseTake` (`PM/AudioTracks.kt:317`) la rend telle quelle. Déplacer une brique, lui, emporte les trois (`PM/Scenes.kt:354`).
+- Acceptation : « Quand je choisis une autre prise après avoir changé le morceau, elle part au même endroit que celle que j'entendais. »
+- Test : `Cherche18RemixAutresPrisesTest#theOtherTakesFollowThePartsPutBefore`, `#theOtherTakesFollowTheMetre`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -823,7 +844,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 7. Générer un son : appli tuée, le son fabriqué et le texte sont perdus (seulement en mémoire, `generate/GenerateViewModel.kt`).
 8. Accordeur : la dernière note reste affichée dans le silence, sans fin, alors que le code promet « un moment » (`rhythm/RhythmViewModel.kt:8945-8946`) ; non jouable sans le vrai micro.
 9. Partager : aucun rappel des droits quand la chanson n'est là que par des bouts posés (`remix/RightsNotice.kt`, `setId == null`) ; voulu ou non, à trancher.
-10. Carte de prise encore ouverte, puis « Remettre » une version du morceau : la carte reste, et « Enlever » agirait sur la version remise (`rhythm/RhythmViewModel.kt:6291`, `restoreSongVersion` ne ferme pas la carte).
+10. Carte de prise encore ouverte, puis « Ramener » une version du morceau : la carte reste, et « Enlever » agirait sur la version remise (`rhythm/RhythmViewModel.kt:6291`, `restoreSongVersion` ne ferme pas la carte).
 11. Brique déplacée ou retirée pendant que « Dans le Live » prépare un passage : il se poserait sur la mauvaise brique, le numéro étant pris avant (`remix/StemBoardRouter.kt:323-331`, `live/LiveRemixCells.kt`, `choose`).
 12. Morceau en 3/4 : le menu de la case Remix compte ses mesures à quatre temps (`live/LiveRemixCellMenu.kt:53-57`, 240/BPM) ; voulu ou non, à trancher.
 13. Chanson sans tempo connu : l'appli dit quand même « la chanson s'y cale » alors qu'elle ne suit pas le tempo (`AppRoot.kt:1632`, `rhythm/RhythmViewModel.kt:6850`).
@@ -845,12 +866,20 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 29. Tempo changé pendant l'enregistrement d'une case du Live au micro : le son serait coupé avec le tempo de la fin et daté avec celui du début (`rhythm/RhythmViewModel.kt`, `placeMicTake`).
 30. Atelier : un bout et sa copie aux mêmes bornes s'allumeraient ensemble, et toucher la copie arrêterait le bout au lieu de la jouer (`remix/WorkshopScreen.kt:163-168`, `:404` : reconnu par ses bornes).
 31. Clavier, « Arpège » allumé pendant une prise : les touches tenues sont écrites, pas l'arpège entendu (`rhythm/RhythmViewModel.kt:10171`) ; voulu ou non, à trancher.
+32. « Nouvelle prise » sur une piste qui portait une boucle de la bibliothèque : la voix garderait le réglage « suit le tempo » et serait étirée (`PM/AudioTracks.kt`, `withTake`, `fit` gardé) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
+- Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.
 - Même menu : déplacer un bout sur un autre cache celui de dessous sans le dire (`StemEdits.kt:54-61`). Lu, non joué.
 - Voix, « Refaire un passage » après avoir déplacé la prise de la mesure 1 à la mesure 5 : le bouton dit encore « Refaire mes. 1-4 », et ce qu'on rechante là serait perdu (`audiotracks/AudioTracksScreen.kt:718-719`, mesures retenues par fichier seul ; `audio/AudioEdits.kt:99`). Lu, non joué ; à regarder en premier, un chant peut se perdre.
 - Morceau en 3/4 : les notes tirées d'un enregistrement ou d'un fichier MIDI prennent la même liste de longueurs à quatre temps que C18-remix-47 (`PM/Transcription.kt:28`, `PM/MidiFile.kt:329`). Lu, non joué.
+- Morceau hors 4/4 (3/4, 5/4, 7/4), une mesure comptée d'office à 16 pas, cinq endroits lus, non joués :
+  - Notes, « Créer : Accords », « Ligne de basse », « Arpège » : un accord tous les quatre temps, pas à chaque mesure (`PM/Notes.kt:230-262`, `rhythm/RhythmViewModel.kt:8091-8112`).
+  - Acide, « Longueur : 1 mesure » : 16 pas au lieu de 12 en 3/4 (`rhythm/RhythmViewModel.kt:10376`, `acid/AcidScreen.kt:245-252`).
+  - « Accords du morceau » : une boucle d'une mesure reste sur le premier accord dans une partie de deux mesures (`PM/ChordTrack.kt:225`).
+  - Import d'un fichier MIDI : la mélodie et la batterie arrondies à 16 pas, donc au milieu d'une mesure (`PM/MidiFile.kt`, `importInto`).
+  - « Génère-moi un pattern » : la ligne acide rallongée à 32 pas (`PM/Acid.kt:153`, `PM/WizardAcid.kt:112`).
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

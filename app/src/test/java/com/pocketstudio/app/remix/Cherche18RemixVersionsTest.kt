@@ -21,8 +21,8 @@ import org.robolectric.RobolectricTestRunner
 import java.io.File
 
 /**
- * CHERCHE-18, zone remix (red tests, nothing repaired): « Versions du morceau » › « Remettre » after
- * the project changed, and the other takes of a track when the song or its metre changes.
+ * CHERCHE-18, zone remix (red tests, nothing repaired): « Versions du morceau » › « Ramener » after
+ * the metre, the bricks' order, an effect or a track changed.
  */
 @RunWith(RobolectricTestRunner::class)
 class Cherche18RemixVersionsTest {
@@ -129,39 +129,5 @@ class Cherche18RemixVersionsTest {
         vm.restoreSongVersion(0)
         assertEquals(2, vm.songPoints(knob))
         assertEquals(16, vm.project.value.sceneSteps(0))
-    }
-
-    // --- the other takes ---
-
-    private fun takeAt(file: String, start: Int) = AudioClip(file, file, seconds = 1.0, start = start, song = true, bpm = 120.0)
-
-    @Test
-    fun theOtherTakesFollowThePartsPutBefore() {
-        val vm = song()
-        vm.put(AudioTrack(0, "Voix", clip = takeAt("new.wav", 16), previous = takeAt("old.wav", 16)))
-        vm.insertSongPart(0, 0)
-        assertEquals("the take heard follows its part", 32, vm.project.value.audioTracks[0].clip!!.start)
-        vm.chooseTake(0, 0)
-        assertEquals("old.wav", vm.project.value.audioTracks[0].clip!!.file)
-        assertEquals("the other take is still where the song was", 32, vm.project.value.audioTracks[0].clip!!.start)
-    }
-
-    @Test
-    fun theOtherTakesFollowTheMetre() {
-        val vm = song()
-        vm.put(AudioTrack(0, "Voix", clip = takeAt("new.wav", 16), previous = takeAt("old.wav", 16)))
-        vm.setBeatsPerBar(3)
-        assertEquals(12, vm.project.value.audioTracks[0].clip!!.start)
-        vm.chooseTake(0, 0)
-        assertEquals("the other take starts in the middle of a bar", 12, vm.project.value.audioTracks[0].clip!!.start)
-    }
-
-    /** Control: nothing moved, both takes start at the same place. */
-    @Test
-    fun theOtherTakeStartsWhereTheFirstDid() {
-        val vm = song()
-        vm.put(AudioTrack(0, "Voix", clip = takeAt("new.wav", 16), previous = takeAt("old.wav", 16)))
-        vm.chooseTake(0, 0)
-        assertEquals(16, vm.project.value.audioTracks[0].clip!!.start)
     }
 }

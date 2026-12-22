@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 
-/** CHERCHE-18, zone remix (red test, nothing repaired): « Versions du morceau » › « Remettre », and the passages in the Remix cells. */
+/** CHERCHE-18, zone remix (red test, nothing repaired): « Versions du morceau » › « Ramener », and the passages in the Remix cells. */
 @RunWith(RobolectricTestRunner::class)
 class Cherche18RemixVersionCaseTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

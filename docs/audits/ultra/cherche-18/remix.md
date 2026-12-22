@@ -1200,6 +1200,13 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Dans toutes les langues, le mot "graves" est sous les barres des graves. »
 - Test : `Cherche18RemixCoucheTest#inArabicTheLegendOfTheSpectrumFollowsItsBars` (témoin vert : `inFrenchTheLegendOfTheSpectrumFollowsItsBars`)
 
+### C18-remix-168 (gêne) : atelier : un autre doigt touche un bout pendant que j'en porte un, et c'est l'autre qui est posé
+- Écran : l'atelier. Gestes : appui long sur le bout A, le porter vers « Dans le Live » ; pendant ce temps, le pouce qui tient le téléphone touche le bout B ; lâcher.
+- On voit : l'étiquette sous le doigt dit A, le bas de l'écran dit déjà « Où mettre « B » ? », et c'est B qui part dans le Live. Les pads et les parties passent par le même envoi (lu, non joué). Contournement : « Annuler », puis refaire.
+- Cause : `remix/WorkshopScreen.kt:166` (`hear`) et `:189` (« ⋯ ») changent le bout choisi même pendant un port ; `remix/WorkshopDrag.kt:83-87` lâche sans dire quel bout était porté, et `remix/WorkshopDock.kt:88-92` envoie le bout choisi. Contraire à X1 (« Le bout soulevé devient le bout choisi »).
+- Acceptation : « Le bout que je porte est celui qui est posé, même si un autre doigt touche un autre bout ou son « ⋯ ». »
+- Test : `Cherche18RemixDeuxDoigtsTest#thePieceCarriedIsTheOnePutEvenWhenAnotherFingerTouchesAnotherPiece` (témoins verts : `thePieceCarriedIsTheOnePutWhenAnotherFingerTouchesNothing`, `thePieceCarriedAloneIsTheOnePut`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

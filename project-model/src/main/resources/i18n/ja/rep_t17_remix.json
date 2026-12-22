@@ -1,5 +1,4 @@
 {
-  "Coupé à la mesure : la boucle dure 1 temps, la fin du bout ne s'entend pas.": "拍に合わせてカット：ループは1拍で、パーツの終わりは聞こえません。",
-  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.": "拍に合わせてカット：ループは%d拍で、パーツの終わりは聞こえません。",
+  "Coupé à la mesure : la boucle dure %s, la fin du bout ne s'entend pas.": "小節に合わせてカット：ループは%sで、パーツの終わりは聞こえません。",
   "Musique en pause pour écouter ce bout : relance-la avec ▶.": "このパーツを聴くため曲を一時停止中：▶でもう一度再生してね。"
 }

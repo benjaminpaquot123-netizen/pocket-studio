@@ -1,5 +1,4 @@
 {
-  "Coupé à la mesure : la boucle dure 1 temps, la fin du bout ne s'entend pas.": "Vuruşa göre kesildi: döngü 1 vuruş sürüyor, parçanın sonu duyulmuyor.",
-  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.": "Vuruşa göre kesildi: döngü %d vuruş sürüyor, parçanın sonu duyulmuyor.",
+  "Coupé à la mesure : la boucle dure %s, la fin du bout ne s'entend pas.": "Ölçüye göre kesildi: döngü %s sürüyor, parçanın sonu duyulmuyor.",
   "Musique en pause pour écouter ce bout : relance-la avec ▶.": "Bu parçayı dinlemek için müzik duraklatıldı: ▶ ile yeniden başlat."
 }

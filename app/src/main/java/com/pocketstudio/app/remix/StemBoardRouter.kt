@@ -430,12 +430,7 @@ class StemBoardRouter(
      */
     private fun cutAtTheBar(seconds: Double, bpm: Double, beats: Int): String =
         if (seconds * bpm / 60.0 <= beats + LOST_BEATS) ""
-        else " " + trCount(
-            beats,
-            "Coupé à la mesure : la boucle dure 1 temps, la fin du bout ne s'entend pas.",
-            "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.",
-            beats,
-        )
+        else " " + tr("Coupé à la mesure : la boucle dure %s, la fin du bout ne s'entend pas.", trCount(beats, "1 temps", "%d temps"))
 
     /** The first empty live pad, or null. */
     private fun freeLivePad(p: Project): Int? = (0 until LivePads.MAX).firstOrNull { p.live.at(it) == null }

@@ -1207,23 +1207,23 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-155 (gêne) La case Remix revient à l'écran mais plus au son
 - Écran : Live, case Remix d'une piste du morceau séparé
-- Gestes : 1) Mettre un passage du morceau dans une case Remix, le retirer, faire d'autres gestes (le son est alors rangé), puis ↶ jusqu'à le retrouver. 2) Ouvrir un projet dont les sons sont longs à lire : le morceau séparé répond avant eux.
-- Vu : La case montre son passage, mais le moteur n'a pas son son : elle joue du silence, jusqu'au prochain renvoi complet du projet.
+- Gestes : 1) Musique en marche : mettre un passage du morceau dans une case Remix, le retirer, importer un son sur une piste audio (le son de la case est alors rangé), ↶ jusqu'à retrouver la case, la lancer. 2) Ouvrir un projet dont les sons sont longs à lire : le morceau séparé répond avant eux.
+- Vu : La case montre son passage, mais le moteur n'a pas son son : elle joue du silence, jusqu'au prochain renvoi complet du projet (■, changer de partie, ▶ du morceau).
 - Cause : `rhythm/RhythmViewModel.kt:2252-2277` (`reloadMissingSamples`) et `:8335-8359` (`loadPadSamples`) renvoient pads, Live, audio et instruments, jamais les cases Remix (`liveRemix.push`) ; `live/LiveRemixCells.kt:50-73` vide une case dont le son n'est pas encore en mémoire.
 - Acceptation : Une case Remix qui montre un passage le joue, après ↶ comme après l'ouverture du projet.
 - Tests rouges : `Cherche18RythmeCaseRemixTest#aRemixCellBroughtBackByUndoIsHeardAgain`, `#aRemixCellIsHeardWhenItsSoundIsReadAfterTheSong`, `#aRemixCellIsHeardAfterOpeningWithoutTheSong` (témoins : `#control_aRemixCellUndoneAtOnceIsHeardAgain`, `#control_aRemixCellIsHeardAfterOpening`, `#control_aRemixCellIsHeardAfterOpeningWithoutTheSong`)
 
 ### C18-rythme-156 (gêne) « Coller » propose la mesure qu'on vient de copier
 - Écran : Notes (piano roll)
-- Gestes : Sélectionner les notes de la mesure 1, dont la dernière dépasse un peu sur la mesure 2 ; « Copier », puis « Coller ».
+- Gestes : À l'arrêt, une seule mesure à l'écran : sélectionner les notes de la mesure 1, dont la dernière dépasse un peu sur la mesure 2 ; « Copier », puis « Coller ».
 - Vu : Le bouton dit « Coller mes. 1 » au lieu de « mes. 2 » : les notes sont réécrites sur elles-mêmes, rien ne change dans la boucle.
-- Cause : `project-model/…/NoteEdits.kt:132-134` (`toClipboard` compte les mesures jusqu'à la fin de la dernière note : deux mesures), `synth/PianoRoll.kt:436` (cible = mesure copiée + 2, hors de vue) et `:141` (`pasteBarFor` retombe sur la mesure à l'écran, celle qu'on vient de copier).
+- Cause : `project-model/…/NoteEdits.kt:132-134` (`toClipboard` compte les mesures jusqu'à la fin de la dernière note : deux mesures), `synth/PianoRoll.kt:436` (cible = mesure copiée + 2, hors de vue), `:141` et `:173-180` (`pasteBarFor` retombe sur la mesure à l'écran, celle qu'on vient de copier), `:212` (`pasteReplacing` y remplace les mêmes notes).
 - Acceptation : Après « Copier » d'une mesure, « Coller » propose la suivante, même si la dernière note déborde.
 - Tests rouges : `Cherche18RythmeCollerTest#aBarWhoseLastNoteRingsOnIsPastedOnTheNextBar`, `#aBarWhoseLastNoteRingsOnIsWrittenAgain` (témoin : `#control_aBarIsPastedOnTheNextBar`)
 
 ### C18-rythme-157 (détail) « Dupliquer » réclame une boucle plus longue alors qu'il y a la place
 - Écran : Notes (piano roll)
-- Gestes : Deux notes de même hauteur qui se suivent : sélectionner la première, « Dupliquer ».
+- Gestes : Deux notes de même hauteur qui se suivent, la seconde plus longue ou plus forte : sélectionner la première, « Dupliquer ».
 - Vu : « Plus de place : allonge la boucle pour que tout y tienne. » alors que la boucle est presque vide : la copie est tombée sur la note voisine.
 - Cause : `project-model/…/NoteEdits.kt:88-99` (`duplicate` compte une copie fondue dans une note déjà là comme une copie perdue) ; `synth/PianoRoll.kt:705-709` (`noRoom = copied.dropped > 0`).
 - Acceptation : « Plus de place » ne s'affiche que si une copie dépasse la fin de la boucle.
@@ -1232,15 +1232,15 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-158 (gêne) Un glissé de bouton enregistré en courbe s'annule miette par miette
 - Écran : Mixeur, enregistrement des courbes allumé
 - Gestes : Lecture, allumer l'enregistrement des courbes, faire glisser le panoramique (ou le volume, un envoi, un effet) d'un seul geste, puis ↶.
-- Vu : ↶ ne recule que d'une miette du geste : après cinq pas de 0 à 0,5, deux ↶ laissent le panoramique à 0,4. Un geste d'une seconde peut remplir l'historique.
-- Cause : `rhythm/RhythmViewModel.kt:8962-8966` (de même `:8956`, `:9226`, `:9341`, `:9354`) : chaque pas écrit deux étapes de clés différentes, le réglage puis la courbe ; `project-model/…/History.kt:40` ne fond que deux étapes de même clé à la suite.
+- Vu : ↶ ne recule que d'une miette du geste : après cinq pas de 0 à 0,5, deux ↶ laissent le panoramique à 0,4. Un seul geste laisse ainsi des dizaines d'étapes à annuler.
+- Cause : `rhythm/RhythmViewModel.kt:8962-8966` (de même `:8956`, `:9226`, `:9341`, `:9354`, `:10408-10412`) : chaque pas écrit deux étapes de clés différentes, le réglage (`:9039`) puis la courbe (`:6462`) ; `project-model/…/History.kt:40` ne fond que deux étapes de même clé à la suite.
 - Acceptation : Un glissé enregistré en courbe s'annule en un ↶ (deux au plus), comme un glissé ordinaire.
 - Test rouge : `Cherche18RythmeRepriseTest#aDragThatDrawsACurveIsUndoneInTwoTouchesAtMost` (témoin : `#control_aDragIsUndoneInOneTouch`)
 
 ### C18-rythme-159 (gêne) Le Sub ne suit plus la basse quand on range ou refait la prise
 - Écran : Carte de la prise, projet avec « Sub » ou « Basse 2 »
 - Gestes : Enregistrer une note sur la basse (le Sub la double), puis « Remettre en rythme » ou « Refaire » sur la carte.
-- Vu : La basse est remise en rythme, ou sa note enlevée ; le Sub garde l'ancienne : il joue à côté, ou tout seul.
+- Vu : La basse est remise en rythme, ou sa note enlevée ; le Sub garde l'ancienne : il joue à côté, ou tout seul, et ne suit plus aucune retouche ensuite.
 - Cause : `rhythm/RhythmViewModel.kt:9946-9972` (`editTakeNotes`) et `:10002-10020` (`removeTake`) n'appellent pas `LinkedNotes.sync`, à la différence de `:8233` et `:8246`. Même oubli à la lecture dans « Garder ce que je viens de jouer » (`:10212`, pas joué). `docs/DECISIONS.md:708` promet que le Sub suit.
 - Acceptation : Quoi que fasse la carte de la prise sur la basse, le Sub et la Basse 2 jouent les mêmes notes qu'elle.
 - Tests rouges : `Cherche18RythmeRepriseTest#theSubFollowsATakePutInTime`, `#theSubFollowsATakeDoneAgain` (témoin : `#control_theSubFollowsATakeOnTheBass`)
@@ -1248,8 +1248,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-160 (gêne) On enregistre sur une piste gelée sans un mot
 - Écran : Clavier, piste gelée
 - Gestes : Geler un instrument, le choisir, enregistrer une note au clavier, arrêter.
-- Vu : La note est écrite dans la piste gelée, sans message : la piste joue toujours son audio gelé, la prise n'y est pas. À la main, la même note est refusée par « Piste gelée : « Dégeler » pour modifier ses notes. »
-- Cause : `rhythm/RhythmViewModel.kt:9840` (`recordTake`), `:9606` (`recordNoteOn`) et `:9657` (`writeNoteOff`) ne regardent pas `Freeze.isFrozen` ; seul `editNotes` (`:8217`) le fait.
+- Vu : La note est écrite dans la piste gelée, sans refus ni message au moment d'enregistrer : dans le morceau, la piste joue toujours son audio gelé, la prise n'y est pas. À la main, la même note est refusée par « Piste gelée : « Dégeler » pour modifier ses notes. »
+- Cause : `rhythm/RhythmViewModel.kt:9840` (`recordTake`), `:9606` (`recordNoteOn`) et `:9657` (`writeNoteOff`) ne regardent pas `Freeze.isFrozen` ; seul `editNotes` (`:8224`) le fait. `docs/DECISIONS.md:489` : une piste gelée ne se modifie pas.
 - Acceptation : Enregistrer sur une piste gelée est refusé avec le message « Piste gelée », et rien n'est écrit.
 - Test rouge : `Cherche18RythmeRepriseTest#aTakeOnAFrozenTrackIsRefusedOutLoud` (témoin : `#control_aTakeIsWrittenOnAnOrdinaryTrack`)
 

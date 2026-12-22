@@ -287,6 +287,48 @@ class AfterReview(Toy):
         self.everywhere(self.team("voisin.txt", "voisin\n"), "voisin.txt", "commun.txt", "app/")
         self.everywhere(self.shell(["rm", "-q", "app/tiers.kt"]), "app/tiers.kt", "commun.txt", "voisin.txt")
 
+    def test_a_dropped_file_never_hides_behind_a_look_alike(self):
+        """The reviewed file dropped, its twin brought by the integration: git shows a file renamed, by its new name."""
+        moves = self.integration_moves
+
+        def with_twin():
+            self.write("app/jumeau.kt", "ce lot\n")
+            moves()
+        self.integration_moves = with_twin
+        self.everywhere(self.shell(["rm", "-q", "app/mien.kt"]), "app/mien.kt", "app/jumeau.kt")
+
+    def test_a_name_with_an_accent_or_a_space_is_read(self):
+        for rel in ("app/été.kt", "app/deux mots.kt"):
+            with self.subTest(file=rel):
+                self.everywhere(self.team(rel, "en douce\n"), rel, "commun.txt")
+
+    def renamed(self, old, new, text):
+        """Before the review: a file of the integration taken under another name."""
+        start = self.start
+
+        def with_file():
+            start()
+            self.write(old, text)
+            self.commit("a file already there")
+        self.start = with_file
+
+        def act():
+            os.makedirs(os.path.dirname(self.path(new)), exist_ok=True)
+            self.git("mv", old, new)
+            self.write(REVIEW, f"# Relecture\nrelu : {self.commit('renames')}\n\nVerdict : 0 bloquant, 0 grave\n")
+            self.commit("the review again")
+        self.alone(act)
+        return self.portal()
+
+    def test_another_lot_s_decisions_renamed_as_its_own_are_refused(self):
+        self.refused(*self.renamed("docs/decisions/tour-8-vieux.md", "docs/decisions/tour-9-z.md", "- une décision\n" * 9),
+                     "docs/decisions/tour-8-vieux.md")
+
+    def test_a_red_evidence_renamed_is_asked_for_by_both_names(self):
+        one, two = "1" * 40, "2" * 40
+        folder = "docs/audits/ultra/rouges-constates/"
+        self.refused(*self.renamed(f"{folder}{one}/rouge.xml", f"{folder}{two}/rouge.xml", "<rouge/>\n" * 9), one[:7])
+
 
 class BenchPath(Toy):
     """« chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), in the report the portal and the pre-flight read."""

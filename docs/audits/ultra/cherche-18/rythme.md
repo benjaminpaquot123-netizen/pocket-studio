@@ -720,14 +720,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-94 (grave) Un son posé pendant que l'appli prépare un kit ou des pads live : les pads déjà prêts restent muets
 - Écran : Assistant (pads live préparés en fond), kit du tuto, kits de sons.
 - Gestes : pendant la préparation (plusieurs secondes), enregistrer ou importer sur une piste audio, ou mettre un son « au clavier ».
-- Vu : les pads finis avant ce geste ont leur nom, mais ni son ni dessin d'onde, jusqu'à la réouverture du projet.
-- Cause : `loadTutoKit` (RVM:7903), `loadPackKit` (RVM:8013), `fillLivePads` (RVM:8371) et `fillLiveStarter` (RVM:2365) rangent leurs sons un à un et n'écrivent le projet qu'à la fin ; entre-temps `padSamples.prune(project.value.sampleFiles)` (RVM:2248, 3066, 5942) ferme tout son absent du projet ; rien ne les recharge ensuite.
+- Vu : les pads finis avant ce geste ont leur nom, mais ni son ni dessin d'onde, jusqu'à un ↶ ou un ↷ (ou la réouverture du projet) ; ▶ ne les ramène pas.
+- Cause : `loadTutoKit` (RVM:7903), `fillLivePads` (RVM:8371) et `fillLiveStarter` (RVM:2365) rangent leurs sons un à un sans se dire occupés et n'écrivent le projet qu'à la fin ; entre-temps `padSamples.prune` (RVM:2202, 2248, 2790, 2833, 3066, 5942) ferme tout son absent du projet ; seuls ↶, ↷, « Prises » et « Ramener » une version les rechargent (`reloadMissingSamples`, RVM:2200, 6301, 11260, 11282). `loadPackKit` (RVM:8013) se dit occupé : seuls un son « au clavier », « Prises » ou une prise audio qui s'écrit passent.
 - Acceptation : quand le kit est prêt, tous ses pads s'entendent, quoi que j'aie posé pendant ce temps.
 - Test rouge : `Cherche18RythmeRemixTest#aSoundPlacedMeanwhileDoesNotSilenceTheKitBeingMade` (témoin vert : `control_theKitMadeAloneIsHeard`) ; joué par le kit du tuto, le même mécanisme pour les pads live est lu, pas joué
 
-### C18-rythme-95 (grave) Case audio du Live enregistrée au micro : la prise est jetée sans un mot si un autre son se prépare
+### C18-rythme-95 (gêne) Case audio du Live enregistrée au micro : la prise est jetée sans un mot si un autre son se prépare
 - Écran : Live, case audio, « Enregistrer ».
-- Gestes : enregistrer une case au micro ; l'arrêter pendant qu'un autre son est encore en train d'être posé (fenêtre courte).
+- Gestes : enregistrer une case au micro ; pendant ce temps, poser un son de la bibliothèque dans une autre case vide ou sur un pad live (sans quitter le Live : en sortir arrête la prise) ; retoucher la case avant la fin de « Pose du son… ».
 - Vu : la case reste vide, rien n'est dit, la prise est perdue.
 - Cause : `placeMicTake` (RVM:5791) passe par `audioJob` (RVM:2470) sans `always = true` : occupé, il rend la main sans poser ni prévenir.
 - Acceptation : ma prise arrive dans sa case, même si un autre son se prépare.
@@ -736,7 +736,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-96 (gêne) Mesure changée (4/4 → 3/4) : une autre prise choisie dans « Prises » n'est plus calée
 - Écran : Pistes audio, « Prises ».
 - Gestes : piste à deux prises, passer le morceau en 3/4, choisir l'autre prise.
-- Vu : elle part au milieu d'une mesure et tourne sur 32 pas au lieu de 24 : elle glisse contre le reste.
+- Vu : elle tourne sur 32 pas au lieu de 24 et glisse contre le reste ; posée plus loin que la première mesure, elle part aussi au milieu d'une mesure.
 - Cause : `withBeatsPerBar` (PM/Scenes.kt:572) ne convertit que `clip` ; `previous` et `older` gardent l'ancienne mesure, et `chooseTake` (PM/AudioTracks.kt:317) les remet tels quels.
 - Acceptation : toutes les prises de la piste suivent la nouvelle mesure.
 - Test rouge : `Cherche18RythmeModelPistesTest#theOtherTakeFollowsTheNewMetre` (témoin vert : `control_thePlayingTakeFollowsTheNewMetre`)
@@ -751,7 +751,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-98 (détail) Son envoyé « sur une piste audio » neuve : il faut deux ↶
 - Écran : Son généré, « Sur une piste audio ».
-- Gestes : toutes les pistes audio pleines ; envoyer le son ; ↶.
+- Gestes : aucune piste audio vide, et moins de huit pistes ; envoyer le son ; ↶.
 - Vu : le son part, une piste audio vide reste ; un second ↶ l'enlève.
 - Cause : `placeOnAudioTrack` (RVM:2450) écrit la piste, puis `putClip` écrit le son : deux pas d'annulation.
 - Acceptation : un seul ↶ enlève le son et sa piste.
@@ -770,7 +770,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : choisir « Trap (808) », puis « Classique ».
 - Vu : les pads sont ceux du kit classique (sauf la 808), le bouton dit « Studio + 808 ».
 - Cause : `kitName` (A/rhythm/KitAndPadSheets.kt:73) répond « Studio + 808 » dès qu'un pad porte une 808, sans regarder `kitVersion`.
-- Acceptation : le bouton porte le nom du kit que je viens de choisir.
+- Acceptation : après « Classique », le bouton dit « Classique », même si la 808 reste sur son pad ; après « Trap (808) », il dit toujours « Studio + 808 ».
 - Test rouge : `Cherche18RythmeGrilleTest#theClassicKitAfterTheTrapOneIsNamedClassic` (témoin vert : `control_theClassicKitIsNamedClassic`)
 
 ### C18-rythme-101 (détail) « Faire un kit avec la batterie » annonce « tes pas le jouent déjà » devant une grille vide
@@ -796,6 +796,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Cause : A/rhythm/RhythmScreen.kt:1718 écrit toujours le pluriel.
 - Acceptation : l'appli écrit « +1 demi-ton ».
 - Test rouge : `Cherche18RythmeGrilleTest#oneSemitoneIsSingular` (témoin vert : `control_twoSemitonesArePlural`)
+
+### C18-rythme-104 (gêne) « Trop d'instruments à la fois… Retire un instrument d'une autre piste » : je le retire, l'instrument refusé reste muet, et le message revient
+- Écran : Mes pistes, « Instruments réels » (gros instruments, près des 200 Mo).
+- Gestes : choisir un instrument de trop ; lire le message ; supprimer l'autre piste, ou la remettre sur le synthé.
+- Vu : piste supprimée : le même message revient ; piste remise sur le synthé : rien n'est dit. Dans les deux cas l'instrument voulu garde son son de synthé jusqu'à ce qu'on le choisisse à nouveau.
+- Cause : `removeTrack` (RVM:1264) recharge les instruments sans avoir libéré celui de la piste supprimée (`releaseUnusedMulti` jamais appelé ; `loadMultiBanks` RVM:3307 le compte encore) ; `selectSynthEngine` (RVM:3221), `use808` (RVM:3389) et `applySynthPreset` (RVM:9773) libèrent sans relancer `loadMultiBanks`.
+- Acceptation : quand je retire un instrument comme le message le demande, l'instrument refusé se met à jouer et le message ne revient pas.
+- Test rouge : `Cherche18RythmeInstrumentsTest#theOtherTrackDeletedTheRefusedInstrumentPlays`, `Cherche18RythmeInstrumentsTest#theOtherTrackBackOnTheSynthTheRefusedInstrumentPlays` (témoin vert : `Cherche18RythmeInstrumentsTest#control_roomMadeThenTheInstrumentChosenAgainPlays`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -831,4 +839,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 11 graves, 57 gênes, 32 détails, 16 soupçons
+Total : 10 graves, 59 gênes, 32 détails, 16 soupçons

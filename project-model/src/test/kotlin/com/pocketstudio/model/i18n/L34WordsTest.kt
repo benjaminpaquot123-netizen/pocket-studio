@@ -88,6 +88,7 @@ class L34WordsTest {
     fun plainWordsOnTheMixScreens() {
         I18n.lang = Lang.FR
         assertEquals("Enregistrer autrement", tr("Autres fichiers"))
+        assertEquals("Montrer le bouton", tr("Voir le réglage"))
     }
 
     /** T14-N33: the stems help promises no with/without-sends choice, in no language. */

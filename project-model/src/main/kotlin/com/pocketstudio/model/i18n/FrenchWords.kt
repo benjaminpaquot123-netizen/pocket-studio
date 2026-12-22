@@ -32,6 +32,7 @@ internal val L34_FRENCH_WORDS: Map<String, String> = mapOf(
     "BenStudio s'est fermé deux fois en ouvrant « %s ». Le projet est gardé tel quel : rouvre-le depuis Mes projets, ou commence un projet vide." to
         "BenStudio s'est fermé deux fois en ouvrant « %s ». Le morceau est gardé tel quel : rouvre-le depuis Mes projets, ou commence un morceau vide.",
     "Autres fichiers" to "Enregistrer autrement",
+    "Voir le réglage" to "Montrer le bouton",
     "Un fichier par piste (batterie, basse, synthé…), pour continuer le morceau dans un autre logiciel. Avec ou sans les envois : la réverbe et l'écho restent sur chaque piste, ou à part." to
         "Un fichier par piste (batterie, basse, synthé…), pour continuer le morceau dans un autre logiciel.",
 )

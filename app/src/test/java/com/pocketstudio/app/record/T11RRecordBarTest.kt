@@ -99,16 +99,22 @@ class T11RRecordBarTest {
 
     @Composable private fun idle() = RecordBar(RecordBarUi(null, tr("Enregistrer ma mélodie"), canKeepPlayed = true, help = com.pocketstudio.ui.Help("?", "?")), RecordBarActions())
 
+    /** « Garder ce que je viens de jouer »: read in full, or (lot REP-T17-MIX) the square in the row that says its whole name. */
+    private fun assertKeepSaid() {
+        val said = compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(tr("Garder ce que je viens de jouer")) and hasAnyAncestor(hasTestTag("record_bar")), useUnmergedTree = true)
+        if (said.fetchSemanticsNodes().isEmpty()) assertReadInFull("keep_played")
+    }
+
     @Test fun keysBarAt130() {
         show(1.3f, Lang.FR) { Column(Modifier.padding(16.dp)) { idle() } }
         assertReadInFull("record_start")
-        assertReadInFull("keep_played")
+        assertKeepSaid()
     }
 
     @Test fun keysBarAt100() {
         show(1f, Lang.FR) { Column(Modifier.padding(16.dp)) { idle() } }
         assertReadInFull("record_start")
-        assertReadInFull("keep_played")
+        assertKeepSaid()
     }
 
     @Composable private fun cards() {

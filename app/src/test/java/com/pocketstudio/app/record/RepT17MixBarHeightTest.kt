@@ -22,6 +22,7 @@ import com.pocketstudio.ui.Help
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -158,5 +159,28 @@ class RepT17MixBarHeightTest {
         wide = true
         compose.waitForIdle()
         assertEquals(own, tall())
+    }
+
+    /**
+     * BenchTour1Test (a phone of 392 x 852): the place of « Garder ce que je viens de jouer », always kept, pushed the notes
+     * of « Clavier » down under the tabs. On that phone the bar keeps its one line, before and after my first note.
+     */
+    @Test
+    @Config(qualifiers = "w392dp-h852dp-hdpi")
+    fun onATallPhoneTheBarTakesOneLineFromTheNotes() {
+        var played by mutableStateOf(false)
+        compose.setContent {
+            PocketStudioTheme {
+                Column(Modifier.width(360.dp).testTag("bar_box")) {
+                    RecordBar(RecordBarUi(null, tr("Enregistrer ma mélodie"), canKeepPlayed = played, help = com.pocketstudio.ui.Help("?", "?")), RecordBarActions())
+                }
+            }
+        }
+        for (now in listOf(false, true)) {
+            played = now
+            compose.waitForIdle()
+            val tall = compose.onNodeWithTag("bar_box").getUnclippedBoundsInRoot().let { (it.bottom - it.top).value }
+            assertTrue("something to keep: $now, the bar is $tall dp tall", tall < 2 * 48f)
+        }
     }
 }

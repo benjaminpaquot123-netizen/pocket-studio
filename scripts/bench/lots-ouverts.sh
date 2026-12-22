@@ -156,12 +156,13 @@ while read -r pair; do share[$pair]=1; done < <(
     }' | sort -u)
 # The open lot that already settled <file> between <a> and <b>, if any: it holds all of one, and every commit by which the
 # other changes the file. The other one only inherits these commits: it started from that lot, which has moved since.
+# A lot that holds both entirely settles nothing: these two are side by side, and refused.
 settled() { # <a> <b> <file>
   local k x y
   for k in "${open[@]}"; do
     for x in "$1 $2" "$2 $1"; do
       y="${x#* }"; x="${x% *}"
-      [ "$k" != "$x" ] && [ -n "${under["$y $k"]:-}" ] || continue
+      [ "$k" != "$x" ] && [ -z "${under["$x $k"]:-}" ] && [ -n "${under["$y $k"]:-}" ] || continue
       # shellcheck disable=SC2086  # stacked: a list of refs, which hold no space
       grep -qxF -- "$3" <<< "$(files_of "$(own "${ref[$x]}" --not "$base" ${stacked[$x]} "${ref[$k]}")")" || { echo "$k"; return 0; }
     done

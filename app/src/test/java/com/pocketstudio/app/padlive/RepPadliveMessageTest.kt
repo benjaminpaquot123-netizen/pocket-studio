@@ -129,6 +129,10 @@ class RepPadliveMessageTest {
             val under = (0 until PadLive.PAGE_SIZE).maxOf { node("padlive_pad_$it").boundsInRoot.bottom }
             val top = node("padlive_message").boundsInRoot.top
             if (top < under) problems += "${l.code}: ${(under - top) / density} dp over the pads"
+            // LP-54: the kept performance's band stays, its buttons with it, and the word is whole in it.
+            for (tag in listOf("padlive_perf", "padlive_perf_listen", "padlive_perf_share", "padlive_perf_close")) if (nodes(tag).isEmpty()) problems += "${l.code}: no $tag"
+            nodes("padlive_perf").singleOrNull()?.let { if (it.boundsInRoot.top < under) problems += "${l.code}: the band over the pads" }
+            if (cut(node("padlive_message"))) problems += "${l.code}: cut"
         }
         assertTrue("$problems", problems.isEmpty())
     }

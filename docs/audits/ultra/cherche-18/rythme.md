@@ -917,7 +917,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : après « Vider », la partie est vide, accords compris, et peut être supprimée.
 - Test rouge : `Cherche18RythmeModelPartiesTest#aPartWithChordsIsEmptyOnceEmptied` (témoin vert : `Cherche18RythmeModelPartiesTest#control_aPartWithoutChordsIsEmptyOnceEmptied`)
 
-### C18-rythme-119 (gêne) « Accords du morceau » en 3/4 ou 5/4 : une mélodie d'une mesure reste sur le premier accord
+### C18-rythme-119 (gêne) « Accords du morceau » sur une partie de 2 mesures en 3/4 ou 5/4 : une mélodie d’une mesure reste sur le premier accord
 - Écran : Structure, « Accords du morceau ».
 - Gestes : morceau en 3/4, partie de deux mesures, mélodie en boucle d'une mesure ; choisir une suite qui change d'accord à chaque mesure ; « Appliquer ».
 - Vu : la feuille montre les nouveaux accords et l'appli dit que c'est fait, mais la mélodie joue l'accord de la première mesure partout ; en 4/4, et sur la 303, tout suit.
@@ -946,7 +946,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : morceau de l'assistant ; supprimer une piste qu'il avait mise bas ; ajouter une piste ; « Tout à zéro ».
 - Vu : la piste ajoutée tombe au niveau de l'ancienne au lieu de revenir au sien.
 - Cause : `removeInstrumentTrack` (PM/Tracks.kt:152-161) remet la tranche à neuf mais laisse son `startVolumes` ; `resetMixLevels` (RVM:8994) le relit.
-- Acceptation : « Tout à zéro » remet une piste ajoutée au niveau qu'elle avait à l'ajout.
+- Acceptation : après « Tout à zéro », une piste ajoutée à la place d’une piste supprimée est à 0 dB, jamais au niveau de l’ancienne.
 - Test rouge : `Cherche18RythmeModelTracesTest#aNewTrackDoesNotTakeTheDeletedOnesStartVolume`.
 
 ### C18-rythme-123 (gêne) Supprimer ou vider la piste gelée pendant le morceau laisse l’instrument muet
@@ -958,24 +958,24 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Tests rouges : `Cherche18RythmeSilenceTest#deletingTheFrozenTrackInTheSongGivesTheNotesBack`, `Cherche18RythmeSilenceTest#emptyingTheFrozenTrackInTheSongGivesTheNotesBack` (témoin vert : `Cherche18RythmeSilenceTest#control_unfreezingInTheSongGivesTheNotesBack`)
 
 ### C18-rythme-124 (gêne) « Écouter seule » une prise posée sur le morceau : silence total
-- Écran : Pistes audio, « Écouter seule ».
+- Écran : Mode simple, « Mes pistes », « Écouter seule » ; ou Pistes audio, les prises d’une piste qui en a plusieurs.
 - Gestes : un morceau fait, une prise enregistrée dessus (posée sur le morceau d’office) ; toucher « Écouter seule » sur cette prise.
 - Vu : la lecture tourne sans aucun son.
 - Cause : `toggleAlone` (RVM:10720) lance la partie hors du morceau (`aloneSongStep`, RVM:10626), et une prise posée sur le morceau se tait hors de lui (PM/AudioTracks.kt:300-304).
 - Acceptation : « Écouter seule » fait entendre la prise, qu’elle soit posée sur le morceau ou sur une partie.
 - Test rouge : `Cherche18RythmeSilenceTest#aSongsTakeIsHeardAlone` (témoin vert : `Cherche18RythmeSilenceTest#control_aPartsTakeIsHeardAlone`)
 
-### C18-rythme-125 (gêne) Supprimer la piste écoutée seule rend tout muet, sans bouton pour en sortir
+### C18-rythme-125 (gêne) Supprimer la piste écoutée seule laisse tout muet, et le bouton pour en sortir part avec elle
 - Écran : Mode simple, « Mes pistes ».
 - Gestes : « Écouter seule » sur une piste, puis « Supprimer la piste » sur la même.
-- Vu : la lecture tourne en silence ; la ligne et son bouton ■ sont partis avec la piste.
-- Cause : `removeTrack` (RVM:1264), `removeFirstTrack` (RVM:1282) et `removeAudioTrack` (RVM:2063) ne regardent jamais l’écoute seule en cours ; `applyAlone` (RVM:10806) isole alors une tranche vide.
+- Vu : la lecture tourne en silence ; le ■ de la ligne a disparu, il faut penser au ■ du haut ou quitter la page.
+- Cause : `removeTrack` (RVM:1264), `removeFirstTrack` (RVM:1282), `removeAcidLine` (RVM:1302) et `removeAudioTrack` (RVM:2063) ne regardent jamais l’écoute seule en cours ; `applyAlone` (RVM:10806) isole alors une tranche vide.
 - Acceptation : supprimer la piste écoutée seule arrête l’écoute seule : les autres sons reviennent.
 - Test rouge : `Cherche18RythmeSilenceTest#deletingTheTrackHeardAloneGivesTheOthersBack`
 
 ### C18-rythme-126 (gêne) Un deuxième son écouté seul reste sur la partie du premier, même s’il n’y joue pas
-- Écran : Mode simple, « Mes sons », « Écouter seule ».
-- Gestes : kick dans la première partie, clap dans la deuxième seulement ; « Écouter seule » sur le kick, puis, sans arrêter, sur le clap.
+- Écran : Mode simple, Batterie, « Ses sons, un par un », « Écouter seul ».
+- Gestes : kick dans la première partie, clap dans la deuxième seulement ; « Écouter seul » sur le kick, puis, sans arrêter, sur le clap.
 - Vu : silence : la première partie continue ; le même geste après un arrêt va bien à la deuxième.
 - Cause : `toggleAlone` (RVM:10727-10733) sort avant de chercher la partie (`sceneIn`, RVM:10737).
 - Acceptation : passer d’un son écouté seul à un autre fait toujours entendre le nouveau, dans une partie où il joue.
@@ -983,7 +983,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-127 (détail) « + Partie neuve » peut prendre une partie qu’une piste joue ailleurs dans le morceau
 - Écran : Structure, « + Partie neuve », « Dupliquer ».
-- Gestes : une piste joue la mélodie d’une autre partie, vide par ailleurs ; ajouter une partie neuve.
+- Gestes : sur la frise, faire jouer à une piste une partie vide (ou vider ensuite la partie qu’elle joue) ; ajouter une partie neuve.
 - Vu : la partie neuve prend cette place : ce qu’on y écrit s’entend aussi là où la piste la jouait.
 - Cause : `firstEmptyScene` (PM/Scenes.kt:436) ignore les parties jouées par `play`, que `scenesInUse` (PM/Scenes.kt:382-383) compte.
 - Acceptation : une partie neuve n’est jamais une partie déjà jouée quelque part dans le morceau.
@@ -1002,7 +1002,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : piste sur un vrai piano (ou la 808) ; « Garder ce son ».
 - Vu : « Son gardé dans tes favoris » ; mais c’est le synthé de secours, caché, qui est gardé : posé ailleurs, ce n’est plus un piano.
 - Cause : `keepSynthSound` (RVM:1553) ne regarde pas ce que joue la piste, alors que `saveFavoriteOf` (RVM:1493) le refuse et le dit ; A/ui/AppRoot.kt:5276-5292 offre le bouton.
-- Acceptation : sur un piano ou une 808, « Garder ce son » dit que ce son ne se garde pas, et ne garde rien d’autre à sa place.
+- Acceptation : sur un piano, une 808 ou un instrument échantillonné, « Garder ce son » dit que ce son ne se garde pas, et ne garde rien d’autre à sa place.
 - Tests rouges : `Cherche18RythmeGardesTest#keepingAPianoNeverKeepsAnotherSound`, `Cherche18RythmeGardesTest#keepingAn808NeverKeepsAnotherSound`
 
 ### C18-rythme-130 (gêne) Mémoire pleine : « Son gardé dans tes favoris », et il n’y est plus au lancement suivant
@@ -1037,7 +1037,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : une piste nommée par l’appli prend le nom de son nouveau son, 808 comprise.
 - Test rouge : `Cherche18RythmeGardesTest#aTrackPutOnThe808LosesTheOldSoundsName` (témoin vert : `Cherche18RythmeGardesTest#control_aTrackPutOnAPianoTakesItsName`)
 
-### C18-rythme-134 (gêne) Un instrument téléchargé mais illisible joue le synthé sans un mot
+### C18-rythme-134 (détail) Un instrument téléchargé mais illisible joue le synthé sans un mot
 - Écran : Sons d’une piste, vrais instruments.
 - Gestes : choisir un instrument dont les fichiers sont abîmés.
 - Vu : la piste joue son synthé de secours, rien ne l’explique.
@@ -1060,6 +1060,62 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Cause : `midiControl` (RVM:2982) ajoute le lien à la fin puis coupe la liste à 32 (`MidiMapping.MAX`).
 - Acceptation : au-delà de 32 boutons, l’appli dit qu’il faut en retirer un.
 - Test rouge : `Cherche18RythmeGardesTest#theThirtyThirdKnobIsLinkedOrSaidRefused` (témoin vert : `Cherche18RythmeGardesTest#control_theThirtySecondKnobIsLinked`)
+
+### C18-rythme-137 (gêne) La première des huit pistes supprimée, « Ajouter une piste » refuse encore
+- Écran : Instruments, « Ajouter une piste ».
+- Gestes : huit pistes ; supprimer la première ; « Ajouter une piste ».
+- Vu : « Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre. », alors qu'on vient d'en supprimer une ; supprimer n'importe quelle autre piste marche.
+- Cause : `addTrack` (PM/Tracks.kt:131) rend rien quand les places 1 à 7 sont prises, et la réutilisation de la première place (`firstTrackDeleted`, RVM:1206 et 1229) n'est regardée qu'après ; même ordre à RVM:7259 et 7414 et dans A/remix/StemBoardRouter.kt:269.
+- Acceptation : après avoir supprimé une piste, n'importe laquelle des huit, on peut en ajouter une.
+- Test rouge : `Cherche18RythmeJumeauxTest#aTrackIsAddedAfterTheFirstOfEightIsDeleted` (témoin vert : `#control_aTrackIsAddedAfterAnotherOfEightIsDeleted`).
+
+### C18-rythme-138 (gêne) « Ou le son d'un pad de batterie » pose le fichier entier sur le pad du Live
+- Écran : Live, réglages d'un pad vide.
+- Gestes : un pad de batterie qui joue une tranche d'une boucle ; pad du Live, choisir ce pad de batterie.
+- Vu : le pad du Live joue la boucle entière, pas la tranche ; « Jouer au clavier » et « Garder ce son » du même pad donnent bien la tranche.
+- Cause : `liveFromDrumPad` (RVM:1112) ne copie que le fichier et le nom ; ses jumelles `padToKeyboard` (RVM:3083) et `keepPadInLibrary` (RVM:3111) coupent du début à la fin réglés.
+- Acceptation : le pad du Live joue ce que joue le pad de batterie : même début, même fin.
+- Test rouge : `Cherche18RythmeJumeauxTest#aCutPadGoesToTheLiveCut` (témoin vert : `#control_aWholePadGoesToTheLiveWhole`).
+
+### C18-rythme-139 (grave) Ajouter une piste sur une partie longue allonge les parties courtes dès qu’on les regarde
+- Écran : Instruments, puis le morceau.
+- Gestes : partie A de 8 mesures, partie B d’une mesure ; sur A, ajouter une piste vide ; toucher B, ou lancer le morceau.
+- Vu : B dure 8 mesures au lieu d’une, le morceau et l’export s’allongent d’autant, sans aucune retouche.
+- Cause : `addTrack` (PM/Tracks.kt:134) donne à la piste vide la plus longue longueur ; `showing` (PM/Scenes.kt:297) fait hériter cette longueur à la partie montrée, qui n'a pas la piste, puis l'écrit ; la lecture passe par là aussi (`switchScene`, RVM:4295). « Ma mélodie » du Mode simple (PM/SimpleMelody.kt:28) écrit la même longueur partout.
+- Acceptation : ajouter une piste ne change la longueur d'aucune partie, ni tout de suite ni en écoutant.
+- Test rouge : `Cherche18RythmeModelParcoursTest#aShortPartStaysShortOnceATrackWasAddedOnALongOne` (témoin vert : `#control_aShortPartStaysShortWhenLookedAt`).
+
+### C18-rythme-140 (gêne) Mesure changée pendant le morceau : la partie suivante joue encore dans l’ancienne
+- Écran : Réglages du morceau, « Suivre » éteint.
+- Gestes : lancer le morceau, « Suivre » éteint ; pendant la première partie, passer de 4/4 à 3/4.
+- Vu : la partie suivante joue tout son tour avec ses boucles de 16 pas sous un métronome à 3 temps ; elle se remet au passage d’après.
+- Cause : `setBeatsPerBar` (RVM:3845) appelle `syncEngine`, qui n'envoie que la partie en cours ; la suivante, déjà en attente dans le moteur, n'est pas renvoyée (`stageSongPart`, RVM:4436).
+- Acceptation : la partie suivante joue dans la mesure choisie, dès son premier temps.
+- Test rouge : `Cherche18RythmeParcoursTest#aNewMetreReachesTheNextPart` (témoin vert : `#control_aNextPartChangedReachesTheEngine`).
+
+### C18-rythme-141 (gêne) « Supprimer la piste » de la 303 ou de la première piste : on l’entend encore toute la partie suivante
+- Écran : Instruments, pendant le morceau.
+- Gestes : 303 (ou première piste) écrite seulement dans la deuxième partie ; lancer le morceau ; pendant la première partie, supprimer la piste.
+- Vu : l’appli dit « supprimée », puis la piste joue pendant tout le tour de la deuxième partie.
+- Cause : `removeAcidLine` (RVM:1302) et `removeFirstTrack` (RVM:1282) poussent la partie en cours, jamais celle qui attend dans le moteur ; une piste ajoutée, elle, est coupée par `setTrackOn`.
+- Acceptation : une piste supprimée ne s’entend plus, dans aucune partie.
+- Test rouge : `Cherche18RythmeParcoursTest#theAcidLineRemovedIsGoneFromTheNextPart`, `#theFirstTrackRemovedIsGoneFromTheNextPart` (même témoin que le 140).
+
+### C18-rythme-142 (gêne) Une version remise après un changement de mesure revient avec ses boucles dans l’ancienne mesure
+- Écran : Structure, « Versions ».
+- Gestes : morceau en 4/4 gardé dans les versions par une prise du Live ; passer en 3/4 ; remettre l’ancienne version.
+- Vu : chaque partie d’une mesure en dure deux et le rythme glisse contre les temps.
+- Cause : `withBeatsPerBar` (PM/Scenes.kt:529) convertit les scènes, pas `songVersions` ; `SongVersion` (PM/SongVersions.kt:12) ne note pas sa mesure et `restoreVersion` (ligne 110) la remet telle quelle.
+- Acceptation : une version remise joue dans la mesure du morceau : une mesure reste une mesure.
+- Test rouge : `Cherche18RythmeModelParcoursTest#aVersionPutBackFollowsTheNewMetre` (témoin vert : `#control_theSongFollowsTheNewMetre`).
+
+### C18-rythme-143 (détail) Essayer 5/4 puis revenir à 4/4 raccourcit une 303 de 8 mesures à 6
+- Écran : Réglages du morceau, la mesure.
+- Gestes : 303 de 8 mesures ; 5/4 ; 4/4.
+- Vu : la 303 ne fait plus que 6 mesures et tourne décalée contre le reste.
+- Cause : `withBeatsPerBar` (PM/Scenes.kt:529) coupe la longueur au maximum à l'aller, et le retour repart de la longueur coupée : 128, 120, 96 pas ; même calcul pour les notes et la batterie de 16 mesures.
+- Acceptation : essayer une mesure puis revenir rend toutes les mesures d’avant, comme avec 3/4.
+- Test rouge : `Cherche18RythmeModelParcoursTest#fiveFourTriedGivesTheBarsBack` (témoin 3/4 vert : `#control_threeFourTriedGivesTheBarsBack`).
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -1095,4 +1151,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 10 graves, 79 gênes, 44 détails, 16 soupçons
+Total : 11 graves, 83 gênes, 46 détails, 16 soupçons

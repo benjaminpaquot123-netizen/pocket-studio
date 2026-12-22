@@ -97,6 +97,7 @@ class RepTuto3GridTest {
      */
     private fun everyNumberIsReadable(font: Float, project: Project = Project()) {
         grid(tuto = true, LayoutDirection.Ltr, font, project)
+        for (step in 0 until 16) compose.onNodeWithTag("cell_no_$step", useUnmergedTree = true).assertExists()
         val faint = LayoutScan.scan(compose, compose.density.density, setOf(LayoutScan.Kind.CONTRAST)).filter { it.what.toIntOrNull() in 1..16 }
         assertTrue("numbers too faint: $faint", faint.isEmpty())
     }

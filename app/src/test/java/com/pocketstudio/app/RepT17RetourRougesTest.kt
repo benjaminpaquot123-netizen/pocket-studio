@@ -28,6 +28,7 @@ import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.app.ui.AppRoot
+import com.pocketstudio.app.synth.NotesView
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
@@ -35,6 +36,7 @@ import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -173,6 +175,40 @@ class RepT17RetourRougesTest {
         setup(on("rhythm") && !shell.has("timeline_grid"), "l'écran de la partie ne s'ouvre pas")
         back()
         assertTrue("T17-09 : écran de la partie ouvert d'un bloc de la Timeline, le retour ne rend pas la Timeline ; à l'écran : ${seen()}", on("timeline_grid"))
+    }
+
+    /** T17-09, a melody's block: its Notes are what the block opened, one Retour gives the timeline back. */
+    @Test
+    fun t17_09_backFromTheNotesOfABlockGivesTheTimelineBack() {
+        h.start()
+        openNotesFromTheTimeline()
+        back()
+        assertTrue("T17-09 : notes ouvertes d'un bloc de la Timeline, le retour ne rend pas la Timeline ; à l'écran : ${seen()}", on("timeline_grid"))
+    }
+
+    /** The Notes opened again by hand close first (F131), then the timeline. */
+    @Test
+    fun t17_09_notesReopenedByHandCloseBeforeTheTimelineComesBack() {
+        h.start()
+        openNotesFromTheTimeline()
+        tap("mode_keyboard")
+        tap("mode_notes")
+        setup(NotesView.shown, "les notes ne se rouvrent pas")
+        back()
+        assertTrue("T17-09 : notes rouvertes à la main, le retour ne ferme pas les notes ; à l'écran : ${seen()}", !NotesView.shown && !shell.has("timeline_grid"))
+        back()
+        assertTrue("T17-09 : le second retour ne rend pas la Timeline ; à l'écran : ${seen()}", on("timeline_grid"))
+    }
+
+    private fun openNotesFromTheTimeline() {
+        tap("tab_Structure")
+        setup(on("timeline_grid"), "la Timeline n'est pas là")
+        val key = "inst:" + h.vm.project.value.instrumentTracks.first().id
+        val at = h.clip(1, key)
+        val origin = compose.onNodeWithTag("timeline_grid").fetchSemanticsNode().boundsInRoot.topLeft
+        compose.onNodeWithTag("timeline_grid").performTouchInput { doubleClick(at - origin) }
+        settle()
+        setup(NotesView.shown && !shell.has("timeline_grid"), "les notes du bloc ne s'ouvrent pas")
     }
 
     /** T17-10: « Voir le potard » of a curve of the acid line. */

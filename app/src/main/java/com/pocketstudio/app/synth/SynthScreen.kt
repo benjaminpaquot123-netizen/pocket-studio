@@ -212,8 +212,10 @@ fun SynthScreen(
     // Tour 6, seat A b (P1): a touch on « Notes » asks the grid to frame every note played (not only bar 1), once: the
     // request is the touch's, not the grid's (fresh review: it came back framed again from another tab, the zoom lost).
     var notesAsked by remember { mutableStateOf(false) }
-    // T17-33: the same touch, on a phone held upright, brings the grid itself on the screen (it began under the middle).
+    // T17-33: the same touch, on a phone held upright, brings the grid itself on the screen (it began under the middle),
+    // its own tools at the page's top: scrolled past them, « Zoom − + » was out of the finger's reach.
     var gridAsked by remember { mutableStateOf(false) }
+    val rollTools = remember { BringIntoViewRequester() }
     val pickMode: (Boolean) -> Unit = { notes -> showNotes = notes; gridAsked = notes; if (notes) notesAsked = true }
     // Tour 10, F131: Back closes the Notes view first (the keys come back), the screen is left on the next one.
     androidx.activity.compose.BackHandler(enabled = backOn && notes != null && showNotes) { pickMode(false) }
@@ -353,13 +355,15 @@ fun SynthScreen(
                     if (!gridAsked) return@LaunchedEffect
                     if (toGrid) {
                         kotlinx.coroutines.delay(120)
-                        rollRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, -toolsRoom, 1f, rollTall.toFloat()))
+                        // A page high from the first row of tools: that row comes to the page's top.
+                        rollTools.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0]))
                     }
                     gridAsked = false
                 }
                 NeonCard {
                     PianoRoll(
                         notes.clip, notes.ghosts, notes.playStep, notes.actions,
+                        modifier = Modifier.bringIntoViewRequester(rollTools),
                         gridHeight = rollHeight,
                         frameAllAsked = notesAsked, framed = { notesAsked = false },
                         harmony = notes.harmony,
@@ -639,9 +643,14 @@ private fun KeyboardCard(
 ) {
     NeonCard(modifier = modifier) {
         // MISC-12: at 200 % the title and « Octave 4 » do not hold on one line: the octave goes under it, whole.
-        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(if (chordPads) tr("Pads d'accords") else tr("Clavier"), help = keyboardHelp(harmony, chordPads), foldKey = "Clavier")
-            OctaveControl(octave, actions)
+        // Taille 130 % on a phone: eleven dp short of one line. The second line would cost the keys 28 dp above the
+        // thumb's bar: the selector is drawn tight there first.
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val tight = maxWidth < TIGHT_OCTAVE
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+                SectionLabel(if (chordPads) tr("Pads d'accords") else tr("Clavier"), help = keyboardHelp(harmony, chordPads), foldKey = "Clavier")
+                OctaveControl(octave, actions, tight)
+            }
         }
         if (simple && !keysAbove) Box(keysModifier) {
             if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
@@ -913,14 +922,19 @@ private fun ModeSwitch(
     }
 }
 
+/** Under this width, the keyboard's card draws its octave selector tight (a phone at Taille 130 %: 261 dp). */
+private val TIGHT_OCTAVE = 290.dp
+
 @Composable
-internal fun OctaveControl(octave: Int, actions: SynthActions) {
+internal fun OctaveControl(octave: Int, actions: SynthActions, tight: Boolean = false) {
     // − Octave 4 + in one dark capsule, like a hardware selector. The number follows Réglages ›
     // Notation: the keyboard starting on middle C is "Octave 3" in Do Ré Mi, "Octave 4" in C D E.
     val english = SettingsStore.state.collectAsState().value.englishNotes
     Row(
         Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.25f)),
         verticalAlignment = Alignment.CenterVertically,
+        // Tight: the word goes over the empty edge of − and + (15 dp around each sign), which stay 48 dp to the finger.
+        horizontalArrangement = Arrangement.spacedBy(if (tight) (-8).dp else 0.dp),
     ) {
         IconButton(onClick = { actions.shiftOctave(-1) }, modifier = Modifier.size(48.dp)) {
             Icon(Icons.Filled.Remove, contentDescription = tr("Octave plus bas"), modifier = Modifier.size(18.dp))

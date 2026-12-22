@@ -1,0 +1,8 @@
+# REP-TUTO-PARTIES : décisions (2026-12-22)
+
+- Chaque partie du morceau a son étape d'écoute au chapitre « Comprendre les parties », dans l'ordre du morceau ; une partie qui revient sous le même nom compte une fois, à sa première place. Raison : RET-326 et RET-327, l'Intro 2 et la Montée passées. Retour arrière : retirer les étapes `map_*` ajoutées dans `tutos/*.json` et leurs identifiants dans `pro-step-ids.txt`.
+- Une partie absente du morceau n'a pas d'étape : pas de Montée dans detroit, industrial_techno et retro_techno, pas d'Intro 2 dans house. La fiche les citait ; son point 3 interdit une étape pour une partie absente.
+- Parties groupées exprès, laissées avec l'étape qui les nomme : Faux drop (hard_techno), Drop B (industrial_techno), Mini-break (retro_techno), tous trois dans `map_phrases` ; Drop B (tech_house) dans `map_halves`.
+- Techno : le Drop 2 et la Fin restent sans étape. Raison : `RepTuto1PartsInOrderTest`, hors de la fiche, veut `map_phrases` juste après la Montée. L'exception est écrite dans `RepTutoPartiesTest` (`waiting`) ; elle part avec ce test ancien.
+- L'Intro 2, et les parties sans scène à elles, s'écoutent par leurs briques (`parts:`, les mêmes que l'étape « À toi : crée… »), pas par `part:`. Raison : `part:Intro 2` joue la scène de l'Intro, sans les briques que le texte annonce. Prix : sur la carte du morceau, aucun bloc ne s'allume seul pendant ces étapes (`TutoPanel.kt`, hors de la fiche). Même changement pour l'Intro 2 de techno, qui avait ce défaut. Retour arrière : remettre `part:`.
+- Trap et drill : le Refrain passe avant le Couplet, comme dans leur morceau.

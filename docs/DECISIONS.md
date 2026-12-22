@@ -2107,3 +2107,4 @@
 - 2026-12-22 : REP-BANC-SIEGES a coûté 23,01 $ pour 6 défauts, au-dessus du seuil. Raison : lot du banc, un self-test complet et une relecture neuve pour les deux graves du tour 16. La taille des lots ne change pas. Retour arrière : couper les lots du banc à 4 défauts.
 - 2026-12-22 · lot « t17-reprise » (rep) : 3 décision(s) dans `docs/decisions/rep-t17-reprise.md`
 - 2026-12-22 · lot « banc-sieges » (rep) : 5 décision(s) dans `docs/decisions/rep-banc-sieges.md`
+- 2026-12-22 · lot « guide » (rep) : 4 décision(s) dans `docs/decisions/rep-guide.md`

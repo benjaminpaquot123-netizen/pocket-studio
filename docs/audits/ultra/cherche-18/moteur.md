@@ -28,3 +28,19 @@ Rouges joués (`cherche18_moteur_tests.inc`) :
 Écartés, test vert : 808 refrappée (pas de clic), même touche du synthé refrappée plus doucement (pas de clic).
 Mesuré, rouge à écrire : réglages d'effet en escalier sous une courbe (`Effects.cpp:1361`, `Engine.cpp:1467`).
 Candidats lus, à prouver : Distorsion « Type », Écrêteur « Douceur », Arrêt de bande et Frein relâchés, Auto-pan lent, macro Couleur, queue de réverbe gelée ; stem coupé qui fuit au départ (`StemPlayer.cpp:394`), pad « une fois » impossible à couper (`ClipLauncher.cpp:46`), clip décalé après ■ (`AudioTracks.cpp:183`), clip parti en son milieu, bouts de stem qui se recouvrent ; côté appli : fréquence du fichier ignorée par `PadBounce.kt:39` et `RhythmViewModel.kt:2806`, « Tout couper » oublié dans la prise, `AudioEdits.kt:101`, `Headphones.kt:26`, `Challenge.kt:336`, `PcmPlayer.kt:19`, `LatencyViewModel.kt:58`.
+
+### Passe 1, effets, morceau, pistes audio, pads (tests rouges joués)
+- `ExtraEffects.cpp:82-126`, `DriveShaper.h:184-192` : « Type » de la distorsion tourné en jouant : crête 224 au lieu de 0,56. `testDistortionTypeTurnedHasNoBurst`
+- `Effects.cpp:698-736` : « Douceur » de l'écrêteur : crête 1,57 au lieu de 0,9. `testClipperSoftnessTurnedHasNoBurst`
+- `ExtraEffects.cpp:475-495` : « Arrêt de bande » relâché avant la fin : saut 0,43 (pas naturel 0,0145). `testTapeStopLetGoEarlyDoesNotClick`
+- `LiveEffects.cpp:483-501,615-628` : « Frein » relâché tôt, clac à la reprise : 0,437 (0,016). `testBrakeLetGoEarlyDoesNotClick`
+- `Effects.cpp:1346-1359`, `ExtraEffects.cpp:156-185` : auto-pan d'une mesure : +48 / −48 / 0 dB droite-gauche selon le moment de ▶. `testSlowAutoPanStartsOnTheSameSide`
+- `Effects.cpp:425-464` : macro « Couleur » d'un côté à l'autre : saut 0,555. `testColourMacroAcrossTheMiddleDoesNotClick`
+- `Effects.cpp:1361-`, `Engine.cpp:1435-1495` : bouton d'effet mené par une courbe : grésil −26 à −51 dB, volume −94, bouton immobile −102 à −133. `testEffectKnobCurvesHaveNoSteps`
+- `StemPlayer.cpp:172-179,394-402,459-465` : piste coupée du morceau : 0,389 dans les 100 premières ms. `testMutedSongTrackIsSilentFromTheStart`
+- `StemPlayer.cpp:356-392` : morceau posé sur un autre : saut 0,495. `testSongPieceOverAnotherDoesNotClick`
+- `ClipLauncher.cpp:46-51,124-152` : pad « une fois » retapé, puis « Tout couper » et ■ : joue encore (0,40). `testStopAllSilencesARetappedOneShot`
+- `AudioTracks.cpp:175,183-188` : prise décalée, ■ avant son début : elle éclate après l'arrêt (0,40). `testShiftedClipStaysSilentAfterStop`
+- `AudioTracks.cpp:137-163` : ▶ au milieu d'une prise : saut plein. `testClipPickedUpInItsMiddleDoesNotClick`
+- `AudioTracks.cpp:77,190` : tempo baissé sous une boucle : coupure sèche. `testLoopUnderALowerTempoDoesNotClick`
+- `AudioTracks.cpp:96` : volume d'une prise : marche de 0,20. `testClipVolumeGlides`

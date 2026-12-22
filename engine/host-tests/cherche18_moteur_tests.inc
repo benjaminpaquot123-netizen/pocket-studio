@@ -192,46 +192,6 @@ void testHigh808NotesAreInTune() {
     }
 }
 
-/** An 808 struck again while it sounds does not click (same length of block, any point of the wave). */
-void testRestruck808DoesNotClick() {
-    float worst = 0.0f, usual = 0.0f;
-    for (int k = 0; k < 8; ++k) {
-        ps::Engine engine(kRate);
-        use808(engine);
-        engine.post({ps::CommandType::SynthNoteOn, 0.9f, 33});
-        const auto first = renderOut(engine, 14400 + k * 109, 109);  // 55 Hz: 873 frames a turn, eight places in it
-        engine.post({ps::CommandType::SynthNoteOn, 0.9f, 33});
-        const auto again = renderOut(engine, 4800);
-        usual = std::max(usual, biggestStep(first, 0, first.size() / 2));
-        usual = std::max(usual, biggestStep(again, 64, 4800));
-        worst = std::max(worst, std::fabs(again[0] - first[first.size() - 2]));
-        worst = std::max(worst, biggestStep(again, 1, 64));
-    }
-    std::printf("  biggest step of the wave %.4f, at the second strike %.4f\n", usual, worst);
-    CHECK(worst < usual * 2.0f);
-}
-
-/** A key struck again softly while it sounds does not click (the level glides to the new force). */
-void testSofterSameNoteDoesNotClick() {
-    float worst = 0.0f, usual = 0.0f;
-    for (int k = 0; k < 8; ++k) {
-        ps::Engine engine(kRate);
-        plainSine(engine);
-        engine.post({ps::CommandType::SynthParam, 0.6f, ps::Synth::AmpRelease});
-        engine.post({ps::CommandType::SynthNoteOn, 1.0f, 45});
-        renderOut(engine, 24000 + k * 55, 55);
-        engine.post({ps::CommandType::SynthNoteOff, 0.0f, 45});
-        const auto first = renderOut(engine, 1024);
-        engine.post({ps::CommandType::SynthNoteOn, 0.1f, 45});
-        const auto again = renderOut(engine, 9600);
-        usual = std::max(usual, biggestStep(first, 0, 1024));
-        worst = std::max(worst, std::fabs(again[0] - first[first.size() - 2]));
-        worst = std::max(worst, biggestStep(again, 1, 256));
-    }
-    std::printf("  biggest step of the wave %.4f, at the second strike %.4f\n", usual, worst);
-    CHECK(worst < usual * 2.0f);
-}
-
 /** With Glide, letting go of the second key goes back to the first one, still held (as the 808 does). */
 void testGlideGoesBackToTheKeyStillHeld() {
     ps::Engine engine(kRate);
@@ -263,6 +223,358 @@ void testShortTapOnThe303LetsGo() {
     CHECK(level[0] < std::max(1e-3f, level[1] * 2.0f));
 }
 
+/** One effect of its own class on a held tone, [change] at frame [at] (blocks of 64): the left channel. */
+template <typename Fx, typename Change>
+std::vector<float> toneThrough(Fx& fx, float hz, float level, int at, int frames, Change change) {
+    std::vector<float> l(static_cast<size_t>(frames)), r;
+    for (int i = 0; i < frames; ++i) l[static_cast<size_t>(i)] = level * std::sin(6.2831853f * hz * static_cast<float>(i) / kRate);
+    r = l;
+    for (int pos = 0; pos < frames;) {
+        if (pos == at) change();
+        int n = std::min(64, frames - pos);
+        if (pos < at) n = std::min(n, at - pos);
+        fx.process(l.data() + pos, r.data() + pos, n);
+        pos += n;
+    }
+    return l;
+}
+
+float jumpIn(const std::vector<float>& v, int from, int to) {
+    float p = 0.0f;
+    for (int i = std::max(1, from); i < to; ++i) p = std::max(p, std::fabs(v[static_cast<size_t>(i)] - v[static_cast<size_t>(i - 1)]));
+    return p;
+}
+
+float loudestIn(const std::vector<float>& v, int from, int to) {
+    float p = 0.0f;
+    for (int i = from; i < to; ++i) p = std::max(p, std::fabs(v[static_cast<size_t>(i)]));
+    return p;
+}
+
+/** Turning « Type » of the distortion while it plays gives no burst. */
+void testDistortionTypeTurnedHasNoBurst() {
+    float still = 0.0f, worst = 0.0f;
+    for (int k = 0; k < 24; ++k) {
+        for (const float to : {0.3f, 0.6f, 0.9f}) {
+            ps::Distortion fx;
+            fx.prepare(kRate);
+            fx.setParam(0, 0.45f);
+            fx.setParam(1, 0.6f);
+            fx.setParam(2, 0.0f);
+            fx.setParam(3, 1.0f);
+            const int at = 24000 + k * 20;
+            const auto out = toneThrough(fx, 100.0f, 0.5f, at, 48000, [&] { fx.setParam(2, to); });
+            still = std::max({still, loudestIn(out, 12000, at), loudestIn(out, 40000, 48000)});
+            worst = std::max(worst, loudestIn(out, at, at + 960));
+        }
+    }
+    std::printf("  loudest with a type held %.3f, just after a turn %.3f\n", still, worst);
+    CHECK(worst < still * 1.5f);
+}
+
+/** Moving « Douceur » of the soft clipper while it plays gives no burst. */
+void testClipperSoftnessTurnedHasNoBurst() {
+    float still = 0.0f, worst = 0.0f;
+    for (int k = 0; k < 24; ++k) {
+        for (const auto& [from, to] : {std::pair<float, float>{0.0f, 1.0f}, {1.0f, 0.0f}, {0.5f, 0.55f}}) {
+            ps::SoftClipper fx;
+            fx.prepare(kRate);
+            fx.setParam(0, 0.5f);
+            fx.setParam(1, from);
+            const int at = 24000 + k * 20;
+            const auto out = toneThrough(fx, 100.0f, 0.9f, at, 48000, [&] { fx.setParam(1, to); });
+            still = std::max({still, loudestIn(out, 12000, at), loudestIn(out, 40000, 48000)});
+            worst = std::max(worst, loudestIn(out, at, at + 960));
+        }
+    }
+    std::printf("  loudest with the knob held %.3f, just after a move %.3f\n", still, worst);
+    CHECK(worst < still * 1.5f);
+}
+
+/** « Arrêt de bande » let go before the tape has stopped: back to the music without a click. */
+void testTapeStopLetGoEarlyDoesNotClick() {
+    float worst = 0.0f, tone = 0.0f;
+    for (int k = 0; k < 16; ++k) {
+        ps::TapeStop fx;
+        fx.prepare(kRate);
+        fx.setParam(1, 1.0f);
+        fx.setParam(2, 0.5f);
+        const int at = 48000 + k * 14;
+        std::vector<float> l(72000), r;
+        for (size_t i = 0; i < l.size(); ++i) l[i] = 0.5f * std::sin(6.2831853f * 220.0f * static_cast<float>(i) / kRate);
+        r = l;
+        tone = jumpIn(l, 0, 48000);
+        for (int pos = 0; pos < 72000;) {
+            if (pos == 24000) fx.setParam(0, 1.0f);
+            if (pos == at) fx.setParam(0, 0.0f);
+            int n = std::min(64, 72000 - pos);
+            if (pos < 24000) n = std::min(n, 24000 - pos);
+            else if (pos < at) n = std::min(n, at - pos);
+            fx.process(l.data() + pos, r.data() + pos, n);
+            pos += n;
+        }
+        worst = std::max(worst, jumpIn(l, at - 10, at + 200));
+    }
+    std::printf("  the tone's own step %.4f, when it is let go %.4f\n", tone, worst);
+    CHECK(worst < tone * 4.0f);
+}
+
+/** Live « Frein » with a restart, let go before the halt: no click where it restarts. */
+void testBrakeLetGoEarlyDoesNotClick() {
+    using P = ps::PerformanceFx;
+    constexpr int step = 6000;
+    float worst = 0.0f, tone = 0.0f;
+    for (int k = 0; k < 8; ++k) {
+        ps::PerformanceFx fx;
+        fx.prepare(kRate);
+        fx.setStepFrames(step);
+        fx.setParam(P::BrakeLength, 5.5f / 6.0f);   // 8 beats
+        fx.setParam(P::BrakeRestart, 3.5f / 4.0f);  // restart over a beat
+        fx.setParam(P::Grid, 0.9f);
+        fx.setClock(true);
+        std::vector<float> l(step * 16), r;
+        const float hz = 220.0f + 3.0f * static_cast<float>(k);
+        for (size_t i = 0; i < l.size(); ++i) l[i] = 0.5f * std::sin(6.2831853f * hz * static_cast<float>(i) / kRate);
+        r = l;
+        tone = std::max(tone, jumpIn(l, 0, 6000));
+        for (int pos = 0; pos < step * 16; pos += 250) {
+            if (pos == step + 250) fx.setParam(P::TapeStop, 1.0f);
+            if (pos == step * 7) fx.setParam(P::TapeStop, 0.0f);
+            if (pos % step == 0) fx.onStep(0, pos / step, 16);
+            fx.process(l.data() + pos, r.data() + pos, 250);
+        }
+        worst = std::max(worst, jumpIn(l, step * 8 - 50, step * 8 + 50));
+    }
+    std::printf("  the tone's own step %.4f, at the restart line %.4f\n", tone, worst);
+    CHECK(worst < tone * 4.0f);
+}
+
+/** Auto-pan over a bar: the same side at every start of the song, whatever was heard before. */
+void testSlowAutoPanStartsOnTheSameSide() {
+    std::vector<float> side;
+    for (const int idle : {0, 36000, 72000}) {
+        ps::Engine engine(kRate);
+        plainSine(engine);
+        const int slot = 2 * ps::Mixer::kInserts;
+        engine.post({ps::CommandType::SetInsertType, 0.0f, slot, ps::InsertSlot::AutoPanFx});
+        engine.post({ps::CommandType::SetInsertParam, 0.25f, slot, 0});  // a bar
+        engine.post({ps::CommandType::SetInsertParam, 1.0f, slot, 1});
+        engine.post({ps::CommandType::SynthNoteOn, 0.9f, 69});
+        renderOut(engine, 4800 + idle);
+        engine.post({ps::CommandType::SetTransport, 1.0f});
+        const auto out = renderOut(engine, 48000);
+        float l = 0.0f, r = 0.0f;
+        for (size_t i = 22000; i < 26000; ++i) {
+            l = std::max(l, std::fabs(out[i * 2]));
+            r = std::max(r, std::fabs(out[i * 2 + 1]));
+        }
+        side.push_back(20.0f * std::log10((r + 1e-6f) / (l + 1e-6f)));
+        std::printf("  play pressed after %d frames: a beat in, right over left %.1f dB\n", idle, side.back());
+    }
+    CHECK(std::fabs(side[1] - side[0]) < 1.0f);
+    CHECK(std::fabs(side[2] - side[0]) < 1.0f);
+}
+
+/** The « Couleur » macro sent from one side to the other (a curve): no click. */
+void testColourMacroAcrossTheMiddleDoesNotClick() {
+    float worst = 0.0f, tone = 0.0f;
+    for (int k = 0; k < 16; ++k) {
+        ps::TrackMacros fx;
+        fx.prepare(kRate);
+        fx.set(ps::TrackMacros::Color, 0.1f);
+        const int at = 24000 + k * 30;
+        const auto out = toneThrough(fx, 100.0f, 0.5f, at, 48000, [&] { fx.set(ps::TrackMacros::Color, 0.9f); });
+        tone = std::max({tone, jumpIn(out, 12000, at), jumpIn(out, 40000, 48000)});
+        worst = std::max(worst, jumpIn(out, at - 2, at + 100));
+    }
+    std::printf("  biggest step on either side %.4f, at the change %.4f\n", tone, worst);
+    CHECK(worst < std::max(tone, 0.0066f) * 4.0f);
+}
+
+/** An effect's plain amount knobs moved by a curve: no buzz of steps (the volume's own curve is the measure). */
+void testEffectKnobCurvesHaveNoSteps() {
+    using C = ps::CommandType;
+    // Peak above 8 kHz, dB: two second-order high-passes in a row.
+    const auto hiss = [](const std::vector<float>& v) {
+        const double w0 = 6.283185307 * 8000.0 / kRate, c = std::cos(w0), al = std::sin(w0) / 1.41421356, a0 = 1.0 + al;
+        const double b0 = (1.0 + c) / 2.0 / a0, b1 = -(1.0 + c) / a0, a1 = -2.0 * c / a0, a2 = (1.0 - al) / a0;
+        double z[4] = {}, peak = 0.0;
+        for (size_t i = 0; i < v.size() / 2; ++i) {
+            double x = v[i * 2];
+            for (int k = 0; k < 2; ++k) {
+                const double y = b0 * x + z[k * 2];
+                z[k * 2] = b1 * x - a1 * y + z[k * 2 + 1];
+                z[k * 2 + 1] = b0 * x - a2 * y;
+                x = y;
+            }
+            if (i > 2000) peak = std::max(peak, std::fabs(x));
+        }
+        return 20.0 * std::log10(peak + 1e-9);
+    };
+    // param -1: the strip's volume. still < 0: the curve 0 -> 1 -> 0 over 16 steps, else the knob held there.
+    const auto run = [&](int type, int param, float still) {
+        ps::Engine engine(kRate);
+        const int slot = 2 * ps::Mixer::kInserts;
+        // A soft tone with nothing of its own up there.
+        const std::pair<int, float> soft[] = {{ps::Synth::Osc1Wave, 0.0f}, {ps::Synth::OscMix, 0.0f}, {ps::Synth::Cutoff, 0.35f},
+                                              {ps::Synth::Resonance, 0.0f}, {ps::Synth::FilterEnvAmount, 0.0f},
+                                              {ps::Synth::AmpSustain, 1.0f}, {ps::Synth::NoiseLevel, 0.0f}};
+        for (const auto& [param, value] : soft) engine.post({C::SynthParam, value, param});
+        engine.post({C::SetInsertType, 0.0f, slot, type});
+        if (still >= 0.0f) {
+            engine.post({C::SetInsertParam, still, slot, param});
+        } else {
+            engine.post({C::SetAutomationTarget, 0.0f, 0,
+                         param < 0 ? ps::Automation::pack(ps::Automation::Volume, 2, 0, 0) : ps::Automation::pack(ps::Automation::InsertParam, 2, 0, param)});
+            for (int i = 0; i < 16; ++i) engine.post({C::SetAutomationPoint, static_cast<float>(i < 8 ? i : 16 - i) / 8.0f, 0, i});
+        }
+        engine.post({C::SynthNoteOn, 0.9f, 45});
+        renderOut(engine, kRate);
+        engine.post({C::SetTransport, 1.0f});
+        renderOut(engine, 2 * kRate);
+        return hiss(renderOut(engine, 2 * kRate));
+    };
+    using I = ps::InsertSlot;
+    std::printf("  volume curve: %.1f dB above 8 kHz\n", run(0, -1, -1.0f));
+    CHECK(run(0, -1, -1.0f) < -60.0);
+    const struct { const char* name; int type, param; } knobs[] = {
+        {"saturation, volume", I::Saturation, 3}, {"saturation, mix", I::Saturation, 2}, {"chorus, mix", I::Chorus, 2},
+        {"flanger, mix", I::FlangerFx, 3}, {"phaser, mix", I::PhaserFx, 3}, {"robot, mix", I::RobotFx, 1}, {"distortion, mix", I::DistortionFx, 3},
+        {"echo, mix", I::EchoFx, 3}, {"ping-pong, mix", I::PingPongFx, 3}, {"reverb, mix", I::ReverbFx, 3}, {"clipper, level", I::ClipperFx, 0},
+        {"equaliser, high", I::Eq, 2}, {"filter, resonance", I::Filter, 1}};
+    for (const auto& k : knobs) {
+        const double moved = run(k.type, k.param, -1.0f);
+        const double held = std::max({run(k.type, k.param, 0.0f), run(k.type, k.param, 0.5f), run(k.type, k.param, 1.0f)});
+        std::printf("  %-20s moved %6.1f dB, held %6.1f dB\n", k.name, moved, held);
+        CHECK(moved < std::max(-60.0, held + 12.0));
+    }
+}
+
+ps::StemBundle* flatSong(int frames, int sounding) {
+    std::vector<std::vector<float>> stems(4, std::vector<float>(static_cast<size_t>(frames) * 2, 0.0f));
+    std::fill(stems[static_cast<size_t>(sounding)].begin(), stems[static_cast<size_t>(sounding)].end(), 0.5f);
+    return ps::StemBundle::fromFloat(stems);
+}
+
+/** A song track muted while stopped is not heard when ▶ is pressed. */
+void testMutedSongTrackIsSilentFromTheStart() {
+    ps::Engine engine(kRate);
+    ps::Command c{ps::CommandType::InstallStems};
+    c.stems = flatSong(kRate * 4, 3);
+    engine.post(c);
+    renderOut(engine, 4800);
+    engine.post({ps::CommandType::SetStemParam, 1.0f, 3, ps::StemPlayer::Mute});
+    renderOut(engine, kRate);  // a whole second stopped: time enough
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    const auto out = renderOut(engine, kRate);
+    std::printf("  muted track: first 100 ms %.4f, later %.6f\n", peakOf(out, 0, 9600), peakOf(out, 48000));
+    CHECK(peakOf(out, 48000) < 1e-3f);
+    CHECK(peakOf(out, 0, 9600) < 1e-3f);
+}
+
+/** A piece moved over another one: no click where it starts and ends. */
+void testSongPieceOverAnotherDoesNotClick() {
+    ps::StemPlayer p;
+    p.prepare(kRate);
+    p.install(flatSong(kRate, 0));
+    using F = ps::StemPlayer;
+    const int64_t pieces[2][3] = {{0, 0, 24000}, {8000, 24000, 8000}};
+    for (int i = 0; i < 2; ++i) {
+        p.setClipField(0, i, F::ClipAt, pieces[i][0]);
+        p.setClipField(0, i, F::ClipFrom, pieces[i][1]);
+        p.setClipField(0, i, F::ClipLength, pieces[i][2]);
+    }
+    p.commitClips(0, 2);
+    p.start(0);
+    std::vector<float> l(22000, 0.0f), r(22000, 0.0f);
+    for (int pos = 0; pos < 22000; pos += 250) p.render(l.data() + pos, r.data() + pos, 250);
+    std::printf("  level %.3f, jump where the piece starts %.4f, where it ends %.4f\n", loudestIn(l, 1000, 7000), jumpIn(l, 7800, 8200), jumpIn(l, 15800, 16200));
+    CHECK(loudestIn(l, 1000, 7000) > 0.1f);
+    CHECK(jumpIn(l, 7800, 8200) < 0.02f);
+    CHECK(jumpIn(l, 15800, 16200) < 0.02f);
+}
+
+/** A one-shot pad tapped again then « Tout couper »: silence. */
+void testStopAllSilencesARetappedOneShot() {
+    ps::Engine engine(kRate);
+    std::vector<float> d(static_cast<size_t>(kRate) * 6, 0.4f);
+    ps::Command c{ps::CommandType::InstallClip, 0.0f, 0};
+    c.sample = ps::Sample::create(d.data(), kRate * 6, 1, kRate, kRate);
+    engine.post(c);
+    engine.post({ps::CommandType::SetClipParam, 1.0f, 0, ps::ClipLauncher::OneShot});
+    engine.post({ps::CommandType::SetClipParam, 1.0f, 0, ps::ClipLauncher::Beats});
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    engine.post({ps::CommandType::ToggleClip, 1.0f, 0});
+    const float sounding = peakOf(renderOut(engine, 24000 + 6000), 40000);
+    engine.post({ps::CommandType::ToggleClip, 1.0f, 0});
+    renderOut(engine, 2400);
+    engine.post({ps::CommandType::ToggleClip, 1.0f, -1});
+    engine.post({ps::CommandType::SetTransport, 0.0f});
+    renderOut(engine, 24000);
+    const float after = peakOf(renderOut(engine, 24000));
+    std::printf("  sounding %.4f, half a second after « Tout couper » and stop %.4f\n", sounding, after);
+    CHECK(sounding > 0.05f);
+    CHECK(after < 1e-3f);
+}
+
+void flatClip(ps::Engine& engine, int track, int frames) {
+    std::vector<float> d(static_cast<size_t>(frames), 0.4f);
+    ps::Command c{ps::CommandType::InstallAudioClip, 0.0f, track};
+    c.sample = ps::Sample::create(d.data(), frames, 1, kRate, kRate);
+    engine.post(c);
+}
+
+/** A take shifted later, stopped before its shifted start: nothing is heard after the stop. */
+void testShiftedClipStaysSilentAfterStop() {
+    ps::Engine engine(kRate);
+    flatClip(engine, 0, kRate * 2);
+    engine.post({ps::CommandType::SetAudioClipParam, 14400.0f, 0, ps::AudioTracks::Offset});
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    renderOut(engine, 1024);
+    engine.post({ps::CommandType::SetTransport, 0.0f});
+    const auto out = renderOut(engine, kRate);
+    std::printf("  after the stop: %.4f\n", peakOf(out));
+    CHECK(peakOf(out) < 1e-3f);
+}
+
+/** A song clip picked up in its middle (▶ from a part) comes in without a click. */
+void testClipPickedUpInItsMiddleDoesNotClick() {
+    ps::Engine engine(kRate);
+    flatClip(engine, 0, 6000 * 40);
+    engine.post({ps::CommandType::SetAudioClipParam, 1.0f, 0, ps::AudioTracks::Song});
+    engine.post({ps::CommandType::SetAudioClipParam, 4.0f, 0, ps::AudioTracks::Start});
+    engine.post({ps::CommandType::SetTransport, 1.0f, 0, 12});
+    const auto out = renderOut(engine, 24000);
+    std::printf("  level %.4f, biggest step %.4f\n", peakOf(out, 24000), biggestStep(out, 0, 24000));
+    CHECK(peakOf(out, 24000) > 0.05f);
+    CHECK(biggestStep(out, 0, 24000) < peakOf(out, 24000) * 0.1f);
+}
+
+/** The tempo lowered under a loop on an audio track: it does not end in a click. */
+void testLoopUnderALowerTempoDoesNotClick() {
+    ps::Engine engine(kRate);
+    flatClip(engine, 0, 6000 * 16);
+    engine.post({ps::CommandType::SetAudioClipParam, 16.0f, 0, ps::AudioTracks::LoopSteps});
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    renderOut(engine, 6000 * 12);
+    engine.post({ps::CommandType::SetTempo, 90.0f});
+    const auto out = renderOut(engine, 8000 * 4 - 1000);  // to just before the next pass
+    std::printf("  level %.4f, biggest step %.4f\n", peakOf(out), biggestStep(out, 0, out.size() / 2));
+    CHECK(biggestStep(out, 0, out.size() / 2) < peakOf(out) * 0.1f);
+}
+
+/** The volume of an audio track's clip moved while it plays: a glide, not a step. */
+void testClipVolumeGlides() {
+    ps::Engine engine(kRate);
+    flatClip(engine, 0, kRate * 4);
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    const float level = peakOf(renderOut(engine, 24000), 24000);
+    engine.post({ps::CommandType::SetAudioClipParam, 0.5f, 0, ps::AudioTracks::Gain});
+    const auto out = renderOut(engine, 12000);
+    std::printf("  level %.4f, biggest step when the volume is halved %.4f\n", level, biggestStep(out, 0, 12000));
+    CHECK(biggestStep(out, 0, 12000) < level * 0.1f);
+}
+
 }  // namespace cherche18
 
 #define PS_CHERCHE18_TESTS \
@@ -272,7 +584,19 @@ void testShortTapOnThe303LetsGo() {
     {"arpeggio_stays_on_the_beat_with_swing", cherche18::testArpeggioStaysOnTheBeatWithSwing}, \
     {"pitch_wheel_bends_a_held_808", cherche18::testPitchWheelBendsAHeld808}, \
     {"high_808_notes_are_in_tune", cherche18::testHigh808NotesAreInTune}, \
-    {"restruck_808_does_not_click", cherche18::testRestruck808DoesNotClick}, \
-    {"softer_same_note_does_not_click", cherche18::testSofterSameNoteDoesNotClick}, \
     {"glide_goes_back_to_the_key_still_held", cherche18::testGlideGoesBackToTheKeyStillHeld}, \
-    {"short_tap_on_the_303_lets_go", cherche18::testShortTapOnThe303LetsGo},
+    {"short_tap_on_the_303_lets_go", cherche18::testShortTapOnThe303LetsGo}, \
+    {"distortion_type_turned_has_no_burst", cherche18::testDistortionTypeTurnedHasNoBurst}, \
+    {"clipper_softness_turned_has_no_burst", cherche18::testClipperSoftnessTurnedHasNoBurst}, \
+    {"tape_stop_let_go_early_does_not_click", cherche18::testTapeStopLetGoEarlyDoesNotClick}, \
+    {"brake_let_go_early_does_not_click", cherche18::testBrakeLetGoEarlyDoesNotClick}, \
+    {"slow_auto_pan_starts_on_the_same_side", cherche18::testSlowAutoPanStartsOnTheSameSide}, \
+    {"colour_macro_across_the_middle_does_not_click", cherche18::testColourMacroAcrossTheMiddleDoesNotClick}, \
+    {"effect_knob_curves_have_no_steps", cherche18::testEffectKnobCurvesHaveNoSteps}, \
+    {"muted_song_track_is_silent_from_the_start", cherche18::testMutedSongTrackIsSilentFromTheStart}, \
+    {"song_piece_over_another_does_not_click", cherche18::testSongPieceOverAnotherDoesNotClick}, \
+    {"stop_all_silences_a_retapped_one_shot", cherche18::testStopAllSilencesARetappedOneShot}, \
+    {"shifted_clip_stays_silent_after_stop", cherche18::testShiftedClipStaysSilentAfterStop}, \
+    {"clip_picked_up_in_its_middle_does_not_click", cherche18::testClipPickedUpInItsMiddleDoesNotClick}, \
+    {"loop_under_a_lower_tempo_does_not_click", cherche18::testLoopUnderALowerTempoDoesNotClick}, \
+    {"clip_volume_glides", cherche18::testClipVolumeGlides},

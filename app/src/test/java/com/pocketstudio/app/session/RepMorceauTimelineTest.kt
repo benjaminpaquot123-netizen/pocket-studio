@@ -90,14 +90,17 @@ class RepMorceauTimelineTest {
     @Test
     @Config(qualifiers = "w400dp-h890dp-xxhdpi")
     fun theOpeningZoomDrawsTheNotesNotABand() {
-        val p = Project(synthNotes = NoteClip(16, listOf(Note(0, 48, 48), Note(96, 48, 72)))).sanitized().copy(song = List(8) { SongPart(0, 1) }).sanitized()
+        val p = Project(synthNotes = NoteClip(16, listOf(Note(0, 96, 48), Note(192, 96, 72)))).sanitized().copy(song = List(8) { SongPart(0, 1) }).sanitized()
         show(p, 14.dp)
         val px = compose.onNodeWithTag("timeline_grid").captureToImage().toPixelMap()
         val bar = 14 * compose.density.density
-        // The low note is on the first beat, the high one on the third: the columns differ.
-        val low = column(px, 1, (bar * 0.1f).toInt() + 2)
-        val high = column(px, 1, (bar * 0.6f).toInt())
-        assertTrue("the same column on both notes: a flat band", low != high)
+        // The low note is on the first beat, the high one on the third, nothing on the second.
+        val gap = column(px, 1, (bar * 0.4f).toInt())
+        fun marks(x: Float) = column(px, 1, (bar * x).toInt()).withIndex().filter { (i, c) -> c != gap[i] }.map { it.index }
+        val low = marks(0.12f)
+        val high = marks(0.62f)
+        assertTrue("both notes are drawn: low $low, high $high", low.isNotEmpty() && high.isNotEmpty())
+        assertTrue("the high note is drawn above the low one: low $low, high $high", high.average() < low.average())
     }
 
     private fun column(px: PixelMap, row: Int, x: Int): List<Color> {

@@ -355,7 +355,7 @@ private fun RemixBack(ui: SessionScreenUi) {
         modifier = Modifier.pressScale().fillMaxWidth().heightIn(min = 48.dp).testTag("session_back_remix"),
     ) {
         Icon(Icons.Filled.GraphicEq, contentDescription = null, tint = Neon.Magenta)
-        Text(label, Modifier.weight(1f).padding(horizontal = 8.dp), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        Text(label, Modifier.weight(1f).padding(horizontal = 8.dp), color = Neon.TextPrimary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
     }
 }
@@ -397,8 +397,10 @@ private fun TimelineEntry(ui: SessionScreenUi, actions: SessionActions) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Timeline, contentDescription = null, tint = Neon.Magenta)
             Column(Modifier.weight(1f).padding(start = 10.dp)) {
-                WithHelp(Glossary.TIMELINE) {
-                    Text(tr("Ligne du temps"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
+                ReadableHelp {
+                    WithHelp(Glossary.TIMELINE) {
+                        Text(tr("Ligne du temps"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
+                    }
                 }
                 Text(tr("Toutes les pistes du morceau, partie par partie, en plein écran"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             }
@@ -477,7 +479,7 @@ private fun LiveSection(live: LivePadsUi?, liveActions: LivePadsActions, actions
 private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boolean = false, rename: (Int) -> Unit = {}) {
     var inserting by rememberSaveable { mutableStateOf<Int?>(null) }
     NeonCard(accent = Neon.Magenta) {
-        SectionLabel(tr("Le morceau"), color = Neon.Magenta, help = Glossary.songFor(simple))
+        ReadableHelp { SectionLabel(tr("Le morceau"), color = Neon.Magenta, help = Glossary.songFor(simple)) }
         // Tour 10, F106 (8 parts in the Mode avancé, 130 %): the room the tuto keeps over the add buttons is measured
         // from the help sentence's top, so the sentence stays whole under the top bar (72 dp cut its first line).
         var helpTop by remember { mutableStateOf<Float?>(null) }
@@ -510,7 +512,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // What Live takes put aside: one touch to see and bring back an earlier song.
         if (ui.versions > 0) {
             TextButton(onClick = actions.openVersions, modifier = Modifier.heightIn(min = 48.dp).testTag("song_versions")) {
-                Text(tr("Versions du morceau (%d)", ui.versions))
+                Text(tr("Versions du morceau (%d)", ui.versions), color = Neon.TextPrimary)
             }
         }
         // Where the song is (time, bar, a line over the parts). Lot CAPTURES-SUITE, S1: the clock and the chords' strip
@@ -586,7 +588,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             }
         }
         copySaid?.takeIf { it.first == ui.song.size }?.let { (_, text) ->
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan, modifier = Modifier.padding(vertical = 4.dp).testTag("part_copy_said"))
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.padding(vertical = 4.dp).testTag("part_copy_said"))
         }
         if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], ui, actions, insertAfter = { inserting = it },
             close = { openPart = -1 }, rename = { renameScene = ui.song[openPart].scene }, moved = { openPart = it }, copied = copied)
@@ -685,7 +687,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("song_what_plays"),
         ) {
             Icon(Icons.Filled.GraphicEq, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text("  " + if (playingScene != null) tr("Ce qui joue dans %s", ui.title(playingScene)) else tr("Ce qui joue dans le morceau"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("  " + if (playingScene != null) tr("Ce qui joue dans %s", ui.title(playingScene)) else tr("Ce qui joue dans le morceau"), color = Neon.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (!simple) FoldSection(tr("Réglages du morceau"), subtle = true, spacing = 8.dp) {
             ChoiceRow(tr("À la fin :"), tr("s'arrêter"), tr("recommencer"), ui.songLoops, actions.setSongLoops, "song_end")
@@ -695,8 +697,10 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 else tr("Les écrans restent sur la partie choisie : tu la modifies pendant que le morceau continue."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
-            WithHelp(Glossary.TIME_SIGNATURE) {
-                Text(tr("Temps par mesure :"), style = MaterialTheme.typography.bodyMedium)
+            ReadableHelp {
+                WithHelp(Glossary.TIME_SIGNATURE) {
+                    Text(tr("Temps par mesure :"), style = MaterialTheme.typography.bodyMedium)
+                }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 (2..7).forEach { b ->
@@ -770,7 +774,7 @@ private fun AddPartButton(i: Int, ui: SessionScreenUi, enabled: Boolean, add: ()
         ) {
             Text(
                 "+ ${ui.title(i)}", maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge,
-                color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = if (enabled) Neon.TextPrimary else Neon.TextPrimary.copy(alpha = 0.38f),
             )
         }
         com.pocketstudio.ui.ScaledDropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.testTag("add_part_menu")) {
@@ -790,12 +794,12 @@ private fun NewPartButtons(ui: SessionScreenUi, enabled: Boolean, onNew: (Boolea
     val free = ui.scenes.count { it == null || it.isEmpty } > 0 || ui.scenes.size < Scene.MAX
     // F103: a copy of an empty part is an empty part: only « vide » is offered then.
     if (ui.scenes.getOrNull(ui.current)?.isEmpty == false) {
-        OutlinedButton(onClick = { onNew(true) }, enabled = enabled && free, modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_copy")) {
+        OutlinedButton(onClick = { onNew(true) }, enabled = enabled && free, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_copy")) {
             // F108: a long part name goes on a second line instead of being cut (Arabic, big font, small phone).
             Text(tr("+ Nouvelle partie (copie de %s)", ui.title(ui.current)))
         }
     }
-    OutlinedButton(onClick = { onNew(false) }, enabled = enabled && free, modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_empty")) {
+    OutlinedButton(onClick = { onNew(false) }, enabled = enabled && free, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_empty")) {
         Text(tr("+ Nouvelle partie vide"))
     }
 }
@@ -909,6 +913,19 @@ internal fun <T> rememberWhenChanged(key: Any?, calc: () -> T): State<T> {
     return state
 }
 
+/**
+ * REV-L1155 (AA contrast): the « ? » of [content] in the main text colour. Drawn in the secondary one, faded, it reads
+ * 4.38:1 on a card, under the 4.5:1 its size asks for; the layout is the shared components' own.
+ */
+@Composable
+private fun ReadableHelp(content: @Composable () -> Unit) {
+    val palette = com.pocketstudio.ui.LocalPalette.current
+    androidx.compose.runtime.CompositionLocalProvider(
+        com.pocketstudio.ui.LocalPalette provides androidx.compose.runtime.remember(palette) { palette.copy(textSecondary = palette.textPrimary) },
+        content = content,
+    )
+}
+
 /** One line of the song: a touch plays from it; repeats; a long press or ⋮ opens its sheet (intentions, move, copy, remove). */
 @Composable
 private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: SessionActions, openSheet: () -> Unit, modifier: Modifier = Modifier, piece: Int = 0) {
@@ -1003,7 +1020,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
                     style = MonoStyle, maxLines = 3, min = 11.sp,
                     color = when {
                         next -> Neon.Amber
-                        active -> Neon.Magenta
+                        active -> Neon.TextPrimary
                         else -> Neon.TextSecondary
                     },
                 )
@@ -1092,7 +1109,7 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
                 style = MonoStyle, maxLines = 3, min = 11.sp,
                 color = when {
                     next -> Neon.Amber
-                    active -> Neon.Magenta
+                    active -> Neon.TextPrimary
                     else -> Neon.TextSecondary
                 },
             )
@@ -1157,7 +1174,7 @@ private fun ScenesCard(ui: SessionScreenUi, actions: SessionActions, rename: (In
     NeonCard {
         // Lot 2: « Briques », the grid of A to H; « Parties » is the song's list (two « Parties » side by side before).
         // Its foldKey stays the former title: a card folded before stays folded.
-        SectionLabel(tr("Briques"), help = Glossary.BRICK, foldKey = "Parties")
+        ReadableHelp { SectionLabel(tr("Briques"), help = Glossary.BRICK, foldKey = "Parties") }
         Text(
             when {
                 ui.playing && ui.songIndex >= 0 && !ui.followSong -> tr("Touche une brique pour la modifier : le morceau continue de jouer.")
@@ -1185,7 +1202,7 @@ private fun ScenesCard(ui: SessionScreenUi, actions: SessionActions, rename: (In
         SceneGrid(ui, shown, actions)
         // What the scene shown is: a new one starts empty, a copy says whose copy it is.
         if (ui.sceneInfo.isNotEmpty()) {
-            Text(ui.sceneInfo, style = MaterialTheme.typography.bodyMedium, color = Neon.Cyan, modifier = Modifier.testTag("scene_info"))
+            Text(ui.sceneInfo, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("scene_info"))
         }
         val letter = Scene.NAMES[ui.current]
         val named = ui.label(ui.current).isNotBlank()
@@ -1298,11 +1315,11 @@ internal fun MoveSceneDialog(from: Int, to: Int, ui: SessionScreenUi, onChoose: 
         },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { onChoose(false) }, modifier = Modifier.heightIn(min = 48.dp).testTag("scene_move_swap")) { Text(tr("Échanger les parties")) }
+                TextButton(onClick = { onChoose(false) }, modifier = Modifier.heightIn(min = 48.dp).testTag("scene_move_swap")) { Text(tr("Échanger les parties"), color = Neon.TextPrimary) }
                 TextButton(onClick = { onChoose(true) }, modifier = Modifier.heightIn(min = 48.dp).testTag("scene_move_replace")) {
-                    Text(tr("Remplacer la partie %s", Scene.NAMES[to]))
+                    Text(tr("Remplacer la partie %s", Scene.NAMES[to]), color = Neon.TextPrimary)
                 }
-                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp).testTag("scene_move_cancel")) { Text(tr("Annuler")) }
+                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp).testTag("scene_move_cancel")) { Text(tr("Annuler"), color = Neon.TextPrimary) }
             }
         },
     )
@@ -1444,11 +1461,11 @@ internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> 
         onDismissRequest = onDismiss,
         title = { Text(tr("Nommer la partie %s", Scene.NAMES.getOrElse(index) { "?" })) },
         text = { RenameSceneFields(name, played) { name = it } },
-        confirmButton = { TextButton(onClick = { onDone(sectionKeyOf(name)) }, modifier = Modifier.testTag("scene_name_ok")) { Text(tr("Valider")) } },
+        confirmButton = { TextButton(onClick = { onDone(sectionKeyOf(name)) }, modifier = Modifier.testTag("scene_name_ok")) { Text(tr("Valider"), color = Neon.TextPrimary) } },
         dismissButton = {
             Row {
-                if (current.isNotBlank()) TextButton(onClick = { onDone("") }) { Text(tr("Sans nom")) }
-                TextButton(onClick = onDismiss) { Text(tr("Annuler")) }
+                if (current.isNotBlank()) TextButton(onClick = { onDone("") }) { Text(tr("Sans nom"), color = Neon.TextPrimary) }
+                TextButton(onClick = onDismiss) { Text(tr("Annuler"), color = Neon.TextPrimary) }
             }
         },
     )
@@ -1534,7 +1551,7 @@ private fun ScenePickerDialog(title: String, ui: SessionScreenUi, onPick: (Int) 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ui.scenes.forEachIndexed { i, s ->
                     if (s != null) OutlinedButton(onClick = { onPick(i) }, modifier = Modifier.heightIn(min = 48.dp).testTag("pick_scene_$i")) {
-                        Text(ui.title(i), maxLines = 1, softWrap = false)
+                        Text(ui.title(i), color = Neon.TextPrimary, maxLines = 1, softWrap = false)
                     }
                 }
                 // n° 24 (seat B b: « seule la partie A est proposée »): a new part, here too.
@@ -1542,7 +1559,7 @@ private fun ScenePickerDialog(title: String, ui: SessionScreenUi, onPick: (Int) 
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler"), color = Neon.TextPrimary) } },
     )
 }
 

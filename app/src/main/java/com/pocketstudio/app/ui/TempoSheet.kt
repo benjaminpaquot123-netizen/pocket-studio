@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -71,10 +72,17 @@ import kotlinx.coroutines.launch
 /** Ready-made tempos: hip-hop, boom-bap / reggaeton, house, trap / dubstep, drum and bass. */
 val TEMPO_PRESETS = listOf(70, 90, 120, 140, 174)
 
-/** What the keypad has typed: up to 3 digits; [bpm] once it is a tempo the app plays (40 to 300). */
+/**
+ * What the keypad has typed: up to 3 digits; [bpm] once it is a tempo the app plays (40 to 300). T12-30: a fourth
+ * digit is not taken (OK still sets the three typed); [refused] is the number it would have made, said too big.
+ */
 @Immutable
-data class TempoDraft(val digits: String = "") {
-    fun type(digit: Int): TempoDraft = if (digits.length >= 3 || (digits.isEmpty() && digit == 0)) this else TempoDraft(digits + digit)
+data class TempoDraft(val digits: String = "", val refused: Int? = null) {
+    fun type(digit: Int): TempoDraft = when {
+        digits.length >= 3 -> copy(refused = (digits + digit).toInt())
+        digits.isEmpty() && digit == 0 -> this
+        else -> TempoDraft(digits + digit)
+    }
     fun erase(): TempoDraft = TempoDraft(digits.dropLast(1))
     val bpm: Int? get() = digits.toIntOrNull()?.takeIf { it >= Project.MIN_TEMPO && it <= Project.MAX_TEMPO }
 }
@@ -167,9 +175,9 @@ private fun TempoTop(tempoBpm: Double, draft: TempoDraft, typed: (TempoDraft) ->
     val lying = lyingDown()
     val title: @Composable () -> Unit = {
         Text(tr("Tempo"), style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary)
-        com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.TEMPO_SET, about = listOf("tempo_tap", "tempo_display", "tempo_half", "tempo_double"))
+        com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.TEMPO_SET, color = Neon.TextPrimary, about = listOf("tempo_tap", "tempo_display", "tempo_half", "tempo_double"))
     }
-    val closeButton: @Composable () -> Unit = { TextButton(onClick = close, modifier = Modifier.testTag("tempo_close")) { Text(tr("Fermer"), maxLines = 1, softWrap = false) } }
+    val closeButton: @Composable () -> Unit = { TextButton(onClick = close, modifier = Modifier.testTag("tempo_close")) { Text(tr("Fermer"), color = Neon.TextPrimary, maxLines = 1, softWrap = false) } }
     // The tempo as typed (accent) or as it is now, between − and + (held: they repeat).
     val minus: @Composable () -> Unit = {
         RepeatingIconButton({ actions.set((current - 1).toDouble().coerceAtLeast(Project.MIN_TEMPO)); typed(TempoDraft()) }, Modifier.testTag("tempo_minus")) {
@@ -234,9 +242,11 @@ private fun TempoRest(tempoBpm: Double, draft: TempoDraft, typed: (TempoDraft) -
     // Tour 9, F119: the range is always said on its own line (amber while the typed figures are out of it): the
     // keypad below never moves while typing (it jumped down at the first figure, then up again at the third).
     val outOfRange: @Composable () -> Unit = {
+        val refused = draft.refused
         Text(
-            tr("Entre %1\$d et %2\$d", Project.MIN_TEMPO.toInt(), Project.MAX_TEMPO.toInt()), style = MaterialTheme.typography.bodyMedium,
-            color = if (typing && draft.bpm == null) Neon.Amber else Neon.TextSecondary, textAlign = TextAlign.Center,
+            if (refused != null) tr("%1\$d est trop grand : %2\$d au plus", refused, Project.MAX_TEMPO.toInt())
+            else tr("Entre %1\$d et %2\$d", Project.MIN_TEMPO.toInt(), Project.MAX_TEMPO.toInt()), style = MaterialTheme.typography.bodyMedium,
+            color = if (refused != null || (typing && draft.bpm == null)) Neon.Amber else Neon.TextSecondary, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().testTag("tempo_range"),
         )
     }
@@ -265,10 +275,17 @@ private fun TempoRest(tempoBpm: Double, draft: TempoDraft, typed: (TempoDraft) -
             )
         }
     }
-    // Step 4e: back to the tempo of the sound that set it, in one touch (its exact tempo).
+    // Step 4e: back to the tempo of the sound that set it, in one touch (its exact tempo). T15-Hb2: at that tempo its
+    // place stays, empty: the first − or + no longer pushes the keypad down under the finger.
     val backToLead: @Composable () -> Unit = {
         val lead = actions.lead
-        if (lead != null && kotlin.math.abs(lead.bpm - tempoBpm) >= 0.05) {
+        val label = lead?.let { tr("Revenir au tempo de %1\$s (%2\$d)", com.pocketstudio.model.DefaultNames.shownSample(it.name), Math.round(it.bpm).toInt()) }.orEmpty()
+        val labelStyle = MaterialTheme.typography.titleSmall
+        if (lead != null && kotlin.math.abs(lead.bpm - tempoBpm) < 0.05) {
+            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+                Text(label, style = labelStyle, color = Color.Transparent, maxLines = 1)
+            }
+        } else if (lead != null) {
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
                     .background(Neon.Cyan.copy(alpha = 0.12f))
@@ -280,8 +297,7 @@ private fun TempoRest(tempoBpm: Double, draft: TempoDraft, typed: (TempoDraft) -
                 horizontalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    tr("Revenir au tempo de %1\$s (%2\$d)", com.pocketstudio.model.DefaultNames.shownSample(lead.name), Math.round(lead.bpm).toInt()),
-                    style = MaterialTheme.typography.titleSmall, color = Neon.Cyan, maxLines = 1,
+                    label, style = labelStyle, color = Neon.TextPrimary, maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
             }

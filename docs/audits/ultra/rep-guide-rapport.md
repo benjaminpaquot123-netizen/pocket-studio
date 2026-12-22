@@ -31,12 +31,15 @@ Après une première relecture neuve (8da391f5) : les noms des macros sont écri
 
 ## Ce qui n'est pas vert : bloqué sur un fichier hors liste
 
-`scripts/bench/garde-transverse.sh` (0b7284fe) : 13 classes vertes sur 14, `ScreenScanTest` rouge sur 5 écrans du Guide. Ces rouges viennent du lot : avec `GuideNav.kt` et `GuidePanel.kt` d'avant, les cas `GuideScreenshotTest` passent (la marge de 2 du test était déjà prise sur back, panel, plan et review).
+`ScreenScanTest`, cas `GuideScreenshotTest.spot` : 38 contrôles sans « ? » au lieu de 27 avant le lot (plafond 30, marge 2). La cause est la correction de T12-20 : la page descend maintenant jusqu'à la partie entourée, et plus de lignes de sections et de parties sont à l'écran. Aucun contrôle n'est nouveau ; leur « ? » manquait déjà et se pose dans `SessionScreen.kt` (hors liste).
 
-- back, panel, plan, review : +1 contrôle sans « ? », « ↓ Les choix » à côté de « ↓ La suite » (elle non plus sans « ? »).
-- spot : 38 au lieu de 27. La page descend maintenant jusqu'à la partie entourée (dans ce morceau, vers la fin) ; plus de lignes de sections et de parties sont à l'écran, aucun contrôle n'est nouveau.
+Il faut relever un plafond dans `app/src/test/resources/audit/recensement-acceptes.tsv` (hors liste, pas touché) : `GuideScreenshotTest.spot` HELP 30 → 38 (36 suffit avec la marge). Essayé en local à 38, sans le commiter : vert.
 
-Il faut relever cinq plafonds HELP dans `app/src/test/resources/audit/recensement-acceptes.tsv` (hors liste, pas touché) : `GuideScreenshotTest.back` 35 → 36, `.panel` 36 → 37, `.plan` 41 → 42, `.review` 41 → 42, `.spot` 30 → 38. Essayé en local sans le commiter : tous les cas `GuideScreenshotTest` du recensement sont verts.
+La première garde avait aussi trouvé back, panel, plan et review rouges, d'un contrôle chacun : « ↓ Les choix ». Corrigé dans `GuidePanel.kt` : les deux lignes « ↓ » portent leur propre explication (`HelpAbout`), comme « ↓ La suite » de la feuille de partage.
+
+À savoir aussi :
+- Dans ce morceau, la partie entourée est loin du début (d'après le recensement, vers la fin). Entourer une ligne de section demanderait un repère dans `SessionScreen.kt`.
+- Captures de référence pas refaites (la fiche dit de ne pas les commiter) : `guide_spot` montre encore l'ancien endroit entouré, celles du panneau n'ont sans doute pas « ↓ Les choix ». La CI n'en fait qu'un avertissement.
 
 ## Tests
 

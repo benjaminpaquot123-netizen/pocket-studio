@@ -97,7 +97,6 @@ class Cherche18RythmeJumeauxTest {
         return File(app.cacheDir, "c18-pack.zip").also { it.writeBytes(bytes.toByteArray()) }
     }
 
-    /** A pad that loops over 12 steps of its own: « ⇠ » moves every hit, none may fall where the pad never plays. */
     private fun full(): Project = (1..7).fold(Project()) { p, i -> p.addTrack("P$i", 0)!! }
 
     @Test

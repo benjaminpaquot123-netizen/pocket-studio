@@ -1065,7 +1065,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Instruments, « Ajouter une piste ».
 - Gestes : huit pistes ; supprimer la première ; « Ajouter une piste ».
 - Vu : « Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre. », alors qu'on vient d'en supprimer une ; supprimer n'importe quelle autre piste marche.
-- Cause : `addTrack` (PM/Tracks.kt:131) rend rien quand les places 1 à 7 sont prises, et la réutilisation de la première place (`firstTrackDeleted`, RVM:1206 et 1229) n'est regardée qu'après ; même ordre à RVM:7259 et 7414 et dans A/remix/StemBoardRouter.kt:269.
+- Cause : `addTrack` (PM/Tracks.kt:131) rend rien quand les places 1 à 7 sont prises, et la réutilisation de la première place (`firstTrackDeleted`, RVM:1206 et 1229) n'est regardée qu'après ; même ordre à RVM:7259 et 7414 et dans A/remix/StemBoardRouter.kt:269 ; « Dupliquer » (RVM:1250) et « Ma mélodie » (RVM:1159) refusent pareil.
 - Acceptation : après avoir supprimé une piste, n'importe laquelle des huit, on peut en ajouter une.
 - Test rouge : `Cherche18RythmeJumeauxTest#aTrackIsAddedAfterTheFirstOfEightIsDeleted` (témoin vert : `#control_aTrackIsAddedAfterAnotherOfEightIsDeleted`).
 
@@ -1074,14 +1074,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : un pad de batterie qui joue une tranche d'une boucle ; pad du Live, choisir ce pad de batterie.
 - Vu : le pad du Live joue la boucle entière, pas la tranche ; « Jouer au clavier » et « Garder ce son » du même pad donnent bien la tranche.
 - Cause : `liveFromDrumPad` (RVM:1112) ne copie que le fichier et le nom ; ses jumelles `padToKeyboard` (RVM:3083) et `keepPadInLibrary` (RVM:3111) coupent du début à la fin réglés.
-- Acceptation : le pad du Live joue ce que joue le pad de batterie : même début, même fin.
+- Acceptation : le pad du Live joue ce que joue le pad de batterie : même début, même fin, à l'envers s'il l'est (un fichier coupé, comme ses deux jumelles).
 - Test rouge : `Cherche18RythmeJumeauxTest#aCutPadGoesToTheLiveCut` (témoin vert : `#control_aWholePadGoesToTheLiveWhole`).
 
 ### C18-rythme-139 (grave) Ajouter une piste sur une partie longue allonge les parties courtes dès qu’on les regarde
 - Écran : Instruments, puis le morceau.
-- Gestes : partie A de 8 mesures, partie B d’une mesure ; sur A, ajouter une piste vide ; toucher B, ou lancer le morceau.
-- Vu : B dure 8 mesures au lieu d’une, le morceau et l’export s’allongent d’autant, sans aucune retouche.
-- Cause : `addTrack` (PM/Tracks.kt:134) donne à la piste vide la plus longue longueur ; `showing` (PM/Scenes.kt:297) fait hériter cette longueur à la partie montrée, qui n'a pas la piste, puis l'écrit ; la lecture passe par là aussi (`switchScene`, RVM:4295). « Ma mélodie » du Mode simple (PM/SimpleMelody.kt:28) écrit la même longueur partout.
+- Gestes : partie A longue de 8 mesures par une mélodie (pas seulement par la batterie ou la 303), partie B d’une mesure ; sur A, « + Piste » sans rien écrire ; toucher B, ou lancer le morceau avec « Suivre » allumé (d’origine).
+- Vu : B dure 8 mesures au lieu d’une ; le morceau, puis l’export, s’allongent d’autant et c’est gardé dans le projet, sans aucune retouche ni pas à « Annuler ».
+- Cause : `addTrack` (PM/Tracks.kt:134) donne à la piste vide la plus longue longueur ; `showing` (PM/Scenes.kt:297) fait hériter cette longueur à la partie montrée, qui n'a pas la piste, puis l'écrit ; la lecture passe par là aussi (`onSceneSwapped`, RVM:4505). Première « Ma mélodie » du Mode simple (PM/SimpleMelody.kt:28) : la même longueur est écrite partout d'un coup.
 - Acceptation : ajouter une piste ne change la longueur d'aucune partie, ni tout de suite ni en écoutant.
 - Test rouge : `Cherche18RythmeModelParcoursTest#aShortPartStaysShortOnceATrackWasAddedOnALongOne` (témoin vert : `#control_aShortPartStaysShortWhenLookedAt`).
 
@@ -1094,7 +1094,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Test rouge : `Cherche18RythmeParcoursTest#aNewMetreReachesTheNextPart` (témoin vert : `#control_aNextPartChangedReachesTheEngine`).
 
 ### C18-rythme-141 (gêne) « Supprimer la piste » de la 303 ou de la première piste : on l’entend encore toute la partie suivante
-- Écran : Instruments, pendant le morceau.
+- Écran : Mode simple, « Mes pistes » (303) ; Instruments (première piste) ; pendant le morceau.
 - Gestes : 303 (ou première piste) écrite seulement dans la deuxième partie ; lancer le morceau ; pendant la première partie, supprimer la piste.
 - Vu : l’appli dit « supprimée », puis la piste joue pendant tout le tour de la deuxième partie.
 - Cause : `removeAcidLine` (RVM:1302) et `removeFirstTrack` (RVM:1282) poussent la partie en cours, jamais celle qui attend dans le moteur ; une piste ajoutée, elle, est coupée par `setTrackOn`.
@@ -1116,6 +1116,46 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Cause : `withBeatsPerBar` (PM/Scenes.kt:529) coupe la longueur au maximum à l'aller, et le retour repart de la longueur coupée : 128, 120, 96 pas ; même calcul pour les notes et la batterie de 16 mesures.
 - Acceptation : essayer une mesure puis revenir rend toutes les mesures d’avant, comme avec 3/4.
 - Test rouge : `Cherche18RythmeModelParcoursTest#fiveFourTriedGivesTheBarsBack` (témoin 3/4 vert : `#control_threeFourTriedGivesTheBarsBack`).
+
+### C18-rythme-144 (grave) « Copie d’avant la dernière séance » revient sans le son qu’on voulait retrouver
+- Écran : Mes projets, ⋮ du projet.
+- Gestes : retirer (ou remplacer) le son d’un pad ; quitter ; rouvrir le projet une fois ; Mes projets, ⋮, copie d’avant la dernière séance ; ouvrir la copie.
+- Vu : « Copie faite », mais le pad est muet dans la copie : son fichier n’y est pas.
+- Cause : à l'ouverture, `loadPadSamples` (RVM:8335) range de côté tout son que le projet n'emploie plus, sans garder ceux de `project.open.json` ; `restoreOpening` (PM/ProjectCatalog.kt:80) ne copie que le dossier `samples`, pas les sons mis de côté.
+- Acceptation : la copie d’avant la séance joue tous les sons que le projet avait alors.
+- Test rouge : `Cherche18RythmeOublisTest#theCopyBeforeTheSessionKeepsItsSoundOnceTheProjectWasOpenedAgain` (témoin vert : `#control_theCopyBeforeTheSessionHasItsSound`).
+
+### C18-rythme-145 (gêne) Annuler « Supprimer » d’une partie vide pendant la lecture saute sur la partie vide
+- Écran : Rythme, menu des parties.
+- Gestes : trois parties, celle du milieu vide ; la troisième joue ; supprimer la vide ; Annuler.
+- Vu : la partie vide revient et c’est elle qui se montre et joue : silence.
+- Cause : `removeEmptyScene` (RVM:3742) écrit son pas d'historique sans l'étiquette `SceneMove` que `moveScene` (RVM:3772) pose ; `undo` (RVM:11253) garde donc l'ancien numéro de la partie entendue. `redo` fait l'erreur inverse.
+- Acceptation : Annuler rend la partie vide sans changer ce qui joue ni ce qui est montré.
+- Test rouge : `Cherche18RythmeOublisTest#undoingARemovedEmptyPartKeepsThePartPlaying` (témoin vert : `#control_undoingAMoveKeepsThePartPlaying`).
+
+### C18-rythme-146 (gêne) Une autre prise choisie après un changement du morceau joue à l’ancienne place
+- Écran : Pistes audio, « Prises » ; Structure.
+- Gestes : deux prises d’une voix dans le morceau ; insérer (ou retirer, déplacer) une partie avant elle ; « Prises », choisir l’autre.
+- Vu : la prise choisie joue une partie trop tôt, alors que celle qui jouait a suivi.
+- Cause : `followArrangement` (PM/Arrangement.kt:37) ne déplace que `clip`, jamais `previous` ni `older` ; `chooseTake` (PM/AudioTracks.kt:317) remet la prise avec son ancien départ. Même oubli que le 96, pour les parties au lieu de la mesure.
+- Acceptation : les prises d’une voix se remplacent au même endroit du morceau, même après un changement de parties.
+- Test rouge : `Cherche18RythmeModelOublisTest#theOtherTakeFollowsThePartPutBeforeIt` (témoin vert : `#control_theTakePlayingFollowsThePartPutBeforeIt`).
+
+### C18-rythme-147 (gêne) « Dupliquer » ou « Nouvelle partie » se pose sur une partie qui porte un passage Remix
+- Écran : Rythme, menu des parties.
+- Gestes : une partie sans notes qui porte un passage Remix ; sur une autre partie, « Dupliquer ».
+- Vu : la copie joue en plus le passage de l’autre partie.
+- Cause : `firstEmptyScene` (PM/Scenes.kt:433) et `scenesInUse` (PM/Scenes.kt:382) ne regardent pas `remix.cells`, alors que `removeEmptyScene` tient cette partie pour occupée (REV-216).
+- Acceptation : une partie neuve ou copiée ne joue que ce qu’on y a mis ; le passage Remix reste sur la sienne.
+- Test rouge : `Cherche18RythmeOublisTest#aCopyDoesNotLandOnARemixPassage`.
+
+### C18-rythme-148 (gêne) Une version ramenée après un échange de parties met la voix sur la mauvaise
+- Écran : Structure, « Versions ».
+- Gestes : une voix posée sur la partie A, une version gardée ; échanger A et B ; « Ramener » la version.
+- Vu : la voix de A joue sur B.
+- Cause : `restoreVersion` (PM/SongVersions.kt:110) remet les scènes dans leur ancien ordre, mais `AudioClip.scene` garde le numéro d'aujourd'hui, et `moveScene` (PM/Scenes.kt:336) ne convertit pas `songVersions` ; à la lecture, même chose pour les effets par partie et les passages Remix.
+- Acceptation : une version ramenée joue chaque voix sur sa partie.
+- Test rouge : `Cherche18RythmeModelOublisTest#aVersionPutBackAfterASwapKeepsTheVoiceOnItsPart` (témoin vert : `#control_theVoiceStaysWithItsPart`).
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -1151,4 +1191,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 11 graves, 83 gênes, 46 détails, 16 soupçons
+Total : 12 graves, 87 gênes, 46 détails, 16 soupçons

@@ -347,7 +347,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Écran : Live, menu d’une case vide. Lot : C18-LIVE-7.
 - Gestes : Téléphone couché (360 dp de haut), toucher une case vide.
 - On voit : « Annuler » n’a plus que 6 dp de haut.
-- Cause : A/live/LiveCellMenu.kt:65-112 (`EmptyCellMenu` ne défile pas)
+- Cause : A/live/LiveCellMenu.kt:65-112 (`EmptyCellMenu` : colonne fixe, trop haute pour l’écran couché ; la resserrer ou la mettre sur deux colonnes)
 - Acceptation : Téléphone couché, chaque choix du menu se voit en entier et se touche.
 - Test rouge : `Cherche18LiveCaseTest#theEmptyCellMenuFitsLyingDown`
 
@@ -419,7 +419,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Écran : Pad Live, « Défi ». Lot : C18-LIVE-4.
 - Gestes : Défi « Boum boum » à 120, toucher deux fois de suite par rebond, puis jouer les coups suivants sur le temps.
 - On voit : Le défi s’arrête au quatrième toucher et dit « Un peu trop vite. ».
-- Cause : PM/PadChallenge.kt:122-130 (compare le dernier toucher au dernier coup attendu dès que leur nombre est égal), A/padlive/Challenge.kt:283 ; l’arrêt au quatrième toucher est voulu, seule la remarque est fausse
+- Cause : PM/PadChallenge.kt:122-130 (compare le dernier toucher au dernier coup attendu dès que leur nombre est égal), A/padlive/Challenge.kt:283 ; l’arrêt au quatrième toucher est voulu, seule la remarque est fausse ; n’écarter qu’un toucher bien plus serré que le plus petit écart du rythme, `ChallengeControllerTest` l. 177-186 doit rester vert
 - Acceptation : Le défi ne me dit « trop vite » que si je joue trop vite.
 - Test rouge : `Cherche18LiveDefiModelTest#aBouncedTouchIsNotSaidTooFast`
 
@@ -487,7 +487,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Le ▶ d’une rangée ne lance qu’un pad par groupe, le premier, et son ■ s’affiche quand même.
 - Test rouge : `Cherche18LiveRangeeModelTest#aRowStartsOnePadOfAGroup`
 
-### C18-live-61 (gêne) ▶ touché pendant qu’un « Coup » résonne part en silence
+### C18-live-61 (gêne) ▶ touché pendant qu’un « Coup » résonne ne lance pas les boucles
 - Écran : Pad Live. Lot : C18-LIVE-4.
 - Gestes : Toucher un pad « Coup » au son long, puis ▶ pendant qu’il résonne.
 - On voit : La lecture démarre, aucune boucle ne part ; sans ce coup, ▶ lance la rangée.
@@ -498,7 +498,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 ### C18-live-62 (gêne) À 3 temps, un « Coup » passé en « Boucle » dure 4 temps
 - Écran : Pad Live, morceau à 3 temps. Lot : C18-LIVE-4.
 - Gestes : Morceau à 3/4, tenir un pad « Coup », choisir « Boucle ».
-- On voit : La boucle dure une mesure et un temps : elle se décale des autres à chaque tour.
+- On voit : La boucle dure une mesure et un temps : elle se décale des autres à chaque tour, tant qu’on ne choisit pas « 1 mesure ».
 - Cause : PM/PadLive.kt:166, 171 (`LOOP_BEATS = 4`, dit « a bar ») ; A/padlive/PadLiveController.kt:206 (`setMode` ne passe pas la mesure du morceau) ; PadLiveTest.kt:59 fixe 4 temps : le garder pour le 4/4
 - Acceptation : Un coup passé en boucle dure une mesure de mon morceau, à 3 temps aussi.
 - Test rouge : `Cherche18LiveTouchesTest#aHitMadeALoopLastsABarInThreeFour`

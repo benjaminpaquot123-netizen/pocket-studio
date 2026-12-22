@@ -507,7 +507,6 @@ class ScenariosTour10(
         /** The last pad's peak may be lower than its loudest neighbour's, not under this share of it. */
         private const val PAD_RAPPORT = 0.25f
 
-        /** The recipe's steps (a test checks every recipe uses only these). */
         /** One read of a listening ([ecouter], [attendreSilence]). */
         private const val LECTURE_MS = 1_000L / Ecoute.READS_PER_SECOND
         private const val BOUT = "bout"
@@ -520,6 +519,7 @@ class ScenariosTour10(
         private const val CALME = 2 * Ecoute.READS_PER_SECOND
         private const val SURSIS = 5 * Ecoute.READS_PER_SECOND
 
+        /** The recipe's steps (a test checks every recipe uses only these). */
         val OPS = setOf(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "crete", "arret", "tampon0", "tampon", "scen", "cretes",

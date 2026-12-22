@@ -109,10 +109,13 @@ object Reprise {
     fun garderJournal(garde: File, lines: List<Carnet.Ligne>, journal: () -> String) {
         val cle = cle(coupe(lines) ?: return)
         if (garde.isFile && garde.useLines { it.firstOrNull() } == cle) return
-        val text = journal().ifBlank { return }
+        val text = journal().ifBlank { return }.replace(NOMS, "$1 …")
         garde.parentFile?.mkdirs()
         garde.writeText("$cle\n$text")
     }
+
+    /** The app's lines that write a track's, a pack's or a sound's name without « »: the name stays on the phone. */
+    private val NOMS = Regex("(Piste ajoutée|[Pp]iste supprimée|Packs? |[Ss]on de pack illisible|Son au clavier|Aperçu illisible|Écoute impossible|Instrument |Pads prêts à jouer).*")
 
     /** What [garderJournal] kept, when the test it stopped is one of this run's ([lines]); empty otherwise. */
     fun journalGarde(garde: File, lines: List<Carnet.Ligne>): String {

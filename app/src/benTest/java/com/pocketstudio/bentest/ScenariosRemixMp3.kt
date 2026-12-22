@@ -69,8 +69,8 @@ object ScenariosRemixMp3 {
         ),
         scen(
             "p_batterie_basse", "Pro, batterie et basse en live : avec remix-exemple-2.mp3 déjà séparé dans Remix, la batterie sur les pads, la basse en live, puis Live, Pads, le premier pad, ■, rouvre",
-            "La batterie part sur les pads, la basse en live ; le premier pad sonne en mesure, sans saturation ; rouvert, les pads sont toujours là.", 80,
-            PRO + ";tap=stem_pad_0;vu=pad_pick@5000;tap=pad_pick_0;pasvu=pad_pick@3000;tap=stem_live_1;pause=1500;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_0;crete;tap=live_pads_full_stop;arret;tap=live_pads_full_close;pasvu=live_pads_full@3000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
+            "La batterie part sur les pads, la basse en live ; le premier pad sonne en mesure, sans saturation ; rouvert, les pads sont toujours là.", 90,
+            PRO + ";tap=stem_pad_0;vu=pad_pick@5000;tap=pad_pick_0;pasvu=pad_pick@3000;tap=stem_live_1;pause=1500;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_0;crete;ecoute=8000@bout;tap=live_pads_full_stop;arret;tap=live_pads_full_close;pasvu=live_pads_full@3000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
         scen(
             "p_coupes_mesures", "Pro, mesures en boucle : avec remix-exemple-1.mp3 déjà séparé dans Remix, « Découper » en « Mesures », coche le premier, « Boucle » deux fois, « Dans le morceau », ✕, Structure, rouvre",

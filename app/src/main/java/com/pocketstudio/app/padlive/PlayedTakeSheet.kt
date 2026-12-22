@@ -17,11 +17,16 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,17 +75,27 @@ internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modi
     }
 }
 
-/** The take recorded: on an empty pad ([emptyPad], « A12 »; null: none free), in a brick of the Live, or thrown away. */
+/** The take recorded: on an empty pad ([emptyPad], « A12 »; null: none free), in a brick of the Live, or thrown away.
+ * T17-01: back, a touch beside or a swipe down never throws it away: the sheet stays and asks; only « Jeter la prise » does. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActions) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ScaledBottomSheet(onDismissRequest = actions.dropTake, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("padlive_take_sheet"), scrolls = true) {
+    var asking by remember { mutableStateOf(false) }
+    val state = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true,
+        // The veil touched or the sheet swiped down: it stays, on its question.
+        confirmValueChange = { to -> (to != SheetValue.Hidden).also { if (!it) asking = true } },
+    )
+    ScaledBottomSheet(onDismissRequest = { asking = true }, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("padlive_take_sheet"), scrolls = true) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 com.pocketstudio.model.i18n.trCount(bars, "Ta prise : 1 mesure", "Ta prise : %d mesures"),
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
             )
+            if (asking) {
+                KeepTheTake(stay = { asking = false }, drop = actions.dropTake)
+                return@Column
+            }
             Text(tr("Où la mettre ? Elle tourne en boucle au tempo du morceau."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             Button(onClick = actions.placeOnPad, enabled = emptyPad != null, modifier = Modifier.fillMaxWidth().testTag("padlive_take_pad")) {
                 Text(if (emptyPad != null) tr("Sur le pad vide %s", emptyPad) else tr("Aucun pad vide"))
@@ -92,6 +107,20 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
                 Text(tr("Jeter la prise"), color = Neon.TextSecondary)
             }
         }
+    }
+}
+
+/** Closing the sheet: the take is nowhere yet, so it asks before losing it. */
+@Composable
+private fun KeepTheTake(stay: () -> Unit, drop: () -> Unit) {
+    Text(
+        tr("Garder ta prise ?"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary,
+        modifier = Modifier.testTag("padlive_take_ask"),
+    )
+    Text(tr("Elle n'est encore nulle part : sans place, elle est perdue."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+    Button(onClick = stay, modifier = Modifier.fillMaxWidth().testTag("padlive_take_stay")) { Text(tr("Garder la prise")) }
+    TextButton(onClick = drop, modifier = Modifier.fillMaxWidth().testTag("padlive_take_drop")) {
+        Text(tr("Jeter la prise"), color = Neon.TextSecondary)
     }
 }
 

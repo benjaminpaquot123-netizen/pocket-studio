@@ -7,7 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -638,7 +638,7 @@ fun SpotRingOverlay(registry: SpotRegistry, targets: List<String>) {
         com.pocketstudio.app.tuto.TutoSpotRing(target)
         // One dp, without touches: it hides nothing of the control under the ring, from the finger or from TalkBack.
         Box(
-            Modifier.offset { target?.let { androidx.compose.ui.unit.IntOffset(it.left.toInt(), it.top.toInt()) } ?: androidx.compose.ui.unit.IntOffset.Zero }.size(1.dp).testTag("tuto_spot_said")
+            Modifier.absoluteOffset { target?.let { androidx.compose.ui.unit.IntOffset(it.left.toInt(), it.top.toInt()) } ?: androidx.compose.ui.unit.IntOffset.Zero }.size(1.dp).testTag("tuto_spot_said")
                 .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite; said?.let { contentDescription = it } },
         )
     }

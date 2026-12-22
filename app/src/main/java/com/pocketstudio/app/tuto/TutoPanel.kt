@@ -38,6 +38,8 @@ import com.pocketstudio.app.learn.spot
 import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -2399,39 +2401,43 @@ fun TutoChooser(
             IconButton(onClick = close, modifier = Modifier.testTag("tuto_chooser_back")) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour")) }
             Text(tr("J'apprends"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
-        Text(tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."), style = MaterialTheme.typography.bodyLarge)
-        if (fixedLevel == null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            LevelCard(tr("Facile"), tr("Une quinzaine de chapitres, des mots simples, les écrans du Mode simple."), level == TutoLevel.Facile, "tuto_level_easy", Modifier.weight(1f)) { level = TutoLevel.Facile }
-            LevelCard(tr("Pro"), tr("Tout le vocabulaire : piano roll, synthé, courbes, envois d'effets, mix et master."), level == TutoLevel.Pro, "tuto_level_pro", Modifier.weight(1f)) { level = TutoLevel.Pro }
-        }
-        // TUTOA-61: a course under way elsewhere is said, with its project, before another one starts.
-        val context = androidx.compose.ui.platform.LocalContext.current
-        val under by androidx.compose.runtime.produceState(others.orEmpty(), others) {
-            if (others == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                runCatching { TutoResume.underWay(com.pocketstudio.app.projects.projectCatalog(context).list(), PrefsTutoStore(context)::load) }.getOrDefault(emptyList())
-            }
-        }
-        if (under.isNotEmpty()) Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.Amber.copy(alpha = 0.14f)).border(1.dp, Neon.Amber, RoundedCornerShape(12.dp))
-                .padding(12.dp).testTag("tuto_under_way"),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            under.take(3).forEach { Text(TutoResume.line(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
-            if (under.size > 3) Text("+ ${under.size - 3}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-            Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-        }
-        Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         // REP-TUTO-5, T17-77 (« je ne trouve pas Trap »): the list says how much is left below, and one touch on a family
-        // (the « Nouveau morceau » page's own) leaves only its styles.
+        // (the « Nouveau morceau » page's own) leaves only its styles, brought under the families. All under the title scrolls
+        // together: with big text and courses under way, what stood above the list left it no room.
         val (ready, soon) = StarterWizard.STYLES.partition { it.id in TutoCourse.STYLES }
         var family by rememberSaveable { mutableStateOf<String?>(null) }
         val hint = com.pocketstudio.ui.rememberScrollHint()
-        androidx.compose.runtime.LaunchedEffect(family) { hint.scroll.scrollTo(0) }
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        var familiesTop by remember { mutableIntStateOf(0) }
         com.pocketstudio.ui.ScrollHintBox(hint, Modifier.weight(1f)) { Column(Modifier.fillMaxWidth().verticalScroll(hint.scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."), style = MaterialTheme.typography.bodyLarge)
+                if (fixedLevel == null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    LevelCard(tr("Facile"), tr("Une quinzaine de chapitres, des mots simples, les écrans du Mode simple."), level == TutoLevel.Facile, "tuto_level_easy", Modifier.weight(1f)) { level = TutoLevel.Facile }
+                    LevelCard(tr("Pro"), tr("Tout le vocabulaire : piano roll, synthé, courbes, envois d'effets, mix et master."), level == TutoLevel.Pro, "tuto_level_pro", Modifier.weight(1f)) { level = TutoLevel.Pro }
+                }
+                // TUTOA-61: a course under way elsewhere is said, with its project, before another one starts.
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val under by androidx.compose.runtime.produceState(others.orEmpty(), others) {
+                    if (others == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        runCatching { TutoResume.underWay(com.pocketstudio.app.projects.projectCatalog(context).list(), PrefsTutoStore(context)::load) }.getOrDefault(emptyList())
+                    }
+                }
+                if (under.isNotEmpty()) Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.Amber.copy(alpha = 0.14f)).border(1.dp, Neon.Amber, RoundedCornerShape(12.dp))
+                        .padding(12.dp).testTag("tuto_under_way"),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    under.take(3).forEach { Text(TutoResume.line(it), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
+                    if (under.size > 3) Text("+ ${under.size - 3}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                    Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                }
+                Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
+            FlowRow(Modifier.fillMaxWidth().onPlaced { familiesTop = it.positionInParent().y.toInt() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 (listOf(null) + StarterWizard.FAMILIES.filter { f -> ready.any { it.family == f } }).forEach { f ->
                     androidx.compose.material3.FilterChip(
-                        selected = family == f, onClick = { family = f }, label = { Text(if (f == null) tr("Tous") else tutoText(f)) },
+                        selected = family == f, onClick = { family = f; scope.launch { hint.scroll.scrollTo(familiesTop) } }, label = { Text(if (f == null) tr("Tous") else tutoText(f)) },
                         modifier = Modifier.testTag("tuto_family_${f ?: "all"}"),
                     )
                 }

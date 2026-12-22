@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
@@ -85,10 +86,14 @@ class RepTuto5KeySheetTest {
     @Test
     fun nothingScrollsBeforeTheKeyIsRight() {
         show(1.3f)
+        compose.onNodeWithTag("tuto_root_5").performScrollTo()
+        compose.waitForIdle()
         val before = compose.onNodeWithTag("tuto_root_5").fetchSemanticsNode().positionInRoot
         compose.onNodeWithTag("tuto_root_5").performClick()
         compose.mainClock.advanceTimeBy(1_500)
         compose.waitForIdle()
+        // The touch landed: the header names the note picked, the scale still to pick.
+        compose.onNodeWithTag("tuto_key_now").assert(androidx.compose.ui.test.hasText("· ?", substring = true))
         assertEquals(before, compose.onNodeWithTag("tuto_root_5").fetchSemanticsNode().positionInRoot)
     }
 }

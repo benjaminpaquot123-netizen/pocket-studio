@@ -170,7 +170,6 @@ class RepTuto5PanelTest {
             // In sp of 100 % (labelSmall: 12).
             val drawn = 11f * t.multiParagraph.intrinsics.maxIntrinsicWidth / full
             val cut = t.multiParagraph.intrinsics.maxIntrinsicWidth > t.size.width + 1f
-            println("CHAPTERS ${l.code} $f folded=$closed: ${read(t)} $drawn cut=$cut")
             // Settled (docs/decisions/rep-tuto-5.md): the whole word and the title's room before the same size. Only
             // « Hoofdstukken » is smaller at 100 %, and no language ever goes under 8.8 sp.
             val least = if (f == 1f && l.code != "nl") 12f * 0.95f else 8.8f

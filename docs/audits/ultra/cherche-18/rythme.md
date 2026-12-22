@@ -1337,7 +1337,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme, « Son du pad » (et « Pistes audio »)
 - Gestes : son à moi sur un pad ; poser le doigt sur l'onde et glisser vers le haut.
 - Vu : la page ne bouge pas ; il faut viser à côté de l'onde.
-- Cause : `detectTransformGestures` (rhythm/Waveform.kt:61) garde tout geste à un doigt, alors que seul `pan.x` sert ; ondes posées dans des pages qui défilent : RhythmScreen.kt:1609, 1876, AudioTracksScreen.kt:580.
+- Cause : `detectTransformGestures` (A/rhythm/Waveform.kt:67) garde tout geste à un doigt, alors que seuls `pan.x` et le zoom servent ; ondes posées dans des pages qui défilent : RhythmScreen.kt:1609, 1876, AudioTracksScreen.kt:580, RemixScreen.kt:1033.
 - Acceptation : quand je glisse vers le haut ou le bas depuis l'onde, la page défile ; pincer zoome toujours, et glisser de côté déplace l'onde zoomée.
 - Test rouge : `Cherche18RythmeGlisseTest#aSwipeStartingOnTheWaveScrollsThePage` ; témoin `#control_aSwipeBesideTheWaveScrollsThePage`.
 
@@ -1353,7 +1353,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme, Mode simple, « Kit ▾ »
 - Gestes : Mode simple ; « Kit ▾ », choisir un pack téléchargé (long à lire, ou abîmé).
 - Vu : rien pendant le chargement, rien après l'échec : on croit que le bouton ne marche pas. L'autre mode dit « Kit … » puis « Ce pack n'a pas pu être lu. »
-- Cause : `PadSoundCard` sort avant l'affichage de la tâche en Mode simple (RhythmScreen.kt:1569-1577, affichage à :1621) ; `loadPackKit` (RVM:8013) n'écrit que dans `_sampleTask`.
+- Cause : `PadSoundCard` sort avant l'affichage de la tâche en Mode simple (RhythmScreen.kt:1569-1577, affichage à :1621) ; `loadPackKit` (RVM:8013) et `loadKit` (RVM:7737) n'écrivent que dans `_sampleTask`, qu'aucune barre générale de AppRoot.kt ne montre.
 - Acceptation : en Mode simple, je vois que le kit se charge, et je lis pourquoi s'il n'a pas pu être lu.
 - Tests rouges : `Cherche18RythmeGlisseTest#theModeSimpleSaysAKitCouldNotBeRead`, `#theModeSimpleSaysAKitIsOnItsWay` ; témoin `#control_theOtherModeSaysBoth`.
 
@@ -1361,7 +1361,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme et Morceau, « Nouvelle partie »
 - Gestes : morceau en 3/4, « Nouvelle partie », poser un kick sur le premier temps, lecture.
 - Vu : la partie dure 2 mesures au lieu d'une et la batterie tourne sur 16 pas dans une mesure de 12 : le kick se décale à chaque tour. En 5/4, la batterie repart un temps trop tôt.
-- Cause : `switchScene` (PM/Scenes.kt:281) ajoute des `Scene()` de 16 pas que rien ne convertit ; même `Scene()` nue à Scenes.kt:341 et 395, LiveCells.kt:154, PartIntents.kt:228.
+- Cause : `switchScene` (PM/Scenes.kt:281) ajoute des `Scene()` de 16 pas que rien ne convertit ; même `Scene()` nue à Scenes.kt:189, 341, 343 et 395, LiveCells.kt:154, PartIntents.kt:228, GuideActions.kt:241, LiveRemixCells.kt:204.
 - Acceptation : en 3/4 comme en 5/4, une nouvelle partie vide dure une mesure du morceau, et ce que j'y pose tombe au même endroit à chaque tour.
 - Tests rouges : `Cherche18RythmeModelValseTest#aNewEmptyPartInThreeFourIsOneBar`, `#aNewEmptyPartInFiveFourIsOneBar`, `Cherche18RythmeValseTest#aNewPartInThreeFourLastsOneBar` ; témoins `#control_…` en 4/4.
 
@@ -1369,7 +1369,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : 303, « Longueur »
 - Gestes : morceau en 3/4, écran 303, « Longueur », « 1 mesure ».
 - Vu : la ligne passe de 12 à 16 pas et se décale de la batterie. En 5/4, « 1 mesure » coupe la ligne à 16 pas sur 20.
-- Cause : `setAcidBars` (RVM:10377) compte des mesures de 16 pas ; la batterie, elle, prend `stepsPerBar` (RVM:10922). Même 16 dans AcidScreen.kt:245 pour le choix allumé.
+- Cause : `setAcidBars` (RVM:10376) compte des mesures de 16 pas ; la batterie, elle, prend `stepsPerBar` (RVM:10922). Même 16 dans AcidScreen.kt:247 pour le choix allumé.
 - Acceptation : « 1 mesure » de la 303 est une mesure du morceau, en 3/4 et 5/4 aussi, et le choix allumé est le bon.
 - Tests rouges : `Cherche18RythmeValseTest#theLinesOneBarIsABarOfThreeFour`, `#theLinesOneBarIsABarOfFiveFour` ; témoin `#control_theLinesOneBarInFourFour`.
 
@@ -1378,7 +1378,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : morceau de l'assistant (techno, house) ; dupliquer une piste, ou en ajouter une.
 - Vu : les pistes d'origine baissent à chaque kick, la nouvelle reste à plein niveau et le couvre, avec les mêmes réglages.
 - Cause : `duplicateTrack` (PM/Tracks.kt:213) et `addTrack` ne touchent pas `mixer.musicBus.members`, que l'assistant remplit avec les seules pistes du moment (WizardMix.kt:452). Un projet neuf, lui, y met les huit d'avance.
-- Acceptation : une piste dupliquée ou ajoutée baisse sous le kick comme les autres ; « Sub drop » reste à part.
+- Acceptation : une piste dupliquée ou ajoutée se creuse à chaque kick, comme les autres ; « Sub drop » et sa copie restent à part.
 - Tests rouges : `Cherche18RythmeModelValseTest#aDuplicatedTrackOfTheAssistantsSongStillDucksUnderTheKick`, `#aTrackAddedToTheAssistantsSongDucksUnderTheKick` ; témoin `#control_aSubDropStaysOut`.
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)

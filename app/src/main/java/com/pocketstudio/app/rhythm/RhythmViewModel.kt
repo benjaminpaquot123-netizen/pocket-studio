@@ -7061,12 +7061,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** PRISES-RYTHME: the Mode simple calls the drums' page « Rythme »: the words that send there say so. */
+    private fun simpleMode(): Boolean = com.pocketstudio.app.settings.SettingsStore.state.value.simpleMode
+
     /** The cut is on pad [lane]: selected (the drums open on it), and said on the Remix page. */
     private fun cutDone(lane: Int, replaced: String) {
         selectPad(lane)
         val name = project.value.drums.lanes.getOrNull(lane)?.sample?.name ?: return
-        _remixCut.value = RemixCut(lane, tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet). Pose-le dans Batterie, sur la partie de ton choix.",
-            com.pocketstudio.model.DefaultNames.shownSample(name), replaced, lane + 1))
+        val shown = com.pocketstudio.model.DefaultNames.shownSample(name)
+        _remixCut.value = RemixCut(
+            lane,
+            if (simpleMode()) tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.", shown, replaced, lane + 1)
+            else tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet). Pose-le dans Batterie, sur la partie de ton choix.", shown, replaced, lane + 1),
+        )
     }
 
     /**
@@ -7080,7 +7087,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val p = project.value
         val free = RemixVoice.freePads(p)
         if (free.isEmpty()) {
-            _sampleTask.value = SampleTask.Failed(tr("Tous les pads servent déjà : vide un pad dans Batterie, puis recommence."))
+            _sampleTask.value = SampleTask.Failed(
+                if (simpleMode()) tr("Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.")
+                else tr("Tous les pads servent déjà : vide un pad dans Batterie, puis recommence."),
+            )
             return
         }
         val from = p.remix.startFrame(OfflineExport.SAMPLE_RATE).coerceAtLeast(0L)
@@ -7125,7 +7135,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 AppLog.add("Remix : ${made.size} phrases de la voix sur les pads $pads")
                 _remixCut.value = RemixCut(
                     made.first().first,
-                    trCount(made.size, "1 phrase sur le pad %2\$s. Pose-la dans Batterie, sur la partie de ton choix.", "%1\$d phrases sur les pads %2\$s. Pose-les dans Batterie, sur la partie de ton choix.", made.size, pads.joinToString(", ")),
+                    if (simpleMode()) trCount(made.size, "1 phrase sur le pad %2\$s. Pose-la dans Rythme, sur la partie de ton choix.", "%1\$d phrases sur les pads %2\$s. Pose-les dans Rythme, sur la partie de ton choix.", made.size, pads.joinToString(", "))
+                    else trCount(made.size, "1 phrase sur le pad %2\$s. Pose-la dans Batterie, sur la partie de ton choix.", "%1\$d phrases sur les pads %2\$s. Pose-les dans Batterie, sur la partie de ton choix.", made.size, pads.joinToString(", ")),
                 )
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e

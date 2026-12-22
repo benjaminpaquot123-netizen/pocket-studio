@@ -1,7 +1,11 @@
 {
+  "%1$d phrases sur les pads %2$s. Pose-les dans Rythme, sur la partie de ton choix.": "%1$d frases nos pads %2$s. Coloque-as em Ritmo, na parte que quiser.",
+  "1 phrase sur le pad %2$s. Pose-la dans Rythme, sur la partie de ton choix.": "1 frase no pad %2$s. Coloque-a em Ritmo, na parte que quiser.",
   "Elle n'est encore nulle part : sans place, elle est perdue.": "Ela ainda não está em lugar nenhum: sem um lugar, ela se perde.",
   "Garder la prise": "Guardar a gravação",
   "Garder ta prise ?": "Guardar sua gravação?",
   "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "O loop aumenta: %1$d compassos, agora %2$d.",
-  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "O loop aumenta: 1 compasso, agora %2$d."
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "O loop aumenta: 1 compasso, agora %2$d.",
+  "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "Todos os pads já estão em uso: esvazie um pad em Ritmo e tente de novo.",
+  "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "“%1$s” substitui “%2$s” no pad %3$d (a seta de desfazer traz de volta). Coloque-o em Ritmo, na parte que quiser."
 }

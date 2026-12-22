@@ -1,7 +1,11 @@
 {
+  "%1$d phrases sur les pads %2$s. Pose-les dans Rythme, sur la partie de ton choix.": "%1$d個のフレーズをパッド%2$sに入れました。リズムで好きなパートに置いてね。",
+  "1 phrase sur le pad %2$s. Pose-la dans Rythme, sur la partie de ton choix.": "1個のフレーズをパッド%2$sに入れました。リズムで好きなパートに置いてね。",
   "Elle n'est encore nulle part : sans place, elle est perdue.": "まだどこにも置かれていません。置き場所を選ばないと消えます。",
   "Garder la prise": "テイクを残す",
   "Garder ta prise ?": "テイクを残しますか？",
   "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "ループが長くなりました：%1$d小節から%2$d小節へ。",
-  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "ループが長くなりました：1小節から%2$d小節へ。"
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "ループが長くなりました：1小節から%2$d小節へ。",
+  "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "パッドはすべて使用中です。リズムでパッドを1つ空けてから、もう一度試してね。",
+  "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "「%1$s」がパッド%3$dの「%2$s」と入れ替わりました（戻る矢印で元に戻せます）。リズムで好きなパートに置いてね。"
 }

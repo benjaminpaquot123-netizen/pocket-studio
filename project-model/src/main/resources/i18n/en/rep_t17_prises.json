@@ -1,7 +1,11 @@
 {
+  "%1$d phrases sur les pads %2$s. Pose-les dans Rythme, sur la partie de ton choix.": "%1$d phrases on pads %2$s. Place them in Rhythm, in the part you want.",
+  "1 phrase sur le pad %2$s. Pose-la dans Rythme, sur la partie de ton choix.": "1 phrase on pad %2$s. Place it in Rhythm, in the part you want.",
   "Elle n'est encore nulle part : sans place, elle est perdue.": "It isn't anywhere yet: without a place, it's lost.",
   "Garder la prise": "Keep the take",
   "Garder ta prise ?": "Keep your take?",
   "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "The loop gets longer: %1$d bars, now %2$d.",
-  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "The loop gets longer: 1 bar, now %2$d."
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "The loop gets longer: 1 bar, now %2$d.",
+  "Tous les pads servent déjà : vide un pad dans Rythme, puis recommence.": "All pads are already in use: empty a pad in Rhythm, then try again.",
+  "« %1$s » remplace « %2$s » sur le pad %3$d (la flèche retour le remet). Pose-le dans Rythme, sur la partie de ton choix.": "“%1$s” replaces “%2$s” on pad %3$d (the undo arrow brings it back). Place it in Rhythm, in the part you want."
 }

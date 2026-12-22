@@ -1,1 +1,5 @@
-{}
+{
+  "Coupé à la mesure : la boucle dure 1 temps, la fin du bout ne s'entend pas.": "Cut to the beat: the loop lasts 1 beat, the end of the piece isn't heard.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.": "Cut to the beat: the loop lasts %d beats, the end of the piece isn't heard.",
+  "Musique en pause pour écouter ce bout : relance-la avec ▶.": "Music paused so you can hear this piece: start it again with ▶."
+}

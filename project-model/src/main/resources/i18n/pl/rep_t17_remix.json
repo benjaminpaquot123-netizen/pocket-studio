@@ -1,1 +1,7 @@
-{}
+{
+  "Coupé à la mesure : la boucle dure 1 temps, la fin du bout ne s'entend pas.": "Ucięte do taktu: pętla trwa 1 ćwierćnutę, końca kawałka nie słychać.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.": "Ucięte do taktu: pętla trwa %d ćwierćnuty, końca kawałka nie słychać.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.|few": "Ucięte do taktu: pętla trwa %d ćwierćnuty, końca kawałka nie słychać.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.|many": "Ucięte do taktu: pętla trwa %d ćwierćnut, końca kawałka nie słychać.",
+  "Musique en pause pour écouter ce bout : relance-la avec ▶.": "Muzyka wstrzymana, żeby posłuchać tego kawałka: włącz ją znowu przez ▶."
+}

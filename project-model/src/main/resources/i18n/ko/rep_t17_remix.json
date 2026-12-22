@@ -1,1 +1,5 @@
-{}
+{
+  "Coupé à la mesure : la boucle dure 1 temps, la fin du bout ne s'entend pas.": "박자에 맞춰 잘렸어요: 루프는 1박이고, 조각 끝부분은 들리지 않아요.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.": "박자에 맞춰 잘렸어요: 루프는 %d박이고, 조각 끝부분은 들리지 않아요.",
+  "Musique en pause pour écouter ce bout : relance-la avec ▶.": "이 조각을 듣느라 음악이 일시정지됐어요: ▶로 다시 재생하세요."
+}

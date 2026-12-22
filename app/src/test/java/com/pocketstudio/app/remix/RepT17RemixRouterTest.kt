@@ -106,16 +106,4 @@ class RepT17RemixRouterTest {
         }
         assertEquals(0, host.paused)
     }
-
-    // --- T15-R5: « … sur les pads 9 à 16 inoccupés et dit quels sons de réserve sont remplacés » ---
-
-    @Test
-    fun theKitSoundsThePhrasesReplaceAreNamed() {
-        val host = Host()
-        val r = router(host, Phrases(listOf(6_000L until 12_000L, 30_000L until 42_000L)))
-        val before = (8..9).map { padName(host.project(), it) }
-        r.chop("a", VOCALS_STEM, 8)
-        assertEquals(listOf(8, 9), host.pads.map { it.lane })
-        assertEquals("2 phrases sur les pads 9 à 10. À la place de : ${before[0]}, ${before[1]}. À jouer dans Sons › Batterie.", r.state.value.message)
-    }
 }

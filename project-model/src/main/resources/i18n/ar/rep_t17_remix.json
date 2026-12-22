@@ -1,1 +1,8 @@
-{}
+{
+  "Coupé à la mesure : la boucle dure 1 temps, la fin du bout ne s'entend pas.": "قُصّت على المازورة: الحلقة تدوم نبضة واحدة، ونهاية القطعة لا تُسمع.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.": "قُصّت على المازورة: الحلقة تدوم %d نبضة، ونهاية القطعة لا تُسمع.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.|two": "قُصّت على المازورة: الحلقة تدوم نبضتين، ونهاية القطعة لا تُسمع.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.|few": "قُصّت على المازورة: الحلقة تدوم %d نبضات، ونهاية القطعة لا تُسمع.",
+  "Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.|many": "قُصّت على المازورة: الحلقة تدوم %d نبضة، ونهاية القطعة لا تُسمع.",
+  "Musique en pause pour écouter ce bout : relance-la avec ▶.": "الموسيقى متوقفة مؤقتًا لسماع هذه القطعة: شغّلها من جديد بـ ▶."
+}

@@ -1,5 +1,10 @@
 # REP-BANC-REJEUX : relecture neuve
 
+relu : 3aaf81ea9561fa658e4c78bfb299c951a83e875c
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : seuls des textes sous docs/ ont changé depuis 67c08ce0 (rapport, EN-COURS) ; un détail : le rapport, ligne 30, cite 3475 au lieu de 3476. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 Relecteur : un agent neuf, en lecture seule, qui n'a pas écrit le code. Trois passages : 5fc2c772 (le lot entier), c06aaffa (le delta), 67c08ce02 (le delta final). Essais dans un clone jetable, avec un faux Gradle. Question posée d'abord : comment un faux tampon pourrait passer.
 
 relu : 67c08ce02

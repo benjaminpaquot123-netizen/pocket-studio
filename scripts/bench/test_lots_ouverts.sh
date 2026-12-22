@@ -170,5 +170,20 @@ check "review 2: the middle lot merged the other one: the last lot passes" 0 "fu
 on trois src/h.txt
 check "review 2: one file settled, another one not: refused on that one" 1 "« src/h.txt »" tour-9 --branche eq/tour-9-trois
 check "review 2: a starting point with no name is a usage error" 2 "usage" tour-9 --depuis origin/ --libres src/a.txt
+# Third fresh review: a third lot that holds both does not settle two lots side by side (phrase 2: always refused).
+wipe
+lot a "$now" src/f.txt
+lot b "$now" src/f.txt
+stack c a src/c.txt
+take c b
+check "review 3: two lots side by side, a third one merged both: refused" 1 "« src/f.txt » : eq/tour-9-a et eq/tour-9-b" tour-9
+check "review 3: the same, asked for one of them" 1 "« src/f.txt » : eq/tour-9-a et eq/tour-9-b" tour-9 --branche eq/tour-9-b
+wipe
+lot a "$now" src/g.txt
+stack b a src/f.txt
+stack c a src/f.txt
+stack d b src/d.txt
+take d c
+check "review 3: the same, both started from one third lot" 1 "« src/f.txt » : eq/tour-9-b et eq/tour-9-c" tour-9
 echo "lots-ouverts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

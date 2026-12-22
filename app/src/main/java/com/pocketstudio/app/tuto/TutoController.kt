@@ -273,6 +273,12 @@ class TutoController(
     private var demoJob: Job? = null
     /** L30-TUTO-2, TUTOB-53: when the demonstration ended and the card came back, and for which step. */
     private var demoEnded: Pair<String, Long>? = null
+    /** REP-TUTO-1: the step « Suivant » showed last, and when ([touchedTwice]). */
+    private var nextShown: Pair<String, Long>? = null
+    /** REP-TUTO-1, T12-12: the steps ticked because the song held them, not by the user's own work on them. */
+    private var heldBySong: Set<String> = emptySet()
+    /** REP-TUTO-1, T12-11: the line saying which of the two (own music, example) is left to hear, as it was said. */
+    private var leftToHear: String? = null
 
     /** The step whose « Suivant » already said what leaving it undone costs (the next touch lets it go). */
     private var skipSaid: String? = null
@@ -420,6 +426,21 @@ class TutoController(
         // going for « Arrêter » (the card unfolded under it): taken as that, it neither goes on nor counts as a first touch.
         if (by > 0 && touchedAsDemoEnded(u.current.id)) return
         demoEnded = null
+        // REP-TUTO-1, RET-326/327 (the owner, « Comprendre les parties »): the second half of a double touch on « Suivant »
+        // ticked the step just shown, never seen nor heard, and went on past it (after the Intro, the Drop).
+        if (by > 0 && touchedTwice(u)) return
+        val from = u.current.id
+        step(by, u)
+        if (by > 0) nextShown = _ui.value?.current?.id?.takeIf { it != from }?.let { it to now() }
+    }
+
+    /** « Suivant » touched again on a step to hear or to read before it had time to be seen, « Suivant » having just shown it. */
+    private fun touchedTwice(u: TutoUi): Boolean {
+        val shown = nextShown?.takeIf { it.first == u.current.id } ?: return false
+        return (u.current.listening || u.current.manual) && u.current.id !in u.progress.done && now() - shown.second < TWICE_MS
+    }
+
+    private fun step(by: Int, u: TutoUi) {
         val flat = u.chapters.flatMap { it.steps }
         val at = flat.indexOf(u.current)
         // Tour 6 (N19, grave): an example left by « Suivant » was never counted, and the end held five of them without a
@@ -477,6 +498,11 @@ class TutoController(
         // L29-TUTO-2, TUTOA-60 (« Bravo » on the step before the last, the last never seen ticked): the steps after this one
         // already done, the chapter's « Bravo » is shown on its last step, reached ticked (« Déjà fait »).
         val tail = c.steps.drop(u.step + 1)
+        // REP-TUTO-1, RET-327: the parts of the map are shown each in its turn, those heard before too ([tick]).
+        if (c.map && tail.size > 1) {
+            tick(setOf(u.current.id), advance = true, bravo = false)
+            return
+        }
         if (ends && tail.isNotEmpty() && tail.all { it.id in u.progress.done }) {
             save(u.progress.copy(done = u.progress.done + u.current.id, current = c.steps.last().id), bravo = true)
             return
@@ -1126,7 +1152,10 @@ class TutoController(
         val moveOn = advance && u.current.id in ids
         // Testers (lot « tuto 4 »): nothing left after this one, the end (what is left, or « Bravo »), never
         // back to the first step not done without a word.
-        val after = flat.drop(flat.indexOf(u.current) + 1).firstOrNull { it.id !in done }
+        // REP-TUTO-1, RET-326/327: in the chapter of the map, the next part in the song's order, done or not (the Montée
+        // heard before was jumped over).
+        val after = u.chapters[u.chapter].takeIf { it.map }?.steps?.getOrNull(u.step + 1)
+            ?: flat.drop(flat.indexOf(u.current) + 1).firstOrNull { it.id !in done }
         val next = if (moveOn) after ?: u.current else u.current
         // Tour 9, T31 (seat lotT/b): the share ticking the last step under a panel folded by « Je le fais » ended the course
         // folded, one line « Tuto fini : bravo ! » and no way on. The tick that finishes the course opens the end's card.
@@ -1469,6 +1498,8 @@ class TutoController(
         const val FADE_MS = 700L
         /** L30-TUTO-2, TUTOB-53: how long after « Montre-moi » hands over a « Suivant » is taken as the finger going for « Arrêter ». */
         const val DEMO_END_GRACE_MS = 1200L
+        /** REP-TUTO-1, RET-326: under this, two touches on « Suivant » are one double touch. */
+        const val TWICE_MS = 500L
         private const val FADE_TICK = 50L
         private const val LISTEN_POLL_MS = 100L
         /** Nothing went out this long after « Écouter l'exemple »: it says so rather than pretend. */

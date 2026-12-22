@@ -73,6 +73,19 @@ class GuideNavTest {
         assertEquals(AppTab.Morceau, (GuideNav.go(GuideOpen("sounds.track", "vocal"), Project(), simple = false) as GuideGo.Tab).tab)
     }
 
+    /** T12-20-SUITE: a part standing alone at the top of the song, else the song's first line, never a part far below nor « Ajouter : ». */
+    @Test
+    fun touchAPartLightsTheTopOfTheSong() {
+        fun first(p: Project, simple: Boolean) = (GuideNav.go(GuideOpen("song.parts", "song"), p, simple) as GuideGo.Tab).spots.first()
+        for (simple in listOf(true, false)) {
+            assertEquals("every part folded", "song_section_open_0", first(song("detroit"), simple))
+            assertEquals("the parts alone are the last ones", "song_section_open_0", first(song("techno"), simple))
+            assertEquals("the second part is alone", "part_play_3", first(song("house"), simple))
+            assertEquals("the first part is alone", "part_play_0", first(song("pop"), simple))
+            assertEquals("an empty song", "part_play_0", first(Project(), simple))
+        }
+    }
+
     /** G5 (from « Ton morceau est prêt »): « Changer un son » opens the Lead (named for it), never the chords' track with its many notes. */
     @Test
     fun changerUnSonOpensTheTrackThatCarriesTheTune() {

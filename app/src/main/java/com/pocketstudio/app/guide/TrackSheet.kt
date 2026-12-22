@@ -298,7 +298,13 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
     val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
     NeonCard(Modifier.testTag("track_sheet_chain")) {
         SectionLabel(tr("Quel effet et combien"), foldKey = "sheet.chain")
-        if (sheet.chain.isEmpty()) Text(noEffectWords(sheet.macros), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+        val reverb = (sheet.sends.getOrElse(0) { 0f } * 100).roundToInt()
+        val echo = (sheet.sends.getOrElse(1) { 0f } * 100).roundToInt()
+        // GUIDE-EFFET: with some reverb or echo sent, « le son passe tel quel » was false: the sends' line below says it all.
+        val untouched = macrosTurned(sheet.macros).isEmpty()
+        if (sheet.chain.isEmpty() && !(untouched && (reverb > 0 || echo > 0))) {
+            Text(noEffectWords(sheet.macros), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+        }
         sheet.chain.forEachIndexed { n, e ->
             Column(Modifier.fillMaxWidth().testTag("track_sheet_effect_$n"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -314,8 +320,6 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
                 if (notes.isNotEmpty()) Text(notes.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.padding(start = 24.dp))
             }
         }
-        val reverb = (sheet.sends.getOrElse(0) { 0f } * 100).roundToInt()
-        val echo = (sheet.sends.getOrElse(1) { 0f } * 100).roundToInt()
         Text(tr("Envois : réverbe %1\$d %%, écho %2\$d %%", reverb, echo), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("track_sheet_sends"))
         actions.effects?.let { OutlinedButton(onClick = it, modifier = Modifier.heightIn(min = 48.dp).testTag("track_sheet_effects")) { Text(tr("Régler les effets")) } }
     }
@@ -328,10 +332,14 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
 internal fun noEffectWords(macros: List<Float>): String {
     // The words of Macros.NAMES, in its order, written out: the catalogue's test reads them here.
     val names = listOf(tr("Couleur"), tr("Saleté"), tr("Mouvement"), tr("Espace"))
-    val turned = macros.withIndex().filter { (i, v) -> i < names.size && percentOf(v) != percentOf(Macros.DEFAULTS[i]) }
+    val turned = macrosTurned(macros)
     if (turned.isEmpty()) return tr("Aucun effet : le son passe tel quel.")
     return tr("Pas d'effet ajouté ; ces réglages changent le son : %s.", turned.joinToString(listComma()) { (i, v) -> names[i] + " " + percent(percentOf(v)) })
 }
+
+/** The [macros] away from their start value, as the screen writes them (whole percents). */
+private fun macrosTurned(macros: List<Float>): List<IndexedValue<Float>> =
+    macros.withIndex().filter { (i, v) -> i < Macros.DEFAULTS.size && percentOf(v) != percentOf(Macros.DEFAULTS[i]) }
 
 private fun percentOf(v: Float): Int = (v * 100).roundToInt()
 

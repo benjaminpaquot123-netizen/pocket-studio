@@ -50,6 +50,37 @@ class RemixVoiceTest {
         assertEquals(7, Project(remix = song.copy(atStep = 7)).remixFromStepAlone(0))
     }
 
+    /**
+     * ECOUTE-COPIE: ▶ far into the song while its copy at the project's tempo is still being made (the song as it is
+     * plays: ratio 1). The engine lengthens a positive start by the copy's ratio when the copy lands: the start sent
+     * is then the same musical place, before and after.
+     */
+    @Test
+    fun whileItsCopyIsMadeTheSongStartsAtItsOwnPlace() {
+        val rate = 48_000
+        val p = Project(tempoBpm = 90.0, remix = song.copy(followTempo = true))
+        // Step 64 = 16 beats: 8 s into a song at 120, 10.67 s into its copy at 90.
+        assertEquals(384_000L, p.remixStemStart(rate, 1.0, 64))
+        assertEquals(512_000L, p.remixStemStart(rate, 120.0 / 90.0, 64))
+        // A faster project too, with the song's own start bar and first beat.
+        val later = Project(tempoBpm = 150.0, remix = song.copy(followTempo = true, startBar = 2, firstBeat = 0.25, atStep = 16))
+        assertEquals(Math.round(rate * (0.25 + 4.0 + 6.0)), later.remixStemStart(rate, 1.0, 64))
+        // Before it comes in: a silence is the project's time, the same for the song and its copy.
+        val waiting = p.copy(remix = p.remix.copy(atStep = 80))
+        assertEquals(-128_000L, waiting.remixStemStart(rate, 1.0, 64))
+        assertEquals(-128_000L, waiting.remixStemStart(rate, 120.0 / 90.0, 64))
+    }
+
+    /** No copy ever comes (the song does not follow, or its tempo is too far, over twice or under half): counted as before. */
+    @Test
+    fun aSongNoCopyIsMadeOfStartsAsBefore() {
+        val rate = 48_000
+        val free = Project(tempoBpm = 90.0, remix = song.copy(followTempo = false))
+        assertEquals(512_000L, free.remixStemStart(rate, 1.0, 64))
+        val far = Project(tempoBpm = 174.0, remix = song.copy(songBpm = 60.0, followTempo = true))
+        assertEquals(Math.round(64 * 15.0 / 174.0 * rate), far.remixStemStart(rate, 1.0, 64))
+    }
+
     @Test
     fun aLaterSongEndsLater() {
         val p = Project(tempoBpm = 120.0, remix = song)

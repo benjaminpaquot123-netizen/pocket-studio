@@ -50,10 +50,10 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-07 (gêne) : ↶ défait la coupe d'une autre piste, sans qu'on le voie
 - Écran : « Découper la chanson ». Gestes : couper la voix, passer sur la batterie, ↶.
-- On voit : rien ne bouge sur la batterie ; la coupe de la voix est perdue.
+- On voit : rien ne bouge sur la batterie ; la coupe de la voix est perdue. Si la batterie s'ouvrait pour la première fois, ses premières coupes et « Un bout » disparaissent aussi, et ne reviennent pas tant qu'on reste sur elle.
 - Cause : `remix/CutModel.kt:202` et `:471` (une seule histoire pour les quatre pistes, la piste montrée ne suit pas).
 - Acceptation : « ↶ défait ce que je vois, ou me ramène sur la piste où il défait. »
-- Test : `Cherche18RemixOutilsTest#undoWhileTheDrumsAreShownNeverUndoesTheVoiceUnseen`
+- Test : `Cherche18RemixOutilsTest#undoWhileTheDrumsAreShownNeverUndoesTheVoiceUnseen`, `#undoWhileTheDrumsAreShownKeepsTheirFirstCuts`
 
 ### C18-remix-08 (détail) : une boucle rognée hors du temps se dit toujours « boucle »
 - Écran : « Découper la chanson ». Gestes : « Boucle », aimant sur « Libre », « Fin » entre deux temps.

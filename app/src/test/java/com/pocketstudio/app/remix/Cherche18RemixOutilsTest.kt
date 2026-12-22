@@ -65,6 +65,27 @@ class Cherche18RemixOutilsTest {
         assertTrue("↶ on the drums took the voice's cut away, out of sight", model.pieces == voice || shown == VOCALS_STEM || said())
     }
 
+    /** The drums opened for the first time after the voice's cut: ↶ also takes away the cuts the app just made there. */
+    @Test
+    fun undoWhileTheDrumsAreShownKeepsTheirFirstCuts() {
+        val cuts = SongCuts("song", listOf(
+            StemCuts(VOCALS_STEM, (0 until 4).map { CutPiece(it * 2 * bar, (it + 1) * 2 * bar) }, auto = "Phrases"),
+        ))
+        val board = object : StemBoardActions by CutTestKit.Board(cuts) {
+            override suspend fun autoCuts(setId: String, stem: Int, mode: AutoCut, from: Long, to: Long) = listOf(0L until 2 * bar, 2 * bar until 4 * bar)
+        }
+        val model = CutTestKit.model(cuts)
+        compose.setContent { PocketStudioTheme { CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model) } }
+        compose.waitForIdle()
+        compose.runOnIdle { model.cursor = bar }
+        compose.onNodeWithTag("cut_here").performClick()
+        compose.onNodeWithTag("cut_stem_0").performClick()
+        compose.waitUntil(5_000) { model.cutYet && model.span != null }
+        compose.onNodeWithTag("cut_undo").performClick()
+        compose.waitForIdle()
+        assertTrue("↶ took the drums' first cuts and « Un bout » away, the drums still shown", model.stem == VOCALS_STEM || model.cutYet && model.span != null)
+    }
+
     @Test
     fun aLoopWhoseEndIsMovedOffTheBeatNoLongerSaysLoop() {
         val cuts = CutTestKit.cuts(4)

@@ -91,6 +91,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.fadingEdges
+import com.pocketstudio.ui.fadingVerticalEdges
 import kotlin.math.log10
 import kotlin.math.roundToInt
 
@@ -215,9 +216,8 @@ fun SimpleMixScreen(
     var lastHeight by remember { mutableStateOf(0) }
     // Lot REP-T17-MIX, T17-35 (DESIGN rule 17): the ▶ of each track lay under a short screen's edge with nothing to say so.
     val hint = com.pocketstudio.ui.rememberScrollHint()
-    com.pocketstudio.ui.ScrollHintBox(
-        hint, Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height },
-    ) {
+    // The page itself, moved whole (its scrolls and states with it) between the two frames below.
+    val content by rememberUpdatedState<@Composable () -> Unit> {
     Column(
         Modifier.fillMaxSize().verticalScroll(hint.scroll).padding(horizontal = 12.dp, vertical = 8.dp).testTag("simple_mix"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -283,6 +283,13 @@ fun SimpleMixScreen(
         TipCard(ui.tip, actions.applyTip)
     }
     }
+    val page = remember { androidx.compose.runtime.movableContentOf { content() } }
+    // SEA-39: under the Guide's open panel the chip's strip would take the room of a whole fader: the fade alone, there.
+    val short = lastHeight > 0 && with(LocalDensity.current) { lastHeight.toDp() } < FADER_H + 8.dp + HINT_STRIP
+    Box(Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height }) {
+        if (short) Box(Modifier.fadingVerticalEdges(hint.scroll)) { page() }
+        else com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize()) { page() }
+    }
 }
 
 /** Whole at a font of 200 % (« Tout remettre à normal » is wider than a small phone then): over two lines, never cut. */
@@ -321,6 +328,9 @@ private fun Modifier.drawStartBar(color: Color): Modifier = this.drawBehind {
 private val STRIP_W = 76.dp
 
 private val FADER_H = 184.dp
+
+/** What « ↓ La suite » takes under the page (its strip, 64 dp) and the fade over its bottom edge. */
+private val HINT_STRIP = 64.dp + 24.dp
 private val MINI_W = 84.dp
 private val MINI_FADER_H = 120.dp
 

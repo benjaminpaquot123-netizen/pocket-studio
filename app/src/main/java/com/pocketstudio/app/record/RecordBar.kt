@@ -256,7 +256,7 @@ private val BUTTON_ICON_ROOM = 16.dp + 24.dp + 18.dp
 /** The record bar's words read at this size or larger (12 sp of 14), or take a line of their own. */
 private const val IDLE_READS = 12f
 
-/** The same without its icon, on a short screen (lot REP-T17-MIX): 6 dp on each side of the words. */
+/** The same without its icon, where the words need its room (lot REP-T17-MIX): 6 dp on each side of the words. */
 private val TIGHT_ROOM = 12.dp
 
 /** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */

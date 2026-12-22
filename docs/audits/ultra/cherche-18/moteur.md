@@ -44,3 +44,15 @@ Candidats lus, à prouver : Distorsion « Type », Écrêteur « Douceur », Arr
 - `AudioTracks.cpp:137-163` : ▶ au milieu d'une prise : saut plein. `testClipPickedUpInItsMiddleDoesNotClick`
 - `AudioTracks.cpp:77,190` : tempo baissé sous une boucle : coupure sèche. `testLoopUnderALowerTempoDoesNotClick`
 - `AudioTracks.cpp:96` : volume d'une prise : marche de 0,20. `testClipVolumeGlides`
+
+### Passe 2 (tests rouges joués)
+- `StemPlayer.cpp:318-326` : bout de morceau retiré en jouant : marche 0,50. `testSongPieceRemovedWhilePlayingDoesNotClick`
+- `Track808.h` (`apply`, branche « fin ») : fin d'une note 808 chevauchée : un kick de trop (0,31). `testEndOfAnOverlapped808NoteIsNotAHit`
+- `Engine.cpp:323-334` : piste retirée pendant qu'elle sonne : marche 0,248. `testTrackRemovedWhileItSoundsDoesNotClick`
+- `SampleInstrument.cpp:255` : Fin, chute, tenue, gain tournés en jouant : 0,25 à 0,49. `testSampledSettingsTurnedDoNotClick`
+- `Synth.cpp:123-235` : courbes du synthé en escalier (−29 à −40 dB). `testSynthKnobCurvesHaveNoSteps`
+- `LivePadTake.spans` : « Tout couper » ne coupe pas les sons « une fois » dans la prise. `Cherche18MoteurPadsPriseTest`
+- `PadBounce.kt:29-87` : son à 44,1 kHz trop court et trop aigu dans la prise ; boucle qui suit le tempo : non étirée. `Cherche18MoteurPrisesTest`
+- `AudioEdits.kt:74-130` : passage refait, début gardé. `Cherche18MoteurPrisesTest`
+- `Headphones.kt:26-46`, `AudioDecoder.kt:244-272` : sortie HDMI prise pour le haut-parleur ; 5.1 : voix à gauche. `Cherche18MoteurPrisesTest`
+- `Challenge.kt:336`, `PcmPlayer.kt:19-53` : exemple muet à 44,1 kHz ; écoute qui continue casque débranché. `Cherche18MoteurEcouteTest`

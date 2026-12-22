@@ -391,26 +391,27 @@ void testColourMacroAcrossTheMiddleDoesNotClick() {
     CHECK(worst < std::max(tone, 0.0066f) * 4.0f);
 }
 
+/** Peak above 8 kHz, dB: two second-order high-passes in a row. */
+double hiss(const std::vector<float>& v) {
+    const double w0 = 6.283185307 * 8000.0 / kRate, c = std::cos(w0), al = std::sin(w0) / 1.41421356, a0 = 1.0 + al;
+    const double b0 = (1.0 + c) / 2.0 / a0, b1 = -(1.0 + c) / a0, a1 = -2.0 * c / a0, a2 = (1.0 - al) / a0;
+    double z[4] = {}, peak = 0.0;
+    for (size_t i = 0; i < v.size() / 2; ++i) {
+        double x = v[i * 2];
+        for (int k = 0; k < 2; ++k) {
+            const double y = b0 * x + z[k * 2];
+            z[k * 2] = b1 * x - a1 * y + z[k * 2 + 1];
+            z[k * 2 + 1] = b0 * x - a2 * y;
+            x = y;
+        }
+        if (i > 2000) peak = std::max(peak, std::fabs(x));
+    }
+    return 20.0 * std::log10(peak + 1e-9);
+}
+
 /** An effect's plain amount knobs moved by a curve: no buzz of steps (the volume's own curve is the measure). */
 void testEffectKnobCurvesHaveNoSteps() {
     using C = ps::CommandType;
-    // Peak above 8 kHz, dB: two second-order high-passes in a row.
-    const auto hiss = [](const std::vector<float>& v) {
-        const double w0 = 6.283185307 * 8000.0 / kRate, c = std::cos(w0), al = std::sin(w0) / 1.41421356, a0 = 1.0 + al;
-        const double b0 = (1.0 + c) / 2.0 / a0, b1 = -(1.0 + c) / a0, a1 = -2.0 * c / a0, a2 = (1.0 - al) / a0;
-        double z[4] = {}, peak = 0.0;
-        for (size_t i = 0; i < v.size() / 2; ++i) {
-            double x = v[i * 2];
-            for (int k = 0; k < 2; ++k) {
-                const double y = b0 * x + z[k * 2];
-                z[k * 2] = b1 * x - a1 * y + z[k * 2 + 1];
-                z[k * 2 + 1] = b0 * x - a2 * y;
-                x = y;
-            }
-            if (i > 2000) peak = std::max(peak, std::fabs(x));
-        }
-        return 20.0 * std::log10(peak + 1e-9);
-    };
     // param -1: the strip's volume. still < 0: the curve 0 -> 1 -> 0 over 16 steps, else the knob held there.
     const auto run = [&](int type, int param, float still) {
         ps::Engine engine(kRate);
@@ -575,6 +576,119 @@ void testClipVolumeGlides() {
     CHECK(biggestStep(out, 0, 12000) < level * 0.1f);
 }
 
+/** Every piece of a song track taken away while it plays: it goes without a click. */
+void testSongPieceRemovedWhilePlayingDoesNotClick() {
+    ps::Engine engine(kRate);
+    ps::Command c{ps::CommandType::InstallStems};
+    c.stems = flatSong(kRate * 4, 3);
+    engine.post(c);
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    renderOut(engine, kRate);
+    engine.post({ps::CommandType::CommitStemClips, 0.0f, 3, 0});
+    const auto out = renderOut(engine, 12000);
+    std::printf("  level %.4f before, %.4f after, biggest step %.4f\n", peakOf(out, 0, 8), peakOf(out, 12000), biggestStep(out, 0, 12000));
+    CHECK(peakOf(out, 12000) < 1e-3f);
+    CHECK(biggestStep(out, 0, 12000) < 0.05f);
+}
+
+/** Without glide, the end of a note written over a longer one on the 808 is not a new hit. */
+void testEndOfAnOverlapped808NoteIsNotAHit() {
+    ps::Engine engine(kRate);
+    use808(engine);
+    engine.post({ps::CommandType::SetTrack808Param, 0.2f, ps::Track808::Decay});
+    engine.post({ps::CommandType::SetSynthNote, 0.9f, 0, ps::NoteTrack::pack(0, 16 * 24, 45)});
+    engine.post({ps::CommandType::SetSynthNote, 0.9f, 1, ps::NoteTrack::pack(4 * 24, 8 * 24, 57)});
+    engine.post({ps::CommandType::SetSynthNoteCount, 0.0f, 2});
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    const auto out = renderOut(engine, 6000 * 16);
+    std::printf("  hits: step 1 %.4f, step 5 %.4f; just before step 13 %.4f, on it (nothing written) %.4f\n", levelAt(out, 0.02), levelAt(out, 0.52),
+                levelAt(out, 1.47), levelAt(out, 1.52, 60.0));
+    CHECK(levelAt(out, 1.52, 60.0) < 0.1f * levelAt(out, 0.52));
+}
+
+/** A track taken away while its note sounds goes without a click. */
+void testTrackRemovedWhileItSoundsDoesNotClick() {
+    ps::Engine engine(kRate);
+    engine.post({ps::CommandType::SetTrackOn, 1.0f, 1});
+    using S = ps::Synth;
+    const std::pair<int, float> set[] = {{S::Osc1Wave, 0.0f}, {S::OscMix, 0.0f}, {S::SubLevel, 0.0f}, {S::NoiseLevel, 0.0f}, {S::Cutoff, 0.6f},
+                                         {S::Resonance, 0.0f}, {S::FilterEnvAmount, 0.0f}, {S::AmpSustain, 1.0f}};
+    for (const auto& [param, value] : set) engine.post({ps::CommandType::SynthParam, value, param | (1 << 16)});
+    engine.post({ps::CommandType::SynthNoteOn, 0.9f, 45 | (1 << 16)});
+    float worst = 0.0f, natural = 0.0f;
+    const auto held = renderOut(engine, kRate / 2 + 37);
+    natural = biggestStep(held, kRate / 4, kRate / 2);
+    engine.post({ps::CommandType::SetTrackOn, 0.0f, 1});
+    auto out = renderOut(engine, 4800);
+    out.insert(out.begin(), held.end() - 2, held.end());
+    worst = biggestStep(out, 0, 4800);
+    std::printf("  biggest step %.4f (the note's own %.4f)\n", worst, natural);
+    CHECK(natural > 1e-4f);
+    CHECK(worst < natural * 4.0f);
+}
+
+/** The sampled instrument's settings turned under a held note: no click. */
+void testSampledSettingsTurnedDoNotClick() {
+    std::vector<float> wave(static_cast<size_t>(kRate) * 2);
+    for (size_t i = 0; i < wave.size(); ++i) wave[i] = 0.5f * static_cast<float>(std::sin(6.283185307 * 110.0 * static_cast<double>(i) / kRate));
+    using P = ps::SampleInstrument;
+    const struct { const char* name; int param; float value, sustain; } moves[] = {
+        {"end lowered under the head", P::End, 0.1f, 1.0f}, {"decay opened", P::Decay, 0.5f, 0.3f}, {"sustain lowered", P::Sustain, 0.3f, 1.0f}, {"gain halved", P::Gain, 0.5f, 1.0f}};
+    for (const auto& m : moves) {
+        P inst;
+        inst.prepare(kRate);
+        inst.install(ps::Sample::create(wave.data(), static_cast<int>(wave.size()), 1, kRate, kRate));
+        inst.setParam(P::Root, 60.0f);
+        inst.setParam(P::Sustain, m.sustain);
+        if (m.param == P::Sustain) inst.setParam(P::Decay, 0.01f);
+        inst.noteOn(60, 1.0f, 0);
+        std::vector<float> out(48000, 0.0f);
+        for (int at = 0; at < 48000; at += 100) {
+            if (at == 24100) inst.setParam(static_cast<P::Param>(m.param), m.value);
+            inst.render(out.data() + at, 100);
+        }
+        float before = 0.0f, after = 0.0f;
+        for (int i = 12000; i < 24100; ++i) before = std::max(before, std::fabs(out[static_cast<size_t>(i)] - out[static_cast<size_t>(i - 1)]));
+        for (int i = 24100; i < 48000; ++i) after = std::max(after, std::fabs(out[static_cast<size_t>(i)] - out[static_cast<size_t>(i - 1)]));
+        std::printf("  %-28s biggest step %.4f (the note's own %.4f)\n", m.name, after, before);
+        CHECK(after < before * 4.0f);
+    }
+}
+
+/** A curve on a synth's knob glides, as the strip's volume does: no crackle at each step. */
+void testSynthKnobCurvesHaveNoSteps() {
+    using C = ps::CommandType;
+    using Y = ps::Synth;
+    const auto run = [&](int param, float still) {
+        ps::Engine engine(kRate);
+        const std::pair<int, float> soft[] = {{Y::Osc1Wave, 0.0f}, {Y::OscMix, 0.0f}, {Y::Cutoff, 0.35f}, {Y::Resonance, 0.0f},
+                                              {Y::FilterEnvAmount, 0.0f}, {Y::AmpSustain, 1.0f}, {Y::NoiseLevel, 0.0f}, {Y::Lfo1ToPitch, 0.0f}, {Y::Lfo2ToCutoff, 0.0f}};
+        for (const auto& [p, value] : soft) engine.post({C::SynthParam, value, p});
+        if (still >= 0.0f) {
+            engine.post({C::SynthParam, still, param});
+        } else {
+            engine.post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::Synth, 2, 0, param)});
+            for (int i = 0; i < 16; ++i) engine.post({C::SetAutomationPoint, static_cast<float>(i < 8 ? i : 16 - i) / 8.0f, 0, i});
+        }
+        engine.post({C::SynthNoteOn, 0.9f, 45});
+        renderOut(engine, kRate);
+        engine.post({C::SetTransport, 1.0f});
+        renderOut(engine, 2 * kRate);
+        return hiss(renderOut(engine, 2 * kRate));
+    };
+    const struct { const char* name; int param; } knobs[] = {
+        {"level", Y::Level}, {"cutoff", Y::Cutoff}, {"resonance", Y::Resonance}, {"sub", Y::SubLevel}, {"mix of the oscillators", Y::OscMix},
+        {"width", Y::Width}, {"octave below", Y::OctaveDown}, {"drive", Y::Drive}, {"vowel filter", Y::Formant}, {"mid layer", Y::MidLayer},
+        {"drive before the filter", Y::PreDrive}, {"sustain", Y::AmpSustain}, {"filter type", Y::FilterType}, {"unison", Y::Unison}};
+    for (const auto& k : knobs) {
+        const double moved = run(k.param, -1.0f);
+        double held = -200.0;
+        for (const float at : {0.0f, 0.25f, 0.5f, 0.75f, 1.0f}) held = std::max(held, run(k.param, at));
+        std::printf("  %-24s moved %6.1f dB, held %6.1f dB\n", k.name, moved, held);
+        CHECK(moved < std::max(-60.0, held + 12.0));
+    }
+}
+
 }  // namespace cherche18
 
 #define PS_CHERCHE18_TESTS \
@@ -599,4 +713,9 @@ void testClipVolumeGlides() {
     {"shifted_clip_stays_silent_after_stop", cherche18::testShiftedClipStaysSilentAfterStop}, \
     {"clip_picked_up_in_its_middle_does_not_click", cherche18::testClipPickedUpInItsMiddleDoesNotClick}, \
     {"loop_under_a_lower_tempo_does_not_click", cherche18::testLoopUnderALowerTempoDoesNotClick}, \
-    {"clip_volume_glides", cherche18::testClipVolumeGlides},
+    {"clip_volume_glides", cherche18::testClipVolumeGlides}, \
+    {"song_piece_removed_while_playing_does_not_click", cherche18::testSongPieceRemovedWhilePlayingDoesNotClick}, \
+    {"end_of_an_overlapped_808_note_is_not_a_hit", cherche18::testEndOfAnOverlapped808NoteIsNotAHit}, \
+    {"track_removed_while_it_sounds_does_not_click", cherche18::testTrackRemovedWhileItSoundsDoesNotClick}, \
+    {"sampled_settings_turned_do_not_click", cherche18::testSampledSettingsTurnedDoNotClick}, \
+    {"synth_knob_curves_have_no_steps", cherche18::testSynthKnobCurvesHaveNoSteps},

@@ -2,7 +2,7 @@
 
 Code cherché : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Branche `eq/cherche-live`. Rien n'est réparé : chaque défaut a son test rouge joué, relu par un relecteur neuf qui a cherché à le réfuter.
 Chemins : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`.
-Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; quarante-quatre tests témoins de ces classes sont verts.
+Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; cinquante-deux tests témoins de ces classes sont verts.
 Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 
 ## Défauts prouvés
@@ -776,18 +776,18 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Test rouge : `Cherche18LiveGrilleTest#recordingAnAudioCellWhileASoundIsPreparedIsSaid`
 
 ### C18-live-97 (gêne) « Annuler » un ancien réglage enlève les pads prêts à jouer
-- Écran : Pad Live et Live › Pads, un projet dont les pads n’ont jamais servi. Lot : C18-LIVE-8.
-- Gestes : Projet neuf : changer le tempo (ou poser un coup), ouvrir Pad Live, attendre que les pads se remplissent, puis « Annuler ».
-- On voit : Le tempo revient, et tous les pads prêts à jouer disparaissent avec lui, sans un mot.
+- Écran : Live › Pads, un projet dont les pads n’ont jamais servi (Pad Live : seulement le projet « Live » de l’accueil). Lot : C18-LIVE-8.
+- Gestes : Projet neuf : changer le tempo (ou poser un coup), ouvrir Live › Pads, attendre que les pads se remplissent, puis « Annuler ».
+- On voit : Le tempo revient et tous les pads prêts à jouer disparaissent avec lui ; l’appli dit seulement « Annulé : le tempo ».
 - Cause : A/rhythm/RhythmViewModel.kt:2383-2392 (`fillLiveStarter` passe par `editQuietly`, qui ne change que l’état présent ; un pack posé tout seul passe par `editEverywhere`, A/padlive/PadLiveController.kt:249)
 - Acceptation : « Annuler » défait mon dernier réglage, jamais les pads qui se sont remplis tout seuls.
 - Test rouge : `Cherche18LivePretsTest#undoingAnOlderChangeKeepsTheReadyPads`
 
 ### C18-live-98 (gêne) Charger un pack pendant qu’un « Coup » résonne fait partir tout seul le son qui le remplace
 - Écran : Pad Live, choisir un pack. Lot : C18-LIVE-4.
-- Gestes : Taper un pad « Coup » dont le son est long, et charger un autre pack avant qu’il finisse.
+- Gestes : Choisir un pack et, pendant sa préparation, taper un « Coup » long (une sirène) qui sonne encore quand le pack arrive.
 - On voit : Le pad est retapé par l’appli : le son du nouveau pack part sans qu’on l’ait touché, et si c’est une boucle, elle tourne jusqu’à ce qu’on l’arrête.
-- Cause : A/padlive/PadLiveController.kt:242-244 (les pads qui sonnent sont « basculés » pour les arrêter ; pour un « Coup », basculer, c’est le rejouer : engine/src/main/cpp/core/ClipLauncher.cpp:119-155)
+- Cause : A/padlive/PadLiveController.kt:242-244 (les pads qui sonnent sont « basculés » pour les arrêter ; pour un « Coup », basculer, c’est le rejouer : engine/src/main/cpp/core/ClipLauncher.cpp:119-155). Retirer la bascule ne suffit pas : un « Coup » qui sonne et devient une boucle repartirait au tour suivant (lu, A/rhythm/RhythmViewModel.kt:883-897) ; il faut vraiment arrêter le pad
 - Acceptation : Quand je charge un pack, aucun pad ne part tout seul.
 - Test rouge : `Cherche18LivePretsTest#aPackLoadedWhileACoupRingsDoesNotStartItsSound`
 
@@ -795,23 +795,23 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Écran : Live › Pads, un pad vide, « Ou le son d’un pad de batterie ». Lot : C18-LIVE-8.
 - Gestes : Pad de batterie réglé plus grave, à l’envers et moins fort ; Live › Pads, pad vide, toucher ce pad dans la liste.
 - On voit : Le pad live joue le son d’origine : à l’endroit, à sa hauteur, à plein volume. Il est aussi rangé en boucle (lu).
-- Cause : A/rhythm/RhythmViewModel.kt:1112-1118 (`liveFromDrumPad` ne garde que le fichier et le nom)
+- Cause : A/rhythm/RhythmViewModel.kt:1112-1118 (`liveFromDrumPad` ne garde que le fichier et le nom) ; début, fin, attaque et relâche du pad (PM/Project.kt:536-558) se perdent aussi (lu)
 - Acceptation : Le pad live joue le même son que le pad de batterie choisi : même hauteur, même sens, même volume.
 - Test rouge : `Cherche18LiveEnleveTest#aDrumPadPutOnALivePadKeepsItsSettings`
 
 ### C18-live-100 (gêne) Supprimer la dernière partie, vide, pendant qu’elle joue laisse la lecture muette
-- Écran : Live et la barre du haut, « Supprimer » une partie vide. Lot : C18-LIVE-2.
-- Gestes : Sans morceau : ajouter une partie vide à la fin, la lancer, puis « Supprimer » pendant la lecture.
-- On voit : L’écran montre la partie d’avant, mais on ne l’entend pas et ce qu’on y change n’arrive pas au son, tant qu’on n’a pas fait ■ puis ▶.
+- Écran : La barre du haut (menu de la partie) et Structure, les briques, « Supprimer » une partie vide. Lot : C18-LIVE-2.
+- Gestes : Sans morceau, pendant la lecture : menu de la partie en haut, « Nouvelle partie vide » ; quand elle joue, même menu, « Supprimer ».
+- On voit : L’écran montre la partie d’avant, mais on ne l’entend pas et ce qu’on y change n’arrive pas au son. La toucher de nouveau n’y fait rien : il faut lancer une autre partie, ou faire ■ puis ▶.
 - Cause : A/rhythm/RhythmViewModel.kt:3731-3757 (la partie entendue garde le numéro de celle qui n’existe plus, `followSceneMove` l. 3803) ; `followPlaybackAfterHistory` (vers 11307) saute un numéro hors liste ; PM/Scenes.kt:367 montre pourtant celle d’avant
 - Acceptation : Quand je supprime la partie vide qui joue, la partie montrée ensuite est celle que j’entends et que je modifie.
 - Test rouge : `Cherche18LiveEnleveTest#theLastBrickTakenOutWhilePlayingLeavesTheNextOneHeard`
 
 ### C18-live-101 (gêne) « Vider » ne vide pas une partie dont on a choisi les accords
-- Écran : Live et la barre du haut, « Vider » une partie. Lot : C18-LIVE-2.
+- Écran : Structure, les briques, « Vider ». Lot : C18-LIVE-2.
 - Gestes : Choisir la suite d’accords d’une partie, puis « Vider » cette partie.
-- On voit : Les accords restent : la partie compte encore comme pleine, « Supprimer » n’est pas proposé et « Nouvelle partie » ne la reprend pas.
-- Cause : PM/Scenes.kt:413 (`clearCurrentScene` oublie `chords`), alors que `Scene.isEmpty` (l. 41-43) les compte
+- On voit : Les accords restent : la partie compte encore comme pleine, le bouton reste « Vider » au lieu de devenir « Supprimer », et « Nouvelle » ne la reprend pas.
+- Cause : PM/Scenes.kt:413 (`clearCurrentScene` oublie `chords`), alors que `Scene.isEmpty` (l. 41-43) les compte. Réparer dans « Vider », jamais dans `isEmpty` (`Review3539ModelTest#aSceneWithOnlyChordsIsNotEmpty`)
 - Acceptation : Après « Vider », la partie est vraiment vide et je peux la supprimer.
 - Test rouge : `Cherche18LiveVideModelTest#emptyingABrickWithChordsEmptiesIt`
 
@@ -822,6 +822,62 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Cause : PM/Scenes.kt:436 (`firstEmptyScene` regarde `song[].scene`, pas `song[].play`, que `scenesInUse` l. 383 compte)
 - Acceptation : Une copie ne se pose jamais dans une partie que le morceau joue, même sur une seule piste.
 - Test rouge : `Cherche18LiveVideModelTest#aBrickOneTrackOfTheSongPlaysIsNotFree`
+
+### C18-live-103 (gêne) ▶/■ de « Gros pads » est écrasé sur un petit écran
+- Écran : Pad Live, « Gros pads », petit téléphone. Lot : C18-LIVE-6.
+- Gestes : Téléphone de 320 dp de large (petit modèle, ou « Taille d’affichage » agrandie), Pad Live › « Gros pads ».
+- On voit : ▶/■ ne fait plus que 32 dp de large ; il en fait 52 sur un téléphone courant.
+- Cause : A/padlive/PartyMode.kt:165-190 (la sortie et les quatre pages ont une largeur fixe, ▶/■, dernier de la rangée, prend ce qui reste)
+- Acceptation : Sur « Gros pads », ▶/■ reste un gros bouton, même sur un petit téléphone.
+- Test rouge : `Cherche18LiveGrosPadsTest#theBigPadsPlayIsWholeOnASmallPhone`
+
+### C18-live-104 (détail) La vitesse choisie pour « Roulement » se perd après un tour dans « Gros pads »
+- Écran : Pad Live, « Roulement ». Lot : C18-LIVE-6.
+- Gestes : Glisser sur « Roulement » jusqu’à 1/4, lâcher ; ouvrir « Gros pads », en sortir, tenir « Roulement ».
+- On voit : Il roule à 1/16 ; sans passer par « Gros pads », il garde 1/4.
+- Cause : A/padlive/PadLiveScreen.kt:225-230 et vers 250 (`remember { HeldFx() }` vient après le `return` de « Gros pads », alors que `HeldFx` promet « the last one chosen stays for the next press »)
+- Acceptation : La vitesse de « Roulement » que j’ai choisie reste, même après « Gros pads ».
+- Test rouge : `Cherche18LiveGrosPadsTest#theRollChosenStaysAfterTheBigPads`
+
+### C18-live-105 (détail) Pendant la prise, le bouton rouge dit « touche pour … »
+- Écran : Pad Live, « Enregistrer ce que je joue », pendant la prise. Lot : C18-LIVE-6.
+- Gestes : Téléphone de 360 dp, taille de texte normale : lancer la prise.
+- On voit : « 4 mesures · touche pour … » : le mot « finir » manque, dès la première mesure. Avant la prise, le même bouton se lit en entier.
+- Cause : A/padlive/PlayedTakeSheet.kt:42-73 (deux lignes, jamais sous 10 sp : la phrase de la prise est plus longue que la place)
+- Acceptation : Pendant la prise, le bouton me dit en entier comment la finir.
+- Test rouge : `Cherche18LiveMotsTest#theTakeButtonSaysHowToEnd`, `Cherche18LiveMotsTest#theTakeButtonSaysHowToEndAtOneBar`
+
+### C18-live-106 (détail) L’étiquette « boucle » des pads se lit « bou… »
+- Écran : Pad Live, les pads. Lot : C18-LIVE-6.
+- Gestes : Téléphone de 360 dp, taille de texte normale : ouvrir Pad Live avec les pads prêts à jouer.
+- On voit : « bou… » sur chaque pad en boucle ; « coup » est entier, et « boucle » aussi sur un téléphone de 411 dp.
+- Cause : A/padlive/PadLiveScreen.kt:823-830 (la place laissée par le bouton de réglages est trop courte pour « boucle » à 8 sp avec l’espacement des lettres)
+- Acceptation : Je lis « boucle » en entier sur mes pads, sur un téléphone courant.
+- Test rouge : `Cherche18LiveMotsTest#aLoopPadSaysBoucle`
+
+### C18-live-107 (détail) « Il faut des pads « coup »… » perd la fin du conseil
+- Écran : Pad Live, « Défi », page sans « Coup », textes à 130 %. Lot : C18-LIVE-8.
+- Gestes : Téléphone de 360 dp, textes à 130 % ; page sans pad « Coup » ; « Défi ».
+- On voit : « …choisis un pack ou une au… » : « autre page » manque. À taille normale, tout se lit.
+- Cause : A/padlive/Challenge.kt:456-468 (deux lignes au plus, puis « … »)
+- Acceptation : Je lis en entier ce qu’il faut faire pour jouer un défi, même avec de gros caractères.
+- Test rouge : `Cherche18LiveMotsTest#aPageWithoutHitsSaysWhatToDoAt130`
+
+### C18-live-108 (détail) « À revoir : coup … » est écrit trop pâle
+- Écran : Pad Live, « Défi », essai raté. Lot : C18-LIVE-8.
+- Gestes : Défi, oublier un coup, lire le résultat.
+- On voit : Petit texte rouge à 3,4 pour 1 sur la carte grise ; il en faut 4,5.
+- Cause : A/padlive/Challenge.kt:470-478 (`Neon.Red` ; DECISIONS:320 a fait `Neon.RedText` pour le petit texte)
+- Acceptation : Je lis nettement quel coup est à revoir.
+- Test rouge : `Cherche18LiveMotsTest#theHitToSeeAgainIsReadable`
+
+### C18-live-109 (détail) Les numéros des touches sont trop pâles
+- Écran : Live, onglet « Notes », « Gamme ». Lot : C18-LIVE-3.
+- Gestes : Live, onglet « Notes », regarder les chiffres 1 à 8 sous les noms.
+- On voit : 3 pour 1 ; il en faut 4,5 pour un si petit texte. Les noms au-dessus se lisent bien.
+- Cause : A/synth/ScaleKeys.kt:182 (encre à 60 %)
+- Acceptation : Je lis nettement le numéro de chaque touche.
+- Test rouge : `Cherche18LiveMotsTest#theKeysNumbersAreReadable`
 
 ## Soupçons (sans preuve jouée, non comptés)
 - Un pad « Coup » passé en « Boucle » pendant qu’il résonne (ou qui reçoit une boucle de la bibliothèque) se mettrait à tourner sans être touché (`setMode`, A/padlive/PadLiveController.kt:205, n’arrête que les pads « Tenir »).
@@ -909,4 +965,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Très gros projets et parties très longues ou d’un seul pas.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 11 graves, 65 gênes, 26 détails, 54 soupçons
+Total : 11 graves, 66 gênes, 32 détails, 54 soupçons

@@ -138,7 +138,7 @@ check "review: siblings of a third lot that moved: refused" 1 "« src/z.txt »" 
 check "review: they are told not to merge each other" 1 "partis d'un même troisième lot, ne les fusionne pas entre eux" tour-9 --branche eq/tour-9-trois
 git branch -q -D eq/tour-9-trois
 stack aval un src/y.txt
-check "review: --libres names the lot that changed the file" 1 "fusionne la tête de eq/tour-9-un" tour-9 --depuis "$start" --libres src/b.txt src/y.txt
+check "review: --libres names a file with the lot that changed it" 1 "« src/y.txt » est déjà dans un lot ouvert (eq/tour-9-aval)" tour-9 --depuis "$start" --libres src/b.txt src/y.txt
 check "review: an empty starting point is a usage error" 2 "usage" tour-9 --depuis "" --libres src/a.txt
 check "review: --branche on an unknown branch is an error, not a green" 2 "introuvable" tour-9 --branche eq/tour-9-faute
 lot accent "$now" "src/é b.txt"

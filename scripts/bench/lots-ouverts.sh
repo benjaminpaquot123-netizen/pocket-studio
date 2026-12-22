@@ -33,7 +33,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --base) [ $# -ge 2 ] || usage; base="$2"; shift 2 ;;
     --branche) [ $# -ge 2 ] || usage; only="$2"; shift 2 ;;
-    --depuis) [ $# -ge 2 ] || usage; from+=("$2"); shift 2 ;;
+    --depuis) [ $# -ge 2 ] && [ -n "$2" ] || usage; from+=("$2"); shift 2 ;;
     --libres) libres=1; shift ;;
     -*) usage ;;
     *) [ "$libres" = 1 ] || usage; free+=("$1"); shift ;;
@@ -52,6 +52,8 @@ while read -r r; do
 done < <(git for-each-ref --format='%(refname)' "refs/remotes/origin/eq/$tour-*" "refs/heads/eq/$tour-*")
 if [ -n "$only" ]; then
   only_name="${only#origin/}"
+  git rev-parse -q --verify "$only^{commit}" > /dev/null || only="origin/$only_name"
+  git rev-parse -q --verify "$only^{commit}" > /dev/null || { echo "lots-ouverts : la branche « $only_name » est introuvable" >&2; exit 2; }
   ref[$only_name]="$only"
 fi
 declare -A dropped=()
@@ -89,18 +91,20 @@ for f in "${from[@]}"; do
 done
 
 # Each lot's own commits and files: what neither the base nor the open lots it is stacked on hold.
-declare -A under=() log=() files=()
-own() { git log --no-merges --format='commit %H' --name-only "$@"; }
+declare -A under=() log=() files=() head=()
+for name in "${open[@]}"; do head[$name]="$(git rev-parse "${ref[$name]}^{commit}")"; done
+own() { git -c core.quotePath=false log --no-merges --format='commit %H' --name-only "$@"; }
 files_of() { grep -v '^commit ' <<< "$1" | grep . | grep -v -e '^docs/audits/' -e '^docs/decisions/' | sort -u; }
 commits_of() { grep '^commit ' <<< "$1" | sort; }
-common() { comm -12 <(printf '%s\n' "$1" | grep . | sort -u) <(printf '%s\n' "$2" | grep . | sort -u) | head -1; }
+common_all() { comm -12 <(printf '%s\n' "$1" | grep . | sort -u) <(printf '%s\n' "$2" | grep . | sort -u); }
+common() { common_all "$1" "$2" | head -1; }
 for name in "${open[@]}"; do
   below=()
   for o in "${open[@]}"; do
     [ "$o" != "$name" ] && git merge-base --is-ancestor "${ref[$o]}" "${ref[$name]}" || continue
     under["$o $name"]=1
     # Same head (a relay just opened): neither hides the other's files from a third lot.
-    [ "$(git rev-parse "${ref[$o]}")" = "$(git rev-parse "${ref[$name]}")" ] || below+=("${ref[$o]}")
+    [ "${head[$o]}" = "${head[$name]}" ] || below+=("${ref[$o]}")
   done
   log[$name]="$(own "${ref[$name]}" --not "$base" "${below[@]}")"
   files[$name]="$(files_of "${log[$name]}")"
@@ -112,7 +116,7 @@ if [ "$libres" = 1 ]; then
     [ -n "$(common "$wanted" "${files[$name]}")" ] || continue
     rest="${log[$name]}"
     [ "${#starts[@]}" -eq 0 ] || rest="$(own "${ref[$name]}" --not "$base" "${starts[@]}")"
-    f="$(common "$wanted" "$(files_of "$rest")")"
+    f="$(common "$(common_all "$wanted" "${files[$name]}")" "$(files_of "$rest")")"
     [ -n "$f" ] || continue
     if [ "${#starts[@]}" -gt 0 ] && [ -n "$(comm -23 <(commits_of "${log[$name]}") <(commits_of "$rest"))" ]; then
       echo "lots-ouverts : « $f » a changé dans $name après le point de départ donné : si le nouveau lot part de $name, fusionne la tête de $name (ou pars d'elle) ; sinon, un fichier = un seul lot ouvert, attendre son entrée"
@@ -124,21 +128,47 @@ if [ "$libres" = 1 ]; then
   echo "lots-ouverts : fichiers libres (${#open[@]} lot(s) ouvert(s) de $tour)"
   exit 0
 fi
+# The pairs with something in common, « <a> <b> file|commit », in one pass: the others need no look.
+#   file    a file in the own files of both;
+#   commit  a commit both hold and no open lot under BOTH explains: one started from the other (maybe through a third
+#           one, a chain), which has moved since; or both started from a same lot that has moved since.
+declare -A share=()
+while read -r pair; do share[$pair]=1; done < <(
+  { printf 'under %s\n' "${!under[@]}"
+    for name in "${open[@]}"; do
+      printf '%s\n' "${files[$name]}" | sed -n "s|^.|file $name &|p"
+      git rev-list --no-merges "${ref[$name]}" --not "$base" | sed "s|^|commit $name |"
+    done
+  } | awk '
+    $1 == "under" { under[$2 " " $3] = 1; next }
+    { item = $1 " " substr($0, length($1) + length($2) + 3); lots[item] = lots[item] " " $2 }
+    END {
+      for (item in lots) { kind = item; sub(/ .*/, "", kind); sets[kind lots[item]] = 1 }
+      for (set in sets) {
+        n = split(set, held, " "); kind = held[1]
+        for (i = 2; i <= n; i++) for (j = i + 1; j <= n; j++) {
+          a = held[i]; b = held[j]; explained = 0
+          if (kind == "commit") for (k = 2; k <= n && !explained; k++) explained = ((held[k] " " a) in under) && ((held[k] " " b) in under)
+          if (!explained) { print a, b, kind; print b, a, kind }
+        }
+      }
+    }' | sort -u)
 notes=()
-for a in "${open[@]}"; do
-  for b in "${open[@]}"; do
-    [[ "$a" < "$b" ]] || continue
+for ((i = 0; i < ${#open[@]}; i++)); do
+  for ((j = i + 1; j < ${#open[@]}; j++)); do
+    a="${open[i]}" b="${open[j]}"
     [ -z "$only" ] || [ "$a" = "$only_name" ] || [ "$b" = "$only_name" ] || continue
     [ -z "${under["$a $b"]:-}${under["$b $a"]:-}" ] || continue
-    # Work both hold and no open lot under them explains: one started from the other, which has moved since.
     advice=""
-    if [ -n "$(common "$(commits_of "${log[$a]}")" "$(commits_of "${log[$b]}")")" ]; then
-      advice="$a et $b ont des commits en commun et ont avancé chacun de leur côté : si $b est parti de $a, fusionne la tête de $a dans $b ; si $a est parti de $b, fusionne la tête de $b dans $a"
+    if [ -n "${share["$a $b commit"]:-}" ]; then
+      advice="$a et $b ont des commits en commun et ont avancé chacun de leur côté : si $b est parti de $a, fusionne la tête de $a dans $b ; si $a est parti de $b, fusionne la tête de $b dans $a ; si les deux sont partis d'un même troisième lot, ne les fusionne pas entre eux"
     fi
-    f="$(common "${files[$a]}" "${files[$b]}")"
+    f=""
+    [ -z "${share["$a $b file"]:-}" ] || f="$(common "${files[$a]}" "${files[$b]}")"
     if [ -n "$f" ] && [ -n "$advice" ]; then
       # The files of the common commits are no conflict: only what each changed on its own side.
-      f="$(common "$(files_of "$(own "${ref[$a]}" --not "$base" "${ref[$b]}")")" "$(files_of "$(own "${ref[$b]}" --not "$base" "${ref[$a]}")")")"
+      f="$(common_all "${files[$a]}" "$(files_of "$(own "${ref[$a]}" --not "$base" "${ref[$b]}")")")"
+      f="$(common "$f" "$(common_all "${files[$b]}" "$(files_of "$(own "${ref[$b]}" --not "$base" "${ref[$a]}")")")")"
       [ -z "$f" ] || { echo "lots-ouverts : deux lots ouverts touchent « $f » : $a et $b ; $advice ; sinon, un fichier = un seul lot ouvert, le second attend l'entrée du premier"; exit 1; }
     fi
     [ -z "$f" ] || { echo "lots-ouverts : deux lots ouverts touchent « $f » : $a et $b ; un fichier = un seul lot ouvert, le second attend l'entrée du premier"; exit 1; }

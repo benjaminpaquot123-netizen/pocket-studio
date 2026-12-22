@@ -1679,11 +1679,11 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-214 (gêne) « Calage de la chanson au tempo… » tourne sans fin quand le tempo sort de la plage pendant le calcul
 - Écran : Remix, barre « Calage de la chanson au tempo… »
-- Gestes : Chanson en place à 120 → passer le tempo à 130 → pendant la barre de calage, descendre à 50.
-- Vu : Le mot « trop loin » s'affiche, mais la barre de calage reste, même le calcul fini.
+- Gestes : Chanson en place à 120 → passer le tempo à 130 → pendant la barre de calage, descendre à 50. Ou bien : chanson calée à 130 → 135 → pendant la barre, revenir à 130.
+- Vu : À 50, le mot « trop loin » s'affiche, mais la barre de calage reste, même le calcul fini. En revenant à 130 (déjà calé), même barre sans fin.
 - Cause : `rhythm/RhythmViewModel.kt:6549-6553` (`stretchStems`) sort sans annuler le calcul en cours ni baisser `_remixStretching` ; ce calcul, devenu inutile, sort à son tour en `:6564-6567` sans le baisser.
 - Acceptation : Quand le tempo est trop loin pour caler la chanson, l'appli le dit et la barre de calage disparaît.
-- Test rouge : `Cherche18RythmeCalculTest#theFittingEndsWhenTheTempoGoesOutOfReach`
+- Tests rouges : `Cherche18RythmeCalculTest#theFittingEndsWhenTheTempoGoesOutOfReach`, `Cherche18RythmeDrapeauxTest#theFittingEndsWhenTheTempoIsTakenBack`
 
 ### C18-rythme-215 (gêne) Un kit intégré choisi pendant qu'un pack se charge est remplacé par le pack
 - Écran : Rythme, « Kit ▾ »
@@ -2473,9 +2473,41 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Batterie, carte du pad (Mode Pro)
 - Gestes : Pad qui a son propre son ; « Importer » un fichier illisible : le refus s’affiche en rouge ; « Revenir au son … ».
 - Vu : Le son du kit est revenu, mais « Ce fichier n’a pas pu être lu… » reste en rouge sur la carte. Les voisins (« Importer », « Micro », « Dossier », « .zip », « Capturer ») l’effacent.
-- Cause : `rhythm/RhythmScreen.kt:1692` : seul bouton de la carte qui n’appelle pas `dismissSampleError()` ; `removeSample` (`RhythmViewModel.kt:8636`) ne touche pas à `_sampleTask`.
+- Cause : `rhythm/RhythmScreen.kt:1692` : n’appelle pas `dismissSampleError()`, comme le font ses voisins (`:1644-1684`) ; `removeSample` (`RhythmViewModel.kt:8636`) ne touche pas à `_sampleTask`.
 - Acceptation : Revenir au son du kit efface aussi le message du fichier refusé.
 - Test rouge : `Cherche18RythmeBandeauxTest#theRefusalGoesWithTheReturnToTheKitsSound` ; témoin vert `#control_theRefusalIsShownAndTheMicrophoneClearsIt`
+
+### C18-rythme-316 (gêne) « ⟳ Partie » allumée toute seule reste allumée pour de bon si l'appli est fermée pendant la lecture
+- Écran : Rythme (ou Notes, Acid) pendant que le morceau joue, puis Morceau
+- Gestes : Morceau de deux parties en lecture → poser un coup (« ⟳ Partie » s'allume d'elle-même) → quitter l'appli sans toucher ■ → la rouvrir → ▶.
+- Vu : ▶ joue la partie en boucle au lieu du morceau, et plus rien ne dit que « ⟳ Partie » s'est allumée toute seule. Avec ■ avant de fermer, elle s'éteint bien.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3509-3510` (`loopOnEdit`) et `:3708-3712` (`selectScene`) écrivent dans le projet une boucle que personne n'a choisie (`keepListenChoice`, `:3619-3622`) ; `:3441` la relit à l'ouverture sans savoir qu'elle venait d'elle-même. Seul l'arrêt la retire.
+- Acceptation : Quand je rouvre mon projet, ▶ joue mon morceau si je n'ai jamais demandé de boucle.
+- Test rouge : `Cherche18RythmeDrapeauxTest#aLoopThatWentOnByItselfIsNotThereWhenTheProjectIsOpenedAgain`
+
+### C18-rythme-317 (gêne) Un ▶ qui attend « Chargement des pistes… » oublie lequel c'était
+- Écran : Morceau et Remix, juste après l'ouverture d'un projet qui a une chanson séparée
+- Gestes : Pendant « Chargement des pistes… » : « ▶ cette partie » sur une partie plus longue que son motif ; ou « ▶ le morceau » sans structure, avec « À la fin : arrêter ».
+- Vu : Chargement fini, la partie ne boucle que son motif au lieu de toute sa longueur ; et le morceau réglé pour s'arrêter tourne sans fin. Chanson déjà chargée, les deux gestes font ce qu'ils disent.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10504` (`stemsLoadEnded`) appelle `startPlaying(null)` pour tous : `partPlayAsked` est déjà retombé (`togglePart`, `:10549-10551`), et `toggleWholeSong` (`:10580`) n'arme sa fin que si la lecture a déjà commencé.
+- Acceptation : Le bouton que j'ai touché pendant le chargement fait, une fois la chanson prête, ce qu'il fait d'habitude.
+- Tests rouges : `Cherche18RythmeDrapeauxTest#aLongPartPlaysWholeEvenWhenItWaitedForTheSong`, `Cherche18RythmeDrapeauxTest#aSongWithoutStructureSetToStopEndsAfterOnePassEvenWhenItWaited`
+
+### C18-rythme-318 (détail) ▶ pendant le chargement, puis ● et ■ : la musique repart toute seule
+- Écran : Rythme ou Remix, chanson séparée en cours de chargement
+- Gestes : ▶ pendant « Chargement des pistes… » → ● (la prise part) → ■ avant la fin du chargement.
+- Vu : Tout est arrêté, puis la musique démarre toute seule quand la chanson est prête.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10467-10469` (`togglePlay` en lecture) et `:9466-9480` (`toggleRecord`) ne lèvent pas `playWhenStemsReady`, que `stemsLoadEnded` (`:10500-10505`) honore ensuite. Même attente que 259 et 272, par une autre sortie.
+- Acceptation : Après ■, rien ne repart sans moi.
+- Test rouge : `Cherche18RythmeDrapeauxTest#theLastStopIsObeyedWhateverWaited`
+
+### C18-rythme-319 (détail) « À la fin : recommencer » choisi pendant la lecture n'est pas suivi quand il n'y a pas encore de structure
+- Écran : Morceau, sans partie dans la structure
+- Gestes : « À la fin : arrêter » → « ▶ le morceau » → pendant qu'il joue, choisir « recommencer ».
+- Vu : Le réglage affiche « recommencer », mais la musique s'arrête quand même au bout du passage.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3643-3646` (`setSongLoops`) ne revoit la fin que si un morceau structuré joue ; la fin armée par `endAloneAfterOnePass` (`:10589`) reste.
+- Acceptation : Si je choisis « recommencer » pendant la lecture, la musique recommence.
+- Test rouge : `Cherche18RythmeDrapeauxTest#startOverChosenDuringTheSinglePassIsHeard`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2502,6 +2534,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S24. Un instrument téléchargé mis à jour pendant qu'une piste le joue garderait ses anciens sons jusqu'à la réouverture du projet (`loadMultiBanks`, RVM:3297-3361 : un pack déjà en mémoire n'est jamais relu). Pas atteignable aujourd'hui : tous les instruments du dépôt sont en version 1.
 - S25. Clavier : pendant « Écoute des notes… » (un son long), un fichier MIDI importé depuis la page MIDI efface la progression ; l’écoute continue sans se montrer, puis ses notes remplacent celles de la piste (`rhythm/RhythmViewModel.kt:12801-12826` écrit `_transcription`, l’état de l’écoute). Pas de preuve : le décodage ne se retient pas sur la JVM.
 - S26. Clavier, « Sample » : un second fichier importé pendant que le premier se prépare est ignoré sans un mot (`rhythm/RhythmViewModel.kt:3185-3198` ne regarde pas la réponse de `useAsTrackSound`). Pas de preuve : fenêtre d’une seconde ou deux, non mesurée.
+- S27. Réglages MIDI : « Associer un bouton », puis quitter la page sans tourner de bouton : l’attente reste armée, et le prochain bouton tourné est associé au lieu de jouer (`rhythm/RhythmViewModel.kt:2959`, levée seulement en `:2980` ou par « Annuler », `midi/MidiScreen.kt:229`). Pas de preuve : lu, pas joué.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
@@ -2528,4 +2561,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 190 gênes, 101 détails, 21 soupçons
+Total : 19 graves, 192 gênes, 103 détails, 22 soupçons

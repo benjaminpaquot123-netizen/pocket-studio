@@ -8,6 +8,8 @@ import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.*
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -41,6 +43,7 @@ class Cherche18RythmeNouveauNeTest {
 
     @After
     fun noEngine() {
+        I18n.lang = Lang.FR
         ClosingSaves.awaitIdleBlocking(15_000)
         NativeEngine.sink = null
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
@@ -100,4 +103,37 @@ class Cherche18RythmeNouveauNeTest {
 
     @Test
     fun control_myMelodyIsHeardWhenNothingIsMuted() = assertFalse(myMelodyIsMuted(false))
+
+    /** An Acid house song (made by the assistant), called [name]: the melody written for it. */
+    private fun writtenMelody(name: String): List<Note> {
+        val (vm, _) = open("Lead")
+        vm.session.edit { it.copy(style = "acid_house") }
+        vm.renameProject(name)
+        vm.addTrackOf(TrackKind.Melody, write = true)
+        return vm.project.value.tracks.last().notes.notes
+    }
+
+    @Test
+    fun control_theSameSongGetsTheSameMelody() = assertEquals(writtenMelody("Acid house"), writtenMelody("Acid house"))
+
+    /** The project remembers its style: calling it otherwise does not turn its melodies into pop ones. */
+    @Test
+    fun aRenamedSongKeepsItsStyleForANewMelody() = assertEquals(writtenMelody("Acid house"), writtenMelody("Pour Lou"))
+
+    private fun melodyTracksAfterRenaming(lang: Lang): Int {
+        val (vm, _) = open("Lead")
+        I18n.lang = lang
+        val mine = vm.simpleMelodyTrack()!!
+        // « Renommer », then OK: the field holds the name shown.
+        vm.renameTrack(mine, DefaultNames.shown(vm.project.value.track(mine).name))
+        val before = vm.project.value.tracks.size
+        vm.simpleMelodyTrack()
+        return vm.project.value.tracks.size - before
+    }
+
+    @Test
+    fun control_inFrenchMyMelodyIsFoundAgain() = assertEquals(0, melodyTracksAfterRenaming(Lang.FR))
+
+    @Test
+    fun inEnglishMyMelodyIsFoundAgainAfterAnUntouchedRename() = assertEquals("a second « My melody »", 0, melodyTracksAfterRenaming(Lang.EN))
 }

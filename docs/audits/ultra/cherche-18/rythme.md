@@ -2285,6 +2285,62 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : en mode Pro, ces phrases disent « Batterie », le mot de la puce.
 - Test rouge : `Cherche18RythmeConseilTest#theSampledSoundPanelOfTheModeProNamesBatterie`
 
+### C18-rythme-292 (gêne) La copie du « Piano » se tait quand on baisse l’« Énergie » d’une partie, le « Piano » non
+- Écran : Morceau, feuille d’une partie
+- Gestes : Dupliquer « Piano » (ou « Orgue », « Clavier », « Stabs »), puis mettre l’« Énergie » d’une partie à 1 ou 2.
+- Vu : Le « Piano » continue de jouer et « Piano 2 » est coupé dans la partie. « Nappe 2 » et « Accords 2 », eux, continuent.
+- Cause : `project-model/.../TrackRoles.kt:29` (`isPadName`) : ces quatre noms ne sont reconnus que sans numéro ; la copie s’appelle « Piano 2 » (`Tracks.kt:218`) et `withPartEnergy` (`PartIntents.kt`, appelé par `session/PartSheet.kt:125`) la prend pour une mélodie.
+- Acceptation : La copie d’une piste d’accords suit la même règle que l’original quand on change l’« Énergie » d’une partie.
+- Test rouge : `Cherche18RythmeModelNomsTest#theCopyOfThePianoKeepsPlayingWhenTheEnergyIsLow` (témoin : `#control_theCopyOfAPadKeepsPlayingWhenTheEnergyIsLow`)
+
+### C18-rythme-293 (gêne) Un morceau de l’assistant qu’on renomme perd son style pour les nouvelles pistes
+- Écran : Clavier, « + » piste
+- Gestes : Faire un morceau « Acid house » avec l’assistant, le renommer « Pour Lou », ajouter une « Mélodie » écrite d’office.
+- Vu : La mélodie et son son ne sont plus ceux de l’acid house : on reçoit la mélodie passe-partout, comme si le morceau n’avait pas de style.
+- Cause : `rhythm/RhythmViewModel.kt:1233` (`addTrackOf`), aussi `:1157` et `:7257` : le style est deviné d’après le nom du projet (`styleOfProject(p.name)`), alors que le projet le garde (`Project.style`) et que `onboarding/LaunchChoice.kt:196` le lit d’abord.
+- Acceptation : Un morceau de l’assistant garde son style pour les pistes qu’on ajoute, quel que soit son nom.
+- Test rouge : `Cherche18RythmeNouveauNeTest#aRenamedSongKeepsItsStyleForANewMelody` (témoin : `#control_theSameSongGetsTheSameMelody`)
+
+### C18-rythme-294 (gêne) Appli dans une autre langue : « Renommer » puis OK sans rien changer crée une deuxième « Ma mélodie »
+- Écran : Mode simple, « Ma mélodie »
+- Gestes : Mettre l’appli en anglais, ouvrir « Renommer » sur « My melody », valider sans rien changer, puis rejouer « Ma mélodie ».
+- Vu : Une seconde piste « My melody » apparaît, vide ; la première n’est plus celle où l’on enregistre.
+- Cause : `rhythm/RhythmViewModel.kt:1312` (`renameTrack`) écrit le nom traduit que le champ montrait (`TrackBar.kt:304`, `ui/AppSpaces.kt:722`) ; `project-model/.../SimpleMelody.kt:16` (`trackOf`) ne cherche que le nom français.
+- Acceptation : Dans toutes les langues, valider « Renommer » sans rien changer ne change rien, et « Ma mélodie » reste la même piste.
+- Test rouge : `Cherche18RythmeNouveauNeTest#inEnglishMyMelodyIsFoundAgainAfterAnUntouchedRename` (témoin : `#control_inFrenchMyMelodyIsFoundAgain`)
+
+### C18-rythme-295 (détail) « Fin » remplace la mélodie d’une piste que l’utilisateur a nommée « Montée »
+- Écran : Morceau, « Fin »
+- Gestes : Nommer une piste « Montée », y écrire une mélodie de quatre notes, ajouter une « Fin ».
+- Vu : Dans la « Fin », la mélodie n’est plus là : une seule note à la place.
+- Cause : `project-model/.../PartIntents.kt:342` (`withEnding`) prend pour la montée de l’assistant toute piste de ce nom (`TrackRoles.kt:56`, `riserTrackId`) et remplace ses notes.
+- Acceptation : La « Fin » garde les notes d’une piste écrite par l’utilisateur, quel que soit son nom.
+- Test rouge : `Cherche18RythmeModelNomsTest#aMelodyCalledMonteeIsKeptInTheEnding` (témoin : `#control_aMelodyIsKeptInTheEnding`)
+
+### C18-rythme-296 (détail) Une piste « Basson » est prise pour une basse
+- Écran : Clavier et morceau
+- Gestes : Nommer une piste « Basson » et y jouer une mélodie.
+- Vu : L’appli la traite en basse : par exemple l’« Énergie » 1 la coupe avec les basses.
+- Cause : `project-model/.../TrackRoles.kt:25` (`isBassName`) : tout nom qui contient « bass » est une basse.
+- Acceptation : Une piste nommée « Basson » n’est pas traitée comme une basse.
+- Test rouge : `Cherche18RythmeModelNomsTest#aBassoonIsNotABass` (témoin dans le même test : « Basse FM »)
+
+### C18-rythme-297 (gêne) L’enregistrement des courbes laissé allumé en Pro continue en Mode simple, sans un mot
+- Écran : Mix du Mode simple
+- Gestes : En Pro, allumer « Enregistrer » dans « Courbes » ; passer en Mode simple ; lancer la lecture et bouger le volume de « Batterie ».
+- Vu : Le geste crée une courbe de volume. Rien en Mode simple ne dit qu’on enregistre, ne montre la courbe ni ne permet de l’effacer ou d’éteindre l’enregistrement.
+- Cause : `rhythm/RhythmViewModel.kt:6468` (`recordAutomation`) ne regarde que `_automationRecord`, que seuls `:6329`, `:9863` et `:9897` changent ; le bouton n’existe qu’en Pro (`mixer/AutomationCard.kt:429`).
+- Acceptation : En Mode simple, bouger un volume n’écrit jamais de courbe ; ou alors l’enregistrement se voit et s’éteint sur place.
+- Test rouge : `Cherche18RythmeModesTest#theModeSimpleDoesNotRecordCurvesItCannotShow` (témoins : `#control_theModeProRecordsTheFader`, `#control_theModeSimpleRecordsNothingByItself`)
+
+### C18-rythme-298 (détail) « Nouveau son » est annoncé sur une piste gelée, alors que le morceau garde l’ancien
+- Écran : Clavier, « Mes pistes »
+- Gestes : Geler un instrument, lui choisir un autre son, écouter le morceau.
+- Vu : L’appli dit « Nouveau son : … » mais le morceau joue toujours l’audio gelé avec l’ancien son.
+- Cause : `rhythm/RhythmViewModel.kt:9773` (`applySynthPreset`) ne regarde pas `Freeze.isFrozen` ; `editNotes` (`:8224`) le fait. `docs/DECISIONS.md:489` : une piste gelée ne se modifie pas. Voisins : 113, 160.
+- Acceptation : Changer le son d’une piste gelée est refusé, ou le message dit que le morceau garde l’ancien son tant qu’on ne dégèle pas.
+- Test rouge : `Cherche18RythmeModesTest#aNewSoundOnAFrozenTrackSaysTheSongKeepsTheOldOne` (témoin : `#control_aNewSoundIsSaid`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2306,6 +2362,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S20. « Importer des notes » tombe sur une autre piste si on en change pendant le choix du fichier (même famille que 65).
 - S21. « Notes depuis le son » écrit sa mélodie dans la partie et la piste montrées à l'arrivée, pas dans celles du départ (`RhythmViewModel.kt:8210`, même famille que 212) : la reconnaissance ne tourne pas sur machine, donc pas joué.
 - S22. « Calé au tempo : 4 temps » reste affiché quand le calage d'un son trop court a échoué (seul le journal le dit : RVM:8303-8324, texte `RhythmScreen.kt:1722-1739`) : la bibliothèque de calage n'est pas sur machine, la durée limite n'est pas mesurée.
+- S23. Mode simple : un volume qui suit une courbe dessinée en Pro revient tout seul à la courbe, et « ↺ Tout à zéro » n'y change rien ; rien ne le dit (`mixer/SimpleMix.kt` ne parle pas des courbes). À voir avec 297.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
@@ -2319,6 +2376,8 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Mixeur, courbes le long du morceau (lu, pas prouvé) : « 1 point par temps (¼ de mesure) » se lit aussi en 3/4 et en 5/4, où un temps n'est pas un quart de mesure. Cause : `app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt:609` et `:618`.
 - « Ma bibliothèque » (prouvé rouge) : si la liste des sons gardés est abîmée ou illisible une seule fois, l'ouverture de la bibliothèque efface aussi tous les sons gardés depuis plus d'une heure ; un son qu'aucun projet n'utilise est perdu. Perte grave, mais rare : aucun geste connu n'abîme cette liste. Cause : `project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt:179-185` (`cleanUp` prend pour orphelin tout son absent d'une liste illisible, lue comme vide), appelé avant la lecture par `app/src/main/java/com/pocketstudio/app/library/MySoundLibrary.kt:36-40`. L'atelier a eu la même faille, déjà corrigée (`docs/audits/ultra/tour-9-atelier-rangement-relecture.md:8`). Acceptation : même si ma liste est abîmée, aucun de mes sons n'est effacé du téléphone. Test rouge : `Cherche18RythmeModelMesSonsTest#aDamagedListLeavesTheSoundsOnDisk`.
 - Éditeur de notes (prouvé rouge) : faire glisser une seule note change aussi ce que le doigt n'a pas touché. (a) Une note hors de la grille (jouée, humanisée), montée ou descendue tout droit, saute aussi dans le temps sur la grille (et, à la lecture du code, oublie sa place jouée). (b) Avec une gamme choisie et « Verrouiller la gamme » éteint, une note hors gamme glissée de côté change de hauteur, alors que l'écran dit « Changer de gamme ne déplace pas les notes déjà posées ». À plusieurs notes choisies, ou en mode « Sélectionner », tout reste juste. Cause : `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt:1428-1432`, qui cale le résultat et non le mouvement (le groupe, lui, le fait bien : `:1283`). Acceptation : quand je monte une note, elle ne bouge pas dans le temps ; quand je la décale, elle garde sa hauteur. Tests rouges : `Cherche18RythmeNoteGlisseeTest#aNoteMovedStraightUpKeepsItsPlaceInTime`, `#aNoteMovedSidewaysKeepsItsPitch`.
+- Mode Pro, mots : `session/TimelineScreen.kt:551` « Ouvrir dans Rythme » et `ui/AppRoot.kt:4687` « Remplis-la dans Rythme, Acide ou Synthé » emploient des noms d'écrans du Mode Pro (même famille que 288 et 289).
+- `sounds/SoundBrowser.kt:137` : « télécharge d'autres packs ci-dessous » sans liste dessous (voir T17-117).
 
 ## Pas regardé
 
@@ -2329,4 +2388,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 178 gênes, 89 détails, 17 soupçons
+Total : 19 graves, 182 gênes, 92 détails, 18 soupçons

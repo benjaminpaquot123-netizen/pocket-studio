@@ -270,7 +270,7 @@ judge() {
 mapfile -t held < <(sed -n 's/^quarantaine rouge : \([^ ]*\) :.*/\1/p' "$lot/selftest-resume.txt")
 [ "$(scripts/bench/tampon.sh empreinte)" = "$(cat "$lot/selftest-empreinte.txt")" ] || fail "le code a changé pendant le selftest : relancer"
 scripts/bench/tampon.sh ecris "$lot" "$lot/selftest-empreinte.txt" "${held[@]}" || fail "tampon refusé"
-# The folders as they were BEFORE the tests: one changed while they ran is not named as it is now.
+# The folders as they were when this command started: one changed while it ran is not named as it is now.
 cat "$lot/selftest-dossiers.txt" >> "$lot/selftest.ok"
 # The judge after the stamp: the summary it reads is sealed for this code.
 judge

@@ -52,15 +52,22 @@ tag_proof() {
 # and its options with its oracle.
 lot="$work/lot"
 mkdir -p "$lot"
+# The replays asked, as they are in $dir: the copies below are played, so a replay corrected meanwhile must not be held.
+sources() { local i; for i in "${ids[@]}"; do echo "$i"; cat "$dir/$i/"*.txt | sha256sum; (cd "$dir/$i" && ls -- *.txt); done; }
+ids=("${ids[@]%/}")
+asked="$(sources)"
+names=()
 for id in "${ids[@]}"; do
-  mkdir -p "$lot/$id"
-  cp "$dir/$id/"*.txt "$lot/$id/"
+  # One folder a replay: « <kept folder>/<id> » is named « <kept folder>__<id> » in the lot.
+  name="${id//\//__}"; names+=("$name")
+  mkdir -p "$lot/$name"
+  cp "$dir/$id/"*.txt "$lot/$name/"
   # PLAN-RESTE 7.5: the seat the replay was made from (oracle.txt's « source=<folder> (…) »), for a verdict that says
   # what differs from it (the last different screen, a button no longer under the finger).
   src="$(sed -n 's/^source=//p' "$dir/$id/oracle.txt" | head -1 | sed 's/ (.*//')"
   case "$src" in /*) ;; ?*) src="$root/$src" ;; esac
   { cat "$dir/$id/start.txt"; if [ -n "$src" ] && [ -d "$src" ]; then echo "rejeu.origine=$src"; fi
-    grep -v '^source=' "$dir/$id/oracle.txt"; } > "$lot/$id/start.txt"
+    grep -v '^source=' "$dir/$id/oracle.txt"; } > "$lot/$name/start.txt"
 done
 # Banc fiable 1.2 and the external audit: no replay without a green self-test on ITS seats: a red one plays none.
 "$root/scripts/bench/selftest.sh" "$lot" > "$lot/selftest.log" 2>&1 || {
@@ -86,29 +93,35 @@ named() {
       || { echo "tampon : il ne nomme pas le dossier $id tel qu'il est (options ou gestes)"; return 1; }
   done
 }
+# Exit 0 when the lot's folders are those the stamp names, and the replays in $dir those copied: before AND after a batch
+# (the bench reads each gesture when it plays it). Every folder, not only the batch's: one changed, nothing more is played.
+unchanged() {
+  named "${names[@]}" || return 1
+  [ "$(sources 2>&1)" = "$asked" ] || { echo "tampon : des rejeux de $dir ont changé depuis le self-test : relance la commande"; return 1; }
+}
 seats=(a b c d e f)
 for ((start = 0; start < ${#ids[@]}; start += 6)); do
   run="$work/run-$start"
   mkdir -p "$run"
   for ((k = 0; k < 6 && start + k < ${#ids[@]}; k++)); do
-    id="${ids[start + k]}"; s="${seats[k]}"
+    id="${ids[start + k]}"; name="${names[start + k]}"; s="${seats[k]}"
     mkdir -p "$run/$s"
     # The seat is the lot's folder replayed, nothing more: human-tester.sh then asks for the stamp of that lot.
-    { cat "$lot/$id/start.txt"; echo "rejeu=$lot/$id"; } > "$run/$s/start.txt"
+    { cat "$lot/$name/start.txt"; echo "rejeu=$lot/$name"; } > "$run/$s/start.txt"
     echo "$id" > "$run/$s/id.txt"
   done
   # BANC-REJEUX (t9-75-kit): PackStore copies the styles' default sounds once per JVM (a static flag), so only the first seat
   # of each test JVM (up to 4 per batch) had them: a replay's screens hung on its place in the batch. Replays run with none, every seat alike.
   # Provisional (2026-12-14): a phone has them since d79007d81; this flag goes once HumanTester resets them per seat.
-  # Every folder of the lot, not only this batch's: one changed, and nothing more is played on that stamp.
-  if named "${ids[@]}" > "$run/gradle.log"; then
+  if unchanged > "$run/gradle.log"; then
     GRADLE_ARGS="${GRADLE_ARGS:-} -Pdefault.sounds=0" "$root/scripts/human-tester.sh" "$run" > "$run/gradle.log" 2>&1 || true
+    unchanged >> "$run/gradle.log" || rm -f "$run"/[a-f]/rejeu.txt
   fi
-  # A refused stamp: said, no seat of this batch is played (« pas de verdict (banc) » for each).
+  # A refused stamp: said, no replay of this batch is held (« pas de verdict (banc) » for each).
   grep '^tampon : ' "$run/gradle.log" || true
   for s in "${seats[@]}"; do
     [ -f "$run/$s/id.txt" ] || continue
-    id="$(cat "$run/$s/id.txt")"
+    id="$(cat "$run/$s/id.txt")"; name="${id//\//__}"
     verdict="$(cat "$run/$s/rejeu.txt" 2>/dev/null || echo "pas de verdict (banc)")"
     # Tour 5 (rejeux6): the journal of every run is kept, « tenu » or not (the zone report and the next tour read it), and a « tenu »
     # needs its proof (review of rejeux6, grave 1): EVERY gesture the replay aims at by a tag, up to rejeu.n, was really touched
@@ -118,9 +131,9 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
     rm -rf "${keepj:?}"; mkdir -p "$keepj"
     cp "$run/$s/journal.txt" "$run/$s/rejeu.txt" "$run/$s/start.txt" "$keepj/" 2>/dev/null || true
     # The lot goes on exit: a kept start.txt names the replay's own folder, still there tomorrow.
-    [ ! -f "$keepj/start.txt" ] || sed -i "s|^rejeu=$lot/|rejeu=$dir/|" "$keepj/start.txt"
+    [ ! -f "$keepj/start.txt" ] || sed -i "s|^rejeu=$lot/.*|rejeu=$dir/$id|" "$keepj/start.txt"
     if [ "$verdict" = "oracle tenu" ]; then
-      verdict="$(tag_proof "$lot/$id" "$run/$s/journal.txt")"
+      verdict="$(tag_proof "$lot/$name" "$run/$s/journal.txt")"
     fi
     echo "$verdict" > "$keepj/verdict.txt"
     echo "$id : $verdict"

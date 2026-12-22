@@ -146,10 +146,10 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-22 (gêne) Une boucle qui suit le tempo est dite « pas au tempo » et comptée trop longue
 - Écran : Pistes audio, export.
 - Gestes : une boucle calée (« suit le tempo ») ; changer le tempo du morceau.
-- Vu : l'écran propose de recaler une boucle déjà calée et refuse « Refaire mes. » ; la longueur comptée est celle du son non étiré (3 mesures au lieu de 2).
-- Cause : PM/AudioTracks.kt:197, 218, 286 : `fit` n'est pas regardé ; même oubli dans `ClipEditor` et `PunchRow` (AudioTracksScreen.kt), `recordPunch` et `realignTake` (RVM vers 2526 et 2884).
+- Vu : l'écran propose de recaler une boucle déjà calée et refuse « Refaire mes. » ; la longueur comptée est celle du son non étiré (3 mesures au lieu de 2) ; en « une fois par partie », la scène jouée seule, la boucle se tait un tour sur deux (tempo monté) ou perd sa fin (tempo baissé).
+- Cause : PM/AudioTracks.kt:197 (et par lui `engineLoopSteps` :204, `audioSpans` :343), 218, 286 : `fit` n'est pas regardé ; même oubli dans `ClipEditor` et `PunchRow` (AudioTracksScreen.kt), `recordPunch` et `realignTake` (RVM vers 2526 et 2884).
 - Acceptation : une boucle qui suit le tempo n'est jamais dite « pas au tempo » ; elle compte pour les mesures qu'elle joue.
-- Tests rouges : `Cherche18RythmeModelTest#aLoopThatFollowsTheTempoIsNotSaidOffTheBeat`, `#aLoopThatFollowsTheTempoIsExportedAtTheLengthItPlays`
+- Tests rouges : `Cherche18RythmeModelTest#aLoopThatFollowsTheTempoIsNotSaidOffTheBeat`, `#aLoopThatFollowsTheTempoIsExportedAtTheLengthItPlays` ; `Cherche18RythmeModelLecteursTest#aLoopThatFollowsTheTempoComesBackWithEachPassOfItsScene`
 
 ### C18-rythme-23 (détail) En 5/4, un long son ne reboucle pas sur une barre de mesure
 - Gestes : morceau en 5/4 (aussi 3/4 et 7/4), poser un son de plus de 2 min 8 s (à 120 BPM : 1024 pas).
@@ -2510,12 +2510,60 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Test rouge : `Cherche18RythmeDrapeauxTest#startOverChosenDuringTheSinglePassIsHeard`
 
 ### C18-rythme-320 (gêne) une prise Live où je touche un réglage réécrit faux sa courbe « Sur toute la partie », avant même mon geste
-- Écran : Live, ● ; carte « Courbes », « Sur toute la partie »
-- Gestes : Batterie d'une mesure, partie de plusieurs mesures ; courbe « Boucle » du filtre (ou du volume) « Sur toute la partie », un point à la première mesure et un autre à la deuxième → en Live, ●, laisser jouer deux mesures ou plus → bouger ce même réglage → ■ → écouter le morceau écrit.
-- Vu : Du début de la prise jusqu'au geste, le réglage reste à la valeur de la première mesure : le reste de la courbe, entendu pendant la prise, n'est pas dans le morceau (0,2 partout au lieu de 0,2 puis 0,8). Une courbe d'une mesure, elle, est bien gardée.
-- Cause : `bakedBeats` (PM/Performance.kt:487) lit la courbe sur la longueur de la batterie et ignore `loopSteps`, que le moteur suit (`engine/src/main/cpp/core/Engine.cpp:1453-1455`). Même oubli que 116, dans une autre fonction.
-- Acceptation : Une prise Live garde la courbe « Sur toute la partie » telle que je l'ai entendue, jusqu'à mon geste.
-- Test rouge : `Cherche18RythmeModelPriseCourbeTest#aWholePartCurveIsKeptAsHeardUpToTheGesture` (témoin vert : `Cherche18RythmeModelPriseCourbeTest#control_aOneBarCurveIsKeptAsHeardUpToTheGesture`)
+- Écran : Live, ● ; carte « Courbes », « Boucle » ou « Par partie », « Sur toute la partie »
+- Gestes : Batterie d'une mesure, partie de plusieurs mesures ; courbe du filtre (ou du volume, en choisissant « Boucle » car la carte s'ouvre sur « Morceau ») « Sur toute la partie », un point à la première mesure et un autre à la deuxième → en Live, ●, laisser jouer deux mesures ou plus → bouger ce même réglage → ■ → écouter le morceau écrit.
+- Vu : Du début de la prise jusqu'au geste, le réglage reste à la valeur de la première mesure : le reste de la courbe, entendu pendant la prise, n'est pas dans le morceau (0,2 partout au lieu de 0,2 puis 0,8). Pareil si ● est touché au milieu de la boucle. Une courbe d'une mesure, elle, est bien gardée.
+- Cause : `bakedBeats` (PM/Performance.kt:480, 484) lit la courbe sur la longueur de la batterie, décalée du départ de la batterie (:482), et ignore `loopSteps` ; le moteur, lui, compte depuis le début de la scène (`engine/src/main/cpp/core/Engine.cpp:934`, `1453-1455`), remis à zéro par le départ, un changement de scène ou une ligne entière lancée, pas par une seule piste. Voisin de 116, dans une autre fonction.
+- Acceptation : Une prise Live garde la courbe « Sur toute la partie » (Boucle ou Par partie) telle que je l'ai entendue jusqu'à mon geste, même si ● est touché en cours de boucle ou si je lance une seule piste.
+- Tests rouges : `Cherche18RythmeModelPriseCourbeTest#aWholePartCurveIsKeptAsHeardUpToTheGesture` ; `Cherche18RythmeModelPriseCourbeTest#aTakeStartedInTheMiddleOfTheLoopKeepsTheCurveAsHeard` (témoin vert : `Cherche18RythmeModelPriseCourbeTest#control_aOneBarCurveIsKeptAsHeardUpToTheGesture`)
+
+### C18-rythme-321 (gêne) « Annuler » après « Créer le fichier MIDI » défait un geste de plus, ou rend un mauvais niveau d'export
+- Écran : Mix, « Créer le fichier MIDI des notes », puis ↶
+- Gestes : a) choisir « Streaming », poser un coup, enlever le niveau visé, créer le fichier MIDI, ↶. b) exporter un WAV en « Club », poser un coup, « Streaming », un coup, « Apple », créer le fichier MIDI, ↶.
+- Vu : a) le coup disparaît et le niveau visé reste éteint : ↶ a sauté mon dernier geste. b) le niveau revient à « Club » au lieu de « Streaming ».
+- Cause : `exportMidi` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12783-12795`) rafraîchit `madeFrom` mais laisse le niveau du dernier export audio ; `undo` (`:11232-11252`) prend alors le fichier MIDI pour un export audio tout frais.
+- Acceptation : Après « Créer le fichier MIDI », Annuler défait mon dernier geste, et lui seul.
+- Tests rouges : `Cherche18RythmeMidiAnnulerTest#undoAfterAMidiFileUndoesTheLastGestureOnly` ; `Cherche18RythmeMidiAnnulerTest#undoAfterAMidiFileGivesBackTheTargetBefore` (témoins verts : les deux `control_…`)
+
+### C18-rythme-322 (gêne) après être sorti par « Accueil » de la découpe d'une autre chanson, Remix montre encore cette autre chanson
+- Écran : Remix, « Découper » d'une chanson de la bibliothèque, puis Accueil et retour dans Remix
+- Gestes : Projet avec la chanson A ; dans la bibliothèque, ouvrir la découpe de la chanson B ; « Outils », « Accueil » ; revenir dans Remix.
+- Vu : La planche ouverte est celle de B alors que le projet joue A.
+- Cause : `cutApart` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6787`) met B à part ; seul `closeApart` (`:6815`), appelé par la fermeture de la découpe (`remix/RemixScreen.kt:367, 369`), l'enlève. `remixVisit` (`ui/AppRoot.kt:277-286`) ferme la page sans l'enlever.
+- Acceptation : Quand je reviens dans Remix, je vois la chanson de mon projet, quel que soit le chemin par lequel j'étais sorti de la découpe d'une autre.
+- Test rouge : `Cherche18RythmeAutreChansonTest#backFromHomeTheBoardIsTheProjectsSong` (témoin vert : `Cherche18RythmeAutreChansonTest#control_theCutClosedFirstTheBoardIsTheProjectsSong`)
+
+### C18-rythme-323 (gêne) une piste gelée n'est pas dite périmée quand une partie s'allonge ou raccourcit
+- Écran : Menu d'une piste gelée ; Rythme, « Longueur »
+- Gestes : Morceau de deux parties ; geler la mélodie ; allonger la première partie (longueur du motif de 1 à 2 mesures) ; ▶ le morceau ; ouvrir le menu de la piste gelée.
+- Vu : La partie dure deux fois plus longtemps, le son gelé reste posé comme avant : il est décalé dès la deuxième partie. Le menu dit « Dégeler » sans prévenir que le morceau a changé depuis le gel.
+- Cause : `Freeze.signature` (PM/Freeze.kt:42-55) ne regarde pas la longueur des parties (`partSteps`), qui vient des motifs quand la partie n'a pas de longueur à elle.
+- Acceptation : Si j'allonge ou raccourcis une partie, la piste gelée me dit que le morceau a changé depuis le gel.
+- Test rouge : `Cherche18RythmeModelLecteursTest#aFrozenTrackIsSaidStaleWhenAPartGotLonger` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aFrozenTrackIsSaidStaleWhenTheTempoChanged`)
+
+### C18-rythme-324 (détail) « Fill à la fin » fait taire un pad qui boucle sur ses propres pas
+- Écran : Morceau, feuille d'une partie, « Fill à la fin »
+- Gestes : Motif de 2 mesures ; un pad de percussion avec un coup au pas 3 et « Ce pad boucle sur » 4 pas ; « Fill à la fin ».
+- Vu : La percussion, entendue partout, s'arrête pendant toute la mesure du fill.
+- Cause : `fillAtEnd` (PM/PartIntents.kt:222-223) garde les coups écrits dans la dernière mesure, pas ceux que la boucle du pad y joue, puis enlève la boucle.
+- Acceptation : Pendant le fill, un pad qui boucle sur ses propres pas joue les mêmes coups que dans la mesure d'avant.
+- Test rouge : `Cherche18RythmeModelLecteursTest#aFillKeepsThePadThatLoopsOnItsOwn` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aFillKeepsTheSameHitsWrittenOut`)
+
+### C18-rythme-325 (détail) « Ce pad boucle sur » ne retient pas la partie pendant que le morceau joue
+- Écran : Rythme, un pad choisi, − et + de « Ce pad boucle sur »
+- Gestes : Le morceau joue et les écrans le suivent ; toucher − ou + de « Ce pad boucle sur ».
+- Vu : La partie passe à la suivante pendant le réglage. Un coup posé ou la longueur du motif, eux, allument « ⟳ Partie ».
+- Cause : `patternShown` (PM/Scenes.kt:720-721) compare les coups des pads, pas la longueur propre de chacun.
+- Acceptation : Régler la boucle d'un pad pendant que le morceau joue garde la partie sous mon doigt, comme poser un coup.
+- Test rouge : `Cherche18RythmeModelLecteursTest#aPadsOwnLoopIsAnEditOfTheSceneShown` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aHitAndThePatternsLengthAreEditsOfTheSceneShown`)
+
+### C18-rythme-326 (gêne) une voix enregistrée par-dessus une boucle qui suit le tempo est étirée au prochain changement de tempo
+- Écran : Pistes audio, enregistrer sur une piste qui tient une boucle
+- Gestes : Piste audio avec une boucle qui suit le tempo ; enregistrer une voix sur cette piste ; changer le tempo du morceau.
+- Vu : La voix est étirée comme la boucle qu'elle a remplacée. Une voix enregistrée ailleurs garde sa vitesse et propose « Recaler sur le tempo ».
+- Cause : `withTake` (PM/Takes.kt:64-80) copie l'ancien son et ne remet pas `fit` à faux, alors que la note du champ (PM/AudioTracks.kt:129-134) dit qu'une prise garde sa vitesse.
+- Acceptation : Une voix que j'enregistre garde sa vitesse quand je change le tempo, même si elle remplace une boucle.
+- Test rouge : `Cherche18RythmeModelLecteursTest#aVoiceRecordedOverALoopKeepsItsSpeed` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aVoiceRecordedOverAnotherSoundKeepsItsSpeed`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2569,4 +2617,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 192 gênes, 104 détails, 22 soupçons
+Total : 19 graves, 196 gênes, 106 détails, 22 soupçons

@@ -71,4 +71,34 @@ class Cherche18ParcoursCatalogueTest {
         }
         assertNull(catalog.info("rien"))
     }
+
+    // Deleted, another one made under the name set free, then the first brought back.
+    @Test fun aSongBackFromTheTrashHasANameOfItsOwn() {
+        val a = catalog.create(Project(name = "Nuit"))
+        val entry = catalog.delete(a)
+        catalog.create(Project(name = catalog.freeName("Nuit")))
+        catalog.restore(entry)
+        assertEquals("two songs, two names: ${names()}", 2, names().toSet().size)
+    }
+
+    // « Live » deleted, Pad Live opened again from the home (it makes its project), « Live » brought back.
+    @Test fun padLiveBackFromTheTrashIsNotASecondPadLiveHome() {
+        val entry = catalog.delete(catalog.create(PadLive.newProject()))
+        catalog.create(PadLive.newProject())
+        catalog.restore(entry)
+        assertEquals("projects the home's Pad Live card may open", 1, catalog.list().count { it.padLive })
+    }
+
+    // A separation cut short left half a song under the same id; the friend's .zip holds the whole one.
+    @Test fun anImportedRemixReplacesAHalfWrittenSong() {
+        val theirs = ProjectCatalog(File(dir, "p2"), File(dir, "t2"), stems = File(dir, "stems2"))
+        val set = File(dir, "stems2/cabc").apply { mkdirs() }
+        for (n in listOf("drums.wav", "bass.wav", "other.wav", "vocals.wav", "stems.json")) File(set, n).writeText(n)
+        val a = theirs.create(Project(name = "Remix").let { it.copy(remix = it.remix.copy(setId = "cabc")) })
+        val zip = ByteArrayOutputStream().also { theirs.exportZip(a, it) }.toByteArray()
+        val mine = ProjectCatalog(File(dir, "projects"), File(dir, "trash"), stems = File(dir, "stems"))
+        File(dir, "stems/cabc").mkdirs(); File(dir, "stems/cabc/drums.wav").writeText("half")
+        mine.importZip(ByteArrayInputStream(zip))
+        assertEquals("the song's files after the import", 5, File(dir, "stems/cabc").list()!!.size)
+    }
 }

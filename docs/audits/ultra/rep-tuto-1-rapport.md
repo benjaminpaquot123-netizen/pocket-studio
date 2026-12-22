@@ -27,8 +27,8 @@ chemin: Tuto, « Suivant » touché deux fois | test: RepTuto1PartsInOrderTest#a
 chemin: Tuto, bandeau Bravo | test: RepTuto1WordsTest#bothHeardTheListenNowLineIsGone
 chemin: Tuto, étape déjà faite | test: RepTuto1WordsTest#aStepMadeByHandIsSaidDoneByMe
 
-- `:project-model:test` entier : vert (exécuté avant 570c535d, le modèle n'est pas touché par ce lot).
-- `garde-transverse.sh` entier : VERT, 14 classes, 551 tests.
+- `:project-model:test` entier : vert sur da3a5879 (intégration fusionnée), avec RepTuto1* : 1643 tests, 0 rouge.
+- `garde-transverse.sh` entier : VERT sur a3f83fb5, 14 classes, 551 tests.
 - Sur a3f83fb5 : 301 tests de l'appli, 0 rouge (RepTuto1*, TutoTest, T11DoItOpensTheMixTest, CountWordsTest, TutoReadabilityBudgetTest, TutoLot4Test, Coquille2SeatTest et une centaine de classes du tuto).
 - Un test ancien avait rougi (`Tour6TutoPanelListenSkipTest`) : la garde du double toucher visait aussi une étape choisie à la main ; corrigé en 570c535d, test inchangé.
 - Robot du tuto : 0 chapitre bloqué, 0 grave ; seulement des finitions (8 deja-fait-faux, 5 nom-cite-absent, 19 texte-coupe).

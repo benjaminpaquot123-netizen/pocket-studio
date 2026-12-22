@@ -191,6 +191,54 @@ void stoppedSongStaysStoppedAcrossATempoChange() {
     player.collectGarbage();
 }
 
+// A song picked while the music is already past its end (projects slower than the song: the app sends
+// the song as it is, then its longer copy): the copy still has music there, so it is heard.
+void unheardSongsLongerCopyIsHeard() {
+    ps::Engine engine(kRate);
+    ps::StemBundle* first = song(4, 110.0f);
+    ps::StemBundle* slower = song(8, 110.0f, first);
+    engine.post({ps::CommandType::SetTempo, 60.0f});
+    engine.post({ps::CommandType::SetTransport, 1.0f, 0});
+    quietest(engine, kRate * 5);
+    install(engine, first);
+    CHECK(loudest(engine, kRate / 2) < 0.001f);
+    install(engine, slower);
+    quietest(engine, kRate / 10);
+    const float level = quietest(engine, kRate * 2);
+    std::printf("  song picked past its end, then its longer copy: quietest 50 ms %.3f\n", double(level));
+    CHECK(level > 0.05f);
+    engine.post({ps::CommandType::SetTransport, 0.0f, 0});
+    quietest(engine, 960);
+    engine.collectGarbage();
+}
+
+// T18-STEM as the app stops a stem: cut (Mute) while the music plays, or everything stopped.
+void cutStemStaysCutAcrossATempoChange() {
+    ps::Engine engine(kRate);
+    ps::StemBundle* first = song(10, 110.0f);
+    ps::StemBundle* slower = song(20, 110.0f, first);
+    ps::StemBundle* slowest = song(30, 110.0f, first);
+    install(engine, first);
+    engine.post({ps::CommandType::SetTempo, 120.0f});
+    engine.post({ps::CommandType::SetTransport, 1.0f, 0});
+    quietest(engine, kRate / 10);
+    CHECK(quietest(engine, kRate) > 0.05f);
+    for (int stem = 0; stem < ps::StemBundle::kStems; ++stem) engine.post({ps::CommandType::SetStemParam, 1.0f, stem, ps::StemPlayer::Mute});
+    quietest(engine, kRate / 2);
+    engine.post({ps::CommandType::SetTempo, 60.0f});
+    install(engine, slower);
+    CHECK(loudest(engine, kRate) < 0.001f);
+    for (int stem = 0; stem < ps::StemBundle::kStems; ++stem) engine.post({ps::CommandType::SetStemParam, 0.0f, stem, ps::StemPlayer::Mute});
+    quietest(engine, kRate / 5);
+    CHECK(quietest(engine, kRate) > 0.05f);
+    engine.post({ps::CommandType::SetTransport, 0.0f, 0});
+    quietest(engine, kRate / 2);
+    engine.post({ps::CommandType::SetTempo, 40.0f});
+    install(engine, slowest);
+    CHECK(loudest(engine, kRate) < 0.001f);
+    engine.collectGarbage();
+}
+
 }  // namespace remixson
 
 #define PS_REMIXSON_TESTS \
@@ -198,4 +246,6 @@ void stoppedSongStaysStoppedAcrossATempoChange() {
     {"remixson_other_song_picked_while_playing_is_heard", remixson::otherSongPickedWhilePlayingIsHeard}, \
     {"remixson_whole_song_twice_without_a_hole", remixson::wholeSongTwiceWithoutAHole}, \
     {"remixson_finished_song_stays_over_across_tempo", remixson::finishedSongStaysOverAcrossATempoChange}, \
-    {"remixson_stopped_song_stays_stopped_across_tempo", remixson::stoppedSongStaysStoppedAcrossATempoChange},
+    {"remixson_stopped_song_stays_stopped_across_tempo", remixson::stoppedSongStaysStoppedAcrossATempoChange}, \
+    {"remixson_unheard_songs_longer_copy_is_heard", remixson::unheardSongsLongerCopyIsHeard}, \
+    {"remixson_cut_stem_stays_cut_across_tempo", remixson::cutStemStaysCutAcrossATempoChange},

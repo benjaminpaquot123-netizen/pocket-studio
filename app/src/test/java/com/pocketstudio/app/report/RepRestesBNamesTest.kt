@@ -149,18 +149,21 @@ class RepRestesBNamesTest {
             val start = i
             if (line.getOrNull(i + 1) == '{') {
                 var depth = 0
+                i++
                 do { when (line[i]) { '{' -> depth++; '}' -> depth-- }; i++ } while (depth > 0 && i < line.length)
             } else {
                 i++
                 while (i < line.length && (line[i].isLetterOrDigit() || line[i] == '_')) i++
             }
-            out.append(if (holdsAName(line.substring(start, i).trim('$', '{', '}'))) NAME else "1")
+            val part = line.substring(start, i).trim('$', '{', '}')
+            // A whole SoundRef is written as its class prints it.
+            out.append(if (part == "ref") "Pack(packId=$NAME)" else if (holdsAName(part)) NAME else "1")
         }
         return out.toString()
     }
 
     private fun holdsAName(part: String): Boolean =
-        NOT_NAMES.none { it in part } && Regex("(^|\\.)(name|file|ref|pack|aside|wanted|packId)$|^(bank|pack|kit|m|sound)\\.id$|installed\\.joinToString").containsMatchIn(part)
+        NOT_NAMES.none { it in part } && Regex("(^|\\.)(name|file|pack|aside|wanted|packId)$|^(bank|pack|kit|m|sound)\\.id$|installed\\.joinToString").containsMatchIn(part)
 
     private companion object {
         const val MARK = "Zorglub"

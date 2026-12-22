@@ -41,16 +41,60 @@ object LogTail {
         .replace(path, "<chemin>")
         .replace(query, "?…")
 
-    private val quotedName = Regex("«[^»]*»")
+    /** A name between quote marks: « » as the app writes them, or those of the interface's language (two download messages are logged as shown). */
+    private val quotedName = Regex("«[^»]*»|„[^“”\\n]*[“”]|“[^”\\n]*”|「[^」\\n]*」|‘[^\\n]*?’(?![\\p{L}\\p{N}])")
     /** kotlinx.serialization copies the input it choked on (a project's JSON: track and song names). */
     private val jsonInput = Regex("(JSON input:)[^\\n]*")
+    /** The end of a file's name that [path] left behind: it stops at a comma or a bracket, which a name can hold. */
+    private val pathRest = Regex("<chemin>[,;()\\[\\]][^\\n:]*?\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz)\\b", RegexOption.IGNORE_CASE)
+    /** The packs a download could not bring, in brackets before « touche … », in any language ([quotedName] already cut). */
+    private val packsMissing = Regex("([;；؛。][^(（\\n]*[(（])[^\\n]*([)）]\\s?[:：][^\\n«]*«…»)")
+
+    /**
+     * The lines of [AppLog] that write a name with no quote marks around it: what comes before the
+     * name, and what comes after (the figures, the cause of the error), both kept. A new line that
+     * names a track, a pack or a sound goes here, or puts the name between « » (RepRestesBNamesTest).
+     */
+    private val namedLines = listOf(
+        named("(?:Première piste|Piste) supprimée : "),
+        named("Piste ajoutée : ", " \\(mélodie écrite\\)$|$"),
+        named("Piste gelée : ", ", [\\d.,]+ s$"),
+        named("Prise : la plus ancienne \\(", "\\) quitte les prises gardées"),
+        named("Packs installés : "),
+        named("Favoris illisibles, mis de côté : "),
+        named("Instrument ", " : échec \\("),
+        named("Banque ", " non ouverte : "),
+        named("Bibliothèque ", " : \\d+ sons?$| téléchargée$"),
+        named("Téléchargement de ", " : "),
+        named("Kit du pack ", " : \\d+ sons? sur les pads"),
+        named("Kit (?!du pack )", " : \\d+ sons? sur les pads"),
+        named("Pack (?!: )", " : aucun son| : mémoire insuffisante| : échec \\(| sur la page "),
+        named("Pads prêts à jouer : ", " n'a pas pu être préparé"),
+        named("Assistant : son de pack illisible \\(", "\\), son intégré à la place"),
+        named("Tuto : son du kit (?:illisible|non préparé), ", " \\("),
+        named("(?:Aperçu|Son de pack|Son de fête|Son) illisible ", " : "),
+        named("Son ", " : ramené des sons mis de côté"),
+        // The kind of sound stays (« Pack », « Instrument »), not which one.
+        named("Écoute impossible : \\w+\\(", "\\)$"),
+        // Causes of their own (MultiBanks), in a line above or in a crash.
+        named("(?:instrument absent|zone illisible) : ", "\\)(?:,|$)|$"),
+    )
+
+    private fun named(before: String, after: String = "$") =
+        Regex("(?<![\\p{L}\\p{N}])($before)[^\\n]*?(?=$after)", RegexOption.MULTILINE)
 
     /**
      * For what goes to a PUBLIC GitHub issue (checklist, problem, crash): [redact], plus the names
-     * the app writes between « » (songs, projects, imported files) and JSON excerpts. The shared
-     * bug report (.zip sent to someone on purpose) keeps them.
+     * of songs, projects, tracks, packs, sounds and files (between quote marks, or after the label
+     * of their line: [namedLines]) and JSON excerpts. The cause of an error stays readable. The
+     * shared bug report (.zip sent to someone on purpose) keeps the names.
      */
-    fun forPublicIssue(text: String): String = redact(text)
-        .replace(quotedName, "«…»")
-        .replace(jsonInput, "$1 …")
+    fun forPublicIssue(text: String): String {
+        val quoted = redact(text)
+            .replace(pathRest, "<chemin>")
+            .replace(quotedName, "«…»")
+            .replace(jsonInput, "$1 …")
+            .replace(packsMissing, "$1…$2")
+        return namedLines.fold(quoted) { t, line -> t.replace(line, "$1…") }
+    }
 }

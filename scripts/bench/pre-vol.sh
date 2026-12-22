@@ -50,6 +50,25 @@ dry_merge() {
   return "$rc"
 }
 
+# The commit a team's branch is compared with: what it and the integration both hold already. One common ancestor: that
+# one. Several (PREVOL-257: a lot built on another lot, which entered since: PAQUET-41.md), « git merge-base » names
+# only one, and the other lot's files read as this lot's own: the ancestors are merged in memory, as git's own merge
+# does for its base. A file they disagree on keeps its conflict marks there, so it still differs from the branch and
+# is still checked. A git that cannot merge in memory: the single ancestor, as before (stricter, never looser).
+common_base() { # <head> <branch>
+  local bases one next tree rc
+  bases="$(git merge-base --all "$1" "$2")" || return 1
+  one="$(printf '%s\n' "$bases" | head -1)"
+  for next in $(printf '%s\n' "$bases" | sed 1d); do
+    rc=0
+    tree="$(dry_merge "$one" "$next")" || rc=$?
+    [ "$rc" -le 1 ] || { git merge-base "$1" "$2"; return; }
+    one="$(GIT_AUTHOR_NAME=pre-vol GIT_AUTHOR_EMAIL=pre-vol@localhost GIT_COMMITTER_NAME=pre-vol GIT_COMMITTER_EMAIL=pre-vol@localhost \
+      git commit-tree "$(printf '%s\n' "$tree" | head -1)" -p "$one" -p "$next" -m "pre-vol: common base")" || return 1
+  done
+  printf '%s\n' "$one"
+}
+
 # --- Before a pull request to main -----------------------------------------------------------------------------------
 if [ "${1:-}" = "--main" ]; then
   ref="${2:-origin/main}"
@@ -254,7 +273,7 @@ for zone in "$@"; do
   review="docs/audits/ultra/$tour-$zone-relecture.md"
   echo "== $tour $zone ($branch)"
   git rev-parse -q --verify "$branch^{commit}" >/dev/null || { bad "la branche $branch n'existe pas ici"; continue; }
-  base="$(git merge-base "$head" "$branch")" || base="$branch"
+  base="$(common_base "$head" "$branch")" || base="$branch"
   # Work left uncommitted in the team's workshop never reaches the portal.
   shop="$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')"
   # (« T »: a file the workshop links, a linked submodule of engine/third_party/…, as in the integration's own check.)
@@ -358,9 +377,10 @@ for zone in "$@"; do
     rule_from 10 "${why#lots-ouverts : }" "un fichier = un seul lot ouvert : le second lot attend l'entrée du premier, ou retire ce fichier de sa liste"
   fi
   # G4 and G11 (from batch 10, rule « lot-fichiers »): only for lots whose base's pre-flight already holds the rule;
-  # a branch in flight when the rule came is only told.
+  # a branch in flight when the rule came is only told. (grep reads to the end: « -q » left early, git died of it and,
+  # with pipefail, a refusal became a mere « seulement dit », one run in a few.)
   flight=""
-  git show "$base:scripts/bench/pre-vol.sh" 2>/dev/null | grep -qF 'rule « lot-fichiers »' || flight=" (branche en vol, partie avant la règle : seulement dit)"
+  git show "$base:scripts/bench/pre-vol.sh" 2>/dev/null | grep -F 'rule « lot-fichiers »' >/dev/null || flight=" (branche en vol, partie avant la règle : seulement dit)"
   rule_lot() { if [ -n "$flight" ]; then warn "$1$flight" "$2"; else rule_from 10 "$1" "$2"; fi; }
   report_text="$(git show "$branch:$report" 2>/dev/null)" || report_text=""
   # G4: every file of the diff (docs/ excepted) is on the report's « fichiers: » line(s): paths, folders « dir/ » or

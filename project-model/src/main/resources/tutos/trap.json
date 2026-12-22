@@ -302,6 +302,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_refrain",
+          "text": "Écoute le Refrain : tout revient, les cordes et les roulements.",
+          "why": "Le Refrain revient trois fois : c'est le moment que tout le monde chante.",
+          "check": "listen",
+          "listen": "part:Refrain"
+        },
+        {
           "id": "map_couplet",
           "text": "Écoute le Couplet : sans les cordes, avec des charleys plus simples. La voix du rappeur prend cette place.",
           "why": "Moins de briques au Couplet : la voix passe devant.",
@@ -309,11 +316,18 @@
           "listen": "part:Couplet"
         },
         {
-          "id": "map_refrain",
-          "text": "Écoute le Refrain : tout revient, les cordes et les roulements.",
-          "why": "Le Refrain revient trois fois : c'est le moment que tout le monde chante.",
+          "id": "map_pre",
+          "text": "Écoute le Pré-refrain : sans kick ni 808, deux mesures juste avant le Refrain.",
+          "why": "On retire le kick pour créer un manque.",
           "check": "listen",
-          "listen": "part:Refrain"
+          "listen": "parts:clap,hat,lead"
+        },
+        {
+          "id": "map_outro",
+          "text": "Écoute l'Outro : le kick se tait, le morceau s'éteint.",
+          "why": "L'Outro reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Outro"
         },
         {
           "id": "map_bars",

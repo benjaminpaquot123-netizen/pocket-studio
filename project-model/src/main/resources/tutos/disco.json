@@ -260,10 +260,24 @@
       "why": "Un disque de disco est une chanson : des couplets (le Groove), des refrains (le Drop), et le « break » où la basse et la batterie jouent seules.",
       "steps": [
         {
+          "id": "map_intro",
+          "text": "Écoute l'Intro : la batterie et la guitare, sans la basse.",
+          "why": "Le DJ cale ton morceau sur le kick.",
+          "check": "listen",
+          "listen": "parts:kick,snare,open_hat,hat,pad"
+        },
+        {
           "id": "map_groove",
           "text": "Écoute le Groove, le couplet : batterie, basse et guitare. Il laisse la place à la voix.",
           "check": "listen",
           "listen": "part:Groove"
+        },
+        {
+          "id": "map_montee",
+          "text": "Écoute la Montée : 4 mesures comme le Groove, juste avant le Drop.",
+          "why": "Les cordes manquent encore : c'est le Drop qui les ramène.",
+          "check": "listen",
+          "listen": "parts:kick,snare,open_hat,hat,perc,bass,pad"
         },
         {
           "id": "map_drop",
@@ -276,6 +290,13 @@
           "text": "Écoute le Break : le moment où le DJ laisse la batterie et la basse seules.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : la batterie, la basse et la guitare.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,snare,open_hat,hat,bass,pad"
         }
       ]
     },

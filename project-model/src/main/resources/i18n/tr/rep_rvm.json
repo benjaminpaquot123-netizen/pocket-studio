@@ -1,1 +1,5 @@
-{}
+{
+  "Annulé : ta prise. Touche ↷ pour la retrouver.": "Geri alındı: kaydın. Geri getirmek için ↷ simgesine dokun.",
+  "L'ancien reste tel quel : ce que tu fais ici ne sera pas enregistré, commence un projet dans « Mes projets » pour le garder.": "Eskisi olduğu gibi kalıyor: burada yaptıkların kaydedilmeyecek, saklamak için “Projelerim” içinde bir proje başlat.",
+  "Les pads prêts à jouer n'ont pas pu être préparés : pose tes sons, ou rouvre Pad Live pour réessayer.": "Çalmaya hazır pad'ler hazırlanamadı: kendi seslerini koy ya da yeniden denemek için Pad Live'ı tekrar aç."
+}

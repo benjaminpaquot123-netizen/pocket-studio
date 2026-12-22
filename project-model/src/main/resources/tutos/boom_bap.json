@@ -296,6 +296,13 @@
           "text": "Écoute le Refrain : la phrase revient, avec le shaker. À l'époque, c'est là que le DJ scratchait.",
           "check": "listen",
           "listen": "part:Refrain"
+        },
+        {
+          "id": "map_outro",
+          "text": "Écoute l'Outro : le kick se tait, le morceau s'éteint.",
+          "why": "L'Outro reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Outro"
         }
       ]
     },

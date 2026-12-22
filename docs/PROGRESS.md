@@ -1,7 +1,7 @@
 # Avancement
 
 - 2026-12-22 01:10 : tour 17 joué (13 sièges, navigation 3/5, 0 plantage, 38 problèmes en tri sur eq/tri-tour-17) ; réparations vague 1 ouvertes (9 lots REP, `docs/audits/ultra/PLAN-REPARATIONS.md`). Siège de contrôle du tuto dû avant toute BenStudio Test.
-- Prochaine étape exacte : paquets 41 et 42 entrés (2026-12-22, CI de 42 derrière) ; puis les paquets 43, 44, 45, 46 dans l'ordre et la suite de docs/audits/ultra/PLAN-REPARATIONS.md. Au « continue » de Benjamin : tour 18 (300 sièges, `docs/lots/TOUR-18-300.md`), sur un commit figé.
+- Prochaine étape exacte : paquets 41, 42, 44 et 45 entrés (2026-12-22 ; CI 1231 rouge sur un seul test instable, HumanLucasBugsTest, que REP-TESTS répare : il entre seul par PAQUET-44) ; puis les paquets 43, 46 et la suite de docs/audits/ultra/PLAN-REPARATIONS.md. Dès la dernière réparation entrée et sa CI complète verte, sans nouveau « continue » (accord de Benjamin, 2026-12-22) : tour 18 (300 sièges, `docs/lots/TOUR-18-300.md`), sur un commit figé.
 - 2026-12-17 11:30 : paquet 39 entré (piano-toucher + pad-harmonie-v38 + controles-v37-a, avance rapide, pré-vol vert ; CI derrière). v37.1 livrée (Remix : import des 2 MP3 d'abord).
 - Prochaine étape exacte : paquet 40 avec eq/remix-import-v37b 3d1b4f87, puis lots suivants de `docs/audits/ultra/EN-COURS.md`.
 - 2026-12-17 10:45 : BenStudio Test v37 livrée à Benjamin (eq/bentest-v37 5269967f). v38 en cours : PIANO-TOUCHER fini (83a6db48), PAD-HARMONIE-V38 ouvert.

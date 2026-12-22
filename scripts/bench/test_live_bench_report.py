@@ -16,7 +16,12 @@ HEADER = "second,song_step,swaps,running,lane,fade,drive_db,loss_db,loud_lufs,li
 
 def report_code():
     text = open(os.path.join(ROOT, "scripts", "live-bench.sh"), encoding="utf-8").read()
-    return re.search(r"<<'PY'\n(.*?)\nPY\n", text, re.S).group(1)
+    # The report's own block, by the line that starts it: the script holds other Python blocks.
+    start = re.escape(""" "$OUT/log" "$OUT/report.md" <<'PY'\n""")
+    blocks = re.findall(start + r"(.*?)\nPY\n", text, re.S)
+    if len(blocks) != 1:
+        raise AssertionError(f"{len(blocks)} report blocks in scripts/live-bench.sh, 1 wanted")
+    return blocks[0]
 
 
 def rows(k_db, short_db):

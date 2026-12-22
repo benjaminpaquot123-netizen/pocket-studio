@@ -163,6 +163,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_groove",
+          "text": "Écoute le Groove : tout sauf le charley ouvert.",
+          "why": "S'il jouait dès le début, il ne surprendrait plus.",
+          "check": "listen",
+          "listen": "parts:kick,clap,hat,perc,acid"
+        },
+        {
           "id": "map_drop",
           "text": "Écoute le Drop : tout joue, la 303 s'ouvre et crie.",
           "check": "listen",
@@ -174,6 +181,13 @@
           "check": "listen",
           "listen": "part:Break",
           "why": "Ici, la tension ne vient pas d'un roulement de caisse : c'est le filtre qui fait monter."
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : le kick, les charleys et la 303.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,hat,acid"
         }
       ]
     },

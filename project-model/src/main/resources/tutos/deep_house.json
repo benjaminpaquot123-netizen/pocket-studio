@@ -280,6 +280,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_montee",
+          "text": "Écoute la Montée : sans kick ni basse, le piano et les percussions continuent.",
+          "why": "On retire le kick pour créer un manque.",
+          "check": "listen",
+          "listen": "parts:clap,hat,perc,tom,pad"
+        },
+        {
           "id": "map_drop",
           "text": "Écoute le Drop : tout joue, et un shaker roule en plus.",
           "check": "listen",
@@ -291,6 +298,20 @@
           "text": "Écoute le Break : le kick et la basse se taisent, le piano et les percussions continuent.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
         },
         {
           "id": "map_phrases",

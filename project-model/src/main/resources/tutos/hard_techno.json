@@ -276,6 +276,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_intro2",
+          "text": "Écoute l'Intro 2 : le clap, le charley ouvert et le lead arrivent.",
+          "why": "Une brique de plus toutes les 8 ou 16 mesures : l'énergie monte sans qu'on s'en rende compte.",
+          "check": "listen",
+          "listen": "parts:kick,rumble,clap,open_hat,hat,perc,lead"
+        },
+        {
           "id": "map_drop",
           "text": "Écoute le Drop : le hoover et le lead, tout joue.",
           "check": "listen",
@@ -287,6 +294,27 @@
           "why": "En hard techno, l'énergie vient des retours après les pauses.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_montee",
+          "text": "Écoute la Montée : le clap va de plus en plus vite, puis tout se tait un temps.",
+          "why": "La tension monte parce que tout s'accélère.",
+          "check": "listen",
+          "listen": "part:Montée"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
         },
         {
           "id": "map_phrases",

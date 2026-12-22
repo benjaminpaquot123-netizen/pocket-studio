@@ -68,7 +68,7 @@ fun SongImportSheet(
         title = { Text(tr("Mettre %s dans mon projet", set.name)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (info.bpm > 0) {
+                if (tempoToChoose(info, project)) {
                     Heading(tr("Tempo"))
                     Choice(tr("Mon projet prend le tempo de %1\$s (%2\$s)", set.name, "%.0f BPM".format(info.bpm)), choice.takeTempo, "import_tempo_song") {
                         choice = choice.copy(takeTempo = true)
@@ -166,7 +166,7 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     val info = set.info
     if (info.bpm <= 0) return emptyList()
     val notes = ArrayList<String>()
-    notes += if (choice.takeTempo) tr("Ton projet passera à %s.", bpmText(info.bpm))
+    if (tempoToChoose(info, project)) notes += if (choice.takeTempo) tr("Ton projet passera à %s.", bpmText(info.bpm))
     else tr("%1\$s suivra ton tempo (%2\$s), sans changer de hauteur.", set.name, bpmText(project.tempoBpm))
     val tempo = if (choice.takeTempo) info.bpm else project.tempoBpm
     if (tempo <= 0) return notes
@@ -185,6 +185,9 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     if (over > 1) notes += tr("La fin de %1\$s sera coupée : elle dure %2\$s de plus que ton morceau.", set.name, clockOf(over * 15.0 / tempo))
     return notes
 }
+
+/** DIALOG-51: the tempo is asked only when the song's differs from the project's, as both are written (« 113 BPM » twice is no choice). */
+private fun tempoToChoose(info: SongInfo, project: Project) = info.bpm > 0 && bpmText(info.bpm) != bpmText(project.tempoBpm)
 
 private fun bpmText(bpm: Double) = "%.0f BPM".format(bpm)
 

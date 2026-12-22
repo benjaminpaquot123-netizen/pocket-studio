@@ -217,6 +217,50 @@ class Bases(Toy):
                     self.refused(*self.portal(), rel)
 
 
+class AfterReview(Toy):
+    """FUSION-RESTES: what happens to a file between its review and the portal. Only what the integration's merge gives
+    goes in unread (the pre-flight's rule, pre-vol.sh « came_by_merge »). Each case is played on one common ancestor and
+    on two."""
+
+    def everywhere(self, act, file, *others):
+        self.alone(act)
+        with self.subTest(bases=1):
+            self.refused(*self.portal(), file, *others)
+        self.stacked("integration", act)
+        with self.subTest(bases=2):
+            self.refused(*self.portal(), file, *others)
+
+    def accepted(self, act=None, **env):
+        self.alone(act)
+        with self.subTest(bases=1):
+            code, out = self.portal(**env)
+            self.assertEqual(code, 0, out)
+        self.stacked("integration", act)
+        with self.subTest(bases=2):
+            code, out = self.portal(**env)
+            self.assertEqual(code, 0, out)
+
+    def text(self, rel):
+        with open(self.path(rel), encoding="utf-8") as f:
+            return f.read()
+
+    def shell(self, *commands):
+        """The team's own git commands after its review, committed."""
+        def act():
+            for c in commands:
+                self.git(*c)
+            self.commit("after the review")
+        return act
+
+    def test_a_reviewed_fix_undone_is_refused(self):
+        """In a file both sides changed: back to the integration's own text, as a conflict taken whole on its side."""
+        self.everywhere(lambda: self.team("commun.txt", self.text("commun.txt").replace("ligne 5 ce lot", "ligne 5"))(),
+                        "commun.txt", "app/")
+
+    def test_a_reviewed_file_dropped_is_refused(self):
+        self.everywhere(self.shell(["rm", "-q", "app/mien.kt"]), "app/mien.kt", "commun.txt")
+
+
 class BenchPath(Toy):
     """« chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), in the report the portal and the pre-flight read."""
 

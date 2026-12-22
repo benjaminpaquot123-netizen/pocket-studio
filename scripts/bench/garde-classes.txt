@@ -42,3 +42,6 @@ com.pocketstudio.bentest.RemixBancV374Test
 *.TutoJourneyPart2Test
 *.TutoJourneyPart3Test
 *.Coquille2SeatTest
+*.PadLiveTouchCountTest
+*.PadLive1PartyTakeTest
+*.HelpCoverageTest

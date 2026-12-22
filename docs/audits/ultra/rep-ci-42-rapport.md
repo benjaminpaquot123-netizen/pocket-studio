@@ -21,12 +21,12 @@ Phrases d'acceptation : « dans ces 17 parcours, l'élément que le tuto demande
 
 ## À savoir
 - Le commit `5128163e` porte par erreur une ligne Co-Authored-By avec un nom de modèle ; pas d'amend permis, laissé tel quel.
-- Aucun des deux fichiers n'est changé sur les 39 branches `eq/rep-*` et `eq/paquet-4*` vues.
+- Aucun des deux fichiers n'est changé sur les branches `eq/rep-*` et `eq/paquet-4*` vues (une quarantaine).
 
 ## Tests
 tests: *TutoJourneyPart1Test, *TutoJourneyPart2Test, *TutoJourneyPart3Test, *Coquille2SeatTest, *RepGuide*, *SongGuideTest, *SongGuideRestoreTest, *RtlPunctuationTest, *GuideJourneyTest, *Tour9DoneBarGoesTest
 fichiers: app/src/main/java/com/pocketstudio/app/guide/GuideNav.kt, app/src/test/java/com/pocketstudio/app/ui/Coquille2SeatTest.kt
-chemin: Morceau, parties du morceau (Guide et tuto) | test: TutoJourneyPart1Test#theWholeCourse
+chemin: Morceau, parties du morceau (Guide et tuto) | test: TutoJourneyTest#theWholeCourse
 chemin: Envoyer, autre export, « Annuler » pendant la fabrication | test: Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade
 
 - `TutoJourneyPart1Test` 25, `Part2Test` 25, `Part3Test` 24 : verts, 0 échec (en `13c99d7f`).

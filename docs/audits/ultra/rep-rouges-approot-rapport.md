@@ -22,11 +22,12 @@ Chaque test pose sa mise en place avec `check` (« mise en place : … », une `
 | REV-L1157 (doute) | `revL1157_theProBarStaysPutFromTabToTab` (411 × 891 dp) | sans objet | **déjà fait** |
 | T17-25 (doute levé : vrai) | `t17_25_stopAndCancelStayPutWhenTheTakeStarts` | A/audiotracks/AudioTracksScreen.kt:319-327 : cause trouvée, « Décompte : 4… la prise commence sur le premier temps » passe sur plusieurs lignes, « Enregistrement : 0,4 s » sur une | « « Arrêter et garder » et « Annuler » bougent au début de la prise » : 48 px de moins (316 → 268 et 372 → 324), presque la place d'un bouton |
 | T17-21 | `t17_21_openedOnTheFavouritesOneBackCloses` (rouge) et `t17_21_aFolderIWentIntoGoesUpOnBack` (vert : la seconde moitié de la phrase, à garder) | SoundShelfBrowser.kt:379-380 | « ouverte sur Favoris, un seul retour ne ferme pas la fiche expected:<1> but was:<0> » |
-| T12-35 (doute levé : vrai) | `t12_35_aStarOnEverySynthSound` | SoundShelfBrowser.kt:411, 528-535 | « sons de synthé montrés 16, étoiles ☆ sur leurs tuiles expected:<16> but was:<0> » |
+| T12-35 (doute levé : vrai) | `t12_35_aStarOnEverySynthSound` | SoundShelfBrowser.kt:411, 528-535 | « sons de synthé montrés 6, étoiles ☆ sur leurs tuiles expected:<6> but was:<0> » |
 
 À savoir pour le correcteur :
 - la classe tourne avec les vraies largeurs de texte (`GraphicsMode.NATIVE`) : sans elles T17-25 passe vert à tort.
-- T17-66 : T/nav/RecordVoiceWaysTest.kt:55 et 75 exigent encore la piste à l'ouverture. T12-35 : Biblio2StarHintTest cite l'ancien comportement.
+- T17-66 : le test ouvre la page par « Plus › Ma voix », sans prise. T/nav/RecordVoiceWaysTest.kt:75 (`theFirstLaunchHasTheMicrophone`) exige encore la piste à la seule ouverture : c'est l'assertion ancienne à remplacer ; :55 lance une prise, sa piste est légitime.
+- T12-35 : le test passe par la vraie feuille des sons d'une piste, touche une étoile et cherche le son sous « Favoris » (cette seconde moitié a été vérifiée verte avec un favori posé par le modèle). **`A/sounds/SoundBrowser.kt` manque aux fichiers permis de REP-APPROOT** : ses actions ne passent pas `toggleFavorite` ; il est dans la liste de REP-T17-ANNULER, donc pas les deux lots en même temps dessus. T12-35 : Biblio2StarHintTest cite l'ancien comportement.
 
 ## 2. REP-T17-RETOUR : `eq/rep-rouges-t17-retour`, `T/RepT17RetourRougesTest.kt`
 
@@ -44,7 +45,7 @@ Chaque test pose sa mise en place avec `check` (« mise en place : … », une `
 | T17-15 | `t17_15_backFromMyVoiceOpenedAtHomeGivesHomeBack` | 1932-1944 | « voix ouverte de l'accueil, le retour ne rend pas l'accueil » |
 | T17-16 | `t17_16_closingTheShareSheetGivesMyProjectsBack` | 1217-1218 | « la feuille fermée ne rend pas « Mes projets » » |
 | T17-20 | `t17_20_backFromTheLibraryGivesChangeTheSoundBack` | 723, 747 | « de la bibliothèque, le retour ne rend pas « Changer le son » » |
-| T17-59 | `t17_59_continueAfterPadLiveGivesTheLastSongBack` | 1877-1892, 1901-1908 | « « Continuer » n'a pas le nom du dernier morceau écrit dessus ; il dit « Live » » |
+| T17-59 | `t17_59_continueAfterPadLiveGivesTheLastSongBack` | 1877-1892, 1901-1908 | « « Continuer » n'a pas le nom du dernier morceau écrit dessus ; il dit « Live » » (parcours entier : un morceau ouvert de « Mes projets », Pad Live, retour, « Continuer ») |
 | T17-79 | `t17_79_backHidesTheLabelsAndKeepsThePage` | 2724 ; A/ui/AppSpaces.kt:430 | « après le retour, la page n'est plus là ; à l'écran : [Accueil, Continuer…] » |
 | T17-22 | `t17_22_backFromAPageOfPlusKeepsTheHeightOfTheList` | AppSpaces.kt:361-363, 386-387 | « expected:<-42.0> but was:<186.0> » (hauteur d'une ligne de la liste) |
 | T17-72 | `t17_72_theSettingsHoldTheDeviceSettingsToo` | AppSpaces.kt:289-303 ; A/settings/SettingsScreen.kt | « absents de Réglages expected:<[]> but was:<[Latence, Lecture en arrière-plan, Son de test, Clavier MIDI]> » |
@@ -95,7 +96,7 @@ T17-56 : la phrase « Enregistre tes mouvements de bouton pendant la lecture. »
 
 À savoir :
 - T17-154 : la source ne dit que « cause non trouvée » ; j'ai joué deux chemins, un troisième reste possible. ▶ du pouce dit seulement « Arrêter », sans nommer.
-- T17-124 : « Crash » et « Fill » sont comparés par le code (PartIntents 245, Scenes 229, TutoChecks 2167) : changer l'affichage, pas les constantes. Le test attend « cymbale » et « roulement ».
+- T17-124 : « Crash » et « Fill » sont comparés par le code (PartIntents 245, Scenes 229, TutoChecks 2167) : changer l'affichage, pas les constantes. Le test attend « cymbale », et « roulement », « transition » ou « relance ».
 - T17-91 : le test attend une phrase avec « gard… » et le nom de la piste ou « Audio ». T17-118 vaut pour toute première piste renommée.
 
 ## Bilan

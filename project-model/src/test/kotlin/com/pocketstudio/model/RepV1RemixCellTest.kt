@@ -1,0 +1,62 @@
+package com.pocketstudio.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** REP-V1-GRAVES (V1-001, V1-003): what a remix cell says is what the engine plays in it. */
+class RepV1RemixCellTest {
+    private val drums = DrumPattern().toggle(0, 0)
+    private fun passage(scene: Int) = RemixCell(scene, "voix$scene.wav", "Voix", bars = 2, bpm = 113.0, stem = 3, from = 42.5)
+    private fun song(vararg cells: RemixCell): Project = Project(
+        scenes = listOf(Scene("A", drums), Scene("B", drums), Scene("C", drums)), scene = 0, drums = drums,
+        remix = Remix(setId = "boys", name = "Boys", songBpm = 113.0, seconds = 180.0, cells = cells.toList()),
+    ).sanitized()
+
+    /** The bricks whose remix cell the grid shows with something in it. */
+    private fun Project.full(): List<Int> = (0..3).filter { cellHasContent(SongPart.REMIX, it) && !remixCellEmpty(it) }
+
+    @Test
+    fun aPassageInOneBrickLeavesTheSongInTheOthers() {
+        assertEquals(listOf(0, 1, 2), song().full())
+        val p = song(passage(1))
+        assertEquals(listOf(0, 1, 2), p.full())
+        assertEquals("the engine: the whole song, the passage, the whole song", listOf(-1, 1, -1), (0..2).map { p.remixCellOf(it) })
+    }
+
+    @Test
+    fun theWholeSongGivenBackIsShownWhateverTheOtherBricksHold() {
+        val p = song(passage(0), passage(1))
+        val back = p.copy(remix = p.remix.withCell(1, null)).sanitized()
+        assertFalse(back.remixCellEmpty(1))
+        assertEquals(listOf(0, 1, 2), back.full())
+        assertEquals(-1, back.remixCellOf(1))
+    }
+
+    /** A project saved before this fix opens with every passage where it was, and the song in the other bricks. */
+    @Test
+    fun aSavedProjectOpensWithItsPassagesAndTheSong() {
+        val p = song(passage(1))
+        val back = ProjectJson.decode(ProjectJson.encode(p)).sanitized()
+        assertEquals(p.remix.cells, back.remix.cells)
+        assertEquals(listOf(0, 1, 2), back.full())
+    }
+
+    /** What plays nothing still says so: a row past the last brick, a project with no song. */
+    @Test
+    fun aRowWithNoBrickIsEmptyAndAProjectWithNoSongHoldsNothing() {
+        assertTrue(song(passage(1)).remixCellEmpty(3))
+        val none = song().copy(remix = Remix())
+        assertEquals(emptyList<Int>(), none.full())
+    }
+
+    /** « Vider la case » on another track is no remix matter: the cell emptied on purpose stays empty. */
+    @Test
+    fun aCellEmptiedOnPurposeStaysEmpty() {
+        val p = song(passage(1)).withClearedCell(SongPart.DRUMS, 2)!!
+        assertFalse(p.cellHasContent(SongPart.DRUMS, 2))
+        assertFalse(ProjectJson.decode(ProjectJson.encode(p)).sanitized().cellHasContent(SongPart.DRUMS, 2))
+        assertTrue(p.cellHasContent(SongPart.DRUMS, 1))
+    }
+}

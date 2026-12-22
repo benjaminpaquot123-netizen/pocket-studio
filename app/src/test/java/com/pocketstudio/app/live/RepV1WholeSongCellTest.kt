@@ -1,0 +1,203 @@
+package com.pocketstudio.app.live
+
+import android.app.Application
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.lifecycle.viewModelScope
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.app.remix.SongInfo
+import com.pocketstudio.app.remix.StemSet
+import com.pocketstudio.app.remix.StemStore
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.engine.CommandSink
+import com.pocketstudio.engine.ExportResult
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.DrumPattern
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.ui.PocketStudioTheme
+import kotlinx.coroutines.launch
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.time.Duration
+
+/**
+ * REP-V1-GRAVES, V1-003 (and V1-001) by hand on the Live grid, over the real ViewModel: passages in bricks A and B,
+ * a long press on B, « Toute la chanson ici »: the cell shows the whole song and plays it, whatever A holds; ↶ puts
+ * the passage back in one step; a project saved then opens the same.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi")
+class RepV1WholeSongCellTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val app: Application = ApplicationProvider.getApplicationContext()
+    private val store = ProjectStore(File(app.filesDir, "projects"))
+
+    /** An engine stand-in: what was posted (type, a), sounds and stems as handles only. */
+    private class Sink : CommandSink {
+        private var next = 100L
+        private val created = HashMap<Long, Long>()
+        private val posts = ArrayList<Pair<Int, Int>>()
+        @Synchronized override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) { if (target == 0L) posts += type to a }
+        override fun scheduleFrom(target: Long, frame: Long) = Unit
+        override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
+        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = (next++).also { created[it] = (data.size / channels).toLong() }
+        @Synchronized override fun sampleFrames(handle: Long): Long = created[handle] ?: 4800L
+        override fun sampleRelease(handle: Long) = Unit
+        @Synchronized override fun exportCreate(): Long = next++
+        override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int): ExportResult = ExportResult.Cancelled
+        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
+        override fun exportDestroy(target: Long) = Unit
+        @Synchronized override fun stemsLoad(paths: Array<String>): Long = next++
+        override fun stemsFrames(handle: Long): Long = 48_000L * 20
+        override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray = FloatArray((count * 2).toInt()) { 0.1f }
+        override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets) { 0.5f }
+        override fun stemsStretched(handle: Long, ratio: Double): Long = 9_000L
+        override fun stemsRelease(handle: Long): Boolean = true
+        override fun stemPosition(): Long = -1L
+        override fun transportStep(): Int = 5
+        override fun transportPosition(): Double = 5.0
+        override fun songMarkStep(): Int = -1
+
+        /** The remix cells the engine was told to play (command 171; -1: the whole song) since the last [clear]. */
+        @Synchronized fun remixCells(): List<Int> = posts.filter { it.first == 171 }.map { it.second }
+        @Synchronized fun clear() = posts.clear()
+    }
+
+    private val sink = Sink()
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+        CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    private fun waitUntil(what: String, check: () -> Boolean) {
+        val until = System.currentTimeMillis() + 60_000
+        while (!check()) {
+            assertTrue("never: $what", System.currentTimeMillis() < until)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+            Thread.sleep(5)
+        }
+    }
+
+    private fun stemSet(): StemSet {
+        val dir = StemStore.dirFor(app, "song-v1")
+        dir.mkdirs()
+        listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
+        return StemStore.commit(dir, "Boys", 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
+    }
+
+    /** Three bricks with drums, a separated song, a passage in A and in B; C plays the whole song. */
+    private fun studio(id: String): RhythmViewModel {
+        val drums = DrumPattern(steps = 16).toggle(0, 0)
+        store.save(id, Project(name = id, tempoBpm = 120.0, drums = drums, scenes = listOf(Scene("A", drums), Scene("B", drums), Scene("C", drums))).sanitized())
+        CurrentProject.set(app, id)
+        NativeEngine.sink = sink
+        val vm = RhythmViewModel(app)
+        waitUntil("the project opened") { vm.project.value.name == id }
+        vm.useSong(stemSet())
+        waitUntil("the stems loaded") { vm.stemOverview.value != null }
+        val pcm = Pcm(FloatArray(2 * 96_000) { 0.3f }, 2, 48_000)
+        var done = 0
+        vm.viewModelScope.launch {
+            vm.liveRemix.place(0, pcm, "Voix", 120.0, 3, 0.0)
+            vm.liveRemix.place(1, pcm, "Batterie", 120.0, 0, 2.0)
+            done++
+        }
+        waitUntil("the passages placed") { done == 1 }
+        return vm
+    }
+
+    private fun grid(vm: RhythmViewModel) = compose.setContent {
+        val p by vm.project.collectAsState()
+        PocketStudioTheme {
+            LiveScreen(LiveScreenUi(p), LiveActions(launchPad = vm::launchPad, clearRemixCell = vm.liveRemix::clear))
+        }
+    }
+
+    private fun pad(scene: Int) = "live_pad_${SongPart.REMIX}_$scene"
+    private fun said(scene: Int): String {
+        compose.waitForIdle()
+        return compose.onNodeWithTag(pad(scene), useUnmergedTree = true).fetchSemanticsNode().config
+            .getOrNull(SemanticsProperties.ContentDescription)?.joinToString().orEmpty().substringAfterLast("· ")
+    }
+
+    @Test
+    fun aPassageInABrickLeavesTheSongInTheOthers() {
+        val vm = studio("rep-v1-001-${System.nanoTime()}")
+        grid(vm)
+        assertEquals(listOf("prêt", "prêt", "prêt"), (0..2).map(::said))
+        vm.togglePlay()
+        sink.clear()
+        compose.onNodeWithTag(pad(2)).performScrollTo().performClick()
+        compose.onNodeWithTag("remix_cell_menu").assertDoesNotExist()
+        assertEquals("brick C plays the whole song", listOf(-1), sink.remixCells())
+    }
+
+    @Test
+    fun theWholeSongHereIsShownPlayedUndoneAndSaved() {
+        val id = "rep-v1-003-${System.nanoTime()}"
+        val vm = studio(id)
+        grid(vm)
+        val before = vm.project.value
+        val depth = vm.session.undoDepth
+        compose.onNodeWithTag(pad(1)).performScrollTo().performTouchInput { longClick() }
+        compose.onNodeWithTag("remix_cell_clear").performScrollTo().assertIsDisplayed().performClick()
+        compose.waitForIdle()
+        assertNull(vm.project.value.remix.cell(1))
+        assertNotNull("brick A keeps its passage", vm.project.value.remix.cell(0))
+        assertEquals("the cell shows the whole song", "prêt", said(1))
+        compose.onNodeWithTag("${pad(1)}_label", useUnmergedTree = true).assertDoesNotExist()
+
+        // Touched, it plays the whole song, never a menu.
+        vm.togglePlay()
+        sink.clear()
+        compose.onNodeWithTag(pad(1)).performClick()
+        compose.onNodeWithTag("remix_cell_menu").assertDoesNotExist()
+        assertEquals(listOf(-1), sink.remixCells())
+        vm.togglePlay()
+
+        // Saved, the file opens the same.
+        var saved: Boolean? = null
+        vm.viewModelScope.launch { saved = vm.flushNow() }
+        waitUntil("saved") { saved != null }
+        assertEquals(vm.project.value.remix.cells, store.load(id)!!.remix.cells)
+
+        // One ↶ puts the passage back.
+        assertEquals(depth + 1, vm.session.undoDepth)
+        vm.undo()
+        assertEquals(before.remix.cells, vm.project.value.remix.cells)
+        assertEquals("prêt", said(1))
+        compose.onNodeWithTag("${pad(1)}_label", useUnmergedTree = true).assertExists()
+    }
+}

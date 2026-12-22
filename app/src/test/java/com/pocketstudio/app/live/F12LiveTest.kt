@@ -103,8 +103,12 @@ class F12LiveTest {
     @Config(qualifiers = "w890dp-h400dp-xxhdpi")
     fun recordingNeverMovesTheGridLyingDown() = gridStaysPut()
 
+    /**
+     * REP-V1-GRAVES (V1-001) replaces `anEmptyRemixBrickSaysEmptyAndPicksAPassage`: a passage put in brick B made the
+     * other bricks say « vide » although the engine plays them the whole song. They keep it, and a touch launches it.
+     */
     @Test
-    fun anEmptyRemixBrickSaysEmptyAndPicksAPassage() {
+    fun aRemixBrickWithNoPassageKeepsTheSongAndIsLaunched() {
         val launched = mutableListOf<String>()
         val grid = LiveState.on(0).launched(LiveSlots.REMIX, 1, 16)
         compose.setContent {
@@ -115,14 +119,14 @@ class F12LiveTest {
                 )
             }
         }
-        // Only the brick launched plays; the bricks with no passage say so.
+        // Only the brick launched plays; the bricks with no passage hold the whole song, ready.
         assertTrue(said(remixPad(1)), said(remixPad(1)).endsWith("joue"))
-        assertTrue(said(remixPad(0)), said(remixPad(0)).endsWith("vide"))
-        assertTrue(said(remixPad(2)), said(remixPad(2)).endsWith("vide"))
-        // A touch on an empty brick picks its passage: nothing is launched (nor cut).
+        assertTrue(said(remixPad(0)), said(remixPad(0)).endsWith("prêt"))
+        assertTrue(said(remixPad(2)), said(remixPad(2)).endsWith("prêt"))
+        // A touch launches it, as on any other pad with something in it: no menu.
         compose.onNodeWithTag(remixPad(0)).performClick()
-        compose.onNodeWithTag("remix_cell_menu").assertIsDisplayed()
-        assertEquals(emptyList<String>(), launched)
+        compose.onNodeWithTag("remix_cell_menu").assertDoesNotExist()
+        assertEquals(listOf("press ${SongPart.REMIX} 0", "${SongPart.REMIX} 0"), launched)
     }
 
     @Test

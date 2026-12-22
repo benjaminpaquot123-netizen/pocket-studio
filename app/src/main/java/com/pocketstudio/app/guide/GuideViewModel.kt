@@ -196,6 +196,8 @@ class GuideViewModel(
     @Volatile private var report: GuideReport? = null
     @Volatile private var fullReport: GuideReport? = null
     private var job: Job? = null
+    /** T17-61: the percentage shown, which what is added does not bring down. */
+    private val progress = com.pocketstudio.model.guide.GuideProgress()
 
     /** How many analyses ran (tests). */
     @Volatile var analyses = 0
@@ -232,7 +234,7 @@ class GuideViewModel(
                 analyses++
                 report = r
                 fullReport = full
-                _ui.value = uiOf(r, p, full, now, levels).copy(lang = lang, measuring = busy, measured = fresh)
+                _ui.value = uiOf(r, p, full, now, levels).copy(percent = progress.shown(p, r.parcours.style, r.percent), lang = lang, measuring = busy, measured = fresh)
             }
         }
     }

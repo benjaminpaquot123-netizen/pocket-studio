@@ -16,6 +16,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.syncScenes
@@ -88,6 +89,49 @@ data class GuideReport(
     fun status(id: String): GuideCardStatus? = (alerts + cards).firstOrNull { it.card.id == id }
 
     fun fact(id: String): GuideFact? = facts.firstOrNull { it.id == id }
+}
+
+/**
+ * T17-61: the percentage the Guide shows while one song is worked on. What is added brings cards of its own to decide, so
+ * the plan's figure ([GuideReport.percent]) went back (44 % then 43 %) for having worked: the one shown holds where it was
+ * until the plan catches up. It comes down only when a choice is undone or something is taken away (nothing added), and
+ * starts again from the plan's figure on another song or another parcours. Kept in memory only, one per song open.
+ */
+class GuideProgress {
+    private var song: Pair<String, String>? = null
+    private var held = 0
+    private var choices = 0
+    private var material: List<Int> = emptyList()
+
+    /** The figure to show for [p] followed with the parcours [style], whose plan says [plan] %. */
+    fun shown(p: Project, style: String, plan: Int): Int {
+        val key = p.name to style
+        val decided = p.guide.cards.values.count { it.status.settled } + p.guide.refusals.size
+        val now = materialOf(p)
+        val steps = now.zip(material) { a, b -> a - b }
+        val back = decided < choices || (steps.any { it < 0 } && steps.none { it > 0 })
+        held = if (song != key || back) plan else maxOf(held, plan)
+        song = key
+        choices = decided
+        material = now
+        return held
+    }
+
+    /** What the song is made of, counted: tracks, notes, hits, steps of the 303, parts, effects, curves. */
+    private fun materialOf(p: Project): List<Int> {
+        val scenes = p.allScenes
+        return listOf(
+            p.instrumentTracks.size,
+            p.audioTracks.count { it.clip != null },
+            scenes.size,
+            scenes.sumOf { s -> s.synthNotes.notes.size + s.trackNotes.values.sumOf { it.notes.size } },
+            scenes.sumOf { s -> s.drums.lanes.sumOf { it.hits.size } },
+            scenes.sumOf { s -> s.acid.steps.count { it.gate } },
+            p.song.size,
+            (p.mixer.channels.flatMap { it.inserts } + p.mixer.master).count { it.effect != EffectType.NONE && !it.bypass },
+            p.automation.size,
+        )
+    }
 }
 
 /**

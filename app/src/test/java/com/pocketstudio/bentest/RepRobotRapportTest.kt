@@ -53,7 +53,7 @@ class RepRobotRapportTest {
         Robot.nettoyerUneFois(app)
         Robot.carnet(app).add(Carnet.DEBUT, "s")
         if (fin == Carnet.REUSSI) Robot.carnet(app).add(fin, "s", "ok")
-        journal.writeText("12:00 ouvre « Ma chanson.mp3 »\n12:01 le dernier geste avant l'arret\n")
+        journal.writeText("12:00 ouvre « Ma chanson.mp3 »\n12:00 Piste supprimée : Titre perso\n12:00 Packs installés : Marque perso\n12:00 Pack marque-perso : aucun son\n12:01 le dernier geste avant l'arret\n")
         demarre()
         if (fin == Carnet.PLANTAGE) Robot.carnet(app).add(fin, "s", "plantage (exception Java)")
         entre()
@@ -65,7 +65,7 @@ class RepRobotRapportTest {
         val md = rapport(Carnet.PLANTAGE)
         assertTrue(md, "le dernier geste avant l'arret" in md)
         assertTrue(md, "applog-previous.txt" in md)
-        assertFalse("un nom de chanson part dans le rapport", "Ma chanson" in md)
+        for (nom in listOf("Ma chanson", "Titre perso", "Marque perso", "marque-perso")) assertFalse("« $nom » part dans le rapport", nom in md)
     }
 
     /** The app closed and opened again before the report is sent: the crash's journal is the one that goes. */

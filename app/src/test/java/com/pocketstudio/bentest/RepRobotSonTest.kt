@@ -142,4 +142,11 @@ class RepRobotSonTest {
         fun lecture(peak: Float, playing: Boolean = true, xruns: Int = 0, faux: Boolean = false) =
             Sonde.Lecture(xruns, 0.2f, peak, faux, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
     }
+
+    /** A pad or a bass sent to the Live is heard over time too (fresh review of the lot). */
+    @Test
+    fun theDrumsPadAndTheLiveBassAreHeardOverTimeToo() {
+        val geste = Scenarios.TOUTES.first { it.id.endsWith("p_batterie_basse") }.geste.orEmpty()
+        assertTrue(geste, Regex("tap=live_full_pad_0;crete;ecoute=\\d+@bout").containsMatchIn(geste))
+    }
 }

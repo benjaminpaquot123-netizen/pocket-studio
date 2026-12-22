@@ -1217,8 +1217,8 @@ private fun StepGrid(
                                 modifier = Modifier.padding(bottom = 2.dp),
                             )
                         }
-                        // Lot REP-TUTO-3, T17-143: a tutorial's words name cells (« cases 12 et 16 »): each shows its number. TalkBack has it already.
-                        if (tutoActive && hit?.pan.let { it == null || it == 0f } && (hit?.pitch ?: 0) == 0 && (hit?.chance ?: 100) >= 100) {
+                        // Lot REP-TUTO-3, T17-143: a tutorial's words name cells (« cases 12 et 16 »): each shows its number, but where the hit has a mark of its own (pan, pitch, chance, roll). TalkBack has it already.
+                        if (tutoActive && hit?.pan.let { it == null || it == 0f } && (hit?.pitch ?: 0) == 0 && (hit?.chance ?: 100) >= 100 && (hit?.repeats ?: 1) <= 1) {
                             CellNumber(step % per, startMark = rtl && !roomForTheMark, onHit = velocity != null, dotted = tutoLeft.isNotEmpty() && step in tutoLeft, Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).testTag("cell_no_$step"))
                         }
                         if (erasing) com.pocketstudio.app.tuto.TutoEraseCell()

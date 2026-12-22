@@ -8,10 +8,12 @@ import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.pocketstudio.app.tuto.TutoHints
+import com.pocketstudio.model.Hit
 import com.pocketstudio.model.Project
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
@@ -42,14 +44,14 @@ class RepTuto3GridTest {
         TutoHints.cells = null
     }
 
-    private fun grid(tuto: Boolean, direction: LayoutDirection, font: Float) {
+    private fun grid(tuto: Boolean, direction: LayoutDirection, font: Float, project: Project = Project()) {
         TutoHints.active = tuto
         TutoHints.cells = if (tuto) 0 to setOf(0, 11, 15) else null
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalLayoutDirection provides direction, LocalDensity provides Density(d.density, font)) {
                 PocketStudioTheme {
-                    RhythmScreen(project = Project(), transport = TransportUi(selectedPad = 0), live = { LiveUi() }, canUndo = false, canRedo = false, actions = RhythmActions())
+                    RhythmScreen(project = project, transport = TransportUi(selectedPad = 0), live = { LiveUi() }, canUndo = false, canRedo = false, actions = RhythmActions())
                 }
             }
         }
@@ -86,6 +88,17 @@ class RepTuto3GridTest {
     fun theNumbersStayWholeAt200() {
         grid(tuto = true, LayoutDirection.Ltr, 2f)
         everyCellShowsItsNumber("1")
+    }
+
+    @Test
+    fun aRollIsNeverUnderTheNumber() {
+        val p = Project()
+        val rolls = p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(hits = mapOf(3 to Hit(1f, repeats = 4), 13 to Hit(1f, repeats = 8))) else l }))
+        grid(tuto = true, LayoutDirection.Ltr, 2f, rolls)
+        for ((step, roll) in listOf(3 to "×4", 13 to "×8")) {
+            compose.onNodeWithText(roll, useUnmergedTree = true).assertExists()
+            compose.onNodeWithTag("cell_no_$step", useUnmergedTree = true).assertDoesNotExist()
+        }
     }
 
     @Test

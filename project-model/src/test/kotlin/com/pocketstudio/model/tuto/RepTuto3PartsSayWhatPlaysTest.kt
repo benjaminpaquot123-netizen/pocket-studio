@@ -1,6 +1,7 @@
 package com.pocketstudio.model.tuto
 
 import com.pocketstudio.model.instrumentTracks
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -95,5 +96,17 @@ class RepTuto3PartsSayWhatPlaysTest {
     private companion object {
         /** The low, middle and high toms' pads. */
         val TOMS = 7..9
+    }
+
+    /** « La Fin reprend l'Intro » is said only where both play the same bricks. */
+    @Test
+    fun aFinThatTakesTheIntroBackHasItsBricks() {
+        val bad = TutoCourse.STYLES.mapNotNull { style ->
+            val steps = TutoCourse.of(style)!!.chapters.flatMap { it.steps }
+            val fin = steps.find { it.id == "map_fin" }?.takeIf { "reprend l'Intro" in it.why.orEmpty() } ?: return@mapNotNull null
+            val (a, b) = sounding(style, fin) to sounding(style, steps.first { it.id == "map_intro" })
+            if (a == b) null else "$style: Fin $a, Intro $b"
+        }
+        assertEquals(emptyList<String>(), bad)
     }
 }

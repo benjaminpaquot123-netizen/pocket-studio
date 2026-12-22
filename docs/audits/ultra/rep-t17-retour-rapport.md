@@ -25,6 +25,8 @@ Sauf mention, les tests ci-dessous sont dans `RepT17RetourRougesTest` : rouges a
 - `I18nCatalogTest.noTranslationIsLeftUnused` : rouge hérité, 8 clés orphelines (112 lignes sur 14 langues), aucune de ce lot, dans `home`, `master`, `mode`, `nav`, `partage`, `rep_rvm`, `ultra1z1`, `ultra3z5`. Vert après `purge-orphans.py` (essai annulé).
 - `Coquille5BackFromNotesTest#backFromTheNotesGoesToTheKeysThenToTheRhythm` : rouge aussi avec `AppRoot.kt`, `AppSpaces.kt` et `SettingsScreen.kt` d'avant ce lot (f87a7c9da) dans le même arbre. Fichier hors liste : non touché.
 - `F58HindiSimpleTest` et `AccessibilityScanTest` (mixer_export) : annoncés rouges par la consigne d'ouverture, non rejoués à part.
+- Pré-vol joué depuis une copie de l'intégration (`8b9fcd93c`), refus qui ne viennent pas de ce lot : traces du portail, décisions, fichiers hors liste et siège du tuto (`RhythmScreen.kt`), tous portés par les lots précédents pas encore entrés.
+- Même pré-vol : `HomeAndPadsTest.kt` est aussi touché par `eq/rep-banc-etiquette`, encore ouvert ; ce fichier est dans la liste de cette fiche. Au chef de choisir qui entre d'abord.
 
 ## Mesuré
 

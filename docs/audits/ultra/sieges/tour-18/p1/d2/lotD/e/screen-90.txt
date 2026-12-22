@@ -1,0 +1,79 @@
+Écran 90 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 158,42
+texte « Pro » @ 344,42
+bouton « A » ▾ @ 419,42
+bouton ● @ 494,42
+bouton ■ « esta parte » @ 568,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en bucle comp. 6/8 » [désactivé] @ 253,114
+bouton « ? » @ 571,114
+bouton « Pad cálido » @ 97,186
+bouton « Melodía Lead raro » ⋮ @ 268,186
+icône ♪ « Sonido » @ 431,186
+bouton « Efectos » [coupé] @ 551,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: A » @ 61,249
+bouton « Teclado » [sélectionné] @ 83,324
+bouton « Notas » @ 213,324
+icône (poubelle et traits) «  Vaciar » @ 531,324
+texte « Grabación » @ 136,399
+icône ↶ @ 380,425
+bouton ■ «  Detener » @ 505,425
+texte « A · comp. 6/8 » @ 144,429
+texte « Tu toma: 3 notas » @ 150,455
+icône − @ 375,550
+icône + @ 538,550
+texte « Octava 3 » @ 456,550
+titre « TECLADO » @ 135,550
+bouton « ? » @ 207,550
+bouton « Acordes » @ 109,634
+bouton « Pads de acordes » @ 295,634
+bouton « 2 octavas » [sélectionné] @ 116,718
+bouton « 1 octava » @ 265,718
+bouton « Escala » @ 398,718
+bouton « Do » @ 61,878
+bouton @ 80,834
+bouton @ 99,878
+bouton @ 118,834
+bouton @ 137,878
+bouton @ 175,878
+bouton @ 194,834
+bouton @ 213,878
+bouton @ 232,834
+bouton @ 251,878
+bouton @ 270,834
+bouton @ 289,878
+bouton « Do » @ 327,878
+bouton @ 346,834
+bouton @ 365,878
+bouton @ 384,834
+bouton @ 403,878
+bouton @ 441,878
+bouton @ 460,834
+bouton @ 479,878
+bouton @ 498,834
+bouton @ 517,878
+bouton @ 536,834
+bouton @ 555,878
+texte « Bend » @ 81,1039
+curseur [état « 0,0 semitono », à 50 %, poignée @ 351,1039] @ 351,1039
+texte « Modul. » [coupé] @ 81,1107
+curseur [coupé, état « 0 % », à 0 %, poignée @ 135,1104] @ 351,1104
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » [désactivé] @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ■ « la canción » @ 348,1155
+texte « 120 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « Sonido guardado en tus favoritos: “Lead raro”. » @ 272,1014
+texte « Entendido » @ 515,1065
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

@@ -1,0 +1,40 @@
+Écran 33 (616x1371)
+dessin @ 308,36
+texte « Pad cálido » @ 266,108
+texte « Cerrar » @ 541,108
+bouton « Mudo » @ 78,189
+bouton « Solo » @ 192,189
+texte « Volumen » @ 267,258
+texte « +0,0 dB » @ 551,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 474,327] @ 308,327
+texte « Pan » @ 45,400
+bouton « ? » @ 87,399
+texte « Centro » @ 558,399
+curseur [état « Centro », à 50 %, poignée @ 308,472] @ 308,472
+bouton (barres de son) «  Lo que suena » @ 163,559
+bouton (courbe) «  Curvas » @ 453,559
+texte « Efectos » @ 62,625
+texte « Efectos en uso: 0 de 8 » @ 138,670
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 308,718
+bouton + «   Añadir un efecto » @ 308,787
+texte « Ambientes ya listos » @ 125,860
+bouton « ? » @ 248,859
+bouton « Para: Pad cálido » [sélectionné] @ 131,929
+bouton ★ « Favoritos » @ 332,929
+bouton « Ambiente » @ 498,929
+bouton « Color » [coupé] @ 586,929
+bouton « Ácido » @ 142,1013
+bouton « Techno » @ 269,1013
+bouton « DnB » @ 387,1013
+bouton « Dubstep » @ 509,1013
+bouton « House » [coupé] @ 589,1013
+texte « Estilo: » @ 51,1013
+bouton « Amplio y vivo » @ 118,1097
+bouton « Espacio » @ 287,1097
+bouton « Gran catedral » @ 455,1097
+bouton « Bombeo EDM » @ 117,1169
+bouton « Bajo el agua » @ 307,1169
+bouton « Sueño » @ 460,1169
+bouton « Sin efecto » [sélectionné] @ 100,1241
+texte « El sonido tal cual: sin efectos, macros en reposo. » @ 308,1316
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » [coupé] @ 308,1363

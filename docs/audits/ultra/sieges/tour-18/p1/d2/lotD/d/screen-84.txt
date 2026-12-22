@@ -1,0 +1,44 @@
+Écran 84 (616x1371)
+icône (dossier ouvert) « Remix » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône « A mesure 1/4 » ▾ @ 248,114
+bouton « ? » @ 571,114
+bouton @ 308,595
+icône ✕ @ 54,465
+texte « Mes bouts » @ 156,452
+texte « 47 bouts · 1 chanson » @ 189,483
+icône ⌃ «  Ma chanson préférée  · 47 bouts » @ 272,573
+icône (poubelle) @ 538,573
+bouton ▶ « Batterie · Coup 1 2,0 s · Batterie » @ 172,675
+icône ⋮ @ 266,675
+bouton ▶ « Batterie · Bout 1 2,0 s · Batterie » @ 444,675
+icône ⋮ @ 538,675
+bouton ▶ « Batterie · Coup 2 1,1 s · Batterie » [coupé] @ 172,758
+icône ⋮ [coupé] @ 266,764
+bouton ▶ « Batterie · Coup 3 0,1 s · Batterie Pad 10 » [coupé] @ 444,758
+icône ⋮ [coupé] @ 538,769
+texte « « Batterie 4 » est sur le pad live 10. » @ 308,863
+texte « Annuler » @ 95,878
+texte « Aller aux pads » @ 252,878
+texte « Où mettre « Batterie · Coup 3 » ? » @ 180,953
+bouton (quatre carrés) « Sur un pad » [coupé] @ 112,1013
+bouton (lignes et note) « Dans le morceau » [coupé] @ 308,1013
+bouton (neuf points) « Dans le Live » [coupé] @ 504,1013
+bouton (boussole) « Guide  · Ajoute une basse 20 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

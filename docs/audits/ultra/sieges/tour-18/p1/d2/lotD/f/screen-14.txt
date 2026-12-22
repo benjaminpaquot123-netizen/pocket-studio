@@ -1,0 +1,17 @@
+Écran 14 (540x1170)
+texte « Partie 1 · B · Refrain · Ma chanson préférée » @ 270,65
+icône (crayon) « Ouvrir Remix » @ 270,154
+icône − « Couper la piste dans cette partie » @ 270,226
+icône ✂ « Couper la partie à la mesure 8 » @ 270,300
+icône (deux feuilles) « Dupliquer la partie » @ 270,372
+icône + « Insérer une partie après… » @ 270,444
+texte « Transformer la partie » @ 168,514
+icône (étincelles) « Variation » @ 270,583
+icône (barres de son) « Fill à la fin » @ 270,655
+icône ❚❚ « Break après · 4 mes. » @ 270,727
+icône (courbe qui monte) « Montée avant · 4 mes. » [désactivé] @ 270,799
+icône (haut-parleur et ondes) « Fondu d'entrée » @ 270,871
+icône (haut-parleur et une onde) « Fondu de sortie » @ 270,943
+icône (drapeau) « Ajouter une fin » @ 270,1015
+icône (curseurs) « Énergie, longueur, plus… » @ 270,1087
+icône (flèches en boucle) « Boucler sur cette partie » [coupé] @ 270,1141

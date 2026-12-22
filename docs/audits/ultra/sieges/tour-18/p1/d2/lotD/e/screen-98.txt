@@ -1,0 +1,4 @@
+Écran 98 (616x1371)
+texte « Grabar con el teclado » @ 220,544
+texte « Toca el botón rojo y toca: la app escribe tus notas en la parte y las encuentras en “Notas”. La cifra de al lado es la cuenta atrás: los compases que oyes antes de tocar. “Guardar lo que acabo de tocar” recupera lo que acabas de tocar, sin repetirlo. » @ 308,667
+texte « Entendido » @ 509,814

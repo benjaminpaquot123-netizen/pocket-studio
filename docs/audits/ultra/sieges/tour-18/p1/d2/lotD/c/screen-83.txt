@@ -1,0 +1,79 @@
+Écran 83 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « 66.4 बार » @ 447,42
+texte « REC » @ 540,42
+icône (flèches en boucle) « A लूप में बार 1/1 » [désactivé] @ 81,126
+bouton « ? » @ 543,126
+icône − @ 452,213
+icône + @ 540,213
+texte « खाने » @ 396,213
+texte « 8 » @ 496,213
+bouton « यहाँ लॉन्च करो 1 बार » @ 113,213
+bouton « ? » @ 236,213
+texte « ड्रम्स » @ 174,277
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 174,313
+texte « Acid 303 » @ 336,277
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 336,313
+texte « सिंथ » @ 498,277
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 498,313
+bouton « ? » @ 51,297
+bouton « A » @ 51,367
+dessin @ 174,367
+dessin « Acid 303 · A · खाली » @ 336,367
+dessin @ 498,367
+bouton « B » @ 51,418
+dessin [allumé] @ 174,418
+bouton « + » @ 336,418
+dessin @ 498,418
+bouton « C » @ 51,469
+dessin @ 174,469
+dessin « Acid 303 · C · खाली » @ 336,469
+dessin @ 498,469
+bouton « D » @ 51,520
+dessin @ 174,520
+dessin « Acid 303 · D · खाली » @ 336,520
+dessin @ 498,520
+bouton « E » [coupé] @ 51,558
+dessin [coupé] @ 174,558
+dessin « Acid 303 · E · खाली » [coupé] @ 336,558
+dessin [coupé] @ 498,558
+texte « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » @ 333,456
+bouton « ■ सब » @ 51,606
+bouton « ■ » @ 174,606
+bouton « ■ » @ 336,606
+bouton « ■ » @ 498,606
+texte « ब्लॉक्स » @ 56,693
+texte « पैड्स » @ 129,693
+texte « इफ़ेक्ट्स » @ 211,693
+bouton « नोट्स » [sélectionné] @ 293,693
+texte « Acid 303 » @ 371,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+bouton « सिंथ » [sélectionné] @ 58,774
+bouton « स्केल » [sélectionné] @ 61,858
+bouton « कीबोर्ड » @ 168,858
+icône − @ 418,858
+icône + @ 537,858
+texte « C4 » @ 477,858
+texte « लाइव बजाओ। ● के साथ, तुम्हारे नोट्स टेक में जाते हैं। » @ 205,919
+bouton « C 1 » @ 47,1017
+bouton « D 2 » @ 117,1017
+bouton « E 3 » @ 187,1017
+bouton « F 4 » @ 257,1017
+bouton « G 5 » @ 327,1017
+bouton « A 6 » @ 398,1017
+bouton « B 7 » @ 469,1017
+bouton « C 8 » @ 540,1017
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

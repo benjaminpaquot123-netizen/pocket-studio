@@ -1,0 +1,58 @@
+Écran 101 (540x1170)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 152,42
+bouton « Pro » @ 333,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 140 BPM » @ 46,123
+texte « Refrain mes. 1/20 » @ 171,123
+bouton (flèches en boucle) [état « désactivé »] @ 414,123
+bouton « ? » @ 495,123
+onglet « Ligne du temps » [sélectionné] @ 100,201
+onglet « Parties » @ 236,201
+bouton » [sélectionné] @ 329,201
+bouton (flèches en boucle) @ 401,201
+icône ⇕ [coupé] @ 457,201
+icône (quatre coins) @ 504,201
+texte « Parties » @ 62,263
+texte « Mesures » @ 72,303
+dessin @ 357,280
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 56,330
+bouton (casque) [coupé, état « désactivé »] @ 125,330
+texte « Synthé » @ 75,364
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,407
+bouton (casque) [état « désactivé »] @ 125,407
+texte « ▾ Ma chanson préférée chanson · 4 pistes » @ 97,460
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,504
+bouton (casque) [état « désactivé »] @ 125,504
+texte « Voix » @ 71,528
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 71,572
+bouton (casque) [état « désactivé »] @ 139,572
+texte « Batterie » @ 95,612
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 71,656
+bouton (casque) [état « désactivé »] @ 139,656
+texte « Basse » @ 82,696
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 71,740
+bouton (casque) [état « désactivé »] @ 139,740
+texte « Reste » @ 80,780
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 71,824
+bouton (casque) [état « désactivé »] @ 139,824
+dessin « Ligne du temps : 1 partie, 8 pistes » [coupé] @ 357,582
+icône (loupe +) @ 486,643
+icône (loupe −) @ 486,715
+icône (flèches vers les coins) [sélectionné] @ 486,787
+bouton (boussole) « Guide  · Ajoute une mélodie 18 % » ⌃ [état « replié »] @ 270,880
+icône (dossier ouvert) « Morceaux » @ 61,953
+icône ↶ « Annuler » @ 154,953
+icône ↷ « Rétablir » [désactivé] @ 216,953
+bouton ▶ « le morceau » @ 311,953
+texte « 140 Tempo » @ 423,953
+icône (trois points reliés) « Partager » @ 502,953
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

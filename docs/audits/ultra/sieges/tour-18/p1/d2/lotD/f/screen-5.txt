@@ -1,0 +1,4 @@
+Écran 5 (540x1170)
+texte « Dans quel morceau ? » @ 230,454
+icône (dossier ouvert) « Mon premier rythme morceau ouvert · 120 BPM » @ 270,569
+icône ← «  Retour » @ 423,705

@@ -1,0 +1,28 @@
+Écran 80 (616x1371)
+dessin @ 308,36
+texte « Sonido de: Melodía » @ 177,108
+texte « Cerrar » @ 541,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 300,172
+icône ← @ 60,237
+texte « Favoritos » @ 344,237
+bouton ★ (zigzag) « Lead raro Triángulo · sostenido » [sélectionné] @ 308,333
+icône ✕ @ 544,333
+bouton (dé) « Al azar » @ 163,435
+bouton ★ « Ya está en tus favoritos » @ 453,435
+texte « Renombrar “Lead raro” » @ 308,525
+titre « INSTRUMENTOS REALES » @ 167,588
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 308,639
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » @ 308,726
+icône ▶ @ 544,726
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 308,834
+icône ▶ @ 544,834
+bouton (vagues) « Cuerdas Para descargar: 9 MB » @ 308,942
+icône ▶ @ 544,942
+bouton (vagues) « Cuerdas pizzicato Para descargar: 2 MB » @ 308,1050
+icône ▶ @ 544,1050
+bouton (mégaphone) « Metales Para descargar: 6 MB » @ 308,1158
+icône ▶ @ 544,1158
+bouton (souffle) « Maderas Para descargar: 7 MB » @ 308,1266
+icône ▶ @ 544,1266
+bouton ♪ « Arpa Para descargar: 4 MB » [coupé] @ 308,1348
+icône ▶ [coupé] @ 544,1357

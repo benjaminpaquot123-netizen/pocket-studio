@@ -1,0 +1,58 @@
+Écran 46 (616x1371)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+texte « Découper la chanson » @ 246,253
+bouton « ? » @ 436,252
+bouton ▶ @ 556,267
+icône ← @ 42,267
+texte « Ma chanson préférée · 0:40 » @ 215,289
+bouton ✂ « Couper ici » [coupé] @ 92,342
+bouton |‹ « Début » [coupé] @ 224,342
+bouton ›| « Fin » [coupé] @ 332,342
+bouton (poubelle) « Enlever » [coupé] @ 440,342
+bouton (flèches en rond) « Boucle » [coupé] @ 548,342
+bouton « ? » @ 208,414
+texte « Tout choisir » @ 518,414
+titre « TES BOUTS · 6 » @ 102,414
+bouton ▶ « Voix 1 0:03.0 » [coupé] @ 111,510
+icône ☐ @ 168,495
+bouton ▶ « Voix 2 0:02.0 » [coupé] @ 308,510
+icône ☑ [allumé] @ 365,495
+bouton ▶ « Voix 3 0:04.0 » [coupé] @ 505,510
+icône ☐ @ 562,495
+bouton ✂ « Attaques » ▾ @ 125,609
+bouton (aimant) « Au temps » ▾ @ 347,609
+bouton « ? » @ 484,609
+icône ↶ [désactivé] @ 562,609
+bouton « Voix » [sélectionné] @ 72,687
+bouton « Batterie » @ 208,687
+bouton « Basse » @ 353,687
+bouton « Reste » @ 488,687
+texte « OK » @ 536,792
+texte « « Voix 1 » est sur le pad live 4. » @ 264,792
+texte « 1 bout choisi · 0:02 au total » @ 255,876
+texte « Retirer » @ 527,876
+bouton (quatre carrés) « Sur un pad » @ 123,969
+bouton (bandes empilées) « Dans le morceau » @ 308,969
+bouton (bandes) « Dans le Live » @ 493,969
+bouton (boussole) « Guide  · Ajoute une basse 14 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

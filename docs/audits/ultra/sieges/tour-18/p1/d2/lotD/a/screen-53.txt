@@ -1,0 +1,14 @@
+Écran 53 (588x1278)
+texte « Put Ma chanson préférée in my project » @ 294,252
+texte « Key » @ 56,351
+texte « Ma chanson préférée is in A minor. » @ 207,387
+case « My synths and basses play in A minor » [non coché] @ 294,444
+texte « Where to put it » @ 113,513
+choix « The whole song, from block A » [sélectionné] @ 294,570
+choix « Just a passage » @ 294,648
+choix « Just the voice over my beat » @ 294,726
+texte « Parts » @ 63,795
+interrupteur « Make blocks from its parts Chorus » [coché] @ 294,852
+texte « Your song will get longer to last as long as the track (0:40). » @ 294,936
+texte « Cancel » @ 241,1038
+bouton « Put in my project » @ 429,1038

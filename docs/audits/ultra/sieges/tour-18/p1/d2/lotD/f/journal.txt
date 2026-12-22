@@ -1,0 +1,478 @@
+#0 SIEGE lang=fr device=phone360 font=130 mode=pro theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=344.8 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 270 909 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 4af49398a0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 270 1119
+#1 DOIGT remix_download_thumb « Télécharger le modèle (174 Mo) »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE 903c3ab8fd | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « Plus tard » 2.42:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « Télécharger » 2.13:1 (needs 4.5:1, 14 sp)
+#2 > touche 385 844
+#2 DOIGT remix_model_ask_ok « Télécharger »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE c54b3d01dd | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 30
+#4 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE c00bfc6301 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Conseillé » 2.42:1 (needs 4.5:1, 12 sp)
+#4 > touche 270 541
+#4 DOIGT remix_dest_existing « Dans un morceau existant »
+#5 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 3abc04d32a | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « Mon premier rythme » 1.35:1 (needs 3.0:1, 14 sp)
+#5 > touche 270 569
+#5 DOIGT remix_dest_project_projet-1 « Mon premier rythme »
+#6 ROUTE dialogue:song_import | MODE pro | EMPREINTE b8175768d5 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#6 > glisse 270 900 270 400
+#6 DOIGT rien (texte « Ton morceau va s'allonger pour durer aut »)
+#7 ROUTE dialogue:song_import | MODE pro | EMPREINTE d869828357 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 308 1008
+#7 DOIGT import_go « Mettre dans mon projet »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 5436b2bb58 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « Chanson : Ma chanson préférée » ellipsized (« … »)
+#8 LAYOUT CUT «  · Ajoute une mélodie » ellipsized (« … »)
+#8 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.36:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Effets » 4.30:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#8 > touche 434 790
+#8 DOIGT notice_close « Compris »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 597c9ec905 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 49 1050
+#9 DOIGT tab_Structure « Structure »
+#10 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#10 LAYOUT CUT « chanson · 4 pistes » ellipsized (« … »)
+#10 LAYOUT TARGET « Son de Batterie Couper le son de Batterie activé » 40 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Écouter la piste Batterie seule désactivé » 40 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Son de Acid 303 Couper le son de Acid 303 activé » 40 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Écouter la piste Acid 303 seule désactivé » 40 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Son de Synthé Couper le son de Synthé activé » 40 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Écouter la piste Synthé seule désactivé » 40 x 22 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Son de Ma chanson préférée Couper le son de Ma chanson préférée activé » 40 x 5 dp (touch 48 x 48)
+#10 LAYOUT TARGET « Écouter la piste Ma chanson préférée seule désactivé » 40 x 5 dp (touch 48 x 48)
+#10 > touche 97 609
+#10 DOIGT timeline_fold_remix « ▾ Ma chanson préférée »
+#11 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 33afe253bf | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CUT « ▸ Ma chanson préférée » ellipsized (« … »)
+#11 > touche 357 780
+#11 DOIGT rien
+#12 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 33afe253bf | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 357 780
+#12 DOIGT rien
+#13 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 33afe253bf | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > appui-long 385 780
+#13 DOIGT rien
+#14 ROUTE dialogue:tl_open | MODE pro | EMPREINTE 66ac55023f | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 270 154
+#14 DOIGT tl_open « Ouvrir Remix »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 402cf2500d | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 270 539
+#15 DOIGT rien
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 402cf2500d | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 270 611
+#16 DOIGT remix_open_board «  Ouvrir le tableau des pistes »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 10bbf3353a | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT « Tableau des pistes » ellipsized (« … »)
+#17 LAYOUT CUT « Ma chanson préférée · 120 BPM » ellipsized (« … »)
+#17 > touche 401 790
+#17 DOIGT scroll_hint « ↓ 2 autres »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE b045d3f58e | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 236 815
+#18 DOIGT rien
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE b045d3f58e | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > glisse 270 780 270 450
+#19 DOIGT rien
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE fc5f62c2e6 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 226 530 316 530
+#20 DOIGT rien
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 29efcdc818 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CUT « Voix · 0:16.0 → 0:24.0 » ellipsized (« … »)
+#21 > glisse 500 790 500 490
+#21 DOIGT rien
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 6b7ad888af | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « Aucun » 2.78:1 (needs 4.5:1, 14 sp)
+#22 > touche 131 598
+#22 DOIGT board_to_pad « Sur un pad »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE fea22bb499 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 454 766
+#23 DOIGT board_message_ok « OK »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 6b7ad888af | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 270 814
+#24 DOIGT board_chop «  Découper la voix en phrases »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 82ecdd05f9 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 454 741
+#25 DOIGT board_message_ok « OK »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 6b7ad888af | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 129 283
+#26 DOIGT remix_back «  Mon morceau »
+#27 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 33afe253bf | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 97 747
+#27 DOIGT timeline_fold_remix « ▸ Ma chanson préférée »
+#28 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 357 710
+#28 DOIGT rien
+#29 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 357 710
+#29 DOIGT rien
+#30 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > appui-long 357 710
+#30 DOIGT rien
+#31 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE df4a249114 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 270 219
+#31 DOIGT tl_stem_cut « Couper Voix à la mesure 7 »
+#32 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > appui-long 420 710
+#32 DOIGT rien
+#33 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 73412e4467 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 270 219
+#33 DOIGT tl_stem_cut « Couper Voix à la mesure 9 »
+#34 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > appui-long 385 710
+#34 DOIGT rien
+#35 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE fca0df290e | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 270 599
+#35 DOIGT tl_stem_remove « Enlever ce bout »
+#36 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > appui-long 430 710
+#36 DOIGT rien
+#37 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 5b7aaf0915 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 270 296
+#37 DOIGT tl_stem_later « Déplacer ce bout d'une mesure plus tard »
+#38 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > glisse 420 450 270 450
+#38 DOIGT rien
+#39 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > appui-long 345 710
+#39 DOIGT rien
+#40 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 79fa27043d | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 270 455
+#40 DOIGT tl_stem_fade_in « Fondu au début »
+#41 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > appui-long 345 710
+#41 DOIGT rien
+#42 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE f3a4cbbd52 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > retour
+#42 RETOUR
+#43 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > appui-long 190 710
+#43 DOIGT rien
+#44 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 2f94a6a284 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 270 527
+#44 DOIGT tl_stem_fade_out « Fondu à la fin »
+#45 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 486 643
+#45 DOIGT timeline_zoom_in
+#46 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 486 643
+#46 DOIGT timeline_zoom_in
+#47 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 RIEN NE CHANGE (3 écrans identiques)
+#47 > glisse 420 450 220 450
+#47 DOIGT rien
+#48 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 236 201
+#48 DOIGT structure_parts « Parties »
+#49 ROUTE session/tab_Structure | MODE pro | EMPREINTE 83b1738281 | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 100 201
+#49 DOIGT structure_timeline « Ligne du temps »
+#50 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 200 450 500 450
+#50 DOIGT rien
+#51 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 401 201
+#51 DOIGT timeline_loop « Boucle »
+#52 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 4dcb63e692 | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 401 201
+#52 DOIGT timeline_loop « Boucle 1 »
+#53 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 486 643
+#53 DOIGT timeline_zoom_in
+#54 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 486 643
+#54 DOIGT timeline_zoom_in
+#55 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 RIEN NE CHANGE (3 écrans identiques)
+#55 > glisse 420 450 220 450
+#55 DOIGT rien
+#56 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 62d1787af9 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 236 201
+#56 DOIGT structure_parts « Parties »
+#57 ROUTE session/tab_Structure | MODE pro | EMPREINTE 83b1738281 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 100 201
+#57 DOIGT structure_timeline « Ligne du temps »
+#58 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 311 953
+#58 DOIGT thumb_play « Jouer le morceau »
+#59 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE c9e2838df0 | project=projet-1 no tuto
+#59 SON Son : le morceau joue (partie « B ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#59 > touche 311 953
+#59 DOIGT thumb_play « Arrêter »
+#60 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 486 643
+#60 DOIGT timeline_zoom_in
+#61 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 486 643
+#61 DOIGT timeline_zoom_in
+#62 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 RIEN NE CHANGE (3 écrans identiques)
+#62 > appui-long 330 710
+#62 DOIGT rien
+#63 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 6efec9e20c | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > retour
+#63 RETOUR
+#64 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > appui-long 330 710
+#64 DOIGT rien
+#65 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 6efec9e20c | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 270 671
+#65 DOIGT tl_stem_reset « Remettre Voix comme au départ »
+#66 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 6d944c23db | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 154 953
+#66 DOIGT thumb_undo « Annuler la dernière action »
+#67 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fd8cbabd06 | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 486 787
+#67 DOIGT timeline_fit
+#68 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 98932289eb | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 250 710
+#68 DOIGT rien
+#69 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5c5b21bd67 | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 311 953
+#69 DOIGT thumb_play « Jouer le morceau »
+#70 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 006e67c196 | project=projet-1 no tuto
+#70 SON Son : le morceau joue (partie « B ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#70 > touche 311 953
+#70 DOIGT thumb_play « Arrêter »
+#71 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5c5b21bd67 | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 250 710
+#71 DOIGT rien
+#72 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5c5b21bd67 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 311 953
+#72 DOIGT thumb_play « Jouer le morceau »
+#73 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 006e67c196 | project=projet-1 no tuto
+#73 SON Son : le morceau joue (partie « B ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#73 > touche 311 953
+#73 DOIGT thumb_play « Arrêter »
+#74 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5c5b21bd67 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > appui-long 250 710
+#74 DOIGT rien
+#75 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 6dca41cfc9 | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 270 671
+#75 DOIGT tl_stem_reset « Remettre Voix comme au départ »
+#76 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5c5b21bd67 | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > appui-long 250 710
+#76 DOIGT rien
+#77 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE c143ae7da0 | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 > retour
+#77 RETOUR
+#78 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5c5b21bd67 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 154 953
+#78 DOIGT thumb_undo « Annuler la dernière action »
+#79 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 98932289eb | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > appui-long 250 710
+#79 DOIGT rien
+#80 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 6dca41cfc9 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > retour
+#80 RETOUR
+#81 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 98932289eb | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 56 653
+#81 DOIGT timeline_mute_remix « Son de Ma chanson préférée »
+#82 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3788736519 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT TARGET « Son de Ma chanson préférée Remettre le son de Ma chanson préférée désactivé » 40 x 5 dp (touch 48 x 48)
+#82 > touche 56 653
+#82 DOIGT timeline_mute_remix « Son de Ma chanson préférée »
+#83 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5c5b21bd67 | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 423 953
+#83 DOIGT thumb_tempo « Tempo : 120 BPM »
+#84 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 2b5a9e446b | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (82 x 32 dp)
+#84 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (9 x 19 dp)
+#84 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (65 x 27 dp)
+#84 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#84 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (50 x 31 dp)
+#84 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (139 x 27 dp)
+#84 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (25 x 24 dp)
+#84 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (25 x 24 dp)
+#84 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (38 x 24 dp)
+#84 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (38 x 24 dp)
+#84 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (38 x 24 dp)
+#84 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (17 x 31 dp)
+#84 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (26 x 31 dp)
+#84 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (16 x 30 dp)
+#84 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (37 x 30 dp)
+#84 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (161 x 31 dp)
+#84 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (243 x 48 dp)
+#84 > touche 380 572
+#84 DOIGT tempo_preset_140 « 140 »
+#85 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f1bb36a901 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 448 331
+#85 DOIGT rien
+#86 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f1bb36a901 | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 311 953
+#86 DOIGT thumb_play « Jouer le morceau »
+#87 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 4c3568f452 | project=projet-1 no tuto
+#87 SON Son : le morceau joue (partie « B ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#87 > touche 311 953
+#87 DOIGT thumb_play « Arrêter »
+#88 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f1bb36a901 | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 154 953
+#88 DOIGT thumb_undo « Annuler la dernière action »
+#89 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 417ec6b74b | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 160 1050
+#89 DOIGT tab_Sons « Sons »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 196467f960 | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT CONTRAST « Aucun » 2.05:1 (needs 4.5:1, 14 sp)
+#90 > touche 54 382
+#90 DOIGT board_close
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 7b75a879cb | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « Effets » 4.24:1 (needs 4.5:1, 14 sp)
+#91 > touche 49 1050
+#91 DOIGT tab_Structure « Structure »
+#92 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 417ec6b74b | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 270 700 270 500
+#92 DOIGT rien
+#93 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 341e7a8dfa | project=projet-1 no tuto
+#93 SON Son : rien ne joue.
+#93 > appui-long 380 600
+#93 DOIGT rien
+#94 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 83fe434022 | project=projet-1 no tuto
+#94 SON Son : rien ne joue.
+#94 > retour
+#94 RETOUR
+#95 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 341e7a8dfa | project=projet-1 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 160 1050
+#95 DOIGT tab_Sons « Sons »
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE 7b75a879cb | project=projet-1 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 404 696
+#96 DOIGT remix_follow_tempo « Caler au tempo »
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE bcd6cb640b | project=projet-1 no tuto
+#97 SON Son : rien ne joue.
+#97 > attends 10
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE bcd6cb640b | project=projet-1 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 49 1050
+#98 DOIGT tab_Structure « Structure »
+#99 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dad8e18d36 | project=projet-1 no tuto
+#99 SON Son : rien ne joue.
+#99 > attends 2
+#100 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dad8e18d36 | project=projet-1 no tuto
+#100 SON Son : rien ne joue.
+#100 > attends 2
+#101 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dad8e18d36 | project=projet-1 no tuto
+#101 SON Son : rien ne joue.
+#101 > attends 2
+#102 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dad8e18d36 | project=projet-1 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 486 787
+#102 DOIGT timeline_fit
+#103 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dad8e18d36 | project=projet-1 no tuto
+#103 SON Son : rien ne joue.
+#103 > appui-long 210 710
+#103 DOIGT rien
+#104 ROUTE dialogue:tl_stem_cut | MODE pro | EMPREINTE 67921e911d | project=projet-1 no tuto
+#104 SON Son : rien ne joue.
+#104 > retour
+#104 RETOUR
+#105 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dad8e18d36 | project=projet-1 no tuto
+#105 SON Son : rien ne joue.
+#105 > fin
+#105 BENCH-VERDICT ok where=seat.fin
+#105 FIN : fin

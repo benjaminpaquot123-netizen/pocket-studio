@@ -1,0 +1,67 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ « アフロハウス 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône « イントロ 小節 10/87 » ▾ @ 224,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+bouton « ベース 808 1 · Sélection House » [coupé] @ 121,186
+bouton « パッド Nappe 1 · Sélection House » ⋮ @ 351,186
+icône ♪ « 音 » @ 523,186
+image ← @ 10,187
+image → @ 577,187
+texte « パート：A · イントロ » @ 120,249
+texte « 曲を再生中：グリッドをタップすると、このパートが手元でループします。 » @ 294,292
+bouton ● «  メロディを録音 » [coupé] @ 175,350
+icône (chronomètre) «  1 » [coupé] @ 387,350
+icône (horloge et flèche) [désactivé, coupé] @ 479,344
+bouton « ? » [coupé] @ 548,340
+bouton « ✏ 描く » [sélectionné] @ 101,449
+bouton « ⬚ 選択 » @ 226,449
+bouton « すべて見る » @ 368,449
+texte « − » [coupé] @ 534,449
+texte «   ズーム » @ 488,449
+texte « − » @ 152,530
+texte « + » @ 301,530
+texte « ループ » @ 71,530
+texte « 8 小節 » @ 227,530
+texte «   ノート » @ 388,530
+bouton « 1/16 » @ 476,530
+bouton « 1/8 » [coupé, sélectionné] @ 538,530
+bouton « コード » @ 98,611
+bouton « ベースの影 » @ 235,611
+texte « リズム補正 50% » @ 413,611
+texte « 100% » [coupé] @ 530,611
+texte « 小節 » @ 69,670
+bouton « 1 » @ 321,680
+dessin « E5 » @ 69,728
+dessin « D♯5 » @ 69,758
+dessin « D5 » @ 69,788
+dessin « C♯5 » @ 69,818
+texte « C5 » @ 69,848
+dessin « B4 » @ 69,878
+dessin « A♯4 » @ 69,908
+dessin « A4 » @ 69,938
+dessin « G♯4 » @ 69,968
+dessin « G4 » @ 69,998
+dessin « F♯4 » [coupé] @ 69,1019
+dessin « ノートグリッド：0 ノート » [coupé] @ 321,869
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 130,1062
+icône ↷ « やり直す » [désactivé] @ 197,1062
+bouton ■ « 曲 » @ 273,1062
+texte « 122 テンポ » @ 363,1062
+icône (trois points reliés) « シェア » @ 444,1062
+icône (boussole) « ガイド 29 % » [état « 折りたたみ »] @ 530,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

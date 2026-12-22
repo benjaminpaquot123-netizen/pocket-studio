@@ -1,0 +1,53 @@
+Écran 8 (616x1371)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+texte « Découper la chanson » @ 246,253
+bouton « ? » @ 436,252
+bouton ▶ @ 556,267
+icône ← @ 42,267
+texte « Ma chanson préférée · 0:40 » @ 215,289
+titre « MESURES 2 À 5 » @ 114,405
+texte « Pince pour zoomer » @ 500,405
+dessin « Bout 2 » [coupé] @ 36,468
+dessin « Bout 7 » @ 128,468
+dessin « Bout 10 » @ 224,468
+dessin « Bout 13 » @ 321,468
+dessin « Bout 20 » @ 514,468
+dessin « Bout 24 » [coupé] @ 580,468
+bouton « ↓ 39 autres » @ 495,525
+bouton ✂ « Attaques » ▾ @ 125,621
+bouton (aimant) « Au temps » ▾ @ 347,621
+icône ↶ @ 562,621
+bouton « ? » @ 484,621
+bouton « Voix » @ 72,699
+bouton « Batterie » [sélectionné] @ 208,699
+bouton « Basse » @ 353,699
+bouton « Reste » @ 488,699
+texte « 47 bouts rangés dans l'atelier » @ 221,804
+texte « Voir » @ 449,804
+texte « OK » @ 536,804
+texte « Coche des bouts pour les mettre sur un pad ou une piste. » @ 308,882
+bouton (quatre carrés) « Sur un pad » [désactivé] @ 123,969
+bouton (bandes empilées) « Dans le morceau » [désactivé] @ 308,969
+bouton (bandes) « Dans le Live » [désactivé] @ 493,969
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

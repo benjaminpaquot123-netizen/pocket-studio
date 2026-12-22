@@ -1,0 +1,18 @@
+Écran 79 (588x1278)
+icône ← «  Back » @ 66,36
+texte « Remix » @ 162,36
+titre « SPLIT A SONG » @ 160,135
+bouton « ? » @ 257,135
+texte « 7 minutes max. The last 3 split songs are kept, plus any one of your songs uses. » @ 294,196
+titre « Ma chanson préférée » @ 174,312
+icône (poubelle) @ 510,325
+texte « 0:40 · 120 BPM · A minor » @ 153,343
+texte « Other choices… » @ 294,409
+bouton ▶ «  Listen » @ 130,493
+texte « Turn each track on or off, even while it plays. » @ 388,493
+bouton « Drums » [état « Muted »] @ 102,583
+bouton « Bass » [état « Muted »] @ 230,583
+bouton « Rest » [état « Muted »] @ 358,583
+bouton « Vocals » [état « Muted »] @ 486,583
+bouton + «  Choose a song » @ 294,1140
+bouton (étincelles) « Make a track with this song » @ 294,1227

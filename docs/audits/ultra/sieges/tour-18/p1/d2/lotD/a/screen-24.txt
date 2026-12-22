@@ -1,0 +1,5 @@
+Écran 24 (588x1278)
+texte « Already on a pad » @ 182,543
+texte « This piece is already on a pad: sending it again makes a copy on another pad. » @ 294,621
+texte « Cancel » @ 334,723
+texte « Send again » @ 476,723

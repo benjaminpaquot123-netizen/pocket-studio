@@ -1,0 +1,50 @@
+Écran 11 (540x1170)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 152,42
+bouton « Pro » @ 333,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120 BPM » @ 46,123
+texte « Refrain mes. 1/20 » @ 171,123
+bouton (flèches en boucle) [état « désactivé »] @ 414,123
+bouton « ? » @ 495,123
+onglet « Ligne du temps » [sélectionné] @ 100,201
+onglet « Parties » @ 236,201
+bouton » [sélectionné] @ 329,201
+bouton (flèches en boucle) @ 401,201
+icône ⇕ [coupé] @ 457,201
+icône (quatre coins) @ 504,201
+texte « Parties » @ 62,263
+texte « Mesures » @ 72,303
+dessin @ 357,280
+texte « Batterie » @ 80,358
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,415
+bouton (casque) [état « désactivé »] @ 125,415
+texte « Acid 303 » @ 87,488
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,545
+bouton (casque) [état « désactivé »] @ 125,545
+texte « Synthé » @ 75,618
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,675
+bouton (casque) [état « désactivé »] @ 125,675
+texte « ▸ Ma chanson préférée chanson · 4 pistes » @ 97,747
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,817
+bouton (casque) [état « désactivé »] @ 125,817
+dessin « Ligne du temps : 1 partie, 8 pistes » @ 357,581
+icône (loupe +) @ 486,643
+icône (loupe −) @ 486,715
+icône (flèches vers les coins) @ 486,787
+bouton (boussole) « Guide  · Ajoute une mélodie 18 % » ⌃ [état « replié »] @ 270,880
+icône (dossier ouvert) « Morceaux » @ 61,953
+icône ↶ « Annuler » @ 154,953
+icône ↷ « Rétablir » [désactivé] @ 216,953
+bouton ▶ « le morceau » @ 311,953
+texte « 120 Tempo » @ 423,953
+icône (trois points reliés) « Partager » @ 502,953
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

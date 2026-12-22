@@ -1,0 +1,2 @@
+route=dialogue:delete_stems_dialog
+nouvelle=0

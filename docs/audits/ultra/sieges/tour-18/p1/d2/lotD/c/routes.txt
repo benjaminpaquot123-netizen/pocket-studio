@@ -1,0 +1,18 @@
+launch
+padlive
+dialogue:padlive_settings
+dialogue:« हिट, लूप, होल्ड »
+dialogue:padlive_pick
+dialogue:« Pad Live »
+dialogue:« और »
+live_grid/tab_Live
+live_pads_full
+dialogue:live_pad_chooser
+dialogue:library
+rhythm/tab_Sons
+plus/tab_Plus
+help_page/tab_Plus
+live_screen/tab_Live
+help_labels
+dialogue:projects
+dialogue:padlive_take_sheet

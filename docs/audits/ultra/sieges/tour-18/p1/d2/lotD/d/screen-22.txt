@@ -1,0 +1,32 @@
+Écran 22 (616x1371)
+texte « Changer le son » @ 144,35
+icône ▶ @ 502,48
+icône ✕ @ 574,48
+texte « Pour le pad 1 (Kick) » @ 113,69
+titre « TES CHANSONS SÉPARÉES » @ 204,144
+texte « Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads ; « Garder » les range ici. » @ 308,201
+bouton ✂ «  Découper « Ma chanson préférée » » @ 308,276
+onglet ◎ « Kicks » [sélectionné] @ 82,381
+onglet ○ « Caisses claires » @ 268,381
+onglet (main) « Claps » @ 454,381
+onglet (points en rond) « Charleys fermés » [coupé] @ 563,381
+titre « SONS » @ 94,468
+icône ← @ 78,534
+texte « Mes bouts » @ 344,534
+texte « Ma chanson préférée » @ 150,603
+icône ▶ « Batterie · Coup 1 2,0 s · Batterie » @ 256,669
+texte « Poser » @ 519,669
+icône ▶ « Batterie · Bout 1 2,0 s · Batterie » @ 256,762
+texte « Poser » @ 519,762
+icône ▶ « Batterie · Coup 2 1,1 s · Batterie » @ 256,855
+texte « Poser » @ 519,855
+icône ▶ « Batterie · Coup 3 0,1 s · Batterie » @ 256,948
+texte « Poser » @ 519,948
+icône ▶ « Batterie · Coup 4 0,3 s · Batterie » @ 256,1041
+texte « Poser » @ 519,1041
+icône ▶ « Batterie · Coup 5 0,3 s · Batterie Pad 1 » @ 256,1143
+texte « Poser » @ 519,1143
+icône ▶ « Batterie · Coup 6 0,3 s · Batterie » @ 256,1245
+texte « Poser » @ 519,1245
+icône ▶ « Batterie · Coup 7 0,5 s · Batterie » [coupé] @ 256,1333
+texte « Poser » @ 519,1338

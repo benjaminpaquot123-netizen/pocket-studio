@@ -1,0 +1,2 @@
+Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+Banc : un autre élément est dessiné par-dessus ce point et prend le toucher : rien ne s'est passé.

@@ -1,0 +1,47 @@
+Écran 63 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « Chorus bar 1/20 » ▾ @ 218,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Ma chanson préférée Song » [coupé, sélectionné] @ 527,183
+image → @ 577,184
+onglet « Audio tracks » @ 100,258
+onglet « Remix » [sélectionné] @ 255,258
+onglet « Tuner » @ 390,258
+onglet « Generate » @ 523,258
+image › @ 573,258
+titre « Song: Ma chanson préférée » @ 169,360
+bouton ▶ «  Play » @ 372,372
+texte « Effects » @ 497,372
+texte « 0:00 / 0:40 · start » @ 133,387
+bouton (barres de son) «  Open the stem board » @ 294,456
+texte « The song comes in at bar 1, at the start of “Chorus”. » @ 294,534
+texte « Drag the song over your track, or place it at the start of: » @ 293,685
+bouton « Start » [sélectionné] @ 91,747
+icône − [désactivé, coupé] @ 438,826
+icône + [coupé] @ 510,826
+texte « One bar earlier or later » @ 222,831
+bouton ✂ «  Cut up the song » @ 294,903
+bouton (boussole) « Guide  · Add a melody 18 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

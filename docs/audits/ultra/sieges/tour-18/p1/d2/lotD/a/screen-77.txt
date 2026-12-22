@@ -1,0 +1,5 @@
+Écran 77 (588x1278)
+texte « Which song? » @ 148,432
+icône (dossier ouvert) « My first beat open song · 120 BPM · already has a song: it will be replaced » @ 294,547
+icône (dossier ouvert) « Remix 120 BPM · already has a song: it will be replaced » @ 294,694
+icône ← «  Back » @ 492,834

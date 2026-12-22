@@ -1,0 +1,21 @@
+Écran 27 (616x1371)
+dessin @ 308,36
+texte « Sonido de: Sinte » @ 155,108
+texte « Cerrar » @ 541,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 300,172
+champ (loupe) « Buscar un sonido (caja, conga, sirena…) » contenu «  » @ 308,261
+bouton (vagues) « Bajos 16 sonidos » › @ 308,376
+bouton (éclair) « Leads 6 sonidos » › @ 308,475
+bouton (nuage) « Pads 4 sonidos » › @ 308,574
+bouton (points épars) « Pluck 4 sonidos » › @ 308,673
+bouton (touches de piano) « Teclados 2 sonidos » › @ 308,772
+bouton (étincelles) « Efectos 2 sonidos » › @ 308,871
+bouton (dé) « Al azar » @ 163,969
+bouton ★ « Guardar este sonido » @ 453,969
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 308,1050
+titre « INSTRUMENTOS REALES » @ 167,1104
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 308,1155
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » @ 308,1242
+icône ▶ @ 544,1242
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » [coupé] @ 308,1336
+icône ▶ [coupé] @ 544,1345

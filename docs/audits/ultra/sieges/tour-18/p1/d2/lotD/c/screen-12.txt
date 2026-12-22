@@ -1,0 +1,31 @@
+Écran 12 (588x1278)
+dessin @ 294,36
+bouton « कोई नहीं » [coupé, sélectionné] @ 84,78
+bouton « ग्रुप 1 » [coupé] @ 201,78
+bouton « ग्रुप 2 » [coupé] @ 305,78
+bouton « ग्रुप 3 » [coupé] @ 411,78
+bouton « ग्रुप 4 » @ 71,144
+texte « लूप की लंबाई » @ 79,213
+bouton « 1 बीट » @ 71,282
+bouton « 2 बीट » [sélectionné] @ 179,282
+bouton « 1 बार » @ 286,282
+bouton « 2 बार » @ 392,282
+bouton « 4 बार » @ 500,282
+bouton « 8 बार » @ 72,366
+texte « आवाज़ » @ 54,435
+curseur [état « 63% », à 31 %, poignée @ 196,504] @ 294,504
+bouton « − » @ 353,594
+bouton « + » @ 520,594
+texte « पिच » @ 161,594
+texte « नॉर्मल » @ 437,594
+bouton « उल्टा » @ 68,684
+texte « अटैक: तीखा » @ 76,760
+bouton « ? » @ 149,759
+curseur [état « तीखा », à 0 %, poignée @ 30,835] @ 294,835
+texte « रिलीज़: तीखा » @ 80,904
+curseur [état « तीखा », à 0 %, poignée @ 30,973] @ 294,973
+bouton « साउंड बदलो » @ 156,1063
+bouton « खाली करो » @ 432,1063
+champ « नाम 4/24 » contenu « Clap » @ 272,1182
+icône ✕ @ 485,1173
+bouton « ? » @ 542,1182

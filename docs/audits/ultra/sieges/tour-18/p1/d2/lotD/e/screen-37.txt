@@ -1,0 +1,88 @@
+Écran 37 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 158,42
+texte « Pro » @ 344,42
+bouton « A » ▾ @ 419,42
+icône ● @ 494,42
+bouton ■ « esta parte » @ 568,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en bucle comp. 4/4 » [désactivé] @ 253,114
+bouton « ? » @ 571,114
+onglet « Voz Micro » [coupé] @ 67,186
+onglet « Remix Separar » @ 187,186
+bouton « Pad cálido » ⋮ @ 357,186
+icône ♪ « Sonido » @ 528,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: A » @ 61,249
+texte « El teclado, los pads de acordes y el MIDI solo tocan las notas de la escala: ninguna nota falsa. » [coupé] @ 269,272
+texte « Cambiar de escala no mueve las notas ya colocadas. » @ 284,299
+bouton « ? » @ 162,361
+bouton « i–v–VI–iv » [sélectionné] @ 263,361
+bouton « VI–iv–i–v » @ 413,361
+bouton « iv–v–i–i » [coupé] @ 533,361
+texte « Progresión » @ 91,361
+texte « Acordes » @ 229,445
+texte « Línea de bajo » @ 387,445
+texte « Arpegio » [coupé] @ 528,445
+texte « Crear » @ 68,445
+texte « Sustituye las notas de la pista elegida (Deshacer las recupera). Una pista por rol: bajo, acordes, arpegio. » @ 308,520
+texte « Forma de tocar los acordes » @ 179,583
+texte « Actúa sobre los acordes (varias notas a la vez). » @ 258,623
+bouton « ? » @ 137,685
+bouton « No » @ 207,685
+bouton « ↑ » [sélectionné] @ 292,685
+bouton « ↓ » @ 373,685
+bouton « ↑↓ » @ 462,685
+bouton « Azar » [coupé] @ 544,685
+texte « Arpegio » @ 79,685
+bouton « 1/8 » [sélectionné] @ 208,769
+bouton « 1/16 » @ 301,769
+bouton « 1/32 » @ 401,769
+texte « Velocidad » @ 88,769
+image (touches de piano) @ 22,879
+dessin @ 308,840
+icône − @ 321,879
+icône + @ 484,879
+texte « Octava 3 » @ 402,879
+icône ⌄ @ 556,879
+texte «   Teclado » @ 168,879
+bouton « Do » @ 44,1005
+bouton @ 65,970
+bouton @ 85,1005
+bouton @ 105,970
+bouton @ 126,1005
+bouton @ 167,1005
+bouton @ 186,970
+bouton @ 208,1005
+bouton @ 227,970
+bouton @ 249,1005
+bouton @ 267,970
+bouton @ 290,1005
+bouton « Do » @ 331,1005
+bouton @ 349,970
+bouton @ 372,1005
+bouton @ 389,970
+bouton @ 413,1005
+bouton @ 454,1005
+bouton @ 470,970
+bouton @ 495,1005
+bouton @ 511,970
+bouton @ 536,1005
+bouton @ 551,970
+bouton @ 574,1005
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 142,1155
+icône ↷ « Rehacer » [désactivé] @ 222,1155
+bouton ■ « la canción » @ 307,1155
+texte « 120 Tempo » @ 401,1155
+icône (trois points reliés) « Compartir » @ 489,1155
+icône (boussole) « Guía 8 % » [état « plegado »] @ 569,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

@@ -1,0 +1,33 @@
+Écran 93 (588x1278)
+dessin @ 294,36
+texte « 曲のコード » @ 106,97
+texte « キー：E マイナー。追従するトラックは、全パートでコードに合わせて変わります。 » @ 294,167
+bouton « 曲全体に適用 » [désactivé] @ 219,249
+bouton « 閉じる » @ 495,249
+texte « コード進行をタップすると、適用前に曲全体ですぐ聴けます。 » @ 291,314
+texte « 曲全体のコード進行 » @ 118,358
+bouton « i–v–VI–iv  ·  Em Bm C Am » @ 173,425
+bouton « VI–iv–i–v  ·  C Am Em Bm » @ 173,506
+bouton « iv–v–i–i  ·  Am Bm Em Em » @ 174,587
+bouton « i–VI–III–VII  ·  Em C G D » @ 163,668
+bouton « i–iv–v–i  ·  Em Am Bm Em » @ 174,749
+texte « パートごと（1マス＝1小節） » @ 159,815
+texte « E · イントロ 2  ·  ノートから検出 » @ 179,861
+bouton « Em » @ 66,919
+bouton « Em » @ 156,919
+bouton « Em » @ 246,919
+bouton « Em » @ 336,919
+bouton « Em » @ 426,919
+bouton « Em » @ 516,919
+bouton « Em » @ 66,997
+bouton « Em » @ 156,997
+texte « A · イントロ  ·  ノートから検出 » @ 171,1063
+bouton « Em » @ 66,1121
+bouton « Em » @ 156,1121
+bouton « Em » @ 246,1121
+bouton « Em » @ 336,1121
+bouton « Em » @ 426,1121
+bouton « Em » @ 516,1121
+bouton « Em » @ 66,1199
+bouton « Em » @ 156,1199
+texte « B · グルーヴ  ·  ノートから検出 » @ 170,1264

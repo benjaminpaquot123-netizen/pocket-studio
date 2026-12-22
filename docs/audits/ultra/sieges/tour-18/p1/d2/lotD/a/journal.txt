@@ -1,0 +1,688 @@
+#0 SIEGE lang=en device=phone font=100 mode=pro theme=Night fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=10.1 simule_s=2.4 jvm_s=20.1 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 294 829 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE ee13f2a710 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 294 373
+#1 DOIGT remix_pick « Choose a song »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE b3ee850cf6 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 765
+#2 DOIGT remix_model_ask_ok « Choose the song, then download the model »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 0c493faa6b | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 66 36
+#3 DOIGT remix_home_back «  Back »
+#4 ROUTE launch | MODE pro | EMPREINTE a09ad73640 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Pro » 4.24:1 (needs 4.5:1, 13 sp)
+#4 > touche 294 801
+#4 DOIGT separation_running « Downloading the model… 80% »
+#5 ROUTE launch | MODE pro | EMPREINTE a09ad73640 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > attends 30
+#6 ROUTE launch | MODE pro | EMPREINTE f58523866b | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 829
+#6 DOIGT launch_remix « Remix »
+#7 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 130 493
+#7 DOIGT listen_3a02635f77d71cd9a979f25b «  Listen »
+#8 ROUTE dialogue:remix_home | MODE pro | EMPREINTE ea41979276 | project=projet-1 no tuto
+#8 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:01 / 0:40) — la voix ne chante pas à cet instant.
+#8 > touche 102 601
+#8 DOIGT stem_3a02635f77d71cd9a979f25b_drums « Drums »
+#9 ROUTE dialogue:remix_home | MODE pro | EMPREINTE bc33f16079 | project=projet-1 no tuto
+#9 SON Son : le Remix fait écouter « Ma chanson préférée » : la basse, les autres sons et la voix (0:03 / 0:40) — la voix ne chante pas à cet instant.
+#9 > touche 230 601
+#9 DOIGT stem_3a02635f77d71cd9a979f25b_bass « Bass »
+#10 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d501173dc2 | project=projet-1 no tuto
+#10 SON Son : le Remix fait écouter « Ma chanson préférée » : les autres sons et la voix (0:06 / 0:40) — la voix chante en ce moment.
+#10 > touche 358 601
+#10 DOIGT stem_3a02635f77d71cd9a979f25b_other « Rest »
+#11 ROUTE dialogue:remix_home | MODE pro | EMPREINTE b6da8fbe4a | project=projet-1 no tuto
+#11 SON Son : le Remix fait écouter « Ma chanson préférée » : la voix seule (0:08 / 0:40) — la voix ne chante pas à cet instant.
+#11 > touche 294 409
+#11 DOIGT use_3a02635f77d71cd9a979f25b « Other choices… »
+#12 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE e032e3ff23 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Cancel » 1.64:1 (needs 4.5:1, 14 sp)
+#12 > touche 294 486
+#12 DOIGT remix_dest_new « In a new song »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE 998f19c5f6 | project=p-03595d21 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#13 LAYOUT CUT « Song: Ma chanson préférée » ellipsized (« … »)
+#13 > touche 294 903
+#13 DOIGT remix_cut_thumb «  Cut up the song »
+#14 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE cafaf02d7c | project=p-03595d21 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 436 660
+#14 DOIGT cut_span_play « Listen to the piece »
+#15 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 805faa0dc4 | project=p-03595d21 no tuto
+#15 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#15 > glisse 392 395 484 395
+#15 DOIGT rien
+#16 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE e5f86238f8 | project=p-03595d21 no tuto
+#16 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#16 > touche 118 882
+#16 DOIGT rien (texte « 7 pieces stored in the workshop »)
+#17 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 65d16c792a | project=p-03595d21 no tuto
+#17 SON Son : rien ne joue.
+#17 > attends 1
+#18 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 65d16c792a | project=p-03595d21 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 294 882
+#18 DOIGT cut_to_track « Into the song »
+#19 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE caa3a852fb | project=p-03595d21 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 118 948
+#19 DOIGT cut_to_pads « Onto a pad »
+#20 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 19c844f1b5 | project=p-03595d21 no tuto
+#20 SON Son : rien ne joue.
+#20 > attends 2
+#21 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 19c844f1b5 | project=p-03595d21 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 508 855
+#21 DOIGT cut_message_ok « OK »
+#22 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 65d16c792a | project=p-03595d21 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 436 660
+#22 DOIGT cut_span_play « Listen to the piece »
+#23 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 4cac2042da | project=p-03595d21 no tuto
+#23 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#23 > touche 118 882
+#23 DOIGT cut_to_pads « Onto a pad »
+#24 ROUTE dialogue:cut_pads_again | MODE pro | EMPREINTE 9c90dc819a | project=p-03595d21 no tuto
+#24 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#24 > attends 1
+#25 ROUTE dialogue:cut_pads_again | MODE pro | EMPREINTE 9c90dc819a | project=p-03595d21 no tuto
+#25 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#25 > touche 334 723
+#25 DOIGT cut_pads_again_no « Cancel »
+#26 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 65d16c792a | project=p-03595d21 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 436 660
+#26 DOIGT cut_span_play « Listen to the piece »
+#27 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 4cac2042da | project=p-03595d21 no tuto
+#27 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#27 > glisse 484 395 392 395
+#27 DOIGT rien
+#28 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 60d180354d | project=p-03595d21 no tuto
+#28 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#28 > touche 118 882
+#28 DOIGT rien (texte « 8 pieces stored in the workshop »)
+#29 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE dc82538945 | project=p-03595d21 no tuto
+#29 SON Son : rien ne joue.
+#29 > attends 1
+#30 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE dc82538945 | project=p-03595d21 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 131 564
+#30 DOIGT cut_auto « Cuts: One piece »
+#31 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 3d67f9c843 | project=p-03595d21 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 102 720
+#31 DOIGT cut_auto_1 « Phrases »
+#32 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d5c7c483df | project=p-03595d21 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT CUT « 0:03.0 » lines dropped (more lines than room)
+#32 LAYOUT CUT « 0:02.0 » lines dropped (more lines than room)
+#32 LAYOUT CUT « 0:04.0 » lines dropped (more lines than room)
+#32 LAYOUT CONTRAST « 0:03.0 » 1.44:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « 0:02.0 » 1.61:1 (needs 4.5:1, 14 sp)
+#32 > touche 534 634
+#32 DOIGT cut_piece_2 « Piece 3 »
+#33 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 137387a0a3 | project=p-03595d21 no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « 0:03.0 » 3.57:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « 0:03.0 » 3.71:1 (needs 4.5:1, 14 sp)
+#33 > touche 346 634
+#33 DOIGT cut_piece_play_4 « Vocals 5 »
+#34 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 687262d5bb | project=p-03595d21 no tuto
+#34 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#34 > touche 534 444
+#34 DOIGT cut_piece_2 « Piece 3 »
+#35 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 11f2418577 | project=p-03595d21 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 0:03.0 » 3.37:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 0:04.0 » 4.07:1 (needs 4.5:1, 14 sp)
+#35 > touche 118 948
+#35 DOIGT cut_to_pads « Onto a pad »
+#36 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 39ff6f9ea2 | project=p-03595d21 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 42 51
+#36 DOIGT cut_close
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 7f46ce0e3f | project=p-03595d21 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 414 1158
+#37 DOIGT tab_Live « Live »
+#38 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 57ac8ce674 | project=p-03595d21 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « New version » 3.75:1 (needs 4.5:1, 13 sp)
+#38 LAYOUT CONTRAST « Acid 303 » 3.36:1 (needs 4.5:1, 13 sp)
+#38 > touche 142 1044
+#38 DOIGT live_tab_Pads « Pads »
+#39 ROUTE live_pads_grid | MODE pro | EMPREINTE e850fe17de | project=p-03595d21 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « REC » over « Stop all » (26 x 12 dp)
+#39 LAYOUT OVERLAP « Vocals 1 » over « Vocals 2 » (34 x 5 dp)
+#39 LAYOUT OVERLAP « Vocals 1 » over « 2 bars » (31 x 5 dp)
+#39 LAYOUT OVERLAP « REC » over the touchable « Stop all Stop all » (26 x 16 dp)
+#39 LAYOUT OVERLAP « 8 » over the touchable « Vocals 2 · ready » (11 x 19 dp)
+#39 LAYOUT OVERLAP « Vocals 1 » over the touchable « Vocals 2 · ready » (34 x 10 dp)
+#39 LAYOUT OVERLAP « Stop all » over the touchable « Record the performance » (50 x 15 dp)
+#39 LAYOUT OVERLAP « Tap: play · long press: change » over the touchable « Play from a part » (86 x 20 dp)
+#39 LAYOUT OVERLAP « Vocals 1 » over the touchable « What is “Launch on and Cells”? » (5 x 3 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Drums · A · empty » (24 x 5 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Drums · B · empty » (24 x 35 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Vocals 1 · A · ready » (24 x 5 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Vocals 1 · B · empty » (24 x 35 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Drums · E · empty » (24 x 43 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Vocals 1 · E · empty » (24 x 43 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Drums · H · empty » (24 x 33 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Stop the track » (24 x 7 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Vocals 1 · H · empty » (24 x 33 dp)
+#39 LAYOUT CONTRAST « Vocals 1 » 2.91:1 (needs 4.5:1, 8 sp)
+#39 > touche 174 1158
+#39 DOIGT live_pads_fx_toggle « Live effects »
+#40 ROUTE live_pads_full | MODE pro | EMPREINTE dd0aa189ad | project=p-03595d21 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CUT « 2 bars » lines cut (taller than its box) + drawn past its parent's edge (down, 4 dp shown of 18)
+#40 LAYOUT OVERLAP « Drums » over the touchable « Vocals 1 · ready » (22 x 9 dp)
+#40 LAYOUT OVERLAP « Acid 303 » over the touchable « Vocals 2 · ready » (37 x 9 dp)
+#40 LAYOUT OVERLAP « Vocals 1 » over the touchable « Pad 3 · empty » (18 x 9 dp)
+#40 LAYOUT OVERLAP « Vocals 1 » over the touchable « Pad 4 · empty » (4 x 9 dp)
+#40 LAYOUT OVERLAP « Vocals 1 » over the touchable « What is “Blocks and cells”? » (18 x 15 dp)
+#40 LAYOUT OVERLAP « Vocals 1 » over the touchable « Drums sound Mute Drums on » (21 x 37 dp)
+#40 LAYOUT OVERLAP « Vocals 2 » over the touchable « Acid 303 sound Mute Acid 303 on » (50 x 37 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Synth sound Mute Synth on » (11 x 33 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Ma chanson préférée sound Unmute Ma chan » (19 x 33 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Drums · A · empty » (7 x 3 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Drums · B · empty » (7 x 27 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Acid 303 · A · empty » (19 x 3 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Acid 303 · B · empty » (19 x 27 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Synth · A · empty » (15 x 3 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Synth · B · empty » (15 x 27 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Ma chanson préférée · A · ready » (19 x 3 dp)
+#40 LAYOUT OVERLAP « + » over the touchable « Ma chanson préférée · B · empty » (19 x 27 dp)
+#40 LAYOUT OVERLAP « Live effects » over the touchable « Drums · C · empty » (49 x 12 dp)
+#40 LAYOUT OVERLAP « Live effects » over the touchable « Drums · D · empty » (49 x 4 dp)
+#40 LAYOUT OVERLAP « Reset all » over the touchable « Drums · D · empty » (14 x 13 dp)
+#40 LAYOUT OVERLAP « Reset all » over the touchable « Acid 303 · D · empty » (40 x 13 dp)
+#40 LAYOUT OVERLAP « Reset all » over the touchable « Drums · E · empty » (14 x 3 dp)
+#40 LAYOUT OVERLAP « Reset all » over the touchable « Acid 303 · E · empty » (40 x 3 dp)
+#40 LAYOUT OVERLAP « Lock » over the touchable « Vocals 1 · D · empty » (33 x 13 dp)
+#40 LAYOUT OVERLAP « Lock » over the touchable « Vocals 1 · E · empty » (33 x 3 dp)
+#40 LAYOUT OVERLAP « THE EFFECT » over the touchable « Drums · E · empty » (52 x 18 dp)
+#40 LAYOUT OVERLAP « DJ filter » over the touchable « Drums · F · empty » (20 x 20 dp)
+#40 LAYOUT OVERLAP « Space » over the touchable « Drums · F · empty » (11 x 20 dp)
+#40 LAYOUT OVERLAP « Space » over the touchable « Acid 303 · F · empty » (27 x 20 dp)
+#40 LAYOUT OVERLAP « Tracks: » over the touchable « Acid 303 · F · empty » (10 x 18 dp)
+#40 LAYOUT OVERLAP « Tracks: » over the touchable « Synth · F · empty » (30 x 18 dp)
+#40 LAYOUT OVERLAP « Drums » over the touchable « Vocals 1 · F · empty » (42 x 20 dp)
+#40 LAYOUT OVERLAP « Acid 303 » over the touchable « Ma chanson préférée · F · empty » (41 x 20 dp)
+#40 LAYOUT OVERLAP « HOW IT PLAYS » over the touchable « Drums · G · empty » (62 x 18 dp)
+#40 LAYOUT OVERLAP « Press » over the touchable « Drums · G · empty » (11 x 5 dp)
+#40 LAYOUT OVERLAP « Press » over the touchable « Drums · H · empty » (11 x 11 dp)
+#40 LAYOUT OVERLAP « Hold » over the touchable « Drums · G · empty » (19 x 5 dp)
+#40 LAYOUT OVERLAP « Hold » over the touchable « Acid 303 · G · empty » (9 x 5 dp)
+#40 LAYOUT OVERLAP « Hold » over the touchable « Drums · H · empty » (19 x 11 dp)
+#40 LAYOUT OVERLAP « Hold » over the touchable « Acid 303 · H · empty » (9 x 11 dp)
+#40 LAYOUT OVERLAP « Repeat » over the touchable « Acid 303 · G · empty » (21 x 5 dp)
+#40 LAYOUT OVERLAP « Repeat » over the touchable « Synth · G · empty » (22 x 5 dp)
+#40 LAYOUT OVERLAP « Repeat » over the touchable « Acid 303 · H · empty » (21 x 11 dp)
+#40 LAYOUT OVERLAP « Repeat » over the touchable « Synth · H · empty » (22 x 11 dp)
+#40 LAYOUT OVERLAP « Dub » over the touchable « Synth · G · empty » (9 x 5 dp)
+#40 LAYOUT OVERLAP « Dub » over the touchable « Vocals 1 · G · empty » (14 x 5 dp)
+#40 LAYOUT OVERLAP « Dub » over the touchable « Synth · H · empty » (9 x 11 dp)
+#40 LAYOUT OVERLAP « Dub » over the touchable « Vocals 1 · H · empty » (14 x 11 dp)
+#40 LAYOUT OVERLAP « Build-up » over the touchable « Vocals 1 · G · empty » (15 x 5 dp)
+#40 LAYOUT OVERLAP « Build-up » over the touchable « Ma chanson préférée · G · empty » (40 x 5 dp)
+#40 LAYOUT OVERLAP « Build-up » over the touchable « Vocals 1 · H · empty » (15 x 11 dp)
+#40 LAYOUT OVERLAP « Build-up » over the touchable « Ma chanson préférée · H · empty » (40 x 11 dp)
+#40 LAYOUT OVERLAP « ↑ Resonance » over the touchable « Drums · H · empty » (45 x 15 dp)
+#40 LAYOUT OVERLAP « Let go: it all comes back » over the touchable « Synth · H · empty » (31 x 15 dp)
+#40 LAYOUT OVERLAP « Let go: it all comes back » over the touchable « Vocals 1 · H · empty » (62 x 15 dp)
+#40 LAYOUT OVERLAP « Let go: it all comes back » over the touchable « Ma chanson préférée · H · empty » (58 x 15 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « D » (42 x 27 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « Drums · D · empty » (62 x 27 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « Acid 303 · D · empty » (62 x 27 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « Synth · D · empty » (42 x 27 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « E » (42 x 17 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « Drums · E · empty » (62 x 17 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « Acid 303 · E · empty » (62 x 17 dp)
+#40 LAYOUT OVERLAP « Reset all » floats over the touchable « Synth · E · empty » (42 x 17 dp)
+#40 LAYOUT OVERLAP « DJ filter » floats over the touchable « F » (42 x 45 dp)
+#40 LAYOUT OVERLAP « DJ filter » floats over the touchable « Drums · F · empty » (33 x 45 dp)
+#40 LAYOUT OVERLAP « Space » floats over the touchable « Drums · F · empty » (23 x 45 dp)
+#40 LAYOUT OVERLAP « Space » floats over the touchable « Acid 303 · F · empty » (40 x 45 dp)
+#40 LAYOUT OVERLAP « Drums » floats over the touchable « Synth · F · empty » (25 x 45 dp)
+#40 LAYOUT OVERLAP « Drums » floats over the touchable « Vocals 1 · F · empty » (55 x 45 dp)
+#40 LAYOUT OVERLAP « Acid 303 » floats over the touchable « Ma chanson préférée · F · empty » (62 x 45 dp)
+#40 LAYOUT OVERLAP « Press » floats over the touchable « G » (39 x 13 dp)
+#40 LAYOUT OVERLAP « Press » floats over the touchable « Drums · G · empty » (27 x 13 dp)
+#40 LAYOUT OVERLAP « Hold » floats over the touchable « Drums · G · empty » (33 x 13 dp)
+#40 LAYOUT OVERLAP « Hold » floats over the touchable « Acid 303 · G · empty » (24 x 13 dp)
+#40 LAYOUT OVERLAP « Repeat » floats over the touchable « Acid 303 · G · empty » (36 x 13 dp)
+#40 LAYOUT OVERLAP « Repeat » floats over the touchable « Synth · G · empty » (39 x 13 dp)
+#40 LAYOUT OVERLAP « Dub » floats over the touchable « Synth · G · empty » (21 x 13 dp)
+#40 LAYOUT OVERLAP « Dub » floats over the touchable « Vocals 1 · G · empty » (27 x 13 dp)
+#40 LAYOUT OVERLAP « Build-up » floats over the touchable « Vocals 1 · G · empty » (33 x 13 dp)
+#40 LAYOUT OVERLAP « Build-up » floats over the touchable « Ma chanson préférée · G · empty » (59 x 13 dp)
+#40 LAYOUT OVERLAP « Press » floats over the touchable « H » (39 x 20 dp)
+#40 LAYOUT OVERLAP « Press » floats over the touchable « Drums · H · empty » (27 x 20 dp)
+#40 LAYOUT OVERLAP « Hold » floats over the touchable « Drums · H · empty » (33 x 20 dp)
+#40 LAYOUT OVERLAP « Hold » floats over the touchable « Acid 303 · H · empty » (24 x 20 dp)
+#40 LAYOUT OVERLAP « Repeat » floats over the touchable « Acid 303 · H · empty » (36 x 20 dp)
+#40 LAYOUT OVERLAP « Repeat » floats over the touchable « Synth · H · empty » (39 x 20 dp)
+#40 LAYOUT OVERLAP « Dub » floats over the touchable « Synth · H · empty » (21 x 20 dp)
+#40 LAYOUT OVERLAP « Dub » floats over the touchable « Vocals 1 · H · empty » (27 x 20 dp)
+#40 LAYOUT OVERLAP « Build-up » floats over the touchable « Vocals 1 · H · empty » (33 x 20 dp)
+#40 LAYOUT OVERLAP « Build-up » floats over the touchable « Ma chanson préférée · H · empty » (59 x 20 dp)
+#40 LAYOUT CONTRAST « Drums » 4.06:1 (needs 4.5:1, 8 sp)
+#40 LAYOUT CONTRAST « Acid 303 » 2.69:1 (needs 4.5:1, 8 sp)
+#40 LAYOUT CONTRAST « Vocals 1 » 1.72:1 (needs 4.5:1, 8 sp)
+#40 LAYOUT CONTRAST « Pads » 1.56:1 (needs 4.5:1, 13 sp)
+#40 LAYOUT CONTRAST « Acid 303 » 1.56:1 (needs 4.5:1, 13 sp)
+#40 > touche 546 651
+#40 DOIGT live_pads_fx_close
+#41 ROUTE live_pads_grid | MODE pro | EMPREINTE e850fe17de | project=p-03595d21 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 437 330
+#41 DOIGT live_full_pad_1 « Vocals 2 · ready »
+#42 ROUTE live_pads_grid | MODE pro | EMPREINTE 6f9581c5b6 | project=p-03595d21 no tuto
+#42 SON Son : le pad live 2 joue en boucle.
+#42 LAYOUT OVERLAP « 8 » over the touchable « Vocals 2 · playing » (11 x 19 dp)
+#42 LAYOUT OVERLAP « Vocals 1 » over the touchable « Vocals 2 · playing » (34 x 10 dp)
+#42 LAYOUT CONTRAST « Vocals 1 » 1.63:1 (needs 4.5:1, 8 sp)
+#42 LAYOUT CONTRAST « 2 bars » 2.71:1 (needs 4.5:1, 13 sp)
+#42 > touche 45 48
+#42 DOIGT live_pads_full_close
+#43 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 4c81fa05cf | project=p-03595d21 no tuto
+#43 SON Son : le pad live 2 joue en boucle.
+#43 > touche 123 42
+#43 DOIGT live_play « Stop »
+#44 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 57ac8ce674 | project=p-03595d21 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 42 42
+#44 DOIGT live_back
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 7f46ce0e3f | project=p-03595d21 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 48 1062
+#45 DOIGT thumb_projects « My projects »
+#46 ROUTE dialogue:projects | MODE pro | EMPREINTE 884985fef2 | project=p-03595d21 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 87 54
+#46 DOIGT projects_back «  Home »
+#47 ROUTE launch | MODE pro | EMPREINTE fe969de28e | project=p-03595d21 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 294 294
+#47 DOIGT launch_continue « Keep going »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 7f46ce0e3f | project=p-03595d21 no tuto
+#48 SON Son : rien ne joue.
+#48 > retour
+#48 RETOUR
+#49 ROUTE launch | MODE pro | EMPREINTE fe969de28e | project=p-03595d21 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 294 829
+#49 DOIGT launch_remix « Remix »
+#50 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=p-03595d21 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 294 409
+#50 DOIGT use_3a02635f77d71cd9a979f25b « Other choices… »
+#51 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE e032e3ff23 | project=p-03595d21 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 294 646
+#51 DOIGT remix_dest_existing « In an existing song »
+#52 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 55c2a01da7 | project=p-03595d21 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 294 694
+#52 DOIGT remix_dest_project_projet-1 « My first beat »
+#53 ROUTE dialogue:song_import | MODE pro | EMPREINTE 3eabf0da7d | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « Ma chanson préférée is in A minor. » 3.27:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « Just a passage » 2.16:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « Your song will get longer to last as long as the track (0:40). » 1.89:1 (needs 4.5:1, 14 sp)
+#53 > attends 1
+#54 ROUTE dialogue:song_import | MODE pro | EMPREINTE 3eabf0da7d | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 294 726
+#54 DOIGT import_voice « Just the voice over my beat »
+#55 ROUTE dialogue:song_import | MODE pro | EMPREINTE a95a947f9b | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 429 1038
+#55 DOIGT import_go « Put in my project »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 407005da7f | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > attends 1
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE 2a019224f9 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 512 900
+#57 DOIGT notice_close « Got it »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE c37af40c51 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 294 456
+#58 DOIGT remix_open_board «  Open the stem board »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE ad89a5b9af | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 LAYOUT CUT « Ma chanson préférée · 120 BPM » ellipsized (« … »)
+#59 > touche 333 1062
+#59 DOIGT thumb_play « Play the song »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 0886612f0f | project=projet-1 no tuto
+#60 SON Son : le morceau joue (partie « B ») ; avec la voix seule de « Ma chanson préférée » — la voix ne chante pas à cet instant.
+#60 > attends 6
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 3f6deda050 | project=projet-1 no tuto
+#61 SON Son : le morceau joue (partie « B ») ; avec la voix seule de « Ma chanson préférée » — la voix chante en ce moment.
+#61 > touche 333 1062
+#61 DOIGT thumb_play « Stop »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 9996b19dfa | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 54 348
+#62 DOIGT board_close
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE c37af40c51 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 54 1158
+#63 DOIGT tab_Structure « Structure »
+#64 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 095548d008 | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#64 LAYOUT CUT « song · 4 tracks » ellipsized (« … »)
+#64 LAYOUT TARGET « Drums sound Mute Drums on » 40 x 22 dp (touch 48 x 48)
+#64 LAYOUT TARGET « Solo track Drums off » 40 x 22 dp (touch 48 x 48)
+#64 LAYOUT TARGET « Acid 303 sound Mute Acid 303 on » 40 x 22 dp (touch 48 x 48)
+#64 LAYOUT TARGET « Solo track Acid 303 off » 40 x 22 dp (touch 48 x 48)
+#64 LAYOUT TARGET « Synth sound Mute Synth on » 40 x 22 dp (touch 48 x 48)
+#64 LAYOUT TARGET « Solo track Synth off » 40 x 22 dp (touch 48 x 48)
+#64 LAYOUT TARGET « Ma chanson préférée sound Mute Ma chanson préférée on » 40 x 18 dp (touch 48 x 48)
+#64 LAYOUT TARGET « Solo track Ma chanson préférée off » 40 x 18 dp (touch 48 x 48)
+#64 > retour
+#64 RETOUR
+#65 ROUTE launch | MODE pro | EMPREINTE d12528d791 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > retour
+#65 RETOUR
+#66 ROUTE launch | MODE pro | EMPREINTE 5814fb4ad3 | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 294 829
+#66 DOIGT launch_remix « Remix »
+#67 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 510 325
+#67 DOIGT delete_3a02635f77d71cd9a979f25b
+#68 ROUTE dialogue:delete_stems_dialog | MODE pro | EMPREINTE eabe057b79 | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « OK » 2.79:1 (needs 4.5:1, 14 sp)
+#68 > touche 508 738
+#68 DOIGT delete_stems_ok « OK »
+#69 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 294 1140
+#69 DOIGT remix_pick_thumb «  Choose a song »
+#70 ROUTE dialogue:remix_home | MODE pro | EMPREINTE e00361e4d0 | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 > attends 1
+#71 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 86f62e34d8 | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « 120 BPM · already has a song: it will be replaced » 2.82:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST «  Back » 3.30:1 (needs 4.5:1, 14 sp)
+#71 > touche 492 834
+#71 DOIGT remix_dest_back «  Back »
+#72 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE e032e3ff23 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « Choose which one: the song lands in its Remix. » 4.40:1 (needs 4.5:1, 13 sp)
+#72 LAYOUT CONTRAST « Recommended » 2.18:1 (needs 4.5:1, 12 sp)
+#72 LAYOUT CONTRAST « A new song at its tempo and in its key (120 BPM, A minor), with its stems ready. » 2.84:1 (needs 4.5:1, 13 sp)
+#72 > attends 1
+#73 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE e032e3ff23 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 498 957
+#73 DOIGT remix_dest_back « Cancel »
+#74 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 294 1140
+#74 DOIGT remix_pick_thumb «  Choose a song »
+#75 ROUTE dialogue:remix_home | MODE pro | EMPREINTE e00361e4d0 | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > attends 1
+#76 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE e032e3ff23 | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 294 646
+#76 DOIGT remix_dest_existing « In an existing song »
+#77 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 86f62e34d8 | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 > retour
+#77 RETOUR
+#78 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE e032e3ff23 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 498 957
+#78 DOIGT remix_dest_back « Cancel »
+#79 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 66 36
+#79 DOIGT remix_home_back «  Back »
+#80 ROUTE launch | MODE pro | EMPREINTE d12528d791 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 294 294
+#80 DOIGT launch_continue « Keep going »
+#81 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 095548d008 | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 174 1158
+#81 DOIGT tab_Sons « Sounds »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE c37af40c51 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 294 903
+#82 DOIGT remix_cut_thumb «  Cut up the song »
+#83 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 573ff57824 | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 131 564
+#83 DOIGT cut_auto « Cuts: One piece »
+#84 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 3d67f9c843 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 102 720
+#84 DOIGT cut_auto_1 « Phrases »
+#85 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE e4e5d23d58 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 497 558
+#85 DOIGT cut_all « Choose all »
+#86 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 90067ebb67 | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 497 321
+#86 DOIGT cut_all « Choose all »
+#87 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE b1a498c045 | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 294 948
+#87 DOIGT cut_to_track « Into the song »
+#88 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 47d12f66cf | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 42 51
+#88 DOIGT cut_close
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE a54a447dfc | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 294 800 294 350
+#89 DOIGT rien
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE e8f120cadc | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 540 700 540 330
+#90 DOIGT rien
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE ab395cc7ee | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 540 700 540 330
+#91 DOIGT stem_volume_0 « Volume of Drums »
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE eee6499ccf | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 540 700 540 330
+#92 DOIGT rien
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE a2194ee359 | project=projet-1 no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 540 810 540 310
+#93 DOIGT remix_bass_acid « Replay the bass on the Acid 303 »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE e25dbd83ce | project=projet-1 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 175 682
+#94 DOIGT remix_clear « Remove from the song »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE c9456597f4 | project=projet-1 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 48 1062
+#95 DOIGT thumb_projects « My projects »
+#96 ROUTE dialogue:projects | MODE pro | EMPREINTE f8beda1c09 | project=projet-1 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 534 723
+#96 DOIGT project_menu_p-03595d21
+#97 ROUTE dialogue:project_opening_p-03595d21 | MODE pro | EMPREINTE 88cc291ee0 | project=projet-1 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 379 1095
+#97 DOIGT project_delete_p-03595d21 « Delete »
+#98 ROUTE dialogue:projects | MODE pro | EMPREINTE 83d233783f | project=projet-1 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 87 54
+#98 DOIGT projects_back «  Home »
+#99 ROUTE launch | MODE pro | EMPREINTE d12528d791 | project=projet-1 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 294 829
+#99 DOIGT launch_remix « Remix »
+#100 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 510 325
+#100 DOIGT delete_3a02635f77d71cd9a979f25b
+#101 ROUTE dialogue:delete_stems_dialog | MODE pro | EMPREINTE edb93f0134 | project=projet-1 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 508 738
+#101 DOIGT delete_stems_ok « OK »
+#102 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 66 36
+#102 DOIGT remix_home_back «  Back »
+#103 ROUTE launch | MODE pro | EMPREINTE d12528d791 | project=projet-1 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 294 664
+#103 DOIGT launch_projects « My projects »
+#104 ROUTE dialogue:projects | MODE pro | EMPREINTE 83d233783f | project=projet-1 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 182 799
+#104 DOIGT project_trash « ▸ Bin (1) »
+#105 ROUTE dialogue:projects | MODE pro | EMPREINTE 141ffb502a | project=projet-1 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 534 894
+#105 DOIGT delete_forever_p-03595d21@1797953414813
+#106 ROUTE dialogue:project_delete_forever_ok | MODE pro | EMPREINTE a08f1baa16 | project=projet-1 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 501 723
+#106 DOIGT project_delete_forever_ok « Delete »
+#107 ROUTE dialogue:projects | MODE pro | EMPREINTE 855ca6fcab | project=projet-1 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 87 54
+#107 DOIGT projects_back «  Home »
+#108 ROUTE launch | MODE pro | EMPREINTE d12528d791 | project=projet-1 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 294 829
+#108 DOIGT launch_remix « Remix »
+#109 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 510 325
+#109 DOIGT delete_3a02635f77d71cd9a979f25b
+#110 ROUTE dialogue:delete_stems_dialog | MODE pro | EMPREINTE 2f6645dc1e | project=projet-1 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 501 738
+#110 DOIGT delete_stems_confirm « Delete »
+#111 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 87c03e4306 | project=projet-1 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 66 36
+#111 DOIGT remix_home_back «  Back »
+#112 ROUTE launch | MODE pro | EMPREINTE d12528d791 | project=projet-1 no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 294 294
+#112 DOIGT launch_continue « Keep going »
+#113 ROUTE tab_Sons | MODE pro | EMPREINTE a36b67de71 | project=projet-1 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 333 1062
+#113 DOIGT thumb_play « Play the song »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE 5fbf64feda | project=projet-1 no tuto
+#114 SON Son : le morceau joue (partie « B »).
+#114 > attends 5
+#115 ROUTE tab_Sons | MODE pro | EMPREINTE 5ffc647bb3 | project=projet-1 no tuto
+#115 SON Son : le morceau joue (partie « B »).
+#115 > touche 333 1062
+#115 DOIGT thumb_play « Stop »
+#116 ROUTE tab_Sons | MODE pro | EMPREINTE a36b67de71 | project=projet-1 no tuto
+#116 SON Son : rien ne joue.
+#116 > touche 100 258
+#116 DOIGT audio_page_0 « Audio tracks »
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE 594e2e8e82 | project=projet-1 no tuto
+#117 SON Son : rien ne joue.
+#117 > touche 255 258
+#117 DOIGT audio_page_1 « Remix »
+#118 ROUTE tab_Sons | MODE pro | EMPREINTE a36b67de71 | project=projet-1 no tuto
+#118 SON Son : rien ne joue.
+#118 > touche 294 903
+#118 DOIGT remix_pick_thumb «  Choose a song »
+#119 ROUTE remix_page/tab_Sons | MODE pro | EMPREINTE 5440780afd | project=projet-1 no tuto
+#119 SON Son : rien ne joue.
+#119 > retour
+#119 RETOUR
+#120 ROUTE launch | MODE pro | EMPREINTE 930c328369 | project=projet-1 no tuto
+#120 SON Son : rien ne joue.
+#120 > touche 294 808
+#120 DOIGT separation_running « Separating “Ma chanson préférée”: 10 % »
+#121 ROUTE launch | MODE pro | EMPREINTE 930c328369 | project=projet-1 no tuto
+#121 SON Son : rien ne joue.
+#121 > attends 2
+#122 ROUTE launch | MODE pro | EMPREINTE d12528d791 | project=projet-1 no tuto
+#122 SON Son : rien ne joue.
+#122 > touche 491 1164
+#122 DOIGT scroll_hint « ↓ 4 more »
+#123 ROUTE launch | MODE pro | EMPREINTE e271e7b590 | project=projet-1 no tuto
+#123 SON Son : rien ne joue.
+#123 > glisse 294 1000 294 300
+#123 DOIGT rien
+#124 ROUTE launch | MODE pro | EMPREINTE 4861d11e1b | project=projet-1 no tuto
+#124 SON Son : rien ne joue.
+#124 LAYOUT CONTRAST « Open another song, copy or rename it. » 4.19:1 (needs 4.5:1, 14 sp)
+#124 > touche 294 922
+#124 DOIGT launch_learn « I'm learning »
+#125 ROUTE dialogue:mode_step | MODE pro | EMPREINTE e3f16be847 | project=projet-1 no tuto
+#125 SON Son : rien ne joue.
+#125 > touche 294 912
+#125 DOIGT mode_card_pro « Pro »
+#126 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 0823e34429 | project=projet-1 no tuto
+#126 SON Son : rien ne joue.
+#126 > touche 60 48
+#126 DOIGT tuto_chooser_back
+#127 ROUTE tab_Sons | MODE pro | EMPREINTE b534dfe532 | project=projet-1 no tuto
+#127 SON Son : rien ne joue.
+#127 > retour
+#127 RETOUR
+#128 ROUTE launch | MODE pro | EMPREINTE 672f836afe | project=projet-1 no tuto
+#128 SON Son : rien ne joue.
+#128 > touche 294 829
+#128 DOIGT launch_remix « Remix »
+#129 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#129 SON Son : rien ne joue.
+#129 > touche 257 135
+#129 DOIGT help_Remix « What is “Remix”? »
+#129 AIDE help_Remix
+#130 ROUTE dialogue:« Remix » | MODE pro | EMPREINTE 0e22e8a6ab | project=projet-1 no tuto
+#130 SON Son : rien ne joue.
+#130 LAYOUT CONTRAST « Got it » 2.43:1 (needs 4.5:1, 14 sp)
+#130 > touche 506 753
+#130 DOIGT #10345 « Got it »
+#131 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2e6d62db4a | project=projet-1 no tuto
+#131 SON Son : rien ne joue.
+#131 > touche 66 36
+#131 DOIGT remix_home_back «  Back »
+#132 ROUTE launch | MODE pro | EMPREINTE 672f836afe | project=projet-1 no tuto
+#132 SON Son : rien ne joue.
+#132 > touche 294 294
+#132 DOIGT launch_continue « Keep going »
+#133 ROUTE tab_Sons | MODE pro | EMPREINTE b534dfe532 | project=projet-1 no tuto
+#133 SON Son : rien ne joue.
+#133 > touche 294 990
+#133 DOIGT guide_bar « Guide »
+#134 ROUTE tab_Sons | MODE pro | EMPREINTE da89c90239 | project=projet-1 no tuto
+#134 SON Son : rien ne joue.
+#134 LAYOUT CONTRAST « I'll offer it again at the end. » 2.23:1 (needs 4.5:1, 13 sp)
+#134 > fin
+#134 BENCH-VERDICT ok where=seat.fin
+#134 FIN : fin

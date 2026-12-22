@@ -1,0 +1,20 @@
+Écran 105 (588x1278)
+icône (maison) «  Home » @ 87,54
+texte « My projects » @ 363,54
+bouton (étincelles) «   Make me a song » @ 294,147
+bouton + «   New song: style, demo or empty » @ 294,243
+bouton (boîte, flèche vers le haut) « Import a song (.zip) » › @ 294,339
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 272,438
+bouton « ? » @ 548,438
+texte « Cancel » @ 429,531
+texte « OK » @ 526,531
+texte « “Remix” is in the bin (30 days). » @ 205,531
+bouton « My first beat OPEN just now · 120 BPM · 20 bars · 0:40 » @ 294,664
+icône ⋮ @ 534,665
+icône (trois points reliés) « Share my song » @ 156,696
+texte « ▾ Bin (1) kept 30 days » @ 182,799
+icône (poubelle et traits) « Empty the bin » @ 458,800
+texte « Remix » @ 75,881
+texte « Restore » @ 440,894
+icône (poubelle et croix) @ 534,894
+texte « deleted just now » @ 114,912

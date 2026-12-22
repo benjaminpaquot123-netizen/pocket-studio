@@ -1,0 +1,14 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+rhythm/tab_Sons
+synth/tab_Sons
+dialogue:sound_chooser
+dialogue:track_menu_sheet
+mixer/tab_Mix
+dialogue:strip_sheet
+dialogue:track_add_sheet
+dialogue:roll_note_menu
+help_labels
+dialogue:synth_sounds_name_dialog
+dialogue:« Grabar con el teclado »

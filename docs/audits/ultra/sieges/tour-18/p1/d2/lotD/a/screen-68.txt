@@ -1,0 +1,4 @@
+Écran 68 (588x1278)
+texte « Song in use » @ 136,528
+texte « “Ma chanson préférée” plays in “Remix”, “My first beat”. Remove it from that song first (“Remove from the song”) to be able to delete it. » @ 294,621
+texte « OK » @ 508,738

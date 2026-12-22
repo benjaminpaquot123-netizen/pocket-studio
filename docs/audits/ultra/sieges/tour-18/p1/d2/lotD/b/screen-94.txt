@@ -1,0 +1,33 @@
+Écran 94 (588x1278)
+dessin @ 294,36
+texte « 曲のコード » @ 106,97
+texte « キー：E マイナー。追従するトラックは、全パートでコードに合わせて変わります。 » @ 294,167
+bouton « 曲全体に適用 » @ 198,249
+bouton « キャンセル » @ 474,249
+texte « 新しいコードを試聴中。「適用」で確定（取り消しは1回分）、「キャンセル」で元に戻ります。 » @ 294,327
+texte « 曲全体のコード進行 » @ 118,385
+bouton « i–v–VI–iv  ·  Em Bm C Am » @ 173,452
+bouton « VI–iv–i–v  ·  C Am Em Bm » @ 173,533
+bouton « iv–v–i–i  ·  Am Bm Em Em » @ 174,614
+bouton « i–VI–III–VII  ·  Em C G D » [sélectionné] @ 163,695
+bouton « i–iv–v–i  ·  Em Am Bm Em » @ 174,776
+texte « パートごと（1マス＝1小節） » @ 159,842
+texte « E · イントロ 2 » @ 91,888
+bouton « Em » @ 66,946
+bouton « C » @ 156,946
+bouton « G » @ 246,946
+bouton « D » @ 336,946
+bouton « Em » @ 426,946
+bouton « C » @ 516,946
+bouton « G » @ 66,1024
+bouton « D » @ 156,1024
+texte « A · イントロ » @ 83,1090
+bouton « Em » @ 66,1148
+bouton « C » @ 156,1148
+bouton « G » @ 246,1148
+bouton « D » @ 336,1148
+bouton « Em » @ 426,1148
+bouton « C » @ 516,1148
+bouton « G » @ 66,1226
+bouton « D » @ 156,1226
+texte « B · グルーヴ » [coupé] @ 83,1277

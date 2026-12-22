@@ -1,0 +1,11 @@
+Écran 90 (588x1278)
+dessin @ 294,639
+dessin @ 294,878
+texte « पैड 13: इस पर क्या रखोगे? » @ 197,937
+texte « अभी: Snare » @ 76,993
+bouton (notes sur une pile) « मेरी लाइब्रेरी » @ 110,1092
+bouton (barres de son) « ऐप के साउंड » @ 294,1092
+bouton (micro) « रिकॉर्ड करो » @ 478,1092
+bouton (curseurs) «  सेट करो » @ 110,1212
+bouton (marque-page et +) «  रखो » @ 294,1212
+bouton (poubelle) «  खाली करो » @ 478,1212

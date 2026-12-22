@@ -1,0 +1,59 @@
+Écran 32 (616x1371)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+texte « Découper la chanson » @ 246,253
+bouton « ? » @ 436,252
+bouton ▶ @ 556,267
+icône ← @ 42,267
+texte « Ma chanson préférée · 0:40 » @ 215,289
+titre « TES BOUTS · 39 » @ 109,333
+bouton « ? » [coupé] @ 221,336
+texte « Tout choisir » [coupé] @ 518,340
+bouton ▶ « Batterie 1 0:02.0 » @ 111,435
+icône ☐ @ 168,414
+bouton ▶ « Batterie 2 0:01.1 » @ 308,435
+icône ☐ @ 365,414
+bouton ▶ « Batterie 3 0:00.1 » @ 505,435
+icône ☐ @ 562,414
+bouton ▶ « Batterie 4 0:00.3 » [coupé] @ 111,508
+icône ☑ [coupé, allumé] @ 168,508
+bouton ▶ « Batterie 5 0:00.3 » [coupé] @ 308,508
+icône ☑ [coupé, allumé] @ 365,508
+bouton ▶ « Batterie 6 0:00.3 » [coupé] @ 505,508
+icône ☑ [coupé, allumé] @ 562,508
+bouton ✂ « Attaques » ▾ @ 125,561
+bouton (aimant) « Au temps » ▾ @ 347,561
+icône ↶ [désactivé] @ 562,561
+bouton « ? » @ 484,561
+bouton « Voix » @ 72,639
+bouton « Batterie » [sélectionné] @ 208,639
+bouton « Basse » @ 353,639
+bouton « Reste » @ 488,639
+texte « « Batterie 2 » est sur le pad live 2. « Batterie 1 » est déjà sur le pad live 1 : pas de copie. « Batterie 3 » est sur le pad live 3. » @ 264,768
+texte « OK » @ 536,768
+texte « 3 bouts choisis · 0:00 au total » @ 255,876
+texte « Retirer » @ 527,876
+bouton (quatre carrés) « Sur un pad » @ 123,969
+bouton (bandes empilées) « Dans le morceau » @ 308,969
+bouton (bandes) « Dans le Live » @ 493,969
+bouton (boussole) « Guide  · Ajoute une basse 14 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

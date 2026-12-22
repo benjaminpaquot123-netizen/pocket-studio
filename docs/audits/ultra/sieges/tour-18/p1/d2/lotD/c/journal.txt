@@ -1,0 +1,771 @@
+#0 SIEGE lang=hi device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.5 simule_s=2.4 jvm_s=20.4 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 6ce41afee9 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 1012
+#1 DOIGT launch_padlive « Pad Live »
+#2 ROUTE padlive | MODE pro | EMPREINTE 6208c71fdd | project=p-d5a7e6cd no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT OVERLAP « A » over « 124 » (11 x 16 dp)
+#2 LAYOUT OVERLAP « A » over « BPM » (11 x 4 dp)
+#2 LAYOUT OVERLAP « 124 » over « A » (12 x 16 dp)
+#2 LAYOUT OVERLAP « ? » over « चुनौती » (9 x 3 dp)
+#2 LAYOUT OVERLAP « 124 » over « रोल » (19 x 18 dp)
+#2 LAYOUT OVERLAP « और » over « और » (19 x 11 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « पेज A · खाली » (32 x 19 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « चुनौती: यह रिदम दोबारा बजाओ » (9 x 24 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « रोल · 1/16 » (27 x 24 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « अभी का पार्ट: A। पार्ट बदलने के लिए टैप  » (36 x 24 dp)
+#2 LAYOUT OVERLAP « BPM » over the touchable « अभी का पार्ट: A। पार्ट बदलने के लिए टैप  » (29 x 12 dp)
+#2 LAYOUT OVERLAP « REC » over the touchable « यह पार्ट बजाओ यह पार्ट बजाओ » (26 x 16 dp)
+#2 LAYOUT OVERLAP « A » over the touchable « टेम्पो: 124 BPM टेम्पो बदलो » (12 x 24 dp)
+#2 LAYOUT OVERLAP « B » over the touchable « टेम्पो: 124 BPM टेम्पो बदलो » (11 x 24 dp)
+#2 LAYOUT OVERLAP « चुनौती » over the touchable « स्क्रीन पर लेबल लगाओ » (29 x 15 dp)
+#2 LAYOUT OVERLAP « + » over the touchable « काउंट-इन: 1 बार » (11 x 32 dp)
+#2 LAYOUT OVERLAP « लाइव इफ़ेक्ट्स » over the touchable « गाइड खोलो समेटा हुआ » (72 x 18 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « गाइड खोलो समेटा हुआ » (7 x 15 dp)
+#2 LAYOUT OVERLAP « दबाकर रखो » over the touchable « गाइड खोलो समेटा हुआ » (60 x 18 dp)
+#2 LAYOUT OVERLAP « फ़िल्टर » over the touchable « मेरे प्रोजेक्ट » (35 x 20 dp)
+#2 LAYOUT OVERLAP « नीचा ↔ ऊँचा » over the touchable « मेरे प्रोजेक्ट » (38 x 16 dp)
+#2 LAYOUT OVERLAP « नीचा ↔ ऊँचा » over the touchable « आख़िरी काम वापस लो » (19 x 16 dp)
+#2 LAYOUT OVERLAP « Echo » over the touchable « फिर से करो » (34 x 20 dp)
+#2 LAYOUT OVERLAP « निकलते समय » over the touchable « फिर से करो » (41 x 16 dp)
+#2 LAYOUT OVERLAP « निकलते समय » over the touchable « गाना बजाओ गाना बजाओ » (17 x 16 dp)
+#2 LAYOUT OVERLAP « रोल » over the touchable « टेम्पो: 124 BPM टेम्पो बदलो » (21 x 20 dp)
+#2 LAYOUT OVERLAP « 1/16 » over the touchable « टेम्पो: 124 BPM टेम्पो बदलो » (26 x 16 dp)
+#2 > attends 10
+#3 ROUTE padlive | MODE pro | EMPREINTE 589ec28f38 | project=p-d5a7e6cd no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Kick » over « किक लूप » (27 x 7 dp)
+#3 LAYOUT OVERLAP « Snare » over « Acid 303 लूप » (29 x 7 dp)
+#3 LAYOUT OVERLAP « Kick » over the touchable « किक लूप, लूप, तैयार, पैड A1 » (31 x 11 dp)
+#3 LAYOUT OVERLAP « Snare » over the touchable « Acid 303 लूप, लूप, तैयार, पैड A3 » (38 x 11 dp)
+#3 LAYOUT OVERLAP « Clap » over the touchable « हॉर्न, हिट, तैयार, पैड A5 » (32 x 17 dp)
+#3 LAYOUT OVERLAP « Hi-hat » over the touchable « लेज़र, हिट, तैयार, पैड A6 » (44 x 17 dp)
+#3 LAYOUT OVERLAP « Open hi-hat » over the touchable « सायरन, हिट, तैयार, पैड A7 » (39 x 33 dp)
+#3 LAYOUT OVERLAP « 124 » over the touchable « पेज A » (32 x 19 dp)
+#3 LAYOUT CONTRAST « Snare » 3.43:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « Open hi-hat » 3.17:1 (needs 4.5:1, 14 sp)
+#3 > touche 77 269
+#3 DOIGT padlive_pad_0 « किक लूप, लूप, तैयार, पैड A1 »
+#4 ROUTE padlive | MODE pro | EMPREINTE dc89d39bcf | project=p-d5a7e6cd no tuto
+#4 SON Son : le pad live 1 joue en boucle.
+#4 LAYOUT OVERLAP « Kick » over the touchable « किक लूप, लूप, बज रहा है, पैड A1 » (31 x 11 dp)
+#4 > touche 333 269
+#4 DOIGT padlive_pad_2 « Acid 303 लूप, लूप, तैयार, पैड A3 »
+#5 ROUTE padlive | MODE pro | EMPREINTE dbbdb5a623 | project=p-d5a7e6cd no tuto
+#5 SON Son : les pads live 1, 3 jouent en boucle.
+#5 LAYOUT OVERLAP « Snare » over the touchable « Acid 303 लूप, लूप, बज रहा है, पैड A3 » (38 x 11 dp)
+#5 LAYOUT CONTRAST « Snare » 4.24:1 (needs 4.5:1, 14 sp)
+#5 > touche 165 210
+#5 DOIGT padlive_mode_1 « पैड सेटिंग्स, पैड A2 »
+#5 DIALOGUE 0.6 s
+#6 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 59f24b7432 | project=p-d5a7e6cd no tuto
+#6 SON Son : les pads live 1, 3 jouent en boucle.
+#6 LAYOUT OVERLAP « पैड A2: Clap » over the touchable « पैनल बंद करें » (124 x 31 dp)
+#6 LAYOUT OVERLAP « जब मैं पैड छूता हूँ » over the touchable « पैनल बंद करें » (92 x 20 dp)
+#6 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (7 x 15 dp)
+#6 LAYOUT OVERLAP « हिट: एक बार बजता है » over the touchable « पैनल बंद करें » (117 x 20 dp)
+#6 LAYOUT OVERLAP « लूप: एक टच से शुरू, दूसरे से बंद » over the touchable « पैनल बंद करें » (175 x 20 dp)
+#6 LAYOUT OVERLAP « होल्ड: जब तक दबाऊँ, बजता है » over the touchable « पैनल बंद करें » (167 x 20 dp)
+#6 LAYOUT OVERLAP « एक बार में एक » over the touchable « पैनल बंद करें » (78 x 20 dp)
+#6 LAYOUT OVERLAP « एक ही ग्रुप के पैड एक-दूसरे को काटते हैं (खुला और बंद हाई-हैट)। » over the touchable « पैनल बंद करें » (329 x 20 dp)
+#6 LAYOUT OVERLAP « कोई नहीं » over the touchable « पैनल बंद करें » (47 x 20 dp)
+#6 LAYOUT OVERLAP « ग्रुप 1 » over the touchable « पैनल बंद करें » (27 x 20 dp)
+#6 LAYOUT OVERLAP « ग्रुप 2 » over the touchable « पैनल बंद करें » (29 x 20 dp)
+#6 LAYOUT OVERLAP « ग्रुप 3 » over the touchable « पैनल बंद करें » (29 x 20 dp)
+#6 LAYOUT OVERLAP « ग्रुप 4 » over the touchable « पैनल बंद करें » (30 x 20 dp)
+#6 LAYOUT OVERLAP « आवाज़ » over the touchable « पैनल बंद करें » (40 x 20 dp)
+#6 LAYOUT OVERLAP « पिच » over the touchable « पैनल बंद करें » (23 x 20 dp)
+#6 LAYOUT OVERLAP « − » over the touchable « पैनल बंद करें » (9 x 20 dp)
+#6 LAYOUT OVERLAP « नॉर्मल » over the touchable « पैनल बंद करें » (37 x 24 dp)
+#6 LAYOUT OVERLAP « + » over the touchable « पैनल बंद करें » (9 x 20 dp)
+#6 LAYOUT OVERLAP « उल्टा » over the touchable « पैनल बंद करें » (26 x 20 dp)
+#6 LAYOUT OVERLAP « अटैक: तीखा » over the touchable « पैनल बंद करें » (68 x 20 dp)
+#6 LAYOUT OVERLAP « रिलीज़: तीखा » over the touchable « पैनल बंद करें » (73 x 20 dp)
+#6 > touche 180 317
+#6 DOIGT padlive_mode_loop « लूप: एक टच से शुरू, दूसरे से बंद »
+#6 DIALOGUE 0.3 s
+#7 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 51dd83b3e9 | project=p-d5a7e6cd no tuto
+#7 SON Son : les pads live 1, 3 jouent en boucle.
+#7 LAYOUT OVERLAP « लूप की लंबाई » over the touchable « पैनल बंद करें » (72 x 20 dp)
+#7 LAYOUT OVERLAP « 1 बीट » over the touchable « पैनल बंद करें » (29 x 20 dp)
+#7 LAYOUT OVERLAP « 2 बीट » over the touchable « पैनल बंद करें » (32 x 20 dp)
+#7 LAYOUT OVERLAP « 1 बार » over the touchable « पैनल बंद करें » (28 x 20 dp)
+#7 LAYOUT OVERLAP « 2 बार » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#7 LAYOUT OVERLAP « 4 बार » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#7 LAYOUT OVERLAP « 8 बार » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#7 > touche 179 822
+#7 DOIGT padlive_beats_2 « 2 बीट »
+#7 DIALOGUE 0.2 s
+#8 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 9d364f81b9 | project=p-d5a7e6cd no tuto
+#8 SON Son : les pads live 1, 3 jouent en boucle.
+#8 > touche 185 157
+#8 DOIGT help_हिट, लूप, होल्ड « “हिट, लूप, होल्ड” क्या है? »
+#8 AIDE help_
+#8 DIALOGUE 0.3 s
+#9 ROUTE dialogue:« हिट, लूप, होल्ड » | MODE pro | EMPREINTE 1c86a9186b | project=p-d5a7e6cd no tuto
+#9 SON Son : les pads live 1, 3 jouent en boucle.
+#9 LAYOUT CONTRAST « समझ गया » 3.39:1 (needs 4.5:1, 14 sp)
+#9 > touche 491 739
+#9 DOIGT #2254 « समझ गया »
+#9 DIALOGUE 0.2 s
+#10 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 9d364f81b9 | project=p-d5a7e6cd no tuto
+#10 SON Son : les pads live 1, 3 jouent en boucle.
+#10 > glisse 294 1044 190 1044
+#10 DOIGT padlive_gain « आवाज़ »
+#10 DIALOGUE 0.6 s
+#11 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 1a92559c8b | project=p-d5a7e6cd no tuto
+#11 SON Son : les pads live 1, 3 jouent en boucle.
+#11 > glisse 294 1190 294 500
+#11 DOIGT rien
+#11 DIALOGUE 0.3 s
+#12 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE d649f2d758 | project=p-d5a7e6cd no tuto
+#12 SON Son : les pads live 1, 3 jouent en boucle.
+#12 LAYOUT OVERLAP « साउंड बदलो » over the touchable « पैनल बंद करें » (67 x 20 dp)
+#12 LAYOUT OVERLAP « खाली करो » over the touchable « पैनल बंद करें » (56 x 20 dp)
+#12 LAYOUT OVERLAP « नाम » over the touchable « पैनल बंद करें » (18 x 18 dp)
+#12 LAYOUT OVERLAP « 4/24 » over the touchable « पैनल बंद करें » (29 x 18 dp)
+#12 > retour
+#12 RETOUR
+#12 DIALOGUE 0.3 s
+#13 ROUTE padlive | MODE pro | EMPREINTE 8d7de98012 | project=p-d5a7e6cd no tuto
+#13 SON Son : les pads live 1, 3 jouent en boucle.
+#13 > touche 205 269
+#13 DOIGT padlive_pad_1 « Clap, लूप, तैयार, पैड A2 »
+#14 ROUTE padlive | MODE pro | EMPREINTE 7a5eea86bb | project=p-d5a7e6cd no tuto
+#14 SON Son : les pads live 1, 2, 3 jouent en boucle.
+#14 > touche 293 210
+#14 DOIGT padlive_mode_2 « पैड सेटिंग्स, पैड A3 »
+#14 DIALOGUE 0.3 s
+#15 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE c175b64774 | project=p-d5a7e6cd no tuto
+#15 SON Son : les pads live 1, 2, 3 jouent en boucle.
+#15 LAYOUT OVERLAP « पैड A3: Acid 303 लूप » over the touchable « पैनल बंद करें » (206 x 31 dp)
+#15 > touche 500 822
+#15 DOIGT padlive_beats_16 « 4 बार »
+#15 DIALOGUE 0.3 s
+#16 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 7473775243 | project=p-d5a7e6cd no tuto
+#16 SON Son : les pads live 1, 2, 3 jouent en boucle.
+#16 > retour
+#16 RETOUR
+#16 DIALOGUE 0.3 s
+#17 ROUTE padlive | MODE pro | EMPREINTE 7a5eea86bb | project=p-d5a7e6cd no tuto
+#17 SON Son : les pads live 1, 2, 3 jouent en boucle.
+#17 > touche 246 45
+#17 DOIGT padlive_play « रोको »
+#18 ROUTE padlive | MODE pro | EMPREINTE 9961041025 | project=p-d5a7e6cd no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 246 45
+#18 DOIGT padlive_play « बजाओ »
+#19 ROUTE padlive | MODE pro | EMPREINTE 2aa0527a8b | project=p-d5a7e6cd no tuto
+#19 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 4 jouent en boucle.
+#19 LAYOUT OVERLAP « ? » over « ▶ प्रोजेक्ट का संगीत और जले हुए पैड बजाता है। किसी पैड को शुरू करने के लिए उसे छुएँ। » (7 x 15 dp)
+#19 LAYOUT OVERLAP « A » over the touchable « पेज C · खाली » (7 x 15 dp)
+#19 LAYOUT OVERLAP « REC » over the touchable « रोको रोको » (26 x 16 dp)
+#19 LAYOUT OVERLAP « C » over the touchable « किसी पार्ट से बजाओ » (12 x 24 dp)
+#19 LAYOUT OVERLAP « D » over the touchable « किसी पार्ट से बजाओ » (11 x 24 dp)
+#19 LAYOUT OVERLAP « ▶ प्रोजेक्ट का संगीत और जले हुए पैड बजाता है। किसी पैड को शुरू करने के लिए उसे छुएँ। » over the touchable « समेटो » (122 x 23 dp)
+#19 LAYOUT OVERLAP « ▶ प्रोजेक्ट का संगीत और जले हुए पैड बजाता है। किसी पैड को शुरू करने के लिए उसे छुएँ। » over the touchable « “स्टेप” क्या है? » (29 x 23 dp)
+#19 LAYOUT OVERLAP « निकलते समय » over the touchable « रोको रोको » (17 x 16 dp)
+#19 > touche 461 269
+#19 DOIGT padlive_pad_3 « बेस लूप, लूप, बज रहा है, पैड A4 »
+#20 ROUTE padlive | MODE pro | EMPREINTE 9904838493 | project=p-d5a7e6cd no tuto
+#20 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#20 > touche 246 45
+#20 DOIGT padlive_play « रोको »
+#21 ROUTE padlive | MODE pro | EMPREINTE 9961041025 | project=p-d5a7e6cd no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 246 45
+#21 DOIGT padlive_play « बजाओ »
+#22 ROUTE padlive | MODE pro | EMPREINTE 2aa0527a8b | project=p-d5a7e6cd no tuto
+#22 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 4 jouent en boucle.
+#22 > touche 77 442
+#22 DOIGT padlive_pad_4 « हॉर्न, हिट, तैयार, पैड A5 »
+#23 ROUTE padlive | MODE pro | EMPREINTE f5d1ba8e4a | project=p-d5a7e6cd no tuto
+#23 SON Son : la musique du projet joue en boucle ; le pad live 5 (« Klaxon ») a joué une fois ; les pads live 1, 2, 3, 4 jouent en boucle.
+#23 > appui-long 205 442
+#23 DOIGT padlive_pad_5 « लेज़र, हिट, तैयार, पैड A6 »
+#24 ROUTE padlive | MODE pro | EMPREINTE 2996dce839 | project=p-d5a7e6cd no tuto
+#24 SON Son : la musique du projet joue en boucle ; le pad live 6 (« Laser ») a joué une fois ; les pads live 1, 2, 3, 4 jouent en boucle.
+#24 > touche 461 269
+#24 DOIGT padlive_pad_3 « बेस लूप, लूप, बज रहा है, पैड A4 »
+#25 ROUTE padlive | MODE pro | EMPREINTE 8860ca10ca | project=p-d5a7e6cd no tuto
+#25 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#25 > touche 108 135
+#25 DOIGT padlive_page_B « पेज B · खाली »
+#26 ROUTE padlive | MODE pro | EMPREINTE 971cc78cec | project=p-d5a7e6cd no tuto
+#26 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#26 LAYOUT OVERLAP « ड्रम्स » over the touchable « ड्रम्स, लूप, तैयार, पैड B1 » (25 x 14 dp)
+#26 LAYOUT OVERLAP « “Power up!” » over the touchable « काउंट-इन: 1 बार » (35 x 17 dp)
+#26 > touche 165 135
+#26 DOIGT padlive_page_C « पेज C · खाली »
+#27 ROUTE padlive | MODE pro | EMPREINTE 4184131ea9 | project=p-d5a7e6cd no tuto
+#27 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#27 LAYOUT OVERLAP « वोकल्स » over « लूप » (8 x 10 dp)
+#27 LAYOUT OVERLAP « ड्रम्स » over the touchable « ड्रम्स, लूप, तैयार, पैड C1 » (25 x 14 dp)
+#27 LAYOUT OVERLAP « वोकल्स » over the touchable « Pad, लूप, तैयार, पैड C2 » (39 x 14 dp)
+#27 LAYOUT OVERLAP « वोकल्स » over the touchable « पैड सेटिंग्स, पैड C2 पैड सेटिंग्स » (3 x 14 dp)
+#27 LAYOUT OVERLAP « A » over the touchable « पेज C » (7 x 15 dp)
+#27 LAYOUT OVERLAP « “Go go go!” » over the touchable « काउंट-इन: 1 बार » (35 x 17 dp)
+#27 > touche 205 442
+#27 DOIGT padlive_pad_37 « खाली, पैड C6 »
+#28 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 44753ac2bc | project=p-d5a7e6cd no tuto
+#28 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#28 LAYOUT CONTRAST « पैड C6 » 1.76:1 (needs 4.5:1, 13 sp)
+#28 LAYOUT CONTRAST « Kicks » 1.78:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Stab 1 » 3.92:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Synthwave चयन » 4.39:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « Stab 4 » 4.23:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Gabber » 4.09:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « Retro techno » 3.72:1 (needs 4.5:1, 12 sp)
+#28 LAYOUT CONTRAST « लगाओ » 1.75:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Techno चयन » 3.47:1 (needs 4.5:1, 12 sp)
+#28 > touche 330 314
+#28 DOIGT rien (texte « बाकी »)
+#29 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 44753ac2bc | project=p-d5a7e6cd no tuto
+#29 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#29 > touche 72 314
+#29 DOIGT padlive_pick_back
+#30 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 476aaa646b | project=p-d5a7e6cd no tuto
+#30 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#30 > touche 502 412
+#30 DOIGT padlive_pick_close « बंद करो »
+#31 ROUTE padlive | MODE pro | EMPREINTE 4184131ea9 | project=p-d5a7e6cd no tuto
+#31 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#31 > touche 503 1167
+#31 DOIGT padlive_more « और »
+#32 ROUTE padlive | MODE pro | EMPREINTE 2fad31dfe9 | project=p-d5a7e6cd no tuto
+#32 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#32 LAYOUT OVERLAP « पूर्ववत करो » over « बड़े पैड्स » (37 x 16 dp)
+#32 LAYOUT OVERLAP « 124 » over « शेयर करो » (24 x 3 dp)
+#32 LAYOUT OVERLAP « शेयर करो » over « ? » (7 x 15 dp)
+#32 LAYOUT OVERLAP « शेयर करो » over the touchable « “और” क्या है? » (21 x 16 dp)
+#32 LAYOUT OVERLAP « Echo » over the touchable « काउंट-इन: 1 बार » (15 x 20 dp)
+#32 LAYOUT OVERLAP « निकलते समय » over the touchable « काउंट-इन: 1 बार » (45 x 16 dp)
+#32 LAYOUT OVERLAP « बिल्ड-अप » over the touchable « समेटो » (49 x 13 dp)
+#32 LAYOUT OVERLAP « 4 बार » over the touchable « समेटो » (22 x 16 dp)
+#32 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « गाइड खोलो समेटा हुआ » (56 x 18 dp)
+#32 LAYOUT OVERLAP « ब्लॉक्स » over the touchable « गाइड खोलो समेटा हुआ » (35 x 18 dp)
+#32 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « गाइड खोलो समेटा हुआ » (41 x 18 dp)
+#32 LAYOUT OVERLAP « बड़े पैड्स » over the touchable « आख़िरी काम वापस लो » (44 x 18 dp)
+#32 LAYOUT OVERLAP « शेयर करो » over the touchable « टेम्पो: 124 BPM टेम्पो बदलो » (42 x 18 dp)
+#32 LAYOUT OVERLAP « ? » over the touchable « मेरा गाना शेयर करो » (7 x 15 dp)
+#32 LAYOUT CONTRAST « ? » 2.34:1 (needs 4.5:1, 12 sp)
+#32 LAYOUT CONTRAST « 124 » 2.02:1 (needs 3.0:1, 16 sp)
+#32 LAYOUT CONTRAST « शेयर करो » 4.35:1 (needs 4.5:1, 11 sp)
+#32 > appui-long 205 373
+#32 DOIGT padlive_pad_37 « खाली, पैड C6 »
+#33 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 44753ac2bc | project=p-d5a7e6cd no tuto
+#33 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#33 LAYOUT CONTRAST « लगाओ » 1.32:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Stab 4 » 4.04:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Retro techno » 1.96:1 (needs 4.5:1, 12 sp)
+#33 LAYOUT CONTRAST « लगाओ » 1.96:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Stab 1 » 1.98:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Techno चयन » 1.99:1 (needs 4.5:1, 12 sp)
+#33 LAYOUT CONTRAST « लगाओ » 1.98:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Stab 1 » 2.36:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « लगाओ » 2.01:1 (needs 4.5:1, 14 sp)
+#33 > glisse 500 239 60 239
+#33 DOIGT padlive_pick_kind_snare « Snares »
+#34 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE dbebee851f | project=p-d5a7e6cd no tuto
+#34 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#34 > glisse 500 239 40 239
+#34 DOIGT padlive_pick_kind_hat « Closed hi-hats »
+#35 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE d31fbac202 | project=p-d5a7e6cd no tuto
+#35 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#35 LAYOUT CONTRAST « पर्कशन » 1.78:1 (needs 4.5:1, 14 sp)
+#35 > glisse 500 239 40 239
+#35 DOIGT padlive_pick_kind_tom « Toms »
+#36 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE fdf55536fe | project=p-d5a7e6cd no tuto
+#36 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#36 LAYOUT CONTRAST « 808 बेस » 1.78:1 (needs 4.5:1, 14 sp)
+#36 > glisse 500 239 40 239
+#36 DOIGT padlive_pick_kind_bass « बेस »
+#37 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 30ff4503ad | project=p-d5a7e6cd no tuto
+#37 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#37 > glisse 550 239 10 239
+#37 DOIGT padlive_pick_kind_keys « Keys »
+#38 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 34030fdd48 | project=p-d5a7e6cd no tuto
+#38 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#38 LAYOUT CONTRAST « वोकल्स » 1.40:1 (needs 4.5:1, 14 sp)
+#38 > glisse 550 239 10 239
+#38 DOIGT padlive_pick_kind_foley « साउंड इफ़ेक्ट्स »
+#39 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 384e4385c8 | project=p-d5a7e6cd no tuto
+#39 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#39 LAYOUT CONTRAST « मेलोडिक पर्कशन » 1.83:1 (needs 4.5:1, 14 sp)
+#39 > touche 502 164
+#39 DOIGT padlive_pick_close « बंद करो »
+#40 ROUTE padlive | MODE pro | EMPREINTE 2fad31dfe9 | project=p-d5a7e6cd no tuto
+#40 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#40 > touche 188 45
+#40 DOIGT help_Pad Live « “Pad Live” क्या है? »
+#40 AIDE help_Pad
+#41 ROUTE dialogue:« Pad Live » | MODE pro | EMPREINTE 820664e5ad | project=p-d5a7e6cd no tuto
+#41 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#41 > touche 491 873
+#41 DOIGT #3400 « समझ गया »
+#42 ROUTE padlive | MODE pro | EMPREINTE 2fad31dfe9 | project=p-d5a7e6cd no tuto
+#42 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#42 > touche 548 1077
+#42 DOIGT help_और « “और” क्या है? »
+#42 AIDE help_
+#43 ROUTE dialogue:« और » | MODE pro | EMPREINTE dce795c9f6 | project=p-d5a7e6cd no tuto
+#43 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#43 LAYOUT CONTRAST « समझ गया » 1.24:1 (needs 4.5:1, 14 sp)
+#43 > touche 491 769
+#43 DOIGT #3414 « समझ गया »
+#44 ROUTE padlive | MODE pro | EMPREINTE 2fad31dfe9 | project=p-d5a7e6cd no tuto
+#44 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#44 > touche 294 996
+#44 DOIGT padlive_live « ब्लॉक्स »
+#45 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 5fe82d583e | project=p-d5a7e6cd no tuto
+#45 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#45 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#45 > touche 142 1044
+#45 DOIGT live_tab_Pads « पैड्स »
+#46 ROUTE live_pads_full | MODE pro | EMPREINTE a4ff3f1ee6 | project=p-d5a7e6cd no tuto
+#46 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#46 LAYOUT CUT « 4 बार » lines cut (taller than its box) + drawn past its parent's edge (down, 4 dp shown of 18)
+#46 LAYOUT CUT « एक बार » lines cut (taller than its box) + drawn past its parent's edge (down, 1 dp shown of 18)
+#46 LAYOUT CUT « एक बार » lines cut (taller than its box) + drawn past its parent's edge (down, 4 dp shown of 18)
+#46 LAYOUT OVERLAP « REC » over « सब रोको » (26 x 12 dp)
+#46 LAYOUT OVERLAP « REC » over the touchable « सब रोको सब रोको » (26 x 16 dp)
+#46 LAYOUT OVERLAP « सब रोको » over the touchable « परफ़ॉर्मेंस रिकॉर्ड करो » (43 x 15 dp)
+#46 LAYOUT OVERLAP « टैप: बजाओ · देर तक दबाओ: बदलो » over the touchable « किसी पार्ट से बजाओ » (86 x 20 dp)
+#46 LAYOUT OVERLAP « किक लूप » over the touchable « ड्रम्स · C · खाली » (17 x 13 dp)
+#46 LAYOUT OVERLAP « Clap » over the touchable « ड्रम्स · C · खाली » (36 x 12 dp)
+#46 LAYOUT OVERLAP « 2 बीट » over the touchable « ड्रम्स · C · खाली » (30 x 18 dp)
+#46 LAYOUT OVERLAP « Acid 303 लूप » over the touchable « Acid 303 · B · खाली » (58 x 3 dp)
+#46 LAYOUT OVERLAP « Acid 303 लूप » over the touchable « Acid 303 · C · खाली » (58 x 28 dp)
+#46 LAYOUT OVERLAP « 4 बार » over the touchable « Acid 303 · C · खाली » (30 x 4 dp)
+#46 LAYOUT OVERLAP « बेस लूप » over the touchable « सिंथ · C · खाली » (48 x 13 dp)
+#46 LAYOUT OVERLAP « 2 बार » over the touchable « सिंथ · C · खाली » (29 x 18 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « ड्रम्स · E · खाली » (7 x 18 dp)
+#46 LAYOUT OVERLAP « लेज़र » over the touchable « ड्रम्स · E · खाली » (33 x 17 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « ड्रम्स · E · खाली » (39 x 18 dp)
+#46 LAYOUT OVERLAP « सायरन » over the touchable « Acid 303 · E · खाली » (44 x 17 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « Acid 303 · E · खाली » (40 x 18 dp)
+#46 LAYOUT OVERLAP « नारा “Go go go!” » over the touchable « सिंथ · E · खाली » (62 x 34 dp)
+#46 LAYOUT OVERLAP « Kick » over the touchable « ड्रम्स · G · खाली » (5 x 19 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « ड्रम्स · G · खाली » (7 x 18 dp)
+#46 LAYOUT OVERLAP « Snare » over the touchable « ड्रम्स · G · खाली » (42 x 19 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « ड्रम्स · G · खाली » (39 x 18 dp)
+#46 LAYOUT OVERLAP « Hi-hat » over the touchable « Acid 303 · G · खाली » (49 x 19 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « Acid 303 · G · खाली » (40 x 18 dp)
+#46 LAYOUT OVERLAP « Open hi-hat » over the touchable « सिंथ · G · खाली » (47 x 35 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « सिंथ · G · खाली » (40 x 4 dp)
+#46 LAYOUT OVERLAP « बिल्ड-अप » over the touchable « ट्रैक रोको » (19 x 22 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « ट्रैक रोको » (7 x 18 dp)
+#46 LAYOUT OVERLAP « Impact » over the touchable « ट्रैक रोको » (46 x 19 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « ट्रैक रोको » (39 x 18 dp)
+#46 LAYOUT OVERLAP « ड्रॉप » over the touchable « ट्रैक रोको » (26 x 22 dp)
+#46 LAYOUT OVERLAP « एक बार » over the touchable « ट्रैक रोको » (40 x 18 dp)
+#46 LAYOUT OVERLAP « “Go!” » over the touchable « ट्रैक रोको » (45 x 19 dp)
+#46 LAYOUT CONTRAST « Clap » 2.38:1 (needs 3.0:1, 16 sp)
+#46 LAYOUT CONTRAST « 2 बीट » 3.15:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « 4 बार » 1.30:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « एक बार » 3.97:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « एक बार » 4.45:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « एक बार » 4.39:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « एक बार » 3.91:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « एक बार » 4.06:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « एक बार » 4.19:1 (needs 4.5:1, 13 sp)
+#46 > appui-long 508 1060
+#46 DOIGT live_full_pad_15 « “Go!” · तैयार »
+#47 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE ae545b44ba | project=p-d5a7e6cd no tuto
+#47 SON Son : la musique du projet joue en boucle ; le pad live 16 (« « Go! » ») a joué une fois ; les pads live 1, 2, 3 jouent en boucle.
+#47 LAYOUT CUT «  सेट करो » lines dropped (more lines than room)
+#47 LAYOUT CUT «  खाली करो » lines dropped (more lines than room)
+#47 LAYOUT OVERLAP « पैड 16: इस पर क्या रखोगे? » over the touchable « पैनल बंद करें » (230 x 31 dp)
+#47 LAYOUT OVERLAP « अभी: “Go!” » over the touchable « पैनल बंद करें » (67 x 20 dp)
+#47 LAYOUT OVERLAP « मेरी लाइब्रेरी » over the touchable « पैनल बंद करें » (65 x 20 dp)
+#47 LAYOUT OVERLAP « ऐप के साउंड » over the touchable « पैनल बंद करें » (69 x 20 dp)
+#47 LAYOUT OVERLAP « रिकॉर्ड करो » over the touchable « पैनल बंद करें » (61 x 20 dp)
+#47 LAYOUT OVERLAP «  सेट करो » over the touchable « पैनल बंद करें » (21 x 20 dp)
+#47 LAYOUT OVERLAP «  रखो » over the touchable « पैनल बंद करें » (26 x 20 dp)
+#47 LAYOUT OVERLAP «  खाली करो » over the touchable « पैनल बंद करें » (35 x 20 dp)
+#47 > glisse 294 1000 294 300
+#47 COUVERT « पैड 16: इस पर क्या रखोगे? » couvre « पैनल बंद करें »
+#47 REFUS doigt couvert : « पैड 16: इस पर क्या रखोगे? » couvre « पैनल बंद करें »
+BENCH-FLAG where=gesture:glisse n=47 target="#3896 « पैनल बंद करें »" found=oui covered_by="पैड 16: इस पर क्या रखोगे?" bounds=0,0,588,1278 why=doigt-couvert at=294,1000
+#48 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE b3feb336fa | project=p-d5a7e6cd no tuto
+#48 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#48 > touche 478 1092
+#48 DOIGT live_chooser_record « रिकॉर्ड करो »
+#49 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 4e72b52737 | project=p-d5a7e6cd no tuto
+#49 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#49 LAYOUT OVERLAP « रोको » over the touchable « पैनल बंद करें » (25 x 20 dp)
+#49 > attends 2
+#50 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 42e2a84ebf | project=p-d5a7e6cd no tuto
+#50 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#50 > touche 490 1194
+#50 DOIGT live_chooser_stop « रोको »
+#51 ROUTE live_pads_full | MODE pro | EMPREINTE 212827f168 | project=p-d5a7e6cd no tuto
+#51 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#51 LAYOUT CUT « 2 बार » lines cut (taller than its box) + drawn past its parent's edge (down, 3 dp shown of 18)
+#51 LAYOUT OVERLAP « माइक 15:28:43 » over the touchable « ट्रैक रोको » (61 x 39 dp)
+#51 > touch 0 0
+#51 BANC geste mal écrit : touch 0 0
+BENCH-FLAG where=gesture:touch n=51 target="touch 0 0" found=non covered_by=- bounds=- why=geste-mal-ecrit
+#52 ROUTE live_pads_full | MODE pro | EMPREINTE 98ce4e1118 | project=p-d5a7e6cd no tuto
+#52 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3 jouent en boucle.
+#52 > touche 508 1060
+#52 DOIGT live_full_pad_15 « माइक 15:28:43 · तैयार »
+#53 ROUTE live_pads_full | MODE pro | EMPREINTE 7bb797f67f | project=p-d5a7e6cd no tuto
+#53 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#53 > appui-long 80 1060
+#53 DOIGT live_full_pad_12 « बिल्ड-अप · तैयार »
+#54 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 32e4fab54c | project=p-d5a7e6cd no tuto
+#54 SON Son : la musique du projet joue en boucle ; le pad live 13 (« Montée ») a joué une fois ; les pads live 1, 2, 3, 16 jouent en boucle.
+#54 LAYOUT OVERLAP « पैड 13: इस पर क्या रखोगे? » over the touchable « पैनल बंद करें » (230 x 31 dp)
+#54 LAYOUT OVERLAP « अभी: बिल्ड-अप » over the touchable « पैनल बंद करें » (82 x 20 dp)
+#54 > touche 110 1092
+#54 DOIGT live_chooser_mine « मेरी लाइब्रेरी »
+#54 DIALOGUE 0.6 s
+#55 ROUTE dialogue:library | MODE pro | EMPREINTE 31ddc633af | project=p-d5a7e6cd no tuto
+#55 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#55 LAYOUT CONTRAST « ? » 2.73:1 (needs 3.0:1, 16 sp)
+#55 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#55 > touche 546 49
+#55 DOIGT library_close
+#55 DIALOGUE 0.2 s
+#56 ROUTE live_pads_full | MODE pro | EMPREINTE 7bb797f67f | project=p-d5a7e6cd no tuto
+#56 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#56 > appui-long 80 1060
+#56 DOIGT live_full_pad_12 « बिल्ड-अप · तैयार »
+#57 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 32e4fab54c | project=p-d5a7e6cd no tuto
+#57 SON Son : la musique du projet joue en boucle ; le pad live 13 (« Montée ») a joué une fois ; les pads live 1, 2, 3, 16 jouent en boucle.
+#57 > touche 294 1092
+#57 DOIGT live_chooser_app « ऐप के साउंड »
+#57 DIALOGUE 0.3 s
+#58 ROUTE dialogue:library | MODE pro | EMPREINTE 31ddc633af | project=p-d5a7e6cd no tuto
+#58 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#58 > touche 546 49
+#58 DOIGT library_close
+#58 DIALOGUE 0.3 s
+#59 ROUTE live_pads_full | MODE pro | EMPREINTE 7bb797f67f | project=p-d5a7e6cd no tuto
+#59 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#59 > appui-long 80 1060
+#59 DOIGT live_full_pad_12 « बिल्ड-अप · तैयार »
+#60 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 32e4fab54c | project=p-d5a7e6cd no tuto
+#60 SON Son : la musique du projet joue en boucle ; le pad live 13 (« Montée ») a joué une fois ; les pads live 1, 2, 3, 16 jouent en boucle.
+#60 > touche 478 1212
+#60 DOIGT live_chooser_clear «  खाली करो »
+#61 ROUTE live_pads_full | MODE pro | EMPREINTE 34252f4823 | project=p-d5a7e6cd no tuto
+#61 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#61 > appui-long 80 1060
+#61 DOIGT live_full_pad_12 « पैड 13 · खाली »
+#62 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 06f6812536 | project=p-d5a7e6cd no tuto
+#62 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#62 > retour
+#62 RETOUR
+#63 ROUTE live_pads_full | MODE pro | EMPREINTE 34252f4823 | project=p-d5a7e6cd no tuto
+#63 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#63 > touche 45 48
+#63 DOIGT live_pads_full_close
+#64 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 49d217440f | project=p-d5a7e6cd no tuto
+#64 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#64 > touche 174 1158
+#64 DOIGT tab_Sons « साउंड्स »
+#65 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6ec5a2d8d2 | project=p-d5a7e6cd no tuto
+#65 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#65 > appui-long 364 618
+#65 DOIGT pad_14 « Conga »
+#65 DIALOGUE 0.3 s
+#66 ROUTE dialogue:library | MODE pro | EMPREINTE 764576b574 | project=p-d5a7e6cd no tuto
+#66 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#66 > touche 546 49
+#66 DOIGT library_close
+#66 DIALOGUE 0.2 s
+#67 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 019c350054 | project=p-d5a7e6cd no tuto
+#67 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#67 > touche 534 1158
+#67 DOIGT tab_Plus « और »
+#68 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 1c9efa3ae0 | project=p-d5a7e6cd no tuto
+#68 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#68 > touche 294 549
+#68 DOIGT tool_Aide « मदद »
+#69 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 6d8c8c3330 | project=p-d5a7e6cd no tuto
+#69 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#69 > touche 414 1158
+#69 DOIGT tab_Live « Live »
+#70 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 1ea8430a5a | project=p-d5a7e6cd no tuto
+#70 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#70 > touche 531 1044
+#70 DOIGT live_panel_fold
+#71 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c7e6aca85c | project=p-d5a7e6cd no tuto
+#71 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#71 LAYOUT CONTRAST « E » 1.27:1 (needs 3.0:1, 16 sp)
+#71 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#71 > touche 543 126
+#71 DOIGT help_labels_button « स्क्रीन पर लेबल लगाओ »
+#71 AIDE help_labels_button
+#72 ROUTE help_labels | MODE pro | EMPREINTE 0ef24b723c | project=p-d5a7e6cd no tuto
+#72 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#72 LAYOUT OVERLAP « कब शुरू होता है » over the touchable « “ब्लॉक्स और खाने” क्या है? » (13 x 3 dp)
+#72 LAYOUT OVERLAP « चुप करो » over the touchable « ड्रम्स · A · खाली » (40 x 15 dp)
+#72 LAYOUT OVERLAP « प्रोजेक्ट्स, मदद » over the touchable « रोको » (18 x 14 dp)
+#72 > touche 194 995
+#72 DOIGT help_labels_hide « लेबल छिपाओ »
+#72 AIDE help_labels_hide
+#73 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE cf8a9d023f | project=p-d5a7e6cd no tuto
+#73 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#73 > touche 174 418
+#73 DOIGT live_pad_drums_1 « ड्रम्स · B · खाली »
+#74 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1065a3f07c | project=p-d5a7e6cd no tuto
+#74 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#74 LAYOUT CONTRAST « पैड या नोट्स बजाओ। रोकने के लिए खाने को फिर छुओ: लूप बार पर बैठ जाता है। » 4.06:1 (needs 4.5:1, 13 sp)
+#74 > touche 294 675
+#74 DOIGT live_cell_record « यहीं बजाओ और रिकॉर्ड करो »
+#75 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE fe530d80c7 | project=p-d5a7e6cd no tuto
+#75 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#75 LAYOUT CUT « REC » lines cut (taller than its box) + drawn past its parent's edge (down, 10 dp shown of 18)
+#75 LAYOUT CONTRAST « पैड बजाओ: वे खाने में जाते हैं। रोकने के लिए उसे फिर छुओ। » 3.42:1 (needs 4.5:1, 13 sp)
+#75 > tape 81 825 4 484
+#75 DOIGT live_drum_pad_0 « Kick »
+#76 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE cc17a1d45f | project=p-d5a7e6cd no tuto
+#76 SON Son : la musique du projet joue en boucle ; le pad « Kick » sonne (4 coups) ; les pads live 1, 2, 3, 16 jouent en boucle.
+#76 > touche 174 490
+#76 DOIGT live_pad_drums_1 « ड्रम्स · B · खाली »
+#77 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e4e53477e2 | project=p-d5a7e6cd no tuto
+#77 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#77 LAYOUT OVERLAP « → » over « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » (21 x 9 dp)
+#77 LAYOUT OVERLAP « + » over « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » (16 x 10 dp)
+#77 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « ड्रम्स · B · इंतज़ार में » (75 x 10 dp)
+#77 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « Acid 303 · B · खाली » (104 x 10 dp)
+#77 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « सिंथ · B · खाली » (71 x 10 dp)
+#77 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « ड्रम्स · C · खाली » (75 x 26 dp)
+#77 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « Acid 303 · C · खाली » (104 x 26 dp)
+#77 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « सिंथ · C · खाली » (71 x 26 dp)
+#77 LAYOUT CONTRAST « 1 » 3.03:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 2 » 3.20:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 3 » 3.20:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 4 » 3.20:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 5 » 3.20:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 6 » 3.20:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 7 » 3.22:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 8 » 3.03:1 (needs 4.5:1, 12 sp)
+#77 > attends 3
+#78 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c806f5c330 | project=p-d5a7e6cd no tuto
+#78 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#78 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « ड्रम्स · B · बज रहा है » (75 x 10 dp)
+#78 > touche 174 418
+#78 DOIGT live_pad_drums_1 « ड्रम्स · B · बज रहा है »
+#79 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE b6d6ff0713 | project=p-d5a7e6cd no tuto
+#79 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#79 > attends 3
+#80 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 5082623e98 | project=p-d5a7e6cd no tuto
+#80 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#80 > touche 174 418
+#80 DOIGT live_pad_drums_1 « ड्रम्स · B · बज रहा है »
+#81 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE b662e8082d | project=p-d5a7e6cd no tuto
+#81 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#81 > appui-long 174 418
+#81 DOIGT live_pad_drums_1 « ड्रम्स · B · बज रहा है »
+#82 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE d7645ec643 | project=p-d5a7e6cd no tuto
+#82 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#82 LAYOUT LABEL « live_full_cell_scrim » touchable without text nor description
+#82 > touche 294 1023
+#82 DOIGT live_full_cell_cancel « रद्द करो »
+#83 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c7b15664f1 | project=p-d5a7e6cd no tuto
+#83 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#83 > touche 129 693
+#83 DOIGT live_tab_Pads « पैड्स »
+#84 ROUTE live_pads_full | MODE pro | EMPREINTE 34252f4823 | project=p-d5a7e6cd no tuto
+#84 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#84 LAYOUT OVERLAP « Clap » over « लाइव इफ़ेक्ट्स » (8 x 12 dp)
+#84 LAYOUT OVERLAP « 2 बीट » over « लाइव इफ़ेक्ट्स » (7 x 8 dp)
+#84 LAYOUT OVERLAP « Acid 303 लूप » over « लाइव इफ़ेक्ट्स » (29 x 13 dp)
+#84 LAYOUT OVERLAP « 4 बार » over « लाइव इफ़ेक्ट्स » (6 x 7 dp)
+#84 LAYOUT OVERLAP « पैड्स » over the touchable « हॉर्न · तैयार » (23 x 20 dp)
+#84 LAYOUT OVERLAP « 16 » over the touchable « माइक 15:28:43 · बज रहा है » (11 x 20 dp)
+#84 LAYOUT OVERLAP « किक लूप » over the touchable « ड्रम्स · F · खाली » (19 x 22 dp)
+#84 LAYOUT OVERLAP « Clap » over the touchable « ड्रम्स · F · खाली » (36 x 19 dp)
+#84 LAYOUT OVERLAP « 2 बीट » over the touchable « ड्रम्स · F · खाली » (30 x 4 dp)
+#84 LAYOUT OVERLAP « 2 बीट » over the touchable « ड्रम्स · G · खाली » (30 x 10 dp)
+#84 LAYOUT OVERLAP « Acid 303 लूप » over the touchable « Acid 303 · F · खाली » (58 x 25 dp)
+#84 LAYOUT OVERLAP « Acid 303 लूप » over the touchable « Acid 303 · G · खाली » (58 x 8 dp)
+#84 LAYOUT OVERLAP « 4 बार » over the touchable « Acid 303 · G · खाली » (30 x 4 dp)
+#84 LAYOUT OVERLAP « बेस लूप » over the touchable « सिंथ · F · खाली » (48 x 22 dp)
+#84 LAYOUT OVERLAP « 2 बार » over the touchable « सिंथ · G · खाली » (29 x 11 dp)
+#84 LAYOUT OVERLAP « Kick » over the touchable « समेटो » (35 x 19 dp)
+#84 LAYOUT OVERLAP « एक बार » over the touchable « समेटो » (40 x 6 dp)
+#84 LAYOUT OVERLAP « Snare » over the touchable « समेटो » (46 x 19 dp)
+#84 LAYOUT OVERLAP « Snare » over the touchable « “पैड्स” क्या है? » (15 x 19 dp)
+#84 LAYOUT OVERLAP « एक बार » over the touchable « “पैड्स” क्या है? » (12 x 6 dp)
+#84 LAYOUT CONTRAST « पैड्स » 3.61:1 (needs 4.5:1, 14 sp)
+#84 > touche 80 1060
+#84 DOIGT live_full_pad_12 « पैड 13 · खाली »
+#85 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 06f6812536 | project=p-d5a7e6cd no tuto
+#85 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#85 > touche 294 1182
+#85 DOIGT live_chooser_app « ऐप के साउंड »
+#85 DIALOGUE 0.3 s
+#86 ROUTE dialogue:library | MODE pro | EMPREINTE 31ddc633af | project=p-d5a7e6cd no tuto
+#86 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#86 LAYOUT OVERLAP « ? » over the touchable « Snare · तैयार » (7 x 15 dp)
+#86 > touche 82 358
+#86 DOIGT library_kind_kick « Kicks »
+#86 DIALOGUE 0.2 s
+#87 ROUTE dialogue:library | MODE pro | EMPREINTE 0f08937d07 | project=p-d5a7e6cd no tuto
+#87 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#87 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#87 > touche 294 749
+#87 DOIGT library_folder_Autres sons du kit « किट के बाकी साउंड »
+#87 DIALOGUE 0.3 s
+#88 ROUTE dialogue:library | MODE pro | EMPREINTE 1e0d66f022 | project=p-d5a7e6cd no tuto
+#88 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#88 > touche 468 607
+#88 DOIGT library_sound_use_0 « लगाओ »
+#88 DIALOGUE 0.3 s
+#89 ROUTE live_pads_full | MODE pro | EMPREINTE c9b04554d0 | project=p-d5a7e6cd no tuto
+#89 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#89 LAYOUT CONTRAST « 2 बीट » 3.83:1 (needs 4.5:1, 13 sp)
+#89 > appui-long 80 1060
+#89 DOIGT live_full_pad_12 « Snare · तैयार »
+#90 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 57344201b4 | project=p-d5a7e6cd no tuto
+#90 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#90 LAYOUT OVERLAP « अभी: Snare » over the touchable « पैनल बंद करें » (70 x 20 dp)
+#90 > touche 110 1212
+#90 DOIGT live_chooser_settings «  सेट करो »
+#91 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e17b842880 | project=p-d5a7e6cd no tuto
+#91 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#91 > touche 540 42
+#91 DOIGT live_record « परफ़ॉर्मेंस रिकॉर्ड करो »
+#92 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 9442bf4a92 | project=p-d5a7e6cd no tuto
+#92 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#92 LAYOUT OVERLAP « + » over « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » (16 x 30 dp)
+#92 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « ड्रम्स · A · खाली » (75 x 4 dp)
+#92 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « Acid 303 · A · खाली » (104 x 4 dp)
+#92 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « सिंथ · A · खाली » (71 x 4 dp)
+#92 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « ड्रम्स · B · बज रहा है » (75 x 30 dp)
+#92 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « Acid 303 · B · खाली » (104 x 30 dp)
+#92 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « सिंथ · B · खाली » (71 x 30 dp)
+#92 > touche 424 1029
+#92 DOIGT live_done « हो गया »
+#93 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 295c95751f | project=p-d5a7e6cd no tuto
+#93 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 16 jouent en boucle.
+#93 LAYOUT CONTRAST « एक बार » 4.40:1 (needs 4.5:1, 10 sp)
+#93 > touche 98 921
+#93 DOIGT live_pad_12 « Snare »
+#94 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE d39e507889 | project=p-d5a7e6cd no tuto
+#94 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 13, 16 jouent en boucle.
+#94 > touche 174 606
+#94 DOIGT live_stop_drums « ट्रैक रोको »
+#95 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 12fdd2a725 | project=p-d5a7e6cd no tuto
+#95 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 13, 16 jouent en boucle.
+#95 LAYOUT OVERLAP « तुम्हारा पहला लूप चल रहा है। वहाँ आवाज़ जोड़ने के लिए किसी बिंदु पर टैप करो। » over the touchable « ड्रम्स · B · तैयार » (75 x 30 dp)
+#95 > attends 3
+#96 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a0ccbdfa03 | project=p-d5a7e6cd no tuto
+#96 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 13, 16 jouent en boucle.
+#96 > touche 174 502
+#96 DOIGT live_pad_drums_1 « ड्रम्स · B · तैयार »
+#97 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 9cc58f1601 | project=p-d5a7e6cd no tuto
+#97 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 13, 16 jouent en boucle.
+#97 > attends 3
+#98 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE d969ab780c | project=p-d5a7e6cd no tuto
+#98 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 13, 16 jouent en boucle.
+#98 > touche 526 210
+#98 DOIGT live_take_end « ■ अंत »
+#99 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 381d23ee97 | project=p-d5a7e6cd no tuto
+#99 SON Son : la musique du projet joue en boucle ; les pads live 1, 2, 3, 13, 16 jouent en boucle.
+#99 LAYOUT OVERLAP « समझ गया » floats over the touchable « फ़ुल स्क्रीन » (75 x 34 dp)
+#99 > touche 346 210
+#99 DOIGT live_take_listen « सुनो »
+#100 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 89c1771bb4 | project=p-d5a7e6cd no tuto
+#100 SON Son : le morceau joue (partie « A »).
+#100 > touche 497 1044
+#100 DOIGT notice_close « समझ गया »
+#101 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 556ae89cf0 | project=p-d5a7e6cd no tuto
+#101 SON Son : le morceau joue (partie « A »).
+#101 > touche 123 42
+#101 DOIGT live_play « रोको »
+#102 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE ca7d98f7f9 | project=p-d5a7e6cd no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 163 1029
+#102 DOIGT live_edit « पैड्स सेट करो »
+#103 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE db7888fb59 | project=p-d5a7e6cd no tuto
+#103 SON Son : rien ne joue.
+#103 > glisse 400 800 400 1080
+#103 DOIGT rien
+#104 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c40a044775 | project=p-d5a7e6cd no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT CONTRAST « 2 बार » 1.48:1 (needs 4.5:1, 14 sp)
+#104 > touche 42 42
+#104 DOIGT live_back
+#105 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE a88b7f5e5f | project=p-d5a7e6cd no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 48 1062
+#105 DOIGT thumb_projects « मेरे प्रोजेक्ट »
+#106 ROUTE dialogue:projects | MODE pro | EMPREINTE e770494aa0 | project=p-d5a7e6cd no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 73 54
+#106 DOIGT projects_back «  होम »
+#107 ROUTE launch | MODE pro | EMPREINTE aee813b181 | project=p-d5a7e6cd no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 294 1010
+#107 DOIGT launch_padlive « Pad Live »
+#108 ROUTE padlive | MODE pro | EMPREINTE 66b21de9c6 | project=p-d5a7e6cd no tuto
+#108 SON Son : rien ne joue.
+#108 LAYOUT OVERLAP « A » over « C » (10 x 5 dp)
+#108 LAYOUT OVERLAP « और » over the touchable « ड्रम्स, लूप, तैयार, पैड C1 » (22 x 20 dp)
+#108 LAYOUT OVERLAP « A » over the touchable « पेज C » (11 x 15 dp)
+#108 LAYOUT OVERLAP « 124 » over the touchable « प्रो मोड। मोड बदलने के लिए छुओ। मोड बदलो » (34 x 24 dp)
+#108 LAYOUT OVERLAP « BPM » over the touchable « प्रो मोड। मोड बदलने के लिए छुओ। मोड बदलो » (29 x 16 dp)
+#108 LAYOUT OVERLAP « ? » over the touchable « पूरा गाना नहीं, सिर्फ़ ये पार्ट लूप करो  » (7 x 15 dp)
+#108 LAYOUT CONTRAST « और » 1.21:1 (needs 4.5:1, 14 sp)
+#108 LAYOUT CONTRAST « A » 1.28:1 (needs 3.0:1, 14 sp)
+#108 > appui-long 461 788
+#108 DOIGT padlive_pad_47 « सायरन, होल्ड, तैयार, पैड C16 »
+#109 ROUTE padlive | MODE pro | EMPREINTE 66b21de9c6 | project=p-d5a7e6cd no tuto
+#109 SON Son : rien ne joue.
+#109 > attends 1
+#110 ROUTE padlive | MODE pro | EMPREINTE 66b21de9c6 | project=p-d5a7e6cd no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 205 442
+#110 DOIGT padlive_pad_37 « खाली, पैड C6 »
+#111 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 1776204a84 | project=p-d5a7e6cd no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 502 164
+#111 DOIGT padlive_pick_close « बंद करो »
+#112 ROUTE padlive | MODE pro | EMPREINTE 66b21de9c6 | project=p-d5a7e6cd no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 247 1167
+#112 DOIGT padlive_played « जो बजा रहा हूँ, रिकॉर्ड करो »
+#113 ROUTE padlive | MODE pro | EMPREINTE 129873386b | project=p-d5a7e6cd no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 77 269
+#113 DOIGT padlive_pad_32 « ड्रम्स, लूप, तैयार, पैड C1 »
+#114 ROUTE padlive | MODE pro | EMPREINTE 52b1e49b1e | project=p-d5a7e6cd no tuto
+#114 SON Son : le pad live 33 joue en boucle.
+#114 LAYOUT OVERLAP « और » over the touchable « ड्रम्स, लूप, बज रहा है, पैड C1 » (22 x 20 dp)
+#114 > touche 77 615
+#114 DOIGT padlive_pad_40 « हॉर्न, हिट, तैयार, पैड C9 »
+#115 ROUTE padlive | MODE pro | EMPREINTE 88f67519da | project=p-d5a7e6cd no tuto
+#115 SON Son : le pad live 41 (« Klaxon ») a joué une fois ; le pad live 33 joue en boucle.
+#115 > touche 247 1167
+#115 DOIGT padlive_played « 2 बार · खत्म करने के लिए टैप करो »
+#116 ROUTE dialogue:padlive_take_sheet | MODE pro | EMPREINTE 47c5fe88d1 | project=p-d5a7e6cd no tuto
+#116 SON Son : le pad live 33 joue en boucle.
+#116 LAYOUT OVERLAP « तुम्हारी टेक: 2 बार » over the touchable « पैनल बंद करें » (152 x 31 dp)
+#116 LAYOUT OVERLAP « इसे कहाँ रखें? यह गाने के टेम्पो पर लूप में बजेगी। » over the touchable « पैनल बंद करें » (246 x 20 dp)
+#116 LAYOUT OVERLAP « खाली पैड C6 पर » over the touchable « पैनल बंद करें » (93 x 20 dp)
+#116 LAYOUT OVERLAP « Live के एक ब्लॉक में » over the touchable « पैनल बंद करें » (114 x 20 dp)
+#116 LAYOUT OVERLAP « फेंक दो » over the touchable « पैनल बंद करें » (38 x 20 dp)
+#116 > touche 294 1032
+#116 DOIGT padlive_take_pad « खाली पैड C6 पर »
+#117 ROUTE padlive | MODE pro | EMPREINTE 78551fcc4a | project=p-d5a7e6cd no tuto
+#117 SON Son : le pad live 33 joue en boucle.
+#117 > touche 205 442
+#117 DOIGT padlive_pad_37 « मेरी टेक 1, लूप, तैयार, पैड C6 »
+#118 ROUTE padlive | MODE pro | EMPREINTE c603a06d5a | project=p-d5a7e6cd no tuto
+#118 SON Son : les pads live 33, 38 jouent en boucle.
+#118 > touche 66 1167
+#118 DOIGT padlive_stop_all « सब रोको »
+#119 ROUTE padlive | MODE pro | EMPREINTE 7b1fe0d1d3 | project=p-d5a7e6cd no tuto
+#119 SON Son : rien ne joue.
+#119 > fin
+#119 BENCH-VERDICT ok where=seat.fin
+#119 FIN : fin

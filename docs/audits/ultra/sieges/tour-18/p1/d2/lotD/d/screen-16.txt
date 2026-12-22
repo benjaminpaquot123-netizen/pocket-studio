@@ -1,0 +1,35 @@
+Écran 16 (616x1371)
+icône − @ 135,48
+texte « 120 Tempo » @ 210,48
+icône + @ 285,48
+bouton ■ [sélectionné] @ 375,48
+texte « REC » @ 462,48
+icône (carré dans un rond) « Tout couper » @ 551,48
+icône ← @ 45,48
+texte « Touche : jouer · appui long : changer » @ 196,135
+icône − @ 476,135
+icône + @ 565,135
+texte « Pads » @ 413,135
+texte « 8 » @ 520,135
+icône ◎ [allumé] @ 158,309
+texte « Batterie 1 » @ 158,321
+texte « 1 temps » @ 158,354
+dessin « Pad 2 · vide » @ 457,309
+texte « + » @ 458,309
+dessin « Pad 3 · vide » @ 158,567
+texte « + » @ 159,567
+dessin « Pad 4 · vide » @ 457,567
+texte « + » @ 458,567
+dessin « Pad 5 · vide » @ 158,825
+texte « + » @ 159,825
+dessin « Pad 6 · vide » @ 457,825
+texte « + » @ 458,825
+dessin « Pad 7 · vide » @ 158,1083
+texte « + » @ 159,1083
+dessin « Pad 8 · vide » @ 457,1083
+texte « + » @ 458,1083
+bouton (curseurs) « Effets live » ⌃ @ 308,1260
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

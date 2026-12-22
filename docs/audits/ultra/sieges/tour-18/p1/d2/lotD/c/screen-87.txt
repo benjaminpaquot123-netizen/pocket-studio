@@ -1,0 +1,24 @@
+Écran 87 (588x1278)
+texte « साउंड बदलो » @ 103,35
+icône ■ @ 474,49
+icône ✕ @ 546,49
+texte « लाइव पैड 13 के लिए » @ 97,71
+titre « नए साउंड » @ 267,145
+texte « 84 » @ 519,145
+texte « नए पैक: 31 · अपडेट: 53 (337.9 MB)। » @ 203,190
+bouton « सब पूरा करो » @ 294,253
+onglet ◎ « Kicks » [sélectionné] @ 82,358
+onglet ○ « Snares » @ 226,358
+onglet (main) « Claps » @ 370,358
+onglet (points en rond) « Closed hi-hats » [coupé] @ 507,358
+titre « साउंड्स » @ 93,445
+champ (loupe) « साउंड ढूँढो (snare, conga, सायरन…) » contenu «  » @ 294,535
+bouton (neuf points) « इनबिल्ट साउंड 2 साउंड » › @ 294,650
+bouton (neuf points) « किट के बाकी साउंड 14 साउंड » › @ 294,749
+bouton (cotillons) « पार्टी 22 साउंड » › @ 294,848
+bouton (éclair) « Techno 9 साउंड » › @ 294,947
+bouton ♪ « बाकी 23 साउंड » › @ 294,1046
+texte « किसी साउंड पर ☆ दबाओ, वो “फ़ेवरेट” में मिल जाएगा। » @ 233,1115
+texte « सुनने के लिए किसी साउंड पर टैप करो, उसे लाइव पैड 13 पर लगाने के लिए “लगाओ”। » @ 294,1168
+titre « साउंड पैक » [coupé] @ 124,1269
+bouton « ? » [coupé] @ 185,1269

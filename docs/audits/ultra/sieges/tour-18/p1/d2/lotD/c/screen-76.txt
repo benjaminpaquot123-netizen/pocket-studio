@@ -1,0 +1,66 @@
+Écran 76 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « 57.4 बार » @ 447,42
+texte « REC » @ 540,42
+icône (flèches en boucle) « A लूप में बार 1/1 » [désactivé] @ 81,126
+bouton « ? » @ 543,126
+texte « ड्रम्स · ब्लॉक B: बजाओ, फिर रोकने के लिए खाने को फिर छुओ। » @ 256,204
+texte « ■ अंत » @ 523,204
+icône − @ 452,285
+icône + @ 540,285
+texte « खाने » @ 396,285
+texte « 8 » @ 496,285
+bouton « यहाँ लॉन्च करो 1 बार » @ 113,285
+bouton « ? » @ 236,285
+texte « ड्रम्स » @ 174,349
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 174,385
+texte « Acid 303 » @ 336,349
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 336,385
+texte « सिंथ » @ 498,349
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 498,385
+bouton « ? » @ 51,369
+bouton « A » @ 51,439
+dessin @ 174,439
+dessin « Acid 303 · A · खाली » @ 336,439
+dessin @ 498,439
+bouton « B » @ 51,490
+bouton « REC » @ 174,490
+dessin « Acid 303 · B · खाली » @ 336,490
+dessin @ 498,490
+bouton « C » @ 51,541
+dessin @ 174,541
+dessin « Acid 303 · C · खाली » @ 336,541
+dessin @ 498,541
+bouton « ■ सब » @ 51,606
+bouton « ■ » @ 174,606
+bouton « ■ » @ 336,606
+bouton « ■ » @ 498,606
+texte « ब्लॉक्स » @ 56,693
+texte « पैड्स » @ 129,693
+texte « इफ़ेक्ट्स » @ 211,693
+bouton « नोट्स » [sélectionné] @ 293,693
+texte « Acid 303 » @ 371,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+texte « पैड बजाओ: वे खाने में जाते हैं। रोकने के लिए उसे फिर छुओ। » @ 224,751
+bouton « Kick » @ 81,825
+bouton « Kick 2 » @ 222,825
+bouton « Snare » @ 364,825
+bouton « Snare 2 » @ 506,825
+bouton « Clap » @ 81,930
+bouton « Hi-hat » @ 222,930
+bouton « Open hi-hat » @ 364,930
+bouton « Low tom » @ 506,930
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

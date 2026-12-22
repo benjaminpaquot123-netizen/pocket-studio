@@ -1,0 +1,79 @@
+Écran 104 (588x1278)
+icône ← @ 42,42
+bouton ▶ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ रुका हुआ » @ 447,42
+texte « REC » @ 540,42
+texte « A बार 1/9 » [désactivé] @ 81,126
+bouton « ? » @ 543,126
+texte « रद्द करो » @ 243,210
+texte « सुनो » @ 346,210
+texte « वर्ज़न » @ 445,210
+texte « गाना लिखा गया: 3 पार्ट, 0 सेटिंग » @ 99,210
+icône ✕ @ 537,210
+bouton « यहाँ लॉन्च करो 1 बार » @ 113,297
+icône − @ 452,297
+icône + @ 540,297
+texte « खाने » @ 396,297
+texte « 8 » @ 496,297
+bouton « ? » @ 236,297
+texte « ड्रम्स » @ 153,361
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 153,397
+texte « Acid 303 » @ 274,361
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 274,397
+texte « सिंथ » @ 395,361
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 395,397
+texte « लाइव पैड्स » @ 516,361
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 516,397
+bouton « ? » @ 51,381
+bouton « A » @ 51,451
+dessin @ 153,451
+dessin « Acid 303 · A · खाली » @ 274,451
+dessin @ 395,451
+dessin @ 516,451
+bouton « B » @ 51,502
+dessin @ 153,502
+dessin « Acid 303 · B · खाली » @ 274,502
+dessin @ 395,502
+dessin @ 516,502
+bouton « C » [coupé] @ 51,549
+dessin [coupé] @ 153,549
+dessin « Acid 303 · C · खाली » [coupé] @ 274,549
+dessin [coupé] @ 395,549
+dessin [coupé] @ 516,549
+bouton « ■ सब » @ 51,606
+bouton « ■ » @ 153,606
+bouton « ■ » @ 274,606
+bouton « ■ » @ 395,606
+bouton « ■ » @ 516,606
+texte « ब्लॉक्स » @ 56,693
+bouton « पैड्स » [sélectionné] @ 129,693
+texte « इफ़ेक्ट्स » @ 211,693
+texte « नोट्स » @ 293,693
+texte « Acid 303 » @ 371,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+bouton (notes sur une pile) «   साउंड लाइब्रेरी » [coupé] @ 294,762
+bouton (étincelles) «  जनरेट करो » @ 163,838
+bouton (feuille et flèche) «  डिवाइस से » @ 424,838
+texte « “जनरेट करो” एक वाक्य से लूप बनाता है (साउंड्स › वोकल्स › जनरेट करो), फिर उसे किसी ख़ाली लाइव पैड पर रखता है। » @ 294,910
+bouton « लूप » [sélectionné] @ 78,982
+bouton « एक बार » @ 182,982
+bouton « ? » @ 269,982
+texte « हर इतने में फिर शुरू: » @ 111,1040
+bouton « 1 बीट » [coupé] @ 86,1082
+bouton « 2 बीट » [coupé] @ 191,1082
+bouton « 1 बार » [coupé, sélectionné] @ 295,1082
+bouton « 2 बार » [coupé] @ 398,1082
+bouton « 4 बार » [coupé] @ 502,1082
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

@@ -1,0 +1,33 @@
+Écran 38 (588x1278)
+dessin @ 294,36
+texte « パート 17 · C · ドロップ » @ 197,97
+texte « 閉じる » @ 513,113
+texte « 5 小節 » @ 55,137
+texte « 曲の中で何度も戻ってきます (6)。変更: » @ 212,183
+bouton (étincelles) « このパートだけ » @ 156,256
+bouton (crayon) « 6 個すべて » @ 432,256
+bouton (barres de son) « 最後にフィル » @ 156,355
+bouton ❚❚ « 後にブレイク · 4小節 » @ 432,355
+bouton ❚❚ « 後にブレイク · 8小節 » @ 156,454
+bouton (courbe qui monte) « 前にビルドアップ · 4小節 » @ 432,454
+bouton (courbe qui monte) « 前にビルドアップ · 8小節 » @ 156,554
+bouton (haut-parleur et ondes) « フェードイン » @ 432,554
+bouton (haut-parleur et une onde) « フェードアウト » @ 156,654
+bouton (drapeau) « エンディングを追加 » @ 432,654
+bouton + « Aメロを追加 » @ 156,753
+texte « エネルギー：3 » @ 93,825
+bouton « 1 · パッド » @ 93,892
+bouton « 2 · ＋ベース » @ 253,892
+bouton « 3 · ＋ドラム » [sélectionné] @ 426,892
+bouton « 4 · 全開 » @ 85,973
+texte « 長さ » @ 45,1039
+champ « 小節 » contenu « 5 » @ 364,1119
+icône ✕ @ 411,1126
+icône − @ 60,1119
+icône + @ 141,1119
+texte « ×2 » @ 229,1119
+texte « OK » [désactivé] @ 499,1119
+texte « パート » @ 55,1198
+icône (crayon) « 名前を変更 » [coupé] @ 112,1253
+icône ↑ « 上へ移動 » [coupé] @ 283,1253
+icône ↓ « 下へ移動 » [coupé] @ 444,1253

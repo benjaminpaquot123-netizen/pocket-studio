@@ -1,0 +1,69 @@
+Écran 2 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « पैक… » [désactivé] @ 323,135
+bouton ★ « चुनौती » @ 532,135
+bouton « ? » @ 465,135
+bouton @ 77,269
+texte « + » @ 77,270
+bouton @ 205,269
+texte « + » @ 205,270
+bouton @ 333,269
+texte « + » @ 333,270
+bouton @ 461,269
+texte « + » @ 461,270
+bouton @ 77,442
+texte « + » @ 77,443
+bouton @ 205,442
+texte « + » @ 205,443
+bouton @ 333,442
+texte « + » @ 333,443
+bouton @ 461,442
+texte « + » @ 461,443
+bouton @ 77,615
+texte « + » @ 77,616
+bouton @ 205,615
+texte « + » @ 205,616
+bouton @ 333,615
+texte « + » @ 333,616
+bouton @ 461,615
+texte « + » @ 461,616
+bouton @ 77,788
+texte « + » @ 77,789
+bouton @ 205,788
+texte « + » @ 205,789
+bouton @ 333,788
+texte « + » @ 333,789
+bouton @ 461,788
+texte « + » @ 461,789
+texte « बजाने को तैयार पैड्स बन रहे हैं… » @ 144,938
+bouton « ? » @ 149,989
+texte « लाइव इफ़ेक्ट्स » @ 73,989
+texte « दबाकर रखो » @ 524,989
+bouton @ 106,1068
+texte « फ़िल्टर » @ 106,1056
+texte « नीचा ↔ ऊँचा » @ 106,1083
+bouton @ 294,1068
+texte « Echo » @ 294,1056
+texte « निकलते समय » @ 294,1083
+bouton @ 482,1068
+texte « रोल » @ 482,1056
+texte « 1/16 » @ 482,1083
+bouton ■ « सब रोको » @ 66,1167
+bouton « जो बजा रहा हूँ, रिकॉर्ड करो » @ 247,1167
+bouton ⋯ « और » @ 503,1167
+bouton « ? » @ 402,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

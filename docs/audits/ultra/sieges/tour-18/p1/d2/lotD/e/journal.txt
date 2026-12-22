@@ -1,0 +1,724 @@
+#0 SIEGE lang=es device=phone411 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=369.2 travail=oui vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE a9984ba825 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 499
+#1 DOIGT launch_new « Nueva canción »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 8f0ea6c6d5 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 927
+#2 DOIGT start_empty « Empiezo de cero »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE b0c770101d | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 969
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8b9ae574a6 | project=p-5661922e no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 459 183
+#4 DOIGT track_0 « Sinte »
+#5 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6ac686a8af | project=p-5661922e no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT TARGET « Do 3 Do Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Re 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Mi 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Fa 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Sol 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « La 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Si 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Do 4 Do Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Re 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Mi 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Fa 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Sol 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « La 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Si 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#5 LAYOUT TARGET « Do# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « Re# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « Fa# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « Sol# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « La# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « Do# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « Re# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « Fa# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « Sol# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 LAYOUT TARGET « La# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#5 > touche 109 618
+#5 DOIGT chord_keys « Acordes »
+#6 ROUTE synth/tab_Sons | MODE pro | EMPREINTE eec1029eb6 | project=p-5661922e no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 61 930
+#6 DOIGT key_60 « Do 3 »
+#7 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d4d6b6ce2b | project=p-5661922e no tuto
+#7 SON Son : 3 notes du synthé.
+#7 > glisse 20 1000 20 450
+#7 DOIGT rien
+#8 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6acbd4ee9a | project=p-5661922e no tuto
+#8 SON Son : rien ne joue.
+#8 > glisse 20 1000 20 350
+#8 DOIGT rien
+#9 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 905f64c2e1 | project=p-5661922e no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « Asa: desliza hacia abajo para cerrar Guardar el teclado » 379 x 4 dp (touch 379 x 48)
+#9 LAYOUT TARGET « Si 4 Reproducir » 21 x 120 dp (touch 48 x 120)
+#9 LAYOUT TARGET « Do# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « Re# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « Fa# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « Sol# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « La# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « Do# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « Re# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « Fa# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « Sol# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 LAYOUT TARGET « La# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#9 > glisse 20 300 20 1050
+#9 DOIGT rien
+#10 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 26bb13b4a7 | project=p-5661922e no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « Sample » 2.78:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT CONTRAST « Instrumentos reales » 2.16:1 (needs 4.5:1, 14 sp)
+#10 > glisse 20 300 20 1050
+#10 DOIGT rien
+#11 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2ae7e0fef6 | project=p-5661922e no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 213 324
+#11 DOIGT mode_notes « Notas »
+#12 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8d570dff9a | project=p-5661922e no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT TARGET « Mi4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Re#4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Re4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Do#4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#12 > touche 109 879
+#12 DOIGT chord_mode « Acordes »
+#13 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 094513fa8b | project=p-5661922e no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 160 1056
+#13 DOIGT rien
+#14 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0cd2d4af42 | project=p-5661922e no tuto
+#14 SON Son : 3 notes du synthé.
+#14 > glisse 20 1000 20 400
+#14 DOIGT rien
+#15 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bf05aad2d1 | project=p-5661922e no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT TARGET « Do4 Do4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Si3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « La#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « La3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Sol#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Sol3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Fa#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Fa3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Mi3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Re#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Re3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Do#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Do3 Do3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « Si2 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 LAYOUT TARGET « La#2 Reproducir » 36 x 20 dp (touch 48 x 48)
+#15 > glisse 20 1000 20 300
+#15 DOIGT rien
+#16 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0147ff81d9 | project=p-5661922e no tuto
+#16 SON Son : rien ne joue.
+#16 > glisse 20 1000 20 350
+#16 DOIGT rien
+#17 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7059e6e47b | project=p-5661922e no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 457 529
+#17 DOIGT scale_Minor « Menor »
+#18 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 12d6d02fdb | project=p-5661922e no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 229 1013
+#18 DOIGT make_chords « Acordes »
+#19 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c0514158a5 | project=p-5661922e no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « Acordes » 4.09:1 (needs 4.5:1, 14 sp)
+#19 > glisse 20 900 20 500
+#19 DOIGT rien
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b8aaa2a868 | project=p-5661922e no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 292 781
+#20 DOIGT arp_Up « ↑ »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a4b5ef735a | project=p-5661922e no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 556 879
+#21 DOIGT rien
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a4b5ef735a | project=p-5661922e no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 208 865
+#22 DOIGT dans:synth « 1/8 »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3be08ec978 | project=p-5661922e no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 313 949
+#23 DOIGT strum_3 « Ligero »
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bf2e187aa6 | project=p-5661922e no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 568 42
+#24 DOIGT top_play « Reproducir esta parte »
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f6144fc456 | project=p-5661922e no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 528 186
+#25 DOIGT track_sound_0 « Cambiar el sonido de Sinte »
+#26 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE ee92b48da6 | project=p-5661922e no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 LAYOUT OVERLAP « Sonido de: Sinte » over the touchable « Cerrar panel » (173 x 28 dp)
+#26 LAYOUT OVERLAP « Cerrar » over the touchable « Cerrar panel » (43 x 20 dp)
+#26 LAYOUT OVERLAP « Toca un sonido: sustituye al de esta pista en toda la canción. » over the touchable « Cerrar panel » (367 x 18 dp)
+#26 LAYOUT OVERLAP « Bajos » over the touchable « Cerrar panel » (43 x 24 dp)
+#26 LAYOUT OVERLAP « Bajo redondo » over the touchable « Cerrar panel » (90 x 17 dp)
+#26 LAYOUT OVERLAP « Sierra · sostenido » over the touchable « Cerrar panel » (105 x 16 dp)
+#26 LAYOUT OVERLAP « Bajo sub » over the touchable « Cerrar panel » (59 x 17 dp)
+#26 LAYOUT OVERLAP « Triángulo · sostenido » over the touchable « Cerrar panel » (126 x 16 dp)
+#26 LAYOUT OVERLAP « Bajo reese » over the touchable « Cerrar panel » (70 x 17 dp)
+#26 LAYOUT OVERLAP « Reese moderno » over the touchable « Cerrar panel » (105 x 17 dp)
+#26 LAYOUT OVERLAP « Sierra · 5 voces · sostenido » over the touchable « Cerrar panel » (162 x 16 dp)
+#26 LAYOUT OVERLAP « Bajo wobble » over the touchable « Cerrar panel » (83 x 17 dp)
+#26 LAYOUT OVERLAP « Bajo que habla » over the touchable « Cerrar panel » (99 x 17 dp)
+#26 LAYOUT OVERLAP « Bajo growl » over the touchable « Cerrar panel » (71 x 17 dp)
+#26 LAYOUT OVERLAP « Sierra · 3 voces · sostenido » over the touchable « Cerrar panel » (163 x 16 dp)
+#26 LAYOUT OVERLAP « Reese DnB » over the touchable « Cerrar panel » (72 x 17 dp)
+#26 LAYOUT OVERLAP « Bajo riddim » over the touchable « Cerrar panel » (77 x 17 dp)
+#26 LAYOUT OVERLAP « Cuadrado · sostenido » over the touchable « Cerrar panel » (127 x 16 dp)
+#26 LAYOUT OVERLAP « Bajo neuro » over the touchable « Cerrar panel » (72 x 17 dp)
+#26 LAYOUT OVERLAP « Sub puro » over the touchable « Cerrar panel » (61 x 17 dp)
+#26 > touche 60 237
+#26 DOIGT synth_sounds_back
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE cb4a2fe41d | project=p-5661922e no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 LAYOUT OVERLAP « Buscar un sonido (caja, conga, sirena…) » over the touchable « Cerrar panel » (233 x 48 dp)
+#27 LAYOUT OVERLAP « 16 sonidos » over the touchable « Cerrar panel » (64 x 18 dp)
+#27 LAYOUT OVERLAP « Leads » over the touchable « Cerrar panel » (47 x 24 dp)
+#27 LAYOUT OVERLAP « 6 sonidos » over the touchable « Cerrar panel » (59 x 18 dp)
+#27 LAYOUT OVERLAP « Pads » over the touchable « Cerrar panel » (38 x 24 dp)
+#27 LAYOUT OVERLAP « 4 sonidos » over the touchable « Cerrar panel » (59 x 18 dp)
+#27 LAYOUT OVERLAP « Pluck » over the touchable « Cerrar panel » (43 x 24 dp)
+#27 LAYOUT OVERLAP « Teclados » over the touchable « Cerrar panel » (70 x 24 dp)
+#27 LAYOUT OVERLAP « 2 sonidos » over the touchable « Cerrar panel » (59 x 18 dp)
+#27 LAYOUT OVERLAP « Efectos » over the touchable « Cerrar panel » (58 x 24 dp)
+#27 LAYOUT OVERLAP « Al azar » over the touchable « Cerrar panel » (48 x 20 dp)
+#27 LAYOUT OVERLAP « Guardar este sonido » over the touchable « Cerrar panel » (87 x 40 dp)
+#27 LAYOUT OVERLAP « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » over the touchable « Cerrar panel » (362 x 36 dp)
+#27 LAYOUT OVERLAP « INSTRUMENTOS REALES » over the touchable « Cerrar panel » (167 x 16 dp)
+#27 LAYOUT OVERLAP « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » over the touchable « Cerrar panel » (372 x 36 dp)
+#27 LAYOUT OVERLAP « Piano de cola » over the touchable « Cerrar panel » (91 x 17 dp)
+#27 LAYOUT OVERLAP « Para descargar: 11 MB » over the touchable « Cerrar panel » (130 x 16 dp)
+#27 LAYOUT OVERLAP « Piano de concierto » over the touchable « Cerrar panel » (126 x 17 dp)
+#27 LAYOUT OVERLAP « Para descargar: 16 MB » over the touchable « Cerrar panel » (133 x 13 dp)
+#27 > touche 308 574
+#27 DOIGT synth_sounds_folder_Nappes « Pads »
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 5bc2ddb6c3 | project=p-5661922e no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 LAYOUT OVERLAP « Pad » over the touchable « Cerrar panel » (26 x 17 dp)
+#28 LAYOUT OVERLAP « Sierra · sube despacio » over the touchable « Cerrar panel » (133 x 16 dp)
+#28 LAYOUT OVERLAP « Pad cálido » over the touchable « Cerrar panel » (71 x 17 dp)
+#28 LAYOUT OVERLAP « Triángulo · sube despacio » over the touchable « Cerrar panel » (154 x 16 dp)
+#28 LAYOUT OVERLAP « Acordes future bass » over the touchable « Cerrar panel » (136 x 17 dp)
+#28 LAYOUT OVERLAP « Sierra · 7 voces · sostenido » over the touchable « Cerrar panel » (162 x 16 dp)
+#28 LAYOUT OVERLAP « Cuerdas » over the touchable « Cerrar panel » (56 x 17 dp)
+#28 LAYOUT OVERLAP « Para descargar: 16 MB » over the touchable « Cerrar panel » (133 x 16 dp)
+#28 LAYOUT OVERLAP « Para descargar: 9 MB » over the touchable « Cerrar panel » (127 x 16 dp)
+#28 LAYOUT OVERLAP « Cuerdas pizzicato » over the touchable « Cerrar panel » (122 x 17 dp)
+#28 LAYOUT OVERLAP « Para descargar: 2 MB » over the touchable « Cerrar panel » (127 x 16 dp)
+#28 > touche 308 427
+#28 DOIGT synth_sounds_23 « Pad cálido »
+#28 DIALOGUE 0.3 s
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1f375b1678 | project=p-5661922e no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT OVERLAP « Mi proyecto 1 » over « Sonido nuevo: Pad cálido » (102 x 11 dp)
+#29 LAYOUT OVERLAP « Guardado » over « Sonido nuevo: Pad cálido » (61 x 9 dp)
+#29 LAYOUT OVERLAP « Pro » over « Sonido nuevo: Pad cálido » (6 x 20 dp)
+#29 LAYOUT OVERLAP « Mi proyecto 1 » over the touchable « Cerrar » (104 x 19 dp)
+#29 LAYOUT OVERLAP « Guardado » over the touchable « Cerrar » (61 x 18 dp)
+#29 LAYOUT OVERLAP « Pro » over the touchable « Cerrar » (24 x 20 dp)
+#29 LAYOUT OVERLAP « A » over the touchable « Cerrar » (11 x 20 dp)
+#29 LAYOUT OVERLAP « esta parte » over the touchable « Cerrar » (43 x 13 dp)
+#29 LAYOUT OVERLAP « Sonido nuevo: Pad cálido » over the touchable « Modo Pro. Toca para cambiar de modo. Cam » (18 x 20 dp)
+#29 LAYOUT OVERLAP « Cancelar » over the touchable « Detener Detener » (28 x 20 dp)
+#29 LAYOUT CONTRAST « esta parte » 3.35:1 (needs 4.5:1, 11 sp)
+#29 LAYOUT CONTRAST « Cancelar » 3.63:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT LABEL « done_bar » touchable without text nor description
+#29 > touche 432 186
+#29 DOIGT track_0 « Pad cálido »
+#30 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 570bc3b520 | project=p-5661922e no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > retour
+#30 RETOUR
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c0f54ea3a6 | project=p-5661922e no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 307 1235
+#31 DOIGT tab_Mix « Mix »
+#32 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 40b3e8b7d6 | project=p-5661922e no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#32 > touche 324 275
+#32 DOIGT strip_more_2 « Pad cálido »
+#33 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 6c1de0ca6f | project=p-5661922e no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT OVERLAP « Pad cálido » over the touchable « Cerrar panel » (109 x 28 dp)
+#33 LAYOUT OVERLAP « Mudo » over the touchable « Cerrar panel » (39 x 20 dp)
+#33 LAYOUT OVERLAP « Solo » over the touchable « Cerrar panel » (31 x 20 dp)
+#33 LAYOUT OVERLAP « Volumen » over the touchable « Cerrar panel » (66 x 24 dp)
+#33 LAYOUT OVERLAP « +0,0 dB » over the touchable « Cerrar panel » (54 x 17 dp)
+#33 LAYOUT OVERLAP « Pan » over the touchable « Cerrar panel » (28 x 24 dp)
+#33 LAYOUT OVERLAP « ? » over the touchable « Cerrar panel » (7 x 15 dp)
+#33 LAYOUT OVERLAP « Centro » over the touchable « Cerrar panel » (45 x 17 dp)
+#33 LAYOUT OVERLAP «  Lo que suena » over the touchable « Cerrar panel » (83 x 20 dp)
+#33 LAYOUT OVERLAP «  Curvas » over the touchable « Cerrar panel » (52 x 20 dp)
+#33 LAYOUT OVERLAP « Efectos » over the touchable « Cerrar panel » (51 x 20 dp)
+#33 LAYOUT OVERLAP « Efectos en uso: 0 de 8 » over the touchable « Cerrar panel » (151 x 20 dp)
+#33 LAYOUT OVERLAP « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » over the touchable « Cerrar panel » (354 x 36 dp)
+#33 LAYOUT OVERLAP «   Añadir un efecto » over the touchable « Cerrar panel » (119 x 20 dp)
+#33 LAYOUT OVERLAP « Ambientes ya listos » over the touchable « Cerrar panel » (134 x 20 dp)
+#33 LAYOUT OVERLAP « Para: Pad cálido » over the touchable « Cerrar panel » (111 x 20 dp)
+#33 LAYOUT OVERLAP « Favoritos » over the touchable « Cerrar panel » (63 x 20 dp)
+#33 LAYOUT OVERLAP « Ambiente » over the touchable « Cerrar panel » (65 x 20 dp)
+#33 LAYOUT OVERLAP « Estilo: » over the touchable « Cerrar panel » (36 x 18 dp)
+#33 LAYOUT OVERLAP « Ácido » over the touchable « Cerrar panel » (40 x 20 dp)
+#33 LAYOUT OVERLAP « Techno » over the touchable « Cerrar panel » (51 x 20 dp)
+#33 LAYOUT OVERLAP « DnB » over the touchable « Cerrar panel » (28 x 20 dp)
+#33 LAYOUT OVERLAP « Dubstep » over the touchable « Cerrar panel » (57 x 20 dp)
+#33 LAYOUT OVERLAP « Amplio y vivo » over the touchable « Cerrar panel » (92 x 20 dp)
+#33 LAYOUT OVERLAP « Espacio » over the touchable « Cerrar panel » (55 x 20 dp)
+#33 LAYOUT OVERLAP « Gran catedral » over the touchable « Cerrar panel » (92 x 20 dp)
+#33 LAYOUT OVERLAP « Bombeo EDM » over the touchable « Cerrar panel » (92 x 20 dp)
+#33 LAYOUT OVERLAP « Bajo el agua » over the touchable « Cerrar panel » (83 x 20 dp)
+#33 LAYOUT OVERLAP « Sueño » over the touchable « Cerrar panel » (44 x 20 dp)
+#33 LAYOUT OVERLAP « Sin efecto » over the touchable « Cerrar panel » (68 x 20 dp)
+#33 LAYOUT OVERLAP « El sonido tal cual: sin efectos, macros en reposo. » over the touchable « Cerrar panel » (294 x 18 dp)
+#33 LAYOUT OVERLAP « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » over the touchable « Cerrar panel » (348 x 11 dp)
+#33 > touche 460 1169
+#33 DOIGT fx_preset_dream « Sueño »
+#34 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 13092aa424 | project=p-5661922e no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 LAYOUT OVERLAP « Efectos en uso: 1 de 8 » over the touchable « Cerrar panel » (148 x 20 dp)
+#34 LAYOUT OVERLAP « 1. Phaser » over the touchable « Cerrar panel » (62 x 20 dp)
+#34 LAYOUT OVERLAP « “Sueño” también ajusta: » over the touchable « Cerrar panel » (167 x 20 dp)
+#34 LAYOUT OVERLAP « Color » over the touchable « Cerrar panel » (36 x 20 dp)
+#34 LAYOUT OVERLAP « Oscuro 20 % » over the touchable « Cerrar panel » (90 x 17 dp)
+#34 LAYOUT OVERLAP « Movimiento » over the touchable « Cerrar panel » (77 x 20 dp)
+#34 LAYOUT OVERLAP « 40 % » over the touchable « Cerrar panel » (37 x 17 dp)
+#34 LAYOUT OVERLAP « Espacio » over the touchable « Cerrar panel » (53 x 20 dp)
+#34 LAYOUT OVERLAP « 60 % » over the touchable « Cerrar panel » (37 x 17 dp)
+#34 > glisse 363 1174 460 1174
+#34 DOIGT fx_also_macro_2_3 « Espacio »
+#35 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 85684e444a | project=p-5661922e no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 LAYOUT OVERLAP « Ajustado también en este sonido: » over the touchable « Cerrar panel » (228 x 20 dp)
+#35 LAYOUT OVERLAP « 77 % » over the touchable « Cerrar panel » (37 x 17 dp)
+#35 > touche 541 108
+#35 DOIGT strip_sheet_close « Cerrar »
+#36 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0f9939fe91 | project=p-5661922e no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 181 1235
+#36 DOIGT tab_Sons « Sonidos »
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c2cf002993 | project=p-5661922e no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 603 186
+#37 DOIGT rien
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f0dde4cd96 | project=p-5661922e no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 500 186 100 186
+#38 DOIGT track_sound_0 « Cambiar el sonido de Pad cálido »
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e3da440b09 | project=p-5661922e no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 525 186
+#39 DOIGT track_add «  Pista »
+#40 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 978b70d47b | project=p-5661922e no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT CONTRAST « Acordes (pad) » 2.95:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « Arpegio » 3.42:1 (needs 4.5:1, 14 sp)
+#40 > touche 308 147
+#40 DOIGT track_add_write «   Escríbeme una melodía »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 50e666ca2a | project=p-5661922e no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Do 3 Reproducir » (14 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Re 3 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Mi 3 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Fa 3 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Sol 3 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « La 3 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Si 3 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Do 4 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Re 4 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Mi 4 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Fa 4 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Sol 4 Reproducir » (25 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « La 4 Reproducir » (10 x 40 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Do# 3 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Re# 3 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Fa# 3 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Sol# 3 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « La# 3 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Do# 4 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Re# 4 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Fa# 4 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Melodía escrita: 4 compases en la tonalidad de la canción, en la parte A. “Deshacer” la quita. » over the touchable « Sol# 4 Reproducir » (17 x 37 dp)
+#41 LAYOUT OVERLAP « Entendido » over the touchable « Fa 4 Reproducir » (7 x 20 dp)
+#41 LAYOUT OVERLAP « Entendido » over the touchable « Sol 4 Reproducir » (25 x 20 dp)
+#41 LAYOUT OVERLAP « Entendido » over the touchable « La 4 Reproducir » (25 x 20 dp)
+#41 LAYOUT OVERLAP « Entendido » over the touchable « Si 4 Reproducir » (5 x 20 dp)
+#41 > touche 515 1065
+#41 DOIGT notice_close « Entendido »
+#42 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d8e0c89448 | project=p-5661922e no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > glisse 20 300 20 1100
+#42 DOIGT rien
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE db11824114 | project=p-5661922e no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > glisse 20 300 20 800
+#43 DOIGT rien
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b6b0605134 | project=p-5661922e no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 LAYOUT TARGET « Si♭3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#44 LAYOUT TARGET « La♭3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#44 > glisse 20 300 20 700
+#44 DOIGT rien
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a5fd296793 | project=p-5661922e no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 LAYOUT TARGET « Re♭5 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Do5 Do5 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Si4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Si♭4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « La4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « La♭4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Sol4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Sol♭4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Fa4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Mi♭4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « Re♭4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#45 > glisse 20 300 20 700
+#45 DOIGT rien
+#46 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cf46637443 | project=p-5661922e no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT TARGET « Re5 Reproducir » 36 x 20 dp (touch 48 x 48)
+#46 > touche 470 371
+#46 DOIGT roll_fit « Ver todo »
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a46f53e10b | project=p-5661922e no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT CONTRAST « Ver todo » 4.19:1 (needs 4.5:1, 14 sp)
+#47 > touche 109 533
+#47 DOIGT chord_mode « Acordes »
+#48 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b272229bd7 | project=p-5661922e no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CONTRAST « Acordes » 4.26:1 (needs 4.5:1, 14 sp)
+#48 > touche 126 602
+#48 DOIGT roll_bar_0 « 1 »
+#49 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 05e59331a8 | project=p-5661922e no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT CONTRAST « 1 » 3.56:1 (needs 4.5:1, 14 sp)
+#49 > glisse 520 608 100 608
+#49 DOIGT dans:synth « Poner a tiempo »
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f3297db631 | project=p-5661922e no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT CONTRAST « 1 » 3.62:1 (needs 4.5:1, 14 sp)
+#50 > glisse 520 608 60 608
+#50 DOIGT dans:synth « Legato (notas ligadas) »
+#51 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 87d592758d | project=p-5661922e no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT CONTRAST « Legato (notas ligadas) » 2.30:1 (needs 4.5:1, 14 sp)
+#51 > touche 142 1155
+#51 DOIGT thumb_undo « Deshacer »
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9b34ff7917 | project=p-5661922e no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 219 1155
+#52 DOIGT thumb_redo « Rehacer »
+#53 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ac8e796249 | project=p-5661922e no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 156 602
+#53 DOIGT roll_bar_0 « 1 »
+#54 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6ad0a2d348 | project=p-5661922e no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > glisse 520 608 60 608
+#54 DOIGT dans:synth « Poner a tiempo »
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5687c8b676 | project=p-5661922e no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT CONTRAST « 1 » 3.33:1 (needs 4.5:1, 14 sp)
+#55 > touche 318 452
+#55 DOIGT loop_plus « + »
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 29de929920 | project=p-5661922e no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « + » 3.82:1 (needs 4.5:1, 14 sp)
+#56 > glisse 300 900 300 500
+#56 DOIGT rien
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d5a9bfeb1e | project=p-5661922e no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT CONTRAST « + » 4.21:1 (needs 4.5:1, 14 sp)
+#57 > touche 267 533
+#57 DOIGT dans:synth « Ninguna »
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 32e11fbdd2 | project=p-5661922e no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 109 533
+#58 DOIGT chord_mode « Acordes »
+#59 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 329bfac8ca | project=p-5661922e no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 490 803
+#59 DOIGT rien
+#60 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6d231af012 | project=p-5661922e no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > appui-long 492 803
+#60 DOIGT rien
+#61 ROUTE dialogue:roll_note_menu | MODE pro | EMPREINTE 69e4e44429 | project=p-5661922e no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT CONTRAST « Borrar la nota » 3.42:1 (needs 4.5:1, 14 sp)
+#61 > retour
+#61 RETOUR
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0e58428245 | project=p-5661922e no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 142 1155
+#62 DOIGT thumb_undo « Deshacer »
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 266c3da03e | project=p-5661922e no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 576 280
+#63 DOIGT rien
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8193dba426 | project=p-5661922e no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 142 1155
+#64 DOIGT thumb_undo « Deshacer »
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8193dba426 | project=p-5661922e no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 571 114
+#65 DOIGT help_labels_button « Etiquetar la pantalla »
+#65 AIDE help_labels_button
+#66 ROUTE help_labels | MODE pro | EMPREINTE b653e6ea33 | project=p-5661922e no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT OVERLAP « Tempo » over « Volúmenes » (30 x 13 dp)
+#66 LAYOUT OVERLAP « Detener » over « Mis proyectos » (50 x 18 dp)
+#66 LAYOUT OVERLAP « Detener » over « Parte en edición » (50 x 18 dp)
+#66 LAYOUT OVERLAP « Detener » over « Tocar desde una parte » (50 x 18 dp)
+#66 LAYOUT OVERLAP « Detener » over « Proyectos, ayuda » (50 x 18 dp)
+#66 LAYOUT OVERLAP « Mis proyectos » over « Parte en edición » (91 x 18 dp)
+#66 LAYOUT OVERLAP « Mis proyectos » over « Tocar desde una parte » (91 x 18 dp)
+#66 LAYOUT OVERLAP « Mis proyectos » over « Proyectos, ayuda » (91 x 18 dp)
+#66 LAYOUT OVERLAP « Parte en edición » over « Tocar desde una parte » (103 x 18 dp)
+#66 LAYOUT OVERLAP « Parte en edición » over « Proyectos, ayuda » (103 x 18 dp)
+#66 LAYOUT OVERLAP « Tocar desde una parte » over « Proyectos, ayuda » (107 x 18 dp)
+#66 LAYOUT OVERLAP « Orden de las partes » over the touchable « Mis proyectos » (57 x 18 dp)
+#66 LAYOUT OVERLAP « Orden de las partes » over the touchable « Deshacer » (52 x 18 dp)
+#66 LAYOUT OVERLAP « Orden de las partes » over the touchable « Rehacer » (12 x 18 dp)
+#66 LAYOUT OVERLAP « Tus pistas » over the touchable « Rehacer » (4 x 18 dp)
+#66 LAYOUT OVERLAP « Tus pistas » over the touchable « Detener Detener » (61 x 18 dp)
+#66 LAYOUT OVERLAP « Volúmenes » over the touchable « Tempo: 120 BPM Cambiar el tempo » (45 x 18 dp)
+#66 LAYOUT OVERLAP « Volúmenes » over the touchable « Compartir mi canción » (26 x 18 dp)
+#66 LAYOUT OVERLAP « Tocar en directo » over the touchable « Tempo: 120 BPM Cambiar el tempo » (61 x 16 dp)
+#66 LAYOUT OVERLAP « Tocar en directo » over the touchable « Compartir mi canción » (44 x 16 dp)
+#66 LAYOUT OVERLAP « Ocultar las etiquetas » over the touchable « Sol2 Reproducir » (31 x 10 dp)
+#66 LAYOUT OVERLAP « Ocultar las etiquetas » floats over the touchable « Sol2 Reproducir » (36 x 24 dp)
+#66 LAYOUT OVERLAP « Ocultar las etiquetas » floats over the touchable « Sol♭2 Reproducir » (36 x 16 dp)
+#66 > touche 159 1061
+#66 DOIGT help_labels_hide « Ocultar las etiquetas »
+#66 AIDE help_labels_hide
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9d137bc21a | project=p-5661922e no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 142 1155
+#67 DOIGT thumb_undo « Deshacer »
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 301ec8e492 | project=p-5661922e no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 426 186
+#68 DOIGT track_1 « Melodía »
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f6e5fbb004 | project=p-5661922e no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 424 186
+#69 DOIGT track_sound_1 « Cambiar el sonido de Melodía »
+#70 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE e0eaa0d053 | project=p-5661922e no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT OVERLAP « Sonido de: Melodía » over the touchable « Cerrar panel » (203 x 28 dp)
+#70 LAYOUT OVERLAP « Lead » over the touchable « Cerrar panel » (33 x 17 dp)
+#70 LAYOUT OVERLAP « Lead cuadrado » over the touchable « Cerrar panel » (100 x 17 dp)
+#70 LAYOUT OVERLAP « Lead ácido » over the touchable « Cerrar panel » (73 x 17 dp)
+#70 LAYOUT OVERLAP « Supersaw » over the touchable « Cerrar panel » (68 x 17 dp)
+#70 LAYOUT OVERLAP « Lead trance » over the touchable « Cerrar panel » (79 x 17 dp)
+#70 LAYOUT OVERLAP « Sierra · 4 voces · sostenido » over the touchable « Cerrar panel » (163 x 16 dp)
+#70 LAYOUT OVERLAP « Hoover » over the touchable « Cerrar panel » (49 x 17 dp)
+#70 LAYOUT CONTRAST « Sierra · sostenido » 3.84:1 (needs 4.5:1, 12 sp)
+#70 > touche 163 921
+#70 DOIGT synth_sounds_random « Al azar »
+#71 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b836e89c3b | project=p-5661922e no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 163 921
+#71 DOIGT synth_sounds_random « Al azar »
+#72 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b836e89c3b | project=p-5661922e no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 453 921
+#72 DOIGT synth_sounds_save « Guardar este sonido »
+#72 DIALOGUE 0.2 s
+#73 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 5eddd666d5 | project=p-5661922e no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 544 674
+#73 DOIGT name_clear
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE d515058934 | project=p-5661922e no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > ecris Lead raro
+#74 DIALOGUE 0.2 s
+#75 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 21b36ed9ee | project=p-5661922e no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > retour
+#75 RETOUR
+#75 DIALOGUE 0.2 s
+#76 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b836e89c3b | project=p-5661922e no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 > touche 453 921
+#76 DOIGT synth_sounds_save « Guardar este sonido »
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 5eddd666d5 | project=p-5661922e no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 308 667
+#77 DOIGT synth_sounds_name_field « Nombre del sonido »
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 5eddd666d5 | project=p-5661922e no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > ecris Lead raro
+#78 DIALOGUE 0.2 s
+#79 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 1bb55e1294 | project=p-5661922e no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 520 788
+#79 DOIGT synth_sounds_name_ok « Guardar »
+#79 DIALOGUE 0.3 s
+#80 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 3313b06608 | project=p-5661922e no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 LAYOUT OVERLAP « Favoritos » over the touchable « Cerrar panel » (73 x 24 dp)
+#80 LAYOUT OVERLAP « Lead raro » over the touchable « Cerrar panel » (63 x 17 dp)
+#80 LAYOUT OVERLAP « Ya está en tus favoritos » over the touchable « Cerrar panel » (95 x 40 dp)
+#80 LAYOUT OVERLAP « Renombrar “Lead raro” » over the touchable « Cerrar panel » (59 x 20 dp)
+#80 LAYOUT OVERLAP « Metales » over the touchable « Cerrar panel » (53 x 17 dp)
+#80 LAYOUT OVERLAP « Para descargar: 6 MB » over the touchable « Cerrar panel » (127 x 16 dp)
+#80 LAYOUT OVERLAP « Maderas » over the touchable « Cerrar panel » (59 x 17 dp)
+#80 LAYOUT OVERLAP « Para descargar: 7 MB » over the touchable « Cerrar panel » (126 x 16 dp)
+#80 LAYOUT OVERLAP « Arpa » over the touchable « Cerrar panel » (32 x 15 dp)
+#80 LAYOUT CONTRAST « Triángulo · sostenido » 3.96:1 (needs 4.5:1, 12 sp)
+#80 > touche 60 237
+#80 DOIGT synth_sounds_back
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE bb9522fe36 | project=p-5661922e no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 LAYOUT OVERLAP « Favoritos » over the touchable « Cerrar panel » (72 x 24 dp)
+#81 LAYOUT OVERLAP « 1 sonido » over the touchable « Cerrar panel » (49 x 18 dp)
+#81 LAYOUT OVERLAP « Para descargar: 11 MB » over the touchable « Cerrar panel » (130 x 7 dp)
+#81 > touche 541 108
+#81 DOIGT sound_chooser_close « Cerrar »
+#81 DIALOGUE 0.2 s
+#82 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 191994beb4 | project=p-5661922e no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Sol4 Reproducir » (36 x 13 dp)
+#82 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Sol♭4 Reproducir » (36 x 7 dp)
+#82 > glisse 590 330 590 700
+#82 DOIGT rien
+#83 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bf72592697 | project=p-5661922e no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Do5 Reproducir » (36 x 20 dp)
+#83 > touche 531 324
+#83 DOIGT track_clear_button « Vaciar esta pista en la parte A »
+#84 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 11627a4e1b | project=p-5661922e no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 83 324
+#84 DOIGT mode_keyboard « Teclado »
+#85 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 31d3556ecf | project=p-5661922e no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Do 3 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Re 3 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Mi 3 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Fa 3 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Sol 3 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « La 3 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Si 3 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Do 4 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Re 4 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Mi 4 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Fa 4 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Sol 4 Reproducir » (23 x 20 dp)
+#85 LAYOUT OVERLAP « Entendido » floats over the touchable « Fa 4 Reproducir » (9 x 8 dp)
+#85 LAYOUT OVERLAP « Entendido » floats over the touchable « Sol 4 Reproducir » (23 x 8 dp)
+#85 LAYOUT OVERLAP « Entendido » floats over the touchable « La 4 Reproducir » (23 x 8 dp)
+#85 LAYOUT OVERLAP « Entendido » floats over the touchable « Si 4 Reproducir » (23 x 8 dp)
+#85 > touche 109 618
+#85 DOIGT chord_keys « Acordes »
+#86 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dfb2c2eef5 | project=p-5661922e no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT CONTRAST « Acordes » 4.21:1 (needs 4.5:1, 14 sp)
+#86 > touche 189 417
+#86 DOIGT record_start «  Grabar mi melodía »
+#87 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 59394660b4 | project=p-5661922e no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 213 890
+#87 DOIGT key_67 « Sol 3 »
+#88 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cba92741e7 | project=p-5661922e no tuto
+#88 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#88 > touche 118 790
+#88 DOIGT key_63 « Re# 3 »
+#89 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 59cb801726 | project=p-5661922e no tuto
+#89 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#89 > touche 99 890
+#89 DOIGT key_62 « Re 3 »
+#90 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6bb926b300 | project=p-5661922e no tuto
+#90 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#90 > touche 327 890
+#90 DOIGT key_72 « Do 4 »
+#91 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 680d136bd7 | project=p-5661922e no tuto
+#91 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#91 > touche 505 417
+#91 DOIGT record_stop «  Detener »
+#92 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b1182d7224 | project=p-5661922e no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Do# 3 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Re# 3 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Fa# 3 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Sol# 3 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « La# 3 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Do# 4 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Re# 4 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Fa# 4 Reproducir » (16 x 13 dp)
+#92 LAYOUT OVERLAP « Sonido guardado en tus favoritos: “Lead raro”. » over the touchable « Sol# 4 Reproducir » (11 x 13 dp)
+#92 LAYOUT OVERLAP « Entendido » over the touchable « Sol 4 Reproducir » (22 x 20 dp)
+#92 LAYOUT OVERLAP « Entendido » over the touchable « La 4 Reproducir » (23 x 20 dp)
+#92 LAYOUT OVERLAP « Entendido » over the touchable « Si 4 Reproducir » (19 x 20 dp)
+#92 LAYOUT OVERLAP « Entendido » floats over the touchable « Fa 4 Reproducir » (9 x 40 dp)
+#92 LAYOUT OVERLAP « Entendido » floats over the touchable « Sol 4 Reproducir » (23 x 40 dp)
+#92 LAYOUT OVERLAP « Entendido » floats over the touchable « La 4 Reproducir » (23 x 40 dp)
+#92 LAYOUT OVERLAP « Entendido » floats over the touchable « Si 4 Reproducir » (23 x 40 dp)
+#92 LAYOUT CONTRAST « Poner a tiempo » 3.63:1 (needs 4.5:1, 14 sp)
+#92 > touche 113 468
+#92 DOIGT take_keep « Guardar »
+#93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 79950f4937 | project=p-5661922e no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 515 993
+#93 DOIGT notice_close « Entendido »
+#94 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 50760bb727 | project=p-5661922e no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > touche 213 324
+#94 DOIGT mode_notes « Notas »
+#95 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f677a29ded | project=p-5661922e no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 109 696
+#95 DOIGT loop_minus « − »
+#96 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 24304bd29b | project=p-5661922e no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 > touche 142 1155
+#96 DOIGT thumb_undo « Deshacer »
+#97 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1db7505ad3 | project=p-5661922e no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 576 504
+#97 DOIGT help_Grabar con el teclado « ¿Qué es “Grabar con el teclado”? »
+#97 AIDE help_Grabar
+#98 ROUTE dialogue:« Grabar con el teclado » | MODE pro | EMPREINTE f78caa003d | project=p-5661922e no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 > touche 509 814
+#98 DOIGT #20269 « Entendido »
+#99 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 88ca5cd588 | project=p-5661922e no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > touche 109 783
+#99 DOIGT chord_mode « Acordes »
+#100 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5ce37b63e0 | project=p-5661922e no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 > touche 104 951
+#100 DOIGT rien
+#101 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b94ad0ac05 | project=p-5661922e no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 > touche 142 1155
+#101 DOIGT thumb_undo « Deshacer »
+#102 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e6f0540db9 | project=p-5661922e no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 > fin
+#102 BENCH-VERDICT ok where=seat.fin
+#102 FIN : fin

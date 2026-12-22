@@ -449,6 +449,34 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « « Enlever » retire les bouts que je vois cochés. »
 - Test : `Cherche18RemixCocheTest#removeTakesThePieceTheUndoTickedAgain`
 
+### C18-remix-65 (gêne) : un bout écouté dans la liste de la découpe rend « Écouter » muet
+- Écran : page Remix, puis découpe. Gestes : « Écouter » sur la carte d'une chanson, l'arrêter, ouvrir sa découpe, ▶ sur un bout de la liste, le laisser finir, « Retour », « Écouter » encore.
+- On voit : le bouton dit « Arrêter », le compteur reste à 0:00, aucun son. Si la chanson jouait encore quand on touche ▶, elle est coupée et la carte dit toujours « Arrêter ». La suite muette est lue dans le code ; le test prouve que l'écoute de la page n'est pas arrêtée.
+- Cause : `remix/StemBoardRouter.kt:883-888` (`PlayFirst` n'arrête l'autre écoute que pour `play(sel)`, pas pour `play(sel, loop)`, appelé par `remix/CutScreen.kt:931` et `:745`) ; `remix/RemixViewModel.kt:118-127` croit la chanson encore chargée.
+- Acceptation : « Quand j'écoute un bout, l'écoute de la chanson s'arrête, et « Écouter » la rejoue ensuite. »
+- Test : `Cherche18RemixEcouteCoupeTest#aPieceHeardFromTheListStopsTheSongsListening`
+
+### C18-remix-66 (gêne) : après une retouche des notes, « Refaire » garde l'ancienne prise et « Remettre en rythme » ne fait rien
+- Écran : clavier, carte de la prise. Gestes : « Enregistrer ma mélodie », jouer, « Arrêter », « Notes », monter la prise d'une octave (ou déplacer une note), puis « Refaire » ; ou « Remettre en rythme ».
+- On voit : « Refaire » enregistre par-dessus l'ancienne prise, qui reste. « Remettre en rythme » se dit fait, aucune note ne bouge.
+- Cause : `rhythm/RhythmViewModel.kt:9946-9973` (`editTakeNotes`) et `:10002` (`removeTake`) cherchent les notes exactes de la prise ; les retouches de la grille (`editNotes` 8221, `replaceNoteClip` 8261) ne les suivent pas et ne ferment pas la carte. `takeInTime` (9981) note la force même si rien n'a bougé.
+- Acceptation : « Après avoir retouché mes notes, « Refaire » enlève bien ma prise et « Remettre en rythme » la cale, ou la carte s'en va. »
+- Test : `Cherche18RemixRetouchePriseTest#recordAgainTakesAwayTheEditedTake`, `Cherche18RemixRetouchePriseTest#putInTimeMovesTheEditedTakeOrDoesNotSayIt`
+
+### C18-remix-67 (détail) : « Coupes : » nomme la coupe d'une autre piste
+- Écran : découpe, chanson au tempo connu. Gestes : Voix en « Phrases », puis toucher « Batterie » pour la première fois.
+- On voit : la batterie est coupée en mesures, le menu dit toujours « Phrases ».
+- Cause : `remix/CutScreen.kt:680` montre `model.mode`, commun aux quatre pistes (`remix/CutModel.kt:146`) ; `firstCuts` (`remix/CutScreen.kt:263-275`) coupe avec la coupe propre à la piste sans y toucher.
+- Acceptation : « Le menu « Coupes : » dit la coupe de la piste que je regarde. »
+- Test : `Cherche18RemixEcouteCoupeTest#theMenuNamesTheCutOfTheStemShown`
+
+### C18-remix-68 (détail) : la notification ne dit jamais que la chanson est en train d'être lue
+- Écran : notification du téléphone. Gestes : modèle déjà là, séparer une chanson, quitter l'appli pendant la lecture du fichier.
+- On voit : « Préparation… », alors que la page Remix dit « Lecture de « … » ».
+- Cause : `remix/SeparationService.kt:306-310` (`progress` ne publie que si le pourcentage change ; au départ il vaut déjà -1, comme « sans pourcentage », ligne 53).
+- Acceptation : « La notification dit ce que l'appli fait, comme l'écran. »
+- Test : `Cherche18RemixNotificationTest#theNotificationSaysTheSongIsBeingRead`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -465,6 +493,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 12. Morceau en 3/4 : le menu de la case Remix compte ses mesures à quatre temps (`live/LiveRemixCellMenu.kt:53-57`, 240/BPM) ; voulu ou non, à trancher.
 13. Chanson sans tempo connu : l'appli dit quand même « la chanson s'y cale » alors qu'elle ne suit pas le tempo (`AppRoot.kt:1632`, `rhythm/RhythmViewModel.kt:6850`).
 14. Passer le morceau de 4/4 à 3/4 : ni les cases Remix ni l'entrée de la chanson ne sont converties (`PM/Scenes.kt`, `withBeatsPerBar`).
+15. « Un bout » envoyé, supprimé dans l'atelier, puis un geste dans la découpe : il reviendrait dans l'atelier sous un nom neuf (`PM/CutShelf.kt:240-256`, `remove` laisse la découpe comme elle est quand le bout est libre). « Un bout » est toujours rangé par choix : voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

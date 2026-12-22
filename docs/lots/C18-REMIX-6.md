@@ -15,7 +15,7 @@ Rôle : CORRECTEUR. Branche `eq/c18-remix-6`, partie de l'intégration du moment
 A/`rhythm/RhythmViewModel.kt` ; A/`live/LiveRemixCells.kt` ; PM/`Scenes.kt` ; tests T/ : T/`Cherche18RemixBriquesTest.kt`, T/`Cherche18RemixCalageTest.kt` (déjà rouges, à rendre verts ; en élargir un seulement comme écrit ci-dessus).
 Neufs : tests T/`C18Remix6*Test.kt` ; textes I/*/`c18_remix_6.json` (14 langues ; le chef déclare la zone dans `I18n.kt` à l'ouverture) ; `docs/decisions/c18-remix-6.md` ; `docs/audits/ultra/c18-remix-6-{rapport,relecture}.md`.
 ## Interdits
-Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `I18n.kt`, `scripts/ci/shards.py`, et les fichiers des lots C18-REMIX-1 à 5 (sauf `RhythmViewModel.kt`). T/`Cherche18RemixMiseAJourTest.kt` (lot 1) : le lancer, ne pas le modifier. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté, aucun test neuf qui hérite de `HumanTester`.
+Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `I18n.kt`, `scripts/ci/shards.py`, et les fichiers des lots C18-REMIX-1 à 5 et 7 (sauf `RhythmViewModel.kt`). T/`Cherche18RemixMiseAJourTest.kt` (lot 7) : le lancer, ne pas le modifier. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté, aucun test neuf qui hérite de `HumanTester`.
 
 ## Travail et tests de fin
 Rouge déjà écrit : le jouer, puis commit « vert: <sujet> » ; test neuf = « rouge: » avant « vert: ». État « tenté », jamais « corrigé ». Captures : les regarder, ne pas les commiter. Point hors de la liste de fichiers : le laisser et le dire dans le « fini ».

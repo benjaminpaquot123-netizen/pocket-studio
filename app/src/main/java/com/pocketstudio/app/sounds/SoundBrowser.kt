@@ -133,8 +133,8 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         else -> ui.family?.takeIf { it in ui.categories } ?: ui.categories.firstOrNull()
     }
     var naming by androidx.compose.runtime.saveable.rememberSaveable(stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
-    // Lot REP-ACCUEIL, T17-47: a name typed, then « Retour »: there again when the same window opens (the favorites unchanged).
-    var draft by androidx.compose.runtime.saveable.rememberSaveable(ui.favorites.map { it.name }, stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
+    // Lot REP-ACCUEIL, T17-47: a name typed, then « Retour »: there again when the same window opens (the same sound and favorites).
+    var draft by androidx.compose.runtime.saveable.rememberSaveable(ui.tag, ui.current, ui.favorites.map { it.name }, stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag(ui.tag)) {
         ShelfBrowser(
             ShelfBrowserUi(
@@ -154,7 +154,7 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         // buttons grow together, never « Garder ce » cut.
         if (ui.extras) Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             val tight = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
-            OutlinedButton(onClick = ui.random, contentPadding = tight, modifier = Modifier.weight(1f).fillMaxHeight().testTag("${ui.tag}_random")) {
+            OutlinedButton(onClick = { draft = null; ui.random() }, contentPadding = tight, modifier = Modifier.weight(1f).fillMaxHeight().testTag("${ui.tag}_random")) {
                 Icon(Icons.Filled.Casino, contentDescription = null)
                 com.pocketstudio.ui.WholeWordsText(tr("Au hasard"), Modifier.padding(start = 6.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }

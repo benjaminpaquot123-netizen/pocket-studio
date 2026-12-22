@@ -1,10 +1,10 @@
 # Lot REP-ACCUEIL : rapport
 
-Branche : `eq/rep-accueil`. Fiche : `docs/lots/REP-ACCUEIL.md`. Décisions : `docs/decisions/rep-accueil.md`. Intégration fusionnée avant la relecture (ec81fcff, des textes seulement depuis le début du lot).
+Branche : `eq/rep-accueil`. Fiche : `docs/lots/REP-ACCUEIL.md`. Décisions : `docs/decisions/rep-accueil.md`. Intégration fusionnée avant la relecture (340f3476, des textes seulement depuis le début du lot).
 
 ## Défauts
 
-Rouge commun b344ca68, vert commun a8c5e85b : les onze lignes touchent les trois mêmes écrans.
+Rouge commun b344ca68, vert commun a8c5e85b : les lignes touchent les mêmes écrans. Après la première relecture : rouge puis vert « a typed sound name is not offered to another sound » (T17-47).
 
 | Défaut | État | Preuve |
 |---|---|---|
@@ -43,13 +43,17 @@ corrige: T12-16 | gravité: mineur
 - T12-16 : sur 360 × 640 dp, le bas de la carte « J'apprends » est entier dans la liste, sous le léger fondu du bord.
 - Clés orphelines : aucune. Les quatre anciennes phrases étaient dans des fichiers de la fiche, elles sont retirées des 14 langues.
 
+- T17-47 : entre deux sons réglés à la main (sans nom), le nom tapé pour le premier est encore proposé au second ; il se voit avant de valider.
+- T17-85 : un morceau ouvert depuis une démo prend le nom de la démo ; la ligne dit seulement « celui du style ».
+- T17-23 : prouvé pour l'accueil et sa porte, sans jouer l'appli entière ; si Pad Live change de projet, l'accueil repart du haut (la fiche ne nomme que le Remix).
+
 ## Tests
 
 tests: com.pocketstudio.app.onboarding.RepAccueilHomeTest com.pocketstudio.app.projects.RepAccueilNewSongTest com.pocketstudio.app.projects.RepAccueilNameBackTest com.pocketstudio.app.sounds.RepAccueilSoundNameTest com.pocketstudio.app.projects.NewProjectNameTest com.pocketstudio.app.onboarding.Accueil1HomeTest com.pocketstudio.app.onboarding.HomeScreensSayTheyScrollTest com.pocketstudio.app.onboarding.Accueil1HomeLayoutTest com.pocketstudio.app.guide.Tour7Guide2LookTest
 
 Verts : les classes ci-dessus, `:project-model:test` en entier, CountWordsTest, TutoReadabilityBudgetTest, TutoLot4Test.
 Garde transverse entière : verte (14 classes, 551 tests).
-Self-test du banc : vert (391 verts, 0 rouge, 168 sautés connus).
+Self-test du banc : vert (391 verts, 0 rouge, 168 sautés connus), joué avant la petite correction de `SoundBrowser.kt`.
 Aussi verts, parce qu'ils montrent ces écrans : F07HomeTest, NewSongWordsTest, EmptyStartStyleTest, les classes Tour11* et *OneTouch*, LanguageTest, GestureBudgetTest, ModeChoiceTest, RemixFindableTest, OnboardingUiTest, BrandTest, Preuves1HomeNavigationBarTest, F10SoundBrowserTest, KeptNameFieldTest, LaunchRuleTest, EclairDeuxTest.
 Test ancien élargi : Accueil1HomeLayoutTest lit aussi Remix, Pad Live et Défis en turc.
 Captures regardées, non commitées : accueil (fr ; turc à 130 %), premier lancement, « Nouveau morceau » (fr, coréen sur petit téléphone, ouvert sur les démos).

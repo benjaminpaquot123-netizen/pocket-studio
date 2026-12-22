@@ -25,12 +25,13 @@ data class ExportBilan(
     /** What the master chain took off (dB). */
     val lossDb: Double? = null,
 ) {
-    /** « −8,1 LUFS intégrés · crête −1,0 dBTP ». */
-    fun levelLine(): String = tr(
-        "%1\$s LUFS intégrés · crête %2\$s dBTP",
-        lufs?.let { LoudnessTargets.format(it) } ?: "—",
-        truePeakDb?.takeIf { it > -100.0 }?.let { LoudnessTargets.format(it) } ?: "—",
-    )
+    /** « −8,1 LUFS intégrés · crête −1,0 dBTP »; T12-79: a file without a measured peak says so, never a bare « — ». */
+    fun levelLine(): String {
+        val level = lufs?.let { LoudnessTargets.format(it) } ?: "—"
+        val peak = truePeakDb?.takeIf { it > -100.0 }?.let { LoudnessTargets.format(it) }
+            ?: return tr("%s LUFS intégrés · crête non mesurée dans ce fichier", level)
+        return tr("%1\$s LUFS intégrés · crête %2\$s dBTP", level, peak)
+    }
 
     /** « M4A, 48 kHz · 2 min 38 s ». */
     fun fileLine(): String = seconds?.let { tr("%1\$s · %2\$s", format, ExportSummary.durationLabel(it)) } ?: format

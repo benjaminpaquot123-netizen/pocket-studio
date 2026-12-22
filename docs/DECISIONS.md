@@ -2105,8 +2105,14 @@
 - 2026-12-22 : pardon d'office de 182b83f46, 53aad73c4 et 3d504372c (fusions à la main du paquet 41) dans scripts/bench/garde-integration.sh, règle « je pardonne tout le temps les rate ». Raison : pré-vol vert, aucun conflit, raisons des refus dans docs/audits/ultra/PAQUET-41.md. Retour arrière : retirer les trois sha des pardons et cette ligne.
 - 2026-12-22 : REP-GUIDE passe de P2 au paquet 42, avec REP-T17-REPRISE et REP-BANC-SIEGES. Raison : il est fini, aucun conflit, et il ouvre REP-AIDE et REP-T17-PETITS plus tôt. Retour arrière : le retirer d'eq/paquet-42 et le remettre dans P2.
 - 2026-12-22 : REP-BANC-SIEGES a coûté 23,01 $ pour 6 défauts, au-dessus du seuil. Raison : lot du banc, un self-test complet et une relecture neuve pour les deux graves du tour 16. La taille des lots ne change pas. Retour arrière : couper les lots du banc à 4 défauts.
+- 2026-12-22 · lot « t17-reprise » (rep) : 3 décision(s) dans `docs/decisions/rep-t17-reprise.md`
+- 2026-12-22 · lot « banc-sieges » (rep) : 5 décision(s) dans `docs/decisions/rep-banc-sieges.md`
+- 2026-12-22 · lot « guide » (rep) : 4 décision(s) dans `docs/decisions/rep-guide.md`
 - 2026-12-22 : lot neuf REP-TUTO-PARTIES (4 points, 12 $ prévus), hors des 39 du plan. Raison : l'Intro 2 et la Montée manquent dans huit tutos, dont ceux que Benjamin suivait très probablement (RET-326, RET-327). Il part d'eq/rep-tuto-1 et entre avec lui. Retour arrière : ne pas fusionner eq/rep-tuto-parties.
 - 2026-12-22 : REP-COUPE (12,27 $, 2 défauts non pris), REP-PARTAGE (12,08 $) et REP-TUTO-1 (12,71 $, sous 3 $ par défaut) dépassent un peu 10 $. Raison : démarrage et vérifications de fin, presque les mêmes pour tout lot. La taille des lots ne change pas. Retour arrière : sans objet.
+- 2026-12-22 · lot « mix » (rep) : 8 décision(s) dans `docs/decisions/rep-mix.md`
+- 2026-12-22 · lot « coupe » (rep) : 6 décision(s) dans `docs/decisions/rep-coupe.md`
+- 2026-12-22 · lot « partage » (rep) : 4 décision(s) dans `docs/decisions/rep-partage.md`
 - 2026-12-22 : trois paquets empilés (42, 43, 44) au lieu de deux, et REP-ECOUTE passe de P5 au paquet 44. Raison : le 44 libère REP-T17-PRISES (T17-01 et T17-02, graves), aucun conflit entre ses lots, environ 45 minutes gagnées pour au pire un pré-vol rejoué. Retour arrière : revenir à deux au premier paquet rouge pour une vraie faute.
 - 2026-12-22 : REP-RVM a coûté 16,32 $ pour 8 défauts (2 $ par défaut), sous le seuil de 3 $ par défaut. La taille des lots ne change pas.
 - 2026-12-22 : REP-ASSISTANT a coûté 14,37 $ pour 13 défauts (1,10 $ par défaut), sous le seuil de 3 $ par défaut. La taille des lots ne change pas.
@@ -2119,3 +2125,4 @@
 - 2026-12-22 · lot « morceau » (rep) : 7 décision(s) dans `docs/decisions/rep-morceau.md`
 - 2026-12-22 · lot « robot » (rep) : 12 décision(s) dans `docs/decisions/rep-robot.md`
 - 2026-12-22 · lot « tests » (rep) : 5 décision(s) dans `docs/decisions/rep-tests.md`
+- 2026-12-22 : les prochains paquets passent leurs lots ensemble par `scripts/bench/porte-paquet.sh` (trois zones, un seul self-test, traces par lot), plus un par un par `fusion-equipes.sh` : un lot seul prend environ 2 h au portail, trois ensemble à peu près autant (PAQUET-44). PAQUET-45 y passe pour TUTO-1, TUTO-PARTIES et ASSISTANT. Retour arrière : lot commun rouge = lot par lot.

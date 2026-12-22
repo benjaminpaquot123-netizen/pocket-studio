@@ -1,1 +1,9 @@
-{}
+{
+  "Tu recevras un fichier %1$s par piste, sur tout le morceau : %2$s.": "曲全体のトラックごとの %1$s ファイルが届きます：%2$s。",
+  "Tu recevras un fichier %1$s par piste, sur %2$s : %3$s.": "%2$sのトラックごとの %1$s ファイルが届きます：%3$s。",
+  "Tu recevras un fichier %s par piste qui joue.": "鳴っているトラックごとに %s ファイルが 1 つ届きます。",
+  "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "届くファイルはありません：どのトラックも空かミュート中です。",
+  "Avec ce choix, l'export passe de %1$s à %2$s.": "この選択で、書き出しは %1$s から %2$s に変わります。",
+  "couper": "オフにする",
+  "aucune de tes pistes n'y joue": "ここで鳴るトラックはありません"
+}

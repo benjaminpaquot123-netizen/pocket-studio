@@ -1,1 +1,9 @@
-{}
+{
+  "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS entegre · bu dosyada tepe ölçülmedi",
+  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · tepe: ölçmek için “Dinle”ye dokun",
+  "%s LUFS · crête pas encore mesurée": "%s LUFS · tepe henüz ölçülmedi",
+  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Dinlerken ölçüldü: %s LUFS · tepe henüz ölçülmedi",
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Dosyayı yeniden göndermek için: satırındaki “Paylaş”. Silmek için: cihazının Dosyalar uygulamasını aç, dosyanın klasörüne git, dosyaya uzun bas, sonra “Sil”.",
+  "Volume et crête : touche ▶ pour les mesurer": "Seviye ve tepe: ölçmek için ▶ düğmesine dokun",
+  "Volume pas encore mesuré · crête %s dBTP": "Seviye henüz ölçülmedi · tepe %s dBTP"
+}

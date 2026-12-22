@@ -177,8 +177,6 @@
   "Télécharger le modèle (%s)": "Modeli indir (%s)",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "Bir efekt yalnızca bazı bölümlerde çalabilir: harflerine dokun.",
   "Un export est déjà en cours : attends qu'il finisse.": "Zaten bir dışa aktarım sürüyor: bitmesini bekle.",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s.": "Başka yerde kullanmak için kanal başına bir dosya (davul, asit, synth, remix). Boş ya da susturulmuş kanallar atlanır. %s boyunca.",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau.": "Başka yerde kullanmak için kanal başına bir dosya (davul, asit, synth, remix). Boş ya da susturulmuş kanallar atlanır. Tüm şarkı boyunca.",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "Bir model indiriliyor: bitince tekrar dene.",
   "Une génération de son est en cours : relance quand elle sera finie.": "Bir ses üretiliyor: bitince tekrar dene.",
   "Une séparation est en cours : attends qu'elle finisse.": "Bir ayrıştırma sürüyor: bitmesini bekle.",

@@ -40,10 +40,6 @@ class BenchShareMenuPicksTest : HumanTester("sharepick") {
     fun andInTheNextAppOfTheSameProcess() = pick()
 
     private fun pick() {
-        // FileProvider keeps the folders of the app of the test before.
-        androidx.core.content.FileProvider::class.java.declaredFields
-            .filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && Map::class.java.isAssignableFrom(it.type) }
-            .forEach { f -> f.isAccessible = true; synchronized(f.get(null)) { (f.get(null) as MutableMap<*, *>).clear() } }
         assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())
         begin()
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()

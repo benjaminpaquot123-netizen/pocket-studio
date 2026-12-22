@@ -773,6 +773,8 @@ abstract class HumanTester(
             // Notifications allowed, as a person answers the question (the bench cannot show it).
             shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
         }
+        // Tour 18 (« partage muet »): the share folders of the app before (BenchTwoSeatsShareTest).
+        BenchPristine.forgetShareFolders()
         // The app's ViewModels with this test's application (the default factory keeps the first one).
         ViewModelProvider.AndroidViewModelFactory::class.java.getDeclaredField("_instance").apply { isAccessible = true }.set(null, null)
     }

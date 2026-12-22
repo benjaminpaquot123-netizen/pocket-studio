@@ -127,4 +127,29 @@ class RepT17PrisesKeepTest {
         compose.onNodeWithTag("take_summary").assertExists()
         compose.onNodeWithTag("take_loop_grew").assertDoesNotExist()
     }
+
+    /** What was played before stays to keep, but the empty take is said first. */
+    @Test
+    fun anEmptyTakeIsSaidEvenWithSomethingToKeep() {
+        val vm = vm()
+        vm.key(60, 1.0)
+        vm.playingForTest = true
+        vm.recordTake(TakeSource.KEYS)
+        vm.recordTake(TakeSource.KEYS)
+        assertTrue(vm.takeEmpty.value)
+        assertTrue(vm.canKeepKeys.value)
+        bar(vm, TakeSource.KEYS)
+        compose.onNodeWithTag("take_empty").assertExists()
+    }
+
+    /** A take writes its notes itself: nothing of it is offered a second time. */
+    @Test
+    fun whatATakeWritesIsNotOfferedAgain() {
+        val vm = vm()
+        vm.playingForTest = true
+        vm.recordTake(TakeSource.KEYS)
+        vm.key(60, 1.0)
+        vm.recordTake(TakeSource.KEYS)
+        assertFalse(vm.canKeepPlayed.value)
+    }
 }

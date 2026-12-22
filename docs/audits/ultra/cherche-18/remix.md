@@ -1345,6 +1345,6 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.
-- Rotation : l'appli ne recrée pas l'écran (manifeste, ligne 54), donc pas cherchée plus loin.
+- Téléphone couché : regardé pour les questions de la zone (162, 165, 166), pas avec de gros textes ; à voir : « Quel modèle ? » et « Supprimer cette chanson ? » (`remix/RemixScreen.kt:724-752`, `:1068-1095`), sans défilement.
 - Le son lui-même (qualité de la séparation, clics aux coupes) : aucun rendu mesuré.
-- Langues autres que le français, et gros textes : laissés aux lots REP-COUPE et REP-T17-MOTS.
+- Langues autres que le français : l'arabe en partie seulement (159, 167) ; le reste, et les gros textes, laissés aux lots REP-COUPE et REP-T17-MOTS.

@@ -548,7 +548,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-78 (gêne) : après un échec, le modèle téléchargé n'ouvre plus le choix de la chanson
 - Écran : Remix, modèle absent. Gestes : « Télécharger le modèle », réseau coupé (ou « Annuler »), « Télécharger le modèle » encore, attendre la fin.
 - On voit : le modèle arrive et rien ne s'ouvre. Au premier essai réussi, le choix de la chanson s'ouvre tout seul (test témoin vert).
-- Cause : `remix/RemixScreen.kt:399` (l'ancien « Échec » ou « Annulé », encore affiché, efface la demande neuve de `:394` avant que le service n'annonce le téléchargement).
+- Cause : `remix/RemixScreen.kt:399` (l'ancien « Échec » ou « Annulé », encore affiché, efface la demande neuve de `:394` avant que le service n'annonce le téléchargement, toujours un peu plus tard : `remix/SeparationService.kt:187`).
 - Acceptation : « Quand je relance le téléchargement et qu'il réussit, le choix de la chanson s'ouvre, comme la première fois. »
 - Test : `Cherche18RemixDemandesTest#aDownloadAskedAgainAfterAFailureOpensTheSongsChoice`, `#aDownloadAskedAgainAfterACancelOpensTheSongsChoice`
 
@@ -562,7 +562,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-80 (gêne) : « Mes bouts » promet d'effacer les pistes d'une chanson et les garde
 - Écran : « Mon morceau » ou Structure, « Mes bouts ». Gestes : poubelle d'une chanson qu'aucun morceau n'utilise, « Supprimer ».
 - On voit : la question dit « Ses bouts et ses pistes séparées seront effacés. » Les bouts partent ; la chanson et la place qu'elle prend restent sur le téléphone, sans un mot.
-- Cause : `remix/WorkshopScreen.kt:263` (`onDeleteSong`, vide par défaut `:116`), que `remix/MyPieces.kt:90-94` ne branche pas ; seul l'atelier entier le fait (`remix/RemixScreen.kt:344`).
+- Cause : `remix/WorkshopScreen.kt:263` (`onDeleteSong`, vide par défaut `:116`), que `remix/MyPieces.kt:90-94` ne branche pas ; seul l'atelier entier le fait (`remix/RemixScreen.kt:344`). `projectSong` n'y est pas passé non plus : même promesse pour la chanson du projet ouvert, si aucun projet enregistré ne s'en sert encore (`WorkshopScreen.kt:261-262`, lu).
 - Acceptation : « Quand « Mes bouts » me dit que les pistes seront effacées, elles le sont ; sinon il ne le dit pas. »
 - Test : `Cherche18RemixDemandesTest#myPiecesNeverPromisesToEraseTheTracksItKeeps`
 
@@ -576,7 +576,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-82 (gêne) : « Attaques » juste après l'ouverture ne coupe que quelques secondes de la chanson
 - Écran : « Découper la chanson », qui s'ouvre sur « Un bout ». Gestes : ne rien zoomer, « Coupes », « Attaques ».
 - On voit : seules les 8 premières secondes d'une chanson de 60 sont coupées en attaques ; le reste garde ses « Phrases », sans un mot.
-- Cause : `remix/CutScreen.kt:247-248` (prend l'écran zoomé pour un choix de l'utilisateur) et `:285-293` (l'écran zoome tout seul à l'ouverture).
+- Cause : `remix/CutScreen.kt:247-248` (prend l'écran zoomé pour un choix de l'utilisateur) et `:285-293` (l'écran zoome tout seul à l'ouverture). La limite au passage affiché est voulue quand on a zoomé soi-même (DECISIONS, 2026-11-03), pas quand l'écran a zoomé seul (« Un bout », 2026-11-04). « Mes. X à Y » dit ce qui est montré, pas ce qui sera coupé. Lu : même cause pour « Mesures ».
 - Acceptation : « Si je n'ai pas zoomé moi-même, « Attaques » coupe toute la chanson ; sinon l'écran dit que seule la partie montrée est coupée. »
 - Test : `Cherche18RemixDemandesTest#attacksRightAfterOpeningCutTheWholeSongOrSayWhichPart`
 
@@ -599,6 +599,12 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 15. « Un bout » envoyé, supprimé dans l'atelier, puis un geste dans la découpe : il reviendrait dans l'atelier sous un nom neuf (`PM/CutShelf.kt:240-256`, `remove` laisse la découpe comme elle est quand le bout est libre). « Un bout » est toujours rangé par choix : voulu ou non, à trancher.
 16. L'atelier rejoue sans boucle un bout réglé « Boucle » (`remix/WorkshopScreen.kt:167`), alors que la découpe le joue en boucle (`remix/CutScreen.kt:931`) ; voulu ou non, à trancher.
 17. Chanson envoyée « Dans un nouveau projet » depuis l'accueil : le « morceau vide » promis (`remix/RemixFromHome.kt:138`) reçoit une partie aussi longue que la chanson, pistes muettes (`:90`) ; voulu ou non, à trancher.
+18. « Garder ce que je viens de jouer » après avoir supprimé la piste jouée : la mémoire serait vidée et l'appli dirait « Rien n'a été enregistré », alors qu'on a joué (`rhythm/RhythmViewModel.kt`, mémoire du jeu).
+19. Carte d'une prise de pads vue depuis le Clavier : « Refaire » relancerait une prise de pads, pas de clavier (`record/RecordBar.kt:386-408`, `redoTake`).
+20. Touche d'un clavier MIDI tenue pendant qu'on change de piste : le relâcher serait compté sur la nouvelle piste (`rhythm/RhythmViewModel.kt`, `midiNote`) ; non jouable sans vrai clavier.
+21. « Retoucher » un bout dont les pistes ne se chargent pas, puis découper une autre chanson : « Retour » ouvrirait l'atelier de la première (`remix/RemixScreen.kt`, `cutBack`).
+22. Atelier vide avec des chansons séparées mais aucune dans le morceau : « Découper une chanson » ne ferait que fermer l'atelier (`remix/RemixScreen.kt:336-342`) ; voulu ou non, à trancher.
+23. Générer un son : « Pad N » et « Piste audio » sans un mot de réussite (`ui/AppRoot.kt:4017-4021`), et « Générer un autre essai » remplace le précédent sans retour (`generate/GenerateViewModel.kt:150`) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

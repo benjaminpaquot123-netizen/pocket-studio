@@ -21,13 +21,14 @@ Un test sonde, retiré depuis, joué à côté de vraies classes par `:app:testD
 Cause de la raison perdue : Gradle ne reconnaît le relanceur que par son nom de classe et lui cache les échecs d'`assume`. `KeepAssumptionReason` (`app/build.gradle.kts`) se place entre les deux.
 
 ## Contrôles de fin
-- `test_garde_workflow.py` (18 tests), `test_tests_relances.py` (17), `test_etendue.py` (53), `shards.py policy` et `selftest` : verts.
+- `test_garde_workflow.py` (18 tests), `test_tests_relances.py` (18), `test_etendue.py` (53), `shards.py policy` et `selftest` : verts.
 - `controles-rapides.sh` : vert. `pre-vol.sh` : PRÊT avant la relecture.
 - `liste` jouée sur les vrais XML de l'appli : l'instable est nommé, le vrai rouge ne l'est pas.
 
 ## Après la première relecture (f778496b → 20f5dbab)
 - Grave : un test rouge à la tentative 1, puis sauté ou absent à la tentative 2, disparaissait. `reprise` le nomme maintenant et rougit.
 - Moyen : les copies abîmées que la garde acceptait (réglage doublé ou mort, sortie avalée, `continue-on-error`, drapeau en deux mots) sont refusées, un test par famille.
+- Second passage (1436cc2c → e3498f66) : un test rouge puis sauté dans un même job, puis sauté ou absent à la tentative suivante, reste un rouge ; la garde refuse aussi un contrôle éteint par `if:`, un `|| true` après Gradle et un réglage réécrit plus bas.
 
 ## Ce qui n'est pas vert ou pas mesuré
 - Aucune vraie CI n'a joué ce code : ni une relance GitHub à deux tentatives, ni le téléchargement par numéro.

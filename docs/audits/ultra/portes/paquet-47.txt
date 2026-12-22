@@ -160,3 +160,18 @@ filtre: rep t17-live *LiveArabicTitlesTest
 filtre: rep t17-live *LiveTopBarTest
 correction: dbb5ddd255a9f258264a1a15dfe0e7fe6495d70e lot REP-ACID-COREEN 836b6fc45ea490f0dde614a6c07ac6b5cb0e4dfd, relu 0/0, fusionné à la main : seul refus de la porte, AcidScreen.kt partagé avec synthe, qui entre en dernier (ordre du chef) ; fusion sans conflit
 correction: 1185b10d3110e5d8897d3f6629b416eadab943cc fusion à la main du seul commit 4e97f0f67fbc62771bc8c22069fb84c7fd7fa97c (paquet 46), accord du chef : textes seuls ; ses traces du portail sont de l'histoire, pas une preuve ; restes-a et restes-c repassent par la porte
+zone: rep tuto-2 554ad6ece086ddfacdaf6d7cc8f89a14a02eced4
+filtre: rep tuto-2 *RepTuto2*
+filtre: rep tuto-2 *RepTuto1*
+filtre: rep tuto-2 *Tour6TutoPanelListenSkipTest
+filtre: rep tuto-2 *Tour9L14TutoPanelTest
+filtre: rep tuto-2 *T11N6OneCopyButtonTest
+filtre: rep tuto-2 *RhythmHeadTutoTest
+filtre: rep tuto-2 *Tour9TutoKeySheetStillTest
+filtre: rep tuto-2 *T14N8ShowMeKeyTest
+filtre: rep tuto-2 *L28TutoShowMeThenDoTest
+filtre: rep tuto-2 *L29Tuto2KeySheetEmptyTest
+filtre: rep tuto-2 com.pocketstudio.app.CountWordsTest
+filtre: rep tuto-2 *TutoReadabilityBudgetTest
+filtre: rep tuto-2 *TutoLot4Test
+filtre: rep tuto-2 *Coquille2SeatTest

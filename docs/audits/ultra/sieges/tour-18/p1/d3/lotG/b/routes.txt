@@ -1,0 +1,10 @@
+launch
+padlive
+dialogue:« Tocar os efeitos live »
+live_grid/tab_Live
+live_screen/tab_Live
+live_grid
+live_screen
+dialogue:versions_sheet
+dialogue:live_leave_dialog
+dialogue:live_take_undo_dialog

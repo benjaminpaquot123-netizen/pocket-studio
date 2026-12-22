@@ -1,0 +1,4 @@
+Écran 8 (588x1278)
+texte « Tocar os efeitos live » @ 208,483
+texte « Mantenha o dedo num efeito: ele toca enquanto você aperta, depois tudo volta. Filtro e Rufo: suba o dedo para ajustar o som ou a velocidade das batidas. Com “Mais”: Subida (um sopro que sobe), Queda (a música freia), Gagueira (o som fica picotado). » @ 294,621
+texte « Entendi » @ 494,783

@@ -1,0 +1,5 @@
+Écran 58 (540x1170)
+texte « Vider la corbeille ? » @ 270,375
+texte « Le morceau de la corbeille et ses sons seront effacés pour de bon. Impossible de revenir en arrière. » @ 270,611
+texte « Annuler » @ 259,827
+texte « Vider » @ 434,827

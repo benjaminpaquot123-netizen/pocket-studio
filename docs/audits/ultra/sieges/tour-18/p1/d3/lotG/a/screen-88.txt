@@ -1,0 +1,6 @@
+Écran 88 (540x1170)
+dessin @ 270,585
+dessin @ 270,828
+bouton (trois points reliés) «   Partager » [coupé] @ 270,893
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 239,1055
+bouton « ? » @ 479,1055

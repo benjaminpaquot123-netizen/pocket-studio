@@ -1,0 +1,98 @@
+Écran 38 (588x1278)
+icône ← @ 42,36
+bouton ▶ @ 123,36
+icône − @ 210,36
+texte « 124 BPM » @ 282,36
+icône + @ 354,36
+texte « ■ Parado » @ 447,36
+texte « REC » @ 540,36
+texte « Música escrita: 1 parte, 4 ajustes » @ 129,114
+texte « Cancelar » @ 319,114
+texte « Ouvir » @ 442,114
+icône ✕ @ 537,114
+bouton « Disparar em 1 compasso » @ 155,198
+bouton « ? » @ 320,198
+icône − @ 128,273
+icône + @ 216,273
+texte « Casas » @ 59,273
+texte « 8 » @ 172,273
+texte « Bateria » @ 153,337
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 153,373
+texte « Acid 303 » @ 274,337
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 274,373
+texte « Synth » @ 395,337
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 395,373
+texte « Pads live » @ 516,337
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 516,373
+bouton « ? » @ 51,357
+bouton « A » @ 51,427
+dessin @ 153,427
+dessin « Acid 303 · A · vazio » @ 274,427
+dessin @ 395,427
+dessin @ 516,427
+bouton « B » @ 51,478
+dessin @ 153,478
+dessin « Acid 303 · B · vazio » @ 274,478
+dessin @ 395,478
+dessin @ 516,478
+bouton « C » @ 51,529
+dessin @ 153,529
+dessin « Acid 303 · C · vazio » @ 274,529
+dessin @ 395,529
+dessin @ 516,529
+bouton « D » @ 51,580
+dessin @ 153,580
+dessin « Acid 303 · D · vazio » @ 274,580
+dessin @ 395,580
+dessin @ 516,580
+bouton « E » @ 51,631
+dessin @ 153,631
+dessin « Acid 303 · E · vazio » @ 274,631
+dessin @ 395,631
+dessin @ 516,631
+bouton « F » [coupé] @ 51,664
+dessin [coupé] @ 153,664
+dessin « Acid 303 · F · vazio » [coupé] @ 274,664
+dessin [coupé] @ 395,664
+dessin [coupé] @ 516,664
+bouton « ■ Tudo » @ 51,708
+bouton « ■ » @ 153,708
+bouton « ■ » @ 274,708
+bouton « ■ » @ 395,708
+bouton « ■ » @ 516,708
+texte « Blocos » @ 55,795
+texte « Pads » @ 127,795
+bouton « Efeitos » [sélectionné] @ 203,795
+texte « Notas » @ 283,795
+texte « Acid 303 » @ 368,795
+icône (quatre coins rentrés) @ 462,795
+icône ⌄ @ 540,795
+bouton (flèche en rond) @ 51,876
+bouton (cadenas ouvert) [état « os efeitos param quando o dedo sai »] @ 135,876
+bouton (roue dentée) @ 219,876
+bouton « Filtro DJ » @ 328,876
+bouton « Espaço » @ 455,876
+texte « Faixas: » [coupé] @ 551,876
+texte « Toque » @ 66,954
+texte « Sustentado » @ 191,954
+bouton « Repetir » [sélectionné] @ 328,954
+texte « Dub » @ 425,954
+texte « Subida » @ 515,954
+bouton @ 104,1044
+texte « 1/4 » @ 104,1044
+bouton @ 294,1044
+texte « 1/8 » @ 294,1044
+bouton @ 484,1044
+texte « 1/16 » @ 484,1044
+bouton @ 104,1152
+texte « 1/32 » @ 104,1152
+bouton @ 294,1152
+texte « 1/8T » @ 294,1152
+bouton @ 484,1152
+texte « 1/16T » @ 484,1152
+texte « Os pads live do seu take estão na faixa de áudio “Pads live”. » @ 294,1098
+texte « Entendi » @ 500,1164
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

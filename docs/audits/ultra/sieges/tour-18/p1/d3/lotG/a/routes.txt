@@ -1,0 +1,18 @@
+launch
+tab_Sons
+dialogue:projects
+dialogue:project_delete_projet-1
+dialogue:project_delete_p-020025de
+dialogue:project_delete_forever_ok
+tab_Structure
+plus/tab_Plus
+dialogue:project_opening_p-62ae8629
+dialogue:project_delete_p-73c2d933
+dialogue:project_name_field
+dialogue:new_project
+dialogue:mode_step
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Pop-mor »
+dialogue:share_bilan
+dialogue:project_opening_p-6ad173c6

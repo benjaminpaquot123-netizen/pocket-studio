@@ -1,0 +1,84 @@
+Écran 80 (588x1278)
+icône ← @ 42,42
+bouton ▶ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ Parado » @ 447,42
+texte « REC » @ 540,42
+texte « A comp. 1/18 » [désactivé] @ 81,114
+bouton « ? » @ 543,114
+bouton « Nova versão » @ 170,186
+bouton « Adicionar em seguida » @ 379,186
+texte « Versões (2) » @ 170,264
+texte « O take: » @ 47,225
+bouton « Disparar em 1 compasso » @ 155,348
+bouton « ? » @ 320,348
+icône − @ 128,423
+icône + @ 216,423
+texte « Casas » @ 59,423
+texte « 8 » @ 172,423
+texte « Bateria » @ 153,487
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 153,523
+texte « Acid 303 » @ 274,487
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 274,523
+texte « Synth » @ 395,487
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 395,523
+texte « Pads live » @ 516,487
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 516,523
+bouton « ? » @ 51,507
+bouton « A » [coupé] @ 51,561
+dessin [coupé] @ 153,561
+dessin « Acid 303 · A · vazio » [coupé] @ 274,561
+dessin [coupé] @ 395,561
+dessin [coupé] @ 516,561
+bouton « ■ Tudo » @ 51,606
+bouton « ■ » @ 153,606
+bouton « ■ » @ 274,606
+bouton « ■ » @ 395,606
+bouton « ■ » @ 516,606
+texte « Blocos » @ 55,693
+texte « Pads » @ 127,693
+bouton « Efeitos » [sélectionné] @ 203,693
+texte « Notas » @ 283,693
+texte « Acid 303 » @ 368,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+bouton (flèche en rond) @ 51,774
+bouton (cadenas ouvert) [état « os efeitos param quando o dedo sai »] @ 135,774
+bouton (roue dentée) @ 219,774
+bouton « Filtro DJ » @ 328,774
+bouton « Espaço » @ 455,774
+texte « Faixas: » [coupé] @ 551,774
+texte « Toque » @ 66,852
+bouton « Sustentado » [sélectionné] @ 191,852
+texte « Repetir » @ 328,852
+texte « Dub » @ 425,852
+texte « Subida » @ 515,852
+bouton @ 104,936
+texte « Freada » @ 104,936
+bouton @ 294,936
+texte « Rewind » @ 294,936
+bouton @ 484,936
+texte « Ao contrário » @ 484,936
+bouton @ 104,1032
+texte « Picador » @ 104,1032
+bouton @ 294,1032
+texte « Meio tempo » @ 294,1032
+bouton @ 484,1032
+texte « Saída em eco » @ 484,1032
+bouton @ 104,1087
+texte « Sem graves » @ 104,1087
+bouton @ 294,1087
+texte « Sem médios » @ 294,1087
+bouton @ 484,1087
+texte « Sem agudos » @ 484,1087
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Mais » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

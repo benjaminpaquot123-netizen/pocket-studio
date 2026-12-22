@@ -1,0 +1,44 @@
+Écran 82 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « Pro » @ 330,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 116 BPM » @ 61,144
+texte « Pré-refrain 21/108 » @ 238,144
+bouton (flèches en boucle) [état « désactivé »] @ 414,144
+bouton « ? » @ 495,144
+onglet « Ligne du temps » @ 113,246
+onglet « Parties » [sélectionné] @ 249,246
+bouton « Accords du morceau A · Intro, J · Fin Sol♯ m  Sol♯ m  Sol♯ m  Si B · Couplet, C · Refrain, G · Refrain 2, I · Refrain 3, D · Pont Do♯ m  La  Mi  Si  Do♯ m  La  Mi  Si E · Pré-refrain, H · Post-refrain Do♯ m  La  Mi  Si F · Pré-refrain 2 Do♯ m  La  Mi  Mi Touche pour changer les accords de tout le morceau. » [coupé] @ 270,292
+texte « A · Intro 4 mes. » @ 306,370
+icône ▶ @ 78,370
+icône − [désactivé] @ 258,456
+texte « × 1 » @ 324,443
+icône + @ 390,456
+icône ⋮ @ 462,456
+icône ▶ @ 78,554
+texte « B · Couplet 16 mes.  ·  × 2 » @ 306,554
+icône − @ 258,640
+texte « × 2 » @ 324,627
+icône + @ 390,640
+icône ⋮ @ 462,640
+texte « E · Pré-refrain 8 mes.  ·  Voir les bouts (2) » [coupé] @ 234,751
+icône ▶ @ 78,776
+icône ⌄ @ 390,779
+icône ⋮ @ 462,779
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,851
+icône ▶ « le morceau » @ 301,939
+texte « 116 Tempo » @ 459,938
+icône ↶ « Annuler » @ 187,939
+icône « Rétablir » ↷ @ 200,939
+icône « Partager » (trois points reliés) @ 528,939
+icône (dossier ouvert) « Morceaux » @ 90,938
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

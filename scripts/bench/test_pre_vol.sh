@@ -19,7 +19,7 @@ git config user.name essai
 git config user.email essai@localhost
 mkdir -p scripts/bench docs/audits/ultra/rejeux/r1
 cp "$src"/scripts/bench/pre-vol.sh "$src"/scripts/bench/relecture-verdict.py "$src"/scripts/bench/fusion-equipes.sh scripts/bench/
-for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
+for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh json-merge-ok.py; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
 # The batch of merges in this little repository: 1 (a rule « from_paquet 2 » waits).
 printf '# Paquet de fusions en cours\npaquet: 1\n' > scripts/bench/portail-paquet.txt
 echo oracle > docs/audits/ultra/rejeux/r1/oracle.txt
@@ -29,6 +29,7 @@ git add -A
 git commit -q -m base
 
 reds=0
+modele=0
 # A team branch with one commit of work and a clean review of it.
 review() { # <zone> [<verdict line>]
   mkdir -p docs/audits/ultra
@@ -121,6 +122,22 @@ git checkout -q -- README.md
 echo "du code" > code.txt && git add code.txt && git commit -q -m "the integration's code moves"
 expect "an older base is said after the review" 0 "ancienne base" non tour-9 ok
 expect "an older base is refused before the review" 1 "ancienne base" non --avant-relecture tour-9 norev
+
+# APRES-DOCS: the team merges the integration after its review, then the integration moves on under docs/ only, in files
+# the merge had brought: that is not the team's work, the lot stays ready. A real change after the review stays refused.
+mkdir -p docs/notes && printf 'l1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\n' > docs/notes/etat.md && git add docs/notes && git commit -q -m "a note both sides write"
+team suite && echo "ligne du lot" >> docs/notes/etat.md && git commit -q -am "the lot's line in the note" && review suite
+git checkout -q fx-int && sed -i '1s/.*/l1 bis/' docs/notes/etat.md && echo "- 2026-11-12 · une autre" >> docs/DECISIONS.md && echo neuf > docs/notes/neuf.md \
+  && git add docs/notes/neuf.md && git commit -q -am "the integration's notes move" && git checkout -q eq/tour-9-suite && git merge -q --no-edit fx-int
+git checkout -q -b eq/tour-9-suitecode && echo "après" >> travail-suite.txt && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitecode-relecture.md && git commit -q -am "code after the review"
+git checkout -q -b eq/tour-9-suitedel eq/tour-9-suite && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitedel-relecture.md && git rm -q docs/notes/neuf.md && git commit -q -am "a file of the integration dropped after the review"
+git checkout -q -b eq/tour-9-suitenote eq/tour-9-suite && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitenote-relecture.md && sed -i '4s/.*/l4 du lot/' docs/notes/etat.md && git commit -q -am "a merged note changed after the review"
+git checkout -q fx-int && echo "- 2026-11-13 · encore une" >> docs/DECISIONS.md && echo encore >> docs/notes/neuf.md && sed -i '3s/.*/l3 bis/' docs/notes/etat.md && git commit -q -am "the notes move again"
+expect "APRES-DOCS: the integration moved on under docs/ only after the lot merged it: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 suite
+expect "APRES-DOCS: the lot's code changed after the review: refused" 1 "changé après la relecture.*travail-suite.txt" oui tour-9 suitecode
+expect "APRES-DOCS: a note merged then changed by hand after the review: refused" 1 "changé après la relecture.*docs/notes/etat.md" oui tour-9 suitenote
+# (The portal does not see this one: its list compares the reviewed commit with the branch, and the file is in neither.)
+expect "APRES-DOCS: a file the merge brought, dropped after the review: refused" 1 "changé après la relecture.*docs/notes/neuf.md" non tour-9 suitedel
 
 # The team's workshop: a tracked file that is a symbolic link there (a linked submodule, « T » in git status) is no
 # uncommitted work; a file really changed there is.
@@ -257,6 +274,14 @@ team rapnopath && rapport rapnopath "$(printf '# Rapport\n\ntests: FooTest')" &&
 expect "a zone report without its list of paths: refused" 1 "no list of paths" oui tour-9 rapnopath
 team rapbadtest && rapport rapbadtest "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: BarTest#works')" && review rapbadtest
 expect "a path whose test does not exist: refused" 1 "BarTest#works is not a @Test of app/src/test" oui tour-9 rapbadtest
+# TESTS-MODELE: the portal gives the « tests: » line to :app's tests only: a class of project-model there finds nothing,
+# hours later. Refused at once, in clear words; an unknown name is still left to the check that runs with Gradle's.
+git checkout -q fx-int && mkdir -p project-model/src/test/java/m && printf 'package m\n\nclass ModelTest {\n}\n' > project-model/src/test/java/m/ModelTest.kt && git add project-model && git commit -q -m "a test of the model"
+for form in ModelTest 'ModelTest#works' m.ModelTest '*ModelTest'; do
+  zone="rapmodele$((++modele))"
+  team "$zone" && rapport "$zone" "$(printf '# Rapport\n\ntests: FooTest, %s\n- chemin: Accueil | test: FooTest#works' "$form")" && review "$zone"
+  expect "TESTS-MODELE: « $form » on the « tests: » line: refused at once" 1 "classe de project-model" oui tour-9 "$zone"
+done
 team rapnontenu && mkdir -p docs/audits/ultra/rejeux/r9 && echo oracle > docs/audits/ultra/rejeux/r9/oracle.txt && git add docs/audits/ultra/rejeux \
   && rapport rapnontenu "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: FooTest#works\n\nr9 : oracle non tenu (écran 2)')" && review rapnontenu
 expect "a replay added « non tenu »: refused" 1 "r9 added to rejeux/: its last verdict" oui tour-9 rapnontenu

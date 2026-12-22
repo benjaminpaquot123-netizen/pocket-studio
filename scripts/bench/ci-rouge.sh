@@ -52,6 +52,13 @@ case "${1:-}" in
       fi
     elif [[ "$why" != *"no artifact matches"* ]]; then
       note="relances : pas lues (${why%%$'\n'*}) ; un rouge sans vert lu reste un rouge"
+    else
+      # A run from before the numbered artifacts: its reds may be those of an attempt that a later one made green.
+      attempts="$(gh api "repos/$repo/actions/runs/$run" --jq .run_attempt 2>/dev/null || true)"
+      case "$attempts" in
+        ""|1|*[!0-9]*) ;;
+        *) note="$attempts tentatives sans numéro dans leurs artefacts : un rouge ci-dessous a pu passer au vert à la relance" ;;
+      esac
     fi
     ;;
 esac

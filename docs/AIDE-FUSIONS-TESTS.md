@@ -97,7 +97,7 @@ Le portail relance `fuse-reports.py docs/audits/ultra/sieges/<tour-N> --tour <to
 
 ## Le self-test coupé par la limite du shell (T12-89)
 
-`scripts/bench/selftest.sh <lot>` dépasse la limite de 10 minutes d'une commande. Deux façons de faire, au choix : le lancer en arrière-plan, ou relancer **la même commande** après la coupure, autant de fois qu'il faut. Il reprend où il s'est arrêté et dit chaque étape gardée (« reprise : … »). Il repart de zéro si le commit, un fichier (docs/ compris) ou les sièges du lot ont changé ; un rouge vu avant la coupure reste rouge ; un verdict rendu, vert ou rouge, ferme la reprise. « un self-test tourne déjà pour ce lot » : l'ancien n'est pas mort, attendre sa fin.
+`scripts/bench/selftest.sh <lot>` dépasse la limite de 10 minutes d'une commande. Deux façons de faire, au choix : le lancer en arrière-plan, ou relancer **la même commande** après la coupure, autant de fois qu'il faut. Il reprend où il s'est arrêté et dit chaque étape gardée (« reprise : … »). Il repart de zéro si le commit, un fichier (docs/ compris) ou les sièges du lot ont changé ; un rouge vu avant la coupure reste rouge ; un verdict rendu, vert ou rouge, ferme la reprise. Ne rien écrire dans le dépôt entre deux appels. « un self-test tourne déjà pour ce lot » : l'ancien n'est pas mort, attendre sa fin.
 
 ## Ce que le pré-vol ne voit pas
 

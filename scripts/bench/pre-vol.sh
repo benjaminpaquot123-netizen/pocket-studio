@@ -87,13 +87,13 @@ came_by_merge() ( # <file> <commit read> <base> <branch>
   # (mode and content; nothing when the file is not there)
   entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; }
   read="$(entry "$2" "$1")"; now="$(entry "$4" "$1")"
-  # The integration's own version, today's or the one last merged: brought by a merge, unless only the team had changed
-  # this file when it was read. A merge keeps the team's change then: the integration's text means it was undone since.
+  # The integration's own version, today's or the one last merged, of a file the team had not changed when it was read:
+  # brought by a merge. When the team had changed it, only a clean merge of both sides is (below): the integration's
+  # text alone means that the reviewed change was undone since.
   for side in "$head" "$3"; do
     [ "$(entry "$side" "$1")" = "$now" ] || continue
     mb="$(common_base "$2" "$side")" || continue
-    was="$(entry "$mb" "$1")"
-    if [ "$read" = "$was" ] || [ "$now" != "$was" ]; then exit 0; fi
+    [ "$read" != "$(entry "$mb" "$1")" ] || exit 0
   done
   for rev in "$2" "$3" "$4"; do git cat-file -e "$rev:$1" 2>/dev/null || exit 1; done
   mb="$(common_base "$2" "$3")" || exit 1

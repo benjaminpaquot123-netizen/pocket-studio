@@ -129,35 +129,80 @@ class RepCoupeCutTest {
         }
     }
 
-    /** T15-R12, review: a piece of the other track (named in the workshop) is not lost, and « Annuler » brings it back. */
+    /**
+     * T15-R12, review: looking at the other tracks writes nothing (no piece moved, none made, not even once the screen is
+     * opened again); a gesture there keeps the other track's own piece in the workshop, and « Annuler » undoes it.
+     */
     @Test
-    fun theOtherTracksOwnPieceIsKept() {
+    fun lookingAtTheTracksLosesAndMakesNothing() {
+        val shelf = CutShelfStore(java.nio.file.Files.createTempDirectory("rep-coupe").toFile())
+        var saved = SongCuts("song")
+        fun open() = CutModel("song", BoardTestKit.FRAMES, 120.0, 0.0, saved, onChange = { saved = it }, mode = AutoCut.Selection, shelf = shelf, title = "Ma chanson")
+        fun CutModel.bounds() = span!!.let { it.start to it.end }
+        fun CutModel.place(on: Int, start: Long, end: Long) {
+            stem = on
+            ensureSpan()
+            cursor = start; setStart()
+            cursor = end; setEnd()
+            assertEquals(start to end, bounds())
+        }
+        val mine = 2 * bar to 4 * bar
+        val bass = 8 * bar to 9 * bar
+        val m = open()
+        m.place(1, bass.first, bass.second)
+        assertTrue(shelf.rename("song", m.span!!.id, "Ma basse"))
+        m.place(VOCALS_STEM, mine.first, mine.second)
+        val known = shelf.pieces("song")
+        val undos = m.undoCount
+
+        for (stem in listOf(0, 1, 2, 1, VOCALS_STEM)) {
+            m.switchStem(stem)
+            m.ensureSpan()
+            assertEquals("my piece follows on $stem", mine, m.bounds())
+        }
+        assertEquals("looking changed the workshop", known, shelf.pieces("song"))
+        assertEquals("looking is no step to undo", undos, m.undoCount)
+        open()
+        assertEquals("opening again changed the workshop", known, shelf.pieces("song"))
+
+        // A gesture on the bass: its own piece stays in the workshop, the passage moves.
+        m.switchStem(1)
+        m.cursor = 5 * bar; m.setEnd()
+        assertEquals(2 * bar to 5 * bar, m.bounds())
+        fun kept() = shelf.pieces("song", 1).count { it.name == "Ma basse" && it.start == bass.first && it.end == bass.second }
+        assertEquals("the bass's own piece", 1, kept())
+        m.undo()
+        assertEquals("« Annuler » undoes the gesture alone", mine, m.bounds())
+        assertEquals("the bass's own piece", 1, kept())
+        assertEquals("no double", known.size, shelf.pieces("song").size)
+
+        // Put back by hand where it was: a piece of the bass's like any other.
+        m.cursor = 5 * bar; m.setEnd()
+        m.cursor = mine.second; m.setEnd()
+        assertTrue("a piece placed by hand is kept", shelf.pieces("song", 1).any { it.start == mine.first && it.end == mine.second })
+
+        // « Annuler » of a gesture made on the track the passage came from: the passage shown goes back too.
+        m.switchStem(2)
+        m.undo()
+        assertEquals(2 * bar to 5 * bar, m.bounds())
+    }
+
+    /** T15-R12, review: what is sent from another track is that track's piece, kept in the workshop with its identity. */
+    @Test
+    fun aPassageSentFromAnotherTrackIsKept() {
         val shelf = CutShelfStore(java.nio.file.Files.createTempDirectory("rep-coupe").toFile())
         val m = CutModel("song", BoardTestKit.FRAMES, 120.0, 0.0, SongCuts("song"), mode = AutoCut.Selection, shelf = shelf, title = "Ma chanson")
-        fun place(stem: Int, start: Long, end: Long) {
-            m.stem = stem
-            m.ensureSpan()
-            m.cursor = start; m.setStart()
-            m.cursor = end; m.setEnd()
-            assertEquals(start to end, m.span!!.let { it.start to it.end })
-        }
-        place(1, 8 * bar, 9 * bar)
-        assertTrue(shelf.rename("song", m.span!!.id, "Ma basse"))
-        place(VOCALS_STEM, 2 * bar, 4 * bar)
-        val known = shelf.pieces("song").size
-
+        m.stem = VOCALS_STEM
+        m.ensureSpan()
+        m.cursor = 6 * bar; m.setEnd()
+        val mine = m.span!!
         m.switchStem(1)
-        assertEquals("my piece follows", 2 * bar to 4 * bar, m.span!!.let { it.start to it.end })
-        assertTrue("the bass's own piece is lost", shelf.pieces("song").any { it.name == "Ma basse" && it.start == 8 * bar && it.end == 9 * bar })
-        m.undo()
-        assertEquals("« Annuler » brings it back", 8 * bar to 9 * bar, m.span!!.let { it.start to it.end })
-
-        m.switchStem(VOCALS_STEM)
-        m.switchStem(0)
-        m.switchStem(2)
-        m.switchStem(VOCALS_STEM)
-        assertTrue("looking at the tracks makes no piece: ${shelf.pieces("song").map { it.name }}", shelf.pieces("song").none { it.stem == 0 || it.stem == 2 })
-        assertTrue(known <= shelf.pieces("song").size)
+        val sel = m.spanSelection()!!
+        m.sent(listOf(sel))
+        m.arrived(sel)
+        val there = shelf.pieces("song", 1).single()
+        assertEquals(Triple(mine.start, mine.end, true), Triple(there.start, there.end, there.free))
+        assertEquals(mine.start to mine.end, m.span!!.let { it.start to it.end })
     }
 
     private fun assertWhole(tag: String) {

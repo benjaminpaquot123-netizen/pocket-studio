@@ -1,0 +1,10 @@
+lang=hi
+device=phone
+font=100
+mode=simple
+theme=night
+main=une
+gestes.max=120
+mission=exports
+timeout.minutes=30
+niveau=2

@@ -1,0 +1,10 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d1/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d1/lotA/f (seat f, lot A; lang fr, device phone, font 130, mode -, options fresh=reel;main=gauche, mission mon-morceau, budget 120 gestures).
+Profile (id t181-Af): 20 ans, peint des façades ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; a dix minutes devant soi. Création : Tu viens d'installer l'appli. Fais-toi créer un morceau jersey club de la bonne longueur, puis écoute-le en entier. Fonctions : ACC-013 = Passer l'animation d'ouverture + couper ou remettre le battement à l'ouverture de l'appli ; ACC-021 = Se faire créer un morceau par l'assistant + se faire créer un morceau dès le premier lancement ; TUT-072 = Choisir le style du morceau à créer ; TUT-082 = Choisir la durée du morceau : court, moyen ou complet ; TUT-073 = Créer tout de suite le morceau du style et l'écouter ; ACC-048 = Écouter tout le morceau, ou l'arrêter. Act as this person (habits, patience, vocabulary).
+Mission mon-morceau; its 3 goals (ids, the bench checks them): son (un son du morceau de l'assistant changé), melodie (ses notes changées), structure (ses parties changées).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P047 | « Créer tout de suite avec les choix conseillés »
+  - id=P050 | « Ton morceau [style] est prêt. Il est fait de quatre briques, comme un vrai morceau de club : la Montée fait monter la tension sans kick, tout tombe au Drop… »
+  - id=P046 | « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. »
+Your report docs/audits/ultra/sieges/tour-18/p1/d1/lotA/f/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

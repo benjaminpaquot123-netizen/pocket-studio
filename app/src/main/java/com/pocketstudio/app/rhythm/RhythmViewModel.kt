@@ -562,7 +562,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun dismissNotice() {
         _notice.value = null
         _noticeLengthen.value = null
-        favoritesBeforeDelete = null
+        favoritesDelete = null
     }
 
     /** The journals of the Live takes in progress ([com.pocketstudio.model.TakeJournal]): one writer for the whole app. Declared before `session`. */
@@ -1657,7 +1657,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val before = _favorites.value
             editFavorites { when (c.kind) { "synth" -> it.copy(synth = swap(it.synth)); "plaits" -> it.copy(plaits = swap(it.plaits)); else -> it.copy(acid = swap(it.acid)) } }
             _notice.value = tr("Son renommé : « %s ».", clean)
-            favoritesBeforeDelete = before
+            favoritesDelete = before to _favorites.value
             return
         }
         if (clean != c.name || list.none { it.name == clean }) {
@@ -10260,8 +10260,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     val favorites: StateFlow<Favorites> = _favorites.asStateFlow()
 
     private val favoritesWriter = kotlinx.coroutines.sync.Mutex()
-    /** The favourites before the last delete, for "Annuler". */
-    private var favoritesBeforeDelete: Favorites? = null
+    /** The favourites before and just after the last delete (or replacing rename), for "Annuler". */
+    private var favoritesDelete: Pair<Favorites, Favorites>? = null
 
     private fun editFavorites(transform: (Favorites) -> Favorites) {
         val next = transform(_favorites.value).sanitized()
@@ -10287,21 +10287,49 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun saveAcidFavorite(name: String? = null) = keepAcidSound(name)
 
     private fun deleteFavorite(name: String, transform: (Favorites) -> Favorites) {
-        favoritesBeforeDelete = _favorites.value
+        val before = _favorites.value
         editFavorites(transform)
+        favoritesDelete = before to _favorites.value
         _notice.value = tr("Favori « %s » supprimé.", name)
     }
     fun deleteSynthFavorite(i: Int) = _favorites.value.synth.getOrNull(i)?.let { deleteFavorite(it.name) { f -> f.copy(synth = f.synth.filterIndexed { k, _ -> k != i }) } }
     fun deletePlaitsFavorite(i: Int) = _favorites.value.plaits.getOrNull(i)?.let { deleteFavorite(it.name) { f -> f.copy(plaits = f.plaits.filterIndexed { k, _ -> k != i }) } }
     fun deleteAcidFavorite(i: Int) = _favorites.value.acid.getOrNull(i)?.let { deleteFavorite(it.name) { f -> f.copy(acid = f.acid.filterIndexed { k, _ -> k != i }) } }
-    /** Brings back the favourites as they were before the last delete. */
+    /**
+     * Takes the last delete back, and only it (L-C3): what was kept or renamed since stays. A full list loses none of
+     * its sounds: the deleted one stays out, and it is said.
+     */
     fun undoFavoriteDelete() {
-        val before = favoritesBeforeDelete ?: return
-        favoritesBeforeDelete = null
-        editFavorites { before }
+        val (before, after) = favoritesDelete ?: return
+        favoritesDelete = null
+        val now = _favorites.value
+        val back = Favorites(
+            undoneDelete(before.synth, after.synth, now.synth),
+            undoneDelete(before.plaits, after.plaits, now.plaits),
+            undoneDelete(before.acid, after.acid, now.acid),
+        )
+        if (maxOf(back.synth.size, back.plaits.size, back.acid.size) > Favorites.MAX) {
+            _notice.value = tr("Tu as déjà %d favoris de ce son : supprime-en un pour en garder un nouveau.", Favorites.MAX)
+            return
+        }
+        editFavorites { back }
         _notice.value = null
     }
-    val canUndoFavoriteDelete get() = favoritesBeforeDelete != null
+
+    /** [now] with what went from [before] to [after] back at its place, under a free name when its own was taken since. */
+    private fun <T> undoneDelete(before: List<NamedSound<T>>, after: List<NamedSound<T>>, now: List<NamedSound<T>>): List<NamedSound<T>> {
+        // A replacing rename put its new sound in [after]: it goes as the two come back.
+        val out = (now - (after - before.toSet()).toSet()).toMutableList()
+        before.forEachIndexed { i, s ->
+            if (s in after) return@forEachIndexed
+            val names = out.map { it.name }
+            // Short enough for the number to stay within a kept sound's name.
+            val name = if (s.name in names) com.pocketstudio.model.MySounds.freeName(s.name.take(Favorites.NAME_MAX - 4), names) else s.name
+            out.add(i.coerceAtMost(out.size), s.copy(name = name))
+        }
+        return out
+    }
+    val canUndoFavoriteDelete get() = favoritesDelete != null
 
     fun randomSynth() = applySynthPreset(SoundLibrary.randomSynth(), hear = true)
 

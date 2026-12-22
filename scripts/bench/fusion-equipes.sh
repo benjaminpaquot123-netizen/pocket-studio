@@ -131,9 +131,10 @@ for zone in "${zones[@]}"; do
   fx="$(common_base "eq/$tour-$zone" HEAD)"
   mb="$(common_base "$read_sha" "$fx")"
   to_read="$(differ "$read_sha" "eq/$tour-$zone")"
-  # What fx-int brought since, of a file the team had not touched, and that is not in the branch: dropped or put back
-  # during or after the merge, it is as the review saw it, so it is not in the list above (pre-vol.sh « after_review »).
-  brought="$(comm -23 <(printf '%s\n' "$(differ "$mb" "$fx")") <(printf '%s\n' "$(differ "$mb" "$read_sha")"))"
+  # What fx-int brought since and that is not in the branch as fx-int has it: a file dropped or put back during or after
+  # the merge is as the review saw it, so it is not in the list above. One the team had changed too is in this list even
+  # when nothing is wrong: the 3-way merge below tells.
+  brought="$(differ "$mb" "$fx")"
   lost="$(comm -12 <(printf '%s\n' "$brought") <(printf '%s\n' "$(differ "$fx" "eq/$tour-$zone")"))"
   to_read="$(printf '%s\n' "$to_read" "$lost" | sort -u)"
   # The integration's own version (fx-int's as last merged, or today's) of a file the team had not changed when it was

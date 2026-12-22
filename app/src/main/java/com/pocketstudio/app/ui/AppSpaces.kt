@@ -261,7 +261,7 @@ internal data class Place(
     val timeline: Boolean = false,
     /** The mode it was drawn in: « Autres fichiers » leaves the Mode simple, Retour comes back to it. */
     val simple: Boolean = false,
-    /** « Mes projets », over the studio: the other fields say nothing. */
+    /** « Mes projets », over the studio: of the other fields, only [simple] counts. */
     val projects: Boolean = false,
     /** A take runs there: its screen stays one Retour away while it lasts, even through the bottom bar. */
     val take: Boolean = false,
@@ -322,8 +322,8 @@ internal class ReturnTrail(places: List<Place> = emptyList(), var projectId: Str
         }
     }
 
-    /** From « Mes projets »: Retour leads back to them. */
-    fun fromProjects() { places = listOf(Place(AppTab.Morceau, projects = true)); toolFrom = null }
+    /** From « Mes projets »: Retour leads back to them (in the Mode [simple] again, when the way there left it). */
+    fun fromProjects(simple: Boolean = false) { places = listOf(Place(AppTab.Morceau, simple = simple, projects = true)); toolFrom = null }
 
     /** The place Retour gives back from [current] (taken off the trail); null: none left, home. */
     fun back(current: Place): Place? {

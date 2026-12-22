@@ -306,4 +306,27 @@ class RepV1WholeSongCellTest {
         vm.undo()
         assertEquals(before.remix.cells, vm.project.value.remix.cells)
     }
+
+    /** V1-004: the last brick, unnamed, has drums and a passage; its drums emptied, the passage still plays; ↶ gives them back. */
+    @Test
+    fun aPassageStillPlaysOnceTheDrumsOfItsBrickAreEmptied() {
+        val vm = studio("rep-v1-004-${System.nanoTime()}", bricks = 2)
+        grid(vm)
+        val before = vm.project.value
+        assertEquals("the brick has no name", "", before.allScenes[1].label)
+        val depth = vm.session.undoDepth
+        vm.clearCell(SongPart.DRUMS, 1)
+        assertTrue("the drums are gone", vm.project.value.allScenes.getOrNull(1)?.isEmpty != false)
+        assertEquals("prêt", said(1))
+        vm.togglePlay()
+        sink.clear()
+        compose.onNodeWithTag(pad(1)).performScrollTo().performClick()
+        compose.onNodeWithTag("remix_cell_menu").assertDoesNotExist()
+        assertEquals("it plays the passage", listOf(1), sink.remixCells())
+        vm.togglePlay()
+        assertEquals(depth + 1, vm.session.undoDepth)
+        vm.undo()
+        assertEquals("the drums are back", before.allScenes[1].drums, vm.project.value.allScenes[1].drums)
+        assertEquals(before.remix.cells, vm.project.value.remix.cells)
+    }
 }

@@ -59,4 +59,23 @@ class RepV1RemixCellTest {
         assertFalse(ProjectJson.decode(ProjectJson.encode(p)).sanitized().cellHasContent(SongPart.DRUMS, 2))
         assertTrue(p.cellHasContent(SongPart.DRUMS, 1))
     }
+
+    /** V1-004: the last brick, unnamed, loses its drums but keeps its passage: it stays, and its cell with it. */
+    @Test
+    fun aBrickWithOnlyAPassageLeftStays() {
+        val p = song(passage(2)).withClearedCell(SongPart.DRUMS, 2)!!.sanitized()
+        assertTrue(p.allScenes[2].isEmpty)
+        assertEquals(3, p.allScenes.size)
+        assertEquals(2, p.remixCellOf(2))
+        assertFalse(p.remixCellEmpty(2))
+        assertEquals(3, ProjectJson.decode(ProjectJson.encode(p)).sanitized().allScenes.size)
+        assertEquals("a brick with a passage is not taken out", null, p.removeEmptyScene(2))
+    }
+
+    /** A brick with nothing at all, no passage either, is tidied away as before. */
+    @Test
+    fun aBrickWithNothingIsStillTidiedAway() {
+        assertEquals(2, song().withClearedCell(SongPart.DRUMS, 2)!!.sanitized().allScenes.size)
+        assertEquals(2, song(passage(1)).withClearedCell(SongPart.DRUMS, 2)!!.sanitized().allScenes.size)
+    }
 }

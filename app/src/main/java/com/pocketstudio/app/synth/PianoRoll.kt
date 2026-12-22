@@ -13,6 +13,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.WithHelp
@@ -329,6 +331,9 @@ fun loopBars(steps: Int, barSteps: Int, by: Int): Int {
     return (bars.coerceAtLeast(1) * bar).coerceIn(bar.coerceAtMost(NoteClip.MAX_STEPS), NoteClip.MAX_STEPS)
 }
 
+/** The loop's usual lengths in bars, one touch each (SONS-39); « − » and « + » give the others. */
+private val LOOP_LENGTHS = listOf(1, 2, 4, 8, 16)
+
 /** Velocity steps a long press cycles through (same as the drum grid). */
 fun nextVelocity(v: Float) = when {
     v > 0.75f -> 0.5f
@@ -530,8 +535,24 @@ fun PianoRoll(
                 Text(tr("Boucle"), style = MaterialTheme.typography.bodySmall)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = { actions.setSteps(loopBars(clip.steps, barSteps, -1)) }, enabled = clip.steps > barSteps, modifier = Modifier.testTag("loop_minus")) { Text("−") }
-                    Text(com.pocketstudio.app.ui.barsShort(((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1)), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan, maxLines = 1, softWrap = false,
-                        modifier = Modifier.testTag("loop_bars"))
+                    // SONS-39: from 1 to 16 bars was fifteen touches on « + »: the number itself opens the usual lengths.
+                    var lengths by remember { mutableStateOf(false) }
+                    Box {
+                        TextButton(onClick = { lengths = true }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp)) {
+                            Text(com.pocketstudio.app.ui.barsShort(((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1)), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan, maxLines = 1, softWrap = false,
+                                modifier = Modifier.testTag("loop_bars"))
+                            androidx.compose.material3.Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
+                        }
+                        com.pocketstudio.ui.ScaledDropdownMenu(expanded = lengths, onDismissRequest = { lengths = false }) {
+                            LOOP_LENGTHS.filter { it * barSteps <= NoteClip.MAX_STEPS }.forEach { bars ->
+                                androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text(trCount(bars, "1 mesure", "%d mesures"), color = if (bars * barSteps == clip.steps) Neon.Cyan else Color.Unspecified) },
+                                    onClick = { lengths = false; actions.setSteps(bars * barSteps) },
+                                    modifier = Modifier.testTag("loop_bars_$bars"),
+                                )
+                            }
+                        }
+                    }
                     TextButton(onClick = { actions.setSteps(loopBars(clip.steps, barSteps, 1)) }, enabled = clip.steps + barSteps <= NoteClip.MAX_STEPS, modifier = Modifier.testTag("loop_plus")) { Text("+") }
                 }
             }
@@ -1248,7 +1269,7 @@ private fun Grid(
                     // Audit final (22): the notes within TalkBack's reach (the grid is drawn).
                     .semantics {
                         contentDescription = tr("Grille des notes : %s", trCount(clip.notes.size, "1 note", "%d notes"))
-                        if (!locked) customActions = rollAccessibleActions(clip.notes, english, actions)
+                        if (!locked) customActions = rollAccessibleActions(clip.notes, english, actions, harmony)
                     }
                     .pointerInput(clip, newLength, harmony, chordMode, selectMode, selection, grid, stepPx, locked, hints) {
                         fun pitchAt(y: Float) = (high - (y / rowPx).toInt()).coerceIn(low, high)
@@ -1861,10 +1882,15 @@ fun HarmonyPanel(harmony: Harmony, clip: NoteClip, actions: PianoRollActions, to
 /** At most this many notes get TalkBack actions (three each), the first in time. */
 private const val ACCESSIBLE_NOTES = 40
 
+/** CMA-34: [pitch] and its octave, named as the roll's keys are: as the song's key writes it (« Mi♭2 » in Do mineur, never « Ré#2 »). */
+internal fun keyedName(pitch: Int, english: Boolean, harmony: Harmony): String =
+    if (harmony.scale == Scale.Off) com.pocketstudio.model.NoteNames.withOctave(pitch, english)
+    else harmony.noteName(pitch, english) + com.pocketstudio.model.NoteNames.octave(pitch, english)
+
 /** For TalkBack, each note (the first [ACCESSIBLE_NOTES]): remove it, a semitone up, a semitone down. */
-internal fun rollAccessibleActions(notes: List<Note>, english: Boolean, actions: PianoRollActions): List<androidx.compose.ui.semantics.CustomAccessibilityAction> =
+internal fun rollAccessibleActions(notes: List<Note>, english: Boolean, actions: PianoRollActions, harmony: Harmony = Harmony()): List<androidx.compose.ui.semantics.CustomAccessibilityAction> =
     notes.sortedWith(compareBy({ it.start }, { it.pitch })).take(ACCESSIBLE_NOTES).flatMap { n ->
-        val name = tr("%1\$s au pas %2\$d", com.pocketstudio.model.NoteNames.withOctave(n.pitch, english), n.start / NoteClip.TICKS_PER_STEP + 1)
+        val name = tr("%1\$s au pas %2\$d", keyedName(n.pitch, english, harmony), n.start / NoteClip.TICKS_PER_STEP + 1)
         listOf(
             androidx.compose.ui.semantics.CustomAccessibilityAction(tr("Supprimer %s", name)) { actions.remove(n); true },
             androidx.compose.ui.semantics.CustomAccessibilityAction(tr("%s : un demi-ton plus haut", name)) {

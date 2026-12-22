@@ -1,5 +1,6 @@
 package com.pocketstudio.model.tuto
 
+import com.pocketstudio.model.instrumentTracks
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -99,5 +100,43 @@ class RepTutoPartiesTest {
             }
         }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    /** The bricks (roles) that sound in what [step] plays. */
+    private fun sounding(style: String, step: TutoStep): Set<String> {
+        val target = TutoTarget.of(style)!!
+        val p = TutoChecks.example(step, target)!!.after
+        val drums = p.drums.lanes.indices.filter { p.drums.lanes[it].hits.isNotEmpty() }.map { TutoChecks.roleOfLane(it, target) }
+        val tracks = p.instrumentTracks.filter { it.notes.notes.isNotEmpty() }.map { TutoChecks.roleOf(p, it.id) }
+        val acid = if (p.acid.steps.take(p.acid.length).any { it.gate }) listOf("acid") else emptyList()
+        return (drums + tracks + acid).filterNotNull().toSet()
+    }
+
+    /** A brick the Intro 2 says comes in is heard there and was not yet in the Intro; « seule » drums play alone. */
+    @Test
+    fun whatArrivesWasNotThereBefore() {
+        val words = mapOf(
+            "clap" to "clap", "charley ouvert" to "open_hat", "303" to "acid", "toms" to "tom", "caisse" to "snare",
+            "basse" to "bass", "lead" to "lead", "accords" to "pad", "stab" to "pad",
+        )
+        val bad = ArrayList<String>()
+        for (style in TutoCourse.STYLES) {
+            val intro = parts(style).firstOrNull { it.id == "map_intro" } ?: continue
+            val before = sounding(style, intro)
+            if (Regex("(909|batterie) seule").containsMatchIn(intro.text) && before.any { it in setOf("bass", "pad", "pad2", "lead", "acid") })
+                bad += "$style map_intro: « ${intro.text} » plays $before"
+            val second = parts(style).firstOrNull { it.id == "map_intro2" && "arrivent" in it.text } ?: continue
+            val now = sounding(style, second)
+            for ((word, role) in words) if (word in second.text && (role in before || role !in now))
+                bad += "$style: « $word » arrives in the Intro 2, the Intro plays $before, the Intro 2 $now"
+        }
+        assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    /** UK garage's Intro names the same bricks as the step where the user makes it. */
+    @Test
+    fun theGarageIntroNamesTheRimAndTheShaker() {
+        val said = parts("uk_garage").first { it.id == "map_intro" }.text
+        assertTrue(said, "rim" in said && "shaker" in said)
     }
 }

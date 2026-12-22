@@ -129,4 +129,31 @@ class Cherche18RemixDoigtTableauTest {
         pinchFrom(view, view.x(70 * beat) + 4f)
         assertEquals(Triple(3, 20L, 110L), chosen(view))
     }
+
+    /** The finger lands 20 dp past the end handle, stays [ms] without moving, lifts. */
+    private fun holdBesideTheEnd(view: StemBoardView, ms: Long) {
+        val x = view.x(70 * beat)
+        compose.onNodeWithTag("board_track_3").performTouchInput {
+            down(Offset(x + 20.dp.toPx(), centerY))
+            advanceEventTime(ms)
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun aFingerHeldStillBesideAHandleLeavesTheStretchAsItWas() {
+        val view = show(640)
+        choose(view, 20, 70)
+        holdBesideTheEnd(view, 1_000)
+        assertEquals("the stretch chosen (stem, first beat, end beat)", Triple(3, 20L, 70L), chosen(view))
+    }
+
+    @Test
+    fun aShortTouchBesideAHandleLeavesTheStretchAsItWas() {
+        val view = show(640)
+        choose(view, 20, 70)
+        holdBesideTheEnd(view, 60)
+        assertEquals(Triple(3, 20L, 70L), chosen(view))
+    }
 }

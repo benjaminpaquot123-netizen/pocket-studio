@@ -260,4 +260,28 @@ class Cherche18RemixSonSurPisteTest {
         assertTrue(vm.audio(track).clip!!.file != "gel.wav")
         assertEquals(1, notesInTheSong(vm, engine))
     }
+
+    /** « Enregistrer », then at once (the count-in) the tempo changed: the whole take is sung on the new one. */
+    @Test
+    fun aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo() {
+        val (vm, id) = sung()
+        val before = vm.project.value.tempoBpm
+        val first = vm.audio(id).clip!!.file
+        vm.recordAudio(id)
+        assertTrue("still the count-in", vm.audioRecording.value!!.waiting)
+        vm.setSheetTempo(before - 20)
+        until("the take is too short") { (vm.audioRecording.value?.seconds ?: 0f) > 5f }
+        vm.stopAudioRecording()
+        until("the take was never written") { !vm.takeSaving.value && vm.audio(id).clip?.file != first }
+        val clip = vm.audio(id).clip!!
+        assertTrue("sung at ${vm.project.value.tempoBpm}, said sung at ${clip.bpm}", !clip.tempoDiffers(vm.project.value.tempoBpm))
+    }
+
+    @Test
+    fun controlATempoChangedAfterTheTakeIsSaid() {
+        val (vm, id) = sung()
+        assertTrue(!vm.audio(id).clip!!.tempoDiffers(vm.project.value.tempoBpm))
+        vm.setSheetTempo(vm.project.value.tempoBpm - 20)
+        assertTrue(vm.audio(id).clip!!.tempoDiffers(vm.project.value.tempoBpm))
+    }
 }

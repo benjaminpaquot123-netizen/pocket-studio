@@ -159,3 +159,4 @@ filtre: rep t17-live *LiveWholeWordsTest
 filtre: rep t17-live *LiveArabicTitlesTest
 filtre: rep t17-live *LiveTopBarTest
 correction: dbb5ddd255a9f258264a1a15dfe0e7fe6495d70e lot REP-ACID-COREEN 836b6fc45ea490f0dde614a6c07ac6b5cb0e4dfd, relu 0/0, fusionné à la main : seul refus de la porte, AcidScreen.kt partagé avec synthe, qui entre en dernier (ordre du chef) ; fusion sans conflit
+correction: 1185b10d3110e5d8897d3f6629b416eadab943cc fusion à la main du seul commit 4e97f0f67fbc62771bc8c22069fb84c7fd7fa97c (paquet 46), accord du chef : textes seuls ; ses traces du portail sont de l'histoire, pas une preuve ; restes-a et restes-c repassent par la porte

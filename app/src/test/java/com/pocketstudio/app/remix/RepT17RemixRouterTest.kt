@@ -1,7 +1,6 @@
 package com.pocketstudio.app.remix
 
 import com.pocketstudio.app.audio.Pcm
-import com.pocketstudio.app.rhythm.padName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -12,7 +11,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Lot REP-T17-REMIX: what the board says when a piece is put (T17-105, T15-R5) or listened to (T17-100). */
+/** Lot REP-T17-REMIX: what the board says when a piece is put (T17-105) or listened to (T17-100). */
 class RepT17RemixRouterTest {
     private class Host(val base: WorkshopTestKit.RouterHost = WorkshopTestKit.RouterHost(WorkshopTestKit.project())) : StemBoardHost by base {
         var step = -1
@@ -21,11 +20,6 @@ class RepT17RemixRouterTest {
         override fun songStepNow() = step
         override fun pauseMusic() { paused++; step = -1 }
         override suspend fun putOnPads(cuts: List<PadCut>) { pads += cuts }
-    }
-
-    private class Phrases(val found: List<LongRange>) : StemEdits {
-        override fun cut(stem: Pcm, sel: StemSelection) = WorkshopTestKit.Edits().cut(stem, sel)
-        override fun phrases(stem: Pcm, beatFrames: Long?, max: Int) = found
     }
 
     private fun router(host: StemBoardHost, edits: StemEdits = WorkshopTestKit.Edits()) =
@@ -63,6 +57,17 @@ class RepT17RemixRouterTest {
         r.send(beats(5.0), StemDestination.Live)
         val said = r.state.value.message!!
         assertTrue(said, said.endsWith("Coupé à la mesure : la boucle dure 4 temps, la fin du bout ne s'entend pas."))
+    }
+
+    /** A retouched piece brought up to date on the pads it already sat on. */
+    @Test
+    fun aPhraseUpdatedOnItsPadsIsSaidCutToo() {
+        val r = router(Host())
+        r.send(beats(5.0), StemDestination.LivePads(listOf(0, 1)))
+        val said = r.state.value.message!!
+        assertTrue(said, said.endsWith("Coupé à la mesure : la boucle dure 4 temps, la fin du bout ne s'entend pas."))
+        r.send(beats(8.0), StemDestination.LivePads(listOf(0)))
+        assertFalse(r.state.value.message!!, "Coupé" in r.state.value.message!!)
     }
 
     // --- T17-100: « « Usa » (Poser) ne coupe pas la musique, ou l'écran le dit » ---

@@ -4,6 +4,7 @@ import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.SongCuts
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -56,6 +57,63 @@ class RepT17RemixCutTest {
         assertEquals(listOf(PieceUse(PieceUse.PAD, pad = 3)), there.uses)
         assertEquals("only the track sent has a piece more", 0, shelf.pieces("song", 2).size)
     }
+
+    /** The cut screen left while the sound is on its way: the piece is in the workshop all the same, its badge too. */
+    @Test
+    fun aSendThatLandsOnceTheScreenIsLeftKeepsThePiece() {
+        val m = passage()
+        m.switchStem(1)
+        val sel = m.spanSelection()!!
+        m.sent(listOf(sel))
+        val router = sentToAPad(sel)
+        assertNotNull(router.state.value.message, router.state.value.landed)
+        // The model heard nothing: its screen is gone.
+        val there = shelf.pieces("song", 1).single()
+        assertEquals(Triple(sel.startFrame, sel.endFrame, true), Triple(there.start, there.end, there.free))
+        assertEquals(listOf(PieceUse(PieceUse.PAD, pad = 3)), there.uses)
+        // Heard after all: still one piece.
+        m.arrived(sel)
+        assertEquals(listOf(there), shelf.pieces("song", 1))
+    }
+
+    /** The same, « Un bout » never touched: the workshop has not heard of the song yet. */
+    @Test
+    fun aSendThatLandsOnceTheScreenIsLeftBringsItsSong() {
+        val m = CutModel(
+            "song", BoardTestKit.FRAMES, 120.0, 0.0, SongCuts("song"), onChange = {}, mode = AutoCut.Selection, shelf = shelf, title = "Ma chanson",
+        )
+        m.stem = VOCALS_STEM
+        m.ensureSpan()
+        m.switchStem(1)
+        val sel = m.spanSelection()!!
+        assertEquals(null, shelf.shelf.value.song("song"))
+        m.sent(listOf(sel))
+        sentToAPad(sel)
+        assertEquals("Ma chanson", shelf.shelf.value.song("song")?.title)
+        val there = shelf.pieces("song", 1).single()
+        assertEquals(Triple(sel.startFrame, sel.endFrame, true), Triple(there.start, there.end, there.free))
+        assertEquals(listOf(PieceUse(PieceUse.PAD, pad = 3)), there.uses)
+        // Heard after all: still one piece.
+        m.arrived(sel)
+        assertEquals(listOf(there), shelf.pieces("song", 1))
+    }
+
+    /** A song removed from the workshop while its passage was on its way stays out of it. */
+    @Test
+    fun aSongRemovedMeanwhileStaysOut() {
+        val m = passage()
+        m.switchStem(1)
+        val sel = m.spanSelection()!!
+        m.sent(listOf(sel))
+        assertTrue(shelf.removeSong("song"))
+        sentToAPad(sel)
+        assertEquals(null, shelf.shelf.value.song("song"))
+    }
+
+    private fun sentToAPad(sel: StemSelection) = StemBoardRouter(
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined),
+        WorkshopTestKit.RouterHost(WorkshopTestKit.project(), shelf), WorkshopTestKit.Edits(), WorkshopTestKit.Player(),
+    ).also { it.send(sel, StemDestination.LivePad(3)) }
 
     /** « Annuler » before the screen heard of it: no badge left waiting. */
     @Test

@@ -7,7 +7,9 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -102,14 +104,14 @@ class RepT17RemixNamesTest {
         }
         compose.onRoot().captureRoboImage("build/rep-t17-remix/tiles-$font.png")
         for (p in board.store.pieces("a")) {
+            compose.onNodeWithTag("workshop_tile_${p.id}").performScrollTo()
             val names = compose.onAllNodes(hasAnyAncestor(hasTestTag("workshop_tile_${p.id}")), useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { n ->
                 ArrayList<TextLayoutResult>().also { n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(it) }.firstOrNull()
             }.filter { it.layoutInput.text.text == p.name }
-            // A tile below the fold is not laid out: the ones on screen say theirs.
+            assertTrue("« ${p.name} » is read on its tile", names.isNotEmpty())
             names.forEach { t ->
                 assertFalse("« ${p.name} » is cut", t.hasVisualOverflow || (0 until t.lineCount).any { t.isLineEllipsized(it) })
             }
-            if (p.name.endsWith(" 1")) assertTrue("the first tile's name", names.isNotEmpty())
         }
     }
 }

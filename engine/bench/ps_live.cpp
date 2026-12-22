@@ -43,6 +43,7 @@
 //   SONGSTRETCH <id> <of> <ratio>  a copy of song <of> lasting <ratio> times as long, for another
 //                   tempo (ratio = the song's BPM / the project's), as the app makes it
 //   STEMS <id>      that song (or copy) handed to the engine; 0: none
+//   REMIXCELL <cell> <id>  the sound of a remix cell, as in ps_render.cpp
 //   WAIT ms <n>     the app's own pause (a coroutine's delay): the stream plays meanwhile
 //   WAIT swaps <n>  the app reacts to the engine's n-th scene swap (its 40 ms watch): the stream
 //                   plays until the engine has made it

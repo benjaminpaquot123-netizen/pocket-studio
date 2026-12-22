@@ -56,6 +56,16 @@ class Cherche18FichiersOuvertureTest {
         assertEquals("said: ${opened.notice}", listOf("Nuit"), projectCatalog(app).list().map { it.name })
     }
 
+    /** The same, as a full phone does it: the folder of the project is made, its file is not. */
+    @Test
+    fun aProjectOfTheBackupHalfWrittenComesBackOnceThereIsRoomAgain() {
+        ProjectStore(projects, backup = backupMirrors(app)).save("p-nuit", Project(name = "Nuit"))
+        projects.deleteRecursively()
+        File(projects, "p-nuit").mkdirs()
+        val opened = runBlocking { ProjectOpening.prepare(app) }
+        assertTrue("said: ${opened.notice}, listed: ${projectCatalog(app).list().map { it.name }}", "Nuit" in projectCatalog(app).list().map { it.name })
+    }
+
     /** The control: with room at the first opening, the same copy does come back. */
     @Test
     fun controlProjectsOfTheBackupComeBack() {

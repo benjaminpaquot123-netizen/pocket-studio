@@ -56,9 +56,8 @@ class Cherche18FichiersRetoursTest {
         val md = Retours.notesMarkdown(Retours.notes.value, listOf(SegmentNames.name("20261028-101500", 1), SegmentNames.name("20261028-113000", 1)))
         val where = md.lines().filter { "Vidéo" in it && !it.startsWith("- Vidéos") && !it.startsWith("- Journal") }
         assertEquals("two notes placed:\n$md", 2, where.size)
-        // Same video number and nothing else to tell them apart (the time aside).
-        fun video(line: String) = Regex("Vidéo \\S+").find(line)?.value
-        assertFalse("both notes send to the same video: $where", video(where[0]) == video(where[1]))
+        // The second one says its own video, by its rank in the list to send or by its file's name.
+        assertTrue("the second note sends to the first video: $where", Regex("Vidéo [23]\\b").containsMatchIn(where[1]) || "113000" in where[1])
     }
 
     /** notes.zip cannot be made (a full phone): the notes are not said absent, « Rien à envoyer » would lead to erasing them. */
@@ -88,6 +87,9 @@ class Cherche18FichiersRetoursTest {
     @Test
     fun aVideoLeftUnfinishedIsNotOfferedAsAVideo() {
         val videos = Retours.videosDir()!!.apply { mkdirs() }
+        Retours.recordingFile = File(videos, SegmentNames.name("20261028-101500", 1))
+        Retours.segmentStarted(1, Retours.clock())
+        Retours.flush()
         // As a killed muxer leaves it: the « ftyp » box, then sound and pictures, never a « moov ».
         File(videos, SegmentNames.name("20261028-101500", 1)).writeBytes(byteArrayOf(0, 0, 0, 24) + "ftypmp42".toByteArray() + ByteArray(12) + byteArrayOf(0, 0, 16, 0) + "mdat".toByteArray() + ByteArray(4088))
         Retours.resetForTests()

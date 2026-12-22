@@ -1629,6 +1629,46 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Le break laisse toujours au moins un son, comme « Ajouter une fin » ; une voix enregistrée ou la chanson du Remix compte comme un son.
 - Test rouge : Cherche18RythmeModelMelangeTest#theBreakAfterKickAndBassAloneIsHeard
 
+### C18-rythme-208 (gêne) « Humaniser » arrête l'arpège (ou le balayage) d'une piste d'accords
+- Écran : Piano roll
+- Gestes : Une piste d'accords, « Jeu des accords » sur un arpège ou un balayage → tout sélectionner → « Humaniser (temps moins raide) ».
+- Vu : L'arpège s'arrête : les notes de l'accord sont tenues presque ensemble, et les boutons du jeu des accords passent au gris comme s'il n'y avait plus d'accord.
+- Cause : `NoteEdits.kt:78-85` `humanize` décale chaque note au hasard, une par une ; or le jeu des accords (`Harmony.kt:226-228`) et `hasChords` (`NoteEdits.kt:166`) demandent des débuts strictement égaux. L'humaniseur de l'assistant (`MelodyBuilder.kt`) fait déjà un seul décalage par position.
+- Acceptation : Après « Humaniser », un accord reste un accord : son arpège ou son balayage continue de jouer.
+- Test rouge : Cherche18RythmeModelBriquesTest#aHumanisedChordStillPlaysItsArpeggio
+
+### C18-rythme-209 (gêne) Une chanson mise en briques dans un projet en 3/4 : la fin manque et les parties tombent à côté
+- Écran : Mettre une chanson dans mon projet (« briques »)
+- Gestes : Projet en 3/4 (ou 5/4) sans structure → « Mettre … dans mon projet », chanson entière, « briques » cochée.
+- Vu : En 3/4, chaque brique dure les trois quarts de sa partie : « Refrain » commence avant le refrain et le dernier quart de la chanson n'est jamais joué ; en 5/4, du silence à la fin.
+- Cause : `SongSections.kt:115` recopie les mesures de quatre temps de la chanson comme des mesures du projet ; sans briques, la conversion est faite (`Remix.kt:226`). Appelé par `useSong` (`RhythmViewModel.kt:6862`). Arrondir chaque frontière cumulée, pas chaque longueur.
+- Acceptation : Dans un projet qui ne compte pas quatre temps, les briques tiennent toute la chanson et chacune commence avec sa partie, à une mesure près.
+- Tests rouges : `Cherche18RythmeModelBriquesTest#inThreeTheBricksHoldTheWholeSong`, `#inThreeTheChorusBrickStartsOnTheChorus`
+
+### C18-rythme-210 (gêne) « Piste par piste » fabrique un fichier muet pour une prise d'une autre scène
+- Écran : Partager, « Piste par piste »
+- Gestes : Une voix enregistrée sur la scène B → afficher la scène A (ou un morceau qui ne joue que A) → Partager → « Piste par piste ».
+- Vu : Un fichier « voix » entièrement silencieux au milieu des autres, et la ligne « Sans fichier : … (vide) » ne nomme pas la voix.
+- Cause : `StemExports.kt` `stripSounds` (vers `:58`) regarde seulement si la piste a une prise, jamais la scène de cette prise, alors que l'écoute la suit (`AudioTracks.kt:300-304` `audioPlays`).
+- Acceptation : « Piste par piste » ne fait un fichier que pour les pistes qu'on entend ; les autres sont nommées « (vide) ».
+- Tests rouges : `Cherche18RythmeFichiersTest#aVoiceOfAnotherSceneMakesNoSilentFile`, `#aVoiceOfASceneTheSongNeverPlaysMakesNoSilentFile`
+
+### C18-rythme-211 (détail) « Piste par piste » fabrique un fichier « effets-live » muet pour une montée dessinée dans une autre scène
+- Écran : Partager, « Piste par piste »
+- Gestes : Une courbe de riser (ou de montée) « par scène », remplie sur la scène B seulement → afficher la scène A → « Piste par piste ».
+- Vu : Un fichier « effets-live » entièrement silencieux.
+- Cause : `StemExports.kt:122-127` `hasLiveNoises` accepte la valeur de n'importe quelle scène ; la lecture ne prend que celle de la scène jouée (`Automation.kt:221` `valuesFor`).
+- Acceptation : Le fichier « effets-live » n'existe que si la scène ou le morceau exporté fait entendre un de ces effets.
+- Test rouge : Cherche18RythmeFichiersTest#aRiserOfAnotherSceneMakesNoSilentFile
+
+### C18-rythme-212 (gêne) « Basse en notes » écrit dans une autre partie si on change de partie pendant le calcul
+- Écran : Remix
+- Gestes : « Basse en notes » (ou « Voix en notes », ou vers l'Acid 303) dans la partie A → passer à la partie B avant la fin du calcul.
+- Vu : Les notes arrivent dans la partie B, et la partie A n'a rien ; vers l'Acid 303, c'est le motif de la partie B qui est remplacé.
+- Cause : `RhythmViewModel.kt:7214-7292` `stemToNotes` choisit la longueur et le passage d'après la partie du départ, puis écrit dans la partie affichée à l'arrivée. Une prise de notes, elle, reste dans la partie où elle a commencé (`:9658`).
+- Acceptation : Les notes tirées de la chanson arrivent dans la partie où on les a demandées, même si une autre est affichée entre-temps.
+- Tests rouges : `Cherche18RythmePendantTest#theBassFallsInTheSceneItWasAskedInEvenWhenAnotherIsShown`, `#theBassOnThe303NeverReplacesAnotherScenesPattern`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1651,6 +1691,8 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
+- « Découper la chanson » (lu, pas prouvé) : dans un projet en 3/4 ou 5/4, la coupe « Mesures », l'aimant et les longueurs affichées comptent toujours quatre temps. Cause : `remix/CutModel.kt:520`, `remix/CutScreen.kt:652` et `:841`, `SongCuts.kt:139`, qui ne reçoivent jamais le nombre de temps du projet.
+
 - Export, vidéo (prouvé rouge) : la feuille « Vidéo » se ferme d'un glissement vers le bas pendant que la vidéo se fabrique, alors que le commentaire du code dit qu'elle doit rester. Cause : `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt:109-114` (`rememberModalBottomSheetState` sans `confirmValueChange`). Acceptation : « Pendant que la vidéo se fabrique, la feuille reste ; elle ne se ferme que par son bouton. » Test rouge : `Cherche18RythmeEcransTest#theVideoSheetStaysWhileTheVideoIsMade`.
 
 - Bibliothèque, « Supprimer le pack ? » (prouvé rouge) : pour un vrai instrument, le message promet « Tes projets gardent ceux qu'ils utilisent », alors qu'un projet ne garde que le nom de l'instrument et retombe sur le synthé (`multiManifest`, RVM:3309). Cause : `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt:547`. Acceptation : supprimer un vrai instrument dit que les pistes qui l'utilisent joueront leur synthé jusqu'au prochain téléchargement (phrase neuve à traduire dans `project-model/src/main/resources/i18n/*/home.json`). Test rouge : `Cherche18RythmeVraisInstrumentsTest#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt`.
@@ -1666,4 +1708,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 15 graves, 128 gênes, 61 détails, 15 soupçons
+Total : 15 graves, 132 gênes, 62 détails, 15 soupçons

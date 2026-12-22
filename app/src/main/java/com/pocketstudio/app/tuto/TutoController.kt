@@ -166,6 +166,8 @@ data class TutoUi(
      * handed over; while it is still to do, its folded line keeps « Je le fais ».
      */
     val shown: String? = null,
+    /** REP-TUTO-1, T12-12: [already], and it was the user's own work on the step (« Tu as déjà fait cette étape »), not what the song held. */
+    val byUser: Boolean = false,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }
@@ -1061,12 +1063,19 @@ class TutoController(
         val now = (heard?.takeIf { it.first == step.id }?.second.orEmpty()) + part
         heard = step.id to now
         val both = !step.hearMine || !mineFor(step, project.value) || (MINE in now && EXAMPLE in now)
-        if (both) tick(setOf(step.id), advance = false, bravo = false)
+        if (both) {
+            tick(setOf(step.id), advance = false, bravo = false)
+            // REP-TUTO-1, T12-11: both heard, « Écoute maintenant l'exemple » is said no more (it stayed under « Bravo »).
+            if (leftToHear != null && _ui.value?.made == leftToHear) _ui.value = _ui.value?.copy(made = null)
+            leftToHear = null
+        }
         // L30-TUTO-2, TUTOB-56 (tour 6, seat D b): « Écouter ton résultat » heard, nothing said the step waits for the
         // example as well (« Suivant » guessed): what is left is said.
-        else if (_ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(made =
-            if (MINE in now) com.pocketstudio.model.i18n.tr("Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.")
-            else com.pocketstudio.model.i18n.tr("L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape."))
+        else if (_ui.value?.current?.id == step.id) {
+            leftToHear = if (MINE in now) com.pocketstudio.model.i18n.tr("Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape.")
+            else com.pocketstudio.model.i18n.tr("L'exemple est entendu. Écoute maintenant ton résultat pour finir l'étape.")
+            _ui.value = _ui.value?.copy(made = leftToHear)
+        }
     }
 
     // ---- inside ----
@@ -1126,6 +1135,7 @@ class TutoController(
             already = if (same) kept!!.already else step.id in saved.done,
             note = noteFor(step, project.value),
             shown = if (same) kept!!.shown else null,
+            byUser = step.id !in heldBySong,
         )
         // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
         TutoHints.partLength = step.check == "song:phrases"
@@ -1223,6 +1233,9 @@ class TutoController(
         val found = seen - now.progress.done
         // Never on by itself: the step stays with « Bravo », « Écouter ton résultat » and « Étape suivante ».
         if (found.isNotEmpty()) {
+            // REP-TUTO-1, T12-12: only the step shown, the song changed since it was reached, is the user's own work.
+            val own = _ui.value?.current?.id?.takeIf { it in found && arrived.let { a -> a == null || (a !== p && a != p) } }
+            heldBySong = heldBySong + found - setOfNotNull(own)
             tick(found, advance = false, bravo = true)
             // N20: the step shown ticked with nothing changed since it was reached: the project held it already. The step
             // shown NOW, not the one this look began on (CI 43425565244: a look begun on the step before, answered after

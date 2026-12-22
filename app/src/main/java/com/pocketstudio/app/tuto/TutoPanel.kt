@@ -1469,7 +1469,7 @@ private fun BravoBanner(mine: Boolean, made: String? = null, nextChapter: String
 /** N20: why the step shown is done already ([TutoUi.already]), null when it is not said. */
 internal fun alreadyWords(ui: TutoUi): String? {
     if (!ui.already || ui.current.id !in ui.progress.done) return null
-    return if (ui.current.manual || ui.current.listening) tr("Tu as déjà fait cette étape.")
+    return if (ui.current.manual || ui.current.listening || ui.byUser) tr("Tu as déjà fait cette étape.")
     else tr("Ton morceau avait déjà ce que demande cette étape : rien à toucher.")
 }
 

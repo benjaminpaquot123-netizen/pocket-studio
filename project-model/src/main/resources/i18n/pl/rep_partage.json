@@ -1,9 +1,0 @@
-{
-  "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS zintegrowane · szczyt niezmierzony w tym pliku",
-  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · szczyt: dotknij „Słuchaj”, aby go zmierzyć",
-  "%s LUFS · crête pas encore mesurée": "%s LUFS · szczyt jeszcze niezmierzony",
-  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Zmierzono podczas słuchania: %s LUFS · szczyt jeszcze niezmierzony",
-  "Partager de nouveau un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Ponowne udostępnienie pliku: „Udostępnij” w jego wierszu. Usunięcie: otwórz aplikację Pliki na urządzeniu, wejdź do jego folderu, przytrzymaj plik, potem „Usuń”.",
-  "Volume et crête : touche ▶ pour les mesurer": "Głośność i szczyt: dotknij ▶, aby je zmierzyć",
-  "Volume pas encore mesuré · crête %s dBTP": "Głośność jeszcze niezmierzona · szczyt %s dBTP"
-}

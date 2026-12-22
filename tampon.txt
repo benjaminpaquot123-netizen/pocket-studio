@@ -1,0 +1,9 @@
+paquet: eq/paquet-47
+morceau: prevol-modele
+tete: 5bb37d7a133578ff4aa08f5bac997353c9f2f021
+code: 34b373cfd13615edf9724636c8980a13bc89df8a
+verdict: vert
+fichier: joue.txt fa5659c39ea8c90cc69b97b92c83b17b94e6363ef289346dd9ab045ff4228918
+fichier: journal.txt 05810944aa088276a96c4819a7f5dbda62e651db9efd1d3f56208e120528d962
+date: 2026-12-22T17:52:14Z
+sceau: 985611a92df1ed1ca62de4ebf3e5a824d71ab5007b34ea50edd609ab33a0ae7c

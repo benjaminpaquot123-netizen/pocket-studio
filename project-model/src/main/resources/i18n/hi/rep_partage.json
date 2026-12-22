@@ -1,1 +1,8 @@
-{}
+{
+  "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS इंटीग्रेटेड · इस फ़ाइल में पीक नहीं मापा गया",
+  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · पीक: मापने के लिए “सुनो” छुओ",
+  "%s LUFS · crête pas encore mesurée": "%s LUFS · पीक अभी नहीं मापा गया",
+  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "सुनते समय मापा गया: %s LUFS · पीक अभी नहीं मापा गया",
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "फ़ाइल दोबारा भेजने के लिए: उसकी लाइन पर “शेयर करो”। हटाने के लिए: अपने डिवाइस का Files ऐप खोलो, उस फ़ोल्डर में जाओ, फ़ाइल को देर तक दबाओ, फिर “डिलीट करो”।",
+  "Volume et crête : touche ▶ pour les mesurer": "वॉल्यूम और पीक: मापने के लिए ▶ छुओ"
+}

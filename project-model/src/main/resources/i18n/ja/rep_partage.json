@@ -1,1 +1,8 @@
-{}
+{
+  "%s LUFS intégrés · crête non mesurée dans ce fichier": "統合 %s LUFS · このファイルのピークは測定していません",
+  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · ピーク：「試聴」をタップすると測定します",
+  "%s LUFS · crête pas encore mesurée": "%s LUFS · ピークはまだ測定していません",
+  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "再生中に測定：%s LUFS · ピークはまだ測定していません",
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "もう一度送る：ファイルの行の「シェア」。削除する：端末のファイルアプリでそのフォルダーを開き、ファイルを長押しして「削除」。",
+  "Volume et crête : touche ▶ pour les mesurer": "音量とピーク：▶をタップすると測定します"
+}

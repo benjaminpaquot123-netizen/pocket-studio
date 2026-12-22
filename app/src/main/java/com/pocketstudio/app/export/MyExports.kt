@@ -127,6 +127,10 @@ object MyExports {
     /** Where these files are on the device, for the list's first line and its « ? ». */
     fun where(): String =
         tr("Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord.")
+
+    /** DIALOG-136: how to send one of these files again and how to delete it (the app itself deletes none), for the « ? ». */
+    fun resendOrDelete(): String =
+        tr("Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».")
 }
 
 /**
@@ -143,7 +147,7 @@ fun MyExportsButton(tag: String, modifier: Modifier = Modifier, /** Its name alo
         )
         // Round 3 integration: where these files are, in its « ? ».
         com.pocketstudio.ui.HelpDot(
-            com.pocketstudio.ui.Help(tr("Mes fichiers"), tr("Retrouver et partager : M4A, WAV, vidéo, .zip") + "\n" + MyExports.where()), about = listOf(tag),
+            com.pocketstudio.ui.Help(tr("Mes fichiers"), tr("Retrouver et partager : M4A, WAV, vidéo, .zip") + "\n" + MyExports.where() + "\n" + MyExports.resendOrDelete()), about = listOf(tag),
         )
     }
     if (open) MyExportsDialog { open = false }

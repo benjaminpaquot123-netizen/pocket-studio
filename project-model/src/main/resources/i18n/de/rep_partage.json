@@ -1,1 +1,8 @@
-{}
+{
+  "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS integriert · Spitze in dieser Datei nicht gemessen",
+  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · Spitze: Tippe auf „Anhören“, um sie zu messen",
+  "%s LUFS · crête pas encore mesurée": "%s LUFS · Spitze noch nicht gemessen",
+  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Beim Anhören gemessen: %s LUFS · Spitze noch nicht gemessen",
+  "Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans ce dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Datei erneut senden: „Teilen“ in ihrer Zeile. Löschen: Öffne die Dateien-App deines Geräts, geh in diesen Ordner, halte die Datei gedrückt, dann „Löschen“.",
+  "Volume et crête : touche ▶ pour les mesurer": "Lautstärke und Spitze: Tippe auf ▶, um sie zu messen"
+}

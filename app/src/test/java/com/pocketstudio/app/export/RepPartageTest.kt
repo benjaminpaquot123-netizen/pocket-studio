@@ -142,6 +142,9 @@ class RepPartageTest {
         val read = loudnessDetailsText(none.copyOf().also { it[NativeEngine.LOUDNESS_SHORT_TERM] = -9f })
         assertFalse("a bare dash: $read", "—" in read)
         assertTrue(read, "9,0 LUFS" in read && "crête" in read)
+        // A peak already heard stays in figures while the 3 s reading is not there yet.
+        val peak = loudnessDetailsText(none.copyOf().also { it[NativeEngine.LOUDNESS_TRUE_PEAK] = -1.2f })
+        assertTrue(peak, "1,2 dBTP" in peak)
     }
 
     @Test
@@ -213,18 +216,8 @@ class RepPartageTest {
         val dp = compose.density.density
         val sheet = bounds("share_sheet"); val files = bounds("share_my_exports")
         val under = (sheet.bottom - files.bottom) / dp
-        println("REV-L1225 sheet=$sheet files=$files go=${bounds("share_go")} under=$under dp")
         assertTrue("$under dp empty under « Mes fichiers »", under <= 24f)
         val between = (files.top - bounds("share_go").bottom) / dp
         assertTrue("$between dp between « Partager » and « Mes fichiers »", between <= 24f)
     }
-
-    /** CMA-76: looked at whole (screenshots/rep_partage, not committed): nothing stands in the top left corner. */
-    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
-    private fun shoot(name: String) = com.github.takahirom.roborazzi.captureScreenRoboImage("build/rep_partage/$name.png")
-
-    @Test fun capturePage() { show(loop, page = true); shoot("page") }
-    @Test fun captureSheet() { show(loop); shoot("sheet") }
-    @Test fun captureSong() { show(song.copy(target = TargetPick(TargetChoice.CLUB))); shoot("song") }
-    @Test fun captureSongPage() { show(song, page = true); shoot("song_page") }
 }

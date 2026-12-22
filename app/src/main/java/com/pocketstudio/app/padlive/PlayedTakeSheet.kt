@@ -96,12 +96,15 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
 
 /** A word shown for a few seconds under the pages (a take placed, too short…), where « Préparation du pack… » shows. */
 @Composable
-internal fun PadLiveMessage(text: String, shown: () -> Unit) {
+internal fun PadLiveMessage(text: String, shown: () -> Unit, modifier: Modifier = Modifier, fitted: Boolean = false) {
     LaunchedEffect(text) {
         delay(MESSAGE_MS)
         shown()
     }
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("padlive_message"))
+    val tagged = modifier.testTag("padlive_message")
+    // [fitted]: in the kept take's band, two lines that get smaller before any cut.
+    if (fitted) com.pocketstudio.ui.FitText(text, tagged, MaterialTheme.typography.bodyMedium, color = Neon.Amber, maxLines = 2)
+    else Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = tagged)
 }
 
 private const val MESSAGE_MS = 3_500L

@@ -58,12 +58,6 @@ internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions,
                 tr("Pad %1\$s%2\$d : %3\$s", PadLive.PAGE_NAMES[PadLive.pageOf(pad)], pad % PadLive.PAGE_SIZE + 1, DefaultNames.shownSample(clip.name)),
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
             )
-            // LP-34: a take put on a pad is named here (« Ma prise 1 » had no way to change in Pad Live).
-            var typed by remember(pad) { mutableStateOf(DefaultNames.shownSample(clip.name)) }
-            com.pocketstudio.app.ui.NameField(
-                typed, { typed = it; actions.setName(pad, it) }, PAD_NAME_MAX, tr("Nom"),
-                modifier = Modifier.fillMaxWidth().testTag("padlive_name_field"),
-            )
             com.pocketstudio.ui.WithHelp(com.pocketstudio.app.help.ScreenHelp.PADLIVE_MODES, about = listOf("padlive_mode_shot", "padlive_mode_loop", "padlive_mode_hold")) {
                 Text(tr("Quand je touche le pad"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
             }
@@ -119,6 +113,17 @@ internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions,
                 OutlinedButton(onClick = { close(); actions.clear(pad) }, modifier = Modifier.weight(1f).testTag("padlive_clear")) {
                     Text(tr("Vider"))
                 }
+            }
+            // LP-34: a take put on a pad is named here (« Ma prise 1 » had no way to change in Pad Live).
+            // Last: above, it pushed « Changer le son » below the sheet, one gesture more (PadLiveTouchCountTest).
+            var typed by remember(pad) { mutableStateOf(DefaultNames.shownSample(clip.name)) }
+            com.pocketstudio.ui.WithHelp(
+                com.pocketstudio.ui.Help(tr("Nom"), tr("Le nom écrit sur le pad. Change-le pour retrouver ton son d'un coup d'œil : le son, lui, ne change pas.")), Modifier.fillMaxWidth(), about = listOf("padlive_name_field"),
+            ) {
+                com.pocketstudio.app.ui.NameField(
+                    typed, { typed = it; actions.setName(pad, it) }, PAD_NAME_MAX, tr("Nom"),
+                    modifier = Modifier.weight(1f).testTag("padlive_name_field"),
+                )
             }
         }
     }

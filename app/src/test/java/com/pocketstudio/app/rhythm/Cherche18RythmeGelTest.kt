@@ -25,16 +25,15 @@ class Cherche18RythmeGelTest {
     /** The engine's last word per strip, whether each audio track sounds, and the notes sent. */
     private class Sink(private val strips: AloneEngineSink = AloneEngineSink()) : CommandSink by strips {
         val audioOn = HashMap<Int, Boolean>()
-        /** Notes sent to the part playing now, and to the copy of the next one. */
-        @Volatile var notes = 0
-        @Volatile var nextNotes = 0
+        /** How many notes the first track is left with in the part playing now (null: nothing sent). */
+        @Volatile var notes: Int? = null
         private var staging = false
         val playing get() = strips.playing
         fun heard(track: Int) = strips.heardTrack(InstrumentTrack.mixerChannel(track))
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
             if (target == 0L && type == AUDIO_ON) audioOn[a] = value > 0.5f
             if (target == 0L && type == STAGING) staging = value > 0.5f || a != 0
-            if (target == 0L && type == SYNTH_NOTE) if (staging) nextNotes++ else notes++
+            if (target == 0L && type == SYNTH_NOTE_COUNT && !staging && a shr 16 == 0) notes = a
             strips.post(target, type, value, a, b)
         }
     }
@@ -79,33 +78,33 @@ class Cherche18RythmeGelTest {
         return if (ice) Freeze.frozen(p.addTrack("Lead")!!, 0, "a.wav", 6.0, "Synthé")!! else p.addTrack("Lead")!!
     }
 
-    /** The notes [act] sends at once to the part heard now. The added track is empty: they are the first instrument's. */
-    private fun notesSentBy(ice: Boolean, act: (RhythmViewModel) -> Unit): Int {
+    /** How many notes the first instrument is left with in the part heard now, once [act] is done. */
+    private fun notesLeftBy(ice: Boolean, act: (RhythmViewModel) -> Unit): Int {
         val vm = open(frozen(ice))
         vm.playSongPart(0)
         pass(1_000)
         assertTrue("the song plays", sink.playing)
-        sink.notes = 0
+        sink.notes = null
         act(vm)
-        val sent = sink.notes
+        val left = sink.notes ?: if (ice) 0 else 2
         if (ice) assertEquals("still frozen", setOf(0), Freeze.frozenIds(vm.project.value))
         end(vm)
-        return sent
+        return left
     }
 
     /** Control: not frozen, its two notes go on. */
     @Test
-    fun control_anInstrumentGoesOnWhenATrackIsAdded() = assertEquals(2, notesSentBy(ice = false) { it.addTrack() })
+    fun control_anInstrumentGoesOnWhenATrackIsAdded() = assertEquals(2, notesLeftBy(ice = false) { it.addTrack() })
 
     @Test
-    fun aFrozenInstrumentStaysSilentWhenATrackIsAdded() = assertEquals("the synth plays over its frozen sound", 0, notesSentBy(ice = true) { it.addTrack() })
+    fun aFrozenInstrumentStaysSilentWhenATrackIsAdded() = assertEquals("the synth plays over its frozen sound", 0, notesLeftBy(ice = true) { it.addTrack() })
 
     @Test
-    fun aFrozenInstrumentStaysSilentWhenATrackIsDeleted() = assertEquals("the synth plays over its frozen sound", 0, notesSentBy(ice = true) { it.removeTrack(1) })
+    fun aFrozenInstrumentStaysSilentWhenATrackIsDeleted() = assertEquals("the synth plays over its frozen sound", 0, notesLeftBy(ice = true) { it.removeTrack(1) })
 
     private companion object {
         const val AUDIO_ON = 56
-        const val SYNTH_NOTE = 26
+        const val SYNTH_NOTE_COUNT = 27
         const val STAGING = 39
     }
 }

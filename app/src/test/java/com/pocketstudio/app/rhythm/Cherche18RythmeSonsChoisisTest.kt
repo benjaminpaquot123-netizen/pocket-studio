@@ -184,4 +184,18 @@ class Cherche18RythmeSonsChoisisTest {
         idle(300)
         assertNull(vm.trackSoundBusy.value)
     }
+
+    /** The message is about the first track: it does not follow onto another one that plays a sample too. */
+    @Test
+    fun theMessageAboutTheNoteDoesNotFollowOntoAnotherTrack() {
+        noise()
+        vm.addTrack()
+        idle(300)
+        val other = vm.selectedTrack.value
+        vm.selectTrack(other)
+        vm.selectSynthEngine(2)
+        idle(300)
+        assertTrue("another track is shown", other != 0 && vm.selectedTrack.value == other)
+        assertNull(vm.trackSoundBusy.value)
+    }
 }

@@ -1,0 +1,4 @@
+Écran 48 (1200x540)
+texte « Registra quello che suono » @ 438,159
+texte « Registra quello che suoni sui pad, a battute intere, poi mettilo su un pad libero o in un blocco del Live. REC, in alto, registra tutta la tua esibizione per farne un brano. » @ 600,252
+texte « Capito » @ 932,369

@@ -1,0 +1,24 @@
+Écran 69 (540x1170)
+dessin @ 270,36
+bouton ▶ « Solo hören » @ 142,118
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 308,118
+texte « Ihre Klänge, einer nach dem anderen » @ 270,223
+bouton ▶ « Allein anhören » @ 372,315
+texte « Studio-Kick » @ 126,315
+bouton ▶ « Allein anhören » @ 372,402
+texte « Clap » @ 126,402
+texte « Hi-Hat » @ 126,489
+bouton ▶ « Allein anhören » @ 372,489
+texte « Offene Hi-Hat » @ 168,576
+bouton ■ « Stoppen » [sélectionné] @ 414,576
+bouton ▶ « Allein anhören » @ 372,663
+texte « Becken » @ 126,663
+bouton ▶ « Allein anhören » @ 372,750
+texte « Tiefes Tom » @ 126,750
+bouton ▶ « Allein anhören » @ 372,837
+texte « Mittleres Tom » @ 126,837
+bouton ▶ « Allein anhören » @ 372,924
+texte « Rim » @ 126,924
+texte « Shaker » @ 126,1011
+bouton ▶ « Allein anhören » @ 372,1011
+icône (barres de son) «   Sound ändern » @ 270,1098

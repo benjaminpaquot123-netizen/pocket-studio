@@ -1,0 +1,40 @@
+Écran 21 (900x1509)
+icône (dossier ouvert) « Night at the museum » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 132  Tempo » @ 83,114
+icône « Build-up bar 57/176 » ▾ @ 248,114
+bouton « ? » @ 855,114
+bouton « Lead Change the sound » › [coupé] @ 316,166
+bouton ▶ « Hear alone » [coupé] @ 688,163
+icône (curseurs) [coupé] @ 822,160
+bouton « Riser Change the sound » › @ 316,257
+bouton ▶ « Hear alone » @ 688,257
+icône (curseurs) @ 822,257
+bouton « Sub drop Change the sound » › @ 316,367
+bouton ▶ « Hear alone » @ 688,367
+icône (curseurs) @ 822,367
+titre « THE SONG » @ 140,496
+bouton « ? » @ 217,496
+texte « Tap a part to set its length; ▶ plays it right after the current one. » @ 331,543
+texte « Plan: Intro → Groove → Build-up → Drop → Break → Build-up → Drop → Intro → End » @ 450,599
+texte « 176 bars · 5:20 » @ 450,653
+bouton « Song chords E · Intro 2, F · Intro 3, A · Intro, M · End Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm G · Groove 2, B · Groove, C · Drop, J · Drop 2, K · Drop 3, L · Drop 4 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ H · Build-up, I · Build-up 2 Fm  Fm  Fm  G♭ D · Break Fm  Fm  Fm  G♭  E♭m  E♭m  Fm  G♭ Tap to change the chords of the whole song. » @ 450,882
+bouton (boussole) « Guide » ⌄ [état « open »] @ 450,1089
+texte « The Guide is reading your song… » @ 207,1149
+texte « ↓ More below » @ 450,1227
+icône ↶ « Undo » [désactivé] @ 124,1293
+image ↷ @ 284,1283
+bouton ■ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

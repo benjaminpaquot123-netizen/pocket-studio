@@ -1,0 +1,656 @@
+#0 SIEGE lang=pl device=phone font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.6 simule_s=2.4 jvm_s=19.4 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 9016fa884d | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 966
+#1 DOIGT welcome_empty « Zacznij od zera »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 61291fb572 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 669
+#2 DOIGT mode_card_simple « Prosty »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c9f38a1fd9 | project=p-186908ad no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1140
+#3 DOIGT tab_simple_Clavier « Klawiatura »
+#4 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 47d8e8868d | project=p-186908ad no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT TARGET « C 4 C Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « D 4 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « E 4 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « F 4 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « G 4 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « A 4 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « B 4 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « C 5 C Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « D 5 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « E 5 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « F 5 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « G 5 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « A 5 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « B 5 Graj » 21 x 150 dp (touch 48 x 150)
+#4 LAYOUT TARGET « C# 4 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « D# 4 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « F# 4 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « G# 4 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « A# 4 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « C# 5 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « D# 5 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « F# 5 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « G# 5 Graj » 15 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « A# 5 Graj » 15 x 91 dp (touch 48 x 91)
+#4 > touche 287 186
+#4 DOIGT track_sound_0 « Zmień dźwięk: Syntezator »
+#5 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE d355e52460 | project=p-186908ad no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Dźwięk: Syntezator » over the touchable « Zamknij panel » (206 x 28 dp)
+#5 LAYOUT OVERLAP « Zamknij » over the touchable « Zamknij panel » (55 x 20 dp)
+#5 LAYOUT OVERLAP « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » over the touchable « Zamknij panel » (315 x 36 dp)
+#5 LAYOUT OVERLAP « Basy » over the touchable « Zamknij panel » (38 x 24 dp)
+#5 LAYOUT OVERLAP « Okrągły bas » over the touchable « Zamknij panel » (81 x 17 dp)
+#5 LAYOUT OVERLAP « Jasny · trzymany » over the touchable « Zamknij panel » (103 x 16 dp)
+#5 LAYOUT OVERLAP « Sub bas » over the touchable « Zamknij panel » (55 x 17 dp)
+#5 LAYOUT OVERLAP « Miękki · trzymany » over the touchable « Zamknij panel » (106 x 16 dp)
+#5 LAYOUT OVERLAP « Bas reese » over the touchable « Zamknij panel » (66 x 17 dp)
+#5 LAYOUT OVERLAP « Nowoczesny reese » over the touchable « Zamknij panel » (128 x 17 dp)
+#5 LAYOUT OVERLAP « Jasny · gęsty » over the touchable « Zamknij panel » (80 x 16 dp)
+#5 LAYOUT OVERLAP « Bas wobble » over the touchable « Zamknij panel » (78 x 17 dp)
+#5 LAYOUT OVERLAP « Mówiący bas » over the touchable « Zamknij panel » (89 x 17 dp)
+#5 LAYOUT OVERLAP « Bas growl » over the touchable « Zamknij panel » (67 x 17 dp)
+#5 LAYOUT OVERLAP « Reese DnB » over the touchable « Zamknij panel » (72 x 17 dp)
+#5 LAYOUT OVERLAP « Bas riddim » over the touchable « Zamknij panel » (72 x 17 dp)
+#5 LAYOUT OVERLAP « Pusty · trzymany » over the touchable « Zamknij panel » (102 x 16 dp)
+#5 LAYOUT OVERLAP « Bas neuro » over the touchable « Zamknij panel » (68 x 17 dp)
+#5 > touche 60 264
+#5 DOIGT synth_sounds_back
+#5 DIALOGUE 0.5 s
+#6 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 779a975880 | project=p-186908ad no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « Szukaj dźwięku (werbel, conga, syrena…) » over the touchable « Zamknij panel » (241 x 48 dp)
+#6 LAYOUT OVERLAP « 16 dźwięków » over the touchable « Zamknij panel » (78 x 18 dp)
+#6 LAYOUT OVERLAP « Melodie » over the touchable « Zamknij panel » (61 x 24 dp)
+#6 LAYOUT OVERLAP « 6 dźwięków » over the touchable « Zamknij panel » (73 x 18 dp)
+#6 LAYOUT OVERLAP « Pady » over the touchable « Zamknij panel » (39 x 24 dp)
+#6 LAYOUT OVERLAP « 4 dźwięki » over the touchable « Zamknij panel » (59 x 18 dp)
+#6 LAYOUT OVERLAP « Krótki dźwięk » over the touchable « Zamknij panel » (106 x 24 dp)
+#6 LAYOUT OVERLAP « Klawisze » over the touchable « Zamknij panel » (69 x 24 dp)
+#6 LAYOUT OVERLAP « 2 dźwięki » over the touchable « Zamknij panel » (59 x 18 dp)
+#6 LAYOUT OVERLAP « Efekty » over the touchable « Zamknij panel » (49 x 24 dp)
+#6 LAYOUT OVERLAP « Losowo » over the touchable « Zamknij panel » (55 x 20 dp)
+#6 LAYOUT OVERLAP « Zachowaj ten dźwięk » over the touchable « Zamknij panel » (93 x 40 dp)
+#6 LAYOUT OVERLAP « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » over the touchable « Zamknij panel » (323 x 36 dp)
+#6 LAYOUT OVERLAP « PRAWDZIWE INSTRUMENTY » over the touchable « Zamknij panel » (191 x 16 dp)
+#6 LAYOUT OVERLAP « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » over the touchable « Zamknij panel » (357 x 36 dp)
+#6 LAYOUT OVERLAP « Fortepian » over the touchable « Zamknij panel » (64 x 17 dp)
+#6 LAYOUT OVERLAP « Do pobrania: 11 MB » over the touchable « Zamknij panel » (112 x 5 dp)
+#6 > touche 294 502
+#6 DOIGT synth_sounds_folder_Leads « Melodie »
+#6 DIALOGUE 0.3 s
+#7 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 7b910d5960 | project=p-186908ad no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Melodie » over the touchable « Zamknij panel » (63 x 24 dp)
+#7 LAYOUT OVERLAP « Melodia » over the touchable « Zamknij panel » (54 x 17 dp)
+#7 LAYOUT OVERLAP « Kwadratowa melodia » over the touchable « Zamknij panel » (141 x 17 dp)
+#7 LAYOUT OVERLAP « Kwasowa melodia » over the touchable « Zamknij panel » (123 x 17 dp)
+#7 LAYOUT OVERLAP « Supersaw » over the touchable « Zamknij panel » (68 x 17 dp)
+#7 LAYOUT OVERLAP « Melodia trance » over the touchable « Zamknij panel » (100 x 17 dp)
+#7 LAYOUT OVERLAP « Hoover » over the touchable « Zamknij panel » (49 x 17 dp)
+#7 LAYOUT OVERLAP « Do pobrania: 11 MB » over the touchable « Zamknij panel » (112 x 16 dp)
+#7 > touche 294 751
+#7 DOIGT synth_sounds_20 « Melodia trance »
+#7 DIALOGUE 0.3 s
+#8 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE dd908095e1 | project=p-186908ad no tuto
+#8 SON Son : 1 note du synthé.
+#8 LAYOUT OVERLAP « Mój projekt 1 » over « Nowy dźwięk: Lead trance » (98 x 11 dp)
+#8 LAYOUT OVERLAP « Zapisano » over « Nowy dźwięk: Lead trance » (58 x 9 dp)
+#8 LAYOUT OVERLAP « Mój projekt 1 » over the touchable « Zamknij » (100 x 19 dp)
+#8 LAYOUT OVERLAP « Zapisano » over the touchable « Zamknij » (58 x 18 dp)
+#8 LAYOUT OVERLAP « Prosty » over the touchable « Zamknij » (46 x 20 dp)
+#8 LAYOUT OVERLAP « ta część » over the touchable « Zamknij » (35 x 13 dp)
+#8 LAYOUT OVERLAP « Nowy dźwięk: Lead trance » over the touchable « Tryb Prosty. Dotknij, aby zmienić tryb.  » (10 x 20 dp)
+#8 LAYOUT OVERLAP « Anuluj » over the touchable « Graj tę część Graj tę część » (25 x 20 dp)
+#8 LAYOUT CONTRAST « ta część » 2.10:1 (needs 4.5:1, 11 sp)
+#8 LAYOUT CONTRAST « Anuluj » 3.63:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT LABEL « done_bar » touchable without text nor description
+#8 > touche 246 564
+#8 DOIGT help_Klawiatura « Co to jest „Klawiatura”? »
+#8 AIDE help_Klawiatura
+#9 ROUTE dialogue:« Klawiatura » | MODE simple | EMPREINTE 3a4afcfc9c | project=p-186908ad no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Jasne » 2.07:1 (needs 4.5:1, 14 sp)
+#9 > touche 467 708
+#9 DOIGT #2107 « Jasne »
+#10 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 451e1d3241 | project=p-186908ad no tuto
+#10 SON Son : rien ne joue.
+#10 > glisse 540 900 540 500
+#10 DOIGT rien
+#11 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d55d8ecc77 | project=p-186908ad no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 395 582
+#11 DOIGT key_layout_Scale « Skala »
+#12 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4bd39ed517 | project=p-186908ad no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « 1 » 3.08:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « 2 » 3.40:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « 3 » 3.31:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « 4 » 3.22:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « 5 » 3.31:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « 6 » 3.31:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « 7 » 3.27:1 (needs 4.5:1, 12 sp)
+#12 LAYOUT CONTRAST « 8 » 3.08:1 (needs 4.5:1, 12 sp)
+#12 > touche 244 909
+#12 DOIGT key_scale_Minor « Molowa »
+#13 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 913bce7c32 | project=p-186908ad no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 560 420 560 900
+#13 DOIGT rien
+#14 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4177407245 | project=p-186908ad no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « 1 » 3.10:1 (needs 4.5:1, 12 sp)
+#14 LAYOUT CONTRAST « 8 » 3.10:1 (needs 4.5:1, 12 sp)
+#14 > touche 548 447
+#14 DOIGT help_Nagrywanie na klawiszach « Co to jest „Nagrywanie na klawiszach”? »
+#14 AIDE help_Nagrywanie
+#15 ROUTE dialogue:« Nagrywanie na klawiszach » | MODE simple | EMPREINTE 4334da24bc | project=p-186908ad no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « Jasne » 2.51:1 (needs 4.5:1, 14 sp)
+#15 > touche 502 783
+#15 DOIGT #2245 « Jasne »
+#16 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4177407245 | project=p-186908ad no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 175 447
+#16 DOIGT record_start «  Nagraj moją melodię »
+#17 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f2a12f3718 | project=p-186908ad no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 LAYOUT OVERLAP « Lead trance » over « Masz 4 takty, żeby zagrać melodię, potem zaczyna się od nowa. » (80 x 20 dp)
+#17 LAYOUT OVERLAP « Melodia » over « Masz 4 takty, żeby zagrać melodię, potem zaczyna się od nowa. » (51 x 16 dp)
+#17 LAYOUT OVERLAP « Moja melodia » over « Masz 4 takty, żeby zagrać melodię, potem zaczyna się od nowa. » (93 x 20 dp)
+#17 LAYOUT OVERLAP « trance » over « Masz 4 takty, żeby zagrać melodię, potem zaczyna się od nowa. » (42 x 16 dp)
+#17 LAYOUT OVERLAP « Dźwięk » over « Jasne » (27 x 20 dp)
+#17 LAYOUT OVERLAP « Jasne » over the touchable « Zmień dźwięk: Moja melodia » (36 x 20 dp)
+#17 LAYOUT OVERLAP « Jasne » floats over the touchable « Zmień dźwięk: Moja melodia Dźwięk » (48 x 40 dp)
+#17 > attends 1
+#18 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ae11eac55c | project=p-186908ad no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 70 742
+#18 DOIGT key_60 « C 4 »
+#19 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 94f5a9f820 | project=p-186908ad no tuto
+#19 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#19 > touche 113 985
+#19 DOIGT key_layout_TwoOctaves « 2 oktawy »
+#20 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 62c62d6a76 | project=p-186908ad no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 132 750
+#20 DOIGT key_64 « E 4 »
+#21 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d2710414b4 | project=p-186908ad no tuto
+#21 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#21 > touche 493 452
+#21 DOIGT record_stop «  Stop »
+#22 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 338f1d3234 | project=p-186908ad no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « Wyrównaj do rytmu » 3.63:1 (needs 4.5:1, 14 sp)
+#22 > touche 294 504
+#22 DOIGT take_in_time « Wyrównaj do rytmu »
+#23 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a523a2cf20 | project=p-186908ad no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 236 354
+#23 DOIGT mode_notes « Nuty »
+#24 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 27bde062ee | project=p-186908ad no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « 1/8 » 1.33:1 (needs 4.5:1, 14 sp)
+#24 > touche 108 591
+#24 DOIGT take_keep « Zachowaj »
+#25 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0671511f8a | project=p-186908ad no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 574 900 574 420
+#25 DOIGT rien
+#26 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0c2a7d2212 | project=p-186908ad no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 574 420 574 700
+#26 DOIGT rien
+#27 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a51fab0f9a | project=p-186908ad no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 264 451
+#27 DOIGT mode_select « ⬚ Zaznacz »
+#28 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b3ed80d9e7 | project=p-186908ad no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 1 » 3.62:1 (needs 4.5:1, 14 sp)
+#28 > touche 264 613
+#28 DOIGT select_all « Wszystko »
+#29 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE eeff4eb9c0 | project=p-186908ad no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Wszystko » 3.82:1 (needs 4.5:1, 14 sp)
+#29 > glisse 500 688 100 688
+#29 DOIGT dans:synth « Wyrównaj do rytmu »
+#30 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c7433096f4 | project=p-186908ad no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Wszystko » 4.27:1 (needs 4.5:1, 14 sp)
+#30 > glisse 500 688 60 688
+#30 DOIGT dans:synth « Legato (połącz nuty) »
+#31 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ce740a8cda | project=p-186908ad no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 500 613 60 613
+#31 DOIGT dans:synth « ▼ ½ tonu »
+#32 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1322a56f9f | project=p-186908ad no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « ◀ » 4.25:1 (needs 4.5:1, 14 sp)
+#32 > glisse 500 613 60 613
+#32 DOIGT dans:synth « ◀ »
+#33 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f9bb665a2a | project=p-186908ad no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT CONTRAST « ▼ ½ tonu » 1.86:1 (needs 4.5:1, 14 sp)
+#33 > glisse 500 688 60 688
+#33 DOIGT dans:synth « Humanizuj (luźniejszy rytm) »
+#34 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 630373b768 | project=p-186908ad no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Usuń » 3.42:1 (needs 4.5:1, 14 sp)
+#34 > touche 500 688
+#34 DOIGT sel_delete « Usuń »
+#35 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE fede180f13 | project=p-186908ad no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 141 532
+#35 DOIGT loop_minus « − »
+#36 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0f4f3a3a5f | project=p-186908ad no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « − » 3.82:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST « 1/8 » 2.55:1 (needs 4.5:1, 14 sp)
+#36 > touche 141 532
+#36 DOIGT loop_minus « − »
+#37 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 962d9577d5 | project=p-186908ad no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 141 532
+#37 DOIGT loop_minus « − »
+#38 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d81384bb76 | project=p-186908ad no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 109 451
+#38 DOIGT mode_draw « ✏ Rysuj »
+#39 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ecbe27a166 | project=p-186908ad no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 500 532 200 532
+#39 DOIGT dans:synth « 1/8 »
+#40 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3bebd61136 | project=p-186908ad no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 337 532
+#40 DOIGT dans:synth « 1/4 »
+#41 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 94d11185be | project=p-186908ad no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 500 532 100 532
+#41 DOIGT rien (texte «   Siatka »)
+#42 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 46599222b6 | project=p-186908ad no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « 1/2 » 1.50:1 (needs 4.5:1, 14 sp)
+#42 > touche 205 532
+#42 DOIGT grid_48 « 1/8 »
+#43 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 46d4ecdaab | project=p-186908ad no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 115 925
+#43 DOIGT rien
+#44 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2bd63b51bd | project=p-186908ad no tuto
+#44 SON Son : 1 note du synthé.
+#44 > touche 227 745
+#44 DOIGT rien
+#45 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3ce0fd494d | project=p-186908ad no tuto
+#45 SON Son : 1 note du synthé.
+#45 > touche 339 865
+#45 DOIGT rien
+#46 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d91715aad2 | project=p-186908ad no tuto
+#46 SON Son : 1 note du synthé.
+#46 > touche 450 925
+#46 DOIGT rien
+#47 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 57353f4e32 | project=p-186908ad no tuto
+#47 SON Son : 1 note du synthé.
+#47 > touche 264 451
+#47 DOIGT mode_select « ⬚ Zaznacz »
+#48 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE db71c438cd | project=p-186908ad no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 321 757
+#48 DOIGT roll_bar_0 « 1 »
+#49 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3318145509 | project=p-186908ad no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 103 688
+#49 DOIGT sel_duplicate « Duplikuj »
+#50 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 10afd314b4 | project=p-186908ad no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « Duplikuj » 3.88:1 (needs 4.5:1, 14 sp)
+#50 > glisse 150 532 560 532
+#50 DOIGT rien (texte «   Siatka »)
+#51 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b2c1abca1e | project=p-186908ad no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 150 532 560 532
+#51 DOIGT dans:synth « 1/16 »
+#52 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e5a098ca0d | project=p-186908ad no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 282 532
+#52 DOIGT loop_plus « + »
+#53 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a0c5414ffc | project=p-186908ad no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « + » 3.82:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « 1/8 » 2.73:1 (needs 4.5:1, 14 sp)
+#53 > tape 299 532 6 400
+#53 DOIGT loop_plus « + »
+#54 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ed2d10b36b | project=p-186908ad no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 103 688
+#54 DOIGT sel_duplicate « Duplikuj »
+#55 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1af6859b15 | project=p-186908ad no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « + » 4.29:1 (needs 4.5:1, 14 sp)
+#55 > touche 173 613
+#55 DOIGT select_all « Wszystko »
+#56 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f96df78f9d | project=p-186908ad no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 219 688
+#56 DOIGT sel_copy « Kopiuj »
+#57 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 120f4cb1cc | project=p-186908ad no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « Kopiuj » 3.88:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « 4 » 3.62:1 (needs 4.5:1, 14 sp)
+#57 > touche 378 757
+#57 DOIGT roll_bar_2 « 3 »
+#58 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE aab4f931b4 | project=p-186908ad no tuto
+#58 SON Son : rien ne joue.
+#58 > appui-long 378 757
+#58 DOIGT roll_bar_2 « 3 »
+#59 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE aab4f931b4 | project=p-186908ad no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 353 688
+#59 DOIGT sel_paste « Wklej takt 4 »
+#60 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c8bf0596a7 | project=p-186908ad no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 500 451 150 451
+#60 DOIGT roll_fit « Zobacz wszystko »
+#61 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e256e95e84 | project=p-186908ad no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#61 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#61 LAYOUT CONTRAST « Wklej takt 6 » 4.22:1 (needs 4.5:1, 14 sp)
+#61 > touche 352 688
+#61 DOIGT sel_paste « Wklej takt 6 »
+#62 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8304f604c4 | project=p-186908ad no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 185 451
+#62 DOIGT roll_fit « Zobacz wszystko »
+#63 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3be5e16bba | project=p-186908ad no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « Wklej takt 8 » 4.21:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT CONTRAST « 8 » 3.62:1 (needs 4.5:1, 14 sp)
+#63 > touche 180 757
+#63 DOIGT roll_bar_1 « 2 »
+#64 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c1d07ef538 | project=p-186908ad no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 103 688
+#64 DOIGT sel_duplicate « Duplikuj »
+#65 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5af50f430b | project=p-186908ad no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « 2 » 4.28:1 (needs 4.5:1, 14 sp)
+#65 > touche 219 688
+#65 DOIGT sel_copy « Kopiuj »
+#66 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5af50f430b | project=p-186908ad no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 352 688
+#66 DOIGT sel_paste « Wklej takt 8 »
+#67 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f14b9c6be0 | project=p-186908ad no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « Wklej takt 9 » 3.88:1 (needs 4.5:1, 14 sp)
+#67 > touche 276 613
+#67 DOIGT dans:synth « Brak »
+#68 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 812b840fe7 | project=p-186908ad no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 502 451
+#68 DOIGT zoom_in « + »
+#69 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 70854aeb47 | project=p-186908ad no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « + » 3.66:1 (needs 4.5:1, 14 sp)
+#69 > touche 352 688
+#69 DOIGT sel_paste « Wklej takt 9 »
+#70 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 629004de1e | project=p-186908ad no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 415 451
+#70 DOIGT zoom_out « − »
+#71 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE eb421dea5d | project=p-186908ad no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « − » 4.01:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « Wklej takt 10 » 4.17:1 (needs 4.5:1, 14 sp)
+#71 > glisse 300 645 300 345
+#71 DOIGT rien
+#72 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f2082bf698 | project=p-186908ad no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 49 1062
+#72 DOIGT thumb_undo « Cofnij »
+#73 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7957b56e18 | project=p-186908ad no tuto
+#73 SON Son : rien ne joue.
+#73 > glisse 326 640 428 850
+#73 DOIGT rien
+#74 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE fd1cdf2bd8 | project=p-186908ad no tuto
+#74 SON Son : rien ne joue.
+#74 > glisse 326 840 542 1000
+#74 DOIGT rien
+#75 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2192a0dcb3 | project=p-186908ad no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 326 900 542 960
+#75 DOIGT rien
+#76 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2192a0dcb3 | project=p-186908ad no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 543 114
+#76 DOIGT help_labels_button « Podpisz ekran »
+#76 AIDE help_labels_button
+#77 ROUTE help_labels | MODE simple | EMPREINTE c7a59bdb12 | project=p-186908ad no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CUT « Przewodnik: na jakim etapie jest twój utwór » ellipsized (« … »)
+#77 LAYOUT OVERLAP « Tempo » over « Rytm » (5 x 13 dp)
+#77 LAYOUT OVERLAP « Graj tę część » over « Plik albo wideo » (82 x 18 dp)
+#77 LAYOUT OVERLAP « Tempo » over the touchable « Zmień część » (43 x 18 dp)
+#77 LAYOUT OVERLAP « Części i ścieżki » over the touchable « Cofnij » (53 x 18 dp)
+#77 LAYOUT OVERLAP « Części i ścieżki » over the touchable « Ponów » (44 x 18 dp)
+#77 LAYOUT OVERLAP « Rytm » over the touchable « Graj utwór Graj utwór » (12 x 18 dp)
+#77 LAYOUT OVERLAP « Rytm » over the touchable « Tempo: 120 uderzeń na minutę Zmień tempo » (19 x 18 dp)
+#77 LAYOUT OVERLAP « Graj, nagrywaj » over the touchable « Graj utwór Graj utwór » (24 x 16 dp)
+#77 LAYOUT OVERLAP « Graj, nagrywaj » over the touchable « Tempo: 120 uderzeń na minutę Zmień tempo » (64 x 16 dp)
+#77 LAYOUT OVERLAP « Graj, nagrywaj » over the touchable « Więcej opcji » (3 x 16 dp)
+#77 LAYOUT OVERLAP « Głośności » over the touchable « Więcej opcji » (55 x 18 dp)
+#77 LAYOUT OVERLAP « Głośności » over the touchable « Przewodnik · Dodaj bit Otwórz Przewodnik » (9 x 18 dp)
+#77 > touche 196 968
+#77 DOIGT help_labels_hide « Ukryj podpisy »
+#77 AIDE help_labels_hide
+#78 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2192a0dcb3 | project=p-186908ad no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 342 938
+#78 DOIGT rien
+#79 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 87d15b7cf3 | project=p-186908ad no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 398 938
+#79 DOIGT rien
+#80 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2a7766111f | project=p-186908ad no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 398 938 398 878
+#80 DOIGT rien
+#81 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 868f3e54b8 | project=p-186908ad no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 402 671
+#81 DOIGT sel_up « ▲ ½ tonu »
+#82 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 868f3e54b8 | project=p-186908ad no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 543 42
+#82 DOIGT top_play « Graj tę część »
+#83 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 99c57a0b45 | project=p-186908ad no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 LAYOUT CONTRAST « ▲ ½ tonu » 4.15:1 (needs 4.5:1, 14 sp)
+#83 > touche 95 186
+#83 DOIGT track_0 « Lead trance »
+#84 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7d801fb17f | project=p-186908ad no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 350 746
+#84 DOIGT sel_paste « Wklej takt 1 »
+#85 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE cdca1b643c | project=p-186908ad no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 463 186
+#85 DOIGT track_1 « Moja melodia »
+#86 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0415523422 | project=p-186908ad no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT CONTRAST « Wklej takt 9 » 4.33:1 (needs 4.5:1, 14 sp)
+#86 > touche 159 316
+#86 DOIGT synth_to_sound « Ustaw dźwięk ścieżki ↓ »
+#87 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 234464f972 | project=p-186908ad no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > glisse 300 850 300 400
+#87 DOIGT simple_change_sound « Zmień dźwięk »
+#88 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f9161f88ec | project=p-186908ad no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 171 558
+#88 DOIGT go_to_sound « Ustaw dźwięk ścieżki »
+#89 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c62481d341 | project=p-186908ad no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > touche 486 186
+#89 DOIGT track_sound_1 « Zmień dźwięk: Moja melodia »
+#90 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE a7689e36fa | project=p-186908ad no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 LAYOUT OVERLAP « Dźwięk: Moja melodia » over the touchable « Zamknij panel » (232 x 28 dp)
+#90 LAYOUT CONTRAST « Jasny · gęsty » 3.77:1 (needs 4.5:1, 12 sp)
+#90 > touche 432 948
+#90 DOIGT synth_sounds_save « Zachowaj ten dźwięk »
+#90 DIALOGUE 0.3 s
+#91 ROUTE dialogue:synth_sounds_name_dialog | MODE simple | EMPREINTE a620b048b2 | project=p-186908ad no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 > retour
+#91 RETOUR
+#91 DIALOGUE 0.3 s
+#92 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE a7689e36fa | project=p-186908ad no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 > touche 504 108
+#92 DOIGT sound_chooser_close « Zamknij »
+#92 DIALOGUE 0.2 s
+#93 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c9a7884a8a | project=p-186908ad no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 106 723
+#93 DOIGT fold_Le son (mode simple) « DŹWIĘK »
+#94 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 58a9a675dd | project=p-186908ad no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 LAYOUT CUT « Melodia trance » drawn past its parent's edge (down, 8 dp shown of 24)
+#94 LAYOUT CONTRAST « Melodia trance » 1.24:1 (needs 4.5:1, 16 sp)
+#94 > touche 472 978
+#94 DOIGT float_keyboard_open « Klawiatura »
+#95 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ae19cbcebd | project=p-186908ad no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 LAYOUT TARGET « Uchwyt: przesuń w dół, aby zamknąć Schowaj klawiaturę » 360 x 4 dp (touch 360 x 48)
+#95 LAYOUT TARGET « C 4 C Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « D 4 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « E 4 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « F 4 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « G 4 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « A 4 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « B 4 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « C 5 C Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « D 5 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « E 5 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « F 5 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « G 5 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « A 5 Graj » 23 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « B 5 Graj » 19 x 120 dp (touch 48 x 120)
+#95 LAYOUT TARGET « C# 4 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « D# 4 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « F# 4 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « G# 4 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « A# 4 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « C# 5 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « D# 5 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « F# 5 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « G# 5 Graj » 17 x 73 dp (touch 48 x 73)
+#95 LAYOUT TARGET « A# 5 Graj » 17 x 73 dp (touch 48 x 73)
+#95 > glisse 30 950 30 400
+#95 DOIGT float_key_60 « C 4 »
+#96 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE efa7da7773 | project=p-186908ad no tuto
+#96 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#96 > touche 528 786
+#96 DOIGT float_keyboard_fold
+#97 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2f07bf22c1 | project=p-186908ad no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > glisse 30 340 30 1000
+#97 DOIGT rien
+#98 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4088b56368 | project=p-186908ad no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 > touche 507 714
+#98 DOIGT scale_lock « Zablokuj skalę »
+#99 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6106e11e0e | project=p-186908ad no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > glisse 30 330 30 1010
+#99 DOIGT rien
+#100 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6b02dba6f9 | project=p-186908ad no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 LAYOUT CONTRAST « Akordy utworu (wszystkie części) » 1.96:1 (needs 4.5:1, 14 sp)
+#100 > glisse 24 330 24 860
+#100 DOIGT rien
+#101 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3fe68b5469 | project=p-186908ad no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 > glisse 324 780 430 843
+#101 DOIGT rien
+#102 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e7f6210553 | project=p-186908ad no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 > touche 414 1158
+#102 DOIGT tab_simple_Mix « Miks »
+#103 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5e96388e44 | project=p-186908ad no tuto
+#103 SON Son : la musique du projet joue en boucle.
+#103 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
+#103 LAYOUT TARGET « Słuchaj „Perkusja” osobno, w pętli » 18 x 40 dp (touch 48 x 48)
+#103 LAYOUT TARGET « Słuchaj „Acid 303” osobno, w pętli » 18 x 40 dp (touch 48 x 48)
+#103 LAYOUT TARGET « Słuchaj „Lead trance” osobno, w pętli » 18 x 40 dp (touch 48 x 48)
+#103 LAYOUT TARGET « Słuchaj „Moja melodia” osobno, w pętli » 18 x 40 dp (touch 48 x 48)
+#103 > glisse 444 580 444 640
+#103 DOIGT mix_fader_5 « Głośność: Moja melodia »
+#104 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5c66558380 | project=p-186908ad no tuto
+#104 SON Son : la musique du projet joue en boucle.
+#104 > touche 294 1158
+#104 DOIGT tab_simple_Clavier « Klawiatura »
+#105 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 67ad07bde2 | project=p-186908ad no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 > touche 486 186
+#105 DOIGT track_sound_1 « Zmień dźwięk: Moja melodia »
+#106 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE a7689e36fa | project=p-186908ad no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 432 948
+#106 DOIGT synth_sounds_save « Zachowaj ten dźwięk »
+#106 DIALOGUE 0.3 s
+#107 ROUTE dialogue:synth_sounds_name_dialog | MODE simple | EMPREINTE a620b048b2 | project=p-186908ad no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > touche 483 742
+#107 DOIGT synth_sounds_name_ok « Zachowaj »
+#107 DIALOGUE 0.3 s
+#108 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE fef78f7d9a | project=p-186908ad no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 LAYOUT OVERLAP « Fortepian koncertowy » over the touchable « Zamknij panel » (147 x 17 dp)
+#108 LAYOUT OVERLAP « Do pobrania: 16 MB » over the touchable « Zamknij panel » (115 x 16 dp)
+#108 > touche 504 108
+#108 DOIGT sound_chooser_close « Zamknij »
+#108 DIALOGUE 0.3 s
+#109 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 215a92fde5 | project=p-186908ad no tuto
+#109 SON Son : la musique du projet joue en boucle.
+#109 > glisse 24 330 24 1000
+#109 DOIGT rien
+#110 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 76e736e21e | project=p-186908ad no tuto
+#110 SON Son : la musique du projet joue en boucle.
+#110 LAYOUT OVERLAP « Jasne » floats over the touchable « 7 » (18 x 28 dp)
+#110 LAYOUT OVERLAP « Jasne » floats over the touchable « 8 » (35 x 28 dp)
+#110 > glisse 24 330 24 500
+#110 DOIGT synth_to_sound « Ustaw dźwięk ścieżki ↓ »
+#111 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2c4c741893 | project=p-186908ad no tuto
+#111 SON Son : la musique du projet joue en boucle.
+#111 > touche 98 354
+#111 DOIGT mode_keyboard « Klawiatura »
+#112 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE def13ba8ce | project=p-186908ad no tuto
+#112 SON Son : la musique du projet joue en boucle.
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « C 4 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « D 4 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « F 4 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « G 4 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « C 5 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « D 5 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « F 5 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « G 5 Graj » (21 x 20 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « D# 4 Graj » (15 x 7 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « G# 4 Graj » (15 x 7 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « A# 4 Graj » (15 x 7 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « D# 5 Graj » (15 x 7 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « G# 5 Graj » (15 x 7 dp)
+#112 LAYOUT OVERLAP « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » over the touchable « A# 5 Graj » (15 x 7 dp)
+#112 LAYOUT OVERLAP « Jasne » floats over the touchable « G 5 Graj » (9 x 40 dp)
+#112 BENCH-VERDICT ok where=seat.budget
+#112 FIN : abandon : budget (120 gestes, 110 faits, 20 images)

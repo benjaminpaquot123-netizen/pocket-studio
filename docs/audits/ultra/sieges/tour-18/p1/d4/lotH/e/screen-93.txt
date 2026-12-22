@@ -1,0 +1,5 @@
+Écran 93 (540x1170)
+texte « Renommer » @ 288,580
+texte « Couleur » @ 288,652
+texte « Vider la piste » @ 288,724
+texte « Supprimer la piste (Annuler possible) » @ 288,796

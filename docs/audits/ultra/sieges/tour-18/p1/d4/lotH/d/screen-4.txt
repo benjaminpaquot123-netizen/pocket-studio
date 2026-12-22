@@ -1,0 +1,62 @@
+Écran 4 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « ドラム 16パッド » [sélectionné] @ 79,183
+onglet « Acid 303 アシッドループ » @ 248,183
+onglet « ボーカル マイク » @ 421,183
+onglet « リミックス 分離 » [coupé] @ 533,183
+image → @ 577,184
+texte « パート：A » @ 69,243
+bouton « キック » @ 84,325
+bouton « キック 2 » @ 224,325
+bouton « スネア » @ 364,325
+bouton « スネア 2 » @ 504,325
+bouton « クラップ » @ 84,415
+bouton « ハイハット » @ 224,415
+bouton « オープン- ハイハット » @ 364,415
+bouton « ロータム » @ 504,415
+bouton « ミッドタム » @ 84,505
+bouton « ハイタム » @ 224,505
+bouton « リム » @ 364,505
+bouton « カウベル » @ 504,505
+bouton « シンバル » @ 84,595
+bouton « シェイカー » @ 224,595
+bouton « コンガ » @ 364,595
+bouton « Zap » @ 504,595
+bouton « キット：クラシック » ▾ @ 151,679
+texte « パッドで鳴らし、マスにヒットを記録。長押し：音を変更。 » @ 433,679
+bouton ● «  パッドを録音 » @ 202,763
+icône (chronomètre) «  1 » @ 442,763
+icône (horloge et flèche) [désactivé] @ 534,763
+titre « ステップ：キック » @ 165,870
+bouton « ? » @ 267,870
+bouton « 全パッド » @ 479,871
+bouton « 1 » [coupé, état « ヒット、強さ 100 % »] @ 70,936
+bouton [coupé, état « 空 »] @ 133,936
+bouton [coupé, état « 空 »] @ 197,936
+bouton [coupé, état « 空 »] @ 261,936
+bouton « 2 » [coupé, état « ヒット、強さ 100 % »] @ 325,936
+bouton [coupé, état « 空 »] @ 389,936
+bouton [coupé, état « 空 »] @ 453,936
+bouton [coupé, état « 空 »] @ 517,936
+bouton (boussole) « ガイド  · メロディを足そう 23 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » [désactivé] @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ▶ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

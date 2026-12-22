@@ -1,0 +1,17 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+simple_tracks/tab_simple_Morceau
+session/tab_simple_Morceau
+dialogue:sound_chooser
+dialogue:simple_track_sheet
+plus
+dialogue:mode_switch
+plus/tab_Plus
+console/tab_Mix
+settings/tab_Plus
+tab_simple_Envoyer
+dialogue:share_progress
+share_sheet/tab_simple_Envoyer
+dialogue:my_exports

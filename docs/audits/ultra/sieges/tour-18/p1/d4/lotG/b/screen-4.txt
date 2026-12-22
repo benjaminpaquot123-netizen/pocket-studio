@@ -1,0 +1,7 @@
+Écran 4 (588x1278)
+texte « Was möchtest du aufnehmen? » @ 294,399
+bouton (micro) «   Das Mikrofon: deine Stimme, eine Gitarre, ein Instrument » @ 294,513
+bouton (touches de piano) «   Eine Melodie auf der Tastatur » @ 294,606
+bouton (quatre carrés) «   Die Pads (das Schlagzeug) » @ 294,696
+icône (chronomètre) «   Einzähler: 2 Takte » @ 165,783
+texte « Abbrechen » @ 477,891

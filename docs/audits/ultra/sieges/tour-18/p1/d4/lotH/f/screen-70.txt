@@ -1,0 +1,16 @@
+Écran 70 (1200x540)
+dessin @ 600,36
+texte « Pad A16: “Go!” » @ 262,93
+texte « Quando tocco il pad » @ 247,154
+bouton « ? » @ 371,153
+bouton « Colpo: suona una volta » [sélectionné] @ 287,229
+bouton « Loop: un tocco lo avvia, un altro lo ferma » @ 675,229
+bouton « Tieni: suona finché premo » @ 303,313
+texte « Uno alla volta » @ 214,389
+bouton « ? » @ 305,388
+texte « I pad dello stesso gruppo si interrompono a vicenda (charleston aperto e chiuso). » @ 548,443
+bouton « Nessuno » [sélectionné] @ 214,512
+bouton « Gruppo 1 » @ 367,512
+bouton « Gruppo 2 » @ 522,512
+bouton « Gruppo 3 » @ 679,512
+bouton « Gruppo 4 » @ 837,512

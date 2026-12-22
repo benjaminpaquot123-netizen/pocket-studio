@@ -1,0 +1,24 @@
+Écran 65 (616x1371)
+dessin @ 308,36
+texte « الجزء 1 · A · مقدمة » @ 403,116
+texte « إغلاق » @ 83,150
+texte « 4 مازورات » @ 514,194
+bouton (étincelles) « تنويع » @ 453,289
+bouton (crayon) « كل جزء » [désactivé] @ 163,289
+bouton (barres de son) « حشوة في النهاية » @ 453,424
+bouton ❚❚ « فاصل بعده · 4 مازورات » @ 163,424
+bouton ❚❚ « فاصل بعده · 8 مازورات » @ 453,587
+bouton (courbe qui monte) « تصاعد قبله · 4 مازورات » [désactivé] @ 163,587
+bouton (courbe qui monte) « تصاعد قبله · 8 مازورات » [désactivé] @ 453,750
+bouton (haut-parleur et ondes) « ظهور تدريجي » @ 163,722
+bouton (haut-parleur et une onde) « اختفاء تدريجي » @ 453,913
+bouton (drapeau) « إضافة نهاية » @ 163,885
+texte « الطاقة: 3 » @ 521,1036
+bouton « 1 · بادات » @ 502,1121
+bouton « 2 · + باص » @ 298,1121
+bouton « 3 · + طبول » [sélectionné] @ 479,1202
+bouton « 4 · كل شيء » @ 242,1202
+texte « الطول » @ 547,1287
+champ « مازورات » contenu « 4 » [coupé] @ 250,1353
+texte « ×2 » [coupé] @ 386,1369
+texte « حسنًا » [désactivé, coupé] @ 103,1366

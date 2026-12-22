@@ -1,0 +1,41 @@
+Écran 69 (1035x1243)
+texte « Effects · Trance lead » @ 263,60
+texte « Effects in place: 0 of 8 » @ 202,123
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 318,157
+bouton ✕ «   Close the effects list » @ 517,213
+texte « Tap the effects you want: they are added one after another, in order. » @ 395,268
+texte « Distortion & colour » @ 184,306
+bouton + « Equaliser » @ 173,366
+bouton + « Saturation » @ 357,366
+bouton + « Bitcrusher » @ 546,366
+bouton + « Parametric EQ » @ 754,366
+bouton + « Old vinyl » @ 169,441
+bouton + « Walkie-talkie » @ 364,441
+bouton + « Distortion » @ 564,441
+bouton + « Audible bass » @ 764,441
+texte « Filters & movement » @ 186,501
+bouton + « Chorus » @ 162,561
+bouton + « Filter » @ 307,561
+bouton + « Flanger » @ 454,561
+bouton + « Phaser » @ 610,561
+bouton + « Tremolo » @ 771,561
+bouton + « Wah-wah » @ 174,636
+bouton + « Auto-pan » @ 354,636
+bouton + « Wobble » @ 524,636
+texte « Space » @ 120,696
+bouton + « Widener » @ 167,756
+bouton + « Echo » @ 318,756
+bouton + « Ping-pong echo » @ 509,756
+bouton + « Reverb » @ 709,756
+texte « Dynamics » @ 140,816
+bouton + « Compressor » @ 187,876
+bouton + « Pump » @ 362,876
+bouton + « Noise gate » @ 529,876
+bouton + « Multiband OTT » @ 743,876
+bouton + « Soft clipper » @ 183,951
+texte « Creative » @ 131,1011
+bouton + « Robot » @ 155,1071
+bouton + « Chopper » @ 311,1071
+bouton + « Frequency shifter » @ 527,1071
+bouton + « Tape stop » @ 749,1071
+texte « Close » @ 898,1171

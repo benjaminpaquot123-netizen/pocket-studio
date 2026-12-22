@@ -1,0 +1,37 @@
+Écran 32 (900x1509)
+icône (dossier ouvert) ✓ « Night at the museum Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 132  Tempo » @ 83,114
+icône « Drop bar 66/176 » ▾ @ 248,114
+bouton « ? » @ 855,114
+bouton ← « More  · Help » @ 450,180
+titre « HELP » @ 91,276
+bouton « I'm learning You make the whole song yourself, step by step: I explain and I check. » @ 450,346
+bouton « My first song, with the Guide » @ 450,435
+bouton « Watch the quick tour again » @ 450,519
+bouton « Open my song's Guide » @ 450,603
+bouton (notes sur une pile) «   Music words, to listen to » @ 450,687
+texte « The “?” at the end of the strip under the top bar labels the screen: one tap to show, another to hide. » @ 450,762
+texte « Everywhere in the app, the little “?” next to a word explains it too. » @ 336,814
+texte « To pick up your song on another device: “Share” › “Save the song as a .zip” (a .zip with all its sounds), then, on the other device, My projects › “Import a song (.zip)”. » @ 450,867
+titre « FEEDBACK MODE » @ 154,978
+bouton [allumé] @ 819,1044
+texte « A bubble to record the screen with sound and write notes, to send afterwards. » @ 411,1044
+bouton « Send my feedback » @ 450,1128
+bouton (boussole) « Guide  · The “tchak” answering the kick 29 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ■ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

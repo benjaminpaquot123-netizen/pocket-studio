@@ -1,0 +1,69 @@
+Écran 2 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ▶ @ 246,45
+icône − @ 324,45
+texte « 124 BPM » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 188,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « Pack… » [désactivé] @ 323,135
+bouton ★ « Défi » @ 534,135
+bouton « ? » @ 469,135
+bouton @ 77,267
+texte « + » @ 77,268
+bouton @ 205,267
+texte « + » @ 205,268
+bouton @ 333,267
+texte « + » @ 333,268
+bouton @ 461,267
+texte « + » @ 461,268
+bouton @ 77,436
+texte « + » @ 77,437
+bouton @ 205,436
+texte « + » @ 205,437
+bouton @ 333,436
+texte « + » @ 333,437
+bouton @ 461,436
+texte « + » @ 461,437
+bouton @ 77,605
+texte « + » @ 77,606
+bouton @ 205,605
+texte « + » @ 205,606
+bouton @ 333,605
+texte « + » @ 333,606
+bouton @ 461,605
+texte « + » @ 461,606
+bouton @ 77,774
+texte « + » @ 77,775
+bouton @ 205,774
+texte « + » @ 205,775
+bouton @ 333,774
+texte « + » @ 333,775
+bouton @ 461,774
+texte « + » @ 461,775
+texte « Préparation des pads prêts à jouer… » @ 198,923
+bouton « ? » @ 161,974
+texte « EFFETS LIVE » @ 79,974
+texte « Appuie et maintiens » @ 474,974
+bouton @ 106,1053
+texte « Filtre » @ 106,1041
+texte « grave ↔ aigu » @ 106,1068
+bouton @ 294,1053
+texte « Écho » @ 294,1041
+texte « en sortie » @ 294,1068
+bouton @ 482,1053
+texte « Roulement » @ 482,1041
+texte « 1/16 » @ 482,1068
+bouton ■ « Tout couper » @ 66,1159
+bouton « Enregistrer ce que je joue » @ 242,1152
+bouton ⋯ « Plus » @ 497,1152
+bouton « ? » @ 391,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

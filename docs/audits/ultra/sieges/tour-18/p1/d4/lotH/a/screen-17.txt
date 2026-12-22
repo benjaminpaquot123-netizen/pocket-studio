@@ -1,0 +1,15 @@
+Écran 17 (616x1371)
+icône ← @ 54,48
+texte « Nuovo brano » @ 344,48
+image ♪ @ 0,0
+bouton (étincelles) « Jungle 165 BPM · 5 min 30 L'antenato della drum & bass, a metà anni '90: una batteria tagliata da vecchi dischi funk, velocissima, su un basso profondo che viene dal reggae.  Crea il brano » [coupé] @ 308,179
+icône (curseurs) « Regola prima di creare » @ 192,224
+bouton (étincelles) « Riddim 140 BPM · 5 min 10 Il dubstep ridotto all'essenziale: un basso che ringhia come un robot ripete la stessa piccola frase, tra i silenzi. La batteria colpisce a metà velocità: la senti due volte più lenta del suo tempo.  Crea il brano » @ 308,410
+icône (curseurs) « Regola prima di creare » @ 192,506
+bouton (micro) « Hip-hop 7 stili » ⌄ [état « chiuso »] @ 308,599
+bouton ♪ « Altri 4 stili » ⌃ [état « aperto »] @ 308,695
+bouton (étincelles) « Reggaeton 96 BPM · 3 min 30 Il ritmo latino che fa ballare ovunque: il “bum-ci-bum-ci” del dembow, un basso rotondo e accordi che ondeggiano.  Crea il brano » @ 308,857
+icône (curseurs) « Regola prima di creare » @ 192,926
+bouton (étincelles) « Afrobeats 105 BPM · 3 min 10 Il pop dalla Nigeria e dal Ghana: un groove morbido e ballabile, percussioni che si rispondono e melodie solari.  Crea il brano » @ 308,1085
+icône (curseurs) « Regola prima di creare » @ 192,1154
+bouton (étincelles) « Synthwave 105 BPM · 3 min 10 Il suono anni '80 tornato di moda (Stranger Things, Blinding Lights): un rullante enorme che rimbomba, un basso che pulsa senza sosta e note di synth che girano in loop.  Crea il brano » [coupé] @ 308,1282

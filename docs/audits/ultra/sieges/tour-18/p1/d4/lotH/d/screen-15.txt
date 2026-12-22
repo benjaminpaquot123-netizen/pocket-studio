@@ -1,0 +1,46 @@
+Écran 15 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton (touches de piano) › « ノートの MIDI ファイルを作る » [coupé] @ 294,152
+texte « 対象 » @ 63,188
+bouton « 曲全体 » @ 98,252
+bouton « ループ中のパート » [sélectionné] @ 272,252
+texte « 今のパートを 16 小節 ぶん再生。 » @ 185,314
+texte « ループの長さ » @ 104,355
+bouton « 1小節 » @ 92,419
+bouton « 2 » @ 188,419
+bouton « 4 » @ 269,419
+bouton « 8 » @ 350,419
+bouton « 16 » [sélectionné] @ 431,419
+bouton « ? » @ 105,488
+texte « 形式 » @ 63,488
+bouton « M4A · シェア向け » [sélectionné] @ 152,558
+bouton « WAV · 最高品質 » @ 372,558
+texte « 約10分の1の軽さで、どのデバイスでも再生できます：シェア向け。 » @ 294,633
+texte « 目標ラウドネス » @ 115,694
+bouton « ? » @ 210,694
+bouton « ストリーミング · −14 LUFS » [sélectionné] @ 197,758
+bouton « クラブ · −8 LUFS » @ 150,839
+bouton « オート（スタイル） · −9 LUFS » @ 213,920
+bouton « オフ » @ 440,920
+bouton (boussole) « ガイド  · メロディを足そう 27 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ▶ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

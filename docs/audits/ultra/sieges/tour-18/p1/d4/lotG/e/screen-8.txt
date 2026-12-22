@@ -1,0 +1,70 @@
+Écran 8 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 220,42
+texte « Pro » @ 468,42
+bouton « A » ▾ @ 543,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+bouton « Keyboard » @ 91,324
+bouton « Notes » [sélectionné] @ 229,324
+icône (poubelle et traits) «  Clear » [désactivé] @ 955,324
+texte « Set the track's sound ↓ » @ 157,411
+bouton ● «  Record my melody » @ 226,504
+icône (chronomètre) «  1 » @ 489,504
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 753,504
+bouton « ? » @ 995,504
+texte « − » @ 557,621
+texte « + » @ 703,621
+bouton « ✏ Draw » [sélectionné] @ 107,621
+bouton « ⬚ Select » @ 248,621
+bouton « See all » @ 383,621
+texte «   Zoom » @ 482,621
+texte « 120% » @ 630,621
+texte « − » [désactivé] @ 141,702
+texte « + » @ 277,702
+bouton « 1/16 » @ 437,702
+bouton « 1/8 » [sélectionné] @ 531,702
+bouton « 1/4 » @ 620,702
+bouton « 1/2 » @ 710,702
+texte « Loop » @ 65,702
+texte « 1 bar » @ 209,702
+texte «   Note » @ 357,702
+bouton « 1/8 » @ 141,777
+bouton « 1/16 » [sélectionné] @ 234,777
+bouton « 1/16 t » @ 338,777
+bouton « 1/32 » @ 444,777
+texte «   Grid » @ 67,777
+bouton « Chords » @ 104,858
+bouton « Ghost bass » @ 252,858
+texte « In time 50% » @ 418,858
+texte « 100% » @ 549,858
+bouton « ? » @ 621,858
+texte « Clear » [désactivé] @ 691,858
+texte « bar » @ 84,915
+bouton « 1 » @ 559,927
+texte « E » [coupé] @ 84,975
+dessin « Note grid: 0 notes » [coupé] @ 559,975
+bouton (boussole) « Guide  · Add a melody 23 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

@@ -1,0 +1,51 @@
+Écran 16 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » ⋮ @ 115,186
+icône ♪ « Dźwięk » @ 295,186
+bouton + «  Ścieżka » @ 466,186
+icône « Część: A » ▾ @ 80,264
+bouton « Klawiatura » [sélectionné] @ 98,354
+bouton « Nuty » @ 236,354
+icône (poubelle et traits) «  Wyczyść » [désactivé] @ 488,354
+bouton ● «  Nagraj moją melodię » @ 175,447
+icône (chronomètre) «  1 » @ 387,447
+icône (horloge et flèche) [désactivé] @ 479,447
+bouton « ? » @ 548,447
+icône − @ 340,564
+icône + @ 510,564
+texte « Oktawa 4 » @ 425,564
+titre « KLAWIATURA » @ 155,564
+bouton « ? » @ 246,564
+bouton « C 1 » @ 70,724
+bouton « D 2 » @ 133,724
+bouton « E♭ 3 » @ 197,724
+bouton « F 4 » @ 261,724
+bouton « G 5 » @ 325,724
+bouton « A♭ 6 » @ 389,724
+bouton « B♭ 7 » @ 453,724
+bouton « C 8 » @ 517,724
+bouton « Akordy » @ 103,885
+bouton « Pady akordów » @ 270,885
+bouton « 2 oktawy » [coupé] @ 113,949
+bouton « 1 oktawa » [coupé] @ 263,949
+bouton « Skala » [coupé, sélectionné] @ 395,949
+bouton (boussole) « Przewodnik  · Dodaj bit 5 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « utwór » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

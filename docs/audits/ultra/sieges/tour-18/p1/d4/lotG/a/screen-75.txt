@@ -1,0 +1,60 @@
+Écran 75 (616x1371)
+icône (dossier ouvert) « Reggaeton » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 96  BPM » @ 65,114
+icône « Intro mes. 1/28 » ▾ @ 205,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Ligne du temps » @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+bouton « Accords du morceau A · Intro, E · Pré-refrain, F · Fin Si  Si  Si  Si B · Couplet Si  Si  Si  Si  Si  Si  Si  Si C · Refrain Si  Si  Sol♯ m  Mi  Si  Si  Sol♯ m  Mi Touche pour changer les accords de tout le morceau. » [coupé] @ 308,293
+icône ▶ @ 78,425
+texte « A · Intro 4 mes. » @ 206,425
+icône − [désactivé] @ 334,425
+icône + @ 466,425
+icône ⋮ @ 538,425
+texte « × 1 » @ 400,425
+icône ▶ @ 78,521
+texte « B · Couplet 8 mes. » @ 206,521
+icône − [désactivé] @ 334,521
+icône + @ 466,521
+icône ⋮ @ 538,521
+texte « × 1 » @ 400,521
+icône ▶ @ 78,617
+texte « E · Pré-refrain 4 mes. » @ 344,617
+icône − [désactivé] @ 334,695
+texte « × 1 » @ 400,671
+icône + @ 466,695
+icône ⋮ @ 538,695
+icône ▶ @ 78,785
+texte « C · Refrain 8 mes. » @ 206,785
+icône − [désactivé] @ 334,785
+icône + @ 466,785
+icône ⋮ @ 538,785
+texte « × 1 » @ 400,785
+icône ▶ @ 78,877
+texte « F · Fin 4 mes. » @ 206,877
+icône − [désactivé] @ 334,881
+icône + @ 466,881
+icône ⋮ @ 538,881
+texte « × 1 » @ 400,881
+bouton (boussole) « Guide » ⌄ [état « ouvert »] @ 308,951
+texte « Le Guide lit ton morceau… » @ 167,1011
+texte « ↓ La suite » @ 308,1089
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » [désactivé] @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ▶ « le morceau » @ 349,1155
+texte « 96 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

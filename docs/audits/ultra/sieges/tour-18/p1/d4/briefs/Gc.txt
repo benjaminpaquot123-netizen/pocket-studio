@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d4/lotG/c (seat c, lot G; lang ar, device phone411, font 200, mode simple, options theme=daltonien, mission mon-morceau, budget 120 gestures).
+Profile (id t181-Gc): 58 ans, garde des enfants ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; ne lit presque rien et touche ce qui brille. Création : Avance ton morceau avec les conseils de l'appli, refuse ceux que tu ne comprends pas. Fonctions : TUT-094 = Faire son premier morceau pas à pas avec le Guide, ou le reprendre + commencer ou reprendre « Mon premier morceau, avec le Guide » ; TUT-097 = Appliquer une proposition du Guide ; TUT-099 = Remettre une étape du Guide à plus tard ou la sauter + ne plus se faire proposer une étape du Guide ; TUT-102 = Écouter seule la piste dont parle le Guide ; TUT-103 = Écouter et lire le mot de musique lié à l'étape ; TUT-108 = Voir les étapes avancées laissées de côté en Simple. Act as this person (habits, patience, vocabulary).
+Mission mon-morceau; its 3 goals (ids, the bench checks them): son (un son du morceau de l'assistant changé), melodie (ses notes changées), structure (ses parties changées).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P042 | « Ça sonne déjà juste » (carte du Guide)
+  - id=P045 | « Rien encore : chaque choix fait ici ou par le Guide s'inscrit ici, et se ramène d'un geste. »
+Your report docs/audits/ultra/sieges/tour-18/p1/d4/lotG/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

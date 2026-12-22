@@ -1,0 +1,48 @@
+Écran 50 (900x1509)
+icône (dossier ouvert) ✓ « Night at the museum Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 132  Tempo » @ 83,114
+icône « Break bar 108/176 » ▾ @ 255,114
+bouton « ? » @ 855,114
+texte « Ready to share? » @ 157,183
+bouton « ↓ More below » @ 779,183
+champ « Name » contenu « Night at the museum » @ 450,271
+icône ✕ @ 834,278
+texte « 5:20 » @ 66,361
+bouton ■ «  Stop » @ 793,374
+texte « 34 passages · 13 different parts » @ 274,366
+texte « Volume: −7.5, the usual volume of your style » @ 367,394
+bouton « Streaming » @ 276,464
+bouton « Club » @ 410,464
+bouton « Auto (style) » [sélectionné] @ 552,464
+bouton « Off » @ 686,464
+texte « Target loudness » @ 110,464
+bouton « ? » @ 757,464
+texte (rond coché) « All set: no solo left on, no track muted. » @ 450,534
+bouton (clap de cinéma) «   Video for social media · 30 s » @ 450,604
+bouton (notes sur une pile) « More files Track by track, MIDI, FLAC… (switches to Pro mode) » › @ 428,700
+bouton « ? » @ 848,700
+bouton (boîte, flèche vers le bas) « Share the song (.zip) For another device or a backup copy » › @ 428,802
+bouton « ? » @ 848,802
+bouton « M4A · for sharing » [sélectionné] @ 144,945
+bouton « WAV · max quality » @ 387,945
+bouton (trois points reliés) «   Share » @ 450,1041
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 428,1143
+bouton « ? » @ 848,1143
+bouton (boussole) « Guide  · The “tchak” answering the kick 37 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ■ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

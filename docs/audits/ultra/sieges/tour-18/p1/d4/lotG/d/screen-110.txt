@@ -1,0 +1,7 @@
+Écran 110 (540x1170)
+texte « Meine Dateien » @ 169,357
+texte « Sounds liegen in Musik › BenStudio, Videos in Filme › BenStudio, .zip-Dateien in Dokumente › BenStudio, auf diesem Gerät. Die neuesten zuerst. » @ 270,498
+texte « Minimal-song-20261222- 145755.m4a » @ 206,647
+texte « Teilen » @ 444,665
+texte « 22.12.2026, 14:58 · 60,4 MB » @ 202,706
+texte « Schließen » @ 417,802

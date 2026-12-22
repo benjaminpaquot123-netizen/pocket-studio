@@ -1,0 +1,6 @@
+Écran 14 (900x1509)
+texte « Song name » @ 337,623
+champ « Song name 12/40 » contenu « My project 1 » @ 450,736
+icône ✕ @ 624,727
+texte « Cancel » @ 507,874
+texte « OK » @ 616,874

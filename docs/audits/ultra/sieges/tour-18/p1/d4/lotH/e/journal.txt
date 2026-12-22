@@ -1,0 +1,596 @@
+#0 SIEGE lang=fr device=phone360 font=100 mode=simple theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=0.4 simule_s=2.4 jvm_s=344.5 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 270 900 (welcome_remix)
+#0 AMENEE > touche 270 686 (mode_card_simple)
+#0 AMENEE prête (?)
+#1 ROUTE ? | MODE simple | EMPREINTE e31b0e74b5 | project=p-5104a537 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 49 1050
+#1 DOIGT tab_simple_Morceau « Mon morceau »
+#2 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 997708d22b | project=p-5104a537 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 160 1050
+#2 DOIGT tab_simple_Rythme « Rythme »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 674e3a022e | project=p-5104a537 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 270 830 270 500
+#3 DOIGT rien
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1924db526f | project=p-5104a537 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Cymbale » 2.22:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Shaker » 2.33:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Conga » 2.32:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Zap » 2.51:1 (needs 4.5:1, 14 sp)
+#4 > touche 302 745
+#4 DOIGT fill_4 « 1/4 »
+#5 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1f95cae09a | project=p-5104a537 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « 1/4 » 4.04:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « ⇠ » 4.27:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « ⇢ » 4.42:1 (needs 4.5:1, 14 sp)
+#5 > touche 82 180
+#5 DOIGT part_header_pick « Partie : A »
+#6 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE d23ebf324e | project=p-5104a537 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 188 374
+#6 DOIGT part_new « + Nouvelle partie (copie de A) »
+#7 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE aee86797d0 | project=p-5104a537 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 49 1050
+#7 DOIGT tab_simple_Morceau « Mon morceau »
+#8 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 540b476dac | project=p-5104a537 no tuto
+#8 SON Son : rien ne joue.
+#8 > glisse 270 720 270 330
+#8 DOIGT rien
+#9 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 783642cb78 | project=p-5104a537 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 390 691
+#9 DOIGT dans:part_0
+#10 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f15e23de21 | project=p-5104a537 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 306 770
+#10 DOIGT part_open_1 « B · Partie 2 »
+#10 DIALOGUE 0.3 s
+#11 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 46b570da5a | project=p-5104a537 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CUT « OK » a word split over two lines
+#11 LAYOUT OVERLAP « Partie 2 · B » over the touchable « Fermer le panneau » (113 x 28 dp)
+#11 LAYOUT OVERLAP « 1 mes. » over the touchable « Fermer le panneau » (46 x 17 dp)
+#11 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#11 LAYOUT OVERLAP « Variation » over the touchable « Fermer le panneau » (61 x 20 dp)
+#11 LAYOUT OVERLAP « Toutes les parties » over the touchable « Fermer le panneau » (70 x 40 dp)
+#11 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer le panneau » (69 x 20 dp)
+#11 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer le panneau » (102 x 40 dp)
+#11 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer le panneau » (101 x 40 dp)
+#11 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer le panneau » (100 x 40 dp)
+#11 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer le panneau » (100 x 40 dp)
+#11 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer le panneau » (102 x 20 dp)
+#11 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer le panneau » (106 x 20 dp)
+#11 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer le panneau » (101 x 20 dp)
+#11 LAYOUT OVERLAP « Ajouter un Couplet » over the touchable « Fermer le panneau » (71 x 40 dp)
+#11 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer le panneau » (71 x 20 dp)
+#11 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer le panneau » (68 x 20 dp)
+#11 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer le panneau » (74 x 20 dp)
+#11 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer le panneau » (85 x 20 dp)
+#11 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer le panneau » (64 x 20 dp)
+#11 LAYOUT OVERLAP « Longueur » over the touchable « Fermer le panneau » (65 x 20 dp)
+#11 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (18 x 20 dp)
+#11 LAYOUT OVERLAP « mesures » over the touchable « Fermer le panneau » (52 x 18 dp)
+#11 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (11 x 40 dp)
+#11 LAYOUT OVERLAP « Partie » over the touchable « Fermer le panneau » (39 x 20 dp)
+#11 > glisse 270 960 270 500
+#11 DOIGT rien
+#11 DIALOGUE 0.2 s
+#12 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE e0ba0595cd | project=p-5104a537 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « Renommer » over the touchable « Fermer le panneau » (74 x 20 dp)
+#12 LAYOUT OVERLAP « Monter » over the touchable « Fermer le panneau » (48 x 20 dp)
+#12 LAYOUT OVERLAP « Descendre » over the touchable « Fermer le panneau » (73 x 20 dp)
+#12 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer le panneau » (67 x 20 dp)
+#12 LAYOUT OVERLAP « Insérer après » over the touchable « Fermer le panneau » (89 x 20 dp)
+#12 LAYOUT OVERLAP « Retirer » over the touchable « Fermer le panneau » (45 x 20 dp)
+#12 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer le panneau » (75 x 20 dp)
+#12 > touche 141 689
+#12 DOIGT part_longer
+#12 DIALOGUE 0.2 s
+#13 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 273037bbc6 | project=p-5104a537 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer le panneau » (101 x 21 dp)
+#13 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer le panneau » (100 x 21 dp)
+#13 LAYOUT LABEL « done_bar » touchable without text nor description
+#13 > touche 114 834
+#13 DOIGT rien
+#13 DIALOGUE 0.2 s
+#14 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 273037bbc6 | project=p-5104a537 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 114 879
+#14 DOIGT part_rename_1 « Renommer »
+#14 DIALOGUE 0.3 s
+#15 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 76f13ead43 | project=p-5104a537 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « Couplet » 4.27:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT CONTRAST « 0/20 » 3.15:1 (needs 4.5:1, 13 sp)
+#15 > touche 97 480
+#15 DOIGT section_Refrain « Refrain »
+#15 DIALOGUE 0.2 s
+#16 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 56ee950d2e | project=p-5104a537 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « 7/20 » 3.15:1 (needs 4.5:1, 13 sp)
+#16 > touche 449 875
+#16 DOIGT scene_name_ok « Valider »
+#16 DIALOGUE 0.2 s
+#17 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 63eea27f08 | project=p-5104a537 no tuto
+#17 SON Son : rien ne joue.
+#17 > retour
+#17 RETOUR
+#18 ROUTE launch | MODE simple | EMPREINTE dbe219312a | project=p-5104a537 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 270 886
+#18 DOIGT launch_remix « Remix »
+#19 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 0b8b7f1189 | project=p-5104a537 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 270 403
+#19 DOIGT remix_pick « Choisir une chanson »
+#20 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 8697325aab | project=p-5104a537 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Pour séparer une chanson, l'appli télécharge d'abord son modèle : 174 Mo, une seule fois. » 3.55:1 (needs 4.5:1, 14 sp)
+#20 > touche 270 720
+#20 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#21 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 6e757315a5 | project=p-5104a537 no tuto
+#21 SON Son : rien ne joue.
+#21 > attends 30
+#22 ROUTE dialogue:remix_dest | MODE simple | EMPREINTE 03f5bcb45f | project=p-5104a537 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages. » 2.83:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT CONTRAST « Conseillé » 3.49:1 (needs 4.5:1, 12 sp)
+#22 > touche 270 563
+#22 DOIGT remix_dest_existing « Dans un morceau existant »
+#23 ROUTE dialogue:remix_dest | MODE simple | EMPREINTE 450c03f8c2 | project=p-5104a537 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « Remix » 1.94:1 (needs 3.0:1, 14 sp)
+#23 > touche 270 567
+#23 DOIGT remix_dest_project_p-5104a537 « Remix »
+#24 ROUTE dialogue:song_import | MODE simple | EMPREINTE 6079e460f1 | project=p-5104a537 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Ma chanson préférée est en La mineur. » 1.49:1 (needs 4.5:1, 14 sp)
+#24 > touche 270 672
+#24 DOIGT import_voice « Juste la voix sur mon beat »
+#25 ROUTE dialogue:song_import | MODE simple | EMPREINTE 3a6e4b6c2f | project=p-5104a537 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 464 798
+#25 DOIGT désactivé import_bricks « Faire des briques avec ses parties »
+#26 ROUTE dialogue:song_import | MODE simple | EMPREINTE 3a6e4b6c2f | project=p-5104a537 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 349 984
+#26 DOIGT import_go « Mettre dans mon projet »
+#27 ROUTE ? | MODE simple | EMPREINTE 30f6d70c2a | project=p-5104a537 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CUT « Chanson : Ma chanson préférée » ellipsized (« … »)
+#27 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Effets » 4.24:1 (needs 4.5:1, 14 sp)
+#27 > touche 222 696
+#27 COUVERT « La chanson dépasse la fin du morceau de 0:32 : sa fin sera coupée. » couvre « Refrain »
+#27 REFUS doigt couvert : « La chanson dépasse la fin du morceau de 0:32 : sa fin sera coupée. » couvre « Refrain »
+BENCH-FLAG where=gesture:touche n=27 target="remix_place_1 « Refrain »" found=oui covered_by="La chanson dépasse la fin du morceau de 0:32 : sa fin sera coupée." bounds=161,672,284,720 why=doigt-couvert at=222,696
+#28 ROUTE ? | MODE simple | EMPREINTE 6d7fa97319 | project=p-5104a537 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 447 792
+#28 DOIGT notice_close « Compris »
+#29 ROUTE ? | MODE simple | EMPREINTE f26f8e1646 | project=p-5104a537 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 222 696
+#29 DOIGT remix_place_1 « Refrain »
+#30 ROUTE ? | MODE simple | EMPREINTE 1345c8f5b4 | project=p-5104a537 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 270 660 270 380
+#30 DOIGT rien
+#31 ROUTE ? | MODE simple | EMPREINTE 9b78bf829d | project=p-5104a537 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 462 512
+#31 DOIGT remix_at_next
+#32 ROUTE ? | MODE simple | EMPREINTE 9b287af32a | project=p-5104a537 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 390 512
+#32 DOIGT remix_at_prev
+#33 ROUTE ? | MODE simple | EMPREINTE 9b78bf829d | project=p-5104a537 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 462 596
+#33 DOIGT remix_bar_next
+#34 ROUTE ? | MODE simple | EMPREINTE 1ff3107bd3 | project=p-5104a537 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 200 247 158 247
+#34 DOIGT rien
+#35 ROUTE ? | MODE simple | EMPREINTE 20fceb7ca0 | project=p-5104a537 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 270 340 270 620
+#35 DOIGT rien (texte « Glisse la chanson sur ton morceau, ou pl »)
+#36 ROUTE ? | MODE simple | EMPREINTE 500a7633a2 | project=p-5104a537 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 222 666
+#36 DOIGT remix_place_1 « Refrain »
+#37 ROUTE ? | MODE simple | EMPREINTE 1345c8f5b4 | project=p-5104a537 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 270 378
+#37 DOIGT remix_open_board «  Ouvrir le tableau des pistes »
+#38 ROUTE ? | MODE simple | EMPREINTE 3d2a4bce5a | project=p-5104a537 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CUT « Tableau des pistes » ellipsized (« … »)
+#38 LAYOUT CUT « Ma chanson préférée · 120 BPM » ellipsized (« … »)
+#38 > attends 5
+#39 ROUTE ? | MODE simple | EMPREINTE 72e7edbe07 | project=p-5104a537 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 110 690
+#39 DOIGT rien (texte « Voix »)
+#40 ROUTE ? | MODE simple | EMPREINTE 72e7edbe07 | project=p-5104a537 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 54 270
+#40 DOIGT board_close
+#41 ROUTE ? | MODE simple | EMPREINTE 1345c8f5b4 | project=p-5104a537 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 270 640 270 372
+#41 DOIGT rien (texte « Glisse la chanson sur ton morceau, ou pl »)
+#42 ROUTE ? | MODE simple | EMPREINTE 22ff5f25f8 | project=p-5104a537 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 462 596
+#42 DOIGT remix_bar_next
+#43 ROUTE ? | MODE simple | EMPREINTE 87457c64b9 | project=p-5104a537 no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 270 640 270 240
+#43 DOIGT rien
+#44 ROUTE ? | MODE simple | EMPREINTE c3cae135ed | project=p-5104a537 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 347 304
+#44 DOIGT remix_pad_bars_2 « 2 mes. »
+#45 ROUTE ? | MODE simple | EMPREINTE acfb4f3e35 | project=p-5104a537 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 336 471
+#45 DOIGT stem_pad_3 « → Pad »
+#46 ROUTE dialogue:pad_pick | MODE simple | EMPREINTE 410e3ac546 | project=p-5104a537 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « 5 » 1.82:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT CONTRAST « 6 » 1.91:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT CONTRAST « Tom médium » 1.85:1 (needs 4.5:1, 12 sp)
+#46 LAYOUT CONTRAST « 14 » 3.75:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT CONTRAST « 15 » 3.99:1 (needs 4.5:1, 14 sp)
+#46 > touche 449 741
+#46 DOIGT pad_pick_15 « Pad 16 : Zap »
+#47 ROUTE ? | MODE simple | EMPREINTE e7c492d097 | project=p-5104a537 no tuto
+#47 SON Son : le pad « Voix 1 » sonne.
+#47 > touche 270 795
+#47 DOIGT remix_cut_thumb «  Découper la chanson »
+#48 ROUTE cut_screen | MODE simple | EMPREINTE 44c1383600 | project=p-5104a537 no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 270 710 270 400
+#48 DOIGT rien
+#49 ROUTE cut_screen | MODE simple | EMPREINTE eb3e26b84a | project=p-5104a537 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 310 954
+#49 DOIGT thumb_tempo « Tempo : 120 battements par minute »
+#50 ROUTE cut_screen | MODE simple | EMPREINTE eb3e26b84a | project=p-5104a537 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 270 849
+#50 DOIGT cut_to_track « Dans le morceau »
+#51 ROUTE cut_screen | MODE simple | EMPREINTE 550dd1fd37 | project=p-5104a537 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 373 723
+#51 DOIGT cut_message_see « Voir »
+#52 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE d15e8fba1a | project=p-5104a537 no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (73 x 28 dp)
+#52 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#52 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#52 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (39 x 24 dp)
+#52 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (104 x 20 dp)
+#52 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#52 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#52 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#52 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#52 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#52 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (14 x 24 dp)
+#52 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (21 x 24 dp)
+#52 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#52 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (33 x 27 dp)
+#52 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (128 x 24 dp)
+#52 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (254 x 18 dp)
+#52 > touche 153 606
+#52 DOIGT tempo_preset_90 « 90 »
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 10391753fe | project=p-5104a537 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 461 376
+#53 DOIGT rien (texte « Touche le nom d'une piste pour changer s »)
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 10391753fe | project=p-5104a537 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 195 542
+#54 DOIGT simple_track_audio:0 « Voix 1 »
+#55 ROUTE ? | MODE simple | EMPREINTE 0ea4795aa2 | project=p-5104a537 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 233 789
+#55 DOIGT audio_realign_0 « Recaler sur le tempo (90 BPM) »
+#56 ROUTE ? | MODE simple | EMPREINTE 0ea4795aa2 | project=p-5104a537 no tuto
+#56 SON Son : rien ne joue.
+#56 > attends 10
+#57 ROUTE ? | MODE simple | EMPREINTE 0ea4795aa2 | project=p-5104a537 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 233 789
+#57 DOIGT audio_realign_0 « Recaler sur le tempo (90 BPM) »
+#58 ROUTE ? | MODE simple | EMPREINTE 0ea4795aa2 | project=p-5104a537 no tuto
+#58 SON Son : rien ne joue.
+#58 RIEN NE CHANGE (3 écrans identiques)
+#58 > glisse 270 700 270 420
+#58 DOIGT rien (texte « Enregistrée à 120 BPM, le morceau est à  »)
+#59 ROUTE ? | MODE simple | EMPREINTE 14bb93678e | project=p-5104a537 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 49 1050
+#59 DOIGT tab_simple_Morceau « Mon morceau »
+#60 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 10391753fe | project=p-5104a537 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 195 542
+#60 DOIGT simple_track_audio:0 « Voix 1 »
+#61 ROUTE ? | MODE simple | EMPREINTE 14bb93678e | project=p-5104a537 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 233 521
+#61 DOIGT audio_realign_0 « Recaler sur le tempo (90 BPM) »
+#62 ROUTE ? | MODE simple | EMPREINTE 14bb93678e | project=p-5104a537 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 49 1050
+#62 DOIGT tab_simple_Morceau « Mon morceau »
+#63 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 10391753fe | project=p-5104a537 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 270 198
+#63 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#64 ROUTE cut_screen | MODE simple | EMPREINTE 19819aa637 | project=p-5104a537 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 110 825
+#64 DOIGT cut_to_pads « Sur un pad »
+#65 ROUTE cut_screen | MODE simple | EMPREINTE 7ffe807f11 | project=p-5104a537 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 310 954
+#65 DOIGT thumb_tempo « Tempo : 90 battements par minute »
+#66 ROUTE cut_screen | MODE simple | EMPREINTE 7ffe807f11 | project=p-5104a537 no tuto
+#66 SON Son : rien ne joue.
+#66 > attends 3
+#67 ROUTE cut_screen | MODE simple | EMPREINTE 19819aa637 | project=p-5104a537 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 42 138
+#67 DOIGT cut_close
+#68 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE fe5bd38c78 | project=p-5104a537 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (57 x 53 dp)
+#68 > touche 461 376
+#68 DOIGT tempo_close « Fermer »
+#69 ROUTE ? | MODE simple | EMPREINTE b5e4add467 | project=p-5104a537 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.36:1 (needs 4.5:1, 14 sp)
+#69 > touche 424 468
+#69 DOIGT remix_follow_tempo « Caler au tempo »
+#70 ROUTE ? | MODE simple | EMPREINTE b6efb778c2 | project=p-5104a537 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 270 795
+#70 DOIGT remix_cut_thumb «  Découper la chanson »
+#71 ROUTE cut_screen | MODE simple | EMPREINTE 4575cea2ba | project=p-5104a537 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 363 483 459 483
+#71 DOIGT rien
+#72 ROUTE cut_screen | MODE simple | EMPREINTE aff0d63748 | project=p-5104a537 no tuto
+#72 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#72 > glisse 270 710 270 390
+#72 DOIGT rien
+#73 ROUTE cut_screen | MODE simple | EMPREINTE ab6d750f3d | project=p-5104a537 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 270 840
+#73 DOIGT cut_to_track « Dans le morceau »
+#74 ROUTE cut_screen | MODE simple | EMPREINTE 75776c998a | project=p-5104a537 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 373 723
+#74 DOIGT cut_message_see « Voir »
+#75 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a6af9d7d42 | project=p-5104a537 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 195 652
+#75 DOIGT simple_track_audio:1 « Voix 2 »
+#76 ROUTE ? | MODE simple | EMPREINTE da9aa254a4 | project=p-5104a537 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 270 700 270 300
+#76 DOIGT rien
+#77 ROUTE ? | MODE simple | EMPREINTE da9aa254a4 | project=p-5104a537 no tuto
+#77 SON Son : rien ne joue.
+#77 > glisse 270 560 270 260
+#77 DOIGT rien
+#78 ROUTE ? | MODE simple | EMPREINTE bdde0ec2f3 | project=p-5104a537 no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 270 820 270 420
+#78 DOIGT rien
+#79 ROUTE ? | MODE simple | EMPREINTE 718c7d510b | project=p-5104a537 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 227 776
+#79 DOIGT audio_part_1_1 « 2. B · Refrain »
+#80 ROUTE ? | MODE simple | EMPREINTE d965021bf0 | project=p-5104a537 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 49 1050
+#80 DOIGT tab_simple_Morceau « Mon morceau »
+#81 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a6af9d7d42 | project=p-5104a537 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 264 954
+#81 DOIGT thumb_play « Jouer le morceau »
+#82 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 357dc9d227 | project=p-5104a537 no tuto
+#82 SON Son : le morceau joue (partie « A ») ; avec la voix seule de « Ma chanson préférée », depuis sa mesure 3, qui entre à la mesure 3 du morceau — la voix ne chante pas à cet instant.
+#82 > touche 264 954
+#82 DOIGT thumb_play « Arrêter »
+#83 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ec12643034 | project=p-5104a537 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 195 542
+#83 DOIGT simple_track_audio:0 « Voix 1 »
+#84 ROUTE ? | MODE simple | EMPREINTE ca55076aa9 | project=p-5104a537 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT TARGET « 0 ms » 34 x 17 dp (touch 48 x 48)
+#84 > glisse 270 750 270 440
+#84 DOIGT rien
+#85 ROUTE ? | MODE simple | EMPREINTE 49e8182dfe | project=p-5104a537 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 462 623
+#85 DOIGT dans:audio_track_1
+#86 ROUTE dialogue:« Renommer » | MODE simple | EMPREINTE 32efbb136a | project=p-5104a537 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 288 923
+#86 DOIGT #17877 « Supprimer la piste (Annuler possible) »
+#87 ROUTE ? | MODE simple | EMPREINTE e8fe5c6c07 | project=p-5104a537 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « Remix » over « Piste « Voix 2 » supprimée. » (46 x 11 dp)
+#87 LAYOUT OVERLAP « Sauvegardé » over « Piste « Voix 2 » supprimée. » (73 x 9 dp)
+#87 LAYOUT OVERLAP « Simple » over « Piste « Voix 2 » supprimée. » (45 x 20 dp)
+#87 LAYOUT OVERLAP « Remix » over the touchable « Fermer » (48 x 19 dp)
+#87 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#87 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (48 x 20 dp)
+#87 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#87 LAYOUT OVERLAP « Piste « Voix 2 » supprimée. » over the touchable « Mode Simple. Toucher pour changer de mod » (55 x 20 dp)
+#87 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 20 dp)
+#87 LAYOUT CONTRAST « cette partie » 3.76:1 (needs 4.5:1, 11 sp)
+#87 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#87 > glisse 270 290 270 830
+#87 DOIGT dans:audio_track_0 « Fondu au début »
+#88 ROUTE ? | MODE simple | EMPREINTE 6fc0130380 | project=p-5104a537 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 61 954
+#88 DOIGT thumb_undo « Annuler la dernière action »
+#89 ROUTE ? | MODE simple | EMPREINTE 9348caed7b | project=p-5104a537 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 270 290 270 830
+#89 DOIGT rien
+#90 ROUTE ? | MODE simple | EMPREINTE 950c40acf7 | project=p-5104a537 no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 270 300 270 860
+#90 DOIGT rien
+#91 ROUTE ? | MODE simple | EMPREINTE 8045d13c4c | project=p-5104a537 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 270 300 270 860
+#91 DOIGT rien (texte « Enregistrée à 120 BPM, le morceau est à  »)
+#92 ROUTE ? | MODE simple | EMPREINTE ee50549226 | project=p-5104a537 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 462 496
+#92 DOIGT dans:audio_track_0
+#93 ROUTE dialogue:« Renommer » | MODE simple | EMPREINTE 4d0fdb68bb | project=p-5104a537 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 288 796
+#93 DOIGT #18079 « Supprimer la piste (Annuler possible) »
+#94 ROUTE ? | MODE simple | EMPREINTE 131fd40a74 | project=p-5104a537 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT OVERLAP « Remix » over « Piste « Voix 1 » supprimée. » (46 x 11 dp)
+#94 LAYOUT OVERLAP « Sauvegardé » over « Piste « Voix 1 » supprimée. » (73 x 9 dp)
+#94 LAYOUT OVERLAP « Simple » over « Piste « Voix 1 » supprimée. » (42 x 20 dp)
+#94 LAYOUT OVERLAP « Piste « Voix 1 » supprimée. » over the touchable « Mode Simple. Toucher pour changer de mod » (52 x 20 dp)
+#94 > touche 111 180
+#94 DOIGT remix_back «  Mon morceau »
+#95 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 157affd97a | project=p-5104a537 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 264 954
+#95 DOIGT thumb_play « Jouer le morceau »
+#96 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0c400d5de5 | project=p-5104a537 no tuto
+#96 SON Son : le morceau joue (partie « A ») ; avec la voix seule de « Ma chanson préférée », depuis sa mesure 3, qui entre à la mesure 3 du morceau — la voix ne chante pas à cet instant.
+#96 LAYOUT OVERLAP « mes. 1.2 / 4 » over « Mes bouts » (71 x 18 dp)
+#96 > attends 7
+#97 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b2184f189c | project=p-5104a537 no tuto
+#97 SON Son : le morceau joue (partie « B ») ; avec la voix seule de « Ma chanson préférée », depuis sa mesure 3, qui entre à la mesure 3 du morceau — la voix ne chante pas à cet instant.
+#97 LAYOUT OVERLAP « mes. 4.3 / 4 » over « Mes bouts » (71 x 18 dp)
+#97 > touche 264 954
+#97 DOIGT thumb_play « Arrêter »
+#98 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0922ddcda0 | project=p-5104a537 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 270 198
+#98 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#99 ROUTE cut_screen | MODE simple | EMPREINTE 149968c15a | project=p-5104a537 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 212 954
+#99 DOIGT thumb_play « Jouer le morceau »
+#100 ROUTE cut_screen | MODE simple | EMPREINTE 1f60fd6c67 | project=p-5104a537 no tuto
+#100 SON Son : le morceau joue (partie « A ») ; avec la voix seule de « Ma chanson préférée », depuis sa mesure 3, qui entre à la mesure 3 du morceau — la voix ne chante pas à cet instant.
+#100 > attends 5
+#101 ROUTE cut_screen | MODE simple | EMPREINTE 983d696345 | project=p-5104a537 no tuto
+#101 SON Son : le morceau joue (partie « B ») ; avec la voix seule de « Ma chanson préférée », depuis sa mesure 3, qui entre à la mesure 3 du morceau — la voix chante en ce moment.
+#101 > attends 1
+#102 ROUTE cut_screen | MODE simple | EMPREINTE 149968c15a | project=p-5104a537 no tuto
+#102 SON Son : rien ne joue.
+#102 > attends 1
+#103 ROUTE cut_screen | MODE simple | EMPREINTE 149968c15a | project=p-5104a537 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 42 138
+#103 DOIGT cut_close
+#104 ROUTE ? | MODE simple | EMPREINTE 6ea7a2cb31 | project=p-5104a537 no tuto
+#104 SON Son : rien ne joue.
+#104 > glisse 270 780 270 250
+#104 DOIGT remix_cut_thumb «  Découper la chanson »
+#105 ROUTE ? | MODE simple | EMPREINTE 6ea7a2cb31 | project=p-5104a537 no tuto
+#105 SON Son : rien ne joue.
+#105 > glisse 180 560 180 200
+#105 DOIGT rien (texte « La chanson entre à la mesure 3, au début »)
+#106 ROUTE ? | MODE simple | EMPREINTE 9fddd1b1d3 | project=p-5104a537 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 139 42
+#106 DOIGT top_projects « Remix »
+#107 ROUTE dialogue:projects | MODE simple | EMPREINTE d1ac939d7f | project=p-5104a537 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 270 246
+#107 DOIGT project_new «   Nouveau morceau : style, démo ou vide »
+#108 ROUTE dialogue:new_project | MODE simple | EMPREINTE 008153f952 | project=p-5104a537 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 200 1020
+#108 DOIGT start_empty « Je pars de zéro »
+#109 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 90dc281588 | project=p-aeb60026 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 479 954
+#109 DOIGT guide_bar « Guide · Pose un rythme »
+#110 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 50e19d2923 | project=p-aeb60026 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT CONTRAST « Zap » 2.48:1 (needs 4.5:1, 14 sp)
+#110 LAYOUT CONTRAST « POUR COMMENCER » 4.30:1 (needs 4.5:1, 12 sp)
+#110 > touche 479 954
+#110 DOIGT thumb_more « Plus de choix »
+#111 ROUTE plus | MODE simple | EMPREINTE 75cc42de39 | project=p-aeb60026 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 270 684
+#111 DOIGT plus_remix « Remix »
+#112 ROUTE ? | MODE simple | EMPREINTE 245f353e6f | project=p-aeb60026 no tuto
+#112 SON Son : rien ne joue.
+#112 > glisse 270 610 270 300
+#112 DOIGT rien (texte « Choisis des bouts de chaque piste et met »)
+#113 ROUTE ? | MODE simple | EMPREINTE e7e320b83c | project=p-aeb60026 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 270 471
+#113 DOIGT use_3a02635f77d71cd9a979f25b « Jouer avec mon morceau »
+#114 ROUTE dialogue:song_import | MODE simple | EMPREINTE 8745036e0a | project=p-aeb60026 no tuto
+#114 SON Son : rien ne joue.
+#114 > touche 349 984
+#114 DOIGT import_go « Mettre dans mon projet »
+#115 ROUTE ? | MODE simple | EMPREINTE b4fb0bd3a4 | project=p-aeb60026 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 49 1050
+#115 DOIGT tab_simple_Morceau « Mon morceau »
+#116 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 99661bbdbf | project=p-aeb60026 no tuto
+#116 SON Son : rien ne joue.
+#116 LAYOUT OVERLAP « Touche pour changer les accords de tout le morceau. » over « Mes bouts » (41 x 20 dp)
+#116 LAYOUT OVERLAP « Mes bouts » over the touchable « Accords du morceau » (71 x 20 dp)
+#116 LAYOUT OVERLAP « Mes bouts » floats over the touchable « Accords du morceau A · Refrain La m Touc » (115 x 48 dp)
+#116 > glisse 270 740 270 380
+#116 DOIGT song_chords « Accords du morceau »
+#117 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 68e156a481 | project=p-aeb60026 no tuto
+#117 SON Son : rien ne joue.
+#117 > glisse 270 300 270 760
+#117 DOIGT song_chords « Accords du morceau »
+#118 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 99661bbdbf | project=p-aeb60026 no tuto
+#118 SON Son : rien ne joue.
+#118 > touche 61 954
+#118 DOIGT thumb_undo « Annuler la dernière action »
+#119 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c96196ba67 | project=p-aeb60026 no tuto
+#119 SON Son : rien ne joue.
+#119 > fin
+#119 BENCH-VERDICT ok where=seat.fin
+#119 FIN : fin

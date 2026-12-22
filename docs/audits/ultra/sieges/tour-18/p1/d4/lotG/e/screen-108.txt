@@ -1,0 +1,59 @@
+Écran 108 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 220,42
+texte « Pro » @ 468,42
+bouton « A » ▾ @ 543,42
+icône ↶ @ 618,42
+icône ↷ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead Night train » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+icône ← [coupé] @ 78,285
+texte « Favourites » [coupé] @ 553,279
+bouton ★ (dents de scie) « Night train Saw · 4 voices · sustained » [sélectionné] @ 276,367
+icône ✕ @ 463,367
+bouton (dé) « Random » @ 276,463
+bouton ★ « Already in your favourites » @ 758,463
+texte « Rename “Night train” » @ 517,547
+titre « SOUND SETTINGS » @ 158,664
+texte « Waveform » @ 93,709
+bouton (dents de scie) « Saw » [sélectionné] @ 102,772
+bouton (créneaux) « Square » @ 246,772
+bouton (zigzag) « Triangle » @ 410,772
+dessin @ 273,835
+texte « Cutoff » @ 73,835
+texte « 1.4 kHz » @ 465,835
+dessin @ 761,835
+texte « Resonance » @ 584,835
+texte « 25% » @ 968,835
+curseur [état « 1.4 kHz », à 62 %, poignée @ 331,898] @ 273,898
+curseur [état « 25% », à 25 %, poignée @ 648,898] @ 761,898
+dessin @ 273,961
+texte « Filter envelope » @ 115,961
+texte « 30% » @ 480,961
+dessin @ 761,961
+texte « Attack » @ 561,961
+texte « 2 ms » @ 967,961
+bouton (boussole) « Guide  · Make a second part 28 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « Sound kept in your favourites with its effects: “Night train”. » @ 331,886
+texte « Got it » @ 959,937
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

@@ -1,0 +1,5 @@
+Écran 39 (588x1278)
+texte « Finir la prise ? » @ 156,543
+texte « Quitter la page Live arrête la prise et l'écrit dans le morceau. » @ 294,621
+texte « Rester » @ 381,723
+texte « Quitter » @ 498,723

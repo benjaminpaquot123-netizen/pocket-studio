@@ -1,0 +1,14 @@
+Écran 78 (540x1170)
+dessin @ 270,36
+texte « Sound von: Synth » @ 181,108
+texte « Schließen » @ 429,108
+texte « Tippe auf einen Sound: Er ersetzt den Sound dieser Spur im ganzen Song. » @ 270,195
+champ (loupe) « Sound suchen (Snare, Conga, Sirene…) » contenu «  » @ 270,316
+bouton (vagues) « Bässe 16 Sounds » › @ 270,451
+bouton (éclair) « Melodien 6 Sounds » › @ 270,569
+bouton (nuage) « Pads 4 Sounds » › @ 270,687
+bouton (points épars) « Kurzer Sound 4 Sounds » › @ 270,805
+bouton (touches de piano) « Keys 2 Sounds » › @ 270,923
+bouton (étincelles) « Effekte 2 Sounds » › @ 270,1041
+bouton (dé) « Zufällig » [coupé] @ 144,1138
+bouton ★ « Diesen Sound behalten » [coupé] @ 396,1138

@@ -1,0 +1,58 @@
+Écran 17 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 434,42
+bouton « بسيط » @ 208,42
+bouton ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+icône (flèches en boucle) « لازمة تكرار المازورة 1/8 » @ 297,144
+bouton « 84  السرعة » @ 512,144
+bouton (flèches en boucle) [allumé, état « يعمل »] @ 126,144
+bouton « ? » @ 45,144
+bouton « اللحن لحن مفلتر » @ 147,275
+bouton « لحن مضاد فيبرافون FM » [coupé] @ 34,275
+bouton « باد Nappe 1 · Sélection Drill » @ 420,275
+image ← @ 605,276
+image → @ 10,276
+icône (flèches en boucle) « الجزء: C · لازمة » ▾ @ 450,386
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 308,478
+texte « تسجيل » @ 485,602
+icône ↶ [désactivé] @ 248,660
+bouton ■ «  إيقاف » @ 116,660
+texte « لازمة · المازورة 1/8 » @ 420,696
+dessin « سي 4 » [désactivé, état « خارج سلّم الأغنية »] @ 571,886
+bouton @ 556,842
+bouton @ 530,886
+dessin « صول# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 515,842
+bouton @ 489,886
+dessin « فا# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 473,842
+bouton @ 448,886
+bouton @ 407,886
+dessin « ري# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 391,842
+bouton @ 366,886
+dessin « دو# 4 » [désactivé, état « خارج سلّم الأغنية »] @ 349,842
+bouton « دو » @ 325,886
+dessin « سي 3 » [désactivé, état « خارج سلّم الأغنية »] @ 284,886
+bouton @ 266,842
+bouton @ 243,886
+dessin « صول# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 225,842
+bouton @ 202,886
+dessin « فا# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 183,842
+bouton @ 161,886
+bouton @ 120,886
+dessin « ري# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 101,842
+bouton @ 79,886
+dessin « دو# 3 » [désactivé, état « خارج سلّم الأغنية »] @ 59,842
+bouton « دو » @ 38,886
+icône ↶ « تراجع » [désactivé] @ 542,1087
+image ↷ @ 432,1059
+bouton ▶ « الأغنية » @ 316,1088
+texte « 84 السرعة » @ 192,1087
+icône ⋮ « المزيد » @ 74,1087
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 309,1229
+onglet (lignes et note) « أغنيتي » @ 559,1229
+onglet (quatre carrés) « الإيقاع » @ 434,1229
+onglet (curseurs) « المكس » @ 183,1229
+onglet (trois points reliés) « مشاركة » @ 57,1229
+texte « وضع الملاحظات » @ 449,1341
+texte « ●  REC » @ 238,1341
+texte « ✎  دوّن » @ 133,1341
+texte « ⋯ » @ 48,1341

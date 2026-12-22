@@ -1,0 +1,667 @@
+#0 SIEGE lang=en device=foldable font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=255.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE f8ff141ba0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 518 294
+#1 DOIGT launch_continue « Keep going »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 83ad29ae57 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#2 > touche 663 183
+#2 DOIGT track_0 « Synth »
+#3 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7dd679e136 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 829 186
+#3 DOIGT track_sound_0 « Change the sound of Synth »
+#4 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE bc8f35efc7 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « Sound of: Synth » over the touchable « Close panel » (171 x 28 dp)
+#4 LAYOUT OVERLAP « Close » over the touchable « Close panel » (39 x 20 dp)
+#4 LAYOUT OVERLAP « Tap a sound: it replaces this track's sound in the whole song. » over the touchable « Close panel » (368 x 18 dp)
+#4 LAYOUT OVERLAP « Basses » over the touchable « Close panel » (55 x 24 dp)
+#4 LAYOUT OVERLAP « Round bass » over the touchable « Close panel » (80 x 17 dp)
+#4 LAYOUT OVERLAP « Saw · sustained » over the touchable « Close panel » (94 x 16 dp)
+#4 LAYOUT OVERLAP « Sub bass » over the touchable « Close panel » (63 x 17 dp)
+#4 LAYOUT OVERLAP « Triangle · sustained » over the touchable « Close panel » (118 x 16 dp)
+#4 LAYOUT OVERLAP « Reese bass » over the touchable « Close panel » (77 x 17 dp)
+#4 LAYOUT OVERLAP « Modern reese » over the touchable « Close panel » (92 x 17 dp)
+#4 LAYOUT OVERLAP « Saw · 5 voices · sustained » over the touchable « Close panel » (155 x 16 dp)
+#4 LAYOUT OVERLAP « Wobble bass » over the touchable « Close panel » (87 x 17 dp)
+#4 LAYOUT OVERLAP « Talking bass » over the touchable « Close panel » (86 x 17 dp)
+#4 LAYOUT OVERLAP « Growl bass » over the touchable « Close panel » (76 x 17 dp)
+#4 LAYOUT OVERLAP « Saw · 3 voices · sustained » over the touchable « Close panel » (156 x 16 dp)
+#4 LAYOUT OVERLAP « DnB reese » over the touchable « Close panel » (68 x 17 dp)
+#4 LAYOUT OVERLAP « Riddim bass » over the touchable « Close panel » (83 x 17 dp)
+#4 LAYOUT OVERLAP « Square · sustained » over the touchable « Close panel » (111 x 16 dp)
+#4 LAYOUT OVERLAP « Neuro bass » over the touchable « Close panel » (77 x 17 dp)
+#4 LAYOUT OVERLAP « Pure sub » over the touchable « Close panel » (60 x 17 dp)
+#4 LAYOUT OVERLAP « Rolling bass » over the touchable « Close panel » (83 x 17 dp)
+#4 LAYOUT OVERLAP « Pluck bass » over the touchable « Close panel » (74 x 17 dp)
+#4 LAYOUT OVERLAP « Saw · short » over the touchable « Close panel » (67 x 16 dp)
+#4 LAYOUT OVERLAP « Synth 808 » over the touchable « Close panel » (69 x 17 dp)
+#4 LAYOUT OVERLAP « Donk » over the touchable « Close panel » (35 x 17 dp)
+#4 LAYOUT OVERLAP « Triangle · short » over the touchable « Close panel » (91 x 16 dp)
+#4 LAYOUT OVERLAP « Warm sub » over the touchable « Close panel » (68 x 17 dp)
+#4 LAYOUT OVERLAP « Random » over the touchable « Close panel » (57 x 20 dp)
+#4 LAYOUT OVERLAP « Keep this sound » over the touchable « Close panel » (111 x 20 dp)
+#4 LAYOUT OVERLAP « “Keep this sound” saves it to your favourites, for all your projects. » over the touchable « Close panel » (394 x 18 dp)
+#4 LAYOUT OVERLAP « REAL INSTRUMENTS » over the touchable « Close panel » (140 x 16 dp)
+#4 > touche 98 237
+#4 DOIGT synth_sounds_back
+#4 DIALOGUE 0.2 s
+#5 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 23a834ce6f | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Search a sound (snare, conga, siren…) » over the touchable « Close panel » (292 x 24 dp)
+#5 LAYOUT OVERLAP « 16 sounds » over the touchable « Close panel » (61 x 18 dp)
+#5 LAYOUT OVERLAP « Leads » over the touchable « Close panel » (47 x 24 dp)
+#5 LAYOUT OVERLAP « 6 sounds » over the touchable « Close panel » (55 x 18 dp)
+#5 LAYOUT OVERLAP « Pads » over the touchable « Close panel » (38 x 24 dp)
+#5 LAYOUT OVERLAP « 4 sounds » over the touchable « Close panel » (55 x 18 dp)
+#5 LAYOUT OVERLAP « Pluck » over the touchable « Close panel » (43 x 24 dp)
+#5 LAYOUT OVERLAP « Keys » over the touchable « Close panel » (38 x 24 dp)
+#5 LAYOUT OVERLAP « 2 sounds » over the touchable « Close panel » (55 x 18 dp)
+#5 LAYOUT OVERLAP « Effects » over the touchable « Close panel » (53 x 24 dp)
+#5 LAYOUT OVERLAP « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » over the touchable « Close panel » (587 x 18 dp)
+#5 LAYOUT OVERLAP « Grand piano » over the touchable « Close panel » (83 x 17 dp)
+#5 LAYOUT OVERLAP « To download: 11 MB » over the touchable « Close panel » (116 x 16 dp)
+#5 LAYOUT OVERLAP « Concert piano » over the touchable « Close panel » (95 x 17 dp)
+#5 LAYOUT OVERLAP « To download: 16 MB » over the touchable « Close panel » (119 x 16 dp)
+#5 LAYOUT OVERLAP « Strings » over the touchable « Close panel » (49 x 13 dp)
+#5 LAYOUT OVERLAP « Pizzicato strings » over the touchable « Close panel » (113 x 13 dp)
+#5 > touche 518 439
+#5 DOIGT synth_sounds_folder_Leads « Leads »
+#5 DIALOGUE 0.2 s
+#6 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE e3155d8f48 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « Lead » over the touchable « Close panel » (33 x 17 dp)
+#6 LAYOUT OVERLAP « Square lead » over the touchable « Close panel » (80 x 17 dp)
+#6 LAYOUT OVERLAP « Acid lead » over the touchable « Close panel » (63 x 17 dp)
+#6 LAYOUT OVERLAP « Supersaw » over the touchable « Close panel » (68 x 17 dp)
+#6 LAYOUT OVERLAP « Saw · 7 voices · sustained » over the touchable « Close panel » (154 x 16 dp)
+#6 LAYOUT OVERLAP « Trance lead » over the touchable « Close panel » (79 x 17 dp)
+#6 LAYOUT OVERLAP « Saw · 4 voices · sustained » over the touchable « Close panel » (156 x 16 dp)
+#6 LAYOUT OVERLAP « Hoover » over the touchable « Close panel » (49 x 17 dp)
+#6 LAYOUT OVERLAP « Strings » over the touchable « Close panel » (49 x 17 dp)
+#6 LAYOUT OVERLAP « To download: 9 MB » over the touchable « Close panel » (114 x 16 dp)
+#6 LAYOUT OVERLAP « Pizzicato strings » over the touchable « Close panel » (113 x 17 dp)
+#6 LAYOUT OVERLAP « To download: 2 MB » over the touchable « Close panel » (113 x 16 dp)
+#6 LAYOUT OVERLAP « Brass » over the touchable « Close panel » (39 x 17 dp)
+#6 LAYOUT OVERLAP « To download: 6 MB » over the touchable « Close panel » (114 x 16 dp)
+#6 LAYOUT OVERLAP « Woodwinds » over the touchable « Close panel » (81 x 17 dp)
+#6 LAYOUT OVERLAP « To download: 7 MB » over the touchable « Close panel » (112 x 16 dp)
+#6 LAYOUT OVERLAP « Harp » over the touchable « Close panel » (33 x 17 dp)
+#6 LAYOUT OVERLAP « To download: 4 MB » over the touchable « Close panel » (114 x 16 dp)
+#6 LAYOUT OVERLAP « 808 bass » over the touchable « Close panel » (63 x 17 dp)
+#6 LAYOUT OVERLAP « It slides from note to note, nothing to download » over the touchable « Close panel » (222 x 32 dp)
+#6 LAYOUT OVERLAP « Recordings: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, public domain), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Close panel » (601 x 17 dp)
+#6 > touche 287 526
+#6 DOIGT synth_sounds_20 « Trance lead »
+#6 DIALOGUE 0.3 s
+#7 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 816d7e28d0 | project=projet-1 no tuto
+#7 SON Son : 1 note du synthé.
+#7 LAYOUT OVERLAP « My first beat » over « New sound: Trance lead » (98 x 11 dp)
+#7 LAYOUT OVERLAP « Saved » over « New sound: Trance lead » (38 x 9 dp)
+#7 LAYOUT OVERLAP « My first beat » over the touchable « Close » (100 x 19 dp)
+#7 LAYOUT OVERLAP « Saved » over the touchable « Close » (38 x 18 dp)
+#7 LAYOUT CONTRAST « Cancel » 3.63:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT LABEL « done_bar » touchable without text nor description
+#7 > touche 229 324
+#7 DOIGT mode_notes « Notes »
+#8 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 49b757c010 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#8 > glisse 750 850 750 350
+#8 DOIGT rien
+#9 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 476f0aa07c | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 140 787
+#9 DOIGT rien
+#10 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b5166ef22c | project=projet-1 no tuto
+#10 SON Son : 1 note du synthé.
+#10 > touche 365 661
+#10 DOIGT rien
+#11 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6fb4311c02 | project=projet-1 no tuto
+#11 SON Son : 1 note du synthé.
+#11 > touche 590 619
+#11 DOIGT rien
+#12 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 712fb6d000 | project=projet-1 no tuto
+#12 SON Son : 1 note du synthé.
+#12 > touche 800 493
+#12 DOIGT rien
+#13 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4d7ee553e2 | project=projet-1 no tuto
+#13 SON Son : 1 note du synthé.
+#13 > touche 910 535
+#13 DOIGT rien
+#14 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 650c967d6b | project=projet-1 no tuto
+#14 SON Son : 1 note du synthé.
+#14 > touche 910 535
+#14 DOIGT rien
+#15 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bd514635e0 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 390 661 390 535
+#15 DOIGT rien
+#16 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bd514635e0 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > appui-long 610 619
+#16 DOIGT rien
+#17 ROUTE dialogue:roll_note_menu | MODE pro | EMPREINTE e5a546a7d1 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « Delete the note » 3.42:1 (needs 4.5:1, 14 sp)
+#17 > retour
+#17 RETOUR
+#18 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ce9be24fd2 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Delete » 3.48:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « 1 » 3.62:1 (needs 4.5:1, 14 sp)
+#18 > touche 235 370
+#18 DOIGT dans:synth « None »
+#19 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bd514635e0 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 830 493
+#19 DOIGT rien
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cc0c787f2d | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 618 42
+#20 DOIGT top_undo
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 995906bf9c | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 750 370 750 560
+#21 DOIGT rien
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6a0d0aa1ff | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 248 311
+#22 DOIGT mode_select « ⬚ Select »
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0f4ff8108c | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 830 896
+#23 DOIGT rien
+#24 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c3ec032e65 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 350 548
+#24 DOIGT sel_up « ▲ ½ step »
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d4d7b14e37 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « ▲ ½ step » 3.84:1 (needs 4.5:1, 14 sp)
+#25 > touche 350 548
+#25 DOIGT sel_up « ▲ ½ step »
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d4d7b14e37 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 350 548
+#26 DOIGT sel_up « ▲ ½ step »
+#27 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d4d7b14e37 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 383 311
+#27 DOIGT roll_fit « See all »
+#28 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9205c47047 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « See all » 4.14:1 (needs 4.5:1, 14 sp)
+#28 > touche 85 623
+#28 DOIGT dans:synth « ▶ »
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9205c47047 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « ▶ » 3.84:1 (needs 4.5:1, 14 sp)
+#29 > glisse 960 780 960 350
+#29 DOIGT rien
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6007ddb2b1 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 109 290
+#30 DOIGT sel_duplicate « Duplicate »
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ee67ec5c07 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Duplicate » 3.90:1 (needs 4.5:1, 14 sp)
+#31 > touche 399 355
+#31 DOIGT sel_delete « Delete »
+#32 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 894c3c767b | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 25 350 25 980
+#32 DOIGT rien
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 03d4390c3d | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 25 350 25 600
+#33 DOIGT rien
+#34 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c989ae858c | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 91 324
+#34 DOIGT mode_keyboard « Keyboard »
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3ddc4b29c5 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 393 702
+#35 DOIGT key_layout_Scale « Scale »
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b5fe662d3e | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 700 760 700 350
+#36 DOIGT rien
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c723134efb | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 814 427
+#37 DOIGT key_root_9 « A »
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 416b6c2bee | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 213 631
+#38 DOIGT key_scale_Minor « Minor »
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e22e0489fa | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 25 350 25 900
+#39 DOIGT rien
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE eb800bf8bd | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 229 324
+#40 DOIGT mode_notes « Notes »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d164de3861 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 73 114
+#41 DOIGT top_tempo « Tempo: 120 BPM »
+#42 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 06ba726702 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT OVERLAP « Tempo » over the touchable « Close panel » (73 x 28 dp)
+#42 LAYOUT OVERLAP « ? » over the touchable « Close panel » (7 x 15 dp)
+#42 LAYOUT OVERLAP « 120 » over the touchable « Close panel » (86 x 53 dp)
+#42 LAYOUT OVERLAP «  BPM » over the touchable « Close panel » (39 x 24 dp)
+#42 LAYOUT OVERLAP « Between 40 and 300 » over the touchable « Close panel » (139 x 20 dp)
+#42 LAYOUT OVERLAP « 70 » over the touchable « Close panel » (21 x 19 dp)
+#42 LAYOUT OVERLAP « 90 » over the touchable « Close panel » (21 x 19 dp)
+#42 LAYOUT OVERLAP « 120 » over the touchable « Close panel » (32 x 19 dp)
+#42 LAYOUT OVERLAP « 140 » over the touchable « Close panel » (32 x 19 dp)
+#42 LAYOUT OVERLAP « 174 » over the touchable « Close panel » (32 x 19 dp)
+#42 LAYOUT OVERLAP « ½ » over the touchable « Close panel » (14 x 24 dp)
+#42 LAYOUT OVERLAP « ×2 » over the touchable « Close panel » (21 x 24 dp)
+#42 LAYOUT OVERLAP « 1 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 2 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 3 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 4 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 5 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 6 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 7 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 8 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 9 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « 0 » over the touchable « Close panel » (14 x 27 dp)
+#42 LAYOUT OVERLAP « OK » over the touchable « Close panel » (33 x 27 dp)
+#42 LAYOUT OVERLAP « Tap in time » over the touchable « Close panel » (84 x 24 dp)
+#42 LAYOUT OVERLAP « Tap here on each beat: the tempo follows. » over the touchable « Close panel » (253 x 18 dp)
+#42 > touche 926 488
+#42 DOIGT tempo_close « Close »
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d164de3861 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 936 1123
+#43 DOIGT tab_Plus « More »
+#44 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 3bf166fc3d | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 309 1123
+#44 DOIGT tab_Sons « Sounds »
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d164de3861 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 797 186
+#45 DOIGT track_0 « Trance lead »
+#46 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE c8408c8efc | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > retour
+#46 RETOUR
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d164de3861 | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 25 950 25 290
+#47 DOIGT rien
+#48 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7afef22a16 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 25 950 25 290
+#48 DOIGT rien
+#49 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7d293bda6c | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « 1 » 2.96:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « 2 » 3.22:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « 3 » 3.22:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « 4 » 3.22:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « 5 » 3.22:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « 6 » 3.22:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « 7 » 3.22:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « 8 » 2.96:1 (needs 4.5:1, 12 sp)
+#49 > glisse 25 950 25 290
+#49 DOIGT rien
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ba0f06a286 | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 233 695
+#50 DOIGT guess_1_Minor « C♯ minor »
+#51 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4a974aaf38 | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « C♯ minor » 3.78:1 (needs 4.5:1, 14 sp)
+#51 > glisse 25 950 25 420
+#51 DOIGT rien
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 719b449f14 | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « Major » 3.54:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « Major penta » 2.37:1 (needs 4.5:1, 14 sp)
+#52 > touche 940 420
+#52 DOIGT dans:synth « A »
+#53 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 97d71e53c2 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 954 579
+#53 DOIGT scale_lock « Lock the scale »
+#54 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3a7f123406 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 254 702
+#54 DOIGT fit_to_scale « Move the 2 notes outside the scale into  »
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 58fb417cd9 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 25 300 25 980
+#55 DOIGT rien
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ca34962b53 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 25 300 25 980
+#56 DOIGT rien
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c62b4e9b59 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 25 300 25 940
+#57 DOIGT rien
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 800daeb59a | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 720 777
+#58 DOIGT rien
+#59 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 93c90ac3cd | project=projet-1 no tuto
+#59 SON Son : 1 note du synthé.
+#59 > glisse 25 300 25 500
+#59 DOIGT rien
+#60 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 81decfd001 | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 248 311
+#60 DOIGT mode_select « ⬚ Select »
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bf1e3e77d0 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 244 548
+#61 DOIGT select_all « All »
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4d391a6c7f | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « All » 3.84:1 (needs 4.5:1, 14 sp)
+#62 > glisse 960 780 960 350
+#62 DOIGT rien
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 98a440e5c1 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 689 290
+#63 DOIGT dans:synth « Legato (join notes) »
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 98a440e5c1 | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « Legato (join notes) » 3.90:1 (needs 4.5:1, 14 sp)
+#64 > touche 193 355
+#64 DOIGT dans:synth « Humanize (loosen timing) »
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 98a440e5c1 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « Legato (join notes) » 4.35:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT CONTRAST « Humanize (loosen timing) » 3.90:1 (needs 4.5:1, 14 sp)
+#65 > touche 498 290
+#65 DOIGT dans:synth « Put in time »
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c7c1800381 | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Put in time » 3.90:1 (needs 4.5:1, 14 sp)
+#66 > touche 618 42
+#66 DOIGT top_undo
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8b80b01a8b | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 985 186
+#67 DOIGT track_effects « Effects »
+#68 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE d5cbc37f9f | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « None yet: add an effect, or tap a ready-made vibe. » 4.04:1 (needs 4.5:1, 13 sp)
+#68 LAYOUT CONTRAST « ? » 2.18:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « Style: » 1.68:1 (needs 4.5:1, 13 sp)
+#68 LAYOUT CONTRAST « Acid » 1.69:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Techno » 1.69:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « DnB » 1.69:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Dubstep » 1.69:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « House » 1.69:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Lo-fi » 1.69:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Wide and alive » 1.29:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Deep dub » 1.40:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Distortion » 4.00:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « No effect » 1.76:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « ? » 1.70:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « Dirt » 1.43:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Motion » 1.62:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « ↑ Distant » 1.58:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « Close » 3.26:1 (needs 4.5:1, 14 sp)
+#68 > touche 517 213
+#68 DOIGT fx_add_2 «   Add an effect »
+#69 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE a9725a67de | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « Saturation » 3.48:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Old vinyl » 1.69:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Walkie-talkie » 1.69:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Distortion » 1.69:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Audible bass » 1.69:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Filter » 1.97:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Flanger » 1.21:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Tremolo » 1.97:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Auto-pan » 1.62:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Wobble » 1.41:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Widener » 1.76:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Reverb » 1.76:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Compressor » 1.76:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Pump » 1.76:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Noise gate » 1.76:1 (needs 4.5:1, 14 sp)
+#69 LAYOUT CONTRAST « Multiband OTT » 1.76:1 (needs 4.5:1, 14 sp)
+#69 > touche 318 756
+#69 DOIGT fx_pick_2_ECHO « Echo »
+#70 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 9acfcf2735 | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « The sound repeats in rhythm, locked to the tempo (the dotted eighth is the classic). Tone: darker or brighter repeats. » 1.34:1 (needs 4.5:1, 13 sp)
+#70 LAYOUT CONTRAST « Repeats » 1.67:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « 40% » 1.67:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « 35% » 1.32:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST «   Close the effects list » 4.34:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « Equaliser » 1.76:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « Saturation » 2.09:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « Bitcrusher » 2.41:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « Parametric EQ » 2.06:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « Distortion » 2.05:1 (needs 4.5:1, 14 sp)
+#70 LAYOUT CONTRAST « Audible bass » 2.05:1 (needs 4.5:1, 14 sp)
+#70 > touche 517 213
+#70 DOIGT rien
+#71 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 9acfcf2735 | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 394 648 280 648
+#71 DOIGT fxp_2_0_3 « Mix »
+#72 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 5d289a34fa | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « 22% » 1.32:1 (needs 4.5:1, 14 sp)
+#72 > touche 898 1171
+#72 DOIGT fx_close « Close »
+#73 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 98a440e5c1 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 834 42
+#73 DOIGT top_play « Play this part »
+#74 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 34c8ccd6f3 | project=projet-1 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > touche 834 42
+#74 DOIGT top_play « Stop »
+#75 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 98a440e5c1 | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 797 186
+#75 DOIGT track_0 « Trance lead »
+#76 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE c8408c8efc | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 819 411
+#76 DOIGT track_menu_settings « Adjust the sound (filter, envelope…) »
+#77 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a72d2facc0 | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « SOUND SETTINGS » 3.66:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « Square » 3.66:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « Triangle » 3.66:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 5.3 kHz » 3.33:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 25% » 3.33:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 30% » 3.38:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 2 ms » 3.38:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 196 ms » 3.47:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 30% » 3.47:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 0% » 3.49:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « ? » 3.53:1 (needs 4.5:1, 12 sp)
+#77 LAYOUT CONTRAST « 4 voices » 3.49:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT LABEL « knob_8 » long press without text nor description
+#77 LAYOUT LABEL « knob_9 » long press without text nor description
+#77 LAYOUT LABEL « knob_10 » long press without text nor description
+#77 LAYOUT LABEL « knob_15 » long press without text nor description
+#77 LAYOUT LABEL « knob_18 » long press without text nor description
+#77 LAYOUT LABEL « knob_2 » long press without text nor description
+#77 LAYOUT LABEL « knob_5 » long press without text nor description
+#77 LAYOUT LABEL « knob_24 » long press without text nor description
+#77 > glisse 417 594 280 594
+#77 DOIGT dans:synth « Cutoff »
+#78 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 39baa53ca6 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 834 42
+#78 DOIGT top_play « Play this part »
+#79 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 01249ab581 | project=projet-1 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > glisse 293 594 340 594
+#79 DOIGT dans:synth « Cutoff »
+#80 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6666518ebe | project=projet-1 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 834 42
+#80 DOIGT top_play « Stop »
+#81 ROUTE synth/tab_Sons | MODE pro | EMPREINTE efe3749270 | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 518 1123
+#81 DOIGT tab_Mix « Mix »
+#82 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7ef71deb1d | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#82 LAYOUT CONTRAST « +0.0 » 3.12:1 (needs 4.5:1, 12 sp)
+#82 > touche 309 1123
+#82 DOIGT tab_Sons « Sounds »
+#83 ROUTE synth/tab_Sons | MODE pro | EMPREINTE efe3749270 | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 223 186
+#83 DOIGT sons_Acide « Acid 303 »
+#84 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 166face551 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « Acid loop » 4.16:1 (needs 4.5:1, 12 sp)
+#84 LAYOUT CONTRAST « C » 4.34:1 (needs 4.5:1, 12 sp)
+#84 LAYOUT CONTRAST « D# » 4.34:1 (needs 4.5:1, 12 sp)
+#84 > appui-long 291 900
+#84 DOIGT acid_step_4 « D# »
+#85 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8cca886d0c | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « E » 3.66:1 (needs 4.5:1, 12 sp)
+#85 > glisse 770 900 770 500
+#85 DOIGT record_count_in « Count-in: 1 bar »
+#86 ROUTE acid/tab_Sons | MODE pro | EMPREINTE c9dbc378ba | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « E » 4.34:1 (needs 4.5:1, 12 sp)
+#86 LAYOUT CONTRAST « Saw » 3.60:1 (needs 4.5:1, 12 sp)
+#86 > touche 774 42
+#86 DOIGT top_undo
+#87 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 6435b5798c | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > glisse 540 850 540 400
+#87 DOIGT rien
+#88 ROUTE acid/tab_Sons | MODE pro | EMPREINTE e850682b25 | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 770 760 770 500
+#88 DOIGT rien (texte « “Keep this sound” saves it to your favou »)
+#89 ROUTE acid/tab_Sons | MODE pro | EMPREINTE d5a41845b2 | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 682 670 682 730
+#89 DOIGT dans:acid_knob_1 « Reso. »
+#90 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 2169108f71 | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > tape 682 670 2 150
+#90 DOIGT dans:acid_knob_1 « Reso. »
+#91 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 84c52e7fa5 | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 76 183
+#91 DOIGT sons_Rythme « Drums »
+#92 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7b1d4fa6a1 | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 > appui-long 800 421
+#92 DOIGT step_4 « Kick, Step 5 »
+#93 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE c859f3c6f1 | project=projet-1 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 629 204
+#93 DOIGT roll_force_2 « Soft »
+#94 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 807f9cc72d | project=projet-1 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 771 126
+#94 DOIGT roll_close
+#95 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7b1d4fa6a1 | project=projet-1 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 223 183
+#95 DOIGT sons_Acide « Acid 303 »
+#96 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 84c52e7fa5 | project=projet-1 no tuto
+#96 SON Son : rien ne joue.
+#96 > appui-long 235 900
+#96 DOIGT acid_step_3 « D# »
+#97 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3b53671fe2 | project=projet-1 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 774 42
+#97 DOIGT top_undo
+#98 ROUTE acid/tab_Sons | MODE pro | EMPREINTE d5a41845b2 | project=projet-1 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 697 183
+#98 DOIGT track_0 « Trance lead »
+#99 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 69fad74650 | project=projet-1 no tuto
+#99 SON Son : rien ne joue.
+#99 > glisse 520 340 520 800
+#99 DOIGT rien
+#100 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 85a4fe546e | project=projet-1 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT CONTRAST « Saw · 4 voices · sustained » 4.36:1 (needs 4.5:1, 12 sp)
+#100 > touche 758 652
+#100 DOIGT synth_sounds_save « Keep this sound »
+#100 DIALOGUE 0.3 s
+#101 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 29357ad400 | project=projet-1 no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT CONTRAST « Cancel » 1.38:1 (needs 4.5:1, 14 sp)
+#101 LAYOUT CONTRAST « Keep » 1.38:1 (needs 4.5:1, 14 sp)
+#101 > touche 865 610
+#101 DOIGT name_clear
+#101 DIALOGUE 0.2 s
+#102 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 2150de2531 | project=projet-1 no tuto
+#102 SON Son : rien ne joue.
+#102 > ecris Night train
+#102 DIALOGUE 0.2 s
+#103 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE b4bd529d7d | project=projet-1 no tuto
+#103 SON Son : rien ne joue.
+#103 > retour
+#103 RETOUR
+#103 DIALOGUE 0.2 s
+#104 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 85a4fe546e | project=projet-1 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 758 652
+#104 DOIGT synth_sounds_save « Keep this sound »
+#104 DIALOGUE 0.2 s
+#105 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 29357ad400 | project=projet-1 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 517 603
+#105 DOIGT synth_sounds_name_field « Sound name »
+#105 DIALOGUE 0.3 s
+#106 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 29357ad400 | project=projet-1 no tuto
+#106 SON Son : rien ne joue.
+#106 > ecris Night train
+#106 DIALOGUE 0.2 s
+#107 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE cfc448792f | project=projet-1 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 856 724
+#107 DOIGT synth_sounds_name_ok « Keep »
+#107 DIALOGUE 0.3 s
+#108 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3b002c6522 | project=projet-1 no tuto
+#108 SON Son : rien ne joue.
+#108 > glisse 520 340 520 950
+#108 DOIGT rien
+#109 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4f034288e9 | project=projet-1 no tuto
+#109 SON Son : rien ne joue.
+#109 > glisse 520 340 520 980
+#109 DOIGT rien
+#110 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 33a5013640 | project=projet-1 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT OVERLAP « Sound kept in your favourites with its effects: “Night train”. » over the touchable « What is “Arpeggio”? » (29 x 7 dp)
+#110 > glisse 520 440 520 980
+#110 DOIGT rien (texte « The keyboard, chord pads and MIDI only p »)
+#111 ROUTE synth/tab_Sons | MODE pro | EMPREINTE eadb17d771 | project=projet-1 no tuto
+#111 SON Son : rien ne joue.
+#111 LAYOUT OVERLAP « Got it » over the touchable « Lock the scale » (37 x 20 dp)
+#111 LAYOUT OVERLAP « Got it » floats over the touchable « Lock the scale » (52 x 32 dp)
+#111 > glisse 30 340 30 940
+#111 DOIGT rien
+#112 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5156c6f175 | project=projet-1 no tuto
+#112 SON Son : rien ne joue.
+#112 BENCH-VERDICT ok where=seat.budget
+#112 FIN : abandon : budget (120 gestes, 111 faits, 18 images)

@@ -1,0 +1,27 @@
+Écran 9 (588x1278)
+dessin @ 294,100
+texte « シェアの準備はいい？ » @ 194,161
+icône ✕ @ 522,183
+bouton « ↓ 下に続きがあります » @ 156,210
+image (i dans un rond) @ 45,264
+texte « ミュート中なのでファイルに入りません：Acid 303。 » @ 316,277
+bouton « 全部また聞く » @ 175,356
+image (i dans un rond) @ 45,421
+texte « まだ曲になっていません。パートがループとして書き出されます（8 小節）。 » @ 316,434
+bouton « 曲を編集 » @ 154,513
+champ « 名前 » contenu « はじめてのビート » @ 294,616
+icône ✕ @ 522,623
+bouton ▶ «  試聴 » @ 484,719
+texte « 0:16 » @ 66,719
+texte « ループするパート » @ 200,723
+texte « ループの長さ » @ 92,788
+bouton « 4 » @ 66,840
+bouton « 8 » [sélectionné] @ 150,840
+bouton « 16 » @ 234,840
+bouton « 32 » @ 320,840
+interrupteur « 曲名も変更 » [non coché] @ 294,930
+bouton « M4A · シェア向け » [sélectionné] @ 140,1038
+bouton « WAV · 最高品質 » @ 363,1038
+bouton (trois points reliés) «   シェア » @ 294,1134
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,1236
+bouton « ? » @ 536,1236

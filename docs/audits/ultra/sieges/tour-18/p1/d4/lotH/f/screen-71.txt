@@ -1,0 +1,16 @@
+Écran 71 (1200x540)
+dessin @ 600,36
+bouton « Nessuno » [sélectionné] @ 214,124
+bouton « Gruppo 1 » @ 367,124
+bouton « Gruppo 2 » @ 522,124
+bouton « Gruppo 3 » @ 679,124
+bouton « Gruppo 4 » @ 837,124
+texte « Volume » @ 183,193
+curseur [état « 100% », à 50 %, poignée @ 600,262] @ 600,262
+bouton « − » @ 804,352
+bouton « + » @ 1012,352
+texte « Pitch » @ 446,352
+texte « normale » @ 908,352
+bouton « Al contrario » @ 228,442
+texte « Attacco: secco » @ 221,518
+bouton « ? » @ 319,517

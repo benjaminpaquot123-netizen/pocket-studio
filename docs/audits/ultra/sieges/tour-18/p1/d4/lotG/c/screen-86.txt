@@ -1,0 +1,12 @@
+Écran 86 (616x1371)
+texte « أتعلّم » @ 470,58
+icône ← @ 556,58
+texte « تصنع المقطوعة كلها بنفسك، خطوة بخطوة: أنا أشرح وأتحقق. » @ 308,187
+texte « اختر أسلوبك » @ 494,306
+bouton « Drum & bass 174 BPM » → @ 308,438
+bouton « Jump-up DnB 174 BPM » → @ 308,604
+bouton « Dubstep 140 BPM » → @ 308,770
+bouton « Minimal 128 BPM » → @ 308,936
+bouton « Gabber 175 BPM » → @ 308,1102
+bouton « Afro house 122 BPM » → @ 308,1268
+bouton « Speed garage 130 BPM » → [coupé] @ 308,1357

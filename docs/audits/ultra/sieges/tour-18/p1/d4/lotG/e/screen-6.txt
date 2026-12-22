@@ -1,0 +1,34 @@
+Écran 6 (1035x1243)
+dessin @ 518,36
+texte « Sound of: Synth » @ 191,108
+texte « Close » @ 926,108
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 339,172
+icône ← @ 98,237
+texte « Leads » @ 554,237
+bouton (éclair) (dents de scie) « Lead Saw · sustained » @ 287,328
+bouton (éclair) (créneaux) « Square lead Square · sustained » @ 749,328
+bouton (éclair) (dents de scie) « Acid lead Saw · sustained » @ 287,427
+bouton (éclair) (dents de scie) « Supersaw Saw · 7 voices · sustained » @ 749,427
+bouton (éclair) (dents de scie) « Trance lead Saw · 4 voices · sustained » @ 287,526
+bouton (éclair) (dents de scie) « Hoover Saw · 7 voices · sustained » @ 749,526
+bouton (dé) « Random » @ 287,618
+bouton ★ « Keep this sound » @ 749,618
+texte « “Keep this sound” saves it to your favourites, for all your projects. » @ 358,679
+titre « REAL INSTRUMENTS » @ 184,720
+texte « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » @ 503,757
+bouton (touches de piano) « Grand piano To download: 11 MB » @ 287,831
+icône ▶ @ 464,831
+bouton (touches de piano) « Concert piano To download: 16 MB » @ 749,831
+icône ▶ @ 926,831
+bouton (vagues) « Strings To download: 9 MB » @ 287,939
+icône ▶ @ 464,939
+bouton (vagues) « Pizzicato strings To download: 2 MB » @ 749,939
+icône ▶ @ 926,939
+bouton (mégaphone) « Brass To download: 6 MB » @ 287,1047
+icône ▶ @ 464,1047
+bouton (souffle) « Woodwinds To download: 7 MB » @ 749,1047
+icône ▶ @ 926,1047
+bouton ♪ « Harp To download: 4 MB » @ 287,1155
+icône ▶ @ 464,1155
+bouton (barres de son) « 808 bass It slides from note to note, nothing to download » @ 749,1156
+texte « Recordings: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, public domain), VS Chamber Orchestra (Versilian Studios, CC0). » [coupé] @ 518,1230

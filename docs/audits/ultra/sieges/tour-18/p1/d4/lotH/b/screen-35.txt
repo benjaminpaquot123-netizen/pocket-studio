@@ -1,0 +1,10 @@
+Écran 35 (900x1509)
+texte « The top bar » @ 122,520
+texte « 📁 The project name: tap it to open, create or share your projects. » @ 404,577
+texte « ↶ ↷ Undo and redo: you can always go back. » @ 292,631
+texte « ● Record: what you play (keyboard, pads, MIDI keyboard) is written in time. » @ 450,703
+texte « ▶ Play and stop, on every screen. » @ 222,775
+texte « ▶ plays the whole song; “⟳ Loop”, right under it, loops the part on screen. Tap the tempo to change it, hold the project's name to rename it. » @ 450,847
+texte « Skip » @ 73,973
+texte « Back » @ 705,973
+bouton « Next » @ 809,973

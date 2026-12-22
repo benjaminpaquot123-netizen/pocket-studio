@@ -1,0 +1,97 @@
+Écran 32 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ Arrêté » @ 447,42
+texte « REC » @ 540,42
+bouton « ? » @ 543,114
+image (compteur de vitesse) @ 31,177
+bouton « Annuler » @ 509,177
+texte « Tempo calé sur Ma prise 1 : 124 » @ 247,177
+bouton « Lancer à 1 mesure » @ 123,255
+icône − @ 452,255
+icône + @ 540,255
+texte « Cases » @ 383,255
+texte « 8 » @ 496,255
+bouton « ? » @ 256,255
+texte « Batterie » @ 153,319
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 153,355
+texte « Acid 303 » @ 274,319
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 274,355
+texte « Synthé » @ 395,319
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 395,355
+texte « Audio 1 » @ 516,319
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 516,355
+bouton « ? » @ 51,339
+bouton « A » @ 51,409
+dessin @ 153,409
+dessin « Acid 303 · A · vide » @ 274,409
+dessin @ 395,409
+dessin « Audio 1 · A · prêt » @ 516,409
+bouton « B » @ 51,460
+dessin @ 153,460
+dessin « Acid 303 · B · vide » @ 274,460
+dessin @ 395,460
+dessin « Audio 1 · B · vide » @ 516,460
+bouton « C » @ 51,511
+dessin @ 153,511
+dessin « Acid 303 · C · vide » @ 274,511
+dessin @ 395,511
+dessin « Audio 1 · C · vide » @ 516,511
+bouton « D » [coupé] @ 51,553
+dessin [coupé] @ 153,553
+dessin « Acid 303 · D · vide » [coupé] @ 274,553
+dessin [coupé] @ 395,553
+dessin « Audio 1 · D · vide » [coupé] @ 516,553
+bouton « ■ Tout » @ 51,606
+bouton « ■ » @ 153,606
+bouton « ■ » @ 274,606
+bouton « ■ » @ 395,606
+bouton « ■ » @ 516,606
+texte « Briques » @ 60,693
+texte « Pads » @ 136,693
+bouton « Effets » [sélectionné] @ 207,693
+texte « Notes » @ 283,693
+texte « Acid 303 » @ 368,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+bouton (flèche en rond) @ 51,774
+bouton (cadenas) [sélectionné, état « les effets restent après le doigt »] @ 135,774
+bouton (roue dentée) @ 219,774
+bouton « Filtre DJ » @ 328,774
+bouton « Espace » @ 454,774
+texte « Pistes : » [coupé] @ 550,774
+texte « Appui » @ 73,852
+bouton « Tenu » [sélectionné] @ 177,852
+texte « Répéter » @ 294,852
+texte « Dub » @ 404,852
+texte « Montée » @ 507,852
+bouton @ 104,936
+texte « Freinage » @ 104,936
+bouton @ 294,936
+texte « Rembobiner » @ 294,936
+bouton @ 484,936
+texte « À l'envers » @ 484,936
+bouton @ 104,1032
+texte « Hachoir » @ 104,1032
+bouton @ 294,1032
+texte « Demi-tempo » @ 294,1032
+bouton @ 484,1032
+texte « Sortie en écho » @ 484,1032
+bouton @ 104,1087
+texte « Sans graves » @ 104,1087
+bouton @ 294,1087
+texte « Sans médiums » @ 294,1087
+bouton @ 484,1087
+texte « Sans aigus » @ 484,1087
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

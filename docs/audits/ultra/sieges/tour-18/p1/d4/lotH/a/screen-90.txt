@@ -1,0 +1,16 @@
+Écran 90 (616x1371)
+dessin @ 308,685
+dessin @ 308,846
+texte « Versioni del brano » @ 256,918
+texte « Chiudi » @ 540,918
+texte « Ogni take Live crea una nuova versione: la vecchia resta qui. “Riporta” la ripristina e conserva quella attuale al suo posto. » @ 308,996
+texte « Il brano attuale » @ 117,1071
+texte « 3 passaggi · 2 parti diverse · 20 batt. » @ 231,1098
+bouton « Riporta » @ 431,1186
+texte « Prima della take delle 15:32 » @ 179,1174
+icône ✕ @ 550,1186
+texte « 2 parti · 16 batt. » @ 124,1201
+texte « Prima della take delle 15:31 » @ 177,1264
+bouton « Riporta » @ 431,1289
+icône ✕ @ 550,1289
+texte « 26 passaggi · 9 parti diverse · 104 batt. » @ 195,1304

@@ -1,0 +1,69 @@
+Écran 58 (900x1509)
+icône ← @ 51,45
+bouton ▶ @ 549,45
+icône − @ 627,45
+texte « 124 Tempo » @ 693,45
+icône + @ 759,45
+texte « REC » @ 840,45
+texte « Pad Live » @ 277,45
+bouton « ? » @ 491,45
+onglet « A » [sélectionné] @ 57,135
+onglet « B » @ 126,135
+onglet « C » @ 195,135
+onglet « D » @ 264,135
+bouton (notes sur une pile) « Pack… » ▾ [désactivé] @ 416,135
+bouton ★ «  Challenge » @ 778,135
+bouton « ? » @ 641,135
+bouton @ 116,298
+texte « + » @ 116,299
+bouton @ 322,298
+texte « + » @ 322,299
+bouton @ 528,298
+texte « + » @ 528,299
+bouton @ 734,298
+texte « + » @ 734,299
+bouton @ 116,529
+texte « + » @ 116,530
+bouton @ 322,529
+texte « + » @ 322,530
+bouton @ 528,529
+texte « + » @ 528,530
+bouton @ 734,529
+texte « + » @ 734,530
+bouton @ 116,760
+texte « + » @ 116,761
+bouton @ 322,760
+texte « + » @ 322,761
+bouton @ 528,760
+texte « + » @ 528,761
+bouton @ 734,760
+texte « + » @ 734,761
+bouton @ 116,991
+texte « + » @ 116,992
+bouton @ 322,991
+texte « + » @ 322,992
+bouton @ 528,991
+texte « + » @ 528,992
+bouton @ 734,991
+texte « + » @ 734,992
+texte « Preparing the ready-to-play pads… » @ 193,1169
+bouton « ? » @ 176,1220
+texte « LIVE EFFECTS » @ 86,1220
+texte « Press and hold » @ 811,1220
+bouton @ 158,1299
+texte « Filter » @ 158,1287
+texte « low ↔ high » @ 158,1314
+bouton @ 450,1299
+texte « Echo » @ 450,1287
+texte « on the way out » @ 450,1314
+bouton @ 742,1299
+texte « Roll » @ 742,1287
+texte « 1/16 » @ 742,1314
+bouton ■ « Stop all » @ 66,1398
+bouton « Record what I play » @ 392,1398
+bouton ⋯ « More » @ 803,1398
+bouton « ? » @ 691,1398
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

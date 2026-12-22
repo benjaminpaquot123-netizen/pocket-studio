@@ -1,0 +1,33 @@
+Écran 44 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton (maison) « Home Keep going, new song, Remix… » › @ 518,210
+bouton (dossier ouvert) « My projects Open, create, duplicate, share a song » › @ 518,315
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 518,420
+bouton (? dans un rond) « Help Quick tour, the Guide, the glossary » › @ 518,525
+bouton (drapeau) « My first song, with the Guide Its first cards, from the style to sharing » › @ 518,630
+bouton (livre ouvert) « Music words, to listen to Each word with a sound example » › @ 518,735
+bouton (roue dentée) « Settings Language, theme, size, sound, simple mode » › @ 518,840
+bouton (interrupteur) › « Switch to Simple mode Five tabs: My song, Rhythm, Keyboard, Mix, Share » [coupé] @ 518,908
+bouton (boussole) « Guide  · Make a second part 30 % » ⌃ [état « folded »] @ 517,955
+icône (dossier ouvert) « Songs » @ 48,1027
+icône ↶ « Undo » @ 222,1027
+icône ↷ « Redo » [désactivé] @ 389,1027
+bouton ▶ « the song » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Share » @ 904,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

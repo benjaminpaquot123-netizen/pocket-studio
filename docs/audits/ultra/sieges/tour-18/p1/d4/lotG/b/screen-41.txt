@@ -1,0 +1,4 @@
+Écran 41 (588x1278)
+texte « Umbenennen » @ 343,939
+texte « Farbe » @ 343,1011
+texte « Spur löschen (rückgängig machbar) » @ 343,1083

@@ -1,0 +1,78 @@
+Écran 110 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 220,42
+texte « Pro » @ 468,42
+bouton « A » ▾ @ 543,42
+icône ↶ @ 618,42
+icône ↷ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead Night train » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+texte « Key » @ 60,291
+bouton « C » [coupé] @ 204,274
+bouton « C♯ » [coupé] @ 287,274
+bouton « D » [coupé] @ 371,274
+bouton « E♭ » [coupé] @ 452,274
+bouton « E » [coupé] @ 533,274
+bouton « F » [coupé] @ 614,274
+bouton « F♯ » [coupé] @ 696,274
+bouton « G » [coupé] @ 778,274
+bouton « A♭ » [coupé] @ 859,274
+bouton « A » [coupé, sélectionné] @ 940,274
+bouton « B♭ » @ 204,329
+bouton « B » @ 285,329
+texte « Lock the scale » @ 114,400
+bouton « ? » @ 208,399
+bouton [allumé] @ 954,413
+texte « The keyboard, chord pads and MIDI only play notes in the scale: no wrong notes. » @ 408,434
+texte « Changing the scale doesn't move the notes already placed. » @ 312,474
+bouton « ? » @ 172,536
+bouton « i–v–VI–iv » [sélectionné] @ 273,536
+bouton « VI–iv–i–v » @ 423,536
+bouton « iv–v–i–i » @ 566,536
+bouton « i–VI–III–VII » @ 716,536
+bouton « i–iv–v–i » @ 866,536
+texte « Progression » @ 96,536
+texte « Chords » @ 224,620
+texte « Bass line » @ 354,620
+texte « Arpeggio » @ 495,620
+texte « Make » @ 67,620
+texte « Replaces the notes of the selected track (Undo brings them back). One track per role: bass, chords, arpeggio. » @ 517,695
+texte « Chord playing » @ 113,758
+texte « Works on chords (several notes at the same time). » @ 269,798
+bouton « ? » @ 149,860
+bouton « No » [sélectionné] @ 219,860
+bouton « ↑ » [désactivé] @ 304,860
+bouton « ↓ » [désactivé] @ 385,860
+bouton « ↑↓ » [désactivé] @ 474,860
+bouton « Random » [désactivé] @ 594,860
+bouton « Pattern » [désactivé] @ 731,860
+texte « Arpeggio » @ 85,860
+texte « Strum » @ 69,944
+bouton « No » [sélectionné] @ 207,944
+bouton « Light » [désactivé] @ 306,944
+bouton « Medium » [désactivé] @ 432,944
+bouton « Slow » [désactivé] @ 557,944
+bouton (boussole) « Guide  · Make a second part 28 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « Sound kept in your favourites with its effects: “Night train”. » @ 331,886
+texte « Got it » @ 959,937
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

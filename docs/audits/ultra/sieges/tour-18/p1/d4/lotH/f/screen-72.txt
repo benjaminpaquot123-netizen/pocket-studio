@@ -1,0 +1,13 @@
+Écran 72 (1200x540)
+dessin @ 600,36
+bouton « Al contrario » [coupé] @ 228,75
+texte « Attacco: secco » @ 221,130
+bouton « ? » @ 319,129
+curseur [état « secco », à 0 %, poignée @ 150,205] @ 600,205
+texte « Rilascio: secco » @ 223,274
+curseur [état « secco », à 0 %, poignée @ 150,343] @ 600,343
+bouton « Cambia il suono » @ 369,433
+bouton « Svuota » @ 831,433
+champ « Nome 5/24 » contenu « “Go!” » [coupé] @ 578,513
+icône ✕ [coupé] @ 977,526
+bouton « ? » [coupé] @ 1034,535

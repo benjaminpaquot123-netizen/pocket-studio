@@ -1,0 +1,126 @@
+Écran 60 (616x1371)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 224,42
+texte « 140 BPM » @ 296,42
+icône + @ 368,42
+texte « 46.2 battuta » @ 475,42
+bouton « Fine » @ 568,42
+icône (flèches en boucle) « Ritornello in loop batt. 5/8 » [désactivé] @ 98,114
+bouton « ? » @ 571,114
+texte « ■ Fine » @ 548,186
+texte « REC 0:09 · battuta 6 » @ 148,174
+texte « Pad registrati, M no: per un break, usa ■. » @ 247,199
+bouton « Lancia a 1 battuta » @ 120,273
+icône − @ 480,273
+icône + @ 568,273
+texte « Caselle » @ 405,273
+texte « 8 » @ 524,273
+bouton « ? » @ 250,273
+texte « Batteria » @ 117,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 117,373
+texte « Acid 303 » @ 189,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 189,373
+texte « Lead » @ 261,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 261,373
+texte « Controcanto » @ 333,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 333,373
+texte « Texture » @ 405,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 405,373
+texte « Riser » @ 477,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 477,373
+texte « Voce » @ 549,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 549,373
+texte « Ma chanson préférée » [coupé] @ 597,337
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 599,373
+bouton › @ 586,335
+bouton « ? » @ 45,357
+bouton « A » @ 45,427
+dessin @ 117,427
+dessin « Acid 303 · A · Intro · vuoto » @ 189,427
+dessin @ 261,427
+dessin @ 333,427
+dessin @ 405,427
+dessin @ 477,427
+dessin @ 549,427
+dessin [coupé] @ 596,427
+bouton « B » @ 45,478
+dessin @ 117,478
+dessin « Acid 303 · B · Strofa · vuoto » @ 189,478
+dessin @ 261,478
+dessin @ 333,478
+dessin @ 405,478
+dessin @ 477,478
+dessin @ 549,478
+texte « Voce · 4 » [coupé, allumé] @ 596,478
+bouton « C » @ 45,529
+dessin [allumé] @ 117,529
+dessin « Acid 303 · C · Ritornello · vuoto » @ 189,529
+dessin @ 261,529
+dessin [allumé] @ 333,529
+dessin [allumé] @ 405,529
+dessin [allumé] @ 477,529
+dessin [allumé] @ 549,529
+dessin [coupé] @ 596,529
+bouton « D » @ 45,580
+dessin @ 117,580
+dessin « Acid 303 · D · Bridge · vuoto » @ 189,580
+dessin @ 261,580
+dessin @ 333,580
+dessin @ 405,580
+dessin @ 477,580
+dessin @ 549,580
+dessin [coupé] @ 596,580
+bouton « E » @ 45,631
+dessin « Batteria · E · Ritornello 2 · pronto » @ 117,631
+dessin « Acid 303 · E · Ritornello 2 · vuoto » @ 189,631
+dessin « Lead · E · Ritornello 2 · pronto » @ 261,631
+dessin « Controcanto · E · Ritornello 2 · pronto » @ 333,631
+dessin « Texture · E · Ritornello 2 · pronto » @ 405,631
+dessin « Riser · E · Ritornello 2 · vuoto » @ 477,631
+dessin « Voce · E · Ritornello 2 · pronto » @ 549,631
+dessin « Ma chanson préférée · E · Ritornello 2 · vuoto » [coupé] @ 596,631
+bouton « ■ Tutto » @ 45,699
+bouton « ■ » @ 117,699
+bouton « ■ » @ 189,699
+bouton « ■ » @ 261,699
+bouton « ■ » @ 333,699
+bouton « ■ » @ 405,699
+bouton « ■ » @ 477,699
+bouton « ■ » @ 549,699
+bouton « ■ » [coupé] @ 596,699
+texte « Blocchi » @ 64,786
+texte « Pad » @ 142,786
+texte « Effetti » @ 220,786
+bouton « Note » [sélectionné] @ 303,786
+texte « Acid 303 » @ 391,786
+icône (quatre coins) @ 490,786
+icône ⌄ @ 568,786
+bouton « Lead » @ 64,867
+bouton « Controcanto » [sélectionné] @ 211,867
+bouton « Texture » @ 372,867
+bouton « Riser » @ 495,867
+bouton « Voce » [coupé] @ 578,867
+bouton « Scala » [sélectionné] @ 68,951
+bouton « Tastiera » @ 196,951
+icône − @ 433,951
+icône + @ 565,951
+texte « Do5 » @ 499,951
+texte « Le tue note si aggiungono al loop della parte che suona la traccia, come un looper, ognuna sulla sua semicroma. » @ 308,1026
+bouton « Fa 1 » @ 49,1123
+bouton « Sol 2 » @ 123,1123
+bouton « La♭ 3 » @ 197,1123
+bouton « Si♭ 4 » @ 271,1123
+bouton « Do 5 » @ 345,1123
+bouton « Re♭ 6 » @ 419,1123
+bouton « Mi♭ 7 » @ 493,1123
+bouton « Fa 8 » @ 567,1123
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » [sélectionné] @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

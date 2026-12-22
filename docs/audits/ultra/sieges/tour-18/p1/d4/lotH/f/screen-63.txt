@@ -1,0 +1,16 @@
+Écran 63 (1200x540)
+dessin @ 600,36
+texte « I pad dello stesso gruppo si interrompono a vicenda (charleston aperto e chiuso). » @ 548,95
+bouton « Nessuno » [sélectionné] @ 214,164
+bouton « Gruppo 1 » @ 367,164
+bouton « Gruppo 2 » @ 522,164
+bouton « Gruppo 3 » @ 679,164
+bouton « Gruppo 4 » @ 837,164
+texte « Volume » @ 183,233
+curseur [état « 100% », à 50 %, poignée @ 600,302] @ 600,302
+texte « Pitch » @ 446,392
+bouton « − » @ 804,392
+texte « normale » @ 908,392
+bouton « + » @ 1012,392
+bouton « Al contrario » @ 228,482
+texte « ? » [coupé] @ 319,538

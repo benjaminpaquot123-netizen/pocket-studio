@@ -1,0 +1,48 @@
+Écran 87 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ■ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A w pętli takt 5/8 » [désactivé] @ 253,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » @ 95,186
+bouton « Moja melodia trance » ⋮ @ 298,186
+icône ♪ « Dźwięk » @ 486,186
+bouton + «  Ścieżka » [coupé] @ 565,186
+image → @ 577,187
+icône « Część: A » ▾ @ 80,264
+bouton « Nie » [sélectionné] @ 222,330
+bouton « ↑ » [désactivé] @ 309,330
+bouton « ↓ » [désactivé] @ 390,330
+bouton « ↑↓ » [désactivé] @ 479,330
+bouton « Losowo » [désactivé, coupé] @ 539,330
+texte « Arpeggio » @ 85,330
+bouton « ? » @ 149,330
+bouton « Nie » [sélectionné] @ 210,414
+bouton « Lekki » [désactivé] @ 313,414
+bouton « Średni » [désactivé] @ 432,414
+bouton « Wolno » [désactivé, coupé] @ 522,414
+texte « Strum » @ 69,414
+texte « Brak akordu w tych nutach: nie ma tu czego zmieniać. Dźwięk jest wspólny dla całej ścieżki i ustawia się niżej. » @ 294,502
+texte « Ustaw dźwięk ścieżki » @ 171,591
+texte « Dźwięk ścieżki (ten sam dla wszystkich jej nut) » @ 239,685
+titre « DŹWIĘK » @ 106,756
+texte « Melodia trance » @ 126,804
+bouton « Zmień dźwięk » @ 294,870
+bouton (touches de piano) « Klawiatura » @ 472,978
+icône ↶ « Cofnij » @ 49,1062
+image ↷ @ 133,1052
+bouton ■ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 9 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

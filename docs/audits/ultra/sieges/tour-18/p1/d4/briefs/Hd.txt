@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d4/lotH/d (seat d, lot H; lang ja, device phone, font 100, mode pro, options -, mission exports, budget 120 gestures).
+Profile (id t181-Hd): 31 ans, entraîne une équipe de foot ; niveau moyen, fait de la musique de temps en temps sur un téléphone ; change d'avis souvent. Création : Ta boucle est courte et une piste est restée coupée : envoie quand même un fichier propre, au bon volume. Fonctions : REM-098 = Ouvrir la page pour partager le morceau + partager son morceau + partager le morceau ouvert ; REM-099 = Envoyer le morceau terminé à quelqu'un ou à une appli ; REM-100 = Annuler la création du fichier ; REM-103 = Choisir combien de mesures envoyer quand le morceau est une boucle ; REM-104 = Choisir le volume visé ; REM-105 = Réentendre les pistes restées coupées ou en solo avant l'envoi. Act as this person (habits, patience, vocabulary).
+Mission exports; its 3 goals (ids, the bench checks them): spotify (un fichier « streaming »), club (un fichier « club »), retrouve (retrouvés dans Mes exports).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P103 | « Prêt à partager » / « Tout est prêt : aucun solo oublié, aucune piste coupée. »
+  - id=P104 | « C'est prêt : [fichier], une copie est aussi dans Musique › BenStudio. »
+Your report docs/audits/ultra/sieges/tour-18/p1/d4/lotH/d/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

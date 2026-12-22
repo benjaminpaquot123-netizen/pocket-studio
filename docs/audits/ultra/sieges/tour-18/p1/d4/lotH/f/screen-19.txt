@@ -1,0 +1,6 @@
+Écran 19 (1200x540)
+texte « Festa » @ 847,120
+texte « Techno » @ 847,192
+texte « Trap » @ 847,264
+texte « House » @ 847,336
+texte « Drum & bass » @ 847,408

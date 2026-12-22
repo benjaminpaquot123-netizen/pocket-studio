@@ -1,0 +1,30 @@
+Écran 10 (588x1278)
+dessin @ 294,86
+texte « シェアの準備はいい？ » @ 194,147
+icône ✕ @ 522,169
+bouton « ↓ 下に続きがあります » @ 156,196
+champ « 名前 » contenu « はじめてのビート » @ 294,282
+icône ✕ @ 522,289
+bouton ▶ «  試聴 » @ 484,385
+texte « 0:16 » @ 66,385
+texte « ループするパート » @ 200,389
+texte « ループの長さ » @ 92,454
+bouton « 4 » @ 66,506
+bouton « 8 » [sélectionné] @ 150,506
+bouton « 16 » @ 234,506
+bouton « 32 » @ 320,506
+interrupteur « 曲名も変更 » [non coché] @ 294,596
+bouton « ストリーミング » @ 284,686
+bouton « クラブ » @ 448,686
+texte « 目標ラウドネス » @ 103,686
+bouton « オート（スタイル） » @ 150,767
+bouton « オフ » [sélectionné] @ 325,767
+bouton « ? » @ 401,767
+image (i dans un rond) @ 45,838
+texte « まだ曲になっていません。パートがループとして書き出されます（8 小節）。 » @ 316,851
+bouton « 曲を編集 » @ 154,930
+bouton « M4A · シェア向け » [sélectionné] @ 140,1038
+bouton « WAV · 最高品質 » @ 363,1038
+bouton (trois points reliés) «   シェア » @ 294,1134
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,1236
+bouton « ? » @ 536,1236

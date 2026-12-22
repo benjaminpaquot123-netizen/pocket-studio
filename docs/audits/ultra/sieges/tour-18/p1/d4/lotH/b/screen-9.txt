@@ -1,0 +1,13 @@
+Écran 9 (900x1509)
+icône (maison) «  Home » @ 87,54
+texte « My projects » @ 519,54
+bouton (étincelles) «   Make me a song » @ 450,147
+bouton + «   New song: style, demo or empty » @ 450,243
+bouton (boîte, flèche vers le haut) « Import a song (.zip) » › @ 450,339
+bouton (dossier) « My files Find and share: M4A, WAV, video, .zip » › @ 428,438
+bouton « ? » @ 860,438
+bouton « Demo · Acid house OPEN just now · 126 BPM · 7 bars · 0:13 » @ 450,577
+icône ⋮ @ 846,578
+icône (trois points reliés) « Share my song » @ 156,609
+texte « ▸ Bin (1) kept 30 days » @ 338,712
+icône (poubelle et traits) « Empty the bin » @ 770,713

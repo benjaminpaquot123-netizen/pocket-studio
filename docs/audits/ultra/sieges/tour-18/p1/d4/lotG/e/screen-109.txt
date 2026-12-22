@@ -1,0 +1,53 @@
+Écran 109 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 220,42
+texte « Pro » @ 468,42
+bouton « A » ▾ @ 543,42
+icône ↶ @ 618,42
+icône ↷ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead Night train » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+texte « Strum » @ 69,316
+bouton « No » [sélectionné] @ 207,316
+bouton « Light » [désactivé] @ 306,316
+bouton « Medium » [désactivé] @ 432,316
+bouton « Slow » [désactivé] @ 557,316
+texte « No chord in these notes: nothing to change here. The sound is the same for the whole track and is set further down. » @ 517,391
+texte « Set the track's sound » @ 169,466
+texte « The track's sound (the same for all its notes) » @ 226,560
+titre « INSTRUMENT » @ 156,634
+bouton « ? » @ 248,634
+onglet (curseurs) « Synth » [sélectionné] @ 107,695
+onglet (rond relié à des points) « Plaits » @ 245,695
+onglet (barres de son) « Sample » @ 391,695
+onglet (touches de piano) « Real instruments » @ 596,695
+onglet (notes sur une pile) « Instruments » @ 824,695
+titre « READY-TO-PLAY SOUNDS » @ 197,803
+icône ← @ 78,869
+texte « Favourites » @ 553,869
+bouton ★ (dents de scie) « Night train Saw · 4 voices · sustained » [coupé, sélectionné] @ 276,954
+icône ✕ @ 463,963
+bouton (boussole) « Guide  · Make a second part 28 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « Sound kept in your favourites with its effects: “Night train”. » @ 331,886
+texte « Got it » @ 959,937
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

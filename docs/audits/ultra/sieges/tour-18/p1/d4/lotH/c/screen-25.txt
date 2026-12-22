@@ -1,0 +1,58 @@
+Écran 25 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » @ 95,186
+bouton « Moja melodia trance » ⋮ @ 298,186
+icône ♪ « Dźwięk » @ 486,186
+bouton + «  Ścieżka » [coupé] @ 565,186
+image → @ 577,187
+icône « Część: A » ▾ @ 80,264
+bouton « Klawiatura » @ 98,354
+bouton « Nuty » [sélectionné] @ 236,354
+icône (poubelle et traits) «  Wyczyść » @ 488,354
+texte « Ustaw dźwięk ścieżki ↓ » @ 159,441
+bouton ● «  Nagraj moją melodię » @ 175,534
+icône (chronomètre) «  1 » @ 387,534
+icône (horloge et flèche) [désactivé] @ 479,534
+bouton « ? » @ 548,534
+bouton « ✏ Rysuj » [sélectionné] @ 109,651
+bouton « ⬚ Zaznacz » @ 264,651
+bouton « Zobacz wszystko » [coupé] @ 449,651
+texte « Pętla » @ 65,732
+texte « − » @ 141,732
+texte « 4 takty » @ 221,732
+texte « + » @ 300,732
+texte «   Nuta » @ 380,732
+bouton « 1/16 » @ 460,732
+bouton « 1/8 » [coupé, sélectionné] @ 530,732
+bouton « Akordy » @ 103,813
+bouton « Bas-duch » @ 242,813
+texte « Do rytmu 50% » @ 412,813
+texte « 100% » [coupé] @ 527,813
+texte « takt » @ 69,870
+bouton « 1 » @ 152,882
+bouton « 2 » @ 265,882
+bouton « 3 » @ 378,882
+bouton « 4 » @ 491,882
+dessin « F4 » @ 69,945
+dessin « E4 » [coupé] @ 69,1000
+dessin « Siatka nut: 2 nuty » [coupé] @ 321,970
+icône ↶ « Cofnij » @ 49,1062
+image ↷ @ 133,1052
+bouton ▶ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 9 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

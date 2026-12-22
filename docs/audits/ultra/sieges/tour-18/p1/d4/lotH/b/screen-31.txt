@@ -1,0 +1,37 @@
+Écran 31 (900x1509)
+icône (dossier ouvert) ✓ « Night at the museum Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 132  Tempo » @ 83,114
+icône « Drop bar 65/176 » ▾ @ 248,114
+bouton « ? » @ 855,114
+icône ← « Back  · More » @ 450,198
+bouton (maison) « Home » @ 159,537
+bouton (dossier ouvert) « My projects » @ 450,537
+bouton (dossier) « My files » @ 741,537
+bouton (micro) « Record my voice » @ 159,678
+bouton (notes sur une pile) « Sound library » @ 450,678
+bouton ★ « My library » @ 741,678
+bouton (insecte) « Report a bug » @ 159,819
+bouton (? dans un rond) « Help » @ 450,819
+bouton (roue dentée) « Settings » @ 741,819
+bouton (interrupteur) « Switch to Pro mode » @ 159,960
+bouton (disque) « Remix » @ 450,960
+bouton (neuf points) « Live: play live » @ 741,960
+bouton (liste cochée) « Test checklist » @ 159,1101
+bouton (boussole) « Guide  · The “tchak” answering the kick 29 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ■ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

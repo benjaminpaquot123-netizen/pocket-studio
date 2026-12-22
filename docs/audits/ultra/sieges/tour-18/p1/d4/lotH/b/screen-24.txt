@@ -1,0 +1,27 @@
+Écran 24 (900x1509)
+dessin @ 450,207
+bouton « Close » @ 810,279
+texte « Pad 5 · Clap 1 » @ 375,279
+bouton ▶ « Play alone » @ 122,366
+texte « Sound » @ 57,432
+bouton « Original sound » @ 234,504
+bouton « Clap » @ 666,504
+bouton « Clap 3 · Afro house » @ 234,600
+bouton ✓ « Clap 1 · Amapiano » [sélectionné] @ 666,600
+bouton ✓ « Clap 1 · Gabber » [sélectionné] @ 234,696
+bouton « Clap 5 · Grime » @ 666,696
+bouton ✓ « Clap 1 · Hard techno » [sélectionné] @ 234,792
+bouton « Clap 2 · Jersey club » @ 666,792
+bouton ✓ « Clap 1 · Phonk » [sélectionné] @ 234,888
+bouton ✓ « Clap 1 · Pop » [sélectionné] @ 666,888
+bouton ✓ « Clap 1 · Roland TR-909 » [sélectionné] @ 234,984
+bouton « Clap 3 · Synthwave » @ 666,984
+bouton ✓ « Clap 1 · Sélection Drum & bass » [sélectionné] @ 234,1080
+bouton (notes sur une pile) « All sounds… » @ 666,1080
+texte « Pad volume » @ 425,1152
+texte « 80% » @ 851,1152
+curseur [état « 80% », à 80 %, poignée @ 702,1218] @ 450,1218
+texte « Pad pan » @ 416,1284
+texte « Centre » @ 842,1284
+curseur [état « Centre », à 50 %, poignée @ 450,1350] @ 450,1350
+bouton « Mute this pad » @ 118,1437

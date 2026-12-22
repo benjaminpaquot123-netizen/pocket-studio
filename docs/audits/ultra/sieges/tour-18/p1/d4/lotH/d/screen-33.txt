@@ -1,0 +1,33 @@
+Écran 33 (588x1278)
+dessin @ 294,36
+texte « シェアの準備はいい？ » @ 194,97
+icône ✕ @ 522,119
+bouton « ↓ 下に続きがあります » @ 156,146
+texte « ミュージック › BenStudio に保存： ⁨はじめてのビート-ループ-クラブ-20261222-153419.m4a⁩ » @ 294,228
+champ « 名前 » contenu « はじめてのビート » @ 294,341
+icône ✕ @ 522,348
+texte « 0:16 » @ 66,428
+texte « ループするパート » @ 200,432
+bouton ▶ «  試聴 » @ 484,465
+texte « 音量：−8.0、大きめ、クラブ音楽並み » @ 214,462
+texte « 詳細 » @ 326,499
+bouton « ? » @ 376,499
+texte « ループの長さ » @ 92,555
+bouton « 4 » @ 66,607
+bouton « 8 » [sélectionné] @ 150,607
+bouton « 16 » @ 234,607
+bouton « 32 » @ 320,607
+interrupteur « 曲名も変更 » [non coché] @ 294,697
+bouton « ストリーミング » @ 284,787
+bouton « クラブ » [sélectionné] @ 448,787
+texte « 目標ラウドネス » @ 103,787
+bouton « オート（スタイル） » @ 150,868
+bouton « オフ » @ 325,868
+bouton « ? » @ 401,868
+image (i dans un rond) @ 45,939
+texte « まだ曲になっていません。パートがループとして書き出されます（8 小節）。 » @ 316,952
+bouton « M4A · シェア向け » [sélectionné] @ 140,1038
+bouton « WAV · 最高品質 » @ 363,1038
+bouton (trois points reliés) «   シェア » @ 294,1134
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,1236
+bouton « ? » @ 536,1236

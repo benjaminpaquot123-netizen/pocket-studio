@@ -1,0 +1,27 @@
+welcome
+mode_step
+dialogue:demo_ready
+session/tab_simple_Morceau
+dialogue:projects
+launch
+dialogue:new_project
+dialogue:new_project_name_field
+guide_panel/tab_simple_Morceau
+dialogue:pad_sheet
+guide_panel/tab_simple_Rythme
+rhythm/tab_simple_Rythme
+plus
+help_page
+dialogue:guide
+dialogue:part_sheet
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Share my song · Night-at-the-m »
+dialogue:share_bilan
+padlive
+audio_tracks
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme

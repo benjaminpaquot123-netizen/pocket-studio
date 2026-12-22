@@ -1,0 +1,39 @@
+Écran 69 (900x1509)
+icône (dossier ouvert) ✓ « Night at the museum 2 Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône ← «  My song » @ 85,180
+texte « My voice » @ 217,180
+icône « Part: A » ▾ @ 70,252
+texte « Record on » @ 93,345
+bouton « Part A » [sélectionné] @ 97,408
+bouton « The whole song » [désactivé] @ 268,408
+texte « To record over the whole song, first make a song (Structure). » @ 316,469
+texte « Put on headphones (wired if you can): otherwise the music gets recorded along with your voice. » @ 450,522
+bouton « ? » @ 752,648
+icône ⋮ @ 822,648
+texte « Audio 1 » @ 395,648
+bouton ● «  Record » @ 243,732
+bouton « Sound file » @ 657,732
+icône (chronomètre) «   Count-in: 1 bar » @ 155,816
+texte « This track's effects » @ 391,816
+bouton + «   Audio track » @ 450,927
+texte « Tip: measure the latency once (More › Latency) so your takes land right on the beat. » @ 398,991
+bouton (boussole) « Guide  · Add a bass 14 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ▶ « the song » @ 444,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

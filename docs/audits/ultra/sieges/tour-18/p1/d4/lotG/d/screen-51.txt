@@ -1,0 +1,61 @@
+Écran 51 (540x1170)
+icône (dossier ouvert) ✓ « Minimal » @ 152,42
+bouton « Pro » @ 334,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 BPM » @ 46,123
+icône (flèches en boucle) « Build-up im Loop Takt 4/4 » @ 211,123
+bouton (flèches en boucle) [état « aus »] @ 414,123
+bouton « ? » @ 495,123
+image (courbe) @ 0,0
+bouton « ? » @ 220,200
+icône (étincelles) «  Pad-Effekte » @ 394,200
+texte « Lautstärken » @ 117,200
+texte « Schieb einen Fader für die Lautstärke; tippe auf einen Spurnamen für Effekte und Kurven. » @ 270,287
+texte « Acid 303 » [coupé] @ 22,399
+bouton (casque) [coupé, état « aus »] @ 22,482
+texte « Bass » @ 96,399
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 69,482
+bouton (casque) [état « aus »] @ 123,482
+curseur [état « +0,0 dB », à 80 %, poignée @ 96,573] @ 96,653
+texte « +0,0 » @ 96,808
+icône (étincelles) « 4 » [coupé] @ 75,838
+image (courbe) [coupé] @ 110,842
+texte « 2 » [coupé] @ 131,839
+texte « Kurze Schläge » @ 216,399
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 189,482
+bouton (casque) [état « aus »] @ 243,482
+curseur [état « +0,0 dB », à 80 %, poignée @ 216,573] @ 216,653
+texte « +0,0 » @ 216,808
+icône (étincelles) « 6 » [coupé] @ 195,838
+image (courbe) [coupé] @ 230,842
+texte « 2 » [coupé] @ 251,839
+texte « Kleine Perlen » @ 336,399
+bouton (haut-parleur barré) [état « aus »] @ 309,482
+bouton (casque) [état « aus »] @ 363,482
+curseur [état « +0,0 dB », à 80 %, poignée @ 336,573] @ 336,653
+texte « +0,0 » @ 336,808
+icône (étincelles) « 4 » [coupé] @ 315,838
+image (courbe) [coupé] @ 350,842
+texte « 2 » [coupé] @ 371,839
+texte « Remix » @ 456,399
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 429,482
+bouton (casque) [état « aus »] @ 483,482
+curseur [état « +0,0 dB », à 80 %, poignée @ 456,573] @ 456,653
+texte « +0,0 » @ 456,808
+bouton (boussole) « Guide  · Nimm eine Melodie auf 31 % » ⌃ [état « eingeklappt »] @ 270,880
+icône (dossier ouvert) « Songs » @ 48,953
+icône ↶ « Rückgängig » @ 135,953
+icône ↷ « Wiederholen » [désactivé] @ 214,953
+bouton ■ « der Song » @ 306,953
+texte « 128 Tempo » @ 407,953
+icône (trois points reliés) « Teilen » @ 494,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mehr » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

@@ -1,0 +1,10 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+synth/tab_simple_Clavier
+dialogue:sound_chooser
+dialogue:« Klawiatura »
+dialogue:« Nagrywanie na klawiszach »
+help_labels
+dialogue:synth_sounds_name_dialog
+simple_mix/tab_simple_Mix

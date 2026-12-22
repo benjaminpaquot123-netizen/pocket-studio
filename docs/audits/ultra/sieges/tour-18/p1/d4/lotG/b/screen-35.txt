@@ -1,0 +1,58 @@
+Écran 35 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drums 16 Pads » @ 76,183
+onglet « Acid 303 Acid-Loop » @ 228,183
+onglet « Vocals 1 Spur » [sélectionné] @ 378,183
+onglet « Remix Trennen » [coupé] @ 508,183
+image → @ 577,184
+onglet « Audiospuren » [sélectionné] @ 101,258
+onglet « Remix » @ 258,258
+onglet « Stimmgerät » @ 408,258
+onglet « Erzeugen » [coupé] @ 539,258
+image › @ 573,258
+texte « Teil: A » @ 52,315
+texte « Beginnt bei Takt » [coupé] @ 122,346
+bouton « 1 » [sélectionné] @ 78,404
+bouton « 2 » @ 159,404
+bouton « 3 » @ 240,404
+bouton « 4 » @ 321,404
+bouton « 5 » @ 402,404
+bouton « 6 » @ 483,404
+bouton « 7 » [coupé] @ 540,404
+texte « Sie spielt » @ 87,467
+bouton « einmal pro Teil » [sélectionné] @ 141,530
+bouton « jeden Takt » @ 327,530
+bouton « alle 2 Takte » [coupé] @ 480,530
+texte « Eine Stelle neu aufnehmen » @ 172,593
+bouton « − » [désactivé] @ 349,656
+bouton « + » @ 502,656
+texte « ab Takt » @ 169,656
+texte « 1 » @ 426,656
+bouton « − » @ 349,740
+bouton « + » @ 502,740
+texte « bis Takt » @ 169,740
+texte « 4 » @ 426,740
+bouton ● «  Takte 1-4 neu » @ 294,824
+texte « Die Musik startet am Anfang des Teils neu; nur diese Stelle wird ersetzt, der ganze Take bleibt bei den Takes. » @ 294,912
+bouton (boussole) « Guide  · Mach einen zweiten Teil 26 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 150,1062
+icône ↷ « Wiederholen » [désactivé] @ 253,1062
+bouton ▶ « der Song » @ 347,1062
+texte « 120 Tempo » @ 441,1062
+icône (trois points reliés) « Teilen » @ 536,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

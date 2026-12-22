@@ -1,0 +1,26 @@
+Écran 66 (616x1371)
+dessin @ 308,36
+bouton (courbe qui monte) « تصاعد قبله · 8 مازورات » [désactivé, coupé] @ 453,128
+bouton (haut-parleur et ondes) « ظهور تدريجي » [coupé] @ 163,100
+bouton (haut-parleur et une onde) « اختفاء تدريجي » @ 453,274
+bouton (drapeau) « إضافة نهاية » @ 163,246
+texte « الطاقة: 3 » @ 521,397
+bouton « 1 · بادات » @ 502,482
+bouton « 2 · + باص » @ 298,482
+bouton « 3 · + طبول » [sélectionné] @ 479,563
+bouton « 4 · كل شيء » @ 242,563
+texte « الطول » @ 547,648
+champ « مازورات » contenu « 4 » @ 250,768
+icône ✕ @ 204,780
+texte « ×2 » @ 386,768
+texte « حسنًا » [désactivé] @ 103,768
+icône − @ 556,768
+icône + @ 475,768
+texte « جزء » @ 563,888
+icône (crayon) « إعادة تسمية » @ 468,983
+icône ↑ « تحريك للأعلى » [désactivé] @ 204,983
+icône ↓ « تحريك للأسفل » @ 453,1075
+icône (deux feuilles) « نسخ » @ 241,1075
+icône + « إدراج بعده » @ 479,1167
+icône (poubelle) « حذف » @ 287,1167
+bouton (curseurs) « ما يُعزف » › @ 308,1271

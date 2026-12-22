@@ -1,0 +1,20 @@
+Écran 60 (616x1371)
+dessin @ 308,36
+texte « طقم طبول » @ 488,116
+texte « اضغط على طقم: يستبدل أصوات البادات الـ16. التراجع يعيدها. » @ 394,245
+bouton « إغلاق » @ 101,201
+texte « في التطبيق » @ 509,378
+bouton « استوديو » @ 453,473
+bouton « كلاسيكي » @ 163,473
+bouton « Trap ‏(808) » @ 453,573
+bouton « Drill ‏(808) » @ 163,573
+bouton « Drum & bass » @ 453,695
+texte « الحزم المنزّلة » @ 502,812
+bouton « Acid techno » @ 453,929
+bouton « Afro house » @ 163,903
+bouton « Afrobeats » @ 453,1051
+bouton « Amapiano » @ 163,1051
+bouton « Disco / funk » @ 453,1173
+bouton « Drill » @ 163,1147
+bouton « Drum & bass » [coupé] @ 453,1312
+bouton « Dubstep » @ 163,1295

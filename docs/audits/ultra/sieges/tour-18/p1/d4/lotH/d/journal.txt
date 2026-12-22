@@ -1,0 +1,364 @@
+#0 SIEGE lang=ja device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=312.3 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 34253602c0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 305
+#1 DOIGT launch_continue « 続ける »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0a6a7289a2 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 1158
+#2 DOIGT tab_Mix « ミックス »
+#3 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b884f2bf82 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#3 > touche 174 1158
+#3 DOIGT tab_Sons « サウンド »
+#4 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0a6a7289a2 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 248 183
+#4 DOIGT sons_Acide « Acid 303 »
+#5 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9fd99cd5c1 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « C » 4.30:1 (needs 4.5:1, 12 sp)
+#5 LAYOUT CONTRAST « D » 4.24:1 (needs 4.5:1, 12 sp)
+#5 LAYOUT CONTRAST « ↑ » 2.42:1 (needs 4.5:1, 11 sp)
+#5 LAYOUT CONTRAST « C » 4.34:1 (needs 4.5:1, 12 sp)
+#5 LAYOUT CONTRAST « G » 4.34:1 (needs 4.5:1, 12 sp)
+#5 LAYOUT CONTRAST « D# » 4.34:1 (needs 4.5:1, 12 sp)
+#5 > touche 294 406
+#5 DOIGT acid_generate « パターンを作って »
+#6 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 1beef2ef34 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « C » 4.24:1 (needs 4.5:1, 12 sp)
+#6 LAYOUT CONTRAST « ↑↑⌒ » 2.45:1 (needs 4.5:1, 11 sp)
+#6 LAYOUT CONTRAST « ↑↑ » 2.47:1 (needs 4.5:1, 11 sp)
+#6 LAYOUT CONTRAST « ↑↑ » 3.79:1 (needs 4.5:1, 11 sp)
+#6 LAYOUT CONTRAST « ↑ » 2.47:1 (needs 4.5:1, 11 sp)
+#6 > touche 294 1158
+#6 DOIGT tab_Mix « ミックス »
+#7 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 31c07e5b1f | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 177 358
+#7 DOIGT mute_1 « Acid 303の音 »
+#8 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 04d0af6c9b | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 531 1062
+#8 DOIGT thumb_share « 曲をシェア »
+#8 DIALOGUE 0.5 s
+#9 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 017a6e62ff | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « シェアの準備はいい？ » over the touchable « パネルを閉じる » (218 x 33 dp)
+#9 LAYOUT OVERLAP « ↓ 下に続きがあります » over the touchable « パネルを閉じる » (123 x 17 dp)
+#9 LAYOUT OVERLAP « ミュート中なのでファイルに入りません：Acid 303。 » over the touchable « パネルを閉じる » (295 x 41 dp)
+#9 LAYOUT OVERLAP « 全部また聞く » over the touchable « パネルを閉じる » (85 x 21 dp)
+#9 LAYOUT OVERLAP « まだ曲になっていません。パートがループとして書き出されます（8 小節）。 » over the touchable « パネルを閉じる » (320 x 41 dp)
+#9 LAYOUT OVERLAP « 曲を編集 » over the touchable « パネルを閉じる » (56 x 21 dp)
+#9 LAYOUT OVERLAP « 名前 » over the touchable « パネルを閉じる » (25 x 19 dp)
+#9 LAYOUT OVERLAP « 0:16 » over the touchable « パネルを閉じる » (48 x 27 dp)
+#9 LAYOUT OVERLAP « ループするパート » over the touchable « パネルを閉じる » (111 x 21 dp)
+#9 LAYOUT OVERLAP «  試聴 » over the touchable « パネルを閉じる » (32 x 21 dp)
+#9 LAYOUT OVERLAP « ループの長さ » over the touchable « パネルを閉じる » (83 x 21 dp)
+#9 LAYOUT OVERLAP « 4 » over the touchable « パネルを閉じる » (9 x 20 dp)
+#9 LAYOUT OVERLAP « 8 » over the touchable « パネルを閉じる » (9 x 20 dp)
+#9 LAYOUT OVERLAP « 16 » over the touchable « パネルを閉じる » (15 x 20 dp)
+#9 LAYOUT OVERLAP « 32 » over the touchable « パネルを閉じる » (17 x 20 dp)
+#9 LAYOUT OVERLAP « 曲名も変更 » over the touchable « パネルを閉じる » (70 x 21 dp)
+#9 LAYOUT OVERLAP « M4A · シェア向け » over the touchable « パネルを閉じる » (114 x 21 dp)
+#9 LAYOUT OVERLAP « WAV · 最高品質 » over the touchable « パネルを閉じる » (100 x 21 dp)
+#9 LAYOUT OVERLAP «   シェア » over the touchable « パネルを閉じる » (56 x 24 dp)
+#9 LAYOUT OVERLAP « マイファイル » over the touchable « パネルを閉じる » (84 x 21 dp)
+#9 LAYOUT OVERLAP « 探してシェア：M4A、WAV、動画、.zip » over the touchable « パネルを閉じる » (232 x 19 dp)
+#9 LAYOUT OVERLAP « ? » over the touchable « パネルを閉じる » (7 x 15 dp)
+#9 > touche 175 356
+#9 DOIGT share_fix_muted « 全部また聞く »
+#9 DIALOGUE 0.2 s
+#10 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE cafd96e968 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 目標ラウドネス » over the touchable « パネルを閉じる » (98 x 21 dp)
+#10 LAYOUT OVERLAP « ストリーミング » over the touchable « パネルを閉じる » (99 x 21 dp)
+#10 LAYOUT OVERLAP « クラブ » over the touchable « パネルを閉じる » (42 x 21 dp)
+#10 LAYOUT OVERLAP « オート（スタイル） » over the touchable « パネルを閉じる » (127 x 21 dp)
+#10 LAYOUT OVERLAP « オフ » over the touchable « パネルを閉じる » (28 x 21 dp)
+#10 > touche 234 506
+#10 DOIGT share_bars_16 « 16 »
+#10 DIALOGUE 0.2 s
+#11 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 4f49715a32 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 0:32 » over the touchable « パネルを閉じる » (48 x 27 dp)
+#11 LAYOUT OVERLAP « まだ曲になっていません。パートがループとして書き出されます（16 小節）。 » over the touchable « パネルを閉じる » (320 x 41 dp)
+#11 > touche 284 686
+#11 DOIGT share_target_STREAMING « ストリーミング »
+#11 DIALOGUE 0.2 s
+#12 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7412ba8c5c | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 音量：−14.0、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » over the touchable « パネルを閉じる » (228 x 55 dp)
+#12 LAYOUT OVERLAP « 詳細 » over the touchable « パネルを閉じる » (17 x 11 dp)
+#12 > touche 294 1134
+#12 DOIGT share_go «   シェア »
+#12 DIALOGUE 0.3 s
+#13 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 47bde6b7d8 | project=projet-1 no tuto
+#13 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#13 > touche 462 752
+#13 DOIGT share_cancel « キャンセル »
+#13 DIALOGUE 0.2 s
+#14 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ea4032285f | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > glisse 294 300 294 700
+#14 DOIGT rien
+#15 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 27b2ec3801 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 294 300 294 900
+#15 DOIGT rien (texte « 今のパートを 16 小節 ぶん再生。 »)
+#16 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bd8386cee5 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 531 1062
+#16 DOIGT thumb_share « 曲をシェア »
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7412ba8c5c | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 150 552
+#17 DOIGT share_bars_8 « 8 »
+#17 DIALOGUE 0.2 s
+#18 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 44d50ad5db | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 294 1134
+#18 DOIGT share_go «   シェア »
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 47bde6b7d8 | project=projet-1 no tuto
+#19 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#19 > attends 20
+#19 PARTAGE はじめてのビート-ループ-ストリーミング-20261222-153351.m4a
+#19 DIALOGUE 4.1 s
+#20 ROUTE dialogue:« 曲をシェア · はじめてのビート-ループ-ストリーミング-2 » | MODE pro | EMPREINTE f4957dab7f | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 294 548
+#20 DOIGT vue « WhatsApp »
+#20 DIALOGUE 0.3 s
+#21 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE af18993ea3 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « マイファイルを見る » 2.41:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « OK » 2.41:1 (needs 4.5:1, 14 sp)
+#21 > touche 339 792
+#21 DOIGT share_bilan_files « マイファイルを見る »
+#21 DIALOGUE 0.3 s
+#22 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 2519f429dc | project=projet-1 no tuto
+#22 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#22 LAYOUT CONTRAST « 閉じる » 2.41:1 (needs 4.5:1, 14 sp)
+#22 > touche 501 793
+#22 DOIGT my_exports_close « 閉じる »
+#22 DIALOGUE 0.2 s
+#23 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8fa8354f2f | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « オート（スタイル） · −9 LUFS » over the touchable « テンポ：120 BPM テンポを変更 » (47 x 4 dp)
+#23 > touche 294 1158
+#23 DOIGT tab_Mix « ミックス »
+#24 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 31c07e5b1f | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 111 358
+#24 DOIGT solo_0 « トラック ドラム をソロ »
+#25 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE cdd584b82c | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#25 > touche 531 1062
+#25 DOIGT thumb_share « 曲をシェア »
+#25 DIALOGUE 0.3 s
+#26 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7d1c14979c | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT OVERLAP « ドラム でソロ中：ほかのトラックは聞こえません。 » over the touchable « パネルを閉じる » (297 x 41 dp)
+#26 LAYOUT OVERLAP « 全部また聞こえるように » over the touchable « パネルを閉じる » (155 x 21 dp)
+#26 > touche 227 292
+#26 DOIGT share_fix_solo « 全部また聞こえるように »
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 0e5c764268 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT OVERLAP « ミュージック › BenStudio に保存：
+⁨はじめてのビート-ループ-ストリーミング-20261222-153351.m4a⁩ » over the touchable « パネルを閉じる » (246 x 61 dp)
+#27 > touche 448 841
+#27 DOIGT share_target_CLUB « クラブ »
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE ef4152f6d8 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « 音量：−8.0、大きめ、クラブ音楽並み » over the touchable « パネルを閉じる » (219 x 19 dp)
+#28 > touche 294 1134
+#28 DOIGT share_go «   シェア »
+#28 DIALOGUE 0.3 s
+#29 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 47bde6b7d8 | project=projet-1 no tuto
+#29 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#29 LAYOUT CONTRAST « 次に、送るアプリを選んでね。 » 1.39:1 (needs 4.5:1, 13 sp)
+#29 > attends 20
+#29 PARTAGE はじめてのビート-ループ-クラブ-20261222-153419.m4a
+#29 DIALOGUE 4.6 s
+#30 ROUTE dialogue:« 曲をシェア · はじめてのビート-ループ-クラブ-20261 » | MODE pro | EMPREINTE f9a3a23bd0 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > retour
+#30 RETOUR
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 3e9f06244d | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 508 792
+#31 DOIGT share_bilan_ok « OK »
+#31 DIALOGUE 0.2 s
+#32 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4745a58c51 | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 531 1062
+#32 DOIGT thumb_share « 曲をシェア »
+#32 DIALOGUE 0.3 s
+#33 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE e5bc8ccc3d | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT OVERLAP « ミュージック › BenStudio に保存：
+⁨はじめてのビート-ループ-クラブ-20261222-153419.m4a⁩ » over the touchable « パネルを閉じる » (224 x 61 dp)
+#33 > glisse 420 900 420 300
+#33 DOIGT rien
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 5c5433056c | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP «   SNS 用の動画 · 30秒 » over the touchable « パネルを閉じる » (69 x 21 dp)
+#34 LAYOUT OVERLAP « ほかのファイル » over the touchable « パネルを閉じる » (98 x 21 dp)
+#34 LAYOUT OVERLAP « トラックごと、MIDI、FLAC…はミックスで » over the touchable « パネルを閉じる » (236 x 37 dp)
+#34 LAYOUT OVERLAP « 曲をシェア（.zip） » over the touchable « パネルを閉じる » (123 x 21 dp)
+#34 LAYOUT OVERLAP « 別の端末用、またはバックアップ用 » over the touchable « パネルを閉じる » (204 x 19 dp)
+#34 > touche 154 580
+#34 DOIGT share_fix_structure « 曲を編集 »
+#34 DIALOGUE 0.3 s
+#35 ROUTE session/tab_Structure | MODE pro | EMPREINTE 830a3faa48 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 96 459
+#35 DOIGT add_part_0 « + A »
+#36 ROUTE session/tab_Structure | MODE pro | EMPREINTE 0284bf5f8d | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 531 1062
+#36 DOIGT thumb_share « 曲をシェア »
+#36 DIALOGUE 0.3 s
+#37 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bbb200a784 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « 0:02 のパートが1つだけ。Aメロ、サビ、エンディングを足してみよう… » over the touchable « パネルを閉じる » (314 x 41 dp)
+#37 LAYOUT OVERLAP « 0:02 » over the touchable « パネルを閉じる » (48 x 27 dp)
+#37 LAYOUT OVERLAP « 1 パート » over the touchable « パネルを閉じる » (52 x 21 dp)
+#37 > touche 154 331
+#37 DOIGT share_fix_structure « 曲を編集 »
+#37 DIALOGUE 0.2 s
+#38 ROUTE session/tab_Structure | MODE pro | EMPREINTE 0284bf5f8d | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 340 459
+#38 DOIGT add_part_new_copy « + 新しいパート（Aのコピー） »
+#39 ROUTE session/tab_Structure | MODE pro | EMPREINTE 37be35f4b5 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > tape 438 332 3 400
+#39 DOIGT dans:part_1
+#40 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7e082a6792 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 531 1062
+#40 DOIGT thumb_share « 曲をシェア »
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7ca3576557 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT OVERLAP « 0:10 » over the touchable « パネルを閉じる » (48 x 27 dp)
+#41 LAYOUT OVERLAP « 2 パート » over the touchable « パネルを閉じる » (55 x 21 dp)
+#41 LAYOUT OVERLAP « 準備OK：ソロの消し忘れも、ミュートしたトラックもありません。 » over the touchable « パネルを閉じる » (314 x 41 dp)
+#41 > touche 522 120
+#41 DOIGT share_close
+#41 DIALOGUE 0.2 s
+#42 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7e082a6792 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 294 1158
+#42 DOIGT tab_Mix « ミックス »
+#43 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6f7cd6a08e | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 297 358
+#43 DOIGT mute_2 « シンセの音 »
+#44 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 10f66614aa | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 531 1062
+#44 DOIGT thumb_share « 曲をシェア »
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE adfa12d0a5 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « ミュート中なのでファイルに入りません：シンセ。 » over the touchable « パネルを閉じる » (322 x 21 dp)
+#45 > touche 175 331
+#45 DOIGT share_fix_muted « 全部また聞く »
+#45 DIALOGUE 0.2 s
+#46 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7ca3576557 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > retour
+#46 RETOUR
+#46 DIALOGUE 0.2 s
+#47 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6f7cd6a08e | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 174 1158
+#47 DOIGT tab_Sons « サウンド »
+#48 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9a59182614 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 531 1062
+#48 DOIGT thumb_share « 曲をシェア »
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7ca3576557 | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 294 1134
+#49 DOIGT share_go «   シェア »
+#49 DIALOGUE 0.3 s
+#50 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 47bde6b7d8 | project=projet-1 no tuto
+#50 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#50 > touche 462 752
+#50 DOIGT share_cancel « キャンセル »
+#50 DIALOGUE 0.2 s
+#51 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9a59182614 | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 294 1158
+#51 DOIGT tab_Mix « ミックス »
+#52 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6f7cd6a08e | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 531 1062
+#52 DOIGT thumb_share « 曲をシェア »
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7ca3576557 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 294 1134
+#53 DOIGT share_go «   シェア »
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 47bde6b7d8 | project=projet-1 no tuto
+#54 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#54 > touche 462 752
+#54 DOIGT share_cancel « キャンセル »
+#54 DIALOGUE 0.2 s
+#55 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 9f01a33225 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « M4A · シェア向け » over the touchable « テンポ：120 BPM テンポを変更 » (47 x 4 dp)
+#55 LAYOUT OVERLAP « M4A · シェア向け » over the touchable « パートから再生 » (61 x 4 dp)
+#55 LAYOUT OVERLAP « WAV · 最高品質 » over the touchable « 曲を再生せずパートをループ オフ » (14 x 4 dp)
+#55 > touche 531 1062
+#55 DOIGT thumb_share « 曲をシェア »
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 7ca3576557 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 284 558
+#56 DOIGT share_target_STREAMING « ストリーミング »
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 368af7bd00 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 294 1134
+#57 DOIGT share_go «   シェア »
+#57 DIALOGUE 0.3 s
+#58 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 47bde6b7d8 | project=projet-1 no tuto
+#58 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > attends 20
+#58 PARTAGE はじめてのビート-曲-ストリーミング-20261222-153527.m4a
+#58 DIALOGUE 2.6 s
+#59 ROUTE dialogue:« 曲をシェア · はじめてのビート-曲-ストリーミング-202 » | MODE pro | EMPREINTE 49b0eaf9a2 | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 294 692
+#59 DOIGT vue « Gmail »
+#59 DIALOGUE 0.2 s
+#60 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 35d15fcdde | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 339 792
+#60 DOIGT share_bilan_files « マイファイルを見る »
+#60 DIALOGUE 0.2 s
+#61 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 3f31017faa | project=projet-1 no tuto
+#61 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 LAYOUT CONTRAST « 2026/12/22 15:34 · 2.9 MB » 4.24:1 (needs 4.5:1, 13 sp)
+#61 LAYOUT CONTRAST « シェア » 1.91:1 (needs 4.5:1, 14 sp)
+#61 LAYOUT CONTRAST « シェア » 2.41:1 (needs 4.5:1, 14 sp)
+#61 > fin
+#61 BENCH-VERDICT ok where=seat.fin
+#61 FIN : fin

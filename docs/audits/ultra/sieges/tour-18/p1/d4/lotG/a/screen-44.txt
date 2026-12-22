@@ -1,0 +1,51 @@
+Écran 44 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 90  BPM » @ 65,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 236,114
+bouton « ? » @ 571,114
+onglet « Ligne du temps » [désactivé] @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+bouton (barres de son) «   Ce qui joue dans le morceau » [coupé] @ 308,216
+titre « RÉGLAGES DU MORCEAU » @ 308,247
+texte « À la fin : » @ 82,313
+bouton « s'arrêter » [sélectionné] @ 202,313
+bouton « recommencer » @ 374,313
+bouton « suivre le morceau » [sélectionné] @ 359,397
+texte « Pendant la lecture : » @ 137,397
+bouton « rester sur ma partie » @ 166,469
+texte « Les écrans montrent la partie qui joue. » @ 216,530
+bouton « ? » @ 260,577
+texte « Temps par mesure : » @ 140,578
+bouton « 2/4 » @ 84,647
+bouton « 3/4 » @ 178,647
+bouton « 4/4 » [sélectionné] @ 273,647
+bouton « 5/4 » @ 367,647
+bouton « 6/4 » @ 461,647
+bouton « 7/4 » @ 84,728
+texte « 4/4 pour la plupart des morceaux, 3/4 pour une valse, 6/4 ou 7/4 pour des rythmes plus rares. » @ 308,803
+titre « BRIQUES » @ 132,917
+bouton « ? » @ 200,917
+texte « Touche une brique : elle prend le relais à la mesure suivante. » @ 308,978
+texte « Afficher : » [coupé] @ 87,1042
+bouton « 8 » [coupé, sélectionné] @ 178,1038
+bouton « 16 » [coupé] @ 259,1038
+bouton « 24 » [coupé] @ 342,1038
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 90 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

@@ -1,0 +1,573 @@
+#0 SIEGE lang=en device=tablet8 font=100 mode=- theme=- fresh=reel gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.5 simule_s=2.4 jvm_s=20.5 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 4c664db68d | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 804 1395
+#1 DOIGT scroll_hint « ↓ 2 more »
+#2 ROUTE welcome | MODE simple | EMPREINTE 46ed3319ee | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 450 1100 450 500
+#2 DOIGT launch_padlive « Pad Live »
+#3 ROUTE welcome | MODE simple | EMPREINTE 2bd572ccdb | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « Make me a song » 1.78:1 (needs 3.0:1, 22 sp)
+#3 > touche 450 366
+#3 DOIGT welcome_demo « Listen to a demo »
+#4 ROUTE mode_step | MODE simple | EMPREINTE ad549db543 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 450 895
+#4 DOIGT mode_card_simple « Simple »
+#5 ROUTE dialogue:demo_ready | MODE simple | EMPREINTE ebafa2c73a | project=p-b1fb2dd6 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 745 838
+#5 DOIGT demo_play «  Listen »
+#6 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 91d2a1afd0 | project=p-b1fb2dd6 no tuto
+#6 SON Son : le morceau joue (partie « A »).
+#6 LAYOUT CONTRAST « 2 bars  ·  × 2  ·  playing » 2.99:1 (needs 4.5:1, 14 sp)
+#6 > attends 15
+#7 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9fa4192270 | project=p-b1fb2dd6 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 450 1000 450 400
+#7 DOIGT song_chords « Song chords »
+#8 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4c3f8c9ba1 | project=p-b1fb2dd6 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 40 42
+#8 DOIGT top_projects « Demo · Acid house »
+#9 ROUTE dialogue:projects | MODE simple | EMPREINTE 6be99d923a | project=p-b1fb2dd6 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 338 712
+#9 DOIGT project_trash « ▸ Bin (1) »
+#10 ROUTE dialogue:projects | MODE simple | EMPREINTE 576ce344ed | project=p-b1fb2dd6 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 87 54
+#10 DOIGT projects_back «  Home »
+#11 ROUTE launch | MODE simple | EMPREINTE 4200646d88 | project=p-b1fb2dd6 no tuto
+#11 SON Son : rien ne joue.
+#11 > glisse 450 1100 450 500
+#11 DOIGT launch_challenges « Challenges: listen to a rhythm, play it  »
+#12 ROUTE launch | MODE simple | EMPREINTE 0e228341ab | project=p-b1fb2dd6 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Simple » 3.67:1 (needs 4.5:1, 13 sp)
+#12 > touche 450 291
+#12 DOIGT launch_new « New song »
+#13 ROUTE dialogue:new_project | MODE simple | EMPREINTE 92d98b7f80 | project=p-b1fb2dd6 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 450 522
+#13 DOIGT new_project_name « Song name: My project 1  ✎ »
+#13 DIALOGUE 0.4 s
+#14 ROUTE dialogue:new_project_name_field | MODE simple | EMPREINTE 4356b9dcff | project=p-b1fb2dd6 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 624 727
+#14 DOIGT name_clear
+#14 DIALOGUE 0.3 s
+#15 ROUTE dialogue:new_project_name_field | MODE simple | EMPREINTE 8a03cfcfdb | project=p-b1fb2dd6 no tuto
+#15 SON Son : rien ne joue.
+#15 > ecris Night at the museum
+#15 DIALOGUE 0.2 s
+#16 ROUTE dialogue:new_project_name_field | MODE simple | EMPREINTE 63ae07a995 | project=p-b1fb2dd6 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 450 736
+#16 DOIGT new_project_name_field « Song name »
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:new_project_name_field | MODE simple | EMPREINTE 8a03cfcfdb | project=p-b1fb2dd6 no tuto
+#17 SON Son : rien ne joue.
+#17 > ecris Night at the museum
+#17 DIALOGUE 0.2 s
+#18 ROUTE dialogue:new_project_name_field | MODE simple | EMPREINTE 450c641a11 | project=p-b1fb2dd6 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 616 874
+#18 DOIGT new_project_name_ok « OK »
+#18 DIALOGUE 0.2 s
+#19 ROUTE dialogue:new_project | MODE simple | EMPREINTE f02b615129 | project=p-b1fb2dd6 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 104 252
+#19 DOIGT one_touch_techno « Techno »
+#19 DIALOGUE 0.5 s
+#20 ROUTE dialogue:new_project | MODE simple | EMPREINTE 2b78749a5c | project=p-b1fb2dd6 no tuto
+#20 SON Son : rien ne joue.
+#20 > attends 4
+#20 DIALOGUE 1.1 s
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7f44376328 | project=p-31fc0129 no tuto
+#21 SON Son : le morceau joue (partie « H »).
+#21 LAYOUT OVERLAP « Lead » over the touchable « Tempo: 132 beats per minute Change the t » (33 x 3 dp)
+#21 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#21 > attends 5
+#22 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE c2ac2d70b4 | project=p-31fc0129 no tuto
+#22 SON Son : le morceau joue (partie « H »).
+#22 LAYOUT CONTRAST « CHAPTER 1 · SOUNDS AND PATTERNS » 4.30:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « The sheet of the “Kick” track » 3.95:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « ↗ » 3.44:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « Another sound idea » 4.02:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « ↗ » 3.50:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « Where it plays » 4.06:1 (needs 4.5:1, 14 sp)
+#22 > touche 450 727
+#22 DOIGT guide_option_keep « Keep this sound »
+#23 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE 53e2f01cc0 | project=p-31fc0129 no tuto
+#23 SON Son : le morceau joue (partie « I »).
+#23 LAYOUT OVERLAP « Night at the museum » over « Done: Keep this sound. » (152 x 11 dp)
+#23 LAYOUT OVERLAP « Saved » over « Done: Keep this sound. » (38 x 9 dp)
+#23 LAYOUT OVERLAP « Night at the museum » over the touchable « Close » (163 x 19 dp)
+#23 LAYOUT OVERLAP « Saved » over the touchable « Close » (38 x 18 dp)
+#23 LAYOUT CONTRAST « The sheet of the “Clap” track » 3.95:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « Where it plays » 4.05:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « Cancel » 3.63:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT LABEL « done_bar » touchable without text nor description
+#23 > touche 180 970
+#23 DOIGT guide_open_other « See the setting: Another sound idea »
+#24 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE cf55d71bc1 | project=p-31fc0129 no tuto
+#24 SON Son : le morceau joue (partie « I »).
+#24 LAYOUT OVERLAP « Pad 5 · Clap 1 » over the touchable « Close panel » (138 x 28 dp)
+#24 LAYOUT OVERLAP « Close » over the touchable « Close panel » (39 x 20 dp)
+#24 LAYOUT OVERLAP « Play alone » over the touchable « Close panel » (72 x 20 dp)
+#24 LAYOUT OVERLAP « Sound » over the touchable « Close panel » (44 x 20 dp)
+#24 LAYOUT OVERLAP « Original sound » over the touchable « Close panel » (101 x 20 dp)
+#24 LAYOUT OVERLAP « Clap » over the touchable « Close panel » (31 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 3 · Afro house » over the touchable « Close panel » (130 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 1 · Amapiano » over the touchable « Close panel » (122 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 1 · Gabber » over the touchable « Close panel » (102 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 5 · Grime » over the touchable « Close panel » (96 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 1 · Hard techno » over the touchable « Close panel » (135 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 2 · Jersey club » over the touchable « Close panel » (134 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 1 · Phonk » over the touchable « Close panel » (96 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 1 · Pop » over the touchable « Close panel » (79 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 1 · Roland TR-909 » over the touchable « Close panel » (156 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 3 · Synthwave » over the touchable « Close panel » (131 x 20 dp)
+#24 LAYOUT OVERLAP « Clap 1 · Sélection Drum & bass » over the touchable « Close panel » (206 x 20 dp)
+#24 LAYOUT OVERLAP « All sounds… » over the touchable « Close panel » (27 x 20 dp)
+#24 LAYOUT OVERLAP « Pad volume » over the touchable « Close panel » (77 x 20 dp)
+#24 LAYOUT OVERLAP « 80% » over the touchable « Close panel » (33 x 17 dp)
+#24 LAYOUT OVERLAP « Pad pan » over the touchable « Close panel » (54 x 20 dp)
+#24 LAYOUT OVERLAP « Centre » over the touchable « Close panel » (45 x 17 dp)
+#24 LAYOUT OVERLAP « Mute this pad » over the touchable « Close panel » (93 x 20 dp)
+#24 > touche 234 600
+#24 DOIGT pad_sound_1 « Clap 3 · Afro house »
+#25 ROUTE guide_panel/tab_simple_Rythme | MODE simple | EMPREINTE 0dd0765973 | project=p-31fc0129 no tuto
+#25 SON Son : le morceau joue (partie « I ») ; le pad « Clap 3 » sonne.
+#25 LAYOUT CONTRAST « Low tom » 2.21:1 (needs 4.5:1, 14 sp)
+#25 > touche 850 403
+#25 DOIGT guide_bar « Guide »
+#26 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 416cbab8f6 | project=p-31fc0129 no tuto
+#26 SON Son : le morceau joue (partie « C »).
+#26 LAYOUT CONTRAST « Clap 3 » 3.97:1 (needs 4.5:1, 14 sp)
+#26 > touche 777 565
+#26 DOIGT pad_11 « Cowbell »
+#27 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 01de7e20e7 | project=p-31fc0129 no tuto
+#27 SON Son : le morceau joue (partie « C ») ; le pad « Cowbell » sonne.
+#27 > touche 294 1078
+#27 DOIGT step_2 « Cowbell, Step 3 »
+#28 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6c58a8ab13 | project=p-31fc0129 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 706 1078
+#28 DOIGT step_6 « Cowbell, Step 7 »
+#29 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE ad46ef743a | project=p-31fc0129 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 752 114
+#29 DOIGT top_loop_part « Loop the part instead of playing the son »
+#30 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d461624e76 | project=p-31fc0129 no tuto
+#30 SON Son : le morceau joue (partie « C »).
+#30 > touche 776 1293
+#30 DOIGT thumb_more « More choices »
+#31 ROUTE plus | MODE simple | EMPREINTE 7ccc1c9f7a | project=p-31fc0129 no tuto
+#31 SON Son : le morceau joue (partie « C »).
+#31 > touche 450 819
+#31 DOIGT tool_Aide « Help »
+#32 ROUTE help_page | MODE simple | EMPREINTE e50f8d4ca8 | project=p-31fc0129 no tuto
+#32 SON Son : le morceau joue (partie « C »).
+#32 > touche 450 519
+#32 DOIGT help_guide « Watch the quick tour again »
+#32 AIDE help_guide
+#33 ROUTE dialogue:guide | MODE simple | EMPREINTE 5f07e3f05c | project=p-31fc0129 no tuto
+#33 SON Son : le morceau joue (partie « C »).
+#33 LAYOUT CONTRAST « Everything saves itself, with every move. » 4.09:1 (needs 4.5:1, 16 sp)
+#33 LAYOUT CONTRAST « Skip » 1.69:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Next » 1.69:1 (needs 4.5:1, 14 sp)
+#33 > touche 809 874
+#33 DOIGT guide_next « Next »
+#34 ROUTE dialogue:guide | MODE simple | EMPREINTE 580bfc5610 | project=p-31fc0129 no tuto
+#34 SON Son : le morceau joue (partie « C »).
+#34 LAYOUT CONTRAST « ↶ ↷ Undo and redo: you can always go back. » 2.46:1 (needs 4.5:1, 16 sp)
+#34 LAYOUT CONTRAST « ● Record: what you play (keyboard, pads, MIDI keyboard) is written in time. » 1.49:1 (needs 4.5:1, 16 sp)
+#34 LAYOUT CONTRAST « ▶ Play and stop, on every screen. » 1.69:1 (needs 4.5:1, 16 sp)
+#34 LAYOUT CONTRAST « Skip » 1.74:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Back » 1.74:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « Next » 1.74:1 (needs 4.5:1, 14 sp)
+#34 > touche 73 874
+#34 DOIGT rien (texte « ▶ plays the whole song; “⟳ Loop”, right  »)
+#35 ROUTE dialogue:guide | MODE simple | EMPREINTE 580bfc5610 | project=p-31fc0129 no tuto
+#35 SON Son : le morceau joue (partie « C »).
+#35 > touche 809 973
+#35 DOIGT guide_next « Next »
+#36 ROUTE dialogue:guide | MODE simple | EMPREINTE 3ed9aff5bc | project=p-31fc0129 no tuto
+#36 SON Son : le morceau joue (partie « C »).
+#36 LAYOUT CONTRAST « My song: the song's parts, in order; tap one to open it. » 1.57:1 (needs 4.5:1, 16 sp)
+#36 LAYOUT CONTRAST « Rhythm: the drums, square by square. » 1.47:1 (needs 4.5:1, 16 sp)
+#36 > touche 809 964
+#36 DOIGT guide_next « Next »
+#37 ROUTE dialogue:guide | MODE simple | EMPREINTE cabe75da9f | project=p-31fc0129 no tuto
+#37 SON Son : le morceau joue (partie « C »).
+#37 LAYOUT CONTRAST « On a knob: slide up or down; a double tap resets it. » 2.07:1 (needs 4.5:1, 16 sp)
+#37 LAYOUT CONTRAST « A mistake? ↶ fixes everything, as many times as you like. » 1.49:1 (needs 4.5:1, 16 sp)
+#37 > touche 809 883
+#37 DOIGT guide_next « Next »
+#38 ROUTE dialogue:guide | MODE simple | EMPREINTE e0b518b9ae | project=p-31fc0129 no tuto
+#38 SON Son : le morceau joue (partie « C »).
+#38 LAYOUT CONTRAST « You'll find this tour again in ⋮ › Help. » 1.47:1 (needs 4.5:1, 16 sp)
+#38 > touche 788 883
+#38 DOIGT guide_next « Let's go! »
+#39 ROUTE help_page | MODE simple | EMPREINTE d96a0138dc | project=p-31fc0129 no tuto
+#39 SON Son : le morceau joue (partie « J »).
+#39 > touche 85 1389
+#39 DOIGT tab_simple_Morceau « My song »
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b9a616f3b2 | project=p-31fc0129 no tuto
+#40 SON Son : le morceau joue (partie « J »).
+#40 > touche 822 1130
+#40 DOIGT part_menu_0
+#40 DIALOGUE 0.4 s
+#41 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9b3fd2f58c | project=p-31fc0129 no tuto
+#41 SON Son : le morceau joue (partie « J »).
+#41 LAYOUT OVERLAP « Part 1 · E · Intro 2 » over the touchable « Close panel » (172 x 28 dp)
+#41 LAYOUT OVERLAP « 8 bars » over the touchable « Close panel » (44 x 17 dp)
+#41 LAYOUT OVERLAP « Variation » over the touchable « Close panel » (61 x 20 dp)
+#41 LAYOUT OVERLAP « Every part » over the touchable « Close panel » (69 x 20 dp)
+#41 LAYOUT OVERLAP « Fill at the end » over the touchable « Close panel » (91 x 20 dp)
+#41 LAYOUT OVERLAP « Break after · 4 bars » over the touchable « Close panel » (129 x 20 dp)
+#41 LAYOUT OVERLAP « Break after · 8 bars » over the touchable « Close panel » (128 x 20 dp)
+#41 LAYOUT OVERLAP « Build-up before · 4 bars » over the touchable « Close panel » (162 x 20 dp)
+#41 LAYOUT OVERLAP « Build-up before · 8 bars » over the touchable « Close panel » (161 x 20 dp)
+#41 LAYOUT OVERLAP « Fade in » over the touchable « Close panel » (49 x 20 dp)
+#41 LAYOUT OVERLAP « Fade out » over the touchable « Close panel » (58 x 20 dp)
+#41 LAYOUT OVERLAP « Add an ending » over the touchable « Close panel » (98 x 20 dp)
+#41 LAYOUT OVERLAP « Add a Verse » over the touchable « Close panel » (81 x 20 dp)
+#41 LAYOUT OVERLAP « Energy: 3 » over the touchable « Close panel » (64 x 20 dp)
+#41 LAYOUT OVERLAP « 1 · pads » over the touchable « Close panel » (52 x 20 dp)
+#41 LAYOUT OVERLAP « 2 · + bass » over the touchable « Close panel » (66 x 20 dp)
+#41 LAYOUT OVERLAP « 3 · + drums » over the touchable « Close panel » (77 x 20 dp)
+#41 LAYOUT OVERLAP « 4 · all out » over the touchable « Close panel » (63 x 20 dp)
+#41 LAYOUT OVERLAP « Length » over the touchable « Close panel » (47 x 20 dp)
+#41 LAYOUT OVERLAP « ×2 » over the touchable « Close panel » (18 x 20 dp)
+#41 LAYOUT OVERLAP « bars » over the touchable « Close panel » (27 x 18 dp)
+#41 LAYOUT OVERLAP « OK » over the touchable « Close panel » (21 x 20 dp)
+#41 LAYOUT OVERLAP « Part » over the touchable « Close panel » (27 x 20 dp)
+#41 LAYOUT OVERLAP « Rename » over the touchable « Close panel » (55 x 20 dp)
+#41 LAYOUT OVERLAP « Move up » over the touchable « Close panel » (58 x 20 dp)
+#41 LAYOUT OVERLAP « Move down » over the touchable « Close panel » (79 x 20 dp)
+#41 LAYOUT OVERLAP « Duplicate » over the touchable « Close panel » (65 x 20 dp)
+#41 LAYOUT OVERLAP « Insert after » over the touchable « Close panel » (74 x 20 dp)
+#41 LAYOUT OVERLAP « Remove » over the touchable « Close panel » (54 x 20 dp)
+#41 LAYOUT OVERLAP « What's playing » over the touchable « Close panel » (101 x 20 dp)
+#41 > touche 666 619
+#41 DOIGT part_fade_in « Fade in »
+#41 DIALOGUE 0.3 s
+#42 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0bcb6ab1e4 | project=p-31fc0129 no tuto
+#42 SON Son : le morceau joue (partie « J »).
+#42 LAYOUT OVERLAP « Done: fade in over E · Intro 2 » over the touchable « Close panel » (189 x 20 dp)
+#42 > touche 828 184
+#42 DOIGT part_sheet_close « Close »
+#42 DIALOGUE 0.2 s
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5e19af6413 | project=p-31fc0129 no tuto
+#43 SON Son : le morceau joue (partie « J »).
+#43 > touche 815 1389
+#43 DOIGT tab_simple_Envoyer « Share »
+#44 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 1432d0f46b | project=p-31fc0129 no tuto
+#44 SON Son : le morceau joue (partie « J »).
+#44 > touche 450 1041
+#44 DOIGT share_go «   Share »
+#45 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 2cafdff078 | project=p-31fc0129 no tuto
+#45 SON Son : le morceau joue (partie « J ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#45 > attends 20
+#46 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 2cafdff078 | project=p-31fc0129 no tuto
+#46 SON Son : le morceau joue (partie « J ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#46 > attends 20
+#46 PARTAGE Night-at-the-museum-song-20261222-153023.m4a
+#47 ROUTE dialogue:« Share my song · Night-at-the-m » | MODE simple | EMPREINTE 3192a79d33 | project=p-31fc0129 no tuto
+#47 SON Son : le morceau joue (partie « D »).
+#47 > touche 450 658
+#47 DOIGT vue « WhatsApp »
+#48 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE ff80eed31e | project=p-31fc0129 no tuto
+#48 SON Son : le morceau joue (partie « D »).
+#48 LAYOUT CONTRAST « Volume · −9.6 » 3.25:1 (needs 4.5:1, 13 sp)
+#48 LAYOUT CONTRAST « M4A file: light, plays on every device. » 4.20:1 (needs 4.5:1, 13 sp)
+#48 LAYOUT CONTRAST « OK » 2.00:1 (needs 4.5:1, 14 sp)
+#48 > touche 776 1293
+#48 DOIGT rien
+#49 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE ba2b6c9f8b | project=p-31fc0129 no tuto
+#49 SON Son : le morceau joue (partie « D »).
+#49 > touche 159 537
+#49 DOIGT rien (texte « All set: no solo left on, no track muted »)
+#50 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 992bd6c246 | project=p-31fc0129 no tuto
+#50 SON Son : le morceau joue (partie « D »).
+#50 > touche 776 1293
+#50 DOIGT thumb_more « More choices »
+#51 ROUTE plus | MODE simple | EMPREINTE 5a4ca21fcb | project=p-31fc0129 no tuto
+#51 SON Son : le morceau joue (partie « D »).
+#51 > touche 159 537
+#51 DOIGT plus_home « Home »
+#52 ROUTE launch | MODE simple | EMPREINTE 57c8a65b89 | project=p-31fc0129 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 450 495
+#52 DOIGT launch_new « New song »
+#53 ROUTE dialogue:new_project | MODE simple | EMPREINTE f02b615129 | project=p-31fc0129 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 450 810
+#53 DOIGT start_empty « I'll start from scratch »
+#54 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE dd75620e62 | project=p-b5e00ce5 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 259 1146
+#54 DOIGT fill_4 « 1/4 »
+#55 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4912ca2332 | project=p-b5e00ce5 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « 1/4 » 4.01:1 (needs 4.5:1, 14 sp)
+#55 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#55 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#55 > touche 444 1293
+#55 DOIGT thumb_play « Play the song »
+#56 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4085c7cf96 | project=p-b5e00ce5 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > retour
+#56 RETOUR
+#57 ROUTE launch | MODE simple | EMPREINTE b39e5b23fd | project=p-b5e00ce5 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 450 967
+#57 DOIGT launch_padlive « Pad Live »
+#58 ROUTE padlive | MODE simple | EMPREINTE 1433823023 | project=p-65e194b3 no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT OVERLAP « 124 » over « A » (12 x 8 dp)
+#58 LAYOUT OVERLAP « ? » over «  Challenge » (8 x 10 dp)
+#58 LAYOUT OVERLAP « 124 » over « Roll » (9 x 19 dp)
+#58 LAYOUT OVERLAP « Tempo » over « 1/16 » (13 x 13 dp)
+#58 LAYOUT OVERLAP « ? » over the touchable « empty, pad A14 » (7 x 15 dp)
+#58 LAYOUT OVERLAP « 124 » over the touchable « Page A · empty » (32 x 18 dp)
+#58 LAYOUT OVERLAP « ? » over the touchable « Challenge: play this rhythm back » (9 x 24 dp)
+#58 LAYOUT OVERLAP « 124 » over the touchable « Roll · 1/16 » (19 x 24 dp)
+#58 LAYOUT OVERLAP « Tempo » over the touchable « Echo · on the way out » (4 x 13 dp)
+#58 LAYOUT OVERLAP « Tempo » over the touchable « Roll · 1/16 » (23 x 13 dp)
+#58 LAYOUT OVERLAP « More » over the touchable « Roll · 1/16 » (26 x 13 dp)
+#58 LAYOUT OVERLAP « 124 » over the touchable « Simple mode. Touch to change mode. Chang » (38 x 24 dp)
+#58 LAYOUT OVERLAP « Tempo » over the touchable « Simple mode. Touch to change mode. Chang » (43 x 16 dp)
+#58 LAYOUT OVERLAP « REC » over the touchable « Play this part Play this part » (26 x 16 dp)
+#58 LAYOUT OVERLAP « A » over the touchable « Tempo: 124 beats per minute Change the t » (12 x 22 dp)
+#58 LAYOUT OVERLAP « B » over the touchable « Tempo: 124 beats per minute Change the t » (11 x 22 dp)
+#58 LAYOUT OVERLAP «  Challenge » over the touchable « Label the screen » (28 x 22 dp)
+#58 LAYOUT OVERLAP « + » over the touchable « Count-in: 1 bar » (17 x 27 dp)
+#58 LAYOUT OVERLAP « + » over the touchable « Kick, Step 1 Add or remove empty » (17 x 32 dp)
+#58 LAYOUT OVERLAP « + » over the touchable « Kick, Step 3 Add or remove empty » (17 x 32 dp)
+#58 LAYOUT OVERLAP « + » over the touchable « Kick, Step 5 Add or remove empty » (17 x 32 dp)
+#58 LAYOUT OVERLAP « + » over the touchable « Kick, Step 7 Add or remove empty » (17 x 32 dp)
+#58 LAYOUT OVERLAP « Preparing the ready-to-play pads… » over the touchable « Shift −1 » (9 x 15 dp)
+#58 LAYOUT OVERLAP « LIVE EFFECTS » over the touchable « Open the Guide folded » (90 x 18 dp)
+#58 LAYOUT OVERLAP « ? » over the touchable « Open the Guide folded » (7 x 15 dp)
+#58 LAYOUT OVERLAP « Press and hold » over the touchable « Open the Guide folded » (94 x 18 dp)
+#58 LAYOUT OVERLAP « Filter » over the touchable « Undo » (3 x 20 dp)
+#58 LAYOUT OVERLAP « low ↔ high » over the touchable « Undo » (42 x 16 dp)
+#58 LAYOUT OVERLAP « on the way out » over the touchable « Play the song Play the song » (44 x 16 dp)
+#58 LAYOUT OVERLAP « Roll » over the touchable « Tempo: 124 beats per minute Change the t » (26 x 20 dp)
+#58 LAYOUT OVERLAP « 1/16 » over the touchable « Tempo: 124 beats per minute Change the t » (26 x 16 dp)
+#58 LAYOUT CONTRAST « ? » 1.21:1 (needs 4.5:1, 12 sp)
+#58 LAYOUT CONTRAST « 124 » 2.13:1 (needs 3.0:1, 16 sp)
+#58 > attends 10
+#59 ROUTE padlive | MODE simple | EMPREINTE 1d43eb2c12 | project=p-65e194b3 no tuto
+#59 SON Son : rien ne joue.
+#59 > attends 30
+#60 ROUTE padlive | MODE simple | EMPREINTE 1d43eb2c12 | project=p-65e194b3 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 116 298
+#60 DOIGT padlive_pad_0 « empty, pad A1 »
+#61 ROUTE padlive | MODE simple | EMPREINTE 27e49e7d37 | project=p-65e194b3 no tuto
+#61 SON Son : le pad live 1 joue en boucle.
+#61 LAYOUT OVERLAP « Kick » over the touchable « Kick loop, loop, playing, pad A1 » (31 x 17 dp)
+#61 LAYOUT OVERLAP « Snare » over the touchable « Acid 303 loop, loop, ready, pad A3 » (41 x 17 dp)
+#61 LAYOUT OVERLAP « Clap » over the touchable « Kick loop, loop, playing, pad A1 » (32 x 5 dp)
+#61 LAYOUT OVERLAP « Clap » over the touchable « Air horn, hit, ready, pad A5 » (32 x 4 dp)
+#61 LAYOUT OVERLAP « Hi-hat » over the touchable « Clap, hit, ready, pad A2 » (44 x 5 dp)
+#61 LAYOUT OVERLAP « Hi-hat » over the touchable « Laser, hit, ready, pad A6 » (44 x 4 dp)
+#61 LAYOUT OVERLAP « Open hi-hat » over the touchable « Acid 303 loop, loop, ready, pad A3 » (82 x 5 dp)
+#61 LAYOUT OVERLAP « Open hi-hat » over the touchable « Siren, hit, ready, pad A7 » (82 x 4 dp)
+#61 LAYOUT OVERLAP « ? » over the touchable « Impact, hit, ready, pad A14 » (7 x 7 dp)
+#61 LAYOUT OVERLAP « ? » over the touchable « Pad settings, pad A14 Pad settings » (7 x 7 dp)
+#61 LAYOUT OVERLAP « 124 » over the touchable « Page A » (32 x 18 dp)
+#61 LAYOUT OVERLAP « hit » over the touchable « Collapse » (17 x 10 dp)
+#61 LAYOUT OVERLAP « Build-up » over the touchable « Kick, Step 9 Add or remove empty » (49 x 11 dp)
+#61 LAYOUT OVERLAP « Impact » over the touchable « Kick, Step 10 Add or remove empty » (4 x 11 dp)
+#61 LAYOUT OVERLAP « Impact » over the touchable « Kick, Step 11 Add or remove empty » (39 x 11 dp)
+#61 LAYOUT OVERLAP « Drop » over the touchable « Kick, Step 12 Add or remove empty » (4 x 11 dp)
+#61 LAYOUT OVERLAP « Drop » over the touchable « Kick, Step 13 Add or remove empty » (25 x 11 dp)
+#61 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Step 14 Add or remove empty » (4 x 11 dp)
+#61 LAYOUT OVERLAP « “Go!” » over the touchable « Kick, Step 15 Add or remove empty » (31 x 11 dp)
+#61 > attends 60
+#62 ROUTE padlive | MODE simple | EMPREINTE 27e49e7d37 | project=p-65e194b3 no tuto
+#62 SON Son : le pad live 1 joue en boucle.
+#62 > touche 51 45
+#62 DOIGT padlive_back
+#63 ROUTE launch | MODE simple | EMPREINTE 0095e1f8aa | project=p-65e194b3 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 450 1128
+#63 DOIGT launch_challenges « Challenges: listen to a rhythm, play it  »
+#64 ROUTE padlive | MODE simple | EMPREINTE 2f7ef2d78b | project=p-65e194b3 no tuto
+#64 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#64 LAYOUT OVERLAP « ? » over « Challenge 1 · Boom boom » (7 x 7 dp)
+#64 LAYOUT OVERLAP « ? » over « Played at 120 BPM: a challenge goes from 80 to 120. » (7 x 7 dp)
+#64 LAYOUT OVERLAP « 1 » over « Tap: A2 · Clap » (5 x 14 dp)
+#64 LAYOUT OVERLAP « Kick » over the touchable « Kick loop, loop, ready, pad A1 » (31 x 17 dp)
+#64 LAYOUT OVERLAP « Clap » over the touchable « Air horn, hit, ready, pad A5 » (32 x 17 dp)
+#64 LAYOUT OVERLAP « Hi-hat » over the touchable « Laser, hit, ready, pad A6 » (44 x 17 dp)
+#64 LAYOUT OVERLAP « Open hi-hat » over the touchable « Siren, hit, ready, pad A7 » (82 x 17 dp)
+#64 LAYOUT OVERLAP « 3 » over the touchable « Challenge 1 · Boom boom · stars: 0 of 3 » (8 x 16 dp)
+#64 LAYOUT OVERLAP « 4 » over the touchable « Challenge 4 · The offbeat · stars: 0 of  » (8 x 16 dp)
+#64 LAYOUT OVERLAP « Challenge 1 · Boom boom » over the touchable « Collapse » (148 x 15 dp)
+#64 LAYOUT OVERLAP « Challenge 1 · Boom boom » over the touchable « What is “Step”? » (29 x 15 dp)
+#64 LAYOUT OVERLAP « Played at 120 BPM: a challenge goes from 80 to 120. » over the touchable « Collapse » (148 x 14 dp)
+#64 LAYOUT OVERLAP « Played at 120 BPM: a challenge goes from 80 to 120. » over the touchable « What is “Step”? » (29 x 14 dp)
+#64 LAYOUT OVERLAP « Listen to the rhythm, then play it back on the pads. » over the touchable « Kick, Step 1 Add or remove empty » (64 x 18 dp)
+#64 LAYOUT OVERLAP « Listen to the rhythm, then play it back on the pads. » over the touchable « Kick, Step 2 Add or remove empty » (64 x 18 dp)
+#64 LAYOUT OVERLAP « Listen to the rhythm, then play it back on the pads. » over the touchable « Kick, Step 3 Add or remove empty » (65 x 18 dp)
+#64 LAYOUT OVERLAP « Listen to the rhythm, then play it back on the pads. » over the touchable « Kick, Step 4 Add or remove empty » (65 x 18 dp)
+#64 LAYOUT OVERLAP « Listen to the rhythm, then play it back on the pads. » over the touchable « Kick, Step 5 Add or remove empty » (57 x 18 dp)
+#64 LAYOUT OVERLAP « Tap: A2 · Clap » over the touchable « Kick, Step 1 Add or remove empty » (64 x 20 dp)
+#64 LAYOUT OVERLAP « Tap: A2 · Clap » over the touchable « Kick, Step 2 Add or remove empty » (23 x 20 dp)
+#64 LAYOUT OVERLAP « 1 » over the touchable « Kick, Step 9 Add or remove empty » (6 x 20 dp)
+#64 LAYOUT OVERLAP « 2 » over the touchable « Kick, Step 10 Add or remove empty » (3 x 20 dp)
+#64 LAYOUT OVERLAP « 3 » over the touchable « Kick, Step 12 Add or remove empty » (9 x 20 dp)
+#64 LAYOUT OVERLAP « 4 » over the touchable « Kick, Step 13 Add or remove empty » (9 x 20 dp)
+#64 LAYOUT OVERLAP « 5 » over the touchable « Kick, Step 15 Add or remove empty » (5 x 20 dp)
+#64 LAYOUT OVERLAP « 6 » over the touchable « Kick, Step 16 Add or remove empty » (9 x 20 dp)
+#64 LAYOUT OVERLAP « Listen » over the touchable « Redo » (32 x 20 dp)
+#64 LAYOUT OVERLAP « My turn! » over the touchable « Tempo: 124 beats per minute Change the t » (16 x 20 dp)
+#64 LAYOUT CONTRAST « 3 » 4.09:1 (needs 4.5:1, 12 sp)
+#64 LAYOUT CONTRAST « 4 » 3.88:1 (needs 4.5:1, 12 sp)
+#64 > touche 240 1293
+#64 DOIGT padlive_challenge_listen « Listen »
+#65 ROUTE padlive | MODE simple | EMPREINTE dbfac65ee4 | project=p-65e194b3 no tuto
+#65 SON Son : l'exemple du tuto joue (encore 2 s) ; défi « Boum boum » (exemple en cours) : pulsation ~120 BPM.
+#65 LAYOUT OVERLAP « ? » over « Challenge 1 · Boom boom » (7 x 15 dp)
+#65 LAYOUT OVERLAP « Challenge 1 · Boom boom » over the touchable « Collapse » (148 x 20 dp)
+#65 LAYOUT OVERLAP « Challenge 1 · Boom boom » over the touchable « What is “Step”? » (29 x 20 dp)
+#65 LAYOUT OVERLAP « Played at 120 BPM: a challenge goes from 80 to 120. » over the touchable « Collapse » (148 x 6 dp)
+#65 LAYOUT OVERLAP « Played at 120 BPM: a challenge goes from 80 to 120. » over the touchable « What is “Step”? » (29 x 6 dp)
+#65 LAYOUT OVERLAP « Listen closely… watch the pads light up. » over the touchable « Kick, Step 1 Add or remove empty » (64 x 20 dp)
+#65 LAYOUT OVERLAP « Listen closely… watch the pads light up. » over the touchable « Kick, Step 2 Add or remove empty » (64 x 20 dp)
+#65 LAYOUT OVERLAP « Listen closely… watch the pads light up. » over the touchable « Kick, Step 3 Add or remove empty » (65 x 20 dp)
+#65 LAYOUT OVERLAP « Listen closely… watch the pads light up. » over the touchable « Kick, Step 4 Add or remove empty » (54 x 20 dp)
+#65 LAYOUT OVERLAP « Tap: A2 · Clap » over the touchable « Kick, Step 1 Add or remove empty » (64 x 16 dp)
+#65 LAYOUT OVERLAP « Tap: A2 · Clap » over the touchable « Kick, Step 2 Add or remove empty » (23 x 16 dp)
+#65 LAYOUT OVERLAP « My turn! » over the touchable « Play the song Play the song » (41 x 20 dp)
+#65 LAYOUT CONTRAST « 3 » 3.48:1 (needs 4.5:1, 12 sp)
+#65 LAYOUT CONTRAST « 4 » 4.09:1 (needs 4.5:1, 12 sp)
+#65 > touche 828 891
+#65 DOIGT padlive_challenge_close
+#66 ROUTE padlive | MODE simple | EMPREINTE 2fbb94ca2e | project=p-65e194b3 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Clap » over the touchable « Kick loop, loop, ready, pad A1 » (32 x 5 dp)
+#66 > touche 51 45
+#66 DOIGT padlive_back
+#67 ROUTE launch | MODE simple | EMPREINTE 0095e1f8aa | project=p-65e194b3 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 450 1284
+#67 DOIGT launch_voice « Record my voice or guitar »
+#68 ROUTE audio_tracks | MODE simple | EMPREINTE 38a68a3198 | project=p-b5e00ce5 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 450 616
+#68 DOIGT audio_add «   Audio track »
+#69 ROUTE audio_tracks | MODE simple | EMPREINTE a55e050ef2 | project=p-b5e00ce5 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 85 180
+#69 DOIGT remix_back «  My song »
+#70 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4ab5a3e555 | project=p-b5e00ce5 no tuto
+#70 SON Son : rien ne joue.
+#70 > retour
+#70 RETOUR
+#71 ROUTE launch | MODE simple | EMPREINTE 16b77a304d | project=p-b5e00ce5 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 450 807
+#71 DOIGT launch_remix « Remix »
+#72 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 25edb71ce4 | project=p-b5e00ce5 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 450 316
+#72 DOIGT remix_pick « Choose a song »
+#73 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE f7cc338cd2 | project=p-b5e00ce5 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « Then the app splits your song into drums, bass, vocals and the rest: everything you need for your remix. » 1.94:1 (needs 4.5:1, 14 sp)
+#73 > touche 259 880
+#73 DOIGT remix_model_ask_later « Later »
+#74 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 25edb71ce4 | project=p-b5e00ce5 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 66 36
+#74 DOIGT remix_home_back «  Back »
+#75 ROUTE launch | MODE simple | EMPREINTE 16b77a304d | project=p-b5e00ce5 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 450 495
+#75 DOIGT launch_new « New song »
+#76 ROUTE dialogue:new_project | MODE simple | EMPREINTE f02b615129 | project=p-b5e00ce5 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 450 1021
+#76 DOIGT start_others « Other ways to start »
+#77 ROUTE dialogue:new_project | MODE simple | EMPREINTE 8b494c7757 | project=p-b5e00ce5 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 450 1302
+#77 DOIGT quick_family_Techno « Techno »
+#78 ROUTE dialogue:new_project | MODE simple | EMPREINTE 6fae2d553a | project=p-b5e00ce5 no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 450 1200 450 300
+#78 DOIGT quick_family_calm « Calm (Chill, Lo-fi) »
+#79 ROUTE dialogue:new_project | MODE simple | EMPREINTE 1880fa6bb8 | project=p-b5e00ce5 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 450 904
+#79 DOIGT starter_starter « Starter beat »
+#80 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f75ff2605f | project=p-e7827348 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 855 42
+#80 DOIGT top_play « Play this part »
+#81 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b76c4c25e8 | project=p-e7827348 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > retour
+#81 RETOUR
+#82 ROUTE launch | MODE simple | EMPREINTE 54ac26c471 | project=p-e7827348 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 804 1395
+#82 DOIGT scroll_hint « ↓ 2 more »
+#83 ROUTE launch | MODE simple | EMPREINTE d50cf63ead | project=p-e7827348 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 450 1392
+#83 DOIGT launch_learn « I'm learning »
+#84 ROUTE dialogue:mode_step | MODE simple | EMPREINTE ce2ca92810 | project=p-e7827348 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « Your last choice » 3.70:1 (needs 4.5:1, 13 sp)
+#84 > touche 450 945
+#84 DOIGT mode_card_simple « Simple »
+#85 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 0d947c4b54 | project=p-e7827348 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 450 253
+#85 DOIGT tuto_style_techno « Techno »
+#86 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4dac278c0f | project=p-211803bd tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#86 SON Son : rien ne joue.
+#86 LAYOUT TARGET « ▸ Why? » 572 x 20 dp (touch 572 x 48)
+#86 > touche 450 1125
+#86 DOIGT tuto_listen «  Listen to the example »
+#87 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6bfd5989d4 | project=p-211803bd tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#87 SON Son : l'exemple du tuto joue (encore 7 s).
+#87 > retour
+#87 RETOUR
+#88 ROUTE launch | MODE simple | EMPREINTE 36430a7473 | project=p-211803bd tuto=techno/Facile active=true step=ref done=2 chapters=15 playing=false
+#88 SON Son : l'exemple du tuto joue (encore 6 s).
+#88 > attends 3
+#89 ROUTE launch | MODE simple | EMPREINTE 2a0b0d78a9 | project=p-211803bd tuto=techno/Facile active=true step=ref done=2 chapters=15 playing=false
+#89 SON Son : l'exemple du tuto joue (encore 2 s).
+#89 > touche 450 294
+#89 DOIGT launch_continue « Keep going »
+#90 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a432b82a10 | project=p-211803bd tuto=techno/Facile active=true step=ref done=2 chapters=15 playing=false
+#90 SON Son : l'exemple du tuto joue (encore 1 s).
+#90 > attends 3
+#91 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 97c5f0480d | project=p-211803bd tuto=techno/Facile active=true step=ref done=2 chapters=15 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 450 1125
+#91 DOIGT tuto_listen «  Listen to the example »
+#92 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 25b477a1df | project=p-211803bd tuto=techno/Facile active=true step=ref done=2 chapters=15 playing=false
+#92 SON Son : l'exemple du tuto joue (encore 7 s).
+#92 > retour
+#92 RETOUR
+#93 ROUTE launch | MODE simple | EMPREINTE 36430a7473 | project=p-211803bd tuto=techno/Facile active=true step=ref done=2 chapters=15 playing=false
+#93 SON Son : l'exemple du tuto joue (encore 6 s).
+#93 > fin
+#93 BENCH-VERDICT ok where=seat.fin
+#93 FIN : fin

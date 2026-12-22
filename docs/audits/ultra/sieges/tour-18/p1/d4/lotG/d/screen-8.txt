@@ -1,0 +1,17 @@
+Écran 8 (540x1170)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 498,54
+texte « Schritt 1: Wähl einen Stil » @ 168,78
+texte « Dieser Song wird im Modus Einfach sein. » @ 180,132
+bouton « Ändern » @ 429,132
+bouton « Retro-Techno Techno · 128 BPM Die belgischen und holländischen Raves von 1991: ein riesiger, heulender Synth (der „Hoover“) loopt über einer trockenen 909. Zur Orientierung: T99 – Anasthasia (1991) » [coupé] @ 270,197
+bouton « Acidcore Techno · 185 BPM Acid Hardcore: Die 303 tobt über einer verzerrten Gabber-Kick mit 185 BPM. Sie spielt fast jeden Step, springt Oktaven, und ihr Filter öffnet und schließt sich den ganzen Track über. Zur Orientierung: Confusion A – Out of World (1997) » @ 270,331
+icône ▶ @ 57,283
+bouton « Trance Techno · 138 BPM Euphorische elektronische Musik: strahlende Akkorde in schnellen kleinen Schlägen und eine Melodie, die Gänsehaut macht. Zur Orientierung: Tiësto – Adagio for Strings (2005) » @ 270,529
+icône ▶ @ 57,481
+bouton « Minimal Techno · 128 BPM Feiner, hypnotischer Techno: präzise kleine Klicks, ein dezenter Bass und Loops, die sich in kleinen Schritten ändern. Zur Orientierung: Ricardo Villalobos – Fizheuer Zieheuer (2006) » @ 270,727
+icône ▶ @ 57,679
+bouton « Gabber Techno · 175 BPM Hardcore aus Rotterdam, der schnellste von allen: eine extrem verzerrte Kick, die auch den Bass spielt, und schrille Sirenen. Zur Orientierung: Rotterdam Termination Source – Poing (1992) » @ 270,925
+icône ▶ @ 57,877
+bouton (disque) « House 9 Stile » ⌄ [état « geschlossen »] @ 270,1072
+bouton (enceinte) « Bass Music 7 Stile » ⌄ [coupé, état « geschlossen »] @ 270,1148

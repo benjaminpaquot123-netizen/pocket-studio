@@ -1,0 +1,72 @@
+Écran 65 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Vocals 2 Spuren » [coupé] @ 77,186
+onglet « Remix Trennen » @ 209,186
+bouton « Synth » ⋮ @ 358,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Teil: A » @ 52,249
+bouton « Tastatur » [sélectionné] @ 85,324
+bouton « Noten » @ 216,324
+icône (poubelle et traits) «  Leeren » @ 500,324
+texte « Dein Take: 5 Noten » @ 128,405
+bouton « Behalten » @ 108,474
+bouton « In den Takt rücken » @ 294,474
+bouton « Nochmal » @ 479,474
+icône − @ 347,606
+icône + @ 510,606
+texte « Oktave 4 » @ 428,606
+titre « TASTATUR » @ 140,606
+bouton « ? » @ 217,606
+bouton « Akkorde » @ 109,690
+bouton « Akkord-Pads » @ 277,690
+bouton « 2 Oktaven » [sélectionné] @ 118,774
+bouton « 1 Oktave » @ 270,774
+bouton « Tonleiter » @ 417,774
+bouton « C » [coupé] @ 60,888
+bouton @ 77,888
+bouton [coupé] @ 96,888
+bouton @ 113,888
+bouton [coupé] @ 132,888
+bouton [coupé] @ 168,888
+bouton @ 185,888
+bouton [coupé] @ 204,888
+bouton @ 221,888
+bouton [coupé] @ 240,888
+bouton @ 257,888
+bouton [coupé] @ 276,888
+bouton « C » [coupé] @ 312,888
+bouton @ 329,888
+bouton [coupé] @ 348,888
+bouton @ 365,888
+bouton [coupé] @ 384,888
+bouton [coupé] @ 420,888
+bouton @ 437,888
+bouton [coupé] @ 456,888
+bouton @ 473,888
+bouton [coupé] @ 492,888
+bouton @ 509,888
+bouton [coupé] @ 528,888
+bouton (boussole) « Guide  · Mach einen zweiten Teil 29 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 150,1062
+icône ↷ « Wiederholen » [désactivé] @ 253,1062
+bouton ▶ « der Song » @ 347,1062
+texte « 120 Tempo » @ 441,1062
+icône (trois points reliés) « Teilen » @ 536,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

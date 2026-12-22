@@ -1,0 +1,15 @@
+Écran 35 (1200x540)
+texte « Cambia il suono » @ 210,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Da mettere sul pad B8 » @ 185,69
+bouton (cotillons) « Festa 22 suoni » › [coupé] @ 600,122
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 320,186
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad B8. » @ 363,225
+titre « PACK DI SUONI » @ 225,326
+bouton « ? » @ 326,326
+texte « Da scaricare solo se vuoi; ogni pack si può eliminare per liberare spazio. » @ 433,373
+bouton (nuage et flèche) «  Scarica tutto (84 pack, 337,9 MB) » @ 600,435
+texte « 808 moderni » @ 175,506
+bouton « Scarica » [coupé] @ 1022,514
+texte « 72 suoni · 2 MB » [coupé] @ 172,532

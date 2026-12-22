@@ -1,0 +1,6 @@
+Écran 105 (1035x1243)
+texte « Keep this sound » @ 271,506
+champ « Sound name » contenu « My sound 1 » @ 517,603
+icône ✕ @ 865,610
+texte « Cancel » @ 746,724
+texte « Keep » @ 856,724

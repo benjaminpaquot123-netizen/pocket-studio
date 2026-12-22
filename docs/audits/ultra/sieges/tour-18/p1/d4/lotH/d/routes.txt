@@ -1,0 +1,12 @@
+launch
+rhythm/tab_Sons
+mixer/tab_Mix
+acid/tab_Sons
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« 曲をシェア · はじめてのビート-ループ-ストリーミング-2 »
+dialogue:share_bilan
+dialogue:my_exports
+dialogue:« 曲をシェア · はじめてのビート-ループ-クラブ-20261 »
+session/tab_Structure
+dialogue:« 曲をシェア · はじめてのビート-曲-ストリーミング-202 »

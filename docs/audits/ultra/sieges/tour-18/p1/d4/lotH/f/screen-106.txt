@@ -1,0 +1,5 @@
+Écran 106 (1200x540)
+texte « Annullare la ripresa? » @ 558,189
+texte « Annulla cancella la tua perf (0:16) dal brano. » @ 599,252
+texte « Tieni » @ 615,339
+texte « Sì, annulla » @ 745,339

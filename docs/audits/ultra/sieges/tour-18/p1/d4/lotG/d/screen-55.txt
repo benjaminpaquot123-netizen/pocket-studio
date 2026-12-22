@@ -1,0 +1,30 @@
+Écran 55 (540x1170)
+icône (dossier ouvert) ✓ « Minimal » @ 152,42
+bouton « Pro » @ 334,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 BPM » @ 46,123
+icône (flèches en boucle) « Build-up im Loop Takt 3/4 » @ 211,123
+bouton (flèches en boucle) [état « aus »] @ 414,123
+bouton « ? » @ 495,123
+bouton (drapeau) « Mein erster Song, mit dem Guide Seine ersten Karten, vom Stil bis zum Teilen » › [coupé] @ 270,204
+bouton (livre ouvert) « Musikbegriffe zum Anhören Jedes Wort mit einem Klangbeispiel » › @ 270,344
+bouton (roue dentée) « Einstellungen Sprache, Design, Größe, Sound, einfacher Modus » › @ 270,510
+bouton (interrupteur) « In den einfachen Modus wechseln Fünf Tabs: Mein Song, Rhythmus, Tastatur, Mix, Teilen » › @ 270,695
+bouton (touches de piano) › « MIDI-Keyboard Keyboard anschließen, Regler anlernen » [coupé] @ 270,827
+bouton (boussole) « Guide  · Nimm eine Melodie auf 31 % » ⌃ [état « eingeklappt »] @ 270,880
+icône (dossier ouvert) « Songs » @ 48,953
+icône ↶ « Rückgängig » @ 135,953
+icône ↷ « Wiederholen » [désactivé] @ 214,953
+bouton ■ « der Song » @ 306,953
+texte « 128 Tempo » @ 407,953
+icône (trois points reliés) « Teilen » @ 494,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mehr » [sélectionné] @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

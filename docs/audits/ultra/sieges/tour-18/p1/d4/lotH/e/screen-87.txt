@@ -1,0 +1,42 @@
+Écran 87 (540x1170)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 90  Tempo » @ 75,114
+icône « A mesure 1/4 » ▾ @ 232,114
+bouton « ? » @ 495,114
+icône ← «  Mon morceau » @ 111,180
+texte « Ma voix » @ 262,180
+icône « Partie : A » ▾ @ 82,252
+curseur [coupé, état « 0,00 s », à 0 %, poignée @ 48,301] @ 270,301
+texte « Fondu à la fin » @ 237,357
+texte « 0,01 s » @ 465,357
+curseur [état « 0,01 s », à 0 %, poignée @ 50,420] @ 270,420
+texte « Décaler la prise » @ 244,483
+texte « 0 ms » @ 472,483
+bouton « −50 » @ 96,546
+bouton « −5 » @ 212,546
+bouton « +5 » @ 328,546
+bouton « +50 » @ 444,546
+texte « « − » : plus tôt, « + » : plus tard (en millisecondes). » @ 270,621
+bouton + «   Piste audio » @ 270,723
+texte « Astuce : mesure la latence une fois (Plus › Latence) pour que tes prises tombent pile sur le temps. » @ 270,801
+bouton (boussole) « Guide  · Ajoute une basse 17 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 90 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+bouton ✓ @ 270,42
+texte « Annuler » @ 457,42
+texte « Piste « Voix 2 » supprimée. » @ 233,42
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

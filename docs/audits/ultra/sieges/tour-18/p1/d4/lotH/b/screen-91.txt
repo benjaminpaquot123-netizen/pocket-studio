@@ -1,0 +1,54 @@
+Écran 91 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône « Part: A » ▾ @ 70,180
+bouton « Studio kick FX » @ 123,270
+bouton « Kick 2 » @ 341,270
+bouton « Snare » @ 559,270
+bouton « Rumble FX » @ 777,270
+bouton « Clap FX » @ 123,348
+bouton « Hi-hat L 30 » @ 341,348
+bouton « Open hi-hat R 30 » @ 559,348
+bouton « Low tom » @ 777,348
+bouton « Mid tom R 45 » @ 123,426
+bouton « High tom » @ 341,426
+bouton « Rim FX R 50 » @ 559,426
+bouton « Cowbell » @ 777,426
+bouton « Cymbal R 40 » @ 123,504
+bouton « Shaker L 50 » @ 341,504
+bouton « Conga » @ 559,504
+bouton « Zap » @ 777,504
+bouton « Kit: Studio » ▾ @ 110,588
+bouton ● «  Record my pads » @ 353,588
+icône (chronomètre) «  1 » @ 547,588
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 742,588
+bouton « All pads » [coupé] @ 791,699
+icône (liste) « Chapters » @ 759,768
+texte « The song's speed and colour Chapter 1/15 · Step 1/3 · Easy » @ 366,768
+icône ⌄ @ 843,768
+image (rond coché) @ 36,846
+texte « Listen to a clip of a finished techno song: the Intro, the bass coming in, then the Drop. A kick on every beat, that never stops: that's what you're going to build. » @ 469,885
+bouton « Put the Techno kit's sounds on the pads » @ 403,996
+texte « Later » @ 826,996
+texte « ▸ Why? » @ 450,1062
+bouton ▶ «  Listen to the example » @ 450,1125
+icône ← «  Previous » [désactivé] @ 101,1209
+icône « Next  » → @ 820,1209
+icône ↶ « Undo » [désactivé] @ 124,1293
+image ↷ @ 284,1283
+bouton ▶ « the song » @ 444,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

@@ -1,0 +1,4 @@
+Écran 23 (540x1170)
+texte « Dans quel morceau ? » @ 216,459
+icône (dossier ouvert) « Remix morceau ouvert · 120 BPM » @ 270,567
+icône ← «  Retour » @ 435,699

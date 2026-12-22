@@ -1,0 +1,85 @@
+Écran 84 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,183
+onglet « Acid 303 Acid loop » [sélectionné] @ 225,183
+onglet « Vocals Microphone » @ 395,183
+onglet « Remix Split » @ 548,183
+bouton « Trance lead » @ 697,183
+bouton + «  Track » @ 870,183
+texte « Part: A » @ 55,243
+texte « Acid 303 » @ 96,303
+bouton (étincelles) « Make me a pattern » @ 263,405
+texte « Density » @ 238,477
+texte « 80% » @ 459,477
+curseur [état « 80% », à 80 %, poignée @ 392,543] @ 263,543
+titre « BASS LINE · ROOT C » @ 211,678
+bouton « ? » @ 319,678
+bouton « C D E » [sélectionné] @ 432,678
+texte « Length » @ 74,762
+bouton « 1 bar » [sélectionné] @ 163,762
+bouton « 2 » @ 257,762
+bouton « 3 » @ 338,762
+bouton « 4 » @ 419,762
+bouton « 8 » @ 78,834
+bouton « C ↑ » [coupé] @ 67,900
+bouton « – » [coupé] @ 123,900
+bouton « – » [coupé] @ 179,900
+bouton « D# ↑ » [coupé] @ 235,900
+bouton « D# ↑ » [coupé] @ 291,900
+bouton « C » [coupé] @ 347,900
+bouton « – » [coupé] @ 403,900
+bouton « – » [coupé] @ 459,900
+titre « STEP 1 » @ 630,342
+bouton « ? » @ 688,342
+bouton (cadenas) « Lock » @ 925,342
+texte « C ↑ » @ 581,410
+bouton « C » @ 581,514
+bouton « C# » @ 613,484
+bouton « D » @ 644,514
+bouton « D# » @ 677,484
+bouton « E » @ 708,514
+bouton « F » @ 771,514
+bouton « F# » @ 803,484
+bouton « G » @ 834,514
+bouton « G# » @ 866,484
+bouton « A » @ 897,514
+bouton « A# » @ 930,484
+bouton « B » @ 961,514
+bouton « Note » [sélectionné] @ 599,634
+bouton « Accent » @ 717,634
+bouton « Slide » @ 837,634
+texte « Octave (Down ↓ / Up ↑) » @ 685,718
+icône − @ 857,718
+icône + @ 957,718
+texte « +1 » @ 907,718
+icône − @ 870,802
+icône + @ 957,802
+texte « Root note » @ 692,802
+texte « C » @ 913,802
+bouton ● «  Record the knobs » [coupé] @ 621,898
+icône (chronomètre) «  1 » [coupé] @ 771,898
+bouton (horloge et flèche) «  Keep what I just played » [désactivé, coupé] @ 922,898
+bouton (boussole) « Guide  · Make a second part 28 % » ⌃ [état « folded »] @ 517,955
+icône (dossier ouvert) « Songs » @ 48,1027
+icône ↶ « Undo » @ 222,1027
+icône ↷ « Redo » [désactivé] @ 389,1027
+bouton ▶ « the song » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Share » @ 904,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

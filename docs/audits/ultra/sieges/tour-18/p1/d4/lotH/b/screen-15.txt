@@ -1,0 +1,5 @@
+Écran 15 (900x1509)
+texte « Song name » @ 337,623
+champ « Song name 0/40 » contenu «  » @ 450,736
+texte « Cancel » @ 507,874
+texte « OK » [désactivé] @ 616,874

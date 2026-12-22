@@ -1,0 +1,63 @@
+Écran 3 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Część: A » ▾ @ 80,180
+bouton « Kick » @ 84,276
+bouton « Kick 2 » @ 224,276
+bouton « Werbel » @ 364,276
+bouton « Werbel 2 » @ 504,276
+bouton « Clap » @ 84,366
+bouton « Hi-hat » @ 224,366
+bouton « Otwarty hi-hat » @ 364,366
+bouton « Niski tom » @ 504,366
+bouton « Średni tom » @ 84,456
+bouton « Wysoki tom » @ 224,456
+bouton « Rim » @ 364,456
+bouton « Cowbell » @ 504,456
+bouton « Talerz » @ 84,546
+bouton « Shaker » @ 224,546
+bouton « Conga » @ 364,546
+bouton « Zap » @ 504,546
+bouton « Zestaw: Klasyczny » ▾ @ 153,635
+texte « Pady grają dźwięk, komórki trzymają uderzenia. Przytrzymaj: zmień dźwięk. » @ 435,634
+bouton ● «  Nagraj moje pady » @ 202,723
+icône (chronomètre) «  1 » @ 442,723
+icône (horloge et flèche) [désactivé] @ 534,723
+titre « KROKI: KICK » @ 152,830
+bouton « ? » @ 240,830
+bouton « Wszystkie pady » @ 440,831
+bouton « 1 » [état « pusty »] @ 70,914
+bouton [état « pusty »] @ 133,914
+bouton [état « pusty »] @ 197,915
+bouton [état « pusty »] @ 261,915
+bouton « 2 » [état « pusty »] @ 325,915
+bouton [état « pusty »] @ 389,915
+bouton [état « pusty »] @ 453,915
+bouton [état « pusty »] @ 517,915
+bouton « 3 » [état « pusty »] @ 70,992
+bouton [état « pusty »] @ 133,992
+bouton [état « pusty »] @ 197,992
+bouton [état « pusty »] @ 261,992
+bouton « 4 » [état « pusty »] @ 325,992
+bouton [état « pusty »] @ 389,992
+bouton [état « pusty »] @ 453,992
+bouton [état « pusty »] @ 517,992
+icône ↶ « Cofnij » [désactivé] @ 49,1062
+image ↷ @ 133,1052
+bouton ▶ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 5 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

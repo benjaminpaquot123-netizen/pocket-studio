@@ -1,0 +1,6 @@
+Écran 33 (900x1509)
+texte « Welcome to BenStudio » @ 211,619
+texte « Make music with your device: beats, an Acid 303, a synth, and even remixes of your favourite songs. » @ 450,694
+texte « Everything saves itself, with every move. » @ 260,766
+texte « Skip » @ 73,874
+bouton « Next » @ 809,874

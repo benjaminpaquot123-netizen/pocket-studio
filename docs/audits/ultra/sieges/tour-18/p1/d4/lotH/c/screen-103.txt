@@ -1,0 +1,51 @@
+Écran 103 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ■ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A w pętli takt 4/8 » [désactivé] @ 253,114
+bouton « ? » @ 543,114
+bouton « ■ Stop » [sélectionné] @ 366,192
+texte « Miks » @ 57,193
+texte «  · Mój projekt 1 » @ 168,193
+bouton « ? » @ 262,192
+bouton « ? » @ 445,192
+bouton « ↺ Wszystko od nowa » @ 151,273
+texte « Twoja kolej: podgłośnij to, co ma być słychać, przycisz to, co przeszkadza. Dotknij ▶, by posłuchać ścieżki osobno. » @ 297,378
+texte « Perkusja » @ 75,486
+curseur [état « Normalnie », à 80 %, poignée @ 75,580] @ 75,663
+texte « Normalnie » @ 75,820
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 58,880
+bouton ▶ @ 109,870
+texte « Acid 303 » @ 198,486
+curseur [état « Normalnie », à 80 %, poignée @ 198,580] @ 198,663
+texte « Normalnie » @ 198,820
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 181,880
+bouton ▶ @ 232,870
+texte « Lead trance » @ 321,486
+curseur [état « Normalnie », à 80 %, poignée @ 321,580] @ 321,663
+texte « Normalnie » @ 321,820
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 304,880
+bouton ▶ @ 355,870
+texte « Moja melodia » @ 444,486
+curseur [état « Normalnie », à 80 %, poignée @ 444,580] @ 444,663
+texte « Normalnie » @ 444,820
+bouton (haut-parleur et ondes) [allumé, état « wł. »] @ 427,880
+bouton ▶ @ 478,870
+bouton › @ 546,689
+bouton (boussole) « Przewodnik  · Dodaj bit 9 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « utwór » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

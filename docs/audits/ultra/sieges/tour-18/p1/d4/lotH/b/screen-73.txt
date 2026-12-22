@@ -1,0 +1,7 @@
+Écran 73 (900x1509)
+texte « First, the separation model » @ 296,616
+texte « To separate a song, the app first downloads its model: 174 MB, only once. » @ 433,679
+texte « Then the app splits your song into drums, bass, vocals and the rest: everything you need for your remix. » @ 450,736
+texte « You're not on Wi-Fi: these 174 MB will come out of your mobile data. » @ 405,793
+texte « Later » @ 259,880
+bouton « Choose the song, then download the model » @ 575,880

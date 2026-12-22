@@ -1,0 +1,39 @@
+Écran 23 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 434,42
+bouton « بسيط » @ 208,42
+icône ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+icône (flèches en boucle) « لازمة تكرار المازورة 5/8 » @ 297,144
+bouton « 84  السرعة » @ 512,144
+bouton (flèches en boucle) [allumé, état « يعمل »] @ 126,144
+bouton « ? » @ 45,144
+bouton « اللحن لحن مفلتر » @ 147,275
+bouton « لحن مضاد فيبرافون FM » [coupé] @ 34,275
+bouton « باد Nappe 1 · Sélection Drill » @ 420,275
+image ← @ 605,276
+image → @ 10,276
+icône (flèches en boucle) « الجزء: C · لازمة » ▾ @ 450,386
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 308,478
+texte « تسجيلك: 4 نوتات » @ 453,609
+bouton « ✓ ضبط على الإيقاع » @ 307,729
+bouton « حفظ » @ 503,729
+bouton « إعادة » @ 112,729
+bouton « كما عُزف » @ 496,851
+bouton « 50% » @ 331,851
+bouton « 75% » @ 185,851
+bouton « 100% » [sélectionné] @ 504,923
+bouton (boussole) « المرشد  · الطبل الكبير («البوم») 38 % » ⌃ [état « مطويّ »] @ 308,992
+icône ↶ « تراجع » @ 542,1087
+image ↷ @ 432,1059
+bouton ▶ « الأغنية » @ 316,1088
+texte « 84 السرعة » @ 192,1087
+icône ⋮ « المزيد » @ 74,1087
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 309,1229
+onglet (lignes et note) « أغنيتي » @ 559,1229
+onglet (quatre carrés) « الإيقاع » @ 434,1229
+onglet (curseurs) « المكس » @ 183,1229
+onglet (trois points reliés) « مشاركة » @ 57,1229
+texte « وضع الملاحظات » @ 449,1341
+texte « ●  REC » @ 238,1341
+texte « ✎  دوّن » @ 133,1341
+texte « ⋯ » @ 48,1341

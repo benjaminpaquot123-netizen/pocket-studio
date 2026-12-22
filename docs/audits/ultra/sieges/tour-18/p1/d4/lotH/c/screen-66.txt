@@ -1,0 +1,67 @@
+Écran 66 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » @ 95,186
+bouton « Moja melodia trance » ⋮ @ 298,186
+icône ♪ « Dźwięk » @ 486,186
+bouton + «  Ścieżka » [coupé] @ 565,186
+image → @ 577,187
+icône « Część: A » ▾ @ 80,264
+bouton ● «  Nagraj moją melodię » @ 175,338
+icône (chronomètre) «  1 » @ 387,338
+icône (horloge et flèche) [désactivé] @ 479,334
+bouton « ? » @ 548,334
+bouton « ⬚ Zaznacz » [coupé, sélectionné] @ 51,451
+bouton « Zobacz wszystko » @ 185,451
+texte « − » @ 415,451
+texte « + » @ 502,451
+texte «   Zoom » @ 340,451
+texte « − » @ 141,532
+texte « + » @ 317,532
+texte « Pętla » @ 65,532
+texte « 8 taktów » @ 229,532
+texte «   Nuta » @ 397,532
+bouton « 1/16 » @ 477,532
+bouton « 1/8 » [coupé] @ 538,532
+texte « Wszystko » @ 173,613
+texte « Brak » @ 288,613
+texte « ▲ ½ tonu » @ 402,613
+texte « ▼ ½ tonu » [coupé] @ 509,613
+texte « 4 nuty » @ 71,613
+texte « Duplikuj » @ 103,688
+texte « Kopiuj » @ 219,688
+texte « Wklej takt 8 » @ 352,688
+texte « Wyrównaj do rytmu » [coupé] @ 490,688
+texte « takt » @ 69,745
+bouton « 1 » @ 124,757
+bouton « 2 » @ 180,757
+bouton « 3 » @ 236,757
+bouton « 4 » @ 292,757
+bouton « 5 » @ 348,757
+bouton « 6 » @ 404,757
+bouton « 7 » @ 460,757
+bouton « 8 » @ 516,757
+dessin « G♭4 » @ 69,820
+dessin « F4 » @ 69,880
+dessin « E4 » @ 69,940
+dessin « E♭4 » @ 69,998
+dessin « Siatka nut: 28 nut » [coupé] @ 321,908
+icône ↶ « Cofnij » @ 49,1062
+image ↷ @ 133,1052
+bouton ▶ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 9 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

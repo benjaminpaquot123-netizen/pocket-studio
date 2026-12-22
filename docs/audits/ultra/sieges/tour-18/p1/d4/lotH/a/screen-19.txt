@@ -1,0 +1,14 @@
+Écran 19 (616x1371)
+icône ← @ 54,48
+texte « Nuovo brano » @ 344,48
+image ♪ @ 0,0
+bouton (étincelles) « Phonk 130 BPM · 3 min 10 Il suono dei video di drift: una melodia di cowbell in loop, una 808 distorta che ringhia e una batteria che picchia forte.  Crea il brano » @ 308,219
+icône (curseurs) « Regola prima di creare » @ 192,302
+bouton (étincelles) « Boom bap 92 BPM · 2 min 50 Il rap old school di New York: un loop di piano jazz, una cassa rotonda, un rullante che schiocca e un groove che dondola.  Crea il brano » @ 308,474
+icône (curseurs) « Regola prima di creare » @ 192,557
+bouton (étincelles) « Grime 140 BPM · 3 min Il rap elettronico di Londra, veloce e crudo: una batteria secca piena di buchi, un basso quadro che ringhia e piccoli accordi gelidi.  Crea il brano » @ 308,729
+icône (curseurs) « Regola prima di creare » @ 192,812
+bouton (étincelles) « Jersey club 140 BPM · 3 min La musica da ballo del New Jersey, star di TikTok: cinque colpi di cassa che rimbalzano, piccoli pezzetti di voce ripetuti e tanta energia.  Crea il brano » @ 308,984
+icône (curseurs) « Regola prima di creare » @ 192,1067
+bouton (étincelles) « Lo-fi hip-hop 84 BPM · 3 min L'hip-hop morbidissimo dei video “Lofi Girl”, perfetto per studiare: accordi jazz al piano elettrico, una batteria ovattata e il crepitio di un vecchio vinile.  Crea il brano » @ 308,1238
+icône (curseurs) « Regola prima di creare » @ 192,1322

@@ -1,0 +1,53 @@
+Écran 45 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 90  BPM » @ 65,114
+icône (flèches en boucle) « B en boucle mes. 1/1 » ▾ @ 249,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Ligne du temps » @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+icône ▶ [coupé] @ 78,239
+texte « A · Partie 1 1 mes. » [coupé] @ 206,239
+icône − [désactivé, coupé] @ 334,233
+texte « × 1 » [coupé] @ 400,225
+icône + [coupé] @ 466,233
+icône ⋮ [coupé] @ 538,233
+icône ▶ @ 78,317
+texte « B · Partie 2 1 mes. » @ 206,317
+icône − [désactivé] @ 334,317
+icône + @ 466,317
+icône ⋮ @ 538,317
+texte « × 1 » @ 400,317
+texte « Ajouter : » @ 83,386
+bouton « + A » @ 96,449
+bouton « + B » @ 212,449
+bouton « + Nouvelle partie (copie de B) » @ 230,530
+bouton « + Nouvelle partie vide » @ 190,611
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 308,686
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 308,761
+titre « RÉGLAGES DU MORCEAU » @ 308,827
+texte « À la fin : » @ 82,893
+bouton « s'arrêter » [sélectionné] @ 202,893
+bouton « recommencer » @ 374,893
+bouton « suivre le morceau » [sélectionné] @ 359,977
+texte « Pendant la lecture : » @ 137,977
+bouton « rester sur ma partie » [coupé] @ 166,1036
+bouton (boussole) « Guide  · Ajoute une mélodie 27 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » @ 246,1155
+bouton ▶ « le morceau » @ 349,1155
+texte « 90 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

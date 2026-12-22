@@ -1,0 +1,28 @@
+Écran 4 (1035x1243)
+dessin @ 518,36
+texte « Sound of: Synth » @ 191,108
+texte « Close » @ 926,108
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 339,172
+icône ← @ 98,237
+texte « Basses » @ 554,237
+bouton (vagues) (dents de scie) « Round bass Saw · sustained » @ 287,328
+bouton (vagues) (zigzag) « Sub bass Triangle · sustained » @ 749,328
+bouton (vagues) (dents de scie) « Reese bass Saw · sustained » @ 287,427
+bouton (vagues) (dents de scie) « Modern reese Saw · 5 voices · sustained » @ 749,427
+bouton (vagues) (dents de scie) « Wobble bass Saw · sustained » @ 287,526
+bouton (vagues) (dents de scie) « Talking bass Saw · sustained » @ 749,526
+bouton (vagues) (dents de scie) « Growl bass Saw · 3 voices · sustained » @ 287,625
+bouton (vagues) (dents de scie) « DnB reese Saw · 3 voices · sustained » @ 749,625
+bouton (vagues) (créneaux) « Riddim bass Square · sustained » @ 287,724
+bouton (vagues) (dents de scie) « Neuro bass Saw · 3 voices · sustained » @ 749,724
+bouton (vagues) (zigzag) « Pure sub Triangle · sustained » @ 287,823
+bouton (vagues) (dents de scie) « Rolling bass Saw · sustained » @ 749,823
+bouton (vagues) (dents de scie) « Pluck bass Saw · short » @ 287,922
+bouton (vagues) (zigzag) « Synth 808 Triangle · sustained » @ 749,922
+bouton (vagues) (zigzag) « Donk Triangle · short » @ 287,1021
+bouton (vagues) (zigzag) « Warm sub Triangle · sustained » @ 749,1021
+bouton (dé) « Random » @ 287,1113
+bouton ★ « Keep this sound » @ 749,1113
+texte « “Keep this sound” saves it to your favourites, for all your projects. » @ 358,1174
+titre « REAL INSTRUMENTS » @ 184,1215
+texte « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » [coupé] @ 503,1241

@@ -1,0 +1,9 @@
+lang=ar
+device=phone411
+font=200
+mode=simple
+theme=daltonien
+gestes.max=120
+mission=mon-morceau
+timeout.minutes=30
+niveau=2

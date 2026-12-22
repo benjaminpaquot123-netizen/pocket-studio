@@ -1,0 +1,15 @@
+Écran 27 (1200x540)
+texte « Cambia il suono » @ 129,93
+texte « Chiudi » @ 1112,106
+texte « sul pad B8 » @ 85,124
+onglet (éclair) « Stab e hoover » [sélectionné] @ 141,181
+onglet ◎ « Kick » @ 314,181
+onglet ○ « Rullanti » @ 455,181
+onglet (main) « Clap » @ 597,181
+onglet (points en rond) « Hi-hat chiusi » @ 766,181
+onglet (points en rond) « Hi-hat aperti » @ 977,181
+onglet (disque) « Percussioni » [coupé] @ 1125,181
+bouton (cotillons) « Festa 22 suoni » › @ 600,263
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 254,332
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad B8. » @ 297,371
+bouton « Libreria suoni » @ 600,433

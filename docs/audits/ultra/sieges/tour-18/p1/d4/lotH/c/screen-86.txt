@@ -1,0 +1,68 @@
+Écran 86 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ■ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A w pętli takt 4/8 » [désactivé] @ 253,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » @ 95,186
+bouton « Moja melodia trance » ⋮ @ 298,186
+icône ♪ « Dźwięk » @ 486,186
+bouton + «  Ścieżka » [coupé] @ 565,186
+image → @ 577,187
+icône « Część: A » ▾ @ 80,264
+texte « Ustaw dźwięk ścieżki ↓ » [coupé] @ 159,314
+bouton ● «  Nagraj moją melodię » @ 175,392
+icône (chronomètre) «  1 » @ 387,392
+icône (horloge et flèche) [désactivé] @ 479,392
+bouton « ? » @ 548,392
+bouton « ⬚ Zaznacz » [coupé, sélectionné] @ 51,509
+bouton « Zobacz wszystko » @ 185,509
+texte « − » @ 415,509
+texte « + » @ 502,509
+texte «   Zoom » @ 340,509
+texte « − » @ 141,590
+texte « 8 taktów » @ 229,590
+texte « + » @ 317,590
+bouton « 1/16 » @ 477,590
+bouton « 1/8 » [coupé] @ 538,590
+texte « Pętla » @ 65,590
+texte «   Nuta » @ 397,590
+texte « Wszystko » @ 173,671
+texte « Brak » @ 288,671
+texte « ▲ ½ tonu » @ 402,671
+texte « ▼ ½ tonu » [coupé] @ 509,671
+texte « 4 nuty » @ 71,671
+texte « Duplikuj » @ 103,746
+texte « Kopiuj » @ 219,746
+texte « Wklej takt 9 » @ 352,746
+texte « Wyrównaj do rytmu » [coupé] @ 490,746
+texte « takt » @ 69,803
+bouton « 1 » @ 124,815
+bouton « 2 » @ 180,815
+bouton « 3 » @ 236,815
+bouton « 4 » @ 292,815
+bouton « 5 » @ 348,815
+bouton « 6 » @ 404,815
+bouton « 7 » @ 460,815
+bouton « 8 » @ 516,815
+dessin « E5 » @ 69,878
+dessin « E♭5 » @ 69,938
+dessin « D5 » @ 69,997
+dessin « Siatka nut: 32 nuty » [coupé] @ 321,937
+icône ↶ « Cofnij » @ 49,1062
+image ↷ @ 133,1052
+bouton ■ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 9 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

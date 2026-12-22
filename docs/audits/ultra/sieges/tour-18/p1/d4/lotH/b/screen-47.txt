@@ -1,0 +1,7 @@
+Écran 47 (900x1509)
+texte « Share my song · Night-at-the-museum-song-20261222-153023.m4a » @ 450,575
+bouton « WhatsApp » @ 450,658
+bouton « Messages » @ 450,730
+bouton « Gmail » @ 450,802
+bouton « Drive » @ 450,874
+bouton « Files » @ 450,946

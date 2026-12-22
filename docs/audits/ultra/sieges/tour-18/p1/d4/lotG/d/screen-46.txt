@@ -1,0 +1,32 @@
+Écran 46 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Einfach » @ 319,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 Tempo » @ 60,123
+icône (flèches en boucle) « Build-up im Loop Takt 3/4 » @ 239,123
+bouton « ? » @ 495,123
+icône ← « Zurück  · Mehr » @ 270,216
+bouton (maison) « Start » @ 141,306
+bouton (dossier ouvert) « Meine Projekte » @ 398,306
+bouton (dossier) « Meine Dateien » @ 141,443
+bouton (micro) « Meine Stimme aufnehmen » @ 398,443
+bouton (notes sur une pile) « Sound-Bibliothek » @ 141,600
+bouton ★ « Meine Bibliothek » @ 398,600
+bouton (insecte) « Bug melden » @ 141,737
+bouton (? dans un rond) « Hilfe » @ 398,737
+bouton (boussole) « Guide  · Nimm eine Melodie auf 31 % » ⌃ [état « eingeklappt »] @ 270,880
+icône ↶ « Rückgängig » @ 64,953
+image ↷ @ 176,941
+bouton ■ « der Song » @ 287,953
+texte « 128 Tempo » @ 392,953
+icône ⋮ « Mehr » @ 487,953
+onglet (lignes et note) « Mein Song » @ 49,1050
+onglet (quatre carrés) « Rhythmus » @ 160,1050
+onglet (touches de piano) « Tastatur » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Teilen » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

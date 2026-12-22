@@ -1,0 +1,47 @@
+{
+  "siege": "d",
+  "niveau": "2",
+  "options": {
+    "lang": "ja",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "120",
+    "mission": "exports",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 57,
+    "images": 11,
+    "gestes_premier_son": 12,
+    "gestes_premier_partage": 18,
+    "touchers_a_vide": 3,
+    "touchers_desactives": 0,
+    "retours": 2,
+    "retours_immediats": 1,
+    "ecrans": 61,
+    "ecrans_revisites": 30,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 73,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.6,
+      "simule": 2.4,
+      "jvm": 312.3,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "exports",
+  "resultat": "reussie",
+  "pourquoi": "Spotify (−14,0 LUFS) : はじめてのビート-ループ-ストリーミング-20261222-153351.m4a; club (−9,0 LUFS) : はじめてのビート-ループ-クラブ-20261222-153419.m4a — はじめてのビート-ループ-クラブ-20261222-153419.m4a −8,3 LUFS, crête −1,3 dBTP; はじめてのビート-ループ-ストリーミング-20261222-153351.m4a −14,2 LUFS, crête −3,4 dBTP; はじめてのビート-曲-ストリーミング-20261222-153527.m4a −14,4 LUFS, crête −3,5 dBTP"
+}

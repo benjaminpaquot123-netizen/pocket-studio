@@ -1,0 +1,63 @@
+Écran 94 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « B » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « Strofa batt. 20/20 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Batteria 16 pad » @ 79,183
+onglet « Acid 303 Loop acido » [sélectionné] @ 235,183
+onglet « Voce Microfono » @ 402,183
+onglet « Ma chanson préférée Canzone » [coupé] @ 542,183
+image → @ 605,184
+texte « Parte: B · Strofa » @ 101,243
+texte « Il brano suona: tocca la griglia e questa parte resta sotto le tue dita, in loop. » @ 308,285
+bouton (étincelles) « Generami un pattern » [coupé] @ 308,338
+texte « Densità » @ 283,389
+texte « 80% » @ 549,389
+curseur [état « 80% », à 80 %, poignée @ 464,455] @ 308,455
+titre « LINEA DI BASSO · BASE FA » @ 238,590
+bouton « ? » @ 384,590
+bouton « Do Re Mi » @ 504,590
+texte « Lunghezza » @ 93,674
+bouton « 1 battuta » [sélectionné] @ 221,674
+bouton « 2 » @ 334,674
+bouton « 3 » @ 415,674
+bouton « 4 » @ 496,674
+bouton « 8 » @ 78,746
+bouton « Fa » @ 73,838
+bouton « – » @ 141,838
+bouton « Do ↑ » @ 208,837
+bouton « – » @ 275,837
+bouton « Fa » @ 342,837
+bouton « – » @ 409,837
+bouton « Sol# ↑ » @ 476,837
+bouton « – » @ 543,837
+bouton « Re# ↑ » @ 73,939
+bouton « – » @ 141,939
+bouton « – » @ 208,938
+bouton « – » @ 275,938
+bouton « Fa ↑ » @ 342,938
+bouton « – » @ 409,938
+bouton « Do ↑ » @ 476,938
+bouton « – » @ 543,938
+texte « Tocca un passo per modificarlo. Colore pieno = accento, ⌒ = slide, ↑ = ottava sopra (Up), ↓ = sotto (Down), – = pausa, 🔒 = tenuto dal generatore. » [coupé] @ 308,1021
+bouton (boussole) « Guida  · La durata e la griglia di 8 battute 26 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

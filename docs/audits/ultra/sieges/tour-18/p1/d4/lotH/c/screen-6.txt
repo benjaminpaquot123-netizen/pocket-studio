@@ -1,0 +1,19 @@
+Écran 6 (588x1278)
+dessin @ 294,36
+texte « Dźwięk: Syntezator » @ 179,108
+texte « Zamknij » @ 504,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 294,186
+champ (loupe) « Szukaj dźwięku (werbel, conga, syrena…) » contenu «  » @ 294,288
+bouton (vagues) « Basy 16 dźwięków » › @ 294,403
+bouton (éclair) « Melodie 6 dźwięków » › @ 294,502
+bouton (nuage) « Pady 4 dźwięki » › @ 294,601
+bouton (points épars) « Krótki dźwięk 4 dźwięki » › @ 294,700
+bouton (touches de piano) « Klawisze 2 dźwięki » › @ 294,799
+bouton (étincelles) « Efekty 2 dźwięki » › @ 294,898
+bouton (dé) « Losowo » @ 156,996
+bouton ★ « Zachowaj ten dźwięk » @ 432,996
+texte « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » @ 294,1077
+titre « PRAWDZIWE INSTRUMENTY » @ 184,1131
+texte « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » @ 294,1182
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » [coupé] @ 294,1249
+icône ▶ [coupé] @ 516,1258

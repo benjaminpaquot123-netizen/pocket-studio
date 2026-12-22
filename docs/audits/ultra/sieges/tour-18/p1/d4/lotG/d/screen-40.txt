@@ -1,0 +1,15 @@
+Écran 40 (540x1170)
+dessin @ 270,286
+texte « Stabs » @ 183,358
+texte « Schließen » @ 429,358
+texte « Lautstärke » @ 221,432
+texte « Normal » @ 467,432
+curseur [état « Normal », à 80 %, poignée @ 414,506] @ 270,506
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 308,600
+bouton ▶ « Solo hören » @ 142,600
+icône (barres de son) «   Sound ändern » @ 270,694
+icône (crayon) «   Umbenennen » @ 270,781
+champ « Name 5/24 » contenu « Stabs » @ 226,908
+icône ✕ @ 381,895
+texte « OK » @ 460,908
+icône (poubelle) «   Spur löschen (rückgängig machbar) » @ 270,1081

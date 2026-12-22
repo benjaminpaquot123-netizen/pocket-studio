@@ -1,0 +1,17 @@
+Écran 6 (540x1170)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 498,54
+texte « Schritt 1: Wähl einen Stil » @ 168,78
+texte « Dieser Song wird im Modus Einfach sein. » @ 180,132
+bouton « Ändern » @ 429,132
+bouton (éclair) « Techno 10 Stile » ⌃ [coupé, état « offen »] @ 270,191
+bouton « Techno 132 BPM Der Techno der Berliner Clubs: eine schwere Kick auf jedem Schlag, ein Bass, der zwischen den Schlägen rollt, hypnotische Loops. Zur Orientierung: Amelie Lens – Hypnotized (2019) » @ 270,319
+icône ▶ @ 57,271
+bouton « Detroit Techno Techno · 126 BPM Der allererste Techno, geboren in Detroit: melancholische, funky Streicher über einer rollenden Drum-Machine. Zur Orientierung: Rhythim Is Rhythim – Strings of Life (1987) » @ 270,517
+icône ▶ @ 57,469
+bouton « Acid Techno Techno · 138 BPM Acid Techno: eine quietschende, sich windende Linie (die berühmte TB-303 von Roland) läuft im Loop über einer hämmernden 909-Kick. Zur Orientierung: Josh Wink – Higher State of Consciousness (1995) » @ 270,715
+icône ▶ @ 57,667
+bouton « Hard Techno Techno · 150 BPM Der Party-Techno von heute, schneller und härter: eine verzerrte Kick mit Rumble danach und Rave-Sirenen. Zur Orientierung: Sara Landry & Alt8 – Heaven (2024) » @ 270,913
+icône ▶ @ 57,865
+bouton « Industrial Techno Techno · 136 BPM Der finsterste Techno: Metall- und Maschinengeräusche wie in einer Fabrik, über einer grollenden verzerrten Kick. Zur Orientierung: I Hate Models – Daydream (2016) » [coupé] @ 270,1094
+icône ▶ @ 57,1063

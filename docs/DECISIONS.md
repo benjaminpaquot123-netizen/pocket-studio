@@ -2166,3 +2166,4 @@
 - 2026-12-22 · lot « t17-remix » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-remix.md`
 - 2026-12-22 · lot « t17-padlive » (rep) : 8 décision(s) dans `docs/decisions/rep-t17-padlive.md`
 - 2026-12-22 · lot « t17-partage » (rep) : 5 décision(s) dans `docs/decisions/rep-t17-partage.md`
+- 2026-12-22 · lot « barres » (rep) : 7 décision(s) dans `docs/decisions/rep-barres.md`

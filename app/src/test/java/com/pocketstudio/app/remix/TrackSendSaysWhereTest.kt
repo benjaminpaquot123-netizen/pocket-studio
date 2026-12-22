@@ -176,7 +176,7 @@ class TrackSendSaysWhereTest {
         compose.onNodeWithTag("board_message").assertExists()
         compose.onNodeWithTag("board_message_see").assertDoesNotExist()
         actions.state.value = StemBoardState(message = "« Voix 1 » est sur une nouvelle piste audio, à la mesure 5, au début de « Refrain ».", placed = 2)
-        compose.onNodeWithTag("board_message_see").performScrollTo().assertTextEquals("Voir").performClick()
+        compose.onNodeWithTag("board_message_see").assertTextEquals("Voir").performClick()
         assertEquals(1, seen[0])
         compose.onNodeWithTag("board_message").assertDoesNotExist()
     }

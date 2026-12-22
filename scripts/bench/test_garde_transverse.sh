@@ -54,7 +54,9 @@ preflight() { # <name of the file that receives the calls>
 import os, re, subprocess, sys, time
 ROOT = sys.argv[1]
 with open(os.path.join(ROOT, "scripts/bench/entree-paquet.sh"), encoding="utf-8") as f:
-    body = re.search(r"(?ms)^def preflight\(\):\n.*?(?=^def )", f.read()).group()
+    text = f.read()
+# The list of its steps, then the function that plays them (two functions since the wide gate shares the list).
+body = "".join(re.search(rf"(?ms)^def {name}\(.*?\):\n.*?(?=^\S)", text).group() for name in ("preflight_steps", "preflight"))
 os.environ.pop("PS_ENTREE_PREVOL", None)
 real = subprocess.run
 class Green:
@@ -99,7 +101,7 @@ check "the 56 classes played before the label are all still played" test -z "$lo
 
 # --- garde-classes.txt: a line added by hand works, and the file never empties.
 printf '*.AddedByHandTest\n' >> "$box/scripts/bench/garde-classes.txt"
-by_hand() { preflight hand && asked_classes hand | grep -qx AddedByHandTest; }
+by_hand() { preflight hand && asked_classes hand | grep -x AddedByHandTest > /dev/null; }
 check "a line added by hand to garde-classes.txt is played" by_hand
 # With no line at all, preflight() asks Gradle for the app's tests with no filter: the whole app. The anchor line
 # prevents it; it is never labelled, so the file never empties.
@@ -108,9 +110,9 @@ check "garde-classes.txt keeps its anchor" bash -c "grep -qxF '$anchor' scripts/
 anchor_plain() { bash "$guard" --list > "$tmp/list" && ! grep -qxF "$anchor" "$tmp/list"; }
 check "the anchor carries no label" anchor_plain
 printf '# all the others labelled\n%s\n' "$anchor" > "$box/scripts/bench/garde-classes.txt"
-filtered() { preflight last && [ "$(app_calls last | wc -l)" = 2 ] && ! app_calls last | grep -qv -- '--tests '; }
+filtered() { preflight last && [ "$(app_calls last | wc -l)" = 2 ] && ! app_calls last | grep -v -- '--tests ' > /dev/null; }
 check "with the anchor alone, the pre-flight never asks for the whole app" filtered
-only_anchor() { app_calls last | tail -1 | grep -qxF -- ":app:testDebugUnitTest --tests $anchor --continue"; }
+only_anchor() { app_calls last | tail -1 | grep -xF -- ":app:testDebugUnitTest --tests $anchor --continue" > /dev/null; }
 check "with the anchor alone, it asks for the anchor alone" only_anchor
 
 echo "garde-transverse : $reds rouge(s)"

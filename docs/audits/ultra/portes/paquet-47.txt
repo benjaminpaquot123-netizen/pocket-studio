@@ -224,3 +224,5 @@ correction: a3214a5426625d115ff21a063c2b5eb89e167ec2 oracle du rejeu t9-d02-case
 correction: 925e0712740a3a48300cdc6085dc8e6bf1863002 ProjectsSafetyTest ligne 45, un seul mot (« projet » devenu « morceau » avec le lot barres) : le test lit la phrase que l'appli dit vraiment, rien de plus tolérant ; accord du chef, CI 1235
 zone: rep aide 02555f5ec817e884351f3f39a10af8032eb433f0
 filtre: rep aide *GlossaryTest
+zone: rep t17-padlive 4a557fac0c6b1324135658b3ccb0f543603f1b7e
+filtre: rep t17-padlive *Lot6PadKeptBandTest

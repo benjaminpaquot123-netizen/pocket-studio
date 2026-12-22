@@ -158,6 +158,25 @@ class RepBancSiegesExportTest {
         assertTrue("$full ms on 100 % while the render was still going", full < 1_500)
     }
 
+    /** A render that never ends: its moving number hides it from the app's own watch, so the bench stops it and the export fails. */
+    @Test(timeout = 120_000)
+    fun aStuckRenderOfTheBenchIsStoppedAndSaid() {
+        val stuck = File.createTempFile("ps_render_fige", ".sh").also { temp += it }
+        stuck.writeText("#!/bin/sh\nexec sleep 40\n")
+        stuck.setExecutable(true)
+        h.start(simple = false, build = { toggleHit(0, 0) })
+        pass(1500)
+        tap(compose.oneShare())
+        NativeEngine.sink = BenchEngine(stuck).also { it.renderCapMs = 2_000 }
+        val start = System.currentTimeMillis()
+        compose.onNodeWithTag("share_go", useUnmergedTree = true).also { n -> runCatching { n.performScrollTo() } }.performClick()
+        do pass(50) while (h.vm.export.value.running && System.currentTimeMillis() - start < 20_000)
+        val state = h.vm.export.value
+        if (state.running) h.vm.cancelExport()
+        assertTrue("20 s later the stuck render still holds the export: $state", !state.running)
+        assertTrue("the export says it failed: $state", state.error != null && state.files.isEmpty())
+    }
+
     private fun writeWav(file: File, frames: Int) {
         val b = java.nio.ByteBuffer.allocate(44 + frames * 8).order(java.nio.ByteOrder.LITTLE_ENDIAN)
         b.put("RIFF".toByteArray()).putInt(36 + frames * 8).put("WAVEfmt ".toByteArray()).putInt(16).putShort(3).putShort(2)

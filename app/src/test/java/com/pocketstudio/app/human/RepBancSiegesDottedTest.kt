@@ -77,6 +77,12 @@ class RepBancSiegesDottedTest {
     }
 
     @Test
+    fun aDottedNoteUnderTheGridsRowsIsNotDrawnNorCounted() {
+        val line = grid(roll(emptyList(), listOf(Note(0, t, 60), Note(2 * t, t, 12))))
+        assertTrue("the grid draws one: $line", "1 en pointillé" in line)
+    }
+
+    @Test
     fun aGridWithNoDottedNoteSaysNothingOfThem() {
         val line = grid(roll(listOf(Note(0, t, 60)), emptyList()))
         assertFalse("nothing dotted is drawn: $line", "pointillé" in line)

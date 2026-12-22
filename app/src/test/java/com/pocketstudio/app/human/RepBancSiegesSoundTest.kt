@@ -68,10 +68,15 @@ class RepBancSiegesSoundTest : HumanTester("son-au-bon-coup") {
         while (vm.padLive.played.ui.value !is PlayedTakeUi.Recording && moves++ < 20) act("attends 1")
         val said = Regex("(\\d+) mesures? · touche pour finir").find(lines())!!.groupValues[1].toInt()
         val end = System.nanoTime() + 9_000_000_000L
-        com.pocketstudio.app.rhythm.ClosingSaves.launch(20_000) { while (System.nanoTime() < end) Thread.onSpinWait() }
-        tap("padlive_played")
-        val bar = 60.0 / project()!!.tempoBpm * project()!!.beatsPerBar
-        act("attends ${"%.1f".format(java.util.Locale.ROOT, bar + 0.2)}")
+        val stop = java.util.concurrent.atomic.AtomicBoolean(false)
+        com.pocketstudio.app.rhythm.ClosingSaves.launch(20_000) { while (System.nanoTime() < end && !stop.get()) Thread.onSpinWait() }
+        try {
+            tap("padlive_played")
+            val bar = 60.0 / project()!!.tempoBpm * project()!!.beatsPerBar
+            act("attends ${"%.1f".format(java.util.Locale.ROOT, bar + 0.2)}")
+        } finally {
+            stop.set(true)
+        }
         val sheet = Regex("Ta prise : (\\d+) mesure").find(lines())?.groupValues?.get(1)?.toInt()
         assertTrue("the button said $said, the sheet $sheet", sheet != null && sheet in said..said + 1)
     }

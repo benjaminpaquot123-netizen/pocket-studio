@@ -491,6 +491,9 @@ internal class BenchEngine(
     /** How long a render takes here (real time), [RENDER_MS] unless a test wants it longer. */
     @Volatile var renderMs = RENDER_MS
 
+    /** A render longer than this is stuck: stopped, said, and the export fails (its number moves on, so the app cannot tell). */
+    @Volatile internal var renderCapMs = RENDER_CAP_MS
+
     @Volatile private var cancelAll = false
 
     /** The end of a test: every render under way ends as cancelled (the app's export says « annulé »), none runs on. */
@@ -1087,6 +1090,7 @@ internal class BenchEngine(
         /** [install]'s kinds, counted in a project's print after the commands. */
         private const val INSTALL = 1000
         const val RENDER_MS = 1_200L
+        private const val RENDER_CAP_MS = 300_000L
         private const val STEPS = 24
         /** T12-49: how far the number goes on the paced steps, before the file itself is made. */
         private const val BEFORE_THE_FILE = 0.9f

@@ -9,6 +9,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -50,6 +52,7 @@ class RepBancSiegesScreenTest : HumanTester("ecran-apres-geste") {
                 while (System.nanoTime() < end && !stop.get()) Thread.onSpinWait()
             }
             assertTrue("after the touch, the bench's workers busy, the song's screen is there:\n" + lines.joinToString("\n"), lines.none { "Ouverture du projet" in it } && lines.size > 5)
+            assertTrue("the wait is said, never hidden: $benchSaid", benchSaid.any { "écran attendu" in it })
         } finally {
             stop.set(true)
         }
@@ -57,7 +60,12 @@ class RepBancSiegesScreenTest : HumanTester("ecran-apres-geste") {
 
     @Test
     fun anOpeningWithTheBenchAtRestIsShownAsItIsAfterAGesture() {
-        val lines = openedWhile { Thread.sleep(9_000) }
-        assertTrue("the bench at rest does not hide the app's own opening:\n" + lines.joinToString("\n"), lines.any { "Ouverture du projet" in it })
+        val seen = CountDownLatch(1)
+        try {
+            val lines = openedWhile { seen.await(18, TimeUnit.SECONDS) }
+            assertTrue("the bench at rest does not hide the app's own opening:\n" + lines.joinToString("\n"), lines.any { "Ouverture du projet" in it })
+        } finally {
+            seen.countDown()
+        }
     }
 }

@@ -327,7 +327,10 @@ class AfterReview(Toy):
     def test_a_red_evidence_renamed_is_asked_for_by_both_names(self):
         one, two = "1" * 40, "2" * 40
         folder = "docs/audits/ultra/rouges-constates/"
-        self.refused(*self.renamed(f"{folder}{one}/rouge.xml", f"{folder}{two}/rouge.xml", "<rouge/>\n" * 9), one[:7])
+        code, out = self.renamed(f"{folder}{one}/rouge.xml", f"{folder}{two}/rouge.xml", "<rouge/>\n" * 9)
+        self.assertEqual(code, 3, out)
+        for sha in (one, two):
+            self.assertIn(f"red evidence rouges-constates/{sha} brought without", out)
 
 
 class BenchPath(Toy):

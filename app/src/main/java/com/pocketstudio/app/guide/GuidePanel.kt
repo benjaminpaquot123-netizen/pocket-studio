@@ -419,7 +419,10 @@ private fun MoreBelow(cardWords: String, toCard: (() -> Unit)?, onClick: () -> U
 @Composable
 private fun MoreBelowSign(words: String, tag: String, modifier: Modifier, onClick: () -> Unit) {
     Box(
-        modifier.fillMaxHeight().clickable(role = Role.Button, onClick = onClick).testTag(tag).padding(horizontal = 4.dp),
+        modifier.fillMaxHeight().clickable(role = Role.Button, onClick = onClick).testTag(tag)
+            // Its own words say what it does, like the share sheet's « ↓ La suite »: no « ? » to add (ScreenScanTest, HELP).
+            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf(tag)) }
+            .padding(horizontal = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text("↓ $words", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1, overflow = TextOverflow.Ellipsis)

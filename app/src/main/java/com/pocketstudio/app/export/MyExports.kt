@@ -2,6 +2,10 @@ package com.pocketstudio.app.export
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.compose.foundation.layout.Arrangement
@@ -16,12 +20,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +49,8 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledAlertDialog
@@ -106,7 +116,7 @@ object MyExports {
             .format(Instant.ofEpochSecond(e.addedSeconds).atZone(ZoneId.systemDefault()))
         val mb = e.bytes / 1_048_576.0
         val size = if (mb >= 1) tr("%s Mo", String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", mb)) else tr("%d Ko", (e.bytes / 1024).coerceAtLeast(1))
-        return "$date · $size"
+        return "$date · ${wholeFigures(size)}"
     }
 
     /**
@@ -180,6 +190,10 @@ fun MyExportsDialog(
             kotlinx.coroutines.delay(MY_FILES_REREAD_MS)
         }
     }
+    // T17-101: a sound is heard here before it is sent; closing the window or leaving the app stops it.
+    val ear = remember { FileEar(context) }
+    DisposableEffect(ear) { onDispose { ear.stop() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { ear.stop() }
     ScaledAlertDialog(
         onDismissRequest = close,
         title = { Text(tr("Mes fichiers")) },
@@ -198,10 +212,12 @@ fun MyExportsDialog(
                         Text(MyExports.where(), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     // G2: never « aucun export… Partager en crée un » to someone who has just shared.
-                    list.isEmpty() -> Text(tr("Rien ici pour l'instant. Tout ce que tu partages s'ajoute ici, dans Musique › BenStudio sur cet appareil."), modifier = Modifier.testTag("my_exports_empty"))
+                    list.isEmpty() -> Text(tr("Rien ici pour l'instant. Tout ce que tu partages s'ajoute ici : les sons dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil."), modifier = Modifier.testTag("my_exports_empty"))
                     else -> {
                         Text(MyExports.where(), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-                        MyExportsList(list) { MyExports.share(context, it) }
+                        if (ear.failed) Text(tr("L'écoute n'a pas pu démarrer."), style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,
+                            modifier = Modifier.testTag("my_exports_listen_failed"))
+                        MyExportsList(list, listen = { ear.toggle(it.uri) }, playing = ear.playing) { ear.stop(); MyExports.share(context, it) }
                     }
                 }
             }
@@ -210,9 +226,61 @@ fun MyExportsDialog(
     )
 }
 
+/** T17-101: plays one file of the phone at a time, on its own (Android's player, not the engine). Main thread. */
+private class FileEar(private val context: Context) {
+    /** The file being heard. */
+    var playing by mutableStateOf<Uri?>(null)
+        private set
+    /** The last file asked for could not be played. */
+    var failed by mutableStateOf(false)
+        private set
+    private var player: MediaPlayer? = null
+    private val sound = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
+    // The song playing in the app, or another app's music, stops for it; it stops when they start.
+    private val audio = context.getSystemService(AudioManager::class.java)
+    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(sound)
+        .setOnAudioFocusChangeListener { if (it == AudioManager.AUDIOFOCUS_LOSS || it == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stop() }
+        .build()
+
+    fun toggle(uri: Uri) {
+        val same = playing == uri
+        stop()
+        if (!same) play(uri)
+    }
+
+    private fun play(uri: Uri) {
+        val p = MediaPlayer()
+        player = p
+        playing = uri
+        audio?.requestAudioFocus(focus)
+        runCatching {
+            p.setAudioAttributes(sound)
+            p.setOnPreparedListener { it.start() }
+            p.setOnCompletionListener { stop() }
+            p.setOnErrorListener { _, _, _ -> stop(); failed = true; true }
+            p.setDataSource(context, uri)
+            p.prepareAsync()
+        }.onFailure { stop(); failed = true }
+    }
+
+    fun stop() {
+        failed = false
+        playing = null
+        player?.release() ?: return
+        player = null
+        audio?.abandonAudioFocusRequest(focus)
+    }
+}
+
 /** The files, newest first: the name (two lines at most, its extension in sight), its date and size, what it is when not a sound, « Renvoyer ». */
 @Composable
-internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
+internal fun MyExportsList(
+    list: List<MyExport>,
+    /** Plays a sound, or stops it when it is [playing]; null: no such button. */
+    listen: ((MyExport) -> Unit)? = null,
+    playing: Uri? = null,
+    send: (MyExport) -> Unit,
+) {
     // Tour 6, R14: the name's room beside « Renvoyer »: 16 figures of its font (a name's word or two a line); less (a long
     // word for « Renvoyer », the phone's font at 200 %), « Renvoyer » goes under the name and the name gets the whole width.
     val measurer = rememberTextMeasurer()
@@ -232,7 +300,15 @@ internal fun MyExportsList(list: List<MyExport>, send: (MyExport) -> Unit) {
                             color = Neon.TextSecondary, modifier = Modifier.testTag("my_export_detail"))
                     }
                 },
-                send = { TextButton(onClick = { send(e) }, modifier = Modifier.heightIn(min = 48.dp).testTag("my_export_send")) { Text(tr("Partager")) } },
+                send = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (listen != null && e.kind == MyExport.Kind.Sound) IconButton(onClick = { listen(e) }, modifier = Modifier.size(48.dp).testTag("my_export_listen")) {
+                            val on = playing == e.uri
+                            Icon(if (on) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = if (on) tr("Arrêter") else tr("Écouter"), tint = Neon.Cyan)
+                        }
+                        TextButton(onClick = { send(e) }, modifier = Modifier.heightIn(min = 48.dp).testTag("my_export_send")) { Text(tr("Partager")) }
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag("my_export"),
             )
         }

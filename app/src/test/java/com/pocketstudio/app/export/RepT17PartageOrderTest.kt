@@ -88,7 +88,9 @@ class RepT17PartageOrderTest {
         compose.setContent { PocketStudioTheme { ShareSheetContent(ui, ShareSheetActions()) } }
         compose.waitForIdle()
         assertNameWhole("Mon tube", shown("share_keeps_name"))
-        assertOneBlock("LUFS", shown("share_loudness"))
+        val level = shown("share_loudness")
+        assertTrue(level, Regex("\u2066−14[.,٫]0\u2069").containsMatchIn(level))
+        assertOneBlock("LUFS", level)
     }
 
     @Test

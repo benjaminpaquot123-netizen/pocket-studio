@@ -146,7 +146,7 @@ class VideoExportViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             try {
-                val w = runCatching { WavExporter.newFile(app, "${DefaultNames.shown(rhythmVm.project.value.name).take(28)}-video") }
+                val w = runCatching { WavExporter.newFile(app, videoFileName(DefaultNames.shown(rhythmVm.project.value.name))) }
                     .getOrElse { throw IOException(tr("Impossible de préparer le fichier d'export.")) }
                 wav = w
                 val out = File(w.parentFile, w.nameWithoutExtension + ".mp4").also { mp4 = it }
@@ -275,4 +275,14 @@ class VideoExportViewModel(app: Application) : AndroidViewModel(app) {
             }
         }.getOrDefault(false)
     }
+}
+
+/**
+ * The video's name, before its date: the song's with « -video » after it. T17-148: a name written in another script (ليلة,
+ * テクノ) stays in it, without the Latin word: « .mp4 » says it is a video.
+ */
+internal fun videoFileName(song: String): String {
+    val letters = song.filter { it.isLetter() }
+    val latin = letters.isEmpty() || letters.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
+    return song.take(28) + if (latin) "-video" else ""
 }

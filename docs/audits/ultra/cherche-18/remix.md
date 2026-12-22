@@ -477,6 +477,34 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « La notification dit ce que l'appli fait, comme l'écran. »
 - Test : `Cherche18RemixNotificationTest#theNotificationSaysTheSongIsBeingRead`
 
+### C18-remix-69 (gêne) : changer le tempo fait oublier ce qu'on vient de jouer
+- Écran : clavier ou pads, « Garder ce que je viens de jouer », musique arrêtée. Gestes : appli ouverte depuis dix minutes, jouer quelques notes, baisser le tempo d'un cran (ou le monter de 120 à 126), « Garder ce que je viens de jouer ».
+- On voit : « Rien à garder : joue quelques notes d'abord. », aucune note gardée. Sans toucher au tempo, les mêmes notes sont gardées (test témoin vert).
+- Cause : `rhythm/RhythmViewModel.kt:10156-10163` (à l'arrêt, `playedClock` multiplie tout le temps depuis l'ouverture par le tempo du moment : au bout de dix minutes, un cran déplace l'horloge de 40 pas) ; `pushTempo` (11135) ne prévient pas la mémoire ; `PM/PlayedMemory.kt:112-118` jette ce qui tombe hors des 8 dernières mesures ou après « maintenant ».
+- Acceptation : « Je joue, je change le tempo, et « Garder ce que je viens de jouer » garde quand même mes notes. »
+- Test : `Cherche18RemixMemoireTempoTest#oneTouchOfTheTempoDownKeepsWhatWasPlayed`, `#aFasterTempoKeepsWhatWasPlayed`
+
+### C18-remix-70 (gêne) : tableau des pistes, « Arrêter » disparaît pendant que le passage joue
+- Écran : Remix, tableau des pistes d'une chanson. Gestes : choisir un passage, « Écouter », puis toucher une courbe.
+- On voit : la sélection s'en va avec son bouton « Arrêter », le passage continue (60 s au plus), plus rien sur le tableau ne l'arrête.
+- Cause : `remix/StemBoardScreen.kt:563` (le toucher appelle `clearSelection` sans arrêter l'écoute) ; le bouton n'existe qu'avec une sélection (`:645-675`).
+- Acceptation : « Tant qu'un passage joue, je vois toujours de quoi l'arrêter, ou il s'arrête quand je le lâche. »
+- Test : `Cherche18RemixTableauArretTest#touchingTheWaveNeverLeavesAPassagePlayingWithoutAStop`
+
+### C18-remix-71 (détail) : la brique garde le nom du passage remplacé
+- Écran : Live, colonne Remix. Gestes : dans la case d'une brique vide, autre que celle qu'on édite, mettre « Voix », puis « Batterie » ; puis « toute la chanson ».
+- On voit : la case dit « Batterie », la brique s'appelle toujours « Voix » ; une fois la case vidée, la brique vide garde « Voix ».
+- Cause : `live/LiveRemixCells.kt:208` (ne nomme la brique que si son nom est vide) ; `:225-230` (n'efface le nom que s'il est celui du passage du moment).
+- Acceptation : « Une brique nommée par l'appli suit son passage ; un nom que j'ai écrit ne change jamais. »
+- Test : `Cherche18RemixNomBriqueTest#aBrickNamedByItsPassageFollowsTheNextPassage`, `#aBrickWhosePassageWasReplacedThenTakenAwayKeepsNoPassagesName`
+
+### C18-remix-72 (détail) : modèle abîmé, le message manque quand il faut et reste quand il ne faut plus
+- Écran : « Générer un son », fichier du modèle abîmé mais de la bonne taille (rare). Gestes : « Générer », puis « Télécharger le modèle ».
+- On voit : la carte « Télécharger le modèle » revient sans un mot. Une fois le modèle retéléchargé, « Modèle abîmé, supprimé : retélécharge-le. » s'affiche alors qu'il est bon.
+- Cause : `generate/GenerateScreen.kt:107` montre `ModelCard`, qui ne dit que les erreurs de téléchargement (`:154-176`) ; `generate/GenerateViewModel.kt:135`, `:160`, `:179-188` gardent le message, que rien n'efface à la fin du téléchargement.
+- Acceptation : « Si le modèle est abîmé, l'appli me dit pourquoi elle le redemande, et n'en parle plus une fois qu'il est remplacé. »
+- Test : `Cherche18RemixModeleAbimeTest#theScreenSaysWhyTheModelIsAskedAgain`, `#onceDownloadedAgainTheModelIsNoLongerSaidToBeDamaged`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -494,6 +522,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 13. Chanson sans tempo connu : l'appli dit quand même « la chanson s'y cale » alors qu'elle ne suit pas le tempo (`AppRoot.kt:1632`, `rhythm/RhythmViewModel.kt:6850`).
 14. Passer le morceau de 4/4 à 3/4 : ni les cases Remix ni l'entrée de la chanson ne sont converties (`PM/Scenes.kt`, `withBeatsPerBar`).
 15. « Un bout » envoyé, supprimé dans l'atelier, puis un geste dans la découpe : il reviendrait dans l'atelier sous un nom neuf (`PM/CutShelf.kt:240-256`, `remove` laisse la découpe comme elle est quand le bout est libre). « Un bout » est toujours rangé par choix : voulu ou non, à trancher.
+16. L'atelier rejoue sans boucle un bout réglé « Boucle » (`remix/WorkshopScreen.kt:167`), alors que la découpe le joue en boucle (`remix/CutScreen.kt:931`) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

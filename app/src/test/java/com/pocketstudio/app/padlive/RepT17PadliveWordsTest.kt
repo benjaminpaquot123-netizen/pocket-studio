@@ -116,6 +116,7 @@ class RepT17PadliveWordsTest {
             compose.waitForIdle()
             val n = node("padlive_two_takes")!!
             val b = n.boundsInRoot
+            if (!n.layoutInfo.isPlaced) problems += "${l.code}: not shown"
             if (texts(n).any { cut(it) }) problems += "${l.code}: ${words(n)}"
             if (b.bottom > screen.bottom || b.height < n.size.height - 1) problems += "${l.code}: off the screen"
             if (b.bottom > node("padlive_played")!!.boundsInRoot.top + 1) problems += "${l.code}: over the button"

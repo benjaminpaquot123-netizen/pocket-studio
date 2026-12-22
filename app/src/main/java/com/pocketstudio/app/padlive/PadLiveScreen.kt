@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -398,7 +399,8 @@ fun PadLiveScreen(
                 },
                 top = { PadLiveTop(ui, actions, more, held, roomed = true) },
                 more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) } },
-                bottom = { PadLiveBottomRow(ui, actions, more, twoTakes, toggleMore = { more = !more }) },
+                line = { if (twoTakes) TwoTakesLine(ui, more) },
+                bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
                 // T12-82: « Plus » open, its row takes the room first, but the pads keep a size a finger can touch.
                 minPads = when {
                     ui.challenge == ChallengeUi.Off -> 0.dp
@@ -429,9 +431,9 @@ fun PadLiveScreen(
                             AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
                             // T17-55: here the line scrolls with the effects (pinned over the red buttons, it hid them).
                             TwoTakesLine(ui, more)
-                            if (more) PadLiveBottomRow(ui, actions, more, twoTakes = false, toggleMore = { more = !more })
+                            if (more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
                         }
-                        if (!more) PadLiveBottomRow(ui, actions, more, twoTakes = false, toggleMore = { more = !more })
+                        if (!more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
                     }
                 }
             }
@@ -518,10 +520,13 @@ private fun PadsGrid(
 }
 
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
-private fun gridLeavesRoom(width: Dp, height: Dp): Boolean {
+private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, height) <= 0.dp
+
+/** As [PadsGrid] sizes its pads: the height each one loses when a note shows under them (0 where the room is kept). */
+private fun noteCost(width: Dp, height: Dp): Dp {
     val gap = 8.dp
     val byWidth = (width - ROW_BUTTON - gap * 4) / 4
-    return (height - NOTES_ROOM - gap * 3) / 4 >= minOf(byWidth * 1.15f, (height - gap * 3) / 4)
+    return (minOf(byWidth * 1.15f, (height - gap * 3) / 4) - (height - NOTES_ROOM - gap * 3) / 4).coerceAtLeast(0.dp)
 }
 
 /** Lot F45, LP-14: from this height (a tall phone held in one hand), the tempo again right under the pads. */
@@ -550,12 +555,14 @@ private fun PadLiveUpright(
     pads: @Composable () -> Unit,
     top: @Composable () -> Unit,
     more: @Composable () -> Unit,
+    /** Over [bottom], only where the pads do not pay for it when a note shows ([noteCost]). */
+    line: @Composable () -> Unit,
     bottom: @Composable () -> Unit,
     minPads: Dp,
     /** The room [top] keeps before [minPads] is served (a very large text). */
     minTop: Dp = 0.dp,
 ) {
-    androidx.compose.ui.layout.Layout(contents = listOf(bar, page, pads, top, more, bottom), modifier = Modifier.fillMaxSize()) { parts, c ->
+    androidx.compose.ui.layout.Layout(contents = listOf(bar, page, pads, top, more, bottom, line), modifier = Modifier.fillMaxSize()) { parts, c ->
         val w = c.maxWidth
         val loose = androidx.compose.ui.unit.Constraints(maxWidth = w, maxHeight = c.maxHeight)
         val bars = parts[0].map { it.measure(loose) }
@@ -571,13 +578,25 @@ private fun PadLiveUpright(
         val rest = (left - gap * (shown - 1)).coerceAtLeast(0)
         val tops = parts[3].map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
         val topH = tops.maxOfOrNull { it.height } ?: 0
-        val padsH = (rest - topH).coerceAtLeast(0)
+        val room = (rest - topH).coerceAtLeast(0)
+        // T17-55: the line of both takes leaves the pads as still as without it when a note shows (« Perf gardée »): on a
+        // phone where it would take the room kept for the notes, it is not placed (never moving with the note itself). Said
+        // for the room once « Plus » is folded: while it folds, the line would show for a moment, then go.
+        val lines = parts[6].map { it.measure(loose) }
+        val lineH = lines.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + 6.dp.roundToPx() } ?: 0
+        val folded = room + (mores.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + gap } ?: 0)
+        val said = lineH in 1 until room && noteCost(w.toDp(), (folded - lineH).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
+        val padsH = if (said) room - lineH else room
         val grid = parts[2].map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, padsH)) }
         layout(w, c.maxHeight) {
             var y = 0
             for (l in listOf(bars, pages, grid, tops, mores, bottoms)) {
                 val h = l.maxOfOrNull { it.height } ?: 0
                 if (h == 0 && l !== grid) continue
+                if (l === bottoms && said) {
+                    lines.forEach { it.place(0, y) }
+                    y += lineH
+                }
                 l.forEach { it.place(0, y) }
                 y += h + gap
             }
@@ -626,8 +645,7 @@ private fun TwoTakesLine(ui: PadLiveUi, more: Boolean) {
 
 /** « Tout couper », what I play, « ? » and « Plus » / « Moins »: always in sight, by the thumb. */
 @Composable
-private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, twoTakes: Boolean, toggleMore: () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-    if (twoTakes) TwoTakesLine(ui, more)
+private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
         StopAllButton(actions.stopAll)
@@ -1088,8 +1106,13 @@ internal fun HeldEffect(
         FitText(title, MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), Neon.TextPrimary, "padlive_fx_${tag}_title")
         FitText(line, MaterialTheme.typography.labelSmall, Neon.TextSecondary, "padlive_fx_${tag}_line")
         progress?.let { left ->
+            // Drawn in the button's own bottom margin (4 + 3 of its 8 dp), taking no room: with a larger text the button
+            // grew while held, and the pads moved under the playing finger.
             Box(
-                Modifier.padding(top = 4.dp).fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Neon.SurfaceHigh)
+                Modifier.layout { measurable, c ->
+                    val bar = measurable.measure(c.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+                    layout(bar.width, 0) { bar.place(0, 0) }
+                }.padding(top = 4.dp).fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Neon.SurfaceHigh)
                     .testTag("padlive_fx_${tag}_progress"),
             ) { Box(Modifier.fillMaxWidth(left).height(3.dp).background(Neon.Amber)) }
         }

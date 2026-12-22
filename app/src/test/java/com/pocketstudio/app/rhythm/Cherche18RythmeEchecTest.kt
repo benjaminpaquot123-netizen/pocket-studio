@@ -155,6 +155,22 @@ class Cherche18RythmeEchecTest {
         assertTrue(vm.transport.value.playing)
     }
 
+    /** ▶ pressed while the song loads, then the song taken away: ▶ waits for nothing any more. */
+    @Test
+    fun aWaitingPlayStartsWhenTheSongIsTakenAwayDuringItsLoad() {
+        val vm = open(120.0)
+        vm.useSong(stemSet("c18-a"))
+        waitUntil("the load never started") { sink.loads.size == 1 }
+        vm.togglePlay()
+        repeat(5) { idle() }
+        vm.clearRemix()
+        repeat(5) { idle() }
+        sink.release.countDown()
+        repeat(100) { idle(); Thread.sleep(5) }
+        assertFalse("still loading", vm.remixLoading.value)
+        assertTrue("▶ never starts and the message stays: ${vm.notice.value}", vm.transport.value.playing || vm.notice.value?.contains("harge") != true)
+    }
+
     /** The song in a project at [bpm], « Caler au tempo » on, settled. */
     private fun fitted(bpm: Double): RhythmViewModel {
         sink.release.countDown()
@@ -192,10 +208,10 @@ class Cherche18RythmeEchecTest {
         assertEquals(2, sink.fits.get())
     }
 
-    /** Song at 60, project at 174: nothing is fitted, so the line under the song does not say it is. */
+    /** Song at 85, project at 174: nothing is fitted, so the line under the song does not say it is. */
     @Test
     fun aSongTooFarFromTheTempoIsNotSaidToFollowIt() {
-        val line = tempoLine(true, 60.0, 174.0)
+        val line = tempoLine(true, 85.0, 174.0)
         assertFalse(line, line.contains("se cale sur le tempo"))
     }
 

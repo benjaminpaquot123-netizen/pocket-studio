@@ -13,6 +13,7 @@ cd "$(dirname "$0")/../.."
 lock="${PS_GRADLE_LOCK:-/tmp/pocket-studio-gradle.lock}"
 mem_min="${PS_MEM_MIN_GB:-6}"
 stall_min="${PS_STALL_MIN:-20}"
+stall="${PS_STALL_SEC:-$((stall_min * 60))}" look="${PS_LOOK_SEC:-30}"   # (in seconds, for the script's own test)
 log="${PS_GRADLE_LOG:-/tmp/pocket-studio-gradle.log}"
 
 exec 9>"$lock"
@@ -47,10 +48,10 @@ PS_GRADLE_FILE=1 ./gradlew "$@" >"$log" 2>&1 &
 pid=$!
 status=0
 while kill -0 "$pid" 2>/dev/null; do
-  sleep 30
-  idle=$(( ($(date +%s) - $(stat -c %Y "$log")) / 60 ))
-  if [ "$idle" -ge "$stall_min" ]; then
-    echo "gradle-file: no output for $idle min: Gradle killed (frozen)." >&2
+  sleep "$look"
+  idle=$(($(date +%s) - $(stat -c %Y "$log")))
+  if [ "$idle" -ge "$stall" ]; then
+    echo "gradle-file: no output for $((idle / 60)) min: Gradle killed (frozen)." >&2
     pkill -P "$pid" 2>/dev/null || true
     kill "$pid" 2>/dev/null || true
     stop_daemons

@@ -103,3 +103,46 @@ par `gh api …/actions/artifacts/<id>/zip` et lus à la main.
   (1195, 1209, 1218, 1219, 1220, 1223).
 - Lot S0 (2026-12-16, `docs/audits/ultra/INSTABLES.md`) : 0 rouge sur 19 passages (sous 3 et 7 boucles CPU, sur un seul
   cœur, catalogue lent de 7 s, catalogue réel), puis 20 sur 20 avec `4af287441`.
+- Ce lot (2026-12-22, tête `2ef10258`, 4 cœurs) : l'enregistrement lancé comme `scripts/live-bench.sh` le lance
+  (`LiveSongRecorder` et `PreviewLevelBench`, `--max-workers=1`, `-Pbench.seconds=150`, `ps_render` construit), les 37
+  morceaux à chaque fois : **3 passages, 0 chute** (1 au calme, 218 s ; 1 sous 6 boucles CPU et une écriture disque en
+  continu, 258 s ; 1 sous 12 boucles CPU, 261 s). Aucun `uncaught.txt`.
+
+Total connu depuis la dernière chute : 44 passages de CI et 42 passages hors CI (19 + 20 + 3), **0 chute**.
+
+### Verdict : pas reproduit
+Aucun test rouge ne reproduit la chute, donc aucune correction : en écrire une serait deviner. Rien n'a été touché dans
+`LiveSongRecorder.kt` ni dans `BenchPristine.kt` ; le test vérifie exactement ce qu'il vérifiait.
+
+Deux lectures possibles, aucune prouvée :
+1. La cause a disparu avec `c9be81c99` (plus de réseau pendant l'enregistrement). Pour elle : les trois chutes le
+   précèdent, 0 chute sur 44 passages de CI depuis (avant : 3 chutes en 38 runs, du 1146 au 1183). Contre elle :
+   `SoundLibraryViewModel.refreshPacks` attrape déjà les échecs du catalogue (`SoundLibraryViewModel.kt:325`), et le lot
+   S0 n'a rien fait tomber avec un catalogue lent ni avec le vrai.
+2. La cause dort encore et tombe moins d'une fois sur 44.
+
+Ce qui tranchera : la prochaine chute, si elle vient. Depuis `4af287441`, elle laissera dans l'artefact `live-bench`
+le fichier `log/uncaught.txt` (le morceau, la classe de l'exception, sa pile) : le lot de correction partira de là, avec
+un vrai rouge.
+
+Limite connue de cet instrument (proposition, non faite : pas de test rouge pour la justifier) : une exception relevée
+par `BenchPristine` hors du corps du test (`BenchPristine.kt:175` et `:345`, à la fin d'un test) reste muette en CI, car
+`gradle.log` n'a que la ligne et le job ne garde pas le XML JUnit. Remède hors de ma liste : garder
+`app/build/test-results/` dans l'artefact du job (`ci.yml`, interdit ici).
+
+## Écarts de la fiche et rouges hérités
+- La fiche nomme `app/src/test/java/com/pocketstudio/app/bench/BenchPristine.kt` : ce fichier n'existe pas. Le vrai est
+  `app/src/test/java/com/pocketstudio/app/human/BenchPristine.kt` (lu, non modifié).
+- `scripts/bench/ci-rouge.sh` ne lit pas les rouges du job « Sound benches » (voir plus haut) : à savoir pour le
+  prochain lot.
+- Rouges hérités, notés et non réparés (REP-CI-42 les répare) :
+  `Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade` et `TutoJourneyPart1Test`, `TutoJourneyPart2Test`,
+  `TutoJourneyPart3Test#theWholeCourse`.
+
+## Lignes proposées pour `docs/audits/ultra/INSTABLES.md` (le chef les écrit)
+- 2026-12-22, lot REP-BANC-INSTABLES, RÉGLÉ (2ef10258) `com.pocketstudio.app.library.WizardPlainWordsTest#inTheModeSimpleTheKickStepExplainsTwoStepAndHidesTheLetters` : rouge après `L35WizardFoldsTest` puis `Restes4WizardPreviewTest` dans la même JVM (le pli du kick reste dans le magasin de plis par défaut, le cache `headerBottoms` garde 192 px d'un écran xxhdpi : la carte se plie et coupe les mots). Le test a son propre magasin de plis ; `WizardPlainWordsOrderTest` rejoue l'ordre fautif : 20 passages, 0 chute. La fuite reste pour toute autre classe sans magasin à elle (remise à zéro à faire dans `BenchPristine`, avec une porte dans `ui-components`).
+- 2026-12-22, lot REP-BANC-INSTABLES, NON REPRODUIT `com.pocketstudio.app.bench.LiveSongRecorder#recordsTheLivePlaybackOfEveryStyle` (BenchPristine.kt:240) : les artefacts des CI 1146, 1154 et 1183 n'ont que `gradle.log` (une ligne, ni message ni pile) ; 0 chute sur 44 passages de CI depuis le 1183 et sur 3 passages ici (au calme, sous 6 boucles CPU et écriture disque, sous 12 boucles CPU). Les trois chutes précèdent `c9be81c99` (catalogue épinglé) et `4af287441` (`log/uncaught.txt`) : la prochaine chute dira le morceau et la pile. Page de cause : `docs/audits/ultra/rep-banc-instables-rapport.md`.
+
+## Preuves
+tests: `./gradlew :app:testDebugUnitTest --tests 'com.pocketstudio.app.library.WizardPlainWordsOrderTest' --offline --rerun` (rouge à `bbe9b412`, vert à `2ef10258`, 20 passages de suite verts) ; `--tests 'com.pocketstudio.app.library.WizardPlainWordsTest'` (6 verts) ; `--tests '*Wizard*' --rerun` (77 tests, 0 rouge, 35 sautés) ; `LiveSongRecorder` et `PreviewLevelBench` avec `-Pbench.live` (3 passages, 0 chute) ; `python3 scripts/ci/shards.py selftest` et `policy` : OK.
+fichiers: app/src/test/java/com/pocketstudio/app/library/WizardPlainWordsOrderTest.kt app/src/test/java/com/pocketstudio/app/library/WizardPlainWordsTest.kt docs/audits/ultra/rep-banc-instables-rapport.md docs/audits/ultra/rep-banc-instables-relecture.md

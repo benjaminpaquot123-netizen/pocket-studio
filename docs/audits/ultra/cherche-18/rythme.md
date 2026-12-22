@@ -1701,6 +1701,62 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Un passage que l'on vient de chanter est gardé, ou « Vider la piste » et « Supprimer la piste » attendent la fin de l'écriture.
 - Test rouge : Cherche18RythmeCalculTest#aRedoneBarIsNeverLostWhenTheTrackIsEmptied
 
+### C18-rythme-217 (gêne) « Tous les pads » : la page tourne sous le doigt pendant qu'on pose les coups
+- Écran : Rythme, « Tous les pads »
+- Gestes : Boucle de 2 mesures ou plus, la musique joue, « Suivre » allumé (réglage de départ). Ouvrir « Tous les pads » et toucher une case.
+- Vu : La grille passe à la mesure suivante : le coup posé quitte l'écran et le prochain toucher tombe dans une autre mesure. La grille d'un seul pad, elle, garde exprès la mesure touchée.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:966` (`AllPadsGrid` reçoit la mesure sans moyen de la retenir) et `:1988` (toucher une case ne touche pas à `chosenBar`), alors que `:1005-1009` et `:1108-1111` la retiennent pour un seul pad. Voisins : 68 et 69 (autres gestes).
+- Acceptation : Dans « Tous les pads », musique en marche, je touche une case : la mesure que je remplis reste à l'écran, comme avec un seul pad.
+- Test rouge : Cherche18RythmePageTest#aCellTouchedAmongAllThePadsHoldsItsBar
+
+### C18-rythme-218 (détail) Instruments : la famille ouverte reste celle de la piste d'avant
+- Écran : Synthé, carte « Instrument », banque d'instruments
+- Gestes : Une piste joue un piano, une autre un violon de la même banque. Ouvrir la première, puis passer à la seconde.
+- Vu : La liste montre toujours les pianos, aucune tuile n'est marquée ; seul le texte dit « Joue : Violon ».
+- Cause : `app/src/main/java/com/pocketstudio/app/instruments/InstrumentPanel.kt` (`Browser` : `var family by rememberSaveable { … }` sans clé, donc lue une seule fois). `sounds/SoundBrowser.kt:128-129` suit la piste, exprès. Voisin : 54 (autre état).
+- Acceptation : Je passe à une autre piste : la liste s'ouvre sur la famille de son instrument, sa tuile marquée.
+- Test rouge : Cherche18RythmePageTest#theListShowsTheInstrumentOfTheTrackShown
+
+### C18-rythme-219 (grave) « Refaire » un passage, appli fermée : la voix n'est plus que le passage refait
+- Écran : Pistes audio, « Refaire »
+- Gestes : Une piste porte une voix de 4 mesures. « Refaire » la mesure 2, puis fermer l'appli pendant l'enregistrement, ou pendant « Écriture de la prise… ». Rouvrir le projet.
+- Vu : La piste ne joue plus que le nouvel enregistrement, dans une boucle recalculée sur sa longueur ; le reste de la voix ne sonne plus. L'appli dit pourtant « Ta dernière prise a été gardée ». L'ancienne voix reste dans « Prises ».
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2661-2690` (`takeRequest` note la prise remplacée, jamais le passage) et `:12887` ; `PendingTake` (`project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt:28-45`) n'a pas de champ pour le passage ; à la réouverture `withTake` (`Takes.kt:51`) remplace tout le clip, alors que `placePunch` raccorde les deux.
+- Acceptation : Je refais une mesure et l'appli se ferme : à la réouverture, ma voix est entière, avec la mesure refaite à sa place (ou ma voix d'avant, la nouvelle prise rangée dans « Prises »).
+- Tests rouges : `Cherche18RythmeFermeTest#aPassageSungAgainKeepsTheRestOfTheVoiceWhenTheAppCloses`, `#aPassageSungAgainKeepsTheRestOfTheVoiceWhenTheAppClosesDuringTheRecording`
+
+### C18-rythme-220 (grave) « Piste par piste » : une prise changée pendant la fabrication, et le fichier de la voix est muet
+- Écran : Mixeur, export « Piste par piste »
+- Gestes : Lancer « Piste par piste ». Pendant que les premiers fichiers se font, aller dans Pistes audio, « Prises », et choisir une autre prise de la voix.
+- Vu : Le fichier de la voix est livré sans aucun son ; l'export dit que tout s'est bien passé.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12508` (`describe` va rechercher les sons en mémoire à chaque fichier, avec le projet du départ) et `:2202` (`chooseTake` appelle `padSamples.prune`, qui retire de la mémoire la prise du départ) ; `pushAudio` (`:2024`) installe alors « aucun son » sans rien dire. Les autres `prune` (`:2248`, `:2790`, `:2833`, `:3066`, `:5942`) ont le même effet. Même famille que 94, autre victime : un fichier livré.
+- Acceptation : Je change de prise pendant que mes fichiers se font : le fichier de la voix a bien la voix du moment où j'ai lancé l'export.
+- Test rouge : Cherche18RythmePistesSepareesTest#theVoicesFileHasItsSoundWhenAnotherTakeIsChosenMeanwhile
+
+### C18-rythme-221 (gêne) « Piste par piste » annulé : des fichiers restent dans Musique
+- Écran : Mixeur, export « Piste par piste »
+- Gestes : Lancer « Piste par piste », puis « Annuler » pendant que les fichiers se rangent, un premier fichier étant déjà copié.
+- Vu : L'appli ne montre aucun résultat, mais des pistes sont dans Musique › BenStudio et dans « Mes fichiers ». Recommencer en ajoute un second jeu.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12697-12703` (copie fichier par fichier) et `:12719-12727` (l'annulation n'efface que les fichiers du cache) ; `copyToMusic` (`app/src/main/java/com/pocketstudio/app/export/WavExporter.kt:67-103`) ne rend pas l'adresse de la copie.
+- Acceptation : J'annule l'export : rien n'en reste dans « Mes fichiers ».
+- Test rouge : Cherche18RythmePistesSepareesTest#aCancelledExportLeavesNothingInMyFiles
+
+### C18-rythme-222 (détail) « Piste par piste » : le nom d'une piste en hindi est abîmé dans le nom du fichier
+- Écran : Mixeur, export « Piste par piste »
+- Gestes : Nommer une piste « हिंदी », puis « Piste par piste ».
+- Vu : Le fichier dit « ह-द » : les signes voyelles deviennent un tiret. Le nom du projet, dans le même nom de fichier, est juste.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt:71` (`[^\\p{L}\\p{N}]+` oublie `\\p{M}`, que `WavExporter.fileName` garde exprès).
+- Acceptation : Une piste nommée « हिंदी » donne un fichier qui porte ce nom, entier.
+- Test rouge : Cherche18RythmePistesSepareesTest#theFileSaysTheTracksNameInHindi
+
+### C18-rythme-223 (détail) Téléphone plein pendant une prise : la prise annulée revient à la réouverture
+- Écran : Pistes audio
+- Gestes : Téléphone plein : enregistrer une prise sur une piste vide (la sauvegarde du projet échoue). Faire de la place, « Annuler » la prise, laisser le projet se sauver, le rouvrir.
+- Vu : La prise annulée est de retour sur sa piste, avec « Ta dernière prise a été gardée ».
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2780-2786` : la note d'attente ne part que si cette sauvegarde-là réussit ; aucune sauvegarde suivante ne l'enlève.
+- Acceptation : J'annule une prise : elle ne revient pas toute seule, même si le téléphone était plein quand je l'ai faite.
+- Test rouge : Cherche18RythmeFermeTest#aTakeUndoneStaysUndoneAfterAFullPhone
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1740,4 +1796,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 15 graves, 135 gênes, 63 détails, 15 soupçons
+Total : 17 graves, 137 gênes, 66 détails, 15 soupçons

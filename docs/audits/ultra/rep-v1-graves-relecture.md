@@ -1,27 +1,26 @@
 # Relecture neuve du lot REP-V1-GRAVES
 
-relu : 6412a8fdc46496caa0a1c433dc3852c491167fe9
+relu : 15d209e17333d5d46cf66b2cb57d271142cda15b
 
-Relecteur neuf (sous-agent, lecture seule, aucun test lancé par lui). Il a reçu les phrases d'acceptation et la liste des fichiers. Ses trouvailles sont recopiées ici par l'équipe, sans changer leur gravité ni le verdict.
+Relecteur neuf (sous-agent, lecture seule, aucun test lancé par lui), sur tout le lot depuis `0b6cea0e`. Ses trouvailles sont recopiées ici par l'équipe, sans changer leur gravité ni le verdict. Une relecture neuve de `48a3ec76` avait trouvé un autre grave (passage posé dans la brique ouverte) : corrigé en `2259e325`, relu ici.
 
 ## Vérifié
 
-- Seuls des fichiers permis sont touchés, aucun texte neuf, aucun test sauté ; l'ancien test LP-16 est remplacé et cité.
-- V1-002 : le refus lit l'état du moment ; si la vidéo finit ou échoue pendant un geste, la fermeture redevient possible ; la fermeture programmée reste intacte. La correction de `Windows.kt` est sans effet de bord vu sur les autres panneaux.
-- V1-001 : une brique sans passage affiche « prêt » et un toucher lance la chanson entière, affichage et moteur d'accord. Une ligne sans brique reste « vide » et ouvre le menu.
-- Format des projets inchangé ; « Toute la chanson ici » est une seule modification, donc un seul ↶.
-- Aucune affirmation fausse trouvée dans le rapport.
+- Aucun fichier interdit touché ; `RecetteReprise.kt` : ligne 41 seule ; `LiveRemixCellTest.kt` : la dernière assertion et les commentaires qui la décrivent. Aucun texte neuf, format des projets inchangé. Ce que le rapport affirme sur le code correspond au diff.
+- V1-002 tenu, V1-001 tenu, V1-003 tenu (par lecture) : les trois phrases d'acceptation prises à la lettre. Exception pour V1-003 : la variante du point 1.
 
 ## Trouvailles
 
-1. **Grave, ouvert, antérieur au lot, « bloqué » au rapport** : `LiveRemixCells.kt` (`clear`, `withoutBrickFor`) puis `Scenes.kt` (`syncScenes`). Projet à une brique A avec une chanson ; un passage mis dans la ligne B, encore sans brique ; appui long, « Toute la chanson ici » : la brique est retirée, la case affiche « vide » et ne joue pas. V1-003 n'est pas tenue dans ce cas, qui est un chemin courant. Rien n'est perdu, ↶ rend le passage. Le blocage est exact : la réparation contredit la dernière assertion de `LiveRemixCellTest#aSecondPieceSentToTheLiveIsInBrickBWithItsOwnName`, fichier non permis. Suite : un lot qui ouvre `LiveRemixCellTest.kt`.
-2. Mineur, créé par le lot, lu dans la bibliothèque et pas constaté : `VideoSheet.kt:118`, retour par geste (Android 14 et plus) pendant la création. Le panneau pourrait rester légèrement rétréci jusqu'au geste suivant ; « Annuler » reste visible et répond. Le test du retour ne joue pas la progression du geste. À regarder sur téléphone.
-3. Mineur, antérieur : si la création démarre pendant l'animation de fermeture (une fraction de seconde), le panneau peut encore se retrouver caché sans être fermé.
-4. Mineur, déclaré au rapport : `RecetteReprise.kt:41` demande encore de constater que les cases vides restent « vide » ; à corriger avant la prochaine BenStudio Test. Commentaires périmés dans `LiveScreen.kt` (431, 1279).
-5. Mineur : `RepV1RemixCellTest#aCellEmptiedOnPurposeStaysEmpty` porte sur la batterie, c'est une garde et non une preuve ; aucun test neuf ne couvre le cas du point 1.
+1. **Grave, ouvert, antérieur au lot** (établi par lecture, non rejoué) : `Scenes.kt` (`syncScenes`, `scenesInUse`). La dernière brique, sans nom, a seulement une batterie de longueur standard ; on met un passage dans sa case Remix, puis on vide sa batterie (brique non affichée, ou quittée ensuite) : la brique est rangée, la case dit « vide » et un toucher ouvre le menu au lieu de jouer le passage. Le passage n'est pas perdu : ↶, ou « Toute la chanson ici », fait revenir la brique. Variante : « Toute la chanson ici » sur une brique sans nom qui a des notes, puis vider ses notes. Piste : compter les cases Remix dans `scenesInUse` (règle le premier cas, pas la variante). Note de l'équipe : bloqué, `Scenes.kt` est dans le lot ouvert `eq/rep-morceau`, qui ne touche pas à ces fonctions.
+2. Mineur, créé par le lot : une brique vide nommée par l'utilisateur exactement comme le passage prend le nom de la chanson (avant, son nom était effacé).
+3. Mineur, déclaré : nom de brique périmé après un second passage, ou une chanson renommée ; la case dit juste.
+4. Mineur, créé par le lot : chanson sans nom, « Chanson » est enregistré dans la langue du moment.
+5. Mineur, déclaré : commentaires périmés dans `LiveScreen.kt` (431, 1279, 1282), fichier interdit.
+6. Mineur : les tests d'annulation regardent le projet, pas la commande envoyée au moteur ; aucun test d'un passage envoyé dans une ligne lointaine (D avec seulement A).
+7. Mineur, soupçonné : `VideoSheet.kt:113-118`, retour par geste (Android 14 et plus), le panneau pourrait rester légèrement rétréci après le refus. À voir sur téléphone.
 
 ## Pas pu vérifier
 
-Les résultats de tests annoncés, le rendu à l'écran, le téléphone, et le corps de chaque fermeture de panneau (dont `KnobHint`).
+Les résultats de tests annoncés, le rendu à l'écran, le téléphone.
 
 Verdict : 0 bloquant, 1 grave

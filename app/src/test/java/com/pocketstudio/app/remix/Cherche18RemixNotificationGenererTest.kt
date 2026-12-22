@@ -1,6 +1,7 @@
 package com.pocketstudio.app.remix
 
 import android.app.Application
+import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.download.VerifiedFile
 import com.pocketstudio.app.generate.GenerationModel
@@ -8,6 +9,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -36,6 +38,13 @@ class Cherche18RemixNotificationGenererTest {
         val service = Robolectric.buildService(SeparationService::class.java, shadowOf(app).nextStartedService).create().startCommand(0, 1).get()
         val said = shadowOf(service).lastForegroundNotification
         assertNotNull("no notification at all", said)
+        // The job ends before the files go: else it would ask the network for them.
+        val limit = System.nanoTime() + 20_000_000_000L
+        while (!shadowOf(service).isStoppedBySelf && System.nanoTime() < limit) {
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(5)
+        }
+        assertTrue("the job never ended", shadowOf(service).isStoppedBySelf)
         return shadowOf(said.contentIntent).savedIntent.getStringExtra(SeparationService.EXTRA_OPEN)
     }
 

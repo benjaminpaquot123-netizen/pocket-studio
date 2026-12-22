@@ -182,8 +182,37 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si mes bouts ne peuvent pas être gardés, l'appli me le dit tout de suite, avec la raison. »
 - Test : `Cherche18RemixGardeTest#piecesThatCouldNotBeSavedAreSaid`
 
+### C18-remix-26 (détail) : un morceau illisible manque dans « Dans quel morceau ? », et on lit « Aucun morceau pour l'instant. »
+- Écran : Remix, « Que faire de cette chanson ? ». Gestes : avoir un morceau abîmé, choisir « Dans un morceau existant ».
+- On voit : le morceau manque dans la liste, sans explication ; s'ils sont tous abîmés, « Aucun morceau pour l'instant. », alors que l'accueil les montre.
+- Cause : `remix/RemixFromHome.kt:124` (filtre) et `:144-148` (la phrase).
+- Acceptation : « Un morceau qui ne peut pas recevoir la chanson est dit, avec la raison ; l'appli ne dit jamais que je n'en ai aucun si j'en ai. »
+- Tests : `Cherche18RemixDestinationTest#aProjectLeftOutOfTheListIsSaid`, `Cherche18RemixDestinationTest#projectsThatCannotBeReadAreNotSaidToBeNone`
+
 ## Soupçons
+Lus dans le code, jamais joués : non comptés comme défauts.
+1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
+2. « Écouter » une chanson séparée dont un fichier est illisible : la lecture s'arrête, l'erreur ne va qu'au journal (`remix/RemixViewModel.kt:158-162`).
+3. « Retoucher » un bout dont la chanson n'est plus dans la liste : rien ne s'ouvre, rien n'est dit (`ui/AppRoot.kt:4312`).
+4. Atelier : une recherche ou un filtre cache le bout choisi, qui reste choisi pour l'envoi (`remix/WorkshopScreen.kt:146-178`).
+5. Un passage de plus de 32 mesures envoyé au Live tourne sur 32 mesures ; dit ou non : pas vérifié (`RemixCell.MAX_BARS`).
+6. « Mettre à jour aussi » avec plusieurs bouts posés : les bouts muets ne sont pas comptés dans le message (`remix/StemBoardRouter.kt`, `putPiecesOn`).
+7. Pad choisi d'avance dans le Live, puis page quittée sans envoyer : le pad visé resterait gardé pour l'envoi suivant (`liveTarget`).
+8. Appli tuée deux fois pendant une séparation : le message « interrompue » serait perdu (`remix/SeparationJob.kt`, `markRunning` et `recover`).
+9. Générer un son : pas d'« Annuler » pendant « Vérification du modèle… » (`generate/GenerateScreen.kt`).
+10. Générer un son : texte coupé à 300 caractères sans le dire (`generate/GenerateViewModel.kt:65`).
+11. Générer un son : appli tuée, le son fabriqué et le texte sont perdus (seulement en mémoire, `generate/GenerateViewModel.kt`).
+12. Découpe jamais coupée : un ↶ peut ne rien changer à l'écran (`remix/CutModel.kt:195`).
+13. Import d'une chanson : la longueur annoncée peut dépasser ce qui reste après le départ choisi (`remix/SongImportSheet.kt`).
+14. Séparer une deuxième fois la même chanson sous un autre nom garde l'ancien nom (`remix/StemStore.kt`).
 
 ## Vu ailleurs
+- Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.
+- Même menu : déplacer un bout sur un autre cache celui de dessous sans le dire (`StemEdits.kt:54-61`). Lu, non joué.
 
 ## Pas regardé
+- `generate/T5Tokenizer.kt` (découpage du texte pour le modèle).
+- Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.
+- Rotation : l'appli ne recrée pas l'écran (manifeste, ligne 54), donc pas cherchée plus loin.
+- Le son lui-même (qualité de la séparation, clics aux coupes) : aucun rendu mesuré.
+- Langues autres que le français, et gros textes : laissés aux lots REP-COUPE et REP-T17-MOTS.

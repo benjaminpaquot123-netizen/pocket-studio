@@ -1,6 +1,8 @@
 package com.pocketstudio.app
 
+import android.app.Application
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -10,19 +12,26 @@ import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.pocketstudio.app.learn.LearnLayer
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
 import com.pocketstudio.app.nav.appViewModelsOfThisTest
 import com.pocketstudio.app.nav.songWithTracks
 import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.app.projects.ProjectsViewModel
 import com.pocketstudio.app.projects.projectCatalog
 import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.ui.AppRoot
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -34,7 +43,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowToast
+import java.util.concurrent.TimeUnit
 
 /**
  * Lot REP-T17-RETOUR, the reds written ahead (docs/lots/REP-ROUGES-APPROOT.md): where Retour leads, one acceptance
@@ -271,20 +282,73 @@ class RepT17RetourRougesTest {
         setup(on("library") && !shell.has("padlive_pick"), "la bibliothèque ne s'ouvre pas")
         back()
         assertTrue("T17-20 : de la bibliothèque, le retour ne rend pas « Changer le son » ; à l'écran : ${seen()}", on("padlive_pick"))
-        assertTrue("T17-20 : « Changer le son » n'est plus celui du même pad ($pad)", pad != null && pad in shell.textOf("padlive_pick"))
+        assertTrue("T17-20 : « Changer le son » n'est plus celui du même pad ($pad)", pad != null && Regex(Regex.escape(pad) + "(?!\\d)", RegexOption.IGNORE_CASE).containsMatchIn(shell.textOf("padlive_pick")))
     }
 
-    /** T17-59: the last song worked on is on disk; Pad Live's own « Live » project is the one open. */
+    /** The app on the activity of now, as MainActivity shows it: opening another song rebuilds the activity. */
+    private fun show() {
+        val app = RuntimeEnvironment.getApplication()
+        val made = object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = modelClass.getConstructor(Application::class.java).newInstance(app)
+        }
+        compose.runOnUiThread {
+            val here = compose.activity
+            ViewModelProvider(here, made)[RhythmViewModel::class.java]
+            ViewModelProvider(here, made)[ProjectsViewModel::class.java]
+            here.setContent { PocketStudioTheme { LearnLayer { AppRoot() } } }
+        }
+        settle()
+    }
+
+    /** [act] opens another song: the activity is rebuilt, and the app shown on the new one. */
+    private fun opensAnotherSong(what: String, act: () -> Unit) {
+        val old = compose.activity
+        act()
+        val end = System.currentTimeMillis() + 15_000
+        while (compose.activity === old && System.currentTimeMillis() < end) {
+            ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS)
+            Thread.sleep(5)
+        }
+        check(compose.activity !== old) { "mise en place : $what n'ouvre pas un autre morceau" }
+        show()
+    }
+
+    /** T17-59: a song opened from « Mes projets » (not the newest one there), then Pad Live, then home again. */
     @Test
     fun t17_59_continueAfterPadLiveGivesTheLastSongBack() {
         val app = RuntimeEnvironment.getApplication()
+        h.start(launchChoice = true)
+        show()
         val song = projectCatalog(app).create(Project(name = "Ma chanson d'hier"))
-        startOnPadLiveProject()
-        setup(shell.reached(10_000) { shell.has("launch_name") }, "l'accueil n'est pas là")
+        projectCatalog(app).create(Project(name = "Un brouillon"))
+        tap("launch_projects")
+        val card = "project_$song"
+        setup(shell.reached(10_000) { shell.has(card) }, "la carte de « Ma chanson d'hier » est absente")
+        compose.onNodeWithTag(card).performScrollTo()
+        val at = checkNotNull(shell.bounds(card))
+        opensAnotherSong("la carte de « Ma chanson d'hier »") {
+            compose.onNodeWithTag(card).performTouchInput { click(Offset(at.width * 0.25f, at.height * 0.15f)) }
+        }
+        setup(CurrentProject.get(app) == song, "« Ma chanson d'hier » n'est pas le morceau ouvert")
+        tap(if (shell.has("thumb_more")) "thumb_more" else "tab_Plus")
+        tap("plus_home")
+        setup(shell.reached(5_000) { "Ma chanson d'hier" in shell.textOf("launch_name") }, "avant Pad Live, « Continuer » dit « ${shell.textOf("launch_name")} »")
+        opensAnotherSong("la carte Pad Live") { shell.tap("launch_padlive") }
+        setup(on("padlive") && CurrentProject.get(app) != song, "Pad Live ne s'ouvre pas")
+        val padLive = compose.activity
+        compose.runOnUiThread { padLive.onBackPressedDispatcher.onBackPressed() }
+        ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        if (compose.activity !== padLive) show()  // a way to keep the promise: the song open again as Pad Live is left
+        setup(shell.reached(10_000) { shell.has("launch_name") }, "le retour de Pad Live ne mène pas à l'accueil")
         settle()
         val name = shell.textOf("launch_name")
         assertTrue("T17-59 : après Pad Live, « Continuer » n'a pas le nom du dernier morceau écrit dessus ; il dit « $name »", "Ma chanson d'hier" in name)
-        tap("launch_continue")
+        shell.tap("launch_continue")
+        val end = System.currentTimeMillis() + 15_000
+        while (CurrentProject.get(app) != song && System.currentTimeMillis() < end) {
+            ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS)
+            Thread.sleep(5)
+        }
         assertEquals("T17-59 : « Continuer » n'ouvre pas le dernier morceau", song, CurrentProject.get(app))
     }
 

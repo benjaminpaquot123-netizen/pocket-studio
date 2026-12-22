@@ -917,6 +917,38 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : après « Vider », la partie est vide, accords compris, et peut être supprimée.
 - Test rouge : `Cherche18RythmeModelPartiesTest#aPartWithChordsIsEmptyOnceEmptied` (témoin vert : `Cherche18RythmeModelPartiesTest#control_aPartWithoutChordsIsEmptyOnceEmptied`)
 
+### C18-rythme-119 (gêne) « Accords du morceau » en 3/4 ou 5/4 : une mélodie d'une mesure reste sur le premier accord
+- Écran : Structure, « Accords du morceau ».
+- Gestes : morceau en 3/4, partie de deux mesures, mélodie en boucle d'une mesure ; choisir une suite qui change d'accord à chaque mesure ; « Appliquer ».
+- Vu : la feuille montre les nouveaux accords et l'appli dit que c'est fait, mais la mélodie joue l'accord de la première mesure partout ; en 4/4, et sur la 303, tout suit.
+- Cause : `canWriteOut` (PM/ChordTrack.kt:225) demande `sceneSteps % 16 == 0`, donc des mesures de 4 temps ; sa jumelle `reharmonizedAcid` (ligne 265) n'a pas cette condition.
+- Acceptation : à 3 ou 5 temps comme à 4, chaque mesure de la mélodie suit l'accord affiché.
+- Test rouge : `Cherche18RythmeModelTracesTest#aOneBarMelodyFollowsTheChordsInThreeFour` (témoin 4/4 vert : `#aOneBarMelodyFollowsTheChordsInFourFour`).
+
+### C18-rythme-120 (gêne) Un rythme 4/4 passé en 3/4 puis mis sur 2 mesures : la deuxième mesure est presque vide
+- Écran : Rythme, mesure et nombre de mesures.
+- Gestes : rythme d'une mesure en 4/4, un kick à chaque temps ; passer en 3/4 ; toucher « 2 mesures ».
+- Vu : la deuxième mesure ne contient que le coup de l'ancien quatrième temps, sur tous les pads ; sans ce coup, la première mesure se répète.
+- Cause : `withBeatsPerBar` (PM/Scenes.kt:529-538) garde exprès les coups au-delà de la fin ; `withSteps` (PM/Project.kt:309-313) les prend pour une vraie deuxième mesure.
+- Acceptation : en 3/4, passer à 2 mesures répète la valse ; revenir à 4/4 rend toujours l'ancien quatrième temps.
+- Test rouge : `Cherche18RythmeModelTracesTest#aFourFourBeatTriedInThreeFourThenMadeTwoBarsRepeats` (témoin vert : `#aWaltzMadeTwoBarsRepeats`).
+
+### C18-rythme-121 (détail) Un bouton MIDI appris sur une piste supprimée règle la piste ajoutée après
+- Écran : MIDI, réglages appris ; pistes.
+- Gestes : apprendre un bouton du clavier sur le volume d'une piste ; supprimer cette piste ; ajouter une autre piste ; tourner le bouton.
+- Vu : le bouton change le volume de la nouvelle piste, à qui on n'a rien appris.
+- Cause : `removeInstrumentTrack` (PM/Tracks.kt:152-161) et `removeFirstTrack` (168) enlèvent courbes et son gelé, jamais `midiMap` ; la nouvelle piste reprend le même numéro.
+- Acceptation : supprimer une piste oublie les boutons appris dessus ; « Annuler » les rend.
+- Test rouge : `Cherche18RythmeModelTracesTest#aKnobLearnedOnADeletedTrackDoesNotMoveTheNextOne`.
+
+### C18-rythme-122 (détail) « Tout à zéro » met une piste ajoutée au niveau d'une piste supprimée
+- Écran : Mix en Mode simple, « ↺ Tout à zéro ».
+- Gestes : morceau de l'assistant ; supprimer une piste qu'il avait mise bas ; ajouter une piste ; « Tout à zéro ».
+- Vu : la piste ajoutée tombe au niveau de l'ancienne au lieu de revenir au sien.
+- Cause : `removeInstrumentTrack` (PM/Tracks.kt:152-161) remet la tranche à neuf mais laisse son `startVolumes` ; `resetSimpleMix` (RVM:8996) le relit.
+- Acceptation : « Tout à zéro » remet une piste ajoutée au niveau qu'elle avait à l'ajout.
+- Test rouge : `Cherche18RythmeModelTracesTest#aNewTrackDoesNotTakeTheDeletedOnesStartVolume`.
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -951,4 +983,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 10 graves, 68 gênes, 37 détails, 16 soupçons
+Total : 10 graves, 70 gênes, 39 détails, 16 soupçons

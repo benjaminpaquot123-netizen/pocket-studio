@@ -1,1 +1,3 @@
-{}
+{
+ "%1$d : trop grand, au plus %2$d": "%1$d é grande demais: no máximo %2$d"
+}

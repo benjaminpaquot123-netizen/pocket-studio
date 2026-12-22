@@ -1,4 +1,9 @@
 # REP-SYNTHE : relecture neuve
+
+relu : 68a78824ee99b9e91ddb23b18675ea40c04d992d
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : textes seuls, aucun code changé ; filtre du module app juste. 3 mineurs de rédaction : « environ 98 dp » vaut « jusqu'à 98 dp » (0 à taille normale) ; project-model entier non rejoué sur cette tête ; point 5 de la relecture périmé. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
 Relu : 97c3123f0756b7bcee3714ef9e9f1c21063df469
 
 ## Vérifié, et comment

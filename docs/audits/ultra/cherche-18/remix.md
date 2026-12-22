@@ -218,22 +218,78 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand j'écoute une chanson séparée, la musique de l'autre appli se tait ou baisse, et revient quand j'arrête. »
 - Test : `Cherche18RemixEcouteTest#listeningToASeparatedSongAsksForTheSound`
 
+### C18-remix-32 (gêne) : l'accordeur n'entend pas les deux cordes graves d'une basse
+- Écran : accordeur (« Accorde ta guitare, ta basse ou ta voix… »). Gestes : jouer le mi grave ou le la grave d'une basse.
+- On voit : aucune note, quelle que soit la force du son ; le ré et le sol sont lus.
+- Cause : `analysis/Spectrum.kt:82` (`sampleRate / 60` : rien n'est cherché sous 60 Hz ; mi = 41 Hz, la = 55 Hz), promesse dans `analysis/AnalysisViews.kt:143`.
+- Acceptation : « Quand je joue le mi grave ou le la grave de ma basse, l'accordeur affiche la bonne note. »
+- Test : `Cherche18RemixAccordeurTest#theTunerReadsABasssFourStrings`
+
+### C18-remix-33 (gêne) : la chanson séparée démarre toute seule par-dessus mon morceau
+- Écran : Remix. Gestes : « Écouter » une chanson séparée, puis ▶ du morceau (ou quitter l'appli) pendant qu'elle charge.
+- On voit : le chargement fini, la chanson séparée démarre quand même, par-dessus le morceau.
+- Cause : `remix/RemixViewModel.kt`, `pause()` n'arrête pas le chargement en cours, et la fin de `start()` (`:167-168`) lance toujours la lecture. `ui/AppRoot.kt:4196` promet l'inverse.
+- Acceptation : « Si je lance mon morceau pendant que « Écouter » charge, la chanson séparée ne démarre pas par-dessus. »
+- Test : `Cherche18RemixEcouteSuiteTest#pausedWhileItLoadsTheSeparatedSongNeverStartsByItself`
+
+### C18-remix-34 (gêne) : le bout écouté continue après avoir quitté l'atelier ou le tableau, ou après sa suppression
+- Écran : Remix, atelier et tableau des pistes. Gestes : toucher un bout pour l'écouter, puis « ← » ; ou « ⋯ », « Supprimer » ; pareil avec un passage du tableau, puis « ← ».
+- On voit : l'écran est fermé (ou le bout supprimé), le son continue jusqu'à sa fin (60 s au plus), sans bouton pour l'arrêter.
+- Cause : `remix/RemixScreen.kt:337` et `:382` (`onClose` ne fait que fermer), `remix/WorkshopScreen.kt:123`, `:246` (`onRemoved`), `:264` (`removeSong`) ; « Retoucher », juste à côté, arrête bien le son.
+- Acceptation : « Quand je quitte l'atelier ou le tableau des pistes, ou que je supprime le bout que j'écoute, le son s'arrête. »
+- Test : `Cherche18RemixAtelierTest#leavingTheWorkshopStopsThePieceHeard`, `#deletingThePieceHeardStopsIt`, `#leavingTheTracksBoardStopsThePassageHeard`
+
+### C18-remix-35 (détail) : un bout dupliqué arrive sur le pad avec la couleur de son jumeau
+- Écran : Remix, atelier. Gestes : dupliquer un bout, donner une autre couleur à chacun, mettre les deux sur des pads.
+- On voit : les deux pads prennent la même couleur.
+- Cause : `remix/StemBoardRouter.kt`, `colorOf` : le bout est retrouvé par son début et sa fin, que les jumeaux partagent ; l'envoi ne dit pas lequel.
+- Acceptation : « Quand je pose un bout que j'ai dupliqué, le pad prend la couleur de ce bout-là. »
+- Test : `Cherche18RemixEnvoisSuiteTest#aCopyRecolouredGivesItsOwnColourToThePad`
+
+### C18-remix-36 (gêne) : un passage de plus de 32 mesures est raccourci dans le Live sans le dire
+- Écran : Remix, tableau ou atelier, chanson du projet. Gestes : choisir 40 mesures d'une chanson rapide (170 BPM, 56 s), « Dans le Live ».
+- On voit : « « Voix » est dans la case Remix de la brique A. » ; la case ne joue que 32 mesures.
+- Cause : `PM/Remix.kt:271-283` (`MAX_BARS`), message `remix/StemBoardRouter.kt` (branche `StemDestination.Live`), qui n'en parle pas.
+- Acceptation : « Quand mon passage est trop long pour une case du Live, l'appli me dit qu'elle n'en garde que 32 mesures. »
+- Test : `Cherche18RemixEnvoisSuiteTest#aPassageOfFortyBarsPutInTheLiveIsNotCutWithoutAWord`
+
+### C18-remix-37 (détail) : un bout que j'ai renommé perd son nom sur le pad
+- Écran : Remix, atelier. Gestes : renommer un bout « Refrain », le mettre sur un pad du Live.
+- On voit : le pad s'appelle « Voix 1 » (sa couleur, elle, suit).
+- Cause : `remix/StemBoardRouter.kt:395` (`nextName` : le nom de l'atelier n'est jamais lu) ; mêmes lignes `:258`, `:272`, `:285` pour les autres destinations.
+- Acceptation : « Quand je pose un bout que j'ai nommé « Refrain », le pad s'appelle « Refrain ». »
+- Test : `Cherche18RemixEnvoisSuiteTest#aRenamedPieceKeepsItsNameOnThePad`
+
+### C18-remix-38 (détail) : importer un passage propose plus de mesures qu'il n'en reste
+- Écran : mettre une chanson dans le projet, « Un passage ». Gestes : chanson de 20 mesures, départ à la mesure 17.
+- On voit : « 8 mesures » proposées et demandées ; il n'en reste que 4.
+- Cause : `remix/SongImportSheet.kt:99-102` (la longueur ne regarde ni la fin de la chanson ni le départ).
+- Acceptation : « Quand je choisis un passage, l'appli ne me propose jamais plus de mesures qu'il n'en reste. »
+- Test : `Cherche18RemixEnvoisSuiteTest#aPassageNeverAsksForMoreBarsThanTheSongHasLeft`
+
+### C18-remix-39 (détail) : « Générer un son » ne s'annule pas pendant la vérification du modèle
+- Écran : Générer un son. Gestes : « Générer », regarder pendant « Vérification du modèle… ».
+- On voit : aucun bouton « Annuler » ; il n'arrive qu'à l'étape d'après.
+- Cause : `generate/GenerateScreen.kt:205` (l'état `Checking` n'a pas de bouton).
+- Acceptation : « Dès que j'ai lancé la fabrication d'un son, je peux l'annuler. »
+- Test : `Cherche18RemixChansonTest#theCheckOfTheSoundModelCanBeCancelled`
+
+### C18-remix-40 (détail) : la même chanson choisie sous un nouveau nom garde l'ancien
+- Écran : Remix. Gestes : séparer « Piste 01 », renommer le fichier « Ma chanson », le choisir de nouveau.
+- On voit : la chanson prête s'appelle toujours « Piste 01 » ; « Ma chanson » n'est nulle part.
+- Cause : `remix/SeparationService.kt:228` (la chanson déjà séparée est rendue telle quelle).
+- Acceptation : « Quand je choisis de nouveau une chanson sous un autre nom, je la retrouve sous ce nom. »
+- Test : `Cherche18RemixChansonTest#theSameSongSeparatedAgainUnderItsNewNameTakesIt`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
 2. « Écouter » une chanson séparée dont un fichier est illisible : la lecture s'arrête, l'erreur ne va qu'au journal (`remix/RemixViewModel.kt:158-162`).
-3. « Retoucher » un bout dont la chanson n'est plus dans la liste : rien ne s'ouvre, rien n'est dit (`ui/AppRoot.kt:4312`).
-4. Atelier : une recherche ou un filtre cache le bout choisi, qui reste choisi pour l'envoi (`remix/WorkshopScreen.kt:146-178`).
-5. Un passage de plus de 32 mesures envoyé au Live tourne sur 32 mesures ; dit ou non : pas vérifié (`RemixCell.MAX_BARS`).
-6. « Mettre à jour aussi » avec plusieurs bouts posés : les bouts muets ne sont pas comptés dans le message (`remix/StemBoardRouter.kt`, `putPiecesOn`).
-7. Pad choisi d'avance dans le Live, puis page quittée sans envoyer : le pad visé resterait gardé pour l'envoi suivant (`liveTarget`).
-8. Appli tuée deux fois pendant une séparation : le message « interrompue » serait perdu (`remix/SeparationJob.kt`, `markRunning` et `recover`).
-9. Générer un son : pas d'« Annuler » pendant « Vérification du modèle… » (`generate/GenerateScreen.kt`).
-10. Générer un son : texte coupé à 300 caractères sans le dire (`generate/GenerateViewModel.kt:65`).
-11. Générer un son : appli tuée, le son fabriqué et le texte sont perdus (seulement en mémoire, `generate/GenerateViewModel.kt`).
-12. Découpe jamais coupée : un ↶ peut ne rien changer à l'écran (`remix/CutModel.kt:195`).
-13. Import d'une chanson : la longueur annoncée peut dépasser ce qui reste après le départ choisi (`remix/SongImportSheet.kt`).
-14. Séparer une deuxième fois la même chanson sous un autre nom garde l'ancien nom (`remix/StemStore.kt`).
+3. « Mettre à jour aussi » avec plusieurs bouts posés : les bouts muets ne sont pas comptés dans le message (`remix/StemBoardRouter.kt`, `putPiecesOn`).
+4. Pad choisi d'avance dans le Live, puis page quittée sans envoyer : le pad visé resterait gardé pour l'envoi suivant (`liveTarget`).
+5. Appli tuée deux fois pendant une séparation : le message « interrompue » serait perdu (`remix/SeparationJob.kt`, `markRunning` et `recover`).
+6. Générer un son : texte coupé à 300 caractères sans le dire (`generate/GenerateViewModel.kt:65`).
+7. Générer un son : appli tuée, le son fabriqué et le texte sont perdus (seulement en mémoire, `generate/GenerateViewModel.kt`).
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

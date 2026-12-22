@@ -177,8 +177,6 @@
   "Télécharger le modèle (%s)": "Baixar o modelo (%s)",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "Um efeito pode tocar só em algumas partes: toque nas letras delas.",
   "Un export est déjà en cours : attends qu'il finisse.": "Uma exportação já está em andamento: espere terminar.",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s.": "Um arquivo por faixa (bateria, acid, synth, remix) para reaproveitar em outro lugar. Faixas vazias ou silenciadas são puladas. Em %s.",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau.": "Um arquivo por faixa (bateria, acid, synth, remix) para reaproveitar em outro lugar. Faixas vazias ou silenciadas são puladas. Na música inteira.",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "Um download de modelo está em andamento: tente de novo quando terminar.",
   "Une génération de son est en cours : relance quand elle sera finie.": "Um som está sendo gerado: tente de novo quando terminar.",
   "Une séparation est en cours : attends qu'elle finisse.": "Uma separação está em andamento: espere terminar.",

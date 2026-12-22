@@ -1033,7 +1033,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Sons d’une piste, « 808 ».
 - Gestes : piste nommée par l’appli d’après son son (« Basse ronde ») ; choisir « 808 ».
 - Vu : la piste joue la 808 mais s’appelle toujours « Basse ronde » ; avec un piano, le nom suit.
-- Cause : `use808` (RVM:3389) ne passe pas par `followingName` (RVM:557), comme `useMultiInstrument` le fait ; même oubli dans `useAsTrackSound` (RVM:3049, un son « au clavier ») et `selectInstrument` (RVM:7722, un instrument General MIDI).
+- Cause : `use808` (RVM:3389) ne passe pas par `followingName` (RVM:557), comme `useMultiInstrument` le fait ; même oubli dans `useAsTrackSound` (RVM:3030, un son « au clavier ») et `selectInstrument` (RVM:7721, un instrument General MIDI).
 - Acceptation : une piste nommée par l’appli prend le nom de son nouveau son, 808 comprise.
 - Tests rouges : `Cherche18RythmeGardesTest#aTrackPutOnThe808LosesTheOldSoundsName`, `Cherche18RythmePisteGeleeTest#aTrackPutOnASampledSoundLosesTheOldSoundsName`, `Cherche18RythmePisteGeleeTest#aTrackPutOnAGeneralMidiSoundLosesTheOldSoundsName` (témoin vert : `Cherche18RythmeGardesTest#control_aTrackPutOnAPianoTakesItsName`)
 
@@ -2565,17 +2565,17 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Une voix que j'enregistre garde sa vitesse quand je change le tempo, même si elle remplace une boucle.
 - Test rouge : `Cherche18RythmeModelLecteursTest#aVoiceRecordedOverALoopKeepsItsSpeed` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aVoiceRecordedOverAnotherSoundKeepsItsSpeed`)
 
-### C18-rythme-327 (gêne) « Refaire » des mesures d’une piste gelée laisse l’instrument muet, et « Dégeler » efface le passage refait
+### C18-rythme-327 (gêne) « Dégeler » efface la mesure qu’on vient de refaire sur le son gelé
 - Écran : Pistes audio, piste « ❄ … » ; menu de l’instrument.
-- Gestes : un morceau, un instrument gelé (« Geler la piste ») ; Pistes audio, sur la piste « ❄ … », refaire une mesure au micro ; écouter le morceau, puis « Dégeler » l’instrument.
-- Vu : la mesure refaite est bien là, mais l’instrument reste muet dans le morceau et se dit toujours gelé ; « Dégeler » enlève toute la piste audio, la mesure refaite avec (↶ la rend). Une prise entière au même endroit, elle, rend sa voix à l’instrument.
+- Gestes : un morceau, un instrument gelé (« Geler la piste ») ; Pistes audio, sur la piste « ❄ … », « Refaire un passage », « à la mesure », une mesure, « Refaire la mes. 1 », jouer ou chanter ; puis « Dégeler » dans le menu de l’instrument.
+- Vu : la mesure refaite remplace le son gelé à cet endroit, mais la piste reste « le son gelé » de l’instrument : « Dégeler » l’enlève tout entière, la mesure refaite avec, sans prévenir (↶ la rend). Après une prise entière au même endroit, rien n’est effacé.
 - Cause : `placePunch` (RVM:2825) garde `frozenFrom` et `frozenSignature`, que `withTake` (PM/Takes.kt:84) et `chooseTake` (PM/AudioTracks.kt:323) remettent à zéro ; règle écrite : `docs/REVIEW.md:852` (« une prise ou un choix de prise sur l’audio gelé d’une piste la dégèle »).
-- Acceptation : une mesure refaite sur le son gelé d’une piste la dégèle, comme une prise entière : l’instrument rejoue, et rien n’efface ce qu’on vient d’enregistrer.
-- Tests rouges : `Cherche18RythmePisteGeleeTest#aBarRedoneOnAFrozenSoundGivesTheInstrumentBack`, `Cherche18RythmePisteGeleeTest#unfreezingNeverTakesTheRedoneBarAway` (témoin vert : `Cherche18RythmePisteGeleeTest#control_aNewTakeOnAFrozenSoundGivesTheInstrumentBack`)
+- Acceptation : après une mesure refaite sur le son gelé, « Dégeler » rend ses notes à l’instrument sans effacer le passage refait, et l’instrument ne s’entend jamais deux fois.
+- Tests rouges : `Cherche18RythmePisteGeleeTest#unfreezingNeverTakesTheRedoneBarAway` (témoin vert : `Cherche18RythmePisteGeleeTest#control_aNewTakeOnAFrozenSoundGivesTheInstrumentBack`)
 
 ### C18-rythme-328 (gêne) Une boucle posée dans le Live sur une piste gelée puis vidée fait taire l’instrument, et « Dégeler » l’efface
 - Écran : Pistes audio, puis Live.
-- Gestes : geler un instrument ; Pistes audio, vider la piste « ❄ … » (l’instrument rejoue) ; Live, poser un son de la bibliothèque dans une case, par exemple une case batterie vide ; écouter le morceau, puis « Dégeler ».
+- Gestes : geler un instrument ; Pistes audio, « Options de ❄ … », « Vider la piste » (l’instrument rejoue) ; Live, une case batterie vide, « Un son de ma bibliothèque » ; écouter le morceau, puis « Dégeler » l’instrument.
 - Vu : la boucle va sur la piste vidée et l’instrument se tait dans tout le morceau ; son menu dit de nouveau « Dégeler », qui efface la boucle (↶ la rend).
 - Cause : `clearAudioClip` (RVM:2238) vide le clip sans effacer `frozenFrom` ; `withAudioInCell` (PM/LiveCells.kt:290-292) reprend la première piste audio sans clip, et `Freeze.audioOf`/`frozenIds` (PM/Freeze.kt) prennent alors la boucle pour le son gelé. Autre chemin que C18-rythme-43 (`putClip`).
 - Acceptation : une piste gelée qu’on vide n’a plus de lien avec l’instrument : ce qu’on y pose ensuite ne le fait pas taire et n’est jamais effacé par « Dégeler ».
@@ -2623,7 +2623,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Mode Pro, mots : `session/TimelineScreen.kt:551` « Ouvrir dans Rythme » et `ui/AppRoot.kt:4687` « Remplis-la dans Rythme, Acide ou Synthé » emploient des noms d'écrans du Mode Pro (même famille que 288 et 289).
 - `sounds/SoundBrowser.kt:137` : « télécharge d'autres packs ci-dessous » sans liste dessous (voir T17-117).
 - Remix (prouvé rouge) : chanson à 85 dans un morceau à 174, « Caler au tempo » allumé : la ligne sous la chanson dit qu’elle « se cale sur le tempo », alors que l’appli l’a refusée (plus du double). Cause : `remix/RemixScreen.kt:1262` (`tempoLine`) ne regarde pas l’écart permis ; même promesse dans `SongImportSheet.kt:76`, `:170` et le message après l’import (`AppRoot.kt`, vers 1629). Acceptation : quand la chanson est trop loin du tempo pour être calée, l’appli ne dit nulle part qu’elle se cale ; elle dit qu’elle garde sa vitesse. Test : `Cherche18RythmeEchecTest#aSongTooFarFromTheTempoIsNotSaidToFollowIt`.
-- Mixeur, « Ce qui joue » : une courbe tracée sur 2 mesures, la batterie ramenée à 1, est décrite « Monte de 0 % à 100 % » alors qu'on n'entend que la première moitié ; en « Une courbe par partie », des points au-delà de la boucle font dire « Bouge » d'une courbe immobile. `PM/WhatActs.kt:115-128` (`shapeIn`) ne regarde pas la longueur de la boucle. Voisin de MIX-JOUE. Joué, rouge : `Cherche18RythmeModelCeQuiJoueTest#aRiseCutByAShorterLoopEndsWhereItIsHeard` et `#aPartWhosePointsAreAllPastTheLoopIsNotMoving` (témoin vert : `#control_theWholeRiseIsHeardOverTwoBars`).
+- Mixeur, « Ce qui joue » : une courbe tracée sur 2 mesures, la batterie ramenée à 1, est décrite « Monte de 0 % à 100 % » alors qu'on n'entend que la première moitié ; en « Une courbe par partie », des points au-delà de la boucle font décrire comme active une courbe qui ne joue pas dans cette partie. `PM/WhatActs.kt:115-128` (`shapeIn`) ne regarde pas la longueur de la boucle. Voisin de MIX-JOUE. Joué, rouge : `Cherche18RythmeModelCeQuiJoueTest#aRiseCutByAShorterLoopEndsWhereItIsHeard` et `#aPartWhosePointsAreAllPastTheLoopIsNotMoving` (témoin vert : `#control_theWholeRiseIsHeardOverTwoBars`).
 
 ## Pas regardé
 

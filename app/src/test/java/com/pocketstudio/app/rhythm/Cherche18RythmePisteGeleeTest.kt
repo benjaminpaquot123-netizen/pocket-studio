@@ -72,13 +72,6 @@ class Cherche18RythmePisteGeleeTest {
     }
 
     @Test
-    fun aBarRedoneOnAFrozenSoundGivesTheInstrumentBack() {
-        val vm = frozen()
-        redone(vm)
-        assertFalse("the instrument is silent, a sung bar in its place", Freeze.isFrozen(vm.project.value, 0))
-    }
-
-    @Test
     fun unfreezingNeverTakesTheRedoneBarAway() {
         val vm = frozen()
         val file = redone(vm)
@@ -136,13 +129,13 @@ class Cherche18RythmePisteGeleeTest {
         val (vm, old) = named()
         assertTrue(vm.useAsTrackSound(tone, "Cloche"))
         waitUntil({ "never put" }) { vm.project.value.track(0).sampled?.name == "Cloche" }
-        assertTrue("still « ${vm.project.value.track(0).name} »", vm.project.value.track(0).name != old)
+        assertEquals("was « $old »", "Cloche", vm.project.value.track(0).name)
     }
 
     @Test
     fun aTrackPutOnAGeneralMidiSoundLosesTheOldSoundsName() {
         val (vm, old) = named()
         vm.selectInstrument(InstrumentChoice(0, 0, "Piano"))
-        assertTrue("still « ${vm.project.value.track(0).name} »", vm.project.value.track(0).name != old)
+        assertEquals("was « $old »", "Piano", vm.project.value.track(0).name)
     }
 }

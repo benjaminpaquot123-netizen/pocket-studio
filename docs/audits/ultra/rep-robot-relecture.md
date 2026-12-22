@@ -1,5 +1,10 @@
 # REP-ROBOT : relecture neuve
 
+relu : 186c1600ee3b1b2ce3efd65e3aa05599729a7136
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : une seule ligne du rapport a changé depuis 4887cd83 : le filtre « RepRobot* » est devenu « *RepRobot* », forme que la porte accepte ; il désigne les quatre mêmes classes. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 Relecteur : sous-agent, lecture seule, qui n'a pas écrit le code. Trois passages : 94491276, 1b8eea8c, puis 4887cd83.
 
 relu : 4887cd83

@@ -1494,6 +1494,30 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Seules les pistes de la chanson que j'entends comptent pour dire qu'elle dépasse la fin du morceau. »
 - Test : `Cherche18RemixPisteMuetteTest#theStemsSwitchedOffDoNotMakeTheSongTooLong`, `#theVoiceInSoloIsTheOnlyOneCounted`, `#lengtheningAddsNoSilentPart` dans `:project-model:test` (témoins verts : `control_theStemsHeardAreCounted`, `control_everyStemCutThereSaysNothing`)
 
+### C18-remix-209 (grave) : « Piste par piste » : le passage d'une case Remix sort entier dans chaque fichier de la chanson, ou dans aucun si ses pistes sont coupées
+
+- Écran : Partager, « Piste par piste ». Gestes : une chanson séparée ; dans le Live, un passage dans la case Remix d'une brique que le morceau joue ; exporter piste par piste.
+- On voit : pendant cette brique, le même passage est dans le fichier de chaque piste de la chanson non coupée, donc quatre fois en général ; remis ensemble dans un autre logiciel, il est alors quatre fois trop fort. Si les quatre pistes de la chanson sont coupées, l'export du morceau a le passage, mais aucun fichier ne l'a. Contournement : couper à la main le passage dans trois des quatre fichiers ; aucun quand il n'est nulle part.
+- Cause : `rhythm/RhythmViewModel.kt:12034-12045` (`describe`) ne coupe que les trois autres pistes, les cases Remix restent ; `engine/src/main/cpp/core/StemPlayer.cpp:687-757` (`RemixCells::render`) ne regarde ni coupure, ni volume, ni solo ; `rhythm/StemExports.kt:86-87` (`remixStemExports`) saute les pistes coupées sans regarder les cases. Promesse : `rhythm/StemExports.kt:17-25` (les fichiers additionnés font le mix) ; `docs/DECISIONS.md:1106`, `:1278`. À la réparation : `RemixCell.stem` dit de quelle piste vient le passage ; pour un passage de toute la chanson, choisir (un fichier à lui). Pas C18-remix-146 (tempo changé pendant l'export).
+- Acceptation : « J'exporte piste par piste un morceau avec un passage dans une case Remix : le passage est dans un seul fichier, et les fichiers remis ensemble font mon morceau. »
+- Test : `engine/host-tests/cherche18_remix_piste_par_piste.cpp` (mesure à lancer seule, commande en tête : 4,00 fois le mix ; témoin vert dans la même mesure : la chanson, 1,00), `Cherche18RemixPisteParPisteTest#thePassageHasAFileWhenTheStemsAreOff` (témoin vert : `#control_theStemsOnGiveFourFiles`)
+
+### C18-remix-210 (gêne) : case Remix changée pendant que le morceau joue : la partie suivante joue autre chose que ce qui est montré, ou rien
+
+- Écran : Live, colonne Remix, pendant que le morceau joue. Gestes : morceau A puis B, un passage dans la case Remix de B ; ▶ ; pendant A, appui long sur la case de B, « Toute la chanson ici ». Ou l'inverse : mettre un passage dans la case de B pendant A.
+- On voit : l'écran annonce toute la chanson, mais B ne joue ni le passage ni la chanson ; dans l'autre sens, B joue toute la chanson au lieu du passage. Contournement : ■ puis ▶.
+- Cause : la partie suivante est préparée dès le début de celle qui joue (`rhythm/RhythmViewModel.kt:4436-4467`) ; `live/LiveRemixCells.kt:159-187` (`place`, `clear`) n'appelle que `liveRemixPushed` (`rhythm/RhythmViewModel.kt:4566-4571`), qui ne renvoie que la brique qui joue ; `restageIfEditingUpcoming` (`:4323-4339`) sort quand la partie préparée n'est pas celle montrée. Au passage à B, `Engine.cpp:1404-1418` (`applyRemix`) coupe la chanson pour une case dont le son est parti : le silence est lu dans le moteur, l'envoi faux est joué. Le commentaire `:4318-4322` promet que les retouches arrivent dans la copie en attente. Même garde que C18-rythme-262, autre geste ; pas C18-rythme-155.
+- Acceptation : « Je change une case Remix pendant que le morceau joue : quand sa partie arrive, j'entends ce que l'écran montre. »
+- Test : `Cherche18RemixCaseSuivanteTest#givingTheSongBackToTheNextBrickIsHeardThere`, `#aPassagePutInTheNextBrickIsHeardThere` (témoin vert : `#control_theSameChangeBeforePlayIsHeard`)
+
+### C18-remix-211 (gêne) : tempo changé pendant l'intro, sans « Caler au tempo » : la chanson entre à côté
+
+- Écran : barre du haut, pendant la lecture. Gestes : « Caler au tempo » éteint, chanson posée plus loin (mesure 3) ; ▶ depuis le début ; changer le tempo pendant l'intro.
+- On voit : la chanson entre à l'heure prévue pour l'ancien tempo, donc avant ou après sa mesure. Contournement : ■ puis ▶.
+- Cause : l'attente est comptée en échantillons au tempo du ▶ (`PM/Remix.kt:143-146`) ; `SetTempo` n'en dit rien aux pistes de la chanson (`engine/src/main/cpp/core/Engine.cpp:146-151`) ; `rhythm/RhythmViewModel.kt:11135` ne renvoie la chanson que si elle est calée, et la même chanson renvoyée est ignorée (`engine/src/main/cpp/core/StemPlayer.cpp:186-191`). Renvoyer la place ne suffirait pas : elle ne sert qu'au ▶ suivant. Avec « Caler au tempo », l'attente est bien recomptée (`:186-211`).
+- Acceptation : « Même si je change le tempo pendant l'intro, la chanson entre à la mesure où je l'ai posée. »
+- Test : `engine/host-tests/cherche18_remix_tempo_intro.cpp` (mesure à lancer seule, commande en tête : déjà 0,200 avant la mesure 3 ; témoin vert dans la même mesure : tempo changé avant ▶)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1577,6 +1601,12 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 79. « Sur un pad » refusé faute de pad libre : le bout serait quand même noté « déjà sur un pad », et l'envoi suivant poserait la question à tort (`remix/CutScreen.kt:996`, `:1054` notent avant de savoir). Voisin du soupçon 75.
 80. Atelier : deux fois de suite la même phrase, la deuxième disparaîtrait trop vite, les 6 s ne repartent pas (`remix/WorkshopDock.kt:104-109`, l'effet suit le texte).
 81. « Relancer » une séparation interrompue pendant le téléchargement du modèle de génération : refusée, et l'accès au fichier est rendu (`remix/SeparationService.kt:146-151`, `remix/RemixViewModel.kt:99-105`) ; il faudrait rechoisir la chanson.
+82. Une chanson de 7 minutes et moins d'une demi-seconde de trop serait refusée avec « Morceau trop long (7:00) : 7 minutes au maximum. » (`remix/SeparationService.kt:428-431`).
+83. Tes coupes : un bout coché, supprimé, puis « Annuler » : il reviendrait décoché (`PM/CutShelf.kt:275-293`).
+84. « Allonger le morceau » s'arrêterait sans un mot à 128 parties, la fin de la chanson toujours coupée (`PM/RemixOverrun.kt:43`).
+85. Coupes relues du disque : un bout trop court écarté décalerait les bouts cochés d'après (`PM/SongCuts.kt:68-77`).
+86. Live, les quatre pistes de la chanson coupées et un passage dans la case : la colonne serait montrée coupée alors que le passage s'entend, et son haut-parleur rouvrirait toute la chanson au lieu de couper le passage (`rhythm/RhythmViewModel.kt:4757-4793`).
+87. Boucle exportée sans morceau : si seules des pistes coupées de la chanson durent plus loin, l'export finirait par un blanc (`PM/Remix.kt:180`, `rhythm/RhythmViewModel.kt:11831`). Même cause que C18-remix-208.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.
@@ -1605,6 +1635,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Zone 4 (morceau), « Voix » : poser un autre fichier sur une piste réglée sur « Tout le morceau » (mesure 9, volume, fondus) la remet en boucle à la mesure 1, réglages perdus, et l'avis « boucle au bout de 64 mesures » se tait, car il regarde l'ancien son (`rhythm/RhythmViewModel.kt:2246` et `:2307`). Lu, non joué.
 - Zone 6 (`live`), prise du Live jouée aux pads, huit pistes audio déjà prises et une autre limite dépassée dans la même prise (plus de 16 réglages, ou morceau plein) : l'avis « les pads live de cette prise n'ont pas été gardés » (`rhythm/RhythmViewModel.kt:6011`) serait aussitôt remplacé par l'autre (`:6131`) ; les pads manqueraient sans un mot. Lu, non joué.
 - Doublons entre zones, vus en comparant les rapports le 2026-12-22 (textes seulement, code non relu) : 41 défauts d'ici ont la même cause qu'un défaut d'un autre rapport ; une seule réparation suffit pour les deux. Au chef de choisir le lot qui la porte. Le numéro d'abord d'ici, puis C18- de l'autre zone : 41 = rythme-88 ; 42 = rythme-89 ; 44 = rythme-261 ; 45 = rythme-32 ; 46 = rythme-30 ; 47 = rythme-24 ; 50 = live-19, rythme-147 ; 51 = live-20, rythme-108 ; 52 = rythme-26 ; 53 = rythme-114 ; 54 = rythme-214 ; 55 = rythme-31 ; 66 = rythme-233 ; 69 = rythme-27 ; 71 = live-42 ; 77 = rythme-112 ; 84 = rythme-161 ; 87 = rythme-29 ; 91 = rythme-267 ; 92 = rythme-28 ; 95 = rythme-148 ; 98 = rythme-159 ; 99 = rythme-160, notes-15 ; 103 = rythme-199 ; 105 = live-15, rythme-34 ; 106 = rythme-270 ; 111 = rythme-41 ; 114 = rythme-209 ; 116 = rythme-142 ; 117 = rythme-198 ; 118 = rythme-146, rythme-96 ; 126 = rythme-239 ; 127 = rythme-212 ; 128 = rythme-92 ; 129 = rythme-45 ; 130 = live-91 ; 138 = rythme-201 ; 139 = live-90 ; 142 = rythme-95 ; 155 = rythme-101 ; 158 = rythme-43.
+- Zone `moteur`, C18-moteur-22 (une piste de la chanson coupée s'entend au départ) : même chose dans les fichiers de « Piste par piste », où chaque piste commence par un reste des trois autres. Mesuré ici sur le moteur, réglages posés à l'arrêt comme le fait l'export : `engine/host-tests/cherche18_remix_muet_au_depart.cpp` (0,150 au lieu de 0, 93 ms ; témoins verts : une demi-seconde plus tard, et le ▶ suivant). Non recompté.
 - Mes projets : la même démo ouverte deux fois donne deux projets du même nom (`ui/AppRoot.kt:1139`, `projects/ProjectsViewModel.kt:204-208`), alors que la décision du 2026-10-22 veut « jamais deux noms pareils ». Lu, non joué.
 
 ## Pas regardé

@@ -8,7 +8,7 @@ fichiers: RemixScreen.kt, CutScreen.kt, CutWave.kt, CutModel.kt, i18n/*/rep_coup
 ## Tentés (rouge puis vert)
 - T12-52 : à 130 % sur 360 × 480 dp, les quatre haut-parleurs sont entiers à l'arrivée.
   chemin: Remix, chanson dans le projet | test: RepCoupePanelTest#theFourSpeakersAreSeenOnArrival
-- T15-R12 : le bout choisi reste quand on change de piste, même vers une piste qui avait le sien ; ce dernier reste à l'atelier et « Annuler » le ramène.
+- T15-R12 : le bout choisi reste quand on change de piste, même vers une piste qui avait le sien ; ce dernier n'est pas touché tant qu'on regarde, et reste à l'atelier ensuite.
   chemin: Remix, Découper, Un bout | test: RepCoupeCutTest#anotherTrackKeepsMyPiece
 - T15-R14 (« Coupée » à l'arrêt) : « À l'arrêt » tant que rien ne joue.
   chemin: Remix, chansons séparées | test: RepCoupePanelTest#noPartIsSaidMutedWhileNothingWasListenedTo

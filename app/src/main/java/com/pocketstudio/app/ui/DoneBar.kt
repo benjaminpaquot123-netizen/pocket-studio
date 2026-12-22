@@ -85,7 +85,7 @@ fun DoneBar(text: String?, undo: () -> Unit, dismiss: () -> Unit, modifier: Modi
             // Over the top bar: two lines at most, so the card stays on the bar's row and off the status bar.
             maxLines = if (overTopBar) 2 else 3, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(horizontal = 10.dp).testTag("done_text"))
-        TextButton(onClick = undo, modifier = Modifier.testTag("done_undo")) { Text(tr("Annuler")) }
+        TextButton(onClick = undo, modifier = Modifier.testTag("done_undo")) { Text(tr("Annuler (défaire)")) }
     }
 }
 

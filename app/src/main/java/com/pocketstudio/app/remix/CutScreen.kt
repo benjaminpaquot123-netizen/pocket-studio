@@ -606,7 +606,9 @@ private fun CutHeader(ui: StemBoardUi, model: CutModel, actions: StemBoardAction
             }
             Text(
                 listOf(ui.name, boardClock(ui.frames).substringBefore('.')).filter { it.isNotBlank() }.joinToString(" · "),
-                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                // CMA-101: the song's title in full, on two lines, a little smaller if it must.
+                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, MaterialTheme.typography.bodyMedium.fontSize),
             )
         }
         // The stem from the play head, to cut while listening (« Couper ici » cuts where it is heard).
@@ -674,20 +676,26 @@ private fun magnetName(m: CutMagnet): String = when (m) {
  * « Coupes : », « Aimant : »), so that both values read in full on a phone, at 130 % too.
  */
 @Composable
-private fun AutoRow(model: CutModel, finding: Boolean, onAuto: (AutoCut) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun AutoRow(model: CutModel, finding: Boolean, onAuto: (AutoCut) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints {
+    // T12-27: with a big text or a big interface, side by side each menu had 40 dp for its words: one above the other.
+    val stacked = maxWidth < 300.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
+    val menus = @Composable { m: Modifier ->
         Menu(
             icon = Icons.Filled.ContentCut, label = tr("Coupes :"), value = if (finding) "…" else autoName(if (model.single) AutoCut.Selection else model.mode), tag = "cut_auto",
-            options = AutoCut.entries.map { autoName(it) to { onAuto(it) } }, modifier = Modifier.weight(1f, fill = false),
+            options = AutoCut.entries.map { autoName(it) to { onAuto(it) } }, lines = if (stacked) 2 else 1, modifier = m,
         )
         Menu(
             icon = MagnetIcon, label = tr("Aimant :"), value = magnetName(model.magnet), tag = "cut_magnet",
             options = (if (model.hasGrid) CutMagnet.entries else listOf(CutMagnet.Free)).map { m -> magnetName(m) to { model.magnet = m } },
-            modifier = Modifier.weight(1f, fill = false),
+            lines = if (stacked) 2 else 1, modifier = m,
         )
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (stacked) Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) { menus(Modifier) }
+        else menus(Modifier.weight(1f, fill = false))
         // « Un bout » explains both menus by the title's « ? »: both values read in full at 130 %.
         if (!model.single) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.CUT_AUTO, about = listOf("cut_auto", "cut_magnet"))
-        Spacer(Modifier.weight(0.01f))
+        if (!stacked) Spacer(Modifier.weight(0.01f))
         // The arrow alone: both menus keep their words on a phone.
         IconButton(onClick = model::undo, enabled = model.canUndo, modifier = Modifier.testTag("cut_undo")) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler (défaire)"), tint = if (model.canUndo) Neon.Cyan else Neon.TextSecondary)
@@ -696,7 +704,7 @@ private fun AutoRow(model: CutModel, finding: Boolean, onAuto: (AutoCut) -> Unit
 }
 
 @Composable
-private fun Menu(icon: ImageVector, label: String, value: String, tag: String, options: List<Pair<String, () -> Unit>>, modifier: Modifier) {
+private fun Menu(icon: ImageVector, label: String, value: String, tag: String, options: List<Pair<String, () -> Unit>>, lines: Int, modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
         // Audit ultra round 2, zone 1, n° 7 (TalkBack said « Coupes : » alone): the menu and its value said as one.
@@ -712,9 +720,8 @@ private fun Menu(icon: ImageVector, label: String, value: String, tag: String, o
             // Lot CODE-REMIX (v36), D2: « Au temps » went on two lines (360 dp); one line, a little smaller if it must.
             Icon(icon, contentDescription = null, tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.size(6.dp))
-            Text(value, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize),
-                modifier = Modifier.weight(1f, fill = false))
+            com.pocketstudio.ui.WholeWordsText(value, Modifier.weight(1f, fill = false), MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+                maxLines = lines, minScale = if (lines == 1) 0.78f else 0.6f)
             Icon(Icons.Filled.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
         }
         ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -775,12 +782,12 @@ private fun SpanRow(model: CutModel, actions: StemBoardActions, work: State<Stem
                 tint = if (heard) Neon.Acid else Neon.TextPrimary, modifier = Modifier.size(22.dp))
             Spacer(Modifier.size(6.dp))
             Column {
-                Text(if (heard) tr("Arrêter") else tr("Écouter le bout"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                    color = Neon.TextPrimary, maxLines = 2)
-                Text(
+                com.pocketstudio.ui.WholeWordsText(if (heard) tr("Arrêter") else tr("Écouter le bout"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+                    color = Neon.TextPrimary, maxLines = 2, minScale = 0.6f)
+                com.pocketstudio.ui.WholeWordsText(
                     sp?.let { spanLength(model, it.frames) } ?: "…",
                     // TextSecondary on the tinted card read 4.19:1 (census): the primary text, a touch dimmer.
-                    style = MonoStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize), color = Neon.TextPrimary.copy(alpha = 0.85f), maxLines = 2,
+                    style = MonoStyle.copy(fontSize = MaterialTheme.typography.labelMedium.fontSize, lineHeight = androidx.compose.ui.unit.TextUnit(1.2f, androidx.compose.ui.unit.TextUnitType.Em)), color = Neon.TextPrimary.copy(alpha = 0.85f), maxLines = 2, minScale = 0.6f,
                     modifier = Modifier.testTag("cut_span_length"),
                 )
             }
@@ -890,7 +897,7 @@ private fun Tool(icon: ImageVector, label: String, tag: String, modifier: Modifi
     ) {
         val tint = if (main) Neon.OnAccent else Neon.TextPrimary
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, color = tint, maxLines = lines, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        com.pocketstudio.ui.WholeWordsText(label, style = MaterialTheme.typography.labelLarge, color = tint, maxLines = lines, minScale = 0.6f, textAlign = TextAlign.Center)
     }
 }
 
@@ -1081,7 +1088,6 @@ private fun androidx.compose.foundation.layout.RowScope.Send(icon: ImageVector, 
     ) {
         Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(22.dp))
         // Tour 6, R1 (E c, pt-BR at 200 %: « Guard / ar »): a word never split over two lines.
-        Text(label, style = MaterialTheme.typography.labelMedium, color = tint, maxLines = 2, textAlign = TextAlign.Center,
-            autoSize = com.pocketstudio.ui.WholeWordsAutoSize(8.sp, MaterialTheme.typography.labelMedium.fontSize))
+        com.pocketstudio.ui.WholeWordsText(label, style = MaterialTheme.typography.labelMedium, color = tint, maxLines = 2, minScale = 0.6f, textAlign = TextAlign.Center)
     }
 }

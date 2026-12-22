@@ -16,7 +16,7 @@ Phrases de la fiche, toutes tentées, chacune avec son test dans `scripts/bench/
 
 - 1 : rouge 2835bbcc5, vert 2db1cbcdf.
 - 2 à 7 : rouge 492eab5e5, vert 1d95b8c99.
-- Suites des relectures : rouges e724dae8f, 6f7fbc289, 89f9f7618, 39fd87c7a, 8d24cab61 et 78eef20e6d ; verts e583d9973, 11c4a4034, 35dabfe66, 814ca928f, df247fe0f et 98bf1b3808. Quatre réglages de 814ca928f n'ont pas de test à eux : arrêt demandé pendant les traces, effacement impossible des anciens résultats, un document de plus lu par le self-test, charge du self-test dite par l'entrée.
+- Suites des relectures : rouges e724dae8f, 6f7fbc289, 89f9f7618, 39fd87c7a, 8d24cab61 et 78eef20e6d ; verts e583d9973, 11c4a4034, 35dabfe66, 814ca928f, df247fe0f et 98bf1b3808. Trois réglages de 814ca928f n'ont pas de test à eux : effacement impossible des anciens résultats, un document de plus lu par le self-test, charge du self-test dite par l'entrée.
 
 ## Mesures : l'essai réel
 
@@ -56,7 +56,7 @@ Gradle, vérifié en vrai sur un petit test du modèle : relancé tel quel, il r
 - La liste des documents lus par le self-test (`SELFTEST_READS`) est tenue à la main. `docs/audits/ultra/corrections.tsv` en est exclu exprès.
 - Des traces gardées ne sont pas refaites après une correction du code ; l'entrée le dit.
 - `GRADLE_OPTS` et `JAVA_TOOL_OPTIONS` de la machine ne sont pas filtrés.
-- Une machine tuée net pendant les traces laisse son atelier à remettre en ordre ; un arrêt demandé, non.
+- Une machine tuée net, ou arrêtée au clavier, pendant les traces laisse son atelier à remettre en ordre. Un arrêt demandé remet l'atelier à la tête du paquet, sauf s'il tombe entre l'écriture de `docs/DECISIONS.md` (et des autres fichiers calculés du portail) et le commit des traces : il faut alors remettre l'atelier à la main, et le rejeu le refuse tant que ce n'est pas fait. Jamais un faux vert.
 - L'effacement des anciens résultats se fait avant le verrou de Gradle : un seul morceau Gradle à la fois par atelier.
 
 - Un document dont le nom porte des guillemets est pris pour du code (faux refus, jamais un faux vert) ; aucun nom de ce genre dans le dépôt.

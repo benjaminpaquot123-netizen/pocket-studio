@@ -2,6 +2,7 @@ package com.pocketstudio.app.remix
 
 import android.content.Context
 import com.pocketstudio.model.AutoCut
+import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.CutShelfFile
 import com.pocketstudio.model.ShelfEdit
@@ -9,6 +10,7 @@ import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.model.ShelfPiece
 import com.pocketstudio.model.ShelfWords
 import com.pocketstudio.model.SongCuts
+import com.pocketstudio.model.StemCuts
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.separation.Demucs
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -86,7 +88,12 @@ class CutShelfStore internal constructor(
     @Synchronized
     fun sync(cuts: SongCuts, title: String, frames: Long): SongCuts {
         ensureLoaded()
-        val next = state.value.record(cuts, title, frames, clock(), words)
+        var next = state.value.record(cuts, title, frames, clock(), words)
+        early?.takeIf { it.setId == cuts.setId }?.let { e ->
+            val served = next.used(e.setId, e.stem, e.start, e.end, e.use)
+            if (served !== next || next.pieces(e.setId, e.stem).any { it.start == e.start && it.end == e.end }) early = null
+            next = served
+        }
         put(next)
         return cuts.setId?.let(next::cutsOf) ?: cuts
     }
@@ -140,6 +147,73 @@ class CutShelfStore internal constructor(
         put(state.value.free(setId, id))
     }
 
+    /** Lot REP-T17-REMIX, COUPE-DOUBLE: the pieces let go because their send arrived ([letGo]), by identity. */
+    private val released = HashSet<String>()
+
+    /** [free], for a piece whose send arrived: if that send is undone, [unuse] gives the piece back to the cut screen. */
+    @Synchronized
+    fun letGo(setId: String, id: String) {
+        free(setId, id)
+        released += id
+    }
+
+    /**
+     * COUPE-DOUBLE: the free piece [id], which nothing uses, is « Un bout » of its track again. The caller's [sync]
+     * comes right after and puts it on the board (a piece the track holds meanwhile goes, as with any undo).
+     */
+    @Synchronized
+    fun takeBack(setId: String, id: String) {
+        ensureLoaded()
+        val song = state.value.song(setId) ?: return
+        if (song.pieces.none { it.id == id && it.free && it.uses.isEmpty() }) return
+        val back = song.copy(pieces = song.pieces.map { if (it.id == id) it.copy(free = false, span = true) else it })
+        put(state.value.copy(songs = state.value.songs.map { if (it.setId == setId) back else it }))
+    }
+
+    /** COUPE-ENVOI: a use said before its piece is in the workshop (the send lands first): the next [sync] gives it. */
+    private class EarlyUse(val setId: String, val stem: Int, val start: Long, val end: Long, val use: com.pocketstudio.model.PieceUse)
+
+    private var early: EarlyUse? = null
+
+    /** COUPE-ENVOI: the passage sent from a track that does not have it as a piece yet (it will, once landed). */
+    @Volatile
+    var expected: StemSelection? = null
+
+    /** The title and the length of the song of [expected]: the workshop may not know that song yet. */
+    private var expectedTitle = ""
+    private var expectedFrames = 0L
+
+    /** COUPE-ENVOI: [sel] (null: nothing) leaves the cut screen of a song named [title], [frames] long. */
+    @Synchronized
+    fun expect(sel: StemSelection?, title: String, frames: Long) {
+        expected = sel
+        expectedTitle = title
+        expectedFrames = frames
+    }
+
+    /**
+     * COUPE-ENVOI: [sel] landed. When it is the passage [expected], it is a piece of the workshop from now on, free, even
+     * if the cut screen was left while the sound was on its way; a cut screen still there finds it and makes no second
+     * one. A song removed from the workshop meanwhile stays out of it.
+     */
+    @Synchronized
+    fun land(sel: StemSelection) {
+        ensureLoaded()
+        if (sel != expected) return
+        expected = null
+        val before = state.value
+        if (before.gone(sel.setId)) return
+        val known = before.song(sel.setId)?.pieces.orEmpty().map { it.id }.toSet()
+        val cut = StemCuts(sel.stem, emptyList(), span = CutPiece(sel.startFrame, sel.endFrame))
+        // Brought in as a project of before brings its pieces, without its « once only »: the same passage may be sent again.
+        val next = before.copy(migrated = emptyList())
+            .adopt(SongCuts(sel.setId, listOf(cut)), expectedTitle, expectedFrames, clock(), words)
+            .copy(migrated = before.migrated)
+        val made = next.song(sel.setId)?.pieces.orEmpty().firstOrNull { it.id !in known } ?: return
+        put(next.free(sel.setId, made.id))
+        released += made.id
+    }
+
     /**
      * Remix audit 1215, W12: the song and its pieces leave the workshop. No undo (the workshop asked first): the
      * steps kept for the pieces of before are forgotten with them.
@@ -159,14 +233,25 @@ class CutShelfStore internal constructor(
     @Synchronized
     fun use(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {
         ensureLoaded()
+        val known = state.value.pieces(setId, stem).any { it.start == start && it.end == end }
+        early = if (known) null else EarlyUse(setId, stem, start, end, use)
         put(state.value.used(setId, stem, start, end, use))
     }
 
-    /** W8: [use] undone with the project's step. */
+    /**
+     * W8: [use] undone with the project's step. COUPE-DOUBLE: the piece that send had let go is « Un bout » of its track
+     * again when nothing else uses it and the bars have not moved since; moving them then moves it, not a second one.
+     */
     @Synchronized
     fun unuse(setId: String, stem: Int, start: Long, end: Long, use: com.pocketstudio.model.PieceUse) {
         ensureLoaded()
-        put(state.value.unused(setId, stem, start, end, use))
+        early = null
+        val next = state.value.unused(setId, stem, start, end, use)
+        val held = next.cutsOf(setId)?.of(stem)?.span
+        val back = next.pieces(setId, stem).firstOrNull { it.start == start && it.end == end && it.free && it.uses.isEmpty() && it.id in released }
+            ?.takeIf { held != null && held.id.isEmpty() && held.start == start && held.end == end }
+        back?.let { released -= it.id }
+        put(if (back == null) next else next.retouch(setId, back.id))
     }
 
     /** The song's pieces were thrown away in the workshop: its cut opens empty, the project's old cuts stay out. */

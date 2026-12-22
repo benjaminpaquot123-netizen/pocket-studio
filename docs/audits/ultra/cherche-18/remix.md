@@ -372,38 +372,38 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « « Refaire » n'enlève que ce que ma prise a écrit. »
 - Test : `Cherche18RemixPriseSuiteTest#redoingAnAcidTakeKeepsTheCurvesDrawnSince`
 
-### C18-remix-54 (détail) : « Calage de la chanson au tempo… » reste affiché pour toujours
+### C18-remix-54 (détail) : « Calage de la chanson au tempo… » reste affiché alors que tout est calé
 - Écran : Remix, « Caler au tempo » allumé. Gestes : chanson calée, tempo « + », puis tout de suite « − » (retour au tempo d'avant).
-- On voit : « Calage de la chanson au tempo… » ne part plus, alors que la chanson est calée et qu'il n'y a plus rien à faire.
+- On voit : « Calage de la chanson au tempo… » ne part plus, alors que la chanson est calée (jusqu'à un prochain calage, ou « Caler au tempo » éteint).
 - Cause : `rhythm/RhythmViewModel.kt:6564-6567` (`stretchStems`) : le calage devenu inutile s'arrête sans remettre `_remixStretching` à faux ; affiché par `remix/RemixScreen.kt:836`.
 - Acceptation : « Le message de calage s'en va dès qu'il n'y a plus rien à caler. »
 - Test : `Cherche18RemixCalageTest#theFittingMessageGoesWhenTheTempoComesBack`
 
 ### C18-remix-55 (gêne) : « Refaire » ou « Enlever » après avoir déplacé la brique abîme l'autre brique
-- Écran : Rythme ou Clavier, puis Morceau. Gestes : une prise dans la brique A, faire glisser A sur B (elles s'échangent), puis « Refaire » sur la carte encore là.
-- On voit : le coup que l'autre brique avait à elle, au même endroit, disparaît ; ceux de la prise restent.
+- Écran : Rythme ou Clavier, puis Morceau. Gestes : une prise dans la brique A, faire glisser A sur B et toucher « Échanger les parties », puis « Refaire » sur la carte encore là.
+- On voit : le coup que l'autre brique avait à elle, au même endroit, disparaît ; ceux de la prise restent (↶ rend le coup).
 - Cause : `rhythm/RhythmViewModel.kt:3759-3784` (`moveScene`, comme `removeEmptyScene` plus haut) ne suit pas les numéros de brique retenus par la prise (`takeHits`, `takeNotes`, `takeReplaced`, `takeReplacedHits`), que `removeTake` (10002) relit tels quels.
 - Acceptation : « « Refaire » enlève ma prise là où elle est, même si j'ai déplacé sa brique, et ne touche à rien d'autre. »
 - Test : `Cherche18RemixDeplaceTest#redoingATakeAfterMovingItsBrickTouchesTheRightBrick`
 
 ### C18-remix-56 (gêne) : un bout envoyé sur une piste ignore la mesure où la chanson entre
-- Écran : Remix, un bout, « Dans le morceau ». Gestes : la chanson entre à la mesure 5 du morceau, envoyer un bout sur une piste, la musique arrêtée.
+- Écran : Remix, un bout, « Dans le morceau ». Gestes : la chanson entre à la mesure 5 du morceau, envoyer un bout sur une piste, la musique arrêtée ; ou plusieurs bouts ensemble, même en lecture.
 - On voit : le bout se pose quatre mesures trop tôt, loin de l'endroit où la chanson le joue, et le message annonce cette mauvaise mesure.
-- Cause : `remix/StemBoardRouter.kt:836-843` (`StemRouting.stepOf`, lu aux lignes 286 et 535) n'ajoute jamais `Remix.atStep`, au contraire de la lecture (`PM/Remix.kt:143`).
+- Cause : `remix/StemBoardRouter.kt:836-843` (`StemRouting.stepOf`, lu aux lignes 286 et 535) n'ajoute jamais `Remix.atStep`, au contraire de la lecture (`PM/Remix.kt:145`).
 - Acceptation : « Un bout envoyé sur une piste se pose là où la chanson le joue dans mon morceau. »
 - Test : `Cherche18RemixMesureTest#aPieceSentToATrackLandsWhereTheSongPlaysIt`
 
 ### C18-remix-57 (gêne) : une case Remix du Live change de hauteur quand on change le tempo
-- Écran : Live, case Remix remplie, la chanson au tempo du morceau (« Caler au tempo » éteint). Gestes : passer de 120 à 100.
-- On voit : le passage n'est pas recalé : le moteur lit l'ancienne copie plus lentement, donc plus grave, jusqu'à la prochaine retouche du remix.
-- Cause : `rhythm/RhythmViewModel.kt:11128-11138` (`pushTempo`) ne renvoie les cases Remix que si la chanson suit le tempo, alors que les cases le suivent toujours (`live/LiveRemixCells.kt:49-68`) ; lecture ralentie : `engine/…/core/StemPlayer.cpp:675`.
+- Écran : Live, case Remix remplie, la chanson au tempo du morceau (« Caler au tempo » éteint). Gestes : pendant la lecture, passer de 120 à 100.
+- On voit : le passage n'est pas recalé : le moteur lit l'ancienne copie plus lentement, donc plus grave, tant que la lecture dure (relancer le Live, ↶ ou une retouche du remix le recale).
+- Cause : `rhythm/RhythmViewModel.kt:11135` (`pushTempo`) ne renvoie les cases Remix que si la chanson suit le tempo, alors que les cases le suivent toujours (`live/LiveRemixCells.kt:49-68`) ; lecture ralentie : `engine/…/core/StemPlayer.cpp:675`.
 - Acceptation : « Quand je change le tempo, mes cases Remix gardent leur hauteur. »
 - Test : `Cherche18RemixCalageTest#aRemixCellIsFittedAgainWhenTheTempoMoves`
 
 ### C18-remix-58 (gêne) : changer de chanson vide toutes les cases Remix sans le dire
-- Écran : Remix, puis Live. Gestes : remplir des cases Remix, choisir une autre chanson pour le morceau.
+- Écran : Remix, puis Live. Gestes : remplir des cases Remix, « Jouer avec mon morceau » sur une autre chanson, puis « Mettre dans mon projet ».
 - On voit : toutes les cases Remix du Live sont vides, aucun message (↶ les rend).
-- Cause : `rhythm/RhythmViewModel.kt:6847` (`useSong`) fabrique un `Remix` neuf sans reprendre `cells` ni prévenir ; `clearRemix` (6882) fait de même.
+- Cause : `rhythm/RhythmViewModel.kt:6847` (`useSong`) fabrique un `Remix` neuf sans reprendre `cells` ni prévenir (« Retirer du morceau », `clearRemix` 6882, les vide aussi, sans le dire).
 - Acceptation : « Quand je change de chanson, mes cases Remix restent, ou l'appli me dit qu'elles partent. »
 - Test : `Cherche18RemixCalageTest#anotherSongKeepsTheRemixCellsOrSaysTheyGo`
 

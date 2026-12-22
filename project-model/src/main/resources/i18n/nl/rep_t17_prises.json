@@ -1,5 +1,7 @@
 {
   "Elle n'est encore nulle part : sans place, elle est perdue.": "Hij staat nog nergens: zonder plek is hij weg.",
   "Garder la prise": "Opname houden",
-  "Garder ta prise ?": "Je opname houden?"
+  "Garder ta prise ?": "Je opname houden?",
+  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "De loop wordt langer: %1$d maten, nu %2$d.",
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "De loop wordt langer: 1 maat, nu %2$d."
 }

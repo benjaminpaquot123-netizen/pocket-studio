@@ -1,5 +1,7 @@
 {
   "Elle n'est encore nulle part : sans place, elle est perdue.": "ليس في أي مكان بعد: بلا مكان سيضيع.",
   "Garder la prise": "احتفظ بالتسجيل",
-  "Garder ta prise ?": "هل تحتفظ بتسجيلك؟"
+  "Garder ta prise ?": "هل تحتفظ بتسجيلك؟",
+  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "الحلقة تطول، بالمازورات: %1$d، والآن %2$d.",
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "الحلقة تطول: مازورة واحدة، والآن %2$d."
 }

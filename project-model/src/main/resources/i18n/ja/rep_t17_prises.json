@@ -1,5 +1,7 @@
 {
   "Elle n'est encore nulle part : sans place, elle est perdue.": "まだどこにも置かれていません。置き場所を選ばないと消えます。",
   "Garder la prise": "テイクを残す",
-  "Garder ta prise ?": "テイクを残しますか？"
+  "Garder ta prise ?": "テイクを残しますか？",
+  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "ループが長くなりました：%1$d小節から%2$d小節へ。",
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "ループが長くなりました：1小節から%2$d小節へ。"
 }

@@ -1,5 +1,7 @@
 {
   "Elle n'est encore nulle part : sans place, elle est perdue.": "It isn't anywhere yet: without a place, it's lost.",
   "Garder la prise": "Keep the take",
-  "Garder ta prise ?": "Keep your take?"
+  "Garder ta prise ?": "Keep your take?",
+  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "The loop gets longer: %1$d bars, now %2$d.",
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "The loop gets longer: 1 bar, now %2$d."
 }

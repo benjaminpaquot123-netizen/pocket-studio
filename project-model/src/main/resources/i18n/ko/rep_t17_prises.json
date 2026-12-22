@@ -1,5 +1,7 @@
 {
   "Elle n'est encore nulle part : sans place, elle est perdue.": "아직 어디에도 없어요. 자리를 정하지 않으면 사라져요.",
   "Garder la prise": "테이크 남기기",
-  "Garder ta prise ?": "테이크를 남길까요?"
+  "Garder ta prise ?": "테이크를 남길까요?",
+  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "루프가 길어졌어요: %1$d마디, 이제 %2$d마디.",
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "루프가 길어졌어요: 1마디, 이제 %2$d마디."
 }

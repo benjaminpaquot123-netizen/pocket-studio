@@ -1,5 +1,7 @@
 {
   "Elle n'est encore nulle part : sans place, elle est perdue.": "Nie ma go jeszcze nigdzie: bez miejsca przepadnie.",
   "Garder la prise": "Zachowaj nagranie",
-  "Garder ta prise ?": "Zachować nagranie?"
+  "Garder ta prise ?": "Zachować nagranie?",
+  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "Pętla się wydłuża, w taktach: %1$d, teraz %2$d.",
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "Pętla się wydłuża: 1 takt, teraz %2$d."
 }

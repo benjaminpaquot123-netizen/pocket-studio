@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.WholeWordsText
@@ -62,6 +63,8 @@ class RecordBarUi(
     val counter: () -> String? = { null },
     /** Something was played lately: « Garder ce que je viens de jouer » shows. */
     val canKeepPlayed: Boolean = false,
+    /** The loop's bars before and after what was played was kept, when it grew (T17-94). */
+    val grew: Pair<Int, Int>? = null,
     /** False while another recording (the microphone, the Live page) is on. */
     val enabled: Boolean = true,
     /** The last take ended with nothing played: said under the button. */
@@ -95,7 +98,7 @@ fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = M
     val take = ui.take
     when {
         take == null -> IdleBar(ui, actions, modifier, compact)
-        take.phase == TakePhase.DONE -> DoneCard(take, actions, modifier)
+        take.phase == TakePhase.DONE -> DoneCard(take, ui.grew, actions, modifier)
         else -> RunningBar(ui, take, actions, modifier)
     }
 }
@@ -325,13 +328,20 @@ internal fun RecDot() {
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier) {
+private fun DoneCard(take: NoteTakeUi, grew: Pair<Int, Int>?, actions: RecordBarActions, modifier: Modifier) {
     Column(
         modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Neon.SurfaceHigh)
             .padding(10.dp).testTag("take_done"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(take.summary(), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("take_summary"))
+        // T17-94: the loop the user plays over got longer: said here, where the keeping is.
+        if (grew != null && take.source == TakeSource.CAPTURE) {
+            Text(
+                trCount(grew.first, "La boucle s'allonge : 1 mesure, maintenant %2\$d.", "La boucle s'allonge : %1\$d mesures, maintenant %2\$d.", grew.first, grew.second),
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("take_loop_grew"),
+            )
+        }
         // Tour 11, mo17 (« ✓ Remettre en rythme » smaller than on the card above; Opnieuw, Weghalen under Houden): the
         // three words share one size, the same on every card (the longest of each place's words decides, ✓ included).
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -386,7 +396,13 @@ private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modi
 fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, source: TakeSource): RecordBarUi {
     val take by vm.noteTake.collectAsStateWithLifecycle()
     val empty by vm.takeEmpty.collectAsStateWithLifecycle()
-    val canKeep by vm.canKeepPlayed.collectAsStateWithLifecycle()
+    // T17-92: only what this bar's own button keeps (see [com.pocketstudio.app.rhythm.RhythmViewModel.keepPlayed]).
+    val canKeep by when (source) {
+        TakeSource.KEYS -> vm.canKeepKeys
+        TakeSource.PADS -> vm.canKeepPads
+        else -> vm.canKeepPlayed
+    }.collectAsStateWithLifecycle()
+    val grew by vm.keptLoop.collectAsStateWithLifecycle()
     val mic by vm.audioRecording.collectAsStateWithLifecycle()
     val live by vm.take.collectAsStateWithLifecycle()
     val canUndoLast by vm.takeCanUndo.collectAsStateWithLifecycle()
@@ -399,6 +415,7 @@ fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, 
         counter = { takeCounter(project, session.shownSongIndex, bar.value) },
         // The 303's take records its knobs: nothing played on keys or pads to keep there.
         canKeepPlayed = canKeep && source != TakeSource.ACID,
+        grew = grew,
         enabled = mic == null && !live.running,
         empty = empty,
         canUndoLast = canUndoLast,

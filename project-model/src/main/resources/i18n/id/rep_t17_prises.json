@@ -1,5 +1,7 @@
 {
   "Elle n'est encore nulle part : sans place, elle est perdue.": "Belum ada di mana pun: tanpa tempat, rekaman ini hilang.",
   "Garder la prise": "Simpan rekaman",
-  "Garder ta prise ?": "Simpan rekamanmu?"
+  "Garder ta prise ?": "Simpan rekamanmu?",
+  "La boucle s'allonge : %1$d mesures, maintenant %2$d.": "Loop memanjang: %1$d birama, sekarang %2$d.",
+  "La boucle s'allonge : 1 mesure, maintenant %2$d.": "Loop memanjang: 1 birama, sekarang %2$d."
 }

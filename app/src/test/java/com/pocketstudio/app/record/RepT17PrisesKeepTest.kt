@@ -74,6 +74,8 @@ class RepT17PrisesKeepTest {
     @Test
     fun keepingTheKeysLeavesThePadsToKeep() {
         val vm = vm()
+        // A new project's beat already plays this pad.
+        val before = vm.project.value.drums.lanes[2].hits.keys
         vm.playedClockForTest = 1.0
         vm.hitPad(2)
         vm.key(60, 2.0)
@@ -81,7 +83,7 @@ class RepT17PrisesKeepTest {
         assertTrue("the pad hit is still there to keep", vm.canKeepPlayed.value)
         vm.keepNoteTake()
         vm.keepPlayed(TakeSource.PADS)
-        assertEquals("the pad hit was forgotten with the keys", 1, vm.project.value.drums.lanes[2].hits.size)
+        assertEquals("the pad hit was forgotten with the keys", 1, (vm.project.value.drums.lanes[2].hits.keys - before).size)
         assertFalse("nothing left", vm.canKeepPlayed.value)
     }
 

@@ -7,7 +7,8 @@ its list of classes in one JVM, as before; the job « Build, unit tests, screens
 
     shards.py durations <run dir>... [--out scripts/ci/test-durations.tsv]
         The seconds of every test class, median of past runs (one folder per run holding its tests-shard-* artifacts,
-        searched recursively; :project-model:test left out): the split balances on them.
+        searched recursively; :project-model:test left out): the split balances on them. A class played again, in its
+        job or by a later attempt, counts once.
     shards.py plan --classes-dir <compiled test classes> --shard k/N --out <dir> [--durations <tsv>]
         Writes <dir>/all.txt (every top-level class, sorted) and <dir>/classes.txt (this shard's classes), and
         <dir>/expected.txt (the classes of this shard that hold a JUnit test, so must leave a result).
@@ -356,18 +357,33 @@ def read_suites(xml_dir):
     return suites
 
 
+def played_once(path):
+    """(suite name, seconds of one run) of a TEST-*.xml. A test rerun inside its job (-Ptest.retry, merged reports) has
+    one testcase with the time of one run, but the suite's time holds every run: the other ones are taken back."""
+    root = ET.parse(path).getroot()
+    again = sum(float(case.get("time") or 0) * sum(1 for node in case if node.tag in
+                ("flakyFailure", "flakyError", "rerunFailure", "rerunError")) for case in root.iter("testcase"))
+    return root.get("name") or "", max(0.0, float(root.get("time") or 0) - again)
+
+
 def run_totals(run_dir):
     """{top-level class: seconds} of one past run: every TEST-*.xml under its tests-shard-* artifacts only (a red run
     also uploads unit-test-reports, a merged copy that would count each class twice), the app's only (shard 1 also
-    uploads :project-model:test, which the split does not place)."""
+    uploads :project-model:test, which the split does not place). A shard played again (« Rerun failed jobs ») leaves
+    one artifact per attempt, « tests-shard-<k>-essai-<n> »: each suite counts once, as its last attempt measured it."""
     pattern = os.path.join(run_dir, "**", "tests-shard-*", "**", "TEST-*.xml")
-    xml_dirs = sorted({os.path.dirname(p) for p in glob.glob(pattern, recursive=True)
-                       if os.path.join(*MODEL_XML_DIR.split("/")) not in p})
+    last = {}   # suite name -> (attempt, seconds)
+    for path in sorted(glob.glob(pattern, recursive=True)):
+        if os.path.join(*MODEL_XML_DIR.split("/")) in path:
+            continue
+        name, seconds = played_once(path)
+        found = re.findall(r"tests-shard-[^/\\]*-essai-(\d+)[/\\]", path)
+        attempt = int(found[-1]) if found else 0    # an artifact older than the attempts' numbers
+        if "." in name and " " not in name and attempt >= last.get(name, (0, 0.0))[0]:
+            last[name] = (attempt, seconds)
     totals = {}
-    for d in xml_dirs:
-        for name, _tests, _skipped, _red, seconds, _ignored in read_suites(d):
-            if "." in name and " " not in name:
-                totals[top_level(name)] = totals.get(top_level(name), 0.0) + seconds
+    for name, (_attempt, seconds) in last.items():
+        totals[top_level(name)] = totals.get(top_level(name), 0.0) + seconds
     return totals
 
 

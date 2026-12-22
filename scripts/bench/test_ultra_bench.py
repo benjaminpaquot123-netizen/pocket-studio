@@ -3473,8 +3473,9 @@ exit 0
 
 
 def replays_keep_their_selftest(d):
-    """PLAN-RESTE 7.7: rejeu-defauts.sh leaves its first batch's self-test (summary, stamp, judge and JUnit results, all
-    a sealed summary needs) in $PS_REJEUX_SELFTEST, so the portal reads it instead of running the Bench* tests again."""
+    """PLAN-RESTE 7.7: rejeu-defauts.sh plays one self-test for the whole run, on the lot that holds every replay asked,
+    before its first batch, and copies it (summary, stamp, judge and JUnit results, all a sealed summary needs) to
+    $PS_REJEUX_SELFTEST, so the portal reads it instead of running the Bench* tests again."""
     root = os.path.join(d, "rejeux-selftest")
     with open(os.path.join(HERE, "rejeu-defauts.sh"), encoding="utf-8") as f:
         write(os.path.join(root, "scripts", "bench", "rejeu-defauts.sh"), f.read())

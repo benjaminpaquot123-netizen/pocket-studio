@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.ExportUi
@@ -91,5 +92,22 @@ class RepMixExportTest {
         compose.onNodeWithTag("export_what_Stems").performClick()
         compose.waitForIdle()
         assertFalse(shown(), "l'export passe de" in shown())
+    }
+
+    /**
+     * Packet 43: while the files are made every choice is locked, so what explains them folds away and « Annuler » comes
+     * up near the progress; the explanations are back once the export is over.
+     */
+    @Test
+    fun aRunningExportBringsCancelUpInsteadOfExplainingLockedChoices() {
+        var ui by mutableStateOf(ExportUi(bars = 8, what = ExportWhat.Stems))
+        val help = "Sans les effets ni le limiteur de la sortie générale : remises ensemble, les pistes redonnent le mix."
+        compose.setContent { PocketStudioTheme { ExportCard(ui, MixerActions(), hasSong = true) } }
+        compose.onNodeWithText(help).assertExists()
+        ui = ui.copy(running = true, progress = 0.4f)
+        compose.onNodeWithText(help).assertDoesNotExist()
+        compose.onNodeWithTag("export_cancel").assertExists()
+        ui = ui.copy(running = false)
+        compose.onNodeWithText(help).assertExists()
     }
 }

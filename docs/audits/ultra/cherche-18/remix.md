@@ -345,29 +345,29 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixGarderTest#takingAwayWhatWasKeptGivesTheLoopBack`
 
 ### C18-remix-50 (gêne) : une brique qui n'a qu'un passage de la chanson est prise pour une brique libre
-- Écran : Live et Morceau. Gestes : envoyer deux bouts « Dans le Live » (cases Remix des briques A et B), poser une batterie sur A, puis « Dupliquer » ou nouvelle partie.
-- On voit : la copie de A se pose sur B et joue le passage de B (« Voix ») ; une nouvelle partie, annoncée vide, joue déjà un passage.
+- Écran : page du morceau, carte « Briques » (« Nouvelle », « Dupliquer »), et « Nouvelle partie vide » en haut. Gestes : envoyer deux bouts « Dans le Live » (cases Remix des briques A et B, B pas dans le morceau), une batterie sur A, puis « Dupliquer » ou « Nouvelle ».
+- On voit : la copie de A se pose sur B, s'appelle « Voix » et joue le passage de B ; une nouvelle partie, annoncée vide, joue déjà un passage.
 - Cause : `project-model/…/model/Scenes.kt:433` (`firstEmptyScene`) écarte les prises et les briques du morceau, pas celles qui ont une case Remix. `canRemoveScene` (`rhythm/RhythmViewModel.kt:3724`), lui, les protège.
 - Acceptation : « Une nouvelle partie ou une copie ne se pose jamais sur une brique où j'ai rangé un passage de la chanson. »
 - Test : `Cherche18RemixBriquesTest#duplicatingNeverLandsOnABrickThatHoldsAPassage`, `Cherche18RemixBriquesTest#aNewPartHoldsNoPassageOfAnother`
 
 ### C18-remix-51 (gêne) : la copie d'une brique perd son passage de la chanson
-- Écran : Live et Morceau. Gestes : une brique avec batterie et passage « Refrain », « Dupliquer ».
-- On voit : la batterie est copiée, la case Remix de la copie est vide.
+- Écran : page du morceau, carte « Briques ». Gestes : une brique avec batterie et passage « Refrain », « Dupliquer ».
+- On voit : la batterie est copiée, la case Remix de la copie est vide : lancée, elle joue toute la chanson au lieu du passage (`Project.remixCellOf`, `Remix.kt:295`, lu).
 - Cause : `project-model/…/model/Scenes.kt:391-406` (`copySceneTo`) copie le contenu, les courbes et les effets, pas la case. Déplacer une brique (`moveScene`, REV-216) l'emporte.
 - Acceptation : « Quand je duplique une brique, la copie joue le même passage de la chanson. »
 - Test : `Cherche18RemixBriquesTest#aCopiedBrickKeepsItsPassage`
 
 ### C18-remix-52 (gêne) : un coup enregistré sur un pad à boucle courte ne s'entend jamais
-- Écran : Rythme, « Enregistrer ». Gestes : régler la boucle d'un pad sur 12 pas dans un rythme de 16, enregistrer, frapper ce pad vers la fin de la boucle.
-- On voit : la carte compte 1 coup, écrit au pas 14 d'un pad qui n'en joue que 12 : on ne l'entend jamais.
+- Écran : Rythme, « Enregistrer ». Gestes : « Ce pad boucle sur » 12 pas dans un rythme de 16 (réglage hors Mode simple), enregistrer, frapper ce pad vers la fin du rythme (pas 13 à 16), ou au tour suivant.
+- On voit : la carte compte 1 coup, écrit au pas 14 d'un pad qui n'en joue que 12 : on ne l'entend pas tant que le pad garde sa boucle. Au tour suivant, un coup frappé au pas 6 du pad s'écrit au pas 2.
 - Cause : `rhythm/RhythmViewModel.kt:9699` (`recordPad`) replie sur la longueur du rythme, pas sur celle du pad (`DrumLane.length`), alors que le moteur boucle le pad sur la sienne (`engine/…/core/Engine.h:883`). Même repli dans « Garder » (`PlayedMemory.kt:194`, lu).
 - Acceptation : « Un coup que j'enregistre se réécoute là où je l'ai frappé, même sur un pad à boucle courte. »
-- Test : `Cherche18RemixPriseSuiteTest#aHitRecordedOnAPadWithItsOwnLoopIsHeard`
+- Test : `Cherche18RemixPriseSuiteTest#aHitRecordedOnAPadWithItsOwnLoopIsHeard`, `Cherche18RemixPriseSuiteTest#aHitRecordedOnThePadsSecondRoundIsWrittenWhereItWasStruck`
 
 ### C18-remix-53 (gêne) : « Refaire » une prise de basse acid efface les courbes dessinées depuis
 - Écran : Clavier 303, puis Automation. Gestes : une prise en tournant un bouton, dessiner une courbe de volume sur une autre piste, « Refaire » sur la carte encore là.
-- On voit : la courbe de volume a disparu, sans un mot (↶ la rend).
+- On voit : la courbe de volume a disparu, sans un mot (↶ la rend, une fois arrêtée la prise qui repart).
 - Cause : `rhythm/RhythmViewModel.kt:10032` (`removeTake`) remet toutes les courbes du début de la prise, pas seulement celles que la prise a écrites.
 - Acceptation : « « Refaire » n'enlève que ce que ma prise a écrit. »
 - Test : `Cherche18RemixPriseSuiteTest#redoingAnAcidTakeKeepsTheCurvesDrawnSince`

@@ -2,6 +2,7 @@ package com.pocketstudio.app.remix
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.live.LiveRemixCells
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.allScenes
@@ -28,10 +29,11 @@ class Cherche18RemixBriquesTest {
         val vm = vm()
         vm.clearScene()
         vm.toggleHit(0, 0)
-        vm.duplicateScene()
-        vm.clearScene()
-        vm.selectScene(0)
-        vm.session.edit { it.copy(remix = it.remix.withCell(0, RemixCell(0, "a.wav", "Refrain")).withCell(1, RemixCell(1, "b.wav", "Voix"))) }
+        // What `LiveRemixCells.place` writes: the brick made and named, then its cell.
+        for ((scene, name) in listOf(0 to "Refrain", 1 to "Voix")) vm.session.edit {
+            LiveRemixCells.withBrickFor(it, scene, name).let { q -> q.copy(remix = q.remix.withCell(scene, RemixCell(scene, "$name.wav", name)).copy(setId = "song")) }
+        }
+        assertEquals("brick B is there, named after its passage", "Voix", vm.project.value.allScenes.getOrNull(1)?.label)
         assertEquals("on brick A", 0, vm.project.value.scene)
         return vm
     }

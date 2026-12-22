@@ -39,6 +39,19 @@ class Cherche18RemixPriseSuiteTest {
     }
 
     @Test
+    fun aHitRecordedOnThePadsSecondRoundIsWrittenWhereItWasStruck() {
+        val vm = vm()
+        vm.clearScene()
+        vm.selectPad(0)
+        vm.setPadLength(12)
+        vm.recordTake(TakeSource.PADS)
+        vm.recordPositionForTest = 17.0
+        vm.midiNote(9, 36, 0.8f, true)
+        vm.recordTake(TakeSource.PADS)
+        assertEquals("struck on step 6 of the pad's second round of 12", setOf(5), vm.project.value.drums.lanes[0].hits.keys)
+    }
+
+    @Test
     fun redoingAnAcidTakeKeepsTheCurvesDrawnSince() {
         val vm = vm()
         vm.recordTake(TakeSource.ACID)

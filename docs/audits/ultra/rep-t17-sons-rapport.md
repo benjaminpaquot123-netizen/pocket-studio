@@ -32,6 +32,9 @@ Rouge : fd106eed, puis ed286c8f (le test des étoiles fait défiler). Vert : 133
 
 - T17-125, chiffres romains du Piano roll (`PianoRoll.kt:1788`) : fichier hors liste.
 
+- T17-109, fiche d'un pad (`rhythm/KitAndPadSheets.kt:286` et `:356-373`, hors liste ; trouvé par la relecture) : la liste « Son » y montre encore « … · Sélection Hard » en français dans les autres langues. La phrase « partout » n'est donc pas tenue là. Remède : `StarterWizard.shownLabel(name)` à l'affichage, la clé existe déjà.
+- T17-112, morceaux déjà créés : leur pad garde le nom français.
+
 ## À trancher par le chef
 
 - La liste des sources vérifiées de `I18nCatalogTest` (hors liste) refusait mes nouveaux `tr(variable)`. Je ne l'ai pas modifiée : ces textes passent par `packShown`, `soundShown` et `shownLabel`, dont l'expression y figurait déjà. La garde est verte, mais elle ne voit plus chaque appel. Les noms de packs ne sont vérifiés dans les 14 langues que par les tests de ce lot.
@@ -41,7 +44,7 @@ Rouge : fd106eed, puis ed286c8f (le test des étoiles fait défiler). Vert : 133
 - Avant la fusion de l'intégration : 149 tests de l'appli (liste de la fiche et classes voisines), 1 rouge (`WizardPlainWordsTest`, ci-dessus), 36 sautés (enregistreurs de captures surtout). Rejoués après la fusion : même résultat.
 - `:project-model:test` en entier : 1651 tests, 2 rouges (les deux hérités ou admis ci-dessus), 2 sautés.
 - `scripts/bench/garde-transverse.sh` : 14 classes, 551 tests, verts ; sa partie « langues » est rouge à cause des clés orphelines, verte après la purge d'essai.
-- Self-test final : voir la relecture.
+- `scripts/bench/selftest.sh` sur d08e3748 : 391 verts, 0 rouge, 168 sautés. Après lui, des textes seulement.
 - Captures regardées en entier, non commitées : assistant (partie, ambiance, ligne) à 100 % et 130 %, bibliothèque.
 
 ## Pas vérifié

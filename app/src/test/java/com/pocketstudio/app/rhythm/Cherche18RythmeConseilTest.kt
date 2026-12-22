@@ -208,6 +208,22 @@ class Cherche18RythmeConseilTest {
         val said = (splitIn(beat(full = true)).sampleTask.value as SampleTask.Failed).message
         assertTrue("the case played: « $said »", said.contains("Tous les pads"))
         assertFalse("said: « $said »", said.contains("Batterie"))
+        assertTrue("said: « $said »", said.contains("Rythme"))
+    }
+
+    /** « → Pad » with the sixteen pads taken: one is chosen, and the cut takes its place. */
+    @Test
+    fun theCutPutOnAPadInTheModeSimpleSendsToRythme() {
+        simple(true)
+        val vm = splitIn(beat(full = true))
+        vm.stemToPad(3, 1)
+        waitUntil("no pad asked") { vm.stemPadAsk.value != null }
+        vm.confirmStemPad(5)
+        waitUntil("the cut never landed") { vm.remixCut.value != null }
+        val said = vm.remixCut.value!!.message
+        assertTrue("the case played: « $said »", said.contains("remplace"))
+        assertFalse("said: « $said »", said.contains("Batterie"))
+        assertTrue("said: « $said »", said.contains("Rythme"))
     }
 
     /** Mode Pro: the pads' chip is « Batterie »; the sampled sound's panel must name it so. */

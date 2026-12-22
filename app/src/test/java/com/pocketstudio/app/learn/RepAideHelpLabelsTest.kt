@@ -3,8 +3,10 @@ package com.pocketstudio.app.learn
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -82,6 +84,15 @@ class RepAideHelpLabelsTest {
                 else -> null
             }
         }
+        // T17-80: read whole, never ended by « … » (a narrow label takes more lines).
+        val cut = compose.onAllNodes(SemanticsMatcher("a label") { it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("help_label_") == true }, useUnmergedTree = true)
+            .fetchSemanticsNodes().filter { it.layoutInfo.isPlaced }.mapNotNull { n ->
+                val read = mutableListOf<TextLayoutResult>()
+                n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(read)
+                val t = read.singleOrNull() ?: return@mapNotNull "${n.config[SemanticsProperties.TestTag]}: its words cannot be read"
+                if (t.hasVisualOverflow || (0 until t.lineCount).any { t.isLineEllipsized(it) }) "« ${t.layoutInput.text} » cut" else null
+            }
+        assertTrue("$what, labels cut:\n${cut.joinToString("\n")}", cut.isEmpty())
         assertTrue("$what, ${labels.size} labels of ${controls.size}:\n${wrong.joinToString("\n")}", wrong.isEmpty())
     }
 
@@ -96,6 +107,12 @@ class RepAideHelpLabelsTest {
     @Test fun simpleFrench() = screen(Lang.FR, simple = true)
 
     @Test fun structureDutch() = screen(Lang.NL, simple = false)
+
+    @Test fun structureFrench() = screen(Lang.FR, simple = false)
+
+    @Test fun structureGerman() = screen(Lang.DE, simple = false)
+
+    @Test fun soundsFrench() = screen(Lang.FR, simple = false, tab = "tab_Sons")
 
     @Test fun soundsDutch() = screen(Lang.NL, simple = false, tab = "tab_Sons")
 

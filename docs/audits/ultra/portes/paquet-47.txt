@@ -215,3 +215,5 @@ filtre: rep synthe *AideSynth1RollLabelsTest
 filtre: rep synthe *Restes2AcidKeyNamesTest
 filtre: rep synthe *Synth6OctaveTest
 filtre: rep synthe *Tour11SAcidHeaderTest
+correction: eaf60bd6b1489e19b9337cb1eda1108558d637a4 fusion à la main de eq/paquet-43 ee4834c41981208d80c85ad9130a18c12a046ca1, demande du chef : hors docs/, une seule ligne de garde-classes.txt (*.Tour10MotsTest), gardée avec les nôtres
+correction: 36e173905242a53772808043750ed68828fc2426 fusion à la main de eq/paquet-44 53bd7beac66200d3ec5a5425ba2afbef46fc7081, demande du chef : textes seuls ; nos traces du portail gardées

@@ -1,5 +1,7 @@
 package com.pocketstudio.app.projects
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -11,6 +13,7 @@ import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -67,6 +70,29 @@ class RepAccueilNewSongTest {
         assertTrue(wholeInView("starter_demo_0"))
         assertTrue(wholeInView("starter_demo_1"))
         assertEquals(0, compose.onNodeWithTag("new_project_list").fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value().toInt())
+    }
+
+    /** T17-98: the page's kept state comes back after a song made from it: the demos asked for next are first all the same. */
+    @Test
+    fun theDemosAreInViewWhenThePageComesBack() {
+        val shown = mutableStateOf(true)
+        compose.setContent {
+            val kept = rememberSaveableStateHolder()
+            PocketStudioTheme {
+                if (shown.value) kept.SaveableStateProvider("new") { NewProjectPage(starters, QuickUi(), ProjectsActions(learn = { _, _ -> }), close = {}) }
+            }
+        }
+        compose.waitForIdle()
+        assertFalse(wholeInView("starter_demo_0"))
+        shown.value = false
+        compose.waitForIdle()
+        DemoShortcut.ask()
+        NewProjectName.suggested = "Mon projet 5"
+        shown.value = true
+        compose.waitForIdle()
+        assertTrue(wholeInView("starter_demo_0"))
+        assertTrue(wholeInView("starter_demo_1"))
+        compose.onNodeWithTag("new_project_name").assertTextContains("Mon projet 5", substring = true)
     }
 
     /** T12-16: in Korean on a 360 dp phone, « J'apprends » is whole in view as the page opens. */

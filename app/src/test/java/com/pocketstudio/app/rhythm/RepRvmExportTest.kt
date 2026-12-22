@@ -91,6 +91,23 @@ class RepRvmExportTest {
         return vm
     }
 
+    /**
+     * The share's render has begun, and the screen's state says so. The render may begin before the looper's first turn
+     * (9 times in 60, 23 on a loaded machine), while `export` follows the share one turn later: read at once, it still
+     * said « no share » (« its window is shown » red), and a wait for the share's end ended before it.
+     */
+    private fun untilItRenders() {
+        waitUntil("the share never rendered") { rendering.count == 0L }
+        idle()
+    }
+
+    /** « Annuler », then the end of the share: a test that leaves one going hands it the real engine ([end]). */
+    private fun stopTheShare(vm: RhythmViewModel) {
+        vm.cancelExport()
+        letGo.countDown()
+        waitUntil("the share never stopped") { !vm.export.value.running }
+    }
+
     private fun filesOnDisk() = app.filesDir.walkTopDown().plus(app.cacheDir.walkTopDown())
         .plus(app.getExternalFilesDir(null)?.walkTopDown() ?: emptySequence())
         .filter { it.isFile && it.readText() == "half a song" }.toList()
@@ -99,7 +116,7 @@ class RepRvmExportTest {
     fun cancelDuringAShareStopsItAndClosesItsWindow() {
         val vm = open()
         vm.shareSong()
-        waitUntil("the share never rendered") { rendering.count == 0L }
+        untilItRenders()
         assertTrue("its window is shown", vm.export.value.sharing && vm.export.value.running)
         vm.cancelExport()
         assertFalse("the window closes at once: the screen before is back", vm.export.value.sharing)
@@ -116,11 +133,9 @@ class RepRvmExportTest {
     fun aShareLeavesUndoUnlit() {
         val vm = open()
         vm.shareSong()
-        waitUntil("the share never rendered") { rendering.count == 0L }
+        untilItRenders()
         assertFalse(vm.session.canUndo.value)
-        vm.cancelExport()
-        letGo.countDown()
-        waitUntil("the share never stopped") { !vm.export.value.running }
+        stopTheShare(vm)
         assertFalse(vm.session.canUndo.value)
     }
 
@@ -132,8 +147,8 @@ class RepRvmExportTest {
         vm.shareSong(title = "Mon tube")
         assertEquals("Mon tube", vm.project.value.name)
         assertFalse("sharing lights no « Annuler »", vm.session.canUndo.value)
-        waitUntil("the share never rendered") { rendering.count == 0L }
-        vm.cancelExport()
+        untilItRenders()
+        stopTheShare(vm)
     }
 
     @Test
@@ -144,8 +159,8 @@ class RepRvmExportTest {
         vm.renameProject("Mon tube")
         vm.shareSong(title = "Mon tube")
         assertEquals(depth, vm.session.undoDepth)
-        waitUntil("the share never rendered") { rendering.count == 0L }
-        vm.cancelExport()
+        untilItRenders()
+        stopTheShare(vm)
         vm.undo()
         assertEquals("Mon tube", vm.project.value.name)
         assertFalse(vm.project.value.tempoBpm == 91.0)
@@ -171,8 +186,8 @@ class RepRvmExportTest {
         Thread.sleep(700)
         vm.shareSong(title = "Mon tube")
         assertTrue(vm.session.canUndo.value)
-        waitUntil("the share never rendered") { rendering.count == 0L }
-        vm.cancelExport()
+        untilItRenders()
+        stopTheShare(vm)
         vm.undo()
         assertEquals("Avant", vm.project.value.name)
     }

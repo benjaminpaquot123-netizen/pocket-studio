@@ -717,6 +717,86 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : le son garde son nom entier.
 - Test rouge : `Cherche18RythmeSoupconsTest#aNameWithADotAndNoExtensionIsKeptWhole` (témoin vert : `control_theExtensionLeaves`)
 
+### C18-rythme-94 (grave) Un son posé pendant que l'appli prépare un kit ou des pads live : les pads déjà prêts restent muets
+- Écran : Assistant (pads live préparés en fond), kit du tuto, kits de sons.
+- Gestes : pendant la préparation (plusieurs secondes), enregistrer ou importer sur une piste audio, ou mettre un son « au clavier ».
+- Vu : les pads finis avant ce geste ont leur nom, mais ni son ni dessin d'onde, jusqu'à la réouverture du projet.
+- Cause : `loadTutoKit` (RVM:7903), `loadPackKit` (RVM:8013), `fillLivePads` (RVM:8371) et `fillLiveStarter` (RVM:2365) rangent leurs sons un à un et n'écrivent le projet qu'à la fin ; entre-temps `padSamples.prune(project.value.sampleFiles)` (RVM:2248, 3066, 5942) ferme tout son absent du projet ; rien ne les recharge ensuite.
+- Acceptation : quand le kit est prêt, tous ses pads s'entendent, quoi que j'aie posé pendant ce temps.
+- Test rouge : `Cherche18RythmeRemixTest#aSoundPlacedMeanwhileDoesNotSilenceTheKitBeingMade` (témoin vert : `control_theKitMadeAloneIsHeard`) ; joué par le kit du tuto, le même mécanisme pour les pads live est lu, pas joué
+
+### C18-rythme-95 (grave) Case audio du Live enregistrée au micro : la prise est jetée sans un mot si un autre son se prépare
+- Écran : Live, case audio, « Enregistrer ».
+- Gestes : enregistrer une case au micro ; l'arrêter pendant qu'un autre son est encore en train d'être posé (fenêtre courte).
+- Vu : la case reste vide, rien n'est dit, la prise est perdue.
+- Cause : `placeMicTake` (RVM:5791) passe par `audioJob` (RVM:2470) sans `always = true` : occupé, il rend la main sans poser ni prévenir.
+- Acceptation : ma prise arrive dans sa case, même si un autre son se prépare.
+- Test rouge : `Cherche18RythmeRemixTest#aMicrophoneCellStoppedWhileASoundIsPlacedIsKept` (témoin vert : `control_aMicrophoneCellIsKept`)
+
+### C18-rythme-96 (gêne) Mesure changée (4/4 → 3/4) : une autre prise choisie dans « Prises » n'est plus calée
+- Écran : Pistes audio, « Prises ».
+- Gestes : piste à deux prises, passer le morceau en 3/4, choisir l'autre prise.
+- Vu : elle part au milieu d'une mesure et tourne sur 32 pas au lieu de 24 : elle glisse contre le reste.
+- Cause : `withBeatsPerBar` (PM/Scenes.kt:572) ne convertit que `clip` ; `previous` et `older` gardent l'ancienne mesure, et `chooseTake` (PM/AudioTracks.kt:317) les remet tels quels.
+- Acceptation : toutes les prises de la piste suivent la nouvelle mesure.
+- Test rouge : `Cherche18RythmeModelPistesTest#theOtherTakeFollowsTheNewMetre` (témoin vert : `control_thePlayingTakeFollowsTheNewMetre`)
+
+### C18-rythme-97 (gêne) « Dupliquer la piste » oublie où la piste se tait dans le morceau, et ses courbes
+- Écran : Mes pistes, menu d'une piste, « Dupliquer ».
+- Gestes : mélodie coupée dans l'Intro (ou avec une courbe de volume) ; dupliquer ; ▶ le morceau.
+- Vu : la copie joue dans l'Intro et n'a aucune courbe.
+- Cause : `duplicateTrack` (PM/Tracks.kt:213) copie la piste, sa tranche et ses notes, jamais `song[].muted` ni `automation`.
+- Acceptation : la copie joue, se tait et bouge comme l'original.
+- Test rouge : `Cherche18RythmeModelPistesTest#aCopiedTrackIsSilentWhereItsModelIs`, `Cherche18RythmeModelPistesTest#aCopiedTrackKeepsItsCurves`
+
+### C18-rythme-98 (détail) Son envoyé « sur une piste audio » neuve : il faut deux ↶
+- Écran : Son généré, « Sur une piste audio ».
+- Gestes : toutes les pistes audio pleines ; envoyer le son ; ↶.
+- Vu : le son part, une piste audio vide reste ; un second ↶ l'enlève.
+- Cause : `placeOnAudioTrack` (RVM:2450) écrit la piste, puis `putClip` écrit le son : deux pas d'annulation.
+- Acceptation : un seul ↶ enlève le son et sa piste.
+- Test rouge : `Cherche18RythmeRemixTest#oneUndoRemovesTheSoundAndItsNewTrack`
+
+### C18-rythme-99 (gêne) « Force du coup 5 » reste quand on change de mesure, et règle un coup qu'on ne voit plus
+- Écran : Batterie, grille, mode Pro, outil « Force ».
+- Gestes : motif de 2 mesures ; toucher le coup 5 de la mesure 1 ; passer à la mesure 2.
+- Vu : le curseur « Force du coup 5 » reste sous la grille ; il change le coup de la mesure 1, pas celui qu'on voit.
+- Cause : `picked` (A/rhythm/RhythmScreen.kt:800) n'est pas remis à zéro au changement de mesure ; le titre (RhythmScreen.kt:1282, 1293) ne dit que `picked % per + 1`.
+- Acceptation : en changeant de mesure, le curseur s'en va jusqu'au prochain coup touché.
+- Test rouge : `Cherche18RythmeGrilleTest#theForceOfAHitLeavesWithItsBar` (témoin vert : `control_theForceOfTheHitTouchedIsShown`)
+
+### C18-rythme-100 (détail) « Classique » choisi après « Trap (808) » : le kit s'appelle encore « Studio + 808 »
+- Écran : Batterie, « Kit ▾ ».
+- Gestes : choisir « Trap (808) », puis « Classique ».
+- Vu : les pads sont ceux du kit classique (sauf la 808), le bouton dit « Studio + 808 ».
+- Cause : `kitName` (A/rhythm/KitAndPadSheets.kt:73) répond « Studio + 808 » dès qu'un pad porte une 808, sans regarder `kitVersion`.
+- Acceptation : le bouton porte le nom du kit que je viens de choisir.
+- Test rouge : `Cherche18RythmeGrilleTest#theClassicKitAfterTheTrapOneIsNamedClassic` (témoin vert : `control_theClassicKitIsNamedClassic`)
+
+### C18-rythme-101 (détail) « Faire un kit avec la batterie » annonce « tes pas le jouent déjà » devant une grille vide
+- Écran : Remix, piste batterie de la chanson séparée.
+- Gestes : projet sans aucun coup ; « Faire un kit avec la batterie ».
+- Vu : « Kit … sur les pads 1, 2 : tes pas le jouent déjà. » alors que rien ne joue.
+- Cause : `drumsToKit` (RVM:7190) dit toujours la même phrase, sans regarder si ces pads ont des coups.
+- Acceptation : sans coup sur ces pads, l'appli me dit où en poser.
+- Test rouge : `Cherche18RythmeRemixTest#aKitMadeWithAnEmptyGridDoesNotSayTheStepsPlayIt` (témoin vert : `control_aKitMadeWithStepsSaysTheyPlayIt`)
+
+### C18-rythme-102 (détail) « La basse de … en 1 notes »
+- Écran : Remix, « La basse en notes » (et la voix, et l'Acid).
+- Gestes : chanson dont la basse tient une seule note sur la partie.
+- Vu : « en 1 notes ».
+- Cause : `stemToNotes` (RVM:7254, 7280-7281) écrit par `tr`, pas par `trCount`.
+- Acceptation : l'appli écrit « 1 note ».
+- Test rouge : `Cherche18RythmeRemixTest#aBassOfOneNoteIsSingular`
+
+### C18-rythme-103 (détail) Hauteur d'un pad : « +1 demi-tons »
+- Écran : Batterie, « Son du pad », « Régler ».
+- Gestes : monter la hauteur d'un demi-ton.
+- Vu : « +1 demi-tons ».
+- Cause : A/rhythm/RhythmScreen.kt:1718 écrit toujours le pluriel.
+- Acceptation : l'appli écrit « +1 demi-ton ».
+- Test rouge : `Cherche18RythmeGrilleTest#oneSemitoneIsSingular` (témoin vert : `control_twoSemitonesArePlural`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -754,3 +834,5 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 Total : 8 graves, 52 gênes, 26 détails, 20 soupçons
 
 Total : 9 graves, 54 gênes, 27 détails, 16 soupçons
+
+Total : 11 graves, 57 gênes, 32 détails, 16 soupçons

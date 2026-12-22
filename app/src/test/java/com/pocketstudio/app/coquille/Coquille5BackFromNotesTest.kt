@@ -53,17 +53,13 @@ class Coquille5BackFromNotesTest : HumanTester("coq5back") {
         touch(chip)
         touch("mode_notes")
         assertTrue("the Notes did not open:\n" + screen(), com.pocketstudio.app.synth.NotesView.shown)
-        back()
+        // REP-SYNTHE, T17-58: one Back per step. It took two here: the first one closed a sounds' folder under the fold, and
+        // the screen stayed the same to the pixel.
         back()
         assertTrue("Back left the project from the Notes:\n" + screen(), route() != "launch")
         assertTrue("Back did not come back to the track's keys:\n" + screen(), !com.pocketstudio.app.synth.NotesView.shown && has("mode_notes"))
-        // The sound browser may first climb out of the open sound folder (one visible step, library/SoundShelfBrowser).
-        repeat(2) {
-            if (has("mode_notes")) {
-                back()
-                assertTrue("Back from the keys left the project at once (route ${route()}):\n" + screen(), route() != "launch")
-            }
-        }
+        back()
+        assertTrue("Back from the keys left the project at once (route ${route()}):\n" + screen(), route() != "launch")
         assertTrue("Back from the keys did not come back to the screen before (the rhythm):\n" + screen(), !has("mode_notes") && has("track_bar"))
     }
 }

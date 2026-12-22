@@ -83,4 +83,32 @@ class RepT17MixBarHeightTest {
 
         assertEquals("${grew.size} of ${cases.size} move: ${grew.take(5)}", 0, grew.size)
     }
+
+    /** Fresh review, n° 5: « ● Enregistrer » touched, the count-in and the take keep the bar's height: the keys do not rise. */
+    @Test
+    fun theCountInKeepsTheBarsHeight() {
+        var width by mutableStateOf(336)
+        var take by mutableStateOf<NoteTakeUi?>(null)
+        compose.setContent {
+            PocketStudioTheme {
+                key(width) {
+                    Column(Modifier.width(width.dp).testTag("bar_box")) {
+                        RecordBar(RecordBarUi(take, tr("Enregistrer ma mélodie")), RecordBarActions())
+                    }
+                }
+            }
+        }
+        fun tall() = compose.onNodeWithTag("bar_box").getUnclippedBoundsInRoot().let { it.bottom - it.top }
+        for (w in listOf(336, 387, 411)) {
+            take = null
+            width = w
+            compose.waitForIdle()
+            val idle = tall()
+            for (t in listOf(NoteTakeUi(TakeSource.entries.first(), TakePhase.COUNT_IN, beatsLeft = 4), NoteTakeUi(TakeSource.entries.first(), TakePhase.RECORDING), NoteTakeUi(TakeSource.entries.first(), TakePhase.RECORDING, notes = 1))) {
+                take = t
+                compose.waitForIdle()
+                assertEquals("${w} dp, $t", idle, tall())
+            }
+        }
+    }
 }

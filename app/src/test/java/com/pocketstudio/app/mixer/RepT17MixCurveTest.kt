@@ -1,5 +1,8 @@
 package com.pocketstudio.app.mixer
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -100,5 +103,29 @@ class RepT17MixCurveTest {
         val page = compose.onNodeWithTag("page").getUnclippedBoundsInRoot()
         val grid = compose.onNodeWithTag(tag()).assertIsDisplayed().getUnclippedBoundsInRoot()
         assertTrue("the grid $grid is out of the page $page", grid.top >= page.top && grid.bottom <= page.bottom)
+    }
+
+    /** Fresh review, n° 2: in the « Automatiser » sheet, held by its foot, a line gone under the grid brings the grid down. */
+    @Test
+    @Config(qualifiers = "w360dp-h1400dp-port-hdpi")
+    fun theGridStaysUnderMyFingerInTheSheetToo() {
+        lanes = listOf(AutomationLane(target))
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+                    AutomateLaneContent(0, AutomationUi(lanes, 16, songBars = 32), List(16) { Channel() }, emptyList(), BASIC_STRIPS, actions, "Volume", {})
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("auto_song_tip_0").assertIsDisplayed()
+        val grid = compose.onNodeWithTag(tag())
+        val before = grid.getUnclippedBoundsInRoot()
+        grid.performTouchInput { down(Offset(width * 0.3f, height * 0.3f)); moveTo(Offset(width * 0.4f, height * 0.3f)); up() }
+        compose.waitForIdle()
+        assertTrue("a point is drawn", lanes[0].hasPoints)
+        assertEquals("the grid moved under the finger", before, grid.getUnclippedBoundsInRoot())
+        // Its place is kept, but no longer said.
+        compose.onNodeWithTag("auto_song_tip_0").assertDoesNotExist()
     }
 }

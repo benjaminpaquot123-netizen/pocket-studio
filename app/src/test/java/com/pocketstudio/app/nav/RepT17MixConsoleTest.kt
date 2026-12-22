@@ -1,5 +1,9 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.model.PadSample
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.assert
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -67,5 +71,26 @@ class RepT17MixConsoleTest {
         tap("pad_sheet_close")
         tap("console_pads")
         compose.onNodeWithTag("pad_sheet_head").assertTextContains(tr("  Effets du pad").trim())
+    }
+
+    /** Fresh review, n° 1: a pad whose sound I changed is listed by its own name, not by the kit's. */
+    @Test
+    fun aSoundIPutOnAPadIsListedByItsName() {
+        val kick = StarterWizard.Role.Kick.lane
+        h.start(simple = false) {
+            session.edit {
+                val song = acidTechnoSong()
+                song.copy(drums = song.drums.copy(lanes = song.drums.lanes.mapIndexed { i, l -> if (i == kick) l.copy(sample = PadSample("file", "Porte qui claque")) else l }))
+            }
+        }
+        tap("tab_Mix")
+        tap("console_drums_open")
+        compose.onNodeWithTag("console_pad_$kick").performScrollTo().assert(hasAnyDescendant(hasText("Porte qui claque")))
+        // Its effects say the same name, and the list is one touch back.
+        tap("console_pad_fx_$kick")
+        compose.onNodeWithTag("pad_sheet_title").assertTextContains("Porte qui claque", substring = true)
+        tap("pad_sheet_back")
+        compose.onNodeWithTag("pad_sheet_head").assertTextContains(tr("Voir ses sons"))
+        compose.onNodeWithTag("console_pad_$kick").assertExists()
     }
 }

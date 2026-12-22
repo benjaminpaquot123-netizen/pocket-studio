@@ -945,9 +945,121 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Mix en Mode simple, « ↺ Tout à zéro ».
 - Gestes : morceau de l'assistant ; supprimer une piste qu'il avait mise bas ; ajouter une piste ; « Tout à zéro ».
 - Vu : la piste ajoutée tombe au niveau de l'ancienne au lieu de revenir au sien.
-- Cause : `removeInstrumentTrack` (PM/Tracks.kt:152-161) remet la tranche à neuf mais laisse son `startVolumes` ; `resetSimpleMix` (RVM:8996) le relit.
+- Cause : `removeInstrumentTrack` (PM/Tracks.kt:152-161) remet la tranche à neuf mais laisse son `startVolumes` ; `resetMixLevels` (RVM:8994) le relit.
 - Acceptation : « Tout à zéro » remet une piste ajoutée au niveau qu'elle avait à l'ajout.
 - Test rouge : `Cherche18RythmeModelTracesTest#aNewTrackDoesNotTakeTheDeletedOnesStartVolume`.
+
+### C18-rythme-123 (gêne) Supprimer ou vider la piste gelée pendant le morceau laisse l’instrument muet
+- Écran : Pistes audio, piste « ❄ » d’un instrument gelé.
+- Gestes : geler un instrument ; lancer le morceau ; « Supprimer la piste » (ou « Vider la piste ») sur la piste gelée pendant la lecture.
+- Vu : l’instrument ne revient ni dans la partie en cours ni dans la suivante, déjà préparée ; il faut arrêter puis relancer.
+- Cause : `removeAudioTrack` (RVM:2063) et `clearAudioClip` (RVM:2238) ne renvoient pas les notes, alors que `pushPart` (RVM:4393) les retire tant que l’instrument est gelé ; « Dégeler » (`unfreezeTrack`, RVM:11745) les renvoie.
+- Acceptation : supprimer ou vider la piste gelée rend aussitôt ses notes à l’instrument, dans la partie en cours comme dans la suivante.
+- Tests rouges : `Cherche18RythmeSilenceTest#deletingTheFrozenTrackInTheSongGivesTheNotesBack`, `Cherche18RythmeSilenceTest#emptyingTheFrozenTrackInTheSongGivesTheNotesBack` (témoin vert : `Cherche18RythmeSilenceTest#control_unfreezingInTheSongGivesTheNotesBack`)
+
+### C18-rythme-124 (gêne) « Écouter seule » une prise posée sur le morceau : silence total
+- Écran : Pistes audio, « Écouter seule ».
+- Gestes : un morceau fait, une prise enregistrée dessus (posée sur le morceau d’office) ; toucher « Écouter seule » sur cette prise.
+- Vu : la lecture tourne sans aucun son.
+- Cause : `toggleAlone` (RVM:10720) lance la partie hors du morceau (`aloneSongStep`, RVM:10626), et une prise posée sur le morceau se tait hors de lui (PM/AudioTracks.kt:300-304).
+- Acceptation : « Écouter seule » fait entendre la prise, qu’elle soit posée sur le morceau ou sur une partie.
+- Test rouge : `Cherche18RythmeSilenceTest#aSongsTakeIsHeardAlone` (témoin vert : `Cherche18RythmeSilenceTest#control_aPartsTakeIsHeardAlone`)
+
+### C18-rythme-125 (gêne) Supprimer la piste écoutée seule rend tout muet, sans bouton pour en sortir
+- Écran : Mode simple, « Mes pistes ».
+- Gestes : « Écouter seule » sur une piste, puis « Supprimer la piste » sur la même.
+- Vu : la lecture tourne en silence ; la ligne et son bouton ■ sont partis avec la piste.
+- Cause : `removeTrack` (RVM:1264), `removeFirstTrack` (RVM:1282) et `removeAudioTrack` (RVM:2063) ne regardent jamais l’écoute seule en cours ; `applyAlone` (RVM:10806) isole alors une tranche vide.
+- Acceptation : supprimer la piste écoutée seule arrête l’écoute seule : les autres sons reviennent.
+- Test rouge : `Cherche18RythmeSilenceTest#deletingTheTrackHeardAloneGivesTheOthersBack`
+
+### C18-rythme-126 (gêne) Un deuxième son écouté seul reste sur la partie du premier, même s’il n’y joue pas
+- Écran : Mode simple, « Mes sons », « Écouter seule ».
+- Gestes : kick dans la première partie, clap dans la deuxième seulement ; « Écouter seule » sur le kick, puis, sans arrêter, sur le clap.
+- Vu : silence : la première partie continue ; le même geste après un arrêt va bien à la deuxième.
+- Cause : `toggleAlone` (RVM:10727-10733) sort avant de chercher la partie (`sceneIn`, RVM:10737).
+- Acceptation : passer d’un son écouté seul à un autre fait toujours entendre le nouveau, dans une partie où il joue.
+- Test rouge : `Cherche18RythmeSilenceTest#theClapAloneAfterTheKickGoesToItsPart` (témoin vert : `Cherche18RythmeSilenceTest#control_theClapAloneGoesToItsPart`)
+
+### C18-rythme-127 (détail) « + Partie neuve » peut prendre une partie qu’une piste joue ailleurs dans le morceau
+- Écran : Structure, « + Partie neuve », « Dupliquer ».
+- Gestes : une piste joue la mélodie d’une autre partie, vide par ailleurs ; ajouter une partie neuve.
+- Vu : la partie neuve prend cette place : ce qu’on y écrit s’entend aussi là où la piste la jouait.
+- Cause : `firstEmptyScene` (PM/Scenes.kt:436) ignore les parties jouées par `play`, que `scenesInUse` (PM/Scenes.kt:382-383) compte.
+- Acceptation : une partie neuve n’est jamais une partie déjà jouée quelque part dans le morceau.
+- Test rouge : `Cherche18RythmeModelTracesTest#aNewPartIsNotOneATrackPlaysElsewhereInTheSong`
+
+### C18-rythme-128 (gêne) Un son gardé dont on tourne « Coupure » ne peut plus se garder, et se perd sans question
+- Écran : Sons d’une piste synthé, « Garder ce son », « Favoris ».
+- Gestes : garder un son ; tourner « Coupure » du sombre au brillant ; « Garder ce son » sous un autre nom, ou toucher le son gardé.
+- Vu : « Ce son est déjà dans tes favoris », rien n’est gardé ; toucher le son gardé écrase le réglage sans « Remplacer ? ». Avec « Résonance », tout marche.
+- Cause : `keptSynthName` (RVM:1510) demande à `SoundLibrary.synthNameOf`, dont le dernier essai ignore la coupure (PM/SoundLibrary.kt:205), tolérance faite pour les sons de la bibliothèque.
+- Acceptation : un son gardé dont on change « Coupure » est un autre son : il se garde à côté, et l’appli demande avant de l’écraser.
+- Tests rouges : `Cherche18RythmeGardesTest#aSoundTurnedBrightIsKeptBesideTheDarkOne`, `Cherche18RythmeGardesTest#aKeptSoundOverANewCutOffAsksFirst` (témoins verts : `Cherche18RythmeGardesTest#control_aSoundWithAnotherResonanceIsKeptBesideTheFirst`, `Cherche18RythmeGardesTest#control_aKeptSoundOverAnotherResonanceAsksFirst`)
+
+### C18-rythme-129 (gêne) « Garder ce son » sur un piano ou une 808 garde un autre son
+- Écran : Sons d’une piste, « Garder ce son ».
+- Gestes : piste sur un vrai piano (ou la 808) ; « Garder ce son ».
+- Vu : « Son gardé dans tes favoris » ; mais c’est le synthé de secours, caché, qui est gardé : posé ailleurs, ce n’est plus un piano.
+- Cause : `keepSynthSound` (RVM:1553) ne regarde pas ce que joue la piste, alors que `saveFavoriteOf` (RVM:1493) le refuse et le dit ; A/ui/AppRoot.kt:5276-5292 offre le bouton.
+- Acceptation : sur un piano ou une 808, « Garder ce son » dit que ce son ne se garde pas, et ne garde rien d’autre à sa place.
+- Tests rouges : `Cherche18RythmeGardesTest#keepingAPianoNeverKeepsAnotherSound`, `Cherche18RythmeGardesTest#keepingAn808NeverKeepsAnotherSound`
+
+### C18-rythme-130 (gêne) Mémoire pleine : « Son gardé dans tes favoris », et il n’y est plus au lancement suivant
+- Écran : Sons, « Garder ce son ».
+- Gestes : téléphone plein ; « Garder ce son » ; fermer et rouvrir l’appli.
+- Vu : l’appli dit que le son est gardé ; il a disparu. Renommer et supprimer passent par le même chemin.
+- Cause : `editFavorites` (RVM:10266) ne met l’échec d’écriture que dans le journal.
+- Acceptation : quand un son n’a pas pu être écrit, l’appli le dit au lieu de le dire gardé.
+- Test rouge : `Cherche18RythmeGardesTest#aSoundThatCouldNotBeWrittenIsNotSaidKept` (témoin vert : `Cherche18RythmeGardesTest#control_aKeptSoundIsThereAtTheNextLaunch`)
+
+### C18-rythme-131 (détail) Un son Plaits gardé ne s’entend pas quand on le touche
+- Écran : Sons d’une piste Plaits, « Favoris ».
+- Gestes : à l’arrêt, toucher un son Plaits gardé.
+- Vu : le son change en silence ; un son de la bibliothèque, lui, se fait entendre.
+- Cause : `applyPlaitsFavorite` (RVM:1732) ne joue pas la note d’essai d’`applyPlaits` (RVM:10336).
+- Acceptation : à l’arrêt, toucher un son Plaits gardé le fait entendre, comme les autres.
+- Test rouge : `Cherche18RythmeGardesTest#aKeptPlaitsSoundIsHeardWhenTouched` (témoin vert : `Cherche18RythmeGardesTest#control_aPlaitsSoundOfTheLibraryIsHeardWhenTouched`)
+
+### C18-rythme-132 (détail) La croix ✕ d’un favori ne fait rien dans le choix du son d’une couche
+- Écran : Fiche de la piste, « Couches », « Favoris ».
+- Gestes : un son gardé ; ajouter une couche ; ouvrir « Favoris » ; toucher ✕.
+- Vu : rien ne se passe.
+- Cause : A/guide/TrackSheet.kt:765-776 ne donne pas `deleteFavorite`, mais A/sounds/SoundBrowser.kt:148 montre toujours la croix.
+- Acceptation : la croix retire le favori, ou n’est pas montrée.
+- Test rouge : `Cherche18RythmeCouchesTest#theCrossOfAFavouriteInTheLayerPickerRemovesIt`
+
+### C18-rythme-133 (détail) Passer une piste sur la 808 lui laisse le nom de l’ancien son
+- Écran : Sons d’une piste, « 808 ».
+- Gestes : piste nommée par l’appli d’après son son (« Basse ronde ») ; choisir « 808 ».
+- Vu : la piste joue la 808 mais s’appelle toujours « Basse ronde » ; avec un piano, le nom suit.
+- Cause : `use808` (RVM:3389) ne passe pas par `followingName` (RVM:557), comme `useMultiInstrument` le fait.
+- Acceptation : une piste nommée par l’appli prend le nom de son nouveau son, 808 comprise.
+- Test rouge : `Cherche18RythmeGardesTest#aTrackPutOnThe808LosesTheOldSoundsName` (témoin vert : `Cherche18RythmeGardesTest#control_aTrackPutOnAPianoTakesItsName`)
+
+### C18-rythme-134 (gêne) Un instrument téléchargé mais illisible joue le synthé sans un mot
+- Écran : Sons d’une piste, vrais instruments.
+- Gestes : choisir un instrument dont les fichiers sont abîmés.
+- Vu : la piste joue son synthé de secours, rien ne l’explique.
+- Cause : l’échec de lecture va seulement au journal, puis `if (bank == null) return@launch` (RVM:3326) ; le manque de place, lui, est dit.
+- Acceptation : quand un instrument ne peut pas être lu, l’appli le dit et propose de le reprendre.
+- Test rouge : `Cherche18RythmeInstrumentsTest#anInstrumentThatCannotBeReadIsSaid`
+
+### C18-rythme-135 (gêne) « Annuler » sur « Son renommé » ramène un autre son, supprimé avant
+- Écran : Sons, « Favoris ».
+- Gestes : supprimer le son gardé « A » ; sans fermer le message, renommer « B » en « C » ; « Annuler ».
+- Vu : « C » reste renommé, et « A » revient.
+- Cause : `favoritesDelete` n’est effacé que par `dismissNotice` (RVM:562) et `undoFavoriteDelete` ; `renameKept` (RVM:1585) change le message sans y toucher.
+- Acceptation : « Annuler » défait ce que dit le message où il se trouve.
+- Test rouge : `Cherche18RythmeGardesTest#undoOnARenamingUndoesTheRenaming` (témoin vert : `Cherche18RythmeGardesTest#control_aRenamingAloneHasNoUndo`)
+
+### C18-rythme-136 (détail) Le 33e bouton MIDI associé est oublié sans un mot
+- Écran : Page MIDI, « Associer un bouton ».
+- Gestes : 32 réglages déjà associés ; en associer un de plus.
+- Vu : « Tourne maintenant le bouton » disparaît comme en cas de succès ; rien n’est associé.
+- Cause : `midiControl` (RVM:2982) ajoute le lien à la fin puis coupe la liste à 32 (`MidiMapping.MAX`).
+- Acceptation : au-delà de 32 boutons, l’appli dit qu’il faut en retirer un.
+- Test rouge : `Cherche18RythmeGardesTest#theThirtyThirdKnobIsLinkedOrSaidRefused` (témoin vert : `Cherche18RythmeGardesTest#control_theThirtySecondKnobIsLinked`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -983,4 +1095,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 10 graves, 70 gênes, 39 détails, 16 soupçons
+Total : 10 graves, 79 gênes, 44 détails, 16 soupçons

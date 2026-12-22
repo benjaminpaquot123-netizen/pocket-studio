@@ -76,4 +76,13 @@ class Cherche18RythmeModelTracesTest {
         val next = made.removeTrack(id).addTrack("Nappe")!!
         assertEquals(Channel().volume, next.mixer.atStartVolumes().channels[ch].volume, 0f)
     }
+
+    /** « + Partie neuve » never takes a part a track of the song already plays elsewhere. */
+    @Test
+    fun aNewPartIsNotOneATrackPlaysElsewhereInTheSong() {
+        val a = Scene("A", drums = DrumPattern().toggle(0, 0))
+        val p = Project(drums = a.drums, scenes = listOf(a, Scene("B"), Scene("C")), scene = 0, song = listOf(SongPart(0, play = mapOf(SongPart.DRUMS to 1)))).sanitized()
+        assertEquals("the song still plays B's drums", 1, p.song[0].play[SongPart.DRUMS])
+        assertTrue("B is taken", p.firstEmptyScene() != 1)
+    }
 }

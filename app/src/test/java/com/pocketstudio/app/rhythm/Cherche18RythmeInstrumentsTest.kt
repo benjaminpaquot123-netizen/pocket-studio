@@ -119,4 +119,19 @@ class Cherche18RythmeInstrumentsTest {
         vm.useMultiInstrument("pack-b", "B", "Piano", id = 0)
         bIsHeard(vm)
     }
+
+    /** An instrument whose files cannot be read: it is said, the track does not just play the synth. */
+    @Test
+    fun anInstrumentThatCannotBeReadIsSaid() {
+        NativeEngine.sink = Sink()
+        val vm = RhythmViewModel(app)
+        idle(300)
+        vm.multiManifest = { _, pack -> manifest(pack) }
+        vm.multiLoader = { _, pack -> read += pack; throw java.io.IOException("damaged") }
+        vm.useMultiInstrument("pack-c", "C", "Piano", id = 0)
+        vm.dismissNotice()
+        waitUntil("never read") { "pack-c" in read && vm.multiLoading.value.isEmpty() }
+        idle(500)
+        assertTrue("nothing said", vm.notice.value != null)
+    }
 }

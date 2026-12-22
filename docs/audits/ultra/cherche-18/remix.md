@@ -982,6 +982,14 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand j'ajoute un Fill ou que je coupe une partie, le passage de ma chanson continue où il en était, comme les autres pistes. »
 - Test : `Cherche18RemixPlaceSuitTest#aPassageOfTheSongGoesOnUnderTheFill`, `#aPassageOfTheSongGoesOnWhenThePartIsCut` (témoin vert : `#control_theAcidLineGoesOnUnderTheFill`, `#control_theAcidLineGoesOnWhenThePartIsCut`)
 
+### C18-remix-139 (grave) : une deuxième case du Live enregistrée à la suite de la première : « ■ Fin » ne coupe plus le micro
+
+- Écran : Live, deux cases vides de pistes audio. Gestes : « Jouer et enregistrer ici » sur la première ; pendant qu'elle enregistre, la même chose sur la deuxième ; chanter deux mesures, puis « ■ Fin ».
+- On voit : l'écran dit que c'est fini, mais le micro écoute encore, jusqu'à 40 s après son départ (à 120 BPM). La deuxième case reste vide tout ce temps, puis reçoit d'un coup 16 mesures au lieu de 2, avec les bruits de la pièce, et se lance toute seule. Comme seules les 16 dernières mesures sont gardées, ce qu'on a chanté peut être coupé (déduit du code).
+- Cause : `rhythm/RhythmViewModel.kt:5784`, la prise de la première case, qui finit juste après, vide `cellMic` alors que le micro de la deuxième y est déjà rangé (`:5768`) ; « ■ Fin » arrête alors un micro absent (`:5848`). Même défaut dans la branche d'erreur (`:5778-5783`, qui éteint l'enregistrement de l'autre case) et pour `cellMicDropped`, partagé. Différent du 130, où l'écran dit qu'il enregistre alors que le micro est coupé.
+- Acceptation : « J'enregistre une case puis une autre à la suite : ■ Fin coupe le micro tout de suite, et chaque case garde juste ce que j'y ai chanté. »
+- Test : `Cherche18RemixDeuxCasesMicroTest#finStopsTheMicrophoneOfTheSecondCell`, `#theSecondCellHoldsWhatWasSungIntoIt` (témoins verts : `#control_oneCellAlone`, `#control_oneCellAfterTheOther`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1019,6 +1027,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 33. Séparer une chanson dont le fichier n'a pas d'extension mais un point dans son titre : le nom serait coupé au point (`remix/RemixViewModel.kt:85`, `substringBeforeLast('.')`).
 34. Couper le début ou la fin d'une voix qui tourne en boucle : la longueur de la boucle ne changerait pas, d'où un blanc (`rhythm/RhythmViewModel.kt:2899-2905`, `loopSteps` gardé) ; voulu ou non, à trancher.
 35. « Dans le morceau » pour un seul bout, dans un projet sans morceau dont la brique tourne depuis un moment : le bout se poserait au nombre de pas joués depuis ▶ (mesure 25 par exemple), donc très loin ; avec deux bouts, à la mesure 1 (`remix/StemBoardRouter.kt:286` et `:535`). Le message donne la mesure, et un test ancien protège ce choix quand il y a un morceau. Lu, non joué.
+36. Page Remix, chanson sans tempo connu : « → Pad » et « → Live » auraient l'air actifs mais ne feraient rien et ne diraient rien (`remix/RemixScreen.kt:877-878`, `rhythm/RhythmViewModel.kt:7043` : zéro mesure à copier).
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.
@@ -1040,6 +1049,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Remix, Mode simple : après l'ajout d'une chanson, le message « Ta boucle devient un morceau aussi long que la chanson… » se pose sur « Découper la chanson » et prend le toucher jusqu'à « Compris » (place des messages dans `ui/AppRoot.kt`, même famille que T17-57).
 - Morceau, couper en deux une partie répétée : une voix de brique réglée « une fois par partie » se rejouerait au début de la seconde moitié (`PM/SongTimeline.kt:187-190`, rien n'est retenu dans ce cas ; `rhythm/RhythmViewModel.kt:4406`). Lu, non joué.
 - Morceau, après la coupe d'une partie à sa propre longueur : la forme d'onde d'une voix de brique serait dessinée là où rien ne joue (`PM/AudioTracks.kt:343-368`, `audioSpans` ne regarde pas `fromBars`). Lu, non joué.
+- Partager (ou « La scène » à l'export), projet sans morceau : une boucle du Live qui suit le tempo est comptée à sa durée d'origine. Une boucle de 8 mesures à 120 BPM, projet passé à 121 : le fichier ferait 9 mesures ; une de 16 mesures ramenée à 100 BPM : il s'arrêterait à 14 (`PM/AudioTracks.kt:197` et `:286`, `follows` ignoré). Lu, non joué ; à regarder en premier, le fichier partagé serait faux.
+- Pad Live, pages B à D : quand la page A n'a aucune boucle calée, changer le tempo ne recalerait pas celles des autres pages (`rhythm/RhythmViewModel.kt:11131`, `live.clips` au lieu de `live.all`). Lu, non joué.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

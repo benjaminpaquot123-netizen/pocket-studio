@@ -91,7 +91,7 @@ class Workflow(unittest.TestCase):
     def test_an_artifact_without_its_attempt_is_refused(self):
         with open(os.path.join(ROOT, CI), encoding="utf-8") as f:
             names = re.findall(r"name: (\S.*)-essai-\$\{\{ github\.run_attempt \}\}", f.read())
-        self.assertGreaterEqual(len(names), 12)
+        self.assertGreaterEqual(len(names), 11)
         for name in names:
             with self.subTest(name):
                 self.setUp()

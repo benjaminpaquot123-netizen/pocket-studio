@@ -8,6 +8,7 @@ Played by scripts/ci/controles-rapides.sh (the job « Bench tests and pre-flight
 """
 import os
 import re
+import subprocess
 import sys
 
 import yaml
@@ -31,7 +32,7 @@ def problems(root):
     pub = jobs["publish"]["steps"]
     runs = "\n".join(s.get("run", "") for s in pub)
     # LOT-AUDIT-0-2: R8's mapping goes with every Release.
-    if not any(s.get("with", {}).get("name") == "r8-mapping" for s in pub) or "mapping.txt" not in runs:
+    if not any(str(s.get("with", {}).get("name", "")).startswith("r8-mapping") for s in pub) or "mapping.txt" not in runs:
         bad.append("LOT-AUDIT-0-2: the publish job does not attach mapping.txt to the Release")
     # REV-3: one preview per branch.
     if "preview-${" not in runs:
@@ -85,18 +86,59 @@ def problems(root):
     group = str(ci.get("concurrency", {}).get("group", ""))
     if "inputs.etendue" not in group:
         bad.append("FR-5: the concurrency group does not tell a « tests » run from a full one")
-    # FR-6: no step switches the in-job test retry on. With retries on, Gradle 9.8.1 + test-retry 1.6.6 write a test
-    # skipped by an assumption as a bare <skipped/> (its reason is lost), and « shards.py check » then reads thousands
-    # of new @Ignore (CI 1159: 152 classes refused, 0 red test). Back only with a proof that the reason survives
-    # (recipe: docs/audits/ultra/tour-9-file-rapide-rapport.md); a red job is rerun once by scripts/bench/entree-paquet.sh.
+    # FR-6: the in-job test retry (-Ptest.retry) is on only with what keeps it honest (lot REP-BANC-RELANCE; off until
+    # then: CI 1159, assumed skips written without their reason). In the build: the reason of an assumed skip is kept, one
+    # rerun only, a red then skipped test stays red, both runs in the XML. In the job: the list of the rerun tests, played
+    # on a red job too, whose own red counts.
+    gradle = re.sub(r"(?m)^\s*(//|/?\*).*$", "", read("app", "build.gradle.kts"))
+    needed = ("it.doFirst { KeepAssumptionReason.install(this as Test) }", "maxRetries.set(1)", "maxFailures.set(10)",
+              "failOnPassedAfterRetry.set(false)", "failOnSkippedAfterRetry.set(true)", "mergeReruns.set(true)")
     for name, job in jobs.items():
-        if any("-Ptest.retry" in str(s.get("run", "")) for s in job.get("steps", [])):
-            bad.append(f"FR-6: the job « {name} » runs its tests with -Ptest.retry (assumed skips lose their reason: the @Ignore count goes blind)")
+        steps = job.get("steps", [])
+        at = [i for i, s in enumerate(steps) if "-Ptest.retry" in str(s.get("run", ""))]
+        if not at:
+            continue
+        for line in needed:
+            if line not in gradle:
+                bad.append(f"FR-6: the job « {name} » reruns its red tests, but app/build.gradle.kts has no « {line} »")
+        if len(at) > 1:
+            bad.append(f"FR-6: the job « {name} » switches -Ptest.retry on in {len(at)} steps: one rerun per test in a job")
+        if not any(str(s.get("run", "")).strip().startswith("python3 -I scripts/ci/tests-relances.py liste ")
+                   and s.get("if") == "always()" and not s.get("continue-on-error") and "||" not in s["run"]
+                   for s in steps[at[-1] + 1:]):
+            bad.append(f"FR-6: the job « {name} » reruns its red tests without naming them (scripts/ci/tests-relances.py "
+                       "liste, if: always(), its red not swallowed)")
+    # FR-7: a rerun of the red jobs never publishes over the first attempt (same lot): each artifact's name carries its
+    # attempt. One alias, the bare name scripts/bench/ci-rouge.sh downloads, beside the numbered one.
+    essai, alias = "-essai-${{ github.run_attempt }}", "unit-test-reports"
+    for name, job in jobs.items():
+        up = [s.get("with", {}) for s in job.get("steps", []) if "actions/upload-artifact@" in str(s.get("uses", ""))]
+        names = [str(w.get("name", "")) for w in up]
+        for w in up:
+            sent = str(w.get("name", ""))
+            if sent == alias and alias + essai in names and w.get("overwrite") is True:
+                continue
+            if not sent.endswith(essai):
+                bad.append(f"FR-7: the job « {name} » publishes « {sent} » without its attempt ({essai})")
+        for w in (s.get("with", {}) for s in job.get("steps", []) if "actions/download-artifact@" in str(s.get("uses", ""))):
+            if "-essai-" not in str(w.get("name") or w.get("pattern") or ""):
+                bad.append(f"FR-7: the job « {name} » downloads « {w.get('name') or w.get('pattern')} » without its attempt")
+        # A shard dead before its artifact leaves its older attempt to read: only its job's result says it is red.
+        if any("tests-relances.py reprise" in str(s.get("run", "")) for s in job.get("steps", [])) and not any(
+                '[ "${{ needs.tests.result }}" = "success" ]' in str(s.get("run", "")) and s.get("if") == "always()"
+                for s in job["steps"]):
+            bad.append(f"FR-7: the job « {name} » reads the shards' last attempts without the shards' own result")
     return bad, warn
 
 
 def main():
-    root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "..")
+    if len(sys.argv) == 1:  # lot REP-BANC-RELANCE: this guard's own test, and the test of the script FR-6 leans on
+        for test in ("test_garde_workflow.py", "test_tests_relances.py"):
+            if subprocess.run([sys.executable, "-I", os.path.join(here, test)]).returncode:
+                print(f"::error::scripts/ci/{test} is red")
+                return 1
     bad, warn = problems(root)
     for w in warn:
         print("::warning::" + w)

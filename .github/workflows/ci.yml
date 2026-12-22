@@ -133,7 +133,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: engine-renders
+          name: engine-renders-essai-${{ github.run_attempt }}
           path: build/host-tests/renders/
 
   # Lot « ci-rapide » (2026-11-24): the same tests under AddressSanitizer and UBSan were 12 to 22 minutes of the
@@ -268,40 +268,26 @@ jobs:
       # The screenshots are compared with the committed ones (app/screenshots/, recorded locally):
       # a difference does not fail the build (the runner may draw a pixel differently) but is
       # flagged as a warning, with the images in the « screenshots-diff » artifact.
-      # Réglage 2's in-job retry (org.gradle.test-retry, app/build.gradle.kts) stays off: with its flag on, Gradle
-      # writes a test skipped by an assumption without its reason, and « Every class ran once » reads thousands of
-      # new @Ignore (CI 1159; scripts/ci/garde-workflow.py, FR-6). A red job is rerun once by the packet's entry
-      # (scripts/bench/entree-paquet.sh). The two « rerun » steps below stay: they list nothing while the flag is off.
+      # Réglage 2 (-Ptest.retry, app/build.gradle.kts): a red test is rerun once, here; green on its rerun = flaky,
+      # named by the next step, not a red CI; red twice = red. Its conditions: scripts/ci/garde-workflow.py, FR-6.
       - name: Unit tests and screenshots (this shard)
         run: >-
           ./gradlew ${{ matrix.shard == 1 && ':project-model:test' || '' }}
-          :app:testDebugUnitTest :app:compareRoborazziDebug --continue -Pshard.classes=build/shard/classes.txt
+          :app:testDebugUnitTest :app:compareRoborazziDebug --continue -Ptest.retry
+          -Pshard.classes=build/shard/classes.txt
       # The tests that needed their rerun, one « class#method<TAB>first message » per line, into this shard's artifact.
+      # Red when the rerun hides something: a test red then skipped, an assumed skip that lost its reason.
       - name: Tests rerun once (flaky)
         if: always()
-        run: |
-          mkdir -p build/shard
-          python3 -I - app/build/test-results/testDebugUnitTest build/shard/relances.txt <<'EOF'
-          import glob, os, sys
-          import xml.etree.ElementTree as ET
-          rows = []
-          for path in sorted(glob.glob(os.path.join(sys.argv[1], "TEST-*.xml"))):
-              for case in ET.parse(path).getroot().iter("testcase"):
-                  first = case.find("flakyFailure")
-                  first = first if first is not None else case.find("flakyError")
-                  if first is not None:
-                      message = " ".join((first.get("message") or "").split())[:200]
-                      rows.append(f"{case.get('classname')}#{case.get('name')}\t{message}")
-          with open(sys.argv[2], "w", encoding="utf-8") as f:
-              f.write("".join(r + "\n" for r in rows))
-          print(f"{len(rows)} test(s) rerun once and green on the rerun")
-          for r in rows:
-              print(f"::warning title=Test relancé (instable)::{r}")
-          EOF
+        run: >-
+          python3 -I scripts/ci/tests-relances.py liste app/build/test-results/testDebugUnitTest
+          --out build/shard/relances.txt --source app/src/test/java --source app/src/sharedTest/java
+      # Every artifact carries its attempt's number (« -essai-N », garde-workflow.py FR-7): a rerun of the red jobs
+      # publishes beside the first attempt, never over it.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: tests-shard-${{ matrix.shard }}
+          name: tests-shard-${{ matrix.shard }}-essai-${{ github.run_attempt }}
           path: |
             build/shard/
             app/build/reports/tests/testDebugUnitTest/
@@ -328,13 +314,15 @@ jobs:
           submodules: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          pattern: tests-shard-*
+          pattern: tests-shard-*-essai-*
           path: build/shards
       # Fails when a class is in no shard or in two, left no result, ran twice, or when a test is red; the JUnit XML,
       # the reports and the screenshots' comparison are gathered where the single job used to leave them.
       - name: Every class ran once, red tests by name
         run: |
-          for k in 1 2 3 4 5 6 7 8 9; do [ ! -d "build/shards/tests-shard-$k" ] || mv "build/shards/tests-shard-$k" "build/shards/$k"; done
+          # « Rerun failed jobs » replays the red shards only: each shard is read from its last attempt.
+          python3 -I scripts/ci/tests-relances.py reprise build/shards --shards 9 --essai ${{ github.run_attempt }} \
+            --out build/relances/tests-relances.txt
           python3 -I scripts/ci/shards.py check build/shards --shards 9 --merge-into . \
             --ignores-from-source app/src/test/java --ignores-from-source app/src/sharedTest/java
       # Réglage 2: the tests rerun once (all shards), in the run's summary and in the « tests-relances » artifact;
@@ -342,15 +330,14 @@ jobs:
       - name: Tests rerun once, all shards
         if: always()
         run: |
-          mkdir -p build/relances
-          cat build/shards/*/build/shard/relances.txt 2>/dev/null | sort > build/relances/tests-relances.txt || true
+          [ -f build/relances/tests-relances.txt ] || { echo "::error::no list of the rerun tests"; exit 1; }
           n=$(grep -c . build/relances/tests-relances.txt || true)
           { echo "### Tests relancés une fois (instables) : ${n:-0}"; sed 's/^/- /' build/relances/tests-relances.txt; } >> "$GITHUB_STEP_SUMMARY"
           echo "${n:-0} test(s) rerun once"; cat build/relances/tests-relances.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: tests-relances
+          name: tests-relances-essai-${{ github.run_attempt }}
           path: build/relances/tests-relances.txt
           if-no-files-found: warn
       - name: Screenshots that changed
@@ -361,15 +348,25 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
+          name: unit-test-reports-essai-${{ github.run_attempt }}
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+          if-no-files-found: ignore
+      # The same under the bare name scripts/bench/ci-rouge.sh downloads: the last red attempt's.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
           name: unit-test-reports
           path: |
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
           if-no-files-found: ignore
+          overwrite: true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: screenshots-diff
+          name: screenshots-diff-essai-${{ github.run_attempt }}
           path: |
             app/build/outputs/roborazzi/
             app/build/reports/roborazzi/
@@ -454,7 +451,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: song-bench-${{ strategy.job-index }}
+          name: song-bench-${{ strategy.job-index }}-essai-${{ github.run_attempt }}
           path: |
             build/bench/report.md
             build/bench/bench.json
@@ -525,7 +522,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: live-bench
+          name: live-bench-essai-${{ github.run_attempt }}
           path: |
             build/live-bench/report.md
             build/live-bench/log/
@@ -606,7 +603,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: real-use
+          name: real-use-essai-${{ github.run_attempt }}
           path: |
             build/real-projects/run/*.txt
             build/real-projects/run/*.json
@@ -625,6 +622,9 @@ jobs:
     # integration); the pull request's preview is built from this head all the same, the tests are not played twice.
     if: needs.quick.outputs.etendue == 'complet' || needs.quick.outputs.etendue == 'apercu'
     timeout-minutes: 40
+    # The attempt whose artifacts the publish job reads (this job is not replayed when only another one was red).
+    outputs:
+      essai: ${{ github.run_attempt }}
     env:
       RELEASE_CHANNEL: ${{ github.event_name == 'push' && 'stable' || 'preview' }}
       # No SIGNING_PASSWORD here: this job runs Gradle, its plugins and third-party actions. The APK
@@ -664,12 +664,12 @@ jobs:
           cp app/build/outputs/apk/release/app-release-unsigned.apk dist/pocket-studio-unsigned.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: apk
+          name: apk-essai-${{ github.run_attempt }}
           path: dist/pocket-studio-unsigned.apk
       # Audit stage 0: R8's mapping of this build, to read a release's stack traces (bug reports, logcat).
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: r8-mapping
+          name: r8-mapping-essai-${{ github.run_attempt }}
           path: app/build/outputs/mapping/release/
           retention-days: 90
           # LOT-AUDIT-0-2 (lot L03): the publish job attaches its mapping.txt to the Release, so it must be there.
@@ -743,7 +743,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: smoke-test-report
+          name: smoke-test-report-essai-${{ github.run_attempt }}
           path: |
             app/build/reports/androidTests/
             app/build/realuse-logcat.txt
@@ -785,13 +785,13 @@ jobs:
           if git submodule status | grep -q '^-'; then git submodule status; exit 1; fi
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: apk
+          name: apk-essai-${{ needs.apk.outputs.essai }}
           path: dist
       # LOT-AUDIT-0-2 (lot L03): R8's mapping of this very APK, attached to its Release (preview or stable) so a
       # stack trace from that version can be read back for as long as the Release lives (the artifact: 90 days).
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: r8-mapping
+          name: r8-mapping-essai-${{ needs.apk.outputs.essai }}
           path: dist/r8
       - name: R8 mapping next to the APK
         run: |

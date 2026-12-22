@@ -21,7 +21,18 @@ Constats de la relecture neuve, corrigés aussi (1cc1045e → bf4fec85) : un ren
 - **Glossaire (T15-Ia).** Le bouton disait « ■ Arrêter l'écoute » pendant que le banc écrivait « rien ne joue ». Quitter l'aide en écoutant ne se reproduit pas (`Restes4HelpListenTest`, sans banc).
 - **« Ta prise » (T15-Ia).** La feuille arrive après la mesure de fin, avec les mesures dites par le bouton, même avec un banc chargé. L'écart « 4 mesures » contre « 1 » du siège n'a pas été reproduit.
 
+## Contrôles de fin, sur fa5c919c (le 2026-12-22)
+
+- Tests ciblés de la fiche : tous verts, 0 échec. `garde-transverse.sh` : VERT (14 classes, 551 tests). `shards.py selftest` et `policy` : OK.
+- **Self-test du banc : ROUGE**, 391 verts, 1 rouge : `BenchShareMenuPicksTest#drive : saut hors de la liste des sauts connus`. Aucun test n'échoue : c'est le point d'entrée du siège, sauté hors d'un tour. La classe est déclarée dans `KNOWN_SKIPS` (`shards.py`), mais le self-test lit une seconde liste, `scripts/bench/selftest-sauts-connus.txt`, qui n'est pas dans les fichiers de la fiche : pas touchée. Ligne à y ajouter :
+
+  `BenchShareMenuPicksTest#drive | seat entry point, only with -Phuman.dir | 2026-12-22 | lot REP-BANC-SIEGES (new bench class)`
+
+  Vérifié sur une copie de la liste, hors du dépôt : la borne l'accepte, et le verdict rejoué sur les mêmes résultats donne 391 verts, 0 rouge.
+
 ## Ce qui n'est pas vert ou pas mesuré
+
+- Self-test du banc rouge tant que la ligne ci-dessus n'est pas ajoutée (hors fiche, au chef).
 - La durée d'un export sur un vrai téléphone n'est pas mesurée : au banc, l'encodeur AAC est une copie.
 - Le banc sait que l'exemple du glossaire joue, il n'en écoute pas le son.
 - Pendant un rendu long, le compteur du banc avance de moins en moins vite et reste affiché à 98 % (vers 80 s) : ps_render ne dit pas où il en est.

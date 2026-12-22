@@ -110,7 +110,7 @@ class CutModel(
     fun sent(those: List<StemSelection>) {
         if (single && following() != null) {
             waiting = those.singleOrNull()?.let { Waiting(it, null, cuts.of(stem)?.span) }
-            shelf?.expected = waiting?.sel
+            shelf?.expect(waiting?.sel, title, frames)
             return
         }
         save()

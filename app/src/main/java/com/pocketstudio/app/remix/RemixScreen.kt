@@ -311,7 +311,7 @@ fun RemixScreen(
     // Remix audit 1215, W1/W3: the workshop (every piece cut, song by song) takes the whole page; « ← » or Back
     // closes it. The value is the song shown open ("": the one cut last).
     var workshopOpen by rememberSaveable { mutableStateOf<String?>(null) }
-    // T17-106: the pages above belong to the project they were opened in: another song made or opened starts on the Remix page.
+    // T17-106: the workshop belongs to the project it was opened in: another song made or opened does not start on it.
     val projectNow = com.pocketstudio.app.projects.CurrentProject.get(androidx.compose.ui.platform.LocalContext.current)
     var workshopIn by rememberSaveable { mutableStateOf(projectNow) }
     // Audit ultra round 1, n° 1 (above the workshop: its « Retoucher dans la chanson › » goes through it too): a card's « Découper ce que je veux »: the cut screen opens once the song's stems are in.

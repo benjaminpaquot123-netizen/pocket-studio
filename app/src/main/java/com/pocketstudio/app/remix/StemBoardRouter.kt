@@ -375,8 +375,9 @@ class StemBoardRouter(
                         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame,
                             com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad))
                     }
-                    if (pads.size == 1) tr("Mis à jour : pad live %d.", pads.single() + 1)
+                    val said = if (pads.size == 1) tr("Mis à jour : pad live %d.", pads.single() + 1)
                     else tr("Les pads live %s sont à jour.", pads.joinToString(", ") { "${it + 1}" })
+                    said + cutOnItsPad(pcm, bpm)
                 }
             }
         }
@@ -447,14 +448,17 @@ class StemBoardRouter(
             host.putOnLivePad(pcm, name, pad, bpm, colorOf(sel))
             onLivePads[sel] = pad to name
             landed(sel, Landing(sel, kind, pad = if (kind == Landing.Kind.PAD) pad else -1))
-            // The pad's loop, as the host makes it: at the piece's own tempo when it can follow the project's.
-            val seconds = pcm.frames / StemSelection.SAMPLE_RATE.toDouble()
-            val now = host.project().tempoBpm
-            val follows = bpm > 0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, now)
-            val tempo = if (follows) bpm else now
-            tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(name), pad + 1) +
-                cutAtTheBar(seconds, tempo, LivePads.beatsFor(seconds, tempo))
+            tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(name), pad + 1) + cutOnItsPad(pcm, bpm)
         }
+    }
+
+    /** [cutAtTheBar] for the sound just put on a live pad: its loop as the host makes it, at the piece's own tempo when it can follow the project's. */
+    private fun cutOnItsPad(pcm: Pcm, bpm: Double): String {
+        val seconds = pcm.frames / StemSelection.SAMPLE_RATE.toDouble()
+        val now = host.project().tempoBpm
+        val follows = bpm > 0 && seconds >= com.pocketstudio.model.AutoTempo.MIN_LOOP_SECONDS && com.pocketstudio.model.AutoTempo.canFit(bpm, now)
+        val tempo = if (follows) bpm else now
+        return cutAtTheBar(seconds, tempo, LivePads.beatsFor(seconds, tempo))
     }
 
     // --- Remix audit 1215, lot 4 (W6-W9): the workshop's dock ------------------------------------------
@@ -466,7 +470,10 @@ class StemBoardRouter(
     private var lastUse: Triple<StemSelection, com.pocketstudio.model.PieceUse, Any?>? = null
 
     /** Remix code 1215, R1: [sel] really is somewhere now; the cut screen may let its « Un bout » go. */
-    private fun arrived(sel: StemSelection) = _state.update { it.copy(arrived = Arrival(sel)) }
+    private fun arrived(sel: StemSelection) {
+        host.cutShelf()?.land(sel)
+        _state.update { it.copy(arrived = Arrival(sel)) }
+    }
 
     /** [sel] is at [landing]: its piece's badge says so (W9), the banner too (W8). */
     private fun landed(sel: StemSelection, landing: Landing) {
@@ -475,6 +482,7 @@ class StemBoardRouter(
             Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part)
             Landing.Kind.LIVE -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.LIVE)
         }
+        host.cutShelf()?.land(sel)
         host.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
         arrived(sel)
         lastUse = Triple(sel, use, host.lastStep())

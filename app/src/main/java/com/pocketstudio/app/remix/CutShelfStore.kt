@@ -2,6 +2,7 @@ package com.pocketstudio.app.remix
 
 import android.content.Context
 import com.pocketstudio.model.AutoCut
+import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.CutShelfFile
 import com.pocketstudio.model.ShelfEdit
@@ -9,6 +10,7 @@ import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.model.ShelfPiece
 import com.pocketstudio.model.ShelfWords
 import com.pocketstudio.model.SongCuts
+import com.pocketstudio.model.StemCuts
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.separation.Demucs
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -176,6 +178,41 @@ class CutShelfStore internal constructor(
     /** COUPE-ENVOI: the passage sent from a track that does not have it as a piece yet (it will, once landed). */
     @Volatile
     var expected: StemSelection? = null
+
+    /** The title and the length of the song of [expected]: the workshop may not know that song yet. */
+    private var expectedTitle = ""
+    private var expectedFrames = 0L
+
+    /** COUPE-ENVOI: [sel] (null: nothing) leaves the cut screen of a song named [title], [frames] long. */
+    @Synchronized
+    fun expect(sel: StemSelection?, title: String, frames: Long) {
+        expected = sel
+        expectedTitle = title
+        expectedFrames = frames
+    }
+
+    /**
+     * COUPE-ENVOI: [sel] landed. When it is the passage [expected], it is a piece of the workshop from now on, free, even
+     * if the cut screen was left while the sound was on its way; a cut screen still there finds it and makes no second
+     * one. A song removed from the workshop meanwhile stays out of it.
+     */
+    @Synchronized
+    fun land(sel: StemSelection) {
+        ensureLoaded()
+        if (sel != expected) return
+        expected = null
+        val before = state.value
+        if (before.gone(sel.setId)) return
+        val known = before.song(sel.setId)?.pieces.orEmpty().map { it.id }.toSet()
+        val cut = StemCuts(sel.stem, emptyList(), span = CutPiece(sel.startFrame, sel.endFrame))
+        // Brought in as a project of before brings its pieces, without its « once only »: the same passage may be sent again.
+        val next = before.copy(migrated = emptyList())
+            .adopt(SongCuts(sel.setId, listOf(cut)), expectedTitle, expectedFrames, clock(), words)
+            .copy(migrated = before.migrated)
+        val made = next.song(sel.setId)?.pieces.orEmpty().firstOrNull { it.id !in known } ?: return
+        put(next.free(sel.setId, made.id))
+        released += made.id
+    }
 
     /**
      * Remix audit 1215, W12: the song and its pieces leave the workshop. No undo (the workshop asked first): the

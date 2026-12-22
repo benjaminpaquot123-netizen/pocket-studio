@@ -98,7 +98,7 @@ class RepTuto3WordsTest {
     /** TUTOA-49: the Dutch texts name things as the app does (« Zang », « Galm », « loop »). The guide's come from make_guides.py (its test holds them). */
     @Test
     fun theDutchTextsUseTheAppsWords() {
-        val wrong = listOf(Regex("(?<!gated )\\b[Rr]everb"), Regex("tabblad ‘Stem’"), Regex("\\b[Ll]us\\b"))
+        val wrong = listOf(Regex("(?<!gated )\\b[Rr]everb"), Regex("tabblad ‘Stem’"), Regex("\\b[Ll]us\\b"), Regex("die (de bas|de piano|hem|elkaar) antwoord(t|en)\\b"), Regex("antwoordt hem\\b"))
         none("other words", tuto("nl").flatMap { (f, m) -> m.values.filter { v -> wrong.any { it.containsMatchIn(v) } }.map { "$f: $it" } })
     }
 

@@ -33,6 +33,7 @@ import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -198,6 +199,25 @@ class RepT17AnnulerRougesTest {
             tapLabel("Supprimer")
             setup(h.vm.project.value.automation.isEmpty(), "la courbe est toujours là")
         }
+    }
+
+    /** T17-40: « Vider » in the lane a knob opened: said over the screen, no sheet left in front of it. */
+    @Test
+    fun t17_40_emptyingACurveOpenedFromAKnobIsSaidWithNoSheetInFront() {
+        h.start { songWithTracks() }
+        tap("tab_Mix")
+        compose.runOnUiThread { h.vm.automateKnob(AutoTarget.acid(0)); h.vm.setAutomationSongPoint(0, 0, 0.5f); h.vm.setAutomationPoint(0, 0, 0.5f) }
+        settle()
+        setup(has("automate_sheet"), "la fiche « Automatiser » n'est pas ouverte")
+        val curve = h.vm.project.value.automation
+        assertSaidWithUndo("T17-40", "« Vider » d'une courbe ouverte depuis un bouton", re("courbe"), re("effac|vid")) {
+            tapLabel("Vider")
+            setup(h.vm.project.value.automation != curve, "« Vider » n'a rien vidé")
+        }
+        assertTrue("T17-40 : la fiche reste devant le message et son « Annuler »", !has("automate_sheet"))
+        compose.runOnUiThread { h.vm.undo() }
+        settle()
+        assertEquals("T17-40 : « Annuler » ne rend pas la courbe", curve, h.vm.project.value.automation)
     }
 
     /** T17-42: a new pattern over the line already written. */

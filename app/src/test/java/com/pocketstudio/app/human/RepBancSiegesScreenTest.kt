@@ -48,11 +48,14 @@ class RepBancSiegesScreenTest : HumanTester("ecran-apres-geste") {
         val stop = AtomicBoolean(false)
         try {
             val lines = openedWhile {
-                val end = System.nanoTime() + 9_000_000_000L
+                // Longer than the app's own wait for a save (ProjectOpening.WAIT_MS, 10 s): the touch alone takes 8 s here.
+                val end = System.nanoTime() + 18_000_000_000L
                 while (System.nanoTime() < end && !stop.get()) Thread.onSpinWait()
             }
             assertTrue("after the touch, the bench's workers busy, the song's screen is there:\n" + lines.joinToString("\n"), lines.none { "Ouverture du projet" in it } && lines.size > 5)
-            assertTrue("the wait is said, never hidden: $benchSaid", benchSaid.any { "écran attendu" in it })
+            // A machine so slow that the touch alone outlasts the app's wait: nothing was waited for, nothing to say.
+            assertTrue("$openingWaited s waited are said, never hidden: $benchSaid", openingWaited < OPENING_WAIT_SAID_S || benchSaid.any { "écran attendu" in it })
+            println("MESURE T12-50 : ouverture attendue $openingWaited s après le geste")
         } finally {
             stop.set(true)
         }

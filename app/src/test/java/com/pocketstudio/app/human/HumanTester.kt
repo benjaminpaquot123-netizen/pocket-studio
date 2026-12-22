@@ -714,16 +714,22 @@ abstract class HumanTester(
             "vide=${if (blankScreen()) "oui" else "non"} attente_s=${s(if (busy) waited else 0)}"
     }
 
-    /** While [missing] and only while the bench's own workers run: real seconds go by, [FIRST_SCREEN_CAP_MS] at most. */
-    private fun waitWhileTheBenchWorks(missing: () -> Boolean) {
-        if (!missing() || !coroutineWorkersBusy()) return
+    /** Real seconds the last gesture waited for a song's opening (0: nothing to wait for). */
+    internal var openingWaited = 0.0
+        private set
+
+    /** While [missing] and only while the bench's own workers run: real time goes by, [FIRST_SCREEN_CAP_MS] at most: how long (ms). */
+    private fun waitWhileTheBenchWorks(missing: () -> Boolean): Long {
+        if (!missing() || !coroutineWorkersBusy()) return 0
         val from = System.currentTimeMillis()
         while (missing() && coroutineWorkersBusy() && System.currentTimeMillis() - from < FIRST_SCREEN_CAP_MS) {
             Thread.sleep(50)
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
             runCatching { compose.mainClock.advanceTimeBy(50) }
         }
+        val waited = System.currentTimeMillis() - from
         settle(200)
+        return waited
     }
 
     /**
@@ -1733,9 +1739,8 @@ abstract class HumanTester(
         try {
             gesture(kind, words, cmd)
             // T12-50: a song opened by a gesture, as the first screen at the launch ([firstScreen]).
-            val from = System.nanoTime()
-            waitWhileTheBenchWorks { shownOnScreen("project_opening") }
-            val waited = (System.nanoTime() - from) / 1e9
+            val waited = waitWhileTheBenchWorks { shownOnScreen("project_opening") } / 1000.0
+            openingWaited = waited
             if (waited >= OPENING_WAIT_SAID_S) benchSay("BANC écran attendu ${"%.1f".format(java.util.Locale.ROOT, waited)} s (vraies) après « $cmd » : ouverture du projet, ouvriers occupés")
         } finally {
             padNotes(padsBefore)
@@ -2755,7 +2760,7 @@ abstract class HumanTester(
         /** PLAN-RESTE 4.6: a blank first screen waited for this long at most, and only while the bench's workers are busy. */
         const val FIRST_SCREEN_CAP_MS = 30_000L
         /** A wait for a song's opening after a gesture is written in the journal from here (real seconds). */
-        const val OPENING_WAIT_SAID_S = 1.0
+        const val OPENING_WAIT_SAID_S = 0.5
         private val NOT_IDLE = setOf("AppNotIdleException", "ComposeNotIdleException", "IdlingResourceTimeoutException")
 
         internal val ENGINE_ALWAYS: Boolean get() = System.getProperty("ps.human.moteur", "toujours") != "liste"

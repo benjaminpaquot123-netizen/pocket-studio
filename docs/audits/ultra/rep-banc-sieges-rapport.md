@@ -26,6 +26,7 @@ Constats de la relecture neuve, corrigés aussi (1cc1045e → bf4fec85) : un ren
 - Le banc sait que l'exemple du glossaire joue, il n'en écoute pas le son.
 - Pendant un rendu long, le compteur du banc avance de moins en moins vite et reste affiché à 98 % (vers 80 s) : ps_render ne dit pas où il en est.
 - Le self-test du banc ne joue pas les classes `RepBancSieges*` (ses filtres prennent `Bench*` et `Tour*AppProof*`) ; la CI les joue.
+- `RepBancSiegesScreenTest#anOpeningWithTheBenchAtRestIsShownAsItIsAfterAGesture` peut rougir à tort si, sur une machine très chargée, le geste et la lecture de l'écran prennent plus de 10 s : l'appli cesse alors d'attendre (`ProjectOpening.WAIT_MS`).
 - Aucun siège n'a été rejoué : un correcteur n'en joue pas.
 - Deux commits déjà poussés (eb1e3745, annulé ensuite, et e6610159) portent une ligne « Co-Authored-By » qui nomme un modèle, contre la consigne d'ouverture du lot (« aucun nom de modèle dans les commits »). Ni amend ni force-push : ils restent.
 

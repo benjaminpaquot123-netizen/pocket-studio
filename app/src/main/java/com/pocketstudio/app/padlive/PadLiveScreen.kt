@@ -489,6 +489,19 @@ private fun PadsGrid(
         val colors = remember(ui.pads, ui.page, challenge) { padColors(ui.pads, ui.page, challenge) }
         // F15-B, LP-41: on the player's turn, the pad of the next hit to play is lit (its ring) and said.
         val next = (ui.challenge as? ChallengeUi.YourTurn)?.let { it.c.hits.getOrNull(it.taps)?.pad }
+        // T17-29: a pad touched while the page's sounds are on their way: its list waits for them, and opens only if the
+        // pad is still empty then (it opened over a pad about to be filled). Another page forgets it.
+        var waiting by remember(ui.page) { mutableStateOf<Int?>(null) }
+        val coming = ui.busy != null && PadLive.filled(ui.pads, ui.page) == 0
+        val pads by rememberUpdatedState(ui.pads)
+        val browse by rememberUpdatedState(actions.browse)
+        LaunchedEffect(waiting, ui.busy != null) {
+            val pad = waiting ?: return@LaunchedEffect
+            if (ui.busy != null) return@LaunchedEffect
+            kotlinx.coroutines.delay(SOUNDS_LAND_MS)
+            waiting = null
+            if (pads.at(pad) == null) browse(pad)
+        }
         Column(Modifier.align(Alignment.TopCenter), verticalArrangement = Arrangement.spacedBy(gap)) {
             for (row in 0 until 4) {
                 Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
@@ -502,7 +515,7 @@ private fun PadsGrid(
                             pad, clip, colors[pad], state, clock, ui.effectHeld,
                             Modifier.size(width = byWidth.coerceAtMost(side * 1.35f), height = side),
                             touch = actions.touch,
-                            empty = { actions.browse(pad) },
+                            empty = { if (coming) waiting = pad else { waiting = null; actions.browse(pad) } },
                             settings = { settings(pad) },
                             level = if (readLevels != null && ui.challengeLit != pad) ({ levels.of(pad) }) else null,
                             cue = next == pad && clip != null,
@@ -516,6 +529,9 @@ private fun PadsGrid(
         HeldFxPanel(held, Modifier.align(Alignment.BottomCenter).fillMaxWidth())
     }
 }
+
+/** T17-29: the sounds may land on the pads a moment after « Préparation… » goes. */
+private const val SOUNDS_LAND_MS = 300L
 
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
 private fun gridLeavesRoom(width: Dp, height: Dp): Boolean {

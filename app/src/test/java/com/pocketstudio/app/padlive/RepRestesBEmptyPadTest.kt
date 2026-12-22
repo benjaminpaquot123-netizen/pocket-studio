@@ -49,6 +49,8 @@ class RepRestesBEmptyPadTest {
     }
 
     private fun later(ms: Long) {
+        // The screen sees what changed before the time passes.
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(ms)
         compose.waitForIdle()
     }
@@ -72,6 +74,7 @@ class RepRestesBEmptyPadTest {
         touch(5)
         shown = ui(LivePads(), null)
         // The sounds may land a moment after the word goes.
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(100)
         shown = ui(sounds(16), null)
         later(2_000)

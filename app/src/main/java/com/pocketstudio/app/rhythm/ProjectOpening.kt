@@ -53,12 +53,12 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             val aside = File(store.folder(id).parentFile, "$id${com.pocketstudio.model.ProjectCatalog.UNREADABLE}${System.currentTimeMillis()}")
             val moved = store.folder(id).renameTo(aside)
             notice = if (moved) {
-                tr("Le projet n'a pas pu être relu. Il est mis de côté (%s) et un nouveau projet commence.", aside.name)
+                tr("Le morceau n'a pas pu être relu. Il est mis de côté (%s) et un nouveau morceau commence.", aside.name)
             } else {
                 // Not moved aside: not written over either (like the favourites' file).
                 writable = false
-                tr("Le projet n'a pas pu être relu ; un nouveau projet commence.") + " " +
-                    tr("L'ancien reste tel quel : ce que tu fais ici ne sera pas enregistré, commence un projet dans « Mes projets » pour le garder.")
+                tr("Le morceau n'a pas pu être relu ; un nouveau morceau commence.") + " " +
+                    tr("L'ancien reste tel quel : ce que tu fais ici ne sera pas enregistré, commence un morceau dans « Mes projets » pour le garder.")
             }
         }
         return RhythmViewModel.starterProject()
@@ -158,7 +158,7 @@ object ProjectOpening {
                     ?.let { com.pocketstudio.model.DefaultNames.shown(it) } ?: id
                 OpenedProject(
                     CurrentProject.NONE, RhythmViewModel.starterProject(),
-                    tr("BenStudio s'est fermé deux fois en ouvrant « %s ». Le projet est gardé tel quel : rouvre-le depuis Mes projets, ou commence un projet vide.", name),
+                    tr("BenStudio s'est fermé deux fois en ouvrant « %s ». Le morceau est gardé tel quel : rouvre-le depuis Mes projets, ou commence un morceau vide.", name),
                     rescued = true,
                 )
             } else {
@@ -211,7 +211,7 @@ object ProjectOpening {
      */
     /** What a phone set up again says once, at its first opening ([restoreFromBackupOnce] brought [n] projects back). */
     fun restoredNotice(n: Int): String =
-        tr("Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.", n)
+        tr("Morceaux retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.", n)
 
     /** Returns how many projects came back (0: none, or already done on this install). */
     private fun restoreFromBackupOnce(app: Context): Int {

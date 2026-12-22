@@ -2,7 +2,7 @@
 
 Code cherché : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Branche `eq/cherche-live`. Rien n'est réparé : chaque défaut a son test rouge joué, relu par un relecteur neuf qui a cherché à le réfuter.
 Chemins : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`.
-Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; vingt et un tests témoins de ces classes sont verts.
+Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; vingt-six tests témoins de ces classes sont verts.
 Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 
 ## Défauts prouvés
@@ -183,7 +183,15 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Une brique déplacée pendant qu’elle joue ou qu’elle attend est allumée, ou marquée en attente, à sa nouvelle place dans le Live.
 - Test rouge : `Cherche18LiveSuiteTest#aBrickMovedWhilePlayingStaysLitAtItsNewPlace`, `Cherche18LiveSuiteTest#aBrickMovedWhileWaitingWaitsAtItsNewPlace`
 
-### C18-live-23 (gêne) Une longue prise au micro se pose et boucle toute seule pendant qu’on chante, le bandeau disant toujours « enregistre »
+### C18-live-23 (gêne) ↶ après avoir enlevé une brique vide pendant que le morceau joue : le morceau perd sa place
+- Écran : Structure, Live. Lot : C18-LIVE-2.
+- Gestes : Morceau Intro puis Drop, une brique vide entre les deux ; pendant que Drop joue, enlever la brique vide, puis ↶.
+- On voit : La brique revient, mais le morceau ne sait plus où il en est ; enlever la brique, ou annuler le déplacement d’une brique, le garde pourtant à sa place.
+- Cause : A/rhythm/RhythmViewModel.kt:3742 (`removeEmptyScene` fait `session.edit` sans l’étiquette `SceneMove` que pose `moveScene` ; `undo` l. 11253 et `redo` l. 11275 ne suivent les briques qu’avec elle)
+- Acceptation : J’annule le retrait d’une brique vide : le morceau continue là où il en était.
+- Test rouge : `Cherche18LiveSupprimeTest#undoingTheRemovalOfAnEmptyBrickKeepsTheSongGoing`
+
+### C18-live-24 (gêne) Une longue prise au micro se pose et boucle toute seule pendant qu’on chante, le bandeau disant toujours « enregistre »
 - Écran : Live, case audio vide. Lot : C18-LIVE-2.
 - Gestes : À 120, case audio vide › « Jouer et enregistrer ici », chanter une minute sans retoucher la case.
 - On voit : Au bout de 40 s la case se remplit et tourne par-dessus le chanteur ; ce qu’on chante après n’est pas gardé et rien ne le dit.
@@ -191,7 +199,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Une case audio enregistre jusqu’à ce qu’on la retouche, et garde alors les dernières mesures si c’est trop long pour une boucle.
 - Test rouge : `Cherche18LiveSuiteTest#aLongMicTakeIsNotPlacedBeforeTheCellIsTouched`
 
-### C18-live-24 (détail) Ouvrir un autre morceau ne coupe pas les pads qui bouclent
+### C18-live-25 (détail) Ouvrir un autre morceau ne coupe pas les pads qui bouclent
 - Écran : Live, puis « Morceaux ». Lot : C18-LIVE-2.
 - Gestes : Lancer une boucle de pad, revenir au studio, « Morceaux » (sans passer par l’accueil, qui coupe déjà les pads), toucher un autre projet.
 - On voit : La boucle de l’ancien morceau continue, sans rien à l’écran pour l’arrêter, jusqu’à ce que le nouveau envoie ses pads au moteur (durée non mesurée).
@@ -199,7 +207,15 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : J’ouvre un autre morceau : l’ancien se tait en entier, pads compris.
 - Test rouge : `Cherche18LiveChangerTest#openingAnotherProjectSilencesThePads`
 
-### C18-live-25 (gêne) Une colonne coupée par un « Solo » du Mix s’affiche « Son »
+### C18-live-26 (gêne) La boucle propre à un pad (« Ce pad boucle sur ») se perd à la copie et reste dans une case vidée
+- Écran : Live, case de batterie. Lot : C18-LIVE-2.
+- Gestes : 1. Batterie dont un pad boucle sur 3 pas : la copier sur une case vide. 2. « Vider la case », puis y copier ou y jouer un rythme d’une mesure.
+- On voit : 1. La copie ne joue plus que le premier coup du pad au lieu de le répéter. 2. Le pad boucle encore sur 3 pas : les coups posés plus loin ne s’entendent pas.
+- Cause : PM/LiveCells.kt:243 (`withCopiedCell` copie `hits` sans `length`), 269 (`withClearedCell` garde `length`), 217 (`withRecordedCell` aussi) ; « Vider » la partie, lui, remet la longueur (PM/Scenes.kt:412-420)
+- Acceptation : Une case de batterie copiée joue comme l’originale ; une case vidée repart carrée : tout ce que j’y joue ensuite s’entend.
+- Test rouge : `Cherche18LiveBoucleModelTest#aCopiedDrumCellSoundsLikeTheOneCopied`, `Cherche18LiveBoucleModelTest#aDrumCellCopiedOntoAnEmptiedOneSoundsLikeTheOneCopied`, `Cherche18LiveBoucleModelTest#whatIsPlayedInAnEmptiedDrumCellIsHeard`
+
+### C18-live-27 (gêne) Une colonne coupée par un « Solo » du Mix s’affiche « Son »
 - Écran : Live, briques. Lot : C18-LIVE-2.
 - Gestes : Mettre une piste en solo dans le Mix, ouvrir les briques.
 - On voit : Les autres colonnes sont muettes mais montrées au son ; une coupure « M » du Mix, elle, est bien montrée.
@@ -207,7 +223,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Une colonne que le Mix fait taire se montre coupée, « Solo » compris.
 - Test rouge : `Cherche18LiveGrilleTest#aColumnSilencedByASoloInMixIsShownMuted`
 
-### C18-live-26 (détail) Enregistrer une case pendant qu’un son se prépare : la musique part, rien ne s’enregistre
+### C18-live-28 (détail) Enregistrer une case pendant qu’un son se prépare : la musique part, rien ne s’enregistre
 - Écran : Live, briques. Lot : C18-LIVE-2.
 - Gestes : Un son est en préparation, toucher ● d’une case audio.
 - On voit : La lecture démarre, aucun enregistrement, aucun message.
@@ -215,7 +231,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Si l’appli ne peut pas enregistrer tout de suite, elle me le dit.
 - Test rouge : `Cherche18LiveGrilleTest#recordingAnAudioCellWhileASoundIsPreparedIsSaid`
 
-### C18-live-27 (grave) Une touche déjà jouée continue de jouer l’ancienne piste
+### C18-live-29 (grave) Une touche déjà jouée continue de jouer l’ancienne piste
 - Écran : Live, « Notes ». Lot : C18-LIVE-3.
 - Gestes : Jouer une touche, choisir une autre piste, rejouer la même touche.
 - On voit : C’est encore l’ancien instrument qui sonne.
@@ -223,7 +239,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Dès que je change de piste, toutes les touches jouent la nouvelle.
 - Test rouge : `Cherche18LiveEffetsTest#aKeyAlreadyPlayedFollowsTheTrackChosen`
 
-### C18-live-28 (gêne) Avec « Verrou », un effet lâché trop tard reste collé
+### C18-live-30 (gêne) Avec « Verrou », un effet lâché trop tard reste collé
 - Écran : Live, effets, puis Pad Live. Lot : C18-LIVE-3.
 - Gestes : Verrou en marche, tenir un effet ; « Tout remettre » d’un autre doigt, ou quitter le Live, avant de lâcher.
 - On voit : Un cadenas sur un effet éteint ; ou, dans Pad Live, « Bégaie » qui continue après le lâcher.
@@ -231,7 +247,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Un cadenas ne se montre que sur un effet qui sonne ; dans Pad Live, un effet s’arrête quand je lâche.
 - Test rouge : `Cherche18LiveEffetsTest#anEffectResetUnderTheFingerDoesNotComeBackLocked`, `Cherche18LiveEffetsTest#anEffectHeldOnLeavingDoesNotStickInPadLive`
 
-### C18-live-29 (gêne) « Tes notes vont dans la case » alors qu’elles n’y vont pas
+### C18-live-31 (gêne) « Tes notes vont dans la case » alors qu’elles n’y vont pas
 - Écran : Live, onglet « Notes ». Lot : C18-LIVE-3.
 - Gestes : 1. Une case de synthé enregistre, toucher la puce d’une autre piste, jouer, arrêter. 2. Une case audio s’enregistre au micro, onglet « Notes ».
 - On voit : 1. Le texte rouge reste, puis « Rien n’a été joué : la case reste vide. » 2. Le même texte, alors que seul le micro s’enregistre.
@@ -239,7 +255,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Quand l’écran dit que mes notes vont dans la case, elles y sont ; sinon il ne le dit pas.
 - Test rouge : `Cherche18LivePisteTest#notesSaidToGoIntoTheCellAreInIt`, `Cherche18LivePisteTest#theKeysAreNotSaidToGoIntoAnAudioCell`
 
-### C18-live-30 (gêne) En arabe, on touche une répétition et une autre joue
+### C18-live-32 (gêne) En arabe, on touche une répétition et une autre joue
 - Écran : Live, « Effets » › « Répéter », en arabe. Lot : C18-LIVE-3.
 - Gestes : Langue arabe, Live, « Effets », « Répéter », garder le doigt sur 1/4 (en haut à droite).
 - On voit : 1/16 s’allume et joue : les colonnes de gauche et de droite sont échangées.
@@ -247,7 +263,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : En arabe aussi, la répétition que je touche est celle qui joue.
 - Test rouge : `Cherche18LiveSensTest#rightToLeftTheRollTouchedPlays`
 
-### C18-live-31 (détail) Un hachoir tenu pendant un changement de piste reste sur l’ancienne
+### C18-live-33 (détail) Un hachoir tenu pendant un changement de piste reste sur l’ancienne
 - Écran : Live, effets. Lot : C18-LIVE-3.
 - Gestes : Verrou en marche, tenir le hachoir d’une piste, choisir une autre piste d’un second doigt, lâcher, déverrouiller.
 - On voit : L’ancienne piste reste hachée, sans bouton pour l’arrêter.
@@ -255,7 +271,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Déverrouiller libère toutes les pistes hachées.
 - Test rouge : `Cherche18LiveEffetsTest#aTrackChopperHeldThroughATrackChangeIsFreedByTheUnlock`
 
-### C18-live-32 (détail) « Clavier » et l’octave sont oubliés en changeant d’onglet
+### C18-live-34 (détail) « Clavier » et l’octave sont oubliés en changeant d’onglet
 - Écran : Live, « Notes ». Lot : C18-LIVE-3.
 - Gestes : Choisir « Clavier », aller sur un autre onglet, revenir.
 - On voit : Le choix est revenu au départ.
@@ -263,7 +279,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Je retrouve mon clavier comme je l’ai laissé.
 - Test rouge : `Cherche18LiveEffetsTest#theKeyboardChosenStaysAfterAnotherTab`
 
-### C18-live-33 (gêne) Le ● du contrôleur remplace la première perf au lieu de la suivre, et sa « Fin » n’arrête rien
+### C18-live-35 (gêne) Le ● du contrôleur remplace la première perf au lieu de la suivre, et sa « Fin » n’arrête rien
 - Écran : Pad Live, avec un contrôleur MIDI. Lot : C18-LIVE-3.
 - Gestes : Pad Live, une perf déjà faite au ● de l’écran ; en refaire une avec le ● du contrôleur, puis le retoucher pour finir.
 - On voit : Le morceau ne garde que la seconde perf (l’ancien reste en version et « Annuler » le rend) ; la lecture et les pads continuent après la fin. Au ● de l’écran, la seconde suit la première et tout s’arrête. (Si « à la suite » est déjà réglé par deux perfs à l’écran, seul le défaut de la fin reste.)
@@ -271,7 +287,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Sur Pad Live, le ● du contrôleur fait la même chose que celui de l’écran, au début comme à la fin.
 - Test rouge : `Cherche18LiveManetteTest#theControllersRecordKeepsTheFirstPerf`, `Cherche18LiveManetteTest#theControllersEndStopsEverything`
 
-### C18-live-34 (gêne) Le ▶ du contrôleur part en silence et son ■ ne coupe pas les pads
+### C18-live-36 (gêne) Le ▶ du contrôleur part en silence et son ■ ne coupe pas les pads
 - Écran : Pad Live, avec un contrôleur MIDI. Lot : C18-LIVE-3.
 - Gestes : Projet « Live » de l’accueil : ▶ du contrôleur (ou clic du gros bouton). Puis, lecture arrêtée, un pad en boucle : ■ du contrôleur.
 - On voit : ▶ : la lecture tourne sans aucun son, alors que celui de l’écran lance aussi la première rangée qui a une boucle. ■ : rien ne se passe, la boucle continue ; l’écran, lui, montre ■ et la coupe.
@@ -279,7 +295,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Sur Pad Live, ▶ et ■ du contrôleur font la même chose que le bouton de l’écran.
 - Test rouge : `Cherche18LiveManetteTest#theControllersPlayLaunchesTheFirstLoopToo`, `Cherche18LiveManetteTest#theControllersStopStopsPadsPlayingAlone`
 
-### C18-live-35 (détail) Le compte à rebours d’un effet revient tout seul au ▶ suivant
+### C18-live-37 (détail) Le compte à rebours d’un effet revient tout seul au ▶ suivant
 - Écran : Live, effets. Lot : C18-LIVE-3.
 - Gestes : « Lancer dans la réverbe » (ou l’écho), ■ avant qu’il parte, puis ▶.
 - On voit : Le compte à rebours réapparaît alors que rien n’attend.
@@ -287,7 +303,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Après ■, aucun compte à rebours ne revient pour un effet que je n’ai pas retouché.
 - Test rouge : `Cherche18LiveEcranTest#aCountdownEndedByStopDoesNotComeBack`
 
-### C18-live-36 (détail) « Remettre » verrouille le filtre au lieu de le remettre
+### C18-live-38 (détail) « Remettre » verrouille le filtre au lieu de le remettre
 - Écran : Live, effets (lecture d’écran). Lot : C18-LIVE-3.
 - Gestes : Verrou en marche, action « Remettre » de TalkBack sur le filtre.
 - On voit : Le filtre se retrouve verrouillé.
@@ -295,7 +311,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : « Remettre » remet le filtre à zéro, sans rien verrouiller.
 - Test rouge : `Cherche18LiveEffetsTest#putBackWithTheLockOnDoesNotLockTheFilter`
 
-### C18-live-37 (gêne) Retour quitte le Live au lieu de fermer le menu ou la copie
+### C18-live-39 (gêne) Retour quitte le Live au lieu de fermer le menu ou la copie
 - Écran : Live, briques. Lot : C18-LIVE-7.
 - Gestes : Ouvrir le menu d’une case (ou « Copier »), geste Retour.
 - On voit : On sort du Live d’un coup.
@@ -303,7 +319,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Retour ferme d’abord ce qui est ouvert ; le Live reste là.
 - Test rouge : `Cherche18LiveEcranTest#backClosesTheCellMenuFirst`, `Cherche18LiveEcranTest#backEndsTheCopyModeFirst`
 
-### C18-live-38 (gêne) « Début : mesure N » est faux hors 4 temps
+### C18-live-40 (gêne) « Début : mesure N » est faux hors 4 temps
 - Écran : Live, case de Remix. Lot : C18-LIVE-7.
 - Gestes : Morceau en 3 temps, case qui joue un passage, rouvrir son menu.
 - On voit : La mesure écrite n’est pas celle où le passage commence.
@@ -311,7 +327,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : La mesure écrite est celle que j’ai choisie, en 3 temps aussi.
 - Test rouge : `Cherche18LiveEcranTest#aPassageInThreeFourSaysTheBarItStartsAt`
 
-### C18-live-39 (gêne) Choisir une autre piste du passage change sa longueur
+### C18-live-41 (gêne) Choisir une autre piste du passage change sa longueur
 - Écran : Live, case de Remix. Lot : C18-LIVE-7.
 - Gestes : Case de Remix de 3 mesures (posée par « Découper la chanson » → Live), ouvrir son menu, choisir « Voix », valider.
 - On voit : Le passage passe à 4 mesures.
@@ -319,7 +335,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Je change la piste du passage : sa longueur ne bouge pas.
 - Test rouge : `Cherche18LiveEcranTest#anotherStemKeepsTheLengthOfThePassage`
 
-### C18-live-40 (gêne) Faire défiler la grille depuis une case coupée rallume la piste
+### C18-live-42 (gêne) Faire défiler la grille depuis une case coupée rallume la piste
 - Écran : Live, briques. Lot : C18-LIVE-7.
 - Gestes : Piste Remix coupée dans le Mix ; glisser la grille en partant de sa case.
 - On voit : La piste revient au son sans qu’on l’ait demandé.
@@ -327,7 +343,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Faire défiler ne change pas le son.
 - Test rouge : `Cherche18LiveEcranTest#scrollingFromACutSongCellLeavesMixAlone`
 
-### C18-live-41 (détail) « Copier une autre case » se ferme sur une case refusée
+### C18-live-43 (détail) « Copier une autre case » se ferme sur une case refusée
 - Écran : Live, briques. Lot : C18-LIVE-7.
 - Gestes : Mode copie, toucher une case d’un autre genre.
 - On voit : Le refus s’affiche et le mode copie se ferme.
@@ -335,7 +351,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Si une case ne convient pas, je peux en choisir une autre aussitôt.
 - Test rouge : `Cherche18LiveEcranTest#aRefusedCopyLetsYouChooseAnother`
 
-### C18-live-42 (gêne) La brique garde le nom d’un passage de chanson remplacé
+### C18-live-44 (gêne) La brique garde le nom d’un passage de chanson remplacé
 - Écran : Live, cases de Remix. Lot : C18-LIVE-7.
 - Gestes : Brique vide et sans nom : y mettre le passage « Voix », puis « Batterie » à sa place ; puis « Toute la chanson ici ».
 - On voit : La brique s’appelle toujours « Voix », même une fois redevenue vide.
@@ -343,7 +359,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : La brique porte le nom du passage qu’elle joue, et plus aucun nom quand il s’en va ; le nom que j’ai écrit moi-même ne bouge pas.
 - Test rouge : `Cherche18LiveCaseTest#anotherPassageRenamesTheBrick`, `Cherche18LiveCaseTest#noPassageNameStaysOnTheEmptyBrick`
 
-### C18-live-43 (gêne) Téléphone couché, le menu d’une case vide est écrasé
+### C18-live-45 (gêne) Téléphone couché, le menu d’une case vide est écrasé
 - Écran : Live, menu d’une case vide. Lot : C18-LIVE-7.
 - Gestes : Téléphone couché (360 dp de haut), toucher une case vide.
 - On voit : « Annuler » n’a plus que 6 dp de haut.
@@ -351,7 +367,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Téléphone couché, chaque choix du menu se voit en entier et se touche.
 - Test rouge : `Cherche18LiveCaseTest#theEmptyCellMenuFitsLyingDown`
 
-### C18-live-44 (détail) Tous les ■ de colonne disent « Arrêter la piste » sans dire laquelle
+### C18-live-46 (détail) Tous les ■ de colonne disent « Arrêter la piste » sans dire laquelle
 - Écran : Live, briques, avec TalkBack. Lot : C18-LIVE-7.
 - Gestes : TalkBack, passer d’un ■ à l’autre.
 - On voit : On entend la même phrase à chaque colonne.
@@ -359,7 +375,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Avec TalkBack, chaque ■ dit le nom de sa piste.
 - Test rouge : `Cherche18LiveCaseTest#theStopsSayTheirTrack`
 
-### C18-live-45 (détail) Le bouton d’une brique ne dit pas qu’elle joue ou attend
+### C18-live-47 (détail) Le bouton d’une brique ne dit pas qu’elle joue ou attend
 - Écran : Live, briques, avec TalkBack. Lot : C18-LIVE-7.
 - Gestes : TalkBack, lancer une brique, revenir sur son bouton.
 - On voit : On entend « A », comme avant ; les cases, elles, disent « joue » ou « en attente ».
@@ -367,7 +383,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Avec TalkBack, la brique dit qu’elle joue ou qu’elle attend.
 - Test rouge : `Cherche18LiveCaseTest#aBrickSaysItPlaysOrWaits`
 
-### C18-live-46 (grave) Un « Coup » du même groupe est rejoué au lieu de couper
+### C18-live-48 (grave) Un « Coup » du même groupe est rejoué au lieu de couper
 - Écran : Pad Live. Lot : C18-LIVE-4.
 - Gestes : Deux pads du même groupe ; retoucher celui qui sonne.
 - On voit : Il repart, alors que le texte de l’appli promet qu’il coupe.
@@ -375,7 +391,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Le groupe fait ce que son texte annonce.
 - Test rouge : `Cherche18LivePriseTest#aHitOfTheSameGroupIsNotPlayedAgain`
 
-### C18-live-47 (gêne) Un pad tenu au clavier reste bloqué si la page change
+### C18-live-49 (gêne) Un pad tenu au clavier reste bloqué si la page change
 - Écran : Pad Live avec un clavier MIDI. Lot : C18-LIVE-4.
 - Gestes : Tenir un pad « Tenir » au clavier MIDI, changer de page, lâcher.
 - On voit : Le son continue tout seul.
@@ -383,7 +399,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Je lâche la touche : le son s’arrête, quelle que soit la page montrée.
 - Test rouge : `Cherche18LivePadsTest#aMidiPadHeldThroughAPageChangeStopsWhenLetGo`
 
-### C18-live-48 (gêne) Une page ouverte pendant qu’une autre se remplit reste vide
+### C18-live-50 (gêne) Une page ouverte pendant qu’une autre se remplit reste vide
 - Écran : Pad Live. Lot : C18-LIVE-4.
 - Gestes : Ouvrir une page neuve, passer aussitôt à la suivante.
 - On voit : La seconde page ne reçoit jamais ses sons.
@@ -391,7 +407,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Chaque page neuve se remplit, même si je vais vite.
 - Test rouge : `Cherche18LivePadsTest#aPageOpenedWhileAnotherFillsGetsItsPackToo`
 
-### C18-live-49 (gêne) Un pack qui échoue ne dit rien
+### C18-live-51 (gêne) Un pack qui échoue ne dit rien
 - Écran : Pad Live. Lot : C18-LIVE-4.
 - Gestes : Charger un pack dont la préparation échoue.
 - On voit : Le chargement disparaît, les pads restent comme avant, aucun mot.
@@ -399,7 +415,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Si un pack ne se charge pas, l’appli me le dit.
 - Test rouge : `Cherche18LivePadsTest#aPackThatFailsIsSaid`
 
-### C18-live-50 (détail) Vider un pad du défi pendant l’essai : le défi attend un son qui ne viendra plus
+### C18-live-52 (détail) Vider un pad du défi pendant l’essai : le défi attend un son qui ne viendra plus
 - Écran : Pad Live, défis. Lot : C18-LIVE-4.
 - Gestes : « À moi ! », vider un pad que le défi demande.
 - On voit : Le défi reste sur « à toi » ; il faut le fermer, changer de niveau, réécouter ou toucher un autre pad plein pour en sortir.
@@ -407,7 +423,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Si je vide un pad du défi, l’appli refait le défi ou me dit quoi faire.
 - Test rouge : `Cherche18LivePadsTest#aChallengePadEmptiedDoesNotLeaveAnEndlessTry`
 
-### C18-live-51 (gêne) L’exemple d’un défi entre dans ma prise
+### C18-live-53 (gêne) L’exemple d’un défi entre dans ma prise
 - Écran : Pad Live, « Défi ». Lot : C18-LIVE-4.
 - Gestes : « Enregistrer ce que je joue », lancer une boucle, ouvrir « Défi », « Écouter ».
 - On voit : La musique s’arrête, la prise continue : elle contient un silence, puis l’exemple joué par l’appli.
@@ -415,15 +431,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : « Écouter » finit d’abord ma prise : l’exemple n’y est jamais.
 - Test rouge : `Cherche18LiveChangerTest#aChallengesExampleIsNotRecordedInTheTake`
 
-### C18-live-52 (détail) Un rebond du doigt fait dire « Un peu trop vite. » à quelqu’un qui joue en mesure
-- Écran : Pad Live, « Défi ». Lot : C18-LIVE-4.
-- Gestes : Défi « Boum boum » à 120, toucher deux fois de suite par rebond, puis jouer les coups suivants sur le temps.
-- On voit : Le défi s’arrête au quatrième toucher et dit « Un peu trop vite. ».
-- Cause : PM/PadChallenge.kt:122-130 (compare le dernier toucher au dernier coup attendu dès que leur nombre est égal), A/padlive/Challenge.kt:283 ; l’arrêt au quatrième toucher est voulu, seule la remarque est fausse ; n’écarter qu’un toucher bien plus serré que le plus petit écart du rythme, `ChallengeControllerTest` l. 177-186 doit rester vert
-- Acceptation : Le défi ne me dit « trop vite » que si je joue trop vite.
-- Test rouge : `Cherche18LiveDefiModelTest#aBouncedTouchIsNotSaidTooFast`
-
-### C18-live-53 (gêne) Annuler une modification plus ancienne enlève les étoiles gagnées
+### C18-live-54 (gêne) Annuler une modification plus ancienne enlève les étoiles gagnées
 - Écran : Pad Live, défis. Lot : C18-LIVE-4.
 - Gestes : Modifier un pad, gagner des étoiles, « Annuler ».
 - On voit : Les étoiles disparaissent.
@@ -431,7 +439,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Mes étoiles restent gagnées quand j’annule autre chose.
 - Test rouge : `Cherche18LivePadsTest#undoingAnEarlierEditKeepsTheStars`
 
-### C18-live-54 (gêne) Après « Gros pads », « Annuler » se trompe de sujet
+### C18-live-55 (gêne) Après « Gros pads », « Annuler » se trompe de sujet
 - Écran : Pad Live. Lot : C18-LIVE-6.
 - Gestes : Placer une perf, modifier un pad, « Gros pads », revenir, « Annuler ».
 - On voit : L’appli demande s’il faut effacer la perf, au lieu d’annuler la modification du pad. Sans « Gros pads » c’est juste (test témoin vert).
@@ -439,7 +447,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : « Annuler » parle de ma dernière action, même après « Gros pads ».
 - Test rouge : `Cherche18LivePadsEcranTest#undoAfterBigPadsNamesTheRightThing`
 
-### C18-live-55 (gêne) « Annuler » nomme le pack ou la prise, mais reprend un effet changé depuis
+### C18-live-56 (gêne) « Annuler » nomme le pack ou la prise, mais reprend un effet changé depuis
 - Écran : Pad Live. Lot : C18-LIVE-6.
 - Gestes : 1. Charger un pack, « Plus » › « Effets », choisir un effet, « Fermer », toucher « Pads du pack … · Annuler » dans les 12 s. 2. Poser sa prise sur un pad (ou finir une perf : même code, lu, pas joué), changer un effet de même, « Plus » › « Annuler (défaire) », « Oui, annuler ».
 - On voit : 1. Le pack reste, c’est l’effet qui part ; la ligne disparaît. 2. « Annuler ta prise ? » : l’effet part, la prise reste ; un second « Annuler » l’enlève alors sans rien demander.
@@ -447,7 +455,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : « Annuler » reprend ce qu’il nomme ; si j’ai changé autre chose depuis, il ne parle plus du pack ni de la prise.
 - Test rouge : `Cherche18LiveAnnulerTest#undoingThePackAfterAnEffectDoesNotTakeTheEffect`, `Cherche18LiveAnnulerTest#undoingTheTakeAfterAnEffectDoesNotTakeTheEffect`
 
-### C18-live-56 (gêne) « Filtre » et « Roulement » ne répondent pas à TalkBack
+### C18-live-57 (gêne) « Filtre » et « Roulement » ne répondent pas à TalkBack
 - Écran : Pad Live (lecture d’écran). Lot : C18-LIVE-6.
 - Gestes : TalkBack en marche, activer « Filtre » ou « Roulement ».
 - On voit : Rien ne se passe.
@@ -455,7 +463,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Avec TalkBack, « Filtre » et « Roulement » s’allument et s’éteignent.
 - Test rouge : `Cherche18LivePadsEcranTest#theFilterAndTheRollAnswerTalkBack`
 
-### C18-live-57 (gêne) Essayer « Coup » sur une boucle change sa longueur
+### C18-live-58 (gêne) Essayer « Coup » sur une boucle change sa longueur
 - Écran : Pad Live, réglage d’un pad. Lot : C18-LIVE-4.
 - Gestes : Boucle de 8 temps : « Coup », puis « Boucle ».
 - On voit : Elle revient à 4 temps.
@@ -463,7 +471,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Je reviens à « Boucle » : ma boucle a sa longueur d’avant.
 - Test rouge : `Cherche18LivePadsTest#aLoopTriedAsAHitKeepsItsLength`
 
-### C18-live-58 (gêne) En arabe, le roulement joué est à l’opposé du doigt
+### C18-live-59 (gêne) En arabe, le roulement joué est à l’opposé du doigt
 - Écran : Pad Live, « Roulement », en arabe. Lot : C18-LIVE-6.
 - Gestes : Langue arabe, Pad Live, tenir « Roulement », glisser sur 1/32 (tout à gauche).
 - On voit : 1/4 s’allume et joue : les six cases sont inversées.
@@ -471,7 +479,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : En arabe aussi, le roulement sous mon doigt est celui qui joue.
 - Test rouge : `Cherche18LiveSensTest#rightToLeftTheHeldRollIsTheOneUnderTheFinger`
 
-### C18-live-59 (détail) Un nom effacé lettre par lettre laisse sa première lettre
+### C18-live-60 (détail) Un nom effacé lettre par lettre laisse sa première lettre
 - Écran : Pad Live, nom d’un pad. Lot : C18-LIVE-4.
 - Gestes : Effacer le nom d’un pad avec la touche « effacer ».
 - On voit : Il reste « K » de « Kick », au lieu du nom complet que l’appli remet quand le champ est vide.
@@ -479,7 +487,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Si je laisse le nom vide, le pad garde son nom entier.
 - Test rouge : `Cherche18LivePadsTest#aNameWipedLetterByLetterStays`
 
-### C18-live-60 (gêne) Le ▶ d’une rangée lance ensemble deux pads « Un seul à la fois »
+### C18-live-61 (gêne) Le ▶ d’une rangée lance ensemble deux pads « Un seul à la fois »
 - Écran : Pad Live. Lot : C18-LIVE-4.
 - Gestes : Mettre deux boucles d’une même rangée dans le même groupe, puis ▶ de la rangée (ou le gros ▶ si c’est la première).
 - On voit : Les deux jouent en même temps, alors qu’au doigt l’une arrête l’autre.
@@ -487,7 +495,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Le ▶ d’une rangée ne lance qu’un pad par groupe, le premier, et son ■ s’affiche quand même.
 - Test rouge : `Cherche18LiveRangeeModelTest#aRowStartsOnePadOfAGroup`
 
-### C18-live-61 (gêne) ▶ touché pendant qu’un « Coup » résonne ne lance pas les boucles
+### C18-live-62 (gêne) ▶ touché pendant qu’un « Coup » résonne ne lance pas les boucles
 - Écran : Pad Live. Lot : C18-LIVE-4.
 - Gestes : Toucher un pad « Coup » au son long, puis ▶ pendant qu’il résonne.
 - On voit : La lecture démarre, aucune boucle ne part ; sans ce coup, ▶ lance la rangée.
@@ -495,7 +503,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : ▶ lance mes boucles, même si un coup résonne encore.
 - Test rouge : `Cherche18LiveTouchesTest#playUnderARingingHitLaunchesTheLoops`
 
-### C18-live-62 (gêne) À 3 temps, un « Coup » passé en « Boucle » dure 4 temps
+### C18-live-63 (gêne) À 3 temps, un « Coup » passé en « Boucle » dure 4 temps
 - Écran : Pad Live, morceau à 3 temps. Lot : C18-LIVE-4.
 - Gestes : Morceau à 3/4, tenir un pad « Coup », choisir « Boucle ».
 - On voit : La boucle dure une mesure et un temps : elle se décale des autres à chaque tour, tant qu’on ne choisit pas « 1 mesure ».
@@ -503,7 +511,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Un coup passé en boucle dure une mesure de mon morceau, à 3 temps aussi.
 - Test rouge : `Cherche18LiveTouchesTest#aHitMadeALoopLastsABarInThreeFour`
 
-### C18-live-63 (détail) Une boucle qui joue, passée en « Tenir », continue sans doigt
+### C18-live-64 (détail) Une boucle qui joue, passée en « Tenir », continue sans doigt
 - Écran : Pad Live, réglages d’un pad. Lot : C18-LIVE-4.
 - Gestes : Lancer une boucle, ouvrir ses réglages, choisir « Tenir ».
 - On voit : Le pad se dit « Tenir » et boucle toujours, alors qu’aucun doigt n’est dessus.
@@ -511,7 +519,15 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Un pad « Tenir » ne sonne que sous mon doigt, même si je viens de le passer en « Tenir ».
 - Test rouge : `Cherche18LiveTouchesTest#aPlayingLoopMadeHeldStops`
 
-### C18-live-64 (détail) Toucher « Roulement » pendant qu’on tient « Filtre » dérègle le filtre
+### C18-live-65 (détail) Un bout de chanson perd sa couleur sur Pad Live
+- Écran : Pad Live. Lot : C18-LIVE-4.
+- Gestes : Atelier : donner une couleur à un bout, le poser sur un pad live, ouvrir Pad Live.
+- On voit : Le pad prend une autre couleur ; sur « Gros pads », le même pad garde la sienne.
+- Cause : A/padlive/Challenge.kt:106-111 (`padColors` ne passe que les noms à `livePageColors`, `LiveClip.color` est oublié ; contraire à « Un bout garde sa couleur partout », `PieceColorFollowsTest`). Pendant un défi, les couleurs distinctes restent
+- Acceptation : Un bout garde sa couleur sur Pad Live comme sur « Gros pads ».
+- Test rouge : `Cherche18LiveCouleurTest#aPieceKeepsItsColourOnPadLive`
+
+### C18-live-66 (détail) Toucher « Roulement » pendant qu’on tient « Filtre » dérègle le filtre
 - Écran : Pad Live, « Effets live ». Lot : C18-LIVE-6.
 - Gestes : Tenir « Filtre » et glisser vers le haut de son panneau ; d’un autre doigt, tapoter « Roulement » ; lâcher « Filtre » sans avoir rebougé.
 - On voit : Le panneau du filtre s’en va alors que le doigt le tient (il revient si le doigt bouge). Doigt resté immobile, la résonance n’est jamais remise au repos : l’appli croit l’effet encore tenu et garde le voile sur les pads. Lu dans le moteur : inaudible tant que le filtre est au repos.
@@ -519,7 +535,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Je tiens « Filtre » et je tapote « Roulement » : le filtre reste sous mon doigt, et tout revient quand je le lâche.
 - Test rouge : `Cherche18LiveFiltreTest#theFiltersPanelStaysWhileItIsHeld`, `Cherche18LiveFiltreTest#theFilterComesBackAfterARollTappedMeanwhile`
 
-### C18-live-65 (détail) « Montée » reste allumée après ■
+### C18-live-67 (détail) « Montée » reste allumée après ■
 - Écran : Pad Live, « Effets live ». Lot : C18-LIVE-6.
 - Gestes : Lecture en route, « Montée », puis ■ avant la fin.
 - On voit : Le souffle s’arrête, mais le bouton continue son compte jusqu’à 4 mesures (8 s à 120).
@@ -527,7 +543,23 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : J’arrête la lecture : « Montée » s’éteint avec le son.
 - Test rouge : `Cherche18LiveMonteeTest#theRiserGoesOutWhenThePlaybackStops`
 
-### C18-live-66 (gêne) « Tout couper » laisse souffler la « Montée » quand les pads jouent seuls
+### C18-live-68 (gêne) Un coup oublié dans le roulement : le défi en montre un autre et dit « Un peu trop lent. »
+- Écran : Pad Live, « Défi » 5 et 6. Lot : C18-LIVE-6.
+- Gestes : Défi « Le roulement » : jouer chaque coup sur le temps en oubliant le deuxième des quatre derniers. Défi « Le boss » : oublier l’avant-dernier.
+- On voit : Le roulement montre le dernier coup comme raté, pas celui oublié, et dit « Un peu trop lent. » alors que tout était en mesure ; le boss aussi montre le mauvais coup.
+- Cause : PM/PadChallenge.kt:91-104 (`score` prend le premier toucher à un quart de temps près, bornes comprises : c’est l’écart exact entre deux coups du roulement, chaque toucher glisse sur le coup d’avant ; prendre le toucher le plus proche)
+- Acceptation : Le défi me montre le coup que j’ai vraiment oublié, et ne dit pas « trop lent » si je joue sur le temps.
+- Test rouge : `Cherche18LiveRoulementModelTest#aHitForgottenInTheRollIsTheOneShown`, `Cherche18LiveRoulementModelTest#aRollPlayedOnTimeIsNotSaidTooSlow`, `Cherche18LiveRoulementModelTest#aHitForgottenInTheBossIsTheOneShown`
+
+### C18-live-69 (détail) Un rebond du doigt fait dire « Un peu trop vite. » à quelqu’un qui joue en mesure
+- Écran : Pad Live, « Défi ». Lot : C18-LIVE-6.
+- Gestes : Défi « Boum boum » à 120, toucher deux fois de suite par rebond, puis jouer les coups suivants sur le temps.
+- On voit : Le défi s’arrête au quatrième toucher et dit « Un peu trop vite. ».
+- Cause : PM/PadChallenge.kt:122-130 (compare le dernier toucher au dernier coup attendu dès que leur nombre est égal), A/padlive/Challenge.kt:283 ; l’arrêt au quatrième toucher est voulu, seule la remarque est fausse ; n’écarter qu’un toucher bien plus serré que le plus petit écart du rythme, `ChallengeControllerTest` l. 177-186 doit rester vert
+- Acceptation : Le défi ne me dit « trop vite » que si je joue trop vite.
+- Test rouge : `Cherche18LiveDefiModelTest#aBouncedTouchIsNotSaidTooFast`
+
+### C18-live-70 (gêne) « Tout couper » laisse souffler la « Montée » quand les pads jouent seuls
 - Écran : Pad Live. Lot : C18-LIVE-5.
 - Gestes : Sans lecture, un pad en boucle, « Montée », puis « Tout couper ».
 - On voit : Les pads se taisent, le souffle monte jusqu’au bout (4 mesures, 8 s à 120 ; lu dans le moteur, pas écouté).
@@ -535,7 +567,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : « Tout couper » coupe tout, la « Montée » aussi, même sans lecture.
 - Test rouge : `Cherche18LiveRetourTest#cutEverythingAlsoCutsTheRiserWhenPadsPlayAlone`
 
-### C18-live-67 (gêne) Les boucles des pages B à D ne suivent pas un changement de tempo
+### C18-live-71 (gêne) Les boucles des pages B à D ne suivent pas un changement de tempo
 - Écran : Pad Live, pages B à D. Lot : C18-LIVE-5.
 - Gestes : Page A sans boucle qui suit le tempo (ni piste audio qui le suit), une boucle sur la page B, la lancer, puis « + » ou « − » du tempo.
 - On voit : La boucle garde la copie faite pour l’ancien tempo (plus lent : un trou à chaque tour ; plus vite : sa fin coupée ; lu dans le moteur, pas écouté) jusqu’à ■, ↶ ou la retouche d’un pad. La même sur la page A se recale.
@@ -543,7 +575,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Je change le tempo : mes boucles suivent, quelle que soit leur page.
 - Test rouge : `Cherche18LivePagesTest#aLoopOnPageBIsRefittedWhenTheTempoMoves`
 
-### C18-live-68 (grave) « Dans une brique » perd la prise et dit qu’elle est rangée
+### C18-live-72 (grave) « Dans une brique » perd la prise et dit qu’elle est rangée
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Les huit pistes audio prises, jouer une prise, « Dans une brique ».
 - On voit : L’appli dit « Ta prise est dans une brique du Live » ; elle n’est nulle part.
@@ -551,7 +583,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Si ma prise ne peut pas être rangée, l’appli me le dit et je l’ai encore.
 - Test rouge : `Cherche18LivePadsTest#aTakeRefusedByTheBricksIsKept`
 
-### C18-live-69 (grave) Téléphone plein : « Sur un pad » ferme l’appli et perd la prise
+### C18-live-73 (grave) Téléphone plein : « Sur un pad » ferme l’appli et perd la prise
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Mémoire du téléphone pleine, « Sur un pad ».
 - On voit : Erreur non rattrapée, rien n’est dit, la prise est perdue.
@@ -559,7 +591,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Téléphone plein : l’appli me le dit, reste ouverte et garde ma prise.
 - Test rouge : `Cherche18LivePadsTest#aFullPhoneDoesNotLoseTheTake`
 
-### C18-live-70 (gêne) Une longue prise à 5 temps est coupée
+### C18-live-74 (gêne) Une longue prise à 5 temps est coupée
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Morceau à 5 temps, prise de 16 mesures, « Sur un pad ».
 - On voit : Le pad boucle au bout de 64 temps au lieu de 80 : la fin manque.
@@ -567,7 +599,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Le pad joue toute ma prise, ou l’appli me dit avant qu’elle est trop longue.
 - Test rouge : `Cherche18LivePadsTest#aLongTakeInFiveKeepsAllItsBars`
 
-### C18-live-71 (gêne) Changer le tempo pendant la prise fausse sa longueur
+### C18-live-75 (gêne) Changer le tempo pendant la prise fausse sa longueur
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Jouer quatre mesures, toucher le tempo avant la fin.
 - On voit : L’appli annonce 6 mesures au lieu de 4 : la boucle ne tombe plus juste.
@@ -575,7 +607,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Quatre mesures jouées font quatre mesures.
 - Test rouge : `Cherche18LivePadsTest#aTempoChangedDuringTheTakeDoesNotMiscountIt`
 
-### C18-live-72 (gêne) Une prise arrêtée par la minute pleine garde une mesure entamée
+### C18-live-76 (gêne) Une prise arrêtée par la minute pleine garde une mesure entamée
 - Écran : Pad Live, « Enregistrer ce que je joue ». Lot : C18-LIVE-5.
 - Gestes : Tempo 50, « Enregistrer ce que je joue », jouer sans rappuyer jusqu’à la fin de la minute, « Sur un pad ».
 - On voit : « 13 mesures » dites, 12,7 de son : la boucle a 1,4 s de silence à la fin de chaque tour (elle reste calée). En 4 temps, seulement sous 64 BPM ; plus vite en 5 ou 7 temps.
@@ -583,7 +615,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Ma boucle tourne sans trou, même si la prise s’est arrêtée toute seule.
 - Test rouge : `Cherche18LivePadsTest#aTakeEndedByTheFullMinuteKeepsWholeBarsOnly`
 
-### C18-live-73 (gêne) Casque débranché ou « Arrêter » de la notification : la prise ne se termine pas
+### C18-live-77 (gêne) Casque débranché ou « Arrêter » de la notification : la prise ne se termine pas
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : « Enregistrer ce que je joue », puis débrancher le casque ou « Arrêter » dans la notification.
 - On voit : Le son s’arrête mais la prise continue et enregistre du silence, jusqu’à ce qu’on touche le bouton ou que la place manque. « Tout couper », lui, termine bien la prise.
@@ -591,7 +623,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Casque débranché : ma prise s’arrête et m’attend.
 - Test rouge : `Cherche18LivePadsTest#headphonesOutDuringATakeEndsTheTake`
 
-### C18-live-74 (gêne) ▶ pendant un appel joue par-dessus
+### C18-live-78 (gêne) ▶ pendant un appel joue par-dessus
 - Écran : Lecture, partout. Lot : C18-LIVE-5.
 - Gestes : Appel en cours, toucher ▶.
 - On voit : Android refuse le son à l’appli, la musique part quand même.
@@ -599,7 +631,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Pendant un appel, la musique ne part pas par-dessus.
 - Test rouge : `Cherche18LiveAppelTest#playDuringACallDoesNotPlayOverIt`
 
-### C18-live-75 (gêne) Un pad dont le son est perdu manque sans un mot
+### C18-live-79 (gêne) Un pad dont le son est perdu manque sans un mot
 - Écran : Pad Live, « Pistes séparées ». Lot : C18-LIVE-5.
 - Gestes : Jouer deux pads, le fichier d’un des deux a disparu, « Pistes séparées ».
 - On voit : « C’est prêt », avec un fichier de moins.
@@ -607,7 +639,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : L’appli me dit quel pad manque.
 - Test rouge : `Cherche18LivePerfTest#aPadWithoutItsSoundIsNamed`
 
-### C18-live-76 (détail) Téléphone plein : un chemin de fichier s’affiche
+### C18-live-80 (détail) Téléphone plein : un chemin de fichier s’affiche
 - Écran : Pad Live, « Pistes séparées ». Lot : C18-LIVE-5.
 - Gestes : « Pistes séparées » quand les fichiers ne peuvent pas être écrits.
 - On voit : Un chemin du téléphone et des mots anglais du système.
@@ -615,7 +647,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : L’appli me dit en mots simples ce qui bloque.
 - Test rouge : `Cherche18LivePerfTest#aFullPhoneIsSaidInWords`
 
-### C18-live-77 (détail) Une nouvelle perf montre les fichiers de l’ancienne
+### C18-live-81 (détail) Une nouvelle perf montre les fichiers de l’ancienne
 - Écran : Pad Live, « Pistes séparées ». Lot : C18-LIVE-5.
 - Gestes : « Pistes séparées », puis jouer une autre perf et rouvrir la feuille.
 - On voit : « C’est prêt » avec les fichiers d’avant.
@@ -623,7 +655,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : La feuille d’une nouvelle perf repart de zéro.
 - Test rouge : `Cherche18LivePerfTest#aNewPerfDoesNotShowTheFilesOfTheOld`
 
-### C18-live-78 (détail) Les pads d’une prise supprimée sont reproposés dès qu’un autre son prend le numéro de sa piste
+### C18-live-82 (détail) Les pads d’une prise supprimée sont reproposés dès qu’un autre son prend le numéro de sa piste
 - Écran : « Partager ma perf ». Lot : C18-LIVE-5.
 - Gestes : Prise avec des pads, supprimer la piste « Pads live », poser un autre son sur une piste audio neuve, puis « Partager ma perf ».
 - On voit : « Partager les pistes » se rallume et donne les pads de la prise supprimée, au volume de la nouvelle piste. De même en remplaçant le son de la piste « Pads live » (lu, pas joué).
@@ -631,7 +663,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : J’ai supprimé les pads de ma prise : l’appli ne me les propose plus.
 - Test rouge : `Cherche18LivePagesTest#aTakeWhoseTrackIsGoneIsNotSharedOnceAnotherSoundTakesItsNumber`
 
-### C18-live-79 (détail) Deux prises rangées en briques portent le même nom
+### C18-live-83 (détail) Deux prises rangées en briques portent le même nom
 - Écran : Pad Live, prise jouée. Lot : C18-LIVE-5.
 - Gestes : Ranger deux prises « Dans une brique ».
 - On voit : Deux fois « Ma prise 1 ».
@@ -639,7 +671,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Acceptation : Chaque prise a son nom.
 - Test rouge : `Cherche18LivePadsTest#twoTakesInBricksHaveTwoNames`
 
-### C18-live-80 (détail) Un nom de pad en hindi perd ses voyelles dans le nom du fichier
+### C18-live-84 (détail) Un nom de pad en hindi perd ses voyelles dans le nom du fichier
 - Écran : Pad Live, partage, « Pistes séparées ». Lot : C18-LIVE-5.
 - Gestes : Nommer un pad « मेरी ताली », faire une perf, partager, « Pistes séparées ».
 - On voit : Le fichier s’appelle « …-a1-म-र-त-ल ».
@@ -673,20 +705,30 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Déplacer une brique pendant qu’une case du Live enregistre : les gardes (A/rhythm/RhythmViewModel.kt:3734, 3764) ne regardent pas cet enregistrement, la prise irait dans la mauvaise brique.
 - Paquets de style du Pad Live (« House »…) : toujours en 4 temps, même dans un morceau à 3/4 (`beatsPerBar` passé puis oublié, A/padlive/PadLiveController.kt:230, 303 ; PM/PadLive.kt:271) ; peut-être un choix, les styles sont écrits à 4 temps.
 - Tablette : l’aide dit « Effets » alors que la 303 est affichée (`onTab`).
-- Défi prêt, puis page changée ou pack chargé : le défi garde ses anciens pads (`refresh`, A/padlive/Challenge.kt:185-187) ; près de C18-live-50.
+- Défi prêt, puis page changée ou pack chargé : le défi garde ses anciens pads (`refresh`, A/padlive/Challenge.kt:185-187) ; près de C18-live-52.
 - Ouvrir un autre projet pendant la coupe d’un passage de chanson : le passage pourrait tomber dans le nouveau (`place`, A/live/LiveRemixCells.kt:161-174, ne revérifie pas la chanson).
 - Le texte de la 303 dit « la colonne Acide » alors que la colonne s’appelle « Acid 303 » (A/live/LiveAcid.kt:90).
 - Menu d’une case pleine : le fond qui le ferme ne le dit pas à TalkBack, celui de la case vide si (A/live/LiveCellMenu.kt, `FullCellMenu`).
+- ↶ après avoir enlevé une brique vide pendant qu’une autre attend son tour : le numéro de celle qui attend n’est pas décalé (même cause que C18-live-23).
+- Défi : le temps zéro est le premier toucher ; premier coup oublié ou toucher de trop avant, et tout le reste est compté faux (PM/PadChallenge.kt:84 ; peut-être voulu).
+- Un pack qui échoue pendant qu’on règle un pad : « Pads du pack X · Annuler » pourrait s’afficher à tort (`PackUndo.follow`, A/padlive/PadLivePages.kt:249-262).
+- « Partager » un morceau sans perf : « Ta perf : m:ss » donne la longueur du morceau entier (`perfSeconds`, A/padlive/PerfShare.kt:265, 324).
+- « Gros pads » ouvert pendant un défi ou une prise : ni coup suivant, ni message, ni fiche de prise.
+- « Tout couper » pendant une prise : l’état « fin de prise » pourrait rester (A/padlive/PlayedTake.kt:99-116).
+- Une boucle passée en « Coup » ne suit plus le tempo (peut-être voulu).
 
 ## Vu ailleurs
-- Export des pistes : même faute que C18-live-80 pour les noms de pistes en hindi (`trackFileWord`, A/rhythm/StemExports.kt:71) (lu, pas joué).
+- Paquet `session` : « Garder dans ma bibliothèque » d’un pad live garde le fichier brut, sans « À l’envers », la hauteur ni les fondus réglés dans Pad Live (`keepLivePadInLibrary`, A/rhythm/RhythmViewModel.kt:3156-3160) ; pour un pad de batterie, l’envers et la coupe sont gardés (l. 3118-3130) (lu, pas joué).
+- Paquet `ui` : sur Live › Pads (carte et plein écran) et par un contrôleur MIDI, « Tenir » et « Un seul à la fois » ne comptent pas (A/ui/AppRoot.kt:3159, 3194, 3389 appellent `toggleLive` sans passer par Pad Live ; A/midi/AutoKnobsVm.kt vers 358) ; docs/lots/B.md:42 va dans ce sens, aucun texte ne dit ce que Live › Pads doit faire (lu, pas joué).
+- Import MIDI : les boucles propres aux pads du projet de départ sont gardées, des coups importés peuvent rester muets (PM/MidiFile.kt:345), même faute que C18-live-26 (lu, pas joué).
+- Export des pistes : même faute que C18-live-84 pour les noms de pistes en hindi (`trackFileWord`, A/rhythm/StemExports.kt:71) (lu, pas joué).
 - Rythme : ↷ (`redo`, A/rhythm/RhythmViewModel.kt:11276-11290) n’efface pas les messages « découpage fait » que ↶ efface (l. 11268-11270) : un vieux message peut rester (lu, pas joué).
 - Paquet `remix` : « Mettre à jour aussi » écrase le son d’un pad live qui ne contient plus le bout (A/remix/CutScreen.kt:805, 825 ; A/remix/StemBoardRouter.kt:354-355) ; lu, pas joué.
 - Paquet `remix` : un bout posé sur un pad des pages B à D n’est jamais mis à jour, sans un mot, et s’appelle « Pad 18 » au lieu de « B2 » (A/remix/StemBoardRouter.kt:346-347, A/remix/CutScreen.kt:826, A/remix/WorkshopScreen.kt:282) ; lu, pas joué.
 - Paquet `session` : la carte des pads live et son plein écran comptent les mesures par 4 quelle que soit la mesure du morceau (A/session/LivePadsCard.kt:115-119, A/session/LivePadsFullScreen.kt:723-726) : 12 temps à 3/4 s’affichent « 3 mes. » au lieu de 4 ; Pad Live, lui, compte juste (A/padlive/PadModes.kt:95-100). Près de LP-45-SUITE.
 - Paquet `session` : l’enregistrement au micro vers un pad live continue, sans rien à l’écran, une fois la feuille de choix fermée (A/session/LivePadsFullScreen.kt vers 236, `onDismissRequest` n’appelle pas `stopRecord` ; jusqu’à 30 s).
-- Paquet `synth` : même faiblesse que C18-live-27 dans A/synth/SynthScreen.kt:1069.
-- Coquille : la barre d’espace d’un clavier fait `togglePlay` sur tous les écrans (A/ui/AppRoot.kt:1770-1771) ; sur Pad Live, même silence et même ■ sans effet que C18-live-34 (lu, pas joué ; `AppRoot.kt` est hors du lot).
+- Paquet `synth` : même faiblesse que C18-live-29 dans A/synth/SynthScreen.kt:1069.
+- Coquille : la barre d’espace d’un clavier fait `togglePlay` sur tous les écrans (A/ui/AppRoot.kt:1770-1771) ; sur Pad Live, même silence et même ■ sans effet que C18-live-36 (lu, pas joué ; `AppRoot.kt` est hors du lot).
 - Paquet `midi` : une molette de modulation (CC 1) ou une pédale (CC 64) apprise pour un réglage n’y obéit jamais (`midiControl`, A/rhythm/RhythmViewModel.kt:2973-2989, répond avant de chercher le réglage appris) (lu, pas joué).
 - Paquet `midi` : « Suivre l’horloge » éteint puis rallumé ne reprend pas le tempo de la machine s’il n’a pas changé (`lastTempoSent`, A/midi/MidiViewModel.kt:149, 552) (lu, pas joué).
 - Paquet `midi` : une touche tenue au moment de toucher « Apprendre mes pads » continue de sonner (A/midi/MidiViewModel.kt:313-316, 502) (lu, pas joué).
@@ -701,4 +743,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-7.md`.
 - Très gros projets et parties très longues ou d’un seul pas.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 10 graves, 48 gênes, 22 détails, 29 soupçons
+Total : 10 graves, 51 gênes, 23 détails, 36 soupçons

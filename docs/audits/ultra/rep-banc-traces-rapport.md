@@ -97,3 +97,8 @@ Tests d'outils verts sur eb99c744c : test_fusion_bases (en entier), test_portail
 test_socle. Verts sur 8182ce2f7, sans changement depuis dans les scripts qu'ils visent : test_juge_rapide,
 test_fusion_touche_lot, test_lots_ouverts, test_ci_rouge_relances. Verts sur eb2ea8974, avant les deux dernières retouches du portail : test_pre_vol,
 test_selftest_couvre, test_porte_paquet, test_porte_large, test_rejeu_defauts.
+
+Sur ac4feb190 (même code que la tête, seul ce rapport change ensuite) :
+
+- `scripts/ci/controles-rapides.sh` : tout est vert, 1 233 s ;
+- `scripts/bench/selftest.sh` : 392 verts, 0 rouge, 0 en quarantaine, 168 sautés, 1 877 s. Le juge y compte 947 écarts.

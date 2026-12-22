@@ -1,7 +1,6 @@
 package com.pocketstudio.model
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -36,10 +35,31 @@ class Cherche18RythmeModelNomsTest {
         emptyList<String>(), listOf("Piano", "Orgue", "Clavier", "Stabs").flatMap { silencedChords(it, 1) + silencedChords(it, 2) },
     )
 
+    /** A high melody on a track called [name]: is it muted by « Énergie » 2, does it play in the « Fin » ? */
+    private fun treated(name: String): Pair<Boolean, Boolean> {
+        var p = song("Nappe").addTrack(name)!!
+        val id = p.tracks.last().id
+        p = p.withTrack(p.track(id).copy(notes = NoteClip(notes = listOf(Note(0, 24, 72), Note(24, 24, 74), Note(48, 24, 76))))).sanitized()
+        val end = p.withEnding()
+        assertEquals(3, end.song.size)
+        return (SongPart.inst(id) in p.withPartEnergy(0, 2).song[0].muted) to end.song.last().plays(SongPart.inst(id))
+    }
+
     @Test
-    fun aBassoonIsNotABass() {
-        assertTrue(TrackRoles.isBassName("Basse FM"))
-        assertFalse(TrackRoles.isBassName("Basson"))
+    fun control_aCelloIsTreatedAsAMelody() = assertEquals(treated("Lead"), treated("Violoncelle"))
+
+    @Test
+    fun aBassoonIsTreatedAsAMelody() = assertEquals("muted by the energy 2, plays in the end", treated("Lead"), treated("Basson"))
+
+    /** The assistant's riser of an old project, called « Montée », still ends the song with its one hit. */
+    @Test
+    fun control_theAssistantsOldRiserStillHitsInTheEnding() {
+        var p = song("Nappe").addTrack("Montée")!!
+        val id = p.tracks.last().id
+        p = p.withTrack(p.track(id).copy(notes = NoteClip(notes = listOf(Note(0, 96, 60))))).sanitized()
+        val end = p.withEnding()
+        assertEquals(1, end.allScenes[end.song.last().scene].trackNotes[id]!!.notes.size)
+        assertTrue(end.song.last().plays(SongPart.inst(id)))
     }
 
     /** A melody on a track the user calls [name], then « Fin »; its notes in the end part. */

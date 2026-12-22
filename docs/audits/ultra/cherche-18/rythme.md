@@ -2296,8 +2296,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-293 (gêne) Un morceau de l’assistant qu’on renomme perd son style pour les nouvelles pistes
 - Écran : Clavier, « + » piste
 - Gestes : Faire un morceau « Acid house » avec l’assistant, le renommer « Pour Lou », ajouter une « Mélodie » écrite d’office.
-- Vu : La mélodie et son son ne sont plus ceux de l’acid house : on reçoit la mélodie passe-partout, comme si le morceau n’avait pas de style.
-- Cause : `rhythm/RhythmViewModel.kt:1233` (`addTrackOf`), aussi `:1157` et `:7257` : le style est deviné d’après le nom du projet (`styleOfProject(p.name)`), alors que le projet le garde (`Project.style`) et que `onboarding/LaunchChoice.kt:196` le lit d’abord.
+- Vu : On reçoit la mélodie passe-partout, comme si le morceau n’avait pas de style. (Lu dans le code, pas joué : le son choisi est aussi celui du style « pop », `NewTracks.kt:65`.)
+- Cause : `rhythm/RhythmViewModel.kt:1233` (`addTrackOf`), aussi `:1157` et `:7257`, et `ui/AppRoot.kt:795` et `:5738` : le style est deviné d’après le nom du projet (`styleOfProject(p.name)`), alors que le projet le garde (`Project.style`) et que `onboarding/LaunchChoice.kt:196` le lit d’abord.
 - Acceptation : Un morceau de l’assistant garde son style pour les pistes qu’on ajoute, quel que soit son nom.
 - Test rouge : `Cherche18RythmeNouveauNeTest#aRenamedSongKeepsItsStyleForANewMelody` (témoin : `#control_theSameSongGetsTheSameMelody`)
 
@@ -2305,7 +2305,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Mode simple, « Ma mélodie »
 - Gestes : Mettre l’appli en anglais, ouvrir « Renommer » sur « My melody », valider sans rien changer, puis rejouer « Ma mélodie ».
 - Vu : Une seconde piste « My melody » apparaît, vide ; la première n’est plus celle où l’on enregistre.
-- Cause : `rhythm/RhythmViewModel.kt:1312` (`renameTrack`) écrit le nom traduit que le champ montrait (`TrackBar.kt:304`, `ui/AppSpaces.kt:722`) ; `project-model/.../SimpleMelody.kt:16` (`trackOf`) ne cherche que le nom français.
+- Cause : `rhythm/RhythmViewModel.kt:1312` (`renameTrack`) écrit le nom traduit que le champ montrait (`synth/TrackBar.kt:304`, `ui/AppSpaces.kt:723` et `:732`) ; `project-model/.../SimpleMelody.kt:15` (`trackOf`) ne cherche que le nom français.
 - Acceptation : Dans toutes les langues, valider « Renommer » sans rien changer ne change rien, et « Ma mélodie » reste la même piste.
 - Test rouge : `Cherche18RythmeNouveauNeTest#inEnglishMyMelodyIsFoundAgainAfterAnUntouchedRename` (témoin : `#control_inFrenchMyMelodyIsFoundAgain`)
 
@@ -2313,30 +2313,30 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Morceau, « Fin »
 - Gestes : Nommer une piste « Montée », y écrire une mélodie de quatre notes, ajouter une « Fin ».
 - Vu : Dans la « Fin », la mélodie n’est plus là : une seule note à la place.
-- Cause : `project-model/.../PartIntents.kt:342` (`withEnding`) prend pour la montée de l’assistant toute piste de ce nom (`TrackRoles.kt:56`, `riserTrackId`) et remplace ses notes.
-- Acceptation : La « Fin » garde les notes d’une piste écrite par l’utilisateur, quel que soit son nom.
-- Test rouge : `Cherche18RythmeModelNomsTest#aMelodyCalledMonteeIsKeptInTheEnding` (témoin : `#control_aMelodyIsKeptInTheEnding`)
+- Cause : `project-model/.../PartIntents.kt:342` (`withEnding`) prend pour la montée de l’assistant toute piste de ce nom (`TrackRoles.kt:56`, `riserTrackId`) et remplace ses notes. Le nom reste reconnu exprès pour les anciens projets (`docs/DECISIONS.md:264`), pas pour effacer une mélodie.
+- Acceptation : La « Fin » garde la mélodie écrite sur une piste nommée « Montée » ; la montée de l’assistant, même dans un ancien projet où elle porte ce nom, garde son effet.
+- Test rouge : `Cherche18RythmeModelNomsTest#aMelodyCalledMonteeIsKeptInTheEnding` (témoins : `#control_aMelodyIsKeptInTheEnding`, `#control_theAssistantsOldRiserStillHitsInTheEnding`)
 
 ### C18-rythme-296 (détail) Une piste « Basson » est prise pour une basse
 - Écran : Clavier et morceau
-- Gestes : Nommer une piste « Basson » et y jouer une mélodie.
-- Vu : L’appli la traite en basse : par exemple l’« Énergie » 1 la coupe avec les basses.
+- Gestes : Nommer une piste « Basson », y jouer une mélodie aiguë ; mettre l’« Énergie » d’une partie à 2, ou ajouter une « Fin ».
+- Vu : L’appli la traite en basse : l’« Énergie » 2 la laisse jouer alors qu’elle coupe les mélodies, et la « Fin » la coupe alors qu’elle garde les mélodies.
 - Cause : `project-model/.../TrackRoles.kt:25` (`isBassName`) : tout nom qui contient « bass » est une basse.
-- Acceptation : Une piste nommée « Basson » n’est pas traitée comme une basse.
-- Test rouge : `Cherche18RythmeModelNomsTest#aBassoonIsNotABass` (témoin dans le même test : « Basse FM »)
+- Acceptation : Une piste « Basson » qui ne joue pas dans le grave est traitée comme une mélodie, pas comme une basse.
+- Test rouge : `Cherche18RythmeModelNomsTest#aBassoonIsTreatedAsAMelody` (témoin : `#control_aCelloIsTreatedAsAMelody`)
 
 ### C18-rythme-297 (gêne) L’enregistrement des courbes laissé allumé en Pro continue en Mode simple, sans un mot
 - Écran : Mix du Mode simple
-- Gestes : En Pro, allumer « Enregistrer » dans « Courbes » ; passer en Mode simple ; lancer la lecture et bouger le volume de « Batterie ».
-- Vu : Le geste crée une courbe de volume. Rien en Mode simple ne dit qu’on enregistre, ne montre la courbe ni ne permet de l’effacer ou d’éteindre l’enregistrement.
-- Cause : `rhythm/RhythmViewModel.kt:6468` (`recordAutomation`) ne regarde que `_automationRecord`, que seuls `:6329`, `:9863` et `:9897` changent ; le bouton n’existe qu’en Pro (`mixer/AutomationCard.kt:429`).
+- Gestes : En Pro, allumer « Enregistrer » dans « Courbes » ; passer en Mode simple sans fermer l’appli ; lancer la lecture et bouger le volume de « Batterie ».
+- Vu : Le geste crée une courbe de volume. Rien sur l’écran du Mix simple ne dit qu’on enregistre, ne montre la courbe ni ne permet de l’effacer autrement que par « Annuler », ou d’éteindre l’enregistrement.
+- Cause : `rhythm/RhythmViewModel.kt:6469` (`recordAutomation`) ne regarde que `_automationRecord`, que seuls `:6329`, `:9863` et `:9897` changent ; le bouton n’existe qu’en Pro (`mixer/AutomationCard.kt:429`).
 - Acceptation : En Mode simple, bouger un volume n’écrit jamais de courbe ; ou alors l’enregistrement se voit et s’éteint sur place.
 - Test rouge : `Cherche18RythmeModesTest#theModeSimpleDoesNotRecordCurvesItCannotShow` (témoins : `#control_theModeProRecordsTheFader`, `#control_theModeSimpleRecordsNothingByItself`)
 
 ### C18-rythme-298 (détail) « Nouveau son » est annoncé sur une piste gelée, alors que le morceau garde l’ancien
-- Écran : Clavier, « Mes pistes »
+- Écran : Clavier, choix du son
 - Gestes : Geler un instrument, lui choisir un autre son, écouter le morceau.
-- Vu : L’appli dit « Nouveau son : … » mais le morceau joue toujours l’audio gelé avec l’ancien son.
+- Vu : L’appli dit « Nouveau son : … » mais le morceau joue toujours l’audio gelé avec l’ancien son. Seul le menu de la piste le dit ensuite (« Dégeler (le morceau a changé depuis le gel) », `synth/TrackBar.kt:250`), rien au moment du geste.
 - Cause : `rhythm/RhythmViewModel.kt:9773` (`applySynthPreset`) ne regarde pas `Freeze.isFrozen` ; `editNotes` (`:8224`) le fait. `docs/DECISIONS.md:489` : une piste gelée ne se modifie pas. Voisins : 113, 160.
 - Acceptation : Changer le son d’une piste gelée est refusé, ou le message dit que le morceau garde l’ancien son tant qu’on ne dégèle pas.
 - Test rouge : `Cherche18RythmeModesTest#aNewSoundOnAFrozenTrackSaysTheSongKeepsTheOldOne` (témoin : `#control_aNewSoundIsSaid`)

@@ -135,7 +135,7 @@ class RepT17PadliveStillPadsTest {
             compose.mainClock.advanceTimeByFrame()
             compose.waitForIdle()
             heights += padsNow()[0].height
-            line += node("padlive_two_takes") != null
+            line += node("padlive_two_takes")?.layoutInfo?.isPlaced == true
         }
         compose.mainClock.autoAdvance = true
         assertTrue("« Plus » took room from the pads: $open, then $heights", heights.last() > open)

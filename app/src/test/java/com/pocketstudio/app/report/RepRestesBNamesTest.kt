@@ -128,6 +128,15 @@ class RepRestesBNamesTest {
         )
     }
 
+    /** The description of a sound to generate can hold a line break (its field takes several lines). */
+    @Test
+    fun aDescriptionOnTwoLinesStaysOnThePhone() {
+        assertEquals(
+            "Génération : «…», 8 s en 40 s\nMoteur : arrêt net",
+            LogTail.forPublicIssue("Génération : « warm pad\n$MARK », 8 s en 40 s\nMoteur : arrêt net"),
+        )
+    }
+
     /** The two download messages are logged in the language of the interface, each with its own quote marks. */
     @Test
     fun theTranslatedLinesLoseTheirNamesToo() {

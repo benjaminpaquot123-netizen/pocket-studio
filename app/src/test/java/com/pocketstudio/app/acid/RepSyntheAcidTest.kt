@@ -54,7 +54,7 @@ class RepSyntheAcidTest {
         val dir = System.getenv("REP_SYNTHE_SHOTS") ?: return
         java.io.File(dir, name).outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
-    private fun idle() = repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(80)); compose.waitForIdle() }
+    private fun idle() = repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(80)); compose.mainClock.advanceTimeBy(80); compose.waitForIdle() }
 
     private fun show(simple: Boolean = false) {
         compose.setContent {

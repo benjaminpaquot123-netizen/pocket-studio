@@ -48,6 +48,8 @@ class V36PadChangeSoundTest {
         assertTrue("Pad Live opens", shell.reached(30_000) { shell.has("padlive_more") })
         shell.idle(600)
         val pad = 1
+        // T17-29: during « Préparation… », the pad waits for the ready-to-play sounds.
+        assertTrue("the pads are ready", shell.reached(30_000) { !h.vm.liveStarting.value })
         // The test's machine makes no built-in sound: pad 1 first gets one of the user's own, by its « + ».
         compose.runOnIdle { h.vm.clearLive(pad) }
         assertTrue("the pad is empty", shell.reached(5_000) { h.vm.project.value.live.at(pad) == null })

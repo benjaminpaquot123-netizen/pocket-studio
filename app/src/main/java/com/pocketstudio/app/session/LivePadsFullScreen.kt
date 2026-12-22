@@ -291,13 +291,7 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
                             Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
                             Text(" " + tr("Garder"), maxLines = 1)
                         }
-                        androidx.compose.material3.OutlinedButton(
-                            onClick = { actions.clear(pad); close() },
-                            modifier = Modifier.weight(1f).testTag("live_chooser_clear"),
-                        ) {
-                            Icon(Icons.Filled.Delete, contentDescription = null)
-                            Text(" " + tr("Vider"), maxLines = 1)
-                        }
+                        ClearPadButton(pad, Modifier.weight(1f).testTag("live_chooser_clear")) { actions.clear(pad); close() }
                     }
                 }
             }

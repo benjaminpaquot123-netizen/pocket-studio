@@ -433,7 +433,9 @@ internal fun ChallengePanel(
             else -> null
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(max = 48.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f))) {
+            // LP-PETITS: with a large text, two lines of 10 sp whole in Arabic too (its lines are the tallest).
+            val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            Column(Modifier.weight(1f).heightIn(max = if (fontScale > 1f) 60.dp * fontScale else 50.dp)) {
                 Text(
                     c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
                     color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_challenge_title"),
@@ -444,7 +446,7 @@ internal fun ChallengePanel(
                 if (c != null && played != null && Math.round(screenBpm) != Math.round(played)) {
                     com.pocketstudio.ui.FitText(
                         tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (ui is ChallengeUi.Ready) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
-                        Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 16.sp), color = Neon.TextSecondary, maxLines = 2, min = 8.sp,
+                        Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 2, min = 10.sp,
                     )
                 }
             }
@@ -466,6 +468,28 @@ internal fun ChallengePanel(
             line, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }.testTag("padlive_challenge_line"),
         )
+        // T17-34: what to do next right under the words that ask for it, never under the fold.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            when (ui) {
+                is ChallengeUi.Ready -> {
+                    ChallengeButton(Icons.AutoMirrored.Filled.VolumeUp, tr("Écouter"), "padlive_challenge_listen", Modifier.weight(1f), main = true, onClick = actions.listen)
+                    ChallengeButton(androidx.compose.material.icons.Icons.Filled.TouchApp, tr("À moi !"), "padlive_challenge_go", Modifier.weight(1f), onClick = actions.yourTurn)
+                }
+                is ChallengeUi.Listening -> ChallengeButton(androidx.compose.material.icons.Icons.Filled.TouchApp, tr("À moi !"), "padlive_challenge_go", Modifier.weight(1f), onClick = actions.yourTurn)
+                is ChallengeUi.YourTurn -> {
+                    ChallengeButton(Icons.AutoMirrored.Filled.VolumeUp, tr("Réécouter"), "padlive_challenge_listen", Modifier.weight(1f), onClick = actions.listen)
+                    // LP-24: yellow (and answering) only once a pad is hit; before, the try is still to play.
+                    ChallengeButton(androidx.compose.material.icons.Icons.Filled.Check, tr("J'ai fini"), "padlive_challenge_finish", Modifier.weight(1f), main = ui.taps > 0, enabled = ui.taps > 0, onClick = actions.finish)
+                }
+                is ChallengeUi.Done -> {
+                    ChallengeButton(Icons.Filled.Refresh, tr("Rejouer"), "padlive_challenge_again", Modifier.weight(1f), main = !ui.result.won, onClick = actions.again)
+                    if (ui.c.level < PadChallenge.LEVELS.size) {
+                        ChallengeButton(Icons.AutoMirrored.Filled.ArrowForward, tr("Défi suivant"), "padlive_challenge_next", Modifier.weight(1f), main = ui.result.won, onClick = actions.next)
+                    }
+                }
+                else -> Unit
+            }
+        }
         // F15-B, LP-35: a missed try says which hits were wrong, by their place in the rhythm and their pad (the red dots
         // alone did not say which pad, nor which moment).
         if (ui is ChallengeUi.Done) {
@@ -528,27 +552,6 @@ internal fun ChallengePanel(
             val record = best.getOrElse(ui.c.level - 1) { 0 }
             if (record > ui.result.stars) {
                 Text(tr("Ton record : %d sur 3", record), style = MaterialTheme.typography.labelMedium, color = Neon.Amber, modifier = Modifier.testTag("padlive_challenge_record"))
-            }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            when (ui) {
-                is ChallengeUi.Ready -> {
-                    ChallengeButton(Icons.AutoMirrored.Filled.VolumeUp, tr("Écouter"), "padlive_challenge_listen", Modifier.weight(1f), main = true, onClick = actions.listen)
-                    ChallengeButton(androidx.compose.material.icons.Icons.Filled.TouchApp, tr("À moi !"), "padlive_challenge_go", Modifier.weight(1f), onClick = actions.yourTurn)
-                }
-                is ChallengeUi.Listening -> ChallengeButton(androidx.compose.material.icons.Icons.Filled.TouchApp, tr("À moi !"), "padlive_challenge_go", Modifier.weight(1f), onClick = actions.yourTurn)
-                is ChallengeUi.YourTurn -> {
-                    ChallengeButton(Icons.AutoMirrored.Filled.VolumeUp, tr("Réécouter"), "padlive_challenge_listen", Modifier.weight(1f), onClick = actions.listen)
-                    // LP-24: yellow (and answering) only once a pad is hit; before, the try is still to play.
-                    ChallengeButton(androidx.compose.material.icons.Icons.Filled.Check, tr("J'ai fini"), "padlive_challenge_finish", Modifier.weight(1f), main = ui.taps > 0, enabled = ui.taps > 0, onClick = actions.finish)
-                }
-                is ChallengeUi.Done -> {
-                    ChallengeButton(Icons.Filled.Refresh, tr("Rejouer"), "padlive_challenge_again", Modifier.weight(1f), main = !ui.result.won, onClick = actions.again)
-                    if (ui.c.level < PadChallenge.LEVELS.size) {
-                        ChallengeButton(Icons.AutoMirrored.Filled.ArrowForward, tr("Défi suivant"), "padlive_challenge_next", Modifier.weight(1f), main = ui.result.won, onClick = actions.next)
-                    }
-                }
-                else -> Unit
             }
         }
     }

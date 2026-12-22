@@ -1,1 +1,7 @@
-{}
+{
+  "Pad %s vidé": "Pad %s svuotato",
+  "Pads du pack %1$s · retiré aussi : %2$s": "Pad del pack %1$s · tolto anche: %2$s",
+  "Une prise faite avec « Enregistrer ce que je joue » est sur son pad ou dans sa brique.": "Una ripresa fatta con “Registra quello che suono” è sul suo pad o nel suo blocco.",
+  "Vider ?": "Svuotare?",
+  "● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique": "● REC: la tua performance, in Brano · Sotto: il tuo loop, su un pad o in un blocco"
+}

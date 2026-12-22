@@ -6,7 +6,7 @@ Relecteurs : deux sous-agents neufs, qui n'ont pas écrit le code, en lecture se
 
 | N° | Gravité | Constat | État |
 |---|---|---|---|
-| 1 | grave | L'onglet Mix arabe renommé « المزج » alors que le tuto envoie vers « المكس ». | défait, `18251c9a` ; le changement revient à REP-TUTO-3 |
+| 1 | grave | L'onglet Mix arabe renommé « المزج » alors que le tuto envoie vers « المكس ». | corrigé en 18251c9a (mot d'origine remis ; `Tour9L5bTutoWordsTest` et `T11T2TextsTest` verts) ; le changement de mot revient à REP-TUTO-3 |
 | 2 | moyen | `LexiconWordsTest` et `Tour9L5bTutoCapturesTest` attendent « المكس ». | noté dans les décisions, pour REP-TUTO-3 |
 | 3 | moyen | Lignes « tests », « fichiers », « chemin » absentes du rapport. | ajoutées, `7015aced` |
 | 4 | mineur | Nappe encore « باد » en arabe hors des textes repris. | non pris, hors fiche |

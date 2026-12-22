@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongVersion
 import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.songBars
 import com.pocketstudio.ui.MonoStyle
@@ -41,12 +42,19 @@ import com.pocketstudio.ui.Neon
 /** One line of « Versions du morceau »: its title (when and why it was put aside) and its size. */
 data class VersionRow(val title: String, val detail: String)
 
-/** The clock time of [at] (« 14:32 »), with the day when it is not today (« 23/10 14:32 »). */
+/** The clock time of [at] (« 14:32 »), with the day when it is not today (« 23/10 14:32 »), in the language's own order (REV-L530, as `shortDate`). */
 fun versionTime(at: Long, now: Long = System.currentTimeMillis()): String {
     val locale = I18n.lang.locale
     val day = java.text.SimpleDateFormat("yyyyMMdd", locale)
     val sameDay = day.format(java.util.Date(at)) == day.format(java.util.Date(now))
-    return java.text.SimpleDateFormat(if (sameDay) "HH:mm" else "dd/MM HH:mm", locale).format(java.util.Date(at))
+    val date = when (I18n.lang) {
+        Lang.NL -> "dd-MM"
+        Lang.DE, Lang.PL, Lang.TR -> "dd.MM"
+        Lang.JA, Lang.ZH_CN -> "MM/dd"
+        Lang.KO -> "MM. dd."
+        else -> "dd/MM"
+    }
+    return java.text.SimpleDateFormat(if (sameDay) "HH:mm" else "$date HH:mm", locale).format(java.util.Date(at))
 }
 
 /** The rows of the journal, newest first, for project [p]. */
@@ -100,7 +108,7 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Versions du morceau"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            TextButton(onClick = actions.close, modifier = Modifier.testTag("versions_close")) { Text(tr("Fermer")) }
+            TextButton(onClick = actions.close, modifier = Modifier.testTag("versions_close")) { Text(tr("Fermer"), color = Neon.TextPrimary) }
         }
         Text(
             tr("Chaque prise Live crée une nouvelle version : l'ancienne reste ici. « Ramener » la remet et garde celle en cours à sa place."),
@@ -145,7 +153,7 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
                     }
                 }
                 val buttons = @Composable {
-                    OutlinedButton(onClick = { actions.restore(i) }, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.Cyan), modifier = Modifier.heightIn(min = 48.dp).testTag("version_restore_$i")) { Text(ramener, maxLines = 1) }
+                    OutlinedButton(onClick = { actions.restore(i) }, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.heightIn(min = 48.dp).testTag("version_restore_$i")) { Text(ramener, maxLines = 1) }
                     IconButton(onClick = { actions.drop(i) }, modifier = Modifier.testTag("version_drop_$i")) {
                         Icon(Icons.Filled.Close, contentDescription = tr("Oublier cette version"))
                     }

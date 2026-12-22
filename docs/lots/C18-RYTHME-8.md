@@ -2,13 +2,13 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-rythme-8`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`. Les lignes citées sont celles du code figé `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` : les retrouver par le nom de la fonction.
-Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (c8640b0d) et partir d'eux.
+Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (94f53f64) et partir d'eux.
 **Après :** C18-RYTHME-1 (fichiers communs) ; C18-RYTHME-7 (fichiers communs) ; REP-ASSISTANT (StarterWizard) ; REP-MOTS (TrackAdd) ; REP-RVM (RhythmViewModel) ; REP-SYNTHE (SynthScreen) ; REP-T17-ANNULER (RhythmViewModel) ; REP-T17-PARTAGE (RhythmViewModel) ; REP-T17-PRISES (RhythmViewModel) ; REP-T17-SONS (StarterWizard). Un lot déjà entré ne compte plus.
 
 ## Défauts, dans l'ordre (rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
 1. **C18-rythme-49** (gêne) L'appli refuse avant d'ouvrir le micro et dit pourquoi. Où : RVM:8161, 8170 ne regardent rien ; le refus n'est qu'en RVM:8221-8227. Les boutons restent actifs (SynthScreen.kt:374, TranscribeCard.kt:65-69). Test : `Cherche18RythmeAudioTest#notesFromAudioOnAFrozenTrackAreRefusedAtOnce`.
 2. **C18-rythme-50** (gêne) « Réessayer » rouvre la banque déjà là. Où : RVM:7694-7700 ; `instruments/InstrumentPanel.kt:147-150`. Test : `Cherche18RythmeAudioTest#tryingAgainAfterALackOfMemoryDoesNotDownloadAgain`.
-3. **C18-rythme-51** (gêne) Chaque banque montre son propre état. Où : `openLibrary` (RVM:7658-7692) rend la main pendant Loading et n'écrit Ready que si `_bankId` est resté le même ; les banques restent touchables (InstrumentPanel.kt vers 120-126). Test : `Cherche18RythmeAudioTest#aBankChosenWhileAnotherOpensShowsItsOwnState`.
+3. **C18-rythme-51** (gêne) Chaque banque montre son propre état. Où : `openLibrary` (RVM:7658-7692) rend la main pendant Loading et n'écrit Ready que si `_bankId` est resté le même ; les banques restent touchables (InstrumentPanel.kt vers 120-126). Test : `Cherche18RythmeAudioTest#aBankChosenWhileAnotherOpensShowsItsOwnState`. Les autres banques ne répondent pas non plus pendant un téléchargement (RVM:7651) : lu, non joué.
 4. **C18-rythme-52** (gêne) Le panneau montre la banque de l'instrument joué. Où : RVM:7577. Test : `Cherche18RythmeAudioTest#theBankShownIsTheOneTheTrackPlays`.
 5. **C18-rythme-53** (gêne) Toucher « Instruments réels » montre leur liste. Où : `InstrumentPanel.kt:103-107` et `:113` : la liste n'est montrée que sans instrument de banque. Test : `Cherche18RythmeEcransTest#realInstrumentsAreShownFromATrackPlayingABank`.
 6. **C18-rythme-54** (gêne) Le panneau montre la source de la piste choisie. Où : `InstrumentPanel.kt:87` : choix gardé sans lien avec la piste (appel : `synth/SynthScreen.kt:562`). Test : `Cherche18RythmeEcransTest#anotherTracksOwnSourceIsShown`.

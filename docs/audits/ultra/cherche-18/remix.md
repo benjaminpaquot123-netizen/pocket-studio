@@ -1470,6 +1470,14 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand une chanson joue dans mon morceau ouvert, la poubelle me le nomme une seule fois. »
 - Test : `Cherche18RemixPoubelleTest#theOpenProjectIsNamedOnce` (témoin vert : `#aSongPlayedByOneProjectNamesIt`).
 
+### C18-remix-206 (gêne) : un bout déplacé après la fin d'une chanson finie reste muet
+
+- Écran : Morceau, ligne d'une piste de la chanson. Gestes : la chanson du Remix a fini, la musique continue ; appui long sur la ligne, « Déplacer ce bout d'une mesure plus tard », autant de fois qu'il faut pour que le bout soit devant la musique.
+- On voit : la frise montre le bout plus loin, la musique passe dessus et on n'entend rien. Contournement : arrêter, puis relancer.
+- Cause : `engine/src/main/cpp/core/StemPlayer.cpp:472` a arrêté la chanson et sa place n'avance plus ; `:318-336` (`commitClips`) ne change ensuite que l'endroit de la fin ; la chanson renvoyée par `rhythm/RhythmViewModel.kt:6639` (`pushRemix`) est ignorée, c'est la même (`StemPlayer.cpp:187`).
+- Acceptation : « Quand je déplace un bout de la chanson plus loin que l'endroit où est la musique, je l'entends quand elle y arrive, même si la chanson avait fini. »
+- Test : `engine/host-tests/cherche18_remix_bout_apres_fin.cpp` (mesure à lancer seule, commande en tête : 0,000 ; témoin vert dans la même mesure : le même geste avant la fin, 0,050)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

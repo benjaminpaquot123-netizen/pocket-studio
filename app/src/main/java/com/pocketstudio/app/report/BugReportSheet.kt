@@ -104,7 +104,7 @@ class BugReportUi(
     val shots: List<ShotUi> = emptyList(),
     val maxShots: Int = BugReportViewModel.MAX_ADDED,
     val attachProject: Boolean = false,
-    /** The open project's name (null: none, no « Joindre le projet »). */
+    /** The open project's name (null: none, no « Joindre le morceau »). */
     val projectName: String? = null,
     /** Reporting the previous session's crash. */
     val crash: Boolean = false,
@@ -203,7 +203,7 @@ fun BugReportContent(ui: BugReportUi, actions: BugReportActions, modifier: Modif
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         ui.projectName?.let { name ->
-            SwitchRow(tr("Joindre le projet"), tr("« %s » : le fichier du morceau, sans ses sons", name), ui.attachProject, actions.setAttachProject, "bug_attach_project")
+            SwitchRow(tr("Joindre le morceau"), tr("« %s » : le fichier du morceau, sans ses sons", name), ui.attachProject, actions.setAttachProject, "bug_attach_project")
         }
         // What leaves the phone, said plainly before anything does.
         Column(
@@ -381,11 +381,11 @@ fun bugSummary(s: BugReportState, projectName: String?): List<String> = buildLis
         },
     )
     // Always in report.md, ticked or not: said plainly.
-    if (projectName != null) add(tr("Le nom et les réglages du projet ouvert (style, tempo, position)"))
+    if (projectName != null) add(tr("Le nom et les réglages du morceau ouvert (style, tempo, position)"))
     if (s.crash != null) add(tr("Le rapport du plantage de la dernière fois"))
     val shots = (if (s.attachAuto && s.autoShot != null) 1 else 0) + s.shots.size
     if (shots > 0) add(tr("Captures d'écran : %d", shots))
-    if (s.attachProject && projectName != null) add(tr("Le projet « %s » (sans ses sons)", projectName))
+    if (s.attachProject && projectName != null) add(tr("Le morceau « %s » (sans ses sons)", projectName))
 }
 
 /**

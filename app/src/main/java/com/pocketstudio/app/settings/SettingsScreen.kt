@@ -146,6 +146,13 @@ fun SettingsScreen(s: AppSettings, version: String, actions: SettingsActions) {
                     }
                 }
             }
+            // T18-LICENCES: the open source bricks and their licences, over the settings; ← comes back here.
+            var licences by rememberSaveable { mutableStateOf(false) }
+            OutlinedButton(onClick = { licences = true }, modifier = Modifier.fillMaxWidth().testTag("open_licenses")) { Text(tr("Licences")) }
+            if (licences) com.pocketstudio.ui.ScaledDialog(
+                onDismissRequest = { licences = false },
+                properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+            ) { com.pocketstudio.app.licenses.LicensesScreen(onBack = { licences = false }) }
             // F57, LP-75: the reset asks first, then says what went back to its default and what stayed.
             var asking by rememberSaveable { mutableStateOf(false) }
             var done by rememberSaveable { mutableStateOf(false) }

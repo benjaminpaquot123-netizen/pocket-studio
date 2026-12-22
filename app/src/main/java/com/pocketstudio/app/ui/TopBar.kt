@@ -695,17 +695,20 @@ private fun SceneChip(scene: SceneChipUi, full: Boolean, maxWidth: Dp, actions: 
                 .border(1.dp, Neon.Cyan.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
                 .clickable(role = Role.Button, onClickLabel = tr("Changer de partie")) { open = true }
                 .semantics { contentDescription = tr("Partie en cours : %s. Toucher pour changer de partie.", title) }
-                .padding(start = 10.dp, end = 4.dp)
+                // The letter alone in its 52 dp: less air around it and a smaller arrow, for a whole letter at 200 % (TUTOB-63).
+                .padding(start = if (full) 10.dp else 8.dp, end = if (full) 4.dp else 2.dp)
                 .spot("top_scene", tr("Partie modifiée"))
                 .testTag("top_scene"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 if (full) title else letter,
-                style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan,
+                // The letter's line no taller than the 36 dp chip at 200 % (20 sp were 40 dp: never whole).
+                style = MaterialTheme.typography.labelLarge.let { if (full) it else it.copy(lineHeight = 1.15.em) }, fontWeight = FontWeight.Bold, color = Neon.Cyan,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).testTag("top_scene_text"),
+                autoSize = if (full) null else com.pocketstudio.ui.WholeWordsAutoSize(neverUnder11(), MaterialTheme.typography.labelLarge.fontSize),
             )
-            Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(if (full) 20.dp else 18.dp))
         }
         ScaledDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.testTag("scene_menu")) {
             Text(

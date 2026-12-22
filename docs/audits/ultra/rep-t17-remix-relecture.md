@@ -1,3 +1,7 @@
+relu : 3904819194b386e0885b607e9ddd942c1b3bdc9c
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : seule une fusion de l'intégration (textes) est venue depuis 55af6ebb. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
 relu : 55af6ebbd8f231291a9cb764f67f8d9c9c5a77a8
 
 # Relecture neuve : lot REP-T17-REMIX

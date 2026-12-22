@@ -46,7 +46,7 @@ object LogTail {
     /** kotlinx.serialization copies the input it choked on (a project's JSON: track and song names). */
     private val jsonInput = Regex("(JSON input:)[^\\n]*")
     /** The end of a file's name that [path] left behind: it stops at a comma or a bracket, which a name can hold. */
-    private val pathRest = Regex("<chemin>[,;()\\[\\]][^\\n:]*?\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz)\\b", RegexOption.IGNORE_CASE)
+    private val pathRest = Regex("<chemin>[,;()\\[\\]][^\\n:]*?\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b", RegexOption.IGNORE_CASE)
     /** The packs a download could not bring, in brackets before « touche … », in any language ([quotedName] already cut). */
     private val packsMissing = Regex("([;；؛。][^(（\\n]*[(（])[^\\n]*([)）]\\s?[:：][^\\n«]*«…»)")
 
@@ -90,11 +90,14 @@ object LogTail {
      * shared bug report (.zip sent to someone on purpose) keeps the names.
      */
     fun forPublicIssue(text: String): String {
-        val quoted = redact(text)
+        // The lines first, as written: [redact] cuts from a « ? » on, the end of a line's name with it.
+        val quoted = redact(withoutNames(text))
             .replace(pathRest, "<chemin>")
             .replace(quotedName, "«…»")
             .replace(jsonInput, "$1 …")
             .replace(packsMissing, "$1…$2")
-        return namedLines.fold(quoted) { t, line -> t.replace(line, "$1…") }
+        return withoutNames(quoted)
     }
+
+    private fun withoutNames(text: String) = namedLines.fold(text) { t, line -> t.replace(line, "$1…") }
 }

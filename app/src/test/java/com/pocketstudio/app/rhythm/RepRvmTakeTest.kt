@@ -78,4 +78,30 @@ class RepRvmTakeTest {
         vm.undo()
         assertEquals("a redone edit is no take", tr("Annulé : %s", tr("le tempo")), vm.undoneSaid)
     }
+
+    @Test
+    fun stoppingATakeThatStartedTheMusicStopsTheMusicToo() {
+        val vm = vm()
+        assertFalse(vm.transport.value.playing)
+        vm.recordTake(TakeSource.KEYS)
+        assertTrue(vm.transport.value.playing)
+        vm.play(60, 1.0, 2.0)
+        vm.recordTake(TakeSource.KEYS)
+        assertFalse("the take ended", vm.recording.value)
+        assertFalse("the music it started too, in one gesture", vm.transport.value.playing)
+        assertEquals("the take is kept", 1, vm.project.value.synthNotes.notes.size)
+    }
+
+    @Test
+    fun stoppingATakeOverMyMusicLetsItPlay() {
+        val vm = vm()
+        vm.togglePlay()
+        assertTrue(vm.transport.value.playing)
+        vm.recordTake(TakeSource.KEYS)
+        vm.play(60, 1.0, 2.0)
+        vm.recordTake(TakeSource.KEYS)
+        assertFalse(vm.recording.value)
+        assertTrue("music already playing goes on", vm.transport.value.playing)
+        vm.togglePlay()
+    }
 }

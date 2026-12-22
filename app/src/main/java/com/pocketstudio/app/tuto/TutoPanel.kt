@@ -1,6 +1,7 @@
 package com.pocketstudio.app.tuto
 
 import androidx.compose.animation.animateContentSize
+import com.pocketstudio.ui.scrollHintItem
 import com.pocketstudio.model.i18n.inSentence
 import com.pocketstudio.model.tuto.TutoNeed
 import com.pocketstudio.app.guide.guideEdge
@@ -40,6 +41,7 @@ import androidx.compose.foundation.rememberScrollState
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -424,8 +426,8 @@ fun TutoBanner(modifier: Modifier = Modifier) {
  * The tutorial's line over the drum grid (testers, lot « tuto 5 »), always there while the tutorial
  * runs: « Mesure 1/2 », then, on the line nearest the cells, « Caisse · encore 2 cases » on this page,
  * and « Mesure 2 · 3 cases → » when they are on another page (a touch goes there: the page never turns
- * by itself), what the screen just changed (« Caisse · → Charley »), and « Copier » when it is the next
- * thing to do. Its words wrap rather than being cut (tour 9, F048 and F050). [toPad]: the step's cells are on
+ * by itself), what the screen just changed (« Caisse · → Charley »), and « Copier sur les mesures suivantes »
+ * when it is the next thing to do. Its words wrap rather than being cut (tour 9, F048 and F050). [toPad]: the step's cells are on
  * another pad than the one shown: its name and « → », one touch shows it (tour 9, F054).
  * Nothing of it over the cells.
  */
@@ -443,7 +445,8 @@ fun TutoGridLine(
         here > 0 -> trCount(here, "Encore %d case en pointillé ici", "Encore %d cases en pointillé ici")
         // REP-TUTO-2, T12-09: nothing left here, only a button said what comes next: said in words too, in the button's order.
         toPad != null -> tr("La suite est sur %s", toPad.first)
-        copy != null -> tutoMotifDone()
+        // REP-TUTO-5, T12-15: the button beside it bears the step's own words: the line no longer quotes a shorter name.
+        copy != null -> tr("Motif posé !")
         elsewhere != null -> tr("La suite est dans la mesure %d", elsewhere.first + 1)
         else -> null
     }
@@ -481,7 +484,8 @@ fun TutoGridLine(
                     Text(toPad.first + " →", color = Neon.Amber, fontWeight = FontWeight.Bold)
                 }
                 copy != null -> Button(onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_grid_copy").then(copyInSight())) {
-                    Text(tr("Copier"), maxLines = 1)
+                    // REP-TUTO-5, T12-15 (seat ja: « コピー » read beside « 次の小節にコピー » in the step): the name the step says.
+                    Text(tr("Copier sur les mesures suivantes"), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
                 // Tour 9 F046: the other bars' cells said from the start, not only once this page is done.
                 elsewhere != null -> TextButton(onClick = { go(elsewhere.first) }, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_bar_go")) {
@@ -1162,7 +1166,8 @@ fun TutoPanel(
                 }
                 // Tour 6 (N22): a bare list icon was not read as the chapters (seat ja took the ← arrow): its name under it,
                 // whole on one line (never cut), folded or not. At most [CHAPTERS_WIDTH] wide (the list icon's 48 dp and the
-                // school icon's 30): a longer word (« Hoofdstukken », 130 %) a little smaller, never wider.
+                // school icon's 30): a longer word (« Hoofdstukken », 130 %) a little smaller, never wider. TUTOA-38, settled: the
+                // same size as the other languages would take 18 to 50 dp from the chapter's title; the whole word and the title win.
                 Column(
                     Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp, max = CHAPTERS_WIDTH).clip(RoundedCornerShape(10.dp))
                         .clickable(onClickLabel = tr("Chapitres"), role = androidx.compose.ui.semantics.Role.Button, onClick = actions.chapters)
@@ -2416,11 +2421,24 @@ fun TutoChooser(
             Text(tr("Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
         Text(tr("Choisis ton style"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            val (ready, soon) = StarterWizard.STYLES.partition { it.id in TutoCourse.STYLES }
-            ready.forEach { s ->
+        // REP-TUTO-5, T17-77 (« je ne trouve pas Trap »): the list says how much is left below, and one touch on a family
+        // (the « Nouveau morceau » page's own) leaves only its styles.
+        val (ready, soon) = StarterWizard.STYLES.partition { it.id in TutoCourse.STYLES }
+        var family by rememberSaveable { mutableStateOf<String?>(null) }
+        val hint = com.pocketstudio.ui.rememberScrollHint()
+        androidx.compose.runtime.LaunchedEffect(family) { hint.scroll.scrollTo(0) }
+        com.pocketstudio.ui.ScrollHintBox(hint, Modifier.weight(1f)) { Column(Modifier.fillMaxWidth().verticalScroll(hint.scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                (listOf(null) + StarterWizard.FAMILIES.filter { f -> ready.any { it.family == f } }).forEach { f ->
+                    androidx.compose.material3.FilterChip(
+                        selected = family == f, onClick = { family = f }, label = { Text(tr(f ?: "Tous")) },
+                        modifier = Modifier.testTag("tuto_family_${f ?: "all"}"),
+                    )
+                }
+            }
+            ready.filter { family == null || it.family == family }.forEach { s ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.Cyan.copy(alpha = 0.18f)).border(1.5.dp, Neon.Cyan, RoundedCornerShape(14.dp))
+                    Modifier.scrollHintItem(hint).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.Cyan.copy(alpha = 0.18f)).border(1.5.dp, Neon.Cyan, RoundedCornerShape(14.dp))
                         .clickable { start(s.id, level) }.padding(14.dp).testTag("tuto_style_${s.id}"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -2432,11 +2450,11 @@ fun TutoChooser(
                 }
             }
             // Every style with its course: no « Bientôt » line.
-            if (soon.isNotEmpty()) {
+            if (soon.isNotEmpty() && family == null) {
                 Text(tr("Bientôt pour les autres styles"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, modifier = Modifier.padding(top = 6.dp).testTag("tuto_soon"))
                 Text(soon.joinToString(" · ") { tutoText(it.name) }, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary.copy(alpha = 0.7f))
             }
-        }
+        } }
     }
 }
 
@@ -2595,8 +2613,14 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
         // « Fermer » had to be guessed: the key asked for is said reached, and the way back to the course is one big button.
         // Tour 9, F018 (t9-11: « la feuille a sauté vers le haut après « G »): the place of « Réussi ! » is kept from the
         // start (drawn only once reached, nothing to read or touch before), so the chips stay under the finger.
+        // REP-TUTO-5, TUTOB-39 (Korean, a low screen): the way back was drawn under the sheet's edge, nothing said so: once
+        // reached it comes into sight whole. Already in sight: nothing moves.
+        val wayBack = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        androidx.compose.runtime.LaunchedEffect(reached) {
+            if (reached) { androidx.compose.runtime.withFrameNanos { }; wayBack.bringIntoView() }
+        }
         Column(
-            Modifier.fillMaxWidth().alpha(if (reached) 1f else 0f).then(if (reached) Modifier else Modifier.clearAndSetSemantics {}),
+            Modifier.fillMaxWidth().bringIntoViewRequester(wayBack).alpha(if (reached) 1f else 0f).then(if (reached) Modifier else Modifier.clearAndSetSemantics {}),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(

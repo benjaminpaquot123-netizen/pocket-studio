@@ -143,9 +143,9 @@ class RepTuto5PanelTest {
         assertTrue("${wrong.size}:\n" + wrong.take(20).joinToString("\n"), wrong.isEmpty())
     }
 
-    /** TUTOA-38: Dutch at 130 %: « Hoofdstukken » is written at the size « Kapitel » is, not smaller, and whole. */
+    /** TUTOA-38, settled: « Hoofdstukken » may be smaller than « Kapitel » (the title keeps its room), but it is whole and readable. */
     @Test
-    fun theChaptersLabelKeepsItsSizeInEveryLanguage() {
+    fun theChaptersLabelIsAWholeWordInEveryLanguage() {
         val chapters = TutoCourse.of("deep_house")!!.chaptersFor(TutoLevel.Facile)
         var scale by mutableStateOf(1f)
         var folded by mutableStateOf(false)
@@ -167,11 +167,14 @@ class RepTuto5PanelTest {
             compose.waitForIdle()
             val t = textsUnder("tuto_chapters").single().second
             val full = measurer.measure(t.layoutInput.text, t.layoutInput.style.copy(fontSize = 11.sp), softWrap = false, maxLines = 1, density = Density(t.layoutInput.density.density, 1f)).multiParagraph.intrinsics.maxIntrinsicWidth
-            // In sp of 100 %: labelSmall's 12, 15.6 from 130 % on (the label stops growing there).
+            // In sp of 100 % (labelSmall: 12).
             val drawn = 11f * t.multiParagraph.intrinsics.maxIntrinsicWidth / full
             val cut = t.multiParagraph.intrinsics.maxIntrinsicWidth > t.size.width + 1f
             println("CHAPTERS ${l.code} $f folded=$closed: ${read(t)} $drawn cut=$cut")
-            if (cut || drawn < 12f * minOf(f, 1.3f) - 0.5f) wrong += "${l.code} $f folded=$closed: « ${read(t)} » $drawn, cut $cut"
+            // Settled (docs/decisions/rep-tuto-5.md): the whole word and the title's room before the same size. Only
+            // « Hoofdstukken » is smaller at 100 %, and no language ever goes under 8.8 sp.
+            val least = if (f == 1f && l.code != "nl") 12f * 0.95f else 8.8f
+            if (cut || drawn < least) wrong += "${l.code} $f folded=$closed: « ${read(t)} » $drawn, cut $cut"
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }

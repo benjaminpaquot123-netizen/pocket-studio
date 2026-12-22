@@ -41,6 +41,10 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -139,9 +143,14 @@ class SpotRegistry {
     }
 
     /** Where control [id] is in the window (null: not on the screen). A [id] ending with « * » matches a prefix. */
-    fun find(id: String): Rect? {
+    fun find(id: String): Rect? = shown(id)?.rect
+
+    /** The words of control [id] (as [find] takes it); null: not on the screen, or without a name of its own. */
+    fun labelOf(id: String): String? = shown(id)?.label?.takeIf { it.isNotBlank() }
+
+    private fun shown(id: String): Spot? {
         val match = if (id.endsWith("*")) spots.entries.firstOrNull { it.key.startsWith(id.dropLast(1)) }?.value else spots[id]
-        return match?.rect?.takeIf { it.width > 1f && it.height > 1f }
+        return match?.takeIf { it.rect.width > 1f && it.rect.height > 1f }
     }
 
     /** The labelled controls on the screen now, with their words. */
@@ -615,11 +624,28 @@ fun SpotRingOverlay(registry: SpotRegistry, targets: List<String>) {
     var origin by remember { mutableStateOf(Offset.Zero) }
     androidx.compose.runtime.LaunchedEffect(targets) { revealAndCheck(registry, targets) }
     registry.version.intValue
-    val target = targets.firstNotNullOfOrNull { registry.find(it) }?.translate(-origin.x, -origin.y)
+    val lit = targets.firstOrNull { registry.find(it) != null }
+    val target = lit?.let { registry.find(it) }?.translate(-origin.x, -origin.y)
+    // REP-TUTO-5, TUTOA-55: the ring was only drawn: TalkBack says what it shows. The words come a few frames after their
+    // node: a polite region is read when it changes, not when it appears.
+    val words = lit?.let { id -> registry.labelOf(id)?.let { tr("Le tuto montre : %s", it) } ?: tr("Le contrôle à toucher est entouré.") }
+    var said by remember { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(words) {
+        repeat(RING_SAID_FRAMES) { androidx.compose.runtime.withFrameNanos { } }
+        said = words
+    }
     Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }) {
         com.pocketstudio.app.tuto.TutoSpotRing(target)
+        // One dp, without touches: it hides nothing of the control under the ring, from the finger or from TalkBack.
+        Box(
+            Modifier.offset { target?.let { androidx.compose.ui.unit.IntOffset(it.left.toInt(), it.top.toInt()) } ?: androidx.compose.ui.unit.IntOffset.Zero }.size(1.dp).testTag("tuto_spot_said")
+                .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite; said?.let { contentDescription = it } },
+        )
     }
 }
+
+/** Frames between the ring's node and its words (TalkBack's tree is read about every 100 ms). */
+private const val RING_SAID_FRAMES = 10
 
 /** The screen just opened may take a few frames to put its controls: tried this many times, this far apart. */
 private const val REVEAL_TRIES = 10

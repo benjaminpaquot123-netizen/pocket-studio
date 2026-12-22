@@ -2789,10 +2789,10 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Le même modèle sonne aussi fort quel que soit le son choisi juste avant.
 - Test rouge : `Cherche18RythmeGainPlaitsTest#aModelTappedAfterThePluckedBassDoesNotKeepItsCorrection` (témoin vert : après un son sans renfort)
 
-### C18-rythme-355 (grave) Un son joué « au clavier » joue deux octaves trop haut, puis saute au ■
+### C18-rythme-355 (grave) Un son joué « au clavier » joue deux octaves trop bas, puis saute au ■
 - Écran : Instruments (son au clavier)
-- Gestes : Poser une basse de sa bibliothèque « au clavier » sur une piste vide ; écrire des notes graves (autour de Do 2) ; ▶, puis ■, puis ▶.
-- Vu : La basse joue deux octaves au-dessus de ce que garde le projet ; au premier ■ (ou au ↶, à la réouverture, à l’export), elle change d’octave toute seule. Mesuré : note d’origine 33 dans le projet, 57 dans le moteur, puis 33 après ■.
+- Gestes : Poser une basse de sa bibliothèque « au clavier » sur une piste vide ; écrire des notes très graves (autour de Do 1) ; ▶, puis ■, puis ▶.
+- Vu : La basse joue deux octaves au-dessous de ce que garde le projet, presque inaudible ; au premier ■ (ou au ↶, à la réouverture, à l’export), elle remonte toute seule. Mesuré : note d’origine 33 dans le projet, 57 dans le moteur, puis 33 après ■ (plus la note d’origine est haute, plus le son est lu grave : `SampleInstrument.cpp:264`).
 - Cause : Chaque retouche recale la note d’origine du son par octaves (`PM/Project.kt:217`, `PM/Tracks.kt:295-311`), mais `editTrackNotes` (`RhythmViewModel.kt:8235-8242`) n’envoie que les notes, jamais le son (`pushSampled`, 3013-3020) ; ■ passe par `syncEngine()` (10685) qui l’envoie.
 - Acceptation : Le son qu’on entend en écrivant ses notes est celui qu’on retrouve après ■, à la réouverture et dans l’export : jamais un saut d’octave.
 - Tests rouges : 
@@ -2828,14 +2828,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : Créer un morceau techno avec l’assistant ; toucher le Drop ; « Break après ».
 - Vu : Le Break ajouté n’a plus de kick, mais son grondement joue encore (16 coups). Le Break que l’assistant écrit lui-même n’en a pas.
 - Cause : `PM/PartIntents.kt:22` : `KICK_LANES` ne compte que les pads 1 et 2 ; le grondement, la traîne du kick, est sur un autre pad (`PM/StarterWizard.kt:2036-2041`). `withoutKick` (109) sert aussi à « Ajouter une fin » (344).
-- Acceptation : Un Break ajouté dans un morceau techno est sans kick ni grondement, comme celui de l’assistant.
+- Acceptation : Un Break ajouté dans un morceau « Techno » est sans kick ni grondement, comme celui de l’assistant (en techno industrielle, l’assistant garde exprès le grondement dans le Break : à laisser).
 - Test rouge : `Cherche18RythmeModelEnergie808Test#aBreakAddedInTechnoHasNoRumble`
 
 ### C18-rythme-360 (gêne) Le kit « Drum & bass » enlève la basse 808 du morceau sans le dire
 - Écran : Rythme (Kit ▾)
 - Gestes : Créer un morceau trap avec l’assistant ; « Kit ▾ », « Drum & bass ».
 - Vu : La 808, seule basse du morceau, disparaît : sa ligne est jouée par un kick. Le message dit seulement « Fait : kit Drum & bass sur les 16 pads ». Le kit « Studio » garde la 808.
-- Cause : `PM/StudioDrums.kt:315` retire la voix 808 ; `chooseKit` dit la règle inverse pour les autres kits intégrés (`RhythmViewModel.kt:7836`).
+- Cause : `PM/StudioDrums.kt:315` retire la voix 808 ; la règle écrite dit l’inverse pour les kits intégrés (`RhythmViewModel.kt:7836`, `docs/DECISIONS.md:457`).
 - Acceptation : Après « Drum & bass », la ligne de 808 joue encore sa basse, ou le message dit qu’elle a été remplacée.
 - Test rouge : `Cherche18RythmeKit808Test#theDrumAndBassKitKeepsThe808BassOrSaysSo`
 
@@ -2846,6 +2846,66 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Cause : `PM/MidiFile.kt:89` et `:96` : tout ce qui n’est pas un instrument de la banque reçoit 81.
 - Acceptation : Une piste 808 exportée en MIDI s’ouvre ailleurs avec un son de basse.
 - Test rouge : `Cherche18RythmeModelProgrammeMidiTest#the808IsAnnouncedAsABass`
+
+### C18-rythme-362 (gêne) Le fichier MIDI écrit la ligne de 808 d’un pad sur une seule note
+- Écran : Exporter (MIDI)
+- Gestes : Un morceau trap de l’assistant (ou « Kit ▾ » › « Trap (808) » et une ligne de 808 à plusieurs notes), puis exporter le MIDI et l’ouvrir dans un autre logiciel.
+- Vu : La ligne de basse est une suite de coups de batterie sur la même note : la mélodie de la 808 a disparu.
+- Cause : `PM/MidiFile.kt:154-173` (`drumNotes`) écrit la note fixe du pad et ne lit ni `Hit.pitch` ni la voix du pad (`padVoices`), alors que le moteur joue la hauteur de chaque coup.
+- Acceptation : Quand j’exporte en MIDI, la 808 garde les notes que j’entends dans l’appli.
+- Test rouge : `Cherche18RythmeModelPads808Test#the808LineOfAPadKeepsItsNotesInTheMidiFile`
+
+### C18-rythme-363 (gêne) L’outil « Hauteur » refuse la 808, qui a pourtant une note par coup
+- Écran : Rythme (mode Complet), grille d’un pad
+- Gestes : « Kit ▾ » › « Trap (808) », choisir le pad 808, toucher « Hauteur », puis un coup.
+- Vu : Le texte dit « seulement pour un son importé, enregistré ou généré » et aucun curseur ne vient : impossible de changer ici la note d’un coup de basse, alors que les coups de l’assistant en ont une et que le moteur la joue.
+- Cause : `RhythmScreen.kt:812` (`ownSound` ne regarde que `sample != null`), utilisé en :1299 et :1309 ; `setHitPitch` (`RhythmViewModel.kt:11080`) ferait déjà le travail. Le choix « sons importés seulement » (`docs/DECISIONS.md:123`) date d’avant la voix 808.
+- Acceptation : Sur le pad 808, « Hauteur » me laisse régler la note de chaque coup.
+- Test rouge : `Cherche18RythmeHauteur808Test#theNoteOfAn808HitCanBeSet`
+
+### C18-rythme-364 (gêne) Choisir un pack comme kit remplace la basse 808 par un kick, sans le dire
+- Écran : Rythme, « Kit ▾ »
+- Gestes : Un morceau trap de l’assistant, puis « Kit ▾ » et un pack téléchargé qui contient des kicks.
+- Vu : Le message dit « Fait : kit … sur les 16 pads » ; la ligne de basse est maintenant jouée par un deuxième kick, le morceau n’a plus de basse.
+- Cause : `RhythmViewModel.kt:7892` (`putKit`) pose un son sur tous les pads que le pack remplit, le pad 808 compris (`PM/PackKits.kt:13`, deux premiers pads « kick ») ; un son posé passe avant la voix du pad. Jumeau de 360 (kits intégrés), autre fonction.
+- Acceptation : Quand je choisis un pack, ma ligne de 808 reste une basse, ou l’appli me dit qu’elle est remplacée.
+- Test rouge : `Cherche18RythmePack808Test#aPackKitKeepsThe808BassOrSaysSo`
+
+### C18-rythme-365 (gêne) « Trap (808) » sur un morceau à rumble : le grondement devient un roulement de caisse claire
+- Écran : Rythme, « Kit ▾ »
+- Gestes : Un morceau techno avec le rumble sur son pad, puis « Kit ▾ » › « Trap (808) » ou « Drill (808) ».
+- Vu : La voix du rumble s’en va mais ses doubles croches restent : c’est le son ordinaire de ce pad, une caisse claire, qui les joue.
+- Cause : `PM/StudioDrums.kt:279` (`with808Kit`) remplace toutes les voix par la seule 808 et ne touche pas aux coups écrits pour le rumble.
+- Acceptation : Quand je change de kit, les coups du grondement ne se mettent pas à jouer une caisse claire.
+- Test rouge : `Cherche18RythmeModelPads808Test#the808KitDoesNotPlayTheRumblesHitsOnASnare`
+
+### C18-rythme-366 (détail) « Ajouter une fin » après une partie de kick et 808 donne une fin muette
+- Écran : Morceau, « Ajouter une fin »
+- Gestes : Une dernière partie où ne jouent que le kick et la 808 d’un pad, puis « Ajouter une fin ».
+- Vu : La « Fin » dure ses mesures dans le silence complet. La même partie avec une basse sur une piste garde sa basse.
+- Cause : `PM/PartIntents.kt:109` (`withoutKick`) vide les deux pads de kick, 808 comprise ; `withEnding` (:331) ne garde les basses « quand rien d’autre ne joue » que pour les pistes.
+- Acceptation : Une fin ajoutée après une partie de kick et de 808 fait encore entendre la 808 qui s’éteint.
+- Test rouge : `Cherche18RythmeModelPads808Test#anEndingOfAKickAnd808PartIsNotSilent`
+
+### C18-rythme-367 (grave) Un instrument gelé supprimé pendant le morceau continue de jouer
+- Écran : Instruments, menu de la piste (et « Mes pistes »)
+- Gestes : « Geler la piste » ; Morceau en « rester sur ma partie », ▶ ; menu de la même piste › « Supprimer ».
+- Vu : L’appli dit « Piste … supprimée », sa piste ❄ a disparu elle aussi, mais on l’entend toujours, sans aucune tranche pour la couper, jusqu’au ■. L’export, lui, ne la contient plus.
+- Cause : `RhythmViewModel.kt:1264-1276` (`removeTrack`) et `:1283-1293` (`removeFirstTrack`) : le projet retire aussi la piste audio gelée (`PM/Tracks.kt:148` et :170), mais `pushAudio()` n’est pas appelé, contrairement à `removeAudioTrack`.
+- Acceptation : Quand je supprime une piste gelée pendant la lecture, je ne l’entends plus.
+- Tests rouges : 
+  - `Cherche18RythmeFantomeTest#aDeletedFrozenInstrumentIsNoLongerHeard`
+  - `Cherche18RythmeFantomeTest#theFirstInstrumentDeletedWhileFrozenIsNoLongerHeard`
+
+### C18-rythme-368 (grave) Allonger une partie pendant que le morceau joue : la voix posée plus loin reste à son ancienne place dans le son
+- Écran : Rythme ou Instruments, longueur en mesures ; Morceau
+- Gestes : Un morceau A puis B, une voix « Tout le morceau » posée au début de B, ▶ ; pendant A, passer la batterie (ou les notes) de 1 à 2 mesures, puis couper « ⟳ Partie » pour que le morceau continue.
+- Vu : À l’écran la voix a suivi B, une mesure plus loin ; on l’entend une mesure trop tôt, sur A. ■ puis ▶ le répare.
+- Cause : `RhythmViewModel.kt:10922` (`setDrumBars`) et `:8278` (`setNoteClipSteps`) n’envoient que le motif, alors que `followArrangement` a déplacé la voix et les courbes ; `setAcidBars` (:10376) est écrit de même (lu, non joué). Même oubli que 250, par d’autres fonctions.
+- Acceptation : Quand j’allonge une partie pendant la lecture, la voix s’entend là où la frise la montre.
+- Tests rouges : 
+  - `Cherche18RythmeFantomeTest#aVoiceFollowsItsPartWhenTheDrumsBeforeItGrow`
+  - `Cherche18RythmeFantomeTest#aVoiceFollowsItsPartWhenTheNotesBeforeItGrow`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2900,4 +2960,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 22 graves, 218 gênes, 116 détails, 22 soupçons
+Total : 24 graves, 222 gênes, 117 détails, 22 soupçons

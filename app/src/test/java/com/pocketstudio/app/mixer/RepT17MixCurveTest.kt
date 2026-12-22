@@ -128,4 +128,32 @@ class RepT17MixCurveTest {
         // Its place is kept, but no longer said.
         compose.onNodeWithTag("auto_song_tip_0").assertDoesNotExist()
     }
+
+    /** Second reading, n° 8: my empty curve taken away, the drawn one that takes its place has no blank under its grid. */
+    @Test
+    @Config(qualifiers = "w360dp-h1400dp-port-hdpi")
+    fun aCurveTakingTheEmptyOnesPlaceHasNoBlank() {
+        val drawn = AutomationLane(AutoTarget(AutoTarget.VOLUME, 1)).withPoint(4, 0.5f, 0)
+        lanes = listOf(drawn)
+        var fresh by mutableStateOf(0)
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+                    androidx.compose.runtime.key(fresh) {
+                        AutomateLaneContent(0, AutomationUi(lanes, 16, songBars = 32), List(16) { Channel() }, emptyList(), BASIC_STRIPS, actions, "Volume", {})
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        fun grid() = compose.onNodeWithTag("lane_${drawn.target.pack()}").getUnclippedBoundsInRoot()
+        val before = grid()
+        lanes = listOf(AutomationLane(target))
+        fresh = 1
+        compose.waitForIdle()
+        compose.onNodeWithTag("auto_song_tip_0").assertIsDisplayed()
+        lanes = listOf(drawn)
+        compose.waitForIdle()
+        assertEquals("a blank is left under the grid", before, grid())
+    }
 }

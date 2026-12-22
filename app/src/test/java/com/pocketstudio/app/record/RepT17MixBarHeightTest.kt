@@ -126,4 +126,37 @@ class RepT17MixBarHeightTest {
         }
         assertEquals(emptyList<String>(), moved)
     }
+
+    /** Second reading, n° 9: the phone turned during a take, the bar is not left as tall as the upright one was. */
+    @Test
+    fun thePhoneTurnedTheBarTakesItsOwnHeight() {
+        var wide by mutableStateOf(true)
+        var fresh by mutableStateOf(0)
+        var take by mutableStateOf<NoteTakeUi?>(NoteTakeUi(TakeSource.entries.first(), TakePhase.RECORDING))
+        compose.setContent {
+            val turned = android.content.res.Configuration(androidx.compose.ui.platform.LocalConfiguration.current).apply { screenWidthDp = if (wide) 890 else 360 }
+            CompositionLocalProvider(androidx.compose.ui.platform.LocalConfiguration provides turned) {
+                PocketStudioTheme {
+                    key(fresh) {
+                        Column(Modifier.width(if (wide) 470.dp else 336.dp).testTag("bar_box")) {
+                            RecordBar(RecordBarUi(take, tr("Enregistrer ma mélodie")), RecordBarActions())
+                        }
+                    }
+                }
+            }
+        }
+        fun tall() = compose.onNodeWithTag("bar_box").getUnclippedBoundsInRoot().let { it.bottom - it.top }
+        compose.waitForIdle()
+        val own = tall()
+        val recording = take
+        take = null
+        wide = false
+        fresh = 1
+        compose.waitForIdle()
+        take = recording
+        compose.waitForIdle()
+        wide = true
+        compose.waitForIdle()
+        assertEquals(own, tall())
+    }
 }

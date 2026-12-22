@@ -199,3 +199,19 @@ filtre: rep tuto-3 *Coquille2SeatTest
 filtre: rep tuto-3 com.pocketstudio.app.rhythm.*
 correction: 4a359f2d1021648feebc936ca595e0289e8b25f2 report de e4bb1ef8 : clés orphelines des lots du train purgées (14 langues), F62PolishWordsTest et F63TextsTest suivent le mot changé, garde-classes
 correction: 697ea487f4d4c36d1d3ba0a47c4836b98a5af805 report de 7155de5b : mots français morts retirés de FrenchWords.kt (0 usage chacun), six mots de tutos réparés
+zone: rep synthe 3d27e42499c8b4e781e45f975f7191cb586b938e
+filtre: rep synthe *ThumbBarBigText*
+filtre: rep synthe *Coquille3SeatTest
+filtre: rep synthe *RepSynthe*
+filtre: rep synthe *RepRvm*
+filtre: rep synthe *Tour6TutoSoundButtonInSight*
+filtre: rep synthe *Tour9TutoKnobsInSight130Test
+filtre: rep synthe *Synth6BackTest
+filtre: rep synthe *Coquille5BackFromNotesTest
+filtre: rep synthe *TutoRestesRollRefocusTest
+filtre: rep synthe *NotationTest
+filtre: rep synthe *F17ScaleKeyTest
+filtre: rep synthe *AideSynth1RollLabelsTest
+filtre: rep synthe *Restes2AcidKeyNamesTest
+filtre: rep synthe *Synth6OctaveTest
+filtre: rep synthe *Tour11SAcidHeaderTest

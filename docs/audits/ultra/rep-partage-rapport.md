@@ -29,7 +29,7 @@ Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre e
 
 ## Tests
 tests: *RepPartage*, *MyFilesBenchClockTest, :project-model:test, *I18nCatalogTest, com.pocketstudio.app.CountWordsTest, *TutoReadabilityBudgetTest, *TutoLot4Test, *Coquille2SeatTest
-fichiers: app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt, app/src/main/java/com/pocketstudio/app/export/ExportBilan.kt, app/src/main/java/com/pocketstudio/app/export/MyExports.kt, app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt, project-model/src/main/resources/i18n/ja/{learn,synth,tools,nav}.json, project-model/src/main/resources/i18n/*/rep_partage.json, app/src/test/java/com/pocketstudio/app/export/RepPartageTest.kt
+fichiers: app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt, app/src/main/java/com/pocketstudio/app/export/ExportBilan.kt, app/src/main/java/com/pocketstudio/app/export/MyExports.kt, app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt, project-model/src/main/resources/i18n/ja/learn.json, project-model/src/main/resources/i18n/ja/synth.json, project-model/src/main/resources/i18n/ja/tools.json, project-model/src/main/resources/i18n/ja/nav.json, project-model/src/main/resources/i18n/*/rep_partage.json, app/src/test/java/com/pocketstudio/app/export/RepPartageTest.kt
 chemin: Partager, Mes fichiers, « ? » | test: RepPartageTest#theFilesHelpSaysWhereHowToSendAgainAndHowToDelete
 chemin: Partager, détails du volume | test: RepPartageTest#beforeListeningTheSheetSaysHowToMeasureThePeak
 chemin: Mix, détails du volume | test: RepPartageTest#theMixDetailsExplainAPeakNotMeasuredYet
@@ -38,4 +38,5 @@ chemin: Partager, bilan du fichier | test: RepPartageTest#theReportExplainsAPeak
 - Tests de fin de la fiche : verts en `9fe74800`, `:project-model:test` entier compris.
 - Voisins : *MasterLoudnessUnitsTest, *Tour9L8ShareWordsTest, *ShareSignedRtlTest, *OneTargetExportTest, *OneLoudnessExportTest, *RollToolsWordsTest, *Tour6WordsOnScreenTest, *TargetReachTest : verts en `5b96c38a` ou avant ; *MasterLoudnessUnitsTest et *Tour9L8ShareWordsTest rejoués verts en `9fe74800`.
 - `garde-transverse.sh` : VERT, 14 classes, 551 tests, rejouée entière en `9fe74800`.
-- `selftest.sh` : joué en `612ab035`, avant la dernière petite correction (une phrase du Mix et des textes, rien du banc), pas rejoué depuis : vert, 389 verts, 0 rouge, 167 sautés (sauts connus du banc).
+- `selftest.sh` : rejoué entier en `e0fd1261` (intégration `8020c3ce` fusionnée) : vert, 389 verts, 0 rouge, 167 sautés (sauts connus du banc).
+- Après cette fusion, tests du lot (`RepPartageTest`, `MyFilesBenchClockTest`, `CountWordsTest`, `Tour9L8ShareWordsTest`, `MasterLoudnessUnitsTest`, `I18nCatalogTest`, `LangTest`, `F58HindiSimpleTest`) rejoués en `73d74b69` : verts.

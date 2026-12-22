@@ -1393,13 +1393,13 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Son envoyé sur un pad live
 - Gestes : Morceau en 3/4 à 120, envoyer une boucle d'une mesure sur un pad live.
 - Vu : En 3/4 : un temps de silence à chaque tour. En 5/4 : le dernier temps est coupé. Le pad se décale du reste du morceau.
-- Cause : `LivePads.beatsFor` (`LivePads.kt:139-146`) ne connaît que 1, 2, 4, 8, 16 ou 32 temps et ne reçoit pas la mesure du morceau ; appelé en RVM:1115, 7494, 8770.
+- Cause : `LivePads.beatsFor` (`LivePads.kt:139-146`) ne connaît que 1, 2, 4, 8, 16 ou 32 temps et ne reçoit pas la mesure du morceau ; appelé en RVM:1115, 7494, 7495, 8770, 8772 (entrée : `StemBoardRouter.kt:354, 399`).
 - Acceptation : en 3/4, une boucle d'une mesure posée sur un pad live tourne sur 3 temps, et sur 5 temps en 5/4.
 - Tests rouges : `Cherche18RythmeLongueursTest#aBarOfThreeFourLoopsOnThreeBeats`, `aBarOfFiveFourLoopsOnFiveBeats`
 
 ### C18-rythme-179 (gêne) 303 : « Générer » change la longueur de la ligne en 3/4 et en 5/4
 - Écran : Acide
-- Gestes : Projet de l'assistant (style à phrase de deux mesures) passé en 5/4, ligne d'une mesure (20 pas), « Générer ». Même chose en 3/4 avec deux mesures (24 pas).
+- Gestes : Projet de l'assistant qui porte encore le nom de son style (« Acid Techno » ou « Acidcore », phrase de deux mesures) passé en 5/4, ligne d'une mesure (20 pas), « Générer ». Même chose en 3/4 avec deux mesures (24 pas).
 - Vu : La ligne passe à 32 pas : elle ne tombe plus avec les mesures du morceau. En 4/4, sa longueur est gardée.
 - Cause : `WizardAcid.kt:112` et `Acid.kt:153` comptent une mesure = 16 pas (`STEPS_PER_PAGE`) ; appel en RVM:10390.
 - Acceptation : « Générer » change les notes, jamais la longueur de ma ligne, quelle que soit la mesure du morceau.
@@ -1413,18 +1413,18 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : retoucher un instrument qui se télécharge ne l'annule pas ; pour l'arrêter, il y a un bouton à part ou une question.
 - Test rouge : Cherche18RythmeTelechargeTest#touchingAnInstrumentTwiceDoesNotThrowItsDownloadAway
 
-### C18-rythme-181 (gêne) Pendant « Tout compléter », un vrai instrument choisi n'arrive jamais
+### C18-rythme-181 (gêne) Pendant « Tout compléter », un vrai instrument déjà essayé une fois n'arrive jamais
 - Écran : Changer le son, vrais instruments
-- Gestes : Bibliothèque, « Tout compléter » ; pendant ce temps, choisir un piano que la file ne contient pas.
-- Vu : La piste prend le nom du piano et joue le synthé de remplacement ; rien ne se télécharge, ni tout de suite ni à la fin de la file, et rien n'est dit.
+- Gestes : Bibliothèque, « Tout compléter » ; pendant ce temps, choisir un piano déjà essayé une fois (raté, arrêté ou supprimé), donc absent de la file.
+- Vu : La piste prend le nom du piano et joue le synthé de remplacement ; rien ne se télécharge, ni tout de suite ni à la fin de la file, et rien n'est dit. Un piano jamais essayé, lui, arrive à son tour, mais sans que rien ne le dise.
 - Cause : `downloadPack` (SLVM) sort sans un mot quand une file tourne : `if (_packs.value.queue != null) return` ; l'appel de `AppRoot.kt:5320-5324` n'en sait rien.
 - Acceptation : l'instrument choisi pendant un gros téléchargement arrive à son tour, ou l'appli dit pourquoi il attend.
 - Test rouge : Cherche18RythmeTelechargeTest#anInstrumentAskedForDuringTheQueueIsNotForgotten
 
-### C18-rythme-182 (gêne) Sans réseau, tous les vrais instruments sont dits « Bientôt disponible »
+### C18-rythme-182 (gêne) Liste des sons jamais reçue : les vrais instruments sont dits « Bientôt disponible »
 - Écran : Changer le son, vrais instruments
-- Gestes : Couper le réseau, ouvrir « Changer le son ».
-- Vu : Pianos, cordes et cuivres affichent « Bientôt disponible » et ne répondent pas au toucher : on croit qu'ils n'existent pas encore.
+- Gestes : Premier usage sans réseau, ou liste encore en chargement ; ouvrir « Changer le son ».
+- Vu : Les pianos, cordes et cuivres pas encore téléchargés affichent « Bientôt disponible » et ne répondent pas au toucher : on croit qu'ils n'existent pas encore. (Une fois la liste reçue, elle est gardée et le défaut ne se voit plus.)
 - Cause : `AppRoot.kt:5312` ne garde que `IndexState.Ready` ; liste en panne ou en chargement = `RealState.Unavailable` (`RealInstruments.kt:41, 98-104`).
 - Acceptation : sans réseau, l'appli dit qu'il faut une connexion pour télécharger les vrais instruments, et propose de réessayer.
 - Test rouge : Cherche18RythmeTelechargeTest#offlineTheRealInstrumentsAreNotSaidToComeSoon
@@ -1454,8 +1454,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Test rouge : Cherche18RythmeListesTest#theOpenSheetShowsTheSoundsOnceRead
 
 ### C18-rythme-186 (gêne) En 3/4, une mesure chantonnée devient une boucle de 4 temps
-- Écran : Piano roll, « Chantonner »
-- Gestes : Morceau en 3/4, chantonner une mesure.
+- Écran : Clavier, « Importer des notes »
+- Gestes : Morceau en 3/4, « Au micro », chanter une mesure, « Terminé ». « Un son » passe par le même calcul.
 - Vu : Le motif obtenu dure 16 pas au lieu de 12 : un temps de silence à chaque tour, et la piste se décale.
 - Cause : `Transcription.toClip` (`Transcription.kt:28`) arrondit à des mesures de 16 pas ; appel en RVM:8209.
 - Acceptation : en 3/4, ce que je chantonne sur une mesure boucle sur 3 temps.
@@ -1469,7 +1469,6 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S02. Un kit de pack qui ne remplit pas tous les pads laisse les voix de studio du kit d'avant sur les pads vides (`putKit`, RVM:7892).
 - S04. Live : deux cases enregistrées au micro coup sur coup, la seconde ne s'arrête plus (RVM:5768-5784, `cellMic = null`).
 - S06. Un clip à 512 notes perd sa dernière note sur une prise (même cause que 39).
-- S07. La feuille du son d'un pad ouverte par le Guide n'a pas les sons des packs (`RhythmScreen.kt:309`).
 - S08. « Tous les pads » : une case au-delà de la boucle de la batterie reste touchable (`RhythmScreen.kt:1988`) ; le reste de ce soupçon est devenu le défaut 86.
 - S09. Un message technique brut peut s'afficher quand un kit refuse de s'ouvrir (`loadKit` RVM:7737, `loadPackKit` RVM:8013).
 - S10. Manque de mémoire non rattrapé dans `loadKit`, `loadPackKit` et `importPack` : l'appli se fermerait.
@@ -1499,4 +1498,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 13 graves, 112 gênes, 58 détails, 16 soupçons
+Total : 13 graves, 112 gênes, 58 détails, 15 soupçons

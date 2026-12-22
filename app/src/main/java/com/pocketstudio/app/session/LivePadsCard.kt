@@ -115,11 +115,15 @@ class LivePadsActions(
     val stopRecord: () -> Unit = {},
 )
 
-private fun beatsLabel(beats: Int) = when {
-    beats < 4 -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
-    beats % 4 == 0 -> com.pocketstudio.app.ui.barsShort(beats / 4)
-    else -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
+/** A pad's length in the project's bars, in Pad Live's words (« 1 mes. », « 3 temps » when it is not whole bars). */
+private fun beatsLabel(beats: Int, beatsPerBar: Int): String {
+    val bar = beatsPerBar.coerceAtLeast(1)
+    return if (beats % bar != 0) com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps") else com.pocketstudio.app.ui.barsShort(beats / bar)
 }
+
+/** The lengths offered, as in Pad Live's settings: 1 and 2 beats, 1 to 8 bars, and the length the loop has (a take of 3 bars). */
+private fun loopLengths(beats: Int, beatsPerBar: Int): List<Int> =
+    (listOf(1, 2) + listOf(1, 2, 4, 8).map { it * beatsPerBar.coerceAtLeast(1) }.filter { it <= LivePads.MAX_BEATS } + beats).distinct().sorted()
 
 /** Live pads: a tap switches a sound on (in time), the next tap switches it off. */
 @Composable
@@ -156,7 +160,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
         (0 until ui.pads.size step 4).forEach { start ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (i in start until start + 4) {
-                    LivePad(i, ui.pads.clips.getOrNull(i), ui.states.getOrElse(i) { 0 }, ui.editing == i, Modifier.weight(1f)) {
+                    LivePad(i, ui.pads.clips.getOrNull(i), ui.beatsPerBar, ui.states.getOrElse(i) { 0 }, ui.editing == i, Modifier.weight(1f)) {
                         when {
                             ui.editing != null -> actions.edit(i)
                             ui.pads.clips.getOrNull(i) == null -> actions.edit(i)
@@ -181,13 +185,13 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
                 }
             }
         } else {
-            PadEditor(ui.editing, ui.pads.clips.getOrNull(ui.editing), ui.drumSounds, actions)
+            PadEditor(ui.editing, ui.pads.clips.getOrNull(ui.editing), ui.drumSounds, actions, ui.beatsPerBar)
         }
     }
 }
 
 @Composable
-private fun LivePad(i: Int, clip: LiveClip?, state: Int, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun LivePad(i: Int, clip: LiveClip?, beatsPerBar: Int, state: Int, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     // Empty: hollow. Loaded: in relief. Playing: lit green, with the one light of every pad (n° 25):
     // waiting, its ring still; nothing moves on a pad that does not play.
@@ -223,7 +227,7 @@ private fun LivePad(i: Int, clip: LiveClip?, state: Int, selected: Boolean, modi
                     maxLines = 2, min = 8.sp, textAlign = TextAlign.Center,
                 )
                 com.pocketstudio.ui.FitText(
-                    if (clip.oneShot) tr("une fois") else beatsLabel(clip.beats), style = androidx.compose.ui.text.TextStyle(fontSize = 10.sp, lineHeight = 12.sp),
+                    if (clip.oneShot) tr("une fois") else beatsLabel(clip.beats, beatsPerBar), style = androidx.compose.ui.text.TextStyle(fontSize = 10.sp, lineHeight = 12.sp),
                     color = ink.copy(alpha = 0.75f), min = 7.sp, textAlign = TextAlign.Center,
                 )
             }
@@ -232,7 +236,7 @@ private fun LivePad(i: Int, clip: LiveClip?, state: Int, selected: Boolean, modi
 }
 
 @Composable
-private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, String>>, actions: LivePadsActions) {
+private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, String>>, actions: LivePadsActions, beatsPerBar: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("live_editor")) {
         Text(tr("Pad %1\$d : %2\$s", pad + 1, clip?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: tr("vide")), style = MaterialTheme.typography.titleSmall)
         Button(onClick = { actions.library(pad) }, modifier = Modifier.pressScale().fillMaxWidth().testTag("live_library")) {
@@ -283,8 +287,8 @@ private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, Stri
             if (!clip.oneShot) {
                 Text(tr("Repart tous les :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    LivePads.BEATS.forEach { b ->
-                        FilterChip(selected = clip.beats == b, onClick = { actions.setBeats(pad, b) }, label = { Text(beatsLabel(b)) },
+                    loopLengths(clip.beats, beatsPerBar).forEach { b ->
+                        FilterChip(selected = clip.beats == b, onClick = { actions.setBeats(pad, b) }, label = { Text(beatsLabel(b, beatsPerBar)) },
                             modifier = Modifier.testTag("live_beats_$b"))
                     }
                 }

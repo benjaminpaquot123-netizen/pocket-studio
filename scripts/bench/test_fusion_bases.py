@@ -287,6 +287,11 @@ class AfterReview(Toy):
         self.everywhere(self.team("voisin.txt", "voisin\n"), "voisin.txt", "commun.txt", "app/")
         self.everywhere(self.shell(["rm", "-q", "app/tiers.kt"]), "app/tiers.kt", "commun.txt", "voisin.txt")
 
+    def test_a_shared_file_put_back_after_the_merge_is_refused(self):
+        """A file both sides changed, back to its reviewed text: the integration's own fix would be lost, unsaid."""
+        self.everywhere(lambda: self.team("commun.txt", self.text("commun.txt").replace("ligne 9 intégration", "ligne 9"))(),
+                        "commun.txt", "app/")
+
     def test_a_dropped_file_never_hides_behind_a_look_alike(self):
         """The reviewed file dropped, its twin brought by the integration: git shows a file renamed, by its new name."""
         moves = self.integration_moves

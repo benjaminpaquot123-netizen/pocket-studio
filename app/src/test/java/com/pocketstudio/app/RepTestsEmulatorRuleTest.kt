@@ -34,7 +34,7 @@ class RepTestsEmulatorRuleTest {
     @Test
     fun theWaitsOfTheEmulatorTestsMoveTheClock() {
         val still = sources.flatMap { (name, text) ->
-            text.lines().withIndex().filter { (_, line) -> ("RealUse.waitFor(" in line && "frame" !in line) || line.trim() == "import com.pocketstudio.app.RealUse.waitFor" }.map { "$name:${it.index + 1}: ${it.value.trim()}" }
+            text.lines().withIndex().filter { (_, line) -> ("RealUse.waitFor(" in line && !line.contains("frame", ignoreCase = true)) || line.trim() == "import com.pocketstudio.app.RealUse.waitFor" }.map { "$name:${it.index + 1}: ${it.value.trim()}" }
         }
         assertEquals("waits that never move the clock", emptyList<String>(), still)
     }

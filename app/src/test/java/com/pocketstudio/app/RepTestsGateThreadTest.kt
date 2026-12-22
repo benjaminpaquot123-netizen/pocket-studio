@@ -4,7 +4,7 @@ import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
@@ -19,7 +19,8 @@ import kotlin.concurrent.thread
 
 /**
  * INST-ProjectGate, its mechanism replayed: a screen opens on a flow that a worker sets (as ProjectOpeningViewModel.ready), and
- * the effect it brings (ProjectGate's addObserver) must run on the main thread.
+ * the effect it brings (ProjectGate's addObserver) must run on the main thread. Under the v1 rule the worker ran 18 of them
+ * out of 2692; the emulator's tests take the v2 rule, as here ([RepTestsEmulatorRuleTest]).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")

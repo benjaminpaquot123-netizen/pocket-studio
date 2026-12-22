@@ -29,6 +29,7 @@ import com.pocketstudio.app.ui.UiScaled
 import com.pocketstudio.app.ui.splitLabels
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LiveState
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongVersion
@@ -262,6 +263,45 @@ class RepT17LiveTest {
 
     @Test fun theTakesNoteIsWholeAt130() = wholeNote(1.3f)
 
+    /** T17-136: the longer note never moves the grid under the finger when the take starts (CMA-103), nor does a limit said. */
+    private fun gridStays(project: Project, fontScale: Float = 1f) {
+        if (fontScale != 1f) RuntimeEnvironment.setFontScale(fontScale)
+        var lang by mutableStateOf(Lang.FR)
+        var take by mutableStateOf<TakeUi>(TakeUi.Ready)
+        compose.setContent {
+            I18n.lang = lang
+            key(lang) {
+                CompositionLocalProvider(LocalLayoutDirection provides layoutDirectionOf(lang.rtl)) {
+                    PocketStudioTheme { LiveScreen(recording(project = project, take = take), LiveActions()) }
+                }
+            }
+        }
+        val problems = Lang.entries.flatMap { l ->
+            lang = l
+            I18n.lang = l
+            val warning = tr("Après la mesure %d, les effets ne sont plus enregistrés (les lancements, si).", 512)
+            val tops = listOf(TakeUi.Armed(16, 11), TakeUi.Recording(16, 42, 21), TakeUi.Recording(16, 50, 23, warning = warning)).map { t ->
+                take = t
+                compose.waitForIdle()
+                bounds("live_pad_${LiveSlots.key(LiveSlots.DRUMS)}_0").top
+            }
+            if (tops.all { t -> t - tops[0] < 0.5.dp && tops[0] - t < 0.5.dp }) emptyList() else listOf("${l.code}: the grid moves, armed, recording, warned: $tops")
+        }
+        assertTrue(problems.joinToString("\n"), problems.isEmpty())
+    }
+
+    private val empty = song.copy(song = emptyList())
+
+    @Test fun theNoteNeverMovesTheGrid() = gridStays(empty)
+
+    @Test fun theNoteNeverMovesTheGridOfASong() = gridStays(song)
+
+    @Test fun theNoteNeverMovesTheGridAt130() = gridStays(empty, 1.3f)
+
+    @Test @Config(qualifiers = "w316dp-h640dp-xxhdpi") fun theNoteNeverMovesTheGridOnASmallPhone() = gridStays(empty)
+
+    @Test @Config(qualifiers = "w780dp-h360dp-land-xxhdpi") fun theNoteNeverMovesTheGridLyingDown() = gridStays(empty)
+
     // --- T17-145 ----------------------------------------------------------------------------------------------------
 
     private fun arrow() {
@@ -283,7 +323,11 @@ class RepT17LiveTest {
 
     /** T17-146: « En arabe, arrêter la prise ne porte pas le nom de la partie Fin. » (nor in any other language) */
     @Test
-    fun stoppingTheTakeIsNotNamedAsTheEndPart() = everyLanguage(recording()) {
+    fun stoppingTheTakeIsNotNamedAsTheEndPart() = stopping()
+
+    @Test fun stoppingTheTakeIsWholeAt200() = stopping(2f)
+
+    private fun stopping(fontScale: Float = 1f) = everyLanguage(recording(), fontScale) {
         val texts = SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)
         listOf("live_record", "live_take_end").flatMap { tag ->
             val drawn = compose.onAllNodes(texts and (hasTestTag(tag) or hasAnyAncestor(hasTestTag(tag))), useUnmergedTree = true)

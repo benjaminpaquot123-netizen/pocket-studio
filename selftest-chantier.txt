@@ -541,6 +541,7 @@ e5ad97798 « vert: T17-33 T17-73 T17-58 MISC-12 CMA-34 the synth's grid, setting
 d04c7857a « vert: SONS-45 the Sub sound's name in Chinese and Hindi » : vert sans rouge du même test avant lui
 ea6710f4b « vert: ACCORDS-DE the German chord pads' word is proved whole at 200 % » : vert sans rouge du même test avant lui
 3769a7b79 « vert: the keys keep their room at 130 %, the zoom stays in reach after » : vert sans rouge du même test avant lui
+bb3272e37 « vert: the course robot reads a step before « C'est fait » (TUTO-DOUBLE » : vert sans rouge du même test avant lui
 72dc71511 « rouge: the report never says how the phone opened the sound output » : rouge sans vert du même test après lui
 8eda159ff « rouge: the sound output starts and stops on a step (pop) » : rouge sans vert du même test après lui
 254904234 « rouge: mo28 cut pieces list shows no fade when it goes on » : rouge sans vert du même test après lui
@@ -965,6 +966,7 @@ journal, ligne cochée 6.2 : paire rouge f37a1827 / vert b116d4e0 : commit intro
 journal, ligne cochée 6.5 : paire rouge 4423d09f / vert 10db41c8 : commit introuvable
 journal, ligne cochée 6.3 : paire rouge ae1eda78 / vert 88e36490 : commit introuvable
 journal, ligne cochée 6.3 : paire rouge 338748e3 / vert a563a6dd : commit introuvable
+fb2a29dfb « Merge team tuto-3 of rep (audit ultra) » : fusion sans trace du portail
 3d27e4249 « Merge team synthe of rep (audit ultra) » : fusion sans trace du portail
 d1dfc38c3 « Merge team tuto-3 of rep (audit ultra) » : fusion sans trace du portail
 089568523 « Merge team restes-c of rep (audit ultra) » : fusion sans trace du portail
@@ -1439,4 +1441,4 @@ scripts/bench/juge-ecarts-voulus.tsv, ligne 273 : fa22bdff6 introuvable
 scripts/bench/juge-ecarts-voulus.tsv, ligne 274 : 8f7493ae7 écrit après le gel : un écart neuf se répare
 scripts/bench/juge-ecarts-voulus.tsv, ligne 275 : 8ee635e44 introuvable
 scripts/bench/juge-ecarts-voulus.tsv, ligne 276 : ea294587a introuvable
-chantier : 1441 écarts
+chantier : 1443 écarts

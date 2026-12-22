@@ -2431,7 +2431,7 @@ fun TutoChooser(
             androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 (listOf(null) + StarterWizard.FAMILIES.filter { f -> ready.any { it.family == f } }).forEach { f ->
                     androidx.compose.material3.FilterChip(
-                        selected = family == f, onClick = { family = f }, label = { Text(tr(f ?: "Tous")) },
+                        selected = family == f, onClick = { family = f }, label = { Text(if (f == null) tr("Tous") else tutoText(f)) },
                         modifier = Modifier.testTag("tuto_family_${f ?: "all"}"),
                     )
                 }

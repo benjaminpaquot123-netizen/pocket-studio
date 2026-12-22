@@ -861,6 +861,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand un filtre cache le bout que je cherche, l'appli me le dit au lieu de dire qu'il n'existe pas. »
 - Test : `Cherche18RemixAtelierChercheTest#aPieceHiddenByAFilterIsNotSaidMissing`
 
+### C18-remix-123 (gêne) : un bout coupé pile sur la mesure se pose une double-croche trop tôt dans le morceau
+- Écran : Remix, découpe ou atelier, « Dans le morceau ». Gestes : une chanson à 124 BPM, « Coupes : Mesures », musique arrêtée, envoyer la mesure 2 sur une piste ; ou plusieurs bouts ensemble, même en lecture.
+- On voit : le bout part un seizième de mesure trop tôt (environ 0,12 s, il boite contre la batterie) et le message dit « à la mesure 1 ». Sur huit mesures, quatre tombent mal. Pareil à beaucoup de tempos (95, 110, 122, 126, 140, 174…) ; 90, 100, 120, 125 et 128 tombent juste.
+- Cause : `remix/StemBoardRouter.kt:842` (`StemRouting.stepOf` coupe vers le bas avec une tolérance de 0,000001 pas) alors que les coupes sont arrondies à l'échantillon (`PM/SongCuts.kt:300` et `:312`), donc parfois un demi-échantillon avant le temps.
+- Acceptation : « Un bout qui commence sur une mesure de la chanson se pose sur cette mesure, à tous les tempos, et le message la nomme. »
+- Test : `Cherche18RemixPileMesureTest#atAHundredAndTwentyFourEachBarGoesOnItsBar`
+
+### C18-remix-124 (détail) : « Annuler » après plusieurs bouts envoyés ensemble n'en reprend qu'un
+- Écran : Remix, atelier, bandeau. Gestes : « Retoucher » un bout, « Coupes : Mesures », cocher trois bouts, « Dans le Live », toucher ← pendant qu'ils partent encore (chanson autre que celle du projet), puis « Annuler » dans le bandeau de l'atelier.
+- On voit : le bandeau nomme les trois bouts avec un seul « Annuler » ; il répond « Annulé : le bout est retiré. », deux bouts restent sur les pads. Le ↶ de l'appli les enlève encore.
+- Cause : `remix/StemBoardRouter.kt:594-602` (la fin du lot réunit les messages mais laisse `landed` au dernier bout), `:425-427` (`lastUse` ne garde que le dernier).
+- Acceptation : « Quand j'envoie plusieurs bouts ensemble, “Annuler” les reprend tous, ou ne m'est pas proposé. »
+- Test : `Cherche18RemixAnnulerLotTest#undoOfThreePiecesSentTogetherTakesTheThreeBack`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

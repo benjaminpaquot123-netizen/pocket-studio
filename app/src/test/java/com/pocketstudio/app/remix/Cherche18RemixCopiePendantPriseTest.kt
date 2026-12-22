@@ -177,4 +177,15 @@ class Cherche18RemixCopiePendantPriseTest {
 
     @Test
     fun control_theZipMadeAfterTheTakeHasTheVoice() = zipped(finished = true)
+
+    /** The copy leaves the take going: it lands on the open song when it stops. */
+    @Test
+    fun control_theOpenSongKeepsTheVoice() {
+        sungThen(false, "Dupliquer")
+        until("the copy never came") { projectCatalog(h.app).list().size == 2 }
+        h.vm.stopAudioRecording()
+        until("the take never came") { !h.vm.takeSaving.value && h.vm.project.value.audioTracks.last().clip != null }
+        kotlinx.coroutines.runBlocking { h.vm.flushNow() }
+        assertVoice("the open song", h.vm.projectId)
+    }
 }

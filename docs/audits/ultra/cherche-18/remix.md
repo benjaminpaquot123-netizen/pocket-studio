@@ -1419,6 +1419,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si je choisis une chanson que l'appli a encore, elle s'ouvre tout de suite, sans être séparée une deuxième fois. »
 - Test : `Cherche18RemixMenageTest#aSongStillInTheListIsFoundAgainWithoutSeparatingItAgain` (témoin vert : `#controlARecentSongIsFoundAgainAtOnce`)
 
+### C18-remix-199 (gêne) : je copie ou je sauvegarde mon morceau pendant que je chante, la voix n'est pas dans la copie
+- Écran : Mes projets, menu ⋯ du morceau ouvert. Gestes : une voix est en train de s'enregistrer, « Plus › Mes projets › ⋯ › Dupliquer » ou « Partager le morceau (.zip) ».
+- On voit : la copie ou le .zip se fait sans un mot, mais sa piste de voix est vide (si on refaisait une voix, elle a l'ancienne prise : lu). Le morceau ouvert, lui, garde la voix. Même trou lu, non joué : juste après l'arrêt, pendant « Écriture de la prise… », et par « Prêt à partager ? » › .zip. Contournement : arrêter la prise, attendre, puis copier ou partager.
+- Cause : `ui/AppRoot.kt:1183` et `export/SaveProjectZip.kt:36-40` n'appellent que `flushNow()` ; `keepTake()` (`rhythm/RhythmViewModel.kt:2842-2846`), prévu aussi « quand on partage » d'après son commentaire, n'est appelé qu'au retour à l'accueil et au changement de projet (`ui/AppRoot.kt:648`, `:676`).
+- Acceptation : « Quand je duplique ou partage mon morceau pendant que je m'enregistre, la prise s'arrête, elle est gardée, et elle est aussi dans la copie ou dans le .zip. »
+- Test : `Cherche18RemixCopiePendantPriseTest#theSongCopiedWhileTheVoiceRecordsHasTheVoice`, `#theZipMadeWhileTheVoiceRecordsHasTheVoice` (témoins verts : `#control_theSongCopiedAfterTheTakeHasTheVoice`, `#control_theZipMadeAfterTheTakeHasTheVoice`, `#control_theOpenSongKeepsTheVoice`)
+
+### C18-remix-200 (détail) : j'envoie un deuxième passage de voix dans le Live, le message dit « Voix », la case dit « Voix 2 »
+- Écran : Remix, tableau des pistes séparées. Gestes : une voix est déjà dans la colonne Remix du Live ; choisir un autre passage de Voix et l'envoyer dans « Live ».
+- On voit : « « Voix » est dans la case Remix de la brique B. », alors que la case de la brique B s'appelle « Voix 2 » (suivi de son nombre de mesures). La lettre de la brique, elle, est juste.
+- Cause : `remix/StemBoardRouter.kt:329-332` calcule le vrai nom et le donne à la case, puis met `label` dans le message ; le pad et la piste audio disent le vrai nom (`:402`). Toujours là sur la tête de REP-T17-REMIX (lu, `:344-349`).
+- Acceptation : « Quand j'envoie un deuxième passage de voix dans le Live, le message dit le nom que je lis sur la case : « Voix 2 ». »
+- Test : `Cherche18RemixNomDeCaseTest#aSecondVoiceIsSaidByTheNameOfItsCell` (témoin vert : `#control_anotherStemIsSaidByTheNameOfItsCell`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

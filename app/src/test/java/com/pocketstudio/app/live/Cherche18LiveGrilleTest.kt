@@ -3,10 +3,14 @@ package com.pocketstudio.app.live
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.rhythm.SampleTask
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.cellHasContent
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -95,5 +99,63 @@ class Cherche18LiveGrilleTest {
         vm.duplicateScene()
         val p = vm.project.value
         assertNull("the copy (brick ${p.scene}) also plays a passage nobody put there", p.remix.cell(p.scene))
+    }
+
+    /** « Vider la case » of brick B: the sound keeps playing in the other bricks. */
+    @Test
+    fun emptyingOneAudioCellKeepsTheOthers() {
+        val vm = twoScenes()
+        vm.addAudioTrack()
+        val id = vm.project.value.audioTracks.last().id
+        val key = SongPart.audio(id)
+        vm.session.edit { p -> p.copy(audioTracks = p.audioTracks.map { if (it.id == id) it.copy(clip = AudioClip("v.wav", "Voix", seconds = 2.0)) else it }) }
+        assertTrue(vm.project.value.cellHasContent(key, 0) && vm.project.value.cellHasContent(key, 1))
+        vm.clearCell(key, 1)
+        assertFalse("the cell emptied", vm.project.value.cellHasContent(key, 1))
+        assertTrue("the cell of brick A was not touched", vm.project.value.cellHasContent(key, 0))
+    }
+
+    /** « Jouer et enregistrer ici » on an audio cell while a sound is being cut: said, and the music does not start alone. */
+    @Test
+    fun recordingAnAudioCellWhileASoundIsPreparedIsSaid() {
+        val vm = twoScenes()
+        vm.addAudioTrack()
+        val f = RhythmViewModel::class.java.getDeclaredField("_sampleTask").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        (f.get(vm) as MutableStateFlow<SampleTask>).value = SampleTask.Busy("Découpe de la voix en phrases…")
+        val before = vm.notice.value
+        vm.recordCell(SongPart.audio(vm.project.value.audioTracks.last().id), 1)
+        assertNull(vm.cellRecording.value)
+        assertTrue("nothing records and nothing is said (music playing: ${vm.transport.value.playing})", vm.notice.value != null && vm.notice.value != before)
+    }
+
+    /** A microphone take recorded in an audio cell whose track already has a clip in another brick: it is launched, as said. */
+    @Test
+    fun aMicTakePlacedOnAnotherTrackIsHeard() {
+        com.pocketstudio.engine.NativeEngine.sink = com.pocketstudio.app.human.BenchEngine()
+        try {
+            val vm = twoScenes()
+            vm.addAudioTrack()
+            val id = vm.project.value.audioTracks.last().id
+            val key = SongPart.audio(id)
+            vm.session.edit { p -> p.copy(audioTracks = p.audioTracks.map { if (it.id == id) it.copy(clip = AudioClip("v.wav", "Voix", seconds = 2.0, scene = 0)) else it }) }
+            assertFalse(vm.project.value.cellHasContent(key, 1))
+            val rate = 48_000
+            val perStep = rate * 15.0 / vm.project.value.tempoBpm
+            vm.cellMicForTest = Pcm(FloatArray((38 * perStep).toInt()) { i -> if (i >= (4 * perStep).toInt()) 0.3f * kotlin.math.sin(i * 0.05f) else 0f }, 1, rate) to 12.0
+            vm.launchRow(0)  // brick A plays, brick B's cell records
+            vm.recordCell(key, 1)
+            vm.stopCellRecording()
+            fun taken() = vm.project.value.audioTracks.firstOrNull { it.clip?.scene == 1 }
+            val end = System.currentTimeMillis() + 10_000
+            while ((taken() == null || vm.sampleTask.value is SampleTask.Busy) && System.currentTimeMillis() < end) {
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); Thread.sleep(20)
+            }
+            val slot = LiveSlots.of(SongPart.audio(taken()!!.id))!!
+            val state = vm.liveGrid.value!!
+            assertEquals("the column holding the take plays or waits for brick B: ${state.slots}", 1, state.slots[slot].let { it.pending ?: it.playing })
+        } finally {
+            com.pocketstudio.engine.NativeEngine.sink = null
+        }
     }
 }

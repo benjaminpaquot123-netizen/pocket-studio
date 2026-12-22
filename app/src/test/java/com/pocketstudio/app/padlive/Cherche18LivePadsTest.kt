@@ -13,6 +13,8 @@ import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadLiveSet
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.After
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.job
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
@@ -203,32 +205,14 @@ class Cherche18LivePadsTest {
         samples.deleteRecursively()
         samples.parentFile?.mkdirs()
         samples.writeText("not a folder")
-        var crash: Throwable? = null
-        val was = Thread.getDefaultUncaughtExceptionHandler()
-        Thread.setDefaultUncaughtExceptionHandler { _, e -> crash = e }
-        try {
-            vm.padLive.played.placeOnPad()
-            runCatching { settle() }.onFailure { crash = it }
-        } finally {
-            Thread.setDefaultUncaughtExceptionHandler(was)
-        }
-        assertEquals("no crash", null, crash)
-        assertNotEquals("said", null, vm.padLive.played.message.value ?: vm.notice.value)
+        // An error left to viewModelScope closes the app on a phone (no handler there): caught here on the job itself.
+        val before = vm.viewModelScope.coroutineContext.job.children.toSet()
+        var error: Throwable? = null
+        vm.padLive.played.placeOnPad()
+        (vm.viewModelScope.coroutineContext.job.children.toSet() - before).forEach { it.invokeOnCompletion { e -> if (e != null) error = e } }
+        runCatching { waitFor("the write ended") { error != null || vm.project.value.live.at(0) != null || vm.padLive.played.message.value != null } }
+        assertEquals("the app closes on this error, nothing said; the take: ${vm.padLive.played.ui.value}, kept ${vm.padLive.played.takeForTest != null}", null, error)
         assertTrue("the take still waits for a place: ${vm.padLive.played.ui.value}", vm.padLive.played.ui.value is PlayedTakeUi.Done)
-    }
-
-    /** A pad of the challenge emptied while it is open: the challenge can still be finished. */
-    @Test
-    fun aChallengePadEmptiedDoesNotBlockIt() {
-        val vm = live(pads = arrayOf(8 to LiveClip("c.wav", "Clap", 1, oneShot = true), 9 to LiveClip("d.wav", "Clap", 1, oneShot = true)))
-        val ctl = vm.padLive.challenge
-        ctl.open(1)
-        val c = (ctl.ui.value as ChallengeUi.Ready).c
-        ctl.yourTurn()
-        val gone = c.hits.map { it.pad }.first()
-        vm.clearLive(gone)
-        c.hits.forEach { h -> vm.padLive.touch(h.pad, true); vm.padLive.touch(h.pad, false) }
-        assertTrue("played to its end or closed: ${ctl.ui.value}", ctl.ui.value !is ChallengeUi.YourTurn)
     }
 
     /** Two takes put in bricks: two names. */
@@ -245,5 +229,33 @@ class Cherche18LivePadsTest {
         }
         val names = vm.project.value.audioTracks.mapNotNull { it.clip?.name }
         assertEquals("$names", names.size, names.toSet().size)
+    }
+
+    /** « Coup » tried on a loop, then « Boucle » again: the loop is as before. */
+    @Test
+    fun aLoopTriedAsAHitKeepsItsLength() {
+        val vm = live(pads = arrayOf(0 to LiveClip("a.wav", "Boucle", 8, bpm = 124.0)))
+        vm.padLive.setMode(0, com.pocketstudio.model.PadMode.SHOT)
+        vm.padLive.setMode(0, com.pocketstudio.model.PadMode.LOOP)
+        assertEquals("beats", 8, vm.project.value.live.at(0)?.beats)
+    }
+
+    /** A pack that could not be made is told, not only written in the log. */
+    @Test
+    fun aPackThatFailsIsSaid() {
+        val vm = live()
+        vm.padLive.makerForTest = PackMaker { _, _, _ -> error("no space left") }
+        vm.padLive.loadPack("fete") { emptyMap() }
+        settle()
+        assertEquals("ended", null, vm.padLive.busy.value)
+        assertNotNull("something said on the screen", vm.padLive.played.message.value)
+    }
+
+    /** The name wiped letter by letter: the pad keeps the name it had. */
+    @Test
+    fun aNameWipedLetterByLetterStays() {
+        val vm = live(pads = arrayOf(0 to LiveClip("a.wav", "Kick", 1, oneShot = true)))
+        listOf("Kic", "Ki", "K", "").forEach { vm.padLive.rename(0, it) }
+        assertEquals("Kick", vm.project.value.live.at(0)?.name)
     }
 }

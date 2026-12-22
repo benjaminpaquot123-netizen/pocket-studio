@@ -5,19 +5,24 @@ import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.ui.liveActionsOf
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.remixCutInMix
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -102,6 +107,26 @@ class Cherche18LiveEcranTest {
         val cell = RemixCell(0, "b.wav", "Passage", bars = 1, bpm = 120.0, from = 8 * bar)
         val p = Project().copy(tempoBpm = 120.0, beatsPerBar = 3, remix = Remix(setId = "s", name = "Morceau", songBpm = 120.0, seconds = 180.0).withCell(0, cell))
         compose.setContent { PocketStudioTheme { RemixCellMenu(project = p, track = "Morceau", scene = 0, busy = false, choose = { _, _, _ -> }, clear = {}, cancel = {}) } }
-        compose.onNodeWithTag("remix_cell_from").assertTextContains("mesure 9", substring = true)
+        compose.onNodeWithTag("remix_cell_from", useUnmergedTree = true).assertTextContains("mesure 9", substring = true)
+    }
+
+    /** The grid scrolled with a finger put on a song cell cut in Mix: nothing is launched, Mix keeps it cut. */
+    @Test
+    fun scrollingFromACutSongCellLeavesMixAlone() {
+        val p = Project().let { it.copy(remix = Remix(setId = "s", name = "Morceau", songBpm = 120.0, seconds = 180.0), mixer = it.mixer.copy(channels = it.mixer.channels.mapIndexed { i, c -> if (i == LiveSlots.REMIX_CHANNEL) c.copy(mute = true) else c })) }
+        assertTrue("the song is cut in Mix", p.remixCutInMix())
+        val given = ArrayList<String>()
+        var back = 0
+        compose.setContent {
+            PocketStudioTheme { LiveScreen(LiveScreenUi(p, playing = true), LiveActions(press = { _, _ -> true }, retract = { back++ }, toggleMute = { given += it })) }
+        }
+        compose.onNodeWithTag("live_pad_${SongPart.REMIX}_0").performTouchInput {
+            down(center)
+            repeat(8) { moveBy(Offset(0f, -30f)) }
+            up()
+        }
+        compose.waitForIdle()
+        assertEquals("the launch was taken back", 1, back)
+        assertEquals("nothing launched, but the song is given back in Mix", emptyList<String>(), given)
     }
 }

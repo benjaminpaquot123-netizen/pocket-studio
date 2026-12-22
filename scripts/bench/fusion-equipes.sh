@@ -23,7 +23,7 @@ traces_root="docs/audits/ultra/portail"
 # rule added while batch N is open is written « from_paquet N+1 … » ON ITS refusal line, and only applies from the next
 # batch (scripts/bench/test_socle.py checks it). Only the main discussion moves the number, when it opens a batch.
 # (No batch file: batch 1. « || true »: a failing substitution would end this script silently under set -e.)
-paquet="$(sed -n 's/^paquet: *\([0-9][0-9]*\).*/\1/p' scripts/bench/portail-paquet.txt 2>/dev/null | head -1 || true)"
+paquet="$(sed -n 's/^paquet: *\([0-9][0-9]*\).*/\1/p' scripts/bench/portail-paquet.txt 2>/dev/null | sed -n 1p || true)"
 from_paquet() { [ "${paquet:-1}" -ge "$1" ]; }
 # The replay tests of a commit: the folders of docs/audits/ultra/rejeux/ (« _… » are kept failures, not tests).
 replays() { git ls-tree --name-only "$1:docs/audits/ultra/rejeux" 2>/dev/null | grep -v '^_' | sort || true; }
@@ -97,7 +97,7 @@ for zone in "${zones[@]}"; do
   if [ "$etape" = traces ]; then
   # (Batch, traces step: what the « fusion » step checked and merged, read back.)
   text="$(git show "eq/$tour-$zone:$review")"
-  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | head -1)"
+  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | sed -n 1p)"
   merged="$(awk -v z="$zone" '$1 == z { m = $2 } END { print m }' "$PS_PAQUET_LOT/fusions")"
   [ -n "$merged" ] || { echo "$zone: no merge of this zone in the batch ($PS_PAQUET_LOT/fusions)." >&2; exit 3; }
   # (Never a trace for a merge the batch did not make and test: the merge is this zone's own « Merge team » of its
@@ -122,7 +122,7 @@ for zone in "${zones[@]}"; do
   [ -n "$text" ] || { echo "$zone: no fresh review ($review) committed in eq/$tour-$zone: not merged." >&2; exit 3; }
   # PLAN-RESTE 4.0: the review names the commit it read (« relu : <sha> ») and nothing but the review itself changed
   # after it; its verdict says 0 blocking and 0 grave.
-  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | head -1)"
+  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | sed -n 1p)"
   [ -n "$read_sha" ] && git cat-file -e "$read_sha^{commit}" 2>/dev/null \
     || { echo "$zone: the review does not name the commit it read (« relu : <sha> »): not merged." >&2; exit 3; }
   # (A file changed after the review only because the team merged fx-int in, i.e. now equal to fx-int's, is not the team's.)
@@ -333,7 +333,7 @@ for zone in "${zones[@]}"; do
   fi
   prev_commit="$(git log -1 --format=%H --grep='^Portal traces of the merge ' "$before" -- "$traces_root" || true)"
   prev_file=""; prev_text=""
-  [ -z "$prev_commit" ] || prev_file="$(git diff-tree --no-commit-id --name-only -r "$prev_commit" -- "$traces_root" | grep '/selftest-chantier\.txt$' | head -1 || true)"
+  [ -z "$prev_commit" ] || prev_file="$(git diff-tree --no-commit-id --name-only -r "$prev_commit" -- "$traces_root" | grep '/selftest-chantier\.txt$' | sed -n 1p || true)"
   [ -z "$prev_file" ] || prev_text="$(git show "$prev_commit:$prev_file" 2>/dev/null || true)"
   judge_prev="$(printf '%s\n' "$prev_text" | count_of)"
   judge_why=""
@@ -348,7 +348,7 @@ for zone in "${zones[@]}"; do
     if [ "$judge_now" -gt "$judge_prev" ]; then
       # (Each line as the judge printed it, beside its form with short shas: the second is compared, the first said.)
       new_gaps="$(grep -v '^chantier : ' "$trace/selftest-chantier.txt" | short_shas | paste -d '\t' <(grep -v '^chantier : ' "$trace/selftest-chantier.txt") - \
-        | awk -F '\t' 'NR == FNR { seen[$0] = 1; next } !($2 in seen) { print $1 }' <(printf '%s\n' "$prev_text" | short_shas) - | head -12 | tr '\n' ';' || true)"
+        | awk -F '\t' 'NR == FNR { seen[$0] = 1; next } !($2 in seen) { print $1 }' <(printf '%s\n' "$prev_text" | short_shas) - | sed -n 1,12p | tr '\n' ';' || true)"
       judge_why="the judge goes up ($judge_prev → $judge_now écarts since $(dirname "$prev_file")); new gap(s): $new_gaps"
     fi
   fi

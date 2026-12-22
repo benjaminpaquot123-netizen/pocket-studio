@@ -49,6 +49,16 @@ class Cherche18LivePriseModelTest {
         assertEquals(rows, after.takeUndoTarget(before, emptySet()).liveRows)
     }
 
+    /** « Annuler » of a take keeps Pad Live's pack, page and stars, as it keeps its pads. */
+    @Test
+    fun undoingATakeKeepsPadLivesPackPageAndStars() {
+        val before = project().copy(padLive = PadLiveSet(home = true).withPack(0, "house"))
+        val during = before.padLive.withPack(0, "trap").copy(page = 1).withStars(1, 3)
+        val after = before.copy(padLive = during, liveTake = "t")
+        val back = after.takeUndoTarget(before, emptySet()).padLive
+        assertEquals("the pack's name, its page, the stars", Triple("trap", 1, listOf(3)), Triple(back.packOf(0), back.page, back.stars.take(1)))
+    }
+
     /** A brick copied keeps its song passage. */
     @Test
     fun aBrickCopiedKeepsItsSongPassage() {

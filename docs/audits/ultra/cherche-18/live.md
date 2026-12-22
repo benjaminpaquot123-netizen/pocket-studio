@@ -95,13 +95,13 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Acceptation : La prise joue le coup comme je l’ai entendu.
 - Test rouge : `Cherche18LivePriseModelTest#aOneShotTappedTwiceBeforeItsBeatIsNotWrittenTwice`
 
-### C18-live-12 (détail) Annuler une prise change aussi le nombre de lignes de la grille
-- Écran : Live, « Annuler la prise ». Lot : C18-LIVE-1.
-- Gestes : Prise, régler « Cases » sur 4 lignes, « Annuler la prise ».
-- On voit : La grille reprend son ancienne taille.
-- Cause : PM/Performance.kt:315-318
+### C18-live-12 (gêne) Annuler une prise enlève aussi le pack, la page et les étoiles de Pad Live, et le nombre de lignes de la grille
+- Écran : Live, Pad Live. Lot : C18-LIVE-1.
+- Gestes : 1. Pad Live : prise, charger un autre pack, changer de page ou gagner des étoiles, « Fin », « Annuler la prise ». 2. Live : prise, régler « Cases » sur 4 lignes, « Annuler la prise ».
+- On voit : 1. Les pads gardent les sons du nouveau pack, mais le bouton redonne l’ancien nom, la page revient en arrière et les étoiles sont perdues. 2. La grille reprend son ancienne taille.
+- Cause : PM/Performance.kt:315-319 (`takeUndoTarget` garde `live`, ni `padLive` ni `liveRows` ; contraire à DECISIONS:719). `padLive.take`, lui, doit partir avec la prise
 - Acceptation : Annuler la prise n’enlève que la prise.
-- Test rouge : `Cherche18LivePriseModelTest#undoingATakeKeepsTheGridSize`
+- Test rouge : `Cherche18LivePriseModelTest#undoingATakeKeepsTheGridSize`, `Cherche18LivePriseModelTest#undoingATakeKeepsPadLivesPackPageAndStars`
 
 ### C18-live-13 (détail) Fausse alerte « Plus aucune partie possible : la prise va s’arrêter. »
 - Écran : Live, prise. Lot : C18-LIVE-1.
@@ -528,6 +528,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Test rouge : `Cherche18LivePadsTest#twoTakesInBricksHaveTwoNames`
 
 ## Soupçons (sans preuve jouée, non comptés)
+- « Sur un pad » (prise jouée) ne revérifie pas que le pad est resté vide après l’écriture du fichier : un son posé pendant ce court moment serait écrasé (A/padlive/PlayedTake.kt:210-236 ; ↶ le rend).
 - « Ramener » une version d’avant une prise laisse la piste « Pads live » de cette prise jouer par-dessus. Joué rouge (`Cherche18LiveCoupeeTest#theVersionBeforeATakeComesBackWithoutItsPads`), mais non compté : PM/SongVersions.kt:5-11 dit que les pistes restent celles du projet. À trancher avec C18-live-07 ; ne pas supprimer la piste, elle doit voyager avec sa version.
 - « Ramener » une version pendant qu’une case du Live enregistre : la garde (A/rhythm/RhythmViewModel.kt:6292) ne regarde pas cet enregistrement.
 - L’appli fermée pendant l’enregistrement d’une case : rien n’en est gardé (`onCleared`, A/rhythm/RhythmViewModel.kt:12852-12904).
@@ -554,6 +555,8 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Tablette : l’aide dit « Effets » alors que la 303 est affichée (`onTab`).
 
 ## Vu ailleurs
+- Paquet `remix` : « Mettre à jour aussi » écrase le son d’un pad live qui ne contient plus le bout (A/remix/CutScreen.kt:805, 825 ; A/remix/StemBoardRouter.kt:354-355) ; lu, pas joué.
+- Paquet `remix` : un bout posé sur un pad des pages B à D n’est jamais mis à jour, sans un mot, et s’appelle « Pad 18 » au lieu de « B2 » (A/remix/StemBoardRouter.kt:346-347, A/remix/CutScreen.kt:826, A/remix/WorkshopScreen.kt:282) ; lu, pas joué.
 - Paquet `session` : la carte des pads live et son plein écran comptent les mesures par 4 quelle que soit la mesure du morceau (A/session/LivePadsCard.kt:115-119, A/session/LivePadsFullScreen.kt:723-726) : 12 temps à 3/4 s’affichent « 3 mes. » au lieu de 4 ; Pad Live, lui, compte juste (A/padlive/PadModes.kt:95-100). Près de LP-45-SUITE.
 - Paquet `session` : l’enregistrement au micro vers un pad live continue, sans rien à l’écran, une fois la feuille de choix fermée (A/session/LivePadsFullScreen.kt vers 236, `onDismissRequest` n’appelle pas `stopRecord` ; jusqu’à 30 s).
 - Paquet `synth` : même faiblesse que C18-live-26 dans A/synth/SynthScreen.kt:1069.
@@ -572,4 +575,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-5.md`.
 - Très gros projets et parties très longues ou d’un seul pas ; projet ouvert pendant que le Live joue.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 10 graves, 38 gênes, 17 détails, 24 soupçons
+Total : 10 graves, 39 gênes, 16 détails, 25 soupçons

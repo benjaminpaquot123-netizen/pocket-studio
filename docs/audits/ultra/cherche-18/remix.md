@@ -918,6 +918,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Je chante une minute dans une case du Live, je touche ■ Fin : la case joue les dernières mesures que j'ai chantées ; tant que ■ Fin est affiché, le micro écoute. »
 - Test : `Cherche18RemixCaseMicroTest#theCellDoesNotSayItRecordsOnceTheMicrophoneHasStopped`, `#aLongTakeKeepsItsLastBars` (témoin vert : `#control_aShortTakeIsPlacedAtItsEnd`)
 
+### C18-remix-131 (détail) : « Boucle » touché pendant qu'on écoute le bout coupe le son au lieu de le faire tourner
+
+- Écran : Remix › « Découper la chanson ». Gestes : ▶ sur la vignette du bout qui est sous le trait orange, puis « Boucle » pendant qu'on l'entend.
+- On voit : « Boucle » s'allume, le bout est bien marqué en boucle, mais le son s'arrête net. Il faut toucher ▶ de nouveau pour l'entendre tourner ; un second « Boucle » enlève la boucle. Bout pas encore lancé : « Boucle » le fait tourner tout de suite, comme l'aide le promet.
+- Cause : `remix/CutScreen.kt:742-746` demande `play(bout, loop = true)` et `remix/StemBoardRouter.kt:159-163` lit « le même bout, déjà joué » comme un arrêt, sans regarder `loop`.
+- Acceptation : « J'écoute un bout, je touche Boucle : il continue et tourne en rond. »
+- Test : `Cherche18RemixBoucleEcouteeTest#loopTouchedWhileThePieceIsHeardLoopsIt` (témoin vert : `#control_loopTouchedInSilenceLoopsIt`)
+
+### C18-remix-132 (gêne) : après « Accueil » puis « Continuer », le Remix rouvre la découpe laissée ouverte, même celle d'une autre chanson
+
+- Écran : Mode simple, Remix › « Découper la chanson ». Gestes : laisser la découpe ouverte, « Plus » › « Accueil », « Continuer », « Plus » › « Remix ». Ou la même chose avec une autre chanson, découpée depuis « Bibliothèque de sons ».
+- On voit : l'écran de découpe, pas la page du Remix. Avec l'autre chanson, le projet qui joue « Boys » rouvre sur « Nuit », et ce qu'on y coupe est pris dans la mauvaise chanson. « Retour » en sort. C'est la demande de Benjamin (v37.4, n° 3) qui ne tient pas dans l'appli entière : `RemixHomeOnNewVisitTest` rejoue un montage sans la clé fautive, donc reste vert.
+- Cause : `ui/AppRoot.kt:3272-3278`, la clé `coverSeen` change au passage de l'accueil et fait oublier `drawnFor` (`:277-289`), qui renaît avec la visite neuve : aucun écart n'est vu, `CutVisits` garde la découpe ouverte. Prouvé en figeant cette clé dans un arbre d'essai. Derrière, une seconde cause : `closeApart` (`rhythm/RhythmViewModel.kt:6815`) n'est appelé que par la sortie de la découpe, jamais par `goHome` (`ui/AppRoot.kt:637-639`), et « Découper la chanson » rouvre alors « Nuit ».
+- Acceptation : « Je quitte le studio pendant une découpe et j'y reviens : le Remix s'ouvre sur sa page, et “Découper la chanson” ouvre la chanson de mon projet. »
+- Test : `Cherche18RemixChansonAPartTest#theProjectsCutIsNotStillOpenAfterHome`, `#anotherSongsCutIsNotStillOpenAfterHome` (témoin vert : `#control_closedFirstTheRemixPageCutsTheProjectsSong`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -973,6 +989,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Clavier MIDI : associer un réglage à la molette (CC 1) ou à la pédale (CC 64) est accepté et affiché, mais ne ferait rien (`rhythm/RhythmViewModel.kt:2973-2986`). Lu, non joué.
 - Pads, « Garder dans ma bibliothèque » d'un son « Calé au tempo » : gardé avec le tempo du projet, alors que le fichier gardé est à son tempo d'origine (`rhythm/RhythmViewModel.kt:3113-3115`). Lu, non joué.
 - Pads, « Découpe » : toucher « Grille » avant la fin de l'analyse laisserait « Sur les pads » gris (`rhythm/RhythmViewModel.kt:8674-8678`, `:8708-8724`). Lu, non joué.
+- Remix, Mode simple : après l'ajout d'une chanson, le message « Ta boucle devient un morceau aussi long que la chanson… » se pose sur « Découper la chanson » et prend le toucher jusqu'à « Compris » (place des messages dans `ui/AppRoot.kt`, même famille que T17-57).
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

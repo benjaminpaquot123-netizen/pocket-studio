@@ -1,0 +1,106 @@
+package com.pocketstudio.app.rhythm
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import com.pocketstudio.app.tuto.TutoHints
+import com.pocketstudio.model.Project
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Lot REP-TUTO-3. T17-143: the tutorial speaks of « cells 12 and 16 », so each cell of the grid shows its number while
+ * a tutorial runs. TUTOA-20: in Arabic at 200 %, the first cell still says where the reading starts (« 1 → »), without
+ * a row of its own (RhythmHeadTutoTest: that row pushed the cells under the panel).
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h780dp")
+class RepTuto3GridTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @After
+    fun noTutorial() {
+        TutoHints.active = false
+        TutoHints.cells = null
+    }
+
+    private fun grid(tuto: Boolean, direction: LayoutDirection, font: Float) {
+        TutoHints.active = tuto
+        TutoHints.cells = if (tuto) 0 to setOf(0, 11, 15) else null
+        compose.setContent {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalLayoutDirection provides direction, LocalDensity provides Density(d.density, font)) {
+                PocketStudioTheme {
+                    RhythmScreen(project = Project(), transport = TransportUi(selectedPad = 0), live = { LiveUi() }, canUndo = false, canRedo = false, actions = RhythmActions())
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(500)
+    }
+
+    private fun drawn(tag: String): TextLayoutResult {
+        val out = mutableListOf<TextLayoutResult>()
+        val node = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode()
+        node.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(out)
+        return out.single()
+    }
+
+    private fun everyCellShowsItsNumber(first: String) {
+        for (step in 0 until 16) {
+            val text = drawn("cell_no_$step")
+            assertEquals(if (step == 0) first else "${step + 1}", text.layoutInput.text.text)
+            assertFalse("cell ${step + 1}: its number is cut", text.hasVisualOverflow)
+            assertEquals("cell ${step + 1}: its number wraps", 1, text.lineCount)
+            val no = compose.onNodeWithTag("cell_no_$step", useUnmergedTree = true).getBoundsInRoot()
+            val cell = compose.onNodeWithTag("step_$step").getBoundsInRoot()
+            assertTrue("cell ${step + 1}: $no out of $cell", no.left >= cell.left && no.right <= cell.right && no.top >= cell.top && no.bottom <= cell.bottom)
+        }
+    }
+
+    @Test
+    fun aTutorialNumbersTheCells() {
+        grid(tuto = true, LayoutDirection.Ltr, 1f)
+        everyCellShowsItsNumber("1")
+    }
+
+    @Test
+    fun theNumbersStayWholeAt200() {
+        grid(tuto = true, LayoutDirection.Ltr, 2f)
+        everyCellShowsItsNumber("1")
+    }
+
+    @Test
+    fun theArabicFirstCellSaysWhereToStartAt200() {
+        grid(tuto = true, LayoutDirection.Rtl, 2f)
+        everyCellShowsItsNumber("1 →")
+        val text = drawn("cell_no_0")
+        assertTrue("the arrow is not right of « 1 »", text.getBoundingBox(0).left < text.getBoundingBox(2).left)
+        assertTrue("cell 1 is not the leftmost", compose.onNodeWithTag("step_0").getBoundsInRoot().left < compose.onNodeWithTag("step_1").getBoundsInRoot().left)
+        assertEquals("no row of its own", 0, compose.onAllNodesWithTag("grid_reading_dir", useUnmergedTree = true).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun withoutATutorialTheGridStaysBare() {
+        grid(tuto = false, LayoutDirection.Ltr, 1f)
+        assertEquals(0, compose.onAllNodesWithTag("cell_no_0", useUnmergedTree = true).fetchSemanticsNodes().size)
+    }
+}

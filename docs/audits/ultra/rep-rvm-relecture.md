@@ -1,5 +1,5 @@
 # Relecture neuve : lot REP-RVM
-relu : 0b12f43b
+relu : 36356168
 
 Relecteur : sous-agent neuf, n'a pas écrit le code. Trois passes en lecture seule : `6e4a9abc..189a4ca4`, puis `189a4ca4..81b44feb`, puis `81b44feb..e97f82e2`. Après la troisième, seuls l'intégration (paquet 41, textes) et le rapport du lot sont entrés ; ces ajouts n'ont pas été relus par le sous-agent.
 

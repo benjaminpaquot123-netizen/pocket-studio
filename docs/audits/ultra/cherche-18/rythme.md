@@ -1501,6 +1501,46 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : « Écouter seul » sur un pad sans coup dit qu'il n'a pas encore de coup ; il n'annonce jamais une boucle quand rien ne joue.
 - Tests rouges : `Cherche18RythmeMuetTest#aPadWithoutAnyHitIsNotSaidToPlayInALoop` (témoin vert : `#control_aPadWithAHitLoops`)
 
+### C18-rythme-192 (gêne) « Sans les envois » perd la réverbe et l'écho des courbes, des lancers et d'« Espace »
+- Écran : Exporter, un fichier par piste, « Avancé »
+- Gestes : Donner de la réverbe à une piste par une courbe d'envoi, par un « Lancer » écrit dans la chanson ou par la macro « Espace » (l'envoi de la tranche reste à 0) → Exporter un fichier par piste, « sans les envois (réverbe et écho à part) ».
+- Vu : Aucun fichier « reverbe » ni « echo » : l'effet a disparu, les pistes additionnées ne redonnent plus le morceau. Avec un envoi réglé à la main, le fichier existe.
+- Cause : `RhythmViewModel.kt:12109-12112` : `returnStems` ne regarde que les envois enregistrés des tranches (`sends`), alors que le moteur nourrit aussi les bus par la courbe (`Engine.cpp:1466`), par « Espace » et par les lancers (`Mixer.cpp:517-524`). Piège : une courbe restée à 0 ne doit pas créer un fichier muet.
+- Acceptation : Les fichiers « sans les envois » additionnés redonnent tout le morceau, quelle que soit la façon dont la réverbe ou l'écho a été mis.
+- Tests rouges : `Cherche18RythmeEnvoisTest#theReverbOfASendCurveHasItsFile`, `#theReverbOfTheSpaceMacroHasItsFile`, `#theEchoOfAThrowHasItsFile`
+
+### C18-rythme-193 (détail) Le casque d'une partie de la chanson ne dit pas que la chanson dépasse la boucle
+- Écran : Remix, les quatre parties de la chanson
+- Gestes : Sur une boucle courte, une longue chanson aux quatre parties coupées → casque (seul) sur une partie.
+- Vu : La chanson se remet à jouer et rien n'est dit. Le haut-parleur de la même partie, lui, dit « La chanson dure … de plus que ta boucle » et offre « Allonger le morceau ».
+- Cause : `RhythmViewModel.kt:6925` `toggleStemSolo` ne passe pas par `sayRemixPastEnd`, contrairement à `toggleStemMute` (`:6895-6900`).
+- Acceptation : Le casque qui fait réentendre une chanson plus longue que la boucle le dit, avec « Allonger le morceau », comme le haut-parleur.
+- Test rouge : Cherche18RythmeEnvoisTest#theHeadphonesOfAPartSayTheSongRunsPastTheLoop
+
+### C18-rythme-194 (grave) « Fondu de sortie » sur une partie d'une mesure éteint tout le morceau avant elle
+- Écran : Structure, fiche d'une partie
+- Gestes : Une dernière partie d'une mesure (longueur 1, « Couper la partie », « Fill à la fin ») → « Fondu de sortie ». Autre essai : « Fondu d'entrée » sur la même partie.
+- Vu : Fondu de sortie : toutes les mesures d'avant jouent presque sans son (volume général à 0,08 dès la première). Fondu d'entrée : « Fait », mais la mesure commence à plein volume.
+- Cause : `PartIntents.kt:306-330` `fade` : sur une mesure, le point de début et le point de fin tombent sur la même mesure, le second écrase le premier et rien ne tient le niveau d'avant.
+- Acceptation : Un fondu demandé sur une partie d'une mesure s'entend dans cette mesure seulement ; tout ce qui la précède garde son volume.
+- Tests rouges : `Cherche18RythmeModelMesureTest#aFadeOutOnOneBarLeavesTheSongBeforeItAlone`, `#aFadeOutOnTheBarOfAFillLeavesTheSongBeforeItAlone`, `#aFadeInOnOneBarStartsLow`
+
+### C18-rythme-195 (gêne) Un volume enregistré au milieu de la chanson change aussi tout le début
+- Écran : Courbes, « Enregistrer »
+- Gestes : Écouter la chanson, « Enregistrer » les gestes, bouger le volume d'une piste à la deuxième mesure.
+- Vu : La première mesure, jouée avant le geste, prend elle aussi le nouveau volume (0,3 au lieu de 0,8) à la réécoute.
+- Cause : `RhythmViewModel.kt:6469-6500` `recordGesture` écrit un seul point ; la courbe tient sa première valeur avant lui. `writeTake` (`Performance.kt:400-432`) pose, lui, le point d'avant. À revoir avec le correctif : `BenchEngineTest#aKnobMovedWhileTheSongPlaysWritesOnTheSongsBar` attend un seul point.
+- Acceptation : Un volume bougé pendant l'enregistrement change la chanson à partir du geste ; ce qui est avant reste comme on l'a entendu.
+- Test rouge : Cherche18RythmeGesteTest#theBarBeforeTheGestureKeepsItsVolume
+
+### C18-rythme-196 (gêne) « Variation » fait taire la voix enregistrée de la partie
+- Écran : Structure, fiche d'une partie
+- Gestes : Une prise de voix posée sur une scène jouée deux fois → sur la seconde partie, « Variation » (ou « Celle-ci seulement »).
+- Vu : La voix ne joue plus dans cette partie, sans un mot ; batterie et instruments y sont toujours.
+- Cause : `PartIntents.kt:195-200` `variationOfPart` : la partie passe sur une scène neuve, la prise reste attachée à l'ancienne (`AudioTracks.kt:300` `audioPlays`).
+- Acceptation : Une partie qu'on rend différente garde tout ce qu'on y entendait, la voix comprise.
+- Test rouge : Cherche18RythmeModelMesureTest#aPartMadeItsOwnKeepsItsVoice
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1538,4 +1578,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 14 graves, 115 gênes, 59 détails, 15 soupçons
+Total : 15 graves, 118 gênes, 60 détails, 15 soupçons

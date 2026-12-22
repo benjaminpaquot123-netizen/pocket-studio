@@ -378,4 +378,29 @@ class Cherche18RythmePrisesTest {
         pass(100)
         assertEquals("the part the take starts from", 2, vm.project.value.song[runBlocking { vm.recordTarget.first() }.fromPart].scene)
     }
+
+    /** Taking an empty part out during a take: what is said speaks of taking out, not of moving. */
+    @Test
+    fun takingOutAnEmptyPartDuringATakeSaysTheRightThing() {
+        val vm = vm { p -> p.copy(scenes = listOf(Scene("A", p.drums.toggle(0, 0)), Scene("B"), Scene("C", p.drums.toggle(2, 8))), scene = 0, drums = p.drums.toggle(0, 0)).sanitized() }
+        vm.recordTake(TakeSource.KEYS)
+        assertTrue("the menu offers it", vm.canRemoveScene(1))
+        vm.removeEmptyScene(1)
+        val said = vm.notice.value
+        vm.recordTake(TakeSource.KEYS)
+        assertNotNull("something is said", said)
+        assertTrue("said: $said", "déplacer" !in said!!)
+    }
+
+    /** The same key at the same place on two turns of the loop: the card counts the note there is. */
+    @Test
+    fun theTakeCardCountsTheNotesThereAre() {
+        val vm = vm()
+        val turn = vm.project.value.synthNotes.steps.toDouble()
+        vm.recordTake(TakeSource.KEYS)
+        vm.key(60, 0.0, 1.0)
+        vm.key(60, turn, turn + 1)
+        vm.recordTake(TakeSource.KEYS)
+        assertEquals("notes said", vm.project.value.synthNotes.notes.size, vm.noteTake.value!!.notes)
+    }
 }

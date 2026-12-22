@@ -404,4 +404,19 @@ class Cherche18RythmeAudioTest {
         repeat(20) { pass(20) }
         return vm
     }
+
+    /** The loop that set the tempo undone with the general arrow: the banner no longer says the tempo follows it. */
+    @Test
+    fun theTempoBannerGoesWithTheLoopUndone() {
+        val vm = open(Project(name = "Vide"))
+        val seconds = 8 * 60.0 / 113
+        val tone = com.pocketstudio.app.audio.Pcm(FloatArray((seconds * 48_000).toInt() * 2) { k -> (0.3 * kotlin.math.sin(k / 2 * 0.03)).toFloat() }, 2, 48_000)
+        assertTrue(vm.placeOnLivePad(0, tone, "Boucle", known = 113.0))
+        waitUntil("the loop never reached the pad") { vm.project.value.live.clips[0] != null }
+        assertTrue("the banner is up", vm.tempoSet.value != null)
+        vm.undo()
+        assertEquals("the tempo is back", 120.0, vm.project.value.tempoBpm, 0.0)
+        assertEquals("the loop is gone", null, vm.project.value.live.clips[0])
+        assertEquals("the banner", null, vm.tempoSet.value)
+    }
 }

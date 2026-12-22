@@ -144,4 +144,20 @@ class Cherche18RythmeModelTest {
         val lane = drums.withCaptured(capture, 16)!!.lanes[0]
         assertTrue("hits heard: ${lane.hits.keys}", lane.hits.keys.count { it < lane.loopSteps(16) } == 3)
     }
+
+    /** « Ma mélodie » recorded in A, then another one in B: B plays its own in the song. */
+    @Test
+    fun aMelodyRecordedInASecondPartIsHeardInIt() {
+        val drums = Project().drums.toggle(0, 0)
+        val song = Project(scenes = listOf(Scene("A", drums), Scene("B", drums)), song = listOf(SongPart(0), SongPart(1))).syncScenes()
+        val p = SimpleMelody.add(song, null, null)!!
+        val id = SimpleMelody.trackOf(p)!!
+        fun take(q: Project, scene: Int, pitch: Int) = SimpleMelody.spread(
+            q.switchScene(scene).let { r -> r.withTrack(r.track(id).let { t -> t.copy(notes = t.notes.copy(notes = listOf(Note(0, 24, pitch)))) }) }.switchScene(0), id, scene)
+        val one = take(p, 0, 60)
+        assertEquals("the first take is heard in both parts", listOf(0, 0), one.song.map { it.sceneFor(SongPart.inst(id)) })
+        val two = take(one, 1, 72)
+        val heard = two.song.map { part -> two.sceneView(part.sceneFor(SongPart.inst(id))).track(id).notes.notes.map { it.pitch } }
+        assertEquals("heard in A, then in B", listOf(listOf(60), listOf(72)), heard)
+    }
 }

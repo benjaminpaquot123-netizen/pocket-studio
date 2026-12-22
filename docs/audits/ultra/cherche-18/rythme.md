@@ -1670,10 +1670,10 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Tests rouges : `Cherche18RythmePendantTest#theBassFallsInTheSceneItWasAskedInEvenWhenAnotherIsShown`, `#theBassOnThe303NeverReplacesAnotherScenesPattern`
 
 ### C18-rythme-213 (gêne) « Depuis ma prise » et « Tout le morceau » partent d'une partie où la prise est coupée
-- Écran : Pistes audio, bouton « ▶ Depuis ma prise » et feuille « Où elle joue »
+- Écran : Pistes audio, carte de la prise : bouton « ▶ Depuis ma prise » et réglage « Où elle joue »
 - Gestes : Chanson A, A avec une voix gardée sur A → frise : toucher le bloc de la voix dans la première partie (elle s'y tait) → « ▶ Depuis ma prise », ou « Où elle joue » › « Tout le morceau ».
-- Vu : La lecture part d'une partie où la voix est coupée ; avec « Tout le morceau », la prise recule au début de cette partie coupée et ne s'entend plus. Même chose pour une voix de la scène B lancée par-dessus la scène A dans une prise du Live : B joue seule, ou la prise saute à la mesure 1.
-- Cause : `rhythm/RhythmViewModel.kt:2150-2159` (`setAudioSong`) et `rhythm/RhythmViewModel.kt:2217` (`playFromTake`) prennent la première partie qui porte la scène de la prise, alors que l'écoute suit `audioPlays` (`AudioTracks.kt:300-304`), qui tient compte des pistes coupées et lancées partie par partie.
+- Vu : La lecture part d'une partie où la voix est coupée ; avec « Tout le morceau », la prise recule au début de cette partie coupée : on n'en entend plus rien si elle tient dans cette partie, il en manque le début si elle est plus longue. Même chose pour une voix de la scène B lancée par-dessus la scène A dans une prise du Live : « Depuis ma prise » joue la scène B seule, hors du morceau, et « Tout le morceau » met la prise à la mesure 1.
+- Cause : `rhythm/RhythmViewModel.kt:2150-2159` (`setAudioSong`) et `rhythm/RhythmViewModel.kt:2217-2222` (`playFromTake`) prennent la première partie qui porte la scène de la prise, alors que l'écoute suit `audioPlays` (`AudioTracks.kt:300-304`), qui tient compte des pistes coupées et lancées partie par partie.
 - Acceptation : « Depuis ma prise » et « Tout le morceau » partent de la première partie où l'on entend la prise.
 - Tests rouges : `Cherche18RythmeDepuisPriseTest#fromMyTakeStartsWhereTheTakeIsHeard`, `#theWholeSongKeepsTheTakeHeard`, `#fromMyTakeFindsTheVoiceLaunchedOverAnotherScene`, `#theWholeSongFindsTheVoiceLaunchedOverAnotherScene`
 
@@ -1688,17 +1688,17 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-215 (gêne) Un kit intégré choisi pendant qu'un pack se charge est remplacé par le pack
 - Écran : Rythme, « Kit ▾ »
 - Gestes : « Kit ▾ » → un pack téléchargé → aussitôt « Kit ▾ » → « Studio ».
-- Vu : « Studio » est mis, puis les pads prennent les sons du pack demandé avant. Aucun mot.
-- Cause : `rhythm/RhythmViewModel.kt:7834-7885` (`chooseKit`) : les kits intégrés ne regardent pas si un kit se charge (un second pack, lui, est refusé par « Patiente un instant… », `:8013-8017`) ; à la fin du chargement `putKit` (`:7892`) écrit les 16 pads sans vérifier que le kit est toujours voulu.
+- Vu : « Studio » est mis, puis les pads prennent les sons du pack demandé avant. L'appli annonce « Fait : kit (nom du pack) sur les 16 pads », sans dire que « Studio » vient d'être remplacé.
+- Cause : `rhythm/RhythmViewModel.kt:7834-7885` (`chooseKit`) : les kits intégrés ne regardent pas si un kit se charge (un second pack, lui, est refusé par « Patiente un instant… », `:8013-8017`) ; à la fin du chargement `putKit` (défini en `:7892`, appelé en `:8036`) écrit les 16 pads sans vérifier que le kit est toujours voulu. Même trou pour « Trap (808) », « Drill (808) » et « Drum & bass » (`:7859-7887`), et quand c'est un kit General MIDI qui se charge (`loadKit`, lu, pas joué).
 - Acceptation : Le dernier kit choisi est celui qui joue, ou l'appli dit de patienter.
 - Test rouge : Cherche18RythmeCalculTest#theLastKitChosenIsTheOneOnThePads
 
 ### C18-rythme-216 (détail) Un passage refait est perdu si la piste est vidée pendant « Écriture de la prise… »
 - Écran : Pistes audio, « Refaire » puis ⋮ › « Vider la piste »
-- Gestes : « Refaire » une mesure → pendant « Écriture de la prise… », ⋮ › « Vider la piste ».
+- Gestes : « Refaire » une mesure → pendant « Écriture de la prise… », ⋮ › « Vider la piste » (ou « Supprimer la piste » : même chemin, `:2821`, lu, pas joué).
 - Vu : Le passage chanté n'est nulle part : ni sur la piste, ni dans les autres prises, ni proposé à la réouverture. Annuler rend l'ancienne prise, pas le passage.
-- Cause : `rhythm/RhythmViewModel.kt:2822` (`placePunch`) abandonne sans rien dire quand la prise a changé pendant le raccord (la vérification de `:2801` a déjà passé), puis `:2831` efface la note de secours.
-- Acceptation : Un passage que l'on vient de chanter est gardé, ou « Vider la piste » attend la fin de l'écriture.
+- Cause : `rhythm/RhythmViewModel.kt:2822` (`placePunch`) abandonne sans rien dire quand la prise a changé pendant le raccord (la vérification de `:2801` a déjà passé), puis `:2829-2831` efface la note de secours.
+- Acceptation : Un passage que l'on vient de chanter est gardé, ou « Vider la piste » et « Supprimer la piste » attendent la fin de l'écriture.
 - Test rouge : Cherche18RythmeCalculTest#aRedoneBarIsNeverLostWhenTheTrackIsEmptied
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)

@@ -875,6 +875,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand j'envoie plusieurs bouts ensemble, “Annuler” les reprend tous, ou ne m'est pas proposé. »
 - Test : `Cherche18RemixAnnulerLotTest#undoOfThreePiecesSentTogetherTakesTheThreeBack`
 
+### C18-remix-125 (gêne) : une chanson trop loin de mon tempo est comptée plus courte qu'on ne l'entend
+- Écran : page Remix, morceau et fichier partagé. Gestes : un projet rapide qui a déjà sa batterie (200 BPM dans le test), « Mettre dans mon projet » une chanson à moins de la moitié de ce tempo (90 BPM, 3 minutes), garder le tempo du projet.
+- On voit : un message dit que la chanson est trop loin pour être calée (limite voulue, de la moitié au double) et elle joue à sa vitesse, 3:00 ; mais le projet la compte calée, 1:21 : la brique faite « aussi longue que la chanson » dure 1:22 et la coupe à moins de la moitié, l'alerte « la chanson dépasse la fin » se tait, la page continue de dire qu'elle « se cale sur le tempo ». Témoin vert : au double exactement, elle est calée et bien comptée. Lu, non joué : le fichier dure comme les parties, donc coupé pareil ; plus du double dans l'autre sens, un silence à la fin ; même mauvais compte quand la copie échoue faute de mémoire ; couper « Caler au tempo » rétablit le compte.
+- Cause : `PM/Remix.kt:84-85` (`stretchFor` n'a pas de borne, et `remixSteps`, `remixSpans`, `withRemixPlaced`, `PM/RemixOverrun.kt:14-20`, `remixSecondsPerStep` de `PM/StemEdits.kt:103` s'en servent) alors que le lecteur renonce hors de 0,5 à 2 (`rhythm/RhythmViewModel.kt:6549-6552`, `:6592`, `:6644`) ; textes : `remix/RemixScreen.kt:1262-1263`, `remix/SongImportSheet.kt:169`.
+- Acceptation : « Quand la chanson est trop loin de mon tempo pour être calée, sa longueur et la fin du morceau suivent ce que j'entends, et l'écran ne dit pas qu'elle est calée. »
+- Test : `Cherche18RemixTropLoinTest#aSongTooFarToBeFittedLastsWhatIsHeard`, `#thePartMadeForItHoldsAllOfIt`
+
+### C18-remix-126 (gêne) : « Rejouer la voix en notes » ne répond pas depuis une brique placée après la chanson
+- Écran : page Remix, un morceau plus long que la chanson. Gestes : montrer une brique dont la première place est après la fin de la chanson (une outro), « Rejouer la voix en notes » ou « Rejouer la basse en notes ».
+- On voit : rien, ni piste ni message, bouton pourtant allumé. Depuis une brique où la chanson joue, il répond (témoins verts). « Rejouer la basse sur l'Acid 303 » passe par la même fonction (lu, non joué).
+- Cause : `rhythm/RhythmViewModel.kt:7226` (`stemToNotes` sort sans un mot quand la partie commence après la fin de la chanson, alors que la suite, `:7230-7240`, sait repartir du début) ; boutons toujours allumés, `remix/RemixScreen.kt:909-913`.
+- Acceptation : « Quand je demande la voix ou la basse en notes, j'ai toujours une piste ou une phrase qui dit pourquoi non. »
+- Test : `Cherche18RemixNotesApresFinTest#theVoiceInNotesAnswersFromABrickAfterTheSong`, `#theBassInNotesAnswersFromABrickAfterTheSong`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

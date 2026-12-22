@@ -336,7 +336,7 @@ fun PadLiveScreen(
                 val said = if (ui.busy != null) null else ui.message ?: playSaid
                 val saidShown: () -> Unit = if (ui.message != null) actions.messageShown else ({ playSaid = null })
                 // LP-06, LP-54: with a performance just kept, the word is said in its band (two lines were written over the
-                // last row of pads), and the band stays with its buttons.
+                // last row of pads), and the band stays.
                 if (ui.takeDone) PerfLine(ui, actions, said, saidShown) else said?.let { PadLiveMessage(it, saidShown) }
             }
         }
@@ -1138,37 +1138,36 @@ private val STOP_ALL_WIDTH = 64.dp
 
 /**
  * Lot B3: a Live take just kept (● REC, then Fin): « Perf gardée · 0:42 », « Écouter », « Partager », ✕. A word [said]
- * takes the text's place while it lasts, « Écouter » and « Partager » as their pictures.
+ * has the band but for ✕ while it lasts (a few seconds): beside the buttons, a long one was cut.
  */
 @Composable
 private fun PerfLine(ui: PadLiveUi, actions: PadLiveActions, said: String?, saidShown: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 8.dp)
+        Modifier.fillMaxWidth().heightIn(max = NOTES_ROOM - 8.dp).clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 8.dp)
             .testTag("padlive_perf"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         if (said != null) {
-            PadLiveMessage(said, saidShown, Modifier.weight(1f).heightIn(max = 48.dp), fitted = true)
+            PadLiveMessage(said, saidShown, Modifier.weight(1f), fitted = true)
         } else {
             // Audit ultra round 1, n° 10: « Performan… » was cut (pt-BR, 360 dp): two lines that get smaller before any cut.
             com.pocketstudio.ui.FitText(
                 tr("Perf gardée · %s", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), Modifier.weight(1.35f).testTag("padlive_perf_text"),
                 MaterialTheme.typography.bodyMedium, color = Neon.Acid, fontWeight = FontWeight.Bold, maxLines = 2,
             )
+            // LP-55: drawn as buttons (words alone did not look like something to touch).
+            PerfButton(tr("Écouter"), "padlive_perf_listen", main = false, Modifier.weight(0.85f), actions.listenTake)
+            PerfButton(tr("Partager"), "padlive_perf_share", main = true, Modifier.weight(1.1f), actions.share)
         }
-        // LP-55: drawn as buttons (words alone did not look like something to touch).
-        PerfButton(tr("Écouter"), "padlive_perf_listen", main = false, if (said != null) Modifier.width(48.dp) else Modifier.weight(0.85f), actions.listenTake, Icons.Filled.PlayArrow.takeIf { said != null })
-        PerfButton(tr("Partager"), "padlive_perf_share", main = true, if (said != null) Modifier.width(48.dp) else Modifier.weight(1.1f), actions.share, Icons.Filled.Share.takeIf { said != null })
         IconButton(onClick = actions.dismissTake, modifier = Modifier.size(44.dp).testTag("padlive_perf_close")) {
             Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
         }
     }
 }
 
-/** A button of the kept take's band: its word, or its picture ([icon]) while a message has the room. */
 @Composable
-private fun PerfButton(label: String, tag: String, main: Boolean, modifier: Modifier, onClick: () -> Unit, icon: androidx.compose.ui.graphics.vector.ImageVector? = null) {
+private fun PerfButton(label: String, tag: String, main: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     val tint = if (main) Neon.Amber else Neon.TextPrimary
     Box(
@@ -1177,8 +1176,7 @@ private fun PerfButton(label: String, tag: String, main: Boolean, modifier: Modi
             .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 4.dp).testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
-        if (icon != null) Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(20.dp))
-        else com.pocketstudio.ui.FitText(label, style = MaterialTheme.typography.labelLarge, color = tint, fontWeight = if (main) FontWeight.Bold else null)
+        com.pocketstudio.ui.FitText(label, style = MaterialTheme.typography.labelLarge, color = tint, fontWeight = if (main) FontWeight.Bold else null)
     }
 }
 

@@ -146,7 +146,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-22 (gêne) Une boucle qui suit le tempo est dite « pas au tempo » et comptée trop longue
 - Écran : Pistes audio, export.
 - Gestes : une boucle calée (« suit le tempo ») ; changer le tempo du morceau.
-- Vu : l'écran propose de recaler une boucle déjà calée et refuse « Refaire mes. » ; la longueur comptée est celle du son non étiré (3 mesures au lieu de 2) ; en « une fois par partie », la scène jouée seule, la boucle se tait un tour sur deux (tempo monté) ou perd sa fin (tempo baissé).
+- Vu : l'écran propose de recaler une boucle déjà calée et refuse « Refaire mes. » ; la longueur comptée est celle du son non étiré (3 mesures au lieu de 2) ; en « une fois par partie », la scène jouée seule, la boucle se tait un tour sur deux (tempo monté) ou perd sa fin (tempo baissé, boucle plus longue que la scène ; lu, sans test).
 - Cause : PM/AudioTracks.kt:197 (et par lui `engineLoopSteps` :204, `audioSpans` :343), 218, 286 : `fit` n'est pas regardé ; même oubli dans `ClipEditor` et `PunchRow` (AudioTracksScreen.kt), `recordPunch` et `realignTake` (RVM vers 2526 et 2884).
 - Acceptation : une boucle qui suit le tempo n'est jamais dite « pas au tempo » ; elle compte pour les mesures qu'elle joue.
 - Tests rouges : `Cherche18RythmeModelTest#aLoopThatFollowsTheTempoIsNotSaidOffTheBeat`, `#aLoopThatFollowsTheTempoIsExportedAtTheLengthItPlays` ; `Cherche18RythmeModelLecteursTest#aLoopThatFollowsTheTempoComesBackWithEachPassOfItsScene`
@@ -1033,9 +1033,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Sons d’une piste, « 808 ».
 - Gestes : piste nommée par l’appli d’après son son (« Basse ronde ») ; choisir « 808 ».
 - Vu : la piste joue la 808 mais s’appelle toujours « Basse ronde » ; avec un piano, le nom suit.
-- Cause : `use808` (RVM:3389) ne passe pas par `followingName` (RVM:557), comme `useMultiInstrument` le fait.
+- Cause : `use808` (RVM:3389) ne passe pas par `followingName` (RVM:557), comme `useMultiInstrument` le fait ; même oubli dans `useAsTrackSound` (RVM:3049, un son « au clavier ») et `selectInstrument` (RVM:7722, un instrument General MIDI).
 - Acceptation : une piste nommée par l’appli prend le nom de son nouveau son, 808 comprise.
-- Test rouge : `Cherche18RythmeGardesTest#aTrackPutOnThe808LosesTheOldSoundsName` (témoin vert : `Cherche18RythmeGardesTest#control_aTrackPutOnAPianoTakesItsName`)
+- Tests rouges : `Cherche18RythmeGardesTest#aTrackPutOnThe808LosesTheOldSoundsName`, `Cherche18RythmePisteGeleeTest#aTrackPutOnASampledSoundLosesTheOldSoundsName`, `Cherche18RythmePisteGeleeTest#aTrackPutOnAGeneralMidiSoundLosesTheOldSoundsName` (témoin vert : `Cherche18RythmeGardesTest#control_aTrackPutOnAPianoTakesItsName`)
 
 ### C18-rythme-134 (détail) Un instrument téléchargé mais illisible joue le synthé sans un mot
 - Écran : Sons d’une piste, vrais instruments.
@@ -2525,17 +2525,17 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Après « Créer le fichier MIDI », Annuler défait mon dernier geste, et lui seul.
 - Tests rouges : `Cherche18RythmeMidiAnnulerTest#undoAfterAMidiFileUndoesTheLastGestureOnly` ; `Cherche18RythmeMidiAnnulerTest#undoAfterAMidiFileGivesBackTheTargetBefore` (témoins verts : les deux `control_…`)
 
-### C18-rythme-322 (gêne) après être sorti par « Accueil » de la découpe d'une autre chanson, Remix montre encore cette autre chanson
+### C18-rythme-322 (gêne) sorti par « Accueil » de la découpe d'une autre chanson, le tableau des pistes de Remix ouvre encore cette autre chanson
 - Écran : Remix, « Découper » d'une chanson de la bibliothèque, puis Accueil et retour dans Remix
-- Gestes : Projet avec la chanson A ; dans la bibliothèque, ouvrir la découpe de la chanson B ; « Outils », « Accueil » ; revenir dans Remix.
-- Vu : La planche ouverte est celle de B alors que le projet joue A.
+- Gestes : Projet avec la chanson A ; dans la bibliothèque, ouvrir la découpe de la chanson B ; « Accueil » ; revenir dans Remix ; « Ouvrir le tableau des pistes ».
+- Vu : L'écran de Remix nomme A, mais le tableau ouvert est celui de B.
 - Cause : `cutApart` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6787`) met B à part ; seul `closeApart` (`:6815`), appelé par la fermeture de la découpe (`remix/RemixScreen.kt:367, 369`), l'enlève. `remixVisit` (`ui/AppRoot.kt:277-286`) ferme la page sans l'enlever.
-- Acceptation : Quand je reviens dans Remix, je vois la chanson de mon projet, quel que soit le chemin par lequel j'étais sorti de la découpe d'une autre.
+- Acceptation : Dans Remix, « Ouvrir le tableau des pistes » ouvre toujours la chanson de mon projet, quel que soit le chemin par lequel j'étais sorti de la découpe d'une autre.
 - Test rouge : `Cherche18RythmeAutreChansonTest#backFromHomeTheBoardIsTheProjectsSong` (témoin vert : `Cherche18RythmeAutreChansonTest#control_theCutClosedFirstTheBoardIsTheProjectsSong`)
 
 ### C18-rythme-323 (gêne) une piste gelée n'est pas dite périmée quand une partie s'allonge ou raccourcit
 - Écran : Menu d'une piste gelée ; Rythme, « Longueur »
-- Gestes : Morceau de deux parties ; geler la mélodie ; allonger la première partie (longueur du motif de 1 à 2 mesures) ; ▶ le morceau ; ouvrir le menu de la piste gelée.
+- Gestes : Morceau de deux parties ; geler la mélodie ; allonger la première partie (longueur du motif, du 303 ou d'une autre mélodie, de 1 à 2 mesures) ; ▶ le morceau ; ouvrir le menu de la piste gelée.
 - Vu : La partie dure deux fois plus longtemps, le son gelé reste posé comme avant : il est décalé dès la deuxième partie. Le menu dit « Dégeler » sans prévenir que le morceau a changé depuis le gel.
 - Cause : `Freeze.signature` (PM/Freeze.kt:42-55) ne regarde pas la longueur des parties (`partSteps`), qui vient des motifs quand la partie n'a pas de longueur à elle.
 - Acceptation : Si j'allonge ou raccourcis une partie, la piste gelée me dit que le morceau a changé depuis le gel.
@@ -2546,12 +2546,12 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : Motif de 2 mesures ; un pad de percussion avec un coup au pas 3 et « Ce pad boucle sur » 4 pas ; « Fill à la fin ».
 - Vu : La percussion, entendue partout, s'arrête pendant toute la mesure du fill.
 - Cause : `fillAtEnd` (PM/PartIntents.kt:222-223) garde les coups écrits dans la dernière mesure, pas ceux que la boucle du pad y joue, puis enlève la boucle.
-- Acceptation : Pendant le fill, un pad qui boucle sur ses propres pas joue les mêmes coups que dans la mesure d'avant.
+- Acceptation : Pendant le fill, un pad qui boucle sur ses propres pas joue les coups qu'il aurait joués sans le fill, sauf là où le fill écrit les siens.
 - Test rouge : `Cherche18RythmeModelLecteursTest#aFillKeepsThePadThatLoopsOnItsOwn` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aFillKeepsTheSameHitsWrittenOut`)
 
 ### C18-rythme-325 (détail) « Ce pad boucle sur » ne retient pas la partie pendant que le morceau joue
 - Écran : Rythme, un pad choisi, − et + de « Ce pad boucle sur »
-- Gestes : Le morceau joue et les écrans le suivent ; toucher − ou + de « Ce pad boucle sur ».
+- Gestes : Le morceau joue et les écrans le suivent ; un pad choisi (hors « Tous les pads »), toucher − puis + de « Ce pad boucle sur », ou « Comme la boucle ».
 - Vu : La partie passe à la suivante pendant le réglage. Un coup posé ou la longueur du motif, eux, allument « ⟳ Partie ».
 - Cause : `patternShown` (PM/Scenes.kt:720-721) compare les coups des pads, pas la longueur propre de chacun.
 - Acceptation : Régler la boucle d'un pad pendant que le morceau joue garde la partie sous mon doigt, comme poser un coup.
@@ -2559,11 +2559,27 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-326 (gêne) une voix enregistrée par-dessus une boucle qui suit le tempo est étirée au prochain changement de tempo
 - Écran : Pistes audio, enregistrer sur une piste qui tient une boucle
-- Gestes : Piste audio avec une boucle qui suit le tempo ; enregistrer une voix sur cette piste ; changer le tempo du morceau.
+- Gestes : Projet sans parties, ou enregistrement réglé sur « la partie » ; piste audio avec une boucle qui suit le tempo ; enregistrer une voix sur cette piste ; changer le tempo du morceau.
 - Vu : La voix est étirée comme la boucle qu'elle a remplacée. Une voix enregistrée ailleurs garde sa vitesse et propose « Recaler sur le tempo ».
 - Cause : `withTake` (PM/Takes.kt:64-80) copie l'ancien son et ne remet pas `fit` à faux, alors que la note du champ (PM/AudioTracks.kt:129-134) dit qu'une prise garde sa vitesse.
 - Acceptation : Une voix que j'enregistre garde sa vitesse quand je change le tempo, même si elle remplace une boucle.
 - Test rouge : `Cherche18RythmeModelLecteursTest#aVoiceRecordedOverALoopKeepsItsSpeed` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aVoiceRecordedOverAnotherSoundKeepsItsSpeed`)
+
+### C18-rythme-327 (gêne) « Refaire » des mesures d’une piste gelée laisse l’instrument muet, et « Dégeler » efface le passage refait
+- Écran : Pistes audio, piste « ❄ … » ; menu de l’instrument.
+- Gestes : un morceau, un instrument gelé (« Geler la piste ») ; Pistes audio, sur la piste « ❄ … », refaire une mesure au micro ; écouter le morceau, puis « Dégeler » l’instrument.
+- Vu : la mesure refaite est bien là, mais l’instrument reste muet dans le morceau et se dit toujours gelé ; « Dégeler » enlève toute la piste audio, la mesure refaite avec (↶ la rend). Une prise entière au même endroit, elle, rend sa voix à l’instrument.
+- Cause : `placePunch` (RVM:2825) garde `frozenFrom` et `frozenSignature`, que `withTake` (PM/Takes.kt:84) et `chooseTake` (PM/AudioTracks.kt:323) remettent à zéro ; règle écrite : `docs/REVIEW.md:852` (« une prise ou un choix de prise sur l’audio gelé d’une piste la dégèle »).
+- Acceptation : une mesure refaite sur le son gelé d’une piste la dégèle, comme une prise entière : l’instrument rejoue, et rien n’efface ce qu’on vient d’enregistrer.
+- Tests rouges : `Cherche18RythmePisteGeleeTest#aBarRedoneOnAFrozenSoundGivesTheInstrumentBack`, `Cherche18RythmePisteGeleeTest#unfreezingNeverTakesTheRedoneBarAway` (témoin vert : `Cherche18RythmePisteGeleeTest#control_aNewTakeOnAFrozenSoundGivesTheInstrumentBack`)
+
+### C18-rythme-328 (gêne) Une boucle posée dans le Live sur une piste gelée puis vidée fait taire l’instrument, et « Dégeler » l’efface
+- Écran : Pistes audio, puis Live.
+- Gestes : geler un instrument ; Pistes audio, vider la piste « ❄ … » (l’instrument rejoue) ; Live, poser un son de la bibliothèque dans une case, par exemple une case batterie vide ; écouter le morceau, puis « Dégeler ».
+- Vu : la boucle va sur la piste vidée et l’instrument se tait dans tout le morceau ; son menu dit de nouveau « Dégeler », qui efface la boucle (↶ la rend).
+- Cause : `clearAudioClip` (RVM:2238) vide le clip sans effacer `frozenFrom` ; `withAudioInCell` (PM/LiveCells.kt:290-292) reprend la première piste audio sans clip, et `Freeze.audioOf`/`frozenIds` (PM/Freeze.kt) prennent alors la boucle pour le son gelé. Autre chemin que C18-rythme-43 (`putClip`).
+- Acceptation : une piste gelée qu’on vide n’a plus de lien avec l’instrument : ce qu’on y pose ensuite ne le fait pas taire et n’est jamais effacé par « Dégeler ».
+- Tests rouges : `Cherche18RythmePisteGeleeTest#aLoopOnAnEmptiedFrozenTrackLeavesTheInstrumentPlaying`, `Cherche18RythmePisteGeleeTest#aLoopOnAnEmptiedFrozenTrackIsNotUnfrozenAway` (l’état « vidée, donc dégelée » est vérifié au passage dans les deux)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2607,6 +2623,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Mode Pro, mots : `session/TimelineScreen.kt:551` « Ouvrir dans Rythme » et `ui/AppRoot.kt:4687` « Remplis-la dans Rythme, Acide ou Synthé » emploient des noms d'écrans du Mode Pro (même famille que 288 et 289).
 - `sounds/SoundBrowser.kt:137` : « télécharge d'autres packs ci-dessous » sans liste dessous (voir T17-117).
 - Remix (prouvé rouge) : chanson à 85 dans un morceau à 174, « Caler au tempo » allumé : la ligne sous la chanson dit qu’elle « se cale sur le tempo », alors que l’appli l’a refusée (plus du double). Cause : `remix/RemixScreen.kt:1262` (`tempoLine`) ne regarde pas l’écart permis ; même promesse dans `SongImportSheet.kt:76`, `:170` et le message après l’import (`AppRoot.kt`, vers 1629). Acceptation : quand la chanson est trop loin du tempo pour être calée, l’appli ne dit nulle part qu’elle se cale ; elle dit qu’elle garde sa vitesse. Test : `Cherche18RythmeEchecTest#aSongTooFarFromTheTempoIsNotSaidToFollowIt`.
+- Mixeur, « Ce qui joue » : une courbe tracée sur 2 mesures, la batterie ramenée à 1, est décrite « Monte de 0 % à 100 % » alors qu'on n'entend que la première moitié ; en « Une courbe par partie », des points au-delà de la boucle font dire « Bouge » d'une courbe immobile. `PM/WhatActs.kt:115-128` (`shapeIn`) ne regarde pas la longueur de la boucle. Voisin de MIX-JOUE. Joué, rouge : `Cherche18RythmeModelCeQuiJoueTest#aRiseCutByAShorterLoopEndsWhereItIsHeard` et `#aPartWhosePointsAreAllPastTheLoopIsNotMoving` (témoin vert : `#control_theWholeRiseIsHeardOverTwoBars`).
 
 ## Pas regardé
 
@@ -2617,4 +2634,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 196 gênes, 106 détails, 22 soupçons
+Total : 19 graves, 198 gênes, 106 détails, 22 soupçons

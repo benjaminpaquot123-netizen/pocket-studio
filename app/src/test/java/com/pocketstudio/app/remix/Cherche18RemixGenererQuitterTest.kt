@@ -36,7 +36,7 @@ class Cherche18RemixGenererQuitterTest {
     @After
     fun back() = h.finish()
 
-    /** « Générer » on screen, a sound of a minute made. */
+    /** « Générer » on screen, the longest sound the page can make (11 s) ready. */
     private fun page(): GenerateViewModel {
         h.start(simple = false)
         shell.tap("tab_Sons")
@@ -48,7 +48,7 @@ class Cherche18RemixGenererQuitterTest {
         assertTrue("the page « Générer » is on screen", vm.visible)
         @Suppress("UNCHECKED_CAST")
         val result = GenerateViewModel::class.java.getDeclaredField("_result").apply { isAccessible = true }.get(vm) as MutableStateFlow<Generated?>
-        result.value = Generated(Pcm(FloatArray(48_000 * 2 * 60), 2, 48_000), "vent", 1L)
+        result.value = Generated(Pcm(FloatArray(48_000 * 2 * 11), 2, 48_000), "vent", 1L)
         shell.idle(100)
         return vm
     }

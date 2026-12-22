@@ -1221,6 +1221,55 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Zoomer à deux doigts ne change jamais mes coupes, même si le premier doigt a glissé sur un trait ; il n'y a rien à annuler. »
 - Test : `Cherche18RemixDoigtDecoupeTest#aPinchAfterASmallSlideOnALineLeavesTheCutsAsTheyWere` (témoins verts : `aPinchWithoutASlideLeavesTheCutsAsTheyWere`, `oneFingerAloneStillMovesTheLine`)
 
+### C18-remix-171 (détail) : atelier : « Annuler » efface aussi le badge d'un envoi plus ancien, toujours en place
+- Écran : l'atelier, « Où mettre « X » ? ». Gestes : envoyer le même bout deux fois dans la même partie (ou sur un quatrième endroit), puis « Annuler » du bandeau.
+- On voit : le bout ne dit plus où il est, alors que le premier envoi joue toujours ; avec quatre pads, le plus ancien des trois endroits n'est pas rendu. La même liste sert à « Mettre à jour aussi » après une retouche (lu, non joué). Contournement : reposer le bout.
+- Cause : `PM/CutShelf.kt:296` (l'endroit déjà là est déplacé, et la liste coupée à trois) et `:300` (`unused` retire l'endroit au lieu de rendre la liste d'avant), appelé par `remix/StemBoardRouter.kt:456`. Le plafond de trois, lui, est voulu (`WhereUsedBadgeTest`).
+- Acceptation : « Après « Annuler », le bout affiche exactement les endroits qu'il affichait avant cet envoi. »
+- Test : `Cherche18RemixBadgesAnnulesTest#undoingTheSecondPutInTheSamePartKeepsTheBadgeOfTheFirst`, `#undoingAFourthPutGivesTheThreePlacesBack` (témoin vert : `undoingAPutElsewhereLeavesTheOtherBadge`)
+
+### C18-remix-172 (détail) : atelier : après « Annuler », « Le premier pad libre » pose une copie d'un bout déjà sur un pad
+- Écran : l'atelier, « Dans le Live ». Gestes : un bout sur le premier pad libre, le même sur un autre pad, « Annuler », puis encore « Le premier pad libre ».
+- On voit : une copie se pose sur un deuxième pad, au lieu de « est déjà sur le pad live 1 : pas de copie ». Contournement : ↶, ou vider le pad.
+- Cause : `remix/StemBoardRouter.kt:373` (`onLivePads` ne retient qu'un pad par bout), `:400` (le nouvel envoi l'écrase), `:457` (« Annuler » l'efface). Même table que le 20, effet inverse.
+- Acceptation : « Tant que ce bout est sur un pad live, « Le premier pad libre » me dit lequel et ne pose pas de copie, même si j'ai annulé un autre envoi. »
+- Test : `Cherche18RemixBadgesAnnulesTest#undoingASecondPadDoesNotMakeTheFirstOneForgotten` (témoin vert : `aSecondTouchOnFirstFreePadMakesNoCopy`)
+
+### C18-remix-173 (détail) : supprimer une chanson : le conseil parle d'un seul morceau quand il y en a deux, et ne vaut rien pour la corbeille
+- Écran : page Remix, poubelle d'une chanson jouée par deux morceaux, ou par un morceau mis à la corbeille.
+- On voit : « joue dans « Morceau deux », « Morceau un ». Retire-le d'abord de ce morceau » ; et pour « Vieux morceau (corbeille) », « Retirer du morceau », un bouton qu'on ne peut pas atteindre sans restaurer ce morceau. Contournement : trouver seul qu'il faut vider la corbeille.
+- Cause : `remix/RemixScreen.kt:1069-1076` (une seule phrase fixe) ; `PM/ProjectCatalog.kt:206` ne donne que des noms. Le refus, corbeille comprise, est voulu (`DECISIONS.md:176`) ; la phrase, non. Voisins sur la même fenêtre : 16, 89, 90.
+- Acceptation : « La fenêtre nomme chaque morceau qui joue la chanson et me dit quoi faire pour chacun, corbeille comprise. »
+- Test : `Cherche18RemixPoubelleTest#aSongPlayedByAProjectInTheBinSaysWhatToDoWithTheBin`, `#aSongPlayedByTwoProjectsIsNotAskedOutOfOneOnly` (témoin vert : `aSongPlayedByOneProjectNamesIt`)
+
+### C18-remix-174 (gêne) : depuis l'accueil, remettre une chanson dans le morceau qui la joue déjà efface ses cases et ses réglages
+- Écran : l'accueil, Remix, une chanson, « Dans un morceau existant », un morceau qui joue déjà cette chanson. Gestes : le choisir, confirmer la feuille.
+- On voit : la liste annonce « a déjà une chanson : elle sera remplacée », comme pour une autre ; ensuite les cases Remix sont vides et les volumes des pistes remis à neuf (0,4 redevient 0,8), sans un mot. Le départ et les coupes partent aussi (lu, non joué). Contournement : ↶, ou ouvrir le morceau directement.
+- Cause : `rhythm/RhythmViewModel.kt:6846-6855` (`useSong` fabrique un `Remix` neuf même pour la même chanson) ; `remix/RemixFromHome.kt:159` (la phrase dès que `hasRemix`, sans regarder quelle chanson ; `PM/ProjectCatalog.kt:18` n'en garde pas l'identifiant) ; parcours : `ui/AppRoot.kt:1978`. Voisin : le 58 (une autre chanson).
+- Acceptation : « Si le morceau choisi joue déjà cette chanson, la liste me le dit, et le choisir ne touche ni à mes cases, ni à mes volumes, ni à mes coupes. »
+- Test : `Cherche18RemixDestinationTest#aProjectThatPlaysThisVerySongIsNotSaidToLoseIt`, `Cherche18RemixCalageTest#theSameSongPutAgainKeepsItsCellsAndItsVolumes` (témoin vert : `Cherche18RemixDestinationTest#aProjectThatPlaysAnotherSongIsSaidToLoseIt`)
+
+### C18-remix-175 (détail) : tableau des pistes : rester appuyé près d'une poignée, sans glisser, déplace le bord du passage
+- Écran : le tableau des pistes, un passage choisi. Gestes : poser un doigt à côté d'une poignée (moins de 24 dp), le tenir sans bouger, le lever.
+- On voit : le bord saute sous le doigt (un passage qui finissait à 70 finit à 77). Contournement : ramener la poignée.
+- Cause : `remix/StemBoardScreen.kt:541-575` : près d'une poignée, l'appui long tombe dans `follow`, qui appelle `move(x)` tout de suite (`:592-594`). `docs/lots/FIX-2.md:7-8` pose la règle « ne bouge qu'après le seuil » et croyait ce tableau conforme. Voisin : le 164, même branche, autre cause.
+- Acceptation : « Tant que je ne fais pas glisser le doigt, le passage choisi ne change pas, même si je reste appuyé près d'une poignée. »
+- Test : `Cherche18RemixDoigtTableauTest#aFingerHeldStillBesideAHandleLeavesTheStretchAsItWas` (témoin vert : `aShortTouchBesideAHandleLeavesTheStretchAsItWas`)
+
+### C18-remix-176 (gêne) : prise micro : le tempo changé pendant le décompte fait dire « hors tempo » à une voix qui ne l'est pas
+- Écran : les pistes audio, une voix qu'on enregistre. Gestes : lancer l'enregistrement, changer le tempo pendant le décompte (bouton du tempo, puis une pastille), chanter, arrêter.
+- On voit : « Enregistrée à 120 BPM » pour une voix chantée à 100 ; « Recaler » étire alors une voix juste, et refaire un passage est refusé (lus, non joués). La coupe d'une reprise et la fin d'un passage refait se calculent aussi à l'ancien tempo (lu, non joué). Rare. Contournement : ne pas toucher « Recaler » (↶ le défait), ou refaire la prise.
+- Cause : `rhythm/RhythmViewModel.kt:2566` (le plan de la prise fige le tempo dès le toucher, `takeRequest` date avec lui) ; aucune voie du tempo (`:11100-11167`) ne regarde si une prise est en cours. Voisin : le soupçon 29 (case du Live, autre chemin).
+- Acceptation : « Si je touche au tempo pendant que j'enregistre ma voix, l'appli ne me dit jamais qu'une voix chantée sur le nouveau tempo est à recaler. »
+- Test : `Cherche18RemixSonSurPisteTest#aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo` (témoin vert : `controlATempoChangedAfterTheTakeIsSaid`)
+
+### C18-remix-177 (détail) : « Générer » : le son écouté continue quand on quitte l'appli
+- Écran : Sons, Voix, « Générer ». Gestes : écouter le son fabriqué, puis revenir à l'accueil du téléphone.
+- On voit : le son continue jusqu'à sa fin (11 s au plus), alors que les autres écoutes s'arrêtent. Un son fini pendant l'absence se lancerait seul : la page se croit encore à l'écran (prouvé) ; le départ du son est lu, non joué, et Android peut geler l'appli avant. Contournement : arrêter l'écoute avant de sortir.
+- Cause : `ui/AppRoot.kt:1315-1332` (l'arrêt de l'appli coupe la bibliothèque, Remix et la prise, rien pour `generateVm`) ; `:4002-4008` (`visible` ne redevient faux qu'en changeant de page) ; `generate/GenerateViewModel.kt:161`. Contraire au commentaire de `GenerateViewModel.kt:78` ; Remix s'arrête, lui (`DECISIONS.md:706`).
+- Acceptation : « Quand je quitte l'appli, le son généré que j'écoute s'arrête, et un son fini pendant mon absence ne part pas tout seul. »
+- Test : `Cherche18RemixGenererQuitterTest#theSoundListenedToStopsWhenTheAppIsLeft`, `#aSoundReadyWhileTheAppIsLeftDoesNotPlayByItself` (témoin vert : `controlAnotherPageStopsTheSound`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1259,6 +1308,12 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 34. Couper le début ou la fin d'une voix qui tourne en boucle : la longueur de la boucle ne changerait pas, d'où un blanc (`rhythm/RhythmViewModel.kt:2899-2905`, `loopSteps` gardé) ; voulu ou non, à trancher.
 35. « Dans le morceau » pour un seul bout, dans un projet sans morceau dont la brique tourne depuis un moment : le bout se poserait au nombre de pas joués depuis ▶ (mesure 25 par exemple), donc très loin ; avec deux bouts, à la mesure 1 (`remix/StemBoardRouter.kt:286` et `:535`). Le message donne la mesure, et un test ancien protège ce choix quand il y a un morceau. Lu, non joué.
 36. Page Remix, chanson sans tempo connu : « → Pad » et « → Live » auraient l'air actifs mais ne feraient rien et ne diraient rien (`remix/RemixScreen.kt:877-878`, `rhythm/RhythmViewModel.kt:7043` : zéro mesure à copier).
+37. La notification « … est séparé » resterait après qu'on a supprimé cette chanson (`remix/SeparationService.kt:313-343`).
+38. Atelier : un bout choisi puis caché par un filtre serait encore nommé par « Où mettre « X » ? », donc envoyé sans être vu (`remix/WorkshopScreen.kt:154`, `:224-229`).
+39. L'accordeur ouvert pendant une prise resterait sur « Le micro n'a pas pu être ouvert… » une fois la prise finie (`rhythm/RhythmViewModel.kt:8930-8935`, `ui/AppRoot.kt` vers `:4051`) ; le moteur natif manque aux tests pour le jouer.
+40. Tableau des pistes : « Fondu » changé pendant qu'un passage joue garderait l'ancien fondu à l'écoute (`remix/StemBoardScreen.kt:661`).
+41. Tableau des pistes : « Découper la voix en phrases » avec un passage choisi couperait toute la chanson, sans le dire (`remix/StemBoardScreen.kt:712-713`).
+42. Tableau et atelier : « Annuler » du bandeau effacé par « Patiente un instant… » si l'on touche un autre envoi trop vite (`remix/StemBoardRouter.kt:438`, `:735-741`).
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

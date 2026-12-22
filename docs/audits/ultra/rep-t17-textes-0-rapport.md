@@ -21,3 +21,7 @@ tests: :project-model:test, *AppTextsTest
 fichiers: project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt, project-model/src/main/resources/i18n/*/rep_t17_*.json
 chemin: Toute l'appli, dans les 14 langues | test: AppTextsTest#everyDataTextHasItsTranslations
 
+- `:project-model:test` entier : vert en `dd3e419b`.
+- `*AppTextsTest` : vert en `dd3e419b`, 1 test.
+- `garde-transverse.sh` : VERT en `dd3e419b`, 14 classes, 551 tests.
+- `PS_JUGE_BOOST=1 pre-vol.sh rep t17-textes-0` : lancé après la relecture, résultat dans le message au chef.

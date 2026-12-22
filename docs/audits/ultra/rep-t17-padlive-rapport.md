@@ -1,6 +1,6 @@
 # REP-T17-PADLIVE : rapport
 
-Branche `eq/rep-t17-padlive`, code `5842ec7b` (intégration `456ecdce`, `eq/rep-t17-prises` `4f0a536e` et `eq/rep-padlive` `50591ca0` contenues). État : 13 défauts sur 14 « tenté », 1 non pris (T17-29).
+Branche `eq/rep-t17-padlive`, code `4f958d86` (intégration `456ecdce`, `eq/rep-t17-prises` `4f0a536e` et `eq/rep-padlive` `50591ca0` contenues). État : 13 défauts sur 14 « tenté », 1 non pris (T17-29).
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
@@ -25,6 +25,8 @@ Branche `eq/rep-t17-padlive`, code `5842ec7b` (intégration `456ecdce`, `eq/rep-
 - T17-64, T17-65, T17-28, T17-99, T17-34 : rouge `8fa20947`, vert `35aaa9f6`.
 - T17-55, T17-45, T17-46, T17-87, T17-130, T17-84 : rouge `7cbbe55f`, vert `d15c9247`.
 - T17-55, suite des captures (la ligne cachait les effets, téléphone couché) : rouge `7c882a82`, vert `5842ec7b`. Dans ce rouge, `bothTakesAreSaidLyingDown`, test neuf de ce lot, défile d'abord jusqu'à la ligne.
+- T17-28, suite de la relecture neuve : rouge `f5b54f60`, vert `8a1ac97a`. Après un pack ou un pad vidé, « Partager » revient sous « Plus » pour la perf gardée ; une perf faite pendant les 12 s de « Annuler » retire ce « Annuler » (il aurait défait la perf) et affiche sa ligne.
+- Hindi, nom d'onglet entre guillemets : `8a1ac97a` y met des guillemets français, `I18nCatalogTest` rougit, `4f958d86` met ceux du hindi.
 
 ## T17-29, non pris : ce qu'il faut pour l'entrer
 `T/padlive/V36PadChangeSoundTest#changingAPadsSoundChangesThePadAndTheProject`, hors de ma liste, touche un pad vide pendant « Préparation… » et exige la liste des sons sous 10 s. C'est l'inverse de la phrase. Le verrou est donc retiré du code, avec ses tests.
@@ -38,17 +40,21 @@ Le verrou simple de `35aaa9f6` ne suffit pas : il rougit aussi `PadLivePickTest`
 - T17-45 : `LivePadsActions` n'a pas d'annulation et se construit dans `AppRoot.kt`, interdit ici. Pour un vrai « Annuler » sur ces deux écrans, il faut ce fichier.
 - **Vu, déjà là avant ce lot, hors fiche** : téléphone couché (780 × 360), le bouton « Enregistrer ce que je joue » se lit « E .. ». Même image sur `4f0a536e`.
 - **Rouge d'avant ce lot** : `Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade` (« the export is not running »). `TutoJourneyPart1/2/3Test#theWholeCourse`, annoncés rouges par le chef, n'ont pas été joués ici.
+- T17-46 : une prise n'est reconnue que par son nom d'origine (« Ma prise 1 », en français ou dans la langue affichée). Renommée, elle n'est pas citée parmi les prises remplacées.
+- Les boutons du défi sont testés au niveau 2, avant de jouer, en français, à 100 % de taille de texte.
 - Clés orphelines : aucune (`purge-orphans.py` : 0).
 - Écrans regardés en français : Pad Live, défi ouvert et liste des packs, à 360 × 640, 411 × 914 et 780 × 360. La ligne « Annuler » après « Vider » et la question « Vider ? » sont prouvées par test, pas regardées en image.
 
 ## Tests
-Verts : `:project-model:test` en entier, `garde-transverse.sh` (14 classes, 551 tests), les tests de fin de la fiche sauf le rouge d'avant ce lot. La liste large des tests de Pad Live a été jouée verte sur `d15c9247`, avant la dernière retouche de la ligne ; après elle, les classes nommées ci-dessous.
+Verts sur `4f958d86` : `:project-model:test` en entier, `garde-transverse.sh` (14 classes, 551 tests), les tests de fin de la fiche sauf le rouge d'avant ce lot. La liste la plus large des tests de Pad Live a été jouée verte sur `d15c9247` seulement ; toutes les classes `*PadLive*`, `*F45*` et `*F15*` l'ont été de nouveau sur le code de `8a1ac97a`.
 tests: *RepT17Padlive*, *PadLiveChallengeTest, *ChallengeControllerTest, *Lot7ChallengePadTest, *PadLive1ReachTest, *F43PackButtonNamedTest, *PadLivePickTest, *V36PadChangeSoundTest, *T11RPadLiveFitTest, *PadLivePlayShowsTest, :project-model:test
 fichiers: app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLivePages.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt, app/src/main/java/com/pocketstudio/app/padlive/PerfShare.kt, app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsCard.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt, app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveScreenTest.kt, app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveTakeTest.kt, app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveWordsTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/PadChallenge.kt, project-model/src/main/resources/i18n/ar/rep_t17_padlive.json, project-model/src/main/resources/i18n/de/rep_t17_padlive.json, project-model/src/main/resources/i18n/en/rep_t17_padlive.json, project-model/src/main/resources/i18n/es/rep_t17_padlive.json, project-model/src/main/resources/i18n/hi/rep_t17_padlive.json, project-model/src/main/resources/i18n/id/rep_t17_padlive.json, project-model/src/main/resources/i18n/it/rep_t17_padlive.json, project-model/src/main/resources/i18n/ja/rep_t17_padlive.json, project-model/src/main/resources/i18n/ko/rep_t17_padlive.json, project-model/src/main/resources/i18n/nl/rep_t17_padlive.json, project-model/src/main/resources/i18n/pl/rep_t17_padlive.json, project-model/src/main/resources/i18n/pt-BR/rep_t17_padlive.json, project-model/src/main/resources/i18n/tr/rep_t17_padlive.json, project-model/src/main/resources/i18n/zh-CN/rep_t17_padlive.json, project-model/src/test/kotlin/com/pocketstudio/model/PadChallengeTest.kt, docs/decisions/rep-t17-padlive.md, docs/audits/ultra/rep-t17-padlive-rapport.md, docs/audits/ultra/rep-t17-padlive-relecture.md
 chemin: Pad Live, défi 1 à une main, sur le kick | test: PadChallengeTest#theFirstChallengesAreUnderTheThumbAndStartOnTheKick
 chemin: Pad Live, défi ouvert, retour | test: RepT17PadliveScreenTest#backClosesTheChallenge
 chemin: Pad Live, « Plus » ouvert, retour | test: RepT17PadliveScreenTest#backFoldsMore
 chemin: Pad Live, « Annuler » du pack s'en va | test: RepT17PadliveScreenTest#theOldPerfDoesNotTakeThePlaceOfThePacksUndo
+chemin: Pad Live, perf gardée puis pack, « Partager » sous « Plus » | test: RepT17PadliveScreenTest#theOldPerfKeepsItsShareUnderMore
+chemin: Pad Live, perf faite pendant « Annuler » du pack | test: RepT17PadliveScreenTest#aNewPerfEndsThePacksUndo
 chemin: Pad Live, prise rangée, puis le tempo | test: RepT17PadliveScreenTest#whereTheTakeIsComesBeforeTheTempo
 chemin: Pad Live, tempo inchangé | test: RepT17PadliveScreenTest#aTempoThatDidNotChangeIsNotSaid
 chemin: Pad Live, défi ouvert, « Écouter » et « À moi ! » | test: RepT17PadliveScreenTest#theChallengesButtonsShowOnASmallPhone

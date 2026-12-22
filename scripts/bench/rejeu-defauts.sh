@@ -108,6 +108,7 @@ unchanged() {
   named "${names[@]}" || return 1
   [ "$(sources 2>&1)" = "$asked" ] || { echo "tampon : des rejeux de $dir ont changé depuis le self-test : relance la commande"; return 1; }
 }
+stamped=no; [ ! -f "$lot/selftest.ok" ] || stamped=yes
 seats=(a b c d e f)
 for ((start = 0; start < ${#ids[@]}; start += 6)); do
   run="$work/run-$start"
@@ -125,7 +126,7 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
   if unchanged > "$run/gradle.log"; then
     GRADLE_ARGS="${GRADLE_ARGS:-} -Pdefault.sounds=0" "$root/scripts/human-tester.sh" "$run" > "$run/gradle.log" 2>&1 || true
     # After it, no human-tester.sh follows to refuse a stamp gone meanwhile.
-    { { [ -f "$lot/selftest.ok" ] || { echo "tampon : il n'est plus là après la série"; false; }; } && unchanged; } >> "$run/gradle.log" \
+    { { [ "$stamped" = no ] || [ -f "$lot/selftest.ok" ] || { echo "tampon : il n'est plus là après la série"; false; }; } && unchanged; } >> "$run/gradle.log" \
       || rm -f "$run"/[a-f]/rejeu.txt
   fi
   # A refused stamp: said, no replay of this batch is held (« pas de verdict (banc) » for each).

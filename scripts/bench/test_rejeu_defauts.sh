@@ -113,8 +113,8 @@ has "self-test rouge : c'est dit" "selftest rouge : rejeux non joués" "$out"
 has "self-test rouge : la raison est montrée" "FAIL: the toy bench script" "$out"
 
 # 2: the stamp is checked before EVERY batch. After the first one, someone touches it (\$lot: the stamped folder): the
-# seven replays left are refused, with the reason. The six played keep their verdict, unless the stamp is gone or the folders are no
-# longer those of the self-test: they may have changed under the running batch, so it has no verdict either (13).
+# seven replays left are refused, with the reason. The six played keep their verdict, unless the stamp is gone or the
+# folders are no longer those of the self-test: they may have changed under the running batch, no verdict either (13).
 refused() { # <label> <needle> <what is done after the first batch> <replays without a verdict>
   { echo 'src1="$(sed -n "s/^rejeu=//p" "$d/a/start.txt" | tail -1)"; lot="$(dirname "$src1")"'
     echo '[ "$(wc -l < "$PS_TOY/lots.txt")" -eq 1 ] || return 0'

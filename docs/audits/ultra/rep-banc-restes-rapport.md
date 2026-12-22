@@ -35,7 +35,8 @@ touché. Chaque point a son commit « rouge: » puis « vert: ».
 Un endroit du banc se prouve par `scripts/…/test_x.py` ou `.sh` présent dans la branche. Fichier absent, ou pas un
 test : refusé, avec la raison. `Classe#méthode` se juge comme avant.
 Limite : seule la ligne `chemin:` connaît les scripts. Un script écrit sur la ligne `tests:` deviendrait un filtre
-Gradle : y mettre seulement des filtres Gradle.
+Gradle : y mettre seulement des filtres Gradle (une puce qui commence par « tests : » est lue comme cette ligne). Le
+contrôle prouve qu'un test existe et peut finir en échec, pas qu'il prouve bien l'endroit : cela reste au relecteur.
 
 ## TESTS-JOUES
 `selftest.sh` joue `test_fusion_bases.py`, `test_ci_rouge_relances.py` et `test_verifie_fiches.py` ;
@@ -48,16 +49,19 @@ contrôle répond « absent ». Rouge sans hasard : en mode boost, un lot qui é
 le portail. Les deux scripts lisent maintenant le tuyau jusqu'au bout.
 
 Les autres, vus et non touchés (hors de ma liste), à trier par le chef :
-- contrôles : `pret.sh` 63, 64, 69, 190, 196 ; `porte-paquet.sh` 52 et `tampon.sh` 50 (tenus par
-  REP-BANC-PORTE-LARGE) ; `garde-integration.sh` 132, 133, 149 ; `audit-emulator.sh` 42, 96 ;
-- tests : `test_lots_ouverts.sh` 32, 67 ; `test_pret.sh` 33 ; `test_fusion_touche_lot.sh` 20 ;
-  `test_garde_integration.sh` 38 ; `test_garde_transverse.sh` 102, 111, 113 ; `test_selftest_couvre.sh` 13, 15, 19, 24
+- dans les contrôles : `pret.sh` 63, 64, 69, 190, 196 ; `porte-paquet.sh` 52 et `tampon.sh` 50 (tenus par
+  REP-BANC-PORTE-LARGE) ; `garde-integration.sh` 136, 137, 153, et 120 (`grep -Eqv`) ; `audit-emulator.sh` 42, 96 ;
+- dans les tests du banc : `test_lots_ouverts.sh` 32, 67 ; `test_pret.sh` 33 ; `test_fusion_touche_lot.sh` 20 ;
+  `test_garde_integration.sh` 38 ; `test_garde_transverse.sh` 102, 111, 113
+  (joué maintenant par `controles-rapides.sh` : sorties courtes, aucun faux rouge vu) ; `test_selftest_couvre.sh` 13, 15, 19, 24
   (dans un `bash -c` sans `pipefail` : sans danger) ;
-- hors de `scripts/bench` : `scripts/check-jni.sh` 55, `scripts/local-release.sh` 21, `scripts/host-tests.sh` 15.
+- hors de `scripts/bench` : `scripts/check-jni.sh` 55, `scripts/local-release.sh` 21, `scripts/host-tests.sh` 15 ;
+- des `… | head -1`, même famille : `pre-vol.sh` 61, 67, 237, 291, 444, 453 ; `fusion-equipes.sh` 95, 120.
 
 ## CI-SONS
 `ci-rouge.sh` nomme les rouges de « Sound benches » et ceux de `project-model` de la première tentative ; quand la
-première tentative n'est pas lisible, il l'écrit. Vérifié sur deux vraies CI : 49755392513 (4 rouges et l'instable des
+première tentative n'est pas lisible, il l'écrit. Sans les rapports de l'appli il sort en 2, comme avant, même après
+avoir dit un rouge de `project-model` : lire le texte, pas le seul code de sortie. Vérifié sur deux vraies CI : 49755392513 (4 rouges et l'instable des
 bancs de son, tous dits) et 49144241747 (avant : sortie 2, muet ; maintenant : lue).
 `test_stable.py` : son faux `gh` refuse désormais tout ce qui n'est pas `gh run` ; aucune vérification changée.
 
@@ -88,7 +92,8 @@ un jour dans `Components.kt`, le banc l'écrit (« folds not put back ») et `Fo
 ## T17-81
 Android ne pose qu'une question de permission à la fois ; le robot répondait sans dire au système que la première
 était close, et la suivante était refusée d'office avant d'être posée (reçu : non, non ; attendu : un seul non). Le
-robot clôt maintenant la demande avant de donner la réponse, comme le téléphone.
+robot clôt maintenant la demande avant de donner la réponse, comme le téléphone. Une question restée sans réponse reste
+posée, comme sur le téléphone. Le test joue la livraison de la réponse, pas la fenêtre du robot.
 
 ## Preuves
 - Classes touchées et voisines (plis, assistant, permissions, `BenchPristine*`, `BenchSeatOptions`,

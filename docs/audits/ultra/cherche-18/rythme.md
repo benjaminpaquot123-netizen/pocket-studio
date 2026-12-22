@@ -782,7 +782,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Test rouge : `Cherche18RythmeRemixTest#aKitMadeWithAnEmptyGridDoesNotSayTheStepsPlayIt` (témoin vert : `control_aKitMadeWithStepsSaysTheyPlayIt`)
 
 ### C18-rythme-102 (détail) « La basse de … en 1 notes »
-- Écran : Remix, « La basse en notes » (et la voix, et l'Acid).
+- Écran : Remix, « Rejouer la basse en notes » (et la voix, et l'Acid).
 - Gestes : chanson dont la basse tient une seule note sur la partie.
 - Vu : « en 1 notes ».
 - Cause : `stemToNotes` (RVM:7254, 7280-7281) écrit par `tr`, pas par `trCount`.
@@ -861,24 +861,24 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : après un changement de mesure, la courbe dure toujours toute la partie.
 - Test rouge : `Cherche18RythmeModelPistesTest#aCurveOverTheWholePartFollowsTheNewMetre` (témoin vert : `Cherche18RythmeModelPistesTest#control_theMelodyFollowsTheNewMetre`)
 
-### C18-rythme-112 (gêne) « La basse en notes » tombe à côté des temps quand la chanson commence par un blanc
-- Écran : Remix, chanson séparée ; « La basse en notes », « La voix en notes ».
-- Gestes : une chanson dont le premier temps est à une demi-seconde (blanc ou souffle au début), séparée ; toucher « La basse en notes ».
-- Vu : la basse joue le premier temps de chaque mesure ; ses notes sont écrites quatre pas plus loin, à côté de la batterie, à chaque mesure.
+### C18-rythme-112 (gêne) « Rejouer la basse en notes » tombe à côté des temps quand la chanson commence par un blanc
+- Écran : Remix, chanson séparée ; « Rejouer la basse en notes », « Rejouer la voix en notes ».
+- Gestes : une chanson dont le premier temps est à une demi-seconde (blanc ou souffle au début), séparée ; toucher « Rejouer la basse en notes ».
+- Vu : la basse joue le premier temps de chaque mesure ; ses notes sont écrites quatre pas plus loin (à 120 BPM), à côté de la batterie, à chaque mesure.
 - Cause : `stemToNotes` (RVM:7234-7241) ajoute le premier temps à `partStart` puis n'en garde que la mesure entière ; `stemBarLevels` (RVM:7298) compte les mesures depuis la première seconde du fichier, pas depuis le premier temps.
 - Acceptation : les notes tirées de la basse ou de la voix tombent sur les temps de la chanson, même si elle commence par un blanc.
 - Test rouge : `Cherche18RythmePisteTest#theBassInNotesFallsOnTheSongsBeats` (témoin vert : `Cherche18RythmePisteTest#control_theBassOfASongStartingAtOnceFallsOnItsBeats`)
 
 ### C18-rythme-113 (gêne) « Vider » une piste gelée efface ses notes sans un mot, alors qu'on l'entend toujours
 - Écran : Instruments, barre de la piste, « Vider dans la partie A ».
-- Gestes : geler une piste (« Geler »), puis « Vider dans la partie A ».
-- Vu : les notes disparaissent, aucun message ; le son gelé continue de jouer : l'écran et l'oreille ne disent plus la même chose. Dans la grille de notes, le même geste est refusé avec « Piste gelée : « Dégeler » pour modifier ses notes. ».
+- Gestes : en mode complet, avec un morceau : menu de la piste, « Geler la piste », puis « Vider dans la partie A ».
+- Vu : les notes disparaissent, aucun message ; dans le morceau, le son gelé continue de jouer, alors que la partie jouée seule se tait. Dans la grille de notes, le même geste est refusé avec « Piste gelée : « Dégeler » pour modifier ses notes. ».
 - Cause : `clearTrackNotes` (RVM:8283) n'a pas la garde `Freeze.isFrozen` de `editNotes` (RVM:8221).
 - Acceptation : vider une piste gelée est refusé avec le même message que dans la grille de notes.
 - Test rouge : `Cherche18RythmePisteTest#aFrozenTrackIsNotEmptiedInSilence` (témoin vert : `Cherche18RythmePisteTest#control_aTrackIsEmptied`)
 
 ### C18-rythme-114 (gêne) « Refaire » une prise efface aussi les courbes dessinées depuis
-- Écran : 303, prise de notes avec un bouton tourné ; carte « Courbes ».
+- Écran : 303, prise avec un bouton tourné ; Mix, carte « Courbes ».
 - Gestes : enregistrer une prise de 303 en tournant un bouton, ajouter ensuite une courbe sur un autre réglage, puis « Refaire ».
 - Vu : la courbe de la prise part, et celle dessinée après part avec elle.
 - Cause : `removeTake` (RVM:10032) remet toute la liste des courbes d'avant la prise au lieu d'enlever seulement ce que la prise a écrit.
@@ -886,7 +886,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Test rouge : `Cherche18RythmePisteTest#aCurveDrawnAfterATakeSurvivesRefaire` (la première moitié du test, la courbe de la prise partie, passe)
 
 ### C18-rythme-115 (détail) L'arpégiateur reste allumé à l'écran mais ne joue plus après « Annuler »
-- Écran : Instruments, « Jouer », arpégiateur.
+- Écran : Instruments, puce « Arpège ».
 - Gestes : ajouter une piste, allumer l'arpégiateur, puis « Annuler » jusqu'à ce que la piste parte : la première piste est choisie.
 - Vu : l'arpégiateur est toujours montré allumé, mais les notes tenues ne s'arpègent plus ; choisir la première piste à la main, lui, marche.
 - Cause : `pushTracks` (RVM:1322-1325) change la piste jouée sans passer par `movePlay` (RVM:2948), qui renvoie l'arpégiateur au moteur.
@@ -895,24 +895,24 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-116 (gêne) ▶ depuis une partie de la chanson part avec un réglage faux quand une courbe dure toute la partie
 - Écran : Chanson, ▶ depuis une partie ; carte « Courbes », « Sur toute la partie ».
-- Gestes : batterie d'une mesure, mélodie de quatre ; courbe de volume « Sur toute la partie », un point bas au début et un point haut à la fin ; deux parties dans la chanson ; ▶ depuis la deuxième.
-- Vu : le volume part du point bas et y reste jusqu'au point suivant ; en jouant depuis le début, la deuxième partie commence au point haut.
+- Gestes : batterie d'une mesure, mélodie de quatre ; courbe de volume « Sur toute la partie », un point bas au deuxième temps (rien sur le premier) et un point haut à la fin ; deux parties dans la chanson ; ▶ depuis la deuxième.
+- Vu : la deuxième partie commence au point bas ; en jouant depuis le début, elle commence au point haut, jusqu'au premier point de la courbe.
 - Cause : `automationBefore` (PM/Automation.kt:356) lit la courbe sur la longueur de la batterie et ignore `loopSteps`.
 - Acceptation : ▶ depuis une partie donne le même son que la chanson jouée depuis le début, courbes comprises.
 - Test rouge : `Cherche18RythmeModelPartiesTest#partTwoStartsWhereAWholePartCurveEnds` (témoin vert : `Cherche18RythmeModelPartiesTest#control_partTwoStartsWhereAOneBarCurveEnds`)
 
-### C18-rythme-117 (gêne) « Écouter seul » une piste qui ne joue pas dans la partie montrée : silence
-- Écran : « Mes pistes », « Écouter seul ».
-- Gestes : deux parties, la mélodie n'a de notes que dans la deuxième, la première est montrée ; toucher « Écouter seul » sur la mélodie.
+### C18-rythme-117 (gêne) « Écouter seule » une piste qui ne joue pas dans la partie montrée : silence
+- Écran : Mode simple, « Mes pistes », « Écouter seule ».
+- Gestes : deux parties, la mélodie n'a de notes que dans la deuxième, la première est montrée ; toucher « Écouter seule » sur la mélodie.
 - Vu : la première partie tourne en silence ; pour un pad, l'appli va bien chercher la partie où il joue.
 - Cause : `AloneTarget.sceneIn` (A/rhythm/AloneListen.kt:54) regarde les coups d'un pad, mais pour une piste seulement si elle est coupée dans la chanson, jamais si elle a des notes ; `docs/DECISIONS.md:777` veut « la première où le son joue ».
-- Acceptation : « Écouter seul » fait toujours entendre la piste, dans la première partie où elle a des notes.
+- Acceptation : « Écouter seule » fait entendre la piste dans la partie montrée si elle y a des notes, sinon dans la première où elle en a.
 - Tests rouges : `Cherche18RythmeSeulTest#aMelodyHeardAloneLoopsThePartWhereItPlays`, `Cherche18RythmeSeulTest#aMelodyOfASongHeardAloneLoopsThePartWhereItPlays` (témoin vert : `Cherche18RythmeSeulTest#control_aMelodyOfThePartShownLoopsThere`)
 
 ### C18-rythme-118 (détail) Une partie vidée qui avait des accords écrits ne compte jamais comme vide
-- Écran : Parties, « Vider » ; « Accords du morceau ».
-- Gestes : écrire les accords d'une partie, puis « Vider » cette partie.
-- Vu : plus aucune note, mais le bouton reste « Vider » au lieu de « Supprimer » et la partie ne peut plus être enlevée.
+- Écran : Structure, « Briques », « Vider » ; « Accords du morceau ».
+- Gestes : changer les accords du morceau et appliquer, « Dupliquer » une de ses briques, puis « Vider » la copie.
+- Vu : plus aucune note, mais le bouton reste « Vider », toujours allumé et sans effet, au lieu de « Supprimer » : la partie ne peut plus être enlevée.
 - Cause : `clearCurrentScene` (PM/Scenes.kt:413) laisse `chords`, que `Scene.isEmpty` (Scenes.kt:39) exige vide ; `removeEmptyScene` refuse donc.
 - Acceptation : après « Vider », la partie est vide, accords compris, et peut être supprimée.
 - Test rouge : `Cherche18RythmeModelPartiesTest#aPartWithChordsIsEmptyOnceEmptied` (témoin vert : `Cherche18RythmeModelPartiesTest#control_aPartWithoutChordsIsEmptyOnceEmptied`)
@@ -926,7 +926,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S04. Live : deux cases enregistrées au micro coup sur coup, la seconde ne s'arrête plus (RVM:5768-5784, `cellMic = null`).
 - S06. Un clip à 512 notes perd sa dernière note sur une prise (même cause que 39).
 - S07. La feuille du son d'un pad ouverte par le Guide n'a pas les sons des packs (`RhythmScreen.kt:309`).
-- S08. « Tous les pads » : une case au-delà de la boucle de la batterie reste touchable (`RhythmScreen.kt:1988`), et un coup au-delà de la boucle du pad est dessiné à pleine force.
+- S08. « Tous les pads » : une case au-delà de la boucle de la batterie reste touchable (`RhythmScreen.kt:1988`) ; le reste de ce soupçon est devenu le défaut 86.
 - S09. Un message technique brut peut s'afficher quand un kit refuse de s'ouvrir (`loadKit` RVM:7737, `loadPackKit` RVM:8013).
 - S10. Manque de mémoire non rattrapé dans `loadKit`, `loadPackKit` et `importPack` : l'appli se fermerait.
 - S11. `importSample` ne regarde pas si un autre son se prépare déjà ; `loadKit` ne regarde pas si on enregistre.

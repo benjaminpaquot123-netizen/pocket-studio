@@ -73,9 +73,10 @@ class Cherche18MorceauAppSheetTest {
     @Test
     fun theTimelinesSheetNeverSaysDoneWhileRecording() {
         h.start(simple = false)
-        openTimelineSheet()
+        // In the order of the hand: REC first, then the part's flag.
         compose.runOnUiThread { h.vm.toggleRecord() }
         shell.idle(100)
+        openTimelineSheet()
         assertTrue("a take records", h.vm.recording.value)
         val before = h.vm.project.value
         shell.tap("part_fade_out")

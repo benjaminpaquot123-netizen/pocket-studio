@@ -1,17 +1,18 @@
 # CHERCHE-18, zone « morceau » : défauts prouvés
 
 Code testé : `3d7ac8d15` (appli identique à `3412c5719`, base de `eq/cherche-morceau`). Rien n'est réparé.
+Chaque défaut a passé deux relecteurs neufs (un par moitié) : aucun réfuté, cinq gravités baissées (01, 08, 13, 14, 16), test du 13 et du 10 refaits.
 Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (module `project-model`) ; `PartSheet`, `AppSheet`, `Curves`,
 `PadNames`, `Mix`, `Audio`, `Effects`, `Chain`, `LivePads`, `Timeline`, `SongLoop`, `SendWords`, `Colors`, `Waltz` (module `app`). Chemins abrégés : `PM/` = `project-model/src/main/kotlin/com/pocketstudio/model/`,
 `APP/` = `app/src/main/java/com/pocketstudio/app/`.
 
 ## Défauts
 
-### C18-morceau-01 · grave · « Ajouter une fin », « Fondu d'entrée », « Fondu de sortie » tombent au mauvais endroit
+### C18-morceau-01 · gêne · « Ajouter une fin », « Fondu d'entrée », « Fondu de sortie » tombent au mauvais endroit
 - Écran : Morceau, feuille d'une partie (liste et ligne du temps).
-- Gestes : un morceau créé par un style de l'assistant (techno, house, trance…), toucher une partie, « Ajouter une fin ».
+- Gestes : un morceau créé par un style de l'assistant qui pose un silence avant le Drop (techno, house…), toucher une partie, « Ajouter une fin ».
 - On voit et on entend : « Fait : une fin de 4 mesures, le morceau s'arrête là », mais la fin joue à plein volume et s'arrête net ; à la place, un trou de volume apparaît plus tôt dans le morceau (mesure 46 en techno, 26 en house).
-- Cause : `PM/PartIntents.kt` (`Project.fade`, `withEnding`) écrit des numéros de mesure dans la courbe du volume général, alors que cette courbe compte en temps (`songPerBeat = true`) dès qu'un style pose un silence avant le Drop (`APP/…/StarterWizard.kt`, `silenceLane`) ou qu'un réglage a été automatisé sur le morceau.
+- Cause : `PM/PartIntents.kt` (`Project.fade`, `withEnding`) écrit des numéros de mesure dans la courbe du volume général, alors que cette courbe compte en temps (`songPerBeat = true`) dès qu'un style pose un silence avant le Drop (`PM/StarterWizard.kt:1251-1267`, `silenceLane`), qu'un réglage a été automatisé sur le morceau ou qu'une prise Live l'a écrit (`APP/…/Performance.kt:412,419`). Un seul « Annuler » défait tout : gêne, à traiter en tête.
 - Acceptation : « Quand j'ajoute une fin ou un fondu, c'est cette partie-là qui baisse, et rien d'autre dans le morceau. »
 - Rouge : `Cherche18MorceauPartsModelTest#theEndingOfAStyleSongFadesOutAtTheEnd`, `#aFadeOutFallsOnItsPartWhenTheVolumeCurveCountsBeats`.
 
@@ -57,7 +58,7 @@ Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (
 - Acceptation : « Les mesures de montée jouent comme la partie qui les précède. »
 - Rouge : `Cherche18MorceauPartSheetTest#theAddedBarsOfABuildUpSoundLikeThePartBefore`.
 
-### C18-morceau-08 · gêne · Fondu déjà posé : l'appli accuse 16 courbes qui n'existent pas
+### C18-morceau-08 · détail · Fondu déjà posé : l'appli accuse 16 courbes qui n'existent pas
 - Gestes : « Fondu de sortie » deux fois sur la même partie.
 - On lit : « Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix. » avec une seule courbe dans le morceau.
 - Cause : `APP/session/PartSheet.kt:165-169` (`refusal`) n'a qu'une raison pour tous les cas.
@@ -73,7 +74,7 @@ Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (
 - Rouge : `Cherche18MorceauAppSheetTest#theListsSheetNeverSaysDoneWhenNothingChanged`, `#theListsSheetStaysAfterAFill`.
 
 ### C18-morceau-10 · gêne · Pendant un enregistrement, la feuille dit « Fait » à un geste refusé
-- Gestes : feuille d'une partie ouverte (ligne du temps), un enregistrement en cours, « Fondu de sortie ».
+- Gestes : ligne du temps, REC, puis le drapeau d'une partie et « Fondu de sortie ».
 - On voit : « Fait : fondu de sortie » dans la feuille, alors que l'appli a refusé (« Arrête d'abord l'enregistrement… »).
 - Cause : `APP/session/PartSheet.kt` (`saidIn`) ne connaît que le projet ; le refus est dans `APP/rhythm/RhythmViewModel.kt` (`partIntent`).
 - Acceptation : « Pendant que j'enregistre, la feuille me dit que c'est refusé, jamais “Fait”. »
@@ -93,14 +94,14 @@ Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (
 - Acceptation : « Vider enlève le dessin que je vois, et la courbe garde ses réglages. »
 - Rouge : `Cherche18MorceauCurvesTest#emptyingASongCurveKeepsItAlongTheSong`, `#emptyingAPartsCurveKeepsTheOtherParts`.
 
-### C18-morceau-13 · gêne · Lecture depuis une partie : une courbe « Sur toute la partie » repart de la mauvaise valeur
-- Écran : Morceau, ▶ depuis la 2e partie ; une courbe « Sur toute la partie » finit à 90 % dans la 1re.
-- On entend : le réglage part de la valeur de la 1re mesure (20 %), pas de celle où le morceau entier l'aurait laissé.
-- Cause : `project-model/.../Automation.kt:363-370` (`automationBefore`) lit la boucle de la batterie et ignore `lane.loopSteps` ; appelé par `APP/rhythm/RhythmViewModel.kt:4298`.
+### C18-morceau-13 · détail · Lecture depuis une partie : une courbe « Sur toute la partie » repart de la mauvaise valeur
+- Écran : Morceau, ▶ depuis la 2e partie (la 1re a 2 mesures) ; une courbe « Sur toute la partie » sans point au premier pas, 20 % au 5e pas, 90 % à la 2e mesure.
+- On entend : la 2e partie commence à 20 %, alors qu'écoutée depuis le début du morceau elle commence à 90 %, jusqu'à son premier point. Avec un point au premier pas, rien ne s'entend.
+- Cause : `PM/Automation.kt:356-378` (`automationBefore`) lit la boucle de la batterie et ignore `lane.loopSteps`, que le moteur suit (`engine/src/main/cpp/core/Engine.cpp`, `applyAutomation`) ; appelé par `APP/rhythm/RhythmViewModel.kt:4298`.
 - Acceptation : « Je lance le morceau depuis une partie : elle sonne comme quand je l'écoute depuis le début. »
 - Rouge : `Cherche18MorceauCurvesModelTest#aCurveOverTheWholePartIsLeftAtItsLastPoint` (témoin vert : `#aLoopCurveIsLeftAtItsLastPoint`).
 
-### C18-morceau-14 · gêne · « Ligne » commencée puis laissée : le toucher suivant trace une ligne que personne n'a voulue
+### C18-morceau-14 · détail · « Ligne » commencée puis laissée : le toucher suivant trace une ligne que personne n'a voulue
 - Écran : Mix, une courbe « Tout le morceau ». Gestes : « Ligne », un toucher, « Dessiner », « Ligne », un toucher (ou « Ligne », un toucher, « Zone », un toucher).
 - On voit : ce seul toucher trace une ligne (20 points) ou remplit une zone, depuis un départ oublié.
 - Cause : `APP/mixer/AutomationCard.kt:899` : `anchor` n'est pas remis à zéro quand l'outil change.
@@ -114,7 +115,7 @@ Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (
 - Acceptation : « Un seul Annuler enlève le filtre et sa courbe. »
 - Rouge : `Cherche18MorceauCurvesTest#oneUndoTakesBackAFilterSweep`.
 
-### C18-morceau-16 · gêne · « Effets du pad » (Mix Pro) nomme les sons du kit d'origine, pas ceux du projet
+### C18-morceau-16 · détail · « Effets du pad » (Mix Pro) nomme les sons du kit d'origine, pas ceux du projet
 - Écran : Mix Pro, « Effets du pad ». Un pad porte un autre son (« Mon bidon » sur le pad 3).
 - On voit : « Pad 3 · Caisse » ; partout ailleurs le pad porte le nom de son son.
 - Cause : `APP/mixer/Console.kt:126` a les noms du kit par défaut, et `APP/mixer/MixerScreen.kt` appelle `Console` sans `padNames`.
@@ -222,7 +223,7 @@ Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (
 ### C18-morceau-31 · gêne · « Boucle » change de partie quand on retire ou copie une partie placée avant
 - Écran : ligne du temps. Gestes : boucler la partie 2, puis retirer (ou dupliquer) la partie 1.
 - On entend : la boucle joue une autre partie. La partie choisie dans « Exporter », elle, suit.
-- Cause : `APP/rhythm/RhythmViewModel.kt:4145-4177`, `_songLoop` garde des places et n'est recalculée par aucun retrait, ajout, copie ou coupe (`followExportPart` ne s'en occupe pas).
+- Cause : `APP/rhythm/RhythmViewModel.kt:4145-4177`, `_songLoop` garde des places et n'est recalculée par aucun retrait, ajout, copie ou coupe (`followExportPart` ne s'en occupe pas). Déplacer une partie est hors du défaut : le code dit voulu que la boucle garde sa place.
 - Acceptation : « La boucle reste sur la partie que j'ai choisie quand j'en retire, copie ou ajoute une autre. »
 - Rouge : `Cherche18MorceauSongLoopTest#theLoopStaysOnItsPartWhenAnEarlierOneIsRemoved`, `#theLoopStaysOnItsPartWhenAnEarlierOneIsCopied`.
 
@@ -246,13 +247,45 @@ Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (
 - Rouge : `Cherche18MorceauSendWordsTest#aSendOfTwentyNineReadsTwentyNine`.
 
 ### C18-morceau-35 · détail · Couleur d'une piste audio : huit ronds sans nom pour TalkBack
-- Écran : pistes audio, « ⋯ », « Couleur ». On entend avec TalkBack : huit boutons muets, sans dire lequel est choisi.
+- Écran : pistes audio, « ⋯ », « Couleur ». On entend avec TalkBack : huit boutons muets (lus dans le code : rien ne dit non plus lequel est choisi).
 - Cause : `APP/audiotracks/AudioTracksScreen.kt:461-467`.
 - Acceptation : « TalkBack dit le nom de chaque couleur. »
 - Rouge : `Cherche18MorceauColorsTest#everyColourHasAName`.
 
 ### C18-morceau-36 · détail · En 3/4, l'appli dit qu'un temps vaut « ¼ de mesure »
 - Écran : Mix, une courbe le long du morceau, morceau en 3/4. On voit : « 1 point par temps (¼ de mesure) » et « Une valeur par temps (¼ de mesure)… » ; il y a trois points par mesure.
-- Cause : `APP/mixer/AutomationCard.kt:610`, `:621`.
+- Cause : `APP/mixer/AutomationCard.kt:609`, `:618`, textes fixes.
 - Acceptation : « En 3/4, le texte dit un tiers de mesure, ou ne dit rien. »
 - Rouge : `Cherche18MorceauWaltzTest#aBeatOfAWaltzIsNotAQuarterOfItsBar`.
+
+## Soupçons (aucune preuve jouée : à ne pas compter)
+
+- Le morceau de référence s'appelle « 1234 » au lieu du nom du fichier quand le fournisseur ne met pas le nom dans l'adresse : `APP/mixer/MasterPro.kt:167`.
+- Importer une deuxième référence puis « Annuler » : l'ancien nom avec le nouveau son : `APP/mixer/MasterPro.kt:146,168-173` (parent du 27).
+- Pads live : un tempo de 119,5 se lit arrondi à côté d'un réglage qui compte juste.
+- TalkBack sur les boutons à tenir et le filtre des pads live : rien ne dit qu'il faut tenir.
+- Studio : libellés des réglages non traduits, « Fréquence » alors que l'écran dit « Hauteur » : `APP/studio/StudioScreen.kt` ; écran peut-être plus joignable.
+- Courbe « Sur toute la partie » : elle garde sa longueur du jour de sa création, 128 pas au plus, si la partie grandit ensuite.
+- Créer une courbe pendant une prise ajoute un pas d'annulation de trop.
+- Mix simple : deux touches vite, loin l'une de l'autre, sur un curseur comptent comme un double toucher : `APP/mixer/SimpleMix.kt:593-620` (parent du 30).
+- Pré-écoute d'une ambiance tenue pendant que la feuille se ferme : le son essayé pourrait rester.
+- Mix simple : le vumètre d'un pad coupé, même cause que le 17 : `APP/mixer/SimpleMix.kt:437`.
+- Liste des parties et feuille : deux calculs différents du nombre de passages : `APP/session/SessionScreen.kt:191`.
+- À 128 parties, « Ajouter » est grisé sans dire pourquoi.
+- « ×2 » au-delà de 128 mesures s'arrête à 256 et dit quand même « Fait ».
+- « Énergie » 4 sans case de scène libre pourrait dire « Fait » sans rien faire.
+- Courbe par temps sur un morceau de plus de 256 mesures à 16 temps : la fin dépasse la limite de 4 096 temps.
+- Renommer une partie, puis changer la taille du texte ou le thème du téléphone : le texte tapé est perdu (dialogue en simple `remember`).
+
+## Vu ailleurs
+
+- `APP/synth/TrackBar.kt:323` : ronds de couleur sans nom pour TalkBack, même motif que le 35.
+
+## Pas regardé
+
+- Le son lui-même (moteur C++, rendu) : aucun rendu mesuré, `NativeEngine` est absent des tests de l'appli ; les défauts de son sont prouvés sur les commandes et le modèle.
+- Le vrai téléphone : appel entrant, stockage plein, casque débranché, appli tuée pendant une prise ; vus dans le code seulement.
+- Les 14 langues à l'écran et l'arabe de droite à gauche ; grande police au-delà des écrans déjà testés.
+- `RhythmViewModel.kt` hors des fonctions appelées par la zone.
+
+Total : 1 grave, 23 gênes, 12 détails, 16 soupçons

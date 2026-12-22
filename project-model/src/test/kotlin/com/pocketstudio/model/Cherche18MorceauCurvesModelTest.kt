@@ -22,10 +22,13 @@ class Cherche18MorceauCurvesModelTest {
         assertEquals(0.9f, p.automationBefore(1)[0]!!, 0.001f)
     }
 
-    /** « Sur toute la partie » : played from the second part, the setting starts where the first part's last bar left it. */
+    /**
+     * « Sur toute la partie », no point on the first step: the second part starts where the first
+     * part's last bar left the setting (0.9), until its own first point on step 4.
+     */
     @Test
     fun aCurveOverTheWholePartIsLeftAtItsLastPoint() {
-        val p = song(AutomationLane(volume, loopSteps = 32).withPoint(0, 0.2f).withPoint(20, 0.9f))
+        val p = song(AutomationLane(volume, loopSteps = 32).withPoint(4, 0.2f).withPoint(20, 0.9f))
         assertEquals("the part's last point is on its bar 2", 0.9f, p.automationBefore(1)[0]!!, 0.001f)
     }
 }

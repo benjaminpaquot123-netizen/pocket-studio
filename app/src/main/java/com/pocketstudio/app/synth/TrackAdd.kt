@@ -98,7 +98,7 @@ fun TrackAddChoices(
 private fun AcidTrackChoice(onClick: () -> Unit) {
     SoundTile(
         title = tr("Acid 303"), icon = SoundLooks.of(TrackKind.Bass.family).icon, accent = com.pocketstudio.app.acid.AcidLook.Yellow, selected = false,
-        onClick = onClick, subtitle = tr("La basse qui couine de l'acid house, case par case"),
+        onClick = onClick, subtitle = tr("La basse qui couine de l'acid house"),
         modifier = Modifier.fillMaxWidth().testTag("track_add_acid"),
     )
 }

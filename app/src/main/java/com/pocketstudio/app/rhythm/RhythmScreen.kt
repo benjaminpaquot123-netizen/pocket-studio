@@ -116,6 +116,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.hasOwnFx
@@ -295,11 +296,16 @@ fun RhythmScreen(
             val fx = (0 until minOf(16, project.drums.lanes.size)).any { project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it))?.hasOwnFx() == true }
             val badges = (if (panned) " " + tr("G\u00A030, D\u00A045 : le son du pad est placé à gauche ou à droite.") else "") +
                 (if (fx) " " + tr("FX : le pad a ses propres effets.") else "")
-            com.pocketstudio.ui.WholeWordsText(
+            Text(
                 tr("Les pads sonnent, les cases gardent les coups. Appui long : changer le son.") + badges,
                 // Tour 9, F050: read in full (three lines at most cut its end at 100 % on a 360 dp phone), and
                 // no word split over two lines at 200 % beside the kit's chip.
-                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 6,
+                // T12-27: nor « Przytrzymaj / : » at Taille 130 %; the lines shrink with the letters.
+                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.4.em), color = Neon.TextSecondary, maxLines = 8,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(
+                    (8f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).sp, MaterialTheme.typography.bodySmall.fontSize,
+                ),
                 modifier = Modifier.weight(1f).testTag("pads_hint"),
             )
         }
@@ -1572,14 +1578,19 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
         }
         // The effect box on this pad alone, or on the whole drum kit.
         val narrow = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = actions.openPadEffects, contentPadding = narrow, modifier = Modifier.weight(1f).testTag("pad_effects")) {
-                Icon(Icons.Filled.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
-                com.pocketstudio.ui.WholeWordsText(tr("  Effets du pad").trim(), Modifier.padding(start = 6.dp))
+        // T12-27: with a big interface, one above the other (side by side, « パッドのエフェクト » had 63 dp).
+        androidx.compose.foundation.layout.BoxWithConstraints {
+            val buttons = @Composable { m: Modifier ->
+                OutlinedButton(onClick = actions.openPadEffects, contentPadding = narrow, modifier = m.testTag("pad_effects")) {
+                    Icon(Icons.Filled.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
+                    com.pocketstudio.ui.WholeWordsText(tr("  Effets du pad").trim(), Modifier.padding(start = 6.dp), minScale = 0.6f)
+                }
+                OutlinedButton(onClick = actions.openEffects, contentPadding = narrow, modifier = m.testTag("drum_kit_effects")) {
+                    com.pocketstudio.ui.WholeWordsText(tr("Toute la batterie"), textAlign = TextAlign.Center)
+                }
             }
-            OutlinedButton(onClick = actions.openEffects, contentPadding = narrow, modifier = Modifier.weight(1f).testTag("drum_kit_effects")) {
-                com.pocketstudio.ui.WholeWordsText(tr("Toute la batterie"), textAlign = TextAlign.Center)
-            }
+            if (maxWidth < 280.dp) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.fillMaxWidth()) }
+            else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.weight(1f)) }
         }
         LabeledSlider(tr("Volume du pad"), padVolumeWords(volume), volume, 0f..1f) { actions.setPadVolume(lane, it) }
         val pan = project.drums.lanes[lane].pan
@@ -1650,9 +1661,15 @@ internal fun PadSoundCard(project: Project, lane: Int, ui: PadSoundUi, actions: 
                 }
                 // Tour 10, mo27: each opens the phone's files, so each is a link row (rule 12 of docs/DESIGN.md), side by side.
                 Text(tr("Pack sur les pads suivants :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LinkRow(tr("Dossier"), onClick = { actions.dismissSampleError(); actions.importFolder() }, modifier = Modifier.weight(1f).testTag("import_folder"), icon = Icons.Filled.FolderOpen)
-                    LinkRow(".zip", onClick = { actions.dismissSampleError(); actions.importZip() }, modifier = Modifier.weight(1f).testTag("import_zip"), icon = Icons.Filled.FolderOpen)
+                // T12-27: with a big text or a big interface, one above the other (side by side, a word had 28 dp).
+                androidx.compose.foundation.layout.BoxWithConstraints {
+                    val links = @Composable { m: Modifier ->
+                        LinkRow(tr("Dossier"), onClick = { actions.dismissSampleError(); actions.importFolder() }, modifier = m.testTag("import_folder"), icon = Icons.Filled.FolderOpen)
+                        LinkRow(".zip", onClick = { actions.dismissSampleError(); actions.importZip() }, modifier = m.testTag("import_zip"), icon = Icons.Filled.FolderOpen)
+                    }
+                    if (maxWidth < 280.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { links(Modifier) }
+                    } else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { links(Modifier.weight(1f)) }
                 }
                 // Resampling replaces the pad's sound with the whole mix: asked first, never by surprise.
                 var capture by rememberSaveable { mutableIntStateOf(0) }

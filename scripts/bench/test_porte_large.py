@@ -71,6 +71,7 @@ exit "$rc"
 GRADLE = r"""#!/usr/bin/env bash
 echo "gradle $*" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_ARGS_SEEN:-}" ] || echo "args=${GRADLE_ARGS:-}" >> "$PS_TOY_CALLS"
+[ -z "${PS_TOY_GRADLE_FRESH_SEEN:-}" ] || echo "opts=${GRADLE_OPTS:-} old=$(ls app/build/test-results 2> /dev/null)" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_EDITS:-}" ] || echo "x" >> app/src/test/java/com/toy/FooTest.kt
 [ -z "${PS_TOY_GRADLE_RED:-}" ] || { echo "FooTest > works FAILED"; exit 1; }
 """
@@ -397,6 +398,41 @@ class Sentence2(Wide):
         self.assertEqual(code, 0, out)
         self.assertEqual(called, "gradle :project-model:test\nargs=\n")
 
+    def test_a_gradle_piece_never_takes_an_old_result(self):
+        """The tests read documents Gradle does not know of: its cache, or the results left here, would answer for them."""
+        self.opened("a", "--", "*FooTest")
+        write(os.path.join(self.shop, ".git", "info", "exclude"), "build/\n")
+        for piece in ("filtres", "prevol-modele", "prevol-classes"):
+            write(os.path.join(self.shop, "app/build/test-results/testDebugUnitTest/TEST-Old.xml"), "<testsuite/>\n")
+            code, out, called = self.play(piece, PS_TOY_GRADLE_FRESH_SEEN="1", GRADLE_OPTS="-Dx=y")
+            self.assertEqual(code, 0, out)
+            self.assertIn("opts=-Dx=y -Dorg.gradle.caching=false old=\n", called, piece)
+
+    def repaired(self, zone):
+        """The team of a zone repairs its branch after its merge, with a fresh review."""
+        git(self.shop, "checkout", "-q", f"eq/tour-9-{zone}")
+        write(os.path.join(self.shop, "zones", f"{zone}.txt"), f"{zone} repaired\n")
+        git(self.shop, "commit", "-q", "-am", f"repair {zone}")
+        write(os.path.join(self.shop, f"docs/audits/ultra/tour-9-{zone}-relecture.md"),
+              f"Relu : {self.sha(self.shop)}\n\nVerdict : 0 bloquant, 0 grave\n")
+        git(self.shop, "commit", "-q", "-am", f"review {zone}")
+        git(self.shop, "checkout", "-q", "fx-int")
+
+    def test_a_zone_repaired_after_a_red_piece_comes_back_and_the_packet_enters(self):
+        self.opened("a", "b", "--", "*FooTest")
+        self.assertEqual(self.play("filtres", PS_TOY_GRADLE_RED="1")[0], 1)
+        self.repaired("a")
+        team = self.sha(self.shop, "eq/tour-9-a")
+        self.opened("a", "--", "*FooTest")
+        self.played(*self.ALL)
+        merges = git(self.origin, "log", "--format=%H", "--grep", "^Merge team a of", self.there(PACKET)).split()
+        self.assertEqual(len(merges), 2)
+        for m in merges:
+            self.assertIn("fusion.txt", git(self.origin, "grep", "-lE", f"^fusion: *{m}", self.there(PACKET), "--", "docs/audits/ultra/portail"))
+        self.assertEqual(self.sha(self.shop, "eq/tour-9-a"), team)
+        code, out, _ = self.enter()
+        self.assertEqual(code, 0, out)
+
     def test_the_traces_are_a_piece_too(self):
         head = self.opened("a", "b", "c", "--", "*FooTest")
         other = self.machine("m2")
@@ -631,6 +667,22 @@ class Sentence3(Wide):
         card = git(self.shop, "show", f"HEAD:{CARD}")
         self.push_docs(CARD, card + "filtre: tour-9 a *OneTest\n")
         self.assertRefused(self.enter(), "filtres : n'a pas joué la liste attendue")
+
+    def test_a_line_taken_off_the_card_is_named(self):
+        self.opened("a", "b", "--", "*FooTest")
+        card = git(self.shop, "show", f"HEAD:{CARD}")
+        self.push_docs(CARD, "".join(x + "\n" for x in card.splitlines() if not x.startswith("filtre: ")))
+        self.played(*(p for p in self.ALL if p != "filtres"))
+        self.assertRefused(self.enter(), "filtre: tour-9 a *FooTest", "a disparu de la fiche")
+
+    def test_a_filter_whose_class_is_gone_may_leave_the_card(self):
+        self.opened("a", "b", "--", "*FooTest")
+        card = git(self.shop, "show", f"HEAD:{CARD}")
+        self.push_docs(CARD, card + "filtre: tour-9 a *GoneTest\n")
+        self.push_docs(CARD, card)
+        self.played(*self.ALL)
+        code, out, _ = self.enter()
+        self.assertEqual(code, 0, out)
 
     def test_a_zone_merged_by_hand_beside_the_card_is_refused(self):
         self.opened("a", "b", "--", "*FooTest")

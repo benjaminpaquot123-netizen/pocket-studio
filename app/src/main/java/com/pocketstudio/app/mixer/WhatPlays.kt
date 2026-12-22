@@ -364,7 +364,7 @@ fun WhatPlaysContent(
             Text(tr("Qui joue où"), style = MaterialTheme.typography.titleSmall)
             who.forEachIndexed { i, (part, names) ->
                 Text(
-                    part + " : " + names.joinToString(", ").ifEmpty { tr("rien n'est allumé") },
+                    part + " : " + names.joinToString(", ").ifEmpty { tr("aucune de tes pistes n'y joue") },
                     style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("what_plays_who_$i"),
                 )
             }

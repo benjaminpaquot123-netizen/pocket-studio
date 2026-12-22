@@ -4,5 +4,6 @@
   "Tu recevras un fichier %s par piste qui joue.": "每条发声的音轨你会得到一个 %s 文件。",
   "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "没有可得到的文件：所有音轨都是空的或已静音。",
   "Avec ce choix, l'export passe de %1$s à %2$s.": "选择后，导出从 %1$s 变为 %2$s。",
-  "couper": "关闭"
+  "couper": "关闭",
+  "aucune de tes pistes n'y joue": "这里没有你的音轨在播放"
 }

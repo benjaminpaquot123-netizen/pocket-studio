@@ -4,5 +4,6 @@
   "Tu recevras un fichier %s par piste qui joue.": "Kamu akan menerima satu berkas %s per trek yang berbunyi.",
   "Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.": "Tidak ada berkas: semua trek kosong atau senyap.",
   "Avec ce choix, l'export passe de %1$s à %2$s.": "Dengan pilihan ini, ekspor berubah dari %1$s ke %2$s.",
-  "couper": "Matikan"
+  "couper": "Matikan",
+  "aucune de tes pistes n'y joue": "tidak ada trekmu yang berbunyi di sini"
 }

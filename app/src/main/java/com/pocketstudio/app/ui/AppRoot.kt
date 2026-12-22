@@ -65,6 +65,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
@@ -225,6 +226,31 @@ import kotlinx.coroutines.delay
 
 /** The tabs with their own record bar (« ● Enregistrer », then the take's card). */
 private val RECORD_BAR_TABS = setOf(AppTab.Rythme, AppTab.Acide, AppTab.Synthe)
+
+/**
+ * Where the notice's card lies: just above the thumb's bar [bottomBarPx], or, over the Live and Pad Live ([overStage]),
+ * whose tabs and « Écouter · Partager » of the take are at the foot, under the page's top row (T17-57); the Live's own
+ * take row is up there: under it when there is one ([takes] says when it comes and goes, [spots] where it is).
+ */
+@Composable
+private fun NoticePlace(overStage: Boolean, bottomBarPx: Int, takes: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.app.live.TakeUi>, spots: com.pocketstudio.app.learn.SpotRegistry, card: @Composable () -> Unit) {
+    fun takeFoot() = spots.find("live_take")?.bottom ?: 0f
+    val take by takes.collectAsStateWithLifecycle()
+    var takeFootPx by remember { androidx.compose.runtime.mutableFloatStateOf(takeFoot()) }
+    LaunchedEffect(overStage, take::class) {
+        // The row has its place once the frame that draws it is laid out.
+        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+        takeFootPx = takeFoot()
+    }
+    val density = LocalDensity.current
+    val status = with(density) { androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density).toDp() }
+    val place = if (overStage) Modifier.padding(top = maxOf(status + STAGE_TOP_ROW, with(density) { takeFootPx.toDp() }))
+    else Modifier.padding(bottom = with(density) { bottomBarPx.toDp() })
+    Box(Modifier.fillMaxSize().then(place).zIndex(4f), contentAlignment = if (overStage) Alignment.TopCenter else Alignment.BottomCenter) { card() }
+}
+
+/** The Live's and Pad Live's top row (Retour, ▶, ■): the notice's card starts under it. */
+private val STAGE_TOP_ROW = 56.dp
 
 /**
  * The app's notice (a sentence, « Compris », and at most one fix: undo a favourite, lengthen the song).
@@ -3637,7 +3663,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                 simple = simple,
                                 record = {
                                     com.pocketstudio.app.record.RecordBar(
-                                        com.pocketstudio.app.record.recordBarUi(rhythmVm, tr("Enregistrer les boutons"), com.pocketstudio.app.record.TakeSource.ACID),
+                                        com.pocketstudio.app.record.recordBarUi(rhythmVm, tr("Enregistrer les mouvements de réglage"), com.pocketstudio.app.record.TakeSource.ACID),
                                         com.pocketstudio.app.record.recordBarActions(rhythmVm, com.pocketstudio.app.record.TakeSource.ACID),
                                     )
                                 },
@@ -4608,7 +4634,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     // CI 1224 (JourneyTest): under « Que veux-tu faire ? » (drawn in this window) or « Mes projets » the studio is
     // covered, and its message waits for it: the card took the touch on « Nouveau morceau ».
     notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null && !studioCovered && !showProjects && !pastEndQuiet }?.let { text ->
-        Box(Modifier.fillMaxSize().padding(bottom = with(LocalDensity.current) { bottomBarPx.toDp() }).zIndex(4f), contentAlignment = Alignment.BottomCenter) {
+        NoticePlace(overStage = showLive || showPadLive, bottomBarPx = bottomBarPx, takes = rhythmVm.take, spots = spots) {
             NoticeDialog(
                 text = text,
                 undoFavorite = rhythmVm.canUndoFavoriteDelete,
@@ -5433,7 +5459,7 @@ internal fun SoundChooserSheet(vm: RhythmViewModel, track: Int, close: () -> Uni
     val state = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("sound_chooser")) {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -5450,6 +5476,7 @@ internal fun SoundChooserSheet(vm: RhythmViewModel, track: Int, close: () -> Uni
             real?.let { com.pocketstudio.app.instruments.RealInstruments(it) }
             com.pocketstudio.app.library.MySoundsOnKeys(vm, track, close)
         }
+        FavoriteRemoved(vm)
     }
 }
 
@@ -5480,7 +5507,7 @@ internal fun AcidSoundSheet(vm: RhythmViewModel, close: () -> Unit) {
     val state = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("acid_sound_sheet")) {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -5493,6 +5520,21 @@ internal fun AcidSoundSheet(vm: RhythmViewModel, close: () -> Unit) {
             Text(tr("Touche un son : il remplace celui de cette piste dans tout le morceau."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             com.pocketstudio.app.sounds.PresetStars { com.pocketstudio.app.sounds.SoundBrowser(acidSoundBrowser(vm, project, favorites, afterPick = close)) }
         }
+        FavoriteRemoved(vm)
+    }
+}
+
+/**
+ * T17-43: a kept sound deleted inside a sheet: its « Annuler » at the sheet's foot at once, whatever the scroll (the
+ * notice that offers it lies in the page, behind the sheet).
+ */
+@Composable
+private fun FavoriteRemoved(vm: RhythmViewModel) {
+    val notice by vm.notice.collectAsStateWithLifecycle()
+    val text = notice?.takeIf { vm.canUndoFavoriteDelete } ?: return
+    Row(Modifier.fillMaxWidth().background(Neon.SurfaceHigh).padding(start = 16.dp, end = 8.dp).testTag("sheet_favorite_removed"), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+        TextButton(onClick = vm::undoFavoriteDelete, modifier = Modifier.testTag("sheet_favorite_undo")) { Text(tr("Annuler"), color = Neon.TextPrimary) }
     }
 }
 

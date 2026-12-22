@@ -12,6 +12,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.human.BenchEngine
@@ -93,7 +94,8 @@ class RepT17AnnulerRougesTest {
         all().flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } }.filter { it.isNotBlank() } +
             listOfNotNull(ShadowToast.getTextOfLatestToast())
 
-    private fun undos(w: List<String>) = w.count { "Annuler" in it }
+    /** The buttons « Annuler » (and « ↶ Annuler »), not a help sentence that names it (the curve's card has one, gone with it). */
+    private fun undos(w: List<String>) = w.count { "Annuler" in it && it.length <= 12 }
 
     /** After [act]: the texts that were not there before. */
     private fun newWords(before: List<String>): List<String> {
@@ -288,7 +290,9 @@ class RepT17AnnulerRougesTest {
         setup(h.vm.project.value.scene == 0 && h.vm.project.value.song.map { it.plays(key) } == listOf(false, false, true), "« Lead » ne joue pas seulement dans « Drop »")
         tap("tab_simple_Mix")
         val before = words()
-        tap("mix_alone_$key")
+        // The button's own action: the last strip lies off the screen sideways, a touch at its centre never reached it.
+        compose.runOnUiThread { all().first { it.config.getOrNull(SemanticsProperties.TestTag) == "mix_alone_$key" }.config[SemanticsActions.OnClick].action!!.invoke() }
+        settle()
         setup(h.vm.project.value.scene == 2, "l'appli n'a pas changé de partie (${h.vm.project.value.scene})")
         shell.reached(3_000) { newWords(before).any { "Drop" in it && it.trim() != "Drop" } }
         val new = newWords(before)
@@ -458,6 +462,9 @@ class RepT17AnnulerRougesTest {
         h.start()
         tap("tab_Sons"); tap("sons_Acide")
         setup(shell.reached(5_000) { shell.has("record_start") }, "pas de bouton d'enregistrement")
+        // Under the page's fold when it opens: into view first, else it has no place on the screen.
+        compose.onNodeWithTag("record_start").performScrollTo()
+        settle()
         val label = shell.textOf("record_start")
         // The sentence of « ● Enregistrer » further down the page is another button's: it does not name this one.
         val others = "Enregistre tes mouvements de bouton pendant la lecture."

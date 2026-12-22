@@ -1,0 +1,9 @@
+# Porte large : fiche écrite par porte-paquet.sh --large, lue par entree-paquet.sh.
+paquet: eq/paquet-47
+depart: fb616de948f390a777d839f1f7bb5fd95bbb770d
+zone: rep banc-rejeux b57ac7a9607f12d92a56bd8adf3774c5f0d8e2b0
+zone: rep banc-relance 0dcbaf960a06326093b7f66bcc7d94ecbe1caa87
+zone: rep banc-instables e1190e8a2ad022782af7593c8cd1d97b63bad3e9
+filtre: rep banc-instables *WizardPlainWordsOrderTest
+filtre: rep banc-instables *WizardPlainWordsTest
+filtre: rep banc-instables *DefaultFoldsOpenAgain

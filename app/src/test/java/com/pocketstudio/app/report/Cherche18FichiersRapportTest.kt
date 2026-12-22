@@ -93,9 +93,19 @@ class Cherche18FichiersRapportTest {
         vm.opened(null)
         vm.setText("Ça coupe")
         vm.share()
-        assertTrue(vm.state.value.busy)
+        val stillOpen = vm.state.value
+        assertTrue("$stillOpen", stillOpen.busy)
         vm.setText("Ça coupe au drop")
         waitFor("shared") { !vm.state.value.busy }
         assertEquals("Ça coupe au drop", vm.state.value.text.ifEmpty { "(perdu)" })
+    }
+
+    /** A shared document whose name holds a bracket: Android writes « ( ) , ' » as they are in its address. */
+    @Test
+    fun aDocumentAddressWithABracketIsNeverPublic() {
+        val uri = android.net.Uri.parse("content://com.android.externalstorage.documents/document/").buildUpon()
+            .appendPath("primary:Music/Nuit (demo) d'un soir Zoulou.wav").build()
+        val line = LogTail.forPublicIssue("Import raté : $uri : ENOENT")
+        assertFalse(line, line.contains("Zoulou"))
     }
 }

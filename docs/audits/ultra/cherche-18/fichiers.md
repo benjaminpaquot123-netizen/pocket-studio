@@ -63,7 +63,8 @@ Code cherché : `3d7ac8d15` (figé). Rien n'est réparé ; chaque test rouge est
 - On voit, dans l'issue publique : `<chemin>(demo Zoulou).wav`.
 - Cause : `A/report/LogTail.kt:30` (le chemin s'arrête à `, ; : ( ) [ ] « » "`). Distinct de PLANTAGE-NOMS (`docs/lots/REP-RESTES-B.md:8`), même fichier.
 - Acceptation : aucun morceau de nom de fichier n'apparaît dans un rapport public, quel que soit le nom.
-- Rouge : `Cherche18FichiersRapportTest#aFileNameWithABracketOrACommaIsNeverPublic`
+- Même trou pour l'adresse d'un document partagé (`LogTail.kt:32`) : `<document>)%20d'un%20soir%20Zoulou.wav`.
+- Rouge : `Cherche18FichiersRapportTest#aFileNameWithABracketOrACommaIsNeverPublic`, `#aDocumentAddressWithABracketIsNeverPublic`
 
 ### C18-fichiers-11 (gêne) : un rapport ordinaire emporte le plantage d'un rapport fermé
 - Gestes : ouvrir le rapport d'un plantage, le fermer, puis signaler autre chose.
@@ -83,6 +84,13 @@ Code cherché : `3d7ac8d15` (figé). Rien n'est réparé ; chaque test rouge est
 - Acceptation : les mots tapés pendant la préparation partent avec le rapport ou restent dans le champ.
 - Rouge : `Cherche18FichiersRapportTest#wordsTypedWhileTheReportIsPreparedAreNotLost`
 
+### C18-fichiers-14 (grave, perte de travail) : les morceaux de la sauvegarde du téléphone ne reviennent jamais si le premier essai rate
+- Gestes : téléphone remis à neuf, la sauvegarde d'Android ramène les copies des morceaux ; première ouverture avec un stockage plein, puis je fais de la place et je rouvre.
+- On voit : « Mes projets » vide, aucun mot, alors que les copies sont toujours sur le téléphone.
+- Cause : `A/rhythm/ProjectOpening.kt:217-227` (`KEY_SET_UP` posé même quand `restoreFromBackup` a échoué), `PM/ProjectCatalog.kt:180` (échec avalé) et `:176` (un dossier vide laissé par l'échec compte comme « connu »).
+- Acceptation : dès qu'il y a de la place, mes morceaux reviennent à l'ouverture suivante, et l'appli le dit.
+- Rouge : `Cherche18FichiersOuvertureTest#projectsOfTheBackupComeBackOnceThereIsRoomAgain` (témoin vert : `#controlProjectsOfTheBackupComeBack`)
+
 ## Soupçons
 
 (à venir)
@@ -91,4 +99,4 @@ Code cherché : `3d7ac8d15` (figé). Rien n'est réparé ; chaque test rouge est
 
 ## Pas regardé
 
-Total : 2 graves, 6 gênes, 5 détails, 0 soupçon
+Total : 3 graves, 6 gênes, 5 détails, 0 soupçon

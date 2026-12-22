@@ -1,6 +1,6 @@
 # Paquet 45 (réparations) : pré-vol vert
 
-Branche `eq/paquet-45`. Elle porte l'intégration `6aed87ca8351b0d22ae81b601590ac202f98d58f`, donc les paquets 42 et 44 déjà entrés. Le paquet 43 n'y est pas.
+Branche `eq/paquet-45`. Elle porte l'intégration `060ca0dace`, donc les paquets 42 et 44 déjà entrés. Le paquet 43 n'y est pas.
 
 ## Lots entrés, dans l'ordre (`PS_JUGE_BOOST=1`)
 
@@ -24,7 +24,7 @@ Shas vérifiés sur le dépôt distant. À chaque passe du portail : self-test v
 2. `c7d692cf1c738d26bc7f6498f23c59aee278b322` : `eq/paquet-44` (`5273c2e905f42821bd291ba67c51207eb702c9ee`, avec REP-CI-42), fusionnée avant son entrée, comme le demandait la fiche. Un conflit, `docs/audits/registre-echecs.tsv` : les lignes des deux côtés sont gardées.
 3. `d51ab149297401acc82a93144f03f845c7e58286` : l'intégration `6aed87ca8`, une fois le paquet 44 entré. Sans conflit.
 
-`e601dcccecd6b65ddd16422e904714bd7041262c` (intégration `e6cb39f6d`) n'apporte que des `.md` : la garde la laisse passer sans pardon.
+`e601dcccecd6b65ddd16422e904714bd7041262c` (intégration `e6cb39f6d`) et `c6ac013603de30ee209b37def7eee3d1c89dfaf3` (intégration `060ca0dac`, après le pré-vol) n'apportent que des `.md` : la garde les laisse passer sans pardon.
 
 ## Textes orphelins
 
@@ -49,7 +49,7 @@ Joué en entier sur `e601dccce`. Ensuite, `d51ab1492` n'a changé hors de `docs/
 ## Ce qui n'est pas vert, ce qui reste
 
 - **CI complète de ce paquet** : pas encore jouée.
-- **CI de l'intégration `3d7ac8d15`** (n° 1231, 51054405548) : rouge sur un seul test, `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead`, l'instable déjà noté dans `INSTABLES.md`. Vert dans ce pré-vol.
+- **CI de l'intégration `3d7ac8d15`** (n° 1231, 51054405548) : rouge sur un seul test, `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead`, l'instable déjà noté dans `INSTABLES.md`. Sa réparation, REP-TESTS (`f1ef78281`), n'est pas dans ce paquet : la CI d'ici peut donc le revoir rouge.
 - **Siège de contrôle du tuto** : pas joué (mode boost, REP-TUTO-1 et REP-TUTO-PARTIES). Il reste dû à la vérification de fin, avant toute BenStudio Test.
 - **Finitions du robot du tuto** : les 32 lignes n'ont pas été comparées une à une à un balayage d'avant le paquet.
 - **Juge** : 473 → 901 écarts à l'entrée de REP-BANC-SCRIPTS, dans d'anciens commits ; 902 à REP-TUTO-1 (`570c535d58`, un « vert » sans rouge du même test avant lui) ; 902 à REP-ASSISTANT. Dit, non refusé (boost).

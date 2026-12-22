@@ -1205,6 +1205,62 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : le son que j'ai gardé est marqué dans « Favoris », et je peux le renommer
 - Tests rouges : `Cherche18RythmeSonGardeRepriseTest#aKeptReadyMadeSoundCanBeRenamed`, `#aKeptReadyMadeSoundIsTheOneMarked`
 
+### C18-rythme-155 (gêne) La case Remix revient à l'écran mais plus au son
+- Écran : Live, case Remix d'une piste du morceau séparé
+- Gestes : 1) Mettre un passage du morceau dans une case Remix, le retirer, faire d'autres gestes (le son est alors rangé), puis ↶ jusqu'à le retrouver. 2) Ouvrir un projet dont les sons sont longs à lire : le morceau séparé répond avant eux.
+- Vu : La case montre son passage, mais le moteur n'a pas son son : elle joue du silence, jusqu'au prochain renvoi complet du projet.
+- Cause : `rhythm/RhythmViewModel.kt:2252-2277` (`reloadMissingSamples`) et `:8335-8359` (`loadPadSamples`) renvoient pads, Live, audio et instruments, jamais les cases Remix (`liveRemix.push`) ; `live/LiveRemixCells.kt:50-73` vide une case dont le son n'est pas encore en mémoire.
+- Acceptation : Une case Remix qui montre un passage le joue, après ↶ comme après l'ouverture du projet.
+- Tests rouges : `Cherche18RythmeCaseRemixTest#aRemixCellBroughtBackByUndoIsHeardAgain`, `#aRemixCellIsHeardWhenItsSoundIsReadAfterTheSong`, `#aRemixCellIsHeardAfterOpeningWithoutTheSong` (témoins : `#control_aRemixCellUndoneAtOnceIsHeardAgain`, `#control_aRemixCellIsHeardAfterOpening`, `#control_aRemixCellIsHeardAfterOpeningWithoutTheSong`)
+
+### C18-rythme-156 (gêne) « Coller » propose la mesure qu'on vient de copier
+- Écran : Notes (piano roll)
+- Gestes : Sélectionner les notes de la mesure 1, dont la dernière dépasse un peu sur la mesure 2 ; « Copier », puis « Coller ».
+- Vu : Le bouton dit « Coller mes. 1 » au lieu de « mes. 2 » : les notes sont réécrites sur elles-mêmes, rien ne change dans la boucle.
+- Cause : `project-model/…/NoteEdits.kt:132-134` (`toClipboard` compte les mesures jusqu'à la fin de la dernière note : deux mesures), `synth/PianoRoll.kt:436` (cible = mesure copiée + 2, hors de vue) et `:141` (`pasteBarFor` retombe sur la mesure à l'écran, celle qu'on vient de copier).
+- Acceptation : Après « Copier » d'une mesure, « Coller » propose la suivante, même si la dernière note déborde.
+- Tests rouges : `Cherche18RythmeCollerTest#aBarWhoseLastNoteRingsOnIsPastedOnTheNextBar`, `#aBarWhoseLastNoteRingsOnIsWrittenAgain` (témoin : `#control_aBarIsPastedOnTheNextBar`)
+
+### C18-rythme-157 (détail) « Dupliquer » réclame une boucle plus longue alors qu'il y a la place
+- Écran : Notes (piano roll)
+- Gestes : Deux notes de même hauteur qui se suivent : sélectionner la première, « Dupliquer ».
+- Vu : « Plus de place : allonge la boucle pour que tout y tienne. » alors que la boucle est presque vide : la copie est tombée sur la note voisine.
+- Cause : `project-model/…/NoteEdits.kt:88-99` (`duplicate` compte une copie fondue dans une note déjà là comme une copie perdue) ; `synth/PianoRoll.kt:705-709` (`noRoom = copied.dropped > 0`).
+- Acceptation : « Plus de place » ne s'affiche que si une copie dépasse la fin de la boucle.
+- Test rouge : `Cherche18RythmeCollerTest#duplicatingOntoTheSameNoteDoesNotAskForALongerLoop` (témoin : `#control_duplicatingBesideAnotherNoteSaysNothing`)
+
+### C18-rythme-158 (gêne) Un glissé de bouton enregistré en courbe s'annule miette par miette
+- Écran : Mixeur, enregistrement des courbes allumé
+- Gestes : Lecture, allumer l'enregistrement des courbes, faire glisser le panoramique (ou le volume, un envoi, un effet) d'un seul geste, puis ↶.
+- Vu : ↶ ne recule que d'une miette du geste : après cinq pas de 0 à 0,5, deux ↶ laissent le panoramique à 0,4. Un geste d'une seconde peut remplir l'historique.
+- Cause : `rhythm/RhythmViewModel.kt:8962-8966` (de même `:8956`, `:9226`, `:9341`, `:9354`) : chaque pas écrit deux étapes de clés différentes, le réglage puis la courbe ; `project-model/…/History.kt:40` ne fond que deux étapes de même clé à la suite.
+- Acceptation : Un glissé enregistré en courbe s'annule en un ↶ (deux au plus), comme un glissé ordinaire.
+- Test rouge : `Cherche18RythmeRepriseTest#aDragThatDrawsACurveIsUndoneInTwoTouchesAtMost` (témoin : `#control_aDragIsUndoneInOneTouch`)
+
+### C18-rythme-159 (gêne) Le Sub ne suit plus la basse quand on range ou refait la prise
+- Écran : Carte de la prise, projet avec « Sub » ou « Basse 2 »
+- Gestes : Enregistrer une note sur la basse (le Sub la double), puis « Remettre en rythme » ou « Refaire » sur la carte.
+- Vu : La basse est remise en rythme, ou sa note enlevée ; le Sub garde l'ancienne : il joue à côté, ou tout seul.
+- Cause : `rhythm/RhythmViewModel.kt:9946-9972` (`editTakeNotes`) et `:10002-10020` (`removeTake`) n'appellent pas `LinkedNotes.sync`, à la différence de `:8233` et `:8246`. Même oubli à la lecture dans « Garder ce que je viens de jouer » (`:10212`, pas joué). `docs/DECISIONS.md:708` promet que le Sub suit.
+- Acceptation : Quoi que fasse la carte de la prise sur la basse, le Sub et la Basse 2 jouent les mêmes notes qu'elle.
+- Tests rouges : `Cherche18RythmeRepriseTest#theSubFollowsATakePutInTime`, `#theSubFollowsATakeDoneAgain` (témoin : `#control_theSubFollowsATakeOnTheBass`)
+
+### C18-rythme-160 (gêne) On enregistre sur une piste gelée sans un mot
+- Écran : Clavier, piste gelée
+- Gestes : Geler un instrument, le choisir, enregistrer une note au clavier, arrêter.
+- Vu : La note est écrite dans la piste gelée, sans message : la piste joue toujours son audio gelé, la prise n'y est pas. À la main, la même note est refusée par « Piste gelée : « Dégeler » pour modifier ses notes. »
+- Cause : `rhythm/RhythmViewModel.kt:9840` (`recordTake`), `:9606` (`recordNoteOn`) et `:9657` (`writeNoteOff`) ne regardent pas `Freeze.isFrozen` ; seul `editNotes` (`:8217`) le fait.
+- Acceptation : Enregistrer sur une piste gelée est refusé avec le message « Piste gelée », et rien n'est écrit.
+- Test rouge : `Cherche18RythmeRepriseTest#aTakeOnAFrozenTrackIsRefusedOutLoud` (témoin : `#control_aTakeIsWrittenOnAnOrdinaryTrack`)
+
+### C18-rythme-161 (gêne) « Refaire » efface la prise d'une piste et enregistre sur une autre
+- Écran : Carte de la prise, deux instruments
+- Gestes : Enregistrer une prise sur la piste 1, choisir la piste 2, « Refaire » sur la carte, rejouer.
+- Vu : La prise de la piste 1 disparaît, et la nouvelle s'écrit sur la piste 2.
+- Cause : `rhythm/RhythmViewModel.kt:9995-9999` (`redoTake` enlève la prise de sa piste puis relance l'enregistrement sans la rechoisir) ; `:9606` (`recordNoteOn` écrit sur la piste choisie).
+- Acceptation : « Refaire » réenregistre sur la piste de la prise, quelle que soit la piste choisie.
+- Test rouge : `Cherche18RythmeRepriseTest#aTakeDoneAgainFromAnotherTrackIsOnItsOwnTrack` (témoin : `#control_aTakeDoneAgainIsOnItsTrack`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1239,4 +1295,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 12 graves, 91 gênes, 48 détails, 16 soupçons
+Total : 12 graves, 97 gênes, 49 détails, 16 soupçons

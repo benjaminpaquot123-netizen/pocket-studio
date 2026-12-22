@@ -59,7 +59,7 @@ Les 18 rouges sont ceux hérités du paquet 42 et confiés à REP-CI-42 : 17 `Tu
 
 ## CI complète (paquets 41, 42 et 44) : ROUGE, un seul test
 
-Run 51054405548 (CI 1231), sur l'intégration `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Rouge au premier essai et à la seule relance : `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` (`HumanLucasBugsTest.kt:272`), lot 9/9 (2 826 tests, 1 rouge à chaque essai). « Build, unit tests, screenshots » n'est rouge que par lui ; « Publish APK » est sauté. Les 18 autres travaux sont verts. Aucun test n'est passé de rouge à vert à la relance.
+Run 51054405548 (CI 1231), sur l'intégration `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Rouge au premier essai et à la seule relance : `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` (`HumanLucasBugsTest.kt:272`), lot 9/9 (2 826 tests, 1 rouge à chaque essai). « Build, unit tests, screenshots » n'est rouge que par lui ; « Publish APK » est sauté. Les 20 autres travaux sont verts. Aucun test n'est passé de rouge à vert à la relance.
 
 - **Aucun lot des paquets 42 et 44 en cause** : même rouge, même ligne, dans la CI 1228 (`6f2db7e99`), avant eux.
 - **Ce qui est rouge** : le test, pas le message de l'appli. Il compte « Boom bap » sur tout l'écran et en veut un ; le message ne le dit qu'une fois, le second est le nom du morceau dans la barre du haut. L'attente trop courte notée dans `INSTABLES.md` n'explique pas ce rouge : le message était bien affiché.

@@ -500,7 +500,7 @@ class GuideViewModel(
         val plan = planOf(applicable, r.simple)
         // The Mode simple's « Aller plus loin »: the stages it leaves out, as the full app has them.
         val furtherCards = full?.cards?.filter { it.applicable && it.card.stage !in GuideStages.SIMPLE }.orEmpty()
-        // Audit final: « Étape n/N » counts the cards settled (the same count as the % and « à décider »), not the card's place in the plan.
+        // Audit final: « Étape n/N » counts the cards settled (the same count as « à décider » and as the plan's %, which GuideProgress may hold higher), not the card's place in the plan.
         val step = r.next?.takeIf { n -> applicable.any { it.card.id == n.card.id } }?.let { applicable.count { it.settled } + 1 } ?: 0
         val back = p.guide.lastUsed > 0 && now - p.guide.lastUsed >= GuideAnalyzer.DAY_MS
         return GuideUi(

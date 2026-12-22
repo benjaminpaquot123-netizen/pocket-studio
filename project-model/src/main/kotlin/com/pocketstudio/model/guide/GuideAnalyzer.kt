@@ -84,6 +84,7 @@ data class GuideReport(
     /**
      * How far the song is: the cards settled (decided, ticked or passed over) out of [applicable], the same count as
      * « Étape n/N » and [toDecide]; in the Mode simple, over the whole parcours (DIALOG-25: the same % in both modes).
+     * The one on the screen may be higher for a while: [GuideProgress].
      */
     val percent: Int get() = wholePercent ?: percentOf(applicable, applicable - toDecide)
 
@@ -100,6 +101,7 @@ data class GuideReport(
  * the plan's figure ([GuideReport.percent]) went back (44 % then 43 %) for having worked: the one shown holds where it was
  * until the plan catches up. It comes down only when a choice is undone or something is taken away (nothing added), and
  * starts again from the plan's figure on another song or another parcours. Kept in memory only, one per song open.
+ * Beside it, « à décider » and « Étape n/N » stay the plan's own counts: they say the cards the addition brought.
  */
 class GuideProgress {
     private var song: Pair<String, String>? = null

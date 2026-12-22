@@ -157,7 +157,7 @@ object GuideActions {
      * T17-62: [option] of [card] has nothing to change: said as it is (the part the song does not have, or the
      * effect). When no other option of the card has either, the card is passed over: the Guide does not stay on
      * it. An alert, one effect put aside or back, or a card
-     * the song's plan does not offer, is left as it is.
+     * the song's plan does not offer, is left as it is. « Ailleurs ? » does not count: reusing or copying is no step of the plan.
      */
     private fun nothingToChange(p: Project, card: GuideCard, option: GuideProposal, at: Long, parcours: GuideParcours): GuideOutcome {
         val why = if (option.action.type in ON_THE_SONG) tr("Rien à changer ici : le morceau n'a pas la partie qu'il faut, ou c'est déjà fait.")

@@ -1,7 +1,9 @@
 package com.pocketstudio.app.export
 
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -49,6 +51,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.pocketstudio.model.i18n.tr
@@ -241,6 +244,12 @@ private class FileEar(private val context: Context) {
     private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(sound)
         .setOnAudioFocusChangeListener { if (it == AudioManager.AUDIOFOCUS_LOSS || it == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stop() }
         .build()
+    // Headphones pulled out: never on aloud (as the song, PlaybackService).
+    private val noisy = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) stop()
+        }
+    }
 
     fun toggle(uri: Uri) {
         val same = playing == uri
@@ -249,10 +258,15 @@ private class FileEar(private val context: Context) {
     }
 
     private fun play(uri: Uri) {
+        // A call holds the sound: nothing plays over it.
+        if (audio?.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            failed = true
+            return
+        }
         val p = MediaPlayer()
         player = p
         playing = uri
-        audio?.requestAudioFocus(focus)
+        ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
         runCatching {
             p.setAudioAttributes(sound)
             p.setOnPreparedListener { it.start() }
@@ -268,6 +282,7 @@ private class FileEar(private val context: Context) {
         playing = null
         player?.release() ?: return
         player = null
+        context.unregisterReceiver(noisy)
         audio?.abandonAudioFocusRequest(focus)
     }
 }

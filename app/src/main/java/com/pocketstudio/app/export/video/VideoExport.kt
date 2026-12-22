@@ -278,11 +278,11 @@ class VideoExportViewModel(app: Application) : AndroidViewModel(app) {
 }
 
 /**
- * The video's name, before its date: the song's with « -video » after it. T17-148: a name written in another script (ليلة,
+ * The video's name, before its date: the song's with « -video » after it. T17-148: a name with letters of another script (ليلة,
  * テクノ) stays in it, without the Latin word: « .mp4 » says it is a video.
  */
 internal fun videoFileName(song: String): String {
     val letters = song.filter { it.isLetter() }
-    val latin = letters.isEmpty() || letters.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
+    val latin = letters.all { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
     return song.take(28) + if (latin) "-video" else ""
 }

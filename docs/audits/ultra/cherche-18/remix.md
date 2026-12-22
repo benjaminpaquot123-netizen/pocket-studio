@@ -104,6 +104,41 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Plusieurs bouts mis dans le morceau ont le même Annuler et la même marque qu'un seul. »
 - Test : `Cherche18RemixEnvoisTest#severalPiecesInTheSongCanBeTakenBackAndSayWhereInTheWorkshop`
 
+### C18-remix-15 (gêne) : la chanson choisie juste après « Annuler » est jetée
+- Écran : Remix. Gestes : « Annuler » pendant une séparation, puis choisir une autre chanson tout de suite.
+- On voit : « Un téléchargement de modèle est en cours : réessaie quand il sera fini. » alors qu'il n'y en a pas ; à la fin de l'ancienne passe, plus rien : la nouvelle chanson n'est jamais séparée.
+- Cause : `remix/RemixScreen.kt:769` dit « annulé » aussitôt, mais `remix/SeparationService.kt:95` (`running`) reste vrai jusqu'à la fin de la passe ; la branche « else » jette la demande.
+- Acceptation : « Après Annuler, je choisis une autre chanson et elle se sépare ; s'il faut attendre, l'écran dit pourquoi, avec la vraie raison. »
+- Tests : `Cherche18RemixSeparationTest#aSongChosenRightAfterCancelIsNotAnsweredWithAModelDownload`, `Cherche18RemixSeparationTest#aSongChosenRightAfterCancelIsSeparatedOnceThePassEnds`
+
+### C18-remix-16 (gêne) : la suppression d'une chanson peut être refusée sans un mot
+- Écran : Remix. Gestes : préparer une chanson pour le morceau, la retirer, puis poubelle, « Supprimer » (dans les 24 h).
+- On voit : la fenêtre promet l'effacement, se ferme, et la chanson est toujours là ; rien n'est dit.
+- Cause : `remix/RemixViewModel.kt:222` (le refus ne va qu'au journal), `remix/StemStore.kt:182-184` (chanson épinglée 24 h, ou un projet illisible) ; la fenêtre ne regarde que les projets (`remix/RemixScreen.kt`, `DeleteStemsDialog`). Même chemin depuis l'atelier (non joué).
+- Acceptation : « Quand une chanson ne peut pas être supprimée, l'écran me dit pourquoi et quand elle pourra l'être. »
+- Test : `Cherche18RemixPageTest#aSongThatCannotBeDeletedYetSaysWhy`
+
+### C18-remix-17 (gêne) : « Mesure suivante » continue après la fin de la chanson
+- Écran : Remix, départ dans la chanson. Gestes : chanson de dix mesures, toucher « Mesure suivante » quinze fois.
+- On voit : « mesure 16 » d'une chanson de dix mesures ; la chanson devient muette dans le morceau, aucun mot.
+- Cause : `remix/RemixScreen.kt:851` (bouton toujours actif), `rhythm/RhythmViewModel.kt:6926` (limite de 999, pas la longueur de la chanson).
+- Acceptation : « Le départ s'arrête à la dernière mesure de la chanson, ou l'écran me dit que la chanson est finie à cet endroit. »
+- Test : `Cherche18RemixDepartTest#theSongsStartStopsAtItsLastBarOrSaysTheSongIsOver`
+
+### C18-remix-18 (gêne) : « Supprimer le modèle » efface tout de suite, sans question
+- Écran : Générer un son. Gestes : un toucher sur « Supprimer le modèle (libère N Mo) ».
+- On voit : le modèle est effacé ; il faut retélécharger plusieurs centaines de Mo.
+- Cause : `generate/GenerateScreen.kt:147`, `generate/GenerateViewModel.kt:98`.
+- Acceptation : « Avant d'effacer un gros téléchargement, l'appli me demande si je suis sûr. »
+- Test : `Cherche18RemixGenererTest#deletingTheSoundModelAsksFirst`
+
+### C18-remix-19 (détail) : « Jeter ce son » perd le son fabriqué, sans retour
+- Écran : Générer un son. Gestes : un toucher sur « Jeter ce son », sous « Pad live » et « Piste audio ».
+- On voit : le son, long à fabriquer, disparaît ; ni question, ni « Annuler ».
+- Cause : `generate/GenerateScreen.kt:246`, `generate/GenerateViewModel.kt:171`.
+- Acceptation : « Si je jette un son par erreur, je peux le reprendre, ou l'appli m'a demandé avant. »
+- Test : `Cherche18RemixGenererTest#throwingTheSoundAwayAsksFirst`
+
 ## Soupçons
 
 ## Vu ailleurs

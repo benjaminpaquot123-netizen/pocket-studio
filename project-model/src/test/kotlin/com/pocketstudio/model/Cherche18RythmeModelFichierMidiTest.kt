@@ -39,6 +39,13 @@ class Cherche18RythmeModelFichierMidiTest {
     @Test
     fun aTripletStaysEvenWithTheSwing() = assertEquals(listOf(0, 16, 32), triplet(0, 0.5))
 
+    /** The same triplet from an odd step: it starts late with the swing (36), then runs evenly. */
+    @Test
+    fun aTripletFromAnOddStepStaysEvenWithTheSwing() {
+        val at = triplet(1, 0.5)
+        assertEquals("written at $at", listOf(16, 16), at.zipWithNext { a, b -> b - a })
+    }
+
     private fun late(ms: Float) = drums(DrumPattern().toggle(2, 4).let { d ->
         d.copy(lanes = d.lanes.mapIndexed { i, l -> if (i == 2) l.copy(hits = l.hits.mapValues { (_, h) -> h.copy(offset = ms) }) else l })
     }).single().start

@@ -133,6 +133,8 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         else -> ui.family?.takeIf { it in ui.categories } ?: ui.categories.firstOrNull()
     }
     var naming by androidx.compose.runtime.saveable.rememberSaveable(stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
+    // Lot REP-ACCUEIL, T17-47: a name typed, then « Retour »: there again when the same window opens (the same sound and favorites).
+    var draft by androidx.compose.runtime.saveable.rememberSaveable(ui.tag, ui.current, ui.favorites.map { it.name }, stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag(ui.tag)) {
         ShelfBrowser(
             ShelfBrowserUi(
@@ -152,7 +154,7 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         // buttons grow together, never « Garder ce » cut.
         if (ui.extras) Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             val tight = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
-            OutlinedButton(onClick = ui.random, contentPadding = tight, modifier = Modifier.weight(1f).fillMaxHeight().testTag("${ui.tag}_random")) {
+            OutlinedButton(onClick = { draft = null; ui.random() }, contentPadding = tight, modifier = Modifier.weight(1f).fillMaxHeight().testTag("${ui.tag}_random")) {
                 Icon(Icons.Filled.Casino, contentDescription = null)
                 com.pocketstudio.ui.WholeWordsText(tr("Au hasard"), Modifier.padding(start = 6.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
@@ -179,12 +181,15 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         naming?.let { ask ->
             KeptNameDialog(
                 title = if (ask.index < 0) tr("Garder ce son") else tr("Renommer le son"),
-                start = ask.name, tag = ui.tag,
+                start = draft?.takeIf { it.index == ask.index }?.name ?: ask.name, tag = ui.tag,
                 done = { name ->
                     naming = null
+                    draft = null
                     if (ask.index < 0) ui.saveNamed?.invoke(name) else ui.rename?.invoke(ask.index, name)
                 },
-                cancel = { naming = null },
+                cancel = { naming = null; draft = null },
+                // Untouched, it is no draft: the next window suggests its own name.
+                dismiss = { typed -> naming = null; draft = NameAsk(ask.index, typed).takeIf { typed != ask.name } },
             )
         }
         if (ui.extras && ui.favorites.isEmpty()) {
@@ -205,11 +210,11 @@ private data class NameAsk(val index: Int, val name: String) {
 
 /** « Garder ce son » / « Renommer le son »: its name, typed (n° 35), « Garder » or « Annuler ». */
 @Composable
-private fun KeptNameDialog(title: String, start: String, tag: String, done: (String) -> Unit, cancel: () -> Unit) {
+private fun KeptNameDialog(title: String, start: String, tag: String, done: (String) -> Unit, cancel: () -> Unit, dismiss: (String) -> Unit) {
     var text by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(start) }
     // At the interface's size, as every window (ScaledWindowsTest).
     com.pocketstudio.ui.ScaledAlertDialog(
-        onDismissRequest = cancel,
+        onDismissRequest = { dismiss(text) },
         title = { Text(title) },
         text = {
             KeptNameField(text, { text = it }, tag)

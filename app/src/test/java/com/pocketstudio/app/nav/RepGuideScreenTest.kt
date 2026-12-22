@@ -19,7 +19,6 @@ import com.pocketstudio.model.i18n.Lang
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -99,9 +98,12 @@ class RepGuideScreenTest {
         assertTrue("the bubble shows", shell.reached(5_000) { shell.has("guide_spot") })
         shell.idle(1_500)
         shot(shotName)
-        val part = shell.nodes().firstOrNull { Tour6Shell.tagOf(it) == "part_play_0" }
-        assertNotNull("the part is not on the page; lit: $log\n" + shell.nodes().mapNotNull { Tour6Shell.tagOf(it) }.joinToString(" "), part)
-        val whole = Tour6Shell.whole(part!!)
+        // What the overlay rings: the first of the Guide's targets the page has (a part folded in its section's line has none).
+        val wanted = log.lastOrNull()?.first ?: throw AssertionError("the Guide looked for nothing")
+        val rung = wanted.firstOrNull { shell.has(it) }
+        assertTrue("« touche une partie » rings « $rung », not a part", rung != null && rung.startsWith("part_play_"))
+        val part = shell.nodes().first { Tour6Shell.tagOf(it) == rung }
+        val whole = Tour6Shell.whole(part)
         assertEquals("the part is cut", whole, part.boundsInRoot)
         val root = shell.nodes().first().boundsInRoot
         assertTrue("the part $whole is off the screen $root", whole.top >= root.top && whole.bottom <= root.bottom && whole.left >= root.left && whole.right <= root.right)
@@ -109,9 +111,7 @@ class RepGuideScreenTest {
             val b: Rect = shell.bounds(over) ?: continue
             assertFalse("$over $b is over the part $whole", b.overlaps(whole))
         }
-        val lit = log.filter { "part_play_0" in it.first }
-        assertTrue("the Guide lit no part: $log", lit.isNotEmpty())
-        assertEquals("the part lit cannot be seen: $lit", null, lit.last().second)
+        assertEquals("the part rung cannot be seen", null, log.last().second)
         assertTrue("no ring over the page", shell.has("mission_overlay"))
     }
 
@@ -203,10 +203,17 @@ class RepGuideScreenTest {
         val card = shell.bounds("guide_card_below")!!
         for (b in listOf(page, card)) assertTrue("$b out of the panel $panel", b.top >= panel.top && b.bottom <= panel.bottom + 1f && b.left >= panel.left && b.right <= panel.right)
         assertFalse("$page over $card", page.overlaps(card))
+        assertTrue(shell.textOf("guide_card_below"), "Les choix" in shell.textOf("guide_card_below"))
         val title = shell.bounds("guide_next_step")
         shell.tap("guide_more_below")
         shell.idle(800)
         assertEquals("« ↓ La suite » moved the card while the page goes on", title, shell.bounds("guide_next_step"))
+        // The choices once on their way up, the line no longer says they are below.
+        if (shell.has("guide_card_below")) {
+            shell.tap("guide_card_below")
+            shell.idle(800)
+            if (shell.has("guide_card_below")) assertTrue(shell.textOf("guide_card_below"), "La carte" in shell.textOf("guide_card_below"))
+        }
     }
 
     // --- T12-21 ---------------------------------------------------------------------------------------

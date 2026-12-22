@@ -298,7 +298,14 @@ fun GuidePanel(
         signShown[0] = scroll.canScrollForward || pageMore
         if (signShown[0]) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()
-            MoreBelow {
+            // REV-L1042: while the page goes on too, « ↓ La suite » moves the page first (T12-19) and the card's choices
+            // stayed under the fold, touch after touch: the card then has its own line beside it, that says what is there.
+            val cardGoesOn = pageMore && scroll.canScrollForward && shown != null && (shown.options.isNotEmpty() || shown.sheet != null)
+            MoreBelow(
+                // Once the card moved, its choices may be above: the line names the card, no longer the choices.
+                cardWords = if (scroll.canScrollBackward) tr("La carte") else tr("Les choix"),
+                toCard = if (cardGoesOn) ({ scope.launch { scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE) } }) else null,
+            ) {
                 scope.launch {
                     // The page first (most of its height in sight further), then the card: most of a panel's height
                     // further, what was cut at the edge comes up whole, the last line read stays in sight.
@@ -396,15 +403,26 @@ private val MORE_BELOW_HEIGHT = 40.dp
 /**
  * « ↓ La suite », the last line of the Guide's panel while its card goes on below (tour 6, G1): a beginner saw
  * buttons cut in half and did not know the panel scrolled. A touch brings the rest up; it goes at the card's end.
+ * [toCard] (REV-L1042): « ↓ Les choix » ([cardWords]) beside it, the card's own rest, while [onClick] moves the page above.
  */
 @Composable
-private fun MoreBelow(onClick: () -> Unit) {
+private fun MoreBelow(cardWords: String, toCard: (() -> Unit)?, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.1f)).height(MORE_BELOW_HEIGHT)) {
+        MoreBelowSign(tr("La suite"), "guide_more_below", Modifier.weight(1f), onClick)
+        if (toCard != null) {
+            Box(Modifier.padding(vertical = 10.dp).width(1.dp).fillMaxHeight().background(Neon.Outline.copy(alpha = 0.6f)))
+            MoreBelowSign(cardWords, "guide_card_below", Modifier.weight(1f), toCard)
+        }
+    }
+}
+
+@Composable
+private fun MoreBelowSign(words: String, tag: String, modifier: Modifier, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.1f)).height(MORE_BELOW_HEIGHT)
-            .clickable(role = Role.Button, onClick = onClick).testTag("guide_more_below"),
+        modifier.fillMaxHeight().clickable(role = Role.Button, onClick = onClick).testTag(tag).padding(horizontal = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text("↓ " + tr("La suite"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1)
+        Text("↓ $words", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

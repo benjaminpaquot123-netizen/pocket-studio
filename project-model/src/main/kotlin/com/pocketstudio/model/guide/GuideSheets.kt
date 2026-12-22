@@ -34,6 +34,8 @@ data class GuideSheet(
     val cards: List<String>,
     /** G3: [history] as lines, one per group (an option, a gesture), newest first. */
     val lines: List<GuideHistoryLine> = emptyList(),
+    /** Its channel's macros (`Macros.NAMES`), 0..1: a ready-made chain may turn these only, and add no effect (TUTOA-48). */
+    val macros: List<Float> = emptyList(),
 )
 
 /** « Son »: what plays ([label], already in the interface's language), its layers' names (an instrument track's: [com.pocketstudio.model.Layers.shownTitle]). */
@@ -127,6 +129,7 @@ object GuideSheets {
             SheetOften(strip?.matchingFx()?.takeIf { it.id != "none" }?.name, inserts.all { it.effect == EffectType.NONE || it.scenes == null }, lanes),
             elsewhere, history, facts.list.filter { t.key in it.tracks }, cards.map { it.id },
             GuideHistory.lines(history) { id -> parcours.card(id)?.titleFor(simple) },
+            strip?.macros.orEmpty(),
         )
     }
 

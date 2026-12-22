@@ -2,5 +2,7 @@
   "Rien à changer ici : le morceau n'a pas la partie qu'il faut, ou c'est déjà fait.": "Burada değiştirilecek bir şey yok: şarkıda gereken bölüm yok ya da bu zaten yapılmış.",
   "Le Guide passe à la suite.": "Rehber devam ediyor.",
   "Pistes à placer : %s.": "Yerleştirilecek kanallar: %s.",
-  "C'est fait.": "Tamam."
+  "C'est fait.": "Tamam.",
+  "Une note jouée plus fort et plus brillante que les autres : elle fait rebondir la ligne. La même ligne, d'abord sans accents, puis avec.": "Diğerlerinden daha güçlü ve daha parlak çalınan nota: çizgiyi zıplatır. Aynı çizgi, önce aksansız, sonra aksanlı.",
+  "La note rejoint la suivante en glissant, sans s'arrêter (« slide » en anglais) : le son typique de l'acide. La même ligne, d'abord sans, puis avec.": "Nota durmadan bir sonrakine kayar (“slide” da denir): asit müziğin tipik sesi. Aynı çizgi, önce onsuz, sonra onunla."
 }

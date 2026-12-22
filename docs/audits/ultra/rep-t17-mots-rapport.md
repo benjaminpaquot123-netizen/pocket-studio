@@ -44,6 +44,10 @@ Aucun.
 - Son de test : le nom parlé du curseur « Fréquence » et le mot « Buffer » ne sont pas traduits.
 - Japonais, 130 % : « ✓ リズムを整える », à côté de « Refaire », était déjà coupé dans un mot avant ce lot.
 
+- « Refaire un passage » et « Refaire la mes. %d » (`record.json`) gardent le mot de « Rétablir » en ar, en, es, id, nl et pt-BR : hors de la phrase de T17-89, qui vise le bouton de la prise.
+- Mode simple, chinois : « “采样”（Sample） » (`tools.json`) se lit encore deux fois « 采样 », à cause des guillemets.
+- Arabe : une description de `model.json` dit encore « الـTechno الصناعي » ; le nom du style, lui, est réglé.
+
 ## Ce qui n'est pas vert
 - `Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade` : rouge deux fois ici ; déjà noté par le chef au paquet 42 et confié à REP-CI-42. Les 10 autres tests joués de la classe sont verts, un se saute.
 

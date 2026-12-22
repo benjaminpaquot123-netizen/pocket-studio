@@ -194,9 +194,13 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         tap("tab_simple_Envoyer")
         compose.onNodeWithTag("share_other").performScrollTo().performClick()
         repeat(2) { act("attends 1") }
+        // REP-CI-42: the bench's export lasts 1,2 s, and « attends » now waits in real time while one runs (T12-49): the
+        // file was made before this test looked, « Annuler » already gone. A long render, as BenchTour1Test's (the bench
+        // cancels it when the test ends): the second waited falls while the sound is made.
+        benchEngine.renderMs = 60_000
         tap("export")
         act("attends 1")
-        assertTrue("the export is not running", rhythm()?.export?.value?.running == true)
+        assertTrue("the export is not running: " + rhythm()?.export?.value + "\n" + screen(), rhythm()?.export?.value?.running == true)
         // The export's own « Annuler » (fresh review: not the first « Annuler » of the screen).
         val cancel = compose.onAllNodesWithTag("export_cancel").fetchSemanticsNodes().firstOrNull()
             ?: error("no « Annuler » while the sound is made:\n" + screen())

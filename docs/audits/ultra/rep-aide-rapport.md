@@ -38,10 +38,10 @@ En plus : « Tout remettre à normal » tient entier avec une police à 200 % (0
 - `I18nCatalogTest.noTranslationIsLeftUnused` : rouge à cause des trois clés ci-dessus, seul rouge admis par la fiche.
 - `F58HindiSimpleTest` : rouge hérité de REP-COUPE, réparé dans `82f8a85c0`.
 - `Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade` : rouge hérité (REP-CI-42).
-- Placement des étiquettes : 95 ms en médiane, 209 ms pour neuf fois sur dix, 444 ms au pire, sur 35 passes de la JVM de test. Pas mesuré sur un téléphone.
-- Écran plein : l'étiquette peut aller jusqu'à 120 px de son bouton, avec un trait ; 180 px avec une police à 130 %. Le même seuil de 180 px sert à la tablette à 130 %. À 200 %, rien n'est mesuré.
+- Placement des étiquettes : 95 ms en médiane, 209 ms pour neuf fois sur dix, 444 ms au pire, sur 35 passes de la JVM de test. Pas mesuré sur un téléphone : ce calcul se fait sur le fil d'affichage, une saccade est possible.
+- Écran plein : l'étiquette peut s'éloigner de son bouton, avec un trait. Les tests admettent 120 px au plus, 180 px avec une police à 130 % (tablette comprise) ; le code, lui, n'a pas de borne. À 200 %, rien n'est mesuré.
 - Une étiquette peut encore se poser sur le bout de la barre du Guide si aucune autre place n'est proche ; aucun test ne le mesure.
-- Un mot plus large que 150 dp serait coupé sans tiret (défaut ancien, jamais vu dans les tests).
+- Un mot plus large que 150 dp serait partagé sur deux lignes, sans tiret (défaut ancien, jamais vu dans les tests).
 - Les textes neufs des 14 langues n'ont été relus par aucune personne dont c'est la langue.
 
 ## Hors de la liste, à trancher par le chef

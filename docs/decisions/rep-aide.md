@@ -10,6 +10,6 @@
 - 2026-12-22 : REV-L1193, ce bouton du Mix simple peut prendre deux lignes (raison : à une police de 200 %, il était coupé en six langues ; retour arrière : `Pill` dans `SimpleMix.kt`).
 - 2026-12-22 : T17-127, l'aide du Remix cite les deux noms du bouton, celui de la chanson et celui de la bibliothèque, pris dans les textes affichés (raison : le nom change selon l'écran ; retour arrière : `Glossary.kt`).
 - 2026-12-22 : L-C4, fermer une aide arrête son exemple selon ce qui joue au moment du toucher, pas au dernier dessin (retour arrière : `LocalHelpStop` dans `Help.kt`).
-- 2026-12-22 : L-C11, l'aide « Brique » ouverte relit son texte quand le mode change ; les autres ne dépendent pas du mode (retour arrière : `LocalHelpNow` dans `Help.kt`).
+- 2026-12-22 : L-C11, l'aide « Brique » ouverte relit son texte quand le mode change ; les autres gardent le texte qu'elles avaient à l'ouverture (retour arrière : `LocalHelpNow` dans `Help.kt`).
 - 2026-12-22 : AIDE-CRETE, la crête s'écrit « crête … dBTP » partout, « TP » disparaît (retour arrière : `loudnessDetailsText` dans `MasterLoudness.kt`).
-- 2026-12-22 : T17-80, quand une étiquette n'a plus de place (police à 130 %), la recherche s'étend à tout l'écran, par échantillon (160 places au plus par tour), pour elle et pour celles qu'elle déplace (raison : le Guide perdait son étiquette ; retour arrière : `missing` dans `Spotlight.kt`).
+- 2026-12-22 : T17-80, quand une étiquette n'a plus de place (police à 130 %), la recherche s'étend à tout l'écran, par échantillon (160 places au plus par étiquette et par tour), pour elle et pour celles qu'elle déplace (raison : le Guide perdait son étiquette ; retour arrière : `missing` dans `Spotlight.kt`).

@@ -79,3 +79,12 @@ tests: aucun : lot du banc seul (scripts et leur test), aucun code de l'appli ni
 fichiers: scripts/bench/entree-paquet.sh, scripts/bench/porte-paquet.sh, scripts/bench/tampon.sh, scripts/bench/test_entree_paquet.py, scripts/bench/test_porte_paquet.py, scripts/bench/test_porte_large.py
 
 chemin: banc, siège joué depuis ses commandes, fin écrite dans fin.txt | test: BenchTour1Test#nothingChangesIgnoresLooksAndLongWork
+
+## Contrôles finaux
+
+Joués sur 92e7db198 (même code que 98bf1b3808, plus la fusion de l'intégration du moment) :
+- `controles-rapides.sh` : vert, 12 min 16.
+- `selftest.sh` : vert, 391 verts, 0 rouge, 168 sautés, 37 min 49.
+- `test_porte_paquet.py` 21/21, `test_porte_large.py` 68/68, `test_entree_paquet.py` 26/26.
+
+Une fusion de l'intégration est venue après : dans `scripts/`, elle ne change que `garde-integration.sh`. Self-test et suites non rejoués après elle.

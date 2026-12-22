@@ -102,6 +102,34 @@ class Cherche18LiveEffetsTest {
         assertEquals("locks", emptySet<Int>(), vm.liveFx.value.locks)
     }
 
+    /** The same on « Répéter » (its own touch code): let go after « Tout remettre », no padlock. */
+    @Test
+    fun aRollResetUnderTheFingerDoesNotComeBackLocked() {
+        val vm = freshVm()
+        show(vm)
+        choose("live_lock")
+        compose.onNodeWithTag("live_page_ROLLS").performClick()
+        compose.onNodeWithTag("live_rolls").performTouchInput { down(center) }
+        assertTrue("held", vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+        compose.runOnIdle { vm.liveResetAll() }
+        compose.onNodeWithTag("live_rolls").performTouchInput { up() }
+        compose.waitForIdle()
+        assertEquals("locks", emptySet<Int>(), vm.liveFx.value.locks)
+    }
+
+    /** The same on the filter pad. */
+    @Test
+    fun theFilterResetUnderTheFingerDoesNotComeBackLocked() {
+        val vm = freshVm()
+        show(vm)
+        choose("live_lock")
+        compose.onNodeWithTag("xy_pad").performScrollTo().performTouchInput { down(center); moveTo(topRight) }
+        compose.runOnIdle { vm.liveResetAll() }
+        compose.onNodeWithTag("xy_pad").performTouchInput { up() }
+        compose.waitForIdle()
+        assertEquals("locks", emptySet<Int>(), vm.liveFx.value.locks)
+    }
+
     /** The page left (its ←, as AppRoot's closeLive) with an effect held and the lock on: in Pad Live, « Bégaie » stops when let go. */
     @Test
     fun anEffectHeldOnLeavingDoesNotStickInPadLive() {

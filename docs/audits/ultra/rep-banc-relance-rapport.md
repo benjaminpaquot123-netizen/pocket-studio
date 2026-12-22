@@ -1,7 +1,7 @@
 # REP-BANC-RELANCE : rapport
 
 tests: aucun : lot de la CI, aucun code ni test de l'appli touché (tests du lot : python3 -I scripts/ci/test_garde_workflow.py, python3 -I scripts/ci/test_tests_relances.py)
-chemin: CI, un test sauté par « assume » garde sa raison dans le XML avec la relance allumée | test: BenchShareMenuPicksTest#drive
+chemin: CI, un test ordinaire garde son verdict avec la relance allumée (joué avec -Ptest.retry) | test: RepBancSiegesWaitTest#theSecondsWaitedAreGivenToTheExport
 fichiers: .github/workflows/ci.yml app/build.gradle.kts scripts/ci/garde-workflow.py scripts/ci/tests-relances.py scripts/ci/test_garde_workflow.py scripts/ci/test_tests_relances.py docs/audits/ultra/rep-banc-relance-rapport.md docs/audits/ultra/rep-banc-relance-relecture.md
 
 Branche `eq/rep-banc-relance`. Le lot ne touche que la CI : ni l'appli, ni un test existant. États : « tenté », la CI d'un paquet doit encore le constater.

@@ -2157,3 +2157,4 @@
 - 2026-12-22 : l'ordre « ne fusionne pas eq/paquet-46 » est levé pour le seul commit 4e97f0f6. Raison : REP-RESTES-A et REP-RESTES-C en descendent, et il ne porte que 15 fichiers de texte. Retour arrière : aucun nécessaire.
 - 2026-12-22 : un lot rouge dans un train se décroche d'office, se répare à côté et monte dans le train suivant (REGLES-CHEF « Wagon en panne »). Raison : demande de Benjamin, un seul lot (le tuto) a retenu 28 lots tout l'après-midi. Le train en cours (eq/paquet-47) garde le tuto si sa réparation, poussée à 17:50Z, est confirmée. Retour arrière : retirer la ligne.
 - 2026-12-22 · lot « banc-rejeux » (rep) : 6 décision(s) dans `docs/decisions/rep-banc-rejeux.md`
+- 2026-12-22 · lot « t17-petits » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-petits.md`

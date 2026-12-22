@@ -1,0 +1,1 @@
+Son : la musique du projet joue en boucle ; le pad 1 (« Batterie · Coup 4 ») sonne dans la boucle ; le pad 3 (« Batterie · Coup 5 ») sonne dans la boucle ; le pad live 1 joue en boucle.

@@ -1,0 +1,2 @@
+route=dialogue:« और »
+nouvelle=1

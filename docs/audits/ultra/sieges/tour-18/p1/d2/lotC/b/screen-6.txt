@@ -1,0 +1,23 @@
+Écran 6 (616x1371)
+dessin @ 308,36
+texte « Sesi: Synth » @ 115,108
+texte « Kapat » @ 543,108
+texte « Bir sese dokun: tüm şarkıda bu kanalın sesinin yerini alır. » @ 280,172
+champ (loupe) « Ses ara (trampet, conga, siren…) » contenu «  » @ 308,243
+bouton (vagues) « Baslar 16 ses » › @ 308,340
+bouton (éclair) « Lead'ler 6 ses » › @ 308,439
+bouton (nuage) « Pad'ler 4 ses » › @ 308,538
+bouton (points épars) « Pluck 4 ses » › @ 308,637
+bouton (touches de piano) « Klavyeler 2 ses » › @ 308,736
+bouton (étincelles) « Efektler 2 ses » › @ 308,835
+bouton (dé) « Rastgele » @ 163,927
+bouton ★ « Bu sesi sakla » @ 453,927
+texte « “Bu sesi sakla” onu tüm projelerin için favorilerine ekler. » @ 276,988
+titre « GERÇEK ENSTRÜMANLAR » @ 172,1029
+texte « Nota nota kaydedildi. Yalnızca bir kez indirilir (Wi-Fi önerilir); o zamana kadar kanal bir synth sesi çalar. » @ 308,1080
+bouton (touches de piano) « Kuyruklu piyano İndirilecek: 11 MB » @ 308,1167
+icône ▶ @ 544,1167
+bouton (touches de piano) « Konser piyanosu İndirilecek: 16 MB » @ 308,1275
+icône ▶ @ 544,1275
+bouton (vagues) « Yaylılar İndirilecek: 9 MB » [coupé] @ 308,1353
+icône ▶ [coupé] @ 544,1362

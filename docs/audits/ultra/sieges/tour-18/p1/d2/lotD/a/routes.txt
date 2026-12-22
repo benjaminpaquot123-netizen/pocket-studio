@@ -1,0 +1,21 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+launch
+dialogue:remix_dest
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_pads_again
+dialogue:cut_auto_0
+live_grid/tab_Live
+live_pads_grid
+live_pads_full
+dialogue:projects
+dialogue:song_import
+timeline_screen/tab_Structure
+dialogue:delete_stems_dialog
+dialogue:project_opening_p-03595d21
+dialogue:project_delete_forever_ok
+remix_page/tab_Sons
+dialogue:mode_step
+dialogue:tuto_chooser
+dialogue:« Remix »

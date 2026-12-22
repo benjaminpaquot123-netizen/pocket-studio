@@ -1,0 +1,4 @@
+Écran 16 (616x1371)
+texte « Klavye » @ 129,604
+texte « Klavye: ritmin üstünde notaları denemek için çal. » @ 308,667
+texte « Anladım » @ 486,754

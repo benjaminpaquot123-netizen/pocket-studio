@@ -1,0 +1,15 @@
+Écran 57 (900x1509)
+dessin @ 450,783
+bouton « Tutup » @ 809,855
+texte « Pad 5 · Clap » @ 374,855
+bouton ▶ « Dengar sendiri » @ 145,942
+texte « Suara » @ 53,1008
+bouton ✓ « Clap » [sélectionné] @ 234,1080
+bouton (notes sur une pile) « Semua suara… » @ 666,1080
+texte « Volume pad » @ 425,1152
+texte « 80% » @ 851,1152
+curseur [état « 80% », à 80 %, poignée @ 702,1218] @ 450,1218
+texte « Pan pad » @ 412,1284
+texte « Tengah » @ 838,1284
+curseur [état « Tengah », à 50 %, poignée @ 450,1350] @ 450,1350
+bouton « Mute pad ini » @ 111,1437

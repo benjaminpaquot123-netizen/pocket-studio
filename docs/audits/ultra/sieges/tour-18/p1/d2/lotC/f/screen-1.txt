@@ -1,0 +1,17 @@
+Écran 1 (900x1509)
+bouton « 🇮🇩   Bahasa Indonesia » ⌄ @ 723,78
+texte « BenStudio » @ 242,168
+texte « Studio musikmu, di dalam saku. » @ 294,213
+texte « Selamat datang! Bikin musikmu di perangkatmu. Mulai dari mana? » @ 450,270
+bouton (étincelles) « Buatkan aku lagu Aplikasi menggubah, kamu mendengar dan mengubah. » @ 450,390
+bouton (chapeau de diplômé) « Aku belajar Kamu membuat seluruh lagu sendiri, langkah demi langkah: aku menjelaskan dan memeriksa. » @ 450,570
+bouton (casque) « Dengar demo Lagu siap jadi, untuk lihat apa saja yang bisa dibuat. » @ 450,735
+bouton + « Mulai dari nol Belum ada not: drum dan synth menunggu not darimu. » @ 450,885
+bouton (tête qui parle) « Ambil vokal dari lagu Pilih lagu di ponselmu: aplikasi memisahkan vokal, drum, bass, dan sisanya. » @ 450,1050
+bouton (grille de pads) « Pad Live BARU Pad siap dimainkan, suaramu, efek live. Langsung berbunyi. » → @ 450,1218
+bouton (micro) « Rekam suara atau gitarku Mikrofon merekam di atas musikmu, pas dengan ketukan. Satu bait utuh sekaligus, tanpa menyusun lagunya dulu. » [coupé] @ 450,1330
+bouton « ↓ 2 lagi » @ 811,1395
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

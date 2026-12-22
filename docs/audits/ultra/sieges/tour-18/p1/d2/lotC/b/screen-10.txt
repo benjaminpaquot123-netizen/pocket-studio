@@ -1,0 +1,63 @@
+Écran 10 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » @ 90,186
+onglet « Remix Ayrıştır » @ 232,186
+bouton « Kare lead » ⋮ @ 395,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+texte « Ton » @ 59,295
+bouton « Do » @ 81,357
+bouton « Do♯ » @ 174,357
+bouton « Re » @ 265,357
+bouton « Mi♭ » @ 353,357
+bouton « Mi » @ 440,357
+bouton « Fa » @ 523,357
+bouton « Fa♯ » @ 84,438
+bouton « Sol » @ 177,438
+bouton « La♭ » @ 268,438
+bouton « La » @ 355,438
+bouton « Si♭ » @ 439,438
+bouton « Si » @ 523,438
+texte « Gam » @ 64,499
+bouton « Majör » @ 96,561
+bouton « Minör » @ 213,561
+bouton « Dorian » @ 335,561
+bouton « Minör penta » @ 128,642
+bouton « Majör penta » @ 308,642
+bouton « Blues » @ 456,642
+bouton « Frigyen » @ 105,723
+bouton « Harmonik minör » @ 284,723
+bouton « Do 1 » @ 73,883
+bouton « Re 2 » @ 141,883
+bouton « Mi 3 » @ 208,883
+bouton « Fa 4 » @ 275,883
+bouton « Sol 5 » @ 342,883
+bouton « La 6 » @ 409,883
+bouton « Si 7 » @ 476,883
+bouton « Do 8 » @ 543,883
+curseur [coupé, état « 0,0 yarım ton », à 50 %, poignée @ 351,1035] @ 351,1035
+texte « Bend » [coupé] @ 81,1038
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 308,1083
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 152,1155
+icône ↷ « Yinele » [désactivé] @ 249,1155
+bouton ▶ « şarkı » @ 347,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Paylaş » @ 554,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

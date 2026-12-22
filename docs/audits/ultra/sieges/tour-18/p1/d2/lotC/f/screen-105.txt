@@ -1,0 +1,70 @@
+Écran 105 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône « A birama 1/4 » ▾ @ 245,114
+bouton « ? » @ 855,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Suara » @ 225,186
+bouton + «  Trek » @ 370,186
+icône « Bagian: B » ▾ @ 82,264
+texte « Loop » [coupé] @ 65,304
+texte « − » [désactivé, coupé] @ 141,312
+texte « 1 birama » [coupé] @ 228,304
+texte « + » [coupé] @ 314,312
+texte «   Not » [coupé] @ 388,304
+bouton « 1/16 » [coupé] @ 463,309
+bouton « 1/8 » [coupé, sélectionné] @ 557,309
+bouton « 1/4 » [coupé] @ 646,309
+bouton « 1/2 » [coupé] @ 736,309
+texte «   Grid » @ 67,369
+bouton « 1/8 » @ 141,369
+bouton « 1/16 » [sélectionné] @ 234,369
+bouton « 1/16 t » @ 338,369
+bouton « 1/32 » @ 444,369
+texte « Semua » @ 142,450
+texte « Tidak ada » @ 268,450
+texte « ▲ ½ nada » @ 409,450
+texte « ▼ ½ nada » @ 551,450
+texte « ▲ oktaf » @ 683,450
+texte « 1 not » @ 63,450
+texte « ▼ oktaf » @ 101,525
+texte « ◀ » @ 206,525
+texte « ▶ » @ 296,525
+texte « Duplikat » @ 103,600
+texte « Salin » @ 212,600
+texte « Tempel birama 1 » [désactivé] @ 361,600
+texte « Rapikan ke ketukan » @ 584,600
+texte « Legato (nada bersambung) » @ 199,675
+texte « Humanize (ketukan lebih luwes) » @ 542,675
+texte « Hapus » @ 781,675
+texte « birama » @ 84,732
+bouton « 1 » @ 492,744
+texte « E » @ 84,798
+texte « D♯ » @ 84,840
+texte « D » @ 84,882
+texte « C♯ » @ 84,924
+texte « C5 » @ 84,966
+texte « B » @ 84,1008
+texte « A♯ » @ 84,1050
+texte « A » @ 84,1092
+texte « G♯ » @ 84,1134
+texte « G » [coupé] @ 84,1170
+dessin « Grid not: 1 not » [coupé] @ 492,981
+bouton (boussole) « Panduan  · Tambah bass 31 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ▶ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » [sélectionné] @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

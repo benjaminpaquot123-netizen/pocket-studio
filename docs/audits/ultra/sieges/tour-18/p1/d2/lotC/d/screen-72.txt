@@ -1,0 +1,17 @@
+Écran 72 (588x1278)
+dessin @ 294,36
+texte « Sonido de: 808 » @ 145,108
+texte « Cerrar » @ 513,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 294,186
+icône ← @ 60,264
+texte « Bajos » @ 330,264
+bouton (vagues) (dents de scie) « Bajo redondo Sierra · sostenido » @ 294,355
+bouton (vagues) (zigzag) « Bajo sub Triángulo · sostenido » [sélectionné] @ 294,454
+bouton (vagues) (dents de scie) « Bajo reese Sierra · sostenido » @ 294,553
+bouton (vagues) (dents de scie) « Reese moderno Sierra · 5 voces · sostenido » @ 294,652
+bouton (vagues) (dents de scie) « Bajo wobble Sierra · sostenido » @ 294,751
+bouton (vagues) (dents de scie) « Bajo que habla Sierra · sostenido » @ 294,850
+bouton (vagues) (dents de scie) « Bajo growl Sierra · 3 voces · sostenido » @ 294,949
+bouton (vagues) (dents de scie) « Reese DnB Sierra · 3 voces · sostenido » @ 294,1048
+bouton (vagues) (créneaux) « Bajo riddim Cuadrado · sostenido » @ 294,1147
+bouton (vagues) (dents de scie) « Bajo neuro Sierra · 3 voces · sostenido » [coupé] @ 294,1240

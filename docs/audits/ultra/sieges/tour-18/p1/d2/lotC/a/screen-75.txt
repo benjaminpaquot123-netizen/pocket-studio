@@ -1,0 +1,16 @@
+Écran 75 (540x1170)
+texte « 곡을 만들어 주세요 » @ 168,40
+icône ✕ @ 498,59
+texte « 1단계: 스타일을 고르세요 » @ 156,86
+texte « 이 곡은 간단 모드로 만들어져요. » @ 191,141
+bouton « 바꾸기 » @ 440,142
+texte « 스타일을 고르세요. 드럼을 준비하고, 그다음 곡의 파트를 만들어 줄게요. 전부 바꿀 수 있어요. 카드를 탭하면 설명을, ▶를 탭하면 소리를 들어요. » @ 270,269
+texte « • BPM: 곡의 빠르기, 1분당 박자 수예요. » @ 230,387
+bouton (lune) « 차분하게 (칠, 로파이) 스타일 6개 » ⌄ [état « 닫힘 »] @ 270,482
+bouton (éclair) « Techno 스타일 10개 » ⌃ [état « 열림 »] @ 270,594
+bouton ✓ « Techno 132 BPM 베를린 클럽의 테크노: 매 박 묵직한 킥, 히트 사이를 구르는 베이스, 최면 같은 루프. 참고용: Amelie Lens – Hypnotized (2019) » @ 270,742
+icône ▶ @ 57,693
+bouton « Detroit techno Techno · 126 BPM 디트로이트에서 태어난 최초의 테크노: 구르는 드럼 머신 위의 쓸쓸하고 펑키한 스트링. 참고용: Rhythim Is Rhythim – Strings of Life (1987) » ✓ @ 270,943
+icône ▶ @ 57,894
+bouton « Acid techno Techno · 138 BPM 애시드 테크노: 끽끽대며 뒤틀리는 라인 (Roland의 유명한 TB-303)이 쿵쿵대는 909 킥 위에서 돌아요. 참고용: Josh Wink – Higher State of Consciousness (1995) » ✓ [coupé] @ 270,1110
+icône ▶ @ 57,1095

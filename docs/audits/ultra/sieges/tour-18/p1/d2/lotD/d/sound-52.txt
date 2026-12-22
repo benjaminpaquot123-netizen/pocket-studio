@@ -1,0 +1,2 @@
+Son : le pad « Batterie · Coup 5 » sonne ; le pad live 1 joue en boucle.
+Le pad 3 reçoit « Batterie · Coup 5 » et le joue une fois : on entend cette partie de la chanson, seule.

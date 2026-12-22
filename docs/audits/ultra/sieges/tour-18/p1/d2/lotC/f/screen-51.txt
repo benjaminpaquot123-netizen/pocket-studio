@@ -1,0 +1,21 @@
+Écran 51 (900x1509)
+texte « Ganti suara » @ 115,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Untuk pad 5 (Clap) » @ 110,69
+onglet ◎ « Kick » @ 76,129
+onglet ○ « Snare » @ 208,129
+onglet (main) « Clap » [sélectionné] @ 340,129
+onglet (points en rond) « Hi-hat tertutup » @ 519,129
+onglet (points en rond) « Hi-hat terbuka » @ 748,129
+onglet « Perkusi » (disque) [coupé] @ 874,129
+titre « SUARA » @ 101,216
+champ (loupe) « Cari suara (snare, conga, sirene…) » contenu «  » @ 450,288
+bouton (neuf points) « Suara bawaan 1 suara » › @ 450,385
+bouton (neuf points) « Suara lain di kit 15 suara » › @ 450,484
+bouton (cotillons) « Pesta 22 suara » › @ 450,583
+texte « Ketuk ☆ pada suara untuk menemukannya lagi di “Favorit”. » @ 311,652
+texte « Sentuh suara untuk dengar, “Pakai” untuk menaruhnya di pad 5 (Clap). » @ 362,691
+titre « PACK SUARA » @ 153,792
+bouton « ? » @ 243,792
+texte « Memuat daftar… » @ 134,844

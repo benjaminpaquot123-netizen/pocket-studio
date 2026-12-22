@@ -1,0 +1,13 @@
+remix_page
+dialogue:remix_model_ask
+?
+cut_screen
+dialogue:cut_auto_0
+workshop
+live_grid
+live_pads_grid
+rhythm/tab_simple_Rythme
+dialogue:library
+session/tab_simple_Morceau
+audio_track_1
+my_pieces_scrim/tab_simple_Morceau

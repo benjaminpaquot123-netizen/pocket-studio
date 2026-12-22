@@ -1,0 +1,41 @@
+Écran 28 (588x1278)
+texte « साउंड बदलो » @ 93,151
+texte « बंद करो » @ 502,164
+texte « पैड C6 » @ 64,182
+onglet (éclair) « Stabs और hoovers » [sélectionné] @ 164,239
+onglet ◎ « Kicks » @ 365,239
+onglet ○ « Snares » [coupé] @ 495,239
+icône ← @ 72,314
+texte « बाकी » @ 330,314
+bouton (éclair) « Stab 1 Reggaeton और afro चयन » @ 294,411
+icône ▶ @ 300,411
+icône ☆ @ 372,411
+bouton « लगाओ » @ 474,411
+bouton (éclair) « Stab 1 Synthwave चयन » @ 294,520
+icône ▶ @ 300,520
+icône ☆ @ 372,520
+bouton « लगाओ » @ 474,520
+bouton (éclair) « Stab 6 Acid techno » @ 294,628
+icône ▶ @ 300,628
+icône ☆ @ 372,628
+bouton « लगाओ » @ 474,628
+bouton (éclair) « Stab 4 Gabber » @ 294,736
+icône ▶ @ 300,736
+icône ☆ @ 372,736
+bouton « लगाओ » @ 474,736
+bouton (éclair) « Stab 10 Retro techno » @ 294,844
+icône ▶ @ 300,844
+icône ☆ @ 372,844
+bouton « लगाओ » @ 474,844
+bouton (éclair) « Stab 1 Techno चयन » @ 294,952
+icône ▶ @ 300,952
+icône ☆ @ 372,952
+bouton « लगाओ » @ 474,952
+bouton (éclair) « Stab 1 Drill चयन » @ 294,1060
+icône ▶ @ 300,1060
+icône ☆ @ 372,1060
+bouton « लगाओ » @ 474,1060
+bouton (éclair) « Stab 1 Trap चयन » [coupé] @ 294,1135
+icône ▶ [coupé] @ 300,1144
+icône ☆ [coupé] @ 372,1144
+bouton « लगाओ » [coupé] @ 474,1144

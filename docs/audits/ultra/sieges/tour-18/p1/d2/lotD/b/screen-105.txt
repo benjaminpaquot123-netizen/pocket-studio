@@ -1,0 +1,69 @@
+Écran 105 (588x1278)
+icône (dossier ouvert) ✓ « アフロハウス 保存しました » @ 143,42
+bouton « プロ » @ 314,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ■ « このパート » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « イントロ ループ中 小節 3/8 » ▾ @ 251,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 434,114
+bouton « ? » @ 543,114
+bouton « ベース 808 1 · Sélection House » [coupé] @ 121,186
+bouton « パッド Nappe 1 · Sélection House » ⋮ @ 351,186
+icône ♪ « 音 » @ 523,186
+image ← @ 10,187
+image → @ 577,187
+image (flèches en boucle) @ 30,250
+texte « パート：A · イントロ » @ 150,249
+texte « 編集中はループ再生します。上の ⟳ ループで曲に戻れます。 » @ 279,279
+bouton ● «  メロディを録音 » [coupé] @ 175,323
+icône (chronomètre) «  1 » [coupé] @ 387,323
+icône (horloge et flèche) [désactivé, coupé] @ 479,317
+bouton « ? » [coupé] @ 548,313
+texte « − » [coupé] @ 534,422
+bouton « ✏ 描く » [sélectionné] @ 101,422
+bouton « ⬚ 選択 » @ 226,422
+bouton « すべて見る » @ 368,422
+texte «   ズーム » @ 488,422
+texte « − » @ 152,503
+texte « + » @ 301,503
+bouton « 1/16 » @ 476,503
+bouton « 1/8 » [coupé, sélectionné] @ 538,503
+texte « ループ » @ 71,503
+texte « 8 小節 » @ 227,503
+texte «   ノート » @ 388,503
+texte « リズム補正 50% » @ 413,584
+texte « 100% » [coupé] @ 530,584
+bouton « コード » @ 98,584
+bouton « ベースの影 » @ 235,584
+texte « 小節 » @ 69,643
+bouton « 1 » @ 321,653
+dessin « E5 » @ 69,701
+dessin « D♯5 » @ 69,731
+dessin « D5 » @ 69,761
+dessin « C♯5 » @ 69,791
+texte « C5 » @ 69,821
+dessin « B4 » @ 69,851
+dessin « A♯4 » @ 69,881
+dessin « A4 » @ 69,911
+dessin « G♯4 » @ 69,941
+dessin « G4 » @ 69,971
+dessin « F♯4 » @ 69,1001
+dessin « F4 » [coupé] @ 69,1021
+dessin « ノートグリッド：1 ノート » [coupé] @ 321,856
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 130,1062
+icône ↷ « やり直す » [désactivé] @ 197,1062
+bouton ▶ « 曲 » @ 273,1062
+texte « 122 テンポ » @ 363,1062
+icône (trois points reliés) « シェア » @ 444,1062
+icône (boussole) « ガイド 29 % » [état « 折りたたみ »] @ 530,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

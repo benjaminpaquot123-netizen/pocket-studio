@@ -1,0 +1,48 @@
+Écran 86 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « B loop birama 1/2 » ▾ @ 270,114
+bouton (flèches en boucle) « Loop » [allumé, état « aktif »] @ 752,114
+bouton « ? » @ 855,114
+titre « LAGUNYA » [coupé] @ 136,153
+bouton « ? » [coupé] @ 208,153
+texte « Sentuh bagian untuk mengatur panjangnya; ▶ memutar lagu mulai dari situ. » @ 387,187
+texte « 4 birama · 0:08 » @ 450,225
+bouton « Akor lagu A, B C  C Sentuh untuk mengganti akor seluruh lagu. » @ 450,362
+icône ▶ @ 78,496
+texte « A · Bagian 1 2 birama » @ 348,496
+icône − [désactivé] @ 618,496
+icône + @ 750,496
+icône ⋮ @ 822,496
+texte « × 1 » @ 684,496
+icône ▶ @ 78,592
+texte « B · Bagian 2 2 birama » @ 348,592
+icône − [désactivé] @ 618,592
+icône + @ 750,592
+icône ⋮ @ 822,592
+texte « × 1 » @ 684,592
+texte « Tambah: » @ 85,661
+bouton « + A » @ 96,724
+bouton « + B » @ 212,724
+bouton « + Bagian baru (salinan B) » @ 440,724
+bouton « + Bagian baru kosong » @ 190,805
+texte « − / + : ulangan. Abu: durasi tetap (saran atau Live) atau 1 kali. » @ 320,866
+bouton (barres de son) «   Yang main di lagu » @ 450,928
+bouton (boussole) « Panduan  · Tambah bass 24 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ▶ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

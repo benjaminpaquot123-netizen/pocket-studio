@@ -1,0 +1,47 @@
+Écran 90 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône « B birama 4/4 » ▾ @ 245,114
+bouton « ? » @ 855,114
+texte « Siap dibagikan? » @ 157,183
+bouton « ↓ Lanjut di bawah » @ 758,183
+champ « Nama » contenu « Laguku » @ 450,271
+icône ✕ @ 834,278
+texte « 0:08 » @ 66,358
+texte « 2 bagian » @ 160,363
+bouton ■ «  Stop » @ 793,385
+texte « Volume: −13,5, seperti musik streaming (−14 LUFS, level Spotify dan YouTube) » @ 367,405
+interrupteur « Lagu tetap bernama “Proyekku 1”. » [non coché] @ 450,486
+bouton « Streaming » @ 276,576
+bouton « Klub » @ 410,576
+bouton « Otomatis (gaya) » @ 574,576
+bouton « Mati » [sélectionné] @ 737,576
+bouton « ? » @ 814,576
+texte « Target loudness » @ 110,576
+texte (rond coché) « Semua siap: tidak ada solo yang tertinggal, tidak ada trek yang di-mute. » @ 450,646
+bouton (clap de cinéma) «   Video untuk medsos · 30 dtk » @ 450,716
+bouton (notes sur une pile) « File lain Trek demi trek, MIDI, FLAC… (pindah ke mode Pro) » › @ 428,812
+bouton « ? » @ 848,812
+bouton « M4A · untuk berbagi » [sélectionné] @ 159,926
+bouton « WAV · kualitas maks » @ 428,926
+bouton (trois points reliés) «   Bagikan » @ 450,1022
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 428,1124
+bouton « ? » @ 848,1124
+bouton (boussole) « Panduan  · Tambah bass 24 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ■ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » [sélectionné] @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

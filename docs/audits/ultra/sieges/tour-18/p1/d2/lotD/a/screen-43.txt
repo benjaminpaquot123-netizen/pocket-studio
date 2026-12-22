@@ -1,0 +1,94 @@
+Écran 43 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 120 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ Stopped » @ 447,42
+texte « REC » @ 540,42
+texte « A bar 1/20 » [désactivé] @ 81,114
+bouton « ? » @ 543,114
+bouton « New version » @ 188,186
+bouton « Add after it » @ 347,186
+texte « The take: » @ 57,186
+bouton « Launch on 1 bar » @ 111,273
+icône − @ 452,273
+icône + @ 540,273
+texte « Cells » @ 389,273
+texte « 8 » @ 496,273
+bouton « ? » @ 231,273
+texte « Drums » @ 130,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 130,396
+texte « Acid 303 » @ 229,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 229,396
+texte « Synth » @ 328,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 328,396
+texte « Vocals 1 » @ 427,341
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 427,396
+texte « Ma chanson préférée » @ 526,341
+bouton (haut-parleur barré) [état « off »] @ 526,396
+bouton « ? » @ 45,375
+bouton « A » @ 45,471
+dessin @ 130,471
+dessin « Acid 303 · A · empty » @ 229,471
+dessin @ 328,471
+dessin « Vocals 1 · A · ready » @ 427,471
+dessin @ 526,471
+bouton « B » @ 45,537
+dessin @ 130,537
+dessin « Acid 303 · B · empty » @ 229,537
+dessin @ 328,537
+dessin « Vocals 1 · B · empty » @ 427,537
+dessin @ 526,537
+bouton « C » @ 45,603
+dessin @ 130,603
+dessin « Acid 303 · C · empty » @ 229,603
+dessin @ 328,603
+dessin « Vocals 1 · C · empty » @ 427,603
+dessin @ 526,603
+bouton « D » @ 45,669
+dessin @ 130,669
+dessin « Acid 303 · D · empty » @ 229,669
+dessin @ 328,669
+dessin « Vocals 1 · D · empty » @ 427,669
+dessin @ 526,669
+bouton « E » @ 45,735
+dessin @ 130,735
+dessin « Acid 303 · E · empty » @ 229,735
+dessin @ 328,735
+dessin « Vocals 1 · E · empty » @ 427,735
+dessin @ 526,735
+bouton « F » @ 45,801
+dessin @ 130,801
+dessin « Acid 303 · F · empty » @ 229,801
+dessin @ 328,801
+dessin « Vocals 1 · F · empty » @ 427,801
+dessin @ 526,801
+bouton « G » @ 45,867
+dessin @ 130,867
+dessin « Acid 303 · G · empty » @ 229,867
+dessin @ 328,867
+dessin « Vocals 1 · G · empty » @ 427,867
+dessin @ 526,867
+bouton « ■ All » @ 45,945
+bouton « ■ » @ 130,945
+bouton « ■ » @ 229,945
+bouton « ■ » @ 328,945
+bouton « ■ » @ 427,945
+bouton « ■ » @ 526,945
+icône (quatre carrés) « Blocks » [sélectionné] @ 61,1044
+icône (neuf points) « Pads » @ 142,1044
+icône (étincelles) « Effects » @ 223,1044
+icône ♪ « Notes » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

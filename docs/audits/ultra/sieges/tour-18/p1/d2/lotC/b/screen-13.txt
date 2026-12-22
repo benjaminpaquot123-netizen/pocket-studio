@@ -1,0 +1,61 @@
+Écran 13 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » @ 90,186
+onglet « Remix Ayrıştır » @ 232,186
+bouton « Kare lead » ⋮ @ 395,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+bouton « Klavye » [sélectionné] @ 77,324
+bouton « Notalar » @ 208,324
+icône (poubelle et traits) «  Temizle » [désactivé] @ 523,324
+bouton ● «  Melodimi kaydet » @ 189,417
+icône (chronomètre) «  1 » @ 415,417
+bouton « ? » @ 576,417
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » @ 308,513
+titre « KLAVYE » @ 127,630
+bouton « ? » @ 191,630
+icône − @ 387,630
+icône + @ 538,630
+texte « Oktav 3 » @ 462,630
+bouton « Akorlar » @ 104,714
+bouton « Akor pad'leri » @ 265,714
+bouton « 2 oktav » @ 104,798
+bouton « 1 oktav » @ 235,798
+bouton « Gam » [sélectionné] @ 352,798
+texte « Ton » @ 59,859
+bouton « Do » [sélectionné] @ 81,921
+bouton « Do♯ » @ 174,921
+bouton « Re » @ 265,921
+bouton « Mi♭ » @ 353,921
+bouton « Mi » @ 440,921
+bouton « Fa » @ 523,921
+bouton « Fa♯ » @ 84,1002
+bouton « Sol » @ 177,1002
+bouton « La♭ » @ 268,1002
+bouton « La » @ 355,1002
+bouton « Si♭ » @ 439,1002
+bouton « Si » @ 523,1002
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 308,1083
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 152,1155
+icône ↷ « Yinele » [désactivé] @ 249,1155
+bouton ▶ « şarkı » @ 347,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Paylaş » @ 554,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

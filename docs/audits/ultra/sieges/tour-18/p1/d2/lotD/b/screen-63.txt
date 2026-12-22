@@ -1,0 +1,68 @@
+Écran 63 (588x1278)
+icône (dossier ouvert) ✓ « アフロハウス 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 122  テンポ » @ 79,114
+icône « イントロ 小節 78/91 » ▾ @ 237,114
+bouton « ? » @ 543,114
+bouton « ベース 808 1 · Sélection House » [coupé] @ 86,186
+bouton « パッド Nappe 1 · Sélection House » @ 280,186
+bouton « リード マリンバ » ⋮ @ 488,186
+image ← @ 10,187
+image → @ 577,187
+icône « パート：A · イントロ » ▾ @ 135,264
+texte « 曲を再生中：グリッドをタップすると、このパートが手元でループします。 » @ 294,321
+bouton « 鍵盤 » [sélectionné] @ 64,409
+bouton « ノート » @ 175,409
+icône (poubelle et traits) «  空にする » [désactivé] @ 493,409
+bouton ● «  メロディを録音 » @ 175,502
+icône (chronomètre) «  1 » @ 387,502
+icône (horloge et flèche) [désactivé] @ 479,502
+bouton « ? » @ 548,502
+icône − @ 315,619
+icône + @ 510,619
+texte « オクターブ 4 » @ 412,619
+titre « 鍵盤 » @ 106,619
+bouton « ? » @ 149,619
+bouton « C » @ 60,779
+dessin « C# 4 » [désactivé, état « 曲のスケール外 »] @ 77,735
+bouton @ 96,779
+dessin « D# 4 » [désactivé, état « 曲のスケール外 »] @ 113,735
+bouton @ 132,779
+dessin « F 4 » [désactivé, état « 曲のスケール外 »] @ 168,779
+bouton @ 185,735
+bouton @ 204,779
+dessin « G# 4 » [désactivé, état « 曲のスケール外 »] @ 221,735
+bouton @ 240,779
+dessin « A# 4 » [désactivé, état « 曲のスケール外 »] @ 257,735
+bouton @ 276,779
+bouton « C » @ 312,779
+dessin « C# 5 » [désactivé, état « 曲のスケール外 »] @ 329,735
+bouton @ 348,779
+dessin « D# 5 » [désactivé, état « 曲のスケール外 »] @ 365,735
+bouton @ 384,779
+dessin « F 5 » [désactivé, état « 曲のスケール外 »] @ 420,779
+bouton @ 437,735
+bouton @ 456,779
+dessin « G# 5 » [désactivé, état « 曲のスケール外 »] @ 473,735
+bouton @ 492,779
+dessin « A# 5 » [désactivé, état « 曲のスケール外 »] @ 509,735
+bouton @ 528,779
+bouton « コード » [coupé] @ 98,935
+bouton « コードパッド » [coupé] @ 252,935
+bouton (boussole) « ガイド  · キック（「ドン」） 29 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ■ « 曲 » @ 288,1062
+texte « 122 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » [sélectionné] @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

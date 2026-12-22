@@ -1,0 +1,69 @@
+Écran 64 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 158,42
+texte « Pro » @ 344,42
+bouton « A » ▾ @ 419,42
+icône ● @ 494,42
+bouton ■ « esta parte » @ 568,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en bucle comp. 8/8 » [désactivé] @ 253,114
+bouton « ? » @ 571,114
+bouton « Pad cálido » ⋮ @ 116,186
+icône ♪ « Sonido » @ 287,186
+bouton « Melodía Lead » @ 426,186
+bouton « Efectos » [coupé] @ 546,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: A » @ 61,249
+bouton ● «  Grabar mi melodía » [coupé] @ 189,283
+icône (chronomètre) «  1 » [coupé] @ 415,283
+icône (horloge et flèche) [désactivé, coupé] @ 507,277
+texte « ? » [coupé] @ 576,273
+bouton « ✏ Dibujar » [sélectionné] @ 117,371
+bouton « ⬚ Seleccionar » @ 298,371
+bouton « Ver todo » @ 470,371
+texte «   Zoom » [coupé] @ 560,371
+texte « − » @ 146,452
+texte « + » @ 317,452
+bouton « 1/16 » @ 477,452
+bouton « 1/8 » [coupé, sélectionné] @ 552,452
+texte « Bucle » @ 68,452
+texte « 5 comp. » @ 232,452
+texte «   Nota » @ 397,452
+texte « A tiempo 50 % » @ 472,533
+texte « 100 % » [coupé] @ 571,533
+bouton « Acordes » [sélectionné] @ 109,533
+bouton « Bajo fantasma » @ 278,533
+texte « comp. » @ 69,590
+bouton « 1 » @ 144,602
+bouton « 2 » @ 240,602
+bouton « 3 » @ 336,602
+bouton « 4 » @ 432,602
+bouton « 5 » @ 528,602
+dessin « Mi♭3 » @ 69,659
+dessin « Re3 » @ 69,707
+dessin « Re♭3 » @ 69,755
+texte « Do3 » @ 69,803
+dessin « Si2 » @ 69,851
+dessin « Si♭2 » @ 69,899
+dessin « La2 » @ 69,947
+dessin « La♭2 » @ 69,995
+dessin « Sol2 » @ 69,1043
+dessin « Sol♭2 » @ 69,1091
+dessin « Fa2 » [coupé] @ 69,1117
+dessin « Cuadrícula de notas: 12 notas » [coupé] @ 335,877
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 142,1155
+icône ↷ « Rehacer » @ 219,1155
+bouton ■ « la canción » @ 303,1155
+texte « 120 Tempo » @ 397,1155
+icône (trois points reliés) « Compartir » @ 483,1155
+icône (boussole) « Guía 12 % » [état « plegado »] @ 566,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

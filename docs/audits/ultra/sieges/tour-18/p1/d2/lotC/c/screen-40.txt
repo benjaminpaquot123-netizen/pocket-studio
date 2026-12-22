@@ -1,0 +1,16 @@
+Écran 40 (1035x1243)
+texte « Trocar o som » @ 113,395
+texte « Fechar » @ 945,408
+texte « o pad B7 » @ 77,426
+onglet (points en rond) « Hi-hats fechados » [coupé] @ 55,483
+onglet (points en rond) « Hi-hats abertos » @ 198,483
+onglet (disque) « Percussão » @ 412,483
+onglet (disque) « Toms » @ 574,483
+onglet (points en rond) « Pratos » @ 715,483
+onglet (enceinte) « Baixos 808 » @ 885,483
+onglet « Baixos » (vagues) [coupé] @ 993,483
+bouton (cotillons) « Festa 22 sons » › @ 517,565
+bouton ♪ « Outros 10 sons » › @ 517,664
+texte « Toque em ☆ num som para achá-lo em “Favoritos”. » @ 270,733
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad B7. » @ 311,772
+bouton « Biblioteca de sons » @ 517,834

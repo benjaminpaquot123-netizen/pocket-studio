@@ -1,0 +1,6 @@
+Écran 97 (588x1278)
+texte « Rename » @ 379,807
+texte « Duplicate » @ 379,879
+texte « Share the song (.zip) » @ 379,951
+texte « Copy from before the last session » @ 379,1023
+texte « Delete » @ 379,1095

@@ -1,0 +1,7 @@
+Écran 96 (588x1278)
+texte « Em » @ 198,502
+texte « G » @ 198,574
+texte « Am » @ 198,646
+texte « Bm » @ 198,718
+texte « C » @ 198,790
+texte « D » @ 198,862

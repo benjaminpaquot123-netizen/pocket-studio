@@ -1,0 +1,5 @@
+Écran 110 (588x1278)
+texte « Delete this song? » @ 184,528
+texte « The split tracks of “Ma chanson préférée” will be erased. To get them back, you'll have to split the song again. » @ 294,621
+texte « Cancel » @ 384,738
+texte « Delete » @ 501,738

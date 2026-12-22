@@ -1,0 +1,7 @@
+Écran 77 (900x1509)
+texte « Lalu apa? » @ 106,610
+texte « Untuk mulai: sentuh ▶, lalu kotak di Ritme. » @ 270,667
+texte « Untuk berbagi: tab Bagikan. » @ 188,721
+texte « Tur ini bisa kamu temukan lagi di ⋮ › Bantuan. » @ 282,775
+texte « Kembali » @ 628,883
+bouton « Ayo mulai! » @ 779,883

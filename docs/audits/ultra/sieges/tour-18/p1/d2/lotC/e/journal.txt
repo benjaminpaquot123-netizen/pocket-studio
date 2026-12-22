@@ -1,0 +1,517 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.8 simule_s=2.4 jvm_s=306.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3ce4633fb7 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 996
+#1 DOIGT welcome_empty « Partir de zéro »
+#2 ROUTE mode_step | MODE simple | EMPREINTE b9eaf8bcfa | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 720
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 92487f9daa | project=p-1199fab4 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 84 276
+#3 DOIGT pad_0 « Kick »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE fa19d4c063 | project=p-1199fab4 no tuto
+#4 SON Son : le pad « Kick » sonne.
+#4 > appui-long 84 276
+#4 DOIGT pad_0 « Kick »
+#4 DIALOGUE 0.4 s
+#5 ROUTE dialogue:library | MODE simple | EMPREINTE b6485c97c6 | project=p-1199fab4 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#5 > touche 294 619
+#5 DOIGT library_folder_Fête « Fête »
+#5 DIALOGUE 0.3 s
+#6 ROUTE dialogue:library | MODE simple | EMPREINTE 72dc684f31 | project=p-1199fab4 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 200 378
+#6 DOIGT library_sound_0 « Klaxon de DJ »
+#6 DIALOGUE 0.4 s
+#7 ROUTE dialogue:library | MODE simple | EMPREINTE e44dd9b6dc | project=p-1199fab4 no tuto
+#7 SON Son : un son de la bibliothèque joue (écoute).
+#7 > touche 365 378
+#7 DOIGT library_sound_fav_0
+#7 DIALOGUE 0.2 s
+#8 ROUTE dialogue:library | MODE simple | EMPREINTE 400e714698 | project=p-1199fab4 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 200 702
+#8 DOIGT library_sound_3 « Sifflet »
+#8 DIALOGUE 0.2 s
+#9 ROUTE dialogue:library | MODE simple | EMPREINTE 07463bebf1 | project=p-1199fab4 no tuto
+#9 SON Son : un son de la bibliothèque joue (écoute).
+#9 > touche 365 702
+#9 DOIGT library_sound_fav_3
+#9 DIALOGUE 0.2 s
+#10 ROUTE dialogue:library | MODE simple | EMPREINTE 0345ff62f3 | project=p-1199fab4 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 78 282
+#10 DOIGT library_back
+#10 DIALOGUE 0.3 s
+#11 ROUTE dialogue:library | MODE simple | EMPREINTE b7ea38b80f | project=p-1199fab4 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 294 421
+#11 DOIGT library_favorites « Favoris »
+#11 DIALOGUE 0.2 s
+#12 ROUTE dialogue:library | MODE simple | EMPREINTE e8bdb3eedc | project=p-1199fab4 no tuto
+#12 SON Son : rien ne joue.
+#12 > appui-long 200 378
+#12 DOIGT library_sound_0 « Sifflet »
+#12 DIALOGUE 0.2 s
+#13 ROUTE dialogue:library | MODE simple | EMPREINTE 570d73166b | project=p-1199fab4 no tuto
+#13 SON Son : un son de la bibliothèque joue (écoute).
+#13 > touche 467 378
+#13 DOIGT library_sound_use_0 « Poser »
+#13 DIALOGUE 0.3 s
+#14 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3cedbb587f | project=p-1199fab4 no tuto
+#14 SON Son : le pad « Sifflet » sonne.
+#14 > touche 70 989
+#14 DOIGT step_0 « Sifflet, Pas 1 »
+#15 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f991ea88a8 | project=p-1199fab4 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 438 1062
+#15 DOIGT thumb_more « Plus de choix »
+#16 ROUTE plus | MODE simple | EMPREINTE 8920e087d5 | project=p-1199fab4 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 481 504
+#16 DOIGT plus_mine « Ma bibliothèque »
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:library | MODE simple | EMPREINTE 53c3b3381b | project=p-1199fab4 no tuto
+#17 SON Son : rien ne joue.
+#17 > glisse 520 129 60 129
+#17 DOIGT rien
+#17 DIALOGUE 0.2 s
+#18 ROUTE dialogue:library | MODE simple | EMPREINTE 38e0fbb125 | project=p-1199fab4 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Claps » 4.16:1 (needs 4.5:1, 14 sp)
+#18 > glisse 520 129 60 129
+#18 DOIGT library_kind_open_hat « Charleys ouverts »
+#18 DIALOGUE 0.2 s
+#19 ROUTE dialogue:library | MODE simple | EMPREINTE fd2b82b1ab | project=p-1199fab4 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 546 48
+#19 DOIGT library_close
+#19 DIALOGUE 0.3 s
+#20 ROUTE plus | MODE simple | EMPREINTE 8920e087d5 | project=p-1199fab4 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 294 504
+#20 DOIGT plus_library « Bibliothèque de sons »
+#20 DIALOGUE 0.3 s
+#21 ROUTE dialogue:library | MODE simple | EMPREINTE c5a7a0ebd3 | project=p-1199fab4 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 294 306
+#21 DOIGT library_search « Chercher un son (caisse, conga, sirène…) »
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:library | MODE simple | EMPREINTE c5a7a0ebd3 | project=p-1199fab4 no tuto
+#22 SON Son : rien ne joue.
+#22 > ecris laser
+#22 DIALOGUE 0.3 s
+#23 ROUTE dialogue:library | MODE simple | EMPREINTE e3671d34c4 | project=p-1199fab4 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 365 606
+#23 DOIGT library_result_fav_2
+#23 DIALOGUE 0.2 s
+#24 ROUTE dialogue:library | MODE simple | EMPREINTE d4a6b4cffa | project=p-1199fab4 no tuto
+#24 SON Son : rien ne joue.
+#24 > retour
+#24 RETOUR
+#24 DIALOGUE 0.3 s
+#25 ROUTE plus | MODE simple | EMPREINTE 8920e087d5 | project=p-1199fab4 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 107 504
+#25 DOIGT plus_voice « Enregistrer ma voix »
+#26 ROUTE audio_tracks | MODE simple | EMPREINTE 3e874c3eee | project=p-1199fab4 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 174 1158
+#26 DOIGT tab_simple_Rythme « Rythme »
+#27 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 519d7313a3 | project=p-1199fab4 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 560 900 560 300
+#27 DOIGT rien
+#28 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 83c26efb72 | project=p-1199fab4 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#28 > glisse 560 900 560 300
+#28 DOIGT rien
+#29 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8d1316e67f | project=p-1199fab4 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Longueur » 3.15:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « 1 mesure » 3.17:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « 2 » 2.23:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « 3 » 2.16:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « 4 » 1.92:1 (needs 4.5:1, 14 sp)
+#29 > touche 294 750
+#29 DOIGT pad_keep_library «  Garder dans ma bibliothèque »
+#30 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 77014d449a | project=p-1199fab4 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 294 456
+#30 DOIGT open_library «  Changer le son »
+#31 ROUTE dialogue:library | MODE simple | EMPREINTE 3fdc2ea7e5 | project=p-1199fab4 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 491 417
+#31 DOIGT library_mine_edit_0
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:library | MODE simple | EMPREINTE 60d67bf6a9 | project=p-1199fab4 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 486 458
+#32 DOIGT name_clear
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:library | MODE simple | EMPREINTE 9d820022a2 | project=p-1199fab4 no tuto
+#33 SON Son : rien ne joue.
+#33 > ecris Entrée en scène
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:library | MODE simple | EMPREINTE f8a8a3ae52 | project=p-1199fab4 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 294 458
+#34 DOIGT library_mine_name « Nom »
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:library | MODE simple | EMPREINTE 9d820022a2 | project=p-1199fab4 no tuto
+#35 SON Son : rien ne joue.
+#35 > ecris Entrée en scène
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:library | MODE simple | EMPREINTE 41f232f596 | project=p-1199fab4 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 124 581
+#36 DOIGT library_mine_kind_vocal « Voix »
+#36 DIALOGUE 0.3 s
+#37 ROUTE dialogue:library | MODE simple | EMPREINTE 38b240da61 | project=p-1199fab4 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 429 695
+#37 DOIGT library_mine_save « Enregistrer »
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:library | MODE simple | EMPREINTE 6a5fe10d78 | project=p-1199fab4 no tuto
+#38 SON Son : rien ne joue.
+#38 > retour
+#38 RETOUR
+#38 DIALOGUE 0.2 s
+#39 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 77014d449a | project=p-1199fab4 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 438 1062
+#39 DOIGT thumb_more « Plus de choix »
+#40 ROUTE plus | MODE simple | EMPREINTE f5d4edc274 | project=p-1199fab4 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « « Sifflet » est dans ta bibliothèque (Kicks) : tu le retrouves dans « Changer le son », pour tous tes projets. » over the touchable « Les cinq espaces : Structure, Sons, Mix, » (103 x 30 dp)
+#40 LAYOUT OVERLAP « « Sifflet » est dans ta bibliothèque (Kicks) : tu le retrouves dans « Changer le son », pour tous tes projets. » over the touchable « Séparer une chanson en voix, batterie, b » (119 x 30 dp)
+#40 LAYOUT OVERLAP « « Sifflet » est dans ta bibliothèque (Kicks) : tu le retrouves dans « Changer le son », pour tous tes projets. » over the touchable « Lancer des boucles en rythme, comme sur  » (88 x 30 dp)
+#40 LAYOUT OVERLAP « « Sifflet » est dans ta bibliothèque (Kicks) : tu le retrouves dans « Changer le son », pour tous tes projets. » over the touchable « La liste de tests de la version, et sign » (103 x 24 dp)
+#40 > touche 481 504
+#40 DOIGT plus_mine « Ma bibliothèque »
+#41 ROUTE dialogue:library | MODE simple | EMPREINTE 7c3983aad9 | project=p-1199fab4 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 220 453
+#41 DOIGT library_mine_0 « Entrée en scène »
+#42 ROUTE dialogue:library | MODE simple | EMPREINTE 7c3983aad9 | project=p-1199fab4 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 546 48
+#42 DOIGT library_close
+#43 ROUTE plus | MODE simple | EMPREINTE f5d4edc274 | project=p-1199fab4 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 174 1158
+#43 DOIGT tab_simple_Rythme « Rythme »
+#44 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8d1316e67f | project=p-1199fab4 no tuto
+#44 SON Son : rien ne joue.
+#44 > glisse 560 300 560 1000
+#44 DOIGT rien
+#45 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4aadfa555d | project=p-1199fab4 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST «  Enregistrer mes pads » 2.90:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST «  1 » 1.85:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « SON DU PAD » 1.25:1 (needs 4.5:1, 12 sp)
+#45 LAYOUT CONTRAST « ? » 1.61:1 (needs 4.5:1, 12 sp)
+#45 > glisse 560 300 560 1000
+#45 DOIGT keep_played «  Garder ce que je viens de jouer »
+#46 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 519d7313a3 | project=p-1199fab4 no tuto
+#46 SON Son : rien ne joue.
+#46 > appui-long 364 456
+#46 DOIGT pad_10 « Rim »
+#46 DIALOGUE 0.3 s
+#47 ROUTE dialogue:library | MODE simple | EMPREINTE d3b79cf28a | project=p-1199fab4 no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 200 129 560 129
+#47 DOIGT library_kind_kick « Kicks »
+#47 DIALOGUE 0.2 s
+#48 ROUTE dialogue:library | MODE simple | EMPREINTE d3b79cf28a | project=p-1199fab4 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 76 129
+#48 DOIGT library_kind_vocal « Voix »
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:library | MODE simple | EMPREINTE 5104dab79c | project=p-1199fab4 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 220 453
+#49 DOIGT library_mine_0 « Entrée en scène »
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:library | MODE simple | EMPREINTE 5104dab79c | project=p-1199fab4 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 150 440
+#50 DOIGT library_mine_0 « Entrée en scène »
+#50 DIALOGUE 0.2 s
+#51 ROUTE dialogue:library | MODE simple | EMPREINTE 5104dab79c | project=p-1199fab4 no tuto
+#51 SON Son : rien ne joue.
+#51 RIEN NE CHANGE (3 écrans identiques)
+#51 > touche 474 48
+#51 DOIGT library_play
+#51 DIALOGUE 0.2 s
+#52 ROUTE dialogue:library | MODE simple | EMPREINTE 0920548386 | project=p-1199fab4 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 490 489
+#52 DOIGT library_mine_use_0 « Poser »
+#52 DIALOGUE 0.3 s
+#53 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 26be86aaf2 | project=p-1199fab4 no tuto
+#53 SON Son : la musique du projet joue en boucle ; le pad « Entrée en scène » sonne.
+#53 > touche 70 984
+#53 DOIGT step_8 « Entrée en scène, Pas 9 »
+#54 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 82b7c89e71 | project=p-1199fab4 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 389 984
+#54 DOIGT step_13 « Entrée en scène, Pas 14 »
+#55 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cf008484ab | project=p-1199fab4 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > appui-long 504 456
+#55 DOIGT pad_11 « Cowbell »
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:library | MODE simple | EMPREINTE 16dbc41285 | project=p-1199fab4 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 294 520
+#56 DOIGT library_favorites « Favoris »
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:library | MODE simple | EMPREINTE 441cb3ef9b | project=p-1199fab4 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT CONTRAST « 100 sons · 2 Mo » 1.37:1 (needs 4.5:1, 13 sp)
+#57 > touche 467 594
+#57 DOIGT library_sound_use_2 « Poser »
+#57 DIALOGUE 0.3 s
+#58 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f14a78d6b2 | project=p-1199fab4 no tuto
+#58 SON Son : la musique du projet joue en boucle ; le pad « Klaxon de DJ » sonne.
+#58 > touche 325 906
+#58 DOIGT step_4 « Klaxon de DJ, Pas 5 »
+#59 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 50ca780e96 | project=p-1199fab4 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > glisse 560 900 560 250
+#59 DOIGT rien
+#60 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1a3ebc2bc3 | project=p-1199fab4 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > glisse 560 800 560 400
+#60 DOIGT rien
+#61 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b83a08e7ce | project=p-1199fab4 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT CONTRAST « Touche une case pour ajouter un coup, glisse le doigt pour en peindre plusieurs. Appui long sur un coup : force et roulements (×2 à ×8). » 2.54:1 (needs 4.5:1, 13 sp)
+#61 LAYOUT CONTRAST « ? » 1.62:1 (needs 4.5:1, 12 sp)
+#61 > touche 294 816
+#61 DOIGT pad_keep_library «  Garder dans ma bibliothèque »
+#62 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b6728f0e2d | project=p-1199fab4 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 294 522
+#62 DOIGT open_library «  Changer le son »
+#63 ROUTE dialogue:library | MODE simple | EMPREINTE 819bb5a466 | project=p-1199fab4 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 474 48
+#63 DOIGT library_play
+#64 ROUTE dialogue:library | MODE simple | EMPREINTE 6f5d1e893f | project=p-1199fab4 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 220 453
+#64 DOIGT library_mine_0 « Klaxon de DJ »
+#65 ROUTE dialogue:library | MODE simple | EMPREINTE 6f5d1e893f | project=p-1199fab4 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 78 282
+#65 DOIGT library_back
+#65 DIALOGUE 0.2 s
+#66 ROUTE dialogue:library | MODE simple | EMPREINTE f151d4ce3a | project=p-1199fab4 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 294 306
+#66 DOIGT library_search « Chercher un son (caisse, conga, sirène…) »
+#66 DIALOGUE 0.2 s
+#67 ROUTE dialogue:library | MODE simple | EMPREINTE f151d4ce3a | project=p-1199fab4 no tuto
+#67 SON Son : rien ne joue.
+#67 > ecris entrée
+#67 DIALOGUE 0.2 s
+#68 ROUTE dialogue:library | MODE simple | EMPREINTE 6f3de774e3 | project=p-1199fab4 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 510 288
+#68 DOIGT dans:library_search
+#68 DIALOGUE 0.3 s
+#69 ROUTE dialogue:library | MODE simple | EMPREINTE f151d4ce3a | project=p-1199fab4 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 294 619
+#69 DOIGT library_shelf_mine « Ma bibliothèque »
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:library | MODE simple | EMPREINTE 6f5d1e893f | project=p-1199fab4 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 491 417
+#70 DOIGT library_mine_edit_0
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:library | MODE simple | EMPREINTE 7cbc2e24a9 | project=p-1199fab4 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 138 695
+#71 DOIGT library_mine_delete « Supprimer »
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:library_mine_delete_confirm | MODE simple | EMPREINTE 3f3d08ba03 | project=p-1199fab4 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « « Klaxon de DJ » quitte ta bibliothèque. Les projets qui l'utilisent gardent leur copie. » 3.28:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « Annuler » 1.67:1 (needs 4.5:1, 14 sp)
+#72 > touche 336 723
+#72 DOIGT #16749 « Annuler »
+#72 DIALOGUE 0.2 s
+#73 ROUTE dialogue:library | MODE simple | EMPREINTE 7cbc2e24a9 | project=p-1199fab4 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 138 695
+#73 DOIGT library_mine_delete « Supprimer »
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:library_mine_delete_confirm | MODE simple | EMPREINTE 3f3d08ba03 | project=p-1199fab4 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 479 723
+#74 DOIGT library_mine_delete_confirm « Supprimer »
+#74 DIALOGUE 0.3 s
+#75 ROUTE dialogue:library | MODE simple | EMPREINTE 216a555d55 | project=p-1199fab4 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 546 48
+#75 DOIGT library_close
+#75 DIALOGUE 0.2 s
+#76 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d961c7dce3 | project=p-1199fab4 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 82 180
+#76 DOIGT part_header_pick « Partie : A »
+#77 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE d23ebf324e | project=p-1199fab4 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 188 374
+#77 DOIGT part_new « + Nouvelle partie (copie de A) »
+#78 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 17698f4d57 | project=p-1199fab4 no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 560 300 560 1000
+#78 DOIGT rien
+#79 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a6d9d8bd56 | project=p-1199fab4 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT OVERLAP « Compris » floats over the touchable « 3 » (6 x 30 dp)
+#79 LAYOUT OVERLAP « Compris » floats over the touchable « 4 » (42 x 30 dp)
+#79 > touche 325 647
+#79 DOIGT step_12 « Klaxon de DJ, Pas 13 »
+#80 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a63b292b63 | project=p-1199fab4 no tuto
+#80 SON Son : rien ne joue.
+#80 > appui-long 504 233
+#80 DOIGT pad_15 « Zap »
+#80 DIALOGUE 0.3 s
+#81 ROUTE dialogue:library | MODE simple | EMPREINTE 43c5098667 | project=p-1199fab4 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 294 520
+#81 DOIGT library_favorites « Favoris »
+#81 DIALOGUE 0.2 s
+#82 ROUTE dialogue:library | MODE simple | EMPREINTE fa8103c93e | project=p-1199fab4 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 467 378
+#82 DOIGT library_sound_use_0 « Poser »
+#82 DIALOGUE 0.3 s
+#83 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE fdccf77d66 | project=p-1199fab4 no tuto
+#83 SON Son : le pad « Triple laser » sonne.
+#83 LAYOUT CONTRAST « Triple laser » 1.54:1 (needs 4.5:1, 14 sp)
+#83 > touche 261 646
+#83 DOIGT step_11 « Triple laser, Pas 12 »
+#84 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d7b39b7fa5 | project=p-1199fab4 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « Triple laser » 1.44:1 (needs 4.5:1, 14 sp)
+#84 > touche 236 1062
+#84 DOIGT thumb_play « Jouer le morceau »
+#85 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE bad5e54ab6 | project=p-1199fab4 no tuto
+#85 SON Son : le morceau joue (partie « A »).
+#85 LAYOUT OVERLAP « « Klaxon de DJ » est dans ta bibliothèque (Percussions) : tu le retrouves dans « Changer le son », pour tous tes projets. » over the touchable « Décalage −1 » (44 x 28 dp)
+#85 LAYOUT OVERLAP « « Klaxon de DJ » est dans ta bibliothèque (Percussions) : tu le retrouves dans « Changer le son », pour tous tes projets. » over the touchable « Décalage +1 » (44 x 28 dp)
+#85 LAYOUT CONTRAST « Triple laser » 1.46:1 (needs 4.5:1, 14 sp)
+#85 > touche 54 1158
+#85 DOIGT tab_simple_Morceau « Mon morceau »
+#86 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6dab4d2a97 | project=p-1199fab4 no tuto
+#86 SON Son : le morceau joue (partie « B »).
+#86 > touche 294 1158
+#86 DOIGT tab_simple_Clavier « Clavier »
+#87 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2c06b87213 | project=p-1199fab4 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT TARGET « Do 3 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Ré 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Mi 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Fa 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Sol 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « La 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Si 3 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Do 4 Do Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Ré 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Mi 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Fa 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Sol 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « La 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Si 4 Jouer » 21 x 150 dp (touch 48 x 150)
+#87 LAYOUT TARGET « Do# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « Ré# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « Fa# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « Sol# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « La# 3 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « Do# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « Ré# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « Fa# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « Sol# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 LAYOUT TARGET « La# 4 Jouer » 15 x 91 dp (touch 48 x 91)
+#87 > touche 414 1158
+#87 DOIGT tab_simple_Mix « Mix »
+#88 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE e1c5ddbd07 | project=p-1199fab4 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
+#88 > touche 534 1158
+#88 DOIGT tab_simple_Envoyer « Partager »
+#89 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 00938064e3 | project=p-1199fab4 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 294 717
+#89 DOIGT share_go «   Partager »
+#90 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c9696db0e2 | project=p-1199fab4 no tuto
+#90 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#90 > attends 8
+#90 PARTAGE Mon-morceau-20261222-145740.m4a
+#91 ROUTE dialogue:« Partager mon morceau · Mon-mor » | MODE simple | EMPREINTE fe58ac35cb | project=p-1199fab4 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 294 543
+#91 DOIGT vue « WhatsApp »
+#92 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 8cc5879ec4 | project=p-1199fab4 no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « Fichier M4A : léger, lu par tous les appareils. » 1.54:1 (needs 4.5:1, 13 sp)
+#92 > touche 508 789
+#92 DOIGT share_bilan_ok « OK »
+#93 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE d1c408f85c | project=p-1199fab4 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 519 1062
+#93 DOIGT thumb_more « Plus de choix »
+#94 ROUTE plus | MODE simple | EMPREINTE 42babde66b | project=p-1199fab4 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 481 504
+#94 DOIGT plus_mine « Ma bibliothèque »
+#95 ROUTE dialogue:library | MODE simple | EMPREINTE 38ca694f67 | project=p-1199fab4 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 491 417
+#95 DOIGT library_mine_edit_0
+#95 DIALOGUE 0.2 s
+#96 ROUTE dialogue:library | MODE simple | EMPREINTE bbaf77ecae | project=p-1199fab4 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 417 581
+#96 DOIGT library_mine_kind_kick « Kicks »
+#96 DIALOGUE 0.2 s
+#97 ROUTE dialogue:library | MODE simple | EMPREINTE 053ec50193 | project=p-1199fab4 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 429 695
+#97 DOIGT library_mine_save « Enregistrer »
+#97 DIALOGUE 0.2 s
+#98 ROUTE dialogue:library | MODE simple | EMPREINTE 3df6d0e9cb | project=p-1199fab4 no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#98 > touche 82 129
+#98 DOIGT library_kind_kick « Kicks »
+#98 DIALOGUE 0.2 s
+#99 ROUTE dialogue:library | MODE simple | EMPREINTE fd700d1aa3 | project=p-1199fab4 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 220 453
+#99 DOIGT library_mine_0 « Entrée en scène »
+#99 DIALOGUE 0.2 s
+#100 ROUTE dialogue:library | MODE simple | EMPREINTE fd700d1aa3 | project=p-1199fab4 no tuto
+#100 SON Son : rien ne joue.
+#100 > retour
+#100 RETOUR
+#100 DIALOGUE 0.2 s
+#101 ROUTE dialogue:library | MODE simple | EMPREINTE fe06fa21b1 | project=p-1199fab4 no tuto
+#101 SON Son : rien ne joue.
+#101 > fin
+#101 BENCH-VERDICT ok where=seat.fin
+#101 FIN : fin

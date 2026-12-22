@@ -1,0 +1,6 @@
+Écran 52 (588x1278)
+texte « Bienvenido a BenStudio » @ 220,486
+texte « Haz música con tu dispositivo: ritmos, un Acid 303, un sintetizador e incluso remixes de tus canciones favoritas. » @ 294,579
+texte « Todo se guarda solo, con cada gesto. » @ 243,669
+texte « Saltar » @ 79,777
+bouton « Siguiente » @ 473,777

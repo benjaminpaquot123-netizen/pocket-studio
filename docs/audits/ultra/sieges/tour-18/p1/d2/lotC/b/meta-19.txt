@@ -1,0 +1,2 @@
+route=dialogue:« Klavyeyle kaydetmek »
+nouvelle=1

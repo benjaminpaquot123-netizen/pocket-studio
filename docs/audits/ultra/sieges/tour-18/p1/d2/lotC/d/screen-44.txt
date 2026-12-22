@@ -1,0 +1,36 @@
+Écran 44 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 252,108
+texte « Cerrar » @ 513,108
+texte « Reverb compartida » [coupé] @ 266,157
+texte « 30 % » [coupé] @ 536,156
+curseur [état « 30 % », à 30 %, poignée @ 188,200] @ 294,200
+texte « Eco compartido » @ 266,254
+texte « 15 % » @ 536,254
+curseur [état « 15 % », à 15 %, poignée @ 109,308] @ 294,308
+bouton « ? » @ 248,380
+texte « Ambientes ya listos » @ 125,381
+bouton « Para: Lead » [sélectionné] @ 103,450
+bouton ★ « Favoritos » @ 275,450
+bouton « Ambiente » @ 441,450
+bouton « Color » [coupé] @ 544,450
+texte « Estilo: » @ 51,534
+bouton « Ácido » @ 142,534
+bouton « Techno » @ 269,534
+bouton « DnB » @ 387,534
+bouton « Dubstep » @ 503,534
+bouton « Lead que grita » @ 121,618
+bouton « Amplio y vivo » @ 322,618
+bouton « Dub profundo » @ 119,690
+bouton « Sueño » @ 281,690
+bouton « Distorsión » @ 426,690
+bouton « Lejano » @ 83,762
+bouton « Sin efecto » @ 227,762
+texte « Toca un ambiente para probarlo: siempre puedes volver con Deshacer. » @ 294,837
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 294,903
+texte « Pad XY, arriba-abajo: » @ 123,963
+bouton « ? » @ 252,963
+bouton « Espacio » [sélectionné] @ 90,1033
+bouton « Suciedad » @ 238,1033
+bouton « Movimiento » @ 405,1033
+texte « ↑ Lejano » @ 294,1093

@@ -1,0 +1,37 @@
+Écran 59 (1035x1243)
+bouton ✕ @ 54,54
+bouton ■ @ 981,54
+onglet « A » [sélectionné] @ 400,54
+onglet « B » @ 478,54
+onglet « C » @ 556,54
+onglet « D » @ 634,54
+bouton « Loop de kick » @ 135,221
+bouton « Clap » @ 390,221
+bouton « Loop Acid 303 » [allumé] @ 645,221
+bouton « Loop de baixo » @ 900,221
+bouton « Buzina » @ 135,463
+bouton « Laser » @ 390,463
+bouton « Sirene » @ 645,463
+bouton « Grito “Go go go!” » @ 900,463
+bouton « Kick » @ 135,705
+bouton « Caixa » @ 390,705
+bouton « Hi-hat » @ 645,705
+bouton « Hi-hat aberto » @ 900,705
+bouton « Subida » @ 135,947
+bouton « Impacto » @ 390,947
+bouton « Queda » @ 645,947
+bouton « “Go!” » @ 900,947
+bouton ■ « Parar tudo » @ 63,1121
+bouton @ 268,1122
+texte « Eco » @ 268,1110
+texte « na saída » @ 268,1137
+bouton @ 571,1122
+texte « Queda » @ 571,1110
+texte « freada » @ 571,1137
+bouton @ 874,1122
+texte « Gagueira » @ 874,1110
+texte « 1/16 » @ 874,1137
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentários » @ 385,1213

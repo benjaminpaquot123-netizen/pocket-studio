@@ -1,0 +1,36 @@
+Écran 42 (588x1278)
+icône − @ 135,48
+texte « 120 BPM » @ 205,48
+icône + @ 276,48
+bouton ■ [sélectionné] @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « Stop all » @ 535,48
+icône ← @ 45,48
+icône − @ 448,135
+icône + @ 537,135
+texte « Pads » @ 385,135
+texte « 8 » @ 492,135
+texte « Tap: play · long press: change » @ 182,135
+icône (tête qui parle) @ 151,297
+texte « Vocals 1 » @ 151,310
+texte « 2 bars » @ 151,343
+icône (tête qui parle) [allumé] @ 436,297
+texte « Vocals 2 » @ 437,310
+texte « 2 bars » @ 437,343
+dessin « Pad 3 · empty » @ 151,532
+texte « + » @ 152,533
+dessin « Pad 4 · empty » @ 436,532
+texte « + » @ 437,533
+dessin « Pad 5 · empty » @ 151,767
+texte « + » @ 152,768
+dessin « Pad 6 · empty » @ 436,767
+texte « + » @ 437,768
+dessin « Pad 7 · empty » @ 151,1002
+texte « + » @ 152,1002
+dessin « Pad 8 · empty » @ 436,1002
+texte « + » @ 437,1002
+bouton (curseurs) « Live effects » ⌃ @ 294,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

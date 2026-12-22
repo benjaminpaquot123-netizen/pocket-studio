@@ -1,0 +1,4 @@
+Écran 14 (900x1509)
+texte « Bagian yang diedit » @ 133,243
+texte « A » @ 166,300
+texte « + Bagian baru (salinan A) » @ 166,374

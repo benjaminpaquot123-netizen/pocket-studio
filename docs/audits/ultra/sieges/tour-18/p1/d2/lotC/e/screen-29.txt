@@ -1,0 +1,44 @@
+Écran 29 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône « Partie : A » ▾ @ 82,180
+texte « Longueur » [coupé] @ 89,229
+bouton « 1 mesure » [coupé, sélectionné] @ 215,233
+bouton « 2 » [coupé] @ 330,233
+bouton « 3 » [coupé] @ 411,233
+bouton « 4 » [coupé] @ 492,233
+titre « SON DU PAD » @ 151,344
+bouton « ? » @ 239,344
+texte « Sifflet » @ 294,393
+bouton (notes sur une pile) «  Changer le son » @ 294,456
+bouton (curseurs) «  Réglages du pad » @ 294,540
+texte « Volume du pad » @ 266,603
+texte « 80 % » @ 518,603
+curseur [état « 80 % », à 80 %, poignée @ 441,666] @ 294,666
+bouton (marque-page et +) «  Garder dans ma bibliothèque » @ 294,750
+texte « Revenir au son Kick » @ 161,834
+bouton « Métronome » @ 125,966
+bouton « Décompte » @ 296,966
+bouton « ? » @ 406,966
+texte « Swing » [coupé] @ 77,1022
+bouton « ? » [coupé] @ 133,1020
+texte « 0 % » [coupé] @ 525,1024
+icône ↶ « Annuler » @ 53,1062
+image ↷ @ 142,1052
+bouton ▶ « le morceau » @ 239,1062
+texte « 120 Tempo » @ 343,1062
+icône ⋮ « Plus » @ 438,1062
+icône (boussole) « Guide 9 % » [état « replié »] @ 531,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

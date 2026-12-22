@@ -1,0 +1,552 @@
+#0 SIEGE lang=fr device=phone411 font=100 mode=simple theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=334.8 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 308 1141 (welcome_remix)
+#0 AMENEE > touche 308 705 (mode_card_simple)
+#0 AMENEE prête (remix_page)
+#1 ROUTE remix_page | MODE simple | EMPREINTE 6e6b4a73b2 | project=p-cdf93b0a no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 517
+#1 DOIGT remix_pick « Choisir une chanson »
+#2 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE c8bf2bd396 | project=p-cdf93b0a no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 820
+#2 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#3 ROUTE remix_page | MODE simple | EMPREINTE ce254907de | project=p-cdf93b0a no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 60
+#4 ROUTE ? | MODE simple | EMPREINTE 9e729e8530 | project=p-cdf93b0a no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 308 996
+#4 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Découper ce que je veux »
+#5 ROUTE cut_screen | MODE simple | EMPREINTE 32b8c2c8e3 | project=p-cdf93b0a no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 208 972
+#5 DOIGT cut_stem_0 « Batterie »
+#6 ROUTE cut_screen | MODE simple | EMPREINTE f281ee1bc3 | project=p-cdf93b0a no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 138 780
+#6 DOIGT cut_auto « Coupes : Un bout »
+#7 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE d0d96f4106 | project=p-cdf93b0a no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 102 1008
+#7 DOIGT cut_auto_2 « Attaques »
+#8 ROUTE cut_screen | MODE simple | EMPREINTE 4ec809b0fa | project=p-cdf93b0a no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 449 804
+#8 DOIGT cut_shelved_see « Voir »
+#9 ROUTE workshop | MODE simple | EMPREINTE 8c39f0a5cb | project=p-cdf93b0a no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « Batterie · Coup 1 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Bout 1 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 2 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 3 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 4 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 5 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 6 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 7 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 8 » ellipsized (« … »)
+#9 LAYOUT CUT « Batterie · Coup 9 » ellipsized (« … »)
+#9 > touche 172 729
+#9 DOIGT workshop_tile_9ea140f64e12 « Batterie · Coup 4 »
+#10 ROUTE workshop | MODE simple | EMPREINTE 32e121526f | project=p-cdf93b0a no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 444 729
+#10 DOIGT workshop_tile_76f9b3faae04 « Batterie · Coup 5 »
+#11 ROUTE workshop | MODE simple | EMPREINTE b4bdaeb276 | project=p-cdf93b0a no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « 0,3 s · Batterie » 4.16:1 (needs 4.5:1, 13 sp)
+#11 > touche 112 1059
+#11 DOIGT workshop_to_pads « Sur un pad »
+#12 ROUTE workshop | MODE simple | EMPREINTE 7cabfd8df1 | project=p-cdf93b0a no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 308 1080
+#12 DOIGT workshop_pad_first « Le premier pad libre »
+#13 ROUTE workshop | MODE simple | EMPREINTE 0d0aa11f18 | project=p-cdf93b0a no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « Pad 1 » 3.99:1 (needs 4.5:1, 13 sp)
+#13 > touche 252 915
+#13 DOIGT workshop_banner_go « Aller aux pads »
+#14 ROUTE live_grid | MODE simple | EMPREINTE d37b085d8b | project=p-cdf93b0a no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#14 > touche 150 1137
+#14 DOIGT live_tab_Pads « Pads »
+#15 ROUTE live_pads_grid | MODE simple | EMPREINTE ef27afe289 | project=p-cdf93b0a no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « REC » over « Tout couper » (25 x 16 dp)
+#15 LAYOUT OVERLAP « REC » over the touchable « Tout couper Tout couper » (26 x 16 dp)
+#15 LAYOUT OVERLAP « 8 » over the touchable « Pad 2 · vide » (11 x 19 dp)
+#15 LAYOUT OVERLAP « Tout couper » over the touchable « Enregistrer la performance » (39 x 23 dp)
+#15 LAYOUT OVERLAP « Tout couper » over the touchable « Étiqueter l'écran » (33 x 9 dp)
+#15 LAYOUT OVERLAP « + » over the touchable « Batterie · B · vide » (24 x 39 dp)
+#15 LAYOUT OVERLAP « + » over the touchable « Synthé · B · vide » (23 x 39 dp)
+#15 LAYOUT OVERLAP « + » over the touchable « Batterie · E · vide » (24 x 44 dp)
+#15 LAYOUT OVERLAP « + » over the touchable « Synthé · E · vide » (23 x 44 dp)
+#15 LAYOUT OVERLAP « + » over the touchable « Batterie · H · vide » (24 x 37 dp)
+#15 LAYOUT OVERLAP « + » over the touchable « Synthé · H · vide » (23 x 37 dp)
+#15 > touche 158 309
+#15 DOIGT live_full_pad_0 « Batterie 1 · prêt »
+#16 ROUTE live_pads_grid | MODE simple | EMPREINTE 3690259c41 | project=p-cdf93b0a no tuto
+#16 SON Son : le pad live 1 joue en boucle.
+#16 LAYOUT CONTRAST « 1 temps » 3.48:1 (needs 4.5:1, 13 sp)
+#16 > touche 45 48
+#16 DOIGT live_pads_full_close
+#17 ROUTE live_grid | MODE simple | EMPREINTE cc410f5875 | project=p-cdf93b0a no tuto
+#17 SON Son : le pad live 1 joue en boucle.
+#17 > touche 181 1251
+#17 DOIGT tab_simple_Rythme « Rythme »
+#18 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE e65ba98405 | project=p-cdf93b0a no tuto
+#18 SON Son : le pad live 1 joue en boucle.
+#18 > touche 87 276
+#18 DOIGT pad_0 « Kick »
+#19 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3eb602fa01 | project=p-cdf93b0a no tuto
+#19 SON Son : le pad « Kick » sonne ; le pad live 1 joue en boucle.
+#19 > touche 73 930
+#19 DOIGT step_0 « Kick, Pas 1 »
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a51b0c455e | project=p-cdf93b0a no tuto
+#20 SON Son : le pad live 1 joue en boucle.
+#20 > appui-long 87 276
+#20 DOIGT pad_0 « Kick »
+#20 DIALOGUE 0.4 s
+#21 ROUTE dialogue:library | MODE simple | EMPREINTE b398a2e3a1 | project=p-cdf93b0a no tuto
+#21 SON Son : le pad live 1 joue en boucle.
+#21 LAYOUT CONTRAST « TES CHANSONS SÉPARÉES » 3.52:1 (needs 4.5:1, 12 sp)
+#21 > touche 308 673
+#21 DOIGT library_shelf_pieces « Mes bouts »
+#21 DIALOGUE 0.3 s
+#22 ROUTE dialogue:library | MODE simple | EMPREINTE 99d54987e8 | project=p-cdf93b0a no tuto
+#22 SON Son : le pad live 1 joue en boucle.
+#22 LAYOUT CONTRAST « Poser » 3.98:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « Poser » 3.99:1 (needs 4.5:1, 14 sp)
+#22 > touche 256 1041
+#22 DOIGT library_piece_9ea140f64e12 « Batterie · Coup 4 »
+#22 DIALOGUE 0.2 s
+#23 ROUTE dialogue:library | MODE simple | EMPREINTE 99d54987e8 | project=p-cdf93b0a no tuto
+#23 SON Son : le pad live 1 joue en boucle.
+#23 > touche 519 1041
+#23 DOIGT library_piece_put_9ea140f64e12 « Poser »
+#23 DIALOGUE 0.3 s
+#24 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE e0330c1469 | project=p-cdf93b0a no tuto
+#24 SON Son : le pad « Batterie · Coup 4 » sonne ; le pad live 1 joue en boucle.
+#24 > appui-long 382 276
+#24 DOIGT pad_2 « Caisse »
+#24 DIALOGUE 0.3 s
+#25 ROUTE dialogue:library | MODE simple | EMPREINTE c9c2a806ba | project=p-cdf93b0a no tuto
+#25 SON Son : le pad live 1 joue en boucle.
+#25 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#25 > touche 308 276
+#25 DOIGT library_cut_3a02635f77d71cd9a979f25b «  Découper « Ma chanson préférée » »
+#25 DIALOGUE 0.3 s
+#26 ROUTE workshop | MODE simple | EMPREINTE c98f0a2b4f | project=p-cdf93b0a no tuto
+#26 SON Son : le pad live 1 joue en boucle.
+#26 > touche 54 108
+#26 DOIGT workshop_back
+#27 ROUTE cut_screen | MODE simple | EMPREINTE 0627a4fd11 | project=p-cdf93b0a no tuto
+#27 SON Son : le pad live 1 joue en boucle.
+#27 > touche 495 576
+#27 DOIGT scroll_hint « ↓ 39 autres »
+#28 ROUTE cut_screen | MODE simple | EMPREINTE 9f979272c0 | project=p-cdf93b0a no tuto
+#28 SON Son : le pad live 1 joue en boucle.
+#28 LAYOUT CONTRAST « 0:02.0 » 3.27:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « 0:00.3 » 3.42:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « 0:00.3 » 4.16:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Batterie 7 » 1.33:1 (needs 3.0:1, 14 sp)
+#28 LAYOUT CONTRAST « Batterie 8 » 1.42:1 (needs 3.0:1, 14 sp)
+#28 LAYOUT CONTRAST « Batterie 9 » 1.49:1 (needs 3.0:1, 14 sp)
+#28 > touche 168 540
+#28 DOIGT cut_piece_3 « Bout 4 »
+#29 ROUTE cut_screen | MODE simple | EMPREINTE 1882aa8b85 | project=p-cdf93b0a no tuto
+#29 SON Son : le pad live 1 joue en boucle.
+#29 > touche 365 540
+#29 DOIGT cut_piece_4 « Bout 5 »
+#30 ROUTE cut_screen | MODE simple | EMPREINTE 3bbdc17ad3 | project=p-cdf93b0a no tuto
+#30 SON Son : le pad live 1 joue en boucle.
+#30 > touche 562 540
+#30 DOIGT cut_piece_5 « Bout 6 »
+#31 ROUTE cut_screen | MODE simple | EMPREINTE 1ed0428c35 | project=p-cdf93b0a no tuto
+#31 SON Son : le pad live 1 joue en boucle.
+#31 > touche 123 969
+#31 DOIGT cut_to_pads « Sur un pad »
+#32 ROUTE cut_screen | MODE simple | EMPREINTE 204904da43 | project=p-cdf93b0a no tuto
+#32 SON Son : le pad live 1 joue en boucle.
+#32 > touche 308 969
+#32 DOIGT cut_to_track « Dans le morceau »
+#33 ROUTE cut_screen | MODE simple | EMPREINTE 71d32ff4eb | project=p-cdf93b0a no tuto
+#33 SON Son : le pad live 1 joue en boucle.
+#33 LAYOUT CONTRAST « Batterie 4 » 2.08:1 (needs 3.0:1, 14 sp)
+#33 LAYOUT CONTRAST « Batterie 5 » 2.52:1 (needs 3.0:1, 14 sp)
+#33 > touche 527 876
+#33 DOIGT cut_unchoose « Retirer »
+#34 ROUTE cut_screen | MODE simple | EMPREINTE 9f979272c0 | project=p-cdf93b0a no tuto
+#34 SON Son : le pad live 1 joue en boucle.
+#34 > touche 72 783
+#34 DOIGT cut_stem_3 « Voix »
+#35 ROUTE cut_screen | MODE simple | EMPREINTE 6464b3de1a | project=p-cdf93b0a no tuto
+#35 SON Son : le pad live 1 joue en boucle.
+#35 LAYOUT CONTRAST « 0:03.0 » 3.27:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 0:03.0 » 3.42:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 0:04.0 » 4.16:1 (needs 4.5:1, 14 sp)
+#35 > touche 270 455
+#35 DOIGT cut_piece_play_1 « Voix 2 »
+#36 ROUTE cut_screen | MODE simple | EMPREINTE faf1d6cef1 | project=p-cdf93b0a no tuto
+#36 SON Son : un bout de la chanson joue : la voix seule, 2,0 s ; le pad live 1 joue en boucle.
+#36 > touche 365 435
+#36 DOIGT cut_piece_1 « Bout 2 »
+#37 ROUTE cut_screen | MODE simple | EMPREINTE 9ae984ad16 | project=p-cdf93b0a no tuto
+#37 SON Son : le pad live 1 joue en boucle.
+#37 LAYOUT CONTRAST « 0:02.0 » 4.39:1 (needs 4.5:1, 14 sp)
+#37 > touche 308 969
+#37 DOIGT cut_to_track « Dans le morceau »
+#38 ROUTE cut_screen | MODE simple | EMPREINTE 997b1e1491 | project=p-cdf93b0a no tuto
+#38 SON Son : le pad live 1 joue en boucle.
+#38 LAYOUT CONTRAST « Voix 4 » 1.81:1 (needs 3.0:1, 14 sp)
+#38 LAYOUT CONTRAST « Voix 5 » 2.29:1 (needs 3.0:1, 14 sp)
+#38 LAYOUT CONTRAST « Voix 6 » 1.94:1 (needs 3.0:1, 14 sp)
+#38 > touche 449 792
+#38 DOIGT cut_message_see « Voir »
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0bb3b6cb5c | project=p-cdf93b0a no tuto
+#39 SON Son : le pad live 1 joue en boucle.
+#39 > touche 190 762
+#39 DOIGT simple_track_audio:1 « Voix 1 »
+#40 ROUTE audio_track_1 | MODE simple | EMPREINTE b153d32c0e | project=p-cdf93b0a no tuto
+#40 SON Son : le pad live 1 joue en boucle.
+#40 > glisse 40 960 40 500
+#40 DOIGT rien
+#41 ROUTE audio_track_1 | MODE simple | EMPREINTE 5d7d257ab1 | project=p-cdf93b0a no tuto
+#41 SON Son : le pad live 1 joue en boucle.
+#41 > touche 159 641
+#41 DOIGT dans:audio_track_1 « 2 »
+#42 ROUTE audio_track_1 | MODE simple | EMPREINTE ab121b3df1 | project=p-cdf93b0a no tuto
+#42 SON Son : le pad live 1 joue en boucle.
+#42 > touche 181 1251
+#42 DOIGT tab_simple_Rythme « Rythme »
+#43 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE ea89134915 | project=p-cdf93b0a no tuto
+#43 SON Son : le pad live 1 joue en boucle.
+#43 LAYOUT CONTRAST « Caisse » 3.86:1 (needs 4.5:1, 14 sp)
+#43 > appui-long 382 276
+#43 DOIGT pad_2 « Caisse »
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:library | MODE simple | EMPREINTE c9c2a806ba | project=p-cdf93b0a no tuto
+#44 SON Son : le pad live 1 joue en boucle.
+#44 > touche 308 276
+#44 DOIGT library_cut_3a02635f77d71cd9a979f25b «  Découper « Ma chanson préférée » »
+#44 DIALOGUE 0.2 s
+#45 ROUTE cut_screen | MODE simple | EMPREINTE 1b92fc1fbd | project=p-cdf93b0a no tuto
+#45 SON Son : le pad live 1 joue en boucle.
+#45 LAYOUT CONTRAST « 0:03.0 » 1.40:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 0:02.0 » 1.51:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 0:04.0 » 1.49:1 (needs 4.5:1, 14 sp)
+#45 > touche 123 969
+#45 DOIGT cut_to_pads « Sur un pad »
+#46 ROUTE cut_screen | MODE simple | EMPREINTE 8034685b58 | project=p-cdf93b0a no tuto
+#46 SON Son : le pad live 1 joue en boucle.
+#46 > retour
+#46 RETOUR
+#47 ROUTE cut_screen | MODE simple | EMPREINTE 586d544ecf | project=p-cdf93b0a no tuto
+#47 SON Son : le pad live 1 joue en boucle.
+#47 > retour
+#47 RETOUR
+#48 ROUTE ? | MODE simple | EMPREINTE 38d703991a | project=p-cdf93b0a no tuto
+#48 SON Son : le pad live 1 joue en boucle.
+#48 > touche 181 1251
+#48 DOIGT tab_simple_Rythme « Rythme »
+#49 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE ea89134915 | project=p-cdf93b0a no tuto
+#49 SON Son : le pad live 1 joue en boucle.
+#49 > appui-long 382 276
+#49 DOIGT pad_2 « Caisse »
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:library | MODE simple | EMPREINTE c9c2a806ba | project=p-cdf93b0a no tuto
+#50 SON Son : le pad live 1 joue en boucle.
+#50 > touche 308 673
+#50 DOIGT library_shelf_pieces « Mes bouts »
+#50 DIALOGUE 0.2 s
+#51 ROUTE dialogue:library | MODE simple | EMPREINTE f2d94731f6 | project=p-cdf93b0a no tuto
+#51 SON Son : le pad live 1 joue en boucle.
+#51 LAYOUT CONTRAST « Pad 2 » 3.99:1 (needs 4.5:1, 13 sp)
+#51 LAYOUT CONTRAST « Pad 3 » 3.99:1 (needs 4.5:1, 13 sp)
+#51 > touche 519 1143
+#51 DOIGT library_piece_put_76f9b3faae04 « Poser »
+#51 DIALOGUE 0.2 s
+#52 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5e4c103cea | project=p-cdf93b0a no tuto
+#52 SON Son : le pad « Batterie · Coup 5 » sonne ; le pad live 1 joue en boucle.
+#52 > appui-long 235 366
+#52 DOIGT pad_5 « Charley »
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:library | MODE simple | EMPREINTE b5c5215b1a | project=p-cdf93b0a no tuto
+#53 SON Son : le pad live 1 joue en boucle.
+#53 > touche 308 772
+#53 DOIGT library_folder_Sons intégrés « Sons intégrés »
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:library | MODE simple | EMPREINTE 1b3449686c | project=p-cdf93b0a no tuto
+#54 SON Son : le pad live 1 joue en boucle.
+#54 LAYOUT CONTRAST « ✓ Sur le pad maintenant » 4.02:1 (needs 4.5:1, 12 sp)
+#54 > touche 495 738
+#54 DOIGT library_sound_use_1 « Poser »
+#54 DIALOGUE 0.3 s
+#55 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 787c3a6b0d | project=p-cdf93b0a no tuto
+#55 SON Son : le pad « Shaker (pad 6) » sonne ; le pad live 1 joue en boucle.
+#55 > touche 227 1095
+#55 DOIGT fill_2 « 1/2 »
+#56 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3a584ad9cb | project=p-cdf93b0a no tuto
+#56 SON Son : le pad live 1 joue en boucle.
+#56 > touche 382 276
+#56 DOIGT pad_2 « Batterie · Coup 5 »
+#57 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE fd41047047 | project=p-cdf93b0a no tuto
+#57 SON Son : le pad « Batterie · Coup 5 » sonne ; le pad live 1 joue en boucle.
+#57 LAYOUT CONTRAST « Batterie · Coup 5 » 4.09:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « 1/2 » 4.23:1 (needs 4.5:1, 14 sp)
+#57 > touche 342 929
+#57 DOIGT step_4 « Batterie · Coup 5, Pas 5 »
+#58 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f755cd7553 | project=p-cdf93b0a no tuto
+#58 SON Son : le pad live 1 joue en boucle.
+#58 > touche 342 1013
+#58 DOIGT step_12 « Batterie · Coup 5, Pas 13 »
+#59 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7fce3e2155 | project=p-cdf93b0a no tuto
+#59 SON Son : le pad live 1 joue en boucle.
+#59 > touche 87 276
+#59 DOIGT pad_0 « Batterie · Coup 4 »
+#60 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7a297b10e6 | project=p-cdf93b0a no tuto
+#60 SON Son : le pad « Batterie · Coup 4 » sonne ; le pad live 1 joue en boucle.
+#60 > touche 73 1014
+#60 DOIGT step_8 « Batterie · Coup 4, Pas 9 »
+#61 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE eb54bad799 | project=p-cdf93b0a no tuto
+#61 SON Son : le pad live 1 joue en boucle.
+#61 > touche 302 1155
+#61 DOIGT rien
+#62 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE eb54bad799 | project=p-cdf93b0a no tuto
+#62 SON Son : le pad live 1 joue en boucle.
+#62 > attends 6
+#63 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE eb54bad799 | project=p-cdf93b0a no tuto
+#63 SON Son : le pad live 1 joue en boucle.
+#63 > touche 56 1251
+#63 DOIGT tab_simple_Morceau « Mon morceau »
+#64 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0bb3b6cb5c | project=p-cdf93b0a no tuto
+#64 SON Son : le pad live 1 joue en boucle.
+#64 > touche 302 1155
+#64 DOIGT thumb_play « Jouer le morceau »
+#65 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0f7d0bd6e8 | project=p-cdf93b0a no tuto
+#65 SON Son : la musique du projet joue en boucle ; le pad 1 (« Batterie · Coup 4 ») sonne dans la boucle ; le pad 3 (« Batterie · Coup 5 ») sonne dans la boucle ; le pad live 1 joue en boucle.
+#65 > attends 5
+#66 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4b53949ee2 | project=p-cdf93b0a no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 96 1043
+#66 DOIGT add_part_0 « + A »
+#67 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a4059eb8b7 | project=p-cdf93b0a no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « Mes bouts » floats over the touchable « Une fois de plus » (40 x 7 dp)
+#67 LAYOUT OVERLAP « Mes bouts » floats over the touchable « Plus d'actions » (40 x 7 dp)
+#67 > touche 190 652
+#67 DOIGT rien
+#68 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a4059eb8b7 | project=p-cdf93b0a no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 190 425
+#68 DOIGT simple_track_audio:1 « Voix 1 »
+#69 ROUTE audio_track_1 | MODE simple | EMPREINTE 570f5dbcb2 | project=p-cdf93b0a no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 40 960 40 500
+#69 DOIGT rien
+#70 ROUTE audio_track_1 | MODE simple | EMPREINTE 3d108df76a | project=p-cdf93b0a no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 149 526
+#70 DOIGT audio_song_1 « Tout le morceau »
+#71 ROUTE audio_track_1 | MODE simple | EMPREINTE 456f204ecd | project=p-cdf93b0a no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 111 180
+#71 DOIGT remix_back «  Mon morceau »
+#72 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a4059eb8b7 | project=p-cdf93b0a no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 466 937
+#72 DOIGT dans:part_0
+#73 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aae7428938 | project=p-cdf93b0a no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 466 937
+#73 DOIGT dans:part_0
+#74 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 30d88aa010 | project=p-cdf93b0a no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 466 937
+#74 DOIGT dans:part_0
+#75 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 40d23199fa | project=p-cdf93b0a no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 302 1155
+#75 DOIGT thumb_play « Jouer le morceau »
+#76 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 58d3fc3d5d | project=p-cdf93b0a no tuto
+#76 SON Son : le morceau joue (partie « A ») ; le pad 1 (« Batterie · Coup 4 ») sonne dans la boucle ; le pad 3 (« Batterie · Coup 5 ») sonne dans la boucle.
+#76 LAYOUT OVERLAP « Mes bouts » floats over the touchable « Une fois de plus » (40 x 12 dp)
+#76 LAYOUT OVERLAP « Mes bouts » floats over the touchable « Plus d'actions » (40 x 12 dp)
+#76 LAYOUT CONTRAST « 4 mes.  ·  × 4  ·  joue » 4.33:1 (needs 4.5:1, 14 sp)
+#76 > attends 2
+#77 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 95c95bbfc2 | project=p-cdf93b0a no tuto
+#77 SON Son : le morceau joue (partie « A ») ; le pad 1 (« Batterie · Coup 4 ») sonne dans la boucle ; le pad 3 (« Batterie · Coup 5 ») sonne dans la boucle.
+#77 LAYOUT CONTRAST « 4 mes.  ·  × 4  ·  joue » 3.03:1 (needs 4.5:1, 14 sp)
+#77 > touche 500 993
+#77 DOIGT my_pieces « Mes bouts »
+#78 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE e30a045cce | project=p-cdf93b0a no tuto
+#78 SON Son : le morceau joue (partie « A ») ; le pad 1 (« Batterie · Coup 4 ») sonne dans la boucle ; le pad 3 (« Batterie · Coup 5 ») sonne dans la boucle.
+#78 LAYOUT OVERLAP « ? » over «  Ma chanson préférée » (7 x 5 dp)
+#78 LAYOUT OVERLAP « A » over « 1,1 s · Batterie » (6 x 11 dp)
+#78 LAYOUT OVERLAP « Mes bouts » over the touchable « Ouvrir Voix 1 » (81 x 22 dp)
+#78 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Replier » (126 x 12 dp)
+#78 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Qu'est-ce que « Morceau » ? » (29 x 12 dp)
+#78 LAYOUT OVERLAP « Batterie · Coup 2 » over the touchable « Accords du morceau » (94 x 20 dp)
+#78 LAYOUT OVERLAP « 1,1 s · Batterie » over the touchable « Accords du morceau » (80 x 18 dp)
+#78 LAYOUT OVERLAP « Batterie · Coup 3 » over the touchable « Accords du morceau » (94 x 20 dp)
+#78 LAYOUT OVERLAP « 0,1 s · Batterie » over the touchable « Accords du morceau » (83 x 18 dp)
+#78 LAYOUT OVERLAP « Batterie · Coup 4 » over the touchable « Accords du morceau » (94 x 20 dp)
+#78 LAYOUT OVERLAP « 0,3 s · Batterie » over the touchable « Accords du morceau » (86 x 18 dp)
+#78 LAYOUT OVERLAP « Batterie · Coup 5 » over the touchable « Accords du morceau » (94 x 20 dp)
+#78 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Jouer à partir de cette partie » (48 x 20 dp)
+#78 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Plus d'actions » (123 x 20 dp)
+#78 LAYOUT OVERLAP « Sur un pad » floats over the touchable « Jouer à partir de cette partie Jouer à p » (48 x 28 dp)
+#78 LAYOUT OVERLAP « Sur un pad » floats over the touchable « A · Partie 1 4 mes.  ·  × 4  ·  joue Plu » (61 x 28 dp)
+#78 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « A · Partie 1 4 mes.  ·  × 4  ·  joue Plu » (55 x 28 dp)
+#78 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « Une fois de moins » (40 x 20 dp)
+#78 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Une fois de plus » (40 x 20 dp)
+#78 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Plus d'actions » (40 x 20 dp)
+#78 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#78 > touche 444 771
+#78 DOIGT workshop_tile_f52384ba4f5f « Batterie · Coup 3 »
+#79 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE e28daa0892 | project=p-cdf93b0a no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT OVERLAP « A » over « 1,1 s · Batterie » (6 x 17 dp)
+#79 LAYOUT OVERLAP « 0,3 s · Batterie » over the touchable « Accords du morceau » (86 x 13 dp)
+#79 LAYOUT OVERLAP « Où mettre « Batterie · Coup 3 » ? » over the touchable « Jouer à partir de cette partie » (48 x 20 dp)
+#79 LAYOUT OVERLAP « Où mettre « Batterie · Coup 3 » ? » over the touchable « Plus d'actions » (123 x 20 dp)
+#79 LAYOUT OVERLAP « Sur un pad » floats over the touchable « Jouer à partir de cette partie Jouer à p » (48 x 23 dp)
+#79 LAYOUT OVERLAP « Sur un pad » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (61 x 23 dp)
+#79 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (55 x 23 dp)
+#79 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « Une fois de moins » (40 x 15 dp)
+#79 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Une fois de plus » (40 x 15 dp)
+#79 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Plus d'actions » (40 x 15 dp)
+#79 LAYOUT CONTRAST « 0,1 s · Batterie » 4.16:1 (needs 4.5:1, 13 sp)
+#79 > touche 112 987
+#79 DOIGT workshop_to_pads « Sur un pad »
+#80 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 69d2ba3861 | project=p-cdf93b0a no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « A » over « 1,1 s · Batterie » (6 x 9 dp)
+#80 LAYOUT OVERLAP « A » over « Où mettre « Batterie · Coup 3 » ? » (10 x 3 dp)
+#80 LAYOUT OVERLAP « 1,1 s · Batterie » over the touchable « Accords du morceau » (80 x 10 dp)
+#80 LAYOUT OVERLAP « 0,1 s · Batterie » over the touchable « Accords du morceau » (83 x 10 dp)
+#80 LAYOUT OVERLAP « Où mettre « Batterie · Coup 3 » ? » over the touchable « Accords du morceau » (200 x 20 dp)
+#80 LAYOUT OVERLAP « Sur un pad » over the touchable « Jouer à partir de cette partie » (16 x 12 dp)
+#80 LAYOUT OVERLAP « Sur un pad » over the touchable « Plus d'actions » (34 x 12 dp)
+#80 LAYOUT OVERLAP « Dans le morceau » over the touchable « Plus d'actions » (45 x 12 dp)
+#80 LAYOUT OVERLAP « Sur quel pad ? » over the touchable « Jouer à partir de cette partie » (48 x 20 dp)
+#80 LAYOUT OVERLAP « Sur quel pad ? » over the touchable « Plus d'actions » (31 x 20 dp)
+#80 LAYOUT OVERLAP « Sur un pad » floats over the touchable « Accords du morceau A Do Touche pour chan » (109 x 27 dp)
+#80 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « Accords du morceau A Do Touche pour chan » (125 x 27 dp)
+#80 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Accords du morceau A Do Touche pour chan » (109 x 27 dp)
+#80 LAYOUT OVERLAP « Sur un pad » floats over the touchable « Jouer à partir de cette partie Jouer à p » (48 x 21 dp)
+#80 LAYOUT OVERLAP « Sur un pad » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (61 x 21 dp)
+#80 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (55 x 21 dp)
+#80 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « Une fois de moins » (40 x 13 dp)
+#80 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Une fois de plus » (40 x 13 dp)
+#80 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Plus d'actions » (40 x 13 dp)
+#80 LAYOUT CONTRAST « Voix 1 » 3.67:1 (needs 4.5:1, 14 sp)
+#80 LAYOUT CONTRAST « Sur un pad » 3.87:1 (needs 4.5:1, 13 sp)
+#80 LAYOUT CONTRAST « Batterie 1 » 4.44:1 (needs 4.5:1, 12 sp)
+#80 LAYOUT CONTRAST « Batterie 2 » 4.44:1 (needs 4.5:1, 12 sp)
+#80 LAYOUT CONTRAST « Batterie 3 » 4.44:1 (needs 4.5:1, 12 sp)
+#80 LAYOUT CONTRAST « Voix 1 » 4.44:1 (needs 4.5:1, 12 sp)
+#80 > glisse 308 1020 308 900
+#80 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#80 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=80 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,616,1047 why=doigt-couvert at=308,1020
+#81 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE eb2ffee60e | project=p-cdf93b0a no tuto
+#81 SON Son : rien ne joue.
+#81 > glisse 235 1030 235 500
+#81 DOIGT workshop_pad_1 « 2 »
+#82 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE ee9d3b6964 | project=p-cdf93b0a no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « 9 » over the touchable « Accords du morceau » (9 x 20 dp)
+#82 LAYOUT OVERLAP « 10 » over the touchable « Accords du morceau » (15 x 20 dp)
+#82 LAYOUT OVERLAP « 11 » over the touchable « Accords du morceau » (12 x 20 dp)
+#82 LAYOUT OVERLAP « 12 » over the touchable « Accords du morceau » (15 x 20 dp)
+#82 LAYOUT OVERLAP « 13 » over the touchable « Jouer à partir de cette partie » (15 x 20 dp)
+#82 LAYOUT OVERLAP « 14 » over the touchable « Plus d'actions » (15 x 20 dp)
+#82 LAYOUT OVERLAP « 9 » floats over the touchable « Accords du morceau A Do Touche pour chan » (77 x 45 dp)
+#82 LAYOUT OVERLAP « 10 » floats over the touchable « Accords du morceau A Do Touche pour chan » (92 x 45 dp)
+#82 LAYOUT OVERLAP « 11 » floats over the touchable « Accords du morceau A Do Touche pour chan » (92 x 45 dp)
+#82 LAYOUT OVERLAP « 12 » floats over the touchable « Accords du morceau A Do Touche pour chan » (76 x 45 dp)
+#82 LAYOUT OVERLAP « 13 » floats over the touchable « Accords du morceau A Do Touche pour chan » (77 x 5 dp)
+#82 LAYOUT OVERLAP « 14 » floats over the touchable « Accords du morceau A Do Touche pour chan » (92 x 5 dp)
+#82 LAYOUT OVERLAP « 15 » floats over the touchable « Accords du morceau A Do Touche pour chan » (92 x 5 dp)
+#82 LAYOUT OVERLAP « 16 » floats over the touchable « Accords du morceau A Do Touche pour chan » (76 x 5 dp)
+#82 LAYOUT OVERLAP « 13 » floats over the touchable « Jouer à partir de cette partie Jouer à p » (48 x 35 dp)
+#82 LAYOUT OVERLAP « Le premier pad libre » floats over the touchable « Jouer à partir de cette partie Jouer à p » (48 x 15 dp)
+#82 LAYOUT OVERLAP « 13 » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (29 x 35 dp)
+#82 LAYOUT OVERLAP « 14 » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (88 x 35 dp)
+#82 LAYOUT OVERLAP « Le premier pad libre » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (123 x 15 dp)
+#82 LAYOUT OVERLAP « 15 » floats over the touchable « Une fois de moins » (34 x 27 dp)
+#82 LAYOUT OVERLAP « Le premier pad libre » floats over the touchable « Une fois de moins » (40 x 7 dp)
+#82 LAYOUT OVERLAP « 15 » floats over the touchable « Une fois de plus » (10 x 27 dp)
+#82 LAYOUT OVERLAP « 16 » floats over the touchable « Une fois de plus » (24 x 27 dp)
+#82 LAYOUT OVERLAP « Le premier pad libre » floats over the touchable « Une fois de plus » (40 x 7 dp)
+#82 LAYOUT OVERLAP « 16 » floats over the touchable « Plus d'actions » (40 x 27 dp)
+#82 LAYOUT OVERLAP « Le premier pad libre » floats over the touchable « Plus d'actions » (40 x 7 dp)
+#82 > glisse 308 700 308 300
+#82 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#82 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=82 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,616,1047 why=doigt-couvert at=308,700
+#83 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 7ba14ccdb4 | project=p-cdf93b0a no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 235 833
+#83 DOIGT workshop_pad_9 « 10 »
+#84 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE f23f737c27 | project=p-cdf93b0a no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « 0,1 s · Batterie » over the touchable « Accords du morceau » (83 x 13 dp)
+#84 LAYOUT OVERLAP « « Batterie 4 » est sur le pad live 10. » over the touchable « Accords du morceau » (227 x 20 dp)
+#84 LAYOUT OVERLAP « Annuler » over the touchable « Accords du morceau » (37 x 8 dp)
+#84 LAYOUT OVERLAP « Aller aux pads » over the touchable « Accords du morceau » (78 x 8 dp)
+#84 LAYOUT OVERLAP « Annuler » floats over the touchable « Accords du morceau A Do Touche pour chan » (75 x 27 dp)
+#84 LAYOUT OVERLAP « Aller aux pads » floats over the touchable « Accords du morceau A Do Touche pour chan » (123 x 27 dp)
+#84 LAYOUT OVERLAP « Annuler » floats over the touchable « Jouer à partir de cette partie Jouer à p » (48 x 13 dp)
+#84 LAYOUT OVERLAP « Annuler » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (27 x 13 dp)
+#84 LAYOUT OVERLAP « Aller aux pads » floats over the touchable « A · Partie 1 4 mes.  ·  × 4 Plus d'actio » (92 x 13 dp)
+#84 LAYOUT OVERLAP « Aller aux pads » floats over the touchable « Une fois de moins » (27 x 5 dp)
+#84 LAYOUT CONTRAST « Annuler » 3.73:1 (needs 4.5:1, 14 sp)
+#84 LAYOUT CONTRAST « Aller aux pads » 3.73:1 (needs 4.5:1, 14 sp)
+#84 > touche 252 878
+#84 DOIGT workshop_banner_go « Aller aux pads »
+#85 ROUTE live_grid | MODE simple | EMPREINTE 2e403f1111 | project=p-cdf93b0a no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « Nouvelle version » 3.34:1 (needs 4.5:1, 13 sp)
+#85 > touche 150 1137
+#85 DOIGT live_tab_Pads « Pads »
+#86 ROUTE live_pads_grid | MODE simple | EMPREINTE e719d4d9e5 | project=p-cdf93b0a no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT OVERLAP « Touche : jouer · appui long : changer » over the touchable « Jouer depuis une partie » (86 x 30 dp)
+#86 LAYOUT OVERLAP « Touche : jouer · appui long : changer » over the touchable « Nouvelle version ✓ » (125 x 10 dp)
+#86 LAYOUT OVERLAP « Batterie 1 » over the touchable « Batterie · A · prêt » (53 x 8 dp)
+#86 LAYOUT OVERLAP « Batterie 1 » over the touchable « Batterie · B · vide » (53 x 7 dp)
+#86 LAYOUT OVERLAP « 1 temps » over the touchable « Batterie · B · vide » (40 x 18 dp)
+#86 LAYOUT OVERLAP « Batterie 2 » over the touchable « Acid 303 · A · vide » (24 x 8 dp)
+#86 LAYOUT OVERLAP « Batterie 2 » over the touchable « Synthé · A · vide » (48 x 8 dp)
+#86 LAYOUT OVERLAP « Batterie 2 » over the touchable « Acid 303 · B · vide » (24 x 7 dp)
+#86 LAYOUT OVERLAP « Batterie 2 » over the touchable « Synthé · B · vide » (48 x 7 dp)
+#86 LAYOUT OVERLAP « 1 temps » over the touchable « Acid 303 · B · vide » (10 x 18 dp)
+#86 LAYOUT OVERLAP « 1 temps » over the touchable « Synthé · B · vide » (34 x 18 dp)
+#86 LAYOUT OVERLAP « Batterie 3 » over the touchable « Batterie 1 · A · prêt » (32 x 8 dp)
+#86 LAYOUT OVERLAP « Batterie 3 » over the touchable « Voix 1 · A · vide » (41 x 8 dp)
+#86 LAYOUT OVERLAP « Batterie 3 » over the touchable « Batterie 1 · B · vide » (32 x 7 dp)
+#86 LAYOUT OVERLAP « Batterie 3 » over the touchable « Voix 1 · B · vide » (41 x 7 dp)
+#86 LAYOUT OVERLAP « 1 temps » over the touchable « Batterie 1 · B · vide » (18 x 18 dp)
+#86 LAYOUT OVERLAP « 1 temps » over the touchable « Voix 1 · B · vide » (26 x 18 dp)
+#86 LAYOUT OVERLAP « Voix 1 » over the touchable « Batterie · D · vide » (40 x 19 dp)
+#86 LAYOUT OVERLAP « 1 mes. » over the touchable « Batterie · D · vide » (36 x 18 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Synthé · D · vide » (19 x 32 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Voix 1 · D · vide » (12 x 32 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Batterie · F · vide » (19 x 34 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Synthé · F · vide » (19 x 34 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Voix 1 · F · vide » (12 x 34 dp)
+#86 LAYOUT OVERLAP « Batterie 4 » over the touchable « Arrêter la piste » (55 x 13 dp)
+#86 LAYOUT OVERLAP « 1 temps » over the touchable « Arrêter la piste » (40 x 18 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Synthé · H · vide » (19 x 13 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Arrêter la piste » (19 x 17 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Voix 1 · H · vide » (12 x 13 dp)
+#86 LAYOUT OVERLAP « + » over the touchable « Arrêter la piste » (12 x 17 dp)
+#86 LAYOUT CONTRAST « 1 mes. » 4.40:1 (needs 4.5:1, 13 sp)
+#86 > fin
+#86 BENCH-VERDICT ok where=seat.fin
+#86 FIN : fin

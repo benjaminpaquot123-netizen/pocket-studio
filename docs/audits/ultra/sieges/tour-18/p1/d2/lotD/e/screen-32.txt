@@ -1,0 +1,53 @@
+Écran 32 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 197,42
+texte « Pro » @ 422,42
+icône ● @ 494,42
+bouton ■ « esta parte » @ 568,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en bucle comp. 3/4 » [désactivé] @ 253,114
+bouton « ? » @ 571,114
+bouton « ? » @ 174,195
+icône (étincelles) «  Efectos del pad » @ 472,196
+texte « Volúmenes » @ 94,196
+texte « Batería » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 57,358
+bouton (casque) [état « desactivado »] @ 111,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,447] @ 84,523
+texte « +0,0 » @ 84,668
+texte « Acid 303 » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 177,358
+bouton (casque) [état « desactivado »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,447] @ 204,523
+texte « +0,0 » @ 204,668
+texte « Pad cálido » @ 324,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 297,358
+bouton (casque) [état « desactivado »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,447] @ 324,523
+texte « +0,0 » @ 324,668
+texte « Remix » @ 444,275
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 417,358
+bouton (casque) [état « desactivado »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,447] @ 444,523
+texte « +0,0 » @ 444,668
+bouton › « Ver sus sonidos » @ 84,741
+image (courbe) @ 60,876
+texte « Curvas y efectos » @ 191,849
+texte « Aún no se mueve nada: haz que se abra un filtro, que suba un volumen… » @ 333,894
+bouton « Automatizar » @ 172,969
+bouton « Lo que suena » @ 444,969
+bouton (boussole) « Guía  · Pon un ritmo 9 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ■ « la canción » @ 348,1155
+texte « 120 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

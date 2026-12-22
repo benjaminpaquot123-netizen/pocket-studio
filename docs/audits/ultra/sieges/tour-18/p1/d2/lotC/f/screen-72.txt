@@ -1,0 +1,37 @@
+Écran 72 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A loop birama 1/2 » [désactivé] @ 256,114
+bouton « ? » @ 855,114
+bouton ← « Lainnya  · Bantuan » @ 450,180
+titre « BANTUAN » @ 116,276
+bouton « Aku belajar Kamu membuat seluruh lagu sendiri, langkah demi langkah: aku menjelaskan dan memeriksa. » @ 450,360
+bouton « Lagu pertamaku, bersama Panduan » @ 450,462
+bouton « Lihat lagi tur singkat » @ 450,546
+bouton « Buka Panduan laguku » @ 450,630
+bouton (notes sur une pile) «   Istilah musik dan contoh suaranya » @ 450,714
+texte « “?” di ujung strip di bawah bilah atas memberi label pada layar: sentuh sekali untuk lihat, sekali lagi untuk sembunyikan. » @ 450,789
+texte « Di mana pun di aplikasi, tanda “?” kecil di samping kata juga menjelaskannya. » @ 396,841
+texte « Melanjutkan lagumu di perangkat lain: “Bagikan” › “Simpan lagu sebagai .zip” (.zip berisi semua suaranya), lalu di perangkat lain, Proyekku › “Impor lagu (.zip)”. » @ 450,894
+titre « MODE MASUKAN » @ 152,1005
+texte « Gelembung untuk merekam layar dengan suara dan menulis catatan, lalu dikirim. » @ 411,1071
+bouton [allumé] @ 819,1071
+bouton « Kirim masukanku » @ 450,1155
+bouton (boussole) « Panduan  · Tambah bass 20 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ■ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

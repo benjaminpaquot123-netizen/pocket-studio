@@ -1,0 +1,48 @@
+Écran 93 (588x1278)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « Chorus bar 1/20 » ▾ @ 218,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals 1 track » @ 367,183
+onglet « Ma chanson préférée Song » [coupé, sélectionné] @ 502,183
+image → @ 577,184
+onglet « Audio tracks » @ 100,258
+onglet « Remix » [sélectionné] @ 255,258
+onglet « Tuner » @ 390,258
+onglet « Generate » @ 523,258
+image › @ 573,258
+texte « Rest » @ 135,310
+bouton (haut-parleur barré) [coupé, état « off »] @ 240,315
+bouton (casque) [coupé, état « off »] @ 300,315
+texte « → Pad » [coupé] @ 384,316
+texte « → Live » [coupé] @ 493,316
+curseur [état « 80% », à 80 %, poignée @ 441,471] @ 294,471
+texte « Take from the song » @ 139,546
+texte « Its vocal phrases on your pads, its drums as a kit, its bass and voice as notes » @ 294,600
+bouton ✂ «  Put the voice on the pads » @ 294,675
+bouton « Make a kit from the drums » @ 294,759
+bouton « Replay the bass as notes » [coupé] @ 165,829
+bouton « Replay the bass on the Acid 303 » [coupé] @ 423,829
+bouton ✂ «  Cut up the song » @ 294,903
+bouton (boussole) « Guide  · Make a second part 18 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

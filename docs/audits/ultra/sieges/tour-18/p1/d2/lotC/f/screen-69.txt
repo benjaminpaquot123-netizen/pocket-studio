@@ -1,0 +1,18 @@
+Écran 69 (900x1509)
+texte « Proyekku » @ 580,91
+texte « Rekam » @ 774,99
+texte « Tempo » @ 84,171
+texte « Putar dari bagian » @ 257,168
+texte « Stop » @ 854,179
+texte « Panduan: sampai mana lagumu » @ 453,1083
+bouton « Sembunyikan label » @ 336,1199
+bouton « 🐞 Laporkan bug » @ 577,1199
+texte « Bagian dan trek » @ 86,1307
+texte « Ritme » @ 268,1307
+texte « Putar, rekam » @ 451,1307
+texte « Volume » @ 633,1307
+texte « File atau video » @ 815,1307
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

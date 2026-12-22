@@ -1,0 +1,47 @@
+Écran 23 (540x1170)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 152,42
+bouton « Pro » @ 333,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120 BPM » @ 46,123
+texte « Refrain mes. 1/20 » @ 171,123
+bouton (flèches en boucle) [état « désactivé »] @ 414,123
+bouton « ? » @ 495,123
+onglet « Batterie 16 pads » @ 91,204
+onglet « Acid 303 Boucle acide » @ 288,204
+onglet « Voix Micro » @ 462,204
+image → @ 529,205
+icône ← «  Mon morceau » @ 129,283
+onglet « Pistes audio » @ 101,357
+onglet « Remix » [sélectionné] @ 270,357
+onglet « Accordeur » @ 432,357
+onglet « Générer » [coupé] @ 533,357
+image › @ 15,357
+image › @ 525,357
+texte « Tableau des pistes » @ 152,436
+icône ← @ 54,454
+texte « Tout voir » [désactivé] @ 292,454
+bouton « Aimant » [sélectionné] @ 449,454
+texte « Ma chanson préférée · 120 BPM » @ 152,477
+bouton « Aucun » [coupé] @ 110,522
+bouton « Sur un pad » @ 131,598
+bouton « Dans le morceau » @ 358,598
+texte « « Voix 1 » est sur le pad live 1. » @ 238,697
+texte « Voir » @ 353,766
+texte « OK » @ 454,766
+bouton (boussole) « Guide  · Ajoute une mélodie 18 % » ⌃ [état « replié »] @ 270,880
+icône (dossier ouvert) « Morceaux » @ 61,953
+icône ↶ « Annuler » @ 154,953
+icône ↷ « Rétablir » [désactivé] @ 216,953
+bouton ▶ « le morceau » @ 311,953
+texte « 120 Tempo » @ 423,953
+icône (trois points reliés) « Partager » @ 502,953
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

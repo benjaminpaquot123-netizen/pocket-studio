@@ -1,0 +1,47 @@
+Écran 72 (616x1371)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône « A mesure 1/1 » ▾ @ 248,114
+bouton « ? » @ 571,114
+bouton « Synthé Changer le son » › @ 190,205
+bouton ▶ « Écouter seule » @ 420,205
+icône (curseurs) @ 538,205
+bouton « Batterie 1 Ouvrir la piste » › @ 190,315
+bouton ▶ « Écouter seule » @ 420,315
+icône (curseurs) @ 538,315
+bouton « Voix 1 Ouvrir la piste » › @ 190,425
+bouton ▶ « Écouter seule » @ 420,425
+icône (curseurs) @ 538,425
+titre « LE MORCEAU » @ 154,554
+bouton « ? » @ 245,554
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 308,615
+texte « 1 mesure · 0:02 » @ 308,666
+bouton « Accords du morceau A Do Touche pour changer les accords de tout le morceau. » @ 308,803
+icône ▶ @ 78,937
+texte « A · Partie 1 1 mes. » @ 206,937
+icône − [désactivé] @ 334,937
+icône + @ 466,937
+icône ⋮ @ 538,937
+texte « × 1 » @ 400,937
+texte « Ajouter : » @ 83,1006
+bouton « + A » [coupé] @ 96,1043
+bouton « + Nouvelle partie (copie de A) » [coupé] @ 347,1040
+bouton ✂ « Mes bouts » @ 500,993
+bouton (boussole) « Guide  · Ajoute une basse 20 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

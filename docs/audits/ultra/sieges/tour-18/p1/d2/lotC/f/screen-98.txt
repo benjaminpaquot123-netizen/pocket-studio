@@ -1,0 +1,4 @@
+Écran 98 (900x1509)
+texte « Keyboard » @ 296,673
+texte « Keyboard: mainkan untuk coba not di atas beat. » @ 449,736
+texte « Oke, paham » @ 607,823

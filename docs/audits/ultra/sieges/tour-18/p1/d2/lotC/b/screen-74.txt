@@ -1,0 +1,6 @@
+Écran 74 (616x1371)
+texte « Bu sesi sakla » @ 148,570
+champ « Ses adı » contenu « Sesim 1 » @ 308,667
+icône ✕ @ 544,674
+texte « İptal » @ 430,788
+texte « Sakla » @ 533,788

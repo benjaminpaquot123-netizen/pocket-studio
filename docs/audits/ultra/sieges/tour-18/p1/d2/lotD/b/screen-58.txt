@@ -1,0 +1,32 @@
+Écran 58 (588x1278)
+dessin @ 294,36
+bouton (barres de son) « 最後にフィル » [coupé] @ 156,109
+bouton ❚❚ « 後にブレイク · 4小節 » [coupé] @ 432,109
+bouton ❚❚ « 後にブレイク · 8小節 » @ 156,203
+bouton (courbe qui monte) « 前にビルドアップ · 4小節 » @ 432,203
+bouton (courbe qui monte) « 前にビルドアップ · 8小節 » @ 156,303
+bouton (haut-parleur et ondes) « フェードイン » @ 432,303
+bouton (haut-parleur et une onde) « フェードアウト » @ 156,403
+bouton (drapeau) « エンディングを追加 » @ 432,403
+bouton + « Aメロを追加 » @ 156,502
+texte « エネルギー：3 » @ 93,574
+bouton « 1 · パッド » @ 93,641
+bouton « 2 · ＋ベース » @ 253,641
+bouton « 3 · ＋ドラム » [sélectionné] @ 426,641
+bouton « 4 · 全開 » @ 85,722
+texte « 長さ » @ 45,788
+champ « 小節 » contenu « 7 » @ 364,868
+icône ✕ @ 411,875
+icône − @ 60,868
+icône + @ 141,868
+texte « ×2 » @ 229,868
+texte « OK » [désactivé] @ 499,868
+texte « パート » @ 55,947
+icône (crayon) « 名前を変更 » @ 112,1014
+icône ↑ « 上へ移動 » @ 283,1014
+icône ↓ « 下へ移動 » @ 444,1014
+icône (deux feuilles) « 複製 » @ 80,1086
+icône + « 後ろに挿入 » @ 231,1086
+icône (poubelle) « 外す » @ 381,1086
+bouton (poubelle) « パートを曲から外す » @ 294,1173
+bouton (curseurs) « 鳴っているもの » › [coupé] @ 294,1251

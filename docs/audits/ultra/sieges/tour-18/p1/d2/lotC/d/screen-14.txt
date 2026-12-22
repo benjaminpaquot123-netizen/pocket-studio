@@ -1,0 +1,24 @@
+Écran 14 (588x1278)
+dessin @ 294,36
+bouton (points épars) « Pluck 4 sonidos » › [coupé] @ 294,89
+bouton (touches de piano) « Teclados 2 sonidos » › @ 294,161
+bouton (étincelles) « Efectos 2 sonidos » › @ 294,260
+bouton (dé) « Al azar » @ 156,358
+bouton ★ « Guardar este sonido » @ 432,358
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 294,439
+titre « INSTRUMENTOS REALES » @ 167,493
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,557
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » @ 294,658
+icône ▶ @ 516,658
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 294,766
+icône ▶ @ 516,766
+bouton (vagues) « Cuerdas Para descargar: 9 MB » @ 294,874
+icône ▶ @ 516,874
+bouton (vagues) « Cuerdas pizzicato Las cuerdas pulsadas, cortas » @ 294,982
+icône ▶ @ 516,982
+bouton (mégaphone) « Metales Para descargar: 6 MB » @ 294,1090
+icône ▶ @ 516,1090
+bouton (souffle) « Maderas Para descargar: 7 MB » @ 294,1198
+icône ▶ @ 516,1198
+bouton ♪ « Arpa Un arpa de concierto » [coupé, sélectionné] @ 294,1268
+icône ▶ [coupé] @ 516,1277

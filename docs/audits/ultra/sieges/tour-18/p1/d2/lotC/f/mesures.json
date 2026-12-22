@@ -1,0 +1,47 @@
+{
+  "siege": "f",
+  "niveau": "1",
+  "options": {
+    "lang": "id",
+    "device": "tablet8",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "120",
+    "mission": "premier-morceau",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 109,
+    "images": 17,
+    "gestes_premier_son": 3,
+    "gestes_premier_partage": 90,
+    "touchers_a_vide": 13,
+    "touchers_desactives": 0,
+    "retours": 6,
+    "retours_immediats": 6,
+    "ecrans": 111,
+    "ecrans_revisites": 31,
+    "defilements_sans_toucher": 4,
+    "appels_aide": 5,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 346,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.5,
+      "simule": 2.4,
+      "jvm": 231.1,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "premier-morceau",
+  "resultat": "partielle",
+  "pourquoi": "morceau ≥ 3 parties et ≥ 2 min : non ; fichier partagé : oui"
+}

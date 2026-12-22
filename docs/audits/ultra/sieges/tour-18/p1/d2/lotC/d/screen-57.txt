@@ -1,0 +1,22 @@
+Écran 57 (588x1278)
+texte « Hazme un tema » @ 149,35
+icône ✕ @ 546,48
+texte « Paso 1: elige un estilo » @ 122,69
+bouton « Cambiar » @ 413,120
+texte « Esta canción estará en modo Pro. » @ 176,120
+texte « Elige un estilo: preparo la batería y luego las partes de la canción. Podrás cambiarlo todo. Toca una tarjeta para leer su descripción, ▶ para escucharla. » @ 294,233
+texte « No se pudo preparar esta escucha: inténtalo de nuevo en un momento. » @ 294,326
+bouton (éclair) « Techno 10 estilos » ⌄ [état « cerrado »] @ 294,416
+bouton (disque) « House 9 estilos » ⌄ [état « cerrado »] @ 294,512
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « cerrado »] @ 294,608
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « cerrado »] @ 294,704
+bouton ♪ « Otros 4 estilos » ⌄ [état « cerrado »] @ 294,800
+titre « PACKS DESCARGADOS » @ 203,905
+bouton « ? » @ 342,905
+texte « Eliminar » @ 485,975
+texte « Cordes pizzicato · 1 sonidos » @ 233,975
+texte « Harpe · 1 sonidos » @ 233,1059
+texte « Eliminar » @ 485,1059
+texte « Eliminar » @ 485,1143
+texte « Piano à queue · 1 sonidos » @ 233,1143
+texte « Eliminar un pack libera espacio; tus canciones conservan los sonidos que usan. » @ 294,1218

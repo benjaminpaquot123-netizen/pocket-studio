@@ -1,0 +1,66 @@
+Écran 89 (588x1278)
+icône − @ 135,48
+texte « 124 BPM » @ 205,48
+icône + @ 276,48
+bouton ■ [sélectionné] @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « सब रोको » @ 537,48
+icône ← @ 45,48
+icône − [désactivé] @ 431,135
+icône + [désactivé] @ 537,135
+texte « पैड्स » @ 373,135
+texte « 16 » @ 484,135
+texte « टैप: बजाओ · देर तक दबाओ: बदलो » @ 178,135
+icône ♪ [allumé] @ 80,618
+texte « किक लूप » @ 81,624
+texte « 1 बार » @ 81,654
+icône (main) [allumé] @ 223,618
+texte « Clap » @ 224,624
+texte « 2 बीट » @ 224,652
+icône ♪ [allumé] @ 366,618
+texte « Acid 303 लूप » @ 366,635
+texte « 4 बार » @ 367,666
+icône ♪ @ 508,618
+texte « बेस लूप » @ 509,624
+texte « 2 बार » @ 509,654
+icône ♪ @ 80,761
+texte « हॉर्न » @ 81,767
+texte « एक बार » @ 80,797
+icône ♪ @ 223,761
+texte « लेज़र » @ 223,767
+texte « एक बार » @ 223,797
+icône ♪ @ 366,761
+texte « सायरन » @ 367,767
+texte « एक बार » @ 367,797
+icône ♪ @ 508,761
+texte « नारा “Go go go!” » @ 508,780
+texte « एक बार » @ 508,811
+icône ◎ @ 80,904
+texte « Kick » @ 80,910
+texte « एक बार » @ 80,938
+icône ○ @ 223,904
+texte « Snare » @ 223,910
+texte « एक बार » @ 223,938
+icône (points en rond) @ 366,904
+texte « Hi-hat » @ 367,910
+texte « एक बार » @ 367,938
+icône (points en rond) @ 508,904
+texte « Open hi-hat » @ 508,921
+texte « एक बार » @ 508,952
+icône ○ @ 80,1047
+texte « Snare » @ 80,1053
+texte « 2 बीट » @ 80,1081
+icône (étincelles) @ 223,1047
+texte « Impact » @ 224,1053
+texte « एक बार » @ 224,1081
+icône ♪ @ 366,1047
+texte « ड्रॉप » @ 366,1053
+texte « एक बार » @ 366,1083
+icône ♪ [allumé] @ 508,1047
+texte « माइक 15:28:43 » @ 508,1065
+texte « 2 बार » @ 508,1096
+bouton (curseurs) « लाइव इफ़ेक्ट्स » ⌃ @ 294,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

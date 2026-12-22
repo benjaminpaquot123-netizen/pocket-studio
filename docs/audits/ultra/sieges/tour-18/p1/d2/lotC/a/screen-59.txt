@@ -1,0 +1,28 @@
+Écran 59 (540x1170)
+dessin @ 270,36
+texte « 파트 1 · E · 인트로 2 » @ 176,100
+texte « 닫기 » @ 471,121
+texte « 8마디 » @ 59,148
+bouton (étincelles) « 변형 » @ 144,226
+bouton (crayon) « 모든 파트 » [désactivé] @ 396,226
+bouton (barres de son) « 끝에 필인 » @ 144,325
+bouton ❚❚ « 뒤에 브레이크 · 4마디 » @ 396,336
+bouton ❚❚ « 뒤에 브레이크 · 8마디 » @ 144,457
+bouton (courbe qui monte) « 앞에 빌드업 · 4마디 » [désactivé] @ 396,457
+bouton (courbe qui monte) « 앞에 빌드업 · 8마디 » [désactivé] @ 144,578
+bouton (haut-parleur et ondes) « 페이드 인 » @ 396,567
+bouton (haut-parleur et une onde) « 페이드 아웃 » @ 144,688
+bouton (drapeau) « 끝 더하기 » @ 396,688
+bouton + « 벌스 추가 » @ 144,787
+texte « 에너지: 3 » @ 79,864
+bouton « 1 · 패드 » @ 92,936
+bouton « 2 · + 베이스 » @ 267,936
+bouton « 3 · + 드럼 » [sélectionné] @ 109,1017
+bouton « 4 · 풀파워 » @ 288,1017
+texte « 길이 » @ 50,1088
+champ « 마디 » contenu « 8 » [coupé] @ 364,1147
+icône ✕ [coupé] @ 411,1163
+texte « 확인 » [désactivé, coupé] @ 486,1148
+icône − [coupé] @ 60,1159
+icône + [coupé] @ 141,1159
+texte « ×2 » [coupé] @ 229,1158

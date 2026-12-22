@@ -1,0 +1,52 @@
+Écran 76 (588x1278)
+icône (dossier ouvert) ✓ « アフロハウス 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 122  テンポ » @ 79,114
+icône « エンディング 小節 90/90 » ▾ @ 245,114
+bouton « ? » @ 543,114
+bouton « 曲のコード E · イントロ 2, A · イントロ, J · エンディング Em  Em  Em  Em  Em  Em  Em  Em B · グルーヴ, C · ドロップ, H · ドロップ 2, D · ブレイク, I · ドロップ 3 Em  Em  Em  Am  Em  Em  Em  Am F · ビルドアップ Em  Em  Em  Am G · ビルドアップ 2 Em  Em  Em  Em タップで曲全体のコードを変更。 » [coupé] @ 294,197
+texte « A · イントロ 16 小節  ·  かけらを表示 (3)  ·  再生中 » @ 258,314
+icône ▶ @ 78,314
+icône ⌄ @ 438,314
+icône ⋮ @ 510,314
+icône ▶ @ 78,419
+texte « B · グルーヴ 8 小節 » @ 330,419
+icône − [désactivé] @ 306,497
+texte « × 1 » @ 372,473
+icône + @ 438,497
+icône ⋮ @ 510,497
+icône ▶ @ 78,587
+texte « F · ビルドアップ 8 小節  ·  かけらを表示 (2) » @ 258,587
+icône ⌄ @ 438,587
+icône ⋮ @ 510,587
+icône ▶ @ 78,689
+texte « C · ドロップ 16 小節  ·  かけらを表示 (5) » @ 258,689
+icône ⌄ @ 438,689
+icône ⋮ @ 510,689
+texte « D · ブレイク 7 小節  ·  ほかのパートのトラックのミックス » @ 330,800
+icône ▶ @ 78,800
+icône − @ 270,887
+texte « 7 小節 » @ 354,866
+icône + @ 438,887
+icône ⋮ @ 510,887
+icône ▶ [coupé] @ 78,944
+texte « F · ビルドアップ 8 小節  ·  かけらを表示 (2) » [coupé] @ 258,944
+icône ⌄ [coupé] @ 438,950
+icône ⋮ [coupé] @ 510,950
+bouton (boussole) « ガイド  · キック（「ドン」） 29 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ■ « 曲 » @ 288,1062
+texte « 122 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » [sélectionné] @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

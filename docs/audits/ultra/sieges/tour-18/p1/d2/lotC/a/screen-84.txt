@@ -1,0 +1,16 @@
+Écran 84 (540x1170)
+icône ← @ 54,48
+texte « 새 곡 » @ 306,48
+texte « 터치 한 번으로 스타일 » @ 306,148
+image ♪ @ 81,189
+texte « 스타일을 터치해요: 바로 들을 수 있는 완성곡. » @ 319,217
+bouton « Techno » @ 116,312
+bouton « House » @ 271,312
+bouton « Trap » @ 406,312
+bouton « Pop » @ 92,396
+bouton « Lo-fi hip-hop » @ 269,396
+bouton « 덥스텝 » @ 105,480
+bouton (éclair) « 곡을 만들어 주세요 스타일을 고르면 앱이 곡을 만들고, 가이드가 마무리를 도와줘요. » → @ 270,668
+texte « 곡 이름: 내 프로젝트 1  ✎ » @ 270,833
+bouton (chapeau de diplômé) « 배울래요 곡 전체를 직접 한 단계씩 만들어요. 제가 설명하고 확인해 드려요. » → [coupé] @ 270,973
+bouton « ↓ 4개 더 » @ 418,1104

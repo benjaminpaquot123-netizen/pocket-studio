@@ -1,0 +1,39 @@
+Écran 9 (588x1278)
+texte « Changer le son » @ 144,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Pour le pad 1 (Kick) » @ 113,69
+onglet ◎ « Kicks » [sélectionné] @ 82,129
+onglet ○ « Caisses claires » @ 268,129
+onglet (main) « Claps » @ 454,129
+onglet « Charleys fermés » (points en rond) [coupé] @ 549,129
+titre « SONS » @ 94,216
+icône ← @ 78,282
+texte « Fête » @ 330,282
+bouton (étincelles) « Klaxon de DJ » @ 294,378
+icône ★ @ 365,378
+bouton « Poser » @ 467,378
+bouton (étincelles) « Klaxon dancehall » @ 294,486
+icône ☆ @ 365,486
+bouton « Poser » @ 467,486
+bouton (étincelles) « Klaxon long » @ 294,594
+icône ☆ @ 365,594
+bouton « Poser » @ 467,594
+bouton (barres de son) « Sifflet En écoute… » [sélectionné] @ 294,702
+icône ☆ @ 365,702
+bouton « Poser » @ 467,702
+bouton (étincelles) « Sirène dub » @ 294,810
+icône ☆ @ 365,810
+bouton « Poser » @ 467,810
+bouton (étincelles) « Sirène d'alarme » @ 294,918
+icône ☆ @ 365,918
+bouton « Poser » @ 467,918
+bouton (étincelles) « Sirène de police » @ 294,1026
+icône ☆ @ 365,1026
+bouton « Poser » @ 467,1026
+bouton (étincelles) « Laser » @ 294,1134
+icône ☆ @ 365,1134
+bouton « Poser » @ 467,1134
+bouton (étincelles) « Triple laser » [coupé] @ 294,1236
+icône ☆ @ 365,1242
+bouton « Poser » @ 467,1242

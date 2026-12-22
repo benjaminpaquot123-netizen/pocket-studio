@@ -1,0 +1,5 @@
+Écran 106 (588x1278)
+texte « Delete for good? » @ 178,543
+texte « “Remix” and its sounds will be erased for good. This can't be undone. » @ 294,621
+texte « Cancel » @ 384,723
+texte « Delete » @ 501,723

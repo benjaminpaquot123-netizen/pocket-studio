@@ -1,0 +1,4 @@
+Écran 106 (900x1509)
+texte « Salin not » @ 334,932
+texte « Duplikat » @ 334,1004
+texte « Hapus not » @ 334,1076

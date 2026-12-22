@@ -1,0 +1,10 @@
+Écran 74 (900x1509)
+texte « Bilah atas » @ 107,484
+texte « 📁 Nama proyek: sentuh untuk membuka, membuat, atau membagikan proyekmu. » @ 450,559
+texte « ↶ ↷ Urungkan dan ulangi: kamu selalu bisa kembali. » @ 330,631
+texte « ● Rekam: yang kamu mainkan (keyboard, pad, keyboard MIDI) ditulis sesuai irama. » @ 450,703
+texte « ▶ Putar dan stop, di semua layar. » @ 218,775
+texte « ▶ memutar seluruh lagu; “⟳ Loop”, tepat di bawahnya, me-loop bagian di layar. Sentuh tempo untuk mengubahnya, tahan nama proyek untuk mengganti nama. » @ 450,865
+texte « Lewati » @ 82,1009
+texte « Kembali » @ 626,1009
+bouton « Berikutnya » @ 778,1009

@@ -1,0 +1,13 @@
+Écran 7 (540x1170)
+texte « Mettre Ma chanson préférée dans mon projet » @ 270,89
+texte « Ma chanson préférée est en La mineur. » [coupé] @ 270,193
+case « Mes synthés et basses jouent en La mineur » [non coché] @ 270,268
+texte « Où la mettre » @ 120,347
+choix « Toute la chanson, à partir de la brique A » [sélectionné] @ 270,415
+choix « Seulement un passage » @ 270,498
+choix « Juste la voix sur mon beat » @ 270,576
+texte « Parties » @ 84,650
+interrupteur « Faire des briques avec ses parties Refrain » [coché] @ 270,736
+texte « Ton morceau va s'allonger pour durer autant que la chanson (0:40). » @ 270,874
+bouton « Mettre dans mon projet » @ 308,1008
+texte « Annuler » @ 431,1098

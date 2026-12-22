@@ -1,0 +1,2 @@
+route=dialogue:« Grabar con el teclado »
+nouvelle=1

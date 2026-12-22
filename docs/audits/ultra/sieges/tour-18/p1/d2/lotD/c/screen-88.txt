@@ -1,0 +1,37 @@
+Écran 88 (588x1278)
+texte « साउंड बदलो » @ 103,35
+icône ■ @ 474,49
+icône ✕ @ 546,49
+texte « लाइव पैड 13 के लिए » @ 97,71
+titre « नए साउंड » @ 267,145
+texte « 84 » @ 519,145
+texte « नए पैक: 31 · अपडेट: 53 (337.9 MB)। » @ 203,190
+bouton « सब पूरा करो » @ 294,253
+onglet ◎ « Kicks » [sélectionné] @ 82,358
+onglet ○ « Snares » @ 226,358
+onglet (main) « Claps » @ 370,358
+onglet (points en rond) « Closed hi-hats » [coupé] @ 507,358
+titre « साउंड्स » @ 93,445
+icône ← @ 78,511
+texte « किट के बाकी साउंड » @ 330,511
+bouton ◎ « Snare » @ 294,607
+icône ☆ @ 366,607
+bouton « लगाओ » @ 468,607
+bouton ◎ « Snare 2 » @ 294,715
+icône ☆ @ 366,715
+bouton « लगाओ » @ 468,715
+bouton ◎ « Clap » @ 294,823
+icône ☆ @ 366,823
+bouton « लगाओ » @ 468,823
+bouton ◎ « Hi-hat » @ 294,931
+icône ☆ @ 366,931
+bouton « लगाओ » @ 468,931
+bouton ◎ « Open hi-hat » @ 294,1039
+icône ☆ @ 366,1039
+bouton « लगाओ » @ 468,1039
+bouton ◎ « Low tom » @ 294,1147
+icône ☆ @ 366,1147
+bouton « लगाओ » @ 468,1147
+bouton ◎ « Mid tom » [coupé] @ 294,1242
+icône ☆ [coupé] @ 366,1251
+bouton « लगाओ » [coupé] @ 468,1251

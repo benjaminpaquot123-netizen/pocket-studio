@@ -1,0 +1,50 @@
+Écran 60 (588x1278)
+icône (dossier ouvert) ✓ « Trap Guardado » @ 144,42
+texte « Pro » @ 316,42
+bouton « C » ▾ @ 391,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Estribillo en bucle 1/8 » ▾ @ 232,114
+bouton (flèches en boucle) « Bucle » [allumé, état « activado »] @ 436,114
+bouton « ? » @ 543,114
+icône ♪ « Sonido » [coupé] @ 80,186
+bouton « Riser Sinte » @ 196,186
+bouton « Voz robot » @ 303,186
+bouton « Efectos » @ 436,186
+bouton «  Pista » + [coupé] @ 544,186
+image ← @ 10,187
+image → @ 577,187
+image (flèches en boucle) @ 30,249
+texte « Parte: C · Estribillo » @ 147,249
+texte « En bucle (⟳ Bucle). ▶ toca solo esta parte. » @ 213,277
+bouton ★ (zigzag) « Mi sonido 1 Triángulo · sostenido » [coupé, sélectionné] @ 294,319
+icône ✕ [coupé] @ 498,310
+bouton (dé) « Al azar » @ 165,396
+bouton ★ « Guardar este sonido » @ 423,396
+texte « Renombrar “Mi sonido 1” » @ 294,486
+titre « AJUSTES DEL SONIDO » @ 179,603
+texte « Forma de onda » @ 117,648
+bouton (dents de scie) « Sierra » @ 110,711
+bouton (créneaux) « Cuadrado » @ 276,711
+bouton (zigzag) « Triángulo » [sélectionné] @ 129,792
+dessin [coupé] @ 294,849
+texte « Corte » [coupé] @ 70,849
+texte « 375 Hz » [coupé] @ 508,850
+bouton (touches de piano) « Teclado » @ 486,906
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 32 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 140 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

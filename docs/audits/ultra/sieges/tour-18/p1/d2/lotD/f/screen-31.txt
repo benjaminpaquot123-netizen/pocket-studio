@@ -1,0 +1,17 @@
+Écran 31 (540x1170)
+texte « Partie 1 · B · Refrain · Ma chanson préférée » @ 270,65
+texte « Retoucher Voix » @ 128,150
+icône ✂ « Couper Voix à la mesure 7 » @ 270,219
+icône + « Déplacer ce bout d'une mesure plus tard » @ 270,296
+icône − « Déplacer ce bout d'une mesure plus tôt » [désactivé] @ 270,378
+icône (courbe) « Fondu au début » @ 270,455
+icône (courbe) « Fondu à la fin » @ 270,527
+icône (poubelle) « Enlever ce bout » @ 270,599
+icône (crayon) « Ouvrir Remix » @ 270,673
+icône − « Couper la piste dans cette partie » @ 270,745
+icône ✂ « Couper la partie à la mesure 7 » @ 270,819
+icône (deux feuilles) « Dupliquer la partie » @ 270,891
+icône + « Insérer une partie après… » @ 270,963
+texte « Transformer la partie » @ 168,1033
+icône (étincelles) « Variation » @ 270,1102
+icône (barres de son) « Fill à la fin » [coupé] @ 270,1148

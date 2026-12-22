@@ -1,0 +1,4 @@
+Écran 130 (588x1278)
+texte « Remix » @ 90,513
+texte « The app splits a song into 4 tracks (drums, bass, vocals, the rest). Under the song, “Cut what I want”: pick pieces and put them on your pads, your Live or a track. Or play passages in the Live's Remix cells. » @ 294,621
+texte « Got it » @ 506,753

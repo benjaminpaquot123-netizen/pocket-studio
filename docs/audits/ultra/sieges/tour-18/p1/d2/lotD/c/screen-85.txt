@@ -1,0 +1,7 @@
+Écran 85 (588x1278)
+dessin @ 294,639
+dessin @ 294,1016
+texte « पैड 13: इस पर क्या रखोगे? » @ 197,1075
+bouton (notes sur une pile) « मेरी लाइब्रेरी » @ 110,1182
+bouton (barres de son) « ऐप के साउंड » @ 294,1182
+bouton (micro) « रिकॉर्ड करो » @ 478,1182

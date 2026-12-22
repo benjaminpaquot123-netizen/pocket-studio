@@ -1,0 +1,70 @@
+Écran 5 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône « Bagian: A » ▾ @ 83,180
+bouton « Kick » @ 123,294
+bouton « Kick 2 » @ 341,294
+bouton « Snare » @ 559,294
+bouton « Snare 2 » @ 777,294
+bouton « Clap » @ 123,420
+bouton « Hi-hat » @ 341,420
+bouton « Hi-hat terbuka » @ 559,420
+bouton « Tom rendah » @ 777,420
+bouton « Tom tengah » @ 123,546
+bouton « Tom tinggi » @ 341,546
+bouton « Rim » @ 559,546
+bouton « Cowbell » @ 777,546
+bouton « Simbal » @ 123,672
+bouton « Shaker » @ 341,672
+bouton « Conga » @ 559,672
+bouton « Zap » @ 777,672
+bouton « Kit: Klasik » ▾ @ 108,780
+bouton ● «  Rekam pad-ku » @ 351,780
+icône (chronomètre) «  1 » @ 546,780
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » @ 742,780
+titre « STEP: KICK » @ 146,893
+bouton « ? » @ 228,893
+bouton « Semua pad » @ 776,894
+bouton « 1 » [état « kosong »] @ 90,979
+bouton [état « kosong »] @ 192,979
+bouton [état « kosong »] @ 294,979
+bouton [état « kosong »] @ 397,979
+bouton « 2 » [état « kosong »] @ 500,979
+bouton [état « kosong »] @ 603,979
+bouton [état « kosong »] @ 706,979
+bouton [état « kosong »] @ 809,979
+bouton « 3 » [état « kosong »] @ 90,1060
+bouton [état « kosong »] @ 192,1060
+bouton [état « kosong »] @ 294,1060
+bouton [état « kosong »] @ 397,1060
+bouton « 4 » [état « kosong »] @ 500,1060
+bouton [état « kosong »] @ 603,1060
+bouton [état « kosong »] @ 706,1060
+bouton [état « kosong »] @ 809,1060
+texte « Isi » @ 53,1146
+texte « semua » @ 114,1146
+texte « 1/2 » @ 200,1146
+texte « 1/4 » @ 275,1146
+texte « Geser » @ 350,1146
+texte « ⇠ » [désactivé] @ 417,1146
+texte « ⇢ » [désactivé] @ 492,1146
+texte « Hapus » [désactivé] @ 577,1146
+bouton (boussole) « Panduan  · Taruh beat 5 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » [désactivé] @ 124,1293
+image ↷ @ 285,1283
+bouton ▶ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

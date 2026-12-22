@@ -1,0 +1,10 @@
+Écran 54 (588x1278)
+texte « La barra de arriba » @ 169,315
+texte « 📁 El nombre del proyecto: tócalo para abrir, crear o compartir tus proyectos. » @ 294,390
+texte « ↶ ↷ Deshacer y rehacer: siempre puedes volver atrás. » @ 294,480
+texte « ● Grabar: lo que tocas (teclado, pads, teclado MIDI) se escribe a tiempo. » @ 294,570
+texte « ▶ Reproducir y detener, en todas las pantallas. » @ 294,660
+texte « ▶ reproduce toda la canción; “⟳ Bucle”, justo debajo, repite la parte en pantalla. Toca el tempo para cambiarlo, mantén pulsado el nombre para renombrarlo. » @ 294,786
+texte « Saltar » @ 79,948
+texte « Atrás » @ 342,948
+bouton « Siguiente » @ 473,948

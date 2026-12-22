@@ -1,0 +1,72 @@
+Écran 100 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » [coupé] @ 81,186
+onglet « Remix Ayrıştır » @ 214,186
+bouton « Kare lead Otobüs lead » ⋮ @ 386,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+bouton « Klavye » [sélectionné] @ 77,324
+bouton « Notalar » @ 208,324
+icône (poubelle et traits) «  Temizle » @ 523,324
+bouton ● «  Melodimi kaydet » @ 189,417
+icône (chronomètre) «  1 » @ 415,417
+bouton « ? » @ 576,417
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » @ 308,513
+titre « KLAVYE » @ 127,630
+bouton « ? » @ 191,630
+icône − @ 387,630
+icône + @ 538,630
+texte « Oktav 3 » @ 462,630
+bouton « Akorlar » @ 104,714
+bouton « Akor pad'leri » @ 265,714
+bouton « 2 oktav » [sélectionné] @ 104,798
+bouton « 1 oktav » @ 235,798
+bouton « Gam » @ 352,798
+bouton « Do » [coupé] @ 61,946
+dessin « Do# 3 » [désactivé, état « Şarkının gamı dışında »] @ 80,914
+bouton [coupé] @ 99,946
+bouton @ 118,914
+dessin « Mi 3 » [désactivé, coupé, état « Şarkının gamı dışında »] @ 137,946
+bouton [coupé] @ 175,946
+dessin « Fa# 3 » [désactivé, état « Şarkının gamı dışında »] @ 194,914
+bouton [coupé] @ 213,946
+bouton @ 232,914
+dessin « La 3 » [désactivé, coupé, état « Şarkının gamı dışında »] @ 251,946
+bouton @ 270,914
+dessin « Si 3 » [désactivé, coupé, état « Şarkının gamı dışında »] @ 289,946
+bouton « Do » [coupé] @ 327,946
+dessin « Do# 4 » [désactivé, état « Şarkının gamı dışında »] @ 346,914
+bouton [coupé] @ 365,946
+bouton @ 384,914
+dessin « Mi 4 » [désactivé, coupé, état « Şarkının gamı dışında »] @ 403,946
+bouton [coupé] @ 441,946
+dessin « Fa# 4 » [désactivé, état « Şarkının gamı dışında »] @ 460,914
+bouton [coupé] @ 479,946
+bouton @ 498,914
+dessin « La 4 » [désactivé, coupé, état « Şarkının gamı dışında »] @ 517,946
+bouton @ 536,914
+dessin « Si 4 » [désactivé, coupé, état « Şarkının gamı dışında »] @ 555,946
+bouton (boussole) « Rehber  · İkinci bir bölüm yap 30 % » ⌃ [état « daraltıldı »] @ 308,1083
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 152,1155
+icône ↷ « Yinele » [désactivé] @ 249,1155
+bouton ▶ « şarkı » @ 347,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Paylaş » @ 554,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

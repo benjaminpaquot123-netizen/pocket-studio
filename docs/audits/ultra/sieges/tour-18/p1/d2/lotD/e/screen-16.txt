@@ -1,0 +1,48 @@
+Écran 16 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 158,42
+texte « Pro » @ 344,42
+bouton « A » ▾ @ 419,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batería 16 pads » [coupé] @ 33,186
+onglet « Voz Micro » @ 110,186
+onglet « Remix Separar » @ 240,186
+bouton « Sinte » ⋮ @ 383,186
+icône ♪ « Sonido » @ 528,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: A » @ 61,249
+dessin « La#2 » [coupé] @ 69,272
+dessin « Cuadrícula de notas: 3 notas » [coupé] @ 335,272
+texte « Fuerza » @ 69,296
+texte « Toca una casilla: añade una nota. Toca una nota: la quita. Mantén pulsado: su menú (copiar, borrar…). Desliza: mueve; el extremo: alarga. Números arriba: un compás entero. Carril de abajo: desliza para ajustar la fuerza. » @ 308,431
+titre « IMPORTAR NOTAS » @ 158,566
+texte « Canta, silba o toca una melodía (o elige una grabación, o un archivo MIDI): sus notas sustituyen a las del piano roll. Deshacer las recupera. » @ 308,636
+bouton (micro) «   Con el micro » @ 172,725
+bouton (feuille et flèche) «   Un sonido » @ 444,725
+bouton (feuille et flèche) «   Un archivo MIDI (.mid) » @ 308,809
+titre « ESCALA Y ACORDES » @ 191,929
+bouton « ? » @ 318,929
+bouton « Acordes de la canción (todas las partes) » @ 308,999
+texte « Fa mayor » @ 233,1083
+texte « Re menor » @ 374,1083
+texte « La menor » @ 512,1083
+texte « Adivinar » @ 81,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 142,1155
+icône ↷ « Rehacer » [désactivé] @ 222,1155
+bouton ▶ « la canción » @ 307,1155
+texte « 120 Tempo » @ 401,1155
+icône (trois points reliés) « Compartir » @ 489,1155
+icône (boussole) « Guía 9 % » [état « plegado »] @ 569,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

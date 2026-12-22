@@ -1,0 +1,5 @@
+Écran 74 (588x1278)
+texte « Supprimer ce son ? » @ 202,543
+texte « « Klaxon de DJ » quitte ta bibliothèque. Les projets qui l'utilisent gardent leur copie. » @ 294,621
+texte « Annuler » @ 336,723
+texte « Supprimer » @ 479,723

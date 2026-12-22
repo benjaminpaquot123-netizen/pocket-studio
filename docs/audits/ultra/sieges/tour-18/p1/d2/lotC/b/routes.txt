@@ -1,0 +1,10 @@
+launch
+rhythm/tab_Sons
+synth/tab_Sons
+dialogue:sound_chooser
+dialogue:« Klavye »
+dialogue:« Klavyeyle kaydetmek »
+dialogue:roll_note_menu
+dialogue:synth_sounds_name_dialog
+tab_Sons
+help_labels

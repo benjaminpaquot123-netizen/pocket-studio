@@ -1,0 +1,72 @@
+Écran 45 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « 26.4 बार » @ 447,42
+texte « REC » @ 540,42
+icône (flèches en boucle) « A लूप में बार 1/1 » [désactivé] @ 81,126
+bouton « ? » @ 543,126
+texte « अपना टेक रिकॉर्ड करने के लिए ● दबाएँ। » @ 294,216
+bouton « यहाँ लॉन्च करो 1 बार » @ 113,309
+icône − @ 452,309
+icône + @ 540,309
+texte « खाने » @ 396,309
+texte « 8 » @ 496,309
+bouton « ? » @ 236,309
+texte « ड्रम्स » @ 175,380
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 175,435
+texte « Acid 303 » @ 337,380
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 337,435
+texte « सिंथ » @ 499,380
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 499,435
+bouton « ? » @ 51,414
+bouton « A » @ 51,513
+dessin @ 175,513
+dessin « Acid 303 · A · खाली » @ 337,513
+dessin @ 499,513
+bouton « B » @ 51,582
+dessin @ 175,582
+dessin « Acid 303 · B · खाली » @ 337,582
+dessin @ 499,582
+bouton « C » @ 51,651
+dessin @ 175,651
+dessin « Acid 303 · C · खाली » @ 337,651
+dessin @ 499,651
+bouton « D » @ 51,720
+dessin @ 175,720
+dessin « Acid 303 · D · खाली » @ 337,720
+dessin @ 499,720
+bouton « E » @ 51,789
+dessin @ 175,789
+dessin « Acid 303 · E · खाली » @ 337,789
+dessin @ 499,789
+bouton « F » @ 51,858
+dessin @ 175,858
+dessin « Acid 303 · F · खाली » @ 337,858
+dessin @ 499,858
+bouton « G » [coupé] @ 51,898
+dessin [coupé] @ 175,898
+dessin « Acid 303 · G · खाली » [coupé] @ 337,898
+dessin [coupé] @ 499,898
+bouton « ■ सब » @ 51,945
+bouton « ■ » @ 175,945
+bouton « ■ » @ 337,945
+bouton « ■ » @ 499,945
+icône (quatre carrés) « ब्लॉक्स » [sélectionné] @ 61,1044
+icône (neuf points) « पैड्स » @ 142,1044
+icône (étincelles) « इफ़ेक्ट्स » @ 223,1044
+icône ♪ « नोट्स » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  नोट करो » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 162,1248

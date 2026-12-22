@@ -1,0 +1,37 @@
+Écran 35 (540x1170)
+icône (dossier ouvert) ✓ « Gabber » @ 156,42
+bouton « 간단 » @ 345,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 175 템포 » @ 46,123
+texte « 인트로 2 1/120마디 » @ 165,123
+bouton « ? » @ 495,123
+titre « 내 트랙 » @ 104,222
+texte « 트랙 이름을 눌러 소리를 바꾸고, ▶로 따로 들어 보세요. » @ 270,288
+bouton « 드럼 사운드 바꾸기 » › @ 195,385
+bouton ▶ @ 387,385
+icône (curseurs) @ 462,385
+bouton (boussole) « 가이드  · 곡이 완성됐어요! 27 % » ⌄ [état « 열림 »] @ 270,490
+texte « • » @ 52,546
+texte « Gabber · 2:45 · 30개 구간 · 서로 다른 파트 9개 » @ 280,567
+texte « → » @ 61,647
+texte « 내 차례: “듣기”를 누르세요. » @ 256,646
+bouton « 듣기 » @ 270,722
+texte « 첫 번째 큰 순간 바로 앞: 가장 좋은 구간을 바로. » @ 273,800
+bouton « 처음부터 » [coupé] @ 270,849
+texte « ↓ 아래에 더 있어요 » @ 134,880
+texte « ↓ 카드 계속 » @ 405,880
+icône ↶ « 실행 취소 » [désactivé] @ 66,950
+image ↷ @ 172,934
+bouton ▶ « 곡 » @ 274,950
+texte « 175 템포 » @ 377,950
+icône ⋮ « 더보기 » @ 479,950
+onglet (lignes et note) « 내 곡 » [sélectionné] @ 49,1050
+onglet (quatre carrés) « 리듬 » @ 160,1050
+onglet (touches de piano) « 건반 » @ 271,1050
+onglet (curseurs) « 믹스 » @ 381,1050
+onglet (trois points reliés) « 공유 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

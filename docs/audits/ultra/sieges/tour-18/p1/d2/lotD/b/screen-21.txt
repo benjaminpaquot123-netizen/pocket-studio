@@ -1,0 +1,20 @@
+Écran 21 (588x1278)
+texte « 曲を作って » @ 106,37
+icône ✕ @ 546,51
+texte « ステップ1：スタイルを選ぶ » @ 143,76
+bouton « 変更 » @ 412,126
+texte « この曲はシンプルモードになります。 » @ 186,126
+bouton (disque) « ハウス 9 スタイル » ⌃ [coupé, état « オープン »] @ 294,194
+bouton « ハウス 122 BPM シカゴ生まれのクラシックなハウス：楽しげなピアノ、毎拍のキック、ヒットの間の「チッ」。 参考： MK & Dom Dolla – Rhyme Dust (2023) » @ 294,315
+icône ▶ @ 57,283
+bouton ✓ « ディープハウス ハウス · 120 BPM やわらかく温かいハウス：まろやかなエレピ、丸いベース、夕焼けの雰囲気。 参考： Ben Böhmer – Beyond Beliefs (2019) » @ 294,482
+icône ▶ @ 57,450
+bouton ✓ « テックハウス ハウス · 126 BPM 今の大箱クラブのハウス：乾いて転がるビート、耳に残るベース、コードはほとんどなし。 参考： John Summit & Hayla – Where You Are (2023) » @ 294,649
+icône ▶ @ 57,617
+bouton « アシッドハウス ハウス · 130 BPM 1987年シカゴ生まれの今のアシッド：小さな魔法のマシン TB-303 が、回り続けるベースラインを「キュイーン」と鳴らして開き、パンチのある 909 キックに乗せます。 参考： Charlotte de Witte – Doppler (2020) » @ 294,816
+icône ▶ @ 57,784
+bouton ✓ « UK ガラージ ハウス · 132 BPM 90年代後半のイギリスの「2ステップ」：拍を飛ばすキック、揺れるハイハット、ジャジーなオルガン、声の断片。名前はニューヨークのクラブから。 参考： Jorja Smith – Little Things (2023) » @ 294,983
+icône ▶ @ 57,951
+bouton ✓ « アフロハウス ハウス · 122 BPM パーカッションが引っ張る南アフリカのハウス：コンガ、シェイカー、マリンバ、温かいパッド。 参考： • Adam Port & Stryv feat. Malachiii – Move (2024) • Black Coffee feat. David Guetta & Delilah Montagu – Drive (2021) • Master KG feat. Nomcebo Zikode – Jerusalema (2019) • Black Coffee feat. Bucie – Superman (2009) • Zakes Bantwini & Kasango – Osama (2021) • Mafikizolo feat. Uhuru – Khona (2013) » [coupé] @ 294,1175
+icône ▶ @ 57,1118
+bouton ▶ «  作って聴く » @ 322,1233

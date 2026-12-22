@@ -1,0 +1,139 @@
+Écran 61 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A loop birama 2/2 » [désactivé] @ 256,114
+bouton « ? » @ 855,114
+icône « Bagian: A » ▾ @ 83,180
+bouton « Kick » @ 123,294
+bouton « Kick 2 » @ 341,294
+bouton « Snare » @ 559,294
+bouton « Snare 2 » @ 777,294
+bouton « Clap » @ 123,420
+bouton « Hi-hat » @ 341,420
+bouton « Hi-hat terbuka » @ 559,420
+bouton « Tom rendah » @ 777,420
+bouton « Tom tengah » @ 123,546
+bouton « Tom tinggi » @ 341,546
+bouton « Rim » @ 559,546
+bouton « Cowbell » @ 777,546
+bouton « Simbal » @ 123,672
+bouton « Shaker » @ 341,672
+bouton « Conga » @ 559,672
+bouton « Zap » @ 777,672
+bouton « Kit: Klasik » ▾ @ 108,780
+bouton ● «  Rekam pad-ku » @ 351,780
+icône (chronomètre) «  2 » @ 546,780
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » [désactivé] @ 742,780
+titre « STEP: SEMUA PAD » @ 182,893
+bouton « ? » @ 300,893
+bouton « Semua pad » [sélectionné] @ 776,894
+texte « ◀ » @ 199,978
+texte « ▶ » [désactivé] @ 442,978
+texte « Birama » @ 76,979
+bouton « ? » @ 132,978
+bouton « 1 » @ 280,978
+bouton « 2 » [sélectionné] @ 361,978
+bouton « Ikuti » @ 534,978
+texte « Kick » @ 96,1043
+bouton [sélectionné, état « pukulan, kekuatan 50 % »] @ 174,1042
+bouton [état « kosong »] @ 219,1042
+bouton [état « kosong »] @ 264,1042
+bouton [état « kosong »] @ 309,1042
+bouton [sélectionné, état « pukulan, kekuatan 50 % »] @ 353,1042
+bouton [état « kosong »] @ 397,1042
+bouton [état « kosong »] @ 441,1042
+bouton [état « kosong »] @ 485,1042
+bouton [sélectionné, état « pukulan, kekuatan 100 % »] @ 529,1042
+bouton [état « kosong »] @ 573,1042
+bouton [état « kosong »] @ 617,1042
+bouton [état « kosong »] @ 661,1042
+bouton [sélectionné, état « pukulan, kekuatan 50 % »] @ 705,1042
+bouton [état « kosong »] @ 749,1042
+bouton [état « kosong »] @ 793,1042
+bouton [état « kosong »] @ 837,1042
+texte « Kick 2 » @ 96,1079
+bouton [état « kosong »] @ 174,1078
+bouton [état « kosong »] @ 219,1078
+bouton [état « kosong »] @ 264,1078
+bouton [état « kosong »] @ 309,1078
+bouton [état « kosong »] @ 353,1078
+bouton [état « kosong »] @ 397,1078
+bouton [état « kosong »] @ 441,1078
+bouton [état « kosong »] @ 485,1078
+bouton [état « kosong »] @ 529,1078
+bouton [état « kosong »] @ 573,1078
+bouton [état « kosong »] @ 617,1078
+bouton [état « kosong »] @ 661,1078
+bouton [état « kosong »] @ 705,1078
+bouton [état « kosong »] @ 749,1078
+bouton [état « kosong »] @ 793,1078
+bouton [état « kosong »] @ 837,1078
+texte « Snare » @ 96,1115
+bouton [état « kosong »] @ 174,1114
+bouton [état « kosong »] @ 219,1114
+bouton [état « kosong »] @ 264,1114
+bouton [état « kosong »] @ 309,1114
+bouton [état « kosong »] @ 353,1114
+bouton [état « kosong »] @ 397,1114
+bouton [état « kosong »] @ 441,1114
+bouton [état « kosong »] @ 485,1114
+bouton [état « kosong »] @ 529,1114
+bouton [état « kosong »] @ 573,1114
+bouton [état « kosong »] @ 617,1114
+bouton [état « kosong »] @ 661,1114
+bouton [état « kosong »] @ 705,1114
+bouton [état « kosong »] @ 749,1114
+bouton [état « kosong »] @ 793,1114
+bouton [état « kosong »] @ 837,1114
+texte « Snare 2 » @ 96,1151
+bouton [état « kosong »] @ 174,1150
+bouton [état « kosong »] @ 219,1150
+bouton [état « kosong »] @ 264,1150
+bouton [état « kosong »] @ 309,1150
+bouton [état « kosong »] @ 353,1150
+bouton [état « kosong »] @ 397,1150
+bouton [état « kosong »] @ 441,1150
+bouton [état « kosong »] @ 485,1150
+bouton [état « kosong »] @ 529,1150
+bouton [état « kosong »] @ 573,1150
+bouton [état « kosong »] @ 617,1150
+bouton [état « kosong »] @ 661,1150
+bouton [état « kosong »] @ 705,1150
+bouton [état « kosong »] @ 749,1150
+bouton [état « kosong »] @ 793,1150
+bouton [état « kosong »] @ 837,1150
+texte « Clap » [coupé] @ 96,1180
+bouton [coupé, état « kosong »] @ 174,1177
+bouton [coupé, état « kosong »] @ 219,1177
+bouton [coupé, état « kosong »] @ 264,1177
+bouton [coupé, état « kosong »] @ 309,1177
+bouton [coupé, sélectionné, état « pukulan, kekuatan 100 % »] @ 353,1177
+bouton [coupé, état « kosong »] @ 397,1177
+bouton [coupé, état « kosong »] @ 441,1177
+bouton [coupé, état « kosong »] @ 485,1177
+bouton [coupé, état « kosong »] @ 529,1177
+bouton [coupé, état « kosong »] @ 573,1177
+bouton [coupé, état « kosong »] @ 617,1177
+bouton [coupé, état « kosong »] @ 661,1177
+bouton [coupé, sélectionné, état « pukulan, kekuatan 100 % »] @ 705,1177
+bouton [coupé, état « kosong »] @ 749,1177
+bouton [coupé, état « kosong »] @ 793,1177
+bouton [coupé, état « kosong »] @ 837,1177
+bouton (boussole) « Panduan  · Tambah bass 20 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ■ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

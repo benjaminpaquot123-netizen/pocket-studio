@@ -1,0 +1,800 @@
+#0 SIEGE lang=id device=tablet8 font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=231.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 66f85e7e75 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 885
+#1 DOIGT welcome_empty « Mulai dari nol »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 8221770674 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 450 895
+#2 DOIGT mode_card_simple « Simpel »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d1b8313f38 | project=p-839d84e8 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 559 294
+#3 DOIGT pad_2 « Snare »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 2c3eee4c75 | project=p-839d84e8 no tuto
+#4 SON Son : le pad « Snare » sonne.
+#4 LAYOUT CONTRAST « Snare » 3.81:1 (needs 4.5:1, 14 sp)
+#4 > touche 123 294
+#4 DOIGT pad_0 « Kick »
+#5 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8d625c9a1c | project=p-839d84e8 no tuto
+#5 SON Son : le pad « Kick » sonne.
+#5 > touche 90 979
+#5 DOIGT step_0 « Kick, Step 1 »
+#6 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 53baed1260 | project=p-839d84e8 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#6 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#6 > touche 275 1146
+#6 DOIGT fill_4 « 1/4 »
+#7 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE bf49486a65 | project=p-839d84e8 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « 1/4 » 4.12:1 (needs 4.5:1, 14 sp)
+#7 > appui-long 90 979
+#7 DOIGT step_0 « Kick, Step 1 »
+#8 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE fee7242d30 | project=p-839d84e8 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 322 504
+#8 DOIGT roll_force_5 « Sedang »
+#9 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 8d951c50bf | project=p-839d84e8 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 566 426
+#9 DOIGT roll_close
+#10 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE bf49486a65 | project=p-839d84e8 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 228 893
+#10 DOIGT help_Step « Apa itu “Step”? »
+#10 AIDE help_Step
+#11 ROUTE dialogue:« Step » | MODE simple | EMPREINTE 7b0afaa6cf | project=p-839d84e8 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « Satu kotak di grid: seperenambelas birama. Sentuh kotak untuk menaruh pukulan, sentuh lagi untuk menghapusnya; geser jari untuk menaruh beberapa. Tekan lama sebuah pukulan: kekuatan dan roll-nya. » 1.54:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « Oke, paham » 2.18:1 (needs 4.5:1, 14 sp)
+#11 > touche 754 853
+#11 DOIGT #6977 « Oke, paham »
+#12 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE bf49486a65 | project=p-839d84e8 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 546 780
+#12 DOIGT record_count_in « Hitungan masuk: 1 birama »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 275e73c04c | project=p-839d84e8 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 83 180
+#13 DOIGT part_header_pick « Bagian: A »
+#14 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE cf23ceed60 | project=p-839d84e8 no tuto
+#14 SON Son : rien ne joue.
+#14 > retour
+#14 RETOUR
+#15 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 275e73c04c | project=p-839d84e8 no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 650 1160 650 600
+#15 DOIGT rien
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6384fb7c2a | project=p-839d84e8 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « Kit: Klasik » 4.12:1 (needs 4.5:1, 14 sp)
+#16 LAYOUT CONTRAST «  Rekam pad-ku » 4.29:1 (needs 4.5:1, 14 sp)
+#16 LAYOUT CONTRAST «  2 » 2.69:1 (needs 4.5:1, 14 sp)
+#16 > touche 309 748
+#16 DOIGT drum_bars_2 « 2 »
+#17 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 61939a8d7e | project=p-839d84e8 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 361 430
+#17 DOIGT drum_page_1 « 2 »
+#18 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f48b29242c | project=p-839d84e8 no tuto
+#18 SON Son : rien ne joue.
+#18 > appui-long 500 515
+#18 DOIGT step_20 « Kick, Step 5 »
+#19 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 53ec57eda8 | project=p-839d84e8 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 602 685
+#19 DOIGT roll_force_5 « Sedang »
+#20 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 55b8f2f5de | project=p-839d84e8 no tuto
+#20 SON Son : rien ne joue.
+#20 > appui-long 90 596
+#20 DOIGT rien
+#21 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f48b29242c | project=p-839d84e8 no tuto
+#21 SON Son : rien ne joue.
+#21 > appui-long 500 596
+#21 DOIGT step_28 « Kick, Step 13 »
+#22 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE eaa6b54a45 | project=p-839d84e8 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 602 766
+#22 DOIGT roll_force_5 « Sedang »
+#23 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE e898618e01 | project=p-839d84e8 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 846 688
+#23 DOIGT roll_close
+#24 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f48b29242c | project=p-839d84e8 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 280 430
+#24 DOIGT drum_page_0 « 1 »
+#25 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d9a8fc5111 | project=p-839d84e8 no tuto
+#25 SON Son : rien ne joue.
+#25 > appui-long 500 515
+#25 DOIGT step_4 « Kick, Step 5 »
+#26 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 53ec57eda8 | project=p-839d84e8 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 602 685
+#26 DOIGT roll_force_5 « Sedang »
+#27 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 55b8f2f5de | project=p-839d84e8 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 846 607
+#27 DOIGT roll_close
+#28 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d9a8fc5111 | project=p-839d84e8 no tuto
+#28 SON Son : rien ne joue.
+#28 > appui-long 90 596
+#28 DOIGT step_8 « Kick, Step 9 »
+#29 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 4c6e7b4d55 | project=p-839d84e8 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 322 766
+#29 DOIGT roll_force_5 « Sedang »
+#30 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 391fd8a654 | project=p-839d84e8 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 566 688
+#30 DOIGT roll_close
+#31 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d9a8fc5111 | project=p-839d84e8 no tuto
+#31 SON Son : rien ne joue.
+#31 > appui-long 500 596
+#31 DOIGT step_12 « Kick, Step 13 »
+#32 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE eaa6b54a45 | project=p-839d84e8 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 602 766
+#32 DOIGT roll_force_5 « Sedang »
+#33 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE e898618e01 | project=p-839d84e8 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 846 688
+#33 DOIGT roll_close
+#34 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d9a8fc5111 | project=p-839d84e8 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 776 346
+#34 DOIGT all_pads « Semua pad »
+#35 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cb29e8cca5 | project=p-839d84e8 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CUT « Hi-hat terbuka » ellipsized (« … »)
+#35 LAYOUT CUT « Tom rendah » ellipsized (« … »)
+#35 LAYOUT CUT « Tom tengah » ellipsized (« … »)
+#35 LAYOUT TARGET « Kick, Step 1 pukulan, kekuatan 50 % » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 5 pukulan, kekuatan 50 % » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 9 pukulan, kekuatan 50 % » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 13 pukulan, kekuatan 50 % » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-hat terbuka, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom rendah, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tengah, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tom tinggi, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Simbal, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 1 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 2 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 3 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 4 kosong » 28 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 5 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 6 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 7 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 8 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 9 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 10 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 11 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 12 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 13 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 14 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 15 kosong » 27 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 16 kosong » 27 x 22 dp (touch 48 x 48)
+#35 > touche 353 638
+#35 DOIGT cell_4_4 « Clap, Step 5 »
+#36 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1e5eb813a2 | project=p-839d84e8 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT TARGET « Clap, Step 5 pukulan, kekuatan 100 % » 27 x 22 dp (touch 48 x 48)
+#36 > touche 705 638
+#36 DOIGT cell_4_12 « Clap, Step 13 »
+#37 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c2ab58861b | project=p-839d84e8 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT TARGET « Clap, Step 13 pukulan, kekuatan 100 % » 27 x 22 dp (touch 48 x 48)
+#37 > touche 264 674
+#37 DOIGT cell_5_2 « Hi-hat, Step 3 »
+#38 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5898f39df0 | project=p-839d84e8 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT TARGET « Hi-hat, Step 3 pukulan, kekuatan 100 % » 28 x 22 dp (touch 48 x 48)
+#38 > touche 441 674
+#38 DOIGT cell_5_6 « Hi-hat, Step 7 »
+#39 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3c13efb266 | project=p-839d84e8 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT TARGET « Hi-hat, Step 7 pukulan, kekuatan 100 % » 27 x 22 dp (touch 48 x 48)
+#39 > touche 617 674
+#39 DOIGT cell_5_10 « Hi-hat, Step 11 »
+#40 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b76a99798d | project=p-839d84e8 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT TARGET « Hi-hat, Step 11 pukulan, kekuatan 100 % » 27 x 22 dp (touch 48 x 48)
+#40 > touche 793 674
+#40 DOIGT cell_5_14 « Hi-hat, Step 15 »
+#41 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7dabc86dcc | project=p-839d84e8 no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT TARGET « Hi-hat, Step 15 pukulan, kekuatan 100 % » 27 x 22 dp (touch 48 x 48)
+#41 > touche 361 430
+#41 DOIGT drum_page_1 « 2 »
+#42 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 9719f72cfe | project=p-839d84e8 no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT TARGET « Kick, Step 9 pukulan, kekuatan 100 % » 27 x 22 dp (touch 48 x 48)
+#42 > touche 353 638
+#42 DOIGT cell_4_20 « Clap, Step 5 »
+#43 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 53aaa15040 | project=p-839d84e8 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 705 638
+#43 DOIGT cell_4_28 « Clap, Step 13 »
+#44 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 20bcb98307 | project=p-839d84e8 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 264 638
+#44 DOIGT cell_4_18 « Clap, Step 3 »
+#45 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cacdc6b5f5 | project=p-839d84e8 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT TARGET « Clap, Step 3 pukulan, kekuatan 100 % » 28 x 22 dp (touch 48 x 48)
+#45 > touche 264 638
+#45 DOIGT cell_4_18 « Clap, Step 3 »
+#46 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 20bcb98307 | project=p-839d84e8 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 264 674
+#46 DOIGT cell_5_18 « Hi-hat, Step 3 »
+#47 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 74236d8c9e | project=p-839d84e8 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 617 674
+#47 DOIGT cell_5_26 « Hi-hat, Step 11 »
+#48 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 9d71b4d494 | project=p-839d84e8 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 854 42
+#48 DOIGT top_play « Putar bagian ini »
+#49 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a94767cc8c | project=p-839d84e8 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > glisse 650 400 650 1150
+#49 DOIGT rien
+#50 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3dda23d741 | project=p-839d84e8 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > appui-long 123 420
+#50 DOIGT pad_4 « Clap »
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:library | MODE simple | EMPREINTE 650803ad5b | project=p-839d84e8 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#51 > retour
+#51 RETOUR
+#51 DIALOGUE 0.3 s
+#52 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3dda23d741 | project=p-839d84e8 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > glisse 20 1150 20 450
+#52 DOIGT rien
+#53 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3bd23e95f7 | project=p-839d84e8 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > glisse 20 1150 20 450
+#53 DOIGT rien
+#54 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b769d77ff2 | project=p-839d84e8 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 LAYOUT CONTRAST « Simbal » 1.97:1 (needs 4.5:1, 12 sp)
+#54 > touche 450 710
+#54 DOIGT pad_settings «  Pengaturan pad »
+#55 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 027d3f8039 | project=p-839d84e8 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT OVERLAP « Pad 5 · Clap » over the touchable « Tutup panel » (124 x 28 dp)
+#55 LAYOUT OVERLAP « Tutup » over the touchable « Tutup panel » (39 x 20 dp)
+#55 LAYOUT OVERLAP « Dengar sendiri » over the touchable « Tutup panel » (103 x 20 dp)
+#55 LAYOUT OVERLAP « Suara » over the touchable « Tutup panel » (39 x 20 dp)
+#55 LAYOUT OVERLAP « Clap » over the touchable « Tutup panel » (31 x 20 dp)
+#55 LAYOUT OVERLAP « Semua suara… » over the touchable « Tutup panel » (51 x 20 dp)
+#55 LAYOUT OVERLAP « Volume pad » over the touchable « Tutup panel » (78 x 20 dp)
+#55 LAYOUT OVERLAP « 80% » over the touchable « Tutup panel » (33 x 17 dp)
+#55 LAYOUT OVERLAP « Pan pad » over the touchable « Tutup panel » (54 x 20 dp)
+#55 LAYOUT OVERLAP « Tengah » over the touchable « Tutup panel » (51 x 17 dp)
+#55 LAYOUT OVERLAP « Mute pad ini » over the touchable « Tutup panel » (84 x 20 dp)
+#55 > touche 145 942
+#55 DOIGT pad_alone « Dengar “Clap” sendiri, berulang »
+#56 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE fdbdb2ee95 | project=p-839d84e8 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT OVERLAP « Stop » over the touchable « Tutup panel » (32 x 20 dp)
+#56 LAYOUT OVERLAP « Diputar berulang, sendirian: ganti suaranya untuk membandingkan. » over the touchable « Tutup panel » (408 x 18 dp)
+#56 > touche 92 900
+#56 DOIGT pad_alone « Stop »
+#57 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 027d3f8039 | project=p-839d84e8 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 111 1437
+#57 DOIGT pad_mute « Mute pad ini »
+#58 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 29e4baa45c | project=p-839d84e8 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT OVERLAP « Pad di-mute: sentuh untuk mendengarnya » over the touchable « Tutup panel » (287 x 20 dp)
+#58 > touche 809 855
+#58 DOIGT pad_sheet_close « Tutup »
+#59 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 9d4e84fd3d | project=p-839d84e8 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > glisse 20 300 20 1170
+#59 DOIGT rien
+#60 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a1cfa23bc4 | project=p-839d84e8 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > glisse 20 300 20 1170
+#60 DOIGT pad_12 « Simbal »
+#61 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3dda23d741 | project=p-839d84e8 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT CONTRAST « Clap » 1.76:1 (needs 4.5:1, 14 sp)
+#61 > touche 108 780
+#61 DOIGT kit_chip « Kit: Klasik »
+#62 ROUTE dialogue:kit_sheet | MODE simple | EMPREINTE 77722a3e87 | project=p-839d84e8 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 LAYOUT OVERLAP « Kit drum » over the touchable « Tutup panel » (91 x 28 dp)
+#62 LAYOUT OVERLAP « Sentuh kit: menggantikan suara 16 pad. Urungkan mengembalikannya. » over the touchable « Tutup panel » (426 x 18 dp)
+#62 LAYOUT OVERLAP « Di aplikasi » over the touchable « Tutup panel » (70 x 20 dp)
+#62 LAYOUT OVERLAP « Studio » over the touchable « Tutup panel » (43 x 20 dp)
+#62 LAYOUT OVERLAP « Klasik » over the touchable « Tutup panel » (43 x 20 dp)
+#62 LAYOUT OVERLAP « Trap (808) » over the touchable « Tutup panel » (72 x 20 dp)
+#62 LAYOUT OVERLAP « Drill (808) » over the touchable « Tutup panel » (67 x 20 dp)
+#62 LAYOUT OVERLAP « Drum & bass » over the touchable « Tutup panel » (85 x 20 dp)
+#62 LAYOUT OVERLAP « Kit lain: unduh pack di pustaka suara, atau bank instrumen di Suara › satu trek › Instrumen. » over the touchable « Tutup panel » (546 x 18 dp)
+#62 > touche 234 1197
+#62 DOIGT kit_choice_builtin:3 « Studio »
+#63 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8f98565cc9 | project=p-839d84e8 no tuto
+#63 SON Son : la musique du projet joue en boucle ; le pad « Kick » sonne.
+#63 LAYOUT OVERLAP « Proyekku 1 » over « Selesai: kit Studio di 16 pad » (82 x 19 dp)
+#63 LAYOUT OVERLAP « Tersimpan » over « Selesai: kit Studio di 16 pad » (66 x 18 dp)
+#63 LAYOUT OVERLAP « Proyekku 1 » over the touchable « Tutup » (84 x 19 dp)
+#63 LAYOUT OVERLAP « Tersimpan » over the touchable « Tutup » (66 x 18 dp)
+#63 LAYOUT CONTRAST « Batal » 3.63:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT LABEL « done_bar » touchable without text nor description
+#63 > touche 123 420
+#63 DOIGT pad_4 « Clap »
+#64 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6679e75adc | project=p-839d84e8 no tuto
+#64 SON Son : la musique du projet joue en boucle ; le pad « Clap » sonne.
+#64 > glisse 20 1150 20 200
+#64 DOIGT rien
+#65 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a122507139 | project=p-839d84e8 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 450 1022
+#65 DOIGT pad_settings «  Pengaturan pad »
+#66 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 29e4baa45c | project=p-839d84e8 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 > touche 200 1437
+#66 DOIGT pad_mute « Pad di-mute: sentuh untuk mendengarnya »
+#67 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 027d3f8039 | project=p-839d84e8 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 809 855
+#67 DOIGT pad_sheet_close « Tutup »
+#68 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 438659cde6 | project=p-839d84e8 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 855 114
+#68 DOIGT help_labels_button « Beri label layar »
+#68 AIDE help_labels_button
+#69 ROUTE help_labels | MODE simple | EMPREINTE 6dd658703a | project=p-839d84e8 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 LAYOUT OVERLAP « Tempo » over « Volume » (26 x 13 dp)
+#69 LAYOUT OVERLAP « Tempo » over the touchable « Ganti bagian » (43 x 18 dp)
+#69 LAYOUT OVERLAP « Bagian dan trek » over the touchable « Urungkan » (52 x 18 dp)
+#69 LAYOUT OVERLAP « Ritme » over the touchable « Ulangi » (34 x 18 dp)
+#69 LAYOUT OVERLAP « Putar, rekam » over the touchable « Stop Stop » (56 x 18 dp)
+#69 LAYOUT OVERLAP « Volume » over the touchable « Tempo: 120 ketukan per menit Ubah tempo » (41 x 18 dp)
+#69 LAYOUT OVERLAP « File atau video » over the touchable « Pilihan lain » (49 x 18 dp)
+#69 LAYOUT OVERLAP « Sembunyikan label » over the touchable « Buka Panduan diciutkan » (110 x 9 dp)
+#69 LAYOUT OVERLAP « 🐞 Laporkan bug » over the touchable « Buka Panduan diciutkan » (94 x 9 dp)
+#69 LAYOUT CONTRAST « Ritme » 3.62:1 (needs 4.5:1, 13 sp)
+#69 > touche 336 1199
+#69 DOIGT help_labels_hide « Sembunyikan label »
+#69 AIDE help_labels_hide
+#70 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 438659cde6 | project=p-839d84e8 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 776 1293
+#70 DOIGT thumb_more « Pilihan lain »
+#71 ROUTE plus | MODE simple | EMPREINTE 5ebd56d919 | project=p-839d84e8 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 450 819
+#71 DOIGT tool_Aide « Bantuan »
+#72 ROUTE help_page | MODE simple | EMPREINTE 988571afca | project=p-839d84e8 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 450 546
+#72 DOIGT help_guide « Lihat lagi tur singkat »
+#72 AIDE help_guide
+#73 ROUTE dialogue:guide | MODE simple | EMPREINTE e058d7a1a5 | project=p-839d84e8 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 LAYOUT CONTRAST « Lewati » 1.69:1 (needs 4.5:1, 14 sp)
+#73 LAYOUT CONTRAST « Berikutnya » 1.69:1 (needs 4.5:1, 14 sp)
+#73 > touche 778 874
+#73 DOIGT guide_next « Berikutnya »
+#74 ROUTE dialogue:guide | MODE simple | EMPREINTE 78bac050fa | project=p-839d84e8 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT CONTRAST « ● Rekam: yang kamu mainkan (keyboard, pad, keyboard MIDI) ditulis sesuai irama. » 1.92:1 (needs 4.5:1, 16 sp)
+#74 LAYOUT CONTRAST « Lewati » 1.74:1 (needs 4.5:1, 14 sp)
+#74 LAYOUT CONTRAST « Kembali » 1.74:1 (needs 4.5:1, 14 sp)
+#74 LAYOUT CONTRAST « Berikutnya » 1.74:1 (needs 4.5:1, 14 sp)
+#74 > touche 778 1009
+#74 DOIGT guide_next « Berikutnya »
+#75 ROUTE dialogue:guide | MODE simple | EMPREINTE 654a5dfff0 | project=p-839d84e8 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 LAYOUT CONTRAST « Laguku: bagian-bagian lagu, berurutan; sentuh salah satu untuk membukanya. » 3.13:1 (needs 4.5:1, 16 sp)
+#75 LAYOUT CONTRAST « Ritme: drum, kotak demi kotak. » 1.92:1 (needs 4.5:1, 16 sp)
+#75 LAYOUT CONTRAST « Keyboard: mainkan dan rekam melodimu, selalu di tangga nada. » 1.69:1 (needs 4.5:1, 16 sp)
+#75 > touche 778 982
+#75 DOIGT guide_next « Berikutnya »
+#76 ROUTE dialogue:guide | MODE simple | EMPREINTE 901ec8abe4 | project=p-839d84e8 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT CONTRAST « Di knob: geser ke atas atau bawah; ketuk dua kali untuk reset. » 2.50:1 (needs 4.5:1, 16 sp)
+#76 LAYOUT CONTRAST « Salah? ↶ memperbaiki semuanya, sebanyak yang kamu mau. » 1.49:1 (needs 4.5:1, 16 sp)
+#76 > touche 778 883
+#76 DOIGT guide_next « Berikutnya »
+#77 ROUTE dialogue:guide | MODE simple | EMPREINTE c27bf1f940 | project=p-839d84e8 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 LAYOUT CONTRAST « Tur ini bisa kamu temukan lagi di ⋮ › Bantuan. » 1.47:1 (needs 4.5:1, 16 sp)
+#77 > touche 779 883
+#77 DOIGT guide_next « Ayo mulai! »
+#78 ROUTE help_page | MODE simple | EMPREINTE bd4cc8af27 | project=p-839d84e8 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 633 1389
+#78 DOIGT tab_simple_Mix « Mix »
+#79 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 1346a3a85a | project=p-839d84e8 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT CONTRAST « Acid 303 » 4.38:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Output » 4.21:1 (needs 4.5:1, 13 sp)
+#79 > glisse 84 469 84 560
+#79 DOIGT mix_fader_0 « Volume Drum »
+#80 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9b000c2546 | project=p-839d84e8 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > tape 84 560 2 150
+#80 DOIGT mix_fader_0 « Volume Drum »
+#81 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 1346a3a85a | project=p-839d84e8 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 451 1389
+#81 DOIGT tab_simple_Clavier « Keyboard »
+#82 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE bb40db5e60 | project=p-839d84e8 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > glisse 600 1130 600 450
+#82 DOIGT rien
+#83 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ca85ad7d94 | project=p-839d84e8 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 85 1389
+#83 DOIGT tab_simple_Morceau « Laguku »
+#84 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c48d208932 | project=p-839d84e8 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 96 732
+#84 DOIGT add_part_0 « + A »
+#85 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2abdfedd81 | project=p-839d84e8 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 LAYOUT CONTRAST « + A » 4.02:1 (needs 4.5:1, 14 sp)
+#85 > touche 325 732
+#85 DOIGT add_part_new_copy « + Bagian baru (salinan A) »
+#86 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 59fad26dc6 | project=p-839d84e8 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT OVERLAP « LAGUNYA » over the touchable « Tempo: 120 ketukan per menit Ubah tempo » (65 x 4 dp)
+#86 LAYOUT OVERLAP « ? » over the touchable « Putar dari satu bagian » (7 x 4 dp)
+#86 > touche 445 1293
+#86 DOIGT thumb_play « Putar lagu »
+#87 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e92be95fe2 | project=p-839d84e8 no tuto
+#87 SON Son : le morceau joue (partie « A »).
+#87 LAYOUT CONTRAST « 2 birama  ·  main » 2.99:1 (needs 4.5:1, 14 sp)
+#87 > touche 815 1389
+#87 DOIGT tab_simple_Envoyer « Bagikan »
+#88 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 26fd156898 | project=p-839d84e8 no tuto
+#88 SON Son : le morceau joue (partie « A »).
+#88 > touche 450 1022
+#88 DOIGT share_go «   Bagikan »
+#89 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 1c7e1f5fd2 | project=p-839d84e8 no tuto
+#89 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#89 > retour
+#89 RETOUR
+#90 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE aadb0b70af | project=p-839d84e8 no tuto
+#90 SON Son : le morceau joue (partie « B »).
+#90 > touche 450 1022
+#90 DOIGT share_go «   Bagikan »
+#91 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 6dc6914fb1 | project=p-839d84e8 no tuto
+#91 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#91 > attends 20
+#91 PARTAGE Laguku-lagu-20261222-145647.m4a
+#92 ROUTE dialogue:« Bagikan laguku · Laguku-lagu-2 » | MODE simple | EMPREINTE 248b8d8175 | project=p-839d84e8 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 450 644
+#92 DOIGT vue « WhatsApp »
+#93 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 55bf170e9a | project=p-839d84e8 no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT CONTRAST « File M4A: ringan, bisa diputar di semua perangkat. » 2.34:1 (needs 4.5:1, 13 sp)
+#93 > touche 790 904
+#93 DOIGT share_bilan_ok « OK »
+#94 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 98ea0801a9 | project=p-839d84e8 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 450 1022
+#94 DOIGT share_go «   Bagikan »
+#95 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 6dc6914fb1 | project=p-839d84e8 no tuto
+#95 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#95 > retour
+#95 RETOUR
+#96 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 98ea0801a9 | project=p-839d84e8 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 451 1389
+#96 DOIGT tab_simple_Clavier « Keyboard »
+#97 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 97826db8fa | project=p-839d84e8 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 217 354
+#97 DOIGT help_Keyboard « Apa itu “Keyboard”? »
+#97 AIDE help_Keyboard
+#98 ROUTE dialogue:« Keyboard » | MODE simple | EMPREINTE dc9b5ef954 | project=p-839d84e8 no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT CONTRAST « Oke, paham » 2.07:1 (needs 4.5:1, 14 sp)
+#98 > touche 607 823
+#98 DOIGT #10280 « Oke, paham »
+#99 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 97826db8fa | project=p-839d84e8 no tuto
+#99 SON Son : rien ne joue.
+#99 > glisse 600 650 600 1100
+#99 DOIGT key_76 « E 5 »
+#100 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1ef2a1c5a8 | project=p-839d84e8 no tuto
+#100 SON Son : 1 note du synthé.
+#100 > touche 217 354
+#100 DOIGT mode_notes « Not »
+#101 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d512ffcf51 | project=p-839d84e8 no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#101 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#101 > touche 250 1095
+#101 DOIGT rien
+#102 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c1c0752995 | project=p-839d84e8 no tuto
+#102 SON Son : 1 note du synthé.
+#102 > appui-long 250 1095
+#102 DOIGT rien
+#103 ROUTE dialogue:roll_note_menu | MODE simple | EMPREINTE fd7a5e6d6b | project=p-839d84e8 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT CONTRAST « Hapus not » 3.42:1 (needs 4.5:1, 14 sp)
+#103 > retour
+#103 RETOUR
+#104 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 66f94c259e | project=p-839d84e8 no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT CONTRAST « − » 4.44:1 (needs 4.5:1, 14 sp)
+#104 LAYOUT CONTRAST « + » 4.44:1 (needs 4.5:1, 14 sp)
+#104 LAYOUT CONTRAST « Hapus » 3.48:1 (needs 4.5:1, 14 sp)
+#104 LAYOUT CONTRAST « 1 » 3.62:1 (needs 4.5:1, 14 sp)
+#104 > glisse 500 700 500 250
+#104 DOIGT rien
+#105 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8a8fa05ca5 | project=p-839d84e8 no tuto
+#105 SON Son : rien ne joue.
+#105 > appui-long 250 882
+#105 DOIGT rien
+#106 ROUTE dialogue:roll_note_menu | MODE simple | EMPREINTE e689f13288 | project=p-839d84e8 no tuto
+#106 SON Son : rien ne joue.
+#106 > retour
+#106 RETOUR
+#107 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8a8fa05ca5 | project=p-839d84e8 no tuto
+#107 SON Son : rien ne joue.
+#107 > glisse 500 680 500 200
+#107 DOIGT dans:synth « Humanize (ketukan lebih luwes) »
+#108 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a500ce4c48 | project=p-839d84e8 no tuto
+#108 SON Son : rien ne joue.
+#108 > glisse 880 1100 880 300
+#108 DOIGT rien
+#109 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5d5884ca4b | project=p-839d84e8 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 124 1293
+#109 DOIGT thumb_undo « Urungkan »
+#110 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7fe7b64994 | project=p-839d84e8 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 268 1389
+#110 DOIGT tab_simple_Rythme « Ritme »
+#111 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 456cc87bf4 | project=p-839d84e8 no tuto
+#111 SON Son : rien ne joue.
+#111 > fin
+#111 BENCH-VERDICT ok where=seat.fin
+#111 FIN : fin

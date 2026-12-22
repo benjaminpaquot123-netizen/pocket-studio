@@ -1,0 +1,71 @@
+Écran 4 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 158,42
+texte « Pro » @ 344,42
+bouton « A » ▾ @ 419,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Voz Micro » @ 206,183
+onglet « Remix Separar » @ 336,183
+bouton « Sinte » @ 459,183
+bouton «  Pista » + [coupé] @ 555,183
+image → @ 605,184
+texte « Parte: A » @ 61,243
+bouton « Kick » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Caja » @ 382,324
+bouton « Caja 2 » @ 529,324
+bouton « Clap » @ 87,414
+bouton « Hi-hat » @ 235,414
+bouton « Hi-hat abierto » @ 382,414
+bouton « Tom grave » @ 529,414
+bouton « Tom medio » @ 87,504
+bouton « Tom agudo » @ 235,504
+bouton « Rim » @ 382,504
+bouton « Cowbell » @ 529,504
+bouton « Platillo » @ 87,594
+bouton « Shaker » @ 235,594
+bouton « Conga » @ 382,594
+bouton « Zap » @ 529,594
+bouton « Kit: Clásico » ▾ @ 115,683
+texte « Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido. » @ 411,682
+bouton ● «  Grabar mis pads » @ 135,777
+bouton (horloge et flèche) «  Guardar lo que acabo de tocar » [désactivé] @ 480,777
+icône (chronomètre) «  1 » @ 307,777
+titre « PASOS: KICK » @ 154,890
+bouton « ? » @ 244,890
+bouton « Todos los pads » @ 471,891
+bouton « 1 » [état « vacío »] @ 73,978
+bouton [état « vacío »] @ 141,978
+bouton [état « vacío »] @ 208,977
+bouton [état « vacío »] @ 275,977
+bouton « 2 » [état « vacío »] @ 342,977
+bouton [état « vacío »] @ 409,977
+bouton [état « vacío »] @ 476,977
+bouton [état « vacío »] @ 543,977
+bouton « 3 » [coupé, état « vacío »] @ 73,1035
+bouton [coupé, état « vacío »] @ 141,1035
+bouton [coupé, état « vacío »] @ 208,1035
+bouton [coupé, état « vacío »] @ 275,1035
+bouton « 4 » [coupé, état « vacío »] @ 342,1035
+bouton [coupé, état « vacío »] @ 409,1035
+bouton [coupé, état « vacío »] @ 476,1035
+bouton [coupé, état « vacío »] @ 543,1035
+bouton (boussole) « Guía » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » [désactivé] @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ▶ « la canción » @ 348,1155
+texte « 120 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

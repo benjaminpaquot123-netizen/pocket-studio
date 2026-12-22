@@ -1,0 +1,8 @@
+Écran 111 (588x1278)
+icône ← «  Back » @ 66,36
+texte « Remix » @ 162,36
+titre « SPLIT A SONG » @ 160,135
+bouton « ? » @ 257,135
+texte « Pick a song from your device: the app splits it into drums, bass, vocals and the rest. It takes a few minutes; you can turn the screen off. » @ 294,214
+texte « 7 minutes max. The last 3 split songs are kept, plus any one of your songs uses. » @ 294,298
+bouton + «  Choose a song » @ 294,1227

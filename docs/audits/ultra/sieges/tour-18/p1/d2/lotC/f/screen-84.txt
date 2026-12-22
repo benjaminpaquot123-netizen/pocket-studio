@@ -1,0 +1,39 @@
+Écran 84 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A loop birama 2/2 » [désactivé] @ 256,114
+bouton « ? » @ 855,114
+titre « TREKKU » @ 107,204
+texte « Ketuk nama trek untuk mengganti suaranya; ▶ untuk mendengarnya sendiri. » @ 388,247
+bouton « Drum Ganti suara » › @ 295,315
+bouton ▶ « Dengar sendiri » @ 667,315
+icône (curseurs) @ 822,315
+bouton « Synth Ganti suara » › @ 295,425
+bouton ▶ « Dengar sendiri » @ 667,425
+icône (curseurs) @ 822,425
+titre « LAGUNYA » @ 136,554
+bouton « ? » @ 208,554
+texte « Garis waktu menyusun bagianmu secara berurutan, masing-masing dengan panjangnya dalam birama. Tambahkan secara berurutan. » @ 450,615
+texte « Tambah: » @ 85,669
+bouton « + Bagian baru (salinan A) » @ 325,732
+bouton « + Bagian baru kosong » @ 648,732
+bouton « + A » @ 96,732
+bouton (barres de son) «   Yang main di lagu » @ 450,816
+bouton (boussole) « Panduan  · Tambah bass 20 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ■ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

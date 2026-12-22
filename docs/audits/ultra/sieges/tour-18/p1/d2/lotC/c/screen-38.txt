@@ -1,0 +1,41 @@
+Écran 38 (1035x1243)
+texte « Trocar o som » @ 113,147
+texte « Fechar » @ 945,160
+texte « o pad B7 » @ 77,178
+onglet (éclair) « Stabs e hoovers » [sélectionné] @ 153,235
+onglet ◎ « Kicks » @ 344,235
+onglet ○ « Caixas » @ 487,235
+onglet (main) « Claps » @ 630,235
+onglet (points en rond) « Hi-hats fechados » @ 828,235
+onglet « Hi-hats abertos » (points en rond) [coupé] @ 980,235
+icône ← @ 72,310
+texte « Outros » @ 553,310
+bouton (éclair) « Stab 1 Seleção Reggaeton e afro » @ 517,406
+icône ▶ @ 758,406
+icône ☆ @ 830,406
+bouton « Usar » @ 926,406
+bouton (éclair) « Stab 1 Seleção Synthwave » @ 517,514
+icône ▶ @ 758,514
+icône ☆ @ 830,514
+bouton « Usar » @ 926,514
+bouton (éclair) « Stab 6 Acid techno » @ 517,622
+icône ▶ @ 758,622
+icône ☆ @ 830,622
+bouton « Usar » @ 926,622
+bouton (éclair) « Stab 4 Gabber » @ 517,730
+icône ▶ @ 758,730
+icône ☆ @ 830,730
+bouton « Usar » @ 926,730
+bouton (éclair) « Stab 10 Techno retrô » @ 517,838
+icône ▶ @ 758,838
+icône ☆ @ 830,838
+bouton « Usar » @ 926,838
+bouton (éclair) « Stab 1 Seleção Techno » @ 517,946
+icône ▶ @ 758,946
+icône ☆ @ 830,946
+bouton « Usar » @ 926,946
+bouton (éclair) « Stab 1 Seleção Drill » @ 517,1054
+icône ▶ @ 758,1054
+icône ☆ @ 830,1054
+bouton « Usar » @ 926,1054
+bouton « Stab 1 Seleção Trap » (éclair) [coupé] @ 517,1116

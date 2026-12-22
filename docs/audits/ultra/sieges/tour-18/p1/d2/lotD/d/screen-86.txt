@@ -1,0 +1,47 @@
+Écran 86 (616x1371)
+icône − @ 135,48
+texte « 120 Tempo » @ 210,48
+icône + @ 285,48
+bouton ▶ @ 375,48
+texte « REC » @ 462,48
+icône (carré dans un rond) « Tout couper » @ 551,48
+icône ← @ 45,48
+texte « Touche : jouer · appui long : changer » @ 188,135
+icône − [désactivé] @ 459,135
+icône + @ 565,135
+texte « Pads » @ 396,135
+texte « 12 » @ 512,135
+icône ◎ @ 109,515
+texte « Batterie 1 » @ 109,521
+texte « 1 temps » @ 109,549
+icône ◎ @ 308,515
+texte « Batterie 2 » @ 309,521
+texte « 1 temps » @ 309,549
+icône ◎ @ 507,515
+texte « Batterie 3 » @ 507,521
+texte « 1 temps » @ 507,549
+icône (tête qui parle) @ 109,714
+texte « Voix 1 » @ 109,720
+texte « 1 mes. » @ 110,748
+dessin « Pad 5 · vide » @ 308,714
+texte « + » @ 309,715
+dessin « Pad 6 · vide » @ 507,714
+texte « + » @ 508,715
+dessin « Pad 7 · vide » @ 109,913
+texte « + » @ 110,914
+dessin « Pad 8 · vide » @ 308,913
+texte « + » @ 309,914
+dessin « Pad 9 · vide » @ 507,913
+texte « + » @ 508,914
+icône ◎ @ 109,1112
+texte « Batterie 4 » @ 109,1118
+texte « 1 temps » @ 109,1146
+dessin « Pad 11 · vide » @ 308,1112
+texte « + » @ 309,1113
+dessin « Pad 12 · vide » @ 507,1112
+texte « + » @ 508,1113
+bouton (curseurs) « Effets live » ⌃ @ 308,1260
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

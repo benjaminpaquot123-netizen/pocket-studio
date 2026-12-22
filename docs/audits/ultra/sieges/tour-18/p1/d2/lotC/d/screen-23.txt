@@ -1,0 +1,24 @@
+Écran 23 (588x1278)
+dessin @ 294,36
+texte « Sonido de: Lead » @ 153,108
+texte « Cerrar » @ 513,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 294,186
+icône ← @ 60,264
+texte « Teclados » @ 330,264
+bouton (touches de piano) (créneaux) « Órgano Cuadrado · sostenido » @ 294,355
+bouton (touches de piano) (zigzag) « Piano eléctrico Triángulo · sostenido » [sélectionné] @ 294,454
+bouton (dé) « Al azar » @ 156,552
+bouton ★ « Guardar este sonido » @ 432,552
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 294,633
+titre « INSTRUMENTOS REALES » @ 167,687
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 294,751
+bouton (touches de piano) « Piano de cola Un piano de cola real, grabado nota a nota » [sélectionné] @ 294,853
+icône ▶ @ 516,853
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 294,962
+icône ▶ @ 516,962
+bouton (vagues) « Cuerdas Para descargar: 9 MB » @ 294,1070
+icône ▶ @ 516,1070
+bouton (vagues) « Cuerdas pizzicato Las cuerdas pulsadas, cortas » @ 294,1178
+icône ■ @ 516,1178
+bouton (mégaphone) « Metales Para descargar: 6 MB » [coupé] @ 294,1258
+icône ▶ [coupé] @ 516,1267

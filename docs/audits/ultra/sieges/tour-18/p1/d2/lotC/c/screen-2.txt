@@ -1,0 +1,15 @@
+Écran 2 (1035x1243)
+bouton ⌄ « 🇧🇷   Português (Brasil) » [coupé] @ 787,10
+texte « BenStudio » @ 310,74
+texte « Seu estúdio de música, no seu bolso. » @ 390,119
+texte « Bem-vindo! Faça sua música no seu aparelho. Por onde vamos começar? » @ 518,176
+bouton (étincelles) « Faça uma música pra mim O app compõe, você escuta e muda. » @ 518,296
+bouton (chapeau de diplômé) « Estou aprendendo Você faz a música inteira sozinho, passo a passo: eu explico e confiro. » @ 518,476
+bouton (casque) « Ouvir uma demo Uma música já pronta, para descobrir o que dá para fazer. » @ 518,641
+bouton + « Começar do zero Ainda sem notas: uma bateria e um sintetizador esperam as suas. » @ 518,791
+bouton (tête qui parle) « Extrair a voz de uma música Escolha uma música do celular: o app separa a voz, a bateria, o baixo e o resto. » @ 518,956
+bouton (grille de pads) « Pad Live NOVO Pads prontos para tocar, seus sons, efeitos live. Já sai som na hora. » → [coupé] @ 518,1120
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentários » @ 385,1213

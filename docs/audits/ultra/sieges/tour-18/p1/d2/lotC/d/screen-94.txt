@@ -1,0 +1,14 @@
+Écran 94 (588x1278)
+dessin @ 294,480
+texte « Capas de: 808 » @ 139,537
+bouton ▶ @ 427,564
+texte « Cerrar » @ 513,564
+texte « Hasta 4 sonidos que tocan las mismas notas, cada uno en su sitio. » @ 207,585
+titre « SONIDO DE LA PISTA » @ 179,672
+texte « 808 » @ 294,720
+titre « AÑADIR UNA CAPA » @ 168,822
+texte « ¿Qué falta? » @ 104,867
+texte « + Sub Un grave limpio y centrado, bajo el resto » @ 294,930
+texte « + Cuerpo Más cuerpo, en los medios » @ 294,1014
+texte « + Attack Más chasquido al inicio de las notas » @ 294,1098
+texte « + Aire Más aire, una octava por encima » @ 294,1182

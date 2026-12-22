@@ -1,0 +1,64 @@
+Écran 96 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » [coupé] @ 81,186
+onglet « Remix Ayrıştır » @ 214,186
+bouton « Kare lead Otobüs lead » ⋮ @ 386,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » [coupé] @ 308,288
+bouton « ✏ Çiz » [sélectionné] @ 97,382
+bouton « ⬚ Seç » @ 215,382
+bouton « Tümünü gör » @ 366,382
+texte « − » [coupé] @ 571,382
+texte «   Yakınlaştır » @ 515,382
+texte « − » @ 155,463
+texte « 4 ölçü » @ 231,463
+texte « + » @ 307,463
+bouton « 1/16 » @ 467,463
+bouton « 1/8 » [coupé, sélectionné] @ 547,463
+texte « Döngü » @ 72,463
+texte «   Nota » @ 387,463
+texte « 4. ölçüye yapıştır » @ 467,544
+texte « Kopyalandı: 1 nota (Kare lead · A) » @ 196,544
+bouton « Akorlar » @ 104,625
+bouton « Hayalet bas » @ 254,625
+texte « Ritimde %50 » @ 426,625
+texte « %100 » [coupé] @ 544,625
+texte « ölçü » @ 69,682
+bouton « 1 » @ 156,694
+bouton « 2 » @ 276,694
+bouton « 3 » @ 396,694
+bouton « 4 » @ 516,694
+dessin « Mi4 » @ 69,753
+dessin « Mi♭4 » @ 69,805
+dessin « Re4 » @ 69,857
+dessin « Re♭4 » @ 69,909
+texte « Do4 » @ 69,961
+dessin « Si3 » @ 69,1013
+dessin « Si♭3 » @ 69,1065
+dessin « La3 » [coupé] @ 69,1105
+dessin « Nota ızgarası: 12 nota » [coupé] @ 335,923
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 132,1155
+icône ↷ « Yinele » [désactivé] @ 205,1155
+bouton ▶ « şarkı » @ 284,1155
+texte « 120 Tempo » @ 374,1155
+icône (trois points reliés) « Paylaş » @ 458,1155
+icône (boussole) « Rehber 30 % » [état « daraltıldı »] @ 552,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

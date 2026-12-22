@@ -1,0 +1,32 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « Trap Guardado » @ 183,42
+texte « Pro » @ 394,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Estribillo en bucle 1/8 » ▾ @ 232,114
+bouton (flèches en boucle) « Bucle » [allumé, état « activado »] @ 436,114
+bouton « ? » @ 543,114
+bouton (maison) « Inicio Continuar, nueva canción, Remix… » › @ 294,210
+bouton (dossier ouvert) « Mis proyectos Abrir, crear, duplicar, compartir una canción » › @ 294,321
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 294,438
+bouton (? dans un rond) « Ayuda Visita rápida, la Guía, el glosario » › @ 294,549
+bouton (drapeau) « Mi primera canción, con la Guía Sus primeras tarjetas, del estilo a compartir » › @ 294,660
+bouton (livre ouvert) « Las palabras de la música, para escuchar Cada palabra con un ejemplo sonoro » › @ 294,778
+bouton (roue dentée) « Ajustes Idioma, tema, tamaño, sonido, modo simple » › @ 294,897
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 32 % » ⌃ [état « plegado »] @ 294,990
+icône (dossier ouvert) « Canciones » @ 51,1062
+icône ↶ « Deshacer » @ 151,1062
+icône ↷ « Rehacer » [désactivé] @ 241,1062
+bouton ▶ « la canción » @ 334,1062
+texte « 140 Tempo » @ 433,1062
+icône (trois points reliés) « Compartir » @ 531,1062
+onglet (ligne brisée et points) « Estructura » @ 54,1158
+onglet (touches de piano) « Sonidos » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Más » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentarios » @ 162,1248

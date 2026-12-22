@@ -1,0 +1,47 @@
+Écran 71 (616x1371)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône « A mesure 1/1 » ▾ @ 248,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Ma voix » @ 262,180
+icône « Partie : A » ▾ @ 82,252
+bouton « Garder la sélection » [désactivé] @ 175,317
+bouton « Volume au max » @ 432,317
+bouton « À l'envers » [coupé] @ 565,317
+bouton (marque-page et +) «  Garder dans ma bibliothèque » @ 308,400
+texte « Où elle joue » @ 100,463
+bouton « Tout le morceau » [sélectionné] @ 149,526
+bouton « La partie A » @ 344,526
+bouton « Toutes les parties » [coupé] @ 503,526
+texte « Ta prise commence dans la partie 1. A, mesure 2 (mesure 2 du morceau). » @ 308,604
+texte « Commence à la mesure du morceau » @ 200,682
+bouton « − » @ 411,682
+bouton « + » [désactivé] @ 530,682
+texte « 2 » @ 471,682
+texte « Mettre au début de » @ 129,743
+bouton « 1. A » @ 85,805
+bouton « ▶ Depuis ma prise » @ 174,889
+texte « Refaire un passage » @ 137,952
+bouton « − » [désactivé] @ 377,1015
+bouton « + » @ 530,1015
+texte « de la mesure » @ 183,1015
+texte « 1 » @ 454,1015
+bouton (boussole) « Guide  · Ajoute une basse 20 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

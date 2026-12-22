@@ -1,0 +1,70 @@
+Écran 2 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Davul 16 pad » [sélectionné] @ 71,183
+onglet « Acid 303 Asit döngü » @ 219,183
+onglet « Vokal Mikrofon » @ 379,183
+onglet « Remix Ayrıştır » @ 523,183
+image → @ 605,184
+texte « Bölüm: A » @ 66,243
+bouton « Kick » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Trampet » @ 382,324
+bouton « Trampet 2 » @ 529,324
+bouton « Clap » @ 87,414
+bouton « Hi-hat » @ 235,414
+bouton « Açık hi-hat » @ 382,414
+bouton « Pes tom » @ 529,414
+bouton « Orta tom » @ 87,504
+bouton « Tiz tom » @ 235,504
+bouton « Rim » @ 382,504
+bouton « Cowbell » @ 529,504
+bouton « Zil » @ 87,594
+bouton « Shaker » @ 235,594
+bouton « Conga » @ 382,594
+bouton « Zap » @ 529,594
+bouton « Kit: Klasik » ▾ @ 108,678
+texte « Pad'ler ses çıkarır, kutular vuruşları saklar. Uzun bas: sesi değiştir. » @ 404,678
+bouton ● «  Pad'lerimi kaydet » @ 135,768
+icône (chronomètre) «  1 » @ 307,768
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » [désactivé] @ 480,768
+titre « ADIMLAR: KİCK » @ 166,881
+bouton « ? » @ 269,881
+bouton « Tüm pad'ler » @ 488,882
+bouton « 1 » [état « vuruş, güç %100 »] @ 73,969
+bouton [état « boş »] @ 141,969
+bouton [état « boş »] @ 208,968
+bouton [état « boş »] @ 275,968
+bouton « 2 » [état « vuruş, güç %100 »] @ 342,968
+bouton [état « boş »] @ 409,968
+bouton [état « boş »] @ 476,968
+bouton [état « boş »] @ 543,968
+bouton « 3 » [coupé, état « vuruş, güç %100 »] @ 73,1030
+bouton [coupé, état « boş »] @ 141,1030
+bouton [coupé, état « boş »] @ 208,1030
+bouton [coupé, état « boş »] @ 275,1030
+bouton « 4 » [coupé, état « vuruş, güç %100 »] @ 342,1030
+bouton [coupé, état « boş »] @ 409,1030
+bouton [coupé, état « boş »] @ 476,1030
+bouton [coupé, état « boş »] @ 543,1030
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 308,1083
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » [désactivé] @ 152,1155
+icône ↷ « Yinele » [désactivé] @ 249,1155
+bouton ▶ « şarkı » @ 347,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Paylaş » @ 554,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

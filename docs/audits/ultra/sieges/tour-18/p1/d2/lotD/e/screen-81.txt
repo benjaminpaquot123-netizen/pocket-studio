@@ -1,0 +1,20 @@
+Écran 81 (616x1371)
+dessin @ 308,36
+texte « Sonido de: Melodía » @ 177,108
+texte « Cerrar » @ 541,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 300,172
+champ (loupe) « Buscar un sonido (caja, conga, sirena…) » contenu «  » @ 308,261
+bouton (dossier) « Favoritos 1 sonido » › @ 308,376
+bouton (vagues) « Bajos 16 sonidos » › @ 308,475
+bouton (éclair) « Leads 6 sonidos » › @ 308,574
+bouton (nuage) « Pads 4 sonidos » › @ 308,673
+bouton (points épars) « Pluck 4 sonidos » › @ 308,772
+bouton (touches de piano) « Teclados 2 sonidos » › @ 308,871
+bouton (étincelles) « Efectos 2 sonidos » › @ 308,970
+bouton (dé) « Al azar » @ 163,1068
+bouton ★ « Ya está en tus favoritos » @ 453,1068
+texte « Renombrar “Lead raro” » @ 308,1158
+titre « INSTRUMENTOS REALES » @ 167,1221
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 308,1272
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » [coupé] @ 308,1341
+icône ▶ [coupé] @ 544,1350

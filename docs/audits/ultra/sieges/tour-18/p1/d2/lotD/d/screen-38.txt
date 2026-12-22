@@ -1,0 +1,60 @@
+Écran 38 (616x1371)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+texte « Découper la chanson » @ 246,253
+bouton « ? » @ 436,252
+bouton ▶ @ 556,267
+icône ← @ 42,267
+texte « Ma chanson préférée · 0:40 » @ 215,289
+bouton « ? » @ 208,354
+texte « Tout choisir » @ 518,354
+titre « TES BOUTS · 6 » @ 102,354
+bouton ▶ « Voix 1 0:03.0 » @ 111,456
+icône ☐ @ 168,435
+bouton ▶ « Voix 2 0:02.0 » @ 308,456
+icône ☑ [allumé] @ 365,435
+bouton ▶ « Voix 3 0:04.0 » @ 505,456
+icône ☐ @ 562,435
+bouton ▶ « Voix 4 0:03.0 » [coupé] @ 111,543
+icône ☐ [coupé] @ 168,543
+bouton ▶ « Voix 5 0:02.0 » [coupé] @ 308,543
+icône ☐ [coupé] @ 365,543
+bouton ▶ « Voix 6 0:04.0 » [coupé] @ 505,543
+icône ☐ [coupé] @ 562,543
+bouton ✂ « Attaques » ▾ @ 125,609
+bouton (aimant) « Au temps » ▾ @ 347,609
+bouton « ? » @ 484,609
+icône ↶ [désactivé] @ 562,609
+bouton « Voix » [sélectionné] @ 72,687
+bouton « Batterie » @ 208,687
+bouton « Basse » @ 353,687
+bouton « Reste » @ 488,687
+texte « « Voix 1 » est sur une nouvelle piste audio, à la mesure 1. » @ 221,792
+texte « Voir » @ 449,792
+texte « OK » @ 536,792
+texte « 1 bout choisi · 0:02 au total » @ 255,876
+texte « Retirer » @ 527,876
+bouton (quatre carrés) « Sur un pad » @ 123,969
+bouton (bandes empilées) « Dans le morceau » @ 308,969
+bouton (bandes) « Dans le Live » @ 493,969
+bouton (boussole) « Guide  · Ajoute une basse 14 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

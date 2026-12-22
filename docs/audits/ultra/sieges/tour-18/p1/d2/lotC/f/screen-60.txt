@@ -1,0 +1,314 @@
+Écran 60 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A loop birama 1/2 » [désactivé] @ 256,114
+bouton « ? » @ 855,114
+icône « Bagian: A » ▾ @ 83,180
+bouton « Simbal » @ 123,280
+bouton « Shaker » @ 341,280
+bouton « Conga » @ 559,280
+bouton « Zap » @ 777,280
+bouton « Kit: Klasik » ▾ @ 108,388
+bouton ● «  Rekam pad-ku » @ 351,388
+icône (chronomètre) «  2 » @ 546,388
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » [désactivé] @ 742,388
+titre « STEP: SEMUA PAD » @ 182,501
+bouton « ? » @ 300,501
+bouton « Semua pad » [sélectionné] @ 776,502
+texte « ◀ » @ 199,586
+texte « ▶ » [désactivé] @ 442,586
+texte « Birama » @ 76,587
+bouton « ? » @ 132,586
+bouton « 1 » @ 280,586
+bouton « 2 » [sélectionné] @ 361,586
+bouton « Ikuti » @ 534,586
+texte « Kick » @ 96,651
+bouton [sélectionné, état « pukulan, kekuatan 50 % »] @ 174,650
+bouton [état « kosong »] @ 219,650
+bouton [état « kosong »] @ 264,650
+bouton [état « kosong »] @ 309,650
+bouton [sélectionné, état « pukulan, kekuatan 50 % »] @ 353,650
+bouton [état « kosong »] @ 397,650
+bouton [état « kosong »] @ 441,650
+bouton [état « kosong »] @ 485,650
+bouton [sélectionné, état « pukulan, kekuatan 100 % »] @ 529,650
+bouton [état « kosong »] @ 573,650
+bouton [état « kosong »] @ 617,650
+bouton [état « kosong »] @ 661,650
+bouton [sélectionné, état « pukulan, kekuatan 50 % »] @ 705,650
+bouton [état « kosong »] @ 749,650
+bouton [état « kosong »] @ 793,650
+bouton [état « kosong »] @ 837,650
+texte « Kick 2 » @ 96,687
+bouton [état « kosong »] @ 174,686
+bouton [état « kosong »] @ 219,686
+bouton [état « kosong »] @ 264,686
+bouton [état « kosong »] @ 309,686
+bouton [état « kosong »] @ 353,686
+bouton [état « kosong »] @ 397,686
+bouton [état « kosong »] @ 441,686
+bouton [état « kosong »] @ 485,686
+bouton [état « kosong »] @ 529,686
+bouton [état « kosong »] @ 573,686
+bouton [état « kosong »] @ 617,686
+bouton [état « kosong »] @ 661,686
+bouton [état « kosong »] @ 705,686
+bouton [état « kosong »] @ 749,686
+bouton [état « kosong »] @ 793,686
+bouton [état « kosong »] @ 837,686
+texte « Snare » @ 96,723
+bouton [état « kosong »] @ 174,722
+bouton [état « kosong »] @ 219,722
+bouton [état « kosong »] @ 264,722
+bouton [état « kosong »] @ 309,722
+bouton [état « kosong »] @ 353,722
+bouton [état « kosong »] @ 397,722
+bouton [état « kosong »] @ 441,722
+bouton [état « kosong »] @ 485,722
+bouton [état « kosong »] @ 529,722
+bouton [état « kosong »] @ 573,722
+bouton [état « kosong »] @ 617,722
+bouton [état « kosong »] @ 661,722
+bouton [état « kosong »] @ 705,722
+bouton [état « kosong »] @ 749,722
+bouton [état « kosong »] @ 793,722
+bouton [état « kosong »] @ 837,722
+texte « Snare 2 » @ 96,759
+bouton [état « kosong »] @ 174,758
+bouton [état « kosong »] @ 219,758
+bouton [état « kosong »] @ 264,758
+bouton [état « kosong »] @ 309,758
+bouton [état « kosong »] @ 353,758
+bouton [état « kosong »] @ 397,758
+bouton [état « kosong »] @ 441,758
+bouton [état « kosong »] @ 485,758
+bouton [état « kosong »] @ 529,758
+bouton [état « kosong »] @ 573,758
+bouton [état « kosong »] @ 617,758
+bouton [état « kosong »] @ 661,758
+bouton [état « kosong »] @ 705,758
+bouton [état « kosong »] @ 749,758
+bouton [état « kosong »] @ 793,758
+bouton [état « kosong »] @ 837,758
+texte « Clap » @ 96,795
+bouton [état « kosong »] @ 174,794
+bouton [état « kosong »] @ 219,794
+bouton [état « kosong »] @ 264,794
+bouton [état « kosong »] @ 309,794
+bouton [sélectionné, état « pukulan, kekuatan 100 % »] @ 353,794
+bouton [état « kosong »] @ 397,794
+bouton [état « kosong »] @ 441,794
+bouton [état « kosong »] @ 485,794
+bouton [état « kosong »] @ 529,794
+bouton [état « kosong »] @ 573,794
+bouton [état « kosong »] @ 617,794
+bouton [état « kosong »] @ 661,794
+bouton [sélectionné, état « pukulan, kekuatan 100 % »] @ 705,794
+bouton [état « kosong »] @ 749,794
+bouton [état « kosong »] @ 793,794
+bouton [état « kosong »] @ 837,794
+texte « Hi-hat » @ 96,831
+bouton [état « kosong »] @ 174,830
+bouton [état « kosong »] @ 219,830
+bouton [sélectionné, état « pukulan, kekuatan 100 % »] @ 264,830
+bouton [état « kosong »] @ 309,830
+bouton [état « kosong »] @ 353,830
+bouton [état « kosong »] @ 397,830
+bouton [état « kosong »] @ 441,830
+bouton [état « kosong »] @ 485,830
+bouton [état « kosong »] @ 529,830
+bouton [état « kosong »] @ 573,830
+bouton [sélectionné, état « pukulan, kekuatan 100 % »] @ 617,830
+bouton [état « kosong »] @ 661,830
+bouton [état « kosong »] @ 705,830
+bouton [état « kosong »] @ 749,830
+bouton [état « kosong »] @ 793,830
+bouton [état « kosong »] @ 837,830
+texte « Hi-hat terbuka » @ 96,867
+bouton [état « kosong »] @ 174,866
+bouton [état « kosong »] @ 219,866
+bouton [état « kosong »] @ 264,866
+bouton [état « kosong »] @ 309,866
+bouton [état « kosong »] @ 353,866
+bouton [état « kosong »] @ 397,866
+bouton [état « kosong »] @ 441,866
+bouton [état « kosong »] @ 485,866
+bouton [état « kosong »] @ 529,866
+bouton [état « kosong »] @ 573,866
+bouton [état « kosong »] @ 617,866
+bouton [état « kosong »] @ 661,866
+bouton [état « kosong »] @ 705,866
+bouton [état « kosong »] @ 749,866
+bouton [état « kosong »] @ 793,866
+bouton [état « kosong »] @ 837,866
+texte « Tom rendah » @ 96,903
+bouton [état « kosong »] @ 174,902
+bouton [état « kosong »] @ 219,902
+bouton [état « kosong »] @ 264,902
+bouton [état « kosong »] @ 309,902
+bouton [état « kosong »] @ 353,902
+bouton [état « kosong »] @ 397,902
+bouton [état « kosong »] @ 441,902
+bouton [état « kosong »] @ 485,902
+bouton [état « kosong »] @ 529,902
+bouton [état « kosong »] @ 573,902
+bouton [état « kosong »] @ 617,902
+bouton [état « kosong »] @ 661,902
+bouton [état « kosong »] @ 705,902
+bouton [état « kosong »] @ 749,902
+bouton [état « kosong »] @ 793,902
+bouton [état « kosong »] @ 837,902
+texte « Tom tengah » @ 96,939
+bouton [état « kosong »] @ 174,938
+bouton [état « kosong »] @ 219,938
+bouton [état « kosong »] @ 264,938
+bouton [état « kosong »] @ 309,938
+bouton [état « kosong »] @ 353,938
+bouton [état « kosong »] @ 397,938
+bouton [état « kosong »] @ 441,938
+bouton [état « kosong »] @ 485,938
+bouton [état « kosong »] @ 529,938
+bouton [état « kosong »] @ 573,938
+bouton [état « kosong »] @ 617,938
+bouton [état « kosong »] @ 661,938
+bouton [état « kosong »] @ 705,938
+bouton [état « kosong »] @ 749,938
+bouton [état « kosong »] @ 793,938
+bouton [état « kosong »] @ 837,938
+texte « Tom tinggi » @ 96,975
+bouton [état « kosong »] @ 174,974
+bouton [état « kosong »] @ 219,974
+bouton [état « kosong »] @ 264,974
+bouton [état « kosong »] @ 309,974
+bouton [état « kosong »] @ 353,974
+bouton [état « kosong »] @ 397,974
+bouton [état « kosong »] @ 441,974
+bouton [état « kosong »] @ 485,974
+bouton [état « kosong »] @ 529,974
+bouton [état « kosong »] @ 573,974
+bouton [état « kosong »] @ 617,974
+bouton [état « kosong »] @ 661,974
+bouton [état « kosong »] @ 705,974
+bouton [état « kosong »] @ 749,974
+bouton [état « kosong »] @ 793,974
+bouton [état « kosong »] @ 837,974
+texte « Rim » @ 96,1011
+bouton [état « kosong »] @ 174,1010
+bouton [état « kosong »] @ 219,1010
+bouton [état « kosong »] @ 264,1010
+bouton [état « kosong »] @ 309,1010
+bouton [état « kosong »] @ 353,1010
+bouton [état « kosong »] @ 397,1010
+bouton [état « kosong »] @ 441,1010
+bouton [état « kosong »] @ 485,1010
+bouton [état « kosong »] @ 529,1010
+bouton [état « kosong »] @ 573,1010
+bouton [état « kosong »] @ 617,1010
+bouton [état « kosong »] @ 661,1010
+bouton [état « kosong »] @ 705,1010
+bouton [état « kosong »] @ 749,1010
+bouton [état « kosong »] @ 793,1010
+bouton [état « kosong »] @ 837,1010
+texte « Cowbell » @ 96,1047
+bouton [état « kosong »] @ 174,1046
+bouton [état « kosong »] @ 219,1046
+bouton [état « kosong »] @ 264,1046
+bouton [état « kosong »] @ 309,1046
+bouton [état « kosong »] @ 353,1046
+bouton [état « kosong »] @ 397,1046
+bouton [état « kosong »] @ 441,1046
+bouton [état « kosong »] @ 485,1046
+bouton [état « kosong »] @ 529,1046
+bouton [état « kosong »] @ 573,1046
+bouton [état « kosong »] @ 617,1046
+bouton [état « kosong »] @ 661,1046
+bouton [état « kosong »] @ 705,1046
+bouton [état « kosong »] @ 749,1046
+bouton [état « kosong »] @ 793,1046
+bouton [état « kosong »] @ 837,1046
+texte « Simbal » @ 96,1083
+bouton [état « kosong »] @ 174,1082
+bouton [état « kosong »] @ 219,1082
+bouton [état « kosong »] @ 264,1082
+bouton [état « kosong »] @ 309,1082
+bouton [état « kosong »] @ 353,1082
+bouton [état « kosong »] @ 397,1082
+bouton [état « kosong »] @ 441,1082
+bouton [état « kosong »] @ 485,1082
+bouton [état « kosong »] @ 529,1082
+bouton [état « kosong »] @ 573,1082
+bouton [état « kosong »] @ 617,1082
+bouton [état « kosong »] @ 661,1082
+bouton [état « kosong »] @ 705,1082
+bouton [état « kosong »] @ 749,1082
+bouton [état « kosong »] @ 793,1082
+bouton [état « kosong »] @ 837,1082
+texte « Shaker » @ 96,1119
+bouton [état « kosong »] @ 174,1118
+bouton [état « kosong »] @ 219,1118
+bouton [état « kosong »] @ 264,1118
+bouton [état « kosong »] @ 309,1118
+bouton [état « kosong »] @ 353,1118
+bouton [état « kosong »] @ 397,1118
+bouton [état « kosong »] @ 441,1118
+bouton [état « kosong »] @ 485,1118
+bouton [état « kosong »] @ 529,1118
+bouton [état « kosong »] @ 573,1118
+bouton [état « kosong »] @ 617,1118
+bouton [état « kosong »] @ 661,1118
+bouton [état « kosong »] @ 705,1118
+bouton [état « kosong »] @ 749,1118
+bouton [état « kosong »] @ 793,1118
+bouton [état « kosong »] @ 837,1118
+texte « Conga » @ 96,1155
+bouton [état « kosong »] @ 174,1154
+bouton [état « kosong »] @ 219,1154
+bouton [état « kosong »] @ 264,1154
+bouton [état « kosong »] @ 309,1154
+bouton [état « kosong »] @ 353,1154
+bouton [état « kosong »] @ 397,1154
+bouton [état « kosong »] @ 441,1154
+bouton [état « kosong »] @ 485,1154
+bouton [état « kosong »] @ 529,1154
+bouton [état « kosong »] @ 573,1154
+bouton [état « kosong »] @ 617,1154
+bouton [état « kosong »] @ 661,1154
+bouton [état « kosong »] @ 705,1154
+bouton [état « kosong »] @ 749,1154
+bouton [état « kosong »] @ 793,1154
+bouton [état « kosong »] @ 837,1154
+texte « Zap » [coupé] @ 96,1182
+bouton [coupé, état « kosong »] @ 174,1179
+bouton [coupé, état « kosong »] @ 219,1179
+bouton [coupé, état « kosong »] @ 264,1179
+bouton [coupé, état « kosong »] @ 309,1179
+bouton [coupé, état « kosong »] @ 353,1179
+bouton [coupé, état « kosong »] @ 397,1179
+bouton [coupé, état « kosong »] @ 441,1179
+bouton [coupé, état « kosong »] @ 485,1179
+bouton [coupé, état « kosong »] @ 529,1179
+bouton [coupé, état « kosong »] @ 573,1179
+bouton [coupé, état « kosong »] @ 617,1179
+bouton [coupé, état « kosong »] @ 661,1179
+bouton [coupé, état « kosong »] @ 705,1179
+bouton [coupé, état « kosong »] @ 749,1179
+bouton [coupé, état « kosong »] @ 793,1179
+bouton [coupé, état « kosong »] @ 837,1179
+bouton (boussole) « Panduan  · Tambah bass 20 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ■ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

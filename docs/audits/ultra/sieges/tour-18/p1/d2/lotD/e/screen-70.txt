@@ -1,0 +1,23 @@
+Écran 70 (616x1371)
+dessin @ 308,36
+texte « Sonido de: Melodía » @ 177,108
+texte « Cerrar » @ 541,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 300,172
+icône ← @ 60,237
+texte « Leads » @ 344,237
+bouton (éclair) (dents de scie) « Lead Sierra · sostenido » [sélectionné] @ 308,328
+bouton (éclair) (créneaux) « Lead cuadrado Cuadrado · sostenido » @ 308,427
+bouton (éclair) (dents de scie) « Lead ácido Sierra · sostenido » @ 308,526
+bouton (éclair) (dents de scie) « Supersaw Sierra · 7 voces · sostenido » @ 308,625
+bouton (éclair) (dents de scie) « Lead trance Sierra · 4 voces · sostenido » @ 308,724
+bouton (éclair) (dents de scie) « Hoover Sierra · 7 voces · sostenido » @ 308,823
+bouton (dé) « Al azar » @ 163,921
+bouton ★ « Guardar este sonido » @ 453,921
+texte « “Guardar este sonido” lo guarda en tus favoritos, para todos tus proyectos. » @ 308,1002
+titre « INSTRUMENTOS REALES » @ 167,1056
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 308,1107
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » @ 308,1194
+icône ▶ @ 544,1194
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 308,1302
+icône ▶ @ 544,1302
+bouton « Cuerdas Para descargar: 9 MB » (vagues) [coupé] @ 308,1366

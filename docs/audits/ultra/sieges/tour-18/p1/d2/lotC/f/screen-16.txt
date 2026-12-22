@@ -1,0 +1,68 @@
+Écran 16 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ▶ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône « Bagian: A » ▾ @ 83,180
+bouton « Kit: Klasik » ▾ [coupé] @ 108,242
+bouton ● «  Rekam pad-ku » [coupé] @ 351,242
+icône (chronomètre) «  2 » [coupé] @ 546,242
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » [coupé] @ 742,245
+bouton « Semua pad » @ 776,346
+titre « STEP: KICK » @ 146,345
+bouton « ? » @ 228,345
+bouton « 1 » [état « pukulan, kekuatan 50 % »] @ 90,431
+bouton [état « kosong »] @ 192,431
+bouton [état « kosong »] @ 294,431
+bouton [état « kosong »] @ 397,431
+bouton « 2 » [état « pukulan, kekuatan 100 % »] @ 500,431
+bouton [état « kosong »] @ 603,431
+bouton [état « kosong »] @ 706,431
+bouton [état « kosong »] @ 809,431
+bouton « 3 » [état « pukulan, kekuatan 100 % »] @ 90,512
+bouton [état « kosong »] @ 192,512
+bouton [état « kosong »] @ 294,512
+bouton [état « kosong »] @ 397,512
+bouton « 4 » [état « pukulan, kekuatan 100 % »] @ 500,512
+bouton [état « kosong »] @ 603,512
+bouton [état « kosong »] @ 706,512
+bouton [état « kosong »] @ 809,512
+texte « semua » @ 114,598
+texte « 1/2 » @ 200,598
+texte « 1/4 » @ 275,598
+texte « ⇠ » @ 417,598
+texte « ⇢ » @ 492,598
+texte « Hapus » @ 577,598
+texte « Isi » @ 53,598
+texte « Geser » @ 350,598
+texte « Sentuh kotak untuk menambah pukulan, geser jari untuk mengecat beberapa. Tekan lama pukulan: kekuatan dan roll (×2 sampai ×8). » @ 450,673
+texte « Panjang » @ 81,748
+bouton « 1 birama » [sélectionné] @ 197,748
+bouton « 2 » @ 309,748
+bouton « 3 » @ 390,748
+bouton « 4 » @ 471,748
+titre « SUARA PAD » @ 146,865
+bouton « ? » @ 229,865
+texte « Kick (disintesis) » @ 450,914
+bouton (notes sur une pile) «  Ganti suara » @ 450,977
+bouton (curseurs) «  Pengaturan pad » @ 450,1061
+texte « Volume pad » @ 425,1124
+texte « 80% » @ 833,1124
+curseur [coupé, état « 80% », à 80 %, poignée @ 691,1175] @ 450,1175
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ▶ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

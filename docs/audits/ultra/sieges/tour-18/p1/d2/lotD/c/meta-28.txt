@@ -1,0 +1,2 @@
+route=dialogue:padlive_pick
+nouvelle=1

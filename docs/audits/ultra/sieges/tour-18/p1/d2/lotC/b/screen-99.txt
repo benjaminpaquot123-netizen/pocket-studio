@@ -1,0 +1,21 @@
+Écran 99 (616x1371)
+texte « Bu bölümü çal » @ 68,13
+texte « Düzenlenen bölüm » @ 90,13
+texte « Projelerim » @ 247,91
+texte « Kaydet » @ 490,99
+texte « Kanalların » @ 308,243
+texte « Tempo » @ 73,251
+texte « Notalar » @ 320,324
+texte « Buraya kaydet » @ 189,480
+texte « Rehber: şarkın ne durumda » @ 311,945
+bouton « Etiketleri gizle » @ 211,1061
+bouton « 🐞 Hata bildir » @ 411,1061
+texte « Projeler, yardım » @ 529,1129
+texte « Bölümlerin sırası » @ 92,1169
+texte « Kanalların » @ 301,1169
+texte « Seviyeler » @ 422,1169
+texte « Canlı çal » @ 545,1169
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

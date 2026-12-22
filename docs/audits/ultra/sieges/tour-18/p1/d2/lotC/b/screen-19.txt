@@ -1,0 +1,4 @@
+Écran 19 (616x1371)
+texte « Klavyeyle kaydetmek » @ 221,544
+texte « Kırmızı düğmeye dokun, sonra çal: uygulama notalarını bölüme yazar, onları “Notalar”da bulursun. Yanındaki sayı geri sayımdır: çalmadan önce duyduğun ölçüler. “Az önce çaldığımı sakla”, az önce çaldığını yeniden çalmadan geri getirir. » @ 308,667
+texte « Anladım » @ 519,814

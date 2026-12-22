@@ -1,0 +1,65 @@
+Écran 93 (616x1371)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 161,42
+texte « Pro » @ 349,42
+bouton « A » ▾ @ 424,42
+icône ● @ 499,42
+bouton ▶ « bu bölüm » @ 571,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 571,114
+onglet « Vokal Mikrofon » [coupé] @ 81,186
+onglet « Remix Ayrıştır » @ 214,186
+bouton « Kare lead Otobüs lead » ⋮ @ 386,186
+icône ♪ « Ses » @ 545,186
+image ← @ 10,187
+image → @ 605,187
+texte « Bölüm: A » @ 66,249
+bouton (feuille et flèche) «   Bir MIDI dosyası (.mid) » [coupé] @ 308,277
+titre « GAM VE AKORLAR » @ 180,375
+bouton « ? » @ 296,375
+bouton « Şarkı akorları (tüm bölümler) » @ 308,445
+texte « Do minör » @ 233,529
+texte « Mi♭ majör » @ 375,529
+texte « La♭ majör » @ 512,529
+texte « Tahmin et » @ 87,529
+bouton « Serbest » @ 232,613
+bouton « Majör » @ 360,613
+bouton « Minör » [sélectionné] @ 477,613
+bouton « Dorian » [coupé] @ 557,613
+texte « Gam » @ 64,613
+bouton « Do » [sélectionné] @ 207,697
+bouton « Do♯ » @ 300,697
+bouton « Re » @ 391,697
+bouton « Mi♭ » @ 479,697
+bouton « Mi » [coupé] @ 551,697
+texte « Ton » @ 59,697
+texte « Gamı kilitle » @ 96,767
+bouton « ? » @ 171,766
+bouton @ 535,794
+texte « Klavye, akor pad'leri ve MIDI yalnızca gamdaki notaları çalar: yanlış nota yok. » @ 269,815
+texte « Gamı değiştirmek önceden konmuş notaları kaydırmaz. » @ 293,867
+bouton « i–v–VI–iv » [sélectionné] @ 269,929
+bouton « VI–iv–i–v » @ 419,929
+bouton « iv–v–i–i » [coupé] @ 536,929
+texte « Progresyon » @ 94,929
+bouton « ? » @ 168,929
+texte « Akorlar » @ 224,1013
+texte « Bas çizgisi » @ 363,1013
+texte « Arpej » @ 493,1013
+texte « Oluştur » @ 75,1013
+texte « Seçili kanalın notalarını değiştirir (Geri al onları geri getirir). Rol başına bir kanal: bas, akorlar, arpej. » @ 308,1088
+icône (dossier ouvert) « Parçalar » @ 48,1155
+icône ↶ « Geri al » @ 132,1155
+icône ↷ « Yinele » @ 205,1155
+bouton ▶ « şarkı » @ 284,1155
+texte « 120 Tempo » @ 374,1155
+icône (trois points reliés) « Paylaş » @ 458,1155
+icône (boussole) « Rehber 30 % » [état « daraltıldı »] @ 552,1155
+onglet (ligne brisée et points) « Yapı » @ 56,1251
+onglet (touches de piano) « Sesler » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Diğer » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Not al » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Geri bildirim modu » @ 176,1341

@@ -1,0 +1,50 @@
+Écran 80 (900x1509)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 325,42
+bouton « Simpel » @ 693,42
+icône ● @ 781,42
+bouton ■ « bagian ini » @ 854,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A loop birama 2/2 » [désactivé] @ 256,114
+bouton « ? » @ 855,114
+bouton « ■ Stop » [sélectionné] @ 329,192
+bouton « ↺ Semua ke nol » @ 546,192
+texte « Mix » @ 48,193
+texte «  · Proyekku 1 » @ 141,193
+bouton « ? » @ 225,192
+bouton « ? » @ 408,192
+texte « Giliranmu: naikkan yang harus terdengar, turunkan yang mengganggu. Ketuk ▶ untuk mendengar satu trek saja. » @ 453,282
+bouton « Drum ▸ » [état « tertutup »] @ 75,375
+curseur [état « −10 », à 44 %, poignée @ 84,565] @ 84,552
+texte « −10 » @ 84,709
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 55,769
+bouton ▶ @ 111,759
+bouton › « Lihat suaranya » [état « tertutup »] @ 84,857
+texte « Acid 303 » @ 216,375
+curseur [état « Normal », à 80 %, poignée @ 216,469] @ 216,552
+texte « Normal » @ 216,709
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 192,769
+bouton ▶ @ 243,759
+texte « Synth » @ 339,375
+curseur [état « Normal », à 80 %, poignée @ 339,469] @ 339,552
+texte « Normal » @ 339,709
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 315,769
+bouton ▶ @ 366,759
+texte « Output » @ 474,375
+curseur [état « −6 », à 60 %, poignée @ 474,524] @ 474,552
+texte « Bagus » @ 474,729
+texte « Belum ada saran: percayai telingamu. » @ 218,950
+bouton (boussole) « Panduan  · Tambah bass 20 % » ⌃ [état « diciutkan »] @ 450,1221
+icône ↶ « Urungkan » @ 124,1293
+image ↷ @ 285,1283
+bouton ■ « lagu » @ 445,1293
+texte « 120 Tempo » @ 610,1293
+icône ⋮ « Lainnya » @ 776,1293
+onglet (lignes et note) « Laguku » @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » [sélectionné] @ 633,1389
+onglet (trois points reliés) « Bagikan » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Catat » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode masukan » @ 318,1479

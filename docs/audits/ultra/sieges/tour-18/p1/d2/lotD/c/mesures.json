@@ -1,0 +1,47 @@
+{
+  "siege": "c",
+  "niveau": "4",
+  "options": {
+    "lang": "hi",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "120",
+    "mission": "padlive",
+    "timeout.minutes": "30",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 111,
+    "images": 15,
+    "gestes_premier_son": 2,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 3,
+    "touchers_desactives": 0,
+    "retours": 3,
+    "retours_immediats": 1,
+    "ecrans": 119,
+    "ecrans_revisites": 36,
+    "defilements_sans_toucher": 7,
+    "appels_aide": 5,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 1,
+    "constats_layout": 270,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.5,
+      "simule": 2.4,
+      "jvm": 20.4,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "padlive",
+  "resultat": "partielle",
+  "pourquoi": "premier son en 2 gestes (visé : 1)"
+}

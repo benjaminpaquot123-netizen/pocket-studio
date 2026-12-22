@@ -1,0 +1,730 @@
+#0 SIEGE lang=ja device=phone font=100 mode=simple theme=Colorblind fresh=non gestes.max=120 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=9.4 simule_s=2.4 jvm_s=21.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE bd7c513f5a | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 395
+#1 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=1 target="welcome_guided « 曲を作って »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,395 more="main d'une main, la gauche, écran 588x1278"
+#2 ROUTE welcome | MODE simple | EMPREINTE 7cf0baeeae | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 120 460
+#2 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=2 target="welcome_guided « 曲を作って »" found=oui covered_by=- bounds=- why=hors-de-portee at=120,460 more="main d'une main, la gauche, écran 588x1278"
+#3 ROUTE welcome | MODE simple | EMPREINTE 7cf0baeeae | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 200 1050 200 1200
+#3 DOIGT rien
+#4 ROUTE welcome | MODE simple | EMPREINTE bd7c513f5a | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 60 470
+#4 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=4 target="welcome_guided « 曲を作って »" found=oui covered_by=- bounds=- why=hors-de-portee at=60,470 more="main d'une main, la gauche, écran 588x1278"
+#5 ROUTE welcome | MODE simple | EMPREINTE 7cf0baeeae | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 200 1050 200 700
+#5 DOIGT rien
+#6 ROUTE welcome | MODE simple | EMPREINTE 67e86e0f56 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 200 650
+#6 DOIGT welcome_empty « ゼロから始める »
+#7 ROUTE mode_step | MODE simple | EMPREINTE be824314c5 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 200 690
+#7 DOIGT mode_card_simple « シンプル »
+#8 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 92ace89725 | project=p-adb4f487 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 54 1158
+#8 DOIGT tab_simple_Morceau « マイソング »
+#9 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b0304f7b9c | project=p-adb4f487 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « + A » 4.43:1 (needs 4.5:1, 14 sp)
+#9 > touche 516 1062
+#9 DOIGT thumb_more « ほかの選択肢 »
+#10 ROUTE plus | MODE simple | EMPREINTE f2cdbb2bb7 | project=p-adb4f487 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 260 385
+#10 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=10 target="plus_projects « マイプロジェクト »" found=oui covered_by=- bounds=- why=hors-de-portee at=260,385 more="main d'une main, la gauche, écran 588x1278"
+#11 ROUTE plus | MODE simple | EMPREINTE 651378ba38 | project=p-adb4f487 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 294 635
+#11 DOIGT tool_Aide « ヘルプ »
+#12 ROUTE help_page | MODE simple | EMPREINTE 0b9b598424 | project=p-adb4f487 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « その他 » 4.22:1 (needs 4.5:1, 14 sp)
+#12 > retour
+#12 RETOUR
+#13 ROUTE plus | MODE simple | EMPREINTE f2cdbb2bb7 | project=p-adb4f487 no tuto
+#13 SON Son : rien ne joue.
+#13 > retour
+#13 RETOUR
+#14 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b0304f7b9c | project=p-adb4f487 no tuto
+#14 SON Son : rien ne joue.
+#14 > retour
+#14 RETOUR
+#15 ROUTE launch | MODE simple | EMPREINTE b445efd520 | project=p-adb4f487 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 200 550
+#15 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=15 target="launch_new « 新しい曲 »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,550 more="main d'une main, la gauche, écran 588x1278"
+#16 ROUTE launch | MODE simple | EMPREINTE 7735c9df69 | project=p-adb4f487 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 70 575
+#16 DOIGT launch_new « 新しい曲 »
+#17 ROUTE dialogue:new_project | MODE simple | EMPREINTE 11df6ee232 | project=p-adb4f487 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 80 585
+#17 DOIGT starter_wizard « 曲を作って »
+#18 ROUTE dialogue:wizard | MODE simple | EMPREINTE 28fb40a459 | project=p-adb4f487 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#18 LAYOUT CONTRAST « 削除 » 3.84:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « 削除 » 4.02:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « 削除 » 4.09:1 (needs 4.5:1, 14 sp)
+#18 > touche 110 596
+#18 DOIGT wizard_family_House « ハウス »
+#19 ROUTE dialogue:wizard | MODE simple | EMPREINTE 685ca7c28d | project=p-adb4f487 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CUT « 1987年シカゴ生まれの今のアシッド：小さな魔法のマシン TB-303 が、回り続けるベースラインを「キュイーン」と鳴らして開き、パンチのある 909 キックに乗せます。 » ellipsized (« … »)
+#19 > glisse 200 1100 200 700
+#19 DOIGT wizard_style_tech_house « テックハウス »
+#20 ROUTE dialogue:wizard | MODE simple | EMPREINTE ee172b8653 | project=p-adb4f487 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CUT « 90年代後半のイギリスの「2ステップ」：拍を飛ばすキック、揺れるハイハット、ジャジーなオルガン、声の断片。名前はニューヨークのクラブから。 » ellipsized (« … »)
+#20 LAYOUT CUT « 参考： Adam Port & Stryv feat. Malachiii – Move (2024) » ellipsized (« … »)
+#20 > touche 294 1150
+#20 DOIGT wizard_style_afro_house « アフロハウス »
+#21 ROUTE dialogue:wizard | MODE simple | EMPREINTE 085f410398 | project=p-adb4f487 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « アフロハウス » 4.22:1 (needs 4.5:1, 16 sp)
+#21 > touche 322 1233
+#21 DOIGT wizard_style_play_afro_house «  作って聴く »
+#22 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cdc90cf5f0 | project=p-fc701e81 no tuto
+#22 SON Son : le morceau joue (partie « F »).
+#22 > touche 200 858
+#22 DOIGT guide_bar « ガイド »
+#23 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 599faf3e73 | project=p-fc701e81 no tuto
+#23 SON Son : le morceau joue (partie « F »).
+#23 > glisse 200 850 200 350
+#23 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=23 target="simple_track_drums « ドラム »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,350 more="main d'une main, la gauche, écran 588x1278"
+#24 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 5d875ab5b7 | project=p-fc701e81 no tuto
+#24 SON Son : le morceau joue (partie « F »).
+#24 > glisse 80 940 80 640
+#24 DOIGT simple_track_inst:5 « ライザー »
+#25 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE a2062bec33 | project=p-fc701e81 no tuto
+#25 SON Son : le morceau joue (partie « F »).
+#25 LAYOUT OVERLAP « 音を変更 » over the touchable « テンポ：1分間に122拍 テンポを変更 » (38 x 4 dp)
+#25 LAYOUT OVERLAP « 音を変更 » over the touchable « パートから再生 » (7 x 4 dp)
+#25 LAYOUT CONTRAST « ? » 4.31:1 (needs 4.5:1, 12 sp)
+#25 > glisse 80 940 80 640
+#25 DOIGT fold_Morceau « 曲 »
+#26 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e27b249cfb | project=p-fc701e81 no tuto
+#26 SON Son : le morceau joue (partie « F »).
+#26 > glisse 80 940 80 640
+#26 DOIGT song_chords « 曲のコード »
+#27 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7a18e545ed | project=p-fc701e81 no tuto
+#27 SON Son : le morceau joue (partie « G »).
+#27 > glisse 80 940 80 640
+#27 DOIGT song_chords « 曲のコード »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1f88319afb | project=p-fc701e81 no tuto
+#28 SON Son : le morceau joue (partie « G »).
+#28 LAYOUT OVERLAP « パートをタップして長さを設定。▶で今のパートのすぐ後に再生。 » over the touchable « テンポ：1分間に122拍 テンポを変更 » (72 x 4 dp)
+#28 LAYOUT OVERLAP « パートをタップして長さを設定。▶で今のパートのすぐ後に再生。 » over the touchable « パートから再生 » (128 x 4 dp)
+#28 LAYOUT OVERLAP « パートをタップして長さを設定。▶で今のパートのすぐ後に再生。 » over the touchable « 画面にラベルを表示 » (20 x 4 dp)
+#28 LAYOUT CONTRAST « パートをタップして長さを設定。▶で今のパートのすぐ後に再生。 » 2.47:1 (needs 4.5:1, 13 sp)
+#28 LAYOUT CONTRAST « × 1 » 2.03:1 (needs 4.5:1, 14 sp)
+#28 > glisse 80 940 80 700
+#28 DOIGT part_play_3
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f08cd18293 | project=p-fc701e81 no tuto
+#29 SON Son : le morceau joue (partie « G »).
+#29 LAYOUT OVERLAP « 曲のコード » over the touchable « テンポ：1分間に122拍 テンポを変更 » (62 x 4 dp)
+#29 LAYOUT CONTRAST « 8 小節  ·  かけらを表示 (2)  ·  再生中 » 3.30:1 (needs 4.5:1, 14 sp)
+#29 > glisse 80 940 80 560
+#29 DOIGT song_section_play_6
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 483702ff7f | project=p-fc701e81 no tuto
+#30 SON Son : le morceau joue (partie « G »).
+#30 > glisse 80 940 80 700
+#30 DOIGT song_section_play_15
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a33a692ea3 | project=p-fc701e81 no tuto
+#31 SON Son : le morceau joue (partie « C »).
+#31 > touche 78 567
+#31 DOIGT song_section_play_13
+#32 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7181451fe9 | project=p-fc701e81 no tuto
+#32 SON Son : le morceau joue (partie « C »).
+#32 LAYOUT OVERLAP « × 1 » over the touchable « パートから再生 » (3 x 4 dp)
+#32 LAYOUT CONTRAST « 16 小節  ·  かけらを表示 (5)  ·  再生中 » 3.30:1 (needs 4.5:1, 14 sp)
+#32 > touche 438 690
+#32 DOIGT song_section_arrow_15
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5c6803b268 | project=p-fc701e81 no tuto
+#33 SON Son : le morceau joue (partie « C »).
+#33 > glisse 80 940 80 640
+#33 DOIGT part_play_16
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a3739f026e | project=p-fc701e81 no tuto
+#34 SON Son : le morceau joue (partie « C »).
+#34 LAYOUT OVERLAP « D · ブレイク » over the touchable « テンポ：1分間に122拍 テンポを変更 » (16 x 4 dp)
+#34 LAYOUT OVERLAP « D · ブレイク » over the touchable « パートから再生 » (77 x 4 dp)
+#34 > touche 270 761
+#34 DOIGT dans:part_16
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cae8b3eb0d | project=p-fc701e81 no tuto
+#35 SON Son : le morceau joue (partie « C »).
+#35 LAYOUT OVERLAP « アフロハウス » over « 完了：C · ドロップ の長さを変更 » (94 x 13 dp)
+#35 LAYOUT OVERLAP « 保存しました » over « 完了：C · ドロップ の長さを変更 » (76 x 7 dp)
+#35 LAYOUT OVERLAP « シンプル » over « 完了：C · ドロップ の長さを変更 » (39 x 20 dp)
+#35 LAYOUT OVERLAP « アフロハウス » over the touchable « 閉じる » (96 x 25 dp)
+#35 LAYOUT OVERLAP « 保存しました » over the touchable « 閉じる » (76 x 19 dp)
+#35 LAYOUT OVERLAP « シンプル » over the touchable « 閉じる » (51 x 20 dp)
+#35 LAYOUT OVERLAP « このパート » over the touchable « 閉じる » (44 x 15 dp)
+#35 LAYOUT OVERLAP « 完了：C · ドロップ の長さを変更 » over the touchable « シンプルモード。タップでモードを変更。 モードを変える » (49 x 21 dp)
+#35 LAYOUT OVERLAP « キャンセル » over the touchable « このパートを再生 このパートを再生 » (29 x 21 dp)
+#35 LAYOUT CONTRAST « このパート » 2.10:1 (needs 4.5:1, 11 sp)
+#35 LAYOUT CONTRAST « キャンセル » 3.29:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT LABEL « done_bar » touchable without text nor description
+#35 > touche 354 742
+#35 DOIGT rien (texte « 5 小節 »)
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5df6b49be0 | project=p-fc701e81 no tuto
+#36 SON Son : le morceau joue (partie « C »).
+#36 > touche 250 665
+#36 DOIGT part_open_16 « パーツ 2 · C · ドロップ »
+#36 DIALOGUE 0.5 s
+#37 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE eeb874b34a | project=p-fc701e81 no tuto
+#37 SON Son : le morceau joue (partie « C »).
+#37 LAYOUT OVERLAP « パート 17 · C · ドロップ » over the touchable « パネルを閉じる » (230 x 33 dp)
+#37 LAYOUT OVERLAP « 5 小節 » over the touchable « パネルを閉じる » (41 x 21 dp)
+#37 LAYOUT OVERLAP « 閉じる » over the touchable « パネルを閉じる » (42 x 21 dp)
+#37 LAYOUT OVERLAP « 曲の中で何度も戻ってきます (6)。変更: » over the touchable « パネルを閉じる » (250 x 21 dp)
+#37 LAYOUT OVERLAP « このパートだけ » over the touchable « パネルを閉じる » (99 x 21 dp)
+#37 LAYOUT OVERLAP « 6 個すべて » over the touchable « パネルを閉じる » (67 x 21 dp)
+#37 LAYOUT OVERLAP « 最後にフィル » over the touchable « パネルを閉じる » (84 x 21 dp)
+#37 LAYOUT OVERLAP « 後にブレイク · 4小節 » over the touchable « パネルを閉じる » (127 x 20 dp)
+#37 LAYOUT OVERLAP « 後にブレイク · 8小節 » over the touchable « パネルを閉じる » (127 x 20 dp)
+#37 LAYOUT OVERLAP « 前にビルドアップ · 4小節 » over the touchable « パネルを閉じる » (121 x 41 dp)
+#37 LAYOUT OVERLAP « 前にビルドアップ · 8小節 » over the touchable « パネルを閉じる » (121 x 41 dp)
+#37 LAYOUT OVERLAP « フェードイン » over the touchable « パネルを閉じる » (85 x 21 dp)
+#37 LAYOUT OVERLAP « フェードアウト » over the touchable « パネルを閉じる » (99 x 21 dp)
+#37 LAYOUT OVERLAP « エンディングを追加 » over the touchable « パネルを閉じる » (126 x 21 dp)
+#37 LAYOUT OVERLAP « Aメロを追加 » over the touchable « パネルを閉じる » (81 x 21 dp)
+#37 LAYOUT OVERLAP « エネルギー：3 » over the touchable « パネルを閉じる » (93 x 21 dp)
+#37 LAYOUT OVERLAP « 1 · パッド » over the touchable « パネルを閉じる » (60 x 21 dp)
+#37 LAYOUT OVERLAP « 2 · ＋ベース » over the touchable « パネルを閉じる » (76 x 21 dp)
+#37 LAYOUT OVERLAP « 3 · ＋ドラム » over the touchable « パネルを閉じる » (76 x 21 dp)
+#37 LAYOUT OVERLAP « 4 · 全開 » over the touchable « パネルを閉じる » (49 x 21 dp)
+#37 LAYOUT OVERLAP « 長さ » over the touchable « パネルを閉じる » (28 x 21 dp)
+#37 LAYOUT OVERLAP « ×2 » over the touchable « パネルを閉じる » (18 x 20 dp)
+#37 LAYOUT OVERLAP « 小節 » over the touchable « パネルを閉じる » (25 x 19 dp)
+#37 LAYOUT OVERLAP « OK » over the touchable « パネルを閉じる » (21 x 20 dp)
+#37 LAYOUT OVERLAP « パート » over the touchable « パネルを閉じる » (42 x 21 dp)
+#37 LAYOUT OVERLAP « 名前を変更 » over the touchable « パネルを閉じる » (70 x 19 dp)
+#37 LAYOUT OVERLAP « 上へ移動 » over the touchable « パネルを閉じる » (56 x 19 dp)
+#37 LAYOUT OVERLAP « 下へ移動 » over the touchable « パネルを閉じる » (56 x 19 dp)
+#37 LAYOUT CONTRAST « 閉じる » 4.22:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « ×2 » 4.22:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « 名前を変更 » 4.22:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « 上へ移動 » 4.22:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « 下へ移動 » 4.22:1 (needs 4.5:1, 14 sp)
+#37 > touche 350 1119
+#37 DOIGT part_bars_field « 小節 »
+#37 DIALOGUE 0.4 s
+#38 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 76d8499c55 | project=p-fc701e81 no tuto
+#38 SON Son : le morceau joue (partie « F »).
+#38 LAYOUT CONTRAST « 小節 » 4.22:1 (needs 4.5:1, 13 sp)
+#38 > touche 411 1126
+#38 DOIGT name_clear
+#38 DIALOGUE 0.2 s
+#39 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 11388efa70 | project=p-fc701e81 no tuto
+#39 SON Son : le morceau joue (partie « F »).
+#39 > ecris 4
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 4b1504ddd3 | project=p-fc701e81 no tuto
+#40 SON Son : le morceau joue (partie « F »).
+#40 LAYOUT CONTRAST « OK » 4.22:1 (needs 4.5:1, 14 sp)
+#40 > touche 499 1119
+#40 DOIGT part_bars_ok « OK »
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0651863550 | project=p-fc701e81 no tuto
+#41 SON Son : le morceau joue (partie « F »).
+#41 LAYOUT OVERLAP « 4 小節 » over the touchable « パネルを閉じる » (41 x 21 dp)
+#41 LAYOUT OVERLAP « 完了：C · ドロップ の長さを変更 » over the touchable « パネルを閉じる » (208 x 21 dp)
+#41 LAYOUT CONTRAST « 完了：C · ドロップ の長さを変更 » 4.22:1 (needs 4.5:1, 14 sp)
+#41 > glisse 150 1080 150 650
+#41 DOIGT rien
+#41 DIALOGUE 0.3 s
+#42 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE b15f82a433 | project=p-fc701e81 no tuto
+#42 SON Son : le morceau joue (partie « F »).
+#42 LAYOUT OVERLAP « 名前を変更 » over the touchable « パネルを閉じる » (70 x 21 dp)
+#42 LAYOUT OVERLAP « 上へ移動 » over the touchable « パネルを閉じる » (56 x 21 dp)
+#42 LAYOUT OVERLAP « 下へ移動 » over the touchable « パネルを閉じる » (56 x 21 dp)
+#42 LAYOUT OVERLAP « 複製 » over the touchable « パネルを閉じる » (28 x 21 dp)
+#42 LAYOUT OVERLAP « 後ろに挿入 » over the touchable « パネルを閉じる » (70 x 21 dp)
+#42 LAYOUT OVERLAP « 外す » over the touchable « パネルを閉じる » (28 x 21 dp)
+#42 LAYOUT OVERLAP « 鳴っているもの » over the touchable « パネルを閉じる » (97 x 21 dp)
+#42 LAYOUT CONTRAST « 複製 » 4.22:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « 後ろに挿入 » 4.22:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « 外す » 4.22:1 (needs 4.5:1, 14 sp)
+#42 > touche 80 1086
+#42 DOIGT part_duplicate_16 « 複製 »
+#42 DIALOGUE 0.5 s
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 13e32b3e7d | project=p-fc701e81 no tuto
+#43 SON Son : le morceau joue (partie « G »).
+#43 > touche 240 845
+#43 DOIGT part_open_17 « パーツ 3 · C · ドロップ »
+#43 DIALOGUE 0.4 s
+#44 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE abd1862351 | project=p-fc701e81 no tuto
+#44 SON Son : le morceau joue (partie « G »).
+#44 LAYOUT OVERLAP « パート 18 · C · ドロップ » over the touchable « パネルを閉じる » (231 x 33 dp)
+#44 LAYOUT OVERLAP « 曲の中で何度も戻ってきます (7)。変更: » over the touchable « パネルを閉じる » (250 x 21 dp)
+#44 LAYOUT OVERLAP « 7 個すべて » over the touchable « パネルを閉じる » (66 x 21 dp)
+#44 > touche 253 892
+#44 DOIGT part_energy_2 « 2 · ＋ベース »
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 6dc25d8095 | project=p-fc701e81 no tuto
+#45 SON Son : le morceau joue (partie « G »).
+#45 LAYOUT OVERLAP « 完了：C · ドロップ のエネルギーを 2 に » over the touchable « シンプルモード。タップでモードを変更。 モードを変える » (49 x 41 dp)
+#45 LAYOUT OVERLAP « 完了：C · ドロップ のエネルギーを 2 に » over the touchable « パネルを閉じる » (253 x 21 dp)
+#45 LAYOUT OVERLAP « エネルギー：2 » over the touchable « パネルを閉じる » (93 x 21 dp)
+#45 LAYOUT CONTRAST « 完了：C · ドロップ のエネルギーを 2 に » 4.22:1 (needs 4.5:1, 14 sp)
+#45 > touche 330 320
+#45 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=45 target="part_edit_all « 7 個すべて »" found=oui covered_by=- bounds=- why=hors-de-portee at=330,320 more="main d'une main, la gauche, écran 588x1278"
+#46 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 55baec487d | project=p-fc701e81 no tuto
+#46 SON Son : le morceau joue (partie « G »).
+#46 > retour
+#46 RETOUR
+#46 DIALOGUE 0.2 s
+#47 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 01525f2a3c | project=p-fc701e81 no tuto
+#47 SON Son : le morceau joue (partie « G »).
+#47 > touche 510 755
+#47 DOIGT part_menu_16
+#47 DIALOGUE 0.4 s
+#48 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 767c749006 | project=p-fc701e81 no tuto
+#48 SON Son : le morceau joue (partie « G »).
+#48 > retour
+#48 RETOUR
+#48 DIALOGUE 0.3 s
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a917040ac8 | project=p-fc701e81 no tuto
+#49 SON Son : le morceau joue (partie « C »).
+#49 LAYOUT CONTRAST « 1小節  ·  ほかのパートのトラックのミックス  ·  再生中 » 3.30:1 (needs 4.5:1, 14 sp)
+#49 > touche 72 1062
+#49 DOIGT thumb_undo « 最後の操作を取り消す »
+#50 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ddb51c73b2 | project=p-fc701e81 no tuto
+#50 SON Son : le morceau joue (partie « C »).
+#50 LAYOUT CONTRAST « 4 小節  ·  ほかのパートのトラックのミックス  ·  再生中 » 3.30:1 (needs 4.5:1, 14 sp)
+#50 > glisse 80 940 80 600
+#50 DOIGT rien
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE db193449a7 | project=p-fc701e81 no tuto
+#51 SON Son : le morceau joue (partie « C »).
+#51 LAYOUT OVERLAP « 1小節  ·  ほかのパートのトラックのミックス » over the touchable « パートから再生 » (105 x 4 dp)
+#51 LAYOUT OVERLAP « 1小節  ·  ほかのパートのトラックのミックス » over the touchable « 画面にラベルを表示 » (16 x 4 dp)
+#51 > touche 200 882
+#51 DOIGT part_open_19 « パーツ 5 · I · ドロップ 3 »
+#51 DIALOGUE 0.4 s
+#52 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0889fd0cd8 | project=p-fc701e81 no tuto
+#52 SON Son : le morceau joue (partie « C »).
+#52 LAYOUT OVERLAP « パート 20 · I · ドロップ 3 » over the touchable « パネルを閉じる » (246 x 33 dp)
+#52 LAYOUT OVERLAP « 7 小節 » over the touchable « パネルを閉じる » (41 x 21 dp)
+#52 LAYOUT OVERLAP « 曲の中で何度も戻ってきます (2)。変更: » over the touchable « パネルを閉じる » (250 x 21 dp)
+#52 LAYOUT OVERLAP « 2 個すべて » over the touchable « パネルを閉じる » (67 x 21 dp)
+#52 > glisse 150 1000 150 600
+#52 DOIGT rien
+#52 DIALOGUE 0.2 s
+#53 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE adc3f5f80c | project=p-fc701e81 no tuto
+#53 SON Son : le morceau joue (partie « C »).
+#53 > touche 381 1086
+#53 DOIGT part_remove_19 « 外す »
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE dfb6f371fa | project=p-fc701e81 no tuto
+#54 SON Son : le morceau joue (partie « C »).
+#54 LAYOUT OVERLAP « パートを曲から外す » over the touchable « パネルを閉じる » (127 x 21 dp)
+#54 LAYOUT OVERLAP « 鳴っているもの » over the touchable « パネルを閉じる » (97 x 18 dp)
+#54 > retour
+#54 RETOUR
+#54 DIALOGUE 0.2 s
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 4df0b9b772 | project=p-fc701e81 no tuto
+#55 SON Son : le morceau joue (partie « C »).
+#55 LAYOUT CONTRAST « 4 小節  ·  ほかのパートのトラックのミックス  ·  再生中 » 3.32:1 (needs 4.5:1, 14 sp)
+#55 > touche 200 882
+#55 DOIGT part_open_19 « パーツ 5 · I · ドロップ 3 »
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0889fd0cd8 | project=p-fc701e81 no tuto
+#56 SON Son : le morceau joue (partie « C »).
+#56 > glisse 150 1000 150 600
+#56 DOIGT rien
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE adc3f5f80c | project=p-fc701e81 no tuto
+#57 SON Son : le morceau joue (partie « C »).
+#57 > touche 381 1086
+#57 DOIGT part_remove_19 « 外す »
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE dfb6f371fa | project=p-fc701e81 no tuto
+#58 SON Son : le morceau joue (partie « C »).
+#58 > touche 294 1173
+#58 DOIGT part_remove_confirm_19 « パートを曲から外す »
+#58 DIALOGUE 0.3 s
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a59aab1492 | project=p-fc701e81 no tuto
+#59 SON Son : le morceau joue (partie « C »).
+#59 LAYOUT CONTRAST « 1小節  ·  ほかのパートのトラックのミックス  ·  再生中 » 3.36:1 (needs 4.5:1, 14 sp)
+#59 > glisse 80 940 80 600
+#59 DOIGT rien
+#60 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0344ddc05b | project=p-fc701e81 no tuto
+#60 SON Son : le morceau joue (partie « I »).
+#60 LAYOUT CONTRAST « 1小節  ·  ほかのパートのトラックのミックス  ·  再生中 » 3.40:1 (needs 4.5:1, 14 sp)
+#60 > touche 438 825
+#60 DOIGT dans:part_20
+#61 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 613156e62e | project=p-fc701e81 no tuto
+#61 SON Son : le morceau joue (partie « A »).
+#61 LAYOUT OVERLAP « パーツ 3 · C · ドロップ » over the touchable « パートから再生 » (105 x 4 dp)
+#61 LAYOUT CONTRAST « 16 小節  ·  × 2  ·  再生中 » 3.41:1 (needs 4.5:1, 14 sp)
+#61 > touche 306 825
+#61 DOIGT dans:part_20
+#62 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 62e94cb78c | project=p-fc701e81 no tuto
+#62 SON Son : le morceau joue (partie « A »).
+#62 LAYOUT CONTRAST « 8 小節  ·  再生中 » 3.41:1 (needs 4.5:1, 14 sp)
+#62 > touche 294 1158
+#62 DOIGT tab_simple_Clavier « 鍵盤 »
+#63 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 985aebb80e | project=p-fc701e81 no tuto
+#63 SON Son : le morceau joue (partie « A »).
+#63 LAYOUT CUT « 808 1 · Sélection House » ellipsized (« … »)
+#63 LAYOUT CUT « Nappe 1 · Sélection House » ellipsized (« … »)
+#63 LAYOUT TARGET « C 4 C 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « D 4 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « E 4 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « G 4 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « A 4 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « B 4 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « C 5 C 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « D 5 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « E 5 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « G 5 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « A 5 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « B 5 再生 » 21 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « F# 4 再生 » 15 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « F# 5 再生 » 15 x 91 dp (touch 48 x 91)
+#63 > glisse 60 920 60 600
+#63 DOIGT chord_keys « コード »
+#64 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bf33295e93 | project=p-fc701e81 no tuto
+#64 SON Son : le morceau joue (partie « A »).
+#64 > glisse 60 920 60 650
+#64 DOIGT rien (texte « マリンバ »)
+#65 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f276897efb | project=p-fc701e81 no tuto
+#65 SON Son : le morceau joue (partie « A »).
+#65 > touche 294 861
+#65 DOIGT simple_change_sound « 音を変更 »
+#66 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 55ca90abf3 | project=p-fc701e81 no tuto
+#66 SON Son : le morceau joue (partie « A »).
+#66 LAYOUT OVERLAP « 音の元：リード » over the touchable « パネルを閉じる » (153 x 33 dp)
+#66 LAYOUT OVERLAP « 音をタップ：曲全体でこのトラックの音と入れ替わります。 » over the touchable « パネルを閉じる » (343 x 19 dp)
+#66 LAYOUT OVERLAP « 短い音 » over the touchable « パネルを閉じる » (48 x 24 dp)
+#66 LAYOUT OVERLAP « ピアノ » over the touchable « パネルを閉じる » (41 x 21 dp)
+#66 LAYOUT OVERLAP « 80年代のデジタルサウンド » over the touchable « パネルを閉じる » (150 x 19 dp)
+#66 LAYOUT OVERLAP « ローズ » over the touchable « パネルを閉じる » (41 x 21 dp)
+#66 LAYOUT OVERLAP « ビブラフォン » over the touchable « パネルを閉じる » (84 x 21 dp)
+#66 LAYOUT OVERLAP « ベル » over the touchable « パネルを閉じる » (28 x 21 dp)
+#66 LAYOUT OVERLAP « マリンバ » over the touchable « パネルを閉じる » (56 x 21 dp)
+#66 LAYOUT OVERLAP « マリンバ、ベル、ウッド » over the touchable « パネルを閉じる » (134 x 19 dp)
+#66 LAYOUT OVERLAP « ランダム » over the touchable « パネルを閉じる » (57 x 21 dp)
+#66 LAYOUT OVERLAP « この音を残す » over the touchable « パネルを閉じる » (85 x 21 dp)
+#66 LAYOUT OVERLAP « 「この音を残す」でお気に入りに保存。どのプロジェクトでも使えます。 » over the touchable « パネルを閉じる » (357 x 37 dp)
+#66 LAYOUT OVERLAP « リアル楽器 » over the touchable « パネルを閉じる » (64 x 19 dp)
+#66 LAYOUT OVERLAP « 1音ずつ収録。ダウンロードは1回だけ（Wi-Fi 推奨）。それまではシンセの音で鳴ります。 » over the touchable « パネルを閉じる » (354 x 37 dp)
+#66 LAYOUT OVERLAP « グランドピアノ » over the touchable « パネルを閉じる » (97 x 21 dp)
+#66 LAYOUT OVERLAP « ダウンロード：11 MB » over the touchable « パネルを閉じる » (119 x 19 dp)
+#66 LAYOUT OVERLAP « コンサートピアノ » over the touchable « パネルを閉じる » (111 x 7 dp)
+#66 LAYOUT CONTRAST « マリンバ、ベル、ウッド » 4.26:1 (needs 4.5:1, 12 sp)
+#66 > touche 250 824
+#66 DOIGT plaits_sounds_16 « ベル »
+#67 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a21994e267 | project=p-fc701e81 no tuto
+#67 SON Son : le morceau joue (partie « A »).
+#67 LAYOUT OVERLAP « アフロハウス » over « 新しいサウンド：ベル » (94 x 13 dp)
+#67 LAYOUT OVERLAP « 保存しました » over « 新しいサウンド：ベル » (76 x 7 dp)
+#67 > retour
+#67 RETOUR
+#68 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6dc46d1008 | project=p-fc701e81 no tuto
+#68 SON Son : le morceau joue (partie « A »).
+#68 > touche 54 1158
+#68 DOIGT tab_simple_Morceau « マイソング »
+#69 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 97577b97ea | project=p-fc701e81 no tuto
+#69 SON Son : le morceau joue (partie « J »).
+#69 LAYOUT OVERLAP « パーツ 3 · C · ドロップ » over the touchable « パートから再生 » (115 x 4 dp)
+#69 LAYOUT CONTRAST « 8 小節  ·  再生中 » 3.45:1 (needs 4.5:1, 14 sp)
+#69 > glisse 60 620 60 1250
+#69 DOIGT rien
+#70 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3902c5f2ff | project=p-fc701e81 no tuto
+#70 SON Son : le morceau joue (partie « J »).
+#70 LAYOUT OVERLAP « 8 小節  ·  かけらを表示 (2) » over the touchable « テンポ：1分間に122拍 テンポを変更 » (16 x 4 dp)
+#70 LAYOUT OVERLAP « 8 小節  ·  かけらを表示 (2) » over the touchable « パートから再生 » (115 x 4 dp)
+#70 > glisse 60 600 60 940
+#70 DOIGT rien
+#71 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e75d157353 | project=p-fc701e81 no tuto
+#71 SON Son : le morceau joue (partie « J »).
+#71 > glisse 60 600 60 940
+#71 DOIGT rien
+#72 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 40fb829846 | project=p-fc701e81 no tuto
+#72 SON Son : le morceau joue (partie « J »).
+#72 LAYOUT OVERLAP « G · ビルドアップ 2 » over the touchable « テンポ：1分間に122拍 テンポを変更 » (62 x 4 dp)
+#72 LAYOUT OVERLAP « G · ビルドアップ 2 » over the touchable « パートから再生 » (51 x 4 dp)
+#72 > touche 510 785
+#72 DOIGT part_menu_11
+#72 DIALOGUE 0.3 s
+#73 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 152c1fe017 | project=p-fc701e81 no tuto
+#73 SON Son : le morceau joue (partie « J »).
+#73 LAYOUT OVERLAP « パート 12 · D · ブレイク » over the touchable « パネルを閉じる » (231 x 33 dp)
+#73 LAYOUT OVERLAP « 1小節 » over the touchable « パネルを閉じる » (37 x 21 dp)
+#73 > glisse 150 1020 150 600
+#73 DOIGT rien
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 5240cdb3f4 | project=p-fc701e81 no tuto
+#74 SON Son : le morceau joue (partie « J »).
+#74 > touche 381 1086
+#74 DOIGT part_remove_11 « 外す »
+#74 DIALOGUE 0.2 s
+#75 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 8a02d75ed4 | project=p-fc701e81 no tuto
+#75 SON Son : le morceau joue (partie « J »).
+#75 > touche 294 1173
+#75 DOIGT part_remove_confirm_11 « パートを曲から外す »
+#75 DIALOGUE 0.3 s
+#76 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1f7c6d075a | project=p-fc701e81 no tuto
+#76 SON Son : le morceau joue (partie « J »).
+#76 > touche 510 887
+#76 DOIGT part_menu_11
+#76 DIALOGUE 0.4 s
+#77 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE e93b40d2e1 | project=p-fc701e81 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « バリエーション » over the touchable « パネルを閉じる » (98 x 21 dp)
+#77 LAYOUT OVERLAP « 全パート » over the touchable « パネルを閉じる » (56 x 21 dp)
+#77 > touche 411 1080
+#77 DOIGT name_clear
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 59fbccf348 | project=p-fc701e81 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « 小節 » over the touchable « パネルを閉じる » (32 x 24 dp)
+#78 > ecris 4
+#78 DIALOGUE 0.2 s
+#79 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE fa49394a0c | project=p-fc701e81 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 499 1073
+#79 DOIGT désactivé part_bars_ok « OK »
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 59fbccf348 | project=p-fc701e81 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 93 892
+#80 DOIGT part_energy_4 « 4 · 全開 »
+#80 DIALOGUE 0.3 s
+#81 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE afb092a7e0 | project=p-fc701e81 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « 完了：D · ブレイク のエネルギーを 4 に » over the touchable « シンプルモード。タップでモードを変更。 モードを変える » (49 x 41 dp)
+#81 LAYOUT OVERLAP « 完了：D · ブレイク のエネルギーを 4 に » over the touchable « パネルを閉じる » (253 x 21 dp)
+#81 LAYOUT OVERLAP « エネルギー：4 » over the touchable « パネルを閉じる » (93 x 21 dp)
+#81 LAYOUT CONTRAST « 完了：D · ブレイク のエネルギーを 4 に » 4.22:1 (needs 4.5:1, 14 sp)
+#81 > touche 93 892
+#81 DOIGT part_energy_1 « 1 · パッド »
+#81 DIALOGUE 0.2 s
+#82 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 5ee14af51c | project=p-fc701e81 no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « 完了：D · ブレイク のエネルギーを 1 に » over the touchable « シンプルモード。タップでモードを変更。 モードを変える » (49 x 41 dp)
+#82 LAYOUT OVERLAP « 完了：D · ブレイク のエネルギーを 1 に » over the touchable « パネルを閉じる » (250 x 21 dp)
+#82 LAYOUT OVERLAP « エネルギー：1 » over the touchable « パネルを閉じる » (90 x 21 dp)
+#82 LAYOUT CONTRAST « 完了：D · ブレイク のエネルギーを 1 に » 4.22:1 (needs 4.5:1, 14 sp)
+#82 > touche 350 1119
+#82 DOIGT part_bars_field « 小節 »
+#82 DIALOGUE 0.2 s
+#83 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 5ee14af51c | project=p-fc701e81 no tuto
+#83 SON Son : rien ne joue.
+#83 > ecris 4
+#83 DIALOGUE 0.2 s
+#84 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 95b1a61322 | project=p-fc701e81 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 499 1119
+#84 DOIGT part_bars_ok « OK »
+#84 DIALOGUE 0.3 s
+#85 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE e81b0a3040 | project=p-fc701e81 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « 完了：D · ブレイク の長さを変更 » over the touchable « シンプルモード。タップでモードを変更。 モードを変える » (49 x 21 dp)
+#85 LAYOUT OVERLAP « 完了：D · ブレイク の長さを変更 » over the touchable « パネルを閉じる » (208 x 21 dp)
+#85 LAYOUT CONTRAST « 完了：D · ブレイク の長さを変更 » 4.22:1 (needs 4.5:1, 14 sp)
+#85 > retour
+#85 RETOUR
+#85 DIALOGUE 0.3 s
+#86 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE de87c3ed60 | project=p-fc701e81 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT OVERLAP « Em  Em  Em  Em » over the touchable « テンポ：1分間に122拍 テンポを変更 » (62 x 4 dp)
+#86 LAYOUT OVERLAP « Em  Em  Em  Em » over the touchable « パートから再生 » (39 x 4 dp)
+#86 > touche 294 1158
+#86 DOIGT tab_simple_Clavier « 鍵盤 »
+#87 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1842822849 | project=p-fc701e81 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT CONTRAST « ベース » 3.66:1 (needs 4.5:1, 14 sp)
+#87 > touche 175 354
+#87 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=87 target="mode_notes « ノート »" found=oui covered_by=- bounds=- why=hors-de-portee at=175,354 more="main d'une main, la gauche, écran 588x1278"
+#88 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a0c3614b26 | project=p-fc701e81 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 98 885
+#88 DOIGT chord_keys « コード »
+#89 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4ecaf7f4a3 | project=p-fc701e81 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 54 1158
+#89 DOIGT tab_simple_Morceau « マイソング »
+#90 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE de87c3ed60 | project=p-fc701e81 no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 60 600 60 940
+#90 DOIGT rien
+#91 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 06a3a392e6 | project=p-fc701e81 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 60 700 60 940
+#91 DOIGT part_play_3
+#92 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d16df32e81 | project=p-fc701e81 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 100 650
+#92 DOIGT song_chords « 曲のコード »
+#93 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE e72cf93eee | project=p-fc701e81 no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT OVERLAP « 曲のコード » over the touchable « パネルを閉じる » (109 x 33 dp)
+#93 LAYOUT OVERLAP « キー：E マイナー。追従するトラックは、全パートでコードに合わせて変わります。 » over the touchable « パネルを閉じる » (334 x 41 dp)
+#93 LAYOUT OVERLAP « 曲全体に適用 » over the touchable « パネルを閉じる » (85 x 21 dp)
+#93 LAYOUT OVERLAP « コード進行をタップすると、適用前に曲全体ですぐ聴けます。 » over the touchable « パネルを閉じる » (356 x 19 dp)
+#93 LAYOUT OVERLAP « 曲全体のコード進行 » over the touchable « パネルを閉じる » (126 x 21 dp)
+#93 LAYOUT OVERLAP « i–v–VI–iv  ·  Em Bm C Am » over the touchable « パネルを閉じる » (166 x 20 dp)
+#93 LAYOUT OVERLAP « VI–iv–i–v  ·  C Am Em Bm » over the touchable « パネルを閉じる » (166 x 20 dp)
+#93 LAYOUT OVERLAP « iv–v–i–i  ·  Am Bm Em Em » over the touchable « パネルを閉じる » (168 x 20 dp)
+#93 LAYOUT OVERLAP « i–VI–III–VII  ·  Em C G D » over the touchable « パネルを閉じる » (152 x 20 dp)
+#93 LAYOUT OVERLAP « i–iv–v–i  ·  Em Am Bm Em » over the touchable « パネルを閉じる » (168 x 20 dp)
+#93 LAYOUT OVERLAP « パートごと（1マス＝1小節） » over the touchable « パネルを閉じる » (180 x 21 dp)
+#93 LAYOUT OVERLAP « E · イントロ 2  ·  ノートから検出 » over the touchable « パネルを閉じる » (206 x 21 dp)
+#93 LAYOUT OVERLAP « Em » over the touchable « パネルを閉じる » (21 x 20 dp)
+#93 LAYOUT OVERLAP « A · イントロ  ·  ノートから検出 » over the touchable « パネルを閉じる » (195 x 21 dp)
+#93 LAYOUT OVERLAP « B · グルーヴ  ·  ノートから検出 » over the touchable « パネルを閉じる » (195 x 19 dp)
+#93 > touche 163 668
+#93 DOIGT song_progression_Epic « i–VI–III–VII  ·  Em C G D »
+#94 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE f684df8cc7 | project=p-fc701e81 no tuto
+#94 SON Son : le morceau joue (partie « E »).
+#94 LAYOUT OVERLAP « キャンセル » over the touchable « パネルを閉じる » (70 x 21 dp)
+#94 LAYOUT OVERLAP « 新しいコードを試聴中。「適用」で確定（取り消しは1回分）、「キャンセル」で元に戻ります。 » over the touchable « パネルを閉じる » (324 x 37 dp)
+#94 LAYOUT OVERLAP « E · イントロ 2 » over the touchable « パネルを閉じる » (89 x 21 dp)
+#94 LAYOUT OVERLAP « C » over the touchable « パネルを閉じる » (10 x 20 dp)
+#94 LAYOUT OVERLAP « G » over the touchable « パネルを閉じる » (11 x 20 dp)
+#94 LAYOUT OVERLAP « D » over the touchable « パネルを閉じる » (10 x 20 dp)
+#94 LAYOUT OVERLAP « A · イントロ » over the touchable « パネルを閉じる » (78 x 21 dp)
+#94 > touche 219 249
+#94 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=94 target="song_chords_apply « 曲全体に適用 »" found=oui covered_by=- bounds=- why=hors-de-portee at=219,249 more="main d'une main, la gauche, écran 588x1278"
+#95 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 6622190388 | project=p-fc701e81 no tuto
+#95 SON Son : le morceau joue (partie « E »).
+#95 > touche 156 919
+#95 DOIGT chord_4_1 « C »
+#96 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE f131acd515 | project=p-fc701e81 no tuto
+#96 SON Son : le morceau joue (partie « E »).
+#96 > touche 198 718
+#96 DOIGT chord_pick_4 « Bm »
+#97 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 7b4c5e9146 | project=p-fc701e81 no tuto
+#97 SON Son : le morceau joue (partie « E »).
+#97 LAYOUT OVERLAP « Bm » over the touchable « パネルを閉じる » (22 x 20 dp)
+#97 > glisse 100 660 100 1100
+#97 DOIGT rien
+#98 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 026f2c034d | project=p-fc701e81 no tuto
+#98 SON Son : le morceau joue (partie « E »).
+#98 > touche 516 1062
+#98 DOIGT thumb_more « ほかの選択肢 »
+#99 ROUTE plus | MODE simple | EMPREINTE a9faacecee | project=p-fc701e81 no tuto
+#99 SON Son : le morceau joue (partie « E »).
+#99 > touche 107 755
+#99 DOIGT plus_mode « プロモードに切り替え »
+#100 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 13375aa871 | project=p-fc701e81 no tuto
+#100 SON Son : le morceau joue (partie « E »).
+#100 LAYOUT CONTRAST « 曲は変わりません。変わるのは画面と言葉だけ。選んだモードを覚えます。 » 3.59:1 (needs 4.5:1, 16 sp)
+#100 LAYOUT CONTRAST « もっと深く：すべてのツール、構成、音、ミックス、ライブ。 » 4.22:1 (needs 4.5:1, 16 sp)
+#100 > touche 200 801
+#100 DOIGT mode_card_pro « プロ »
+#101 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 753ad0ba9c | project=p-fc701e81 no tuto
+#101 SON Son : le morceau joue (partie « E »).
+#101 > touche 54 1158
+#101 DOIGT tab_Structure « 構成 »
+#102 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3ec16a57aa | project=p-fc701e81 no tuto
+#102 SON Son : le morceau joue (partie « E »).
+#102 LAYOUT TARGET « ドラムの音 ドラム をミュート オン » 40 x 22 dp (touch 48 x 48)
+#102 LAYOUT TARGET « トラック ドラム をソロ オフ » 40 x 22 dp (touch 48 x 48)
+#102 LAYOUT TARGET « ベースの音 ベース をミュート オン » 40 x 22 dp (touch 48 x 48)
+#102 LAYOUT TARGET « トラック ベース をソロ オフ » 40 x 22 dp (touch 48 x 48)
+#102 LAYOUT TARGET « パッドの音 パッド をミュート オン » 40 x 22 dp (touch 48 x 48)
+#102 LAYOUT TARGET « トラック パッド をソロ オフ » 40 x 22 dp (touch 48 x 48)
+#102 > tape 300 800 2 150
+#102 DOIGT rien
+#103 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 00c8b555c4 | project=p-fc701e81 no tuto
+#103 SON Son : le morceau joue (partie « A »).
+#103 LAYOUT CONTRAST « − » 4.15:1 (needs 4.5:1, 14 sp)
+#103 LAYOUT CONTRAST « 8 小節 » 4.15:1 (needs 4.5:1, 14 sp)
+#103 LAYOUT CONTRAST « + » 4.15:1 (needs 4.5:1, 14 sp)
+#103 LAYOUT CONTRAST « リズム補正 50% » 4.15:1 (needs 4.5:1, 14 sp)
+#103 LAYOUT TARGET « E5 再生 » 36 x 20 dp (touch 48 x 48)
+#103 LAYOUT TARGET « D♯5 再生 » 36 x 20 dp (touch 48 x 48)
+#103 > glisse 30 940 30 700
+#103 DOIGT rien
+#104 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 112d90187c | project=p-fc701e81 no tuto
+#104 SON Son : le morceau joue (partie « A »).
+#104 LAYOUT TARGET « D5 再生 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « C♯5 再生 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « C5 C5 再生 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « B4 再生 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « A♯4 再生 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « A4 再生 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « G♯4 再生 » 36 x 20 dp (touch 48 x 48)
+#104 LAYOUT TARGET « G4 再生 » 36 x 20 dp (touch 48 x 48)
+#104 > touche 200 900
+#104 DOIGT rien
+#105 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 80ee67e383 | project=p-fc701e81 no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 LAYOUT TARGET « F♯4 再生 » 36 x 20 dp (touch 48 x 48)
+#105 > touche 534 1158
+#105 DOIGT tab_Plus « その他 »
+#106 ROUTE plus/tab_Plus | MODE pro | EMPREINTE a7860b2a36 | project=p-fc701e81 no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 40 550
+#106 DOIGT tool_Aide « ヘルプ »
+#107 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 099cd787a6 | project=p-fc701e81 no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > glisse 40 930 40 560
+#107 DOIGT rien
+#108 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE ee1dc87bef | project=p-fc701e81 no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 > glisse 40 930 40 560
+#108 DOIGT rien
+#109 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 2afb2d621a | project=p-fc701e81 no tuto
+#109 SON Son : la musique du projet joue en boucle.
+#109 LAYOUT CONTRAST « パート » 3.72:1 (needs 4.5:1, 14 sp)
+#109 LAYOUT CONTRAST « ブロック » 3.84:1 (needs 4.5:1, 14 sp)
+#109 > glisse 40 560 40 1240
+#109 DOIGT rien
+#110 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 1a8a2ae8bf | project=p-fc701e81 no tuto
+#110 SON Son : la musique du projet joue en boucle.
+#110 > glisse 40 600 40 940
+#110 DOIGT rien
+#111 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 89a7074b28 | project=p-fc701e81 no tuto
+#111 SON Son : la musique du projet joue en boucle.
+#111 > touche 50 552
+#111 DOIGT help_guide « クイックツアーをもう一度見る »
+#111 AIDE help_guide
+#112 ROUTE dialogue:guide | MODE pro | EMPREINTE faf8ad1151 | project=p-fc701e81 no tuto
+#112 SON Son : la musique du projet joue en boucle.
+#112 LAYOUT CONTRAST « 操作するたびに、全部自動で保存されます。 » 1.36:1 (needs 4.5:1, 16 sp)
+#112 LAYOUT CONTRAST « 次へ » 1.69:1 (needs 4.5:1, 14 sp)
+#112 > touche 480 770
+#112 DOIGT guide_next « 次へ »
+#113 ROUTE dialogue:guide | MODE pro | EMPREINTE 631a71007c | project=p-fc701e81 no tuto
+#113 SON Son : la musique du projet joue en boucle.
+#113 LAYOUT CONTRAST « ↶ ↷ 取り消しとやり直し：いつでも元に戻せます。 » 1.49:1 (needs 4.5:1, 16 sp)
+#113 LAYOUT CONTRAST « ● 録音：弾いたもの（鍵盤、パッド、MIDI キーボード）がリズムに合わせて書き込まれます。 » 1.69:1 (needs 4.5:1, 16 sp)
+#113 LAYOUT CONTRAST « ▶で曲全体を再生。すぐ下の「⟳ ループ」で表示中のパートをループ。テンポをタップで変更、プロジェクト名を長押しで名前を変更。 » 4.34:1 (needs 4.5:1, 16 sp)
+#113 > touche 480 916
+#113 DOIGT guide_next « 次へ »
+#114 ROUTE dialogue:guide | MODE pro | EMPREINTE 4683464255 | project=p-fc701e81 no tuto
+#114 SON Son : la musique du projet joue en boucle.
+#114 LAYOUT CONTRAST « 構成：タイムライン上の曲のパート。ブロックをダブルタップで開きます。 » 2.38:1 (needs 4.5:1, 16 sp)
+#114 LAYOUT CONTRAST « サウンド：ドラム、Acid 303、ボーカル、各楽器トラックを上のチップで切り替え。 » 1.69:1 (needs 4.5:1, 16 sp)
+#114 > touche 91 988
+#114 DOIGT guide_skip « スキップ »
+#115 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 099cd787a6 | project=p-fc701e81 no tuto
+#115 SON Son : la musique du projet joue en boucle.
+#115 > fin
+#115 BENCH-VERDICT ok where=seat.fin
+#115 FIN : fin

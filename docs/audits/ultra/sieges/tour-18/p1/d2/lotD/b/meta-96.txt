@@ -1,0 +1,2 @@
+route=dialogue:chord_pick_0
+nouvelle=1

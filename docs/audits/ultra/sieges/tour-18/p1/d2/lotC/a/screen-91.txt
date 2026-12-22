@@ -1,0 +1,21 @@
+Écran 91 (540x1170)
+icône (maison) «  홈 » @ 71,54
+texte « 내 프로젝트 » @ 323,54
+bouton (étincelles) «   곡을 만들어 주세요 » @ 270,147
+bouton + «   새 곡: 스타일, 데모, 빈 곡 » @ 270,243
+bouton (boîte, flèche vers le haut) « 곡 가져오기 (.zip) » › @ 270,339
+bouton (dossier) « 내 파일 찾아서 공유하기: M4A, WAV, 영상, .zip » › @ 247,462
+bouton « ? » @ 499,462
+bouton « Techno 열림 방금 · 132 BPM · 176마디 · 5:20 » [coupé] @ 270,612
+icône ⋮ @ 486,589
+icône (trois points reliés) « 내 곡 공유 » @ 139,630
+bouton « Gabber 2 방금 · 175 BPM · 216마디 · 4:56 » @ 270,749
+icône ⋮ @ 486,750
+bouton « Gabber 1분 전 · 175 BPM · 119마디 · 2:43 » @ 270,874
+icône ⋮ @ 486,875
+texte « ▾ 휴지통 (1) 30일 보관 » @ 146,994
+icône (poubelle et traits) « 휴지통 비우기 » @ 398,994
+texte « 내 첫 비트 » @ 103,1086
+texte « 복원 » @ 405,1105
+icône (poubelle et croix) @ 486,1105
+texte « 3분 전 삭제됨 » @ 112,1127

@@ -2629,6 +2629,30 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : « Garder » ne met jamais dans une piste neuve ce qui a été joué sur une piste supprimée.
 - Test rouge : `Cherche18RythmeNumeroRepriseTest#keepingWhatWasPlayedPutsNothingOfADeletedTrackInTheNewOne` (témoin vert : `Cherche18RythmeNumeroRepriseTest#control_keepingWhatWasPlayedOnTheTrackThatStays`)
 
+### C18-rythme-335 (gêne) La carte de la dernière découpe reste après le départ du son, et taille le son suivant
+- Écran : Sons › Remix, la carte sous « Mettre sur un pad ».
+- Gestes : Poser un bout de voix sur le pad 9 ; retirer le son du pad (ou y mettre un autre son) ; revenir au Remix ; bouger « Début ».
+- Vu : la carte dit toujours « Voix 1 » remplace « Tom médium » sur le pad 9 ; avec un autre son sur le pad, Début, Fin et Fondu coupent cet autre son.
+- Cause : `_remixCut` (RVM:7008) ne retient que le pad et la phrase ; seuls une nouvelle découpe et ↶ (RVM:11264) l’effacent, jamais `removeSample` (8636), un nouveau son (8780) ni un kit (7830) ; `editCut` (7316) agit sur le pad sans regarder ce qu’il porte.
+- Acceptation : La carte disparaît dès que le pad ne porte plus la découpe qu’elle nomme ; ses poignées ne touchent jamais un autre son.
+- Tests rouges : `Cherche18RythmeCarteCoupeTest#theCardGoesWhenThePadsSoundIsTakenOff`, `#theCardNeverTrimsAnotherSoundPutOnThePad` (témoin vert : `#control_theCardTrimsItsOwnCut`)
+
+### C18-rythme-336 (détail) « Associer un bouton » attend encore après avoir quitté la page MIDI
+- Écran : Plus › Clavier MIDI, « Associer un bouton ».
+- Gestes : Choisir un réglage ; ne rien tourner ; quitter la page par Retour ; plus tard, tourner un bouton du contrôleur.
+- Vu : rien ne dit plus que l’appli attend ; ce bouton est associé au réglage choisi tout à l’heure, enregistré dans le projet, et son ancien lien est remplacé sans un mot.
+- Cause : `_learning` (RVM:2959) n’est levé que par « Annuler » ou par le premier bouton tourné, sur n’importe quel écran (`midiControl`, RVM:2979) ; quitter la page (AppRoot.kt:4404) ne l’arrête pas.
+- Acceptation : Quitter la page MIDI arrête l’attente : un bouton tourné ensuite garde son rôle.
+- Test rouge : `Cherche18RythmeAssocierTest#aKnobTurnedAfterLeavingThePageIsNotTiedForGood` (témoin vert : `#control_aKnobTurnedOnThePageIsTied`)
+
+### C18-rythme-337 (gêne) Essayer 3/4 puis revenir à 4/4 avance une voix qui commence tard dans sa mesure
+- Écran : Réglages du morceau, la mesure.
+- Gestes : Une voix qui commence au 15e des 16 pas de la mesure (début coupé avec « Garder la sélection ») ; 3/4 ; 4/4.
+- Vu : la voix entre 3 pas trop tôt (0,37 s à 120 BPM) et y reste ; la batterie, elle, retrouve sa place.
+- Cause : `withBeatsPerBar` (PM/Scenes.kt:549) ramène la place dans la mesure au dernier pas de la mesure courte et n’en garde rien : 14, 11, 11. Même fonction que 143 (longueurs), autre ligne.
+- Acceptation : Essayer une mesure puis revenir remet chaque enregistrement exactement où il était.
+- Test rouge : `Cherche18RythmeModelAllerRetourMesureTest#aVoiceLateInItsBarComesBackWhereItWas` (témoin vert : `#control_aVoiceOnTheBarLineOrEarlyInItComesBack`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2682,4 +2706,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 20 graves, 201 gênes, 108 détails, 22 soupçons
+Total : 20 graves, 203 gênes, 109 détails, 22 soupçons

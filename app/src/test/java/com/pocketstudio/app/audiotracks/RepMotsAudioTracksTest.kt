@@ -141,10 +141,11 @@ class RepMotsAudioTracksTest {
             assertEquals("${l.code}: one help dot", 1, dots.fetchSemanticsNodes().size)
             dots[0].performScrollTo().performClick()
             compose.waitForIdle()
-            for (name in listOf("Enregistrer sur", "Enregistrer")) {
-                val found = compose.onAllNodes(hasText(tr(name), substring = true) and hasAnyAncestor(isDialog()), useUnmergedTree = true).fetchSemanticsNodes()
-                if (found.isEmpty()) missing += "${l.code}: the help does not say « ${tr(name)} »"
-            }
+            val help = compose.onAllNodes(hasText(tr("Enregistrer sur"), substring = true) and hasAnyAncestor(isDialog()), useUnmergedTree = true)
+                .fetchSemanticsNodes().joinToString(" ") { n -> n.config[SemanticsProperties.Text].joinToString(" ") { it.text } }
+            if (help.isEmpty()) missing += "${l.code}: the help does not say « ${tr("Enregistrer sur")} »"
+            // « Enregistrer sur » holds « Enregistrer »: taken out first, the button's own name must still be there.
+            else if (tr("Enregistrer") !in help.replace(tr("Enregistrer sur"), "")) missing += "${l.code}: the help does not say « ${tr("Enregistrer")} »"
         }
         assertTrue(missing.joinToString("\n"), missing.isEmpty())
     }

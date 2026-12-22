@@ -150,6 +150,31 @@ class RepT17PadliveScreenTest {
         assertNotNull("a new perf says itself", node("padlive_perf"))
     }
 
+    /** T17-28 (review): the kept perf's line gave way to the pack's undo: « Partager » stays under « Plus ». */
+    @Test
+    fun theOldPerfKeepsItsShareUnderMore() {
+        shown = ui(takeDone = true)
+        show()
+        loadThePack(takeDone = true)
+        compose.mainClock.advanceTimeBy(PACK_UNDO_MS + 500)
+        compose.waitForIdle()
+        assertNull("the perf's line left", node("padlive_perf"))
+        compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        assertNotNull("« Partager » under « Plus »", node("padlive_share"))
+    }
+
+    /** T17-28 (review): a new perf in these 12 s: « Annuler » would take it away unasked, so it leaves and the perf says itself. */
+    @Test
+    fun aNewPerfEndsThePacksUndo() {
+        show()
+        loadThePack(takeDone = false)
+        shown = ui(packed, canUndo = true, takeDone = true)
+        compose.waitForIdle()
+        assertNull("the pack's undo left", node("padlive_pack_undo"))
+        assertNotNull("the new perf says itself", node("padlive_perf"))
+    }
+
     /** T17-28, a tall phone: nor the tempo's « − / + ». */
     @Test
     @Config(qualifiers = "w411dp-h914dp-xxhdpi")

@@ -117,4 +117,16 @@ class RepT17PetitsGuideTest {
         assertTrue("an idle track at 0 dB", hasFact(flat(idle), "mix.faders_flat"))
         assertFalse("the idle track's fader moved", hasFact(flat(idle, ch, 0.6f), "mix.faders_flat"))
     }
+
+    /** T17-129: « N pistes, toutes au centre » says which tracks it counts: the Mix shows more of them. */
+    @Test
+    fun theTracksAtTheCentreAreNamed() {
+        val centred = song.copy(mixer = song.mixer.copy(channels = song.mixer.channels.map { it.copy(pan = 0f) }))
+        val report = GuideAnalyzer.analyze(centred)
+        val fact = report.facts.single { it.id == "mix.no_pans" }
+        val names = centred.guideTracks().filter { it.key in fact.tracks }.map { it.name }
+        assertTrue("some tracks are counted", names.isNotEmpty())
+        assertTrue("the count said: ${fact.text}", "${names.size} pistes" in fact.text)
+        assertEquals("not named in: ${fact.text}", emptyList<String>(), names.filter { it !in fact.text })
+    }
 }
